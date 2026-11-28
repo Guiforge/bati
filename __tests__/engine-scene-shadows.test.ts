@@ -208,13 +208,13 @@ describe("the generated module of the forge", () => {
 
   test("the solid stage is pinned as a literal, not recomputed", () => {
     expect(shadowsOf("forge").solid).toEqual({
-      path: "M75.84,252L123.84,276L159.84,258L163.84,252L159.84,246L123.84,228Z",
+      path: "M79.84,250L79.84,254L123.84,276L159.84,258L159.84,246L123.84,228Z",
       polygons: [
         [
-          [75.84, 252],
+          [79.84, 250],
+          [79.84, 254],
           [123.84, 276],
           [159.84, 258],
-          [163.84, 252],
           [159.84, 246],
           [123.84, 228],
         ],

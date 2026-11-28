@@ -1,8 +1,7 @@
 /** @jest-environment node */
-// G8L-28: the shipped choice, pinned once. The owner's rule (WOW-CHECKLIST rule 5, 2026-11-26): nothing may slide or
-// hop, so nobody walks until a real painted walk cycle exists; G8L-19c's walk pilot did not convince. What turns it back
-// on: a painted walk cycle that passes the owner's look, then quality.json's walkersPerWave back to helpers/walkingContent's
-// WALKERS (and this test with it). The walker mechanism keeps its tests, on that walking fixture.
+// G8L-28 pinned that nobody walks (WOW-CHECKLIST rule 5, 2026-11-26: no walk cycle convinced). G8L-49 brought the
+// walkers back: quality.json's walkersPerWave is 2 on lite, 3 on standard, 4 on rich, and a planned wave sends no more
+// than that. The walker mechanism keeps its own tests, on helpers/walkingContent's fixture.
 import * as content from "@/content/village/generated/index.node";
 import { planWave, waveInputFor } from "@/src/engine/behaviour/plan";
 import { composeScene } from "@/src/engine/scene/compose";
@@ -10,11 +9,13 @@ import type { QualityLevel } from "@/src/engine/scene/types";
 import { villageInput } from "@/tools/engine/scene-cmd";
 
 const QUALITIES: QualityLevel[] = ["lite", "standard", "rich"];
+const WALKERS: Record<QualityLevel, number> = { lite: 2, standard: 3, rich: 4 };
 
-test("the shipped qualities send nobody walking: walkersPerWave 0 everywhere, and a planned wave has no walker", () => {
+test("the shipped qualities send walkersPerWave 2, 3 and 4 everywhere, and a planned wave sends no more", () => {
   for (const q of QUALITIES) {
-    expect(content.mapMeta.quality[q].walkersPerWave).toBe(0);
-    for (let n = 1; n <= 12; n++) expect(content.mapAt(n).quality[q].walkersPerWave).toBe(0);
+    expect(content.mapMeta.quality[q].walkersPerWave).toBe(WALKERS[q]);
+    for (let n = 1; n <= 12; n++)
+      expect(content.mapAt(n).quality[q].walkersPerWave).toBe(WALKERS[q]);
   }
   for (const n of [1, 6, 12])
     for (const light of ["day", "night"] as const)
@@ -36,12 +37,12 @@ test("the shipped qualities send nobody walking: walkersPerWave 0 everywhere, an
         const walks = plan.actors.filter(
           (a) => a.kind === "trader" && a.segments.some((s) => s.state === "walk"),
         );
-        expect({ n, light, q, walkers: plan.walkers, walks: walks.map((a) => a.id) }).toEqual({
+        expect(plan.walkers.length).toBeLessThanOrEqual(WALKERS[q]);
+        expect({ n, light, q, walks: walks.map((a) => a.id).sort() }).toEqual({
           n,
           light,
           q,
-          walkers: [],
-          walks: [],
+          walks: [...plan.walkers].sort(),
         });
       }
 });

@@ -255,8 +255,9 @@ describe("planTrades", () => {
       expect(roles.every((r) => shown.includes(r))).toBe(true);
     }
     expect(cap("rich")).toBe(8); // G8L-19b: 8 walk a wave at rich (4 before)
-    // G8L-19c: the shipped content walks nobody at any quality
-    for (const q of qualities) expect(content.mapAt(12).quality[q].walkersPerWave).toBe(0);
+    // G8L-49: the walkers are back in the shipped content, 2 on lite, 3 on standard, 4 on rich
+    const shipped = { lite: 2, standard: 3, rich: 4 } as const;
+    for (const q of qualities) expect(content.mapAt(12).quality[q].walkersPerWave).toBe(shipped[q]);
     const standing = ids;
     let most = 0;
     for (let wave = 0; wave < 200; wave++) {

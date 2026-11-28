@@ -167,6 +167,32 @@ export function groundRaster(
   rect: Rect,
   options: { renderDir?: string; paint?: GroundPaintSpec } = {},
 ): Raster {
+  // the blurs (feather, calm) clamp at the raster's border, so each tile is drawn over a margin and cropped back:
+  // neighbours then blur the same pixels the same way and agree on their shared strip
+  const wide = {
+    x: rect.x - BLUR_MARGIN,
+    y: rect.y - BLUR_MARGIN,
+    w: rect.w + 2 * BLUR_MARGIN,
+    h: rect.h + 2 * BLUR_MARGIN,
+  };
+  const r = groundRasterOver(level, light, wide, options);
+  const k = mapMeta.zoom.groundPxPerDp;
+  const [m, w, h] = [BLUR_MARGIN * k, Math.round(rect.w * k), Math.round(rect.h * k)];
+  const data = new Uint8Array(w * h * 4);
+  for (let y = 0; y < h; y++)
+    data.set(r.data.subarray(((y + m) * r.w + m) * 4, ((y + m) * r.w + m + w) * 4), y * w * 4);
+  return { w, h, data };
+}
+
+/** dp drawn beyond a tile's rect: over twice the feather's radius (EDGE_FEATHER.dp, two passes) and the calm's. */
+const BLUR_MARGIN = 16;
+
+function groundRasterOver(
+  level: number,
+  light: Light,
+  rect: Rect,
+  options: { renderDir?: string; paint?: GroundPaintSpec },
+): Raster {
   const paint = options.paint ?? loadGroundPaint();
   const layersOf = (l: Light) =>
     paintLayers(
@@ -383,14 +409,21 @@ function calmRoad<L extends { kind: string; raster: Raster }>(layer: L): L {
 function calmGround(r: Raster, bounds: Rect, k: number, level: number): void {
   const shareAt = islandShare(level);
   const { grass, back } = CALM;
-  calm(r.data, r.w, r.h, (px, py) => {
-    const s = shareAt(bounds.x + (px + 0.5) / k, bounds.y + (py + 0.5) / k);
-    return {
-      detail: back.detail + (grass.detail - back.detail) * s,
-      sat: back.sat + (grass.sat - back.sat) * s,
-      lift: back.lift + (grass.lift - back.lift) * s,
-    };
-  });
+  calm(
+    r.data,
+    r.w,
+    r.h,
+    (px, py) => {
+      const s = shareAt(bounds.x + (px + 0.5) / k, bounds.y + (py + 0.5) / k);
+      return {
+        detail: back.detail + (grass.detail - back.detail) * s,
+        sat: back.sat + (grass.sat - back.sat) * s,
+        lift: back.lift + (grass.lift - back.lift) * s,
+      };
+      // a fixed radius (1/160 of a full tile), not one by the raster's size, so tiles of any size blur alike
+    },
+    Math.round(TILE_MAX / 160),
+  );
 }
 
 /** Every tile of a level and light, drawn, then encoded by one codec child. Same input, same bytes. */

@@ -128,6 +128,62 @@ describe("committed ground raster", () => {
       }
   });
 
+  // neighbours' bled rects share a strip of 1 dp; each tile blurs its own alpha (the island feather, the calm), so a
+  // blur clamped at the tile's border makes the two disagree on it: a rectangle edge in the countryside
+  test("every level and light: the strip two neighbouring tiles share agrees in alpha and colour", () => {
+    const out = path.join(ROOT, ".cache", "ground-raster-seams");
+    fs.mkdirSync(out, { recursive: true });
+    const worst = { alpha: 0, colourOff: 0, samples: 0 };
+    for (const level of LEVELS)
+      for (const light of LIGHTS) {
+        const { tiles } = groundRasterAt(level, light);
+        const keys = [...new Set(tiles.map((t) => t.key))];
+        execFileSync(
+          process.execPath,
+          [
+            path.join(ROOT, "tools/render/codec.mjs"),
+            "decode",
+            out,
+            ...keys.flatMap((k, i) => [k, `t${i}`]),
+          ],
+          { maxBuffer: 1 << 30 },
+        );
+        const px = new Map(
+          keys.map((k, i) => [k, fs.readFileSync(path.join(out, `t${i}.rgba`)).subarray(8)]),
+        );
+        for (const [i, a] of tiles.entries())
+          for (const b of tiles.slice(i + 1)) {
+            const [ra, rb] = [bled(a.rect), bled(b.rect)];
+            const [x0, x1] = [Math.max(ra.x, rb.x), Math.min(ra.x + ra.w, rb.x + rb.w)];
+            const [y0, y1] = [Math.max(ra.y, rb.y), Math.min(ra.y + ra.h, rb.y + rb.h)];
+            const [da, db] = [px.get(a.key), px.get(b.key)];
+            if (x1 <= x0 || y1 <= y0 || !da || !db) continue;
+            for (let y = 0; y < (y1 - y0) * pxPerDp; y++)
+              for (let x = 0; x < (x1 - x0) * pxPerDp; x++) {
+                const ia =
+                  (((y0 - ra.y) * pxPerDp + y) * a.size[0] + (x0 - ra.x) * pxPerDp + x) * 4;
+                const ib =
+                  (((y0 - rb.y) * pxPerDp + y) * b.size[0] + (x0 - rb.x) * pxPerDp + x) * 4;
+                worst.samples++;
+                worst.alpha = Math.max(
+                  worst.alpha,
+                  Math.abs((da[ia + 3] ?? 0) - (db[ib + 3] ?? 0)),
+                );
+                const opaque = (da[ia + 3] ?? 0) > 250 && (db[ib + 3] ?? 0) > 250;
+                if (
+                  opaque &&
+                  [0, 1, 2].some((c) => Math.abs((da[ia + c] ?? 0) - (db[ib + c] ?? 0)) > 12)
+                )
+                  worst.colourOff++;
+              }
+          }
+      }
+    process.stdout.write(`seams: ${JSON.stringify(worst)}\n`);
+    expect(worst.alpha).toBeLessThanOrEqual(8);
+    // sparse single pixels (a stream or road edge sampled either side of a tile border), never a line
+    expect(worst.colourOff / worst.samples).toBeLessThan(0.005);
+  });
+
   test("the directory holds one webp per distinct key, none orphan", () => {
     const keys = new Set<string>();
     for (const level of LEVELS)

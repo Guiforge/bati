@@ -174,14 +174,15 @@ export const CALM = {
 } as const satisfies Record<string, Tone>;
 
 /** Calms a straight-alpha RGBA image in place, each opaque pixel by `toneAt(x, y)` (null leaves it): the blur is
- * weighted by alpha, so a soft edge keeps its colour instead of drifting toward the transparent black around it. */
+ * weighted by alpha (`radius` px, by default 1/160 of the smaller side), so a soft edge keeps its colour instead of drifting toward the transparent black around it. */
 export function calm(
   d: Uint8Array,
   w: number,
   h: number,
   toneAt: (x: number, y: number) => Tone | null,
+  radius = Math.max(2, Math.round(Math.min(w, h) / 160)),
 ): void {
-  const [br, bg, bb, ba] = weightedBlur(d, w, h, Math.max(2, Math.round(Math.min(w, h) / 160)));
+  const [br, bg, bb, ba] = weightedBlur(d, w, h, radius);
   for (let p = 0; p < w * h; p++) {
     const i = p * 4;
     const a = ba[p] ?? 0;

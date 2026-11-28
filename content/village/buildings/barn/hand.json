@@ -7,7 +7,7 @@
     "doorway_grand_1": [660, 720],
     "doorway_grand_2": [526, 741],
     "doorway_legendary_0": [305, 769],
-    "doorway_mythic_0": [340, 740],
+    "doorway_mythic_0": [305, 775],
     "doorway_rough_0": [361, 888],
     "doorway_solid_0": [337, 839],
     "gagSlot": [100, 1018],
@@ -19,9 +19,9 @@
     "lit_legendary_0": [565, 584],
     "lit_legendary_1": [537, 764],
     "lit_legendary_2": [677, 709],
-    "lit_mythic_0": [582, 624],
-    "lit_mythic_1": [685, 589],
-    "lit_mythic_2": [340, 740],
+    "lit_mythic_0": [305, 780],
+    "lit_mythic_1": [420, 788],
+    "lit_mythic_2": [733, 700],
     "lit_rough_0": [363, 890],
     "lit_solid_0": [341, 836],
     "pane_grand_0": [453, 569],
@@ -31,7 +31,8 @@
     "pane_legendary_1": [537, 764],
     "pane_legendary_2": [677, 709],
     "pane_legendary_3": [755, 681],
-    "pane_mythic_0": [582, 624],
-    "pane_mythic_1": [685, 589]
+    "pane_mythic_0": [622, 607],
+    "pane_mythic_1": [718, 574],
+    "pane_mythic_2": [518, 642]
   }
 }

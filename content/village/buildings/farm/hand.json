@@ -1,7 +1,7 @@
 {
   "offsets": { "teaserAt": [262, -20] },
   "points": {
-    "anchor0": [479, 600],
+    "anchor0": [481, 578],
     "anchor1": [450, 708],
     "anchor2": [565, 893],
     "doorway_grand_0": [483, 794],
@@ -22,7 +22,7 @@
     "pane_solid_0": [576, 846],
     "sign_smoke_chimney_grand": [435, 540],
     "sign_smoke_chimney_legendary": [432, 632],
-    "sign_smoke_chimney_mythic": [479, 596],
+    "sign_smoke_chimney_mythic": [481, 576],
     "sign_smoke_chimney_rough": [500, 698],
     "sign_smoke_chimney_solid": [422, 672]
   }

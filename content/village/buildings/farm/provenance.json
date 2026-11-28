@@ -180,14 +180,14 @@
     "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
   },
   "content/village/buildings/farm/mythic.jour.webp": {
-    "derived_from": "~/.cache/bati-art-loop/iso/g8l-67/farm_c0.png (image 1: the shipped mythic on magenta, image 2 the shipped legendary)",
-    "how": "G8L-67: repainted lower and wider so the observatory and the champion arena keep the height in the north-west quarter, richer instead of taller (docs/architecture/engine/g8-look/tracks/g8l-67/nw.py, prompt in COMMON + BRIEF + TAIL), keyed, scaled to at most MAX_W and MAX_H, its front corner on the stage anchor, WebP q90. G8L-85: golden weathercock cut off, gilding pulled toward aged brass (docs/architecture/engine/g8-look/tracks/g8l-85/degild85.py, a local grade, no model call).",
+    "derived_from": "~/.cache/bati-art-loop/iso/g8l-85/top_farm_c0.png (image 1: the shipped mythic on magenta, image 2 the shipped legendary)",
+    "how": "G8L-85: the top stage repainted as a new, prouder building than the legendary (shape, material and craft, gold an accent) instead of a gold tint (docs/architecture/engine/g8-look/tracks/g8l-85/top85.py, prompt in COMMON + BRIEF + TAIL), keyed, scaled to at most MAX_W and MAX_H, its front corner on the stage anchor, WebP q90. Candidate c0 of two (top_farm_c0 over top_farm_c1), hand points moved by eye.",
     "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0",
     "model": "gpt-image-2.6-sunburst (OpenAI Images API)"
   },
   "content/village/buildings/farm/mythic.nuit.webp": {
-    "derived_from": "~/.cache/bati-art-loop/iso/g8l-67/farm_c0.png (image 1: the shipped mythic on magenta, image 2 the shipped legendary)",
-    "how": "its night, rebuilt offline from the shipped day sprite by scripts/bld/relight.py: famille_jour.nuit, the day painting's own lights (fires, lit panes, lanterns) kept by an emissive key with a small warm halo, and a warm rim from the ground pool at the stage anchor; alpha identical, no FLUX. G8L-67: rebuilt from the new day. G8L-85: relit by relight.py from the re-graded day where the day changed and was not lit, the shipped night elsewhere.",
+    "derived_from": "~/.cache/bati-art-loop/iso/g8l-85/top_farm_c0.png (image 1: the shipped mythic on magenta, image 2 the shipped legendary)",
+    "how": "its night, rebuilt offline from the shipped day sprite by scripts/bld/relight.py: famille_jour.nuit, the day painting's own lights (fires, lit panes, lanterns) kept by an emissive key with a small warm halo, and a warm rim from the ground pool at the stage anchor; alpha identical, no FLUX. G8L-85: rebuilt from the new day. Candidate c0 of two (top_farm_c0 over top_farm_c1), hand points moved by eye.",
     "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0",
     "model": "gpt-image-2.6-sunburst (OpenAI Images API)"
   },

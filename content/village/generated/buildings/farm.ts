@@ -72,7 +72,7 @@ export const building: BuildingContent = {
   hand: {
     offsets: { teaserAt: [262, -20] },
     points: {
-      anchor0: [479, 600],
+      anchor0: [481, 578],
       anchor1: [450, 708],
       anchor2: [565, 893],
       doorway_grand_0: [483, 794],
@@ -93,7 +93,7 @@ export const building: BuildingContent = {
       pane_solid_0: [576, 846],
       sign_smoke_chimney_grand: [435, 540],
       sign_smoke_chimney_legendary: [432, 632],
-      sign_smoke_chimney_mythic: [479, 596],
+      sign_smoke_chimney_mythic: [481, 576],
       sign_smoke_chimney_rough: [500, 698],
       sign_smoke_chimney_solid: [422, 672],
     },
@@ -121,7 +121,7 @@ export const building: BuildingContent = {
   opaque: {
     grand: [5, 48, 109, 139, 112],
     legendary: [10, 27, 97, 142, 112],
-    mythic: [6, 72, 106, 141, 112],
+    mythic: [6, 71, 106, 141, 112],
     rough: [22, 88, 92, 140, 112],
     solid: [19, 70, 96, 139, 112],
   },

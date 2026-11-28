@@ -27,6 +27,10 @@ type Building = {
   ladder: Ladder;
 };
 const ids = [...content.buildingIds] as BuildingId[];
+// The keep and the monument have crowns and no ladder (G8L-35, G8L-48): they draw by rank rule "static".
+const laddered = ids.filter(
+  (id) => (content.buildingOf(id) as unknown as Building).ladder.length > 0,
+);
 // A building's cell is the map's placement, never a field of its module.
 const plotOf = (id: string): [number, number] => {
   const p = content.mapAt(6).layout.plots[id];
@@ -108,7 +112,7 @@ describe("building entities", () => {
     expect(drawnAt("armory", 2, 10)).toBe("solid");
   });
 
-  test.each(ids)("%s draws its own painting at every ladder stage", (id) => {
+  test.each(laddered)("%s draws its own painting at every ladder stage", (id) => {
     const entries = bld(id).ladder.filter((e) => bld(id).stages[e.stage]);
     expect(entries.length).toBeGreaterThan(0);
     for (const entry of entries) {
@@ -118,7 +122,7 @@ describe("building entities", () => {
     }
   });
 
-  test.each(ids)("%s on its last stage never draws an earlier one", (id) => {
+  test.each(laddered)("%s on its last stage never draws an earlier one", (id) => {
     const last = lastStage(id);
     const visual = bld(id).stages[last.stage]?.visual;
     expect(visual).toBeDefined();
@@ -171,8 +175,13 @@ describe("art index", () => {
     expect(forgeApp(forgeRanks.solid)).toBe(bld("forge").stages.solid?.visual);
   });
 
-  test("app with today's content draws no building", () => {
-    expect(only(maxed, content, { index: "app" })).toEqual([]);
+  // Only the two crown-only buildings are judged production art today.
+  test("app with today's content draws only the keep and the monument", () => {
+    expect(
+      only(maxed, content, { index: "app" })
+        .map((e) => e.id)
+        .sort(),
+    ).toEqual(["building:keep", "building:monument"]);
   });
 });
 

@@ -146,7 +146,7 @@ describe("generated index, buildings", () => {
       (json("buildings/forge/building.json") as { stages: unknown }).stages,
     );
     expect(f.images.grand.day).toEqual({
-      key: "content/village/buildings/forge/grand.jour.webp",
+      key: "content/village/generated/lit/forge/grand.jour.webp",
       w: 896,
       h: 1152,
     });
@@ -190,7 +190,7 @@ describe("generated index, buildings", () => {
       { stage: "solid", from: { rank: 3 } },
       { stage: "grand", from: { rank: 5 } },
       { stage: "legendary", from: { rank: 7 } },
-      { stage: "mythic", from: { rank: 10 } },
+      { stage: "mythic", from: { rank: 9 } },
     ]);
     expect(b.dragon_lair.ladder).toEqual([
       { stage: "rough", from: { rank: 1 } },
@@ -203,7 +203,7 @@ describe("generated index, buildings", () => {
       { stage: "solid", from: { rank: 2 } },
       { stage: "grand", from: { rank: 3 } },
       { stage: "legendary", from: { rank: 3, base: 7 } },
-      { stage: "mythic", from: { rank: 3, base: 10 } },
+      { stage: "mythic", from: { rank: 3, base: 9 } },
     ]);
   });
 

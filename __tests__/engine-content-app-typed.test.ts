@@ -50,13 +50,17 @@ describe("art tables", () => {
     expect(Object.keys(dev.art.buildings).sort()).toEqual(Object.keys(node.buildings).sort());
   });
 
-  // No stage is judged and production yet, so the app's table is empty: it holds exactly those buildings that have one.
-  test("app exports art.buildings holding exactly the buildings with a judged production stage", () => {
+  // No ladder stage is judged and production yet; only the crowns are (G8L-35, G8L-48: the monument and the keep
+  // have crowns and no stages, and generate-app marks every crown judged and production). The table holds exactly
+  // the buildings with one or the other.
+  test("app exports art.buildings holding exactly the buildings with a judged production stage or a crown", () => {
     const shipped = node.buildingIds
-      .filter((id) =>
-        Object.values(node.buildingOf(id).stages).some(
-          (st) => st.status === "judged" && st.production,
-        ),
+      .filter(
+        (id) =>
+          node.buildingOf(id).crowns.length > 0 ||
+          Object.values(node.buildingOf(id).stages).some(
+            (st) => st.status === "judged" && st.production,
+          ),
       )
       .sort();
     expect(typeof app.art).toBe("object");
@@ -158,6 +162,7 @@ describe("composeScene over each index", () => {
       .filter((e) => e.kind === "building")
       .filter((e) => {
         const def = node.buildingOf(e.configId);
+        if (def && Object.keys(def.stages).length === 0 && def.crowns.length > 0) return false; // crowns only
         const body = e.slot.find((p) => p.part === "body")?.visual;
         const rank = input.drawn[e.configId as BuildingId];
         const found = def && rank ? drawnStage(def, rank, 0, "day", "app") : undefined;
@@ -232,6 +237,8 @@ describe("building config leaves the eager index", () => {
     "fountain",
     "heroes_hall",
     "high_road",
+    "keep",
+    "monument",
     "observatory",
     "quarry",
     "tent",
@@ -247,6 +254,7 @@ describe("building config leaves the eager index", () => {
     "banner",
     "clanMark",
     "contact",
+    "crowns",
     "district",
     "effects",
     "footprint",
@@ -275,7 +283,7 @@ describe("building config leaves the eager index", () => {
     { from: { rank: 3 }, stage: "solid" },
     { from: { rank: 5 }, stage: "grand" },
     { from: { rank: 7 }, stage: "legendary" },
-    { from: { rank: 10 }, stage: "mythic" },
+    { from: { rank: 9 }, stage: "mythic" },
   ];
   // Today's forge images: the eager table still carries them, buildingOf must agree.
   const forgeImages = (node.buildings as unknown as Record<string, { images: unknown }>).forge
@@ -358,7 +366,10 @@ describe("building config leaves the eager index", () => {
       .filter(([, rank]) => (rank ?? 0) >= 1)
       .map(([id]) => id);
     expect(asked.length).toBeGreaterThan(0);
-    expect(asked.filter((id) => !drawn.includes(id))).toEqual([]);
+    // the monument and the keep carry crowns whatever the rank, so they always load
+    expect(asked.filter((id) => !drawn.includes(id) && !["keep", "monument"].includes(id))).toEqual(
+      [],
+    );
   });
 });
 
@@ -480,7 +491,7 @@ describe("map-side config kinds leave the eager config", () => {
     );
   });
 
-  // Probed on the eager config before the move: a level-1 scene draws these eight, never fields. World joined it with the terrain kind: the world layer reads the world group's production flag on every composition, art off or on.
+  // Probed on the eager config before the move: a level-1 scene draws these eight, never fields, and no forest since FOREST_FROM 13 (decor.ts) returns before the config is read. World joined it with the terrain kind: the world layer reads the world group's production flag on every composition, art off or on.
   test.each(["day", "night"] as const)(
     "composing level 1 by %s loads only the kinds it draws",
     (ambiance) => {
@@ -498,7 +509,6 @@ describe("map-side config kinds leave the eager config", () => {
         "camp",
         "decor",
         "earnedSlots",
-        "forest",
         "rampart",
         "statue",
         "vocation",

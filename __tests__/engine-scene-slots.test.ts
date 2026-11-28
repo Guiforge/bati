@@ -132,7 +132,8 @@ describe("gag and teaser (real forge content)", () => {
         ?.map((p) => p.visual)
         .filter((v) => v.includes("teaser"));
     expect(teaser(8)).toEqual(["elements/teaser_b8_curved_former"]);
-    expect(teaser(9)).toEqual(["elements/teaser_b9_mythic_site"]);
+    // G8L-77b: the fountain's b9 teaser went with the old mythic-at-10 step; mythic is at base 9 now
+    expect(teaser(9)).toEqual([]);
     expect(teaser(10)).toEqual([]);
   });
 
@@ -175,9 +176,10 @@ describe("gag and teaser (real forge content)", () => {
     ]);
     // rank 5 reaches the teaser's until: gone.
     expect(frontOf(slotOf("forge", 5))?.map((p) => p.visual)).toEqual(["elements/gag_4"]);
+    // G8L-77b: rank 9 is the mythic stage now; the r9 teaser is gone, the straight sword (gag_10) and the banner stand
     expect(frontOf(slotOf("forge", 9))?.map((p) => p.visual)).toEqual([
-      "elements/teaser_r9_great_chimney",
-      "elements/gag_8",
+      "elements/gag_10",
+      "banner",
     ]);
   });
 
@@ -362,27 +364,24 @@ describe("pride banner", () => {
 });
 
 describe("pride banner cap", () => {
-  test("at most three pride banners on one map, in content order", () => {
-    const expected = content.buildingIds
-      .filter((id) => {
-        const b = content.buildingOf(id) as unknown as Building;
-        const last = b?.ladder[b.ladder.length - 1];
-        return b?.banner === true && last !== undefined && last.from.rank <= 10 && !last.from.base;
-      })
-      .slice(0, 3);
-    expect(expected).toHaveLength(3);
+  // G8L-33: one banner on the whole map, on the newest building (the highest layout step drawn); the earlier cap of
+  // three, in content order, is gone.
+  test("one pride banner on one map, on a building that flies one", () => {
+    const flying = content.buildingIds.filter((id) => {
+      const b = content.buildingOf(id) as unknown as Building;
+      const last = b?.ladder[b.ladder.length - 1];
+      return b?.banner === true && last !== undefined && last.from.rank <= 10 && !last.from.base;
+    });
+    expect(flying.length).toBeGreaterThan(1);
     const scene = composeScene(maxed, content, { index: "dev", bases: {} });
     const got = scene.layers.objects
       .filter((e) => e.kind === "building")
       .filter((e) => e.slot.some((p) => p.part === "front" && p.visual === "banner"))
       .map((e) => e.configId);
-    expect(got).toHaveLength(3);
-    // objects is depth-ordered since G4-10: which three win is content order, not their place in the layer.
-    expect([...got].sort()).toEqual([...expected].sort());
+    expect(got).toEqual(["champion_arena"]);
+    expect(flying).toContain("champion_arena");
   });
 });
-
-// ---- the box of a non-body part (R-22): the one source png and the app both read
 
 describe("slot part boxes", () => {
   const sceneOf = (level: number, light: "day" | "night") =>

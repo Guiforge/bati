@@ -67,7 +67,7 @@ describe("building stage table (PROMPT.md section 6)", () => {
       "grand",
       "legendary",
       "legendary",
-      "legendary",
+      "mythic",
       "mythic",
     ]);
   });
@@ -89,7 +89,7 @@ describe("building stage table (PROMPT.md section 6)", () => {
       "grand",
       "grand",
       "legendary",
-      "legendary",
+      "mythic",
       "mythic",
     ]);
     expect(f(9, 10)).toBe("mythic"); // own rank past 3 counts as 3

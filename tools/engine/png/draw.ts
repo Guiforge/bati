@@ -30,6 +30,7 @@ import {
   coinFigure,
   coinLook,
   coinRim,
+  coinTickPaths,
   columnShape,
   FOCUS,
   GLOW_BREATH,
@@ -1061,6 +1062,9 @@ function coinIn(
   drawImage(flat, disc, contain(at(d), disc.w, disc.h));
   if (input.light === "night")
     fillPath(flat, coinRim(d), cx - d / 2, cy - d / 2, COIN_RIM.colour, COIN_RIM.alpha);
+  const ticks = coinTickPaths(mark, d);
+  for (const path of [ticks.filled, ticks.hollow])
+    if (path) fillPath(flat, path, cx - d / 2, cy - d / 2, look.ink, 1);
   const { text, size } = coinFigure(mark, d);
   for (const [token, off] of [
     [look.edge, look.dy * d],

@@ -78,7 +78,8 @@ suite is red in many places by design. Section 5 is the list.
 **Marks (as G8L-93 left them, `src/engine/scene/overlay.ts` `markOf`, `coinFigure`, `coinLook`)**
 - Laurel = a completed ladder of any length (3 of 3, 5 of 5, 10 of 10). Plain gold = a ten-rank ladder's last painting
   one short of its top (9 of 10). Everything else iron (`marks/medal-solid.webp`; gold `marks/coin-gold.webp`).
-- Short ladders print "2/3", "4/5" (`PLAQUE.numeral.fraction` 0.44); ten-rank coins print the bare number. Keep and
+- Every coin prints the bare rank at `numeralSize`; a short ladder adds one tick per rank on the ring's lower arc,
+  filled up to the rank (`coinTicks`, owner 2026-11-28, "2/3" was unreadable at one pinch). Keep and
   monument wear none. By night a thin gold100 rim (`COIN_RIM`), nothing by day.
 - Coins: 18 map dp, opacity ramp `PLAQUE.zoom` 1.04 to 1.12 x the level's opening zoom (none at the opening), fade
   under the folded title (`underTitle`, `PLAQUE.under` 0.5), placed by `clearCoin` off other paintings and off the

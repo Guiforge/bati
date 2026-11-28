@@ -147,7 +147,7 @@ export type Entity = {
       stage: string;
       gold?: boolean;
       top?: boolean;
-      /** G8L-93: a short ladder's length (3 or 5), drawn as "rank/of" (overlay.ts coinFigure). */
+      /** G8L-93: a short ladder's length (3 or 5), drawn as ticks on the ring (overlay.ts coinTicks). */
       of?: number;
     };
     a11yDoor?: KindDef["a11yDoor"];

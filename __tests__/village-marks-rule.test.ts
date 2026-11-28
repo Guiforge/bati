@@ -1,7 +1,14 @@
 // G8L-90: the rules of the rank marks: who wears the opening's roof coins, a coin's colour on any ladder; G8L-93: its
 // figure, and the paintings a coin keeps off.
 import { bestOf } from "@/components/village/training";
-import { coinFigure, markOf, numeralSize, paintedAt } from "@/src/engine/scene/overlay";
+import {
+  coinFigure,
+  coinTickPaths,
+  coinTicks,
+  markOf,
+  numeralSize,
+  paintedAt,
+} from "@/src/engine/scene/overlay";
 import { diamondPose } from "@/src/engine/scene/poses";
 import type { Entity } from "@/src/engine/scene/types";
 
@@ -68,12 +75,31 @@ describe("markOf, one colour rule for every ladder", () => {
     });
   });
 
-  test("a short ladder's coin reads as a fraction in smaller figures, a ten-rank one its bare number", () => {
+  test("every coin says its bare rank at numeralSize (owner, 2026-11-28: no fraction)", () => {
     const d = 18;
-    expect(coinFigure(markOf(2, 3, 3), d).text).toBe("2/3");
-    expect(coinFigure(markOf(5, 5, 5), d).text).toBe("5/5");
+    expect(coinFigure(markOf(2, 3, 3), d)).toEqual({ text: "2", size: numeralSize(2, d) });
+    expect(coinFigure(markOf(5, 5, 5), d)).toEqual({ text: "5", size: numeralSize(5, d) });
     expect(coinFigure(markOf(9, 9, 10), d)).toEqual({ text: "9", size: numeralSize(9, d) });
-    expect(coinFigure(markOf(2, 3, 3), d).size).toBeLessThan(numeralSize(10, d));
+  });
+
+  test("a short ladder's length is ticks on the ring, filled up to the rank; none on ten ranks", () => {
+    const d = 18;
+    expect(coinTicks(markOf(2, 3, 3), d).map((t) => t.filled)).toEqual([true, true, false]);
+    expect(coinTicks(markOf(5, 5, 5), d).map((t) => t.filled)).toEqual([
+      true,
+      true,
+      true,
+      true,
+      true,
+    ]);
+    expect(coinTicks(markOf(9, 9, 10), d)).toEqual([]);
+    const t = coinTicks(markOf(2, 3, 3), d);
+    expect(t.every((k) => k.y > d / 2)).toBe(true);
+    // filled from the left end of the arc, hollow ones at the right
+    expect(t.map((k) => k.x)).toEqual([...t.map((k) => k.x)].sort((p, q) => p - q));
+    expect([t[0]?.filled, t[1]?.filled, t[2]?.filled]).toEqual([true, true, false]);
+    expect(coinTickPaths(markOf(5, 5, 5), d).hollow).toBe("");
+    expect(coinTickPaths(markOf(2, 3, 3), d).hollow).not.toBe("");
   });
 });
 

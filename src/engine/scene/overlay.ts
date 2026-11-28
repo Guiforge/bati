@@ -508,8 +508,12 @@ export const PLAQUE = {
   sink: 0.2,
   /** G8L-81 pass 2: a soft drop shadow, an ellipse falling off from its middle, `dy` of `d` under the disc's foot. */
   shadow: { rx: 0.5, ry: 0.17, alpha: 0.55, dy: 0.02 },
-  /** G8L-93: `fraction`, a short ladder's "2/3" (coinFigure). */
-  numeral: { one: 0.6, two: 0.5, fraction: 0.44 },
+  numeral: { one: 0.6, two: 0.5 },
+  /**
+   * Owner, 2026-11-28 (G8L-93 revised): a short ladder's length as ticks on the lower arc of the ring, `r` the tick's
+   * radius, `at` its distance from the middle, `step` the angle between two (degrees), all of the disc's width.
+   */
+  ticks: { r: 0.1, at: 0.36, step: 34 },
   /** The stages a rank earns. */
   stages: ["rough", "solid", "grand", "legendary", "mythic"],
   /**
@@ -553,7 +557,7 @@ export const numeralSize = (rank: number, d: number) =>
  * (G8L-93 put it on every completed ladder, and at 12 six short ones were the loudest marks); a completed short ladder
  * (3 of 3, 5 of 5) and a ten-rank ladder's last painting short of its top (9 of 10, `goldFrom`) are plain gold; iron
  * everywhere else. A gold "3" beside an iron "8" said neither top nor high. A short
- * ladder carries its length (`of`), so its coin reads "2/3" (coinFigure).
+ * ladder carries its length (`of`), so its coin wears one tick per rank (coinTicks).
  */
 export function markOf(rank: number, goldFrom: number, ceiling: number) {
   const done = rank >= ceiling;
@@ -567,13 +571,52 @@ export function markOf(rank: number, goldFrom: number, ceiling: number) {
 }
 
 /**
- * G8L-93: what a coin `d` wide says, and its em: the bare rank on a ten-rank ladder (numeralSize), "rank/ceiling" in
- * smaller figures on a short one (`PLAQUE.numeral.fraction`), in the same coin.
+ * Owner, 2026-11-28: what a coin `d` wide says: the bare rank at numeralSize, short ladder or not (two judges could not
+ * read "2/3" in smaller figures at one pinch; the ladder's length is coinTicks').
  */
 export function coinFigure(mark: { rank: number; of?: number }, d: number) {
-  return mark.of
-    ? { text: `${mark.rank}/${mark.of}`, size: d * PLAQUE.numeral.fraction }
-    : { text: String(mark.rank), size: numeralSize(mark.rank, d) };
+  return { text: String(mark.rank), size: numeralSize(mark.rank, d) };
+}
+
+/**
+ * The ladder's length on a short ladder's coin: one tick per rank along the ring's lower arc, centred under the
+ * numeral, filled up to the current rank. Centres in the disc's own box (0..d); none on a ten-rank ladder.
+ */
+export function coinTicks(mark: { rank: number; of?: number }, d: number) {
+  const n = mark.of ?? 0;
+  const { r, at, step } = PLAQUE.ticks;
+  return Array.from({ length: n }, (_, i) => {
+    const a = ((90 - (i - (n - 1) / 2) * step) * Math.PI) / 180;
+    return {
+      x: round3(d / 2 + at * d * Math.cos(a)),
+      y: round3(d / 2 + at * d * Math.sin(a)),
+      r: round3(r * d),
+      filled: i < mark.rank,
+    };
+  });
+}
+
+/**
+ * coinTicks as two paths (M and L only, for png's flatten, nonzero): the filled ticks' discs, and the hollow ones'
+ * rings (outer circle, inner reversed). Both renderers fill these with the coin's ink.
+ */
+export function coinTickPaths(mark: { rank: number; of?: number }, d: number) {
+  const circle = (c: { x: number; y: number }, r: number, dir: 1 | -1) =>
+    `M${Array.from({ length: 12 }, (_, i) => {
+      const a = (dir * 2 * Math.PI * i) / 12;
+      return `${fmt(c.x + r * Math.cos(a))} ${fmt(c.y + r * Math.sin(a))}`;
+    }).join(" L")} Z`;
+  const ticks = coinTicks(mark, d);
+  return {
+    filled: ticks
+      .filter((t) => t.filled)
+      .map((t) => circle(t, t.r, 1))
+      .join(" "),
+    hollow: ticks
+      .filter((t) => !t.filled)
+      .map((t) => `${circle(t, t.r, 1)} ${circle(t, t.r * 0.5, -1)}`)
+      .join(" "),
+  };
 }
 
 /** G8L-90: under the folded title, a coin whose foot is `foot` screen dp from the map's top, on a map `h` tall whose last `scrim` dp the title's scrim covers: 1 above the scrim, 0 from PLAQUE.under of it deep. */

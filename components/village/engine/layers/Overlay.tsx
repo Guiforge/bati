@@ -24,6 +24,7 @@ import {
   coinFigure,
   coinLook,
   coinRim,
+  coinTickPaths,
   columnShape,
   FOCUS,
   GLOW_ALPHA,
@@ -159,8 +160,8 @@ function Coin({
 }) {
   const { gold, top } = mark;
   const look = coinLook(gold);
-  // G8L-93: a short ladder's "2/3" in smaller figures
   const { text, size } = coinFigure(mark, d);
+  const ticks = coinTickPaths(mark, d);
   // the figures' middle on the disc's: Noto Sans' ascender is 1.069 em, a figure 0.72 em tall on the baseline
   const at = d / 2 + 0.36 * size - 1.069 * size;
   const l = d * MEDAL.laurel;
@@ -178,9 +179,12 @@ function Coin({
         contentFit="contain"
         style={{ position: "absolute", left: 0, top: 0, width: d, height: d }}
       />
-      {light === "night" ? (
+      {light === "night" || mark.of ? (
         <Svg width={d} height={d} style={{ position: "absolute", left: 0, top: 0 }}>
-          <Path d={coinRim(d)} fill={rawColors[COIN_RIM.colour]} fillOpacity={COIN_RIM.alpha} />
+          {light === "night" ? (
+            <Path d={coinRim(d)} fill={rawColors[COIN_RIM.colour]} fillOpacity={COIN_RIM.alpha} />
+          ) : null}
+          <Path d={`${ticks.filled} ${ticks.hollow}`} fill={rawColors[look.ink]} />
         </Svg>
       ) : null}
       <Engraved d={d} gold={gold}>

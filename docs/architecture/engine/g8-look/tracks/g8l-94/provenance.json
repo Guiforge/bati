@@ -1,0 +1,72 @@
+{
+ "/home/guiforge/.cache/bati-art-loop/iso/g8l-94/armory_c0.png": {
+  "model": "gpt-image-2.6-sunburst",
+  "response_model": null,
+  "mask": null,
+  "provider": "OpenAI Images API",
+  "prompt": "Image 1 is a crop of the NIGHT version of a hand-painted open wooden armory shed from an isometric dark-fantasy village game; image 2 is the same crop by day, for what each thing is. Repaint image 1 so the inside of the open doorway is lit low and warm by a small oil lantern hanging out of sight under the roof: soft warm orange light falling on the back wall planks, on the hanging plain round shields (their red as in image 2, nothing painted on them), on the helmets and the swords on the rack, and on the two empty mail armour stands, the light fading into dark warm brown shadow toward the corners and the floor. The light has no visible round shape: no glowing disc, no oval, no bloom, no halo, no lens flare, no white; the brightest paint is a warm orange on the shields' rims and the mail. Everything outside the doorway stays as in image 1: the moonlit blue-grey walls, roof, door, the shields on the outside wall, the ground. Same drawing, same camera, same scale, nothing moved or added. Hand painted and inked like a Belgian comic, thin dark-brown ink lines, nothing 3D-rendered. No text, no letters, no people, no figure, no emblem, no animal. The flat grey background stays flat grey.",
+  "size": "1024x1024",
+  "quality": "high",
+  "inputs": [
+   {
+    "path": "/home/guiforge/.cache/bati-art-loop/iso/g8l-94/armory_in_nuit.png",
+    "sha256": "88b9f38ec782e07f96ea7a84175aef7fb724c1c394dff1c1c500cd95a654a923"
+   },
+   {
+    "path": "/home/guiforge/.cache/bati-art-loop/iso/g8l-94/armory_in_jour.png",
+    "sha256": "88d6c8636aa7bec1421264943c72e69101b799bcaeaab810b8063910303f5772"
+   }
+  ],
+  "tokens": {
+   "input_tokens": 2356,
+   "input_tokens_details": {
+    "image_tokens": 2048,
+    "text_tokens": 308
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 4112
+  },
+  "cost": 0.0707,
+  "session": "g8l-94",
+  "date": "2026-11-28"
+ },
+ "/home/guiforge/.cache/bati-art-loop/iso/g8l-94/armory_c1.png": {
+  "model": "gpt-image-2.6-sunburst",
+  "response_model": null,
+  "mask": null,
+  "provider": "OpenAI Images API",
+  "prompt": "Image 1 is a crop of the NIGHT version of a hand-painted open wooden armory shed from an isometric dark-fantasy village game; image 2 is the same crop by day, for what each thing is. Repaint image 1 so the inside of the open doorway is lit low and warm by a small oil lantern hanging out of sight under the roof: soft warm orange light falling on the back wall planks, on the hanging plain round shields (their red as in image 2, nothing painted on them), on the helmets and the swords on the rack, and on the two empty mail armour stands, the light fading into dark warm brown shadow toward the corners and the floor. The light has no visible round shape: no glowing disc, no oval, no bloom, no halo, no lens flare, no white; the brightest paint is a warm orange on the shields' rims and the mail. Everything outside the doorway stays as in image 1: the moonlit blue-grey walls, roof, door, the shields on the outside wall, the ground. Same drawing, same camera, same scale, nothing moved or added. Hand painted and inked like a Belgian comic, thin dark-brown ink lines, nothing 3D-rendered. No text, no letters, no people, no figure, no emblem, no animal. The flat grey background stays flat grey.",
+  "size": "1024x1024",
+  "quality": "high",
+  "inputs": [
+   {
+    "path": "/home/guiforge/.cache/bati-art-loop/iso/g8l-94/armory_in_nuit.png",
+    "sha256": "88b9f38ec782e07f96ea7a84175aef7fb724c1c394dff1c1c500cd95a654a923"
+   },
+   {
+    "path": "/home/guiforge/.cache/bati-art-loop/iso/g8l-94/armory_in_jour.png",
+    "sha256": "88d6c8636aa7bec1421264943c72e69101b799bcaeaab810b8063910303f5772"
+   }
+  ],
+  "tokens": {
+   "input_tokens": 2356,
+   "input_tokens_details": {
+    "image_tokens": 2048,
+    "text_tokens": 308
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 4112
+  },
+  "cost": 0.0707,
+  "session": "g8l-94",
+  "date": "2026-11-28"
+ }
+}

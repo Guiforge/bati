@@ -139,7 +139,7 @@ export function markerPose(b: Rect, top = b.y): Rect {
 }
 
 /** The pin's drawn box in map dp at the farthest opening zoom (OPENING_FLOOR), where it is largest on the map. */
-function drawnPin(pose: Rect): Rect {
+export function drawnPin(pose: Rect): Rect {
   const k = MARKER_DP / OPENING_FLOOR;
   const foot = pose.y + pose.h - MARKER_GAP_DP / OPENING_FLOOR;
   return { x: pose.x + pose.w / 2 - k / 2, y: foot - k, w: k, h: k };
@@ -177,6 +177,17 @@ export function paintedAt(
   return others.some((o) => (o.kind === "wall" ? onWall(o, x, y) : opaque(o, masks, x, y)));
 }
 
+/**
+ * Owner, 2026-11-28: a ready pin keeps this many screen dp (at the farthest opening, as PIN_CROWD) of every other
+ * pin and medal, not only off their boxes: at 12 with three ready the archery range's pin hung 13 map dp over the
+ * well's medal and read as the well being ready. clearMark slides the pin along its ridge, footPin refuses a spot
+ * that close, and a medal still that close steps aside until the claim (overlayEntities' `kept`).
+ */
+export const PIN_APART = 14 / OPENING_FLOOR;
+
+/** Whether `a` comes within `m` of `b` (m = 0: they overlap). */
+const within = (a: Rect, b: Rect, m: number) =>
+  a.x < b.x + b.w + m && a.x + a.w + m > b.x && a.y < b.y + b.h + m && a.y + a.h + m > b.y;
 const PIN_TRIES = { shift: [0, -0.15, 0.15, -0.3, 0.3] } as const;
 
 /**
@@ -192,15 +203,12 @@ function clearMark(
   masks: MasksOf | undefined,
   poseAt: (b: Rect) => Rect = markerPose,
   drawn: (p: Rect) => Rect = drawnPin,
+  apart = 0,
 ): Rect {
   const others = buildings.filter((b) => b.kind === "building" && b.id !== e.id);
   const cost = (p: Rect) => {
     const d = drawn(p);
-    let hits = placed.some(
-      (q) => d.x < q.x + q.w && d.x + d.w > q.x && d.y < q.y + q.h && d.y + d.h > q.y,
-    )
-      ? 25
-      : 0;
+    let hits = placed.some((q) => within(d, q, apart)) ? 25 : 0;
     for (let i = 0; i < 5; i++)
       for (let j = 0; j < 5; j++) {
         const [x, y] = [d.x + ((i + 0.5) * d.w) / 5, d.y + ((j + 0.5) * d.h) / 5];
@@ -274,9 +282,6 @@ function crowded(e: Entity, pose: Rect, buildings: readonly Entity[], masks: Mas
   const r = PIN_CROWD.dp / OPENING_FLOOR;
   return nearestPainting(others, masks, tipOf(pose), r) <= r;
 }
-
-const overlaps = (a: Rect, b: Rect) =>
-  a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y;
 
 /** A pin whose tip stands on its building's footprint's middle. */
 function footPin(e: Entity): Rect {
@@ -890,7 +895,7 @@ function bodyTop(e: Entity, content: Content, masks: MasksOf | undefined): Rect 
 }
 
 /** A medal's drawn box in map dp at the farthest opening zoom (OPENING_FLOOR): its pose scaled about the stem's foot. */
-function drawnMedal(p: Rect): Rect {
+export function drawnMedal(p: Rect): Rect {
   const k = 1 / OPENING_FLOOR;
   return { x: p.x + (p.w * (1 - k)) / 2, y: p.y + p.h * (1 - k), w: p.w * k, h: p.h * k };
 }
@@ -1042,11 +1047,13 @@ export function overlayEntities(
   const pins = g.ready.map((id) => {
     const e = buildings.find((b) => b.id === entityId("building", id));
     const box = boxOf(id);
-    const pose = e ? clearMark(e, box, buildings, placed, masks) : markerPose(box);
+    const pose = e
+      ? clearMark(e, box, buildings, placed, masks, markerPose, drawnPin, PIN_APART)
+      : markerPose(box);
     // G8L-93: a pin crowded by a neighbour in front or beside points at its own footprint's middle instead, unless a
     // medal or another pin stands there (a covered medal steps aside, and the roof coins would lose one)
     const foot = e && crowded(e, pose, buildings, masks) ? footPin(e) : null;
-    const own = foot && !placed.some((q) => overlaps(drawnPin(foot), q)) ? foot : null;
+    const own = foot && !placed.some((q) => within(drawnPin(foot), q, PIN_APART)) ? foot : null;
     placed.push(drawnPin(own ?? pose));
     return { id, box, pose: own ?? pose, own: own !== null };
   });
@@ -1068,7 +1075,7 @@ export function overlayEntities(
   const kept = marks.filter(
     (m) =>
       m.slot[0]?.visual !== "medal" ||
-      !pins.some(({ pose }) => overlaps(drawnPin(pose), drawnMedal(m.pose))),
+      !pins.some(({ pose }) => within(drawnPin(pose), drawnMedal(m.pose), PIN_APART)),
   );
   return [...kept, ...rings, ...glows, ...columns, ...hammers];
 }

@@ -685,6 +685,24 @@ describe("engine camera opening box", () => {
     expect(levels.filter((n) => frameAt(n).zoom > OPENING_FLOOR)).toEqual([1, 2, 3]);
   });
 
+  // Owner, 2026-11-28 (observatory moved to (-6, 4)): the hull is wider than the screen less two insets at the floor, so
+  // across the inset yields to the width and the spare is shared: the observatory (west) and the watchtower (east)
+  // both whole, the same margin each side, the zoom still the floor.
+  test.each([7, 8, 9, 10, 11, 12])(
+    "level %i: the hull is whole across at the floor, level-margined",
+    (n) => {
+      const f = frameAt(n);
+      const sides = painted(sceneAt(n))
+        .filter((p) => p.id.startsWith("building:"))
+        .map(({ box }) => onScreen(f, box));
+      const left = Math.min(...sides.map((s) => s.l));
+      const right = PHONE_AREA.w - Math.max(...sides.map((s) => s.r));
+      expect(f.zoom).toBe(OPENING_FLOOR);
+      expect(left).toBeGreaterThan(0);
+      expect(left).toBeCloseTo(right, 1);
+    },
+  );
+
   test.each(levels)("level %i: the level's newest earnings are whole inside the band", (n) => {
     const f = frameAt(n);
     const newest = newestOf(n);

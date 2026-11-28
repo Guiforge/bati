@@ -220,12 +220,12 @@ function openingRule(box: Opening, area: Area, band: Band, cap: number): Camera 
 }
 
 /** A view at the opening, in map dp: half its width, half the band's height, the inset of a whole trophy. */
-type View = { hw: number; hb: number; m: number };
+type View = { hw: number; hb: number; m: number; mx: number };
 const E = 1e-6;
 /** Whether `t` is whole at the camera centre x and the band's middle y. */
-const isWhole = (t: Rect, x: number, y: number, { hw, hb, m }: View) =>
-  t.x + t.w - hw + m <= x + E &&
-  x <= t.x + hw - m + E &&
+const isWhole = (t: Rect, x: number, y: number, { hw, hb, m, mx }: View) =>
+  t.x + t.w - hw + mx <= x + E &&
+  x <= t.x + hw - mx + E &&
   t.y + t.h - hb + m <= y + E &&
   y <= t.y + hb - m + E;
 /** Whether `t` is wholly outside the screen across or the band down. */
@@ -250,13 +250,13 @@ function candidates(
   t: Point,
   [ylo, yhi]: Point,
 ) {
-  const { hw, hb, m } = v;
+  const { hw, hb, m, mx } = v;
   const xs = [
     t[0],
     ...edges(
       all.map((r) => [r.x, r.w]),
       hw,
-      m,
+      mx,
     ),
   ];
   const ys = [
@@ -271,8 +271,8 @@ function candidates(
   ];
   const [xa, xb, ya, yb] = must.reduce(
     ([a, b, c, d], r) => [
-      Math.max(a, r.x + r.w - hw + m),
-      Math.min(b, r.x + hw - m),
+      Math.max(a, r.x + r.w - hw + mx),
+      Math.min(b, r.x + hw - mx),
       Math.max(c, r.y + r.h - hb + m),
       Math.min(d, r.y + hb - m),
     ],
@@ -301,9 +301,22 @@ export function openingAt(
 ): { cam: Camera; cuts: number; whole: number } {
   const bandH = Math.max(0, area.h - band.top - band.bottom);
   const heart = box.heart ?? box;
-  const v: View = { hw: area.w / (2 * z), hb: bandH / (2 * z), m: OPENING_INSET / z };
   const trophies = box.trophies ?? [];
   const must = [heart, ...(box.newest ?? [])];
+  // Owner, 2026-11-28 (observatory at (-6, 4)): at the floor, a hull wider than the screen less two insets cannot keep
+  // them, so across the inset yields to the width, the spare shared evenly: nothing cut, none held back to 12 dp.
+  const all = [...trophies, ...must];
+  const hull = Math.max(...all.map((r) => r.x + r.w)) - Math.min(...all.map((r) => r.x));
+  const inset =
+    z <= OPENING_FLOOR + E
+      ? Math.max(0, Math.min(OPENING_INSET, (area.w - hull * z) / 2))
+      : OPENING_INSET;
+  const v: View = {
+    hw: area.w / (2 * z),
+    hb: bandH / (2 * z),
+    m: OPENING_INSET / z,
+    mx: inset / z,
+  };
   // G8L-52: the built extent's middle at the screen's middle across and the band's middle down (G8L-38 put the heart at
   // 58 % of the band, which pushed every level's top trophy against the top scrim and left a dead band above the title)
   const tx = box.x + box.w / 2;

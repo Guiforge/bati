@@ -202,11 +202,13 @@ night by `scripts/bld/relight.py` (or `mon.py` / `keep68.py night`), hand points
 ## 4. Known defects, by layer
 
 **Land**
-- Tournament ground soft at one pinch (x1.3 resample at 2 px per dp): needs a repaint at size (`TOUR_BOX`,
+- Tournament ground repainted at size and irregular flagstones on 10 to 12 (G8L-94, 2026-11-28, commit 094c84680;
+  night only partly looked at). Before: tournament ground soft at one pinch (x1.3 resample at 2 px per dp): needs a repaint at size (`TOUR_BOX`,
   `tracks/g8l-92/land92.py`); a thin yellow-green rim on rails and bales.
 - Levels 7 to 9 pay too little: 8 and 9 are one town under the hero state (one painting changes, G8L-77); the
   tournament ground is small at the frame's edge.
-- Heart lawn still the largest even green; heart's radial day lift (`HEART`) brightens it below-left of the square.
+- Heart props (bench, trough, logs, worn patches) laid on 4 to 12 by G8L-94, but they show at 12 only: at 4 to 11
+  the campfire yard and rampart cover that strip. Heart lawn still the largest even green; heart's radial day lift (`HEART`) brightens it below-left of the square.
 - Star at 12 only light tips (the campfire's yard covers it); flagstones a regular grid at 11 (repaint needed).
 - Keep's earth ring tiled from a small patch; market cart on a smooth inpainted patch; market earth the palest of its
   corner by day; awning colours lose saturation under the day grade.
@@ -226,7 +228,8 @@ night by `scripts/bld/relight.py` (or `mon.py` / `keep68.py night`), hand points
   commit 076a165b2; hand points by eye, smoke and night lights not seen in motion). The windmill's mythic is still
   only degilded.
 - Newer paintings smoother and more gilded than the older inked ones (G8L-59, G8L-67); quarry block the palest thing
-  of its corner; armory `grand.nuit.webp` painted disc wants a repaint; stone piers pale by night.
+  of its corner; armory `grand.nuit.webp` disc repainted as a low lantern light (G8L-94, not relit: `relight.py` would bring the
+  disc back); stone piers pale by night.
 - Breaches noted, not fixed: heroes hall carved beast heads (rough to grand) and atlantes (mythic); tent mythic laurel
   sprays; vocation banners carry the practice emblem (`map/square.json`, `square.ts` `vocation.banner`); the castle
   wall's cat walks the parapet (`life/cat.json`).

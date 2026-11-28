@@ -1,5 +1,4 @@
 // Building entities: the drawn stage, its painting, its pose.
-import type { RanklessId } from "../../../content/village/generated/types";
 import { ART_CELL_PX, artToMap, CELL_DP, project } from "../core/projection";
 import { resolveEffects } from "../effects/resolve";
 import { entityId } from "./ids";
@@ -14,8 +13,9 @@ export type ComposeOptions = {
   index?: ArtIndex;
 };
 
-const RANKLESS: readonly string[] = ["monument", "keep"] satisfies readonly RanklessId[];
-const unbuilt = (id: string, rank: number) => rank < 1 && !RANKLESS.includes(id);
+/** A ranked building not built yet: listed in `drawn` at rank 0. A rankless one (the monument, the keep) is never listed. */
+const unbuilt = (drawn: SceneInput["drawn"], id: string) =>
+  (drawn as Record<string, number>)[id] === 0;
 const flies = (p: SlotPart) => p.part === "front" && p.visual === "banner";
 /** G8L-33: one banner, on the newest building (the highest layout step among those drawn, content order on a tie);
  * when the newest flies none, none flies. */
@@ -116,12 +116,12 @@ export function buildingEntities(
 ): Entity[] {
   const out: Entity[] = [];
   const presets = content.effectsConfig();
-  // Only the buildings drawn at this level load their module: a ranked one at rank 0 is skipped before its
-  // module is asked for; the rankless crowned ones (the monument, the keep) always load, a crown stands at any rank.
+  // Only the buildings drawn at this level load their module: a ranked one listed at rank 0 is skipped before
+  // its module is asked for; the rankless crowned ones (the monument, the keep) always load, a crown stands at any rank.
   for (const id of content.buildingIds) {
     const rank = input.drawn[id as BuildingId] ?? 0; // undefined for a rankless one (the monument)
-    // shortcut: the two crowned ids are listed by hand (RanklessId is a type), a third needs its id here.
-    if (unbuilt(id, rank)) continue;
+    // shortcut: an input that leaves an unbuilt ranked id out of `drawn` loads its module, then skips it below.
+    if (unbuilt(input.drawn, id)) continue;
     const side = input.light === "night" ? "night" : "day";
     const base = options.bases?.[id as BuildingId] ?? 0;
     const shown = shownStage(content.buildingOf(id), rank, base, input, options);

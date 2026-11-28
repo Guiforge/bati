@@ -488,7 +488,7 @@ export function levelPieces(
   }));
 }
 
-const PIECE_KINDS = new Set<string>(["building", "wall", "decor", "statue", "monument", "trophy"]);
+const PIECE_KINDS = new Set<string>(["building", "wall", "decor", "statue", "trophy"]);
 
 /** One entity's part in a level: its delay on the ritual's clock, its kind, and its puffs' size. */
 type LevelStart = { delay: number; kind: RitualKind; grow: number };

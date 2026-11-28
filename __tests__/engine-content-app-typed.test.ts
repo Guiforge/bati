@@ -360,7 +360,12 @@ describe("building config leaves the eager index", () => {
         return node.buildingOf(id);
       },
     };
-    const input = make();
+    // The app lists every ranked building in `drawn`, an unbuilt one at 0; the rankless crowned ones are never listed.
+    const made = make();
+    const listed = Object.fromEntries(
+      node.buildingIds.filter((id) => node.buildingOf(id).ladder.length > 0).map((id) => [id, 0]),
+    );
+    const input = { ...made, drawn: { ...listed, ...made.drawn } } as SceneInput;
     draw(spy, input);
     const drawn = Object.entries(input.drawn)
       .filter(([, rank]) => (rank ?? 0) >= 1)

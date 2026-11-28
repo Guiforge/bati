@@ -24,7 +24,8 @@ function trial(i: number, animals: readonly Cell[] = []) {
 const plotCells = (): Set<string> => {
   const { layout } = content.mapAt(12);
   const out = new Set<string>();
-  for (const id of ids) {
+  // every building of the content: the monument and the keep have a plot and no layout step (G8L-48, G8L-68)
+  for (const id of content.buildingIds) {
     const p = layout.plots[id];
     const fp = content.footprints[id];
     if (!p || !fp) continue;

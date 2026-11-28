@@ -68,5 +68,191 @@
   "cost": 0.0707,
   "session": "g8l-94",
   "date": "2026-11-28"
+ },
+ "/home/guiforge/.cache/bati-art-loop/iso/g8l-94/heart_c0.png": {
+  "model": "gpt-image-2.6-sunburst",
+  "response_model": null,
+  "mask": null,
+  "provider": "OpenAI Images API",
+  "prompt": "Image 1 is the heart of a small walled town seen from above at an angle: a round paved square with a star, paved streets leaving it, and a patch of lawn below the square, between the two lower streets. The town's rampart stands over the lower part of that lawn, so only the band of lawn just below the square's rim is seen. In that band, close under the square's lower rim, the townsfolk have set a few small low things, each with a short soft shadow toward the lower right: a plain wooden bench facing the square, a long low stone water trough with dark water, a small stack of split logs, and a few worn bare patches and darker tufts in the grass round them where people walk. Each is small, plain and low, about the width of a street, simpler than any building. Every street, the square, the star, the beaten path and the grass elsewhere stay as they are. Plain wood and stone only. No person, no animal, no flag, no banner, no sign, no text, no emblem. Same camera, scale, framing and soft light from the upper left; the same muted, low-contrast palette; hand-painted gouache in the manner of a Franco-Belgian comic background, seen from above at an angle (isometric), everything small and far away.",
+  "size": "1536x928",
+  "quality": "high",
+  "inputs": [
+   {
+    "path": "/home/guiforge/.cache/bati-art-loop/iso/g8l-94/heart_in.png",
+    "sha256": "d0dbb2343f5b9e8205021601c61b0c1795e31b70a212c59db07e392b4b95ef2c"
+   }
+  ],
+  "tokens": {
+   "input_tokens": 1686,
+   "input_tokens_details": {
+    "image_tokens": 1392,
+    "text_tokens": 294
+   },
+   "output_tokens": 1193,
+   "output_tokens_details": {
+    "image_tokens": 1193,
+    "text_tokens": 0
+   },
+   "total_tokens": 2879
+  },
+  "cost": 0.0484,
+  "session": "g8l-94",
+  "date": "2026-11-28"
+ },
+ "/home/guiforge/.cache/bati-art-loop/iso/g8l-94/heart_c1.png": {
+  "model": "gpt-image-2.6-sunburst",
+  "response_model": null,
+  "mask": null,
+  "provider": "OpenAI Images API",
+  "prompt": "Image 1 is the heart of a small walled town seen from above at an angle: a round paved square with a star, paved streets leaving it, and a patch of lawn below the square, between the two lower streets. The town's rampart stands over the lower part of that lawn, so only the band of lawn just below the square's rim is seen. In that band, close under the square's lower rim, the townsfolk have set a few small low things, each with a short soft shadow toward the lower right: a plain wooden bench facing the square, a long low stone water trough with dark water, a small stack of split logs, and a few worn bare patches and darker tufts in the grass round them where people walk. Each is small, plain and low, about the width of a street, simpler than any building. Every street, the square, the star, the beaten path and the grass elsewhere stay as they are. Plain wood and stone only. No person, no animal, no flag, no banner, no sign, no text, no emblem. Same camera, scale, framing and soft light from the upper left; the same muted, low-contrast palette; hand-painted gouache in the manner of a Franco-Belgian comic background, seen from above at an angle (isometric), everything small and far away.",
+  "size": "1536x928",
+  "quality": "high",
+  "inputs": [
+   {
+    "path": "/home/guiforge/.cache/bati-art-loop/iso/g8l-94/heart_in.png",
+    "sha256": "d0dbb2343f5b9e8205021601c61b0c1795e31b70a212c59db07e392b4b95ef2c"
+   }
+  ],
+  "tokens": {
+   "input_tokens": 1686,
+   "input_tokens_details": {
+    "image_tokens": 1392,
+    "text_tokens": 294
+   },
+   "output_tokens": 1193,
+   "output_tokens_details": {
+    "image_tokens": 1193,
+    "text_tokens": 0
+   },
+   "total_tokens": 2879
+  },
+  "cost": 0.0484,
+  "session": "g8l-94",
+  "date": "2026-11-28"
+ },
+ "/home/guiforge/.cache/bati-art-loop/iso/g8l-94/tour_c0.png": {
+  "model": "gpt-image-2.6-sunburst",
+  "response_model": null,
+  "mask": null,
+  "provider": "OpenAI Images API",
+  "prompt": "Image 1 is a small tournament ground on a meadow outside a walled town, seen from above at an angle (isometric), with a soft, blurry, enlarged look. Repaint it SHARP and finely detailed at this size, keeping every thing exactly where it is, with the same size, shape, colours and layout: the long fenced tilting list running diagonally with its trodden pale ochre sand, its two low rails of dark weathered wood with crisp thin posts and the tilt barrier down the middle; the two low square pavilions at its upper end, one faded madder red and one warm cream; the cream pavilion at its lower right corner; the golden straw hay bales with tied cords and dark shaded sides; the wooden bench stand; the weapon rack; the row of thin wooden poles with small plain pennants in faded red, ochre and slate blue. Every edge is a thin broken dark-brown ink line; wood is brown and grey, straw is warm gold, grass round them is the same muted dark green as now, with no pale or yellow-green outline round any rail, bale or tent. Plain cloth only, aucun animal ni embl\u00e8me, tissu uni: no crest, no animal, no emblem, no badge, no stripe, no sign, no text. No person, no horse. The grass, the stream, the stones and everything outside the tournament ground stay as they are; flat magenta stays flat magenta. Hand-painted gouache in the manner of a Franco-Belgian comic background, soft light from the upper left, muted low-contrast palette.",
+  "size": "1104x1104",
+  "quality": "high",
+  "inputs": [
+   {
+    "path": "/home/guiforge/.cache/bati-art-loop/iso/g8l-94/tour_in.png",
+    "sha256": "f9f56fa13be6ee73889c77b0a7c0defe9c5f764dadc5495960e54fbc35049429"
+   }
+  ],
+  "tokens": {
+   "input_tokens": 1570,
+   "input_tokens_details": {
+    "image_tokens": 1225,
+    "text_tokens": 345
+   },
+   "output_tokens": 1855,
+   "output_tokens_details": {
+    "image_tokens": 1855,
+    "text_tokens": 0
+   },
+   "total_tokens": 3425
+  },
+  "cost": 0.0672,
+  "session": "g8l-94",
+  "date": "2026-11-28"
+ },
+ "/home/guiforge/.cache/bati-art-loop/iso/g8l-94/tour_c1.png": {
+  "model": "gpt-image-2.6-sunburst",
+  "response_model": null,
+  "mask": null,
+  "provider": "OpenAI Images API",
+  "prompt": "Image 1 is a small tournament ground on a meadow outside a walled town, seen from above at an angle (isometric), with a soft, blurry, enlarged look. Repaint it SHARP and finely detailed at this size, keeping every thing exactly where it is, with the same size, shape, colours and layout: the long fenced tilting list running diagonally with its trodden pale ochre sand, its two low rails of dark weathered wood with crisp thin posts and the tilt barrier down the middle; the two low square pavilions at its upper end, one faded madder red and one warm cream; the cream pavilion at its lower right corner; the golden straw hay bales with tied cords and dark shaded sides; the wooden bench stand; the weapon rack; the row of thin wooden poles with small plain pennants in faded red, ochre and slate blue. Every edge is a thin broken dark-brown ink line; wood is brown and grey, straw is warm gold, grass round them is the same muted dark green as now, with no pale or yellow-green outline round any rail, bale or tent. Plain cloth only, aucun animal ni embl\u00e8me, tissu uni: no crest, no animal, no emblem, no badge, no stripe, no sign, no text. No person, no horse. The grass, the stream, the stones and everything outside the tournament ground stay as they are; flat magenta stays flat magenta. Hand-painted gouache in the manner of a Franco-Belgian comic background, soft light from the upper left, muted low-contrast palette.",
+  "size": "1104x1104",
+  "quality": "high",
+  "inputs": [
+   {
+    "path": "/home/guiforge/.cache/bati-art-loop/iso/g8l-94/tour_in.png",
+    "sha256": "f9f56fa13be6ee73889c77b0a7c0defe9c5f764dadc5495960e54fbc35049429"
+   }
+  ],
+  "tokens": {
+   "input_tokens": 1570,
+   "input_tokens_details": {
+    "image_tokens": 1225,
+    "text_tokens": 345
+   },
+   "output_tokens": 1855,
+   "output_tokens_details": {
+    "image_tokens": 1855,
+    "text_tokens": 0
+   },
+   "total_tokens": 3425
+  },
+  "cost": 0.0672,
+  "session": "g8l-94",
+  "date": "2026-11-28"
+ },
+ "/home/guiforge/.cache/bati-art-loop/iso/g8l-94/flags_c0.png": {
+  "model": "gpt-image-2.6-sunburst",
+  "response_model": null,
+  "mask": null,
+  "provider": "OpenAI Images API",
+  "prompt": "Image 1 is the heart of a small walled town seen from above at an angle (isometric): grass, a stream, a round paved square, and streets paved with flagstones. Repaint ONLY the paving of the straight streets as old hand-laid flagstones: irregular stones of different sizes and shapes, some long, some nearly square, a few cracked or with a chipped corner, laid in uneven staggered courses with dark narrow joints, warm grey and buff stone with a little variation from stone to stone, worn smooth in the middle of the street, moss and grass in some joints along the edges, and an uneven line of kerb stones at each edge. Each street keeps exactly its course, its width, its corners and its junctions. The round square with its concentric rings, the grass, the stream, the flowers and the stones stay exactly as they are. Same camera, scale and soft light from the upper left; the same muted, low-contrast palette; hand-painted gouache in the manner of a Franco-Belgian comic background, thin broken dark ink lines. No person, no object, no sign, no text.",
+  "size": "1536x1024",
+  "quality": "high",
+  "inputs": [
+   {
+    "path": "/home/guiforge/.cache/bati-art-loop/iso/g8l-94/flags_in.png",
+    "sha256": "95e0339700e869cc2d2a354f08304f9029214f5a6a4f23d5780db428d600e4f5"
+   }
+  ],
+  "tokens": {
+   "input_tokens": 1787,
+   "input_tokens_details": {
+    "image_tokens": 1536,
+    "text_tokens": 251
+   },
+   "output_tokens": 1372,
+   "output_tokens_details": {
+    "image_tokens": 1372,
+    "text_tokens": 0
+   },
+   "total_tokens": 3159
+  },
+  "cost": 0.0548,
+  "session": "g8l-94",
+  "date": "2026-11-28"
+ },
+ "/home/guiforge/.cache/bati-art-loop/iso/g8l-94/flags_c1.png": {
+  "model": "gpt-image-2.6-sunburst",
+  "response_model": null,
+  "mask": null,
+  "provider": "OpenAI Images API",
+  "prompt": "Image 1 is the heart of a small walled town seen from above at an angle (isometric): grass, a stream, a round paved square, and streets paved with flagstones. Repaint ONLY the paving of the straight streets as old hand-laid flagstones: irregular stones of different sizes and shapes, some long, some nearly square, a few cracked or with a chipped corner, laid in uneven staggered courses with dark narrow joints, warm grey and buff stone with a little variation from stone to stone, worn smooth in the middle of the street, moss and grass in some joints along the edges, and an uneven line of kerb stones at each edge. Each street keeps exactly its course, its width, its corners and its junctions. The round square with its concentric rings, the grass, the stream, the flowers and the stones stay exactly as they are. Same camera, scale and soft light from the upper left; the same muted, low-contrast palette; hand-painted gouache in the manner of a Franco-Belgian comic background, thin broken dark ink lines. No person, no object, no sign, no text.",
+  "size": "1536x1024",
+  "quality": "high",
+  "inputs": [
+   {
+    "path": "/home/guiforge/.cache/bati-art-loop/iso/g8l-94/flags_in.png",
+    "sha256": "95e0339700e869cc2d2a354f08304f9029214f5a6a4f23d5780db428d600e4f5"
+   }
+  ],
+  "tokens": {
+   "input_tokens": 1787,
+   "input_tokens_details": {
+    "image_tokens": 1536,
+    "text_tokens": 251
+   },
+   "output_tokens": 1372,
+   "output_tokens_details": {
+    "image_tokens": 1372,
+    "text_tokens": 0
+   },
+   "total_tokens": 3159
+  },
+  "cost": 0.0548,
+  "session": "g8l-94",
+  "date": "2026-11-28"
  }
 }

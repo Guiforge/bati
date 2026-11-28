@@ -4286,7 +4286,7 @@ export const map: MapContent = {
       high_road: [18, 17],
       keep: [15, 19],
       monument: [10, 18],
-      observatory: [-6, 3],
+      observatory: [-6, 4],
       quarry: [6, -1],
       tent: [3, 8],
       training_dummy: [4, 1],

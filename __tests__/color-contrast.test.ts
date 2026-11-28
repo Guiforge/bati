@@ -90,6 +90,8 @@ const ACCENT_TOKENS = [
   "error",
   "danger",
   "resourceFire",
+  // The summit bar of the village panel (G8L-81): a full gold bar, 5.6:1 on `surface`, never text.
+  "gold600",
   // The crest's animal fills: shapes under a `bgDark` ink glyph, never text (their ink is measured below).
   ...ANIMAL_FILLS,
 ] as const;

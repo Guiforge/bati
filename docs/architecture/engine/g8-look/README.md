@@ -222,8 +222,9 @@ night by `scripts/bld/relight.py` (or `mon.py` / `keep68.py night`), hand points
   (`size` 29, last row 19), and stills of (14, 19) and (16, 19) did not take it off the wall.
 - Monument changes identity 10 to 12 (white plinth and sword, red veil, bronze hero): the face and folds of 12 are a
   repaint, not G8L-59's file; still the largest thing on the front edge.
-- Top stages are toned-down copies, not prouder buildings: farm, barn, windmill mythic degilded only; fountain mythic a
-  flat basin; `tracks/g8l-85/top85.py` holds the three briefs, blocked on credit.
+- Top stages: farm, barn and fountain mythic repainted as new buildings on 2026-11-28 (`top85.py`, c0 each, $0.36,
+  commit 076a165b2; hand points by eye, smoke and night lights not seen in motion). The windmill's mythic is still
+  only degilded.
 - Newer paintings smoother and more gilded than the older inked ones (G8L-59, G8L-67); quarry block the palest thing
   of its corner; armory `grand.nuit.webp` painted disc wants a repaint; stone piers pale by night.
 - Breaches noted, not fixed: heroes hall carved beast heads (rough to grand) and atlantes (mythic); tent mythic laurel

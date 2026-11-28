@@ -461,6 +461,19 @@ full suite through `heavy.sh` on the current LTS, and read `Test Suites:` throug
 
 ## 6. Never verified
 
+**Emulator smoke run, 2026-11-28** (dev build, API 35 `bati-bench` and API 28 `rec-api28`, hero seeded by the `/dev`
+screen at village levels 1 and 12; captures in `~/.cache/bati-engine/emu-smoke/`). No app crash, no red box; pinch,
+tap to sheet and night work. Found:
+- **Ground tile seams**: hard straight edges where two baked ground tiles differ in tone, on both APIs, worst at night
+  (level 1: top meadow, a zoomed column). The still tool has none. Not diagnosed.
+- Below API 29: a selection dims everything else to near black and the gold halo is missing (blend mode, expected).
+- A plain coin's numeral sits about 2 px low on API 28; a fraction coin's figures touch the rim after a pinch
+  (superseded by the coin ticks decision of the same day).
+- Stair-stepped ground edge on the level 12 archery range, a hard edge on the level 1 tent's yard at night.
+- First launch over an old dev database: `healthExport.sync` "no such table: user_preferences" toast before the
+  migrations finish. Dev-client reload crash (`App react context shouldn't be created before`) is dev tooling.
+
+
 Nothing below was run; each is a device, full-suite or perf question.
 - Full jest suite since wave 7 (only the four copy suites, `village-marks-rule`, `village-walk-clamp` and a few touched
   suites ran); Maestro flows; `scripts/upgrade-check.sh`.

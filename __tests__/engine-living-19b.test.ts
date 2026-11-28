@@ -21,13 +21,18 @@ const inside = (poly: readonly P[], [x, y]: P) => {
 };
 
 // wave 6: the stream's vector flow (Flow.tsx) is taken out, the stream stays baked; moving water comes back as a painted raster
+// PARKED.effects (parked.ts) takes the vector falls out of the scene: the high road's entries stay in its content, the
+// scene seats none, and the look table still holds the falls' motion.
 describe("the high road's falls", () => {
-  test("foam slides down the mythic falls, glints on the pool", () => {
+  test("the mythic falls are parked, the pool has no glints, the falls' look still slides down", () => {
     const road = Object.values(sceneOf({ n: 12, light: "day", quality: "standard", day: 1 }).layers)
       .flat()
       .find((e) => e.kind === "building" && e.configId === "high_road");
     const uses = (road?.traits.effects ?? []).map((c) => c.use);
-    expect(uses.filter((u) => u === "falls")).toHaveLength(4);
+    expect(uses.filter((u) => u === "falls")).toHaveLength(0);
+    expect(content.buildingOf("high_road").effects.filter((e) => e.use === "falls")).toHaveLength(
+      2,
+    );
     // G8L-19c: the pool's glints were code-drawn dots (WOW-CHECKLIST rule 2)
     expect(uses).not.toContain("drops");
     const fall = PARTICLE_LOOKS.falls;
@@ -36,30 +41,17 @@ describe("the high road's falls", () => {
   });
 });
 
+// The hamlet's houses are parked with their cottage smoke (PARKED.districts, parked.ts): no decor smokes, at any level.
 describe("scenery smoke", () => {
   const smoking = (n: number) =>
-    sceneOf({ n, light: "day", quality: "standard", day: 1 }).layers.objects.filter(
-      (e) => e.kind === "decor" && (e.traits.effects ?? []).length > 0,
+    sceneOf({ n, light: "day", quality: "standard", day: 1 }).layers.objects.filter((e) =>
+      (e.traits.effects ?? []).some((c) => c.use === "smoke.cottage"),
     );
-  test("a few houses smoke, one more every four levels, thinner than the forge, and the wave seats them", () => {
-    expect(smoking(1).length).toBeLessThanOrEqual(1);
-    expect(smoking(12).length).toBeGreaterThan(smoking(1).length);
-    const presets = content.effectsConfig() as Record<string, { size?: number; count?: number }>;
-    const forge = content.buildingOf("forge").effects.find((e) => e.use === "smoke.forge");
-    for (const e of smoking(12))
-      for (const c of e.traits.effects ?? []) {
-        expect(c.use).toBe("smoke.cottage");
-        expect(c.count ?? 0).toBeLessThan(forge?.count ?? 0);
-        expect(presets["smoke.cottage"]?.size ?? 0).toBeLessThan(
-          presets["smoke.chimney"]?.size ?? 0,
-        );
-      }
-    const seated = new Set(appWave(12, "day").effectsOn.map((f) => f.id));
-    expect(
-      smoking(12)
-        .flatMap((e) => e.traits.effects ?? [])
-        .every((c) => seated.has(c.id)),
-    ).toBe(true);
+  test("no house smokes while the districts are parked, and the cottage smoke stays thinner than the chimney's", () => {
+    expect(smoking(1)).toEqual([]);
+    expect(smoking(12)).toEqual([]);
+    const presets = content.effectsConfig() as Record<string, { size?: number }>;
+    expect(presets["smoke.cottage"]?.size ?? 0).toBeLessThan(presets["smoke.chimney"]?.size ?? 0);
   });
 });
 
@@ -74,8 +66,10 @@ describe("villagers", () => {
       for (const s of Object.values(a.sheets)) expect(s.production).toBe(true);
   });
 
-  // G8L-19c, WOW-CHECKLIST rule 5: nobody walks until a painted walk cycle convinces (6 walked at standard before)
-  test("nobody walks: at level 12 by day every villager stands at its post", () => {
-    expect(appWave(12, "day").walkers).toEqual([]);
+  // G8L-49 brought the walkers back (G8L-19c had stopped them): standard sends at most three a wave, level 12 sends them.
+  test("walkers: at level 12 by day a wave sends some, at most walkersPerWave of standard", () => {
+    const walkers = appWave(12, "day").walkers;
+    expect(walkers.length).toBeGreaterThan(0);
+    expect(walkers.length).toBeLessThanOrEqual(content.mapMeta.quality.standard.walkersPerWave);
   });
 });

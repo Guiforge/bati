@@ -45,10 +45,13 @@ describe("painted smoke and flames", () => {
 });
 
 describe("nothing slides (WOW-CHECKLIST rule 5)", () => {
-  test("no trader walks, no animal leaves its spot, and the night has no firefly dots", () => {
+  // G8L-49 brought the traders' walks back, capped at walkersPerWave; animals still stay put.
+  test("no animal leaves its spot, walkers stay under the cap, and the night has no firefly dots", () => {
     for (const n of [1, 6, 12]) {
       const day = appWave(n, "day");
-      expect(day.walkers).toEqual([]);
+      expect(day.walkers.length).toBeLessThanOrEqual(
+        content.mapMeta.quality.standard.walkersPerWave,
+      );
       for (const a of day.actors.filter((x) => x.kind === "animal"))
         for (const s of a.segments) expect(s.to).toEqual(s.from);
       expect(appWave(n, "night").actors.filter((a) => a.configId === "fireflies")).toEqual([]);

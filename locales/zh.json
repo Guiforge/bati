@@ -1453,7 +1453,6 @@
     "detail_recent_title": "把它垫高的训练",
     "detail_recent_units": "{{volume}} 次",
     "detail_exercises_title": "你为它做过的动作",
-    "silhouette_a11y": "你的{{name}}的下一阶段",
     "follows": "跟随 {{building}}",
     "follows_a11y": "跟随 {{building}}，查看",
     "open_session_a11y": "在日志中打开这次训练：{{what}}",

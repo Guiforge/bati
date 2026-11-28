@@ -460,9 +460,8 @@ describe.each([
       expect(scene.queryByTestId("village-claim")).toBeNull();
     });
 
-    it("a tap on the statue opens the crest sheet, a tap on nothing closes the bubble", async () => {
+    it("a tap on nothing closes the bubble", async () => {
       mockScene([campfire, forgeUp]);
-      jest.spyOn(crestDb, "getCrest").mockResolvedValue(BEAR);
       jest.spyOn(village, "getClaimedStages").mockResolvedValue({ forge: 2 });
       // Text at 100 %: the docked panel, which leaves when closed (the 200 % sheet holds its words as it slides shut).
       Dimensions.set({ window: { ...portrait, fontScale: 1 } });
@@ -472,10 +471,6 @@ describe.each([
       expect(await scene.findByTestId("iso-bulle-nom")).toBeTruthy();
       await act(async () => last()?.onTap?.(null));
       expect(scene.queryByTestId("iso-bulle-nom", { includeHiddenElements: true })).toBeNull();
-      await act(async () =>
-        last()?.onTap?.({ kind: "statue", ownerId: entityId("statue", "crest") }),
-      );
-      expect(await scene.findByText("Why the Bear?")).toBeTruthy();
     });
 
     // Was: the outside tap asked the map's hit test (`viseur`) what lay there. The map owns its hit

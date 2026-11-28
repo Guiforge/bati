@@ -1663,7 +1663,6 @@
     "detail_recent_title": "Einheiten, die es wachsen ließen",
     "detail_recent_units": "{{volume}} Wdh.",
     "detail_exercises_title": "Übungen, die du dafür gemacht hast",
-    "silhouette_a11y": "Die nächste Stufe deines Gebäudes {{name}}",
     "follows": "Folgt dem Gebäude {{building}}",
     "follows_a11y": "Folgt dem Gebäude {{building}}, anzeigen",
     "open_session_a11y": "Im Journal öffnen: {{what}}",

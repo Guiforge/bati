@@ -1663,7 +1663,6 @@
     "detail_recent_title": "Sessions that raised it",
     "detail_recent_units": "{{volume}} reps",
     "detail_exercises_title": "Movements you did for it",
-    "silhouette_a11y": "The next stage of your {{name}}",
     "follows": "Follows the {{building}}",
     "follows_a11y": "Follows the {{building}}, show it",
     "open_session_a11y": "Open in the Journal: {{what}}",

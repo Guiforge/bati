@@ -713,7 +713,7 @@ export function VillageScene({ iso = INTEGRATION }: { iso?: boolean } = {}) {
     setCrestView("why");
   };
   // The one tap handler: the map's own taps, and a list row or the end of a session as if tapped.
-  // A building opens its bubble (no anchor: the map owns its hit test), the statue the crest sheet.
+  // A building opens its bubble (no anchor: the map owns its hit test); the statue has no door, so no tap reaches it.
   const onTap = (target: PickTarget | null, anchor?: readonly [number, number]) => {
     const owner = target ? parseEntityId(target.ownerId) : null;
     if ((target?.kind === "trader" || target?.kind === "inhabitant") && owner && anchor) {
@@ -749,8 +749,7 @@ export function VillageScene({ iso = INTEGRATION }: { iso?: boolean } = {}) {
     } else if (target?.kind === "building" && owner) {
       haptics.selection();
       setBulle(owner.configId as BuildingCode);
-    } else if (target?.kind === "statue") openCrestWhy();
-    else setBulle(null);
+    } else setBulle(null);
   };
 
   // The end of a session (G8): the panel opens by itself, only if nothing else is up by then; the

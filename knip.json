@@ -8,23 +8,22 @@
     "__mocks__/**/*.{ts,tsx}",
     "plugins/*.js",
     "scripts/atelier/web/*.{ts,tsx}",
-    "tools/engine/cli.ts",
-    "tools/engine/content-main.ts",
     "content/village/generated/index.node.ts",
     "content/village/generated/index.app.ts",
-    "content/village/generated/index.dev.ts",
     "scripts/growth/masses.ts",
-    "scripts/layout/chemins.ts"
+    "scripts/layout/chemins.ts",
+    "tools/engine/bake-ground-worker.ts"
   ],
-  "project": ["**/*.{ts,tsx}", "!.design-sync/**", "!scripts/atelier/web/**"],
+  "project": [
+    "**/*.{ts,tsx}",
+    "!.design-sync/**",
+    "!scripts/atelier/web/**",
+    "!docs/architecture/engine/g8-look/tracks/**"
+  ],
   "ignoreDependencies": [
     "expo-dev-client",
     "expo-updates",
-    "babel-plugin-transform-remove-console",
-    "fast-check",
-    "pngjs",
-    "@jsquash/webp",
-    "playwright-core"
+    "babel-plugin-transform-remove-console"
   ],
   "ignoreBinaries": ["xmllint", "openssl"],
   "ignoreExportsUsedInFile": true,

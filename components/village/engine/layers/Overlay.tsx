@@ -1,5 +1,5 @@
 import { Image } from "expo-image";
-import type { ReactNode } from "react";
+import type { ComponentProps, ReactNode } from "react";
 import { Text, View } from "react-native";
 import Animated, { type SharedValue, useAnimatedStyle } from "react-native-reanimated";
 import Svg, {
@@ -46,6 +46,8 @@ import {
   RING,
   ringStrokes,
   type Selection,
+  ticksReach,
+  ticksShown,
   underTitle,
 } from "@/src/engine/scene/overlay";
 import type { Entity, Scene } from "@/src/engine/scene/types";
@@ -153,10 +155,13 @@ function Coin({
   d,
   mark,
   light,
+  tickStyle,
 }: {
   d: number;
   mark: NonNullable<Entity["traits"]["mark"]>;
   light: "day" | "night";
+  /** The ticks' opacity (Plaque: gone when the coin is drawn too small, ticksShown); absent: always shown. */
+  tickStyle?: ComponentProps<typeof Animated.View>["style"];
 }) {
   const { gold, top } = mark;
   const look = coinLook(gold);
@@ -179,13 +184,24 @@ function Coin({
         contentFit="contain"
         style={{ position: "absolute", left: 0, top: 0, width: d, height: d }}
       />
-      {light === "night" || mark.of ? (
+      {light === "night" ? (
         <Svg width={d} height={d} style={{ position: "absolute", left: 0, top: 0 }}>
-          {light === "night" ? (
-            <Path d={coinRim(d)} fill={rawColors[COIN_RIM.colour]} fillOpacity={COIN_RIM.alpha} />
-          ) : null}
-          <Path d={`${ticks.filled} ${ticks.hollow}`} fill={rawColors[look.ink]} />
+          <Path d={coinRim(d)} fill={rawColors[COIN_RIM.colour]} fillOpacity={COIN_RIM.alpha} />
         </Svg>
+      ) : null}
+      {mark.of ? (
+        <Animated.View
+          pointerEvents="none"
+          style={[
+            { position: "absolute", left: 0, top: 0, width: d, height: ticksReach(d) },
+            tickStyle,
+          ]}
+        >
+          <Svg width={d} height={ticksReach(d)}>
+            <Path d={ticks.halo} fill={rawColors.isoInk} fillOpacity={0.7} />
+            <Path d={`${ticks.filled} ${ticks.hollow}`} fill={rawColors.gold100} />
+          </Svg>
+        </Animated.View>
       ) : null}
       <Engraved d={d} gold={gold}>
         {(colour) => (
@@ -236,6 +252,10 @@ function Plaque({
       c && under ? underTitle(c.zoom * (y + h - c.y) + under.h / 2, under.h, under.scrim) : 1;
     return { opacity: o };
   });
+  // one animated style a coin, not a tick: the ticks go as a group under ticksShown's size
+  const tickStyle = useAnimatedStyle(() => ({
+    opacity: ticksShown((camera?.get().zoom ?? 1) * w) ? 1 : 0,
+  }));
   const mark = entity.traits.mark;
   if (!mark) return null;
   const { shadow } = PLAQUE;
@@ -266,7 +286,7 @@ function Plaque({
           fill={`url(#${sid})`}
         />
       </Svg>
-      <Coin d={w} mark={mark} light={light} />
+      <Coin d={w} mark={mark} light={light} tickStyle={tickStyle} />
     </Animated.View>
   );
 }

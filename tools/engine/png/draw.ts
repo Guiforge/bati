@@ -51,6 +51,8 @@ import {
   SELECT,
   SELECTED_RIM,
   stopsAt,
+  ticksReach,
+  ticksShown,
   underTitle,
 } from "@/src/engine/scene/overlay";
 import type { Entity, Scene } from "@/src/engine/scene/types";
@@ -1052,6 +1054,7 @@ function coinIn(
   cy: number,
   d: number,
   input: PngInput,
+  screen = Number.POSITIVE_INFINITY,
 ): boolean {
   const look = coinLook(mark.gold);
   const disc = input.markArt?.(look.art);
@@ -1062,9 +1065,13 @@ function coinIn(
   drawImage(flat, disc, contain(at(d), disc.w, disc.h));
   if (input.light === "night")
     fillPath(flat, coinRim(d), cx - d / 2, cy - d / 2, COIN_RIM.colour, COIN_RIM.alpha);
-  const ticks = coinTickPaths(mark, d);
-  for (const path of [ticks.filled, ticks.hollow])
-    if (path) fillPath(flat, path, cx - d / 2, cy - d / 2, look.ink, 1);
+  // the ticks sit under the coin and go when it is drawn too small (ticksShown); `screen` its dp width
+  if (mark.of && ticksShown(screen)) {
+    const ticks = coinTickPaths(mark, d);
+    if (ticks.halo) fillPath(flat, ticks.halo, cx - d / 2, cy - d / 2, "isoInk", 0.7);
+    for (const path of [ticks.filled, ticks.hollow])
+      if (path) fillPath(flat, path, cx - d / 2, cy - d / 2, "gold100", 1);
+  }
   const { text, size } = coinFigure(mark, d);
   for (const [token, off] of [
     [look.edge, look.dy * d],
@@ -1089,15 +1096,19 @@ function plaqueIn(r: Raster, e: Entity, box: Box, input: PngInput): void {
   const { shadow } = PLAQUE;
   // room for the laurel round a rank 10 coin
   const pad = Math.ceil(box.w * Math.max(shadow.ry + shadow.dy, (MEDAL.laurel - 1) / 2)) + 2;
+  // the ticks hang under the coin
+  const below = mark.of ? Math.ceil(ticksReach(box.w) - box.w) + 2 : pad;
   const [x0, y0] = [Math.floor(box.x) - pad, Math.floor(box.y) - pad];
   const flat: Raster = {
     w: Math.ceil(box.w) + 2 * pad,
-    h: Math.ceil(box.h) + 2 * pad,
-    data: new Uint8Array((Math.ceil(box.w) + 2 * pad) * (Math.ceil(box.h) + 2 * pad) * 4),
+    h: Math.ceil(box.h) + pad + Math.max(pad, below),
+    data: new Uint8Array(
+      (Math.ceil(box.w) + 2 * pad) * (Math.ceil(box.h) + pad + Math.max(pad, below)) * 4,
+    ),
   };
   const [cx, bottom] = [box.x - x0 + box.w / 2, box.y - y0 + box.h + shadow.dy * box.w];
   softShadow(flat, cx, bottom, box.w * shadow.rx, box.w * shadow.ry, shadow.alpha);
-  if (!coinIn(flat, mark, cx, box.y - y0 + box.h / 2, box.w, input)) return;
+  if (!coinIn(flat, mark, cx, box.y - y0 + box.h / 2, box.w, input, box.w * k)) return;
   drawImage(r, alpha < 1 ? faded(flat, alpha) : flat, { x: x0, y: y0, w: flat.w, h: flat.h });
 }
 

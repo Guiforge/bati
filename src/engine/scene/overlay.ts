@@ -510,10 +510,11 @@ export const PLAQUE = {
   shadow: { rx: 0.5, ry: 0.17, alpha: 0.55, dy: 0.02 },
   numeral: { one: 0.6, two: 0.5 },
   /**
-   * Owner, 2026-11-28 (G8L-93 revised): a short ladder's length as ticks on the lower arc of the ring, `r` the tick's
-   * radius, `at` its distance from the middle, `step` the angle between two (degrees), all of the disc's width.
+   * Owner, 2026-11-28 (G8L-93 revised): a short ladder's length as ticks on an arc under the coin, `r` the tick's
+   * radius, `at` its distance from the middle, `step` the angle between two (degrees), `outline` the dark halo's
+   * width, all of the disc's width; `min`: the coin's screen dp under which it drops them.
    */
-  ticks: { r: 0.1, at: 0.36, step: 34 },
+  ticks: { r: 0.1, at: 0.82, step: 22, outline: 0.04, min: 16 },
   /** The stages a rank earns. */
   stages: ["rough", "solid", "grand", "legendary", "mythic"],
   /**
@@ -579,8 +580,10 @@ export function coinFigure(mark: { rank: number; of?: number }, d: number) {
 }
 
 /**
- * The ladder's length on a short ladder's coin: one tick per rank along the ring's lower arc, centred under the
- * numeral, filled up to the current rank. Centres in the disc's own box (0..d); none on a ten-rank ladder.
+ * The ladder's length on a short ladder's coin (owner, 2026-11-28: inside the coin, judges read "4" + dots as "4°°"
+ * and black dots on gold as a paw print): one tick per rank on a small arc under the coin, clear of its rim and its
+ * shadow, centred under the numeral, filled up to the current rank, left to right. Centres in the coin's own box
+ * (0..d, the arc reaching below d); none on a ten-rank ladder.
  */
 export function coinTicks(mark: { rank: number; of?: number }, d: number) {
   const n = mark.of ?? 0;
@@ -596,9 +599,20 @@ export function coinTicks(mark: { rank: number; of?: number }, d: number) {
   });
 }
 
+/** Whether a coin drawn `screen` dp wide carries its ticks: below PLAQUE.ticks.min they are mush (the pinch's coin keeps them). */
+export function ticksShown(screen: number): boolean {
+  "worklet";
+  return screen >= PLAQUE.ticks.min;
+}
+
+/** The lowest edge of the ticks under a coin `d` wide, from the coin's top: what a renderer's box must reach. */
+export const ticksReach = (d: number) =>
+  d * (0.5 + PLAQUE.ticks.at + PLAQUE.ticks.r + PLAQUE.ticks.outline);
+
 /**
- * coinTicks as two paths (M and L only, for png's flatten, nonzero): the filled ticks' discs, and the hollow ones'
- * rings (outer circle, inner reversed). Both renderers fill these with the coin's ink.
+ * coinTicks as three paths (M and L only, for png's flatten, nonzero): `halo`, every tick grown by PLAQUE.ticks.outline
+ * (dark, so the light ticks read on bright ground), the `filled` ticks' discs and the `hollow` ones' rings (outer
+ * circle, inner reversed). The renderers fill halo with isoInk, the others with gold100.
  */
 export function coinTickPaths(mark: { rank: number; of?: number }, d: number) {
   const circle = (c: { x: number; y: number }, r: number, dir: 1 | -1) =>
@@ -608,6 +622,7 @@ export function coinTickPaths(mark: { rank: number; of?: number }, d: number) {
     }).join(" L")} Z`;
   const ticks = coinTicks(mark, d);
   return {
+    halo: ticks.map((t) => circle(t, t.r + PLAQUE.ticks.outline * d, 1)).join(" "),
     filled: ticks
       .filter((t) => t.filled)
       .map((t) => circle(t, t.r, 1))

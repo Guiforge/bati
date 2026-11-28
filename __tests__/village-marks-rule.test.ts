@@ -7,7 +7,10 @@ import {
   coinTicks,
   markOf,
   numeralSize,
+  PLAQUE,
   paintedAt,
+  ticksReach,
+  ticksShown,
 } from "@/src/engine/scene/overlay";
 import { diamondPose } from "@/src/engine/scene/poses";
 import type { Entity } from "@/src/engine/scene/types";
@@ -82,7 +85,7 @@ describe("markOf, one colour rule for every ladder", () => {
     expect(coinFigure(markOf(9, 9, 10), d)).toEqual({ text: "9", size: numeralSize(9, d) });
   });
 
-  test("a short ladder's length is ticks on the ring, filled up to the rank; none on ten ranks", () => {
+  test("a short ladder's length is ticks on an arc under the coin, filled up to the rank, left to right; none on ten ranks", () => {
     const d = 18;
     expect(coinTicks(markOf(2, 3, 3), d).map((t) => t.filled)).toEqual([true, true, false]);
     expect(coinTicks(markOf(5, 5, 5), d).map((t) => t.filled)).toEqual([
@@ -94,12 +97,29 @@ describe("markOf, one colour rule for every ladder", () => {
     ]);
     expect(coinTicks(markOf(9, 9, 10), d)).toEqual([]);
     const t = coinTicks(markOf(2, 3, 3), d);
+    // below the coin's middle, and each tick clear of the rim (with its dark halo) by a visible gap
     expect(t.every((k) => k.y > d / 2)).toBe(true);
+    for (const k of coinTicks(markOf(1, 5, 5), d)) {
+      const rim = d / 2;
+      expect(Math.hypot(k.x - d / 2, k.y - d / 2) - k.r * 1.4).toBeGreaterThan(rim + 0.1 * d);
+    }
+    // the middle tick of an odd ladder is straight under the numeral, below the disc
+    expect(t[1]?.x).toBeCloseTo(d / 2, 2);
+    expect(t[1]?.y).toBeGreaterThan(d);
     // filled from the left end of the arc, hollow ones at the right
     expect(t.map((k) => k.x)).toEqual([...t.map((k) => k.x)].sort((p, q) => p - q));
     expect([t[0]?.filled, t[1]?.filled, t[2]?.filled]).toEqual([true, true, false]);
     expect(coinTickPaths(markOf(5, 5, 5), d).hollow).toBe("");
     expect(coinTickPaths(markOf(2, 3, 3), d).hollow).not.toBe("");
+    expect(coinTickPaths(markOf(9, 9, 10), d).halo).toBe("");
+    expect(ticksReach(d)).toBeGreaterThan(Math.max(...t.map((k) => k.y)));
+  });
+
+  test("a coin drawn under PLAQUE.ticks.min dp drops its ticks; the walk's pinch keeps them", () => {
+    // the smallest coin the opening shows (level 8 to 12: opening 0.69, full at 1.12 of it) and a pinch's (zoom 1.15)
+    expect(ticksShown(PLAQUE.d * 0.69 * 1.12)).toBe(false);
+    expect(ticksShown(PLAQUE.d * 1.15)).toBe(true);
+    expect(ticksShown(PLAQUE.ticks.min)).toBe(true);
   });
 });
 

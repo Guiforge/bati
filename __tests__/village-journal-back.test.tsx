@@ -154,13 +154,13 @@ describe("back from a session", () => {
       },
     ],
   };
-  async function mountFacts(surCarte: boolean, onClose: () => void) {
+  async function mountFacts(surCarte: boolean, onClose: () => void, holds = true) {
     await render(
       <TamaguiProvider config={config} defaultTheme="dark">
         <BuildingFacts
           surCarte={surCarte}
           building={base as never}
-          extra={extra as never}
+          extra={{ ...extra, holds } as never}
           language="en"
           feeds={null}
           years={null}
@@ -189,7 +189,10 @@ describe("back from a session", () => {
     expect(flat.indexOf("Bench press")).toBeLessThan(flat.indexOf("Push day"));
   });
 
-  test("the rep-unit note is a footnote on the card and stays in the driver line on the sheet", async () => {
+  test("the rep-unit note is a footnote on the card, only where a hold fed the building (G8L-81), and stays in the driver line on the sheet", async () => {
+    await mountFacts(true, jest.fn(), false);
+    expect(screen.queryByTestId("iso-bulle-note")).toBeNull();
+    await screen.unmount();
     await mountFacts(true, jest.fn());
     expect(screen.getByTestId("iso-bulle-note")).toBeTruthy();
     expect(screen.queryByText(/training\. A hold counts/)).toBeNull();

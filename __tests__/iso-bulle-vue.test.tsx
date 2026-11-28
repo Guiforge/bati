@@ -23,6 +23,10 @@ jest.mock("@/db/completed", () => ({
   getRecentContributingSessions: jest.fn(() => mockSessions),
   getContributingExercises: jest.fn(() => Promise.resolve(mockExercices)),
 }));
+// loadExtra reads each movement's measure to say whether a hold fed the building (G8L-81, detailExtra.holds).
+jest.mock("@/db/exercises", () => ({
+  getExerciseById: jest.fn(() => Promise.resolve({ measure: "reps" })),
+}));
 let mockFocused = true;
 jest.mock("expo-router", () => ({
   useRouter: () => ({ push: jest.fn() }),
@@ -187,7 +191,7 @@ describe("Bulle (T14)", () => {
     expect([panneau.left, panneau.right, panneau.bottom]).toEqual([0, 0, 0]);
     const nom = screen.getByTestId("iso-bulle-nom");
     expect(nom.props.accessibilityRole).toBe("header");
-    expect(nom.props.accessibilityLabel).toBe("Forge, rank 3");
+    expect(nom.props.accessibilityLabel).toBe("Forge, Rank 3 of 10");
     expect(screen.getAllByTestId("iso-bulle-nom")).toHaveLength(1);
     // The halo marks the building, and is never tappable nor spoken.
     const halo = screen.getByTestId("iso-halo", { includeHiddenElements: true });
@@ -374,7 +378,7 @@ describe("Bulle (T14)", () => {
     await monter({ depart: ouverture("forge"), pret: ["forge"], onClaim });
     expect(screen.getByText("Ready to evolve")).toBeTruthy();
     expect(screen.getByTestId("iso-bulle-nom").props.accessibilityLabel).toBe(
-      "Forge ready to evolve, rank 3",
+      "Forge ready to evolve, Rank 3 of 10",
     );
     const bouton = screen.getByTestId("village-claim");
     expect(StyleSheet.flatten(bouton.props.style).minHeight).toBeGreaterThanOrEqual(48);

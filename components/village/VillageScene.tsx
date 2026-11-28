@@ -42,7 +42,7 @@ import { Skeleton } from "@/components/common/Skeleton";
 import { Banners } from "@/components/village/Banners";
 import { Crest } from "@/components/village/Crest";
 import { CrestSheet, type CrestView } from "@/components/village/CrestSheet";
-import { crestFootprint } from "@/components/village/crestGeometry";
+import { crestFootprint } from "@/components/village/crestFootprint";
 import { revealedToday, useCrestLine } from "@/components/village/crestLine";
 import { BuildingBubble } from "@/components/village/engine/bubble/BuildingBubble";
 import { useSessionPanel } from "@/components/village/engine/bubble/useSessionPanel";

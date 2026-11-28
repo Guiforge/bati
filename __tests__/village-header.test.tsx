@@ -3,7 +3,7 @@ import { act, fireEvent, render, screen, waitFor, within } from "@testing-librar
 import { StyleSheet } from "react-native";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 import { TamaguiProvider } from "tamagui";
-import { crestFootprint } from "@/components/village/crestGeometry";
+import { crestFootprint } from "@/components/village/crestFootprint";
 import { VillageScene } from "@/components/village/VillageScene";
 import * as crestDb from "@/db/crest";
 import { preferences } from "@/db/preferences";

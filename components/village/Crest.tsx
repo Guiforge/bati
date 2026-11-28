@@ -14,10 +14,10 @@ import {
   type PracticeAnimal,
 } from "@/db/crestRules";
 import { useGameIcon } from "@/hooks/useGameIcon";
+import { CREST_PLATE_PAD } from "./crestFootprint";
 import {
   ANIMAL_BOX,
   BAND,
-  CREST_PLATE_PAD,
   type CrestSize,
   crossPath,
   DIAMOND,

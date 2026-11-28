@@ -12,7 +12,7 @@ import { headingFont } from "@/components/common/headingFont";
 import { SectionLabel } from "@/components/common/SectionLabel";
 import { oathText } from "@/components/oath/useOathText";
 import { Crest } from "@/components/village/Crest";
-import { crestFootprint } from "@/components/village/crestGeometry";
+import { crestFootprint } from "@/components/village/crestFootprint";
 import { PRACTICE_KEY, sentence } from "@/components/village/crestText";
 import { usePortraitSlug } from "@/components/village/usePortraitSlug";
 import { ANIMAL_PORTRAITS } from "@/constants/animalPortraits";

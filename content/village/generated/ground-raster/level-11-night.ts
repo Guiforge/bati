@@ -4,77 +4,77 @@ export const input = "a3030ce741195023";
 /** @public read through require() by the accessor */
 export const tiles = [
   {
-    key: "content/village/generated/ground-raster/c598586fb47a6330.webp",
+    key: "content/village/generated/ground-raster/8c0cc80f1e1d0e91.webp",
     rect: { h: 255, w: 255, x: -638, y: -230 },
     size: [1024, 1024],
   },
   {
-    key: "content/village/generated/ground-raster/0ef2e4e3fc6f2ade.webp",
+    key: "content/village/generated/ground-raster/6f0572dce7517c00.webp",
     rect: { h: 255, w: 255, x: -383, y: -230 },
     size: [1024, 1024],
   },
   {
-    key: "content/village/generated/ground-raster/4e5aafc7a20440f9.webp",
+    key: "content/village/generated/ground-raster/68cda718c844521d.webp",
     rect: { h: 255, w: 255, x: -128, y: -230 },
     size: [1024, 1024],
   },
   {
-    key: "content/village/generated/ground-raster/56b4df1784abc827.webp",
+    key: "content/village/generated/ground-raster/6297f30943c00ee1.webp",
     rect: { h: 255, w: 255, x: 127, y: -230 },
     size: [1024, 1024],
   },
   {
-    key: "content/village/generated/ground-raster/a0c98617fa016dcb.webp",
+    key: "content/village/generated/ground-raster/dda88c86c486f26d.webp",
     rect: { h: 255, w: 136, x: 382, y: -230 },
     size: [548, 1024],
   },
   {
-    key: "content/village/generated/ground-raster/d3791fd8085b0287.webp",
+    key: "content/village/generated/ground-raster/be40eb6ad391c247.webp",
     rect: { h: 255, w: 255, x: -638, y: 25 },
     size: [1024, 1024],
   },
   {
-    key: "content/village/generated/ground-raster/a061b6a8614ef81d.webp",
+    key: "content/village/generated/ground-raster/59276262647e3627.webp",
     rect: { h: 255, w: 255, x: -383, y: 25 },
     size: [1024, 1024],
   },
   {
-    key: "content/village/generated/ground-raster/e572516c8c5964b7.webp",
+    key: "content/village/generated/ground-raster/4e21313ebfdb0ffb.webp",
     rect: { h: 255, w: 255, x: -128, y: 25 },
     size: [1024, 1024],
   },
   {
-    key: "content/village/generated/ground-raster/b31ce130e6e3d43a.webp",
+    key: "content/village/generated/ground-raster/238ca456fbdfd4ed.webp",
     rect: { h: 255, w: 255, x: 127, y: 25 },
     size: [1024, 1024],
   },
   {
-    key: "content/village/generated/ground-raster/4e3f6822505bd45f.webp",
+    key: "content/village/generated/ground-raster/68807552cc5af3ad.webp",
     rect: { h: 255, w: 136, x: 382, y: 25 },
     size: [548, 1024],
   },
   {
-    key: "content/village/generated/ground-raster/6a3a960753b36962.webp",
+    key: "content/village/generated/ground-raster/c231b4e4235e59b1.webp",
     rect: { h: 238, w: 255, x: -638, y: 280 },
     size: [1024, 956],
   },
   {
-    key: "content/village/generated/ground-raster/fcac85195831f244.webp",
+    key: "content/village/generated/ground-raster/1d9eb019281a6a5f.webp",
     rect: { h: 238, w: 255, x: -383, y: 280 },
     size: [1024, 956],
   },
   {
-    key: "content/village/generated/ground-raster/b569480e59e43aa4.webp",
+    key: "content/village/generated/ground-raster/35592f7e5e035929.webp",
     rect: { h: 238, w: 255, x: -128, y: 280 },
     size: [1024, 956],
   },
   {
-    key: "content/village/generated/ground-raster/850b3a8c8ff6b859.webp",
+    key: "content/village/generated/ground-raster/66c8f92899261fd0.webp",
     rect: { h: 238, w: 255, x: 127, y: 280 },
     size: [1024, 956],
   },
   {
-    key: "content/village/generated/ground-raster/3c178b38192950f3.webp",
+    key: "content/village/generated/ground-raster/57c4a7567cc45fda.webp",
     rect: { h: 238, w: 136, x: 382, y: 280 },
     size: [548, 956],
   },

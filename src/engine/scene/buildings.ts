@@ -1,4 +1,5 @@
 // Building entities: the drawn stage, its painting, its pose.
+import type { RanklessId } from "../../../content/village/generated/types";
 import { ART_CELL_PX, artToMap, CELL_DP, project } from "../core/projection";
 import { resolveEffects } from "../effects/resolve";
 import { entityId } from "./ids";
@@ -13,6 +14,8 @@ export type ComposeOptions = {
   index?: ArtIndex;
 };
 
+const RANKLESS: readonly string[] = ["monument", "keep"] satisfies readonly RanklessId[];
+const unbuilt = (id: string, rank: number) => rank < 1 && !RANKLESS.includes(id);
 const flies = (p: SlotPart) => p.part === "front" && p.visual === "banner";
 /** G8L-33: one banner, on the newest building (the highest layout step among those drawn, content order on a tie);
  * when the newest flies none, none flies. */
@@ -91,6 +94,21 @@ export function drawnDef(def: BuildingContent, e: Pick<Entity, "traits">): Build
   return crown ? crowned(def, crown) : def;
 }
 
+/** What a building shows: its crown (G8L-48: a crown stands whatever the rank, the monument with none) or its drawn stage. */
+function shownStage(
+  own: BuildingContent,
+  rank: number,
+  base: number,
+  input: SceneInput,
+  options: ComposeOptions,
+) {
+  const worn = wornAt(own, input.village.villageLevel, input.light === "night" ? "night" : "day");
+  if (rank < 1 && !worn) return undefined;
+  const def = worn ? crowned(own, worn.crown) : own;
+  const found = worn ?? drawnStage(def, rank, base, input.light, options.index);
+  return found && { worn, def, found };
+}
+
 export function buildingEntities(
   input: SceneInput,
   content: Content,
@@ -98,19 +116,18 @@ export function buildingEntities(
 ): Entity[] {
   const out: Entity[] = [];
   const presets = content.effectsConfig();
-  // Only the buildings drawn at this level load their module.
+  // Only the buildings drawn at this level load their module: a ranked one at rank 0 is skipped before its
+  // module is asked for; the rankless crowned ones (the monument, the keep) always load, a crown stands at any rank.
   for (const id of content.buildingIds) {
     const rank = input.drawn[id as BuildingId] ?? 0; // undefined for a rankless one (the monument)
-    const own = content.buildingOf(id);
+    // shortcut: the two crowned ids are listed by hand (RanklessId is a type), a third needs its id here.
+    if (unbuilt(id, rank)) continue;
     const side = input.light === "night" ? "night" : "day";
-    const worn = wornAt(own, input.village.villageLevel, side);
-    // G8L-48: a crown stands whatever the rank, the monument with none
-    if (rank < 1 && !worn) continue;
-    const plot = content.mapAt(input.village.villageLevel).layout.plots[id];
     const base = options.bases?.[id as BuildingId] ?? 0;
-    const def = worn ? crowned(own, worn.crown) : own;
-    const found = worn ?? drawnStage(def, rank, base, input.light, options.index);
-    if (!found) continue;
+    const shown = shownStage(content.buildingOf(id), rank, base, input, options);
+    if (!shown) continue;
+    const { worn, def, found } = shown;
+    const plot = content.mapAt(input.village.villageLevel).layout.plots[id];
     const { art, img, stage } = found;
     const k = (def.scale * CELL_DP) / ART_CELL_PX;
     const front = project([plot[0] + def.footprint[0], plot[1] + def.footprint[1]]);

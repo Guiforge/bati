@@ -64,7 +64,8 @@ describe("night lights", () => {
 
 describe("trophy signs", () => {
   // G8L-19c (WOW-CHECKLIST rule 2): the campfire burns a painted flame instead of spark dots, the well's glints are gone
-  test("the forge smokes and sparks, the campfire burns a painted flame, the hall smokes, at levels 1, 6 and 12", () => {
+  // PARKED.effects (parked.ts) takes the vector sparks out of every building: the forge keeps its painted smoke and brazier.
+  test("the forge smokes, the campfire burns a painted flame, the hall smokes, at levels 1, 6 and 12", () => {
     for (const n of [1, 6, 12]) {
       const day = buildingsOf(n, "day");
       expect(usesOf(at(day, "forge") ?? at(day, "campfire"))).toEqual(
@@ -80,7 +81,7 @@ describe("trophy signs", () => {
       expect.arrayContaining(["smoke.chimney"]),
     );
     expect(usesOf(at(buildingsOf(12, "day"), "forge"))).toEqual(
-      expect.arrayContaining(["smoke.forge", "sparks", "brazier"]),
+      expect.arrayContaining(["smoke.forge", "brazier"]),
     );
   });
 

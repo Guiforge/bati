@@ -1,0 +1,9 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["blocking", "minor"],
+  "properties": {
+    "blocking": { "type": "array", "items": { "type": "string" } },
+    "minor": { "type": "array", "items": { "type": "string" } }
+  }
+}

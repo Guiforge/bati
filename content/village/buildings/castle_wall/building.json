@@ -1,0 +1,53 @@
+{
+  "anchors": [
+    { "at": "hand:anchor0", "from": { "base": 9, "rank": 3 }, "kind": "window" },
+    { "at": "hand:anchor1", "from": { "base": 9, "rank": 3 }, "kind": "magic" }
+  ],
+  "district": "training",
+  "effects": [],
+  "footprint": [1, 3],
+  "gag": {
+    "beats": [
+      {
+        "beat": "A wooden stake with a short length of rope, its end chewed through, a bit of straw. Sober and quiet, nobody, no letters, matte, ink outlines, iso angle..",
+        "from": { "rank": 1 },
+        "visual": "elements/gag_1"
+      },
+      {
+        "beat": "A stouter stake with a thicker rope, its end chewed through too, and a bucket of oats. Sober and quiet, nobody, no letters, matte, ink outlines, iso angle..",
+        "from": { "rank": 2 },
+        "visual": "elements/gag_2"
+      },
+      {
+        "beat": "A goat lying at rest on a low crate, a chewed rope on the ground. Sober and quiet, nobody, no letters, matte, ink outlines, iso angle..",
+        "from": { "rank": 3 },
+        "visual": "elements/gag_3"
+      },
+      {
+        "beat": "A goat lying at rest on top of a stack of three crates, a chewed rope on the ground. Sober and quiet, nobody, no letters, matte, ink outlines, iso angle..",
+        "from": { "base": 7, "rank": 3 },
+        "visual": "elements/gag_7"
+      },
+      {
+        "beat": "A goat lying at rest on top of a tall stack of crates, a small plain ribbon tied to one horn. Sober and quiet, nobody, no letters, matte, ink outlines, iso angle..",
+        "from": { "base": 9, "rank": 3 },
+        "visual": "elements/gag_10"
+      }
+    ],
+    "slot": "hand:gagSlot"
+  },
+  "id": "castle_wall",
+  "lights": [],
+  "stages": {
+    "rough": { "anchor": [448, 1066], "production": false, "status": "judged", "visual": "rough" },
+    "solid": { "anchor": [448, 1049], "production": false, "status": "judged", "visual": "solid" },
+    "grand": { "anchor": [448, 1056], "production": false, "status": "judged", "visual": "grand" },
+    "legendary": {
+      "anchor": [448, 1066],
+      "production": false,
+      "status": "judged",
+      "visual": "legendary"
+    },
+    "mythic": { "anchor": [448, 1104], "production": false, "status": "judged", "visual": "mythic" }
+  }
+}

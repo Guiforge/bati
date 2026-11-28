@@ -1,0 +1,232 @@
+{
+  "archery_range": {
+    "box": {
+      "x": -90.389,
+      "y": 68.628,
+      "w": 158.228,
+      "h": 75.794
+    },
+    "corner": [3, 3],
+    "source": "archery_range.webp"
+  },
+  "armory": {
+    "box": {
+      "x": 104.8,
+      "y": 274.453,
+      "w": 135.493,
+      "h": 65.963
+    },
+    "corner": [15, 8],
+    "source": "armory.webp"
+  },
+  "barn": {
+    "box": {
+      "x": -117.901,
+      "y": -63.461,
+      "w": 153.073,
+      "h": 78.562
+    },
+    "source": "barn.webp",
+    "corner": [-3, -2]
+  },
+  "campfire": {
+    "box": {
+      "x": -24.139,
+      "y": 267.599,
+      "w": 92.478,
+      "h": 47.135
+    },
+    "corner": [12, 11],
+    "source": "campfire.webp"
+  },
+  "castle_wall": {
+    "box": {
+      "x": 92.24,
+      "y": 308.279,
+      "w": 137.324,
+      "h": 67.453
+    },
+    "source": "castle_wall.webp",
+    "corner": [17, 9]
+  },
+  "champion_arena": {
+    "box": {
+      "x": -130.963,
+      "y": -169.535,
+      "w": 169.974,
+      "h": 88.838
+    },
+    "corner": [-8, -6],
+    "source": "champion_arena.webp"
+  },
+  "dragon_lair": {
+    "box": {
+      "x": 150.993,
+      "y": 115.478,
+      "w": 169.528,
+      "h": 88.103
+    },
+    "source": "dragon_lair.webp",
+    "corner": [10, 0]
+  },
+  "druid_grove": {
+    "box": {
+      "x": 72.809,
+      "y": -78.294,
+      "w": 130.602,
+      "h": 65.934
+    },
+    "corner": [0, -6],
+    "source": "druid_grove.webp"
+  },
+  "farm": {
+    "box": {
+      "x": -175.447,
+      "y": -2.711,
+      "w": 152.768,
+      "h": 75.604
+    },
+    "corner": [-2, 2],
+    "source": "farm.webp"
+  },
+  "forge": {
+    "box": {
+      "x": 62.174,
+      "y": 223.017,
+      "w": 131.116,
+      "h": 65.8
+    },
+    "source": "forge.webp",
+    "corner": [12, 7]
+  },
+  "fountain": {
+    "box": {
+      "x": -131.304,
+      "y": 270.327,
+      "w": 131.443,
+      "h": 66.154
+    },
+    "source": "fountain.webp",
+    "corner": [10, 13]
+  },
+  "heroes_hall": {
+    "box": {
+      "x": -14.239,
+      "y": 129.675,
+      "w": 175.516,
+      "h": 86.338
+    },
+    "corner": [7, 4],
+    "source": "heroes_hall.webp"
+  },
+  "high_road": {
+    "box": {
+      "x": -49.143,
+      "y": 414.816,
+      "w": 117.798,
+      "h": 56.69
+    },
+    "corner": [18, 17],
+    "source": "high_road.webp"
+  },
+  "keep": {
+    "box": {
+      "x": 217.67,
+      "y": 272.739,
+      "w": 92.44,
+      "h": 47.721
+    },
+    "source": "keep.webp",
+    "corner": [17, 6]
+  },
+  "monument": {
+    "box": {
+      "x": -271.623,
+      "y": 213.158,
+      "w": 397.603,
+      "h": 216.35
+    },
+    "corner": [10, 18],
+    "source": "monument.webp"
+  },
+  "observatory": {
+    "box": {
+      "x": -289.298,
+      "y": -37.063,
+      "w": 132.009,
+      "h": 65.835
+    },
+    "source": "observatory.webp",
+    "corner": [-6, 3]
+  },
+  "quarry": {
+    "box": {
+      "x": 97.34,
+      "y": 54.241,
+      "w": 133.743,
+      "h": 66.58
+    },
+    "corner": [6, -1],
+    "source": "quarry.webp"
+  },
+  "tent": {
+    "box": {
+      "x": -183.867,
+      "y": 124.948,
+      "w": 130.588,
+      "h": 67.705
+    },
+    "corner": [3, 8],
+    "source": "tent.webp"
+  },
+  "training_dummy": {
+    "box": {
+      "x": 24.769,
+      "y": 53.102,
+      "w": 95.942,
+      "h": 47.504
+    },
+    "corner": [4, 1],
+    "source": "training_dummy.webp"
+  },
+  "watchtower": {
+    "box": {
+      "x": 217.67,
+      "y": 272.739,
+      "w": 92.44,
+      "h": 47.721
+    },
+    "source": "watchtower.webp",
+    "corner": [17, 6]
+  },
+  "well": {
+    "box": {
+      "x": -73.581,
+      "y": 198.948,
+      "w": 93.473,
+      "h": 48.3
+    },
+    "corner": [8, 9],
+    "source": "well.webp"
+  },
+  "windmill": {
+    "box": {
+      "x": -232.656,
+      "y": -112.403,
+      "w": 133.742,
+      "h": 68.04
+    },
+    "corner": [-8, -1],
+    "source": "windmill.webp"
+  },
+  "wizard_tower": {
+    "box": {
+      "x": 190.047,
+      "y": -31.687,
+      "w": 93.723,
+      "h": 47.246
+    },
+    "corner": [4, -6],
+    "source": "wizard_tower.webp"
+  }
+}

@@ -1,0 +1,218 @@
+{
+  "assets/images/village/iso/archery_range/grand.jour.webp": {
+    "model": "FLUX (Black Forest Labs API), the F1 day repaint of the blockout archery_range_grand",
+    "derived_from": "docs/designs/village-loop/evidence/F1-vague3/archery_range_grand_v2.a1.post.cut.webp",
+    "how": "the retained day painting of F1, re-encoded WebP q90",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
+  },
+  "assets/images/village/iso/archery_range/grand.nuit.webp": {
+    "model": "FLUX (Black Forest Labs API), the F1 day repaint of the blockout archery_range_grand",
+    "derived_from": "docs/designs/village-loop/evidence/F1-vague3/archery_range_grand_v2.a1.post.cut.webp",
+    "how": "its night, graded and relit offline by scripts/iso/famille_jour.py (no FLUX)",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
+  },
+  "assets/images/village/iso/archery_range/rough.jour.webp": {
+    "model": "FLUX (Black Forest Labs API), the F1 day repaint of the blockout archery_range_rough",
+    "derived_from": "docs/designs/village-loop/evidence/F1-vague3/archery_range_rough_v2.a1.post.cut.webp",
+    "how": "the retained day painting of F1, re-encoded WebP q90",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
+  },
+  "assets/images/village/iso/archery_range/rough.nuit.webp": {
+    "model": "FLUX (Black Forest Labs API), the F1 day repaint of the blockout archery_range_rough",
+    "derived_from": "docs/designs/village-loop/evidence/F1-vague3/archery_range_rough_v2.a1.post.cut.webp",
+    "how": "its night, graded and relit offline by scripts/iso/famille_jour.py (no FLUX)",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
+  },
+  "assets/images/village/iso/archery_range/solid.jour.webp": {
+    "model": "FLUX (Black Forest Labs API), the F1 day repaint of the blockout archery_range_solid",
+    "derived_from": "docs/designs/village-loop/evidence/F1-vague3/archery_range_solid_v2.a1.post.cut.webp",
+    "how": "the retained day painting of F1, re-encoded WebP q90",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
+  },
+  "assets/images/village/iso/archery_range/solid.nuit.webp": {
+    "model": "FLUX (Black Forest Labs API), the F1 day repaint of the blockout archery_range_solid",
+    "derived_from": "docs/designs/village-loop/evidence/F1-vague3/archery_range_solid_v2.a1.post.cut.webp",
+    "how": "its night, graded and relit offline by scripts/iso/famille_jour.py (no FLUX)",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
+  },
+  "content/village/buildings/archery_range/elements/gag_10.jour.webp": {
+    "model": "flux-3-image (Black Forest Labs (direct API))",
+    "derived_from": "docs/designs/village-buildings/archery_range/final/elements/gag_10.raw.png",
+    "how": "the element keyed from magenta, shrunk to its map size, WebP q90",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
+  },
+  "content/village/buildings/archery_range/elements/gag_10.nuit.webp": {
+    "model": "flux-3-image (Black Forest Labs (direct API))",
+    "derived_from": "docs/designs/village-buildings/archery_range/final/elements/gag_10.raw.png",
+    "how": "its night, graded offline by scripts/bld/integrate.py (famille_jour.nuit, no FLUX)",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
+  },
+  "content/village/buildings/archery_range/elements/gag_2.jour.webp": {
+    "model": "flux-3-image (Black Forest Labs (direct API))",
+    "derived_from": "docs/designs/village-buildings/archery_range/final/elements/gag_2.raw.png",
+    "how": "the element keyed from magenta, shrunk to its map size, WebP q90",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
+  },
+  "content/village/buildings/archery_range/elements/gag_2.nuit.webp": {
+    "model": "flux-3-image (Black Forest Labs (direct API))",
+    "derived_from": "docs/designs/village-buildings/archery_range/final/elements/gag_2.raw.png",
+    "how": "its night, graded offline by scripts/bld/integrate.py (famille_jour.nuit, no FLUX)",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
+  },
+  "content/village/buildings/archery_range/elements/gag_4.jour.webp": {
+    "model": "flux-3-image (Black Forest Labs (direct API))",
+    "derived_from": "docs/designs/village-buildings/archery_range/final/elements/gag_4.raw.png",
+    "how": "the element keyed from magenta, shrunk to its map size, WebP q90",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
+  },
+  "content/village/buildings/archery_range/elements/gag_4.nuit.webp": {
+    "model": "flux-3-image (Black Forest Labs (direct API))",
+    "derived_from": "docs/designs/village-buildings/archery_range/final/elements/gag_4.raw.png",
+    "how": "its night, graded offline by scripts/bld/integrate.py (famille_jour.nuit, no FLUX)",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
+  },
+  "content/village/buildings/archery_range/elements/gag_6.jour.webp": {
+    "model": "flux-3-image (Black Forest Labs (direct API))",
+    "derived_from": "docs/designs/village-buildings/archery_range/final/elements/gag_6.raw.png",
+    "how": "the element keyed from magenta, shrunk to its map size, WebP q90",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
+  },
+  "content/village/buildings/archery_range/elements/gag_6.nuit.webp": {
+    "model": "flux-3-image (Black Forest Labs (direct API))",
+    "derived_from": "docs/designs/village-buildings/archery_range/final/elements/gag_6.raw.png",
+    "how": "its night, graded offline by scripts/bld/integrate.py (famille_jour.nuit, no FLUX)",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
+  },
+  "content/village/buildings/archery_range/elements/gag_8.jour.webp": {
+    "model": "flux-3-image (Black Forest Labs (direct API))",
+    "derived_from": "docs/designs/village-buildings/archery_range/final/elements/gag_8.raw.png",
+    "how": "the element keyed from magenta, shrunk to its map size, WebP q90",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
+  },
+  "content/village/buildings/archery_range/elements/gag_8.nuit.webp": {
+    "model": "flux-3-image (Black Forest Labs (direct API))",
+    "derived_from": "docs/designs/village-buildings/archery_range/final/elements/gag_8.raw.png",
+    "how": "its night, graded offline by scripts/bld/integrate.py (famille_jour.nuit, no FLUX)",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
+  },
+  "content/village/buildings/archery_range/elements/teaser_r2_second_target.jour.webp": {
+    "model": "flux-3-image (Black Forest Labs (direct API))",
+    "derived_from": "docs/designs/village-buildings/archery_range/final/elements/teaser_r2_second_target.raw.png",
+    "how": "the element keyed from magenta, shrunk to its map size, WebP q90",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
+  },
+  "content/village/buildings/archery_range/elements/teaser_r2_second_target.nuit.webp": {
+    "model": "flux-3-image (Black Forest Labs (direct API))",
+    "derived_from": "docs/designs/village-buildings/archery_range/final/elements/teaser_r2_second_target.raw.png",
+    "how": "its night, graded offline by scripts/bld/integrate.py (famille_jour.nuit, no FLUX)",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
+  },
+  "content/village/buildings/archery_range/elements/teaser_r4_roof_and_fence.jour.webp": {
+    "model": "flux-3-image (Black Forest Labs (direct API))",
+    "derived_from": "docs/designs/village-buildings/archery_range/final/elements/teaser_r4_roof_and_fence.raw.png",
+    "how": "the element keyed from magenta, shrunk to its map size, WebP q90",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
+  },
+  "content/village/buildings/archery_range/elements/teaser_r4_roof_and_fence.nuit.webp": {
+    "model": "flux-3-image (Black Forest Labs (direct API))",
+    "derived_from": "docs/designs/village-buildings/archery_range/final/elements/teaser_r4_roof_and_fence.raw.png",
+    "how": "its night, graded offline by scripts/bld/integrate.py (famille_jour.nuit, no FLUX)",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
+  },
+  "content/village/buildings/archery_range/elements/teaser_r6_gallery_corner.jour.webp": {
+    "model": "flux-3-image (Black Forest Labs (direct API))",
+    "derived_from": "docs/designs/village-buildings/archery_range/final/elements/teaser_r6_gallery_corner.raw.png",
+    "how": "the element keyed from magenta, shrunk to its map size, WebP q90",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
+  },
+  "content/village/buildings/archery_range/elements/teaser_r6_gallery_corner.nuit.webp": {
+    "model": "flux-3-image (Black Forest Labs (direct API))",
+    "derived_from": "docs/designs/village-buildings/archery_range/final/elements/teaser_r6_gallery_corner.raw.png",
+    "how": "its night, graded offline by scripts/bld/integrate.py (famille_jour.nuit, no FLUX)",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
+  },
+  "content/village/buildings/archery_range/elements/teaser_r8_giant_ring.jour.webp": {
+    "model": "flux-3-image (Black Forest Labs (direct API))",
+    "derived_from": "docs/designs/village-buildings/archery_range/final/elements/teaser_r8_giant_ring.raw.png",
+    "how": "the element keyed from magenta, shrunk to its map size, WebP q90",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
+  },
+  "content/village/buildings/archery_range/elements/teaser_r8_giant_ring.nuit.webp": {
+    "model": "flux-3-image (Black Forest Labs (direct API))",
+    "derived_from": "docs/designs/village-buildings/archery_range/final/elements/teaser_r8_giant_ring.raw.png",
+    "how": "its night, graded offline by scripts/bld/integrate.py (famille_jour.nuit, no FLUX)",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
+  },
+  "content/village/buildings/archery_range/elements/teaser_r9_great_frame.jour.webp": {
+    "model": "flux-3-image (Black Forest Labs (direct API))",
+    "derived_from": "docs/designs/village-buildings/archery_range/final/elements/teaser_r9_great_frame.raw.png",
+    "how": "the element keyed from magenta, shrunk to its map size, WebP q90. The key magenta left in the cut-out was removed by mask (scripts/bld/sans_losange.py cle), without FLUX.",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
+  },
+  "content/village/buildings/archery_range/elements/teaser_r9_great_frame.nuit.webp": {
+    "model": "flux-3-image (Black Forest Labs (direct API))",
+    "derived_from": "docs/designs/village-buildings/archery_range/final/elements/teaser_r9_great_frame.raw.png",
+    "how": "its night, graded offline by scripts/bld/integrate.py (famille_jour.nuit, no FLUX). The key magenta left in the cut-out was removed by mask (scripts/bld/sans_losange.py cle), without FLUX.",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
+  },
+  "content/village/buildings/archery_range/grand.jour.webp": {
+    "model": "flux-3-image (Black Forest Labs (direct API))",
+    "derived_from": "docs/designs/village-buildings/archery_range/final/grand_t1_v1.png",
+    "how": "the final painting of the stage placed on the family canvas, re-encoded WebP q90. The edge of the ground was cleaned by mask (grey footprint plate, straight diamond edge, key magenta fringe; scripts/bld/sans_losange.py), without FLUX.",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
+  },
+  "content/village/buildings/archery_range/grand.nuit.webp": {
+    "model": "flux-3-image (Black Forest Labs (direct API))",
+    "derived_from": "docs/designs/village-buildings/archery_range/final/grand_t1_v1.png",
+    "how": "its night, rebuilt offline from the shipped day sprite by scripts/bld/relight.py: famille_jour.nuit, the day painting's own lights (fires, lit panes, lanterns) kept by an emissive key with a small warm halo, and a warm rim from the ground pool at the stage anchor; alpha identical, no FLUX. The edge of the ground was cleaned by mask (grey footprint plate, straight diamond edge, key magenta fringe; scripts/bld/sans_losange.py), without FLUX.",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
+  },
+  "content/village/buildings/archery_range/legendary.jour.webp": {
+    "model": "flux-3-image (Black Forest Labs (direct API))",
+    "derived_from": "docs/designs/village-buildings/archery_range/final/legendary_t1_v1.png",
+    "how": "the final painting of the stage placed on the family canvas, re-encoded WebP q90. The edge of the ground was cleaned by mask (grey footprint plate, straight diamond edge, key magenta fringe; scripts/bld/sans_losange.py), without FLUX.",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
+  },
+  "content/village/buildings/archery_range/legendary.nuit.webp": {
+    "model": "flux-3-image (Black Forest Labs (direct API))",
+    "derived_from": "docs/designs/village-buildings/archery_range/final/legendary_t1_v1.png",
+    "how": "its night, rebuilt offline from the shipped day sprite by scripts/bld/relight.py: famille_jour.nuit, the day painting's own lights (fires, lit panes, lanterns) kept by an emissive key with a small warm halo, and a warm rim from the ground pool at the stage anchor; alpha identical, no FLUX. The edge of the ground was cleaned by mask (grey footprint plate, straight diamond edge, key magenta fringe; scripts/bld/sans_losange.py), without FLUX.",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
+  },
+  "content/village/buildings/archery_range/mythic.jour.webp": {
+    "model": "flux-3-image-klein (Black Forest Labs (direct API)); G8L-85 boxes: gpt-image-2.6-sunburst (OpenAI Images API)",
+    "derived_from": "~/.cache/bati-art-loop/iso/g8l-42/archery_a1_c0.png (signed original b90cb5d8549a4f76.png)",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use; G8L-85 boxes: OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0",
+    "how": "G8L-44: the owner's pick of G8L-42's round 2, candidate 1 (the gallery), a FLUX 3 Image Klein edit (docs/architecture/engine/g8-look/tracks/g8l-42/paint.py, archery/cut-archery), keyed from magenta, fitted on the previous mythic's width and front corner, its earth regraded toward the yard's (docs/architecture/engine/g8-look/tracks/g8l-44/archery.py), WebP q90. G8L-85: the three red hangings under the roof keep their shape, gold border and fringe, but their red field is PLAIN cloth, nothing on it, no device. (docs/architecture/engine/g8-look/tracks/g8l-85/paint85.py, job archery_hangings, sheet s2 candidate c0), pasted inside its boxes under a feathered mask, alpha unchanged."
+  },
+  "content/village/buildings/archery_range/mythic.nuit.webp": {
+    "model": "flux-3-image-klein (Black Forest Labs (direct API))",
+    "derived_from": "~/.cache/bati-art-loop/iso/g8l-42/archery_a1_c0.png (signed original b90cb5d8549a4f76.png)",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
+    "how": "its night, rebuilt offline from the shipped day sprite by scripts/bld/relight.py: famille_jour.nuit, the day painting's own lights (fires, lit panes, lanterns) kept by an emissive key with a small warm halo, and a warm rim from the ground pool at the stage anchor; alpha identical, no FLUX. G8L-44: rebuilt from the gallery's day, two lit openings under its roof (hand.json opening_mythic_0 and _1). G8L-85: relit from the new day inside the repainted boxes only, the shipped night kept outside them."
+  },
+  "content/village/buildings/archery_range/rough.jour.webp": {
+    "derived_from": "~/.cache/bati-art-loop/iso/g8l-58/archery_range_c0.png (image 1: the shipped rough and solid side by side on magenta, image 2: the shipped grand)",
+    "how": "G8L-58: the low ranks repainted on one sheet with their own silhouette and accent (docs/architecture/engine/g8-look/tracks/g8l-58/lowranks.py, prompt in COMMON + BRIEF + TAIL), keyed, registered on the shipped stage's alpha, WebP q90.",
+    "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0",
+    "model": "gpt-image-2.6-sunburst (OpenAI Images API)"
+  },
+  "content/village/buildings/archery_range/rough.nuit.webp": {
+    "derived_from": "~/.cache/bati-art-loop/iso/g8l-58/archery_range_c0.png (image 1: the shipped rough and solid side by side on magenta, image 2: the shipped grand)",
+    "how": "its night, rebuilt offline from the shipped day sprite by scripts/bld/relight.py: famille_jour.nuit, the day painting's own lights (fires, lit panes, lanterns) kept by an emissive key with a small warm halo, and a warm rim from the ground pool at the stage anchor; alpha identical, no FLUX. G8L-58: rebuilt from the new day.",
+    "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0",
+    "model": "gpt-image-2.6-sunburst (OpenAI Images API)"
+  },
+  "content/village/buildings/archery_range/solid.jour.webp": {
+    "derived_from": "~/.cache/bati-art-loop/iso/g8l-58/archery_range_c1.png (image 1: the shipped rough and solid side by side on magenta, image 2: the shipped grand)",
+    "how": "G8L-58: the low ranks repainted on one sheet with their own silhouette and accent (docs/architecture/engine/g8-look/tracks/g8l-58/lowranks.py, prompt in COMMON + BRIEF + TAIL), keyed, registered on the shipped stage's alpha, WebP q90.",
+    "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0",
+    "model": "gpt-image-2.6-sunburst (OpenAI Images API)"
+  },
+  "content/village/buildings/archery_range/solid.nuit.webp": {
+    "derived_from": "~/.cache/bati-art-loop/iso/g8l-58/archery_range_c1.png (image 1: the shipped rough and solid side by side on magenta, image 2: the shipped grand)",
+    "how": "its night, rebuilt offline from the shipped day sprite by scripts/bld/relight.py: famille_jour.nuit, the day painting's own lights (fires, lit panes, lanterns) kept by an emissive key with a small warm halo, and a warm rim from the ground pool at the stage anchor; alpha identical, no FLUX. G8L-58: rebuilt from the new day.",
+    "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0",
+    "model": "gpt-image-2.6-sunburst (OpenAI Images API)"
+  }
+}

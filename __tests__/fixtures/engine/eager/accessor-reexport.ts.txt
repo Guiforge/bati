@@ -1,0 +1,17 @@
+// @file components/village/engine/VillageMap.tsx
+import { shadowsOf } from "../../../content/village/generated/index.app";
+export const forge = () => shadowsOf("forge");
+// @file content/village/generated/index.app.ts
+export { shadowsOf } from "./shadows";
+// @file content/village/generated/shadows/index.ts
+import type { StageShadow } from "../types";
+export function shadowsOf(id: string): Readonly<Record<string, StageShadow>> {
+  switch (id) {
+    case "forge":
+      return require("./forge").shadows;
+    default:
+      return {};
+  }
+}
+// @file content/village/generated/shadows/forge.ts
+export const shadows = { rough: { d: "M0 0" } };

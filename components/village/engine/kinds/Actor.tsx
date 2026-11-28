@@ -1,0 +1,381 @@
+import { Image } from "expo-image";
+import { type ReactNode, useContext, useEffect, useRef } from "react";
+import { PixelRatio, View } from "react-native";
+import Animated, {
+  type SharedValue,
+  useAnimatedStyle,
+  useSharedValue,
+  withTiming,
+} from "react-native-reanimated";
+import { rawColors } from "@/constants/rawColors";
+import {
+  type Gesture,
+  gestureOf,
+  gestureRotate,
+  gestureScale,
+  gestureY,
+} from "@/src/engine/behaviour/gestures";
+import type { WaveActor, WaveSegment } from "@/src/engine/behaviour/plan";
+import { activeSegment, coordAt, veilAlpha } from "@/src/engine/behaviour/plan";
+import {
+  BIRD_SHADOW,
+  figureScale,
+  footShadow,
+  NIGHT_FIGURE_BRIGHTNESS,
+  nightFigure,
+} from "@/src/engine/scene/art";
+import { decodeSize } from "@/src/engine/scene/decode";
+import { artPose } from "@/src/engine/scene/poses";
+import type { Entity } from "@/src/engine/scene/types";
+import { reportError } from "@/src/reportError";
+import * as content from "../content";
+import { useLoadReport } from "../dev/loads";
+import {
+  type Facing,
+  ReducedMotionContext,
+  releaseActor,
+  useFacing,
+  villageRuntime,
+} from "../runtime/villageRuntime";
+import {
+  anchorOf,
+  animalFrameOf,
+  openDecodeCap,
+  paintingOf,
+  RestLevelContext,
+  sheetOf,
+  uriOf,
+} from "./art";
+import { ContactShadow, EntityView } from "./EntityView";
+import type { EntityViewProps } from "./index";
+
+const TURN_MS = 180;
+
+/** An inhabitant: its slot parts like every kind. Turned by a tap through a mirror wrapper that exists only while it has a facing. */
+export function Actor(props: EntityViewProps) {
+  const facing = useFacing(props.entity.id);
+  return facing ? <Turned {...props} facing={facing} /> : <EntityView {...props} />;
+}
+
+function Turned({ facing, ...props }: EntityViewProps & { facing: Facing }) {
+  const turn = useSharedValue(1);
+  const reducedMotion = useContext(ReducedMotionContext);
+  useEffect(() => {
+    turn.set(reducedMotion ? facing.sens : withTiming(facing.sens, { duration: TURN_MS }));
+  }, [facing, turn, reducedMotion]);
+  const { pose } = props.entity;
+  const fx = pose.x + pose.w / 2;
+  const style = useAnimatedStyle(() => ({
+    transform: [{ translateX: fx }, { scaleX: turn.get() }, { translateX: -fx }],
+  }));
+  return (
+    <Animated.View
+      testID={`${props.entity.id}/turn`}
+      pointerEvents="none"
+      style={[{ position: "absolute", left: 0, top: 0, width: 0, height: 0 }, style]}
+    >
+      <EntityView {...props} />
+    </Animated.View>
+  );
+}
+
+// shortcut: SPEC Rendering rules want the shadow box in the WavePlan; WaveActor (behaviour/plan.ts) is outside R-24's writes, so a plan actor's shadow is footShadow at render, the function composeScene uses for inhabitants; move it to the plan when plan.ts is next touched.
+function Shadow({
+  id,
+  pose,
+  light,
+}: {
+  id: string;
+  pose: { x: number; y: number; w: number };
+  light: "day" | "night";
+}) {
+  return <ContactShadow id={id} box={footShadow([0, 0], pose.w)} pose={pose} light={light} />;
+}
+
+/** The painting of an actor's current sheet, its pose (one frame, anchored at the foot) and the layout of the whole sheet from the pose's top-left. */
+function figureOf(actor: WaveActor, sheet: string, light: "day" | "night", level: number) {
+  const visual = `${actor.configId}${sheet}`;
+  const body = actor.kind !== "trader" ? undefined : paintingOf(actor, visual, light);
+  const art =
+    actor.kind !== "trader"
+      ? animalFrameOf(actor.configId, light)
+      : body && { ...body, anchor: anchorOf(visual) };
+  const [fw, fh] = art?.frame ?? [art?.w ?? 0, art?.h ?? 0];
+  const layer = art && { ...art, w: fw, h: fh, key: "" };
+  const pose =
+    art?.anchor && layer
+      ? artPose(
+          { anchor: [art.anchor[0], art.anchor[1]], day: layer, night: layer },
+          [0, 0],
+          light,
+          figureScale(actor.kind),
+        )
+      : undefined;
+  // a multi-frame sheet is laid out by columns x rows from the host's top-left; the host clips to the first frame
+  const box = pose && { w: pose.w * (art?.columns ?? 1), h: pose.h * (art?.rows ?? 1) };
+  const size =
+    box &&
+    art &&
+    decodeSize(
+      box,
+      art,
+      PixelRatio.get(),
+      openDecodeCap(),
+      content.mapMeta.zoom.decode[level] ?? 1,
+    );
+  return { art, pose, box, size };
+}
+
+/** The turn holds until `until`, and a walk that began since the tap ends it too. */
+function turnHeld(
+  segments: readonly WaveSegment[],
+  startMs: number,
+  now: number,
+  at: number,
+  until: number,
+): boolean {
+  "worklet";
+  if (now >= until) return false;
+  for (let i = 0; i < segments.length; i++) {
+    const s = segments[i];
+    if (s && s.state === "walk" && startMs + s.t0 > at && startMs + s.t0 <= now) return false;
+  }
+  return true;
+}
+
+/** Releases the actor's facing when its hold is over, and when it unmounts. */
+// shortcut: checked only when PlanActor renders (each sheet or rank change, a new plan); a replan that drops the walk `until` named keeps the idle Mirror until the next wave's commit (about 15 s); arm one timeout at `until` if a profile shows it.
+function useReleaseWhen(id: string, over: boolean) {
+  useEffect(() => {
+    if (over) releaseActor(id);
+  }, [over, id]);
+  useEffect(() => () => releaseActor(id), [id]);
+}
+
+/** The hold has ended at the start of the drawn segment `seg`. */
+function holdOver(segments: readonly WaveSegment[], seg: number, startMs: number, f?: Facing) {
+  const s = segments[seg];
+  return (
+    f !== undefined &&
+    s !== undefined &&
+    !turnHeld(segments, startMs, startMs + s.t0, f.at, f.until)
+  );
+}
+
+/** A bird is drawn as its shadow on the ground alone (G8L-19c): its painting filled with BIRD_SHADOW, faded. */
+const lookOf = (kind: WaveActor["kind"]): { fade: number; tint?: string } =>
+  kind === "air" ? { fade: BIRD_SHADOW.alpha, tint: rawColors[BIRD_SHADOW.token] } : { fade: 1 };
+
+/** A step's lift (0), lean (1) or scale (2) at `local`; at rest outside a walk segment. */
+function stepOf(
+  gesture: Gesture | null,
+  act: WaveSegment | undefined,
+  local: number,
+  axis: 0 | 1 | 2,
+): number {
+  "worklet";
+  if (!gesture || act?.state !== "walk") return axis === 2 ? 1 : 0;
+  if (axis === 0) return gestureY(gesture, act, local);
+  return axis === 1 ? gestureRotate(gesture, act, local) : gestureScale(gesture, act, local);
+}
+
+/** A plan actor: one host at its painting's pose, moved by transform alone from the clock; re-rendered only when `seg` changes. */
+export function PlanActor({
+  actor,
+  seg,
+  startMs,
+  t,
+  light,
+}: {
+  actor: WaveActor;
+  seg: number;
+  startMs: number;
+  t: SharedValue<number>;
+  light: "day" | "night";
+}) {
+  const level = useContext(RestLevelContext);
+  const settle = useLoadReport(`${actor.id}/body`);
+  const facing = useFacing(actor.id);
+  // The drawn segment's start, not t.get(), which can be a frame short at a boundary.
+  const over = holdOver(actor.segments, seg, startMs, facing);
+  useReleaseWhen(actor.id, over);
+  useEffect(() => {
+    villageRuntime.clock = t;
+    return () => {
+      if (villageRuntime.clock === t) villageRuntime.clock = null;
+    };
+  }, [t]);
+  // Read on the JS side; a worklet gets the string. Only a trader has a gesture.
+  const gesture = actor.kind === "trader" ? gestureOf(content, actor.configId) : null;
+  const { veils } = actor;
+  const { fade, tint } = lookOf(actor.kind);
+  const style = useAnimatedStyle(() => {
+    const local = t.get() - startMs;
+    // WOW-CHECKLIST rule 5 (G8L-19c): only a step moves a figure; a work gesture tilted the whole painted figure, a
+    // motion no painting holds, so a trader at work stands still until painted work poses exist
+    const act = activeSegment(actor.segments, local);
+    // scalars only: the frame allocates nothing but the style it returns, whose shape never changes
+    return {
+      // hidden behind a building it would seem to stand on (A2); a bird is only its shadow gliding over the ground
+      opacity: veilAlpha(veils, local) * fade,
+      transform: [
+        { translateX: coordAt(actor.segments, local, 0) },
+        {
+          translateY: coordAt(actor.segments, local, 1) + stepOf(gesture, act, local, 0),
+        },
+        { rotate: `${stepOf(gesture, act, local, 1)}deg` },
+        { scale: stepOf(gesture, act, local, 2) },
+      ],
+    };
+  });
+  const kind = { kind: actor.kind, configId: actor.configId };
+  const { art, pose, box, size } = figureOf(
+    actor,
+    sheetOf(actor.kind, actor.segments[seg]),
+    light,
+    level,
+  );
+  const body =
+    art && size ? (
+      // one host per actor: its source swaps in place at a segment change, and the old frame is the host's own until the new one decodes (no second host for the budget to count).
+      <Image
+        testID={`${actor.id}/body`}
+        source={{ uri: uriOf(art.src), width: size.w, height: size.h }}
+        svgVariables={{ "--detail": level }}
+        contentFit="contain"
+        transition={0}
+        tintColor={tint}
+        style={{ position: "absolute", left: 0, top: 0, width: box?.w, height: box?.h }}
+        onLoad={settle}
+        onError={(e) => {
+          reportError("village.image", e.error);
+          settle();
+        }}
+      />
+    ) : null;
+  return (
+    <Animated.View
+      testID={actor.id}
+      pointerEvents="none"
+      style={[
+        {
+          position: "absolute",
+          left: pose?.x ?? 0,
+          top: pose?.y ?? 0,
+          width: pose?.w ?? 0,
+          height: pose?.h ?? 0,
+          // an animal clips its sheet in its own wrapper, so its shadow can spill below the feet
+          overflow: actor.kind === "air" ? "hidden" : "visible",
+          ...(nightFigure(kind as Entity, light) && {
+            filter: `brightness(${NIGHT_FIGURE_BRIGHTNESS})`,
+          }),
+        },
+        style,
+      ]}
+    >
+      <Turn
+        id={actor.id}
+        segments={actor.segments}
+        startMs={startMs}
+        t={t}
+        facing={facing}
+        over={over}
+        fx={-(pose?.x ?? 0)}
+      >
+        {/* shortcut: an animal without art (the dragon) has no pose and mounts a zero-size shadow and clip, so KIND_COSTS.animal stays exact; count by art when the dragon gets a sheet */}
+        {actor.kind !== "air" ? (
+          <Shadow id={actor.id} pose={pose ?? { x: 0, y: 0, w: 0 }} light={light} />
+        ) : null}
+        {actor.kind === "animal" ? (
+          <View
+            testID={`${actor.id}/clip`}
+            style={{
+              position: "absolute",
+              left: 0,
+              top: 0,
+              width: pose?.w ?? 0,
+              height: pose?.h ?? 0,
+              overflow: "hidden",
+            }}
+          >
+            {body}
+          </View>
+        ) : (
+          body
+        )}
+      </Turn>
+    </Animated.View>
+  );
+}
+
+/** The mirror: a child of the host that lives only while a hold does (none: the children, no shared value, no mapper). */
+// shortcut: the first facing and the end of a hold re-parent the body Image (and an inhabitant's EntityView), one remount each that can show a blank frame until it decodes; mount the wrapper always once the node budget allows it.
+// `over`: the hold ended in this render, so no Mirror is drawn while the release effect runs.
+function Turn({
+  facing,
+  over,
+  children,
+  ...rest
+}: TurnProps & { facing: Facing | undefined; over: boolean }) {
+  return facing && !over ? (
+    <Mirror facing={facing} {...rest}>
+      {children}
+    </Mirror>
+  ) : (
+    children
+  );
+}
+
+type TurnProps = {
+  id: string;
+  segments: readonly WaveSegment[];
+  startMs: number;
+  t: SharedValue<number>;
+  fx: number;
+  children: ReactNode;
+};
+
+function Mirror({
+  id,
+  segments,
+  startMs,
+  t,
+  facing,
+  fx,
+  children,
+}: TurnProps & { facing: Facing }) {
+  const turn = useSharedValue(1);
+  // The previous facing's [at, until], copied: the Facing objects are reused buffers (faceActor).
+  const last = useRef<[number, number]>([Number.NaN, Number.NaN]);
+  const reducedMotion = useContext(ReducedMotionContext);
+  // Primitives only into the worklet: Reanimated caches and freezes a captured object by identity,
+  // and the Facing buffer is rewritten two taps later.
+  const { sens, at, until } = facing;
+  useEffect(() => {
+    const [lastAt, lastUntil] = last.current;
+    // A hold that ended shows the actor facing front again: start the new turn from there. Only a tap in the
+    // window between the worklet seeing `until` and the commit that releases the facing reaches this.
+    if (!Number.isNaN(lastAt) && !turnHeld(segments, startMs, t.get(), lastAt, lastUntil))
+      turn.set(1);
+    last.current[0] = at;
+    last.current[1] = until;
+    // Reduced motion keeps the information (which way it faces) and drops the 180 ms swing.
+    turn.set(reducedMotion ? sens : withTiming(sens, { duration: TURN_MS }));
+  }, [sens, at, until, turn, segments, startMs, t, reducedMotion]);
+  const style = useAnimatedStyle(() => ({
+    transform: [
+      { translateX: fx },
+      { scaleX: turnHeld(segments, startMs, t.get(), at, until) ? turn.get() : 1 },
+      { translateX: -fx },
+    ],
+  }));
+  return (
+    <Animated.View
+      testID={`${id}/turn`}
+      pointerEvents="none"
+      style={[{ position: "absolute", left: 0, top: 0, width: 0, height: 0 }, style]}
+    >
+      {children}
+    </Animated.View>
+  );
+}

@@ -1,0 +1,163 @@
+{
+  "content/village/paint/yards/archery_range.webp": {
+    "provider": "Black Forest Labs (direct API)",
+    "model": "flux-3-image-klein",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
+    "derived_from": "the level 12 day ground raster of the building's skirt box (tools/engine/generate-ground-raster.ts)",
+    "how": "G8L-16: a Klein paint-over of the yard in context (docs/architecture/engine/g8-look/tracks/g8l-16/paint.py, attempt 2, candidate 2, seed 689875354), cut by cut.py under the feathered yard mask of inputs.ts; the ground around is not kept"
+  },
+  "content/village/paint/yards/armory.webp": {
+    "provider": "Black Forest Labs (direct API)",
+    "model": "flux-3-image-klein",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
+    "derived_from": "the level 12 day ground raster of the building's skirt box (tools/engine/generate-ground-raster.ts)",
+    "how": "G8L-16: a Klein paint-over of the yard in context (docs/architecture/engine/g8-look/tracks/g8l-16/paint.py, attempt 2, candidate 1, seed 856461385), cut by cut.py under the feathered yard mask of inputs.ts; the ground around is not kept"
+  },
+  "content/village/paint/yards/barn.webp": {
+    "provider": "Black Forest Labs (direct API)",
+    "model": "flux-3-image-klein",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
+    "derived_from": "the level 12 day ground raster of the building's skirt box (tools/engine/generate-ground-raster.ts)",
+    "how": "G8L-16: a Klein paint-over of the yard in context (docs/architecture/engine/g8-look/tracks/g8l-16/paint.py, attempt 1, candidate 0, seed 1106759423), cut by cut.py under the feathered yard mask of inputs.ts; the ground around is not kept"
+  },
+  "content/village/paint/yards/campfire.webp": {
+    "provider": "Black Forest Labs (direct API)",
+    "model": "flux-3-image-klein",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
+    "derived_from": "the level 12 day ground raster of the building's skirt box (tools/engine/generate-ground-raster.ts)",
+    "how": "G8L-16: a Klein paint-over of the yard in context (docs/architecture/engine/g8-look/tracks/g8l-16/paint.py, attempt 2, candidate 0, seed 309480503), cut by cut.py under the feathered yard mask of inputs.ts; the ground around is not kept"
+  },
+  "content/village/paint/yards/castle_wall.webp": {
+    "provider": "Black Forest Labs (direct API)",
+    "model": "flux-3-image-klein",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
+    "derived_from": "the level 12 day ground raster of the building's skirt box (tools/engine/generate-ground-raster.ts)",
+    "how": "G8L-16: a Klein paint-over of the yard in context (docs/architecture/engine/g8-look/tracks/g8l-16/paint.py, attempt 1, candidate 1, seed 632162278), cut by cut.py under the feathered yard mask of inputs.ts; the ground around is not kept"
+  },
+  "content/village/paint/yards/champion_arena.webp": {
+    "provider": "Black Forest Labs (direct API)",
+    "model": "flux-3-image-klein",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
+    "derived_from": "the day ground raster, at the level the building first stands at, of the building's skirt box (tools/engine/generate-ground-raster.ts)",
+    "how": "G8L-18c (G8L-16 procedure, new plot of the portrait layout): a Klein paint-over of the yard in context (docs/architecture/engine/g8-look/tracks/g8l-18c/paint.py, attempt 1, candidate 2, seed 1537778830), cut by cut.py under the feathered yard mask of inputs.ts; the ground around is not kept"
+  },
+  "content/village/paint/yards/dragon_lair.webp": {
+    "provider": "Black Forest Labs (direct API)",
+    "model": "flux-3-image-klein",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
+    "derived_from": "the level 12 day ground raster of the building's skirt box (tools/engine/generate-ground-raster.ts)",
+    "how": "G8L-16: a Klein paint-over of the yard in context (docs/architecture/engine/g8-look/tracks/g8l-16/paint.py, attempt 1, candidate 2, seed 3946940310), cut by cut.py under the feathered yard mask of inputs.ts; the ground around is not kept"
+  },
+  "content/village/paint/yards/druid_grove.webp": {
+    "provider": "Black Forest Labs (direct API)",
+    "model": "flux-3-image-klein",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
+    "derived_from": "the day ground raster, at the level the building first stands at, of the building's skirt box (tools/engine/generate-ground-raster.ts)",
+    "how": "G8L-30 (G8L-16 procedure, new plot of the portrait layout): a Klein paint-over of the yard in context (docs/architecture/engine/g8-look/tracks/g8l-30/paint.py, attempt 1, candidate 1, seed 3872221354), cut by cut.py under the feathered yard mask of inputs.ts; the ground around is not kept"
+  },
+  "content/village/paint/yards/farm.webp": {
+    "provider": "Black Forest Labs (direct API)",
+    "model": "flux-3-image-klein",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
+    "derived_from": "the day ground raster, at the level the building first stands at, of the building's skirt box (tools/engine/generate-ground-raster.ts)",
+    "how": "G8L-30 (G8L-16 procedure, new plot of the portrait layout): a Klein paint-over of the yard in context (docs/architecture/engine/g8-look/tracks/g8l-30/paint.py, attempt 1, candidate 0, seed 375061158), cut by cut.py under the feathered yard mask of inputs.ts; the ground around is not kept"
+  },
+  "content/village/paint/yards/forge.webp": {
+    "provider": "Black Forest Labs (direct API)",
+    "model": "flux-3-image-klein",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
+    "derived_from": "the level 12 day ground raster of the building's skirt box (tools/engine/generate-ground-raster.ts)",
+    "how": "G8L-16: a Klein paint-over of the yard in context (docs/architecture/engine/g8-look/tracks/g8l-16/paint.py, attempt 1, candidate 2, seed 1289465416), cut by cut.py under the feathered yard mask of inputs.ts; the ground around is not kept"
+  },
+  "content/village/paint/yards/fountain.webp": {
+    "provider": "Black Forest Labs (direct API)",
+    "model": "flux-3-image-klein",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
+    "derived_from": "the level 12 day ground raster of the building's skirt box (tools/engine/generate-ground-raster.ts)",
+    "how": "G8L-16: a Klein paint-over of the yard in context (docs/architecture/engine/g8-look/tracks/g8l-16/paint.py, attempt 1, candidate 1, seed 4028583010), cut by cut.py under the feathered yard mask of inputs.ts; the ground around is not kept"
+  },
+  "content/village/paint/yards/heroes_hall.webp": {
+    "provider": "Black Forest Labs (direct API)",
+    "model": "flux-3-image-klein",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
+    "derived_from": "the level 12 day ground raster of the building's skirt box (tools/engine/generate-ground-raster.ts)",
+    "how": "G8L-16: a Klein paint-over of the yard in context (docs/architecture/engine/g8-look/tracks/g8l-16/paint.py, attempt 2, candidate 0, seed 1906572005), cut by cut.py under the feathered yard mask of inputs.ts; the ground around is not kept"
+  },
+  "content/village/paint/yards/high_road.webp": {
+    "provider": "Black Forest Labs (direct API)",
+    "model": "flux-3-image-klein",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
+    "derived_from": "the level 12 day ground raster of the building's skirt box (tools/engine/generate-ground-raster.ts)",
+    "how": "G8L-16: a Klein paint-over of the yard in context (docs/architecture/engine/g8-look/tracks/g8l-16/paint.py, attempt 2, candidate 1, seed 71099033), cut by cut.py under the feathered yard mask of inputs.ts; the ground around is not kept"
+  },
+  "content/village/paint/yards/keep.webp": {
+    "provider": "Black Forest Labs (direct API)",
+    "model": "flux-3-image-klein",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
+    "derived_from": "the level 12 day ground raster of the building's skirt box (tools/engine/generate-ground-raster.ts)",
+    "how": "G8L-16: a Klein paint-over of the yard in context (docs/architecture/engine/g8-look/tracks/g8l-16/paint.py, attempt 1, candidate 0, seed 3760138293), cut by cut.py under the feathered yard mask of inputs.ts; the ground around is not kept. G8L-68: copied as the keep's yard (both 1 x 1 trophies on grass), laid by its corner (yards.json corner [17, 6], moved with the building) G8L-85: its front half faded out (alpha x 0 below y 100 of 191, over 18 px): the earth patch, barrel and ladder ran past the keep's plot over the forest canopy below the wall (docs/architecture/engine/g8-look/BOARD.md, G8L-85)."
+  },
+  "content/village/paint/yards/monument.webp": {
+    "provider": "Black Forest Labs (direct API)",
+    "model": "flux-3-image-klein",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
+    "derived_from": "the level 12 day ground raster of the monument's skirt box (tools/engine/generate-ground-raster.ts)",
+    "how": "G8L-48: a Klein paint-over of the monument's paved yard in context (docs/architecture/engine/g8-look/tracks/g8l-48/yard.py, attempt 1, candidate 1, seed 1247524933), cut under the feathered yard mask of yard-input.ts.txt; the ground around is not kept"
+  },
+  "content/village/paint/yards/observatory.webp": {
+    "provider": "Black Forest Labs (direct API)",
+    "model": "flux-3-image-klein",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
+    "derived_from": "the level 12 day ground raster of the building's skirt box (tools/engine/generate-ground-raster.ts)",
+    "how": "G8L-16: a Klein paint-over of the yard in context (docs/architecture/engine/g8-look/tracks/g8l-16/paint.py, attempt 1, candidate 0, seed 2039994309), cut by cut.py under the feathered yard mask of inputs.ts; the ground around is not kept"
+  },
+  "content/village/paint/yards/quarry.webp": {
+    "provider": "Black Forest Labs (direct API)",
+    "model": "flux-3-image-klein",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
+    "derived_from": "the day ground raster, at the level the building first stands at, of the building's skirt box (tools/engine/generate-ground-raster.ts)",
+    "how": "G8L-30 (G8L-16 procedure, new plot of the portrait layout): a Klein paint-over of the yard in context (docs/architecture/engine/g8-look/tracks/g8l-30/paint.py, attempt 1, candidate 1, seed 877395958), cut by cut.py under the feathered yard mask of inputs.ts; the ground around is not kept"
+  },
+  "content/village/paint/yards/tent.webp": {
+    "provider": "Black Forest Labs (direct API)",
+    "model": "flux-3-image-klein",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
+    "derived_from": "the day ground raster, at the level the building first stands at, of the building's skirt box (tools/engine/generate-ground-raster.ts)",
+    "how": "G8L-30 (G8L-16 procedure, new plot of the portrait layout): a Klein paint-over of the yard in context (docs/architecture/engine/g8-look/tracks/g8l-30/paint.py, attempt 1, candidate 1, seed 1767848060), cut by cut.py under the feathered yard mask of inputs.ts; the ground around is not kept"
+  },
+  "content/village/paint/yards/training_dummy.webp": {
+    "provider": "Black Forest Labs (direct API)",
+    "model": "flux-3-image-klein",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
+    "derived_from": "the day ground raster, at the level the building first stands at, of the building's skirt box (tools/engine/generate-ground-raster.ts)",
+    "how": "G8L-30 (G8L-16 procedure, new plot of the portrait layout): a Klein paint-over of the yard in context (docs/architecture/engine/g8-look/tracks/g8l-30/paint.py, attempt 1, candidate 1, seed 1059828469), cut by cut.py under the feathered yard mask of inputs.ts; the ground around is not kept"
+  },
+  "content/village/paint/yards/watchtower.webp": {
+    "provider": "Black Forest Labs (direct API)",
+    "model": "flux-3-image-klein",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
+    "derived_from": "the level 12 day ground raster of the building's skirt box (tools/engine/generate-ground-raster.ts)",
+    "how": "G8L-16: a Klein paint-over of the yard in context (docs/architecture/engine/g8-look/tracks/g8l-16/paint.py, attempt 1, candidate 0, seed 3760138293), cut by cut.py under the feathered yard mask of inputs.ts; the ground around is not kept"
+  },
+  "content/village/paint/yards/well.webp": {
+    "provider": "Black Forest Labs (direct API)",
+    "model": "flux-3-image-klein",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
+    "derived_from": "the day ground raster, at the level the building first stands at, of the building's skirt box (tools/engine/generate-ground-raster.ts)",
+    "how": "G8L-30 (G8L-16 procedure, new plot of the portrait layout): a Klein paint-over of the yard in context (docs/architecture/engine/g8-look/tracks/g8l-30/paint.py, attempt 1, candidate 0, seed 1521511825), cut by cut.py under the feathered yard mask of inputs.ts; the ground around is not kept"
+  },
+  "content/village/paint/yards/windmill.webp": {
+    "provider": "Black Forest Labs (direct API)",
+    "model": "flux-3-image-klein",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
+    "derived_from": "the day ground raster, at the level the building first stands at, of the building's skirt box (tools/engine/generate-ground-raster.ts)",
+    "how": "G8L-18c (G8L-16 procedure, new plot of the portrait layout): a Klein paint-over of the yard in context (docs/architecture/engine/g8-look/tracks/g8l-18c/paint.py, attempt 1, candidate 2, seed 3860577634), cut by cut.py under the feathered yard mask of inputs.ts; the ground around is not kept"
+  },
+  "content/village/paint/yards/wizard_tower.webp": {
+    "provider": "Black Forest Labs (direct API)",
+    "model": "flux-3-image-klein",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
+    "derived_from": "the day ground raster, at the level the building first stands at, of the building's skirt box (tools/engine/generate-ground-raster.ts)",
+    "how": "G8L-30 (G8L-16 procedure, new plot of the portrait layout): a Klein paint-over of the yard in context (docs/architecture/engine/g8-look/tracks/g8l-30/paint.py, attempt 1, candidate 1, seed 2696991252), cut by cut.py under the feathered yard mask of inputs.ts; the ground around is not kept"
+  }
+}

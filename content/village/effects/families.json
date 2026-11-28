@@ -1,0 +1,31 @@
+{
+  "always": [
+    "water",
+    "fire",
+    "smoke",
+    "lights",
+    "scenery",
+    "villagers",
+    "animals",
+    "birds",
+    "wind"
+  ],
+  "families": [
+    "water",
+    "fire",
+    "smoke",
+    "villagers",
+    "animals",
+    "birds",
+    "fireflies",
+    "lights",
+    "signal",
+    "mill",
+    "wind",
+    "growth",
+    "scenery"
+  ],
+  "growth": "growth",
+  "rotation": ["signal", "fireflies", "mill"],
+  "seats": 10
+}

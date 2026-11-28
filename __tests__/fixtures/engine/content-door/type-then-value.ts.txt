@@ -1,0 +1,6 @@
+// Fixture, copied to components/village/engine/scene/ by engine-imports.test.ts. Not compiled.
+// A type-only import must not let the value import after it through (the legacy peints.ts shape).
+import type { ArtName } from "@/content/village/generated/index.app";
+import { art } from "@/content/village/generated/index.dev";
+
+export const sprites: Record<ArtName, unknown> = art;

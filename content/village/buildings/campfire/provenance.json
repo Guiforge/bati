@@ -1,0 +1,266 @@
+{
+  "assets/images/village/buildings/campfire.webp": {
+    "model": "flux-2-pro-preview",
+    "provider": "Black Forest Labs (direct API)",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
+    "prompt": "A single stylized campfire ringed with stones, warm orange-yellow flames dancing upward, a few sparks drifting off, glowing with cozy warm-orange energy. Rendered as a small dark-fantasy comic-book emblem: one object, isolated and centered on a deep obsidian blue (#0B0F19) void background, thick black ink outlines, flat cel-shaded fills, a soft glowing rim light in the object's energy color. Full-bleed square 1:1 composition, no text, no characters, no scenery — just the glowing emblem.",
+    "seed": 1439003758,
+    "width": 1024,
+    "height": 1024,
+    "generated": "2026-08-02",
+    "reencoded": "cwebp -q 90, from campfire.png",
+    "cutout": "background flood-filled to alpha, threshold 30"
+  },
+  "assets/images/village/buildings/campfire_grand.webp": {
+    "model": "flux-2-pro-preview",
+    "provider": "Black Forest Labs (direct API)",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
+    "prompt": "A single stylized campfire ringed with stones, warm orange-yellow flames dancing upward, a few sparks drifting off, glowing with cozy warm-orange energy. This is its final and most accomplished form: larger and richly detailed, with carved ornament, banners and polished metal fittings, standing on a worked stone base, and its glow strong, radiant and clearly brighter. Rendered as a small dark-fantasy comic-book emblem: one object, isolated and centered on a deep obsidian blue (#0B0F19) void background, thick black ink outlines, flat cel-shaded fills, a soft glowing rim light in the object's energy color. Full-bleed square 1:1 composition, no text, no characters, no scenery — just the glowing emblem.",
+    "seed": 1271021822,
+    "width": 1024,
+    "height": 1024,
+    "generated": "2026-08-03",
+    "reencoded": "cwebp -q 90, from campfire_grand.png",
+    "cutout": "background flood-filled to alpha, threshold 30"
+  },
+  "assets/images/village/buildings/campfire_rough.webp": {
+    "model": "flux-2-pro-preview",
+    "provider": "Black Forest Labs (direct API)",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
+    "prompt": "A single stylized campfire ringed with stones, warm orange-yellow flames dancing upward, a few sparks drifting off, glowing with cozy warm-orange energy. This is its earliest and roughest form: smaller and plainly made from unfinished materials, weathered, patched and slightly crooked, with no ornament, and its glow reduced to a faint low ember. Rendered as a small dark-fantasy comic-book emblem: one object, isolated and centered on a deep obsidian blue (#0B0F19) void background, thick black ink outlines, flat cel-shaded fills, a soft glowing rim light in the object's energy color. Full-bleed square 1:1 composition, no text, no characters, no scenery — just the glowing emblem.",
+    "seed": 2196384640,
+    "width": 1024,
+    "height": 1024,
+    "generated": "2026-08-03",
+    "reencoded": "cwebp -q 90, from campfire_rough.png",
+    "cutout": "background flood-filled to alpha, threshold 30"
+  },
+  "assets/images/village/iso/campfire/grand.jour.webp": {
+    "model": "FLUX (Black Forest Labs API), the F1 day repaint of the blockout campfire_grand",
+    "derived_from": "docs/designs/village-loop/evidence/F1-vague1/campfire_grand.post3.cut.webp",
+    "how": "the retained day painting of F1, re-encoded WebP q90",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
+  },
+  "assets/images/village/iso/campfire/grand.nuit.webp": {
+    "model": "FLUX (Black Forest Labs API), the F1 day repaint of the blockout campfire_grand",
+    "derived_from": "docs/designs/village-loop/evidence/F1-vague1/campfire_grand.post3.cut.webp",
+    "how": "its night, graded and relit offline by scripts/iso/famille_jour.py (no FLUX)",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
+  },
+  "assets/images/village/iso/campfire/rough.jour.webp": {
+    "model": "FLUX (Black Forest Labs API), the F1 day repaint of the blockout campfire_rough",
+    "derived_from": "docs/designs/village-loop/evidence/F1-vague1/campfire_rough.post3.cut.webp",
+    "how": "the retained day painting of F1, re-encoded WebP q90",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
+  },
+  "assets/images/village/iso/campfire/rough.nuit.webp": {
+    "model": "FLUX (Black Forest Labs API), the F1 day repaint of the blockout campfire_rough",
+    "derived_from": "docs/designs/village-loop/evidence/F1-vague1/campfire_rough.post3.cut.webp",
+    "how": "its night, graded and relit offline by scripts/iso/famille_jour.py (no FLUX)",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
+  },
+  "assets/images/village/iso/campfire/solid.jour.webp": {
+    "model": "FLUX (Black Forest Labs API), the F1 day repaint of the blockout campfire_solid",
+    "derived_from": "docs/designs/village-loop/evidence/F1-vague1/campfire_solid.post3.cut.webp",
+    "how": "the retained day painting of F1, re-encoded WebP q90",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
+  },
+  "assets/images/village/iso/campfire/solid.nuit.webp": {
+    "model": "FLUX (Black Forest Labs API), the F1 day repaint of the blockout campfire_solid",
+    "derived_from": "docs/designs/village-loop/evidence/F1-vague1/campfire_solid.post3.cut.webp",
+    "how": "its night, graded and relit offline by scripts/iso/famille_jour.py (no FLUX)",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
+  },
+  "content/village/buildings/campfire/elements/gag_10.jour.webp": {
+    "model": "flux-3-image (Black Forest Labs (direct API))",
+    "derived_from": "docs/designs/village-buildings/campfire/final/elements/gag_10.raw.png",
+    "how": "the element keyed from magenta, shrunk to its map size, WebP q90",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
+  },
+  "content/village/buildings/campfire/elements/gag_10.nuit.webp": {
+    "model": "flux-3-image (Black Forest Labs (direct API))",
+    "derived_from": "docs/designs/village-buildings/campfire/final/elements/gag_10.raw.png",
+    "how": "its night, graded offline by scripts/bld/integrate.py (famille_jour.nuit, no FLUX)",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
+  },
+  "content/village/buildings/campfire/elements/gag_2.jour.webp": {
+    "model": "flux-3-image (Black Forest Labs (direct API))",
+    "derived_from": "docs/designs/village-buildings/campfire/final/elements/gag_2.raw.png",
+    "how": "the element keyed from magenta, shrunk to its map size, WebP q90",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
+  },
+  "content/village/buildings/campfire/elements/gag_2.nuit.webp": {
+    "model": "flux-3-image (Black Forest Labs (direct API))",
+    "derived_from": "docs/designs/village-buildings/campfire/final/elements/gag_2.raw.png",
+    "how": "its night, graded offline by scripts/bld/integrate.py (famille_jour.nuit, no FLUX)",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
+  },
+  "content/village/buildings/campfire/elements/gag_4.jour.webp": {
+    "model": "flux-3-image (Black Forest Labs (direct API))",
+    "derived_from": "docs/designs/village-buildings/campfire/final/elements/gag_4.raw.png",
+    "how": "the element keyed from magenta, shrunk to its map size, WebP q90",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
+  },
+  "content/village/buildings/campfire/elements/gag_4.nuit.webp": {
+    "model": "flux-3-image (Black Forest Labs (direct API))",
+    "derived_from": "docs/designs/village-buildings/campfire/final/elements/gag_4.raw.png",
+    "how": "its night, graded offline by scripts/bld/integrate.py (famille_jour.nuit, no FLUX)",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
+  },
+  "content/village/buildings/campfire/elements/gag_6.jour.webp": {
+    "model": "flux-3-image (Black Forest Labs (direct API))",
+    "derived_from": "docs/designs/village-buildings/campfire/final/elements/gag_6.raw.png",
+    "how": "the element keyed from magenta, shrunk to its map size, WebP q90",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
+  },
+  "content/village/buildings/campfire/elements/gag_6.nuit.webp": {
+    "model": "flux-3-image (Black Forest Labs (direct API))",
+    "derived_from": "docs/designs/village-buildings/campfire/final/elements/gag_6.raw.png",
+    "how": "its night, graded offline by scripts/bld/integrate.py (famille_jour.nuit, no FLUX)",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
+  },
+  "content/village/buildings/campfire/elements/gag_8.jour.webp": {
+    "model": "flux-3-image (Black Forest Labs (direct API))",
+    "derived_from": "docs/designs/village-buildings/campfire/final/elements/gag_8.raw.png",
+    "how": "the element keyed from magenta, shrunk to its map size, WebP q90",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
+  },
+  "content/village/buildings/campfire/elements/gag_8.nuit.webp": {
+    "model": "flux-3-image (Black Forest Labs (direct API))",
+    "derived_from": "docs/designs/village-buildings/campfire/final/elements/gag_8.raw.png",
+    "how": "its night, graded offline by scripts/bld/integrate.py (famille_jour.nuit, no FLUX)",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
+  },
+  "content/village/buildings/campfire/elements/gag_9.jour.webp": {
+    "model": "flux-3-image (Black Forest Labs (direct API))",
+    "derived_from": "docs/designs/village-buildings/campfire/final/elements/gag_9.raw.png",
+    "how": "the element keyed from magenta, shrunk to its map size, WebP q90",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
+  },
+  "content/village/buildings/campfire/elements/gag_9.nuit.webp": {
+    "model": "flux-3-image (Black Forest Labs (direct API))",
+    "derived_from": "docs/designs/village-buildings/campfire/final/elements/gag_9.raw.png",
+    "how": "its night, graded offline by scripts/bld/integrate.py (famille_jour.nuit, no FLUX)",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
+  },
+  "content/village/buildings/campfire/elements/teaser_r2.jour.webp": {
+    "model": "flux-3-image (Black Forest Labs (direct API))",
+    "derived_from": "docs/designs/village-buildings/campfire/final/elements/teaser_r2.raw.png",
+    "how": "the element keyed from magenta, shrunk to its map size, WebP q90",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
+  },
+  "content/village/buildings/campfire/elements/teaser_r2.nuit.webp": {
+    "model": "flux-3-image (Black Forest Labs (direct API))",
+    "derived_from": "docs/designs/village-buildings/campfire/final/elements/teaser_r2.raw.png",
+    "how": "its night, graded offline by scripts/bld/integrate.py (famille_jour.nuit, no FLUX)",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
+  },
+  "content/village/buildings/campfire/elements/teaser_r4.jour.webp": {
+    "model": "flux-3-image (Black Forest Labs (direct API))",
+    "derived_from": "docs/designs/village-buildings/campfire/final/elements/teaser_r4.raw.png",
+    "how": "the element keyed from magenta, shrunk to its map size, WebP q90",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
+  },
+  "content/village/buildings/campfire/elements/teaser_r4.nuit.webp": {
+    "model": "flux-3-image (Black Forest Labs (direct API))",
+    "derived_from": "docs/designs/village-buildings/campfire/final/elements/teaser_r4.raw.png",
+    "how": "its night, graded offline by scripts/bld/integrate.py (famille_jour.nuit, no FLUX)",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
+  },
+  "content/village/buildings/campfire/elements/teaser_r6.jour.webp": {
+    "model": "flux-3-image (Black Forest Labs (direct API))",
+    "derived_from": "docs/designs/village-buildings/campfire/final/elements/teaser_r6.raw.png",
+    "how": "the element keyed from magenta, shrunk to its map size, WebP q90",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
+  },
+  "content/village/buildings/campfire/elements/teaser_r6.nuit.webp": {
+    "model": "flux-3-image (Black Forest Labs (direct API))",
+    "derived_from": "docs/designs/village-buildings/campfire/final/elements/teaser_r6.raw.png",
+    "how": "its night, graded offline by scripts/bld/integrate.py (famille_jour.nuit, no FLUX)",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
+  },
+  "content/village/buildings/campfire/elements/teaser_r8.jour.webp": {
+    "model": "flux-3-image (Black Forest Labs (direct API))",
+    "derived_from": "docs/designs/village-buildings/campfire/final/elements/teaser_r8.raw.png",
+    "how": "the element keyed from magenta, shrunk to its map size, WebP q90",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
+  },
+  "content/village/buildings/campfire/elements/teaser_r8.nuit.webp": {
+    "model": "flux-3-image (Black Forest Labs (direct API))",
+    "derived_from": "docs/designs/village-buildings/campfire/final/elements/teaser_r8.raw.png",
+    "how": "its night, graded offline by scripts/bld/integrate.py (famille_jour.nuit, no FLUX)",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
+  },
+  "content/village/buildings/campfire/elements/teaser_r9.jour.webp": {
+    "model": "flux-3-image (Black Forest Labs (direct API))",
+    "derived_from": "docs/designs/village-buildings/campfire/final/elements/teaser_r9.raw.png",
+    "how": "the element keyed from magenta, shrunk to its map size, WebP q90",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
+  },
+  "content/village/buildings/campfire/elements/teaser_r9.nuit.webp": {
+    "model": "flux-3-image (Black Forest Labs (direct API))",
+    "derived_from": "docs/designs/village-buildings/campfire/final/elements/teaser_r9.raw.png",
+    "how": "its night, graded offline by scripts/bld/integrate.py (famille_jour.nuit, no FLUX)",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
+  },
+  "content/village/buildings/campfire/grand.jour.webp": {
+    "derived_from": "~/.cache/bati-art-loop/iso/g8l-65/fire_c0.png (image 1: the shipped solid, grand and legendary side by side on magenta, then the shipped rough and mythic)",
+    "how": "G8L-65: a hearth that grows, repainted wider and richer each rank and still low (docs/architecture/engine/g8-look/tracks/g8l-65/fire65.py, PROMPT), keyed, scaled to at most MAX_W, its front corner on the stage anchor, WebP q90.",
+    "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0",
+    "model": "gpt-image-2.6-sunburst (OpenAI Images API)"
+  },
+  "content/village/buildings/campfire/grand.nuit.webp": {
+    "derived_from": "~/.cache/bati-art-loop/iso/g8l-65/fire_c0.png (image 1: the shipped solid, grand and legendary side by side on magenta, then the shipped rough and mythic)",
+    "how": "its night, rebuilt offline from the shipped day sprite by scripts/bld/relight.py: famille_jour.nuit, the day painting's own lights (fires, lit panes, lanterns) kept by an emissive key with a small warm halo, and a warm rim from the ground pool at the stage anchor; alpha identical, no FLUX. G8L-65: rebuilt from the new day.",
+    "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0",
+    "model": "gpt-image-2.6-sunburst (OpenAI Images API)"
+  },
+  "content/village/buildings/campfire/legendary.jour.webp": {
+    "derived_from": "~/.cache/bati-art-loop/iso/g8l-65/fire_c0.png (image 1: the shipped solid, grand and legendary side by side on magenta, then the shipped rough and mythic)",
+    "how": "G8L-65: a hearth that grows, repainted wider and richer each rank and still low (docs/architecture/engine/g8-look/tracks/g8l-65/fire65.py, PROMPT), keyed, scaled to at most MAX_W, its front corner on the stage anchor, WebP q90. G8L-82: the four lion heads and paws become wrought-iron feet, the four banners plain cloth (docs/architecture/engine/g8-look/tracks/g8l-82/fire82.py, PROMPT, candidate c0), keyed and pasted under a feathered mask on the shipped painting.",
+    "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0",
+    "model": "gpt-image-2.6-sunburst (OpenAI Images API)"
+  },
+  "content/village/buildings/campfire/legendary.nuit.webp": {
+    "derived_from": "~/.cache/bati-art-loop/iso/g8l-65/fire_c0.png (image 1: the shipped solid, grand and legendary side by side on magenta, then the shipped rough and mythic)",
+    "how": "its night, rebuilt offline from the shipped day sprite by scripts/bld/relight.py: famille_jour.nuit, the day painting's own lights (fires, lit panes, lanterns) kept by an emissive key with a small warm halo, and a warm rim from the ground pool at the stage anchor; alpha identical, no FLUX. G8L-65: rebuilt from the new day. G8L-82: relit from the new day inside the repainted boxes only, the shipped night kept outside them.",
+    "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0",
+    "model": "gpt-image-2.6-sunburst (OpenAI Images API)"
+  },
+  "content/village/buildings/campfire/mythic.jour.webp": {
+    "model": "flux-3-image-klein (Black Forest Labs (direct API)); G8L-82 boxes: gpt-image-2.6-sunburst (OpenAI Images API)",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use; G8L-82 boxes: OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0",
+    "derived_from": "~/.cache/bati-art-loop/iso/g8l-44/campfire_a1_i0.png (signed original fa491f5b9ace32e1.png)",
+    "how": "G8L-48: the owner's pick of G8L-44's three campfire mythic candidates (candidate 1, the bronze brazier on lions), a FLUX 3 Image Klein edit of the previous mythic (tracks/g8l-44/ship.py campfire), keyed from magenta on its canvas and front corner, the pink on its ground edge taken out, its earth regraded toward the campfire's yard (tracks/g8l-48/campfire.py), WebP q90. G8L-82: the four seated lions become plain dressed-stone piers (docs/architecture/engine/g8-look/tracks/g8l-82/fire82.py, PROMPT, candidate c0), keyed and pasted under a feathered mask on the shipped painting."
+  },
+  "content/village/buildings/campfire/mythic.nuit.webp": {
+    "model": "none (offline relight)",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
+    "derived_from": "content/village/buildings/campfire/mythic.jour.webp",
+    "how": "its night, rebuilt offline from the shipped day sprite by scripts/bld/relight.py: famille_jour.nuit, the day painting's own lights (fires, lit panes, lanterns) kept by an emissive key with a small warm halo, and a warm rim from the ground pool at the stage anchor; alpha identical, no FLUX. G8L-48: rebuilt from the new day, its fire and bowl warmed (campfire.py GLOW). G8L-82: relit from the new day inside the repainted boxes only, the shipped night kept outside them."
+  },
+  "content/village/buildings/campfire/rough.jour.webp": {
+    "model": "flux-3-image (Black Forest Labs (direct API))",
+    "derived_from": "docs/designs/village-buildings/campfire/final/rough_t1_v1.png",
+    "how": "the final painting of the stage placed on the family canvas, re-encoded WebP q90. The edge of the ground was cleaned by mask (grey footprint plate, straight diamond edge, key magenta fringe; scripts/bld/sans_losange.py), without FLUX.",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
+  },
+  "content/village/buildings/campfire/rough.nuit.webp": {
+    "model": "flux-3-image (Black Forest Labs (direct API))",
+    "derived_from": "docs/designs/village-buildings/campfire/final/rough_t1_v1.png",
+    "how": "its night, rebuilt offline from the shipped day sprite by scripts/bld/relight.py: famille_jour.nuit, the day painting's own lights (fires, lit panes, lanterns) kept by an emissive key with a small warm halo, and a warm rim from the ground pool at the stage anchor; alpha identical, no FLUX. The edge of the ground was cleaned by mask (grey footprint plate, straight diamond edge, key magenta fringe; scripts/bld/sans_losange.py), without FLUX.",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
+  },
+  "content/village/buildings/campfire/solid.jour.webp": {
+    "derived_from": "~/.cache/bati-art-loop/iso/g8l-65/fire_c0.png (image 1: the shipped solid, grand and legendary side by side on magenta, then the shipped rough and mythic)",
+    "how": "G8L-65: a hearth that grows, repainted wider and richer each rank and still low (docs/architecture/engine/g8-look/tracks/g8l-65/fire65.py, PROMPT), keyed, scaled to at most MAX_W, its front corner on the stage anchor, WebP q90.",
+    "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0",
+    "model": "gpt-image-2.6-sunburst (OpenAI Images API)"
+  },
+  "content/village/buildings/campfire/solid.nuit.webp": {
+    "derived_from": "~/.cache/bati-art-loop/iso/g8l-65/fire_c0.png (image 1: the shipped solid, grand and legendary side by side on magenta, then the shipped rough and mythic)",
+    "how": "its night, rebuilt offline from the shipped day sprite by scripts/bld/relight.py: famille_jour.nuit, the day painting's own lights (fires, lit panes, lanterns) kept by an emissive key with a small warm halo, and a warm rim from the ground pool at the stage anchor; alpha identical, no FLUX. G8L-65: rebuilt from the new day.",
+    "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0",
+    "model": "gpt-image-2.6-sunburst (OpenAI Images API)"
+  }
+}

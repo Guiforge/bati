@@ -1,0 +1,632 @@
+{
+  "camp": {
+    "caisses_2": {
+      "day": "assets/images/village/iso/accessoires/caisses_2.webp",
+      "night": "assets/images/village/iso/accessoires/caisses_2.nuit.webp",
+      "production": true
+    },
+    "lanterne_1": {
+      "day": "assets/images/village/iso/accessoires/lanterne_1.webp",
+      "night": "assets/images/village/iso/accessoires/lanterne_1.nuit.webp",
+      "production": true
+    },
+    "sacs_de_grain_2": {
+      "day": "assets/images/village/iso/accessoires/sacs_de_grain_2.webp",
+      "night": "assets/images/village/iso/accessoires/sacs_de_grain_2.nuit.webp",
+      "production": true
+    },
+    "tas_de_bois_2": {
+      "day": "assets/images/village/iso/accessoires/tas_de_bois_2.webp",
+      "night": "assets/images/village/iso/accessoires/tas_de_bois_2.nuit.webp",
+      "production": true
+    },
+    "tonneaux_1": {
+      "day": "assets/images/village/iso/accessoires/tonneaux_1.webp",
+      "night": "assets/images/village/iso/accessoires/tonneaux_1.nuit.webp",
+      "production": true
+    }
+  },
+  "decor": {
+    "arbre_a": {
+      "day": "assets/images/village/iso/blockout/pieces/decor_arbre_a.webp",
+      "night": "assets/images/village/iso/blockout/pieces/decor_arbre_a.webp",
+      "production": false
+    },
+    "arbre_b": {
+      "day": "assets/images/village/iso/blockout/pieces/decor_arbre_b.webp",
+      "night": "assets/images/village/iso/blockout/pieces/decor_arbre_b.webp",
+      "production": false
+    },
+    "arbre_c": {
+      "day": "assets/images/village/iso/blockout/pieces/decor_arbre_c.webp",
+      "night": "assets/images/village/iso/blockout/pieces/decor_arbre_c.webp",
+      "production": false
+    },
+    "bosquet_a": {
+      "day": "assets/images/village/iso/blockout/pieces/decor_bosquet_a.webp",
+      "night": "assets/images/village/iso/blockout/pieces/decor_bosquet_a.webp",
+      "production": false
+    },
+    "bosquet_b": {
+      "day": "assets/images/village/iso/blockout/pieces/decor_bosquet_b.webp",
+      "night": "assets/images/village/iso/blockout/pieces/decor_bosquet_b.webp",
+      "production": false
+    },
+    "bottes_de_foin_1": {
+      "day": "assets/images/village/iso/accessoires/bottes_de_foin_1.recul.webp",
+      "night": "assets/images/village/iso/accessoires/bottes_de_foin_1.nuit.webp",
+      "production": true
+    },
+    "bottes_de_foin_2": {
+      "day": "assets/images/village/iso/accessoires/bottes_de_foin_2.recul.webp",
+      "night": "assets/images/village/iso/accessoires/bottes_de_foin_2.nuit.webp",
+      "production": true
+    },
+    "caisses_1": {
+      "day": "assets/images/village/iso/accessoires/caisses_1.recul.webp",
+      "night": "assets/images/village/iso/accessoires/caisses_1.nuit.webp",
+      "production": true
+    },
+    "charrette_1": {
+      "day": "assets/images/village/iso/accessoires/charrette_1.recul.webp",
+      "night": "assets/images/village/iso/accessoires/charrette_1.nuit.webp",
+      "production": true
+    },
+    "charrette_cassee_1": {
+      "day": "assets/images/village/iso/accessoires/charrette_cassee_1.recul.webp",
+      "night": "assets/images/village/iso/accessoires/charrette_cassee_1.nuit.webp",
+      "production": true
+    },
+    "chat_1": {
+      "day": "assets/images/village/iso/accessoires/chat_1.webp",
+      "night": "assets/images/village/iso/accessoires/chat_1.nuit.webp",
+      "production": true
+    },
+    "cloture_1": {
+      "day": "assets/images/village/iso/accessoires/cloture_1.recul.webp",
+      "night": "assets/images/village/iso/accessoires/cloture_1.nuit.webp",
+      "production": true
+    },
+    "epouvantail_2": {
+      "day": "assets/images/village/iso/accessoires/epouvantail_2.recul.webp",
+      "night": "assets/images/village/iso/accessoires/epouvantail_2.nuit.webp",
+      "production": true
+    },
+    "etal_1": {
+      "day": "assets/images/village/iso/accessoires/etal_1.recul.webp",
+      "night": "assets/images/village/iso/accessoires/etal_1.nuit.webp",
+      "production": true
+    },
+    "etendard_1": {
+      "day": "assets/images/village/iso/accessoires/etendard_1.recul.webp",
+      "night": "assets/images/village/iso/accessoires/etendard_1.nuit.webp",
+      "production": true
+    },
+    "etendard_or_1": {
+      "day": "assets/images/village/iso/accessoires/etendard_or_1.recul.webp",
+      "night": "assets/images/village/iso/accessoires/etendard_or_1.nuit.lune.webp",
+      "production": true
+    },
+    "fanal_1": {
+      "day": "assets/images/village/iso/accessoires/fanal_1.recul.webp",
+      "night": "assets/images/village/iso/accessoires/fanal_1.nuit.webp",
+      "production": true
+    },
+    "fanion_or_1": {
+      "day": "assets/images/village/iso/accessoires/fanion_or_1.recul.webp",
+      "night": "assets/images/village/iso/accessoires/fanion_or_1.nuit.lune.webp",
+      "production": true
+    },
+    "lanterne_2": {
+      "day": "assets/images/village/iso/accessoires/lanterne_2.recul.webp",
+      "night": "assets/images/village/iso/accessoires/lanterne_2.nuit.lueur.webp",
+      "production": true
+    },
+    "linge_1": {
+      "day": "assets/images/village/iso/accessoires/linge_1.recul.webp",
+      "night": "assets/images/village/iso/accessoires/linge_1.nuit.webp",
+      "production": true
+    },
+    "menhir_1": {
+      "day": "assets/images/village/iso/accessoires/menhir_1.recul.webp",
+      "night": "assets/images/village/iso/accessoires/menhir_1.nuit.webp",
+      "production": true
+    },
+    "menhir_2": {
+      "day": "assets/images/village/iso/accessoires/menhir_2.recul.webp",
+      "night": "assets/images/village/iso/accessoires/menhir_2.nuit.webp",
+      "production": true
+    },
+    "menhir_3": {
+      "day": "assets/images/village/iso/accessoires/menhir_3.recul.webp",
+      "night": "assets/images/village/iso/accessoires/menhir_3.nuit.webp",
+      "production": true
+    },
+    "pecheur_1": {
+      "day": "assets/images/village/iso/accessoires/pecheur_1.webp",
+      "night": "assets/images/village/iso/accessoires/pecheur_1.nuit.webp",
+      "production": true
+    },
+    "piece_a1b": {
+      "day": "assets/images/village/iso/accessoires/piece_a1b.recul.webp",
+      "night": "assets/images/village/iso/accessoires/piece_a1b.nuit.webp",
+      "production": true
+    },
+    "piece_bourg_f_v1": {
+      "day": "assets/images/village/iso/accessoires/piece_bourg_f_v1.recul.webp",
+      "night": "assets/images/village/iso/accessoires/piece_bourg_f_v1.nuit.lueur.webp",
+      "production": true
+    },
+    "piece_ferme3_f_v1": {
+      "day": "assets/images/village/iso/accessoires/piece_ferme3_f_v1.recul.webp",
+      "night": "assets/images/village/iso/accessoires/piece_ferme3_f_v1.nuit.lueur.webp",
+      "production": true
+    },
+    "piece_ferme3_f_v2": {
+      "day": "assets/images/village/iso/accessoires/piece_ferme3_f_v2.recul.webp",
+      "night": "assets/images/village/iso/accessoires/piece_ferme3_f_v2.nuit.lueur.webp",
+      "production": true
+    },
+    "potager_1": {
+      "day": "assets/images/village/iso/accessoires/potager_1.recul.webp",
+      "night": "assets/images/village/iso/accessoires/potager_1.nuit.webp",
+      "production": true
+    },
+    "poteau_indicateur_1": {
+      "day": "assets/images/village/iso/accessoires/poteau_indicateur_1.recul.webp",
+      "night": "assets/images/village/iso/accessoires/poteau_indicateur_1.nuit.webp",
+      "production": true
+    },
+    "poulailler_2": {
+      "day": "assets/images/village/iso/accessoires/poulailler_2.recul.webp",
+      "night": "assets/images/village/iso/accessoires/poulailler_2.nuit.webp",
+      "production": true
+    },
+    "ratelier_1": {
+      "day": "assets/images/village/iso/accessoires/ratelier_1.recul.webp",
+      "night": "assets/images/village/iso/accessoires/ratelier_1.nuit.webp",
+      "production": true
+    },
+    "ratelier_2": {
+      "day": "assets/images/village/iso/accessoires/ratelier_2.recul.webp",
+      "night": "assets/images/village/iso/accessoires/ratelier_2.nuit.webp",
+      "production": true
+    },
+    "renard_1": {
+      "day": "assets/images/village/iso/accessoires/renard_1.webp",
+      "night": "assets/images/village/iso/accessoires/renard_1.nuit.webp",
+      "production": true
+    },
+    "rochers_a": {
+      "day": "assets/images/village/iso/blockout/pieces/decor_rochers_a.webp",
+      "night": "assets/images/village/iso/blockout/pieces/decor_rochers_a.webp",
+      "production": false
+    },
+    "rochers_b": {
+      "day": "assets/images/village/iso/blockout/pieces/decor_rochers_b.webp",
+      "night": "assets/images/village/iso/blockout/pieces/decor_rochers_b.webp",
+      "production": false
+    },
+    "sacs_de_grain_1": {
+      "day": "assets/images/village/iso/accessoires/sacs_de_grain_1.recul.webp",
+      "night": "assets/images/village/iso/accessoires/sacs_de_grain_1.nuit.webp",
+      "production": true
+    },
+    "sacs_de_grain_3": {
+      "day": "assets/images/village/iso/accessoires/sacs_de_grain_3.recul.webp",
+      "night": "assets/images/village/iso/accessoires/sacs_de_grain_3.nuit.webp",
+      "production": true
+    },
+    "tas_de_bois_1": {
+      "day": "assets/images/village/iso/accessoires/tas_de_bois_1.recul.webp",
+      "night": "assets/images/village/iso/accessoires/tas_de_bois_1.nuit.webp",
+      "production": true
+    },
+    "tonneaux_3": {
+      "day": "assets/images/village/iso/accessoires/tonneaux_3.recul.webp",
+      "night": "assets/images/village/iso/accessoires/tonneaux_3.nuit.webp",
+      "production": true
+    }
+  },
+  "fields": {
+    "ble": {
+      "day": "assets/images/village/iso/champs/ble.webp",
+      "night": "assets/images/village/iso/champs/ble.nuit.webp",
+      "production": true
+    },
+    "ble_nu": {
+      "day": "assets/images/village/iso/champs/ble_nu.webp",
+      "night": "assets/images/village/iso/champs/ble_nu.nuit.webp",
+      "production": true
+    },
+    "labour": {
+      "day": "assets/images/village/iso/champs/labour.webp",
+      "night": "assets/images/village/iso/champs/labour.nuit.webp",
+      "production": true
+    },
+    "labour_nu": {
+      "day": "assets/images/village/iso/champs/labour_nu.webp",
+      "night": "assets/images/village/iso/champs/labour_nu.nuit.webp",
+      "production": true
+    },
+    "legumes": {
+      "day": "assets/images/village/iso/champs/legumes.webp",
+      "night": "assets/images/village/iso/champs/legumes.nuit.webp",
+      "production": true
+    },
+    "legumes_nu": {
+      "day": "assets/images/village/iso/champs/legumes_nu.webp",
+      "night": "assets/images/village/iso/champs/legumes_nu.nuit.webp",
+      "production": true
+    }
+  },
+  "forest": {
+    "bord_coniferes": {
+      "day": "assets/images/village/iso/foret/bord_coniferes.recul.webp",
+      "night": "assets/images/village/iso/foret/bord_coniferes.nuit.webp",
+      "production": true
+    },
+    "bord_crete": {
+      "day": "assets/images/village/iso/foret/bord_crete.recul.webp",
+      "night": "assets/images/village/iso/foret/bord_crete.nuit.webp",
+      "production": true
+    },
+    "bouleaux": {
+      "day": "assets/images/village/iso/foret/bouleaux.recul.webp",
+      "night": "assets/images/village/iso/foret/bouleaux.nuit.webp",
+      "production": true
+    },
+    "dense": {
+      "day": "assets/images/village/iso/foret/dense.recul.webp",
+      "night": "assets/images/village/iso/foret/dense.nuit.webp",
+      "production": true
+    },
+    "feuillus": {
+      "day": "assets/images/village/iso/foret/feuillus.recul.webp",
+      "night": "assets/images/village/iso/foret/feuillus.nuit.webp",
+      "production": true
+    },
+    "melangee": {
+      "day": "assets/images/village/iso/foret/melangee.recul.webp",
+      "night": "assets/images/village/iso/foret/melangee.nuit.webp",
+      "production": true
+    },
+    "sousbois_1": {
+      "day": "assets/images/village/iso/foret/sousbois_1.recul.webp",
+      "night": "assets/images/village/iso/foret/sousbois_1.nuit.webp",
+      "production": true
+    },
+    "sousbois_2": {
+      "day": "assets/images/village/iso/foret/sousbois_2.recul.webp",
+      "night": "assets/images/village/iso/foret/sousbois_2.nuit.webp",
+      "production": true
+    },
+    "sousbois_3": {
+      "day": "assets/images/village/iso/foret/sousbois_3.recul.webp",
+      "night": "assets/images/village/iso/foret/sousbois_3.nuit.webp",
+      "production": true
+    }
+  },
+  "world": {
+    "terrain_00": {
+      "day": "assets/images/village/iso/sol/terrain_00.recul.webp",
+      "night": "assets/images/village/iso/sol/terrain_00.nuit.webp",
+      "production": true
+    },
+    "terrain_00.t4-8": {
+      "day": "assets/images/village/iso/sol/terrain_00.t4-8.recul.webp",
+      "night": "assets/images/village/iso/sol/terrain_00.t4-8.nuit.webp",
+      "production": true
+    },
+    "terrain_00.t7-12": {
+      "day": "assets/images/village/iso/sol/terrain_00.t7-12.recul.webp",
+      "night": "assets/images/village/iso/sol/terrain_00.t7-12.nuit.webp",
+      "production": true
+    },
+    "terrain_01": {
+      "day": "assets/images/village/iso/sol/terrain_01.recul.webp",
+      "night": "assets/images/village/iso/sol/terrain_01.nuit.webp",
+      "production": true
+    },
+    "terrain_01.t4-8": {
+      "day": "assets/images/village/iso/sol/terrain_01.t4-8.recul.webp",
+      "night": "assets/images/village/iso/sol/terrain_01.t4-8.nuit.webp",
+      "production": true
+    },
+    "terrain_01.t7-12": {
+      "day": "assets/images/village/iso/sol/terrain_01.t7-12.recul.webp",
+      "night": "assets/images/village/iso/sol/terrain_01.t7-12.nuit.webp",
+      "production": true
+    },
+    "terrain_02": {
+      "day": "assets/images/village/iso/sol/terrain_02.recul.webp",
+      "night": "assets/images/village/iso/sol/terrain_02.nuit.webp",
+      "production": true
+    },
+    "terrain_02.t4-8": {
+      "day": "assets/images/village/iso/sol/terrain_02.t4-8.recul.webp",
+      "night": "assets/images/village/iso/sol/terrain_02.t4-8.nuit.webp",
+      "production": true
+    },
+    "terrain_02.t7-12": {
+      "day": "assets/images/village/iso/sol/terrain_02.t7-12.recul.webp",
+      "night": "assets/images/village/iso/sol/terrain_02.t7-12.nuit.webp",
+      "production": true
+    },
+    "terrain_10": {
+      "day": "assets/images/village/iso/sol/terrain_10.recul.webp",
+      "night": "assets/images/village/iso/sol/terrain_10.nuit.webp",
+      "production": true
+    },
+    "terrain_10.t10": {
+      "day": "assets/images/village/iso/sol/terrain_10.t10.recul.webp",
+      "night": "assets/images/village/iso/sol/terrain_10.t10.nuit.webp",
+      "production": true
+    },
+    "terrain_10.t11": {
+      "day": "assets/images/village/iso/sol/terrain_10.t11.recul.webp",
+      "night": "assets/images/village/iso/sol/terrain_10.t11.nuit.webp",
+      "production": true
+    },
+    "terrain_10.t4": {
+      "day": "assets/images/village/iso/sol/terrain_10.t4.recul.webp",
+      "night": "assets/images/village/iso/sol/terrain_10.t4.nuit.webp",
+      "production": true
+    },
+    "terrain_10.t4-8": {
+      "day": "assets/images/village/iso/sol/terrain_10.t4-8.recul.webp",
+      "night": "assets/images/village/iso/sol/terrain_10.t4-8.nuit.webp",
+      "production": true
+    },
+    "terrain_10.t5": {
+      "day": "assets/images/village/iso/sol/terrain_10.t5.recul.webp",
+      "night": "assets/images/village/iso/sol/terrain_10.t5.nuit.webp",
+      "production": true
+    },
+    "terrain_10.t7-12": {
+      "day": "assets/images/village/iso/sol/terrain_10.t7-12.recul.webp",
+      "night": "assets/images/village/iso/sol/terrain_10.t7-12.nuit.webp",
+      "production": true
+    },
+    "terrain_11": {
+      "day": "assets/images/village/iso/sol/terrain_11.recul.webp",
+      "night": "assets/images/village/iso/sol/terrain_11.nuit.webp",
+      "production": true
+    },
+    "terrain_11.t10": {
+      "day": "assets/images/village/iso/sol/terrain_11.t10.recul.webp",
+      "night": "assets/images/village/iso/sol/terrain_11.t10.nuit.webp",
+      "production": true
+    },
+    "terrain_11.t11": {
+      "day": "assets/images/village/iso/sol/terrain_11.t11.recul.webp",
+      "night": "assets/images/village/iso/sol/terrain_11.t11.nuit.webp",
+      "production": true
+    },
+    "terrain_11.t12": {
+      "day": "assets/images/village/iso/sol/terrain_11.t12.recul.webp",
+      "night": "assets/images/village/iso/sol/terrain_11.t12.nuit.webp",
+      "production": true
+    },
+    "terrain_11.t3": {
+      "day": "assets/images/village/iso/sol/terrain_11.t3.recul.webp",
+      "night": "assets/images/village/iso/sol/terrain_11.t3.nuit.webp",
+      "production": true
+    },
+    "terrain_11.t4": {
+      "day": "assets/images/village/iso/sol/terrain_11.t4.recul.webp",
+      "night": "assets/images/village/iso/sol/terrain_11.t4.nuit.webp",
+      "production": true
+    },
+    "terrain_11.t4-8": {
+      "day": "assets/images/village/iso/sol/terrain_11.t4-8.recul.webp",
+      "night": "assets/images/village/iso/sol/terrain_11.t4-8.nuit.webp",
+      "production": true
+    },
+    "terrain_11.t5": {
+      "day": "assets/images/village/iso/sol/terrain_11.t5.recul.webp",
+      "night": "assets/images/village/iso/sol/terrain_11.t5.nuit.webp",
+      "production": true
+    },
+    "terrain_11.t7-12": {
+      "day": "assets/images/village/iso/sol/terrain_11.t7-12.recul.webp",
+      "night": "assets/images/village/iso/sol/terrain_11.t7-12.nuit.webp",
+      "production": true
+    },
+    "terrain_11.v11": {
+      "day": "assets/images/village/iso/sol/terrain_11.v11.recul.webp",
+      "night": "assets/images/village/iso/sol/terrain_11.v11.nuit.webp",
+      "production": true
+    },
+    "terrain_11.v9": {
+      "day": "assets/images/village/iso/sol/terrain_11.v9.recul.webp",
+      "night": "assets/images/village/iso/sol/terrain_11.v9.nuit.webp",
+      "production": true
+    },
+    "terrain_12": {
+      "day": "assets/images/village/iso/sol/terrain_12.recul.webp",
+      "night": "assets/images/village/iso/sol/terrain_12.nuit.webp",
+      "production": true
+    },
+    "terrain_12.t4": {
+      "day": "assets/images/village/iso/sol/terrain_12.t4.recul.webp",
+      "night": "assets/images/village/iso/sol/terrain_12.t4.nuit.webp",
+      "production": true
+    },
+    "terrain_12.t4-8": {
+      "day": "assets/images/village/iso/sol/terrain_12.t4-8.recul.webp",
+      "night": "assets/images/village/iso/sol/terrain_12.t4-8.nuit.webp",
+      "production": true
+    },
+    "terrain_12.t5": {
+      "day": "assets/images/village/iso/sol/terrain_12.t5.recul.webp",
+      "night": "assets/images/village/iso/sol/terrain_12.t5.nuit.webp",
+      "production": true
+    },
+    "terrain_12.t7-12": {
+      "day": "assets/images/village/iso/sol/terrain_12.t7-12.recul.webp",
+      "night": "assets/images/village/iso/sol/terrain_12.t7-12.nuit.webp",
+      "production": true
+    },
+    "terrain_12.v11": {
+      "day": "assets/images/village/iso/sol/terrain_12.v11.recul.webp",
+      "night": "assets/images/village/iso/sol/terrain_12.v11.nuit.webp",
+      "production": true
+    },
+    "terrain_20": {
+      "day": "assets/images/village/iso/sol/terrain_20.recul.webp",
+      "night": "assets/images/village/iso/sol/terrain_20.nuit.webp",
+      "production": true
+    },
+    "terrain_20.t4": {
+      "day": "assets/images/village/iso/sol/terrain_20.t4.recul.webp",
+      "night": "assets/images/village/iso/sol/terrain_20.t4.nuit.webp",
+      "production": true
+    },
+    "terrain_20.t4-8": {
+      "day": "assets/images/village/iso/sol/terrain_20.t4-8.recul.webp",
+      "night": "assets/images/village/iso/sol/terrain_20.t4-8.nuit.webp",
+      "production": true
+    },
+    "terrain_20.t5": {
+      "day": "assets/images/village/iso/sol/terrain_20.t5.recul.webp",
+      "night": "assets/images/village/iso/sol/terrain_20.t5.nuit.webp",
+      "production": true
+    },
+    "terrain_20.t7-12": {
+      "day": "assets/images/village/iso/sol/terrain_20.t7-12.recul.webp",
+      "night": "assets/images/village/iso/sol/terrain_20.t7-12.nuit.webp",
+      "production": true
+    },
+    "terrain_20.v10": {
+      "day": "assets/images/village/iso/sol/terrain_20.v10.recul.webp",
+      "night": "assets/images/village/iso/sol/terrain_20.v10.nuit.webp",
+      "production": true
+    },
+    "terrain_21": {
+      "day": "assets/images/village/iso/sol/terrain_21.recul.webp",
+      "night": "assets/images/village/iso/sol/terrain_21.nuit.webp",
+      "production": true
+    },
+    "terrain_21.t12": {
+      "day": "assets/images/village/iso/sol/terrain_21.t12.recul.webp",
+      "night": "assets/images/village/iso/sol/terrain_21.t12.nuit.webp",
+      "production": true
+    },
+    "terrain_21.t3": {
+      "day": "assets/images/village/iso/sol/terrain_21.t3.recul.webp",
+      "night": "assets/images/village/iso/sol/terrain_21.t3.nuit.webp",
+      "production": true
+    },
+    "terrain_21.t4": {
+      "day": "assets/images/village/iso/sol/terrain_21.t4.recul.webp",
+      "night": "assets/images/village/iso/sol/terrain_21.t4.nuit.webp",
+      "production": true
+    },
+    "terrain_21.t4-8": {
+      "day": "assets/images/village/iso/sol/terrain_21.t4-8.recul.webp",
+      "night": "assets/images/village/iso/sol/terrain_21.t4-8.nuit.webp",
+      "production": true
+    },
+    "terrain_21.t5": {
+      "day": "assets/images/village/iso/sol/terrain_21.t5.recul.webp",
+      "night": "assets/images/village/iso/sol/terrain_21.t5.nuit.webp",
+      "production": true
+    },
+    "terrain_21.t7-12": {
+      "day": "assets/images/village/iso/sol/terrain_21.t7-12.recul.webp",
+      "night": "assets/images/village/iso/sol/terrain_21.t7-12.nuit.webp",
+      "production": true
+    },
+    "terrain_21.v10": {
+      "day": "assets/images/village/iso/sol/terrain_21.v10.recul.webp",
+      "night": "assets/images/village/iso/sol/terrain_21.v10.nuit.webp",
+      "production": true
+    },
+    "terrain_21.v11": {
+      "day": "assets/images/village/iso/sol/terrain_21.v11.recul.webp",
+      "night": "assets/images/village/iso/sol/terrain_21.v11.nuit.webp",
+      "production": true
+    },
+    "terrain_21.v8": {
+      "day": "assets/images/village/iso/sol/terrain_21.v8.recul.webp",
+      "night": "assets/images/village/iso/sol/terrain_21.v8.nuit.webp",
+      "production": true
+    },
+    "terrain_22": {
+      "day": "assets/images/village/iso/sol/terrain_22.recul.webp",
+      "night": "assets/images/village/iso/sol/terrain_22.nuit.webp",
+      "production": true
+    },
+    "terrain_22.t4": {
+      "day": "assets/images/village/iso/sol/terrain_22.t4.recul.webp",
+      "night": "assets/images/village/iso/sol/terrain_22.t4.nuit.webp",
+      "production": true
+    },
+    "terrain_22.t4-8": {
+      "day": "assets/images/village/iso/sol/terrain_22.t4-8.recul.webp",
+      "night": "assets/images/village/iso/sol/terrain_22.t4-8.nuit.webp",
+      "production": true
+    },
+    "terrain_22.t5": {
+      "day": "assets/images/village/iso/sol/terrain_22.t5.recul.webp",
+      "night": "assets/images/village/iso/sol/terrain_22.t5.nuit.webp",
+      "production": true
+    },
+    "terrain_22.t7-12": {
+      "day": "assets/images/village/iso/sol/terrain_22.t7-12.recul.webp",
+      "night": "assets/images/village/iso/sol/terrain_22.t7-12.nuit.webp",
+      "production": true
+    },
+    "terrain_22.v8": {
+      "day": "assets/images/village/iso/sol/terrain_22.v8.recul.webp",
+      "night": "assets/images/village/iso/sol/terrain_22.v8.nuit.webp",
+      "production": true
+    },
+    "terrain_30": {
+      "day": "assets/images/village/iso/sol/terrain_30.recul.webp",
+      "night": "assets/images/village/iso/sol/terrain_30.nuit.webp",
+      "production": true
+    },
+    "terrain_30.t4-8": {
+      "day": "assets/images/village/iso/sol/terrain_30.t4-8.recul.webp",
+      "night": "assets/images/village/iso/sol/terrain_30.t4-8.nuit.webp",
+      "production": true
+    },
+    "terrain_30.t7-12": {
+      "day": "assets/images/village/iso/sol/terrain_30.t7-12.recul.webp",
+      "night": "assets/images/village/iso/sol/terrain_30.t7-12.nuit.webp",
+      "production": true
+    },
+    "terrain_31": {
+      "day": "assets/images/village/iso/sol/terrain_31.recul.webp",
+      "night": "assets/images/village/iso/sol/terrain_31.nuit.webp",
+      "production": true
+    },
+    "terrain_31.t4-8": {
+      "day": "assets/images/village/iso/sol/terrain_31.t4-8.recul.webp",
+      "night": "assets/images/village/iso/sol/terrain_31.t4-8.nuit.webp",
+      "production": true
+    },
+    "terrain_31.t7-12": {
+      "day": "assets/images/village/iso/sol/terrain_31.t7-12.recul.webp",
+      "night": "assets/images/village/iso/sol/terrain_31.t7-12.nuit.webp",
+      "production": true
+    },
+    "terrain_32": {
+      "day": "assets/images/village/iso/sol/terrain_32.recul.webp",
+      "night": "assets/images/village/iso/sol/terrain_32.nuit.webp",
+      "production": true
+    },
+    "terrain_32.t4-8": {
+      "day": "assets/images/village/iso/sol/terrain_32.t4-8.recul.webp",
+      "night": "assets/images/village/iso/sol/terrain_32.t4-8.nuit.webp",
+      "production": true
+    },
+    "terrain_32.t7-12": {
+      "day": "assets/images/village/iso/sol/terrain_32.t7-12.recul.webp",
+      "night": "assets/images/village/iso/sol/terrain_32.t7-12.nuit.webp",
+      "production": true
+    }
+  }
+}

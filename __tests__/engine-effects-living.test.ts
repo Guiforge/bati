@@ -1,0 +1,182 @@
+/** @jest-environment node */
+// G8L-19: the living village. A building's night lights and its trophy signs (smoke, sparks, water) resolve at the
+// right levels, are seated by the wave, and png draws them at a rest pose that is never empty.
+import * as content from "@/content/village/generated/index.node";
+import {
+  discsAt,
+  lightAlpha,
+  PARTICLE_LOOKS,
+  particleAt,
+  sailTurn,
+} from "@/src/engine/effects/motion";
+import type { Entity } from "@/src/engine/scene/types";
+import { appWave } from "@/tools/engine/png/lights";
+import { sceneOf } from "@/tools/engine/scene-cmd";
+
+const buildingsOf = (n: number, light: "day" | "night") =>
+  Object.values(sceneOf({ n, light, quality: "standard", day: 1 }).layers)
+    .flat()
+    .filter((e) => e.kind === "building");
+const usesOf = (b: Entity | undefined) => (b?.traits.effects ?? []).map((c) => c.use);
+const at = (bs: Entity[], id: string) => bs.find((b) => b.configId === id);
+
+describe("night lights", () => {
+  test("by night every lit building carries its lights, grouped by kind; by day none does", () => {
+    for (const n of [1, 6, 12]) {
+      const night = buildingsOf(n, "night");
+      const lit = night.filter((b) => usesOf(b).some((u) => u.startsWith("light.")));
+      expect(lit.length).toBeGreaterThan(0);
+      for (const b of lit) {
+        const groups = usesOf(b).filter((u) => u.startsWith("light."));
+        expect(new Set(groups).size).toBe(groups.length);
+      }
+      // by day only a light written byDay burns: the mythic hall's great doors, the campfire's flame
+      const day = buildingsOf(n, "day").flatMap((b) =>
+        usesOf(b)
+          .filter((u) => u.startsWith("light."))
+          .map((u) => `${b.configId}:${u}`),
+      );
+      expect(
+        day.filter((u) => u !== "heroes_hall:light.fire" && u !== "campfire:light.fire"),
+      ).toEqual([]);
+    }
+  });
+
+  test("a light shows at its own stage only: the forge's solid hearth is gone at the grand stage", () => {
+    const def = content.buildingOf("forge");
+    const solid = def.lights.filter((l) => l.at.startsWith("hand:lit_solid_"));
+    expect(solid.length).toBeGreaterThan(0);
+    expect(solid.every((l) => l.from.rank === 3 && l.until?.rank === 5)).toBe(true);
+  });
+
+  test("a window breathes, a fire flickers, both stay lit", () => {
+    // over 20 s: a crystal and a beam glint rarely (A10)
+    const at = (kind: string) =>
+      Array.from({ length: 200 }, (_, i) => lightAlpha(kind, i * 100, 0.3));
+    for (const kind of ["window", "fire", "crystal", "glyph", "beam"]) {
+      const a = at(kind);
+      expect(Math.min(...a)).toBeGreaterThan(0.3);
+      expect(Math.max(...a)).toBeLessThanOrEqual(1.0001);
+      expect(Math.max(...a) - Math.min(...a)).toBeGreaterThan(0.05);
+    }
+  });
+});
+
+describe("trophy signs", () => {
+  // G8L-19c (WOW-CHECKLIST rule 2): the campfire burns a painted flame instead of spark dots, the well's glints are gone
+  test("the forge smokes and sparks, the campfire burns a painted flame, the hall smokes, at levels 1, 6 and 12", () => {
+    for (const n of [1, 6, 12]) {
+      const day = buildingsOf(n, "day");
+      expect(usesOf(at(day, "forge") ?? at(day, "campfire"))).toEqual(
+        expect.arrayContaining([expect.stringMatching(/^(sparks|brazier)/)]),
+      );
+      expect(usesOf(at(day, "campfire"))).toEqual(
+        expect.arrayContaining([expect.stringMatching(/^brazier/)]),
+      );
+      expect(usesOf(at(day, "well"))).not.toContain("drops");
+    }
+    // the hall smokes from its solid stage (rank 3, the open rough shelter has no hearth, A9) until its mythic one
+    expect(usesOf(at(buildingsOf(3, "day"), "heroes_hall"))).toEqual(
+      expect.arrayContaining(["smoke.chimney"]),
+    );
+    expect(usesOf(at(buildingsOf(12, "day"), "forge"))).toEqual(
+      expect.arrayContaining(["smoke.forge", "sparks", "brazier"]),
+    );
+  });
+
+  test("the wave seats every sign and every light the standard quality affords", () => {
+    for (const light of ["day", "night"] as const) {
+      const plan = appWave(12, light);
+      const seated = new Set(plan.effectsOn.map((f) => f.id));
+      const cands = buildingsOf(12, light).flatMap((b) => b.traits.effects ?? []);
+      const drawn = cands.filter(
+        (c) => c.use.startsWith("light.") || ["smoke.chimney", "sparks", "drops"].includes(c.use),
+      );
+      expect(drawn.length).toBeGreaterThan(0);
+      expect(drawn.filter((c) => !seated.has(c.id))).toEqual([]);
+    }
+  });
+
+  test("a rest pose is a full frame: the particles of an effect are spread over their loop", () => {
+    for (const [particle, look] of Object.entries(PARTICLE_LOOKS)) {
+      const shown = [0, 1, 2].map((i) => particleAt(look, particle, 0, i, 3, 0, "alpha"));
+      expect(shown.filter((a) => a > 0.05).length).toBeGreaterThanOrEqual(2);
+    }
+    const plan = appWave(12, "night");
+    const seated = new Set(plan.effectsOn.flatMap((f) => (f.id ? [f.id] : [])));
+    const forge = at(buildingsOf(12, "night"), "forge");
+    const discs = discsAt(
+      forge?.traits.effects ?? [],
+      seated,
+      content.effectsConfig() as Parameters<typeof discsAt>[2],
+      0,
+      "night",
+    );
+    expect(discs.filter((d) => d.alpha > 0.05).length).toBeGreaterThan(6);
+  });
+});
+
+describe("round 2: work, animals, sails", () => {
+  test("a trader who does not walk this wave works at its own place, not idles", () => {
+    const plan = appWave(12, "day");
+    const still = plan.actors.filter(
+      (a) => a.kind === "trader" && a.segments.every((s) => s.state === "act"),
+    );
+    expect(still.length).toBeGreaterThan(0);
+    expect(still.filter((a) => a.segments.some((s) => s.work)).length).toBeGreaterThan(
+      still.length / 2,
+    );
+  });
+
+  test("each level up adds animals: none at 1 beyond birds, hens at the barn by 6", () => {
+    const animals = (n: number) => appWave(n, "day").actors.filter((a) => a.kind === "animal");
+    expect(animals(6).length).toBeGreaterThan(animals(1).length);
+    expect(animals(6).some((a) => a.configId === "hen_barn")).toBe(true);
+    expect(animals(12).length).toBeGreaterThanOrEqual(animals(6).length);
+  });
+
+  test("the windmill's sails turn a quarter in 2.5 s and stand as painted at a rest pose", () => {
+    expect([sailTurn(0), sailTurn(5000), sailTurn(1250)]).toEqual([0, 0, 45]);
+    // the mythic mill wears horns, not sails: the turning sails are rough to legendary
+    const mill = at(buildingsOf(6, "day"), "windmill");
+    expect(mill?.slot.some((p) => p.pivot)).toBe(true);
+  });
+
+  // G8L-19c: its sparks went (rule 2), two torches burn by its doors
+  test("the mythic hall is not the quietest: smoke from its roof fire, torches by its doors, its great doors breathe", () => {
+    const day = usesOf(at(buildingsOf(12, "day"), "heroes_hall"));
+    expect(day).toEqual(expect.arrayContaining(["torch", "smoke.small", "light.fire"]));
+    expect(day).not.toContain("sparks");
+  });
+});
+
+describe("round 3: light on the ground, villagers from level 1", () => {
+  test("by night the forge, the campfire and the mythic hall cast a pool of firelight on the ground", () => {
+    const night = buildingsOf(12, "night");
+    for (const id of ["forge", "campfire", "heroes_hall"])
+      expect(usesOf(at(night, id))).toEqual(expect.arrayContaining(["light.pool"]));
+    expect(buildingsOf(12, "day").flatMap(usesOf)).not.toContain("light.pool");
+  });
+
+  // wave 6: the farmer and the herbalist went home (the owner's call, 2026-11-26): level 1's people are the minstrel and
+  // the three workers of G8L-25b (the woman at the well, the cook, the soldier), three traders before
+  test("level 1 has the minstrel and three workers, every one on a painted sprite (no walk-back blockout)", () => {
+    const traders = appWave(1, "day").actors.filter((a) => a.kind === "trader");
+    expect(traders.map((a) => a.id)).toEqual(["trader:minstrel"]);
+    const rigs = Object.values(sceneOf({ n: 1, light: "day", quality: "standard", day: 1 }).layers)
+      .flat()
+      .flatMap((e) => (e.traits.effects ?? []).filter((c) => c.kind === "rig"));
+    expect(rigs).toHaveLength(3);
+    // walking away a villager keeps its painted face sheet: the back sheets were unpainted blockouts (A1, A5)
+    for (const a of Object.values(
+      content.actorSheetsConfig() as Record<string, Record<string, { day: unknown }>>,
+    ))
+      expect(a.walkBack?.day).toEqual(a.walk?.day);
+  });
+
+  test("no two lights share one rhythm: each source has its own period and phase", () => {
+    const series = (seed: number) =>
+      Array.from({ length: 40 }, (_, i) => lightAlpha("window", i * 250, seed));
+    expect(series(0.1)).not.toEqual(series(0.6));
+  });
+});

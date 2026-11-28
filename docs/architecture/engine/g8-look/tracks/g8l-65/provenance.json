@@ -1,0 +1,185 @@
+{
+  "/home/guiforge/.cache/bati-art-loop/iso/g8l-65/fire_c1.png": {
+    "model": "gpt-image-2.6-sunburst",
+    "response_model": null,
+    "mask": null,
+    "provider": "OpenAI Images API",
+    "prompt": "Image 1 shows the village fire of an isometric dark-fantasy village game at three ranks, each alone on flat magenta: left the third rank, middle the fourth, right the fifth. It is the heart of the village, where the heroes gather, and each rank is a trophy the player earned by training: it must make him proud. Image 2 is the rank before (a plain camp fire) and image 3 the top rank (a bronze fire bowl on lions), which both stay. Today the three read small and flat: repaint them so the fire is the proud heart of the square at every rank, each clearly WIDER and RICHER than the one before, filling its whole panel's width, building up to image 3. They stand in front of the great hall and must stay LOW: the stone and wood parts below a man's knee or waist, only the flames, torches and banner tops reaching about one and a half times a man's height, never higher. Make up for height with width, stone, carving, warm firelight and gold. Left (third rank): a ring of big dressed grey stones round a crackling fire, a cauldron hung low on an iron hook beside it, two long log benches and a stone seat, a stack of firewood, a hide drying on a low rack, a wide round of beaten earth and laid stones as its base. Middle (fourth rank): a wide round fire circle with a low kerb of dressed stone on a floor of fitted flagstones, a lively fire of logs with a whole roast on a long iron spit between two iron forks, two iron torches on short poles burning at the left and right of the circle, carved stone and wood benches with red cushions, a copper cauldron, firewood stacks, a flagstone ring with a clean stone kerb as its base. Right (fifth rank): a broad, low hammered copper and bronze fire basin held by four small carved stone feet on a round dais of two steps, with a big warm fire, ringed by a low dressed-stone wall with carved seats and gilded caps, four short posts round it each carrying a small crimson and gold banner no higher than the flames, two lit iron braziers at the entrance, red and gold cushions, offerings of bread and wine, a wide square-and-round apron of pale dressed flagstones with a carved kerb as its base. Paint in the hand of images 2 and 3: hand painted and inked like a Belgian comic, nothing vector, nothing 3D-rendered, thin broken dark-brown ink lines, never a thick black outline, painted light from the upper left, muted earthy palette with warm firelight. Keep each centred exactly where it is in image 1, standing on the same ground spot with the same front corner, the same camera, angle and scale. No tripod, no crane, no gallows, no tall pole or mast. No text, no letters, no people. The background stays one flat untextured pure magenta (#FF00FF) everywhere around them, no halo, no shadow on the magenta.",
+    "size": "2688x896",
+    "quality": "high",
+    "inputs": [
+      {
+        "path": "/home/guiforge/.cache/bati-art-loop/iso/g8l-65/in_fire.png",
+        "sha256": "ef5690cb6da18b2175d7b880686533bc04d82377f58e656ef2cccb92bf4a3e8a"
+      },
+      {
+        "path": "/home/guiforge/.cache/bati-art-loop/iso/g8l-65/ref_fire_rough.png",
+        "sha256": "fb60d1312890fd217490a5c66dfc247e3ffee7a9b089d96e1f5141c81c1a968e"
+      },
+      {
+        "path": "/home/guiforge/.cache/bati-art-loop/iso/g8l-65/ref_fire_mythic.png",
+        "sha256": "f49164c116d62dd7be4b9fd74e04ebd190fc19e8da1e5191eeefcc39a55ea250"
+      }
+    ],
+    "tokens": {
+      "input_tokens": 3925,
+      "input_tokens_details": {
+        "image_tokens": 3244,
+        "text_tokens": 681
+      },
+      "output_tokens": 847,
+      "output_tokens_details": {
+        "image_tokens": 847,
+        "text_tokens": 0
+      },
+      "total_tokens": 4772
+    },
+    "cost": 0.0548,
+    "session": "g8l-65",
+    "date": "2026-11-27"
+  },
+  "/home/guiforge/.cache/bati-art-loop/iso/g8l-65/fire_c0.png": {
+    "model": "gpt-image-2.6-sunburst",
+    "response_model": null,
+    "mask": null,
+    "provider": "OpenAI Images API",
+    "prompt": "Image 1 shows the village fire of an isometric dark-fantasy village game at three ranks, each alone on flat magenta: left the third rank, middle the fourth, right the fifth. It is the heart of the village, where the heroes gather, and each rank is a trophy the player earned by training: it must make him proud. Image 2 is the rank before (a plain camp fire) and image 3 the top rank (a bronze fire bowl on lions), which both stay. Today the three read small and flat: repaint them so the fire is the proud heart of the square at every rank, each clearly WIDER and RICHER than the one before, filling its whole panel's width, building up to image 3. They stand in front of the great hall and must stay LOW: the stone and wood parts below a man's knee or waist, only the flames, torches and banner tops reaching about one and a half times a man's height, never higher. Make up for height with width, stone, carving, warm firelight and gold. Left (third rank): a ring of big dressed grey stones round a crackling fire, a black cauldron on a low iron trivet, three split-log benches round it, a stack of firewood, a hide drying on a low rack, a wide round of beaten earth and laid stones as its base. Middle (fourth rank): a wide round fire circle with a low kerb of dressed stone on a floor of fitted flagstones, a lively fire of logs with a whole roast on a long iron spit between two iron forks, two iron torches on short poles burning at the left and right of the circle, carved stone and wood benches with red cushions, a copper cauldron, firewood stacks, a flagstone ring with a clean stone kerb as its base. Right (fifth rank): a broad, low bronze fire bowl on a carved stone base of three steps, with a big warm fire, ringed by a low dressed-stone wall with carved seats and gilded caps, four short posts round it each carrying a small crimson and gold banner no higher than the flames, two lit iron braziers at the entrance, red and gold cushions, offerings of bread and wine, a wide square-and-round apron of pale dressed flagstones with a carved kerb as its base. Paint in the hand of images 2 and 3: hand painted and inked like a Belgian comic, nothing vector, nothing 3D-rendered, thin broken dark-brown ink lines, never a thick black outline, painted light from the upper left, muted earthy palette with warm firelight. Keep each centred exactly where it is in image 1, standing on the same ground spot with the same front corner, the same camera, angle and scale. No tripod, no crane, no gallows, no tall pole or mast. No text, no letters, no people. The background stays one flat untextured pure magenta (#FF00FF) everywhere around them, no halo, no shadow on the magenta.",
+    "size": "2688x896",
+    "quality": "high",
+    "inputs": [
+      {
+        "path": "/home/guiforge/.cache/bati-art-loop/iso/g8l-65/in_fire.png",
+        "sha256": "ef5690cb6da18b2175d7b880686533bc04d82377f58e656ef2cccb92bf4a3e8a"
+      },
+      {
+        "path": "/home/guiforge/.cache/bati-art-loop/iso/g8l-65/ref_fire_rough.png",
+        "sha256": "fb60d1312890fd217490a5c66dfc247e3ffee7a9b089d96e1f5141c81c1a968e"
+      },
+      {
+        "path": "/home/guiforge/.cache/bati-art-loop/iso/g8l-65/ref_fire_mythic.png",
+        "sha256": "f49164c116d62dd7be4b9fd74e04ebd190fc19e8da1e5191eeefcc39a55ea250"
+      }
+    ],
+    "tokens": {
+      "input_tokens": 3913,
+      "input_tokens_details": {
+        "image_tokens": 3244,
+        "text_tokens": 669
+      },
+      "output_tokens": 847,
+      "output_tokens_details": {
+        "image_tokens": 847,
+        "text_tokens": 0
+      },
+      "total_tokens": 4760
+    },
+    "cost": 0.0548,
+    "session": "g8l-65",
+    "date": "2026-11-27"
+  },
+  "/home/guiforge/.cache/bati-art-loop/iso/g8l-65/monument_c0.png": {
+    "model": "gpt-image-2.6-sunburst",
+    "response_model": null,
+    "mask": null,
+    "provider": "OpenAI Images API",
+    "prompt": "Image 1 shows the three stages of a statue monument that a hero raises by the gate of an isometric dark-fantasy village game, each alone on flat magenta: left level 10, middle level 11, right level 12. Each is the reward for a whole level of training: each must be a FINISHED, proud monument, never a building site. Repaint all three: no crane, no scaffold, no ladder, no wheelbarrow, no tools, no bucket, no loose blocks anywhere. Keep the hand of the right stage and of image 2: hand painted and inked like a Belgian comic, thin broken dark-brown ink lines, flat painted shading, nothing vector, nothing 3D-rendered, never glossy, light from the upper left, muted earthy palette. All three share the same base, the same size as in image 1: a compact square yard of pale dressed flagstones with a low kerb, two broad low steps, and a dressed square stone plinth with a carved moulding; two black iron braziers on tripods, BURNING with warm flames, close to the yard's left and right corners; two crimson banners with a gold device on short poles just behind them. Left, level 10, the promise: the finished plinth, clean and handsome, and planted point-down in its top, upright, the hero's great long sword with a gilded hilt, his round bronze shield and horned helm laid at the sword's foot as an offering, a wreath of oak leaves hung on the plinth's front, the braziers lit. Middle, level 11, the veiled statue: the same plinth with the statue standing on it, as tall as the right one, entirely covered by a great deep crimson cloth tied round with gilded ropes and tassels, the shape of the hero standing with both hands on a planted sword clearly readable under the cloth (head, shoulders, the sword's cross-guard), garlands of green leaves and red flowers hung between the two braziers and the plinth's corners, the braziers burning. Right, level 12, the unveiling: KEEP the hero of image 1's right stage exactly as he is, the same weathered dark bronze with green verdigris and worn gold highlights, same face, pose, size and place, both hands resting on the pommel of the long sword planted before him; add a gilded laurel circlet on his head, gold leaf on the sword's blade and cross-guard, gilded edges on his cloak, the great crimson cloth fallen in heavy folds at the plinth's foot with its gilded ropes, laurel wreaths on the plinth, flowers and bread as offerings, the braziers burning high. The right stage must outshine the middle at a glance, the middle the left. Keep each stage centred where it is in image 1, its plinth on the same ground spot, the same camera, angle and scale, no taller than image 1's right stage. No text, no letters, no people. The background stays one flat untextured pure magenta (#FF00FF) everywhere, no halo, no shadow on the magenta.",
+    "size": "1728x1024",
+    "quality": "high",
+    "inputs": [
+      {
+        "path": "/home/guiforge/.cache/bati-art-loop/iso/g8l-65/in_monument.png",
+        "sha256": "d3b8c27888ce9d93ec08b45bd7ace88286f00364fc0735a913bdcc967698af54"
+      },
+      {
+        "path": "/home/guiforge/.cache/bati-art-loop/iso/g8l-65/ref_hall.png",
+        "sha256": "f0aadde9579c6c7e8d5efb333c7ca65fd40962962b6772a366410d53d23fcc0e"
+      }
+    ],
+    "tokens": {
+      "input_tokens": 3174,
+      "input_tokens_details": {
+        "image_tokens": 2480,
+        "text_tokens": 694
+      },
+      "output_tokens": 1267,
+      "output_tokens_details": {
+        "image_tokens": 1267,
+        "text_tokens": 0
+      },
+      "total_tokens": 4441
+    },
+    "cost": 0.0614,
+    "session": "g8l-65",
+    "date": "2026-11-27"
+  },
+  "/home/guiforge/.cache/bati-art-loop/iso/g8l-65/monument_c1.png": {
+    "model": "gpt-image-2.6-sunburst",
+    "response_model": null,
+    "mask": null,
+    "provider": "OpenAI Images API",
+    "prompt": "Image 1 shows the three stages of a statue monument that a hero raises by the gate of an isometric dark-fantasy village game, each alone on flat magenta: left level 10, middle level 11, right level 12. Each is the reward for a whole level of training: each must be a FINISHED, proud monument, never a building site. Repaint all three: no crane, no scaffold, no ladder, no wheelbarrow, no tools, no bucket, no loose blocks anywhere. Keep the hand of the right stage and of image 2: hand painted and inked like a Belgian comic, thin broken dark-brown ink lines, flat painted shading, nothing vector, nothing 3D-rendered, never glossy, light from the upper left, muted earthy palette. All three share the same base, the same size as in image 1: a compact square yard of pale dressed flagstones with a low kerb, two broad low steps, and a dressed square stone plinth with a carved moulding; two black iron braziers on tripods, BURNING with warm flames, close to the yard's left and right corners; two crimson banners with a gold device on short poles just behind them. Left, level 10, the promise: the finished plinth, clean and handsome, and on its top, as an offering, the hero's round bronze shield set upright with his horned helm before it and his long sword with a gilded hilt laid across them, a wreath of oak leaves hung on the plinth's front, the braziers lit. Middle, level 11, the veiled statue: the same plinth with the statue standing on it, as tall as the right one, entirely covered by a great deep crimson cloth tied round with gilded ropes and tassels, the shape of the hero standing with both hands on a planted sword clearly readable under the cloth (head, shoulders, the sword's cross-guard), garlands of green laurel and gold ribbons hung between the two braziers and the plinth's corners, the braziers burning. Right, level 12, the unveiling: KEEP the hero of image 1's right stage exactly as he is, the same weathered dark bronze with green verdigris and worn gold highlights, same face, pose, size and place, both hands resting on the pommel of the long sword planted before him; add a gilded laurel circlet on his head, gold leaf on the sword's blade and cross-guard, gilded edges on his cloak, the great crimson cloth fallen in heavy folds at the plinth's foot with its gilded ropes, laurel wreaths on the plinth, flowers and bread as offerings, the braziers burning high. The right stage must outshine the middle at a glance, the middle the left. Keep each stage centred where it is in image 1, its plinth on the same ground spot, the same camera, angle and scale, no taller than image 1's right stage. No text, no letters, no people. The background stays one flat untextured pure magenta (#FF00FF) everywhere, no halo, no shadow on the magenta.",
+    "size": "1728x1024",
+    "quality": "high",
+    "inputs": [
+      {
+        "path": "/home/guiforge/.cache/bati-art-loop/iso/g8l-65/in_monument.png",
+        "sha256": "d3b8c27888ce9d93ec08b45bd7ace88286f00364fc0735a913bdcc967698af54"
+      },
+      {
+        "path": "/home/guiforge/.cache/bati-art-loop/iso/g8l-65/ref_hall.png",
+        "sha256": "f0aadde9579c6c7e8d5efb333c7ca65fd40962962b6772a366410d53d23fcc0e"
+      }
+    ],
+    "tokens": {
+      "input_tokens": 3172,
+      "input_tokens_details": {
+        "image_tokens": 2480,
+        "text_tokens": 692
+      },
+      "output_tokens": 1267,
+      "output_tokens_details": {
+        "image_tokens": 1267,
+        "text_tokens": 0
+      },
+      "total_tokens": 4439
+    },
+    "cost": 0.0614,
+    "session": "g8l-65",
+    "date": "2026-11-27"
+  },
+  "/home/guiforge/.cache/bati-art-loop/iso/g8l-65/beacon_c0.png": {
+    "model": "gpt-image-2.6-sunburst",
+    "response_model": null,
+    "mask": null,
+    "provider": "OpenAI Images API",
+    "prompt": "Two separate small props for an isometric medieval dark-fantasy village, side by side, each alone in its own half of the picture, upright, seen from slightly above like the lantern of image 1, painted in the same hand-painted inked style as images 1 and 2 (a Franco-Belgian comic), light from the upper left, thin broken dark-brown ink lines, muted palette with worn ochre gold. Each is a roof-top BEACON that crowns the highest point of a proud building, burning bright: a strong warm orange flame with a bright yellow core and a few sparks, clearly the brightest thing in the picture. Left: a wrought-iron fire cage (a round basket of curved iron bars with a gilded rim) full of burning logs, on a short thin iron rod with a small gilded collar. Right: a small round gilded bronze fire bowl on a short iron spike, a big flame rising from it. Each is tall and narrow, the flame about half its height. No ground, no roof, no shadow, no base, no smoke column, no text, nothing else. The background is fully transparent.",
+    "size": "1536x1024",
+    "quality": "high",
+    "inputs": [
+      {
+        "path": "/home/guiforge/.cache/bati-art-loop/iso/g8l-65/ref_lanterne_2.png",
+        "sha256": "ec5cd2f3887863976171ba435530d24528c8ab6e3abb906b892a2e6d261bbdcd"
+      },
+      {
+        "path": "/home/guiforge/.cache/bati-art-loop/iso/g8l-65/ref_fanion_or_1.png",
+        "sha256": "73c3929f9a892efc972df8fa96c9ffc537f9d796c49eff42764aad316db52e54"
+      }
+    ],
+    "tokens": {
+      "input_tokens": 684,
+      "input_tokens_details": {
+        "image_tokens": 420,
+        "text_tokens": 264
+      },
+      "output_tokens": 1372,
+      "output_tokens_details": {
+        "image_tokens": 1372,
+        "text_tokens": 0
+      },
+      "total_tokens": 2056
+    },
+    "cost": 0.0459,
+    "session": "g8l-65",
+    "date": "2026-11-27"
+  }
+}

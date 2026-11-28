@@ -1,0 +1,284 @@
+{
+  "campfire": {
+    "Klein brazier (G8L-44 cand.)": {
+      "h_dp": 63.0,
+      "hides": {},
+      "hides_total": 0,
+      "itself_hidden": 0.007,
+      "label": "Klein brazier (G8L-44 cand.)",
+      "w_dp": 74.0
+    },
+    "Klein mythic (today)": {
+      "h_dp": 67.7,
+      "hides": {},
+      "hides_total": 0,
+      "itself_hidden": 0.01,
+      "label": "Klein mythic (today)",
+      "w_dp": 60.0
+    },
+    "OpenAI c0": {
+      "h_dp": 52.3,
+      "hides": {},
+      "hides_total": 0,
+      "itself_hidden": 0.01,
+      "label": "OpenAI c0",
+      "w_dp": 58.6
+    },
+    "OpenAI c1": {
+      "h_dp": 60.2,
+      "hides": {},
+      "hides_total": 0,
+      "itself_hidden": 0.008,
+      "label": "OpenAI c1",
+      "w_dp": 65.1
+    },
+    "legendary": {
+      "h_dp": 94.4,
+      "label": "legendary",
+      "w_dp": 46.2
+    },
+    "registration": {
+      "c0": {
+        "height_vs_klein_mythic": 0.768,
+        "plot_measure_failed": true,
+        "plot_scale": 1.0,
+        "shift_px": [-18, 4]
+      },
+      "c1": {
+        "height_vs_klein_mythic": 0.878,
+        "plot_measure_failed": false,
+        "plot_scale": 1.127,
+        "shift_px": [-46, -127]
+      }
+    }
+  },
+  "level-01": {
+    "0": {
+      "centre_drift_dp_median": 1.58,
+      "centre_drift_dp_p90": 4.27,
+      "middle_road": 0.667,
+      "outside_band_share": 0.045,
+      "register": {
+        "scale_x": 1.0003,
+        "scale_y": 1.005,
+        "shift_dp": [-0.4, 0.2]
+      },
+      "ring_road": 0.103
+    },
+    "1": {
+      "centre_drift_dp_median": 2.12,
+      "centre_drift_dp_p90": 5.41,
+      "middle_road": 0.632,
+      "outside_band_share": 0.054,
+      "register": {
+        "scale_x": 0.9935,
+        "scale_y": 1.0147,
+        "shift_dp": [0.8, -0.7]
+      },
+      "ring_road": 0.11
+    },
+    "2": {
+      "centre_drift_dp_median": 1.58,
+      "centre_drift_dp_p90": 4.47,
+      "middle_road": 0.634,
+      "outside_band_share": 0.046,
+      "register": {
+        "scale_x": 0.9921,
+        "scale_y": 1.0051,
+        "shift_dp": [0.2, 0.9]
+      },
+      "ring_road": 0.1
+    },
+    "klein": {
+      "centre_drift_dp_median": 0.0,
+      "centre_drift_dp_p90": 0.0,
+      "middle_road": 0.657,
+      "outside_band_share": 0.05,
+      "ring_road": 0.109
+    }
+  },
+  "level-06": {
+    "0": {
+      "centre_drift_dp_median": 1.58,
+      "centre_drift_dp_p90": 4.0,
+      "middle_road": 0.552,
+      "outside_band_share": 0.107,
+      "register": {
+        "scale_x": 0.997,
+        "scale_y": 1.004,
+        "shift_dp": [0.6, -0.3]
+      },
+      "ring_road": 0.13
+    },
+    "1": {
+      "centre_drift_dp_median": 1.58,
+      "centre_drift_dp_p90": 3.62,
+      "middle_road": 0.47,
+      "outside_band_share": 0.064,
+      "register": {
+        "scale_x": 0.9942,
+        "scale_y": 1.0022,
+        "shift_dp": [1.9, 0.0]
+      },
+      "ring_road": 0.07
+    },
+    "2": {
+      "centre_drift_dp_median": 1.58,
+      "centre_drift_dp_p90": 3.54,
+      "middle_road": 0.513,
+      "outside_band_share": 0.044,
+      "register": {
+        "scale_x": 0.9971,
+        "scale_y": 1.0013,
+        "shift_dp": [0.5, 0.4]
+      },
+      "ring_road": 0.072
+    },
+    "klein": {
+      "centre_drift_dp_median": 0.0,
+      "centre_drift_dp_p90": 0.0,
+      "middle_road": 0.509,
+      "outside_band_share": 0.064,
+      "ring_road": 0.062
+    }
+  },
+  "level-12": {
+    "0": {
+      "centre_drift_dp_median": 1.8,
+      "centre_drift_dp_p90": 4.61,
+      "middle_road": 0.386,
+      "outside_band_share": 0.086,
+      "register": {
+        "scale_x": 0.9973,
+        "scale_y": 1.0001,
+        "shift_dp": [-0.5, 1.3]
+      },
+      "ring_road": 0.067
+    },
+    "1": {
+      "centre_drift_dp_median": 1.41,
+      "centre_drift_dp_p90": 3.54,
+      "middle_road": 0.437,
+      "outside_band_share": 0.079,
+      "register": {
+        "scale_x": 0.998,
+        "scale_y": 1.0024,
+        "shift_dp": [0.2, -0.1]
+      },
+      "ring_road": 0.065
+    },
+    "2": {
+      "centre_drift_dp_median": 1.5,
+      "centre_drift_dp_p90": 3.14,
+      "middle_road": 0.406,
+      "outside_band_share": 0.058,
+      "register": {
+        "scale_x": 0.9997,
+        "scale_y": 1.0004,
+        "shift_dp": [-0.6, 1.0]
+      },
+      "ring_road": 0.063
+    },
+    "klein": {
+      "centre_drift_dp_median": 0.0,
+      "centre_drift_dp_p90": 0.0,
+      "middle_road": 0.443,
+      "outside_band_share": 0.055,
+      "ring_road": 0.053
+    }
+  },
+  "quarry": {
+    "Klein mythic (great block, shipped)": {
+      "h_dp": 78.2,
+      "hides": {
+        "training_dummy": 0.028
+      },
+      "hides_total": 0.028,
+      "itself_hidden": 0.005,
+      "label": "Klein mythic (great block, shipped)",
+      "w_dp": 84.4
+    },
+    "OpenAI c0m": {
+      "h_dp": 93.8,
+      "hides": {
+        "training_dummy": 0.034
+      },
+      "hides_total": 0.034,
+      "itself_hidden": 0.003,
+      "label": "OpenAI c0m",
+      "w_dp": 83.6
+    },
+    "OpenAI c1m": {
+      "h_dp": 85.9,
+      "hides": {
+        "training_dummy": 0.027
+      },
+      "hides_total": 0.027,
+      "itself_hidden": 0.003,
+      "label": "OpenAI c1m",
+      "w_dp": 83.2
+    },
+    "legendary": {
+      "h_dp": 65.6,
+      "label": "legendary",
+      "w_dp": 84.1
+    },
+    "registration": {
+      "c0m": {
+        "height_vs_klein_mythic": 1.203,
+        "plot_scale": 0.996,
+        "shift_px": [-1, 8]
+      },
+      "c1m": {
+        "height_vs_klein_mythic": 1.1,
+        "plot_scale": 0.991,
+        "shift_px": [2, 13]
+      }
+    }
+  },
+  "wizard_tower": {
+    "Klein mythic (shipped)": {
+      "h_dp": 113.6,
+      "hides": {},
+      "hides_total": 0,
+      "itself_hidden": 0,
+      "label": "Klein mythic (shipped)",
+      "w_dp": 41.5
+    },
+    "OpenAI c2": {
+      "h_dp": 113.1,
+      "hides": {},
+      "hides_total": 0,
+      "itself_hidden": 0,
+      "label": "OpenAI c2",
+      "w_dp": 40.1
+    },
+    "OpenAI c3": {
+      "h_dp": 113.1,
+      "hides": {},
+      "hides_total": 0,
+      "itself_hidden": 0,
+      "label": "OpenAI c3",
+      "w_dp": 40.2
+    },
+    "legendary": {
+      "h_dp": 91.4,
+      "label": "legendary",
+      "w_dp": 42.2
+    },
+    "registration": {
+      "c2": {
+        "height_vs_klein_mythic": 0.995,
+        "plot_measure_failed": false,
+        "plot_scale": 0.989,
+        "shift_px": [4, 14]
+      },
+      "c3": {
+        "height_vs_klein_mythic": 0.994,
+        "plot_measure_failed": false,
+        "plot_scale": 0.992,
+        "shift_px": [1, 13]
+      }
+    }
+  }
+}

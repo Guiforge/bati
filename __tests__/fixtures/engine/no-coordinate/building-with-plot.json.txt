@@ -1,0 +1,1 @@
+{ "id": "forge", "footprint": [3, 2], "plot": [12, 7] }

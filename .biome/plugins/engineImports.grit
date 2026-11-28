@@ -1,0 +1,46 @@
+// The direct half of the engine's import rules (docs/architecture/engine/SPEC.md, Import rules).
+// GritQL reads one file at a time, so the transitive half is __tests__/engine-imports.test.ts.
+// Matching the module source node (not the clause) covers every import shape: default plus named,
+// namespace, attributes, `export * as`. `require()` and `import()` are matched separately.
+// Type-only imports and re-exports stay allowed: the `(?s)` regex crosses newlines, so a
+// multi-line `import type {...}` is recognised too. It reads the enclosing import or export
+// statement only: read against any ancestor, one `import type` exempted the whole file.
+// Regexes use (?:...) groups: a capture group makes Biome report the plugin as errored at info
+// level and let the import through.
+language js
+
+or {
+  JsModuleSource() as $src,
+  `require($src)`,
+  `import($src)`
+} where {
+  $src <: not within or {
+    JsImport(),
+    JsExport()
+  } as $stmt where { $stmt <: r"(?s)(?:import|export)\s+type\s.*" },
+  or {
+    and {
+      or {
+        and {
+          $src <: r"['\"](?:react(?:/[^'\"]*)?|react-native(?:[-/][^'\"]*)?|expo(?:[-/][^'\"]*)?|@/db(?:/[^'\"]*)?|@/constants/isoPoc|@/components(?:/[^'\"]*)?|(?:\.\./)+(?:[^'\"]*/)?(?:db|components)(?:/[^'\"]*)?)['\"]",
+          $filename <: r".*src/(?:engine|village)/.*"
+        },
+        and {
+          $src <: r"['\"](?:@/src/village(?:/[^'\"]*)?|(?:\.\./)+(?:[^'\"]*/)?village(?:/[^'\"]*)?)['\"]",
+          $filename <: r".*src/engine/.*"
+        }
+      },
+      register_diagnostic(span=$src, message="src/engine and src/village must not import React, React Native, Expo, db, isoPoc, components, or (from src/engine) src/village")
+    },
+    // The one door to the generated content: Metro and jest redirect only the exact relative
+    // string content.ts uses, so any other spelling picks the wrong art.
+    and {
+      $src <: r"['\"](?:@/|(?:\.\./)+)content/village/generated/index\.(?:app|dev|node)(?:\.ts)?['\"]",
+      $filename <: r".*components/village/.*",
+      // ponytail: iso/peints.ts is the legacy map's dev-art import (since G3-22), deleted with
+      // the legacy map in G8. A ratchet: this list only shrinks, never add a file to it.
+      $filename <: not r".*components/village/(?:engine/content|iso/peints)\.ts",
+      register_diagnostic(span=$src, message="components/village must not import content/village/generated/index.app, index.dev or index.node: import components/village/engine/content.ts")
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "addOns": [],
+  "anchors": [],
+  "banner": true,
+  "clanMark": null,
+  "district": null,
+  "effects": [],
+  "footprint": [1, 1],
+  "gag": { "beats": [], "slot": null },
+  "guardian": null,
+  "id": "tent",
+  "lights": [],
+  "magic": null,
+  "nightSprites": [],
+  "passable": [],
+  "perch": false,
+  "sails": [],
+  "scale": 1,
+  "seasonDecor": { "roofMask": null },
+  "site": {},
+  "sounds": [],
+  "stages": {
+    "rough": { "anchor": [448, 1079], "production": false, "status": "draft", "visual": "rough" }
+  },
+  "teasers": []
+}

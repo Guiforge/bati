@@ -1,0 +1,67 @@
+// G8L-93: the coin and pin sweep. For levels 4, 6, 8, 12 (hero and max): every rank coin whose middle lies on another
+// building's or the wall's painting, the ready pins that moved to their footprint (--ready 3, or READY=n), and each level's
+// opening zoom. Kept as .txt, out of knip and tsc (G8L-15c): cp it to ./sweep93.ts, `npx tsx ./sweep93.ts`, rm it.
+import * as content from "@/content/village/generated/index.node";
+import { maskOf } from "@/content/village/generated/masks";
+import { type BuildingCode, buildingDefinitions } from "@/db/schema";
+import { frameScene, openingBox } from "@/src/engine/core/camera";
+import { paintedAt } from "@/src/engine/scene/overlay";
+import type { BuildingId } from "@/src/engine/scene/types";
+import { APP_BAND, PHONE_AREA } from "@/tools/engine/png/resolve";
+import { type FixtureState, ranksAt, sceneOf } from "@/tools/engine/scene-cmd";
+
+const basesOf = (n: number, state: FixtureState) => {
+  const at = ranksAt(n, state);
+  if (state === "max") return Object.fromEntries(Object.keys(at).map((id) => [id, n]));
+  return Object.fromEntries(
+    Object.keys(at).flatMap((id) => {
+      const up = Object.hasOwn(buildingDefinitions, id)
+        ? buildingDefinitions[id as BuildingCode].prerequisiteBuilding
+        : null;
+      return up && at[up] ? [[id, at[up]]] : [];
+    }),
+  );
+};
+
+const ready = (n: number, k: number, state: FixtureState) => {
+  const r = ranksAt(n, state);
+  return content.buildingIds
+    .filter((id) => Object.hasOwn(buildingDefinitions, id) && (r[id] ?? 0) >= 1)
+    .slice(0, k) as BuildingId[];
+};
+
+for (const n of [4, 6, 8, 12])
+  for (const state of ["hero", "max"] as const) {
+    const scene = sceneOf({
+      n,
+      light: "day",
+      quality: "standard",
+      day: 1,
+      state,
+      bases: basesOf(n, state),
+      growth: {
+        masked: [],
+        sites: [],
+        phase: "idle",
+        ready: ready(n, Number(process.env.READY ?? 3), state),
+      },
+    } as never);
+    const objects = scene.layers.objects;
+    const solid = objects.filter((o) => o.kind === "building" || o.kind === "wall");
+    const coins = scene.layers.overlay.filter((e) => e.slot[0]?.visual === "plaque");
+    const bad = coins.flatMap((c) => {
+      const [x, y] = [c.pose.x + c.pose.w / 2, c.pose.y + c.pose.h / 2];
+      const on = solid.filter((o) => o.configId !== c.configId && paintedAt([o], maskOf, x, y));
+      return on.length ? [`${c.configId} on ${[...new Set(on.map((o) => o.id))].join(",")}`] : [];
+    });
+    const pins = scene.layers.overlay
+      .filter((e) => e.slot[0]?.visual === "hammer")
+      .map(
+        (e) =>
+          `${e.configId}@${Math.round(e.pose.x + e.pose.w / 2)},${Math.round(e.pose.y + e.pose.h)}`,
+      );
+    const opening = frameScene(openingBox(scene), PHONE_AREA, content.mapMeta.zoom, APP_BAND).zoom;
+    process.stdout.write(
+      `${n} ${state}: ${coins.length} coins, on another painting: ${bad.length ? bad.join("; ") : "none"}; opening ${opening.toFixed(3)}; pins ${pins.join(" ")}\n`,
+    );
+  }

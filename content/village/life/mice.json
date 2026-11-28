@@ -1,0 +1,73 @@
+{
+  "id": "mice",
+  "system": "life",
+  "home": "building:farm",
+  "stage": null,
+  "light": "any",
+  "count": 2,
+  "perWave": {
+    "max": 1,
+    "more": 0
+  },
+  "presence": 0.6,
+  "sheet": {
+    "id": "mouse",
+    "frames": 3,
+    "fps": 8,
+    "anchor": [77.5, 109],
+    "day": "assets/images/village/iso/creatures/mouse_bande.webp",
+    "night": "assets/images/village/iso/creatures/mouse_bande.nuit.webp",
+    "production": false
+  },
+  "rest": [2],
+  "rare": {
+    "chance": 0.1,
+    "window": 5
+  },
+  "walk": {
+    "speed": 1.5,
+    "reach": 1
+  },
+  "poses": [
+    {
+      "id": "sniff",
+      "weight": 50,
+      "duration": [1500, 3000],
+      "frames": [2, 0, 2],
+      "next": ["scurry", "groom", "stand"],
+      "opens": true,
+      "rare": false,
+      "walk": false
+    },
+    {
+      "id": "groom",
+      "weight": 25,
+      "duration": [1200, 2500],
+      "frames": [0, 1, 0, 1],
+      "next": ["sniff", "scurry"],
+      "opens": false,
+      "rare": false,
+      "walk": false
+    },
+    {
+      "id": "scurry",
+      "weight": 25,
+      "duration": [2500, 4000],
+      "frames": [0, 1],
+      "next": ["sniff", "groom"],
+      "opens": false,
+      "rare": false,
+      "walk": true
+    },
+    {
+      "id": "stand",
+      "weight": 10,
+      "duration": [1000, 2000],
+      "frames": [1],
+      "next": ["sniff"],
+      "opens": false,
+      "rare": true,
+      "walk": false
+    }
+  ]
+}

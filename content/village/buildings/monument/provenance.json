@@ -1,0 +1,38 @@
+{
+  "content/village/buildings/monument/monument.jour.webp": {
+    "derived_from": "~/.cache/bati-art-loop/iso/g8l-75/mon_c2.png (image 1: mon_c0's three cut stages, itself from G8L-65's, on magenta, image 2: castle_wall and forge mythic day side by side)",
+    "how": "G8L-75: G8L-65's monument repainted in the village's hand and palette (inked folds, a matte dull crimson veil, worn brass gilding), same design, its banners plain crimson with a gold border (docs/architecture/engine/g8-look/tracks/g8l-75/keep75.py, PROMPTS2['mon_half'], a second pass on candidate c0 asking half its red saturation), keyed, registered on the unveiled stage's yard, WebP q90.",
+    "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0",
+    "model": "gpt-image-2.6-sunburst (OpenAI Images API)"
+  },
+  "content/village/buildings/monument/monument.nuit.webp": {
+    "derived_from": "~/.cache/bati-art-loop/iso/g8l-75/mon_c2.png (image 1: mon_c0's three cut stages, itself from G8L-65's, on magenta, image 2: castle_wall and forge mythic day side by side)",
+    "how": "G8L-75: its night from the new day (G8L-59's mon.py night): relight's rallumer, then warm light from each brazier hand point; alpha identical.",
+    "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0",
+    "model": "gpt-image-2.6-sunburst (OpenAI Images API)"
+  },
+  "content/village/buildings/monument/monument_chantier.jour.webp": {
+    "derived_from": "~/.cache/bati-art-loop/iso/g8l-75/mon_c2.png (image 1: mon_c0's three cut stages, itself from G8L-65's, on magenta, image 2: castle_wall and forge mythic day side by side)",
+    "how": "G8L-75: G8L-65's monument repainted in the village's hand and palette (inked folds, a matte dull crimson veil, worn brass gilding), same design, its banners plain crimson with a gold border (docs/architecture/engine/g8-look/tracks/g8l-75/keep75.py, PROMPTS2['mon_half'], a second pass on candidate c0 asking half its red saturation), keyed, registered on the unveiled stage's yard, WebP q90.",
+    "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0",
+    "model": "gpt-image-2.6-sunburst (OpenAI Images API)"
+  },
+  "content/village/buildings/monument/monument_chantier.nuit.webp": {
+    "derived_from": "~/.cache/bati-art-loop/iso/g8l-75/mon_c2.png (image 1: mon_c0's three cut stages, itself from G8L-65's, on magenta, image 2: castle_wall and forge mythic day side by side)",
+    "how": "G8L-75: its night from the new day (G8L-59's mon.py night): relight's rallumer, then warm light from each brazier hand point; alpha identical.",
+    "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0",
+    "model": "gpt-image-2.6-sunburst (OpenAI Images API)"
+  },
+  "content/village/buildings/monument/monument_fondation.jour.webp": {
+    "derived_from": "~/.cache/bati-art-loop/iso/g8l-75/mon_c2.png (image 1: mon_c0's three cut stages, itself from G8L-65's, on magenta, image 2: castle_wall and forge mythic day side by side)",
+    "how": "G8L-75: G8L-65's monument repainted in the village's hand and palette (inked folds, a matte dull crimson veil, worn brass gilding), same design, its banners plain crimson with a gold border (docs/architecture/engine/g8-look/tracks/g8l-75/keep75.py, PROMPTS2['mon_half'], a second pass on candidate c0 asking half its red saturation), keyed, registered on the unveiled stage's yard, WebP q90.",
+    "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0",
+    "model": "gpt-image-2.6-sunburst (OpenAI Images API)"
+  },
+  "content/village/buildings/monument/monument_fondation.nuit.webp": {
+    "derived_from": "~/.cache/bati-art-loop/iso/g8l-75/mon_c2.png (image 1: mon_c0's three cut stages, itself from G8L-65's, on magenta, image 2: castle_wall and forge mythic day side by side)",
+    "how": "G8L-75: its night from the new day (G8L-59's mon.py night): relight's rallumer, then warm light from each brazier hand point; alpha identical.",
+    "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0",
+    "model": "gpt-image-2.6-sunburst (OpenAI Images API)"
+  }
+}

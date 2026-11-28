@@ -1,0 +1,12 @@
+import { runOnUI, scheduleOnUI } from "react-native-worklets";
+
+export function go() {
+  runOnUI(() => {
+    const q = [1];
+    return q.length;
+  })();
+  scheduleOnUI(() => {
+    const o = { a: 1 };
+    return o.a;
+  });
+}

@@ -1,0 +1,29 @@
+// G8L-47: the land alone (box.ts with run-terrain's TERRAIN cut: no skirt, no object but water, no air) of any map box
+// at a level and light, no camera framing: the world tiles and the baked island as the engine lays them.
+//   copy to land-box.ts, then npx tsx docs/architecture/engine/g8-look/tracks/g8l-47/land-box.ts <level> <day|night> <x> <y> <w> <h> <scale> <out.png>
+import fs from "node:fs";
+import { png } from "@/tools/engine/png";
+import { sceneOf } from "@/tools/engine/scene-cmd";
+
+const [n, light, x, y, w, h, scale, out] = process.argv.slice(2);
+const lt = light === "night" ? "night" : "day";
+const scene = sceneOf({ n: Number(n), light: lt, quality: "standard", day: 1, state: "max" });
+const bounds = { x: Number(x), y: Number(y), w: Number(w), h: Number(h) };
+const ambiance = scene.layers.ambiance.map((e) => (e.configId === "veil" ? { ...e, pose: bounds } : e));
+const keep = (e: { kind: string }) => !["skirt", "skirtPiece"].includes(e.kind);
+const layers = {
+  ...scene.layers,
+  ambiance,
+  ground: scene.layers.ground.filter(keep),
+  objects: scene.layers.objects.filter((e) => e.kind === "water"),
+  // FOREST=0: no painted tree either, for a world input whose trees stay sprites
+  ...(process.env.FOREST === "0" ? { paintedForest: [] } : {}),
+  air: [],
+  cloudShadows: [],
+  overlay: [],
+};
+const s = { ...scene, bounds, layers };
+fs.writeFileSync(
+  String(out),
+  png({ light: lt, ground: [], stream: [], roads: [], scene: s, scale: Number(scale), t: 0, level: Number(n) }),
+);

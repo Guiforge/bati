@@ -1,0 +1,258 @@
+/** @jest-environment node */
+
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import * as content from "@/content/village/generated/index.node";
+import { ART_CELL_PX, CELL_DP, project } from "@/src/engine/core/projection";
+import { blocksAt } from "@/src/engine/nav/occupancy";
+import { composeScene } from "@/src/engine/scene/compose";
+import { islandOn } from "@/src/engine/scene/fields";
+import type { Content, Entity, SceneInput } from "@/src/engine/scene/types";
+import { bridgeAt } from "@/src/engine/scene/water";
+
+const maxed: SceneInput = JSON.parse(
+  readFileSync(join(__dirname, "fixtures/engine/scene/every-building-max.json"), "utf8"),
+);
+const WATER = content.waterConfig().water as unknown as [number, number][];
+const BRIDGES = content.waterConfig().bridges as unknown as [number, number][];
+const inputAt = (level: number): SceneInput => ({
+  ...maxed,
+  village: { ...maxed.village, villageLevel: level },
+});
+const LEVELS = Array.from({ length: 12 }, (_, i) => i + 1);
+const key = ([x, y]: readonly number[]) => `${x},${y}`;
+const find = (list: readonly Entity[], id: string) => list.find((e) => e.id === id);
+const round3 = (n: number) => Math.round(n * 1e3) / 1e3;
+const k = CELL_DP / ART_CELL_PX;
+
+// A cell that joins the island after level 1, is not water or bridge: where a waterfall is tested.
+const FALL = (() => {
+  const [on1, on12] = [islandOn(content, 1), islandOn(content, 12)];
+  const taken = new Set([...WATER, ...BRIDGES].map(key));
+  for (let x = -9; x < 20; x++)
+    for (let y = -9; y < 20; y++)
+      if (on12(x, y) && !on1(x, y) && !taken.has(key([x, y]))) return [x, y] as const;
+  return null;
+})();
+const withFalls = (cells: readonly (readonly [number, number])[]): Content =>
+  ({
+    ...content,
+    waterConfig: () => ({ ...content.waterConfig(), waterfalls: cells }),
+  }) as unknown as Content;
+
+const ribbons = (level: number, c: Content = content) =>
+  composeScene(inputAt(level), c).layers.ground.filter((e) =>
+    e.id.startsWith("ground:water.ribbon"),
+  );
+const pieces = (level: number, c: Content = content) =>
+  composeScene(inputAt(level), c).layers.objects.filter(
+    (e) => e.kind === "bridge" || e.kind === "water",
+  );
+
+describe("stream ribbon", () => {
+  test("a ribbon segment lies on each cell of the whole chain at every level, in the ground layer", () => {
+    const chain = [...WATER, ...BRIDGES].map(([x, y]) => `ground:water.ribbon@${x},${y}`).sort();
+    expect(chain.length).toBeGreaterThan(0);
+    for (const level of LEVELS)
+      expect(
+        ribbons(level)
+          .map((e) => e.id)
+          .sort(),
+      ).toEqual(chain);
+  });
+
+  test("a segment is a 1 x 1 ground entity that blocks nothing", () => {
+    const e = find(ribbons(12), "ground:water.ribbon@2,3");
+    assert(e);
+    expect(e.kind).toBe("ground");
+    expect(e.layer).toBe("ground");
+    expect(e.configId).toBe("water.ribbon");
+    expect(e.footprint).toEqual({ corner: [2, 3], size: [1, 1] });
+    expect(e.blocks).toBe("none");
+    expect(e.slot).toEqual([{ part: "body", visual: "ribbon" }]);
+  });
+});
+
+describe("reflections", () => {
+  test("only the island's open water offers shimmer candidates, of the one family water, costed from content", () => {
+    expect(ribbons(12).length).toBeGreaterThan(0);
+    expect(ribbons(12).some((e) => (e.traits.effects ?? []).length > 0)).toBe(true);
+    const on = islandOn(content, 12);
+    const open = new Set(WATER.map(key));
+    for (const e of ribbons(12)) {
+      const list = e.traits.effects ?? [];
+      const [x, y] = e.footprint.corner;
+      // Only the island's water reflects: a bridge cell and a cell off the island carry none.
+      expect(list.length > 0).toBe(on(x, y) && open.has(key([x, y])));
+      for (const c of list) {
+        expect(["shimmer.basin", "shimmer.ford"]).toContain(c.use);
+        // id and at are asserted by value in the ribbon candidate test below.
+        expect(c).toEqual({
+          id: c.id,
+          at: c.at,
+          use: c.use,
+          kind: "shimmer",
+          family: "water",
+        });
+      }
+    }
+  });
+
+  test("a ribbon candidate carries its id and the centre of the ribbon's pose", () => {
+    const withFx = ribbons(12).filter((e) => (e.traits.effects ?? []).length > 0);
+    expect(withFx.length).toBeGreaterThan(0);
+    for (const e of withFx) {
+      const [x, y] = e.footprint.corner;
+      const r3 = (n: number) => Math.round(n * 1e3) / 1e3;
+      for (const c of e.traits.effects ?? []) {
+        expect(c.id).toBe(`ground:water.ribbon@${x},${y}/fx0_0`);
+        expect(c.at).toEqual([r3(e.pose.x + e.pose.w / 2), r3(e.pose.y + e.pose.h / 2)]);
+      }
+    }
+  });
+
+  test("a segment beside a bridge offers the ford shimmer, the others the basin", () => {
+    const uses = (id: string) => (find(ribbons(12), id)?.traits.effects ?? []).map((c) => c.use);
+    expect(uses("ground:water.ribbon@2,3")).toEqual(["shimmer.ford"]);
+    expect(uses("ground:water.ribbon@2,1")).toEqual(["shimmer.ford"]);
+    expect(uses("ground:water.ribbon@2,6")).toEqual(["shimmer.basin"]);
+  });
+});
+
+describe("bridges", () => {
+  test("a bridge stands on each bridge cell of the island, in the objects layer", () => {
+    const list = pieces(12).filter((e) => e.kind === "bridge");
+    expect(list.map((e) => e.id).sort()).toEqual(
+      BRIDGES.map(([x, y]) => `bridge:water.bridge@${x},${y}`).sort(),
+    );
+    const e = find(list, "bridge:water.bridge@2,2");
+    assert(e);
+    expect(e.layer).toBe("objects");
+    expect(e.configId).toBe("water.bridge");
+    expect(e.footprint).toEqual({ corner: [2, 2], size: [1, 1] });
+    expect(e.blocks).toBe("none");
+    expect(e.slot).toEqual([{ part: "body", visual: "bridge" }]);
+  });
+
+  test("a bridge lies on its cell's front corner, anchored like its painting", () => {
+    const e = find(pieces(12), "bridge:water.bridge@2,10");
+    assert(e);
+    const art = content.waterConfig().pieces.bridge;
+    const [fx, fy] = project([3, 11]);
+    expect(e.pose).toEqual({
+      x: round3(fx - art.anchor[0] * k),
+      y: round3(fy - art.anchor[1] * k),
+      w: round3(art.day.w * k),
+      h: round3(art.day.h * k),
+    });
+  });
+
+  test("bridgeAt names the bridge under a cell, for a walker to sort onTop of", () => {
+    const scene = composeScene(inputAt(12), content);
+    expect(bridgeAt(scene, [2, 2])).toBe("bridge:water.bridge@2,2");
+    expect(bridgeAt(scene, [2, 10])).toBe("bridge:water.bridge@2,10");
+    expect(bridgeAt(scene, [3, 3])).toBeNull();
+    expect(bridgeAt(scene, [2, 3])).toBeNull();
+  });
+});
+
+describe("waterfall", () => {
+  test("content has none today, so no water piece beyond the bridges", () => {
+    expect(content.waterConfig().waterfalls).toEqual([]);
+    expect(
+      pieces(12)
+        .map((e) => e.id)
+        .sort(),
+    ).toEqual(BRIDGES.map(([x, y]) => `bridge:water.bridge@${x},${y}`).sort());
+  });
+
+  test("a waterfall cell on the island makes an edge piece and a fall piece", () => {
+    assert(FALL);
+    const list = pieces(12, withFalls([FALL])).filter((e) => e.kind === "water");
+    const [gx, gy] = FALL;
+    expect(list.map((e) => e.id).sort()).toEqual([
+      `water:water.waterfall@${gx},${gy}/edge`,
+      `water:water.waterfall@${gx},${gy}/fall`,
+    ]);
+    const [fx, fy] = project([gx + 1, gy + 1]);
+    for (const part of ["edge", "fall"] as const) {
+      const e = find(list, `water:water.waterfall@${gx},${gy}/${part}`);
+      assert(e);
+      const art = content.waterConfig().pieces.waterfall[part];
+      expect(e.layer).toBe("objects");
+      expect(e.configId).toBe("water.waterfall");
+      expect(e.footprint).toEqual({ corner: [gx, gy], size: [1, 1] });
+      expect(e.blocks).toBe("cross");
+      expect(e.slot).toEqual([{ part: "body", visual: part }]);
+      expect(e.pose).toEqual({
+        x: round3(fx - art.anchor[0] * k),
+        y: round3(fy - art.anchor[1] * k),
+        w: round3(art.day.w * k),
+        h: round3(art.day.h * k),
+      });
+    }
+  });
+
+  test("a waterfall cell closes the cell to walkers, and shows only once on the island", () => {
+    assert(FALL);
+    const c = withFalls([FALL]);
+    expect(blocksAt(composeScene(inputAt(12), c).occupancy, FALL)).toBe("cross");
+    expect(pieces(1, c).filter((e) => e.kind === "water")).toEqual([]);
+  });
+});
+
+describe("monotonic water", () => {
+  test("ribbon, bridges and waterfalls only appear as the village grows", () => {
+    assert(FALL);
+    const c = withFalls([FALL]);
+    const ids = (level: number) =>
+      new Set([...ribbons(level, c), ...pieces(level, c)].map((e) => e.id));
+    let before = ids(1);
+    for (const level of LEVELS.slice(1)) {
+      const now = ids(level);
+      for (const id of before)
+        expect({ level, id, kept: now.has(id) }).toEqual({ level, id, kept: true });
+      before = now;
+    }
+    expect(before.size).toBeGreaterThan(24);
+  });
+
+  test("every pose float is rounded to 1e-3", () => {
+    assert(FALL);
+    const all = [...ribbons(12, withFalls([FALL])), ...pieces(12, withFalls([FALL]))];
+    expect(all.length).toBeGreaterThan(26);
+    for (const e of all)
+      for (const v of Object.values(e.pose))
+        expect({
+          id: e.id,
+          ok: round3(v) === v && !Object.is(v, -0) && Number.isFinite(v),
+        }).toEqual({
+          id: e.id,
+          ok: true,
+        });
+  });
+});
+
+describe("reflection presets come from content", () => {
+  const swapped = {
+    ...content,
+    effectsConfig: () => ({
+      ...content.effectsConfig(),
+      "shimmer.basin": { ...content.effectsConfig()["shimmer.basin"], radius: 150 },
+      "shimmer.ford": { ...content.effectsConfig()["shimmer.ford"], radius: 190 },
+    }),
+  } as unknown as Content;
+  const uses = (c: Content, id: string) =>
+    (find(ribbons(12, c), id)?.traits.effects ?? []).map((e) => e.use);
+
+  test("the smaller radius sits beside a bridge, the larger elsewhere", () => {
+    expect(content.effectsConfig()["shimmer.ford"].radius).toBeLessThan(
+      content.effectsConfig()["shimmer.basin"].radius,
+    );
+    expect(uses(content, "ground:water.ribbon@2,3")).toEqual(["shimmer.ford"]);
+    expect(uses(content, "ground:water.ribbon@2,6")).toEqual(["shimmer.basin"]);
+    expect(uses(swapped, "ground:water.ribbon@2,3")).toEqual(["shimmer.basin"]);
+    expect(uses(swapped, "ground:water.ribbon@2,6")).toEqual(["shimmer.ford"]);
+  });
+});

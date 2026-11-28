@@ -1,0 +1,6 @@
+export function chained(xs: string[] | undefined, f: (s: string) => string): number {
+  "worklet";
+  const a = xs?.map(f);
+  const b = xs?.join(",");
+  return (a?.length ?? 0) + (b?.length ?? 0);
+}

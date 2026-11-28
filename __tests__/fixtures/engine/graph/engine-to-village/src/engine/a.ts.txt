@@ -1,0 +1,2 @@
+import { b } from "@/src/village/b";
+export const a = b;

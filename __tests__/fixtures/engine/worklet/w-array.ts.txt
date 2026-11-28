@@ -1,0 +1,5 @@
+export function pair(a: number, b: number): number {
+  "worklet";
+  const xy = [a, b];
+  return xy.length;
+}

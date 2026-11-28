@@ -354,10 +354,27 @@ protectDismissedDay, protectDismissals, backupWordsPending, passwordRemindersOn,
 passwordCheckStep/Due/Ignored, customAvatarUri (the pre-`customAvatar` cache path), crashLog, errorLog, eventLog, updateCheck,
 updateCheckedAt, updateDismissed, updateLatest, notesSeenVersion, languageChosenOn, guidesSeen,
 recentCameoLines, comebackGreetedAfter, backupEncryption, syncServer, syncWifiOnly,
-reminderAskedAt, reminderStreakFrom, reminderOfferDismissed. `db/backup.ts:420-461`.
+reminderAskedAt, reminderStreakFrom, reminderOfferDismissed, villageQualityLevel (R34c). `db/backup.ts:420-461`.
 `savedSession` is dropped from a restored file and not kept. `db/backup.ts:469`.
 Invariant: after restore, each key above has the value it had before the restore, or is absent
 if it was absent; `savedSession` is absent.
+
+**R34b. Village claims max-merge on restore (`MAX_MERGED_ON_RESTORE`):** `villageScenesPlayed` and
+`villageUpgradeBases` (written by `claimStage`/`claimBases`, which only grow) come out of a restore
+as, per code, the higher of this device's and the backup's; a code on one side only is kept. A
+malformed side is reported (`reportError`) and the other side's value kept; a bad entry (not a
+whole number above 0) is reported and dropped while the other side's level for that code is kept.
+They are never in `MERGED_PREFERENCES`, so sync's `mergePeer` never carries them. Adopting another
+device's snapshot (`restoreStaged`, via `runAdopt` in `hooks/useBackup.tsx`) goes through the same
+merge. `db/backup.ts` `keepDeviceSettings`.
+Invariant: after restore, each code holds the max of both sides, none is lost.
+
+**R34c. `villageQualityLevel` is device-local.** It is in `DEVICE_LOCAL_PREFERENCES`, never in
+`MERGED_PREFERENCES`, so a restore or a sync never carries it. The value is stamped with
+`{ model, ramClass }`; `getVillageQualityLevel` ignores it on a device that does not match (which
+covers Android's own device-to-device restore, that copies the database) and the screen falls back
+to `initialLevel`. The player may lower it: there is no maximum.
+Invariant: a level is only ever read on the phone that wrote it.
 
 **R35. Outside the database, device-local by construction (SecureStore, never in the DB, never in
 Android's backup):** vault key and slots (`bati.backup.vault`), keyring, recovery key, install id
@@ -443,8 +460,9 @@ it was.
 `hooks/useBackup.tsx:137-158, 196`, `src/backupCipher.ts:803-829`.
 
 **R46. `keepDeviceSettings` rewrites the staged copy only:** deletes from it every R34 key and
-`savedSession`, then copies this device's R34 rows in. `db/backup.ts:476-487`.
-Invariant: staged R34 rows == live R34 rows; live DB untouched.
+`savedSession`, then copies this device's R34 rows in and max-merges the R34b claims. `db/backup.ts` `keepDeviceSettings`.
+Invariant: staged R34 rows == live R34 rows; staged R34b levels >= both sides' per code; live DB
+untouched.
 
 **R47. Copies before a swap:** `backupBeforeRestore` writes a dated pre-restore snapshot
 (`bati-export-before-restore-v3-<day>-<HHMMSS>.<ext>`, to the second) into the remembered backup

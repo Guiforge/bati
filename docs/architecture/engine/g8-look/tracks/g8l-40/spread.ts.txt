@@ -1,0 +1,52 @@
+// G8L-40: the trophy family's spread before (source paintings) and after (the one-light copies), against scenery.
+//   cp spread.ts.txt spread.ts; ENGINE_CACHE=$PWD/.cache/engine npx tsx <dir>/spread.ts > <dir>/spread.json; rm spread.ts
+import fs from "node:fs";
+import { decodeArt } from "@/tools/engine/png/index";
+import { litJobs, measure, median } from "@/tools/engine/trophy-light";
+
+const jobs = litJobs();
+const art = fs.readFileSync("content/village/map/art.json", "utf8");
+const scenery = [...new Set(art.match(/"assets\/images\/village\/iso\/(?:accessoires|foret|sol)\/[^"]+\.webp"/g) ?? [])].map((s) => s.slice(1, -1));
+const keys = new Set([...jobs.flatMap((j) => [j.source, j.out]), ...scenery]);
+const r = decodeArt(keys);
+const m = (k: string) => {
+  const x = r.get(k);
+  if (!x) throw new Error(k);
+  return measure(x.data, x.w);
+};
+const stats = (xs: number[]) => {
+  const s = [...xs].sort((a, b) => a - b);
+  const f = (v: number) => Math.round(v * 100) / 100;
+  return { min: f(s[0] ?? 0), median: f(median(s)), max: f(s[s.length - 1] ?? 0) };
+};
+const out: Record<string, unknown> = {};
+for (const light of ["day", "night"] as const) {
+  const js = jobs.filter((j) => j.light === light && !j.piece);
+  const ps = jobs.filter((j) => j.light === light && j.piece);
+  const before = js.map((j) => m(j.source));
+  const after = js.map((j) => m(j.out));
+  const sc = scenery.filter((k) => (light === "night") === k.includes(".nuit.")).map(m);
+  out[light] = {
+    n: js.length,
+    before: { lum: stats(before.map((x) => x.lum)), sat: stats(before.map((x) => x.sat)), litLeft: before.filter((x) => x.leftOverRight >= 1).length },
+    after: { lum: stats(after.map((x) => x.lum)), sat: stats(after.map((x) => x.sat)), litLeft: after.filter((x) => x.leftOverRight >= 1).length },
+    rampart: { n: ps.length, before: { lum: stats(ps.map((j) => m(j.source).lum)), sat: stats(ps.map((j) => m(j.source).sat)) }, after: { lum: stats(ps.map((j) => m(j.out).lum)), sat: stats(ps.map((j) => m(j.out).sat)) } },
+    scenery: { n: sc.length, lum: stats(sc.map((x) => x.lum)), sat: stats(sc.map((x) => x.sat)) },
+    moved: js
+      .map((j, i) => {
+        const a = r.get(j.source);
+        const b = r.get(j.out);
+        let [d, n] = [0, 0];
+        if (a && b)
+          for (let p = 0; p < a.data.length; p += 4)
+            if ((a.data[p + 3] ?? 0) > 128) {
+              d += Math.abs((a.data[p] ?? 0) - (b.data[p] ?? 0)) + Math.abs((a.data[p + 1] ?? 0) - (b.data[p + 1] ?? 0)) + Math.abs((a.data[p + 2] ?? 0) - (b.data[p + 2] ?? 0));
+              n++;
+            }
+        return { sprite: `${j.id}/${j.visual}`, moved: Math.round((d / Math.max(1, 3 * n)) * 10) / 10, lum: [Math.round(before[i]?.lum ?? 0), Math.round(after[i]?.lum ?? 0)], sat: [before[i]?.sat.toFixed(2), after[i]?.sat.toFixed(2)], lr: [before[i]?.leftOverRight.toFixed(2), after[i]?.leftOverRight.toFixed(2)] };
+      })
+      .sort((a, b) => b.moved - a.moved)
+      .slice(0, 8),
+  };
+}
+console.log(JSON.stringify(out, null, 1));

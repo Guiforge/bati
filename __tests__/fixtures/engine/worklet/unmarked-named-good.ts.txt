@@ -1,0 +1,13 @@
+import { useAnimatedStyle } from "react-native-reanimated";
+
+function helper() {
+  "worklet";
+  return 1;
+}
+
+const styleFn = () => {
+  "worklet";
+  return helper();
+};
+
+export const useX = () => useAnimatedStyle(styleFn);

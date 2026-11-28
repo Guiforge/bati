@@ -1,0 +1,58 @@
+[
+  {
+    "kind": "dressing",
+    "source": "plots-l01.webp",
+    "box": { "x": -184.179, "y": 46.515, "w": 346.01, "h": 267.551 },
+    "from": 1,
+    "until": 12
+  },
+  {
+    "kind": "dressing",
+    "source": "plots-l02.webp",
+    "box": { "x": -138.459, "y": 58.628, "w": 323.996, "h": 316.094 },
+    "from": 2,
+    "until": 12
+  },
+  {
+    "kind": "dressing",
+    "source": "plots-l03.webp",
+    "box": { "x": -329.809, "y": 18.958, "w": 566.711, "h": 323.307 },
+    "from": 3,
+    "until": 12
+  },
+  {
+    "kind": "dressing",
+    "source": "fields.webp",
+    "box": { "x": -460.197, "y": 185.681, "w": 274.324, "h": 119.41 },
+    "from": 4,
+    "until": 12
+  },
+  {
+    "kind": "dressing",
+    "source": "plots-l05.webp",
+    "box": { "x": -114.188, "y": -113.97, "w": 231.99, "h": 130.675 },
+    "from": 5,
+    "until": 12
+  },
+  {
+    "kind": "dressing",
+    "source": "plots-l06.webp",
+    "box": { "x": 96.918, "y": 260.593, "w": 212.234, "h": 118.846 },
+    "from": 6,
+    "until": 12
+  },
+  {
+    "kind": "dressing",
+    "source": "plots-l07.webp",
+    "box": { "x": -284.088, "y": -53.139, "w": 139.42, "h": 82.798 },
+    "from": 7,
+    "until": 12
+  },
+  {
+    "kind": "dressing",
+    "source": "plots-l08.webp",
+    "box": { "x": -40.244, "y": 106.835, "w": 368.588, "h": 363.507 },
+    "from": 8,
+    "until": 12
+  }
+]

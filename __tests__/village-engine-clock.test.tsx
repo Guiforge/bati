@@ -1,0 +1,205 @@
+import { act, fireEvent, render, renderHook, screen } from "@testing-library/react-native";
+import { AccessibilityInfo } from "react-native";
+import * as Reanimated from "react-native-reanimated";
+import { type ClockModes, useClock } from "@/components/village/engine/runtime/useClock";
+import { villageRuntime } from "@/components/village/engine/runtime/villageRuntime";
+import { VillageMap } from "@/components/village/engine/VillageMap";
+import * as content from "@/content/village/generated/index.node";
+import { cloudDrift, lifeTarget, restPose } from "@/src/engine/core/time";
+import { villageInput } from "@/tools/engine/scene-cmd";
+
+// rich's life after a touch: 180000 since G8L-19 round 2 (60000 before), pinned in the first test
+const LIFE = 180000;
+const on: ClockModes = { focused: true, reducedMotion: false, fige: false, e2e: false };
+const getAnimatedStyle = Reanimated.getAnimatedStyle as unknown as (component: {
+  props: Record<string, unknown>;
+}) => { transform?: Record<string, number>[] };
+const advance = (ms: number) => act(() => jest.advanceTimersByTime(ms));
+const flush = () => act(async () => {});
+const reader = (on: boolean) =>
+  jest.spyOn(AccessibilityInfo, "isScreenReaderEnabled").mockResolvedValue(on);
+
+beforeEach(() => {
+  // act() leaves a faked nextTick job behind; only real timers count here.
+  jest.useFakeTimers({ doNotFake: ["nextTick", "queueMicrotask"] });
+  villageRuntime.t = 0;
+  villageRuntime.lastCelebratedKey = undefined;
+  reader(false);
+});
+afterEach(() => {
+  jest.useRealTimers();
+  jest.restoreAllMocks();
+});
+
+describe("the village clock", () => {
+  test("focus starts the clock and it stops on a rest pose after the life duration", async () => {
+    expect(content.mapMeta.quality.rich.lifeAfterTouchMs).toBe(LIFE);
+    const { result } = await renderHook(() => useClock("rich", on));
+    await flush();
+    await advance(LIFE - 1000);
+    expect(result.current.t.get()).toBeLessThan(lifeTarget(0, LIFE));
+    expect(result.current.t.get()).toBeGreaterThan(0);
+    await advance(1000);
+    expect(result.current.t.get()).toBe(LIFE);
+    expect(result.current.t.get() % 5000).toBe(0);
+    await advance(30000);
+    expect(result.current.t.get()).toBe(LIFE);
+  });
+
+  test("a touch mid-life pushes the end to lifeTarget of the time of the touch", async () => {
+    const { result } = await renderHook(() => useClock("rich", on));
+    await flush();
+    await advance(20000);
+    const at = result.current.t.get();
+    await act(() => result.current.touch());
+    await advance(lifeTarget(at, LIFE) - at + 30000);
+    expect(result.current.t.get()).toBe(lifeTarget(at, LIFE));
+  });
+
+  test.each([
+    ["reduced motion", { reducedMotion: true }, false],
+    ["a screen reader", {}, true],
+    ["fige", { fige: true }, false],
+    ["e2e", { e2e: true }, false],
+  ])("%s: focused but the clock never starts", async (_name, modes, screenReader) => {
+    reader(screenReader);
+    const { result } = await renderHook(() => useClock("rich", { ...on, ...modes }));
+    await flush();
+    await act(() => result.current.touch());
+    await advance(20000);
+    expect(result.current.t.get()).toBe(0);
+    expect(jest.getTimerCount()).toBe(0);
+  });
+});
+
+describe("the village clock under a mode switched on mid-wave", () => {
+  test("reduced motion rests the clock at once on the next rest pose", async () => {
+    const { result, rerender } = await renderHook((modes: ClockModes) => useClock("rich", modes), {
+      initialProps: on,
+    });
+    await flush();
+    await advance(7300);
+    await rerender({ ...on, reducedMotion: true });
+    expect(result.current.t.get()).toBe(restPose(result.current.t.get()));
+    await advance(30000);
+    expect(result.current.t.get()).toBe(10000);
+    expect(jest.getTimerCount()).toBe(0);
+  });
+
+  test("no timer is left once the life is over", async () => {
+    await renderHook(() => useClock("rich", on));
+    await flush();
+    await advance(LIFE + 5000);
+    expect(jest.getTimerCount()).toBe(0);
+  });
+});
+
+describe("the village runtime store", () => {
+  test("a map unmounted mid-life is remounted where its clock stood, never back at 0", async () => {
+    const input = villageInput(6, "day", null, "rich", 1);
+    const first = await render(<VillageMap input={input} life={on} />);
+    await flush();
+    await advance(23000);
+    await first.unmount();
+    expect(villageRuntime.t).toBe(23000);
+    await render(<VillageMap input={input} />);
+    await advance(16);
+    // the remounted clock, not focused, rests on the pose at or after where it stood
+    expect(driftOf()).toBeCloseTo(cloudDrift(restPose(23000)), 3);
+  });
+
+  test("a map that never ran does not roll the stored clock back", async () => {
+    villageRuntime.t = 40000;
+    const { unmount } = await renderHook(() => useClock("rich", { ...on, focused: false }));
+    villageRuntime.t = 50000;
+    await unmount();
+    expect(villageRuntime.t).toBe(50000);
+  });
+});
+
+describe("the village clock and the quality level", () => {
+  test("a quality change after the life is over does not start a new life", async () => {
+    const { result, rerender } = await renderHook((q: "rich" | "lite") => useClock(q, on), {
+      initialProps: "rich" as "rich" | "lite",
+    });
+    await flush();
+    await advance(LIFE + 5000);
+    await rerender("lite");
+    await advance(30000);
+    expect(result.current.t.get()).toBe(LIFE);
+    expect(jest.getTimerCount()).toBe(0);
+  });
+});
+
+describe("the village clock under a screen reader switched on mid-wave", () => {
+  test("the clock rests at once on the next rest pose", async () => {
+    let changed: ((on: boolean) => void) | undefined;
+    jest.spyOn(AccessibilityInfo, "addEventListener").mockImplementation((_e, h) => {
+      changed = h as (on: boolean) => void;
+      return { remove: () => {} } as never;
+    });
+    const { result } = await renderHook(() => useClock("rich", on));
+    await flush();
+    await advance(7300);
+    await act(() => changed?.(true));
+    await advance(30000);
+    expect(result.current.t.get()).toBe(10000);
+    expect(jest.getTimerCount()).toBe(0);
+  });
+});
+
+describe("time helpers", () => {
+  test("restPose is the first multiple of the cycle at or after now", () => {
+    expect([0, 1, 4999, 5000, 7300, 12345].map(restPose)).toEqual([
+      0, 5000, 5000, 5000, 10000, 15000,
+    ]);
+  });
+
+  test("cloudDrift is 0 at 0, grows linearly and wraps", () => {
+    expect(cloudDrift(0)).toBe(0);
+    expect(cloudDrift(2000)).toBeCloseTo(2 * cloudDrift(1000), 6);
+    expect(cloudDrift(1000)).toBeGreaterThan(0);
+    expect(cloudDrift(1e9)).toBeLessThan((1e9 * cloudDrift(1000)) / 1000 / 10);
+  });
+
+  test("cloudDrift never jumps: at most its speed times one frame between two frames", () => {
+    const perFrame = cloudDrift(16);
+    const worst = Array.from({ length: 200_000 }, (_, i) => i * 16).reduce(
+      (w, x) => Math.max(w, Math.abs(cloudDrift(x + 16) - cloudDrift(x))),
+      0,
+    );
+    expect(worst).toBeLessThanOrEqual(perFrame + 1e-9);
+  });
+
+  test("restPose and cloudDrift are worklets", () => {
+    expect(restPose).toHaveProperty("__workletHash");
+    expect(cloudDrift).toHaveProperty("__workletHash");
+  });
+});
+
+// nativeID, not testID: the layer test lists the testIDs under the layer as entity ids.
+const driftOf = () => {
+  const [cloud] =
+    screen.root?.queryAll((n) => n.type === "View" && n.props.nativeID === "cloud-drift") ?? [];
+  expect(cloud).toBeDefined();
+  return getAnimatedStyle(cloud as never).transform?.find((x) => "translateX" in x)?.translateX;
+};
+
+describe("the clouds follow the clock", () => {
+  test("a cloud shadow translates by cloudDrift(t) once time has passed", async () => {
+    await render(<VillageMap input={villageInput(6, "day", null, "rich", 1)} life={on} />);
+    await flush();
+    await advance(12000);
+    expect(driftOf()).toBeGreaterThan(0);
+    expect(driftOf()).toBeCloseTo(cloudDrift(12000), 3);
+  });
+
+  test("a touch on the map calls the clock's touch", async () => {
+    await render(<VillageMap input={villageInput(6, "day", null, "rich", 1)} life={on} />);
+    await flush();
+    await advance(20000);
+    await fireEvent(screen.getByTestId("village-map", { hidden: true }), "touchStart");
+    await advance(lifeTarget(20000, LIFE) - 20000 + 10000);
+    expect(villageRuntime.t).toBe(lifeTarget(20000, LIFE));
+  });
+});

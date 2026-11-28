@@ -1,0 +1,126 @@
+// G8L-18b: tools/engine/cover.ts on a scene composed with moved plots, before `npm run content` (depth order computed,
+// not generated; the old yards stay at their old plots). Run: npx tsx <this file> level[,level] id=gx,gy ...
+// How much of each building's painted pixels later-drawn sprites hide (G8L-14): a trophy must stay visible.
+import * as content from "@/content/village/generated/index.node";
+import { maskOf } from "@/content/village/generated/masks";
+import { roadsAt } from "@/content/village/generated/roads";
+import { shadowsOf } from "@/content/village/generated/shadows";
+import { composeScene } from "@/src/engine/scene/compose";
+import type { Entity, Scene } from "@/src/engine/scene/types";
+import { contain, type Raster, type SheetInfo } from "@/tools/engine/png/draw";
+import { decodeArt } from "@/tools/engine/png/index";
+import { bodyKey, bodySheet, partRefs } from "@/tools/engine/png/resolve";
+import { villageInput } from "@/tools/engine/scene-cmd";
+
+export type Cover = { configId: string; px: number; hidden: number; by: Record<string, number> };
+
+type Img = { raster: Raster; box: { x: number; y: number; w: number; h: number } };
+
+/** Writes entity `i` into `top` wherever the image (a sheet's rest or first frame) is opaque at the pixel centre, and returns those pixels. */
+function paint(top: Int32Array, w: number, h: number, i: number, { raster, box }: Img): number[] {
+  const s: SheetInfo | undefined = raster.sheet;
+  const [fw, fh] = s ? s.frame : [raster.w, raster.h];
+  const f = s ? (s.rest ?? 0) : 0;
+  const [cx, cy] = s ? [(f % s.columns) * fw, Math.floor(f / s.columns) * fh] : [0, 0];
+  const b = contain(box, fw, fh);
+  const out: number[] = [];
+  for (let py = Math.max(0, Math.ceil(b.y - 0.5)); py < Math.min(h, b.y + b.h - 0.5); py++)
+    for (let px = Math.max(0, Math.ceil(b.x - 0.5)); px < Math.min(w, b.x + b.w - 0.5); px++) {
+      const sx = cx + Math.min(fw - 1, Math.floor(((px + 0.5 - b.x) * fw) / b.w));
+      const sy = cy + Math.min(fh - 1, Math.floor(((py + 0.5 - b.y) * fh) / b.h));
+      if ((raster.data[(sy * raster.w + sx) * 4 + 3] ?? 0) < 128) continue;
+      top[py * w + px] = i;
+      out.push(py * w + px);
+    }
+  return out;
+}
+
+function coverOf(scene: Scene): Record<string, Cover> {
+  const es = [...scene.layers.objects, ...scene.layers.air].filter((e) => e.kind !== "inhabitant");
+  const sheetOf = (e: Entity) => bodySheet(e, "day", content);
+  const keyOf = (e: Entity) => sheetOf(e)?.key ?? bodyKey(e, "day", content);
+  const keys = new Set<string>();
+  for (const e of es) {
+    const k = keyOf(e);
+    if (k) keys.add(k);
+    for (const r of partRefs(e, "day", content)) keys.add(r.key);
+  }
+  const rasters = decodeArt(keys);
+  const { bounds } = scene;
+  const [w, h] = [Math.ceil(bounds.w), Math.ceil(bounds.h)];
+  const top = new Int32Array(w * h).fill(-1);
+  const local = (b: Img["box"]) => ({ x: b.x - bounds.x, y: b.y - bounds.y, w: b.w, h: b.h });
+  const owned = new Map<number, Set<number>>();
+  es.forEach((e, i) => {
+    const imgs: Img[] = [];
+    const body = rasters.get(keyOf(e) ?? "");
+    if (body) imgs.push({ raster: { ...body, sheet: sheetOf(e)?.sheet }, box: local(e.pose) });
+    for (const r of partRefs(e, "day", content)) {
+      const raster = rasters.get(r.key);
+      if (raster) imgs.push({ raster: { ...raster, sheet: r.sheet }, box: local(r.box) });
+    }
+    const px = imgs.flatMap((img) => paint(top, w, h, i, img));
+    if (e.kind === "building") owned.set(i, new Set(px));
+  });
+  const out: Record<string, Cover> = {};
+  for (const [i, px] of owned) {
+    const e = es[i] as Entity;
+    const by: Record<string, number> = {};
+    for (const p of px) {
+      const j = top[p] ?? -1;
+      // its own pieces (the wall stretches of castle_wall) are the building too
+      if (j !== i && es[j]?.owner !== e.id) {
+        const id = es[j]?.id ?? "?";
+        by[id] = (by[id] ?? 0) + 1;
+      }
+    }
+    const hiddenPx = Object.values(by).reduce((a, n) => a + n, 0);
+    const share = (n: number) => Math.round((n / Math.max(px.size, 1)) * 1000) / 1000;
+    out[e.id] = {
+      configId: e.configId,
+      px: px.size,
+      hidden: share(hiddenPx),
+      by: Object.fromEntries(
+        Object.entries(by)
+          .filter(([, n]) => n / px.size >= 0.01)
+          .map(([id, n]) => [id, share(n)]),
+      ),
+    };
+  }
+  return out;
+}
+
+const [levels = "12", ...rest] = process.argv.slice(2);
+const moves = Object.fromEntries(
+  rest.map((a) => {
+    const [id, c] = a.split("=");
+    return [id, (c ?? "").split(",").map(Number)];
+  }),
+);
+const view = {
+  ...content,
+  mapAt: (n: number) => {
+    const m = content.mapAt(n);
+    return { ...m, layout: { ...m.layout, plots: { ...m.layout.plots, ...moves } } };
+  },
+} as unknown as typeof content;
+for (const n of levels.split(",").map(Number)) {
+  const scene = composeScene(
+    villageInput(n, "day", null, "standard", 1),
+    view as never,
+    { roads: roadsAt, shadows: shadowsOf, masks: maskOf } as never,
+  );
+  const rows = Object.entries(coverOf(scene))
+    .sort((a, b) => b[1].hidden - a[1].hidden)
+    .filter(([id, c]) => c.hidden > 0.05 || id === "building:castle_wall");
+  process.stdout.write(
+    `L${n} ${rows
+      .map(
+        ([id, c]) =>
+          `${id.replace("building:", "")} ${(c.hidden * 100).toFixed(1)}% (${Object.entries(c.by)
+            .map(([k, v]) => `${k.replace("building:", "")} ${(v * 100).toFixed(1)}`)
+            .join(", ")})`,
+      )
+      .join("; ")}\n`,
+  );
+}

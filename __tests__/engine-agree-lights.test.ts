@@ -1,0 +1,79 @@
+/** @jest-environment node */
+import * as content from "@/content/village/generated/index.node";
+import { AGREE_LEVELS, type AgreeDeps, missingLights, runAgree } from "@/tools/engine/agree";
+import type { Scenes } from "@/tools/engine/atelier";
+import { drawScene } from "@/tools/engine/png/draw";
+import { drawnBoxes, partBoxes } from "@/tools/engine/png/resolve";
+import { sceneOf } from "@/tools/engine/scene-cmd";
+
+// The app's rule: one light per door stop (probed at its middle instant), plus one per artless air actor.
+// G8L-19: the farmer lives at the well and the herbalist at the tent: the night wave stops at the grove, twice at the forge at 6
+// wave 6: the fireflies are gone (G8L-19c, WOW rule 2: no code-drawn dot); the standing traders stop twice at the windmill
+// at 6, and at 12 at the well and the observatory too (6: windmill, grove, forge x2, 2 fireflies; 12: arena, windmill, grove,
+// forge, watchtower, 2 fireflies before)
+const LIGHTS: Record<number, string[]> = {
+  6: [
+    "building:druid_grove/door",
+    "building:windmill/door",
+    "building:windmill/door",
+    "building:forge/door",
+  ],
+  12: [
+    "building:druid_grove/door",
+    "building:windmill/door",
+    "building:windmill/door",
+    "building:watchtower/door",
+    "building:well/door",
+    "building:observatory/door",
+    "building:forge/door",
+    "building:champion_arena/door",
+  ],
+};
+
+describe("missingLights: the app's lights against png's drawing", () => {
+  test.each([6, 12])("level %i: every light is drawn, none missing", (n) => {
+    expect(missingLights(n)).toEqual({ lights: LIGHTS[n]?.length, missing: [] });
+  });
+
+  test.each([6, 12])("level %i: a draw that ignores the plan misses every light", (n) => {
+    const blind: typeof drawScene = (input, ...rest) => {
+      const { plan: _plan, ...without } = input;
+      return drawScene(without, ...rest);
+    };
+    const r = missingLights(n, blind);
+    expect([r.lights, r.missing.map((m) => m.id).sort()]).toEqual([
+      LIGHTS[n]?.length,
+      [...(LIGHTS[n] ?? [])].sort(),
+    ]);
+  });
+
+  test("runAgree fails with code 1 when png misses a light, the miss in every scene", () => {
+    const miss = { id: "x/door", t: 0, at: [0, 0] as [number, number] };
+    const area = { w: 1080 / 2.625, h: 2400 / 2.625 };
+    const fake: AgreeDeps = {
+      draw: (n) => `/tmp/agree-${n}.png`,
+      lights: () => ({ lights: 1, missing: [miss] }),
+      appBoxes: (levels) => {
+        const scenes: Scenes = {};
+        for (const n of levels) {
+          const scene = sceneOf({ n, light: "day", quality: "standard", day: 1 });
+          scenes[String(n)] = {
+            boxes: { ...drawnBoxes(scene, "day", content), ...partBoxes(scene, "day", content) },
+            area,
+          };
+        }
+        return { code: 0, scenes };
+      },
+    };
+    const r = runAgree(["--json"], fake);
+    const out = JSON.parse(r.stdout);
+    expect([r.code, out.ok]).toEqual([1, false]);
+    expect(
+      out.scenes.map((s: { level: number; lights: number; missingLights: unknown }) => [
+        s.level,
+        s.lights,
+        s.missingLights,
+      ]),
+    ).toEqual(AGREE_LEVELS.map((n) => [n, 1, [miss]]));
+  });
+});

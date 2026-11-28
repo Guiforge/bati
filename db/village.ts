@@ -1,5 +1,6 @@
 import { and, count, eq, gte, isNotNull, lt, sql, sum } from "drizzle-orm";
-import { buildingCeiling, T3_MAX_LEVEL } from "@/constants/buildingLevels";
+import { buildingCeiling, buildingStage, T3_MAX_LEVEL } from "@/constants/buildingLevels";
+import { baseOf, buildingStageFor } from "@/constants/buildingStages";
 
 export { buildingCeiling };
 
@@ -11,7 +12,7 @@ import { DEED_ADVENTURE } from "./deed";
 import { METRES_PER_LEAGUE, totalLeaguesM } from "./gps";
 import { pickSessionMilestone, type RecentFeeds } from "./milestone";
 import { getMuscleBalance } from "./muscleBalance";
-import { getPreference } from "./preferences";
+import { getPreference, setPreference } from "./preferences";
 import {
   type BuildingCode,
   type BuildingTier,
@@ -551,6 +552,136 @@ function deriveLevel(code: BuildingCode, inputs: LevelInputs): DerivedLevel {
     metricValue: volume,
     nextTarget: nextFloor(level, VOLUME_FLOORS),
   };
+}
+
+/** The stage each building was claimed at (L6-T13), as a level: `{ forge: 3 }`. Only read with the iso map on. */
+export type ClaimedStages = Partial<Record<BuildingCode, number>>;
+
+const CLAIMED_KEY = "villageScenesPlayed";
+
+/** Anything malformed is dropped: a code that is no building, a level that is no whole number above 0. */
+export function parseClaimed(raw: string | null): ClaimedStages {
+  try {
+    const json: unknown = JSON.parse(raw ?? "{}");
+    if (typeof json !== "object" || json === null) return {};
+    return Object.fromEntries(
+      Object.entries(json).filter(
+        ([code, level]) =>
+          (buildingCodes as readonly string[]).includes(code) &&
+          Number.isInteger(level) &&
+          (level as number) > 0,
+      ),
+    );
+  } catch {
+    // Not JSON: nothing was claimed, and every building reads at its derived level.
+    return {};
+  }
+}
+
+export async function getClaimedStages(): Promise<ClaimedStages> {
+  return parseClaimed(await getPreference(CLAIMED_KEY));
+}
+
+/** The level the map draws: the derived one, held back to the claimed one. A code never claimed is as derived. */
+export function drawnLevel(b: Pick<VillageBuilding, "code" | "level">, claimed: ClaimedStages) {
+  return Math.min(b.level, claimed[b.code] ?? b.level);
+}
+
+const STAGE_RANK = ["rough", "solid", "grand"] as const;
+const stageRank = (level: number) => STAGE_RANK.indexOf(buildingStage(level));
+
+/** Buildings whose stage (the drawing) is above the claimed one. A building not built is never claimable. */
+export function claimable(
+  buildings: readonly Pick<VillageBuilding, "code" | "level">[],
+  claimed: ClaimedStages,
+): BuildingCode[] {
+  return buildings
+    .filter((b) => b.level > 0 && stageRank(b.level) > stageRank(drawnLevel(b, claimed)))
+    .map((b) => b.code);
+}
+
+/**
+ * The one writer of the claimed stages: every given building at its derived level, in a single
+ * write, never down. Called when the site is over and the new stage is on screen, not before.
+ */
+export function claimStage(
+  items: readonly Pick<VillageBuilding, "code" | "level">[],
+): Promise<ClaimedStages> {
+  // Read-modify-write, so two calls in flight would each start from the same key and the second
+  // write would drop the first: they run one after the other.
+  const run = claimWrites.then(async () => {
+    const next = await getClaimedStages();
+    for (const { code, level } of items) next[code] = Math.max(next[code] ?? 0, level);
+    await setPreference(CLAIMED_KEY, JSON.stringify(next));
+    return next;
+  });
+  claimWrites = run.catch(() => undefined);
+  return run;
+}
+
+let claimWrites: Promise<unknown> = Promise.resolve();
+
+// Rule B: an upgrade's last stages follow the rank of the building it extends. The map never reads
+// that rank live: it draws the base rank the hero has claimed with a tap, one number per upgrade,
+// under its own key next to CLAIMED_KEY. No schema change.
+const BASES_KEY = "villageUpgradeBases";
+
+/** Code -> the base building's rank the hero has seen the upgrade at. Same shape and parser as the claimed stages. */
+export type ClaimedBases = ClaimedStages;
+
+export async function getClaimedBases(): Promise<ClaimedBases> {
+  return parseClaimed(await getPreference(BASES_KEY));
+}
+
+/** The rank of the building `code` extends in `buildings`, 0 when it is not built or `code` is no upgrade. */
+export function baseRankOf(
+  buildings: readonly Pick<VillageBuilding, "code" | "level">[],
+  code: BuildingCode,
+): number {
+  const base = baseOf(code);
+  return base ? (buildings.find((b) => b.code === base)?.level ?? 0) : 0;
+}
+
+/**
+ * Upgrades whose look would change with a tap: `stageFor(own, baseNow) != stageFor(own, baseSeen)`,
+ * rule B, at the own rank the map draws. A base never claimed counts as 0, so a hero who already
+ * had a high base meets the marker once instead of a silent change of look.
+ */
+export function claimableBases(
+  buildings: readonly Pick<VillageBuilding, "code" | "level">[],
+  claimed: ClaimedStages,
+  bases: ClaimedBases,
+  /** The base ranks where the upgrade's data changes something besides the stage (a teaser, a light). */
+  rangsMarques: (code: BuildingCode) => readonly number[] = () => [],
+): BuildingCode[] {
+  return buildings
+    .filter((b) => {
+      if (b.level <= 0 || baseOf(b.code) === null) return false;
+      const own = drawnLevel(b, claimed);
+      const maintenant = baseRankOf(buildings, b.code);
+      const vu = bases[b.code] ?? 0;
+      return (
+        buildingStageFor(b.code, own, maintenant, "B") !== buildingStageFor(b.code, own, vu, "B") ||
+        rangsMarques(b.code).some((r) => r > vu && r <= maintenant)
+      );
+    })
+    .map((b) => b.code);
+}
+
+/** The one writer of the claimed base ranks, never down, in the same queue as `claimStage`. */
+export function claimBases(
+  items: readonly { code: BuildingCode; base: number }[],
+): Promise<ClaimedBases> {
+  const run = claimWrites.then(async () => {
+    const next = await getClaimedBases();
+    for (const { code, base } of items) {
+      if (base > 0) next[code] = Math.max(next[code] ?? 0, base);
+    }
+    await setPreference(BASES_KEY, JSON.stringify(next));
+    return next;
+  });
+  claimWrites = run.catch(() => undefined);
+  return run;
 }
 
 /**

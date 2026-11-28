@@ -1,0 +1,8 @@
+import type {
+  VillageBuilding,
+  VillageRoad,
+  VillageTile,
+  VillageWall,
+} from "@/db/schema";
+
+export type Ok = [VillageBuilding, VillageRoad, VillageTile, VillageWall];

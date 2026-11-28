@@ -1,0 +1,27 @@
+// G8L-68 D: the level ritual's plan (behaviour/ritual.ts levelPlan) from n - 1 to n at 10, 11, 12, max and player:
+// its pieces, in order of their start, with kind (beat piece or main) and delay.
+//   cp ritual.ts.txt ritual.ts; npx tsx <dir>/ritual.ts; rm ritual.ts
+import * as content from "@/content/village/generated/index.node";
+import { frameScene, openingBox } from "@/src/engine/core/camera";
+import { levelPlan } from "@/src/engine/behaviour/ritual";
+import { APP_BAND, PHONE_AREA } from "@/tools/engine/png/resolve";
+import { sceneOf } from "@/tools/engine/scene-cmd";
+
+for (const n of [10, 11, 12])
+  for (const state of ["max", "player"] as const) {
+    const at = (l: number) => {
+      const bases = state === "max" ? Object.fromEntries(content.buildingIds.map((id) => [id, l])) : undefined;
+      return sceneOf({ n: l, light: "day", quality: "standard", day: 1, state, ...(bases && { bases }) });
+    };
+    const [before, after] = [at(n - 1), at(n)];
+    const opening = frameScene(openingBox(after), PHONE_AREA, content.mapMeta.zoom, APP_BAND);
+    const plan = levelPlan(before, after, opening, PHONE_AREA);
+    const groups = new Map<string, { kind: string; delay: number; n: number }>();
+    for (const [id, s] of plan.starts) {
+      const key = after.layers.objects.find((e) => e.id === id)?.configId ?? id;
+      const g = groups.get(`${key}:${s.kind}`);
+      groups.set(`${key}:${s.kind}`, { kind: s.kind, delay: Math.min(g?.delay ?? 1e9, s.delay), n: (g?.n ?? 0) + 1 });
+    }
+    const order = [...groups].sort((a, b) => a[1].delay - b[1].delay).map(([k, g]) => `${k}x${g.n}@${Math.round(g.delay)}`);
+    console.log(JSON.stringify({ n, state, shots: plan.shots.length, main: plan.main?.id, end: plan.end, order }));
+  }

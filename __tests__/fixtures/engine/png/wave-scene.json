@@ -1,0 +1,49 @@
+{
+  "layers": {
+    "world": [],
+    "ground": [],
+    "paintedForest": [],
+    "ambiance": [],
+    "objects": [
+      {
+        "id": "building:forge",
+        "kind": "building",
+        "layer": "objects",
+        "footprint": {
+          "corner": [0, 0],
+          "size": [1, 1]
+        },
+        "slot": [
+          {
+            "part": "body",
+            "visual": "forge"
+          }
+        ],
+        "rankRule": "static",
+        "blocks": "none",
+        "configId": "forge",
+        "traits": {},
+        "pose": {
+          "x": 40,
+          "y": -30,
+          "w": 120,
+          "h": 90
+        }
+      }
+    ],
+    "air": [],
+    "cloudShadows": [],
+    "overlay": []
+  },
+  "occupancy": {
+    "origin": [0, 0],
+    "size": [0, 0],
+    "data": []
+  },
+  "bounds": {
+    "x": -150,
+    "y": -60,
+    "w": 400,
+    "h": 200
+  }
+}

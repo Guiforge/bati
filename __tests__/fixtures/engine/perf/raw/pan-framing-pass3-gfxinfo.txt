@@ -1,0 +1,2 @@
+Total frames rendered: 120
+Number Frame deadline missed: 6

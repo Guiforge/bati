@@ -1,0 +1,130 @@
+{
+  "anchors": [{ "at": "hand:anchor0", "from": { "rank": 9 }, "kind": "magic" }],
+  "district": "training",
+  "effects": [
+    {
+      "at": "hand:g8l19c_torch_post_rough",
+      "count": 1,
+      "from": { "rank": 1 },
+      "until": { "rank": 3 },
+      "use": "torch.post"
+    },
+    {
+      "at": "hand:g8l25_spar_rough",
+      "from": { "rank": 1 },
+      "until": { "rank": 3 },
+      "use": "rig.spar"
+    },
+    {
+      "at": "hand:g8l25_spar_solid",
+      "from": { "rank": 3 },
+      "until": { "rank": 5 },
+      "use": "rig.spar"
+    },
+    {
+      "at": "hand:g8l25_spar_grand",
+      "from": { "rank": 5 },
+      "until": { "rank": 7 },
+      "use": "rig.spar"
+    },
+    {
+      "at": "hand:g8l25_spar_legendary",
+      "from": { "rank": 7 },
+      "until": { "rank": 9 },
+      "use": "rig.spar"
+    },
+    { "at": "hand:g8l25_spar_mythic", "from": { "rank": 9 }, "use": "rig.spar" }
+  ],
+  "footprint": [1, 1],
+  "gag": {
+    "beats": [
+      {
+        "beat": "A dented spare bucket upside down on a fence post.",
+        "from": { "rank": 2 },
+        "visual": "elements/gag_2"
+      },
+      {
+        "beat": "A wooden practice sword stuck firmly in a short pell.",
+        "from": { "rank": 4 },
+        "visual": "elements/gag_4"
+      },
+      {
+        "beat": "A low quintain with a sandbag on its swing arm, at rest.",
+        "from": { "rank": 6 },
+        "visual": "elements/gag_6"
+      },
+      {
+        "beat": "A practice helmet lying on the sand under the same quintain.",
+        "from": { "rank": 8 },
+        "visual": "elements/gag_8"
+      },
+      {
+        "beat": "The quintain arm bound with fresh rope, a mallet beside it.",
+        "from": { "rank": 9 },
+        "visual": "elements/gag_9"
+      },
+      {
+        "beat": "A small wooden sword and a small flag on a stick, planted in the sand.",
+        "from": { "rank": 9 },
+        "visual": "elements/gag_10"
+      }
+    ],
+    "slot": "hand:gagSlot"
+  },
+  "id": "training_dummy",
+  "lights": [
+    { "at": "hand:light2", "from": { "rank": 9 }, "kind": "glyph" },
+    { "at": "hand:lit_rough_0", "from": { "rank": 1 }, "kind": "window", "until": { "rank": 3 } },
+    { "at": "hand:lit_solid_0", "from": { "rank": 3 }, "kind": "window", "until": { "rank": 5 } },
+    { "at": "hand:lit_grand_0", "from": { "rank": 5 }, "kind": "window", "until": { "rank": 7 } },
+    { "at": "hand:lit_mythic_0", "from": { "rank": 9 }, "kind": "window" },
+    { "at": "hand:lit_mythic_1", "from": { "rank": 9 }, "kind": "window" },
+    { "at": "hand:lit_mythic_2", "from": { "rank": 9 }, "kind": "fire" },
+    { "at": "hand:lit_mythic_3", "from": { "rank": 9 }, "kind": "fire" },
+    {
+      "at": "hand:g8l19c_torch_post_rough",
+      "from": { "rank": 1 },
+      "until": { "rank": 3 },
+      "kind": "fire"
+    }
+  ],
+  "scale": 1.25,
+  "stages": {
+    "rough": { "anchor": [448, 1051], "production": false, "status": "judged", "visual": "rough" },
+    "solid": { "anchor": [448, 1053], "production": false, "status": "judged", "visual": "solid" },
+    "grand": { "anchor": [448, 1044], "production": false, "status": "judged", "visual": "grand" },
+    "legendary": {
+      "anchor": [448, 1043],
+      "production": false,
+      "status": "judged",
+      "visual": "legendary"
+    },
+    "mythic": { "anchor": [448, 1044], "production": false, "status": "judged", "visual": "mythic" }
+  },
+  "teasers": [
+    {
+      "from": { "rank": 2 },
+      "offset": "hand:teaserAt",
+      "until": { "rank": 3 },
+      "visual": "elements/teaser_r2"
+    },
+    {
+      "from": { "rank": 4 },
+      "offset": "hand:teaserAt",
+      "until": { "rank": 5 },
+      "visual": "elements/teaser_r4"
+    },
+    {
+      "from": { "rank": 6 },
+      "offset": "hand:teaserAt",
+      "until": { "rank": 7 },
+      "visual": "elements/teaser_r6"
+    },
+    {
+      "from": { "rank": 8 },
+      "offset": "hand:teaserAt",
+      "until": { "rank": 9 },
+      "visual": "elements/teaser_r8"
+    }
+  ]
+}

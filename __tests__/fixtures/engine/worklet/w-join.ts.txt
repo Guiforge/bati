@@ -1,0 +1,4 @@
+export function joined(xs: string[]): string {
+  "worklet";
+  return xs.join(",");
+}

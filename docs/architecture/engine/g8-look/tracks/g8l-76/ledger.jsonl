@@ -1,0 +1,6 @@
+{"model": "gpt-image-2.6-sunburst", "size": "1536x1552", "quality": "high", "complexity": "low", "dollars": 0.0889, "out": "gravel_c0.png", "seconds": 29, "error": null}
+{"model": "gpt-image-2.6-sunburst", "size": "2688x1744", "quality": "high", "complexity": "low", "dollars": 0.088, "out": "lawn_c0.png", "seconds": 32, "error": null}
+{"model": "gpt-image-2.6-sunburst", "size": "1536x1088", "quality": "high", "complexity": "low", "dollars": 0.0581, "out": "flags_c0.png", "seconds": 22, "error": null}
+{"model": "gpt-image-2.6-sunburst", "size": "2240x960", "quality": "high", "complexity": "low", "dollars": 0.0448, "out": "s_estate_c0.png", "seconds": 20, "error": null}
+{"model": "gpt-image-2.6-sunburst", "size": "1440x960", "quality": "high", "complexity": "low", "dollars": 0.0514, "out": "s_market_c0.png", "seconds": 22, "error": null}
+{"model": "gpt-image-2.6-sunburst", "size": "2112x896", "quality": "high", "complexity": "low", "dollars": 0.0411, "out": "s_orchard_c0.png", "seconds": 17, "error": null}

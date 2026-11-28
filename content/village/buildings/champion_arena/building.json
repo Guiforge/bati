@@ -1,0 +1,76 @@
+{
+  "anchors": [{ "at": "hand:anchor0", "from": { "rank": 5 }, "kind": "magic" }],
+  "district": "training",
+  "effects": [
+    { "at": "hand:g8l25_torch", "count": 1, "from": { "rank": 1 }, "use": "torch.post" },
+    { "at": "hand:g8l25_brazier", "count": 1, "from": { "rank": 5 }, "use": "brazier.small" }
+  ],
+  "footprint": [3, 3],
+  "gag": {
+    "beats": [
+      {
+        "beat": "A bucket of white chalk with a wooden scoop and a small folded plank stool. Big simple shapes readable at phone size. Objects only, no people, no letters, one subject alone on flat magenta, matte, ink outlines, same isometric angle..",
+        "from": { "rank": 2 },
+        "visual": "elements/gag_2"
+      },
+      {
+        "beat": "A wooden crate of worn leather gauntlets, one lying on the lid. Big simple shapes readable at phone size. Objects only, no people, no letters, one subject alone on flat magenta, matte, ink outlines, same isometric angle..",
+        "from": { "rank": 3 },
+        "visual": "elements/gag_3"
+      },
+      {
+        "beat": "A low rack of bent and dented iron gauntlets, a smith's hammer leaning against it. Big simple shapes readable at phone size. Objects only, no people, no letters, one subject alone on flat magenta, matte, ink outlines, same isometric angle..",
+        "from": { "rank": 4 },
+        "visual": "elements/gag_4"
+      },
+      {
+        "beat": "One huge bent iron gauntlet resting on a small handcart, a stone wedge under the wheel. Big simple shapes readable at phone size. Objects only, no people, no letters, one subject alone on flat magenta, matte, ink outlines, same isometric angle..",
+        "from": { "rank": 5 },
+        "visual": "elements/gag_5"
+      }
+    ],
+    "slot": "hand:gagSlot"
+  },
+  "id": "champion_arena",
+  "lights": [
+    { "at": "hand:lit_rough_0", "from": { "rank": 1 }, "kind": "window", "until": { "rank": 3 } },
+    { "at": "hand:lit_rough_1", "from": { "rank": 1 }, "kind": "window", "until": { "rank": 3 } },
+    { "at": "hand:lit_rough_2", "from": { "rank": 1 }, "kind": "window", "until": { "rank": 3 } },
+    { "at": "hand:lit_rough_3", "from": { "rank": 1 }, "kind": "window", "until": { "rank": 3 } },
+    { "at": "hand:lit_rough_4", "from": { "rank": 1 }, "kind": "window", "until": { "rank": 3 } },
+    { "at": "hand:lit_solid_0", "from": { "rank": 3 }, "kind": "window", "until": { "rank": 4 } },
+    { "at": "hand:lit_solid_1", "from": { "rank": 3 }, "kind": "window", "until": { "rank": 4 } },
+    { "at": "hand:lit_solid_2", "from": { "rank": 3 }, "kind": "window", "until": { "rank": 4 } },
+    { "at": "hand:lit_solid_3", "from": { "rank": 3 }, "kind": "window", "until": { "rank": 4 } },
+    { "at": "hand:lit_solid_4", "from": { "rank": 3 }, "kind": "window", "until": { "rank": 4 } },
+    { "at": "hand:lit_solid_5", "from": { "rank": 3 }, "kind": "window", "until": { "rank": 4 } },
+    { "at": "hand:lit_grand_0", "from": { "rank": 4 }, "kind": "window", "until": { "rank": 5 } },
+    { "at": "hand:lit_grand_1", "from": { "rank": 4 }, "kind": "window", "until": { "rank": 5 } },
+    { "at": "hand:lit_grand_2", "from": { "rank": 4 }, "kind": "window", "until": { "rank": 5 } },
+    { "at": "hand:lit_grand_3", "from": { "rank": 4 }, "kind": "window", "until": { "rank": 5 } },
+    { "at": "hand:lit_grand_4", "from": { "rank": 4 }, "kind": "window", "until": { "rank": 5 } },
+    { "at": "hand:lit_grand_5", "from": { "rank": 4 }, "kind": "window", "until": { "rank": 5 } },
+    { "at": "hand:lit_mythic_0", "from": { "rank": 5 }, "kind": "window" },
+    { "at": "hand:lit_mythic_1", "from": { "rank": 5 }, "kind": "window" },
+    { "at": "hand:lit_mythic_2", "from": { "rank": 5 }, "kind": "window" },
+    { "at": "hand:lit_mythic_3", "from": { "rank": 5 }, "kind": "window" },
+    { "at": "hand:lit_mythic_4", "from": { "rank": 5 }, "kind": "window" },
+    { "at": "hand:lit_mythic_5", "from": { "rank": 5 }, "kind": "window" },
+    { "at": "hand:g8l25_torch", "from": { "rank": 1 }, "kind": "pool" }
+  ],
+  "scale": 1.25,
+  "stages": {
+    "rough": { "anchor": [448, 1075], "production": false, "status": "judged", "visual": "rough" },
+    "solid": { "anchor": [448, 1069], "production": false, "status": "judged", "visual": "solid" },
+    "grand": { "anchor": [448, 1081], "production": false, "status": "judged", "visual": "grand" },
+    "mythic": { "anchor": [448, 1070], "production": false, "status": "judged", "visual": "mythic" }
+  },
+  "teasers": [
+    {
+      "from": { "rank": 2 },
+      "offset": "hand:teaserAt",
+      "until": { "rank": 3 },
+      "visual": "elements/teaser_r2_post_stack"
+    }
+  ]
+}

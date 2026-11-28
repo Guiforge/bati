@@ -1,0 +1,95 @@
+{
+  "/home/guiforge/.cache/bati-art-loop/iso/g8l-85/s1_c0.png": {
+    "model": "gpt-image-2.6-sunburst",
+    "response_model": null,
+    "mask": null,
+    "provider": "OpenAI Images API",
+    "prompt": "Image 1 is a sheet of six close-up crops of buildings from an isometric dark-fantasy village game, three on top and three below, each in its own square cell. Keep EVERYTHING of image 1 exactly where it is: the same cells, camera, angle, scale, outlines and positions, the same ink and brushwork, every pixel I do not name. Change only these, aucun animal ni embl\u00e8me, tissu uni: TOP LEFT: each painted round shield becomes a PLAIN shield: one flat field of the same colour, a thin metal rim and a small round iron boss in its centre, nothing painted on it. TOP MIDDLE: each painted round shield becomes a PLAIN shield: one flat field of the same colour, a thin metal rim and a small round iron boss in its centre, nothing painted on it. TOP RIGHT: each painted round shield becomes a PLAIN shield: one flat field of the same colour, a thin metal rim and a small round iron boss in its centre, nothing painted on it, the same red. BOTTOM LEFT: the three gold kite shields hung on the walls become PLAIN kite shields of dull gold, a thin rim and a small iron boss, nothing painted or embossed on them. BOTTOM MIDDLE: the round carved crest with an animal above the gate arch is gone: in its place plain dressed wall stone, the same courses, mortar and weathering as the wall round it, nothing carved. BOTTOM RIGHT: the blue banner keeps its shape, its gold fringe and its pole, but its field is PLAIN blue cloth with soft folds, nothing on it, no flower, no device. Hand painted and inked like a Belgian comic, muted earthy palette, never 3D, never shiny. No animal, no head, no face, no emblem, no crest, no heraldry, no device, no symbol, no letters, no pattern on any cloth or shield anywhere. Where image 1 is flat magenta it stays one flat untextured pure magenta (#FF00FF), no halo, no shadow on the magenta.",
+    "size": "2304x1536",
+    "quality": "high",
+    "inputs": [
+      {
+        "path": "/home/guiforge/.cache/bati-art-loop/iso/g8l-85/in_s1.png",
+        "sha256": "7ecbaf33ff31959d66de80eba4882aae61bc99ab18754c9f285ad6db6db72ed4"
+      }
+    ],
+    "tokens": {
+      "input_tokens": 1981,
+      "input_tokens_details": {
+        "image_tokens": 1536,
+        "text_tokens": 445
+      },
+      "output_tokens": 2127,
+      "output_tokens_details": {
+        "image_tokens": 2127,
+        "text_tokens": 0
+      },
+      "total_tokens": 4108
+    },
+    "cost": 0.0784,
+    "session": "g8l-85",
+    "date": "2026-11-28"
+  },
+  "/home/guiforge/.cache/bati-art-loop/iso/g8l-85/s2_c0.png": {
+    "model": "gpt-image-2.6-sunburst",
+    "response_model": null,
+    "mask": null,
+    "provider": "OpenAI Images API",
+    "prompt": "Image 1 is a sheet of six close-up crops of buildings from an isometric dark-fantasy village game, three on top and three below, each in its own square cell. Keep EVERYTHING of image 1 exactly where it is: the same cells, camera, angle, scale, outlines and positions, the same ink and brushwork, every pixel I do not name. Change only these, aucun animal ni embl\u00e8me, tissu uni: TOP LEFT: the hanging brown cloth keeps its shape and its torn hem, but it is PLAIN weathered cloth, nothing painted or carved on it, no knot, no device. TOP MIDDLE: the two red round shields on the door become PLAIN red round shields, a thin metal rim and a small iron boss, nothing painted on them. TOP RIGHT: each painted round shield becomes a PLAIN shield: one flat field of the same colour, a thin metal rim and a small round iron boss in its centre, nothing painted on it, the same red. BOTTOM LEFT: the pale ragged flag keeps its shape, but it is PLAIN cloth, nothing painted on it. BOTTOM MIDDLE: the ochre swallow-tailed flag keeps its shape, but it is PLAIN ochre cloth, nothing on it. BOTTOM RIGHT: the three red hangings under the roof keep their shape, gold border and fringe, but their red field is PLAIN cloth, nothing on it, no device. Hand painted and inked like a Belgian comic, muted earthy palette, never 3D, never shiny. No animal, no head, no face, no emblem, no crest, no heraldry, no device, no symbol, no letters, no pattern on any cloth or shield anywhere. Where image 1 is flat magenta it stays one flat untextured pure magenta (#FF00FF), no halo, no shadow on the magenta.",
+    "size": "2304x1536",
+    "quality": "high",
+    "inputs": [
+      {
+        "path": "/home/guiforge/.cache/bati-art-loop/iso/g8l-85/in_s2.png",
+        "sha256": "e80ea5be0e4db9ea68bf113888afad39bbf9d3d75da34e37b31e8735d657d290"
+      }
+    ],
+    "tokens": {
+      "input_tokens": 1940,
+      "input_tokens_details": {
+        "image_tokens": 1536,
+        "text_tokens": 404
+      },
+      "output_tokens": 2127,
+      "output_tokens_details": {
+        "image_tokens": 2127,
+        "text_tokens": 0
+      },
+      "total_tokens": 4067
+    },
+    "cost": 0.0782,
+    "session": "g8l-85",
+    "date": "2026-11-28"
+  },
+  "/home/guiforge/.cache/bati-art-loop/iso/g8l-85/s3_c0.png": {
+    "model": "gpt-image-2.6-sunburst",
+    "response_model": null,
+    "mask": null,
+    "provider": "OpenAI Images API",
+    "prompt": "Image 1 is a sheet of six close-up crops of buildings from an isometric dark-fantasy village game, three on top and three below, each in its own square cell. Keep EVERYTHING of image 1 exactly where it is: the same cells, camera, angle, scale, outlines and positions, the same ink and brushwork, every pixel I do not name. Change only these, aucun animal ni embl\u00e8me, tissu uni: TOP LEFT: over the entrance, the crossed spears and the wreath become plain crimson cloth with its gold border; the round red shield by the weapon rack is a PLAIN red shield with an iron boss; the chest's front panel is plain red leather with its brass corners, no wreath. TOP MIDDLE: the carved lion head is gone: in its place a plain square block of the same pale carved stone with a simple moulded cap and a short bronze pipe from which the SAME arc of water falls, no face, no head, no animal. TOP RIGHT: the smooth pale cube on the sledge becomes a real HEWN block of grey-beige limestone, the same size and place: rough cut faces with chisel and pick marks, chipped and broken edges, a few drill holes and a wedge split, darker weathered patches, its own shadow side clearly darker than its lit top, a dark contact shadow where it sits on the sledge; nothing carved on it, no sign. The sledge, rollers, wheels and the crane above stay. BOTTOM LEFT: the small red flag keeps its shape and pole, but it is PLAIN red cloth, nothing on it. BOTTOM MIDDLE: the small red flag keeps its shape and pole, but it is PLAIN red cloth, nothing on it. BOTTOM RIGHT: the smooth pale blue cube on the sledge becomes a real BLOCK OF CUT ICE: cloudy blue-white ice with trapped bubbles and cracks, saw marks on its faces, rounded melting edges, a little frost, its shadow side darker, a wet patch on the planks; the sledge stays. Hand painted and inked like a Belgian comic, muted earthy palette, never 3D, never shiny. No animal, no head, no face, no emblem, no crest, no heraldry, no device, no symbol, no letters, no pattern on any cloth or shield anywhere. Where image 1 is flat magenta it stays one flat untextured pure magenta (#FF00FF), no halo, no shadow on the magenta.",
+    "size": "2304x1536",
+    "quality": "high",
+    "inputs": [
+      {
+        "path": "/home/guiforge/.cache/bati-art-loop/iso/g8l-85/in_s3.png",
+        "sha256": "c887379ef90039fa28c82101ed40b680b323f5396218f9c96ea72bf9810a6bb9"
+      }
+    ],
+    "tokens": {
+      "input_tokens": 2064,
+      "input_tokens_details": {
+        "image_tokens": 1536,
+        "text_tokens": 528
+      },
+      "output_tokens": 2127,
+      "output_tokens_details": {
+        "image_tokens": 2127,
+        "text_tokens": 0
+      },
+      "total_tokens": 4191
+    },
+    "cost": 0.0788,
+    "session": "g8l-85",
+    "date": "2026-11-28"
+  }
+}

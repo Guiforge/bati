@@ -1,0 +1,422 @@
+{
+  "/home/guiforge/.cache/bati-art-loop/iso/g8l-58/heroes_hall_c0.png": {
+    "model": "gpt-image-2.6-sunburst",
+    "response_model": null,
+    "mask": null,
+    "provider": "OpenAI Images API",
+    "prompt": "Image 1 shows the same building of an isometric dark-fantasy village game at its two lowest ranks, left rank 1, right rank 2, each alone on flat magenta. Image 2 shows what that building becomes at rank 3. Every building is a trophy the player earned by training: even the first rank must have its own silhouette, one clear note of colour, and be nameable at a glance from far away, and rank 2 must look clearly better than rank 1, while both stay humbler, smaller and plainer than image 2. Repaint both in the hand of image 2: hand painted and inked like a Belgian comic, nothing vector, nothing 3D-rendered, thin broken dark-brown ink lines, never a thick black outline, painted light from the upper left, muted earthy palette with the one accent colour. Keep each building exactly where it is in image 1, standing on the same ground plot with the same front corner, the same camera, angle and scale. This is the Heroes' Hall, the heart of the village, where the player's story starts. Left, rank 1: a humble but proud first lodge, the clear chief of a small camp: a long low lodge of rough split logs under a steep dark thatch and turf roof with crossed carved gable beams, broader and taller than a hut and filling most of its ground plot, a wide open doorway with warm firelight inside; on a carved post at its front corner a big round wooden shield painted deep crimson red with a simple gold wolf head, and a long crimson banner hanging from the front gable. Rough logs, no stone, no glass windows. Right, rank 2: keep this timber hall's shape, size and stone footing almost as it is, warm its wood to a honey brown, and give it the same crimson and gold wolf shield over the door and its crimson banner, clearly readable. At the foot of each, trodden earth and a soft contact shadow, as in image 1. No text, no letters, no people. The background stays one flat untextured pure magenta (#FF00FF) everywhere around the buildings, no halo, no shadow on the magenta.",
+    "size": "1792x832",
+    "quality": "high",
+    "inputs": [
+      {
+        "path": "/home/guiforge/.cache/bati-art-loop/iso/g8l-58/in_heroes_hall.png",
+        "sha256": "ae4c079c837e45aeb151dec9cc96dcfbad6a020820879848392f32d9a02c4589"
+      },
+      {
+        "path": "/home/guiforge/.cache/bati-art-loop/iso/g8l-58/ref_heroes_hall.png",
+        "sha256": "2d72d9100636275048804551b40a853d9624a425613e8fa9e1ac5ef08836c7bf"
+      }
+    ],
+    "tokens": {
+      "input_tokens": 2837,
+      "input_tokens_details": {
+        "image_tokens": 2352,
+        "text_tokens": 485
+      },
+      "output_tokens": 922,
+      "output_tokens_details": {
+        "image_tokens": 922,
+        "text_tokens": 0
+      },
+      "total_tokens": 3759
+    },
+    "cost": 0.049,
+    "session": "g8l-58",
+    "date": "2026-11-27"
+  },
+  "/home/guiforge/.cache/bati-art-loop/iso/g8l-58/training_dummy_c0.png": {
+    "model": "gpt-image-2.6-sunburst",
+    "response_model": null,
+    "mask": null,
+    "provider": "OpenAI Images API",
+    "prompt": "Image 1 shows the same building of an isometric dark-fantasy village game at its two lowest ranks, left rank 1, right rank 2, each alone on flat magenta. Image 2 shows what that building becomes at rank 3. Every building is a trophy the player earned by training: even the first rank must have its own silhouette, one clear note of colour, and be nameable at a glance from far away, and rank 2 must look clearly better than rank 1, while both stay humbler, smaller and plainer than image 2. Repaint both in the hand of image 2: hand painted and inked like a Belgian comic, nothing vector, nothing 3D-rendered, thin broken dark-brown ink lines, never a thick black outline, painted light from the upper left, muted earthy palette with the one accent colour. Keep each building exactly where it is in image 1, standing on the same ground plot with the same front corner, the same camera, angle and scale. This is the training yard. Left, rank 1: keep it almost as it is, a straw dummy on a post with a bucket helmet and a wooden sword, a small rack; tie a short mustard yellow rag to the dummy's arm. Right, rank 2: the small fenced yard with its plank shed, its straw dummies standing proud in the yard with painted white and red targets on their chests, a wooden sword rack, and a mustard yellow pennant on a pole at the shed. The straw dummies and the yellow pennant are what you name it by. At the foot of each, trodden earth and a soft contact shadow, as in image 1. No text, no letters, no people. The background stays one flat untextured pure magenta (#FF00FF) everywhere around the buildings, no halo, no shadow on the magenta.",
+    "size": "1792x832",
+    "quality": "high",
+    "inputs": [
+      {
+        "path": "/home/guiforge/.cache/bati-art-loop/iso/g8l-58/in_training_dummy.png",
+        "sha256": "52d3429bda59cac036c5d567a001c87a63a5e097970dd541625d46d414a62c58"
+      },
+      {
+        "path": "/home/guiforge/.cache/bati-art-loop/iso/g8l-58/ref_training_dummy.png",
+        "sha256": "baade740ce1ce05eb147f7244a15966189356d0daea44b0d7d713079c2fe3541"
+      }
+    ],
+    "tokens": {
+      "input_tokens": 2771,
+      "input_tokens_details": {
+        "image_tokens": 2352,
+        "text_tokens": 419
+      },
+      "output_tokens": 922,
+      "output_tokens_details": {
+        "image_tokens": 922,
+        "text_tokens": 0
+      },
+      "total_tokens": 3693
+    },
+    "cost": 0.0486,
+    "session": "g8l-58",
+    "date": "2026-11-27"
+  },
+  "/home/guiforge/.cache/bati-art-loop/iso/g8l-58/tent_c0.png": {
+    "model": "gpt-image-2.6-sunburst",
+    "response_model": null,
+    "mask": null,
+    "provider": "OpenAI Images API",
+    "prompt": "Image 1 shows the same building of an isometric dark-fantasy village game at its two lowest ranks, left rank 1, right rank 2, each alone on flat magenta. Image 2 shows what that building becomes at rank 3. Every building is a trophy the player earned by training: even the first rank must have its own silhouette, one clear note of colour, and be nameable at a glance from far away, and rank 2 must look clearly better than rank 1, while both stay humbler, smaller and plainer than image 2. Repaint both in the hand of image 2: hand painted and inked like a Belgian comic, nothing vector, nothing 3D-rendered, thin broken dark-brown ink lines, never a thick black outline, painted light from the upper left, muted earthy palette with the one accent colour. Keep each building exactly where it is in image 1, standing on the same ground plot with the same front corner, the same camera, angle and scale. This is the adventurer's tent. Left, rank 1: the same small A-frame lean-to of hides and poles on its plot, with a long band of dyed cloth in a deep teal blue stitched across the hide and a teal rag tied to the ridge pole, a small fire ring and a bedroll. Right, rank 2: the same canvas tent with its pennant, its canvas trimmed with the same deep teal blue band along the hem and the door flaps. The teal band is what you name it by. At the foot of each, trodden earth and a soft contact shadow, as in image 1. No text, no letters, no people. The background stays one flat untextured pure magenta (#FF00FF) everywhere around the buildings, no halo, no shadow on the magenta.",
+    "size": "1792x832",
+    "quality": "high",
+    "inputs": [
+      {
+        "path": "/home/guiforge/.cache/bati-art-loop/iso/g8l-58/in_tent.png",
+        "sha256": "f9a6b399427eead074fb8fc8ff95b2e90618f9ee6236ab88cd58b75348952cb8"
+      },
+      {
+        "path": "/home/guiforge/.cache/bati-art-loop/iso/g8l-58/ref_tent.png",
+        "sha256": "01d49acab858fc5930d5da11929a16f2bd71e1dd22fc92ec3374e8893a3f6a2b"
+      }
+    ],
+    "tokens": {
+      "input_tokens": 2760,
+      "input_tokens_details": {
+        "image_tokens": 2352,
+        "text_tokens": 408
+      },
+      "output_tokens": 922,
+      "output_tokens_details": {
+        "image_tokens": 922,
+        "text_tokens": 0
+      },
+      "total_tokens": 3682
+    },
+    "cost": 0.0486,
+    "session": "g8l-58",
+    "date": "2026-11-27"
+  },
+  "/home/guiforge/.cache/bati-art-loop/iso/g8l-58/archery_range_c0.png": {
+    "model": "gpt-image-2.6-sunburst",
+    "response_model": null,
+    "mask": null,
+    "provider": "OpenAI Images API",
+    "prompt": "Image 1 shows the same building of an isometric dark-fantasy village game at its two lowest ranks, left rank 1, right rank 2, each alone on flat magenta. Image 2 shows what that building becomes at rank 3. Every building is a trophy the player earned by training: even the first rank must have its own silhouette, one clear note of colour, and be nameable at a glance from far away, and rank 2 must look clearly better than rank 1, while both stay humbler, smaller and plainer than image 2. Repaint both in the hand of image 2: hand painted and inked like a Belgian comic, nothing vector, nothing 3D-rendered, thin broken dark-brown ink lines, never a thick black outline, painted light from the upper left, muted earthy palette with the one accent colour. Keep each building exactly where it is in image 1, standing on the same ground plot with the same front corner, the same camera, angle and scale. This is the archery range. Left, rank 1: two round straw butt targets on wooden easels, painted with bold red and white rings and a yellow centre, a small lean-to of planks with a rack of bows and a quiver barrel, a mustard yellow pennant on a pole. Right, rank 2: the plank shooting shed with its bow racks, three bigger painted straw targets with bold red, white and yellow rings in a row in front, hay bales, a mustard yellow pennant on a pole. The painted targets are what you name it by. At the foot of each, trodden earth and a soft contact shadow, as in image 1. No text, no letters, no people. The background stays one flat untextured pure magenta (#FF00FF) everywhere around the buildings, no halo, no shadow on the magenta.",
+    "size": "1792x832",
+    "quality": "high",
+    "inputs": [
+      {
+        "path": "/home/guiforge/.cache/bati-art-loop/iso/g8l-58/in_archery_range.png",
+        "sha256": "3b517663503cf3c46d5829b164db60cd780fabb3db4d23a383f00755f8e031b2"
+      },
+      {
+        "path": "/home/guiforge/.cache/bati-art-loop/iso/g8l-58/ref_archery_range.png",
+        "sha256": "171b7f5b04ba5568e6cedf3e1b2588b2c49890bd5e3cffae5927dcdef104a87d"
+      }
+    ],
+    "tokens": {
+      "input_tokens": 2771,
+      "input_tokens_details": {
+        "image_tokens": 2352,
+        "text_tokens": 419
+      },
+      "output_tokens": 922,
+      "output_tokens_details": {
+        "image_tokens": 922,
+        "text_tokens": 0
+      },
+      "total_tokens": 3693
+    },
+    "cost": 0.0486,
+    "session": "g8l-58",
+    "date": "2026-11-27"
+  },
+  "/home/guiforge/.cache/bati-art-loop/iso/g8l-58/forge_c0.png": {
+    "model": "gpt-image-2.6-sunburst",
+    "response_model": null,
+    "mask": null,
+    "provider": "OpenAI Images API",
+    "prompt": "Image 1 shows the same building of an isometric dark-fantasy village game at its two lowest ranks, left rank 1, right rank 2, each alone on flat magenta. Image 2 shows what that building becomes at rank 3. Every building is a trophy the player earned by training: even the first rank must have its own silhouette, one clear note of colour, and be nameable at a glance from far away, and rank 2 must look clearly better than rank 1, while both stay humbler, smaller and plainer than image 2. Repaint both in the hand of image 2: hand painted and inked like a Belgian comic, nothing vector, nothing 3D-rendered, thin broken dark-brown ink lines, never a thick black outline, painted light from the upper left, muted earthy palette with the one accent colour. Keep each building exactly where it is in image 1, standing on the same ground plot with the same front corner, the same camera, angle and scale. This is the forge. Left, rank 1: a small open smithy: a squat fieldstone hearth whose mouth glows bright orange, a short soot-black clay chimney with a smoke-stained top, an anvil on a tree stump, a rough plank roof on two posts over it, a quench barrel. Right, rank 2: a timber smithy open at the front on a low stone base, a big stone hearth glowing orange inside, a tall soot-blackened stone chimney rising clearly above its roof, an anvil, tongs and hammers on the wall, a stack of charcoal sacks. The glowing orange mouth and the black chimney are what you name it by. At the foot of each, trodden earth and a soft contact shadow, as in image 1. No text, no letters, no people. The background stays one flat untextured pure magenta (#FF00FF) everywhere around the buildings, no halo, no shadow on the magenta.",
+    "size": "1792x832",
+    "quality": "high",
+    "inputs": [
+      {
+        "path": "/home/guiforge/.cache/bati-art-loop/iso/g8l-58/in_forge.png",
+        "sha256": "578a6acb80468187e148c65e1bff34239f429a273f45722997e43e28c943274f"
+      },
+      {
+        "path": "/home/guiforge/.cache/bati-art-loop/iso/g8l-58/ref_forge.png",
+        "sha256": "103edc0ed6ab54beb3945c4664e8a86f0c5c5237d4465bfa84c3dcccda998fa8"
+      }
+    ],
+    "tokens": {
+      "input_tokens": 2792,
+      "input_tokens_details": {
+        "image_tokens": 2352,
+        "text_tokens": 440
+      },
+      "output_tokens": 922,
+      "output_tokens_details": {
+        "image_tokens": 922,
+        "text_tokens": 0
+      },
+      "total_tokens": 3714
+    },
+    "cost": 0.0487,
+    "session": "g8l-58",
+    "date": "2026-11-27"
+  },
+  "/home/guiforge/.cache/bati-art-loop/iso/g8l-58/heroes_hall_c1.png": {
+    "model": "gpt-image-2.6-sunburst",
+    "response_model": null,
+    "mask": null,
+    "provider": "OpenAI Images API",
+    "prompt": "Image 1 shows the same building of an isometric dark-fantasy village game at its two lowest ranks, left rank 1, right rank 2, each alone on flat magenta. Image 2 shows what that building becomes at rank 3. Every building is a trophy the player earned by training: even the first rank must have its own silhouette, one clear note of colour, and be nameable at a glance from far away, and rank 2 must look clearly better than rank 1, while both stay humbler, smaller and plainer than image 2. Repaint both in the hand of image 2: hand painted and inked like a Belgian comic, nothing vector, nothing 3D-rendered, thin broken dark-brown ink lines, never a thick black outline, painted light from the upper left, muted earthy palette with the one accent colour. Keep each building exactly where it is in image 1, standing on the same ground plot with the same front corner, the same camera, angle and scale. This is the Heroes' Hall, the heart of the village, where the player's story starts. Left, rank 1: the clear chief of a small camp, humble but proud: a LONG low longhouse of rough split logs, about twice as long as the shed of image 1, its length running along the right edge of the ground plot so that it fills two thirds of the plot, under a steep dark thatch and turf roof with crossed carved gable beams; one gable faces the viewer with a wide open doorway and warm firelight inside; beside the door a tall carved post holding a big round wooden shield painted deep crimson red with a simple gold wolf head, and a long crimson banner hanging from the gable. Weathered grey-brown wood, never orange. Rough logs, no stone, no glass windows. Right, rank 2: keep this timber hall's shape, size and stone footing as it is, its wood weathered brown, and give it the same crimson and gold wolf shield over the door and a crimson banner, clearly readable. At the foot of each, trodden earth and a soft contact shadow, as in image 1. No text, no letters, no people. The background stays one flat untextured pure magenta (#FF00FF) everywhere around the buildings, no halo, no shadow on the magenta.",
+    "size": "1792x832",
+    "quality": "high",
+    "inputs": [
+      {
+        "path": "/home/guiforge/.cache/bati-art-loop/iso/g8l-58/in_heroes_hall.png",
+        "sha256": "ae4c079c837e45aeb151dec9cc96dcfbad6a020820879848392f32d9a02c4589"
+      },
+      {
+        "path": "/home/guiforge/.cache/bati-art-loop/iso/g8l-58/ref_heroes_hall.png",
+        "sha256": "2d72d9100636275048804551b40a853d9624a425613e8fa9e1ac5ef08836c7bf"
+      }
+    ],
+    "tokens": {
+      "input_tokens": 2868,
+      "input_tokens_details": {
+        "image_tokens": 2352,
+        "text_tokens": 516
+      },
+      "output_tokens": 922,
+      "output_tokens_details": {
+        "image_tokens": 922,
+        "text_tokens": 0
+      },
+      "total_tokens": 3790
+    },
+    "cost": 0.0491,
+    "session": "g8l-58",
+    "date": "2026-11-27"
+  },
+  "/home/guiforge/.cache/bati-art-loop/iso/g8l-58/armory_c0.png": {
+    "model": "gpt-image-2.6-sunburst",
+    "response_model": null,
+    "mask": null,
+    "provider": "OpenAI Images API",
+    "prompt": "Image 1 shows the same building of an isometric dark-fantasy village game at its two lowest ranks, left rank 1, right rank 2, each alone on flat magenta. Image 2 shows what that building becomes at rank 3. Every building is a trophy the player earned by training: even the first rank must have its own silhouette, one clear note of colour, and be nameable at a glance from far away, and rank 2 must look clearly better than rank 1, while both stay humbler, smaller and plainer than image 2. Repaint both in the hand of image 2: hand painted and inked like a Belgian comic, nothing vector, nothing 3D-rendered, thin broken dark-brown ink lines, never a thick black outline, painted light from the upper left, muted earthy palette with the one accent colour. Keep each building exactly where it is in image 1, standing on the same ground plot with the same front corner, the same camera, angle and scale. This is the armory. Left, rank 1: a small lean-to shed of grey weathered planks with, against its front, a wooden rack of round shields each painted a different strong colour with a simple device: one dull cobalt blue, one ochre yellow, one deep red, one green; a few spears in a barrel, a helmet on a post. Right, rank 2: a sturdier timber armory on a low stone base, its front wall hung with a row of those painted round shields in distinct colours (cobalt blue, ochre yellow, deep red, green), a rack of spears and a mail shirt on a stand, a cobalt blue pennant on a short pole at the roof. The coloured shields are what you name it by. At the foot of each, trodden earth and a soft contact shadow, as in image 1. No text, no letters, no people. The background stays one flat untextured pure magenta (#FF00FF) everywhere around the buildings, no halo, no shadow on the magenta.",
+    "size": "1792x832",
+    "quality": "high",
+    "inputs": [
+      {
+        "path": "/home/guiforge/.cache/bati-art-loop/iso/g8l-58/in_armory.png",
+        "sha256": "52b03f711fcae1f161ff6fd1774b510dc1636c7259a6c1c7d32a875b3ddb64b3"
+      },
+      {
+        "path": "/home/guiforge/.cache/bati-art-loop/iso/g8l-58/ref_armory.png",
+        "sha256": "f9ef728ac51c8a9314fac09335efe39cc2e2a1e9bd0cb656dd26e30ab213cb96"
+      }
+    ],
+    "tokens": {
+      "input_tokens": 2812,
+      "input_tokens_details": {
+        "image_tokens": 2352,
+        "text_tokens": 460
+      },
+      "output_tokens": 922,
+      "output_tokens_details": {
+        "image_tokens": 922,
+        "text_tokens": 0
+      },
+      "total_tokens": 3734
+    },
+    "cost": 0.0488,
+    "session": "g8l-58",
+    "date": "2026-11-27"
+  },
+  "/home/guiforge/.cache/bati-art-loop/iso/g8l-58/armory_c1.png": {
+    "model": "gpt-image-2.6-sunburst",
+    "response_model": null,
+    "mask": null,
+    "provider": "OpenAI Images API",
+    "prompt": "Image 1 shows the same building of an isometric dark-fantasy village game at its two lowest ranks, left rank 1, right rank 2, each alone on flat magenta. Image 2 shows what that building becomes at rank 3. Every building is a trophy the player earned by training: even the first rank must have its own silhouette, one clear note of colour, and be nameable at a glance from far away, and rank 2 must look clearly better than rank 1, while both stay humbler, smaller and plainer than image 2. Repaint both in the hand of image 2: hand painted and inked like a Belgian comic, nothing vector, nothing 3D-rendered, thin broken dark-brown ink lines, never a thick black outline, painted light from the upper left, muted earthy palette with the one accent colour. Keep each building exactly where it is in image 1, standing on the same ground plot with the same front corner, the same camera, angle and scale. This is the armory. Left, rank 1: a small lean-to shed of grey weathered planks with, against its front, a wooden rack of round shields each painted a different strong colour with a simple device: one dull cobalt blue, one ochre yellow, one deep red, one green; a few spears in a barrel, a helmet on a post. Right, rank 2: a sturdier timber armory on a low stone base, its front wall hung with a row of those painted round shields in distinct colours (cobalt blue, ochre yellow, deep red, green), a rack of spears and a mail shirt on a stand, a cobalt blue pennant on a short pole at the roof. The coloured shields are what you name it by. The wood stays weathered grey-brown like image 2, never orange. At the foot of each, trodden earth and a soft contact shadow, as in image 1. No text, no letters, no people. The background stays one flat untextured pure magenta (#FF00FF) everywhere around the buildings, no halo, no shadow on the magenta.",
+    "size": "1792x832",
+    "quality": "high",
+    "inputs": [
+      {
+        "path": "/home/guiforge/.cache/bati-art-loop/iso/g8l-58/in_armory.png",
+        "sha256": "52b03f711fcae1f161ff6fd1774b510dc1636c7259a6c1c7d32a875b3ddb64b3"
+      },
+      {
+        "path": "/home/guiforge/.cache/bati-art-loop/iso/g8l-58/ref_armory.png",
+        "sha256": "f9ef728ac51c8a9314fac09335efe39cc2e2a1e9bd0cb656dd26e30ab213cb96"
+      }
+    ],
+    "tokens": {
+      "input_tokens": 2828,
+      "input_tokens_details": {
+        "image_tokens": 2352,
+        "text_tokens": 476
+      },
+      "output_tokens": 922,
+      "output_tokens_details": {
+        "image_tokens": 922,
+        "text_tokens": 0
+      },
+      "total_tokens": 3750
+    },
+    "cost": 0.0489,
+    "session": "g8l-58",
+    "date": "2026-11-27"
+  },
+  "/home/guiforge/.cache/bati-art-loop/iso/g8l-58/archery_range_c1.png": {
+    "model": "gpt-image-2.6-sunburst",
+    "response_model": null,
+    "mask": null,
+    "provider": "OpenAI Images API",
+    "prompt": "Image 1 shows the same building of an isometric dark-fantasy village game at its two lowest ranks, left rank 1, right rank 2, each alone on flat magenta. Image 2 shows what that building becomes at rank 3. Every building is a trophy the player earned by training: even the first rank must have its own silhouette, one clear note of colour, and be nameable at a glance from far away, and rank 2 must look clearly better than rank 1, while both stay humbler, smaller and plainer than image 2. Repaint both in the hand of image 2: hand painted and inked like a Belgian comic, nothing vector, nothing 3D-rendered, thin broken dark-brown ink lines, never a thick black outline, painted light from the upper left, muted earthy palette with the one accent colour. Keep each building exactly where it is in image 1, standing on the same ground plot with the same front corner, the same camera, angle and scale. This is the archery range. Left, rank 1: two round straw butt targets on wooden easels, painted with bold red and white rings and a yellow centre, a small lean-to of planks with a rack of bows and a quiver barrel, a mustard yellow pennant on a pole. Right, rank 2: the plank shooting shed with its bow racks, two painted straw targets with red, white and yellow rings in front, no bigger than those of image 2, hay bales, a mustard yellow pennant on a pole. The painted targets are what you name it by. At the foot of each, trodden earth and a soft contact shadow, as in image 1. No text, no letters, no people. The background stays one flat untextured pure magenta (#FF00FF) everywhere around the buildings, no halo, no shadow on the magenta.",
+    "size": "1792x832",
+    "quality": "high",
+    "inputs": [
+      {
+        "path": "/home/guiforge/.cache/bati-art-loop/iso/g8l-58/in_archery_range.png",
+        "sha256": "3b517663503cf3c46d5829b164db60cd780fabb3db4d23a383f00755f8e031b2"
+      },
+      {
+        "path": "/home/guiforge/.cache/bati-art-loop/iso/g8l-58/ref_archery_range.png",
+        "sha256": "171b7f5b04ba5568e6cedf3e1b2588b2c49890bd5e3cffae5927dcdef104a87d"
+      }
+    ],
+    "tokens": {
+      "input_tokens": 2775,
+      "input_tokens_details": {
+        "image_tokens": 2352,
+        "text_tokens": 423
+      },
+      "output_tokens": 922,
+      "output_tokens_details": {
+        "image_tokens": 922,
+        "text_tokens": 0
+      },
+      "total_tokens": 3697
+    },
+    "cost": 0.0486,
+    "session": "g8l-58",
+    "date": "2026-11-27"
+  },
+  "/home/guiforge/.cache/bati-art-loop/iso/g8l-58/forge_c1.png": {
+    "model": "gpt-image-2.6-sunburst",
+    "response_model": null,
+    "mask": null,
+    "provider": "OpenAI Images API",
+    "prompt": "Image 1 shows the same building of an isometric dark-fantasy village game at its two lowest ranks, left rank 1, right rank 2, each alone on flat magenta. Image 2 shows what that building becomes at rank 3. Every building is a trophy the player earned by training: even the first rank must have its own silhouette, one clear note of colour, and be nameable at a glance from far away, and rank 2 must look clearly better than rank 1, while both stay humbler, smaller and plainer than image 2. Repaint both in the hand of image 2: hand painted and inked like a Belgian comic, nothing vector, nothing 3D-rendered, thin broken dark-brown ink lines, never a thick black outline, painted light from the upper left, muted earthy palette with the one accent colour. Keep each building exactly where it is in image 1, standing on the same ground plot with the same front corner, the same camera, angle and scale. This is the forge. Left, rank 1: a small open smithy: a squat fieldstone hearth whose mouth glows bright orange, a short soot-black clay chimney with a smoke-stained top, an anvil on a tree stump, a rough plank roof on two posts over it, a quench barrel. Right, rank 2: a timber smithy open at the front on a low stone base, a big stone hearth glowing orange inside, a tall soot-blackened stone chimney rising clearly above its roof, an anvil, tongs and hammers on the wall, a stack of charcoal sacks. The glowing orange mouth and the black chimney are what you name it by. The wood stays weathered grey-brown like image 2, never orange. At the foot of each, trodden earth and a soft contact shadow, as in image 1. No text, no letters, no people. The background stays one flat untextured pure magenta (#FF00FF) everywhere around the buildings, no halo, no shadow on the magenta.",
+    "size": "1792x832",
+    "quality": "high",
+    "inputs": [
+      {
+        "path": "/home/guiforge/.cache/bati-art-loop/iso/g8l-58/in_forge.png",
+        "sha256": "578a6acb80468187e148c65e1bff34239f429a273f45722997e43e28c943274f"
+      },
+      {
+        "path": "/home/guiforge/.cache/bati-art-loop/iso/g8l-58/ref_forge.png",
+        "sha256": "103edc0ed6ab54beb3945c4664e8a86f0c5c5237d4465bfa84c3dcccda998fa8"
+      }
+    ],
+    "tokens": {
+      "input_tokens": 2808,
+      "input_tokens_details": {
+        "image_tokens": 2352,
+        "text_tokens": 456
+      },
+      "output_tokens": 922,
+      "output_tokens_details": {
+        "image_tokens": 922,
+        "text_tokens": 0
+      },
+      "total_tokens": 3730
+    },
+    "cost": 0.0488,
+    "session": "g8l-58",
+    "date": "2026-11-27"
+  },
+  "/home/guiforge/.cache/bati-art-loop/iso/g8l-58/training_dummy_c1.png": {
+    "model": "gpt-image-2.6-sunburst",
+    "response_model": null,
+    "mask": null,
+    "provider": "OpenAI Images API",
+    "prompt": "Image 1 shows the same building of an isometric dark-fantasy village game at its two lowest ranks, left rank 1, right rank 2, each alone on flat magenta. Image 2 shows what that building becomes at rank 3. Every building is a trophy the player earned by training: even the first rank must have its own silhouette, one clear note of colour, and be nameable at a glance from far away, and rank 2 must look clearly better than rank 1, while both stay humbler, smaller and plainer than image 2. Repaint both in the hand of image 2: hand painted and inked like a Belgian comic, nothing vector, nothing 3D-rendered, thin broken dark-brown ink lines, never a thick black outline, painted light from the upper left, muted earthy palette with the one accent colour. Keep each building exactly where it is in image 1, standing on the same ground plot with the same front corner, the same camera, angle and scale. This is the training yard. Left, rank 1: keep it almost as it is, a straw dummy on a post with a bucket helmet and a wooden sword, a small rack; tie a short mustard yellow rag to the dummy's arm. Right, rank 2: the small fenced yard with its plank shed, its straw dummies standing proud in the yard with painted white and red targets on their chests, a wooden sword rack, and a mustard yellow pennant on a pole at the shed. The straw dummies and the yellow pennant are what you name it by. The wood stays weathered grey-brown like image 2, never orange. At the foot of each, trodden earth and a soft contact shadow, as in image 1. No text, no letters, no people. The background stays one flat untextured pure magenta (#FF00FF) everywhere around the buildings, no halo, no shadow on the magenta.",
+    "size": "1792x832",
+    "quality": "high",
+    "inputs": [
+      {
+        "path": "/home/guiforge/.cache/bati-art-loop/iso/g8l-58/in_training_dummy.png",
+        "sha256": "52d3429bda59cac036c5d567a001c87a63a5e097970dd541625d46d414a62c58"
+      },
+      {
+        "path": "/home/guiforge/.cache/bati-art-loop/iso/g8l-58/ref_training_dummy.png",
+        "sha256": "baade740ce1ce05eb147f7244a15966189356d0daea44b0d7d713079c2fe3541"
+      }
+    ],
+    "tokens": {
+      "input_tokens": 2787,
+      "input_tokens_details": {
+        "image_tokens": 2352,
+        "text_tokens": 435
+      },
+      "output_tokens": 922,
+      "output_tokens_details": {
+        "image_tokens": 922,
+        "text_tokens": 0
+      },
+      "total_tokens": 3709
+    },
+    "cost": 0.0487,
+    "session": "g8l-58",
+    "date": "2026-11-27"
+  },
+  "/home/guiforge/.cache/bati-art-loop/iso/g8l-58/tent_c1.png": {
+    "model": "gpt-image-2.6-sunburst",
+    "response_model": null,
+    "mask": null,
+    "provider": "OpenAI Images API",
+    "prompt": "Image 1 shows the same building of an isometric dark-fantasy village game at its two lowest ranks, left rank 1, right rank 2, each alone on flat magenta. Image 2 shows what that building becomes at rank 3. Every building is a trophy the player earned by training: even the first rank must have its own silhouette, one clear note of colour, and be nameable at a glance from far away, and rank 2 must look clearly better than rank 1, while both stay humbler, smaller and plainer than image 2. Repaint both in the hand of image 2: hand painted and inked like a Belgian comic, nothing vector, nothing 3D-rendered, thin broken dark-brown ink lines, never a thick black outline, painted light from the upper left, muted earthy palette with the one accent colour. Keep each building exactly where it is in image 1, standing on the same ground plot with the same front corner, the same camera, angle and scale. This is the adventurer's tent. Left, rank 1: the same small A-frame lean-to of hides and poles on its plot, with a long band of dyed cloth in a deep teal blue stitched across the hide and a teal rag tied to the ridge pole, a small fire ring and a bedroll. Right, rank 2: the same canvas tent with its pennant, its canvas trimmed with the same deep teal blue band along the hem and the door flaps. The teal band is what you name it by. The wood stays weathered grey-brown like image 2, never orange. At the foot of each, trodden earth and a soft contact shadow, as in image 1. No text, no letters, no people. The background stays one flat untextured pure magenta (#FF00FF) everywhere around the buildings, no halo, no shadow on the magenta.",
+    "size": "1792x832",
+    "quality": "high",
+    "inputs": [
+      {
+        "path": "/home/guiforge/.cache/bati-art-loop/iso/g8l-58/in_tent.png",
+        "sha256": "f9a6b399427eead074fb8fc8ff95b2e90618f9ee6236ab88cd58b75348952cb8"
+      },
+      {
+        "path": "/home/guiforge/.cache/bati-art-loop/iso/g8l-58/ref_tent.png",
+        "sha256": "01d49acab858fc5930d5da11929a16f2bd71e1dd22fc92ec3374e8893a3f6a2b"
+      }
+    ],
+    "tokens": {
+      "input_tokens": 2776,
+      "input_tokens_details": {
+        "image_tokens": 2352,
+        "text_tokens": 424
+      },
+      "output_tokens": 922,
+      "output_tokens_details": {
+        "image_tokens": 922,
+        "text_tokens": 0
+      },
+      "total_tokens": 3698
+    },
+    "cost": 0.0486,
+    "session": "g8l-58",
+    "date": "2026-11-27"
+  }
+}

@@ -1,0 +1,65 @@
+// G8L-18b: what moves would do to the opening before touching the layout. Each building's painted box at each level is
+// shifted by the projection of its move; prints the built outline and the zoom framing everything whole per level.
+// Run: npx tsx <this file> wizard_tower=0,-4 farm=1,-4 ...   (a cell is the footprint's corner, as layout.json's `at`)
+import { readFileSync } from "node:fs";
+import * as content from "@/content/village/generated/index.node";
+import { frameScene } from "@/src/engine/core/camera";
+import { project } from "@/src/engine/core/projection";
+import { APP_BAND, PHONE_AREA } from "@/tools/engine/png/resolve";
+import { sceneOf } from "@/tools/engine/scene-cmd";
+
+// UNCAP=1: no 1:1 ceiling on the opening zoom (frameScene caps at steps[1])
+const ZOOM = process.env.UNCAP
+  ? { ...content.mapMeta.zoom, steps: [0.6, 9, 10, 11] }
+  : content.mapMeta.zoom;
+
+const lay = JSON.parse(
+  readFileSync(process.env.LAYOUT ?? "content/village/map/layout.json", "utf8"),
+) as { placements: { building: string; at: [number, number] }[] };
+const moves = Object.fromEntries(
+  process.argv.slice(2).map((a) => {
+    const [id, c] = a.split("=");
+    return [id, (c ?? "").split(",").map(Number) as [number, number]];
+  }),
+);
+const today = [1, 0.862, 0.734, 0.629, 0.659, 0.659, 0.649, 0.599, 0.56, 0.599, 0.599, 0.599];
+const out: string[] = [];
+for (let n = 1; n <= 12; n++) {
+  const s = sceneOf({ n, light: "day", quality: "standard", day: 1 });
+  const bs = s.layers.objects
+    .filter((e) => e.kind === "building")
+    .map((e) => {
+      const key = e.traits.tap ?? e.slot.find((p) => p.part === "body")?.visual;
+      const o = key ? content.buildingOf(e.configId).opaque?.[key] : undefined;
+      const p = e.pose;
+      const u = o ? p.w / o[4] : 0;
+      const b = o
+        ? { x: p.x + o[0] * u, y: p.y + o[1] * u, w: (o[2] - o[0]) * u, h: (o[3] - o[1]) * u }
+        : { ...p };
+      const to = moves[e.configId];
+      const from = lay.placements.find((q) => q.building === e.configId)?.at;
+      if (to && from) {
+        const [dx, dy] = project([to[0] - from[0], to[1] - from[1]]);
+        b.x += dx;
+        b.y += dy;
+      }
+      return { id: e.configId, ...b };
+    });
+  // EXTRA=<entity id>: also frame that entity whole (a decor piece) at level 12
+  const extra =
+    n === 12 && process.env.EXTRA
+      ? s.layers.objects.find((e) => e.id === process.env.EXTRA)
+      : undefined;
+  if (extra) bs.push({ id: extra.id, ...extra.pose });
+  const x0 = Math.min(...bs.map((b) => b.x));
+  const x1 = Math.max(...bs.map((b) => b.x + b.w));
+  const y0 = Math.min(...bs.map((b) => b.y));
+  const y1 = Math.max(...bs.map((b) => b.y + b.h));
+  const z = frameScene({ x: x0, y: y0, w: x1 - x0, h: y1 - y0 }, PHONE_AREA, ZOOM, APP_BAND).zoom;
+  const pick = (f: (b: (typeof bs)[0]) => number, max: boolean) =>
+    bs.reduce((a, b) => ((max ? f(b) - f(a) : f(a) - f(b)) > 0 ? b : a)).id;
+  out.push(
+    `L${n} ${Math.round(x1 - x0)}x${Math.round(y1 - y0)} whole ${z.toFixed(3)} (today ${today[n - 1]}) W ${pick((b) => b.x, false)} E ${pick((b) => b.x + b.w, true)} N ${pick((b) => b.y, false)} S ${pick((b) => b.y + b.h, true)}`,
+  );
+}
+process.stdout.write(`${out.join("\n")}\n`);

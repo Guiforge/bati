@@ -1,0 +1,61 @@
+// G8L-18b: per level, the camera limits as engine-camera builds them; how far (dp) the view goes past the painted world
+// tiles at the opening and at each pan extreme, at the opening zoom and at the pinch floor (zmin); whether the clamp
+// moves the opening; and whether a pan inside the limits shows every building whole. Run: npx tsx <this file>
+import { mapMeta } from "@/content/village/generated/config";
+import { groundAt } from "@/content/village/generated/ground";
+import {
+  cameraLimits,
+  clampCamera,
+  coverOf,
+  fitZoom,
+  focusOn,
+  frameScene,
+  openingBox,
+} from "@/src/engine/core/camera";
+import { APP_BAND, PHONE_AREA } from "@/tools/engine/png/resolve";
+import { sceneOf } from "@/tools/engine/scene-cmd";
+
+const steps = mapMeta.zoom.steps;
+for (let n = 1; n <= 12; n++) {
+  const scene = sceneOf({ n, light: "day", quality: "standard", day: 1 });
+  const tiles = scene.layers.world.map((e) => e.pose);
+  const [tx0, ty0] = [Math.min(...tiles.map((t) => t.x)), Math.min(...tiles.map((t) => t.y))];
+  const [tx1, ty1] = [
+    Math.max(...tiles.map((t) => t.x + t.w)),
+    Math.max(...tiles.map((t) => t.y + t.h)),
+  ];
+  const f = frameScene(openingBox(scene), PHONE_AREA, mapMeta.zoom, APP_BAND);
+  const area = groundAt(n).area;
+  const l = cameraLimits(area, PHONE_AREA, steps, steps[0] ?? 0, fitZoom(area, PHONE_AREA));
+  const over = (zoom: number) => {
+    let worst = 0;
+    const far = 1e6;
+    for (const c of [
+      { ...f, zoom },
+      ...[-far, far].flatMap((x) => [-far, far].map((y) => clampCamera({ ...f, zoom, x, y }, l))),
+    ]) {
+      const v = coverOf(c, PHONE_AREA, scene.bounds);
+      worst = Math.max(worst, tx0 - v.x, ty0 - v.y, v.x + v.w - tx1, v.y + v.h - ty1);
+    }
+    return Math.round(worst);
+  };
+  const clamped = clampCamera(f, l);
+  const moved = Math.hypot(clamped.x - f.x, clamped.y - f.y) > 1e-6;
+  const notWhole = scene.layers.objects
+    .filter((e) => e.kind === "building")
+    .filter((e) => {
+      const c = focusOn(f, e.pose, l);
+      const sx = PHONE_AREA.w / 2 + (e.pose.x - c.x) * c.zoom;
+      const sy = PHONE_AREA.h / 2 + (e.pose.y - c.y) * c.zoom;
+      return (
+        sx < 0 ||
+        sy < 0 ||
+        sx + e.pose.w * c.zoom > PHONE_AREA.w ||
+        sy + e.pose.h * c.zoom > PHONE_AREA.h
+      );
+    })
+    .map((e) => e.configId);
+  process.stdout.write(
+    `L${n} zoom ${f.zoom.toFixed(3)} zmin ${l.zmin.toFixed(3)} past-land at opening zoom ${over(f.zoom)} dp, at zmin ${over(l.zmin)} dp, clamp moves opening ${moved}, pan not whole: ${notWhole.join(",") || "-"}\n`,
+  );
+}

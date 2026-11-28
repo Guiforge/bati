@@ -1,0 +1,97 @@
+{
+  "anchors": [
+    { "at": "hand:anchor0", "from": { "rank": 9 }, "kind": "water" },
+    { "at": "hand:anchor1", "from": { "rank": 9 }, "kind": "window" },
+    { "at": "hand:anchor2", "from": { "rank": 9 }, "kind": "magic" }
+  ],
+  "banner": false,
+  "effects": [
+    { "at": "hand:sign_falls_mythic_0", "count": 4, "from": { "rank": 9 }, "use": "falls" },
+    { "at": "hand:sign_falls_mythic_1", "count": 4, "from": { "rank": 9 }, "use": "falls" }
+  ],
+  "footprint": [1, 2],
+  "gag": {
+    "beats": [
+      {
+        "beat": "A hare at rest beside a tuft of grass.",
+        "from": { "rank": 2 },
+        "visual": "elements/gag_2"
+      },
+      {
+        "beat": "A tortoise at rest beside a milestone.",
+        "from": { "rank": 4 },
+        "visual": "elements/gag_4"
+      },
+      {
+        "beat": "A hare asleep curled under a milestone.",
+        "from": { "rank": 6 },
+        "visual": "elements/gag_6"
+      },
+      {
+        "beat": "A tortoise at rest with a small laurel ring beside it.",
+        "from": { "rank": 8 },
+        "visual": "elements/gag_8"
+      },
+      {
+        "beat": "A tortoise and a hare asleep side by side.",
+        "from": { "rank": 9 },
+        "visual": "elements/gag_9"
+      },
+      {
+        "beat": "A tortoise asleep on top of a milestone, a hare asleep at its foot.",
+        "from": { "rank": 9 },
+        "visual": "elements/gag_10"
+      }
+    ],
+    "slot": "hand:gagSlot"
+  },
+  "id": "high_road",
+  "lights": [
+    { "at": "hand:lit_grand_0", "from": { "rank": 5 }, "kind": "window", "until": { "rank": 7 } },
+    {
+      "at": "hand:lit_legendary_0",
+      "from": { "rank": 7 },
+      "kind": "window",
+      "until": { "rank": 9 }
+    }
+  ],
+  "scale": 1.25,
+  "stages": {
+    "rough": { "anchor": [448, 1076], "production": false, "status": "judged", "visual": "rough" },
+    "solid": { "anchor": [448, 1071], "production": false, "status": "judged", "visual": "solid" },
+    "grand": { "anchor": [448, 1102], "production": false, "status": "judged", "visual": "grand" },
+    "legendary": {
+      "anchor": [448, 1130],
+      "production": false,
+      "status": "judged",
+      "visual": "legendary"
+    },
+    "mythic": { "anchor": [448, 1102], "production": false, "status": "judged", "visual": "mythic" }
+  },
+  "teasers": [
+    {
+      "from": { "rank": 2 },
+      "offset": "hand:teaserAt",
+      "until": { "rank": 3 },
+      "visual": "elements/teaser_r2"
+    },
+    {
+      "from": { "rank": 4 },
+      "offset": "hand:teaserAt",
+      "until": { "rank": 5 },
+      "visual": "elements/teaser_r4"
+    },
+    {
+      "from": { "rank": 6 },
+      "offset": "hand:teaserAt",
+      "until": { "rank": 7 },
+      "visual": "elements/teaser_r6"
+    },
+    {
+      "from": { "rank": 8 },
+      "offset": "hand:teaserAt",
+      "until": { "rank": 9 },
+      "visual": "elements/teaser_r8"
+    }
+  ]
+}

@@ -1,0 +1,2 @@
+import { t } from "../../db/schema";
+export const a = t;

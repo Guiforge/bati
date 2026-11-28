@@ -1,0 +1,37 @@
+{
+  "id": "watcher",
+  "system": "trade",
+  "home": "building:watchtower",
+  "places": ["building:watchtower", "place:gate"],
+  "styles": ["brisk", "quick"],
+  "sheets": {
+    "walk": {
+      "day": "assets/images/village/iso/pieces/villageois_watcher_face.webp",
+      "night": "assets/images/village/iso/pieces/villageois_watcher_face.webp",
+      "frames": 1,
+      "fps": 8,
+      "anchor": [384, 704],
+      "production": true
+    },
+    "walkBack": {
+      "day": "assets/images/village/iso/pieces/villageois_watcher_face.webp",
+      "night": "assets/images/village/iso/pieces/villageois_watcher_face.webp",
+      "frames": 1,
+      "fps": 8,
+      "anchor": [384, 704],
+      "production": true
+    },
+    "idle": {
+      "day": "assets/images/village/iso/pieces/villageois_watcher_face.webp",
+      "night": "assets/images/village/iso/pieces/villageois_watcher_face.webp",
+      "frames": 1,
+      "fps": 8,
+      "anchor": [384, 704],
+      "production": true
+    }
+  },
+  "gesture": "watch",
+  "practice": "run",
+  "lines": "villagers.watcher",
+  "looks": []
+}

@@ -1,0 +1,51 @@
+// G8L-25b: one worker's sheet, zoomed on him, and a phone-size strip of the same moment. Kept as .txt (out of knip);
+// shoot.sh copies it to .cache as .ts. Run from the repo root:
+//   npx tsx worker.ts <level> <day|night> <rig use> <period ms> <out prefix>
+// <prefix>-zoom.png: 100 ms steps over two periods at x4, cropped round the worker; <prefix>-phone.png: 200 ms steps over
+// one period at the stills' scale (1.43 px a dp, the app's level 12 view), a wider crop with its building around it.
+import fs from "node:fs";
+import { contactSheet } from "@/tools/engine/film";
+import { encodeRaster, pngFrames } from "@/tools/engine/png";
+import { appWave } from "@/tools/engine/png/lights";
+import { sceneOf } from "@/tools/engine/scene-cmd";
+import { buildStream } from "@/src/engine/scene/stream";
+import * as content from "@/content/village/generated/index.node";
+
+const [n, light, use, period, out, mode, dxs, dys, swap] = process.argv.slice(2) as [
+  string, "day" | "night", string, string, string, string?, string?, string?, string?];
+const level = Number(n);
+const scene = sceneOf({ n: level, light, quality: "standard", day: 1 });
+const c = scene.layers.objects
+  .flatMap((e) => (e.kind === "building" ? (e.traits.effects ?? []) : []))
+  .find((x) => x.use === use);
+if (!c) throw new Error(`no ${use} at level ${level}`);
+// a trial: the worker moved by (dx, dy) art px, or another preset (facing the other way)
+const moved = c as { at: [number, number]; use: string };
+moved.at = [c.at[0] + Number(dxs ?? 0) / 8, c.at[1] + Number(dys ?? 0) / 8];
+if (swap) moved.use = swap;
+// a trial size: RIG_SCALE=1.5 draws this rig's preset (both facings) that much larger
+if (process.env.RIG_SCALE) {
+  const presets = content.effectsConfig() as Record<string, { scale?: number }>;
+  for (const k of [moved.use, moved.use.replace(/\.left$/, ""), `${moved.use.replace(/\.left$/, "")}.left`])
+    if (presets[k]) presets[k].scale = Number(process.env.RIG_SCALE);
+}
+const plan = appWave(level, light, 1, 0);
+const water = buildStream(content.waterConfig());
+const film = (half: number, up: number, down: number, scale: number, step: number, span: number, file: string) => {
+  const bounds = { x: c.at[0] - half, y: c.at[1] - up, w: 2 * half, h: up + down };
+  const input = {
+    light, ground: [], stream: [], roads: [], level, plan, scale, t: plan.startMs,
+    flow: water.spine, flowVeil: water.stream.band,
+    scene: { ...scene, bounds },
+  };
+  const times = Array.from({ length: Math.floor(span / step) + 1 }, (_, k) => k * step);
+  const frames = pngFrames(input as Parameters<typeof pngFrames>[0], times.map((t) => plan.startMs + t));
+  fs.writeFileSync(file, encodeRaster(contactSheet(frames, times.map(String))));
+};
+const p = Number(period);
+if (mode === "still") film(70, 80, 30, 3, 1000, 2000, `${out}-still.png`);
+else {
+  film(34, 80, 8, 4, 100, 2 * p, `${out}-zoom.png`);
+  film(60, 95, 30, 1.43, 200, p, `${out}-phone.png`);
+}
+console.log(out);

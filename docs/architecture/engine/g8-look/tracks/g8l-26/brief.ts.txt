@@ -1,0 +1,40 @@
+// G8L-26: one line per configuration: the uncapped zoom that frames every building whole at each level, the
+// monument's centre against the axis and its top against the frame's at 12, the arena's air at 9, and each cover over
+// 15 % (monument counted) at the levels given. Run: npx tsx <this file> coverLevels id=gx,gy ... [monument=gx,gy]
+import { coverOf, frameOf, sceneAt, viewOf } from "./try";
+
+const [lv = "3,6,9,10,12", ...rest] = process.argv.slice(2);
+const view = viewOf(
+  Object.fromEntries(
+    rest.map((a) => {
+      const [id, c] = a.split("=");
+      return [id, (c ?? "").split(",").map(Number) as [number, number]];
+    }),
+  ),
+);
+const zs: string[] = [];
+let note = "";
+for (let n = 1; n <= 12; n++) {
+  const s = sceneAt(n, view);
+  const f = frameOf(s);
+  zs.push(f.cam.zoom.toFixed(3));
+  if (n === 1) {
+    const fire = f.bs.find((b) => b.id === "campfire");
+    if (fire)
+      note += ` fire ${(((fire.x + fire.w / 2 - f.x0) / (f.x1 - f.x0)) * 100).toFixed(0)}%x${(((fire.y + fire.h / 2 - f.y0) / (f.y1 - f.y0)) * 100).toFixed(0)}%`;
+  }
+  if (n === 9) {
+    const a = f.bs.find((b) => b.id === "champion_arena");
+    note += ` arenaAir ${a ? (a.y - f.y0).toFixed(0) : "-"}`;
+  }
+  if (n === 12) {
+    const m = s.layers.objects.find((e) => e.id.includes("piece_monument"));
+    if (m) note += ` mon cx ${(m.pose.x + m.pose.w / 2 - (f.x0 + f.x1) / 2).toFixed(0)} top ${(m.pose.y - f.y0).toFixed(0)}`;
+  }
+}
+const cov: string[] = [];
+for (const n of lv.split(",").map(Number)) {
+  const c = coverOf(sceneAt(n, view)).filter(([id, v]) => v > 0.15 || (id.includes("monument") && v > 0.03));
+  if (c.length) cov.push(`L${n} ${c.map(([id, v, by]) => `${id.replace(/@.*/, "")} ${(v * 100).toFixed(1)} (${by})`).join(", ")}`);
+}
+process.stdout.write(`z ${zs.join(" ")}${note}\n  ${cov.join("\n  ") || "cover ok"}\n`);

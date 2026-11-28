@@ -1,0 +1,96 @@
+{
+  "wave": 0,
+  "startMs": 1000,
+  "party": false,
+  "walkers": ["trader:smith"],
+  "ends": {},
+  "effectsOn": [],
+  "actors": [
+    {
+      "id": "trader:smith",
+      "kind": "trader",
+      "configId": "smith",
+      "segments": [
+        {
+          "state": "act",
+          "from": [100, 100],
+          "to": [100, 100],
+          "t0": 0,
+          "durationMs": 1000,
+          "rank": 1,
+          "rankFrom": 0
+        },
+        {
+          "state": "walk",
+          "from": [100, 100],
+          "to": [100, 40],
+          "t0": 1000,
+          "durationMs": 2000,
+          "rank": 0,
+          "rankFrom": 880
+        },
+        {
+          "state": "walk",
+          "from": [100, 40],
+          "to": [160, 100],
+          "t0": 3000,
+          "durationMs": 2000,
+          "rank": 1,
+          "rankFrom": 2880
+        }
+      ],
+      "steps": []
+    },
+    {
+      "id": "animal:hen@1,1",
+      "kind": "animal",
+      "configId": "hen",
+      "segments": [
+        {
+          "state": "act",
+          "from": [-100, 60],
+          "to": [-100, 60],
+          "t0": 0,
+          "durationMs": 14000,
+          "rank": 1,
+          "rankFrom": 0
+        }
+      ],
+      "steps": []
+    },
+    {
+      "id": "air:birds@0,0",
+      "kind": "air",
+      "configId": "birds",
+      "segments": [
+        {
+          "state": "act",
+          "from": [-80, -30],
+          "to": [-80, -30],
+          "t0": 0,
+          "durationMs": 14000,
+          "rank": null,
+          "rankFrom": 0
+        }
+      ],
+      "steps": []
+    },
+    {
+      "id": "air:fireflies@0,0",
+      "kind": "air",
+      "configId": "fireflies",
+      "segments": [
+        {
+          "state": "act",
+          "from": [20, -30],
+          "to": [20, -30],
+          "t0": 0,
+          "durationMs": 14000,
+          "rank": null,
+          "rankFrom": 0
+        }
+      ],
+      "steps": []
+    }
+  ]
+}

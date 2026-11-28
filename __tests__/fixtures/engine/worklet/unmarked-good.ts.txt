@@ -1,0 +1,15 @@
+import { useAnimatedStyle } from "react-native-reanimated";
+
+const scale = (t: number) => {
+  "worklet";
+  return t * 2;
+};
+
+function shift(t: number) {
+  "worklet";
+  return scale(t) + 1;
+}
+
+export function useX(t: { value: number }) {
+  return useAnimatedStyle(() => ({ opacity: shift(t.value), left: Math.floor(t.value) }));
+}

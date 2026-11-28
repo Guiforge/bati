@@ -31,6 +31,7 @@
     "expo-localization": "~58.0.5",
     "expo-network": "~58.0.5",
     "expo-router": "~58.0.32",
+    "expo-screen-orientation": "~58.0.4",
     "expo-secure-store": "~58.0.3",
     "expo-sharing": "~58.0.23",
     "expo-splash-screen": "~58.0.14",
@@ -61,6 +62,7 @@
     "@biomejs/biome": "^2.6.4",
     "@j178/prek": "^0.5.9",
     "@react-native/jest-preset": "^0.88.1",
+    "@tamagui/animations-css": "3.1.10",
     "@testing-library/react-native": "^14.1.0",
     "@types/better-sqlite3": "^9.6.0",
     "@types/jest": "30.0.0",
@@ -76,13 +78,16 @@
     "jest": "30.5.2",
     "jest-expo": "~58.0.15",
     "knip": "^6.44.1",
-    "typescript": "~7.0.2"
+    "tsx": "4.23.15",
+    "typescript": "~7.0.2",
+    "zod": "4.6.7"
   },
   "jest": {
     "maxWorkers": 6,
     "workerIdleMemoryLimit": "1GB",
     "moduleNameMapper": {
       "^@/assets/(.+\\.(?:webp|png|jpe?g|wav))$": "<rootDir>/node_modules/.cache/jest-asset-stubs/$1.json",
+      "^\\.\\./\\.\\./\\.\\./content/village/generated/index\\.app$": "<rootDir>/content/village/generated/index.dev",
       "^@/(.*)$": "<rootDir>/$1"
     },
     "preset": "jest-expo",
@@ -104,6 +109,7 @@
     ],
     "collectCoverageFrom": [
       "**/*.{ts,tsx}",
+      "!scripts/**",
       "!**/node_modules/**",
       "!**/.claude/**",
       "!test/**",
@@ -116,7 +122,8 @@
       "!drizzle.config.ts",
       "!tamagui.config.ts",
       "!db/schema.ts",
-      "!jest.setup.ts"
+      "!jest.setup.ts",
+      "!content/village/generated/**"
     ],
     "coverageReporters": [
       "text",
@@ -164,6 +171,22 @@
         "lines": 93,
         "branches": 75,
         "functions": 88
+      },
+      "./src/engine/": {
+        "lines": 100,
+        "branches": 87,
+        "functions": 100
+      },
+      "./src/village/": {
+        "statements": 100,
+        "lines": 100,
+        "branches": 99,
+        "functions": 100
+      },
+      "./tools/engine/": {
+        "lines": 97,
+        "branches": 88,
+        "functions": 100
       }
     },
     "setupFilesAfterEnv": [
@@ -175,13 +198,17 @@
   "name": "bati",
   "private": true,
   "scripts": {
+    "harness": "node tools/harness/run.mjs",
     "android": "expo run:android",
-    "android:release": "cd android && ./gradlew installRelease -PbatiLocalId=.perf -PreactNativeArchitectures=arm64-v8a",
+    "android:release": "cd android && BATI_CONTENT=dev ./gradlew :app:createBundleReleaseJsAndAssets --rerun installRelease -PbatiLocalId=.perf -PreactNativeArchitectures=arm64-v8a",
     "audit:shots": "bash scripts/audit-shots.sh",
     "check": "biome check --write --error-on-warnings . && npx tsc -p tsconfig.json --noEmit",
+    "content": "tsx tools/engine/content-main.ts",
+    "content:bake": "tsx tools/engine/bake-ground-main.ts",
     "db:generate": "npx drizzle-kit generate",
     "db:push": "npx drizzle-kit push",
     "deadcode": "knip",
+    "engine": "tsx tools/engine/cli.ts",
     "format": "biome check --write .",
     "ios": "expo run:ios",
     "licenses": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/generate-licenses.mjs",
@@ -190,11 +217,16 @@
     "postinstall": "node scripts/strip-play-services.mjs",
     "prepare": "prek install",
     "release": "bash scripts/release.sh",
+    "atelier:live": "scripts/atelier/live.sh",
+    "atelier:setup": "npm ci --prefix tools/atelier --ignore-scripts --no-audit --no-fund",
+    "render:setup": "npm ci --prefix tools/render --ignore-scripts --no-audit --no-fund",
     "screenshots": "bash scripts/screenshots.sh",
     "start": "expo start",
     "test": "jest",
     "test:quick": "jest --onlyChanged",
     "test:watch": "jest --watch",
+    "test:changed": "jest --changedSince=\"$(git rev-parse -q --verify '@{u}' || echo origin/main)\"",
+    "test:fast": "jest --maxWorkers=50%",
     "web": "expo start --web"
   },
   "allowScripts": {

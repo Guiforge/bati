@@ -1,0 +1,24 @@
+{
+  "model": "flux-3-image-klein",
+  "provider": "Black Forest Labs (direct API)",
+  "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
+  "signed_original": {
+    "file": "c722f29ea6d74c52.png",
+    "sha256": "c722f29ea6d74c52f3cc9da22c1fd111cd76ab622ba84b235cc44c22775e1297"
+  },
+  "prompt": "Image 1 is a painted top-down isometric village ground with flat light-brown bands and a grey checkered square laid on it. Image 2 shows the painting style to copy: hand-painted grass in olive and warm green with small tufts, tiny wildflowers, patches of bare earth and small pebbles, drawn with fine dark ink marks. The bands are dirt roads of different importance: paint each one as a packed light earth path like the path in image 2, with faint cart ruts on the widest ones, pebbles along the sides and grass tufts biting into the edges; the narrow ones are trodden footpaths that thin out toward their ends. Follow exactly the same lines and widths as the bands of image 1, with the same curves and the same ends. The grey checkered square becomes uneven worn cobblestones with earth in the joints, the same shape and size. Keep everything else in image 1 exactly as it is: the grass, the stream, the hedges, the plain, every colour and every shape in the same place, with the same framing.",
+  "seed": 1125611281,
+  "width": 1712,
+  "height": 1760,
+  "generated": "2026-11-24",
+  "references": [
+    {
+      "path": "roads-on-ground.png",
+      "sha256": "4677845f1555bcbfac251f0fdd877f9d879b8800d599f3bc14d8cb3e42b3a0e6"
+    },
+    {
+      "path": "farm-ref.png",
+      "sha256": "2a70601a55e575e95daa4752f134d55daff5bdd680a318289cbff2e0c8d79686"
+    }
+  ]
+}

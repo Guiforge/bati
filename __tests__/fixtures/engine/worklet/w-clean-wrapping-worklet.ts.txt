@@ -1,0 +1,8 @@
+export function make(n: number) {
+  const xs = [n];
+  const f = (a: number) => {
+    "worklet";
+    return a + 1;
+  };
+  return { xs, f, label: `n${n}` };
+}

@@ -1,0 +1,18 @@
+// G8L-85: engine-cover's assertion (CEILING 0.187) outside jest, in state max and hero, all twelve levels, plus the
+// farm, barn, fountain, keep and quarry (hidden %, and what each hides). Copy under tools/engine/ to run.
+import { coverAt } from "@/tools/engine/cover";
+const CEILING = 0.187;
+const PICK = /farm|barn|fountain|keep|quarry|windmill/;
+let bad = 0;
+for (const state of ["max", "hero"] as const) {
+  for (let level = 1; level <= 12; level++) {
+    const all = Object.entries(coverAt(level, { state }));
+    const over = all.filter(([, c]) => c.hidden > CEILING).map(([id, c]) => `${id} ${(c.hidden * 100).toFixed(1)}%`);
+    const worst = all.reduce((a, b) => (b[1].hidden > a[1].hidden ? b : a));
+    const ok = all.length >= 5 && all.every(([, c]) => c.px > 0) && over.length === 0;
+    if (!ok) bad++;
+    const pick = all.filter(([id]) => PICK.test(id)).map(([id, c]) => `${id.replace("building:", "")} ${(c.hidden * 100).toFixed(1)}`).join(" | ");
+    console.log(state, level, ok ? "ok" : "FAIL", `worst ${worst[0].replace("building:", "")} ${(worst[1].hidden * 100).toFixed(1)}%`, over.join(", "), "|", pick);
+  }
+}
+process.exit(bad ? 1 : 0);

@@ -1,0 +1,16 @@
+// G8L-26: per level, each building's painted box (map dp), the monument pieces' poses, and the opening camera.
+// Run: npx tsx <this file> level
+import * as content from "@/content/village/generated/index.node";
+import { frameScene, openingBox } from "@/src/engine/core/camera";
+import { APP_BAND, PHONE_AREA } from "@/tools/engine/png/resolve";
+import { sceneOf } from "@/tools/engine/scene-cmd";
+
+const n = Number(process.argv[2] ?? 12);
+const s = sceneOf({ n, light: "day", quality: "standard", day: 1 });
+const cam = frameScene(openingBox(s), PHONE_AREA, content.mapMeta.zoom, APP_BAND);
+process.stdout.write(`L${n} cam x ${cam.x.toFixed(1)} y ${cam.y.toFixed(1)} zoom ${cam.zoom.toFixed(3)} opening ${JSON.stringify(openingBox(s))}\n`);
+for (const e of s.layers.objects) {
+  if (e.kind !== "building" && !e.id.includes("monument")) continue;
+  const p = e.pose;
+  process.stdout.write(`${e.id} x ${p.x.toFixed(0)}..${(p.x + p.w).toFixed(0)} y ${p.y.toFixed(0)}..${(p.y + p.h).toFixed(0)} cx ${(p.x + p.w / 2 - cam.x).toFixed(0)}\n`);
+}

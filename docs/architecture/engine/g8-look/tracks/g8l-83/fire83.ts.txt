@@ -1,0 +1,12 @@
+// G8L-83: prints, per level given, the campfire's emitters (map dp) of the max night scene, as JSON lines. Copy to the
+// worktree root as fire83.ts and run `npx tsx fire83.ts 2 6 12`.
+import { emittersOf } from "@/tools/engine/night-light";
+import { sceneOf } from "@/tools/engine/scene-cmd";
+for (const a of process.argv.slice(2)) {
+  const n = Number(a);
+  const s = sceneOf({ n, light: "night", quality: "standard", day: 1, state: "max" });
+  const em = emittersOf(Object.values(s.layers).flat());
+  const fire = em.filter((e) => e.src.includes("campfire"));
+  const top = fire.reduce((b, e) => (e.p * e.r > b.p * b.r ? e : b), fire[0]!);
+  console.log(JSON.stringify({ n, x: top.x, y: top.y, r: top.r, srcs: [...new Set(em.map((e) => e.src))].length, fire: fire.map((e) => [Math.round(e.x), Math.round(e.y), e.r, +e.p.toFixed(2)]) }));
+}

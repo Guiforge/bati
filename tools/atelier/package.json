@@ -1,0 +1,8 @@
+{
+  "name": "bati-atelier",
+  "private": true,
+  "description": "Playwright for the web atelier (scripts/atelier/atelier.js), kept out of the root lockfile so F-Droid's npm ci never installs it (SPEC.md, Dev tools out of F-Droid's install). Pinned to gstack's copy so the Chromium cached under ~/.cache/ms-playwright still matches.",
+  "dependencies": {
+    "playwright-core": "1.65.0"
+  }
+}

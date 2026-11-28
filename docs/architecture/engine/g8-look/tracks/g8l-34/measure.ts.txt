@@ -1,0 +1,71 @@
+// G8L-34: per level, the opening frame the app computes and what it shows in the band the scrims leave clear.
+// Run from the repo root: cp this file to .cache/tmp/measure.ts, then npx tsx .cache/tmp/measure.ts [--json]
+import * as content from "@/content/village/generated/index.node";
+import { frameScene, openingBox } from "@/src/engine/core/camera";
+import { APP_BAND, PHONE_AREA } from "@/tools/engine/png/resolve";
+import { sceneOf } from "@/tools/engine/scene-cmd";
+
+type Box = { id: string; x: number; y: number; w: number; h: number };
+const W = PHONE_AREA.w;
+const [bt, bb] = [APP_BAND.top, PHONE_AREA.h - APP_BAND.bottom];
+const unlock = content.mapAt(12).layout.steps as Record<string, number>;
+const rows = [];
+for (let n = 1; n <= 12; n++) {
+  const s = sceneOf({ n, light: "day", quality: "standard", day: 1, state: "max" });
+  const bs: Box[] = s.layers.objects
+    .filter((e) => e.kind === "building")
+    .map((e) => {
+      const key = e.traits.tap ?? e.slot.find((p) => p.part === "body")?.visual;
+      const o = key ? content.buildingOf(e.configId).opaque?.[key] : undefined;
+      const p = e.pose;
+      const u = o ? p.w / o[4] : 0;
+      const b = o
+        ? { x: p.x + o[0] * u, y: p.y + o[1] * u, w: (o[2] - o[0]) * u, h: (o[3] - o[1]) * u }
+        : p;
+      return { id: e.configId, ...b };
+    });
+  const f = frameScene(openingBox(s), PHONE_AREA, content.mapMeta.zoom, APP_BAND);
+  const sc = (b: Box) => ({
+    l: W / 2 + (b.x - f.x) * f.zoom,
+    r: W / 2 + (b.x + b.w - f.x) * f.zoom,
+    t: PHONE_AREA.h / 2 + (b.y - f.y) * f.zoom,
+    b: PHONE_AREA.h / 2 + (b.y + b.h - f.y) * f.zoom,
+  });
+  const whole = (b: Box) => {
+    const q = sc(b);
+    return q.l >= 0 && q.r <= W && q.t >= bt && q.b <= bb;
+  };
+  // the level's earnings: the buildings it unlocks, else the landmarks standing (a monument stage at 10 to 12)
+  const marks = content.mapMeta.zoom.landmarks ?? [];
+  const fresh = bs.filter((b) => unlock[b.id] === n);
+  const newest =
+    fresh.length > 0
+      ? fresh
+      : s.layers.objects
+          .filter((e) => e.kind === "decor" && marks.includes(e.configId))
+          .map((e) => ({ id: e.configId, ...e.pose }));
+  // the band's rows no trophy's painted box crosses on screen: a strip of land with no village on it
+  let empty = 0;
+  for (let y = bt; y < bb; y++)
+    if (
+      !bs.some((b) => {
+        const q = sc(b);
+        return q.t <= y + 0.5 && q.b >= y + 0.5 && q.r > 0 && q.l < W;
+      })
+    )
+      empty++;
+  rows.push({
+    n,
+    zoom: +f.zoom.toFixed(3),
+    whole: bs.filter(whole).length,
+    earned: bs.length,
+    minSide: Math.round(Math.min(...bs.map((b) => Math.min(b.w, b.h) * f.zoom))),
+    smallest: bs.reduce((a, b) => (Math.min(b.w, b.h) < Math.min(a.w, a.h) ? b : a)).id,
+    newest: newest.map((b) => `${b.id}${whole(b) ? "" : " (cut)"}`).join(", "),
+    newestWhole: newest.every(whole),
+    emptyBand: +((100 * empty) / (bb - bt)).toFixed(1),
+    off: bs.filter((b) => !whole(b)).map((b) => b.id),
+  });
+}
+if (process.argv.includes("--json")) console.log(JSON.stringify(rows));
+else for (const r of rows) console.log(JSON.stringify(r));

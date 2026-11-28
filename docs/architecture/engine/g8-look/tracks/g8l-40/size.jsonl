@@ -1,0 +1,9 @@
+{"level":"10","factor":"1.00","scale":1.7784,"monumentHidden":8.9,"by":{"building:fountain":0.018,"building:high_road":0.071},"hides":{"heroes_hall":[2.7,14.3],"well":[1.8,1.9]}}
+{"level":"10","factor":"1.30","scale":2.3119,"monumentHidden":12.8,"by":{"building:fountain":0.046,"building:high_road":0.082},"hides":{"heroes_hall":[7.3,20.1],"forge":[7.1,17.6]}}
+{"level":"10","factor":"1.50","scale":2.6676,"monumentHidden":16.4,"by":{"building:fountain":0.06,"building:armory":0.019,"building:high_road":0.085},"hides":{"archery_range":[2.9,19.1],"heroes_hall":[10.6,23.1],"well":[1.4,1.5],"forge":[15.9,26.4]}}
+{"level":"11","factor":"1.00","scale":1.7784,"monumentHidden":6.2,"by":{"building:high_road":0.061},"hides":{"heroes_hall":[8,17.6],"well":[13.3,13.5]}}
+{"level":"11","factor":"1.30","scale":2.3119,"monumentHidden":8.1,"by":{"building:high_road":0.067},"hides":{"heroes_hall":[27.3,33.7],"well":[26.4,26.6],"forge":[6.1,16.7]}}
+{"level":"11","factor":"1.50","scale":2.6676,"monumentHidden":11,"by":{"building:fountain":0.014,"building:high_road":0.067,"wall:castle_wall@17,13":0.013},"hides":{"training_dummy":[1.5,14.2],"archery_range":[4.8,20.6],"heroes_hall":[42.2,47.8],"well":[29.8,29.9],"forge":[11.6,22.2]}}
+{"level":"12","factor":"1.00","scale":1.7784,"monumentHidden":6.9,"by":{"building:fountain":0.013,"building:high_road":0.056},"hides":{"heroes_hall":[6,17.6],"well":[8,8.1]}}
+{"level":"12","factor":"1.30","scale":2.3119,"monumentHidden":10.3,"by":{"building:fountain":0.036,"building:high_road":0.064},"hides":{"heroes_hall":[23.7,32.5],"well":[15.4,15.5],"forge":[6.8,17.4]}}
+{"level":"12","factor":"1.50","scale":2.6676,"monumentHidden":13.7,"by":{"building:fountain":0.045,"building:high_road":0.066},"hides":{"training_dummy":[1.7,14.4],"heroes_hall":[39.4,45.9],"well":[18.8,19],"forge":[13,23.5]}}

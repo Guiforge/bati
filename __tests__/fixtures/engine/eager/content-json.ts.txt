@@ -1,0 +1,5 @@
+// @file components/village/engine/VillageMap.tsx
+import forge from "@/content/village/buildings/forge/building.json";
+export const id = forge.id;
+// @file content/village/buildings/forge/building.json
+{ "id": "forge" }

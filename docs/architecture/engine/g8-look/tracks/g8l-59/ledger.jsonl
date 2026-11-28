@@ -1,0 +1,8 @@
+{"model": "gpt-image-2.6-sunburst", "size": "1792x832", "quality": "high", "complexity": "medium", "dollars": 0.0497, "out": "well_c0.png", "seconds": 24, "error": null}
+{"model": "gpt-image-2.6-sunburst", "size": "1792x832", "quality": "high", "complexity": "medium", "dollars": 0.0497, "out": "well_c1.png", "seconds": 24, "error": null}
+{"model": "gpt-image-2.6-sunburst", "size": "1792x832", "quality": "high", "complexity": "medium", "dollars": 0.0567, "out": "campfire_c1.png", "seconds": 22, "error": null}
+{"model": "gpt-image-2.6-sunburst", "size": "1792x832", "quality": "high", "complexity": "medium", "dollars": 0.0567, "out": "campfire_c0.png", "seconds": 25, "error": null}
+{"model": "gpt-image-2.6-sunburst", "size": "1792x832", "quality": "high", "complexity": "medium", "dollars": 0.0496, "out": "fountain_c0.png", "seconds": 28, "error": null}
+{"model": "gpt-image-2.6-sunburst", "size": "1792x832", "quality": "high", "complexity": "medium", "dollars": 0.0496, "out": "fountain_c1.png", "seconds": 24, "error": null}
+{"model": "gpt-image-2.6-sunburst", "size": "1728x1024", "quality": "high", "complexity": "medium", "dollars": 0.0611, "out": "monument_c0.png", "seconds": 28, "error": null}
+{"model": "gpt-image-2.6-sunburst", "size": "1728x1024", "quality": "high", "complexity": "medium", "dollars": 0.0612, "out": "monument_c1.png", "seconds": 28, "error": null}

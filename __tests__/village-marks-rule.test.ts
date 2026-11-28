@@ -1,0 +1,106 @@
+// G8L-90: the rules of the rank marks: who wears the opening's roof coins, a coin's colour on any ladder; G8L-93: its
+// figure, and the paintings a coin keeps off.
+import { bestOf } from "@/components/village/training";
+import { coinFigure, markOf, numeralSize, paintedAt } from "@/src/engine/scene/overlay";
+import { diamondPose } from "@/src/engine/scene/poses";
+import type { Entity } from "@/src/engine/scene/types";
+
+describe("bestOf, the roof coins' order", () => {
+  test("higher rank first, then the fixed order: trained buildings before starters", () => {
+    expect(
+      bestOf({ tent: 5, druid_grove: 5, windmill: 5, farm: 6, quarry: 4 }).slice(0, 3),
+    ).toEqual(["farm", "windmill", "druid_grove"]);
+  });
+
+  test("only ten-rank buildings once three stand, every ladder before that (level 1)", () => {
+    expect(bestOf({ fountain: 3, heroes_hall: 5, tent: 2, farm: 2, well: 2 })).toEqual([
+      "well",
+      "farm",
+      "tent",
+    ]);
+    // two ten-rank buildings: the deeds fill in, deeds before starters
+    expect(bestOf({ heroes_hall: 1, tent: 1, training_dummy: 1 })).toEqual([
+      "heroes_hall",
+      "tent",
+      "training_dummy",
+    ]);
+  });
+
+  test("a building held last keeps its coin while it is still tied for third", () => {
+    // quarry comes before windmill in the fixed order, yet the windmill was shown and is still tied
+    const ranks = { well: 7, farm: 7, quarry: 6, windmill: 6 };
+    expect(bestOf(ranks).slice(0, 3)).toEqual(["well", "farm", "quarry"]);
+    expect(bestOf(ranks, ["windmill", "well", "farm"]).slice(0, 3)).toEqual([
+      "well",
+      "farm",
+      "windmill",
+    ]);
+    // overtaken, it gives way
+    expect(bestOf({ ...ranks, quarry: 7 }, ["windmill", "well", "farm"]).slice(0, 3)).toEqual([
+      "well",
+      "farm",
+      "quarry",
+    ]);
+  });
+
+  test("the heart and the unbuilt wear none", () => {
+    expect(bestOf({ campfire: 9, tent: 1, forge: 0 })).toEqual(["tent"]);
+  });
+});
+
+describe("markOf, one colour rule for every ladder", () => {
+  test.each([
+    // [rank, gold from, ceiling, gold, laurel]: G8L-93, the laurel on every completed ladder, plain gold only at 9 of 10
+    [8, 9, 10, false, false],
+    [9, 9, 10, true, false],
+    [10, 9, 10, true, true],
+    [4, 5, 5, false, false],
+    [5, 5, 5, true, true],
+    [2, 3, 3, false, false],
+    [3, 3, 3, true, true],
+  ])("rank %i, last painting from %i, ceiling %i", (rank, goldFrom, ceiling, gold, top) => {
+    expect(markOf(rank, goldFrom, ceiling)).toEqual({
+      rank,
+      gold,
+      top,
+      ...(ceiling < 10 && { of: ceiling }),
+    });
+  });
+
+  test("a short ladder's coin reads as a fraction in smaller figures, a ten-rank one its bare number", () => {
+    const d = 18;
+    expect(coinFigure(markOf(2, 3, 3), d).text).toBe("2/3");
+    expect(coinFigure(markOf(5, 5, 5), d).text).toBe("5/5");
+    expect(coinFigure(markOf(9, 9, 10), d)).toEqual({ text: "9", size: numeralSize(9, d) });
+    expect(coinFigure(markOf(2, 3, 3), d).size).toBeLessThan(numeralSize(10, d));
+  });
+});
+
+describe("paintedAt, what a rank coin keeps off (G8L-93)", () => {
+  // a wall stretch on cell (0, 0) whose art rises 40 dp above its diamond's top
+  const footprint = { corner: [0, 0], size: [1, 1] } as const;
+  const d = diamondPose(footprint);
+  const wall = {
+    id: "wall:castle_wall@0,0",
+    kind: "wall",
+    footprint,
+    pose: { x: d.x, y: d.y - 40, w: d.w, h: d.h + 40 },
+    configId: "castle_wall",
+    slot: [{ part: "body", visual: "grand_run_gx" }],
+    traits: {},
+  } as unknown as Entity;
+  const [cx, cy] = [d.x + d.w / 2, d.y + d.h / 2];
+
+  test("a wall stretch is its cell swept up to its art's top", () => {
+    expect(paintedAt([wall], undefined, cx, cy)).toBe(true);
+    expect(paintedAt([wall], undefined, cx, d.y - 30)).toBe(true);
+    expect(paintedAt([wall], undefined, cx, d.y - 45)).toBe(false);
+    // below the diamond's front corner, and off its side
+    expect(paintedAt([wall], undefined, cx, d.y + d.h + 2)).toBe(false);
+    expect(paintedAt([wall], undefined, d.x - 2, cy)).toBe(false);
+  });
+
+  test("a building without a stage mask covers nothing", () => {
+    expect(paintedAt([{ ...wall, kind: "building" } as Entity], undefined, cx, cy)).toBe(false);
+  });
+});

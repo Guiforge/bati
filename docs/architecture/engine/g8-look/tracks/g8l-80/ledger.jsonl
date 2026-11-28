@@ -1,0 +1,6 @@
+{"model": "gpt-image-2.6-sunburst", "size": "1024x1584", "quality": "high", "complexity": "low", "dollars": 0.054, "out": "s_brook_c0.png", "seconds": 21, "error": null}
+{"model": "gpt-image-2.6-sunburst", "size": "1536x1552", "quality": "high", "complexity": "low", "dollars": 0.0892, "out": "gravel_c0.png", "seconds": 31, "error": null}
+{"model": "gpt-image-2.6-sunburst", "size": "2048x1024", "quality": "high", "complexity": "low", "dollars": 0.0485, "out": "s_hay_c0.png", "seconds": 20, "error": null}
+{"model": "gpt-image-2.6-sunburst", "size": "1536x976", "quality": "high", "complexity": "low", "dollars": 0.0519, "out": "s_market_c0.png", "seconds": 21, "error": null}
+{"model": "gpt-image-2.6-sunburst", "size": "2112x896", "quality": "high", "complexity": "low", "dollars": 0.0414, "out": "s_orchard_c0.png", "seconds": 17, "error": null}
+{"model": "gpt-image-2.6-sunburst", "size": "1024x1376", "quality": "high", "complexity": "low", "dollars": 0.0567, "out": "s_plots_c0.png", "seconds": 23, "error": null}

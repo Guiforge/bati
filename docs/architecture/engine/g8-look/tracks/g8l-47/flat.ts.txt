@@ -1,0 +1,78 @@
+// G8L-47: a level's whole ground area as the bake draws it before the cast shadows and the heart grade (code fills,
+// the painted layers on disk, the calm), as an RGBA png at the ground's 4 px per dp, plus its masks as grey PGMs at
+// the same size: earth (road_earth), stones (road_stones), paving (road_paving), stream (every stream paint), lawn.
+// PLAZA=0 draws it as the owner wants it from now on: no plaza.webp, the paving square left to the grass.
+//   copy to flat.ts, then npx tsx docs/architecture/engine/g8-look/tracks/g8l-47/flat.ts <level> <outdir>
+import { execFileSync } from "node:child_process";
+import fs from "node:fs";
+import path from "node:path";
+import { groundAt } from "@/content/village/generated/ground";
+import { islandShare } from "@/tools/engine/cast-shadows";
+import { CALM, calm } from "@/tools/engine/decor-recede";
+import { groundPngInput } from "@/tools/engine/generate-ground-raster";
+import { loadGroundPaint, paintGround, paintLayers } from "@/tools/engine/ground-paint";
+import { drawScene, fillMask, flatten } from "@/tools/engine/png/draw";
+
+const RENDER_DIR = path.resolve("tools/render");
+const [n, dir] = process.argv.slice(2);
+const level = Number(n);
+const area = groundAt(level).area;
+const spec = loadGroundPaint();
+const noPlaza = process.env.PLAZA === "0";
+const paint = noPlaza
+  ? { ...spec, day: spec.day.filter((e) => e.source !== "plaza.webp") }
+  : spec;
+const input = groundPngInput(level, "day", area);
+if (noPlaza) input.roads = (input.roads ?? []).filter((p) => p.key !== "road_paving");
+const r = drawScene(input, JSON.parse.bind(null, "null") as () => null);
+const k = input.scale ?? 1;
+const cache = path.join(process.env.ENGINE_CACHE ?? ".cache", "ground-paint");
+paintGround(r, input, paintLayers(paint, level, "day", RENDER_DIR, cache));
+const share = islandShare(level);
+const { grass, back } = CALM;
+calm(r.data, r.w, r.h, (px, py) => {
+  const s = share(area.x + (px + 0.5) / k, area.y + (py + 0.5) / k);
+  return {
+    detail: back.detail + (grass.detail - back.detail) * s,
+    sat: back.sat + (grass.sat - back.sat) * s,
+    lift: back.lift + (grass.lift - back.lift) * s,
+  };
+});
+const out = path.join(dir, `f${level}`);
+const head = Buffer.alloc(8);
+head.writeUInt32BE(r.w, 0);
+head.writeUInt32BE(r.h, 4);
+fs.writeFileSync(`${out}.rgba`, Buffer.concat([head, Buffer.from(r.data)]));
+execFileSync("python3", [
+  "-I",
+  "-c",
+  "import sys; from PIL import Image; b=open(sys.argv[1],'rb').read(); w=int.from_bytes(b[:4],'big'); h=int.from_bytes(b[4:8],'big'); Image.frombytes('RGBA',(w,h),b[8:]).save(sys.argv[2])",
+  `${out}.rgba`,
+  `${out}.flat.png`,
+]);
+fs.rmSync(`${out}.rgba`);
+const pgm = (name: string, m: Uint8Array) =>
+  fs.writeFileSync(
+    `${out}.${name}.pgm`,
+    Buffer.concat([Buffer.from(`P5\n${r.w} ${r.h}\n255\n`), Buffer.from(m.map((v) => v * 255))]),
+  );
+const all = groundPngInput(level, "day", area);
+const ox = area.x * k;
+const oy = area.y * k;
+for (const [name, key] of [
+  ["earth", "road_earth"],
+  ["stones", "road_stones"],
+  ["paving", "road_paving"],
+] as const) {
+  const m = new Uint8Array(r.w * r.h);
+  for (const p of all.roads ?? [])
+    if (p.key === key && p.fill !== "none") fillMask(r.w, r.h, flatten(p.d, ox, oy, k), m);
+  pgm(name, m);
+}
+const s = new Uint8Array(r.w * r.h);
+for (const p of all.stream ?? []) fillMask(r.w, r.h, flatten(p.d, ox, oy, k), s);
+pgm("stream", s);
+const lawn = new Uint8Array(r.w * r.h);
+for (const t of all.ground) if (t.paints[0]) fillMask(r.w, r.h, flatten(t.paints[0].d, ox, oy, k), lawn);
+pgm("lawn", lawn);
+process.stdout.write(`${JSON.stringify({ level, area, w: r.w, h: r.h })}\n`);

@@ -1,0 +1,102 @@
+{
+  "bank": [
+    {
+      "opacity": 0.4,
+      "step": 0.2
+    },
+    {
+      "opacity": 0.75,
+      "step": 0.1
+    }
+  ],
+  "bridges": [[2, 2], [2, 10]],
+  "core": 0.08,
+  "reflections": {
+    "course": 0.15,
+    "delays": 5,
+    "guard": 0.5,
+    "length": 0.12,
+    "margin": 0.08
+  },
+  "step": 6,
+  "water": [
+    [2, -8],
+    [2, -7],
+    [2, -6],
+    [2, -5],
+    [2, -4],
+    [2, -3],
+    [2, -2],
+    [2, -1],
+    [2, 0],
+    [2, 1],
+    [2, 3],
+    [2, 4],
+    [2, 5],
+    [2, 6],
+    [2, 7],
+    [2, 8],
+    [2, 9],
+    [2, 11],
+    [2, 12],
+    [2, 13],
+    [2, 14],
+    [2, 15],
+    [2, 16],
+    [2, 17],
+    [2, 18],
+    [2, 19]
+  ],
+  "waterfalls": [],
+  "pieces": {
+    "bridge": {
+      "anchor": [256, 704],
+      "day": "assets/images/village/iso/pieces/eau_canal_pont.jour.webp",
+      "night": "assets/images/village/iso/pieces/eau_canal_pont.webp",
+      "production": true
+    },
+    "waterfall": {
+      "edge": {
+        "anchor": [256, 704],
+        "day": "assets/images/village/iso/pieces/eau_cascade_bord.webp",
+        "night": "assets/images/village/iso/pieces/eau_cascade_bord.webp",
+        "production": true
+      },
+      "fall": {
+        "anchor": [384, 384],
+        "day": "assets/images/village/iso/pieces/eau_cascade_chute.webp",
+        "night": "assets/images/village/iso/pieces/eau_cascade_chute.webp",
+        "production": true
+      }
+    }
+  },
+  "ribbon": {
+    "amplitude": 0.55,
+    "period": 9,
+    "half": 0.2,
+    "waver": 0.03,
+    "waverPeriod": 4.3,
+    "seed": 13,
+    "paintedHalf": 0.36,
+    "fade": 2
+  },
+  "onStream": ["decor:bosquet_b@2,-7", "decor:pecheur_1@2,11"],
+  "stream": {
+    "band": {
+      "day": "isoEauVive",
+      "night": "isoEauNuit"
+    },
+    "bank": {
+      "day": "isoTerreSombre",
+      "night": "isoTerreSombreNuit"
+    },
+    "core": {
+      "day": "isoEcumeVive",
+      "night": "isoEauNuitCoeur"
+    },
+    "coreOpacity": {
+      "day": 0.35,
+      "night": 1
+    }
+  }
+}

@@ -1,0 +1,11 @@
+export function block(n: number): number {
+  /* the directive still comes first */
+  "worklet";
+  return [n].length;
+}
+
+export function line(n: number): number {
+  // the directive still comes first
+  "worklet";
+  return [n].length;
+}

@@ -954,6 +954,8 @@ export const DEVICE_LOCAL_PREFERENCES = [
   "guidesSeen",
   "recentCameoLines",
   "comebackGreetedAfter",
+  // The village quality level is chosen for this phone; Android's device-to-device restore copies the database too, hence the device stamp inside it.
+  "villageQualityLevel",
   // Whether this phone seals its backups is this phone's choice (src/backupCipher.ts): imported,
   // declining a join left the phone locked, and a plaintext import quietly unset the wish that
   // keeps an Android-restored phone from writing plaintext. Android's own restore does not come
@@ -989,10 +991,48 @@ export const DEVICE_LOCAL_PREFERENCES = [
  */
 const DROPPED_ON_RESTORE = ["savedSession"] as const;
 
+// Written by db/village.ts claimStage/claimBases, only grow, never synced on purpose so a second
+// device replays the growth.
+const MAX_MERGED_ON_RESTORE = ["villageScenesPlayed", "villageUpgradeBases"] as const;
+
+function foldClaim(out: Record<string, number>, key: string, raw: string): void {
+  const v: unknown = JSON.parse(raw);
+  if (!v || typeof v !== "object" || Array.isArray(v)) throw new Error(`${key}: not an object`);
+  for (const [code, n] of Object.entries(v)) {
+    if (Number.isInteger(n) && n > 0) out[code] = Math.max(out[code] ?? 0, n);
+    else reportError("backup.keepDeviceSettings", new Error(`${key}.${code}: not a level`));
+  }
+}
+
+// Per code, the higher of this device's and the backup's; a malformed side, or a bad entry in one,
+// is reported and ignored. Both sides malformed leaves the backup's row as it was.
+async function mergeClaim(conn: IsolatedConnection, key: string): Promise<void> {
+  const out: Record<string, number> = {};
+  let found = false;
+  for (const schema of ["main", CANDIDATE]) {
+    const row = await conn.getFirstAsync<{ value: string }>(
+      `SELECT value FROM ${schema}.user_preferences WHERE key = ${sqlString(key)}`,
+    );
+    if (!row) continue;
+    try {
+      foldClaim(out, key, row.value);
+      found = true;
+    } catch (error) {
+      reportError("backup.keepDeviceSettings", error);
+    }
+  }
+  if (!found) return;
+  await conn.execAsync(
+    `INSERT INTO ${CANDIDATE}.user_preferences (key, value, updatedAt)
+       VALUES (${sqlString(key)}, ${sqlString(JSON.stringify(out))}, unixepoch())
+       ON CONFLICT(key) DO UPDATE SET value = excluded.value, updatedAt = excluded.updatedAt`,
+  );
+}
+
 /**
  * Rewrites a staged backup so its device-local preferences are this device's (theirs removed,
- * ours copied in) and an interrupted session is dropped. Runs on the staged file only, after
- * validation and before the swap.
+ * ours copied in), the village claims are the per-code max of both sides, and an interrupted
+ * session is dropped. Runs on the staged file only, after validation and before the swap.
  */
 export function keepDeviceSettings(stagedPath: string): Promise<void> {
   const kept = DEVICE_LOCAL_PREFERENCES.map(sqlString).join(", ");
@@ -1030,5 +1070,6 @@ export function keepDeviceSettings(stagedPath: string): Promise<void> {
          SELECT key, value, updatedAt FROM main.user_preferences WHERE key = 'customAvatar'
            AND NOT EXISTS (SELECT 1 FROM ${CANDIDATE}.user_preferences WHERE key = 'customAvatar')`,
     );
+    for (const key of MAX_MERGED_ON_RESTORE) await mergeClaim(conn, key);
   });
 }

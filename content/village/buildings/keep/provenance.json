@@ -1,0 +1,62 @@
+{
+  "content/village/buildings/keep/keep.jour.webp": {
+    "derived_from": "~/.cache/bati-art-loop/iso/g8l-75/keep_c1.png (image 1: candidate keep_c0's five cut stages, c0 painted over keep75.py's blockout, on magenta, image 2: castle_wall and forge mythic day side by side)",
+    "how": "G8L-75: the keep's five stages (7 a stone base under a timber platform, 9 a slate-roofed tower, 10 the full keep, 11 taller with a hoarding and a turret, 12 gilded with a plain standard and a beacon) in the village's hand and palette (docs/architecture/engine/g8-look/tracks/g8l-75/keep75.py, PROMPTS['keep'] for c0, then PROMPTS2['keep'] on c0's cut stages: gold tarnished, red greyed, the standard lengthened), keyed, base centred on the footprint, WebP q90. G8L-82: its cones, spire and orb graded from tan to warm brass with bright top-lit highlights under a feathered mask (docs/architecture/engine/g8-look/tracks/g8l-82/brass82.py), alpha and outline unchanged. G8L-85: the paved slab cut just below the tower's foot (it ran past the plot over the forest), the stones kept under the wall darkened, a soft contact shadow painted under the tower (docs/architecture/engine/g8-look/tracks/g8l-85/keep85.py, no model call). G8L-89: the gilt cones pulled to aged brass (docs/architecture/engine/g8-look/tracks/g8l-89/keep89.py, G8L-85's degild grade, no model call).",
+    "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0",
+    "model": "gpt-image-2.6-sunburst (OpenAI Images API)"
+  },
+  "content/village/buildings/keep/keep.nuit.webp": {
+    "derived_from": "~/.cache/bati-art-loop/iso/g8l-75/keep_c1.png (image 1: candidate keep_c0's five cut stages, c0 painted over keep75.py's blockout, on magenta, image 2: castle_wall and forge mythic day side by side)",
+    "how": "G8L-75: its night from the new day (g8l-68/keep68.py night): relight's rallumer, then warm light from each lit window and fire hand point (g8l-75/points75.json); alpha identical. G8L-82: rebuilt from the brass day. G8L-85: the paved slab cut just below the tower's foot (it ran past the plot over the forest), the stones kept under the wall darkened, a soft contact shadow painted under the tower (docs/architecture/engine/g8-look/tracks/g8l-85/keep85.py, no model call). G8L-89: the gilt cones pulled to aged brass (docs/architecture/engine/g8-look/tracks/g8l-89/keep89.py, G8L-85's degild grade, no model call).",
+    "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0",
+    "model": "gpt-image-2.6-sunburst (OpenAI Images API)"
+  },
+  "content/village/buildings/keep/keep_base.jour.webp": {
+    "derived_from": "~/.cache/bati-art-loop/iso/g8l-75/keep_c1.png (image 1: candidate keep_c0's five cut stages, c0 painted over keep75.py's blockout, on magenta, image 2: castle_wall and forge mythic day side by side)",
+    "how": "G8L-75: the keep's five stages (7 a stone base under a timber platform, 9 a slate-roofed tower, 10 the full keep, 11 taller with a hoarding and a turret, 12 gilded with a plain standard and a beacon) in the village's hand and palette (docs/architecture/engine/g8-look/tracks/g8l-75/keep75.py, PROMPTS['keep'] for c0, then PROMPTS2['keep'] on c0's cut stages: gold tarnished, red greyed, the standard lengthened), keyed, base centred on the footprint, WebP q90. G8L-85: the paved slab cut just below the tower's foot (it ran past the plot over the forest), the stones kept under the wall darkened, a soft contact shadow painted under the tower (docs/architecture/engine/g8-look/tracks/g8l-85/keep85.py, no model call).",
+    "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0",
+    "model": "gpt-image-2.6-sunburst (OpenAI Images API)"
+  },
+  "content/village/buildings/keep/keep_base.nuit.webp": {
+    "derived_from": "~/.cache/bati-art-loop/iso/g8l-75/keep_c1.png (image 1: candidate keep_c0's five cut stages, c0 painted over keep75.py's blockout, on magenta, image 2: castle_wall and forge mythic day side by side)",
+    "how": "G8L-75: its night from the new day (g8l-68/keep68.py night): relight's rallumer, then warm light from each lit window and fire hand point (g8l-75/points75.json); alpha identical. G8L-85: the paved slab cut just below the tower's foot (it ran past the plot over the forest), the stones kept under the wall darkened, a soft contact shadow painted under the tower (docs/architecture/engine/g8-look/tracks/g8l-85/keep85.py, no model call).",
+    "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0",
+    "model": "gpt-image-2.6-sunburst (OpenAI Images API)"
+  },
+  "content/village/buildings/keep/keep_full.jour.webp": {
+    "derived_from": "~/.cache/bati-art-loop/iso/g8l-75/keep_c1.png (image 1: candidate keep_c0's five cut stages, c0 painted over keep75.py's blockout, on magenta, image 2: castle_wall and forge mythic day side by side)",
+    "how": "G8L-75: the keep's five stages (7 a stone base under a timber platform, 9 a slate-roofed tower, 10 the full keep, 11 taller with a hoarding and a turret, 12 gilded with a plain standard and a beacon) in the village's hand and palette (docs/architecture/engine/g8-look/tracks/g8l-75/keep75.py, PROMPTS['keep'] for c0, then PROMPTS2['keep'] on c0's cut stages: gold tarnished, red greyed, the standard lengthened), keyed, base centred on the footprint, WebP q90. G8L-85: the paved slab cut just below the tower's foot (it ran past the plot over the forest), the stones kept under the wall darkened, a soft contact shadow painted under the tower (docs/architecture/engine/g8-look/tracks/g8l-85/keep85.py, no model call).",
+    "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0",
+    "model": "gpt-image-2.6-sunburst (OpenAI Images API)"
+  },
+  "content/village/buildings/keep/keep_full.nuit.webp": {
+    "derived_from": "~/.cache/bati-art-loop/iso/g8l-75/keep_c1.png (image 1: candidate keep_c0's five cut stages, c0 painted over keep75.py's blockout, on magenta, image 2: castle_wall and forge mythic day side by side)",
+    "how": "G8L-75: its night from the new day (g8l-68/keep68.py night): relight's rallumer, then warm light from each lit window and fire hand point (g8l-75/points75.json); alpha identical. G8L-85: the paved slab cut just below the tower's foot (it ran past the plot over the forest), the stones kept under the wall darkened, a soft contact shadow painted under the tower (docs/architecture/engine/g8-look/tracks/g8l-85/keep85.py, no model call).",
+    "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0",
+    "model": "gpt-image-2.6-sunburst (OpenAI Images API)"
+  },
+  "content/village/buildings/keep/keep_hoard.jour.webp": {
+    "derived_from": "~/.cache/bati-art-loop/iso/g8l-75/keep_c1.png (image 1: candidate keep_c0's five cut stages, c0 painted over keep75.py's blockout, on magenta, image 2: castle_wall and forge mythic day side by side)",
+    "how": "G8L-75: the keep's five stages (7 a stone base under a timber platform, 9 a slate-roofed tower, 10 the full keep, 11 taller with a hoarding and a turret, 12 gilded with a plain standard and a beacon) in the village's hand and palette (docs/architecture/engine/g8-look/tracks/g8l-75/keep75.py, PROMPTS['keep'] for c0, then PROMPTS2['keep'] on c0's cut stages: gold tarnished, red greyed, the standard lengthened), keyed, base centred on the footprint, WebP q90. G8L-85: the paved slab cut just below the tower's foot (it ran past the plot over the forest), the stones kept under the wall darkened, a soft contact shadow painted under the tower (docs/architecture/engine/g8-look/tracks/g8l-85/keep85.py, no model call).",
+    "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0",
+    "model": "gpt-image-2.6-sunburst (OpenAI Images API)"
+  },
+  "content/village/buildings/keep/keep_hoard.nuit.webp": {
+    "derived_from": "~/.cache/bati-art-loop/iso/g8l-75/keep_c1.png (image 1: candidate keep_c0's five cut stages, c0 painted over keep75.py's blockout, on magenta, image 2: castle_wall and forge mythic day side by side)",
+    "how": "G8L-75: its night from the new day (g8l-68/keep68.py night): relight's rallumer, then warm light from each lit window and fire hand point (g8l-75/points75.json); alpha identical. G8L-85: the paved slab cut just below the tower's foot (it ran past the plot over the forest), the stones kept under the wall darkened, a soft contact shadow painted under the tower (docs/architecture/engine/g8-look/tracks/g8l-85/keep85.py, no model call).",
+    "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0",
+    "model": "gpt-image-2.6-sunburst (OpenAI Images API)"
+  },
+  "content/village/buildings/keep/keep_roofed.jour.webp": {
+    "derived_from": "~/.cache/bati-art-loop/iso/g8l-75/keep_c1.png (image 1: candidate keep_c0's five cut stages, c0 painted over keep75.py's blockout, on magenta, image 2: castle_wall and forge mythic day side by side)",
+    "how": "G8L-75: the keep's five stages (7 a stone base under a timber platform, 9 a slate-roofed tower, 10 the full keep, 11 taller with a hoarding and a turret, 12 gilded with a plain standard and a beacon) in the village's hand and palette (docs/architecture/engine/g8-look/tracks/g8l-75/keep75.py, PROMPTS['keep'] for c0, then PROMPTS2['keep'] on c0's cut stages: gold tarnished, red greyed, the standard lengthened), keyed, base centred on the footprint, WebP q90. G8L-85: the paved slab cut just below the tower's foot (it ran past the plot over the forest), the stones kept under the wall darkened, a soft contact shadow painted under the tower (docs/architecture/engine/g8-look/tracks/g8l-85/keep85.py, no model call).",
+    "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0",
+    "model": "gpt-image-2.6-sunburst (OpenAI Images API)"
+  },
+  "content/village/buildings/keep/keep_roofed.nuit.webp": {
+    "derived_from": "~/.cache/bati-art-loop/iso/g8l-75/keep_c1.png (image 1: candidate keep_c0's five cut stages, c0 painted over keep75.py's blockout, on magenta, image 2: castle_wall and forge mythic day side by side)",
+    "how": "G8L-75: its night from the new day (g8l-68/keep68.py night): relight's rallumer, then warm light from each lit window and fire hand point (g8l-75/points75.json); alpha identical. G8L-85: the paved slab cut just below the tower's foot (it ran past the plot over the forest), the stones kept under the wall darkened, a soft contact shadow painted under the tower (docs/architecture/engine/g8-look/tracks/g8l-85/keep85.py, no model call).",
+    "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0",
+    "model": "gpt-image-2.6-sunburst (OpenAI Images API)"
+  }
+}

@@ -1,0 +1,61 @@
+// Throwaway (G8 ground-roads spike): one level and light, split into the layers the app stacks, all in the png CLI's framed cover.
+// npx tsx layers.ts <level> <day|night> <outDir> [scale] [x y w h]  (optional dp bounds replace the cover)
+import fs from "node:fs";
+import path from "node:path";
+import * as content from "@/content/village/generated/index.node";
+import { groundAt } from "@/content/village/generated/ground";
+import { openingCover } from "@/src/engine/core/camera";
+import type { Scene } from "@/src/engine/scene/types";
+import { groundPaints } from "@/tools/engine/generate-ground-raster";
+import { encodeRaster, pngFrames } from "@/tools/engine/png";
+import { drawScene } from "@/tools/engine/png/draw";
+import { appWave } from "@/tools/engine/png/lights";
+import { PHONE_AREA } from "@/tools/engine/png/resolve";
+import { sceneOf } from "@/tools/engine/scene-cmd";
+
+const [n, light, out, k = "1", ...box] = process.argv.slice(2) as [string, "day" | "night", string, string?];
+const level = Number(n);
+const scale = Number(k);
+fs.mkdirSync(out, { recursive: true });
+const scene = sceneOf({ n: level, light, quality: "standard", day: 1 });
+const cover = openingCover(scene, PHONE_AREA, content.mapMeta.zoom);
+const bounds = box.length === 4 ? { x: +box[0], y: +box[1], w: +box[2], h: +box[3] } : cover;
+const ambiance = scene.layers.ambiance.map((e) => (e.configId === "veil" ? { ...e, pose: bounds } : e));
+const full: Scene = { ...scene, bounds, layers: { ...scene.layers, ambiance } };
+const floorColour = (content.mapAt(level).ambiances.biomes.default.world.colours.forestGround);
+const { rawColors } = require("@/constants/rawColors");
+const floor = { area: bounds, colour: rawColors[floorColour] };
+const plan = appWave(level, light, 1, 0);
+const save = (name: string, r: { w: number; h: number; data: Uint8Array }) =>
+  fs.writeFileSync(path.join(out, name), encodeRaster(r));
+const draw = (name: string, s: Scene, withFloor: boolean | string) => {
+  const fl = withFloor === true ? floor : withFloor ? { area: bounds, colour: withFloor } : undefined;
+  const [r] = pngFrames({ light, ground: [], stream: [], roads: [], floor: fl, level, plan, scene: s, scale, t: plan.startMs }, [plan.startMs]);
+  if (r) save(name, r);
+};
+const only = (keep: (l: string, kind: string) => boolean): Scene => ({
+  ...full,
+  layers: Object.fromEntries(Object.entries(full.layers).map(([l, es]) => [l, es.filter((e) => keep(l, e.kind))])) as Scene["layers"],
+});
+draw("full.png", full, true);
+draw("world.png", only((l) => l === "world"), true);
+// everything above the ground raster: skirts, forest, objects, veil, shadows; no floor, no terrain, no baked tile
+draw("top.png", only((l, kind) => l !== "world" && kind !== "ground"), false);
+// the same over black and over white: the top is affine in what lies under it, out = black + (white - black) * under
+draw("top-black.png", only((l, kind) => l !== "world" && kind !== "ground"), "#000000");
+draw("top-white.png", only((l, kind) => l !== "world" && kind !== "ground"), "#FFFFFF");
+// the baked ground, redrawn from its vector over the cover: without roads, and the roads alone
+const g = groundAt(level);
+const paints = groundPaints(level, light);
+const isRoad = (key: string) => /^road_/.test(key);
+const empty = Object.fromEntries(Object.keys(full.layers).map((l) => [l, []])) as unknown as Scene["layers"];
+const vec = (name: string, roads: typeof paints, tiles: typeof g.tiles, stream: boolean) =>
+  save(name, drawScene({ light, ground: tiles, stream: stream ? g.stream.paints[light] : [], roads, scene: { ...full, layers: empty }, scale, ambiance: null, plan: null }, () => null));
+vec("lawn.png", paints.filter((p) => !isRoad(p.key)), g.tiles, true);
+const bare = g.tiles.map((t) => ({ ...t, world: [], paints: [] }));
+for (const look of [...new Set(paints.filter((p) => isRoad(p.key)).map((p) => p.key.split(":")[0]))])
+  vec(`roads-${look}.png`, paints.filter((p) => p.key.split(":")[0] === look), bare, false);
+vec("roads.png", paints.filter((p) => isRoad(p.key)), bare, false);
+vec("fields.png", paints.filter((p) => p.key.endsWith(":fill")), bare, false);
+fs.writeFileSync(path.join(out, "bounds.json"), JSON.stringify({ level, light, scale, bounds, cover, area: g.area }));
+console.log(JSON.stringify({ bounds, cover, area: g.area, looks: [...new Set(paints.map((p) => p.key.split(":")[0]))] }));

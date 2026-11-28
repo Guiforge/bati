@@ -1,0 +1,87 @@
+{
+  "milestone": "M5",
+  "date": "2026-11-11",
+  "commit": "7d3cd6e75",
+  "build": ".perf",
+  "versionCode": 21303,
+  "device": "Fairphone 6",
+  "android": 16,
+  "refreshHz": 60,
+  "map": "bati://dev-iso?nu=1&palier=12&ambiance=nuit&quality=rich",
+  "open": {
+    "totalTimeMs": 1359,
+    "mapReadyMs": 1580,
+    "mapDeltaMs": 846,
+    "largestFrameMs": 524.3,
+    "slowUploads": 1
+  },
+  "life": {
+    "frames": 0,
+    "uiCpuPct": 9.6,
+    "renderCpuPct": 0.0,
+    "jsCpuPct": 0.1
+  },
+  "rest": {
+    "frames": 0,
+    "uiautomatorDumpMs": 3426
+  },
+  "pans": {
+    "0.6": {
+      "frames": 134,
+      "missed": 7,
+      "missedPct": 5.97,
+      "p90": 34,
+      "p99": 44
+    },
+    "framing": {
+      "frames": 151,
+      "missed": 7,
+      "missedPct": 4.64,
+      "p90": 32,
+      "p99": 40
+    },
+    "max": {
+      "frames": 141,
+      "missed": 7,
+      "missedPct": 4.96,
+      "p90": 32,
+      "p99": 38
+    }
+  },
+  "growth": {
+    "frames": 25,
+    "missed": 1,
+    "missedPct": 4.0,
+    "p90": 26,
+    "p99": 32
+  },
+  "memory12": {
+    "pssMb": 283.1,
+    "nativeHeapMb": 109.3,
+    "graphicsMb": 62.9,
+    "views": 756
+  },
+  "quality": {
+    "rich": {
+      "mapReadyMs": 1346,
+      "mapDeltaMs": 772
+    },
+    "standard": {
+      "mapReadyMs": 1381,
+      "mapDeltaMs": 805
+    },
+    "lite": {
+      "mapReadyMs": 1341,
+      "mapDeltaMs": 779
+    }
+  },
+  "apkMb": 109,
+  "verdict": {
+    "mapReady": "first figure",
+    "mapDelta": "fail",
+    "pans": "fail (deadlines), pass (uploads)",
+    "life": "first figure",
+    "rest": "frames pass, dump fail",
+    "memory": "not decidable, proposed reference"
+  }
+}

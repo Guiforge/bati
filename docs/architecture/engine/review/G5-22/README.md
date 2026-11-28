@@ -1,0 +1,5 @@
+# G5-22: the engine baselines, for review
+
+Copies of the fifteen baselines in [`../../baselines/engine/`](../../baselines/engine/README.md): village levels 1, 3, 6, 9 and 12 by day, by night, and by day-only light at 23:00. That README says how they were taken, what each shows and the 19 things that look wrong against G1 (the map in a band of the frame, nothing beyond the island, low-contrast ground edge, the stream past the ground at both ends at levels 1 and 3, no roads, villagers or southern farms, the wall stone from level 6, stages ahead of G1's, the windmill without sails, a flat night, light shafts over the page, no fountain at level 1, the well's art over the west footbridge, the amphitheatre's over the wall at 9 and 12, the high road's over the castle wall's gatehouse at 9 and 12, no housing districts at 9 and 12, no square statue or banner pole at 12 and no walled garden at 12), each with what `engine scene`/`inspect` says it is.
+
+These record the engine as it stands at G5, for the G5-23 verdict: each gap is a candidate fix task, and a fix that changes the map re-captures them with `npm run -s engine -- diff --update`.

@@ -1,0 +1,118 @@
+// G8L-38: per level, what the opening frame shows in the band the scrims leave clear (412 x 775 dp map box).
+// Run from the repo root: cp this file to .cache/tmp/measure.ts, then npx tsx .cache/tmp/measure.ts [levels] [--zoom k]
+// --zoom k: the opening placed at k times the rule's zoom (the sweep: B = 0.92, C = 1.08), by camera.ts openingAt.
+// --before: the frame of the base (git show 260685d30:src/engine/core/camera.ts > .cache/tmp/camera-before.ts).
+import * as content from "@/content/village/generated/index.node";
+import * as now from "@/src/engine/core/camera";
+import * as then from "./camera-before";
+import { unproject } from "@/src/engine/core/projection";
+import { islandOn } from "@/src/engine/scene/fields";
+import { groundArea } from "@/src/engine/scene/ground";
+import { APP_BAND, PHONE_AREA } from "@/tools/engine/png/resolve";
+import { sceneOf } from "@/tools/engine/scene-cmd";
+
+type Box = { id: string; x: number; y: number; w: number; h: number };
+const [W, H] = [PHONE_AREA.w, PHONE_AREA.h];
+const [bt, bb] = [APP_BAND.top, H - APP_BAND.bottom];
+const args = process.argv.slice(2);
+const k = args.includes("--zoom") ? Number(args[args.indexOf("--zoom") + 1]) : 1;
+const camera = args.includes("--before") ? (then as unknown as typeof now) : now;
+const levels = args.filter((a, i) => /^\d+$/.test(a) && args[i - 1] !== "--zoom").map(Number);
+const unlock = content.mapAt(12).layout.steps as Record<string, number>;
+
+export function measure(n: number, k = 1) {
+  const s = sceneOf({ n, light: "day", quality: "standard", day: 1, state: "max" });
+  const op = camera.openingBox(s);
+  const ids = s.layers.objects.filter((e) => e.kind === "building").map((e) => e.configId);
+  // compose's painted boxes, in the same order as the buildings
+  const bs: Box[] = (op.trophies ?? []).map((t, i) => ({ id: ids[i] ?? "?", ...t }));
+  const f0 = camera.frameScene(op, PHONE_AREA, content.mapMeta.zoom, APP_BAND);
+  const f =
+    k === 1
+      ? f0
+      : now.openingAt(op, PHONE_AREA, APP_BAND, f0.zoom * k).cam;
+  const sc = (b: Omit<Box, "id">) => ({
+    l: W / 2 + (b.x - f.x) * f.zoom,
+    r: W / 2 + (b.x + b.w - f.x) * f.zoom,
+    t: H / 2 + (b.y - f.y) * f.zoom,
+    b: H / 2 + (b.y + b.h - f.y) * f.zoom,
+  });
+  const whole = (b: Omit<Box, "id">) => {
+    const q = sc(b);
+    return q.l >= -0.01 && q.r <= W + 0.01 && q.t >= bt - 0.01 && q.b <= bb + 0.01;
+  };
+  const off = (b: Omit<Box, "id">) => {
+    const q = sc(b);
+    return q.r <= 0.01 || q.l >= W - 0.01 || q.b <= bt + 0.01 || q.t >= bb - 0.01;
+  };
+  const on = islandOn(content, n);
+  const ground = (sx: number, sy: number) => {
+    const [u, v] = unproject([f.x + (sx - W / 2) / f.zoom, f.y + (sy - H / 2) / f.zoom]);
+    return on(Math.floor(u), Math.floor(v));
+  };
+  // dead: a row of the band of which most of the width shows neither a trophy's painted box nor island ground
+  // (land beyond the island is dead); sampled every 4 dp across
+  let dead = 0;
+  for (let y = bt; y < bb; y++) {
+    const cy = y + 0.5;
+    const xs = Array.from({ length: W / 4 }, (_, i) => i * 4 + 2);
+    const live = xs.filter(
+      (x) =>
+        ground(x, cy) ||
+        bs.some((b) => {
+          const q = sc(b);
+          return q.t <= cy && q.b >= cy && q.l <= x && q.r >= x;
+        }),
+    ).length;
+    if (live < xs.length / 2) dead++;
+  }
+  const marks = content.mapMeta.zoom.landmarks ?? [];
+  const fresh = bs.filter((b) => unlock[b.id] === n);
+  const newest =
+    fresh.length > 0
+      ? fresh
+      : s.layers.objects
+          .filter((e) => e.kind === "decor" && marks.includes(e.configId))
+          .map((e) => ({ id: e.configId, ...e.pose }));
+  const heart = op.heart ? sc(op.heart) : undefined;
+  const wholes = bs.filter(whole);
+  const span = wholes.length
+    ? Math.min(W, Math.max(...wholes.map((b) => sc(b).r))) -
+      Math.max(0, Math.min(...wholes.map((b) => sc(b).l)))
+    : 0;
+  // every trophy can be panned whole into the band at the opening zoom, within the pan limits
+  const ga = groundArea(content, n);
+  const lim = camera.cameraLimits(ga, PHONE_AREA, content.mapMeta.zoom.steps, 0, f.zoom);
+  const reach = bs.filter((b) => {
+    const mid = (bt + bb) / 2;
+    const c = camera.clampCamera(
+      { zoom: f.zoom, x: b.x + b.w / 2, y: b.y + b.h / 2 - (mid - H / 2) / f.zoom },
+      lim,
+    );
+    const q = {
+      l: W / 2 + (b.x - c.x) * c.zoom,
+      r: W / 2 + (b.x + b.w - c.x) * c.zoom,
+      t: H / 2 + (b.y - c.y) * c.zoom,
+      b: H / 2 + (b.y + b.h - c.y) * c.zoom,
+    };
+    return q.l >= 0 && q.r <= W && q.t >= bt && q.b <= bb;
+  }).length;
+  return {
+    n,
+    zoom: +f.zoom.toFixed(3),
+    whole: wholes.length,
+    cut: bs.filter((b) => !whole(b) && !off(b)).map((b) => b.id),
+    off: bs.filter(off).length,
+    of: bs.length,
+    minSide: Math.round(Math.min(...wholes.map((b) => Math.min(b.w, b.h) * f.zoom))),
+    deadBand: +((100 * dead) / (bb - bt)).toFixed(1),
+    heartDown: heart ? Math.round((100 * ((heart.t + heart.b) / 2 - bt)) / (bb - bt)) : null,
+    heartAcross: heart ? Math.round((100 * (heart.l + heart.r)) / 2 / W) : null,
+    wholeSpan: Math.round((100 * span) / W),
+    newestCut: newest.filter((b) => !whole(b)).map((b) => b.id),
+    reachable: `${reach}/${bs.length}`,
+  };
+}
+
+for (const n of levels.length ? levels : [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12])
+  console.log(JSON.stringify(measure(n, k)));

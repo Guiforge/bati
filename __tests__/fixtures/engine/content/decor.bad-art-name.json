@@ -1,0 +1,1417 @@
+{
+  "edge": [
+    {
+      "building": null,
+      "cell": [-12, -13],
+      "family": "decor",
+      "id": "decor:bosquet_b@-12,-13",
+      "kind": "bosquet",
+      "mirror": false,
+      "name": "bosquet_b"
+    },
+    {
+      "building": null,
+      "cell": [21, -13],
+      "family": "decor",
+      "id": "decor:bosquet_a@21,-13",
+      "kind": "bosquet",
+      "mirror": false,
+      "name": "bosquet_a"
+    },
+    {
+      "building": null,
+      "cell": [-10, -12],
+      "family": "decor",
+      "id": "decor:arbre_a@-10,-12",
+      "kind": "arbre",
+      "mirror": false,
+      "name": "arbre_a"
+    },
+    {
+      "building": null,
+      "cell": [-4, -12],
+      "family": "decor",
+      "id": "decor:arbre_a@-4,-12",
+      "kind": "arbre",
+      "mirror": false,
+      "name": "arbre_a"
+    },
+    {
+      "building": null,
+      "cell": [-2, -12],
+      "family": "decor",
+      "id": "decor:rochers_a@-2,-12",
+      "kind": "rochers",
+      "mirror": false,
+      "name": "rochers_a"
+    },
+    {
+      "building": null,
+      "cell": [9, -12],
+      "family": "decor",
+      "id": "decor:arbre_a@9,-12",
+      "kind": "arbre",
+      "mirror": false,
+      "name": "arbre_a"
+    },
+    {
+      "building": null,
+      "cell": [15, -12],
+      "family": "decor",
+      "id": "decor:rochers_b@15,-12",
+      "kind": "rochers",
+      "mirror": false,
+      "name": "rochers_b"
+    },
+    {
+      "building": null,
+      "cell": [23, -12],
+      "family": "decor",
+      "id": "decor:arbre_a@23,-12",
+      "kind": "arbre",
+      "mirror": false,
+      "name": "arbre_a"
+    },
+    {
+      "building": null,
+      "cell": [-10, -11],
+      "family": "decor",
+      "id": "decor:rochers_b@-10,-11",
+      "kind": "rochers",
+      "mirror": false,
+      "name": "rochers_b"
+    },
+    {
+      "building": null,
+      "cell": [-9, -11],
+      "family": "decor",
+      "id": "decor:arbre_a@-9,-11",
+      "kind": "arbre",
+      "mirror": false,
+      "name": "arbre_a"
+    },
+    {
+      "building": null,
+      "cell": [1, -11],
+      "family": "decor",
+      "id": "decor:arbre_a@1,-11",
+      "kind": "arbre",
+      "mirror": false,
+      "name": "arbre_a"
+    },
+    {
+      "building": null,
+      "cell": [10, -11],
+      "family": "decor",
+      "id": "decor:arbre_a@10,-11",
+      "kind": "arbre",
+      "mirror": false,
+      "name": "arbre_a"
+    },
+    {
+      "building": null,
+      "cell": [3, -10],
+      "family": "decor",
+      "id": "decor:arbre_a@3,-10",
+      "kind": "arbre",
+      "mirror": false,
+      "name": "arbre_a"
+    },
+    {
+      "building": null,
+      "cell": [21, -10],
+      "family": "decor",
+      "id": "decor:rochers_b@21,-10",
+      "kind": "rochers",
+      "mirror": false,
+      "name": "rochers_b"
+    },
+    {
+      "building": null,
+      "cell": [-12, -8],
+      "family": "decor",
+      "id": "decor:rochers_a@-12,-8",
+      "kind": "rochers",
+      "mirror": false,
+      "name": "rochers_a"
+    },
+    {
+      "building": null,
+      "cell": [-6, -7],
+      "family": "decor",
+      "id": "decor:bosquet_b@-6,-7",
+      "kind": "bosquet",
+      "mirror": false,
+      "name": "bosquet_b"
+    },
+    {
+      "building": null,
+      "cell": [0, -7],
+      "family": "decor",
+      "id": "decor:bosquet_b@0,-7",
+      "kind": "bosquet",
+      "mirror": false,
+      "name": "bosquet_b"
+    },
+    {
+      "building": null,
+      "cell": [2, -7],
+      "family": "decor",
+      "id": "decor:bosquet_b@2,-7",
+      "kind": "bosquet",
+      "mirror": false,
+      "name": "bosquet_b"
+    },
+    {
+      "building": null,
+      "cell": [21, -7],
+      "family": "decor",
+      "id": "decor:arbre_a@21,-7",
+      "kind": "arbre",
+      "mirror": false,
+      "name": "arbre_a"
+    },
+    {
+      "building": null,
+      "cell": [22, -6],
+      "family": "decor",
+      "id": "decor:arbre_a@22,-6",
+      "kind": "arbre",
+      "mirror": false,
+      "name": "arbre_a"
+    },
+    {
+      "building": null,
+      "cell": [-13, -5],
+      "family": "decor",
+      "id": "decor:arbre_a@-13,-5",
+      "kind": "arbre",
+      "mirror": false,
+      "name": "arbre_a"
+    },
+    {
+      "building": null,
+      "cell": [-1, -5],
+      "family": "decor",
+      "id": "decor:rochers_a@-1,-5",
+      "kind": "rochers",
+      "mirror": false,
+      "name": "rochers_a"
+    },
+    {
+      "building": null,
+      "cell": [7, -5],
+      "family": "decor",
+      "id": "decor:rochers_a@7,-5",
+      "kind": "rochers",
+      "mirror": false,
+      "name": "rochers_a"
+    },
+    {
+      "building": null,
+      "cell": [4, -4],
+      "family": "decor",
+      "id": "decor:rochers_a@4,-4",
+      "kind": "rochers",
+      "mirror": false,
+      "name": "rochers_a"
+    },
+    {
+      "building": null,
+      "cell": [8, -4],
+      "family": "decor",
+      "id": "decor:rochers_a@8,-4",
+      "kind": "rochers",
+      "mirror": false,
+      "name": "rochers_a"
+    },
+    {
+      "building": null,
+      "cell": [20, -4],
+      "family": "decor",
+      "id": "decor:arbre_a@20,-4",
+      "kind": "arbre",
+      "mirror": false,
+      "name": "arbre_a"
+    },
+    {
+      "building": null,
+      "cell": [-12, -3],
+      "family": "decor",
+      "id": "decor:rochers_b@-12,-3",
+      "kind": "rochers",
+      "mirror": false,
+      "name": "rochers_b"
+    },
+    {
+      "building": null,
+      "cell": [-10, -3],
+      "family": "decor",
+      "id": "decor:bosquet_b@-10,-3",
+      "kind": "bosquet",
+      "mirror": false,
+      "name": "bosquet_b"
+    },
+    {
+      "building": null,
+      "cell": [6, -3],
+      "family": "decor",
+      "id": "decor:rochers_b@6,-3",
+      "kind": "rochers",
+      "mirror": false,
+      "name": "rochers_b"
+    },
+    {
+      "building": "barn",
+      "cell": [-3, -2],
+      "family": "decor",
+      "id": "decor:rochers_b@-3,-2",
+      "kind": "rochers",
+      "mirror": false,
+      "name": "rochers_b"
+    },
+    {
+      "building": null,
+      "cell": [0, -2],
+      "family": "decor",
+      "id": "decor:rochers_a@0,-2",
+      "kind": "rochers",
+      "mirror": false,
+      "name": "rochers_a"
+    },
+    {
+      "building": null,
+      "cell": [4, -2],
+      "family": "decor",
+      "id": "decor:rochers_a@4,-2",
+      "kind": "rochers",
+      "mirror": false,
+      "name": "rochers_a"
+    },
+    {
+      "building": null,
+      "cell": [20, -1],
+      "family": "decor",
+      "id": "decor:arbre_a@20,-1",
+      "kind": "arbre",
+      "mirror": false,
+      "name": "arbre_a"
+    },
+    {
+      "building": "quarry",
+      "cell": [4, 0],
+      "family": "decor",
+      "id": "decor:arbre_a@4,0",
+      "kind": "arbre",
+      "mirror": false,
+      "name": "arbre_a"
+    },
+    {
+      "building": "dragon_lair",
+      "cell": [10, 0],
+      "family": "decor",
+      "id": "decor:rochers_a@10,0",
+      "kind": "rochers",
+      "mirror": false,
+      "name": "rochers_a"
+    },
+    {
+      "building": null,
+      "cell": [21, 0],
+      "family": "decor",
+      "id": "decor:arbre_a@21,0",
+      "kind": "arbre",
+      "mirror": false,
+      "name": "arbre_a"
+    },
+    {
+      "building": null,
+      "cell": [-12, 1],
+      "family": "decor",
+      "id": "decor:rochers_b@-12,1",
+      "kind": "rochers",
+      "mirror": false,
+      "name": "rochers_b"
+    },
+    {
+      "building": null,
+      "cell": [-6, 1],
+      "family": "decor",
+      "id": "decor:rochers_b@-6,1",
+      "kind": "rochers",
+      "mirror": false,
+      "name": "rochers_b"
+    },
+    {
+      "building": null,
+      "cell": [-11, 2],
+      "family": "decor",
+      "id": "decor:rochers_b@-11,2",
+      "kind": "rochers",
+      "mirror": false,
+      "name": "rochers_b"
+    },
+    {
+      "building": null,
+      "cell": [-10, 2],
+      "family": "decor",
+      "id": "decor:rochers_a@-10,2",
+      "kind": "rochers",
+      "mirror": false,
+      "name": "rochers_a"
+    },
+    {
+      "building": "dragon_lair",
+      "cell": [11, 2],
+      "family": "decor",
+      "id": "decor:rochers_b@11,2",
+      "kind": "rochers",
+      "mirror": false,
+      "name": "rochers_b"
+    },
+    {
+      "building": null,
+      "cell": [-13, 3],
+      "family": "decor",
+      "id": "decor:bosquet_a@-13,3",
+      "kind": "bosquet",
+      "mirror": false,
+      "name": "bosquet_a"
+    },
+    {
+      "building": null,
+      "cell": [-8, 3],
+      "family": "decor",
+      "id": "decor:arbre_a@-8,3",
+      "kind": "arbre",
+      "mirror": false,
+      "name": "arbre_a"
+    },
+    {
+      "building": null,
+      "cell": [-3, 3],
+      "family": "decor",
+      "id": "decor:arbre_a@-3,3",
+      "kind": "arbre",
+      "mirror": false,
+      "name": "arbre_a"
+    },
+    {
+      "building": null,
+      "cell": [-13, 4],
+      "family": "decor",
+      "id": "decor:rochers_b@-13,4",
+      "kind": "rochers",
+      "mirror": false,
+      "name": "rochers_b"
+    },
+    {
+      "building": null,
+      "cell": [20, 5],
+      "family": "decor",
+      "id": "decor:rochers_b@20,5",
+      "kind": "rochers",
+      "mirror": false,
+      "name": "rochers_b"
+    },
+    {
+      "building": null,
+      "cell": [23, 5],
+      "family": "decor",
+      "id": "decor:arbre_a@23,5",
+      "kind": "arbre",
+      "mirror": false,
+      "name": "arbre_a"
+    },
+    {
+      "building": null,
+      "cell": [-1, 6],
+      "family": "decor",
+      "id": "decor:rochers_b@-1,6",
+      "kind": "rochers",
+      "mirror": false,
+      "name": "rochers_b"
+    },
+    {
+      "building": "windmill",
+      "cell": [1, 6],
+      "family": "decor",
+      "id": "decor:rochers_b@1,6",
+      "kind": "rochers",
+      "mirror": false,
+      "name": "rochers_b"
+    },
+    {
+      "building": null,
+      "cell": [15, 6],
+      "family": "decor",
+      "id": "decor:bosquet_b@15,6",
+      "kind": "bosquet",
+      "mirror": false,
+      "name": "bosquet_b"
+    },
+    {
+      "building": null,
+      "cell": [20, 6],
+      "family": "decor",
+      "id": "decor:rochers_a@20,6",
+      "kind": "rochers",
+      "mirror": false,
+      "name": "rochers_a"
+    },
+    {
+      "building": null,
+      "cell": [21, 6],
+      "family": "decor",
+      "id": "decor:bosquet_b@21,6",
+      "kind": "bosquet",
+      "mirror": false,
+      "name": "bosquet_b"
+    },
+    {
+      "building": null,
+      "cell": [22, 7],
+      "family": "decor",
+      "id": "decor:bosquet_b@22,7",
+      "kind": "bosquet",
+      "mirror": false,
+      "name": "bosquet_b"
+    },
+    {
+      "building": null,
+      "cell": [-7, 8],
+      "family": "decor",
+      "id": "decor:rochers_b@-7,8",
+      "kind": "rochers",
+      "mirror": false,
+      "name": "rochers_b"
+    },
+    {
+      "building": null,
+      "cell": [18, 8],
+      "family": "decor",
+      "id": "decor:rochers_a@18,8",
+      "kind": "rochers",
+      "mirror": false,
+      "name": "rochers_a"
+    },
+    {
+      "building": null,
+      "cell": [19, 8],
+      "family": "decor",
+      "id": "decor:arbre_a@19,8",
+      "kind": "arbre",
+      "mirror": false,
+      "name": "arbre_a"
+    },
+    {
+      "building": null,
+      "cell": [21, 8],
+      "family": "decor",
+      "id": "decor:rochers_b@21,8",
+      "kind": "rochers",
+      "mirror": false,
+      "name": "rochers_b"
+    },
+    {
+      "building": null,
+      "cell": [23, 8],
+      "family": "decor",
+      "id": "decor:arbre_a@23,8",
+      "kind": "arbre",
+      "mirror": false,
+      "name": "arbre_a"
+    },
+    {
+      "building": null,
+      "cell": [-7, 9],
+      "family": "decor",
+      "id": "decor:rochers_a@-7,9",
+      "kind": "rochers",
+      "mirror": false,
+      "name": "rochers_a"
+    },
+    {
+      "building": null,
+      "cell": [-6, 9],
+      "family": "decor",
+      "id": "decor:rochers_b@-6,9",
+      "kind": "rochers",
+      "mirror": false,
+      "name": "rochers_b"
+    },
+    {
+      "building": null,
+      "cell": [-5, 9],
+      "family": "decor",
+      "id": "decor:rochers_a@-5,9",
+      "kind": "rochers",
+      "mirror": false,
+      "name": "rochers_a"
+    },
+    {
+      "building": "castle_wall",
+      "cell": [17, 9],
+      "family": "decor",
+      "id": "decor:rochers_a@17,9",
+      "kind": "rochers",
+      "mirror": false,
+      "name": "rochers_a"
+    },
+    {
+      "building": null,
+      "cell": [18, 10],
+      "family": "decor",
+      "id": "decor:rochers_a@18,10",
+      "kind": "rochers",
+      "mirror": false,
+      "name": "rochers_a"
+    },
+    {
+      "building": null,
+      "cell": [19, 10],
+      "family": "decor",
+      "id": "decor:bosquet_b@19,10",
+      "kind": "bosquet",
+      "mirror": false,
+      "name": "bosquet_b"
+    },
+    {
+      "building": null,
+      "cell": [22, 10],
+      "family": "decor",
+      "id": "decor:bosquet_a@22,10",
+      "kind": "bosquet",
+      "mirror": false,
+      "name": "bosquet_a"
+    },
+    {
+      "building": null,
+      "cell": [-8, 11],
+      "family": "decor",
+      "id": "decor:arbre_a@-8,11",
+      "kind": "arbre",
+      "mirror": false,
+      "name": "arbre_a"
+    },
+    {
+      "building": null,
+      "cell": [-6, 11],
+      "family": "decor",
+      "id": "decor:rochers_b@-6,11",
+      "kind": "rochers",
+      "mirror": false,
+      "name": "rochers_b"
+    },
+    {
+      "building": null,
+      "cell": [-5, 11],
+      "family": "decor",
+      "id": "decor:arbre_a@-5,11",
+      "kind": "arbre",
+      "mirror": false,
+      "name": "arbre_a"
+    },
+    {
+      "building": "farm",
+      "cell": [-1, 11],
+      "family": "decor",
+      "id": "decor:rochers_a@-1,11",
+      "kind": "rochers",
+      "mirror": false,
+      "name": "rochers_a"
+    },
+    {
+      "building": null,
+      "cell": [23, 11],
+      "family": "decor",
+      "id": "decor:arbre_a@23,11",
+      "kind": "arbre",
+      "mirror": false,
+      "name": "arbre_a"
+    },
+    {
+      "building": null,
+      "cell": [-11, 12],
+      "family": "decor",
+      "id": "decor:rochers_b@-11,12",
+      "kind": "rochers",
+      "mirror": false,
+      "name": "rochers_b"
+    },
+    {
+      "building": null,
+      "cell": [-10, 13],
+      "family": "decor",
+      "id": "decor:bosquet_b@-10,13",
+      "kind": "bosquet",
+      "mirror": false,
+      "name": "bosquet_b"
+    },
+    {
+      "building": null,
+      "cell": [-2, 13],
+      "family": "decor",
+      "id": "decor:arbre_a@-2,13",
+      "kind": "arbre",
+      "mirror": false,
+      "name": "arbre_a"
+    },
+    {
+      "building": "archery_range",
+      "cell": [14, 13],
+      "family": "decor",
+      "id": "decor:rochers_b@14,13",
+      "kind": "rochers",
+      "mirror": false,
+      "name": "rochers_b"
+    },
+    {
+      "building": null,
+      "cell": [20, 13],
+      "family": "decor",
+      "id": "decor:rochers_b@20,13",
+      "kind": "rochers",
+      "mirror": false,
+      "name": "rochers_b"
+    },
+    {
+      "building": null,
+      "cell": [22, 13],
+      "family": "decor",
+      "id": "decor:rochers_b@22,13",
+      "kind": "rochers",
+      "mirror": false,
+      "name": "rochers_b"
+    },
+    {
+      "building": null,
+      "cell": [-4, 14],
+      "family": "decor",
+      "id": "decor:rochers_a@-4,14",
+      "kind": "rochers",
+      "mirror": false,
+      "name": "rochers_a"
+    },
+    {
+      "building": null,
+      "cell": [3, 15],
+      "family": "decor",
+      "id": "decor:arbre_a@3,15",
+      "kind": "arbre",
+      "mirror": false,
+      "name": "arbre_a"
+    },
+    {
+      "building": null,
+      "cell": [17, 15],
+      "family": "decor",
+      "id": "decor:arbre_a@17,15",
+      "kind": "arbre",
+      "mirror": false,
+      "name": "arbre_a"
+    },
+    {
+      "building": null,
+      "cell": [19, 15],
+      "family": "decor",
+      "id": "decor:arbre_a@19,15",
+      "kind": "arbre",
+      "mirror": false,
+      "name": "arbre_a"
+    },
+    {
+      "building": null,
+      "cell": [-11, 16],
+      "family": "decor",
+      "id": "decor:arbre_a@-11,16",
+      "kind": "arbre",
+      "mirror": false,
+      "name": "arbre_a"
+    },
+    {
+      "building": null,
+      "cell": [-7, 16],
+      "family": "decor",
+      "id": "decor:arbre_a@-7,16",
+      "kind": "arbre",
+      "mirror": false,
+      "name": "arbre_a"
+    },
+    {
+      "building": null,
+      "cell": [-3, 16],
+      "family": "decor",
+      "id": "decor:rochers_b@-3,16",
+      "kind": "rochers",
+      "mirror": false,
+      "name": "rochers_b"
+    },
+    {
+      "building": null,
+      "cell": [20, 16],
+      "family": "decor",
+      "id": "decor:arbre_a@20,16",
+      "kind": "arbre",
+      "mirror": false,
+      "name": "arbre_a"
+    },
+    {
+      "building": null,
+      "cell": [22, 16],
+      "family": "decor",
+      "id": "decor:rochers_a@22,16",
+      "kind": "rochers",
+      "mirror": false,
+      "name": "rochers_a"
+    },
+    {
+      "building": null,
+      "cell": [23, 16],
+      "family": "decor",
+      "id": "decor:bosquet_b@23,16",
+      "kind": "bosquet",
+      "mirror": false,
+      "name": "bosquet_b"
+    },
+    {
+      "building": null,
+      "cell": [14, 17],
+      "family": "decor",
+      "id": "decor:rochers_b@14,17",
+      "kind": "rochers",
+      "mirror": false,
+      "name": "rochers_b"
+    },
+    {
+      "building": null,
+      "cell": [15, 17],
+      "family": "decor",
+      "id": "decor:bosquet_a@15,17",
+      "kind": "bosquet",
+      "mirror": false,
+      "name": "bosquet_a"
+    },
+    {
+      "building": null,
+      "cell": [-12, 18],
+      "family": "decor",
+      "id": "decor:rochers_a@-12,18",
+      "kind": "rochers",
+      "mirror": false,
+      "name": "rochers_a"
+    },
+    {
+      "building": "champion_arena",
+      "cell": [6, 18],
+      "family": "decor",
+      "id": "decor:rochers_a@6,18",
+      "kind": "rochers",
+      "mirror": false,
+      "name": "rochers_a"
+    },
+    {
+      "building": null,
+      "cell": [-2, 20],
+      "family": "decor",
+      "id": "decor:bosquet_a@-2,20",
+      "kind": "bosquet",
+      "mirror": false,
+      "name": "bosquet_a"
+    },
+    {
+      "building": null,
+      "cell": [15, 20],
+      "family": "decor",
+      "id": "decor:arbre_a@15,20",
+      "kind": "arbre",
+      "mirror": false,
+      "name": "arbre_a"
+    },
+    {
+      "building": null,
+      "cell": [22, 20],
+      "family": "decor",
+      "id": "decor:arbre_a@22,20",
+      "kind": "arbre",
+      "mirror": false,
+      "name": "arbre_a"
+    },
+    {
+      "building": null,
+      "cell": [1, 21],
+      "family": "decor",
+      "id": "decor:rochers_a@1,21",
+      "kind": "rochers",
+      "mirror": false,
+      "name": "rochers_a"
+    },
+    {
+      "building": null,
+      "cell": [6, 21],
+      "family": "decor",
+      "id": "decor:arbre_a@6,21",
+      "kind": "arbre",
+      "mirror": false,
+      "name": "arbre_a"
+    },
+    {
+      "building": null,
+      "cell": [9, 21],
+      "family": "decor",
+      "id": "decor:arbre_a@9,21",
+      "kind": "arbre",
+      "mirror": false,
+      "name": "arbre_a"
+    },
+    {
+      "building": null,
+      "cell": [11, 21],
+      "family": "decor",
+      "id": "decor:arbre_a@11,21",
+      "kind": "arbre",
+      "mirror": false,
+      "name": "arbre_a"
+    },
+    {
+      "building": null,
+      "cell": [13, 21],
+      "family": "decor",
+      "id": "decor:arbre_a@13,21",
+      "kind": "arbre",
+      "mirror": false,
+      "name": "arbre_a"
+    },
+    {
+      "building": null,
+      "cell": [16, 21],
+      "family": "decor",
+      "id": "decor:bosquet_b@16,21",
+      "kind": "bosquet",
+      "mirror": false,
+      "name": "bosquet_b"
+    },
+    {
+      "building": null,
+      "cell": [20, 21],
+      "family": "decor",
+      "id": "decor:arbre_a@20,21",
+      "kind": "arbre",
+      "mirror": false,
+      "name": "arbre_a"
+    },
+    {
+      "building": null,
+      "cell": [4, 22],
+      "family": "decor",
+      "id": "decor:bosquet_a@4,22",
+      "kind": "bosquet",
+      "mirror": false,
+      "name": "bosquet_a"
+    },
+    {
+      "building": null,
+      "cell": [13, 22],
+      "family": "decor",
+      "id": "decor:rochers_b@13,22",
+      "kind": "rochers",
+      "mirror": false,
+      "name": "rochers_b"
+    },
+    {
+      "building": null,
+      "cell": [14, 22],
+      "family": "decor",
+      "id": "decor:bosquet_a@14,22",
+      "kind": "bosquet",
+      "mirror": false,
+      "name": "bosquet_a"
+    },
+    {
+      "building": null,
+      "cell": [-7, 23],
+      "family": "decor",
+      "id": "decor:rochers_a@-7,23",
+      "kind": "rochers",
+      "mirror": false,
+      "name": "rochers_a"
+    },
+    {
+      "building": null,
+      "cell": [-6, 23],
+      "family": "decor",
+      "id": "decor:arbre_a@-6,23",
+      "kind": "arbre",
+      "mirror": false,
+      "name": "arbre_a"
+    },
+    {
+      "building": null,
+      "cell": [5, 23],
+      "family": "decor",
+      "id": "decor:bosquet_a@5,23",
+      "kind": "bosquet",
+      "mirror": false,
+      "name": "bosquet_a"
+    },
+    {
+      "building": null,
+      "cell": [10, 23],
+      "family": "decor",
+      "id": "decor:bosquet_b@10,23",
+      "kind": "bosquet",
+      "mirror": false,
+      "name": "bosquet_b"
+    },
+    {
+      "building": null,
+      "cell": [15, 23],
+      "family": "decor",
+      "id": "decor:arbre_a@15,23",
+      "kind": "arbre",
+      "mirror": false,
+      "name": "arbre_a"
+    }
+  ],
+  "forestBorders": ["bord_coniferes", "bord_crete"],
+  "forestMasses": ["feuillus", "melangee", "bouleaux", "dense"],
+  "props": [
+    {
+      "building": null,
+      "cell": [9, 11],
+      "foot": null,
+      "footprint": [1, 1],
+      "from": 1,
+      "id": "decor:licorne_9@9,11",
+      "mirror": null,
+      "name": "licorne_9",
+      "offIsland": null,
+      "onTop": null,
+      "roofOffset": null,
+      "until": null
+    },
+    {
+      "building": null,
+      "cell": [7, 11],
+      "foot": null,
+      "footprint": [1, 1],
+      "from": 1,
+      "id": "decor:caisses_2@7,11",
+      "mirror": null,
+      "name": "caisses_2",
+      "offIsland": null,
+      "onTop": null,
+      "roofOffset": null,
+      "until": null
+    },
+    {
+      "building": null,
+      "cell": [5, 11],
+      "foot": null,
+      "footprint": [1, 1],
+      "from": 1,
+      "id": "decor:sacs_de_grain_2@5,11",
+      "mirror": null,
+      "name": "sacs_de_grain_2",
+      "offIsland": null,
+      "onTop": null,
+      "roofOffset": null,
+      "until": null
+    },
+    {
+      "building": null,
+      "cell": [8, 12],
+      "foot": null,
+      "footprint": [1, 1],
+      "from": 1,
+      "id": "decor:tonneaux_1@8,12",
+      "mirror": null,
+      "name": "tonneaux_1",
+      "offIsland": null,
+      "onTop": null,
+      "roofOffset": null,
+      "until": null
+    },
+    {
+      "building": null,
+      "cell": [4, 11],
+      "foot": null,
+      "footprint": [1, 1],
+      "from": 1,
+      "id": "decor:tas_de_bois_2@4,11",
+      "mirror": null,
+      "name": "tas_de_bois_2",
+      "offIsland": null,
+      "onTop": null,
+      "roofOffset": null,
+      "until": null
+    },
+    {
+      "building": "forge",
+      "cell": [15, 6],
+      "foot": null,
+      "footprint": [1, 1],
+      "from": 1,
+      "id": "decor:tas_de_bois_1@15,6",
+      "mirror": null,
+      "name": "tas_de_bois_1",
+      "offIsland": null,
+      "onTop": null,
+      "roofOffset": null,
+      "until": null
+    },
+    {
+      "building": "farm",
+      "cell": [-2, 12],
+      "foot": null,
+      "footprint": [1, 1],
+      "from": 1,
+      "id": "decor:bottes_de_foin_1@-2,12",
+      "mirror": null,
+      "name": "bottes_de_foin_1",
+      "offIsland": null,
+      "onTop": null,
+      "roofOffset": null,
+      "until": null
+    },
+    {
+      "building": "farm",
+      "cell": [0, 13],
+      "foot": null,
+      "footprint": [1, 1],
+      "from": 1,
+      "id": "decor:sacs_de_grain_3@0,13",
+      "mirror": null,
+      "name": "sacs_de_grain_3",
+      "offIsland": null,
+      "onTop": null,
+      "roofOffset": null,
+      "until": null
+    },
+    {
+      "building": "farm",
+      "cell": [1, 15],
+      "foot": null,
+      "footprint": [1, 1],
+      "from": 3,
+      "id": "decor:potager_1@1,15",
+      "mirror": null,
+      "name": "potager_1",
+      "offIsland": null,
+      "onTop": null,
+      "roofOffset": null,
+      "until": null
+    },
+    {
+      "building": "farm",
+      "cell": [-2, 14],
+      "foot": null,
+      "footprint": [1, 1],
+      "from": 4,
+      "id": "decor:poulailler_2@-2,14",
+      "mirror": null,
+      "name": "poulailler_2",
+      "offIsland": null,
+      "onTop": null,
+      "roofOffset": null,
+      "until": null
+    },
+    {
+      "building": "farm",
+      "cell": [0, 17],
+      "foot": null,
+      "footprint": [1, 1],
+      "from": 5,
+      "id": "decor:epouvantail_2@0,17",
+      "mirror": null,
+      "name": "epouvantail_2",
+      "offIsland": null,
+      "onTop": null,
+      "roofOffset": null,
+      "until": null
+    },
+    {
+      "building": "barn",
+      "cell": [-3, 1],
+      "foot": null,
+      "footprint": [1, 1],
+      "from": 1,
+      "id": "decor:bottes_de_foin_2@-3,1",
+      "mirror": null,
+      "name": "bottes_de_foin_2",
+      "offIsland": null,
+      "onTop": null,
+      "roofOffset": null,
+      "until": null
+    },
+    {
+      "building": "windmill",
+      "cell": [-1, 8],
+      "foot": null,
+      "footprint": [1, 1],
+      "from": 1,
+      "id": "decor:sacs_de_grain_1@-1,8",
+      "mirror": null,
+      "name": "sacs_de_grain_1",
+      "offIsland": null,
+      "onTop": null,
+      "roofOffset": null,
+      "until": null
+    },
+    {
+      "building": "windmill",
+      "cell": [-2, 6],
+      "foot": null,
+      "footprint": [1, 1],
+      "from": 7,
+      "id": "decor:charrette_1@-2,6",
+      "mirror": null,
+      "name": "charrette_1",
+      "offIsland": null,
+      "onTop": null,
+      "roofOffset": null,
+      "until": null
+    },
+    {
+      "building": "well",
+      "cell": [4, 14],
+      "foot": null,
+      "footprint": [1, 1],
+      "from": 4,
+      "id": "decor:linge_1@4,14",
+      "mirror": null,
+      "name": "linge_1",
+      "offIsland": null,
+      "onTop": null,
+      "roofOffset": null,
+      "until": null
+    },
+    {
+      "building": "archery_range",
+      "cell": [15, 14],
+      "foot": null,
+      "footprint": [1, 1],
+      "from": 1,
+      "id": "decor:ratelier_1@15,14",
+      "mirror": null,
+      "name": "ratelier_1",
+      "offIsland": null,
+      "onTop": null,
+      "roofOffset": null,
+      "until": null
+    },
+    {
+      "building": "archery_range",
+      "cell": [14, 14],
+      "foot": null,
+      "footprint": [1, 1],
+      "from": 5,
+      "id": "decor:ratelier_2@14,14",
+      "mirror": null,
+      "name": "ratelier_2",
+      "offIsland": null,
+      "onTop": null,
+      "roofOffset": null,
+      "until": null
+    },
+    {
+      "building": "armory",
+      "cell": [16, 7],
+      "foot": null,
+      "footprint": [1, 1],
+      "from": 1,
+      "id": "decor:caisses_1@16,7",
+      "mirror": null,
+      "name": "caisses_1",
+      "offIsland": null,
+      "onTop": null,
+      "roofOffset": null,
+      "until": null
+    },
+    {
+      "building": "fountain",
+      "cell": [9, 12],
+      "foot": null,
+      "footprint": [1, 1],
+      "from": 6,
+      "id": "decor:etal_1@9,12",
+      "mirror": null,
+      "name": "etal_1",
+      "offIsland": null,
+      "onTop": null,
+      "roofOffset": null,
+      "until": 8
+    },
+    {
+      "building": "druid_grove",
+      "cell": [-2, -7],
+      "foot": null,
+      "footprint": [1, 1],
+      "from": 1,
+      "id": "decor:menhir_1@-2,-7",
+      "mirror": null,
+      "name": "menhir_1",
+      "offIsland": null,
+      "onTop": null,
+      "roofOffset": null,
+      "until": null
+    },
+    {
+      "building": "druid_grove",
+      "cell": [-4, -8],
+      "foot": null,
+      "footprint": [1, 1],
+      "from": 7,
+      "id": "decor:menhir_3@-4,-8",
+      "mirror": null,
+      "name": "menhir_3",
+      "offIsland": null,
+      "onTop": null,
+      "roofOffset": null,
+      "until": null
+    },
+    {
+      "building": "wizard_tower",
+      "cell": [17, 1],
+      "foot": null,
+      "footprint": [1, 1],
+      "from": 1,
+      "id": "decor:menhir_2@17,1",
+      "mirror": null,
+      "name": "menhir_2",
+      "offIsland": null,
+      "onTop": null,
+      "roofOffset": null,
+      "until": null
+    },
+    {
+      "building": "watchtower",
+      "cell": [16, 6],
+      "foot": null,
+      "footprint": [1, 1],
+      "from": 1,
+      "id": "decor:lanterne_2@16,6",
+      "mirror": null,
+      "name": "lanterne_2",
+      "offIsland": null,
+      "onTop": null,
+      "roofOffset": null,
+      "until": null
+    },
+    {
+      "building": "high_road",
+      "cell": [19, 14],
+      "foot": null,
+      "footprint": [1, 1],
+      "from": 1,
+      "id": "decor:poteau_indicateur_1@19,14",
+      "mirror": null,
+      "name": "poteau_indicateur_1",
+      "offIsland": null,
+      "onTop": null,
+      "roofOffset": null,
+      "until": null
+    },
+    {
+      "building": "champion_arena",
+      "cell": [4, 18],
+      "foot": null,
+      "footprint": [1, 1],
+      "from": 1,
+      "id": "decor:tonneaux_3@4,18",
+      "mirror": null,
+      "name": "tonneaux_3",
+      "offIsland": null,
+      "onTop": null,
+      "roofOffset": null,
+      "until": null
+    },
+    {
+      "building": "champion_arena",
+      "cell": [10, 18],
+      "foot": null,
+      "footprint": [1, 1],
+      "from": 10,
+      "id": "decor:cloture_1@10,18",
+      "mirror": null,
+      "name": "cloture_1",
+      "offIsland": null,
+      "onTop": null,
+      "roofOffset": null,
+      "until": null
+    },
+    {
+      "building": "farm",
+      "cell": [4, 7],
+      "foot": null,
+      "footprint": [1, 1],
+      "from": 3,
+      "id": "decor:chat_1@4,7",
+      "mirror": null,
+      "name": "chat_1",
+      "offIsland": null,
+      "onTop": "farm",
+      "roofOffset": {
+        "grand": [-6, 19],
+        "solid": [-6, 9]
+      },
+      "until": null
+    },
+    {
+      "building": null,
+      "cell": [2, 11],
+      "foot": [2.55, 11.02],
+      "footprint": [1, 1],
+      "from": 2,
+      "id": "decor:pecheur_1@2,11",
+      "mirror": null,
+      "name": "pecheur_1",
+      "offIsland": null,
+      "onTop": null,
+      "roofOffset": null,
+      "until": null
+    },
+    {
+      "building": null,
+      "cell": [15, 19],
+      "foot": null,
+      "footprint": [1, 1],
+      "from": 10,
+      "id": "decor:charrette_cassee_1@15,19",
+      "mirror": null,
+      "name": "charrette_cassee_1",
+      "offIsland": null,
+      "onTop": null,
+      "roofOffset": null,
+      "until": null
+    },
+    {
+      "building": "farm",
+      "cell": [-4, 8],
+      "foot": null,
+      "footprint": [1, 1],
+      "from": 4,
+      "id": "decor:renard_1@-4,8",
+      "mirror": null,
+      "name": "renard_1",
+      "offIsland": null,
+      "onTop": null,
+      "roofOffset": null,
+      "until": null
+    },
+    {
+      "building": null,
+      "cell": [18, 22],
+      "foot": [18.15, 22.54],
+      "footprint": [1, 1],
+      "from": 4,
+      "id": "decor:charrette_1@18,22",
+      "mirror": true,
+      "name": "charrette_1",
+      "offIsland": true,
+      "onTop": null,
+      "roofOffset": null,
+      "until": null
+    }
+  ]
+}

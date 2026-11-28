@@ -53,6 +53,7 @@ import { SettingRow } from "@/components/settings/SettingRow";
 import { StartingPointRow } from "@/components/settings/StartingPointRow";
 import { VillageNameRow } from "@/components/settings/VillageNameRow";
 import { AVATARS, type AvatarId, getAvatarSource } from "@/constants/avatars";
+import { INTEGRATION } from "@/constants/isoPoc";
 import { LEARNING_SESSIONS, transitionSeconds } from "@/constants/warmup";
 import { preferences } from "@/db";
 import type { WarmupTransition } from "@/db/preferences";
@@ -272,6 +273,46 @@ function WarmupTransitionRow({ warmupEnabled }: { warmupEnabled: boolean }) {
  */
 function onOffLabel(enabled: boolean, t: ReturnType<typeof useTranslation>["t"]): string {
   return enabled ? t("common.on") : t("common.off");
+}
+
+export function VillageQualityRow(): React.JSX.Element | null {
+  const { t } = useTranslation();
+  const haptics = useHaptics();
+  const quality = useSettingsStore((s) => s.villageQuality);
+  const loadVillageQuality = useSettingsStore((s) => s.loadVillageQuality);
+  const setVillageQuality = useSettingsStore((s) => s.setVillageQuality);
+
+  useEffect(() => {
+    if (!INTEGRATION) return;
+    loadVillageQuality().catch((error) => reportError("settings.villageQualityRead", error));
+  }, [loadVillageQuality]);
+
+  // Published builds draw no engine map, and an unloaded or unidentified phone has no level to show
+  // or to change: the row would be wired to nothing, or a tap would guess the current level.
+  if (!INTEGRATION || !quality) return null;
+  return (
+    <SettingRow
+      testID="settings-village-quality"
+      icon={<Zap size={22} color="text" />}
+      label={t("village.engine.quality")}
+      value={
+        quality.level === "lite"
+          ? t("village.engine.quality_lite")
+          : t("village.engine.quality_rich")
+      }
+      hint={t(
+        quality.source === "device"
+          ? "village.engine.quality_from_device"
+          : "village.engine.quality_from_setting",
+      )}
+      onPress={() => {
+        haptics.selection();
+        setVillageQuality(quality.level === "lite" ? "rich" : "lite").catch((error) =>
+          reportError("settings.villageQualityWrite", error),
+        );
+      }}
+    />
+  );
 }
 
 export default function SettingsScreen() {
@@ -553,6 +594,7 @@ export default function SettingsScreen() {
             testID="settings-sound"
             icon={<Volume2 size={22} color="text" />}
             label={t("settings.sound")}
+            hint={t("settings.sound_hint")}
             value={soundEnabled ? t("common.on") : t("common.off")}
             onPress={() => {
               haptics.selection();
@@ -651,6 +693,8 @@ export default function SettingsScreen() {
           </Text>
 
           <MapStyleRow />
+
+          <VillageQualityRow />
 
           <OutingDisplayRow />
 

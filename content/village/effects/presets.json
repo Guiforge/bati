@@ -1,0 +1,1161 @@
+{
+  "banner": {
+    "kind": "sway",
+    "family": "wind"
+  },
+  "burst.reveal": {
+    "kind": "sheet",
+    "sheet": "reveal_burst",
+    "columns": 4,
+    "rows": 2,
+    "fps": 12,
+    "holds": [0, 0, 1, 2, 2, 3, 4, 5, 5, 6, 7, 7],
+    "rest": 3,
+    "family": "growth",
+    "day": "content/village/effects/blockout/reveal_burst.webp",
+    "night": "content/village/effects/blockout/reveal_burst.webp",
+    "anchor": [64, 108],
+    "production": false
+  },
+  "drops": {
+    "kind": "particles",
+    "particle": "drops",
+    "count": 1,
+    "size": 1.6,
+    "family": "water"
+  },
+  "embers": {
+    "kind": "particles",
+    "particle": "embers",
+    "count": 1,
+    "size": 4,
+    "family": "fire"
+  },
+  "falls": {
+    "kind": "particles",
+    "particle": "falls",
+    "count": 1,
+    "size": 2.2,
+    "family": "water"
+  },
+  "fireflies": {
+    "kind": "particles",
+    "particle": "fireflies",
+    "count": 1,
+    "size": 2.5,
+    "family": "fireflies"
+  },
+  "flame": {
+    "kind": "glow",
+    "breath": 1,
+    "family": "fire"
+  },
+  "flame.sleeping": {
+    "kind": "glow",
+    "breath": 0.42,
+    "family": "fire"
+  },
+  "light.beam": {
+    "kind": "glow",
+    "light": "beam",
+    "family": "fire"
+  },
+  "light.crystal": {
+    "kind": "glow",
+    "light": "crystal",
+    "family": "fire"
+  },
+  "light.fire": {
+    "kind": "glow",
+    "light": "fire",
+    "family": "fire"
+  },
+  "light.glyph": {
+    "kind": "glow",
+    "light": "glyph",
+    "family": "fire"
+  },
+  "light.window": {
+    "kind": "glow",
+    "light": "window",
+    "family": "lights"
+  },
+  "motes": {
+    "kind": "particles",
+    "particle": "magic",
+    "count": 1,
+    "size": 2.5,
+    "family": "lights"
+  },
+  "runes": {
+    "kind": "particles",
+    "particle": "runes",
+    "count": 1,
+    "size": 3,
+    "family": "lights"
+  },
+  "shimmer.basin": {
+    "kind": "shimmer",
+    "count": 3,
+    "radius": 190,
+    "family": "water"
+  },
+  "shimmer.ford": {
+    "kind": "shimmer",
+    "count": 1,
+    "radius": 150,
+    "family": "water"
+  },
+  "smoke": {
+    "kind": "particles",
+    "particle": "smoke",
+    "count": 2,
+    "size": 12,
+    "family": "smoke",
+    "art": "fx.smoke.wood"
+  },
+  "smoke.chimney": {
+    "kind": "particles",
+    "particle": "smoke",
+    "count": 2,
+    "size": 20,
+    "family": "smoke",
+    "art": "fx.smoke.wood"
+  },
+  "smoke.small": {
+    "kind": "particles",
+    "particle": "smoke",
+    "count": 2,
+    "size": 12,
+    "family": "smoke",
+    "art": "fx.smoke.wood"
+  },
+  "smoke.cottage": {
+    "kind": "particles",
+    "particle": "smoke",
+    "count": 2,
+    "size": 12,
+    "family": "scenery",
+    "art": "fx.smoke.wood"
+  },
+  "sparks": {
+    "kind": "particles",
+    "particle": "sparks",
+    "count": 1,
+    "size": 4,
+    "family": "fire"
+  },
+  "star": {
+    "kind": "particles",
+    "particle": "star",
+    "count": 1,
+    "size": 2.5,
+    "family": "lights"
+  },
+  "light.pool": {
+    "kind": "glow",
+    "light": "pool",
+    "family": "fire"
+  },
+  "fx.smoke.wood": {
+    "kind": "sheet",
+    "sheet": "smoke_wood",
+    "columns": 4,
+    "rows": 2,
+    "fps": 11,
+    "holds": [0, 1, 2, 3, 4, 5, 6, 7],
+    "rest": 0,
+    "family": "fire",
+    "day": "assets/images/village/iso/effects/smoke_wood.webp",
+    "night": "assets/images/village/iso/effects/smoke_night.webp",
+    "anchor": [64, 64],
+    "production": true
+  },
+  "fx.smoke.forge": {
+    "kind": "sheet",
+    "sheet": "smoke_forge",
+    "columns": 4,
+    "rows": 2,
+    "fps": 11,
+    "holds": [0, 1, 2, 3, 4, 5, 6, 7],
+    "rest": 0,
+    "family": "fire",
+    "day": "assets/images/village/iso/effects/smoke_forge.webp",
+    "night": "assets/images/village/iso/effects/smoke_night.webp",
+    "anchor": [64, 64],
+    "production": true
+  },
+  "fx.flame": {
+    "kind": "sheet",
+    "sheet": "flame_sheet",
+    "columns": 4,
+    "rows": 2,
+    "fps": 11,
+    "holds": [0, 1, 2, 3, 4, 5, 6, 7],
+    "rest": 0,
+    "family": "fire",
+    "day": "assets/images/village/iso/effects/flame_sheet.webp",
+    "night": "assets/images/village/iso/effects/flame_sheet.webp",
+    "anchor": [64, 120],
+    "production": true
+  },
+  "smoke.forge": {
+    "kind": "particles",
+    "particle": "smoke",
+    "count": 2,
+    "size": 22,
+    "family": "smoke",
+    "art": "fx.smoke.forge"
+  },
+  "torch": {
+    "kind": "particles",
+    "particle": "flame",
+    "count": 1,
+    "size": 8,
+    "family": "fire",
+    "art": "fx.flame"
+  },
+  "brazier": {
+    "kind": "particles",
+    "particle": "flame",
+    "count": 1,
+    "size": 18,
+    "family": "fire",
+    "art": "fx.flame"
+  },
+  "light.blaze": {
+    "kind": "glow",
+    "light": "blaze",
+    "family": "fire"
+  },
+  "torch.post": {
+    "kind": "particles",
+    "particle": "flame",
+    "count": 1,
+    "size": 8,
+    "family": "fire",
+    "art": "fx.flame",
+    "pole": 9
+  },
+  "brazier.small": {
+    "kind": "particles",
+    "particle": "flame",
+    "count": 1,
+    "size": 11,
+    "family": "fire",
+    "art": "fx.flame"
+  },
+  "fx.rig.smith.tool": {
+    "kind": "sheet",
+    "sheet": "rig_smith_tool",
+    "columns": 1,
+    "rows": 1,
+    "fps": 1,
+    "holds": [0],
+    "rest": 0,
+    "family": "villagers",
+    "day": "assets/images/village/iso/rigs/smith_tool.webp",
+    "night": "assets/images/village/iso/rigs/smith_tool_night.webp",
+    "anchor": [108, 108],
+    "production": true
+  },
+  "fx.rig.smith.legs": {
+    "kind": "sheet",
+    "sheet": "rig_smith_legs",
+    "columns": 1,
+    "rows": 1,
+    "fps": 1,
+    "holds": [0],
+    "rest": 0,
+    "family": "villagers",
+    "day": "assets/images/village/iso/rigs/smith_legs.webp",
+    "night": "assets/images/village/iso/rigs/smith_legs_night.webp",
+    "anchor": [81, 81],
+    "production": true
+  },
+  "fx.rig.smith.body": {
+    "kind": "sheet",
+    "sheet": "rig_smith_body",
+    "columns": 1,
+    "rows": 1,
+    "fps": 1,
+    "holds": [0],
+    "rest": 0,
+    "family": "villagers",
+    "day": "assets/images/village/iso/rigs/smith_body.webp",
+    "night": "assets/images/village/iso/rigs/smith_body_night.webp",
+    "anchor": [151, 151],
+    "production": true
+  },
+  "fx.rig.champion.tool": {
+    "kind": "sheet",
+    "sheet": "rig_champion_tool",
+    "columns": 1,
+    "rows": 1,
+    "fps": 1,
+    "holds": [0],
+    "rest": 0,
+    "family": "villagers",
+    "day": "assets/images/village/iso/rigs/champion_tool.webp",
+    "night": "assets/images/village/iso/rigs/champion_tool_night.webp",
+    "anchor": [101, 101],
+    "production": true
+  },
+  "fx.rig.champion.legs": {
+    "kind": "sheet",
+    "sheet": "rig_champion_legs",
+    "columns": 1,
+    "rows": 1,
+    "fps": 1,
+    "holds": [0],
+    "rest": 0,
+    "family": "villagers",
+    "day": "assets/images/village/iso/rigs/champion_legs.webp",
+    "night": "assets/images/village/iso/rigs/champion_legs_night.webp",
+    "anchor": [75, 75],
+    "production": true
+  },
+  "fx.rig.champion.body": {
+    "kind": "sheet",
+    "sheet": "rig_champion_body",
+    "columns": 1,
+    "rows": 1,
+    "fps": 1,
+    "holds": [0],
+    "rest": 0,
+    "family": "villagers",
+    "day": "assets/images/village/iso/rigs/champion_body.webp",
+    "night": "assets/images/village/iso/rigs/champion_body_night.webp",
+    "anchor": [143, 143],
+    "production": true
+  },
+  "fx.rig.sage.tool": {
+    "kind": "sheet",
+    "sheet": "rig_sage_tool",
+    "columns": 1,
+    "rows": 1,
+    "fps": 1,
+    "holds": [0],
+    "rest": 0,
+    "family": "villagers",
+    "day": "assets/images/village/iso/rigs/sage_tool.webp",
+    "night": "assets/images/village/iso/rigs/sage_tool_night.webp",
+    "anchor": [153, 153],
+    "production": true
+  },
+  "fx.rig.sage.head": {
+    "kind": "sheet",
+    "sheet": "rig_sage_head",
+    "columns": 1,
+    "rows": 1,
+    "fps": 1,
+    "holds": [0],
+    "rest": 0,
+    "family": "villagers",
+    "day": "assets/images/village/iso/rigs/sage_head.webp",
+    "night": "assets/images/village/iso/rigs/sage_head_night.webp",
+    "anchor": [68, 68],
+    "production": true
+  },
+  "fx.rig.sage.legs": {
+    "kind": "sheet",
+    "sheet": "rig_sage_legs",
+    "columns": 1,
+    "rows": 1,
+    "fps": 1,
+    "holds": [0],
+    "rest": 0,
+    "family": "villagers",
+    "day": "assets/images/village/iso/rigs/sage_legs.webp",
+    "night": "assets/images/village/iso/rigs/sage_legs_night.webp",
+    "anchor": [83, 83],
+    "production": true
+  },
+  "fx.rig.sage.body": {
+    "kind": "sheet",
+    "sheet": "rig_sage_body",
+    "columns": 1,
+    "rows": 1,
+    "fps": 1,
+    "holds": [0],
+    "rest": 0,
+    "family": "villagers",
+    "day": "assets/images/village/iso/rigs/sage_body.webp",
+    "night": "assets/images/village/iso/rigs/sage_body_night.webp",
+    "anchor": [142, 142],
+    "production": true
+  },
+  "fx.rig.well.tool": {
+    "kind": "sheet",
+    "sheet": "rig_well_tool",
+    "columns": 1,
+    "rows": 1,
+    "fps": 1,
+    "holds": [0],
+    "rest": 0,
+    "family": "villagers",
+    "day": "assets/images/village/iso/rigs/well_tool.webp",
+    "night": "assets/images/village/iso/rigs/well_tool_night.webp",
+    "anchor": [61, 61],
+    "production": true
+  },
+  "fx.rig.well.legs": {
+    "kind": "sheet",
+    "sheet": "rig_well_legs",
+    "columns": 1,
+    "rows": 1,
+    "fps": 1,
+    "holds": [0],
+    "rest": 0,
+    "family": "villagers",
+    "day": "assets/images/village/iso/rigs/well_legs.webp",
+    "night": "assets/images/village/iso/rigs/well_legs_night.webp",
+    "anchor": [84, 84],
+    "production": true
+  },
+  "fx.rig.well.body": {
+    "kind": "sheet",
+    "sheet": "rig_well_body",
+    "columns": 1,
+    "rows": 1,
+    "fps": 1,
+    "holds": [0],
+    "rest": 0,
+    "family": "villagers",
+    "day": "assets/images/village/iso/rigs/well_body.webp",
+    "night": "assets/images/village/iso/rigs/well_body_night.webp",
+    "anchor": [145, 145],
+    "production": true
+  },
+  "fx.rig.cook.tool": {
+    "kind": "sheet",
+    "sheet": "rig_cook_tool",
+    "columns": 1,
+    "rows": 1,
+    "fps": 1,
+    "holds": [0],
+    "rest": 0,
+    "family": "villagers",
+    "day": "assets/images/village/iso/rigs/cook_tool.webp",
+    "night": "assets/images/village/iso/rigs/cook_tool_night.webp",
+    "anchor": [114, 114],
+    "production": true
+  },
+  "fx.rig.cook.legs": {
+    "kind": "sheet",
+    "sheet": "rig_cook_legs",
+    "columns": 1,
+    "rows": 1,
+    "fps": 1,
+    "holds": [0],
+    "rest": 0,
+    "family": "villagers",
+    "day": "assets/images/village/iso/rigs/cook_legs.webp",
+    "night": "assets/images/village/iso/rigs/cook_legs_night.webp",
+    "anchor": [104, 104],
+    "production": true
+  },
+  "fx.rig.cook.body": {
+    "kind": "sheet",
+    "sheet": "rig_cook_body",
+    "columns": 1,
+    "rows": 1,
+    "fps": 1,
+    "holds": [0],
+    "rest": 0,
+    "family": "villagers",
+    "day": "assets/images/village/iso/rigs/cook_body.webp",
+    "night": "assets/images/village/iso/rigs/cook_body_night.webp",
+    "anchor": [137, 137],
+    "production": true
+  },
+  "fx.rig.poker.tool": {
+    "kind": "sheet",
+    "sheet": "rig_poker_tool",
+    "columns": 1,
+    "rows": 1,
+    "fps": 1,
+    "holds": [0],
+    "rest": 0,
+    "family": "villagers",
+    "day": "assets/images/village/iso/rigs/poker_tool.webp",
+    "night": "assets/images/village/iso/rigs/poker_tool_night.webp",
+    "anchor": [158, 158],
+    "production": true
+  },
+  "fx.rig.poker.legs": {
+    "kind": "sheet",
+    "sheet": "rig_poker_legs",
+    "columns": 1,
+    "rows": 1,
+    "fps": 1,
+    "holds": [0],
+    "rest": 0,
+    "family": "villagers",
+    "day": "assets/images/village/iso/rigs/poker_legs.webp",
+    "night": "assets/images/village/iso/rigs/poker_legs_night.webp",
+    "anchor": [85, 85],
+    "production": true
+  },
+  "fx.rig.poker.body": {
+    "kind": "sheet",
+    "sheet": "rig_poker_body",
+    "columns": 1,
+    "rows": 1,
+    "fps": 1,
+    "holds": [0],
+    "rest": 0,
+    "family": "villagers",
+    "day": "assets/images/village/iso/rigs/poker_body.webp",
+    "night": "assets/images/village/iso/rigs/poker_body_night.webp",
+    "anchor": [147, 147],
+    "production": true
+  },
+  "fx.rig.wrestlers.legs": {
+    "kind": "sheet",
+    "sheet": "rig_wrestlers_legs",
+    "columns": 1,
+    "rows": 1,
+    "fps": 1,
+    "holds": [0],
+    "rest": 0,
+    "family": "villagers",
+    "day": "assets/images/village/iso/rigs/wrestlers_legs.webp",
+    "night": "assets/images/village/iso/rigs/wrestlers_legs_night.webp",
+    "anchor": [103, 103],
+    "production": true
+  },
+  "fx.rig.wrestlers.body": {
+    "kind": "sheet",
+    "sheet": "rig_wrestlers_body",
+    "columns": 1,
+    "rows": 1,
+    "fps": 1,
+    "holds": [0],
+    "rest": 0,
+    "family": "villagers",
+    "day": "assets/images/village/iso/rigs/wrestlers_body.webp",
+    "night": "assets/images/village/iso/rigs/wrestlers_body_night.webp",
+    "anchor": [142, 142],
+    "production": true
+  },
+  "fx.rig.mower.tool": {
+    "kind": "sheet",
+    "sheet": "rig_mower_tool",
+    "columns": 1,
+    "rows": 1,
+    "fps": 1,
+    "holds": [0],
+    "rest": 0,
+    "family": "villagers",
+    "day": "assets/images/village/iso/rigs/mower_tool.webp",
+    "night": "assets/images/village/iso/rigs/mower_tool_night.webp",
+    "anchor": [120, 120],
+    "production": true
+  },
+  "fx.rig.mower.legs": {
+    "kind": "sheet",
+    "sheet": "rig_mower_legs",
+    "columns": 1,
+    "rows": 1,
+    "fps": 1,
+    "holds": [0],
+    "rest": 0,
+    "family": "villagers",
+    "day": "assets/images/village/iso/rigs/mower_legs.webp",
+    "night": "assets/images/village/iso/rigs/mower_legs_night.webp",
+    "anchor": [88, 88],
+    "production": true
+  },
+  "fx.rig.mower.body": {
+    "kind": "sheet",
+    "sheet": "rig_mower_body",
+    "columns": 1,
+    "rows": 1,
+    "fps": 1,
+    "holds": [0],
+    "rest": 0,
+    "family": "villagers",
+    "day": "assets/images/village/iso/rigs/mower_body.webp",
+    "night": "assets/images/village/iso/rigs/mower_body_night.webp",
+    "anchor": [138, 138],
+    "production": true
+  },
+  "fx.rig.soldier.target": {
+    "kind": "sheet",
+    "sheet": "rig_soldier_target",
+    "columns": 1,
+    "rows": 1,
+    "fps": 1,
+    "holds": [0],
+    "rest": 0,
+    "family": "villagers",
+    "day": "assets/images/village/iso/rigs/soldier_target.webp",
+    "night": "assets/images/village/iso/rigs/soldier_target_night.webp",
+    "anchor": [199, 199],
+    "production": true
+  },
+  "fx.rig.soldier.tool": {
+    "kind": "sheet",
+    "sheet": "rig_soldier_tool",
+    "columns": 1,
+    "rows": 1,
+    "fps": 1,
+    "holds": [0],
+    "rest": 0,
+    "family": "villagers",
+    "day": "assets/images/village/iso/rigs/soldier_tool.webp",
+    "night": "assets/images/village/iso/rigs/soldier_tool_night.webp",
+    "anchor": [133, 133],
+    "production": true
+  },
+  "fx.rig.soldier.legs": {
+    "kind": "sheet",
+    "sheet": "rig_soldier_legs",
+    "columns": 1,
+    "rows": 1,
+    "fps": 1,
+    "holds": [0],
+    "rest": 0,
+    "family": "villagers",
+    "day": "assets/images/village/iso/rigs/soldier_legs.webp",
+    "night": "assets/images/village/iso/rigs/soldier_legs_night.webp",
+    "anchor": [84, 84],
+    "production": true
+  },
+  "fx.rig.soldier.body": {
+    "kind": "sheet",
+    "sheet": "rig_soldier_body",
+    "columns": 1,
+    "rows": 1,
+    "fps": 1,
+    "holds": [0],
+    "rest": 0,
+    "family": "villagers",
+    "day": "assets/images/village/iso/rigs/soldier_body.webp",
+    "night": "assets/images/village/iso/rigs/soldier_body_night.webp",
+    "anchor": [161, 161],
+    "production": true
+  },
+  "rig.smith": {
+    "kind": "rig",
+    "family": "villagers",
+    "parts": [
+      {
+        "art": "fx.rig.smith.legs",
+        "at": [-6, -54],
+        "px": 162,
+        "motion": "still"
+      },
+      {
+        "art": "fx.rig.smith.tool",
+        "at": [49, -126],
+        "px": 216,
+        "motion": "strike.tool",
+        "parent": 2
+      },
+      {
+        "art": "fx.rig.smith.body",
+        "at": [-9, -92],
+        "px": 302,
+        "motion": "strike.body"
+      }
+    ],
+    "burst": [123, -53],
+    "scale": 0.64
+  },
+  "rig.smith.left": {
+    "kind": "rig",
+    "family": "villagers",
+    "parts": [
+      {
+        "art": "fx.rig.smith.legs",
+        "at": [-6, -54],
+        "px": 162,
+        "motion": "still"
+      },
+      {
+        "art": "fx.rig.smith.tool",
+        "at": [49, -126],
+        "px": 216,
+        "motion": "strike.tool",
+        "parent": 2
+      },
+      {
+        "art": "fx.rig.smith.body",
+        "at": [-9, -92],
+        "px": 302,
+        "motion": "strike.body"
+      }
+    ],
+    "burst": [123, -53],
+    "flip": true,
+    "scale": 0.64
+  },
+  "rig.drill": {
+    "kind": "rig",
+    "family": "villagers",
+    "parts": [
+      {
+        "art": "fx.rig.champion.legs",
+        "at": [-8, -51],
+        "px": 150,
+        "motion": "still"
+      },
+      {
+        "art": "fx.rig.champion.body",
+        "at": [-12, -90],
+        "px": 286,
+        "motion": "drill.body"
+      },
+      {
+        "art": "fx.rig.champion.tool",
+        "at": [42, -87],
+        "px": 202,
+        "motion": "drill.tool",
+        "parent": 1
+      }
+    ],
+    "scale": 0.66
+  },
+  "rig.drill.left": {
+    "kind": "rig",
+    "family": "villagers",
+    "parts": [
+      {
+        "art": "fx.rig.champion.legs",
+        "at": [-8, -51],
+        "px": 150,
+        "motion": "still"
+      },
+      {
+        "art": "fx.rig.champion.body",
+        "at": [-12, -90],
+        "px": 286,
+        "motion": "drill.body"
+      },
+      {
+        "art": "fx.rig.champion.tool",
+        "at": [42, -87],
+        "px": 202,
+        "motion": "drill.tool",
+        "parent": 1
+      }
+    ],
+    "flip": true,
+    "scale": 0.66
+  },
+  "rig.elder": {
+    "kind": "rig",
+    "family": "villagers",
+    "parts": [
+      {
+        "art": "fx.rig.sage.legs",
+        "at": [-22, -36],
+        "px": 166,
+        "motion": "still"
+      },
+      {
+        "art": "fx.rig.sage.tool",
+        "at": [31, -122],
+        "px": 306,
+        "motion": "elder.tool",
+        "parent": 2
+      },
+      {
+        "art": "fx.rig.sage.body",
+        "at": [-22, -82],
+        "px": 284,
+        "motion": "elder.body"
+      },
+      {
+        "art": "fx.rig.sage.head",
+        "at": [-18, -174],
+        "px": 136,
+        "motion": "elder.head",
+        "parent": 2
+      }
+    ],
+    "scale": 0.6
+  },
+  "rig.elder.left": {
+    "kind": "rig",
+    "family": "villagers",
+    "parts": [
+      {
+        "art": "fx.rig.sage.legs",
+        "at": [-22, -36],
+        "px": 166,
+        "motion": "still"
+      },
+      {
+        "art": "fx.rig.sage.tool",
+        "at": [31, -122],
+        "px": 306,
+        "motion": "elder.tool",
+        "parent": 2
+      },
+      {
+        "art": "fx.rig.sage.body",
+        "at": [-22, -82],
+        "px": 284,
+        "motion": "elder.body"
+      },
+      {
+        "art": "fx.rig.sage.head",
+        "at": [-18, -174],
+        "px": 136,
+        "motion": "elder.head",
+        "parent": 2
+      }
+    ],
+    "flip": true,
+    "scale": 0.6
+  },
+  "rig.water": {
+    "kind": "rig",
+    "family": "villagers",
+    "parts": [
+      {
+        "art": "fx.rig.well.legs",
+        "at": [-11, -75],
+        "px": 168,
+        "motion": "still"
+      },
+      {
+        "art": "fx.rig.well.tool",
+        "at": [54, -153],
+        "px": 122,
+        "motion": "haul.tool",
+        "parent": 2
+      },
+      {
+        "art": "fx.rig.well.body",
+        "at": [-12, -130],
+        "px": 290,
+        "motion": "haul.body"
+      }
+    ],
+    "scale": 0.59
+  },
+  "rig.water.left": {
+    "kind": "rig",
+    "family": "villagers",
+    "parts": [
+      {
+        "art": "fx.rig.well.legs",
+        "at": [-11, -75],
+        "px": 168,
+        "motion": "still"
+      },
+      {
+        "art": "fx.rig.well.tool",
+        "at": [54, -153],
+        "px": 122,
+        "motion": "haul.tool",
+        "parent": 2
+      },
+      {
+        "art": "fx.rig.well.body",
+        "at": [-12, -130],
+        "px": 290,
+        "motion": "haul.body"
+      }
+    ],
+    "flip": true,
+    "scale": 0.59
+  },
+  "rig.cook": {
+    "kind": "rig",
+    "family": "villagers",
+    "parts": [
+      {
+        "art": "fx.rig.cook.legs",
+        "at": [7, -78],
+        "px": 208,
+        "motion": "still"
+      },
+      {
+        "art": "fx.rig.cook.tool",
+        "at": [63, -148],
+        "px": 228,
+        "motion": "stir.tool",
+        "parent": 2
+      },
+      {
+        "art": "fx.rig.cook.body",
+        "at": [-12, -138],
+        "px": 274,
+        "motion": "stir.body"
+      }
+    ],
+    "scale": 0.59
+  },
+  "rig.cook.left": {
+    "kind": "rig",
+    "family": "villagers",
+    "parts": [
+      {
+        "art": "fx.rig.cook.legs",
+        "at": [7, -78],
+        "px": 208,
+        "motion": "still"
+      },
+      {
+        "art": "fx.rig.cook.tool",
+        "at": [63, -148],
+        "px": 228,
+        "motion": "stir.tool",
+        "parent": 2
+      },
+      {
+        "art": "fx.rig.cook.body",
+        "at": [-12, -138],
+        "px": 274,
+        "motion": "stir.body"
+      }
+    ],
+    "flip": true,
+    "scale": 0.59
+  },
+  "rig.stoker": {
+    "kind": "rig",
+    "family": "villagers",
+    "parts": [
+      {
+        "art": "fx.rig.poker.legs",
+        "at": [-12, -73],
+        "px": 170,
+        "motion": "still"
+      },
+      {
+        "art": "fx.rig.poker.tool",
+        "at": [44, -164],
+        "px": 316,
+        "motion": "poke.tool",
+        "parent": 2
+      },
+      {
+        "art": "fx.rig.poker.body",
+        "at": [-14, -128],
+        "px": 294,
+        "motion": "poke.body"
+      }
+    ],
+    "burst": [92, -4],
+    "scale": 0.58
+  },
+  "rig.stoker.left": {
+    "kind": "rig",
+    "family": "villagers",
+    "parts": [
+      {
+        "art": "fx.rig.poker.legs",
+        "at": [-12, -73],
+        "px": 170,
+        "motion": "still"
+      },
+      {
+        "art": "fx.rig.poker.tool",
+        "at": [44, -164],
+        "px": 316,
+        "motion": "poke.tool",
+        "parent": 2
+      },
+      {
+        "art": "fx.rig.poker.body",
+        "at": [-14, -128],
+        "px": 294,
+        "motion": "poke.body"
+      }
+    ],
+    "burst": [92, -4],
+    "flip": true,
+    "scale": 0.58
+  },
+  "rig.wrestlers": {
+    "kind": "rig",
+    "family": "villagers",
+    "parts": [
+      {
+        "art": "fx.rig.wrestlers.legs",
+        "at": [-15, -73],
+        "px": 206,
+        "motion": "still"
+      },
+      {
+        "art": "fx.rig.wrestlers.body",
+        "at": [-16, -128],
+        "px": 284,
+        "motion": "wrestle.body"
+      }
+    ],
+    "scale": 0.6
+  },
+  "rig.wrestlers.left": {
+    "kind": "rig",
+    "family": "villagers",
+    "parts": [
+      {
+        "art": "fx.rig.wrestlers.legs",
+        "at": [-15, -73],
+        "px": 206,
+        "motion": "still"
+      },
+      {
+        "art": "fx.rig.wrestlers.body",
+        "at": [-16, -128],
+        "px": 284,
+        "motion": "wrestle.body"
+      }
+    ],
+    "flip": true,
+    "scale": 0.6
+  },
+  "rig.mower": {
+    "kind": "rig",
+    "family": "villagers",
+    "parts": [
+      {
+        "art": "fx.rig.mower.legs",
+        "at": [-12, -79],
+        "px": 176,
+        "motion": "still"
+      },
+      {
+        "art": "fx.rig.mower.tool",
+        "at": [63, -101],
+        "px": 240,
+        "motion": "mow.tool",
+        "parent": 2
+      },
+      {
+        "art": "fx.rig.mower.body",
+        "at": [-14, -138],
+        "px": 276,
+        "motion": "mow.body"
+      }
+    ],
+    "scale": 0.59
+  },
+  "rig.mower.left": {
+    "kind": "rig",
+    "family": "villagers",
+    "parts": [
+      {
+        "art": "fx.rig.mower.legs",
+        "at": [-12, -79],
+        "px": 176,
+        "motion": "still"
+      },
+      {
+        "art": "fx.rig.mower.tool",
+        "at": [63, -101],
+        "px": 240,
+        "motion": "mow.tool",
+        "parent": 2
+      },
+      {
+        "art": "fx.rig.mower.body",
+        "at": [-14, -138],
+        "px": 276,
+        "motion": "mow.body"
+      }
+    ],
+    "flip": true,
+    "scale": 0.59
+  },
+  "rig.spar": {
+    "kind": "rig",
+    "family": "villagers",
+    "parts": [
+      {
+        "art": "fx.rig.soldier.target",
+        "at": [109, 0],
+        "px": 398,
+        "motion": "spar.target"
+      },
+      {
+        "art": "fx.rig.soldier.legs",
+        "at": [-32, -66],
+        "px": 168,
+        "motion": "still"
+      },
+      {
+        "art": "fx.rig.soldier.tool",
+        "at": [-2, -223],
+        "px": 266,
+        "motion": "spar.tool",
+        "parent": 3
+      },
+      {
+        "art": "fx.rig.soldier.body",
+        "at": [-34, -116],
+        "px": 322,
+        "motion": "spar.body"
+      }
+    ],
+    "scale": 0.58
+  },
+  "rig.spar.left": {
+    "kind": "rig",
+    "family": "villagers",
+    "parts": [
+      {
+        "art": "fx.rig.soldier.target",
+        "at": [109, 0],
+        "px": 398,
+        "motion": "spar.target"
+      },
+      {
+        "art": "fx.rig.soldier.legs",
+        "at": [-32, -66],
+        "px": 168,
+        "motion": "still"
+      },
+      {
+        "art": "fx.rig.soldier.tool",
+        "at": [-2, -223],
+        "px": 266,
+        "motion": "spar.tool",
+        "parent": 3
+      },
+      {
+        "art": "fx.rig.soldier.body",
+        "at": [-34, -116],
+        "px": 322,
+        "motion": "spar.body"
+      }
+    ],
+    "flip": true,
+    "scale": 0.58
+  },
+  "sails.rough": {
+    "kind": "rotate",
+    "turnsPerCycle": 0.5,
+    "restShare": 0,
+    "art": "elements/sails_rough",
+    "family": "mill"
+  },
+  "sails.solid": {
+    "kind": "rotate",
+    "turnsPerCycle": 0.5,
+    "restShare": 0,
+    "art": "elements/sails_solid",
+    "family": "mill"
+  },
+  "sails.grand": {
+    "kind": "rotate",
+    "turnsPerCycle": 0.5,
+    "restShare": 0,
+    "art": "elements/sails_grand",
+    "family": "mill"
+  },
+  "sails.legendary": {
+    "kind": "rotate",
+    "turnsPerCycle": 0.5,
+    "restShare": 0,
+    "art": "elements/sails_legendary",
+    "family": "mill"
+  }
+}

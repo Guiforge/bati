@@ -1,0 +1,17 @@
+// G8L-75 (from G8L-68): the keep's cover (tools/engine/cover.ts) at levels 7, 9, 10, 11, 12, max (every base claimed) and player, by day:
+// how much of the keep is hidden and by whom, and how much of every other trophy the keep hides.
+//   cp cover.ts.txt cover.ts; npx tsx <dir>/cover.ts; rm cover.ts
+import * as content from "@/content/village/generated/index.node";
+import { coverAt } from "@/tools/engine/cover";
+
+const pct = (v: number) => Math.round(v * 1000) / 10;
+for (const n of [7, 9, 10, 11, 12])
+  for (const state of ["max", "player"] as const) {
+    const bases = state === "max" ? Object.fromEntries(content.buildingIds.map((id) => [id, n])) : undefined;
+    const cover = coverAt(n, { state, ...(bases && { bases }) });
+    const keep = Object.entries(cover).find(([, c]) => c.configId === "keep");
+    const hides = Object.values(cover)
+      .filter((c) => (c.by[keep?.[0] ?? ""] ?? 0) > 0)
+      .map((c) => [c.configId, pct(c.by[keep?.[0] ?? ""] ?? 0)]);
+    console.log(JSON.stringify({ n, state, keep: keep && { hidden: pct(keep[1].hidden), by: keep[1].by }, hides }));
+  }

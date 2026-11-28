@@ -1,0 +1,5 @@
+{"model": "gpt-image-2.6-sunburst", "size": "2688x896", "quality": "high", "complexity": "medium", "dollars": 0.0548, "out": "fire_c1.png", "seconds": 27, "error": null}
+{"model": "gpt-image-2.6-sunburst", "size": "2688x896", "quality": "high", "complexity": "medium", "dollars": 0.0548, "out": "fire_c0.png", "seconds": 32, "error": null}
+{"model": "gpt-image-2.6-sunburst", "size": "1728x1024", "quality": "high", "complexity": "medium", "dollars": 0.0614, "out": "monument_c0.png", "seconds": 29, "error": null}
+{"model": "gpt-image-2.6-sunburst", "size": "1728x1024", "quality": "high", "complexity": "medium", "dollars": 0.0614, "out": "monument_c1.png", "seconds": 28, "error": null}
+{"model": "gpt-image-2.6-sunburst", "size": "1536x1024", "quality": "high", "complexity": "low", "dollars": 0.0459, "out": "beacon_c0.png", "seconds": 20, "error": null}

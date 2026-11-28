@@ -1,0 +1,3 @@
+import { s } from "../../../db/schema";
+
+export const bad = s;

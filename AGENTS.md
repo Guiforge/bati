@@ -301,7 +301,10 @@ Managed by [prek](https://github.com/j178/prek) via [`.pre-commit-config.yaml`](
   is: Play's length limits and the release notes of every listed language, which 2.12.0 found out
   about in the `play` job, after the tag.
   `licenses:check` runs when `package-lock.json` is staged.
-- **pre-push**: `npm test`.
+- **pre-push**: `npm run test:changed`, the suites jest links to files changed since the
+  branch's upstream (`origin/main` when it has none). CI runs the whole suite. Jest's graph only follows imports, so a change to a
+  `.sql` migration or a locale JSON can skip the suite that reads it: run `npm test` (or
+  `npm run test:fast`, 8 workers instead of 4, when nothing else is running) before trusting it.
 
 - While working: `npm run test:quick` (`jest --onlyChanged`) runs only the suites that import an
   uncommitted file. A loop, never a gate: suites that read through `fs` are outside its graph, so

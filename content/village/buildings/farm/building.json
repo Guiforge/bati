@@ -1,0 +1,140 @@
+{
+  "anchors": [
+    { "at": "hand:anchor0", "from": { "rank": 9 }, "kind": "smoke" },
+    { "at": "hand:anchor1", "from": { "rank": 9 }, "kind": "window" },
+    { "at": "hand:anchor2", "from": { "rank": 9 }, "kind": "magic" }
+  ],
+  "district": "crafts",
+  "effects": [
+    {
+      "at": "hand:sign_smoke_chimney_rough",
+      "count": 4,
+      "from": { "rank": 1 },
+      "use": "smoke.chimney",
+      "until": { "rank": 3 }
+    },
+    {
+      "at": "hand:sign_smoke_chimney_solid",
+      "count": 4,
+      "from": { "rank": 3 },
+      "use": "smoke.chimney",
+      "until": { "rank": 5 }
+    },
+    {
+      "at": "hand:sign_smoke_chimney_grand",
+      "count": 4,
+      "from": { "rank": 5 },
+      "use": "smoke.chimney",
+      "until": { "rank": 7 }
+    },
+    {
+      "at": "hand:sign_smoke_chimney_legendary",
+      "count": 4,
+      "from": { "rank": 7 },
+      "use": "smoke.chimney",
+      "until": { "rank": 9 }
+    },
+    {
+      "at": "hand:sign_smoke_chimney_mythic",
+      "count": 4,
+      "from": { "rank": 9 },
+      "use": "smoke.chimney"
+    }
+  ],
+  "footprint": [2, 3],
+  "gag": {
+    "beats": [
+      {
+        "beat": "A newborn calf lying at rest on a little straw, a padded wooden shoulder yoke beside it. Sober and quiet, nobody, no letters, matte, ink outlines, iso angle..",
+        "from": { "rank": 2 },
+        "visual": "elements/gag_2"
+      },
+      {
+        "beat": "A bigger calf lying at rest on straw, the same padded yoke beside it. Sober and quiet, nobody, no letters, matte, ink outlines, iso angle..",
+        "from": { "rank": 4 },
+        "visual": "elements/gag_4"
+      },
+      {
+        "beat": "A young bull lying at rest on straw, the same padded yoke beside it. Sober and quiet, nobody, no letters, matte, ink outlines, iso angle..",
+        "from": { "rank": 6 },
+        "visual": "elements/gag_6"
+      },
+      {
+        "beat": "A full-grown bull lying at rest on straw, the same padded yoke beside it. Sober and quiet, nobody, no letters, matte, ink outlines, iso angle..",
+        "from": { "rank": 8 },
+        "visual": "elements/gag_8"
+      },
+      {
+        "beat": "A full-grown bull lying at rest on straw, calm, the padded yoke resting across its own back. Sober and quiet, nobody, no letters, matte, ink outlines, iso angle..",
+        "from": { "rank": 9 },
+        "visual": "elements/gag_10"
+      }
+    ],
+    "slot": "hand:gagSlot"
+  },
+  "id": "farm",
+  "lights": [
+    { "at": "hand:lit_solid_0", "from": { "rank": 3 }, "kind": "window", "until": { "rank": 5 } },
+    { "at": "hand:lit_solid_1", "from": { "rank": 3 }, "kind": "window", "until": { "rank": 5 } },
+    { "at": "hand:lit_grand_0", "from": { "rank": 5 }, "kind": "window", "until": { "rank": 7 } },
+    {
+      "at": "hand:lit_legendary_0",
+      "from": { "rank": 7 },
+      "kind": "window",
+      "until": { "rank": 9 }
+    },
+    {
+      "at": "hand:lit_legendary_1",
+      "from": { "rank": 7 },
+      "kind": "window",
+      "until": { "rank": 9 }
+    },
+    {
+      "at": "hand:lit_legendary_2",
+      "from": { "rank": 7 },
+      "kind": "window",
+      "until": { "rank": 9 }
+    },
+    { "at": "hand:lit_mythic_0", "from": { "rank": 9 }, "kind": "window" }
+  ],
+  "perch": true,
+  "scale": 1.25,
+  "stages": {
+    "rough": { "anchor": [448, 1107], "production": false, "status": "judged", "visual": "rough" },
+    "solid": { "anchor": [448, 1094], "production": false, "status": "judged", "visual": "solid" },
+    "grand": { "anchor": [448, 1094], "production": false, "status": "judged", "visual": "grand" },
+    "legendary": {
+      "anchor": [448, 1121],
+      "production": false,
+      "status": "judged",
+      "visual": "legendary"
+    },
+    "mythic": { "anchor": [448, 1119], "production": false, "status": "judged", "visual": "mythic" }
+  },
+  "teasers": [
+    {
+      "from": { "rank": 2 },
+      "offset": "hand:teaserAt",
+      "until": { "rank": 3 },
+      "visual": "elements/teaser_r2_stake_and_posts"
+    },
+    {
+      "from": { "rank": 4 },
+      "offset": "hand:teaserAt",
+      "until": { "rank": 5 },
+      "visual": "elements/teaser_r4_frame_and_thatch"
+    },
+    {
+      "from": { "rank": 6 },
+      "offset": "hand:teaserAt",
+      "until": { "rank": 7 },
+      "visual": "elements/teaser_r6_collar_and_ladder"
+    },
+    {
+      "from": { "rank": 8 },
+      "offset": "hand:teaserAt",
+      "until": { "rank": 9 },
+      "visual": "elements/teaser_r8_giant_cob"
+    }
+  ]
+}

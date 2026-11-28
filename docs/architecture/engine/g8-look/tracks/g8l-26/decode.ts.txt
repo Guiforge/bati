@@ -1,0 +1,65 @@
+// G8L-18b: the decoded MB at the opening, per level, as `budget` counts it (standard quality, density 3, day and night,
+// first wave, the detail zone budget-cmd uses), at the zoom tier the opening frame decodes on. Run: npx tsx <this file>
+import * as nodeContent from "@/content/village/generated/index.node";
+import { shadowsOf } from "@/content/village/generated/shadows";
+import type { VisualStage } from "@/src/engine/behaviour/life";
+import { planWave } from "@/src/engine/behaviour/plan";
+import { frameScene, openingBox, zoomLevelOf } from "@/src/engine/core/camera";
+import { budget } from "@/src/engine/scene/budget";
+import { drawnStage } from "@/src/engine/scene/buildings";
+import { standingAt } from "@/src/engine/scene/ground";
+import { APP_BAND, PHONE_AREA } from "@/tools/engine/png/resolve";
+import { sceneOf } from "@/tools/engine/scene-cmd";
+
+const content = { ...nodeContent, shadowsOf };
+const ENV = { density: 3, viewport: { w: 425, h: 946 } };
+const { steps, hysteresis } = content.mapMeta.zoom;
+const span = (steps[steps.length - 2] ?? 1) * (1 - hysteresis);
+const [w, h] = [(1.25 * ENV.viewport.w) / span, (1.25 * ENV.viewport.h) / span];
+for (let n = 1; n <= 12; n++) {
+  const out: string[] = [];
+  for (const light of ["day", "night"] as const) {
+    const scene = sceneOf({ n, light, quality: "standard", day: 1 });
+    const zoom = frameScene(openingBox(scene), PHONE_AREA, content.mapMeta.zoom, APP_BAND).zoom;
+    const tier = zoomLevelOf(zoom, -1, content.mapMeta.zoom);
+    const stages: Record<string, VisualStage> = Object.fromEntries(
+      standingAt(content, n).flatMap((id) => {
+        const found = drawnStage(content.buildingOf(id), n, 0, light);
+        return found ? [[id, found.stage as VisualStage]] : [];
+      }),
+    );
+    const plan = planWave({
+      scene,
+      content,
+      day: 1,
+      waveNumber: 0,
+      waveSinceMount: 0,
+      start: {},
+      party: false,
+      favoured: null,
+      startMs: 0,
+      villageLevel: n,
+      light,
+      band: light,
+      quality: "standard",
+      stages,
+    });
+    const zone = {
+      x: scene.bounds.x + scene.bounds.w / 2 - w / 2,
+      y: scene.bounds.y + scene.bounds.h / 2 - h / 2,
+      w,
+      h,
+    };
+    const r = budget(
+      scene,
+      plan,
+      "standard",
+      { light, ...ENV, zoomLevel: tier, zone, villageLevel: n },
+      content,
+    );
+    out.push(
+      `${light} ${r.lines.decodedMb.value.toFixed(0)} MB (tier ${tier}, zoom ${zoom.toFixed(3)})`,
+    );
+  }
+  process.stdout.write(`L${n} ${out.join(", ")}\n`);
+}

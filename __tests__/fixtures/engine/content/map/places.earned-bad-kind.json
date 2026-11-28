@@ -1,0 +1,85 @@
+{
+  "cells": {
+    "castle_wall": {
+      "cells": [],
+      "from": 6,
+      "walkTarget": false
+    },
+    "fire": {
+      "cells": [[11, 11], [12, 10]],
+      "from": 1,
+      "walkTarget": true
+    },
+    "forestEdge": {
+      "cells": [[0, 4], [1, 4], [2, 4]],
+      "from": 5,
+      "walkTarget": true
+    },
+    "gate": {
+      "cells": [[18, 10], [19, 10]],
+      "from": 6,
+      "walkTarget": true
+    },
+    "heroes_hall": {
+      "cells": [[7, 8], [7, 9]],
+      "from": 1,
+      "walkTarget": true
+    },
+    "square": {
+      "cells": [[9, 11], [10, 12]],
+      "from": 1,
+      "walkTarget": true
+    }
+  },
+  "frameAnchor": "building:heroes_hall",
+  "roadEnds": [[0, 10], [19, 10], [12, 19]],
+  "roadRank": [12, 11],
+  "southRoad": [
+    [13, 20.6],
+    [15.5, 21],
+    [19, 21.5],
+    [22, 22],
+    [24, 25],
+    [27, 26],
+    [29, 30],
+    [33, 32],
+    [36, 36],
+    [39, 38],
+    [41, 43],
+    [44, 44]
+  ],
+  "statue": [13, 12],
+  "terrain": {
+    "h": 2152,
+    "w": 1656,
+    "x": -348,
+    "y": -836
+  },
+  "earnedSlots": {
+    "ages": {
+      "kind": "shrine",
+      "cells": [[14, 17], [15, 17], [16, 17]],
+      "from": 6
+    },
+    "bossStatues": {
+      "kind": "monument",
+      "cells": [[7, 11], [8, 11], [9, 11]],
+      "from": 1
+    },
+    "rampartStones": {
+      "kind": "monument",
+      "cells": [[17, 14], [9, 16], [14, 16]],
+      "from": 6
+    },
+    "seasonBanners": {
+      "kind": "trophy",
+      "cells": [[13, 14], [14, 14]],
+      "from": 3
+    },
+    "trophies": {
+      "kind": "trophy",
+      "cells": [[12, 9], [13, 9]],
+      "from": 1
+    }
+  }
+}

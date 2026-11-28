@@ -1,0 +1,26 @@
+{
+  "offsets": { "teaserAt": [282, -130] },
+  "points": {
+    "anchor0": [500, 235],
+    "doorway_grand_0": [206, 654],
+    "g8l19c_torch_post_rough": [516, 1013],
+    "g8l25_spar_grand": [240, 900],
+    "g8l25_spar_legendary": [230, 870],
+    "g8l25_spar_mythic": [230, 880],
+    "g8l25_spar_rough": [190, 1010],
+    "g8l25_spar_solid": [180, 1020],
+    "gagSlot": [250, 948],
+    "light0": [500, 230],
+    "light1": [520, 745],
+    "light2": [515, 830],
+    "lit_grand_0": [214, 664],
+    "lit_mythic_0": [524, 856],
+    "lit_mythic_1": [496, 252],
+    "lit_mythic_2": [524, 741],
+    "lit_mythic_3": [541, 245],
+    "lit_rough_0": [398, 978],
+    "lit_solid_0": [303, 834],
+    "pane_rough_0": [405, 975],
+    "pane_solid_0": [300, 835]
+  }
+}

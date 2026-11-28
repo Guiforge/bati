@@ -1,0 +1,71 @@
+{
+  "light": "day",
+  "ground": [],
+  "scene": {
+    "layers": {
+      "world": [],
+      "ground": [],
+      "paintedForest": [],
+      "ambiance": [
+        {
+          "id": "ambiance:veil",
+          "kind": "ambiance",
+          "layer": "ambiance",
+          "slot": [{ "part": "body", "visual": "isoJourVoile" }],
+          "rankRule": "static",
+          "blocks": "none",
+          "configId": "veil",
+          "traits": {},
+          "pose": { "x": -638, "y": -230, "w": 1156, "h": 748 },
+          "footprint": { "corner": [-9, -9], "size": [29, 29] },
+          "cyclic": true
+        }
+      ],
+      "objects": [
+        {
+          "id": "building:barn",
+          "kind": "building",
+          "layer": "objects",
+          "footprint": { "corner": [-3, -2], "size": [2, 3] },
+          "slot": [
+            { "part": "body", "visual": "grand" },
+            {
+              "part": "front",
+              "visual": "elements/gag_3",
+              "box": { "x": -114.094, "y": -26.25, "w": 23.438, "h": 17.969 }
+            }
+          ],
+          "rankRule": "static",
+          "blocks": "cross",
+          "pose": { "x": -118, "y": -167.344, "w": 140, "h": 180 },
+          "configId": "barn",
+          "traits": {
+            "a11yDoor": "list",
+            "minHitDp": 48,
+            "shadow": [
+              [[-88.16, -26], [-88.16, -22], [-44.16, 0], [15.84, -30], [15.84, -42], [-20.16, -60]]
+            ]
+          }
+        }
+      ],
+      "air": [],
+      "cloudShadows": [
+        {
+          "id": "cloudShadow:0",
+          "kind": "cloudShadow",
+          "layer": "cloudShadows",
+          "slot": [],
+          "rankRule": "static",
+          "blocks": "none",
+          "configId": "cloud",
+          "traits": {},
+          "footprint": { "corner": [0, 0], "size": [1, 1] },
+          "pose": { "x": -300, "y": 100, "w": 120, "h": 60 }
+        }
+      ],
+      "overlay": []
+    },
+    "occupancy": { "origin": [0, 0], "size": [0, 0], "data": [] },
+    "bounds": { "x": -638, "y": -230, "w": 1156, "h": 748 }
+  }
+}

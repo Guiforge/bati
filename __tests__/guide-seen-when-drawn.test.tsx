@@ -1,3 +1,4 @@
+import "./helpers/gestureRuntime";
 import { act, render } from "@testing-library/react-native";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 import { TamaguiProvider } from "tamagui";
@@ -92,7 +93,18 @@ beforeEach(() => {
   useChorusStore.setState({ current: null, recentKeys: [], lastVillager: null, lastCameoAt: 0 });
 });
 
-describe("a guide is marked seen once it is drawn", () => {
+// The Village scene and the comeback read the wall clock: pinned, at noon and at 23:30.
+describe.each([
+  ["noon", 12, 0],
+  ["23:30", 23, 30],
+])("a guide is marked seen once it is drawn, at %s", (_label, h, m) => {
+  beforeEach(() => {
+    jest.useFakeTimers({ now: new Date(2026, 5, 21, h, m), advanceTimers: true });
+  });
+  afterEach(() => {
+    jest.useRealTimers();
+  });
+
   it("not when the Village scene failed to load and no figure was ever mounted", async () => {
     jest.spyOn(village, "getVillageScene").mockRejectedValue(new Error("db down"));
 

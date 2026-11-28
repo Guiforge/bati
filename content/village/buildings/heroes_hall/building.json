@@ -1,0 +1,142 @@
+{
+  "anchors": [
+    { "at": "hand:anchor0", "from": { "rank": 5 }, "kind": "window" },
+    { "at": "hand:anchor1", "from": { "rank": 5 }, "kind": "magic" }
+  ],
+  "district": "calm",
+  "effects": [
+    {
+      "at": "hand:sign_smoke_chimney_solid",
+      "count": 4,
+      "from": { "rank": 3 },
+      "use": "smoke.chimney",
+      "until": { "rank": 4 }
+    },
+    {
+      "at": "hand:sign_smoke_chimney_grand",
+      "count": 4,
+      "from": { "rank": 4 },
+      "use": "smoke.chimney",
+      "until": { "rank": 5 }
+    },
+    {
+      "at": "hand:sign_smoke_small_mythic",
+      "count": 2,
+      "from": { "rank": 5 },
+      "use": "smoke.small"
+    },
+    {
+      "at": "hand:g8l19c_torch_post_rough",
+      "count": 1,
+      "from": { "rank": 1 },
+      "until": { "rank": 3 },
+      "use": "torch"
+    },
+    {
+      "at": "hand:g8l19c_torch_yard_rough",
+      "count": 1,
+      "from": { "rank": 1 },
+      "until": { "rank": 3 },
+      "use": "torch.post"
+    },
+    { "at": "hand:g8l19c_sconce_left_mythic", "count": 1, "from": { "rank": 5 }, "use": "torch" },
+    { "at": "hand:g8l19c_sconce_right_mythic", "count": 1, "from": { "rank": 5 }, "use": "torch" },
+    {
+      "at": "hand:g8l25_torch_solid",
+      "count": 1,
+      "from": { "rank": 3 },
+      "until": { "rank": 4 },
+      "use": "torch.post"
+    },
+    {
+      "at": "hand:g8l25_torch_grand",
+      "count": 1,
+      "from": { "rank": 4 },
+      "until": { "rank": 5 },
+      "use": "torch.post"
+    }
+  ],
+  "footprint": [3, 3],
+  "gag": {
+    "beats": [
+      {
+        "beat": "A wobbling stack of six empty tankards on a stool. Big simple shapes readable at phone size. Objects only, no people, no letters, one subject alone on flat magenta, matte, ink outlines, same isometric angle..",
+        "from": { "rank": 2 },
+        "visual": "elements/gag_2"
+      },
+      {
+        "beat": "A wooden platter with a clean bone and a small barrel with its bung out. Big simple shapes readable at phone size. Objects only, no people, no letters, one subject alone on flat magenta, matte, ink outlines, same isometric angle..",
+        "from": { "rank": 3 },
+        "visual": "elements/gag_3"
+      },
+      {
+        "beat": "A row of worn boots drying on a low plank beside a bucket. Big simple shapes readable at phone size. Objects only, no people, no letters, one subject alone on flat magenta, matte, ink outlines, same isometric angle..",
+        "from": { "rank": 4 },
+        "visual": "elements/gag_4"
+      },
+      {
+        "beat": "A short plank table with every place laid, plates and tankards, every stool empty. Big simple shapes readable at phone size. Objects only, no people, no letters, one subject alone on flat magenta, matte, ink outlines, same isometric angle..",
+        "from": { "rank": 5 },
+        "visual": "elements/gag_5"
+      }
+    ],
+    "slot": "hand:gagSlot"
+  },
+  "id": "heroes_hall",
+  "lights": [
+    { "at": "hand:lit_solid_0", "from": { "rank": 3 }, "kind": "window", "until": { "rank": 4 } },
+    { "at": "hand:lit_solid_1", "from": { "rank": 3 }, "kind": "window", "until": { "rank": 4 } },
+    { "at": "hand:lit_solid_2", "from": { "rank": 3 }, "kind": "window", "until": { "rank": 4 } },
+    { "at": "hand:lit_grand_0", "from": { "rank": 4 }, "kind": "window", "until": { "rank": 5 } },
+    { "at": "hand:lit_grand_1", "from": { "rank": 4 }, "kind": "window", "until": { "rank": 5 } },
+    { "at": "hand:lit_grand_2", "from": { "rank": 4 }, "kind": "window", "until": { "rank": 5 } },
+    { "at": "hand:lit_mythic_0", "from": { "rank": 5 }, "kind": "fire" },
+    { "at": "hand:lit_mythic_1", "from": { "rank": 5 }, "kind": "window" },
+    { "at": "hand:lit_mythic_2", "from": { "rank": 5 }, "kind": "window" },
+    { "at": "hand:lit_mythic_3", "from": { "rank": 5 }, "kind": "window" },
+    { "at": "hand:great_doors", "byDay": true, "from": { "rank": 5 }, "kind": "fire" },
+    { "at": "hand:pool_doors", "from": { "rank": 5 }, "kind": "pool" },
+    {
+      "at": "hand:g8l19c_torch_post_rough",
+      "from": { "rank": 1 },
+      "until": { "rank": 3 },
+      "kind": "fire"
+    },
+    {
+      "at": "hand:g8l19c_torch_yard_rough",
+      "from": { "rank": 1 },
+      "until": { "rank": 3 },
+      "kind": "fire"
+    },
+    { "at": "hand:g8l19c_sconce_left_mythic", "from": { "rank": 5 }, "kind": "fire" },
+    { "at": "hand:g8l19c_sconce_right_mythic", "from": { "rank": 5 }, "kind": "fire" },
+    { "at": "hand:g8l19c_doors_blaze_mythic", "from": { "rank": 5 }, "kind": "blaze" },
+    {
+      "at": "hand:g8l25_torch_solid",
+      "from": { "rank": 3 },
+      "until": { "rank": 4 },
+      "kind": "fire"
+    },
+    {
+      "at": "hand:g8l25_torch_grand",
+      "from": { "rank": 4 },
+      "until": { "rank": 5 },
+      "kind": "fire"
+    }
+  ],
+  "scale": 1.25,
+  "stages": {
+    "rough": { "anchor": [448, 1069], "production": false, "status": "judged", "visual": "rough" },
+    "solid": { "anchor": [448, 1062], "production": false, "status": "judged", "visual": "solid" },
+    "grand": { "anchor": [448, 1061], "production": false, "status": "judged", "visual": "grand" },
+    "mythic": { "anchor": [448, 1076], "production": false, "status": "judged", "visual": "mythic" }
+  },
+  "teasers": [
+    {
+      "from": { "rank": 2 },
+      "offset": "hand:teaserAt",
+      "until": { "rank": 3 },
+      "visual": "elements/teaser_r2_gable_frame"
+    }
+  ]
+}

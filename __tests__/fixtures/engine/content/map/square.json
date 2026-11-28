@@ -1,0 +1,233 @@
+{
+  "rampart": {
+    "owner": "building:castle_wall",
+    "stretches": {
+      "rough": "rough",
+      "solid": "solid",
+      "grand": "solid",
+      "legendary": "solid",
+      "mythic": "solid"
+    },
+    "pieces": {
+      "rough": {
+        "corner": {
+          "anchor": [256, 576],
+          "day": "assets/images/village/iso/rempart/rough_corner.webp",
+          "night": "assets/images/village/iso/rempart/rough_corner.nuit.webp",
+          "production": true
+        },
+        "end": {
+          "anchor": [256, 576],
+          "day": "assets/images/village/iso/rempart/rough_end.webp",
+          "night": "assets/images/village/iso/rempart/rough_end.nuit.webp",
+          "production": true
+        },
+        "end_mgx": {
+          "anchor": [256, 576],
+          "day": "assets/images/village/iso/rempart/rough_end_mgx.webp",
+          "night": "assets/images/village/iso/rempart/rough_end_mgx.nuit.webp",
+          "production": true
+        },
+        "end_pgy": {
+          "anchor": [256, 576],
+          "day": "assets/images/village/iso/rempart/rough_end_pgy.webp",
+          "night": "assets/images/village/iso/rempart/rough_end_pgy.nuit.webp",
+          "production": true
+        },
+        "run_gx": {
+          "anchor": [256, 576],
+          "day": "assets/images/village/iso/rempart/rough_run_gx.webp",
+          "night": "assets/images/village/iso/rempart/rough_run_gx.nuit.webp",
+          "production": true
+        },
+        "run_gy": {
+          "anchor": [256, 576],
+          "day": "assets/images/village/iso/rempart/rough_run_gy.webp",
+          "night": "assets/images/village/iso/rempart/rough_run_gy.nuit.webp",
+          "production": true
+        }
+      },
+      "solid": {
+        "corner": {
+          "anchor": [256, 576],
+          "day": "assets/images/village/iso/rempart/solid_corner.webp",
+          "night": "assets/images/village/iso/rempart/solid_corner.nuit.webp",
+          "production": true
+        },
+        "end": {
+          "anchor": [256, 576],
+          "day": "assets/images/village/iso/rempart/solid_end.webp",
+          "night": "assets/images/village/iso/rempart/solid_end.nuit.webp",
+          "production": true
+        },
+        "end_mgx": {
+          "anchor": [256, 576],
+          "day": "assets/images/village/iso/rempart/solid_end_mgx.webp",
+          "night": "assets/images/village/iso/rempart/solid_end_mgx.nuit.webp",
+          "production": true
+        },
+        "end_pgy": {
+          "anchor": [256, 576],
+          "day": "assets/images/village/iso/rempart/solid_end_pgy.webp",
+          "night": "assets/images/village/iso/rempart/solid_end_pgy.nuit.webp",
+          "production": true
+        },
+        "run_gx": {
+          "anchor": [256, 576],
+          "day": "assets/images/village/iso/rempart/solid_run_gx.webp",
+          "night": "assets/images/village/iso/rempart/solid_run_gx.nuit.webp",
+          "production": true
+        },
+        "run_gy": {
+          "anchor": [256, 576],
+          "day": "assets/images/village/iso/rempart/solid_run_gy.webp",
+          "night": "assets/images/village/iso/rempart/solid_run_gy.nuit.webp",
+          "production": true
+        }
+      }
+    }
+  },
+  "statue": {
+    "animals": {
+      "bear": {
+        "anchor": [130, 225],
+        "day": "assets/images/village/iso/pieces/statue_ours.webp",
+        "night": "assets/images/village/iso/pieces/statue_ours.webp",
+        "production": true
+      },
+      "boar": {
+        "anchor": [130, 225],
+        "day": "assets/images/village/iso/pieces/statue_sanglier.webp",
+        "night": "assets/images/village/iso/pieces/statue_sanglier.webp",
+        "production": true
+      },
+      "ermine": {
+        "anchor": [130, 225],
+        "day": "assets/images/village/iso/pieces/statue_hermine.webp",
+        "night": "assets/images/village/iso/pieces/statue_hermine.webp",
+        "production": true
+      },
+      "horse": {
+        "anchor": [130, 225],
+        "day": "assets/images/village/iso/pieces/statue_cheval.webp",
+        "night": "assets/images/village/iso/pieces/statue_cheval.webp",
+        "production": true
+      },
+      "salmon": {
+        "anchor": [130, 225],
+        "day": "assets/images/village/iso/pieces/statue_saumon.webp",
+        "night": "assets/images/village/iso/pieces/statue_saumon.webp",
+        "production": true
+      },
+      "stag": {
+        "anchor": [130, 225],
+        "day": "assets/images/village/iso/pieces/statue_cerf.webp",
+        "night": "assets/images/village/iso/pieces/statue_cerf.webp",
+        "production": true
+      }
+    },
+    "materials": {
+      "young": {
+        "tint": "isoStatueBois",
+        "drawing": 0.5
+      },
+      "adult": {
+        "tint": null,
+        "drawing": 1
+      },
+      "venerable": {
+        "tint": "isoStatueBronze",
+        "drawing": 0.5
+      },
+      "legendary": {
+        "tint": "resourceGold",
+        "drawing": 0.45
+      }
+    },
+    "plinth": {
+      "young": 1,
+      "adult": 1.1,
+      "venerable": 1.2,
+      "legendary": 1.3
+    },
+    "empty": {
+      "w": 24,
+      "h": 6
+    }
+  },
+  "vocation": {
+    "practices": {
+      "run": {
+        "cloth": "isoFanion",
+        "ground": "track",
+        "objects": ["startArch", "milestone"],
+        "emblem": "wingedBoot",
+        "dashed": true
+      },
+      "calisthenics": {
+        "cloth": "isoQuartierEntrainement",
+        "ground": "sandYard",
+        "objects": ["pullUpFrame", "parallelBars"],
+        "emblem": "rings",
+        "dashed": false
+      },
+      "strength": {
+        "cloth": "isoQuartierArtisans",
+        "ground": "plateYard",
+        "objects": ["rack", "liftingStones"],
+        "emblem": "barbell",
+        "dashed": false
+      },
+      "yoga": {
+        "cloth": "isoQuartierCalme",
+        "ground": "rakedCircle",
+        "objects": ["matsAndLantern", "rolledMat"],
+        "emblem": "lotus",
+        "dashed": false
+      },
+      "ride": {
+        "cloth": "isoChampOcre",
+        "ground": "paddock",
+        "objects": ["hitchingPost", "trough"],
+        "emblem": "wheel",
+        "dashed": false
+      }
+    },
+    "objects": {
+      "cells": [[13, 11], [11, 12]],
+      "box": {
+        "left": 46,
+        "right": 46,
+        "top": 82,
+        "bottom": 20
+      }
+    },
+    "ground": {
+      "radius": 2.3
+    },
+    "banners": {
+      "feet": [[10.95, 8.8], [9.8, 9.95]],
+      "pole": 96,
+      "cloth": {
+        "w": 30,
+        "h": 52
+      }
+    },
+    "fills": {
+      "day": {
+        "earth": "isoVocationTerre",
+        "wood": "isoVocationBois",
+        "stone": "isoPierreChaudeClair",
+        "dark": "isoPierreChaudeSombre",
+        "light": "isoJourLavis"
+      },
+      "night": {
+        "earth": "isoVocationTerreNuit",
+        "wood": "isoTronc",
+        "stone": "isoPierreChaudeSombre",
+        "dark": "isoPaveSombreNuit",
+        "light": "isoPaveClairNuit"
+      }
+    }
+  }
+}

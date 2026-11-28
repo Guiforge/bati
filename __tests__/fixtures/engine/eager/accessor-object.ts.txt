@@ -1,0 +1,10 @@
+// @file components/village/engine/VillageMap.tsx
+import { waterConfig } from "../../../content/village/generated/index.app";
+export const water = () => waterConfig();
+// @file content/village/generated/index.app.ts
+export { waterConfig } from "./kinds";
+// @file content/village/generated/kinds/index.ts
+export function waterConfig() {
+  return require("./water").config;
+}
+export const WATER = { pools: [[3, 4]] };

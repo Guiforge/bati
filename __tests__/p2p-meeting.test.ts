@@ -65,9 +65,9 @@ describe("sealing and opening an offer", () => {
     const event = await sealOffer(secret, offer, now);
     expect(await openOffer(secret, event, now + 3600)).toEqual(null); // offer expired by then too
     expect(await openOffer(secret, event, now + 2 * 3600)).toBeNull();
-    expect(
-      await openOffer(secret, { ...event, content: `A${event.content.slice(1)}` }, now),
-    ).toBeNull();
+    // The content starts with a random nonce, so swap its first character for one it is not.
+    const changed = `${event.content[0] === "A" ? "B" : "A"}${event.content.slice(1)}`;
+    expect(await openOffer(secret, { ...event, content: changed }, now)).toBeNull();
     const expired = await sealOffer(secret, { ...offer, expiresAt: now - 1 }, now);
     expect(await openOffer(secret, expired, now)).toBeNull();
     const old = await sealOffer(secret, offer, now - 600);

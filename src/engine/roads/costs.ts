@@ -1,0 +1,61 @@
+// Walker costs over the layout grid (G6-14).
+
+import { type Cell, forEachCell, type Grid, getCell, makeGrid, setCell } from "../core/grid";
+import type { CostGrid } from "../nav/astar";
+import { drawnStage } from "../scene/buildings";
+import { standingAt } from "../scene/ground";
+import { rampartBlocks } from "../scene/rampart";
+import { squareBlocks } from "../scene/square";
+import type { Content } from "../scene/types";
+import { trafficOf, usedStreets } from "./network";
+
+// The drawn streets depend on content and level only (the roads are baked for the level's default village), so each is worked out once.
+const drawnCache = new WeakMap<Content, Map<number, Set<string>>>();
+/** The street cells drawn at this level, as `generate-roads` draws them: its default village's buildings with a door. */
+function drawnStreets(content: Content, villageLevel: number): Set<string> {
+  const byLevel = drawnCache.get(content) ?? new Map<number, Set<string>>();
+  drawnCache.set(content, byLevel);
+  let used = byLevel.get(villageLevel);
+  if (!used) {
+    const { layout, places, roads } = content.mapAt(villageLevel);
+    const withDoor = standingAt(content, villageLevel).filter((id) =>
+      drawnStage(content.buildingOf(id), villageLevel, 0, "day"),
+    );
+    used = usedStreets(layout, withDoor, trafficOf(layout, places, roads));
+    byLevel.set(villageLevel, used);
+  }
+  return used;
+}
+
+/** Walker costs over the layout grid: roads.costs by ground (null = Infinity), a path cell not drawn at this level at the grass price (walkers keep to the roads they are seen on, G8L-10c), Infinity off the island and on plot footprints, built or not (legacy grilleCouts), when roads.closed lists "offIsland"/"plots"; rampart cells, the statue cell, the vocation object cells (content.vocationConfig().objects.cells) and `animals` always Infinity. */
+export function walkerCosts(
+  content: Content,
+  villageLevel: number,
+  island: Grid<Uint8Array>,
+  animals: readonly Cell[] = [],
+): CostGrid {
+  const { layout, roads } = content.mapAt(villageLevel);
+  const grid = makeGrid(Float32Array, [layout.origin, layout.origin], [layout.size, layout.size]);
+  const closed = (c: Cell) => setCell(grid, c, Number.POSITIVE_INFINITY);
+  const drawn = drawnStreets(content, villageLevel);
+  forEachCell(grid, (c) => {
+    const laid = layout.ground[c[1] - layout.origin]?.[c[0] - layout.origin] ?? "";
+    const ground = laid === "path" && !drawn.has(`${c[0]},${c[1]}`) ? "grass" : laid;
+    const cost = roads.costs[ground as keyof typeof roads.costs];
+    setCell(grid, c, cost ?? Number.POSITIVE_INFINITY);
+    if (roads.closed.includes("offIsland") && getCell(island, c) !== 1) closed(c);
+  });
+  if (roads.closed.includes("plots"))
+    for (const id of content.buildingIds) {
+      const [x, y] = layout.plots[id];
+      const [w, d] = content.footprints[id];
+      for (let i = 0; i < w; i++) for (let j = 0; j < d; j++) closed([x + i, y + j]);
+    }
+  for (const { footprint } of [
+    ...rampartBlocks(content, villageLevel),
+    ...squareBlocks(content, villageLevel),
+  ])
+    closed(footprint.corner);
+  for (const a of animals) closed(a);
+  return grid;
+}

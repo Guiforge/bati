@@ -1,0 +1,10 @@
+11-11 13:48:07.838  2456  2526 I ActivityManager: Start proc 29155:com.guiforge.bati.perf/u0a394 for next-top-activity {com.guiforge.bati.perf/com.guiforge.bati.MainActivity}
+11-11 13:48:08.436 29155 29186 E ReactNativeJS: [bati-perf] mount 110006978.380221
+11-11 13:48:08.441 29155 29187 E unknown:ReactNative: console.error: [bati-perf] mount 110006978.380221, stack:
+11-11 13:48:08.550 29155 29186 E ReactNativeJS: [bati-perf] first commit 110007092.271992
+11-11 13:48:08.560 29155 29187 E unknown:ReactNative: console.error: [bati-perf] first commit 110007092.271992, stack:
+11-11 13:48:09.179  2456  2501 I ActivityTaskManager: Displayed com.guiforge.bati.perf/com.guiforge.bati.MainActivity for user 0: +1s359ms
+11-11 13:48:09.358 29155 29186 E ReactNativeJS: [bati-perf] ground loaded 110007900.597513
+11-11 13:48:09.369 29155 29187 E unknown:ReactNative: console.error: [bati-perf] ground loaded 110007900.597513, stack:
+11-11 13:48:09.476 29155 29186 E ReactNativeJS: [bati-perf] ready 110008018.161783
+11-11 13:48:09.482 29155 29187 E unknown:ReactNative: console.error: [bati-perf] ready 110008018.161783, stack:

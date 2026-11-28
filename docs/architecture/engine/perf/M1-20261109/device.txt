@@ -1,0 +1,9 @@
+serial: 0c7eca63
+model: Fairphone 6
+android: 16
+screen: 1116x2484, Physical density: 480
+app:  versionCode=21303 minSdk=24 targetSdk=36  versionName=2.13.3
+commit: 5423f36501c6edcdf5bac1fed4184cd507c11b5e
+clk_tck: 100
+date: 2026-11-09T13:59:43+01:00
+dev-iso: tier 12, light nuit, default quality (no engine quality levels yet); cold-open: the hero's own village and light

@@ -1,0 +1,58 @@
+// G8L-77: the per-muscle and per-style lifetime rep-equivalents of the golden hero (__tests__/golden-hero.test.ts) at the
+// XP of each village level's hero-level floor, read off its own seeded history. Prints the volumes as JSON; the ranks
+// in tools/engine/heroRanks.ts were written from this output.
+//   rename to derive-hero-ranks.ts, then npx tsx docs/architecture/engine/g8-look/rounds/g8l-77/derive-hero-ranks.ts
+// Same seed (db/historyStatements.ts, 3 years, GOLDEN_NOW) and the same sums as db/village.ts getLifetimeVolumeByMuscle
+// and getStyleVolumes (repEquivalent over completed_exercises x exercises x exercise_muscles), cut at a session prefix.
+import { createTestDb } from "../../../../../../__tests__/helpers/testDb";
+import { historyStatements } from "../../../../../../db/historyStatements";
+import golden from "../../../../../../__tests__/golden/hero-3-years.json";
+
+// db/village.ts TIER_LEVEL_FLOORS (that module pulls react-native, which tsx cannot load)
+const TIER_LEVEL_FLOORS = { 1: 1, 2: 3, 3: 5, 4: 8, 5: 10, 6: 13, 7: 15, 8: 18, 9: 20, 10: 25, 11: 32, 12: 40 };
+const GOLDEN_NOW = Date.UTC(2026, 2, 15, 12, 0, 0);
+const t = createTestDb();
+for (const s of historyStatements(3, Math.floor(GOLDEN_NOW / 1000))) t.sqlite.exec(s);
+
+const rep = `(CASE WHEN e.style = 'expedition' THEN 0
+  WHEN ce.resultType = 'time' THEN MAX(1, CAST(ROUND(ce.resultValue * 1.0 / 3) AS INTEGER))
+  ELSE ce.resultValue END * ce.sides)`;
+type Row = { id: number; xp: number };
+const sessions = t.sqlite
+  .prepare("SELECT id, xpEarned AS xp FROM completed_sessions ORDER BY performedAt, id")
+  .all() as Row[];
+const per = (key: string, join: string) =>
+  t.sqlite
+    .prepare(
+      `SELECT ce.sessionId AS s, ${key} AS k, SUM(${rep}) AS v FROM completed_exercises ce
+       JOIN exercises e ON e.id = ce.exerciseId ${join} GROUP BY ce.sessionId, ${key}`,
+    )
+    .all() as { s: number; k: string; v: number }[];
+const rows = [
+  ...per("em.muscle", "JOIN exercise_muscles em ON em.exerciseId = e.id"),
+  ...per("'style:' || e.style", ""),
+];
+const bySession = Map.groupBy(rows, (r) => r.s);
+const xpOf = golden.rules.xpOfLevel as Record<string, number>;
+const total = sessions.reduce((a, s) => a + s.xp, 0);
+const out: Record<number, { xp: number; scaled: boolean; v: Record<string, number> }> = {};
+for (const [n, floor] of Object.entries(TIER_LEVEL_FLOORS)) {
+  // xpOfLevel stops at 45; level 40's floor is in it
+  const target = xpOf[String(floor)] ?? 0;
+  const v: Record<string, number> = {};
+  let xp = 0;
+  for (const s of sessions) {
+    if (xp >= target) break;
+    xp += s.xp;
+    for (const r of bySession.get(s.id) ?? []) v[r.k] = (v[r.k] ?? 0) + r.v;
+  }
+  // past the end of the history (village 12, 59 000 XP > 48 945): the whole history scaled by XP
+  const scaled = xp < target;
+  const k = scaled ? target / total : 1;
+  out[Number(n)] = {
+    xp: target,
+    scaled,
+    v: Object.fromEntries(Object.entries(v).map(([m, x]) => [m, Math.round(x * k)])),
+  };
+}
+process.stdout.write(`${JSON.stringify({ total, sessions: sessions.length, out }, null, 1)}\n`);

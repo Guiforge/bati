@@ -1,0 +1,5 @@
+// @file components/village/engine/VillageMap.tsx
+import { ground } from "@/content/village/generated/ground/level-03";
+export const cells = ground.length;
+// @file content/village/generated/ground/level-03.ts
+export const ground = [[0, 1], [1, 0]];

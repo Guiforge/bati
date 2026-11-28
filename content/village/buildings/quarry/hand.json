@@ -1,0 +1,12 @@
+{
+  "offsets": { "teaserAt": [282, -40] },
+  "points": {
+    "anchor0": [470, 430],
+    "gagSlot": [330, 1078],
+    "lit_grand_0": [341, 811],
+    "lit_legendary_0": [466, 969],
+    "lit_mythic_0": [456, 979],
+    "lit_rough_0": [340, 812],
+    "lit_solid_0": [332, 817]
+  }
+}

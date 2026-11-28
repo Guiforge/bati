@@ -1,0 +1,7 @@
+// Kind names that share a word with a place key stay legal.
+export type Kind = "statue" | "fire" | "square" | "gate" | "terrain";
+export const kind: Kind = "statue";
+export const light = "fire";
+export const id = (kind: string, code: string) => `${kind}:${code}`;
+export const building = (code: string) => `building:${code}`;
+export const near = "forgery";

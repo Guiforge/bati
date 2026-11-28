@@ -1,0 +1,33 @@
+{
+  "/home/guiforge/.cache/bati-art-loop/iso/g8l-82/fire_c0.png": {
+    "model": "gpt-image-2.6-sunburst",
+    "response_model": null,
+    "mask": null,
+    "provider": "OpenAI Images API",
+    "prompt": "Image 1 shows two ranks of the same village fire of an isometric dark-fantasy village game, each alone on flat magenta. Keep EVERYTHING of image 1 exactly where it is: the same camera, angle, scale, outlines, positions, the same fire, dais, steps, seats, cushions, braziers, offerings, logs, earth and poles, the same ink and brushwork. Change only these, aucun animal ni embl\u00e8me, tissu uni: LEFT: the four lion heads and lion paws round the bronze fire bowl become plain wrought-iron feet, four short curled black iron legs with simple scrolls holding the bowl, and the bowl's rim a plain band of hammered bronze. The four small banners on their posts become PLAIN cloth: the same dull crimson cloth with its thin old-gold border, nothing at all painted on the field, no flower, no device, no figure. RIGHT: the four seated lion statues holding up the great bowl become four plain square piers of dressed grey stone, each the SAME size, height and place as the lion it replaces, with a simple moulded cap and a plinth, no carving of any creature, no face. The bowl, the fire, the two red banners, the logs and the earth stay. Hand painted and inked like a Belgian comic, muted earthy palette with warm firelight, never 3D, never shiny. No animal, no head, no face, no emblem, no crest, no heraldry, no device, no pattern on any cloth anywhere. No text, no letters, no people. The background stays one flat untextured pure magenta (#FF00FF) everywhere, no halo, no shadow on the magenta.",
+    "size": "1536x768",
+    "quality": "high",
+    "inputs": [
+      {
+        "path": "/home/guiforge/.cache/bati-art-loop/iso/g8l-82/in_fire.png",
+        "sha256": "95aacbdfd40a3c9adf66aecd6929836242f2b9e2d618abee2f61a30bf22c4753"
+      }
+    ],
+    "tokens": {
+      "input_tokens": 1520,
+      "input_tokens_details": {
+        "image_tokens": 1152,
+        "text_tokens": 368
+      },
+      "output_tokens": 916,
+      "output_tokens_details": {
+        "image_tokens": 916,
+        "text_tokens": 0
+      },
+      "total_tokens": 2436
+    },
+    "cost": 0.0386,
+    "session": "g8l-82",
+    "date": "2026-11-27"
+  }
+}

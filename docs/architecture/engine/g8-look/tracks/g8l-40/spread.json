@@ -1,0 +1,256 @@
+{
+  "day": {
+    "n": 100,
+    "before": {
+      "lum": {
+        "min": 79.53,
+        "median": 104.57,
+        "max": 129.08
+      },
+      "sat": {
+        "min": 0.2,
+        "median": 0.34,
+        "max": 0.51
+      },
+      "litLeft": 81
+    },
+    "after": {
+      "lum": {
+        "min": 92.28,
+        "median": 104.68,
+        "max": 114.8
+      },
+      "sat": {
+        "min": 0.25,
+        "median": 0.34,
+        "max": 0.44
+      },
+      "litLeft": 98
+    },
+    "rampart": {
+      "n": 12,
+      "before": {
+        "lum": {
+          "min": 92.44,
+          "median": 115.32,
+          "max": 138.25
+        },
+        "sat": {
+          "min": 0.4,
+          "median": 0.47,
+          "max": 0.55
+        }
+      },
+      "after": {
+        "lum": {
+          "min": 94.82,
+          "median": 108.76,
+          "max": 124.05
+        },
+        "sat": {
+          "min": 0.3,
+          "median": 0.39,
+          "max": 0.5
+        }
+      }
+    },
+    "scenery": {
+      "n": 85,
+      "lum": {
+        "min": 38.67,
+        "median": 71.91,
+        "max": 116.68
+      },
+      "sat": {
+        "min": 0.16,
+        "median": 0.24,
+        "max": 0.57
+      }
+    },
+    "moved": [
+      {
+        "sprite": "quarry/legendary",
+        "moved": 14.7,
+        "lum": [125, 109],
+        "sat": ["0.34", "0.31"],
+        "lr": ["0.95", "1.04"]
+      },
+      {
+        "sprite": "dragon_lair/solid",
+        "moved": 13.8,
+        "lum": [129, 115],
+        "sat": ["0.36", "0.33"],
+        "lr": ["1.12", "1.17"]
+      },
+      {
+        "sprite": "watchtower/rough",
+        "moved": 13.7,
+        "lum": [80, 94],
+        "sat": ["0.42", "0.43"],
+        "lr": ["1.31", "1.37"]
+      },
+      {
+        "sprite": "observatory/rough",
+        "moved": 13.2,
+        "lum": [80, 94],
+        "sat": ["0.34", "0.38"],
+        "lr": ["1.24", "1.30"]
+      },
+      {
+        "sprite": "fountain/mythic",
+        "moved": 13.1,
+        "lum": [126, 114],
+        "sat": ["0.25", "0.28"],
+        "lr": ["1.18", "1.24"]
+      },
+      {
+        "sprite": "quarry/grand",
+        "moved": 12.9,
+        "lum": [123, 109],
+        "sat": ["0.35", "0.31"],
+        "lr": ["0.93", "1.01"]
+      },
+      {
+        "sprite": "training_dummy/mythic",
+        "moved": 12.8,
+        "lum": [81, 94],
+        "sat": ["0.33", "0.37"],
+        "lr": ["1.00", "1.10"]
+      },
+      {
+        "sprite": "fountain/legendary",
+        "moved": 12,
+        "lum": [123, 112],
+        "sat": ["0.24", "0.27"],
+        "lr": ["1.25", "1.31"]
+      }
+    ]
+  },
+  "night": {
+    "n": 100,
+    "before": {
+      "lum": {
+        "min": 42.88,
+        "median": 66.07,
+        "max": 99.48
+      },
+      "sat": {
+        "min": 0.19,
+        "median": 0.28,
+        "max": 0.41
+      },
+      "litLeft": 80
+    },
+    "after": {
+      "lum": {
+        "min": 55.05,
+        "median": 66.3,
+        "max": 85.74
+      },
+      "sat": {
+        "min": 0.18,
+        "median": 0.28,
+        "max": 0.38
+      },
+      "litLeft": 96
+    },
+    "rampart": {
+      "n": 12,
+      "before": {
+        "lum": {
+          "min": 44.73,
+          "median": 54.55,
+          "max": 64.75
+        },
+        "sat": {
+          "min": 0.21,
+          "median": 0.28,
+          "max": 0.3
+        }
+      },
+      "after": {
+        "lum": {
+          "min": 53.5,
+          "median": 61.42,
+          "max": 69.38
+        },
+        "sat": {
+          "min": 0.2,
+          "median": 0.24,
+          "max": 0.3
+        }
+      }
+    },
+    "scenery": {
+      "n": 85,
+      "lum": {
+        "min": 31.03,
+        "median": 45.17,
+        "max": 69.68
+      },
+      "sat": {
+        "min": 0.2,
+        "median": 0.39,
+        "max": 0.44
+      }
+    },
+    "moved": [
+      {
+        "sprite": "fountain/rough",
+        "moved": 14,
+        "lum": [99, 86],
+        "sat": ["0.22", "0.24"],
+        "lr": ["1.07", "1.14"]
+      },
+      {
+        "sprite": "heroes_hall/mythic",
+        "moved": 13.2,
+        "lum": [43, 56],
+        "sat": ["0.41", "0.38"],
+        "lr": ["1.29", "1.37"]
+      },
+      {
+        "sprite": "training_dummy/mythic",
+        "moved": 13.1,
+        "lum": [43, 55],
+        "sat": ["0.35", "0.34"],
+        "lr": ["0.99", "1.12"]
+      },
+      {
+        "sprite": "windmill/solid",
+        "moved": 11.3,
+        "lum": [84, 73],
+        "sat": ["0.22", "0.22"],
+        "lr": ["1.15", "1.22"]
+      },
+      {
+        "sprite": "druid_grove/rough",
+        "moved": 10.9,
+        "lum": [94, 83],
+        "sat": ["0.22", "0.21"],
+        "lr": ["1.29", "1.42"]
+      },
+      {
+        "sprite": "quarry/solid",
+        "moved": 10.2,
+        "lum": [94, 84],
+        "sat": ["0.28", "0.30"],
+        "lr": ["1.34", "1.46"]
+      },
+      {
+        "sprite": "forge/grand",
+        "moved": 10,
+        "lum": [49, 58],
+        "sat": ["0.36", "0.36"],
+        "lr": ["1.18", "1.24"]
+      },
+      {
+        "sprite": "observatory/mythic",
+        "moved": 10,
+        "lum": [49, 59],
+        "sat": ["0.35", "0.32"],
+        "lr": ["1.26", "1.33"]
+      }
+    ]
+  }
+}

@@ -1,0 +1,114 @@
+{
+  "land62": {
+    "01-02 day": {
+      "inside": 0.036,
+      "mask": 0.0516,
+      "outside": 0.0095
+    },
+    "01-02 night": {
+      "inside": 0.0239,
+      "mask": 0.0516,
+      "outside": 0.0018
+    },
+    "02-03 day": {
+      "inside": 0.0371,
+      "mask": 0.0563,
+      "outside": 0.0201
+    },
+    "02-03 night": {
+      "inside": 0.0221,
+      "mask": 0.0563,
+      "outside": 0.0264
+    },
+    "03-04 day": {
+      "inside": 0.704,
+      "mask": 0.9164,
+      "outside": 0.0322
+    },
+    "03-04 night": {
+      "inside": 0.0558,
+      "mask": 0.9164,
+      "outside": 0.0194
+    },
+    "04-05 day": {
+      "inside": 0.0366,
+      "mask": 0.0543,
+      "outside": 0.0121
+    },
+    "04-05 night": {
+      "inside": 0.0252,
+      "mask": 0.0543,
+      "outside": 0.0285
+    },
+    "05-06 day": {
+      "inside": 0.0197,
+      "mask": 0.0337,
+      "outside": 0.0101
+    },
+    "05-06 night": {
+      "inside": 0.0097,
+      "mask": 0.0337,
+      "outside": 0.0048
+    },
+    "06-07 day": {
+      "inside": 0.6135,
+      "mask": 0.8335,
+      "outside": 0.0054
+    },
+    "06-07 night": {
+      "inside": 0.0168,
+      "mask": 0.8335,
+      "outside": 0.0197
+    },
+    "07-08 day": {
+      "inside": 0.0294,
+      "mask": 0.0472,
+      "outside": 0.0062
+    },
+    "07-08 night": {
+      "inside": 0.0134,
+      "mask": 0.0472,
+      "outside": 0.0005
+    },
+    "08-09 day": {
+      "inside": 0.0232,
+      "mask": 0.0393,
+      "outside": 0.0051
+    },
+    "08-09 night": {
+      "inside": 0.0084,
+      "mask": 0.0393,
+      "outside": 0.0038
+    },
+    "09-10 day": {
+      "inside": 0.0559,
+      "mask": 0.099,
+      "outside": 0.0091
+    },
+    "09-10 night": {
+      "inside": 0.0267,
+      "mask": 0.099,
+      "outside": 0.013
+    },
+    "10-11 day": {
+      "inside": 0.0192,
+      "mask": 0.078,
+      "outside": 0.004
+    },
+    "10-11 night": {
+      "inside": 0.0027,
+      "mask": 0.078,
+      "outside": 0.0223
+    },
+    "11-12 day": {
+      "inside": 0.0118,
+      "mask": 0.0245,
+      "outside": 0.0015
+    },
+    "11-12 night": {
+      "inside": 0.0074,
+      "mask": 0.0245,
+      "outside": 0.0056
+    }
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "id": "apprentice",
+  "system": "trade",
+  "home": "building:armory",
+  "places": ["building:armory", "building:forge"],
+  "styles": ["brisk", "quick"],
+  "sheets": {
+    "walk": {
+      "day": "assets/images/village/iso/pieces/villageois_smith_face.webp",
+      "night": "assets/images/village/iso/pieces/villageois_smith_face.webp",
+      "frames": 1,
+      "fps": 8,
+      "anchor": [384, 704],
+      "production": true
+    },
+    "walkBack": {
+      "day": "assets/images/village/iso/pieces/villageois_smith_face.webp",
+      "night": "assets/images/village/iso/pieces/villageois_smith_face.webp",
+      "frames": 1,
+      "fps": 8,
+      "anchor": [384, 704],
+      "production": true
+    },
+    "idle": {
+      "day": "assets/images/village/iso/pieces/villageois_smith_face.webp",
+      "night": "assets/images/village/iso/pieces/villageois_smith_face.webp",
+      "frames": 1,
+      "fps": 8,
+      "anchor": [384, 704],
+      "production": true
+    }
+  },
+  "gesture": "hammer",
+  "practice": null,
+  "lines": null,
+  "looks": []
+}

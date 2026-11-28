@@ -1,0 +1,49 @@
+{
+  "kits": {
+    "grass": {
+      "earth": {
+        "look": "skirt_earth",
+        "margin": 0.15,
+        "jitter": 0.5
+      },
+      "pieces": ["no_such_rock"],
+      "density": 0.5
+    },
+    "path": {
+      "earth": {
+        "look": "skirt_earth",
+        "margin": 0.15,
+        "jitter": 0.5
+      },
+      "pieces": ["no_such_rock"],
+      "density": 0.5
+    },
+    "water": {
+      "earth": {
+        "look": "skirt_earth",
+        "margin": 0.15,
+        "jitter": 0.5
+      },
+      "pieces": ["no_such_rock"],
+      "density": 0.5
+    },
+    "tree": {
+      "earth": {
+        "look": "skirt_earth",
+        "margin": 0.15,
+        "jitter": 0.5
+      },
+      "pieces": ["no_such_rock"],
+      "density": 0.5
+    },
+    "bridge": {
+      "earth": {
+        "look": "skirt_earth",
+        "margin": 0.15,
+        "jitter": 0.5
+      },
+      "pieces": ["no_such_rock"],
+      "density": 0.5
+    }
+  }
+}

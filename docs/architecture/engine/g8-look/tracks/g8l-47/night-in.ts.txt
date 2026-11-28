@@ -1,0 +1,42 @@
+// G8L-47: night47.py's inputs for a level over its whole ground area: the live day ground (n<n>.day.png) and the
+// graded night with no night layer (n<n>.night.png), as ground.ts writes them, plus wild-<n>.pgm (wild-mask.ts).
+//   copy to night-in.ts, then npx tsx docs/architecture/engine/g8-look/tracks/g8l-47/night-in.ts <level> <outdir>
+import { execFileSync } from "node:child_process";
+import fs from "node:fs";
+import path from "node:path";
+import { groundAt } from "@/content/village/generated/ground";
+import { groundRaster } from "@/tools/engine/generate-ground-raster";
+import { loadGroundPaint } from "@/tools/engine/ground-paint";
+import { wildnessOf } from "@/tools/engine/ground-night";
+
+const [n, dir] = process.argv.slice(2);
+const level = Number(n);
+const area = groundAt(level).area;
+const spec = loadGroundPaint();
+const save = (light: "day" | "night", paint: typeof spec) => {
+  const r = groundRaster(level, light, area, { paint });
+  const out = path.join(String(dir), `n${level}.${light}.png`);
+  const head = Buffer.alloc(8);
+  head.writeUInt32BE(r.w, 0);
+  head.writeUInt32BE(r.h, 4);
+  fs.writeFileSync(`${out}.rgba`, Buffer.concat([head, Buffer.from(r.data)]));
+  execFileSync("python3", [
+    "-I",
+    "-c",
+    "import sys; from PIL import Image; b=open(sys.argv[1],'rb').read(); w=int.from_bytes(b[:4],'big'); h=int.from_bytes(b[4:8],'big'); Image.frombytes('RGBA',(w,h),b[8:]).save(sys.argv[2])",
+    `${out}.rgba`,
+    out,
+  ]);
+  fs.rmSync(`${out}.rgba`);
+};
+save("day", spec);
+save("night", { ...spec, night: [] });
+const wild = wildnessOf(level);
+const m = new Uint8Array(area.w * area.h);
+for (let j = 0; j < area.h; j++)
+  for (let i = 0; i < area.w; i++) m[j * area.w + i] = Math.round(255 * wild(area.x + i + 0.5, area.y + j + 0.5));
+fs.writeFileSync(
+  path.join(String(dir), `wild-${level}.pgm`),
+  Buffer.concat([Buffer.from(`P5\n${area.w} ${area.h}\n255\n`), Buffer.from(m)]),
+);
+process.stdout.write(`night inputs ${level}\n`);

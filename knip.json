@@ -6,13 +6,25 @@
     "i18n.ts",
     "__tests__/**/*.{test,spec}.{ts,tsx}",
     "__mocks__/**/*.{ts,tsx}",
-    "plugins/*.js"
+    "plugins/*.js",
+    "scripts/atelier/web/*.{ts,tsx}",
+    "tools/engine/cli.ts",
+    "tools/engine/content-main.ts",
+    "content/village/generated/index.node.ts",
+    "content/village/generated/index.app.ts",
+    "content/village/generated/index.dev.ts",
+    "scripts/growth/masses.ts",
+    "scripts/layout/chemins.ts"
   ],
-  "project": ["**/*.{ts,tsx}", "!.design-sync/**"],
+  "project": ["**/*.{ts,tsx}", "!.design-sync/**", "!scripts/atelier/web/**"],
   "ignoreDependencies": [
     "expo-dev-client",
     "expo-updates",
-    "babel-plugin-transform-remove-console"
+    "babel-plugin-transform-remove-console",
+    "fast-check",
+    "pngjs",
+    "@jsquash/webp",
+    "playwright-core"
   ],
   "ignoreBinaries": ["xmllint", "openssl"],
   "ignoreExportsUsedInFile": true,

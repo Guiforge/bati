@@ -1,0 +1,96 @@
+{
+  "anchors": [
+    { "at": "hand:anchor0", "from": { "base": 9, "rank": 3 }, "kind": "window" },
+    { "at": "hand:anchor1", "from": { "base": 9, "rank": 3 }, "kind": "magic" }
+  ],
+  "district": "crafts",
+  "effects": [],
+  "footprint": [2, 3],
+  "gag": {
+    "beats": [
+      {
+        "beat": "A cat asleep on a single square hay bale. Sober and quiet, nobody, no letters, matte, ink outlines, iso angle..",
+        "from": { "rank": 1 },
+        "visual": "elements/gag_1"
+      },
+      {
+        "beat": "A cat asleep on top of a stack of three square hay bales. Sober and quiet, nobody, no letters, matte, ink outlines, iso angle..",
+        "from": { "rank": 2 },
+        "visual": "elements/gag_2"
+      },
+      {
+        "beat": "A cat asleep on top of a tall stack of hay bales, a short ladder leaning against it. Sober and quiet, nobody, no letters, matte, ink outlines, iso angle..",
+        "from": { "rank": 3 },
+        "visual": "elements/gag_3"
+      },
+      {
+        "beat": "A cat and one kitten asleep on top of a tall stack of hay bales, a short ladder leaning against it. Sober and quiet, nobody, no letters, matte, ink outlines, iso angle..",
+        "from": { "base": 7, "rank": 3 },
+        "visual": "elements/gag_7"
+      },
+      {
+        "beat": "A cat and a grown kitten asleep at the very top of a much taller stack of hay bales, a long ladder that does not quite reach them. Sober and quiet, nobody, no letters, matte, ink outlines, iso angle..",
+        "from": { "base": 9, "rank": 3 },
+        "visual": "elements/gag_10"
+      }
+    ],
+    "slot": "hand:gagSlot"
+  },
+  "id": "barn",
+  "lights": [
+    { "at": "hand:lit_rough_0", "from": { "rank": 1 }, "kind": "window", "until": { "rank": 2 } },
+    { "at": "hand:lit_solid_0", "from": { "rank": 2 }, "kind": "window", "until": { "rank": 3 } },
+    {
+      "at": "hand:lit_grand_0",
+      "from": { "rank": 3 },
+      "kind": "window",
+      "until": { "base": 7, "rank": 3 }
+    },
+    {
+      "at": "hand:lit_grand_1",
+      "from": { "rank": 3 },
+      "kind": "window",
+      "until": { "base": 7, "rank": 3 }
+    },
+    {
+      "at": "hand:lit_grand_2",
+      "from": { "rank": 3 },
+      "kind": "window",
+      "until": { "base": 7, "rank": 3 }
+    },
+    {
+      "at": "hand:lit_legendary_0",
+      "from": { "base": 7, "rank": 3 },
+      "kind": "window",
+      "until": { "base": 9, "rank": 3 }
+    },
+    {
+      "at": "hand:lit_legendary_1",
+      "from": { "base": 7, "rank": 3 },
+      "kind": "window",
+      "until": { "base": 9, "rank": 3 }
+    },
+    {
+      "at": "hand:lit_legendary_2",
+      "from": { "base": 7, "rank": 3 },
+      "kind": "window",
+      "until": { "base": 9, "rank": 3 }
+    },
+    { "at": "hand:lit_mythic_0", "from": { "base": 9, "rank": 3 }, "kind": "window" },
+    { "at": "hand:lit_mythic_1", "from": { "base": 9, "rank": 3 }, "kind": "window" },
+    { "at": "hand:lit_mythic_2", "from": { "base": 9, "rank": 3 }, "kind": "window" }
+  ],
+  "scale": 1.25,
+  "stages": {
+    "rough": { "anchor": [448, 1070], "production": false, "status": "judged", "visual": "rough" },
+    "solid": { "anchor": [448, 1070], "production": false, "status": "judged", "visual": "solid" },
+    "grand": { "anchor": [448, 1071], "production": false, "status": "judged", "visual": "grand" },
+    "legendary": {
+      "anchor": [448, 1071],
+      "production": false,
+      "status": "judged",
+      "visual": "legendary"
+    },
+    "mythic": { "anchor": [448, 1075], "production": false, "status": "judged", "visual": "mythic" }
+  }
+}

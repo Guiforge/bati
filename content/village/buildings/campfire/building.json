@@ -1,0 +1,247 @@
+{
+  "anchors": [
+    { "at": "hand:anchor0", "from": { "rank": 1 }, "kind": "smoke" },
+    { "at": "hand:anchor1", "from": { "rank": 9 }, "kind": "magic" }
+  ],
+  "banner": false,
+  "effects": [
+    {
+      "at": "hand:sign_smoke_small_rough",
+      "count": 3,
+      "from": { "rank": 1 },
+      "use": "smoke.small",
+      "until": { "rank": 3 }
+    },
+    {
+      "at": "hand:sign_smoke_small_solid",
+      "count": 3,
+      "from": { "rank": 3 },
+      "use": "smoke.small",
+      "until": { "rank": 5 }
+    },
+    {
+      "at": "hand:sign_smoke_small_grand",
+      "count": 3,
+      "from": { "rank": 5 },
+      "use": "smoke.small",
+      "until": { "rank": 7 }
+    },
+    {
+      "at": "hand:sign_smoke_small_legendary",
+      "count": 3,
+      "from": { "rank": 7 },
+      "use": "smoke.small",
+      "until": { "rank": 9 }
+    },
+    {
+      "at": "hand:sign_smoke_small_mythic",
+      "count": 3,
+      "from": { "rank": 9 },
+      "use": "smoke.small"
+    },
+    {
+      "at": "hand:g8l19c_fire_rough",
+      "count": 1,
+      "from": { "rank": 1 },
+      "until": { "rank": 3 },
+      "use": "brazier"
+    },
+    {
+      "at": "hand:g8l19c_fire_grand",
+      "count": 1,
+      "from": { "rank": 5 },
+      "until": { "rank": 7 },
+      "use": "brazier.small"
+    },
+    { "at": "hand:g8l19c_fire_left_mythic", "count": 1, "from": { "rank": 9 }, "use": "brazier" },
+    { "at": "hand:g8l19c_fire_right_mythic", "count": 1, "from": { "rank": 9 }, "use": "brazier" },
+    {
+      "at": "hand:g8l25_cook_rough",
+      "from": { "rank": 1 },
+      "until": { "rank": 3 },
+      "use": "rig.cook"
+    },
+    {
+      "at": "hand:g8l25_cook_solid",
+      "from": { "rank": 3 },
+      "until": { "rank": 5 },
+      "use": "rig.cook"
+    },
+    {
+      "at": "hand:g8l25_cook_grand",
+      "from": { "rank": 5 },
+      "until": { "rank": 7 },
+      "use": "rig.cook"
+    },
+    {
+      "at": "hand:g8l25_cook_legendary",
+      "from": { "rank": 7 },
+      "until": { "rank": 9 },
+      "use": "rig.cook"
+    },
+    { "at": "hand:g8l25_stoker_mythic", "from": { "rank": 9 }, "use": "rig.stoker.left" },
+    {
+      "at": "hand:g8l65_torch_left_grand",
+      "count": 1,
+      "from": { "rank": 5 },
+      "until": { "rank": 7 },
+      "use": "brazier.small"
+    },
+    {
+      "at": "hand:g8l65_torch_right_grand",
+      "count": 1,
+      "from": { "rank": 5 },
+      "until": { "rank": 7 },
+      "use": "brazier.small"
+    },
+    {
+      "at": "hand:g8l65_brazier_left_legendary",
+      "count": 1,
+      "from": { "rank": 7 },
+      "until": { "rank": 9 },
+      "use": "brazier.small"
+    },
+    {
+      "at": "hand:g8l65_brazier_right_legendary",
+      "count": 1,
+      "from": { "rank": 7 },
+      "until": { "rank": 9 },
+      "use": "brazier.small"
+    }
+  ],
+  "footprint": [1, 1],
+  "gag": {
+    "beats": [
+      {
+        "beat": "A long stick with a slice of bread on its tip, planted in the ground.",
+        "from": { "rank": 2 },
+        "visual": "elements/gag_2"
+      },
+      {
+        "beat": "A stick with a sausage on it, planted beside a wooden bowl.",
+        "from": { "rank": 4 },
+        "visual": "elements/gag_4"
+      },
+      {
+        "beat": "A low roasting spit with a dark roasted joint, a dog's bowl beside it.",
+        "from": { "rank": 6 },
+        "visual": "elements/gag_6"
+      },
+      {
+        "beat": "An empty stick and a dog's bowl with a sausage end in it.",
+        "from": { "rank": 8 },
+        "visual": "elements/gag_8"
+      },
+      {
+        "beat": "A dog asleep curled on a folded sack, round belly.",
+        "from": { "rank": 9 },
+        "visual": "elements/gag_9"
+      },
+      {
+        "beat": "A low wooden table with two full bowls, a dog asleep under it.",
+        "from": { "rank": 9 },
+        "visual": "elements/gag_10"
+      }
+    ],
+    "slot": "hand:gagSlot"
+  },
+  "id": "campfire",
+  "lights": [
+    { "at": "hand:lit_rough_0", "from": { "rank": 1 }, "kind": "fire", "until": { "rank": 3 } },
+    { "at": "hand:lit_rough_1", "from": { "rank": 1 }, "kind": "fire", "until": { "rank": 3 } },
+    { "at": "hand:lit_solid_0", "from": { "rank": 3 }, "kind": "fire", "until": { "rank": 5 } },
+    { "at": "hand:lit_solid_1", "from": { "rank": 3 }, "kind": "fire", "until": { "rank": 5 } },
+    { "at": "hand:lit_solid_2", "from": { "rank": 3 }, "kind": "fire", "until": { "rank": 5 } },
+    { "at": "hand:lit_grand_0", "from": { "rank": 5 }, "kind": "fire", "until": { "rank": 7 } },
+    { "at": "hand:lit_legendary_0", "from": { "rank": 7 }, "kind": "fire", "until": { "rank": 9 } },
+    { "at": "hand:lit_legendary_1", "from": { "rank": 7 }, "kind": "fire", "until": { "rank": 9 } },
+    { "at": "hand:lit_legendary_2", "from": { "rank": 7 }, "kind": "fire", "until": { "rank": 9 } },
+    { "at": "hand:lit_legendary_3", "from": { "rank": 7 }, "kind": "fire", "until": { "rank": 9 } },
+    { "at": "hand:lit_legendary_4", "from": { "rank": 7 }, "kind": "fire", "until": { "rank": 9 } },
+    { "at": "hand:lit_legendary_5", "from": { "rank": 7 }, "kind": "fire", "until": { "rank": 9 } },
+    { "at": "hand:lit_mythic_0", "from": { "rank": 9 }, "kind": "fire" },
+    { "at": "hand:lit_mythic_1", "from": { "rank": 9 }, "kind": "fire" },
+    { "at": "hand:lit_mythic_2", "from": { "rank": 9 }, "kind": "fire" },
+    { "at": "hand:lit_mythic_3", "from": { "rank": 9 }, "kind": "fire" },
+    { "at": "hand:lit_mythic_4", "from": { "rank": 9 }, "kind": "fire" },
+    { "at": "hand:lit_mythic_5", "from": { "rank": 9 }, "kind": "fire" },
+    { "at": "hand:pool_fire", "from": { "rank": 1 }, "kind": "pool" },
+    { "at": "hand:light0", "byDay": true, "from": { "rank": 1 }, "kind": "fire" },
+    {
+      "at": "hand:g8l19c_fire_rough",
+      "from": { "rank": 1 },
+      "until": { "rank": 3 },
+      "kind": "blaze"
+    },
+    {
+      "at": "hand:g8l19c_fire_grand",
+      "from": { "rank": 5 },
+      "until": { "rank": 7 },
+      "kind": "blaze"
+    },
+    { "at": "hand:g8l19c_fire_left_mythic", "from": { "rank": 9 }, "kind": "blaze" },
+    {
+      "at": "hand:g8l65_torch_left_grand",
+      "from": { "rank": 5 },
+      "kind": "fire",
+      "until": { "rank": 7 }
+    },
+    {
+      "at": "hand:g8l65_torch_right_grand",
+      "from": { "rank": 5 },
+      "kind": "fire",
+      "until": { "rank": 7 }
+    },
+    {
+      "at": "hand:g8l65_brazier_left_legendary",
+      "from": { "rank": 7 },
+      "kind": "fire",
+      "until": { "rank": 9 }
+    },
+    {
+      "at": "hand:g8l65_brazier_right_legendary",
+      "from": { "rank": 7 },
+      "kind": "fire",
+      "until": { "rank": 9 }
+    }
+  ],
+  "scale": 1.25,
+  "stages": {
+    "rough": { "anchor": [448, 1086], "production": false, "status": "judged", "visual": "rough" },
+    "solid": { "anchor": [448, 1068], "production": false, "status": "judged", "visual": "solid" },
+    "grand": { "anchor": [448, 1088], "production": false, "status": "judged", "visual": "grand" },
+    "legendary": {
+      "anchor": [448, 1087],
+      "production": false,
+      "status": "judged",
+      "visual": "legendary"
+    },
+    "mythic": { "anchor": [448, 1088], "production": false, "status": "judged", "visual": "mythic" }
+  },
+  "teasers": [
+    {
+      "from": { "rank": 2 },
+      "offset": "hand:teaserAt",
+      "until": { "rank": 3 },
+      "visual": "elements/teaser_r2"
+    },
+    {
+      "from": { "rank": 4 },
+      "offset": "hand:teaserAt",
+      "until": { "rank": 5 },
+      "visual": "elements/teaser_r4"
+    },
+    {
+      "from": { "rank": 6 },
+      "offset": "hand:teaserAt",
+      "until": { "rank": 7 },
+      "visual": "elements/teaser_r6"
+    },
+    {
+      "from": { "rank": 8 },
+      "offset": "hand:teaserAt",
+      "until": { "rank": 9 },
+      "visual": "elements/teaser_r8"
+    }
+  ]
+}

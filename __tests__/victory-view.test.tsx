@@ -707,7 +707,10 @@ const toWidth = (node: { props: { style?: unknown } }) =>
 
 describe("VictoryView level card", () => {
   const motion = useSettingsStore.getState().reducedMotion;
-  afterEach(() => useSettingsStore.setState({ reducedMotion: motion }));
+  afterEach(() => {
+    jest.useRealTimers();
+    useSettingsStore.setState({ reducedMotion: motion });
+  });
 
   // A loading reward asserts nothing: no ellipsis glyph, and the card only mounts with its data,
   // into a spacer of its own height, so nothing moves when it arrives.
@@ -744,15 +747,21 @@ describe("VictoryView level card", () => {
   // The sweep starts where the session found the hero (a crossed level starts from empty, so the
   // sweep is the level-up) and moves after a beat; the fill mounts at that start.
   it("mounts the fill at the start of the sweep: empty when a level was crossed", async () => {
+    // Fake timers hold the sweep's 400 ms beat: under a loaded full run it elapsed before the read.
+    jest.useFakeTimers();
     useSettingsStore.setState({ reducedMotion: false });
     // Fixture: 50 -> 150 crosses into level 2 (base 100), so the sweep starts at 0.
     const { view, release } = await mountWithPendingSave();
     await release();
 
     expect(toWidth(view.getByTestId("victory-level-fill"))).toBe("0%");
+    // After the beat it sweeps to 150, 25% into level 2.
+    await act(async () => jest.advanceTimersByTime(400));
+    expect(toWidth(view.getByTestId("victory-level-fill"))).toBe("25%");
   });
 
   it("mounts the fill at the earlier progress when the level held", async () => {
+    jest.useFakeTimers();
     useSettingsStore.setState({ reducedMotion: false });
     // Level 2 spans 100..300: 140 is 20% in, 150 is 25%.
     const fixture = saveResult.heroXp;

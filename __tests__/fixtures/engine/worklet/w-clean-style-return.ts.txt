@@ -1,0 +1,13 @@
+import { useAnimatedProps, useAnimatedStyle } from "react-native-reanimated";
+
+export function useX(x: { value: number }, y: { value: number }, v: { value: number }, o: { value: number }) {
+  useAnimatedStyle(() => ({ transform: [{ translateX: x.value }], opacity: x.value }));
+  useAnimatedStyle(() => {
+    return { transform: [{ translateY: y.value }] };
+  });
+  useAnimatedProps(() => ({ x: v.value }));
+  useAnimatedStyle(() => {
+    "worklet";
+    return { opacity: o.value };
+  });
+}

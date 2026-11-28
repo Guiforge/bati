@@ -23,6 +23,8 @@ import { ToastProvider } from "@/components/common/Toast";
 import { DatabaseProvider } from "@/components/DatabaseProvider";
 import { LanguageWatch } from "@/components/LanguageWatch";
 import { SyncPrompt } from "@/components/SyncPrompt";
+import { colonneLibre } from "@/components/village/iso/disposition";
+import { INTEGRATION } from "@/constants/isoPoc";
 import { CONTENT_MAX_WIDTH } from "@/constants/layout";
 import { installCrashHandler, recordCrash } from "@/src/crashLog";
 import { keepHealthExportInStep, syncHealthConnectQuietly } from "@/src/healthExport/inStep";
@@ -59,6 +61,9 @@ const MyTheme = {
     border: rawColors.borderStrong,
   },
 };
+
+// Outside the component: the React Compiler cannot lower an import() in a component body.
+const loadImageCache = () => import("@/components/village/iso/cacheImages");
 
 export default function RootLayout() {
   // Selector subscriptions: the root layout re-renders the entire tree, so it must not
@@ -122,6 +127,15 @@ export default function RootLayout() {
     // Starts the 14 days a format 2 vault is left alone (src/vaultUpdateDelay.ts). Noted once and
     // never throws, so nothing waits on it.
     noteFirstLaunch().catch((e) => reportError("vault.firstSeen", e));
+    // A same-version install over new sprites would show the old ones (village/iso/cacheImages.ts).
+    // Only local builds reinstall at one versionCode (a release bumps it, and Glide keys on it), so
+    // published builds never load the content index at launch for this.
+    // shortcut: local builds still evaluate the index here; a generated module holding only the
+    // fingerprint needs tools/engine/content-main.ts (docs/architecture/engine/questions/G5-19.md).
+    if (INTEGRATION)
+      loadImageCache()
+        .then((m) => m.viderCacheSiSpritesChanges())
+        .catch((e) => reportError("village.imageCache", e));
   }, [loadUserFromDatabase, loadSettingsFromDatabase, hydrateChorus]);
 
   useEffect(() => {
@@ -209,7 +223,7 @@ export default function RootLayout() {
                       its own chevron; a native header would sit on top of them.
                     */}
                     <Stack
-                      screenOptions={{
+                      screenOptions={({ route }) => ({
                         headerShown: false,
                         // One content column, whatever the window: see constants/layout.ts.
                         // Here rather than on the tab navigator because Settings, the oath, the
@@ -219,10 +233,15 @@ export default function RootLayout() {
                         // outside this stack and still fills the window.
                         contentStyle: {
                           width: "100%",
-                          maxWidth: CONTENT_MAX_WIDTH,
+                          // Flag on, the tabs keep the column themselves, all but the Village
+                          // scene, whose iso map takes the whole window (L6-T21). Per screen, so
+                          // a route pushed over the tabs does not shrink them underneath.
+                          maxWidth: colonneLibre(route.name, INTEGRATION)
+                            ? undefined
+                            : CONTENT_MAX_WIDTH,
                           alignSelf: "center",
                         },
-                      }}
+                      })}
                     />
                     {/* Offers another device's newer version after a sync. Renders nothing. */}
                     <SyncPrompt />

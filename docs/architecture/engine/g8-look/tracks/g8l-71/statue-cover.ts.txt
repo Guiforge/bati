@@ -1,0 +1,36 @@
+// G8L-71: what the totem statue hides, at levels 1, 6 and 12 (state max with bases, and player), by day, for two crests:
+// every trophy's share hidden by the statue, the statue's painted box in dp and its cell.
+//   cp statue-cover.ts.txt statue-cover.ts; npx tsx <dir>/statue-cover.ts > out.jsonl; rm statue-cover.ts
+import * as content from "@/content/village/generated/index.node";
+import { coverAt } from "@/tools/engine/cover";
+import { sceneOf } from "@/tools/engine/scene-cmd";
+
+const pct = (v: number) => Math.round(v * 1000) / 10;
+for (const crest of [
+  { animal: "bear", stage: "adult" },
+  { animal: "stag", stage: "legendary" },
+] as const)
+  for (const n of [1, 6, 12])
+    for (const state of ["max", "player"] as const) {
+      const bases =
+        state === "max" ? Object.fromEntries(content.buildingIds.map((id) => [id, n])) : undefined;
+      const village = { state, crest, ...(bases && { bases }) };
+      const scene = sceneOf({ n, light: "day", quality: "standard", day: 1, ...village });
+      const statue = scene.layers.objects.find((e) => e.kind === "statue");
+      const hides = Object.fromEntries(
+        Object.values(coverAt(n, village))
+          .filter((c) => statue && (c.by[statue.id] ?? 0) > 0)
+          .map((c) => [c.configId, pct(statue ? (c.by[statue.id] ?? 0) : 0)]),
+      );
+      const p = statue?.pose;
+      console.log(
+        JSON.stringify({
+          crest: `${crest.animal}:${crest.stage}`,
+          n,
+          state,
+          cell: statue?.footprint.corner,
+          box: p && [Math.round(p.w), Math.round(p.h)],
+          hides,
+        }),
+      );
+    }

@@ -1,0 +1,11 @@
+{"model": "gpt-image-2.6-sunburst", "size": "1536x1088", "quality": "high", "complexity": "low", "dollars": 0.0581, "out": "pave_c0.png", "seconds": 24, "error": null}
+{"model": "gpt-image-2.6-sunburst", "size": "2944x1744", "quality": "high", "complexity": "low", "dollars": 0.0856, "out": "f_top_base_c0.png", "seconds": 31, "error": null}
+{"model": "gpt-image-2.6-sunburst", "size": "2944x1744", "quality": "high", "complexity": "low", "dollars": 0.0856, "out": "f_bottom_base_c0.png", "seconds": 28, "error": null}
+{"model": "gpt-image-2.6-sunburst", "size": "2944x1744", "quality": "high", "complexity": "low", "dollars": 0.0853, "out": "f_top_ripe_c0.png", "seconds": 31, "error": null}
+{"model": "gpt-image-2.6-sunburst", "size": "2944x1744", "quality": "high", "complexity": "low", "dollars": 0.0853, "out": "f_bottom_ripe_c0.png", "seconds": 26, "error": null}
+{"model": "gpt-image-2.6-sunburst", "size": "2304x800", "quality": "high", "complexity": "low", "dollars": 0.0368, "out": "rim12_c0.png", "seconds": 14, "error": null}
+{"model": "gpt-image-2.6-sunburst", "size": "2304x800", "quality": "high", "complexity": "low", "dollars": 0.0368, "out": "rim09_c0.png", "seconds": 14, "error": null}
+{"model": "gpt-image-2.6-sunburst", "size": "2304x800", "quality": "high", "complexity": "low", "dollars": 0.0368, "out": "rim06_c0.png", "seconds": 15, "error": null}
+{"model": "gpt-image-2.6-sunburst", "size": "2304x800", "quality": "high", "complexity": "low", "dollars": 0.0368, "out": "rim04_c0.png", "seconds": 15, "error": null}
+{"model": "gpt-image-2.6-sunburst", "size": "2304x800", "quality": "high", "complexity": "low", "dollars": 0.0368, "out": "rim03_c0.png", "seconds": 13, "error": null}
+{"model": "gpt-image-2.6-sunburst", "size": "2304x800", "quality": "high", "complexity": "low", "dollars": 0.0368, "out": "rim02_c0.png", "seconds": 14, "error": null}

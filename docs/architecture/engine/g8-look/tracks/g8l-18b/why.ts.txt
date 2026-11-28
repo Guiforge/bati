@@ -1,0 +1,16 @@
+// G8L-18b: why a building cannot stand at a cell. Run: npx tsx <this file> <building> <gx> <gy> [...more gx gy]
+import { readFileSync } from "node:fs";
+import { checkPlacement } from "@/tools/engine/placement-check";
+
+const [id, ...xy] = process.argv.slice(2);
+const world = {
+  layout: JSON.parse(readFileSync("content/village/map/layout.json", "utf8")),
+  decor: JSON.parse(readFileSync("content/village/map/decor.json", "utf8")),
+};
+for (let i = 0; i + 1 < xy.length; i += 2) {
+  const at: [number, number] = [Number(xy[i]), Number(xy[i + 1])];
+  const errs = checkPlacement(id ?? "", at, world, "");
+  process.stdout.write(
+    `${id} ${at}: ${errs.length ? errs.map((e) => `${e.rule}: ${e.message}`).join(" | ") : "ok"}\n`,
+  );
+}

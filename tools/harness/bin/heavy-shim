@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+# npx, npm and rtk for harness processes (run.mjs puts this folder first on PATH): jest, tsc and the
+# test scripts go through scripts/iso/team/heavy.sh, so with 4 workers at most two heavy commands
+# run machine-wide; everything else passes straight through. heavy.sh sets HEAVY_HELD, so a heavy
+# command started inside one (coverage-changed.mjs spawning npx jest) never waits on a second slot.
+set -uo pipefail
+here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+name="$(basename "$0")"
+PATH="$(printf '%s' "$PATH" | tr ':' '\n' | grep -vxF "$here" | paste -sd:)"
+real="$(command -v "$name")" || { echo "heavy-shim: no $name on PATH" >&2; exit 127; }
+
+heavy=0
+if [ -z "${HEAVY_HELD:-}" ]; then
+  args=" $* "
+  case "$name" in
+    npx) case "$args" in *" jest "* | *" tsc "*) heavy=1 ;; esac ;;
+    npm) case "$args" in *" test "* | *" run test"* | *" run -s test"*) heavy=1 ;; esac ;;
+    # the user's rtk hook turns `npx jest` into `rtk jest`, and rtk runs jest without npx
+    rtk) case "$args" in *" jest "* | *" tsc "* | *" test "* | *" run test"*) heavy=1 ;; esac ;;
+  esac
+fi
+if [ "$heavy" -eq 1 ]; then
+  exec "$here/../../../scripts/iso/team/heavy.sh" "$real" "$@"
+fi
+exec "$real" "$@"

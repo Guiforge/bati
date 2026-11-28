@@ -1,0 +1,4 @@
+export function everything(xs: number[]): string {
+  const p = { n: xs.map((x) => x + 1) };
+  return `${[p.n.join(","), 1].length}`;
+}

@@ -1,0 +1,368 @@
+{
+  "after1": {
+    "01-02 day": {
+      "inside": 0.0252,
+      "mask": 0.0507,
+      "outside": 0.0031
+    },
+    "01-02 night": {
+      "inside": 0.0189,
+      "mask": 0.0507,
+      "outside": 0.0002
+    },
+    "02-03 day": {
+      "inside": 0.0236,
+      "mask": 0.0503,
+      "outside": 0.0013
+    },
+    "02-03 night": {
+      "inside": 0.0193,
+      "mask": 0.0503,
+      "outside": 0.0003
+    },
+    "03-04 day": {
+      "inside": 0.3936,
+      "mask": 0.9148,
+      "outside": 0.0007
+    },
+    "03-04 night": {
+      "inside": 0.0462,
+      "mask": 0.9148,
+      "outside": 0.0002
+    },
+    "04-05 day": {
+      "inside": 0.0266,
+      "mask": 0.0538,
+      "outside": 0.001
+    },
+    "04-05 night": {
+      "inside": 0.0199,
+      "mask": 0.0538,
+      "outside": 0.0003
+    },
+    "05-06 day": {
+      "inside": 0.0154,
+      "mask": 0.0334,
+      "outside": 0.0038
+    },
+    "05-06 night": {
+      "inside": 0.0104,
+      "mask": 0.0334,
+      "outside": 0.029
+    },
+    "06-07 day": {
+      "inside": 0.0216,
+      "mask": 0.0442,
+      "outside": 0.0009
+    },
+    "06-07 night": {
+      "inside": 0.0088,
+      "mask": 0.0442,
+      "outside": 0.0003
+    },
+    "07-08 day": {
+      "inside": 0.0197,
+      "mask": 0.0459,
+      "outside": 0.0005
+    },
+    "07-08 night": {
+      "inside": 0.0088,
+      "mask": 0.0459,
+      "outside": 0.0
+    },
+    "08-09 day": {
+      "inside": 0.0167,
+      "mask": 0.0387,
+      "outside": 0.0004
+    },
+    "08-09 night": {
+      "inside": 0.0028,
+      "mask": 0.0387,
+      "outside": 0.0001
+    },
+    "09-10 day": {
+      "inside": 0.0214,
+      "mask": 0.0455,
+      "outside": 0.0007
+    },
+    "09-10 night": {
+      "inside": 0.0055,
+      "mask": 0.0455,
+      "outside": 0.0003
+    },
+    "10-11 day": {
+      "inside": 0.0016,
+      "mask": 0.0038,
+      "outside": 0.0002
+    },
+    "10-11 night": {
+      "inside": 0.0005,
+      "mask": 0.0038,
+      "outside": 0.0001
+    },
+    "11-12 day": {
+      "inside": 0.0006,
+      "mask": 0.0019,
+      "outside": 0.0003
+    },
+    "11-12 night": {
+      "inside": 0.0,
+      "mask": 0.0019,
+      "outside": 0.0002
+    }
+  },
+  "after2": {
+    "01-02 day": {
+      "inside": 0.0257,
+      "mask": 0.0516,
+      "outside": 0.0031
+    },
+    "01-02 night": {
+      "inside": 0.019,
+      "mask": 0.0516,
+      "outside": 0.0002
+    },
+    "02-03 day": {
+      "inside": 0.0243,
+      "mask": 0.0513,
+      "outside": 0.0013
+    },
+    "02-03 night": {
+      "inside": 0.0193,
+      "mask": 0.0513,
+      "outside": 0.0003
+    },
+    "03-04 day": {
+      "inside": 0.3943,
+      "mask": 0.9164,
+      "outside": 0.0007
+    },
+    "03-04 night": {
+      "inside": 0.0465,
+      "mask": 0.9164,
+      "outside": 0.0002
+    },
+    "04-05 day": {
+      "inside": 0.0268,
+      "mask": 0.0543,
+      "outside": 0.001
+    },
+    "04-05 night": {
+      "inside": 0.0198,
+      "mask": 0.0543,
+      "outside": 0.0003
+    },
+    "05-06 day": {
+      "inside": 0.0156,
+      "mask": 0.0337,
+      "outside": 0.0039
+    },
+    "05-06 night": {
+      "inside": 0.0104,
+      "mask": 0.0337,
+      "outside": 0.0289
+    },
+    "06-07 day": {
+      "inside": 0.0218,
+      "mask": 0.0445,
+      "outside": 0.0009
+    },
+    "06-07 night": {
+      "inside": 0.0088,
+      "mask": 0.0445,
+      "outside": 0.0003
+    },
+    "07-08 day": {
+      "inside": 0.0201,
+      "mask": 0.0466,
+      "outside": 0.0005
+    },
+    "07-08 night": {
+      "inside": 0.009,
+      "mask": 0.0466,
+      "outside": 0.0
+    },
+    "08-09 day": {
+      "inside": 0.0168,
+      "mask": 0.0393,
+      "outside": 0.0004
+    },
+    "08-09 night": {
+      "inside": 0.0028,
+      "mask": 0.0393,
+      "outside": 0.0001
+    },
+    "09-10 day": {
+      "inside": 0.0214,
+      "mask": 0.0455,
+      "outside": 0.0007
+    },
+    "09-10 night": {
+      "inside": 0.0055,
+      "mask": 0.0455,
+      "outside": 0.0003
+    },
+    "10-11 day": {
+      "inside": 0.0016,
+      "mask": 0.0038,
+      "outside": 0.0002
+    },
+    "10-11 night": {
+      "inside": 0.0005,
+      "mask": 0.0038,
+      "outside": 0.0001
+    },
+    "11-12 day": {
+      "inside": 0.0006,
+      "mask": 0.0019,
+      "outside": 0.0003
+    },
+    "11-12 night": {
+      "inside": 0.0,
+      "mask": 0.0019,
+      "outside": 0.0002
+    }
+  },
+  "before": {
+    "01-02 day": {
+      "inside": 0.0333,
+      "mask": 0.0516,
+      "outside": 0.0368
+    },
+    "01-02 night": {
+      "inside": 0.019,
+      "mask": 0.0516,
+      "outside": 0.0061
+    },
+    "02-03 day": {
+      "inside": 0.0331,
+      "mask": 0.0513,
+      "outside": 0.0448
+    },
+    "02-03 night": {
+      "inside": 0.0213,
+      "mask": 0.0513,
+      "outside": 0.0071
+    },
+    "03-04 day": {
+      "inside": 0.4027,
+      "mask": 0.9164,
+      "outside": 0.0332
+    },
+    "03-04 night": {
+      "inside": 0.0563,
+      "mask": 0.9164,
+      "outside": 0.0081
+    },
+    "04-05 day": {
+      "inside": 0.0316,
+      "mask": 0.0543,
+      "outside": 0.0525
+    },
+    "04-05 night": {
+      "inside": 0.0237,
+      "mask": 0.0543,
+      "outside": 0.0065
+    },
+    "05-06 day": {
+      "inside": 0.022,
+      "mask": 0.0337,
+      "outside": 0.0635
+    },
+    "05-06 night": {
+      "inside": 0.014,
+      "mask": 0.0337,
+      "outside": 0.066
+    },
+    "06-07 day": {
+      "inside": 0.0278,
+      "mask": 0.0445,
+      "outside": 0.054
+    },
+    "06-07 night": {
+      "inside": 0.0129,
+      "mask": 0.0445,
+      "outside": 0.0311
+    },
+    "07-08 day": {
+      "inside": 0.0273,
+      "mask": 0.0466,
+      "outside": 0.055
+    },
+    "07-08 night": {
+      "inside": 0.0171,
+      "mask": 0.0466,
+      "outside": 0.0292
+    },
+    "08-09 day": {
+      "inside": 0.0227,
+      "mask": 0.0393,
+      "outside": 0.2668
+    },
+    "08-09 night": {
+      "inside": 0.0089,
+      "mask": 0.0393,
+      "outside": 0.04
+    },
+    "09-10 day": {
+      "inside": 0.027,
+      "mask": 0.0455,
+      "outside": 0.0653
+    },
+    "09-10 night": {
+      "inside": 0.0125,
+      "mask": 0.0455,
+      "outside": 0.0412
+    },
+    "10-11 day": {
+      "inside": 0.0018,
+      "mask": 0.0038,
+      "outside": 0.0783
+    },
+    "10-11 night": {
+      "inside": 0.0008,
+      "mask": 0.0038,
+      "outside": 0.0491
+    },
+    "11-12 day": {
+      "inside": 0.0009,
+      "mask": 0.0019,
+      "outside": 0.0777
+    },
+    "11-12 night": {
+      "inside": 0.0004,
+      "mask": 0.0019,
+      "outside": 0.0501
+    }
+  },
+  "roads_outside_band": {
+    "ground": {
+      "1": 0.036,
+      "10": 0.024,
+      "11": 0.024,
+      "12": 0.024,
+      "2": 0.028,
+      "3": 0.024,
+      "4": 0.023,
+      "5": 0.023,
+      "6": 0.025,
+      "7": 0.025,
+      "8": 0.023,
+      "9": 0.023
+    },
+    "orig": {
+      "1": 0.011,
+      "10": 0.028,
+      "11": 0.025,
+      "12": 0.024,
+      "2": 0.033,
+      "3": 0.017,
+      "4": 0.029,
+      "5": 0.026,
+      "6": 0.024,
+      "7": 0.027,
+      "8": 0.022,
+      "9": 0.029
+    }
+  }
+}

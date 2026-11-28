@@ -1,0 +1,5 @@
+export function strict(n: number): number {
+  "use strict";
+  "worklet";
+  return [n].length;
+}

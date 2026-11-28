@@ -1,0 +1,10 @@
+{"model": "gpt-image-2.6-sunburst", "size": "1536x1280", "quality": "high", "complexity": "low", "dollars": 0.0776, "out": "wall_solid_c1.png", "seconds": 28, "error": null}
+{"model": "gpt-image-2.6-sunburst", "size": "1536x1280", "quality": "high", "complexity": "medium", "dollars": 0.0776, "out": "wall_solid_c0.png", "seconds": 28, "error": null}
+{"model": "gpt-image-2.6-sunburst", "size": "1536x1280", "quality": "high", "complexity": "low", "dollars": 0.0778, "out": "wall_high_c1.png", "seconds": 28, "error": null}
+{"model": "gpt-image-2.6-sunburst", "size": "1536x1280", "quality": "high", "complexity": "medium", "dollars": 0.0778, "out": "wall_high_c0.png", "seconds": 32, "error": null}
+{"model": "gpt-image-2.6-sunburst", "size": "2304x960", "quality": "high", "complexity": "low", "dollars": 0.0563, "out": "gate_c1.png", "seconds": 19, "error": null}
+{"model": "gpt-image-2.6-sunburst", "size": "2304x960", "quality": "high", "complexity": "medium", "dollars": 0.0563, "out": "gate_c0.png", "seconds": 24, "error": null}
+{"model": "gpt-image-2.6-sunburst", "size": "1024x1536", "quality": "high", "complexity": "medium", "dollars": 0.0668, "out": "plank_c0.png", "seconds": 21, "error": null}
+{"model": "gpt-image-2.6-sunburst", "size": "1024x1536", "quality": "high", "complexity": "low", "dollars": 0.0668, "out": "plank_c1.png", "seconds": 21, "error": null}
+{"model": "gpt-image-2.6-sunburst", "size": "896x1152", "quality": "high", "complexity": "low", "dollars": 0.062, "out": "high_road_c1.png", "seconds": 27, "error": null}
+{"model": "gpt-image-2.6-sunburst", "size": "896x1152", "quality": "high", "complexity": "medium", "dollars": 0.062, "out": "high_road_c0.png", "seconds": 27, "error": null}

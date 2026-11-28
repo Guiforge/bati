@@ -1,0 +1,6 @@
+export const clock = {
+  at(now: number): string {
+    "worklet";
+    return `t${now}`;
+  },
+};

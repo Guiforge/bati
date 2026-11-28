@@ -1,0 +1,52 @@
+{
+  "$comment": "Read by tools/harness/run.mjs; .harness/config.local.json overrides any key. SPEC.md, Running it: the harness, explains them. With a provider where auto mode is not available, set permissionMode to acceptEdits and list allowedTools, or run in a container with bypassPermissions.",
+  "branch": "feat/village-engine",
+  "workers": 4,
+  "worktreeRoot": "../bati-harness",
+  "models": {
+    "lead": "opus",
+    "auditor": "opus",
+    "fixer": "opus",
+    "planner": "opus",
+    "reviewer": "opus"
+  },
+  "permissionMode": "auto",
+  "sessionTimeoutMin": 180,
+  "maxAttempts": 3,
+  "maxAuditRounds": 1,
+  "fullSuiteEvery": 99,
+  "reviewEvery": 8,
+  "maxReviewTasks": 3,
+  "maxHours": 0,
+  "extraWritable": [
+    "src/engine/**",
+    "src/village/**",
+    "components/village/**",
+    "tools/engine/**",
+    "content/village/**",
+    "__tests__/engine-*",
+    "__tests__/village-engine-*",
+    "__tests__/fixtures/engine/**"
+  ],
+  "fastGate": [
+    "npx biome ci --colors=off --error-on-warnings --diagnostic-level=error .",
+    "npx tsc --noEmit --incremental false --project tsconfig.json",
+    "node tools/harness/coverage-changed.mjs feat/village-engine",
+    "npm run -s deadcode"
+  ],
+  "fullGate": ["npm test -- --coverage --coverageReporters=text-summary --testTimeout=60000"],
+  "deviceGate": { "every": 0, "commands": [] },
+  "backoffMin": [15, 30, 60, 120],
+  "planRounds": 3,
+  "planMechanicalRetries": 3,
+  "waves": [["G0", "G1", "G2", "G3", "G4"], ["G5", "G6"], ["G7"], ["G8"], ["G9"]],
+  "sharedTests": [
+    "__tests__/engine-*.test.ts",
+    "__tests__/engine-*.test.tsx",
+    "__tests__/village-engine-*.test.ts",
+    "__tests__/village-engine-*.test.tsx"
+  ],
+  "sharedFixtures": ["__tests__/fixtures/engine/**"],
+  "limitPatterns": [],
+  "allowedTools": []
+}

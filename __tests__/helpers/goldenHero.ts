@@ -201,7 +201,7 @@ export async function measureHero(now: Date = new Date(GOLDEN_NOW)) {
   const { getVillageScene } = require("../../db/village") as typeof import("../../db/village");
   const { getAllAchievementsWithProgress } =
     require("../../db/achievements") as typeof import("../../db/achievements");
-  const { getSessionAggregates } =
+  const { getFirstSession, getSessionAggregates } =
     require("../../db/completed") as typeof import("../../db/completed");
 
   const { getCrest } = require("../../db/crest") as typeof import("../../db/crest");
@@ -209,6 +209,8 @@ export async function measureHero(now: Date = new Date(GOLDEN_NOW)) {
     require("../../db/bossFights") as typeof import("../../db/bossFights");
   const { db } = require("../../db/client") as typeof import("../../db/client");
   const { adventures } = require("../../db/schema") as typeof import("../../db/schema");
+  const { villageState } =
+    require("../../src/village/state") as typeof import("../../src/village/state");
 
   const level = await getUserLevelInfo();
   // Every boss campaign's pool at the hero's difficulty. Creating the fight is the only way to
@@ -238,6 +240,8 @@ export async function measureHero(now: Date = new Date(GOLDEN_NOW)) {
   const aggregates = await getSessionAggregates();
   const achievements = await getAllAchievementsWithProgress();
   const crest = await getCrest(now);
+  const firstSession = await getFirstSession(db);
+  const derived = villageState({ scene, crest, firstSession });
   const { hasRareCoat } = require("../../db/crestCoat") as typeof import("../../db/crestCoat");
   const { getVillageYears } =
     require("../../db/villageYears") as typeof import("../../db/villageYears");
@@ -285,6 +289,10 @@ export async function measureHero(now: Date = new Date(GOLDEN_NOW)) {
       buildings: scene.buildings.length,
       // The rank of each building: what the V-03 ceilings and thresholds move.
       levels: Object.fromEntries(scene.buildings.map((b) => [b.code, b.level])),
+      vocation: derived.vocation,
+      seed: derived.seed,
+      earned: derived.earned,
+      residents: derived.residents,
     },
     bosses,
     crest,

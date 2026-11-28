@@ -1,0 +1,374 @@
+{
+  "/tmp/g8l56/work/gold-06.png": {
+    "model": "gpt-image-2.6-sunburst",
+    "response_model": null,
+    "mask": null,
+    "provider": "OpenAI Images API",
+    "prompt": "This is a still of a hand-painted isometric village from a dark-fantasy mobile game, seen from above at an angle. Repaint ONLY its lighting and colour grade. Keep every building, wall, tree, road, field, figure and the stream exactly where they are, same shapes, same camera and framing; keep the hand-painted gouache look with ink linework, like a Franco-Belgian comic background. No new objects, no text. Light: late afternoon, a low golden sun from the upper left. Long soft shadows fall toward the lower right, cool blue-violet and transparent, every building and tree casts one. Warm golden rim light on the roofs and on the left faces of buildings, right faces in cool shade. Grass rich and deep: sap green and moss in the light, deep cool green in shade, never olive khaki. No haze. The land gets slightly darker and cooler toward the edges of the picture, so the village centre is the brightest, warmest place. Buildings are the most readable things on screen, crisp, with a dark contact shadow where they meet the ground.",
+    "size": "1024x1280",
+    "quality": "high",
+    "inputs": [
+      {
+        "path": "/tmp/g8l56/work/in-06-day.png",
+        "sha256": "08b314e5b3af791646582598e2a56fe22be02cc97055f86b407550c9e68b7f26"
+      }
+    ],
+    "tokens": {
+      "input_tokens": 1523,
+      "input_tokens_details": {
+        "image_tokens": 1280,
+        "text_tokens": 243
+      },
+      "output_tokens": 1510,
+      "output_tokens_details": {
+        "image_tokens": 1510,
+        "text_tokens": 0
+      },
+      "total_tokens": 3033
+    },
+    "cost": 0.0568,
+    "session": "g8l-56",
+    "date": "2026-11-27"
+  },
+  "/tmp/g8l56/work/night-06.png": {
+    "model": "gpt-image-2.6-sunburst",
+    "response_model": null,
+    "mask": null,
+    "provider": "OpenAI Images API",
+    "prompt": "This is a still of a hand-painted isometric village from a dark-fantasy mobile game, seen from above at an angle. Repaint ONLY its lighting and colour grade. Keep every building, wall, tree, road, field, figure and the stream exactly where they are, same shapes, same camera and framing; keep the hand-painted gouache look with ink linework, like a Franco-Belgian comic background. No new objects, no text. Light: night under a bright moon from the upper left. The land is dark and quiet, deep blue-green, clearly moonlit and readable, never black: roofs and the upper left edges of walls catch a cool silver moon rim. The stream catches the moon, a ribbon of pale silver-blue reflections. Every fire, brazier, torch and window throws warm orange light that melts softly into the ground around it with no hard edge, the yards are as dark as the land except where the firelight falls. The central campfire is the brightest warm point of the whole picture, with a wide warm pool of light. Windows glow amber. Any statue with braziers is lit warmly from them, plinth and figure. The village centre must stay readable, a warm heart in the cool night.",
+    "size": "1024x1280",
+    "quality": "high",
+    "inputs": [
+      {
+        "path": "/tmp/g8l56/work/in-06-night.png",
+        "sha256": "c30011087a57ac99dd0d6fd86cfde28362e7e2472fa5752c47a968dd5eae33e7"
+      }
+    ],
+    "tokens": {
+      "input_tokens": 1550,
+      "input_tokens_details": {
+        "image_tokens": 1280,
+        "text_tokens": 270
+      },
+      "output_tokens": 1510,
+      "output_tokens_details": {
+        "image_tokens": 1510,
+        "text_tokens": 0
+      },
+      "total_tokens": 3060
+    },
+    "cost": 0.0569,
+    "session": "g8l-56",
+    "date": "2026-11-27"
+  },
+  "/tmp/g8l56/work/night-12.png": {
+    "model": "gpt-image-2.6-sunburst",
+    "response_model": null,
+    "mask": null,
+    "provider": "OpenAI Images API",
+    "prompt": "This is a still of a hand-painted isometric village from a dark-fantasy mobile game, seen from above at an angle. Repaint ONLY its lighting and colour grade. Keep every building, wall, tree, road, field, figure and the stream exactly where they are, same shapes, same camera and framing; keep the hand-painted gouache look with ink linework, like a Franco-Belgian comic background. No new objects, no text. Light: night under a bright moon from the upper left. The land is dark and quiet, deep blue-green, clearly moonlit and readable, never black: roofs and the upper left edges of walls catch a cool silver moon rim. The stream catches the moon, a ribbon of pale silver-blue reflections. Every fire, brazier, torch and window throws warm orange light that melts softly into the ground around it with no hard edge, the yards are as dark as the land except where the firelight falls. The central campfire is the brightest warm point of the whole picture, with a wide warm pool of light. Windows glow amber. Any statue with braziers is lit warmly from them, plinth and figure. The village centre must stay readable, a warm heart in the cool night.",
+    "size": "1024x1280",
+    "quality": "high",
+    "inputs": [
+      {
+        "path": "/tmp/g8l56/work/in-12-night.png",
+        "sha256": "2f8a5bf0545cdbb6a32b1891fdbba4aab11ad94edc1db28f349db4a7f2b00cdb"
+      }
+    ],
+    "tokens": {
+      "input_tokens": 1550,
+      "input_tokens_details": {
+        "image_tokens": 1280,
+        "text_tokens": 270
+      },
+      "output_tokens": 1510,
+      "output_tokens_details": {
+        "image_tokens": 1510,
+        "text_tokens": 0
+      },
+      "total_tokens": 3060
+    },
+    "cost": 0.0569,
+    "session": "g8l-56",
+    "date": "2026-11-27"
+  },
+  "/tmp/g8l56/work/night-01.png": {
+    "model": "gpt-image-2.6-sunburst",
+    "response_model": null,
+    "mask": null,
+    "provider": "OpenAI Images API",
+    "prompt": "This is a still of a hand-painted isometric village from a dark-fantasy mobile game, seen from above at an angle. Repaint ONLY its lighting and colour grade. Keep every building, wall, tree, road, field, figure and the stream exactly where they are, same shapes, same camera and framing; keep the hand-painted gouache look with ink linework, like a Franco-Belgian comic background. No new objects, no text. Light: night under a bright moon from the upper left. The land is dark and quiet, deep blue-green, clearly moonlit and readable, never black: roofs and the upper left edges of walls catch a cool silver moon rim. The stream catches the moon, a ribbon of pale silver-blue reflections. Every fire, brazier, torch and window throws warm orange light that melts softly into the ground around it with no hard edge, the yards are as dark as the land except where the firelight falls. The central campfire is the brightest warm point of the whole picture, with a wide warm pool of light. Windows glow amber. Any statue with braziers is lit warmly from them, plinth and figure. The village centre must stay readable, a warm heart in the cool night.",
+    "size": "1024x1280",
+    "quality": "high",
+    "inputs": [
+      {
+        "path": "/tmp/g8l56/work/in-01-night.png",
+        "sha256": "c317e7fae20d92bcd18191ebe28c21ed702c2952e21d362368c5bd85047fee65"
+      }
+    ],
+    "tokens": {
+      "input_tokens": 1550,
+      "input_tokens_details": {
+        "image_tokens": 1280,
+        "text_tokens": 270
+      },
+      "output_tokens": 1510,
+      "output_tokens_details": {
+        "image_tokens": 1510,
+        "text_tokens": 0
+      },
+      "total_tokens": 3060
+    },
+    "cost": 0.0569,
+    "session": "g8l-56",
+    "date": "2026-11-27"
+  },
+  "/tmp/g8l56/work/gold-03.png": {
+    "model": "gpt-image-2.6-sunburst",
+    "response_model": null,
+    "mask": null,
+    "provider": "OpenAI Images API",
+    "prompt": "This is a still of a hand-painted isometric village from a dark-fantasy mobile game, seen from above at an angle. Repaint ONLY its lighting and colour grade. Keep every building, wall, tree, road, field, figure and the stream exactly where they are, same shapes, same camera and framing; keep the hand-painted gouache look with ink linework, like a Franco-Belgian comic background. No new objects, no text. Light: late afternoon, a low golden sun from the upper left. Long soft shadows fall toward the lower right, cool blue-violet and transparent, every building and tree casts one. Warm golden rim light on the roofs and on the left faces of buildings, right faces in cool shade. Grass rich and deep: sap green and moss in the light, deep cool green in shade, never olive khaki. No haze. The land gets slightly darker and cooler toward the edges of the picture, so the village centre is the brightest, warmest place. Buildings are the most readable things on screen, crisp, with a dark contact shadow where they meet the ground.",
+    "size": "1024x1280",
+    "quality": "high",
+    "inputs": [
+      {
+        "path": "/tmp/g8l56/work/in-03-day.png",
+        "sha256": "a668773f39ec45ff983b7f9f279ef3e0fa3a5f2148ec07a943c7f0c81db0576d"
+      }
+    ],
+    "tokens": {
+      "input_tokens": 1523,
+      "input_tokens_details": {
+        "image_tokens": 1280,
+        "text_tokens": 243
+      },
+      "output_tokens": 1510,
+      "output_tokens_details": {
+        "image_tokens": 1510,
+        "text_tokens": 0
+      },
+      "total_tokens": 3033
+    },
+    "cost": 0.0568,
+    "session": "g8l-56",
+    "date": "2026-11-27"
+  },
+  "/tmp/g8l56/work/gold-12.png": {
+    "model": "gpt-image-2.6-sunburst",
+    "response_model": null,
+    "mask": null,
+    "provider": "OpenAI Images API",
+    "prompt": "This is a still of a hand-painted isometric village from a dark-fantasy mobile game, seen from above at an angle. Repaint ONLY its lighting and colour grade. Keep every building, wall, tree, road, field, figure and the stream exactly where they are, same shapes, same camera and framing; keep the hand-painted gouache look with ink linework, like a Franco-Belgian comic background. No new objects, no text. Light: late afternoon, a low golden sun from the upper left. Long soft shadows fall toward the lower right, cool blue-violet and transparent, every building and tree casts one. Warm golden rim light on the roofs and on the left faces of buildings, right faces in cool shade. Grass rich and deep: sap green and moss in the light, deep cool green in shade, never olive khaki. No haze. The land gets slightly darker and cooler toward the edges of the picture, so the village centre is the brightest, warmest place. Buildings are the most readable things on screen, crisp, with a dark contact shadow where they meet the ground.",
+    "size": "1024x1280",
+    "quality": "high",
+    "inputs": [
+      {
+        "path": "/tmp/g8l56/work/in-12-day.png",
+        "sha256": "5153afdce41bca13ba087dde94de390957db9e7e713949ccefa5e6d86b773518"
+      }
+    ],
+    "tokens": {
+      "input_tokens": 1523,
+      "input_tokens_details": {
+        "image_tokens": 1280,
+        "text_tokens": 243
+      },
+      "output_tokens": 1510,
+      "output_tokens_details": {
+        "image_tokens": 1510,
+        "text_tokens": 0
+      },
+      "total_tokens": 3033
+    },
+    "cost": 0.0568,
+    "session": "g8l-56",
+    "date": "2026-11-27"
+  },
+  "/tmp/g8l56/work/clear-06.png": {
+    "model": "gpt-image-2.6-sunburst",
+    "response_model": null,
+    "mask": null,
+    "provider": "OpenAI Images API",
+    "prompt": "This is a still of a hand-painted isometric village from a dark-fantasy mobile game, seen from above at an angle. Repaint ONLY its lighting and colour grade. Keep every building, wall, tree, road, field, figure and the stream exactly where they are, same shapes, same camera and framing; keep the hand-painted gouache look with ink linework, like a Franco-Belgian comic background. No new objects, no text. Light: a clear bright midday-to-afternoon sky, sun from the upper left. Crisp, well defined cast shadows toward the right, cool blue-grey. Deep saturated greens on the grass, warm ochre paths, clean whites and warm stone on buildings, red roofs and banners vivid. No haze at all, full contrast. Buildings are the most readable things on screen, each with a dark contact shadow at its foot. A gentle darkening toward the picture's edges.",
+    "size": "1024x1280",
+    "quality": "high",
+    "inputs": [
+      {
+        "path": "/tmp/g8l56/work/in-06-day.png",
+        "sha256": "08b314e5b3af791646582598e2a56fe22be02cc97055f86b407550c9e68b7f26"
+      }
+    ],
+    "tokens": {
+      "input_tokens": 1484,
+      "input_tokens_details": {
+        "image_tokens": 1280,
+        "text_tokens": 204
+      },
+      "output_tokens": 1510,
+      "output_tokens_details": {
+        "image_tokens": 1510,
+        "text_tokens": 0
+      },
+      "total_tokens": 2994
+    },
+    "cost": 0.0566,
+    "session": "g8l-56",
+    "date": "2026-11-27"
+  },
+  "/tmp/g8l56/work/shaft-06.png": {
+    "model": "gpt-image-2.6-sunburst",
+    "response_model": null,
+    "mask": null,
+    "provider": "OpenAI Images API",
+    "prompt": "This is a still of a hand-painted isometric village from a dark-fantasy mobile game, seen from above at an angle. Repaint ONLY its lighting and colour grade. Keep every building, wall, tree, road, field, figure and the stream exactly where they are, same shapes, same camera and framing; keep the hand-painted gouache look with ink linework, like a Franco-Belgian comic background. No new objects, no text. Light: dark-fantasy overcast. Heavy cloud dims the countryside to cool, deep grey-greens and slate, but a single broad shaft of warm sunlight breaks through onto the heart of the village, lighting the central buildings warm gold while the edges of the picture sink into cool shadow. Soft cast shadows toward the lower right. Grass deep green, not khaki. Moody and dramatic, buildings in the light glowing like trophies.",
+    "size": "1024x1280",
+    "quality": "high",
+    "inputs": [
+      {
+        "path": "/tmp/g8l56/work/in-06-day.png",
+        "sha256": "08b314e5b3af791646582598e2a56fe22be02cc97055f86b407550c9e68b7f26"
+      }
+    ],
+    "tokens": {
+      "input_tokens": 1477,
+      "input_tokens_details": {
+        "image_tokens": 1280,
+        "text_tokens": 197
+      },
+      "output_tokens": 1510,
+      "output_tokens_details": {
+        "image_tokens": 1510,
+        "text_tokens": 0
+      },
+      "total_tokens": 2987
+    },
+    "cost": 0.0566,
+    "session": "g8l-56",
+    "date": "2026-11-27"
+  },
+  "/tmp/g8l56/work/clear-03.png": {
+    "model": "gpt-image-2.6-sunburst",
+    "response_model": null,
+    "mask": null,
+    "provider": "OpenAI Images API",
+    "prompt": "This is a still of a hand-painted isometric village from a dark-fantasy mobile game, seen from above at an angle. Repaint ONLY its lighting and colour grade. Keep every building, wall, tree, road, field, figure and the stream exactly where they are, same shapes, same camera and framing; keep the hand-painted gouache look with ink linework, like a Franco-Belgian comic background. No new objects, no text. Light: a clear bright midday-to-afternoon sky, sun from the upper left. Crisp, well defined cast shadows toward the right, cool blue-grey. Deep saturated greens on the grass, warm ochre paths, clean whites and warm stone on buildings, red roofs and banners vivid. No haze at all, full contrast. Buildings are the most readable things on screen, each with a dark contact shadow at its foot. A gentle darkening toward the picture's edges.",
+    "size": "1024x1280",
+    "quality": "high",
+    "inputs": [
+      {
+        "path": "/tmp/g8l56/work/in-03-day.png",
+        "sha256": "a668773f39ec45ff983b7f9f279ef3e0fa3a5f2148ec07a943c7f0c81db0576d"
+      }
+    ],
+    "tokens": {
+      "input_tokens": 1484,
+      "input_tokens_details": {
+        "image_tokens": 1280,
+        "text_tokens": 204
+      },
+      "output_tokens": 1510,
+      "output_tokens_details": {
+        "image_tokens": 1510,
+        "text_tokens": 0
+      },
+      "total_tokens": 2994
+    },
+    "cost": 0.0566,
+    "session": "g8l-56",
+    "date": "2026-11-27"
+  },
+  "/tmp/g8l56/work/clear-12.png": {
+    "model": "gpt-image-2.6-sunburst",
+    "response_model": null,
+    "mask": null,
+    "provider": "OpenAI Images API",
+    "prompt": "This is a still of a hand-painted isometric village from a dark-fantasy mobile game, seen from above at an angle. Repaint ONLY its lighting and colour grade. Keep every building, wall, tree, road, field, figure and the stream exactly where they are, same shapes, same camera and framing; keep the hand-painted gouache look with ink linework, like a Franco-Belgian comic background. No new objects, no text. Light: a clear bright midday-to-afternoon sky, sun from the upper left. Crisp, well defined cast shadows toward the right, cool blue-grey. Deep saturated greens on the grass, warm ochre paths, clean whites and warm stone on buildings, red roofs and banners vivid. No haze at all, full contrast. Buildings are the most readable things on screen, each with a dark contact shadow at its foot. A gentle darkening toward the picture's edges.",
+    "size": "1024x1280",
+    "quality": "high",
+    "inputs": [
+      {
+        "path": "/tmp/g8l56/work/in-12-day.png",
+        "sha256": "5153afdce41bca13ba087dde94de390957db9e7e713949ccefa5e6d86b773518"
+      }
+    ],
+    "tokens": {
+      "input_tokens": 1484,
+      "input_tokens_details": {
+        "image_tokens": 1280,
+        "text_tokens": 204
+      },
+      "output_tokens": 1510,
+      "output_tokens_details": {
+        "image_tokens": 1510,
+        "text_tokens": 0
+      },
+      "total_tokens": 2994
+    },
+    "cost": 0.0566,
+    "session": "g8l-56",
+    "date": "2026-11-27"
+  },
+  "/tmp/g8l56/work/shaft-03.png": {
+    "model": "gpt-image-2.6-sunburst",
+    "response_model": null,
+    "mask": null,
+    "provider": "OpenAI Images API",
+    "prompt": "This is a still of a hand-painted isometric village from a dark-fantasy mobile game, seen from above at an angle. Repaint ONLY its lighting and colour grade. Keep every building, wall, tree, road, field, figure and the stream exactly where they are, same shapes, same camera and framing; keep the hand-painted gouache look with ink linework, like a Franco-Belgian comic background. No new objects, no text. Light: dark-fantasy overcast. Heavy cloud dims the countryside to cool, deep grey-greens and slate, but a single broad shaft of warm sunlight breaks through onto the heart of the village, lighting the central buildings warm gold while the edges of the picture sink into cool shadow. Soft cast shadows toward the lower right. Grass deep green, not khaki. Moody and dramatic, buildings in the light glowing like trophies.",
+    "size": "1024x1280",
+    "quality": "high",
+    "inputs": [
+      {
+        "path": "/tmp/g8l56/work/in-03-day.png",
+        "sha256": "a668773f39ec45ff983b7f9f279ef3e0fa3a5f2148ec07a943c7f0c81db0576d"
+      }
+    ],
+    "tokens": {
+      "input_tokens": 1477,
+      "input_tokens_details": {
+        "image_tokens": 1280,
+        "text_tokens": 197
+      },
+      "output_tokens": 1510,
+      "output_tokens_details": {
+        "image_tokens": 1510,
+        "text_tokens": 0
+      },
+      "total_tokens": 2987
+    },
+    "cost": 0.0566,
+    "session": "g8l-56",
+    "date": "2026-11-27"
+  },
+  "/tmp/g8l56/work/shaft-12.png": {
+    "model": "gpt-image-2.6-sunburst",
+    "response_model": null,
+    "mask": null,
+    "provider": "OpenAI Images API",
+    "prompt": "This is a still of a hand-painted isometric village from a dark-fantasy mobile game, seen from above at an angle. Repaint ONLY its lighting and colour grade. Keep every building, wall, tree, road, field, figure and the stream exactly where they are, same shapes, same camera and framing; keep the hand-painted gouache look with ink linework, like a Franco-Belgian comic background. No new objects, no text. Light: dark-fantasy overcast. Heavy cloud dims the countryside to cool, deep grey-greens and slate, but a single broad shaft of warm sunlight breaks through onto the heart of the village, lighting the central buildings warm gold while the edges of the picture sink into cool shadow. Soft cast shadows toward the lower right. Grass deep green, not khaki. Moody and dramatic, buildings in the light glowing like trophies.",
+    "size": "1024x1280",
+    "quality": "high",
+    "inputs": [
+      {
+        "path": "/tmp/g8l56/work/in-12-day.png",
+        "sha256": "5153afdce41bca13ba087dde94de390957db9e7e713949ccefa5e6d86b773518"
+      }
+    ],
+    "tokens": {
+      "input_tokens": 1477,
+      "input_tokens_details": {
+        "image_tokens": 1280,
+        "text_tokens": 197
+      },
+      "output_tokens": 1510,
+      "output_tokens_details": {
+        "image_tokens": 1510,
+        "text_tokens": 0
+      },
+      "total_tokens": 2987
+    },
+    "cost": 0.0566,
+    "session": "g8l-56",
+    "date": "2026-11-27"
+  }
+}

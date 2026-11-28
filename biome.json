@@ -1,6 +1,7 @@
 {
   "$schema": "https://biomejs.dev/schemas/2.6.6/schema.json",
   "files": {
+    "maxSize": 2097152,
     "ignoreUnknown": false,
     "includes": [
       "**",
@@ -12,6 +13,9 @@
       "!**/metro.config.js",
       "!assets",
       "!.claude",
+      "!docs/designs/village-surroundings",
+      "!docs/designs/village-loop",
+      "!scripts/iso/blockouts/bld/e1",
       "!.design-sync",
       "!.ds-sync",
       "!ds-bundle",
@@ -43,7 +47,9 @@
     "./.biome/plugins/noDynamicEnvAccess.grit",
     "./.biome/plugins/noJsNetwork.grit",
     "./.biome/plugins/noBareSheetScrollView.grit",
-    "./.biome/plugins/noTamaguiSigil.grit"
+    "./.biome/plugins/noTamaguiSigil.grit",
+    "./.biome/plugins/noMissingHermesApi.grit",
+    "./.biome/plugins/engineImports.grit"
   ],
   "linter": {
     "enabled": true,
@@ -155,6 +161,28 @@
   },
   "overrides": [
     {
+      "includes": ["**/src/engine/**", "**/components/village/engine/**"],
+      "plugins": ["./.biome/plugins/noWorkletAllocation.grit"]
+    },
+    {
+      "includes": ["scripts/atelier/**"],
+      "linter": {
+        "rules": {
+          "correctness": { "noUndeclaredDependencies": "off" },
+          "style": { "noDefaultExport": "off" },
+          "suspicious": { "noConsole": "off" }
+        }
+      }
+    },
+    {
+      "includes": ["scripts/atelier/live/**"],
+      "linter": {
+        "rules": {
+          "correctness": { "noReactNativeRawText": "off" }
+        }
+      }
+    },
+    {
       "includes": [
         "components/home/**",
         "components/session/**",
@@ -262,7 +290,7 @@
       }
     },
     {
-      "includes": ["**/__tests__/**", "test/node/**", "drizzle.config.ts"],
+      "includes": ["**/__tests__/**", "test/node/**", "drizzle.config.ts", "tools/**"],
       "linter": {
         "rules": {
           "correctness": {

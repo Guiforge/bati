@@ -1,0 +1,39 @@
+// G8L-67: every trophy's cover (tools/engine/cover.ts) at the given levels, max (every base claimed) and player, by
+// day: its stage, screen box, hidden share and by whom, and which neighbours it hides. measure.py adds painted sizes.
+//   cp measure.ts.txt measure.ts; npx tsx <dir>/measure.ts [levels] > out.jsonl; rm measure.ts
+import { coverAt } from "@/tools/engine/cover";
+import { bodyKey } from "@/tools/engine/png/resolve";
+import * as content from "@/content/village/generated/index.node";
+import { sceneOf } from "@/tools/engine/scene-cmd";
+
+const levels = (process.argv[2] ?? "9,10,11,12").split(",").map(Number);
+const pct = (v: number) => Math.round(v * 1000) / 10;
+for (const n of levels)
+  for (const state of ["max", "player"] as const) {
+    const bases = state === "max" ? Object.fromEntries(content.buildingIds.map((id) => [id, n])) : undefined;
+    const scene = sceneOf({ n, light: "day", quality: "standard", day: 1, state, ...(bases && { bases }) });
+    const bs = [...scene.layers.objects].filter((e) => e.kind === "building");
+    const cover = coverAt(n, { state, ...(bases && { bases }) });
+    const rows = bs.map((e) => {
+      const c = cover[e.id];
+      const hides = Object.fromEntries(
+        Object.values(cover)
+          .filter((o) => (o.by[e.id] ?? 0) > 0)
+          .map((o) => [o.configId, pct(o.by[e.id] ?? 0)]),
+      );
+      return {
+        id: e.configId,
+        stage: (bodyKey(e, "day", content) ?? "").replace(/^.*lit\//, "").replace(".jour.webp", ""),
+        cell: e.footprint.corner,
+        size: e.footprint.size,
+        x: Math.round(e.pose.x - scene.bounds.x),
+        y: Math.round(e.pose.y - scene.bounds.y),
+        w: Math.round(e.pose.w),
+        h: Math.round(e.pose.h),
+        hidden: c && pct(c.hidden),
+        by: c && Object.fromEntries(Object.entries(c.by).map(([k, v]) => [k.replace("building:", ""), pct(v)])),
+        hides,
+      };
+    });
+    console.log(JSON.stringify({ n, state, bounds: scene.bounds, rows }));
+  }

@@ -1,0 +1,7 @@
+export function outer(n: number): number {
+  "worklet";
+  function inner() {
+    return [n];
+  }
+  return inner().length;
+}

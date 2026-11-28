@@ -1,0 +1,3 @@
+import R, { useState } from "react";
+
+export const bad = [R, useState];

@@ -1,0 +1,2 @@
+import { x } from "react-native-reanimated";
+export const a = x;

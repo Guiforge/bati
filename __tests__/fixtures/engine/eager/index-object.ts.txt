@@ -1,0 +1,19 @@
+// @file components/village/engine/VillageMap.tsx
+import { art } from "../../../content/village/generated/index.app";
+import "@/content/village/generated/index.dev";
+export const forge = art.forge;
+// @file content/village/generated/index.app.ts
+export const imageFingerprint = "0123456789abcdef";
+export const art = { forge: { day: { h: 10, src: require("../buildings/forge/rough.jour.webp"), w: 20 } } };
+export const trade = { goods: ["bread"] };
+export const tradeConfig = () => require("./kinds/trade").config;
+// @file content/village/generated/index.dev.ts
+export const art = { forge: { day: { h: 10, src: require("../buildings/forge/rough.jour.webp"), w: 20 } } };
+export const trade = { goods: ["bread"] };
+export const tradeConfig = function () {
+  return require("./kinds/trade").config;
+};
+// @file content/village/buildings/forge/rough.jour.webp
+RIFF
+// @file content/village/generated/kinds/trade.ts
+export const config = { goods: ["bread"] };

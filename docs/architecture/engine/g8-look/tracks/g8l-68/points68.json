@@ -1,0 +1,19 @@
+{
+  "c0": {
+    "g8l68_beacon_keep": [433, 282],
+    "g8l68_lit_0_keep": [251, 460],
+    "g8l68_lit_0_keep_tower": [252, 470],
+    "g8l68_lit_1_keep": [325, 460],
+    "g8l68_lit_1_keep_tower": [324, 465],
+    "g8l68_lit_2_keep": [251, 595],
+    "g8l68_lit_2_keep_tower": [252, 600],
+    "g8l68_lit_3_keep": [325, 595],
+    "g8l68_lit_3_keep_tower": [324, 600],
+    "g8l68_lit_4_keep": [251, 730],
+    "g8l68_lit_4_keep_tower": [252, 735],
+    "g8l68_lit_5_keep": [325, 730],
+    "g8l68_lit_5_keep_tower": [324, 735],
+    "g8l68_torch_left_keep_hoard": [226, 795],
+    "g8l68_torch_right_keep_hoard": [350, 795]
+  }
+}

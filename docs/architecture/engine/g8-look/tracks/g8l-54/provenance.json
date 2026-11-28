@@ -1,0 +1,352 @@
+{
+  "/home/guiforge/.cache/bati-art-loop/iso/g8l-54/wall_solid_c1.png": {
+    "model": "gpt-image-2.6-sunburst",
+    "response_model": null,
+    "mask": null,
+    "provider": "OpenAI Images API",
+    "prompt": "Image 1 is a sheet of six separate pieces of one castle rampart for an isometric dark-fantasy village game, each piece standing alone on flat magenta. In the game they are drawn side by side to make one long wall, so every piece keeps exactly its place, size, height, thickness and outline from image 1: the top of the wall and its foot stay where they are, the camera and angle do not change. Image 2 shows buildings of the same game. Repaint every piece in the hand of image 2: hand painted and inked like a Belgian comic, nothing vector, nothing 3D-rendered, thin broken dark-brown ink lines, never a thick black outline, painted light from the upper left, soft shade on the right faces. The stone is old weathered grey-brown fieldstone of uneven sizes laid in rough courses, cooler, darker and calmer than the buildings of image 2, never pale yellow: patches of green moss and lichen on the crenels and low down, dark damp stains at the base, a few cracked or missing stones, and on two of the pieces one crenel broken off into a jagged gap. The two pieces in the top middle and top right are the free ends of the wall: their crenellated head crumbles into a stepped ruined stub with loose fallen stones at its foot, never a clean cut. At the foot of every piece, a narrow strip of trodden earth and a few grass tufts hug the base, with a soft dark contact shadow where the stone meets the ground; the strip stays narrow, no wider than a fifth of the piece. The background stays one flat untextured pure magenta (#FF00FF) everywhere around the pieces, no halo, no glow, no shadow cast on the magenta.",
+    "size": "1536x1280",
+    "quality": "high",
+    "inputs": [
+      {
+        "path": "/home/guiforge/.cache/bati-art-loop/iso/g8l-54/in_solid.png",
+        "sha256": "2024cb28e15e700743a4e9e940a8f4a0f8dd83352352508b3a779ac3c4140e6d"
+      },
+      {
+        "path": "/home/guiforge/.cache/bati-art-loop/iso/g8l-54/style_ref.png",
+        "sha256": "5ee5953a6f1eea61a7a00a9e46977ac642ece11f0bc48cb1d3359240625a921d"
+      }
+    ],
+    "tokens": {
+      "input_tokens": 2701,
+      "input_tokens_details": {
+        "image_tokens": 2302,
+        "text_tokens": 399
+      },
+      "output_tokens": 1904,
+      "output_tokens_details": {
+        "image_tokens": 1904,
+        "text_tokens": 0
+      },
+      "total_tokens": 4605
+    },
+    "cost": 0.0776,
+    "session": "g8l-54",
+    "date": "2026-11-27"
+  },
+  "/home/guiforge/.cache/bati-art-loop/iso/g8l-54/wall_solid_c0.png": {
+    "model": "gpt-image-2.6-sunburst",
+    "response_model": null,
+    "mask": null,
+    "provider": "OpenAI Images API",
+    "prompt": "Image 1 is a sheet of six separate pieces of one castle rampart for an isometric dark-fantasy village game, each piece standing alone on flat magenta. In the game they are drawn side by side to make one long wall, so every piece keeps exactly its place, size, height, thickness and outline from image 1: the top of the wall and its foot stay where they are, the camera and angle do not change. Image 2 shows buildings of the same game. Repaint every piece in the hand of image 2: hand painted and inked like a Belgian comic, nothing vector, nothing 3D-rendered, thin broken dark-brown ink lines, never a thick black outline, painted light from the upper left, soft shade on the right faces. The stone is old weathered grey-brown fieldstone of uneven sizes laid in rough courses, cooler, darker and calmer than the buildings of image 2, never pale yellow: patches of green moss and lichen on the crenels and low down, dark damp stains at the base, a few cracked or missing stones, and on two of the pieces one crenel broken off into a jagged gap. The two pieces in the top middle and top right are the free ends of the wall: their crenellated head crumbles into a stepped ruined stub with loose fallen stones at its foot, never a clean cut. At the foot of every piece, a narrow strip of trodden earth and a few grass tufts hug the base, with a soft dark contact shadow where the stone meets the ground; the strip stays narrow, no wider than a fifth of the piece. The background stays one flat untextured pure magenta (#FF00FF) everywhere around the pieces, no halo, no glow, no shadow cast on the magenta.",
+    "size": "1536x1280",
+    "quality": "high",
+    "inputs": [
+      {
+        "path": "/home/guiforge/.cache/bati-art-loop/iso/g8l-54/in_solid.png",
+        "sha256": "2024cb28e15e700743a4e9e940a8f4a0f8dd83352352508b3a779ac3c4140e6d"
+      },
+      {
+        "path": "/home/guiforge/.cache/bati-art-loop/iso/g8l-54/style_ref.png",
+        "sha256": "5ee5953a6f1eea61a7a00a9e46977ac642ece11f0bc48cb1d3359240625a921d"
+      }
+    ],
+    "tokens": {
+      "input_tokens": 2701,
+      "input_tokens_details": {
+        "image_tokens": 2302,
+        "text_tokens": 399
+      },
+      "output_tokens": 1904,
+      "output_tokens_details": {
+        "image_tokens": 1904,
+        "text_tokens": 0
+      },
+      "total_tokens": 4605
+    },
+    "cost": 0.0776,
+    "session": "g8l-54",
+    "date": "2026-11-27"
+  },
+  "/home/guiforge/.cache/bati-art-loop/iso/g8l-54/wall_high_c1.png": {
+    "model": "gpt-image-2.6-sunburst",
+    "response_model": null,
+    "mask": null,
+    "provider": "OpenAI Images API",
+    "prompt": "Image 1 is a sheet of six separate pieces of one castle rampart for an isometric dark-fantasy village game, each piece standing alone on flat magenta. In the game they are drawn side by side to make one long wall, so every piece keeps exactly its place, size, height, thickness and outline from image 1: the top of the wall and its foot stay where they are, the camera and angle do not change. Image 2 shows buildings of the same game. Repaint every piece in the hand of image 2: hand painted and inked like a Belgian comic, nothing vector, nothing 3D-rendered, thin broken dark-brown ink lines, never a thick black outline, painted light from the upper left, soft shade on the right faces. This is the same rampart at its highest rank, a pride of the village: well dressed grey stone blocks in tidy courses, still weathered and touched with moss at the base, a carved string course under the crenels, narrow arrow slits, and dark iron torch brackets. The top-left piece becomes a squat round corner tower with a ring of crenels and a conical slate roof, a little taller than image 1. The pieces in the top middle and top right are the free ends of the wall: each ends in a round turret with crenels and a small conical slate roof, a little taller than the wall, never a clean cut. The colours stay muted and calmer than the buildings of image 2: grey stone, dark slate, no bright colour, no flag. At the foot of every piece, a narrow strip of trodden earth and a few grass tufts hug the base, with a soft dark contact shadow where the stone meets the ground; the strip stays narrow, no wider than a fifth of the piece. The background stays one flat untextured pure magenta (#FF00FF) everywhere around the pieces, no halo, no glow, no shadow cast on the magenta.",
+    "size": "1536x1280",
+    "quality": "high",
+    "inputs": [
+      {
+        "path": "/home/guiforge/.cache/bati-art-loop/iso/g8l-54/in_wall_solid_c1.png",
+        "sha256": "a58360ed9d8d27dddbc8acca694d410e00c6b698d901281ff47475021ee94f88"
+      },
+      {
+        "path": "/home/guiforge/.cache/bati-art-loop/iso/g8l-54/style_ref.png",
+        "sha256": "5ee5953a6f1eea61a7a00a9e46977ac642ece11f0bc48cb1d3359240625a921d"
+      }
+    ],
+    "tokens": {
+      "input_tokens": 2737,
+      "input_tokens_details": {
+        "image_tokens": 2302,
+        "text_tokens": 435
+      },
+      "output_tokens": 1904,
+      "output_tokens_details": {
+        "image_tokens": 1904,
+        "text_tokens": 0
+      },
+      "total_tokens": 4641
+    },
+    "cost": 0.0778,
+    "session": "g8l-54",
+    "date": "2026-11-27"
+  },
+  "/home/guiforge/.cache/bati-art-loop/iso/g8l-54/wall_high_c0.png": {
+    "model": "gpt-image-2.6-sunburst",
+    "response_model": null,
+    "mask": null,
+    "provider": "OpenAI Images API",
+    "prompt": "Image 1 is a sheet of six separate pieces of one castle rampart for an isometric dark-fantasy village game, each piece standing alone on flat magenta. In the game they are drawn side by side to make one long wall, so every piece keeps exactly its place, size, height, thickness and outline from image 1: the top of the wall and its foot stay where they are, the camera and angle do not change. Image 2 shows buildings of the same game. Repaint every piece in the hand of image 2: hand painted and inked like a Belgian comic, nothing vector, nothing 3D-rendered, thin broken dark-brown ink lines, never a thick black outline, painted light from the upper left, soft shade on the right faces. This is the same rampart at its highest rank, a pride of the village: well dressed grey stone blocks in tidy courses, still weathered and touched with moss at the base, a carved string course under the crenels, narrow arrow slits, and dark iron torch brackets. The top-left piece becomes a squat round corner tower with a ring of crenels and a conical slate roof, a little taller than image 1. The pieces in the top middle and top right are the free ends of the wall: each ends in a round turret with crenels and a small conical slate roof, a little taller than the wall, never a clean cut. The colours stay muted and calmer than the buildings of image 2: grey stone, dark slate, no bright colour, no flag. At the foot of every piece, a narrow strip of trodden earth and a few grass tufts hug the base, with a soft dark contact shadow where the stone meets the ground; the strip stays narrow, no wider than a fifth of the piece. The background stays one flat untextured pure magenta (#FF00FF) everywhere around the pieces, no halo, no glow, no shadow cast on the magenta.",
+    "size": "1536x1280",
+    "quality": "high",
+    "inputs": [
+      {
+        "path": "/home/guiforge/.cache/bati-art-loop/iso/g8l-54/in_wall_solid_c1.png",
+        "sha256": "a58360ed9d8d27dddbc8acca694d410e00c6b698d901281ff47475021ee94f88"
+      },
+      {
+        "path": "/home/guiforge/.cache/bati-art-loop/iso/g8l-54/style_ref.png",
+        "sha256": "5ee5953a6f1eea61a7a00a9e46977ac642ece11f0bc48cb1d3359240625a921d"
+      }
+    ],
+    "tokens": {
+      "input_tokens": 2737,
+      "input_tokens_details": {
+        "image_tokens": 2302,
+        "text_tokens": 435
+      },
+      "output_tokens": 1904,
+      "output_tokens_details": {
+        "image_tokens": 1904,
+        "text_tokens": 0
+      },
+      "total_tokens": 4641
+    },
+    "cost": 0.0778,
+    "session": "g8l-54",
+    "date": "2026-11-27"
+  },
+  "/home/guiforge/.cache/bati-art-loop/iso/g8l-54/gate_c1.png": {
+    "model": "gpt-image-2.6-sunburst",
+    "response_model": null,
+    "mask": null,
+    "provider": "OpenAI Images API",
+    "prompt": "Image 1 shows the same castle gatehouse of an isometric dark-fantasy village game at three ranks, left to right, each alone on flat magenta: it is a trophy the player earns by training, and each rank must look clearly prouder than the one before. Image 2 shows the village it stands in, with its new rampart of weathered grey stone. Repaint the three in the hand of image 2 and of that rampart: hand painted and inked like a Belgian comic, nothing vector, nothing 3D-rendered, thin broken dark-brown ink lines, never a thick black outline, painted light from the upper left. Weathered grey stone with moss low down, like the rampart, never pale yellow. Keep every building exactly where it is in image 1, with the same ground plot, the same front corner, the same camera, angle and scale, and the same gate opening. Left, the lowest rank: a plain squat gate block with crenels and a timber walkway, sober and calmer than the others. Middle: the two round towers flanking the gate, with conical dark slate roofs and a raised iron portcullis. Right, the top rank, a great pride: the two tall towers with conical slate roofs topped by small bronze finials, a carved stone crest over the gate arch, warm torchlight in the gateway and the arrow slits, heavy iron-bound oak doors; no cyan, no blue light, no glow halo, no magic, no flag, no banner. At the foot of each, trodden earth and a soft contact shadow. The background stays one flat untextured pure magenta (#FF00FF) everywhere around the buildings.",
+    "size": "2304x960",
+    "quality": "high",
+    "inputs": [
+      {
+        "path": "/home/guiforge/.cache/bati-art-loop/iso/g8l-54/in_gate.png",
+        "sha256": "071b111a2df2ccc67824df7fc104b66e95ceab91b7c11d5a88533b36d46978b3"
+      },
+      {
+        "path": "/home/guiforge/.cache/bati-art-loop/iso/g8l-54/style_wall.png",
+        "sha256": "f7d00b0063664485ad56ae6f685d09a076aa031d2372c30ad5062f5fadf7e28e"
+      }
+    ],
+    "tokens": {
+      "input_tokens": 3387,
+      "input_tokens_details": {
+        "image_tokens": 3008,
+        "text_tokens": 379
+      },
+      "output_tokens": 1011,
+      "output_tokens_details": {
+        "image_tokens": 1011,
+        "text_tokens": 0
+      },
+      "total_tokens": 4398
+    },
+    "cost": 0.0563,
+    "session": "g8l-54",
+    "date": "2026-11-27"
+  },
+  "/home/guiforge/.cache/bati-art-loop/iso/g8l-54/gate_c0.png": {
+    "model": "gpt-image-2.6-sunburst",
+    "response_model": null,
+    "mask": null,
+    "provider": "OpenAI Images API",
+    "prompt": "Image 1 shows the same castle gatehouse of an isometric dark-fantasy village game at three ranks, left to right, each alone on flat magenta: it is a trophy the player earns by training, and each rank must look clearly prouder than the one before. Image 2 shows the village it stands in, with its new rampart of weathered grey stone. Repaint the three in the hand of image 2 and of that rampart: hand painted and inked like a Belgian comic, nothing vector, nothing 3D-rendered, thin broken dark-brown ink lines, never a thick black outline, painted light from the upper left. Weathered grey stone with moss low down, like the rampart, never pale yellow. Keep every building exactly where it is in image 1, with the same ground plot, the same front corner, the same camera, angle and scale, and the same gate opening. Left, the lowest rank: a plain squat gate block with crenels and a timber walkway, sober and calmer than the others. Middle: the two round towers flanking the gate, with conical dark slate roofs and a raised iron portcullis. Right, the top rank, a great pride: the two tall towers with conical slate roofs topped by small bronze finials, a carved stone crest over the gate arch, warm torchlight in the gateway and the arrow slits, heavy iron-bound oak doors; no cyan, no blue light, no glow halo, no magic, no flag, no banner. At the foot of each, trodden earth and a soft contact shadow. The background stays one flat untextured pure magenta (#FF00FF) everywhere around the buildings.",
+    "size": "2304x960",
+    "quality": "high",
+    "inputs": [
+      {
+        "path": "/home/guiforge/.cache/bati-art-loop/iso/g8l-54/in_gate.png",
+        "sha256": "071b111a2df2ccc67824df7fc104b66e95ceab91b7c11d5a88533b36d46978b3"
+      },
+      {
+        "path": "/home/guiforge/.cache/bati-art-loop/iso/g8l-54/style_wall.png",
+        "sha256": "f7d00b0063664485ad56ae6f685d09a076aa031d2372c30ad5062f5fadf7e28e"
+      }
+    ],
+    "tokens": {
+      "input_tokens": 3387,
+      "input_tokens_details": {
+        "image_tokens": 3008,
+        "text_tokens": 379
+      },
+      "output_tokens": 1011,
+      "output_tokens_details": {
+        "image_tokens": 1011,
+        "text_tokens": 0
+      },
+      "total_tokens": 4398
+    },
+    "cost": 0.0563,
+    "session": "g8l-54",
+    "date": "2026-11-27"
+  },
+  "/home/guiforge/.cache/bati-art-loop/iso/g8l-54/plank_c0.png": {
+    "model": "gpt-image-2.6-sunburst",
+    "response_model": null,
+    "mask": null,
+    "provider": "OpenAI Images API",
+    "prompt": "Image 1 is a small plank footbridge over a stream for an isometric dark-fantasy village game, alone on flat magenta. Image 2 shows buildings of the same game. Repaint it in the hand of image 2, keeping exactly its place, size, outline, camera and angle: old weathered planks of grey-brown wood, some warped, darker and greyer than the yellow wood of image 1, never yellow or orange, with worn rope or a rough pole rail; its two ends rest on low mossy stones and a little dark earth instead of the blue beams, no blue anywhere. Calm and quiet, it is scenery, not a trophy. Hand painted and inked like a Belgian comic, nothing vector, nothing 3D-rendered, thin broken dark-brown ink lines, never a thick black outline, painted light from the upper left, a muted dark-fantasy palette. The background stays one flat untextured pure magenta (#FF00FF) everywhere around it, no halo, no glow.",
+    "size": "1024x1536",
+    "quality": "high",
+    "inputs": [
+      {
+        "path": "/home/guiforge/.cache/bati-art-loop/iso/g8l-54/in_pieces_eau_canal_pont.png",
+        "sha256": "0012e8e699cb281af56241d59d5d3e6befc5494a844826af0f8ee624242e6e77"
+      },
+      {
+        "path": "/home/guiforge/.cache/bati-art-loop/iso/g8l-54/style_wall.png",
+        "sha256": "f7d00b0063664485ad56ae6f685d09a076aa031d2372c30ad5062f5fadf7e28e"
+      }
+    ],
+    "tokens": {
+      "input_tokens": 3285,
+      "input_tokens_details": {
+        "image_tokens": 3044,
+        "text_tokens": 241
+      },
+      "output_tokens": 1372,
+      "output_tokens_details": {
+        "image_tokens": 1372,
+        "text_tokens": 0
+      },
+      "total_tokens": 4657
+    },
+    "cost": 0.0668,
+    "session": "g8l-54",
+    "date": "2026-11-27"
+  },
+  "/home/guiforge/.cache/bati-art-loop/iso/g8l-54/plank_c1.png": {
+    "model": "gpt-image-2.6-sunburst",
+    "response_model": null,
+    "mask": null,
+    "provider": "OpenAI Images API",
+    "prompt": "Image 1 is a small plank footbridge over a stream for an isometric dark-fantasy village game, alone on flat magenta. Image 2 shows buildings of the same game. Repaint it in the hand of image 2, keeping exactly its place, size, outline, camera and angle: old weathered planks of grey-brown wood, some warped, darker and greyer than the yellow wood of image 1, never yellow or orange, with worn rope or a rough pole rail; its two ends rest on low mossy stones and a little dark earth instead of the blue beams, no blue anywhere. Calm and quiet, it is scenery, not a trophy. Hand painted and inked like a Belgian comic, nothing vector, nothing 3D-rendered, thin broken dark-brown ink lines, never a thick black outline, painted light from the upper left, a muted dark-fantasy palette. The background stays one flat untextured pure magenta (#FF00FF) everywhere around it, no halo, no glow.",
+    "size": "1024x1536",
+    "quality": "high",
+    "inputs": [
+      {
+        "path": "/home/guiforge/.cache/bati-art-loop/iso/g8l-54/in_pieces_eau_canal_pont.png",
+        "sha256": "0012e8e699cb281af56241d59d5d3e6befc5494a844826af0f8ee624242e6e77"
+      },
+      {
+        "path": "/home/guiforge/.cache/bati-art-loop/iso/g8l-54/style_wall.png",
+        "sha256": "f7d00b0063664485ad56ae6f685d09a076aa031d2372c30ad5062f5fadf7e28e"
+      }
+    ],
+    "tokens": {
+      "input_tokens": 3285,
+      "input_tokens_details": {
+        "image_tokens": 3044,
+        "text_tokens": 241
+      },
+      "output_tokens": 1372,
+      "output_tokens_details": {
+        "image_tokens": 1372,
+        "text_tokens": 0
+      },
+      "total_tokens": 4657
+    },
+    "cost": 0.0668,
+    "session": "g8l-54",
+    "date": "2026-11-27"
+  },
+  "/home/guiforge/.cache/bati-art-loop/iso/g8l-54/high_road_c1.png": {
+    "model": "gpt-image-2.6-sunburst",
+    "response_model": null,
+    "mask": null,
+    "provider": "OpenAI Images API",
+    "prompt": "Image 1 is the top rank of a great stone bridge, a trophy in an isometric dark-fantasy village game, alone on flat magenta. Image 2 shows the village it stands in. Repaint it in the hand of image 2, keeping the bridge, its two gate towers, its arches, its lamps and the rocks exactly where they are, same camera, angle and scale. Change three things. The glowing cyan dashes on the deck become plain worn grey paving. The two falls under the arches become calm, muted grey-green water with white foam only where it lands, no cyan, no glow. The water below becomes a moat basin held by banks of rough grey stone that follow the bridge, and at its right end the basin narrows and fades into reeds, rushes and dark wet mud, never a straight cut edge; the water a dark muted green-grey, calmer and darker than the bridge. Hand painted and inked like a Belgian comic, nothing vector, nothing 3D-rendered, thin broken dark-brown ink lines, never a thick black outline, painted light from the upper left, a muted dark-fantasy palette. The background stays one flat untextured pure magenta (#FF00FF) everywhere around it, no halo, no glow.",
+    "size": "896x1152",
+    "quality": "high",
+    "inputs": [
+      {
+        "path": "/home/guiforge/.cache/bati-art-loop/iso/g8l-54/in_high_road_mythic.png",
+        "sha256": "091f564ab50fea97841e17f85dd4572aa21440ccd90efb5284a8d4901e7d139f"
+      },
+      {
+        "path": "/home/guiforge/.cache/bati-art-loop/iso/g8l-54/style_wall.png",
+        "sha256": "f7d00b0063664485ad56ae6f685d09a076aa031d2372c30ad5062f5fadf7e28e"
+      }
+    ],
+    "tokens": {
+      "input_tokens": 2805,
+      "input_tokens_details": {
+        "image_tokens": 2516,
+        "text_tokens": 289
+      },
+      "output_tokens": 1347,
+      "output_tokens_details": {
+        "image_tokens": 1347,
+        "text_tokens": 0
+      },
+      "total_tokens": 4152
+    },
+    "cost": 0.062,
+    "session": "g8l-54",
+    "date": "2026-11-27"
+  },
+  "/home/guiforge/.cache/bati-art-loop/iso/g8l-54/high_road_c0.png": {
+    "model": "gpt-image-2.6-sunburst",
+    "response_model": null,
+    "mask": null,
+    "provider": "OpenAI Images API",
+    "prompt": "Image 1 is the top rank of a great stone bridge, a trophy in an isometric dark-fantasy village game, alone on flat magenta. Image 2 shows the village it stands in. Repaint it in the hand of image 2, keeping the bridge, its two gate towers, its arches, its lamps and the rocks exactly where they are, same camera, angle and scale. Change three things. The glowing cyan dashes on the deck become plain worn grey paving. The two falls under the arches become calm, muted grey-green water with white foam only where it lands, no cyan, no glow. The water below becomes a moat basin held by banks of rough grey stone that follow the bridge, and at its right end the basin narrows and fades into reeds, rushes and dark wet mud, never a straight cut edge; the water a dark muted green-grey, calmer and darker than the bridge. Hand painted and inked like a Belgian comic, nothing vector, nothing 3D-rendered, thin broken dark-brown ink lines, never a thick black outline, painted light from the upper left, a muted dark-fantasy palette. The background stays one flat untextured pure magenta (#FF00FF) everywhere around it, no halo, no glow.",
+    "size": "896x1152",
+    "quality": "high",
+    "inputs": [
+      {
+        "path": "/home/guiforge/.cache/bati-art-loop/iso/g8l-54/in_high_road_mythic.png",
+        "sha256": "091f564ab50fea97841e17f85dd4572aa21440ccd90efb5284a8d4901e7d139f"
+      },
+      {
+        "path": "/home/guiforge/.cache/bati-art-loop/iso/g8l-54/style_wall.png",
+        "sha256": "f7d00b0063664485ad56ae6f685d09a076aa031d2372c30ad5062f5fadf7e28e"
+      }
+    ],
+    "tokens": {
+      "input_tokens": 2805,
+      "input_tokens_details": {
+        "image_tokens": 2516,
+        "text_tokens": 289
+      },
+      "output_tokens": 1347,
+      "output_tokens_details": {
+        "image_tokens": 1347,
+        "text_tokens": 0
+      },
+      "total_tokens": 4152
+    },
+    "cost": 0.062,
+    "session": "g8l-54",
+    "date": "2026-11-27"
+  }
+}

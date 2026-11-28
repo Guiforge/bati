@@ -1,0 +1,63 @@
+// G8L-48: the input of the monument's yard paint-over (G8L-15c's inputs.ts for one building). The monument's skirt at
+// level 12 (its pose box), the day ground raster of that box at 4 px per dp (no yard, no building), and the yard
+// mask: the plinth's cell plus a margin, and a paved walk running east over (11, 18) to the south gate road at x = 12,
+// its edge wobbled by value noise and feathered. RGBA files under ~/.cache/bati-art-loop/iso/g8l-48/inputs.
+//   cp yard-input.ts.txt yard-input.ts && npx tsx docs/architecture/engine/g8-look/tracks/g8l-48/yard-input.ts
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { unproject } from "@/src/engine/core/projection";
+import { groundRaster } from "@/tools/engine/generate-ground-raster";
+import { skirtsToBake } from "@/tools/engine/generate-skirts";
+
+const OUT = path.join(os.homedir(), ".cache/bati-art-loop/iso/g8l-48/inputs");
+const K = 4;
+const YARD = { margin: 0.42, back: -0.2, wobble: 0.16, grain: 0.5, feather: 0.12, front: 0.25 } as const;
+/** The walk: grid y span and the x it reaches (the gate road's middle). */
+const WALK = { y0: 18.18, y1: 18.82, x1: 12.55 } as const;
+
+const hash = (seed: number, i: number, j: number) => {
+  let h = (seed ^ Math.imul(i, 374761393) ^ Math.imul(j, 668265263)) >>> 0;
+  h = Math.imul(h ^ (h >>> 13), 1274126177) >>> 0;
+  return ((h ^ (h >>> 16)) >>> 0) / 4294967295;
+};
+const noise = (seed: number, x: number, y: number) => {
+  const [i, j] = [Math.floor(x), Math.floor(y)];
+  const [u, v] = [x - i, y - j].map((t) => t * t * (3 - 2 * t)) as [number, number];
+  const a = hash(seed, i, j) * (1 - u) + hash(seed, i + 1, j) * u;
+  const b = hash(seed, i, j + 1) * (1 - u) + hash(seed, i + 1, j + 1) * u;
+  return 2 * (a * (1 - v) + b * v) - 1;
+};
+
+fs.mkdirSync(OUT, { recursive: true });
+const e = skirtsToBake().find((s) => s.configId === "monument" && String(s.traits.shadowStage) === "monument");
+if (!e) throw new Error("no monument skirt at 12: run npm run content first");
+const box = e.pose;
+const ground = groundRaster(12, "day", box);
+const [cx, cy] = e.footprint.corner;
+const [sx, sy] = e.footprint.size;
+const mask = new Uint8Array(ground.w * ground.h);
+for (let py = 0; py < ground.h; py++)
+  for (let px = 0; px < ground.w; px++) {
+    const [gx, gy] = unproject([box.x + (px + 0.5) / K, box.y + (py + 0.5) / K]);
+    const dx = Math.max(cx - YARD.back - gx, 0, gx - (cx + sx + YARD.front));
+    const dy = Math.max(cy - YARD.back - gy, 0, gy - (cy + sy + YARD.front));
+    const dPlinth = Math.hypot(dx, dy) - YARD.margin;
+    const wx = Math.max(cx - gx, 0, gx - WALK.x1);
+    const wy = Math.max(WALK.y0 - gy, 0, gy - WALK.y1);
+    const dWalk = Math.hypot(wx, wy) - 0.15;
+    const n = 0.7 * noise(48, gx / YARD.grain, gy / YARD.grain) + 0.3 * noise(49, (2.3 * gx) / YARD.grain, (2.3 * gy) / YARD.grain);
+    const d = Math.min(dPlinth, dWalk) - YARD.wobble * n;
+    const a = Math.max(0, Math.min(1, -d / YARD.feather));
+    mask[py * ground.w + px] = Math.round(255 * a * a * (3 - 2 * a));
+  }
+const head = Buffer.alloc(8);
+head.writeUInt32BE(ground.w, 0);
+head.writeUInt32BE(ground.h, 4);
+fs.writeFileSync(path.join(OUT, "monument.ground.rgba"), Buffer.concat([head, Buffer.from(ground.data)]));
+fs.writeFileSync(path.join(OUT, "monument.mask.gray"), Buffer.concat([head, Buffer.from(mask)]));
+fs.writeFileSync(
+  path.join(OUT, "boxes.json"),
+  JSON.stringify({ monument: { box, footprint: e.footprint, w: ground.w, h: ground.h } }, null, 1),
+);
+process.stdout.write(`${JSON.stringify(box)} ${ground.w}x${ground.h} -> ${OUT}\n`);

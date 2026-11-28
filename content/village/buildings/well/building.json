@@ -1,0 +1,170 @@
+{
+  "anchors": [
+    { "at": "hand:anchor0", "from": { "rank": 1 }, "kind": "water" },
+    { "at": "hand:anchor1", "from": { "rank": 9 }, "kind": "banner" },
+    { "at": "hand:anchor2", "from": { "rank": 9 }, "kind": "magic" }
+  ],
+  "district": "calm",
+  "effects": [
+    {
+      "at": "hand:g8l19c_torch_post_rough",
+      "count": 1,
+      "from": { "rank": 1 },
+      "until": { "rank": 3 },
+      "use": "torch.post"
+    },
+    {
+      "at": "hand:g8l25_water_rough",
+      "from": { "rank": 1 },
+      "until": { "rank": 3 },
+      "use": "rig.water.left"
+    },
+    {
+      "at": "hand:g8l25_water_solid",
+      "from": { "rank": 3 },
+      "until": { "rank": 5 },
+      "use": "rig.water.left"
+    },
+    {
+      "at": "hand:g8l25_water_grand",
+      "from": { "rank": 5 },
+      "until": { "rank": 7 },
+      "use": "rig.water.left"
+    },
+    {
+      "at": "hand:g8l25_water_legendary",
+      "from": { "rank": 7 },
+      "until": { "rank": 9 },
+      "use": "rig.water.left"
+    },
+    { "at": "hand:g8l25_water_mythic", "from": { "rank": 9 }, "use": "rig.water.left" }
+  ],
+  "footprint": [1, 1],
+  "gag": {
+    "beats": [
+      {
+        "beat": "A wooden plank resting across two round stones, a short coil of rope lying flat beside it, the middle of the plank worn pale and smooth. Sober, matte, ink outlines, iso angle..",
+        "from": { "rank": 1 },
+        "visual": "elements/gag_1"
+      },
+      {
+        "beat": "A plank fixed to a post by a leather strap, with a small spoked cart hub on a handle on it. Sober, matte, ink outlines, iso angle..",
+        "from": { "rank": 6 },
+        "visual": "elements/gag_6"
+      },
+      {
+        "beat": "A slanted stone slab covered with white frost, with one clean plain rectangular strip across its middle where the frost has melted and the dark wet stone shows, straight edges, a wooden cart wheel resting beside it, also without frost. Sober and quiet, nobody, no letters, matte, ink outlines, iso angle..",
+        "from": { "rank": 9 },
+        "visual": "elements/gag_10"
+      }
+    ],
+    "slot": "hand:gagSlot"
+  },
+  "id": "well",
+  "lights": [
+    { "at": "hand:light7", "from": { "rank": 9 }, "kind": "crystal" },
+    { "at": "hand:lit_rough_0", "from": { "rank": 1 }, "kind": "window", "until": { "rank": 3 } },
+    { "at": "hand:lit_rough_3", "from": { "rank": 1 }, "kind": "window", "until": { "rank": 3 } },
+    { "at": "hand:lit_rough_4", "from": { "rank": 1 }, "kind": "window", "until": { "rank": 3 } },
+    { "at": "hand:lit_rough_5", "from": { "rank": 1 }, "kind": "window", "until": { "rank": 3 } },
+    { "at": "hand:lit_solid_0", "from": { "rank": 3 }, "kind": "fire", "until": { "rank": 5 } },
+    { "at": "hand:lit_solid_1", "from": { "rank": 3 }, "kind": "window", "until": { "rank": 5 } },
+    { "at": "hand:lit_solid_2", "from": { "rank": 3 }, "kind": "window", "until": { "rank": 5 } },
+    { "at": "hand:lit_solid_3", "from": { "rank": 3 }, "kind": "window", "until": { "rank": 5 } },
+    { "at": "hand:lit_solid_4", "from": { "rank": 3 }, "kind": "window", "until": { "rank": 5 } },
+    { "at": "hand:lit_solid_5", "from": { "rank": 3 }, "kind": "window", "until": { "rank": 5 } },
+    { "at": "hand:lit_grand_0", "from": { "rank": 5 }, "kind": "window", "until": { "rank": 7 } },
+    { "at": "hand:lit_grand_1", "from": { "rank": 5 }, "kind": "window", "until": { "rank": 7 } },
+    { "at": "hand:lit_grand_2", "from": { "rank": 5 }, "kind": "window", "until": { "rank": 7 } },
+    { "at": "hand:lit_grand_3", "from": { "rank": 5 }, "kind": "window", "until": { "rank": 7 } },
+    { "at": "hand:lit_grand_4", "from": { "rank": 5 }, "kind": "window", "until": { "rank": 7 } },
+    { "at": "hand:lit_grand_5", "from": { "rank": 5 }, "kind": "window", "until": { "rank": 7 } },
+    {
+      "at": "hand:lit_legendary_0",
+      "from": { "rank": 7 },
+      "kind": "window",
+      "until": { "rank": 9 }
+    },
+    {
+      "at": "hand:lit_legendary_1",
+      "from": { "rank": 7 },
+      "kind": "window",
+      "until": { "rank": 9 }
+    },
+    {
+      "at": "hand:lit_legendary_2",
+      "from": { "rank": 7 },
+      "kind": "window",
+      "until": { "rank": 9 }
+    },
+    {
+      "at": "hand:lit_legendary_3",
+      "from": { "rank": 7 },
+      "kind": "window",
+      "until": { "rank": 9 }
+    },
+    {
+      "at": "hand:lit_legendary_4",
+      "from": { "rank": 7 },
+      "kind": "window",
+      "until": { "rank": 9 }
+    },
+    {
+      "at": "hand:lit_legendary_5",
+      "from": { "rank": 7 },
+      "kind": "window",
+      "until": { "rank": 9 }
+    },
+    { "at": "hand:lit_mythic_0", "from": { "rank": 9 }, "kind": "window" },
+    { "at": "hand:lit_mythic_1", "from": { "rank": 9 }, "kind": "window" },
+    { "at": "hand:lit_mythic_2", "from": { "rank": 9 }, "kind": "window" },
+    { "at": "hand:lit_mythic_3", "from": { "rank": 9 }, "kind": "window" },
+    { "at": "hand:lit_mythic_4", "from": { "rank": 9 }, "kind": "window" },
+    { "at": "hand:lit_mythic_5", "from": { "rank": 9 }, "kind": "window" },
+    {
+      "at": "hand:g8l19c_torch_post_rough",
+      "from": { "rank": 1 },
+      "until": { "rank": 3 },
+      "kind": "fire"
+    }
+  ],
+  "scale": 1.25,
+  "stages": {
+    "rough": { "anchor": [448, 1097], "production": false, "status": "judged", "visual": "rough" },
+    "solid": { "anchor": [448, 1096], "production": false, "status": "judged", "visual": "solid" },
+    "grand": { "anchor": [448, 1084], "production": false, "status": "judged", "visual": "grand" },
+    "legendary": {
+      "anchor": [448, 1083],
+      "production": false,
+      "status": "judged",
+      "visual": "legendary"
+    },
+    "mythic": { "anchor": [448, 1076], "production": false, "status": "judged", "visual": "mythic" }
+  },
+  "teasers": [
+    {
+      "from": { "rank": 2 },
+      "offset": "hand:teaserAt",
+      "until": { "rank": 3 },
+      "visual": "elements/teaser_r2"
+    },
+    {
+      "from": { "rank": 4 },
+      "offset": "hand:teaserAt",
+      "until": { "rank": 5 },
+      "visual": "elements/teaser_r4"
+    },
+    {
+      "from": { "rank": 6 },
+      "offset": "hand:teaserAt",
+      "until": { "rank": 7 },
+      "visual": "elements/teaser_r6"
+    },
+    {
+      "from": { "rank": 8 },
+      "offset": "hand:teaserAt",
+      "until": { "rank": 9 },
+      "visual": "elements/teaser_r8"
+    }
+  ]
+}

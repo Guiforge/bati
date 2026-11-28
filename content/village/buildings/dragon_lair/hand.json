@@ -1,0 +1,27 @@
+{
+  "offsets": { "teaserAt": [272, -40] },
+  "points": {
+    "anchor0": [610, 470],
+    "effect_grand": [363.33, 910.15],
+    "effect_mythic": [572, 84],
+    "effect_rough": [390.88, 892.38],
+    "effect_solid": [378.11, 896.76],
+    "gagSlot": [540, 1088],
+    "light0": [440, 890],
+    "lit_mythic_0": [441, 965],
+    "lit_mythic_1": [618, 254],
+    "lit_mythic_2": [605, 335],
+    "lit_mythic_3": [634, 524],
+    "lit_mythic_4": [485, 950],
+    "lit_mythic_5": [465, 421],
+    "lit_rough_0": [558, 871],
+    "lit_rough_1": [547, 918],
+    "lit_rough_2": [489, 858],
+    "lit_solid_0": [663, 697],
+    "lit_solid_1": [329, 776],
+    "lit_solid_2": [651, 846],
+    "lit_solid_3": [667, 755],
+    "lit_solid_4": [625, 724],
+    "lit_solid_5": [649, 801]
+  }
+}

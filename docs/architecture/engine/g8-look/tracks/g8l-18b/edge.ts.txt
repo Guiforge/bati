@@ -1,0 +1,32 @@
+// G8L-18b: rewrite decor.json `edge` from the lisiere rules (lisiereChoix.choisir over the mock-ups), as iso-lisiere
+// requires, and the `lisiere:x,y` entries of legacy-ids.json to match. Run after apply.py and paliers.py, in a fresh process
+// (the rules read layout.json and decor.json at import). Its imports pull React Native assets, so it runs under jest:
+// copy it to __tests__/ with a test() around the write, run it, delete the copy.
+import { readFileSync, writeFileSync } from "node:fs";
+import { choisir } from "@/components/village/iso/lisiereChoix";
+import { MAQUETTES } from "@/components/village/iso/maquettes";
+
+const D = "content/village/map/decor.json";
+const I = "content/village/legacy-ids.json";
+const decor = JSON.parse(readFileSync(D, "utf8"));
+const edge = choisir(Object.keys(MAQUETTES)).map((p) => ({
+  building: p.batiment ?? null,
+  cell: [...p.case],
+  family: p.famille,
+  id: `decor:${p.nom}@${p.case[0]},${p.case[1]}`,
+  kind: p.kind,
+  mirror: p.miroir,
+  name: p.nom,
+}));
+decor.edge = edge;
+writeFileSync(D, JSON.stringify(decor));
+const legacy = JSON.parse(readFileSync(I, "utf8")) as { ids: Record<string, string> };
+const ids: Record<string, string> = Object.fromEntries(
+  Object.entries(legacy.ids).filter(([k]) => !k.startsWith("lisiere:")),
+);
+for (const e of edge) ids[`lisiere:${e.cell[0]},${e.cell[1]}`] = e.id;
+legacy.ids = Object.fromEntries(
+  Object.entries(ids).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)),
+);
+writeFileSync(I, `${JSON.stringify(legacy, null, 2)}\n`);
+process.stdout.write(`edge ${edge.length} pieces\n`);

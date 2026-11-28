@@ -1,0 +1,123 @@
+{
+  "anchors": [
+    { "at": "hand:anchor0", "from": { "rank": 9 }, "kind": "window" },
+    { "at": "hand:anchor1", "from": { "rank": 9 }, "kind": "magic" }
+  ],
+  "district": "calm",
+  "effects": [{ "at": "hand:g8l25_torch", "count": 1, "from": { "rank": 1 }, "use": "torch.post" }],
+  "footprint": [2, 2],
+  "gag": {
+    "beats": [
+      {
+        "beat": "A rolled rush mat with one flat stone balanced on it.",
+        "from": { "rank": 2 },
+        "visual": "elements/gag_2"
+      },
+      {
+        "beat": "A flat stone stack with a small bird at rest on top.",
+        "from": { "rank": 4 },
+        "visual": "elements/gag_4"
+      },
+      {
+        "beat": "A rush mat with a goat lying at rest on it.",
+        "from": { "rank": 6 },
+        "visual": "elements/gag_6"
+      },
+      {
+        "beat": "Two rush mats side by side, a goat at rest on one.",
+        "from": { "rank": 8 },
+        "visual": "elements/gag_8"
+      },
+      {
+        "beat": "A goat at rest beside a stack of stones.",
+        "from": { "rank": 9 },
+        "visual": "elements/gag_9"
+      },
+      {
+        "beat": "A tall stack of stones with a small nest on top.",
+        "from": { "rank": 9 },
+        "visual": "elements/gag_10"
+      }
+    ],
+    "slot": "hand:gagSlot"
+  },
+  "id": "druid_grove",
+  "lights": [
+    { "at": "hand:light0", "from": { "rank": 9 }, "kind": "crystal" },
+    { "at": "hand:light1", "from": { "rank": 9 }, "kind": "crystal" },
+    { "at": "hand:lit_rough_0", "from": { "rank": 1 }, "kind": "window", "until": { "rank": 3 } },
+    { "at": "hand:lit_rough_1", "from": { "rank": 1 }, "kind": "window", "until": { "rank": 3 } },
+    { "at": "hand:lit_rough_2", "from": { "rank": 1 }, "kind": "window", "until": { "rank": 3 } },
+    { "at": "hand:lit_solid_0", "from": { "rank": 3 }, "kind": "window", "until": { "rank": 5 } },
+    { "at": "hand:lit_solid_1", "from": { "rank": 3 }, "kind": "window", "until": { "rank": 5 } },
+    { "at": "hand:lit_solid_2", "from": { "rank": 3 }, "kind": "window", "until": { "rank": 5 } },
+    { "at": "hand:lit_solid_3", "from": { "rank": 3 }, "kind": "window", "until": { "rank": 5 } },
+    {
+      "at": "hand:lit_legendary_0",
+      "from": { "rank": 7 },
+      "kind": "window",
+      "until": { "rank": 9 }
+    },
+    {
+      "at": "hand:lit_legendary_1",
+      "from": { "rank": 7 },
+      "kind": "window",
+      "until": { "rank": 9 }
+    },
+    {
+      "at": "hand:lit_legendary_2",
+      "from": { "rank": 7 },
+      "kind": "window",
+      "until": { "rank": 9 }
+    },
+    {
+      "at": "hand:lit_legendary_3",
+      "from": { "rank": 7 },
+      "kind": "window",
+      "until": { "rank": 9 }
+    },
+    { "at": "hand:lit_mythic_0", "from": { "rank": 9 }, "kind": "window" },
+    { "at": "hand:lit_mythic_1", "from": { "rank": 9 }, "kind": "window" },
+    { "at": "hand:lit_mythic_2", "from": { "rank": 9 }, "kind": "window" },
+    { "at": "hand:g8l25_torch", "from": { "rank": 1 }, "kind": "pool" }
+  ],
+  "scale": 1.25,
+  "stages": {
+    "rough": { "anchor": [448, 1102], "production": false, "status": "judged", "visual": "rough" },
+    "solid": { "anchor": [448, 1101], "production": false, "status": "judged", "visual": "solid" },
+    "grand": { "anchor": [448, 1093], "production": false, "status": "judged", "visual": "grand" },
+    "legendary": {
+      "anchor": [448, 1104],
+      "production": false,
+      "status": "judged",
+      "visual": "legendary"
+    },
+    "mythic": { "anchor": [448, 1094], "production": false, "status": "judged", "visual": "mythic" }
+  },
+  "teasers": [
+    {
+      "from": { "rank": 2 },
+      "offset": "hand:teaserAt",
+      "until": { "rank": 3 },
+      "visual": "elements/teaser_r2"
+    },
+    {
+      "from": { "rank": 4 },
+      "offset": "hand:teaserAt",
+      "until": { "rank": 5 },
+      "visual": "elements/teaser_r4"
+    },
+    {
+      "from": { "rank": 6 },
+      "offset": "hand:teaserAt",
+      "until": { "rank": 7 },
+      "visual": "elements/teaser_r6"
+    },
+    {
+      "from": { "rank": 8 },
+      "offset": "hand:teaserAt",
+      "until": { "rank": 9 },
+      "visual": "elements/teaser_r8"
+    }
+  ]
+}

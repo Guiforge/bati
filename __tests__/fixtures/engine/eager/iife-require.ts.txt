@@ -1,0 +1,10 @@
+// @file components/village/engine/VillageMap.tsx
+import { staticOrder } from "@/content/village/generated/order";
+export const first = () => staticOrder()[0];
+// @file content/village/generated/order/index.ts
+const order = (() => require("./global").order)();
+export function staticOrder(): readonly string[] {
+  return order;
+}
+// @file content/village/generated/order/global.ts
+export const order = ["forge", "well"];

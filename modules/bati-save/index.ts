@@ -22,6 +22,8 @@ export type BatiSave = {
   copySensitive(text: string): Promise<void>;
   /** Whether the phone has a screen lock (`KeyguardManager.isDeviceSecure`). */
   isDeviceSecure(): boolean;
+  /** `ActivityManager.isLowRamDevice` and `MemoryInfo.totalMem`. */
+  ramInfo(): { lowRam: boolean; totalMemBytes: number };
 };
 
 /** What `pickTarget` rejects with on a device that has no app to answer. */
@@ -41,4 +43,15 @@ export function batiSave(): BatiSave {
  */
 export function deviceIsSecure(): boolean {
   return requireOptionalNativeModule<BatiSave>("BatiSave")?.isDeviceSecure() ?? true;
+}
+
+/** The phone's RAM class; unlimited when the module is missing, so such a build starts rich. */
+export function deviceMemory(): { lowRam: boolean; totalMemBytes: number } {
+  return (
+    requireOptionalNativeModule<BatiSave>("BatiSave")?.ramInfo() ?? {
+      lowRam: false,
+      // shortcut: Infinity is JSON null, so never persist totalMemBytes raw; derive the stored ramClass first.
+      totalMemBytes: Number.POSITIVE_INFINITY,
+    }
+  );
 }

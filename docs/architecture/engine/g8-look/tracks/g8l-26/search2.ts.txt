@@ -1,0 +1,47 @@
+// G8L-26: where one mover could go, given other moves. Cells inside a box, legal for `place` (decor cleared, no
+// water), each scored by the uncapped zoom at the levels given and the worst pixel cover (monument counted) at those
+// levels. Run: npx tsx <this file> mover x0,y0,x1,y1 levels(comma) [other=gx,gy ...]
+import { readFileSync } from "node:fs";
+import * as content from "@/content/village/generated/index.node";
+import { checkPlacement } from "@/tools/engine/placement-check";
+import { coverOf, frameOf, type Moves, sceneAt, viewOf } from "./try";
+
+const [mover = "", box = "", lv = "1,12", ...rest] = process.argv.slice(2);
+const [bx0, by0, bx1, by1] = box.split(",").map(Number) as [number, number, number, number];
+const levels = lv.split(",").map(Number);
+const others: Moves = Object.fromEntries(
+  rest.map((a) => {
+    const [id, c] = a.split("=");
+    return [id, (c ?? "").split(",").map(Number) as [number, number]];
+  }),
+);
+const lay = JSON.parse(readFileSync("content/village/map/layout.json", "utf8"));
+const water = new Set(
+  (JSON.parse(readFileSync("content/village/map/water.json", "utf8")).water as number[][]).map((c) => `${c[0]},${c[1]}`),
+);
+const world = {
+  layout: {
+    ...lay,
+    placements: lay.placements.map((p: { building: string; at: number[] }) =>
+      others[p.building] ? { ...p, at: others[p.building] } : p,
+    ),
+  },
+  decor: { props: [], edge: [] },
+};
+const fp = (mover === "monument" ? [1, 1] : content.footprints[mover as keyof typeof content.footprints]) as [number, number];
+for (let x = bx0; x <= bx1; x++)
+  for (let y = by0; y <= by1; y++) {
+    let wet = false;
+    for (let i = 0; i < fp[0]; i++) for (let j = 0; j < fp[1]; j++) if (water.has(`${x + i},${y + j}`)) wet = true;
+    if (wet) continue;
+    if (mover !== "monument" && checkPlacement(mover, [x, y], world, "", { door: false }).length) continue;
+    const view = viewOf({ ...others, [mover]: [x, y] });
+    const out: string[] = [];
+    for (const n of levels) {
+      const s = sceneAt(n, view);
+      const z = frameOf(s).cam.zoom;
+      const c = coverOf(s)[0];
+      out.push(`L${n} z ${z.toFixed(3)} worst ${c ? `${c[0]} ${(c[1] * 100).toFixed(1)}` : "-"}`);
+    }
+    process.stdout.write(`${x},${y} d${x - y} s${x + y} | ${out.join(" | ")}\n`);
+  }

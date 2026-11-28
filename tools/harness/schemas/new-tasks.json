@@ -1,0 +1,27 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["tasks"],
+  "properties": {
+    "tasks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["title", "kind", "spec", "deps", "writes", "checks"],
+        "properties": {
+          "title": { "type": "string" },
+          "kind": {
+            "type": "string",
+            "enum": ["code", "content", "visual", "perf", "docs", "chore"]
+          },
+          "spec": { "type": "array", "items": { "type": "string" } },
+          "deps": { "type": "array", "items": { "type": "string" } },
+          "writes": { "type": "array", "items": { "type": "string" } },
+          "checks": { "type": "array", "items": { "type": "string" } },
+          "brief": { "type": "array", "items": { "type": "string" } },
+          "exclusive": { "type": "boolean" }
+        }
+      }
+    }
+  }
+}

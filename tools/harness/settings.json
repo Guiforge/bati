@@ -1,0 +1,24 @@
+{
+  "$comment": "Extra settings for harness sessions only, passed with --settings by tools/harness/run.mjs. Each session runs in its worktree, which holds the same tools/harness.",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit|NotebookEdit|Bash",
+        "hooks": [
+          { "type": "command", "command": "node \"$CLAUDE_PROJECT_DIR/tools/harness/guard.mjs\"" }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/tools/harness/stop-gate.mjs\"",
+            "timeout": 3600
+          }
+        ]
+      }
+    ]
+  }
+}

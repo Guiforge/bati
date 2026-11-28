@@ -1,0 +1,114 @@
+import { useEffect, useState } from "react";
+import { AccessibilityInfo } from "react-native";
+import {
+  cancelAnimation,
+  Easing,
+  type SharedValue,
+  useSharedValue,
+  withTiming,
+} from "react-native-reanimated";
+import { scheduleOnRN } from "react-native-worklets";
+import { lifeTarget, restPose } from "@/src/engine/core/time";
+import type { QualityLevel } from "@/src/engine/scene/types";
+import * as content from "../content";
+import { bridgeClock, installedBridge } from "../dev/bridge";
+import { villageRuntime } from "./villageRuntime";
+
+export type ClockModes = { focused: boolean; reducedMotion: boolean; fige: boolean; e2e: boolean };
+
+// Max: a second map that never ran (or ran less) cannot roll the shared clock back.
+const store = (t: number) => {
+  villageRuntime.t = Math.max(villageRuntime.t, t);
+};
+
+/**
+ * The one clock of the village: runs for the quality's life after focus or a touch, then rests on a pose.
+ * `waves` is the wave chain: a consumer reads the running wave's start as
+ * `waveStartAt(first.get(), end.get(), t.get())` in a worklet. Under the atelier bridge no chain
+ * starts (both stay -1): the atelier moves time by hand.
+ */
+export function useClock(
+  quality: QualityLevel,
+  modes: ClockModes,
+): {
+  t: SharedValue<number>;
+  touch: () => void;
+  waves: { first: SharedValue<number>; end: SharedValue<number> };
+} {
+  const life = content.mapMeta.quality[quality].lifeAfterTouchMs;
+  const t = useSharedValue(villageRuntime.t);
+  const first = useSharedValue(-1);
+  const end = useSharedValue(-1);
+  const [reader, setReader] = useState<boolean | null>(null);
+  const active =
+    installedBridge() === undefined &&
+    modes.focused &&
+    !modes.reducedMotion &&
+    !modes.fige &&
+    !modes.e2e &&
+    reader === false;
+
+  useEffect(() => {
+    let heard = false;
+    // A failed query reads as a reader on: the clock staying still is the safe side, nothing is lost.
+    AccessibilityInfo.isScreenReaderEnabled().then(
+      (on) => {
+        if (!heard) setReader(on);
+      },
+      () => {
+        if (!heard) setReader(true);
+      },
+    );
+    const sub = AccessibilityInfo.addEventListener("screenReaderChanged", (on) => {
+      heard = true;
+      setReader(on);
+    });
+    return () => sub.remove();
+  }, []);
+
+  // The atelier moves time by hand: exactly ms, nothing else.
+  useEffect(() => {
+    if (!installedBridge()) return;
+    bridgeClock((ms) => {
+      t.set(t.get() + ms);
+      store(t.get());
+    });
+    return () => bridgeClock(null);
+  }, [t]);
+
+  // Plain JS: its timing config is an object literal, not allowed in a worklet.
+  const start = () => {
+    const from = t.get();
+    const target = lifeTarget(from, life);
+    // A stopped clock (life over, or a mode ended the wave) starts a new chain; a touch mid-life only extends it.
+    if (from >= end.get()) first.set(from);
+    end.set(target);
+    t.set(
+      withTiming(target, { duration: target - from, easing: Easing.linear }, (done) => {
+        "worklet";
+        if (done) scheduleOnRN(store, target);
+      }),
+    );
+  };
+
+  // biome-ignore lint/correctness/useExhaustiveDependencies: only `active` starts or stops the clock; a quality change mid-life waits for the next touch, never restarts an ended life
+  useEffect(() => {
+    if (active) start();
+    else {
+      cancelAnimation(t);
+      t.set(restPose(t.get()));
+      // A mode arriving mid-wave ends the wave at this rest pose.
+      end.set(t.get());
+    }
+    return () => {
+      cancelAnimation(t);
+      store(t.get());
+    };
+  }, [active]);
+
+  // shortcut: called from the map's onTouchStart on the JS thread; G6's gesture handler needs a worklet hop.
+  const touch = () => {
+    if (active) start();
+  };
+  return { t, touch, waves: { first, end } };
+}

@@ -1,0 +1,60 @@
+// G8L-18b: the grid at a level as text. Each cell: its island level (1-9, a-c for 10-12, '.' off the island),
+// '~' water, '=' bridge, '#' path, 'p' a place, 'd' decor, 'r' rampart, a building's letter on its footprint (capital on its corner).
+// Run: npx tsx <this file> [level]
+import { readFileSync } from "node:fs";
+import { sceneOf } from "@/tools/engine/scene-cmd";
+
+const n = Number(process.argv[2] ?? 12);
+const lay = JSON.parse(readFileSync("content/village/map/layout.json", "utf8"));
+const o: number = lay.origin;
+const size: number = lay.size;
+const ch = (v: number | null) => (v === null ? "." : v < 10 ? String(v) : "abc"[v - 10]);
+const g: string[][] = lay.levels.map((r: (number | null)[]) => r.map(ch));
+lay.ground.forEach((r: string[], y: number) => {
+  r.forEach((k, x) => {
+    const row = g[y];
+    if (!row) return;
+    if (k === "water") row[x] = "~";
+    if (k === "bridge") row[x] = "=";
+    if (k === "path") row[x] = "#";
+  });
+});
+const places = JSON.parse(readFileSync("content/village/map/places.json", "utf8")).cells as Record<
+  string,
+  { cells: [number, number][] }
+>;
+const decor = JSON.parse(readFileSync("content/village/map/decor.json", "utf8")).props as {
+  cell: [number, number];
+  footprint: [number, number];
+  from?: number;
+}[];
+const mark = (x: number, y: number, c: string) => {
+  const row = g[y - o];
+  if (row && row[x - o] !== undefined) row[x - o] = c;
+};
+for (const p of Object.values(places)) for (const [x, y] of p.cells) mark(x, y, "p");
+for (const d of decor)
+  for (let i = 0; i < d.footprint[0]; i++)
+    for (let j = 0; j < d.footprint[1]; j++) mark(d.cell[0] + i, d.cell[1] + j, "d");
+for (const [x, y] of lay.rampart as [number, number][]) mark(x, y, "r");
+const s = sceneOf({ n, light: "day", quality: "standard", day: 1 });
+const key: string[] = [];
+const letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+s.layers.objects
+  .filter((e) => e.kind === "building")
+  .forEach((e, i) => {
+    const L = letters[i] ?? "?";
+    const f = e.footprint;
+    key.push(`${L} ${e.configId} [${f.corner}] ${f.size}`);
+    for (let dx = 0; dx < f.size[0]; dx++)
+      for (let dy = 0; dy < f.size[1]; dy++) {
+        const row = g[f.corner[1] + dy - o];
+        if (row) row[f.corner[0] + dx - o] = dx === 0 && dy === 0 ? L : L.toLowerCase();
+      }
+  });
+process.stdout.write(
+  `gx ${o}..${o + size - 1} across, gy down. screen x ~ gx-gy, screen y ~ gx+gy\n`,
+);
+for (const [y, r] of g.entries())
+  process.stdout.write(`${String(y + o).padStart(3)} ${r.join(" ")}\n`);
+process.stdout.write(`${key.join("\n")}\n`);

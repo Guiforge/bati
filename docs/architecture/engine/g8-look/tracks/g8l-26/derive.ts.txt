@@ -1,0 +1,64 @@
+// G8L-26 (from G8L-18b's): the openingSpan table, now uncapped at 1:1 and kept off the first 8 % above a decode tier's start.
+// G8L-18b: the openingSpan table. Each level's closest zoom framing every building whole, worked back from level 12 so the
+// zoom steps down at most 15 % into levels 2 to 4 and 8 % after; spans in whole dp, rounded up (a wider span is a farther,
+// never closer, zoom), then each step re-checked on the real frame. Run: npx tsx <this file>
+import * as content from "@/content/village/generated/index.node";
+import { frameScene } from "@/src/engine/core/camera";
+import { APP_BAND, PHONE_AREA } from "@/tools/engine/png/resolve";
+import { sceneOf } from "@/tools/engine/scene-cmd";
+
+const Z = content.mapMeta.zoom;
+const drop = (n: number) => (n <= 4 ? 0.85 : 0.92);
+const ext = Array.from({ length: 12 }, (_, i) => {
+  const bs = sceneOf({ n: i + 1, light: "day", quality: "standard", day: 1 })
+    .layers.objects.filter((e) => e.kind === "building")
+    .map((e) => {
+      const key = e.traits.tap ?? e.slot.find((p) => p.part === "body")?.visual;
+      const o = key ? content.buildingOf(e.configId).opaque?.[key] : undefined;
+      const p = e.pose;
+      const u = o ? p.w / o[4] : 0;
+      return o
+        ? { x: p.x + o[0] * u, y: p.y + o[1] * u, w: (o[2] - o[0]) * u, h: (o[3] - o[1]) * u }
+        : p;
+    });
+  const x0 = Math.min(...bs.map((b) => b.x));
+  const y0 = Math.min(...bs.map((b) => b.y));
+  return {
+    x: x0,
+    y: y0,
+    w: Math.max(...bs.map((b) => b.x + b.w)) - x0,
+    h: Math.max(...bs.map((b) => b.y + b.h)) - y0,
+  };
+});
+const zoomAt = (n: number, span: number) => {
+  const e = ext[n - 1];
+  if (!e) throw new Error(`no level ${n}`);
+  return frameScene({ ...e, w: Math.max(span, e.w) }, PHONE_AREA, Z, APP_BAND).zoom;
+};
+const whole = ext.map((e, i) => zoomAt(i + 1, e.w));
+// worked back on the rounded spans, so a level's rounding never breaks the step into the next one
+const span: number[] = [];
+const got: number[] = [];
+for (let n = 12; n >= 1; n--) {
+  let t = Math.min(
+    whole[n - 1] ?? 0,
+    n < 12 ? (got[n] ?? 0) / drop(n + 1) : Number.POSITIVE_INFINITY,
+  );
+  // just above a tier's start the whole next tier decodes for a few % of size: open on the tier below instead
+  for (const st of Z.steps) if (t > st && t < st * 1.08) t = st;
+  // the widest span that still gives at most t (zoom falls as the span grows), whole dp
+  let sp = Math.ceil(ext[n - 1]?.w ?? 0);
+  while (zoomAt(n, sp) > t + 1e-9) sp++;
+  span[n - 1] = sp;
+  got[n - 1] = zoomAt(n, sp);
+}
+process.stdout.write(
+  `whole ${whole.map((v) => v.toFixed(3)).join(" ")}\nzoom  ${got.map((v) => v.toFixed(3)).join(" ")}\n`,
+);
+process.stdout.write(
+  `steps ${got
+    .slice(1)
+    .map((v, i) => `${((v / (got[i] ?? 1) - 1) * 100).toFixed(1)}%`)
+    .join(" ")}\n`,
+);
+process.stdout.write(`openingSpan ${JSON.stringify(span)}\n`);

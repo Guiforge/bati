@@ -1,0 +1,37 @@
+{
+  "id": "herbalist",
+  "system": "trade",
+  "home": "building:druid_grove",
+  "places": ["building:druid_grove", "place:forestEdge"],
+  "styles": ["stroller", "chatty"],
+  "sheets": {
+    "walk": {
+      "day": "assets/images/village/iso/pieces/villageois_herbalist_face.webp",
+      "night": "assets/images/village/iso/pieces/villageois_herbalist_face.webp",
+      "frames": 1,
+      "fps": 8,
+      "anchor": [384, 729],
+      "production": true
+    },
+    "walkBack": {
+      "day": "assets/images/village/iso/pieces/villageois_herbalist_face.webp",
+      "night": "assets/images/village/iso/pieces/villageois_herbalist_face.webp",
+      "frames": 1,
+      "fps": 8,
+      "anchor": [384, 729],
+      "production": true
+    },
+    "idle": {
+      "day": "assets/images/village/iso/pieces/villageois_herbalist_face.webp",
+      "night": "assets/images/village/iso/pieces/villageois_herbalist_face.webp",
+      "frames": 1,
+      "fps": 8,
+      "anchor": [384, 729],
+      "production": true
+    }
+  },
+  "gesture": "pick",
+  "practice": "yoga",
+  "lines": "villagers.herbalist",
+  "looks": []
+}

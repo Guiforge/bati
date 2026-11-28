@@ -1,0 +1,24 @@
+// G8L-43 round 3: the road bands of every level over earth.webp's box (2 px per dp), one grey PGM per level and look
+// (earth: road_earth; stone: road_paving and road_stones), to paint the roads in context and to check the paint sits on them.
+//   copy to road-mask.ts, then npx tsx docs/architecture/engine/g8-look/tracks/g8l-43/road-mask.ts <outdir>
+import fs from "node:fs";
+import { fillMask, flatten } from "@/tools/engine/png/draw";
+import { groundPaints } from "@/tools/engine/generate-ground-raster";
+
+const [dir] = process.argv.slice(2);
+const box = { x: -392.26, y: -299.25, w: 856, h: 880 };
+const k = 2;
+const [W, H] = [box.w * k, box.h * k];
+const looks = { earth: ["road_earth"], stone: ["road_paving", "road_stones"] } as const;
+for (let n = 1; n <= 12; n++) {
+  const paints = groundPaints(n, "day");
+  for (const [name, keys] of Object.entries(looks)) {
+    const m = new Uint8Array(W * H);
+    for (const p of paints)
+      if ((keys as readonly string[]).includes(p.key) && p.fill !== "none")
+        fillMask(W, H, flatten(p.d, box.x * k, box.y * k, k), m);
+    const head = Buffer.from(`P5\n${W} ${H}\n255\n`);
+    fs.writeFileSync(`${dir}/road-${n}-${name}.pgm`, Buffer.concat([head, Buffer.from(m.map((v) => v * 255))]));
+  }
+  process.stdout.write(`${n} `);
+}

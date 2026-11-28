@@ -1,0 +1,356 @@
+{
+  "armory": {
+    "armory_a1_i0": {
+      "h_dp": 113.6,
+      "hides": {
+        "forge": 0.239
+      },
+      "hides_total": 0.239,
+      "itself_hidden": 0.084,
+      "label": "1 giant bronze helm",
+      "w_dp": 72.1
+    },
+    "armory_a1_i1": {
+      "h_dp": 106.3,
+      "hides": {
+        "forge": 0.25
+      },
+      "hides_total": 0.25,
+      "itself_hidden": 0.085,
+      "label": "2 gilded shield crest",
+      "w_dp": 72.1
+    },
+    "armory_a1_i2": {
+      "h_dp": 108.8,
+      "hides": {
+        "forge": 0.236
+      },
+      "hides_total": 0.236,
+      "itself_hidden": 0.087,
+      "label": "3 keep, lion banner",
+      "w_dp": 72.1
+    },
+    "today": {
+      "h_dp": 114.0,
+      "hides": {
+        "forge": 0.248
+      },
+      "hides_total": 0.248,
+      "itself_hidden": 0.083,
+      "w_dp": 72.5
+    }
+  },
+  "barn": {
+    "barn_a1_i0": {
+      "h_dp": 115.0,
+      "hides": {
+        "champion_arena": 0.174
+      },
+      "hides_total": 0.174,
+      "itself_hidden": 0.04,
+      "label": "1 gilded roof, rooster",
+      "w_dp": 86.4
+    },
+    "barn_a1_i1": {
+      "h_dp": 114.2,
+      "hides": {
+        "champion_arena": 0.219
+      },
+      "hides_total": 0.219,
+      "itself_hidden": 0.038,
+      "label": "2 red and gilt hall",
+      "w_dp": 86.4
+    },
+    "barn_a1_i2": {
+      "h_dp": 113.8,
+      "hides": {
+        "champion_arena": 0.22
+      },
+      "hides_total": 0.22,
+      "itself_hidden": 0.038,
+      "label": "3 verdigris, bell",
+      "w_dp": 86.4
+    },
+    "today": {
+      "h_dp": 114.7,
+      "hides": {
+        "champion_arena": 0.269
+      },
+      "hides_total": 0.269,
+      "itself_hidden": 0.036,
+      "w_dp": 86.8
+    }
+  },
+  "campfire": {
+    "campfire_a1_i0": {
+      "h_dp": 63.0,
+      "hides": {},
+      "hides_total": 0,
+      "itself_hidden": 0.007,
+      "label": "1 bronze brazier, lions",
+      "w_dp": 74.0
+    },
+    "campfire_a1_i1": {
+      "h_dp": 68.5,
+      "hides": {
+        "well": 0.014
+      },
+      "hides_total": 0.014,
+      "itself_hidden": 0.018,
+      "label": "2 cauldron on tripod",
+      "w_dp": 79.2
+    },
+    "campfire_a1_i2": {
+      "h_dp": 69.2,
+      "hides": {
+        "forge": 0.023,
+        "well": 0.015
+      },
+      "hides_total": 0.038,
+      "itself_hidden": 0.023,
+      "label": "3 heroes' pyre, torches",
+      "w_dp": 91.1
+    },
+    "today": {
+      "h_dp": 67.7,
+      "hides": {},
+      "hides_total": 0,
+      "itself_hidden": 0.01,
+      "w_dp": 60.0
+    }
+  },
+  "druid_grove": {
+    "druid_grove_a1_i0": {
+      "h_dp": 117.2,
+      "hides": {},
+      "hides_total": 0,
+      "itself_hidden": 0.081,
+      "label": "1 white-gold bloom",
+      "w_dp": 83.6
+    },
+    "druid_grove_a1_i2": {
+      "h_dp": 120.8,
+      "hides": {},
+      "hides_total": 0,
+      "itself_hidden": 0.078,
+      "label": "3 pink bloom, banners",
+      "w_dp": 84.4
+    },
+    "druid_grove_a2_i1": {
+      "h_dp": 119.5,
+      "hides": {},
+      "hides_total": 0,
+      "itself_hidden": 0.08,
+      "label": "2 golden henge",
+      "w_dp": 84.5
+    },
+    "today": {
+      "h_dp": 120.0,
+      "hides": {},
+      "hides_total": 0,
+      "itself_hidden": 0.077,
+      "w_dp": 84.4
+    }
+  },
+  "farm": {
+    "farm_a1_i2": {
+      "h_dp": 121.8,
+      "hides": {
+        "barn": 0.033,
+        "windmill": 0.019
+      },
+      "hides_total": 0.052,
+      "itself_hidden": 0.108,
+      "label": "3 harvest crown",
+      "w_dp": 88.2
+    },
+    "farm_a2_i1": {
+      "h_dp": 123.4,
+      "hides": {
+        "barn": 0.028,
+        "windmill": 0.012
+      },
+      "hides_total": 0.04,
+      "itself_hidden": 0.103,
+      "label": "2 gilded windmill",
+      "w_dp": 88.6
+    },
+    "farm_a3_i0": {
+      "h_dp": 122.8,
+      "hides": {
+        "barn": 0.104,
+        "windmill": 0.011
+      },
+      "hides_total": 0.115,
+      "itself_hidden": 0.106,
+      "label": "1 two golden stalks",
+      "w_dp": 88.8
+    },
+    "today": {
+      "h_dp": 122.8,
+      "hides": {
+        "barn": 0.032,
+        "windmill": 0.014
+      },
+      "hides_total": 0.046,
+      "itself_hidden": 0.11,
+      "w_dp": 89.1
+    }
+  },
+  "observatory": {
+    "observatory_a1_i0": {
+      "h_dp": 107.0,
+      "hides": {
+        "windmill": 0.285
+      },
+      "hides_total": 0.285,
+      "itself_hidden": 0,
+      "label": "1 gilded brass dome",
+      "w_dp": 89.0
+    },
+    "observatory_a2_i1": {
+      "h_dp": 110.1,
+      "hides": {
+        "windmill": 0.314
+      },
+      "hides_total": 0.314,
+      "itself_hidden": 0,
+      "label": "2 stained-glass wing",
+      "w_dp": 94.6
+    },
+    "observatory_a2_i2": {
+      "h_dp": 109.3,
+      "hides": {
+        "windmill": 0.308
+      },
+      "hides_total": 0.308,
+      "itself_hidden": 0,
+      "label": "3 verdigris dome, banners",
+      "w_dp": 92.1
+    },
+    "today": {
+      "h_dp": 110.5,
+      "hides": {
+        "windmill": 0.312
+      },
+      "hides_total": 0.312,
+      "itself_hidden": 0,
+      "w_dp": 89.7
+    }
+  },
+  "quarry": {
+    "quarry_a1_i0": {
+      "h_dp": 77.7,
+      "hides": {
+        "training_dummy": 0.026
+      },
+      "hides_total": 0.026,
+      "itself_hidden": 0.005,
+      "label": "1 monumental crane",
+      "w_dp": 85.1
+    },
+    "quarry_a1_i2": {
+      "h_dp": 79.4,
+      "hides": {
+        "training_dummy": 0.026
+      },
+      "hides_total": 0.026,
+      "itself_hidden": 0.004,
+      "label": "3 masons' gate",
+      "w_dp": 85.0
+    },
+    "quarry_a3_i1": {
+      "h_dp": 79.3,
+      "hides": {
+        "training_dummy": 0.028
+      },
+      "hides_total": 0.028,
+      "itself_hidden": 0.005,
+      "label": "2 the great block",
+      "w_dp": 85.6
+    },
+    "today": {
+      "h_dp": 75.5,
+      "hides": {
+        "training_dummy": 0.024
+      },
+      "hides_total": 0.024,
+      "itself_hidden": 0.006,
+      "w_dp": 85.3
+    }
+  },
+  "watchtower": {
+    "today": {
+      "h_dp": 116.4,
+      "hides": {
+        "dragon_lair": 0.121
+      },
+      "hides_total": 0.121,
+      "itself_hidden": 0,
+      "w_dp": 80.0
+    },
+    "watchtower_a1_i0": {
+      "h_dp": 112.8,
+      "hides": {
+        "dragon_lair": 0.099
+      },
+      "hides_total": 0.099,
+      "itself_hidden": 0,
+      "label": "1 banners, wider crown",
+      "w_dp": 51.0
+    },
+    "watchtower_a1_i1": {
+      "h_dp": 106.9,
+      "hides": {
+        "dragon_lair": 0.063
+      },
+      "hides_total": 0.063,
+      "itself_hidden": 0,
+      "label": "2 bronze beacon cupola",
+      "w_dp": 52.1
+    },
+    "watchtower_a1_i2": {
+      "h_dp": 113.4,
+      "hides": {
+        "dragon_lair": 0.095
+      },
+      "hides_total": 0.095,
+      "itself_hidden": 0,
+      "label": "3 shield hoarding",
+      "w_dp": 48.6
+    }
+  },
+  "wizard_tower": {
+    "today": {
+      "h_dp": 115.6,
+      "hides": {},
+      "hides_total": 0,
+      "itself_hidden": 0,
+      "w_dp": 43.2
+    },
+    "wizard_tower_a1_i1": {
+      "h_dp": 115.3,
+      "hides": {},
+      "hides_total": 0,
+      "itself_hidden": 0,
+      "label": "2 balconies, verdigris",
+      "w_dp": 42.2
+    },
+    "wizard_tower_a1_i2": {
+      "h_dp": 111.0,
+      "hides": {},
+      "hides_total": 0,
+      "itself_hidden": 0,
+      "label": "3 bridged, bronze roofs",
+      "w_dp": 42.2
+    },
+    "wizard_tower_a2_i0": {
+      "h_dp": 115.3,
+      "hides": {},
+      "hides_total": 0,
+      "itself_hidden": 0,
+      "label": "1 stained-glass dome",
+      "w_dp": 42.0
+    }
+  }
+}

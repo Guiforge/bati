@@ -1,0 +1,20 @@
+{
+  "building:armory": {
+    "day": {
+      "floating": 1000,
+      "largestFlat": 1,
+      "nearBlack": 1,
+      "skirt": false,
+      "valueRange": 0,
+      "warmAccent": 1
+    },
+    "night": {
+      "floating": 1000,
+      "largestFlat": 1,
+      "nearBlack": 1,
+      "skirt": false,
+      "valueRange": 0,
+      "warmAccent": 1
+    }
+  }
+}

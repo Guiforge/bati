@@ -1,0 +1,37 @@
+{
+  "id": "miller",
+  "system": "trade",
+  "home": "building:windmill",
+  "places": ["building:windmill", "building:farm"],
+  "styles": ["stroller", "brisk"],
+  "sheets": {
+    "walk": {
+      "day": "assets/images/village/iso/pieces/villageois_farmer_face.webp",
+      "night": "assets/images/village/iso/pieces/villageois_farmer_face.webp",
+      "frames": 1,
+      "fps": 8,
+      "anchor": [384, 736],
+      "production": true
+    },
+    "walkBack": {
+      "day": "assets/images/village/iso/pieces/villageois_farmer_face.webp",
+      "night": "assets/images/village/iso/pieces/villageois_farmer_face.webp",
+      "frames": 1,
+      "fps": 8,
+      "anchor": [384, 736],
+      "production": true
+    },
+    "idle": {
+      "day": "assets/images/village/iso/pieces/villageois_farmer_face.webp",
+      "night": "assets/images/village/iso/pieces/villageois_farmer_face.webp",
+      "frames": 1,
+      "fps": 8,
+      "anchor": [384, 736],
+      "production": true
+    }
+  },
+  "gesture": "dig",
+  "practice": null,
+  "lines": null,
+  "looks": []
+}

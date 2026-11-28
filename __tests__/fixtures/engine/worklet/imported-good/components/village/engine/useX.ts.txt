@@ -1,0 +1,6 @@
+import { useAnimatedStyle } from "react-native-reanimated";
+import { ease } from "../../../src/engine/core/helper";
+
+export function useX(t: { value: number }) {
+  return useAnimatedStyle(() => ({ opacity: ease(t.value) }));
+}

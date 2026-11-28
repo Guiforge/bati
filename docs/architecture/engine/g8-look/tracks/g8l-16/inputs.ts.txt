@@ -1,0 +1,100 @@
+// G8L-16 (from G8L-15c): the inputs of the yard paint-overs, one per trophy. For each skirt at level 12: the day ground raster of its
+// pose box at 4 px per dp (no yard, no building: the ground the yard is painted into), and the yard mask (footprint
+// plus an irregular margin, feathered). Written as RGBA files under ~/.cache/bati-art-loop/iso/g8l-16/inputs, with
+// boxes.json; paint.py and cut.py read them.
+//   rename to inputs.ts, then npx tsx docs/architecture/engine/g8-look/tracks/g8l-16/inputs.ts
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { unproject } from "@/src/engine/core/projection";
+import { rngFromKey } from "@/src/engine/core/rng";
+import { groundRaster } from "@/tools/engine/generate-ground-raster";
+import { skirtsToBake } from "@/tools/engine/generate-skirts";
+import { sceneOf } from "@/tools/engine/scene-cmd";
+
+// G8L-16 on wave4: ENGINE_YARD_INPUTS names the folder (inputs-w4 for the wave4 repaints)
+const OUT = path.join(
+  os.homedir(),
+  ".cache/bati-art-loop/iso/g8l-16",
+  process.env.ENGINE_YARD_INPUTS ?? "inputs",
+);
+/** The first level a skirt stands at: its yard is painted into the ground of that level (G8L-16 on wave4). */
+const firstLevel = (id: string) => {
+  for (let n = 1; n <= 12; n++)
+    if (sceneOf({ n, light: "day", quality: "standard", day: 1 }).layers.ground.some((g) => g.id === id))
+      return n;
+  return 12;
+};
+const K = 4;
+/**
+ * The yard (G8L-16): the footprint grown toward the viewer, `front` cells past each front face (`spread` more on one
+ * face than the other, seeded, so no two yards share a shape), its back faces `back` cells under the building, then
+ * `margin` cells of noisy edge (`wobble` cells of a value noise `grain` cells across, two octaves), faded over `feather`.
+ * G8L-15c's yards were a 0.24 cell rim the sprite hid; the front part is where the yard is seen.
+ */
+const YARD = {
+  front: 0.42,
+  spread: 0.3,
+  back: -0.25,
+  margin: 0.08,
+  wobble: 0.22,
+  grain: 0.5,
+  feather: 0.14,
+} as const;
+
+const hash = (seed: number, i: number, j: number) => {
+  let h = (seed ^ Math.imul(i, 374761393) ^ Math.imul(j, 668265263)) >>> 0;
+  h = Math.imul(h ^ (h >>> 13), 1274126177) >>> 0;
+  return ((h ^ (h >>> 16)) >>> 0) / 4294967295;
+};
+/** Value noise in [-1, 1] at (x, y) on a lattice of 1. */
+const noise = (seed: number, x: number, y: number) => {
+  const [i, j] = [Math.floor(x), Math.floor(y)];
+  const [u, v] = [x - i, y - j].map((t) => t * t * (3 - 2 * t)) as [number, number];
+  const a = hash(seed, i, j) * (1 - u) + hash(seed, i + 1, j) * u;
+  const b = hash(seed, i, j + 1) * (1 - u) + hash(seed, i + 1, j + 1) * u;
+  return 2 * (a * (1 - v) + b * v) - 1;
+};
+
+fs.mkdirSync(OUT, { recursive: true });
+const boxes: Record<string, unknown> = {};
+for (const e of skirtsToBake()) {
+  const box = e.pose;
+  const level = firstLevel(e.id);
+  const ground = groundRaster(level, "day", box);
+  const [cx, cy] = e.footprint.corner;
+  const [sx, sy] = e.footprint.size;
+  const rng = rngFromKey(`yard:${e.id}`);
+  const seed = Math.floor(rng() * 2 ** 31);
+  const lean = rng();
+  const [fx, fy] = [YARD.front + YARD.spread * lean, YARD.front + YARD.spread * (1 - lean)];
+  const mask = new Uint8Array(ground.w * ground.h);
+  for (let py = 0; py < ground.h; py++)
+    for (let px = 0; px < ground.w; px++) {
+      const [gx, gy] = unproject([box.x + (px + 0.5) / K, box.y + (py + 0.5) / K]);
+      // distance outside the footprint grown toward the viewer, in cells (0 inside), the back pulled under the building
+      const dx = Math.max(cx - YARD.back - gx, 0, gx - (cx + sx + fx));
+      const dy = Math.max(cy - YARD.back - gy, 0, gy - (cy + sy + fy));
+      const d = Math.hypot(dx, dy);
+      const n =
+        0.7 * noise(seed, gx / YARD.grain, gy / YARD.grain) +
+        0.3 * noise(seed + 1, (2.3 * gx) / YARD.grain, (2.3 * gy) / YARD.grain);
+      const m = YARD.margin + YARD.wobble * n;
+      const a = Math.max(0, Math.min(1, (m - d) / YARD.feather));
+      mask[py * ground.w + px] = Math.round(255 * a * a * (3 - 2 * a));
+    }
+  const head = Buffer.alloc(8);
+  head.writeUInt32BE(ground.w, 0);
+  head.writeUInt32BE(ground.h, 4);
+  fs.writeFileSync(
+    path.join(OUT, `${e.configId}.ground.rgba`),
+    Buffer.concat([head, Buffer.from(ground.data)]),
+  );
+  fs.writeFileSync(
+    path.join(OUT, `${e.configId}.mask.gray`),
+    Buffer.concat([head, Buffer.from(mask)]),
+  );
+  boxes[e.configId] = { box, footprint: e.footprint, w: ground.w, h: ground.h, level };
+}
+fs.writeFileSync(path.join(OUT, "boxes.json"), JSON.stringify(boxes, null, 1));
+process.stdout.write(`${Object.keys(boxes).length} yards -> ${OUT}\n`);

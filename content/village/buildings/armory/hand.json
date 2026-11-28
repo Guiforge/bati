@@ -1,0 +1,27 @@
+{
+  "offsets": {},
+  "points": {
+    "anchor0": [682, 565],
+    "anchor1": [550, 250],
+    "doorway_grand_0": [315, 795],
+    "doorway_legendary_0": [317, 760],
+    "doorway_mythic_0": [289, 570],
+    "doorway_mythic_1": [681, 587],
+    "doorway_mythic_2": [309, 792],
+    "doorway_rough_0": [539, 864],
+    "gagSlot": [230, 1028],
+    "light0": [487, 318],
+    "light1": [583, 321],
+    "light2": [284, 568],
+    "light3": [682, 565],
+    "light4": [316, 766],
+    "lit_grand_0": [570, 766],
+    "lit_grand_1": [315, 795],
+    "lit_grand_2": [608, 781],
+    "lit_grand_3": [567, 713],
+    "lit_rough_0": [538, 866],
+    "opening_grand_0": [572, 767],
+    "pane_mythic_0": [583, 328],
+    "pane_mythic_1": [490, 336]
+  }
+}

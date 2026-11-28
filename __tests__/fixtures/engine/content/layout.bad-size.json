@@ -1,0 +1,71 @@
+{
+  "origin": -1,
+  "size": 0,
+  "ground": [
+    ["grass", "path", "grass", "water"],
+    ["bridge", "path", "tree", "rocks"],
+    ["grove", "grass", "waterfall", "grass"],
+    ["grass", "grass", "grass", "grass"]
+  ],
+  "levels": [[1, 1, 2, null], [1, 1, 3, 12], [4, 5, null, 6], [7, 8, 9, 10]],
+  "placements": [{ "building": "campfire", "at": [0, 0] }, { "building": "forge", "at": [1, 1] }],
+  "steps": {
+    "campfire": 1,
+    "forge": 2
+  },
+  "island": {
+    "aheadMargin": 2,
+    "access": {
+      "campfire": [],
+      "forge": [[0, 0]]
+    }
+  },
+  "rampart": [[2, 2]],
+  "fields": [[0, 2, 2, 1]],
+  "parcels": {
+    "wheat": [1, 2, 3.5, 4],
+    "vegetables": [2, 1, 3, 2],
+    "pasture": [0, 0, 1.5, 1.5]
+  },
+  "fieldWaterGx": [1.5, 3.5],
+  "northStreet": {
+    "option": "nord",
+    "level": 5,
+    "cells": [[0, 0], [0, -1]]
+  },
+  "grandRoute": {
+    "row": 0,
+    "gate": [1, 0],
+    "cells": [[-1, 0], [0, 0], [1, 0]]
+  },
+  "roofPoints": {
+    "farm_solid": [470, 682]
+  },
+  "fireflies": {
+    "gx": [0, 3],
+    "gy": [0, 4],
+    "avoid": [[345, -2, 100]]
+  },
+  "districts": {
+    "total": [6, 10, 14, 18, 22, 25, 29, 33, 37, 41, 46, 50],
+    "rampart": [0, 0, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12],
+    "reach": 5,
+    "vocationRadius": 7,
+    "trade": {
+      "forge": "artisans"
+    },
+    "vocation": {
+      "strength": {
+        "family": "artisans",
+        "anchor": "forge"
+      }
+    }
+  },
+  "zoom": {
+    "frameMargin": 0.92,
+    "groundPxPerDp": 3,
+    "steps": [0.6, 1, 1.75, 2.667],
+    "decode": [0.636, 1.06, 1.75, 2.2],
+    "hysteresis": 0.06
+  }
+}

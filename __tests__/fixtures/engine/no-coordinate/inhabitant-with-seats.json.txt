@@ -1,0 +1,1 @@
+{ "stories": [{ "id": "old_man_asleep", "at": "place:fire", "seats": [[7, 9], [6, 10]] }] }

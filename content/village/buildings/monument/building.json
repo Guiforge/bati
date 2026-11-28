@@ -1,0 +1,68 @@
+{
+  "banner": false,
+  "crowns": [
+    {
+      "anchor": [234, 825],
+      "effects": [
+        { "at": "hand:g8l40_lantern_left_monument_fondation", "count": 1, "use": "brazier.small" },
+        { "at": "hand:g8l40_lantern_right_monument_fondation", "count": 1, "use": "brazier.small" }
+      ],
+      "from": 10,
+      "lights": [
+        {
+          "at": "hand:g8l40_lantern_left_monument_fondation",
+          "from": { "rank": 0 },
+          "kind": "fire"
+        },
+        {
+          "at": "hand:g8l40_lantern_right_monument_fondation",
+          "from": { "rank": 0 },
+          "kind": "fire"
+        }
+      ],
+      "scale": 1.3694,
+      "visual": "monument_fondation"
+    },
+    {
+      "anchor": [234, 825],
+      "effects": [
+        { "at": "hand:g8l35_brazier_left_monument_chantier", "count": 1, "use": "brazier.small" },
+        { "at": "hand:g8l35_brazier_right_monument_chantier", "count": 1, "use": "brazier.small" }
+      ],
+      "from": 11,
+      "lights": [
+        {
+          "at": "hand:g8l35_brazier_left_monument_chantier",
+          "from": { "rank": 0 },
+          "kind": "fire"
+        },
+        {
+          "at": "hand:g8l35_brazier_right_monument_chantier",
+          "from": { "rank": 0 },
+          "kind": "fire"
+        }
+      ],
+      "scale": 1.3694,
+      "visual": "monument_chantier"
+    },
+    {
+      "anchor": [234, 825],
+      "effects": [
+        { "at": "hand:g8l35_brazier_left_monument", "count": 1, "use": "brazier" },
+        { "at": "hand:g8l35_brazier_right_monument", "count": 1, "use": "brazier" }
+      ],
+      "from": 12,
+      "lights": [
+        { "at": "hand:g8l35_brazier_left_monument", "from": { "rank": 0 }, "kind": "fire" },
+        { "at": "hand:g8l35_brazier_right_monument", "from": { "rank": 0 }, "kind": "fire" }
+      ],
+      "scale": 1.3694,
+      "visual": "monument"
+    }
+  ],
+  "effects": [],
+  "footprint": [1, 1],
+  "id": "monument",
+  "lights": [],
+  "stages": {}
+}

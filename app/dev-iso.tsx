@@ -1,0 +1,202 @@
+// The iso village demo, for the team and for qa's captures. Opens with bati://dev-iso in a dev
+// build and in the `.perf` release build (constants/isoPoc.ts); anywhere else it sends the hero home.
+// It draws the engine's VillageMap on the CLI's default village. Dev-only copy, no i18n.
+
+import { Redirect, useIsFocused, useLocalSearchParams } from "expo-router";
+import { useEffect, useState } from "react";
+import { ScrollView } from "react-native";
+import { Text, XStack, YStack } from "tamagui";
+import { AppButton } from "@/components/common/AppButton";
+import { ScreenBackButton } from "@/components/common/ScreenBackButton";
+import * as content from "@/components/village/engine/content";
+import { VillageMap } from "@/components/village/engine/VillageMap";
+import { ecrireDump } from "@/components/village/iso/dumpSprites";
+import { trainingOf } from "@/components/village/training";
+import { ISO_POC } from "@/constants/isoPoc";
+import { useReducedMotion } from "@/hooks/useReducedMotion";
+import { JOUR_SEUL } from "@/src/distribution";
+import { composeScene } from "@/src/engine/scene/compose";
+import { standingAt } from "@/src/engine/scene/ground";
+import { LAYERS } from "@/src/engine/scene/kinds";
+import type { BuildingId, SceneInput } from "@/src/engine/scene/types";
+import { reportError } from "@/src/reportError";
+import { bandAt, lightOf } from "@/src/village/light";
+
+/**
+ * The link's params, all optional strings.
+ * - `palier`: village level 1..12 (12 when absent or invalid).
+ * - `ambiance`: `jour`|`day` or `nuit`|`night` forces the light; otherwise the clock decides.
+ * - `jourseul`: `1` pins the light to day, as the Play build does.
+ * - `fige`: `1` freezes the life (no ambient motion).
+ * - `nu`: `1` hides the control bar.
+ * - `bld` and `rang`: draw one building alone at that rank (`bld` a content id, `rang` an integer).
+ * - `peint`: comma list of `sol`, `foret`, `decor` (or `tout`) painted layers; absent turns all three on (G8-04: the new map's painted layers default on).
+ * - `dump`: a name; writes the composed scene as ISO_DUMP lines once after mount.
+ * - `hide`: comma list of LayerId to switch off, as `engine profile --without`; unknown names ignored with a dev warning.
+ * - `quality`: `rich` (default), `standard` or `lite`.
+ */
+export type DevIsoParams = Partial<
+  Record<
+    | "palier"
+    | "ambiance"
+    | "jourseul"
+    | "fige"
+    | "nu"
+    | "bld"
+    | "rang"
+    | "peint"
+    | "dump"
+    | "hide"
+    | "quality",
+    string
+  >
+>;
+
+const QUALITIES = ["rich", "standard", "lite"] as const;
+
+// Own keys only: `"toString" in buildings` is true.
+const isBuilding = (id: string): id is BuildingId => Object.hasOwn(content.buildings, id);
+
+const forcedLight = (ambiance: string | undefined): "day" | "night" | null =>
+  ambiance === "jour" || ambiance === "day"
+    ? "day"
+    : ambiance === "nuit" || ambiance === "night"
+      ? "night"
+      : null;
+
+// biome-ignore lint/style/useComponentExportOnlyModules: the route's pure input builder is part of its contract and its tests import it from here.
+export function devSceneInput(
+  params: DevIsoParams,
+  clock: { now: Date; dayOnly: boolean },
+): SceneInput {
+  const level = /^(?:[1-9]|1[0-2])$/.test(params.palier ?? "") ? Number(params.palier) : 12;
+  const bld = params.bld;
+  const single =
+    bld !== undefined && isBuilding(bld) && /^\d+$/.test(params.rang ?? "")
+      ? ([bld, Number(params.rang)] as const)
+      : null;
+  // `drawn` is typed as every building but holds only the standing ones, as the CLI's does.
+  const standing = Object.fromEntries(standingAt(content, level).map((id) => [id, level]));
+  // G8L-81: each building's ceiling (its coin's number or star), and every rank clamped by it as the CLI's max state is
+  const { ceiling } = trainingOf(standing as SceneInput["drawn"]);
+  const drawn = (
+    single
+      ? { [single[0]]: single[1] }
+      : Object.fromEntries(
+          Object.keys(standing).map((id) => [
+            id,
+            Math.min(level, ceiling[id as BuildingId] ?? level),
+          ]),
+        )
+  ) as SceneInput["drawn"];
+  const band =
+    forcedLight(params.ambiance) ??
+    bandAt(clock.now, { dayOnly: clock.dayOnly || params.jourseul === "1" });
+  const light = lightOf(band);
+  const named = params.peint?.split(",");
+  const on = (k: "sol" | "foret" | "decor") =>
+    named ? named.includes(k) || named.includes("tout") : true;
+  return {
+    village: {
+      schemaVersion: 1,
+      villageLevel: level,
+      buildings: drawn,
+      crest: null,
+      vocation: null,
+      seed: 1,
+      earned: [],
+      residents: [],
+    },
+    drawn,
+    // no medals in the dev route (agree compares its boxes with png's), only the ceilings
+    ...(single ? {} : { training: { best: [], muscle: {}, ceiling } }),
+    growth: null,
+    light,
+    band,
+    season: null,
+    event: null,
+    biome: "default",
+    layers: { paintedGround: on("sol"), paintedForest: on("foret"), paintedDecor: on("decor") },
+    mode: single ? { single: single[0] } : "map",
+    quality: QUALITIES.find((q) => q === params.quality) ?? "rich",
+    day: 1,
+    partyGathering: false,
+  };
+}
+
+const PALIERS = Array.from({ length: 12 }, (_, i) => i + 1);
+
+function DevIso({ params }: { params: DevIsoParams }) {
+  const focused = useIsFocused();
+  const reducedMotion = useReducedMotion();
+  // shortcut: `now` is fixed at mount, so the light does not switch at 20:00 while the route
+  // stays open; upgrade when the Village tab owns a live clock.
+  const [now] = useState(() => new Date());
+  const [level, setLevel] = useState(() =>
+    String(devSceneInput(params, { now, dayOnly: JOUR_SEUL }).village.villageLevel),
+  );
+  const input = devSceneInput({ ...params, palier: level }, { now, dayOnly: JOUR_SEUL });
+  const hidden = (params.hide ?? "").split(",").filter(Boolean);
+  // biome-ignore lint/correctness/useExhaustiveDependencies: `hidden` is derived from the param, which is the trigger.
+  useEffect(() => {
+    for (const n of hidden.filter((n) => !(LAYERS as readonly string[]).includes(n)))
+      reportError("dev-iso hide", new Error(`unknown layer ${n}`));
+  }, [params.hide]);
+  const name = params.dump?.replace(/[^\w.-]/g, "") || undefined;
+  // shortcut: the dump is the Scene, not the legacy sprite list scripts/iso/loupe_dump_pull.py and
+  // loupe_checks.py read, and ecrireDump is a legacy import; move the chunk writer under
+  // components/village/engine/dev/ and update or retire the loupe scripts before G8.
+
+  // biome-ignore lint/correctness/useExhaustiveDependencies: the dump is of the first input only, once after mount.
+  useEffect(() => {
+    if (name) {
+      ecrireDump(
+        name,
+        composeScene(input, content, {
+          roads: content.roadsAt,
+          shadows: content.shadowsOf,
+          masks: content.maskOf,
+          order: content.staticOrder(),
+        }),
+      );
+    }
+  }, []);
+
+  return (
+    <YStack flex={1} bg="background">
+      {params.nu === "1" ? null : (
+        <XStack testID="dev-iso-barre" items="center">
+          <ScreenBackButton />
+          <ScrollView horizontal>
+            {PALIERS.map((n) => (
+              <AppButton
+                key={n}
+                testID={`dev-iso-palier-${n}`}
+                fullWidth={false}
+                size="2"
+                variant={String(n) === level ? "primary" : "outline"}
+                onPress={() => setLevel(String(n))}
+              >
+                <Text>{n}</Text>
+              </AppButton>
+            ))}
+          </ScrollView>
+        </XStack>
+      )}
+      <YStack flex={1}>
+        <VillageMap
+          input={input}
+          shown={LAYERS.filter((l) => !hidden.includes(l))}
+          life={{ focused, reducedMotion, fige: params.fige === "1", e2e: false }}
+        />
+      </YStack>
+    </YStack>
+  );
+}
+
+// The guard sits outside the screen so no hook runs conditionally (React Compiler).
+export default function DevIsoRoute() {
+  const params = useLocalSearchParams<DevIsoParams>();
+  if (!ISO_POC) return <Redirect href="/" />;
+  return <DevIso params={params} />;
+}

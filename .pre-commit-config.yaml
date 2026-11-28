@@ -86,8 +86,9 @@ repos:
         files: ^package-lock\.json$
 
       - id: jest
-        name: npm test
-        entry: npm test
+        # only the suites touched since the upstream; CI runs the whole suite
+        name: npm run test:changed
+        entry: npm run test:changed
         language: system
         pass_filenames: false
         always_run: true

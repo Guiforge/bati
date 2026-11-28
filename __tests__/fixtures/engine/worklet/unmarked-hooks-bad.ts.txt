@@ -1,0 +1,21 @@
+import {
+  runOnUI,
+  scheduleOnUI,
+  useAnimatedProps,
+  useDerivedValue,
+  useFrameCallback,
+} from "react-native-reanimated";
+
+const fromDerived = () => 1;
+const fromProps = () => 2;
+const fromFrame = () => 3;
+const fromRunOnUI = () => 4;
+const fromScheduled = () => 5;
+
+export function useX() {
+  useDerivedValue(() => fromDerived());
+  useAnimatedProps(() => fromProps());
+  useFrameCallback(() => fromFrame());
+  runOnUI(() => fromRunOnUI())();
+  scheduleOnUI(() => fromScheduled());
+}

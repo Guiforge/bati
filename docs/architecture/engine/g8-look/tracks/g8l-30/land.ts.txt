@@ -1,0 +1,21 @@
+// copy to land.ts to run (kept as .txt so tsc and knip skip it)
+// G8L-30: the land of a level (its ground tiles, no paint) as an alpha png over a map box, for the rim check (rims.py).
+//   npx tsx docs/architecture/engine/g8-look/tracks/g8l-30/land.ts <level> <x> <y> <w> <h> <out.png>
+import { execFileSync } from "node:child_process";
+import fs from "node:fs";
+import { groundRaster } from "@/tools/engine/generate-ground-raster";
+import { loadGroundPaint } from "@/tools/engine/ground-paint";
+
+const [n, x, y, w, h, out] = process.argv.slice(2);
+const r = groundRaster(Number(n), "day", { x: Number(x), y: Number(y), w: Number(w), h: Number(h) }, {
+  paint: { ...loadGroundPaint(), day: [], night: [] },
+});
+const raw = `${out}.a`;
+const a = Buffer.alloc(r.w * r.h);
+for (let i = 0; i < r.w * r.h; i++) a[i] = r.data[i * 4 + 3] ?? 0;
+const head = Buffer.alloc(8);
+head.writeUInt32BE(r.w, 0);
+head.writeUInt32BE(r.h, 4);
+fs.writeFileSync(raw, Buffer.concat([head, a]));
+execFileSync("python3", ["-I", "-c", "import sys; from PIL import Image; b=open(sys.argv[1],'rb').read(); w=int.from_bytes(b[:4],'big'); h=int.from_bytes(b[4:8],'big'); Image.frombytes('L',(w,h),b[8:]).save(sys.argv[2])", raw, String(out)]);
+fs.rmSync(raw);

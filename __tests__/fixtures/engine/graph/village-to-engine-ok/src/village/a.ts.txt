@@ -1,0 +1,2 @@
+import { b } from "@/src/engine/b";
+export const a = b;

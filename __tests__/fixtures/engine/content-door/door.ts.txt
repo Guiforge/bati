@@ -1,0 +1,4 @@
+// Fixture, copied to components/village/engine/scene/ by engine-imports.test.ts. Not compiled.
+import { art } from "../content";
+
+export const sprites = art;

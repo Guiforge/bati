@@ -1,0 +1,12 @@
+// G8L-03: per level, the standing buildings' footprints (cells) as JSON for the paint inputs.
+// npx tsx dump-plots.ts <out.json>
+import fs from "node:fs";
+import { sceneOf } from "@/tools/engine/scene-cmd";
+
+const out: Record<number, unknown> = {};
+for (let n = 1; n <= 12; n++) {
+  const s = sceneOf({ n, light: "day", quality: "standard", day: 1 });
+  const b = Object.values(s.layers).flat().filter((e) => e.kind === "building");
+  out[n] = { buildings: b.map((e) => ({ id: e.id, corner: e.footprint.corner, size: e.footprint.size })) };
+}
+fs.writeFileSync(process.argv[2] as string, JSON.stringify(out));

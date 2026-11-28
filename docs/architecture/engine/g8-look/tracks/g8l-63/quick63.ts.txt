@@ -1,0 +1,36 @@
+// G8L-63 dev loop (not a bake): run from the worktree root with `npx tsx docs/architecture/engine/g8-look/tracks/g8l-63/quick63.ts.txt (copied to a .ts) 6:night skirts:night only:campfire`;
+// it overwrites committed generated files in place, so a real `npm run content` must follow before any commit.
+// Quick dev bake: rebake ground rasters for given level-light and all skirts (one light), overwriting the committed
+// generated files in place (same names), so `engine png` shows the change without a full `npm run content`.
+import fs from "node:fs";
+import path from "node:path";
+import { bakeGroundRaster } from "@/tools/engine/generate-ground-raster";
+import { bakeSkirt, skirtsToBake } from "@/tools/engine/generate-skirts";
+import { bodyVisualOf } from "@/src/engine/scene/art";
+const ROOT = process.cwd();
+const args = process.argv.slice(2);
+const skirtLights = new Set(args.filter((a) => a.startsWith("skirts:")).map((a) => a.slice(7)));
+for (const a of args.filter((a) => /^\d+:(day|night)$/.test(a))) {
+  const [n, light] = a.split(":") as [string, "day" | "night"];
+  const mod = fs.readFileSync(path.join(ROOT, `content/village/generated/ground-raster/level-${n.padStart(2, "0")}-${light}.ts`), "utf8");
+  const keys = [...mod.matchAll(/key: "([^"]+)"/g)].map((m) => m[1] as string);
+  const tiles = bakeGroundRaster(Number(n), light);
+  if (tiles.length !== keys.length) throw new Error("tile count");
+  tiles.forEach((t, i) => fs.writeFileSync(path.join(ROOT, keys[i] as string), t.bytes));
+  console.log("ground", a, tiles.length);
+}
+if (skirtLights.size) {
+  const idx = fs.readFileSync(path.join(ROOT, "content/village/generated/skirts/index.ts"), "utf8");
+  const only = args.find((a) => a.startsWith("only:"))?.slice(5);
+  for (const e of skirtsToBake()) {
+    const v = bodyVisualOf(e) ?? e.id;
+    if (only && !only.split(",").some((o) => v.includes(o))) continue;
+    for (const light of skirtLights) {
+      const m = new RegExp(`"${v.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}": \\{\\s*day: \\{[^}]*key: "([^"]+)"[^}]*\\},\\s*night: \\{[^}]*key: "([^"]+)"`).exec(idx);
+      if (!m) { console.log("no key", v); continue; }
+      const key = light === "day" ? m[1] : m[2];
+      fs.writeFileSync(path.join(ROOT, key as string), bakeSkirt(e, light as "day" | "night").bytes);
+    }
+  }
+  console.log("skirts done");
+}

@@ -1,0 +1,77 @@
+// G8L-68 A: where the keep may stand. coverAt (tools/engine/cover.ts) with one more body on each candidate cell: a
+// stand-in tower (the watchtower's top painting, scaled to `h` dp tall), or with `h` 0 the keep's own level 12 body
+// moved there (after the keep is baked; the keep itself left out), inserted in depth order by its footprint's
+// front (gx + gy). Per cell: the most any trophy is hidden by the stand-in, the share of the stand-in others hide, and
+// whether its box sits inside the level 12 opening frame's free band (12 dp inset).
+//   cp probe.ts.txt probe.ts; npx tsx <dir>/probe.ts <h> <gx:gy,...>; rm probe.ts
+import * as content from "@/content/village/generated/index.node";
+import { coverOf, frameScene, openingBox } from "@/src/engine/core/camera";
+import { project } from "@/src/engine/core/projection";
+import type { Entity } from "@/src/engine/scene/types";
+import { contain, type Raster } from "@/tools/engine/png/draw";
+import { decodeArt } from "@/tools/engine/png/index";
+import { APP_BAND, bodyKey, PHONE_AREA } from "@/tools/engine/png/resolve";
+import { sceneOf } from "@/tools/engine/scene-cmd";
+
+const H = Number(process.argv[2] ?? 200);
+const cells = (process.argv[3] ?? "").split(",").filter(Boolean).map((s) => s.split(":").map(Number) as [number, number]);
+const n = 12;
+const bases = Object.fromEntries(content.buildingIds.map((id) => [id, n]));
+const scene = sceneOf({ n, light: "day", quality: "standard", day: 1, state: "max", bases });
+const cam = frameScene(openingBox(scene), PHONE_AREA, content.mapMeta.zoom, APP_BAND);
+const view = coverOf(cam, PHONE_AREA, scene.bounds);
+const m = 12 / cam.zoom;
+const band = { x0: view.x + m, x1: view.x + view.w - m, y0: view.y + APP_BAND.top / cam.zoom + m, y1: view.y + view.h - APP_BAND.bottom / cam.zoom - m };
+const own = scene.layers.objects.find((e) => e.configId === "keep");
+const es0 = scene.layers.objects.filter((e) => e.kind !== "inhabitant" && e.configId !== "keep");
+const tower = (H === 0 ? own : es0.find((e) => e.configId === "watchtower")) as Entity;
+const keys = new Set([...es0, tower].flatMap((e) => bodyKey(e, "day", content) ?? []));
+const rasters = decodeArt(keys);
+const front = (e: Entity) => e.footprint.corner[0] + e.footprint.corner[1] + e.footprint.size[0] + e.footprint.size[1];
+const { bounds } = scene;
+const [w, h] = [Math.ceil(bounds.w), Math.ceil(bounds.h)];
+for (const [gx, gy] of cells) {
+  const [cx, cy] = project([gx + 0.5, gy + 0.5]);
+  const tb = tower.pose;
+  const k = H === 0 ? 1 : H / tb.h;
+  // the keep moves by its plot's offset; the stand-in stands on the cell's middle, its foot 30 dp below
+  const [ox, oy] = project([own?.footprint.corner[0] ?? 0, own?.footprint.corner[1] ?? 0]);
+  const [nx, ny] = project([gx, gy]);
+  // KEEP_K scales the keep about its foot (the box's bottom middle)
+  const kk = Number(process.env.KEEP_K ?? 1);
+  const pose = H === 0
+    ? { x: tb.x + nx - ox + (tb.w * (1 - kk)) / 2, y: tb.y + ny - oy + tb.h * (1 - kk), w: tb.w * kk, h: tb.h * kk } : { x: cx - (tb.w * k) / 2, y: cy + 24 - tb.h * k + 6, w: tb.w * k, h: tb.h * k };
+  const probe = { ...tower, id: "probe", pose, footprint: { ...tower.footprint, corner: [gx, gy] as const, size: [1, 1] as const } } as unknown as Entity;
+  const at = es0.findIndex((e) => e.kind !== "decor" && front(e) > gx + gy + 2);
+  const es = [...es0.slice(0, at < 0 ? es0.length : at), probe, ...es0.slice(at < 0 ? es0.length : at)];
+  const top = new Int32Array(w * h).fill(-1);
+  const owned = new Map<number, number[]>();
+  es.forEach((e, i) => {
+    const r: Raster | undefined = rasters.get(bodyKey(e, "day", content) ?? "");
+    if (!r) return;
+    const b = contain({ x: e.pose.x - bounds.x, y: e.pose.y - bounds.y, w: e.pose.w, h: e.pose.h }, r.w, r.h);
+    const px: number[] = [];
+    for (let py = Math.max(0, Math.ceil(b.y - 0.5)); py < Math.min(h, b.y + b.h - 0.5); py++)
+      for (let qx = Math.max(0, Math.ceil(b.x - 0.5)); qx < Math.min(w, b.x + b.w - 0.5); qx++) {
+        const sx = Math.min(r.w - 1, Math.floor(((qx + 0.5 - b.x) * r.w) / b.w));
+        const sy = Math.min(r.h - 1, Math.floor(((py + 0.5 - b.y) * r.h) / b.h));
+        if ((r.data[(sy * r.w + sx) * 4 + 3] ?? 0) < 128) continue;
+        top[py * w + qx] = i;
+        px.push(py * w + qx);
+      }
+    if (e.kind === "building" || e.id === "probe") owned.set(i, px);
+  });
+  const pi = es.indexOf(probe);
+  const hides: Record<string, number> = {};
+  let hidden = 0;
+  for (const [i, px] of owned) {
+    const lost = px.filter((p) => top[p] !== i && es[top[p] ?? -1]?.owner !== es[i]?.id);
+    if (i === pi) hidden = lost.length / px.length;
+    else {
+      const byProbe = px.filter((p) => top[p] === pi).length / Math.max(1, px.length);
+      if (byProbe >= 0.005) hides[es[i]?.configId ?? "?"] = Math.round(byProbe * 1000) / 10;
+    }
+  }
+  const inside = pose.x >= band.x0 && pose.x + pose.w <= band.x1 && pose.y >= band.y0 && pose.y + pose.h <= band.y1;
+  console.log(JSON.stringify({ cell: [gx, gy], inside, hidden: Math.round(hidden * 1000) / 10, hides, box: [pose.x, pose.y, pose.w, pose.h].map(Math.round) }));
+}

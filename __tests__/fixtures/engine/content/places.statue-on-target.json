@@ -1,0 +1,192 @@
+{
+  "cells": {
+    "archery_range": {
+      "cells": [[5, 3], [5, 4], [5, 5], [3, 6], [4, 6]],
+      "from": 2,
+      "walkTarget": false
+    },
+    "armory": {
+      "cells": [[14, 8], [14, 9], [15, 10], [16, 10]],
+      "from": 3,
+      "walkTarget": true
+    },
+    "barn": {
+      "cells": [[-4, -2], [-4, -1], [-4, 0]],
+      "from": 5,
+      "walkTarget": false
+    },
+    "campfire": {
+      "cells": [[12, 10], [11, 11], [13, 11], [12, 12]],
+      "from": 1,
+      "walkTarget": false
+    },
+    "castle_wall": {
+      "cells": [],
+      "from": 6,
+      "walkTarget": false
+    },
+    "champion_arena": {
+      "cells": [[-5, -5], [-5, -4], [-5, -6]],
+      "from": 9,
+      "walkTarget": true
+    },
+    "dragon_lair": {
+      "cells": [[10, 3], [11, 3]],
+      "from": 8,
+      "walkTarget": false
+    },
+    "druid_grove": {
+      "cells": [[0, -4], [1, -4], [-1, -6]],
+      "from": 5,
+      "walkTarget": true
+    },
+    "farm": {
+      "cells": [[-2, 7], [-3, 7]],
+      "from": 3,
+      "walkTarget": true
+    },
+    "fire": {
+      "cells": [[12, 10], [11, 11], [13, 11], [12, 12]],
+      "from": 1,
+      "walkTarget": true
+    },
+    "forestEdge": {
+      "cells": [[-1, -8], [-1, -7], [-4, -2]],
+      "from": 5,
+      "walkTarget": true
+    },
+    "forge": {
+      "cells": [[11, 7], [11, 8], [14, 8], [14, 5]],
+      "from": 2,
+      "walkTarget": true
+    },
+    "fountain": {
+      "cells": [[10, 12], [11, 12], [9, 13], [12, 13], [9, 14], [12, 14], [10, 15], [11, 15]],
+      "from": 2,
+      "walkTarget": false
+    },
+    "gate": {
+      "cells": [[18, 10], [19, 10]],
+      "from": 6,
+      "walkTarget": true
+    },
+    "heroes_hall": {
+      "cells": [[6, 4], [6, 5], [6, 6], [10, 4], [10, 5], [10, 6], [7, 7], [8, 7], [9, 7]],
+      "from": 1,
+      "walkTarget": true
+    },
+    "high_road": {
+      "cells": [[18, 16], [17, 18], [19, 17], [19, 18], [18, 19]],
+      "from": 8,
+      "walkTarget": false
+    },
+    "observatory": {
+      "cells": [[-4, 3], [-4, 4]],
+      "from": 7,
+      "walkTarget": true
+    },
+    "quarry": {
+      "cells": [[7, 1], [6, 1]],
+      "from": 3,
+      "walkTarget": false
+    },
+    "square": {
+      "cells": [
+        [11, 9],
+        [10, 10],
+        [11, 10],
+        [13, 10],
+        [14, 10],
+        [10, 11],
+        [10, 12],
+        [12, 13],
+        [13, 13],
+        [14, 11]
+      ],
+      "from": 1,
+      "walkTarget": true
+    },
+    "tent": {
+      "cells": [[4, 10], [3, 10], [5, 9], [5, 8], [3, 7]],
+      "from": 1,
+      "walkTarget": false
+    },
+    "training_dummy": {
+      "cells": [[4, 2]],
+      "from": 1,
+      "walkTarget": false
+    },
+    "watchtower": {
+      "cells": [[18, 6]],
+      "from": 6,
+      "walkTarget": true
+    },
+    "well": {
+      "cells": [[8, 10], [7, 9], [9, 9]],
+      "from": 1,
+      "walkTarget": true
+    },
+    "windmill": {
+      "cells": [[-6, 1], [-5, 1]],
+      "from": 4,
+      "walkTarget": true
+    },
+    "wizard_tower": {
+      "cells": [[5, -6], [5, -5]],
+      "from": 4,
+      "walkTarget": false
+    }
+  },
+  "frameAnchor": "building:heroes_hall",
+  "roadEnds": [[0, 10], [19, 10], [12, 19]],
+  "roadRank": [12, 11],
+  "seats": { "old_man_asleep": [[5, 9], [4, 10]] },
+  "southRoad": [
+    [13, 20.6],
+    [15.5, 21],
+    [19, 21.5],
+    [22, 22],
+    [24, 25],
+    [27, 26],
+    [29, 30],
+    [33, 32],
+    [36, 36],
+    [39, 38],
+    [41, 43],
+    [44, 44]
+  ],
+  "statue": [11, 10],
+  "terrain": {
+    "h": 2152,
+    "w": 1656,
+    "x": -348,
+    "y": -836
+  },
+  "earnedSlots": {
+    "ages": {
+      "kind": "monument",
+      "cells": [[13, 17], [16, 17], [17, 17]],
+      "from": 6
+    },
+    "bossStatues": {
+      "kind": "monument",
+      "cells": [[8, 8], [9, 8], [10, 8]],
+      "from": 1
+    },
+    "rampartStones": {
+      "kind": "monument",
+      "cells": [[17, 14], [9, 16], [14, 16]],
+      "from": 6
+    },
+    "seasonBanners": {
+      "kind": "trophy",
+      "cells": [[8, 11], [14, 13]],
+      "from": 1
+    },
+    "trophies": {
+      "kind": "trophy",
+      "cells": [[12, 9], [13, 9]],
+      "from": 1
+    }
+  }
+}

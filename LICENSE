@@ -25,14 +25,24 @@ SOFTWARE.
 NOTE ON THE ARTWORK
 
 The MIT licence above covers the source code. The illustrations under `assets/`
-are licensed separately, under Creative Commons Attribution-ShareAlike 4.0
-International (CC BY-SA 4.0): https://creativecommons.org/licenses/by-sa/4.0/
+and the images under `content/village/` (the building paintings, beside each
+`building.json`) are licensed separately, under Creative Commons
+Attribution-ShareAlike 4.0 International (CC BY-SA 4.0):
+https://creativecommons.org/licenses/by-sa/4.0/
 
-They were generated with FLUX.2 by Black Forest Labs, through our own API
-account. The FLUX licence is explicit that outputs carry no ownership claim by
-the model's authors and may be used for any purpose, including commercially, and
-that outputs are not derivatives of the model. That grant runs to the holder of
+They were generated with FLUX.2 and FLUX 3 Image Klein by Black Forest Labs,
+through our own API account, under the same terms. The FLUX licence is explicit
+that outputs carry no ownership claim by the model's authors and may be used for
+any purpose, including commercially, and that outputs are not derivatives of the
+model. That grant runs to the holder of
 the API key, which is what makes the licence above ours to give.
+
+Sixteen decor pieces of the village map, the tree stumps, wood chips and mat
+under `assets/images/village/iso/accessoires/` (`piece_souche_*`,
+`piece_copeaux_*`, `piece_mat*`), were painted with gpt-image-2.5 through the
+OpenAI Images API, on our own API account. OpenAI's terms assign the output to
+the account holder, so these are ours to license the same way, under CC BY-SA
+4.0 like the rest.
 
 `scripts/provenance.json` records the model, the exact prompt and the seed for
 every generated image, so any of them can be reproduced or checked.

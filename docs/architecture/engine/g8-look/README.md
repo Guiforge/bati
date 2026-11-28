@@ -215,10 +215,11 @@ night by `scripts/bld/relight.py` (or `mon.py` / `keep68.py night`), hand points
 - Hamlets small at frame corners; level 3 ghost fields hardly read; heath to farmland at 5 to 6 changes colour at once.
 
 **Buildings**
-- Observatory overlapping the windmill: windmill 29.8 % hidden by the telescope at 10 to 12, about 18 % at 9; its
-  painted mythic sails do not turn (G8L-67). Needs a one-cell move (owner).
-- Keep reads as a rampart tower: it stands against the wall's face on screen (G8L-89 point 6); fix is a one-cell move
-  south-west (owner).
+- Observatory moved to (-6, 4) on 2026-11-28 (owner): the windmill is hidden 5.6 / 5.6 / 5.7 / 9.9 % at 9 to 12
+  (was 18 / 18 / 20 / 30); the dome is clipped by a sliver at the left edge of the opening. The yard and land under
+  its old footprint were not repainted. The windmill's painted mythic sails still do not turn (G8L-67).
+- Keep reads as a rampart tower (G8L-89 point 6): stays put (owner, 2026-11-28). South-west is outside the grid
+  (`size` 29, last row 19), and stills of (14, 19) and (16, 19) did not take it off the wall.
 - Monument changes identity 10 to 12 (white plinth and sword, red veil, bronze hero): the face and folds of 12 are a
   repaint, not G8L-59's file; still the largest thing on the front edge.
 - Top stages are toned-down copies, not prouder buildings: farm, barn, windmill mythic degilded only; fountain mythic a
@@ -478,15 +479,15 @@ Nothing below was run; each is a device, full-suite or perf question.
 
 ## 7. Open decisions for the owner
 
-- **Paint credit**: OpenAI is out of credit (HTTP 429 `credit_balance_exhausted` since G8L-84/85; `openai_loop.py`
+- **Paint credit**: the owner added $20 on 2026-11-28 (the account answers again; the ledger's ceiling stays at
+  20 until `BUDGET_OPENAI_V1` is written in VALIDATIONS.md). Before that: OpenAI was out of credit (HTTP 429 `credit_balance_exhausted` since G8L-84/85; `openai_loop.py`
   books a refused call at its full reservation, nothing billed). FLUX V1 ledger (`~/.cache/bati-art-loop/iso/budget.json`)
   is at about 120 of 160 USD (110.12 on 2026-11-24; the 160 line in `docs/designs/village-iso-v1/VALIDATIONS.md` is
   the owner's to write). Blocked on paint: top stages (farm, barn, fountain; `tracks/g8l-85/top85.py`), heart props
   (`land84.py spot ... heart`), tournament ground at size, irregular flagstones, armory night disc.
-- **Two one-cell moves** (break the no-layout rule): observatory (it hides 29.8 % of the windmill at 10 to 12) and the
-  keep one cell south-west (off the rampart's face). Each moves cover, yards and plots, and needs a yard repaint.
-- **Marks colour rule**: laurel on any completed ladder (G8L-93) makes short ladders the loudest marks at 12; options
-  are laurel only at 10 of 10 (G8L-90 pass 2) or the fraction without gold.
+- ~~Two one-cell moves~~: settled 2026-11-28, the observatory to (-6, 4), the keep stays (section 4, Buildings).
+- ~~Marks colour rule~~: settled 2026-11-28, the laurel only at 10 of 10; a completed short ladder is plain gold
+  (`markOf`, `village-marks-rule`).
 - **French copy draft** (`scratchpad/copy-draft-village-fr.md`, not in the repo): a line per village level replacing
   the fixed crest sentence (animal variants optional), legendary and mythic captions for every five-painting building
   (and three deeds' mythic), the summit line (five options, 1 recommended: "Chaque pierre ici est une de tes séances."),

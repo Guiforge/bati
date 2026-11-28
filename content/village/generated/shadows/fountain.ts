@@ -28,11 +28,12 @@ export const shadows: Record<string, StageShadow> = {
     tiles: ["ground:ground.raster@7,0", "ground:ground.raster@12,0"],
   },
   mythic: {
-    path: "M-116.16,300L-68.16,324L-20.16,300L-68.16,276Z",
+    path: "M-116.16,300L-72.16,322L-64.16,322L-20.16,300L-68.16,276Z",
     polygons: [
       [
         [-116.16, 300],
-        [-68.16, 324],
+        [-72.16, 322],
+        [-64.16, 322],
         [-20.16, 300],
         [-68.16, 276],
       ],

@@ -203,8 +203,8 @@ export function skirtsConfig() {
       night: { h: 301, key: "content/village/generated/skirts/4c305e8a1b816cb4.webp", w: 799 },
     },
     "skirt:fountain@10,13#mythic": {
-      day: { h: 301, key: "content/village/generated/skirts/3114271e768661bb.webp", w: 799 },
-      night: { h: 301, key: "content/village/generated/skirts/936da78e075a2fcc.webp", w: 799 },
+      day: { h: 301, key: "content/village/generated/skirts/214cdcfa691185a9.webp", w: 799 },
+      night: { h: 301, key: "content/village/generated/skirts/a80572abe7186a64.webp", w: 799 },
     },
     "skirt:fountain@10,13#rough": {
       day: { h: 301, key: "content/village/generated/skirts/a98e775c84f334d2.webp", w: 799 },

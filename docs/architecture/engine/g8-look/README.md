@@ -219,8 +219,9 @@ night by `scripts/bld/relight.py` (or `mon.py` / `keep68.py night`), hand points
 
 **Buildings**
 - Observatory moved to (-6, 4) on 2026-11-28 (owner): the windmill is hidden 5.6 / 5.6 / 5.7 / 9.9 % at 9 to 12
-  (was 18 / 18 / 20 / 30); the dome is clipped by a sliver at the left edge of the opening. The yard and land under
-  its old footprint were not repainted. The windmill's painted mythic sails still do not turn (G8L-67).
+  (was 18 / 18 / 20 / 30); the opening's across inset now shrinks to share what is left at the zoom floor (camera.ts, `mx`), so the dome
+  and the watchtower both stand 4.1 dp inside the edges at 7 to 12. The land under its old footprint is plain grass
+  (G8L-94 checked, nothing to repaint). The windmill's painted mythic sails still do not turn (G8L-67).
 - Keep reads as a rampart tower (G8L-89 point 6): stays put (owner, 2026-11-28). South-west is outside the grid
   (`size` 29, last row 19), and stills of (14, 19) and (16, 19) did not take it off the wall.
 - Monument changes identity 10 to 12 (white plinth and sword, red veil, bronze hero): the face and folds of 12 are a

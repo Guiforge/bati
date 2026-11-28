@@ -144,7 +144,7 @@ function Engraved({
 }
 
 /**
- * G8L-87: one coin `d` wide, the same object on the map and on the roof: the laurel at its building's last rank, the
+ * G8L-87: one coin `d` wide, the same object on the map and on the roof: the laurel at 10 of 10 (markOf), the
  * painted disc coinLook names (dark iron, gold on the ladder's last painting), the rank's number engraved, and by night the thin light
  * rim (COIN_RIM). Laid at the top left of its parent.
  */

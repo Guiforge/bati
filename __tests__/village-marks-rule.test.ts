@@ -50,14 +50,15 @@ describe("bestOf, the roof coins' order", () => {
 
 describe("markOf, one colour rule for every ladder", () => {
   test.each([
-    // [rank, gold from, ceiling, gold, laurel]: G8L-93, the laurel on every completed ladder, plain gold only at 9 of 10
+    // [rank, gold from, ceiling, gold, laurel]: owner 2026-11-28, the laurel at 10 of 10 only; a completed short ladder
+    // and 9 of 10 are plain gold
     [8, 9, 10, false, false],
     [9, 9, 10, true, false],
     [10, 9, 10, true, true],
     [4, 5, 5, false, false],
-    [5, 5, 5, true, true],
+    [5, 5, 5, true, false],
     [2, 3, 3, false, false],
-    [3, 3, 3, true, true],
+    [3, 3, 3, true, false],
   ])("rank %i, last painting from %i, ceiling %i", (rank, goldFrom, ceiling, gold, top) => {
     expect(markOf(rank, goldFrom, ceiling)).toEqual({
       rank,

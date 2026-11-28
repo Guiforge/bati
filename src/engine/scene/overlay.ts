@@ -549,16 +549,18 @@ export const numeralSize = (rank: number, d: number) =>
   d * (rank >= 10 ? PLAQUE.numeral.two : PLAQUE.numeral.one);
 
 /**
- * G8L-90: a coin on any ladder (10 ranks, a deed's 5, an upgrade's 3). G8L-93: the laurel marks a completed ladder,
- * whatever its length (3 of 3, 5 of 5, 10 of 10); plain gold only on a ten-rank ladder's last painting short of its
- * top (9 of 10, `goldFrom`); iron everywhere else. A gold "3" beside an iron "8" said neither top nor high. A short
+ * G8L-90: a coin on any ladder (10 ranks, a deed's 5, an upgrade's 3). Owner, 2026-11-28: the laurel only at 10 of 10
+ * (G8L-93 put it on every completed ladder, and at 12 six short ones were the loudest marks); a completed short ladder
+ * (3 of 3, 5 of 5) and a ten-rank ladder's last painting short of its top (9 of 10, `goldFrom`) are plain gold; iron
+ * everywhere else. A gold "3" beside an iron "8" said neither top nor high. A short
  * ladder carries its length (`of`), so its coin reads "2/3" (coinFigure).
  */
 export function markOf(rank: number, goldFrom: number, ceiling: number) {
-  const top = rank >= ceiling;
+  const done = rank >= ceiling;
+  const top = done && ceiling >= MEDAL.top;
   return {
     rank,
-    gold: top || (ceiling >= MEDAL.top && rank >= goldFrom),
+    gold: done || (ceiling >= MEDAL.top && rank >= goldFrom),
     top,
     ...(ceiling < MEDAL.top && { of: ceiling }),
   };

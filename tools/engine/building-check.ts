@@ -68,7 +68,6 @@ export const MASK_EXCEPTIONS: {
   { code: "archery_range", kind: "magic", at: [350, 345], fromRank: 10 },
   { code: "heroes_hall", kind: "magic", at: [476, 207], fromRank: 5 },
   { code: "observatory", kind: "magic", at: [470, 150], fromRank: 3, fromBase: 10 },
-  { code: "tent", kind: "magic", at: [462, 280], fromRank: 10 },
   { code: "campfire", kind: "smoke", at: [460, 830], fromRank: 1 },
 ];
 

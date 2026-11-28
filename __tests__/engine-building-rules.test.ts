@@ -118,7 +118,7 @@ describe("the forge against its own rules", () => {
   test("the test's own reading of the art is sound", () => {
     expect(CANVAS).toEqual([896, 1152]);
     for (const s of STAGES) expect(maskOf(s).bits.length).toBeGreaterThan(1000);
-    expect(MASK_EXCEPTIONS).toHaveLength(5);
+    expect(MASK_EXCEPTIONS).toHaveLength(4);
   });
 
   test("the forge passes every rule", () => {
@@ -620,7 +620,7 @@ describe("the mask rule's by-design points", () => {
 
   test("smoke starts over the roof: opaque straight below within the reach, not further, not beside", () => {
     expect(beside(smoke, "farm", "rough", [500, 698])).toBe(true);
-    expect(beside(smoke, "heroes_hall", "solid", [455, 525])).toBe(true);
+    expect(beside(smoke, "heroes_hall", "solid", [540, 545])).toBe(true);
     expect(beside(smoke, "farm", "rough", [500, 698 - CHIMNEY_REACH])).toBe(false);
     expect(beside(smoke, "farm", "rough", [20, 698])).toBe(false);
     // the same point for a light is not excused

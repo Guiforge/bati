@@ -192,14 +192,14 @@
     "model": "gpt-image-2.6-sunburst (OpenAI Images API)"
   },
   "content/village/buildings/fountain/mythic.jour.webp": {
-    "derived_from": "~/.cache/bati-art-loop/iso/g8l-85/top_fountain_c0.png (image 1: the shipped mythic on magenta, image 2 the shipped legendary)",
-    "how": "G8L-85: the top stage repainted as a new, prouder building than the legendary (shape, material and craft, gold an accent) instead of a gold tint (docs/architecture/engine/g8-look/tracks/g8l-85/top85.py, prompt in COMMON + BRIEF + TAIL), keyed, scaled to at most MAX_W and MAX_H, its front corner on the stage anchor, WebP q90. Candidate c0 of two (top_fountain_c0 over top_fountain_c1), hand points moved by eye.",
+    "derived_from": "~/.cache/bati-art-loop/iso/g8l-95/top_fountain_c1.png (image 1: G8L-85's shipped mythic on magenta, image 2 the shipped legendary)",
+    "how": "G8L-95: G8L-85's top stage retaken warm (its tiered height kept, a new shape: rough-hewn golden-ochre stepped tiers, bronze spouts, warm water) by docs/architecture/engine/g8-look/tracks/g8l-95/top95.py (prompt in COMMON + BRIEF + TAIL, cut and placement by g8l-85/top85.py), keyed, scaled to at most MAX_W and MAX_H, its front corner on the stage anchor, WebP q90. Candidate c1 of two (c0 had a cloth hanging, a bench, a lantern and dark specks around it); hand points kept, the water rig and torch on its paving.",
     "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0",
     "model": "gpt-image-2.6-sunburst (OpenAI Images API)"
   },
   "content/village/buildings/fountain/mythic.nuit.webp": {
-    "derived_from": "~/.cache/bati-art-loop/iso/g8l-85/top_fountain_c0.png (image 1: the shipped mythic on magenta, image 2 the shipped legendary)",
-    "how": "its night, rebuilt offline from the shipped day sprite by scripts/bld/relight.py: famille_jour.nuit, the day painting's own lights (fires, lit panes, lanterns) kept by an emissive key with a small warm halo, and a warm rim from the ground pool at the stage anchor; alpha identical, no FLUX. G8L-85: rebuilt from the new day. Candidate c0 of two (top_fountain_c0 over top_fountain_c1), hand points moved by eye.",
+    "derived_from": "~/.cache/bati-art-loop/iso/g8l-95/top_fountain_c1.png (image 1: G8L-85's shipped mythic on magenta, image 2 the shipped legendary)",
+    "how": "its night, rebuilt offline from the shipped day sprite by scripts/bld/relight.py: famille_jour.nuit, the day painting's own lights (fires, lit panes, lanterns) kept by an emissive key with a small warm halo, and a warm rim from the ground pool at the stage anchor; alpha identical, no FLUX. G8L-95: rebuilt from the new day. Candidate c1 of two (c0 had a cloth hanging, a bench, a lantern and dark specks around it); hand points kept, the water rig and torch on its paving.",
     "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0",
     "model": "gpt-image-2.6-sunburst (OpenAI Images API)"
   },

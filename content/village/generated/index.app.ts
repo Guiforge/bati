@@ -32,7 +32,7 @@ export { staticOrder } from "./order";
 export { roadsAt } from "./roads";
 export { shadowsOf } from "./shadows";
 export { skirtsConfig } from "./skirts";
-export const imageFingerprint = "5a44a567e268962d";
+export const imageFingerprint = "96be13602f68d2bc";
 const actorSheets = {
   acolyte: {
     asleep: {
@@ -5107,8 +5107,8 @@ const skirts = {
     night: { h: 298, src: require("./skirts/01cb8187c21b58fa.webp"), w: 794 },
   },
   "skirt:barn@-3,-2#mythic": {
-    day: { h: 298, src: require("./skirts/a48a1853dff2bde7.webp"), w: 794 },
-    night: { h: 298, src: require("./skirts/6f417d3a9a954786.webp"), w: 794 },
+    day: { h: 298, src: require("./skirts/172b9177d3fa1901.webp"), w: 794 },
+    night: { h: 298, src: require("./skirts/dd1cd131fc663201.webp"), w: 794 },
   },
   "skirt:barn@-3,-2#rough": {
     day: { h: 298, src: require("./skirts/5838aec71e46cf95.webp"), w: 794 },
@@ -5259,8 +5259,8 @@ const skirts = {
     night: { h: 301, src: require("./skirts/4c305e8a1b816cb4.webp"), w: 799 },
   },
   "skirt:fountain@10,13#mythic": {
-    day: { h: 301, src: require("./skirts/af87b92e1c7a33b4.webp"), w: 799 },
-    night: { h: 301, src: require("./skirts/31097268361c0bf5.webp"), w: 799 },
+    day: { h: 301, src: require("./skirts/3114271e768661bb.webp"), w: 799 },
+    night: { h: 301, src: require("./skirts/936da78e075a2fcc.webp"), w: 799 },
   },
   "skirt:fountain@10,13#rough": {
     day: { h: 301, src: require("./skirts/a98e775c84f334d2.webp"), w: 799 },

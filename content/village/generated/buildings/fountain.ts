@@ -134,7 +134,7 @@ export const building: BuildingContent = {
   opaque: {
     grand: [10, 49, 108, 136, 112],
     legendary: [7, 86, 105, 136, 112],
-    mythic: [6, 66, 106, 135, 112],
+    mythic: [5, 66, 107, 135, 112],
     rough: [26, 86, 87, 136, 112],
     solid: [10, 67, 108, 136, 112],
   },

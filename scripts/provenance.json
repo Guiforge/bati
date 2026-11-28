@@ -10349,14 +10349,14 @@
     "model": "gpt-image-2.6-sunburst (OpenAI Images API)"
   },
   "content/village/buildings/barn/mythic.jour.webp": {
-    "derived_from": "~/.cache/bati-art-loop/iso/g8l-85/top_barn_c0.png (image 1: the shipped mythic on magenta, image 2 the shipped legendary)",
-    "how": "G8L-85: the top stage repainted as a new, prouder building than the legendary (shape, material and craft, gold an accent) instead of a gold tint (docs/architecture/engine/g8-look/tracks/g8l-85/top85.py, prompt in COMMON + BRIEF + TAIL), keyed, scaled to at most MAX_W and MAX_H, its front corner on the stage anchor, WebP q90. Candidate c0 of two (top_barn_c0 over top_barn_c1), hand points moved by eye.",
+    "derived_from": "~/.cache/bati-art-loop/iso/g8l-95/top_barn_c1.png (image 1: G8L-85's shipped mythic on magenta, image 2 the shipped legendary)",
+    "how": "G8L-95: G8L-85's top stage retaken warm (its shape kept, repainted in honey sandstone, red-brown tiles, red doors lit from within, gold accents) by docs/architecture/engine/g8-look/tracks/g8l-95/top95.py (prompt in COMMON + BRIEF + TAIL, cut and placement by g8l-85/top85.py), keyed, scaled to at most MAX_W and MAX_H, its front corner on the stage anchor, WebP q90. Candidate c1, the only one paid (c0 refused by the reservation cap); hand points kept, the shape unchanged.",
     "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0",
     "model": "gpt-image-2.6-sunburst (OpenAI Images API)"
   },
   "content/village/buildings/barn/mythic.nuit.webp": {
-    "derived_from": "~/.cache/bati-art-loop/iso/g8l-85/top_barn_c0.png (image 1: the shipped mythic on magenta, image 2 the shipped legendary)",
-    "how": "its night, rebuilt offline from the shipped day sprite by scripts/bld/relight.py: famille_jour.nuit, the day painting's own lights (fires, lit panes, lanterns) kept by an emissive key with a small warm halo, and a warm rim from the ground pool at the stage anchor; alpha identical, no FLUX. G8L-85: rebuilt from the new day. Candidate c0 of two (top_barn_c0 over top_barn_c1), hand points moved by eye.",
+    "derived_from": "~/.cache/bati-art-loop/iso/g8l-95/top_barn_c1.png (image 1: G8L-85's shipped mythic on magenta, image 2 the shipped legendary)",
+    "how": "its night, rebuilt offline from the shipped day sprite by scripts/bld/relight.py: famille_jour.nuit, the day painting's own lights (fires, lit panes, lanterns) kept by an emissive key with a small warm halo, and a warm rim from the ground pool at the stage anchor; alpha identical, no FLUX. G8L-95: rebuilt from the new day. Candidate c1, the only one paid (c0 refused by the reservation cap); hand points kept, the shape unchanged.",
     "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0",
     "model": "gpt-image-2.6-sunburst (OpenAI Images API)"
   },
@@ -11597,14 +11597,14 @@
     "model": "gpt-image-2.6-sunburst (OpenAI Images API)"
   },
   "content/village/buildings/fountain/mythic.jour.webp": {
-    "derived_from": "~/.cache/bati-art-loop/iso/g8l-85/top_fountain_c0.png (image 1: the shipped mythic on magenta, image 2 the shipped legendary)",
-    "how": "G8L-85: the top stage repainted as a new, prouder building than the legendary (shape, material and craft, gold an accent) instead of a gold tint (docs/architecture/engine/g8-look/tracks/g8l-85/top85.py, prompt in COMMON + BRIEF + TAIL), keyed, scaled to at most MAX_W and MAX_H, its front corner on the stage anchor, WebP q90. Candidate c0 of two (top_fountain_c0 over top_fountain_c1), hand points moved by eye.",
+    "derived_from": "~/.cache/bati-art-loop/iso/g8l-95/top_fountain_c1.png (image 1: G8L-85's shipped mythic on magenta, image 2 the shipped legendary)",
+    "how": "G8L-95: G8L-85's top stage retaken warm (its tiered height kept, a new shape: rough-hewn golden-ochre stepped tiers, bronze spouts, warm water) by docs/architecture/engine/g8-look/tracks/g8l-95/top95.py (prompt in COMMON + BRIEF + TAIL, cut and placement by g8l-85/top85.py), keyed, scaled to at most MAX_W and MAX_H, its front corner on the stage anchor, WebP q90. Candidate c1 of two (c0 had a cloth hanging, a bench, a lantern and dark specks around it); hand points kept, the water rig and torch on its paving.",
     "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0",
     "model": "gpt-image-2.6-sunburst (OpenAI Images API)"
   },
   "content/village/buildings/fountain/mythic.nuit.webp": {
-    "derived_from": "~/.cache/bati-art-loop/iso/g8l-85/top_fountain_c0.png (image 1: the shipped mythic on magenta, image 2 the shipped legendary)",
-    "how": "its night, rebuilt offline from the shipped day sprite by scripts/bld/relight.py: famille_jour.nuit, the day painting's own lights (fires, lit panes, lanterns) kept by an emissive key with a small warm halo, and a warm rim from the ground pool at the stage anchor; alpha identical, no FLUX. G8L-85: rebuilt from the new day. Candidate c0 of two (top_fountain_c0 over top_fountain_c1), hand points moved by eye.",
+    "derived_from": "~/.cache/bati-art-loop/iso/g8l-95/top_fountain_c1.png (image 1: G8L-85's shipped mythic on magenta, image 2 the shipped legendary)",
+    "how": "its night, rebuilt offline from the shipped day sprite by scripts/bld/relight.py: famille_jour.nuit, the day painting's own lights (fires, lit panes, lanterns) kept by an emissive key with a small warm halo, and a warm rim from the ground pool at the stage anchor; alpha identical, no FLUX. G8L-95: rebuilt from the new day. Candidate c1 of two (c0 had a cloth hanging, a bench, a lantern and dark specks around it); hand points kept, the water rig and torch on its paving.",
     "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0",
     "model": "gpt-image-2.6-sunburst (OpenAI Images API)"
   },
@@ -14991,6 +14991,11 @@
     "model": "generate-skirts",
     "derived_from": ["content/village/map/dressing.json", "content/village/buildings/campfire"]
   },
+  "content/village/generated/skirts/172b9177d3fa1901.webp": {
+    "provider": "engine",
+    "model": "generate-skirts",
+    "derived_from": ["content/village/map/dressing.json", "content/village/buildings/barn"]
+  },
   "content/village/generated/skirts/185989318a2ca663.webp": {
     "provider": "engine",
     "model": "generate-skirts",
@@ -15132,7 +15137,7 @@
     "model": "generate-skirts",
     "derived_from": ["content/village/map/dressing.json", "content/village/buildings/forge"]
   },
-  "content/village/generated/skirts/31097268361c0bf5.webp": {
+  "content/village/generated/skirts/3114271e768661bb.webp": {
     "provider": "engine",
     "model": "generate-skirts",
     "derived_from": ["content/village/map/dressing.json", "content/village/buildings/fountain"]
@@ -15374,11 +15379,6 @@
     "model": "generate-skirts",
     "derived_from": ["content/village/map/dressing.json", "content/village/buildings/druid_grove"]
   },
-  "content/village/generated/skirts/6f417d3a9a954786.webp": {
-    "provider": "engine",
-    "model": "generate-skirts",
-    "derived_from": ["content/village/map/dressing.json", "content/village/buildings/barn"]
-  },
   "content/village/generated/skirts/726ca1f1a56db758.webp": {
     "provider": "engine",
     "model": "generate-skirts",
@@ -15550,6 +15550,11 @@
     "model": "generate-skirts",
     "derived_from": ["content/village/map/dressing.json", "content/village/buildings/observatory"]
   },
+  "content/village/generated/skirts/936da78e075a2fcc.webp": {
+    "provider": "engine",
+    "model": "generate-skirts",
+    "derived_from": ["content/village/map/dressing.json", "content/village/buildings/fountain"]
+  },
   "content/village/generated/skirts/94395d6d29c81c44.webp": {
     "provider": "engine",
     "model": "generate-skirts",
@@ -15615,11 +15620,6 @@
     "model": "generate-skirts",
     "derived_from": ["content/village/map/dressing.json", "content/village/buildings/watchtower"]
   },
-  "content/village/generated/skirts/a48a1853dff2bde7.webp": {
-    "provider": "engine",
-    "model": "generate-skirts",
-    "derived_from": ["content/village/map/dressing.json", "content/village/buildings/barn"]
-  },
   "content/village/generated/skirts/a731b7fb469bf0d7.webp": {
     "provider": "engine",
     "model": "generate-skirts",
@@ -15649,11 +15649,6 @@
     "provider": "engine",
     "model": "generate-skirts",
     "derived_from": ["content/village/map/dressing.json", "content/village/buildings/high_road"]
-  },
-  "content/village/generated/skirts/af87b92e1c7a33b4.webp": {
-    "provider": "engine",
-    "model": "generate-skirts",
-    "derived_from": ["content/village/map/dressing.json", "content/village/buildings/fountain"]
   },
   "content/village/generated/skirts/b0941ea3291e6df6.webp": {
     "provider": "engine",
@@ -15853,6 +15848,11 @@
       "content/village/map/dressing.json",
       "content/village/buildings/training_dummy"
     ]
+  },
+  "content/village/generated/skirts/dd1cd131fc663201.webp": {
+    "provider": "engine",
+    "model": "generate-skirts",
+    "derived_from": ["content/village/map/dressing.json", "content/village/buildings/barn"]
   },
   "content/village/generated/skirts/ddcaae2251f4cfef.webp": {
     "provider": "engine",

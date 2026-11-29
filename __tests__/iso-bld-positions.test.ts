@@ -40,7 +40,7 @@ const TOUS: readonly BuildingCode[] = [
 ];
 
 // G8L-19 re-placed every light on the stages' night paintings: the first rank each kind lights at, per building, read off
-// the content (only the campfire burned from rank 1 before; G8L-19 round 1 lit most windows from the first stage)
+// the content; G8L-77b moved the mythic stage from rank 10 to 9, and the quarry lights fires only (only the campfire burned from rank 1 before; G8L-19 round 1 lit most windows from the first stage)
 const FIRST_LIT: Record<string, Record<string, number>> = {
   archery_range: {},
   armory: { fenetre: 1 },
@@ -49,18 +49,18 @@ const FIRST_LIT: Record<string, Record<string, number>> = {
   castle_wall: {},
   champion_arena: { fenetre: 1 },
   dragon_lair: { fire: 1 },
-  druid_grove: { crystal: 10, fenetre: 1 },
+  druid_grove: { crystal: 9, fenetre: 1 },
   farm: { fenetre: 3 },
   forge: { fenetre: 5, fire: 3 },
   fountain: { fenetre: 1 },
   heroes_hall: { fenetre: 3, fire: 1 },
   high_road: { fenetre: 5 },
   observatory: { fenetre: 1 },
-  quarry: { fenetre: 1 },
-  tent: { fenetre: 3, fire: 10 },
-  training_dummy: { fenetre: 1, fire: 1, glyphe: 10 },
+  quarry: { fire: 1 },
+  tent: { fenetre: 3, fire: 9 },
+  training_dummy: { fenetre: 1, fire: 1, glyphe: 9 },
   watchtower: { fenetre: 1 },
-  well: { crystal: 10, fenetre: 1, fire: 1 },
+  well: { crystal: 9, fenetre: 1, fire: 1 },
   windmill: { fenetre: 1 },
   wizard_tower: { fenetre: 5 },
 };
@@ -125,7 +125,7 @@ describe("windmill: the sails turn about the axle's tip", () => {
     solid: [399, 606],
     grand: [367, 600],
     legendary: [361, 481],
-    mythic: [351, 392],
+    mythic: [455, 473], // repainted with its sails fixed on the painting: the hub is the disc at (455, 473)
   } as const;
   test.each(Object.entries(MOYEUX))("%s", (stade, hub) => {
     expect(

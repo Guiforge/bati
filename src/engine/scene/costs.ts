@@ -185,7 +185,7 @@ export const AMBIANCE_COSTS: Record<"veil" | "pool" | "hearth", RenderCost> = {
   pool: cost(1, 0, ["pose"]),
   hearth: cost(1, 0, ["pose"]),
 };
-// shortcut: budget() does not sum the map rows (frame, tiles, cloud layer, vignette, wash); each of vignette and wash is two views, one in the bounds and one beyond; the render audit does. Upgrade when budget() counts the tiles' host views (it counts their path views and Svg area already).
+// shortcut: budget() does not sum the map rows (frame, tiles, cloud layer, vignette, wash); the wash is two views, one in the bounds and one beyond; the render audit does. Upgrade when budget() counts the tiles' host views (it counts their path views and Svg area already).
 export const AMBIANCE_VIEW_COSTS: Record<"vignette" | "wash", RenderCost> = {
   vignette: cost(2),
   wash: cost(2),

@@ -79,7 +79,7 @@ describe("VillageMap covers its mount", () => {
         "ambiance-vignette",
         ...(light === "day" ? ["ambiance-wash"] : []),
       ];
-      const wanted = [...expected, ...idsBefore].filter((id) => id !== "ambiance-clip");
+      const wanted = [...expected, ...idsBefore].filter((id) => id !== "ambiance-clip" && true);
       expect(ownIds(clip)).toEqual(expect.arrayContaining(wanted));
       expect(idsBefore).toContain("ambiance-vignette");
 

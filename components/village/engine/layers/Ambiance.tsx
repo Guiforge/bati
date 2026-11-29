@@ -33,6 +33,17 @@ export function Ambiance({
   };
   // Each entity is checked once, the veil too though it reads little of its pose.
   const es = scene.layers.ambiance.map((e) => ({ e, p: finitePose(e, "Ambiance") }));
+  // Past the cover (a pan or a pinch out) the map is still drawn: the vignette's edge tint is spread
+  // outward from the cover to the scene bounds by a shadow on the clip (no extra host view), so no edge
+  // of the screen-sized mount shows. The day's veil and wash (4 % each) are left to the cover.
+  const b = scene.bounds;
+  const reach = Math.max(
+    0,
+    cover.x - b.x,
+    cover.y - b.y,
+    b.x + b.w - (cover.x + cover.w),
+    b.y + b.h - (cover.y + cover.h),
+  );
   return (
     <View
       testID="ambiance-clip"
@@ -44,6 +55,9 @@ export function Ambiance({
         width: cover.w,
         height: cover.h,
         overflow: "hidden",
+        ...(reach > 0 && {
+          boxShadow: `0 0 0 ${reach}px ${colourOf(view.vignette.edge)}`,
+        }),
       }}
     >
       {es

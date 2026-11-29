@@ -101,6 +101,24 @@ describe("VillageMap world floor and ambiance cover the mount at the framed came
   );
 });
 
+describe("VillageMap's vignette reaches the whole map, not the screen-sized cover (owner, night, panning)", () => {
+  test.each(MOUNT_CASES)(
+    "%s mount, level %i %s: the clip's shadow spreads the edge tint from the cover to every side of the scene bounds",
+    async (_m, area, n, light) => {
+      const { scene, cover } = await mount(n, light, area);
+      const b = scene.bounds;
+      const shadow = String(styleOf("ambiance-clip").boxShadow ?? "");
+      const spread = Number(
+        /0px 0px 0px ([\d.]+)px/.exec(shadow.replace(/0 0 0 /, "0px 0px 0px "))?.[1] ?? 0,
+      );
+      expect(spread).toBeGreaterThanOrEqual(cover.x - b.x - 1e-3);
+      expect(spread).toBeGreaterThanOrEqual(cover.y - b.y - 1e-3);
+      expect(spread).toBeGreaterThanOrEqual(b.x + b.w - (cover.x + cover.w) - 1e-3);
+      expect(spread).toBeGreaterThanOrEqual(b.y + b.h - (cover.y + cover.h) - 1e-3);
+    },
+  );
+});
+
 // DECISIONS 2026-11-17, ruling 3: content closes the frame, the light rays went
 describe("VillageMap's day ambiance clip holds no ray band", () => {
   test.each(MOUNTS.flatMap(([m, a]) => LEVELS.map((n) => [m, a, n] as const)))(

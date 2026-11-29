@@ -1,4 +1,3 @@
-import { Image } from "expo-image";
 import type { ComponentProps, ReactNode } from "react";
 import { Text, View } from "react-native";
 import Animated, { type SharedValue, useAnimatedStyle } from "react-native-reanimated";
@@ -58,6 +57,7 @@ import { DoorGlow } from "../kinds/DoorGlow";
 import { BuildingEffects } from "../kinds/Effects";
 import { EntityView } from "../kinds/EntityView";
 import { Halo } from "../kinds/Halo";
+import { MapImage as Image } from "../kinds/MapImage";
 import { COIN_ART, LAUREL_ART } from "../kinds/marks";
 import type { GrowthApi } from "../runtime/useGrowth";
 import { Moment } from "./Moment";

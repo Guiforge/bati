@@ -1,4 +1,3 @@
-import { Image } from "expo-image";
 import { useContext } from "react";
 import { PixelRatio, StyleSheet, View } from "react-native";
 import Animated, { type SharedValue, useAnimatedStyle } from "react-native-reanimated";
@@ -34,6 +33,7 @@ import * as content from "../content";
 import { openDecodeCap, type Painting, RestLevelContext, uriOf } from "./art";
 import { disc } from "./disc";
 import { DoorsContext } from "./doors";
+import { MapImage as Image } from "./MapImage";
 
 type Pose = Entity["pose"];
 

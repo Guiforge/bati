@@ -2,7 +2,7 @@
 // over the old body (a rank), the earth dust swelling over it, lit from inside at the reveal, then the peak: the warm
 // light screened on the new painting and its yard, its windows lighting one after the other, a glint. Every pose is
 // a worklet of src/engine/behaviour/ritual.ts on the ritual's one clock: nothing re-renders per frame, nothing slides.
-import { Image } from "expo-image";
+
 import { type ComponentType, type ReactNode, useContext, useEffect, useState } from "react";
 import { StyleSheet } from "react-native";
 import Animated, {
@@ -39,6 +39,7 @@ import type { Entity } from "@/src/engine/scene/types";
 import { paintedPart, RestLevelContext } from "./art";
 import { disc } from "./disc";
 import type { EntityViewProps } from "./index";
+import { MapImage as Image } from "./MapImage";
 import type { RitualStart } from "./momentContext";
 
 // shortcut: the ritual's art is required here from assets/images/village/iso/rituel (G8L-24, Klein); move it into content/village/effects through the generated index when the effects layer takes sheets of this kind.

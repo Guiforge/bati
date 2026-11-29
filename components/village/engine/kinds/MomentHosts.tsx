@@ -1,4 +1,3 @@
-import { Image } from "expo-image";
 import { type ReactNode, useContext } from "react";
 import { StyleSheet } from "react-native";
 import Animated, { type SharedValue, useAnimatedStyle } from "react-native-reanimated";
@@ -18,6 +17,7 @@ import {
 } from "../runtime/moment";
 import { flare } from "../runtime/pulse";
 import { paintedPart, RestLevelContext } from "./art";
+import { MapImage as Image } from "./MapImage";
 
 const GLOW_ALPHA = 0.7;
 

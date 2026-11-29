@@ -1,4 +1,3 @@
-import { Image } from "expo-image";
 import { useContext } from "react";
 import { PixelRatio, View } from "react-native";
 import type { Rect } from "@/src/engine/core/projection";
@@ -9,6 +8,7 @@ import { reportError } from "@/src/reportError";
 import { floorColour } from "../colour";
 import * as content from "../content";
 import { openDecodeCap, RestLevelContext, uriOf } from "../kinds/art";
+import { MapImage as Image } from "../kinds/MapImage";
 
 type Painting = { src: number; w: number; h: number };
 

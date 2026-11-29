@@ -214,7 +214,7 @@
     "licenses": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/generate-licenses.mjs",
     "licenses:check": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-licenses.mjs",
     "maestro": "bash scripts/maestro.sh",
-    "postinstall": "node scripts/strip-play-services.mjs",
+    "postinstall": "node scripts/strip-play-services.mjs && node scripts/expo-image-hardware-bitmaps.mjs",
     "prepare": "prek install",
     "release": "bash scripts/release.sh",
     "atelier:live": "scripts/atelier/live.sh",

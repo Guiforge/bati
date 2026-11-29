@@ -1,4 +1,3 @@
-import { Image } from "expo-image";
 import { useContext } from "react";
 import { PixelRatio } from "react-native";
 import Svg, { ClipPath, Defs, G, Path } from "react-native-svg";
@@ -11,6 +10,7 @@ import { reportError } from "@/src/reportError";
 import { colourOf } from "../colour";
 import { groundRasterAt, mapMeta, shadowsOf } from "../content";
 import { openDecodeCap, RestLevelContext, uriOf } from "../kinds/art";
+import { MapImage as Image } from "../kinds/MapImage";
 import { Skirt } from "../kinds/Skirt";
 import { useHeldEntities } from "../runtime/useHeldEntities";
 

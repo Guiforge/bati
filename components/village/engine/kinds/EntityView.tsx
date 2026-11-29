@@ -1,4 +1,3 @@
-import { Image } from "expo-image";
 import { type ReactNode, useContext, useState } from "react";
 import { type ImageStyle, StyleSheet, View } from "react-native";
 import Animated, { type SharedValue, useAnimatedStyle } from "react-native-reanimated";
@@ -19,6 +18,7 @@ import { useLoadReport } from "../dev/loads";
 import { paintedPart, RestLevelContext, type Source } from "./art";
 import { DoorsContext } from "./doors";
 import type { EntityViewProps } from "./index";
+import { MapImage as Image } from "./MapImage";
 
 // The part's own host takes the new source; the previous one stays drawn above it until the new one loads.
 export function PartImage({

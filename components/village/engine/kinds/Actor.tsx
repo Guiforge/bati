@@ -1,4 +1,3 @@
-import { Image } from "expo-image";
 import { type ReactNode, useContext, useEffect, useRef } from "react";
 import { PixelRatio, View } from "react-native";
 import Animated, {
@@ -48,6 +47,7 @@ import {
 } from "./art";
 import { ContactShadow, EntityView } from "./EntityView";
 import type { EntityViewProps } from "./index";
+import { MapImage as Image } from "./MapImage";
 
 const TURN_MS = 180;
 

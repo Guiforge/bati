@@ -50,7 +50,14 @@ Measured on the Fairphone 6 (29/11, evening), then coded:
 - **Level 1 decodes at 0.7** (was 1.06): memory, not frames, is the reason now (PSS 557 MB after
   pans with hardware bitmaps). DECISIONS row 10.
 - **3.1 `visibleSet`**, pure and tested, wired to nothing yet (DECISIONS row 11).
-- Not yet measured: the build with both 1.1 and level 1 at 0.7, max zoom, PSS across pans.
+- **3.1 wired** for zoom levels 2 and 3 (DECISIONS row 13): off-view scene hosts decode at level 1.
+- **The pan growth is not art** (DECISIONS row 14): gralloc stays flat while Skia's Scratch textures
+  grow 2 to 52 MiB. `perf.sh` now rests after the pans and pans again, and the summary shows Scratch
+  and PSS, to tell a bounded cache from a leak.
+- Waiting for the phone (a built APK of the commits up to 3.1 has to be rebuilt and installed):
+  the M10 `perf.sh` run (level 1 at 0.7 with hardware bitmaps, max zoom with 3.1, the Scratch probe,
+  the quality levels), and a share-card capture to confirm it still renders.
+- Deliberately not done: 1.7 (securing pass, row 15), 3.2 and phase 4 (rows 13 and 16), 2.2 (cut).
 
 Corrections found while coding:
 

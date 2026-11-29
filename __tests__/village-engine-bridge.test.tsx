@@ -45,7 +45,13 @@ const all = (pred: (n: Node) => boolean) => {
   assert(screen.root);
   return screen.root.queryAll(pred, { includeSelf: true });
 };
-const imageHosts = () => all((n) => n.type === IMAGE);
+// the scene's art hosts have a { uri } source; the rank coins and laurel (G8L-93) are bundled assets (a { testUri } under jest) with no load gate
+const imageHosts = () =>
+  all(
+    (n) =>
+      n.type === IMAGE &&
+      (n.props.source as { uri?: string }[] | undefined)?.[0]?.uri !== undefined,
+  );
 const flush = () => act(async () => {});
 const track = (p: Promise<void>) => {
   const s = { done: false, error: undefined as unknown };

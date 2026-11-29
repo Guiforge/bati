@@ -28,7 +28,13 @@ const all = (pred: (n: Node) => boolean) => {
 };
 // the map hides its descendants from accessibility, so every query opts in to them
 const byId = (id: string) => screen.getByTestId(id, { hidden: true });
-const imageHosts = () => all((n) => n.type === IMAGE);
+// the scene's art hosts have a { uri } source; the rank coins and laurel (G8L-93) are bundled assets (a { testUri } under jest) with no load gate
+const imageHosts = () =>
+  all(
+    (n) =>
+      n.type === IMAGE &&
+      (n.props.source as { uri?: string }[] | undefined)?.[0]?.uri !== undefined,
+  );
 const sourceOf = (host: Node): Src => {
   const s = (host.props.source as Src[] | undefined)?.[0];
   assert(s);

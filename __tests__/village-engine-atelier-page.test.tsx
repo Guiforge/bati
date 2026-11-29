@@ -81,7 +81,12 @@ describe.each([
     await flush();
     for (const t of all((n) => n.type === SVG && typeof n.props.onLayout === "function"))
       await fireEvent(t, "layout", LAYOUT);
-    const hosts = all((n) => n.type === IMAGE);
+    // the rank coins and laurel (G8L-93) are bundled assets with no load gate: the scene's hosts have a { uri } source
+    const hosts = all(
+      (n) =>
+        n.type === IMAGE &&
+        (n.props.source as { uri?: string }[] | undefined)?.[0]?.uri !== undefined,
+    );
     const last = hosts.at(-1);
     assert(last);
     for (const h of hosts.slice(0, -1)) await fireEvent(h, "load", loaded());

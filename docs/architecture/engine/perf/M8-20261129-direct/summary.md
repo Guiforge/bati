@@ -45,8 +45,10 @@ M5: 283 MB PSS, 756 views.
 
 ## What it says
 
-1. **Textures exceed HWUI's budget.** `gfxinfo` after the pans: `Max resource usage: 133.06MB`, GPU image
-   cache 225.82 MB in 224 entries, 0 purgeable. The render thread re-uploads bitmaps on every frame (slow
+1. **Textures exceed HWUI's budget.** `Max resource usage: 133.06MB` (twelve screens, 126.9 MiB; gfxinfo
+   prints MiB as "MB"). GPU image cache 162.92 MiB in 225 entries at the open (`open-1-gfx.txt`), 225.82 MiB
+   in 224 entries after the pans (`pan-gfx.txt`), 0 purgeable, plus 12.8 MiB of render targets in 18
+   entries. `Bitmap (malloced)` 168.5 MB at the open, 261 MB after the pans: software bitmaps. The render thread re-uploads bitmaps on every frame (slow
    bitmap uploads on 100 % of frames) while the GPU itself draws in 12 ms. This is the 400 to 500 ms frame,
    in life and in pans. Rung 0's `decodedMb` (388 MB at max zoom, world tiles 122 MB) is the matching
    counter; its ceiling (456 MB) is far above what the device can keep resident.
@@ -54,3 +56,13 @@ M5: 283 MB PSS, 756 views.
 3. **The open**: compose about 450 ms (mask decode, open-js.md row 1, still there); first commit to ground
    loaded about 1.4 s; `plan` runs before `ready` on every open (open-js.md risk, confirmed).
 4. **Memory** has doubled since M5 and grows with pans (decode at new zoom levels).
+
+## Corrections (2026-11-29, after the plan's audit)
+
+- The 225.82 MiB of point 1 is after the pans, not at the open (162.92 MiB). The pans did not change the
+  zoom level, so what grew by 63 MiB with the same entry count is unexplained: `PLAN.md` item 0.3.
+- Per-frame stages, read by the audit from the framestats of the three aborted runs (117 frames each; those
+  folders were not kept): wait before the frame 183 ms (M5: 0), UI thread 16.4 ms (M5: 8.0), sync 177 to
+  181 ms (M5: 0.6), draw 14 ms, swap 16 ms. The regression is the sync stage, where bitmaps upload;
+  "Slow UI thread" is the UI thread waiting on it. `perf.sh` now writes these stages in its summary.
+- The phone's density is 480 (3.0), 1116 x 2484 px.

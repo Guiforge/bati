@@ -104,7 +104,8 @@ describe("the attach points come from building.json and hand.json", () => {
     // the farm's first smoke anchor (rank 9, which the legacy table draws on the grand painting) sits on the repainted roof
     expect(accrochesDe("farm", "grand")?.cheminee).toEqual([481, 578]);
     expect(accrochesDe("farm", "solid")?.cheminee).toBeNull();
-    expect(accrochesDe("windmill", "grand")?.cheminee).toEqual([239, 660]);
+    // same for the windmill: its smoke anchor first reached at rank 9
+    expect(accrochesDe("windmill", "grand")?.cheminee).toEqual([227, 730]);
     expect(accrochesDe("windmill", "solid")?.cheminee).toBeNull();
   });
 

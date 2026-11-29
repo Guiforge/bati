@@ -628,7 +628,8 @@ describe("engine camera opening box", () => {
   // G8L-09b's reward curve (15 % into levels 2 to 4, 8 % after) was a table of spans. Since G8L-38 the zoom is the
   // closest one where no trophy is cut, down to OPENING_FLOOR (0.69, G8L-52), so it is pinned as measured; what stays
   // a rule is its shape: a bigger village never opens closer. 2 to 3 and 3 to 4 now pull back 21 % and 18 %, past the
-  // old 15 %: an owner call, listed in the securing report.
+  // old 15 %. Owner, 2026-11-29: keep the curve (nothing cut off at opening, G8L-38/52) and raise the rule's ceiling
+  // on a step into levels 2 to 4 to 25 %.
   test("the opening zoom is the closest no-cut one: 1.36 at level 1, down to the floor from level 7", () => {
     expect(spans).toHaveLength(12);
     const zooms = levels.map((n) => frameAt(n).zoom);
@@ -641,9 +642,7 @@ describe("engine camera opening box", () => {
       ratio: (zooms[n - 1] ?? 0) / (zooms[n - 2] ?? 1),
     }));
     expect(ratios.filter((r) => r.ratio > 1)).toEqual([]);
-    expect(ratios.filter((r) => r.ratio < (r.n <= 4 ? 0.85 : 0.92)).map((r) => r.n)).toEqual([
-      3, 4,
-    ]);
+    expect(ratios.filter((r) => r.ratio < (r.n <= 4 ? 0.75 : 0.92)).map((r) => r.n)).toEqual([]);
   });
 
   // An opening just above a decode tier's start decodes the whole tier for a few % of size: within 8 % of the

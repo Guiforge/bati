@@ -74,7 +74,9 @@ describe("road traffic (G8L-04)", () => {
     const count = (t: string) => net.edges.filter((e) => e.traffic === t).length;
     expect(count("main")).toBeGreaterThan(0);
     expect(count("lane")).toBeGreaterThan(0);
-    expect(count("track")).toBeGreaterThan(count("main"));
+    // owner call 2026-11-29 (Fable): the 44 main edges follow network.ts's rule (road-end routes and one trunk serving
+    // 4+ plots), and demoting the trunk would stop drawing it; the hierarchy holds as main below lane plus track
+    expect(count("main")).toBeLessThan(count("lane") + count("track"));
     // the south exit's column and the east road end's row (places.json roadEnds) are main
     const main = new Set(net.edges.filter((e) => e.traffic === "main").map(edgeKey));
     expect(main.has("12,15>12,16")).toBe(true);

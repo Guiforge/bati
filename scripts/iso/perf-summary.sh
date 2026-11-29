@@ -60,9 +60,10 @@ mb() { if [ "$1" = "-" ]; then echo "-"; else awk -v k="$1" 'BEGIN{printf "%.1f"
 cache() { # gfxinfo file
   [ -f "$1" ] || { echo "- - - - - -"; return; }
   awk '/Max resource usage:/ { for (i = 1; i <= NF; i++) if ($i ~ /MB$/) { mx = $i; sub(/MB/, "", mx) } }
-    # the Image section comes first; the Scratch section below it is ignored
-    /^ *Texture:/ && !t { t = $2; e = $4; gsub(/\(/, "", e); next }
-    /^ *Texture:/ && !st { st = $2; se = $4; gsub(/\(/, "", se) }
+    # the section a line sits under (Image, Scratch, Other), in whatever order gfxinfo lists them
+    /^  [A-Za-z]+:$/ { sec = $1 }
+    /^ *Texture:/ && sec == "Image:" && !t { t = $2; e = $4; gsub(/\(/, "", e) }
+    /^ *Texture:/ && sec == "Scratch:" && !st { st = $2; se = $4; gsub(/\(/, "", se) }
     /^ *RenderTarget:/ && !r { r = $2 }
     END { printf "%s %s %s %s %s %s\n", (t ? t : "-"), (e ? e : "-"), (st ? st : "-"), (se ? se : "-"), (r ? r : "-"), (mx ? mx : "-") }' "$1"
 }

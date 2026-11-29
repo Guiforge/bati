@@ -11,22 +11,21 @@ import { sceneOf } from "@/tools/engine/scene-cmd";
 // wave 6: the fireflies are gone (G8L-19c, WOW rule 2: no code-drawn dot); the standing traders stop twice at the windmill
 // at 6, and at 12 at the well and the observatory too (6: windmill, grove, forge x2, 2 fireflies; 12: arena, windmill, grove,
 // forge, watchtower, 2 fireflies before)
+// G8L-49 (walkers back, capped by quality.json walkersPerWave: standard 3): the stops that light a door are the day-1
+// night plan's, 5 at 6 (grove twice, windmill, forge, well) and 4 at 12 (grove, windmill, well twice)
 const LIGHTS: Record<number, string[]> = {
   6: [
     "building:druid_grove/door",
-    "building:windmill/door",
+    "building:druid_grove/door",
     "building:windmill/door",
     "building:forge/door",
+    "building:well/door",
   ],
   12: [
     "building:druid_grove/door",
     "building:windmill/door",
-    "building:windmill/door",
-    "building:watchtower/door",
     "building:well/door",
-    "building:observatory/door",
-    "building:forge/door",
-    "building:champion_arena/door",
+    "building:well/door",
   ],
 };
 

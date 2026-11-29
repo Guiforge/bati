@@ -22,10 +22,14 @@ describe("decor recede", () => {
     recede(d);
     const [r = 0, g = 0, b = 0] = d;
     expect(r - b).toBeLessThan(190);
-    expect(r - b).toBeGreaterThan(190 * (1 - RECEDE.desat) * (1 - RECEDE.contrast) - 2);
-    expect(d[4]).toBeGreaterThan(40);
+    // G8L-63 pass 4: the colour spread is also scaled by the scenery's value (0.88)
+    expect(r - b).toBeGreaterThan(
+      190 * (1 - RECEDE.desat) * (1 - RECEDE.contrast) * RECEDE.value - 2,
+    );
+    // the dark grey is pulled toward the mean (less contrast), then scaled by the value
+    expect(d[4]).toBeGreaterThan(40 * RECEDE.value);
     expect([d[3], d[7], d[11]]).toEqual([255, 255, 0]);
-    expect(g).toBeGreaterThan(40);
+    expect(g).toBeGreaterThan(40 * RECEDE.value);
   });
 
   test("the scenery houses, farms, huts and the cottage tile are receded, the hamlet and farms lit by night, each from a source that exists", () => {
@@ -42,7 +46,29 @@ describe("decor recede", () => {
       [...days].sort(),
     );
     const jobs = all.filter((j) => !/\/iso\/(sol|foret)\//.test(j.out));
+    // G8L-63: the scenery grade is on every decor prop, so each prop has its `.recul`; the flags a moon cloth
+    // (`.nuit.lune`) and the street lamp its windows' glow
     expect(jobs.map((j) => path.basename(j.out))).toEqual([
+      "bottes_de_foin_1.recul.webp",
+      "bottes_de_foin_2.recul.webp",
+      "caisses_1.recul.webp",
+      "charrette_1.recul.webp",
+      "charrette_cassee_1.recul.webp",
+      "cloture_1.recul.webp",
+      "epouvantail_2.recul.webp",
+      "etal_1.recul.webp",
+      "etendard_1.recul.webp",
+      "etendard_or_1.nuit.lune.webp",
+      "etendard_or_1.recul.webp",
+      "fanal_1.recul.webp",
+      "fanion_or_1.nuit.lune.webp",
+      "fanion_or_1.recul.webp",
+      "lanterne_2.nuit.lueur.webp",
+      "lanterne_2.recul.webp",
+      "linge_1.recul.webp",
+      "menhir_1.recul.webp",
+      "menhir_2.recul.webp",
+      "menhir_3.recul.webp",
       "piece_a1b.recul.webp",
       "piece_bourg_f_v1.nuit.lueur.webp",
       "piece_bourg_f_v1.recul.webp",
@@ -50,6 +76,15 @@ describe("decor recede", () => {
       "piece_ferme3_f_v1.recul.webp",
       "piece_ferme3_f_v2.nuit.lueur.webp",
       "piece_ferme3_f_v2.recul.webp",
+      "potager_1.recul.webp",
+      "poteau_indicateur_1.recul.webp",
+      "poulailler_2.recul.webp",
+      "ratelier_1.recul.webp",
+      "ratelier_2.recul.webp",
+      "sacs_de_grain_1.recul.webp",
+      "sacs_de_grain_3.recul.webp",
+      "tas_de_bois_1.recul.webp",
+      "tonneaux_3.recul.webp",
     ]);
     // every lit night has its windows, and only those
     expect(

@@ -5,7 +5,7 @@ import * as content from "@/components/village/engine/content";
 import { KIND_VIEWS } from "@/components/village/engine/kinds";
 import { Ambiance } from "@/components/village/engine/layers/Ambiance";
 import { CloudShadows } from "@/components/village/engine/layers/CloudShadows";
-import { Overlay } from "@/components/village/engine/layers/Overlay";
+import { Glows, Overlay } from "@/components/village/engine/layers/Overlay";
 import { composeScene } from "@/src/engine/scene/compose";
 import type { Entity, Scene } from "@/src/engine/scene/types";
 import { villageInput } from "@/tools/engine/scene-cmd";
@@ -78,7 +78,8 @@ test("Ambiance throws non-finite on a pool whose width is Infinity", async () =>
 });
 
 for (const visual of ["glow", "hammer"]) {
-  test(`Overlay ${visual} throws non-finite on an entity whose width is Infinity`, async () => {
+  // a glow is mounted by Glows (under the objects, G8L-53), a pin by Overlay
+  test(`${visual === "glow" ? "Glows" : "Overlay"} ${visual} throws non-finite on an entity whose width is Infinity`, async () => {
     const e = claimScene.layers.overlay.find((x) => x.slot[0]?.visual === visual);
     assert(e, `the claim scene has a ${visual}`);
     const s: Scene = {
@@ -86,7 +87,13 @@ for (const visual of ["glow", "hammer"]) {
       layers: { ...claimScene.layers, overlay: [bad(e, { w: Infinity })] },
     };
     await expect(
-      render(<Overlay scene={s} t={{ get: () => 0, value: 0 } as never} />),
+      render(
+        visual === "glow" ? (
+          <Glows scene={s} t={{ get: () => 0, value: 0 } as never} />
+        ) : (
+          <Overlay scene={s} t={{ get: () => 0, value: 0 } as never} />
+        ),
+      ),
     ).rejects.toThrow(/non-finite/);
   });
 }

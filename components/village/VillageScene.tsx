@@ -61,7 +61,7 @@ import { FigeContext } from "@/components/village/iso/fige";
 import { jourDe } from "@/components/village/iso/marcheurs";
 import { amorce } from "@/components/village/iso/montee";
 import { groupFamilies } from "@/components/village/rows";
-import { BEST_MAX, shownBest, trainingOf } from "@/components/village/training";
+import { BEST_MAX, rememberShownBest, shownBest, trainingOf } from "@/components/village/training";
 import { useChangeRitual } from "@/components/village/useChangeRitual";
 import { VillageDetailSheet, type VillageSelection } from "@/components/village/VillageDetailSheet";
 import { VillageBandeau, VillageDrawer } from "@/components/village/VillageDrawer";
@@ -580,7 +580,7 @@ export function VillageScene({ iso = INTEGRATION }: { iso?: boolean } = {}) {
   // G8L-90: the roof coins' order, a tie kept by the ones shown last (training.ts shownBest)
   const training = trainingOf(drawnLevels(levels, shownStages), shownBest.ids);
   useEffect(() => {
-    shownBest.ids = training.best.slice(0, BEST_MAX);
+    rememberShownBest(training.best.slice(0, BEST_MAX));
   });
   const upgrades: Partial<Record<BuildingId, BuildingId>> = {};
   for (const b of scene?.buildings ?? []) {

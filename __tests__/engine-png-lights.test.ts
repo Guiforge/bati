@@ -26,16 +26,11 @@ const DOORS: Record<number, [string, number, number][]> = {
     ["building:druid_grove/door", 96, -36],
     ["building:forge/door", 144, 276],
   ],
-  // wave 6: the standing traders also stop at the arena, the observatory and the well at t 0 (windmill, grove, forge and
-  // watchtower before)
+  // G8L-49: walkers are capped by quality.json walkersPerWave (standard 3), so at t 0 only the windmill's and the
+  // grove's stops stand (wave 6 had the arena, the observatory, the well, the forge and the watchtower too)
   12: [
-    ["building:champion_arena/door", 0, -108],
     ["building:windmill/door", -168, -48],
     ["building:druid_grove/door", 96, -36],
-    ["building:observatory/door", -168, 0],
-    ["building:well/door", 0, 228],
-    ["building:forge/door", 144, 276],
-    ["building:watchtower/door", 288, 300],
   ],
 };
 // wave 6: none since G8L-19c (WOW rule 2: a flier with no painting was a code-drawn dot); the grove's two before, at

@@ -51,7 +51,8 @@ describe("ambiance", () => {
   test("the day vignette, wash and night vignette are the literal tokens", () => {
     const day = ambiance(amb, "day", "default");
     expect(day.vignette).toEqual({ edge: "isoJourVignette", none: "isoJourVignetteNul" });
-    expect(day.wash).toEqual({ colour: "isoJourLavis", opacity: 0.14 });
+    // the day wash is 0.04 since the golden look (LIGHT-KNOBS.md "day wash"), 0.14 before it
+    expect(day.wash).toEqual({ colour: "isoJourLavis", opacity: 0.04 });
     const night = ambiance(amb, "night", "default");
     // G8L-06: no veil over the night map, only a near-black edge
     expect(night.vignette).toEqual({ edge: "isoNuitVignette", none: "isoNuitVignetteNul" });

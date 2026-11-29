@@ -197,8 +197,10 @@ export const OVERLAY_COSTS: Record<
   RenderCost
 > = {
   hammer: cost(1, 1, ["pose"], 0, 4), // G8L-74: the vector teardrop (rim, body, two chevrons) in its animated host
-  plaque: cost(3, 0, ["pose"], 1, 1), // G8L-74: the medal disc, its number twice (shade, ink) and its contact shadow
-  medal: cost(1, 1, [], 3), // G8L-70: the disc, the glyph and the laurel, in one host that keeps its screen size
+  // G8L-74/90: the coin's host (its opacity follows the camera) and its soft shadow Svg; the Coin itself is coinCost
+  plaque: cost(1, 1, ["pose"]),
+  // G8L-70: the host that keeps its screen size, and its stem View; the Coin itself is coinCost
+  medal: cost(2, 1),
   ring: cost(1, 1, ["pose"], 0, 8), // G8L-74: eight brush strokes (flat paths), breathing
   glow: cost(1, 1, ["pose"]),
   column: cost(1, 1, ["pose"], 0, 8), // G8L-61: seven layers and the pool at its foot
@@ -219,12 +221,40 @@ export const partCost = (p: Entity["slot"][number]): RenderCost =>
         ? KIND_COSTS.road // shortcut: a road look is a vector fill, not an image; keyed on the roads.json look prefix, replace by a look table when a second vector kind has a body part
         : SLOT_PART_COSTS[p.part];
 
-/** An overlay entity's whole cost: its OVERLAY_COSTS row alone. */
-export const overlayCost = (e: Entity): RenderCost => {
+const plus = (a: RenderCost, b: RenderCost): RenderCost => ({
+  hostViews: a.hostViews + b.hostViews,
+  animatedHosts: a.animatedHosts + b.animatedHosts,
+  fabricProps: a.fabricProps + b.fabricProps,
+  svgs: [...a.svgs, ...b.svgs],
+  images: a.images + b.images,
+  paths: a.paths + b.paths,
+  groups: a.groups + b.groups,
+});
+
+/**
+ * The Coin a plaque and a medal both draw (Overlay.tsx): two engraved Views (the numeral in `edge`, then in `ink`) and the
+ * painted disc; the laurel image at 10 of 10 (`top`); by night the rim's Svg with its one path; on a short ladder (`of`,
+ * G8L-93) the ticks' View holding an Svg of two paths (the halo, then the filled and hollow ticks). Under a plaque that
+ * View's opacity is the coin's one animated style for its ticks (ticksShown), a medal's has none: one style a coin
+ * whatever its tick count.
+ */
+export const coinCost = (
+  mark: Pick<NonNullable<Entity["traits"]["mark"]>, "top" | "of">,
+  light: "day" | "night",
+  animatedTicks: boolean,
+): RenderCost => {
+  const ticks = mark.of === undefined ? cost(0) : cost(1, animatedTicks ? 1 : 0, ["pose"], 0, 2);
+  const rim = light === "night" ? cost(0, 0, ["pose"], 0, 1) : cost(0);
+  return [cost(2, 0, [], 1 + (mark.top ? 1 : 0)), ticks, rim].reduce(plus);
+};
+
+/** An overlay entity's whole cost: its OVERLAY_COSTS row, plus the Coin a plaque or a medal wears. */
+export const overlayCost = (e: Entity, light: "day" | "night"): RenderCost => {
   const v = e.slot[0]?.visual;
   const row = (OVERLAY_COSTS as Record<string, RenderCost | undefined>)[v ?? ""];
   if (!row) throw new Error(`unknown overlay visual: ${v}`);
-  return row;
+  if (v !== "plaque" && v !== "medal") return row;
+  return plus(row, coinCost(e.traits.mark ?? {}, light, v === "plaque"));
 };
 
 /**

@@ -9,8 +9,10 @@ import * as content from "@/components/village/engine/content";
 import { resetVillageRuntime } from "@/components/village/engine/runtime/villageRuntime";
 import { VillageMap } from "@/components/village/engine/VillageMap";
 import { frameScene, openingBox, zoomLevelOf } from "@/src/engine/core/camera";
+import { bodyVisualOf } from "@/src/engine/scene/art";
 import { composeScene } from "@/src/engine/scene/compose";
 import { decodeSize } from "@/src/engine/scene/decode";
+import { PARKED } from "@/src/engine/scene/parked";
 import type { Entity, Scene } from "@/src/engine/scene/types";
 import { villageInput } from "@/tools/engine/scene-cmd";
 
@@ -128,7 +130,8 @@ describe("skirt patches in the ground layer, level 1 day", () => {
   test("a building not drawn at level 1 has no skirt host and each of the 5 drawn ones has exactly one", () => {
     const drawn = m.scene.layers.ground.filter((e) => e.kind === "skirt").map((e) => e.id);
     expect(drawn.length).toBe(5);
-    expect(all.length).toBe(21);
+    // 21 trophies, and the keep and the monument (G8L-48, G8L-68) lay a yard too
+    expect(all.length).toBe(23);
     const present = all.filter((id) => imagesOf(m.hosts, id).length > 0);
     expect(present.sort()).toEqual([...drawn].sort());
     for (const id of drawn) expect(imagesOf(m.hosts, id).length).toBe(1);
@@ -138,7 +141,8 @@ describe("skirt patches in the ground layer, level 1 day", () => {
     const skirts = m.scene.layers.ground.filter((e) => e.kind === "skirt");
     expect(skirts.length).toBe(5);
     for (const e of skirts) {
-      const day = art.skirts[e.id]?.day;
+      // G8L-41: one image per stage, keyed by the visual `<id>#<stage>`
+      const day = art.skirts[bodyVisualOf(e) ?? e.id]?.day;
       assert(day, `no art for ${e.id}`);
       const [h] = imagesOf(m.hosts, e.id);
       assert(h);
@@ -171,12 +175,17 @@ function composeAt12(): Entity[] {
 
 describe("skirt pieces, level 12 day, decor art flagged production: true", () => {
   let m: Awaited<ReturnType<typeof measure>>;
+  // the kit's yard props are parked (parked.ts, G8L-33) while the village is quiet: the mounting of a piece is held with
+  // them unparked
+  const parkedYard = [...PARKED.yardProps];
   beforeAll(async () => {
     mockProduction.on = true;
+    PARKED.yardProps.clear();
     m = await measure(12);
   });
   afterAll(() => {
     mockProduction.on = false;
+    for (const p of parkedYard) PARKED.yardProps.add(p);
   });
 
   test("every piece is one image host at its pose, decoded at its decode size, contain", () => {

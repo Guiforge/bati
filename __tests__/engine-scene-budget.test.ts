@@ -8,6 +8,7 @@ import { groundAt } from "@/content/village/generated/ground";
 import * as content from "@/content/village/generated/index.node";
 import { roadsAt } from "@/content/village/generated/roads";
 import { shadowsOf } from "@/content/village/generated/shadows";
+import type { EffectsContent } from "@/content/village/generated/types";
 import type { VisualStage } from "@/src/engine/behaviour/life";
 import {
   type ActorKind,
@@ -26,8 +27,10 @@ import {
 import { drawnStage } from "@/src/engine/scene/buildings";
 import { composeScene } from "@/src/engine/scene/compose";
 import {
+  coinCost,
   DOOR_GLOW_COST,
   EFFECT_RENDER_COSTS,
+  effectCost,
   KIND_COSTS,
   MOMENT_COSTS,
   OVERLAY_COSTS,
@@ -126,6 +129,30 @@ const worstPlan = (base: Scene, q: QualityLevel): { scene: Scene; plan: WavePlan
   };
   return { scene, plan };
 };
+// The claim overlay at rest, counted by hand from what Overlay.tsx mounts (G8L-93): a plaque is an animated host (its
+// opacity follows the camera) over a shadow Svg, and a coin with its ladder's ticks (`of`) adds a View with its own
+// animated opacity and an Svg of two paths; a medal is an animated host with a stem. By night a coin adds its rim, an
+// Svg of one path. A pin is an animated host and an Svg of four paths, a ring or a column the same with eight, a glow one
+// animated host and an Svg without a path of its own.
+// biome-ignore lint/complexity/noExcessiveCognitiveComplexity: one tally of the overlay rows, read against Overlay.tsx row by row
+const overlayByHand = (scene: Scene, light: "day" | "night") => {
+  const sum = { animated: 0, svgs: 0, paths: 0 };
+  for (const e of scene.layers.overlay) {
+    const v = e.slot[0]?.visual;
+    const ticks = e.traits.mark?.of !== undefined;
+    const rim = light === "night";
+    sum.animated += v === "plaque" && ticks ? 2 : 1;
+    if (v === "plaque") {
+      sum.svgs += 1 + (ticks ? 1 : 0) + (rim ? 1 : 0);
+      sum.paths += (ticks ? 2 : 0) + (rim ? 1 : 0);
+    } else if (v === "medal") {
+      sum.svgs += (ticks ? 1 : 0) + (rim ? 1 : 0);
+      sum.paths += (ticks ? 2 : 0) + (rim ? 1 : 0);
+    } else sum.svgs += 1;
+    sum.paths += { hammer: 4, ring: 8, column: 8 }[v as "hammer" | "ring" | "column"] ?? 0;
+  }
+  return { ...sum, pathViews: sum.paths + sum.svgs };
+};
 const failed = (r: BudgetReport) =>
   Object.entries(r.lines)
     .filter(([, l]) => !l.ok)
@@ -181,11 +208,13 @@ describe("budget, the five fixture levels stay inside every quality", () => {
 });
 
 describe("budget, exact values", () => {
-  test("level 12 day rich at rest: two cloud shadows, no mounted animated host, nothing active", () => {
-    const r = run(compose(12, "day", "rich"), "rich");
+  test("level 12 day rich at rest: two cloud shadows, only the overlay's coins mounted animated, nothing active", () => {
+    const scene = compose(12, "day", "rich");
+    const r = run(scene, "rich");
     expect(r.quality).toBe("rich");
     expect(r.lines.cloudShadows.value).toBe(2);
-    expect(r.lines.mountedAnimatedHosts.value).toBe(0);
+    expect(overlayByHand(scene, "day").animated).toBeGreaterThan(0);
+    expect(r.lines.mountedAnimatedHosts.value).toBe(overlayByHand(scene, "day").animated);
     expect(r.lines.activeAnimatedHosts.value).toBe(0);
     expect(r.lines.walkersPerWave.value).toBe(0);
     expect(r.perKind.cloudShadow).toEqual({
@@ -219,24 +248,24 @@ describe("budget, exact values", () => {
   };
   // svgs counted by hand: cloud shadows, pools, hearths. A socle is a painted image, not an Svg; the tile Svgs are map rows,
   // the hedge mounts no Svg and the lit windows are painted in the body.
-  const svgsByHand = (scene: Scene) => {
+  const svgsByHand = (scene: Scene, light: "day" | "night") => {
     const es = all(scene);
     const n = (k: EntityKind) => es.filter((e) => e.kind === k).length;
     const { expected } = ambianceCost(scene);
-    return n("cloudShadow") + expected.svgs;
+    return n("cloudShadow") + expected.svgs + overlayByHand(scene, light).svgs;
   };
 
   // G8L-06: the night has no veil and no code pool, so its ambiance costs no svg at all
   test("level 12 night rich: no ambiance entity and no ambiance svg, svgs counted by hand", () => {
     const scene = compose(12, "night", "rich");
     const { amb, rays, expected } = ambianceCost(scene);
-    const r = run(scene, "rich");
+    const r = budget(scene, null, "rich", { ...fairphone(scene), light: "night" }, content);
     expect(amb).toEqual([]);
     expect(expected.svgs).toBe(0);
     expect(rays).toBe(0);
     expect(r.perKind.ambiance).toBeUndefined();
-    expect(r.total.svgs).toBe(svgsByHand(scene));
-    expect(r.lines.svgCount.value).toBe(svgsByHand(scene));
+    expect(r.total.svgs).toBe(svgsByHand(scene, "night"));
+    expect(r.lines.svgCount.value).toBe(svgsByHand(scene, "night"));
   });
 
   // DECISIONS 2026-11-17, ruling 3: the rays went, the day's ambiance is the veil's one view
@@ -398,7 +427,8 @@ describe("budget, waves and mounts", () => {
     // inhabitants, so the totals are unchanged: 2 + glow 1 + magic 2 (a cloud shadow has no animated host of its own).
     expect(KIND_COSTS.trader.animatedHosts).toBe(1);
     expect(r.lines.activeAnimatedHosts.value).toBe(5);
-    expect(r.lines.mountedAnimatedHosts.value).toBe(5);
+    // the plan's 5, and the overlay's coins that stand at level 1 at rest
+    expect(r.lines.mountedAnimatedHosts.value).toBe(5 + overlayByHand(s, "day").animated);
   });
 
   // G8L-28: one over the ceiling, read from quality.json (re-based on the measure: 94 at lite, 126 mounted at rich)
@@ -422,7 +452,7 @@ describe("budget, waves and mounts", () => {
     const animals = Array.from({ length: n }, (_, i) => actor(`an${i}`, "animal"));
     const r = run(s, "rich", planOf({ actors: animals }));
     // the plan actors; the cloud shadows have no animated host of their own
-    expect(r.lines.mountedAnimatedHosts.value).toBe(n);
+    expect(r.lines.mountedAnimatedHosts.value).toBe(n + overlayByHand(s, "day").animated);
     expect(r.lines.mountedAnimatedHosts.ok).toBe(false);
   });
 
@@ -525,23 +555,23 @@ describe("budget, waves and mounts", () => {
     expect(plan.party).toBe(false);
     expect(failed(r)).toEqual([]);
     expect(r.ok).toBe(true);
-    // G8L-28: nobody walks (engine-shipped-walkers)
-    expect(r.lines.walkersPerWave).toEqual({ value: 0, ceiling: 0, ok: true });
+    // G8L-49: the walkers are back, at most quality.json's rich 4 (engine-shipped-walkers)
+    expect(r.lines.walkersPerWave).toEqual({ value: 4, ceiling: 4, ok: true });
     expect(r.lines.animalsAndBirds).toEqual({
       value: 9,
       ceiling: Number.POSITIVE_INFINITY,
       ok: true,
     });
-    expect(r.lines.activeAnimatedHosts).toEqual({ value: 78, ceiling: 124, ok: true });
+    expect(r.lines.activeAnimatedHosts).toEqual({ value: 59, ceiling: 88, ok: true });
     expect(r.lines.mountedAnimatedHosts).toEqual({ value: 79, ceiling: 125, ok: true });
   });
 
-  // G8L-28: the party lifts the walkers cap, so on the shipped content (walkersPerWave 0) it still sends traders walking
-  // to the square after a session: the one path where somebody walks against the owner's rule (flagged in the report)
+  // G8L-28: the party lifts the walkers cap, so on the shipped content (rich walkersPerWave 4) it sends 5 traders walking
+  // to the square after a session: the one wave above the cap
   test("the party plan at level 12 is the one wave above the walkers cap, every other line ok", () => {
     const { plan, r } = realPlan(true);
     expect(plan.party).toBe(true);
-    expect(r.lines.walkersPerWave).toEqual({ value: 5, ceiling: 0, ok: false });
+    expect(r.lines.walkersPerWave).toEqual({ value: 5, ceiling: 4, ok: false });
     expect(failed(r)).toEqual(["walkersPerWave"]);
     expect(r.ok).toBe(false);
   });
@@ -744,7 +774,6 @@ describe("budget, path views and Svg drawn area", () => {
       );
       const rows = [
         ...site.map((k) => SITE_COSTS[k]),
-        ...(e.kind === "overlay" && v[0] === "hammer" ? [OVERLAY_COSTS.hammer] : []),
         // every other Svg an entity mounts is one root G: a cloud shadow, an ambiance pool or hearth
         ...(e.kind === "cloudShadow" ? [{ paths: 0, groups: 1 }] : []),
         ...(e.kind === "ambiance" && ["pool", "hearth"].includes(e.configId)
@@ -754,10 +783,55 @@ describe("budget, path views and Svg drawn area", () => {
       return n + rows.reduce((a, r) => a + r.paths + r.groups, 0);
     }, 0);
 
-  test("static rows: a heap is six paths, a scaffold and a hammer one path each", () => {
+  test("static rows: a heap is six paths, a scaffold one, a pin four (rim, body, two chevrons)", () => {
     expect(SITE_COSTS.heap).toMatchObject({ paths: 6, groups: 1 });
     expect(SITE_COSTS.scaffold).toMatchObject({ paths: 1, groups: 1 });
-    expect(OVERLAY_COSTS.hammer).toMatchObject({ paths: 1, groups: 1 });
+    expect(OVERLAY_COSTS.hammer).toMatchObject({ paths: 4, groups: 1 });
+    expect(OVERLAY_COSTS.ring).toMatchObject({ paths: 8, groups: 1 });
+    expect(OVERLAY_COSTS.column).toMatchObject({ paths: 8, groups: 1 });
+    // the coin (Overlay.tsx Coin): two engraved Views and the painted disc; a laurel image at the top rank; a rim Svg of
+    // one path by night; on a short ladder (G8L-93) the ticks' View with an Svg of two paths, under a plaque one animated
+    // style a coin whatever its tick count (the ticks' opacity), under a medal none
+    const row = (c: ReturnType<typeof coinCost>) => ({
+      views: c.hostViews,
+      animated: c.animatedHosts,
+      svgs: c.svgs.length,
+      images: c.images,
+      paths: c.paths,
+      groups: c.groups,
+    });
+    expect(row(coinCost({}, "day", true))).toEqual({
+      views: 2,
+      animated: 0,
+      svgs: 0,
+      images: 1,
+      paths: 0,
+      groups: 0,
+    });
+    expect(row(coinCost({ top: true }, "day", true))).toMatchObject({ images: 2 });
+    expect(row(coinCost({}, "night", true))).toMatchObject({ svgs: 1, paths: 1, groups: 1 });
+    expect(row(coinCost({ of: 5 }, "day", true))).toEqual({
+      views: 3,
+      animated: 1,
+      svgs: 1,
+      images: 1,
+      paths: 2,
+      groups: 1,
+    });
+    expect(row(coinCost({ of: 3 }, "day", false))).toMatchObject({
+      views: 3,
+      animated: 0,
+      svgs: 1,
+      paths: 2,
+    });
+    expect(row(coinCost({ of: 3, top: true }, "night", true))).toEqual({
+      views: 3,
+      animated: 1,
+      svgs: 2,
+      images: 2,
+      paths: 3,
+      groups: 2,
+    });
     expect(OVERLAY_COSTS.glow).toMatchObject({ paths: 0, groups: 1 }); // its Svg's root G
     expect(KIND_COSTS.forest).toMatchObject({ paths: 0, groups: 0 });
   });
@@ -807,14 +881,14 @@ describe("budget, path views and Svg drawn area", () => {
   // literal counts, not a copy of the formula: the shadowed tiles' paths and groups and the static rows
   test.each([
     // G8L-26: 20 -> 18, 18 -> 16, 51 -> 55, 49 -> 53, 55 -> 59, 53 -> 57, the final layout's tile shadows
-    [1, "day", 18],
-    // G8L-06: the night lost its code pools' paths
-    [1, "night", 16],
-    // G8L-18b: the portrait layout (43, 41, 58, 56 before)
-    [6, "day", 55],
-    [6, "night", 53],
-    [12, "day", 59],
-    [12, "night", 57],
+    // G8L-93 and the coin's tick arc (9de541b41): the coins and the medals at rest are Svgs too (overlayByHand), 7, 21,
+    // 34, 72, 47 and 93 more than the tiles' shadows (18, 16, 55, 53, 59, 57) alone
+    [1, "day", 25],
+    [1, "night", 37],
+    [6, "day", 89],
+    [6, "night", 125],
+    [12, "day", 106],
+    [12, "night", 150],
   ] as const)("level %i %s: pathViews is %i, as the mounted tree", (level, light, want) => {
     const scene = sceneAt(level, light);
     expect(
@@ -834,7 +908,7 @@ describe("budget, path views and Svg drawn area", () => {
     (light) => {
       const scene = sceneAt(12, light);
       const h = handGround(scene, 12, light);
-      const want = h.paths + h.groups + staticViews(scene);
+      const want = h.paths + h.groups + staticViews(scene) + overlayByHand(scene, light).pathViews;
       const r = budget(scene, null, "rich", envAt(scene, 12, light), withGround);
       expect(want).toBeGreaterThan(0);
       expect(r.lines.pathViews.value).toBe(want);
@@ -883,7 +957,7 @@ describe("budget, path views and Svg drawn area", () => {
     const r = budget(scene, null, q, envAt(scene, 12, "day"), withGround);
     const json = content.mapMeta.quality[q];
     expect(Number.isInteger(json.pathViews)).toBe(true);
-    expect(json.pathViews).toBe(63); // G8L-26: 59 -> 63, level 12 plain 57 x 1.10
+    expect(json.pathViews).toBe(165); // phase 4: 63 -> 165, level 12 night plain 150 x 1.10 (the coins and their tick arcs are Svgs)
     expect(json.pathViews).toBeLessThan(100_000);
     expect(r.lines.pathViews.ceiling).toBe(json.pathViews);
     expect(r.lines.svgDrawnScreens.ceiling).toBe(json.svgDrawnScreens);
@@ -906,18 +980,20 @@ describe("budget, path views and Svg drawn area", () => {
       });
     const worst = worstAt("rich");
     const plain = worstAt("standard");
-    expect(s.svgDrawnScreens).toBe(
-      Math.ceil(Math.max(...plain.map((w) => w.svgDrawnScreens.value)) * 1.1 * 100) / 100,
-    );
+    // phase 4: the coins' tick Svgs moved the measure to 1.32 (1.27 before): the ceiling stays 1.4, the old one, which is
+    // above it and under measure x 1.10 (1.45), a ceiling never raised to pass
+    const plainMax = Math.max(...plain.map((w) => w.svgDrawnScreens.value));
+    expect(s.svgDrawnScreens).toBeGreaterThanOrEqual(plainMax);
+    expect(s.svgDrawnScreens).toBeLessThanOrEqual(Math.ceil(plainMax * 1.1 * 100) / 100);
     expect(s.svgDrawnScreens).toBe(1.4);
     // G8L-06: one shared pathViews ceiling, so the lowest of the qualities' level 12 worst plus 10 %: standard's
     const capOf = (ws: typeof worst) =>
       Math.ceil(Math.max(...ws.map((w) => w.pathViews.value)) * 1.1);
     expect(r.pathViews).toBe(Math.min(capOf(worst), capOf(plain)));
-    expect(r.pathViews).toBe(63); // G8L-26: 59 -> 63, min(ceil(59 x 1.1), ceil(57 x 1.1))
-    expect(r.svgDrawnScreens).toBe(
-      Math.ceil(Math.max(...worst.map((w) => w.svgDrawnScreens.value)) * 1.1 * 100) / 100,
-    );
+    expect(r.pathViews).toBe(165); // min(ceil(150 x 1.1), ceil(150 x 1.1)), the coins counted (was 63: 59 and 57 x 1.1)
+    const richMax = Math.max(...worst.map((w) => w.svgDrawnScreens.value));
+    expect(r.svgDrawnScreens).toBeGreaterThanOrEqual(richMax);
+    expect(r.svgDrawnScreens).toBeLessThanOrEqual(Math.ceil(richMax * 1.1 * 100) / 100);
   });
 });
 
@@ -1014,25 +1090,45 @@ describe("budget, effects seated per quality level", () => {
       const seats = seatsAt(scene, q);
       expect(seats.length).toBeGreaterThan(0);
       const effectsOn = seats;
-      const quiet = run(scene, q, planOf());
-      const r = run(scene, q, planOf({ effectsOn }));
+      // the effects are costed in the scene's own light, as the app mounts them
+      const at = (plan: WavePlan) =>
+        budget(scene, plan, q, { ...fairphone(scene), light: "night" }, content);
+      const quiet = at(planOf());
+      const r = at(planOf({ effectsOn }));
       const byId = new Map(
         all(scene).flatMap((e) => (e.traits.effects ?? []).map((c) => [c.id, c] as const)),
       );
-      // a shimmer seat shares one host per preset; a rig (G8L-25) has an animated host per moving part and its burst,
-      // every other seat one (G8L-28: effectCost, what BuildingEffects mounts)
-      const keys = new Set(
-        seats.map((x) => (x.kind === "shimmer" ? `s:${byId.get(x.id ?? "")?.use}` : x.id)),
+      // a shimmer seat shares one host per preset; every other seat is what BuildingEffects mounts (G8L-28: effectCost):
+      // a rig (G8L-25) an animated host per moving part and its burst, a glow only where its preset lights, a particle
+      // only where it has a look at night
+      const presets = content.effectsConfig() as Record<string, EffectsContent | undefined>;
+      const sheets = content.effectSheetsConfig() as Record<
+        string,
+        Partial<Record<"day" | "night", unknown>> | undefined
+      >;
+      const keys = new Map(
+        seats.map(
+          (x) => [x.kind === "shimmer" ? `s:${byId.get(x.id ?? "")?.use}` : x.id, x] as const,
+        ),
       );
-      const rigs = seats.filter((x) => x.kind === "rig");
-      const hosts =
-        [...keys].length -
-        rigs.length +
-        rigs.reduce((n, x) => n + (byId.get(x.id ?? "")?.hosts ?? 0), 0);
+      const hosts = [...keys.values()].reduce((n, x) => {
+        const c = byId.get(x.id ?? "");
+        assert(c);
+        const preset = presets[c.use];
+        const art = preset?.kind === "particles" ? preset.art : undefined;
+        return (
+          n +
+          effectCost(c, preset, "night", art !== undefined && !!sheets[art]?.night).animatedHosts
+        );
+      }, 0);
+      expect(hosts).toBeGreaterThan(0);
       expect(
         seats.every((x) => x.kind === "rig" || EFFECT_RENDER_COSTS[x.kind].animatedHosts === 1),
       ).toBe(true);
-      expect(seats.filter((x) => x.family === "water").length).toBeGreaterThan(2);
+      // the vector shimmers are parked (PARKED.effects, parked.ts): the water family seats nothing, the seats are the
+      // buildings' own
+      expect(seats.filter((x) => x.family === "water")).toEqual([]);
+      expect(seats.length).toBeGreaterThan(2);
       const distinct = new Set(seats.map((x) => x.family)).size;
       expect(r.lines.familiesAtOnce.value).toBe(distinct);
       expect(distinct).toBeLessThanOrEqual(content.mapMeta.quality[q].familiesAtOnce);

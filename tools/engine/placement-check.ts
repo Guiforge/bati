@@ -58,7 +58,6 @@ export const SHADOW_EXCEPTIONS: { code: BuildingCode; stage: string; other: stri
   { code: "castle_wall", stage: "solid", other: "decor:rochers_a@18,10" },
   { code: "castle_wall", stage: "grand", other: "decor:rochers_a@18,10" },
   { code: "castle_wall", stage: "legendary", other: "decor:rochers_a@18,10" },
-  { code: "castle_wall", stage: "mythic", other: "decor:rochers_a@18,10" },
 ];
 
 /** The canvas, the silhouette masks of each stage and the export's named points, from the building folder's masks.json (written by integrate.py). */

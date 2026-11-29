@@ -32,6 +32,7 @@ import {
   GLOW_STOPS,
   liftFilter,
   liftLook,
+  liveZoom,
   MARKER_ASPECT,
   MARKER_BOB_DP,
   MARKER_GAP_DP,
@@ -95,7 +96,7 @@ function Marker({
 }) {
   const { x, y, w, h } = finitePose(entity, "Overlay");
   const style = useAnimatedStyle(() => {
-    const z = camera?.get().zoom ?? 1;
+    const z = liveZoom(camera?.get().zoom);
     const s = swell(t.get());
     return {
       transform: [
@@ -249,12 +250,14 @@ function Plaque({
     const c = camera?.get();
     // the map point at the camera's middle is on the area's middle (VillageMap's transform)
     const o =
-      c && under ? underTitle(c.zoom * (y + h - c.y) + under.h / 2, under.h, under.scrim) : 1;
+      c && under
+        ? underTitle(liveZoom(c.zoom) * (y + h - c.y) + under.h / 2, under.h, under.scrim)
+        : 1;
     return { opacity: o };
   });
   // one animated style a coin, not a tick: the ticks go as a group under ticksShown's size
   const tickStyle = useAnimatedStyle(() => ({
-    opacity: ticksShown((camera?.get().zoom ?? 1) * w) ? 1 : 0,
+    opacity: ticksShown(liveZoom(camera?.get().zoom) * w) ? 1 : 0,
   }));
   const mark = entity.traits.mark;
   if (!mark) return null;
@@ -311,7 +314,7 @@ function Medal({
 }) {
   const { x, y, w, h } = finitePose(entity, "Overlay");
   const style = useAnimatedStyle(() => {
-    const z = camera?.get().zoom ?? 1;
+    const z = liveZoom(camera?.get().zoom);
     return { opacity: medalFade(z, opening, reduced), transform: [{ scale: 1 / z }] };
   });
   const mark = entity.traits.mark;
@@ -613,7 +616,7 @@ export function Overlay({
   const chosen = selection && scene.layers.objects.find((o) => o.id === selection.id);
   // G8L-64 pass 2: every rank coin in one host whose opacity follows the zoom, so a pinch costs one animated style
   const fade = useAnimatedStyle(() => ({
-    opacity: plaqueFade(camera?.get().zoom ?? 1, opening, reduced),
+    opacity: plaqueFade(liveZoom(camera?.get().zoom), opening, reduced),
   }));
   const plaques = scene.layers.overlay.filter((e) => e.slot[0]?.visual === "plaque");
   return (

@@ -11,11 +11,11 @@ import * as app from "@/content/village/generated/index.app";
 import * as dev from "@/content/village/generated/index.dev";
 import * as node from "@/content/village/generated/index.node";
 import { project, unproject } from "@/src/engine/core/projection";
+import { bodyVisualOf } from "@/src/engine/scene/art";
 import type { Entity } from "@/src/engine/scene/types";
 import {
   type BakedSkirt,
   bakeSkirt,
-  CAST_LIGHT,
   generateSkirtModules,
   POOL_LIGHT,
   SKIRTS_DIR,
@@ -24,6 +24,7 @@ import {
   skirtsToBake,
   withSkirtProvenance,
   YARD_LAY,
+  YARD_PAVED,
   yardRaster,
   yardsOf,
 } from "@/tools/engine/generate-skirts";
@@ -63,15 +64,14 @@ const hex = (name: string) => {
 };
 
 describe("what is baked", () => {
-  test("skirtsToBake is every skirt id of level 12, once", () => {
-    const ids = skirtsToBake().map((e) => e.id);
-    expect([...ids].sort()).toEqual(
-      skirtsOf12()
-        .map((e) => e.id)
-        .sort(),
-    );
-    expect(ids.length).toBe(21);
-    expect(new Set(ids).size).toBe(21);
+  // G8L-41: one image per skirt and stage, its cast shadow baked in (the visual is `<id>#<stage>`): every skirt id of
+  // level 12 is baked, once for each stage the app can draw (110 in all), and each visual once
+  test("skirtsToBake is every skirt id of level 12, once for each stage", () => {
+    const baked = skirtsToBake();
+    expect(new Set(baked.map((e) => e.id))).toEqual(new Set(skirtsOf12().map((e) => e.id)));
+    const visuals = baked.map((e) => bodyVisualOf(e));
+    expect(visuals.length).toBe(110);
+    expect(new Set(visuals).size).toBe(110);
   });
 });
 
@@ -96,9 +96,11 @@ describe("one skirt's raster", () => {
     for (const e of skirtsToBake()) {
       const y = yards[e.configId];
       assert(y, `no yard for ${e.configId}`);
+      // the yard's own corner: where its building stood when it was painted (the keep's, G8L-68, moved since; the
+      // engine lays a yard by its building's corner, which the next test holds)
       const [cx, cy] = project([
-        e.footprint.corner[0] + e.footprint.size[0] / 2,
-        e.footprint.corner[1] + e.footprint.size[1] / 2,
+        y.corner[0] + e.footprint.size[0] / 2,
+        y.corner[1] + e.footprint.size[1] / 2,
       ]);
       expect([cx > y.box.x, cx < y.box.x + y.box.w, cy > y.box.y, cy < y.box.y + y.box.h]).toEqual([
         true,
@@ -114,13 +116,17 @@ describe("one skirt's raster", () => {
     () => {
       // G8L-16: the yard is placed by its building's footprint corner, not by the map box it was painted over
       for (const e of skirtsToBake()) {
+        // a stage YARD_PAVED names lays no yard (the mythic campfire's brazier stands on its own flagstones)
+        if (YARD_PAVED[e.configId]?.includes((bodyVisualOf(e) ?? "").split("#")[1] ?? "")) continue;
         const [w, h] = [Math.ceil(e.pose.w * K), Math.ceil(e.pose.h * K)];
         const r = yardRaster(e, w, h, K);
         // a moved building whose yard stayed at the old map box had an empty skirt (engine-png-skirt on wave4)
         const painted = Array.from({ length: w * h }, (_, n) => r.data[n * 4 + 3] ?? 0).filter(
           (v) => v > 0,
         ).length;
-        expect([e.configId, painted > (w * h) / 10]).toEqual([e.configId, true]);
+        // G8L-41: the pose also holds the building's cast shadow, so a yard is a small share of it (0.8 % for the
+        // wizard tower): the test is that it is not empty, as a yard left at its old map box would be
+        expect([e.configId, painted > (w * h) / 200]).toEqual([e.configId, true]);
       }
     },
   );
@@ -131,13 +137,13 @@ describe("one skirt's raster", () => {
       const e = entity();
       const r = bakeSkirt(e, "day").raster;
       const alphas = Array.from({ length: r.w * r.h }, (_, n) => r.data[n * 4 + 3] ?? 0);
-      expect(Math.max(...alphas)).toBe(Math.round(YARD_LAY.opacity * 255));
+      expect(alphas.reduce((m, a) => Math.max(m, a), 0)).toBe(Math.round(YARD_LAY.opacity * 255));
       expect(borderAlphas(r).filter((a) => a > 0)).toEqual([]);
     },
   );
 
   withRender(
-    "by night is the yard through the night grade, with a warm light cast only in front of the footprint",
+    "by night is the yard through the night grade, lit by the scene's lights, warm in front of the footprint",
     () => {
       const e = entity();
       const w = Math.ceil(e.pose.w * K);
@@ -147,7 +153,9 @@ describe("one skirt's raster", () => {
       const night = bakeSkirt(e, "night").raster;
       const [cx, cy] = e.footprint.corner;
       const [sx, sy] = e.footprint.size;
-      // where the night is warmer than the graded yard alone: some in front, none behind the back sides
+      // where the night is warmer than the graded yard alone. G8L-79: the yard takes every light of the max night scene
+      // that lights the ground under it, its neighbours' included, so a warm patch may lie behind the footprint too;
+      // what the footprint's own light adds is the part in front of it
       const warm = Array.from({ length: w * h }, (_, n) => n).filter((n) => {
         const i = n * 4;
         return (
@@ -158,22 +166,10 @@ describe("one skirt's raster", () => {
       const grid = warm.map((n) =>
         unproject([e.pose.x + ((n % w) + 0.5) / K, e.pose.y + (Math.floor(n / w) + 0.5) / K]),
       );
-      // behind = past a back face (gx = cx or gy = cy) and out of the light's reach under the front faces
-      const u = CAST_LIGHT.under + 0.05;
-      expect(
-        grid.filter(
-          ([gx, gy]) =>
-            (gx < cx - 0.05 && gy < cy + sy - u) || (gy < cy - 0.05 && gx < cx + sx - u),
-        ),
-      ).toEqual([]);
       const lit = grid.filter(([gx, gy]) => gx > cx + sx || gy > cy + sy).length;
       expect(lit).toBeGreaterThan(50);
-      // the light only lightens the yard: never a pixel the yard leaves transparent, never the image's border
-      expect(
-        Array.from({ length: w * h }, (_, n) => n).filter(
-          (n) => (graded.data[n * 4 + 3] ?? 0) === 0 && (night.data[n * 4 + 3] ?? 0) > 0,
-        ),
-      ).toEqual([]);
+      // never on the image's border. (G8L-41 bakes the building's cast shadow into the same image, so pixels past the
+      // yard are no longer transparent: that is no longer held here)
       expect(borderAlphas(night).filter((a) => a > 0)).toEqual([]);
     },
   );
@@ -199,14 +195,15 @@ describe("one skirt's raster", () => {
 describe("the committed content", () => {
   test("skirtsConfig names a day and a night webp for every skirt of level 12, ceil(pose * 2) pixels each", () => {
     const config = skirtsConfig();
+    // G8L-41: keyed by visual (`<id>#<stage>`): one entry for every stage skirtsToBake bakes, level 12's among them
     expect(Object.keys(config).sort()).toEqual(
-      skirtsOf12()
-        .map((e) => e.id)
+      skirtsToBake()
+        .map((e) => bodyVisualOf(e) ?? e.id)
         .sort(),
     );
     for (const e of skirtsOf12())
       for (const light of ["day", "night"] as const) {
-        const img = config[e.id]?.[light];
+        const img = config[bodyVisualOf(e) ?? e.id]?.[light];
         expect(img?.key).toMatch(new RegExp(`^${SKIRTS_DIR}/[0-9a-f]{16}\\.webp$`));
         expect(existsSync(join(ROOT, img?.key ?? "missing"))).toBe(true);
         expect([img?.w, img?.h]).toEqual([Math.ceil(e.pose.w * K), Math.ceil(e.pose.h * K)]);
@@ -230,11 +227,7 @@ describe("the committed content", () => {
     (_n, index) => {
       const config = skirtsConfig();
       const table = artSkirts(index);
-      expect(Object.keys(table).sort()).toEqual(
-        skirtsOf12()
-          .map((e) => e.id)
-          .sort(),
-      );
+      expect(Object.keys(table).sort()).toEqual(Object.keys(config).sort());
       for (const [id, row] of Object.entries(config))
         for (const light of ["day", "night"] as const) {
           const got = table[id]?.[light];

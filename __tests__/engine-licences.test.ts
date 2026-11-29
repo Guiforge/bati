@@ -6,7 +6,7 @@ import { join } from "node:path";
 import { providerOf, readFolders } from "@/tools/engine/provenance";
 import { validateContent } from "@/tools/engine/validate";
 
-type Ledger = Parameters<typeof providerOf>[1];
+type Ledger = Record<string, Parameters<typeof providerOf>[1][string] & { how?: string }>;
 type Licences = { providers: Record<string, { match: string; licence: string }> };
 
 const L: Licences = {
@@ -109,9 +109,24 @@ describe("the shipped ledger", () => {
     expect(accessoires.filter((k) => providerOf(k, ledger, licences) !== "openai")).toEqual([]);
   });
 
-  test("every building image resolves to bfl", () => {
+  // G8L-54 to 67, 85 and 95 repainted some stages with gpt-image (OpenAI): the day painting's `how` names
+  // its round, its night is rebuilt offline from it. Every other building image is FLUX.
+  test("every building image resolves to bfl, or to openai with its G8L round named", () => {
     const keys = isoKeys.filter((k) => building.test(k));
-    expect(keys.filter((k) => providerOf(k, ledger, licences) !== "bfl")).toEqual([]);
+    const other = keys.filter((k) => providerOf(k, ledger, licences) !== "bfl");
+    expect(other.filter((k) => providerOf(k, ledger, licences) !== "openai")).toEqual([]);
+    expect(other.length).toBeGreaterThan(0);
+    const unnamed = other.filter(
+      (k) => !/^G8L-\d+|rebuilt offline from the shipped day/.test(ledger[k]?.how ?? ""),
+    );
+    expect(unnamed).toEqual([]);
+  });
+
+  test("a lit rampart piece derives from the rampart's licensed painting", () => {
+    const lit = isoKeys.filter((k) => k.startsWith("content/village/generated/lit/rampart/"));
+    expect(lit.length).toBeGreaterThan(0);
+    const roots = lit.map((k) => [ledger[k]?.derived_from ?? []].flat()[0] ?? "");
+    expect(roots.filter((r) => providerOf(r, ledger, licences) === null)).toEqual([]);
   });
 
   test("every provider is named in LICENSE and used by a shipped image", () => {

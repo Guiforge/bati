@@ -105,7 +105,7 @@ const ambianceRow = (role: string): RenderCost => {
 // A lone image (costs.ts isLoneImage) is its own host when its first slot part has art in this light.
 const entityCosts = (e: Entity, content: Content, light: "day" | "night"): RenderCost[] => {
   if (e.kind === "ambiance") return [ambianceRow(e.configId)];
-  if (e.kind === "overlay") return [overlayCost(e)];
+  if (e.kind === "overlay") return [overlayCost(e, light)];
   const first = e.slot[0];
   return [
     kindCost(e, first !== undefined && artOf(e, first.visual, content, light) !== undefined),

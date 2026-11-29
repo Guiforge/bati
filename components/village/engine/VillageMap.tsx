@@ -433,8 +433,10 @@ export function VillageMap({
     live.current = { cam, scene, area, frame };
   });
   const opening = frame.zoom;
+  // the shared value alone is captured: `cam` also holds the camera's plain functions, which a worklet must not carry
+  const liveCamera = cam.camera;
   useAnimatedReaction(
-    () => walking(cam.camera.get().zoom, opening),
+    () => walking(liveCamera.get().zoom, opening),
     (now, before) => {
       if (onWalk && now !== before) scheduleOnRN(onWalk, now);
     },

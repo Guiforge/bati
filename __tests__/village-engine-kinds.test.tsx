@@ -12,6 +12,7 @@ import { Prop } from "@/components/village/engine/kinds/Prop";
 import { Statue } from "@/components/village/engine/kinds/Statue";
 import { Water } from "@/components/village/engine/kinds/Water";
 import { rawColors } from "@/constants/rawColors";
+import { bodyVisualOf } from "@/src/engine/scene/art";
 import { composeScene } from "@/src/engine/scene/compose";
 import { isLoneImage } from "@/src/engine/scene/costs";
 import { decodeSize } from "@/src/engine/scene/decode";
@@ -75,7 +76,7 @@ describe("kind table", () => {
     assert(skirt);
     const skirts = (content.art as unknown as { skirts: Record<string, { day: Img } | undefined> })
       .skirts;
-    const day = skirts[skirt.id]?.day;
+    const day = skirts[bodyVisualOf(skirt) ?? ""]?.day;
     assert(day);
     await render(<Skirt entity={skirt} light="day" hidden={false} />);
     const host = screen.getByTestId(skirt.id);
@@ -408,7 +409,7 @@ describe("contact shadow of a rest figure", () => {
   };
 
   // G8L-19c: a soft disc (SOFT_CONTACT) centred in the box and squashed to it, never a hard ellipse
-  test("traits.contact draws a testID shadow View, a soft disc centred in the box relative to the pose, in isoShadowVeil", async () => {
+  test("traits.contact draws a testID shadow View, a soft disc centred in the box relative to the pose, in isoOmbrePortee", async () => {
     const e = figure();
     const contact = { x: e.pose.x + 3, y: e.pose.y + 5, w: 20, h: 8 };
     await render(<Actor entity={{ ...e, traits: { contact } }} light="day" hidden={false} />);
@@ -419,10 +420,10 @@ describe("contact shadow of a rest figure", () => {
       width: 10,
       height: 10,
       borderRadius: 5,
-      backgroundColor: rawColors.isoShadowVeil,
+      backgroundColor: rawColors.isoOmbrePortee, // G8L-41: a figure's shadow is the baked cast shadows' slate
       transform: [{ scaleY: 0.4 }],
     });
-    expect(String(style.boxShadow)).toContain(rawColors.isoShadowVeil);
+    expect(String(style.boxShadow)).toContain(rawColors.isoOmbrePortee);
   });
 
   test("the shadow precedes the body image in the host", async () => {

@@ -151,39 +151,16 @@ describe("VillageMap layers", () => {
     },
   );
 
-  test("the painted forest mounts only with its flag, the layer host always mounts", async () => {
+  // FOREST_FROM is 13: the painted forest waits for the levels past the twelve, so its layer host mounts empty through 12
+  test("the painted forest layer host always mounts, and holds no tree through level 12", async () => {
     mockProduction.on = true;
-    const on = input(12);
-    const forest = compose(on).layers.paintedForest;
-    expect(forest.length).toBeGreaterThan(0);
-    await render(<VillageMap input={on} />);
-    expect(entityIds(byId("layer-paintedForest"))).toEqual(forest.map((e) => e.id));
-    await screen.unmount();
-    const off = { ...on, layers: { ...on.layers, paintedForest: false } };
-    await render(<VillageMap input={off} />);
-    expect(entityIds(byId("layer-paintedForest"))).toEqual([]);
-  });
-
-  test("a forest tree once mounted stays mounted as the village level rises", async () => {
-    mockProduction.on = true;
-    const { rerender } = await render(<VillageMap input={input(1)} />);
-    const seen = new Set(entityIds(byId("layer-paintedForest")));
-    let dropped = 0;
-    for (let n = 2; n <= 12; n++) {
-      const now = new Set(compose(input(n)).layers.paintedForest.map((e) => e.id));
-      for (const id of seen) if (!now.has(id)) dropped++;
-      await rerender(<VillageMap input={input(n)} />);
-      const mountedIds = entityIds(byId("layer-paintedForest"));
-      for (const id of seen) {
-        expect(mountedIds).toContain(id);
-        // a dropped tree stops drawing; a current one draws
-        const display = StyleSheet.flatten(entityHost(id).props.style)?.display;
-        expect(display === "none").toBe(!now.has(id));
-      }
-      for (const id of now) seen.add(id);
+    for (const n of [1, 12]) {
+      const on = input(n);
+      expect(compose(on).layers.paintedForest).toEqual([]);
+      await render(<VillageMap input={on} />);
+      expect(entityIds(byId("layer-paintedForest"))).toEqual([]);
+      await screen.unmount();
     }
-    // the scene does drop trees between levels, so this test proves the layer holds them
-    expect(dropped).toBeGreaterThan(0);
   });
 
   test("cloud shadows mount by day at rich quality and not at night", async () => {
@@ -199,10 +176,14 @@ describe("VillageMap layers", () => {
     expect(ids(byId("layer-cloudShadows"))).toEqual([]);
   });
 
-  test("layer-air and layer-overlay have no children", async () => {
+  test("layer-air has no children and layer-overlay holds the plaques and medals only", async () => {
     await render(<VillageMap input={input(6)} />);
     expect(byId("layer-air").children).toEqual([]);
-    expect(byId("layer-overlay").children).toEqual([]);
+    // G8L-93: the rank plaques of a map (one group host) and its medals stand in the overlay layer; nothing else does
+    const overlay = ids(byId("layer-overlay"));
+    expect(overlay.length).toBeGreaterThan(0);
+    const known = (id: string) => id === "overlay/plaques" || /\/(plaque|medal)$/.test(id);
+    expect(overlay.filter((id) => !known(id))).toEqual([]);
   });
 
   test("the vignette and wash cost two host views each (in the bounds and beyond), no band is drawn and no rays row is left", async () => {

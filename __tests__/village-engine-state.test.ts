@@ -226,6 +226,11 @@ describe("village engine state", () => {
   });
 
   test("buildingDefinitions and the generated content name the same buildings", () => {
-    expect(Object.keys(buildingDefinitions).sort()).toEqual([...content.buildingIds].sort());
+    // the keep and the monument are crowns the engine draws (G8L-35), not buildings a hero can raise
+    const crowned = content.buildingIds.filter((id) => content.buildingOf(id).crowns.length > 0);
+    expect(crowned.sort()).toEqual(["keep", "monument"]);
+    expect(Object.keys(buildingDefinitions).sort()).toEqual(
+      content.buildingIds.filter((id) => !crowned.includes(id)).sort(),
+    );
   });
 });

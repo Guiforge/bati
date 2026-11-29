@@ -539,7 +539,8 @@ describe("VillageMap rank beat", () => {
         !String(i.props.testID).endsWith(":old") &&
         !String(i.props.testID).endsWith("/body"),
     );
-    expect(painted.length).toBe(2);
+    // the stage changes at rank 9 (G8L-77b): one part stays painted, the gag, and the teaser that changes is inked
+    expect(painted.length).toBe(1);
     expect(copies.length).toBe(1);
   });
 

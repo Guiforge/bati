@@ -105,6 +105,17 @@ function checkLadder(o: Obj, at: string, err: Err): void {
   }
 }
 
+/** The paintings the engine bakes a shipped image from (trophy-light, G8L-40): the lit copy ships, its source file only feeds the bake. */
+function bakeSources(keys: ReadonlySet<string>, ledger: AssetInput["ledger"]): Set<string> {
+  const sources = new Set<string>();
+  for (const k of keys) {
+    const entry = ledger[k];
+    if (entry?.provider === "engine" && Array.isArray(entry.derived_from))
+      for (const f of entry.derived_from) sources.add(f);
+  }
+  return sources;
+}
+
 export function checkAssets(input: AssetInput): ContentError[] {
   const errors: ContentError[] = [];
   const err: Err = (path, expected, found) => errors.push({ path, expected, found });
@@ -121,8 +132,9 @@ export function checkAssets(input: AssetInput): ContentError[] {
   });
   for (const k of new Set([...input.devRequires, ...input.appRequires]))
     if (!input.exists(k)) err("requires", image, k);
+  const sources = bakeSources(keys, input.ledger);
   for (const f of input.files)
-    if (!keys.has(f) && !input.devRequires.includes(f))
+    if (!keys.has(f) && !sources.has(f) && !input.devRequires.includes(f))
       err("orphans", "an image named by content", f);
   for (const k of input.appRequires)
     if (providerOf(k, input.ledger, input.licences) === null)

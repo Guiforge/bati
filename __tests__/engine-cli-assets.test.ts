@@ -58,6 +58,16 @@ describe("checkAssets", () => {
     ]);
   });
 
+  test("a painting an engine entry derives from is a bake source, not an orphan", () => {
+    const source = "content/village/buildings/farm/solid.jour.webp";
+    const ledger = {
+      [A]: { model: "gpt-image-1" },
+      [B]: { model: "gpt-image-2" },
+      [C]: { provider: "engine", derived_from: [source] },
+    };
+    expect(only({ files: [A, B, C, source], ledger, appRequires: [A, B] })).toEqual([]);
+  });
+
   test("an anchor outside the canvas is reported with the bound", () => {
     const index = { decor: { tree: { day: img(C), anchor: [11, 4] } } };
     expect(only({ index, appRequires: [C], files: [C] })).toEqual([
@@ -337,6 +347,7 @@ describe("readAssetInput", () => {
   test("walks the skirts of the node index so each skirt image is checked to exist", () => {
     const { index } = readAssetInput();
     const skirts = (index as { skirts?: Record<string, unknown> }).skirts;
-    expect(Object.keys(skirts ?? {}).length).toBe(21);
+    // one skirt per building stage and trophy piece (21 at the first bake, 110 once every stage got its own yard)
+    expect(Object.keys(skirts ?? {}).length).toBe(110);
   });
 });

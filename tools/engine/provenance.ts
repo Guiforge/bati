@@ -24,7 +24,10 @@ function engineMade(key: string, e: Entry | undefined): boolean {
     key.startsWith(ENGINE_GENERATORS[e.model ?? ""] ?? "\0") &&
     from.length > 0 &&
     from.every(
-      (f) => f.startsWith("content/village/") && !f.startsWith("content/village/generated/"),
+      (f) =>
+        // the rampart's paintings still live in assets/, licensed there (the ledger holds their provider)
+        (f.startsWith("content/village/") && !f.startsWith("content/village/generated/")) ||
+        f.startsWith("assets/images/village/iso/rempart/"),
     )
   );
 }

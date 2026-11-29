@@ -16,6 +16,7 @@ import {
   scaleAt,
 } from "../runtime/moment";
 import { flare } from "../runtime/pulse";
+import { probeOn } from "../runtime/villageRuntime";
 import { paintedPart, RestLevelContext, useDecodeLevel } from "./art";
 import { MapImage as Image } from "./MapImage";
 
@@ -204,7 +205,9 @@ export function MomentLights({ entity, t }: { entity: Entity; t: SharedValue<num
           height: LIGHTS_SIZE,
           borderRadius: LIGHTS_SIZE / 2,
           backgroundColor: rawColors[LIGHT_TOKEN],
-          boxShadow: `0 0 ${MOMENT_LIGHT.blur}px ${MOMENT_LIGHT.spread}px ${rawColors[LIGHT_TOKEN]}`,
+          ...(!probeOn("noshadow") && {
+            boxShadow: `0 0 ${MOMENT_LIGHT.blur}px ${MOMENT_LIGHT.spread}px ${rawColors[LIGHT_TOKEN]}`,
+          }),
         },
         lights,
       ]}

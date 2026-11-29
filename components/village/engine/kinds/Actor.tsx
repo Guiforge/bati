@@ -31,6 +31,7 @@ import * as content from "../content";
 import { useLoadReport } from "../dev/loads";
 import {
   type Facing,
+  probeOn,
   ReducedMotionContext,
   releaseActor,
   useFacing,
@@ -266,9 +267,10 @@ export function PlanActor({
           height: pose?.h ?? 0,
           // an animal clips its sheet in its own wrapper, so its shadow can spill below the feet
           overflow: actor.kind === "air" ? "hidden" : "visible",
-          ...(nightFigure(kind as Entity, light) && {
-            filter: `brightness(${NIGHT_FIGURE_BRIGHTNESS})`,
-          }),
+          ...(!probeOn("nofilter") &&
+            nightFigure(kind as Entity, light) && {
+              filter: `brightness(${NIGHT_FIGURE_BRIGHTNESS})`,
+            }),
         },
         style,
       ]}

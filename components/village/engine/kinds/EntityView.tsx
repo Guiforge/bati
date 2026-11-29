@@ -15,6 +15,7 @@ import { isLoneImage } from "@/src/engine/scene/costs";
 import type { Entity, SlotPart } from "@/src/engine/scene/types";
 import { reportError } from "@/src/reportError";
 import { useLoadReport } from "../dev/loads";
+import { probeOn } from "../runtime/villageRuntime";
 import { paintedPart, RestLevelContext, type Source, useDecodeLevel } from "./art";
 import { DoorsContext } from "./doors";
 import type { EntityViewProps } from "./index";
@@ -99,7 +100,9 @@ export function ContactShadow({
         borderRadius: core / 2,
         backgroundColor: colour,
         opacity: figureShadowAlpha(light),
-        boxShadow: `0 0 ${box.w * SOFT_CONTACT.blur}px ${box.w * SOFT_CONTACT.spread}px ${colour}`,
+        ...(!probeOn("noshadow") && {
+          boxShadow: `0 0 ${box.w * SOFT_CONTACT.blur}px ${box.w * SOFT_CONTACT.spread}px ${colour}`,
+        }),
         transform: [{ scaleY: box.h / Math.max(1e-6, box.w) }],
       }}
     />
@@ -183,7 +186,8 @@ export function EntityView({
     top: y,
     width: w,
     height: h,
-    ...(nightFigure(entity, light) && { filter: `brightness(${NIGHT_FIGURE_BRIGHTNESS})` }),
+    ...(!probeOn("nofilter") &&
+      nightFigure(entity, light) && { filter: `brightness(${NIGHT_FIGURE_BRIGHTNESS})` }),
   } as const;
   const hostStyle = hidden ? [style, { display: "none" as const }] : style;
   const inner = (

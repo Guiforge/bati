@@ -1,9 +1,10 @@
 #!/usr/bin/env bash
+# Optional 2nd arg is appended to the route (e.g. &probe=noshadow).
 # Max zoom on the Fairphone: cold open at zoom=max (dev-iso seeds the camera), 20 s, then 6 pans.
 set -u
-O=$1; A() { adb -s 0c7eca63 "$@"; }; P=com.guiforge.bati.perf
+O=$1; X=${2:-}; A() { adb -s 0c7eca63 "$@"; }; P=com.guiforge.bati.perf
 A shell am force-stop $P; A logcat -c
-A shell am start -W -a android.intent.action.VIEW -d "'bati://dev-iso?nu=1&palier=12&ambiance=nuit&quality=rich&zoom=max'" $P > $O/am.txt
+A shell am start -W -a android.intent.action.VIEW -d "'bati://dev-iso?nu=1&palier=12&ambiance=nuit&quality=rich&zoom=max$X'" $P > $O/am.txt
 sleep 20
 A shell dumpsys gfxinfo $P framestats > $O/open-gfxinfo.txt
 A shell dumpsys meminfo $P > $O/open-meminfo.txt

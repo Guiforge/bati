@@ -37,6 +37,8 @@ import { bandAt, lightOf } from "@/src/village/light";
  * - `quality`: `rich` (default), `standard` or `lite`.
  * - `zoom`: a camera zoom, or `max` for the last zoom step; the map opens there, centred on the scene,
  *   instead of the opening framing (perf.sh's pan-max: adb cannot pinch).
+ * - `probe`: comma list of measurement switches, off by default: `noshadow` (no blurred boxShadow on map hosts),
+ *   `nofilter` (no CSS filter on night figures), `nofar` (far set off, every host decodes at the level).
  */
 export type DevIsoParams = Partial<
   Record<
@@ -51,7 +53,8 @@ export type DevIsoParams = Partial<
     | "dump"
     | "hide"
     | "quality"
-    | "zoom",
+    | "zoom"
+    | "probe",
     string
   >
 >;
@@ -142,6 +145,7 @@ function DevIso({ params }: { params: DevIsoParams }) {
   const input = devSceneInput({ ...params, palier: level }, { now, dayOnly: JOUR_SEUL });
   // Seeded once before the map mounts: useCamera starts from villageRuntime.camera (clamped) when set.
   useState(() => {
+    villageRuntime.probe = new Set((params.probe ?? "").split(",").filter(Boolean));
     const steps = content.mapMeta.zoom.steps;
     const zoom = params.zoom === "max" ? steps[steps.length - 1] : Number(params.zoom);
     if (params.zoom === undefined || zoom === undefined || !(zoom > 0)) return;

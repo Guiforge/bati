@@ -5,6 +5,7 @@ import { coordAt } from "@/src/engine/behaviour/plan";
 import { FIREFLY_DOT, isFirefly, LIGHT_TOKEN } from "@/src/engine/lighting/lights";
 import { PlanActor } from "../kinds/Actor";
 import { animalFrameOf } from "../kinds/art";
+import { probeOn } from "../runtime/villageRuntime";
 
 /** The app's side of the firefly rule: an animal sheet with a painting in this light. */
 const appHasArt = (configId: string, light: "day" | "night") =>
@@ -34,7 +35,9 @@ function Dot({ actor, startMs, t }: { actor: WaveActor; startMs: number; t: Shar
           height: FIREFLY_DOT.size,
           borderRadius: FIREFLY_DOT.size / 2,
           backgroundColor: rawColors[LIGHT_TOKEN],
-          boxShadow: `0 0 ${FIREFLY_DOT.blur}px ${FIREFLY_DOT.spread}px ${rawColors[LIGHT_TOKEN]}`,
+          ...(!probeOn("noshadow") && {
+            boxShadow: `0 0 ${FIREFLY_DOT.blur}px ${FIREFLY_DOT.spread}px ${rawColors[LIGHT_TOKEN]}`,
+          }),
         },
         style,
       ]}

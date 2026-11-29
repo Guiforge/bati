@@ -5,6 +5,7 @@ import type { WaveSegment } from "@/src/engine/behaviour/plan";
 import { activeSegment } from "@/src/engine/behaviour/plan";
 import { DOOR_GLOW, LIGHT_TOKEN } from "@/src/engine/lighting/lights";
 import type { Entity } from "@/src/engine/scene/types";
+import { probeOn } from "../runtime/villageRuntime";
 import { type Doors, DoorsContext } from "./doors";
 
 function Glow({
@@ -38,7 +39,9 @@ function Glow({
           height: DOOR_GLOW.size,
           borderRadius: DOOR_GLOW.size / 2,
           backgroundColor: rawColors[LIGHT_TOKEN],
-          boxShadow: `0 0 ${DOOR_GLOW.blur}px ${DOOR_GLOW.spread}px ${rawColors[LIGHT_TOKEN]}`,
+          ...(!probeOn("noshadow") && {
+            boxShadow: `0 0 ${DOOR_GLOW.blur}px ${DOOR_GLOW.spread}px ${rawColors[LIGHT_TOKEN]}`,
+          }),
         },
         style,
       ]}

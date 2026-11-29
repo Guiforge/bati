@@ -85,7 +85,12 @@ import { bodyTop, type LevelChange, useLevelRitual, useRankStarts } from "./runt
 import { useScenes } from "./runtime/useScene";
 import { useVillageSound } from "./runtime/useVillageSound";
 import { useHeldInput, useWave } from "./runtime/useWave";
-import { releaseActor, resetVillageRuntime, villageRuntime } from "./runtime/villageRuntime";
+import {
+  probeOn,
+  releaseActor,
+  resetVillageRuntime,
+  villageRuntime,
+} from "./runtime/villageRuntime";
 
 // Omitted `life` means not focused: the clock never starts.
 const OFF: ClockModes = { focused: false, reducedMotion: false, fige: false, e2e: false };
@@ -112,7 +117,7 @@ function farIds(
   // unmeasured: the window frame stands in, as it does for the level
   const rest = pre?.frame ?? restCamera;
   const area = pre?.area ?? measured;
-  if (level < 2 || area.w <= 0) return null;
+  if (level < 2 || area.w <= 0 || probeOn("nofar")) return null;
   const near = visibleSet(scene, rest, area, 0.125);
   const far = new Set<string>();
   for (const layer of Object.values(scene.layers))

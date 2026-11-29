@@ -25,6 +25,8 @@ type Runtime = {
   plan: WavePlan | null;
   drawnInput: SceneInput | null;
   openQuality: QualityLevel | null;
+  /** Dev-only measurement switches (dev-iso `probe=`): `noshadow`, `nofilter`, `nofar`. Empty in production. */
+  probe: ReadonlySet<string>;
 };
 const fresh = (): Runtime => ({
   t: 0,
@@ -37,8 +39,12 @@ const fresh = (): Runtime => ({
   plan: null,
   drawnInput: null,
   openQuality: null,
+  probe: new Set(),
 });
 export const villageRuntime: Runtime = fresh();
+
+/** Whether a dev-iso measurement switch is on. */
+export const probeOn = (name: string): boolean => villageRuntime.probe.has(name);
 
 /** The level of the process's first mount: kept until a reset, so a remount reads the same. */
 export const openQualityAt = (requested: QualityLevel): QualityLevel =>

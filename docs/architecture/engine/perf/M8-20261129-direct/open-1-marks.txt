@@ -1,0 +1,8 @@
+11-29 17:46:58.268  2450  2530 I ActivityManager: Start proc 22683:com.guiforge.bati.perf/u0a270 for next-top-activity {com.guiforge.bati.perf/com.guiforge.bati.MainActivity}
+11-29 17:46:58.768 22683 22705 E ReactNativeJS: [bati-perf] mount 52501949.677469
+11-29 17:46:58.770 22683 22705 E ReactNativeJS: [bati-perf] content 52501952.052886
+11-29 17:46:59.219 22683 22705 E ReactNativeJS: [bati-perf] compose 52502401.499136
+11-29 17:46:59.330 22683 22705 E ReactNativeJS: [bati-perf] first commit 52502511.673146
+11-29 17:47:00.716 22683 22705 E ReactNativeJS: [bati-perf] ground loaded 52503897.973406
+11-29 17:47:01.116 22683 22705 E ReactNativeJS: [bati-perf] plan 52504297.730333
+11-29 17:47:01.118 22683 22705 E ReactNativeJS: [bati-perf] ready 52504300.070072

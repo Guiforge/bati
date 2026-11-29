@@ -249,8 +249,11 @@ night by `scripts/bld/relight.py` (or `mon.py` / `keep68.py night`), hand points
 - Contact shadow tone `isoOmbrePeinte` reads mauve on warm yard earth (shared token, owner of the shadow pass).
 
 **Marks and UI**
-- Many laurels on short ladders: hero 12 wears six (armory, barn, castle wall, fountain, observatory, watchtower, all
-  3/3), none on a ten-rank ladder; a "3/3" laurel on the fountain's ruin at 4 reads odd. Not fully solved (G8L-93).
+- Coins since 2026-11-28/29 (owner, two judging rounds): the laurel only at 10 of 10; every coin shows the bare rank at
+  one size; a short ladder's length is a small arc of light ticks under the coin (filled up to the rank, left to
+  right), dropped under 16 screen dp of coin (`PLAQUE.ticks.min`); a ready pin keeps `PIN_APART` (14 dp at the floor)
+  off every other pin and medal, a medal it cannot clear steps aside until the claim (`engine-pin-apart`). Foot
+  coins are not covered by `PIN_APART`.
 - Half a pinch shows each best building twice (cross-fade); iron reads silver by night, grey by day; at 6 the three
   roof coins all say 6; windmill's roof coin sits on its hub over the sails; three identical "1" coins at level 1.
 - Pin is graphic, not painted; ring strokes read as thin lines by day.

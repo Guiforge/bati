@@ -36,3 +36,9 @@ export function mark(name: MarkName): void {
   if (bridge) bridge.marks.push({ name, t });
   else if (!__DEV__ && ISO_POC) console.error(`[bati-perf] ${name} ${t}`);
 }
+
+/** `.perf` build: logs the zoom level the camera settled on, each time it changes (perf plan 0.3: what grows in pans). */
+export function markLevel(level: number): void {
+  if (!__DEV__ && ISO_POC && !bridgeOf())
+    console.error(`[bati-perf] level ${level} ${performance.now()}`);
+}

@@ -45,7 +45,7 @@
 #   life           a cold open, 5 s to settle, one short drag that restarts the life clock, then
 #                  60 s untouched: gfxinfo, and UI, render and JS thread CPU from
 #                  /proc/<pid>/task/*/stat before and after
-#   rest           started only after the life ends (rich life: 60 s after the last touch, plus
+#   rest           started only after the life ends (rich lifeAfterTouchMs after the last touch, plus
 #                  margin): 10 s of gfxinfo (0 frames expected), then one `uiautomator dump` timed
 #   meminfo-12     dumpsys meminfo on that same screen, village level 12, after the rest
 #   pan-0.6        3 passes of 3 pan pairs after a cold open with zoom=0.6, gfxinfo and meminfo
@@ -135,7 +135,6 @@ size=$(A shell wm size | tr -d '\r' | grep -oE '[0-9]+x[0-9]+' | tail -1 || true
 LIGHT=nuit # the heavier light (pools and veil), on purpose
 MAP_BASE="bati://dev-iso?nu=1&palier=12&ambiance=$LIGHT"
 MAP="$MAP_BASE&quality=rich"
-FRAME=village-map # VillageMap's root view, the pan frame
 if [ "$EMU" = 1 ]; then
   out=$root/docs/architecture/engine/perf/emulator/$AVD/$(date +%Y%m%d-%H%M%S)
 else
@@ -161,9 +160,6 @@ echo "perf.sh: writing to $out"
 
 # ---------- helpers
 ui_dump() { A exec-out uiautomator dump --compressed /dev/stdout | tr '>' '\n'; }
-bounds_of() { # testID -> "x1 y1 x2 y2" on stdout, empty when the view is not on screen
-  ui_dump | grep "resource-id=\"$1\"" | sed -n 1p | grep -oE 'bounds="\[[0-9]+,[0-9]+\]\[[0-9]+,[0-9]+\]"' | grep -oE '[0-9]+' | tr '\n' ' ' || true
-}
 frame_swipe() { # "l t r b" of the map's frame, then fractions of it: fx1 fy1 fx2 fy2 ms (no uiautomator dump)
   local l t w h x1 y1 x2 y2
   set -- $1 "${@:2}"
@@ -175,8 +171,9 @@ frame_swipe() { # "l t r b" of the map's frame, then fractions of it: fx1 fy1 fx
 frame_of() { # the map frame's bounds, read once; stops the run when the map is not on screen
   local b
   eveille focus || return 1
-  b=$(bounds_of "$FRAME")
-  [ -n "$b" ] || { echo "perf.sh: map frame '$FRAME' is not on screen" >&2; return 1; }
+  # The dev route draws the map full screen. A uiautomator dump takes about 11 s and misses the app
+  # while the map is alive (M8, 2026-11-29), so the frame is the screen, not a lookup.
+  b="0 0 ${size%x*} ${size#*x}"
   echo "$b"
 }
 pan_pairs() { # bounds: 3 pairs of pans across the frame
@@ -188,7 +185,7 @@ pan_pairs() { # bounds: 3 pairs of pans across the frame
 }
 mem() { eveille focus; A shell dumpsys meminfo "$PKG" > "$1"; }
 reset_gfx() { eveille focus; A shell dumpsys gfxinfo "$PKG" reset >/dev/null; }
-dump_gfx() { eveille focus; A shell dumpsys gfxinfo "$PKG" > "$1"; }
+dump_gfx() { eveille focus; A shell dumpsys gfxinfo "$PKG" framestats > "$1"; } # framestats: the summary plus per-frame stages
 pan_passes() { # phase: the frame is read once, so no uiautomator dump (UI thread work) falls inside a pass
   local k b pid
   b=$(frame_of)
@@ -205,6 +202,7 @@ pan_passes() { # phase: the frame is read once, so no uiautomator dump (UI threa
     A shell kill -TERM "$pid" || true # perfetto finalizes the file on SIGTERM; the trace may have ended
     perfetto_pull "$1-pass$k" "$out/$1-pass$k-frametimeline.perfetto-trace"
     mem "$out/$1-pass$k-meminfo.txt"
+    open_logcat "$out/$1-pass$k-logcat.txt" # the [bati-perf] level lines: the zoom level each pan settled on
   done
 }
 
@@ -261,12 +259,8 @@ wait_ready() { # file-prefix: the map is on screen and its `[bati-perf] ready` m
     grep -q '\[bati-perf\] ready' "$out/$1-logcat.txt" && break
     sleep 1
   done
-  grep -q '\[bati-perf\] ready' "$out/$1-logcat.txt" || echo "perf.sh: $1: no [bati-perf] ready mark in 30 s (not the .perf build, or the map never got ready); map-ready stays empty" >&2
-  for i in $(seq 1 15); do
-    [ -n "$(bounds_of "$FRAME")" ] && return 0
-    sleep 1
-  done
-  echo "perf.sh: '$FRAME' never appeared (wrong screen, or the dev route does not draw the new map yet)" >&2
+  grep -q '\[bati-perf\] ready' "$out/$1-logcat.txt" && { eveille focus; return; }
+  echo "perf.sh: $1: no [bati-perf] ready mark in 30 s (not the .perf build, or the map never got ready)" >&2
   return 1
 }
 open_map() { # file-prefix extra-params: a cold open of the map, ready
@@ -342,8 +336,9 @@ echo "seconds: $(($(date +%s) - s0))" >> "$out/life-pid.txt"
 dump_gfx "$out/life-gfxinfo.txt"
 [ "$(pid_of)" = "$pid" ] || { echo "perf.sh: $PKG restarted during the life, the CPU numbers are void" >&2; exit 1; }
 
-# ---------- rest: only once the life has ended (60 s of rich life after the drag, plus margin)
-left=$((L0 + 80 - $(date +%s)))
+# ---------- rest: only once the life has ended (rich lifeAfterTouchMs after the drag, plus margin)
+LIFE_S=$(node -e 'console.log(Math.ceil(require(process.argv[1]).rich.lifeAfterTouchMs/1000))' "$root/content/village/map/quality.json")
+left=$((L0 + LIFE_S + 20 - $(date +%s)))
 [ "$left" -le 0 ] || sleep "$left"
 phase rest
 reset_gfx

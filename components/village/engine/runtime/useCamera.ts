@@ -29,6 +29,7 @@ import {
 } from "@/src/engine/core/camera";
 import type { Point, Rect } from "@/src/engine/core/projection";
 import { mapMeta } from "../content";
+import { markLevel } from "../dev/perfMarks";
 import { villageRuntime } from "./villageRuntime";
 
 export type CameraArgs = {
@@ -132,6 +133,7 @@ export function useCamera({
   const [level, setLevel] = useState(() =>
     area.w === 0 && !villageRuntime.camera ? 1 : zoomLevelOf(start.zoom, -1, zoom),
   );
+  useEffect(() => markLevel(level), [level]);
   const shakeY = useSharedValue(0);
   const drag = useSharedValue(0);
   const rest = useSharedValue<Camera>(start);

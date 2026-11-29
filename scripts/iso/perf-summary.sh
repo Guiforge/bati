@@ -56,6 +56,32 @@ pss() { [ -f "$1" ] && awk '/TOTAL PSS:/{print $3; exit}' "$1" || echo "-"; }
 views() { num "$1" ' Views:'; }
 mb() { if [ "$1" = "-" ]; then echo "-"; else awk -v k="$1" 'BEGIN{printf "%.1f", k/1024}'; fi; }
 
+# HWUI's GPU cache (gfxinfo prints MiB as "MB"): "texture_mib entries rendertarget_mib max_mib"
+cache() { # gfxinfo file
+  [ -f "$1" ] || { echo "- - - -"; return; }
+  awk '/Max resource usage:/ { for (i = 1; i <= NF; i++) if ($i ~ /MB$/) { mx = $i; sub(/MB/, "", mx) } }
+    /^ *Texture:/ { t = $2; e = $4; gsub(/\(/, "", e) }
+    /^ *RenderTarget:/ { r = $2 }
+    END { printf "%s %s %s %s\n", (t ? t : "-"), (e ? e : "-"), (r ? r : "-"), (mx ? mx : "-") }' "$1"
+}
+bitmaps() { [ -f "$1" ] && awk '/Bitmap \(malloced\):/ { print $NF; exit }' "$1" || echo "-"; }
+# Median ms per frame stage, from a framestats dump: "wait ui sync draw swap" (Flags 0 frames only)
+stages() { # gfxinfo framestats file
+  [ -f "$1" ] || { echo "- - - - -"; return; }
+  awk -F, '
+    /^Flags,/ { for (i = 1; i <= NF; i++) c[$i] = i; next }
+    c["IntendedVsync"] && $1 == "0" && NF > 5 && $(c["FrameCompleted"]) > 0 && $(c["SyncStart"]) > 0 {
+      n++
+      w[n] = ($(c["Vsync"]) - $(c["IntendedVsync"])) / 1e6
+      u[n] = ($(c["SyncQueued"]) - $(c["Vsync"])) / 1e6
+      y[n] = ($(c["IssueDrawCommandsStart"]) - $(c["SyncStart"])) / 1e6
+      d[n] = ($(c["SwapBuffers"]) - $(c["IssueDrawCommandsStart"])) / 1e6
+      p[n] = ($(c["FrameCompleted"]) - $(c["SwapBuffers"])) / 1e6
+    }
+    function med(a,   i, j, t) { for (i = 2; i <= n; i++) { t = a[i]; for (j = i - 1; j >= 1 && a[j] > t; j--) a[j + 1] = a[j]; a[j + 1] = t } return a[int((n + 1) / 2)] }
+    END { if (!n) { print "- - - - -"; exit } printf "%.1f %.1f %.1f %.1f %.1f\n", med(w), med(u), med(y), med(d), med(p) }' "$1"
+}
+
 # The first 120 frames of an open, from the union of its framestats polls: "count largest_ms missed".
 # Framestats keeps the last 120 frames per window, so polls are deduplicated by IntendedVsync.
 first120() { # cold-open-<i>
@@ -304,5 +330,18 @@ out="$dir/summary.md"
   echo "| TOTAL PSS MB | Native Heap MB | Graphics MB | Views |"
   echo "|---|---|---|---|"
   echo "| $(mb "$(pss "$M")") | $(mb "$(native "$M")") | $(mb "$(gfx "$M")") | $(views "$M") |"
+  echo
+  echo "## Textures and frame stages"
+  echo
+  echo "The budget is HWUI's \`Max resource usage\` (twelve screens); textures plus render targets above it re-upload bitmaps every frame. Stage medians in ms over the dump's frames: wait = Vsync - IntendedVsync, ui = Vsync to SyncQueued, sync = SyncStart to IssueDrawCommandsStart (the upload stage), draw, swap."
+  echo
+  echo "| dump | Texture MiB | entries | RenderTarget MiB | budget MiB | Bitmap malloced MB | wait | ui | sync | draw | swap |"
+  echo "|---|---|---|---|---|---|---|---|---|---|---|"
+  for G in "$dir"/cold-open-1-gfxinfo.txt "$dir"/life-gfxinfo.txt "$dir"/rest-gfxinfo.txt "$dir"/pan-*-pass3-gfxinfo.txt; do
+    [ -f "$G" ] || continue
+    M=${G%-gfxinfo.txt}-meminfo.txt
+    [ -f "$M" ] || M="$dir/meminfo-12-meminfo.txt"
+    echo "| $(basename "$G" -gfxinfo.txt) | $(cache "$G" | sed 's/ / | /g') | $(mb "$(bitmaps "$M")") | $(stages "$G" | sed 's/ / | /g') |"
+  done
 } > "$out"
 cat "$out"

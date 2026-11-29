@@ -141,7 +141,7 @@ describe("invariant 5, monotonic for a rising input", () => {
   );
 
   test.each(CONTENTS)(
-    "cyclic marks only light, cloud, forest and decor entities, so the exemption cannot hide a building (%s)",
+    "cyclic marks only light, cloud, overlay, forest and decor entities, so the exemption cannot hide a building (%s)",
     (_label, data) => {
       const seen = new Set<string>();
       for (const level of LEVELS)
@@ -152,12 +152,13 @@ describe("invariant 5, monotonic for a rising input", () => {
           for (const k of kinds) seen.add(k);
           expect(
             [...new Set(kinds)].filter(
-              (k) => !["ambiance", "cloudShadow", "forest", "decor"].includes(k),
+              (k) => !["ambiance", "cloudShadow", "forest", "decor", "overlay"].includes(k),
             ),
           ).toEqual([]);
         }
-      // the flagged run must really exercise cyclic decor and forest, or the check is vacuous
-      expect(seen.has("decor") && seen.has("forest")).toBe(true);
+      // the run must really exercise cyclic marks, or the check is vacuous (G8L-93: the overlay is cyclic too; the forest
+      // starts at 13 and no unparked prop ends, so neither shows through 12)
+      expect(seen.has("ambiance") && seen.has("overlay")).toBe(true);
     },
   );
 
@@ -209,8 +210,10 @@ const REAL_COUNTS = [
   // 162, 161, 179, 178, 206, 205, 216, 215, 233, 232, 257, 256, 266, 265, 274, 273, 282, 281, 281, 280, 289, 288, 297, 296, 317, 315, 315, 297, 5
   // G8L-26: the final layout (moved buildings, decor, paths) moved them from
   // 162, 161, 180, 179, 207, 206, 217, 216, 234, 233, 258, 257, 268, 267, 276, 275, 284, 283, 288, 287, 296, 295, 304, 303, 324, 322, 322, 304, 5
-  152, 151, 177, 176, 201, 200, 219, 218, 228, 227, 256, 255, 266, 265, 274, 273, 281, 280, 285,
-  284, 293, 292, 301, 300, 321, 319, 319, 301, 5,
+  // G8L-33 and wave 18: the props, skirt pieces and districts are parked and the forest starts at 13; G8L-93: + the
+  // rank plaques and medals of a map (a single portrait holds the building, its veil and nothing else)
+  73, 72, 83, 82, 93, 92, 105, 104, 113, 112, 137, 136, 142, 141, 148, 147, 153, 152, 155, 154, 163,
+  162, 169, 168, 189, 187, 187, 149, 3,
 ];
 
 type Walked = { path: string; value: unknown };

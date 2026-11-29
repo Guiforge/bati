@@ -264,14 +264,15 @@ describe("budget command output", () => {
 
   // G7-05: the ground is baked tile images; only the cast shadows stay vector
   // G8L-06: the night lost its code pools' paths, so the worst light is now the day's
-  test("--quality all: the rich path views are the level 12 day ones, 58", () => {
+  test("--quality all: the rich path views are the level 12 night ones, 150", () => {
     const out = parse(run(["budget", "--quality", "all", "--json"]).stdout) as {
       budgets: { quality: string; lines: Record<string, Line> }[];
     };
     const rich = out.budgets.find((b) => b.quality === "rich");
     // G8L-18b portrait layout: 58 before
     // G8L-26: 55 -> 59 on the final layout
-    expect(rich?.lines.pathViews?.value).toBe(59);
+    // phase 4: 150, the night: every coin wears its rim there (59 on the tiles and the pins alone, day)
+    expect(rich?.lines.pathViews?.value).toBe(150);
     expect(rich?.lines.pathViews?.value).toBe(expectedEntry("rich").lines.pathViews?.value);
   });
 
@@ -327,49 +328,54 @@ describe("budget command output", () => {
   // G8L-28 (owner, 2026-11-25, look first): the cost model counts effect and rig hosts, animated hosts re-based on the
   // measure x 1.10: activeAnimatedHosts 113 to 125 rich and standard, 85 to 94 lite; mountedAnimatedHosts 114 to 126,
   // 87 to 96 lite. walkersPerWave 0 (nobody walks, engine-shipped-walkers); familiesAtOnce 4/6/6 since G8L-27
+  // phase 4 (securing pass, 2026-11-29): the cost model counts the coin of a plaque and a medal (coinCost: its tick arc, its rim
+  // by night, its laurel), so svgCount and pathViews rose to the measure x 1.10 (60 and 150 at 12 night: 66 and 165, the
+  // ceiling every quality shares) and lite's mountedAnimatedHosts to 115 (104); the other lines come down to the margin
+  // rule on the measure (activeAnimatedHosts 88 / 86 / 79, distinctDecodePairs 59 / 52 / 54, standard mounted 123, decodedMb
+  // rich 251.26, 369.61, 427.34 and standard 271.02, 297.35 at zooms 1 to 3). walkersPerWave 4 / 3 / 2 since G8L-49
   // wave 7: G8L-29 keeps ground animals off cells a painting in front covers (barn hens gone), measure 112 / 113 rich
   // and standard, so the ceilings come down to the margin rule: 125 to 124 active, 126 to 125 mounted
   const TODAY = {
     lite: {
-      activeAnimatedHosts: 94,
+      activeAnimatedHosts: 79,
       animatedSvgChildren: 0,
       dimmedImageHosts: 55,
-      distinctDecodePairs: 109,
+      distinctDecodePairs: 54,
       largestSvgScreens: 1,
-      mountedAnimatedHosts: 96,
-      pathViews: 63,
+      mountedAnimatedHosts: 115,
+      pathViews: 165,
       svgCount: 100,
       svgDrawnScreens: 1.4,
       totalSvgBitmapScreens: 1.4,
-      walkersPerWave: 0,
+      walkersPerWave: 2,
       familiesAtOnce: 4,
     },
     rich: {
-      activeAnimatedHosts: 124,
+      activeAnimatedHosts: 88,
       animatedSvgChildren: 4,
       dimmedImageHosts: 55,
-      distinctDecodePairs: 125,
+      distinctDecodePairs: 59,
       largestSvgScreens: 1,
       mountedAnimatedHosts: 125,
-      pathViews: 63,
+      pathViews: 165,
       svgCount: 100,
       svgDrawnScreens: 2.04,
       totalSvgBitmapScreens: 2,
-      walkersPerWave: 0,
+      walkersPerWave: 4,
       familiesAtOnce: 6,
     },
     standard: {
-      activeAnimatedHosts: 124,
+      activeAnimatedHosts: 86,
       animatedSvgChildren: 2,
       dimmedImageHosts: 55,
-      distinctDecodePairs: 110,
+      distinctDecodePairs: 52,
       largestSvgScreens: 1,
-      mountedAnimatedHosts: 125,
-      pathViews: 63,
+      mountedAnimatedHosts: 123,
+      pathViews: 165,
       svgCount: 100,
       svgDrawnScreens: 1.4,
       totalSvgBitmapScreens: 1.4,
-      walkersPerWave: 0,
+      walkersPerWave: 3,
       familiesAtOnce: 6,
     },
   } as const;

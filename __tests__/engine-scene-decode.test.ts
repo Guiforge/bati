@@ -7,7 +7,7 @@ import * as content from "@/content/village/generated/index.node";
 import { type BudgetLine, budget, type RenderEnv } from "@/src/engine/scene/budget";
 import { drawnStage } from "@/src/engine/scene/buildings";
 import { composeScene } from "@/src/engine/scene/compose";
-import { SLOT_PART_COSTS } from "@/src/engine/scene/costs";
+import { overlayCost, SLOT_PART_COSTS } from "@/src/engine/scene/costs";
 import { decodeReport, decodeSize, type ImageHost, imageHosts } from "@/src/engine/scene/decode";
 import type { Content, Scene, SceneInput } from "@/src/engine/scene/types";
 import { allProduction } from "./fixtures/engine/production";
@@ -280,7 +280,11 @@ describe("imageHosts, level 12 day", () => {
   test("there is one host per image the budget counts", () => {
     const total = budget(scene, null, "rich", fairphone, content).total.images;
     expect(total).toBeGreaterThan(0);
-    expect(hostsOf()).toHaveLength(total);
+    // the coins' discs and laurels are bundled app art, drawn at a screen size: images the budget counts, hosts the
+    // decode (content paintings at a layout size) does not
+    const bundled = scene.layers.overlay.reduce((n, e) => n + overlayCost(e, "day").images, 0);
+    expect(bundled).toBeGreaterThan(0);
+    expect(hostsOf()).toHaveLength(total - bundled);
   });
 
   test("a building body host has the content painting as asset and source", () => {
@@ -337,7 +341,7 @@ describe("imageHosts, level 12 day, decor and forest art flagged production: tru
   const flagged = allProduction(content as Content);
   const scene = composeScene(input("day"), flagged);
 
-  test("ground hosts are the world, ground, forest, decor and skirt kinds, and decor, forest and skirt are seen", () => {
+  test("ground hosts are the world, terrain, ground, forest, decor and skirt kinds, and decor, skirt and terrain are seen, no forest", () => {
     const kinds = new Map(
       Object.values(scene.layers)
         .flat()
@@ -351,7 +355,9 @@ describe("imageHosts, level 12 day, decor and forest art flagged production: tru
         ),
       );
     const seen = new Set(hosts.filter((h) => h.ground).map((h) => kinds.get(h.entity)));
-    expect(seen.has("decor") && seen.has("forest") && seen.has("skirt")).toBe(true);
+    // the stamped forest masses are off at every level (FOREST_FROM 13, decor.ts): the painted woods are world tiles
+    expect(seen.has("decor") && seen.has("skirt") && seen.has("terrain")).toBe(true);
+    expect(seen.has("forest")).toBe(false);
   });
 });
 

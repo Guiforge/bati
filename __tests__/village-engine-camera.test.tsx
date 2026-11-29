@@ -24,6 +24,7 @@ import {
   zoomLevelOf,
 } from "@/src/engine/core/camera";
 import type { Rect } from "@/src/engine/core/projection";
+import { visibleSet } from "@/src/engine/core/reach";
 import { artOf } from "@/src/engine/scene/art";
 import { composeScene } from "@/src/engine/scene/compose";
 import { decodeSize } from "@/src/engine/scene/decode";
@@ -382,7 +383,8 @@ describe("VillageMap decode at rest", () => {
     "resting on level %i, image hosts decode at its factor with --detail",
     async (level) => {
       const a = content.groundAt(6).area;
-      villageRuntime.camera = { zoom: steps[level] ?? 1, x: a.x + a.w / 2, y: a.y + a.h / 2 };
+      const rested = { zoom: steps[level] ?? 1, x: a.x + a.w / 2, y: a.y + a.h / 2 };
+      villageRuntime.camera = rested;
       await mount();
       await act(() => layoutOf("village-map", 400, 800));
       const e = bodyOf(6);
@@ -398,7 +400,12 @@ describe("VillageMap decode at rest", () => {
         { w: art.w, h: art.h },
         PixelRatio.get(),
         null,
-        zoom.decode[level] ?? 1,
+        // a level 2+ rest holds the hosts off the rest view at the level 1 decode (village-engine-visible-decode)
+        zoom.decode[
+          level >= 2 && !visibleSet(compose(input()), { ...rested }, portrait, 0.125).has(e.id)
+            ? 1
+            : level
+        ] ?? 1,
       );
       expect(decoded).toEqual({ width: size.w, height: size.h });
       // expo-image hands native the variables as strings (resolveSvgVariables)
@@ -639,9 +646,14 @@ describe("VillageMap real gestures", () => {
 
   test("a pinch across a step on one mounted map re-decodes its image hosts and nothing else", async () => {
     const c0 = await opened();
-    const e = compose(input()).layers.objects.find(
-      (x) => x.kind === "building" && x.slot.some((p) => p.part === "body"),
-    );
+    // the building nearest the pinch focal (the area centre): it stays on screen, so it is never held at the level 1 decode
+    const e = compose(input())
+      .layers.objects.filter((x) => x.kind === "building" && x.slot.some((p) => p.part === "body"))
+      .sort(
+        (p, q) =>
+          Math.hypot(p.pose.x + p.pose.w / 2 - c0.x, p.pose.y + p.pose.h / 2 - c0.y) -
+          Math.hypot(q.pose.x + q.pose.w / 2 - c0.x, q.pose.y + q.pose.h / 2 - c0.y),
+      )[0];
     assert(e);
     const host = byId(`${e.id}/body`);
     const before = sourceOf(host);

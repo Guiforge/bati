@@ -7,7 +7,7 @@ import type { SceneInput } from "@/src/engine/scene/types";
 import { reportError } from "@/src/reportError";
 import { floorColour } from "../colour";
 import * as content from "../content";
-import { openDecodeCap, RestLevelContext, uriOf } from "../kinds/art";
+import { FarContext, openDecodeCap, RestLevelContext, uriOf } from "../kinds/art";
 import { MapImage as Image } from "../kinds/MapImage";
 
 type Painting = { src: number; w: number; h: number };
@@ -15,6 +15,7 @@ type Painting = { src: number; w: number; h: number };
 // ponytail: recomputes worldLayer because VillageMap.tsx passes no scene; trigger: pass scene.layers.world once VillageMap may change.
 export function World({ input, cover }: { input: SceneInput; cover: Rect }) {
   const rest = useContext(RestLevelContext);
+  const far = useContext(FarContext);
   const light = input.light === "night" ? "night" : "day";
   // the image table holds the require()d painting; worldConfig holds only its key and size
   const table = content.art.world as unknown as Record<
@@ -43,7 +44,7 @@ export function World({ input, cover }: { input: SceneInput; cover: Rect }) {
           { w: art.w, h: art.h },
           PixelRatio.get(),
           openDecodeCap(),
-          (content.mapMeta.zoom.decode[rest] ?? 1) *
+          (content.mapMeta.zoom.decode[far?.has(e.id) ? 1 : rest] ?? 1) *
             worldScale(e.slot[0]?.visual ?? "", light, content.mapMeta.zoom.worldDecode),
         );
         return (

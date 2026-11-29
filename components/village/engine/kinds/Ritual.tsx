@@ -3,7 +3,7 @@
 // light screened on the new painting and its yard, its windows lighting one after the other, a glint. Every pose is
 // a worklet of src/engine/behaviour/ritual.ts on the ritual's one clock: nothing re-renders per frame, nothing slides.
 
-import { type ComponentType, type ReactNode, useContext, useEffect, useState } from "react";
+import { type ComponentType, type ReactNode, useEffect, useState } from "react";
 import { StyleSheet } from "react-native";
 import Animated, {
   Easing,
@@ -36,7 +36,7 @@ import {
 } from "@/src/engine/behaviour/ritual";
 import type { Point } from "@/src/engine/core/projection";
 import type { Entity } from "@/src/engine/scene/types";
-import { paintedPart, RestLevelContext } from "./art";
+import { paintedPart, useDecodeLevel } from "./art";
 import { disc } from "./disc";
 import type { EntityViewProps } from "./index";
 import { MapImage as Image } from "./MapImage";
@@ -283,9 +283,9 @@ function Poles({
 
 /** The glint: a band of the new painting itself, drawn pale gold, crossing it once. */
 function Glint({ entity, kind, t, delay, light }: Beat & Lit) {
-  const level = useContext(RestLevelContext);
+  const decode = useDecodeLevel(entity.id);
   const body = entity.slot.find((s) => s.part === "body");
-  const painted = body ? paintedPart(entity, body, light, level) : undefined;
+  const painted = body ? paintedPart(entity, body, light, decode) : undefined;
   const { w, h } = entity.pose;
   const band = w * 0.3;
   const peak = glintPeak(light === "night");

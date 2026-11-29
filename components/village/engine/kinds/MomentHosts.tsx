@@ -16,7 +16,7 @@ import {
   scaleAt,
 } from "../runtime/moment";
 import { flare } from "../runtime/pulse";
-import { paintedPart, RestLevelContext } from "./art";
+import { paintedPart, RestLevelContext, useDecodeLevel } from "./art";
 import { MapImage as Image } from "./MapImage";
 
 const GLOW_ALPHA = 0.7;
@@ -147,6 +147,7 @@ export function MomentInk({
   before: readonly SlotPart[];
 }) {
   const level = useContext(RestLevelContext);
+  const decode = useDecodeLevel(entity.id);
   const ink = useAnimatedStyle(() => {
     const now = t.get();
     // The ink never shrinks below the body it covers (the pop is 1 -> 1.06 -> 1), or the colour shows as a rim.
@@ -165,7 +166,7 @@ export function MomentInk({
           (s.part === "body" || before.some((o) => o.part === s.part && o.visual === s.visual))
         )
           return null;
-        const painted = paintedPart(entity, s, light, level);
+        const painted = paintedPart(entity, s, light, decode);
         if (!painted) return kind === "stage" ? site(s) : null;
         return (
           <Image

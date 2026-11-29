@@ -49,6 +49,8 @@ export type CameraApi = {
   limits: CameraLimits;
   /** The zoom level the image hosts decode at: changes only when a gesture ends. */
   level: number;
+  /** The pose the last gesture rested at: the visible set reads it, never the live camera. */
+  restCamera: Camera;
   /** Pan by a screen delta in dp (incremental). */
   panBy: (dx: number, dy: number) => void;
   /** Zoom by a factor around a focal point, in dp from the area centre (incremental). */
@@ -152,8 +154,10 @@ export function useCamera({
   const kept = useRef<Camera | null>(null);
   const keptAt = useRef(0);
 
+  const [restCamera, setRestCamera] = useState<Camera>(start);
   const settle = () => {
     const c = camera.get();
+    setRestCamera({ ...c });
     setLevel((l) => zoomLevelOf(c.zoom, l, zoom));
     villageRuntime.camera = c;
     rest.set({ ...c });
@@ -227,6 +231,7 @@ export function useCamera({
   return {
     camera,
     level,
+    restCamera,
     limits,
     panBy: (dx, dy) => {
       landing.current = null;

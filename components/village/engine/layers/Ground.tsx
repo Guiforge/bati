@@ -9,7 +9,7 @@ import type { Entity, Scene, SceneInput } from "@/src/engine/scene/types";
 import { reportError } from "@/src/reportError";
 import { colourOf } from "../colour";
 import { groundRasterAt, mapMeta, shadowsOf } from "../content";
-import { openDecodeCap, RestLevelContext, uriOf } from "../kinds/art";
+import { openDecodeCap, RestLevelContext, uriOf, useDecodeLevel } from "../kinds/art";
 import { MapImage as Image } from "../kinds/MapImage";
 import { Skirt } from "../kinds/Skirt";
 import { useHeldEntities } from "../runtime/useHeldEntities";
@@ -40,13 +40,14 @@ function TileImage({
   onTile?: (id: string) => void;
 }) {
   const rest = useContext(RestLevelContext);
+  const decode = useDecodeLevel(entity.id);
   const { x, y, w, h } = bled(entity.pose);
   const size = decodeSize(
     entity.pose,
     { w: tile.size[0], h: tile.size[1] },
     PixelRatio.get(),
     openDecodeCap(),
-    mapMeta.zoom.decode[rest] ?? 1,
+    mapMeta.zoom.decode[decode] ?? 1,
   );
   return (
     <Image

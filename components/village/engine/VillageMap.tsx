@@ -24,7 +24,7 @@ import {
   type Town,
   townBox,
 } from "@/src/engine/core/camera";
-import { intersects, grown as padded, viewRect } from "@/src/engine/core/reach";
+import { intersects, grown as padded, viewRect, visibleSet } from "@/src/engine/core/reach";
 import { ambiance } from "@/src/engine/lighting/ambiance";
 import { GROUND_RASTER } from "@/src/engine/scene/ground";
 import { parseEntityId } from "@/src/engine/scene/ids";
@@ -54,7 +54,7 @@ import {
 } from "./dev/bridge";
 import { LoadReportContext, loadGate } from "./dev/loads";
 import { mark } from "./dev/perfMarks";
-import { RestLevelContext } from "./kinds/art";
+import { FarContext, RestLevelContext } from "./kinds/art";
 import { DoorsContext, seatedIds } from "./kinds/doors";
 import {
   CrossFadeContext,
@@ -97,6 +97,19 @@ const WEB = Platform.OS === "web";
 const POP_SCALE = 1.05;
 const POP_UP = { duration: 90, easing: Easing.out(Easing.quad) };
 const POP_BACK = { damping: 9, stiffness: 320, mass: 0.6 };
+
+/**
+ * Perf plan 3.1: at rest level 2 and up, every scene id outside the rest view grown by an eighth;
+ * those hosts decode at level 1. Null at levels 0 and 1, and on an unmeasured map, which has no view to be off.
+ */
+function farIds(scene: Scene, rest: Camera, area: Area, level: number): Set<string> | null {
+  if (level < 2 || area.w <= 0) return null;
+  const near = visibleSet(scene, rest, area, 0.125);
+  const far = new Set<string>();
+  for (const layer of Object.values(scene.layers))
+    for (const e of layer) if (!near.has(e.id)) far.add(e.id);
+  return far;
+}
 
 /** G8L-90: the map's height and the folded title's scrim, which the coins fade out under (overlay.ts underTitle). */
 const underOf = (area: Area, band: Band | undefined) =>
@@ -433,6 +446,9 @@ export function VillageMap({
     town: townOf(opened, frame.zoom, band),
   });
 
+  // computed at rest only: restCamera moves when a gesture settles
+  const far = farIds(scene, cam.restCamera, area, cam.level);
+
   useVillageSound({
     scene,
     camera: cam.rest,
@@ -679,24 +695,26 @@ export function VillageMap({
       >
         <LoadReportContext.Provider value={gate.report}>
           <RestLevelContext.Provider value={cam.level}>
-            {/* ponytail: v1 mounts the whole 29 x 29 map (about 283 MB PSS on the reference phone); a larger map is the trigger for mounting by zones around the camera. */}
-            {LAYERS.map((id) =>
-              on && !on.includes(id) ? null : (
-                <Fragment key={id}>
-                  {/* G8L-61: the focus is the camera's own child, under the overlay layer (Overlay.tsx Focus) */}
-                  {id === "overlay" && selection ? (
-                    <Focus bounds={scene.bounds} light={light} />
-                  ) : null}
-                  <View
-                    testID={`layer-${id}`}
-                    pointerEvents="box-none"
-                    style={StyleSheet.absoluteFill}
-                  >
-                    {layers[id]}
-                  </View>
-                </Fragment>
-              ),
-            )}
+            <FarContext.Provider value={far}>
+              {/* ponytail: v1 mounts the whole 29 x 29 map (about 283 MB PSS on the reference phone); a larger map is the trigger for mounting by zones around the camera. */}
+              {LAYERS.map((id) =>
+                on && !on.includes(id) ? null : (
+                  <Fragment key={id}>
+                    {/* G8L-61: the focus is the camera's own child, under the overlay layer (Overlay.tsx Focus) */}
+                    {id === "overlay" && selection ? (
+                      <Focus bounds={scene.bounds} light={light} />
+                    ) : null}
+                    <View
+                      testID={`layer-${id}`}
+                      pointerEvents="box-none"
+                      style={StyleSheet.absoluteFill}
+                    >
+                      {layers[id]}
+                    </View>
+                  </Fragment>
+                ),
+              )}
+            </FarContext.Provider>
           </RestLevelContext.Provider>
         </LoadReportContext.Provider>
       </Animated.View>

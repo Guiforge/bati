@@ -1,5 +1,5 @@
 // The one body-art lookup of the map: src/engine/scene/art.ts artOf, on content.art (which holds `src`).
-import { createContext } from "react";
+import { createContext, useContext } from "react";
 import { Image, type ImageStyle, PixelRatio } from "react-native";
 import type { WaveSegment } from "@/src/engine/behaviour/plan";
 import { finitePose } from "@/src/engine/core/finite";
@@ -76,6 +76,15 @@ export function paintingOf(
 
 /** The zoom level the map rests on: image hosts decode at its factor. */
 export const RestLevelContext = createContext(1);
+
+/** Scene ids a level 2+ rest keeps at the level 1 decode (off screen); null at levels 0 and 1. Ids not in it (actors, effects) decode at the level. */
+export const FarContext = createContext<ReadonlySet<string> | null>(null);
+
+/** The level an entity's image hosts decode at: the rest level, or 1 when the entity is off screen at a level 2+ rest. */
+export function useDecodeLevel(id: string): number {
+  const level = useContext(RestLevelContext);
+  return useContext(FarContext)?.has(id) ? 1 : level;
+}
 
 /**
  * The decode cap of the level this process's map opened at (SPEC "Choosing the quality level" 3: an open

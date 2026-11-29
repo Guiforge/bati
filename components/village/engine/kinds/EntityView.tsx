@@ -15,7 +15,7 @@ import { isLoneImage } from "@/src/engine/scene/costs";
 import type { Entity, SlotPart } from "@/src/engine/scene/types";
 import { reportError } from "@/src/reportError";
 import { useLoadReport } from "../dev/loads";
-import { paintedPart, RestLevelContext, type Source } from "./art";
+import { paintedPart, RestLevelContext, type Source, useDecodeLevel } from "./art";
 import { DoorsContext } from "./doors";
 import type { EntityViewProps } from "./index";
 import { MapImage as Image } from "./MapImage";
@@ -154,12 +154,13 @@ export function EntityView({
   pop?: { style: ReturnType<typeof useAnimatedStyle> | undefined; filter?: string };
 }) {
   const level = useContext(RestLevelContext);
+  const decode = useDecodeLevel(entity.id);
   const doors = useContext(DoorsContext);
   const { x, y, w, h } = finitePose(entity, "EntityView");
   // G8L-01: a painted lone image is its own host at its pose (as a skirt is), no wrapping View
   // (a caller passing children never gets here: Building gives a wall none, and isLoneImage admits no other kind with children)
   const first = entity.slot[0];
-  const painted = first && paintedPart(entity, first, light, level);
+  const painted = first && paintedPart(entity, first, light, decode);
   if (painted && isLoneImage(entity, true) && children === undefined)
     return (
       <PartImage
@@ -199,7 +200,7 @@ export function EntityView({
         // several parts can share a name (a teaser and a gag both `front`): the n-th of a name keeps its host
         const nth = entity.slot.slice(0, i).filter((o) => o.part === s.part).length;
         const own = nth ? `${s.part}#${nth}` : s.part;
-        const painted = paintedPart(entity, s, light, level);
+        const painted = paintedPart(entity, s, light, decode);
         if (!painted) return fallback?.(s, entity, light) ?? null;
         // a windmill's sails turn about their pivot, the centre of their box (G8L-19); they come last, over the lights (A4)
         if (s.pivot && painted.box && doors) return null;
@@ -217,7 +218,7 @@ export function EntityView({
       {children}
       {doors
         ? entity.slot.map((s) => {
-            const painted = s.pivot ? paintedPart(entity, s, light, level) : undefined;
+            const painted = s.pivot ? paintedPart(entity, s, light, decode) : undefined;
             if (!painted?.box) return null;
             return (
               <Sails key={`sails:${s.visual}`} t={doors.t} box={painted.box}>

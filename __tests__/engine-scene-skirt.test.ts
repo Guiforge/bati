@@ -8,12 +8,24 @@ import { composeScene } from "@/src/engine/scene/compose";
 import { KIND_COSTS } from "@/src/engine/scene/costs";
 import { parseEntityId } from "@/src/engine/scene/ids";
 import { KINDS } from "@/src/engine/scene/kinds";
+import { PARKED } from "@/src/engine/scene/parked";
 import { skirtInFront } from "@/src/engine/scene/skirt";
 import type { Content, Entity } from "@/src/engine/scene/types";
 import { villageInput } from "@/tools/engine/scene-cmd";
 
 const LEVELS = Array.from({ length: 12 }, (_, i) => i + 1);
 const OPTIONS = {};
+
+// G8L-33: the kit's yard props (menhir_1, rochers_a) are parked (parked.ts) while the village is quiet, so the real
+// content draws no skirt piece. The mechanism these suites hold (ids, owners, front and back, the production flag)
+// runs with them unparked; the one test about the real content puts the list back.
+const parkedYard = [...PARKED.yardProps];
+const park = (on: boolean) => {
+  PARKED.yardProps.clear();
+  if (on) for (const p of parkedYard) PARKED.yardProps.add(p);
+};
+beforeAll(() => park(false));
+afterAll(() => park(true));
 
 const at = (content: Content, level: number) =>
   composeScene(villageInput(level, "day", null, "standard", 1), content, OPTIONS);
@@ -162,14 +174,21 @@ describe("skirt entities of composeScene", () => {
     expect(others(at(movedShipping, 12))).toBe(others(base));
   });
 
-  test("pieces whose art is production: false are absent, only the patches remain; the real content draws them", () => {
+  test("pieces whose art is production: false are absent, only the patches remain; the real content draws none while its yard props are parked", () => {
     const scene = at(unflagged, 12);
     expect(skirts(scene.layers.ground).length).toBeGreaterThan(0);
     expect(piecesIn(scene.layers.objects)).toEqual([]);
     expect(skirts(scene.layers.objects)).toEqual([]);
-    const real = at(realContent, 12);
-    expect(piecesIn(real.layers.objects).length).toBeGreaterThan(0);
-    expect(skirts(real.layers.objects)).toEqual([]);
+    park(true);
+    try {
+      const real = at(realContent, 12);
+      expect(piecesIn(real.layers.objects)).toEqual([]);
+      expect(skirts(real.layers.objects)).toEqual([]);
+    } finally {
+      park(false);
+    }
+    // unparked, the real content draws its pieces
+    expect(piecesIn(at(realContent, 12).layers.objects).length).toBeGreaterThan(0);
   });
 
   test("with pieces in production they sit in objects, id .../p<k>, owned by the building", () => {

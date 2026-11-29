@@ -6,6 +6,7 @@ import os from "node:os";
 import path from "node:path";
 import { rawColors } from "@/constants/rawColors";
 import * as content from "@/content/village/generated/index.node";
+import { FIGURE_SHADOW } from "@/src/engine/scene/art";
 import { composeScene } from "@/src/engine/scene/compose";
 import { LAYERS } from "@/src/engine/scene/kinds";
 import { withBoxes } from "@/src/engine/scene/slots";
@@ -638,7 +639,8 @@ describe("drawScene, contact shadow", () => {
   // toward the edge, where the hard ellipse drew the full veil too
   test("traits.contact draws a soft isoShadowVeil disc: the full veil at its centre, less toward its edge, a corner of its box and a pixel outside stay", () => {
     const r = drawFig(CONTACT);
-    const veiled = over(rawColors.isoShadowVeil, RED);
+    // G8L-41: a figure's shadow is the buildings' slate (isoOmbrePortee), not isoShadowVeil
+    const veiled = over(rawColors[FIGURE_SHADOW.token], RED);
     const [centre, edge] = [px(r, 9, 10), px(r, 6, 10)];
     expect(near(centre, veiled)).toEqual(YES);
     const off = (p: Rgba) => Math.hypot(...[0, 1, 2].map((i) => (p[i] ?? 0) - (RED[i] ?? 0)));

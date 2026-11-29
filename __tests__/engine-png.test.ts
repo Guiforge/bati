@@ -8,6 +8,7 @@ import { rawColors } from "@/constants/rawColors";
 import * as content from "@/content/village/generated/index.node";
 import { composeScene } from "@/src/engine/scene/compose";
 import { LAYERS } from "@/src/engine/scene/kinds";
+import { COIN_ARTS } from "@/src/engine/scene/overlay";
 import { maxLevel } from "@/src/engine/scene/square";
 import type { Content, Entity, Scene, SceneInput } from "@/src/engine/scene/types";
 import { drawScene, type PngInput, type Raster } from "@/tools/engine/png/draw";
@@ -416,7 +417,8 @@ describe("bodyKey", () => {
         .flat()
         .map((e) => e.kind),
     );
-    expect(seen.has("decor") && seen.has("forest")).toBe(true);
+    // the stamped forest is off at every level (FOREST_FROM 13, README 2): decor is seen, forest is not
+    expect([seen.has("decor"), seen.has("forest")]).toEqual([true, false]);
     expect(
       Object.values(scene.layers)
         .flat()
@@ -500,7 +502,9 @@ describe("png of the frozen fixtures", () => {
     >;
     const sheets = Object.values(fx).flatMap((s) => s[input.light]?.key ?? []);
     expect(sheets.length).toBeGreaterThan(20);
-    expect(fs.readdirSync(cacheDir).length).toBe(new Set([...keys, ...sheets]).size);
+    // the coins' two discs and the laurel are decoded too (the marks Overlay.tsx requires)
+    const marks = [...COIN_ARTS, "laurel"].map((n) => `assets/images/village/marks/${n}.webp`);
+    expect(fs.readdirSync(cacheDir).length).toBe(new Set([...keys, ...sheets, ...marks]).size);
   });
 });
 
@@ -596,7 +600,7 @@ describe("engine png command", () => {
   test("flags: an unknown flag, a flag whose value is a flag, --json in any position", () => {
     const out = path.join(tmp(), "x.png");
     const FLAGS =
-      "--json | --level | --light | --out | --t | --building | --stage | --scale | --crop | --overlay | --day | --wave | --view | --ui | --state";
+      "--json | --level | --light | --out | --t | --building | --stage | --scale | --crop | --overlay | --day | --wave | --view | --ui | --state | --open-zoom | --zoom | --focus | --ready | --title | --selected | --crest | --stage-map";
     expect([
       runWith([...args(out), "--bogus", "ids"]),
       runWith(["png", "--out", "--level", "6", "--light", "night", "--json"]),
@@ -633,7 +637,7 @@ describe("engine png command", () => {
         code: 2,
         stdout: bad(
           "flag",
-          "--json | --level | --light | --out | --t | --building | --stage | --scale | --crop | --overlay | --day | --wave | --view | --ui | --state",
+          "--json | --level | --light | --out | --t | --building | --stage | --scale | --crop | --overlay | --day | --wave | --view | --ui | --state | --open-zoom | --zoom | --focus | --ready | --title | --selected | --crest | --stage-map",
           "-o",
         ),
         stderr: "",

@@ -1,4 +1,6 @@
 // Pure reach maths: which map dp a camera can show. No React, no RN: the opening gate and the tests read it.
+
+import type { EntityId, Scene } from "../scene/types";
 import { type Area, type Camera, type CameraLimits, clampAxis, clampZoom } from "./camera";
 import type { Rect } from "./projection";
 
@@ -35,3 +37,17 @@ export const grown = (r: Rect, share: number): Rect => ({
 /** Whether the two rects overlap (touching edges do not). */
 export const intersects = (a: Rect, b: Rect): boolean =>
   a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
+
+/** The ids of every entity, in every layer, whose pose meets the view grown by `margin` (a share of the view). */
+export function visibleSet(
+  scene: Scene,
+  camera: Camera,
+  viewport: Area,
+  margin: number,
+): Set<EntityId> {
+  const view = grown(viewRect(camera, viewport), margin);
+  const ids = new Set<EntityId>();
+  for (const layer of Object.values(scene.layers))
+    for (const e of layer) if (intersects(e.pose, view)) ids.add(e.id);
+  return ids;
+}

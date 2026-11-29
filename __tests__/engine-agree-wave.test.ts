@@ -23,23 +23,18 @@ const DRAWN = [
   // (that hen was hidden too), -4,-1 and -4,-2 on its top edge. No barn hen stands at 12 until the barn has a free cell.
   "animal:cat_hall@9,7",
   "animal:hen@-2,7",
-  "animal:hen@-3,7",
+  // 2026-11-29: the wave at 12 seats eight traders (guard, herbalist, miller, pilgrim, sage, smith, squire are not in it)
+  // and the two barn hens stand at -1,0 and -1,1 (README 5.E: walkers per wave 2/3/4, the barn's free cell)
+  "animal:hen_barn@-1,0",
+  "animal:hen_barn@-1,1",
   "trader:acolyte",
   "trader:apprentice",
   "trader:champion",
   "trader:farmer",
   "trader:gleaner",
-  "trader:guard",
-  "trader:herbalist",
   "trader:mason",
-  "trader:miller",
   "trader:minstrel",
-  // G8L-26: the pilgrim stands at level 12 by day on the final layout
-  "trader:pilgrim",
   "trader:porter",
-  "trader:sage",
-  "trader:smith",
-  "trader:squire",
 ];
 
 describe("compareBoxes on actor ids", () => {
@@ -104,11 +99,11 @@ describe("runAgree with the actors", () => {
   test("an actor the app does not draw is a disagreement with app null", () => {
     const r = runAgree(
       ["--json"],
-      depsWith((b) => delete b["trader:smith"]),
+      depsWith((b) => delete b["trader:mason"]),
     );
     expect(r.code).toBe(1);
     expect(level12(r).disagreements).toEqual([
-      { id: "trader:smith", png: actors()["trader:smith"], app: null, deltaPx: null },
+      { id: "trader:mason", png: actors()["trader:mason"], app: null, deltaPx: null },
     ]);
   });
 
@@ -126,20 +121,20 @@ describe("runAgree with the actors", () => {
   });
 
   test("an actor 2 px off is a disagreement of 2 px, 1 px off is within the tolerance", () => {
-    const smith = actors()["trader:smith"];
-    expect(smith).toBeDefined();
+    const mason = actors()["trader:mason"];
+    expect(mason).toBeDefined();
     const shift = (dx: number) =>
       runAgree(
         ["--json"],
         depsWith((b) => {
-          b["trader:smith"] = { ...(smith ?? B), x: (smith?.x ?? 0) + dx };
+          b["trader:mason"] = { ...(mason ?? B), x: (mason?.x ?? 0) + dx };
         }),
       );
     expect(shift(1).code).toBe(0);
     const r = shift(2);
     expect(r.code).toBe(1);
     expect(level12(r).disagreements).toEqual([
-      { id: "trader:smith", png: smith, app: { ...smith, x: (smith?.x ?? 0) + 2 }, deltaPx: 2 },
+      { id: "trader:mason", png: mason, app: { ...mason, x: (mason?.x ?? 0) + 2 }, deltaPx: 2 },
     ]);
   });
 });

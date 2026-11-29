@@ -1,4 +1,5 @@
 /** @jest-environment node */
+import assert from "node:assert/strict";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -118,7 +119,21 @@ describe("drawnBoxes: the entities png draws, at their pose", () => {
       for (const e of smoking) expect([e.id, boxes[e.id]]).toEqual([e.id, e.pose]);
       return smoking.length;
     });
-    expect(counts.at(-1)).toBeGreaterThan(1);
+    // 2026-11-29: the district houses are parked (G8L-33), no decor smokes: the rule is read on a decor given an effect
+    expect(counts.at(-1)).toBe(0);
+    const scene = dayScene(12);
+    const decor = scene.layers.objects.find((e) => e.kind === "decor");
+    assert(decor);
+    const smoking = {
+      ...decor,
+      traits: { ...decor.traits, effects: [{ kind: "sheet", use: "smoke" }] },
+    };
+    const boxes = drawnBoxes(
+      { ...scene, layers: { ...scene.layers, objects: [smoking as never] } },
+      "day",
+      content,
+    );
+    expect(boxes[decor.id]).toEqual(decor.pose);
   });
 
   test("a building maps to exactly its pose, a statue and the ground fields are absent", () => {
@@ -145,17 +160,18 @@ describe("drawnBoxes: the entities png draws, at their pose", () => {
     expect(AGREE_LEVELS.map((n) => Object.keys(boxesOf(n)).length)).toEqual([
       // wave 6: + the district houses that smoke (G8L-19b), hosts of their smoke with no painting
       // G8L-26: the final layout (131, 170, 206, 224, 234 before)
-      121, 164, 204, 221, 231,
+      // 2026-11-29: 46, 68, 107, 124, 142 (decor removed by G8L-82, no forest, districts parked G8L-33, lamps parked)
+      46, 68, 107, 124, 142,
     ]);
   });
 
   // G8L-18b, with G8L-11b's stands: 65 forest before; G8L-21: 40 decor before (two stalls, four lanterns, the monument)
-  test("level 12 is 48 forest, 51 decor, 21 buildings, 2 bridges, 18 walls and the veil", () => {
-    expect(countsOf(Object.keys(boxesOf(12)))).toEqual([48, 51, 21, 2, 18, 1]); // wave 6: + 4 smoking district houses (47 before)
+  test("level 12 is no forest, 20 decor, 23 buildings (the keep and the monument), 2 bridges, 18 walls and the veil", () => {
+    expect(countsOf(Object.keys(boxesOf(12)))).toEqual([0, 20, 23, 2, 18, 1]); // wave 6: + 4 smoking district houses (47 before)
   });
 
-  test("with the decor, camp and forest art out of production, level 12 is 21 buildings, 2 bridges, 18 walls and the veil, no forest, and only the 4 smoking houses of the decor", () => {
-    expect(countsOf(Object.keys(unflaggedBoxesOf(12)))).toEqual([0, 4, 21, 2, 18, 1]); // wave 6: the 4 smoking houses host their smoke whatever their art (0 before)
+  test("with the decor, camp and forest art out of production, level 12 is 23 buildings, 2 bridges, 18 walls and the veil, no forest and no decor (the smoking district houses are parked)", () => {
+    expect(countsOf(Object.keys(unflaggedBoxesOf(12)))).toEqual([0, 0, 23, 2, 18, 1]); // wave 6: the 4 smoking houses host their smoke whatever their art (0 before)
   });
 
   // G7-15: the skirt patches, and the skirt pieces once decor art is in production; G8-04: + the 12 terrain tiles (142, 181, 230, 262, 262 before)
@@ -166,15 +182,19 @@ describe("drawnBoxes: the entities png draws, at their pose", () => {
     expect(AGREE_LEVELS.map((n) => Object.keys(flaggedBoxesOf(n)).length)).toEqual([
       // wave 6: + the district houses that smoke (133, 178, 238, 263, 277 before)
       // G8L-26: the final layout (134, 179, 240, 266, 281 before)
-      127, 178, 242, 268, 283,
+      44,
+      66,
+      121,
+      143,
+      166, // 2026-11-29: the same causes as the unflagged count
     ]);
   });
 
   // G8L-10c: 67 decor before; the moved hall, range, windmill and high road reseed their skirt pieces, 3 more
   // G8L-18b, with G8L-11b's stands: 65 forest and 70 decor before (the edge redrawn by the lisiere rules round the moved plots)
   // G8L-21: 70 decor before, + its two stalls, four lanterns and the monument
-  test("with every decor, camp and forest art in production, level 12 is 48 forest, 83 decor, 21 buildings, 2 bridges, 18 walls and the veil", () => {
-    expect(countsOf(Object.keys(flaggedBoxesOf(12)))).toEqual([48, 83, 21, 2, 18, 1]); // wave 6: + 4 smoking district houses (77 before); G8L-26: 81 -> 83
+  test("with every decor, camp and forest art in production, level 12 is no forest, 52 decor, 23 buildings, 2 bridges, 18 walls and the veil", () => {
+    expect(countsOf(Object.keys(flaggedBoxesOf(12)))).toEqual([0, 52, 23, 2, 18, 1]); // wave 6: + 4 smoking district houses (77 before); G8L-26: 81 -> 83
   });
 });
 
@@ -198,10 +218,11 @@ describe("drawnBoxes with the atelier's area: the veil covers the mount", () => 
   test("at level 1 the veil is that literal rect, not recomputed through the camera", () => {
     const veil = drawnBoxes(dayScene(1), "day", content, AREA)["ambiance:veil"];
     // G8L-26: the compact camp opens past 1:1 (-211.964, -418.489, 411.429 x 914.286 before)
-    expect(veil?.x).toBeCloseTo(-182.158, 2);
-    expect(veil?.y).toBeCloseTo(-278.659, 2);
-    expect(veil?.w).toBeCloseTo(306.316, 2);
-    expect(veil?.h).toBeCloseTo(680.702, 2);
+    // 2026-11-29: the opening's side inset yields at the zoom floor (9bc46e0da), OPENING_FLOOR 0.69: (-182.158, -278.659, 306.316 x 680.702 before)
+    expect(veil?.x).toBeCloseTo(-174.011, 2);
+    expect(veil?.y).toBeCloseTo(-172.337, 2);
+    expect(veil?.w).toBeCloseTo(302.521, 2);
+    expect(veil?.h).toBeCloseTo(672.269, 2);
   });
 
   test("every other box is the pose-based one, at every level", () => {
@@ -222,9 +243,12 @@ describe("agreeQuery: the atelier link of one scene", () => {
   test("the atelier composes the CLI's scene for every level", () => {
     for (const n of AGREE_LEVELS) {
       const params = Object.fromEntries(new URLSearchParams(agreeQuery(n)));
-      expect(devSceneInput(params, { now: new Date(), dayOnly: false })).toEqual(
-        villageInput(n, "day", null, "standard", 1),
-      );
+      const cli = villageInput(n, "day", null, "standard", 1);
+      // the dev route shows no medals (agree compares boxes, and a medal is not one): the ceilings are the same
+      expect(devSceneInput(params, { now: new Date(), dayOnly: false })).toEqual({
+        ...cli,
+        training: { ...cli.training, best: [], muscle: {} },
+      });
     }
   });
 });
@@ -317,10 +341,10 @@ describe("runAgree", () => {
       scenes: AGREE_LEVELS.map((level, i) => ({
         level,
         png: png(level),
-        entities: [209, 295, 385, 413, 421][i], // wave 7: G8L-29 keeps ground animals off cells a painting in front covers, the barn hens leave (388, 415, 423 before); G8L-26: the final layout (226, 304, 389, 418, 425 before); wave 6 (with the farmer and herbalist home again at the farm and the grove): the living village's smoking houses, painted villagers, extras, hens and cat (224, 299, 376, 403, 411 before); G8L-21: the stalls, lanterns and monument, box and /body each (224, 297, 374, 399, 397 before); G8L-18b: the portrait layout with G8L-11b's stands (268, 334, 390, 427, 433 before); G8L-10c: the G8L-10/14 layout (269, 331, 391, 423, 429 before); G8-04: the painted art in production, terrain tiles their own host with no /body (46, 82, 158, 180, 174 before); G7-15: + the skirt patches; G7-23: + the plan actors (4, 8, 11, 12, 12); growth pieces: + 10 tier 10-12 pieces at 12, box and /body each
+        entities: [61, 108, 198, 216, 250][i], // 2026-11-29 (209, 295, 385, 413, 421 before): the same causes as drawnBoxes, and the wave seats eight traders at 12; // wave 7: G8L-29 keeps ground animals off cells a painting in front covers, the barn hens leave (388, 415, 423 before); G8L-26: the final layout (226, 304, 389, 418, 425 before); wave 6 (with the farmer and herbalist home again at the farm and the grove): the living village's smoking houses, painted villagers, extras, hens and cat (224, 299, 376, 403, 411 before); G8L-21: the stalls, lanterns and monument, box and /body each (224, 297, 374, 399, 397 before); G8L-18b: the portrait layout with G8L-11b's stands (268, 334, 390, 427, 433 before); G8L-10c: the G8L-10/14 layout (269, 331, 391, 423, 429 before); G8-04: the painted art in production, terrain tiles their own host with no /body (46, 82, 158, 180, 174 before); G7-15: + the skirt patches; G7-23: + the plan actors (4, 8, 11, 12, 12); growth pieces: + 10 tier 10-12 pieces at 12, box and /body each
         maxDeltaPx: 0,
         disagreements: [],
-        lights: [0, 1, 4, 6, 8][i], // G8L-26: the final layout's night stops (0, 2, 4, 7, 8 before); wave 6: two more door stops at level 12 (6 before), none missing; G8L-18b: the level 6 night wave makes one door stop fewer (5 before), none missing; G8L-10c: 3 and 7 at levels 3 and 12 before: the night wave no longer stops the smith at the armory (3) nor the champion and sage in front of the moved hall (12)
+        lights: [0, 2, 6, 5, 4][i], // 2026-11-29 (0, 1, 4, 6, 8 before): the night stops of the current layout, parked lamps; // G8L-26: the final layout's night stops (0, 2, 4, 7, 8 before); wave 6: two more door stops at level 12 (6 before), none missing; G8L-18b: the level 6 night wave makes one door stop fewer (5 before), none missing; G8L-10c: 3 and 7 at levels 3 and 12 before: the night wave no longer stops the smith at the armory (3) nor the champion and sage in front of the moved hall (12)
         missingLights: [],
       })),
     });
@@ -407,7 +431,7 @@ describe("runAgree", () => {
     });
     const r = runAgree(["--json"], fake);
     expect(r.code).toBe(1);
-    expect(out(r).scenes[1]).toMatchObject({ level: 3, entities: 295, maxDeltaPx: 0 });
+    expect(out(r).scenes[1]).toMatchObject({ level: 3, entities: 108, maxDeltaPx: 0 });
     expect(out(r).scenes[1].disagreements).toEqual([
       { id, png: appSideOf(3)[id], app: null, deltaPx: null },
     ]);

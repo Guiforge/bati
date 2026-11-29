@@ -670,7 +670,8 @@ describe("generated order modules", () => {
     // G8L-18b: two skirt pieces fewer round the moved plots
     // G8L-21: + 9, two market stalls, four street lanterns and the monument's three stages (174 before)
     // G8L-26: 183 -> 180, final layout drops three static objects
-    expect(order.length).toBe(180);
+    // G8L-33 and wave 18: the quiet village parks the decor props and every skirt piece (parked.ts), 180 -> 71
+    expect(order.length).toBe(71);
     expect(order.filter((id, i) => order.indexOf(id) !== i)).toEqual([]);
     const maxed: SceneInput = JSON.parse(
       readFileSync(join(__dirname, "fixtures/engine/scene/every-building-max.json"), "utf8"),
@@ -770,6 +771,8 @@ describe("typed content exports and a scene without casts", () => {
     "budget.ts:Seat",
     "buildings.ts:ArtIndex",
     "buildings.ts:ComposeOptions",
+    // G8L-77 to 82: a keep or monument crown entry
+    "buildings.ts:Crown",
     "compose.ts:ComposeOptions",
     "costs.ts:PathContent",
     "costs.ts:RenderCost",
@@ -800,6 +803,9 @@ describe("typed content exports and a scene without casts", () => {
     "kinds.ts:KindDef",
     "merge.ts:ActorFootprint",
     "merge.ts:ActorRank",
+    // G8L-87 to 93: the overlay's plaque stage and selection
+    "overlay.ts:PlaqueStage",
+    "overlay.ts:Selection",
     "roads.ts:BandEdge",
     "roads.ts:Bands",
     "roads.ts:Links",
@@ -895,7 +901,7 @@ describe("layout zoom block", () => {
   const ZOOM = {
     frameMargin: 0.95,
     openingSpan: [291, 342, 402, 472, 477, 518, 562, 562, 578, 578, 578, 578], // G8L-26: [386,386,431,442,480,521,562x6] -> new span, final layout and landmarks
-    landmarks: ["piece_monument_fondation", "piece_monument_chantier", "piece_monument"], // G8L-26: new key, monument in the opening box
+    openingLift: [0, 0, 0, 0, 0, 0, 0, 0, 0, 73, 73, 73], // G8L-77 to 82: the frame lifts at 10 to 12 for the keep; landmarks are gone
     groundPxPerDp: 4,
     steps: [0.6, 1, 1.75, 2.667],
     decode: [0.636, 1.06, 1.75, 2.2],

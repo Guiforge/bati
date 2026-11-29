@@ -169,6 +169,8 @@ describe("planWave, determinism", () => {
 describe("planWave, no teleport at a wave boundary", () => {
   test("every actor's first segment starts at the previous wave's end cell", () => {
     const second2 = chained();
+    const missing: string[] = [];
+    let shown = 0;
     for (let i = 0; i < SEEDS; i++) {
       const first = (plans()[i] as { plan: WavePlan }).plan;
       const second = second2[i] as WavePlan;
@@ -176,7 +178,13 @@ describe("planWave, no teleport at a wave boundary", () => {
       expect(ids.length).toBeGreaterThan(0);
       for (const id of ids) {
         const a = second.actors.find((x) => x.id === id);
-        assert(a, `${id} missing from wave 2`);
+        // G8L-33: a trader who rests keeps out of a building another figure rests by, so one wave's resting trader may
+        // not be shown in the next (walkers and animals always are)
+        if (!a) {
+          missing.push(id);
+          continue;
+        }
+        shown++;
         // G8L-19c: a bird is only its shadow crossing from past one side of the island to past the other: off the
         // island at both ends, its jump back between two waves is never seen
         if (a.kind === "air") continue;
@@ -187,6 +195,8 @@ describe("planWave, no teleport at a wave boundary", () => {
         expect(cellOf([from[0] - ox, from[1] - oy])).toEqual(first.ends[id]);
       }
     }
+    expect(shown).toBeGreaterThan(missing.length * 10);
+    expect(missing.every((id) => id.startsWith("trader:"))).toBe(true);
   });
 });
 
@@ -252,7 +262,8 @@ describe("planWave, depth", () => {
     // wave 5: 1192 of 14505 on G8L-18b's portrait layout (the arena's long route north, the north street's four buildings)
     // G8L-28: 4464 of 36162 on the walking fixture (G8L-19b's counts, 8 walkers at rich where wave 5 had 4)
     // G8L-26: 4773 of 34556 on the final layout
-    expect([walks.length, walks.length - early.length]).toEqual([34556, 4773]);
+    // 2026-11-29: 4069 of 34357 since G8L-33 (a resting trader keeps out of a building another rests by) and the observatory's cell (3a89578cc)
+    expect([walks.length, walks.length - early.length]).toEqual([34357, 4069]);
   });
 });
 
@@ -449,9 +460,11 @@ describe("planWave, a party with no free square cell", () => {
     const taken = new Set(square.map(cellKey));
     const moved = traders(plan).filter((a) => taken.has(cellKey(plan.ends[a.id] as Cell)));
     expect(moved).toEqual([]);
-    expect(traders(plan).map((a) => plan.ends[a.id])).toEqual(
-      traders(plan).map((a) => first.ends[a.id]),
-    );
+    // G8L-33: the party keeps every trader, the plain wave one resting trader less by a building another rests by:
+    // the traders both plans show stand where they stood
+    const both = traders(plan).filter((a) => first.ends[a.id] !== undefined);
+    expect(both.length).toBeGreaterThan(0);
+    expect(both.map((a) => plan.ends[a.id])).toEqual(both.map((a) => first.ends[a.id]));
   });
 });
 

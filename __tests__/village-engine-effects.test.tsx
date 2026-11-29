@@ -70,7 +70,8 @@ describe("level 12 at night", () => {
     const { plan, scene } = seatedOf();
     const groups = scene.layers.objects
       .flatMap((e) => (e.kind === "building" ? (e.traits.effects ?? []) : []))
-      .filter((c) => c.use.startsWith("light."));
+      // G8L-51: the pools and blazes are baked into the night ground, never a glow host
+      .filter((c) => c.use.startsWith("light.") && !["light.pool", "light.blaze"].includes(c.use));
     expect(groups.length).toBeGreaterThan(5);
     const seated = new Set(plan.effectsOn.map((f) => f.id));
     for (const c of groups) {
@@ -81,12 +82,13 @@ describe("level 12 at night", () => {
     }
   }, 30_000);
 
-  test("the forge's smoke and sparks move with the clock", async () => {
+  // the sparks are parked since G8L-33 (vector presets wait for the end pass): the forge's painted smoke moves
+  test("the forge's smoke moves with the clock", async () => {
     await mount(12, "night", false);
     const { scene } = seatedOf();
     const forge = scene.layers.objects.find((e) => e.configId === "forge" && e.kind === "building");
     const ids = (forge?.traits.effects ?? [])
-      .filter((c) => c.use === "sparks" || c.use === "smoke.chimney")
+      .filter((c) => c.use === "smoke.forge")
       .map((c) => c.id);
     expect(ids.length).toBe(4);
     const before = ids.map(styleOf);

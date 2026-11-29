@@ -301,7 +301,8 @@ describe("Ground and World layers", () => {
     let checked = 0;
     for (const e of compose(i).layers.objects) {
       const name = e.traits?.shadowStage;
-      if (!name) continue;
+      // a crown (the keep, the monument) bakes its own cast shadow into its skirt: no shipped shadow lists it (G8L-48)
+      if (!name || e.traits?.crown) continue;
       const stage = content.shadowsOf(e.configId)[name];
       assert(stage);
       const want = tiles.filter((_t, i) => listsTile(stage, i)).map((t) => rectKey(t.rect));
@@ -336,7 +337,8 @@ describe("Ground and World layers", () => {
     let checked = 0;
     for (const e of scene.layers.objects) {
       const name = e.traits?.shadowStage;
-      if (!name) continue;
+      // a crown (the keep, the monument) bakes its own cast shadow into its skirt: no shipped shadow lists it (G8L-48)
+      if (!name || e.traits?.crown) continue;
       const stage = content.shadowsOf(e.configId)[name];
       assert(stage);
       const want = tiles.filter((_t, i) => listsTile(stage, i)).map((t) => rectKey(t.rect));

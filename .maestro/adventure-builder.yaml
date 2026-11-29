@@ -42,6 +42,10 @@ appId: com.guiforge.bati.dev
 # Step 1: a quest written from the picker, without leaving the editor ("New quest" row), with a
 # movement written from the quest form ("New exercise" row). On a cleared state the hero has no
 # quest of their own, so the step that ends up in the list can only be the one made here.
+- scrollUntilVisible:
+    element:
+      id: "editor-add-step"
+    direction: DOWN
 - tapOn:
     id: "editor-add-step"
 - tapOn:

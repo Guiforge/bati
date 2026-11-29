@@ -1,10 +1,12 @@
 // G8-03: the painted terrain tiles, as the app draws them: one expo-image host each, under every ground host.
 import assert from "node:assert/strict";
 import { render, screen } from "@testing-library/react-native";
-import { Image, PixelRatio, StyleSheet } from "react-native";
+import { Dimensions, Image, PixelRatio, StyleSheet } from "react-native";
 import * as content from "@/components/village/engine/content";
 import { openDecodeCap } from "@/components/village/engine/kinds/art";
 import { VillageMap } from "@/components/village/engine/VillageMap";
+import { frameScene, openingBox } from "@/src/engine/core/camera";
+import { visibleSet } from "@/src/engine/core/reach";
 import { composeScene } from "@/src/engine/scene/compose";
 import { decodeSize, worldScale } from "@/src/engine/scene/decode";
 import { villageInput } from "@/tools/engine/scene-cmd";
@@ -25,7 +27,13 @@ jest.mock("@/components/village/engine/content", () => {
 });
 
 const IMAGE = "ViewManagerAdapter_ExpoImage";
-const REST = 1; // an unmeasured map rests on zoom level 1
+const REST = 2; // an unmeasured map frames the window: level 2 on the test window
+/** An unmeasured map decodes what the window frame shows at REST, the rest at level 1 (the far set). */
+const levelOf = (scene: Parameters<typeof visibleSet>[0], id: string) => {
+  const { width: w, height: h } = Dimensions.get("window");
+  const frame = frameScene(openingBox(scene), { w, h }, content.mapMeta.zoom);
+  return visibleSet(scene, frame, { w, h }, 0.125).has(id) ? REST : 1;
+};
 type Art = { src: number; w: number; h: number };
 type Src = { uri: string; width: number; height: number };
 // art.world holds the painting (src, w, h) the app resolves a uri from; worldConfig holds the keys only
@@ -77,7 +85,7 @@ describe("terrain hosts in the app", () => {
           PixelRatio.get(),
           openDecodeCap(),
           // the world tiles' own share (perf plan 1.2, zoom.worldDecode) on top of the rest level's factor
-          (content.mapMeta.zoom.decode[REST] ?? 1) *
+          (content.mapMeta.zoom.decode[levelOf(scene, p.id)] ?? 1) *
             worldScale(name, light, content.mapMeta.zoom.worldDecode),
         );
         const src = (h.props.source as Src[] | undefined)?.[0];

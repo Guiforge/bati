@@ -1,11 +1,12 @@
 import "./helpers/gestureRuntime";
 import assert from "node:assert/strict";
 import { act, fireEvent, render, renderHook, screen } from "@testing-library/react-native";
-import { PixelRatio } from "react-native";
+import { Dimensions, PixelRatio } from "react-native";
 import { GestureHandlerRootView, State } from "react-native-gesture-handler";
 import { fireGestureHandler, getByGestureTestId } from "react-native-gesture-handler/jest-utils";
 import * as Reanimated from "react-native-reanimated";
 import * as content from "@/components/village/engine/content";
+import * as perfMarks from "@/components/village/engine/dev/perfMarks";
 import { useCamera } from "@/components/village/engine/runtime/useCamera";
 import { villageRuntime } from "@/components/village/engine/runtime/villageRuntime";
 import { VillageMap } from "@/components/village/engine/VillageMap";
@@ -754,5 +755,19 @@ describe("VillageMap opening with reduced motion toggled", () => {
     await rerender(el(true));
     await advance(500);
     expect(opacity()).toBe(1);
+  });
+});
+
+describe("VillageMap opens at its final decode", () => {
+  test("the first render decodes at the level the layout picks: no host changes, one level mark", async () => {
+    const marks = jest.spyOn(perfMarks, "markLevel");
+    const { width, height } = Dimensions.get("window");
+    await mount();
+    const before = imageHosts().map((n) => sourceOf(n));
+    expect(before.length).toBeGreaterThan(0);
+    await act(() => layoutOf("village-map", width, height));
+    expect(imageHosts().map((n) => sourceOf(n))).toEqual(before);
+    expect(marks).toHaveBeenCalledTimes(1);
+    marks.mockRestore();
   });
 });

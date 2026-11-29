@@ -1,9 +1,11 @@
 import assert from "node:assert/strict";
 import { act, fireEvent, render, screen } from "@testing-library/react-native";
-import { Image, PixelRatio, StyleSheet } from "react-native";
+import { Dimensions, Image, PixelRatio, StyleSheet } from "react-native";
 import * as Reanimated from "react-native-reanimated";
 import * as content from "@/components/village/engine/content";
 import { VillageMap } from "@/components/village/engine/VillageMap";
+import { frameScene, openingBox } from "@/src/engine/core/camera";
+import { visibleSet } from "@/src/engine/core/reach";
 import { artOf } from "@/src/engine/scene/art";
 import { composeScene } from "@/src/engine/scene/compose";
 import { decodeSize } from "@/src/engine/scene/decode";
@@ -102,6 +104,15 @@ describe("VillageMap objects layer", () => {
         expect(typeof sourceOf(h).uri).toBe("string");
         expect(["contain", "cover"]).toContain(h.props.contentFit);
       }
+      // an unmeasured map frames the window: level 2 on the test window, hosts off that view at level 1
+      const scene = compose(input(n));
+      const { width: w, height: h } = Dimensions.get("window");
+      const seen = visibleSet(
+        scene,
+        frameScene(openingBox(scene), { w, h }, content.mapMeta.zoom),
+        { w, h },
+        0.125,
+      );
       let checked = 0;
       for (const e of objectsOf(n)) {
         const body = e.slot.find((s) => s.part === "body");
@@ -112,7 +123,7 @@ describe("VillageMap objects layer", () => {
           { w: art.w, h: art.h },
           PixelRatio.get(),
           null,
-          content.mapMeta.zoom.decode[1] ?? 1,
+          content.mapMeta.zoom.decode[seen.has(e.id) ? 2 : 1] ?? 1,
         );
         const host = byId(`${e.id}/body`);
         // jest's testUri ends with the asset path, so this ties the drawn painting to artOf, the lookup the budget sizes from.

@@ -41,6 +41,8 @@ export type CameraArgs = {
   reducedMotion: boolean;
   /** G8L-87: the town the walking camera keeps in view (camera.ts townInto). */
   town?: Town;
+  /** The window as a stand-in for the unmeasured first render, and the frame on it: its level is the one the first layout will pick. */
+  opening?: { area: Area; frame: Camera; town: Town };
 };
 export type CameraApi = {
   /** The live pose. */
@@ -108,6 +110,20 @@ const GLIDE = { duration: GLIDE_MS, easing: Easing.out(Easing.cubic) };
 const SHAKE_PX = 3;
 const SHAKE_MS = 120;
 
+/** The level the first layout will pick, read on the window; 0 when the render has no window. */
+function placeholderLevel(opening: CameraArgs["opening"], island: Rect): number {
+  if (!opening) return 0;
+  const l = cameraLimits(
+    island,
+    opening.area,
+    zoom.steps,
+    zoom.steps[0] ?? 0,
+    fitZoom(island, opening.area),
+    opening.town,
+  );
+  return zoomLevelOf(clampCamera(opening.frame, l).zoom, -1, zoom);
+}
+
 export function useCamera({
   area,
   island,
@@ -115,6 +131,7 @@ export function useCamera({
   growing,
   reducedMotion,
   town,
+  opening,
 }: CameraArgs): CameraApi {
   // the floor fits the whole island, not the opening frame: the player can always pinch out to all of it
   const limits = cameraLimits(
@@ -133,7 +150,9 @@ export function useCamera({
   );
   const camera = useSharedValue<Camera>(start);
   const [level, setLevel] = useState(() =>
-    area.w === 0 && !villageRuntime.camera ? 1 : zoomLevelOf(start.zoom, -1, zoom),
+    area.w === 0 && !villageRuntime.camera
+      ? placeholderLevel(opening, island)
+      : zoomLevelOf(start.zoom, -1, zoom),
   );
   useEffect(() => markLevel(level), [level]);
   const shakeY = useSharedValue(0);

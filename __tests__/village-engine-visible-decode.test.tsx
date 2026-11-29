@@ -1,12 +1,12 @@
 // Perf rule (PLAN 3.1, DECISIONS 13): at a level 2+ rest, hosts off the rest view decode at level 1; the set moves at rest only.
 import "./helpers/gestureRuntime";
 import assert from "node:assert/strict";
-import { act, fireEvent, render, screen } from "@testing-library/react-native";
+import { act, fireEvent, render, renderHook, screen } from "@testing-library/react-native";
 import { PixelRatio } from "react-native";
 import { GestureHandlerRootView, State } from "react-native-gesture-handler";
 import { fireGestureHandler, getByGestureTestId } from "react-native-gesture-handler/jest-utils";
 import * as content from "@/components/village/engine/content";
-import { openDecodeCap } from "@/components/village/engine/kinds/art";
+import { openDecodeCap, useStableSet } from "@/components/village/engine/kinds/art";
 import { villageRuntime } from "@/components/village/engine/runtime/villageRuntime";
 import { VillageMap } from "@/components/village/engine/VillageMap";
 import {
@@ -171,6 +171,20 @@ describe("visible-set decode", () => {
     expect([...a, ...b].filter((id) => !(a.has(id) && b.has(id)))).toEqual([]);
     expect(changed(before.out, sources().out)).toEqual([]);
   });
+});
+
+test("the far set keeps its reference while its ids do not change", async () => {
+  const { result, rerender } = await renderHook((p: Set<string> | null) => useStableSet(p), {
+    initialProps: new Set(["a", "b"]) as Set<string> | null,
+  });
+  const first = result.current;
+  await rerender(new Set(["b", "a"]));
+  expect(result.current).toBe(first);
+  const next = new Set(["a", "c"]);
+  await rerender(next);
+  expect(result.current).toBe(next);
+  await rerender(null);
+  expect(result.current).toBeNull();
 });
 
 const mount3 = () => mount(cameraAt(3, ground.x + ground.w * 0.3));

@@ -54,7 +54,7 @@ import {
 } from "./dev/bridge";
 import { LoadReportContext, loadGate } from "./dev/loads";
 import { mark } from "./dev/perfMarks";
-import { FarContext, RestLevelContext } from "./kinds/art";
+import { FarContext, RestLevelContext, useStableSet } from "./kinds/art";
 import { DoorsContext, seatedIds } from "./kinds/doors";
 import {
   CrossFadeContext,
@@ -102,7 +102,16 @@ const POP_BACK = { damping: 9, stiffness: 320, mass: 0.6 };
  * Perf plan 3.1: at rest level 2 and up, every scene id outside the rest view grown by an eighth;
  * those hosts decode at level 1. Null at levels 0 and 1, and on an unmeasured map, which has no view to be off.
  */
-function farIds(scene: Scene, rest: Camera, area: Area, level: number): Set<string> | null {
+function farIds(
+  scene: Scene,
+  restCamera: Camera,
+  measured: Area,
+  level: number,
+  pre: ReturnType<typeof openingOn>,
+): Set<string> | null {
+  // unmeasured: the window frame stands in, as it does for the level
+  const rest = pre?.frame ?? restCamera;
+  const area = pre?.area ?? measured;
   if (level < 2 || area.w <= 0) return null;
   const near = visibleSet(scene, rest, area, 0.125);
   const far = new Set<string>();
@@ -110,6 +119,19 @@ function farIds(scene: Scene, rest: Camera, area: Area, level: number): Set<stri
     for (const e of layer) if (!near.has(e.id)) far.add(e.id);
   return far;
 }
+
+/** The window as the viewport before the first layout, and the frame on it. */
+const openingOn = (
+  area: Area,
+  opened: Opening,
+  win: { width: number; height: number },
+  band: Band | undefined,
+) => {
+  if (area.w > 0) return undefined;
+  const on = { w: win.width, h: win.height };
+  const frame = frameScene(opened, on, mapMeta.zoom, band);
+  return { area: on, frame, town: townOf(opened, frame.zoom, band) };
+};
 
 /** G8L-90: the map's height and the folded title's scrim, which the coins fade out under (overlay.ts underTitle). */
 const underOf = (area: Area, band: Band | undefined) =>
@@ -437,6 +459,7 @@ export function VillageMap({
     shoot: (s) => live.current?.cam.focus({ x: s.to.x, y: s.to.y, w: 0, h: 0 }, s.to.zoom, s.ms),
     onSeen: onLevelSeen,
   });
+  const pre = openingOn(area, opened, screen, band);
   const cam = useCamera({
     area,
     island: ground.area,
@@ -444,10 +467,12 @@ export function VillageMap({
     growing: grown.playing,
     reducedMotion: modes.reducedMotion,
     town: townOf(opened, frame.zoom, band),
+    // the window stands in for the unmeasured area, so the first decode is already at the level the layout will pick
+    opening: pre,
   });
 
   // computed at rest only: restCamera moves when a gesture settles
-  const far = farIds(scene, cam.restCamera, area, cam.level);
+  const far = useStableSet(farIds(scene, cam.restCamera, area, cam.level, pre));
 
   useVillageSound({
     scene,

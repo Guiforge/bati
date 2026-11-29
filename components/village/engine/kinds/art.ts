@@ -1,5 +1,5 @@
 // The one body-art lookup of the map: src/engine/scene/art.ts artOf, on content.art (which holds `src`).
-import { createContext, useContext } from "react";
+import { createContext, useContext, useRef } from "react";
 import { Image, type ImageStyle, PixelRatio } from "react-native";
 import type { WaveSegment } from "@/src/engine/behaviour/plan";
 import { finitePose } from "@/src/engine/core/finite";
@@ -163,4 +163,16 @@ export function paintedPart(
       height: box.h,
     },
   };
+}
+
+/** The previous set while the next holds the same ids: an unchanged rest re-renders no context consumer. */
+export function useStableSet(next: Set<string> | null): Set<string> | null {
+  const kept = useRef(next);
+  const prev = kept.current;
+  if (
+    prev !== next &&
+    !(prev && next && prev.size === next.size && [...next].every((x) => prev.has(x)))
+  )
+    kept.current = next;
+  return kept.current;
 }

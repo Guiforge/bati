@@ -190,16 +190,29 @@ describe("masks load when the scene is composed (the inhabitants' cover rule rea
   // G8L-14: the hall and the archery range moved out of the centre, so no figure box meets them at compose.
   // G8L-18b: the portrait layout seats a figure against the castle wall at compose too
   // G8L-26: the well and the campfire left the figure boxes' meeting, campfire asked after the watchtower (final layout)
+  // G8L-93: the rank coins read every ranked building's mask while the overlay is composed (the coin's clear spot), and
+  // thousands of times, so the composition is held to the ids it asks and the order each is first asked, not to a call count
   const COMPOSE_ASKS = [
-    "tent",
-    "fountain",
-    "forge",
+    "well",
+    "archery_range",
     "armory",
-    "watchtower",
+    "barn",
     "campfire",
     "castle_wall",
-    // G8L-19b (A2, d70150f2a): the veil asks every standing building's mask at compose, in depth order, to hide a
-    // figure whose feet a roof in front paints over
+    "druid_grove",
+    "farm",
+    "forge",
+    "fountain",
+    "heroes_hall",
+    "quarry",
+    "tent",
+    "training_dummy",
+    "watchtower",
+    "windmill",
+    "wizard_tower",
+  ];
+  const distinct = (calls: readonly unknown[]) => [...new Set(calls)];
+  const LOAD_ORDER = [
     "windmill",
     "druid_grove",
     "barn",
@@ -230,41 +243,23 @@ describe("masks load when the scene is composed (the inhabitants' cover rule rea
   test("never ready and never tapped: maskOf is called by the composition alone, for the buildings a figure box meets, once each", async () => {
     await opened(input());
     await advance(5000);
-    expect(spy.mock.calls.map((c) => c[0])).toEqual(COMPOSE_ASKS);
+    expect(distinct(spy.mock.calls.map((c) => c[0]))).toEqual(COMPOSE_ASKS);
   });
 
   test("once ready, the map loads every building's masks once, after the compose asks", async () => {
     await opened(input());
     await settle();
-    expect(spy.mock.calls.map((c) => c[0])).toEqual([
-      ...COMPOSE_ASKS,
-      // G8L-18b: the load order follows the moved buildings' depth
-      // G8L-26: load order moved again with the final layout's depth
-      "windmill",
-      "druid_grove",
-      "barn",
-      "wizard_tower",
-      "farm",
-      "training_dummy",
-      "quarry",
-      "archery_range",
-      "tent",
-      "heroes_hall",
-      "well",
-      "forge",
-      "campfire",
-      "watchtower",
-      "armory",
-      "fountain",
-      "castle_wall",
-    ]);
+    const calls = spy.mock.calls.map((c) => c[0]);
+    // the compose asks first, then the load runs once through every building in depth order
+    expect(calls.slice(-LOAD_ORDER.length)).toEqual(LOAD_ORDER);
+    expect(distinct(calls.slice(0, -LOAD_ORDER.length))).toEqual(COMPOSE_ASKS);
   });
 
   test("not ready, one tap: maskOf was asked at open and the tap picks with every building's", async () => {
     const i = input();
     const onTap = jest.fn();
     await opened(i, { onTap });
-    expect(spy.mock.calls.map((c) => c[0])).toEqual(COMPOSE_ASKS);
+    expect(distinct(spy.mock.calls.map((c) => c[0]))).toEqual(COMPOSE_ASKS);
     await tapAt(portrait.w / 2, portrait.h / 2);
     expect(asked()).toEqual(configIds(i));
     const c = framed(i);

@@ -119,7 +119,7 @@ describe("generated app and dev index text", () => {
     expect(text).not.toContain("blockout/");
     for (const arg of requireArgs(text))
       expect(arg).toMatch(
-        /^"(\.\/skirts\/[0-9a-f]{16}\.webp|\.\.\/buildings\/[a-z_]+\/[a-z_/0-9]+\.(jour|nuit)\.webp|\.\.\/\.\.\/\.\.\/assets\/images\/village\/iso\/(accessoires|creatures|foret|champs|sol|rempart|pieces|repos|effects|rigs|rituel)\/[a-z_0-9.-]+\.webp)"$/,
+        /^"(\.\/skirts\/[0-9a-f]{16}\.webp|\.\/lit\/[a-z_]+\/[a-z_0-9]+\.(jour|nuit)\.webp|\.\.\/buildings\/[a-z_]+\/[a-z_/0-9]+\.(jour|nuit)\.webp|\.\.\/\.\.\/\.\.\/assets\/images\/village\/iso\/(accessoires|creatures|foret|champs|sol|rempart|pieces|repos|effects|rigs|rituel)\/[a-z_0-9.-]+\.webp)"$/,
       );
   });
 
@@ -147,6 +147,16 @@ describe("generated app and dev index text", () => {
         .filter(([, s]) => s.status === "judged" && s.production)
         .map(([stage]) => `${id}/${stage}`),
     );
+    // G8L-35, G8L-48: a crown (the keep's, the monument's) is drawn as a stage is, and ships with the app
+    const crowns = ids().flatMap(
+      (id) =>
+        (
+          JSON.parse(readFileSync(join(B, id, "building.json"), "utf8")) as {
+            crowns?: { visual: string }[];
+          }
+        ).crowns?.map((c) => `${id}/${c.visual}`) ?? [],
+    );
+    expected.push(...crowns);
     const { buildings } = evaluate(APP_TEXT);
     const actual = Object.entries(buildings).flatMap(([id, st]) =>
       Object.keys(st).map((stage) => `${id}/${stage}`),
@@ -189,16 +199,12 @@ describe("generated app and dev index text", () => {
 });
 
 describe("knip entries", () => {
-  test("knip.json lists both generated art indexes as entries", () => {
+  // d46239ee4: knip finds index.dev.ts by itself (the tests import it), so its entry was dropped as redundant
+  test("knip.json lists the app art index as an entry", () => {
     const { entry } = JSON.parse(readFileSync(join(ROOT, "knip.json"), "utf8")) as {
       entry: string[];
     };
-    expect(entry).toEqual(
-      expect.arrayContaining([
-        "content/village/generated/index.app.ts",
-        "content/village/generated/index.dev.ts",
-      ]),
-    );
+    expect(entry).toEqual(expect.arrayContaining(["content/village/generated/index.app.ts"]));
   });
 });
 
@@ -348,7 +354,9 @@ describe("art.buildingParts", () => {
   test("dev: each building with stage art lists exactly the non-stage images some rank can show, and no other building is listed", () => {
     const stageArt = evaluate(DEV_TEXT).buildings;
     const parts = partsOf(DEV_TEXT);
-    expect(Object.keys(parts).sort()).toEqual(Object.keys(stageArt).sort());
+    // a building with crowns only (the keep, the monument) has no stage visual to pair parts with
+    const staged = Object.keys(stageArt).filter((id) => Object.keys(node(id).stages).length > 0);
+    expect(Object.keys(parts).sort()).toEqual(staged.sort());
     for (const id of Object.keys(stageArt)) {
       const n = node(id);
       const stages = new Set(Object.values(n.stages).map((s) => s.visual));

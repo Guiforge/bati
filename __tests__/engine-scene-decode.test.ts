@@ -14,7 +14,8 @@ import { allProduction } from "./fixtures/engine/production";
 
 // The numbers of the contract, written out here so the test does not read what it checks.
 const STEPS = [0.6, 1, 1.75, 2.667];
-const DECODE = [0.636, 1.06, 1.75, 2.2];
+// 2026-11-30: level 1 is 0.7 (1.06 before), perf DECISIONS row 10 (layout.json zoom.decode[1])
+const DECODE = [0.636, 0.7, 1.75, 2.2];
 const HYST = 0.06;
 const TOP = STEPS.length - 1;
 const DENSITIES = ["2", "2.625", "3"] as const;
@@ -123,16 +124,16 @@ describe("decodeReport, hand-made hosts", () => {
 
   test("below the top level every host decodes at its level", () => {
     const r = decodeReport([A, B, C], content, env(1));
-    expect(r.pairs).toEqual(["212x212"]);
+    expect(r.pairs).toEqual(["140x140"]);
   });
 
   test("at the top level the hosts in the zone take the top factor, the others level 1", () => {
     const r = decodeReport([A, B, C], content, env(TOP, { x: -10, y: 0, w: 100, h: 50 }));
-    expect([...r.pairs].sort()).toEqual(["212x212", "440x440"]);
+    expect([...r.pairs].sort()).toEqual(["140x140", "440x440"]);
     const apart = decodeReport([A, B, C], content, env(TOP, { x: 200, y: 0, w: 40, h: 40 }));
-    expect([...apart.pairs].sort()).toEqual(["212x212", "440x440"]);
+    expect([...apart.pairs].sort()).toEqual(["140x140", "440x440"]);
     const none = decodeReport([A, B, C], content, env(TOP, { x: 500, y: 500, w: 40, h: 40 }));
-    expect(none.pairs).toEqual(["212x212"]);
+    expect(none.pairs).toEqual(["140x140"]);
   });
 
   test("assetPairs tells two assets of one size apart, pairs does not", () => {
@@ -159,12 +160,12 @@ describe("decodeReport, hand-made hosts", () => {
 
   test("mb at the top level puts the zone where it costs most, checked by hand", () => {
     // Zone 160 x 160 dp: viewport 210.56 x 1.25 / (1.75 x 0.94). It reaches A and B together
-    // (x in (-10, 100)), so A and B decode at 2.2 x 2 = 440 px and C at 1.06 x 2 = 212 px.
+    // (x in (-10, 100)), so A and B decode at 2.2 x 2 = 440 px and C at 0.7 x 2 = 140 px.
     const r = decodeReport([A, B, C], content, env(TOP));
-    const best = MB(2 * 440 * 440 + 212 * 212);
+    const best = MB(2 * 440 * 440 + 140 * 140);
     expect(r.mb["2"][TOP]).toBeCloseTo(best, 9);
     // below the top, no zone: every host at its level
-    expect(r.mb["2"][1]).toBeCloseTo(MB(3 * 212 * 212), 9);
+    expect(r.mb["2"][1]).toBeCloseTo(MB(3 * 140 * 140), 9);
     expect(r.mb["2"][0]).toBeCloseTo(MB(3 * Math.round(100 * 2 * 0.636) ** 2), 9);
     expect(r.mb["2"]).toHaveLength(STEPS.length);
   });
@@ -199,11 +200,11 @@ describe("decodeReport, hand-made hosts", () => {
   });
 
   test("the decode cap lowers mb", () => {
-    // three 100 dp hosts at level 1: 100 x 3 x 1.06 = 318 px open, 100 x 1.5 x 1.06 = 159 px capped
+    // three 100 dp hosts at level 1: 100 x 3 x 0.7 = 210 px open, 100 x 1.5 x 0.7 = 105 px capped
     const open = decodeReport([A, B, C], content, env(1)).mb["3"][1];
     const capped = decodeReport([A, B, C], content, { ...env(1), decodeCap: 1.5 }).mb["3"][1];
-    expect(open).toBeCloseTo(MB(3 * 318 * 318), 9);
-    expect(capped).toBeCloseTo(MB(3 * 159 * 159), 9);
+    expect(open).toBeCloseTo(MB(3 * 210 * 210), 9);
+    expect(capped).toBeCloseTo(MB(3 * 105 * 105), 9);
   });
 });
 

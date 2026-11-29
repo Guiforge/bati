@@ -28,6 +28,9 @@ const overlayIds = () =>
   all((n) => typeof n.props.testID === "string" && n.props.testID.startsWith("overlay:")).map(
     (n) => n.props.testID as string,
   );
+// G8L-93: the layer always mounts the marks (a coin on every ranked building, the best ones' medals); the claim
+// hosts are the rest: pin, glow, column, ring.
+const claimIds = () => overlayIds().filter((i) => !/\/(plaque|medal)$/.test(i));
 const svgsIn = (node: Node) =>
   node.queryAll((n) => n.type === "RNSVGSvgView", { includeSelf: true }).length;
 
@@ -39,12 +42,13 @@ describe("VillageMap claim overlay", () => {
     expect(byId(`overlay:${C}/hammer`)).toBeNull();
   });
 
-  test("an empty or missing claimable list mounts no overlay host", async () => {
+  test("an empty or missing claimable list mounts no claim host, the marks alone", async () => {
     await render(<VillageMap input={input} claimable={[]} />);
-    expect(overlayIds()).toEqual([]);
+    expect(claimIds()).toEqual([]);
+    expect(overlayIds().length).toBeGreaterThan(0);
     await screen.unmount();
     await render(<VillageMap input={input} />);
-    expect(overlayIds()).toEqual([]);
+    expect(claimIds()).toEqual([]);
   });
 
   test("the hammer is gone once the building is no longer claimable", async () => {
@@ -62,7 +66,7 @@ describe("VillageMap claim overlay", () => {
   test("five claimable buildings: five hammers, the first four glow, one Svg each", async () => {
     const ids = Object.keys(input.drawn).slice(0, 5) as BuildingId[];
     await render(<VillageMap input={input} claimable={ids} />);
-    const got = overlayIds();
+    const got = claimIds();
     expect(got.filter((i) => i.endsWith("/hammer")).length).toBe(5);
     expect(got.filter((i) => i.endsWith("/glow")).length).toBe(4);
     for (const id of got) {

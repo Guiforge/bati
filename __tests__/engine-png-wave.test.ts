@@ -23,7 +23,7 @@ import {
 import * as content from "@/content/village/generated/index.node";
 import { gestureOf, gestureY, STEP_BOB, STEP_MS } from "@/src/engine/behaviour/gestures";
 import { pointAt, type WaveActor, type WavePlan } from "@/src/engine/behaviour/plan";
-import { BIRD_SHADOW, footShadow } from "@/src/engine/scene/art";
+import { BIRD_SHADOW, figureScale, footShadow } from "@/src/engine/scene/art";
 import { artPose } from "@/src/engine/scene/poses";
 import type { Scene } from "@/src/engine/scene/types";
 import { type ActorDraw, actorArt, actorsAt } from "@/tools/engine/png/actors";
@@ -49,7 +49,7 @@ const drawOf = (plan: WavePlan, light: "day" | "night", t: number, id: string): 
   return d;
 };
 
-/** The box the app computes (kinds/Actor.tsx figureOf): the painting's pose, one frame, anchored at the foot, moved to `foot`. */
+/** The box the app computes (kinds/Actor.tsx figureOf): the painting's pose, one frame, anchored at the foot, at the figure's scale (G8L-33), moved to `foot`. */
 function appBox(
   a: WaveActor,
   sheet: string,
@@ -68,6 +68,7 @@ function appBox(
     { anchor: [art.anchor[0], art.anchor[1]], day: layer, night: layer },
     [foot[0], foot[1]],
     light,
+    figureScale(a.kind),
   );
 }
 const near = (got: object, want: object) => {
@@ -282,14 +283,16 @@ describe("drawScene paints the actors", () => {
   });
 
   test("a walker in front of the building, rank 1, covers it where they overlap", () => {
-    expect(px(draw(scene, day, S + 500, red), 100, 40)).toEqual(RED);
+    // G8L-33: the smith's box is 2/3 of the painting's, its top at y 41.3 at the foot (100, 100): (100, 50) is in both
+    expect(px(draw(scene, day, S + 500, red), 100, 50)).toEqual(RED);
     expect(px(draw(scene, day, S + 4000, red), 130, 60)).toEqual(RED);
   });
 
   test("a shadow is painted under the figure at its foot, and nowhere far from it", () => {
     const clear = { "trader:smith": solid([0, 0, 0, 0]) };
     const r = draw(empty, day, S + 2000, clear);
-    expect(px(r, 100, 70)[3]).toBeGreaterThan(0);
+    // G8L-41: the contact is stretched toward screen right by the cast (SUN.len x 20 dp) and rides the step's bob
+    expect(px(r, 110, 67)[3]).toBeGreaterThan(0);
     expect(px(r, -100, 120)).toEqual([0, 0, 0, 0]);
     expect(px(draw(empty, day, S + 2000, red), 100, 70)).toEqual(RED);
   });

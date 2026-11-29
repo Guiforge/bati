@@ -17,12 +17,14 @@ import { type Cell, cellKey } from "@/src/engine/core/grid";
 import { ART_CELL_PX, CELL_DP, type Point, project } from "@/src/engine/core/projection";
 import { blocksAt } from "@/src/engine/nav/occupancy";
 import type { StageMask } from "@/src/engine/pick/pick";
-import { CONTACT_SHADOW, footShadow } from "@/src/engine/scene/art";
+import { CONTACT_SHADOW, FIGURE_HEIGHT, FIGURE_SCALE, footShadow } from "@/src/engine/scene/art";
 import { composeScene } from "@/src/engine/scene/compose";
 import { islandOn } from "@/src/engine/scene/fields";
 import { standingAt } from "@/src/engine/scene/ground";
 import { KINDS } from "@/src/engine/scene/kinds";
 import { sortObjects } from "@/src/engine/scene/order";
+import { restingHosts } from "@/src/engine/scene/parked";
+import { SUN } from "@/src/engine/scene/shadows";
 import type { Entity, Scene } from "@/src/engine/scene/types";
 import { bodySheet } from "@/tools/engine/png/resolve";
 import { runScene, sceneOf, villageInput } from "@/tools/engine/scene-cmd";
@@ -65,6 +67,8 @@ const partyAt = (n: number, day: number): Scene =>
 
 const inhabitants = (scene: Scene): Entity[] =>
   scene.layers.objects.filter((e) => e.kind === "inhabitant");
+// G8L-33: at most one resting figure per building, so a day places at most countByLevel, often fewer (a pair's quiet half is one of the two)
+const capOf = (n: number) => config.countByLevel[n - 1] ?? 0;
 // the cell is in the id (`inhabitant:<role>@gx,gy`): the box follows the sheet anchor, the pair's drawer stands between two cells
 const cellOf = (e: Entity): Cell => {
   const [x = Number.NaN, y = Number.NaN] = (e.id.split("@")[1] ?? "").split(",").map(Number);
@@ -208,14 +212,26 @@ function nearestTrades(cell: Cell, n: number): Set<string> {
 }
 
 describe("how many, and where", () => {
-  test.each(LEVELS)("level %i places countByLevel inhabitants on every day", (n) => {
-    for (const day of [1, 2, 3, 7])
-      expect({ n, day, count: inhabitants(sceneAt(n, day)).length }).toEqual({
-        n,
-        day,
-        count: config.countByLevel[n - 1],
-      });
-  });
+  test.each(LEVELS)(
+    "level %i places some inhabitants, at most countByLevel, one resting per building, on every day",
+    (n) => {
+      for (const day of [1, 2, 3, 7]) {
+        const scene = sceneAt(n, day);
+        const list = inhabitants(scene);
+        const resting = list.filter((e) => e.slot.length > 0);
+        expect({ n, day, ok: list.length >= 1 && list.length <= capOf(n) }).toEqual({
+          n,
+          day,
+          ok: true,
+        });
+        expect({ n, day, hosts: restingHosts(list, scene.layers.objects).size }).toEqual({
+          n,
+          day,
+          hosts: resting.length,
+        });
+      }
+    },
+  );
 
   test("the day changes the placement, the same input gives byte-identical JSON", () => {
     for (const n of [6, 12]) {
@@ -230,7 +246,8 @@ describe("how many, and where", () => {
     }
     const opts = { n: 12, light: "day", quality: "standard", day: 3 } as const;
     expect(JSON.stringify(sceneOf(opts))).toBe(JSON.stringify(sceneOf(opts)));
-    expect(inhabitants(sceneOf(opts)).length).toBe(12);
+    expect(inhabitants(sceneOf(opts)).length).toBeLessThanOrEqual(12);
+    expect(inhabitants(sceneOf(opts)).length).toBeGreaterThan(0);
   });
 
   test("every inhabitant stands on the island, on a cell nothing blocks, one per cell", () => {
@@ -239,7 +256,7 @@ describe("how many, and where", () => {
       for (const day of [1, 4]) {
         const scene = sceneAt(n, day);
         const list = inhabitants(scene);
-        expect(list.length).toBe(config.countByLevel[n - 1]);
+        expect(list.length).toBeLessThanOrEqual(capOf(n));
         const bad = list.flatMap((e) => [
           ...footprintCells(e)
             .filter((c) => !on(c[0], c[1]) || blocksAt(scene.occupancy, c) !== "none")
@@ -254,11 +271,14 @@ describe("how many, and where", () => {
     }
   }, 120_000);
 
-  test("the inhabitant count only grows with the level", () => {
-    const counts = LEVELS.map((n) => inhabitants(sceneAt(n, 1)).length);
-    expect(counts).toEqual(config.countByLevel);
-    for (let i = 1; i < counts.length; i++)
-      expect(counts[i] ?? 0).toBeGreaterThanOrEqual(counts[i - 1] ?? 0);
+  test("the cap only grows with the level, and a bigger village seats more over ten days", () => {
+    expect(LEVELS.map(capOf)).toEqual(config.countByLevel);
+    for (let i = 1; i < config.countByLevel.length; i++)
+      expect(config.countByLevel[i] ?? 0).toBeGreaterThanOrEqual(config.countByLevel[i - 1] ?? 0);
+    const seated = (n: number) =>
+      DAYS.reduce((sum, day) => sum + inhabitants(sceneAt(n, day)).length, 0);
+    expect(seated(12)).toBeGreaterThan(seated(6));
+    expect(seated(6)).toBeGreaterThan(seated(1));
   });
 });
 
@@ -266,7 +286,7 @@ describe("what each one is", () => {
   test("the role is the trade of one of the three nearest built buildings", () => {
     for (const n of LEVELS) {
       const scene = sceneAt(n, 2);
-      expect(inhabitants(scene).length).toBe(config.countByLevel[n - 1]);
+      expect(inhabitants(scene).length).toBeLessThanOrEqual(capOf(n));
       const wrong = inhabitants(scene)
         .filter((e) => !nearestTrades(cellOf(e), n).has(roleOf(e)))
         .map((e) => `${e.id} wants ${[...nearestTrades(cellOf(e), n)]}`);
@@ -376,7 +396,8 @@ describe("the rest poses as actor sheets", () => {
           const pose = quiet.has(e) ? "talking" : poseOf(e);
           const s = sheets[roleOf(e)]?.[pose];
           assert(s, `${e.id} ${pose}`);
-          const ks = K * (s.scale ?? 1);
+          // G8L-33: every villager at FIGURE_SCALE of its painting, about its feet
+          const ks = K * (s.scale ?? 1) * FIGURE_SCALE;
           const [cx, cy] = feetOf(e);
           expect(s.scale === undefined).toBe(pose === "idle");
           expect(e.pose.w).toBeCloseTo(s.frame[0] * ks, 6);
@@ -419,7 +440,8 @@ describe("the 30 % rule", () => {
           if (cover > config.cover.max) over.push(`${n}/${day} ${e.id} ${cover.toFixed(3)}`);
         }
       }
-    expect(count).toBe(DAYS.length * config.countByLevel.reduce((a, b) => a + b, 0));
+    expect(count).toBeLessThanOrEqual(DAYS.length * config.countByLevel.reduce((a, b) => a + b, 0));
+    expect(count).toBeGreaterThan(0);
     expect(over).toEqual([]);
   }, 300_000);
 });
@@ -552,7 +574,8 @@ describe("the CLI", () => {
     const r = runScene(["scene", "--level", "12", "--light", "day", "--json"]);
     expect(r.code).toBe(0);
     const scene = JSON.parse(r.stdout) as Scene;
-    expect(inhabitants(scene).length).toBe(12);
+    expect(inhabitants(scene).length).toBeLessThanOrEqual(12);
+    expect(inhabitants(scene).length).toBeGreaterThan(0);
   }, 120_000);
 });
 
@@ -603,10 +626,19 @@ describe("contact shadow and feet placement", () => {
 
   test("footShadow is the ellipse box of width poseW * 0.35, height 0.4 of that, centred on the feet", () => {
     expect(CONTACT_SHADOW).toEqual({ w: 0.35, h: 0.4, max: 11 });
-    expect(footShadow([10, 20], 20)).toEqual({ x: 6.5, y: 18.6, w: 7, h: 2.8000000000000003 });
-    // G8L-19c: a wide canvas never widens the shadow past `max` a figure
-    expect(footShadow([10, 20], 100).w).toBe(11);
-    expect(footShadow([10, 20], 100, 2).w).toBe(22);
+    // G8L-41: the contact stretched by the figure's cast, SUN.len x FIGURE_HEIGHT to the right, leaning with SUN.dir
+    const cast = SUN.len * FIGURE_HEIGHT;
+    const shadow = footShadow([10, 20], 20);
+    expect(shadow.x).toBeCloseTo(6.5, 9);
+    expect(shadow.y).toBeCloseTo(18.6 + (SUN.dir[1] * cast) / 2, 9);
+    expect(shadow.w).toBeCloseTo(7 + cast, 9);
+    expect(shadow.h).toBeCloseTo(2.8, 9);
+    // G8L-19c: a wide canvas never widens the contact past `max` a figure, at G8L-33's FIGURE_SCALE
+    expect(footShadow([10, 20], 100).w).toBeCloseTo(CONTACT_SHADOW.max * FIGURE_SCALE + cast, 9);
+    expect(footShadow([10, 20], 100, 2).w).toBeCloseTo(
+      2 * CONTACT_SHADOW.max * FIGURE_SCALE + cast,
+      9,
+    );
   });
 
   test("every drawn inhabitant carries traits.contact = footShadow(projected cell centre, pose.w x the figures its painting holds); a pair's quiet talker none", () => {
@@ -710,7 +742,9 @@ describe("a pair that cannot form", () => {
       stories: c.stories.map((s) => (s.figures > 1 ? { ...s, at: "place:nowhere" } : s)),
     }));
     const scene = at(stub, 12, 1);
-    expect(inhabitants(scene).length).toBe(content.inhabitantsConfig().countByLevel[11]);
+    expect(inhabitants(scene).length).toBeLessThanOrEqual(
+      content.inhabitantsConfig().countByLevel[11] ?? 0,
+    );
   });
 
   test("a cover limit of zero refuses pairs whose footprint hides a figure, and none is placed hidden", () => {

@@ -226,18 +226,12 @@ export function composeScene(
   // Without masks the 30 % cover rule cannot be read, so nobody is placed.
   if (typeof mode !== "object" && options.masks) {
     const { masks } = options;
-    layers.objects = t("order", () =>
-      sortObjects(
-        [
-          ...layers.objects,
-          ...oneResidentPerBuilding(
-            placeInhabitants(input, content, layers.objects, occupancy, masks),
-            layers.objects,
-          ),
-        ],
-        options.order,
-      ),
-    );
+    layers.objects = t("order", () => {
+      const placed = placeInhabitants(input, content, layers.objects, occupancy, masks);
+      // G8L-33: one resting figure per building; a party is the crowd on the square, so it keeps everyone
+      const kept = input.partyGathering ? placed : oneResidentPerBuilding(placed, layers.objects);
+      return sortObjects([...layers.objects, ...kept], options.order);
+    });
   }
   let sceneBounds = bounds;
   if (typeof mode === "object") {

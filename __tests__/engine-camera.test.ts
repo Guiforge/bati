@@ -4,6 +4,7 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
+import { buildingOf } from "@/content/village/generated/buildings";
 import { mapMeta } from "@/content/village/generated/config";
 import { groundAt } from "@/content/village/generated/ground";
 import { mapAt } from "@/content/village/generated/map";
@@ -289,80 +290,92 @@ describe("engine camera framing", () => {
     expect(screenY(f, 200)).toBeCloseTo(400 + DROP_MAX * 800, 9);
   });
 
-  // G8L-34 (owner, 2026-11-26): a village too big to open whole opens on its heart at OPENING_FLOOR
-  describe("the heart rule", () => {
-    // 400 x 800 less 100 at the top and 300 at the foot: a 400 x 400 band; at the floor it holds 400 / F map dp
+  // G8L-38 replaced G8L-34's "a village too big to open whole opens on its heart at the floor": the opening is the
+  // closest zoom, from the cap down to OPENING_FLOOR, where no trophy is cut, the heart and the newest whole; the
+  // built extent's middle is the target across and down (G8L-52). Only when no zoom is clean does it stop at the floor.
+  describe("the opening rule", () => {
+    // 400 x 800 less 100 at the top and 300 at the foot: a 400 x 400 band, screen y 100 to 500
     const band = { top: 100, bottom: 300 };
     const F = OPENING_FLOOR;
-    const side = 400 / F;
+    const cap = steps[2] ?? 0;
     const heart = { x: 480, y: 900, w: 40, h: 40 };
     const big = { x: 0, y: 0, w: 1000, h: 2000, heart };
     const box = (x: number, y: number, w = 20, h = 20) => ({ x, y, w, h });
+    // a trophy wider than the floor's screen (400 / F), over the heart's rows: cut at every zoom, whole or out nowhere
+    const wide = (y: number) => box(100, y, 800, 40);
     /** The map y at the band's middle (screen y 300). */
     const middle = (f: Camera) => f.y + (300 - area.h / 2) / f.zoom;
+    const side = (f: Camera) => 400 / f.zoom;
+    /** Whole on the screen across and in the band down, at the opening inset. */
+    const whole = (f: Camera, r: Rect) => {
+      const [l, rt] = [area.w / 2 + (r.x - f.x) * f.zoom, area.w / 2 + (r.x + r.w - f.x) * f.zoom];
+      const [t, b] = [screenY(f, r.y), screenY(f, r.y + r.h)];
+      return l >= 0 && rt <= area.w && t >= 100 && b <= 500;
+    };
 
-    test("a box that fits the band at the floor ignores the heart", () => {
-      const fits = { x: 0, y: 0, w: 200, h: 400 };
-      expect(frameScene({ ...fits, heart }, area, framing, band)).toEqual(
-        frameScene(fits, area, framing, band),
-      );
+    test("a village the band holds at the cap opens at the cap, its extent centred", () => {
+      const small = { x: 400, y: 800, w: 200, h: 300, heart };
+      const f = frameScene(small, area, framing, band);
+      expect(f.zoom).toBe(cap);
+      expect(f.x).toBe(500);
+      expect(middle(f)).toBeCloseTo(950, 9);
     });
 
-    test("a box too big at the floor opens at the floor, centred across on the heart", () => {
-      const f = frameScene(big, area, framing, band);
+    test("a trophy no zoom shows whole opens at the floor, the extent's middle across and down", () => {
+      const f = frameScene({ ...big, trophies: [wide(880)] }, area, framing, band);
       expect(f.zoom).toBe(F);
       expect(f.x).toBe(500);
-      // no heart (a scene compose did not measure): framed whole as before, under the floor
-      expect(frameScene({ x: 0, y: 0, w: 1000, h: 2000 }, area, framing, band).zoom).toBeLessThan(
-        F,
-      );
+      expect(middle(f)).toBeCloseTo(1000, 9);
+      expect(whole(f, heart)).toBe(true);
     });
 
-    test("down, the band is filled with the box, and the heart's middle is the band's when nothing else counts", () => {
-      expect(middle(frameScene(big, area, framing, band))).toBeCloseTo(920, 9);
-      // a heart near the box's top: the band stops at the box's top, no land above it
-      const top = frameScene({ ...big, heart: { ...heart, y: 10 } }, area, framing, band);
-      expect(middle(top) - side / 2).toBeGreaterThanOrEqual(0);
-      expect(middle(top) - side / 2).toBeLessThan(1);
-      const foot = frameScene({ ...big, heart: { ...heart, y: 1990 } }, area, framing, band);
-      expect(middle(foot) + side / 2).toBeLessThanOrEqual(2000);
-      expect(middle(foot) + side / 2).toBeGreaterThan(1999);
+    test("down, the band stays on the box: no land above its top or below its foot", () => {
+      const at = (y: number) =>
+        frameScene(
+          { ...big, heart: { ...heart, y }, trophies: [wide(y - 20)] },
+          area,
+          framing,
+          band,
+        );
+      const top = at(30);
+      expect(middle(top) - side(top) / 2).toBeGreaterThanOrEqual(-1e-9);
+      const foot = at(1950);
+      expect(middle(foot) + side(foot) / 2).toBeLessThanOrEqual(2000 + 1e-9);
     });
 
-    test("a box shorter than the band at the floor is centred in it", () => {
-      const f = frameScene({ x: 0, y: 0, w: 2000, h: 300, heart }, area, framing, band);
-      expect([f.zoom, f.x]).toEqual([F, 500]);
+    test("a box shorter than the band at the floor is centred in it, the heart whole across", () => {
+      const short = { x: 0, y: 0, w: 2000, h: 300, heart: box(480, 100, 40, 40) };
+      const f = frameScene({ ...short, trophies: [wide(90)] }, area, framing, band);
+      expect(f.zoom).toBe(F);
       expect(middle(f)).toBeCloseTo(150, 9);
+      expect(whole(f, short.heart)).toBe(true);
     });
 
-    test("among the fillings, the one that keeps the most trophies whole in the band", () => {
-      // one trophy at the heart, two lower: the band moves down to hold all three, off the heart's middle
-      const trophies = [box(490, 900), box(490, 1150), box(400, 1200)];
-      const m = middle(frameScene({ ...big, trophies }, area, framing, band));
-      const whole = (t: Rect) => t.y >= m - side / 2 && t.y + t.h <= m + side / 2;
-      expect(trophies.every(whole)).toBe(true);
+    test("trophies near the heart are whole at the cap, those far off are out and do not move the band", () => {
+      const trophies = [box(490, 900), box(490, 950), box(400, 980), box(490, 1500)];
+      const f = frameScene({ ...big, trophies }, area, framing, band);
+      expect(f.zoom).toBe(cap);
+      expect(trophies.slice(0, 3).every((t) => whole(f, t))).toBe(true);
+      expect(whole(f, box(490, 1500))).toBe(false);
       // a trophy off the screen across does not count, so it does not move the band
       const away = [box(0, 1800)];
       expect(middle(frameScene({ ...big, trophies: away }, area, framing, band))).toBeCloseTo(
-        920,
+        1000,
         9,
       );
     });
 
-    test("the newest whole wins over the count, and over the heart's exact centre across", () => {
-      const trophies = [box(490, 300), box(490, 350), box(480, 380)];
-      const newest = [box(495, 1500)];
-      const m = middle(frameScene({ ...big, trophies, newest }, area, framing, band));
-      expect(1500).toBeGreaterThanOrEqual(m - side / 2);
-      expect(1520).toBeLessThanOrEqual(m + side / 2);
-      // a newest building past the screen's right edge: the least shift across that brings it in
-      const right = box(500 + 200 / F, 900, 40, 20);
+    test("the heart and the newest are whole together, and shifted the least across", () => {
+      const f = frameScene({ ...big, newest: [box(495, 1100)] }, area, framing, band);
+      expect([heart, box(495, 1100)].every((r) => whole(f, r))).toBe(true);
+      // a newest building past the screen's right edge: the least shift across that brings it in, one inset from the edge
+      const right = box(790, 900, 40, 20);
       const r = frameScene({ ...big, newest: [right] }, area, framing, band);
-      expect(200 + (right.x + right.w - r.x) * F).toBeCloseTo(400, 9);
-      // one that cannot fit across leaves the heart centred
-      expect(frameScene({ ...big, newest: [box(0, 900, 1000, 20)] }, area, framing, band).x).toBe(
-        500,
-      );
+      expect(whole(r, heart)).toBe(true);
+      expect(area.w / 2 + (right.x + right.w - r.x) * r.zoom).toBeCloseTo(400 - 12, 9);
+      // one that cannot fit across leaves the extent centred
+      const out = frameScene({ ...big, newest: [box(0, 900, 1000, 20)] }, area, framing, band);
+      expect(out.x).toBe(500);
     });
   });
 
@@ -594,10 +607,15 @@ describe("engine camera opening box", () => {
   test.each(levels)(
     "level %i: the opening box is the level's span, at the painted extent's height",
     (n) => {
-      const boxes = painted(sceneAt(n)).map((p) => p.box);
+      // G8L-52: a building's painted box reaches its turning parts' boxes (the windmill's sails)
+      const turns = sceneAt(n).layers.objects.flatMap((e) =>
+        e.kind === "building" ? e.slot.flatMap((s) => (s.pivot && s.box ? [s.box] : [])) : [],
+      );
+      const boxes = [...painted(sceneAt(n)).map((p) => p.box), ...turns];
       const y0 = Math.min(...boxes.map((b) => b.y));
       const o = openingBox(sceneAt(n));
-      expect(o.w).toBe(spans[n - 1]);
+      // the table's span, or the built extent when that is wider (sails at 4 to 8, the observatory's move at 7 to 12)
+      expect(n <= 3 ? o.w === spans[n - 1] : o.w > (spans[n - 1] ?? 0)).toBe(true);
       const y1 = Math.max(...boxes.map((b) => b.y + b.h));
       // the extent rounded outward to the scene's 0.001 (invariant 4): never inside the painted boxes, at most 0.001 past them
       expect(o.y).toBeLessThanOrEqual(y0);
@@ -607,31 +625,25 @@ describe("engine camera opening box", () => {
     },
   );
 
-  // The reward curve, the coordinator's rules of 25 Nov (G8L-09b): into levels 2 to 4, where the village roughly
-  // doubles each time, the view may pull back 15 %, and 8 % after that. G8L-26: level 1 opens on the starting camp,
-  // closer than 1:1 (1.345, the 15 % steps up from level 3, which stays on tier 1); it opened at 1:1 before.
-  test("level 1 opens closer than 1:1, the zoom steps down at most 15 % into levels 2 to 4 and 8 % after, and is the span's", () => {
+  // G8L-09b's reward curve (15 % into levels 2 to 4, 8 % after) was a table of spans. Since G8L-38 the zoom is the
+  // closest one where no trophy is cut, down to OPENING_FLOOR (0.69, G8L-52), so it is pinned as measured; what stays
+  // a rule is its shape: a bigger village never opens closer. 2 to 3 and 3 to 4 now pull back 21 % and 18 %, past the
+  // old 15 %: an owner call, listed in the securing report.
+  test("the opening zoom is the closest no-cut one: 1.36 at level 1, down to the floor from level 7", () => {
     expect(spans).toHaveLength(12);
     const zooms = levels.map((n) => frameAt(n).zoom);
-    expect(zooms[0]).toBeGreaterThan(1.34);
-    // G8L-18b: the span or, on the tall villages of levels 9 to 12, the painted height (the span's alone before)
-    const bandH = bandFoot - APP_BAND.top;
-    // G8L-34: never under OPENING_FLOOR
-    zooms.forEach((z, i) => {
-      const h = openingBox(sceneAt(i + 1)).h;
-      expect(z).toBeCloseTo(
-        Math.max(
-          OPENING_FLOOR,
-          Math.min(steps[2] ?? 1, (MARGIN * PHONE_AREA.w) / (spans[i] ?? 0), (MARGIN * bandH) / h),
-        ),
-        9,
-      );
-    });
+    expect(zooms.map((z) => Math.round(z * 1e3) / 1e3)).toEqual([
+      1.36, 1.22, 0.965, 0.79, 0.775, 0.715, 0.69, 0.69, 0.69, 0.69, 0.69, 0.69,
+    ]);
+    expect(zooms.every((z) => z >= OPENING_FLOOR && z <= (steps[2] ?? 1))).toBe(true);
     const ratios = levels.slice(1).map((n) => ({
       n,
-      ok: (zooms[n - 1] ?? 0) / (zooms[n - 2] ?? 1) >= (n <= 4 ? 0.85 : 0.92),
+      ratio: (zooms[n - 1] ?? 0) / (zooms[n - 2] ?? 1),
     }));
-    expect(ratios.filter((r) => !r.ok)).toEqual([]);
+    expect(ratios.filter((r) => r.ratio > 1)).toEqual([]);
+    expect(ratios.filter((r) => r.ratio < (r.n <= 4 ? 0.85 : 0.92)).map((r) => r.n)).toEqual([
+      3, 4,
+    ]);
   });
 
   // An opening just above a decode tier's start decodes the whole tier for a few % of size: within 8 % of the
@@ -667,11 +679,14 @@ describe("engine camera opening box", () => {
     assert(e);
     return maskBox(e);
   };
-  /** The level's earnings: the buildings it unlocks, else the landmarks standing (a monument stage at 10 to 12). */
+  /** The level's earnings: the buildings it unlocks or crowns now (the keep from 7, the campfire's monument at 10 to 12), else the landmarks standing. */
   const newestOf = (n: number) => {
     const scene = sceneAt(n);
+    const crownedNow = (e: Entity) =>
+      e.traits.crown !== undefined &&
+      buildingOf(e.configId).crowns.find((c) => c.visual === e.traits.crown)?.from === n;
     const fresh = scene.layers.objects.filter(
-      (e) => e.kind === "building" && unlockOf[e.configId] === n,
+      (e) => e.kind === "building" && (unlockOf[e.configId] === n || crownedNow(e)),
     );
     return fresh.length > 0
       ? fresh.map((e) => ({ id: e.id, box: maskBox(e) }))
@@ -679,10 +694,10 @@ describe("engine camera opening box", () => {
   };
   const atFloor = levels.filter((n) => frameAt(n).zoom === OPENING_FLOOR);
 
-  test("levels 1 to 3 open whole above the floor, 4 to 12 on the heart at the floor", () => {
-    expect(OPENING_FLOOR).toBe(0.85);
-    expect(atFloor).toEqual(levels.slice(3));
-    expect(levels.filter((n) => frameAt(n).zoom > OPENING_FLOOR)).toEqual([1, 2, 3]);
+  test("levels 1 to 6 open above the floor, 7 to 12 at it (0.85 until G8L-52)", () => {
+    expect(OPENING_FLOOR).toBe(0.69);
+    expect(atFloor).toEqual(levels.slice(6));
+    expect(levels.filter((n) => frameAt(n).zoom > OPENING_FLOOR)).toEqual([1, 2, 3, 4, 5, 6]);
   });
 
   // Owner, 2026-11-28 (observatory moved to (-6, 4)): the hull is wider than the screen less two insets at the floor, so
@@ -722,42 +737,26 @@ describe("engine camera opening box", () => {
     },
   );
 
-  test.each(levels.slice(3))(
-    "level %i: across, the heart is centred, or shifted the least that brings the newest whole",
-    (n) => {
-      const f = frameAt(n);
-      const h = onScreen(f, heartOf(n));
-      const off = (h.l + h.r) / 2 - PHONE_AREA.w / 2;
-      const edges = newestOf(n).flatMap(({ box }) => {
-        const s = onScreen(f, box);
-        return [s.l, PHONE_AREA.w - s.r];
-      });
-      const shifted = Math.abs(off) > 0.01;
-      // shifted, some newest building sits on the screen's edge and the heart stays on screen
-      expect({
-        onEdge: Math.min(...edges.map(Math.abs)) < 0.01,
-        heartIn: h.l >= 0 && h.r <= PHONE_AREA.w,
-      }).toEqual({ onEdge: shifted, heartIn: true });
-      // the levels where the newest pushes it: 6 (watchtower), 7 (observatory), 8 (dragon lair)
-      expect(shifted).toBe([6, 7, 8].includes(n));
-    },
-  );
+  // G8L-52: the built extent's middle is the target, not the heart (which sat at 58 % of the band in G8L-38)
+  test.each(levels)("level %i: across, the built extent is centred, the heart on screen", (n) => {
+    const f = frameAt(n);
+    const s = onScreen(f, openingBox(sceneAt(n)));
+    const h = onScreen(f, heartOf(n));
+    expect((s.l + s.r) / 2).toBeCloseTo(PHONE_AREA.w / 2, 6);
+    expect(h.l >= 0 && h.r <= PHONE_AREA.w).toBe(true);
+  });
 
-  test.each(levels.slice(3))(
-    "level %i: down, the band is filled with the built extent, or the extent is centred in it when shorter",
+  test.each(levels)(
+    "level %i: down, the built extent is shorter than the band and centred in it, raised by the lift at 10 to 12",
     (n) => {
       const f = frameAt(n);
       const s = onScreen(f, openingBox(sceneAt(n)));
-      const short = s.b - s.t < bandH;
       const mid = (APP_BAND.top + bandFoot) / 2;
-      // filled: no strip of land above or below the built extent; short: its middle at the band's
-      expect({
-        top: short || s.t <= APP_BAND.top + 1e-6,
-        foot: short || s.b >= bandFoot - 1e-6,
-        centred: !short || Math.abs((s.t + s.b) / 2 - mid) < 1e-6,
-      }).toEqual({ top: true, foot: true, centred: true });
-      // the short ones at the floor: 4 to 7
-      expect(short).toBe(n <= 7);
+      expect(s.b - s.t).toBeLessThan(bandH);
+      const lift = (mapMeta.zoom.openingLift?.[n - 1] ?? 0) * f.zoom;
+      const off = (s.t + s.b) / 2 - mid;
+      // lifted as far as no trophy is cut (G8L-82): up, by no more than the lift; unlifted, centred
+      expect(lift === 0 ? Math.abs(off) < 1e-6 : off < -1e-6 && off >= -lift).toBe(true);
     },
   );
 

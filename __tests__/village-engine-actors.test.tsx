@@ -17,6 +17,7 @@ import { VillageMap } from "@/components/village/engine/VillageMap";
 import { gestureOf, gestureY } from "@/src/engine/behaviour/gestures";
 import { pointAt, type WaveActor, type WavePlan } from "@/src/engine/behaviour/plan";
 import { cycleMs, waveTarget } from "@/src/engine/core/time";
+import { figureScale } from "@/src/engine/scene/art";
 import { entityId } from "@/src/engine/scene/ids";
 import { artPose } from "@/src/engine/scene/poses";
 import type { Scene } from "@/src/engine/scene/types";
@@ -51,9 +52,10 @@ jest.mock("@/components/village/engine/content", () => {
     jest.requireActual("@/components/village/engine/content"),
   );
   const app = jest.requireActual("@/content/village/generated/index.app");
+  const { distinctSheets } = require("./helpers/walkingContent");
   return Object.defineProperty({ ...actual }, "art", {
     enumerable: true,
-    get: () => (mockApp.on ? app.art : actual.art),
+    get: () => distinctSheets(mockApp.on ? app.art : actual.art),
   });
 });
 
@@ -253,7 +255,10 @@ describe("hosts of the plan's actors", () => {
     assert(next);
     expect(next).not.toBe(wave);
     const after = traders.map((id) => hostOf(id)[0]?.unstable_fiber?.stateNode);
-    expect(after.map((i, k) => i === before[k])).toEqual(traders.map(() => true));
+    // G8L-33: a resting trader keeps out of a building another figure rests by, so one may not be in the next wave
+    const kept = traders.flatMap((id, k) => (next.actors.some((a) => a.id === id) ? [k] : []));
+    expect(kept.length).toBeGreaterThan(0);
+    expect(kept.map((k) => after[k] === before[k])).toEqual(kept.map(() => true));
   });
 });
 
@@ -286,7 +291,7 @@ const translation = (id: string) => {
 };
 
 describe("a walker moves by transform from the clock", () => {
-  test("its animated style holds only transform and moves by the pointAt delta inside one segment", async () => {
+  test("its animated style holds only transform and opacity and moves by the pointAt delta inside one segment", async () => {
     const { wave, at } = await layerAt(0);
     const a = wave.actors.find((x) => wave.walkers.includes(x.id) && walking(x).length > 0);
     assert(a);
@@ -299,8 +304,9 @@ describe("a walker moves by transform from the clock", () => {
     await at(l2);
     const two = translation(a.id);
     const [p1, p2] = [pointAt(a, l1), pointAt(a, l2)];
-    expect(one.keys).toEqual(["transform"]);
-    expect(two.keys).toEqual(["transform"]);
+    // transform and opacity only: the opacity is the veil's and the wave's fade (veilAlpha, G8L-36)
+    expect(one.keys.sort()).toEqual(["opacity", "transform"]);
+    expect(two.keys.sort()).toEqual(["opacity", "transform"]);
     expect(two.x - one.x).toBeCloseTo(p2[0] - p1[0], 4);
     // the host's translateY is the position plus G6-33's walk bob
     const bob = (l: number) => gestureY(gestureOf(content, a.configId), s, l);
@@ -462,10 +468,12 @@ describe("the sheets of production content", () => {
   const app = jest.requireActual("@/content/village/generated/index.app") as {
     art: { actorSheets: Sheets };
   };
-  const sheets = app.art.actorSheets;
-  const roles = Object.keys(sheets).filter((r) => sheets[r]?.walk);
+  const roles = Object.keys(app.art.actorSheets).filter((r) => app.art.actorSheets[r]?.walk);
+  // read through the mocked content once mockApp is on: it holds the production art with the distinct walkBack paintings
+  const sheetsNow = () => content.art.actorSheets as unknown as Sheets;
   // walkBack falls back to walk, night to day
   const expectedUri = (role: string, sheet: string, light: "day" | "night") => {
+    const sheets = sheetsNow();
     const s = sheets[role]?.[sheet] ?? (sheet === "walkBack" ? sheets[role]?.walk : undefined);
     const p = s?.[light] ?? s?.day;
     return p ? uriOf(p.src) : "none";
@@ -581,6 +589,7 @@ describe("a walker's absolute position", () => {
       { anchor: sh.anchor, day: layer, night: layer } as unknown as Parameters<typeof artPose>[0],
       [0, 0],
       "day",
+      figureScale(a.kind),
     );
     const point = pointAt(a, l);
     const style = StyleSheet.flatten(hostOf(a.id)[0]?.props.style as never) as {

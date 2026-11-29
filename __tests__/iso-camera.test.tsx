@@ -315,7 +315,8 @@ describe.each([
       // zoom 0.9645: q = min(PART_ILE * 300, zoom * 336) = 150, yMax = 300 / 2 - q - zoom * y0 = 249.908
       // (derived from the clamp).
       // G8L-18b: the arena at the north tip raised the island's top, y0 -334.3, so yMax = 322.44 (249.908 before)
-      expect(camera()).toEqual({ ...zoome, y: expect.closeTo(322.44, 2) });
+      // 3a89578cc moved the observatory to (-6, 4): the island's top is -264 again, so yMax = zoom * 264 = 315.744
+      expect(camera()).toEqual({ ...zoome, y: expect.closeTo(zoome.zoom * 264, 2) });
     });
 
     it("coasts after a drag", async () => {

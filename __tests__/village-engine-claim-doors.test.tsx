@@ -182,7 +182,9 @@ describe.each([
       await openDrawer(scene);
       await fireEvent.press(await scene.findByLabelText(FORGE_ROW));
       // The row opened the bubble on its building through the tap handler: state, not navigation.
-      expect((await scene.findByTestId("iso-bulle-nom")).props.accessibilityLabel).toBe(FORGE_ROW);
+      expect((await scene.findByTestId("iso-bulle-nom")).props.accessibilityLabel).toBe(
+        "Forge ready to evolve, Rank 4 of 10",
+      );
       await fireEvent.press(await scene.findByTestId("village-claim"));
       await waitFor(() => expect(write).toHaveBeenCalledTimes(1));
       expect(write.mock.calls).toEqual([[FORGE]]);
@@ -229,7 +231,9 @@ describe.each([
       await openDrawer(scene);
       expect(mockDrawerOpen.at(-1)).toBe(true);
       await fireEvent.press(await scene.findByLabelText(FARM_ROW));
-      expect((await scene.findByTestId("iso-bulle-nom")).props.accessibilityLabel).toBe(FARM_ROW);
+      expect((await scene.findByTestId("iso-bulle-nom")).props.accessibilityLabel).toBe(
+        "Farm ready to evolve, Rank 4 of 10",
+      );
       // The drawer stays mounted to slide shut: what it was last told is closed.
       expect(mockDrawerOpen.at(-1)).toBe(false);
       expect(scene.queryByTestId("village-detail")).toBeNull();

@@ -4,27 +4,38 @@ Read this first in any new session on the iso village. It says where the branch 
 known to be red, and gives one ready brief per follow-up session. The long version is
 [`README.md`](README.md) (state, decisions in force, defects, the securing checklist).
 
-## Where it stands (2026-11-28)
+## Where it stands (2026-11-29)
 
-- Branch `feat/village-engine-clean` on `origin`: one commit on top of `main`'s merge base that
-  holds the whole village engine and the design phase "G8 look" up to wave 20 plus G8L-92 (land)
-  and G8L-93 (marks, walk clamp). Not merged into `main`. Work from this branch.
-- The detailed history (2,321 commits, 4.4 GB with the round stills) was not pushed, on purpose:
-  it lives on the owner's machine as the local branch `feat/village-engine` (same tree) and in
-  the bundle named at the end of this file. `git log` here will not explain a line: read
-  `README.md`, or ask the owner for the bundle.
-- **The branch is red on purpose.** The design phase ran "design first": no full jest, no
-  baseline re-pinned. Dozens of suites still pin old values. It was pushed with `--no-verify`.
-  Nothing here may be merged into `main` before the securing session is done.
-- Green today: `npm run -s engine -- validate`, `engine -- agree` (max 0.033 px), `tsc`, and the
-  suites `locale-style`, `built-locale-keys`, `village-copy-forbidden-words`,
-  `village-copy-no-chores`, `village-marks-rule`, `village-walk-clamp`.
-- **Nothing has ever run on a device.** Every picture judged so far came from the still tool
-  (`npm run -s engine -- png ...`).
-- Design scores at the last round (two fresh judges, median of 12 cells, goal 8): motivation 7,
-  wow 7.25, overview 7, walking 7, sheet 7.75, design 8. The plateau is explained in
-  `README.md` section 4 and 7: what is left needs paint or an owner decision.
-- Painting is stopped: the OpenAI account is out of credit, FLUX needs the owner's go.
+- Branch `feat/village-engine-clean` on `origin`: the village engine and the G8 look, then the
+  securing pass of 2026-11-28/29 (phases 0 to 4 of the plan), with `origin/main` merged in
+  (Expo 58.1.0). Not merged into `main`. Work from this branch.
+- The detailed design history (2,321 commits, 4.4 GB) is still only on the owner's machine:
+  local branch `feat/village-engine` and the bundles in `~/bati-archives/`. Never push it.
+- **Checks at push time:** `tsc`, Biome (whole repo, no error), `npx prek run --all-files`
+  (14/14), `npm run deadcode`, `npx expo-doctor` (19/19), `engine -- validate`, `engine -- agree`
+  (max 0.0334 px), `roads` 0 unreachable at 5, 8, 9, 12. Full jest: **9 red suites of 726**
+  (131 at the start of the pass, list in `RED-BEFORE.md`):
+  - `engine-content-fresh`: a scene type is not on the pinned list.
+  - `engine-cli-budget`: a ceiling sits above measure plus margin after group H re-based them.
+  - `engine-behaviour-plan`: a walk segment's rank 120 ms lead.
+  - `engine-scene-properties`: invariant 5 (monotonic for a rising input), real content and
+    full production content.
+  - `engine-scene-overlay`: the overlay cost sum written by hand leaves out the coin cost.
+  - `village-engine-stream`: the stream band's pixels at level 1, day and night (probably the
+    ground feather fix, ebdafebcd).
+  - `engine-cli-check-map`: two band tests (`warmAccent` above the style band, `cornersClosed`
+    0 at 6 and 12 after the repaint).
+  - `engine-agree-lights`: level 6 missing lights (light counts per level 0/2/6/5/4, not
+    monotone).
+  - `village-engine-hidden-work`: the StrictMode mount cost.
+- **What ran on a device:** one emulator smoke run (dev build, API 35 and API 28): no crash,
+  pinch, tap and night work (README section 6). Never on the reference phone. Maestro was
+  dropped by the owner for this pass; perf was not measured.
+- Design scores at the last round (Théo / Mara, 2026-11-29): motivation 7.5 / 7.5, wow 7 / 6.5,
+  overview 7.5 / 7, walking 7.5 / 7, design 7.5 / 6.5. Changes since are the shell fountain
+  restored, the barn roof calmed, the coin ticks moved under the coin, the ready pin rule.
+- OpenAI paint: about $1.40 of $20 spent this pass; the ledger's ceiling is still 20 in
+  `VALIDATIONS.md` (owner's line), about $2 usable until it is raised.
 
 ## Rules that still bind
 

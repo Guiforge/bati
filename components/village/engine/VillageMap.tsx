@@ -1,5 +1,5 @@
 import { Fragment, useEffect, useLayoutEffect, useRef, useState } from "react";
-import { Platform, StyleSheet, View } from "react-native";
+import { Platform, StyleSheet, useWindowDimensions, View } from "react-native";
 import Animated, {
   cancelAnimation,
   Easing,
@@ -24,6 +24,7 @@ import {
   type Town,
   townBox,
 } from "@/src/engine/core/camera";
+import { intersects, grown as padded, viewRect } from "@/src/engine/core/reach";
 import { ambiance } from "@/src/engine/lighting/ambiance";
 import { GROUND_RASTER } from "@/src/engine/scene/ground";
 import { parseEntityId } from "@/src/engine/scene/ids";
@@ -218,6 +219,9 @@ export type GrowthProp = {
   ctx?: GrowthContext;
 };
 
+/** The opening view grown by this share of the screen each side: a host this near still gates ready, so a first pan does not show it blank. */
+const OPENING_MARGIN = 0.25;
+
 export function VillageMap({
   input,
   life,
@@ -349,11 +353,6 @@ export function VillageMap({
     return loadGate();
   });
   // Parent effects run after the children's register effects: what is registered is the first committed frame.
-  useEffect(() => {
-    mark("first commit");
-    gate.seal();
-    gate.settled.then(() => setLoaded(true));
-  }, [gate]);
   const [area, setArea] = useState({ w: 0, h: 0 });
   const wave = useWave({
     input: held.drawn,
@@ -389,6 +388,29 @@ export function VillageMap({
   const ground = groundAt(drawing.village.villageLevel);
   const opened = openingBox(scene);
   const frame = frameScene(opened, area, mapMeta.zoom, band);
+  const screen = useWindowDimensions();
+  // the first committed frame only: later areas and scenes do not reopen the gate
+  // biome-ignore lint/correctness/useExhaustiveDependencies: sealed once, with what the first frame held
+  useEffect(() => {
+    mark("first commit");
+    // The atelier's ready() means every host settled; the app's means the opening view did.
+    if (armed) gate.seal();
+    else {
+      // area is still 0 at the first commit: the window stands in, the map fills it to within the band
+      const viewport = area.w > 0 ? area : { w: screen.width, h: screen.height };
+      const open = villageRuntime.camera ?? frameScene(opened, viewport, mapMeta.zoom, band);
+      const seen = padded(viewRect(open, viewport), OPENING_MARGIN);
+      const poses = new Map(
+        Object.values(scene.layers).flatMap((es) => es.map((e) => [e.id, e.pose])),
+      );
+      // an unknown id (an actor) keeps gating
+      gate.seal((key) => {
+        const pose = poses.get(key.split("/")[0] ?? "");
+        return pose !== undefined && !intersects(pose, seen);
+      });
+    }
+    gate.settled.then(() => setLoaded(true));
+  }, [gate]);
   // The world and ambiance cover the whole mount, so the capture never shows flat page colour past the scene bounds.
   const cover = coverOf(frame, area, scene.bounds);
   const rite = useLevelRitual({

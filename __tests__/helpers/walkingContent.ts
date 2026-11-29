@@ -30,3 +30,31 @@ export function walkingContent(
     },
   } as unknown as typeof Content;
 }
+
+type SheetArt = { actorSheets: Record<string, Record<string, { day: unknown; night: unknown }>> };
+const distinct = new WeakMap<object, SheetArt>();
+/**
+ * The shipped villagers wear one painting for all their sheets (walk, walkBack, idle), so a sheet swap changes no host:
+ * each role's walkBack takes the next role's idle painting, which is what the swap guards are exercised on.
+ */
+export function distinctSheets<T extends SheetArt>(art: T): T {
+  const known = distinct.get(art);
+  if (known) return known as T;
+  const roles = Object.keys(art.actorSheets);
+  const actorSheets = Object.fromEntries(
+    roles.map((role, i) => {
+      const sheets = art.actorSheets[role] ?? {};
+      const other = art.actorSheets[roles[(i + 1) % roles.length] ?? role]?.idle;
+      const back = sheets.walkBack;
+      return [
+        role,
+        back && other
+          ? { ...sheets, walkBack: { ...back, day: other.day, night: other.night } }
+          : sheets,
+      ];
+    }),
+  );
+  const out = { ...art, actorSheets };
+  distinct.set(art, out);
+  return out;
+}

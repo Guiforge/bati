@@ -52,33 +52,10 @@ jest.mock("@/components/village/engine/content", () => {
     jest.requireActual("@/components/village/engine/content"),
   );
   const app = jest.requireActual("@/content/village/generated/index.app");
-  // The shipped villagers wear one painting for all their sheets (walk, walkBack, idle), so a sheet swap has nothing to
-  // swap: each role's walkBack takes the next role's painting here, which is what the mechanism is tested on.
-  type MockArt = { actorSheets: Record<string, Record<string, { day: unknown; night: unknown }>> };
-  const swapped = new WeakMap<object, MockArt>();
-  const distinct = (art: MockArt): MockArt => {
-    const known = swapped.get(art);
-    if (known) return known;
-    const roles = Object.keys(art.actorSheets);
-    const actorSheets = Object.fromEntries(
-      roles.map((role, i) => {
-        const sheets = art.actorSheets[role] ?? {};
-        const other = art.actorSheets[roles[(i + 1) % roles.length] ?? role]?.idle;
-        return [
-          role,
-          sheets.walkBack && other
-            ? { ...sheets, walkBack: { ...sheets.walkBack, day: other.day, night: other.night } }
-            : sheets,
-        ];
-      }),
-    );
-    const out = { ...art, actorSheets };
-    swapped.set(art, out);
-    return out;
-  };
+  const { distinctSheets } = require("./helpers/walkingContent");
   return Object.defineProperty({ ...actual }, "art", {
     enumerable: true,
-    get: () => distinct(mockApp.on ? app.art : actual.art),
+    get: () => distinctSheets(mockApp.on ? app.art : actual.art),
   });
 });
 

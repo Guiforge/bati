@@ -15,6 +15,16 @@ import * as compose from "@/src/engine/scene/compose";
 import type { QualityLevel } from "@/src/engine/scene/types";
 import { villageInput } from "@/tools/engine/scene-cmd";
 
+// The shipped villagers paint one image for every sheet, so a sheet swap moves no host: give each role's walkBack its own painting.
+jest.mock("@/components/village/engine/content", () => {
+  const actual = jest.requireActual("@/components/village/engine/content");
+  const { distinctSheets } = require("./helpers/walkingContent");
+  return Object.defineProperty({ ...actual }, "art", {
+    enumerable: true,
+    get: () => distinctSheets(actual.art),
+  });
+});
+
 // Records every handle useFrameCallback returns (the export is not configurable, so spyOn cannot).
 const frameHandles: { isActive: boolean }[] = [];
 jest.mock("react-native-reanimated", () => {
@@ -385,8 +395,10 @@ describe("hidden work per wave on a ready map", () => {
     }
     const sum = (keep: (st: { lo: number; hi: number }) => boolean) =>
       steps.filter(keep).reduce((n, st) => n + st.c, 0);
-    expect(plans.map((p) => p.startMs)).toEqual([0, WAVE, 2 * WAVE, 3 * WAVE]);
-    return plans.map((p) => {
+    // The clock stops on the boundary of wave 4 (`total`), which plans it there: its commits are the next window's, not these four's.
+    expect(plans.slice(0, 4).map((p) => p.startMs)).toEqual([0, WAVE, 2 * WAVE, 3 * WAVE]);
+    expect(plans.slice(4).map((p) => p.startMs)).toEqual(plans.length > 4 ? [total] : []);
+    return plans.slice(0, 4).map((p) => {
       const quiet = p.startMs + lastChange(p) + 200;
       // The step ending at the start holds the wave's own start commits; wave 0's are counted from its planWave call.
       const first = p.startMs === 0 ? steps[0] : steps.find((st) => st.hi === p.startMs);
@@ -435,12 +447,13 @@ describe("hidden work per wave on a ready map", () => {
     // The new input itself is one commit: it is held, and its scene composed ahead.
     expect(nightCommits).toBe(1);
     // Wave 1, the swap wave itself, is planned from the night input, not the stale day one.
-    expect(jest.mocked(plan.planWave).mock.calls.map(([i]) => i.light)).toEqual([
-      "day",
-      "night",
-      "night",
-      "night",
-    ]);
+    // (the clock stops on the boundary of wave 4, which plans it: a fifth call, night too, not counted)
+    expect(
+      jest
+        .mocked(plan.planWave)
+        .mock.calls.slice(0, 4)
+        .map(([i]) => i.light),
+    ).toEqual(["day", "night", "night", "night"]);
   }, 120000);
 
   test("a Profiler counts 0 commits after the life ends on a ready map", async () => {

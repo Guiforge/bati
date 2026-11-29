@@ -8,11 +8,10 @@ import { roadsAt } from "@/content/village/generated/roads";
 import { shadowsOf } from "@/content/village/generated/shadows";
 import { drawnStage } from "@/src/engine/scene/buildings";
 import { composeScene } from "@/src/engine/scene/compose";
-import { standingAt } from "@/src/engine/scene/ground";
 import { maxLevel } from "@/src/engine/scene/square";
-import type { Content, Scene, SceneInput } from "@/src/engine/scene/types";
+import type { Content, Scene } from "@/src/engine/scene/types";
 import { run } from "@/tools/engine/run";
-import { configOf } from "@/tools/engine/scene-cmd";
+import { configOf, villageInput } from "@/tools/engine/scene-cmd";
 import { allProduction } from "./fixtures/engine/production";
 
 type Opts = {
@@ -22,38 +21,13 @@ type Opts = {
   day?: number;
 };
 
-/** The CLI's default village, built here the way `villageInput` builds it. */
+/** The CLI's default village composed with the CLI's options. The input is villageInput's: the rank plaques read its
+ * `training` (G8L-93), which a hand-built input would leave out. */
 function expected(
   { n = maxLevel(content), light = "day", quality = "standard", day = 1 }: Opts = {},
   c: Content = content,
 ) {
-  const standing = Object.fromEntries(
-    standingAt(content, n).map((id) => [id, n]),
-  ) as SceneInput["drawn"];
-  const input: SceneInput = {
-    village: {
-      schemaVersion: 1,
-      villageLevel: n,
-      buildings: standing,
-      crest: null,
-      vocation: null,
-      seed: 1,
-      earned: [],
-      residents: [],
-    },
-    drawn: standing,
-    growth: null,
-    light,
-    band: light,
-    season: null,
-    event: null,
-    biome: "default",
-    layers: { paintedGround: true, paintedForest: true, paintedDecor: true },
-    mode: "map",
-    quality,
-    day,
-    partyGathering: false,
-  };
+  const input = villageInput(n, light, null, quality, day);
   return composeScene(input, c, {
     shadows: shadowsOf,
     order: staticOrder(),
@@ -228,7 +202,7 @@ describe("engine inspect", () => {
     expect(got.visual.stage).toBeNull();
     expect(got.visual.visual).toBe("solid_end");
     expect(got.visual.image).toEqual({ key: piece.key, w: piece.w, h: piece.h });
-    expect(piece.key).toContain("/rempart/");
+    expect(piece.key).toContain("/lit/rampart/");
     const castle = Object.values(content.buildings.castle_wall.images).map((i) => i.day?.key);
     expect(castle).not.toContain(got.visual.image.key);
   });
@@ -271,7 +245,10 @@ describe("engine inspect", () => {
     const missing: string[] = [];
     for (const light of ["day", "night"] as const) {
       const scene = expected({ n: 12, light });
-      for (const e of Object.values(scene.layers).flat()) {
+      // the rank plaques (G8L-93) are interface on the map, not content: they have no config to resolve
+      for (const e of Object.values(scene.layers)
+        .flat()
+        .filter((x) => !x.id.startsWith("overlay:"))) {
         const got = out(run(["inspect", e.id, "--level", "12", "--light", light, "--json"]));
         if (got.config === null) missing.push(`${light} ${e.id}`);
       }
@@ -293,7 +270,7 @@ describe("engine inspect", () => {
     ["field:layout.fields@", () => content.mapAt(12).layout.fields],
     ["hedge:layout.fields@", () => content.mapAt(12).layout.fields],
     ["ground:water.ribbon@", () => content.waterConfig().ribbon],
-    ["decor:district.house@", () => content.mapAt(12).layout.districts],
+    // district pieces are parked (G8L-33): none is drawn to inspect, configOf still resolves their table
   ];
   test.each(kinds)("%s resolves its content table", (prefix, config) => {
     const got = out(

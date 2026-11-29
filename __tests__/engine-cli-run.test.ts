@@ -376,10 +376,9 @@ describe("engine run(): effects", () => {
       "--json",
     ]);
     expect(code).toBe(1);
-    // G8L-27: the mask rule reads the preset to excuse a smoke point over the roof, so with no preset the first
-    // effect's point (the chimney's, over the roof) is outside the silhouette too
+    // G8L-27: the mask rule reads the preset to excuse a smoke point over the roof. The first effect's chimney point lies
+    // on the silhouette of the rough painting now, so only the missing preset is reported
     expect(body.errors).toEqual([
-      expect.objectContaining({ path: "hand.points.sign_smoke_chimney_rough" }),
       expect.objectContaining({ path: "building.effects.0.use", found: '"nosuch"' }),
     ]);
   });

@@ -78,7 +78,11 @@ describe("engine place: where a building fits", () => {
     // G8L-26: forge 5,13 -> 7,10 and cell 6,14 -> 8,10, the well moved to 8,9
     expect(has(cellsOf(["place", "forge", "--json"]), 7, 10)).toBe(false);
     expect(checkPlacement("forge", [7, 10], world(), "p").filter((e) => e.rule === "plot")).toEqual(
-      [{ rule: "plot", path: "p", message: "cell 8,10 overlaps place:well" }],
+      [
+        { rule: "plot", path: "p", message: "cell 8,10 overlaps place:well" },
+        // G8L-79: a street lamp row at 7,11 (parked in the scene, still a decor.json row)
+        { rule: "plot", path: "p", message: "cell 7,11 overlaps decor" },
+      ],
     );
   });
 
@@ -95,6 +99,7 @@ describe("engine place: where a building fits", () => {
       "the rough shadow overlaps building:well",
       "the solid shadow overlaps building:well",
       "the legendary shadow overlaps building:well",
+      "the mythic shadow overlaps building:well", // the top stage's shadow reaches the well too since its repaint
     ]);
     expect(errors.every((e) => e.path === "layout.placements.17.at")).toBe(true);
   });

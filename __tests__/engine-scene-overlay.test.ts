@@ -7,6 +7,7 @@ import { composeScene } from "@/src/engine/scene/compose";
 import { OVERLAY_COSTS, SITE_COSTS } from "@/src/engine/scene/costs";
 import { imageHosts } from "@/src/engine/scene/decode";
 import { SLOT_PARTS } from "@/src/engine/scene/kinds";
+import { haloPose, MARKER_DP, paintedBox } from "@/src/engine/scene/overlay";
 import { diamondPose } from "@/src/engine/scene/poses";
 import type { BuildingId, Entity, GrowthView, Rect, SceneInput } from "@/src/engine/scene/types";
 import { villageInput } from "@/tools/engine/scene-cmd";
@@ -48,19 +49,33 @@ const near = (got: Rect | undefined, want: Rect) => {
 const find = (list: readonly Entity[], id: string) => list.find((e) => e.id === id);
 const sitePartsOf = (e: Entity | undefined) => e?.slot.filter((p) => p.part === "site");
 
+// G8L-93: the layer holds the marks (a coin on every tappable ranked building, the best ones' medals) with or
+// without a growth; a growth adds the claim pieces (pin, glow, column, ring) of its ready buildings.
+const MARKS = ["plaque", "medal"];
+const isMark = (e: Entity) => MARKS.includes(e.slot[0]?.visual ?? "");
+const claims = (list: readonly Entity[]) => list.filter((e) => !isMark(e));
+const suffix = (list: readonly Entity[], s: string) => list.filter((e) => e.id.endsWith(`/${s}`));
+
 describe("overlay entities", () => {
-  test("no growth gives an empty overlay layer", () => {
-    expect(overlay(withGrowth(null))).toEqual([]);
+  test("no growth gives the marks alone: a coin on every ranked building but the rankless, medals", () => {
+    const list = overlay(withGrowth(null));
+    expect(list.every(isMark)).toBe(true);
+    expect(claims(list)).toEqual([]);
+    const coins = suffix(list, "plaque").map((e) => e.configId);
+    expect(coins).toEqual([...new Set(coins)]);
+    expect(coins.filter((c) => c === "keep" || c === "monument")).toEqual([]);
+    expect(coins.length).toBeGreaterThan(0);
+    expect(coins.every((c) => ids.includes(c as BuildingId))).toBe(true);
   });
 
   test("a ready building gets a hammer and a glow, sized and placed on its pose", () => {
-    const list = overlay(withGrowth(growth({ ready: [A, B] })));
+    const list = claims(overlay(withGrowth(growth({ ready: [A, B] }))));
     expect(list.map((e) => e.id).sort()).toEqual(
       [
-        `overlay:${A}/hammer`,
-        `overlay:${B}/hammer`,
-        `overlay:${A}/glow`,
-        `overlay:${B}/glow`,
+        ...[A, B].map((id) => `overlay:${id}/column`),
+        ...[A, B].map((id) => `overlay:${id}/glow`),
+        ...[A, B].map((id) => `overlay:${id}/hammer`),
+        ...[A, B].map((id) => `overlay:${id}/ring`),
       ].sort(),
     );
     for (const id of [A, B]) {
@@ -75,8 +90,9 @@ describe("overlay entities", () => {
       expect(glow?.slot).toEqual([{ part: "effects", visual: "glow" }]);
       const body = objectOf(withGrowth(growth({ ready: [A, B] })), id);
       assert(body);
-      near(hammer?.pose, hammerFor(body.pose));
-      near(glow?.pose, body.pose);
+      // G8L-64: the pin stands on the painted top (a neighbour's painting may shift it), the glow on the painted box
+      expect(hammer?.pose.w).toBe(MARKER_DP);
+      near(glow?.pose, haloPose(paintedBox(body, content)));
     }
   });
 
@@ -84,10 +100,9 @@ describe("overlay entities", () => {
     const ready = ids.slice(0, 6);
     expect(ready).toHaveLength(6);
     const list = overlay(withGrowth(growth({ ready })));
-    expect(list.filter((e) => e.id.endsWith("/hammer"))).toHaveLength(6);
+    expect(suffix(list, "hammer")).toHaveLength(6);
     expect(
-      list
-        .filter((e) => e.id.endsWith("/glow"))
+      suffix(list, "glow")
         .map((e) => e.id)
         .sort(),
     ).toEqual(
@@ -99,9 +114,9 @@ describe("overlay entities", () => {
   });
 
   test.each(["site", "reveal"] as const)(
-    "phase %s keeps the hammers and drops the glows",
+    "phase %s keeps the hammers and drops the glows, the columns and the rings",
     (phase) => {
-      const list = overlay(withGrowth(growth({ phase, ready: [A, B] })));
+      const list = claims(overlay(withGrowth(growth({ phase, ready: [A, B] }))));
       expect(list.map((e) => e.id).sort()).toEqual(
         [`overlay:${A}/hammer`, `overlay:${B}/hammer`].sort(),
       );
@@ -110,22 +125,36 @@ describe("overlay entities", () => {
 
   test("a ready building at rank 0 has a hammer over its footprint box", () => {
     const list = overlay(withGrowth(growth({ ready: [A] }), { ...base.drawn, [A]: 0 }));
-    expect(find(list, `overlay:${A}/hammer`)).toBeDefined();
-    near(find(list, `overlay:${A}/glow`)?.pose, footprintBox(A));
-    near(find(list, `overlay:${A}/hammer`)?.pose, hammerFor(footprintBox(A)));
+    const hammer = find(list, `overlay:${A}/hammer`);
+    assert(hammer);
+    expect(hammer.pose.w).toBe(MARKER_DP);
+    near(find(list, `overlay:${A}/glow`)?.pose, haloPose(footprintBox(A)));
   });
 
-  test("every glow comes before every hammer", () => {
-    const kinds = overlay(withGrowth(growth({ ready: ids.slice(0, 3) }))).map((e) =>
-      e.id.endsWith("/glow") ? "glow" : "hammer",
+  test("rings, then glows, then columns, then pins", () => {
+    const kinds = claims(overlay(withGrowth(growth({ ready: ids.slice(0, 3) })))).map(
+      (e) => e.id.split("/")[1],
     );
-    expect(kinds).toEqual(["glow", "glow", "glow", "hammer", "hammer", "hammer"]);
+    expect(kinds).toEqual([
+      "ring",
+      "ring",
+      "ring",
+      "glow",
+      "glow",
+      "glow",
+      "column",
+      "column",
+      "column",
+      "hammer",
+      "hammer",
+      "hammer",
+    ]);
   });
 
   test("overlay entities are cyclic", () => {
     const list = overlay(withGrowth(growth({ ready: [A, B] })));
-    expect(list.length).toBe(4);
-    expect(list.map((e) => e.cyclic)).toEqual([true, true, true, true]);
+    expect(claims(list)).toHaveLength(8);
+    expect(list.every((e) => e.cyclic)).toBe(true);
   });
 
   test("the same input composes to the same overlay JSON", () => {
@@ -201,7 +230,8 @@ describe("render costs", () => {
       paths,
       groups: 1,
     });
-    expect(OVERLAY_COSTS.hammer).toEqual(row(1, 0, 1));
+    // G8L-74: the vector teardrop (rim, body, two chevrons) in its animated host
+    expect(OVERLAY_COSTS.hammer).toEqual(row(1, 1, 4));
     expect(OVERLAY_COSTS.glow).toEqual(row(1, 1, 0));
     expect(SITE_COSTS.heap).toEqual(row(0, 0, 6));
     expect(SITE_COSTS.scaffold).toEqual(row(0, 0, 1));
@@ -220,16 +250,22 @@ describe("budget of the overlay and the site", () => {
   };
   const sum = (s: typeof busy) => budget(s, null, "standard", env, content);
 
-  test("two hammers and two glows cost their OVERLAY_COSTS rows alone", () => {
-    expect(busy.layers.overlay).toHaveLength(4);
+  test("the overlay layer costs its entities' OVERLAY_COSTS rows alone: the marks, then two pins, glows, columns and rings", () => {
+    // G8L-93: coins and medals stand with or without a growth; the claim adds a ring, a glow, a column and a pin each
+    expect(claims(busy.layers.overlay)).toHaveLength(8);
+    const rows = busy.layers.overlay.map(
+      (e) => OVERLAY_COSTS[(e.slot[0]?.visual ?? "") as keyof typeof OVERLAY_COSTS],
+    );
+    const total = (pick: (r: (typeof rows)[number]) => number) =>
+      rows.reduce((n, r) => n + pick(r), 0);
     expect(sum(busy).perKind.overlay).toEqual({
-      hostViews: 4,
-      animatedHosts: 2,
-      fabricProps: 0,
-      svgs: 4,
-      images: 0,
-      paths: 2,
-      groups: 4,
+      hostViews: total((r) => r.hostViews),
+      animatedHosts: total((r) => r.animatedHosts),
+      fabricProps: total((r) => r.fabricProps),
+      svgs: total((r) => r.svgs.length),
+      images: total((r) => r.images),
+      paths: total((r) => r.paths),
+      groups: total((r) => r.groups),
     });
   });
 

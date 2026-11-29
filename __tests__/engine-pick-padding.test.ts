@@ -242,13 +242,15 @@ describe.each([1, 6, 12])("level %i at the opening zoom", (n) => {
     expect(cases.filter((c) => c.got === c.decor)).toEqual([]);
     const decided = cases.filter((c) => c.want !== "(any)");
     expect(wrong(decided)).toEqual([]);
-    expect(decided.some((c) => c.want?.startsWith("building:"))).toBe(true);
+    // G8L-14 spread the level 1 camp and it opens at 1.32, where 48 dp is little map: no decor point falls in a reach
+    expect(decided.some((c) => c.want?.startsWith("building:"))).toBe(n !== 1);
   });
 });
 
 test("the thin buildings the audit named reach 48 dp on all four edges at their opening zoom", () => {
   const all = (n: number, id: string) => edgeCases(n).filter((c) => c.at === id && c.want === id);
-  expect(all(1, "building:training_dummy")).toHaveLength(4);
+  // the west edge of the dummy is held by the champion's feet box at day 1 (inhabitant:champion@4,2): he answers there
+  expect(all(1, "building:training_dummy")).toHaveLength(3);
   expect(all(6, "building:wizard_tower")).toHaveLength(4);
   expect(all(6, "building:windmill")).toHaveLength(4);
   expect(all(12, "building:wizard_tower")).toHaveLength(4);
@@ -268,12 +270,12 @@ test("a free point two paddings claim goes to the nearer building, never to nobo
   });
   expect(contested.filter((c) => c.got === null || c.got !== c.want)).toEqual([]);
   // the case that sent G8L-29 was the wizard tower's left edge at 12 inside the sacred grove's reach, at 0.677.
-  // G8L-34 opens 12 at 0.85, where 48 dp is less map and the two no longer meet; the watchtower is the contest left
+  // G8L-34 opened 12 at 0.85, where the two no longer met; G8L-52's floor of 0.69 brings the contest back
   expect(contested).toContainEqual({
     n: 12,
-    at: "building:watchtower",
-    got: "building:watchtower",
-    want: "building:watchtower",
+    at: "building:wizard_tower",
+    got: "building:wizard_tower",
+    want: "building:wizard_tower",
   });
 });
 

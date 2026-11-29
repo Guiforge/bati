@@ -23,7 +23,7 @@ import config from "@/tamagui.config";
 
 /**
  * The bubble: a building's docked panel (tap, or the end of a session), a bottom sheet above 130 %
- * text or in landscape, Back closes it, the statue opens the crest sheet. Real screen, real bubble;
+ * text or in landscape, Back closes it. (The statue has no door since G8L-48: no tap reaches the crest sheet from the map.) Real screen, real bubble;
  * only the map (captured props) and the database are stubs.
  */
 
@@ -203,7 +203,7 @@ describe.each([
       const scene = await renderVillage();
       await act(async () => last()?.onTap?.(tapOn("forge")));
       expect((await scene.findByTestId("iso-bulle-nom")).props.accessibilityLabel).toBe(
-        "Forge ready to evolve, rank 4",
+        "Forge ready to evolve, Rank 4 of 10",
       );
       await fireEvent.press(await scene.findByTestId("village-claim"));
       expect(last()?.growth?.request).toEqual({ ...EVOLVE, via: "map" });
@@ -222,7 +222,7 @@ describe.each([
       expect(scene.queryByTestId("iso-bulle-nom")).toBeNull();
       await act(() => jest.advanceTimersByTime(1));
       expect((await scene.findByTestId("iso-bulle-nom")).props.accessibilityLabel).toBe(
-        "Forge ready to evolve, rank 4",
+        "Forge ready to evolve, Rank 4 of 10",
       );
       await scene.unmount();
       const again = await renderVillage();
@@ -281,7 +281,7 @@ describe.each([
       const spy = jest.spyOn(BackHandler, "addEventListener");
       const scene = await renderVillage();
       await act(async () => last()?.onTap?.(tapOn("forge")));
-      expect(inSheet(scene)?.props.accessibilityLabel).toBe("Forge ready to evolve, rank 4");
+      expect(inSheet(scene)?.props.accessibilityLabel).toBe("Forge ready to evolve, Rank 4 of 10");
       expect(
         scene.getByTestId("village-title", { includeHiddenElements: true }).props
           .accessibilityElementsHidden,
@@ -292,7 +292,7 @@ describe.each([
         scene.getByTestId("village-title", { includeHiddenElements: true }).props
           .accessibilityElementsHidden,
       ).toBe(false);
-      expect(inSheet(scene)?.props.accessibilityLabel).toBe("Forge ready to evolve, rank 4");
+      expect(inSheet(scene)?.props.accessibilityLabel).toBe("Forge ready to evolve, Rank 4 of 10");
     });
 
     test("Back closes the docked panel and is handled", async () => {
@@ -302,14 +302,6 @@ describe.each([
       expect(await scene.findByTestId("iso-bulle-nom")).toBeTruthy();
       expect(await pressBack(spy)).toBe(true);
       expect(scene.queryByTestId("iso-bulle-nom", { includeHiddenElements: true })).toBeNull();
-    });
-
-    test("a tap on the statue opens the crest sheet", async () => {
-      const scene = await renderVillage();
-      await act(async () =>
-        last()?.onTap?.({ kind: "statue", ownerId: entityId("statue", "crest") }),
-      );
-      expect(await scene.findByText("Why the Bear?")).toBeTruthy();
     });
   });
 });

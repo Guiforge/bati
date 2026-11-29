@@ -56,14 +56,15 @@ pss() { [ -f "$1" ] && awk '/TOTAL PSS:/{print $3; exit}' "$1" || echo "-"; }
 views() { num "$1" ' Views:'; }
 mb() { if [ "$1" = "-" ]; then echo "-"; else awk -v k="$1" 'BEGIN{printf "%.1f", k/1024}'; fi; }
 
-# HWUI's GPU cache (gfxinfo prints MiB as "MB"): "texture_mib entries rendertarget_mib max_mib"
+# HWUI's GPU cache (gfxinfo prints MiB as "MB"): "texture_mib entries scratch_mib scratch_entries rendertarget_mib max_mib"
 cache() { # gfxinfo file
-  [ -f "$1" ] || { echo "- - - -"; return; }
+  [ -f "$1" ] || { echo "- - - - - -"; return; }
   awk '/Max resource usage:/ { for (i = 1; i <= NF; i++) if ($i ~ /MB$/) { mx = $i; sub(/MB/, "", mx) } }
     # the Image section comes first; the Scratch section below it is ignored
-    /^ *Texture:/ && !t { t = $2; e = $4; gsub(/\(/, "", e) }
+    /^ *Texture:/ && !t { t = $2; e = $4; gsub(/\(/, "", e); next }
+    /^ *Texture:/ && !st { st = $2; se = $4; gsub(/\(/, "", se) }
     /^ *RenderTarget:/ && !r { r = $2 }
-    END { printf "%s %s %s %s\n", (t ? t : "-"), (e ? e : "-"), (r ? r : "-"), (mx ? mx : "-") }' "$1"
+    END { printf "%s %s %s %s %s %s\n", (t ? t : "-"), (e ? e : "-"), (st ? st : "-"), (se ? se : "-"), (r ? r : "-"), (mx ? mx : "-") }' "$1"
 }
 bitmaps() { [ -f "$1" ] && awk '/Bitmap \(malloced\):/ { print $NF; exit }' "$1" || echo "-"; }
 # Median ms per frame stage, from a framestats dump: "wait ui sync draw swap" (Flags 0 frames only)
@@ -336,13 +337,13 @@ out="$dir/summary.md"
   echo
   echo "The budget is HWUI's \`Max resource usage\` (twelve screens); textures plus render targets above it re-upload bitmaps every frame. Stage medians in ms over the dump's frames: wait = Vsync - IntendedVsync, ui = Vsync to SyncQueued, sync = SyncStart to IssueDrawCommandsStart (the upload stage), draw, swap."
   echo
-  echo "| dump | Texture MiB | entries | RenderTarget MiB | budget MiB | Bitmap malloced MB | wait | ui | sync | draw | swap |"
-  echo "|---|---|---|---|---|---|---|---|---|---|---|"
-  for G in "$dir"/cold-open-1-gfxinfo.txt "$dir"/life-gfxinfo.txt "$dir"/rest-gfxinfo.txt "$dir"/pan-*-pass3-gfxinfo.txt; do
+  echo "| dump | Texture MiB | entries | Scratch MiB | entries | RenderTarget MiB | budget MiB | Bitmap malloced MB | PSS MB | wait | ui | sync | draw | swap |"
+  echo "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|"
+  for G in "$dir"/cold-open-1-gfxinfo.txt "$dir"/life-gfxinfo.txt "$dir"/rest-gfxinfo.txt "$dir"/pan-*-pass3-gfxinfo.txt "$dir"/pans-rest-gfxinfo.txt "$dir"/pans-again-gfxinfo.txt; do
     [ -f "$G" ] || continue
     M=${G%-gfxinfo.txt}-meminfo.txt
     [ -f "$M" ] || M="$dir/meminfo-12-meminfo.txt"
-    echo "| $(basename "$G" -gfxinfo.txt) | $(cache "$G" | sed 's/ / | /g') | $(mb "$(bitmaps "$M")") | $(stages "$G" | sed 's/ / | /g') |"
+    echo "| $(basename "$G" -gfxinfo.txt) | $(cache "$G" | sed 's/ / | /g') | $(mb "$(bitmaps "$M")") | $(mb "$(pss "$M")") | $(stages "$G" | sed 's/ / | /g') |"
   done
 } > "$out"
 cat "$out"

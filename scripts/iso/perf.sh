@@ -365,6 +365,13 @@ pan_passes pan-0.6
 phase pan-framing
 open_map pan-framing ""; sleep 3
 pan_passes pan-framing
+# Bounded cache or leak (perf/HW-20261129: Skia's Scratch textures grew 2 to 52 MiB over the
+# pans): the same process at rest once its life ended, then one more pass of pans.
+phase pans-rest
+sleep $((LIFE_S + 20))
+dump_gfx "$out/pans-rest-gfxinfo.txt"; mem "$out/pans-rest-meminfo.txt"
+b=$(frame_of); reset_gfx; pan_pairs "$b"
+dump_gfx "$out/pans-again-gfxinfo.txt"; mem "$out/pans-again-meminfo.txt"
 phase pan-max
 open_map pan-max "&zoom=max"; sleep 3
 pan_passes pan-max

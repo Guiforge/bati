@@ -37,6 +37,8 @@ import {
   loadGroundPaint,
   type PaintLayer,
   paintGround,
+  ROAD_EDGE,
+  streamMaskOf,
 } from "@/tools/engine/ground-paint";
 import { drawScene, type PngInput, type Raster } from "@/tools/engine/png/draw";
 import { renderInstalled } from "@/tools/engine/png/index";
@@ -130,6 +132,7 @@ describe("committed ground raster", () => {
 
   // neighbours' bled rects share a strip of 1 dp; each tile blurs its own alpha (the island feather, the calm), so a
   // blur clamped at the tile's border makes the two disagree on it: a rectangle edge in the countryside
+  // biome-ignore lint/complexity/noExcessiveCognitiveComplexity: one sweep over every pair of neighbouring tiles, kept in one place
   test("every level and light: the strip two neighbouring tiles share agrees in alpha and colour", () => {
     const out = path.join(ROOT, ".cache", "ground-raster-seams");
     fs.mkdirSync(out, { recursive: true });
@@ -529,7 +532,29 @@ describe("ground paint", () => {
       isMagenta(out, p),
     );
     expect(painted.length).toBeGreaterThan(0);
-    expect(painted.filter((p) => bands.data[p * 4 + 3] !== 255)).toEqual([]);
+    // G8L-43: the band's edge is blurred ROAD_EDGE.blurDp and cut with a wobble, so a road paint may reach that far past
+    // the hard band (and no farther), where the grass shows between
+    const reach = Math.ceil(ROAD_EDGE.blurDp * (tile.scale ?? 1));
+    const nearBand = (p: number) => {
+      const [px, py] = [p % out.w, Math.floor(p / out.w)];
+      for (let dy = -reach; dy <= reach; dy++)
+        for (let dx = -reach; dx <= reach; dx++) {
+          const [qx, qy] = [px + dx, py + dy];
+          if (
+            qx >= 0 &&
+            qy >= 0 &&
+            qx < out.w &&
+            qy < out.h &&
+            bands.data[(qy * out.w + qx) * 4 + 3] === 255
+          )
+            return true;
+        }
+      return false;
+    };
+    expect(painted.filter((p) => !nearBand(p))).toEqual([]);
+    // and never on the stream
+    const stream = streamMaskOf(out, tile);
+    expect(painted.filter((p) => stream[p])).toEqual([]);
   });
 
   test("a rim or a dressing is drawn as painted, with its alpha, uncut", () => {
@@ -616,7 +641,8 @@ describe("ground paint", () => {
       const spec = () => loadGroundPaint(path.join(ROOT, GROUND_PAINT_PATH), dir);
       const before = LEVELS.map((l) => groundInputDigest(l, "day", spec()));
       expect(before).toEqual(LEVELS.map((l) => groundInputDigest(l, "day")));
-      const rim = path.join(dir, "rim-l06.webp");
+      // G8L-92: each level's land is its own file (land-lNN.webp, from = until = the level), the rim-lNN files are gone
+      const rim = path.join(dir, "land-l06.webp");
       const bytes = fs.readFileSync(rim);
       bytes[bytes.length - 1] = (bytes[bytes.length - 1] ?? 0) ^ 1;
       fs.writeFileSync(rim, bytes);

@@ -231,7 +231,7 @@ test("every function called from a UI-thread hook under components/village/engin
   expect({
     hookCalls: srcs.flatMap((src) => hookCalls(parseSrc(src))).length,
     unmarked: files.flatMap((f, i) => unmarkedWorkletCalls(srcs[i] ?? "", f, readReal)),
-  }).toEqual({ hookCalls: 33, unmarked: [] }); // G8L-25b: a rig part reads rigPose once per field; wave 6: 33 with the living village's effects and the ritual, Flow gone (22 before)
+  }).toEqual({ hookCalls: 42, unmarked: [] }); // G8L-25b: a rig part reads rigPose once per field; wave 6: 33 with the living village's effects and the ritual, Flow gone (22 before); phase 4: 42 with the overlay's coins, medals, pins, rings and columns (each a useAnimatedStyle, the plaque two since the tick arc, 9de541b41) and the camera's reactions
 });
 
 // ---- Part 1: the GritQL plugin, one biome run over every probe ----

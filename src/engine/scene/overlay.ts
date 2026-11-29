@@ -604,6 +604,16 @@ export function coinTicks(mark: { rank: number; of?: number }, d: number) {
   });
 }
 
+/**
+ * The camera's zoom as a coin or a medal reads it: before the map's first layout the camera is still the raw frame, whose
+ * zoom is 0 (useCamera), and a medal's 1 / zoom and the fades would reach the native side as Infinity and NaN. Absent, 0
+ * or not a number, zoom 1.
+ */
+export function liveZoom(zoom: number | undefined): number {
+  "worklet";
+  return zoom !== undefined && zoom > 0 ? zoom : 1;
+}
+
 /** Whether a coin drawn `screen` dp wide carries its ticks: below PLAQUE.ticks.min they are mush (the pinch's coin keeps them). */
 export function ticksShown(screen: number): boolean {
   "worklet";

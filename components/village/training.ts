@@ -86,3 +86,8 @@ export function trainingOf(
  * it with the village state if a player reads a hop at launch.
  */
 export const shownBest: { ids: readonly BuildingId[] } = { ids: [] };
+
+/** Remembers the roof coins just shown. A function, not a write in the screen: the React Compiler refuses a component that assigns to an import. */
+export function rememberShownBest(ids: readonly BuildingId[]): void {
+  shownBest.ids = ids;
+}

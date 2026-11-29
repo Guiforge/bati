@@ -58,7 +58,7 @@ Tes réponses sur la page sont dans la collection `picks`, document `guillaume`.
 
 ## Réponse de Guillaume
 
-04/11, dans la session : « je prefere -> La foret ». **F est choisie.** Pas de mélange. 
+04/11, dans la session : « je prefere -> La foret ». **F est choisie.** Pas de mélange.
 
 04/11, ensuite : « oui la forêt peut reculer dans lisiere, garde ceux du montage. D'ailleurs on peut mettre de la forêt en bas dans les premiers paliers et la faire disparaître. »
 

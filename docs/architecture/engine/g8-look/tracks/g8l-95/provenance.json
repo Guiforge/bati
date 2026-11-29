@@ -1,107 +1,107 @@
 {
- "/home/guiforge/.cache/bati-art-loop/iso/g8l-95/top_fountain_c1.png": {
-  "model": "gpt-image-2.6-sunburst",
-  "response_model": null,
-  "mask": null,
-  "provider": "OpenAI Images API",
-  "prompt": "Image 1 shows the village fountain of an isometric dark-fantasy village game at its TOP rank, alone on flat magenta. Image 2 is the same building one rank lower, which stays as it is. Repaint image 1 keeping its tiered height (its shape changes as described below), its ground plot, its front corner, the same camera, angle and scale, centred where it is; change its materials and colours as described below so it reads warm and proud, clearly a step above image 2. Keep it low and broad: its highest point, the top jet included, stays in the lower half of the panel. Paint in the hand of image 2: hand painted and inked like a Belgian comic, nothing vector, nothing 3D-rendered, thin broken dark-brown ink lines, painted light from the upper left, warm earthy palette. Aucun animal ni embl\u00e8me, tissu uni: no crest, no emblem, no heraldry, no animal, no bird, no weathercock, no figure, no statue, no carved sign or symbol anywhere, plain cloth only. A tiered summit fountain of its own shape: a broad square stepped basin of rough-hewn golden-ochre sandstone, the same warm ochre as a village square, hand-cut blocks with chisel marks and chipped edges, built up in three stacked square stone tiers, each smaller and higher, like a stepped stone cistern; heavy bronze spouts, plain open pipes with a green-brown patina, jut from each tier and pour thick arcs of water into the tier below, a jet bubbling from the top block. The water is warm green-amber, like a sunlit pond, with warm golden highlights and white foam; no cyan, no bright blue, no turquoise. No white marble, no polished stone, no round classical bowls, no column. Thin bronze bands as the only metal accent. No statue, no figure, no animal, no head, no face, no mask at any spout. No text, no letters, no people. The background stays one flat untextured pure magenta (#FF00FF) everywhere around the building, no halo, no shadow on the magenta.",
-  "size": "896x1168",
-  "quality": "high",
-  "inputs": [
-   {
-    "path": "/home/guiforge/.cache/bati-art-loop/iso/g8l-95/top_in_fountain.png",
-    "sha256": "174b0b9bcfb34f79f7d2df5fcc717ced8df6ddcb2bbc88a5fc8e3ac0079c93a2"
-   },
-   {
-    "path": "/home/guiforge/.cache/bati-art-loop/iso/g8l-95/top_ref_fountain.png",
-    "sha256": "b91784dc759692f7fb0b88f2606edee8a4b37027ff3cff7184dddc7b0ad9fb12"
-   }
-  ],
-  "tokens": {
-   "input_tokens": 2548,
-   "input_tokens_details": {
-    "image_tokens": 2072,
-    "text_tokens": 476
-   },
-   "output_tokens": 1353,
-   "output_tokens_details": {
-    "image_tokens": 1353,
-    "text_tokens": 0
-   },
-   "total_tokens": 3901
+  "/home/guiforge/.cache/bati-art-loop/iso/g8l-95/top_fountain_c1.png": {
+    "model": "gpt-image-2.6-sunburst",
+    "response_model": null,
+    "mask": null,
+    "provider": "OpenAI Images API",
+    "prompt": "Image 1 shows the village fountain of an isometric dark-fantasy village game at its TOP rank, alone on flat magenta. Image 2 is the same building one rank lower, which stays as it is. Repaint image 1 keeping its tiered height (its shape changes as described below), its ground plot, its front corner, the same camera, angle and scale, centred where it is; change its materials and colours as described below so it reads warm and proud, clearly a step above image 2. Keep it low and broad: its highest point, the top jet included, stays in the lower half of the panel. Paint in the hand of image 2: hand painted and inked like a Belgian comic, nothing vector, nothing 3D-rendered, thin broken dark-brown ink lines, painted light from the upper left, warm earthy palette. Aucun animal ni embl\u00e8me, tissu uni: no crest, no emblem, no heraldry, no animal, no bird, no weathercock, no figure, no statue, no carved sign or symbol anywhere, plain cloth only. A tiered summit fountain of its own shape: a broad square stepped basin of rough-hewn golden-ochre sandstone, the same warm ochre as a village square, hand-cut blocks with chisel marks and chipped edges, built up in three stacked square stone tiers, each smaller and higher, like a stepped stone cistern; heavy bronze spouts, plain open pipes with a green-brown patina, jut from each tier and pour thick arcs of water into the tier below, a jet bubbling from the top block. The water is warm green-amber, like a sunlit pond, with warm golden highlights and white foam; no cyan, no bright blue, no turquoise. No white marble, no polished stone, no round classical bowls, no column. Thin bronze bands as the only metal accent. No statue, no figure, no animal, no head, no face, no mask at any spout. No text, no letters, no people. The background stays one flat untextured pure magenta (#FF00FF) everywhere around the building, no halo, no shadow on the magenta.",
+    "size": "896x1168",
+    "quality": "high",
+    "inputs": [
+      {
+        "path": "/home/guiforge/.cache/bati-art-loop/iso/g8l-95/top_in_fountain.png",
+        "sha256": "174b0b9bcfb34f79f7d2df5fcc717ced8df6ddcb2bbc88a5fc8e3ac0079c93a2"
+      },
+      {
+        "path": "/home/guiforge/.cache/bati-art-loop/iso/g8l-95/top_ref_fountain.png",
+        "sha256": "b91784dc759692f7fb0b88f2606edee8a4b37027ff3cff7184dddc7b0ad9fb12"
+      }
+    ],
+    "tokens": {
+      "input_tokens": 2548,
+      "input_tokens_details": {
+        "image_tokens": 2072,
+        "text_tokens": 476
+      },
+      "output_tokens": 1353,
+      "output_tokens_details": {
+        "image_tokens": 1353,
+        "text_tokens": 0
+      },
+      "total_tokens": 3901
+    },
+    "cost": 0.0596,
+    "session": "g8l-95",
+    "date": "2026-11-28"
   },
-  "cost": 0.0596,
-  "session": "g8l-95",
-  "date": "2026-11-28"
- },
- "/home/guiforge/.cache/bati-art-loop/iso/g8l-95/top_barn_c1.png": {
-  "model": "gpt-image-2.6-sunburst",
-  "response_model": null,
-  "mask": null,
-  "provider": "OpenAI Images API",
-  "prompt": "Image 1 shows the village barn of an isometric dark-fantasy village game at its TOP rank, alone on flat magenta. Image 2 is the same building one rank lower, which stays as it is. Repaint image 1 keeping its building shape, its ground plot, its front corner, the same camera, angle and scale, centred where it is; change its materials and colours as described below so it reads warm and proud, clearly a step above image 2. Keep it low and broad: its highest point stays in the lower three fifths of the panel. Paint in the hand of image 2: hand painted and inked like a Belgian comic, nothing vector, nothing 3D-rendered, thin broken dark-brown ink lines, painted light from the upper left, warm earthy palette. Aucun animal ni embl\u00e8me, tissu uni: no crest, no emblem, no heraldry, no animal, no bird, no weathercock, no figure, no statue, no carved sign or symbol anywhere, plain cloth only. Keep image 1's great stone tithe barn: the long hall with stepped buttresses and quoins, the small louvre turret on the ridge, the lean-to wings, the outside stair, the hay wain, bales and sacks. Its walls become warm honey-coloured sandstone, golden ochre in the sun with warm brown shade. Its roof becomes warm red-brown clay tiles, rusty terracotta, with copper ridge rolls; no grey or blue slate. The great double doors on the long side are painted deep barn red with black iron strap hinges, thrown open on a warm orange glow of lamplight and golden hay inside, the doorway lit from within. Small gold accents: gilded hinge tips, a gilt finial on the louvre turret, brass lanterns glowing on iron brackets. The gable over the doors stays plain oak boarding with a small round loft hatch. No banners, no hangings. No text, no letters, no people. The background stays one flat untextured pure magenta (#FF00FF) everywhere around the building, no halo, no shadow on the magenta.",
-  "size": "896x1152",
-  "quality": "high",
-  "inputs": [
-   {
-    "path": "/home/guiforge/.cache/bati-art-loop/iso/g8l-95/top_in_barn.png",
-    "sha256": "a19930c6d95dde58254a2d59edbd45a517ca9953a82343deb5a95cca732b3d69"
-   },
-   {
-    "path": "/home/guiforge/.cache/bati-art-loop/iso/g8l-95/top_ref_barn.png",
-    "sha256": "f7698bddc6611519d0337935d3c9d0186fc4116f58a9370b69a91501ae879cc9"
-   }
-  ],
-  "tokens": {
-   "input_tokens": 2482,
-   "input_tokens_details": {
-    "image_tokens": 2016,
-    "text_tokens": 466
-   },
-   "output_tokens": 1347,
-   "output_tokens_details": {
-    "image_tokens": 1347,
-    "text_tokens": 0
-   },
-   "total_tokens": 3829
+  "/home/guiforge/.cache/bati-art-loop/iso/g8l-95/top_barn_c1.png": {
+    "model": "gpt-image-2.6-sunburst",
+    "response_model": null,
+    "mask": null,
+    "provider": "OpenAI Images API",
+    "prompt": "Image 1 shows the village barn of an isometric dark-fantasy village game at its TOP rank, alone on flat magenta. Image 2 is the same building one rank lower, which stays as it is. Repaint image 1 keeping its building shape, its ground plot, its front corner, the same camera, angle and scale, centred where it is; change its materials and colours as described below so it reads warm and proud, clearly a step above image 2. Keep it low and broad: its highest point stays in the lower three fifths of the panel. Paint in the hand of image 2: hand painted and inked like a Belgian comic, nothing vector, nothing 3D-rendered, thin broken dark-brown ink lines, painted light from the upper left, warm earthy palette. Aucun animal ni embl\u00e8me, tissu uni: no crest, no emblem, no heraldry, no animal, no bird, no weathercock, no figure, no statue, no carved sign or symbol anywhere, plain cloth only. Keep image 1's great stone tithe barn: the long hall with stepped buttresses and quoins, the small louvre turret on the ridge, the lean-to wings, the outside stair, the hay wain, bales and sacks. Its walls become warm honey-coloured sandstone, golden ochre in the sun with warm brown shade. Its roof becomes warm red-brown clay tiles, rusty terracotta, with copper ridge rolls; no grey or blue slate. The great double doors on the long side are painted deep barn red with black iron strap hinges, thrown open on a warm orange glow of lamplight and golden hay inside, the doorway lit from within. Small gold accents: gilded hinge tips, a gilt finial on the louvre turret, brass lanterns glowing on iron brackets. The gable over the doors stays plain oak boarding with a small round loft hatch. No banners, no hangings. No text, no letters, no people. The background stays one flat untextured pure magenta (#FF00FF) everywhere around the building, no halo, no shadow on the magenta.",
+    "size": "896x1152",
+    "quality": "high",
+    "inputs": [
+      {
+        "path": "/home/guiforge/.cache/bati-art-loop/iso/g8l-95/top_in_barn.png",
+        "sha256": "a19930c6d95dde58254a2d59edbd45a517ca9953a82343deb5a95cca732b3d69"
+      },
+      {
+        "path": "/home/guiforge/.cache/bati-art-loop/iso/g8l-95/top_ref_barn.png",
+        "sha256": "f7698bddc6611519d0337935d3c9d0186fc4116f58a9370b69a91501ae879cc9"
+      }
+    ],
+    "tokens": {
+      "input_tokens": 2482,
+      "input_tokens_details": {
+        "image_tokens": 2016,
+        "text_tokens": 466
+      },
+      "output_tokens": 1347,
+      "output_tokens_details": {
+        "image_tokens": 1347,
+        "text_tokens": 0
+      },
+      "total_tokens": 3829
+    },
+    "cost": 0.0589,
+    "session": "g8l-95",
+    "date": "2026-11-28"
   },
-  "cost": 0.0589,
-  "session": "g8l-95",
-  "date": "2026-11-28"
- },
- "/home/guiforge/.cache/bati-art-loop/iso/g8l-95/top_fountain_c0.png": {
-  "model": "gpt-image-2.6-sunburst",
-  "response_model": null,
-  "mask": null,
-  "provider": "OpenAI Images API",
-  "prompt": "Image 1 shows the village fountain of an isometric dark-fantasy village game at its TOP rank, alone on flat magenta. Image 2 is the same building one rank lower, which stays as it is. Repaint image 1 keeping its tiered height (its shape changes as described below), its ground plot, its front corner, the same camera, angle and scale, centred where it is; change its materials and colours as described below so it reads warm and proud, clearly a step above image 2. Keep it low and broad: its highest point, the top jet included, stays in the lower half of the panel. Paint in the hand of image 2: hand painted and inked like a Belgian comic, nothing vector, nothing 3D-rendered, thin broken dark-brown ink lines, painted light from the upper left, warm earthy palette. Aucun animal ni embl\u00e8me, tissu uni: no crest, no emblem, no heraldry, no animal, no bird, no weathercock, no figure, no statue, no carved sign or symbol anywhere, plain cloth only. A tiered summit fountain of its own shape: a broad square stepped basin of rough-hewn golden-ochre sandstone, the same warm ochre as a village square, hand-cut blocks with chisel marks and chipped edges, built up in three stacked square stone tiers, each smaller and higher, like a stepped stone cistern; heavy bronze spouts, plain open pipes with a green-brown patina, jut from each tier and pour thick arcs of water into the tier below, a jet bubbling from the top block. The water is warm green-amber, like a sunlit pond, with warm golden highlights and white foam; no cyan, no bright blue, no turquoise. No white marble, no polished stone, no round classical bowls, no column. Thin bronze bands as the only metal accent. No statue, no figure, no animal, no head, no face, no mask at any spout. No text, no letters, no people. The background stays one flat untextured pure magenta (#FF00FF) everywhere around the building, no halo, no shadow on the magenta.",
-  "size": "896x1168",
-  "quality": "high",
-  "inputs": [
-   {
-    "path": "/home/guiforge/.cache/bati-art-loop/iso/g8l-95/top_in_fountain.png",
-    "sha256": "174b0b9bcfb34f79f7d2df5fcc717ced8df6ddcb2bbc88a5fc8e3ac0079c93a2"
-   },
-   {
-    "path": "/home/guiforge/.cache/bati-art-loop/iso/g8l-95/top_ref_fountain.png",
-    "sha256": "b91784dc759692f7fb0b88f2606edee8a4b37027ff3cff7184dddc7b0ad9fb12"
-   }
-  ],
-  "tokens": {
-   "input_tokens": 2548,
-   "input_tokens_details": {
-    "image_tokens": 2072,
-    "text_tokens": 476
-   },
-   "output_tokens": 1353,
-   "output_tokens_details": {
-    "image_tokens": 1353,
-    "text_tokens": 0
-   },
-   "total_tokens": 3901
-  },
-  "cost": 0.0596,
-  "session": "g8l-95",
-  "date": "2026-11-28"
- }
+  "/home/guiforge/.cache/bati-art-loop/iso/g8l-95/top_fountain_c0.png": {
+    "model": "gpt-image-2.6-sunburst",
+    "response_model": null,
+    "mask": null,
+    "provider": "OpenAI Images API",
+    "prompt": "Image 1 shows the village fountain of an isometric dark-fantasy village game at its TOP rank, alone on flat magenta. Image 2 is the same building one rank lower, which stays as it is. Repaint image 1 keeping its tiered height (its shape changes as described below), its ground plot, its front corner, the same camera, angle and scale, centred where it is; change its materials and colours as described below so it reads warm and proud, clearly a step above image 2. Keep it low and broad: its highest point, the top jet included, stays in the lower half of the panel. Paint in the hand of image 2: hand painted and inked like a Belgian comic, nothing vector, nothing 3D-rendered, thin broken dark-brown ink lines, painted light from the upper left, warm earthy palette. Aucun animal ni embl\u00e8me, tissu uni: no crest, no emblem, no heraldry, no animal, no bird, no weathercock, no figure, no statue, no carved sign or symbol anywhere, plain cloth only. A tiered summit fountain of its own shape: a broad square stepped basin of rough-hewn golden-ochre sandstone, the same warm ochre as a village square, hand-cut blocks with chisel marks and chipped edges, built up in three stacked square stone tiers, each smaller and higher, like a stepped stone cistern; heavy bronze spouts, plain open pipes with a green-brown patina, jut from each tier and pour thick arcs of water into the tier below, a jet bubbling from the top block. The water is warm green-amber, like a sunlit pond, with warm golden highlights and white foam; no cyan, no bright blue, no turquoise. No white marble, no polished stone, no round classical bowls, no column. Thin bronze bands as the only metal accent. No statue, no figure, no animal, no head, no face, no mask at any spout. No text, no letters, no people. The background stays one flat untextured pure magenta (#FF00FF) everywhere around the building, no halo, no shadow on the magenta.",
+    "size": "896x1168",
+    "quality": "high",
+    "inputs": [
+      {
+        "path": "/home/guiforge/.cache/bati-art-loop/iso/g8l-95/top_in_fountain.png",
+        "sha256": "174b0b9bcfb34f79f7d2df5fcc717ced8df6ddcb2bbc88a5fc8e3ac0079c93a2"
+      },
+      {
+        "path": "/home/guiforge/.cache/bati-art-loop/iso/g8l-95/top_ref_fountain.png",
+        "sha256": "b91784dc759692f7fb0b88f2606edee8a4b37027ff3cff7184dddc7b0ad9fb12"
+      }
+    ],
+    "tokens": {
+      "input_tokens": 2548,
+      "input_tokens_details": {
+        "image_tokens": 2072,
+        "text_tokens": 476
+      },
+      "output_tokens": 1353,
+      "output_tokens_details": {
+        "image_tokens": 1353,
+        "text_tokens": 0
+      },
+      "total_tokens": 3901
+    },
+    "cost": 0.0596,
+    "session": "g8l-95",
+    "date": "2026-11-28"
+  }
 }

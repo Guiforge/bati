@@ -39,6 +39,11 @@ const PROPS = [
   "cloture_1",
   "epouvantail_2",
   "etal_1",
+  // G8L-82: the standards, pennants and beacons of the top levels
+  "etendard_1",
+  "etendard_or_1",
+  "fanal_1",
+  "fanion_or_1",
   "lanterne_2",
   "linge_1",
   "menhir_1",
@@ -50,10 +55,7 @@ const PROPS = [
   "piece_bourg_f_v1",
   "piece_ferme3_f_v1",
   "piece_ferme3_f_v2",
-  // G8L-21: the hero's monument, its worksite (10) and scaffold (11)
-  "piece_monument",
-  "piece_monument_chantier",
-  "piece_monument_fondation",
+  // G8L-77 to 82: the monument is the keep's crown now (no decor piece)
   "potager_1",
   "poteau_indicateur_1",
   "poulailler_2",
@@ -87,6 +89,18 @@ const TERRAINS = [
   "terrain_11.t11",
   "terrain_11.t12",
   "terrain_21.t12",
+  // G8L-60 to 76: the ground grows by stages, each tile repainted where its cell is built over
+  ...["10", "11", "12", "20", "21", "22"].flatMap((n) => [`terrain_${n}.t4`, `terrain_${n}.t5`]),
+  "terrain_11.t3",
+  "terrain_21.t3",
+  "terrain_11.v9",
+  "terrain_11.v11",
+  "terrain_12.v11",
+  "terrain_20.v10",
+  "terrain_21.v8",
+  "terrain_21.v10",
+  "terrain_21.v11",
+  "terrain_22.v8",
 ];
 
 const GROUND = groundArt();
@@ -146,7 +160,7 @@ describe("ground art in the node index", () => {
 
   test("a painted prop has its day and night files and sizes from the header", () => {
     expect(nodeGroups.decor.charrette_1).toEqual({
-      day: { key: `${I}/accessoires/charrette_1.webp`, w: 240, h: 220 },
+      day: { key: `${I}/accessoires/charrette_1.recul.webp`, w: 240, h: 220 },
       night: { key: `${I}/accessoires/charrette_1.nuit.webp`, w: 240, h: 220 },
       production: true,
     });
@@ -167,7 +181,7 @@ describe("ground art in the node index", () => {
       production: true,
     });
     expect(nodeGroups.forest.feuillus).toEqual({
-      day: { key: `${I}/foret/feuillus.webp`, w: 448, h: 384 },
+      day: { key: `${I}/foret/feuillus.recul.webp`, w: 448, h: 384 },
       night: { key: `${I}/foret/feuillus.nuit.webp`, w: 448, h: 384 },
       production: true,
     });
@@ -175,7 +189,7 @@ describe("ground art in the node index", () => {
 
   test("terrain_11 is a lossy VP8 file and still gets its size", () => {
     expect(nodeGroups.world.terrain_11).toEqual({
-      day: { key: `${I}/sol/terrain_11.webp`, w: 1257, h: 2124 },
+      day: { key: `${I}/sol/terrain_11.recul.webp`, w: 1257, h: 2124 },
       night: { key: `${I}/sol/terrain_11.nuit.webp`, w: 1257, h: 2124 },
       production: true,
     });
@@ -183,7 +197,7 @@ describe("ground art in the node index", () => {
 
   test("a baked band variant is keyed by its stem and holds its own files", () => {
     expect(nodeGroups.world["terrain_10.t4-8"]).toEqual({
-      day: { key: `${I}/sol/terrain_10.t4-8.webp`, w: 1257, h: 2124 },
+      day: { key: `${I}/sol/terrain_10.t4-8.recul.webp`, w: 1257, h: 2124 },
       night: { key: `${I}/sol/terrain_10.t4-8.nuit.webp`, w: 1257, h: 2124 },
       production: true,
     });

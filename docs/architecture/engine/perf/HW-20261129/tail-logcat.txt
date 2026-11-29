@@ -1,0 +1,6 @@
+11-29 21:30:55.315  8808  8843 E ReactNativeJS: [bati-perf] level 1 59885056.066892
+11-29 21:30:55.319  8808  8844 E unknown:ReactNative: console.error: [bati-perf] level 1 59885056.066892, stack:
+11-29 21:30:55.498  8808  8843 E ReactNativeJS: [bati-perf] level 0 59885238.487205
+11-29 21:30:55.502  8808  8844 E unknown:ReactNative: console.error: [bati-perf] level 0 59885238.487205, stack:
+11-29 21:31:07.115  8808  8843 E ReactNativeJS: [bati-perf] level 1 59896855.455534
+11-29 21:31:07.119  8808  8844 E unknown:ReactNative: console.error: [bati-perf] level 1 59896855.455534, stack:

@@ -78,7 +78,9 @@ jest.mock("@/db/pause", () => ({ getActivePause: async () => null }));
 let mockQuota = 2;
 jest.mock("@/db/streaks", () => ({ getWeeklyQuota: async () => mockQuota }));
 jest.mock("@/src/deviceSync", () => ({ syncAccount: async () => null }));
+// The real writer (`enableReminders`) runs on the mocks above; only the replan is observed.
 jest.mock("@/src/reminders", () => ({
+  ...jest.requireActual("@/src/reminders"),
   replanRemindersNow: jest.fn().mockResolvedValue(undefined),
 }));
 
@@ -133,7 +135,7 @@ test("turning it on asks the permission, then ticks days from the history and pl
   await act(async () => {
     await fireEvent.press(screen.getByTestId("settings-reminder-switch"));
   });
-  await waitFor(() => expect(replanRemindersNow).toHaveBeenCalled());
+  await waitFor(() => expect(setReminderDays).toHaveBeenCalled());
   expect(requestNotificationPermission).toHaveBeenCalledTimes(1);
   expect(Reminders.setEnabled).toHaveBeenCalledWith(true);
   // No history, no oath: Monday, Wednesday, Friday, at 18:00.
@@ -257,6 +259,30 @@ test("a pause of a week, and the way back", async () => {
     await fireEvent.press(screen.getAllByTestId("settings-reminder-resume")[0] as never);
   });
   expect(Reminders.resume).toHaveBeenCalled();
+});
+
+test('after a pause, a reminder more than a week out names its month, so English never reads "8 Tuesday"', async () => {
+  mockNative.state = {
+    enabled: true,
+    resumeDate: format(addDays(new Date(), 10), "yyyy-MM-dd"),
+    plannedOn: null,
+    log: [],
+  };
+  mockDays = {
+    sun: "18:00",
+    mon: "18:00",
+    tue: "18:00",
+    wed: "18:00",
+    thu: "18:00",
+    fri: "18:00",
+    sat: "18:00",
+  };
+  await mount();
+  const line = await screen.findByText(/^reminders\.next /);
+  const { day } = JSON.parse(String(line.props.children).replace(/^reminders\.next /, "")) as {
+    day: string;
+  };
+  expect(day).toMatch(/^[A-Z][a-z]+day, [A-Z][a-z]{2} \d{1,2}$/);
 });
 
 test("sound and vibration lead to the channel's own settings", async () => {

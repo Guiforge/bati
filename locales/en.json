@@ -1,6 +1,7 @@
 {
   "dark": "Dark",
   "home": {
+    "break_offer": "Away for a while? Take a break, your flame waits.",
     "light_week_on": "Light week until {{date}}: every quest runs one round shorter.",
     "light_week_end": "Back to the normal rhythm",
     "pause_on": "On a break until {{date}}",
@@ -10,7 +11,10 @@
     "kicker_your_day": "Your day",
     "kicker_adventure": "Adventure",
     "quick_actions": "Quick actions",
-    "quick_hint": "Long-press to set",
+    "quick_hint": "Tap a tile to start now. Tap the time to change it.",
+    "kind_walk": "Walk",
+    "kind_run": "Run",
+    "kind_ride": "Ride",
     "goal_free": "Free",
     "goal_a11y": "Goal for {{quest}}: {{goal}}. Change it",
     "replay": "Replay",
@@ -78,7 +82,7 @@
     "village_name_hint": "Every muscle you train raises a building here.",
     "village_name_title": "Name your village",
     "first_session_title": "Your first session",
-    "first_session_subtitle": "no equipment",
+    "first_session_subtitle": "no equipment, a short warm-up first",
     "first_session_start": "Start now",
     "first_session_later": "Later"
   },
@@ -330,6 +334,7 @@
     "editor_description": "Story or introduction",
     "editor_description_placeholder": "A line on what it is for, or a short story.",
     "editor_add_exercise": "Add an exercise",
+    "editor_new_exercise": "New exercise",
     "editor_added_count": "already added ({{count}})",
     "editor_search": "Search",
     "editor_no_results": "No exercise matches that.",
@@ -460,6 +465,7 @@
     "editor_name_missing": "Give your adventure a name.",
     "editor_description": "Introduction",
     "editor_steps": "Steps",
+    "editor_steps_hint": "At least two steps.",
     "editor_steps_missing": "It needs at least two steps.",
     "editor_step": "Step {{n}}",
     "editor_before": "Before you set out",
@@ -540,7 +546,8 @@
     "import_running": "A playthrough of it is under way, so this one arrives beside it.",
     "import_confirm": "Add to my adventures",
     "import_confirm_update": "Update my adventure",
-    "editor_new_boss": "New boss"
+    "editor_new_boss": "New boss",
+    "editor_new_quest": "New quest"
   },
   "boss": {
     "hp": "HP",
@@ -563,6 +570,7 @@
     "title_edit": "Edit exercise",
     "name_label": "Name",
     "name_placeholder": "Archer squat",
+    "name_taken": "The catalogue already has an exercise with this name.",
     "description_label": "How to do it",
     "description_placeholder": "Wide stance, shift your weight over one leg, keep the other straight.",
     "details": "Details",
@@ -594,6 +602,9 @@
     "save_failed": "Could not save the exercise."
   },
   "exercises": {
+    "progress_open": "Show these sessions",
+    "progress_a11y": "Last {{n}} sessions of {{name}}, from {{from}} to {{to}}, record {{record}}",
+    "progress_caption": "Best set of each recent session. Gold is the record.",
     "your_numbers": "Your numbers",
     "mine": "Mine",
     "filter_group_mine": "Yours",
@@ -679,7 +690,7 @@
     "pain_rule_last": "Sharp pain? Stop there.",
     "pain_stop": "I'm stopping, it hurts",
     "pain_stop_line": "Good call listening to your body, nothing is lost",
-    "pain_stop_quit_body": "Quitting erases this session. If it hurts, stop instead: your sets stay.",
+    "pain_stop_quit_body": "Quitting erases this session. If it hurts, stop instead: what you did stays.",
     "overtime": "BONUS TIME",
     "pause_accessibility": "Pause session",
     "paused_subtitle": "Catch your breath. Ready to jump back in?",
@@ -910,6 +921,11 @@
     "tonight_pair": "{{what}}: {{detail}}",
     "tonight_badge_after": "after",
     "tonight_badge_record": "record",
+    "tonight_badge_new": "new",
+    "moment_level_up": "Level up",
+    "standing_new_best": "New best",
+    "standing_equal": "Equal to your best",
+    "standing_gap": "{{gap}} under your best ({{value}}, {{date}})",
     "tonight_epilogue": "Your campaign is complete.",
     "tonight_anniversary_one": "Your village is one year old.",
     "tonight_anniversary_other": "Your village is {{count}} years old.",
@@ -954,6 +970,10 @@
     "kept_body": "No XP is ever taken back, and no level ever drops. When a rule changes it applies from that day on."
   },
   "journal": {
+    "records_when": "{{when}} · last {{last}}",
+    "records_this_week": "Set this week",
+    "records_empty": "Your records appear here after your first quest.",
+    "wall_all_records": "All records",
     "title": "Journal",
     "session_not_found": "Session not found",
     "forget": "Remove from the journal",
@@ -2609,6 +2629,9 @@
     "all_releases": "Every version's notes"
   },
   "reminders": {
+    "win_on": "Reminder on. You can change the days in Settings.",
+    "win_yes": "Remind me",
+    "win_ask": "Train again on {{days}}?",
     "adventure": {
       "0": "Step {{n}} of {{adventure}} awaits.",
       "1": "{{adventure}}, step {{n}}. Pick up where you left off.",
@@ -2684,7 +2707,7 @@
     "check_change": "Change my days",
     "check_off": "Turn off",
     "check_fine": "They're fine",
-    "pause_row": "Pause",
+    "pause_row": "Mute reminders",
     "elsewhere": "Done elsewhere?"
   },
   "setAside": {
@@ -2700,6 +2723,7 @@
     "none": "None",
     "empty": "Nothing set aside. On an exercise's page, \"Don't suggest again\" takes it out of your quests and warm-ups.",
     "browse": "Browse exercises",
+    "zone": "Spare a zone for a while",
     "since": "Since {{date}}",
     "until": "Until {{date}}",
     "limits": "Quests of your own stay as you made them. Setting a rung aside stops its path climbing there.",
@@ -2759,13 +2783,18 @@
     "layout_bigmap_note": "The map fills the screen, your big figure sits on top."
   },
   "pause": {
-    "title": "Pause and zone",
+    "zone_offer_done": "Done. Back to those exercises on {{date}}.",
+    "zone_offer_title": "Rest {{zones}} for a while?",
+    "zone_offer_title_none": "Rest a zone for a while?",
+    "zone_offer_start": "Rest them",
+    "zone_resume": "Resume now",
+    "title": "Break and spared zone",
     "row_off": "Off",
     "row_pause": "Break until {{date}}",
     "row_zone": "Sparing {{zones}}",
     "pause_title": "I'm taking a break",
     "pause_body": "Pick the day you'll be back, up to 8 weeks. Your flame waits for you, your oath and adventure stand still, and reminders stay quiet until then.",
-    "pause_weeks": "Weeks away",
+    "pause_days": "Days away",
     "pause_back_on": "Back on {{date}}",
     "pause_start": "Start the break",
     "pause_active": "On a break until {{date}}. Nothing is lost while you're away.",
@@ -2775,7 +2804,7 @@
     "zone_pick": "Areas (one or two)",
     "zone_weeks": "Weeks",
     "zone_start": "Spare this zone",
-    "zone_active": "Sparing {{zones}} until {{date}}",
+    "zone_active": "Resting {{zones}} until {{date}}",
     "zone_end": "Bring them back now",
     "safety": "This isn't medical advice. If something hurts, see someone who can tell you what's wrong.",
     "safety_link": "Read Train safely"

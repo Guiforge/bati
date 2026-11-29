@@ -1,6 +1,7 @@
 {
   "dark": "Dunkel",
   "home": {
+    "break_offer": "Eine Weile weg? Mach eine Pause, deine Flamme wartet.",
     "light_week_on": "Leichte Woche bis {{date}}: Jede Quest hat eine Runde weniger.",
     "light_week_end": "Zurück zum normalen Rhythmus",
     "pause_on": "Pause bis {{date}}",
@@ -10,7 +11,10 @@
     "kicker_your_day": "Dein Tag",
     "kicker_adventure": "Abenteuer",
     "quick_actions": "Schnellaktionen",
-    "quick_hint": "Lange drücken zum Einstellen",
+    "quick_hint": "Tippe auf eine Kachel, um sofort zu starten. Tippe auf die Zeit, um sie zu ändern.",
+    "kind_walk": "Gehen",
+    "kind_run": "Laufen",
+    "kind_ride": "Rad",
     "goal_free": "Frei",
     "goal_a11y": "Ziel für {{quest}}: {{goal}}. Ändern",
     "replay": "Nochmal",
@@ -78,7 +82,7 @@
     "village_name_hint": "Jeder Muskel, den du trainierst, lässt hier ein Gebäude wachsen.",
     "village_name_title": "Benenne dein Dorf",
     "first_session_title": "Deine erste Einheit",
-    "first_session_subtitle": "ohne Geräte",
+    "first_session_subtitle": "ohne Geräte, vorher kurz aufwärmen",
     "first_session_start": "Jetzt starten",
     "first_session_later": "Später"
   },
@@ -330,6 +334,7 @@
     "editor_description": "Geschichte oder Vorstellung",
     "editor_description_placeholder": "Eine Zeile dazu, wofür sie gut ist, oder eine kurze Geschichte.",
     "editor_add_exercise": "Übung hinzufügen",
+    "editor_new_exercise": "Neue Übung",
     "editor_added_count": "bereits hinzugefügt ({{count}})",
     "editor_search": "Suchen",
     "editor_no_results": "Keine Übung passt dazu.",
@@ -460,6 +465,7 @@
     "editor_name_missing": "Gib deinem Abenteuer einen Namen.",
     "editor_description": "Vorstellung",
     "editor_steps": "Etappen",
+    "editor_steps_hint": "Mindestens zwei Etappen.",
     "editor_steps_missing": "Es braucht mindestens zwei Etappen.",
     "editor_step": "Etappe {{n}}",
     "editor_before": "Vor dem Aufbruch",
@@ -540,7 +546,8 @@
     "import_running": "Ein Durchgang läuft gerade, dieses Abenteuer kommt daneben an.",
     "import_confirm": "Zu meinen Abenteuern hinzufügen",
     "import_confirm_update": "Mein Abenteuer aktualisieren",
-    "editor_new_boss": "Neuer Boss"
+    "editor_new_boss": "Neuer Boss",
+    "editor_new_quest": "Neue Quest"
   },
   "boss": {
     "hp": "LP",
@@ -563,6 +570,7 @@
     "title_edit": "Übung bearbeiten",
     "name_label": "Name",
     "name_placeholder": "Bogenschützen-Kniebeuge",
+    "name_taken": "Im Katalog gibt es schon eine Übung mit diesem Namen.",
     "description_label": "So geht's",
     "description_placeholder": "Breiter Stand, Gewicht auf ein Bein verlagern, das andere gestreckt lassen.",
     "details": "Details",
@@ -594,6 +602,9 @@
     "save_failed": "Die Übung konnte nicht gespeichert werden."
   },
   "exercises": {
+    "progress_open": "Diese Einheiten anzeigen",
+    "progress_a11y": "Letzte {{n}} Einheiten von {{name}}, von {{from}} bis {{to}}, Rekord {{record}}",
+    "progress_caption": "Beste Serie jeder letzten Einheit. Gold ist der Rekord.",
     "your_numbers": "Deine Zahlen",
     "mine": "Meine",
     "filter_group_mine": "Deine",
@@ -679,7 +690,7 @@
     "pain_rule_last": "Stechender Schmerz? Hör hier auf.",
     "pain_stop": "Ich höre auf, es tut weh",
     "pain_stop_line": "Gut, dass du auf dich gehört hast, nichts ist verloren",
-    "pain_stop_quit_body": "Abbrechen löscht diese Einheit. Wenn es weh tut, höre lieber auf: Deine Sätze bleiben.",
+    "pain_stop_quit_body": "Abbrechen löscht diese Einheit. Wenn es weh tut, höre lieber auf: Was du geschafft hast, bleibt.",
     "overtime": "BONUSZEIT",
     "pause_accessibility": "Einheit pausieren",
     "paused_subtitle": "Durchatmen. Weiter geht's, wann du willst.",
@@ -910,6 +921,11 @@
     "tonight_pair": "{{what}}: {{detail}}",
     "tonight_badge_after": "danach",
     "tonight_badge_record": "Rekord",
+    "tonight_badge_new": "neu",
+    "moment_level_up": "Stufe aufgestiegen",
+    "standing_new_best": "Neue Bestleistung",
+    "standing_equal": "Gleichauf mit deiner besten",
+    "standing_gap": "{{gap}} unter deiner besten ({{value}}, {{date}})",
     "tonight_epilogue": "Deine Kampagne ist abgeschlossen.",
     "tonight_anniversary_one": "Dein Dorf ist ein Jahr alt.",
     "tonight_anniversary_other": "Dein Dorf ist {{count}} Jahre alt.",
@@ -954,6 +970,10 @@
     "kept_body": "Keine XP werden je zurückgenommen, und kein Level sinkt je. Ändert sich eine Regel, gilt sie ab diesem Tag."
   },
   "journal": {
+    "records_when": "{{when}} · zuletzt {{last}}",
+    "records_this_week": "Diese Woche aufgestellt",
+    "records_empty": "Deine Rekorde erscheinen hier nach deiner ersten Quest.",
+    "wall_all_records": "Alle Rekorde",
     "title": "Tagebuch",
     "session_not_found": "Einheit nicht gefunden",
     "forget": "Aus dem Tagebuch entfernen",
@@ -2611,6 +2631,9 @@
     "all_releases": "Notizen aller Versionen"
   },
   "reminders": {
+    "win_on": "Erinnerung an. Die Tage kannst du in den Einstellungen ändern.",
+    "win_yes": "Erinnere mich",
+    "win_ask": "Wieder trainieren am {{days}}?",
     "adventure": {
       "0": "Etappe {{n}} von {{adventure}} wartet.",
       "1": "{{adventure}}, Etappe {{n}}. Mach weiter, wo du aufgehört hast.",
@@ -2686,7 +2709,7 @@
     "check_change": "Meine Tage ändern",
     "check_off": "Ausschalten",
     "check_fine": "Passt so",
-    "pause_row": "Pausieren",
+    "pause_row": "Erinnerungen stummschalten",
     "elsewhere": "Woanders gemacht?"
   },
   "setAside": {
@@ -2702,6 +2725,7 @@
     "none": "Keine",
     "empty": "Nichts beiseitegelegt. Auf der Seite einer Übung nimmt „Nicht mehr vorschlagen“ sie aus deinen Quests und dem Aufwärmen.",
     "browse": "Übungen ansehen",
+    "zone": "Eine Zone eine Weile schonen",
     "since": "Seit dem {{date}}",
     "until": "Bis {{date}}",
     "limits": "Eigene Quests bleiben, wie du sie gebaut hast. Eine beiseitegelegte Stufe hält ihren Pfad dort an.",
@@ -2761,13 +2785,18 @@
     "layout_bigmap_note": "Die Karte füllt den Bildschirm, deine große Zahl liegt obenauf."
   },
   "pause": {
+    "zone_offer_done": "Erledigt. Diese Übungen sind ab {{date}} wieder da.",
+    "zone_offer_title": "{{zones}} eine Weile ausruhen lassen?",
+    "zone_offer_title_none": "Eine Zone eine Weile ausruhen lassen?",
+    "zone_offer_start": "Ausruhen lassen",
+    "zone_resume": "Jetzt wieder aufnehmen",
     "title": "Pause und Schonzone",
     "row_off": "Aus",
     "row_pause": "Pause bis {{date}}",
     "row_zone": "Geschont: {{zones}}",
     "pause_title": "Ich mache Pause",
     "pause_body": "Wähle den Tag deiner Rückkehr, höchstens 8 Wochen. Deine Flamme wartet auf dich, dein Schwur und dein Abenteuer bleiben stehen, und die Erinnerungen schweigen bis dahin.",
-    "pause_weeks": "Wochen weg",
+    "pause_days": "Tage weg",
     "pause_back_on": "Zurück am {{date}}",
     "pause_start": "Pause beginnen",
     "pause_active": "Pause bis {{date}}. Du verlierst nichts, solange du weg bist.",
@@ -2777,7 +2806,7 @@
     "zone_pick": "Bereiche (einer oder zwei)",
     "zone_weeks": "Wochen",
     "zone_start": "Diese Zone schonen",
-    "zone_active": "Geschont: {{zones}}, bis {{date}}",
+    "zone_active": "Ruhen: {{zones}}, bis {{date}}",
     "zone_end": "Jetzt zurückholen",
     "safety": "Das ist keine medizinische Beratung. Wenn etwas wehtut, such dir jemanden, der sagen kann, was los ist.",
     "safety_link": "Sicher trainieren lesen"

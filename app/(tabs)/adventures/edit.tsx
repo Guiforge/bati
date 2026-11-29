@@ -60,7 +60,7 @@ import {
 import { type HeroBoss, listHeroBosses } from "@/db/heroBosses";
 import { preferences } from "@/db/preferences";
 import { getAllQuestConfigs, startingDifficulty } from "@/db/questConfig";
-import { type QuestTemplate, trainingFocus } from "@/db/quests";
+import { isUserQuest, type QuestTemplate, trainingFocus } from "@/db/quests";
 import { useHaptics } from "@/hooks/useHaptics";
 import { useKeyboardShown } from "@/hooks/useKeyboardShown";
 import { adventureWeeksLabel, useReminderPace } from "@/hooks/useReminderPace";
@@ -308,6 +308,45 @@ export default function AdventureEditor() {
     }, [patch]),
   );
 
+  // Stable (setters and a ref only): the focus effect below reads it, and a new identity would
+  // re-run that effect and spend the armed ref before the hero has left.
+  const addStep = useCallback((quest: QuestTemplate) => {
+    setStepsMissing(false);
+    nextUid.current += 1;
+    const uid = nextUid.current;
+    setFields((f) =>
+      f.steps.length >= MAX_STEPS
+        ? f
+        : {
+            ...f,
+            steps: [
+              ...f.steps,
+              { uid, questId: quest.id, narrative: "", outro: "", showOutro: false },
+            ],
+          },
+    );
+  }, []);
+
+  // Back from the quest form with a new quest: it joins the list and becomes the next step, since
+  // the hero wrote it for this adventure. Exactly one quest of the hero's that was not there when
+  // they left; a sync or an import that landed meanwhile is never chosen. Reloaded only when armed.
+  const questsBefore = useRef<ReadonlySet<number> | null>(null);
+  useFocusEffect(
+    useCallback(() => {
+      const known = questsBefore.current;
+      if (!known) return;
+      questsBefore.current = null;
+      loadCatalogue()
+        .then((loaded) => {
+          setCatalogue(loaded);
+          const made = loaded.quests.filter((q) => isUserQuest(q) && !known.has(q.id));
+          const [only] = made;
+          if (made.length === 1 && only) addStep(only);
+        })
+        .catch((error: unknown) => reportError("adventure.editorQuests", error));
+    }, [addStep]),
+  );
+
   const questIds = useMemo(() => steps.map((s) => s.questId), [steps]);
   const bossEnd = end.kind === "boss";
 
@@ -342,25 +381,6 @@ export default function AdventureEditor() {
   const heroBossName = heroBoss?.name.trim() ?? "";
   const monster =
     end.kind === "boss" ? catalogue.monsters.find((m) => m.key === end.monster) : null;
-
-  const addStep = (quest: QuestTemplate) => {
-    setStepsMissing(false);
-    nextUid.current += 1;
-    const uid = nextUid.current;
-    setFields((f) =>
-      f.steps.length >= MAX_STEPS
-        ? f
-        : {
-            ...f,
-            steps: [
-              ...f.steps,
-              { uid, questId: quest.id, narrative: "", outro: "", showOutro: false },
-            ],
-          },
-    );
-    // Eight is the ceiling: the sheet closes on the last one it can take.
-    if (steps.length + 1 >= MAX_STEPS) setPickerOpen(false);
-  };
 
   const patchStep = (uid: number, change: Partial<EditorStep>) =>
     setFields((f) => ({
@@ -586,6 +606,13 @@ export default function AdventureEditor() {
                 {t("adventures.editor_frozen")}
               </Text>
             ) : null}
+            {/* Said before Save, not only after it: the error lands below the fold and the hero
+                saw only the scroll jump (audit 2026-11-20, F9). */}
+            {!frozen && !stepsMissing && steps.length < 2 ? (
+              <Text testID="editor-steps-hint" fontSize={13} color="textSecondary">
+                {t("adventures.editor_steps_hint")}
+              </Text>
+            ) : null}
 
             {steps.map((step, i) => {
               const quest = catalogue.questsById.get(step.questId) ?? null;
@@ -680,7 +707,15 @@ export default function AdventureEditor() {
               language={language}
               open={pickerOpen}
               onOpenChange={setPickerOpen}
-              onPick={addStep}
+              onPick={(quest) => {
+                addStep(quest);
+                // Eight is the ceiling: the sheet closes on the last one it can take.
+                if (steps.length + 1 >= MAX_STEPS) setPickerOpen(false);
+              }}
+              onCreate={() => {
+                questsBefore.current = new Set(catalogue.quests.map((q) => q.id));
+                router.push("/quest-new" as never);
+              }}
               bottomInset={insets.bottom}
             />
           </YStack>

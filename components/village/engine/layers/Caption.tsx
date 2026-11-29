@@ -24,7 +24,7 @@ export function Caption({ caption }: { caption: GrowthCaption | null }) {
       <View style={styles.ink}>
         <View style={styles.parchment}>
           <Text testID="village-caption" style={styles.line}>
-            {t(caption.key, caption.params)}
+            {t(caption.key, caption.params ?? {})}
           </Text>
         </View>
       </View>

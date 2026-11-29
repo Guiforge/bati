@@ -4,7 +4,11 @@ import * as ImagePicker from "expo-image-picker";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { ScrollView as RNScrollView, type ScrollViewInstance } from "react-native";
+import {
+  type LayoutChangeEvent,
+  ScrollView as RNScrollView,
+  type ScrollViewInstance,
+} from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Text, useTheme, XStack, YStack } from "tamagui";
 import { Button } from "@/components/common/Button";
@@ -43,6 +47,7 @@ import { BackupSecurityRows } from "@/components/settings/BackupSecurityRows";
 import { CrestAnimalRow } from "@/components/settings/CrestAnimalRow";
 import { HealthDataRow } from "@/components/settings/HealthDataRow";
 import { HeroSizeLine } from "@/components/settings/HeroSizeLine";
+import { LanguageSheet } from "@/components/settings/LanguageSheet";
 import { MapStyleRow } from "@/components/settings/MapStyleRow";
 import { OutingDisplayRow } from "@/components/settings/OutingDisplayRow";
 import { PauseRow } from "@/components/settings/PauseRow";
@@ -63,7 +68,7 @@ import { useBugReport, versionLabel } from "@/hooks/useBugReport";
 import { useHaptics } from "@/hooks/useHaptics";
 import { encodeAvatar } from "@/src/customAvatar";
 import { UPDATE_CHECK_OFFERED } from "@/src/distribution";
-import { LANGUAGE_NAMES, MACHINE_TRANSLATED, nextAppLanguage } from "@/src/i18n/deviceLanguage";
+import { type AppLanguage, LANGUAGE_NAMES, MACHINE_TRANSLATED } from "@/src/i18n/deviceLanguage";
 import { reportError } from "@/src/reportError";
 import { releaseNotes } from "@/src/whatsNew";
 import { useSettingsStore } from "@/stores/settings";
@@ -174,6 +179,7 @@ function DevFooter() {
       testID="settings-dev"
       icon={<Wrench size={22} color="text" />}
       label="Dev tools"
+      opens
       // `as never`: same typed-route caveat as the pushes above.
       onPress={() => router.push("/dev" as never)}
     />
@@ -326,10 +332,17 @@ export default function SettingsScreen() {
   // until the hero scrolls by hand.
   const { section } = useLocalSearchParams<{ section?: string }>();
   const scrollRef = useRef<ScrollViewInstance>(null);
-  const anchor = useRef({ wanted: section === "reminder", group: 0, row: -1 });
+  // `section=backup` is the same door for Home's "Android isn't backing up Bati" card (audit
+  // 2026-11-20, F1): it opened the top of Settings, three screens above what it was about.
+  const anchor = useRef({ wanted: true, group: 0, rows: {} as Record<string, number> });
   const scrollToAnchor = () => {
-    const { wanted, group, row } = anchor.current;
-    if (wanted && row >= 0) scrollRef.current?.scrollTo({ y: group + row, animated: false });
+    const row = anchor.current.wanted ? anchor.current.rows[section ?? ""] : undefined;
+    if (row !== undefined)
+      scrollRef.current?.scrollTo({ y: anchor.current.group + row, animated: false });
+  };
+  const placeSection = (name: string) => (event: LayoutChangeEvent) => {
+    anchor.current.rows[name] = event.nativeEvent.layout.y;
+    scrollToAnchor();
   };
 
   const {
@@ -507,9 +520,10 @@ export default function SettingsScreen() {
 
   // One writer: the store already swaps i18n and pokes the widgets. Calling
   // `i18n.changeLanguage` here too was a second one, silently racing the first.
-  // One tap, the next language, the way the equipment row cycles its four states.
-  const cycleLanguage = () => {
-    setLanguage(nextAppLanguage(language)).catch((e) => reportError("settings.language", e));
+  const [languageOpen, setLanguageOpen] = useState(false);
+  const pickLanguage = (next: AppLanguage) => {
+    setLanguageOpen(false);
+    setLanguage(next).catch((e) => reportError("settings.language", e));
   };
 
   return (
@@ -560,10 +574,18 @@ export default function SettingsScreen() {
           <SectionLabel px="1">{t("settings.preferences")}</SectionLabel>
 
           <SettingRow
+            testID="settings-language"
             icon={<Languages size={22} color="text" />}
             label={t("settings.language")}
             value={LANGUAGE_NAMES[language]}
-            onPress={cycleLanguage}
+            opens
+            onPress={() => setLanguageOpen(true)}
+          />
+          <LanguageSheet
+            open={languageOpen}
+            current={language}
+            onPick={pickLanguage}
+            onClose={() => setLanguageOpen(false)}
           />
 
           {MACHINE_TRANSLATED[language] ? (
@@ -575,6 +597,7 @@ export default function SettingsScreen() {
           <SettingRow
             icon={<Vibrate size={22} color="text" />}
             label={t("settings.haptics")}
+            checked={hapticsEnabled}
             value={hapticsEnabled ? t("common.on") : t("common.off")}
             onPress={() => {
               const next = !hapticsEnabled;
@@ -595,6 +618,7 @@ export default function SettingsScreen() {
             icon={<Volume2 size={22} color="text" />}
             label={t("settings.sound")}
             hint={t("settings.sound_hint")}
+            checked={soundEnabled}
             value={soundEnabled ? t("common.on") : t("common.off")}
             onPress={() => {
               haptics.selection();
@@ -608,6 +632,7 @@ export default function SettingsScreen() {
             testID="settings-villagers"
             icon={<MessagesSquare size={22} color="text" />}
             label={t("settings.villagers")}
+            checked={villagersEnabled}
             value={villagersEnabled ? t("common.on") : t("common.off")}
             onPress={() => {
               haptics.selection();
@@ -635,6 +660,7 @@ export default function SettingsScreen() {
           <SettingRow
             icon={<Flame size={22} color="text" />}
             label={t("settings.warmup")}
+            checked={warmupEnabled}
             value={warmupEnabled ? t("common.on") : t("common.off")}
             onPress={() => {
               haptics.selection();
@@ -679,6 +705,7 @@ export default function SettingsScreen() {
             testID="settings-map-tiles"
             icon={<MapIcon size={22} color="text" />}
             label={t("settings.map_tiles")}
+            checked={mapTilesEnabled}
             value={onOffLabel(mapTilesEnabled, t)}
             onPress={() => {
               haptics.selection();
@@ -717,21 +744,19 @@ export default function SettingsScreen() {
           <SettingRow
             icon={<Swords size={22} color="text" />}
             label={t("oath.screen_title")}
+            opens
             onPress={openOath}
           />
 
           {/* Above the backup, below the oath it can serve (docs/designs/rappels.md). Renders
               nothing on a build without the reminders' native half. */}
-          <ReminderSection
-            onLayout={(event) => {
-              anchor.current.row = event.nativeEvent.layout.y;
-              scrollToAnchor();
-            }}
-          />
+          <ReminderSection onLayout={placeSection("reminder")} />
 
-          <SectionLabel px="1" mt="2">
-            {t("backup.section")}
-          </SectionLabel>
+          <YStack onLayout={placeSection("backup")}>
+            <SectionLabel px="1" mt="2">
+              {t("backup.section")}
+            </SectionLabel>
+          </YStack>
 
           <BackupSecurityRows
             disabled={backupBusy}
@@ -781,6 +806,7 @@ export default function SettingsScreen() {
           <SettingRow
             icon={<Bug size={22} color="text" />}
             label={t("settings.feedback")}
+            opens
             value={
               crashCount > 0
                 ? t("settings.report_bug_count", { count: crashCount })
@@ -790,8 +816,10 @@ export default function SettingsScreen() {
           />
 
           <SettingRow
+            testID="settings-xp"
             icon={<Zap size={22} color="text" />}
             label={t("xp.title")}
+            opens
             onPress={() => router.push("/xp" as never)}
           />
 
@@ -800,6 +828,7 @@ export default function SettingsScreen() {
           <SettingRow
             icon={<HeartPulse size={22} color="text" />}
             label={t("safety.title")}
+            opens
             // `as never`: the typed-route union is generated by the dev server and does not know
             // this screen until it restarts — same idiom as the oath push above.
             onPress={() => router.push("/safety" as never)}
@@ -808,12 +837,14 @@ export default function SettingsScreen() {
           <SettingRow
             icon={<ShieldCheck size={22} color="text" />}
             label={t("settings.privacy")}
+            opens
             onPress={() => router.push("/privacy" as never)}
           />
 
           <SettingRow
             icon={<ScrollText size={22} color="text" />}
             label={t("credits.title")}
+            opens
             value={t("credits.open")}
             onPress={() => router.push("/credits")}
           />
@@ -828,6 +859,7 @@ export default function SettingsScreen() {
                 testID="settings-update-check"
                 icon={<Download size={22} color="text" />}
                 label={t("settings.update_check")}
+                checked={updateCheckEnabled}
                 value={onOffLabel(updateCheckEnabled, t)}
                 onPress={() => {
                   haptics.selection();

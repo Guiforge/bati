@@ -181,6 +181,7 @@
     "editor_name_missing": "Donne un nom à ton aventure.",
     "editor_description": "Présentation",
     "editor_steps": "Étapes",
+    "editor_steps_hint": "Deux étapes au moins.",
     "editor_steps_missing": "Il faut au moins deux étapes.",
     "editor_step": "Étape {{n}}",
     "editor_before": "Avant de partir",
@@ -265,7 +266,8 @@
     "import_running": "Une partie de cette aventure est en cours : celle-ci arrive à côté.",
     "import_confirm": "Ajouter à mes aventures",
     "import_confirm_update": "Mettre mon aventure à jour",
-    "editor_new_boss": "Nouveau boss"
+    "editor_new_boss": "Nouveau boss",
+    "editor_new_quest": "Nouvelle quête"
   },
   "avatars": {
     "archer": "Archer",
@@ -440,6 +442,7 @@
     "title_edit": "Modifier l'exercice",
     "name_label": "Nom",
     "name_placeholder": "Squat de l'archer",
+    "name_taken": "Le catalogue a déjà un exercice de ce nom.",
     "description_label": "Comment le faire",
     "description_placeholder": "Pieds larges, transfère ton poids sur une jambe, garde l'autre tendue.",
     "details": "Détails",
@@ -471,6 +474,9 @@
     "save_failed": "Impossible d'enregistrer l'exercice."
   },
   "exercises": {
+    "progress_open": "Afficher ces séances",
+    "progress_a11y": "{{n}} dernières séances de {{name}}, de {{from}} à {{to}}, record {{record}}",
+    "progress_caption": "Meilleure série de chaque séance récente. L'or marque le record.",
     "your_numbers": "Tes chiffres",
     "mine": "Les miens",
     "filter_group_mine": "À toi",
@@ -518,6 +524,7 @@
     "muscles": "Muscles"
   },
   "home": {
+    "break_offer": "Tu t'absentes un moment ? Fais une pause, ta flamme attend.",
     "light_week_on": "Semaine légère jusqu'au {{date}} : chaque quête se fait en un tour de moins.",
     "light_week_end": "Revenir au rythme normal",
     "pause_on": "En pause jusqu'au {{date}}",
@@ -527,7 +534,10 @@
     "kicker_your_day": "Ton jour",
     "kicker_adventure": "Aventure",
     "quick_actions": "Actions rapides",
-    "quick_hint": "Appui long pour régler",
+    "quick_hint": "Touche une tuile pour partir tout de suite. Touche la durée pour la changer.",
+    "kind_walk": "Marche",
+    "kind_run": "Course",
+    "kind_ride": "Vélo",
     "goal_free": "Libre",
     "goal_a11y": "Objectif de {{quest}} : {{goal}}. Le changer",
     "replay": "Rejouer",
@@ -586,6 +596,10 @@
     "kept_body": "Aucun XP n'est jamais repris, aucun niveau ne redescend. Quand une règle change, elle s'applique à partir de ce jour-là."
   },
   "journal": {
+    "records_when": "{{when}} · dernier {{last}}",
+    "records_this_week": "Battu cette semaine",
+    "records_empty": "Tes records apparaîtront ici après ta première quête.",
+    "wall_all_records": "Tous les records",
     "pull_deficit_title": "Ton tirage est en retard",
     "pull_deficit_body": "{{pull}} reps de tirage contre {{push}} de poussée sur les 30 derniers jours. Le rowing sous la table ou une barre de porte le fait remonter.",
     "notes": "Notes",
@@ -920,7 +934,7 @@
     "village_name_hint": "Chaque muscle entraîné fait monter un bâtiment ici.",
     "village_name_title": "Nomme ton village",
     "first_session_title": "Ta première séance",
-    "first_session_subtitle": "sans matériel",
+    "first_session_subtitle": "sans matériel, un court échauffement d'abord",
     "first_session_start": "Commencer",
     "first_session_later": "Plus tard"
   },
@@ -954,6 +968,7 @@
     "details_title": "Quête",
     "edit_quest": "Modifier la quête",
     "editor_add_exercise": "Ajouter un exercice",
+    "editor_new_exercise": "Nouvel exercice",
     "editor_added_count": "déjà ajouté ({{count}})",
     "editor_delete": "Supprimer",
     "editor_delete_body": "C'est irréversible.",
@@ -1157,7 +1172,7 @@
     "pain_rule_last": "Douleur vive ? Arrête-toi là.",
     "pain_stop": "J'arrête, j'ai mal",
     "pain_stop_line": "Bien joué d'avoir écouté ton corps, rien n'est perdu",
-    "pain_stop_quit_body": "Quitter efface cette séance. Si tu as mal, arrête-toi plutôt : tes séries restent.",
+    "pain_stop_quit_body": "Quitter efface cette séance. Si tu as mal, arrête-toi plutôt : ce que tu as fait reste.",
     "overtime": "TEMPS BONUS",
     "pause_accessibility": "Mettre la séance en pause",
     "paused_subtitle": "Respire un coup. On repart quand tu veux.",
@@ -1393,6 +1408,11 @@
     "tonight_pair": "{{what}} : {{detail}}",
     "tonight_badge_after": "après",
     "tonight_badge_record": "record",
+    "tonight_badge_new": "nouveau",
+    "moment_level_up": "Niveau gagné",
+    "standing_new_best": "Nouvelle marque",
+    "standing_equal": "Égal à ta meilleure",
+    "standing_gap": "{{gap}} sous ta meilleure ({{value}}, le {{date}})",
     "tonight_epilogue": "Ta campagne est terminée.",
     "tonight_anniversary_one": "Ton village a un an.",
     "tonight_anniversary_other": "Ton village a {{count}} ans.",
@@ -2712,6 +2732,9 @@
     "all_releases": "Les notes de toutes les versions"
   },
   "reminders": {
+    "win_on": "Rappel activé. Tu peux changer les jours dans les Réglages.",
+    "win_yes": "Rappelle-moi",
+    "win_ask": "S'entraîner de nouveau {{days}} ?",
     "adventure": {
       "0": "L'étape {{n}} de {{adventure}} t'attend.",
       "1": "{{adventure}}, étape {{n}}. Tu reprends là où tu en étais.",
@@ -2792,7 +2815,7 @@
     "check_change": "Changer mes jours",
     "check_off": "Couper",
     "check_fine": "Ils me vont",
-    "pause_row": "Mettre en pause",
+    "pause_row": "Couper les rappels",
     "elsewhere": "Fait ailleurs ?"
   },
   "setAside": {
@@ -2808,6 +2831,7 @@
     "none": "Aucun",
     "empty": "Rien d'écarté. Sur la fiche d'un exercice, « Ne plus me proposer » le sort de tes quêtes et de tes échauffements.",
     "browse": "Parcourir les exercices",
+    "zone": "Ménager une zone un temps",
     "since": "Depuis le {{date}}",
     "until": "Jusqu'au {{date}}",
     "limits": "Tes propres quêtes restent telles que tu les as faites. Écarter une étape arrête sa voie à cette hauteur.",
@@ -2867,13 +2891,18 @@
     "layout_bigmap_note": "La carte remplit l'écran, ton grand chiffre posé dessus."
   },
   "pause": {
-    "title": "Pause et zone",
+    "zone_offer_done": "C'est fait. Tu retrouves ces exercices le {{date}}.",
+    "zone_offer_title": "Laisser {{zones}} au repos un moment ?",
+    "zone_offer_title_none": "Laisser une zone au repos un moment ?",
+    "zone_offer_start": "Les laisser au repos",
+    "zone_resume": "Reprendre maintenant",
+    "title": "Pause et zone ménagée",
     "row_off": "Désactivée",
     "row_pause": "Pause jusqu'au {{date}}",
     "row_zone": "On ménage : {{zones}}",
     "pause_title": "Je fais une pause",
     "pause_body": "Choisis le jour de ton retour, 8 semaines au plus. Ta flamme t'attend, ton serment et ton aventure restent en place, et les rappels se taisent jusque-là.",
-    "pause_weeks": "Semaines d'absence",
+    "pause_days": "Jours d'absence",
     "pause_back_on": "Retour le {{date}}",
     "pause_start": "Commencer la pause",
     "pause_active": "En pause jusqu'au {{date}}. Tu ne perds rien pendant ton absence.",
@@ -2883,7 +2912,7 @@
     "zone_pick": "Zones (une ou deux)",
     "zone_weeks": "Semaines",
     "zone_start": "Ménager cette zone",
-    "zone_active": "Zone ménagée : {{zones}}, jusqu'au {{date}}",
+    "zone_active": "Au repos : {{zones}}, jusqu'au {{date}}",
     "zone_end": "Les remettre maintenant",
     "safety": "Ce n'est pas un conseil médical. Si quelque chose te fait mal, vois quelqu'un qui peut te dire ce qui ne va pas.",
     "safety_link": "Lire S'entraîner en sécurité"

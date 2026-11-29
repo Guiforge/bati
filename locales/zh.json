@@ -1,13 +1,17 @@
 {
   "dark": "暗色",
   "home": {
+    "break_offer": "要离开一阵子吗？休息一下，你的火焰会等你。",
     "start": "开始",
     "details": "详情",
     "kicker_day_one": "第一天",
     "kicker_your_day": "你今天",
     "kicker_adventure": "冒险",
     "quick_actions": "快捷操作",
-    "quick_hint": "长按进行设置",
+    "quick_hint": "点按卡片立即开始。点按时间可修改。",
+    "kind_walk": "步行",
+    "kind_run": "跑步",
+    "kind_ride": "骑行",
     "goal_free": "自由",
     "goal_a11y": "{{quest}} 的目标：{{goal}}。点击修改",
     "replay": "重玩",
@@ -77,7 +81,7 @@
     "village_name_hint": "你训练的每一块肌肉都会在这里建起一座建筑。",
     "village_name_title": "为你的村庄命名",
     "first_session_title": "你的第一次训练",
-    "first_session_subtitle": "无需器械",
+    "first_session_subtitle": "无需器械，先做简短热身",
     "first_session_start": "现在开始",
     "first_session_later": "以后再说"
   },
@@ -322,6 +326,7 @@
     "editor_description": "描述",
     "editor_description_placeholder": "这个是练什么的？",
     "editor_add_exercise": "添加动作",
+    "editor_new_exercise": "新动作",
     "editor_added_count": "已添加（{{count}}）",
     "editor_search": "搜索",
     "editor_no_results": "没有匹配的动作。",
@@ -443,6 +448,7 @@
     "editor_name_missing": "给你的冒险起个名字。",
     "editor_description": "引言",
     "editor_steps": "章节",
+    "editor_steps_hint": "至少两个章节。",
     "editor_steps_missing": "至少需要两个章节。",
     "editor_step": "章节 {{n}}",
     "editor_before": "出发之前",
@@ -519,6 +525,7 @@
     "import_confirm": "加入我的冒险",
     "import_confirm_update": "更新我的冒险",
     "editor_new_boss": "新 Boss",
+    "editor_new_quest": "新任务",
     "share_too_few": "能随文件传送的章节不足 2 个。请先检查它们的任务。"
   },
   "boss": {
@@ -542,6 +549,7 @@
     "title_edit": "编辑动作",
     "name_label": "名字",
     "name_placeholder": "弓箭手深蹲",
+    "name_taken": "目录里已有同名动作。",
     "description_label": "怎么做",
     "description_placeholder": "宽站姿，重心移到一条腿上，另一条腿伸直。",
     "details": "详情",
@@ -573,6 +581,9 @@
     "save_failed": "动作保存失败。"
   },
   "exercises": {
+    "progress_open": "显示这些训练",
+    "progress_a11y": "{{name}} 最近 {{n}} 次训练,从 {{from}} 到 {{to}},纪录 {{record}}",
+    "progress_caption": "近期每次训练的最佳一组。金色是纪录。",
     "your_numbers": "你的数据",
     "mine": "我的",
     "filter_group_mine": "你的",
@@ -655,7 +666,7 @@
     "pain_rule_last": "尖锐的疼痛？停下来。",
     "pain_stop": "我要停下，很疼",
     "pain_stop_line": "听从身体的感觉，做得好，什么都没有丢",
-    "pain_stop_quit_body": "放弃会清除这次训练。如果疼，请改为停下：已完成的组都会保留。",
+    "pain_stop_quit_body": "放弃会清除这次训练。如果疼，请改为停下：已完成的部分都会保留。",
     "overtime": "加练时间",
     "pause_accessibility": "暂停训练",
     "paused_subtitle": "喘口气，准备好继续了吗？",
@@ -858,6 +869,11 @@
     "tonight_pair": "{{what}}：{{detail}}",
     "tonight_badge_after": "之后",
     "tonight_badge_record": "纪录",
+    "tonight_badge_new": "新",
+    "moment_level_up": "升级",
+    "standing_new_best": "新纪录",
+    "standing_equal": "与你的最佳持平",
+    "standing_gap": "比你的最佳低 {{gap}}（{{value}}，{{date}}）",
     "tonight_epilogue": "你的战役已完成。",
     "tonight_anniversary_other": "你的村庄 {{count}} 岁了。",
     "victory_see_all": "查看全部",
@@ -924,6 +940,10 @@
     "kept_body": "XP 永不收回，等级永不下降。规则改动从当天起生效。"
   },
   "journal": {
+    "records_when": "{{when}} · 上次 {{last}}",
+    "records_this_week": "本周刷新",
+    "records_empty": "完成第一个任务后，你的纪录会出现在这里。",
+    "wall_all_records": "全部纪录",
     "title": "日记",
     "session_not_found": "找不到这次训练",
     "forget": "从日记中移除",
@@ -2479,6 +2499,9 @@
     "all_releases": "所有版本的说明"
   },
   "reminders": {
+    "win_on": "提醒已开启。你可以在设置里修改日期。",
+    "win_yes": "提醒我",
+    "win_ask": "{{days}}再练一次？",
     "adventure": {
       "0": "{{adventure}} 的第 {{n}} 章在等你。",
       "1": "{{adventure}}，第 {{n}} 章，从你停下的地方继续。",
@@ -2549,7 +2572,7 @@
     "check_change": "改我的日子",
     "check_off": "关掉",
     "check_fine": "挺好",
-    "pause_row": "暂停",
+    "pause_row": "暂停提醒",
     "elsewhere": "在别处练过了？"
   },
   "setAside": {
@@ -2565,6 +2588,7 @@
     "none": "无",
     "empty": "没有搁置任何动作。在动作页面点「别再推荐」，它就会从你的任务和热身里消失。",
     "browse": "浏览动作",
+    "zone": "暂时养护一个部位",
     "since": "自 {{date}}",
     "limits": "你自己做的任务保持原样，把一阶搁置，它的路径就不再往那爬。",
     "all_jumps": "把所有跳跃搁置",
@@ -2982,13 +3006,18 @@
     "layout_bigmap_note": "地图铺满屏幕，大号数据叠在上面。"
   },
   "pause": {
+    "zone_offer_title": "让{{zones}}休息一阵子？",
+    "zone_offer_title_none": "让一个部位休息一阵子？",
+    "zone_offer_start": "让它们休息",
+    "zone_resume": "现在恢复",
+    "zone_offer_done": "好了。这些动作会在{{date}}回来。",
     "title": "休整与养护",
     "row_off": "关闭",
     "row_pause": "休整至 {{date}}",
     "row_zone": "养护 {{zones}}",
     "pause_title": "我要休整一阵",
     "pause_body": "选一天作为你回来的日子，最长 8 周。你的火焰等着你，誓言和冒险暂停，提醒也保持安静，直到那天。",
-    "pause_weeks": "离开几周",
+    "pause_days": "离开几天",
     "pause_back_on": "{{date}} 回来",
     "pause_start": "开始休整",
     "pause_active": "休整至 {{date}}。你不在的时候，什么都不会丢。",

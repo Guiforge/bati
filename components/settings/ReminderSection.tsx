@@ -27,18 +27,16 @@ import {
   type ReminderSession,
   reminderPrefs,
   setReminderDays,
-  suggestDays,
   suggestTime,
   WEEKDAYS,
   type Weekday,
 } from "@/db/reminders";
 import { getWeeklyQuota } from "@/db/streaks";
 import { useHaptics } from "@/hooks/useHaptics";
-import { requestNotificationPermission } from "@/modules/bati-location";
 import * as Reminders from "@/modules/bati-reminders";
 import { syncAccount } from "@/src/deviceSync";
 import type { AppLanguage } from "@/src/i18n/deviceLanguage";
-import { replanRemindersNow } from "@/src/reminders";
+import { enableReminders, replanRemindersNow } from "@/src/reminders";
 import { reportError } from "@/src/reportError";
 import { useSettingsStore } from "@/stores/settings";
 
@@ -117,11 +115,12 @@ function capitalized(text: string): string {
   return text.charAt(0).toLocaleUpperCase() + text.slice(1);
 }
 
-/** "Saturday", or "Saturday 17" once it is more than a week out, after a pause. */
+/** "Saturday", or "Saturday, Jan 17" once it is more than a week out, after a pause. The month is
+ * not decoration: without it English writes "17 Saturday". */
 function weekdayLabel(key: string, language: AppLanguage): string {
   const far = dayOf(key).getTime() - Date.now() > 6 * 24 * 60 * 60 * 1000;
   const options: Intl.DateTimeFormatOptions = far
-    ? { weekday: "long", day: "numeric" }
+    ? { weekday: "long", day: "numeric", month: "short" }
     : { weekday: "long" };
   return capitalized(getDateTimeFormat(language, options).format(dayOf(key)));
 }
@@ -194,26 +193,14 @@ export function ReminderSection({ onLayout }: { onLayout?: (event: LayoutChangeE
   };
 
   const turnOn = async () => {
-    const answer = await requestNotificationPermission();
-    if (!answer.granted) {
+    // Shown at once for the days it keeps or picks; the refresh reads back what was saved.
+    if (!(await enableReminders(view.days, view.sessions, view.weeklyOath))) {
       haptics.warning();
       setNote("denied");
       return;
     }
     setNote(null);
-    // The first time, the days the journal says the hero trains on, at half an hour before the
-    // usual hour. Days already chosen (on another device, or before) are kept as they are.
-    const days =
-      Object.keys(view.days).length > 0
-        ? view.days
-        : Object.fromEntries(
-            suggestDays(view.sessions, new Date(), view.weeklyOath).map((d) => [
-              d,
-              suggestTime(view.sessions),
-            ]),
-          );
-    Reminders.setEnabled(true);
-    await commit(days);
+    refresh();
   };
 
   const turnOff = async () => {
@@ -275,6 +262,7 @@ export function ReminderSection({ onLayout }: { onLayout?: (event: LayoutChangeE
         testID="settings-reminder-switch"
         icon={<Bell size={22} color="text" />}
         label={t("reminders.switch")}
+        checked={view.enabled}
         value={view.enabled ? t("common.on") : t("common.off")}
         onPress={() => {
           haptics.selection();
@@ -453,9 +441,11 @@ function PauseRow({
 }) {
   const { t } = useTranslation();
   if (resumeDate !== null && resumeDate > today) {
-    const date = getDateTimeFormat(language, { weekday: "long", day: "numeric" }).format(
-      dayOf(resumeDate),
-    );
+    const date = getDateTimeFormat(language, {
+      weekday: "long",
+      day: "numeric",
+      month: "short",
+    }).format(dayOf(resumeDate));
     return (
       <XStack px="3" items="center" gap="3">
         <Text flex={1} fontSize="3" color="text" testID="settings-reminder-paused">

@@ -1,6 +1,7 @@
 {
   "dark": "Oscuro",
   "home": {
+    "break_offer": "¿Te vas a ausentar un tiempo? Haz una pausa, tu llama espera.",
     "light_week_on": "Semana ligera hasta el {{date}}: cada misión lleva una ronda menos.",
     "light_week_end": "Volver al ritmo normal",
     "pause_on": "En pausa hasta el {{date}}",
@@ -10,7 +11,10 @@
     "kicker_your_day": "Tu día",
     "kicker_adventure": "Aventura",
     "quick_actions": "Acciones rápidas",
-    "quick_hint": "Mantén pulsado para ajustar",
+    "quick_hint": "Toca una ficha para salir ya. Toca el tiempo para cambiarlo.",
+    "kind_walk": "Caminar",
+    "kind_run": "Correr",
+    "kind_ride": "Pedalear",
     "goal_free": "Libre",
     "goal_a11y": "Objetivo de {{quest}}: {{goal}}. Cambiarlo",
     "replay": "Repetir",
@@ -79,7 +83,7 @@
     "village_name_hint": "Cada músculo que entrenas levanta aquí un edificio.",
     "village_name_title": "Ponle nombre a tu aldea",
     "first_session_title": "Tu primera sesión",
-    "first_session_subtitle": "sin material",
+    "first_session_subtitle": "sin material, antes un calentamiento corto",
     "first_session_start": "Empezar ya",
     "first_session_later": "Más tarde"
   },
@@ -338,6 +342,7 @@
     "editor_description": "Historia o presentación",
     "editor_description_placeholder": "Una línea sobre para qué sirve, o una pequeña historia.",
     "editor_add_exercise": "Añadir un ejercicio",
+    "editor_new_exercise": "Nuevo ejercicio",
     "editor_added_count": "ya añadido ({{count}})",
     "editor_search": "Buscar",
     "editor_no_results": "Ningún ejercicio coincide.",
@@ -477,6 +482,7 @@
     "editor_name_missing": "Ponle un nombre a tu aventura.",
     "editor_description": "Presentación",
     "editor_steps": "Etapas",
+    "editor_steps_hint": "Dos etapas como mínimo.",
     "editor_steps_missing": "Hacen falta al menos dos etapas.",
     "editor_step": "Etapa {{n}}",
     "editor_before": "Antes de partir",
@@ -561,7 +567,8 @@
     "import_running": "Hay una partida en curso, así que esta llega a su lado.",
     "import_confirm": "Añadir a mis aventuras",
     "import_confirm_update": "Actualizar mi aventura",
-    "editor_new_boss": "Nuevo jefe"
+    "editor_new_boss": "Nuevo jefe",
+    "editor_new_quest": "Nueva misión"
   },
   "boss": {
     "hp": "PV",
@@ -584,6 +591,7 @@
     "title_edit": "Editar el ejercicio",
     "name_label": "Nombre",
     "name_placeholder": "Sentadilla del arquero",
+    "name_taken": "El catálogo ya tiene un ejercicio con este nombre.",
     "description_label": "Cómo se hace",
     "description_placeholder": "Pies separados, lleva el peso a una pierna y mantén la otra estirada.",
     "details": "Detalles",
@@ -615,6 +623,9 @@
     "save_failed": "No se ha podido guardar el ejercicio."
   },
   "exercises": {
+    "progress_open": "Mostrar estas sesiones",
+    "progress_a11y": "Últimas {{n}} sesiones de {{name}}, de {{from}} a {{to}}, récord {{record}}",
+    "progress_caption": "Mejor serie de cada sesión reciente. El oro marca el récord.",
     "your_numbers": "Tus números",
     "mine": "Míos",
     "filter_group_mine": "Tuyos",
@@ -703,7 +714,7 @@
     "pain_rule_last": "¿Dolor agudo? Para ahí.",
     "pain_stop": "Paro, me duele",
     "pain_stop_line": "Bien hecho por escucharte, no se pierde nada",
-    "pain_stop_quit_body": "Abandonar borra esta sesión. Si te duele, para mejor: tus series se quedan.",
+    "pain_stop_quit_body": "Abandonar borra esta sesión. Si te duele, para mejor: lo que hiciste se queda.",
     "overtime": "TIEMPO EXTRA",
     "pause_accessibility": "Pausar la sesión",
     "paused_subtitle": "Respira. Seguimos cuando quieras.",
@@ -939,6 +950,11 @@
     "tonight_pair": "{{what}}: {{detail}}",
     "tonight_badge_after": "después",
     "tonight_badge_record": "récord",
+    "tonight_badge_new": "nuevo",
+    "moment_level_up": "Subes de nivel",
+    "standing_new_best": "Nuevo mejor",
+    "standing_equal": "Igual que tu mejor",
+    "standing_gap": "{{gap}} por debajo de tu mejor ({{value}}, {{date}})",
     "tonight_epilogue": "Tu campaña ha terminado.",
     "tonight_anniversary_one": "Tu aldea cumple un año.",
     "tonight_anniversary_other": "Tu aldea cumple {{count}} años.",
@@ -984,6 +1000,10 @@
     "kept_body": "Nunca se quita XP ni se baja de nivel. Cuando cambia una regla, se aplica desde ese día."
   },
   "journal": {
+    "records_when": "{{when}} · último {{last}}",
+    "records_this_week": "Logrado esta semana",
+    "records_empty": "Tus récords aparecerán aquí tras tu primera misión.",
+    "wall_all_records": "Todos los récords",
     "title": "Diario",
     "session_not_found": "Sesión no encontrada",
     "forget": "Quitar del diario",
@@ -2712,6 +2732,9 @@
     "all_releases": "Las notas de todas las versiones"
   },
   "reminders": {
+    "win_on": "Recordatorio activado. Puedes cambiar los días en Ajustes.",
+    "win_yes": "Recuérdamelo",
+    "win_ask": "¿Entrenar de nuevo: {{days}}?",
     "adventure": {
       "0": "La etapa {{n}} de {{adventure}} te espera.",
       "1": "{{adventure}}, etapa {{n}}. Sigue donde lo dejaste.",
@@ -2792,7 +2815,7 @@
     "check_change": "Cambiar mis días",
     "check_off": "Apagar",
     "check_fine": "Me van bien",
-    "pause_row": "Pausar",
+    "pause_row": "Silenciar recordatorios",
     "elsewhere": "¿Hecho fuera?"
   },
   "setAside": {
@@ -2808,6 +2831,7 @@
     "none": "Ninguno",
     "empty": "Nada apartado. En la página de un ejercicio, «No proponérmelo más» lo saca de tus misiones y calentamientos.",
     "browse": "Ver ejercicios",
+    "zone": "Dejar una zona en reposo un tiempo",
     "since": "Desde el {{date}}",
     "until": "Hasta el {{date}}",
     "limits": "Tus propias misiones no cambian. Apartar una etapa detiene su senda en ese punto.",
@@ -2867,13 +2891,18 @@
     "layout_bigmap_note": "El mapa llena la pantalla y tu cifra grande va encima."
   },
   "pause": {
-    "title": "Pausa y zona",
+    "zone_offer_done": "Hecho. Vuelves a esos ejercicios el {{date}}.",
+    "zone_offer_title": "¿Dejar descansar {{zones}} un tiempo?",
+    "zone_offer_title_none": "¿Dejar descansar una zona un tiempo?",
+    "zone_offer_start": "Dejarlas descansar",
+    "zone_resume": "Retomar ahora",
+    "title": "Pausa y zona en reposo",
     "row_off": "Desactivada",
     "row_pause": "Pausa hasta el {{date}}",
     "row_zone": "Cuidando: {{zones}}",
     "pause_title": "Hago una pausa",
     "pause_body": "Elige el día de tu vuelta, 8 semanas como máximo. Tu llama te espera, tu juramento y tu aventura se quedan quietos y los recordatorios callan hasta entonces.",
-    "pause_weeks": "Semanas fuera",
+    "pause_days": "Días fuera",
     "pause_back_on": "Vuelta el {{date}}",
     "pause_start": "Empezar la pausa",
     "pause_active": "En pausa hasta el {{date}}. No pierdes nada mientras estás fuera.",
@@ -2883,7 +2912,7 @@
     "zone_pick": "Zonas (una o dos)",
     "zone_weeks": "Semanas",
     "zone_start": "Cuidar esta zona",
-    "zone_active": "Cuidando {{zones}} hasta el {{date}}",
+    "zone_active": "Descansando {{zones}} hasta el {{date}}",
     "zone_end": "Recuperarlos ahora",
     "safety": "Esto no es consejo médico. Si algo te duele, consulta a alguien que pueda decirte qué pasa.",
     "safety_link": "Leer Entrenar con seguridad"

@@ -1,0 +1,710 @@
+Applications Graphics Acceleration Info:
+Uptime: 63606399 Realtime: 215836494
+
+** Graphics info for pid 21082 [com.guiforge.bati.perf] **
+
+Stats since: 63594537127977ns
+Total frames rendered: 653
+Janky frames: 53 (8.12%)
+Janky frames (legacy): 633 (96.94%)
+50th percentile: 36ms
+90th percentile: 53ms
+95th percentile: 65ms
+99th percentile: 89ms
+Number Missed Vsync: 16
+Number High input latency: 1199
+Number Slow UI thread: 46
+Number Slow bitmap uploads: 0
+Number Slow issue draw commands: 53
+Number Frame deadline missed: 53
+Number Frame deadline missed (legacy): 54
+HISTOGRAM: 5ms=0 6ms=0 7ms=0 8ms=0 9ms=0 10ms=0 11ms=0 12ms=0 13ms=0 14ms=0 15ms=0 16ms=0 17ms=0 18ms=0 19ms=0 20ms=0 21ms=0 22ms=0 23ms=0 24ms=0 25ms=1 26ms=5 27ms=18 28ms=6 29ms=3 30ms=12 31ms=30 32ms=101 34ms=118 36ms=122 38ms=60 40ms=25 42ms=24 44ms=14 46ms=16 48ms=20 53ms=15 57ms=14 61ms=13 65ms=6 69ms=5 73ms=9 77ms=5 81ms=2 85ms=2 89ms=3 93ms=1 97ms=2 101ms=1 105ms=0 109ms=0 113ms=0 117ms=0 121ms=0 125ms=0 129ms=0 133ms=0 150ms=0 200ms=0 250ms=0 300ms=0 350ms=0 400ms=0 450ms=0 500ms=0 550ms=0 600ms=0 650ms=0 700ms=0 750ms=0 800ms=0 850ms=0 900ms=0 950ms=0 1000ms=0 1050ms=0 1100ms=0 1150ms=0 1200ms=0 1250ms=0 1300ms=0 1350ms=0 1400ms=0 1450ms=0 1500ms=0 1550ms=0 1600ms=0 1650ms=0 1700ms=0 1750ms=0 1800ms=0 1850ms=0 1900ms=0 1950ms=0 2000ms=0 2050ms=0 2100ms=0 2150ms=0 2200ms=0 2250ms=0 2300ms=0 2350ms=0 2400ms=0 2450ms=0 2500ms=0 2550ms=0 2600ms=0 2650ms=0 2700ms=0 2750ms=0 2800ms=0 2850ms=0 2900ms=0 2950ms=0 3000ms=0 3050ms=0 3100ms=0 3150ms=0 3200ms=0 3250ms=0 3300ms=0 3350ms=0 3400ms=0 3450ms=0 3500ms=0 3550ms=0 3600ms=0 3650ms=0 3700ms=0 3750ms=0 3800ms=0 3850ms=0 3900ms=0 3950ms=0 4000ms=0 4050ms=0 4100ms=0 4150ms=0 4200ms=0 4250ms=0 4300ms=0 4350ms=0 4400ms=0 4450ms=0 4500ms=0 4550ms=0 4600ms=0 4650ms=0 4700ms=0 4750ms=0 4800ms=0 4850ms=0 4900ms=0 4950ms=0
+50th gpu percentile: 12ms
+90th gpu percentile: 16ms
+95th gpu percentile: 16ms
+99th gpu percentile: 17ms
+GPU HISTOGRAM: 1ms=0 2ms=0 3ms=0 4ms=0 5ms=0 6ms=0 7ms=0 8ms=3 9ms=3 10ms=16 11ms=242 12ms=91 13ms=67 14ms=11 15ms=81 16ms=118 17ms=15 18ms=5 19ms=0 20ms=0 21ms=0 22ms=0 23ms=1 24ms=0 25ms=0 4950ms=0
+
+Pipeline=Skia (OpenGL)
+Memory policy:
+  Max surface area: 2772144
+  Max resource usage: 133.06MB (x48)
+  Background retention: 50% (altUiHidden = true)
+  GPU Context timeout: 10
+Contexts: 1 (stopped = 0)
+CPU Caches:
+  Glyph Cache: 6.08 KB (1 entry)
+  Glyph Count: 7
+Total CPU memory usage:
+  6224 bytes, 6.08 KB (0.00 bytes is purgeable)
+GPU Caches:
+  Other:
+    Other: 0.00 bytes (1 entry)
+    Buffer Object: 2.50 KB (4 entries)
+    StencilAttachment: 124.00 KB (5 entries)
+  Image:
+    Texture: 22.72 MB (210 entries)
+  Scratch:
+    Texture: 44.21 MB (6366 entries)
+    Buffer Object: 78.03 KB (3 entries)
+    RenderTarget: 13.33 MB (33 entries)
+Total GPU memory usage:
+  84366736 bytes, 80.46 MB (357.00 KB is purgeable)
+
+GraphicBufferAllocator buffers:
+            Handle |         Size |     W (Stride) x H | Layers |   Format |      Usage | Requestor
+0xb40000707a80baa0 | 11178.00 KiB | 1116 (1152) x 2484 |      1 |        1 | 0x10000900 | VRI[MainActivity]#0(BLAST Consumer)0
+0xb40000707a82b0f0 | 11178.00 KiB | 1116 (1152) x 2484 |      1 |        1 | 0x10000900 | VRI[MainActivity]#0(BLAST Consumer)0
+0xb40000707a82b180 | 11178.00 KiB | 1116 (1152) x 2484 |      1 |        1 | 0x10000900 | VRI[MainActivity]#0(BLAST Consumer)0
+0xb40000707a82bcc0 | 11178.00 KiB | 1116 (1152) x 2484 |      1 |        1 | 0x10000900 | VRI[MainActivity]#0(BLAST Consumer)0
+0xb40000707a82c800 | 11178.00 KiB | 1116 (1152) x 2484 |      1 |        1 | 0x10000900 | VRI[MainActivity]#0(BLAST Consumer)0
+0xb40000707a86d540 |    12.25 KiB |   40 (  64) x   49 |      1 |        1 | 0x     100 | AHardwareBuffer pid [21082]
+0xb40000707a86e860 |   486.25 KiB |  294 ( 320) x  389 |      1 |        1 | 0x     100 | AHardwareBuffer pid [21082]
+0xb40000707a86e8f0 |    10.50 KiB |   42 (  64) x   42 |      1 |        1 | 0x     100 | AHardwareBuffer pid [21082]
+0xb40000707a86fa60 |    12.25 KiB |   41 (  64) x   49 |      1 |        1 | 0x     100 | AHardwareBuffer pid [21082]
+0xb40000707a86fd30 |    12.50 KiB |   50 (  64) x   50 |      1 |        1 | 0x     100 | AHardwareBuffer pid [21082]
+0xb40000707a8705a0 |   475.00 KiB |  294 ( 320) x  380 |      1 |        1 | 0x     100 | AHardwareBuffer pid [21082]
+0xb40000707a870e10 |   100.50 KiB |  134 ( 192) x  134 |      1 |        1 | 0x     100 | AHardwareBuffer pid [21082]
+0xb40000707a89aa50 |   100.50 KiB |  134 ( 192) x  134 |      1 |        1 | 0x     100 | AHardwareBuffer pid [21082]
+0xb40000707a8ae790 |   472.50 KiB |  294 ( 320) x  378 |      1 |        1 | 0x     100 | AHardwareBuffer pid [21082]
+0xb40000707a8aeaf0 |   472.50 KiB |  294 ( 320) x  378 |      1 |        1 | 0x     100 | AHardwareBuffer pid [21082]
+0xb40000707a8afbd0 |    12.00 KiB |   36 (  64) x   48 |      1 |        1 | 0x     100 | AHardwareBuffer pid [21082]
+0xb40000707a8aff30 |   100.50 KiB |  134 ( 192) x  134 |      1 |        1 | 0x     100 | AHardwareBuffer pid [21082]
+0xb40000707a8bf110 |   472.50 KiB |  294 ( 320) x  378 |      1 |        1 | 0x     100 | AHardwareBuffer pid [21082]
+0xb40000707a8c28c0 |   472.50 KiB |  294 ( 320) x  378 |      1 |        1 | 0x     100 | AHardwareBuffer pid [21082]
+0xb40000707a8c5380 |   472.50 KiB |  294 ( 320) x  378 |      1 |        1 | 0x     100 | AHardwareBuffer pid [21082]
+0xb40000707a8db1f0 |    12.50 KiB |   50 (  64) x   50 |      1 |        1 | 0x     100 | AHardwareBuffer pid [21082]
+0xb40000707a8e8de0 |   472.50 KiB |  294 ( 320) x  378 |      1 |        1 | 0x     100 | AHardwareBuffer pid [21082]
+0xb40000707a8ef440 |   472.50 KiB |  294 ( 320) x  378 |      1 |        1 | 0x     100 | AHardwareBuffer pid [21082]
+0xb40000707a8efef0 |     8.75 KiB |   49 (  64) x   35 |      1 |        1 | 0x     100 | AHardwareBuffer pid [21082]
+0xb40000707a8f4e40 |   478.75 KiB |  294 ( 320) x  383 |      1 |        1 | 0x     100 | AHardwareBuffer pid [21082]
+0xb40000707a8f4ed0 |     6.75 KiB |   49 (  64) x   27 |      1 |        1 | 0x     100 | AHardwareBuffer pid [21082]
+0xb40000707a8fca90 |     8.75 KiB |   49 (  64) x   35 |      1 |        1 | 0x     100 | AHardwareBuffer pid [21082]
+0xb40000707a901a70 |    12.25 KiB |   45 (  64) x   49 |      1 |        1 | 0x     100 | AHardwareBuffer pid [21082]
+0xb40000707a903f00 |    11.75 KiB |   49 (  64) x   47 |      1 |        1 | 0x     100 | AHardwareBuffer pid [21082]
+0xb40000707a917730 |   472.50 KiB |  294 ( 320) x  378 |      1 |        1 | 0x     100 | AHardwareBuffer pid [21082]
+0xb40000707a91a3a0 |     6.75 KiB |   49 (  64) x   27 |      1 |        1 | 0x     100 | AHardwareBuffer pid [21082]
+0xb40000707a91bd80 |     9.50 KiB |   49 (  64) x   38 |      1 |        1 | 0x     100 | AHardwareBuffer pid [21082]
+0xb40000707a93f750 |     8.50 KiB |   49 (  64) x   34 |      1 |        1 | 0x     100 | AHardwareBuffer pid [21082]
+0xb40000707a94ef60 |    11.00 KiB |   81 ( 128) x   22 |      1 |        1 | 0x     100 | AHardwareBuffer pid [21082]
+0xb40000707a960660 |   472.50 KiB |  294 ( 320) x  378 |      1 |        1 | 0x     100 | AHardwareBuffer pid [21082]
+0xb40000707a9b1ed0 |   472.50 KiB |  294 ( 320) x  378 |      1 |        1 | 0x     100 | AHardwareBuffer pid [21082]
+0xb40000707a9c58b0 |   126.00 KiB |  134 ( 192) x  168 |      1 |        1 | 0x     100 | AHardwareBuffer pid [21082]
+0xb40000707a9cf990 |   100.50 KiB |  134 ( 192) x  134 |      1 |        1 | 0x     100 | AHardwareBuffer pid [21082]
+0xb40000707a9d0a70 |   126.00 KiB |  134 ( 192) x  168 |      1 |        1 | 0x     100 | AHardwareBuffer pid [21082]
+0xb40000707a9d58a0 |   473.75 KiB |  294 ( 320) x  379 |      1 |        1 | 0x     100 | AHardwareBuffer pid [21082]
+0xb40000707a9d6590 |   472.50 KiB |  294 ( 320) x  378 |      1 |        1 | 0x     100 | AHardwareBuffer pid [21082]
+0xb40000707a9d8990 |     9.50 KiB |   49 (  64) x   38 |      1 |        1 | 0x     100 | AHardwareBuffer pid [21082]
+0xb40000707a9db8d0 |     7.75 KiB |   48 (  64) x   31 |      1 |        1 | 0x     100 | AHardwareBuffer pid [21082]
+0xb40000707a9df620 |   472.50 KiB |  294 ( 320) x  378 |      1 |        1 | 0x     100 | AHardwareBuffer pid [21082]
+0xb40000707a9e2b90 |   100.50 KiB |  134 ( 192) x  134 |      1 |        1 | 0x     100 | AHardwareBuffer pid [21082]
+0xb40000707a9efb20 |    12.25 KiB |   40 (  64) x   49 |      1 |        1 | 0x     100 | AHardwareBuffer pid [21082]
+0xb40000707ab12ca0 |   100.50 KiB |  134 ( 192) x  134 |      1 |        1 | 0x     100 | AHardwareBuffer pid [21082]
+0xb40000707ab397f0 |     9.00 KiB |   49 (  64) x   36 |      1 |        1 | 0x     100 | AHardwareBuffer pid [21082]
+0xb40000707ab4ccc0 |    14.75 KiB |   59 (  64) x   59 |      1 |        1 | 0x     100 | AHardwareBuffer pid [21082]
+0xb40000707ab5a790 |   302.00 KiB |  235 ( 256) x  302 |      1 |        1 | 0x     100 | AHardwareBuffer pid [21082]
+0xb40000707ab9a360 |    54.75 KiB |  145 ( 192) x   73 |      1 |        1 | 0x     100 | AHardwareBuffer pid [21082]
+0xb40000707ab9b200 |    71.25 KiB |  190 ( 192) x   95 |      1 |        1 | 0x     100 | AHardwareBuffer pid [21082]
+0xb40000707ab9b680 |    63.00 KiB |  168 ( 192) x   84 |      1 |        1 | 0x     100 | AHardwareBuffer pid [21082]
+0xb40000707ab9ba70 |     7.75 KiB |   61 (  64) x   31 |      1 |        1 | 0x     100 | AHardwareBuffer pid [21082]
+0xb40000707ab9c400 |    21.00 KiB |   84 ( 128) x   42 |      1 |        1 | 0x     100 | AHardwareBuffer pid [21082]
+0xb40000707abbb780 |    12.25 KiB |   26 (  64) x   49 |      1 |        1 | 0x     100 | AHardwareBuffer pid [21082]
+0xb40000707abdfa50 |   233.25 KiB |  175 ( 192) x  311 |      1 |        1 | 0x     100 | AHardwareBuffer pid [21082]
+0xb40000707abe1e50 |   472.50 KiB |  294 ( 320) x  378 |      1 |        1 | 0x     100 | AHardwareBuffer pid [21082]
+0xb40000707abe2360 |   100.50 KiB |  134 ( 192) x  134 |      1 |        1 | 0x     100 | AHardwareBuffer pid [21082]
+0xb40000707abf8380 |   368.00 KiB |  207 ( 256) x  368 |      1 |        1 | 0x     100 | AHardwareBuffer pid [21082]
+0xb40000707ac47880 |    30.50 KiB |  122 ( 128) x   61 |      1 |        1 | 0x     100 | AHardwareBuffer pid [21082]
+0xb40000707ac48960 |    15.75 KiB |   63 (  64) x   63 |      1 |        1 | 0x     100 | AHardwareBuffer pid [21082]
+0xb40000707ac48b10 |    38.50 KiB |   77 ( 128) x   77 |      1 |        1 | 0x     100 | AHardwareBuffer pid [21082]
+0xb40000707ac48d50 |    10.00 KiB |   40 (  64) x   40 |      1 |        1 | 0x     100 | AHardwareBuffer pid [21082]
+0xb40000707ac48f90 |    47.50 KiB |   95 ( 128) x   95 |      1 |        1 | 0x     100 | AHardwareBuffer pid [21082]
+0xb40000707ac58440 |     7.75 KiB |   61 (  64) x   31 |      1 |        1 | 0x     100 | AHardwareBuffer pid [21082]
+0xb40000707ac596d0 |    25.00 KiB |  100 ( 128) x   50 |      1 |        1 | 0x     100 | AHardwareBuffer pid [21082]
+0xb40000707ac59d90 |    18.50 KiB |   73 ( 128) x   37 |      1 |        1 | 0x     100 | AHardwareBuffer pid [21082]
+0xb40000707acca3e0 |    50.25 KiB |  134 ( 192) x   67 |      1 |        1 | 0x     100 | AHardwareBuffer pid [21082]
+0xb40000707acca8f0 |    69.00 KiB |  184 ( 192) x   92 |      1 |        1 | 0x     100 | AHardwareBuffer pid [21082]
+0xb40000707accdef0 |    10.00 KiB |   40 (  64) x   40 |      1 |        1 | 0x     100 | AHardwareBuffer pid [21082]
+0xb40000707acd1190 |    23.00 KiB |   92 ( 128) x   46 |      1 |        1 | 0x     100 | AHardwareBuffer pid [21082]
+0xb40000707acd68c0 |    60.00 KiB |  160 ( 192) x   80 |      1 |        1 | 0x     100 | AHardwareBuffer pid [21082]
+0xb40000707acd9920 |    34.50 KiB |   69 ( 128) x   69 |      1 |        1 | 0x     100 | AHardwareBuffer pid [21082]
+0xb40000707acdaa90 |    51.75 KiB |  137 ( 192) x   69 |      1 |        1 | 0x     100 | AHardwareBuffer pid [21082]
+0xb40000707acdb930 |     7.25 KiB |   29 (  64) x   29 |      1 |        1 | 0x     100 | AHardwareBuffer pid [21082]
+0xb40000707acdbff0 |   105.00 KiB |  210 ( 256) x  105 |      1 |        1 | 0x     100 | AHardwareBuffer pid [21082]
+0xb40000707acdd9d0 |    10.25 KiB |   41 (  64) x   41 |      1 |        1 | 0x     100 | AHardwareBuffer pid [21082]
+0xb40000707acdfe60 |     9.75 KiB |   39 (  64) x   39 |      1 |        1 | 0x     100 | AHardwareBuffer pid [21082]
+0xb40000707ace0f40 |    36.00 KiB |   72 ( 128) x   72 |      1 |        1 | 0x     100 | AHardwareBuffer pid [21082]
+0xb40000707ace1210 |    13.00 KiB |   52 (  64) x   52 |      1 |        1 | 0x     100 | AHardwareBuffer pid [21082]
+0xb40000707aceb0b0 |    27.50 KiB |  110 ( 128) x   55 |      1 |        1 | 0x     100 | AHardwareBuffer pid [21082]
+0xb40000707ad356f0 |   968.50 KiB |  794 ( 832) x  298 |      1 |        1 | 0x     100 | AHardwareBuffer pid [21082]
+0xb40000707ad38900 |  1122.75 KiB |  535 ( 576) x  499 |      1 |        1 | 0x     100 | AHardwareBuffer pid [21082]
+0xb40000707ad491f0 |  2622.50 KiB |  621 ( 640) x 1049 |      1 |        1 | 0x     100 | AHardwareBuffer pid [21082]
+0xb40000707ad4d600 |   126.00 KiB |  134 ( 192) x  168 |      1 |        1 | 0x     100 | AHardwareBuffer pid [21082]
+0xb40000707ad58bb0 |    10.25 KiB |   45 (  64) x   41 |      1 |        1 | 0x     100 | AHardwareBuffer pid [21082]
+0xb40000707ad74ff0 |  1122.75 KiB |  535 ( 576) x  499 |      1 |        1 | 0x     100 | AHardwareBuffer pid [21082]
+0xb40000707ad8fe40 |   472.50 KiB |  294 ( 320) x  378 |      1 |        1 | 0x     100 | AHardwareBuffer pid [21082]
+0xb40000707ada3e50 |  1203.75 KiB |  535 ( 576) x  535 |      1 |        1 | 0x     100 | AHardwareBuffer pid [21082]
+0xb40000707ada4120 |   111.00 KiB |  168 ( 192) x  148 |      1 |        1 | 0x     100 | AHardwareBuffer pid [21082]
+0xb40000707ada4d80 |    66.00 KiB |  128 ( 128) x  132 |      1 |        1 | 0x     100 | AHardwareBuffer pid [21082]
+0xb40000707ada6880 |     7.75 KiB |   39 (  64) x   31 |      1 |        1 | 0x     100 | AHardwareBuffer pid [21082]
+0xb40000707adc19a0 |   105.75 KiB |  154 ( 192) x  141 |      1 |        1 | 0x     100 | AHardwareBuffer pid [21082]
+0xb40000707adcb8d0 |    35.00 KiB |   70 ( 128) x   70 |      1 |        1 | 0x     100 | AHardwareBuffer pid [21082]
+0xb40000707add4330 |    37.50 KiB |   75 ( 128) x   75 |      1 |        1 | 0x     100 | AHardwareBuffer pid [21082]
+0xb40000707add4cc0 |    21.00 KiB |   84 ( 128) x   42 |      1 |        1 | 0x     100 | AHardwareBuffer pid [21082]
+0xb40000707add8ce0 |   126.00 KiB |  134 ( 192) x  168 |      1 |        1 | 0x     100 | AHardwareBuffer pid [21082]
+0xb40000707add9790 |   968.50 KiB |  794 ( 832) x  298 |      1 |        1 | 0x     100 | AHardwareBuffer pid [21082]
+0xb40000707add9ee0 |   803.00 KiB |  700 ( 704) x  292 |      1 |        1 | 0x     100 | AHardwareBuffer pid [21082]
+0xb40000707adda000 |   105.75 KiB |  154 ( 192) x  141 |      1 |        1 | 0x     100 | AHardwareBuffer pid [21082]
+0xb40000707adda240 |   971.75 KiB |  796 ( 832) x  299 |      1 |        1 | 0x     100 | AHardwareBuffer pid [21082]
+0xb40000707addaea0 |    10.25 KiB |   45 (  64) x   41 |      1 |        1 | 0x     100 | AHardwareBuffer pid [21082]
+0xb40000707addb5f0 |    10.25 KiB |   45 (  64) x   41 |      1 |        1 | 0x     100 | AHardwareBuffer pid [21082]
+0xb40000707addbef0 |    45.50 KiB |   99 ( 128) x   91 |      1 |        1 | 0x     100 | AHardwareBuffer pid [21082]
+0xb40000707addd720 |   642.50 KiB |  601 ( 640) x  257 |      1 |        1 | 0x     100 | AHardwareBuffer pid [21082]
+0xb40000707adde890 |    10.25 KiB |   45 (  64) x   41 |      1 |        1 | 0x     100 | AHardwareBuffer pid [21082]
+0xb40000707addfa00 |   477.50 KiB |  294 ( 320) x  382 |      1 |        1 | 0x     100 | AHardwareBuffer pid [21082]
+0xb40000707addfdf0 |     9.25 KiB |   49 (  64) x   37 |      1 |        1 | 0x     100 | AHardwareBuffer pid [21082]
+0xb40000707ade0540 |    10.25 KiB |   45 (  64) x   41 |      1 |        1 | 0x     100 | AHardwareBuffer pid [21082]
+0xb40000707ade13e0 |    12.00 KiB |   40 (  64) x   48 |      1 |        1 | 0x     100 | AHardwareBuffer pid [21082]
+0xb40000707ade3120 |    14.75 KiB |   59 (  64) x   59 |      1 |        1 | 0x     100 | AHardwareBuffer pid [21082]
+0xb40000707ade51c0 |     8.00 KiB |   49 (  64) x   32 |      1 |        1 | 0x     100 | AHardwareBuffer pid [21082]
+0xb40000707ade8580 |    10.50 KiB |   49 (  64) x   42 |      1 |        1 | 0x     100 | AHardwareBuffer pid [21082]
+0xb40000707ade8d60 |   477.50 KiB |  294 ( 320) x  382 |      1 |        1 | 0x     100 | AHardwareBuffer pid [21082]
+0xb40000707ade9780 |     8.50 KiB |   79 ( 128) x   17 |      1 |        1 | 0x     100 | AHardwareBuffer pid [21082]
+0xb40000707af820e0 |  2622.50 KiB |  621 ( 640) x 1049 |      1 |        1 | 0x     100 | AHardwareBuffer pid [21082]
+0xb40000707af951c0 |  2622.50 KiB |  621 ( 640) x 1049 |      1 |        1 | 0x     100 | AHardwareBuffer pid [21082]
+0xb40000707aff9d50 |  2622.50 KiB |  621 ( 640) x 1049 |      1 |        1 | 0x     100 | AHardwareBuffer pid [21082]
+0xb40000707b003fe0 |  2622.50 KiB |  621 ( 640) x 1049 |      1 |        1 | 0x     100 | AHardwareBuffer pid [21082]
+0xb40000707b015530 |   968.50 KiB |  800 ( 832) x  298 |      1 |        1 | 0x     100 | AHardwareBuffer pid [21082]
+0xb40000707b016100 |  1122.75 KiB |  535 ( 576) x  499 |      1 |        1 | 0x     100 | AHardwareBuffer pid [21082]
+0xb40000707b0163d0 |   126.00 KiB |  134 ( 192) x  168 |      1 |        1 | 0x     100 | AHardwareBuffer pid [21082]
+0xb40000707b0174b0 |  2622.50 KiB |  621 ( 640) x 1049 |      1 |        1 | 0x     100 | AHardwareBuffer pid [21082]
+0xb40000707b018470 |   150.75 KiB |  134 ( 192) x  201 |      1 |        1 | 0x     100 | AHardwareBuffer pid [21082]
+0xb40000707b019670 |  1203.75 KiB |  535 ( 576) x  535 |      1 |        1 | 0x     100 | AHardwareBuffer pid [21082]
+0xb40000707b01a510 |   968.50 KiB |  794 ( 832) x  298 |      1 |        1 | 0x     100 | AHardwareBuffer pid [21082]
+0xb40000707b01a6c0 |   978.25 KiB |  800 ( 832) x  301 |      1 |        1 | 0x     100 | AHardwareBuffer pid [21082]
+0xb40000707b01a870 |   975.00 KiB |  796 ( 832) x  300 |      1 |        1 | 0x     100 | AHardwareBuffer pid [21082]
+0xb40000707b01bf80 |  1203.75 KiB |  535 ( 576) x  535 |      1 |        1 | 0x     100 | AHardwareBuffer pid [21082]
+0xb40000707b01c880 |  1203.75 KiB |  535 ( 576) x  535 |      1 |        1 | 0x     100 | AHardwareBuffer pid [21082]
+0xb40000707b01ca30 |   991.25 KiB |  808 ( 832) x  305 |      1 |        1 | 0x     100 | AHardwareBuffer pid [21082]
+0xb40000707b01cf40 |   667.50 KiB |  286 ( 320) x  534 |      1 |        1 | 0x     100 | AHardwareBuffer pid [21082]
+0xb40000707b01cfd0 |  2622.50 KiB |  621 ( 640) x 1049 |      1 |        1 | 0x     100 | AHardwareBuffer pid [21082]
+0xb40000707b01ee30 |   105.75 KiB |  154 ( 192) x  141 |      1 |        1 | 0x     100 | AHardwareBuffer pid [21082]
+0xb40000707b01efe0 |  2622.50 KiB |  621 ( 640) x 1049 |      1 |        1 | 0x     100 | AHardwareBuffer pid [21082]
+0xb40000707b01fb20 |   623.75 KiB |  286 ( 320) x  499 |      1 |        1 | 0x     100 | AHardwareBuffer pid [21082]
+0xb40000707b0205d0 |  2622.50 KiB |  621 ( 640) x 1049 |      1 |        1 | 0x     100 | AHardwareBuffer pid [21082]
+0xb40000707b0217d0 |   667.50 KiB |  286 ( 320) x  534 |      1 |        1 | 0x     100 | AHardwareBuffer pid [21082]
+0xb40000707b022790 |  2622.50 KiB |  621 ( 640) x 1049 |      1 |        1 | 0x     100 | AHardwareBuffer pid [21082]
+0xb40000707b0228b0 |   968.50 KiB |  794 ( 832) x  298 |      1 |        1 | 0x     100 | AHardwareBuffer pid [21082]
+0xb40000707b024a70 |   968.50 KiB |  794 ( 832) x  298 |      1 |        1 | 0x     100 | AHardwareBuffer pid [21082]
+0xb40000707b025010 |  2622.50 KiB |  621 ( 640) x 1049 |      1 |        1 | 0x     100 | AHardwareBuffer pid [21082]
+0xb40000707b0252e0 |  1203.75 KiB |  535 ( 576) x  535 |      1 |        1 | 0x     100 | AHardwareBuffer pid [21082]
+0xb40000707b025520 |   968.50 KiB |  794 ( 832) x  298 |      1 |        1 | 0x     100 | AHardwareBuffer pid [21082]
+0xb40000707b0256d0 |   690.25 KiB |  645 ( 704) x  251 |      1 |        1 | 0x     100 | AHardwareBuffer pid [21082]
+0xb40000707b026570 |   968.50 KiB |  794 ( 832) x  298 |      1 |        1 | 0x     100 | AHardwareBuffer pid [21082]
+0xb40000707b0269f0 |   968.50 KiB |  794 ( 832) x  298 |      1 |        1 | 0x     100 | AHardwareBuffer pid [21082]
+0xb40000707b027410 |  2622.50 KiB |  621 ( 640) x 1049 |      1 |        1 | 0x     100 | AHardwareBuffer pid [21082]
+0xb40000707b0274a0 |   971.75 KiB |  793 ( 832) x  299 |      1 |        1 | 0x     100 | AHardwareBuffer pid [21082]
+0xb40000707b0276e0 |  1203.75 KiB |  535 ( 576) x  535 |      1 |        1 | 0x     100 | AHardwareBuffer pid [21082]
+0xb40000707b028070 |  1122.75 KiB |  535 ( 576) x  499 |      1 |        1 | 0x     100 | AHardwareBuffer pid [21082]
+0xb40000707b028220 |   968.50 KiB |  794 ( 832) x  298 |      1 |        1 | 0x     100 | AHardwareBuffer pid [21082]
+0xb40000707b028e80 |   968.50 KiB |  794 ( 832) x  298 |      1 |        1 | 0x     100 | AHardwareBuffer pid [21082]
+0xb40000707b029270 |   968.50 KiB |  794 ( 832) x  298 |      1 |        1 | 0x     100 | AHardwareBuffer pid [21082]
+0xb40000707b02bdc0 |  1203.75 KiB |  535 ( 576) x  535 |      1 |        1 | 0x     100 | AHardwareBuffer pid [21082]
+0xb40000707b02c1b0 |   968.50 KiB |  794 ( 832) x  298 |      1 |        1 | 0x     100 | AHardwareBuffer pid [21082]
+0xb40000707b02c480 |   968.50 KiB |  794 ( 832) x  298 |      1 |        1 | 0x     100 | AHardwareBuffer pid [21082]
+0xb40000707b02c5a0 |   981.50 KiB |  801 ( 832) x  302 |      1 |        1 | 0x     100 | AHardwareBuffer pid [21082]
+0xb40000707b02ec70 |  1203.75 KiB |  535 ( 576) x  535 |      1 |        1 | 0x     100 | AHardwareBuffer pid [21082]
+0xb40000707b0300b0 |    10.25 KiB |   45 (  64) x   41 |      1 |        1 | 0x     100 | AHardwareBuffer pid [21082]
+0xb40000707b048440 |   100.50 KiB |  134 ( 192) x  134 |      1 |        1 | 0x     100 | AHardwareBuffer pid [21082]
+0xb40000707b04c970 |   100.50 KiB |  134 ( 192) x  134 |      1 |        1 | 0x     100 | AHardwareBuffer pid [21082]
+Total allocated by GraphicBufferAllocator (estimate): 138981.75 KB
+Imported gralloc buffers:
++ name:AHardwareBuffer pid [21082], id:32368, size:104.00KiB, w/h:134x134, usage: 0x100, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x0, compressed: false
+	planes: R/G/B/A:	 w/h:134x134, stride:768 bytes, size:106496
++ name:AHardwareBuffer pid [21082], id:32362, size:104.00KiB, w/h:134x134, usage: 0x100, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x0, compressed: false
+	planes: R/G/B/A:	 w/h:134x134, stride:768 bytes, size:106496
++ name:AHardwareBuffer pid [21082], id:32361, size:8.00KiB, w/h:39x31, usage: 0x100, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x0, compressed: false
+	planes: R/G/B/A:	 w/h:39x31, stride:256 bytes, size:8192
++ name:AHardwareBuffer pid [21082], id:32358, size:480.00KiB, w/h:294x382, usage: 0x100, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x0, compressed: false
+	planes: R/G/B/A:	 w/h:294x382, stride:1280 bytes, size:491520
++ name:AHardwareBuffer pid [21082], id:32356, size:476.00KiB, w/h:294x378, usage: 0x100, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x0, compressed: false
+	planes: R/G/B/A:	 w/h:294x378, stride:1280 bytes, size:487424
++ name:AHardwareBuffer pid [21082], id:32349, size:12.00KiB, w/h:49x38, usage: 0x100, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x0, compressed: false
+	planes: R/G/B/A:	 w/h:49x38, stride:256 bytes, size:12288
++ name:AHardwareBuffer pid [21082], id:32345, size:104.00KiB, w/h:134x134, usage: 0x100, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x0, compressed: false
+	planes: R/G/B/A:	 w/h:134x134, stride:768 bytes, size:106496
++ name:AHardwareBuffer pid [21082], id:32344, size:8.00KiB, w/h:49x32, usage: 0x100, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x0, compressed: false
+	planes: R/G/B/A:	 w/h:49x32, stride:256 bytes, size:8192
++ name:AHardwareBuffer pid [21082], id:32364, size:236.00KiB, w/h:175x311, usage: 0x100, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x0, compressed: false
+	planes: R/G/B/A:	 w/h:175x311, stride:768 bytes, size:241664
++ name:AHardwareBuffer pid [21082], id:32340, size:476.00KiB, w/h:294x378, usage: 0x100, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x0, compressed: false
+	planes: R/G/B/A:	 w/h:294x378, stride:1280 bytes, size:487424
++ name:AHardwareBuffer pid [21082], id:32337, size:16.00KiB, w/h:59x59, usage: 0x100, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x0, compressed: false
+	planes: R/G/B/A:	 w/h:59x59, stride:256 bytes, size:16384
++ name:AHardwareBuffer pid [21082], id:32365, size:476.00KiB, w/h:294x378, usage: 0x100, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x0, compressed: false
+	planes: R/G/B/A:	 w/h:294x378, stride:1280 bytes, size:487424
++ name:AHardwareBuffer pid [21082], id:32336, size:12.00KiB, w/h:49x42, usage: 0x100, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x0, compressed: false
+	planes: R/G/B/A:	 w/h:49x42, stride:256 bytes, size:12288
++ name:AHardwareBuffer pid [21082], id:32335, size:476.00KiB, w/h:294x379, usage: 0x100, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x0, compressed: false
+	planes: R/G/B/A:	 w/h:294x379, stride:1280 bytes, size:487424
++ name:AHardwareBuffer pid [21082], id:32366, size:16.00KiB, w/h:45x49, usage: 0x100, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x0, compressed: false
+	planes: R/G/B/A:	 w/h:45x49, stride:256 bytes, size:16384
++ name:AHardwareBuffer pid [21082], id:32333, size:12.00KiB, w/h:49x37, usage: 0x100, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x0, compressed: false
+	planes: R/G/B/A:	 w/h:49x37, stride:256 bytes, size:12288
++ name:AHardwareBuffer pid [21082], id:32351, size:8.00KiB, w/h:49x27, usage: 0x100, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x0, compressed: false
+	planes: R/G/B/A:	 w/h:49x27, stride:256 bytes, size:8192
++ name:AHardwareBuffer pid [21082], id:32331, size:12.00KiB, w/h:49x35, usage: 0x100, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x0, compressed: false
+	planes: R/G/B/A:	 w/h:49x35, stride:256 bytes, size:12288
++ name:AHardwareBuffer pid [21082], id:32339, size:12.00KiB, w/h:49x35, usage: 0x100, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x0, compressed: false
+	planes: R/G/B/A:	 w/h:49x35, stride:256 bytes, size:12288
++ name:AHardwareBuffer pid [21082], id:32329, size:12.00KiB, w/h:49x47, usage: 0x100, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x0, compressed: false
+	planes: R/G/B/A:	 w/h:49x47, stride:256 bytes, size:12288
++ name:AHardwareBuffer pid [21082], id:32317, size:104.00KiB, w/h:134x134, usage: 0x100, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x0, compressed: false
+	planes: R/G/B/A:	 w/h:134x134, stride:768 bytes, size:106496
++ name:AHardwareBuffer pid [21082], id:32316, size:16.00KiB, w/h:40x49, usage: 0x100, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x0, compressed: false
+	planes: R/G/B/A:	 w/h:40x49, stride:256 bytes, size:16384
++ name:AHardwareBuffer pid [21082], id:32315, size:480.00KiB, w/h:294x383, usage: 0x100, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x0, compressed: false
+	planes: R/G/B/A:	 w/h:294x383, stride:1280 bytes, size:491520
++ name:AHardwareBuffer pid [21082], id:32308, size:128.00KiB, w/h:134x168, usage: 0x100, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x0, compressed: false
+	planes: R/G/B/A:	 w/h:134x168, stride:768 bytes, size:131072
++ name:AHardwareBuffer pid [21082], id:32306, size:12.00KiB, w/h:45x41, usage: 0x100, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x0, compressed: false
+	planes: R/G/B/A:	 w/h:45x41, stride:256 bytes, size:12288
++ name:AHardwareBuffer pid [21082], id:32303, size:12.00KiB, w/h:45x41, usage: 0x100, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x0, compressed: false
+	planes: R/G/B/A:	 w/h:45x41, stride:256 bytes, size:12288
++ name:AHardwareBuffer pid [21082], id:32301, size:128.00KiB, w/h:134x168, usage: 0x100, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x0, compressed: false
+	planes: R/G/B/A:	 w/h:134x168, stride:768 bytes, size:131072
++ name:AHardwareBuffer pid [21082], id:32300, size:128.00KiB, w/h:134x168, usage: 0x100, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x0, compressed: false
+	planes: R/G/B/A:	 w/h:134x168, stride:768 bytes, size:131072
++ name:AHardwareBuffer pid [21082], id:32293, size:12.00KiB, w/h:45x41, usage: 0x100, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x0, compressed: false
+	planes: R/G/B/A:	 w/h:45x41, stride:256 bytes, size:12288
++ name:AHardwareBuffer pid [21082], id:32290, size:980.00KiB, w/h:800x301, usage: 0x100, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x0, compressed: false
+	planes: R/G/B/A:	 w/h:800x301, stride:3328 bytes, size:1003520
++ name:AHardwareBuffer pid [21082], id:32289, size:972.00KiB, w/h:794x298, usage: 0x100, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x0, compressed: false
+	planes: R/G/B/A:	 w/h:794x298, stride:3328 bytes, size:995328
++ name:AHardwareBuffer pid [21082], id:32341, size:12.00KiB, w/h:49x34, usage: 0x100, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x0, compressed: false
+	planes: R/G/B/A:	 w/h:49x34, stride:256 bytes, size:12288
++ name:AHardwareBuffer pid [21082], id:32288, size:972.00KiB, w/h:794x298, usage: 0x100, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x0, compressed: false
+	planes: R/G/B/A:	 w/h:794x298, stride:3328 bytes, size:995328
++ name:AHardwareBuffer pid [21082], id:32287, size:972.00KiB, w/h:796x299, usage: 0x100, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x0, compressed: false
+	planes: R/G/B/A:	 w/h:796x299, stride:3328 bytes, size:995328
++ name:AHardwareBuffer pid [21082], id:32321, size:476.00KiB, w/h:294x378, usage: 0x100, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x0, compressed: false
+	planes: R/G/B/A:	 w/h:294x378, stride:1280 bytes, size:487424
++ name:AHardwareBuffer pid [21082], id:32286, size:972.00KiB, w/h:794x298, usage: 0x100, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x0, compressed: false
+	planes: R/G/B/A:	 w/h:794x298, stride:3328 bytes, size:995328
++ name:AHardwareBuffer pid [21082], id:32284, size:804.00KiB, w/h:700x292, usage: 0x100, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x0, compressed: false
+	planes: R/G/B/A:	 w/h:700x292, stride:2816 bytes, size:823296
++ name:AHardwareBuffer pid [21082], id:32277, size:984.00KiB, w/h:801x302, usage: 0x100, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x0, compressed: false
+	planes: R/G/B/A:	 w/h:801x302, stride:3328 bytes, size:1007616
++ name:AHardwareBuffer pid [21082], id:32275, size:972.00KiB, w/h:794x298, usage: 0x100, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x0, compressed: false
+	planes: R/G/B/A:	 w/h:794x298, stride:3328 bytes, size:995328
++ name:AHardwareBuffer pid [21082], id:32274, size:692.00KiB, w/h:645x251, usage: 0x100, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x0, compressed: false
+	planes: R/G/B/A:	 w/h:645x251, stride:2816 bytes, size:708608
++ name:AHardwareBuffer pid [21082], id:32272, size:972.00KiB, w/h:794x298, usage: 0x100, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x0, compressed: false
+	planes: R/G/B/A:	 w/h:794x298, stride:3328 bytes, size:995328
++ name:AHardwareBuffer pid [21082], id:32271, size:972.00KiB, w/h:794x298, usage: 0x100, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x0, compressed: false
+	planes: R/G/B/A:	 w/h:794x298, stride:3328 bytes, size:995328
++ name:AHardwareBuffer pid [21082], id:32270, size:972.00KiB, w/h:794x298, usage: 0x100, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x0, compressed: false
+	planes: R/G/B/A:	 w/h:794x298, stride:3328 bytes, size:995328
++ name:AHardwareBuffer pid [21082], id:32291, size:972.00KiB, w/h:793x299, usage: 0x100, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x0, compressed: false
+	planes: R/G/B/A:	 w/h:793x299, stride:3328 bytes, size:995328
++ name:AHardwareBuffer pid [21082], id:32269, size:624.00KiB, w/h:286x499, usage: 0x100, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x0, compressed: false
+	planes: R/G/B/A:	 w/h:286x499, stride:1280 bytes, size:638976
++ name:AHardwareBuffer pid [21082], id:32314, size:104.00KiB, w/h:134x134, usage: 0x100, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x0, compressed: false
+	planes: R/G/B/A:	 w/h:134x134, stride:768 bytes, size:106496
++ name:AHardwareBuffer pid [21082], id:32309, size:476.00KiB, w/h:294x378, usage: 0x100, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x0, compressed: false
+	planes: R/G/B/A:	 w/h:294x378, stride:1280 bytes, size:487424
++ name:AHardwareBuffer pid [21082], id:32273, size:972.00KiB, w/h:794x298, usage: 0x100, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x0, compressed: false
+	planes: R/G/B/A:	 w/h:794x298, stride:3328 bytes, size:995328
++ name:AHardwareBuffer pid [21082], id:32264, size:668.00KiB, w/h:286x534, usage: 0x100, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x0, compressed: false
+	planes: R/G/B/A:	 w/h:286x534, stride:1280 bytes, size:684032
++ name:AHardwareBuffer pid [21082], id:32355, size:104.00KiB, w/h:134x134, usage: 0x100, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x0, compressed: false
+	planes: R/G/B/A:	 w/h:134x134, stride:768 bytes, size:106496
++ name:AHardwareBuffer pid [21082], id:32263, size:1204.00KiB, w/h:535x535, usage: 0x100, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x0, compressed: false
+	planes: R/G/B/A:	 w/h:535x535, stride:2304 bytes, size:1232896
++ name:AHardwareBuffer pid [21082], id:32262, size:1204.00KiB, w/h:535x535, usage: 0x100, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x0, compressed: false
+	planes: R/G/B/A:	 w/h:535x535, stride:2304 bytes, size:1232896
++ name:AHardwareBuffer pid [21082], id:32261, size:1204.00KiB, w/h:535x535, usage: 0x100, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x0, compressed: false
+	planes: R/G/B/A:	 w/h:535x535, stride:2304 bytes, size:1232896
++ name:AHardwareBuffer pid [21082], id:32260, size:1204.00KiB, w/h:535x535, usage: 0x100, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x0, compressed: false
+	planes: R/G/B/A:	 w/h:535x535, stride:2304 bytes, size:1232896
++ name:AHardwareBuffer pid [21082], id:32347, size:16.00KiB, w/h:50x50, usage: 0x100, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x0, compressed: false
+	planes: R/G/B/A:	 w/h:50x50, stride:256 bytes, size:16384
++ name:AHardwareBuffer pid [21082], id:32258, size:1204.00KiB, w/h:535x535, usage: 0x100, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x0, compressed: false
+	planes: R/G/B/A:	 w/h:535x535, stride:2304 bytes, size:1232896
++ name:AHardwareBuffer pid [21082], id:32257, size:1204.00KiB, w/h:535x535, usage: 0x100, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x0, compressed: false
+	planes: R/G/B/A:	 w/h:535x535, stride:2304 bytes, size:1232896
++ name:AHardwareBuffer pid [21082], id:32256, size:1204.00KiB, w/h:535x535, usage: 0x100, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x0, compressed: false
+	planes: R/G/B/A:	 w/h:535x535, stride:2304 bytes, size:1232896
++ name:AHardwareBuffer pid [21082], id:32255, size:1204.00KiB, w/h:535x535, usage: 0x100, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x0, compressed: false
+	planes: R/G/B/A:	 w/h:535x535, stride:2304 bytes, size:1232896
++ name:AHardwareBuffer pid [21082], id:32251, size:2624.00KiB, w/h:621x1049, usage: 0x100, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x0, compressed: false
+	planes: R/G/B/A:	 w/h:621x1049, stride:2560 bytes, size:2686976
++ name:AHardwareBuffer pid [21082], id:32282, size:972.00KiB, w/h:794x298, usage: 0x100, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x0, compressed: false
+	planes: R/G/B/A:	 w/h:794x298, stride:3328 bytes, size:995328
++ name:AHardwareBuffer pid [21082], id:32250, size:2624.00KiB, w/h:621x1049, usage: 0x100, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x0, compressed: false
+	planes: R/G/B/A:	 w/h:621x1049, stride:2560 bytes, size:2686976
++ name:AHardwareBuffer pid [21082], id:32249, size:2624.00KiB, w/h:621x1049, usage: 0x100, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x0, compressed: false
+	planes: R/G/B/A:	 w/h:621x1049, stride:2560 bytes, size:2686976
++ name:AHardwareBuffer pid [21082], id:32248, size:2624.00KiB, w/h:621x1049, usage: 0x100, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x0, compressed: false
+	planes: R/G/B/A:	 w/h:621x1049, stride:2560 bytes, size:2686976
++ name:AHardwareBuffer pid [21082], id:32244, size:2624.00KiB, w/h:621x1049, usage: 0x100, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x0, compressed: false
+	planes: R/G/B/A:	 w/h:621x1049, stride:2560 bytes, size:2686976
++ name:AHardwareBuffer pid [21082], id:32318, size:476.00KiB, w/h:294x378, usage: 0x100, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x0, compressed: false
+	planes: R/G/B/A:	 w/h:294x378, stride:1280 bytes, size:487424
++ name:AHardwareBuffer pid [21082], id:32307, size:128.00KiB, w/h:134x168, usage: 0x100, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x0, compressed: false
+	planes: R/G/B/A:	 w/h:134x168, stride:768 bytes, size:131072
++ name:AHardwareBuffer pid [21082], id:32342, size:12.00KiB, w/h:81x22, usage: 0x100, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x0, compressed: false
+	planes: R/G/B/A:	 w/h:81x22, stride:512 bytes, size:12288
++ name:AHardwareBuffer pid [21082], id:32266, size:1124.00KiB, w/h:535x499, usage: 0x100, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x0, compressed: false
+	planes: R/G/B/A:	 w/h:535x499, stride:2304 bytes, size:1150976
++ name:AHardwareBuffer pid [21082], id:32233, size:12.00KiB, w/h:41x41, usage: 0x100, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x0, compressed: false
+	planes: R/G/B/A:	 w/h:41x41, stride:256 bytes, size:12288
++ name:AHardwareBuffer pid [21082], id:32348, size:476.00KiB, w/h:294x378, usage: 0x100, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x0, compressed: false
+	planes: R/G/B/A:	 w/h:294x378, stride:1280 bytes, size:487424
++ name:AHardwareBuffer pid [21082], id:32343, size:480.00KiB, w/h:294x382, usage: 0x100, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x0, compressed: false
+	planes: R/G/B/A:	 w/h:294x382, stride:1280 bytes, size:491520
++ name:AHardwareBuffer pid [21082], id:32325, size:12.00KiB, w/h:42x42, usage: 0x100, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x0, compressed: false
+	planes: R/G/B/A:	 w/h:42x42, stride:256 bytes, size:12288
++ name:AHardwareBuffer pid [21082], id:32231, size:40.00KiB, w/h:75x75, usage: 0x100, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x0, compressed: false
+	planes: R/G/B/A:	 w/h:75x75, stride:512 bytes, size:40960
++ name:AHardwareBuffer pid [21082], id:32334, size:104.00KiB, w/h:134x134, usage: 0x100, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x0, compressed: false
+	planes: R/G/B/A:	 w/h:134x134, stride:768 bytes, size:106496
++ name:AHardwareBuffer pid [21082], id:32226, size:16.00KiB, w/h:52x52, usage: 0x100, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x0, compressed: false
+	planes: R/G/B/A:	 w/h:52x52, stride:256 bytes, size:16384
++ name:AHardwareBuffer pid [21082], id:32223, size:72.00KiB, w/h:184x92, usage: 0x100, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x0, compressed: false
+	planes: R/G/B/A:	 w/h:184x92, stride:768 bytes, size:73728
++ name:AHardwareBuffer pid [21082], id:32346, size:104.00KiB, w/h:134x134, usage: 0x100, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x0, compressed: false
+	planes: R/G/B/A:	 w/h:134x134, stride:768 bytes, size:106496
++ name:AHardwareBuffer pid [21082], id:32222, size:60.00KiB, w/h:160x80, usage: 0x100, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x0, compressed: false
+	planes: R/G/B/A:	 w/h:160x80, stride:768 bytes, size:61440
++ name:AHardwareBuffer pid [21082], id:32221, size:52.00KiB, w/h:134x67, usage: 0x100, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x0, compressed: false
+	planes: R/G/B/A:	 w/h:134x67, stride:768 bytes, size:53248
++ name:AHardwareBuffer pid [21082], id:32354, size:16.00KiB, w/h:59x59, usage: 0x100, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x0, compressed: false
+	planes: R/G/B/A:	 w/h:59x59, stride:256 bytes, size:16384
++ name:AHardwareBuffer pid [21082], id:32219, size:36.00KiB, w/h:69x69, usage: 0x100, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x0, compressed: false
+	planes: R/G/B/A:	 w/h:69x69, stride:512 bytes, size:36864
++ name:AHardwareBuffer pid [21082], id:32296, size:108.00KiB, w/h:154x141, usage: 0x100, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x0, compressed: false
+	planes: R/G/B/A:	 w/h:154x141, stride:768 bytes, size:110592
++ name:AHardwareBuffer pid [21082], id:32215, size:20.00KiB, w/h:73x37, usage: 0x100, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x0, compressed: false
+	planes: R/G/B/A:	 w/h:73x37, stride:512 bytes, size:20480
++ name:AHardwareBuffer pid [21082], id:32212, size:16.00KiB, w/h:63x63, usage: 0x100, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x0, compressed: false
+	planes: R/G/B/A:	 w/h:63x63, stride:256 bytes, size:16384
++ name:AHardwareBuffer pid [21082], id:32323, size:476.00KiB, w/h:294x378, usage: 0x100, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x0, compressed: false
+	planes: R/G/B/A:	 w/h:294x378, stride:1280 bytes, size:487424
++ name:AHardwareBuffer pid [21082], id:32211, size:48.00KiB, w/h:95x95, usage: 0x100, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x0, compressed: false
+	planes: R/G/B/A:	 w/h:95x95, stride:512 bytes, size:49152
++ name:AHardwareBuffer pid [21082], id:32367, size:104.00KiB, w/h:134x134, usage: 0x100, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x0, compressed: false
+	planes: R/G/B/A:	 w/h:134x134, stride:768 bytes, size:106496
++ name:AHardwareBuffer pid [21082], id:32310, size:12.00KiB, w/h:40x48, usage: 0x100, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x0, compressed: false
+	planes: R/G/B/A:	 w/h:40x48, stride:256 bytes, size:12288
++ name:AHardwareBuffer pid [21082], id:32234, size:24.00KiB, w/h:84x42, usage: 0x100, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x0, compressed: false
+	planes: R/G/B/A:	 w/h:84x42, stride:512 bytes, size:24576
++ name:AHardwareBuffer pid [21082], id:32210, size:72.00KiB, w/h:190x95, usage: 0x100, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x0, compressed: false
+	planes: R/G/B/A:	 w/h:190x95, stride:768 bytes, size:73728
++ name:AHardwareBuffer pid [21082], id:32209, size:64.00KiB, w/h:168x84, usage: 0x100, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x0, compressed: false
+	planes: R/G/B/A:	 w/h:168x84, stride:768 bytes, size:65536
++ name:AHardwareBuffer pid [21082], id:32280, size:976.00KiB, w/h:796x300, usage: 0x100, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x0, compressed: false
+	planes: R/G/B/A:	 w/h:796x300, stride:3328 bytes, size:999424
++ name:AHardwareBuffer pid [21082], id:32208, size:56.00KiB, w/h:145x73, usage: 0x100, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x0, compressed: false
+	planes: R/G/B/A:	 w/h:145x73, stride:768 bytes, size:57344
++ name:AHardwareBuffer pid [21082], id:32353, size:16.00KiB, w/h:26x49, usage: 0x100, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x0, compressed: false
+	planes: R/G/B/A:	 w/h:26x49, stride:256 bytes, size:16384
++ name:AHardwareBuffer pid [21082], id:32205, size:8.00KiB, w/h:61x31, usage: 0x100, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x0, compressed: false
+	planes: R/G/B/A:	 w/h:61x31, stride:256 bytes, size:8192
++ name:AHardwareBuffer pid [21082], id:32363, size:368.00KiB, w/h:207x368, usage: 0x100, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x0, compressed: false
+	planes: R/G/B/A:	 w/h:207x368, stride:1024 bytes, size:376832
++ name:AHardwareBuffer pid [21082], id:32328, size:476.00KiB, w/h:294x378, usage: 0x100, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x0, compressed: false
+	planes: R/G/B/A:	 w/h:294x378, stride:1280 bytes, size:487424
++ name:AHardwareBuffer pid [21082], id:32247, size:2624.00KiB, w/h:621x1049, usage: 0x100, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x0, compressed: false
+	planes: R/G/B/A:	 w/h:621x1049, stride:2560 bytes, size:2686976
++ name:AHardwareBuffer pid [21082], id:32229, size:24.00KiB, w/h:92x46, usage: 0x100, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x0, compressed: false
+	planes: R/G/B/A:	 w/h:92x46, stride:512 bytes, size:24576
++ name:AHardwareBuffer pid [21082], id:32311, size:16.00KiB, w/h:50x50, usage: 0x100, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x0, compressed: false
+	planes: R/G/B/A:	 w/h:50x50, stride:256 bytes, size:16384
++ name:AHardwareBuffer pid [21082], id:32228, size:12.00KiB, w/h:39x39, usage: 0x100, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x0, compressed: false
+	planes: R/G/B/A:	 w/h:39x39, stride:256 bytes, size:12288
++ name:AHardwareBuffer pid [21082], id:32216, size:28.00KiB, w/h:100x50, usage: 0x100, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x0, compressed: false
+	planes: R/G/B/A:	 w/h:100x50, stride:512 bytes, size:28672
++ name:AHardwareBuffer pid [21082], id:32326, size:488.00KiB, w/h:294x389, usage: 0x100, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x0, compressed: false
+	planes: R/G/B/A:	 w/h:294x389, stride:1280 bytes, size:499712
++ name:AHardwareBuffer pid [21082], id:32324, size:16.00KiB, w/h:41x49, usage: 0x100, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x0, compressed: false
+	planes: R/G/B/A:	 w/h:41x49, stride:256 bytes, size:16384
++ name:AHardwareBuffer pid [21082], id:32259, size:668.00KiB, w/h:286x534, usage: 0x100, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x0, compressed: false
+	planes: R/G/B/A:	 w/h:286x534, stride:1280 bytes, size:684032
++ name:AHardwareBuffer pid [21082], id:32281, size:972.00KiB, w/h:794x298, usage: 0x100, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x0, compressed: false
+	planes: R/G/B/A:	 w/h:794x298, stride:3328 bytes, size:995328
++ name:AHardwareBuffer pid [21082], id:32253, size:2624.00KiB, w/h:621x1049, usage: 0x100, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x0, compressed: false
+	planes: R/G/B/A:	 w/h:621x1049, stride:2560 bytes, size:2686976
++ name:AHardwareBuffer pid [21082], id:32299, size:48.00KiB, w/h:99x91, usage: 0x100, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x0, compressed: false
+	planes: R/G/B/A:	 w/h:99x91, stride:512 bytes, size:49152
++ name:AHardwareBuffer pid [21082], id:32283, size:644.00KiB, w/h:601x257, usage: 0x100, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x0, compressed: false
+	planes: R/G/B/A:	 w/h:601x257, stride:2560 bytes, size:659456
++ name:AHardwareBuffer pid [21082], id:32319, size:12.00KiB, w/h:49x38, usage: 0x100, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x0, compressed: false
+	planes: R/G/B/A:	 w/h:49x38, stride:256 bytes, size:12288
++ name:AHardwareBuffer pid [21082], id:32252, size:2624.00KiB, w/h:621x1049, usage: 0x100, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x0, compressed: false
+	planes: R/G/B/A:	 w/h:621x1049, stride:2560 bytes, size:2686976
++ name:AHardwareBuffer pid [21082], id:32327, size:8.00KiB, w/h:49x27, usage: 0x100, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x0, compressed: false
+	planes: R/G/B/A:	 w/h:49x27, stride:256 bytes, size:8192
++ name:AHardwareBuffer pid [21082], id:32330, size:476.00KiB, w/h:294x378, usage: 0x100, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x0, compressed: false
+	planes: R/G/B/A:	 w/h:294x378, stride:1280 bytes, size:487424
++ name:AHardwareBuffer pid [21082], id:32213, size:40.00KiB, w/h:77x77, usage: 0x100, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x0, compressed: false
+	planes: R/G/B/A:	 w/h:77x77, stride:512 bytes, size:40960
++ name:AHardwareBuffer pid [21082], id:32304, size:128.00KiB, w/h:134x168, usage: 0x100, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x0, compressed: false
+	planes: R/G/B/A:	 w/h:134x168, stride:768 bytes, size:131072
++ name:AHardwareBuffer pid [21082], id:32302, size:12.00KiB, w/h:45x41, usage: 0x100, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x0, compressed: false
+	planes: R/G/B/A:	 w/h:45x41, stride:256 bytes, size:12288
++ name:AHardwareBuffer pid [21082], id:32278, size:992.00KiB, w/h:808x305, usage: 0x100, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x0, compressed: false
+	planes: R/G/B/A:	 w/h:808x305, stride:3328 bytes, size:1015808
++ name:AHardwareBuffer pid [21082], id:32230, size:28.00KiB, w/h:110x55, usage: 0x100, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x0, compressed: false
+	planes: R/G/B/A:	 w/h:110x55, stride:512 bytes, size:28672
++ name:AHardwareBuffer pid [21082], id:32305, size:108.00KiB, w/h:154x141, usage: 0x100, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x0, compressed: false
+	planes: R/G/B/A:	 w/h:154x141, stride:768 bytes, size:110592
++ name:AHardwareBuffer pid [21082], id:32350, size:476.00KiB, w/h:294x378, usage: 0x100, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x0, compressed: false
+	planes: R/G/B/A:	 w/h:294x378, stride:1280 bytes, size:487424
++ name:AHardwareBuffer pid [21082], id:32267, size:1124.00KiB, w/h:535x499, usage: 0x100, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x0, compressed: false
+	planes: R/G/B/A:	 w/h:535x499, stride:2304 bytes, size:1150976
++ name:AHardwareBuffer pid [21082], id:32320, size:12.00KiB, w/h:79x17, usage: 0x100, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x0, compressed: false
+	planes: R/G/B/A:	 w/h:79x17, stride:512 bytes, size:12288
++ name:AHardwareBuffer pid [21082], id:32254, size:2624.00KiB, w/h:621x1049, usage: 0x100, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x0, compressed: false
+	planes: R/G/B/A:	 w/h:621x1049, stride:2560 bytes, size:2686976
++ name:AHardwareBuffer pid [21082], id:32217, size:8.00KiB, w/h:61x31, usage: 0x100, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x0, compressed: false
+	planes: R/G/B/A:	 w/h:61x31, stride:256 bytes, size:8192
++ name:AHardwareBuffer pid [21082], id:32265, size:1124.00KiB, w/h:535x499, usage: 0x100, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x0, compressed: false
+	planes: R/G/B/A:	 w/h:535x499, stride:2304 bytes, size:1150976
++ name:AHardwareBuffer pid [21082], id:32279, size:972.00KiB, w/h:794x298, usage: 0x100, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x0, compressed: false
+	planes: R/G/B/A:	 w/h:794x298, stride:3328 bytes, size:995328
++ name:AHardwareBuffer pid [21082], id:32245, size:2624.00KiB, w/h:621x1049, usage: 0x100, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x0, compressed: false
+	planes: R/G/B/A:	 w/h:621x1049, stride:2560 bytes, size:2686976
++ name:AHardwareBuffer pid [21082], id:32206, size:24.00KiB, w/h:84x42, usage: 0x100, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x0, compressed: false
+	planes: R/G/B/A:	 w/h:84x42, stride:512 bytes, size:24576
++ name:AHardwareBuffer pid [21082], id:32232, size:36.00KiB, w/h:70x70, usage: 0x100, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x0, compressed: false
+	planes: R/G/B/A:	 w/h:70x70, stride:512 bytes, size:36864
++ name:AHardwareBuffer pid [21082], id:32352, size:476.00KiB, w/h:294x378, usage: 0x100, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x0, compressed: false
+	planes: R/G/B/A:	 w/h:294x378, stride:1280 bytes, size:487424
++ name:AHardwareBuffer pid [21082], id:32268, size:1124.00KiB, w/h:535x499, usage: 0x100, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x0, compressed: false
+	planes: R/G/B/A:	 w/h:535x499, stride:2304 bytes, size:1150976
++ name:AHardwareBuffer pid [21082], id:32225, size:52.00KiB, w/h:137x69, usage: 0x100, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x0, compressed: false
+	planes: R/G/B/A:	 w/h:137x69, stride:768 bytes, size:53248
++ name:AHardwareBuffer pid [21082], id:32332, size:476.00KiB, w/h:294x378, usage: 0x100, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x0, compressed: false
+	planes: R/G/B/A:	 w/h:294x378, stride:1280 bytes, size:487424
++ name:AHardwareBuffer pid [21082], id:32220, size:12.00KiB, w/h:40x40, usage: 0x100, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x0, compressed: false
+	planes: R/G/B/A:	 w/h:40x40, stride:256 bytes, size:12288
++ name:AHardwareBuffer pid [21082], id:32298, size:152.00KiB, w/h:134x201, usage: 0x100, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x0, compressed: false
+	planes: R/G/B/A:	 w/h:134x201, stride:768 bytes, size:155648
++ name:AHardwareBuffer pid [21082], id:32294, size:12.00KiB, w/h:45x41, usage: 0x100, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x0, compressed: false
+	planes: R/G/B/A:	 w/h:45x41, stride:256 bytes, size:12288
++ name:AHardwareBuffer pid [21082], id:32207, size:32.00KiB, w/h:122x61, usage: 0x100, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x0, compressed: false
+	planes: R/G/B/A:	 w/h:122x61, stride:512 bytes, size:32768
++ name:AHardwareBuffer pid [21082], id:32360, size:304.00KiB, w/h:235x302, usage: 0x100, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x0, compressed: false
+	planes: R/G/B/A:	 w/h:235x302, stride:1024 bytes, size:311296
++ name:AHardwareBuffer pid [21082], id:32357, size:8.00KiB, w/h:48x31, usage: 0x100, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x0, compressed: false
+	planes: R/G/B/A:	 w/h:48x31, stride:256 bytes, size:8192
++ name:AHardwareBuffer pid [21082], id:32285, size:972.00KiB, w/h:794x298, usage: 0x100, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x0, compressed: false
+	planes: R/G/B/A:	 w/h:794x298, stride:3328 bytes, size:995328
++ name:AHardwareBuffer pid [21082], id:32243, size:2624.00KiB, w/h:621x1049, usage: 0x100, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x0, compressed: false
+	planes: R/G/B/A:	 w/h:621x1049, stride:2560 bytes, size:2686976
++ name:AHardwareBuffer pid [21082], id:32295, size:12.00KiB, w/h:45x41, usage: 0x100, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x0, compressed: false
+	planes: R/G/B/A:	 w/h:45x41, stride:256 bytes, size:12288
++ name:AHardwareBuffer pid [21082], id:32313, size:16.00KiB, w/h:40x49, usage: 0x100, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x0, compressed: false
+	planes: R/G/B/A:	 w/h:40x49, stride:256 bytes, size:16384
++ name:AHardwareBuffer pid [21082], id:32276, size:972.00KiB, w/h:800x298, usage: 0x100, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x0, compressed: false
+	planes: R/G/B/A:	 w/h:800x298, stride:3328 bytes, size:995328
++ name:AHardwareBuffer pid [21082], id:32292, size:972.00KiB, w/h:794x298, usage: 0x100, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x0, compressed: false
+	planes: R/G/B/A:	 w/h:794x298, stride:3328 bytes, size:995328
++ name:AHardwareBuffer pid [21082], id:32214, size:12.00KiB, w/h:40x40, usage: 0x100, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x0, compressed: false
+	planes: R/G/B/A:	 w/h:40x40, stride:256 bytes, size:12288
++ name:AHardwareBuffer pid [21082], id:32338, size:476.00KiB, w/h:294x378, usage: 0x100, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x0, compressed: false
+	planes: R/G/B/A:	 w/h:294x378, stride:1280 bytes, size:487424
++ name:AHardwareBuffer pid [21082], id:32218, size:8.00KiB, w/h:29x29, usage: 0x100, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x0, compressed: false
+	planes: R/G/B/A:	 w/h:29x29, stride:256 bytes, size:8192
++ name:AHardwareBuffer pid [21082], id:32322, size:12.00KiB, w/h:36x48, usage: 0x100, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x0, compressed: false
+	planes: R/G/B/A:	 w/h:36x48, stride:256 bytes, size:12288
++ name:AHardwareBuffer pid [21082], id:32227, size:36.00KiB, w/h:72x72, usage: 0x100, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x0, compressed: false
+	planes: R/G/B/A:	 w/h:72x72, stride:512 bytes, size:36864
++ name:AHardwareBuffer pid [21082], id:32086, size:68.00KiB, w/h:128x132, usage: 0x100, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x0, compressed: false
+	planes: R/G/B/A:	 w/h:128x132, stride:512 bytes, size:69632
++ name:AHardwareBuffer pid [21082], id:32085, size:112.00KiB, w/h:168x148, usage: 0x100, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x0, compressed: false
+	planes: R/G/B/A:	 w/h:168x148, stride:768 bytes, size:114688
++ name:AHardwareBuffer pid [21082], id:32297, size:108.00KiB, w/h:154x141, usage: 0x100, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x0, compressed: false
+	planes: R/G/B/A:	 w/h:154x141, stride:768 bytes, size:110592
++ name:VRI[MainActivity]#0(BLAST Consumer)0, id:32028, size:11312.00KiB, w/h:1116x2484, usage: 0x10000900, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x8810000, compressed: true
+	planes: R/G/B/A:	 w/h:1116x2484, stride:4608 bytes, size:11583488
++ name:VRI[MainActivity]#0(BLAST Consumer)0, id:32029, size:11312.00KiB, w/h:1116x2484, usage: 0x10000900, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x8810000, compressed: true
+	planes: R/G/B/A:	 w/h:1116x2484, stride:4608 bytes, size:11583488
++ name:VRI[MainActivity]#0(BLAST Consumer)0, id:32031, size:11312.00KiB, w/h:1116x2484, usage: 0x10000900, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x8810000, compressed: true
+	planes: R/G/B/A:	 w/h:1116x2484, stride:4608 bytes, size:11583488
++ name:AHardwareBuffer pid [21082], id:32246, size:2624.00KiB, w/h:621x1049, usage: 0x100, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x0, compressed: false
+	planes: R/G/B/A:	 w/h:621x1049, stride:2560 bytes, size:2686976
++ name:VRI[MainActivity]#0(BLAST Consumer)0, id:32032, size:11312.00KiB, w/h:1116x2484, usage: 0x10000900, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x8810000, compressed: true
+	planes: R/G/B/A:	 w/h:1116x2484, stride:4608 bytes, size:11583488
++ name:AHardwareBuffer pid [21082], id:32312, size:476.00KiB, w/h:294x380, usage: 0x100, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x0, compressed: false
+	planes: R/G/B/A:	 w/h:294x380, stride:1280 bytes, size:487424
++ name:AHardwareBuffer pid [21082], id:32224, size:108.00KiB, w/h:210x105, usage: 0x100, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x0, compressed: false
+	planes: R/G/B/A:	 w/h:210x105, stride:1024 bytes, size:110592
++ name:AHardwareBuffer pid [21082], id:32359, size:12.00KiB, w/h:49x36, usage: 0x100, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x0, compressed: false
+	planes: R/G/B/A:	 w/h:49x36, stride:256 bytes, size:12288
++ name:VRI[MainActivity]#0(BLAST Consumer)0, id:32030, size:11312.00KiB, w/h:1116x2484, usage: 0x10000900, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x8810000, compressed: true
+	planes: R/G/B/A:	 w/h:1116x2484, stride:4608 bytes, size:11583488
+Total imported by gralloc: 139972.00KiB
+
+Profile data in ms:
+
+	com.guiforge.bati.perf/com.guiforge.bati.MainActivity/android.view.ViewRootImpl@b2b2ee2 (visibility=0)
+Window: com.guiforge.bati.perf/com.guiforge.bati.MainActivity
+Stats since: 63594537127196ns
+Total frames rendered: 655
+Janky frames: 53 (8.09%)
+Janky frames (legacy): 635 (96.95%)
+50th percentile: 36ms
+90th percentile: 53ms
+95th percentile: 65ms
+99th percentile: 89ms
+Number Missed Vsync: 16
+Number High input latency: 1203
+Number Slow UI thread: 46
+Number Slow bitmap uploads: 0
+Number Slow issue draw commands: 53
+Number Frame deadline missed: 53
+Number Frame deadline missed (legacy): 54
+HISTOGRAM: 5ms=0 6ms=0 7ms=0 8ms=0 9ms=0 10ms=0 11ms=0 12ms=0 13ms=0 14ms=0 15ms=0 16ms=0 17ms=0 18ms=0 19ms=0 20ms=0 21ms=0 22ms=0 23ms=0 24ms=0 25ms=1 26ms=5 27ms=18 28ms=6 29ms=4 30ms=12 31ms=30 32ms=101 34ms=119 36ms=122 38ms=60 40ms=25 42ms=24 44ms=14 46ms=16 48ms=20 53ms=15 57ms=14 61ms=13 65ms=6 69ms=5 73ms=9 77ms=5 81ms=2 85ms=2 89ms=3 93ms=1 97ms=2 101ms=1 105ms=0 109ms=0 113ms=0 117ms=0 121ms=0 125ms=0 129ms=0 133ms=0 150ms=0 200ms=0 250ms=0 300ms=0 350ms=0 400ms=0 450ms=0 500ms=0 550ms=0 600ms=0 650ms=0 700ms=0 750ms=0 800ms=0 850ms=0 900ms=0 950ms=0 1000ms=0 1050ms=0 1100ms=0 1150ms=0 1200ms=0 1250ms=0 1300ms=0 1350ms=0 1400ms=0 1450ms=0 1500ms=0 1550ms=0 1600ms=0 1650ms=0 1700ms=0 1750ms=0 1800ms=0 1850ms=0 1900ms=0 1950ms=0 2000ms=0 2050ms=0 2100ms=0 2150ms=0 2200ms=0 2250ms=0 2300ms=0 2350ms=0 2400ms=0 2450ms=0 2500ms=0 2550ms=0 2600ms=0 2650ms=0 2700ms=0 2750ms=0 2800ms=0 2850ms=0 2900ms=0 2950ms=0 3000ms=0 3050ms=0 3100ms=0 3150ms=0 3200ms=0 3250ms=0 3300ms=0 3350ms=0 3400ms=0 3450ms=0 3500ms=0 3550ms=0 3600ms=0 3650ms=0 3700ms=0 3750ms=0 3800ms=0 3850ms=0 3900ms=0 3950ms=0 4000ms=0 4050ms=0 4100ms=0 4150ms=0 4200ms=0 4250ms=0 4300ms=0 4350ms=0 4400ms=0 4450ms=0 4500ms=0 4550ms=0 4600ms=0 4650ms=0 4700ms=0 4750ms=0 4800ms=0 4850ms=0 4900ms=0 4950ms=0
+50th gpu percentile: 12ms
+90th gpu percentile: 16ms
+95th gpu percentile: 16ms
+99th gpu percentile: 17ms
+GPU HISTOGRAM: 1ms=0 2ms=0 3ms=0 4ms=0 5ms=0 6ms=0 7ms=0 8ms=3 9ms=3 10ms=17 11ms=243 12ms=91 13ms=67 14ms=11 15ms=81 16ms=118 17ms=15 18ms=5 19ms=0 20ms=0 21ms=0 22ms=0 23ms=1 24ms=0 25ms=0 4950ms=0
+
+
+
+---PROFILEDATA---
+Flags,FrameTimelineVsyncId,IntendedVsync,Vsync,InputEventId,HandleInputStart,AnimationStart,PerformTraversalsStart,DrawStart,FrameDeadline,FrameStartTime,FrameInterval,WorkloadTarget,SyncQueued,SyncStart,IssueDrawCommandsStart,SwapBuffers,FrameCompleted,DequeueBufferDuration,QueueBufferDuration,GpuCompleted,SwapBuffersCompleted,DisplayPresentTime,CommandSubmissionCompleted,
+0,15006836,63604306119573,63604306119573,0,63604306729015,63604306729536,63604311108286,63604311216463,63604372781038,63604306726255,16670379,16666666,63604311303703,63604321160682,63604322374276,63604335692557,63604350576098,4675312,225989,63604350576098,63604336546880,63604371803858,63604335692557,
+0,15006843,63604322792375,63604322792375,0,63604323382921,63604323383494,63604327868286,63604327989744,63604389451417,63604323380369,16670621,16666666,63604328187713,63604336722244,63604337713963,63604352928338,63604364254640,5029011,270677,63604364254640,63604353698911,63604388473702,63604352928338,
+0,15006850,63604339465798,63604339465798,0,63604340084901,63604340086098,63604345359328,63604345703494,63604406122038,63604340082244,16670835,16666666,63604345806567,63604353859848,63604354812140,63604371348807,63604382634119,5087969,290417,63604382634119,63604372136203,63604405144015,63604371348807,
+0,15006857,63604356139143,63604356139143,0,63604356735994,63604356736671,63604362433807,63604362643963,63604422792873,63604356733651,16670952,16666666,63604362775942,63604372303963,63604373360421,63604387041098,63604398613442,4165104,192917,63604398613442,63604387680421,63604421813963,63604387041098,
+0,15006864,63604372811558,63604372811558,0,63604373493078,63604373493911,63604381606463,63604381945734,63604439463825,63604373489744,16671034,16666666,63604382414744,63604387839223,63604388887921,63604401294901,63604412620005,3609167,215208,63604412620005,63604402033234,63604438483755,63604401294901,
+0,15006871,63604389483712,63604389483712,0,63604390349171,63604390350317,63604396618651,63604396780994,63604456134859,63604390345734,16671044,16666666,63604396943703,63604402177036,63604403144276,63604419323755,63604430585109,5848854,232396,63604430585109,63604420199953,63604455152713,63604419323755,
+0,15006878,63604406154841,63604406154841,-389329553,63604411613026,63604411614015,63604416373442,63604416718130,63604472805903,63604411610421,16671030,16666666,63604416810473,63604420347609,63604421461411,63604433414380,63604444685109,6051459,230365,63604444685109,63604434111098,63604471821514,63604433414380,
+0,15006891,63604422825065,63604422825065,-369338038,63604423362609,63604426463338,63604430747244,63604430877401,63604489476933,63604423360578,16670990,16666666,63604430958494,63604434262348,63604435545630,63604451890057,63604463233807,8831511,234114,63604463233807,63604452611098,63604488493026,63604451890057,
+0,15006904,63604439496055,63604439496055,-151695621,63604440217453,63604441810734,63604448365161,63604448489848,63604506147923,63604440214953,16670949,16666666,63604448582869,63604452786359,63604454242088,63604477034276,63604488629067,6148229,235468,63604488629067,63604477679015,63604505161671,63604477034276,
+0,15006917,63604456166387,63604456166387,-512225815,63604457055421,63604458507401,63604462476255,63604462573338,63604522818872,63604457053182,16670883,16666666,63604462641307,63604477821046,63604479013755,63604500336828,63604512826880,8698,230469,63604512826880,63604501005890,63604538492661,63604500336828,
+0,15006930,63604472836358,63604472836358,-150847942,63604479507401,63604483917348,63604487481307,63604487599328,63604539489755,63604479504744,16670782,16666666,63604487648755,63604501144432,63604502115682,63604523807088,63604536897817,7500,182344,63604536897817,63604524335526,63604555157452,63604523807088,
+0,15006943,63604489505786,63604506176468,-226972070,63604507683651,63604507701046,63604515999953,63604516161098,63604556160537,63604507678651,16670682,16666666,63604516243755,63604524450213,63604525404015,63604545177453,63604558063078,2860209,183385,63604558063078,63604545706307,63604588483806,63604545177453,
+0,15006951,63604522845217,63604522845217,0,63604529406567,63604529408286,63604543809848,63604543917765,63604589525862,63604529398390,16670664,16666666,63604545096880,63604545826723,63604546907348,63604563972921,63604576844223,5781,158437,63604576844223,63604564604223,63604605152713,63604563972921,
+0,15006958,63604539515881,63604539515881,0,63604548540630,63604548541151,63604552989588,63604553424171,63604606196526,63604548537973,16670600,16666666,63604553600786,63604564719067,63604565443546,63604605599015,63604618019744,14431719,236666,63604618019744,63604606405578,63604638487869,63604605599015,
+0,15006965,63604556185354,63604556185354,0,63604566350265,63604566350786,63604571414900,63604572119119,63604639535547,63604566347973,16670393,16666666,63604572336150,63604606592869,63604608181411,63604629797661,63604641297921,14739,249948,63604641297921,63604630518963,63604671829484,63604629797661,
+0,15006972,63604572852218,63604606193004,0,63604609296984,63604609297921,63604617367765,63604617518078,63604672874378,63604609292713,16670393,16666666,63604617887192,63604630670265,63604631657869,63604643792453,63604653580265,6198,177708,63604653580265,63604644341046,63604688501723,63604643792453,
+0,15006980,63604622850116,63604622850116,0,63604632308598,63604632309536,63604637449171,63604637544275,63604689544771,63604632304432,16669677,16666666,63604637624640,63604644461932,63604645145630,63604684747348,63604695714380,15978802,344166,63604695714380,63604685825525,63604721842712,63604684747348,
+0,15006987,63604639519793,63604639519793,0,63604645276671,63604645277088,63604651473546,63604651575525,63604722865167,63604645274380,16669213,16666666,63604651649171,63604686102765,63604688679796,63604712846359,63604721640578,14167,266719,63604721640578,63604713623807,63604738513494,63604712846359,
+0,15006994,63604656181405,63604689519831,0,63604692088338,63604692089119,63604708143859,63604708273807,63604739534380,63604692084953,16669213,16666666,63604708378911,63604713796515,63604714928963,63604727027713,63604735516567,8177,208282,63604735516567,63604727670734,63604755177609,63604727027713,
+0,15007003,63604706175342,63604706175342,0,63604715097348,63604715098130,63604720694588,63604720814171,63604756203593,63604715095213,16668433,16666666,63604720912140,63604727834536,63604729446307,63604738385369,63604746082192,22500,158229,63604746082192,63604738886723,63604771846463,63604738385369,
+0,15007010,63604722843775,63604722843775,0,63604729681307,63604729681619,63604735827192,63604735954744,63604772872026,63604729677557,16668243,16666666,63604736122609,63604738994380,63604739669223,63604753639640,63604761541671,5510469,187604,63604761541671,63604754195109,63604788517140,63604753639640,
+0,15007017,63604739509481,63604739509481,0,63604740124796,63604740125057,63604745504640,63604745649223,63604789540269,63604740122661,16668171,16666666,63604745760317,63604754325317,63604755315369,63604773491671,63604781077140,4776771,221406,63604781077140,63604774213807,63604805186463,63604773491671,
+0,15007024,63604756177291,63604756177291,0,63604756719848,63604756720630,63604762583025,63604762741619,63604806208440,63604756717140,16668160,16666666,63604762862088,63604774387869,63604775867713,63604785551098,63604794114119,442604,230469,63604794114119,63604786268234,63604821855734,63604785551098,
+0,15007031,63604772846100,63604772846100,0,63604776051775,63604776052140,63604781352609,63604781460994,63604822876600,63604776049327,16668115,16666666,63604781569692,63604786446671,63604787725161,63604801376619,63604811058338,6229375,164427,63604811058338,63604801907973,63604838522817,63604801376619,
+0,15007038,63604789513988,63604789513988,0,63604790075786,63604790076723,63604795633859,63604795760994,63604839544715,63604790071515,16668107,16666666,63604795864900,63604802036984,63604803106671,63604819171515,63604828901202,5736719,238802,63604828901202,63604819919744,63604855190004,63604819171515,
+0,15007045,63604806182360,63604806182360,0,63604806578130,63604806578807,63604820292713,63604820403911,63604856212822,63604806574796,16668116,16666666,63604820778494,63604820943390,63604822253755,63604835446307,63604845356984,3256614,235052,63604845356984,63604836568859,63604871860681,63604835446307,
+0,15007052,63604822851145,63604822851145,0,63604823218234,63604823218963,63604828209015,63604828315734,63604872880938,63604823215525,16668142,16666666,63604828402505,63604836756359,63604837982192,63604849165630,63604858720890,4516980,167032,63604858720890,63604849719796,63604888527609,63604849165630,
+0,15007059,63604839520174,63604839520174,0,63604839900213,63604839900630,63604845011827,63604845129275,63604889549080,63604839897765,16668190,16666666,63604845228338,63604849856515,63604850902348,63604867452036,63604877540942,7744948,301302,63604877540942,63604868337088,63604905194432,63604867452036,
+0,15007066,63604856189487,63604856189487,0,63604857055734,63604857056359,63604862487557,63604862598077,63604906217270,63604857052452,16668239,16666666,63604862679692,63604868543702,63604870363130,63604882652036,63604893360317,5558854,188698,63604893360317,63604883250838,63604921863702,63604882652036,
+0,15007073,63604872858649,63604872858649,0,63604873242348,63604873243077,63604877744952,63604877859119,63604922885509,63604873238911,16668293,16666666,63604877948025,63604883390734,63604884549900,63604896849952,63604906867869,7698594,231250,63604906867869,63604897545473,63604938530993,63604896849952,
+0,15007080,63604889527734,63604889527734,0,63604889916046,63604889916932,63604895939484,63604896112921,63604939553802,63604889913286,16668383,16666666,63604896224900,63604897706671,63604899046359,63604914359380,63604924457609,9867396,283489,63604924457609,63604915209119,63604955199431,63604914359380,
+0,15007087,63604906197422,63604906197422,0,63604906979327,63604906980213,63604913553025,63604913712869,63604956222185,63604906975734,16668473,16666666,63604913839015,63604915528546,63604917479327,63604930139848,63604940241150,7968333,282605,63604940241150,63604930948077,63604971863494,63604930139848,
+0,15007094,63604922866972,63604922866972,0,63604923301567,63604923302348,63604929168598,63604929334952,63604972890658,63604923298077,16668605,16666666,63604929449484,63604931148234,63604932830369,63604948723859,63604959031932,9965886,301302,63604959031932,63604949653077,63604988529952,63604948723859,
+0,15007101,63604939536858,63604939536858,0,63604940427765,63604940428807,63604948240890,63604948418911,63604989559263,63604940423963,16668785,16666666,63604948542505,63604949865994,63604951249588,63604964897713,63604975588025,7746979,303750,63604975588025,63604965828650,63605005201879,63604964897713,
+0,15007108,63604956207400,63604956207400,0,63604956698755,63604956700109,63604964538234,63604964762713,63605006228048,63604956695161,16668885,16666666,63604964885942,63604966043442,63604967323286,63604981775994,63604992033963,8756042,323646,63604992033963,63604982712088,63605021872243,63604981775994,
+0,15007115,63604972876980,63604972876980,0,63604973890890,63604973891932,63604981633390,63604981794536,63605022896933,63604973886880,16668951,16666666,63604981914692,63604982930369,63604984968963,63604998564379,63605009224640,7457656,281510,63605009224640,63604999467140,63605038542608,63604998564379,
+0,15007122,63604989546225,63604989546225,0,63604989980942,63604989981619,63604998796411,63604998957661,63605039565884,63604989977452,16668788,16666666,63604999090629,63604999678442,63605001167869,63605015746723,63605026104015,8392344,325833,63605026104015,63605016799484,63605055213337,63605015746723,
+0,15007129,63605006212610,63605006212610,0,63605006741098,63605006741984,63605014058442,63605014230577,63605056234672,63605006736567,16668576,16666666,63605014343963,63605017015369,63605018972140,63605030776515,63605041013754,7073490,264584,63605041013754,63605031601307,63605071887660,63605030776515,
+0,15007136,63605022878250,63605022878250,0,63605023373598,63605023374536,63605029311775,63605029451932,63605072903248,63605023369015,16668358,16666666,63605029560890,63605031790369,63605033117400,63605048471827,63605059058494,9403230,309844,63605059058494,63605049371775,63605088560993,63605048471827,
+0,15007143,63605039544127,63605039544127,0,63605040103702,63605040104536,63605048672140,63605048881932,63605089571606,63605040100161,16668232,16666666,63605049016567,63605049583338,63605051445473,63605065222557,63605075417296,7890990,315886,63605075417296,63605066135317,63605105233754,63605065222557,
+0,15007150,63605056211140,63605056211140,0,63605056669327,63605056670004,63605064328650,63605064494952,63605106239838,63605056665734,16668183,16666666,63605064605577,63605066351879,63605068353494,63605083767713,63605094169432,7974427,299688,63605094169432,63605084721098,63605121907088,63605083767713,
+0,15007157,63605072879112,63605072879112,0,63605073373025,63605073374067,63605081189484,63605081363650,63605122908021,63605073368546,16668237,16666666,63605081494640,63605084941515,63605087075161,63605099197036,63605109705682,6087552,308698,63605109705682,63605100138546,63605138577504,63605099197036,
+0,15007164,63605089548372,63605089548372,0,63605090048911,63605090049744,63605096710994,63605096874067,63605139576258,63605090044744,16668409,16666666,63605096993650,63605100356984,63605102068963,63605114862504,63605125120369,7202239,311563,63605125120369,63605115785317,63605155246827,63605114862504,
+0,15007171,63605106219402,63605106219402,0,63605106677817,63605106678702,63605114007244,63605114165317,63605156244667,63605106673702,16668574,16666666,63605114290786,63605116064379,63605117925161,63605132588129,63605142819848,8641302,313906,63605142819848,63605133496359,63605171918233,63605132588129,
+0,15007178,63605122890798,63605122890798,0,63605123343859,63605123344692,63605131137296,63605131281567,63605172913241,63605123341619,16668786,16666666,63605131367661,63605133707452,63605135493025,63605148879692,63605159092192,7486667,304896,63605159092192,63605149769171,63605188590733,63605148879692,
+0,15007185,63605139563025,63605139563025,0,63605140343754,63605140344640,63605148089848,63605148239067,63605189582027,63605140339952,16669076,16666666,63605148333442,63605149985994,63605151790317,63605165676463,63605176110994,7545313,305520,63605176110994,63605166602192,63605205262296,63605165676463,
+0,15007192,63605156236437,63605156236437,0,63605156704640,63605156705577,63605164693286,63605164884484,63605206251103,63605156701098,16669375,16666666,63605165018963,63605166825109,63605168934588,63605183096411,63605193501567,7511094,423959,63605193501567,63605184240994,63605221932868,63605183096411,
+0,15007199,63605172910026,63605172910026,0,63605173473390,63605173474536,63605180743598,63605180914640,63605222920478,63605173469223,16669667,16666666,63605181034692,63605184490734,63605186335629,63605202729067,63605213390734,8727604,475365,63605213390734,63605203858702,63605238605733,63605202729067,
+0,15007206,63605189583523,63605189583523,0,63605190169692,63605190170421,63605197979640,63605198173182,63605239590145,63605190167713,16669946,16666666,63605198349171,63605204144327,63605205921359,63605217168650,63605227547192,5479115,280105,63605227547192,63605218012661,63605255274639,63605217168650,
+0,15007213,63605206257060,63605206257060,0,63605206989379,63605206990317,63605214206671,63605214365109,63605256260091,63605206984744,16670224,16666666,63605214478025,63605218184536,63605219407244,63605233750734,63605244297609,9152396,270260,63605244297609,63605234538963,63605271944900,63605233750734,
+0,15007220,63605222930849,63605222930849,0,63605223578234,63605223579327,63605230283546,63605230435161,63605272930315,63605223575161,16670534,16666666,63605230543129,63605234731306,63605236515265,63605252428234,63605262903129,9725157,327188,63605262903129,63605253362192,63605288616723,63605252428234,
+0,15007227,63605239605115,63605239605115,0,63605240383546,63605240384223,63605247359223,63605247557556,63605289600849,63605240380265,16670800,16666666,63605247675317,63605253588911,63605255430525,63605269497036,63605280199327,6922135,422969,63605280199327,63605270620473,63605305286774,63605269497036,
+0,15007234,63605256278969,63605256278969,0,63605257006098,63605257006515,63605265417713,63605265610942,63605306271649,63605257003390,16671050,16666666,63605265758077,63605270850265,63605273112452,63605286474900,63605297120786,5163958,368646,63605297120786,63605287700786,63605321957452,63605286474900,
+0,15007241,63605272952909,63605272952909,0,63605273901931,63605273902504,63605285226879,63605285437869,63605322942699,63605273899379,16671255,16666666,63605285591359,63605287938702,63605290134171,63605303027765,63605313705109,4794792,436927,63605313705109,63605304226463,63605338627087,63605303027765,
+0,15007248,63605289626224,63605289626224,0,63605290444223,63605290444796,63605300082140,63605300266931,63605339613954,63605290441254,16671405,16666666,63605300817452,63605304457661,63605306399640,63605318237556,63605329517400,5085573,376510,63605329517400,63605319315734,63605355298233,63605318237556,
+0,15007255,63605306298944,63605306298944,0,63605307056150,63605307057140,63605317569848,63605317754327,63605356285359,63605307052348,16671536,16666666,63605317880681,63605319554327,63605321836723,63605341139379,63605351540577,14222708,279948,63605351540577,63605341922296,63605371967713,63605341139379,
+0,15007262,63605322971577,63605322971577,0,63605324872817,63605324874119,63605338677088,63605338829015,63605372956895,63605324868077,16671547,16666666,63605338937817,63605342112661,63605343708129,63605352688234,63605362909223,1677917,268438,63605362909223,63605353435994,63605388636619,63605352688234,
+0,15007269,63605339642890,63605339642890,0,63605344516150,63605344517036,63605350399275,63605350545473,63605389628442,63605344512400,16671477,16666666,63605350651306,63605353623338,63605354520317,63605365350265,63605375718650,6684531,267448,63605375718650,63605366050734,63605405307556,63605365350265,
+0,15007276,63605356313320,63605356313320,0,63605356859119,63605356859796,63605361613859,63605361744484,63605406299919,63605356855421,16671391,16666666,63605361839171,63605366210786,63605367147869,63605383926775,63605394472973,11859948,235625,63605394472973,63605384804431,63605421977139,63605383926775,
+0,15007283,63605372983419,63605372983419,0,63605373631411,63605373631931,63605378886515,63605379040838,63605422971310,63605373628754,16671289,16666666,63605379130681,63605384985161,63605386703286,63605401117817,63605411648494,7907656,298907,63605411648494,63605402023806,63605438643077,63605401117817,
+0,15007290,63605389653342,63605389653342,0,63605390340734,63605390341463,63605398774223,63605398955056,63605439642599,63605390337348,16671147,16666666,63605399091879,63605402241411,63605404244900,63605417395786,63605428040213,7075625,446458,63605428040213,63605418466515,63605455306931,63605417395786,
+0,15007297,63605406322680,63605406322680,0,63605406944223,63605406945109,63605413904431,63605414088077,63605456313746,63605406941202,16670962,16666666,63605414203546,63605418694171,63605420900161,63605435571306,63605446041775,8076198,371615,63605446041775,63605436640629,63605471980941,63605435571306,
+0,15007304,63605422991346,63605422991346,0,63605423691671,63605423692556,63605431746983,63605431906463,63605472984708,63605423687921,16670825,16666666,63605431987348,63605436878858,63605438980629,63605452631098,63605462938858,5864740,281458,63605462938858,63605453484431,63605488654171,63605452631098,
+0,15007311,63605439660492,63605439660492,0,63605441682817,63605441684119,63605453246775,63605453390213,63605489655533,63605441678858,16670704,16666666,63605453525733,63605453803233,63605455417348,63605466674483,63605476997765,5680000,288438,63605476997765,63605467519015,63605505324900,63605466674483,
+0,15007318,63605456329665,63605456329665,0,63605457043806,63605457044796,63605464657504,63605464827088,63605506326237,63605457040473,16670544,16666666,63605465051567,63605467713911,63605469489275,63605483546202,63605494952348,8772240,319323,63605494952348,63605484402608,63605521992660,63605483546202,
+0,15007325,63605472997971,63605472997971,0,63605473941515,63605473942608,63605484114171,63605484274796,63605522996781,63605473937869,16670335,16666666,63605484388129,63605484591567,63605486165317,63605504748390,63605515329379,8499895,246979,63605515329379,63605505508390,63605538665264,63605504748390,
+0,15007332,63605489665142,63605489665142,0,63605491019379,63605491020473,63605503978702,63605504232973,63605539667116,63605491010369,16670190,16666666,63605504342400,63605505690213,63605507310525,63605516684015,63605527705108,3560885,271042,63605527705108,63605517479536,63605555336723,63605516684015,
+0,15007339,63605506333356,63605506333356,0,63605507464275,63605507464588,63605513523077,63605513691879,63605556337306,63605507461723,16670076,16666666,63605513808598,63605517666879,63605519403806,63605533060786,63605544514379,8143854,282708,63605544514379,63605533883390,63605572010160,63605533060786,
+0,15007346,63605523002184,63605523002184,0,63605523589067,63605523589588,63605528359223,63605528484327,63605573007382,63605523586515,16669983,16666666,63605528581046,63605534079119,63605535198286,63605551035577,63605562146775,9320417,500208,63605562146775,63605552208911,63605588684483,63605551035577,
+0,15007353,63605539671263,63605539671263,0,63605540355525,63605540357713,63605547093650,63605547302713,63605589677365,63605540349067,16669887,16666666,63605547417192,63605552452504,63605554472244,63605569130786,63605579410994,7559271,311354,63605579410994,63605570067400,63605605357296,63605569130786,
+0,15007360,63605556340063,63605556340063,0,63605557106879,63605557107661,63605566201150,63605566416098,63605606347252,63605557103077,16669851,16666666,63605566541411,63605570303650,63605572590108,63605585913806,63605596342817,6362500,371354,63605596342817,63605586975838,63605622030420,63605585913806,
+0,15007367,63605573009726,63605573009726,0,63605573813286,63605573814483,63605582967036,63605583151254,63605623017103,63605573809952,16669840,16666666,63605583270317,63605587332088,63605589616879,63605599880369,63605610659744,4276198,306771,63605610659744,63605600967713,63605638700837,63605599880369,
+0,15007374,63605589679769,63605589679769,0,63605590235942,63605590236827,63605597993181,63605598155108,63605639686943,63605590232869,16669917,16666666,63605598268806,63605601172608,63605602622088,63605616612244,63605626932400,8275989,265573,63605626932400,63605617431827,63605655370785,63605616612244,
+0,15007381,63605606351031,63605606351031,0,63605606954848,63605606955994,63605614151515,63605614307296,63605656356860,63605606950577,16670032,16666666,63605614383963,63605617632452,63605618816046,63605632946879,63605643192765,9556563,261250,63605643192765,63605633666411,63605672040264,63605632946879,
+0,15007388,63605623023075,63605623023075,0,63605624835421,63605624836411,63605641223754,63605641381150,63605673026892,63605624830577,16670177,16666666,63605643924588,63605644142869,63605645806150,63605655229015,63605665814640,2040417,177344,63605665814640,63605656406619,63605688710421,63605655229015,
+0,15007395,63605639695653,63605639695653,0,63605646911515,63605646912400,63605651311515,63605651421254,63605689697069,63605646908390,16670376,16666666,63605651498390,63605656541983,63605657710629,63605663620108,63605674901775,2151719,219948,63605674901775,63605665897765,63605705380525,63605663620108,
+0,15007402,63605656369023,63605656369023,0,63605658145004,63605658145525,63605663081150,63605663184171,63605706367445,63605658143129,16670562,16666666,63605663253285,63605666053390,63605666947765,63605686767088,63605697302765,11913542,432968,63605697302765,63605687986931,63605722050264,63605686767088,
+0,15007409,63605673042238,63605673042238,0,63605674976254,63605674976983,63605682687088,63605682880004,63605723038007,63605674971879,16670737,16666666,63605682992088,63605688289119,63605690002556,63605701955942,63605712636515,5802604,366094,63605712636515,63605702917504,63605738721462,63605701955942,
+0,15007416,63605689715267,63605689715267,0,63605690421983,63605690422817,63605697711463,63605697880369,63605739708744,63605690419171,16670878,16666666,63605697992713,63605703124171,63605704511463,63605720943963,63605731711827,8441250,405416,63605731711827,63605722059952,63605755394899,63605720943963,
+0,15007423,63605706387829,63605706387829,0,63605707098650,63605707099431,63605715423181,63605715606931,63605756379622,63605707095004,16671020,16666666,63605715710160,63605722288025,63605723668025,63605739375838,63605749824952,5280781,448593,63605749824952,63605740500890,63605772061671,63605739375838,
+0,15007430,63605723060356,63605723060356,0,63605723852817,63605723853181,63605738417921,63605738594379,63605773050642,63605723850942,16671136,16666666,63605738716202,63605740813806,63605742796619,63605752506410,63605763116254,3197969,329948,63605763116254,63605753467088,63605788734691,63605752506410,
+0,15007437,63605739732562,63605739732562,0,63605742979640,63605742980525,63605750663858,63605750795421,63605789721778,63605742976567,16671213,16666666,63605750877140,63605753705213,63605755076879,63605768628077,63605779197973,6749166,340834,63605779197973,63605769630942,63605805410264,63605768628077,
+0,15007444,63605756404284,63605756404284,0,63605757161202,63605757161827,63605765439119,63605765554431,63605806392991,63605757156879,16671301,16666666,63605765629796,63605769858546,63605771204431,63605784787869,63605795184900,7375417,451510,63605795184900,63605785869483,63605822081410,63605784787869,
+0,15007451,63605773076168,63605773076168,0,63605773842973,63605773844067,63605782093546,63605782275056,63605823064292,63605773839119,16671410,16666666,63605782370369,63605786100629,63605788475056,63605815351046,63605826166150,7978385,373281,63605826166150,63605816443702,63605855423962,63605815351046,
+0,15007458,63605789748527,63605789748527,0,63605790429588,63605790430681,63605801850681,63605802007452,63605856428474,63605790425733,16671383,16666666,63605802916671,63605816656567,63605818910160,63605824945525,63605835189379,11719,289792,63605835189379,63605825851358,63605872092244,63605824945525,
+0,15007465,63605806419092,63605823090365,0,63605825693181,63605825693338,63605831723702,63605831852348,63605873099857,63605825689744,16671273,16666666,63605831949744,63605832240890,63605833641463,63605852470525,63605862727765,13679532,222240,63605862727765,63605853179379,63605888757503,63605852470525,
+0,15007473,63605839760354,63605839760354,0,63605840611671,63605840612348,63605846579327,63605846778598,63605889771130,63605840609275,16671265,16666666,63605846909952,63605853346202,63605854802035,63605867389587,63605877788337,7167135,325157,63605877788337,63605868265942,63605905427087,63605867389587,
+0,15007480,63605856431619,63605856431619,0,63605857253806,63605857254952,63605863775213,63605863922660,63605906442395,63605857250681,16671280,16666666,63605864065629,63605868448494,63605869514327,63605886501254,63605897033858,8980782,320000,63605897033858,63605887483858,63605922096983,63605886501254,
+0,15007487,63605873103197,63605873103197,0,63605873818858,63605873819483,63605884751775,63605885434796,63605923113675,63605873815890,16671285,16666666,63605885554952,63605887685681,63605889160733,63605901202869,63605911991046,6289739,298594,63605911991046,63605902102973,63605938765368,63605901202869,
+0,15007494,63605889774660,63605889774660,0,63605890581671,63605890582348,63605898728650,63605898902244,63605939784960,63605890577452,16671190,16666666,63605898994587,63605902307452,63605904337869,63605918824275,63605929340473,7194636,379167,63605929340473,63605919920473,63605955437660,63605918824275,
+0,15007501,63605906444706,63605906444706,0,63605907080629,63605907081775,63605914767608,63605914922348,63605956456150,63605907076775,16671027,16666666,63605915010942,63605920307296,63605921677192,63605934897087,63605945426358,7160417,358437,63605945426358,63605935874640,63605972107607,63605934897087,
+0,15007508,63605923113420,63605923113420,0,63605923758233,63605923759431,63605933368754,63605933524535,63605973127177,63605923753806,16670856,16666666,63605933621515,63605936550108,63605938079535,63605952486879,63605962902556,6981459,305000,63605962902556,63605953441254,63605988776722,63605952486879,
+0,15007515,63605939781941,63605939781941,0,63605940640421,63605940641306,63605949364640,63605949544796,63605989798033,63605940637244,16670711,16666666,63605949663598,63605953659379,63605955084379,63605977289952,63605987794848,7669062,269114,63605987794848,63605978287192,63606005450421,63605977289952,
+0,15007522,63605956450673,63605956450673,0,63605957104431,63605957105317,63605974597869,63605974769744,63606006468744,63605957101098,16670587,16666666,63605974875212,63605978492400,63605980489327,63605986680733,63605997035004,29739,272657,63605997035004,63605987652400,63606022121670,63605986680733,
+0,15007529,63605973119421,63605973119421,0,63605981265890,63605981266827,63605988893025,63605989020369,63606023139331,63605981261098,16670523,16666666,63605989126046,63605989350629,63605990701202,63606000774171,63606011398962,4857916,262813,63606011398962,63606001596723,63606038791514,63606000774171,
+0,15007536,63605989789005,63605989789005,0,63605990853858,63605990854431,63605997642192,63605997786515,63606039809854,63605990851983,16670491,16666666,63605997856410,63606001793337,63606002976150,63606018397296,63606028845265,9746667,292864,63606028845265,63606019293181,63606055460733,63606018397296,
+0,15007543,63606006458887,63606006458887,0,63606007139379,63606007140369,63606014469587,63606014612765,63606056480345,63606007136671,16670444,16666666,63606014684431,63606019495056,63606020806046,63606034968442,63606045341567,8401666,346093,63606045341567,63606035890994,63606072124535,63606034968442,
+0,15007550,63606023128496,63606023128496,0,63606023677765,63606023678337,63606031162140,63606031317452,63606073150789,63606023675629,16670437,16666666,63606031391358,63606036151306,63606037346202,63606051797765,63606061914223,8307135,225364,63606061914223,63606052517921,63606088790993,63606051797765,
+0,15007557,63606039798857,63606039798857,0,63606040749379,63606040750681,63606049294952,63606049422452,63606089821226,63606040744744,16670427,16666666,63606049510317,63606052685004,63606054071671,63606065200785,63606075685942,6336145,230781,63606075685942,63606065950629,63606105458753,63606065200785,
+0,15007564,63606056469266,63606056469266,0,63606057019379,63606057020369,63606062678181,63606062819483,63606106491653,63606057015317,16670402,16666666,63606062903285,63606066120994,63606067205942,63606082873025,63606093131879,9036771,296823,63606093131879,63606083753858,63606122125525,63606082873025,
+0,15007571,63606073139452,63606073139452,0,63606073646931,63606073647973,63606082847921,63606082992817,63606123162055,63606073643494,16670352,16666666,63606083071879,63606083969171,63606086067660,63606099485004,63606110409014,7908646,359635,63606110409014,63606100436983,63606138790316,63606099485004,
+0,15007578,63606089809250,63606089809250,0,63606090591775,63606090592504,63606098289796,63606098458077,63606139832407,63606090587973,16670204,16666666,63606098571827,63606100634692,63606102253077,63606115747660,63606126124431,7657760,377760,63606126124431,63606116805942,63606155460316,63606115747660,
+0,15007585,63606106477404,63606106477404,0,63606107007817,63606107008442,63606114412660,63606114576254,63606156502611,63606107004483,16670018,16666666,63606114682608,63606117017921,63606118920056,63606135956046,63606146078285,12512032,233021,63606146078285,63606137040942,63606172126618,63606135956046,
+0,15007592,63606123144812,63606123144812,0,63606124261619,63606124262348,63606131425733,63606131558285,63606173172629,63606124258129,16669851,16666666,63606131643442,63606137208494,63606138702400,63606149417400,63606159452817,7028958,197656,63606159452817,63606149990681,63606188794431,63606149417400,
+0,15007599,63606139812216,63606139812216,0,63606140576150,63606140576827,63606145543389,63606145637035,63606189842480,63606140573389,16669592,16666666,63606145705785,63606150109014,63606151014692,63606164410577,63606174617400,9122292,246302,63606174617400,63606165162348,63606205463649,63606164410577,
+0,15007606,63606156478381,63606156478381,0,63606157208962,63606157209483,63606162177192,63606162312556,63606206512072,63606157205994,16669310,16666666,63606162406671,63606165337400,63606166879275,63606183905994,63606194278598,11524062,369531,63606194278598,63606184929327,63606222132764,63606183905994,
+0,15007613,63606173143847,63606173143847,0,63606173736202,63606173736775,63606180441046,63606180593702,63606223181382,63606173732504,16669127,16666666,63606180682764,63606185153285,63606187067764,63606205324744,63606215820837,8061614,364011,63606215820837,63606206310629,63606238802503,63606205324744,
+0,15007620,63606189810405,63606189810405,0,63606190611202,63606190611983,63606205216619,63606205381098,63606239850509,63606190606931,16668931,16666666,63606205487973,63606206514535,63606208457921,63606216632296,63606226844639,2049688,300209,63606226844639,63606217491879,63606255470056,63606216632296,
+0,15007627,63606206476563,63606206476563,0,63606208725004,63606208725369,63606218162296,63606218303077,63606256519440,63606208722296,16668799,16666666,63606218418025,63606218633389,63606220399327,63606232638285,63606242702400,7459271,224583,63606242702400,63606233302973,63606272140524,63606232638285,
+0,15007634,63606223143304,63606223143304,0,63606223765577,63606223766306,63606235380421,63606235524483,63606273188239,63606223762973,16668673,16666666,63606235629900,63606236139275,63606240835681,63606252675733,63606262721254,2746094,209844,63606262721254,63606253352712,63606288811931,63606252675733,
+0,15007641,63606239810174,63606239810174,0,63606241535264,63606241535733,63606246440837,63606246560421,63606289856912,63606241533129,16668503,16666666,63606246912244,63606253513650,63606254962504,63606264940056,63606275282244,5537396,332083,63606275282244,63606265807087,63606305483597,63606264940056,
+0,15007648,63606256476642,63606256476642,0,63606256999327,63606257000160,63606261613754,63606261740160,63606306525415,63606256996254,16668359,16666666,63606261823389,63606265994952,63606267212504,63606284333962,63606294654171,10975782,251459,63606294654171,63606285185056,63606322153076,63606284333962,
+0,15007655,63606273143469,63606273143469,0,63606274451723,63606274452921,63606280668806,63606280812817,63606323193774,63606274446931,16668216,16666666,63606280929483,63606285368494,63606287025942,63606299484067,63606310423962,7021042,361719,63606310423962,63606300405681,63606338821046,63606299484067,
+0,15007662,63606289810191,63606289810191,0,63606290406202,63606290406827,63606296998806,63606297170629,63606339861990,63606290402296,16668094,16666666,63606297291931,63606300617712,63606301848546,63606316122035,63606326414587,8537812,273541,63606326414587,63606316956462,63606355489118,63606316122035,
+0,15007669,63606306477302,63606306477302,0,63606306967191,63606306968441,63606313400681,63606313554014,63606356530084,63606306963077,16668066,16666666,63606313630369,63606317160733,63606318993598,63606333951150,63606344115316,8955781,311042,63606344115316,63606334719744,63604271774171,63606333951150,
+0,15007676,63606323145638,63606323145638,0,63606324213806,63606324214796,63606332865108,63606333019171,63606373198150,63606324209848,16668100,16666666,63606333084014,63606334890733,63606336442296,63606348986879,63606359062400,7503490,259271,63606359062400,63606349718129,63604288446775,63606348986879,
+0,15007683,63606339814896,63606339814896,0,63606340524327,63606340525004,63606346557973,63606346916827,63606389866250,63606340522348,16668149,16666666,63606347015629,63606349908650,63606351706983,63606365467348,63606375429952,10391666,244532,63606375429952,63606366071619,63604305120265,63606365467348,
+0,15007690,63606356484376,63606356484376,0,63606356979119,63606356980108,63606366793754,63606366922087,63606406534399,63606356975264,16668262,16666666,63606366999796,63606367181983,63606368650837,63606380966879,63606390919952,8064792,213229,63606390919952,63606381610629,63604321792660,63606380966879,
+0,15007697,63606373154432,63606373154432,0,63606373611358,63606373612244,63606386584900,63606386708389,63606423202661,63606373607869,16668412,16666666,63606387113650,63606387289171,63606388674952,63606398338389,63606409050941,4330156,208489,63606409050941,63606399110525,63604338463859,63606398338389,
+0,15007704,63606389824829,63606389824829,0,63606390263806,63606390264587,63606395033233,63606395158025,63606439871073,63606390260785,16668590,16666666,63606395241098,63606399267400,63606400610108,63606413452348,63606423436775,9104844,207187,63606423436775,63606414147921,63604355135786,63606413452348,
+---PROFILEDATA---
+
+
+View hierarchy:
+
+  com.guiforge.bati.perf/com.guiforge.bati.MainActivity/android.view.ViewRootImpl@b2b2ee2
+  1690 views, 3008,66 kB of render nodes
+
+
+Total ViewRootImpl   : 1
+Total attached Views : 1690
+Total RenderNode     : 3008,66 kB (used) / 9282,66 kB (capacity)

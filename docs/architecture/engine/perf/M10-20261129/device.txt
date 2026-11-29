@@ -1,0 +1,10 @@
+milestone: M10
+serial: 0c7eca63
+model: Fairphone 6
+android: 16
+screen: 1116x2484, Physical density: 480
+app:  versionCode=21600 minSdk=26 targetSdk=36  versionName=2.16.0
+commit: 56c64d22b8a7e9306f6a49360dd285a17e985355
+clk_tck: 100
+date: 2026-11-29T22:40:21+01:00
+map: bati://dev-iso?nu=1&palier=12&ambiance=nuit&quality=rich (village level 12, light nuit, quality rich except the quality-<q> phases)

@@ -60,4 +60,36 @@ describe("tab leave guard", () => {
     interceptTabPress({ target: "home-key", preventDefault: jest.fn() }, tabs);
     expect(confirm).not.toHaveBeenCalled();
   });
+
+  // Seen on a release build: the Forge pushes the editor with `withAnchor`, into a copy of the tabs
+  // whose state holds only the editor's tab, and a press on another tab carries its name as target.
+  describe("in tabs whose state holds only the editor's tab (opened from the Forge)", () => {
+    const partial = {
+      getState: () => ({ index: 0, routes: [{ key: "adventures:0-2-0", name: "adventures" }] }),
+      navigate: mockNavigate,
+    };
+
+    it("another tab, named by its route, still asks and then goes there", async () => {
+      const skipRef = { current: false };
+      const confirm = jest.fn();
+      await renderHook(() => useTabLeaveGuard(true, skipRef, confirm));
+      const preventDefault = jest.fn();
+      interceptTabPress({ target: "quests", preventDefault }, partial);
+      expect(preventDefault).toHaveBeenCalled();
+      expect(confirm).toHaveBeenCalledTimes(1);
+      confirm.mock.calls[0][0]();
+      expect(mockNavigate).toHaveBeenCalledWith("quests");
+    });
+
+    it("the editor's own tab, by key or by name, is left alone", async () => {
+      const confirm = jest.fn();
+      await renderHook(() => useTabLeaveGuard(true, { current: false }, confirm));
+      for (const target of ["adventures:0-2-0", "adventures"]) {
+        const preventDefault = jest.fn();
+        interceptTabPress({ target, preventDefault }, partial);
+        expect(preventDefault).not.toHaveBeenCalled();
+      }
+      expect(confirm).not.toHaveBeenCalled();
+    });
+  });
 });

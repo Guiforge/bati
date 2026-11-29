@@ -42,6 +42,7 @@ jest.mock("@/db", () => ({
 const mockParams: { id?: string } = {};
 jest.mock("expo-router", () => ({
   useRouter: () => ({ back: jest.fn(), replace: jest.fn(), push: jest.fn() }),
+  useFocusEffect: (cb: () => void) => require("react").useEffect(cb, []),
   useLocalSearchParams: () => mockParams,
   useNavigation: () => ({ addListener: () => () => undefined, dispatch: jest.fn() }),
   usePreventRemove: () => () => undefined,

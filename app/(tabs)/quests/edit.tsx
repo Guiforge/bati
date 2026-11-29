@@ -1,5 +1,11 @@
 import { Image } from "expo-image";
-import { useLocalSearchParams, useNavigation, usePreventRemove, useRouter } from "expo-router";
+import {
+  useFocusEffect,
+  useLocalSearchParams,
+  useNavigation,
+  usePreventRemove,
+  useRouter,
+} from "expo-router";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import {
@@ -34,6 +40,7 @@ import {
   getQuestConfig,
   getQuestTemplateById,
   heroFirst,
+  isUserExercise,
   listExercises,
   pickableExercises,
   preferences,
@@ -105,7 +112,14 @@ const DEFAULT_ROUNDS = 3;
 const DEFAULT_REST = 30;
 const REST_STEP = 5;
 
-export default function QuestEditor() {
+/**
+ * The quest form, by two doors: the Quests tab (`/quests/edit`, any `id`) and the adventure
+ * editor's "New quest" row (`/quest-new`, `returnOnSave`). The second is a root route because a
+ * push into the tab would switch tabs and `popToTopOnBlur` would drop the adventure draft; it
+ * creates only, goes back instead of opening the quest, and leaves the tab-leave guard to the
+ * draft underneath (the guard holds one slot, and this form would overwrite it).
+ */
+export function QuestEditor({ returnOnSave = false }: { returnOnSave?: boolean }) {
   const router = useRouter();
   const insets = useSafeAreaInsets();
   const { t } = useTranslation();
@@ -113,10 +127,11 @@ export default function QuestEditor() {
 
   const params = useLocalSearchParams<{ id?: string | string[] }>();
   const questId = useMemo(() => {
+    if (returnOnSave) return null;
     const raw = Array.isArray(params.id) ? params.id[0] : params.id;
     const n = Number(raw);
     return raw != null && Number.isFinite(n) ? n : null;
-  }, [params.id]);
+  }, [params.id, returnOnSave]);
 
   const [exercises, setExercises] = useState<Exercise[]>([]);
   const [title, setTitle] = useState("");
@@ -187,7 +202,7 @@ export default function QuestEditor() {
     });
   });
 
-  useTabLeaveGuard(isDirty, skipGuardRef, (go) =>
+  useTabLeaveGuard(isDirty && !returnOnSave, skipGuardRef, (go) =>
     setDialog({
       title: t("quests.editor_discard_title"),
       body: t("quests.editor_discard_body"),
@@ -319,6 +334,26 @@ export default function QuestEditor() {
     ]);
   }, []);
 
+  // Back from the movement form with a new movement: it is added, since the hero made it for this
+  // quest. Exactly one of the hero's, live, that was not there when they left; reloaded only when
+  // armed, and only `exercises` is touched (the load effect would reset the whole form).
+  const exercisesBefore = useRef<ReadonlySet<number> | null>(null);
+  useFocusEffect(
+    useCallback(() => {
+      const known = exercisesBefore.current;
+      if (!known) return;
+      exercisesBefore.current = null;
+      listExercises()
+        .then((all) => {
+          setExercises(all);
+          const made = all.filter((e) => isUserExercise(e) && !e.retiredAt && !known.has(e.id));
+          const [only] = made;
+          if (made.length === 1 && only) addExercise(only);
+        })
+        .catch((error: unknown) => reportError("quest.editorExercises", error));
+    }, [addExercise]),
+  );
+
   const removeExercise = useCallback((uid: number) => {
     setPicked((prev) => prev.filter((p) => p.uid !== uid));
   }, []);
@@ -381,7 +416,8 @@ export default function QuestEditor() {
         // The edit used to vanish with no confirmation it persisted.
         success();
         showSuccess(t("quests.editor_saved"));
-        router.replace(`/quests/${id}` as never);
+        if (returnOnSave) router.back();
+        else router.replace(`/quests/${id}` as never);
         return;
       }
 
@@ -711,6 +747,20 @@ export default function QuestEditor() {
               title={t("quests.editor_add_exercise")}
               onPick={addExercise}
               pickAction={<Plus size={20} color="primaryText" strokeWidth={2.5} />}
+              header={
+                <AppButton
+                  testID="quest-new-exercise"
+                  variant="outline"
+                  icon={<Plus size={20} color="text" strokeWidth={2.5} />}
+                  onPress={() => {
+                    exercisesBefore.current = new Set(exercises.map((e) => e.id));
+                    setPickerOpen(false);
+                    router.push("/exercises/new" as never);
+                  }}
+                >
+                  {t("quests.editor_new_exercise")}
+                </AppButton>
+              }
               bottomInset={insets.bottom}
             />
           </YStack>
@@ -749,4 +799,8 @@ export default function QuestEditor() {
       />
     </YStack>
   );
+}
+
+export default function QuestEditorRoute() {
+  return <QuestEditor />;
 }

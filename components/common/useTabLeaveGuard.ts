@@ -23,12 +23,15 @@ export function interceptTabPress(
   e: { target?: string; preventDefault: () => void },
   tabs: TabsNav,
 ) {
-  if (!guard || guard.skipRef.current) return;
+  if (!guard || guard.skipRef.current || !e.target) return;
   const { index, routes } = tabs.getState();
   // The active tab's own press is a popToTop, and the editors' remove guard asks about that.
   if (e.target === routes[index]?.key) return;
-  const name = routes.find((r) => r.key === e.target)?.name;
-  if (!name) return;
+  // A screen pushed from the Forge (`withAnchor`) lands in a new copy of the tabs whose state holds
+  // only its own tab: a press on any other one carries the tab's name as its target, with no route
+  // behind it. Read as "no such tab", that let the dirty editor go without a question.
+  const name = routes.find((r) => r.key === e.target)?.name ?? e.target;
+  if (name === routes[index]?.name) return;
   e.preventDefault();
   const { skipRef, confirm } = guard;
   confirm(() => {

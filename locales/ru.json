@@ -346,6 +346,7 @@
     "editor_description": "История или описание",
     "editor_description_placeholder": "Строка о том, для чего это задание, или небольшая история.",
     "editor_add_exercise": "Добавить упражнение",
+    "editor_new_exercise": "Новое упражнение",
     "editor_added_count": "уже добавлено ({{count}})",
     "editor_search": "Поиск",
     "editor_no_results": "Ничего не найдено.",
@@ -583,7 +584,8 @@
     "import_running": "Прохождение уже идёт, поэтому это приключение придёт рядом.",
     "import_confirm": "Добавить к моим приключениям",
     "import_confirm_update": "Обновить моё приключение",
-    "editor_new_boss": "Новый босс"
+    "editor_new_boss": "Новый босс",
+    "editor_new_quest": "Новое задание"
   },
   "boss": {
     "hp": "HP",

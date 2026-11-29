@@ -25,6 +25,8 @@ type Props = {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   onPick: (quest: QuestTemplate) => void;
+  /** The "New quest" row: the editor notes what exists and opens the quest form. */
+  onCreate: () => void;
   bottomInset: number;
 };
 
@@ -43,6 +45,7 @@ export function QuestPickerSheet({
   open,
   onOpenChange,
   onPick,
+  onCreate,
   bottomInset,
 }: Props) {
   const { t } = useTranslation();
@@ -116,6 +119,18 @@ export function QuestPickerSheet({
             borderColor="borderStrong"
             color="text"
           />
+          {/* Fixed above the list, so a search with no result still offers it. */}
+          <AppButton
+            testID="quest-picker-new"
+            variant="outline"
+            icon={<Plus size={20} color="text" strokeWidth={2.5} />}
+            onPress={() => {
+              close();
+              onCreate();
+            }}
+          >
+            {t("adventures.editor_new_quest")}
+          </AppButton>
         </YStack>
 
         <TamaguiScrollView

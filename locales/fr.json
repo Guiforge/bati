@@ -266,7 +266,8 @@
     "import_running": "Une partie de cette aventure est en cours : celle-ci arrive à côté.",
     "import_confirm": "Ajouter à mes aventures",
     "import_confirm_update": "Mettre mon aventure à jour",
-    "editor_new_boss": "Nouveau boss"
+    "editor_new_boss": "Nouveau boss",
+    "editor_new_quest": "Nouvelle quête"
   },
   "avatars": {
     "archer": "Archer",
@@ -964,6 +965,7 @@
     "details_title": "Quête",
     "edit_quest": "Modifier la quête",
     "editor_add_exercise": "Ajouter un exercice",
+    "editor_new_exercise": "Nouvel exercice",
     "editor_added_count": "déjà ajouté ({{count}})",
     "editor_delete": "Supprimer",
     "editor_delete_body": "C'est irréversible.",

@@ -5,7 +5,7 @@ route: /adventures/edit
 status: active
 updated: 2026-10-21
 related: [adventures.md, adventure-details.md, ../gameplay/adventures.md]
-sources: [app/(tabs)/adventures/edit.tsx, components/adventures/QuestPickerSheet.tsx, db/heroAdventures.ts]
+sources: [app/(tabs)/adventures/edit.tsx, app/quest-new.tsx, components/adventures/QuestPickerSheet.tsx, db/heroAdventures.ts]
 ---
 
 # Adventure Editor (`/adventures/edit`, `?id=` to edit)
@@ -58,4 +58,11 @@ Write an adventure out of quests the hero already has or has written. One scroll
   says so); the words, the name and the cover still change. A step whose quest is gone leaves the form when it is reopened, and
   saving repairs the adventure.
 - Everything is free: no quota, no lock, no offer.
+- **New quest, without leaving**: the picker's first row, fixed above the list (so a search with no
+  match still offers it), opens `/quest-new`. That is a root route rendering the quest editor with
+  `returnOnSave`; a push into `/quests/edit` would switch tabs, and `popToTopOnBlur` would drop this
+  draft without asking. The editor notes the quest ids at the press. Coming back (`useFocusEffect`, armed
+  once, stable deps only) it reloads the catalogue and adds a step only if exactly one quest of the
+  hero's is new; a sync or an import that landed meanwhile is never chosen. `/quest-new` holds no
+  tab-leave guard (the guard has one slot), so this draft keeps its own.
 - The dirty-form guard asks before leaving, as the quest editor does.

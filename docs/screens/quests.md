@@ -55,6 +55,18 @@ Selecting a quest takes you to **[Quest Details](quest-details.md)** to review a
 
 The current gallery implementation uses tokenized dark cards and lighter thumbnail borders to reduce the old high-contrast gallery look.
 
+## Quest editor (`/quests/edit`, `?id=` to edit, and `/quest-new`)
+
+`QuestEditor` (`app/(tabs)/quests/edit.tsx`) is one screen by two doors. The tab door is the Forge's
+and the gallery's; `/quest-new` (`app/quest-new.tsx`) is the adventure editor's "New quest" row. The
+second passes `returnOnSave`: it creates only (`id` is ignored), goes back after saving instead of
+opening the quest, and arms no tab-leave guard, so the adventure draft underneath keeps its own.
+
+The movement picker has a "New exercise" row in its `header` slot, from this editor only (the quest
+detail and the session swap do not pass one). It closes the sheet and opens `/exercises/new`, a root
+route. On return the editor reloads the exercises, touching nothing else of the form, and adds the
+movement only if exactly one live exercise of the hero's is new.
+
 ## Receiving a file (`/quest-import`)
 
 One screen for both kinds of file (`app/quest-import.tsx`). It reads the file once and looks at `kind`: a

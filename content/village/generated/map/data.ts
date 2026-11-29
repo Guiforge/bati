@@ -4561,6 +4561,8 @@ export const map: MapContent = {
           [-4, -2],
           [-4, -1],
           [-4, 0],
+          [-1, 0],
+          [-1, 1],
         ],
         from: 5,
         walkTarget: false,

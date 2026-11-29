@@ -1,0 +1,20 @@
+11-29 21:26:48.349  2450  2530 I ActivityManager: Start proc 8289:com.guiforge.bati.perf/u0a270 for next-top-activity {com.guiforge.bati.perf/com.guiforge.bati.MainActivity}
+11-29 21:26:48.896  8289  8316 E ReactNativeJS: [bati-perf] mount 59638636.937976
+11-29 21:26:48.900  8289  8316 E ReactNativeJS: [bati-perf] content 59638640.187663
+11-29 21:26:48.900  8289  8317 E unknown:ReactNative: console.error: [bati-perf] mount 59638636.937976, stack:
+11-29 21:26:48.901  8289  8317 E unknown:ReactNative: console.error: [bati-perf] content 59638640.187663, stack:
+11-29 21:26:49.076  8289  8316 E ReactNativeJS: [bati-perf] compose 59638816.267195
+11-29 21:26:49.077  8289  8317 E unknown:ReactNative: console.error: [bati-perf] compose 59638816.267195, stack:
+11-29 21:26:49.192  8289  8316 E ReactNativeJS: [bati-perf] first commit 59638932.941622
+11-29 21:26:49.196  8289  8317 E unknown:ReactNative: console.error: [bati-perf] first commit 59638932.941622, stack:
+11-29 21:26:49.197  8289  8316 E ReactNativeJS: [bati-perf] level 1 59638938.071517
+11-29 21:26:49.201  8289  8317 E unknown:ReactNative: console.error: [bati-perf] level 1 59638938.071517, stack:
+11-29 21:26:49.400  8289  8316 E ReactNativeJS: [bati-perf] level 0 59639140.527299
+11-29 21:26:49.405  8289  8317 E unknown:ReactNative: console.error: [bati-perf] level 0 59639140.527299, stack:
+11-29 21:26:49.661  2450  2506 I ActivityTaskManager: Displayed com.guiforge.bati.perf/com.guiforge.bati.MainActivity for user 0: +1s338ms
+11-29 21:26:50.011  8289  8316 E ReactNativeJS: [bati-perf] ground loaded 59639751.663132
+11-29 21:26:50.015  8289  8317 E unknown:ReactNative: console.error: [bati-perf] ground loaded 59639751.663132, stack:
+11-29 21:26:50.269  8289  8316 E ReactNativeJS: [bati-perf] plan 59640009.578913
+11-29 21:26:50.271  8289  8316 E ReactNativeJS: [bati-perf] ready 59640011.376309
+11-29 21:26:50.273  8289  8317 E unknown:ReactNative: console.error: [bati-perf] plan 59640009.578913, stack:
+11-29 21:26:50.275  8289  8317 E unknown:ReactNative: console.error: [bati-perf] ready 59640011.376309, stack:

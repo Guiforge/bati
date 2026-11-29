@@ -43,6 +43,22 @@ const GROUND_KINDS: readonly string[] = [
   "terrain",
 ];
 
+/**
+ * PLAN 1.2: the share of the decode a world tile (`terrain_<row><col>`) takes, linear: the outer ring (rows 0 and 3)
+ * and the night take less than the inner day tiles, which sit about 1:1 on the phone at the opening zoom. 1 when
+ * layout.json has no `zoom.worldDecode` (or the generated index predates it).
+ */
+export function worldScale(
+  visual: string,
+  light: "day" | "night",
+  cfg: { outer: number; inner: number; innerNight: number } | undefined,
+): number {
+  const row = /^terrain_(\d)/.exec(visual)?.[1];
+  if (!cfg || row === undefined) return 1;
+  if (row === "0" || row === "3") return cfg.outer;
+  return light === "night" ? cfg.innerNight : cfg.inner;
+}
+
 /** Decode px: layout dp x min(density, cap) x factor, both sides shrunk by one ratio to fit inside the source. */
 export function decodeSize(
   layoutDp: Size,
@@ -88,6 +104,7 @@ export function imageHosts(scene: Scene, content: Content, light: "day" | "night
     for (const p of e.slot)
       if (partCost(p).images > 0) out.push(hostOf(e, p.part === "body" ? body(e) : undefined));
     // shortcut: a kind with no painting in content (district pieces, water ribbon, hedge, field, statue) has a null source and decodes uncapped; upgrade when content paints them or G5 draws them.
+    // shortcut: terrain (the world tiles) has images 0 in KIND_COSTS, so rung 0 neither counts them nor applies worldScale; upgrade at PLAN.md 1.7, when the budget counts what the phone counts.
     if (KIND_COSTS[e.kind].images > 0) out.push(hostOf(e, body(e)));
   }
   return out;

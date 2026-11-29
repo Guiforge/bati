@@ -4531,6 +4531,7 @@ export const map: MapContent = {
       openingLift: [0, 0, 0, 0, 0, 0, 0, 0, 0, 73, 73, 73],
       openingSpan: [291, 342, 402, 472, 477, 518, 562, 562, 578, 578, 578, 578],
       steps: [0.6, 1, 1.75, 2.667],
+      worldDecode: { inner: 0.7, innerNight: 0.5, outer: 0.5 },
     },
   },
   places: {

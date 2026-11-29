@@ -19,6 +19,7 @@ const ZOOM = {
   steps: [0.6, 1, 1.75, 2.667],
   decode: [0.636, 1.06, 1.75, 2.2],
   hysteresis: 0.06,
+  worldDecode: { outer: 0.5, inner: 0.7, innerNight: 0.5 }, // perf plan 1.2, DECISIONS rows 2 and 7: world tiles decoded smaller
 };
 const withZoom = (zoom: unknown) => ({ ...(fixture("layout.json") as object), zoom });
 

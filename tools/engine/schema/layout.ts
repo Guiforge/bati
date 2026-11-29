@@ -90,6 +90,14 @@ const definition = z
       /** Decor the opening frames whole like a building, and the cover check counts as a trophy (G8L-26: the monument). */
       landmarks: z.array(z.string().min(1)).optional(),
       groundPxPerDp: z.int().positive(),
+      /** PLAN 1.2: the share of the zoom decode the 12 world tiles take, linear; absent: 1 each (decode.ts worldScale). */
+      worldDecode: z
+        .strictObject({
+          outer: z.number().positive().lte(1),
+          inner: z.number().positive().lte(1),
+          innerNight: z.number().positive().lte(1),
+        })
+        .optional(),
     }),
     districts: z.strictObject({
       total: perLevel,

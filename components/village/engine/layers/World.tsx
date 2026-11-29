@@ -3,7 +3,7 @@ import { useContext } from "react";
 import { PixelRatio, View } from "react-native";
 import type { Rect } from "@/src/engine/core/projection";
 import { worldLayer } from "@/src/engine/scene/compose";
-import { decodeSize } from "@/src/engine/scene/decode";
+import { decodeSize, worldScale } from "@/src/engine/scene/decode";
 import type { SceneInput } from "@/src/engine/scene/types";
 import { reportError } from "@/src/reportError";
 import { floorColour } from "../colour";
@@ -43,7 +43,8 @@ export function World({ input, cover }: { input: SceneInput; cover: Rect }) {
           { w: art.w, h: art.h },
           PixelRatio.get(),
           openDecodeCap(),
-          content.mapMeta.zoom.decode[rest] ?? 1,
+          (content.mapMeta.zoom.decode[rest] ?? 1) *
+            worldScale(e.slot[0]?.visual ?? "", light, content.mapMeta.zoom.worldDecode),
         );
         return (
           <Image

@@ -17,6 +17,7 @@ import { resetVillageRuntime } from "@/components/village/engine/runtime/village
 import { VillageMap } from "@/components/village/engine/VillageMap";
 import type { WavePlan } from "@/src/engine/behaviour/plan";
 import { frameScene, openingBox, zoomLevelOf } from "@/src/engine/core/camera";
+import { grown, intersects, viewRect } from "@/src/engine/core/reach";
 import { ambiance } from "@/src/engine/lighting/ambiance";
 import { bodyVisualOf } from "@/src/engine/scene/art";
 import { budget } from "@/src/engine/scene/budget";
@@ -618,15 +619,22 @@ describe.each(CASES)("render audit, level %i %s", (n, light) => {
     expect(hosts.map((h) => h.props.testID)).toEqual(
       tiles.map((_t, k) => `ground:ground.raster@${k},0`),
     );
+    // DECISIONS row 13: at rest level 2 and up, a tile outside the rest view grown by an eighth decodes at level 1
+    const level = restLevel(m);
+    const view = grown(
+      viewRect(frameScene(openingBox(m.scene), AREA, content.mapMeta.zoom), AREA),
+      0.125,
+    );
     hosts.forEach((h, k) => {
       const t = tiles[k];
       assert(t);
+      const far = level >= 2 && !intersects(t.rect, view);
       const want = decodeSize(
         { w: t.rect.w, h: t.rect.h },
         { w: t.size[0], h: t.size[1] },
         PixelRatio.get(),
         null,
-        content.mapMeta.zoom.decode[restLevel(m)] ?? 1,
+        content.mapMeta.zoom.decode[far ? 1 : level] ?? 1,
       );
       expect(h.props.source).toEqual([{ uri: uriOf(t.source), width: want.w, height: want.h }]);
       expect(h.props.contentFit).toBe("contain");

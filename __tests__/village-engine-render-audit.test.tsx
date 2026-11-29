@@ -890,3 +890,34 @@ describe.each(CASES)(
       });
   },
 );
+
+// Perf plan 4.2 (DECISIONS row 17): which hosts make the map's views, by host type and by entity
+// kind, so phase 4 can aim at the largest group without a phone dump. An expo-image host is three
+// Android views (ExpoImageViewWrapper and its two inner image views). PRINT_HOSTS=1 writes the table.
+describe("host breakdown", () => {
+  test("level 12, night, rich: every host counted once, by type and by kind", async () => {
+    const m = await measure(12, "night");
+    const kindOf = (h: Host) => {
+      const id = typeof h.props.testID === "string" ? h.props.testID : "";
+      const k = /^([a-zA-Z]+)[:-]/.exec(id)?.[1];
+      return k ?? (id ? id : "(no testID)");
+    };
+    const count = (key: (h: Host) => string) => {
+      const by = new Map<string, number>();
+      for (const h of m.hosts) by.set(key(h), (by.get(key(h)) ?? 0) + 1);
+      return [...by].sort((a, b) => b[1] - a[1]);
+    };
+    const byType = count((h) => h.type);
+    const byKind = count(kindOf);
+    expect(byType.reduce((s, [, n]) => s + n, 0)).toBe(m.hosts.length);
+    expect(byKind.reduce((s, [, n]) => s + n, 0)).toBe(m.hosts.length);
+    if (process.env.PRINT_HOSTS === "1") {
+      const images = byType.find(([t]) => t === IMAGE)?.[1] ?? 0;
+      const native = m.hosts.length + 2 * images;
+      const rows = (r: [string, number][]) => r.map(([k, n]) => `| ${k} | ${n} |`).join("\n");
+      process.stdout.write(
+        `\n# Map hosts, level 12, night, rich (jest)\n\n${m.hosts.length} React hosts; with each expo-image host counted as 3 Android views, about ${native} native views (the phone counts 1 694 for the whole app).\n\n| type | hosts |\n| --- | --- |\n${rows(byType)}\n\n| kind (testID prefix) | hosts |\n| --- | --- |\n${rows(byKind.slice(0, 40))}\n`,
+      );
+    }
+  });
+});

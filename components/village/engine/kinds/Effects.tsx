@@ -1,6 +1,6 @@
 import { Image } from "expo-image";
 import { useContext } from "react";
-import { StyleSheet, View } from "react-native";
+import { PixelRatio, StyleSheet, View } from "react-native";
 import Animated, { type SharedValue, useAnimatedStyle } from "react-native-reanimated";
 import { rawColors } from "@/constants/rawColors";
 import {
@@ -28,9 +28,10 @@ import {
   SHEET_CELLS,
   seedOf,
 } from "@/src/engine/effects/motion";
+import { decodeSize } from "@/src/engine/scene/decode";
 import type { EffectCandidate, Entity } from "@/src/engine/scene/types";
 import * as content from "../content";
-import { type Painting, uriOf } from "./art";
+import { openDecodeCap, type Painting, RestLevelContext, uriOf } from "./art";
 import { disc } from "./disc";
 import { DoorsContext } from "./doors";
 
@@ -79,6 +80,18 @@ function sheetArt(id: string, light: "day" | "night"): Painting | undefined {
   return sheet?.[light] as Painting | undefined;
 }
 
+/** An effect painting's source at the decode size the other hosts use: without width and height expo-image decodes at view size, past what the zoom level needs. */
+function sourceOf(art: Painting, layout: { w: number; h: number }, level: number) {
+  const size = decodeSize(
+    layout,
+    art,
+    PixelRatio.get(),
+    openDecodeCap(),
+    content.mapMeta.zoom.decode[level] ?? 1,
+  );
+  return { uri: uriOf(art.src), width: size.w, height: size.h };
+}
+
 /** One painted cell of a 4 x 2 sheet in a square of `size` dp: a clip and the whole sheet behind it, still. */
 function Cell({
   art,
@@ -97,6 +110,7 @@ function Cell({
   opacity: number;
   id: string;
 }) {
+  const level = useContext(RestLevelContext);
   return (
     <View
       testID={id}
@@ -111,7 +125,7 @@ function Cell({
       }}
     >
       <Image
-        source={{ uri: uriOf(art.src) }}
+        source={sourceOf(art, { w: size * SHEET_CELLS.columns, h: size * SHEET_CELLS.rows }, level)}
         contentFit="contain"
         transition={0}
         style={{
@@ -145,6 +159,7 @@ function Flame({
   pose: Pose;
   t: SharedValue<number>;
 }) {
+  const level = useContext(RestLevelContext);
   const seed = seedOf(c.id);
   const style = useAnimatedStyle(() => {
     const f = flameCell(t.get(), seed);
@@ -194,7 +209,11 @@ function Flame({
           ]}
         >
           <Image
-            source={{ uri: uriOf(art.src) }}
+            source={sourceOf(
+              art,
+              { w: size * SHEET_CELLS.columns, h: size * SHEET_CELLS.rows },
+              level,
+            )}
             contentFit="contain"
             transition={0}
             style={{ width: size * SHEET_CELLS.columns, height: size * SHEET_CELLS.rows }}
@@ -304,10 +323,11 @@ function partBox(part: RigPreset["parts"][number]) {
   } as const;
 }
 
-function PartImage({ art }: { art: Painting }) {
+function PartImage({ art, size }: { art: Painting; size: number }) {
+  const level = useContext(RestLevelContext);
   return (
     <Image
-      source={{ uri: uriOf(art.src) }}
+      source={sourceOf(art, { w: size, h: size }, level)}
       contentFit="contain"
       transition={0}
       style={StyleSheet.absoluteFill}
@@ -346,7 +366,7 @@ function MovingPart({
   if (!part) return null;
   return (
     <Animated.View testID={id} pointerEvents="none" style={[partBox(part), style]}>
-      <PartImage art={art} />
+      <PartImage art={art} size={part.px * RIG_K} />
     </Animated.View>
   );
 }
@@ -438,7 +458,7 @@ function Rig({
           <MovingPart key={id} id={id} parts={preset.parts} k={k} art={art} seed={seed} t={t} />
         ) : (
           <View key={id} testID={id} style={partBox(part)}>
-            <PartImage art={art} />
+            <PartImage art={art} size={part.px * RIG_K} />
           </View>
         );
       })}

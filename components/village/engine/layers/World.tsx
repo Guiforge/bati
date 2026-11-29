@@ -8,7 +8,7 @@ import type { SceneInput } from "@/src/engine/scene/types";
 import { reportError } from "@/src/reportError";
 import { floorColour } from "../colour";
 import * as content from "../content";
-import { RestLevelContext, uriOf } from "../kinds/art";
+import { openDecodeCap, RestLevelContext, uriOf } from "../kinds/art";
 
 type Painting = { src: number; w: number; h: number };
 
@@ -42,7 +42,7 @@ export function World({ input, cover }: { input: SceneInput; cover: Rect }) {
           e.pose,
           { w: art.w, h: art.h },
           PixelRatio.get(),
-          null,
+          openDecodeCap(),
           content.mapMeta.zoom.decode[rest] ?? 1,
         );
         return (

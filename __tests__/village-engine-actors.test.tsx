@@ -416,7 +416,8 @@ describe("re-rendering", () => {
   });
 });
 
-const LIFE = content.mapMeta.quality.rich.lifeAfterTouchMs;
+// 60 s, not the rich 180 s: the longest period in play is the 15 s wave; the real 180 s is covered by village-engine-clock
+const LIFE = 60000;
 const advance = (ms: number) => act(() => jest.advanceTimersByTime(ms));
 
 describe("a clock that stops mid-wave", () => {
@@ -442,6 +443,7 @@ describe("a clock that stops mid-wave", () => {
   });
 
   test("a life extended by a touch ends off a wave boundary and leaves no commit and no timer", async () => {
+    jest.replaceProperty(content.mapMeta.quality.rich, "lifeAfterTouchMs", LIFE);
     await render(<VillageMap input={input()} life={on} />);
     await settle();
     await advance(7300);

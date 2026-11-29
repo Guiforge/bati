@@ -330,6 +330,12 @@ const resetRuntime = () =>
 describe("hidden work per wave on a ready map", () => {
   beforeEach(resetRuntime);
 
+  // Nothing these tests check needs the rich 180 s life: the longest period in play is the 15 s wave. The real 180 s stays
+  // covered by village-engine-clock, engine-cli-life and the level-6 "one full life" tests.
+  const SHORT_LIFE = 60000;
+  const shortLife = () =>
+    jest.replaceProperty(content.mapMeta.quality.rich, "lifeAfterTouchMs", SHORT_LIFE);
+
   // Spies planWave (the real one runs) and returns the plans in order.
   const planned = (onPlan?: () => void) => {
     const plans: plan.WavePlan[] = [];
@@ -457,11 +463,12 @@ describe("hidden work per wave on a ready map", () => {
   }, 120000);
 
   test("a Profiler counts 0 commits after the life ends on a ready map", async () => {
+    shortLife();
     let commits = 0;
     await render(readyMap(() => commits++));
     await settleReady();
-    await run(LIFE + 1000, 1000, () => {});
-    expect(villageRuntime.t).toBe(LIFE);
+    await run(SHORT_LIFE + 1000, 1000, () => {});
+    expect(villageRuntime.t).toBe(SHORT_LIFE);
     const atEnd = commits;
     expect(atEnd).toBeGreaterThan(0);
     await advance(60000);
@@ -469,11 +476,12 @@ describe("hidden work per wave on a ready map", () => {
   }, 120000);
 
   test("planWave runs once per wave over a life: calls equal the distinct wave starts", async () => {
+    shortLife();
     const first = jest.spyOn(plan, "planWave");
     const again = jest.spyOn(plan, "replanWave");
     await render(readyMap());
     await settleReady();
-    await run(LIFE + 1000, 1000, () => {});
+    await run(SHORT_LIFE + 1000, 1000, () => {});
     const starts = [...first.mock.calls, ...again.mock.calls].map(([i]) => i.startMs);
     expect(new Set(starts).size).toBeGreaterThanOrEqual(2);
     expect(starts).toEqual([...new Set(starts)]);
@@ -484,6 +492,7 @@ describe("hidden work per wave on a ready map", () => {
   // preset's one shared recorder kept them all (30 MB a simulated second at level 6 rich) and ran these suites out of
   // memory. jest.setup.ts makes it a plain function: what it holds stays bounded, here 0, however long the life.
   test("the host style updates held after a life of waves are no more than after the first", async () => {
+    shortLife();
     const held = () => {
       const f = (View.prototype as { setNativeProps?: unknown }).setNativeProps;
       return jest.isMockFunction(f) ? f.mock.calls.length : 0;
@@ -493,19 +502,20 @@ describe("hidden work per wave on a ready map", () => {
     await settleReady();
     await run(16000, 1000, () => {});
     const afterOne = held();
-    await run(LIFE, 1000, () => {});
-    // most of a rich life's 12 waves (11 or 12 by where the first boundary falls after settleReady)
-    expect(plans.length).toBeGreaterThanOrEqual(10);
+    await run(SHORT_LIFE, 1000, () => {});
+    // most of a 60 s life's 4 waves (15 s each)
+    expect(plans.length).toBeGreaterThanOrEqual(4);
     expect(held()).toBeLessThanOrEqual(afterOne);
     expect(jest.getTimerCount()).toBe(0);
   }, 120000);
 
   test("composeScene stays at 1 call through the full waves of a ready map", async () => {
+    shortLife();
     const calls = jest.spyOn(compose, "composeScene");
     await render(readyMap());
     expect(calls).toHaveBeenCalledTimes(1);
     await settleReady();
-    await run(LIFE + 1000, 1000, () => {});
+    await run(SHORT_LIFE + 1000, 1000, () => {});
     expect(calls).toHaveBeenCalledTimes(1);
   }, 120000);
 

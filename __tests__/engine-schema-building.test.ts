@@ -43,6 +43,7 @@ const DEFAULTS = {
   anchors: [],
   banner: true,
   clanMark: null,
+  crowns: [], // the keep's crown entries (G8L-77 to 82): none by default
   district: null,
   effects: [],
   gag: { beats: [], slot: null },

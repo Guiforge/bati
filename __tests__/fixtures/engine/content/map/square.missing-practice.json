@@ -5,8 +5,8 @@
       "rough": "rough",
       "solid": "solid",
       "grand": "solid",
-      "legendary": "solid",
-      "mythic": "solid"
+      "legendary": "high",
+      "mythic": "high"
     },
     "pieces": {
       "rough": {
@@ -82,6 +82,44 @@
           "anchor": [256, 576],
           "day": "assets/images/village/iso/rempart/solid_run_gy.webp",
           "night": "assets/images/village/iso/rempart/solid_run_gy.nuit.webp",
+          "production": true
+        }
+      },
+      "high": {
+        "corner": {
+          "anchor": [256, 576],
+          "day": "assets/images/village/iso/rempart/high_corner.webp",
+          "night": "assets/images/village/iso/rempart/high_corner.nuit.webp",
+          "production": true
+        },
+        "end": {
+          "anchor": [256, 576],
+          "day": "assets/images/village/iso/rempart/high_end.webp",
+          "night": "assets/images/village/iso/rempart/high_end.nuit.webp",
+          "production": true
+        },
+        "end_mgx": {
+          "anchor": [256, 576],
+          "day": "assets/images/village/iso/rempart/high_end_mgx.webp",
+          "night": "assets/images/village/iso/rempart/high_end_mgx.nuit.webp",
+          "production": true
+        },
+        "end_pgy": {
+          "anchor": [256, 576],
+          "day": "assets/images/village/iso/rempart/high_end_pgy.webp",
+          "night": "assets/images/village/iso/rempart/high_end_pgy.nuit.webp",
+          "production": true
+        },
+        "run_gx": {
+          "anchor": [256, 576],
+          "day": "assets/images/village/iso/rempart/high_run_gx.webp",
+          "night": "assets/images/village/iso/rempart/high_run_gx.nuit.webp",
+          "production": true
+        },
+        "run_gy": {
+          "anchor": [256, 576],
+          "day": "assets/images/village/iso/rempart/high_run_gy.webp",
+          "night": "assets/images/village/iso/rempart/high_run_gy.nuit.webp",
           "production": true
         }
       }

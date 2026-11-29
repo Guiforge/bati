@@ -446,7 +446,7 @@ describe.each([
       await scene.findByText("Ready to evolve");
       await act(async () => last()?.onTap?.(tapOn("forge")));
       expect(scene.getByTestId("iso-bulle-nom").props.accessibilityLabel).toBe(
-        "Forge ready to evolve, rank 4",
+        "Forge ready to evolve, Rank 4 of 10",
       );
       expect(scene.queryByTestId("village-detail")).toBeNull();
       await fireEvent.press(scene.getByTestId("village-claim"));
@@ -545,7 +545,7 @@ describe.each([
         const write = jest.spyOn(village, "claimStage").mockResolvedValue({});
         const scene = await renderScene(true);
         const nom = await scene.findByTestId("iso-bulle-nom");
-        expect(nom.props.accessibilityLabel).toBe("Farm ready to evolve, rank 4");
+        expect(nom.props.accessibilityLabel).toBe("Farm ready to evolve, Rank 4 of 10");
         // Only the player's tap upgrades.
         expect(write).not.toHaveBeenCalled();
         expect(request()).toBeUndefined();
@@ -567,7 +567,7 @@ describe.each([
         jest.spyOn(village, "claimStage").mockResolvedValue({});
         const scene = await renderScene(true);
         expect((await scene.findByTestId("iso-bulle-nom")).props.accessibilityLabel).toBe(
-          "Forge ready to evolve, rank 4",
+          "Forge ready to evolve, Rank 4 of 10",
         );
       });
 
@@ -606,7 +606,7 @@ describe.each([
         });
         const scene = await renderScene(true);
         expect((await scene.findByTestId("iso-bulle-nom")).props.accessibilityLabel).toBe(
-          "Farm ready to evolve, rank 4",
+          "Farm ready to evolve, Rank 4 of 10",
         );
       });
 
@@ -1058,7 +1058,7 @@ describe.each([
     await fireEvent.press(rows[0] as (typeof rows)[number]);
     // Iso: the building's panel on the map, not the old sheet (text at 100 %, so the panel and not its sheet).
     expect(await scene.findByTestId("iso-panneau")).toBeTruthy();
-    expect(scene.getByTestId("iso-bulle-nom").props.accessibilityLabel).toBe("Forge, rank 1");
+    expect(scene.getByTestId("iso-bulle-nom").props.accessibilityLabel).toBe("Forge, Rank 1 of 10");
     expect(scene.queryByTestId("village-detail")).toBeNull();
     // No anchor from a list: the bottom dock, no halo.
     expect(scene.queryByTestId("iso-halo", { includeHiddenElements: true })).toBeNull();

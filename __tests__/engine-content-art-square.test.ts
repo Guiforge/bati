@@ -188,8 +188,8 @@ describe("square art in the node index", () => {
     expect(sq.rampart.owner).toBe("building:castle_wall");
     expect(sq.rampart.stretches).toEqual({
       grand: "solid",
-      legendary: "solid",
-      mythic: "solid",
+      legendary: "high", // G8L-77b: the high stretch for the two top stages
+      mythic: "high",
       rough: "rough",
       solid: "solid",
     });
@@ -202,18 +202,28 @@ describe("square art in the node index", () => {
   });
 
   test("each rampart stretch holds the six painted pieces, anchored at [256, 576]", () => {
-    expect(Object.keys(sq.rampart.pieces)).toEqual(["rough", "solid"]);
-    for (const set of ["rough", "solid"]) {
+    expect(Object.keys(sq.rampart.pieces)).toEqual(["high", "rough", "solid"]);
+    for (const set of ["rough", "solid", "high"]) {
       expect(Object.keys(sq.rampart.pieces[set] ?? {})).toEqual(PIECES);
       for (const p of PIECES)
         expect(sq.rampart.pieces[set]?.[p]).toEqual({
           anchor: [256, 576],
-          day: { key: `${I}/rempart/${set}_${p}.webp`, w: 512, h: 640 },
-          night: { key: `${I}/rempart/${set}_${p}.nuit.webp`, w: 512, h: 640 },
+          day: {
+            key: `content/village/generated/lit/rampart/${set}_${p}.jour.webp`,
+            w: 512,
+            h: 640,
+          },
+          night: {
+            key: `content/village/generated/lit/rampart/${set}_${p}.nuit.webp`,
+            w: 512,
+            h: 640,
+          },
           production: true,
         });
     }
-    expect(sq.rampart.pieces.rough?.corner?.day.key).toBe(`${I}/rempart/rough_corner.webp`);
+    expect(sq.rampart.pieces.rough?.corner?.day.key).toBe(
+      "content/village/generated/lit/rampart/rough_corner.jour.webp",
+    );
   });
 
   test("a statue is one painting per crest animal anchored at [130, 225]", () => {
@@ -295,6 +305,8 @@ describe("square art in the node index", () => {
 
 describe("app and dev indexes carry the square art", () => {
   const rel = (f: string) => `../../../${I}/${f}`;
+  // the rampart ships its toned copies under generated/lit (trophy-light), one name per light
+  const lit = (f: string) => `./lit/rampart/${f}`;
   const img = (anchor: [number, number], day: string, night: string, w: number, h: number) => ({
     anchor,
     day: { h, src: rel(day), w },
@@ -306,9 +318,11 @@ describe("app and dev indexes carry the square art", () => {
       const text = read(file);
       for (const e of EXPORTS) expect(text).toContain(`\nconst ${e} =`);
       const corner = at(exported(text, "rampart"), "pieces.rough.corner");
-      expect(corner).toEqual(
-        img([256, 576], "rempart/rough_corner.webp", "rempart/rough_corner.nuit.webp", 512, 640),
-      );
+      expect(corner).toEqual({
+        anchor: [256, 576],
+        day: { h: 640, src: lit("rough_corner.jour.webp"), w: 512 },
+        night: { h: 640, src: lit("rough_corner.nuit.webp"), w: 512 },
+      });
       expect(at(exported(text, "statue"), "animals.bear")).toEqual(
         img([130, 225], "pieces/statue_ours.webp", "pieces/statue_ours.webp", 259, 279),
       );
@@ -326,7 +340,7 @@ describe("app and dev indexes carry the square art", () => {
   test("an app image entry is {anchor, day, night} without production", () => {
     const app = exported(read("index.app.ts"), "rampart");
     expect(Object.keys(at(app, "pieces.solid") as object)).toEqual(PIECES);
-    expect(at(app, "pieces.solid.run_gx.day.src")).toBe(rel("rempart/solid_run_gx.webp"));
+    expect(at(app, "pieces.solid.run_gx.day.src")).toBe(lit("solid_run_gx.jour.webp"));
     expect(Object.keys(at(app, "pieces.solid.run_gx") as object)).toEqual([
       "anchor",
       "day",

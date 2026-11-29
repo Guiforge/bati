@@ -9,6 +9,7 @@ import { Text, XStack, YStack } from "tamagui";
 import { AppButton } from "@/components/common/AppButton";
 import { ScreenBackButton } from "@/components/common/ScreenBackButton";
 import * as content from "@/components/village/engine/content";
+import { villageRuntime } from "@/components/village/engine/runtime/villageRuntime";
 import { VillageMap } from "@/components/village/engine/VillageMap";
 import { ecrireDump } from "@/components/village/iso/dumpSprites";
 import { trainingOf } from "@/components/village/training";
@@ -34,6 +35,8 @@ import { bandAt, lightOf } from "@/src/village/light";
  * - `dump`: a name; writes the composed scene as ISO_DUMP lines once after mount.
  * - `hide`: comma list of LayerId to switch off, as `engine profile --without`; unknown names ignored with a dev warning.
  * - `quality`: `rich` (default), `standard` or `lite`.
+ * - `zoom`: a camera zoom, or `max` for the last zoom step; the map opens there, centred on the scene,
+ *   instead of the opening framing (perf.sh's pan-max: adb cannot pinch).
  */
 export type DevIsoParams = Partial<
   Record<
@@ -47,7 +50,8 @@ export type DevIsoParams = Partial<
     | "peint"
     | "dump"
     | "hide"
-    | "quality",
+    | "quality"
+    | "zoom",
     string
   >
 >;
@@ -136,6 +140,14 @@ function DevIso({ params }: { params: DevIsoParams }) {
     String(devSceneInput(params, { now, dayOnly: JOUR_SEUL }).village.villageLevel),
   );
   const input = devSceneInput({ ...params, palier: level }, { now, dayOnly: JOUR_SEUL });
+  // Seeded once before the map mounts: useCamera starts from villageRuntime.camera (clamped) when set.
+  useState(() => {
+    const steps = content.mapMeta.zoom.steps;
+    const zoom = params.zoom === "max" ? steps[steps.length - 1] : Number(params.zoom);
+    if (params.zoom === undefined || zoom === undefined || !(zoom > 0)) return;
+    const b = composeScene(input, content).bounds;
+    villageRuntime.camera = { zoom, x: b.x + b.w / 2, y: b.y + b.h / 2 };
+  });
   const hidden = (params.hide ?? "").split(",").filter(Boolean);
   // biome-ignore lint/correctness/useExhaustiveDependencies: `hidden` is derived from the param, which is the trigger.
   useEffect(() => {

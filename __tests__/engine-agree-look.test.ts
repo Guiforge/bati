@@ -76,17 +76,17 @@ const gap = (got: number[], want: Rgb): number =>
   Math.max(255 - (got[3] ?? 0), ...want.map((v, i) => Math.abs((got[i] ?? 0) - v)));
 
 describe("png's look: wash and vignette over the ground, as the app's ambiance layer", () => {
-  test("the day tokens are the wash isoJourLavis at 0.14 and the vignette isoJourVignette fading from isoJourVignetteNul", () => {
-    expect(view.wash).toEqual({ colour: "isoJourLavis", opacity: 0.14 });
+  test("the day tokens are the wash isoJourLavis at 0.04 and the vignette isoJourVignette fading from isoJourVignetteNul", () => {
+    expect(view.wash).toEqual({ colour: "isoJourLavis", opacity: 0.04 });
     expect(view.vignette).toEqual({ edge: "isoJourVignette", none: "isoJourVignetteNul" });
   });
 
   test("the canvas centre is the base under the wash alone: vignette 0 there, no rays entity", () => {
-    expect(gap(at(draw({}), 100, 100), over(BASE, "isoJourLavis", 0.14))).toBeLessThanOrEqual(1);
+    expect(gap(at(draw({}), 100, 100), over(BASE, "isoJourLavis", 0.04))).toBeLessThanOrEqual(1);
   });
 
   test("a corner is the base under the wash and the vignette's edge colour", () => {
-    const want = over(over(BASE, "isoJourLavis", 0.14), "isoJourVignette");
+    const want = over(over(BASE, "isoJourLavis", 0.04), "isoJourVignette");
     expect(gap(at(draw({}), 0, 0), want)).toBeLessThanOrEqual(1);
     expect(gap(at(draw({}), SIZE - 1, SIZE - 1), want)).toBeLessThanOrEqual(1);
   });
@@ -94,13 +94,13 @@ describe("png's look: wash and vignette over the ground, as the app's ambiance l
   test("a stray rays entity on the centre draws nothing: wash only (DECISIONS 2026-11-17, ruling 3)", () => {
     // the old band 1 was centred here (pose.x + 0.48 * 200 = 100); no band is drawn any more
     expect(
-      gap(at(draw({ rays: raysAt(4) }), 100, 100), over(BASE, "isoJourLavis", 0.14)),
+      gap(at(draw({ rays: raysAt(4) }), 100, 100), over(BASE, "isoJourLavis", 0.04)),
     ).toBeLessThanOrEqual(1);
   });
 
   test("with the rays entity far to the side, no band crosses the centre: wash only", () => {
     expect(
-      gap(at(draw({ rays: raysAt(-400) }), 100, 100), over(BASE, "isoJourLavis", 0.14)),
+      gap(at(draw({ rays: raysAt(-400) }), 100, 100), over(BASE, "isoJourLavis", 0.04)),
     ).toBeLessThanOrEqual(1);
   });
 
@@ -172,7 +172,8 @@ describe("png's day look: geometry", () => {
         slot: [{ part: "body", visual }],
         traits: {},
       }) as unknown as Entity;
-    const veil = body("ambiance:veil", "veil", "isoJourLavis");
+    // the veil covers the whole canvas, as the app's does: the look is laid on its pose, and a small veil puts the vignette's edge near the centre
+    const veil = { ...body("ambiance:veil", "veil", "isoJourLavis"), pose: frame };
     const pool = body("ambiance:pool", "pool", "isoRaisJour");
     const scene = {
       bounds: { x: 0, y: 0, w: SIZE, h: SIZE },
@@ -181,7 +182,7 @@ describe("png's day look: geometry", () => {
     const floor = { area: frame, colour: "#808080" };
     const r = drawScene({ light: "day", ground: [], floor, scene, ambiance: view }, () => null);
     // the pool is listed before the veil, yet drawn last: veil, wash (vignette is 0 at the centre), pool at 0.3
-    const want = over(over(over(BASE, "isoJourLavis"), "isoJourLavis", 0.14), "isoRaisJour", 0.3);
+    const want = over(over(over(BASE, "isoJourLavis"), "isoJourLavis", 0.04), "isoRaisJour", 0.3);
     expect(gap(at(r, 100, 100), want)).toBeLessThanOrEqual(1);
   });
 

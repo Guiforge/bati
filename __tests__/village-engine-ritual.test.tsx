@@ -137,8 +137,9 @@ describe("a building's ritual", () => {
 });
 
 describe("a level's ritual", () => {
-  const change = { from: 5, to: 6 };
-  const input = villageInput(6, "day", null, "standard", 1);
+  // G8L-33: the decor and district pieces of 5 to 6 are parked; the first change with a new piece is 6 to 7, the keep's crown
+  const change = { from: 6, to: 7 };
+  const input = villageInput(7, "day", null, "standard", 1);
   const mount = (o: { reducedMotion?: boolean; drawnLevel?: number; onSeen?: jest.Mock }) =>
     renderHook(
       (p: { drawnLevel: number }) =>
@@ -153,23 +154,23 @@ describe("a level's ritual", () => {
           shoot,
           onSeen: o.onSeen,
         }),
-      { initialProps: { drawnLevel: o.drawnLevel ?? 6 } },
+      { initialProps: { drawnLevel: o.drawnLevel ?? 7 } },
     );
   const hidden = (h: { result: { current: ReturnType<typeof useLevelRitual> } }) =>
     h.result.current.ritual?.t.get() === 0;
 
   test("holds the new pieces hidden until the new level is drawn, plays, and is seen once", async () => {
     const onSeen = jest.fn();
-    const h = await mount({ drawnLevel: 5, onSeen });
+    const h = await mount({ drawnLevel: 6, onSeen });
     expect(h.result.current.ritual?.starts.size).toBeGreaterThan(0);
     expect(hidden(h)).toBe(true);
     await advance(10000);
     expect(onSeen).not.toHaveBeenCalled();
-    await h.rerender({ drawnLevel: 6 });
+    await h.rerender({ drawnLevel: 7 });
     // the camera leads: its first move as soon as the new level is drawn
     await advance(10);
     expect(shoot).toHaveBeenCalled();
-    // only a building is named at the peak: this change's main piece is a district house (the app's ranks do not
+    // only a building is named at the peak: this change's main piece is the keep's crown (the app's ranks do not
     // move with the level, so a level adds decor; a building comes through Evolve), so no line shows
     let named = false;
     for (let t = 0; t < 7000; t += 100) {
@@ -178,7 +179,7 @@ describe("a level's ritual", () => {
     }
     expect(named).toBe(false);
     await advance(10000);
-    expect(onSeen.mock.calls).toEqual([[6]]);
+    expect(onSeen.mock.calls).toEqual([[7]]);
     expect(h.result.current.ritual).toBeNull();
     await advance(20000);
     expect(onSeen).toHaveBeenCalledTimes(1);
@@ -196,7 +197,7 @@ describe("a level's ritual", () => {
     const h = await mount({ onSeen });
     await advance(300);
     await act(() => h.result.current.skip());
-    expect(onSeen.mock.calls).toEqual([[6]]);
+    expect(onSeen.mock.calls).toEqual([[7]]);
     expect(h.result.current.ritual).toBeNull();
   });
 
@@ -207,7 +208,7 @@ describe("a level's ritual", () => {
     expect(starts.length).toBeGreaterThan(0);
     expect(starts.every((s) => s.kind === "fade" && s.delay === 0)).toBe(true);
     await advance(FADE_MS + 10);
-    expect(onSeen.mock.calls).toEqual([[6]]);
+    expect(onSeen.mock.calls).toEqual([[7]]);
   });
 });
 

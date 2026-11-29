@@ -19,12 +19,8 @@ import {
   type Teaser,
 } from "@/components/village/iso/buildingData";
 import { buildingStageFor, type StageRule, type VisualStage } from "@/constants/buildingStages";
-import { BATIMENT_MOTEUR } from "@/constants/isoPoc";
 
 export type { Marque };
-// Local builds only (constants/isoPoc.ts). Off, BatimentMoteur renders its layers and nothing else,
-// so the map is the one of today.
-export { BATIMENT_MOTEUR };
 
 const MARQUES: Partial<Record<VisualStage, Marque>> = {
   solid: "fanion",

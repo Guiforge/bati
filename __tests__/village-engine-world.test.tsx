@@ -3,9 +3,10 @@ import assert from "node:assert/strict";
 import { render, screen } from "@testing-library/react-native";
 import { Image, PixelRatio, StyleSheet } from "react-native";
 import * as content from "@/components/village/engine/content";
+import { openDecodeCap } from "@/components/village/engine/kinds/art";
 import { VillageMap } from "@/components/village/engine/VillageMap";
 import { composeScene } from "@/src/engine/scene/compose";
-import { decodeSize } from "@/src/engine/scene/decode";
+import { decodeSize, worldScale } from "@/src/engine/scene/decode";
 import { villageInput } from "@/tools/engine/scene-cmd";
 
 // the world art group is production: true since G8-04; the off case flags it false
@@ -74,8 +75,10 @@ describe("terrain hosts in the app", () => {
           { w: p.pose.width, h: p.pose.height },
           { w: art.w, h: art.h },
           PixelRatio.get(),
-          null,
-          content.mapMeta.zoom.decode[REST] ?? 1,
+          openDecodeCap(),
+          // the world tiles' own share (perf plan 1.2, zoom.worldDecode) on top of the rest level's factor
+          (content.mapMeta.zoom.decode[REST] ?? 1) *
+            worldScale(name, light, content.mapMeta.zoom.worldDecode),
         );
         const src = (h.props.source as Src[] | undefined)?.[0];
         expect(src?.uri).toBeTruthy();

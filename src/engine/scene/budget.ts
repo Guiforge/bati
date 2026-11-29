@@ -17,6 +17,7 @@ import {
   partCost,
   type RenderCost,
   shadowTiles,
+  svgBox,
   ZONE_EFFECT_KINDS,
 } from "./costs";
 import { type DecodeMb, decodeReport, imageHosts } from "./decode";
@@ -171,8 +172,11 @@ export function budget(
     perKind[e.kind] = k;
     add(total, c);
     add(k, c);
-    // shortcut: Svgs are sized by the entity pose, "tile" included. Upgrade when a ground entity spans more than 1024 px.
-    for (let i = 0; i < c.svgs.length; i++) svgPx.push(e.pose.w * e.pose.h * env.density ** 2);
+    // shortcut: a "tile" Svg is sized by the entity pose. Upgrade when a ground entity spans more than 1024 px.
+    for (const k of c.svgs) {
+      const b = svgBox(k, e.pose);
+      svgPx.push(b.w * b.h * env.density ** 2);
+    }
   };
   for (const e of entities) {
     for (const c of entityCosts(e, content, light)) count(e, c);

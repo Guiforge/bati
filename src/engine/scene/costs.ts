@@ -6,15 +6,31 @@ import { lightKindOf, particleLookOf } from "../effects/motion";
 import type { EffectKind } from "../effects/registry";
 import { GROUND_RASTER } from "./ground";
 import type { EntityKind, SLOT_PARTS } from "./kinds";
+import { PLAQUE, ticksReach } from "./overlay";
 import { ROAD_LOOK_PREFIX } from "./roads";
 import type { ShadowsOf } from "./shadows";
 import type { Content, EffectCandidate, Entity, Scene } from "./types";
+
+/**
+ * How an Svg of a row is sized against its entity's pose: "pose" and "tile" its box; a rank coin's own (Overlay.tsx):
+ * "shadow" its soft drop shadow (the disc's width, a flat ellipse tall), "disc" the rim (the disc's width square, a
+ * medal's pose also holds its stem), "ticks" the arc under it (ticksReach).
+ */
+export type SvgBox = "pose" | "tile" | "shadow" | "disc" | "ticks";
+export const svgBox = (kind: SvgBox, pose: { w: number; h: number }): { w: number; h: number } =>
+  kind === "shadow"
+    ? { w: pose.w, h: pose.w * 2 * PLAQUE.shadow.ry }
+    : kind === "disc"
+      ? { w: pose.w, h: pose.w }
+      : kind === "ticks"
+        ? { w: pose.w, h: ticksReach(pose.w) }
+        : pose;
 
 export type RenderCost = {
   hostViews: number;
   animatedHosts: number;
   fabricProps: number;
-  svgs: readonly ("pose" | "tile")[];
+  svgs: readonly SvgBox[];
   images: number;
   /** RNSVGPath hosts the row mounts. */
   paths: number;
@@ -184,11 +200,22 @@ export const MAP_FRAME_COST: RenderCost = cost(14, 1);
 export const GROUND_TILE_COST: RenderCost = cost(0, 0, ["tile"]);
 // The cloud layer's one animated drift wrapper.
 export const CLOUD_LAYER_COST: RenderCost = cost(1, 1);
+// The one animated host that holds every rank coin (Overlay.tsx `overlay/plaques`, its opacity follows the zoom): mounted while a plaque exists and no panel is open.
+export const PLAQUE_LAYER_COST: RenderCost = cost(1, 1);
+// G8L-53: a building's host is always an Animated.View (its tap pop), so selecting it never remounts its images. budget()
+// does not count it (KIND_COSTS.building stays a plain view, the quality ceilings were set without it; owner call, README 5.H): the render audit adds it.
+export const BUILDING_POP_COST: RenderCost = cost(0, 1);
 // A building's door glow: one view, one animated host (its scale), mounted for the wave.
 export const DOOR_GLOW_COST: RenderCost = cost(1, 1);
 // Hosts drawn at opacity below 1 (SPEC Mounting 7); every other row draws at 1.
-export const DIMMED_COSTS: Record<"wash", { views: number; images: number }> = {
+export const DIMMED_COSTS: Record<
+  "wash" | "plaques" | "ticks" | "nightContact",
+  { views: number; images: number }
+> = {
   wash: { views: 2, images: 0 },
+  ticks: { views: 1, images: 0 }, // a plaque's ticks View, gone while the coin is drawn under PLAQUE.ticks.min dp (ticksShown)
+  nightContact: { views: 1, images: 0 }, // a contact shadow's View by night (figureShadowAlpha), full by day
+  plaques: { views: 1, images: 0 }, // the coins' host, whose opacity ramps in from 0 at the level's opening zoom
 };
 
 // The claim overlay: a pin that bobs and pulses, a glow and a light column (G8L-57) that breathe, one animated host each.
@@ -198,7 +225,7 @@ export const OVERLAY_COSTS: Record<
 > = {
   hammer: cost(1, 1, ["pose"], 0, 4), // G8L-74: the vector teardrop (rim, body, two chevrons) in its animated host
   // G8L-74/90: the coin's host (its opacity follows the camera) and its soft shadow Svg; the Coin itself is coinCost
-  plaque: cost(1, 1, ["pose"]),
+  plaque: cost(1, 1, ["shadow"]),
   // G8L-70: the host that keeps its screen size, and its stem View; the Coin itself is coinCost
   medal: cost(2, 1),
   ring: cost(1, 1, ["pose"], 0, 8), // G8L-74: eight brush strokes (flat paths), breathing
@@ -243,8 +270,8 @@ export const coinCost = (
   light: "day" | "night",
   animatedTicks: boolean,
 ): RenderCost => {
-  const ticks = mark.of === undefined ? cost(0) : cost(1, animatedTicks ? 1 : 0, ["pose"], 0, 2);
-  const rim = light === "night" ? cost(0, 0, ["pose"], 0, 1) : cost(0);
+  const ticks = mark.of === undefined ? cost(0) : cost(1, animatedTicks ? 1 : 0, ["ticks"], 0, 2);
+  const rim = light === "night" ? cost(0, 0, ["disc"], 0, 1) : cost(0);
   return [cost(2, 0, [], 1 + (mark.top ? 1 : 0)), ticks, rim].reduce(plus);
 };
 

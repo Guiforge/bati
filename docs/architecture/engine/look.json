@@ -5,16 +5,16 @@
       "largestFlat": 0.04,
       "nearBlack": 0.001,
       "skirt": true,
-      "valueRange": 0.371,
-      "warmAccent": 0.096
+      "valueRange": 0.394,
+      "warmAccent": 0.37
     },
     "night": {
       "floating": 0,
-      "largestFlat": 0.106,
+      "largestFlat": 0.047,
       "nearBlack": 0.009,
       "skirt": true,
-      "valueRange": 0.241,
-      "warmAccent": 0.074
+      "valueRange": 0.366,
+      "warmAccent": 0.202
     }
   },
   "actor:farmer": {
@@ -23,16 +23,16 @@
       "largestFlat": 0.045,
       "nearBlack": 0.001,
       "skirt": true,
-      "valueRange": 0.335,
-      "warmAccent": 0.152
+      "valueRange": 0.396,
+      "warmAccent": 0.234
     },
     "night": {
       "floating": 0,
-      "largestFlat": 0.165,
-      "nearBlack": 0.026,
+      "largestFlat": 0.063,
+      "nearBlack": 0.059,
       "skirt": true,
-      "valueRange": 0.21,
-      "warmAccent": 0.01
+      "valueRange": 0.299,
+      "warmAccent": 0.126
     }
   },
   "actor:herbalist": {
@@ -41,34 +41,34 @@
       "largestFlat": 0.086,
       "nearBlack": 0,
       "skirt": true,
-      "valueRange": 0.303,
-      "warmAccent": 0.066
+      "valueRange": 0.356,
+      "warmAccent": 0.167
     },
     "night": {
       "floating": 0,
-      "largestFlat": 0.22,
-      "nearBlack": 0.018,
+      "largestFlat": 0.133,
+      "nearBlack": 0.036,
       "skirt": true,
-      "valueRange": 0.208,
-      "warmAccent": 0.008
+      "valueRange": 0.329,
+      "warmAccent": 0.086
     }
   },
   "actor:minstrel": {
     "day": {
       "floating": 0,
-      "largestFlat": 0.104,
+      "largestFlat": 0.051,
       "nearBlack": 0.002,
       "skirt": true,
-      "valueRange": 0.32,
-      "warmAccent": 0.15
+      "valueRange": 0.423,
+      "warmAccent": 0.241
     },
     "night": {
       "floating": 0,
-      "largestFlat": 0.133,
-      "nearBlack": 0.026,
+      "largestFlat": 0.061,
+      "nearBlack": 0.008,
       "skirt": true,
-      "valueRange": 0.259,
-      "warmAccent": 0.116
+      "valueRange": 0.436,
+      "warmAccent": 0.353
     }
   },
   "actor:sage": {
@@ -92,19 +92,19 @@
   "actor:smith": {
     "day": {
       "floating": 0,
-      "largestFlat": 0.071,
+      "largestFlat": 0.046,
       "nearBlack": 0.001,
       "skirt": true,
-      "valueRange": 0.323,
-      "warmAccent": 0.106
+      "valueRange": 0.378,
+      "warmAccent": 0.145
     },
     "night": {
       "floating": 0,
-      "largestFlat": 0.245,
+      "largestFlat": 0.061,
       "nearBlack": 0.02,
       "skirt": true,
-      "valueRange": 0.244,
-      "warmAccent": 0.051
+      "valueRange": 0.277,
+      "warmAccent": 0.216
     }
   },
   "actor:watcher": {
@@ -128,163 +128,163 @@
   "building:archery_range": {
     "day": {
       "floating": 0,
-      "largestFlat": 0.058,
+      "largestFlat": 0.047,
       "nearBlack": 0,
       "skirt": true,
-      "valueRange": 0.349,
-      "warmAccent": 0.155
+      "valueRange": 0.391,
+      "warmAccent": 0.526
     },
     "night": {
       "floating": 0,
-      "largestFlat": 0.215,
+      "largestFlat": 0.05,
       "nearBlack": 0.027,
       "skirt": true,
-      "valueRange": 0.185,
-      "warmAccent": 0.002
+      "valueRange": 0.313,
+      "warmAccent": 0.207
     }
   },
   "building:armory": {
     "day": {
       "floating": 0,
-      "largestFlat": 0.073,
+      "largestFlat": 0.04,
       "nearBlack": 0,
       "skirt": true,
-      "valueRange": 0.32,
-      "warmAccent": 0.124
+      "valueRange": 0.358,
+      "warmAccent": 0.214
     },
     "night": {
       "floating": 0,
-      "largestFlat": 0.185,
+      "largestFlat": 0.061,
       "nearBlack": 0.01,
       "skirt": true,
-      "valueRange": 0.248,
-      "warmAccent": 0.07
+      "valueRange": 0.264,
+      "warmAccent": 0.117
     }
   },
   "building:barn": {
     "day": {
       "floating": 0,
-      "largestFlat": 0.059,
+      "largestFlat": 0.04,
       "nearBlack": 0.001,
       "skirt": true,
-      "valueRange": 0.346,
-      "warmAccent": 0.174
+      "valueRange": 0.391,
+      "warmAccent": 0.406
     },
     "night": {
       "floating": 0,
-      "largestFlat": 0.187,
+      "largestFlat": 0.053,
       "nearBlack": 0.014,
       "skirt": true,
-      "valueRange": 0.283,
-      "warmAccent": 0.082
+      "valueRange": 0.336,
+      "warmAccent": 0.375
     }
   },
   "building:campfire": {
     "day": {
       "floating": 0,
-      "largestFlat": 0.04,
+      "largestFlat": 0.028,
       "nearBlack": 0.002,
       "skirt": true,
-      "valueRange": 0.338,
-      "warmAccent": 0.136
+      "valueRange": 0.427,
+      "warmAccent": 0.312
     },
     "night": {
       "floating": 0,
-      "largestFlat": 0.067,
-      "nearBlack": 0.022,
+      "largestFlat": 0.028,
+      "nearBlack": 0.006,
       "skirt": true,
-      "valueRange": 0.284,
-      "warmAccent": 0.164
+      "valueRange": 0.422,
+      "warmAccent": 0.433
     }
   },
   "building:castle_wall": {
     "day": {
       "floating": 0,
-      "largestFlat": 0.082,
+      "largestFlat": 0.049,
       "nearBlack": 0.001,
       "skirt": true,
-      "valueRange": 0.313,
-      "warmAccent": 0.104
+      "valueRange": 0.338,
+      "warmAccent": 0.199
     },
     "night": {
       "floating": 0,
-      "largestFlat": 0.233,
+      "largestFlat": 0.075,
       "nearBlack": 0.014,
       "skirt": true,
-      "valueRange": 0.273,
-      "warmAccent": 0.07
+      "valueRange": 0.261,
+      "warmAccent": 0.113
     }
   },
   "building:champion_arena": {
     "day": {
       "floating": 0,
-      "largestFlat": 0.108,
+      "largestFlat": 0.082,
       "nearBlack": 0.001,
       "skirt": true,
-      "valueRange": 0.31,
-      "warmAccent": 0.103
+      "valueRange": 0.375,
+      "warmAccent": 0.083
     },
     "night": {
       "floating": 0,
-      "largestFlat": 0.259,
-      "nearBlack": 0.028,
+      "largestFlat": 0.2,
+      "nearBlack": 0.137,
       "skirt": true,
-      "valueRange": 0.235,
-      "warmAccent": 0.077
+      "valueRange": 0.317,
+      "warmAccent": 0.111
     }
   },
   "building:dragon_lair": {
     "day": {
       "floating": 0,
-      "largestFlat": 0.11,
+      "largestFlat": 0.042,
       "nearBlack": 0,
       "skirt": true,
-      "valueRange": 0.327,
-      "warmAccent": 0.191
+      "valueRange": 0.395,
+      "warmAccent": 0.24
     },
     "night": {
       "floating": 0,
-      "largestFlat": 0.273,
-      "nearBlack": 0.012,
+      "largestFlat": 0.113,
+      "nearBlack": 0.061,
       "skirt": true,
-      "valueRange": 0.187,
-      "warmAccent": 0.026
+      "valueRange": 0.289,
+      "warmAccent": 0.087
     }
   },
   "building:druid_grove": {
     "day": {
       "floating": 0,
-      "largestFlat": 0.092,
+      "largestFlat": 0.08,
       "nearBlack": 0.002,
       "skirt": true,
-      "valueRange": 0.287,
-      "warmAccent": 0.086
+      "valueRange": 0.345,
+      "warmAccent": 0.191
     },
     "night": {
       "floating": 0,
-      "largestFlat": 0.23,
-      "nearBlack": 0.027,
+      "largestFlat": 0.154,
+      "nearBlack": 0.115,
       "skirt": true,
-      "valueRange": 0.198,
+      "valueRange": 0.288,
       "warmAccent": 0.031
     }
   },
   "building:farm": {
     "day": {
       "floating": 0,
-      "largestFlat": 0.076,
+      "largestFlat": 0.033,
       "nearBlack": 0.001,
       "skirt": true,
-      "valueRange": 0.328,
-      "warmAccent": 0.218
+      "valueRange": 0.376,
+      "warmAccent": 0.416
     },
     "night": {
       "floating": 0,
-      "largestFlat": 0.206,
+      "largestFlat": 0.054,
       "nearBlack": 0.029,
       "skirt": true,
-      "valueRange": 0.214,
-      "warmAccent": 0.035
+      "valueRange": 0.324,
+      "warmAccent": 0.284
     }
   },
   "building:forge": {
@@ -293,160 +293,160 @@
       "largestFlat": 0.056,
       "nearBlack": 0.001,
       "skirt": true,
-      "valueRange": 0.318,
-      "warmAccent": 0.146
+      "valueRange": 0.368,
+      "warmAccent": 0.214
     },
     "night": {
       "floating": 0,
-      "largestFlat": 0.084,
+      "largestFlat": 0.066,
       "nearBlack": 0.009,
       "skirt": true,
-      "valueRange": 0.247,
-      "warmAccent": 0.127
+      "valueRange": 0.3,
+      "warmAccent": 0.176
     }
   },
   "building:fountain": {
     "day": {
       "floating": 0,
-      "largestFlat": 0.099,
+      "largestFlat": 0.043,
       "nearBlack": 0.001,
       "skirt": true,
-      "valueRange": 0.334,
-      "warmAccent": 0.128
+      "valueRange": 0.401,
+      "warmAccent": 0.189
     },
     "night": {
       "floating": 0,
-      "largestFlat": 0.165,
+      "largestFlat": 0.054,
       "nearBlack": 0.012,
       "skirt": true,
-      "valueRange": 0.252,
-      "warmAccent": 0.045
+      "valueRange": 0.347,
+      "warmAccent": 0.177
     }
   },
   "building:heroes_hall": {
     "day": {
       "floating": 0,
-      "largestFlat": 0.071,
+      "largestFlat": 0.045,
       "nearBlack": 0.001,
       "skirt": true,
-      "valueRange": 0.364,
-      "warmAccent": 0.117
+      "valueRange": 0.406,
+      "warmAccent": 0.254
     },
     "night": {
       "floating": 0,
       "largestFlat": 0.079,
       "nearBlack": 0.008,
       "skirt": true,
-      "valueRange": 0.228,
-      "warmAccent": 0.104
+      "valueRange": 0.297,
+      "warmAccent": 0.062
     }
   },
   "building:high_road": {
     "day": {
       "floating": 0,
-      "largestFlat": 0.123,
+      "largestFlat": 0.066,
       "nearBlack": 0,
       "skirt": true,
-      "valueRange": 0.36,
-      "warmAccent": 0.099
+      "valueRange": 0.417,
+      "warmAccent": 0.137
     },
     "night": {
       "floating": 0,
-      "largestFlat": 0.233,
-      "nearBlack": 0.015,
+      "largestFlat": 0.116,
+      "nearBlack": 0.059,
       "skirt": true,
-      "valueRange": 0.187,
-      "warmAccent": 0.021
+      "valueRange": 0.324,
+      "warmAccent": 0.17
     }
   },
   "building:observatory": {
     "day": {
       "floating": 0,
-      "largestFlat": 0.09,
+      "largestFlat": 0.077,
       "nearBlack": 0.001,
       "skirt": true,
-      "valueRange": 0.269,
-      "warmAccent": 0.054
+      "valueRange": 0.408,
+      "warmAccent": 0.204
     },
     "night": {
       "floating": 0,
-      "largestFlat": 0.271,
-      "nearBlack": 0.01,
+      "largestFlat": 0.103,
+      "nearBlack": 0.216,
       "skirt": true,
-      "valueRange": 0.181,
-      "warmAccent": 0.006
+      "valueRange": 0.331,
+      "warmAccent": 0.027
     }
   },
   "building:quarry": {
     "day": {
       "floating": 0,
-      "largestFlat": 0.061,
+      "largestFlat": 0.038,
       "nearBlack": 0,
       "skirt": true,
       "valueRange": 0.381,
-      "warmAccent": 0.16
+      "warmAccent": 0.226
     },
     "night": {
       "floating": 0,
-      "largestFlat": 0.145,
-      "nearBlack": 0.022,
+      "largestFlat": 0.063,
+      "nearBlack": 0.036,
       "skirt": true,
-      "valueRange": 0.225,
-      "warmAccent": 0.006
+      "valueRange": 0.275,
+      "warmAccent": 0.042
     }
   },
   "building:tent": {
     "day": {
       "floating": 0,
-      "largestFlat": 0.096,
+      "largestFlat": 0.029,
       "nearBlack": 0.001,
       "skirt": true,
-      "valueRange": 0.342,
-      "warmAccent": 0.395
+      "valueRange": 0.361,
+      "warmAccent": 0.488
     },
     "night": {
       "floating": 0,
-      "largestFlat": 0.199,
-      "nearBlack": 0.03,
+      "largestFlat": 0.053,
+      "nearBlack": 0.059,
       "skirt": true,
-      "valueRange": 0.184,
-      "warmAccent": 0.01
+      "valueRange": 0.333,
+      "warmAccent": 0.201
     }
   },
   "building:training_dummy": {
     "day": {
       "floating": 0,
-      "largestFlat": 0.071,
+      "largestFlat": 0.048,
       "nearBlack": 0.003,
       "skirt": true,
-      "valueRange": 0.375,
-      "warmAccent": 0.106
+      "valueRange": 0.391,
+      "warmAccent": 0.347
     },
     "night": {
       "floating": 0,
-      "largestFlat": 0.157,
-      "nearBlack": 0.086,
+      "largestFlat": 0.085,
+      "nearBlack": 0.053,
       "skirt": true,
-      "valueRange": 0.238,
-      "warmAccent": 0.041
+      "valueRange": 0.286,
+      "warmAccent": 0.059
     }
   },
   "building:watchtower": {
     "day": {
       "floating": 0,
-      "largestFlat": 0.163,
+      "largestFlat": 0.049,
       "nearBlack": 0.001,
       "skirt": true,
-      "valueRange": 0.273,
-      "warmAccent": 0.117
+      "valueRange": 0.397,
+      "warmAccent": 0.16
     },
     "night": {
       "floating": 0,
-      "largestFlat": 0.286,
-      "nearBlack": 0.02,
+      "largestFlat": 0.128,
+      "nearBlack": 0.133,
       "skirt": true,
-      "valueRange": 0.206,
-      "warmAccent": 0.03
+      "valueRange": 0.305,
+      "warmAccent": 0.074
     }
   },
   "building:well": {
@@ -455,100 +455,100 @@
       "largestFlat": 0.042,
       "nearBlack": 0.001,
       "skirt": true,
-      "valueRange": 0.355,
-      "warmAccent": 0.122
+      "valueRange": 0.393,
+      "warmAccent": 0.38
     },
     "night": {
       "floating": 0,
-      "largestFlat": 0.149,
+      "largestFlat": 0.051,
       "nearBlack": 0.012,
       "skirt": true,
-      "valueRange": 0.211,
-      "warmAccent": 0.039
+      "valueRange": 0.353,
+      "warmAccent": 0.188
     }
   },
   "building:windmill": {
     "day": {
       "floating": 0,
-      "largestFlat": 0.141,
+      "largestFlat": 0.086,
       "nearBlack": 0.001,
       "skirt": true,
-      "valueRange": 0.306,
-      "warmAccent": 0.044
+      "valueRange": 0.398,
+      "warmAccent": 0.122
     },
     "night": {
       "floating": 0,
-      "largestFlat": 0.264,
-      "nearBlack": 0.015,
+      "largestFlat": 0.177,
+      "nearBlack": 0.147,
       "skirt": true,
-      "valueRange": 0.17,
-      "warmAccent": 0.009
+      "valueRange": 0.305,
+      "warmAccent": 0.057
     }
   },
   "building:wizard_tower": {
     "day": {
       "floating": 0,
-      "largestFlat": 0.12,
+      "largestFlat": 0.104,
       "nearBlack": 0,
       "skirt": true,
-      "valueRange": 0.212,
-      "warmAccent": 0.128
+      "valueRange": 0.29,
+      "warmAccent": 0.046
     },
     "night": {
       "floating": 0,
-      "largestFlat": 0.356,
-      "nearBlack": 0.006,
+      "largestFlat": 0.148,
+      "nearBlack": 0.154,
       "skirt": true,
-      "valueRange": 0.151,
-      "warmAccent": 0.001
+      "valueRange": 0.218,
+      "warmAccent": 0.013
     }
   },
   "map:12:day": {
-    "cornersClosed": 3,
+    "cornersClosed": 0,
     "largestFlat": 0.077,
     "nearBlack": 0.001,
-    "valueRange": 0.277,
+    "valueRange": 0.341,
     "villageWidth": 1,
     "warmAccent": 0.129
   },
   "map:12:night": {
-    "cornersClosed": 3,
-    "largestFlat": 0.302,
-    "nearBlack": 0.018,
-    "valueRange": 0.188,
+    "cornersClosed": 0,
+    "largestFlat": 0.193,
+    "nearBlack": 0.232,
+    "valueRange": 0.3,
     "villageWidth": 1,
-    "warmAccent": 0.03
+    "warmAccent": 0.087
   },
   "map:1:day": {
-    "cornersClosed": 2,
-    "largestFlat": 0.131,
+    "cornersClosed": 1,
+    "largestFlat": 0.111,
     "nearBlack": 0,
-    "valueRange": 0.183,
+    "valueRange": 0.251,
     "villageWidth": 1,
-    "warmAccent": 0.126
+    "warmAccent": 0.046
   },
   "map:1:night": {
-    "cornersClosed": 2,
-    "largestFlat": 0.331,
-    "nearBlack": 0.004,
-    "valueRange": 0.145,
+    "cornersClosed": 1,
+    "largestFlat": 0.221,
+    "nearBlack": 0.232,
+    "valueRange": 0.263,
     "villageWidth": 1,
-    "warmAccent": 0.012
+    "warmAccent": 0.112
   },
   "map:6:day": {
-    "cornersClosed": 1,
-    "largestFlat": 0.13,
+    "cornersClosed": 0,
+    "largestFlat": 0.104,
     "nearBlack": 0.001,
-    "valueRange": 0.218,
-    "villageWidth": 1,
-    "warmAccent": 0.106
+    "valueRange": 0.278,
+    "villageWidth": 0.969,
+    "warmAccent": 0.042
   },
   "map:6:night": {
-    "cornersClosed": 1,
-    "largestFlat": 0.325,
-    "nearBlack": 0.005,
-    "valueRange": 0.166,
-    "villageWidth": 1,
-    "warmAccent": 0.016
+    "cornersClosed": 0,
+    "largestFlat": 0.253,
+    "nearBlack": 0.263,
+    "valueRange": 0.24,
+    "villageWidth": 0.969,
+    "warmAccent": 0.039
   }
 }

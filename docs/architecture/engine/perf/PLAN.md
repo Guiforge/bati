@@ -36,6 +36,22 @@ Coded, not yet on a device (the phone was not connected):
   (`loadGate.seal(skip)`); the atelier bridge still waits for every host. Pure `reachRect`, `viewRect`,
   `intersects` in `src/engine/core/reach.ts`, tested.
 
+Measured on the Fairphone 6 (29/11, evening), then coded:
+
+- **Session B, M9** (`perf/M9-20261129`, all of the above): process start to `ready` 1 976 ms
+  (2 850), map delta 1 399 ms (2 350), compose 177 ms (449). Textures 87.6 MiB at the open, which
+  rests on zoom level 0; the first gesture settles on level 1 and textures go to 170.6 MiB (every
+  image at its file size), sync 200 ms, p50 400 to 450 ms. Life now stops at 60 s.
+- **1.1, hardware bitmaps** (`perf/HW-20261129`): Glide 5 makes them opt-in and nothing opted in
+  (218 of 218 "disallowed by caller"). With the opt-in, same scene at level 1: texture cache 18 MiB,
+  sync 1 ms, p50 34 ms in life and pans, malloced bitmaps 18 MB. Shipped as a `hardwareBitmaps`
+  prop added to expo-image at postinstall, set only by `MapImage` (DECISIONS rows 9 and 12): the
+  share cards' software Canvas refuses hardware bitmaps.
+- **Level 1 decodes at 0.7** (was 1.06): memory, not frames, is the reason now (PSS 557 MB after
+  pans with hardware bitmaps). DECISIONS row 10.
+- **3.1 `visibleSet`**, pure and tested, wired to nothing yet (DECISIONS row 11).
+- Not yet measured: the build with both 1.1 and level 1 at 0.7, max zoom, PSS across pans.
+
 Corrections found while coding:
 
 - World and ground tiles never registered with the load gate, so they never held `ready`. 2.5 only

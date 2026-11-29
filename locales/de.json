@@ -330,6 +330,7 @@
     "editor_description": "Geschichte oder Vorstellung",
     "editor_description_placeholder": "Eine Zeile dazu, wofür sie gut ist, oder eine kurze Geschichte.",
     "editor_add_exercise": "Übung hinzufügen",
+    "editor_new_exercise": "Neue Übung",
     "editor_added_count": "bereits hinzugefügt ({{count}})",
     "editor_search": "Suchen",
     "editor_no_results": "Keine Übung passt dazu.",
@@ -541,7 +542,8 @@
     "import_running": "Ein Durchgang läuft gerade, dieses Abenteuer kommt daneben an.",
     "import_confirm": "Zu meinen Abenteuern hinzufügen",
     "import_confirm_update": "Mein Abenteuer aktualisieren",
-    "editor_new_boss": "Neuer Boss"
+    "editor_new_boss": "Neuer Boss",
+    "editor_new_quest": "Neue Quest"
   },
   "boss": {
     "hp": "LP",

@@ -84,6 +84,7 @@ jest.mock("@/db/questConfig", () => ({
 }));
 jest.mock("@/db/quests", () => ({
   USER_QUEST_AUTHOR: "hero",
+  isUserQuest: (q: { author: string }) => q.author === "hero",
   trainingFocus: () => ({ archetype: null, muscles: [] }),
 }));
 jest.mock("@/db/heroAdventures", () => {
@@ -119,20 +120,27 @@ jest.mock("@/components/adventures/QuestPickerSheet", () => ({
   QuestPickerSheet: ({
     quests,
     onPick,
+    onCreate,
     open,
   }: {
     quests: { id: number; enTitle: string }[];
     onPick: (q: unknown) => void;
+    onCreate: () => void;
     open: boolean;
   }) => {
     const { Text } = require("react-native");
-    return open
-      ? quests.map((q) => (
+    return open ? (
+      <>
+        <Text testID="quest-picker-new" onPress={onCreate}>
+          New quest
+        </Text>
+        {quests.map((q) => (
           <Text key={q.id} testID={`pick-${q.id}`} onPress={() => onPick(q)}>
             {q.enTitle}
           </Text>
-        ))
-      : null;
+        ))}
+      </>
+    ) : null;
   },
 }));
 
@@ -535,5 +543,122 @@ describe("the boss ending", () => {
     // The first offered one is preselected; the other painted one is hidden, not selectable.
     expect(editor.getByTestId("editor-monster-shadow_serpent")).toBeTruthy();
     expect(editor.queryByTestId("editor-monster-iron_golem")).toBeNull();
+  });
+});
+
+describe("a quest made from the picker", () => {
+  const listQuests = () =>
+    (require("@/db") as { listQuestTemplates: jest.Mock }).listQuestTemplates;
+  const fresh = quest(102, "Fresh forge");
+
+  async function leaveForTheQuestForm() {
+    const editor = await mount();
+    await fireEvent.press(editor.getByTestId("editor-add-step"));
+    await fireEvent.press(await editor.findByTestId("quest-picker-new"));
+    return editor;
+  }
+  const comeBack = () =>
+    act(() => {
+      mockFocus.current();
+    });
+
+  test("the row pushes the root quest form, not the tab's", async () => {
+    await leaveForTheQuestForm();
+    expect(mockPush).toHaveBeenCalledWith("/quest-new");
+  });
+
+  test("the quest made there is added as a step when the hero comes back", async () => {
+    const editor = await leaveForTheQuestForm();
+    listQuests().mockResolvedValue([...QUESTS, fresh]);
+    await comeBack();
+    await waitFor(() => expect(editor.getByTestId("editor-summary")).toBeTruthy());
+    await fireEvent.changeText(editor.getByTestId("adventure-name"), "Tale");
+    await pick(editor, 1);
+    await fireEvent.press(editor.getByTestId("adventure-save"));
+    await waitFor(() =>
+      expect(hero().createHeroAdventure).toHaveBeenCalledWith(
+        expect.objectContaining({
+          steps: [
+            expect.objectContaining({ questId: 102 }),
+            expect.objectContaining({ questId: 1 }),
+          ],
+        }),
+      ),
+    );
+  });
+
+  test("coming back without making one changes nothing, and reloads nothing", async () => {
+    const editor = await mount();
+    const loads = listQuests().mock.calls.length;
+    await comeBack();
+    expect(listQuests().mock.calls.length).toBe(loads);
+    await fireEvent.changeText(editor.getByTestId("adventure-name"), "Tale");
+    await pick(editor, 1, 2);
+    await fireEvent.press(editor.getByTestId("adventure-save"));
+    await waitFor(() =>
+      expect(hero().createHeroAdventure).toHaveBeenCalledWith(
+        expect.objectContaining({
+          steps: [expect.objectContaining({ questId: 1 }), expect.objectContaining({ questId: 2 })],
+        }),
+      ),
+    );
+  });
+
+  test("a quest a sync brought while the hero was away is not chosen", async () => {
+    const editor = await leaveForTheQuestForm();
+    // Left without saving; a hero quest and a seed quest both arrived: not exactly one, so none.
+    listQuests().mockResolvedValue([...QUESTS, fresh, quest(103, "Synced")]);
+    await comeBack();
+    await fireEvent.changeText(editor.getByTestId("adventure-name"), "Tale");
+    await pick(editor, 1);
+    await fireEvent.press(editor.getByTestId("adventure-save"));
+    expect(await editor.findByTestId("adventure-steps-error")).toBeTruthy();
+    expect(hero().createHeroAdventure).not.toHaveBeenCalled();
+  });
+
+  test("a render after the press does not spend the armed return", async () => {
+    const editor = await leaveForTheQuestForm();
+    // Closing the sheet and typing re-render the editor; the return is still the hero's.
+    await fireEvent.changeText(editor.getByTestId("adventure-name"), "Tale");
+    listQuests().mockResolvedValue([...QUESTS, fresh]);
+    await comeBack();
+    await pick(editor, 1);
+    await fireEvent.press(editor.getByTestId("adventure-save"));
+    await waitFor(() =>
+      expect(hero().createHeroAdventure).toHaveBeenCalledWith(
+        expect.objectContaining({
+          steps: [
+            expect.objectContaining({ questId: 102 }),
+            expect.objectContaining({ questId: 1 }),
+          ],
+        }),
+      ),
+    );
+  });
+
+  test("after the return, a tab press still asks before dropping the draft", async () => {
+    const editor = await leaveForTheQuestForm();
+    await fireEvent.changeText(editor.getByTestId("adventure-name"), "Tale");
+    listQuests().mockResolvedValue([...QUESTS, fresh]);
+    await comeBack();
+    const { interceptTabPress } = require("@/components/common/useTabLeaveGuard");
+    const preventDefault = jest.fn();
+    await act(() => {
+      interceptTabPress(
+        { target: "b", preventDefault },
+        {
+          getState: () => ({
+            index: 0,
+            routes: [
+              { key: "a", name: "adventures" },
+              { key: "b", name: "index" },
+            ],
+          }),
+          navigate: jest.fn(),
+        },
+      );
+    });
+    expect(preventDefault).toHaveBeenCalled();
+    expect(await editor.findByText("Cancel")).toBeTruthy();
   });
 });

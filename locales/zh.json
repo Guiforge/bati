@@ -322,6 +322,7 @@
     "editor_description": "描述",
     "editor_description_placeholder": "这个是练什么的？",
     "editor_add_exercise": "添加动作",
+    "editor_new_exercise": "新动作",
     "editor_added_count": "已添加（{{count}}）",
     "editor_search": "搜索",
     "editor_no_results": "没有匹配的动作。",
@@ -520,6 +521,7 @@
     "import_confirm": "加入我的冒险",
     "import_confirm_update": "更新我的冒险",
     "editor_new_boss": "新 Boss",
+    "editor_new_quest": "新任务",
     "share_too_few": "能随文件传送的章节不足 2 个。请先检查它们的任务。"
   },
   "boss": {

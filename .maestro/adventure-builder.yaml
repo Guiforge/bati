@@ -39,18 +39,58 @@ appId: com.guiforge.bati.dev
 - inputText: "Maestro tale"
 - hideKeyboard
 
-# Step 1: the first quest of the list (a strength quest on a cleared state).
+# Step 1: a quest written from the picker, without leaving the editor ("New quest" row), with a
+# movement written from the quest form ("New exercise" row). On a cleared state the hero has no
+# quest of their own, so the step that ends up in the list can only be the one made here.
+- tapOn:
+    id: "editor-add-step"
+- tapOn:
+    id: "quest-picker-new"
+- tapOn:
+    id: "quest-name"
+- inputText: "Maestro forged"
+- hideKeyboard
+# The row lives in the movement picker's header: open the picker first, by its button.
+- scrollUntilVisible:
+    element:
+      text: "Add an exercise|Ajouter un exercice|Übung hinzufügen|Añadir un ejercicio|Добавить упражнение|添加动作"
+    direction: DOWN
+- tapOn:
+    text: "Add an exercise|Ajouter un exercice|Übung hinzufügen|Añadir un ejercicio|Добавить упражнение|添加动作"
+- tapOn:
+    id: "quest-new-exercise"
+- tapOn:
+    id: "exercise-name"
+- inputText: "Maestro lift"
+- hideKeyboard
+- scrollUntilVisible:
+    element:
+      id: "exercise-save"
+    direction: DOWN
+- tapOn:
+    id: "exercise-save"
+# Back on the quest form: the movement was added as its first exercise, name and all.
+- assertVisible:
+    text: "1. Maestro lift"
+- scrollUntilVisible:
+    element:
+      id: "quest-save"
+    direction: DOWN
+- tapOn:
+    id: "quest-save"
+# Back on the adventure: the step is the quest just written, asserted on the card's text.
+- scrollUntilVisible:
+    element:
+      text: "Maestro forged"
+    direction: UP
+
+# Step 2: the outing, found by its name.
 - scrollUntilVisible:
     element:
       id: "editor-add-step"
     direction: DOWN
 - tapOn:
     id: "editor-add-step"
-- tapOn:
-    id: "quest-pick-.*"
-    index: 0
-
-# Step 2: the outing, found by its name.
 - tapOn:
     id: "quest-picker-search"
 - inputText: "${typeof WALK_QUEST_TITLE === 'undefined' ? 'Word Must Travel' : WALK_QUEST_TITLE}"

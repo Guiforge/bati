@@ -330,6 +330,7 @@
     "editor_description": "Story or introduction",
     "editor_description_placeholder": "A line on what it is for, or a short story.",
     "editor_add_exercise": "Add an exercise",
+    "editor_new_exercise": "New exercise",
     "editor_added_count": "already added ({{count}})",
     "editor_search": "Search",
     "editor_no_results": "No exercise matches that.",
@@ -541,7 +542,8 @@
     "import_running": "A playthrough of it is under way, so this one arrives beside it.",
     "import_confirm": "Add to my adventures",
     "import_confirm_update": "Update my adventure",
-    "editor_new_boss": "New boss"
+    "editor_new_boss": "New boss",
+    "editor_new_quest": "New quest"
   },
   "boss": {
     "hp": "HP",

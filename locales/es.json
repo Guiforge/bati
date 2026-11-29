@@ -338,6 +338,7 @@
     "editor_description": "Historia o presentación",
     "editor_description_placeholder": "Una línea sobre para qué sirve, o una pequeña historia.",
     "editor_add_exercise": "Añadir un ejercicio",
+    "editor_new_exercise": "Nuevo ejercicio",
     "editor_added_count": "ya añadido ({{count}})",
     "editor_search": "Buscar",
     "editor_no_results": "Ningún ejercicio coincide.",
@@ -562,7 +563,8 @@
     "import_running": "Hay una partida en curso, así que esta llega a su lado.",
     "import_confirm": "Añadir a mis aventuras",
     "import_confirm_update": "Actualizar mi aventura",
-    "editor_new_boss": "Nuevo jefe"
+    "editor_new_boss": "Nuevo jefe",
+    "editor_new_quest": "Nueva misión"
   },
   "boss": {
     "hp": "PV",

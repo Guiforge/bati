@@ -321,12 +321,15 @@ describe("modes", () => {
     composeScene({ ...inputAt(12), light, quality: "rich" }, content);
   const ids = (s: Scene) => all(s).map((e) => e.id);
 
-  test("still is map minus the cloud shadows", () => {
+  test("still is map minus the cloud shadows and the rank plaques, which a map alone carries (G8L-93)", () => {
     const m = map("day");
     const still = composeScene({ ...inputAt(12), quality: "rich", mode: "still" }, content);
     expect(m.layers.cloudShadows.length).toBeGreaterThan(0);
     expect(still.layers.cloudShadows).toEqual([]);
-    expect(ids(still)).toEqual(ids(m).filter((id) => !id.startsWith("cloudShadow:")));
+    expect(ids(m).filter((id) => id.endsWith("/plaque")).length).toBeGreaterThan(0);
+    expect(ids(still)).toEqual(
+      ids(m).filter((id) => !id.startsWith("cloudShadow:") && !id.endsWith("/plaque")),
+    );
     expect(still.bounds).toEqual(m.bounds);
   });
 

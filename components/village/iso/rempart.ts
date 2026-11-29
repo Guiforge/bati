@@ -12,7 +12,7 @@ import { ecranXY, type Rect, Z_DP } from "./carteDemo";
 import { type Case, emplacements, rempart, troncons } from "./isoLayout";
 import type { Stade } from "./isoSpec";
 import type { Masque } from "./masque";
-import { LUNE, ombreVolumes, type Point } from "./ombres";
+import type { Point } from "./ombres";
 import { MASQUES_PANS } from "./rempartMasques";
 import { hasard } from "./solVarie";
 
@@ -316,23 +316,6 @@ export function dessinPans(cases: readonly Case[], stade: Stade): PanDessin | nu
   };
   DESSINS.set(k, dessin);
   return dessin;
-}
-
-/** A section's ground shadow under the moon, in grid units, as a building's (carteDemo `ombresDe`). */
-export function ombresPan(c: Case, stade: Stade): Point[][] {
-  const pierreuse = stadePan(stade) === "solid";
-  const [h, t] = pierreuse ? [PIERRE.h + PIERRE.merlon, PIERRE.t] : [PIEUX.h, 0.12];
-  const boites = [...corps(c, h, t), ...(liens(c).bout ? [pilier(c, h, t)] : [])];
-  return ombreVolumes(
-    boites.map(([x0, x1, y0, y1, z0, z1]) => ({
-      vertices: [x0, x1].flatMap((x) =>
-        [y0, y1].flatMap((y) => [[x, y, z0] as const, [x, y, z1] as const]),
-      ),
-      emissive: false,
-      noShadow: false,
-    })),
-    LUNE,
-  );
 }
 
 /** The sections on show: castle_wall stands, and the section's cell is on the island. */

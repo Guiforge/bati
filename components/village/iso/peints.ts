@@ -124,7 +124,3 @@ export const PEINTS: Partial<Record<BuildingCode, PeintBld>> = Object.fromEntrie
 /** The painted sprite of a stage in a light, when the building is painted and on. */
 export const peintDe = (code: BuildingCode, stade: VisualStage, vie: Ambiance) =>
   PEINTS[code]?.stades[stade]?.[vie];
-
-/** The painted sail sheet of a stage in a light (a windmill), when the building is painted and on. */
-export const ailesPeintes = (code: BuildingCode, stade: VisualStage, vie: Ambiance) =>
-  PEINTS[code]?.ailes?.[stade]?.[vie];

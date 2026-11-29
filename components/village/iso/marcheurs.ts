@@ -700,32 +700,6 @@ export function positionA(
 }
 
 /**
- * The sprite's side of a segment: mirrored or not. `dos` is always false: the back views are grey
- * blockouts, not painted (qa-audit3), so a walker going away shows its painted front, mirrored.
- * shortcut: lift this when the backs are painted: villageois_{champion,farmer,herbalist,minstrel,sage,smith,watcher}_dos.
- */
-export function orientation(s: Pick<Segment, "de" | "vers">): { dos: boolean; miroir: boolean } {
-  const dx = s.vers[0] - s.de[0];
-  const dy = s.vers[1] - s.de[1];
-  if (dx > 0) return { dos: false, miroir: false };
-  if (dy > 0) return { dos: false, miroir: true };
-  if (dx < 0) return { dos: false, miroir: true };
-  return { dos: false, miroir: false };
-}
-
-/** The side the walker shows in segment `k`: that of its last walk so far, facing the viewer before any. */
-export function orientationA(
-  segments: readonly Segment[],
-  k: number,
-): { dos: boolean; miroir: boolean } {
-  for (let i = Math.min(k, segments.length - 1); i >= 0; i--) {
-    const s = segments[i];
-    if (s?.etat === "marcher") return orientation(s);
-  }
-  return { dos: false, miroir: false };
-}
-
-/**
  * The ranks a footprint can take in `ordre` (back to front): from `lo`, right after the last one
  * behind it, to `hi`, the first one it is behind. `lo <= hi` is a rank that suits, `lo > hi` none.
  * With `dessus`, a footprint `m` shares cells with lies under it (a walker on the bridge's image).

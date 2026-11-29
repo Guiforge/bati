@@ -5,7 +5,6 @@
 // square only in reduced motion (`rassembler`), where nothing walks. Everything here is a hash of
 // the day: no state, no chance.
 
-import { type Animal, practiceOfAnimal } from "@/db/crestRules";
 import type { BuildingCode } from "@/db/schema";
 import { COTE, ecranXY } from "./carteDemo";
 import { type IdHistoire, placerHistoires } from "./histoires";
@@ -322,51 +321,9 @@ export function garderPoses(
   );
 }
 
-/**
- * The trade of each practice: the hero's dominant practice (the animal on the statue) makes this
- * trade walk and work more often. The boar has no practice, so no favourite.
- */
-export const METIER_DE_PRATIQUE = {
-  strength: "smith",
-  calisthenics: "champion",
-  yoga: "herbalist",
-  run: "watcher",
-  ride: "farmer",
-} as const satisfies Record<string, Role>;
-export const metierFavori = (animal: Animal | undefined): Role | undefined => {
-  const p = animal ? practiceOfAnimal(animal) : undefined;
-  return p ? METIER_DE_PRATIQUE[p] : undefined;
-};
-
 /** The party plays once per session key (the route's `grown`): true when `cle` is new. */
 export const feteDue = (cleSeance: string | undefined, celebree: string | undefined): boolean =>
   cleSeance !== undefined && cleSeance !== "" && cleSeance !== celebree;
-
-/**
- * Reduced motion: where everyone present stands for the party, on the square nearest the fire.
- * Those already on a cell of the square stay on it; the others take the free ones; when the square
- * is full the rest stay where they are.
- */
-export function rassembler(
-  gens: readonly { id: string; cellule: Case }[],
-  carte: Carte,
-): Record<string, Case> {
-  const [fx, fy] = emplacements.campfire.coin;
-  const loin = (c: Case) => Math.abs(c[0] - fx) + Math.abs(c[1] - fy);
-  const fixes = new Set((carte.occupees ?? []).map(cle));
-  const place = casesDuLieu("place", carte)
-    .filter((c) => !fixes.has(cle(c)))
-    .sort((a, b) => loin(a) - loin(b));
-  const sur = new Set(place.map(cle));
-  const gardes = new Set(gens.filter((g) => sur.has(cle(g.cellule))).map((g) => cle(g.cellule)));
-  const libres = place.filter((c) => !gardes.has(cle(c)));
-  const out: Record<string, Case> = {};
-  for (const g of gens) {
-    const c = sur.has(cle(g.cellule)) ? g.cellule : libres.shift();
-    if (c) out[g.id] = c;
-  }
-  return out;
-}
 
 /** The moment whose pool of lines (`villagers.<role>.<moment>`) a trade speaks from when touched. */
 export const MOMENT_REPLIQUE: Record<Role, "rest" | "menu_visit" | "boss_defeated"> = {
@@ -396,11 +353,6 @@ export type CibleVillageois = {
   h: number;
   /** A resting pose's own box on the map, dp (x0, y0, x1, y1): it replaces the standing figure's `l` x `h` above the feet (T40). */
   boite?: readonly [x0: number, y0: number, x1: number, y1: number];
-};
-/** What the map hands the screen for villagers: who stands where now, and turning one towards a finger. */
-export type PriseVillageois = {
-  cibles: () => CibleVillageois[];
-  tourner: (id: string, sens: 1 | -1) => void;
 };
 /** A villager's touch box above its feet, dp: the body, not the sprite's 96 dp canvas. */
 export const TOUCHE_L = COTE * 0.5;

@@ -6,8 +6,8 @@
 // of the island and a hash of the block, so the same land is drawn on every visit; a growing island
 // takes back the blocks it needs off the island, and shows the plan's once their cells are on it.
 
-import { ecranXY, HAUTEUR, LARGEUR, type Rect } from "./carteDemo";
-import { type Case, champsDuPlan } from "./isoLayout";
+import { ecranXY, HAUTEUR, LARGEUR } from "./carteDemo";
+import { champsDuPlan } from "./isoLayout";
 import type { Point } from "./ombres";
 import { cheminRuban, ruban } from "./ruban";
 import { SORTIES } from "./rues";
@@ -84,21 +84,6 @@ export const PARCELLES = {
 } as const;
 /** The river's band, gx in cells: the water cells (gx 2, every row of the master grid) with the stream's meander and banks. */
 export const EAU_GX: readonly [number, number] = [1.5, 3.5];
-/** How near the south road a plan field may stand over the painted ground, cells. */
-const MARGE_ROUTE = 0.3;
-const surRouteSud = (x0: number, y0: number, x1: number, y1: number) =>
-  ECHANTILLONS.some(
-    ([x, y]) =>
-      x > x0 - MARGE_ROUTE && x < x1 + MARGE_ROUTE && y > y0 - MARGE_ROUTE && y < y1 + MARGE_ROUTE,
-  );
-/** The plan's fields the painted ground keeps: none touches the river or a road (the farmers' district, tiers 8 and 9). */
-const CHAMPS_PEINTS = champsDuPlan
-  .map((f, i) => ({ ...f, i })) // the crop follows the plan's order, kept fields included
-  .filter(
-    ({ coin: [x, y], taille: [w, h] }) =>
-      !(x + w > EAU_GX[0] && x < EAU_GX[1]) && !surRouteSud(x, y, x + w, y + h),
-  );
-
 /** The ring (1 to `CONTACT`) of the nearest shown cell, in king moves, from a cell off the island; 0 when none is near. */
 function anneau(vu: (gx: number, gy: number) => boolean, gx: number, gy: number) {
   for (let r = 1; r <= CONTACT; r++)
@@ -234,49 +219,3 @@ export function champsDe(
 }
 
 // --- Painted fields (F4) -------------------------------------------------------------------------
-
-/** The painted crops (scripts/iso/rempart_champs.py), in the order the plan's fields take them. */
-const CULTURES = ["ble", "legumes", "labour"] as const;
-export type Culture = (typeof CULTURES)[number];
-
-/** A field tile's canvas (512 x 384 px at S, 8 px a dp), dp, and its anchor on the cell's bottom corner. */
-const TOILE_CHAMP = { w: 64, h: 48, ancre: [32, 41] } as const;
-
-export type TuileChamp = {
-  case: Case;
-  culture: Culture;
-  /** The field's back row (its smallest gy): the tile with the hedge on its back edge. */
-  haie: boolean;
-  /** Where it lies on the map, dp. */
-  rect: Rect;
-};
-
-/**
- * The plan's fields (those off the water and the road), each paved with painted tiles once all its cells show (the
- * island never shrinks, so a field never goes). One crop a field, the plan's order through
- * CULTURES, so two fields side by side ([0, 16] and [3, 17]) never share it; the hedge on the
- * back row only. Back to front.
- */
-export function tuilesChamps(vu: (gx: number, gy: number) => boolean): TuileChamp[] {
-  return CHAMPS_PEINTS.flatMap(({ coin: [fx, fy], taille: [fw, fh], i }) => {
-    const cases = cellules(fx, fy, fw, fh);
-    if (!cases.every(([gx, gy]) => vu(gx, gy))) return [];
-    return paver(cases, fy, CULTURES[i % CULTURES.length] ?? "ble");
-  }).sort(dos);
-}
-
-const dos = (a: TuileChamp, b: TuileChamp) => a.case[0] + a.case[1] - (b.case[0] + b.case[1]);
-
-/** Cells paved with one crop, the hedge on the back row `fy`. */
-function paver(cases: readonly (readonly [number, number])[], fy: number, culture: Culture) {
-  const { w, h, ancre } = TOILE_CHAMP;
-  return cases.map(([gx, gy]): TuileChamp => {
-    const [x, y] = ecranXY([gx + 1, gy + 1]);
-    return {
-      case: [gx, gy],
-      culture,
-      haie: gy === fy,
-      rect: { x: x - ancre[0], y: y - ancre[1], w, h },
-    };
-  });
-}

@@ -173,11 +173,6 @@ export const FLAMME_MIN_DP = 12;
 /** Share of the flame's height the base sinks into the hearth. */
 const ENFONCE = 0.02;
 
-/** A smoke puff's width in dp, and how far it climbs. E5 (anim-13, T4-07): thicker, readable at the opening framing. */
-export const FUMEE_LARGEUR = 36;
-/** A puff of smoke (and of a site's dust, Chantier.tsx): a cloud of three lobes in a 100 x 64 box. */
-export const VOLUTE =
-  "M22 60C4 60 2 38 20 34C18 14 44 6 54 22C66 10 92 20 86 40C100 46 94 62 78 60Z";
 export const FUMEE_MONTEE = 46;
 const FUMEE_DERIVE = 8;
 /** Share of a cycle one puff climbs (AUDIT-DA 6: the climbs end inside the cycle, so at rest none shows). */
@@ -245,9 +240,6 @@ export function variante(code: string): number {
 
 /** Whole beats per cycle of the flame's two height sines and of its light (plus `n`, or `2 n` for `vif`). */
 const BATTEMENTS_FLAMME = { haut: 6, vif: 9, lueur: 4 } as const;
-
-/** The flame's rest pose, also what a map without a clock shows. */
-export const FLAMME_REPOS = { echelle: 1, opacite: 1 } as const;
 
 /**
  * The flame at clock `c`: its height breathes (two sines, BATTEMENTS_FLAMME beats a cycle, so

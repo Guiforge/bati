@@ -188,11 +188,6 @@ export interface BuildingData {
   ancres?: readonly Ancre[];
 }
 
-/** The sails' sheet showing at `rank`, or null when the data has none (the map's own by-stage sheet then). */
-export function ailesAuRang(data: BuildingData, rank: number, base: number): string | null {
-  return data.ailes?.filter((a) => atteint(a, rank, base)).at(-1)?.sheet ?? null;
-}
-
 /** Base ranks (rule B) at which something of the building changes: each one is a tap of its own. */
 export function rangsDeBase(data: BuildingData): number[] {
   const rangs = new Set<number>();

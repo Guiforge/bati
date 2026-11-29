@@ -9,7 +9,7 @@
 // runs a new `depart` is published every VAGUE_MIN_MS of it.
 
 import { useIsFocused } from "expo-router";
-import { createContext, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { AccessibilityInfo } from "react-native";
 import {
   cancelAnimation,
@@ -55,30 +55,8 @@ export function angleAiles(c: number): number {
   return 2 * Math.PI * TOURS_PAR_RAFALE * lisse;
 }
 
-/** Latest start of a glint inside a cycle (share of it), so it ends before the next boundary. */
-const DELAI_MAX = 0.4;
-/** Share of a cycle one glint takes. */
-const DUREE_REFLET = 0.6;
-
-/**
- * A water glint at clock `c`: `avance` runs 0 to 1 along its stretch of canal, `opacite` fades
- * in and out (0 at both ends). `delai` (0 to 1) staggers cells. At a cycle boundary: 0 and 0.
- */
-export function reflet(c: number, delai: number): { avance: number; opacite: number } {
-  "worklet";
-  const u = (c % CYCLE_MS) / CYCLE_MS;
-  const v = Math.min(1, Math.max(0, (u - delai * DELAI_MAX) / DUREE_REFLET));
-  return { avance: v, opacite: Math.sin(Math.PI * v) };
-}
-
-/** The clock, or null when the map has none (it then stands still). */
-export const HorlogeContext = createContext<SharedValue<number> | null>(null);
-
 /** A wave start: `n` counts them, `c0` is the clock value one began at. */
 export type Depart = { n: number; c0: number };
-/** The one source of a wave start, with the clock: the walkers plan only on a change of `n`. */
-export const DepartContext = createContext<SharedValue<Depart> | null>(null);
-
 export function useHorloge(): {
   c: SharedValue<number>;
   depart: SharedValue<Depart>;

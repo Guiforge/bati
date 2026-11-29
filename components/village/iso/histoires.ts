@@ -15,12 +15,6 @@ import type { IdPose } from "./reposTable";
 
 export type IdHistoire = "vieux_dort" | "dispute_forge" | "apprenti_panier";
 
-/**
- * What the old man leans on: the camp's seat log (accessoires.ts BUCHES, the one at 12.25, 9.85, in
- * cell 12,9). A sleeper sits on the ground, so it has a support or it sits on nothing (H0-10). Each
- * seat is a cell beside the log, on the square (the cells 11,11 / 11,12 / 10,11 hold figurines).
- */
-export const BUCHE_DU_CAMP: Case = [12, 9];
 const SIEGES_VIEUX: readonly Case[] = [
   [11, 9],
   [12, 10],

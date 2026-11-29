@@ -37,26 +37,6 @@ export const disque = (c: Point, r: number, n = 10): Point[] =>
     return [c[0] + r * Math.cos(a), c[1] + r * Math.sin(a)];
   });
 
-/** `n` points per span of a Catmull-Rom spline through `pts` (it passes through every one), the last point included. */
-export function lisse(pts: readonly Point[], n: number): Point[] {
-  const at = (i: number) => pts[Math.max(0, Math.min(pts.length - 1, i))] ?? [0, 0];
-  const out: Point[] = [];
-  for (let i = 0; i < pts.length - 1; i++)
-    for (let k = 0; k < n; k++) {
-      const t = k / n;
-      const [p0, p1, p2, p3] = [at(i - 1), at(i), at(i + 1), at(i + 2)];
-      const f = (j: 0 | 1) =>
-        0.5 *
-        (2 * p1[j] +
-          (p2[j] - p0[j]) * t +
-          (2 * p0[j] - 5 * p1[j] + 4 * p2[j] - p3[j]) * t * t +
-          (3 * p1[j] - p0[j] - 3 * p2[j] + p3[j]) * t * t * t);
-      out.push([f(0), f(1)]);
-    }
-  const fin = pts.at(-1);
-  return fin ? [...out, fin] : out;
-}
-
 const r1 = (n: number) => Math.round(n * 10) / 10;
 /** Grid polygons as one screen `d` (dp, rounded to a tenth). */
 export const cheminRuban = (polys: readonly (readonly Point[])[]): string =>

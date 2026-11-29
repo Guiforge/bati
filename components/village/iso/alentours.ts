@@ -7,8 +7,6 @@
 // __tests__/iso-perf-compteur.test.tsx counts view sizes): TOILE_* below are its numbers in dp.
 // Everything is a function of the island and a hash: the same land on every launch.
 
-import { createContext } from "react";
-import { ALENTOURS, type Alentours, COUCHES_ALENTOURS } from "@/constants/isoPoc";
 import type { BuildingCode } from "@/db/schema";
 import type { VillageTier } from "@/db/village";
 import { COTE, ecranXY, etatCarte, LARGEUR } from "./carteDemo";
@@ -17,39 +15,14 @@ import { CASES, type Case } from "./isoLayout";
 import type { Stade } from "./isoSpec";
 import { clairiere, distCases, mulberry32 } from "./monde";
 import type { Point } from "./ombres";
-import { type NomPiece, PIECES, TOILES_PIECES } from "./piecesPosees";
-import type { Emprise } from "./profondeur";
+import type { NomPiece } from "./piecesPosees";
 import { SORTIES } from "./rues";
 import { BANDES_TERRAIN } from "./solBandes";
-import { FONDU_TERRAIN, TERRAIN } from "./terrain";
+import { TERRAIN } from "./terrain";
 
-export type { Alentours };
-export { FONDU_TERRAIN, TERRAIN };
-
-/** The layers on in this tree: the shipped flags, or what dev-iso's link asks for. */
-export const AlentoursContext = createContext<Alentours>(ALENTOURS);
-
-/** The layers a `?peint=` link names (`tout` for all); absent, the shipped flags. */
-export function alentoursDe(p: string | undefined): Alentours {
-  if (p === undefined) return ALENTOURS;
-  const noms = p.split(",");
-  return Object.fromEntries(
-    COUCHES_ALENTOURS.map((c) => [c, noms.includes("tout") || noms.includes(c)]),
-  ) as Alentours;
-}
-
-/** Whether the opening frame is the tight one (carteDemo.ts `cadrage`): the painted ground and forest both on. */
-export const cadreSerre = (a: Alentours): boolean => a.sol && a.foret;
+export { TERRAIN };
 
 // --- Ground --------------------------------------------------------------------------------------
-
-/** The terrain is cut in a grid of tiles of one size (1656 x 1614 px), so no image passes a GPU texture's 2048. */
-export const TUILES_TERRAIN = { colonnes: 3, rangees: 4 } as const;
-/** One terrain tile, dp. */
-export const TUILE_TERRAIN = {
-  w: TERRAIN.w / TUILES_TERRAIN.colonnes,
-  h: TERRAIN.h / TUILES_TERRAIN.rangees,
-} as const;
 
 /** The ground's tier bands (scripts/iso/cuire_sol.py): a baked chunk exists per band, each one adding to the band below. */
 const BANDES_SOL = ["t1-3", "t4-6", "t7-9", "t10-12"] as const;
@@ -72,17 +45,6 @@ export function tuileTerre(
     if (v) return v;
   }
   return { jour, nuit };
-}
-
-/** An `evenodd` path: the box `r` (with a margin) less the painted terrain, where the vector ground still shows. */
-export function horsTerrain(r: { x: number; y: number; w: number; h: number }): string {
-  const m = FONDU_TERRAIN;
-  const [x0, y0] = [TERRAIN.x + m, TERRAIN.y + m];
-  const [w, h] = [TERRAIN.w - 2 * m, TERRAIN.h - 2 * m];
-  return (
-    `M${r.x - 20} ${r.y - 20}h${r.w + 40}v${r.h + 40}h${-(r.w + 40)}Z` +
-    `M${x0} ${y0}h${w}v${h}h${-w}Z`
-  );
 }
 
 // --- Forest --------------------------------------------------------------------------------------
@@ -675,42 +637,6 @@ function bouleauxDuPre(ok: OkMasse): Masse[] {
     : [];
 }
 
-/** The south road's centre line in map dp, a point every 0.3 cell: what a ground shadow must keep off. */
-const AXE_ROUTE_SUD: readonly (readonly [number, number])[] = ROUTE_SUD.slice(1).flatMap((p, i) => {
-  const q = ROUTE_SUD[i] ?? p;
-  const n = Math.max(1, Math.ceil(Math.hypot(p[0] - q[0], p[1] - q[1]) / 0.3));
-  return Array.from({ length: n }, (_, k) =>
-    ecranXY([q[0] + ((p[0] - q[0]) * k) / n, q[1] + ((p[1] - q[1]) * k) / n]),
-  );
-});
-/** The road corridor's half width, dp (about 36 px on screen, plus a margin). */
-const DEMI_ROUTE = 34;
-
-/**
- * A ground shadow's ellipse (centre, radii, map dp) made to keep off the south road (loupe BC r5, "no
- * ground shadow on the road corridor"): shrunk about the foot (fx, fy) until no point of the road's
- * axis lies within a corridor half width of it, or dropped (null) when even the smallest still
- * reaches the road. Edges stay as crisp as the caller draws them.
- */
-export function ombreHorsRoute(
-  fx: number,
-  fy: number,
-  cx: number,
-  cy: number,
-  rx: number,
-  ry: number,
-): { cx: number; cy: number; rx: number; ry: number } | null {
-  for (const k of [1, 0.8, 0.6, 0.45]) {
-    const e = { cx: fx + (cx - fx) * k, cy: fy + (cy - fy) * k, rx: rx * k, ry: ry * k };
-    const touche = AXE_ROUTE_SUD.some(
-      ([px, py]) =>
-        ((px - e.cx) / (e.rx + DEMI_ROUTE)) ** 2 + ((py - e.cy) / (e.ry + DEMI_ROUTE / 2)) ** 2 < 1,
-    );
-    if (!touche) return e;
-  }
-  return null;
-}
-
 /**
  * Back to front over the whole lisiere: the first (undergrowth strip, mirror) pair, the mass's own
  * mirror first, that no mass within 3 cells wears (the lattice, `combler` and `boucher` each pick
@@ -1174,33 +1100,6 @@ function bordure(ok: OkMasse): Masse[] {
 export type Voile = { cx: number; cy: number; rx: number; ry: number; dedans: number };
 /** How far past the island's half width the veil reaches its full strength (dp; down it is the same ratio), and that strength. Simulated on the p06 capture: 0.96 becomes 1.19. */
 export const VOILE_PORTEE = { x: 560, force: 0.2 } as const;
-/**
- * The north clearing's local darkening (loupe BC r5, criterion 9): the bright peach glade near screen px
- * (580-840, 470-720) at p06 out-shone the village by 0.2 in three windows. A soft ellipse fixed in the
- * world inside the veil's Svg, in the veil's own deep olive (isoVoileJour, never grey): `opacite` at
- * its centre, flat to `plat` of its radius, then a soft edge. Centre in grid cells, radii in map dp.
- * Not measured here (it needs a capture and loupe_checks.py core): 0.30 is an estimate meant to leave about 5 % of margin.
- */
-export const CLAIRIERE_NORD_ASSOMBRIE = {
-  centre: [-5.5, -11.3],
-  rx: 135,
-  ry: 90,
-  opacite: 0.18,
-  plat: 0.45,
-} as const;
-/**
- * The same olive veil, wider (loupe BC r6, criterion 9): the whole bright north meadow, which as windows the size
- * of the village out-shone it by 3 points of mean at p06. Its bottom edge fades out at the village's top.
- * Simulated on the r6 capture (scripts/iso/simule_voile_coeur.py): 0.20 on top of the clearing's 0.18 leaves
- * the brightest window about 2 points under the village's mean. Not measured on a new capture.
- */
-export const PRAIRIE_NORD_ASSOMBRIE = {
-  centre: [-5.8, -9.6],
-  rx: 333,
-  ry: 153,
-  opacite: 0.2,
-  plat: 0.45,
-} as const;
 const CACHE_VOILE = new WeakMap<readonly (readonly boolean[])[], Voile>();
 
 /** The veil of a tier: centred on the island's middle, as wide as the island plus `VOILE_PORTEE`, so it grows with the tier and darkens the surroundings only. */
@@ -1226,15 +1125,6 @@ export function voileVillage(visible: readonly (readonly boolean[])[]): Voile {
 }
 
 // --- Props ---------------------------------------------------------------------------------------
-
-/** A prop's canvas (240 x 220 px), dp, and where its foot is in it (a share of its height). */
-export const TOILE_ACCESSOIRE = { w: 57.6, h: 52.8, pied: 212 / 220 } as const;
-
-/** A prop's canvas: the fixed one, or a painted piece's own (piecesPosees.ts), the foot at the same share of its height. */
-export const toileDe = (nom: Accessoire["nom"]): { w: number; h: number; pied: number } =>
-  nom in TOILES_PIECES
-    ? { ...TOILES_PIECES[nom as NomPiece], pied: TOILE_ACCESSOIRE.pied }
-    : TOILE_ACCESSOIRE;
 
 export const NOMS_ACCESSOIRES = [
   "caisses_1",
@@ -1375,32 +1265,4 @@ export function accessoiresMontres(
       (a.palier ?? 1) <= palier &&
       (a.avant ?? Number.POSITIVE_INFINITY) > palier,
   );
-}
-
-/**
- * The painted pieces (piecesPosees.ts: quarters, stumps, countryside) that show at a tier: decor on the props' own path, from their first
- * tier to the one that replaces them in place. A piece with no `hors` stands on the island and waits for its cell.
- */
-export function piecesMontrees(
-  visible: readonly (readonly boolean[])[],
-  palier: VillageTier,
-  solPeint = false,
-): Accessoire[] {
-  return PIECES.filter(
-    (a) =>
-      (a.hors ? solPeint : visible[a.case[1]]?.[a.case[0]] === true) &&
-      a.palier <= palier &&
-      (a.avant ?? Number.POSITIVE_INFINITY) > palier,
-  );
-}
-
-/** A prop's footprint in the depth order: its cell, or its building's for one on a roof. */
-export const empriseAccessoire = (a: Accessoire, roof?: Emprise): Emprise =>
-  roof ?? { coin: a.case, emprise: [1, 1] };
-
-/** A prop's foot, map dp: its own grid point, else its cell's middle nudged by a hash (no grid of props). */
-export function piedAccessoire(a: Accessoire): readonly [number, number] {
-  if (a.pied) return ecranXY([a.pied[0], a.pied[1]]);
-  const h = mulberry32(a.case[0] * 131 + a.case[1] * 977);
-  return ecranXY([a.case[0] + 0.5 + (h() - 0.5) * 0.24, a.case[1] + 0.5 + (h() - 0.5) * 0.24]);
 }

@@ -115,9 +115,6 @@ const aretes = (camp: boolean): readonly Arete[] =>
   );
 
 export const ARETES = aretes(false);
-/** H1-06: the camp's streets, narrow earth paths (all rank 0, LARGEURS[0]); the wider ranks wait for the island to grow. */
-export const ARETES_CAMP = aretes(true);
-
 export type Sentier = {
   code: BuildingCode;
   porte: Point;
@@ -172,44 +169,6 @@ export const SENTIERS: readonly Sentier[] = buildingCodes.flatMap((code): Sentie
 
 /** The paved square round the campfire, a blob wider than a cell. No soft edge (AUDIT-DA 6: its faint flat copy read as a pale ring with a hard rim). */
 export const PLACE: string = blob(feu[0], feu[1], 1.5, 9, GRAINE, 8);
-export const CASE_PLACE: Case = feu;
-
-/** The four neighbours of a cell, the ways a street runs. */
-const VOISINS = [
-  [1, 0],
-  [-1, 0],
-  [0, 1],
-  [0, -1],
-] as const;
-
-/**
- * Where a street stops short on the island (audit T43 round 1: the tier-1 cross ended in the void):
- * every shown street cell whose street carries on over a cell the island does not show yet gets a
- * stone on that side, so the arm ends on something. Pure; a growing island moves or drops them.
- */
-export function bornesDeRue(montre: (gx: number, gy: number) => boolean): readonly Point[] {
-  return RUES.flatMap(([gx, gy]) =>
-    montre(gx, gy)
-      ? VOISINS.filter(([dx, dy]) => estRue(gx + dx, gy + dy) && !montre(gx + dx, gy + dy)).map(
-          ([dx, dy]): Point => {
-            const [nx, ny] = noeud([gx, gy]);
-            return [nx + dx * 0.3, ny + dy * 0.3];
-          },
-        )
-      : [],
-  );
-}
-
-/** A stone's outline (screen `d`) on grid point `p`: a squat seven-sided pebble, a quarter cell wide, never twice the same. */
-export function bornePath(p: Point): string {
-  const pts = Array.from({ length: 7 }, (_, i): Point => {
-    const a = (2 * Math.PI * i) / 7;
-    const r = 0.13 * (0.8 + 0.4 * hasard(Math.floor(p[0]), Math.floor(p[1]), 67 + i, GRAINE));
-    return [p[0] + r * Math.cos(a), p[1] + r * Math.sin(a)];
-  });
-  return cheminRuban([pts]);
-}
-
 /** A road leaving the village (FIN-CAR): from a street's last cell on the island's edge, out into the world. */
 export type Sortie = {
   /** The street cell it leaves from: it shows once that cell does. */

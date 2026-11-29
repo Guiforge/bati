@@ -4,7 +4,7 @@
 // hash of the cell (solVarie.ts `hasard`), so the same ground is drawn on every visit.
 
 import { ecranXY } from "./carteDemo";
-import { estTerre, hasard } from "./solVarie";
+import { hasard } from "./solVarie";
 
 const KNOTS = 6;
 const r1 = (n: number) => Math.round(n * 10) / 10;
@@ -26,12 +26,4 @@ export function blob(gx: number, gy: number, r: number, sel = 0, graine = 7, n =
     `${r1((at(i)[0] + at(i + 1)[0]) / 2)},${r1((at(i)[1] + at(i + 1)[1]) / 2)}`;
   const q = (i: number) => `Q${r1(at(i)[0])},${r1(at(i)[1])} ${mid(i)}`;
   return `M${mid(0)}${Array.from({ length: n }, (_, i) => q(i + 1)).join("")}Z`;
-}
-
-/** Radius of a lawn patch: wide when land lies all around (patches overlap), tight beside water or the rim. */
-export function rayonPlaque(visible: (gx: number, gy: number) => boolean, gx: number, gy: number) {
-  for (let dx = -1; dx <= 1; dx++)
-    for (let dy = -1; dy <= 1; dy++)
-      if (!visible(gx + dx, gy + dy) || !estTerre(gx + dx, gy + dy)) return 0.82;
-  return 1.1;
 }

@@ -93,21 +93,6 @@ export function ileCentree(ile: Ile, largeur: number, hauteur: number): Ile {
 }
 
 /**
- * `v` zoomed by `k` about `focal` (dp from the area's centre, e.g. the point between two fingers):
- * the map point under it stays under it. `k` is applied after the zoom bound, so a pinch against
- * the bound does not drag the map along; `ramener` then holds the island in view.
- */
-export function zoomerAutour(v: Vue, focal: { x: number; y: number }, k: number, l: Limites): Vue {
-  "worklet";
-  const zoom = Math.min(l.zmax, Math.max(l.zmin, v.zoom * k));
-  const reel = zoom / v.zoom;
-  return ramener(
-    { zoom, x: focal.x - (focal.x - v.x) * reel, y: focal.y - (focal.y - v.y) * reel },
-    l,
-  );
-}
-
-/**
  * A point of the area (dp from its top left, as a tap reports it) to the map's own dp: undoes the
  * camera, a scale about the map's centre then a shift, the map being centred in the area.
  */

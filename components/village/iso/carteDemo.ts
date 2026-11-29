@@ -1,10 +1,8 @@
 // Geometry and state of the demo map (app/dev-iso.tsx, IsoCarteDemo.tsx), kept out of the component
 // module so Fast Refresh keeps working on it.
 
-import { buildingStage } from "@/constants/buildingLevels";
-import { buildingStageFor, type VisualStage } from "@/constants/buildingStages";
 import orderRaw from "@/constants/isoOrdre.json";
-import { type Alentours, BATIMENT_MOTEUR } from "@/constants/isoPoc";
+import type { Alentours } from "@/constants/isoPoc";
 import spec from "@/constants/isoSpec.json";
 import { type BuildingCode, buildingCodes, buildingDefinitions } from "@/db/schema";
 import type { VillageTier } from "@/db/village";
@@ -13,9 +11,7 @@ import {
   type Case,
   emplacements,
   etapes,
-  ileSeule,
   ileVisible,
-  paliers,
   sol,
   TAILLE,
   troncons,
@@ -33,7 +29,7 @@ import { MAQUETTES } from "./maquettes";
 import { rolesPresents } from "./marcheurs";
 import { opaque } from "./masque";
 import type { Ile } from "./navigation";
-import { enveloppe, LUNE, ombreAiles, type Point } from "./ombres";
+import { enveloppe, type Point } from "./ombres";
 import { peintDe } from "./peints";
 import {
   casesSousOmbre,
@@ -58,38 +54,14 @@ export const ecranXY = ([gx, gy]: Point): Point => [
   ((gx + gy) * COTE) / 4,
 ];
 export const ecran = (p: Point): string => ecranXY(p).join(",");
-export const losange = ([gx, gy]: Case): string =>
-  [ecran([gx, gy]), ecran([gx + 1, gy]), ecran([gx + 1, gy + 1]), ecran([gx, gy + 1])].join(" ");
 /** A closed SVG path through grid points. */
 export const cheminSvg = (points: readonly Point[]): string => `M${points.map(ecran).join("L")}Z`;
-
-/** The shadows whose screen box meets `r`, as one path: a ground tile clips to its own, not the map's. */
-export function ombresDans(ombres: readonly (readonly Point[])[], r: Rect): string {
-  return ombres
-    .filter((o) => {
-      const pts = o.map(ecranXY);
-      return (
-        pts.some(([x]) => x >= r.x) &&
-        pts.some(([x]) => x <= r.x + r.w) &&
-        pts.some(([, y]) => y >= r.y) &&
-        pts.some(([, y]) => y <= r.y + r.h)
-      );
-    })
-    .map(cheminSvg)
-    .join("");
-}
 
 /** The game's closest zoom, isoSpec.json `zoom.max` (a cell of `cellDp`), in demo units. */
 export const ZOOM_MAX = (spec.zoom.max * spec.cellDp) / COTE;
 // Deliberately further out than the game's `zoom.min` (0.8 in demo units): qa's captures need the
 // whole grid on one phone screen, about 0.4 on a 411 dp width. A demo bound, not the game's.
 export const ZOOM_MIN = 0.3;
-/** The game zoom of qa's close captures (checklist item 33), the demo's "0,6" button (`vueSur` takes game zooms: 1.6 here). */
-export const ZOOM_CAPTURE = 0.6;
-/** `ZOOM_CAPTURE` in demo units, what `vueFoyer` takes: the scale of a building alone (BatimentSeul). */
-export const ZOOM_FOYER_SEUL = (ZOOM_CAPTURE * spec.cellDp) / COTE;
-/** One press of + or -. */
-export const CRAN = 1.25;
 /** The share of the area the island fills at the opening frame: its tips (paths, rim) never touch the edges. */
 export const MARGE_CADRAGE = 0.92;
 const borne = (z: number) => Math.min(ZOOM_MAX, Math.max(ZOOM_MIN, z));
@@ -243,30 +215,13 @@ function cadrageDe(visible: readonly (readonly boolean[])[], w: number, h: numbe
   };
 }
 
-/** The campfire's centre: the village square, where qa's close captures look. */
-export const PLACE: Point = (() => {
-  const { coin, emprise } = emplacements.campfire;
-  return [coin[0] + emprise[0] / 2, coin[1] + emprise[1] / 2];
-})();
-
 /** The camera's move to the building that rose (the moment itself plays from the tap, moment.ts). */
 // 700 ms, ease-in-out: the old 500 ms read as a jump (audit-anim anim-09).
-export const CROISSANCE_CAMERA_MS = 700;
 /** A building's footprint centre, where the camera looks when it has just grown. */
 export const centreBatiment = (code: BuildingCode): Point => {
   const { coin, emprise } = emplacements[code];
   return [coin[0] + emprise[0] / 2, coin[1] + emprise[1] / 2];
 };
-
-/**
- * The view at the game's zoom `zoomJeu` (isoSpec.json `zoom`, in cells of `cellDp`: 0.6 is 1.6 in
- * demo units) with grid point `p` in the middle of the area.
- */
-export function vueSur(p: Point, zoomJeu: number): Vue {
-  const zoom = borne((zoomJeu * spec.cellDp) / COTE);
-  const [x, y] = ecranXY(p);
-  return { zoom, x: zoom * (LARGEUR / 2 - x), y: zoom * (HAUTEUR / 2 - y) };
-}
 
 /**
  * The close view of a building (dev captures, `?foyer=`): centred on its sprite's box, so the roof
@@ -295,53 +250,7 @@ export function vueFoyer(
   };
 }
 
-/** Zoom by `facteur` about the centre of the area, within the bounds. */
-export function zoomer(v: Vue, facteur: number): Vue {
-  const zoom = borne(v.zoom * facteur);
-  const k = zoom / v.zoom;
-  return { zoom, x: v.x * k, y: v.y * k };
-}
-
 export type Rect = { x: number; y: number; w: number; h: number };
-
-/** How far the bottom row reaches past the map (AUDIT-DA 17): the island's bank hangs under its lowest vertex. */
-const DEBORD = 36;
-/**
- * The map's tiles, in dp, for a screen of `ratio` px per dp: each at most 1024 px a side (an Svg
- * is a bitmap that size), each reaching 1 dp into its right and lower neighbours. A tile edge
- * falls between physical pixels (390 dp is 1023.75 px at 2.625, and the zoom scales it again), so
- * two tiles that only touched each antialiased their edge against nothing and left a 1 px seam
- * (qa, L0-T15). Overlapping, the tile on top fades its edge over the same drawing beneath.
- */
-export function tuiles(ratio: number): Rect[] {
-  const pas = Math.floor(1024 / ratio) - 1;
-  const rects: Rect[] = [];
-  for (let y = TUILES_X0[1]; y < HAUTEUR - 1; y += pas)
-    for (let x = TUILES_X0[0]; x < LARGEUR - 1; x += pas)
-      rects.push({
-        x,
-        y,
-        w: Math.min(pas + 1, LARGEUR - x),
-        h: Math.min(pas + 1, HAUTEUR - y + DEBORD),
-      });
-  return rects;
-}
-
-/**
- * The top left of the first tile: the map grew up and left, so the ground tiles start where the
- * land does (the cells with a tier, to the next 8 dp), not at the old map's corner. The grid's
- * unused corners are not tiled: the same 6 Svg at 2.625 as before.
- */
-const TUILES_X0: readonly [x: number, y: number] = (() => {
-  let [x0, y0] = [0, 0];
-  for (const c of CASES) {
-    if (paliers[c[1]]?.[c[0]] == null) continue;
-    const [x, y] = ecranXY(c);
-    x0 = Math.min(x0, x - COTE / 2);
-    y0 = Math.min(y0, y);
-  }
-  return [Math.floor(x0 / 8) * 8, Math.floor(y0 / 8) * 8];
-})();
 
 const DEPART = buildingCodes.filter((code) => buildingDefinitions[code].tier === 1);
 
@@ -351,14 +260,6 @@ export function etatAvec(palier: VillageTier, debout: Iterable<BuildingCode>) {
   const montres = buildingCodes.filter((code) =>
     emplacements[code].cases.every(([gx, gy]) => visible[gy]?.[gx]),
   );
-  return { visible, montres };
-}
-
-/** The island of a building alone (`ileSeule`) and the buildings whose plot is on it. */
-export function etatSeul(code: BuildingCode) {
-  const visible = ileSeule(code);
-  // Only this building: a neighbour whose plot falls on the margin would cast its own big shadow.
-  const montres = [code];
   return { visible, montres };
 }
 
@@ -375,10 +276,6 @@ const palierDuTerrain = (code: BuildingCode): VillageTier => etapes[code];
 
 const ORDRE_STADES: readonly Stade[] = ["rough", "solid", "grand"];
 
-/** The engine's stages past the painted ones (legendary, mythic) draw as the last painted stage. */
-export const enStade = (v: VisualStage): Stade =>
-  v === "legendary" || v === "mythic" ? "grand" : v;
-
 /**
  * The stage a hero's building level shows (constants/buildingLevels.ts `buildingStage`), within
  * the stages the building has: the highest one not past the wanted stage, else its first.
@@ -388,20 +285,6 @@ export function stadeReel(code: BuildingCode, voulu: Stade): Stade {
   const max = ORDRE_STADES.indexOf(voulu);
   return stades.filter((s) => ORDRE_STADES.indexOf(s) <= max).at(-1) ?? stades[0] ?? "rough";
 }
-
-/**
- * The stage a hero's building level draws. Flag off: today's mapping (buildingStage). Flag on: the
- * stage table's (buildingStageFor), so a rank past 6 can draw its own stage once one is painted.
- */
-export const stadeDuNiveau = (code: BuildingCode, niveau: number): Stade =>
-  stadeReel(
-    code,
-    BATIMENT_MOTEUR ? enStade(buildingStageFor(code, niveau)) : buildingStage(niveau),
-  );
-
-/** The stage a level draws as the engine names it (legendary, mythic kept): the painted sprite's, so its tap mask. */
-export const stadeVisuel = (code: BuildingCode, niveau: number): VisualStage =>
-  buildingStageFor(code, niveau);
 
 /**
  * The demo's stage rule: rough at the tier its plot joins the island, then one stage more per
@@ -435,30 +318,6 @@ export const spriteDe = (
   peintDe(code, stade, ambiance) ??
   MAQUETTES[nomImage(code, stade, ambiance)] ??
   MAQUETTES[nomImage(code, stade, "nuit")];
-/**
- * The sails' sheet beside a windmill's stages: `windmill_sails.webp` is the night's. A stage that
- * has its own sheet (`windmill_sails_grand.webp`, the engine's bigger sails) wears it; every stage
- * without one keeps the shared sheet, so nothing changes until one is painted.
- */
-export const ailesDe = (
-  code: BuildingCode,
-  stade?: Stade,
-  ambiance: Ambiance = "nuit",
-  /** The data's sheet for the rank (`ailesAuRang`), before the stage's: `windmill_sails_<feuille>.webp`. */
-  feuille?: string | null,
-): SpriteIso | undefined => {
-  const clef = feuille ?? stade;
-  const propre = clef
-    ? ((ambiance === "nuit" ? undefined : MAQUETTES[`${code}_sails_${clef}.${ambiance}.webp`]) ??
-      MAQUETTES[`${code}_sails_${clef}.webp`])
-    : undefined;
-  return (
-    propre ??
-    (ambiance === "nuit" ? undefined : MAQUETTES[`${code}_sails.${ambiance}.webp`]) ??
-    MAQUETTES[`${code}_sails.webp`]
-  );
-};
-
 /** A decor or water image standing on one cell of the master grid. */
 export type PieceCarte = PieceEau & { case: Case; decor: boolean };
 
@@ -527,22 +386,6 @@ export const LANTERNES: readonly PieceCarte[] = ([[7, 6]] as const).map((c) => (
   case: c,
   decor: true,
 }));
-
-/** F3: under the painted props the vector lantern (and so its pool of light, AmbianceCarte) is gone. */
-export const lanterneVisible = (peint: Pick<Alentours, "decor">) => !peint.decor;
-
-/** T39: the lantern is a small prop, decoded at 0.7 of the plain size (Planche `echelle`; iso-detail models it). */
-export const ECHELLE_DECODE_LANTERNE = 0.7;
-
-/**
- * The lantern's two glass faces on its 512 x 768 sheet: the convex hulls of its amber pixels
- * (measured on decor_lanterne.webp, 6128 of them) grown by 2 px. By day a dark pane covers them, so
- * nothing warm is lit (the VeillesDessinees rule); iso-lanterne.test.tsx keeps every pixel inside.
- */
-export const VERRES_LANTERNE = [
-  "269,227 283,231 308,244 313,248 313,347 309,350 295,344 272,332 269,296",
-  "323,248 326,245 360,228 366,227 366,328 358,334 338,344 327,349 323,348",
-] as const;
 
 export type Animal = "poule";
 /** The poses of an animal's sheet, in the order of horloge.ts `poseAnimal`. */
@@ -711,9 +554,6 @@ export const reduitPiece = (cle: string) =>
 /** A piece's anchor on its cell's bottom corner; the cascade's falling sheet (canvas `sails`) is centred on the cell's back corner. */
 export const posePiece = ([gx, gy]: Case, s: SpriteIso): Rect => poseEn([gx + 1, gy + 1], s);
 export const poseChute = (c: Case, s: SpriteIso): Rect => poseEn(c, s);
-/** A villager-canvas sprite (`cellCenter` anchor, animals too): its anchor on the centre of its cell. */
-export const poseCentre = ([gx, gy]: Case, s: SpriteIso): Rect => poseEn([gx + 0.5, gy + 0.5], s);
-
 /** Where the sails lie: their centre on the stage's pivot, at the stage's scale. Still in lot 1. */
 export function poseAiles(corps: Rect, s: SpriteIso, ailes: SpriteIso): Rect | null {
   if (!s.ailes) return null;
@@ -788,27 +628,6 @@ export function ombreContactDe(
       ];
     }),
   ];
-}
-
-/**
- * The ground a shown building darkens, in grid coordinates, one counter-clockwise hull per part
- * (the clip unites them under nonzero): its stage's exported shadow plus its sails at rest. A plot
- * with no image at its stage is flat and casts none. Every stage has a mock-up since L1-T07; the
- * largest zone over all stages (ombres.ts `zoneOmbre`) is the layout test's, not the screen's.
- */
-export function ombresDe(code: BuildingCode, stade: Stade, ambiance: Ambiance = "nuit"): Point[][] {
-  const s = spriteDe(code, stade, ambiance);
-  if (!s) return [];
-  const [gx, gy] = emplacements[code].coin;
-  const ailes = ailesDe(code, stade);
-  const locales = [
-    ...s.ombre.map(paires),
-    // A painted windmill's sails carry no volumes (and its pivot no grid point): no swept shadow.
-    ...(s.ailes && ailes?.volumes && !peintDe(code, stade, ambiance)
-      ? ombreAiles(ailes.volumes, s.ailes.pivotGrille, s.ailes.echelle, 0, LUNE)
-      : []),
-  ];
-  return locales.map((p) => grandi(code, enveloppe(p.map(([x, y]): Point => [gx + x, gy + y]))));
 }
 
 /** One unit of height on the map, in dp: pxPerUnit * sin 60 (iso-maquettes test), in sprite px, scaled like a cell. */

@@ -8,7 +8,6 @@
 // plain string (an effect, no re-render); app/dev-iso.tsx reads the camera once the map has settled
 // and calls `construireDump`. The pure part (ids, projection) is below and is what the test covers.
 
-import { createContext, useContext, useEffect, useId } from "react";
 import { COTE, HAUTEUR, LARGEUR } from "./carteDemo";
 import type { SpriteIso } from "./isoSpec";
 import { MAQUETTES } from "./maquettes";
@@ -33,31 +32,6 @@ export type EntreeDump = {
   container?: string;
   screenFixed?: boolean;
 };
-
-/** What the collector holds: a registration key (React's useId + index) to the entry as JSON. */
-export type Collecteur = Map<string, string>;
-
-export const DumpContext = createContext<Collecteur | null>(null);
-
-/**
- * Registers sprites while mounted. The thunk runs only when a collector is provided, so a map
- * without `?dump=` pays one context read per sprite and builds nothing.
- */
-export function useDump(entrees: () => EntreeDump | readonly (EntreeDump | null)[] | null) {
-  const collecteur = useContext(DumpContext);
-  const uid = useId();
-  const liste = collecteur ? entrees() : null;
-  const cle = liste ? JSON.stringify(liste) : null;
-  useEffect(() => {
-    if (!collecteur || cle === null) return;
-    const lues: (EntreeDump | null)[] = [JSON.parse(cle)].flat();
-    const cles = lues.flatMap((e, k) => (e ? [[`${uid}:${k}`, JSON.stringify(e)] as const] : []));
-    for (const [k, v] of cles) collecteur.set(k, v);
-    return () => {
-      for (const [k] of cles) collecteur.delete(k);
-    };
-  }, [collecteur, uid, cle]);
-}
 
 // --- Ids -----------------------------------------------------------------------------------------
 

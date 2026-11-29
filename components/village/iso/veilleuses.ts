@@ -4,7 +4,6 @@
 // (never one per window), at most NOEUDS_FENETRES + NOEUDS_PORTES for the map; both are 0 at every
 // cycle boundary and outside a wave, so a map at rest shows no light.
 
-import { createContext } from "react";
 import type { BuildingCode } from "@/db/schema";
 import type { AccrochesStade } from "./feux";
 import { CYCLE_MS } from "./horloge";
@@ -24,9 +23,6 @@ export type Veille = {
   /** The buildings whose motion file moves (mouvement.ts), set where the plan is made. */
   mouvement?: ReadonlySet<BuildingCode>;
 };
-
-/** The wave's lights, set where the walkers' plan lives (IsoCarteDemo `Objets`). */
-export const VeilleContext = createContext<Veille | null>(null);
 
 import { graine } from "./graine";
 
@@ -108,18 +104,6 @@ export function porte(t: number, visites: readonly (readonly [number, number])[]
 }
 
 type Pt = readonly [number, number];
-/** The box (sprite px) holding a stage's windows, with a margin for the face's slope. */
-export function boiteFenetres(a: AccrochesStade): { x: number; y: number; w: number; h: number } {
-  const xs = a.fenetres.flatMap((f) => [f.px[0] - f.largeur / 2, f.px[0] + f.largeur / 2]);
-  const ys = a.fenetres.flatMap((f) => [
-    f.px[1] - f.hauteur / 2 - f.largeur * 0.3,
-    f.px[1] + f.hauteur / 2 + f.largeur * 0.3,
-  ]);
-  const x = Math.min(...xs);
-  const y = Math.min(...ys);
-  return { x, y, w: Math.max(...xs) - x, h: Math.max(...ys) - y };
-}
-
 /** One window's corners (sprite px): a parallelogram, its top and bottom edges running with its face. */
 export function coinsFenetre(f: AccrochesStade["fenetres"][number]): Pt[] {
   const [cx, cy] = f.px;

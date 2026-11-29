@@ -6,21 +6,16 @@
 // painting itself, so a banner never floats above a tall empty canvas.
 
 import { ANIMAL_TOKEN } from "@/constants/animalColors";
-import { buildingCeiling } from "@/constants/buildingLevels";
 import { rawColors } from "@/constants/rawColors";
 import { ANIMAL_OF } from "@/db/crestRules";
 import type { BuildingCode } from "@/db/schema";
 import type { CrestShape } from "../Crest";
 import { COTE, type Rect } from "./carteDemo";
-import { graine } from "./graine";
 import { batiments, type SpriteIso, type Stade } from "./isoSpec";
 import type { Masque } from "./tapBatiment";
 
 /** Buildings that wear no banner on their last stage: an open fire, a road. */
 export const SANS_BANNIERE: ReadonlySet<BuildingCode> = new Set(["campfire", "high_road"]);
-
-/** Glints that twinkle in one wave (one animated node each); the others stay still drawings. */
-export const ECLATS_ANIMES = 2;
 
 /** The banner's box in dp: a pole from the roof's top, its cloth flying to the right. */
 export const BANNIERE_L = COTE * 0.5;
@@ -61,10 +56,6 @@ export function bannieres(
       .slice(0, BANNIERES_MAX),
   );
 }
-
-/** Whether a building at `niveau` has reached its highest rank (buildingLevels.ts `buildingCeiling`). */
-export const legendaire = (code: BuildingCode, niveau: number): boolean =>
-  niveau > 0 && niveau >= buildingCeiling({ tier: batiments[code].tier, code });
 
 /** The widest run of opaque cells of row `r`, [first, end) in cells; null for an empty row. */
 function plusLargeSuite(m: Masque, r: number): readonly [number, number] | null {
@@ -144,16 +135,6 @@ export function boiteMarteau(code: BuildingCode, stade: Stade, s: SpriteIso, cor
   };
 }
 
-/** The legendary buildings whose glint twinkles in a wave: the first ECLATS_ANIMES that fly a banner. */
-export function eclatsAnimes(
-  legendaires: Iterable<BuildingCode>,
-  stade: (code: BuildingCode) => Stade,
-): ReadonlySet<BuildingCode> {
-  return new Set(
-    [...legendaires].filter((code) => avecBanniere(code, stade(code))).slice(0, ECLATS_ANIMES),
-  );
-}
-
 /**
  * The colour a last-stage banner takes from the crest: the animal's fill, the boar's first quarter,
  * null before the crest exists (the banner keeps its own cloth). Only the colour: at a banner's size
@@ -164,18 +145,4 @@ export function tissuBlason(crest: CrestShape | null): string | null {
   if (crest.animal === "boar")
     return rawColors[ANIMAL_TOKEN[crest.quarters ? ANIMAL_OF[crest.quarters[0]] : "bear"]];
   return rawColors[ANIMAL_TOKEN[crest.animal]];
-}
-
-/** Half-turns of a banner's slow sway per 5 s cycle (1 to 3 by building, so two never move in step), and its reach in radians. */
-const BALANCE_MAX = 0.07;
-export const balancement = (code: string): number => 1 + (graine(code) % 3);
-
-/**
- * A banner's tilt about its pole's foot at clock `c`: two sines of whole beats per cycle, so it is
- * 0 at every cycle boundary (the rest pose) and never in step with another building's.
- */
-export function inclinaisonBanniere(c: number, battements: number): number {
-  "worklet";
-  const t = 2 * Math.PI * ((c % 5000) / 5000);
-  return BALANCE_MAX * (0.7 * Math.sin(t * battements) + 0.3 * Math.sin(t * (battements + 1)));
 }

@@ -31,9 +31,6 @@ export type DetailCase = {
 };
 const VIDE: DetailCase = { teinte: null, decal: null, galets: [] };
 
-/** T39: the ink width of the ground (rim, pebbles, decals), map units: the sprites carry 8 px of ink at 384 px a cell, so 1.2 at 48 units a cell. */
-export const ENCRE_SOL = 1.2;
-
 /** Selectors of the hash, one per pick, so two picks on a cell are independent. */
 const SEL = { teinte: 1, chance: 2, genre: 3, a: 4, b: 5, rot: 6, bruit: 7, galet: 10 } as const;
 
@@ -94,10 +91,6 @@ export const SOUS_BATIMENT: ReadonlySet<number> = new Set(
 );
 const brut = (gx: number, gy: number) => sol[gy]?.[gx];
 const estChemin = (gx: number, gy: number) => brut(gx, gy) === "chemin" || brut(gx, gy) === "pont";
-
-/** The colour variant of a plot (a building's earth), one per plot, drawn by its corner cell. */
-export const terreDe = (gx: number, gy: number, v: VariantesSpec): TokenCouleur =>
-  choisir<VarianteSol>(v.terre, hasard(gx, gy, SEL.teinte, v.graine)).couleur;
 
 /**
  * Pebbles along the sides of a grass cell that touch the path (the path's cell may join later):
@@ -303,17 +296,6 @@ const FORMES: Record<GenreDecal, readonly Poly[]> = {
     ],
   ],
 };
-
-/** An irregular pebble about (x, y), half-axes `rx` and `ry` in dp: seven corners, each pushed in or out by a hash of its place. */
-export function dessinGalet(x: number, y: number, rx: number, ry: number): string {
-  const r = (n: number) => Math.round(n * 100) / 100;
-  const pts = Array.from({ length: 7 }, (_, i) => {
-    const a = (i / 7) * 2 * Math.PI;
-    const k = 0.75 + 0.5 * hasard(Math.round(x), Math.round(y), 90 + i, 3);
-    return `${r(x + rx * k * Math.cos(a))},${r(y + ry * k * Math.sin(a))}`;
-  });
-  return `M${pts.join("L")}Z`;
-}
 
 /** A decal's `d` at screen point (x, y), turned by `rot` degrees: the pose is in the path, no transform. */
 export function dessinDecal(genre: GenreDecal, x: number, y: number, rot: number): string {

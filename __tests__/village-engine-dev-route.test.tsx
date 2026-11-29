@@ -62,6 +62,12 @@ const MIDNIGHT = new Date(2026, 10, 9, 23, 0);
 const clock = (now = NOON, dayOnly = false) => ({ now, dayOnly });
 const full = (n: number, light: "day" | "night" = "day") => ({
   ...villageInput(n, light, null, "rich", 1),
+  // the dev route has no medals (its boxes are compared with png's, G8L-81): the ceilings only
+  training: {
+    best: [],
+    muscle: {},
+    ceiling: villageInput(n, light, null, "rich", 1).training?.ceiling,
+  },
   // G8-04: the new map's painted layers are on unless `peint` names others
   layers: { paintedGround: true, paintedForest: true, paintedDecor: true },
 });
@@ -127,7 +133,9 @@ describe.each([
         const got = devSceneInput({ palier: String(n) }, clock());
         expect(got.village.villageLevel).toBe(n);
         expect(got.mode).toBe("map");
-        expect(got.drawn).toEqual(Object.fromEntries(standingAt(content, n).map((id) => [id, n])));
+        // G8L-81: every rank is clamped by its building's ceiling, as the CLI's max state is
+        expect(got.drawn).toEqual(villageInput(n, "day", null, "rich", 1).drawn);
+        expect(Object.keys(got.drawn).sort()).toEqual([...standingAt(content, n)].sort());
         expect(got.village.buildings).toEqual(got.drawn);
       }
     });
@@ -258,7 +266,12 @@ describe.each([
         expect(now).toEqual(expect.arrayContaining(before));
         before = now;
       }
-      expect(before).toEqual([...standingAt(content, 12)].sort());
+      // the keep and the monument are crowns drawn as buildings from their level (G8L-35)
+      expect(before).toEqual(expect.arrayContaining([...standingAt(content, 12)]));
+      expect(before.filter((id) => !standingAt(content, 12).includes(id as never))).toEqual([
+        "keep",
+        "monument",
+      ]);
     });
 
     test("hide=ground,air mounts exactly the layers but ground and air", async () => {

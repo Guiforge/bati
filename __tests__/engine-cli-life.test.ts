@@ -37,8 +37,8 @@ describe("engine life command", () => {
     expect(JSON.parse(r.stdout)).toEqual({
       id: "hen",
       days: 30,
-      // G8L-19 round 2 tripled rich's lifeAfterTouchMs (60 s to 180 s): 12 waves a session, 4 before
-      wavesPerSession: 12,
+      // rich's life is the spec's 60 s again (perf plan 1.6, 2026-11-29, after G8L-19 round 2 had tripled it): 4 waves a session
+      wavesPerSession: 4,
       sessions: 30,
       rareActs: rareActs(30),
       rareActsPerSession: rareActs(30) / 30,

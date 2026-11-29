@@ -90,7 +90,8 @@ describe("objects layer depth order", () => {
     // G8L-18b: 171 before the portrait layout
     // G8L-21: + 7 at level 12, two stalls, four lanterns and the monument (169 before)
     // G8L-26: 176 -> 173, final layout
-    expect(shown.size).toBe(173);
+    // G8L-33 and wave 18 (parked.ts): the props and every skirt piece wait, the keep's standards and pennants joined: 67
+    expect(shown.size).toBe(67);
     expect(objectsOf(input, staticOrder()).map((e) => e.id)).toEqual(
       staticOrder().filter((id) => shown.has(id)),
     );
@@ -157,18 +158,6 @@ describe("skirt pieces beside their building", () => {
       }
     expect(apart).toEqual([]);
   });
-
-  // G8L-26: the well (8,9) has no skirt piece now and no district wall stands behind any piece; the windmill's p1 and the fence cloture_1@-8,-3 stand for them
-  // G8L-10c: (6,14) is a well place cell, which districts leave free since G8L-10, so the wall there is gone; the nearest wall behind the piece is (5,15)
-  test("the windmill's back piece is drawn after decor:cloture_1@-8,-3 at level 12, with and without the order", () => {
-    for (const o of [staticOrder(), undefined]) {
-      const ids = objectsOf(at(maxed, 12), o).map((e) => e.id);
-      expect(ids.indexOf("decor:cloture_1@-8,-3")).toBeGreaterThan(-1);
-      expect(ids.indexOf("skirtPiece:windmill@-8,-1/p1")).toBeGreaterThan(
-        ids.indexOf("decor:cloture_1@-8,-3"),
-      );
-    }
-  });
 });
 
 describe("occupancy and bounds", () => {
@@ -191,12 +180,12 @@ describe("occupancy and bounds", () => {
 
   test("a decor entity that blocks stop makes its cell stop in the occupancy", () => {
     const scene = composeScene(at(maxed, 12), content);
-    const wall = scene.layers.objects.find((e) => e.id === "decor:district.wall@7,14");
+    const wall = scene.layers.objects.find((e) => e.id === "decor:menhir_1@-2,-7");
     assert(wall);
     expect(wall.blocks).toBe("stop");
-    // G8L-26: district.wall@5,15 -> @7,14, the walls follow the new district
-    expect(wall.footprint).toEqual({ corner: [7, 14], size: [1, 1] });
-    expect(blocksAt(scene.occupancy, [7, 14])).toBe("stop");
+    // G8L-33: the district walls are parked, a standing stone is a decor that is still drawn at 12
+    expect(wall.footprint).toEqual({ corner: [-2, -7], size: [1, 1] });
+    expect(blocksAt(scene.occupancy, [-2, -7])).toBe("stop");
   });
 
   test("bounds is the island in map dp, rounded to 1e-3, at levels 1, 6 and 12", () => {

@@ -56,7 +56,8 @@ describe("composeScene drops entities whose body art is not in production", () =
       // district pieces are decor with no art.json entry (districtEntities, not decorEntities)
       (e) => (e.kind === "decor" && !e.id.startsWith("decor:district.")) || e.kind === "forest",
     );
-    expect(new Set(seen.map((e) => e.kind))).toEqual(new Set(["decor", "forest"]));
+    // the painted forest starts at level 13 (FOREST_FROM), so no forest entity stands at 12
+    expect(new Set(seen.map((e) => e.kind))).toEqual(new Set(["decor"]));
     expect(
       seen
         .filter((e) => entryOf(e, bodyOf(e) ?? "", flagged)?.production !== true)
@@ -97,30 +98,21 @@ describe("composeScene drops entities whose body art is not in production", () =
     ).toEqual([]);
   });
 
+  // G8L-33: the camp props are parked (parked.ts) and the forest starts at level 13 (FOREST_FROM): neither is drawn through 12
   test.each(["forestConfig", "campConfig"] as const)(
-    "the production flag decides for %s: with the real content its entities are drawn, flagged false they are absent",
+    "%s entities are not drawn at any level 1 to 12, flagged production or not",
     (name) => {
+      const kind = name === "forestConfig" ? "forest" : "decor";
       const real = { forestConfig: content.forestConfig, campConfig: content.campConfig }[
         name
       ]() as Table;
-      const off = {
-        ...content,
-        [name]: () =>
-          Object.fromEntries(
-            Object.entries(real).map(([k, v]) => [k, { ...v, production: false }]),
-          ) as unknown as ReturnType<Content[typeof name]>,
-      } as Content;
-      const kind = name === "forestConfig" ? "forest" : "decor";
-      const own = (c: Content) =>
-        entitiesAt(12, "day", c)
-          .filter((e) => {
+      for (let level = 1; level <= 12; level++)
+        expect(
+          entitiesAt(level, "day", allProduction(content)).filter((e) => {
             const v = bodyOf(e);
             return e.kind === kind && v !== undefined && v in real;
-          })
-          .map((e) => e.id)
-          .sort();
-      expect(own(content).length).toBeGreaterThan(0);
-      expect(own(off)).toEqual([]);
+          }),
+        ).toEqual([]);
     },
   );
 });

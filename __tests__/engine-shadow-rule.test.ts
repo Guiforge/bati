@@ -250,6 +250,7 @@ describe("sails count in the rule", () => {
 
 // The lines of the rule as audited (decor tied to another building counts). Delete a line here when its pair stops overlapping; never add one.
 // G8L-26: the sacred grove's five went with its move to [0,-6].
+// G8L-54: the castle wall's mythic shadow (repainted top stage, G8L-54 sheet) no longer reaches the rocks at 18,10.
 const PINNED = [
   "armory rough building:castle_wall",
   "armory solid building:castle_wall",
@@ -260,7 +261,6 @@ const PINNED = [
   "castle_wall solid decor:rochers_a@18,10",
   "castle_wall grand decor:rochers_a@18,10",
   "castle_wall legendary decor:rochers_a@18,10",
-  "castle_wall mythic decor:rochers_a@18,10",
   "high_road rough decor:bosquet_b@19,10",
   "high_road solid decor:bosquet_b@19,10",
   "high_road grand decor:bosquet_b@19,10",

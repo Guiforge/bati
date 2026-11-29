@@ -653,6 +653,7 @@ export function planWave(input: WaveInput): WavePlan {
     favoured: input.favoured?.startsWith("trader:") ? roleOf(input.favoured) : null,
     inhabitants,
     animals: w.spots.map((s) => s.cell),
+    ...(scene.veil && { veil: scene.veil }),
   });
   const movers = new Map(tw.movers.map((m) => [m.role, m]));
   // G8L-33: a trader who rests this wave rests by a building no other figure rests by; walkers and the favoured all stay

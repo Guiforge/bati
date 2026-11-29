@@ -34,6 +34,8 @@ export type TradeInput = {
   favoured: string | null;
   inhabitants: readonly Cell[];
   animals: readonly Cell[];
+  /** scene.veil: a cell a painting in front covers (1 or 2) is never a standing spot where an open one remains. */
+  veil?: Grid<Uint8Array>;
 };
 export type TradeWave = {
   wave: number;
@@ -159,11 +161,16 @@ function weighted(
   // equal weights over every place the actor may reach are no weights: today's scores, unrounded
   const table = band && unequal(all, band) ? band : undefined;
   return [...names]
-    .map((p) => ({
-      cells: placeCells(content, input.villageLevel, input.standing, p),
-      weight: weightOf(table, p),
-      named: table?.[p] !== undefined,
-    }))
+    .map((p) => {
+      const cells = placeCells(content, input.villageLevel, input.standing, p);
+      // a cell behind a painting (the campfire's bowl) puts the feet under it: kept only when no open cell remains
+      const open = cells.filter((c) => !input.veil || !(getCell(input.veil, c) ?? 0));
+      return {
+        cells: open.length > 0 ? open : cells,
+        weight: weightOf(table, p),
+        named: table?.[p] !== undefined,
+      };
+    })
     .filter((l) => l.cells.length > 0);
 }
 

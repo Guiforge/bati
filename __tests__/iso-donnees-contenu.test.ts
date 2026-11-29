@@ -17,10 +17,12 @@ import { buildingOf } from "@/content/village/generated/index.node";
 const campfire = buildingOf("campfire");
 const watchtower = buildingOf("watchtower");
 
+// Re-pinned 2026-11-29 (securing pass): the campfire's and watchtower's lights, anchors and gag moved with the
+// G8L-77b map (mythic from rank 9, not 10) and the repaints of their stages; read off the content as it stands.
 const CAMPFIRE = {
   code: "campfire",
   mesure: {
-    sommet: 46,
+    sommet: 512,
     contact: [
       [0, 0.3],
       [0.05, 0],
@@ -64,86 +66,54 @@ const CAMPFIRE = {
         sprite: "elements/gag_9",
       },
       {
-        rank: 10,
+        rank: 9,
         beat: "A low wooden table with two full bowls, a dog asleep under it.",
         sprite: "elements/gag_10",
       },
     ],
   },
-  // G8L-19: the campfire's lights re-placed per stage on its night paintings (one fire at (455, 955) before); the legacy
-  // data has no until, so a stage's lights stay on at the next ones
   lights: [
     { kind: "fire", at: [435, 975], fromRank: 1 },
     { kind: "fire", at: [466, 954], fromRank: 1 },
-    { kind: "fire", at: [432, 957], fromRank: 3 },
-    { kind: "fire", at: [456, 925], fromRank: 3 },
-    { kind: "fire", at: [425, 991], fromRank: 3 },
-    { kind: "fire", at: [472, 948], fromRank: 5 },
-    { kind: "fire", at: [469, 686], fromRank: 7 },
-    { kind: "fire", at: [475, 924], fromRank: 7 },
-    { kind: "fire", at: [465, 505], fromRank: 7 },
-    { kind: "fire", at: [463, 612], fromRank: 7 },
-    { kind: "fire", at: [472, 736], fromRank: 7 },
-    { kind: "fire", at: [441, 757], fromRank: 7 },
-    { kind: "fire", at: [356, 821], fromRank: 10 },
-    { kind: "fire", at: [448, 877], fromRank: 10 },
-    { kind: "fire", at: [433, 925], fromRank: 10 },
-    { kind: "fire", at: [526, 787], fromRank: 10 },
-    { kind: "fire", at: [493, 732], fromRank: 10 },
-    { kind: "fire", at: [444, 839], fromRank: 10 },
+    { kind: "fire", at: [440, 925], fromRank: 3 },
+    { kind: "fire", at: [468, 905], fromRank: 3 },
+    { kind: "fire", at: [455, 940], fromRank: 3 },
+    { kind: "fire", at: [447, 900], fromRank: 5 },
+    { kind: "fire", at: [420, 800], fromRank: 7 },
+    { kind: "fire", at: [478, 795], fromRank: 7 },
+    { kind: "fire", at: [449, 760], fromRank: 7 },
+    { kind: "fire", at: [400, 815], fromRank: 7 },
+    { kind: "fire", at: [500, 815], fromRank: 7 },
+    { kind: "fire", at: [449, 822], fromRank: 7 },
+    { kind: "fire", at: [445, 560], fromRank: 9 },
+    { kind: "fire", at: [400, 660], fromRank: 9 },
+    { kind: "fire", at: [490, 650], fromRank: 9 },
+    { kind: "fire", at: [445, 735], fromRank: 9 },
+    { kind: "fire", at: [370, 760], fromRank: 9 },
+    { kind: "fire", at: [525, 755], fromRank: 9 },
     { kind: "fire", at: [455, 955], fromRank: 1, parJour: true },
+    { kind: "fire", at: [297, 815], fromRank: 5 },
+    { kind: "fire", at: [587, 811], fromRank: 5 },
+    { kind: "fire", at: [278, 928], fromRank: 7 },
+    { kind: "fire", at: [620, 924], fromRank: 7 },
   ],
   clanMark: null,
   teasers: [
-    {
-      fromRank: 2,
-      untilRank: 3,
-      sprite: "elements/teaser_r2",
-      anchorOffset: [233, -40],
-    },
-    {
-      fromRank: 4,
-      untilRank: 5,
-      sprite: "elements/teaser_r4",
-      anchorOffset: [233, -40],
-    },
-    {
-      fromRank: 6,
-      untilRank: 7,
-      sprite: "elements/teaser_r6",
-      anchorOffset: [233, -40],
-    },
-    {
-      fromRank: 8,
-      untilRank: 9,
-      sprite: "elements/teaser_r8",
-      anchorOffset: [233, -40],
-    },
-    {
-      fromRank: 9,
-      untilRank: 10,
-      sprite: "elements/teaser_r9",
-      anchorOffset: [233, -40],
-    },
+    { fromRank: 2, untilRank: 3, sprite: "elements/teaser_r2", anchorOffset: [233, -40] },
+    { fromRank: 4, untilRank: 5, sprite: "elements/teaser_r4", anchorOffset: [233, -40] },
+    { fromRank: 6, untilRank: 7, sprite: "elements/teaser_r6", anchorOffset: [233, -40] },
+    { fromRank: 8, untilRank: 9, sprite: "elements/teaser_r8", anchorOffset: [233, -40] },
   ],
   ancres: [
-    {
-      kind: "smoke",
-      at: [460, 830],
-      fromRank: 1,
-    },
-    {
-      kind: "magic",
-      at: [470, 200],
-      fromRank: 10,
-    },
+    { kind: "smoke", at: [460, 830], fromRank: 1 },
+    { kind: "magic", at: [445, 545], fromRank: 9 },
   ],
 };
 
 const WATCHTOWER = {
   code: "watchtower",
   mesure: {
-    sommet: 24,
+    sommet: 22,
     contact: [
       [0, 0],
       [0.6, 0],
@@ -187,15 +157,13 @@ const WATCHTOWER = {
       },
       {
         rank: 3,
-        fromBase: 10,
+        fromBase: 9,
         beat: "A plain wooden post topped by a very wide stork nest, a stork and two grown chicks at rest in it, a stool and an empty bucket at the foot of the post. Sober and quiet, nobody, no letters, matte, ink outlines, iso angle..",
         sprite: "elements/gag_10",
       },
     ],
   },
   lights: [
-    // G8L-19: the tower's windows re-placed on its night paintings, by rank (a fire and three windows at base 10 before:
-    // the rule-B base gate on a light is held by the test below)
     { kind: "fenetre", at: [480, 794], fromRank: 1 },
     { kind: "fenetre", at: [433, 802], fromRank: 1 },
     { kind: "fenetre", at: [372, 708], fromRank: 3 },
@@ -204,24 +172,9 @@ const WATCHTOWER = {
   clanMark: null,
   teasers: [],
   ancres: [
-    {
-      kind: "smoke",
-      at: [450, 75],
-      fromRank: 3,
-      fromBase: 10,
-    },
-    {
-      kind: "fenetre",
-      at: [510, 745],
-      fromRank: 3,
-      fromBase: 10,
-    },
-    {
-      kind: "magic",
-      at: [450, 200],
-      fromRank: 3,
-      fromBase: 10,
-    },
+    { kind: "smoke", at: [450, 75], fromRank: 3, fromBase: 9 },
+    { kind: "fenetre", at: [510, 745], fromRank: 3, fromBase: 9 },
+    { kind: "magic", at: [450, 200], fromRank: 3, fromBase: 9 },
   ],
 };
 

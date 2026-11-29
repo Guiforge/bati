@@ -101,7 +101,8 @@ describe("the attach points come from building.json and hand.json", () => {
     expect(accrochesDe("watchtower", "solid")?.cheminee).toBeNull();
     expect(accrochesDe("watchtower", "grand")?.cheminee).toEqual([450, 75]);
     expect(accrochesDe("watchtower", "rough")?.cheminee).toBeNull();
-    expect(accrochesDe("farm", "grand")?.cheminee).toEqual([292, 570]);
+    // the farm's first smoke anchor (rank 9, which the legacy table draws on the grand painting) sits on the repainted roof
+    expect(accrochesDe("farm", "grand")?.cheminee).toEqual([481, 578]);
     expect(accrochesDe("farm", "solid")?.cheminee).toBeNull();
     expect(accrochesDe("windmill", "grand")?.cheminee).toEqual([239, 660]);
     expect(accrochesDe("windmill", "solid")?.cheminee).toBeNull();
@@ -420,10 +421,11 @@ describe("what a village shows", () => {
   });
 
   // wave 6: six hearths, the training ground's fire from rank 1 since G8L-19
-  test("tier 12: six hearths, four chimneys, four smokes", () => {
+  test("tier 12: seven hearths, four chimneys, four smokes", () => {
     // tier 12, all buildings at level 5. Upgrades stop on solid there and their lights start at base
     // rank 10, so watchtower and castle_wall are dark. Hearths: campfire, tent, training_dummy,
     // forge, dragon_lair. Chimneys: campfire, forge, windmill, farm. Smokes = chimneys.
-    expect(compte(12, buildingCodes, 5)).toEqual({ foyers: 6, cheminees: 4, fumees: 4 });
+    // the quarry's lights are fires only now (content), so it is a seventh hearth
+    expect(compte(12, buildingCodes, 5)).toEqual({ foyers: 7, cheminees: 4, fumees: 4 });
   });
 });

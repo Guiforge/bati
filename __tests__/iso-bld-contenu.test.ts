@@ -111,7 +111,7 @@ describe("campfire", () => {
       "grand",
       "legendary",
       "legendary",
-      "legendary",
+      "mythic", // G8L-77b: the mythic stage starts at rank 9 (rough 1, solid 3, grand 5, legendary 7, mythic 9)
       "mythic",
     ]);
     expect(Object.keys(stades)).toHaveLength(5);
@@ -127,7 +127,7 @@ describe("campfire", () => {
       "elements/teaser_r6",
       null,
       "elements/teaser_r8",
-      "elements/teaser_r9",
+      null, // the r9 teaser is gone: the mythic stage it announced starts at 9
       null,
     ]);
     expect(gagIsOneAtATime(campfire)).toBe(true);

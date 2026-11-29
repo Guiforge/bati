@@ -248,8 +248,10 @@ const placements = (layout as unknown as { placements: { building: string; at: n
 const plotOf = (code: string) => placements.find((p) => p.building === code)?.at;
 
 describe("layout.json, the master grid (L0-T03)", () => {
-  test("all 21 buildings are placed, once", () => {
-    expect(placements.map((p) => p.building).toSorted()).toEqual([...buildingCodes].toSorted());
+  test("all 21 buildings are placed, once, with the keep and the monument (G8L-35)", () => {
+    expect(placements.map((p) => p.building).toSorted()).toEqual(
+      [...buildingCodes, "keep", "monument"].toSorted(),
+    );
   });
 
   test("footprints in building.json are blender's, from heights.json", () => {

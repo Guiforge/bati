@@ -19,6 +19,7 @@ import {
   focusOn,
   frameScene,
   openingBox,
+  townBox,
   zoomBy,
   zoomLevelOf,
 } from "@/src/engine/core/camera";
@@ -346,7 +347,14 @@ describe("VillageMap rotation and memory", () => {
     villageRuntime.camera = edge;
     await mount();
     await act(() => layoutOf("village-map", 800, 400));
-    const limits = cameraLimits(a, { w: 800, h: 400 }, steps, steps[0] ?? 0, 0);
+    // G8L-87: pinched in past the opening, the map clamps to the town as well as to the island (VillageMap's townOf)
+    const opened = openingBox(compose(input()));
+    const town = {
+      box: townBox(opened),
+      opening: frameScene(opened, landscape, zoom).zoom,
+      bottom: 0,
+    };
+    const limits = cameraLimits(a, landscape, steps, steps[0] ?? 0, 0, town);
     const got = villageRuntime.camera;
     assert(got);
     expect(got.zoom).toBe(1);

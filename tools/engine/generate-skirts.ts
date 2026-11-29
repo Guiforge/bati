@@ -21,7 +21,7 @@ import { NIGHT_GRADE, nightLand } from "./ground-night";
 import { type Emitter, emittersOf, firelightInput, layFirelight } from "./night-light";
 
 // G8L-51: the yards' light constants live with the firelight now
-export { CAST_LIGHT, POOL_LIGHT } from "./night-light";
+export { POOL_LIGHT } from "./night-light";
 
 import { colour, type Raster } from "./png/draw";
 import { bodyKey } from "./png/resolve";

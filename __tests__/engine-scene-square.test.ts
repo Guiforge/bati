@@ -8,7 +8,11 @@ import { ART_CELL_PX, CELL_DP, project } from "@/src/engine/core/projection";
 import { blocksAt } from "@/src/engine/nav/occupancy";
 import { composeScene } from "@/src/engine/scene/compose";
 import { islandOn } from "@/src/engine/scene/fields";
-import { districtCandidates as candidates, innerTurn } from "@/src/engine/scene/square";
+import {
+  districtCandidates as candidates,
+  districtEntities,
+  innerTurn,
+} from "@/src/engine/scene/square";
 import type { Content, Crest, Entity, Scene, SceneInput } from "@/src/engine/scene/types";
 
 const maxed: SceneInput = JSON.parse(
@@ -226,8 +230,10 @@ describe("vocation set", () => {
 });
 
 describe("districts", () => {
+  // G8L-33: composeScene parks the districts' houses, shops, workshops and walls (parked.ts); the quota, the seed and the
+  // vocation re-skin are the part's own output, read before that filter
   const pieces = (input: SceneInput) =>
-    objects(input).filter((e) => e.configId.startsWith("district."));
+    districtEntities(input, content, [], islandOn(content, input.village.villageLevel));
   const at = (level: number, seed = 1, vocation: string | null = null) =>
     pieces(inputAt(level, { seed, vocation }));
   const d = content.mapAt(12).layout.districts;
@@ -515,13 +521,14 @@ describe("invariant 5 over the square, water and rampart", () => {
         expect({ level, lost }).toEqual({ level, lost: [] });
         before = now;
       }
-      expect(before.size).toBeGreaterThan(100);
+      // the district pieces are parked (G8L-33): the wall, bridges, statue and the rest are what stands
+      expect(before.size).toBeGreaterThan(50);
     }
   });
 
   test("every pose float of these modules is rounded to 1e-3, never -0", () => {
     const list = all(composeScene(rich(12), withFall)).filter(mine);
-    expect(list.length).toBeGreaterThan(100);
+    expect(list.length).toBeGreaterThan(50);
     for (const e of list)
       for (const v of Object.values(e.pose))
         expect({

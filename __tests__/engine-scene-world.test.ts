@@ -11,6 +11,7 @@ import { KIND_COSTS, partCost } from "@/src/engine/scene/costs";
 import { imageHosts } from "@/src/engine/scene/decode";
 import { bled, GROUND_RASTER } from "@/src/engine/scene/ground";
 import { LAYERS } from "@/src/engine/scene/kinds";
+import { PARKED } from "@/src/engine/scene/parked";
 import type { Content, Entity, Scene } from "@/src/engine/scene/types";
 import { ROOT } from "@/tools/engine/format";
 import { checkTerrain } from "@/tools/engine/generate";
@@ -58,13 +59,20 @@ const PLACES = [0, 1, 2, 3].flatMap((r) =>
     pose: { x: -930 + 590 * c, y: -1850 + 998 * r, w: 591, h: 999 },
   })),
 );
-/** G8L-11: the places under the off-island pieces of levels 10 to 12 get a tile per level a piece first stands. */
-const YARDS: Record<string, number[]> = { "10": [10, 11], "11": [10, 11, 12], "21": [12] };
+/** The stage variants a place wears (G8L-60 to 76: .t3, .t4, .t5, .v8 to .v11 beside .t4-8 and .t7-12), the highest
+ * fromLevel at or under the level wins; the yards of the parked pieces (parked.ts) never show. */
+const TERRAIN = content.mapAt(12).layout.terrain as unknown as {
+  art: string;
+  variants?: { art: string; fromLevel: number }[];
+}[];
 const visualAt = (rc: string, level: number): string => {
-  const yard = (YARDS[rc] ?? []).filter((l) => l <= level).pop();
-  if (yard !== undefined) return `terrain_${rc}.t${yard}`;
-  if (level >= 7) return `terrain_${rc}.t7-12`;
-  return level >= 4 ? `terrain_${rc}.t4-8` : `terrain_${rc}`;
+  const place = TERRAIN.find((t) => t.art === `terrain_${rc}`);
+  assert(place);
+  let best = { art: place.art, from: 0 };
+  for (const v of place.variants ?? [])
+    if (v.fromLevel <= level && v.fromLevel > best.from && !PARKED.terrain.has(v.art))
+      best = { art: v.art, from: v.fromLevel };
+  return best.art;
 };
 const summary = (es: readonly Entity[]) =>
   es.map((e) => ({
@@ -90,22 +98,23 @@ describe("terrain entities in the world layer", () => {
     expect(summary(composeScene(input(3), on).layers.world)).toEqual(expected(3));
   });
 
-  test("level 4 keeps the ids and poses and swaps every place to its .t4-8 art", () => {
+  test("level 4 keeps the ids and poses and swaps every place to its stage art", () => {
     const at3 = composeScene(input(3), on).layers.world.map((e) => e.id);
     const at4 = composeScene(input(4), on).layers.world;
     expect(at4.map((e) => e.id)).toEqual(at3);
     expect(summary(at4)).toEqual(expected(4));
   });
 
-  test("levels 1 to 12 reach all 42 art names of the world group, 12 entities each", () => {
+  test("levels 1 to 12 reach every art name of the world group but the parked yards, 12 entities each", () => {
     const seen = new Set<string>();
     for (let n = 1; n <= 12; n++) {
       const world = composeScene(input(n), on).layers.world;
       expect(world).toHaveLength(12);
       for (const e of world) seen.add(e.slot[0]?.visual ?? "");
     }
-    expect([...seen].sort()).toEqual(Object.keys(table).sort());
-    expect(seen.size).toBe(42);
+    const reachable = Object.keys(table).filter((k) => !PARKED.terrain.has(k));
+    expect([...seen].sort()).toEqual(reachable.sort());
+    expect(seen.size).toBe(Object.keys(table).length - PARKED.terrain.size);
   });
 
   test("worldLayer is what composeScene puts in layers.world, night included", () => {

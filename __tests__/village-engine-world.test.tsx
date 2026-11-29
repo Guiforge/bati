@@ -4,6 +4,7 @@ import { render, screen } from "@testing-library/react-native";
 import { Image, PixelRatio, StyleSheet } from "react-native";
 import * as content from "@/components/village/engine/content";
 import { VillageMap } from "@/components/village/engine/VillageMap";
+import { composeScene } from "@/src/engine/scene/compose";
 import { decodeSize } from "@/src/engine/scene/decode";
 import { villageInput } from "@/tools/engine/scene-cmd";
 
@@ -36,7 +37,6 @@ const PLACES = [0, 1, 2, 3].flatMap((r) =>
   [0, 1, 2].map((c) => ({
     id: `terrain:terrain_${r}${c}@${c},${r}`,
     art: `terrain_${r}${c}`,
-    variant: `terrain_${r}${c}.t4-8`,
     pose: { left: -930 + 590 * c, top: -1850 + 998 * r, width: 591, height: 999 },
   })),
 );
@@ -54,7 +54,9 @@ describe("terrain hosts in the app", () => {
   ] as const)(
     "level %i, %s: 12 Image hosts, testID = entity id, decode-sized source, cover, under every ground host",
     async (n, light) => {
-      await render(<VillageMap input={villageInput(n, light, null, "standard", 1)} />);
+      const input = villageInput(n, light, null, "standard", 1);
+      const scene = composeScene(input, content);
+      await render(<VillageMap input={input} />);
       const all = images();
       const terrain = all.filter((h) => String(h.props.testID).startsWith("terrain:"));
       expect(ids(terrain)).toEqual(PLACES.map((p) => p.id));
@@ -64,7 +66,8 @@ describe("terrain hosts in the app", () => {
       terrain.forEach((h, k) => {
         const p = PLACES[k];
         assert(p);
-        const name = n >= 4 && p.variant ? p.variant : p.art;
+        // the stage art the scene wears at this level (.t3, .t4, .t4-8, ...), engine-scene-world pins which
+        const name = scene.layers.world.find((e) => e.id === p.id)?.slot[0]?.visual ?? p.art;
         const art = world[name]?.[light];
         assert(art);
         const want = decodeSize(
@@ -88,11 +91,15 @@ describe("terrain hosts in the app", () => {
   test("the ids hold from level 3 to 4: the source swaps, the host never remounts", async () => {
     const view = await render(<VillageMap input={villageInput(3, "day", null, "standard", 1)} />);
     const at3 = ids(images().filter((h) => String(h.props.testID).startsWith("terrain:")));
+    const at = (n: number, id: string) =>
+      composeScene(villageInput(n, "day", null, "standard", 1), content).layers.world.find(
+        (e) => e.id === id,
+      )?.slot[0]?.visual ?? "";
     const before = screen.getByTestId("terrain:terrain_10@0,1", { hidden: true });
     const row0 = screen.getByTestId("terrain:terrain_00@0,0", { hidden: true });
     const uri = (h: typeof before) => (h.props.source as Src[] | undefined)?.[0]?.uri;
     const [u10, u00] = [uri(before), uri(row0)];
-    expect(u10).toBe(uriOf(world.terrain_10?.day.src));
+    expect(u10).toBe(uriOf(world[at(3, "terrain:terrain_10@0,1")]?.day.src));
     expect(u10).toBeTruthy();
     await view.rerender(<VillageMap input={villageInput(4, "day", null, "standard", 1)} />);
     const at4 = ids(images().filter((h) => String(h.props.testID).startsWith("terrain:")));
@@ -100,11 +107,11 @@ describe("terrain hosts in the app", () => {
     expect(at4).toEqual(at3);
     const after = screen.getByTestId("terrain:terrain_10@0,1", { hidden: true });
     expect(after).toBe(before);
-    expect(uri(after)).toBe(uriOf(world["terrain_10.t4-8"]?.day.src));
+    expect(uri(after)).toBe(uriOf(world[at(4, "terrain:terrain_10@0,1")]?.day.src));
     expect(uri(after)).not.toBe(u10);
     // G8L-11: row 0 has its band too, so every place swaps at 4
     const after00 = uri(screen.getByTestId("terrain:terrain_00@0,0", { hidden: true }));
-    expect(after00).toBe(uriOf(world["terrain_00.t4-8"]?.day.src));
+    expect(after00).toBe(uriOf(world[at(4, "terrain:terrain_00@0,0")]?.day.src));
     expect(after00).not.toBe(u00);
   });
 

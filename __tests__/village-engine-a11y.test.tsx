@@ -88,11 +88,13 @@ describe("the map's hidden root reaches Android", () => {
     // folds views into the ground moves them on purpose: re-pin after reading the delta
     // wave 5: 262 before; G8L-11b's woods in stands (17 forest pieces fewer), G8L-18b's two skirt pieces fewer, G8L-21's 7 props
     // G8L-26: 250 -> 247, the final layout
-    expect(rest.filter(isImage).length).toBe(247); // G8L-14: + 3 skirt pieces of the moved buildings (the static order went 173 to 176 for the same reason); G8-04: the painted ground, forest and decor are on (was 109, G7-15: + 21 skirt patch images); + 10 growth pieces
+    // G8L-33 and wave 18: the props, skirt pieces and districts are parked and the forest starts at 13: 247 -> 179
+    expect(rest.filter(isImage).length).toBe(179); // G8L-14: + 3 skirt pieces of the moved buildings (the static order went 173 to 176 for the same reason); G8-04: the painted ground, forest and decor are on (was 109, G7-15: + 21 skirt patch images); + 10 growth pieces
     // G8L-06: 7 night pools of 5 svg hosts each (Svg, Defs, RadialGradient, 2 Stops) went into the skirts: 118 -> 83
     // wave 5: 83 to 77, G8L-18b's portrait layout (pathViews 56 to 53 at level 12 night, one shaded tile fewer)
     // G8L-26: 77 -> 81 on the final layout (more shaded ground tiles)
-    expect(rest.filter(isSvg).length).toBe(81);
+    // G8L-93: the rank coins' tick arcs and night rims are Svgs, one set per ranked building: 81 -> 286
+    expect(rest.filter(isSvg).length).toBe(286);
     expect(rest.filter(isLayer).length).toBe(8);
   });
 });
@@ -155,9 +157,9 @@ const HOST_COUNTS = {
   // wave 5: images 138 to 124 at level 8, G8L-11b's woods in stands, G8L-18b's layout and G8L-21's two stalls
   // wave 6: images 124 to 153 at level 8, the living village's rig parts, smoke and flame sheets, torches
   // G8L-26: 153 -> 157 on the final layout
-  noon: { images: 157, svg: 34, layers: 8, stops: 5, openStops: 23 },
+  noon: { images: 61, svg: 39, layers: 8, stops: 5, openStops: 23 },
   // G8L-06: the level 8 night's one code pool (5 svg hosts) is baked into its skirt: 27 -> 22
-  "23:30": { images: 157, svg: 22, layers: 8, stops: 5, openStops: 23 },
+  "23:30": { images: 61, svg: 30, layers: 8, stops: 5, openStops: 23 },
 };
 describe.each([
   ["noon", 12, 0],
@@ -229,7 +231,9 @@ describe.each([
     test("none of the map's hosts (svg, image, animated, layer-*) is in the walk", () => {
       const inMap = mapHosts();
       // pinned like the level 12 counts: the tab mounts a level 8 village
+      // 157 -> 61 at level 8: the parked decor, skirt pieces and districts, and no forest before 13
       expect(inMap.filter(isImage).length).toBe(want.images); // G7-15: + 2 skirt patch images
+      // svg 34 -> 39 at noon and 22 -> 30 at 23:30: the rank coins' ticks and night rims (G8L-93)
       expect(inMap.filter(isSvg).length).toBe(want.svg);
       expect(inMap.filter(isLayer).length).toBe(want.layers);
       // each one is under the hidden root, so none is a focus stop

@@ -4524,7 +4524,7 @@ export const map: MapContent = {
       },
     ],
     zoom: {
-      decode: [0.636, 1.06, 1.75, 2.2],
+      decode: [0.636, 0.7, 1.75, 2.2],
       frameMargin: 0.95,
       groundPxPerDp: 4,
       hysteresis: 0.06,

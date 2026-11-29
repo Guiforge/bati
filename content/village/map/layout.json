@@ -2134,7 +2134,7 @@
     "openingLift": [0, 0, 0, 0, 0, 0, 0, 0, 0, 73, 73, 73],
     "groundPxPerDp": 4,
     "worldDecode": { "outer": 0.5, "inner": 0.7, "innerNight": 0.5 },
-    "decode": [0.636, 1.06, 1.75, 2.2],
+    "decode": [0.636, 0.7, 1.75, 2.2],
     "hysteresis": 0.06,
     "steps": [0.6, 1, 1.75, 2.667]
   }

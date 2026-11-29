@@ -17,7 +17,7 @@ const ZOOM = {
   openingLift: [0, 0, 0, 0, 0, 0, 0, 0, 0, 73, 73, 73], // G8L-77 to 82: the frame lifts at 10 to 12 for the keep; landmarks are gone
   groundPxPerDp: 4,
   steps: [0.6, 1, 1.75, 2.667],
-  decode: [0.636, 1.06, 1.75, 2.2],
+  decode: [0.636, 0.7, 1.75, 2.2], // perf plan, DECISIONS row 10: level 1 at 0.7, native at the opening zoom 0.69
   hysteresis: 0.06,
   worldDecode: { outer: 0.5, inner: 0.7, innerNight: 0.5 }, // perf plan 1.2, DECISIONS rows 2 and 7: world tiles decoded smaller
 };

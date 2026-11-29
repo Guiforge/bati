@@ -1,7 +1,6 @@
 /** @jest-environment node */
 import assert from "node:assert/strict";
 import * as content from "@/content/village/generated/index.node";
-import { ART_CELL_PX, CELL_DP } from "@/src/engine/core/projection";
 import { composeScene } from "@/src/engine/scene/compose";
 import { villageInput } from "@/tools/engine/scene-cmd";
 
@@ -14,28 +13,17 @@ const forgeAt = (light: "night" | "day") => {
   return forge;
 };
 
-const r3 = (n: number) => Math.round(n * 1e3) / 1e3;
-
 describe("building effects in the scene", () => {
-  // G8L-19c: the mythic forge's sparks are a fire field of two layer hosts at its hearth sign (still 338, 808, light0's point
-  // before), and one at the tower's top; one signal candidate before
-  test("level 12 night: the forge entity lists its hearth's and its tower's sparks fields at their points", () => {
+  // G8L-19c: the mythic forge's fire fields sit at its hearth sign and its tower; the sparks are parked since G8L-33
+  // (vector presets wait for the end pass), the painted smoke and the tower's brazier stay
+  test("level 12 night: the forge entity lists its hearth's smoke and its tower's fields at their points, and no sparks", () => {
     const forge = forgeAt("night");
-    const kf = (content.buildingOf("forge").scale * CELL_DP) / ART_CELL_PX;
-    const field = (id: string, x: number, y: number, count: number) => ({
-      id: `building:forge/${id}`,
-      use: "sparks",
-      kind: "particles",
-      family: "fire",
-      at: [r3(forge.pose.x + x * kf), r3(forge.pose.y + y * kf)],
-      count,
-    });
-    expect(forge.traits.effects?.filter((c) => c.use === "sparks")).toEqual([
-      field("fx_sign_sparks_mythic_sparks_0", 338, 808, 3),
-      field("fx_sign_sparks_mythic_sparks_1", 338, 808, 3),
-      field("fx_g8l19c_tower_sparks_mythic_sparks_0", 441, 190, 1),
-      field("fx_g8l19c_tower_sparks_mythic_sparks_1", 441, 190, 1),
-    ]);
+    expect(forge.traits.effects?.filter((c) => c.use === "sparks")).toEqual([]);
+    const at = (id: string) =>
+      forge.traits.effects?.find((c) => c.id === `building:forge/${id}`)?.at;
+    // the hearth's chimney and the tower's top, in map dp
+    expect(at("fx_sign_smoke_chimney_mythic_smoke_forge_0")).toEqual([150.781, 191.157]);
+    expect(at("fx_g8l19c_tower_mythic_brazier_0")).toEqual([118.906, 142.876]);
   });
 
   test("the scene gates a building's effects by its drawn base", () => {
@@ -44,10 +32,10 @@ describe("building effects in the scene", () => {
       composeScene(input, content, { bases: { observatory: base } })
         .layers.objects.find((e) => e.id === "building:observatory")
         ?.traits.effects?.map((c) => c.id);
-    // G8L-19: and its lit windows, one light group, at every base by night
+    // G8L-19: its lit windows, one light group, at every base by night; the star effects are parked (G8L-33)
     expect([at(0), at(7)]).toEqual([
-      ["building:observatory/fx_effect_grand_star_0", "building:observatory/fx_lights_window"],
-      ["building:observatory/fx_effect_legendary_star_0", "building:observatory/fx_lights_window"],
+      ["building:observatory/fx_lights_window"],
+      ["building:observatory/fx_lights_window"],
     ]);
   });
 
@@ -59,7 +47,10 @@ describe("building effects in the scene", () => {
       .flat()
       .filter(
         (e) =>
-          e.kind === "building" && content.buildingOf(e.configId as never).effects.length === 0,
+          e.kind === "building" &&
+          content.buildingOf(e.configId as never).effects.length === 0 &&
+          // the monument has crowns only (G8L-48): its braziers and fire light come from them
+          content.buildingOf(e.configId as never).crowns.length === 0,
       );
     const unlit = plain.filter((e) => content.buildingOf(e.configId as never).lights.length === 0);
     expect(unlit.length).toBeGreaterThan(0);

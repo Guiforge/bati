@@ -78,25 +78,15 @@ describe("one body-art lookup for the decoder and the png", () => {
     const seen = new Set<string>();
     for (let level = 1; level <= Math.min(12, maxLevel(content)); level++)
       for (const light of LIGHTS) sweep(level, light, seen);
-    // the real content draws its painted decor, forest, terrain and skirt pieces since G8-04
-    expect([...seen].sort()).toEqual([
-      "bridge",
-      "building",
-      "decor",
-      "forest",
-      "ground",
-      "skirt",
-      "skirtPiece",
-      "terrain",
-      "wall",
-    ]);
+    // the real content draws its painted decor and terrain; the quiet village parks the skirt pieces (G8L-33) and the
+    // forest starts at level 13, so neither kind is drawn through 12
+    expect([...seen].sort()).toEqual(["bridge", "building", "decor", "ground", "terrain", "wall"]);
     // the decoder and the png still agree on decor and forest once their art is in production
     const flagged = new Set<string>();
     const all = allProduction(content);
     for (let level = 1; level <= Math.min(12, maxLevel(content)); level++)
       for (const light of LIGHTS) sweep(level, light, flagged, all);
-    for (const kind of ["building", "decor", "forest", "wall", "bridge", "skirt", "skirtPiece"])
-      expect(flagged).toContain(kind);
+    for (const kind of ["building", "decor", "wall", "bridge"]) expect(flagged).toContain(kind);
   });
 
   test("a hand-built waterfall resolves through bodyKey and artOf to the content piece", () => {

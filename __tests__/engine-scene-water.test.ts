@@ -9,7 +9,7 @@ import { blocksAt } from "@/src/engine/nav/occupancy";
 import { composeScene } from "@/src/engine/scene/compose";
 import { islandOn } from "@/src/engine/scene/fields";
 import type { Content, Entity, SceneInput } from "@/src/engine/scene/types";
-import { bridgeAt } from "@/src/engine/scene/water";
+import { bridgeAt, ribbonEntities } from "@/src/engine/scene/water";
 
 const maxed: SceneInput = JSON.parse(
   readFileSync(join(__dirname, "fixtures/engine/scene/every-building-max.json"), "utf8"),
@@ -45,6 +45,9 @@ const ribbons = (level: number, c: Content = content) =>
   composeScene(inputAt(level), c).layers.ground.filter((e) =>
     e.id.startsWith("ground:water.ribbon"),
   );
+// G8L-33: composeScene drops the vector shimmer presets (parked.ts); the candidates are the part's own output
+const candidates = (level: number, c: Content = content) =>
+  ribbonEntities(inputAt(level), c, islandOn(c, level));
 const pieces = (level: number, c: Content = content) =>
   composeScene(inputAt(level), c).layers.objects.filter(
     (e) => e.kind === "bridge" || e.kind === "water",
@@ -76,11 +79,11 @@ describe("stream ribbon", () => {
 
 describe("reflections", () => {
   test("only the island's open water offers shimmer candidates, of the one family water, costed from content", () => {
-    expect(ribbons(12).length).toBeGreaterThan(0);
-    expect(ribbons(12).some((e) => (e.traits.effects ?? []).length > 0)).toBe(true);
+    expect(candidates(12).length).toBeGreaterThan(0);
+    expect(candidates(12).some((e) => (e.traits.effects ?? []).length > 0)).toBe(true);
     const on = islandOn(content, 12);
     const open = new Set(WATER.map(key));
-    for (const e of ribbons(12)) {
+    for (const e of candidates(12)) {
       const list = e.traits.effects ?? [];
       const [x, y] = e.footprint.corner;
       // Only the island's water reflects: a bridge cell and a cell off the island carry none.
@@ -100,7 +103,7 @@ describe("reflections", () => {
   });
 
   test("a ribbon candidate carries its id and the centre of the ribbon's pose", () => {
-    const withFx = ribbons(12).filter((e) => (e.traits.effects ?? []).length > 0);
+    const withFx = candidates(12).filter((e) => (e.traits.effects ?? []).length > 0);
     expect(withFx.length).toBeGreaterThan(0);
     for (const e of withFx) {
       const [x, y] = e.footprint.corner;
@@ -113,7 +116,7 @@ describe("reflections", () => {
   });
 
   test("a segment beside a bridge offers the ford shimmer, the others the basin", () => {
-    const uses = (id: string) => (find(ribbons(12), id)?.traits.effects ?? []).map((c) => c.use);
+    const uses = (id: string) => (find(candidates(12), id)?.traits.effects ?? []).map((c) => c.use);
     expect(uses("ground:water.ribbon@2,3")).toEqual(["shimmer.ford"]);
     expect(uses("ground:water.ribbon@2,1")).toEqual(["shimmer.ford"]);
     expect(uses("ground:water.ribbon@2,6")).toEqual(["shimmer.basin"]);
@@ -244,7 +247,7 @@ describe("reflection presets come from content", () => {
     }),
   } as unknown as Content;
   const uses = (c: Content, id: string) =>
-    (find(ribbons(12, c), id)?.traits.effects ?? []).map((e) => e.use);
+    (find(candidates(12, c), id)?.traits.effects ?? []).map((e) => e.use);
 
   test("the smaller radius sits beside a bridge, the larger elsewhere", () => {
     expect(content.effectsConfig()["shimmer.ford"].radius).toBeLessThan(

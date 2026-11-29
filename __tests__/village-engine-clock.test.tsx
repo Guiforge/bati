@@ -8,8 +8,9 @@ import * as content from "@/content/village/generated/index.node";
 import { cloudDrift, lifeTarget, restPose } from "@/src/engine/core/time";
 import { villageInput } from "@/tools/engine/scene-cmd";
 
-// rich's life after a touch: 180000 since G8L-19 round 2 (60000 before), pinned in the first test
-const LIFE = 180000;
+// rich's life after a touch, pinned in the first test: 60000 again since the perf plan's 1.6
+// (DECISIONS.md row 1), after G8L-19 round 2 had made it 180000
+const LIFE = 60000;
 const on: ClockModes = { focused: true, reducedMotion: false, fige: false, e2e: false };
 const getAnimatedStyle = Reanimated.getAnimatedStyle as unknown as (component: {
   props: Record<string, unknown>;

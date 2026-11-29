@@ -20,6 +20,7 @@ const mockDismissTo = jest.fn();
 const mockParams: { id?: string } = {};
 const mockPush = jest.fn();
 const mockFocus: { current: () => void } = { current: () => undefined };
+const mockFocusSlots: (() => void)[] = [];
 jest.mock("expo-router", () => ({
   useRouter: () => ({
     back: mockBack,
@@ -27,9 +28,16 @@ jest.mock("expo-router", () => ({
     replace: mockReplace,
     push: mockPush,
   }),
+  // The screen has two focus effects (bosses, quests): each keeps its latest callback in a slot,
+  // and `mockFocus.current` runs them all, as a focus does.
   useFocusEffect: (cb: () => void) => {
-    mockFocus.current = cb;
-    require("react").useEffect(cb, []);
+    const react = require("react");
+    const [slot] = react.useState(() => mockFocusSlots.length);
+    mockFocusSlots[slot] = cb;
+    mockFocus.current = () => {
+      for (const run of mockFocusSlots) run();
+    };
+    react.useEffect(cb, []);
   },
   useLocalSearchParams: () => mockParams,
   useNavigation: () => ({ addListener: () => () => undefined, dispatch: jest.fn() }),
@@ -178,6 +186,7 @@ async function pick(editor: Editor, ...ids: number[]) {
 
 beforeEach(() => {
   jest.clearAllMocks();
+  mockFocusSlots.length = 0;
   mockBosses.mockResolvedValue([]);
   mockParams.id = undefined;
   mockOuting.mockReturnValue(false);

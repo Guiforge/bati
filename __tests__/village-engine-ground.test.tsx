@@ -1,10 +1,12 @@
 import assert from "node:assert/strict";
 import { render, screen } from "@testing-library/react-native";
-import { Image, PixelRatio, processColor, StyleSheet, View } from "react-native";
+import { Dimensions, Image, PixelRatio, processColor, StyleSheet, View } from "react-native";
 import * as content from "@/components/village/engine/content";
 import { Ground } from "@/components/village/engine/layers/Ground";
 import { VillageMap } from "@/components/village/engine/VillageMap";
 import { rawColors } from "@/constants/rawColors";
+import { frameScene, openingBox } from "@/src/engine/core/camera";
+import { grown, intersects, viewRect } from "@/src/engine/core/reach";
 import { composeScene } from "@/src/engine/scene/compose";
 import { decodeSize } from "@/src/engine/scene/decode";
 import { bled, GROUND_RASTER } from "@/src/engine/scene/ground";
@@ -82,7 +84,9 @@ const tileShadows = (tiles: readonly unknown[], scene: Scene) =>
   });
 const numbersOf = (d: string) => (d.match(/-?\d+(?:\.\d+)?/g) ?? []).map(Number);
 const sorted = (xs: readonly string[]) => [...xs].sort();
-const REST = 1; // an unmeasured map rests on zoom level 1, as village-engine-map pins
+// An unmeasured map rests on the level its first layout will pick, read on the window (08ab8017e,
+// perf DECISIONS row 17): jest's 750x1334 window is level 2. It was 1 when the placeholder was a constant.
+const REST = 2;
 
 describe("Ground and World layers", () => {
   test("VillageMap mounts one ExpoImage per baked tile in layer-ground, in tile order, and no world Svg", async () => {
@@ -110,15 +114,24 @@ describe("Ground and World layers", () => {
       const { tiles } = rasterAt(n, "day");
       const hosts = tileImagesIn(byId("layer-ground"));
       expect(hosts.length).toBe(tiles.length);
+      // DECISIONS row 13 (e89402d12): at rest level 2+, a tile outside the rest view grown by an eighth
+      // decodes at level 1; the unmeasured map's view is the window's (VillageMap openingOn)
+      const win = Dimensions.get("window");
+      const on = { w: win.width, h: win.height };
+      const view = grown(
+        viewRect(frameScene(openingBox(compose(i)), on, content.mapMeta.zoom), on),
+        0.125,
+      );
       hosts.forEach((h, k) => {
         const t = tiles[k];
         assert(t);
+        const far = REST >= 2 && !intersects(t.rect, view);
         const want = decodeSize(
           { w: t.rect.w, h: t.rect.h },
           { w: t.size[0], h: t.size[1] },
           PixelRatio.get(),
           null,
-          content.mapMeta.zoom.decode[REST] ?? 1,
+          content.mapMeta.zoom.decode[far ? 1 : REST] ?? 1,
         );
         expect(sourceOf(h)).toEqual({ uri: uriOf(t.source), width: want.w, height: want.h });
         expect(sourceOf(h).uri.endsWith(`/${t.key}`)).toBe(true);

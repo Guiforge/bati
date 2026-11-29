@@ -5,7 +5,7 @@ import { makeMutable } from "react-native-reanimated";
 import { Moment } from "@/components/village/engine/layers/Moment";
 import { Overlay } from "@/components/village/engine/layers/Overlay";
 import { footprintCorners, type MomentDraw } from "@/components/village/engine/runtime/moment";
-import { villageRuntime } from "@/components/village/engine/runtime/villageRuntime";
+import { resetVillageRuntime } from "@/components/village/engine/runtime/villageRuntime";
 import { VillageMap } from "@/components/village/engine/VillageMap";
 import type { BuildingId } from "@/src/engine/scene/types";
 import { sceneOf, villageInput } from "@/tools/engine/scene-cmd";
@@ -197,7 +197,8 @@ describe("VillageMap swap with a running clock", () => {
   );
   beforeEach(() => {
     jest.useFakeTimers({ doNotFake: ["nextTick", "queueMicrotask", "setImmediate"] });
-    villageRuntime.t = 0;
+    // an earlier describe leaves plan/drawnInput/openQuality behind, and this clock then costs 8x per tick (4.7 s vs 0.6 s, 5 s timeout)
+    resetVillageRuntime();
     jest.spyOn(AccessibilityInfo, "isScreenReaderEnabled").mockResolvedValue(false);
   });
   afterEach(() => {

@@ -313,7 +313,7 @@ export const MOMENT_COSTS: Record<
 > = {
   light: momentCost(cost(1, 1, ["pose"]), { svgScale: MOMENT_LIGHT_SIZE.stage }), // a stage moment's light; a rank's light is smaller (MOMENT_LIGHT_SIZE.rank) and costs the flare row
   ink: momentCost(cost(1, 1), { svgScale: 0, dimmedImages: "perPart" }), // no pose Svg: a stage's ink holds the site's ink copy while a site stands, sized by the footprint and costed by SITE_COSTS; a rank's holds none
-  lights: momentCost(cost(1, 1), { svgScale: 0, boxShadows: 1 }), // the lit windows' glow is a boxShadow
+  lights: momentCost(cost(1, 1), { svgScale: 0, boxShadows: 0 }), // the lit windows' glow is a radial gradient by default (a boxShadow only under probe=blurshadow)
   dust: momentCost(cost(1, 1), { svgScale: 0 }),
   flare: momentCost(cost(1, 1, ["pose"]), { svgScale: MOMENT_LIGHT_SIZE.rank }), // the pulse's light behind one improved building
 };

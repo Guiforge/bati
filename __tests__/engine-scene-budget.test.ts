@@ -712,7 +712,7 @@ describe("MOMENT_COSTS: what each growth host draws, declared per row", () => {
     expect(Object.fromEntries(Object.entries(MOMENT_COSTS).map(([k, c]) => [k, row(c)]))).toEqual({
       light: { svgScale: 1.6, boxShadows: 0, dimmed: 1, dimmedImages: "none" },
       ink: { svgScale: 0, boxShadows: 0, dimmed: 1, dimmedImages: "perPart" },
-      lights: { svgScale: 0, boxShadows: 1, dimmed: 1, dimmedImages: "none" },
+      lights: { svgScale: 0, boxShadows: 0, dimmed: 1, dimmedImages: "none" },
       dust: { svgScale: 0, boxShadows: 0, dimmed: 1, dimmedImages: "none" },
       flare: { svgScale: 0.9, boxShadows: 0, dimmed: 1, dimmedImages: "none" },
     });

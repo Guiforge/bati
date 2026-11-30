@@ -37,14 +37,18 @@ describe("noshadow", () => {
     );
     return StyleSheet.flatten(screen.getByTestId("x/shadow", { hidden: true }).props.style);
   };
-  test("ContactShadow keeps its blur by default and drops it with the probe", async () => {
+  test("ContactShadow is a gradient by default, blurs under blurshadow and drops under noshadow", async () => {
+    expect((await shadow()).boxShadow).toBeUndefined();
+    await screen.unmount();
+    withProbe("blurshadow");
     expect((await shadow()).boxShadow).toBeDefined();
     await screen.unmount();
     withProbe("noshadow");
-    expect((await shadow()).boxShadow).toBeUndefined();
+    const none = await shadow();
+    expect(none.boxShadow).toBeUndefined();
+    expect(none.experimental_backgroundImage).toBeUndefined();
   });
-  test("gradshadow swaps the blur for a gradient and keeps the centre", async () => {
-    withProbe("gradshadow");
+  test("the default gradient keeps the centre of the blurred shadow", async () => {
     const style = await shadow();
     expect(style.boxShadow).toBeUndefined();
     expect(String(style.experimental_backgroundImage)).toContain("radial-gradient");
@@ -52,8 +56,10 @@ describe("noshadow", () => {
     expect(style.marginLeft).toBeCloseTo(-((style.width as number) - 5) / 2);
     expect(screen.getByTestId("x/shadow", { hidden: true }).props.pointerEvents).toBe("none");
   });
-  test("disc keeps its glow by default and drops it with the probe", () => {
-    const look = { token: "gold", blur: 4, spread: 2 } as Parameters<typeof disc>[0];
+  test("disc glows as a gradient by default, blurs under blurshadow and drops it with noshadow", () => {
+    const look = { token: "isoOmbrePortee", blur: 4, spread: 2 } as Parameters<typeof disc>[0];
+    expect(disc(look, 8)).toHaveProperty("experimental_backgroundImage");
+    withProbe("blurshadow");
     expect(disc(look, 8)).toHaveProperty("boxShadow");
     withProbe("noshadow");
     expect(disc(look, 8)).not.toHaveProperty("boxShadow");

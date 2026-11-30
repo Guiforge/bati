@@ -11,7 +11,6 @@ import { KIND_VIEWS, Skirt } from "@/components/village/engine/kinds/index";
 import { Prop } from "@/components/village/engine/kinds/Prop";
 import { Statue } from "@/components/village/engine/kinds/Statue";
 import { Water } from "@/components/village/engine/kinds/Water";
-import { rawColors } from "@/constants/rawColors";
 import { bodyVisualOf } from "@/src/engine/scene/art";
 import { composeScene } from "@/src/engine/scene/compose";
 import { isLoneImage } from "@/src/engine/scene/costs";
@@ -417,13 +416,13 @@ describe("contact shadow of a rest figure", () => {
     expect(style).toMatchObject({
       left: 3 + 5,
       top: 5 - 1,
-      width: 10,
-      height: 10,
-      borderRadius: 5,
-      backgroundColor: rawColors.isoOmbrePortee, // G8L-41: a figure's shadow is the baked cast shadows' slate
       transform: [{ scaleY: 0.4 }],
     });
-    expect(String(style.boxShadow)).toContain(rawColors.isoOmbrePortee);
+    // gradient by default: the box grows by spread + 3 sigma, so its size is no longer the disc's; the slate (G8L-41) is in the stops
+    expect(style.boxShadow).toBeUndefined();
+    expect(String(style.experimental_backgroundImage)).toContain("rgba(46, 53, 82");
+    expect(style.width).toBeGreaterThan(10);
+    expect(style.marginLeft).toBeCloseTo(-((style.width as number) - 10) / 2); // the core's centre is where the 10-wide disc's was
   });
 
   test("the shadow precedes the body image in the host", async () => {

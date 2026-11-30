@@ -10,7 +10,7 @@ const rgba = (raw: string): [number, number, number, number] => {
   return [r, g, b, a];
 };
 
-/** The `gradshadow` probe: what `boxShadow: 0 0 blur spread colour` draws round a core of w x h, as a transparent box
+/** The default soft shadow: what `boxShadow: 0 0 blur spread colour` draws round a core of w x h, as a transparent box
  * grown by spread + 3 sigma on every side with a radial gradient on the Gaussian falloff, so no offscreen blur mask.
  * Margins keep the core's centre where it was; the core itself is the gradient's inside (alpha near 1). */
 const gradShadow = (w: number, h: number, colour: string, blur: number, spread: number) => {
@@ -34,11 +34,11 @@ const gradShadow = (w: number, h: number, colour: string, blur: number, spread: 
   } as const;
 };
 
-/** The soft shadow round a w x h core, spread after the core's own style: a blurred boxShadow, a radial gradient under
- * the `gradshadow` probe, nothing under `noshadow`. */
+/** The soft shadow round a w x h core, spread after the core's own style: a radial gradient by default (no offscreen
+ * blur mask), the blurred boxShadow under the `blurshadow` probe, nothing under `noshadow`. */
 export const softShadow = (w: number, h: number, colour: string, blur: number, spread: number) =>
   probeOn("noshadow")
     ? {}
-    : probeOn("gradshadow")
-      ? gradShadow(w, h, colour, blur, spread)
-      : { boxShadow: `0 0 ${blur}px ${spread}px ${colour}` };
+    : probeOn("blurshadow")
+      ? { boxShadow: `0 0 ${blur}px ${spread}px ${colour}` }
+      : gradShadow(w, h, colour, blur, spread);

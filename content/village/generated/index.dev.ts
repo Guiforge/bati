@@ -4179,18 +4179,6 @@ const buildingParts = {
         w: 170,
       },
     },
-    "elements/teaser_r8_giant_cob": {
-      day: {
-        h: 128,
-        src: require("../buildings/farm/elements/teaser_r8_giant_cob.jour.webp"),
-        w: 170,
-      },
-      night: {
-        h: 128,
-        src: require("../buildings/farm/elements/teaser_r8_giant_cob.nuit.webp"),
-        w: 170,
-      },
-    },
   },
   forge: {
     "elements/gag_10": {

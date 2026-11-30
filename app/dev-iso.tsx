@@ -143,7 +143,9 @@ function DevIso({ params }: { params: DevIsoParams }) {
   const [level, setLevel] = useState(() =>
     String(devSceneInput(params, { now, dayOnly: JOUR_SEUL }).village.villageLevel),
   );
-  const input = devSceneInput({ ...params, palier: level }, { now, dayOnly: JOUR_SEUL });
+  const [ambiance, setAmbiance] = useState(params.ambiance);
+  const input = devSceneInput({ ...params, palier: level, ambiance }, { now, dayOnly: JOUR_SEUL });
+  const night = input.light === "night";
   // Seeded once before the map mounts: useCamera starts from villageRuntime.camera (clamped) when set.
   useState(() => {
     villageRuntime.probe = new Set((params.probe ?? "").split(",").filter(Boolean));
@@ -197,6 +199,15 @@ function DevIso({ params }: { params: DevIsoParams }) {
                 <Text>{n}</Text>
               </AppButton>
             ))}
+            <AppButton
+              testID="dev-iso-ambiance"
+              fullWidth={false}
+              size="2"
+              variant="outline"
+              onPress={() => setAmbiance(night ? "jour" : "nuit")}
+            >
+              <Text>{night ? "Jour" : "Nuit"}</Text>
+            </AppButton>
           </ScrollView>
         </XStack>
       )}

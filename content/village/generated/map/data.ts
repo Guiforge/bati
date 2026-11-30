@@ -3196,7 +3196,7 @@ export const map: MapContent = {
         "grass",
         "grass",
         "grass",
-        "grass",
+        "path",
       ],
       [
         "grass",
@@ -3226,8 +3226,8 @@ export const map: MapContent = {
         "grass",
         "tree",
         "grass",
-        "grass",
-        "grass",
+        "path",
+        "path",
       ],
     ],
     island: {
@@ -3427,6 +3427,9 @@ export const map: MapContent = {
           [18, 16],
           [19, 16],
           [19, 17],
+          [19, 18],
+          [19, 19],
+          [18, 19],
         ],
         observatory: [
           [12, 10],

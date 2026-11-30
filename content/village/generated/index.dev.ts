@@ -32,7 +32,7 @@ export { staticOrder } from "./order";
 export { roadsAt } from "./roads";
 export { shadowsOf } from "./shadows";
 export { skirtsConfig } from "./skirts";
-export const imageFingerprint = "d47cdf27a45652ba";
+export const imageFingerprint = "19ef450ec19b397d";
 const actorSheets = {
   acolyte: {
     asleep: {

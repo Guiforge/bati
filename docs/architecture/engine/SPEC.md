@@ -815,11 +815,12 @@ The old map never ran on the Fairphone (it crashed on a NaN path, `perf/M1-20261
 | Measure | Target | M5 | Measured by |
 | --- | --- | --- | --- |
 | Map ready: JS start to `ready()` (every image of the first frame decoded) | ≤ 1 580 ms, then down | 1 580 ms | `[bati-perf]` marks, median of 5 cold starts, `.perf` build |
-| Map delta: map ready minus the mount | ≤ +150 ms | +846 ms, **fails** | same |
+| Map delta: map ready minus the mount | ≤ 1 400 ms, then down (restated 30/11, perf DECISIONS rows 29 and 30: +150 ms and 1 080 ms were arithmetic, not perception; about 1 300 ms measured) | +846 ms, **fails** | same |
+| Ground shown: mount to `ground loaded` (what the hero sees first) | ≤ 1 100 ms; tighten to the measured value plus 5 % at the next `perf.sh` run | not marked | same |
 | Frames while panning at zoom 0.6, framing and max | deadline missed ≤ 1 %, `Slow bitmap uploads` < 1 % | 4.6 to 6.0 % missed, **fails**; 0 % uploads. The trace: a frame draws in 5.7 ms; 123 of 129 frames are a stuffed buffer queue started by a late frame at the gesture's start, 6 are real misses (`traces.md`) | `dumpsys gfxinfo` and `framestats` |
 | Frames during 60 s of untouched life | deadline missed ≤ 1 %; UI, render and JS thread CPU recorded | not meaningful before actors (G6) | `perf.sh` life phase |
 | Rest after life | 0 frames in 10 s; `uiautomator dump` < 3 s | 0 frames; 3.4 s, **fails** | `perf.sh` rest phase (criterion 6) |
-| Memory at village level 12 | PSS ≤ 283 MB, then down | 283 MB | `dumpsys meminfo` (criterion 7) |
+| Memory at village level 12 | PSS at rest ≤ 470 MB; after pans at level 1 ≤ 560 MB; at max zoom after pans ≤ 530 MB; ≤ 5 % growth between pan passes; the map's share at rest ≤ 190 MB (restated 30/11, perf DECISIONS rows 19, 28 and 30: 283 MB was M5's unpainted map; M11 rest 444, pans 550 to 568, max zoom 505 with gradient shadows, map share 178) | 283 MB | `dumpsys meminfo` (criterion 7) |
 | Tap accuracy | 100 % on 2 000 random points outside an 8 px band (art px) | jest | jest (criterion 4) |
 
 **A failed target is work, not a note.** A target that fails on the phone or regresses on the emulator becomes a fix task of the next wave, planned before any task that adds load to the same path; a report is not `ok` while one of its fails has no task. The three fails of M5 are G7's first tasks.

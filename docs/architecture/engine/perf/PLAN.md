@@ -85,7 +85,7 @@ Measured on the Fairphone 6 (29 to 30/11, night), then coded:
    the native heap growth.
 3. Look at the night map while panning (the vignette frame) and at the campfire by night.
 4. A share card: it must still render (software bitmaps outside the map).
-5. PSS of the Village tab without the map, the basis DECISIONS row 19 proposes.
+5. PSS of the Village tab without the map, the basis DECISIONS row 19 proposes. Done on the dev route (DECISIONS row 28, 178 MB); the real tab cannot drop its map by adb.
 6. With `trace_processor_shell` on PATH (DECISIONS row 23, the owner's to install), re-run
    `perf-summary.sh` on M9 and M10 for the jank types.
 

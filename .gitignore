@@ -151,3 +151,6 @@ docs/designs/village-buildings/*/captures/
 docs/designs/village-buildings/*/captures-village/
 docs/designs/village-buildings/captures-vague/
 docs/designs/village/*/scratch/
+
+# Full Perfetto traces of the engine perf runs (16 to 46 MB each); the small frame timelines stay tracked
+docs/architecture/engine/perf/**/perfetto-*.perfetto-trace

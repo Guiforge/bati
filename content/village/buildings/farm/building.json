@@ -132,7 +132,7 @@
     },
     {
       "from": { "rank": 8 },
-      "offset": "hand:teaserAt",
+      "offset": "hand:teaserAt_r8",
       "until": { "rank": 9 },
       "visual": "elements/teaser_r8_giant_cob"
     }

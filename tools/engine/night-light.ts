@@ -247,10 +247,11 @@ const LAMPS: Readonly<Record<string, readonly [number, number]>> = {
 // G8L-88: p 0.6 -> 0.4, the two lamps at the heart's gates (11 and 12) lit its rim as much as the fire's foot
 // R2-ART-02: r 30 -> 37, p 0.4 -> 0.5, halfway to PAINTED_LAMP. G8L-88's cut was for the two lamps at the heart's gates;
 // the gate, rampart and market lamps then lit nothing a phone could see, so the wall had no source at night
-const LAMP = { r: 37, p: 0.5 } as const;
+// R3: r 37 -> 44, p 0.5 -> 0.6, the full PAINTED_LAMP: a blind check found the halfway pool still invisible at the gates
 /** G8L-88: a lamp hung among the market's stalls (ground-paint `lamps`): wider and stronger than a street lamp, so its
  * pool takes in the awning over it and the stall under it; a street lamp's three small ovals left the stalls black. */
 const PAINTED_LAMP = { r: 44, p: 0.6 } as const;
+const LAMP = PAINTED_LAMP;
 
 function lampEmitters(e: Entity): Emitter[] {
   const at = e.kind === "decor" ? LAMPS[e.configId] : undefined;

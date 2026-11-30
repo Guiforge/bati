@@ -233,7 +233,11 @@ function paintedLamps(level: number): Emitter[] {
 
 /** G8L-55: street lamps (decor props, which carry no effects) and the ground under their lamp, as a share of the prop's
  * canvas; each throws a small pool there (LAMP). */
-const LAMPS: Readonly<Record<string, readonly [number, number]>> = { lanterne_2: [0.42, 0.96] };
+// R2-ART-02: lanterne_1 (the heart's post) lit nothing, no entry; its foot taken where lanterne_2's is
+const LAMPS: Readonly<Record<string, readonly [number, number]>> = {
+  lanterne_1: [0.42, 0.96],
+  lanterne_2: [0.42, 0.96],
+};
 /** A lamp's pool: small, so the street reads as a row of warm points rather than one wash. Wave 13: p 1.8 -> 0.8 and
  * r 34 -> 30 under G8L-56's firelight (gain 2.4, amber, short tail), between a lit window and a torch. */
 // G8L-60: p 0.8 -> 1.3, the additive light was too faint to show a lamp's pool
@@ -241,7 +245,9 @@ const LAMPS: Readonly<Record<string, readonly [number, number]>> = { lanterne_2:
 // G8L-69: p 1.7 -> 2.2, the lit grass no longer adds the paths' blaze to a lamp's pool
 // G8L-79: p 2.2 -> 0.6, a lamp's pool is its own source now (min(1, p) at the post), no longer summed under a cap
 // G8L-88: p 0.6 -> 0.4, the two lamps at the heart's gates (11 and 12) lit its rim as much as the fire's foot
-const LAMP = { r: 30, p: 0.4 } as const;
+// R2-ART-02: r 30 -> 37, p 0.4 -> 0.5, halfway to PAINTED_LAMP. G8L-88's cut was for the two lamps at the heart's gates;
+// the gate, rampart and market lamps then lit nothing a phone could see, so the wall had no source at night
+const LAMP = { r: 37, p: 0.5 } as const;
 /** G8L-88: a lamp hung among the market's stalls (ground-paint `lamps`): wider and stronger than a street lamp, so its
  * pool takes in the awning over it and the stall under it; a street lamp's three small ovals left the stalls black. */
 const PAINTED_LAMP = { r: 44, p: 0.6 } as const;

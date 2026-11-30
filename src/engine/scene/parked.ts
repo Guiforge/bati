@@ -10,7 +10,7 @@ import type { Entity } from "./types";
 /** decor.json props by id (G8L-69: six street lanterns of the outer streets, 18 -> 12 at 11 and 12, the ones by
  * the square, the main streets and the gates kept; G8L-79: six more, 11 -> 5, a second lamp at each gate, the
  * avenue's (it stood on the south gate's lamp on screen) and the outer ones, those at the gates and the crossings kept;
- * wave 18: 11,16 too, a level-tied lamp on a rampart cell, 5 -> 4): the small props and the GROWTH scenery that reads as buildings (the monument is the campfire's crown since G8L-35, never parked). */
+ * wave 18: 11,16 too, R2-ART-02: 15,11 (gatehouse), 11,16 and 13,15 (rampart) back, a level-tied lamp on a rampart cell, 5 -> 4): the small props and the GROWTH scenery that reads as buildings (the monument is the campfire's crown since G8L-35, never parked). */
 const props = [
   "decor:bottes_de_foin_1@-2,5",
   "decor:bottes_de_foin_2@1,3",
@@ -32,10 +32,7 @@ const props = [
   "decor:lanterne_2@1,-3",
   "decor:lanterne_2@1,0",
   "decor:lanterne_2@1,4",
-  "decor:lanterne_2@11,16",
-  "decor:lanterne_2@13,15",
   "decor:lanterne_2@13,18",
-  "decor:lanterne_2@15,11",
   "decor:lanterne_2@16,6",
   "decor:lanterne_2@2,3",
   "decor:lanterne_2@2,8",

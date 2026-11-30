@@ -252,7 +252,7 @@ export function skirtsConfig() {
     },
     "skirt:keep@15,19#keep": {
       day: { h: 257, key: "content/village/generated/skirts/aac8def8306b2b2b.webp", w: 601 },
-      night: { h: 257, key: "content/village/generated/skirts/398584273a91562c.webp", w: 601 },
+      night: { h: 257, key: "content/village/generated/skirts/e185b28813908df4.webp", w: 601 },
     },
     "skirt:keep@15,19#keep_base": {
       day: { h: 257, key: "content/village/generated/skirts/c09c0e5376a536ff.webp", w: 601 },
@@ -264,7 +264,7 @@ export function skirtsConfig() {
     },
     "skirt:keep@15,19#keep_hoard": {
       day: { h: 257, key: "content/village/generated/skirts/a3a5256f6f91152a.webp", w: 601 },
-      night: { h: 257, key: "content/village/generated/skirts/3385cb43f2e3492c.webp", w: 601 },
+      night: { h: 257, key: "content/village/generated/skirts/ff9bcbf1f8a6b0d5.webp", w: 601 },
     },
     "skirt:keep@15,19#keep_roofed": {
       day: { h: 257, key: "content/village/generated/skirts/a73a1d9876681283.webp", w: 601 },
@@ -272,11 +272,11 @@ export function skirtsConfig() {
     },
     "skirt:monument@10,18#monument": {
       day: { h: 292, key: "content/village/generated/skirts/4e202183ce2d48aa.webp", w: 700 },
-      night: { h: 292, key: "content/village/generated/skirts/064b820bc88b0b5e.webp", w: 700 },
+      night: { h: 292, key: "content/village/generated/skirts/2653154afd25a102.webp", w: 700 },
     },
     "skirt:monument@10,18#monument_chantier": {
       day: { h: 292, key: "content/village/generated/skirts/ebc15787f78118dc.webp", w: 700 },
-      night: { h: 292, key: "content/village/generated/skirts/696b56893c871fa7.webp", w: 700 },
+      night: { h: 292, key: "content/village/generated/skirts/0426ed808f9e79f7.webp", w: 700 },
     },
     "skirt:monument@10,18#monument_fondation": {
       day: { h: 292, key: "content/village/generated/skirts/758f84c5455d2f14.webp", w: 700 },

@@ -269,9 +269,9 @@ move. See [gameplay/oaths.md](gameplay/oaths.md) for what the product lost.
 
 What remains is `plugins/withAndroidTrimPermissions.js`, which drops four permissions the app
 never exercises: a camera `expo-image-picker` declares and nothing opens, the dev-client's
-overlay, and two from `expo-audio` — the microphone it no longer asks for (its plugin is
-configured with `recordAudioAndroid: false`) and `MODIFY_AUDIO_SETTINGS`, which its library
-manifest declares unconditionally and which only gates audio routing the app never touches.
+overlay, and two kept from the `expo-audio` years — the microphone and `MODIFY_AUDIO_SETTINGS`.
+`expo-audio` itself is gone since 2026-11-30 (the beeps are a SoundPool in `modules/bati-beeps`);
+both markers stay so the next audio library cannot bring them back unseen.
 
 `__tests__/android-permissions.test.ts` is the first guard: it scans every dependency's manifest
 and fails the suite on a permission that is neither justified there, blocked in `app.json`, nor

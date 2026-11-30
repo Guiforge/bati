@@ -25,17 +25,13 @@ const { withAndroidManifest } = require("expo/config-plugins");
  *   flag (`src/multiplayer/flag.ts`). The lot that opens that screen to players deletes this entry,
  *   adds the permission to `fdroid/expected-permissions.txt`, to the test's ALLOWED and to the
  *   privacy policy. A local build testing the scanner sets EXPO_PUBLIC_MULTIPLAYER=1 at prebuild.
- * - **RECORD_AUDIO** — `expo-audio` is back since the session countdown beeps, but only as a
- *   player: its config plugin is called with `recordAudioAndroid: false` in `app.json`, so it no
- *   longer asks. This marker is the belt to that suspenders — audio came back once already, and
- *   it must never come back with a microphone.
- * - **MODIFY_AUDIO_SETTINGS** — the one permission `expo-audio`'s *library* manifest declares, so
- *   the plugin options cannot switch it off. It gates `AudioManager` mode and routing changes
- *   (speakerphone, earpiece). `src/sounds.ts` does call `setAudioModeAsync`, and expo-audio's
- *   Android handler writes `audioManager.mode` and `setSpeakerphoneOn` on every such call whether
- *   asked to or not — so this marker is what keeps a countdown beep from mutating device-global
- *   audio routing. Stripped, those two writes are refused and ignored; the playback the app
- *   actually wants goes through the media stream and needs nothing.
+ * - **RECORD_AUDIO** — no audio library is a dependency any more: the countdown beeps are a
+ *   SoundPool in `modules/bati-beeps`, after `expo-audio` came back once and took the hero's
+ *   headset buttons with it. This marker stays as the belt: audio has returned twice already, and
+ *   it must never return with a microphone.
+ * - **MODIFY_AUDIO_SETTINGS** — what `expo-audio`'s library manifest declared, to change device
+ *   audio routing (speakerphone, earpiece). Nothing here does that: a SoundPool plays on the media
+ *   stream and needs no permission. Kept stripped so a future library cannot bring it back unseen.
  * - **SYSTEM_ALERT_WINDOW** — drawing over other apps, from the dev-client tooling. Nothing in a
  *   release build has any business with it.
  *

@@ -2,7 +2,7 @@
 title: Technical Architecture
 type: technical
 status: active
-updated: 2026-10-16
+updated: 2026-11-30
 related: [README.md, database-api.md, ../meta/wiki-protocol.md]
 sources: [package.json, app, components, db, stores, hooks, src, __tests__]
 ---
@@ -19,12 +19,12 @@ source from which progression systems are derived.
 
 | Layer | Current package/config | Purpose |
 | --- | --- | --- |
-| Framework | `expo` `~57.0.30` (SDK 57), React `19.2.3`, React Native `0.86.3` | Mobile app runtime |
-| Navigation | `expo-router` `~57.0.28` | File-based routes in `app/` |
-| UI | `tamagui` / `@tamagui/*` `3.1.2` | Tokenized dark UI primitives |
-| State | `zustand` `^5.0.15` | Session, settings, and user state |
-| Database | `expo-sqlite` `~57.0.4`, `drizzle-orm` `^0.45.3` | Offline-first local persistence |
-| Localization | `i18next`, `react-i18next`, `expo-localization` | English, French, German, Spanish and Russian UI and content (`locales/*.json`) |
+| Framework | `expo` `~58.1.0` (SDK 58), React `19.3.0`, React Native `0.88.1` | Mobile app runtime |
+| Navigation | `expo-router` `~58.0.33` | File-based routes in `app/` |
+| UI | `tamagui` / `@tamagui/*` `3.3.3` | Tokenized dark UI primitives |
+| State | `zustand` `^5.0.16` | Session, settings, and user state |
+| Database | `expo-sqlite` `~58.0.18`, `drizzle-orm` `^0.45.4` | Offline-first local persistence |
+| Localization | `i18next`, `react-i18next`, `expo-localization` | English, French, German, Spanish, Russian and Chinese UI and content (`locales/*.json`) |
 | Testing | `jest` + `jest-expo` | Unit/integration tests in `__tests__/` |
 | Formatting/checks | Biome + TypeScript | `npm run check` |
 

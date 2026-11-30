@@ -16,7 +16,6 @@
     "drizzle-orm": "^0.45.4",
     "expo": "~58.1.0",
     "expo-asset": "~58.0.18",
-    "expo-audio": "~58.0.12",
     "expo-clipboard": "~58.0.4",
     "expo-constants": "~58.0.13",
     "expo-file-system": "~58.0.10",
@@ -82,7 +81,7 @@
     "maxWorkers": 6,
     "workerIdleMemoryLimit": "1GB",
     "moduleNameMapper": {
-      "^@/assets/(.+\\.(?:webp|png|jpe?g|wav))$": "<rootDir>/node_modules/.cache/jest-asset-stubs/$1.json",
+      "^@/assets/(.+\\.(?:webp|png|jpe?g))$": "<rootDir>/node_modules/.cache/jest-asset-stubs/$1.json",
       "^@/(.*)$": "<rootDir>/$1"
     },
     "preset": "jest-expo",

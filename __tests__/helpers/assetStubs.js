@@ -13,7 +13,7 @@ const base = path.resolve(require.resolve("react-native/package.json"), "../jest
 
 module.exports = () => {
   for (const rel of fs.readdirSync(path.join(root, "assets"), { recursive: true })) {
-    if (!/\.(webp|png|jpe?g|wav)$/.test(rel)) continue;
+    if (!/\.(webp|png|jpe?g)$/.test(rel)) continue;
     const testUri = path.relative(base, path.join(root, "assets", rel)).replace(/\\/g, "/");
     const stub = path.join(out, `${rel}.json`);
     fs.mkdirSync(path.dirname(stub), { recursive: true });

@@ -67,6 +67,22 @@ detail and the session swap do not pass one). It closes the sheet and opens `/ex
 route. On return the editor reloads the exercises, touching nothing else of the form, and adds the
 movement only if exactly one live exercise of the hero's is new.
 
+The order is set in its own mode. From two movements on, "Reorder" sits beside the "Exercises" heading
+(`quest-reorder`); it folds every card to one line, `n. Name` with up and down 18 dp apart (their 8 dp hitSlops never meet), and no
+remove, no reps or seconds, no target: nothing a slip can lose. "Done" brings the cards back. Each move
+is said aloud (`quests.editor_moved`, "Push-ups, position 3 of 4"), since focus stays on a button that
+now names another movement. The first version put up, down and remove on a row under every card: 57 dp
+a card, and remove 3 dp from down with their touch areas overlapping (design audit of 2026-11-30). A
+card in the normal view keeps one remove beside its name, labelled with its number.
+
+The order on screen is the session's order: `setQuestExercises` writes `sortOrder` from the array, so a
+move needs no migration. Saving already rebuilds the `quest_exercises` rows and resets the quest's
+overrides to its level, so a reordered quest cannot carry a swap onto the wrong slot.
+
+Deleting a quest is a red "Delete this quest" link at the end of the form (`quest-delete`), as in the
+boss editor; the header no longer holds a bin beside the title. All four editors (movement, quest,
+adventure, boss) say the same `common.save` on their save button.
+
 ## Receiving a file (`/quest-import`)
 
 One screen for both kinds of file (`app/quest-import.tsx`). It reads the file once and looks at `kind`: a

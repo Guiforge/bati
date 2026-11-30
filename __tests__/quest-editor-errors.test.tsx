@@ -1,3 +1,4 @@
+import assert from "node:assert/strict";
 import { act, fireEvent, render, waitFor } from "@testing-library/react-native";
 import { Alert, StyleSheet } from "react-native";
 import { SafeAreaProvider } from "react-native-safe-area-context";
@@ -207,7 +208,7 @@ describe("quest editor, deleting a quest an adventure names", () => {
     const editor = await mountEditor();
 
     await act(async () => {
-      await fireEvent.press(editor.getByLabelText("quests.editor_delete"));
+      await fireEvent.press(editor.getByTestId("quest-delete"));
     });
 
     expect(await editor.findByText("quests.editor_delete_in_use")).toBeTruthy();
@@ -220,7 +221,7 @@ describe("quest editor, deleting a quest an adventure names", () => {
     const editor = await mountEditor();
 
     await act(async () => {
-      await fireEvent.press(editor.getByLabelText("quests.editor_delete"));
+      await fireEvent.press(editor.getByTestId("quest-delete"));
     });
 
     expect(await editor.findByText("quests.editor_delete_body")).toBeTruthy();
@@ -260,5 +261,199 @@ describe("quest editor, the story field", () => {
     } finally {
       delete mockParams.id;
     }
+  });
+});
+
+// The order on screen is the order of the session: what the hero moved is what gets written.
+describe("quest editor, ordering the exercises", () => {
+  const db = () =>
+    require("@/db") as {
+      getQuestTemplateById: jest.Mock;
+      listExercises: jest.Mock;
+      setQuestExercises: jest.Mock;
+    };
+  const exercise = (id: number, name: string) => ({
+    id,
+    enName: name,
+    frName: name,
+    deName: name,
+    esName: name,
+    style: null,
+    imagePath: "",
+  });
+  const slot = (exerciseId: number) => ({
+    exerciseId,
+    baseTarget: { type: "reps", min: 10, max: 10 },
+  });
+
+  beforeEach(() => {
+    mockParams.id = "7";
+    db().setQuestExercises.mockClear();
+    db().listExercises.mockResolvedValue([exercise(1, "Squat"), exercise(2, "Push-up")]);
+    db().getQuestTemplateById.mockResolvedValue({
+      id: 7,
+      enTitle: "Porch forge",
+      frTitle: "Porch forge",
+      enDescription: "",
+      frDescription: "",
+      rounds: 1,
+      restSeconds: 30,
+      roundRestSeconds: null,
+      imagePath: null,
+      exercises: [slot(1), slot(2)],
+    });
+  });
+
+  afterEach(() => {
+    delete mockParams.id;
+    db().listExercises.mockResolvedValue([]);
+  });
+
+  it("moving the second one up saves them the other way round", async () => {
+    const editor = await mountEditor();
+    await editor.findByText("1. Squat");
+    await act(async () => {
+      await fireEvent.press(editor.getByTestId("quest-reorder"));
+    });
+
+    // The first one cannot go up, the last one cannot go down.
+    const [firstUp, secondUp] = editor.getAllByLabelText("quests.editor_exercise_up");
+    const downs = editor.getAllByLabelText("quests.editor_exercise_down");
+    expect(firstUp).toBeDisabled();
+    expect(downs[downs.length - 1]).toBeDisabled();
+    assert(secondUp);
+    await act(async () => {
+      await fireEvent.press(secondUp);
+    });
+    expect(editor.getByText("1. Push-up")).toBeTruthy();
+
+    await act(async () => {
+      await fireEvent.press(editor.getByTestId("quest-save"));
+    });
+
+    expect(db().setQuestExercises).toHaveBeenCalledWith(7, [
+      expect.objectContaining({ exerciseId: 2 }),
+      expect.objectContaining({ exerciseId: 1 }),
+    ]);
+  });
+
+  // Two taps before a render: each move reads the list as it is, so the first is not undone.
+  it("two quick taps on down move the first one down twice", async () => {
+    db().listExercises.mockResolvedValue([
+      exercise(1, "Squat"),
+      exercise(2, "Push-up"),
+      exercise(3, "Plank"),
+    ]);
+    db().getQuestTemplateById.mockResolvedValue({
+      id: 7,
+      enTitle: "Porch forge",
+      frTitle: "Porch forge",
+      enDescription: "",
+      frDescription: "",
+      rounds: 1,
+      restSeconds: 30,
+      roundRestSeconds: null,
+      imagePath: null,
+      exercises: [slot(1), slot(2), slot(3)],
+    });
+    const editor = await mountEditor();
+    await editor.findByText("1. Squat");
+    await act(async () => {
+      await fireEvent.press(editor.getByTestId("quest-reorder"));
+    });
+    const [firstDown] = editor.getAllByLabelText("quests.editor_exercise_down");
+    assert(firstDown);
+
+    await act(async () => {
+      await fireEvent.press(firstDown);
+      await fireEvent.press(firstDown);
+    });
+
+    expect(editor.getByText("3. Squat")).toBeTruthy();
+  });
+
+  // The mode folds each card to a line: no target, no remove, nothing that loses work by a slip.
+  it("the reorder mode shows one line per movement and nothing that deletes, Done brings the cards back", async () => {
+    const editor = await mountEditor();
+    await editor.findByText("1. Squat");
+    expect(editor.getAllByLabelText("quests.editor_remove")).toHaveLength(2);
+    expect(editor.queryAllByLabelText("quests.editor_exercise_up")).toHaveLength(0);
+
+    await act(async () => {
+      await fireEvent.press(editor.getByTestId("quest-reorder"));
+    });
+    expect(editor.getByTestId("quest-reorder-row-1")).toBeTruthy();
+    expect(editor.queryAllByLabelText("quests.editor_remove")).toHaveLength(0);
+    expect(editor.queryAllByText("quests.editor_target")).toHaveLength(0);
+
+    const [, secondUp] = editor.getAllByLabelText("quests.editor_exercise_up");
+    assert(secondUp);
+    await act(async () => {
+      await fireEvent.press(secondUp);
+    });
+    await act(async () => {
+      await fireEvent.press(editor.getByTestId("quest-reorder"));
+    });
+    expect(editor.queryByTestId("quest-reorder-row-0")).toBeNull();
+    expect(editor.getByText("1. Push-up")).toBeTruthy();
+    expect(editor.getAllByLabelText("quests.editor_remove")).toHaveLength(2);
+  });
+
+  it("a quest of one movement offers no reorder mode", async () => {
+    db().getQuestTemplateById.mockResolvedValue({
+      id: 7,
+      enTitle: "Porch forge",
+      frTitle: "Porch forge",
+      enDescription: "",
+      frDescription: "",
+      rounds: 1,
+      restSeconds: 30,
+      roundRestSeconds: null,
+      imagePath: null,
+      exercises: [slot(1)],
+    });
+    const editor = await mountEditor();
+    await editor.findByText("1. Squat");
+    expect(editor.queryByTestId("quest-reorder")).toBeNull();
+  });
+
+  // Focus stays on the pressed button, which then names another movement: the move is said aloud,
+  // with the position it really reached, two quick taps included.
+  it("each move is announced with where the movement landed", async () => {
+    const { AccessibilityInfo } = require("react-native") as typeof import("react-native");
+    const announce = jest.spyOn(AccessibilityInfo, "announceForAccessibility");
+    db().listExercises.mockResolvedValue([
+      exercise(1, "Squat"),
+      exercise(2, "Push-up"),
+      exercise(3, "Plank"),
+    ]);
+    db().getQuestTemplateById.mockResolvedValue({
+      id: 7,
+      enTitle: "Porch forge",
+      frTitle: "Porch forge",
+      enDescription: "",
+      frDescription: "",
+      rounds: 1,
+      restSeconds: 30,
+      roundRestSeconds: null,
+      imagePath: null,
+      exercises: [slot(1), slot(2), slot(3)],
+    });
+    const editor = await mountEditor();
+    await editor.findByText("1. Squat");
+    await act(async () => {
+      await fireEvent.press(editor.getByTestId("quest-reorder"));
+    });
+    const lastUp = editor.getAllByLabelText("quests.editor_exercise_up")[2];
+    assert(lastUp);
+
+    await act(async () => {
+      await fireEvent.press(lastUp);
+      await fireEvent.press(lastUp);
+    });
+
+    expect(editor.getByText("1. Plank")).toBeTruthy();
+    expect(announce).toHaveBeenLastCalledWith("quests.editor_moved");
+    announce.mockRestore();
   });
 });

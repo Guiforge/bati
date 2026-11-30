@@ -343,8 +343,7 @@
     "editor_search": "Buscar",
     "editor_no_results": "Ningún ejercicio coincide.",
     "editor_target": "Objetivo",
-    "editor_remove": "Quitar",
-    "editor_save": "Guardar la misión",
+    "editor_remove": "Quitar el ejercicio {{n}}",
     "editor_incomplete_exercises": "Añade al menos un ejercicio.",
     "editor_incomplete_name": "Tu misión necesita un nombre.",
     "editor_delete": "Eliminar",
@@ -420,7 +419,14 @@
     "gps_off": "GPS: no",
     "gps_distance_note": "Sin GPS, un objetivo de distancia no se puede medir.",
     "gps_allow_location": "Permitir la ubicación",
-    "go_without_gps": "Salir sin GPS"
+    "go_without_gps": "Salir sin GPS",
+    "editor_exercise_up": "Subir el ejercicio {{n}}",
+    "editor_exercise_down": "Bajar el ejercicio {{n}}",
+    "editor_delete_quest": "Eliminar esta misión",
+    "editor_reorder": "Reordenar",
+    "editor_reorder_label": "Reordenar los ejercicios",
+    "editor_reorder_done_label": "Terminar de reordenar",
+    "editor_moved": "{{name}}, posición {{n}} de {{total}}"
   },
   "adventures": {
     "editor_saved": "Aventura guardada",
@@ -518,7 +524,6 @@
     "editor_balance_push_streak_other": "{{count}} etapas seguidas empujan sin tirar. Una etapa de tirón entre ellas descansa los hombros.",
     "editor_outings_no_hit": "Las salidas no golpean al jefe. Añade una sesión de fuerza o elige una ruta.",
     "editor_summary_boss": "Jefe: {{name}}",
-    "editor_save": "Guardar",
     "editor_error": "No se pudo guardar la aventura. Inténtalo de nuevo.",
     "editor_frozen": "Hay una partida en curso. Sus etapas y su final se quedan como están hasta que la termines o la dejes, desde la página de la aventura.",
     "editor_retire": "Retirar esta aventura",
@@ -614,7 +619,6 @@
     "pattern_none": "Sin definir",
     "seconds_per_rep": "Segundos por repetición",
     "seconds_per_rep_hint": "Sirve para estimar cuánto dura una misión.",
-    "save": "Guardar",
     "name_required": "Ponle un nombre al ejercicio.",
     "save_failed": "No se ha podido guardar el ejercicio."
   },
@@ -1301,7 +1305,8 @@
     "drop_distance_title": "¿Quitar la distancia?",
     "drop_distance_body": "Las leguas que dio al camino se van con ella.",
     "drop_distance_confirm": "Quitar",
-    "forget_body_by_hand": "La XP que te dio se va con ella, y deja de contar para tu llama y tu juramento. No se puede deshacer."
+    "forget_body_by_hand": "La XP que te dio se va con ella, y deja de contar para tu llama y tu juramento. No se puede deshacer.",
+    "left_next_unmet": "Otro jefe sigue en pie."
   },
   "achievements": {
     "progress": "{{unlocked}} / {{total}} desbloqueados",
@@ -1463,7 +1468,8 @@
     "on": "Activado",
     "off": "Desactivado",
     "list_and": "{{a}} y {{b}}",
-    "file_received": "Archivo recibido"
+    "file_received": "Archivo recibido",
+    "save": "Guardar"
   },
   "splash": {
     "loading": "Construyendo tu aldea…"
@@ -1485,7 +1491,8 @@
     "share": "Compartir mis creaciones",
     "share_hint": "Un solo archivo con lo que elijas, fotos incluidas.",
     "import_failed": "No se pudo abrir el archivo. Inténtalo de nuevo.",
-    "smith_greeting": "Aquí se forja todo, hasta tus monstruos. Dime qué necesitas, yo pongo el fuego."
+    "smith_greeting": "Aquí se forja todo, hasta tus monstruos. Dime qué necesitas, yo pongo el fuego.",
+    "exchanges": "Intercambios"
   },
   "village": {
     "forge_enter": "Entrar en la forja",
@@ -3241,7 +3248,6 @@
     "title_new": "Nuevo jefe",
     "title_edit": "Editar jefe",
     "saved": "Jefe guardado",
-    "save": "Guardar jefe",
     "save_failed": "No se pudo guardar el jefe. Inténtalo de nuevo.",
     "name_missing": "Ponle un nombre a tu jefe.",
     "monster": "Su monstruo",

@@ -327,8 +327,7 @@
     "editor_search": "搜索",
     "editor_no_results": "没有匹配的动作。",
     "editor_target": "目标",
-    "editor_remove": "移除",
-    "editor_save": "保存任务",
+    "editor_remove": "移除动作 {{n}}",
     "editor_incomplete_exercises": "至少添加一个动作。",
     "editor_incomplete_name": "任务需要一个名字。",
     "editor_delete": "删除",
@@ -394,7 +393,14 @@
     "gps_off": "GPS：否",
     "gps_distance_note": "没有 GPS，就量不了距离目标。",
     "gps_allow_location": "允许定位",
-    "go_without_gps": "不带 GPS 出发"
+    "go_without_gps": "不带 GPS 出发",
+    "editor_exercise_up": "将动作 {{n}} 上移",
+    "editor_exercise_down": "将动作 {{n}} 下移",
+    "editor_delete_quest": "删除这个任务",
+    "editor_reorder": "调整顺序",
+    "editor_reorder_label": "调整动作顺序",
+    "editor_reorder_done_label": "完成调整顺序",
+    "editor_moved": "{{name}}，第 {{n}} 位，共 {{total}} 个"
   },
   "adventures": {
     "gallery_title": "冒险",
@@ -482,7 +488,6 @@
     "editor_balance_push_streak_other": "连续 {{count}} 个章节只推不拉。中间插一个拉的章节，能让肩膀歇一歇。",
     "editor_outings_no_hit": "户外训练打不到 Boss。加一次力量训练，或者选一条征途。",
     "editor_summary_boss": "Boss：{{name}}",
-    "editor_save": "保存",
     "editor_error": "冒险没能保存，请重试。",
     "editor_frozen": "一场冒险正在进行。在你从冒险页面完成或退出它之前，它的章节和结局保持原样。",
     "editor_retire": "下架这场冒险",
@@ -572,7 +577,6 @@
     "pattern_none": "未设置",
     "seconds_per_rep": "每次秒数",
     "seconds_per_rep_hint": "用于估算一个任务要花多长时间。",
-    "save": "保存",
     "name_required": "给动作起个名字。",
     "save_failed": "动作保存失败。"
   },
@@ -1169,7 +1173,8 @@
     "drop_distance_title": "移除距离？",
     "drop_distance_body": "它给这条路带来的里数也会一并去掉。",
     "drop_distance_confirm": "移除",
-    "forget_body_by_hand": "它赚到的 XP 会一并扣掉，也不再计入你的火焰和誓言。此操作无法撤销。"
+    "forget_body_by_hand": "它赚到的 XP 会一并扣掉，也不再计入你的火焰和誓言。此操作无法撤销。",
+    "left_next_unmet": "还有一个 Boss 仍然立着。"
   },
   "achievements": {
     "progress": "已解锁 {{unlocked}} / {{total}}",
@@ -1325,7 +1330,8 @@
     "on": "开",
     "off": "关",
     "list_and": "{{a}}和{{b}}",
-    "file_received": "已收到文件"
+    "file_received": "已收到文件",
+    "save": "保存"
   },
   "splash": {
     "loading": "正在建设你的村庄……"
@@ -2809,7 +2815,8 @@
     "share": "分享我的作品",
     "share_hint": "一个文件装下你选的内容，照片也在里面。",
     "import_failed": "文件打不开，请重试。",
-    "smith_greeting": "这里什么都能锻出来，连你的怪物也行。说你要什么，火我来添。"
+    "smith_greeting": "这里什么都能锻出来，连你的怪物也行。说你要什么，火我来添。",
+    "exchanges": "交换"
   },
   "outing_display": {
     "title": "户外训练显示",
@@ -2938,7 +2945,6 @@
     "title_new": "新 Boss",
     "title_edit": "编辑 Boss",
     "saved": "Boss 已保存",
-    "save": "保存 Boss",
     "save_failed": "Boss 没能保存，请重试。",
     "name_missing": "给你的 Boss 起个名字。",
     "monster": "它的怪物",

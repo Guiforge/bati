@@ -1,10 +1,12 @@
 import { fireEvent, render, screen } from "@testing-library/react-native";
+import { StyleSheet } from "react-native";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 import { TamaguiProvider } from "tamagui";
 import "@/i18n";
 import ForgeScreen from "@/app/forge";
 import { ForgeButton } from "@/components/forge/ForgeButton";
 import { VillageDetailSheet } from "@/components/village/VillageDetailSheet";
+import { rawColors } from "@/constants/rawColors";
 import type { VillageBuilding } from "@/db/village";
 import config from "@/tamagui.config";
 
@@ -14,9 +16,11 @@ const mockAdventures = jest.fn();
 const mockExercises = jest.fn();
 const mockBuildings = jest.fn();
 const mockBosses = jest.fn();
+const mockParams: { section?: string } = {};
 
 jest.mock("expo-router", () => ({
   useRouter: () => mockRouter,
+  useLocalSearchParams: () => mockParams,
   useFocusEffect: (cb: () => void) => {
     require("react").useEffect(cb, []);
   },
@@ -79,10 +83,12 @@ const exercise = (id: number, creator: string, retiredAt: Date | null = null) =>
   retiredAt,
   enName: `Move ${id}`,
   frName: `Mouvement ${id}`,
+  imagePath: "assets/images/exercises/squat.webp",
 });
 
 beforeEach(() => {
   jest.clearAllMocks();
+  delete mockParams.section;
   mockQuests.mockResolvedValue([]);
   mockAdventures.mockResolvedValue([]);
   mockExercises.mockResolvedValue([]);
@@ -176,7 +182,9 @@ describe("Forge page", () => {
       exercise(30, "hero"),
       exercise(31, "hero", new Date()),
     ]);
-    mockBosses.mockResolvedValue([1, 2, 3, 4].map((id) => ({ id, name: `Boss ${id}` })));
+    mockBosses.mockResolvedValue(
+      [1, 2, 3, 4].map((id) => ({ id, name: `Boss ${id}`, monster: "fire_dragon" })),
+    );
     await render(wrap(<ForgeScreen />));
     await screen.findByText("Quest 13");
 
@@ -194,9 +202,10 @@ describe("Forge page", () => {
     await fireEvent.press(screen.getByTestId("forge-adventures-20"));
     await fireEvent.press(screen.getByTestId("forge-exercises-30"));
     await fireEvent.press(screen.getByTestId("forge-bosses-4"));
+    // "See all" only where there is more than the three shown: four quests, four bosses.
+    expect(screen.queryByTestId("forge-adventures-all")).toBeNull();
+    expect(screen.queryByTestId("forge-exercises-all")).toBeNull();
     await fireEvent.press(screen.getByTestId("forge-quests-all"));
-    await fireEvent.press(screen.getByTestId("forge-adventures-all"));
-    await fireEvent.press(screen.getByTestId("forge-exercises-all"));
     await fireEvent.press(screen.getByTestId("forge-bosses-all"));
     expect(mockRouter.push.mock.calls.map((c) => c[0])).toEqual([
       "/quests/13",
@@ -204,38 +213,78 @@ describe("Forge page", () => {
       "/exercises/30",
       "/bosses/edit?id=4",
       "/quests",
-      "/adventures",
-      "/exercises?mine=1",
       "/bosses",
     ]);
   });
 });
 
-test("inside the building: its painting at the hero's rank, and the smith's line", async () => {
-  const getArt = jest.spyOn(require("@/constants/assetMap"), "getBuildingIconAsset");
-  mockBuildings.mockResolvedValue([
-    { code: "quarry", relatedMuscle: "back", level: 4 },
-    { code: "forge", relatedMuscle: "chest", level: 0 },
-  ]);
+test("the smith speaks on day one only; once something is made, his face alone", async () => {
   await render(wrap(<ForgeScreen />));
-  await screen.findByTestId("forge-building");
-  // Not built yet still draws, at level 0, which the village paints rough.
-  expect(getArt).toHaveBeenCalledWith("forge", "chest", 0);
+  await screen.findByTestId("forge-quests-new");
   expect(screen.getByText("The Smith")).toBeTruthy();
   expect(
     screen.getByText(
       "Everything gets forged here, even your monsters. Tell me what you need, I'll bring the fire.",
     ),
   ).toBeTruthy();
-  expect(screen.queryByText("What you've made, and room for more.")).toBeNull();
-  getArt.mockRestore();
+  expect(screen.queryByTestId("villager-bubble")).toBeTruthy();
+
+  mockQuests.mockResolvedValue([quest(10, "hero")]);
+  await render(wrap(<ForgeScreen />));
+  await screen.findByText("Quest 10");
+  expect(screen.queryByTestId("villager-bubble")).toBeNull();
+  expect(screen.getByTestId("villager-medallion")).toBeTruthy();
 });
 
-test("the gallery button says Create and opens the Forge", async () => {
-  await render(wrap(<ForgeButton />));
+// One filled button: the first section's "New …", the one the hero came for.
+test.each([
+  ["no section", undefined, "forge-quests-new"],
+  ["exercises", "exercises", "forge-exercises-new"],
+])("with %s, the one filled button is the first section's", async (_, section, filled) => {
+  if (section) mockParams.section = section;
+  await render(wrap(<ForgeScreen />));
+  await screen.findByTestId("forge-quests-new");
+  const ids = [
+    "forge-quests-new",
+    "forge-adventures-new",
+    "forge-bosses-new",
+    "forge-exercises-new",
+  ];
+  const fill = (id: string) =>
+    StyleSheet.flatten(screen.getByTestId(id).props.style).backgroundColor as string | undefined;
+  expect(ids.filter((id) => fill(id) === rawColors.primary)).toEqual([filled]);
+});
+
+test("the gallery button says Create and opens the Forge on its own section", async () => {
+  await render(wrap(<ForgeButton section="exercises" />));
   expect(screen.getByText("Create")).toBeTruthy();
   await fireEvent.press(screen.getByTestId("forge-open"));
-  expect(mockRouter.push).toHaveBeenCalledWith("/forge");
+  expect(mockRouter.push).toHaveBeenCalledWith("/forge?section=exercises");
+});
+
+// Audit 2026-11-20, F4: "Create" on the exercises opened the Forge on the quests.
+test("the section a gallery asks for comes first, the others keep their order", async () => {
+  mockParams.section = "exercises";
+  await render(wrap(<ForgeScreen />));
+  await screen.findByTestId("forge-quests-new");
+
+  const order = ["forge-exercises", "forge-quests", "forge-adventures", "forge-bosses"].map((id) =>
+    JSON.stringify(screen.toJSON()).indexOf(`"testID":"${id}"`),
+  );
+  expect([...order].sort((a, b) => a - b)).toEqual(order);
+});
+
+test("every row has a picture; a quest with no cover wears the gallery's medallion", async () => {
+  mockQuests.mockResolvedValue([{ ...quest(1, "hero"), imagePath: null }]);
+  mockExercises.mockResolvedValue([exercise(2, "hero")]);
+  await render(wrap(<ForgeScreen />));
+
+  await screen.findByTestId("forge-quests-1-thumb");
+  expect(screen.getByTestId("forge-quests-1-image").props.source).toEqual([
+    { testUri: "../../../assets/placeholder.webp" },
+  ]);
+  expect(screen.getByTestId("forge-exercises-2-thumb")).toBeTruthy();
+  expect(screen.getByTestId("forge-exercises-2-image")).toBeTruthy();
 });
 
 describe("the village Forge building", () => {
@@ -280,4 +329,15 @@ describe("the village Forge building", () => {
     await screen.findByText(/quarry|Quarry/i);
     expect(screen.queryByText("Enter the forge")).toBeNull();
   });
+});
+
+test("a section the Forge does not know, from a deep link, leaves the usual order", async () => {
+  mockParams.section = "foo";
+  await render(wrap(<ForgeScreen />));
+  await screen.findByTestId("forge-quests-new");
+
+  const order = ["forge-quests", "forge-adventures", "forge-bosses", "forge-exercises"].map((id) =>
+    JSON.stringify(screen.toJSON()).indexOf(`"testID":"${id}"`),
+  );
+  expect([...order].sort((a, b) => a - b)).toEqual(order);
 });

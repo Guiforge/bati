@@ -335,8 +335,7 @@
     "editor_search": "Suchen",
     "editor_no_results": "Keine Übung passt dazu.",
     "editor_target": "Ziel",
-    "editor_remove": "Entfernen",
-    "editor_save": "Quest speichern",
+    "editor_remove": "Übung {{n}} entfernen",
     "editor_incomplete_exercises": "Füge mindestens eine Übung hinzu.",
     "editor_incomplete_name": "Deine Quest braucht einen Namen.",
     "editor_delete": "Löschen",
@@ -407,7 +406,14 @@
     "gps_off": "GPS: nein",
     "gps_distance_note": "Ohne GPS lässt sich ein Streckenziel nicht messen.",
     "gps_allow_location": "Standort erlauben",
-    "go_without_gps": "Ohne GPS losgehen"
+    "go_without_gps": "Ohne GPS losgehen",
+    "editor_exercise_up": "Übung {{n}} nach oben",
+    "editor_exercise_down": "Übung {{n}} nach unten",
+    "editor_delete_quest": "Diese Quest löschen",
+    "editor_reorder": "Sortieren",
+    "editor_reorder_label": "Übungen sortieren",
+    "editor_reorder_done_label": "Sortieren beenden",
+    "editor_moved": "{{name}}, Position {{n}} von {{total}}"
   },
   "adventures": {
     "editor_saved": "Abenteuer gespeichert",
@@ -500,7 +506,6 @@
     "editor_balance_push_streak_other": "{{count}} Etappen hintereinander drücken, ohne zu ziehen. Eine Zug-Etappe dazwischen entlastet die Schultern.",
     "editor_outings_no_hit": "Ausflüge treffen den Boss nicht. Füge eine Krafteinheit hinzu oder wähle eine Route.",
     "editor_summary_boss": "Boss: {{name}}",
-    "editor_save": "Speichern",
     "editor_error": "Das Abenteuer konnte nicht gespeichert werden. Versuch es noch einmal.",
     "editor_frozen": "Ein Durchgang läuft. Seine Etappen und sein Ende bleiben, wie sie sind, bis du ihn beendest oder verlässt, auf der Seite des Abenteuers.",
     "editor_retire": "Dieses Abenteuer zurückziehen",
@@ -593,7 +598,6 @@
     "pattern_none": "Nicht festgelegt",
     "seconds_per_rep": "Sekunden pro Wiederholung",
     "seconds_per_rep_hint": "Damit wird geschätzt, wie lange eine Quest dauert.",
-    "save": "Speichern",
     "name_required": "Gib der Übung einen Namen.",
     "save_failed": "Die Übung konnte nicht gespeichert werden."
   },
@@ -1235,7 +1239,8 @@
     "drop_distance_title": "Strecke entfernen?",
     "drop_distance_body": "Die Wegstunden, die sie der Straße gebracht hat, gehen mit ihr.",
     "drop_distance_confirm": "Entfernen",
-    "forget_body_by_hand": "Die XP, die sie dir gebracht hat, gehen mit ihr, und sie zählt nicht mehr für deine Flamme und deinen Schwur. Das lässt sich nicht rückgängig machen."
+    "forget_body_by_hand": "Die XP, die sie dir gebracht hat, gehen mit ihr, und sie zählt nicht mehr für deine Flamme und deinen Schwur. Das lässt sich nicht rückgängig machen.",
+    "left_next_unmet": "Ein anderer Boss steht noch."
   },
   "achievements": {
     "progress": "{{unlocked}} / {{total}} freigeschaltet",
@@ -1394,7 +1399,8 @@
     "on": "An",
     "off": "Aus",
     "list_and": "{{a}} und {{b}}",
-    "file_received": "Datei erhalten"
+    "file_received": "Datei erhalten",
+    "save": "Speichern"
   },
   "splash": {
     "loading": "Dein Dorf wird gebaut…"
@@ -1416,7 +1422,8 @@
     "share": "Meine Kreationen teilen",
     "share_hint": "Eine einzige Datei mit dem, was du auswählst, Fotos inklusive.",
     "import_failed": "Die Datei konnte nicht geöffnet werden. Versuch es noch einmal.",
-    "smith_greeting": "Hier wird alles geschmiedet, sogar deine Monster. Sag mir, was du brauchst, ich sorge für das Feuer."
+    "smith_greeting": "Hier wird alles geschmiedet, sogar deine Monster. Sag mir, was du brauchst, ich sorge für das Feuer.",
+    "exchanges": "Austausch"
   },
   "village": {
     "forge_enter": "Die Schmiede betreten",
@@ -3123,7 +3130,6 @@
     "title_new": "Neuer Boss",
     "title_edit": "Boss bearbeiten",
     "saved": "Boss gespeichert",
-    "save": "Boss speichern",
     "save_failed": "Der Boss konnte nicht gespeichert werden. Versuch es noch einmal.",
     "name_missing": "Gib deinem Boss einen Namen.",
     "monster": "Sein Monster",

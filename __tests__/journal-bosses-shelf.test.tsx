@@ -36,8 +36,8 @@ jest.mock("@/db/journal", () => ({
 }));
 
 const standing = [
-  { adventureId: 11, title: { en: "Fire Dragon" }, imagePath: "fire_dragon.webp" },
-  { adventureId: 12, title: { en: "Stone Golem" }, imagePath: "stone_golem.webp" },
+  { adventureId: 11, title: { en: "Fire Dragon" }, imagePath: "fire_dragon.webp", met: false },
+  { adventureId: 12, title: { en: "Stone Golem" }, imagePath: "stone_golem.webp", met: false },
 ];
 
 async function mount() {
@@ -91,4 +91,22 @@ test("with every boss felled there is nothing standing to show", async () => {
   await mount();
   expect(await screen.findByText("Fire Dragon")).toBeTruthy();
   expect(screen.queryByTestId("journal-boss-standing")).toBeNull();
+});
+
+// F-04: a hero sees no boss they have not met. Unmet, not even the faded painting: an empty disc.
+test("an unmet boss shows no painting; a met one shows its painting and its name", async () => {
+  mockStanding.mockResolvedValue([
+    { adventureId: 11, title: { en: "Fire Dragon" }, imagePath: "fire_dragon.webp", met: true },
+    { adventureId: 12, title: { en: "Stone Golem" }, imagePath: "stone_golem.webp", met: false },
+  ]);
+  await mount();
+  const rows = await screen.findAllByTestId("journal-boss-standing");
+
+  expect(screen.getByText("Fire Dragon")).toBeTruthy();
+  expect(screen.queryByText("Stone Golem")).toBeNull();
+  expect(rows[0]?.props.accessibilityLabel).toBe("Fire Dragon. journal.boss_standing_label");
+  expect(rows[1]?.props.accessibilityLabel).toBe("journal.boss_standing_label");
+  // One painting on the page: the met boss's.
+  const sources = JSON.stringify(screen.toJSON()).match(/"testUri":"[^"]*"/g) ?? [];
+  expect(sources).toEqual(['"testUri":"../../../assets/images/bosses/fire_dragon.webp"']);
 });

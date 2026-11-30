@@ -556,7 +556,7 @@ export default function AdventuresGallery() {
               {title}
             </Text>
           </XStack>
-          <ForgeButton />
+          <ForgeButton section="adventures" />
         </XStack>
         <Text color="textSecondary" fontSize={13}>
           {t("adventures.gallery_subtitle")}

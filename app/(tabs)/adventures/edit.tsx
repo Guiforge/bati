@@ -731,7 +731,7 @@ export default function AdventureEditor() {
           borderColor="borderStrong"
         >
           <AppButton testID="adventure-save" height={56} disabled={busy} onPress={save}>
-            {t("adventures.editor_save")}
+            {t("common.save")}
           </AppButton>
         </YStack>
       </KeyboardAvoidingView>

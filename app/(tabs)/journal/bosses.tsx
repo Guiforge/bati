@@ -79,8 +79,12 @@ export default function BossesScreen() {
             <NBlock
               key={boss.adventureId}
               testID="journal-boss-standing"
-              // The title names the monster, which the silhouette hides: say what a press does.
-              accessibilityLabel={t("journal.boss_standing_label")}
+              // Unmet, nothing on the row names it: say what a press does.
+              accessibilityLabel={
+                boss.met
+                  ? `${boss.title[language] || boss.title.en}. ${t("journal.boss_standing_label")}`
+                  : t("journal.boss_standing_label")
+              }
               onPress={() =>
                 router.push(adventureHref(boss.adventureId, "/journal/bosses") as never, {
                   withAnchor: true,
@@ -88,12 +92,17 @@ export default function BossesScreen() {
               }
             >
               <XStack items="center" gap={11}>
-                {/* The painting nearly dark: a shape, not a name. */}
-                <YStack opacity={0.15}>
-                  <NImage source={getBossAsset(boss.imagePath ?? "", 0)} size={48} round />
+                {/* A boss the hero has not met shows nothing of itself, not even a faded shape:
+                  an empty disc and "?". Met, its painting and its name (F-04). */}
+                <YStack width={48} height={48} rounded={999} bg="bgDark">
+                  <NImage
+                    source={boss.met ? getBossAsset(boss.imagePath ?? "", 0) : null}
+                    size={48}
+                    round
+                  />
                 </YStack>
                 <NText flex={1} fontWeight="500" fontSize={15} color="textSecondary">
-                  ?
+                  {boss.met ? boss.title[language] || boss.title.en : "?"}
                 </NText>
                 <ChevronRight size={18} color="textSecondary" />
               </XStack>

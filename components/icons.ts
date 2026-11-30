@@ -81,7 +81,6 @@ export { Sunrise } from "@tamagui/lucide-icons/icons/Sunrise";
 export { Swords } from "@tamagui/lucide-icons/icons/Swords";
 export { Target } from "@tamagui/lucide-icons/icons/Target";
 export { Timer } from "@tamagui/lucide-icons/icons/Timer";
-export { Trash2 } from "@tamagui/lucide-icons/icons/Trash2";
 export { TreePine } from "@tamagui/lucide-icons/icons/TreePine";
 export { Trophy } from "@tamagui/lucide-icons/icons/Trophy";
 export { Vibrate } from "@tamagui/lucide-icons/icons/Vibrate";

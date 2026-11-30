@@ -1086,13 +1086,14 @@
     "evidence": "Every other stone building is grey-beige; the lair is a pink-orange mass with glowing orange veins in daylight, and it stays pink at night. The tent red-white stripes are the most saturated area of the frame. Scale and palette read as a different set.",
     "lens": "ART CONSISTENCY",
     "effort": "M",
-    "status": "open",
+    "status": "fixing",
     "fix_plan": "",
     "sources": [],
     "commit": "9cffaec9b",
     "cause": "Sprite palette not normalised to the stone/earth ramp; no per-sprite saturation clamp.",
     "verified": "round-5: partial, circus tent calmer, dragon lair rock barely moved (sat 90 -> 85)",
-    "retry": "R6: stronger pull on the lair rock only"
+    "retry": "R6: stronger pull on the lair rock only",
+    "round": 6
   },
   {
     "id": "R2-ART-04",
@@ -1569,12 +1570,13 @@
     "evidence": "t7/t8-jour-z175 approx render (300-440,2330-2800 in 2x of sheet row 2): stalk about 2x cottage height, its tip meets barn flagpole and smoke column; at night its cobs glow orange with no source",
     "lens": "composition",
     "effort": "M",
-    "status": "open",
+    "status": "parked",
     "fix_plan": "",
     "sources": [],
     "commit": "",
     "cause": "Top-rank cottage sprite carries an outsized stalk prop",
-    "needs_paint": "true"
+    "needs_paint": "true",
+    "parked_reason": "owner question: the giant corn with a ladder is painted into the farm legendary (a gag-like trophy the owner approved); repainting it is his call"
   },
   {
     "id": "R3-CA-02",
@@ -1603,12 +1605,13 @@
     "evidence": "t7/t8-jour-z175 render ~(1500-1950,2070-2290 in sheet-doubled coords): flat cream disc with hard rim, lighter than all terrain; at night it becomes the largest amber pool, brighter than the bonfire",
     "lens": "art consistency",
     "effort": "M",
-    "status": "open",
+    "status": "fixing",
     "fix_plan": "",
     "sources": [],
     "commit": "",
     "cause": "New tier art ships a large unfeathered pad that the engine pad pass does not blend",
-    "needs_paint": "true"
+    "needs_paint": "true",
+    "round": 6
   },
   {
     "id": "R3-CA-04",

@@ -9,11 +9,11 @@ import { villageInput } from "@/tools/engine/scene-cmd";
 
 jest.mock("react-native-reanimated", () => {
   const actual = jest.requireActual("react-native-reanimated");
-  return { ...actual, useAnimatedStyle: jest.fn(actual.useAnimatedStyle) };
+  return { ...actual, __esModule: true, useAnimatedStyle: jest.fn(actual.useAnimatedStyle) };
 });
 
 describe("Actor", () => {
-  test("an inhabitant drawn as <role>.<pose> draws the pose sheet's painting and registers no animated style", async () => {
+  test("an inhabitant drawn as <role>.<pose> draws the pose sheet's painting and registers only its breath as animated style", async () => {
     const building = composeScene(villageInput(6, "day", null, "standard", 1), content, {
       shadows: content.shadowsOf,
       order: content.staticOrder(),
@@ -39,6 +39,6 @@ describe("Actor", () => {
     const uri = (host.props.source as { uri: string }[])[0]?.uri;
     const r = Image.resolveAssetSource(pose.day.src) as { uri?: string; testUri?: string };
     expect(uri).toBe(r.uri ?? r.testUri);
-    expect(useAnimatedStyle).not.toHaveBeenCalled();
+    expect(useAnimatedStyle).toHaveBeenCalled();
   });
 });

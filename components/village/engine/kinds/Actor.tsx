@@ -16,6 +16,8 @@ import {
 } from "@/src/engine/behaviour/gestures";
 import type { WaveActor, WaveSegment } from "@/src/engine/behaviour/plan";
 import { activeSegment, coordAt, veilAlpha } from "@/src/engine/behaviour/plan";
+import { daySeed } from "@/src/engine/core/rng";
+import { breathScale } from "@/src/engine/effects/motion";
 import {
   BIRD_SHADOW,
   figureScale,
@@ -46,6 +48,7 @@ import {
   sheetOf,
   uriOf,
 } from "./art";
+import { DoorsContext } from "./doors";
 import { ContactShadow, EntityView } from "./EntityView";
 import type { EntityViewProps } from "./index";
 import { MapImage as Image } from "./MapImage";
@@ -55,10 +58,30 @@ const TURN_MS = 180;
 /** An inhabitant: its slot parts like every kind. Turned by a tap through a mirror wrapper that exists only while it has a facing. */
 export function Actor(props: EntityViewProps) {
   const facing = useFacing(props.entity.id);
-  return facing ? <Turned {...props} facing={facing} /> : <EntityView {...props} />;
+  const pop = useBreath(props.entity.id, props.entity.kind === "inhabitant");
+  return facing ? (
+    <Turned {...props} facing={facing} pop={pop} />
+  ) : (
+    <EntityView {...props} pop={pop} />
+  );
 }
 
-function Turned({ facing, ...props }: EntityViewProps & { facing: Facing }) {
+/** A still inhabitant breathes: its host swells about the feet on the map's clock (no timer of its own), still under reduced motion; `undefined` for any other kind. */
+function useBreath(id: string, on: boolean) {
+  const doors = useContext(DoorsContext);
+  const reducedMotion = useContext(ReducedMotionContext);
+  const phase = daySeed(id) / 10000;
+  const style = useAnimatedStyle(() => ({
+    transform: [{ scaleY: doors && !reducedMotion ? breathScale(doors.t.get(), phase) : 1 }],
+  }));
+  return on ? { style } : undefined;
+}
+
+function Turned({
+  facing,
+  pop,
+  ...props
+}: EntityViewProps & { facing: Facing; pop: ReturnType<typeof useBreath> }) {
   const turn = useSharedValue(1);
   const reducedMotion = useContext(ReducedMotionContext);
   useEffect(() => {
@@ -75,7 +98,7 @@ function Turned({ facing, ...props }: EntityViewProps & { facing: Facing }) {
       pointerEvents="none"
       style={[{ position: "absolute", left: 0, top: 0, width: 0, height: 0 }, style]}
     >
-      <EntityView {...props} />
+      <EntityView {...props} pop={pop} />
     </Animated.View>
   );
 }
@@ -180,6 +203,26 @@ function stepOf(
   return axis === 1 ? gestureRotate(gesture, act, local) : gestureScale(gesture, act, local);
 }
 
+/** The host's night darkening, off under the `nofilter` probe. */
+const nightFilter = (kind: Entity, light: "day" | "night") =>
+  !probeOn("nofilter") && nightFigure(kind, light)
+    ? { filter: `brightness(${NIGHT_FIGURE_BRIGHTNESS})` }
+    : {};
+
+/** The breath of a trader at work (1 when it walks or stands idle). */
+function breathOf(
+  still: boolean,
+  kind: WaveActor["kind"],
+  act: WaveSegment | undefined,
+  t: number,
+  phase: number,
+): number {
+  "worklet";
+  return !still && kind === "trader" && act?.state === "act" && act.work
+    ? breathScale(t, phase)
+    : 1;
+}
+
 /** A plan actor: one host at its painting's pose, moved by transform alone from the clock; re-rendered only when `seg` changes. */
 export function PlanActor({
   actor,
@@ -210,6 +253,14 @@ export function PlanActor({
   const gesture = actor.kind === "trader" ? gestureOf(content, actor.configId) : null;
   const { veils } = actor;
   const { fade, tint } = lookOf(actor.kind);
+  const still = useContext(ReducedMotionContext);
+  const phase = daySeed(actor.id) / 10000;
+  const { art, pose, box, size } = figureOf(
+    actor,
+    sheetOf(actor.kind, actor.segments[seg]),
+    light,
+    level,
+  );
   const style = useAnimatedStyle(() => {
     const local = t.get() - startMs;
     // WOW-CHECKLIST rule 5 (G8L-19c): only a step moves a figure; a work gesture tilted the whole painted figure, a
@@ -226,16 +277,12 @@ export function PlanActor({
         },
         { rotate: `${stepOf(gesture, act, local, 1)}deg` },
         { scale: stepOf(gesture, act, local, 2) },
+        // about the feet (transformOrigin below): a trader at work breathes
+        { scaleY: breathOf(still, actor.kind, act, t.get(), phase) },
       ],
     };
   });
   const kind = { kind: actor.kind, configId: actor.configId };
-  const { art, pose, box, size } = figureOf(
-    actor,
-    sheetOf(actor.kind, actor.segments[seg]),
-    light,
-    level,
-  );
   const body =
     art && size ? (
       // one host per actor: its source swaps in place at a segment change, and the old frame is the host's own until the new one decodes (no second host for the budget to count).
@@ -267,10 +314,9 @@ export function PlanActor({
           height: pose?.h ?? 0,
           // an animal clips its sheet in its own wrapper, so its shadow can spill below the feet
           overflow: actor.kind === "air" ? "hidden" : "visible",
-          ...(!probeOn("nofilter") &&
-            nightFigure(kind as Entity, light) && {
-              filter: `brightness(${NIGHT_FIGURE_BRIGHTNESS})`,
-            }),
+          // the feet: the cell centre sits at -pose.x in the host, and the breath pivots there
+          transformOrigin: `${-(pose?.x ?? 0)}px 100%`,
+          ...nightFilter(kind as Entity, light),
         },
         style,
       ]}

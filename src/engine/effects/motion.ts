@@ -649,6 +649,16 @@ export const RIG_CURVES: Record<RigMotion, Curve> = {
   "mow.tool": { loop: "mow", deg: [0.25, 0, 0, 0.5, -18, 0, 0.62, 14, 1, 0.72, 12, 0, 1, 0, 0] },
 };
 
+/** A still villager's breath: its height swells by `amp` and settles over `periodMs`, about its feet; each id its own phase. */
+// shortcut: 3.6 s does not divide cycleMs (5 s), so a rest pose freezes a figure at its id's phase (at most 1.5 % taller), never painted-exact; give it 5 s if a rest must read as painted.
+export const BREATH = { periodMs: 3600, amp: 0.015 } as const;
+
+/** The breath's scaleY at clock `t` (ms) for a phase in [0, 1): 1 at the bottom of the breath, 1 + amp at the top. */
+export function breathScale(t: number, phase: number): number {
+  "worklet";
+  return 1 + BREATH.amp * (0.5 - 0.5 * Math.cos(2 * Math.PI * (t / BREATH.periodMs + phase)));
+}
+
 /** The share of its loop where a blow lands: a burst's sparks start there. */
 export const RIG_IMPACT: Partial<Record<RigLoop, number>> = { strike: 0.58, poke: 0.6 };
 

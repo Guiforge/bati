@@ -385,7 +385,7 @@ describe.each([
       return t;
     };
 
-    test("without a facing there is no turn node and the host's transform keeps its four entries", async () => {
+    test("without a facing there is no turn node and the host's transform keeps its five entries", async () => {
       await mount();
       expect(screen.queryByTestId(TURN, { hidden: true })).toBeNull();
       const style = hostOf(TRADER).props.jestAnimatedStyle?.value as { transform: object[] };
@@ -394,6 +394,7 @@ describe.each([
         "translateY",
         "rotate",
         "scale",
+        "scaleY",
       ]);
     });
 
@@ -499,7 +500,10 @@ describe.each([
       // the facing hook must be read for the comparison to mean anything: a facing of another id changes nothing
       await act(() => faceActor("inhabitant:someone-else", -1, 0, Infinity));
       const view = await render(<Actor entity={e} light="day" hidden={false} />);
-      expect(shape(view.toJSON())).toBe(shape(bare.toJSON()));
+      // the host alone differs: a still inhabitant breathes, so its host carries one animated style; its children are EntityView's
+      const [got, want] = [view.toJSON(), bare.toJSON()] as { type: string; children: unknown }[];
+      expect(got?.type).toBe(want?.type);
+      expect(shape(got?.children)).toBe(shape(want?.children));
     });
 
     test("with a facing, one Animated.View mirrors it, scaleX -1 after 180 ms", async () => {

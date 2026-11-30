@@ -263,7 +263,8 @@ describe("planWave, depth", () => {
     // G8L-28: 4464 of 36162 on the walking fixture (G8L-19b's counts, 8 walkers at rich where wave 5 had 4)
     // G8L-26: 4773 of 34556 on the final layout
     // 2026-11-29: 4069 of 34357 since G8L-33 (a resting trader keeps out of a building another rests by) and the observatory's cell (3a89578cc)
-    expect([walks.length, walks.length - early.length]).toEqual([34357, 4069]);
+    // 2026-11-30: 4069 of 34408 since traders keep off the fire's veiled cells (1513312e3): more walk segments, the early count unchanged
+    expect([walks.length, walks.length - early.length]).toEqual([34408, 4069]);
   });
 });
 

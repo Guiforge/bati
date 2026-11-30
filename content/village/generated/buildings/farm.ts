@@ -70,7 +70,7 @@ export const building: BuildingContent = {
   },
   guardian: null,
   hand: {
-    offsets: { teaserAt: [262, -20], teaserAt_r8: [72, -191] },
+    offsets: { teaserAt: [262, -20] },
     points: {
       anchor0: [481, 578],
       anchor1: [450, 708],
@@ -160,7 +160,7 @@ export const building: BuildingContent = {
     },
     {
       from: { rank: 8 },
-      offset: "hand:teaserAt_r8",
+      offset: "hand:teaserAt",
       until: { rank: 9 },
       visual: "elements/teaser_r8_giant_cob",
     },

@@ -2,7 +2,7 @@
 // G7-23: png draws the WavePlan. Fixtures (hand-made, real configIds, see tools/engine/png/actors.ts):
 // wave-scene.json one building (objects, static rank 0) at {40,-30,120,90}; wave-plan-day.json startMs 1000, trader:smith idle at [100,100]
 // to 1000 ms, walking away to [100,40] (rank 0, behind the building) to 3000, then toward the viewer to [160,100] (rank 1), plus an idle
-// sage, a hen, a dragon (no art) and birds; wave-plan-night.json the smith, the hen, a bird (its night painting) and fireflies.
+// sage, a cat, a dragon (no art) and birds; wave-plan-night.json the smith, the cat, a bird (its night painting) and fireflies.
 // G8L-19c: these rules hold for walkers; the shipped content walks nobody, so the plan runs on the walking content
 jest.mock("@/content/village/generated/index.node", () =>
   require("./helpers/walkingContent").walkingContent(),
@@ -109,21 +109,21 @@ describe("actorsAt: what the app draws at time t", () => {
     expect(d.visual).toBe(`smith${sheet}`);
   });
 
-  test("an idle trader, a hen and the birds: sheets, boxes at their points, one frame of a sheet", () => {
+  test("an idle trader, a cat and the birds: sheets, boxes at their points, one frame of a sheet", () => {
     const at = S + 500;
-    const [sage, hen, birds] = [
+    const [sage, cat, birds] = [
       actorOf(day, "trader:sage"),
-      actorOf(day, "animal:hen@1,1"),
+      actorOf(day, "animal:cat@1,1"),
       actorOf(day, "air:birds@0,0"),
     ];
     const got = [
       drawOf(day, "day", at, sage.id),
-      drawOf(day, "day", at, hen.id),
+      drawOf(day, "day", at, cat.id),
       drawOf(day, "day", at, birds.id),
     ];
     expect(got.map((d) => [d.sheet, d.visual])).toEqual([
       [".idle", "sage.idle"],
-      ["", "hen"],
+      ["", "cat"],
       ["", "birds"],
     ]);
     expect(near(got[0]?.box ?? {}, appBox(sage, ".idle", "day", [-60, 100]))).toEqual([
@@ -132,7 +132,7 @@ describe("actorsAt: what the app draws at time t", () => {
       true,
       true,
     ]);
-    expect(near(got[1]?.box ?? {}, appBox(hen, "", "day", [-100, 60]))).toEqual([
+    expect(near(got[1]?.box ?? {}, appBox(cat, "", "day", [-100, 60]))).toEqual([
       true,
       true,
       true,
@@ -172,14 +172,14 @@ describe("actorsAt: what the app draws at time t", () => {
 
   test("actors come in depth order: rank, then nearer (larger y) last, then id; air last", () => {
     expect(actorsAt(day, "day", S + 500).map((d) => d.id)).toEqual([
-      "animal:hen@1,1",
+      "animal:cat@1,1",
       "trader:sage",
       "trader:smith",
       "air:birds@0,0",
     ]);
     expect(actorsAt(day, "day", S + 2000).map((d) => d.id)).toEqual([
       "trader:smith",
-      "animal:hen@1,1",
+      "animal:cat@1,1",
       "trader:sage",
       "air:birds@0,0",
     ]);
@@ -188,7 +188,7 @@ describe("actorsAt: what the app draws at time t", () => {
   test("an actor with no art in this light is left out: the dragon by day, the fireflies by night", () => {
     expect(actorsAt(day, "day", S).map((d) => d.id)).not.toContain("animal:dragon@2,2");
     expect(actorsAt(night, "night", S).map((d) => d.id)).toEqual([
-      "animal:hen@1,1",
+      "animal:cat@1,1",
       "trader:smith",
       "air:birds@0,0",
     ]);
@@ -310,7 +310,7 @@ describe("drawScene paints the actors", () => {
     );
     expect(asked.sort()).toEqual([
       "air:birds@0,0",
-      "animal:hen@1,1",
+      "animal:cat@1,1",
       "trader:sage",
       "trader:smith",
     ]);
@@ -327,7 +327,7 @@ describe("drawScene paints the actors", () => {
         return solid(RED);
       },
     );
-    expect(asked.sort()).toEqual(["air:birds@0,0", "animal:hen@1,1", "trader:smith"]);
+    expect(asked.sort()).toEqual(["air:birds@0,0", "animal:cat@1,1", "trader:smith"]);
     // G8L-19c: a bird is only its shadow on the ground, its painting filled with BIRD_SHADOW
     const ink = colour(BIRD_SHADOW.token).c;
     expect(px(r, -80, -35)).toEqual([...ink, Math.round(255 * BIRD_SHADOW.alpha)]);

@@ -9,6 +9,7 @@ import { sceneOf } from "@/tools/engine/scene-cmd";
 
 const AREA = { w: 1080 / 2.625, h: 2400 / 2.625 };
 const B: Box = { x: 10, y: 20, w: 30, h: 40 };
+// the hens are hidden until painted (plan.ts placeSpots), so none is listed here
 // day wave 0 of level 12 at t 0: every actor with art (the dragon has none, the hens' and cats' sheets do)
 // G8L-10c: the farm's place cell (-3,11) no longer holds a farmer inhabitant since the G8L-10/14 places, so a hen stands there
 // wave 6 (G8L-19 to 25b): the hall's cat, the barn's hens and the painted extras stand at level 12 by day; the watcher
@@ -22,11 +23,8 @@ const DRAWN = [
   // forge's veil (the cat stood there hidden all wave), and every barn cell is covered at 12: -4,0 by the barn's veil
   // (that hen was hidden too), -4,-1 and -4,-2 on its top edge. No barn hen stands at 12 until the barn has a free cell.
   "animal:cat_hall@9,7",
-  "animal:hen@-2,7",
   // 2026-11-29: the wave at 12 seats eight traders (guard, herbalist, miller, pilgrim, sage, smith, squire are not in it)
   // and the two barn hens stand at -1,0 and -1,1 (README 5.E: walkers per wave 2/3/4, the barn's free cell)
-  "animal:hen_barn@-1,0",
-  "animal:hen_barn@-1,1",
   "trader:acolyte",
   "trader:apprentice",
   "trader:champion",

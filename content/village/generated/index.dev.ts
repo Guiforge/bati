@@ -32,7 +32,7 @@ export { staticOrder } from "./order";
 export { roadsAt } from "./roads";
 export { shadowsOf } from "./shadows";
 export { skirtsConfig } from "./skirts";
-export const imageFingerprint = "05fa5c1c30f1df14";
+export const imageFingerprint = "56fd83609cea75b4";
 const actorSheets = {
   acolyte: {
     asleep: {
@@ -3745,21 +3745,21 @@ const animalSheets = {
   hen: {
     anchor: [59, 84],
     columns: 3,
-    day: { h: 95, src: require("../life/blockout/hen.webp"), w: 450 },
+    day: null,
     fps: 8,
-    frame: [150, 95],
+    frame: null,
     frames: 3,
-    night: { h: 95, src: require("../life/blockout/hen.webp"), w: 450 },
+    night: null,
     rows: 1,
   },
   hen_barn: {
     anchor: [59, 84],
     columns: 3,
-    day: { h: 95, src: require("../life/blockout/hen.webp"), w: 450 },
+    day: null,
     fps: 8,
-    frame: [150, 95],
+    frame: null,
     frames: 3,
-    night: { h: 95, src: require("../life/blockout/hen.webp"), w: 450 },
+    night: null,
     rows: 1,
   },
   mice: {

@@ -129,10 +129,10 @@ describe("round 2: work, animals, sails", () => {
     );
   });
 
-  test("each level up adds animals: none at 1 beyond birds, hens at the barn by 6", () => {
+  test("each level up adds animals: none at 1 beyond birds, the cat on the wall by 6", () => {
     const animals = (n: number) => appWave(n, "day").actors.filter((a) => a.kind === "animal");
     expect(animals(6).length).toBeGreaterThan(animals(1).length);
-    expect(animals(6).some((a) => a.configId === "hen_barn")).toBe(true);
+    expect(animals(6).some((a) => a.configId === "cat")).toBe(true);
     expect(animals(12).length).toBeGreaterThanOrEqual(animals(6).length);
   });
 

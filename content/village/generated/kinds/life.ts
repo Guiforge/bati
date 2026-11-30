@@ -345,7 +345,7 @@ export const config = {
     count: 2,
     home: "building:farm",
     id: "hen",
-    light: "any",
+    light: "night",
     perWave: { max: 2, more: 0.35 },
     poses: [
       {
@@ -404,11 +404,11 @@ export const config = {
     rest: [0],
     sheet: {
       anchor: [59, 84],
-      day: "content/village/life/blockout/hen.webp",
+      day: null,
       fps: 8,
       frames: 3,
       id: "hen",
-      night: "content/village/life/blockout/hen.webp",
+      night: null,
       production: false,
     },
     stage: null,
@@ -419,7 +419,7 @@ export const config = {
     count: 2,
     home: "building:barn",
     id: "hen_barn",
-    light: "any",
+    light: "night",
     perWave: { max: 2, more: 0.35 },
     poses: [
       {
@@ -478,11 +478,11 @@ export const config = {
     rest: [0],
     sheet: {
       anchor: [59, 84],
-      day: "content/village/life/blockout/hen.webp",
+      day: null,
       fps: 8,
       frames: 3,
       id: "hen",
-      night: "content/village/life/blockout/hen.webp",
+      night: null,
       production: false,
     },
     stage: "solid",

@@ -17,7 +17,13 @@ import { rngFromKey } from "@/src/engine/core/rng";
 import { mergeRanks, slotFits } from "@/src/engine/scene/merge";
 
 const HORIZON = content.tradeConfig().horizonMs;
-const life = content.lifeConfig() as Readonly<Record<string, LifeConfig>>;
+// the hens are hidden in content until painted (`light: "night"`, no sheet, see plan.ts placeSpots); the planner is still held to them as day animals
+const hidden = content.lifeConfig() as Readonly<Record<string, LifeConfig>>;
+const life: Readonly<Record<string, LifeConfig>> = {
+  ...hidden,
+  hen: { ...hidden.hen, light: "any" } as LifeConfig,
+  hen_barn: { ...hidden.hen_barn, light: "any" } as LifeConfig,
+};
 const cfg = (id: string): LifeConfig => {
   const c = life[id];
   assert(c);

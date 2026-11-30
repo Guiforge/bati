@@ -330,6 +330,7 @@ function placeSpots(w: World): void {
   // WOW-CHECKLIST rule 2 (G8L-19c): a flier with no painting in this light was a code-drawn dot (fireflies): none.
   // A flier of the other light stays home too (G8L-25: the birds' shadows crossed the night, lighter than its ground)
   const side = input.light === "night" ? "night" : "day";
+  // ponytail: hen.json and hen_barn.json are hidden here, not deleted: `light: "night"` with no night painting never passes this filter, so the blockout chevrons spawn nowhere; trigger: the painted hen sheet, then restore `light: "any"` and both sheet paths (the blockout was life/blockout/hen.webp).
   const painted = Object.entries(input.content.lifeConfig()).filter(
     ([, c]) => c.light === "any" || (c.light === side && c.sheet[side]),
   );

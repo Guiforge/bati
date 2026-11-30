@@ -3,7 +3,7 @@
   "system": "life",
   "home": "building:farm",
   "stage": null,
-  "light": "any",
+  "light": "night",
   "count": 2,
   "perWave": {
     "max": 2,
@@ -15,8 +15,8 @@
     "frames": 3,
     "fps": 8,
     "anchor": [59, 84],
-    "day": "content/village/life/blockout/hen.webp",
-    "night": "content/village/life/blockout/hen.webp",
+    "day": null,
+    "night": null,
     "production": false
   },
   "rest": [0],

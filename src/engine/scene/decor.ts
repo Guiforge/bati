@@ -27,7 +27,8 @@ const PROP_SCALE: Readonly<Record<string, number>> = {
   etendard_or_1: 3.4,
   fanion_or_1: 3.4,
   // G8L-65: the roof-top beacons of 11, the pennant's size
-  fanal_1: 3.4,
+  // R1-ART-07: 3.4 -> 2.6, the flame read oversized against its pole at the pennant's size
+  fanal_1: 2.6,
 };
 // Canvas anchors: checkDecorCanvases (tools/engine/generate.ts) refuses any image off these canvases, piece_* props aside.
 const PROP_ANCHOR: Point = [120, 212];

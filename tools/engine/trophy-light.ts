@@ -524,6 +524,23 @@ export const NIGHT_LOCAL = { sat: 1.3 } as const;
 
 const HOW = `one light for every trophy, by tools/engine/trophy-light.ts (G8L-40), run by npm run content: the source painting pulled ${ONE_LIGHT.value * 100} % toward the family's median luminance (gain ${ONE_LIGHT.gain.day.join(" to ")}, night ${ONE_LIGHT.gain.night.join(" to ")}), its colour cast ${ONE_LIGHT.cast.day * 100} % (night ${ONE_LIGHT.cast.night * 100} %) toward the family's, a ${ONE_LIGHT.side * 100} % lit side on the left, by day its material ${Math.round((ONE_LIGHT.pop.value - 1) * 100)} % brighter and ${Math.round((ONE_LIGHT.pop.sat - 1) * 100)} % more saturated (G8L-56) (${ONE_LIGHT.sideFix * 100} % on a painting lit from the right), painted lights kept, by night the daylit paintings (${[...DAY_PAINTED].join(", ") || "none"}) graded to night after the family pull, the warm spill of the open fires of ${[...SPILLS].join(", ") || "none"} on the material around them and a cool moon rim on the edges facing the upper left (G8L-51), the water of ${WATER_NIGHT.ids.join(", ")} catching the moon and its lamps (G8L-63), the material's departure from the night family's cast x${NIGHT_LOCAL.sat} (G8L-79); by day a warm sun rim on the edges facing the upper left, a cool shade on those facing away, the material's lights toward gold and its darks toward violet (G8L-56), the rampart's pieces by day receded as scenery, ${RECEDE.desat * 100} % of their saturation and ${RECEDE.contrast * 100} % of their contrast taken out (G8L-63), alpha kept, no model call; the painting is the source's`;
 
+/**
+ * R2-COMP-01: the outer pair (the keep's round tower and the monument's statue, outside the wall) by night: the same
+ * warm windows and gold as the core, but alone in a dark corner they outweighed the heart's campfire. Their painted
+ * lights x `lights` and their material x `material`, so they stay lit and read below the fire (bake-time effect: a
+ * value of 1 puts the paintings back, the sources are untouched).
+ */
+export const OUTER_NIGHT = { ids: ["keep", "monument"], lights: 0.72, material: 0.88 } as const;
+
+function outerNight(d: Uint8Array): void {
+  for (let i = 0; i < d.length; i += 4) {
+    if (!d[i + 3]) continue;
+    const k = nightLight(rgbAt(d, i));
+    const f = OUTER_NIGHT.material + (OUTER_NIGHT.lights - OUTER_NIGHT.material) * k;
+    for (let c = 0; c < 3; c++) d[i + c] = clamp((d[i + c] ?? 0) * f);
+  }
+}
+
 /** A night painting's last steps: the daylit grade, the fire spill, the water's moon and the moon rim. */
 /**
  * G8L-69: a veil the night leaves near its day value (the monument's red cloth at 11, the brightest cloth on the map by
@@ -589,6 +606,7 @@ function nightFinish(
   const day = waterDay.get(key);
   if (day?.length === im.data.length) waterNight(im.data, day);
   nightLocal(im.data, cast);
+  if ((OUTER_NIGHT.ids as readonly string[]).includes(key.split("/")[0] ?? "")) outerNight(im.data);
   moonRim(im.data, im.w, m, piece);
 }
 

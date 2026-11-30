@@ -62,6 +62,8 @@ export const POOL_LIGHT: Record<string, { tint: string; gain: number }> = {
   dragon_lair: { tint: "isoFlamme", gain: 0.85 },
   forge: { tint: "isoFlamme", gain: 0.85 },
   heroes_hall: { tint: "isoLueur", gain: 0.85 },
+  // R2-COMP-01: the outer tower (default 0.65) lit the dark corner as hard as the heart; its windows are 3 emitters
+  keep: { tint: "isoLueur", gain: 0.4 },
   // G8L-88: 0.8 -> 0.35, its braziers (brazier p 1.2) lit the plinth as hard as the heart's fire (0.96 against 1)
   monument: { tint: "isoLueur", gain: 0.35 },
   tent: { tint: "isoLueur", gain: 0.7 },
@@ -238,6 +240,9 @@ const LAMPS: Readonly<Record<string, readonly [number, number]>> = {
   lanterne_1: [0.42, 0.96],
   lanterne_2: [0.42, 0.96],
 };
+/** R1-ART-07: a roof beacon's (fanal_1) flame, as a share of its canvas: a small pool where it stands, so the tower and
+ * the ground round its pole take its light (the painting carries only a halo of its own). */
+const BEACON = { at: [0.5, 0.58], r: 34, p: 0.5 } as const;
 /** A lamp's pool: small, so the street reads as a row of warm points rather than one wash. Wave 13: p 1.8 -> 0.8 and
  * r 34 -> 30 under G8L-56's firelight (gain 2.4, amber, short tail), between a lit window and a torch. */
 // G8L-60: p 0.8 -> 1.3, the additive light was too faint to show a lamp's pool
@@ -254,15 +259,17 @@ const PAINTED_LAMP = { r: 44, p: 0.6 } as const;
 const LAMP = PAINTED_LAMP;
 
 function lampEmitters(e: Entity): Emitter[] {
-  const at = e.kind === "decor" ? LAMPS[e.configId] : undefined;
+  const beacon = e.kind === "decor" && e.configId === "fanal_1";
+  const at = beacon ? BEACON.at : e.kind === "decor" ? LAMPS[e.configId] : undefined;
   if (!at) return [];
   const [x, y] = [e.pose.x + at[0] * e.pose.w, e.pose.y + at[1] * e.pose.h];
+  const pool = beacon ? BEACON : LAMP;
   return [
     {
       x,
       y,
-      r: LAMP.r,
-      p: LAMP.p,
+      r: pool.r,
+      p: pool.p,
       tint: tintOf(DEFAULT_LIGHT.tint, FIRELIGHT.gain),
       seed: seedOf(`${e.id}:${x}:${y}`),
       src: e.id,

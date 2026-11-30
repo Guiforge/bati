@@ -59,6 +59,22 @@ describe("warm", () => {
     expect(mockReportError).toHaveBeenCalledWith("sound.warm", expect.any(Error));
   });
 
+  test("a load that failed is tried again on the next mount, and nothing plays until it works", () => {
+    mockLoad.mockImplementationOnce(() => {
+      throw new Error("context lost");
+    });
+    const { warm, playCue } = sounds();
+
+    warm();
+    playCue("tick");
+    expect(mockPlay).not.toHaveBeenCalled();
+
+    warm();
+    playCue("tick");
+    expect(mockLoad).toHaveBeenCalledTimes(2);
+    expect(mockPlay).toHaveBeenCalledWith("tick");
+  });
+
   test("a build without the module stays silent", () => {
     mockState.present = false;
     const { warm, playCue } = sounds();
@@ -109,6 +125,27 @@ describe("playCue", () => {
  *
  * shortcut: regex over the Kotlin source; if CUES stops being a literal map, assert it another way.
  */
+// A typo in the config makes `batiBeeps()` null: every beep silent, every test above green.
+test("autolinking finds the module class it ships", () => {
+  const config = JSON.parse(
+    fs.readFileSync(path.join(ROOT, "modules", "bati-beeps", "expo-module.config.json"), "utf8"),
+  ) as { platforms: string[]; android: { modules: string[] } };
+
+  expect(config.platforms).toEqual(["android"]);
+  expect(config.android.modules).toEqual(["expo.modules.batibeeps.BatiBeepsModule"]);
+  expect(
+    fs.existsSync(path.join(MODULE, "java", "expo", "modules", "batibeeps", "BatiBeepsModule.kt")),
+  ).toBe(true);
+  // The JS side asks for this exact name.
+  const kotlin = fs.readFileSync(
+    path.join(MODULE, "java", "expo", "modules", "batibeeps", "BatiBeepsModule.kt"),
+    "utf8",
+  );
+  const js = fs.readFileSync(path.join(ROOT, "modules", "bati-beeps", "index.ts"), "utf8");
+  expect(kotlin).toContain('Name("BatiBeeps")');
+  expect(js).toContain('requireOptionalNativeModule<BatiBeeps>("BatiBeeps")');
+});
+
 test("every cue maps to its own raw file, and the file exists", () => {
   const kotlin = fs.readFileSync(
     path.join(MODULE, "java", "expo", "modules", "batibeeps", "BatiBeepsModule.kt"),

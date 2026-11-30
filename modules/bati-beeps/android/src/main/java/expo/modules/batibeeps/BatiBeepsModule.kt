@@ -7,6 +7,7 @@ import expo.modules.kotlin.exception.CodedException
 import expo.modules.kotlin.exception.Exceptions
 import expo.modules.kotlin.modules.Module
 import expo.modules.kotlin.modules.ModuleDefinition
+import java.util.concurrent.ConcurrentHashMap
 
 /**
  * The session countdown beeps, through a SoundPool and nothing else.
@@ -22,10 +23,18 @@ import expo.modules.kotlin.modules.ModuleDefinition
  * puts them on the media volume, which a phone on vibrate does not mute.
  */
 class BatiBeepsModule : Module() {
-  private var pool: SoundPool? = null
+  @Volatile private var pool: SoundPool? = null
+
+  // The JS thread writes and reads these, SoundPool's load callback and OnDestroy run elsewhere.
 
   /** Cue name to SoundPool sample id. A sample still decoding plays nothing, which is the contract. */
-  private val samples = mutableMapOf<String, Int>()
+  private val samples = ConcurrentHashMap<String, Int>()
+
+  /**
+   * Sample ids whose decode failed. Ids, not cue names: the decode can finish before `load` has
+   * stored the id under its cue. `play` throws once for each, so JS reports it.
+   */
+  private val failed = ConcurrentHashMap.newKeySet<Int>()
 
   override fun definition() =
     ModuleDefinition {
@@ -41,9 +50,16 @@ class BatiBeepsModule : Module() {
         }
       }
 
-      /** Fire and forget. An unknown cue, or one played before `load`, is silent. */
+      /**
+       * Fire and forget. An unknown cue, or one still decoding, is silent. A cue whose decode
+       * failed throws once, so the failure reaches `reportError` without one report per beep.
+       */
       Function("play") { cue: String ->
         val id = samples[cue]
+        if (id != null && failed.remove(id)) {
+          samples.remove(cue)
+          throw BeepLoadException(cue)
+        }
         if (id != null) pool?.play(id, 1f, 1f, 1, 0, 1f)
       }
 
@@ -51,6 +67,7 @@ class BatiBeepsModule : Module() {
         pool?.release()
         pool = null
         samples.clear()
+        failed.clear()
       }
     }
 
@@ -66,6 +83,10 @@ class BatiBeepsModule : Module() {
             .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
             .build(),
         ).build()
+    // `load` returning an id only means the file was queued; the decode reports here, later.
+    made.setOnLoadCompleteListener { _, sampleId, status ->
+      if (status != 0) failed.add(sampleId)
+    }
     for ((cue, res) in CUES) {
       val id = made.load(context, res, 1)
       if (id == 0) {

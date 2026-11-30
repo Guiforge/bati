@@ -415,8 +415,9 @@ On "Finish", the session is committed to SQLite:
 **`completed_exercises`**
 - One row per exercise performed: `exerciseId`, `roundIndex`, `resultValue` (reps or seconds held)
 
-Audio: preload `tick.mp3`, `whistle.mp3`, `victory.mp3` via `expo-av`; respect system silent
-mode unless overridden (fitness apps commonly mix with music).
+Audio: three generated beeps (`tick`, `go`, `switch`) through `modules/bati-beeps`, a SoundPool
+on the media stream: they mix under the hero's music without taking audio focus or the headset
+buttons, and a phone on vibrate still plays them. Switched off by `soundEnabled`.
 
 ---
 

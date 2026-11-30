@@ -120,8 +120,8 @@ questions que ce regroupement a rouvertes sont tranchées.
    mettrait du Kotlin sur le chemin de SQLite, le seul du dépôt sans filet.
 3. **Une lieue franchie se signale par une vibration, pas par un bip.** `src/sounds.ts` mixe
    exprès sous la musique, donc un tick de 70 ms est inaudible à allure de course, et le rendre
-   audible rouvrirait la configuration `expo-audio` qui a déjà coûté un micro et trois
-   permissions. Une vibration se sent dans une poche, qui est exactement l'endroit où le
+   audible voudrait dire prendre le focus audio, une décision que l'audio de Bati a déjà payée
+   deux fois (`expo-audio` : un micro, puis les boutons du casque). Une vibration se sent dans une poche, qui est exactement l'endroit où le
    téléphone se trouve.
 4. **La bascule « Régler » de l'Accueil reste telle quelle.** Elle se réinitialise à chaque focus,
    donc elle ne survit pas à un aller-retour, et c'est le seul choix qui ne ressuscite pas la
@@ -482,11 +482,11 @@ code, à faire dans cet ordre.
 2. **Le bip d'objectif n'a pas d'objet en mode libre.** `goalReached(null, track)` rend `false`
    par construction (`src/gps/track.ts:329`). Le cue `go` appartient donc à la porte préparée ;
    le partant n'a que la lieue.
-3. **Le volume est une question ouverte, pas un détail.** `src/sounds.ts` passe
-   `interruptionMode: "mixWithOthers"` exprès, pour ne pas couper la musique du héros. Un tick de
-   70 ms mixé sous de la musique, à allure de course, ne s'entend pas. Le rendre audible veut dire
-   `duckOthers`, c'est-à-dire rouvrir la décision `expo-audio` dont l'en-tête du fichier raconte
-   le prix. À trancher avec une vraie écoute en courant, avant d'écrire la ligne.
+3. **Le volume est une question ouverte, pas un détail.** `src/sounds.ts` joue par un
+   SoundPool (`modules/bati-beeps`) qui ne prend jamais le focus audio, exprès, pour ne pas couper
+   la musique du héros. Un tick de 70 ms mixé sous de la musique, à allure de course, ne s'entend
+   pas. Le rendre audible veut dire demander un focus transitoire qui baisse la musique, c'est-à-dire
+   rouvrir la décision dont l'en-tête de `src/sounds.ts` raconte le prix. À trancher avec une vraie écoute en courant, avant d'écrire la ligne.
 
 Pas de voix, ni ici ni plus tard dans ce plan. Le réglage reste `soundEnabled`, pas de troisième
 mode.

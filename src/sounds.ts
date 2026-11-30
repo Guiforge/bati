@@ -28,10 +28,12 @@ let warmed = false;
  */
 export function warm(): void {
   if (warmed) return;
-  warmed = true;
   try {
     batiBeeps()?.load();
+    warmed = true;
   } catch (error) {
+    // Left cold, so the next session view's mount tries again: a context lost at startup is
+    // not a reason for a whole process without beeps.
     reportError("sound.warm", error);
   }
 }

@@ -200,10 +200,11 @@ outlived it.
   map whose every entry was `null`. `__tests__/android-permissions.test.ts` fails on any
   permission not justified, blocked, or stripped. It is a ratchet: write the justification, never
   widen the list to make a build pass. It also has a blind spot worth knowing: it reads
-  *dependency* manifests, and a config plugin writes permissions no manifest declares. `expo-audio`
-  is back for the session countdown beeps, and none of what got it thrown out came with it —
-  because its `app.json` entry passes options instead of being a bare string, which the fourth
-  test in that file is the only thing holding in place.
+  *dependency* manifests, and a config plugin writes permissions no manifest declares. Code is
+  blinder still: `expo-audio` came back for the countdown beeps with every permission switched
+  off, and still built a MediaSession per player, which took the hero's headset buttons away
+  from their music. The beeps are a SoundPool in `modules/bati-beeps` now, and the fourth test in
+  that file keeps audio libraries out of the dependencies.
 - **The platform tells you what it deprecated once, in a console, after you shipped.** The Play
   Console reported both a deprecated edge-to-edge parameter and an orientation restriction, and
   both were generated XML nobody in this repo had written: `expo prebuild` puts

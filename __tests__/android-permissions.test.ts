@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import * as fs from "node:fs";
 import * as path from "node:path";
 import appJson from "../app.json";
+import packageJson from "../package.json";
 
 // The permission list is the app's public record: it is what the install screen shows, what
 // Exodus Privacy publishes, and what an F-Droid reviewer reads back to you. It is also the
@@ -247,24 +248,18 @@ describe("Android permissions", () => {
     }
   });
 
-  test("expo-audio is configured for beeps, not for a media player", () => {
-    // The scan above reads dependency manifests, and expo-audio's declares exactly one line
-    // (MODIFY_AUDIO_SETTINGS). Everything that got it thrown out in 1.8.1 — RECORD_AUDIO,
-    // FOREGROUND_SERVICE, FOREGROUND_SERVICE_MEDIA_PLAYBACK, an AudioControlsService and
-    // androidx.media3 — is written by its *config plugin*, from defaults that a bare
-    // `"expo-audio"` string accepts wholesale. No scan of node_modules can see that, so this is
-    // the only thing standing between a tidied-up plugins array and MR fdroid/fdroiddata!45076
-    // finding 5, a second time.
-    const entry = (appJson.expo.plugins as unknown[]).find(
-      (p): p is [string, Record<string, unknown>] => Array.isArray(p) && p[0] === "expo-audio",
+  test("no audio library that makes itself a media player", () => {
+    // expo-audio has cost the app twice, and neither time through a manifest this file can read.
+    // In 1.8.1 its *config plugin* wrote RECORD_AUDIO, a foreground media service and
+    // androidx.media3 (MR fdroid/fdroiddata!45076, finding 5). Configured down to a beep player
+    // it still built a media3 MediaSession per player, in code, with no option: after one
+    // countdown the hero's headset play/pause went to Bati instead of their music (P-03,
+    // 2026-11-30). The beeps are a SoundPool in modules/bati-beeps now. Bringing one of these
+    // back is a decision about headset buttons first, then this line.
+    const deps = Object.keys(packageJson.dependencies);
+    expect(deps.filter((d) => ["expo-audio", "expo-av", "react-native-sound"].includes(d))).toEqual(
+      [],
     );
-    expect(entry).toBeDefined();
-    expect(entry?.[1]).toMatchObject({
-      enableBackgroundPlayback: false,
-      enableBackgroundRecording: false,
-      microphonePermission: false,
-      recordAudioAndroid: false,
-    });
   });
 
   test("everything justified here is also on the list the release gate reads", () => {

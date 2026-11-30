@@ -289,10 +289,10 @@ test("effectCost counts a seat as the app mounts it", () => {
 });
 
 // R-24: a rest figure's contact shadow is one View per traits.contact (a pair draws one); an animal always draws its shadow beside its host, as a trader does, outside the wrapper that clips its sheet.
-test("a contact shadow costs one host view, an animal three (host, shadow, sheet clip) with its animated host and image", () => {
+test("a contact shadow costs one host view, an animal three (host, shadow, sheet clip) with its two animated hosts and image", () => {
   expect(KIND_COSTS.inhabitant).toStrictEqual(cost(1, 1));
   expect(CONTACT_COST).toStrictEqual(cost(1));
-  expect(KIND_COSTS.animal).toStrictEqual(cost(3, 1, [], 1));
+  expect(KIND_COSTS.animal).toStrictEqual(cost(3, 2, [], 1));
 });
 
 test("a red standard dims by night, a figure keeps its own factor, anything else is untouched", () => {

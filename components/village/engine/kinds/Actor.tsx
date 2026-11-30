@@ -234,10 +234,10 @@ function SheetImage({
   return <AnimatedImage {...props} style={[style, slide]} />;
 }
 
-/** A trader walking left is drawn mirrored: its sheets are painted facing right. */
+/** A trader or a bird going left is drawn mirrored: their sheets are painted facing right (a bird's crossing is a walk segment too). */
 function facingOf(kind: WaveActor["kind"], act: WaveSegment | undefined): number {
   "worklet";
-  return kind === "trader" && act?.state === "walk" && act.to[0] < act.from[0] ? -1 : 1;
+  return kind !== "animal" && act?.state === "walk" && act.to[0] < act.from[0] ? -1 : 1;
 }
 
 /** The breath of a trader at work (1 when it walks or stands idle). */

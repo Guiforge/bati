@@ -110,6 +110,17 @@ describe("level 12 day, the birds", () => {
     return style.value.transform ?? [];
   };
 
+  // the bird sheet is painted facing right: a crossing going left is mirrored, going right is not
+  test("a crossing bird is mirrored exactly when it flies left", async () => {
+    const bird = airOf(m)[0];
+    assert(bird);
+    const seg = bird.segments[0];
+    assert(seg);
+    await goTo(m, m.plan.startMs + Math.max(seg.t0 + 100, m.clock.now - m.plan.startMs + 50));
+    const scaleX = Object.assign({}, ...transformOf(bird.id)).scaleX;
+    expect(scaleX).toBe(seg.to[0] < seg.from[0] ? -1 : 1);
+  });
+
   // G8L-19c, WOW-CHECKLIST rule 5: a work gesture tilted the whole painted figure; a trader at work stands still
   // until painted work poses exist (G6-33's gestures still drive a step)
   test("a trader's worklet keeps a figure at work still: no gesture inside a work act", async () => {
@@ -137,7 +148,7 @@ describe("level 12 day, the birds", () => {
     await goTo(m, m.plan.startMs + pick.at);
     const tr = transformOf(pick.actor.id);
     const point = pointAt(pick.actor, pick.at);
-    expect(tr).toHaveLength(4);
+    expect(tr).toHaveLength(6);
     expect(tr[1]?.translateY).toBeCloseTo(point[1], 3);
     expect(tr[2]).toEqual({ rotate: "0deg" });
     expect(tr[3]).toEqual({ scale: 1 });

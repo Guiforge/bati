@@ -13,7 +13,14 @@ const rgba = (raw: string): [number, number, number, number] => {
 /** The default soft shadow: what `boxShadow: 0 0 blur spread colour` draws round a core of w x h, as a transparent box
  * grown by spread + 3 sigma on every side with a radial gradient on the Gaussian falloff, so no offscreen blur mask.
  * Margins keep the core's centre where it was; the core itself is the gradient's inside (alpha near 1). */
-const gradShadow = (w: number, h: number, colour: string, blur: number, spread: number) => {
+const gradShadow = (
+  w: number,
+  h: number,
+  colour: string,
+  blur: number,
+  spread: number,
+  soft: boolean,
+) => {
   const sigma = blur / 2;
   const pad = spread + 3 * sigma;
   const [r, g, b, a] = rgba(colour);
@@ -22,7 +29,10 @@ const gradShadow = (w: number, h: number, colour: string, blur: number, spread: 
     .join(", ");
   // the core is opaque, as the disc's own backgroundColor was: a hard first layer over the falloff
   const core = (w / 2 / (w / 2 + pad)) * 100;
-  const hard = `radial-gradient(ellipse closest-side, rgba(${r}, ${g}, ${b}, ${a}) ${core.toFixed(1)}%, rgba(${r}, ${g}, ${b}, 0) ${core.toFixed(1)}%)`;
+  // `soft` (a light's point, never a marker): the core fades from its centre instead of ending on an edge
+  const hard = soft
+    ? `radial-gradient(ellipse closest-side, rgba(${r}, ${g}, ${b}, ${a}) 0%, rgba(${r}, ${g}, ${b}, 0) ${core.toFixed(1)}%)`
+    : `radial-gradient(ellipse closest-side, rgba(${r}, ${g}, ${b}, ${a}) ${core.toFixed(1)}%, rgba(${r}, ${g}, ${b}, 0) ${core.toFixed(1)}%)`;
   return {
     width: w + 2 * pad,
     height: h + 2 * pad,
@@ -36,9 +46,16 @@ const gradShadow = (w: number, h: number, colour: string, blur: number, spread: 
 
 /** The soft shadow round a w x h core, spread after the core's own style: a radial gradient by default (no offscreen
  * blur mask), the blurred boxShadow under the `blurshadow` probe, nothing under `noshadow`. */
-export const softShadow = (w: number, h: number, colour: string, blur: number, spread: number) =>
+export const softShadow = (
+  w: number,
+  h: number,
+  colour: string,
+  blur: number,
+  spread: number,
+  soft = false,
+) =>
   probeOn("noshadow")
     ? {}
     : probeOn("blurshadow")
       ? { boxShadow: `0 0 ${blur}px ${spread}px ${colour}` }
-      : gradShadow(w, h, colour, blur, spread);
+      : gradShadow(w, h, colour, blur, spread, soft);

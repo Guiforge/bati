@@ -99,6 +99,16 @@ describe("trophy signs", () => {
     }
   });
 
+  test("a light is a night's: by day no light disc is drawn, by night each point is", () => {
+    const cands = buildingsOf(12, "day").flatMap((b) => b.traits.effects ?? []);
+    const lights = cands.filter((c) => c.use.startsWith("light."));
+    expect(lights.length).toBeGreaterThan(0);
+    const presets = content.effectsConfig() as Parameters<typeof discsAt>[2];
+    const seated = new Set(lights.map((c) => c.id));
+    expect(discsAt(lights, seated, presets, 0, "day")).toEqual([]);
+    expect(discsAt(lights, seated, presets, 0, "night").length).toBeGreaterThan(0);
+  });
+
   test("a rest pose is a full frame: the particles of an effect are spread over their loop", () => {
     for (const [particle, look] of Object.entries(PARTICLE_LOOKS)) {
       const shown = [0, 1, 2].map((i) => particleAt(look, particle, 0, i, 3, 0, "alpha"));

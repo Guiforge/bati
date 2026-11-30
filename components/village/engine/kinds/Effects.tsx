@@ -60,7 +60,7 @@ function LightGroup({
           key={i}
           testID={`${c.id}/${i}`}
           style={[
-            disc(look, look.size),
+            disc(look, look.size, true),
             {
               left: p[0] - pose.x - look.size / 2,
               top: p[1] - pose.y - look.size / 2 - (look.len ?? 0),
@@ -475,6 +475,9 @@ function Rig({
   );
 }
 
+const nightLight = (preset: Parameters<typeof lightKindOf>[0], light: "day" | "night") =>
+  light === "night" ? lightKindOf(preset) : null;
+
 /**
  * A building's seated effects (G8L-19), drawn as png's `discsAt` draws them: its night lights, one host per light kind,
  * and its particle fields, two layer hosts each. The clock rests under reduced motion, so they hold their rest pose: lit, never empty.
@@ -492,7 +495,8 @@ export function BuildingEffects({ entity, light }: { entity: Entity; light: "day
     const preset = presets[c.use];
     if (preset?.kind === "rig")
       return <Rig key={c.id} c={c} preset={preset} light={light} pose={entity.pose} t={doors.t} />;
-    const glow = lightKindOf(preset);
+    // a light is a night's: by day its disc floated on a plinth with nothing lit
+    const glow = nightLight(preset, light);
     if (glow) return <LightGroup key={c.id} c={c} kind={glow} pose={entity.pose} t={doors.t} />;
     const look = particleLookOf(preset, light);
     const slot = slots.get(c.id);

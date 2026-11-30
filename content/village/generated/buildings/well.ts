@@ -121,7 +121,6 @@ export const building: BuildingContent = {
     { from: { rank: 9 }, stage: "mythic" },
   ],
   lights: [
-    { at: "hand:light7", from: { rank: 9 }, kind: "crystal" },
     { at: "hand:lit_rough_0", from: { rank: 1 }, kind: "window", until: { rank: 3 } },
     { at: "hand:lit_rough_3", from: { rank: 1 }, kind: "window", until: { rank: 3 } },
     { at: "hand:lit_rough_4", from: { rank: 1 }, kind: "window", until: { rank: 3 } },

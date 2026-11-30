@@ -158,7 +158,9 @@ export function effectCost(
 ): RenderCost {
   if (c.kind === "rig") return cost(1 + (c.count ?? 0), c.hosts ?? 0, [], c.images ?? 0);
   if (c.kind === "glow")
-    return lightKindOf(preset) ? cost(1 + (c.points?.length ?? 1), 1) : NOTHING;
+    return light === "night" && lightKindOf(preset)
+      ? cost(1 + (c.points?.length ?? 1), 1)
+      : NOTHING;
   if (c.kind !== "particles") return EFFECT_RENDER_COSTS[c.kind];
   return particleCost(c.count ?? 1, preset, light, painted);
 }

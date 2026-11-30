@@ -440,6 +440,8 @@ export function discsAt(
     const seed = seedOf(c.id);
     if (preset?.kind === "rig") return rigDiscs(c, preset, seed, t);
     const glow = lightKindOf(preset);
+    // a light is a night's: by day its disc floated on a plinth with nothing lit (phone audit, 2026-11-30)
+    if (glow && light === "day") return [];
     if (glow) {
       const look = LIGHT_LOOKS[glow];
       const alpha = lightAlpha(glow, t, seed);

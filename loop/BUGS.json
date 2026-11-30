@@ -102,12 +102,13 @@
     "evidence": "loop/renders/round-0/t12-nuit-open.png x900-1040 y470-540, x60-110 y600-650",
     "lens": "art",
     "effort": "S",
-    "status": "researching",
+    "status": "fixed",
     "fix_plan": "",
     "sources": [],
-    "commit": "",
+    "commit": "737c9bee1",
     "cause": "Flame sprite drawn larger than the pole and no glow on nearby stone (flame overlay)",
-    "round": 5
+    "round": 5,
+    "verified": "round-5 blind verifier: fixed (loop/audit/round-5-verify.json)"
   },
   {
     "id": "R1-ART-08",
@@ -1088,8 +1089,10 @@
     "status": "open",
     "fix_plan": "",
     "sources": [],
-    "commit": "",
-    "cause": "Sprite palette not normalised to the stone/earth ramp; no per-sprite saturation clamp."
+    "commit": "9cffaec9b",
+    "cause": "Sprite palette not normalised to the stone/earth ramp; no per-sprite saturation clamp.",
+    "verified": "round-5: partial, circus tent calmer, dragon lair rock barely moved (sat 90 -> 85)",
+    "retry": "R6: stronger pull on the lair rock only"
   },
   {
     "id": "R2-ART-04",
@@ -1191,12 +1194,13 @@
     "evidence": "loop/renders/round-1/t12-nuit-open.png, region x 120-420, y 1380-1600 (full-frame coordinates, crop offset 350): saturated amber windows, two torches and a golden roof outweigh the bonfire plaza; the same pair sits outside the wall by day (t10-jour-open.png)",
     "lens": "composition and readability",
     "effort": "S",
-    "status": "researching",
+    "status": "fixed",
     "fix_plan": "",
     "sources": [],
-    "commit": "",
+    "commit": "737c9bee1",
     "cause": "Tower and statue carry the same warm light as the core but stand in a dark corner, so contrast makes them the focal point",
-    "round": 5
+    "round": 5,
+    "verified": "round-5 blind verifier: fixed (loop/audit/round-5-verify.json)"
   },
   {
     "id": "R2-COMP-02",
@@ -1615,12 +1619,13 @@
     "evidence": "t7-jour-z175 render ~(1090-1500,2060-2440): crimson stripes outside the muted stone/thatch palette, yet at night it is dark, not lit",
     "lens": "art consistency",
     "effort": "S",
-    "status": "open",
+    "status": "fixed",
     "fix_plan": "",
     "sources": [],
-    "commit": "",
+    "commit": "9fcd86924",
     "cause": "Tier 7 tent sprite painted with different palette than tier 5-6",
-    "needs_paint": "true"
+    "needs_paint": "true",
+    "verified": "round-5 blind verifier: fixed (loop/audit/round-5-verify.json)"
   },
   {
     "id": "R3-CA-05",

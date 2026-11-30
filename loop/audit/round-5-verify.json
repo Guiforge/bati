@@ -1,0 +1,10 @@
+{
+  "verdicts": {
+    "R2-COMP-01": "fixed: t12-nuit-open keep+statue region mean luma 77.1 -> 70.3 (p99 186 -> 173), campfire region 118.4 -> 118.5 unchanged and still the brightest block; keep and statue still clearly lit. Modest but sufficient. Crops: verify/keep-statue-night.png",
+    "R1-ART-07": "fixed: beacon flame roughly half size, warm glow now visible under it on the dome and ground (beacon region mean luma 44 -> 58, p99 174 -> 139), no longer a floating decal. Crops: verify/beacons-night.png",
+    "R2-ART-03": "partially fixed: circus tent clearly calmer (saturation 112.6 -> 97.6) yet still proud red/cream/gold (verify/tent-day.png, verify/z267-day.png). Dragon lair rock barely moved (saturation 90.1 -> 84.7, still pink-orange), strict: lair not fixed. Crops: verify/lair-day.png, verify/lair-night.png",
+    "R3-CA-04": "fixed: t7-t8 tent crimson now dusty maroon with tan/gold, still clearly richer than the t6 tan tent with spear rack, rank step visible; not drab. Crops: verify/army-t6.png, verify/army-t7.png"
+  },
+  "regressions": [],
+  "notes": "72 pairs diffed (threshold 12): t1-t6 pixel-identical; changes in t7-t12 confined to army tent, circus tent, lair, keep/statue and roof beacons. No unexpected regions. Villager moves not observed as issues."
+}

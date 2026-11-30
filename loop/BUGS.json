@@ -1061,12 +1061,14 @@
     "evidence": "The lamp posts along the road keep their daytime colour and cast no pool, while the village is washed with amber from other sources. Light logic is broken both ways: ART-01 has pools without source, here are sources without pools.",
     "lens": "ART CONSISTENCY",
     "effort": "S",
-    "status": "researching",
+    "status": "open",
     "fix_plan": "",
     "sources": [],
-    "commit": "",
+    "commit": "fd6c6d085",
     "cause": "Lantern props have no emitter entry in the night light list (LIGHT-KNOBS), only fires and windows do.",
-    "round": 2
+    "round": 2,
+    "verified": "round-2 blind verifier: not fixed (in place, too weak to see)",
+    "retry": "retry R3: full PAINTED_LAMP strength (r 44, p 0.6) for placed lanterns"
   },
   {
     "id": "R2-ART-03",
@@ -1198,12 +1200,13 @@
     "evidence": "loop/renders/round-1/t12-jour-open.png, region x 330-470, y 380-600: a one-pixel-wide orange beam rises about 150 px above the arena, and the broken arch at x 330-390 sticks up like a free-standing gateway; both glow at night in t12-nuit-open.png",
     "lens": "composition and readability",
     "effort": "S",
-    "status": "researching",
+    "status": "fixed",
     "fix_plan": "",
     "sources": [],
-    "commit": "",
+    "commit": "7ae82ff9d",
     "cause": "Brazier flame sprite stretched vertically; arch ruin is part of the sprite silhouette",
-    "round": 2
+    "round": 2,
+    "verified": "round-2 blind verifier: fixed (loop/audit/round-2-verify.json)"
   },
   {
     "id": "R2-COMP-03",
@@ -1276,12 +1279,14 @@
     "evidence": "loop/renders/round-1/t1-jour-z267.png: seam x780-1079 y353-357 (tone steps along a ruler-straight line); yellow arcs x120-420 y100-170 and x620-780 y390-480. Same ground in t2-jour-z267.png",
     "lens": "RENDERING GLITCHES",
     "effort": "S",
-    "status": "researching",
+    "status": "fixed",
     "fix_plan": "",
     "sources": [],
-    "commit": "",
+    "commit": "ad60cd0b8 2caa2c86b",
     "cause": "Ground paint appears composed from tiles or an edited patch: a tile or patch boundary left unblended and vector-like outline strokes kept in the baked ground image",
-    "round": 2
+    "round": 2,
+    "verified": "round-2 blind verifier: fixed (loop/audit/round-2-verify.json)",
+    "note": "the thin horizontal seam stays open: it survives with the terrain hidden, not the tile boundary"
   },
   {
     "id": "R2-GLI-02",
@@ -1308,12 +1313,14 @@
     "evidence": "loop/renders/round-1/t5-nuit-z267.png: x466-521 y1539-1629 (well pad left edge) and x61-251 y2239-2329 (fountain base); t11-nuit-z267.png: x851-921 y2049-2199",
     "lens": "RENDERING GLITCHES",
     "effort": "S",
-    "status": "researching",
+    "status": "open",
     "fix_plan": "",
     "sources": [],
-    "commit": "",
+    "commit": "cb68285e1",
     "cause": "Day pad cutout has a light matte fringe that the night grade lifts instead of darkening, so the halo reads brighter than the ground (night counterpart of R1-ART-02)",
-    "round": 2
+    "round": 2,
+    "verified": "round-2 blind verifier: not fixed (in place, too weak to see)",
+    "retry": "retry R3: research option 3, darken the RGB of faded plate-edge pixels toward the night ground tone"
   },
   {
     "id": "R2-GLI-04",
@@ -1324,12 +1331,13 @@
     "evidence": "loop/renders/round-1/t4-jour-z267.png: x410-550 y880-990 (ball sits half over water); t5-nuit-z267.png x410-550 y880-990",
     "lens": "RENDERING GLITCHES",
     "effort": "S",
-    "status": "researching",
+    "status": "fixed",
     "fix_plan": "",
     "sources": [],
-    "commit": "",
+    "commit": "b6fa701a6",
     "cause": "Loose prop placed beyond the pad polygon, without a contact shadow, so it sits on the water edge",
-    "round": 2
+    "round": 2,
+    "verified": "round-2 blind verifier: fixed (loop/audit/round-2-verify.json)"
   },
   {
     "id": "R2-GLI-05",
@@ -1524,5 +1532,19 @@
     "cause": "No per-tier decor (banners, props, lamps, flowers) layered on existing sprites",
     "needs_paint": false,
     "duplicate_of": "R1-PRO-01"
+  },
+  {
+    "id": "R3-NEW-01",
+    "title": "Thin horizontal hairline across the tier 1-2 countryside, origin unknown (survives with terrain tiles hidden)",
+    "severity": "C",
+    "pillar": "Readable",
+    "where": "tiers 1-2, countryside",
+    "evidence": "loop/research/R2-GLI-01.md, scratchpad loop-r2/fix-meadow",
+    "lens": "glitches",
+    "effort": "M",
+    "status": "open",
+    "fix_plan": "",
+    "sources": [],
+    "commit": ""
   }
 ]

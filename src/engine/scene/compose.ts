@@ -1,7 +1,14 @@
 // composeScene: SceneInput and content in, Scene out.
 
 import type { RoadPiece } from "../../../content/village/generated/index.node";
-import { crownFront, type MasksOf, placeInhabitants, veilOf } from "../behaviour/placements";
+import {
+  coinCells,
+  crownFront,
+  type MasksOf,
+  placeInhabitants,
+  veilCoins,
+  veilOf,
+} from "../behaviour/placements";
 import { ambiance } from "../lighting/ambiance";
 import { ambianceEntities, cloudShadowEntities } from "../lighting/entities";
 import { buildOccupancy } from "../nav/occupancy";
@@ -223,11 +230,12 @@ export function composeScene(
     ),
   );
   const { mode } = input;
+  const coins = coinCells(layers.overlay, occupancy);
   // Without masks the 30 % cover rule cannot be read, so nobody is placed.
   if (typeof mode !== "object" && options.masks) {
     const { masks } = options;
     layers.objects = t("order", () => {
-      const placed = placeInhabitants(input, content, layers.objects, occupancy, masks);
+      const placed = placeInhabitants(input, content, layers.objects, occupancy, masks, coins);
       // G8L-33: one resting figure per building; a party is the crowd on the square, so it keeps everyone
       const kept = input.partyGathering ? placed : oneResidentPerBuilding(placed, layers.objects);
       return sortObjects([...layers.objects, ...kept], options.order);
@@ -257,6 +265,7 @@ export function composeScene(
     typeof mode !== "object" && options.masks
       ? t("order", () => veilOf(layers.objects, occupancy, options.masks as MasksOf))
       : undefined;
+  if (veil) veilCoins(veil, coins);
   const front =
     typeof mode !== "object" && options.masks
       ? crownFront(layers.objects, occupancy, options.masks)

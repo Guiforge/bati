@@ -513,6 +513,34 @@ export function crownFront(
   return out;
 }
 
+/** The cells whose feet point lies under a rank coin (overlay's "plaque"): the coin is drawn over a figure standing there. */
+export function coinCells(
+  overlay: readonly Entity[],
+  over: Pick<Grid, "origin" | "size">,
+): Set<string> {
+  const out = new Set<string>();
+  const coins = overlay.filter((e) => e.slot.some((s) => s.visual === "plaque"));
+  if (coins.length === 0) return out;
+  for (let y = 0; y < over.size[1]; y++)
+    for (let x = 0; x < over.size[0]; x++) {
+      const cell: Cell = [over.origin[0] + x, over.origin[1] + y];
+      const [fx, fy] = project([cell[0] + 0.5, cell[1] + 0.5]);
+      if (coins.some(({ pose: r }) => fx >= r.x && fx < r.x + r.w && fy >= r.y && fy < r.y + r.h))
+        out.add(cellKey(cell));
+    }
+  return out;
+}
+
+/** A coin covers feet like a painting in front (veil 2): idle animals and off-veil traders keep off, walkers still cross. */
+export function veilCoins(veil: Grid<Uint8Array>, coins: ReadonlySet<string>): void {
+  for (let y = 0; y < veil.size[1]; y++)
+    for (let x = 0; x < veil.size[0]; x++) {
+      const i = y * veil.size[0] + x;
+      if (veil.data[i] === 0 && coins.has(cellKey([veil.origin[0] + x, veil.origin[1] + y])))
+        veil.data[i] = 2;
+    }
+}
+
 /** The inhabitant entities of the day; `objects` are the sorted static entities, `occupancy` their cells. */
 export function placeInhabitants(
   input: SceneInput,
@@ -520,6 +548,8 @@ export function placeInhabitants(
   objects: readonly Entity[],
   occupancy: OccupancyGrid,
   rawMasks: MasksOf,
+  /** coinCells: idle figures keep off them (a coin is drawn over a villager). */
+  coins: ReadonlySet<string> = new Set(),
 ): Entity[] {
   // both rules ask a building's masks: once each, in the order they are first needed
   const seen = new Map<string, ReturnType<MasksOf>>();
@@ -550,7 +580,7 @@ export function placeInhabitants(
     free: (c, footprint = cell1(c)) => {
       const key = cellKey(c);
       if (!on(c[0], c[1]) || blocksAt(occupancy, c) !== "none") return false;
-      if (onPainting(c) || inFront(c)) return false;
+      if (onPainting(c) || inFront(c) || coins.has(key)) return false;
       if (cellsOf(footprint).some((x) => crowned.has(cellKey(x)))) return false;
       if (d.figs.some((f) => cellKey(f.cell) === key)) return false;
       if (footprint.size[0] * footprint.size[1] > 1) return fits(c, footprint);

@@ -556,7 +556,7 @@ export const RIG_LOOPS = {
   strike: { periodMs: 1250, hold: 0.2 },
   drill: { periodMs: 2500, hold: 0.2 },
   elder: { periodMs: 5000, hold: 0.3 },
-  haul: { periodMs: 5000, hold: 0.1 },
+  haul: { periodMs: 2500, hold: 0.1 },
   stir: { periodMs: 5000 / 3, hold: 0.1 },
   poke: { periodMs: 2500, hold: 0.3 },
   wrestle: { periodMs: 5000, hold: 0.05 },
@@ -660,7 +660,12 @@ export function breathScale(t: number, phase: number): number {
 }
 
 /** The share of its loop where a blow lands: a burst's sparks start there. */
-export const RIG_IMPACT: Partial<Record<RigLoop, number>> = { strike: 0.58, poke: 0.6 };
+export const RIG_IMPACT: Partial<Record<RigLoop, number>> = {
+  strike: 0.58,
+  poke: 0.6,
+  // the bucket reaches the water as she bends over the rim
+  haul: 0.32,
+};
 
 /** Sparks and a flash at a blow (the anvil, the logs): `sparks` small warm streaks thrown `reach` dp up and out as the
  * burst's host grows; warm on any ground, by day and by night (A3: they read as black dots by night). */

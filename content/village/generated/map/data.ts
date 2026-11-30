@@ -4313,7 +4313,6 @@ export const map: MapContent = {
       [14, 16],
       [15, 16],
       [16, 16],
-      [17, 16],
     ],
     roofPoints: {
       castle_wall_grand: [705, 520],

@@ -1,4 +1,4 @@
-// Rampart: the 18 wall cells of castle_wall (docs/architecture/engine/questions/G4-07.md).
+// Rampart: the 17 wall cells of castle_wall (docs/architecture/engine/questions/G4-07.md).
 import type { Cell } from "../core/grid";
 import { project } from "../core/projection";
 import { type ComposeOptions, drawnStage } from "./buildings";
@@ -24,6 +24,8 @@ const PIECES: Record<string, RampartPiece> = {
   "0010": "end_pgy",
   "1100": "run_gx",
   "0011": "run_gy",
+  // no end_mgy art: the wall ends flush at the bridge corner on the plain run (a corner would draw an arm that is not there)
+  "0001": "run_gy",
 };
 
 const cellsOf = (content: Content, villageLevel: number): Cell[] =>
@@ -100,7 +102,7 @@ export function rampartEntities(
     });
 }
 
-/** The 18 cells walkers never cross, drawn or not. */
+/** The 17 cells walkers never cross, drawn or not. */
 export function rampartBlocks(
   content: Content,
   villageLevel: number,

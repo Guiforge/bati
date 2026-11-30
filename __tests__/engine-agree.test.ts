@@ -157,17 +157,18 @@ describe("drawnBoxes: the entities png draws, at their pose", () => {
       // wave 6: + the district houses that smoke (G8L-19b), hosts of their smoke with no painting
       // G8L-26: the final layout (131, 170, 206, 224, 234 before)
       // 2026-11-29: 46, 68, 107, 124, 142 (decor removed by G8L-82, no forest, districts parked G8L-33, lamps parked)
-      46, 68, 107, 124, 142,
+      // 2026-11-30: the rampart corner [17, 16] is open for the Grand Chemin gate, one wall fewer (107, 124, 142 before)
+      46, 68, 106, 123, 141,
     ]);
   });
 
   // G8L-18b, with G8L-11b's stands: 65 forest before; G8L-21: 40 decor before (two stalls, four lanterns, the monument)
-  test("level 12 is no forest, 20 decor, 23 buildings (the keep and the monument), 2 bridges, 18 walls and the veil", () => {
-    expect(countsOf(Object.keys(boxesOf(12)))).toEqual([0, 20, 23, 2, 18, 1]); // wave 6: + 4 smoking district houses (47 before)
+  test("level 12 is no forest, 20 decor, 23 buildings (the keep and the monument), 2 bridges, 17 walls and the veil", () => {
+    expect(countsOf(Object.keys(boxesOf(12)))).toEqual([0, 20, 23, 2, 17, 1]); // wave 6: + 4 smoking district houses (47 before)
   });
 
-  test("with the decor, camp and forest art out of production, level 12 is 23 buildings, 2 bridges, 18 walls and the veil, no forest and no decor (the smoking district houses are parked)", () => {
-    expect(countsOf(Object.keys(unflaggedBoxesOf(12)))).toEqual([0, 0, 23, 2, 18, 1]); // wave 6: the 4 smoking houses host their smoke whatever their art (0 before)
+  test("with the decor, camp and forest art out of production, level 12 is 23 buildings, 2 bridges, 17 walls and the veil, no forest and no decor (the smoking district houses are parked)", () => {
+    expect(countsOf(Object.keys(unflaggedBoxesOf(12)))).toEqual([0, 0, 23, 2, 17, 1]); // wave 6: the 4 smoking houses host their smoke whatever their art (0 before)
   });
 
   // G7-15: the skirt patches, and the skirt pieces once decor art is in production; G8-04: + the 12 terrain tiles (142, 181, 230, 262, 262 before)
@@ -180,17 +181,17 @@ describe("drawnBoxes: the entities png draws, at their pose", () => {
       // G8L-26: the final layout (134, 179, 240, 266, 281 before)
       44,
       66,
-      121,
-      143,
-      166, // 2026-11-29: the same causes as the unflagged count
+      120, // 2026-11-30: one wall fewer, the open corner (121, 143, 166 before)
+      142,
+      165, // 2026-11-29: the same causes as the unflagged count
     ]);
   });
 
   // G8L-10c: 67 decor before; the moved hall, range, windmill and high road reseed their skirt pieces, 3 more
   // G8L-18b, with G8L-11b's stands: 65 forest and 70 decor before (the edge redrawn by the lisiere rules round the moved plots)
   // G8L-21: 70 decor before, + its two stalls, four lanterns and the monument
-  test("with every decor, camp and forest art in production, level 12 is no forest, 52 decor, 23 buildings, 2 bridges, 18 walls and the veil", () => {
-    expect(countsOf(Object.keys(flaggedBoxesOf(12)))).toEqual([0, 52, 23, 2, 18, 1]); // wave 6: + 4 smoking district houses (77 before); G8L-26: 81 -> 83
+  test("with every decor, camp and forest art in production, level 12 is no forest, 52 decor, 23 buildings, 2 bridges, 17 walls and the veil", () => {
+    expect(countsOf(Object.keys(flaggedBoxesOf(12)))).toEqual([0, 52, 23, 2, 17, 1]); // wave 6: + 4 smoking district houses (77 before); G8L-26: 81 -> 83
   });
 });
 

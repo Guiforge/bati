@@ -39,7 +39,7 @@ export const building: BuildingContent = {
     offsets: { teaserAt: [-98, 0] },
     points: {
       anchor0: [350, 345],
-      gagSlot: [170, 1008],
+      gagSlot: [420, 975],
       opening_mythic_0: [330, 650],
       opening_mythic_1: [500, 600],
     },

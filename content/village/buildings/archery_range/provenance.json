@@ -38,13 +38,13 @@
   "content/village/buildings/archery_range/elements/gag_10.jour.webp": {
     "model": "flux-3-image (Black Forest Labs (direct API))",
     "derived_from": "docs/designs/village-buildings/archery_range/final/elements/gag_10.raw.png",
-    "how": "the element keyed from magenta, shrunk to its map size, WebP q90",
+    "how": "the element keyed from magenta, shrunk to its map size, WebP q90 2026-11-30 local retouch (pixel edit, no repaint): the pale ground patch the keying left under the target erased to transparency (flood from the sprite edge through low-saturation light pixels below the disc, the stand and the target kept).",
     "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
   },
   "content/village/buildings/archery_range/elements/gag_10.nuit.webp": {
     "model": "flux-3-image (Black Forest Labs (direct API))",
     "derived_from": "docs/designs/village-buildings/archery_range/final/elements/gag_10.raw.png",
-    "how": "its night, graded offline by scripts/bld/integrate.py (famille_jour.nuit, no FLUX)",
+    "how": "its night, graded offline by scripts/bld/integrate.py (famille_jour.nuit, no FLUX) 2026-11-30 local retouch (pixel edit, no repaint): the pale ground patch the keying left under the target erased to transparency (flood from the sprite edge through low-saturation light pixels below the disc, the stand and the target kept); the night takes the day alpha.",
     "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
   },
   "content/village/buildings/archery_range/elements/gag_2.jour.webp": {
@@ -86,13 +86,13 @@
   "content/village/buildings/archery_range/elements/gag_8.jour.webp": {
     "model": "flux-3-image (Black Forest Labs (direct API))",
     "derived_from": "docs/designs/village-buildings/archery_range/final/elements/gag_8.raw.png",
-    "how": "the element keyed from magenta, shrunk to its map size, WebP q90",
+    "how": "the element keyed from magenta, shrunk to its map size, WebP q90 2026-11-30 local retouch (pixel edit, no repaint): the pale ground patch the keying left under the target erased to transparency (flood from the sprite edge through low-saturation light pixels below the disc, the stand and the target kept).",
     "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
   },
   "content/village/buildings/archery_range/elements/gag_8.nuit.webp": {
     "model": "flux-3-image (Black Forest Labs (direct API))",
     "derived_from": "docs/designs/village-buildings/archery_range/final/elements/gag_8.raw.png",
-    "how": "its night, graded offline by scripts/bld/integrate.py (famille_jour.nuit, no FLUX)",
+    "how": "its night, graded offline by scripts/bld/integrate.py (famille_jour.nuit, no FLUX) 2026-11-30 local retouch (pixel edit, no repaint): the pale ground patch the keying left under the target erased to transparency (flood from the sprite edge through low-saturation light pixels below the disc, the stand and the target kept); the night takes the day alpha.",
     "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
   },
   "content/village/buildings/archery_range/elements/teaser_r2_second_target.jour.webp": {

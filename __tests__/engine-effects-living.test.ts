@@ -3,6 +3,7 @@
 // right levels, are seated by the wave, and png draws them at a rest pose that is never empty.
 import * as content from "@/content/village/generated/index.node";
 import {
+  breathScale,
   discsAt,
   lightAlpha,
   PARTICLE_LOOKS,
@@ -180,4 +181,13 @@ describe("round 3: light on the ground, villagers from level 1", () => {
       Array.from({ length: 40 }, (_, i) => lightAlpha("window", i * 250, seed));
     expect(series(0.1)).not.toEqual(series(0.6));
   });
+});
+
+// owner's phone audit 2026-11-30: still villagers breathe, yet agree's still frame at clock 0 draws them at rest
+test("breathScale is 1 at clock 0 for any phase, then swings within 1 to 1.015", () => {
+  for (const phase of [0, 0.25, 0.5, 0.99]) expect(breathScale(0, phase)).toBe(1);
+  const later = Array.from({ length: 200 }, (_, i) => breathScale(4000 + i * 37, 0.3));
+  expect(Math.min(...later)).toBeGreaterThanOrEqual(1);
+  expect(Math.max(...later)).toBeLessThanOrEqual(1.015 + 1e-9);
+  expect(Math.max(...later) - Math.min(...later)).toBeGreaterThan(0.01);
 });

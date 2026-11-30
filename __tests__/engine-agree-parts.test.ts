@@ -1,9 +1,9 @@
 /** @jest-environment node */
 import assert from "node:assert/strict";
 import * as content from "@/content/village/generated/index.node";
-import { coverOf, frameScene, openingBox } from "@/src/engine/core/camera";
 import { LAYERS } from "@/src/engine/scene/kinds";
 import type { Entity, Scene } from "@/src/engine/scene/types";
+import { innerWorld } from "@/src/engine/scene/world";
 import { AGREE_LEVELS, type AgreeDeps, runAgree } from "@/tools/engine/agree";
 import type { Scenes } from "@/tools/engine/atelier";
 import { actorBoxes } from "@/tools/engine/png/actors";
@@ -244,7 +244,7 @@ describe("drawScene draws each image where partBoxes says: contained, never stre
 describe("runAgree compares parts as well as hosts", () => {
   const AREA = { w: 1080 / 2.625, h: 2400 / 2.625 };
   const png = (level: number) => `/tmp/agree-${level}.png`;
-  /** What the app draws: png's hosts (the veil as the mount's cover) and png's parts, tweaked per level. */
+  /** What the app draws: png's hosts (the veil as the inner world, Ambiance.tsx) and png's parts, tweaked per level. */
   const deps = (tweak: (n: number, boxes: Record<string, Box>) => void = () => undefined) => {
     const fake: AgreeDeps = {
       draw: png,
@@ -254,11 +254,7 @@ describe("runAgree compares parts as well as hosts", () => {
           const scene = dayScene(n);
           const boxes: Record<string, Box> = {
             ...drawnBoxes(scene, "day", content),
-            "ambiance:veil": coverOf(
-              frameScene(openingBox(scene), AREA, content.mapMeta.zoom),
-              AREA,
-              scene.bounds,
-            ),
+            "ambiance:veil": innerWorld(content, n),
             ...partBoxes(scene, "day", content),
             ...actorBoxes(appWave(n, "day"), "day", 0), // G7-23: the atelier draws the plan's actors too
           };

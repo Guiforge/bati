@@ -653,10 +653,14 @@ export const RIG_CURVES: Record<RigMotion, Curve> = {
 // shortcut: 3.6 s does not divide cycleMs (5 s), so a rest pose freezes a figure at its id's phase (at most 1.5 % taller), never painted-exact; give it 5 s if a rest must read as painted.
 export const BREATH = { periodMs: 3600, amp: 0.015 } as const;
 
-/** The breath's scaleY at clock `t` (ms) for a phase in [0, 1): 1 at the bottom of the breath, 1 + amp at the top. */
+/**
+ * The breath's scaleY at clock `t` (ms) for a phase in [0, 1): 1 at the bottom of the breath, 1 + amp at the top. Its
+ * amplitude grows over the first period, so the clock's 0 (the atelier and agree's still frame) draws every figure at rest.
+ */
 export function breathScale(t: number, phase: number): number {
   "worklet";
-  return 1 + BREATH.amp * (0.5 - 0.5 * Math.cos(2 * Math.PI * (t / BREATH.periodMs + phase)));
+  const amp = BREATH.amp * Math.min(1, Math.max(0, t / BREATH.periodMs));
+  return 1 + amp * (0.5 - 0.5 * Math.cos(2 * Math.PI * (t / BREATH.periodMs + phase)));
 }
 
 /** The share of its loop where a blow lands: a burst's sparks start there. */

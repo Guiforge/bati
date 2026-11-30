@@ -1235,7 +1235,8 @@
     "drop_distance_title": "Strecke entfernen?",
     "drop_distance_body": "Die Wegstunden, die sie der Straße gebracht hat, gehen mit ihr.",
     "drop_distance_confirm": "Entfernen",
-    "forget_body_by_hand": "Die XP, die sie dir gebracht hat, gehen mit ihr, und sie zählt nicht mehr für deine Flamme und deinen Schwur. Das lässt sich nicht rückgängig machen."
+    "forget_body_by_hand": "Die XP, die sie dir gebracht hat, gehen mit ihr, und sie zählt nicht mehr für deine Flamme und deinen Schwur. Das lässt sich nicht rückgängig machen.",
+    "left_next_unmet": "Ein anderer Boss steht noch."
   },
   "achievements": {
     "progress": "{{unlocked}} / {{total}} freigeschaltet",

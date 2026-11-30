@@ -990,8 +990,11 @@ export type KillReport = {
   xpSession: number;
   xpRun: number;
   victories: number;
-  /** The next boss campaign never won, in gallery order. */
-  nextBoss: Localized | null;
+  /**
+   * The next boss campaign never won, in gallery order; null when none is left. Its `name` is null
+   * while the hero has not met it: the report says one still stands without naming it.
+   */
+  nextBoss: { name: Localized | null } | null;
 };
 
 type Hit = {
@@ -1069,6 +1072,11 @@ export type StandingBoss = {
   /** Tier 0: never won, so never fought again. */
   title: Localized;
   imagePath: string | null;
+  /**
+   * Whether the hero has met it: its fight exists, created when any session of the campaign
+   * starts, just before the countdown shows the boss. Unmet, its painting and name stay hidden.
+   */
+  met: boolean;
 };
 
 /** Every boss campaign never won, in gallery order: the ones still standing. */
@@ -1089,8 +1097,11 @@ export async function getStandingBosses(): Promise<StandingBoss[]> {
       zhTitle: adventures.zhTitle,
       imagePath: adventures.imagePath,
       bossImagePath: adventures.bossImagePath,
+      // One fight per adventure (a unique index), so the join never doubles a row.
+      fightId: bossFights.id,
     })
     .from(adventures)
+    .leftJoin(bossFights, eq(bossFights.adventureId, adventures.id))
     .where(and(eq(adventures.kind, "boss"), eq(adventures.isActive, 1), DEED_ADVENTURE))
     .orderBy(adventures.sortOrder, adventures.id);
   return bosses
@@ -1106,12 +1117,14 @@ export async function getStandingBosses(): Promise<StandingBoss[]> {
         zh: a.zhTitle,
       }),
       imagePath: a.bossImagePath ?? a.imagePath,
+      met: a.fightId !== null,
     }));
 }
 
-/** The first boss campaign never won: the one still standing. */
-async function nextStandingBoss(): Promise<Localized | null> {
-  return (await getStandingBosses())[0]?.title ?? null;
+/** The first boss campaign never won: the one still standing, named only once met. */
+async function nextStandingBoss(): Promise<KillReport["nextBoss"]> {
+  const next = (await getStandingBosses())[0];
+  return next ? { name: next.met ? next.title : null } : null;
 }
 
 /**

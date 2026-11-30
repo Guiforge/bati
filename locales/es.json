@@ -1301,7 +1301,8 @@
     "drop_distance_title": "¿Quitar la distancia?",
     "drop_distance_body": "Las leguas que dio al camino se van con ella.",
     "drop_distance_confirm": "Quitar",
-    "forget_body_by_hand": "La XP que te dio se va con ella, y deja de contar para tu llama y tu juramento. No se puede deshacer."
+    "forget_body_by_hand": "La XP que te dio se va con ella, y deja de contar para tu llama y tu juramento. No se puede deshacer.",
+    "left_next_unmet": "Otro jefe sigue en pie."
   },
   "achievements": {
     "progress": "{{unlocked}} / {{total}} desbloqueados",

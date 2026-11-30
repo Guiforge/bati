@@ -1169,7 +1169,8 @@
     "drop_distance_title": "移除距离？",
     "drop_distance_body": "它给这条路带来的里数也会一并去掉。",
     "drop_distance_confirm": "移除",
-    "forget_body_by_hand": "它赚到的 XP 会一并扣掉，也不再计入你的火焰和誓言。此操作无法撤销。"
+    "forget_body_by_hand": "它赚到的 XP 会一并扣掉，也不再计入你的火焰和誓言。此操作无法撤销。",
+    "left_next_unmet": "还有一个 Boss 仍然立着。"
   },
   "achievements": {
     "progress": "已解锁 {{unlocked}} / {{total}}",

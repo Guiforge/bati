@@ -704,6 +704,19 @@ drop counts in `leftOut`. The string is read back by `parsePackData` before it l
 how many things the file holds, how many photos go with it and how many stay, before the share sheet opens.
 The files shared before are deleted from the cache first.
 
+**R135. A seeded boss stays hidden until the hero meets it (F-04).** Met means its `boss_fights` row
+exists, which `getOrCreateBossFight` writes when any session of the campaign starts, just before the
+countdown shows the boss; beaten or not does not matter. `getStandingBosses` reads it as `met` (a left
+join, one fight per adventure). Unmet, the bestiary's row is an empty disc and "?", and the kill report's
+next-boss line names no one (`nextBoss: { name: null }`, `journal.left_next_unmet`). The Golem's cover no
+longer paints the monster. **The exception, on purpose:** the boss and adventure editors offer the first
+two seeded monsters from day one (`listOfferedMonsters`, R126), because a hero's boss needs a painted
+monster to fall back on before any photo; hiding them is a redesign of the boss draft, not a fix (decided
+2026-11-30). `boss_fights` is `local` to sync, so a second device shows "?" again until it plays the
+campaign, as it shows none of the kills. Invariant: a fresh hero's standing bosses are all unmet, one
+session of a campaign makes that boss met. `__tests__/db-journal.test.ts`,
+`__tests__/journal-bosses-shelf.test.tsx`, `__tests__/kill-report-cta.test.tsx`.
+
 ---
 
 ## 6. GPX export

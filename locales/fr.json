@@ -897,7 +897,8 @@
     "drop_distance_title": "Retirer la distance ?",
     "drop_distance_body": "Les lieues qu'elle a données à la route repartent avec elle.",
     "drop_distance_confirm": "Retirer",
-    "forget_body_by_hand": "L'XP qu'elle t'a rapporté repart avec elle, et elle ne compte plus pour ta flamme ni pour ton serment. C'est irréversible."
+    "forget_body_by_hand": "L'XP qu'elle t'a rapporté repart avec elle, et elle ne compte plus pour ta flamme ni pour ton serment. C'est irréversible.",
+    "left_next_unmet": "Un autre boss tient encore debout."
   },
   "language": "Langue",
   "light": "Clair",

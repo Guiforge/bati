@@ -1235,7 +1235,8 @@
     "drop_distance_title": "Remove the distance?",
     "drop_distance_body": "The leagues it gave the road go with it.",
     "drop_distance_confirm": "Remove",
-    "forget_body_by_hand": "The XP it earned goes with it, and it no longer counts for your flame or your oath. This cannot be undone."
+    "forget_body_by_hand": "The XP it earned goes with it, and it no longer counts for your flame or your oath. This cannot be undone.",
+    "left_next_unmet": "Another boss is still standing."
   },
   "achievements": {
     "progress": "{{unlocked}} / {{total}} unlocked",

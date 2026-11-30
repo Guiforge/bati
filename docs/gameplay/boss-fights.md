@@ -189,6 +189,14 @@ earned it.
 drain and its weakness/resistance, from `getBossFightByAdventure()` (read-only: browsing a campaign
 must not create a fight). Before this the screen said `BOSS` in a tag and nothing else.
 
+### Before the meeting: nothing of it
+
+A seeded boss is hidden until a session of its campaign creates its fight (R135 in
+[data rules](../testing/data-rules.md)): the bestiary draws an empty disc and "?", the kill report says
+another boss stands without naming it, and the Golem's cover shows the empty cavern where the monster
+used to stand. The boss and adventure editors keep offering the first two monsters from day one, a
+written exception.
+
 ### During — the arena
 
 [`BossArena`](../../components/session/BossArena.tsx) is the session screen's top slot during a

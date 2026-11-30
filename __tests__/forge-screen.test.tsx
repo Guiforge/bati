@@ -310,3 +310,14 @@ describe("the village Forge building", () => {
     expect(screen.queryByText("Enter the forge")).toBeNull();
   });
 });
+
+test("a section the Forge does not know, from a deep link, leaves the usual order", async () => {
+  mockParams.section = "foo";
+  await render(wrap(<ForgeScreen />));
+  await screen.findByTestId("forge-quests-new");
+
+  const order = ["forge-quests", "forge-adventures", "forge-bosses", "forge-exercises"].map((id) =>
+    JSON.stringify(screen.toJSON()).indexOf(`"testID":"${id}"`),
+  );
+  expect([...order].sort((a, b) => a - b)).toEqual(order);
+});

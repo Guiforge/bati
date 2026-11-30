@@ -147,7 +147,7 @@ export default function ForgeScreen(): ReactNode {
   const { t } = useTranslation();
   const router = useRouter();
   const insets = useSafeAreaInsets();
-  const { section } = useLocalSearchParams<{ section?: ForgeSectionKey }>();
+  const { section } = useLocalSearchParams<{ section?: string }>();
   const language = useSettingsStore((s) => s.language);
   // Null until the read finishes: a page that has not read yet says nothing, and one whose read
   // failed does not claim the hero has made nothing.
@@ -268,7 +268,9 @@ export default function ForgeScreen(): ReactNode {
   // asks for its own section, drawn first under the smith: a scroll to it would hang on the
   // lists' layout, which arrives after the first frame.
   const usual = ["quests", "adventures", "bosses", "exercises"] as const;
-  const sections = section ? [section, ...usual.filter((k) => k !== section)] : usual;
+  // The param is a deep link's text, not a key: anything else opens on the usual order.
+  const first = usual.find((k) => k === section);
+  const sections = first ? [first, ...usual.filter((k) => k !== first)] : usual;
 
   return (
     <YStack testID="forge-screen" flex={1} bg="bgDark">

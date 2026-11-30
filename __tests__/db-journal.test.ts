@@ -134,6 +134,7 @@ describe("db/journal", () => {
   });
 
   const journal = () => require("../db/journal") as typeof import("../db/journal");
+  const bossFights = () => require("../db/bossFights") as typeof import("../db/bossFights");
 
   function exerciseId(enName: string): number {
     const row = t.sqlite
@@ -450,9 +451,8 @@ describe("db/journal", () => {
     expect(report.title).toEqual(BOSSES.fire_dragon.name);
     // The Iron Lord has no fight yet: the report says one still stands, without its name.
     expect(report.nextBoss).toEqual({ name: null });
-    t.sqlite.exec(
-      "INSERT INTO boss_fights (id, adventureId, totalHp, currentHp) VALUES (2, 902, 100, 100)",
-    );
+    // Met the way the app does it: the session start writes the fight (loadLiveBossFight).
+    await bossFights().getOrCreateBossFight(902, "medium");
     const met = await journal().getKillReport(killing);
     expect(met?.nextBoss).toEqual({ name: BOSSES.stone_golem.name });
     const [kill] = await journal().getBossKills();
@@ -509,9 +509,7 @@ describe("db/journal", () => {
       [902, false],
     ]);
 
-    t.sqlite.exec(
-      "INSERT INTO boss_fights (id, adventureId, totalHp, currentHp) VALUES (1, 902, 100, 100)",
-    );
+    await bossFights().getOrCreateBossFight(902, "medium");
     expect(await met()).toEqual([
       [901, false],
       [902, true],

@@ -333,4 +333,36 @@ describe("quest editor, ordering the exercises", () => {
       expect.objectContaining({ exerciseId: 1 }),
     ]);
   });
+
+  // Two taps before a render: each move reads the list as it is, so the first is not undone.
+  it("two quick taps on down move the first one down twice", async () => {
+    db().listExercises.mockResolvedValue([
+      exercise(1, "Squat"),
+      exercise(2, "Push-up"),
+      exercise(3, "Plank"),
+    ]);
+    db().getQuestTemplateById.mockResolvedValue({
+      id: 7,
+      enTitle: "Porch forge",
+      frTitle: "Porch forge",
+      enDescription: "",
+      frDescription: "",
+      rounds: 1,
+      restSeconds: 30,
+      roundRestSeconds: null,
+      imagePath: null,
+      exercises: [slot(1), slot(2), slot(3)],
+    });
+    const editor = await mountEditor();
+    await editor.findByText("1. Squat");
+    const [firstDown] = editor.getAllByLabelText("quests.editor_exercise_down");
+    assert(firstDown);
+
+    await act(async () => {
+      await fireEvent.press(firstDown);
+      await fireEvent.press(firstDown);
+    });
+
+    expect(editor.getByText("3. Squat")).toBeTruthy();
+  });
 });

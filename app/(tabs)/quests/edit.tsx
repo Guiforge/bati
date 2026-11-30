@@ -358,8 +358,10 @@ export function QuestEditor({ returnOnSave = false }: { returnOnSave?: boolean }
   }, []);
 
   // The order is the session's order: `setQuestExercises` writes `sortOrder` from this array.
-  const moveExercise = (index: number, direction: -1 | 1) =>
+  // By uid, read inside the updater: two quick taps before a render must move twice, not undo.
+  const moveExercise = (uid: number, direction: -1 | 1) =>
     setPicked((prev) => {
+      const index = prev.findIndex((p) => p.uid === uid);
       const to = index + direction;
       const a = prev[index];
       const b = prev[to];
@@ -683,7 +685,7 @@ export function QuestEditor({ returnOnSave = false }: { returnOnSave?: boolean }
                     <XStack gap="1" justify="flex-end">
                       <AppIconButton
                         disabled={i === 0}
-                        onPress={() => moveExercise(i, -1)}
+                        onPress={() => moveExercise(p.uid, -1)}
                         accessibilityRole="button"
                         accessibilityLabel={t("quests.editor_exercise_up", { n: i + 1 })}
                       >
@@ -691,7 +693,7 @@ export function QuestEditor({ returnOnSave = false }: { returnOnSave?: boolean }
                       </AppIconButton>
                       <AppIconButton
                         disabled={i === picked.length - 1}
-                        onPress={() => moveExercise(i, 1)}
+                        onPress={() => moveExercise(p.uid, 1)}
                         accessibilityRole="button"
                         accessibilityLabel={t("quests.editor_exercise_down", { n: i + 1 })}
                       >

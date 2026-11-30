@@ -1,0 +1,70 @@
+Applications Memory Usage (in Kilobytes):
+Uptime: 70402436 Realtime: 255092335
+
+** MEMINFO in pid 13464 [com.guiforge.bati.perf] **
+                   Pss  Private  Private  SwapPss      Rss     Heap     Heap     Heap
+                 Total    Dirty    Clean    Dirty    Total     Size    Alloc     Free
+                ------   ------   ------   ------   ------   ------   ------   ------
+  Native Heap   156073   156064        0        9   158844   193012   169723    18932
+  Dalvik Heap    48682    48608       24        7    55264    76312    19078    57234
+ Dalvik Other     4773     3580        0        0     6648
+        Stack     1776     1776        0        0     1784
+       Ashmem     3822        0        0        0     8336
+      Gfx dev     4480     4480        0        0     4484
+    Other dev      176        0      176        0      492
+     .so mmap    30207     1260    27816        0    78188
+    .jar mmap     1197        0      568        0    41180
+    .apk mmap    16037        0    15428        0    18728
+    .ttf mmap     1256        0      996        0     2044
+    .dex mmap    10063        4    10056        0    10908
+    .oat mmap      139        0        0        0    12544
+    .art mmap     1428     1116       88        0    32044
+   Other mmap      156        4      112        0     1040
+   EGL mtrack   124256   124256        0        0   124256
+    GL mtrack   118796   118796        0        0   118796
+      Unknown    67697    67496      200        1    68772
+        TOTAL   591031   527440    55464       17   744352   269324   188801    76166
+
+ App Summary
+                       Pss(KB)                        Rss(KB)
+                        ------                         ------
+           Java Heap:    49812                          87308
+         Native Heap:   156064                         158844
+                Code:    56128                         165976
+               Stack:     1776                           1784
+            Graphics:   247532                         247536
+       Private Other:    71592
+              System:     8127
+             Unknown:                                   82904
+
+           TOTAL PSS:   591031            TOTAL RSS:   744352       TOTAL SWAP PSS:       17
+
+ Objects
+               Views:     1700         ViewRootImpl:        1
+         AppContexts:        5           Activities:        1
+              Assets:       19        AssetManagers:        0
+       Local Binders:       53        Proxy Binders:       76
+       Parcel memory:       19         Parcel count:       78
+    Death Recipients:        2             WebViews:        0
+
+ Native Allocations
+                         Count                       Total(kB)
+                        ------                         ------
+   Bitmap (malloced):       62                          23276
+Bitmap (nonmalloced):      160                          83620
+    Other (malloced):    11260                           1076
+ Other (nonmalloced):      143                             96
+
+ SQL
+         MEMORY_USED:      296
+  PAGECACHE_OVERFLOW:       79          MALLOC_SIZE:       46
+
+ DATABASES
+      pgsz     dbsz   Lookaside(b) cache hits cache misses cache size  Dbname
+PER CONNECTION STATS
+         4      104            123    11    74    12  /data/user/0/com.guiforge.bati.perf/no_backup/androidx.work.workdb
+         4        8                    0     0     0    (attached) temp
+         4      104             56     7    36     6  /data/user/0/com.guiforge.bati.perf/no_backup/androidx.work.workdb (1)
+POOL STATS
+     cache hits  cache misses    cache size  Dbname
+             18           114           132  /data/user/0/com.guiforge.bati.perf/no_backup/androidx.work.workdb

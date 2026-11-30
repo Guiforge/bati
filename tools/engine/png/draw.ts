@@ -16,6 +16,7 @@ import {
   FIGURE_SHADOW,
   figureShadowAlpha,
   NIGHT_FIGURE_BRIGHTNESS,
+  nightBrightness,
   nightFigure,
   type RoadPaint,
   SOFT_CONTACT,
@@ -795,8 +796,8 @@ export function drawScene(
     contactShadow(dst, e, local, input.light);
     drawParts(dst, ps, local, t, "under");
     const bright = img && brighter(img, e.id, lit);
-    const art =
-      bright && nightFigure(e, input.light) ? dimmed(bright, NIGHT_FIGURE_BRIGHTNESS) : bright;
+    const dim = nightBrightness(e, input.light);
+    const art = bright && dim !== 1 ? dimmed(bright, dim) : bright;
     if (art) drawArt(dst, art, local(poseOf(e)), t);
     // the windmill's sails come last, over the lights and the effects, as the app mounts them (A4)
     drawParts(dst, ps, local, t, "over");

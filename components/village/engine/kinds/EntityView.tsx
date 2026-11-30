@@ -7,8 +7,7 @@ import { SAIL_SKEW_DEG, SAIL_SQUASH, sailTurn } from "@/src/engine/effects/motio
 import {
   FIGURE_SHADOW,
   figureShadowAlpha,
-  NIGHT_FIGURE_BRIGHTNESS,
-  nightFigure,
+  nightBrightness,
   SOFT_CONTACT,
 } from "@/src/engine/scene/art";
 import { isLoneImage } from "@/src/engine/scene/costs";
@@ -187,7 +186,9 @@ export function EntityView({
     width: w,
     height: h,
     ...(!probeOn("nofilter") &&
-      nightFigure(entity, light) && { filter: `brightness(${NIGHT_FIGURE_BRIGHTNESS})` }),
+      nightBrightness(entity, light) !== 1 && {
+        filter: `brightness(${nightBrightness(entity, light)})`,
+      }),
   } as const;
   const hostStyle = hidden ? [style, { display: "none" as const }] : style;
   const inner = (

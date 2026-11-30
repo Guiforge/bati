@@ -62,6 +62,16 @@ export const NIGHT_FIGURE_BRIGHTNESS = 0.5;
 export const nightFigure = (e: Entity, light: "day" | "night") =>
   light === "night" && (e.kind === "inhabitant" || e.kind === "trader");
 
+/** A red standard's night painting kept its full saturation among darkened props: it draws at this brightness by night. */
+export const NIGHT_FLAG_BRIGHTNESS = 0.65;
+/** The brightness an entity's body draws at in this light: a figure's, a flag's, or 1 (untouched). */
+export const nightBrightness = (e: Entity, light: "day" | "night") =>
+  nightFigure(e, light)
+    ? NIGHT_FIGURE_BRIGHTNESS
+    : light === "night" && e.kind === "decor" && e.configId === "etendard_1"
+      ? NIGHT_FLAG_BRIGHTNESS
+      : 1;
+
 /** The painting of an entity's body visual in this light, by kind; undefined when content has none for it. */
 export const artOf = (e: Entity, visual: string, content: Content, light: "day" | "night") =>
   artEntryOf(e, visual, content)?.[light] as

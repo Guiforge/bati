@@ -50,7 +50,7 @@ type Actor = {
   practice?: string | null;
   byBand?: ByBand<{ places?: Record<string, number> }>;
 };
-type TradeCfg = { byBand?: ByBand<{ movers?: number }> };
+type TradeCfg = { byBand?: ByBand<{ movers?: number }>; offVeilPlaces?: readonly string[] };
 type Style = { speed: number; pause: readonly number[]; stop: number };
 type PlaceTable = Record<string, { cells: number[][]; from: number; walkTarget: boolean }>;
 type Route = readonly Cell[];
@@ -156,6 +156,7 @@ function weighted(
   const { content, input } = w;
   const actor = actorsOf(content)[role];
   const all = [...(actor?.places ?? []), ...content.tradeConfig().sharedPlaces];
+  const offVeil = (content.tradeConfig() as TradeCfg).offVeilPlaces ?? [];
   const names = new Set(shared ? all : (actor?.places ?? []));
   const band = inBand(actor?.byBand, input.band)?.places;
   // equal weights over every place the actor may reach are no weights: today's scores, unrounded
@@ -163,10 +164,9 @@ function weighted(
   return [...names]
     .map((p) => {
       const cells = placeCells(content, input.villageLevel, input.standing, p);
-      // the campfire's cells behind its bowl put the feet under it: kept only when no open cell remains. Only the fire:
-      // moving any other place's stop changes the host it rests by, and the wave's one-figure-per-host rule seats fewer
+      // the campfire's cells behind its bowl put the feet under it: kept only when no open cell remains (offVeilPlaces says which places)
       const open = cells.filter(
-        (c) => p !== "place:fire" || !input.veil || !(getCell(input.veil, c) ?? 0),
+        (c) => !offVeil.includes(p) || !input.veil || !(getCell(input.veil, c) ?? 0),
       );
       return {
         cells: open.length > 0 ? open : cells,

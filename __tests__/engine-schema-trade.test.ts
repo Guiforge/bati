@@ -21,6 +21,7 @@ const good = {
   longWalkCells: 4,
   partyHeadStartMs: 1500,
   sharedPlaces: ["place:square"],
+  offVeilPlaces: ["place:fire"],
   costs: { road: 1, bridge: 1, grass: 3 },
 };
 const quality = () => JSON.parse(readFileSync("content/village/map/quality.json", "utf8"));

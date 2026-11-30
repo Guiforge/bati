@@ -14,5 +14,6 @@
   },
   "longWalkCells": 4,
   "partyHeadStartMs": 1500,
-  "sharedPlaces": ["place:square"]
+  "sharedPlaces": ["place:square"],
+  "offVeilPlaces": ["place:fire"]
 }

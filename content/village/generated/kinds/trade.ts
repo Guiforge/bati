@@ -9,6 +9,7 @@ export const config = {
   maxLegs: 4,
   maxMovers: 8,
   nudge: 4,
+  offVeilPlaces: ["place:fire"],
   partyHeadStartMs: 1500,
   rankLeadMs: 120,
   sharedPlaces: ["place:square"],

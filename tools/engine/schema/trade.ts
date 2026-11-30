@@ -15,6 +15,8 @@ export const trade = z
     longWalkCells: z.int().positive(),
     partyHeadStartMs: z.int().min(0),
     sharedPlaces: z.array(ref).min(1),
+    // only the fire: moving another place's stop changes the host it rests by, and the wave's one-figure-per-host rule seats fewer
+    offVeilPlaces: z.array(ref).optional(),
     costs: z.strictObject({
       road: z.number().positive(),
       bridge: z.number().positive(),

@@ -81,7 +81,7 @@
     "maxWorkers": 6,
     "workerIdleMemoryLimit": "1GB",
     "moduleNameMapper": {
-      "^@/assets/(.+\\.(?:webp|png|jpe?g|wav))$": "<rootDir>/node_modules/.cache/jest-asset-stubs/$1.json",
+      "^@/assets/(.+\\.(?:webp|png|jpe?g))$": "<rootDir>/node_modules/.cache/jest-asset-stubs/$1.json",
       "^@/(.*)$": "<rootDir>/$1"
     },
     "preset": "jest-expo",

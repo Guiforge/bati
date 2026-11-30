@@ -1,7 +1,10 @@
 package expo.modules.batibeeps
 
+import android.content.Context
 import android.media.AudioAttributes
 import android.media.SoundPool
+import expo.modules.kotlin.exception.CodedException
+import expo.modules.kotlin.exception.Exceptions
 import expo.modules.kotlin.modules.Module
 import expo.modules.kotlin.modules.ModuleDefinition
 
@@ -28,29 +31,20 @@ class BatiBeepsModule : Module() {
     ModuleDefinition {
       Name("BatiBeeps")
 
-      /** Decodes the three cues once. Repeat calls do nothing: the pool lives as long as the module. */
+      /**
+       * Decodes the three cues once. Repeat calls do nothing: the pool lives as long as the module.
+       * Throws rather than going quiet, so `src/sounds.ts` reports a hero whose beeps cannot load.
+       */
       Function("load") {
-        if (pool != null) return@Function
-        val context = appContext.reactContext ?: return@Function
-        val made =
-          SoundPool
-            .Builder()
-            .setMaxStreams(2)
-            .setAudioAttributes(
-              AudioAttributes
-                .Builder()
-                .setUsage(AudioAttributes.USAGE_MEDIA)
-                .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
-                .build(),
-            ).build()
-        for ((cue, res) in CUES) samples[cue] = made.load(context, res, 1)
-        pool = made
+        if (pool == null) {
+          load(appContext.reactContext ?: throw Exceptions.ReactContextLost())
+        }
       }
 
       /** Fire and forget. An unknown cue, or one played before `load`, is silent. */
       Function("play") { cue: String ->
-        val id = samples[cue] ?: return@Function
-        pool?.play(id, 1f, 1f, 1, 0, 1f)
+        val id = samples[cue]
+        if (id != null) pool?.play(id, 1f, 1f, 1, 0, 1f)
       }
 
       OnDestroy {
@@ -59,6 +53,30 @@ class BatiBeepsModule : Module() {
         samples.clear()
       }
     }
+
+  private fun load(context: Context) {
+    val made =
+      SoundPool
+        .Builder()
+        .setMaxStreams(2)
+        .setAudioAttributes(
+          AudioAttributes
+            .Builder()
+            .setUsage(AudioAttributes.USAGE_MEDIA)
+            .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
+            .build(),
+        ).build()
+    for ((cue, res) in CUES) {
+      val id = made.load(context, res, 1)
+      if (id == 0) {
+        made.release()
+        samples.clear()
+        throw BeepLoadException(cue)
+      }
+      samples[cue] = id
+    }
+    pool = made
+  }
 
   private companion object {
     // Names match `Cue` in src/sounds.ts. `beep_` because `switch` alone is a Java keyword,
@@ -71,3 +89,7 @@ class BatiBeepsModule : Module() {
       )
   }
 }
+
+private class BeepLoadException(
+  cue: String,
+) : CodedException("ERR_BEEP_LOAD", "SoundPool could not load the $cue cue", null)

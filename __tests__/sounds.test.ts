@@ -121,8 +121,9 @@ test("every cue maps to its own raw file, and the file exists", () => {
   const cues: Cue[] = ["tick", "go", "switch"];
 
   expect(pairs.map((p) => p.cue).sort()).toEqual([...cues].sort());
-  expect(new Set(pairs.map((p) => p.res)).size).toBe(3);
-  for (const { res } of pairs) {
+  for (const { cue, res } of pairs) {
+    // Named after its cue, so a swap or a copy-paste between two cues fails here.
+    expect(res).toBe(`beep_${cue}`);
     expect(fs.existsSync(path.join(MODULE, "res", "raw", `${res}.wav`))).toBe(true);
   }
 });

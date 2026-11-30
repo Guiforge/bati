@@ -10,7 +10,7 @@ import { actorBoxes } from "./png/actors";
 import { drawScene } from "./png/draw";
 import { appWave, nodeHasArt } from "./png/lights";
 import { type Box, drawnBoxes, partBoxes } from "./png/resolve";
-import { bad, line, type Result, sceneOf } from "./scene-cmd";
+import { bad, line, maxBases, type Result, sceneOf } from "./scene-cmd";
 
 export const AGREE_LEVELS = [1, 3, 6, 9, 12] as const;
 export const AGREE_TOLERANCE_PX = 1;
@@ -34,7 +34,13 @@ export function missingLights(
   level: number,
   draw: typeof drawScene = drawScene,
 ): { lights: number; missing: LightMiss[] } {
-  const scene = sceneOf({ n: level, light: "night", quality: "standard", day: 1 });
+  const scene = sceneOf({
+    n: level,
+    light: "night",
+    quality: "standard",
+    day: 1,
+    bases: maxBases(level),
+  });
   const plan = appWave(level, "night");
   const probes: (LightMiss & { id: string })[] = [];
   // A light host is a building: a skirt carries its building's configId too.
@@ -115,7 +121,14 @@ export function runAgree(argv: readonly string[], deps: AgreeDeps): Result {
   }
   const scenes = AGREE_LEVELS.map((level, i) => {
     const there = app.scenes[String(level)];
-    const scene = sceneOf({ n: level, light: "day", quality: "standard", day: 1 });
+    // the atelier draws dev-iso, which claims a max hero's bases (ce5b3d4ae), so png reads the same
+    const scene = sceneOf({
+      n: level,
+      light: "day",
+      quality: "standard",
+      day: 1,
+      bases: maxBases(level),
+    });
     const night = (deps.lights ?? missingLights)(level);
     return {
       level,

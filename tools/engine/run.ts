@@ -77,6 +77,7 @@ import {
   flagError,
   flagsOf,
   line,
+  maxBases,
   type Result,
   ranksAt,
   STATES,
@@ -579,7 +580,7 @@ function claimedBases(
     );
   }
   if (state !== "max" || ranks) return undefined;
-  return Object.fromEntries(Object.keys(ranksAt(n, "max")).map((id) => [id, n]));
+  return maxBases(n);
 }
 
 /** The scene to draw and its ground: the building alone with no ground, or the level's map; cut to the `--crop` entity (or the building) when there is one. */

@@ -240,6 +240,11 @@ function options(parsed: Flags, asJson: boolean): Result | Opts {
 }
 
 /** The one composer of the CLI's default village. */
+/** A max hero's claimed bases (rule B): every base up to n, so the stages that need one show (png's max state, dev-iso, agree). */
+export function maxBases(n: number): Record<string, number> {
+  return Object.fromEntries(Object.keys(ranksAt(n, "max")).map((id) => [id, n]));
+}
+
 export function sceneOf(
   { n, light, quality, day, band, state, ranks, bases, growth, crest, stageMap }: Opts,
   single: [string, number] | null = null,

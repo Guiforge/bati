@@ -15,7 +15,7 @@ import { DOOR_GLOW, FIREFLY_DOT, isFirefly } from "@/src/engine/lighting/lights"
 import type { GroundTile } from "@/src/engine/scene/ground";
 import { maxLevel } from "@/src/engine/scene/square";
 import type { Scene } from "@/src/engine/scene/types";
-import { sceneOf, villageInput } from "../scene-cmd";
+import { maxBases, sceneOf, villageInput } from "../scene-cmd";
 
 /** x, y the centre in map dp; id is `${building entity id}/door`, the actor id, or a building effect's disc id (G8L-19). */
 export type NightLight = {
@@ -55,7 +55,7 @@ export function appWave(level: number, light: "day" | "night", day = 1, wave = 0
     waveInputFor({
       content,
       input: villageInput(level, light, null, "standard", day),
-      scene: sceneOf({ n: level, light, quality: "standard", day }),
+      scene: sceneOf({ n: level, light, quality: "standard", day, bases: maxBases(level) }),
       startMs: prev ? waveTarget(prev.startMs) : 0,
       waveSinceMount: wave,
       start: prev?.ends ?? {},

@@ -23,7 +23,10 @@ import { LIT_DIR, MOON_RIM, unrimGround } from "./trophy-light";
  * pale lilac cut-out round every plate by night (the quarry, the windmill, the tent). */
 // `back`: how far behind the footprint's back sides the plate's own outline still counts as ground (its painted yard
 // runs past the footprint; a roof or a wall's top stands far higher on screen)
-export const PLATE = { feather: 6, fade: 5, back: 16 } as const;
+// R3 night: `edgeTone`, the night ground's own colour (measured on the atelier's t11 night ground ring), which a faded edge pixel's
+// RGB is pulled to as its alpha falls: partly transparent, it never reads lighter than the ground under it (the pale ragged
+// fringe the moon rim and the lit stones left in the RGB of the pixels the fade only made transparent)
+export const PLATE = { feather: 6, fade: 5, back: 16, edgeTone: [30, 38, 46] } as const;
 
 const CODEC = path.join(ROOT, "tools/render/codec.mjs");
 
@@ -108,11 +111,10 @@ function lightPlate(night: Raster, day: Uint8Array, plate: Plate): void {
       const n = i / 4;
       const keep = 1 - g * (1 - (edge.all[n] ?? 1)) - (1 - g) * z * (1 - (edge.up[n] ?? 1));
       night.data[i + 3] = Math.round((night.data[i + 3] ?? 0) * keep);
-      if (g <= 0) continue;
-      for (let c = 0; c < 3; c++)
-        night.data[i + c] = Math.round(
-          (night.data[i + c] ?? 0) * (1 - g) + (lit.data[i + c] ?? 0) * g,
-        );
+      for (let c = 0; c < 3; c++) {
+        const lightened = (night.data[i + c] ?? 0) * (1 - g) + (lit.data[i + c] ?? 0) * g;
+        night.data[i + c] = Math.round(lightened * keep + (PLATE.edgeTone[c] ?? 0) * (1 - keep));
+      }
     }
   }
 }

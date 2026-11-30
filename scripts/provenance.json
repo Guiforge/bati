@@ -15026,11 +15026,6 @@
     "model": "generate-skirts",
     "derived_from": ["content/village/map/dressing.json", "content/village/buildings/observatory"]
   },
-  "content/village/generated/skirts/0426ed808f9e79f7.webp": {
-    "provider": "engine",
-    "model": "generate-skirts",
-    "derived_from": ["content/village/map/dressing.json", "content/village/buildings/monument"]
-  },
   "content/village/generated/skirts/044b3bd433d65155.webp": {
     "provider": "engine",
     "model": "generate-skirts",
@@ -15138,11 +15133,6 @@
     "provider": "engine",
     "model": "generate-skirts",
     "derived_from": ["content/village/map/dressing.json", "content/village/buildings/barn"]
-  },
-  "content/village/generated/skirts/2653154afd25a102.webp": {
-    "provider": "engine",
-    "model": "generate-skirts",
-    "derived_from": ["content/village/map/dressing.json", "content/village/buildings/monument"]
   },
   "content/village/generated/skirts/27ada11c20039a6d.webp": {
     "provider": "engine",
@@ -15396,6 +15386,11 @@
       "content/village/buildings/champion_arena"
     ]
   },
+  "content/village/generated/skirts/5e03ac37f8e5da4c.webp": {
+    "provider": "engine",
+    "model": "generate-skirts",
+    "derived_from": ["content/village/map/dressing.json", "content/village/buildings/monument"]
+  },
   "content/village/generated/skirts/5e6648e4b25dee5b.webp": {
     "provider": "engine",
     "model": "generate-skirts",
@@ -15464,6 +15459,11 @@
     "provider": "engine",
     "model": "generate-skirts",
     "derived_from": ["content/village/map/dressing.json", "content/village/buildings/observatory"]
+  },
+  "content/village/generated/skirts/6cac2270d5ee006c.webp": {
+    "provider": "engine",
+    "model": "generate-skirts",
+    "derived_from": ["content/village/map/dressing.json", "content/village/buildings/keep"]
   },
   "content/village/generated/skirts/6d9e4649e31d9a6b.webp": {
     "provider": "engine",
@@ -15542,6 +15542,11 @@
     "provider": "engine",
     "model": "generate-skirts",
     "derived_from": ["content/village/map/dressing.json", "content/village/buildings/barn"]
+  },
+  "content/village/generated/skirts/7c26d8bc3f6a1ebd.webp": {
+    "provider": "engine",
+    "model": "generate-skirts",
+    "derived_from": ["content/village/map/dressing.json", "content/village/buildings/monument"]
   },
   "content/village/generated/skirts/7dc0c8ce49e9d708.webp": {
     "provider": "engine",
@@ -15979,11 +15984,6 @@
     "model": "generate-skirts",
     "derived_from": ["content/village/map/dressing.json", "content/village/buildings/farm"]
   },
-  "content/village/generated/skirts/e185b28813908df4.webp": {
-    "provider": "engine",
-    "model": "generate-skirts",
-    "derived_from": ["content/village/map/dressing.json", "content/village/buildings/keep"]
-  },
   "content/village/generated/skirts/e19559732c681d9a.webp": {
     "provider": "engine",
     "model": "generate-skirts",
@@ -16016,6 +16016,11 @@
       "content/village/map/dressing.json",
       "content/village/buildings/champion_arena"
     ]
+  },
+  "content/village/generated/skirts/e6bfb868daa36fee.webp": {
+    "provider": "engine",
+    "model": "generate-skirts",
+    "derived_from": ["content/village/map/dressing.json", "content/village/buildings/keep"]
   },
   "content/village/generated/skirts/e85168a9a19bb32e.webp": {
     "provider": "engine",
@@ -16139,11 +16144,6 @@
     "provider": "engine",
     "model": "generate-skirts",
     "derived_from": ["content/village/map/dressing.json", "content/village/buildings/wizard_tower"]
-  },
-  "content/village/generated/skirts/ff9bcbf1f8a6b0d5.webp": {
-    "provider": "engine",
-    "model": "generate-skirts",
-    "derived_from": ["content/village/map/dressing.json", "content/village/buildings/keep"]
   },
   "content/village/generated/skirts/ffc9b4333ec554d9.webp": {
     "provider": "engine",

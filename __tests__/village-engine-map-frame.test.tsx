@@ -5,10 +5,18 @@ import { StyleSheet } from "react-native";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import * as content from "@/components/village/engine/content";
 import { VillageMap } from "@/components/village/engine/VillageMap";
-import { frameScene, openingBox } from "@/src/engine/core/camera";
+import { frameScene, openingBox, zoomLevelOf } from "@/src/engine/core/camera";
 import { composeScene } from "@/src/engine/scene/compose";
 import type { SceneInput } from "@/src/engine/scene/types";
 import { villageInput } from "@/tools/engine/scene-cmd";
+
+const mockLevels: number[] = [];
+jest.mock("@/components/village/engine/dev/perfMarks", () => ({
+  ...jest.requireActual("@/components/village/engine/dev/perfMarks"),
+  markLevel: (level: number) => {
+    mockLevels.push(level);
+  },
+}));
 
 const AREA = { w: 1080 / 2.625, h: 2400 / 2.625 };
 const MOUNTS = [
@@ -158,4 +166,15 @@ describe("VillageMap's day ambiance clip holds no ray band", () => {
       expect(kids.map((c) => (c as typeof clip).props.testID)).toEqual(["ambiance-vignette"]);
     },
   );
+});
+
+describe("VillageMap's open", () => {
+  test("emits one zoom level only, the one the opening camera rests on", async () => {
+    mockLevels.length = 0;
+    const { scene } = await mount(12, "night");
+    const zoom = content.mapMeta.zoom;
+    expect(mockLevels).toEqual([
+      zoomLevelOf(frameScene(openingBox(scene), AREA, zoom).zoom, -1, zoom),
+    ]);
+  });
 });

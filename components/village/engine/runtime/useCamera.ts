@@ -174,8 +174,9 @@ export function useCamera({
   const keptAt = useRef(0);
 
   const [restCamera, setRestCamera] = useState<Camera>(start);
-  const settle = () => {
-    const c = camera.get();
+  // `at`: a pose just set, read from the value written, not read back from the shared value (a read-back can still hold the previous pose on the JS thread)
+  const settle = (at?: Camera) => {
+    const c = at ?? camera.get();
     setRestCamera({ ...c });
     setLevel((l) => zoomLevelOf(c.zoom, l, zoom));
     villageRuntime.camera = c;
@@ -241,10 +242,11 @@ export function useCamera({
     if (area.w > 0) unframed.current = false;
     landing.current = null;
     flung.set(-1);
-    camera.set(clampCamera(base, limits));
-    settle();
+    const framed = clampCamera(base, limits);
+    camera.set(framed);
+    settle(framed);
     // the first framing reads its level without hysteresis: the zero-width render's placeholder level 1 would hold tier 1 down to 0.564
-    if (fresh) setLevel(zoomLevelOf(camera.get().zoom, -1, zoom));
+    if (fresh) setLevel(zoomLevelOf(framed.zoom, -1, zoom));
   }, [area.w, area.h]);
 
   return {
@@ -263,7 +265,7 @@ export function useCamera({
       flung.set(-1);
       camera.set(pinchInto({ ...camera.get() }, k, focal[0], focal[1], limits));
     },
-    release: settle,
+    release: () => settle(),
     // shortcut: a 350 ms glide to the decay's rest point replaces the 0.985 decay (questions item 6); split the camera into scalars for withDecay if the phone feels wrong.
     fling,
     doubleTap: () => glide(clampCamera(reframeTarget(camera.get(), frame, growing), limits)),

@@ -214,7 +214,9 @@ function DevIso({ params }: { params: DevIsoParams }) {
         </XStack>
       )}
       <YStack flex={1}>
+        {/* remounted per level and light: the map holds a change until its next wave, too slow for an audit */}
         <VillageMap
+          key={`${level}-${input.light}`}
           input={input}
           shown={LAYERS.filter((l) => !hidden.includes(l))}
           life={{ focused, reducedMotion, fige: params.fige === "1", e2e: false }}

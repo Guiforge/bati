@@ -80,15 +80,15 @@
   },
   "12/night": {
     "steps": {
-      "content": 3.27,
-      "compose.ground": 0.259,
-      "compose.buildings": 0.336,
-      "compose.shadows": 0.0369,
-      "compose.decor": 0.112,
-      "compose.skirts": 0.0985,
-      "compose.order": 1.33,
-      "planWave": 1.62,
-      "budget": 2.13
+      "content": 3.44,
+      "compose.ground": 0.273,
+      "compose.buildings": 0.358,
+      "compose.shadows": 0.037,
+      "compose.decor": 0.119,
+      "compose.skirts": 0.105,
+      "compose.order": 1.31,
+      "planWave": 1.48,
+      "budget": 2.89
     },
     "layers": {
       "world": {
@@ -104,7 +104,7 @@
         "svgs": 8,
         "paths": 57,
         "drawnScreens": 1.2723044397463001,
-        "decodedMb": 63.74888229370117,
+        "decodedMb": 63.22422409057617,
         "animatedHosts": 0
       },
       "paintedForest": {
@@ -128,7 +128,7 @@
         "svgs": 0,
         "paths": 0,
         "drawnScreens": 0,
-        "decodedMb": 86.43769454956055,
+        "decodedMb": 84.92049407958984,
         "animatedHosts": 80
       },
       "air": {

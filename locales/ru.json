@@ -433,7 +433,9 @@
     "gps_off": "GPS: нет",
     "gps_distance_note": "Без GPS цель по расстоянию не измерить.",
     "gps_allow_location": "Разрешить доступ к местоположению",
-    "go_without_gps": "Выйти без GPS"
+    "go_without_gps": "Выйти без GPS",
+    "editor_exercise_up": "Поднять упражнение {{n}}",
+    "editor_exercise_down": "Опустить упражнение {{n}}"
   },
   "adventures": {
     "editor_saved": "Приключение сохранено",

@@ -269,6 +269,49 @@ describe("db/quests", () => {
     expect(await quests.getQuestTemplateById(id)).toBeNull();
   });
 
+  // The quest editor's up and down buttons only reorder the array it hands to setQuestExercises:
+  // the session must be served in that order, from the database.
+  test("the order setQuestExercises writes is the order the session gets", async () => {
+    const quests = require("../db/quests") as typeof import("../db/quests");
+    const exercises = require("../db/exercises") as typeof import("../db/exercises");
+    const allEx = await exercises.listExercises();
+    const squat = allEx.find((e) => e.enName === "Squat");
+    const pushUp = allEx.find((e) => e.enName === "Push-ups");
+    assert(squat && pushUp);
+    const slot = (exerciseId: number) => ({
+      exerciseId,
+      images: [],
+      baseTarget: { type: "reps" as const, min: 10, max: 10 },
+    });
+    const id = await quests.createQuestTemplate({
+      enTitle: "Ordered",
+      frTitle: "Ordered",
+      deTitle: "Ordered",
+      esTitle: "Ordered",
+      ruTitle: "Ordered",
+      zhTitle: "Ordered",
+      enDescription: "",
+      frDescription: "",
+      deDescription: "",
+      esDescription: "",
+      ruDescription: "",
+      zhDescription: "",
+      rounds: 1,
+      restSeconds: 20,
+      roundRestSeconds: null,
+      exercises: [slot(squat.id), slot(pushUp.id)],
+    });
+
+    await quests.setQuestExercises(id, [slot(pushUp.id), slot(squat.id)]);
+    // A hero on every rung is served the movements as written, not an easier step of the ladder.
+    ownEveryRung(t);
+    quests.invalidateQuestTemplates();
+    const quest = await quests.getQuestById(id, quests.Difficulty.Easy);
+
+    expect(quest?.exercises.map((e) => e.exercise.enName)).toEqual(["Push-ups", "Squat"]);
+    await quests.deleteQuest(id);
+  });
+
   test("deleting a hero quest leaves a tombstone later than its row, an Admin quest none", async () => {
     const quests = require("../db/quests") as typeof import("../db/quests");
     const make = (author?: "hero") =>

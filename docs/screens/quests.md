@@ -67,6 +67,12 @@ detail and the session swap do not pass one). It closes the sheet and opens `/ex
 route. On return the editor reloads the exercises, touching nothing else of the form, and adds the
 movement only if exactly one live exercise of the hero's is new.
 
+Each movement row ends on a row of three buttons, up, down and remove, as the adventure editor's steps
+do (beside the name they left it one word wide at 130%). The order on screen is the session's order:
+`setQuestExercises` writes `sortOrder` from the array, so a move needs no migration. Saving already
+rebuilds the `quest_exercises` rows and resets the quest's overrides to its level, so a reordered quest
+cannot carry a swap onto the wrong slot.
+
 ## Receiving a file (`/quest-import`)
 
 One screen for both kinds of file (`app/quest-import.tsx`). It reads the file once and looks at `kind`: a

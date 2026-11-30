@@ -407,7 +407,9 @@
     "gps_off": "GPS: nein",
     "gps_distance_note": "Ohne GPS lässt sich ein Streckenziel nicht messen.",
     "gps_allow_location": "Standort erlauben",
-    "go_without_gps": "Ohne GPS losgehen"
+    "go_without_gps": "Ohne GPS losgehen",
+    "editor_exercise_up": "Übung {{n}} nach oben",
+    "editor_exercise_down": "Übung {{n}} nach unten"
   },
   "adventures": {
     "editor_saved": "Abenteuer gespeichert",

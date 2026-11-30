@@ -394,7 +394,9 @@
     "gps_off": "GPS：否",
     "gps_distance_note": "没有 GPS，就量不了距离目标。",
     "gps_allow_location": "允许定位",
-    "go_without_gps": "不带 GPS 出发"
+    "go_without_gps": "不带 GPS 出发",
+    "editor_exercise_up": "将练习 {{n}} 上移",
+    "editor_exercise_down": "将练习 {{n}} 下移"
   },
   "adventures": {
     "gallery_title": "冒险",

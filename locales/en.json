@@ -407,7 +407,9 @@
     "gps_off": "GPS: no",
     "gps_distance_note": "Without GPS, a distance goal cannot be measured.",
     "gps_allow_location": "Allow location",
-    "go_without_gps": "Go out without GPS"
+    "go_without_gps": "Go out without GPS",
+    "editor_exercise_up": "Move exercise {{n}} up",
+    "editor_exercise_down": "Move exercise {{n}} down"
   },
   "adventures": {
     "editor_saved": "Adventure saved",

@@ -1,3 +1,4 @@
+import assert from "node:assert/strict";
 import { act, fireEvent, render, waitFor } from "@testing-library/react-native";
 import { Alert, StyleSheet } from "react-native";
 import { SafeAreaProvider } from "react-native-safe-area-context";
@@ -260,5 +261,76 @@ describe("quest editor, the story field", () => {
     } finally {
       delete mockParams.id;
     }
+  });
+});
+
+// The order on screen is the order of the session: what the hero moved is what gets written.
+describe("quest editor, ordering the exercises", () => {
+  const db = () =>
+    require("@/db") as {
+      getQuestTemplateById: jest.Mock;
+      listExercises: jest.Mock;
+      setQuestExercises: jest.Mock;
+    };
+  const exercise = (id: number, name: string) => ({
+    id,
+    enName: name,
+    frName: name,
+    deName: name,
+    esName: name,
+    style: null,
+    imagePath: "",
+  });
+  const slot = (exerciseId: number) => ({
+    exerciseId,
+    baseTarget: { type: "reps", min: 10, max: 10 },
+  });
+
+  beforeEach(() => {
+    mockParams.id = "7";
+    db().setQuestExercises.mockClear();
+    db().listExercises.mockResolvedValue([exercise(1, "Squat"), exercise(2, "Push-up")]);
+    db().getQuestTemplateById.mockResolvedValue({
+      id: 7,
+      enTitle: "Porch forge",
+      frTitle: "Porch forge",
+      enDescription: "",
+      frDescription: "",
+      rounds: 1,
+      restSeconds: 30,
+      roundRestSeconds: null,
+      imagePath: null,
+      exercises: [slot(1), slot(2)],
+    });
+  });
+
+  afterEach(() => {
+    delete mockParams.id;
+    db().listExercises.mockResolvedValue([]);
+  });
+
+  it("moving the second one up saves them the other way round", async () => {
+    const editor = await mountEditor();
+    await editor.findByText("1. Squat");
+
+    // The first one cannot go up, the last one cannot go down.
+    const [firstUp, secondUp] = editor.getAllByLabelText("quests.editor_exercise_up");
+    const downs = editor.getAllByLabelText("quests.editor_exercise_down");
+    expect(firstUp).toBeDisabled();
+    expect(downs[downs.length - 1]).toBeDisabled();
+    assert(secondUp);
+    await act(async () => {
+      await fireEvent.press(secondUp);
+    });
+    expect(editor.getByText("1. Push-up")).toBeTruthy();
+
+    await act(async () => {
+      await fireEvent.press(editor.getByTestId("quest-save"));
+    });
+
+    expect(db().setQuestExercises).toHaveBeenCalledWith(7, [
+      expect.objectContaining({ exerciseId: 2 }),
+      expect.objectContaining({ exerciseId: 1 }),
+    ]);
   });
 });

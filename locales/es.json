@@ -420,7 +420,9 @@
     "gps_off": "GPS: no",
     "gps_distance_note": "Sin GPS, un objetivo de distancia no se puede medir.",
     "gps_allow_location": "Permitir la ubicación",
-    "go_without_gps": "Salir sin GPS"
+    "go_without_gps": "Salir sin GPS",
+    "editor_exercise_up": "Subir el ejercicio {{n}}",
+    "editor_exercise_down": "Bajar el ejercicio {{n}}"
   },
   "adventures": {
     "editor_saved": "Aventura guardada",

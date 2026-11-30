@@ -19,7 +19,6 @@ import {
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Separator, Text, XStack, YStack } from "tamagui";
 import { AppButton, AppIconButton } from "@/components/common/AppButton";
-import { Button } from "@/components/common/Button";
 import { Card } from "@/components/common/Card";
 import { Chip } from "@/components/common/Chip";
 import { ConfirmDialog } from "@/components/common/ConfirmDialog";
@@ -29,7 +28,7 @@ import { StatusBand } from "@/components/common/StatusBand";
 import { Stepper } from "@/components/common/Stepper";
 import { useToast } from "@/components/common/Toast";
 import { leavesWithoutAsking, useTabLeaveGuard } from "@/components/common/useTabLeaveGuard";
-import { ChevronLeft, Plus, Trash2, X } from "@/components/icons";
+import { ChevronDown, ChevronLeft, ChevronUp, Plus, Trash2, X } from "@/components/icons";
 import { ExercisePickerSheet } from "@/components/quests/ExercisePickerSheet";
 import { getExerciseThumb, getQuestAsset, QUEST_ASSETS } from "@/constants/assetMap";
 import {
@@ -358,6 +357,19 @@ export function QuestEditor({ returnOnSave = false }: { returnOnSave?: boolean }
     setPicked((prev) => prev.filter((p) => p.uid !== uid));
   }, []);
 
+  // The order is the session's order: `setQuestExercises` writes `sortOrder` from this array.
+  const moveExercise = (index: number, direction: -1 | 1) =>
+    setPicked((prev) => {
+      const to = index + direction;
+      const a = prev[index];
+      const b = prev[to];
+      if (!a || !b) return prev;
+      const next = [...prev];
+      next[index] = b;
+      next[to] = a;
+      return next;
+    });
+
   const patchExercise = useCallback((uid: number, patch: Partial<PickedExercise>) => {
     setPicked((prev) => prev.map((p) => (p.uid === uid ? { ...p, ...patch } : p)));
   }, []);
@@ -675,15 +687,34 @@ export function QuestEditor({ returnOnSave = false }: { returnOnSave?: boolean }
                       <Text flex={1} fontWeight="700" fontSize={16} color="text">
                         {i + 1}. {exerciseName(exercise)}
                       </Text>
-                      <Button
-                        size="2"
-                        circular
-                        hitSlop={12}
-                        icon={<X size={14} />}
+                    </XStack>
+
+                    {/* A row of their own, as in the adventure editor: beside the title, three
+                      44 dp buttons left it one word at 130%. */}
+                    <XStack gap="1" justify="flex-end">
+                      <AppIconButton
+                        disabled={i === 0}
+                        onPress={() => moveExercise(i, -1)}
+                        accessibilityRole="button"
+                        accessibilityLabel={t("quests.editor_exercise_up", { n: i + 1 })}
+                      >
+                        <ChevronUp size={18} color="text" />
+                      </AppIconButton>
+                      <AppIconButton
+                        disabled={i === picked.length - 1}
+                        onPress={() => moveExercise(i, 1)}
+                        accessibilityRole="button"
+                        accessibilityLabel={t("quests.editor_exercise_down", { n: i + 1 })}
+                      >
+                        <ChevronDown size={18} color="text" />
+                      </AppIconButton>
+                      <AppIconButton
+                        onPress={() => removeExercise(p.uid)}
                         accessibilityRole="button"
                         accessibilityLabel={t("quests.editor_remove")}
-                        onPress={() => removeExercise(p.uid)}
-                      />
+                      >
+                        <X size={18} color="text" />
+                      </AppIconButton>
                     </XStack>
 
                     <XStack gap="2">

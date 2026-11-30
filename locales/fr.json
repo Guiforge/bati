@@ -1113,7 +1113,9 @@
     "gps_off": "GPS : non",
     "gps_distance_note": "Sans GPS, un objectif de distance ne se mesure pas.",
     "gps_allow_location": "Autoriser la position",
-    "go_without_gps": "Sortir sans GPS"
+    "go_without_gps": "Sortir sans GPS",
+    "editor_exercise_up": "Monter l'exercice {{n}}",
+    "editor_exercise_down": "Descendre l'exercice {{n}}"
   },
   "recovery": {
     "description": "Une séance s'est arrêtée en cours de route.",

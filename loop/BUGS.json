@@ -501,12 +501,13 @@
     "evidence": "loop/renders/round-0/t4-jour-open.png windmill (110,800), tower (1010,1000)",
     "lens": "composition",
     "effort": "S",
-    "status": "researching",
+    "status": "parked",
     "fix_plan": "",
     "sources": [],
     "commit": "",
     "cause": "Outer buildings keep their final positions while the road network and cluster have not grown to them",
-    "round": 5
+    "round": 5,
+    "parked_reason": "roads read from the painted ground layers; new street cells stay invisible without repainting the ground (loop/research/R1-COMP-08.md)"
   },
   {
     "id": "R1-COMP-09",
@@ -695,12 +696,13 @@
     "evidence": "/home/guiforge/Documents/code/bati-engine/loop/renders/round-0/t3-jour-open.png region x170-320 y1660-1720 and x900-1010 y1650-1700; t12-jour-open.png region x680-780 y1050-1130",
     "lens": "glitches",
     "effort": "S",
-    "status": "researching",
+    "status": "parked",
     "fix_plan": "",
     "sources": [],
     "commit": "",
     "cause": "Path sprites cut at the footprint end with no fade",
-    "round": 5
+    "round": 5,
+    "parked_reason": "roads read from the painted ground layers; new street cells stay invisible without repainting the ground (loop/research/R1-GLI-08.md)"
   },
   {
     "id": "R1-GLI-09",

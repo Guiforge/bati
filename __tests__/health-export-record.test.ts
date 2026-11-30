@@ -19,6 +19,7 @@ function session(overrides: Partial<ExportSession> = {}): ExportSession {
     tzOffsetMin: 60,
     outing: null,
     distanceM: null,
+    distanceTyped: false,
     route: null,
     sets: [
       { enName: "Squat", seed: true, name: "Squat", type: "reps", value: 15, sides: 1, at: at(60) },

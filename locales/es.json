@@ -3440,10 +3440,17 @@
     "history_question_body": "Las sesiones que ya están en tu diario también se envían, las más recientes primero. Puedes hacerlo más tarde desde esta pantalla.",
     "history_yes": "Sí, enviarlas",
     "history_later": "Ahora no",
-    "failed_one": "{{count}} sesión rechazada por Health Connect",
-    "failed_many": "{{count}} sesiones rechazadas por Health Connect",
-    "failed_other": "{{count}} sesiones rechazadas por Health Connect",
+    "failed_one": "{{count}} sesión rechazada por Health Connect. Bati lo vuelve a intentar tras su próxima actualización.",
+    "failed_many": "{{count}} sesiones rechazadas por Health Connect. Bati lo vuelve a intentar tras su próxima actualización.",
+    "failed_other": "{{count}} sesiones rechazadas por Health Connect. Bati lo vuelve a intentar tras su próxima actualización.",
     "detail_sent": "Enviada a Health Connect",
-    "detail_waiting": "Esperando el envío a Health Connect"
+    "detail_waiting": "Esperando el envío a Health Connect",
+    "install": "Instalar o actualizar Health Connect",
+    "sent_one": "{{count}} sesión en Health Connect",
+    "sent_many": "{{count}} sesiones en Health Connect",
+    "sent_other": "{{count}} sesiones en Health Connect",
+    "status": "{{sent}}, {{waiting}}",
+    "sends_label": "Qué envía Bati",
+    "sends": "El nombre de cada sesión, su inicio y su fin, y las repeticiones o los segundos de cada movimiento. En caminatas, carreras y salidas en bici, la distancia, y la ruta si lo permites. Una sesión anotada después se queda en Bati. Ni calorías ni frecuencia cardiaca: Bati no conoce tu peso ni tu pulso."
   }
 }

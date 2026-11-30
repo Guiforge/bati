@@ -203,19 +203,29 @@ private fun recordsOf(json: JSONObject): List<Record> {
       endTime = session.endTime,
       endZoneOffset = session.endZoneOffset,
       distance = Length.meters(distance.getDouble("meters")),
-      metadata = metadataOf(distance.getString("id"), json.getLong("version")),
+      metadata =
+        metadataOf(
+          distance.getString("id"),
+          json.getLong("version"),
+          manual = distance.optBoolean("manual", false),
+        ),
     ),
   )
 }
 
+/** A distance the hero typed is a manual entry; everything else the phone measured. */
 private fun metadataOf(
   clientRecordId: String,
   version: Long,
-) = Metadata.activelyRecorded(
-  device = Device(type = Device.TYPE_PHONE),
-  clientRecordId = clientRecordId,
-  clientRecordVersion = version,
-)
+  manual: Boolean = false,
+): Metadata {
+  val device = Device(type = Device.TYPE_PHONE)
+  return if (manual) {
+    Metadata.manualEntry(clientRecordId = clientRecordId, clientRecordVersion = version, device = device)
+  } else {
+    Metadata.activelyRecorded(device = device, clientRecordId = clientRecordId, clientRecordVersion = version)
+  }
+}
 
 /** Time and position only: no altitude, no accuracy, no speed. */
 private fun routeOf(json: JSONObject): ExerciseRoute? {

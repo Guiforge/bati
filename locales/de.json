@@ -3312,9 +3312,15 @@
     "history_question_body": "Die Einheiten, die schon in deinem Journal stehen, gehen mit, die neuesten zuerst. Du kannst es auch später auf diesem Bildschirm tun.",
     "history_yes": "Ja, senden",
     "history_later": "Jetzt nicht",
-    "failed_one": "{{count}} Einheit von Health Connect abgelehnt",
-    "failed_other": "{{count}} Einheiten von Health Connect abgelehnt",
+    "failed_one": "{{count}} Einheit von Health Connect abgelehnt. Bati versucht es nach dem nächsten Update erneut.",
+    "failed_other": "{{count}} Einheiten von Health Connect abgelehnt. Bati versucht es nach dem nächsten Update erneut.",
     "detail_sent": "An Health Connect gesendet",
-    "detail_waiting": "Wartet auf das Senden an Health Connect"
+    "detail_waiting": "Wartet auf das Senden an Health Connect",
+    "install": "Health Connect installieren oder aktualisieren",
+    "sent_one": "{{count}} Einheit in Health Connect",
+    "sent_other": "{{count}} Einheiten in Health Connect",
+    "status": "{{sent}}, {{waiting}}",
+    "sends_label": "Was Bati sendet",
+    "sends": "Name, Beginn und Ende jeder Einheit und die Wiederholungen oder Sekunden jeder Übung. Bei Spaziergängen, Läufen und Radtouren die Strecke und, wenn du es erlaubst, die Route. Eine nachträglich eingetragene Einheit bleibt in Bati. Keine Kalorien und keine Herzfrequenz: Bati kennt weder dein Gewicht noch deinen Puls."
   }
 }

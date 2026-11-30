@@ -5,6 +5,7 @@ import { AppState, ScrollView as RNScrollView } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Text, XStack, YStack } from "tamagui";
 import { ConfirmDialog } from "@/components/common/ConfirmDialog";
+import { RuleDisclosure } from "@/components/common/RuleDisclosure";
 import { ScreenBackButton } from "@/components/common/ScreenBackButton";
 import { Activity } from "@/components/icons";
 import { HealthExportOptions } from "@/components/settings/HealthExportOptions";
@@ -194,6 +195,16 @@ export default function HealthDataScreen({ port = nativeHealth }: { port?: Healt
           <Text fontSize="3" color="textSecondary" px="3">
             {t("healthExport.off_keeps")}
           </Text>
+
+          {/* Last: below the fold at 130 % it is explanation, never a control (#233 asked for
+              calories because nothing here said what goes). */}
+          <YStack px="3">
+            <RuleDisclosure
+              testID="health-export-sends"
+              label={t("healthExport.sends_label")}
+              text={t("healthExport.sends")}
+            />
+          </YStack>
         </RNScrollView>
       )}
 

@@ -42,6 +42,7 @@ function workout(uuid: string, performedAt: Date, tzOffsetMin: number, overrides
     tzOffsetMin,
     outing: null,
     distanceM: null,
+    distanceTyped: false,
     route: null,
     sets: [
       set("Squat", "Squat", plus(performedAt, 90), 15),
@@ -78,6 +79,7 @@ function outing(
     sets: [],
     outing: kind,
     distanceM: 5120,
+    distanceTyped: false,
     route: null,
     ...overrides,
   };
@@ -97,6 +99,11 @@ const fixtures: Record<string, ExportSession> = {
   "a run": outing("0193-run", "run", morning),
   "a bike ride": outing("0193-ride", "ride", morning, { distanceM: 18_400, durationSeconds: 3600 }),
   "a walk": outing("0193-walk", "walk", morning, { distanceM: 2300 }),
+  // GPS failed and the hero typed the distance (`byHand = 'distance'`): a manual entry.
+  "a run with a typed distance": outing("0193-typed", "run", morning, {
+    distanceM: 4000,
+    distanceTyped: true,
+  }),
   "a run with its route": outing("0193-route", "run", morning, {
     durationSeconds: 120,
     // Two fixes outside the session: before the start and at the very end. Neither may go.
@@ -185,8 +192,17 @@ describe("what Bati sends", () => {
   });
 
   test("the distance record's id is the session's, so it updates and deletes with it", () => {
-    expect(payloads["a run"]?.distance).toEqual({ id: "bati-0193-run-distance", meters: 5120 });
+    expect(payloads["a run"]?.distance).toEqual({
+      id: "bati-0193-run-distance",
+      meters: 5120,
+      manual: false,
+    });
     expect(payloads["an outing with no GPS points"]?.distance).toBeNull();
+  });
+
+  test("a distance the hero typed is a manual entry, a measured one is not", () => {
+    expect(payloads["a run with a typed distance"]?.distance?.manual).toBe(true);
+    expect(payloads["a run"]?.distance?.manual).toBe(false);
   });
 
   test("a date is never changed: start, end and offset are the journal's", () => {

@@ -41,9 +41,11 @@ export function syncHealthConnectQuietly(port: HealthPort = nativeHealth): void 
  * and whenever the app comes back or goes away. The cold start is the caller's, and covers what a
  * merge or a restore changed (both end in a reload). Going away catches a deletion or a correction
  * made while the app was open, before the hero opens the app that reads them.
+ *
+ * Listens even where Health Connect is absent: the hero can install it from Settings and come
+ * back, and `syncHealthConnectQuietly` asks again each time.
  */
 export function keepHealthExportInStep(port: HealthPort = nativeHealth): { remove(): void } {
-  if (!port.available()) return { remove: () => undefined };
   let timer: ReturnType<typeof setTimeout> | null = null;
   const unsubscribe = useSessionStore.subscribe(
     (s) => s.savedResult,

@@ -63,7 +63,8 @@
     "segments": [],
     "distance": {
       "id": "bati-0193-run-distance",
-      "meters": 5120
+      "meters": 5120,
+      "manual": false
     },
     "route": null
   },
@@ -79,7 +80,8 @@
     "segments": [],
     "distance": {
       "id": "bati-0193-ride-distance",
-      "meters": 18400
+      "meters": 18400,
+      "manual": false
     },
     "route": null
   },
@@ -95,7 +97,25 @@
     "segments": [],
     "distance": {
       "id": "bati-0193-walk-distance",
-      "meters": 2300
+      "meters": 2300,
+      "manual": false
+    },
+    "route": null
+  },
+  "a run with a typed distance": {
+    "id": "bati-0193-typed",
+    "version": 0,
+    "exerciseType": 56,
+    "title": "La Course du Messager",
+    "notes": null,
+    "start": 1794466800000,
+    "end": 1794468600000,
+    "offsetMinutes": 60,
+    "segments": [],
+    "distance": {
+      "id": "bati-0193-typed-distance",
+      "meters": 4000,
+      "manual": true
     },
     "route": null
   },
@@ -111,7 +131,8 @@
     "segments": [],
     "distance": {
       "id": "bati-0193-route-distance",
-      "meters": 5120
+      "meters": 5120,
+      "manual": false
     },
     "route": [
       {
@@ -158,7 +179,8 @@
     "segments": [],
     "distance": {
       "id": "bati-0193-pauses-distance",
-      "meters": 260
+      "meters": 260,
+      "manual": false
     },
     "route": [
       {

@@ -70,6 +70,7 @@ type Details = Omit<Extract<HealthExportState, { kind: "on" }>, "kind">;
 function details(overrides: Partial<Details> = {}): Details {
   return {
     pending: 0,
+    sent: 0,
     failed: 0,
     route: false,
     history: { running: false, done: 0, total: 0, left: 0 },
@@ -94,6 +95,44 @@ test("on, with sessions waiting: the count is said here and nowhere else", async
   await mount({ kind: "on", ...details({ pending: 2 }) });
   expect((await theSwitch()).props["aria-checked"]).toBe(true);
   expect(screen.getByText("2 sessions waiting")).toBeTruthy();
+});
+
+test("on: what Health Connect holds and what still waits, in one line", async () => {
+  await mount({ kind: "on", ...details({ sent: 12, pending: 1 }) });
+  await theSwitch();
+  expect(screen.getByTestId("health-export-pending").props.children).toBe(
+    "12 sessions in Health Connect, 1 session waiting",
+  );
+});
+
+test("on, everything sent: the line says how many, never a warning", async () => {
+  await mount({ kind: "on", ...details({ sent: 1 }) });
+  expect(await screen.findByText("1 session in Health Connect")).toBeTruthy();
+});
+
+test("on, nothing sent and nothing waiting: no line", async () => {
+  await mount({ kind: "on", ...details() });
+  await theSwitch();
+  expect(screen.queryByTestId("health-export-pending")).toBeNull();
+});
+
+test("refused sessions: the line says Bati tries again after an update", async () => {
+  await mount({ kind: "on", ...details({ sent: 3, failed: 2 }) });
+  expect(
+    await screen.findByText(
+      "2 sessions refused by Health Connect. Bati tries again after its next update.",
+    ),
+  ).toBeTruthy();
+});
+
+test("what Bati sends, one tap away, says why there are no calories", async () => {
+  await mount({ kind: "off" });
+  await theSwitch();
+  expect(screen.queryByTestId("health-export-sends")).toBeNull();
+  await fireEvent.press(screen.getByTestId("health-export-sends-link"));
+  expect(screen.getByTestId("health-export-sends").props.children).toMatch(
+    /No calories or heart rate: Bati knows neither your weight nor your pulse/,
+  );
 });
 
 test("permission taken back in Android: off, with a line, and what waits is still counted", async () => {
@@ -210,11 +249,6 @@ test("nothing left to send: no row", async () => {
   });
   await theSwitch();
   expect(screen.queryByTestId("health-export-history")).toBeNull();
-});
-
-test("refused entries are counted, without blame", async () => {
-  await mount({ kind: "on", ...details({ failed: 2 }) });
-  expect(await screen.findByText("2 sessions refused by Health Connect")).toBeTruthy();
 });
 
 test("switched on: the past sessions question, when the pipeline says to ask", async () => {

@@ -7,7 +7,10 @@ export type { HealthRecord };
  * that keeps records by client id the way Health Connect does.
  */
 export type HealthPort = {
-  /** Health Connect is on this phone and ready. False hides the whole setting. */
+  /**
+   * Health Connect is on this phone and ready. False hides the whole setting, except where it can
+   * be installed or updated (`healthConnectNeedsProvider`), which Settings offers instead.
+   */
   available(): boolean;
   /** Writing exercise sessions and distance, the two the main switch asks for together. */
   hasPermission(): Promise<boolean>;

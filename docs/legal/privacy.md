@@ -6,7 +6,7 @@ head_title: "Privacy policy for Bati"
 description: "Bati collects nothing about you. No account, no server of ours, no analytics. Offline first, with three exceptions, all off by default: the map, which tells a tile host roughly where you go, a daily question to GitHub about a newer version, and device sync, which sends your history encrypted to a server you choose."
 type: legal
 status: active
-updated: 2026-11-12
+updated: 2026-11-30
 permalink: /privacy/
 related: [../planning/roadmap.md]
 ---
@@ -42,7 +42,7 @@ francés: **contact@getbati.app**
 
 # Privacy Policy for Bati
 
-**Last updated: 12 November 2026**
+**Last updated: 30 November 2026**
 
 Bati is an offline-first training app. It has no account, no server of its own, and no analytics.
 This page exists because both app stores require a privacy policy URL, and because the short
@@ -301,8 +301,9 @@ read these records; which ones is your choice, in Health Connect. Bati asks for 
 all of them to write: exercise sessions and distance when you turn the switch on, exercise routes
 only when you turn the route on. It reads nothing from Health Connect: no heart rate, no steps, no
 weight, no calories, no elevation, no speed. Turning it off stops the writing; what is already
-written stays in Health Connect, where you can delete it. On a phone without Health Connect the
-setting does not appear.
+written stays in Health Connect, where you can delete it. On a phone where Health Connect can be
+installed or updated (Android 9 to 13), the setting is a link to its page in the app store; where
+it cannot, the setting does not appear.
 
 ## Crash reports
 
@@ -369,7 +370,7 @@ Questions about this policy, and anything else (a bug, an idea, a feature you wi
 
 # Politique de confidentialité de Bati
 
-**Dernière mise à jour : 12 novembre 2026**
+**Dernière mise à jour : 30 novembre 2026**
 
 Bati est une application d'entraînement hors ligne d'abord. Pas de compte, pas de serveur à nous,
 pas d'analytics. Cette page existe parce que les deux stores exigent une URL de politique de
@@ -660,8 +661,9 @@ vous qui le choisissez, dans Connexion Santé. Bati demande trois autorisations,
 les séances d'exercice et la distance quand vous activez l'option, les parcours seulement quand vous
 activez le parcours. Bati ne lit rien dans Connexion Santé : ni fréquence cardiaque, ni pas, ni
 poids, ni calories, ni dénivelé, ni vitesse. Désactiver l'option arrête l'écriture ; ce qui est déjà
-écrit reste dans Connexion Santé, où vous pouvez le supprimer. Sur un téléphone sans Connexion
-Santé, le réglage n'apparaît pas.
+écrit reste dans Connexion Santé, où vous pouvez le supprimer. Sur un téléphone où Connexion Santé
+peut être installée ou mise à jour (Android 9 à 13), le réglage est un lien vers sa page dans la
+boutique d'applications ; là où elle ne peut pas l'être, le réglage n'apparaît pas.
 
 ## Rapports de crash
 

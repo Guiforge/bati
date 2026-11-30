@@ -69,6 +69,20 @@ test("available only when the provider is ready, never when it must be installed
   expect(port.available()).toBe(false);
 });
 
+test("Health Connect to install or update reads as such, and only then", () => {
+  mockNative = native(true);
+  let needsProvider = () => false;
+  jest.isolateModules(() => {
+    needsProvider = (require("@/modules/bati-health") as typeof import("@/modules/bati-health"))
+      .healthConnectNeedsProvider;
+  });
+  expect(needsProvider()).toBe(false);
+  mockNative.sdkStatus?.mockReturnValue(2);
+  expect(needsProvider()).toBe(true);
+  mockNative.sdkStatus?.mockReturnValue(1);
+  expect(needsProvider()).toBe(false);
+});
+
 test("the answer is read once the app is back from Health Connect's screen", async () => {
   const fake = native(true);
   mockNative = fake;
@@ -119,7 +133,7 @@ test("a record crosses as JSON, deletions by client id, and the settings link op
     offsetMinutes: 60,
     segments: [],
     exerciseType: 79,
-    distance: { id: "bati-u-distance", meters: 4200 },
+    distance: { id: "bati-u-distance", meters: 4200, manual: false },
     route: [{ t: 1, lat: 48.85, lon: 2.35 }],
   };
 

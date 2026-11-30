@@ -3117,8 +3117,13 @@
     "history_question_body": "日志里已有的训练也会发送，最新的在前。你也可以稍后在这个页面发送。",
     "history_yes": "好，发送",
     "history_later": "暂不",
-    "failed_other": "{{count}} 次训练被 Health Connect 拒绝",
+    "failed_other": "{{count}} 次训练被 Health Connect 拒绝。Bati 会在下次更新后重试。",
     "detail_sent": "已发送到 Health Connect",
-    "detail_waiting": "等待发送到 Health Connect"
+    "detail_waiting": "等待发送到 Health Connect",
+    "install": "安装或更新 Health Connect",
+    "sent_other": "{{count}} 次训练已在 Health Connect 中",
+    "status": "{{sent}}，{{waiting}}",
+    "sends_label": "Bati 发送的内容",
+    "sends": "每次训练的名称、开始和结束时间，以及每个动作的次数或秒数。散步、跑步和骑行还包括距离，如果你允许，也包括路线。事后补记的训练只留在 Bati 中。不发送卡路里和心率：Bati 不知道你的体重和脉搏。"
   }
 }

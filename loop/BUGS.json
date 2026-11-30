@@ -1061,14 +1061,15 @@
     "evidence": "The lamp posts along the road keep their daytime colour and cast no pool, while the village is washed with amber from other sources. Light logic is broken both ways: ART-01 has pools without source, here are sources without pools.",
     "lens": "ART CONSISTENCY",
     "effort": "S",
-    "status": "open",
+    "status": "parked",
     "fix_plan": "",
     "sources": [],
     "commit": "fd6c6d085",
     "cause": "Lantern props have no emitter entry in the night light list (LIGHT-KNOBS), only fires and windows do.",
     "round": 2,
-    "verified": "round-2 blind verifier: not fixed (in place, too weak to see)",
-    "retry": "retry R3: full PAINTED_LAMP strength (r 44, p 0.6) for placed lanterns"
+    "verified": "round-3 verifier: retry still too weak to see (lamps +6/255; fringes under 1)",
+    "retry": "retry R3: full PAINTED_LAMP strength (r 44, p 0.6) for placed lanterns",
+    "parked_reason": "two attempts failed; changes kept (no regression); real cause not found"
   },
   {
     "id": "R2-ART-03",
@@ -1313,14 +1314,15 @@
     "evidence": "loop/renders/round-1/t5-nuit-z267.png: x466-521 y1539-1629 (well pad left edge) and x61-251 y2239-2329 (fountain base); t11-nuit-z267.png: x851-921 y2049-2199",
     "lens": "RENDERING GLITCHES",
     "effort": "S",
-    "status": "open",
+    "status": "parked",
     "fix_plan": "",
     "sources": [],
     "commit": "cb68285e1",
     "cause": "Day pad cutout has a light matte fringe that the night grade lifts instead of darkening, so the halo reads brighter than the ground (night counterpart of R1-ART-02)",
     "round": 2,
-    "verified": "round-2 blind verifier: not fixed (in place, too weak to see)",
-    "retry": "retry R3: research option 3, darken the RGB of faded plate-edge pixels toward the night ground tone"
+    "verified": "round-3 verifier: retry still too weak to see (lamps +6/255; fringes under 1)",
+    "retry": "retry R3: research option 3, darken the RGB of faded plate-edge pixels toward the night ground tone",
+    "parked_reason": "two attempts failed; changes kept (no regression); real cause not found"
   },
   {
     "id": "R2-GLI-04",
@@ -1572,13 +1574,14 @@
     "evidence": "t5/t6-jour-z175 render ~(340-540,20-420): pole base lands on corn, lower flag overlaps cottage thatch ridge and corn; two flags on one pole read as a placement error",
     "lens": "composition",
     "effort": "S",
-    "status": "researching",
+    "status": "parked",
     "fix_plan": "",
     "sources": [],
     "commit": "",
     "cause": "Flag prop anchored to barn pad but drawn across the neighbour cottage pad",
     "needs_paint": "false",
-    "round": 3
+    "round": 3,
+    "parked_reason": "owner question in loop/PARKING.md"
   },
   {
     "id": "R3-CA-03",
@@ -1638,13 +1641,14 @@
     "evidence": "t8-jour-z267 render ~(2440-2580,2480-2600): pale yellow capsule above grass; t8-jour-z175 ~(2940-2980,3720-3760): blue cube prop",
     "lens": "art consistency",
     "effort": "S",
-    "status": "researching",
+    "status": "reverted",
     "fix_plan": "",
     "sources": [],
-    "commit": "",
+    "commit": "2384b8167 reverted by c3e15ab44",
     "cause": "Rank-8 prop sprites are placed off their pad",
     "needs_paint": "false",
-    "round": 3
+    "round": 3,
+    "verified": "round-3 verifier: worse, the cob now floats over the barn wall"
   },
   {
     "id": "R3-CA-07",
@@ -1671,13 +1675,14 @@
     "evidence": "t6-jour-z175 render ~(260-340,4080-4220): crenellated stone overlaps basin rim and badge dots",
     "lens": "composition",
     "effort": "S",
-    "status": "researching",
+    "status": "parked",
     "fix_plan": "",
     "sources": [],
     "commit": "",
     "cause": "Wall run too close to fountain pad",
     "needs_paint": "false",
-    "round": 3
+    "round": 3,
+    "parked_reason": "owner question in loop/PARKING.md"
   },
   {
     "id": "R3-GPC-01",
@@ -1754,13 +1759,14 @@
     "evidence": "Two figures with identical pose, hood and face stand within 200 px of each other, plus the same dark seated figure elsewhere; reads as copy-paste tiling.",
     "lens": "glitch",
     "effort": "S",
-    "status": "researching",
+    "status": "parked",
     "fix_plan": "",
     "sources": [],
     "commit": "",
     "cause": "Actor variant pick falls on the same sprite for adjacent spawn slots; vary by seed or pose without new paint",
     "needs_paint": "false",
-    "round": 3
+    "round": 3,
+    "parked_reason": "owner question in loop/PARKING.md"
   },
   {
     "id": "R3-GPC-06",

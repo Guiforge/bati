@@ -1,0 +1,25 @@
+{
+  "verdicts": {
+    "R2-ART-02": {
+      "verdict": "not fixed",
+      "evidence": "/home/guiforge/.cache/tmp/claude-1000/-home-guiforge-Documents-code-bati-engine/a970a3a7-7baf-4ec4-a554-d9df878fce33/scratchpad/loop-r3/verify/lamp1.png, /home/guiforge/.cache/tmp/claude-1000/-home-guiforge-Documents-code-bati-engine/a970a3a7-7baf-4ec4-a554-d9df878fce33/scratchpad/loop-r3/verify/lamp2.png, /home/guiforge/.cache/tmp/claude-1000/-home-guiforge-Documents-code-bati-engine/a970a3a7-7baf-4ec4-a554-d9df878fce33/scratchpad/loop-r3/verify/sbs_t12-nuit-open.png",
+      "note": "Lamp crop mean luma 60.0->65.9 and 43.9->49.3 (+6), whole t12 frame +0.4. Pool is a faint amber lift around the post, same as before; a player would not notice a change. Not clearly visible."
+    },
+    "R2-GLI-03": {
+      "verdict": "not fixed",
+      "evidence": "/home/guiforge/.cache/tmp/claude-1000/-home-guiforge-Documents-code-bati-engine/a970a3a7-7baf-4ec4-a554-d9df878fce33/scratchpad/loop-r3/verify/gli_t11.png, /home/guiforge/.cache/tmp/claude-1000/-home-guiforge-Documents-code-bati-engine/a970a3a7-7baf-4ec4-a554-d9df878fce33/scratchpad/loop-r3/verify/gli_t5well.png, /home/guiforge/.cache/tmp/claude-1000/-home-guiforge-Documents-code-bati-engine/a970a3a7-7baf-4ec4-a554-d9df878fce33/scratchpad/loop-r3/verify/gli_t5fount.png",
+      "note": "Ragged pale rim left of the t11 plaza pad still clearly visible, only marginally dimmer; crop means move by under 1 luma. Slight reduction at best."
+    },
+    "R3-CA-06": {
+      "verdict": "not fixed",
+      "evidence": "/home/guiforge/.cache/tmp/claude-1000/-home-guiforge-Documents-code-bati-engine/a970a3a7-7baf-4ec4-a554-d9df878fce33/scratchpad/loop-r3/verify/cob_z267.png, /home/guiforge/.cache/tmp/claude-1000/-home-guiforge-Documents-code-bati-engine/a970a3a7-7baf-4ec4-a554-d9df878fce33/scratchpad/loop-r3/verify/cob_z175.png, /home/guiforge/.cache/tmp/claude-1000/-home-guiforge-Documents-code-bati-engine/a970a3a7-7baf-4ec4-a554-d9df878fce33/scratchpad/loop-r3/verify/cob_open.png, /home/guiforge/.cache/tmp/claude-1000/-home-guiforge-Documents-code-bati-engine/a970a3a7-7baf-4ec4-a554-d9df878fce33/scratchpad/loop-r3/verify/sbs_t8-jour-z267.png",
+      "note": "Cob moved from the grass left of the archery range to the farm, but now floats above the farm barn wall and ladder on a sled/shadow plate, overlapping the building, not on the ground. Arguably worse placement (occludes barn)."
+    }
+  },
+  "regressions": [
+    "Night t1-t10 frames show 0.03-0.18% of pixels changed, mean luma -0.05 to -0.4 (slight darkening, mostly invisible); no dark halos or washed glows seen in side-by-sides.",
+    "t11/t12 night: mean luma +0.2 to +0.4, lamp lift only; no glow without a lantern seen.",
+    "t8-jour: cob prop now overlaps the farm barn (z267 and z175), new visual defect.",
+    "All 36 day frames except t8 are pixel-identical."
+  ]
+}

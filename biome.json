@@ -1,7 +1,7 @@
 {
   "$schema": "https://biomejs.dev/schemas/2.6.8/schema.json",
   "files": {
-    "maxSize": 2097152,
+    "maxSize": 4194304,
     "ignoreUnknown": false,
     "includes": [
       "**",

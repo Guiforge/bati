@@ -162,7 +162,7 @@ describe("partBoxes: png's body, parts and effect sheets, each the art contained
   // G8L-10c: 128 and 141 at levels 3 and 6 before the G8L-10/14 layout
   // G8L-18b: the portrait layout with G8L-11b's woods in stands (111, 129, 140, 149, 157 before)
   // G8L-21: its stalls (2, 7), lanterns and monument (10 to 12): 89, 110, 132, 136, 140 before
-  test("the /body keys at levels 1, 3, 6, 9, 12 are 9, 19, 46, 54, 71 (level 9 holds a talking pair whose quiet talker draws nothing, R-24 feet rule; entities with a body image or sheet; the veil, pools and shadows have none)", () => {
+  test("the /body keys at levels 1, 3, 6, 9, 12 are 9, 19, 45, 53, 70 (2026-11-30: the open rampart corner, one wall fewer from 6; level 9 holds a talking pair whose quiet talker draws nothing, R-24 feet rule; entities with a body image or sheet; the veil, pools and shadows have none)", () => {
     const counts = AGREE_LEVELS.map(
       (n) =>
         Object.keys(partBoxes(dayScene(n), "day", content)).filter((id) => id.endsWith("/body"))
@@ -170,7 +170,7 @@ describe("partBoxes: png's body, parts and effect sheets, each the art contained
     );
     // G8L-26: 89, 111, 133 -> 82, 108, 134 at levels 1, 3, 6, final layout
     // 2026-11-29: decor and forest art are not in production (forest FOREST_FROM 13, decor removed by G8L-82, districts parked): the buildings, figures, bridges, walls and terrain tiles
-    expect(counts).toEqual([9, 19, 46, 54, 71]);
+    expect(counts).toEqual([9, 19, 45, 53, 70]);
   });
 
   test("the non-body part keys at levels 1, 3, 6, 9, 12 are 1, 11, 29, 21, 21 (slot parts and effect rest sheets png draws)", () => {

@@ -17,3 +17,23 @@ not a hero's state). The owner's notes, in his order, then what each one points 
 | 10 | The wells seem to do nothing | low | life |
 
 Overall: "c'est super", "ça marche globalement super bien".
+
+## Auditors' findings (env and anim, fresh, on six phone clips)
+
+Clips: levels 1, 6, 12, zoomed in day and night, and zoom 0.6 panned to the edges. Not committed (scratchpad).
+
+| Note | Finding | Cause | Smallest fix | Paint |
+| --- | --- | --- | --- | --- |
+| 1 | Confirmed: the vignette sits where the map opened; beyond the island a band is not tinted | `Ambiance.tsx:48-91` draws on `cover` (opening frame, `VillageMap.tsx:430`, `:455`); the boxShadow stops at `groundArea` | the ambiance layer follows the live camera, boxShadow dropped | no |
+| 2 | Confirmed: 3 to 4 screens of countryside at 0.6 | `camera.ts:59` min of `steps[0]` and fitZoom | floor at 0.8 (tune on phone) | no |
+| 3 | Confirmed: rows 0 and 3 of world tiles are in another hand (top-down canopies) | `camera.ts:50-55`, `:79` clamp the view centre only | clamp the whole view inside the island | no |
+| 4 | Confirmed: inhabitants and working traders are still images | `art.ts:65-70`, `Actor.tsx:215`, `plan.ts:233` | a breathing loop per id; a body/legs rig later | no |
+| 8 | Walkers glide, never mirror, show their face walking away | `gestures.ts:75-86`, `art.ts:114-118`, `walkBack` points at `*_face` | mirror on the walk direction; back views need paint | partly |
+| new | Hens are blockout chevrons, frozen | `hen.json:18`, `hen_barn.json:18` | hide until painted | yes |
+| 9 | Confirmed: the cat never moves (four locks) | `cat.json:36-76`, `plan.ts:485`, `:531`, `Actor.tsx:115` | play actor step frames, tail pose `[2,1,2]` | no |
+| 10 | Water carrier bends slowly (5 s), hidden by the post, no water | `motion.ts:559`, `:653`, `well/building.json:20-40` | impact 0.7 and a splash, hand point in front of the rim | no |
+| 7 | Not in the clips; by code: two blades (one painted in the body), the swinging one drawn under the body | `presets.json:1068-1098` | tool after the body, arc -40/+45; erase the painted blade | yes |
+| 8 | Not seen in the clips; hypothesis: the party sends people onto the fire's cells | `plan.ts:403-467` | check with `png --wave`, then drop those cells | no |
+| new | Figures' foot shadows are hard 25 x 3 dp strokes | `scene/art.ts:34-37` | shorter cast | no |
+| 6 | Stream and fountain jets are still | `Water.tsx` re-exports EntityView | drifting glints, after the rest | no |
+| new | Faint vertical seam at night, zoomed out | unmeasured | re-check after note 1 | ? |

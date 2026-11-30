@@ -16,7 +16,7 @@ import { ROOT } from "./format";
 import { type Emitter, emittersOf, firelightInput, frontEdgeY, layFirelight } from "./night-light";
 import type { Raster } from "./png/draw";
 import { sceneOf } from "./scene-cmd";
-import { LIT_DIR } from "./trophy-light";
+import { LIT_DIR, MOON_RIM, unrimGround } from "./trophy-light";
 
 /** `fade`: G8L-88, the plate's own outline faded out over that many dp (alpha, plate pixels only), so the land under it,
  * graded and lit as the grass round it, shows through: the painted edge stones and the moon's rim on them stood as a
@@ -87,6 +87,12 @@ export function backLine(fp: Entity["footprint"], x: number): number {
 function lightPlate(night: Raster, day: Uint8Array, plate: Plate): void {
   const { pose, footprint } = plate.e;
   const k = night.w / pose.w;
+  // R2-GLI-03: no moon rim on the plate's ground-level pixels, the fade below only lowers their alpha
+  unrimGround(night.data, night.w, (p) => {
+    const y = pose.y + (Math.floor(p / night.w) + 0.5) / k;
+    const x = pose.x + ((p % night.w) + 0.5) / k;
+    return smooth(-PLATE.feather, PLATE.feather, y - groundLine(footprint, x));
+  });
   const lit: Raster = { w: night.w, h: night.h, data: new Uint8Array(night.data) };
   layFirelight(lit, day, pose, k, plate.lights);
   const edge = edgeFade(night, k);
@@ -164,7 +170,12 @@ function plateJobs(): PlateJob[] {
     const { pose, footprint } = plate.e;
     const lights = firelightInput(plate.lights);
     return [
-      { plate, night, day, key: bakeKey("plate", key, n, d, pose, footprint, lights, PLATE) },
+      {
+        plate,
+        night,
+        day,
+        key: bakeKey("plate", key, n, d, pose, footprint, lights, PLATE, MOON_RIM),
+      },
     ];
   });
 }

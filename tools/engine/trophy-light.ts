@@ -295,6 +295,24 @@ function rimShare(
   return add;
 }
 
+/**
+ * R2-GLI-03: takes the moon's rim back off a night painting's pixel `p` (`share` of 0 to 1 of it). The rim lights every
+ * opaque pixel with an empty upper-left neighbour, a pad's ragged painted outline too, and plate-light then fades only
+ * their alpha, so the pale rim stayed as snow-like specks on the dark ground. plate-light calls it on the plate's
+ * ground-level pixels (its groundLine test), before it fades them.
+ */
+export function unrimGround(d: Uint8Array, w: number, share: (p: number) => number): void {
+  const m = measure(d, w);
+  const reach = Math.max(2, Math.round((m.x1 - m.x0) * MOON_RIM.width));
+  const add = rimShare(d, w, reach, MOON_RIM.dir[0], MOON_RIM.dir[1]);
+  const moon = rgbOf(MOON_RIM.token);
+  for (let p = 0; p < add.length; p++) {
+    const a = (add[p] ?? 0) * share(p);
+    if (a > 0)
+      for (let c = 0; c < 3; c++) d[p * 4 + c] = clamp((d[p * 4 + c] ?? 0) - a * (moon[c] ?? 0));
+  }
+}
+
 /** A painted light's highlight kneed at LIGHT_KNEE, then `a` of `moon` added, on the pixel at `i`. */
 function kneeAndRim(d: Uint8Array, i: number, a: number, moon: Rgb): void {
   const l = lum(d[i] ?? 0, d[i + 1] ?? 0, d[i + 2] ?? 0);

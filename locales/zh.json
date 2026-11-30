@@ -328,7 +328,6 @@
     "editor_no_results": "没有匹配的动作。",
     "editor_target": "目标",
     "editor_remove": "移除",
-    "editor_save": "保存任务",
     "editor_incomplete_exercises": "至少添加一个动作。",
     "editor_incomplete_name": "任务需要一个名字。",
     "editor_delete": "删除",
@@ -396,7 +395,8 @@
     "gps_allow_location": "允许定位",
     "go_without_gps": "不带 GPS 出发",
     "editor_exercise_up": "将练习 {{n}} 上移",
-    "editor_exercise_down": "将练习 {{n}} 下移"
+    "editor_exercise_down": "将练习 {{n}} 下移",
+    "editor_delete_quest": "删除这个任务"
   },
   "adventures": {
     "gallery_title": "冒险",
@@ -484,7 +484,6 @@
     "editor_balance_push_streak_other": "连续 {{count}} 个章节只推不拉。中间插一个拉的章节，能让肩膀歇一歇。",
     "editor_outings_no_hit": "户外训练打不到 Boss。加一次力量训练，或者选一条征途。",
     "editor_summary_boss": "Boss：{{name}}",
-    "editor_save": "保存",
     "editor_error": "冒险没能保存，请重试。",
     "editor_frozen": "一场冒险正在进行。在你从冒险页面完成或退出它之前，它的章节和结局保持原样。",
     "editor_retire": "下架这场冒险",
@@ -574,7 +573,6 @@
     "pattern_none": "未设置",
     "seconds_per_rep": "每次秒数",
     "seconds_per_rep_hint": "用于估算一个任务要花多长时间。",
-    "save": "保存",
     "name_required": "给动作起个名字。",
     "save_failed": "动作保存失败。"
   },
@@ -1327,7 +1325,8 @@
     "on": "开",
     "off": "关",
     "list_and": "{{a}}和{{b}}",
-    "file_received": "已收到文件"
+    "file_received": "已收到文件",
+    "save": "保存"
   },
   "splash": {
     "loading": "正在建设你的村庄……"
@@ -2940,7 +2939,6 @@
     "title_new": "新 Boss",
     "title_edit": "编辑 Boss",
     "saved": "Boss 已保存",
-    "save": "保存 Boss",
     "save_failed": "Boss 没能保存，请重试。",
     "name_missing": "给你的 Boss 起个名字。",
     "monster": "它的怪物",

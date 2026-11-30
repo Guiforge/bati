@@ -14,9 +14,11 @@ const mockAdventures = jest.fn();
 const mockExercises = jest.fn();
 const mockBuildings = jest.fn();
 const mockBosses = jest.fn();
+const mockParams: { section?: string } = {};
 
 jest.mock("expo-router", () => ({
   useRouter: () => mockRouter,
+  useLocalSearchParams: () => mockParams,
   useFocusEffect: (cb: () => void) => {
     require("react").useEffect(cb, []);
   },
@@ -79,10 +81,12 @@ const exercise = (id: number, creator: string, retiredAt: Date | null = null) =>
   retiredAt,
   enName: `Move ${id}`,
   frName: `Mouvement ${id}`,
+  imagePath: "assets/images/exercises/squat.webp",
 });
 
 beforeEach(() => {
   jest.clearAllMocks();
+  delete mockParams.section;
   mockQuests.mockResolvedValue([]);
   mockAdventures.mockResolvedValue([]);
   mockExercises.mockResolvedValue([]);
@@ -176,7 +180,9 @@ describe("Forge page", () => {
       exercise(30, "hero"),
       exercise(31, "hero", new Date()),
     ]);
-    mockBosses.mockResolvedValue([1, 2, 3, 4].map((id) => ({ id, name: `Boss ${id}` })));
+    mockBosses.mockResolvedValue(
+      [1, 2, 3, 4].map((id) => ({ id, name: `Boss ${id}`, monster: "fire_dragon" })),
+    );
     await render(wrap(<ForgeScreen />));
     await screen.findByText("Quest 13");
 
@@ -231,11 +237,34 @@ test("inside the building: its painting at the hero's rank, and the smith's line
   getArt.mockRestore();
 });
 
-test("the gallery button says Create and opens the Forge", async () => {
-  await render(wrap(<ForgeButton />));
+test("the gallery button says Create and opens the Forge on its own section", async () => {
+  await render(wrap(<ForgeButton section="exercises" />));
   expect(screen.getByText("Create")).toBeTruthy();
   await fireEvent.press(screen.getByTestId("forge-open"));
-  expect(mockRouter.push).toHaveBeenCalledWith("/forge");
+  expect(mockRouter.push).toHaveBeenCalledWith("/forge?section=exercises");
+});
+
+// Audit 2026-11-20, F4: "Create" on the exercises opened the Forge on the quests.
+test("the section a gallery asks for comes first, the others keep their order", async () => {
+  mockParams.section = "exercises";
+  await render(wrap(<ForgeScreen />));
+  await screen.findByTestId("forge-quests-new");
+
+  const order = ["forge-exercises", "forge-quests", "forge-adventures", "forge-bosses"].map((id) =>
+    JSON.stringify(screen.toJSON()).indexOf(`"testID":"${id}"`),
+  );
+  expect([...order].sort((a, b) => a - b)).toEqual(order);
+});
+
+test("every row has its picture box; a quest with no cover leaves it empty", async () => {
+  mockQuests.mockResolvedValue([{ ...quest(1, "hero"), imagePath: null }]);
+  mockExercises.mockResolvedValue([exercise(2, "hero")]);
+  await render(wrap(<ForgeScreen />));
+
+  await screen.findByTestId("forge-quests-1-thumb");
+  expect(screen.queryByTestId("forge-quests-1-image")).toBeNull();
+  expect(screen.getByTestId("forge-exercises-2-thumb")).toBeTruthy();
+  expect(screen.getByTestId("forge-exercises-2-image")).toBeTruthy();
 });
 
 describe("the village Forge building", () => {

@@ -744,7 +744,7 @@ export default function QuestsGallery() {
             >
               <Dumbbell size={18} color="text" strokeWidth={2.5} />
             </AppIconButton>
-            <ForgeButton />
+            <ForgeButton section="quests" />
           </XStack>
         </XStack>
         {/* The count leaves the title row: beside the catalogue and "Create" it cut the title to

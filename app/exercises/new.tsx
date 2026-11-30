@@ -418,9 +418,9 @@ export default function ExerciseEditor() {
             disabled={saving}
             onPress={handleSave}
             accessibilityRole="button"
-            accessibilityLabel={t("exercise_editor.save")}
+            accessibilityLabel={t("common.save")}
           >
-            {t("exercise_editor.save")}
+            {t("common.save")}
           </AppButton>
         </ScrollView>
       </KeyboardAvoidingView>

@@ -28,7 +28,7 @@ import { StatusBand } from "@/components/common/StatusBand";
 import { Stepper } from "@/components/common/Stepper";
 import { useToast } from "@/components/common/Toast";
 import { leavesWithoutAsking, useTabLeaveGuard } from "@/components/common/useTabLeaveGuard";
-import { ChevronDown, ChevronLeft, ChevronUp, Plus, Trash2, X } from "@/components/icons";
+import { ChevronDown, ChevronLeft, ChevronUp, Plus, X } from "@/components/icons";
 import { ExercisePickerSheet } from "@/components/quests/ExercisePickerSheet";
 import { getExerciseThumb, getQuestAsset, QUEST_ASSETS } from "@/constants/assetMap";
 import {
@@ -553,17 +553,6 @@ export function QuestEditor({ returnOnSave = false }: { returnOnSave?: boolean }
                   {questId == null ? t("quests.editor_new_title") : t("quests.editor_edit_title")}
                 </Text>
               </XStack>
-
-              {questId != null ? (
-                <AppIconButton
-                  onPress={confirmDelete}
-                  disabled={busy}
-                  accessibilityRole="button"
-                  accessibilityLabel={t("quests.editor_delete")}
-                >
-                  <Trash2 size={20} color="danger" strokeWidth={2.5} />
-                </AppIconButton>
-              ) : null}
             </XStack>
 
             {/* The cover leads, as it does in the movement editor: a quest is a card in a gallery
@@ -769,6 +758,22 @@ export function QuestEditor({ returnOnSave = false }: { returnOnSave?: boolean }
               </Text>
             ) : null}
 
+            {/* At the end of the form, in red, as in the boss editor: the header held a bin icon
+              beside the title, the one control there a stray tap could cost a quest. */}
+            {questId != null ? (
+              <Text
+                testID="quest-delete"
+                onPress={busy ? undefined : confirmDelete}
+                minH={44}
+                color="error"
+                fontWeight="700"
+                accessibilityRole="button"
+                accessibilityState={{ disabled: busy }}
+              >
+                {t("quests.editor_delete_quest")}
+              </Text>
+            ) : null}
+
             <ExercisePickerSheet
               exercises={pickable}
               pickedIds={pickedIds}
@@ -810,7 +815,7 @@ export function QuestEditor({ returnOnSave = false }: { returnOnSave?: boolean }
           borderColor="borderStrong"
         >
           <AppButton testID="quest-save" height={56} disabled={busy} onPress={save}>
-            {t("quests.editor_save")}
+            {t("common.save")}
           </AppButton>
         </YStack>
       </KeyboardAvoidingView>

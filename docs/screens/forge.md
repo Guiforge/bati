@@ -3,7 +3,7 @@ title: Forge
 type: screen
 route: /forge
 status: active
-updated: 2026-11-10
+updated: 2026-11-30
 related: [boss-editor.md, quests.md, adventures.md, exercises.md, adventure-editor.md, village.md, ../product/glossary.md]
 sources: [app/forge.tsx, app/pack-share.tsx, components/quests/PackImport.tsx, components/forge/ForgeButton.tsx, components/quests/QuestFileButtons.tsx, components/chorus/VillagerLine.tsx]
 ---
@@ -24,7 +24,11 @@ carries **Enter the forge** and lands here, so the word names one place and not 
 - **Create**, a small outline button with a hammer in the header of the Adventures gallery, the
   Quests gallery and the exercise catalogue. Same word, same place, in all three. It replaced the
   full-width "Write an adventure" row and the two `+` icons, which a hero could not decode or did
-  not find. It sits where the `+` sat, so the title is still what gives way at 130 % text.
+  not find. It sits where the `+` sat, so the title is still what gives way at 130 % text. Each
+  gallery passes its own section (`/forge?section=quests|adventures|exercises`) and the Forge draws
+  that section first, under the smith, the others after it in their usual order. Before, "Create" on
+  the exercises landed on the quests (audit 2026-11-20, F4). Drawing it first rather than scrolling
+  to it: a scroll would wait on the lists' layout, which arrives after the first frame.
 - **Enter the forge** in the village Forge building's sheet, built or not.
 - No tab (the bar is full) and nothing on Home.
 
@@ -40,7 +44,10 @@ only. There is no subtitle: the bubble says it. A warm glow from `rawColors.prim
 of the page before the lists. The header is sized so **New quest** stays above the fold at 130 %
 text on 360x640.
 
-Then one column, never a grid. In this order, the most frequent first:
+Then one column, never a grid. Each row carries a 40 dp picture before its name, the same one the
+pack-share list draws (`rowsOf` in `app/pack-share.tsx`): the quest's cover, the adventure's, the boss's
+own photo or its monster, the movement's. A quest with no cover keeps the empty box, so every row has
+one shape. In this order, the most frequent first:
 
 1. **Your quests**: the last three the hero wrote, "See all" (the Quests gallery, which already
    leads with the hero's own), and **New quest**.

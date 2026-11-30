@@ -73,6 +73,10 @@ do (beside the name they left it one word wide at 130%). The order on screen is 
 rebuilds the `quest_exercises` rows and resets the quest's overrides to its level, so a reordered quest
 cannot carry a swap onto the wrong slot.
 
+Deleting a quest is a red "Delete this quest" link at the end of the form (`quest-delete`), as in the
+boss editor; the header no longer holds a bin beside the title. All four editors (movement, quest,
+adventure, boss) say the same `common.save` on their save button.
+
 ## Receiving a file (`/quest-import`)
 
 One screen for both kinds of file (`app/quest-import.tsx`). It reads the file once and looks at `kind`: a

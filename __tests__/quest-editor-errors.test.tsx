@@ -208,7 +208,7 @@ describe("quest editor, deleting a quest an adventure names", () => {
     const editor = await mountEditor();
 
     await act(async () => {
-      await fireEvent.press(editor.getByLabelText("quests.editor_delete"));
+      await fireEvent.press(editor.getByTestId("quest-delete"));
     });
 
     expect(await editor.findByText("quests.editor_delete_in_use")).toBeTruthy();
@@ -221,7 +221,7 @@ describe("quest editor, deleting a quest an adventure names", () => {
     const editor = await mountEditor();
 
     await act(async () => {
-      await fireEvent.press(editor.getByLabelText("quests.editor_delete"));
+      await fireEvent.press(editor.getByTestId("quest-delete"));
     });
 
     expect(await editor.findByText("quests.editor_delete_body")).toBeTruthy();

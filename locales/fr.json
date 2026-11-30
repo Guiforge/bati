@@ -221,7 +221,6 @@
     "editor_balance_push_streak_other": "{{count}} étapes de suite poussent sans tirer. Une étape de tirage entre elles repose les épaules.",
     "editor_outings_no_hit": "Les sorties ne frappent pas le boss. Ajoute une séance de force, ou choisis une route.",
     "editor_summary_boss": "Boss : {{name}}",
-    "editor_save": "Enregistrer",
     "editor_error": "L'aventure n'a pas pu être enregistrée. Réessaie.",
     "editor_frozen": "Une partie est en cours. Ses étapes et sa fin restent telles quelles jusqu'à ce que tu la finisses ou la laisses, depuis la page de l'aventure.",
     "editor_retire": "Retirer cette aventure",
@@ -384,7 +383,8 @@
     "retry": "Réessayer",
     "saving": "Enregistrement…",
     "list_and": "{{a}} et {{b}}",
-    "file_received": "Fichier reçu"
+    "file_received": "Fichier reçu",
+    "save": "Enregistrer"
   },
   "credits": {
     "attribution_example": "Exemple d'attribution (depuis game-icons.net) : \"Icons made by {author}. Available on https://game-icons.net\".",
@@ -466,7 +466,6 @@
     "pattern_none": "Non défini",
     "seconds_per_rep": "Secondes par répétition",
     "seconds_per_rep_hint": "Sert à estimer la durée d'une quête.",
-    "save": "Enregistrer",
     "name_required": "Donne un nom à cet exercice.",
     "save_failed": "Impossible d'enregistrer l'exercice."
   },
@@ -982,7 +981,6 @@
     "editor_name_placeholder": "Forge du matin",
     "editor_new_title": "Nouvelle quête",
     "editor_remove": "Retirer",
-    "editor_save": "Enregistrer la quête",
     "editor_no_results": "Aucun exercice ne correspond.",
     "editor_search": "Rechercher",
     "editor_target": "Objectif",
@@ -1115,7 +1113,8 @@
     "gps_allow_location": "Autoriser la position",
     "go_without_gps": "Sortir sans GPS",
     "editor_exercise_up": "Monter l'exercice {{n}}",
-    "editor_exercise_down": "Descendre l'exercice {{n}}"
+    "editor_exercise_down": "Descendre l'exercice {{n}}",
+    "editor_delete_quest": "Supprimer cette quête"
   },
   "recovery": {
     "description": "Une séance s'est arrêtée en cours de route.",
@@ -3244,7 +3243,6 @@
     "title_new": "Nouveau boss",
     "title_edit": "Modifier le boss",
     "saved": "Boss enregistré",
-    "save": "Enregistrer le boss",
     "save_failed": "Le boss n'a pas pu être enregistré. Réessaie.",
     "name_missing": "Donne un nom à ton boss.",
     "monster": "Son monstre",

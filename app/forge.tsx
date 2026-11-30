@@ -1,7 +1,7 @@
 import { Image } from "expo-image";
 import { LinearGradient } from "expo-linear-gradient";
-import { useFocusEffect, useRouter } from "expo-router";
-import { type ReactNode, useCallback, useState } from "react";
+import { useFocusEffect, useLocalSearchParams, useRouter } from "expo-router";
+import { Fragment, type ReactNode, useCallback, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { ScrollView } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -10,9 +10,17 @@ import { VillagerSays } from "@/components/chorus/VillagerLine";
 import { AppButton, AppIconButton } from "@/components/common/AppButton";
 import { Paragraph } from "@/components/common/Paragraph";
 import { SectionLabel } from "@/components/common/SectionLabel";
+import type { ForgeSectionKey } from "@/components/forge/ForgeButton";
 import { ChevronLeft, ChevronRight, Share2 } from "@/components/icons";
 import { ImportFileButton } from "@/components/quests/QuestFileButtons";
-import { getBuildingIconAsset } from "@/constants/assetMap";
+import {
+  type ArtSource,
+  getAdventureAsset,
+  getBossAsset,
+  getBuildingIconAsset,
+  getExerciseThumb,
+  getQuestThumb,
+} from "@/constants/assetMap";
 import { fade, rawColors } from "@/constants/rawColors";
 import { listAdventures } from "@/db/adventures";
 import { isUserExercise, listExercises } from "@/db/exercises";
@@ -26,10 +34,12 @@ import { useSettingsStore } from "@/stores/settings";
 /** How many of each the page lists: the rest is one tap away in the gallery. */
 const SHOWN = 3;
 
-type Row = { id: number; name: string };
+/** `image` is null for a quest with no cover: the box is drawn anyway, so every row has one shape. */
+type Row = { id: number; name: string; image: ArtSource | null };
 type Made = { quests: Row[]; adventures: Row[]; exercises: Row[]; bosses: Row[] };
 /** The building's painting, beside the title: small, so "New quest" stays above the fold at 130 % text. */
 const ART = 48;
+const THUMB = 40;
 
 function ForgeSection({
   testID,
@@ -74,6 +84,24 @@ function ForgeSection({
             accessibilityRole="button"
             accessibilityLabel={row.name}
           >
+            <YStack
+              testID={`${testID}-${row.id}-thumb`}
+              width={THUMB}
+              height={THUMB}
+              rounded="2"
+              overflow="hidden"
+              bg="background"
+            >
+              {row.image === null ? null : (
+                <Image
+                  testID={`${testID}-${row.id}-image`}
+                  source={row.image}
+                  style={{ width: THUMB, height: THUMB }}
+                  contentFit="cover"
+                  accessible={false}
+                />
+              )}
+            </YStack>
             <Text flex={1} minW={0} color="text" fontSize={15} numberOfLines={2}>
               {row.name}
             </Text>
@@ -119,6 +147,7 @@ export default function ForgeScreen(): ReactNode {
   const { t } = useTranslation();
   const router = useRouter();
   const insets = useSafeAreaInsets();
+  const { section } = useLocalSearchParams<{ section?: ForgeSectionKey }>();
   const language = useSettingsStore((s) => s.language);
   // Null until the read finishes: a page that has not read yet says nothing, and one whose read
   // failed does not claim the hero has made nothing.
@@ -139,17 +168,31 @@ export default function ForgeScreen(): ReactNode {
             [...list].sort((a, b) => b.id - a.id);
           setFailed(false);
           setMade({
+            // The same pictures the pack-share list draws (`rowsOf` in app/pack-share.tsx).
             quests: newest(quests.filter(isUserQuest)).map((q) => ({
               id: q.id,
               name: localizedTitle(q, language),
+              image: getQuestThumb(q.imagePath),
             })),
             adventures: newest(
               adventures.filter((a) => a.author === USER_QUEST_AUTHOR && a.isActive === 1),
-            ).map((a) => ({ id: a.id, name: localizedTitle(a, language) })),
+            ).map((a) => ({
+              id: a.id,
+              name: localizedTitle(a, language),
+              image: getAdventureAsset(a.imagePath ?? ""),
+            })),
             exercises: newest(exercises.filter((e) => isUserExercise(e) && !e.retiredAt)).map(
-              (e) => ({ id: e.id, name: localizedName(e, language) }),
+              (e) => ({
+                id: e.id,
+                name: localizedName(e, language),
+                image: getExerciseThumb(e.imagePath),
+              }),
             ),
-            bosses: newest(bosses).map((b) => ({ id: b.id, name: b.name })),
+            bosses: newest(bosses).map((b) => ({
+              id: b.id,
+              name: b.name,
+              image: getBossAsset(b.monster, 0, undefined, b.art),
+            })),
           });
         })
         .catch((e: unknown) => {
@@ -170,6 +213,62 @@ export default function ForgeScreen(): ReactNode {
     made !== null &&
     made.quests.length + made.adventures.length + made.exercises.length + made.bosses.length === 0;
   const emptyLine = (key: Parameters<typeof t>[0]) => (made === null || nothingYet ? null : t(key));
+
+  const sectionOf: Record<ForgeSectionKey | "bosses", ReactNode> = {
+    quests: (
+      <ForgeSection
+        testID="forge-quests"
+        title={t("forge.quests")}
+        rows={made?.quests ?? []}
+        empty={emptyLine("forge.quests_empty")}
+        open={(id) => intoTab(`/quests/${id}`)}
+        seeAll={() => router.push("/quests" as never)}
+        create={() => intoTab("/quests/edit")}
+        createLabel={t("quests.editor_new_title")}
+      />
+    ),
+    adventures: (
+      <ForgeSection
+        testID="forge-adventures"
+        title={t("forge.adventures")}
+        rows={made?.adventures ?? []}
+        empty={emptyLine("forge.adventures_empty")}
+        open={(id) => intoTab(`/adventures/${id}`)}
+        seeAll={() => router.push("/adventures" as never)}
+        create={() => intoTab("/adventures/edit")}
+        createLabel={t("adventures.write")}
+      />
+    ),
+    bosses: (
+      <ForgeSection
+        testID="forge-bosses"
+        title={t("forge.bosses")}
+        rows={made?.bosses ?? []}
+        empty={emptyLine("forge.bosses_empty")}
+        open={(id) => router.push(`/bosses/edit?id=${id}` as never)}
+        seeAll={() => router.push("/bosses" as never)}
+        create={() => router.push("/bosses/edit" as never)}
+        createLabel={t("boss_editor.title_new")}
+      />
+    ),
+    exercises: (
+      <ForgeSection
+        testID="forge-exercises"
+        title={t("forge.exercises")}
+        rows={made?.exercises ?? []}
+        empty={emptyLine("forge.exercises_empty")}
+        open={(id) => router.push(`/exercises/${id}` as never)}
+        seeAll={() => router.push("/exercises?mine=1" as never)}
+        create={() => router.push("/exercises/new" as never)}
+        createLabel={t("exercise_editor.title_new")}
+      />
+    ),
+  };
+  // The usual order puts a boss right after the adventures it can only end. A gallery's "Create"
+  // asks for its own section, drawn first under the smith: a scroll to it would hang on the
+  // lists' layout, which arrives after the first frame.
+  const usual = ["quests", "adventures", "bosses", "exercises"] as const;
+  const sections = section ? [section, ...usual.filter((k) => k !== section)] : usual;
 
   return (
     <YStack testID="forge-screen" flex={1} bg="bgDark">
@@ -231,47 +330,9 @@ export default function ForgeScreen(): ReactNode {
           </Text>
         ) : null}
 
-        <ForgeSection
-          testID="forge-quests"
-          title={t("forge.quests")}
-          rows={made?.quests ?? []}
-          empty={emptyLine("forge.quests_empty")}
-          open={(id) => intoTab(`/quests/${id}`)}
-          seeAll={() => router.push("/quests" as never)}
-          create={() => intoTab("/quests/edit")}
-          createLabel={t("quests.editor_new_title")}
-        />
-        <ForgeSection
-          testID="forge-adventures"
-          title={t("forge.adventures")}
-          rows={made?.adventures ?? []}
-          empty={emptyLine("forge.adventures_empty")}
-          open={(id) => intoTab(`/adventures/${id}`)}
-          seeAll={() => router.push("/adventures" as never)}
-          create={() => intoTab("/adventures/edit")}
-          createLabel={t("adventures.write")}
-        />
-        {/* A boss only exists to end an adventure: it sits right after them. */}
-        <ForgeSection
-          testID="forge-bosses"
-          title={t("forge.bosses")}
-          rows={made?.bosses ?? []}
-          empty={emptyLine("forge.bosses_empty")}
-          open={(id) => router.push(`/bosses/edit?id=${id}` as never)}
-          seeAll={() => router.push("/bosses" as never)}
-          create={() => router.push("/bosses/edit" as never)}
-          createLabel={t("boss_editor.title_new")}
-        />
-        <ForgeSection
-          testID="forge-exercises"
-          title={t("forge.exercises")}
-          rows={made?.exercises ?? []}
-          empty={emptyLine("forge.exercises_empty")}
-          open={(id) => router.push(`/exercises/${id}` as never)}
-          seeAll={() => router.push("/exercises?mine=1" as never)}
-          create={() => router.push("/exercises/new" as never)}
-          createLabel={t("exercise_editor.title_new")}
-        />
+        {sections.map((key) => (
+          <Fragment key={key}>{sectionOf[key]}</Fragment>
+        ))}
 
         {/* The way out for everything at once, once there is something to send (`app/pack-share.tsx`). */}
         {made !== null && !nothingYet ? (

@@ -336,7 +336,6 @@
     "editor_no_results": "No exercise matches that.",
     "editor_target": "Target",
     "editor_remove": "Remove",
-    "editor_save": "Save quest",
     "editor_incomplete_exercises": "Add at least one exercise.",
     "editor_incomplete_name": "Your quest needs a name.",
     "editor_delete": "Delete",
@@ -409,7 +408,8 @@
     "gps_allow_location": "Allow location",
     "go_without_gps": "Go out without GPS",
     "editor_exercise_up": "Move exercise {{n}} up",
-    "editor_exercise_down": "Move exercise {{n}} down"
+    "editor_exercise_down": "Move exercise {{n}} down",
+    "editor_delete_quest": "Delete this quest"
   },
   "adventures": {
     "editor_saved": "Adventure saved",
@@ -502,7 +502,6 @@
     "editor_balance_push_streak_other": "{{count}} steps in a row push without pulling. A pulling step between them rests the shoulders.",
     "editor_outings_no_hit": "Outings don't hit the boss. Add a strength session, or pick a route.",
     "editor_summary_boss": "Boss: {{name}}",
-    "editor_save": "Save",
     "editor_error": "The adventure could not be saved. Try again.",
     "editor_frozen": "A playthrough is under way. Its steps and its end stay as they are until you finish it or leave it, from the adventure's page.",
     "editor_retire": "Retire this adventure",
@@ -595,7 +594,6 @@
     "pattern_none": "Unset",
     "seconds_per_rep": "Seconds per rep",
     "seconds_per_rep_hint": "Used to estimate how long a quest takes.",
-    "save": "Save",
     "name_required": "Give the exercise a name.",
     "save_failed": "Could not save the exercise."
   },
@@ -1396,7 +1394,8 @@
     "on": "On",
     "off": "Off",
     "list_and": "{{a}} and {{b}}",
-    "file_received": "File received"
+    "file_received": "File received",
+    "save": "Save"
   },
   "splash": {
     "loading": "Building your village…"
@@ -3116,7 +3115,6 @@
     "title_new": "New boss",
     "title_edit": "Edit boss",
     "saved": "Boss saved",
-    "save": "Save boss",
     "save_failed": "The boss could not be saved. Try again.",
     "name_missing": "Give your boss a name.",
     "monster": "Its monster",

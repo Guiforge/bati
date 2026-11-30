@@ -45,6 +45,7 @@ import {
 import { decodeSize } from "@/src/engine/scene/decode";
 import { ticksShown } from "@/src/engine/scene/overlay";
 import type { Entity, QualityLevel, Scene, SceneInput, SlotPart } from "@/src/engine/scene/types";
+import { innerWorld } from "@/src/engine/scene/world";
 import { villageInput } from "@/tools/engine/scene-cmd";
 
 // Decor and forest art is production: false today, so composeScene drops it: the flagged case below turns it on, as village-engine-layers does.
@@ -497,17 +498,15 @@ describe.each(CASES)("render audit, level %i %s", (n, light) => {
     const poses = new Map(entities(m.scene).map((e) => [e.id, e.pose]));
     const hosts = ofType(m, "View").filter((h) => poses.has(String(h.props.testID)));
     expect(hosts.length).toBeGreaterThan(0);
-    // ambiance hosts sit inside the ambiance-clip at the mount's map rect, so their origin is its own (G5-37);
-    // a veil fills that clip, so the whole mount is veiled, not only the bounds
-    const c = frameScene(openingBox(m.scene), AREA, content.mapMeta.zoom);
-    const cover = { x: c.x - AREA.w / (2 * c.zoom), y: c.y - AREA.h / (2 * c.zoom) };
+    // ambiance hosts sit inside the ambiance-clip at the inner world, where the camera's whole view stays, so their
+    // origin is its own (G5-37); a veil fills that clip, so wherever the camera goes it is veiled (phone audit 2026-11-30)
+    const cover = innerWorld(content, n);
     const veils = new Set(
       m.scene.layers.ambiance.filter((e) => e.configId === "veil").map((e) => e.id),
     );
     const clipped = new Set(m.scene.layers.ambiance.map((e) => e.id));
     const expected = (id: string) => {
-      if (veils.has(id))
-        return { left: 0, top: 0, width: AREA.w / c.zoom, height: AREA.h / c.zoom };
+      if (veils.has(id)) return { left: 0, top: 0, width: cover.w, height: cover.h };
       const { x, y, w, h } = poses.get(id) ?? { x: 0, y: 0, w: 0, h: 0 };
       const o = clipped.has(id) ? cover : { x: 0, y: 0 };
       return { left: x - o.x, top: y - o.y, width: w, height: h };

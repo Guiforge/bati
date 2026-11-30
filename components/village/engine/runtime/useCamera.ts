@@ -20,6 +20,7 @@ import {
   decayOffset,
   fitZoom,
   focusOn,
+  holdView,
   pinchCentre,
   reframeTarget,
   revealIn,
@@ -41,6 +42,8 @@ export type CameraArgs = {
   reducedMotion: boolean;
   /** G8L-87: the town the walking camera keeps in view (camera.ts townInto). */
   town?: Town;
+  /** The painted rows the whole view stays inside (camera.ts holdView). */
+  world?: Rect;
   /** The window as a stand-in for the unmeasured first render, and the frame on it: its level is the one the first layout will pick. */
   opening?: { area: Area; frame: Camera; town: Town };
 };
@@ -90,7 +93,7 @@ export function panInto(c: Camera, dx: number, dy: number, l: CameraLimits): Cam
   const z = c.zoom;
   c.x = clampAxis(c.x - dx / z, l.island.x, l.island.w, l.area.w / z);
   c.y = clampAxis(c.y - dy / z, l.island.y, l.island.h, l.area.h / z);
-  return l.town ? townInto(c, l.town, l.area) : c;
+  return holdView(l.town ? townInto(c, l.town, l.area) : c, l);
 }
 
 /** Pinch by k around a focal (dp from the area centre), in place: the point under it stays under it. */
@@ -100,7 +103,7 @@ export function pinchInto(c: Camera, k: number, fx: number, fy: number, l: Camer
   c.x = clampAxis(pinchCentre(c.x, fx, c.zoom, z), l.island.x, l.island.w, l.area.w / z);
   c.y = clampAxis(pinchCentre(c.y, fy, c.zoom, z), l.island.y, l.island.h, l.area.h / z);
   c.zoom = z;
-  return l.town ? townInto(c, l.town, l.area) : c;
+  return holdView(l.town ? townInto(c, l.town, l.area) : c, l);
 }
 
 // shortcut: the spec's pan decay and glide length are not in layout.json; move them to content when a task tunes them.
@@ -110,16 +113,24 @@ const GLIDE = { duration: GLIDE_MS, easing: Easing.out(Easing.cubic) };
 const SHAKE_PX = 3;
 const SHAKE_MS = 120;
 
+/**
+ * The pinch-out floor is the opening frame's zoom or the first zoom step, whichever is further out: the owner found the
+ * old floor (the whole island, about 0.36 on a phone) too far out (phone audit 2026-11-30). Unframed, it falls back to it.
+ */
+const floorOf = (frame: Camera, island: Rect, area: Area): number =>
+  frame.zoom > 0 ? frame.zoom : fitZoom(island, area);
+
 /** The level the first layout will pick, read on the window; 0 when the render has no window. */
-function placeholderLevel(opening: CameraArgs["opening"], island: Rect): number {
+function placeholderLevel(opening: CameraArgs["opening"], island: Rect, world?: Rect): number {
   if (!opening) return 0;
   const l = cameraLimits(
     island,
     opening.area,
     zoom.steps,
     zoom.steps[0] ?? 0,
-    fitZoom(island, opening.area),
+    floorOf(opening.frame, island, opening.area),
     opening.town,
+    world,
   );
   return zoomLevelOf(clampCamera(opening.frame, l).zoom, -1, zoom);
 }
@@ -131,16 +142,17 @@ export function useCamera({
   growing,
   reducedMotion,
   town,
+  world,
   opening,
 }: CameraArgs): CameraApi {
-  // the floor fits the whole island, not the opening frame: the player can always pinch out to all of it
   const limits = cameraLimits(
     island,
     area,
     zoom.steps,
     zoom.steps[0] ?? 0,
-    fitZoom(island, area),
+    floorOf(frame, island, area),
     town,
+    world,
   );
   // A zero-width area makes the frame zoom 0 and the clamp NaN: it stays raw until the first layout.
   const [start] = useState(() =>
@@ -151,7 +163,7 @@ export function useCamera({
   const camera = useSharedValue<Camera>(start);
   const [level, setLevel] = useState(() =>
     area.w === 0 && !villageRuntime.camera
-      ? placeholderLevel(opening, island)
+      ? placeholderLevel(opening, island, world)
       : zoomLevelOf(start.zoom, -1, zoom),
   );
   useEffect(() => markLevel(level), [level]);

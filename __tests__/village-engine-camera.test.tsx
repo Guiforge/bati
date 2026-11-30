@@ -61,8 +61,9 @@ const bounds: Rect = { x: 700, y: 300, w: 600, h: 400 };
 const frameFor = (area: Area) => frameScene(bounds, area, zoom);
 // the zoom floor fits the whole island, whatever the opening frame (useCamera)
 const islandFit = fitZoom;
+// the floor is the opening frame's zoom or the first step, whichever is further out (useCamera floorOf)
 const limitsFor = (area: Area) =>
-  cameraLimits(island, area, steps, steps[0] ?? 0, islandFit(island, area));
+  cameraLimits(island, area, steps, steps[0] ?? 0, frameFor(area).zoom);
 type Props = { area: Area; growing: boolean; reducedMotion: boolean };
 const hook = (area: Area = portrait, growing = false, reducedMotion = false) =>
   renderHook(
@@ -715,12 +716,13 @@ describe("VillageMap opens on the shown buildings", () => {
     expect(villageRuntime.camera).toEqual(opening);
   });
 
-  test("at level 1 a pinch out reaches the zoom that fits the whole island, below the opening frame", async () => {
+  // owner's phone audit 2026-11-30: pinching out to the whole island (0.346) went too far
+  test("at level 1 a pinch out stops at the first zoom step, short of the whole island", async () => {
     const ground = content.groundAt(1).area;
     const whole = Math.min(portrait.w / ground.w, portrait.h / ground.h);
-    // 400 / 1156 at level 1: the island fit, far below the camp's opening zoom
     expect(whole).toBeCloseTo(0.346, 3);
-    expect(limitsOf(1, portrait).zmin).toBe(whole);
+    const floor = steps[0] ?? 0;
+    expect(floor).toBeGreaterThan(whole);
     await mount(1);
     await act(() => layoutOf("village-map", 400, 800));
     await act(() =>
@@ -732,7 +734,7 @@ describe("VillageMap opens on the shown buildings", () => {
       ]),
     );
     await advance(400);
-    expect(villageRuntime.camera?.zoom).toBe(whole);
+    expect(villageRuntime.camera?.zoom).toBe(floor);
   });
 });
 

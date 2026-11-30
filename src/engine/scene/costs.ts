@@ -186,8 +186,9 @@ export const AMBIANCE_COSTS: Record<"veil" | "pool" | "hearth", RenderCost> = {
   hearth: cost(1, 0, ["pose"]),
 };
 // shortcut: budget() does not sum the map rows (frame, tiles, cloud layer, vignette, wash); the wash is two views, one in the bounds and one beyond; the render audit does. Upgrade when budget() counts the tiles' host views (it counts their path views and Svg area already).
+// The vignette in the clip is animated: it follows the camera, so it stays the screen's (owner's phone audit 2026-11-30).
 export const AMBIANCE_VIEW_COSTS: Record<"vignette" | "wash", RenderCost> = {
-  vignette: cost(2),
+  vignette: cost(2, 1),
   wash: cost(2),
 };
 // shortcut: nothing draws lit windows yet, the body paints them; the task that draws them restores the pose Svg.

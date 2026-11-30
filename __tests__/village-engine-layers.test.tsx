@@ -186,7 +186,7 @@ describe("VillageMap layers", () => {
     expect(overlay.filter((id) => !known(id))).toEqual([]);
   });
 
-  test("the vignette and wash cost two host views each (in the bounds and beyond), no band is drawn and no rays row is left", async () => {
+  test("the vignette and wash cost two host views each (in the clip and beyond), the vignette animated, no band is drawn and no rays row is left", async () => {
     const two = {
       hostViews: 2,
       animatedHosts: 0,
@@ -196,7 +196,11 @@ describe("VillageMap layers", () => {
       paths: 0,
       groups: 0,
     };
-    expect(costs.AMBIANCE_VIEW_COSTS).toEqual({ vignette: two, wash: two });
+    // the vignette follows the camera (owner's phone audit 2026-11-30)
+    expect(costs.AMBIANCE_VIEW_COSTS).toEqual({
+      vignette: { ...two, animatedHosts: 1 },
+      wash: two,
+    });
     expect(Object.keys(costs.AMBIANCE_COSTS)).toEqual(["veil", "pool", "hearth"]);
     await render(<VillageMap input={input(6)} />);
     expect(ids(byId("layer-ambiance")).filter((id) => /\/band\d+$/.test(id))).toEqual([]);

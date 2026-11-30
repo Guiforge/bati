@@ -13,9 +13,9 @@ import {
 import * as content from "@/content/village/generated/index.node";
 import { staticOrder } from "@/content/village/generated/order";
 import { shadowsOf } from "@/content/village/generated/shadows";
-import { coverOf, frameScene, openingBox } from "@/src/engine/core/camera";
 import { composeScene } from "@/src/engine/scene/compose";
 import type { Scene } from "@/src/engine/scene/types";
+import { innerWorld } from "@/src/engine/scene/world";
 import {
   AGREE_LEVELS,
   AGREE_TOLERANCE_PX,
@@ -89,20 +89,16 @@ const countsOf = (ids: string[]) =>
     (prefix) => ids.filter((id) => id.startsWith(prefix)).length,
   );
 const MAX = AGREE_LEVELS.length;
-// a portrait phone's map mount, in dp
+// a portrait phone's map mount, in dp: what the app reports beside its boxes
 const AREA = { w: 1080 / 2.625, h: 2400 / 2.625 };
-/** The boxes the app draws at a level: the pose of everything but the veil, which covers the mount, and every part contained. */
+/** The boxes the app draws at a level: the pose of everything but the veil, which fills the inner world, and every part contained. */
 const appSideOf = (n: number): Record<string, Box> => {
   const scene = dayScene(n);
   return {
     ...boxesOf(n),
     ...partBoxes(scene, "day", content),
     ...actorBoxes(appWave(n, "day"), "day", 0), // G7-23: the atelier draws the plan's actors too
-    "ambiance:veil": coverOf(
-      frameScene(openingBox(scene), AREA, content.mapMeta.zoom),
-      AREA,
-      scene.bounds,
-    ),
+    "ambiance:veil": innerWorld(content, n),
   };
 };
 
@@ -198,40 +194,17 @@ describe("drawnBoxes: the entities png draws, at their pose", () => {
   });
 });
 
-describe("drawnBoxes with the atelier's area: the veil covers the mount", () => {
-  // G8L-26: level 1 opens past 1:1 now, so "taller than its pose" moves to level 3
-  test.each([1, 3])("at level %i the veil is coverOf the framed scene for that area", (n) => {
-    const scene = dayScene(n);
-    const boxes = drawnBoxes(scene, "day", content, AREA);
-    expect(boxes["ambiance:veil"]).toEqual(
-      coverOf(frameScene(openingBox(scene), AREA, content.mapMeta.zoom), AREA, scene.bounds),
+// owner's phone audit 2026-11-30: the camera's whole view stays in the inner world, and the app's veil fills it
+describe("drawnBoxes with the app's level: the veil is the inner world", () => {
+  test.each([1, 3, 12])("at level %i the veil is innerWorld, whatever its pose", (n) => {
+    expect(drawnBoxes(dayScene(n), "day", content, n)["ambiance:veil"]).toEqual(
+      innerWorld(content, n),
     );
   });
 
-  test("at level 3 the veil is taller than its pose", () => {
-    const pose = boxesOf(3)["ambiance:veil"];
-    const veil = drawnBoxes(dayScene(3), "day", content, AREA)["ambiance:veil"];
-    expect(veil?.h).toBeGreaterThan(pose?.h ?? Number.POSITIVE_INFINITY);
-  });
-
-  // worked by hand (G8L-18b): level 1's span is the painted extent itself (-199.25, 50.031, 386 x 251.532), so 0.95 * 411.43 / 386 = 1.0126 is capped at 1:1 and the mount is the area, 411.43 x 914.29 dp, centred on x -6.25. Down, the extent is 251.5 dp tall in 914.29: its middle drops by the cap, 15 % of the band, so the camera is at y 175.797 - 137.14 = 38.654 and the mount's top at 38.654 - 457.14 = -418.489 (G8L-09b: span 391, zoom 0.99963, x -212.039, y -418.706, 411.579 x 914.62)
-  test("at level 1 the veil is that literal rect, not recomputed through the camera", () => {
-    const veil = drawnBoxes(dayScene(1), "day", content, AREA)["ambiance:veil"];
-    // G8L-26: the compact camp opens past 1:1 (-211.964, -418.489, 411.429 x 914.286 before)
-    // 2026-11-29: the opening's side inset yields at the zoom floor (9bc46e0da), OPENING_FLOOR 0.69: (-182.158, -278.659, 306.316 x 680.702 before)
-    expect(veil?.x).toBeCloseTo(-174.011, 2);
-    expect(veil?.y).toBeCloseTo(-172.337, 2);
-    expect(veil?.w).toBeCloseTo(302.521, 2);
-    expect(veil?.h).toBeCloseTo(672.269, 2);
-  });
-
-  test("every other box is the pose-based one, at every level", () => {
-    for (const n of AGREE_LEVELS) {
-      const { "ambiance:veil": veil, ...rest } = drawnBoxes(dayScene(n), "day", content, AREA);
-      const { "ambiance:veil": _pose, ...poses } = boxesOf(n);
-      expect(rest).toEqual(poses);
-      expect(veil).toEqual(appSideOf(n)["ambiance:veil"]);
-    }
+  test("at level 1 the inner world is the terrain's middle rows, worked by hand from layout.json", () => {
+    // rows 1 and 2: x -930 to 250 + 591, y -852 to 146 + 999
+    expect(innerWorld(content, 1)).toEqual({ x: -930, y: -852, w: 1771, h: 1997 });
   });
 });
 

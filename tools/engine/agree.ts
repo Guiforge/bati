@@ -124,7 +124,7 @@ export function runAgree(argv: readonly string[], deps: AgreeDeps): Result {
       missingLights: night.missing,
       ...compareBoxes(
         {
-          ...drawnBoxes(scene, "day", content, there?.area),
+          ...drawnBoxes(scene, "day", content, there ? level : undefined),
           ...partBoxes(scene, "day", content),
           // the atelier sits at t 0 of wave 0
           ...actorBoxes(appWave(level, "day"), "day", 0),

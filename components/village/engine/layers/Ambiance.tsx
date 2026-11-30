@@ -1,4 +1,6 @@
 import { View } from "react-native";
+import Animated, { type SharedValue, useAnimatedStyle } from "react-native-reanimated";
+import { type Area, type Camera, viewStart } from "@/src/engine/core/camera";
 import { finitePose } from "@/src/engine/core/finite";
 import type { Rect } from "@/src/engine/core/projection";
 import { ambiance } from "@/src/engine/lighting/ambiance";
@@ -9,15 +11,23 @@ import * as content from "../content";
 // Content tokens are rawColors names (the ambiance schema checks them).
 const bodyColour = (e: Entity) => colourOf(e.slot.find((s) => s.part === "body")?.visual);
 
-/** The day's veil, then the wash and the vignette; the night has the vignette alone, its pools are baked into the skirts (G8L-06). */
+/**
+ * The day's veil, then the wash and the vignette; the night has the vignette alone, its pools are baked into the skirts (G8L-06).
+ * The veil and wash cover `world`, where the camera may look; the vignette is the screen's, so it follows the camera
+ * (owner's phone audit 2026-11-30: a vignette laid on the opening frame showed its edges at the first pan).
+ */
 export function Ambiance({
   scene,
   input,
-  cover,
+  world,
+  camera,
+  area,
 }: {
   scene: Scene;
   input: SceneInput;
-  cover: Rect;
+  world: Rect;
+  camera: SharedValue<Camera>;
+  area: Area;
 }) {
   const view = ambiance(
     content.mapAt(input.village.villageLevel).ambiances,
@@ -28,36 +38,33 @@ export function Ambiance({
     position: "absolute" as const,
     left: 0,
     top: 0,
-    width: cover.w,
-    height: cover.h,
+    width: world.w,
+    height: world.h,
   };
   // Each entity is checked once, the veil too though it reads little of its pose.
   const es = scene.layers.ambiance.map((e) => ({ e, p: finitePose(e, "Ambiance") }));
-  // Past the cover (a pan or a pinch out) the map is still drawn: the vignette's edge tint is spread
-  // outward from the cover to the scene bounds by a shadow on the clip (no extra host view), so no edge
-  // of the screen-sized mount shows. The day's veil and wash (4 % each) are left to the cover.
-  const b = scene.bounds;
-  const reach = Math.max(
-    0,
-    cover.x - b.x,
-    cover.y - b.y,
-    b.x + b.w - (cover.x + cover.w),
-    b.y + b.h - (cover.y + cover.h),
-  );
+  // the area's box at the live camera, in the clip's dp; top-left origin, so native and web agree
+  const screen = useAnimatedStyle(() => {
+    const c = camera.get();
+    return {
+      transform: [
+        { translateX: viewStart(c.x, area.w, c.zoom) - world.x },
+        { translateY: viewStart(c.y, area.h, c.zoom) - world.y },
+        { scale: 1 / c.zoom },
+      ],
+    };
+  });
   return (
     <View
       testID="ambiance-clip"
       pointerEvents="none"
       style={{
         position: "absolute",
-        left: cover.x,
-        top: cover.y,
-        width: cover.w,
-        height: cover.h,
+        left: world.x,
+        top: world.y,
+        width: world.w,
+        height: world.h,
         overflow: "hidden",
-        ...(reach > 0 && {
-          boxShadow: `0 0 0 ${reach}px ${colourOf(view.vignette.edge)}`,
-        }),
       }}
     >
       {es
@@ -81,13 +88,21 @@ export function Ambiance({
           }}
         />
       ) : null}
-      <View
+      <Animated.View
         testID="ambiance-vignette"
         pointerEvents="none"
-        style={{
-          ...over,
-          backgroundImage: `radial-gradient(closest-side, ${colourOf(view.vignette.none)}, ${colourOf(view.vignette.edge)})`,
-        }}
+        style={[
+          {
+            position: "absolute",
+            left: 0,
+            top: 0,
+            width: area.w,
+            height: area.h,
+            transformOrigin: "0 0",
+            backgroundImage: `radial-gradient(closest-side, ${colourOf(view.vignette.none)}, ${colourOf(view.vignette.edge)})`,
+          },
+          screen,
+        ]}
       />
     </View>
   );

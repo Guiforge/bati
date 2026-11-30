@@ -6,9 +6,10 @@ import { GestureHandlerRootView } from "react-native-gesture-handler";
 import * as content from "@/components/village/engine/content";
 import { villageRuntime } from "@/components/village/engine/runtime/villageRuntime";
 import { VillageMap } from "@/components/village/engine/VillageMap";
-import { frameScene, openingBox, zoomLevelOf } from "@/src/engine/core/camera";
+import { frameScene, openingBox, viewStart, zoomLevelOf } from "@/src/engine/core/camera";
 import { composeScene } from "@/src/engine/scene/compose";
 import type { SceneInput } from "@/src/engine/scene/types";
+import { innerWorld } from "@/src/engine/scene/world";
 import { villageInput } from "@/tools/engine/scene-cmd";
 
 const mockLevels: number[] = [];
@@ -58,7 +59,7 @@ async function mount(n: number, light: "day" | "night", area: { w: number; h: nu
     w: r.w * c.zoom,
     h: r.h * c.zoom,
   });
-  return { scene, cover, screenRect };
+  return { scene, cover, screenRect, c };
 }
 
 const rectOf = (id: string, dx = 0, dy = 0) => {
@@ -69,6 +70,26 @@ const rectOf = (id: string, dx = 0, dy = 0) => {
     w: s.width as number,
     h: s.height as number,
   };
+};
+// the vignette's box on screen at the camera (Ambiance's transform, top-left origin): it is the area's
+const vignetteRect = (
+  clip: { x: number; y: number },
+  area: { w: number; h: number },
+  c: { zoom: number; x: number; y: number },
+) => ({
+  x: clip.x + (viewStart(c.x, area.w, c.zoom) - clip.x),
+  y: clip.y + (viewStart(c.y, area.h, c.zoom) - clip.y),
+  w: area.w / c.zoom,
+  h: area.h / c.zoom,
+});
+const expectCovers = (
+  r: { x: number; y: number; w: number; h: number },
+  area: { w: number; h: number },
+) => {
+  expect(r.x).toBeLessThanOrEqual(1e-3);
+  expect(r.y).toBeLessThanOrEqual(1e-3);
+  expect(r.x + r.w).toBeGreaterThanOrEqual(area.w - 1e-3);
+  expect(r.y + r.h).toBeGreaterThanOrEqual(area.h - 1e-3);
 };
 const expectFull = (
   r: { x: number; y: number; w: number; h: number },
@@ -84,18 +105,20 @@ describe("VillageMap world floor and ambiance cover the mount at the framed came
   test.each(MOUNT_CASES)(
     "%s mount, level %i %s: world-floor, ambiance-clip and vignette fill the mount on screen",
     async (_m, area, n, light) => {
-      const { screenRect } = await mount(n, light, area);
+      const { screenRect, c } = await mount(n, light, area);
       expectFull(screenRect(rectOf("world-floor")), area);
       const clip = rectOf("ambiance-clip");
-      expectFull(screenRect(clip), area);
-      expectFull(screenRect(rectOf("ambiance-vignette", clip.x, clip.y)), area);
+      expectCovers(screenRect(clip), area);
+      expectFull(screenRect(vignetteRect(clip, area, c)), area);
+      expect(styleOf("ambiance-vignette")).toMatchObject({ width: area.w, height: area.h });
     },
   );
 
   test.each(MOUNT_CASES)(
-    "%s mount, level %i %s: the day veil and wash are cover-sized inside the clip, the night has neither",
+    "%s mount, level %i %s: the day veil and wash fill the inner world's clip, the night has neither",
     async (_m, area, n, light) => {
-      const { scene, cover } = await mount(n, light, area);
+      const { scene } = await mount(n, light, area);
+      const cover = innerWorld(content, n);
       const ids = scene.layers.ambiance.filter((e) => e.configId === "veil").map((e) => e.id);
       // G8L-06: the veil is the day's alone, the night's palette is baked
       expect(ids.length).toBe(light === "day" ? 1 : 0);
@@ -110,30 +133,14 @@ describe("VillageMap world floor and ambiance cover the mount at the framed came
   );
 });
 
-describe("VillageMap's vignette reaches the whole map, not the screen-sized cover (owner, night, panning)", () => {
-  test.each(MOUNT_CASES)(
-    "%s mount, level %i %s: the clip's shadow spreads the edge tint from the cover to every side of the scene bounds",
-    async (_m, area, n, light) => {
-      const { scene, cover } = await mount(n, light, area);
-      const b = scene.bounds;
-      const shadow = String(styleOf("ambiance-clip").boxShadow ?? "");
-      const spread = Number(
-        /0px 0px 0px ([\d.]+)px/.exec(shadow.replace(/0 0 0 /, "0px 0px 0px "))?.[1] ?? 0,
-      );
-      expect(spread).toBeGreaterThanOrEqual(cover.x - b.x - 1e-3);
-      expect(spread).toBeGreaterThanOrEqual(cover.y - b.y - 1e-3);
-      expect(spread).toBeGreaterThanOrEqual(b.x + b.w - (cover.x + cover.w) - 1e-3);
-      expect(spread).toBeGreaterThanOrEqual(b.y + b.h - (cover.y + cover.h) - 1e-3);
-    },
-  );
-});
-
 // DECISIONS 2026-11-17, ruling 3: content closes the frame, the light rays went
 describe("VillageMap's day ambiance clip holds no ray band", () => {
   test.each(MOUNTS.flatMap(([m, a]) => LEVELS.map((n) => [m, a, n] as const)))(
     "%s mount, level %i day: the clipped ambiance-clip holds the veil, the wash and the vignette, nothing else",
     async (_m, ar, n) => {
-      const { scene, cover } = await mount(n, "day", ar);
+      const { scene } = await mount(n, "day", ar);
+      // the camera's whole view stays in the inner world (owner's phone audit 2026-11-30), so the clip is it
+      const cover = innerWorld(content, n);
       const clip = byId("ambiance-clip");
       expect(StyleSheet.flatten(clip.props.style)).toMatchObject({ overflow: "hidden" });
       expect(styleOf("ambiance-clip").left).toBeCloseTo(cover.x, 3);

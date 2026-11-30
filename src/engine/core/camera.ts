@@ -11,7 +11,15 @@ export type ZoomSteps = { readonly steps: readonly number[]; readonly hysteresis
 export type FrameZoom = ZoomSteps & { readonly frameMargin: number };
 /** G8L-87: the town the walking camera keeps in view (townInto): the built hull, the opening zoom, the title's dp at the foot while walking. */
 export type Town = { box: Rect; opening: number; bottom: number };
-export type CameraLimits = { island: Rect; area: Area; zmin: number; zmax: number; town?: Town };
+/** world: the painted rows the whole view stays inside (the outer rows are another hand, owner's phone audit 2026-11-30). */
+export type CameraLimits = {
+  island: Rect;
+  area: Area;
+  zmin: number;
+  zmax: number;
+  town?: Town;
+  world?: Rect;
+};
 /**
  * The dp of the area the app's interface covers: the top scrim and the title block at the foot. The opening frame fits
  * and centres in the rest. G8L-87: `walk`, the foot's dp once the title folds to one line (pinched in).
@@ -46,6 +54,7 @@ export function cameraLimits(
   floor: number,
   frameZoom: number,
   town?: Town,
+  world?: Rect,
 ): CameraLimits {
   const box = {
     x: island.x + island.w / 4,
@@ -59,6 +68,7 @@ export function cameraLimits(
     zmin: Math.min(floor, frameZoom),
     zmax: lastStep(steps),
     ...(town && { town }),
+    ...(world && { world }),
   };
 }
 
@@ -80,6 +90,22 @@ export function clampAxis(
   return Math.min(lo + span - m + view / 2, Math.max(lo + m - view / 2, pos));
 }
 
+/** The map dp at the view's start on one axis: the camera's centre less half the area's span at the zoom. */
+export function viewStart(pos: number, span: number, zoom: number): number {
+  "worklet";
+  return pos - span / (2 * zoom);
+}
+
+// after clampAxis: a worklet is a const once the Reanimated plugin has run, so it is not hoisted
+/** Keeps the whole view inside `l.world`, in place (the whole world when the view is wider). */
+export function holdView(c: Camera, l: CameraLimits): Camera {
+  "worklet";
+  if (!l.world) return c;
+  c.x = clampAxis(c.x, l.world.x, l.world.w, l.area.w / c.zoom, 1);
+  c.y = clampAxis(c.y, l.world.y, l.world.h, l.area.h / c.zoom, 1);
+  return c;
+}
+
 // The map point under the focal stays under it.
 export function pinchCentre(pos: number, focal: number, z0: number, z1: number): number {
   "worklet";
@@ -93,7 +119,7 @@ export function clampCamera(c: Camera, l: CameraLimits): Camera {
     clampAxis(c.x, l.island.x, l.island.w, l.area.w / zoom),
     clampAxis(c.y, l.island.y, l.island.h, l.area.h / zoom),
   );
-  return l.town ? townInto(out, l.town, l.area) : out;
+  return holdView(l.town ? townInto(out, l.town, l.area) : out, l);
 }
 
 /**

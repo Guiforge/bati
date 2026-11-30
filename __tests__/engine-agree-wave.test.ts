@@ -59,7 +59,7 @@ describe("runAgree with the actors", () => {
   const appOf = (level: number, edit: (b: Record<string, Box>) => void = () => undefined) => {
     const scene = sceneOf({ n: level, light: "day", quality: "standard", day: 1 });
     const boxes = {
-      ...drawnBoxes(scene, "day", content, AREA),
+      ...drawnBoxes(scene, "day", content, level),
       ...partBoxes(scene, "day", content),
       ...actorBoxes(appWave(level, "day"), "day", 0),
     };

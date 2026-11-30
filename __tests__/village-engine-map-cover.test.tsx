@@ -8,6 +8,7 @@ import { ambiance } from "@/src/engine/lighting/ambiance";
 import { composeScene } from "@/src/engine/scene/compose";
 import { AMBIANCE_VIEW_COSTS, DIMMED_COSTS, MAP_FRAME_COST } from "@/src/engine/scene/costs";
 import type { Entity, Scene, SceneInput } from "@/src/engine/scene/types";
+import { innerWorld } from "@/src/engine/scene/world";
 import { villageInput } from "@/tools/engine/scene-cmd";
 
 type Node = NonNullable<typeof screen.root>;
@@ -52,11 +53,12 @@ describe("VillageMap covers its mount", () => {
   );
 
   test.each(CASES)(
-    "level %i %s: layer-ambiance is one ambiance-clip of the bounds holding every ambiance host, positioned relative to it",
+    "level %i %s: layer-ambiance is one ambiance-clip of the inner world holding every ambiance host, positioned relative to it",
     async (n, light) => {
       const i = input(n, light);
       const scene = compose(i);
-      const b = scene.bounds;
+      // the camera's whole view stays in the inner world (owner's phone audit 2026-11-30), so the veil covers it
+      const b = innerWorld(content, n);
       const es = scene.layers.ambiance;
       await render(<VillageMap input={i} />);
       const layer = byId("layer-ambiance");

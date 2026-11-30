@@ -24,6 +24,7 @@ import {
   fitZoom,
   focusOn,
   frameScene,
+  holdView,
   OPENING_FLOOR,
   openingBox,
   openingCover,
@@ -935,5 +936,25 @@ describe("engine camera opening cover and slanted bands", () => {
 
   test("a cover thinner than the band's rise gives a zero length, never negative", () => {
     expect(slantedBandLength(10, 120, -28)).toBe(0);
+  });
+});
+
+// owner's phone audit 2026-11-30: the outer terrain rows are another hand, the whole view stays off them
+describe("holdView", () => {
+  const world = { x: -930, y: -852, w: 1771, h: 1997 };
+  const area = { w: 400, h: 800 };
+  const limits = { island: world, area, zmin: 0.6, zmax: 2.667, world };
+  test("a view past the world's edge comes back whole inside it, on both axes", () => {
+    const c = holdView({ zoom: 0.6, x: -5000, y: 5000 }, limits);
+    expect(c.x - area.w / (2 * c.zoom)).toBeCloseTo(world.x, 6);
+    expect(c.y + area.h / (2 * c.zoom)).toBeCloseTo(world.y + world.h, 6);
+  });
+  test("a view already inside does not move, and no world leaves it alone", () => {
+    expect(holdView({ zoom: 1, x: 0, y: 0 }, limits)).toEqual({ zoom: 1, x: 0, y: 0 });
+    expect(holdView({ zoom: 1, x: -5000, y: 0 }, { ...limits, world: undefined })).toEqual({
+      zoom: 1,
+      x: -5000,
+      y: 0,
+    });
   });
 });

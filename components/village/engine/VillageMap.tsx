@@ -39,6 +39,7 @@ import type {
   Scene,
   SceneInput,
 } from "@/src/engine/scene/types";
+import { innerWorld } from "@/src/engine/scene/world";
 import type { VillageEvent } from "@/src/village/events";
 import type { GrowthContext, GrowthItem } from "@/src/village/growth";
 import { colourOf, floorColour } from "./colour";
@@ -468,6 +469,7 @@ export function VillageMap({
   const cam = useCamera({
     area,
     island: ground.area,
+    world: innerWorld(content, drawing.village.villageLevel),
     frame,
     growing: grown.playing,
     reducedMotion: modes.reducedMotion,
@@ -630,7 +632,13 @@ export function VillageMap({
     paintedForest: <PaintedForest scene={scene} input={drawing} light={light} />,
     ambiance: (
       <>
-        <Ambiance scene={scene} input={drawing} cover={cover} />
+        <Ambiance
+          scene={scene}
+          input={drawing}
+          world={innerWorld(content, drawing.village.villageLevel)}
+          camera={cam.camera}
+          area={area}
+        />
         <Glows scene={scene} t={t} light={light} quietUntil={grown.quietUntil} />
       </>
     ),

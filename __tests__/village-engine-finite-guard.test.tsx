@@ -73,7 +73,15 @@ test("Ambiance throws non-finite on a pool whose width is Infinity", async () =>
     layers: { ...scene.layers, ambiance: [bad(pool, { w: Infinity })] },
   };
   await expect(
-    render(<Ambiance scene={s} input={input} cover={{ x: 0, y: 0, w: 100, h: 100 }} />),
+    render(
+      <Ambiance
+        scene={s}
+        input={input}
+        world={{ x: 0, y: 0, w: 100, h: 100 }}
+        camera={{ get: () => ({ zoom: 1, x: 0, y: 0 }) } as never}
+        area={{ w: 100, h: 100 }}
+      />,
+    ),
   ).rejects.toThrow(/non-finite/);
 });
 

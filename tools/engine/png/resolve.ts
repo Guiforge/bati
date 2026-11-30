@@ -6,10 +6,11 @@ import { HAUTEUR_BANDEAU } from "@/components/village/iso/disposition";
 import { mapMeta } from "@/content/village/generated/config";
 import { roadsAt } from "@/content/village/generated/roads";
 import type { RoadPiece } from "@/content/village/generated/types";
-import { type Area, type Band, openingCover } from "@/src/engine/core/camera";
+import type { Area, Band } from "@/src/engine/core/camera";
 import { artOf, bodyVisualOf } from "@/src/engine/scene/art";
 import { bled, GROUND_RASTER } from "@/src/engine/scene/ground";
 import type { Content, Entity, Scene } from "@/src/engine/scene/types";
+import { innerWorld } from "@/src/engine/scene/world";
 import { contain, type SheetInfo } from "./draw";
 
 /** The reference phone of the app's first view, 412 x 915 dp, edge to edge: status bar and gesture bar 24 dp each (insets, not constants in the app). */
@@ -43,21 +44,21 @@ function isDrawn(e: Entity, light: "day" | "night", content: Content): boolean {
   );
 }
 
-/** Every entity png draws something for, by id, at its pose in map dp; with an area the veil is reported as the camera's cover of it (png's canvas is the bounds, which the cover contains, so the painted pixels are the same). */
+/** Every entity png draws something for, by id, at its pose in map dp; with the app's village level the veil is reported as the app's, the inner world (a flat fill: inside the canvas the painted pixels are the same). */
 export function drawnBoxes(
   scene: Scene,
   light: "day" | "night",
   content: Content,
-  area?: Area,
+  appLevel?: number,
 ): Record<string, Box> {
   const boxes: Record<string, Box> = {};
   const boxOf = (e: Entity) => (e.configId === GROUND_RASTER ? bled(e.pose) : e.pose);
   for (const e of Object.values(scene.layers).flat()) {
-    // the app sizes the veil to the mount, so png reads the same rule
+    // the app sizes the veil to the inner world, where the camera's whole view stays (Ambiance.tsx)
     if (isDrawn(e, light, content))
       boxes[e.id] =
-        area && e.kind === "ambiance" && e.configId === "veil"
-          ? openingCover(scene, area, content.mapMeta.zoom)
+        appLevel !== undefined && e.kind === "ambiance" && e.configId === "veil"
+          ? innerWorld(content, appLevel)
           : boxOf(e);
   }
   return boxes;

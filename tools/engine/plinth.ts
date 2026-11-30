@@ -34,7 +34,7 @@ export const PLINTH: {
   /** One switch: "off" nothing, "A" shadow and foot, "B" A plus the yard-tinted ring and the eroded edge. */
   variant: "B",
   /** The buildings it applies to (configId). */
-  ids: ["quarry"],
+  ids: ["quarry", "archery_range", "castle_wall", "tent", "dragon_lair", "barn"],
   /** `gate`: dp past the footprint's outline over which the cast shadow fades in (inside it the body hides it). `reach`: dp
    * deep from the plinth's outline the shadow lies (the skirt's shadow is one wide blob under the whole plinth: laid on
    * all of it, the plinth went dark; the ring alone matches the shaded grass beyond its edge). */
@@ -144,6 +144,7 @@ type Job = {
 };
 
 /** The plinth of one lit painting, in place (the cast map and the yard are read, never written). */
+// biome-ignore lint/complexity/noExcessiveCognitiveComplexity: one per-pixel bake pass, split would hide the shared rasters
 function groundPlinth(r: Raster, job: Job, cast: ReturnType<typeof castMap>): void {
   const P = PLINTH;
   const { pose, footprint } = job.building;
@@ -208,6 +209,7 @@ function groundPlinth(r: Raster, job: Job, cast: ReturnType<typeof castMap>): vo
 }
 
 /** The plinths of the buildings PLINTH.ids names, in place on their lit paintings; `skirts` are skirtsToBake()'s. */
+// biome-ignore lint/complexity/noExcessiveCognitiveComplexity: one per-pixel bake pass, split would hide the shared rasters
 export function groundPlinths(skirts: readonly Entity[]): void {
   if (PLINTH.variant === "off") return;
   const cache = process.env.ENGINE_CACHE ?? path.join(ROOT, ".cache");

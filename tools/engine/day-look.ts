@@ -59,7 +59,7 @@ const golden = {
   },
   /** G8L-63: the day's cast shadow as a violet multiply (cast-shadows.ts shadeRgb): the ground x `mul` per channel at
    * full cover, so a shadow is always the ground darker and bluer, never a dark fill over a dark ground. */
-  shadow: { mul: [0.42, 0.44, 0.6] },
+  shadow: { mul: [0.46, 0.45, 0.52] },
   /** The heart's day grade (cast-shadows.ts HEART): its lift and warmth, and the sunlit island's contrast and colour. */
   heart: {
     lift: 0.18,

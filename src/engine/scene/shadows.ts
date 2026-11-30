@@ -20,7 +20,7 @@ export const SUN = {
   // G8L-56: day 0.72 -> 0.85, shadows as dense as the target's (rounds/g8l-56/targets/gold-*)
   mix: { day: 0.85, night: 0.5 },
   soft: [1.5, 7],
-  weights: [0.6, 0.4],
+  weights: [0.35, 0.65],
 } as const;
 
 /** Map dp the two box blurs of SUN.soft reach past a shape (two passes each, so twice the wider radius), and a margin. */

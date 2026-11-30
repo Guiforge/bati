@@ -36,25 +36,35 @@ An empty gallery keeps its own direct create button.
 
 ## Layout
 
-The header says where the hero stands: beside the title, the building's own painting at 48 dp at the
-hero's rank (`getBuildingIconAsset`, the helper the village uses, so rough, solid or grand by the same
-rule; rough before the building is built, and nothing is locked), and under it the smith in his bubble (`VillagerSays`, the bubble the villager lines use, without the cue machinery)
-with one fixed line, `forge.smith_greeting`, which speaks of everything made here, not of quests
-only. There is no subtitle: the bubble says it. A warm glow from `rawColors.primary` fades from the top
+The header says where the hero stands. On day one, nothing made, the smith speaks under the title in
+his bubble (`VillagerSays`, the bubble the villager lines use, without the cue machinery) with one
+fixed line, `forge.smith_greeting`, the one voice on the page. Once the hero has made something, he
+is only his face beside the title (`VillagerMedallion`): a fixed line read on every visit was the
+largest bright surface of the screen and outweighed what the hero made (design and persona audits of
+2026-11-30). The building's 48 dp painting that sat beside the title is gone for the same audits: at
+that size it read as a smudge, not as the village's Forge. There is no subtitle. A warm glow from `rawColors.primary` fades from the top
 of the page before the lists. The header is sized so **New quest** stays above the fold at 130 %
 text on 360x640.
 
 Then one column, never a grid. Each row carries a 40 dp picture before its name, the same one the
 pack-share list draws (`rowsOf` in `app/pack-share.tsx`): the quest's cover, the adventure's, the boss's
-own photo or its monster, the movement's. A quest with no cover keeps the empty box, so every row has
-one shape. In this order, the most frequent first:
+own photo or its monster, the movement's. A quest with no cover wears the placeholder medallion the
+Quests gallery shows: `listQuestTemplates` hands it `assets/placeholder.jpg` and `getQuestAsset` draws
+that, here and in pack-share. `getQuestThumb` read it as no cover, and the same quest had a picture in
+the gallery and an empty box in the Forge. Each section is its label, "See all" beside it only when
+there is more than the three shown, its rows, and its **New …** button. One button on the page is
+filled: the first section's, the one the hero came for; the others are outlined. An empty section's
+line is smaller than a row's name, so what is missing never outweighs what exists. Sections are 32 dp
+apart. In this order, the most frequent first:
 
 1. **Your quests**: the last three the hero wrote, "See all" (the Quests gallery, which already
    leads with the hero's own), and **New quest**.
-2. **Your adventures**: the same, with **Write an adventure**.
+2. **Your adventures**: the same, with **New adventure** (`adventures.editor_title_new`, a noun like its three neighbours; the gallery keeps its own "Write an adventure").
 3. **Your bosses**: the last three, "See all" (`/bosses`), and **New boss** (`/bosses/edit`), the
    [boss editor](boss-editor.md). A boss only exists to end an adventure, so it follows them.
 4. **Your exercises**: the same as quests; "See all" opens the catalogue on the hero's own (`?mine=1`).
+Then **Exchanges**, one label over the two ways a file travels:
+
 5. **Share my creations** (`forge-share`, only once the hero has made something): opens
    `/pack-share`, the list of everything they made and still use (adventures, quests, bosses,
    exercises), all ticked, with "All" and "None" per section. Share prepares one `.bati.json` file

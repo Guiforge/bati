@@ -1487,7 +1487,8 @@
     "share": "Compartir mis creaciones",
     "share_hint": "Un solo archivo con lo que elijas, fotos incluidas.",
     "import_failed": "No se pudo abrir el archivo. Inténtalo de nuevo.",
-    "smith_greeting": "Aquí se forja todo, hasta tus monstruos. Dime qué necesitas, yo pongo el fuego."
+    "smith_greeting": "Aquí se forja todo, hasta tus monstruos. Dime qué necesitas, yo pongo el fuego.",
+    "exchanges": "Intercambios"
   },
   "village": {
     "forge_enter": "Entrar en la forja",

@@ -2811,7 +2811,8 @@
     "share": "分享我的作品",
     "share_hint": "一个文件装下你选的内容，照片也在里面。",
     "import_failed": "文件打不开，请重试。",
-    "smith_greeting": "这里什么都能锻出来，连你的怪物也行。说你要什么，火我来添。"
+    "smith_greeting": "这里什么都能锻出来，连你的怪物也行。说你要什么，火我来添。",
+    "exchanges": "交换"
   },
   "outing_display": {
     "title": "户外训练显示",

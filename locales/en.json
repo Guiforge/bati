@@ -1418,7 +1418,8 @@
     "share": "Share my creations",
     "share_hint": "One file with what you choose, photos included.",
     "import_failed": "The file could not be opened. Try again.",
-    "smith_greeting": "Everything gets forged here, even your monsters. Tell me what you need, I'll bring the fire."
+    "smith_greeting": "Everything gets forged here, even your monsters. Tell me what you need, I'll bring the fire.",
+    "exchanges": "Exchanges"
   },
   "village": {
     "forge_enter": "Enter the forge",

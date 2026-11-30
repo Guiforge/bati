@@ -16,3 +16,4 @@ HEAD at d110598d1. `../MAXZOOM-20261129/maxzoom.sh` without and with `&probe=gra
 - The night vignette fix holds while panning (no screen-sized square in the mid-pan shots), and the
   campfire has no villager under it (`campfire-gradshadow.jpg`).
 - Not shipped: the default stays on the blurs until the owner has looked at the pair (DECISIONS row 25).
+- Day pair after the switch (171eb2d18, gradients by default): `pair-max-day.jpg` (left `probe=blurshadow`, right default), RMSE 0.60 %, no visible difference.

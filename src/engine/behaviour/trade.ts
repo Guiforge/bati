@@ -163,8 +163,11 @@ function weighted(
   return [...names]
     .map((p) => {
       const cells = placeCells(content, input.villageLevel, input.standing, p);
-      // a cell behind a painting (the campfire's bowl) puts the feet under it: kept only when no open cell remains
-      const open = cells.filter((c) => !input.veil || !(getCell(input.veil, c) ?? 0));
+      // the campfire's cells behind its bowl put the feet under it: kept only when no open cell remains. Only the fire:
+      // moving any other place's stop changes the host it rests by, and the wave's one-figure-per-host rule seats fewer
+      const open = cells.filter(
+        (c) => p !== "place:fire" || !input.veil || !(getCell(input.veil, c) ?? 0),
+      );
       return {
         cells: open.length > 0 ? open : cells,
         weight: weightOf(table, p),

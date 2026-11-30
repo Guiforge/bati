@@ -335,7 +335,7 @@
     "editor_search": "Suchen",
     "editor_no_results": "Keine Übung passt dazu.",
     "editor_target": "Ziel",
-    "editor_remove": "Entfernen",
+    "editor_remove": "Übung {{n}} entfernen",
     "editor_incomplete_exercises": "Füge mindestens eine Übung hinzu.",
     "editor_incomplete_name": "Deine Quest braucht einen Namen.",
     "editor_delete": "Löschen",
@@ -409,7 +409,11 @@
     "go_without_gps": "Ohne GPS losgehen",
     "editor_exercise_up": "Übung {{n}} nach oben",
     "editor_exercise_down": "Übung {{n}} nach unten",
-    "editor_delete_quest": "Diese Quest löschen"
+    "editor_delete_quest": "Diese Quest löschen",
+    "editor_reorder": "Sortieren",
+    "editor_reorder_label": "Übungen sortieren",
+    "editor_reorder_done_label": "Sortieren beenden",
+    "editor_moved": "{{name}}, Position {{n}} von {{total}}"
   },
   "adventures": {
     "editor_saved": "Abenteuer gespeichert",

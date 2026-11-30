@@ -327,7 +327,7 @@
     "editor_search": "搜索",
     "editor_no_results": "没有匹配的动作。",
     "editor_target": "目标",
-    "editor_remove": "移除",
+    "editor_remove": "移除动作 {{n}}",
     "editor_incomplete_exercises": "至少添加一个动作。",
     "editor_incomplete_name": "任务需要一个名字。",
     "editor_delete": "删除",
@@ -396,7 +396,11 @@
     "go_without_gps": "不带 GPS 出发",
     "editor_exercise_up": "将动作 {{n}} 上移",
     "editor_exercise_down": "将动作 {{n}} 下移",
-    "editor_delete_quest": "删除这个任务"
+    "editor_delete_quest": "删除这个任务",
+    "editor_reorder": "调整顺序",
+    "editor_reorder_label": "调整动作顺序",
+    "editor_reorder_done_label": "完成调整顺序",
+    "editor_moved": "{{name}}，第 {{n}} 位，共 {{total}} 个"
   },
   "adventures": {
     "gallery_title": "冒险",

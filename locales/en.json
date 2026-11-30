@@ -335,7 +335,7 @@
     "editor_search": "Search",
     "editor_no_results": "No exercise matches that.",
     "editor_target": "Target",
-    "editor_remove": "Remove",
+    "editor_remove": "Remove exercise {{n}}",
     "editor_incomplete_exercises": "Add at least one exercise.",
     "editor_incomplete_name": "Your quest needs a name.",
     "editor_delete": "Delete",
@@ -409,7 +409,11 @@
     "go_without_gps": "Go out without GPS",
     "editor_exercise_up": "Move exercise {{n}} up",
     "editor_exercise_down": "Move exercise {{n}} down",
-    "editor_delete_quest": "Delete this quest"
+    "editor_delete_quest": "Delete this quest",
+    "editor_reorder": "Reorder",
+    "editor_reorder_label": "Reorder the exercises",
+    "editor_reorder_done_label": "Done reordering",
+    "editor_moved": "{{name}}, position {{n}} of {{total}}"
   },
   "adventures": {
     "editor_saved": "Adventure saved",

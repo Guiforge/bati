@@ -343,7 +343,7 @@
     "editor_search": "Buscar",
     "editor_no_results": "Ningún ejercicio coincide.",
     "editor_target": "Objetivo",
-    "editor_remove": "Quitar",
+    "editor_remove": "Quitar el ejercicio {{n}}",
     "editor_incomplete_exercises": "Añade al menos un ejercicio.",
     "editor_incomplete_name": "Tu misión necesita un nombre.",
     "editor_delete": "Eliminar",
@@ -422,7 +422,11 @@
     "go_without_gps": "Salir sin GPS",
     "editor_exercise_up": "Subir el ejercicio {{n}}",
     "editor_exercise_down": "Bajar el ejercicio {{n}}",
-    "editor_delete_quest": "Eliminar esta misión"
+    "editor_delete_quest": "Eliminar esta misión",
+    "editor_reorder": "Reordenar",
+    "editor_reorder_label": "Reordenar los ejercicios",
+    "editor_reorder_done_label": "Terminar de reordenar",
+    "editor_moved": "{{name}}, posición {{n}} de {{total}}"
   },
   "adventures": {
     "editor_saved": "Aventura guardada",

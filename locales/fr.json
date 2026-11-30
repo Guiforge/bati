@@ -981,7 +981,7 @@
     "editor_name": "Nom",
     "editor_name_placeholder": "Forge du matin",
     "editor_new_title": "Nouvelle quête",
-    "editor_remove": "Retirer",
+    "editor_remove": "Retirer l'exercice {{n}}",
     "editor_no_results": "Aucun exercice ne correspond.",
     "editor_search": "Rechercher",
     "editor_target": "Objectif",
@@ -1115,7 +1115,11 @@
     "go_without_gps": "Sortir sans GPS",
     "editor_exercise_up": "Monter l'exercice {{n}}",
     "editor_exercise_down": "Descendre l'exercice {{n}}",
-    "editor_delete_quest": "Supprimer cette quête"
+    "editor_delete_quest": "Supprimer cette quête",
+    "editor_reorder": "Réordonner",
+    "editor_reorder_label": "Réordonner les exercices",
+    "editor_reorder_done_label": "Finir de réordonner",
+    "editor_moved": "{{name}}, position {{n}} sur {{total}}"
   },
   "recovery": {
     "description": "Une séance s'est arrêtée en cours de route.",

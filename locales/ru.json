@@ -351,7 +351,7 @@
     "editor_search": "Поиск",
     "editor_no_results": "Ничего не найдено.",
     "editor_target": "Цель",
-    "editor_remove": "Убрать",
+    "editor_remove": "Убрать упражнение {{n}}",
     "editor_incomplete_exercises": "Добавь хотя бы одно упражнение.",
     "editor_incomplete_name": "Твоему заданию нужно название.",
     "editor_delete": "Удалить",
@@ -435,7 +435,11 @@
     "go_without_gps": "Выйти без GPS",
     "editor_exercise_up": "Поднять упражнение {{n}}",
     "editor_exercise_down": "Опустить упражнение {{n}}",
-    "editor_delete_quest": "Удалить это задание"
+    "editor_delete_quest": "Удалить это задание",
+    "editor_reorder": "Изменить порядок",
+    "editor_reorder_label": "Изменить порядок упражнений",
+    "editor_reorder_done_label": "Закончить изменение порядка",
+    "editor_moved": "{{name}}, позиция {{n}} из {{total}}"
   },
   "adventures": {
     "editor_saved": "Приключение сохранено",

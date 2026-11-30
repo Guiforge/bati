@@ -5,6 +5,7 @@
 import { Redirect, useIsFocused, useLocalSearchParams } from "expo-router";
 import { useEffect, useState } from "react";
 import { ScrollView } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Text, XStack, YStack } from "tamagui";
 import { AppButton } from "@/components/common/AppButton";
 import { ScreenBackButton } from "@/components/common/ScreenBackButton";
@@ -136,6 +137,7 @@ const PALIERS = Array.from({ length: 12 }, (_, i) => i + 1);
 
 function DevIso({ params }: { params: DevIsoParams }) {
   const focused = useIsFocused();
+  const insets = useSafeAreaInsets();
   const reducedMotion = useReducedMotion();
   // shortcut: `now` is fixed at mount, so the light does not switch at 20:00 while the route
   // stays open; upgrade when the Village tab owns a live clock.
@@ -182,7 +184,7 @@ function DevIso({ params }: { params: DevIsoParams }) {
   }, []);
 
   return (
-    <YStack flex={1} bg="background">
+    <YStack flex={1} bg="background" pt={params.nu === "1" ? 0 : insets.top}>
       {params.nu === "1" ? null : (
         <XStack testID="dev-iso-barre" items="center">
           <ScreenBackButton />

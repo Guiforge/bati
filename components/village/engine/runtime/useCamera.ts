@@ -57,7 +57,7 @@ export type CameraApi = {
   panBy: (dx: number, dy: number) => void;
   /** Zoom by a factor around a focal point, in dp from the area centre (incremental). */
   pinchBy: (k: number, focal: Point) => void;
-  /** The gesture ended: settle the level and write villageRuntime.camera. */
+  /** The gesture ended: settle the level and write villageRuntime.camera. Is `settle` itself (the pan test names it): callers must pass no argument. */
   release: () => void;
   /** The pan ended with a velocity (dp/s): glide to where the decay would rest, then settle. A worklet: the pan's `onEnd` calls it on the UI thread. */
   fling: (vx: number, vy: number) => void;
@@ -265,7 +265,7 @@ export function useCamera({
       flung.set(-1);
       camera.set(pinchInto({ ...camera.get() }, k, focal[0], focal[1], limits));
     },
-    release: () => settle(),
+    release: settle,
     // shortcut: a 350 ms glide to the decay's rest point replaces the 0.985 decay (questions item 6); split the camera into scalars for withDecay if the phone feels wrong.
     fling,
     doubleTap: () => glide(clampCamera(reframeTarget(camera.get(), frame, growing), limits)),

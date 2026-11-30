@@ -5,3 +5,6 @@ Image budget: 10 USD for this run. Spent: 0.00 USD.
 | Round | Found (A/B/C) | Fixed | Reverted | Parked | Time | Notes |
 | --- | --- | --- | --- | --- | --- | --- |
 | 0 | baseline | | | | | 72 atelier renders |
+| 1 | 0/29/17 after triage (5 A downgraded) | 6 (GLI-01, GLI-05, ART-06, GLI-02, GLI-03, GLI-04) | 0 | 12 duplicates | about 3 h | 2 new from verify; 0.21 USD |
+
+Estimated rounds left: the remaining B are mostly paint (top-tier wow, densification, districts) or composition; 3 to 5 more rounds before budget or stall.

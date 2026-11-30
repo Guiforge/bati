@@ -8,5 +8,6 @@ Image budget: 10 USD for this run. Spent: 0.00 USD.
 | 1 | 0/29/17 after triage (5 A downgraded) | 6 (GLI-01, GLI-05, ART-06, GLI-02, GLI-03, GLI-04) | 0 | 12 duplicates | about 3 h | 2 new from verify; 0.21 USD |
 | 2 | 0/32/36 after triage | 3 (GLI-04, COMP-02, GLI-01) | 0 | 11 duplicates | about 3 h | 2 not fixed, retried in R3 |
 | 3 | 0/36/42 after triage | 0 | 1 (CA-06) | 5 (2 after two tries, 3 owner questions) | about 2.5 h | night retries too weak |
+| 4 | 0/30/42 | 2 (R2-PRO-04 fountain, R3-CA-06) | 0 | 0 | about 2 h | 2 surfaced top-stage issues logged |
 
 Estimated rounds left: the remaining B are mostly paint (top-tier wow, densification, districts) or composition; 3 to 5 more rounds before budget or stall.

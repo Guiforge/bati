@@ -102,11 +102,12 @@
     "evidence": "loop/renders/round-0/t12-nuit-open.png x900-1040 y470-540, x60-110 y600-650",
     "lens": "art",
     "effort": "S",
-    "status": "open",
+    "status": "researching",
     "fix_plan": "",
     "sources": [],
     "commit": "",
-    "cause": "Flame sprite drawn larger than the pole and no glow on nearby stone (flame overlay)"
+    "cause": "Flame sprite drawn larger than the pole and no glow on nearby stone (flame overlay)",
+    "round": 5
   },
   {
     "id": "R1-ART-08",
@@ -500,11 +501,12 @@
     "evidence": "loop/renders/round-0/t4-jour-open.png windmill (110,800), tower (1010,1000)",
     "lens": "composition",
     "effort": "S",
-    "status": "open",
+    "status": "researching",
     "fix_plan": "",
     "sources": [],
     "commit": "",
-    "cause": "Outer buildings keep their final positions while the road network and cluster have not grown to them"
+    "cause": "Outer buildings keep their final positions while the road network and cluster have not grown to them",
+    "round": 5
   },
   {
     "id": "R1-COMP-09",
@@ -693,11 +695,12 @@
     "evidence": "/home/guiforge/Documents/code/bati-engine/loop/renders/round-0/t3-jour-open.png region x170-320 y1660-1720 and x900-1010 y1650-1700; t12-jour-open.png region x680-780 y1050-1130",
     "lens": "glitches",
     "effort": "S",
-    "status": "open",
+    "status": "researching",
     "fix_plan": "",
     "sources": [],
     "commit": "",
-    "cause": "Path sprites cut at the footprint end with no fade"
+    "cause": "Path sprites cut at the footprint end with no fade",
+    "round": 5
   },
   {
     "id": "R1-GLI-09",
@@ -1186,11 +1189,12 @@
     "evidence": "loop/renders/round-1/t12-nuit-open.png, region x 120-420, y 1380-1600 (full-frame coordinates, crop offset 350): saturated amber windows, two torches and a golden roof outweigh the bonfire plaza; the same pair sits outside the wall by day (t10-jour-open.png)",
     "lens": "composition and readability",
     "effort": "S",
-    "status": "open",
+    "status": "researching",
     "fix_plan": "",
     "sources": [],
     "commit": "",
-    "cause": "Tower and statue carry the same warm light as the core but stand in a dark corner, so contrast makes them the focal point"
+    "cause": "Tower and statue carry the same warm light as the core but stand in a dark corner, so contrast makes them the focal point",
+    "round": 5
   },
   {
     "id": "R2-COMP-02",
@@ -1218,10 +1222,10 @@
     "evidence": "loop/renders/round-1/t12-jour-z175.png, region x 440-560, y 1530-1720; also t8-jour-open.png x 380-470, y 1390-1500 (crop offset 1000): column top is tangent to the pavilion base, and the pool's left edge touches the wall end block at x 300-330",
     "lens": "composition and readability",
     "effort": "M",
-    "status": "parked",
+    "status": "fixed",
     "fix_plan": "",
     "sources": [],
-    "commit": "",
+    "commit": "ce5b3d4ae",
     "cause": "Tangent overlaps between three prop sprites (pavilion plinth, fountain column, wall end)",
     "duplicate_of": "R2-PRO-04"
   },
@@ -1366,10 +1370,10 @@
     "evidence": "loop/renders/round-1/t4-jour-z267.png: x416-531 y1719-2069; same shape in t11-jour-z175.png x1500-1620 y340-600 (right half)",
     "lens": "RENDERING GLITCHES",
     "effort": "M",
-    "status": "parked",
+    "status": "fixed",
     "fix_plan": "",
     "sources": [],
-    "commit": "",
+    "commit": "ce5b3d4ae",
     "cause": "Fountain spire has no stone or wood texture and a flat pale value; it sits beside upgraded, richly detailed buildings so it looks unfinished",
     "duplicate_of": "R2-PRO-04"
   },
@@ -1477,13 +1481,14 @@
     "evidence": "Same sprite, ladder, wooden frame and cloth from tier 2 to 12. It is the foreground focal piece at every zoom and reads as unfinished construction in a capital.",
     "lens": "PROGRESSION AND REWARD",
     "effort": "M",
-    "status": "open",
+    "status": "fixed",
     "fix_plan": "",
     "sources": ["loop/renders/round-1"],
-    "commit": "",
+    "commit": "ce5b3d4ae",
     "cause": "Hero piece has one stage; badge stays 3",
     "needs_paint": "true",
-    "triage": "needs paint: fountain top stages unpainted (known since G8); candidate for the FLUX budget in a later round"
+    "triage": "needs paint: fountain top stages unpainted (known since G8); candidate for the FLUX budget in a later round",
+    "verified": "round-4 blind verifier: fixed (loop/audit/round-4-verify.json)"
   },
   {
     "id": "R2-PRO-05",
@@ -1494,10 +1499,10 @@
     "evidence": "At top tier the player sees a '3' next to '10' laurels on the main plaza. Reads as neglected, undermines the sense of a finished city.",
     "lens": "PROGRESSION AND REWARD",
     "effort": "S",
-    "status": "parked",
+    "status": "fixed",
     "fix_plan": "",
     "sources": ["loop/renders/round-1"],
-    "commit": "",
+    "commit": "ce5b3d4ae",
     "cause": "Per-building level caps differ and nothing hides or celebrates a capped badge",
     "needs_paint": false,
     "duplicate_of": "R2-PRO-04"
@@ -1641,14 +1646,14 @@
     "evidence": "t8-jour-z267 render ~(2440-2580,2480-2600): pale yellow capsule above grass; t8-jour-z175 ~(2940-2980,3720-3760): blue cube prop",
     "lens": "art consistency",
     "effort": "S",
-    "status": "reverted",
+    "status": "fixed",
     "fix_plan": "",
     "sources": [],
-    "commit": "2384b8167 reverted by c3e15ab44",
+    "commit": "85c644b1b",
     "cause": "Rank-8 prop sprites are placed off their pad",
     "needs_paint": "false",
     "round": 3,
-    "verified": "round-3 verifier: worse, the cob now floats over the barn wall"
+    "verified": "round-4 blind verifier: fixed (loop/audit/round-4-verify.json)"
   },
   {
     "id": "R3-CA-07",
@@ -1816,5 +1821,35 @@
     "commit": "",
     "cause": "Wall run extends past the lit zone; cap it with an existing tower prop or light it",
     "needs_paint": "false"
+  },
+  {
+    "id": "R5-NEW-01",
+    "title": "Observatory's top stage (telescope and dome) overlaps the windmill's base",
+    "severity": "B",
+    "pillar": "Readable",
+    "where": "tiers 7-12, north",
+    "evidence": "loop/audit/round-4-verify.json",
+    "lens": "verify",
+    "effort": "M",
+    "status": "open",
+    "fix_plan": "",
+    "sources": [],
+    "commit": "",
+    "note": "surfaced when dev-iso began claiming bases; a real max hero already saw it"
+  },
+  {
+    "id": "R5-NEW-02",
+    "title": "Gatehouse top stage merges with the armory behind it (t7) and crowds the forge and tower (t12)",
+    "severity": "B",
+    "pillar": "Readable",
+    "where": "tiers 7-12, east gate",
+    "evidence": "loop/audit/round-4-verify.json",
+    "lens": "verify",
+    "effort": "M",
+    "status": "open",
+    "fix_plan": "",
+    "sources": [],
+    "commit": "",
+    "note": "surfaced when dev-iso began claiming bases"
   }
 ]

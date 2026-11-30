@@ -452,7 +452,8 @@ describe("budget, waves and mounts", () => {
     const animals = Array.from({ length: n }, (_, i) => actor(`an${i}`, "animal"));
     const r = run(s, "rich", planOf({ actors: animals }));
     // the plan actors; the cloud shadows have no animated host of their own
-    expect(r.lines.mountedAnimatedHosts.value).toBe(n + overlayByHand(s, "day").animated);
+    // an animal mounts two animated hosts: its host and its sheet image, slid to the step's frame
+    expect(r.lines.mountedAnimatedHosts.value).toBe(2 * n + overlayByHand(s, "day").animated);
     expect(r.lines.mountedAnimatedHosts.ok).toBe(false);
   });
 
@@ -487,7 +488,8 @@ describe("budget, waves and mounts", () => {
     const r = run(s, "rich", plan);
     expect(r.lines.animalsAndBirds.value).toBe(sceneBirds + 2);
     // an air actor is an active host too (KIND_COSTS.air), a walker-free plan still counts animals
-    expect(r.lines.activeAnimatedHosts.value).toBe(2);
+    // the animal's two animated hosts and the air actor's one
+    expect(r.lines.activeAnimatedHosts.value).toBe(3);
   });
 
   test("plan actors add their KIND_COSTS rows to total and perKind", () => {
@@ -509,7 +511,7 @@ describe("budget, waves and mounts", () => {
     });
     expect(r.perKind.animal).toEqual({
       hostViews: 3,
-      animatedHosts: 1,
+      animatedHosts: 2,
       fabricProps: 0,
       paths: 0,
       groups: 0,
@@ -517,7 +519,7 @@ describe("budget, waves and mounts", () => {
       images: 1,
     });
     expect(r.total.hostViews).toBe(before.total.hostViews + 7);
-    expect(r.total.animatedHosts).toBe(before.total.animatedHosts + 3);
+    expect(r.total.animatedHosts).toBe(before.total.animatedHosts + 4);
     expect(r.total.images).toBe(before.total.images + 3);
   });
 
@@ -557,13 +559,14 @@ describe("budget, waves and mounts", () => {
     expect(r.ok).toBe(true);
     // G8L-49: the walkers are back, at most quality.json's rich 4 (engine-shipped-walkers)
     expect(r.lines.walkersPerWave).toEqual({ value: 4, ceiling: 4, ok: true });
+    // the hens are hidden until painted: 9 became 5
     expect(r.lines.animalsAndBirds).toEqual({
-      value: 9,
+      value: 5,
       ceiling: Number.POSITIVE_INFINITY,
       ok: true,
     });
-    expect(r.lines.activeAnimatedHosts).toEqual({ value: 59, ceiling: 88, ok: true });
-    expect(r.lines.mountedAnimatedHosts).toEqual({ value: 79, ceiling: 125, ok: true });
+    expect(r.lines.activeAnimatedHosts).toEqual({ value: 57, ceiling: 88, ok: true });
+    expect(r.lines.mountedAnimatedHosts).toEqual({ value: 77, ceiling: 125, ok: true });
   });
 
   // G8L-28: the party lifts the walkers cap, so on the shipped content (rich walkersPerWave 4) it sends 5 traders walking

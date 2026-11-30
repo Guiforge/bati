@@ -102,7 +102,6 @@ const actor = (id: string, anchor: [number, number]) => ({
   // G8L-19b: the back view is the painted face until a back is painted (the blockout's back before)
   walkBack: face(id, anchor, false),
 });
-const HEN = "content/village/life/blockout/hen.webp";
 const BURST = "content/village/effects/blockout/reveal_burst.webp";
 const layer = (w: number, h: number) => ({ key: "k", w, h });
 const s = (day: ReturnType<typeof layer> | null, night = day, columns = 1, rows = 1) => ({
@@ -228,16 +227,16 @@ describe("sheets in the node index", () => {
     expect(sh.animalSheets.mice).toEqual(strip(3, 155, 109, [77.5, 109], "mouse_bande"));
   });
 
-  test("the hen is a blockout strip, the dragon and fireflies have no image", () => {
+  test("the hens (hidden until painted), the dragon and fireflies have no image", () => {
     expect(sh.animalSheets.hen).toEqual({
       anchor: [59, 84],
       columns: 3,
       rows: 1,
       frames: 3,
-      frame: [150, 95],
+      frame: null,
       fps: 8,
-      day: img(HEN, 450, 95),
-      night: img(HEN, 450, 95),
+      day: null,
+      night: null,
       production: false,
     });
     expect(sh.animalSheets.dragon).toEqual({
@@ -326,7 +325,7 @@ describe("sheets in the app and dev indexes", () => {
     expect(Object.keys(at(exported(dev, "actorSheets"), "smith") as object)).toEqual(
       [...POSES, "idle", "walk", "walkBack"].sort(),
     );
-    expect(at(exported(dev, "animalSheets"), "hen.day.src")).toBe("../life/blockout/hen.webp");
+    expect(at(exported(dev, "animalSheets"), "hen.day")).toBeNull();
     expect(at(exported(dev, "animalSheets"), "cat.day.src")).toBe(
       `${R}${I}/creatures/cat_bande.webp`,
     );

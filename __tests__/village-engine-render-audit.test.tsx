@@ -780,11 +780,17 @@ const planAdds = (m: Measured, plan: WavePlan) => {
   const [a, b] = [budgeted(m, plan), budgeted(m, null)];
   return {
     hostViews: a.hostViews - b.hostViews,
-    animatedHosts: a.animatedHosts - b.animatedHosts,
+    // an animal without a sheet has no image to slide, so no second animated host
+    animatedHosts: a.animatedHosts - b.animatedHosts - artlessAnimals(m, plan),
     // an animal or air actor whose sheet content has not shipped draws no image, as declared() counts a slot part only with art
     images: a.images - b.images - artless(m, plan),
     svgs: a.svgs - b.svgs,
   };
+};
+const artlessAnimals = (m: Measured, plan: WavePlan) => {
+  const light = m.input.light === "night" ? "night" : "day";
+  const sheets = content.art.animalSheets as Record<string, Record<string, unknown> | undefined>;
+  return plan.actors.filter((a) => a.kind === "animal" && !sheets[a.configId]?.[light]).length;
 };
 const artless = (m: Measured, plan: WavePlan) => {
   const light = m.input.light === "night" ? "night" : "day";

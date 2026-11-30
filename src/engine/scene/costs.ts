@@ -59,9 +59,9 @@ export const KIND_COSTS: Record<EntityKind, RenderCost> = {
   bridge: cost(),
   statue: cost(),
   prop: cost(),
-  inhabitant: cost(), // a still figure: its image is the body slot part, as for a building; its contact shadow is CONTACT_COST
+  inhabitant: cost(1, 1), // a still figure that breathes: its host is animated (the breath), its image is the body slot part; its contact shadow is CONTACT_COST
   trader: cost(2, 1, [], 1), // the figure's host and its shadow View, the one animated host moves both; its image is the body
-  animal: cost(3, 1, [], 1), // the host, its contact shadow View, the wrapper that clips its sheet to the first frame (not the shadow), and that frame's image
+  animal: cost(3, 2, [], 1), // the host, its contact shadow View, the wrapper that clips its sheet to one frame (not the shadow), and the sheet's image, slid to the step's frame: the second animated host
   trophy: cost(),
   monument: cost(),
   air: cost(1, 1, [], 1), // the first frame of its sheet

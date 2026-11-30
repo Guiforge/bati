@@ -47,3 +47,34 @@ shadows (`FOOT_SHADOW`), hens hidden, the dummy soldier's tool drawn after the b
 Still owed, all paint: hens (restore `light: "any"` and both sheet paths in `hen.json` and `hen_barn.json`, the blockout was
 `life/blockout/hen.webp`; see the `ponytail:` in `plan.ts` `placeSpots`), a splash for the well (no existing effect kind
 fits: the rig burst is sparks), walk-away views for `walkBack`, the soldier's painted blade in `soldier_body.webp`.
+
+## More owner notes (same day)
+
+- The Grand Chemin bridge seems to enter the rampart: its painting overlaps the corner cell (17,16). Owner's choice: open
+  the corner (remove that wall cell), the bridge becomes the town gate there.
+- Level 1: on the road beside the campfire, two logs have their top cut by a dark grass tuft drawn over them. Not the
+  painted ground or decor layers (toggling them changes nothing).
+- Birds fly backwards (the crossing birds are never mirrored to their heading).
+- Ideas he asked for: a light random mist; birds taking off now and then (2 or 3 painted loops, FLUX first); windows
+  that light and fade slowly at random; the fire's light breathing with its flames; the fountain's jets shimmering.
+
+## Fable's detail pass (30 phone stills, levels 1, 3, 6, 9, 12, day and night, three zooms)
+
+Code or content: opaque orange discs at light points (one floats over the well's water); flag braziers impaled on the
+observatory dome and the watchtower roof, four identical copies; the fountain's level 3 laundry left under the wall; a
+villager sitting on nothing; hard blue-grey plinth shadows (lighter than the ground at night); the painted market glowing
+at night with no source; a rank coin over a villager; red flags too saturated at night; a one-pixel orange spark line over
+the arena. Local retouch: magenta fringes on the archery range at rank 3 (checked: two violet streaks); grey or white
+plinths left in sprites (bench, fence, target); a broom and a tortoise the size of a door. New paint: fountain and barn
+top ranks (known, blocked on paint), a cold grey millstone and rock, a flat brown torch.
+
+## Order agreed with the owner
+
+1. Lot B, village life (done: a593e1853 and the seven commits before it).
+2. Rampart corner opened for the bridge; birds mirrored.
+3. Fable's code and content items.
+4. The cut logs.
+5. Local retouches.
+6. Mist, then windows, fire light, fountain shimmer.
+7. New paint and birds taking off: FLUX trials judged on a page first.
+Gags and the other ideas wait for the end.

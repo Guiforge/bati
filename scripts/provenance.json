@@ -15066,11 +15066,6 @@
     "model": "generate-skirts",
     "derived_from": ["content/village/map/dressing.json", "content/village/buildings/windmill"]
   },
-  "content/village/generated/skirts/0c09d27b41d1b74d.webp": {
-    "provider": "engine",
-    "model": "generate-skirts",
-    "derived_from": ["content/village/map/dressing.json", "content/village/buildings/keep"]
-  },
   "content/village/generated/skirts/0f76d9b51827979e.webp": {
     "provider": "engine",
     "model": "generate-skirts",
@@ -15080,11 +15075,6 @@
     "provider": "engine",
     "model": "generate-skirts",
     "derived_from": ["content/village/map/dressing.json", "content/village/buildings/barn"]
-  },
-  "content/village/generated/skirts/17001ba62bd929b3.webp": {
-    "provider": "engine",
-    "model": "generate-skirts",
-    "derived_from": ["content/village/map/dressing.json", "content/village/buildings/high_road"]
   },
   "content/village/generated/skirts/18fcdd9aefdb89a9.webp": {
     "provider": "engine",
@@ -15139,11 +15129,6 @@
     "model": "generate-skirts",
     "derived_from": ["content/village/map/dressing.json", "content/village/buildings/druid_grove"]
   },
-  "content/village/generated/skirts/24440c9283bd8bd7.webp": {
-    "provider": "engine",
-    "model": "generate-skirts",
-    "derived_from": ["content/village/map/dressing.json", "content/village/buildings/high_road"]
-  },
   "content/village/generated/skirts/24e650cbae150311.webp": {
     "provider": "engine",
     "model": "generate-skirts",
@@ -15195,6 +15180,11 @@
       "content/village/buildings/champion_arena"
     ]
   },
+  "content/village/generated/skirts/2f601c0b911919f1.webp": {
+    "provider": "engine",
+    "model": "generate-skirts",
+    "derived_from": ["content/village/map/dressing.json", "content/village/buildings/high_road"]
+  },
   "content/village/generated/skirts/2fd82e64e07740a0.webp": {
     "provider": "engine",
     "model": "generate-skirts",
@@ -15215,6 +15205,16 @@
     "model": "generate-skirts",
     "derived_from": ["content/village/map/dressing.json", "content/village/buildings/archery_range"]
   },
+  "content/village/generated/skirts/3385cb43f2e3492c.webp": {
+    "provider": "engine",
+    "model": "generate-skirts",
+    "derived_from": ["content/village/map/dressing.json", "content/village/buildings/keep"]
+  },
+  "content/village/generated/skirts/33afe18e9dce705a.webp": {
+    "provider": "engine",
+    "model": "generate-skirts",
+    "derived_from": ["content/village/map/dressing.json", "content/village/buildings/high_road"]
+  },
   "content/village/generated/skirts/3516ca13ba060ec9.webp": {
     "provider": "engine",
     "model": "generate-skirts",
@@ -15224,6 +15224,11 @@
     "provider": "engine",
     "model": "generate-skirts",
     "derived_from": ["content/village/map/dressing.json", "content/village/buildings/high_road"]
+  },
+  "content/village/generated/skirts/398584273a91562c.webp": {
+    "provider": "engine",
+    "model": "generate-skirts",
+    "derived_from": ["content/village/map/dressing.json", "content/village/buildings/keep"]
   },
   "content/village/generated/skirts/39f961aa50aa233d.webp": {
     "provider": "engine",
@@ -15294,11 +15299,6 @@
     "provider": "engine",
     "model": "generate-skirts",
     "derived_from": ["content/village/map/dressing.json", "content/village/buildings/druid_grove"]
-  },
-  "content/village/generated/skirts/44e92473a07ad874.webp": {
-    "provider": "engine",
-    "model": "generate-skirts",
-    "derived_from": ["content/village/map/dressing.json", "content/village/buildings/high_road"]
   },
   "content/village/generated/skirts/460a548eb2a4f654.webp": {
     "provider": "engine",
@@ -15508,11 +15508,6 @@
     "model": "generate-skirts",
     "derived_from": ["content/village/map/dressing.json", "content/village/buildings/fountain"]
   },
-  "content/village/generated/skirts/744693073a467054.webp": {
-    "provider": "engine",
-    "model": "generate-skirts",
-    "derived_from": ["content/village/map/dressing.json", "content/village/buildings/high_road"]
-  },
   "content/village/generated/skirts/746907d83aa00f62.webp": {
     "provider": "engine",
     "model": "generate-skirts",
@@ -15537,6 +15532,11 @@
     "provider": "engine",
     "model": "generate-skirts",
     "derived_from": ["content/village/map/dressing.json", "content/village/buildings/castle_wall"]
+  },
+  "content/village/generated/skirts/79457d775343dcf4.webp": {
+    "provider": "engine",
+    "model": "generate-skirts",
+    "derived_from": ["content/village/map/dressing.json", "content/village/buildings/high_road"]
   },
   "content/village/generated/skirts/7a34f75161b40127.webp": {
     "provider": "engine",
@@ -15632,11 +15632,6 @@
     "provider": "engine",
     "model": "generate-skirts",
     "derived_from": ["content/village/map/dressing.json", "content/village/buildings/fountain"]
-  },
-  "content/village/generated/skirts/9a4e095adaed1838.webp": {
-    "provider": "engine",
-    "model": "generate-skirts",
-    "derived_from": ["content/village/map/dressing.json", "content/village/buildings/castle_wall"]
   },
   "content/village/generated/skirts/9a6b3e392e0677d8.webp": {
     "provider": "engine",
@@ -15812,6 +15807,11 @@
       "content/village/buildings/training_dummy"
     ]
   },
+  "content/village/generated/skirts/c2e1f7fb549b13fc.webp": {
+    "provider": "engine",
+    "model": "generate-skirts",
+    "derived_from": ["content/village/map/dressing.json", "content/village/buildings/high_road"]
+  },
   "content/village/generated/skirts/c38c5c919c4ef092.webp": {
     "provider": "engine",
     "model": "generate-skirts",
@@ -15824,6 +15824,11 @@
     "provider": "engine",
     "model": "generate-skirts",
     "derived_from": ["content/village/map/dressing.json", "content/village/buildings/quarry"]
+  },
+  "content/village/generated/skirts/c49755f42d06f89e.webp": {
+    "provider": "engine",
+    "model": "generate-skirts",
+    "derived_from": ["content/village/map/dressing.json", "content/village/buildings/high_road"]
   },
   "content/village/generated/skirts/c4c33969f53a5236.webp": {
     "provider": "engine",
@@ -16037,11 +16042,6 @@
     "model": "generate-skirts",
     "derived_from": ["content/village/map/dressing.json", "content/village/buildings/forge"]
   },
-  "content/village/generated/skirts/eb275a6b898afbc2.webp": {
-    "provider": "engine",
-    "model": "generate-skirts",
-    "derived_from": ["content/village/map/dressing.json", "content/village/buildings/keep"]
-  },
   "content/village/generated/skirts/ebc15787f78118dc.webp": {
     "provider": "engine",
     "model": "generate-skirts",
@@ -16079,6 +16079,11 @@
       "content/village/map/dressing.json",
       "content/village/buildings/training_dummy"
     ]
+  },
+  "content/village/generated/skirts/f34897d0933ce821.webp": {
+    "provider": "engine",
+    "model": "generate-skirts",
+    "derived_from": ["content/village/map/dressing.json", "content/village/buildings/castle_wall"]
   },
   "content/village/generated/skirts/f3e080bb7336c9c8.webp": {
     "provider": "engine",
@@ -16139,11 +16144,6 @@
     "provider": "engine",
     "model": "generate-skirts",
     "derived_from": ["content/village/map/dressing.json", "content/village/buildings/wizard_tower"]
-  },
-  "content/village/generated/skirts/ffa1cf3b6e1ba029.webp": {
-    "provider": "engine",
-    "model": "generate-skirts",
-    "derived_from": ["content/village/map/dressing.json", "content/village/buildings/high_road"]
   },
   "content/village/generated/skirts/ffc9b4333ec554d9.webp": {
     "provider": "engine",

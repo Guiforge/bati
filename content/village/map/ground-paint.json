@@ -373,31 +373,5 @@
       "until": 12
     }
   ],
-  "night": [],
-  "lamps": [
-    {
-      "at": [270, 386],
-      "from": 8,
-      "until": 12,
-      "note": "a lantern under the yellow awning of the market's north-east stall (G8L-84's repaint; G8L-80's post at 243, 371 is gone)"
-    },
-    {
-      "at": [232, 430],
-      "from": 8,
-      "until": 12,
-      "note": "a lantern at the front of the market's cream booth (G8L-84's repaint)"
-    },
-    {
-      "at": [140, 440],
-      "from": 8,
-      "until": 12,
-      "note": "a lantern under the market's west cream stall (G8L-84's repaint)"
-    },
-    {
-      "at": [285, 420],
-      "from": 8,
-      "until": 12,
-      "note": "a lantern under the market's long east stall, lighting it, the east booth and the red awning (G8L-88)"
-    }
-  ]
+  "night": []
 }

@@ -1,9 +1,10 @@
 import "./helpers/gestureRuntime";
 import assert from "node:assert/strict";
 import { fireEvent, render, screen } from "@testing-library/react-native";
-import { StyleSheet } from "react-native";
+import { Dimensions, StyleSheet } from "react-native";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import * as content from "@/components/village/engine/content";
+import { villageRuntime } from "@/components/village/engine/runtime/villageRuntime";
 import { VillageMap } from "@/components/village/engine/VillageMap";
 import { frameScene, openingBox, zoomLevelOf } from "@/src/engine/core/camera";
 import { composeScene } from "@/src/engine/scene/compose";
@@ -169,8 +170,15 @@ describe("VillageMap's day ambiance clip holds no ray band", () => {
 });
 
 describe("VillageMap's open", () => {
+  afterEach(() => jest.restoreAllMocks());
+
   test("emits one zoom level only, the one the opening camera rests on", async () => {
+    // the window is the mount here, as on the phone's full-screen route: the placeholder level is the rest level
+    jest
+      .spyOn(Dimensions, "get")
+      .mockReturnValue({ width: AREA.w, height: AREA.h, scale: 2.625, fontScale: 1 });
     mockLevels.length = 0;
+    villageRuntime.camera = undefined; // an earlier mount remembers its pose
     const { scene } = await mount(12, "night");
     const zoom = content.mapMeta.zoom;
     expect(mockLevels).toEqual([

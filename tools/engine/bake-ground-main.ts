@@ -27,6 +27,7 @@ import {
 } from "./generate-skirts";
 import { regradeNightArt } from "./ground-night";
 import { lightPlates } from "./plate-light";
+import { groundPlinths } from "./plinth";
 import { mergeProvenance, provenanceText, readFolders } from "./provenance";
 
 // plain loops and statements: this script is not imported by any test, so a callback here is an uncovered function
@@ -93,6 +94,10 @@ const skirtDir = join(__dirname, "../..", SKIRTS_DIR);
 mkdirSync(skirtDir, { recursive: true });
 const skirts: BakedSkirt[] = bakeSkirts(skirtsToBake());
 t = lap("skirts", t);
+// Lot E: the plinths of the buildings PLINTH names take their skirt's shadow and yard, on the lit files, now that the
+// skirts and their shadows are baked from the unplinthed ones
+groundPlinths(skirts.map((s) => s.entity));
+t = lap("plinths", t);
 const keptSkirts = new Set<string>();
 for (const s of skirts)
   for (const b of [s.day, s.night]) {

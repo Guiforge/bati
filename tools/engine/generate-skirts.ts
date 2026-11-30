@@ -72,6 +72,10 @@ const spec = (e: Entity) => JSON.stringify([e.id, e.pose, e.traits]);
 
 /** The building each skirt image casts the shadow of, by skirt visual (filled by skirtsToBake). */
 const casterOfSkirt = new Map<string, Entity>();
+/** The building a skirt casts the shadow of, once skirtsToBake has run (the plinth bake reads its pose, footprint and painting). */
+export const ownerOfSkirt = (skirt: Entity): Entity | undefined =>
+  casterOfSkirt.get(bodyVisualOf(skirt) ?? skirt.id);
+
 /** The firelight each skirt image takes by night, by skirt visual (filled by skirtsToBake). */
 const lightsOfSkirt = new Map<string, Emitter[]>();
 

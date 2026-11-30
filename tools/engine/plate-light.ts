@@ -59,7 +59,7 @@ const smooth = (a: number, b: number, x: number) => {
 };
 
 /** The ground line under map x: the footprint's front edge, flat past its left and right corners. */
-function groundLine(fp: Entity["footprint"], x: number): number {
+export function groundLine(fp: Entity["footprint"], x: number): number {
   const front = frontEdgeY(fp, x);
   if (front !== null) return front;
   const [cx, cy] = fp.corner;
@@ -70,7 +70,7 @@ function groundLine(fp: Entity["footprint"], x: number): number {
 }
 
 /** G8L-88: the footprint's back edge (its two upper sides on screen) at map x, flat past its left and right corners. */
-function backLine(fp: Entity["footprint"], x: number): number {
+export function backLine(fp: Entity["footprint"], x: number): number {
   const [cx, cy] = fp.corner;
   const [sx, sy] = fp.size;
   const [lx = 0, ly = 0] = project([cx, cy + sy]);
@@ -145,7 +145,7 @@ function edgeFade(r: Raster, k: number): { all: Float32Array; up: Float32Array }
   return { all, up };
 }
 
-const decode = (dir: string, file: string, tag: string): Raster => {
+export const decode = (dir: string, file: string, tag: string): Raster => {
   execFileSync(process.execPath, [CODEC, "decode", dir, file, tag]);
   const b = fs.readFileSync(path.join(dir, `${tag}.rgba`));
   return { w: b.readUInt32BE(0), h: b.readUInt32BE(4), data: new Uint8Array(b.subarray(8)) };

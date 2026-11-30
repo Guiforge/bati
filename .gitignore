@@ -154,3 +154,7 @@ docs/designs/village/*/scratch/
 
 # Full Perfetto traces of the engine perf runs (16 to 46 MB each); the small frame timelines stay tracked
 docs/architecture/engine/perf/**/perfetto-*.perfetto-trace
+
+# village loop renders (paths are in loop/*.md and commits)
+/loop/renders/
+/loop/golden/

@@ -12,6 +12,8 @@
 // the share cards on a software Canvas, which refuses hardware bitmaps, and loadAsync's results
 // are read back with toBitmap(). Nothing else in the app changes.
 //
+// The view skips a hardware bitmap drawn on a software canvas instead of crashing.
+//
 // The pinned expo-image version does not move, so the SDK's native module pin holds; F-Droid runs
 // this through `npm ci` like strip-play-services.mjs. Each anchor is checked: an expo-image bump
 // that moves one fails the install instead of dropping the prop in silence.
@@ -40,6 +42,15 @@ const EDITS = [
     file: `${DIR}/ExpoImageModule.kt`,
     anchor: '      Prop("decodeFormat") { view: ExpoImageViewWrapper, format: DecodeFormat? ->\n',
     add: '      Prop("hardwareBitmaps") { view: ExpoImageViewWrapper, on: Boolean? ->\n        view.hardwareBitmaps = on == true\n      }\n\n',
+    before: true,
+  },
+  {
+    // A view with a colour filter is a hardware layer, and while a screen transitions the stack
+    // can draw it through View's software drawing cache, a Canvas that refuses hardware bitmaps
+    // (IllegalArgumentException, map to chronicle). That frame is a cache the layer repaints.
+    file: `${DIR}/ExpoImageView.kt`,
+    anchor: "    super.draw(canvas)\n",
+    add: "    if (!canvas.isHardwareAccelerated && (drawable as? BitmapDrawable)?.bitmap?.config == android.graphics.Bitmap.Config.HARDWARE) return\n",
     before: true,
   },
 ];

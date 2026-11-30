@@ -28,6 +28,14 @@ describe("expo-image hardware bitmaps (postinstall)", () => {
     expect(read("ExpoImageModule.kt")).toContain("view.hardwareBitmaps = on == true");
   });
 
+  test("the view skips a hardware bitmap on a software canvas, before super.draw", () => {
+    const view = read("ExpoImageView.kt");
+    const guard =
+      "if (!canvas.isHardwareAccelerated && (drawable as? BitmapDrawable)?.bitmap?.config == android.graphics.Bitmap.Config.HARDWARE) return";
+    expect(view).toContain(guard);
+    expect(view.indexOf(guard)).toBeLessThan(view.indexOf("super.draw(canvas)"));
+  });
+
   test("the script runs at postinstall", () => {
     const pkg = JSON.parse(fs.readFileSync(path.resolve(__dirname, "..", "package.json"), "utf8"));
     expect(pkg.scripts.postinstall).toContain("scripts/expo-image-hardware-bitmaps.mjs");

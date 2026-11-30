@@ -79,7 +79,7 @@ on the JS thread during the back animation.
   Lifetime's 16 (re-measure after this change, on the same bench).
 - **Bosses felled** (`/journal/bosses`): every boss campaign won, each opening its kill report. Under
   them, the ones still standing, each opening its campaign: a boss the hero has met (its fight exists)
-  shows its painting and name, one never met an empty disc and "?" (R135 in
+  shows its painting and name, one never met an empty disc and "?", the met ones first (R135 in
   [data rules](../testing/data-rules.md)). The kill report's last line names the next boss only once met.
 - **A session** (`/journal/[id]`): the quest log, or the kill report. See
   [session-details.md](session-details.md).

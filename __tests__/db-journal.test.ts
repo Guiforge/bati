@@ -492,7 +492,7 @@ describe("db/journal", () => {
 
   // F-04: met is "its fight exists", which a session of the campaign creates before the boss is
   // shown. Beaten or not does not matter; a campaign never started stays unmet.
-  test("a standing boss is met once its fight exists, and only then", async () => {
+  test("a standing boss is met once its fight exists, and the met ones come first", async () => {
     const quest = t.sqlite.prepare("SELECT id FROM quests LIMIT 1").get() as { id: number };
     t.sqlite.exec(`
       DELETE FROM adventure_runs;
@@ -509,10 +509,11 @@ describe("db/journal", () => {
       [902, false],
     ]);
 
+    // Met comes first, ahead of an earlier campaign in the gallery the hero has not started.
     await bossFights().getOrCreateBossFight(902, "medium");
     expect(await met()).toEqual([
-      [901, false],
       [902, true],
+      [901, false],
     ]);
   });
 });

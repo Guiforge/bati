@@ -1079,7 +1079,11 @@ export type StandingBoss = {
   met: boolean;
 };
 
-/** Every boss campaign never won, in gallery order: the ones still standing. */
+/**
+ * Every boss campaign never won: the ones still standing. The ones the hero has met first, then
+ * the rest, each group in gallery order, so the shelf leads with bosses that have a face and a name
+ * and the kill report's next boss is one the hero knows whenever there is one.
+ */
 export async function getStandingBosses(): Promise<StandingBoss[]> {
   const won = await db
     .select({ adventureId: adventureRuns.adventureId })
@@ -1118,10 +1122,11 @@ export async function getStandingBosses(): Promise<StandingBoss[]> {
       }),
       imagePath: a.bossImagePath ?? a.imagePath,
       met: a.fightId !== null,
-    }));
+    }))
+    .sort((a, b) => Number(b.met) - Number(a.met));
 }
 
-/** The first boss campaign never won: the one still standing, named only once met. */
+/** The first boss still standing, a met one if any: named only once met. */
 async function nextStandingBoss(): Promise<KillReport["nextBoss"]> {
   const next = (await getStandingBosses())[0];
   return next ? { name: next.met ? next.title : null } : null;

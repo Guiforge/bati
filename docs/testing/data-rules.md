@@ -707,8 +707,9 @@ The files shared before are deleted from the cache first.
 **R135. A seeded boss stays hidden until the hero meets it (F-04).** Met means its `boss_fights` row
 exists, which `getOrCreateBossFight` writes when any session of the campaign starts, just before the
 countdown shows the boss; beaten or not does not matter. `getStandingBosses` reads it as `met` (a left
-join, one fight per adventure). Unmet, the bestiary's row is an empty disc and "?", and the kill report's
-next-boss line names no one (`nextBoss: { name: null }`, `journal.left_next_unmet`). The Golem's cover no
+join, one fight per adventure) and puts the met ones first, each group in gallery order. Unmet, the bestiary's row is an empty disc and "?", and the kill report's
+next-boss line names no one (`nextBoss: { name: null }`, `journal.left_next_unmet`); with the met ones first,
+it names a boss the hero knows whenever one still stands. The Golem's cover no
 longer paints the monster. **The exception, on purpose:** the boss and adventure editors offer the first
 two seeded monsters from day one (`listOfferedMonsters`, R126), because a hero's boss needs a painted
 monster to fall back on before any photo; hiding them is a redesign of the boss draft, not a fix (decided

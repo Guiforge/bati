@@ -74,13 +74,13 @@
   "content/village/buildings/high_road/elements/gag_10.jour.webp": {
     "model": "flux-3-image (Black Forest Labs (direct API))",
     "derived_from": "docs/designs/village-buildings/high_road/final/elements/gag_10.raw.png",
-    "how": "the element keyed from magenta, shrunk to its map size, WebP q90",
+    "how": "the element keyed from magenta, shrunk to its map size, WebP q90. 2026-11-30 local retouch (no repaint): shrunk to two thirds inside the same canvas, bottom centre kept, because the gag stood as tall as the rank 12 door and the engine draws it at the image size with no scale of its own to lower.",
     "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
   },
   "content/village/buildings/high_road/elements/gag_10.nuit.webp": {
     "model": "flux-3-image (Black Forest Labs (direct API))",
     "derived_from": "docs/designs/village-buildings/high_road/final/elements/gag_10.raw.png",
-    "how": "its night, graded offline by scripts/bld/integrate.py (famille_jour.nuit, no FLUX)",
+    "how": "its night, graded offline by scripts/bld/integrate.py (famille_jour.nuit, no FLUX). 2026-11-30 local retouch (no repaint): shrunk to two thirds inside the same canvas, bottom centre kept, because the gag stood as tall as the rank 12 door and the engine draws it at the image size with no scale of its own to lower.",
     "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
   },
   "content/village/buildings/high_road/elements/gag_2.jour.webp": {

@@ -1,0 +1,8 @@
+11-30 09:26:29.140 10059 10079 E ReactNativeJS: [bati-perf] mount 69687968.437736
+11-30 09:26:29.142 10059 10079 E ReactNativeJS: [bati-perf] content 69687969.913622
+11-30 09:26:29.256 10059 10079 E ReactNativeJS: [bati-perf] compose 69688084.038674
+11-30 09:26:29.412 10059 10079 E ReactNativeJS: [bati-perf] first commit 69688239.989507
+11-30 09:26:29.414 10059 10079 E ReactNativeJS: [bati-perf] level 3 69688241.866851
+11-30 09:26:30.857 10059 10079 E ReactNativeJS: [bati-perf] ground loaded 69689685.120288
+11-30 09:26:31.143 10059 10079 E ReactNativeJS: [bati-perf] plan 69689970.8131
+11-30 09:26:31.145 10059 10079 E ReactNativeJS: [bati-perf] ready 69689972.795392

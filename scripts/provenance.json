@@ -11685,16 +11685,17 @@
     "model": "gpt-image-2.6-sunburst (OpenAI Images API)"
   },
   "content/village/buildings/fountain/mythic.jour.webp": {
-    "derived_from": "~/.cache/bati-art-loop/iso/g8l-59/fountain_c0.png (image 1: the shipped legendary and mythic side by side on magenta, then the shipped grand)",
-    "how": "G8L-59: repainted low and wide for a readable heart, richer instead of taller, on its own flagstone base (docs/architecture/engine/g8-look/tracks/g8l-59/heart.py, prompt in COMMON + BRIEF + TAIL), keyed, scaled to at most MAX_W, its front corner on the stage anchor, WebP q90.",
-    "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0",
-    "model": "gpt-image-2.6-sunburst (OpenAI Images API)"
+    "derived_from": "~/.cache/bati-art-loop/iso/r4-fountain/top_fountain_c4.png (signed original acd0a9a480c1233d.png, sha256 acd0a9a480c1233dfa5aaae9c2de2a32cc1d2506fe151bed9174d99296c6cf9e; image 1: the shipped legendary on magenta)",
+    "how": "Loop R4 (R2-PRO-04): the top stage repainted as a taller civic fountain, two stacked basins on a petrified column with crystals, a ring of jets, so it reads as a new and prouder monument than the legendary; prompt in docs/architecture/engine/g8-look/tracks/r4-fountain/paint.py (variant c) (G8L-85 top85.py's brief, FLUX 3 Image), keyed, scaled to at most 128 x 100 dp with its front corner on the stage anchor (top85.py cut), WebP q90.",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
+    "model": "flux-3-image (Black Forest Labs direct API)",
+    "prompt": "Image 1 shows the village fountain of an isometric dark-fantasy village game, alone on flat magenta: a wide low terrace of pale travertine pools on a square of flagstones. Paint the SAME fountain at its next and final rank, a trophy the player earned: it must read at a glance as a new, prouder and taller monument, never the same pools tinted gold, while a player still recognises the same pale cream stone with white lime drips and turquoise water. Keep the same square flagstone plot, the same size, centred where it is, the same front corner, camera, isometric angle and scale as image 1. The most splendid fountain of the realm, kept LOW and BROAD: a wide low basin of richly carved cream stone with a scalloped moulded rim and thin gold bands, on a ring of shallow steps filling the plot, a ring of slender water jets arching inward from the rim toward the centre; from the centre a short stout carved stone column wrapped in flowing white petrified lime carrying TWO stacked scalloped basins only, a short jet of water on top spilling over every rim in clear curtains, white foam where it lands; white lime crusts and stone drips under each basin, clusters of pale violet and white crystals growing from the crusts, deep turquoise water with reflections, a low carved stone bollard with a small brass lantern at each corner of the plot. The whole fountain, top jet included, is wider than twice its height and stays in the lower third of the picture, like image 1. Paint in the hand of image 1: hand painted and inked like a Belgian comic, nothing vector, nothing 3D-rendered, thin broken dark-brown ink lines, painted light from the upper left, muted earthy palette, natural pale stone; gold only as thin bands and small accents. Plain carved mouldings only. No text, no letters, no people. The background stays one flat untextured pure magenta (#FF00FF) everywhere around the fountain, no halo, no shadow on the magenta."
   },
   "content/village/buildings/fountain/mythic.nuit.webp": {
-    "derived_from": "~/.cache/bati-art-loop/iso/g8l-59/fountain_c0.png (image 1: the shipped legendary and mythic side by side on magenta, then the shipped grand)",
-    "how": "its night, rebuilt offline from the shipped day sprite by scripts/bld/relight.py: famille_jour.nuit, the day painting's own lights (fires, lit panes, lanterns) kept by an emissive key with a small warm halo, and a warm rim from the ground pool at the stage anchor; alpha identical, no FLUX. G8L-59: rebuilt from the new day.",
-    "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0",
-    "model": "gpt-image-2.6-sunburst (OpenAI Images API)"
+    "derived_from": "~/.cache/bati-art-loop/iso/r4-fountain/top_fountain_c4.png (signed original acd0a9a480c1233d.png, sha256 acd0a9a480c1233dfa5aaae9c2de2a32cc1d2506fe151bed9174d99296c6cf9e; image 1: the shipped legendary on magenta)",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
+    "model": "flux-3-image (Black Forest Labs direct API)",
+    "how": "its night, rebuilt offline from the shipped day sprite by scripts/bld/relight.py: famille_jour.nuit, the day painting's own lights (fires, lit panes, lanterns) kept by an emissive key with a small warm halo, and a warm rim from the ground pool at the stage anchor; alpha identical, no FLUX. Loop R4: rebuilt from the new day."
   },
   "content/village/buildings/fountain/rough.jour.webp": {
     "model": "flux-3-image (Black Forest Labs (direct API))",
@@ -15106,6 +15107,11 @@
     "model": "generate-skirts",
     "derived_from": ["content/village/map/dressing.json", "content/village/buildings/observatory"]
   },
+  "content/village/generated/skirts/1fb7b4ff10da414d.webp": {
+    "provider": "engine",
+    "model": "generate-skirts",
+    "derived_from": ["content/village/map/dressing.json", "content/village/buildings/fountain"]
+  },
   "content/village/generated/skirts/20b018f7d1415ed8.webp": {
     "provider": "engine",
     "model": "generate-skirts",
@@ -15214,6 +15220,11 @@
     "provider": "engine",
     "model": "generate-skirts",
     "derived_from": ["content/village/map/dressing.json", "content/village/buildings/high_road"]
+  },
+  "content/village/generated/skirts/36eef94865d02796.webp": {
+    "provider": "engine",
+    "model": "generate-skirts",
+    "derived_from": ["content/village/map/dressing.json", "content/village/buildings/fountain"]
   },
   "content/village/generated/skirts/39f961aa50aa233d.webp": {
     "provider": "engine",
@@ -15593,11 +15604,6 @@
     "model": "generate-skirts",
     "derived_from": ["content/village/map/dressing.json", "content/village/buildings/tent"]
   },
-  "content/village/generated/skirts/8d7c0daf7b5ba590.webp": {
-    "provider": "engine",
-    "model": "generate-skirts",
-    "derived_from": ["content/village/map/dressing.json", "content/village/buildings/fountain"]
-  },
   "content/village/generated/skirts/8e093d61686e03fb.webp": {
     "provider": "engine",
     "model": "generate-skirts",
@@ -15915,11 +15921,6 @@
     ]
   },
   "content/village/generated/skirts/d78a51d538f19735.webp": {
-    "provider": "engine",
-    "model": "generate-skirts",
-    "derived_from": ["content/village/map/dressing.json", "content/village/buildings/fountain"]
-  },
-  "content/village/generated/skirts/d7b9c46165b35eb3.webp": {
     "provider": "engine",
     "model": "generate-skirts",
     "derived_from": ["content/village/map/dressing.json", "content/village/buildings/fountain"]

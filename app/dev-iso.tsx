@@ -9,6 +9,7 @@ import { Text, XStack, YStack } from "tamagui";
 import { AppButton } from "@/components/common/AppButton";
 import { ScreenBackButton } from "@/components/common/ScreenBackButton";
 import * as content from "@/components/village/engine/content";
+import { ClaimedBasesContext } from "@/components/village/engine/runtime/useScene";
 import { villageRuntime } from "@/components/village/engine/runtime/villageRuntime";
 import { VillageMap } from "@/components/village/engine/VillageMap";
 import { ecrireDump } from "@/components/village/iso/dumpSprites";
@@ -31,6 +32,7 @@ import { bandAt, lightOf } from "@/src/village/light";
  * - `fige`: `1` freezes the life (no ambient motion).
  * - `nu`: `1` hides the control bar.
  * - `bld` and `rang`: draw one building alone at that rank (`bld` a content id, `rang` an integer).
+ * - `base`: with `bld`, the rule B base claimed for it (an upgrade's legendary and mythic need one; 0 when absent).
  * - `peint`: comma list of `sol`, `foret`, `decor` (or `tout`) painted layers; absent turns all three on (G8-04: the new map's painted layers default on).
  * - `dump`: a name; writes the composed scene as ISO_DUMP lines once after mount.
  * - `hide`: comma list of LayerId to switch off, as `engine profile --without`; unknown names ignored with a dev warning.
@@ -50,6 +52,7 @@ export type DevIsoParams = Partial<
     | "nu"
     | "bld"
     | "rang"
+    | "base"
     | "peint"
     | "dump"
     | "hide"
@@ -132,6 +135,21 @@ export function devSceneInput(
   };
 }
 
+/**
+ * The rule B bases the route draws with: the map claims every building's base at the village level, as `png`'s max
+ * state does, so an upgrade shows its legendary and mythic at the tiers that earn them instead of its own rank-3
+ * painting at every tier (loop R2-PRO-04); `bld` claims `base`.
+ */
+// biome-ignore lint/style/useComponentExportOnlyModules: a pure helper of the route, beside devSceneInput.
+export function devBases(
+  params: DevIsoParams,
+  input: SceneInput,
+): Partial<Record<BuildingId, number>> {
+  if (typeof input.mode === "object") return { [input.mode.single]: Number(params.base) || 0 };
+  const n = input.village.villageLevel;
+  return Object.fromEntries(Object.keys(input.drawn).map((id) => [id, n]));
+}
+
 const PALIERS = Array.from({ length: 12 }, (_, i) => i + 1);
 
 function DevIso({ params }: { params: DevIsoParams }) {
@@ -172,6 +190,7 @@ function DevIso({ params }: { params: DevIsoParams }) {
       ecrireDump(
         name,
         composeScene(input, content, {
+          bases: devBases(params, input),
           roads: content.roadsAt,
           shadows: content.shadowsOf,
           masks: content.maskOf,
@@ -220,12 +239,14 @@ function DevIso({ params }: { params: DevIsoParams }) {
       )}
       <YStack flex={1}>
         {/* remounted per level and light, with drawnInput cleared on press: the map holds a change until its next wave, too slow for an audit */}
-        <VillageMap
-          key={`${level}-${input.light}`}
-          input={input}
-          shown={LAYERS.filter((l) => !hidden.includes(l))}
-          life={{ focused, reducedMotion, fige: params.fige === "1", e2e: false }}
-        />
+        <ClaimedBasesContext.Provider value={devBases(params, input)}>
+          <VillageMap
+            key={`${level}-${input.light}`}
+            input={input}
+            shown={LAYERS.filter((l) => !hidden.includes(l))}
+            life={{ focused, reducedMotion, fige: params.fige === "1", e2e: false }}
+          />
+        </ClaimedBasesContext.Provider>
       </YStack>
     </YStack>
   );

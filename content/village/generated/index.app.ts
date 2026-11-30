@@ -32,7 +32,7 @@ export { staticOrder } from "./order";
 export { roadsAt } from "./roads";
 export { shadowsOf } from "./shadows";
 export { skirtsConfig } from "./skirts";
-export const imageFingerprint = "9ec879c6a0dce3a9";
+export const imageFingerprint = "82640b59e9462193";
 const actorSheets = {
   acolyte: {
     asleep: {
@@ -4974,6 +4974,11 @@ const rampart = {
         day: { h: 640, src: require("./lit/rampart/high_end_mgx.jour.webp"), w: 512 },
         night: { h: 640, src: require("./lit/rampart/high_end_mgx.nuit.webp"), w: 512 },
       },
+      end_mgy: {
+        anchor: [256, 576],
+        day: { h: 640, src: require("./lit/rampart/high_end_mgy.jour.webp"), w: 512 },
+        night: { h: 640, src: require("./lit/rampart/high_end_mgy.nuit.webp"), w: 512 },
+      },
       end_pgy: {
         anchor: [256, 576],
         day: { h: 640, src: require("./lit/rampart/high_end_pgy.jour.webp"), w: 512 },
@@ -5006,6 +5011,11 @@ const rampart = {
         day: { h: 640, src: require("./lit/rampart/rough_end_mgx.jour.webp"), w: 512 },
         night: { h: 640, src: require("./lit/rampart/rough_end_mgx.nuit.webp"), w: 512 },
       },
+      end_mgy: {
+        anchor: [256, 576],
+        day: { h: 640, src: require("./lit/rampart/rough_end_mgy.jour.webp"), w: 512 },
+        night: { h: 640, src: require("./lit/rampart/rough_end_mgy.nuit.webp"), w: 512 },
+      },
       end_pgy: {
         anchor: [256, 576],
         day: { h: 640, src: require("./lit/rampart/rough_end_pgy.jour.webp"), w: 512 },
@@ -5037,6 +5047,11 @@ const rampart = {
         anchor: [256, 576],
         day: { h: 640, src: require("./lit/rampart/solid_end_mgx.jour.webp"), w: 512 },
         night: { h: 640, src: require("./lit/rampart/solid_end_mgx.nuit.webp"), w: 512 },
+      },
+      end_mgy: {
+        anchor: [256, 576],
+        day: { h: 640, src: require("./lit/rampart/solid_end_mgy.jour.webp"), w: 512 },
+        night: { h: 640, src: require("./lit/rampart/solid_end_mgy.nuit.webp"), w: 512 },
       },
       end_pgy: {
         anchor: [256, 576],

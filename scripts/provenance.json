@@ -6532,44 +6532,82 @@
   "assets/images/village/iso/rempart/high_end.nuit.webp": {
     "derived_from": "assets/images/village/iso/rempart/high_end.webp",
     "how": "its night by famille_jour.nuit with no lights, as scripts/iso/nuit_alentours.py, WebP q80",
-    "model": "gpt-image-2.6-sunburst",
-    "provider": "OpenAI Images API",
-    "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0"
+    "model": "flux-3-image",
+    "provider": "Black Forest Labs (direct API)",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
   },
   "assets/images/village/iso/rempart/high_end.webp": {
-    "derived_from": "~/.cache/bati-art-loop/iso/g8l-54/wall_high_c0.png (image 1: the six G8L-54 solid pieces on one magenta sheet, image 2: a crop of the level 12 still)",
-    "how": "G8L-54: the rampart's six pieces repainted on one sheet in the buildings' hand (docs/architecture/engine/g8-look/tracks/g8l-54/wall.py, prompt in its PROMPTS), keyed, registered on the solid piece, alpha clipped to its outline plus a foot band (the ends and the corner free: turrets), WebP q90",
-    "model": "gpt-image-2.6-sunburst",
-    "provider": "OpenAI Images API",
-    "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0"
+    "derived_from": "~/.cache/bati-art-loop/iso/r1-gli-01/caps_high_a2.png (image 1: the shipped high ends, end_mgx mirrored for end_mgy, on one magenta sheet; image 2: the shipped high corner on magenta)",
+    "how": "R1-GLI-01: the rampart's free ends repainted as finished gate posts at the road openings (loop/fix/R1-GLI-01/caps.py, prompt in its PROMPTS), keyed on magenta, registered on the shipped end, WebP q90",
+    "model": "flux-3-image",
+    "provider": "Black Forest Labs (direct API)",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
+    "signed_original": {
+      "file": "01cdd97a0c831638.png",
+      "sha256": "01cdd97a0c8316381803703623b61092740c32cf71bc219b8e79745d838f42d3"
+    },
+    "prompt": "Image 1 is a sheet of four separate pieces of one stone castle rampart for an isometric village, each piece standing alone on flat magenta, hand painted and inked like a Belgian comic, thin broken dark-brown ink lines, light from the upper left, soft shade on the right faces. Each piece is the free end of a wall where a road passes through the rampart. Keep every piece exactly in its place, with the same camera, angle, size, height, thickness, stones, colours, moss, ink and light as image 1, and the same narrow strip of trodden earth and grass tufts at its foot. On each piece, the crumbling stepped stub and the loose fallen stones become a finished end: the wall closes on a squat round stone turret of the same well dressed grey blocks, a little taller than the wall, with a carved string course, a ring of crenels and a small conical dark slate roof, like the corner tower in image 2, its base clean on the earth strip. The turret stands at the free end of each wall: on the top-left piece at its upper-left end, on the top-right piece at its lower-right end, on the bottom-left piece at its upper-right end, on the bottom-right piece at its lower-left end. The wall joins it in one piece. Plain stone and slate only, muted calm colours. The background stays one flat untextured pure magenta (#FF00FF), no halo, no shadow on the magenta.",
+    "generated": "2026-11-30"
   },
   "assets/images/village/iso/rempart/high_end_mgx.nuit.webp": {
     "derived_from": "assets/images/village/iso/rempart/high_end_mgx.webp",
     "how": "its night by famille_jour.nuit with no lights, as scripts/iso/nuit_alentours.py, WebP q80",
-    "model": "gpt-image-2.6-sunburst",
-    "provider": "OpenAI Images API",
-    "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0"
+    "model": "flux-3-image",
+    "provider": "Black Forest Labs (direct API)",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
   },
   "assets/images/village/iso/rempart/high_end_mgx.webp": {
-    "derived_from": "~/.cache/bati-art-loop/iso/g8l-54/wall_high_c0.png (image 1: the six G8L-54 solid pieces on one magenta sheet, image 2: a crop of the level 12 still)",
-    "how": "G8L-54: the rampart's six pieces repainted on one sheet in the buildings' hand (docs/architecture/engine/g8-look/tracks/g8l-54/wall.py, prompt in its PROMPTS), keyed, registered on the solid piece, alpha clipped to its outline plus a foot band (the ends and the corner free: turrets), WebP q90",
-    "model": "gpt-image-2.6-sunburst",
-    "provider": "OpenAI Images API",
-    "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0"
+    "derived_from": "~/.cache/bati-art-loop/iso/r1-gli-01/caps_high_a2.png (image 1: the shipped high ends, end_mgx mirrored for end_mgy, on one magenta sheet; image 2: the shipped high corner on magenta)",
+    "how": "R1-GLI-01: the rampart's free ends repainted as finished gate posts at the road openings (loop/fix/R1-GLI-01/caps.py, prompt in its PROMPTS), keyed on magenta, registered on the shipped end, WebP q90",
+    "model": "flux-3-image",
+    "provider": "Black Forest Labs (direct API)",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
+    "signed_original": {
+      "file": "01cdd97a0c831638.png",
+      "sha256": "01cdd97a0c8316381803703623b61092740c32cf71bc219b8e79745d838f42d3"
+    },
+    "prompt": "Image 1 is a sheet of four separate pieces of one stone castle rampart for an isometric village, each piece standing alone on flat magenta, hand painted and inked like a Belgian comic, thin broken dark-brown ink lines, light from the upper left, soft shade on the right faces. Each piece is the free end of a wall where a road passes through the rampart. Keep every piece exactly in its place, with the same camera, angle, size, height, thickness, stones, colours, moss, ink and light as image 1, and the same narrow strip of trodden earth and grass tufts at its foot. On each piece, the crumbling stepped stub and the loose fallen stones become a finished end: the wall closes on a squat round stone turret of the same well dressed grey blocks, a little taller than the wall, with a carved string course, a ring of crenels and a small conical dark slate roof, like the corner tower in image 2, its base clean on the earth strip. The turret stands at the free end of each wall: on the top-left piece at its upper-left end, on the top-right piece at its lower-right end, on the bottom-left piece at its upper-right end, on the bottom-right piece at its lower-left end. The wall joins it in one piece. Plain stone and slate only, muted calm colours. The background stays one flat untextured pure magenta (#FF00FF), no halo, no shadow on the magenta.",
+    "generated": "2026-11-30"
+  },
+  "assets/images/village/iso/rempart/high_end_mgy.nuit.webp": {
+    "derived_from": "assets/images/village/iso/rempart/high_end_mgy.webp",
+    "how": "its night by famille_jour.nuit with no lights, as scripts/iso/nuit_alentours.py, WebP q80",
+    "model": "flux-3-image",
+    "provider": "Black Forest Labs (direct API)",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
+  },
+  "assets/images/village/iso/rempart/high_end_mgy.webp": {
+    "derived_from": "~/.cache/bati-art-loop/iso/r1-gli-01/caps_high_a2.png (image 1: the shipped high ends, end_mgx mirrored for end_mgy, on one magenta sheet; image 2: the shipped high corner on magenta)",
+    "how": "R1-GLI-01: the rampart's free ends repainted as finished gate posts at the road openings (loop/fix/R1-GLI-01/caps.py, prompt in its PROMPTS), keyed on magenta, registered on the shipped end, WebP q90",
+    "model": "flux-3-image",
+    "provider": "Black Forest Labs (direct API)",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
+    "signed_original": {
+      "file": "01cdd97a0c831638.png",
+      "sha256": "01cdd97a0c8316381803703623b61092740c32cf71bc219b8e79745d838f42d3"
+    },
+    "prompt": "Image 1 is a sheet of four separate pieces of one stone castle rampart for an isometric village, each piece standing alone on flat magenta, hand painted and inked like a Belgian comic, thin broken dark-brown ink lines, light from the upper left, soft shade on the right faces. Each piece is the free end of a wall where a road passes through the rampart. Keep every piece exactly in its place, with the same camera, angle, size, height, thickness, stones, colours, moss, ink and light as image 1, and the same narrow strip of trodden earth and grass tufts at its foot. On each piece, the crumbling stepped stub and the loose fallen stones become a finished end: the wall closes on a squat round stone turret of the same well dressed grey blocks, a little taller than the wall, with a carved string course, a ring of crenels and a small conical dark slate roof, like the corner tower in image 2, its base clean on the earth strip. The turret stands at the free end of each wall: on the top-left piece at its upper-left end, on the top-right piece at its lower-right end, on the bottom-left piece at its upper-right end, on the bottom-right piece at its lower-left end. The wall joins it in one piece. Plain stone and slate only, muted calm colours. The background stays one flat untextured pure magenta (#FF00FF), no halo, no shadow on the magenta.",
+    "generated": "2026-11-30"
   },
   "assets/images/village/iso/rempart/high_end_pgy.nuit.webp": {
     "derived_from": "assets/images/village/iso/rempart/high_end_pgy.webp",
     "how": "its night by famille_jour.nuit with no lights, as scripts/iso/nuit_alentours.py, WebP q80",
-    "model": "gpt-image-2.6-sunburst",
-    "provider": "OpenAI Images API",
-    "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0"
+    "model": "flux-3-image",
+    "provider": "Black Forest Labs (direct API)",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
   },
   "assets/images/village/iso/rempart/high_end_pgy.webp": {
-    "derived_from": "~/.cache/bati-art-loop/iso/g8l-54/wall_high_c0.png (image 1: the six G8L-54 solid pieces on one magenta sheet, image 2: a crop of the level 12 still)",
-    "how": "G8L-54: the rampart's six pieces repainted on one sheet in the buildings' hand (docs/architecture/engine/g8-look/tracks/g8l-54/wall.py, prompt in its PROMPTS), keyed, registered on the solid piece, alpha clipped to its outline plus a foot band (the ends and the corner free: turrets), WebP q90",
-    "model": "gpt-image-2.6-sunburst",
-    "provider": "OpenAI Images API",
-    "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0"
+    "derived_from": "~/.cache/bati-art-loop/iso/r1-gli-01/caps_high_a2.png (image 1: the shipped high ends, end_mgx mirrored for end_mgy, on one magenta sheet; image 2: the shipped high corner on magenta)",
+    "how": "R1-GLI-01: the rampart's free ends repainted as finished gate posts at the road openings (loop/fix/R1-GLI-01/caps.py, prompt in its PROMPTS), keyed on magenta, registered on the shipped end, WebP q90",
+    "model": "flux-3-image",
+    "provider": "Black Forest Labs (direct API)",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
+    "signed_original": {
+      "file": "01cdd97a0c831638.png",
+      "sha256": "01cdd97a0c8316381803703623b61092740c32cf71bc219b8e79745d838f42d3"
+    },
+    "prompt": "Image 1 is a sheet of four separate pieces of one stone castle rampart for an isometric village, each piece standing alone on flat magenta, hand painted and inked like a Belgian comic, thin broken dark-brown ink lines, light from the upper left, soft shade on the right faces. Each piece is the free end of a wall where a road passes through the rampart. Keep every piece exactly in its place, with the same camera, angle, size, height, thickness, stones, colours, moss, ink and light as image 1, and the same narrow strip of trodden earth and grass tufts at its foot. On each piece, the crumbling stepped stub and the loose fallen stones become a finished end: the wall closes on a squat round stone turret of the same well dressed grey blocks, a little taller than the wall, with a carved string course, a ring of crenels and a small conical dark slate roof, like the corner tower in image 2, its base clean on the earth strip. The turret stands at the free end of each wall: on the top-left piece at its upper-left end, on the top-right piece at its lower-right end, on the bottom-left piece at its upper-right end, on the bottom-right piece at its lower-left end. The wall joins it in one piece. Plain stone and slate only, muted calm colours. The background stays one flat untextured pure magenta (#FF00FF), no halo, no shadow on the magenta.",
+    "generated": "2026-11-30"
   },
   "assets/images/village/iso/rempart/high_run_gx.nuit.webp": {
     "derived_from": "assets/images/village/iso/rempart/high_run_gx.webp",
@@ -6635,6 +6673,18 @@
     "how": "the retained P4 day painting, re-encoded WebP q90",
     "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
   },
+  "assets/images/village/iso/rempart/rough_end_mgy.nuit.webp": {
+    "model": "FLUX (Black Forest Labs API), P4 painting of wall_rough_run_gy",
+    "derived_from": "assets/images/village/iso/rempart/rough_run_gy.nuit.webp",
+    "how": "R1-GLI-01: a byte copy of rough_run_gy, what the rough wall drew on that cell before end_mgy existed (loop/fix/R1-GLI-01/caps.py rough)",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
+  },
+  "assets/images/village/iso/rempart/rough_end_mgy.webp": {
+    "model": "FLUX (Black Forest Labs API), P4 painting of wall_rough_run_gy",
+    "derived_from": "assets/images/village/iso/rempart/rough_run_gy.webp",
+    "how": "R1-GLI-01: a byte copy of rough_run_gy, what the rough wall drew on that cell before end_mgy existed (loop/fix/R1-GLI-01/caps.py rough)",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
+  },
   "assets/images/village/iso/rempart/rough_end_pgy.nuit.webp": {
     "model": "FLUX (Black Forest Labs API), P4 painting of wall_rough_end_pgy",
     "derived_from": "docs/designs/village-loop/evidence/P4/wall_rough_end_pgy.a1.post2.cut.webp",
@@ -6688,44 +6738,82 @@
   "assets/images/village/iso/rempart/solid_end.nuit.webp": {
     "derived_from": "assets/images/village/iso/rempart/solid_end.webp",
     "how": "its night by famille_jour.nuit with no lights, as scripts/iso/nuit_alentours.py, WebP q80",
-    "model": "gpt-image-2.6-sunburst",
-    "provider": "OpenAI Images API",
-    "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0"
+    "model": "flux-3-image",
+    "provider": "Black Forest Labs (direct API)",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
   },
   "assets/images/village/iso/rempart/solid_end.webp": {
-    "derived_from": "~/.cache/bati-art-loop/iso/g8l-54/wall_solid_c1.png (image 1: the six shipped solid pieces on one magenta sheet, image 2: a crop of the level 12 still)",
-    "how": "G8L-54: the rampart's six pieces repainted on one sheet in the buildings' hand (docs/architecture/engine/g8-look/tracks/g8l-54/wall.py, prompt in its PROMPTS), keyed, registered on the solid piece, alpha clipped to its outline plus a foot band, WebP q90",
-    "model": "gpt-image-2.6-sunburst",
-    "provider": "OpenAI Images API",
-    "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0"
+    "derived_from": "~/.cache/bati-art-loop/iso/r1-gli-01/caps_solid_a1.png (image 1: the shipped solid ends, end_mgx mirrored for end_mgy, on one magenta sheet; image 2: the shipped solid corner on magenta)",
+    "how": "R1-GLI-01: the rampart's free ends repainted as finished gate posts at the road openings (loop/fix/R1-GLI-01/caps.py, prompt in its PROMPTS), keyed on magenta, registered on the shipped end, WebP q90",
+    "model": "flux-3-image",
+    "provider": "Black Forest Labs (direct API)",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
+    "signed_original": {
+      "file": "80711b68784544e5.png",
+      "sha256": "80711b68784544e546a960b9dbb4bf9e067a18b1fce6e2eb776f3aaadcbd76f2"
+    },
+    "prompt": "Image 1 is a sheet of four separate pieces of one stone castle rampart for an isometric village, each piece standing alone on flat magenta, hand painted and inked like a Belgian comic, thin broken dark-brown ink lines, light from the upper left, soft shade on the right faces. Each piece is the free end of a wall where a road passes through the rampart. Keep every piece exactly in its place, with the same camera, angle, size, height, thickness, stones, colours, moss, ink and light as image 1, and the same narrow strip of trodden earth and grass tufts at its foot. On each piece, the crumbling stepped stub and the loose fallen stones become one squat square gate post built of the same weathered grey-brown fieldstone: straight intact corners, a little taller than the wall beside it, its top a ring of four small square crenels like the square pillar in image 2, its base clean on the earth strip. The post closes the wall neatly, the wall joins it in one piece. Plain stone only, muted calm colours. The background stays one flat untextured pure magenta (#FF00FF), no halo, no shadow on the magenta.",
+    "generated": "2026-11-30"
   },
   "assets/images/village/iso/rempart/solid_end_mgx.nuit.webp": {
     "derived_from": "assets/images/village/iso/rempart/solid_end_mgx.webp",
     "how": "its night by famille_jour.nuit with no lights, as scripts/iso/nuit_alentours.py, WebP q80",
-    "model": "gpt-image-2.6-sunburst",
-    "provider": "OpenAI Images API",
-    "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0"
+    "model": "flux-3-image",
+    "provider": "Black Forest Labs (direct API)",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
   },
   "assets/images/village/iso/rempart/solid_end_mgx.webp": {
-    "derived_from": "~/.cache/bati-art-loop/iso/g8l-54/wall_solid_c1.png (image 1: the six shipped solid pieces on one magenta sheet, image 2: a crop of the level 12 still)",
-    "how": "G8L-54: the rampart's six pieces repainted on one sheet in the buildings' hand (docs/architecture/engine/g8-look/tracks/g8l-54/wall.py, prompt in its PROMPTS), keyed, registered on the solid piece, alpha clipped to its outline plus a foot band, WebP q90",
-    "model": "gpt-image-2.6-sunburst",
-    "provider": "OpenAI Images API",
-    "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0"
+    "derived_from": "~/.cache/bati-art-loop/iso/r1-gli-01/caps_solid_a1.png (image 1: the shipped solid ends, end_mgx mirrored for end_mgy, on one magenta sheet; image 2: the shipped solid corner on magenta)",
+    "how": "R1-GLI-01: the rampart's free ends repainted as finished gate posts at the road openings (loop/fix/R1-GLI-01/caps.py, prompt in its PROMPTS), keyed on magenta, registered on the shipped end, WebP q90",
+    "model": "flux-3-image",
+    "provider": "Black Forest Labs (direct API)",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
+    "signed_original": {
+      "file": "80711b68784544e5.png",
+      "sha256": "80711b68784544e546a960b9dbb4bf9e067a18b1fce6e2eb776f3aaadcbd76f2"
+    },
+    "prompt": "Image 1 is a sheet of four separate pieces of one stone castle rampart for an isometric village, each piece standing alone on flat magenta, hand painted and inked like a Belgian comic, thin broken dark-brown ink lines, light from the upper left, soft shade on the right faces. Each piece is the free end of a wall where a road passes through the rampart. Keep every piece exactly in its place, with the same camera, angle, size, height, thickness, stones, colours, moss, ink and light as image 1, and the same narrow strip of trodden earth and grass tufts at its foot. On each piece, the crumbling stepped stub and the loose fallen stones become one squat square gate post built of the same weathered grey-brown fieldstone: straight intact corners, a little taller than the wall beside it, its top a ring of four small square crenels like the square pillar in image 2, its base clean on the earth strip. The post closes the wall neatly, the wall joins it in one piece. Plain stone only, muted calm colours. The background stays one flat untextured pure magenta (#FF00FF), no halo, no shadow on the magenta.",
+    "generated": "2026-11-30"
+  },
+  "assets/images/village/iso/rempart/solid_end_mgy.nuit.webp": {
+    "derived_from": "assets/images/village/iso/rempart/solid_end_mgy.webp",
+    "how": "its night by famille_jour.nuit with no lights, as scripts/iso/nuit_alentours.py, WebP q80",
+    "model": "flux-3-image",
+    "provider": "Black Forest Labs (direct API)",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
+  },
+  "assets/images/village/iso/rempart/solid_end_mgy.webp": {
+    "derived_from": "~/.cache/bati-art-loop/iso/r1-gli-01/caps_solid_a1.png (image 1: the shipped solid ends, end_mgx mirrored for end_mgy, on one magenta sheet; image 2: the shipped solid corner on magenta)",
+    "how": "R1-GLI-01: the rampart's free ends repainted as finished gate posts at the road openings (loop/fix/R1-GLI-01/caps.py, prompt in its PROMPTS), keyed on magenta, registered on the shipped end, WebP q90",
+    "model": "flux-3-image",
+    "provider": "Black Forest Labs (direct API)",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
+    "signed_original": {
+      "file": "80711b68784544e5.png",
+      "sha256": "80711b68784544e546a960b9dbb4bf9e067a18b1fce6e2eb776f3aaadcbd76f2"
+    },
+    "prompt": "Image 1 is a sheet of four separate pieces of one stone castle rampart for an isometric village, each piece standing alone on flat magenta, hand painted and inked like a Belgian comic, thin broken dark-brown ink lines, light from the upper left, soft shade on the right faces. Each piece is the free end of a wall where a road passes through the rampart. Keep every piece exactly in its place, with the same camera, angle, size, height, thickness, stones, colours, moss, ink and light as image 1, and the same narrow strip of trodden earth and grass tufts at its foot. On each piece, the crumbling stepped stub and the loose fallen stones become one squat square gate post built of the same weathered grey-brown fieldstone: straight intact corners, a little taller than the wall beside it, its top a ring of four small square crenels like the square pillar in image 2, its base clean on the earth strip. The post closes the wall neatly, the wall joins it in one piece. Plain stone only, muted calm colours. The background stays one flat untextured pure magenta (#FF00FF), no halo, no shadow on the magenta.",
+    "generated": "2026-11-30"
   },
   "assets/images/village/iso/rempart/solid_end_pgy.nuit.webp": {
     "derived_from": "assets/images/village/iso/rempart/solid_end_pgy.webp",
     "how": "its night by famille_jour.nuit with no lights, as scripts/iso/nuit_alentours.py, WebP q80",
-    "model": "gpt-image-2.6-sunburst",
-    "provider": "OpenAI Images API",
-    "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0"
+    "model": "flux-3-image",
+    "provider": "Black Forest Labs (direct API)",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
   },
   "assets/images/village/iso/rempart/solid_end_pgy.webp": {
-    "derived_from": "~/.cache/bati-art-loop/iso/g8l-54/wall_solid_c1.png (image 1: the six shipped solid pieces on one magenta sheet, image 2: a crop of the level 12 still)",
-    "how": "G8L-54: the rampart's six pieces repainted on one sheet in the buildings' hand (docs/architecture/engine/g8-look/tracks/g8l-54/wall.py, prompt in its PROMPTS), keyed, registered on the solid piece, alpha clipped to its outline plus a foot band, WebP q90",
-    "model": "gpt-image-2.6-sunburst",
-    "provider": "OpenAI Images API",
-    "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0"
+    "derived_from": "~/.cache/bati-art-loop/iso/r1-gli-01/caps_solid_a1.png (image 1: the shipped solid ends, end_mgx mirrored for end_mgy, on one magenta sheet; image 2: the shipped solid corner on magenta)",
+    "how": "R1-GLI-01: the rampart's free ends repainted as finished gate posts at the road openings (loop/fix/R1-GLI-01/caps.py, prompt in its PROMPTS), keyed on magenta, registered on the shipped end, WebP q90",
+    "model": "flux-3-image",
+    "provider": "Black Forest Labs (direct API)",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
+    "signed_original": {
+      "file": "80711b68784544e5.png",
+      "sha256": "80711b68784544e546a960b9dbb4bf9e067a18b1fce6e2eb776f3aaadcbd76f2"
+    },
+    "prompt": "Image 1 is a sheet of four separate pieces of one stone castle rampart for an isometric village, each piece standing alone on flat magenta, hand painted and inked like a Belgian comic, thin broken dark-brown ink lines, light from the upper left, soft shade on the right faces. Each piece is the free end of a wall where a road passes through the rampart. Keep every piece exactly in its place, with the same camera, angle, size, height, thickness, stones, colours, moss, ink and light as image 1, and the same narrow strip of trodden earth and grass tufts at its foot. On each piece, the crumbling stepped stub and the loose fallen stones become one squat square gate post built of the same weathered grey-brown fieldstone: straight intact corners, a little taller than the wall beside it, its top a ring of four small square crenels like the square pillar in image 2, its base clean on the earth strip. The post closes the wall neatly, the wall joins it in one piece. Plain stone only, muted calm colours. The background stays one flat untextured pure magenta (#FF00FF), no halo, no shadow on the magenta.",
+    "generated": "2026-11-30"
   },
   "assets/images/village/iso/rempart/solid_run_gx.nuit.webp": {
     "derived_from": "assets/images/village/iso/rempart/solid_run_gx.webp",
@@ -14332,6 +14420,18 @@
     "derived_from": ["assets/images/village/iso/rempart/high_end_mgx.nuit.webp"],
     "how": "one light for every trophy, by tools/engine/trophy-light.ts (G8L-40), run by npm run content: the source painting pulled 60 % toward the family's median luminance (gain 0.75 to 1.5, night 0.5 to 1.5), its colour cast 40 % (night 20 %) toward the family's, a 10 % lit side on the left, by day its material 12 % brighter and 25 % more saturated (G8L-56) (18 % on a painting lit from the right), painted lights kept, by night the daylit paintings (none) graded to night after the family pull, the warm spill of the open fires of campfire/rough, campfire/solid, campfire/grand, campfire/legendary, campfire/mythic on the material around them and a cool moon rim on the edges facing the upper left (G8L-51), the water of fountain catching the moon and its lamps (G8L-63), the material's departure from the night family's cast x1.3 (G8L-79); by day a warm sun rim on the edges facing the upper left, a cool shade on those facing away, the material's lights toward gold and its darks toward violet (G8L-56), the rampart's pieces by day receded as scenery, 32 % of their saturation and 15 % of their contrast taken out (G8L-63), alpha kept, no model call; the painting is the source's"
   },
+  "content/village/generated/lit/rampart/high_end_mgy.jour.webp": {
+    "provider": "engine",
+    "model": "trophy-light",
+    "derived_from": ["assets/images/village/iso/rempart/high_end_mgy.webp"],
+    "how": "one light for every trophy, by tools/engine/trophy-light.ts (G8L-40), run by npm run content: the source painting pulled 60 % toward the family's median luminance (gain 0.75 to 1.5, night 0.5 to 1.5), its colour cast 40 % (night 20 %) toward the family's, a 10 % lit side on the left, by day its material 12 % brighter and 25 % more saturated (G8L-56) (18 % on a painting lit from the right), painted lights kept, by night the daylit paintings (none) graded to night after the family pull, the warm spill of the open fires of campfire/rough, campfire/solid, campfire/grand, campfire/legendary, campfire/mythic on the material around them and a cool moon rim on the edges facing the upper left (G8L-51), the water of fountain catching the moon and its lamps (G8L-63), the material's departure from the night family's cast x1.3 (G8L-79); by day a warm sun rim on the edges facing the upper left, a cool shade on those facing away, the material's lights toward gold and its darks toward violet (G8L-56), the rampart's pieces by day receded as scenery, 32 % of their saturation and 15 % of their contrast taken out (G8L-63), alpha kept, no model call; the painting is the source's"
+  },
+  "content/village/generated/lit/rampart/high_end_mgy.nuit.webp": {
+    "provider": "engine",
+    "model": "trophy-light",
+    "derived_from": ["assets/images/village/iso/rempart/high_end_mgy.nuit.webp"],
+    "how": "one light for every trophy, by tools/engine/trophy-light.ts (G8L-40), run by npm run content: the source painting pulled 60 % toward the family's median luminance (gain 0.75 to 1.5, night 0.5 to 1.5), its colour cast 40 % (night 20 %) toward the family's, a 10 % lit side on the left, by day its material 12 % brighter and 25 % more saturated (G8L-56) (18 % on a painting lit from the right), painted lights kept, by night the daylit paintings (none) graded to night after the family pull, the warm spill of the open fires of campfire/rough, campfire/solid, campfire/grand, campfire/legendary, campfire/mythic on the material around them and a cool moon rim on the edges facing the upper left (G8L-51), the water of fountain catching the moon and its lamps (G8L-63), the material's departure from the night family's cast x1.3 (G8L-79); by day a warm sun rim on the edges facing the upper left, a cool shade on those facing away, the material's lights toward gold and its darks toward violet (G8L-56), the rampart's pieces by day receded as scenery, 32 % of their saturation and 15 % of their contrast taken out (G8L-63), alpha kept, no model call; the painting is the source's"
+  },
   "content/village/generated/lit/rampart/high_end_pgy.jour.webp": {
     "provider": "engine",
     "model": "trophy-light",
@@ -14404,6 +14504,18 @@
     "derived_from": ["assets/images/village/iso/rempart/rough_end_mgx.nuit.webp"],
     "how": "one light for every trophy, by tools/engine/trophy-light.ts (G8L-40), run by npm run content: the source painting pulled 60 % toward the family's median luminance (gain 0.75 to 1.5, night 0.5 to 1.5), its colour cast 40 % (night 20 %) toward the family's, a 10 % lit side on the left, by day its material 12 % brighter and 25 % more saturated (G8L-56) (18 % on a painting lit from the right), painted lights kept, by night the daylit paintings (none) graded to night after the family pull, the warm spill of the open fires of campfire/rough, campfire/solid, campfire/grand, campfire/legendary, campfire/mythic on the material around them and a cool moon rim on the edges facing the upper left (G8L-51), the water of fountain catching the moon and its lamps (G8L-63), the material's departure from the night family's cast x1.3 (G8L-79); by day a warm sun rim on the edges facing the upper left, a cool shade on those facing away, the material's lights toward gold and its darks toward violet (G8L-56), the rampart's pieces by day receded as scenery, 32 % of their saturation and 15 % of their contrast taken out (G8L-63), alpha kept, no model call; the painting is the source's"
   },
+  "content/village/generated/lit/rampart/rough_end_mgy.jour.webp": {
+    "provider": "engine",
+    "model": "trophy-light",
+    "derived_from": ["assets/images/village/iso/rempart/rough_end_mgy.webp"],
+    "how": "one light for every trophy, by tools/engine/trophy-light.ts (G8L-40), run by npm run content: the source painting pulled 60 % toward the family's median luminance (gain 0.75 to 1.5, night 0.5 to 1.5), its colour cast 40 % (night 20 %) toward the family's, a 10 % lit side on the left, by day its material 12 % brighter and 25 % more saturated (G8L-56) (18 % on a painting lit from the right), painted lights kept, by night the daylit paintings (none) graded to night after the family pull, the warm spill of the open fires of campfire/rough, campfire/solid, campfire/grand, campfire/legendary, campfire/mythic on the material around them and a cool moon rim on the edges facing the upper left (G8L-51), the water of fountain catching the moon and its lamps (G8L-63), the material's departure from the night family's cast x1.3 (G8L-79); by day a warm sun rim on the edges facing the upper left, a cool shade on those facing away, the material's lights toward gold and its darks toward violet (G8L-56), the rampart's pieces by day receded as scenery, 32 % of their saturation and 15 % of their contrast taken out (G8L-63), alpha kept, no model call; the painting is the source's"
+  },
+  "content/village/generated/lit/rampart/rough_end_mgy.nuit.webp": {
+    "provider": "engine",
+    "model": "trophy-light",
+    "derived_from": ["assets/images/village/iso/rempart/rough_end_mgy.nuit.webp"],
+    "how": "one light for every trophy, by tools/engine/trophy-light.ts (G8L-40), run by npm run content: the source painting pulled 60 % toward the family's median luminance (gain 0.75 to 1.5, night 0.5 to 1.5), its colour cast 40 % (night 20 %) toward the family's, a 10 % lit side on the left, by day its material 12 % brighter and 25 % more saturated (G8L-56) (18 % on a painting lit from the right), painted lights kept, by night the daylit paintings (none) graded to night after the family pull, the warm spill of the open fires of campfire/rough, campfire/solid, campfire/grand, campfire/legendary, campfire/mythic on the material around them and a cool moon rim on the edges facing the upper left (G8L-51), the water of fountain catching the moon and its lamps (G8L-63), the material's departure from the night family's cast x1.3 (G8L-79); by day a warm sun rim on the edges facing the upper left, a cool shade on those facing away, the material's lights toward gold and its darks toward violet (G8L-56), the rampart's pieces by day receded as scenery, 32 % of their saturation and 15 % of their contrast taken out (G8L-63), alpha kept, no model call; the painting is the source's"
+  },
   "content/village/generated/lit/rampart/rough_end_pgy.jour.webp": {
     "provider": "engine",
     "model": "trophy-light",
@@ -14474,6 +14586,18 @@
     "provider": "engine",
     "model": "trophy-light",
     "derived_from": ["assets/images/village/iso/rempart/solid_end_mgx.nuit.webp"],
+    "how": "one light for every trophy, by tools/engine/trophy-light.ts (G8L-40), run by npm run content: the source painting pulled 60 % toward the family's median luminance (gain 0.75 to 1.5, night 0.5 to 1.5), its colour cast 40 % (night 20 %) toward the family's, a 10 % lit side on the left, by day its material 12 % brighter and 25 % more saturated (G8L-56) (18 % on a painting lit from the right), painted lights kept, by night the daylit paintings (none) graded to night after the family pull, the warm spill of the open fires of campfire/rough, campfire/solid, campfire/grand, campfire/legendary, campfire/mythic on the material around them and a cool moon rim on the edges facing the upper left (G8L-51), the water of fountain catching the moon and its lamps (G8L-63), the material's departure from the night family's cast x1.3 (G8L-79); by day a warm sun rim on the edges facing the upper left, a cool shade on those facing away, the material's lights toward gold and its darks toward violet (G8L-56), the rampart's pieces by day receded as scenery, 32 % of their saturation and 15 % of their contrast taken out (G8L-63), alpha kept, no model call; the painting is the source's"
+  },
+  "content/village/generated/lit/rampart/solid_end_mgy.jour.webp": {
+    "provider": "engine",
+    "model": "trophy-light",
+    "derived_from": ["assets/images/village/iso/rempart/solid_end_mgy.webp"],
+    "how": "one light for every trophy, by tools/engine/trophy-light.ts (G8L-40), run by npm run content: the source painting pulled 60 % toward the family's median luminance (gain 0.75 to 1.5, night 0.5 to 1.5), its colour cast 40 % (night 20 %) toward the family's, a 10 % lit side on the left, by day its material 12 % brighter and 25 % more saturated (G8L-56) (18 % on a painting lit from the right), painted lights kept, by night the daylit paintings (none) graded to night after the family pull, the warm spill of the open fires of campfire/rough, campfire/solid, campfire/grand, campfire/legendary, campfire/mythic on the material around them and a cool moon rim on the edges facing the upper left (G8L-51), the water of fountain catching the moon and its lamps (G8L-63), the material's departure from the night family's cast x1.3 (G8L-79); by day a warm sun rim on the edges facing the upper left, a cool shade on those facing away, the material's lights toward gold and its darks toward violet (G8L-56), the rampart's pieces by day receded as scenery, 32 % of their saturation and 15 % of their contrast taken out (G8L-63), alpha kept, no model call; the painting is the source's"
+  },
+  "content/village/generated/lit/rampart/solid_end_mgy.nuit.webp": {
+    "provider": "engine",
+    "model": "trophy-light",
+    "derived_from": ["assets/images/village/iso/rempart/solid_end_mgy.nuit.webp"],
     "how": "one light for every trophy, by tools/engine/trophy-light.ts (G8L-40), run by npm run content: the source painting pulled 60 % toward the family's median luminance (gain 0.75 to 1.5, night 0.5 to 1.5), its colour cast 40 % (night 20 %) toward the family's, a 10 % lit side on the left, by day its material 12 % brighter and 25 % more saturated (G8L-56) (18 % on a painting lit from the right), painted lights kept, by night the daylit paintings (none) graded to night after the family pull, the warm spill of the open fires of campfire/rough, campfire/solid, campfire/grand, campfire/legendary, campfire/mythic on the material around them and a cool moon rim on the edges facing the upper left (G8L-51), the water of fountain catching the moon and its lamps (G8L-63), the material's departure from the night family's cast x1.3 (G8L-79); by day a warm sun rim on the edges facing the upper left, a cool shade on those facing away, the material's lights toward gold and its darks toward violet (G8L-56), the rampart's pieces by day receded as scenery, 32 % of their saturation and 15 % of their contrast taken out (G8L-63), alpha kept, no model call; the painting is the source's"
   },
   "content/village/generated/lit/rampart/solid_end_pgy.jour.webp": {

@@ -77,7 +77,7 @@ describe("rampart entities", () => {
       "11,16": "end_mgx",
       "13,16": "end",
       "16,16": "end_mgx", // the corner [17, 16] is open: the Grand Chemin gate stands there
-      "17,15": "run_gy",
+      "17,15": "end_mgy",
       "17,12": "run_gy", // joins the owner's footprint at [17, 9..11]
     };
     const list = walls(inputAt(12));

@@ -11,7 +11,10 @@ const name = z.string().min(1);
 const point = z.tuple([z.number(), z.number()]);
 const cell = z.tuple([z.int(), z.int()]);
 const size = z.strictObject({ w: z.number().positive(), h: z.number().positive() });
-const pieceSet = keyed(["corner", "end", "end_mgx", "end_pgy", "run_gx", "run_gy"], entry);
+const pieceSet = keyed(
+  ["corner", "end", "end_mgx", "end_mgy", "end_pgy", "run_gx", "run_gy"],
+  entry,
+);
 const fills = keyed(["dark", "earth", "light", "stone", "wood"], colour);
 
 export const square = z.strictObject({

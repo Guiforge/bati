@@ -24,8 +24,7 @@ const PIECES: Record<string, RampartPiece> = {
   "0010": "end_pgy",
   "1100": "run_gx",
   "0011": "run_gy",
-  // no end_mgy art: the wall ends flush at the bridge corner on the plain run (a corner would draw an arm that is not there)
-  "0001": "run_gy",
+  "0001": "end_mgy",
 };
 
 const cellsOf = (content: Content, villageLevel: number): Cell[] =>

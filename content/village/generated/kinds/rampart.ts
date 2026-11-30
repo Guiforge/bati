@@ -36,6 +36,20 @@ export const config: SquareArt["rampart"] = {
         },
         production: true,
       },
+      end_mgy: {
+        anchor: [256, 576],
+        day: {
+          h: 640,
+          key: "content/village/generated/lit/rampart/high_end_mgy.jour.webp",
+          w: 512,
+        },
+        night: {
+          h: 640,
+          key: "content/village/generated/lit/rampart/high_end_mgy.nuit.webp",
+          w: 512,
+        },
+        production: true,
+      },
       end_pgy: {
         anchor: [256, 576],
         day: {
@@ -102,6 +116,20 @@ export const config: SquareArt["rampart"] = {
         night: {
           h: 640,
           key: "content/village/generated/lit/rampart/rough_end_mgx.nuit.webp",
+          w: 512,
+        },
+        production: true,
+      },
+      end_mgy: {
+        anchor: [256, 576],
+        day: {
+          h: 640,
+          key: "content/village/generated/lit/rampart/rough_end_mgy.jour.webp",
+          w: 512,
+        },
+        night: {
+          h: 640,
+          key: "content/village/generated/lit/rampart/rough_end_mgy.nuit.webp",
           w: 512,
         },
         production: true,
@@ -180,6 +208,20 @@ export const config: SquareArt["rampart"] = {
         night: {
           h: 640,
           key: "content/village/generated/lit/rampart/solid_end_mgx.nuit.webp",
+          w: 512,
+        },
+        production: true,
+      },
+      end_mgy: {
+        anchor: [256, 576],
+        day: {
+          h: 640,
+          key: "content/village/generated/lit/rampart/solid_end_mgy.jour.webp",
+          w: 512,
+        },
+        night: {
+          h: 640,
+          key: "content/village/generated/lit/rampart/solid_end_mgy.nuit.webp",
           w: 512,
         },
         production: true,

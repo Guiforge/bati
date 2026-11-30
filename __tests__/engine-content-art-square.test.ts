@@ -51,7 +51,7 @@ const both = (anchor: [number, number], day: string, night: string = day) => ({
   production: true,
 });
 
-const PIECES = ["corner", "end", "end_mgx", "end_pgy", "run_gx", "run_gy"];
+const PIECES = ["corner", "end", "end_mgx", "end_mgy", "end_pgy", "run_gx", "run_gy"];
 const ANIMALS = {
   bear: "ours",
   boar: "sanglier",

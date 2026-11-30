@@ -158,11 +158,5 @@ export const building: BuildingContent = {
       until: { rank: 7 },
       visual: "elements/teaser_r6_collar_and_ladder",
     },
-    {
-      from: { rank: 8 },
-      offset: "hand:teaserAt",
-      until: { rank: 9 },
-      visual: "elements/teaser_r8_giant_cob",
-    },
   ],
 };

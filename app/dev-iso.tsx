@@ -196,7 +196,10 @@ function DevIso({ params }: { params: DevIsoParams }) {
                 fullWidth={false}
                 size="2"
                 variant={String(n) === level ? "primary" : "outline"}
-                onPress={() => setLevel(String(n))}
+                onPress={() => {
+                  villageRuntime.drawnInput = null;
+                  setLevel(String(n));
+                }}
               >
                 <Text>{n}</Text>
               </AppButton>
@@ -206,7 +209,10 @@ function DevIso({ params }: { params: DevIsoParams }) {
               fullWidth={false}
               size="2"
               variant="outline"
-              onPress={() => setAmbiance(night ? "jour" : "nuit")}
+              onPress={() => {
+                villageRuntime.drawnInput = null;
+                setAmbiance(night ? "jour" : "nuit");
+              }}
             >
               <Text>{night ? "Jour" : "Nuit"}</Text>
             </AppButton>
@@ -214,7 +220,7 @@ function DevIso({ params }: { params: DevIsoParams }) {
         </XStack>
       )}
       <YStack flex={1}>
-        {/* remounted per level and light: the map holds a change until its next wave, too slow for an audit */}
+        {/* remounted per level and light, with drawnInput cleared on press: the map holds a change until its next wave, too slow for an audit */}
         <VillageMap
           key={`${level}-${input.light}`}
           input={input}

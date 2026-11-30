@@ -12,7 +12,7 @@ import { drawnStage } from "../scene/buildings";
 import { islandOn } from "../scene/fields";
 import { islandAt } from "../scene/island";
 import { mergeRanks, slotFits } from "../scene/merge";
-import { hostOf, restingHosts } from "../scene/parked";
+import { hostOf, PARKED, restingHosts } from "../scene/parked";
 import type {
   BuildingId,
   Content,
@@ -488,7 +488,7 @@ function lifeActors(
     w.spots.flatMap((s) => (s.offset && !w.landings.has(s.configId) ? [s.configId] : [])),
   );
   const plansOf = (kind: Spot["kind"], staticOrder: Order): [Spot["kind"], AnimalPlan][] => {
-    const mine = w.spots.filter((s) => s.kind === kind);
+    const mine = w.spots.filter((s) => s.kind === kind && !PARKED.life.has(s.configId));
     return planLife({
       life: Object.fromEntries(
         Object.entries(content.lifeConfig()).filter(([id]) => mine.some((s) => s.configId === id)),

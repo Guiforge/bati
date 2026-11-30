@@ -69,6 +69,9 @@ const props = [
 
 export const PARKED = {
   props: new Set<string>(props),
+  /** Life files (content/village/life) the wave plans no actor for. birds: the crossing shadow read as a flat bird on the
+   * phone (owner, 2026-11-30); real painted birds are queued. Un-park by deleting the line. */
+  life: new Set<string>(["birds"]),
   /** District genres (square.ts): the hamlet's houses, shops, workshops and walls, their cottage smoke with them. */
   districts: new Set<string>(["house", "shop", "wall", "workshop"]),
   /** Yard props (`skirtPiece`) by the art name dressing.json's kits draw. */

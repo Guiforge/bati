@@ -1,14 +1,20 @@
 /** @jest-environment node */
 // G8L-19c: painted smoke and flames, birds that cross the sky, mixed crowds, torches on the trophies.
+
 import * as content from "@/content/village/generated/index.node";
 import { FLIGHT } from "@/src/engine/behaviour/plan";
 import { discsAt, FLAME_FRAME_MS, flameCell } from "@/src/engine/effects/motion";
+import { PARKED } from "@/src/engine/scene/parked";
 import { appWave, lightsAt } from "@/tools/engine/png/lights";
 import { sceneOf } from "@/tools/engine/scene-cmd";
 
 const presets = content.effectsConfig() as Parameters<typeof discsAt>[2];
 const scene = (n: number, light: "day" | "night") =>
   sceneOf({ n, light, quality: "standard", day: 1 });
+
+// the crossing still exists, parked for the owner (parked.ts PARKED.life): this file plans with it, before appWave caches a plan
+PARKED.life.delete("birds");
+afterAll(() => PARKED.life.add("birds"));
 
 describe("painted smoke and flames", () => {
   test("smoke draws painted puffs of its sheet, the forge's darker one, no two puffs of a layer alike", () => {

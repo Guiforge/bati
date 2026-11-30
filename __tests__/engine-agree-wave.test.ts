@@ -14,10 +14,8 @@ const B: Box = { x: 10, y: 20, w: 30, h: 40 };
 // G8L-10c: the farm's place cell (-3,11) no longer holds a farmer inhabitant since the G8L-10/14 places, so a hen stands there
 // wave 6 (G8L-19 to 25b): the hall's cat, the barn's hens and the painted extras stand at level 12 by day; the watcher
 // does not (he stood there before)
+// 2026-11-30: the crossing birds are parked (parked.ts PARKED.life): air:birds@-2,2, @12,7 and @13,7 before
 const DRAWN = [
-  "air:birds@-2,2", // G8L-26: @-1,4 -> @-2,2, farm moved
-  "air:birds@12,7",
-  "air:birds@13,7",
   "animal:cat@10,16",
   // G8L-29: an animal never takes a cell whose feet a painting in front covers (veilOf 1 or 2). 10,6 is under the
   // forge's veil (the cat stood there hidden all wave), and every barn cell is covered at 12: -4,0 by the barn's veil

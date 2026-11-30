@@ -1,5 +1,6 @@
 // G6-32: the air actors (birds by day, fireflies by night) and the door glows of a night wave, drawn from the WavePlan.
 // The map runs under the dev bridge (the clock moves by hand), as in village-engine-render-audit.
+import { PARKED } from "@/src/engine/scene/parked";
 import "./helpers/gestureRuntime";
 import assert from "node:assert/strict";
 import { act, fireEvent, render, screen } from "@testing-library/react-native";
@@ -77,6 +78,9 @@ const hostsWithId = (id: string) => treeHosts().filter((h) => h.props.testID ===
 const airOf = (m: Live) => m.plan.actors.filter((a) => a.kind === "air");
 
 describe("level 12 day, the birds", () => {
+  // the crossing still exists, parked for the owner (parked.ts PARKED.life): un-park it for these tests
+  beforeAll(() => PARKED.life.delete("birds"));
+  afterAll(() => PARKED.life.add("birds"));
   let m: Live;
   beforeEach(async () => {
     m = await mountLive(12, "day");

@@ -25,7 +25,7 @@ type Runtime = {
   plan: WavePlan | null;
   drawnInput: SceneInput | null;
   openQuality: QualityLevel | null;
-  /** Dev-only measurement switches (dev-iso `probe=`): `noshadow`, `nofilter`, `nofar`. Empty in production. */
+  /** Dev-only measurement switches (dev-iso `probe=`): `noshadow`, `nofilter`, `nofar`, `gradshadow`. Empty in production. */
   probe: ReadonlySet<string>;
 };
 const fresh = (): Runtime => ({

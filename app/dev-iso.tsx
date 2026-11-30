@@ -38,7 +38,8 @@ import { bandAt, lightOf } from "@/src/village/light";
  * - `zoom`: a camera zoom, or `max` for the last zoom step; the map opens there, centred on the scene,
  *   instead of the opening framing (perf.sh's pan-max: adb cannot pinch).
  * - `probe`: comma list of measurement switches, off by default: `noshadow` (no blurred boxShadow on map hosts),
- *   `nofilter` (no CSS filter on night figures), `nofar` (far set off, every host decodes at the level).
+ *   `nofilter` (no CSS filter on night figures), `nofar` (far set off, every host decodes at the level),
+ *   `gradshadow` (the outset shadows as radial-gradient Views, no blur mask).
  */
 export type DevIsoParams = Partial<
   Record<

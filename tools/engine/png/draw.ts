@@ -1,6 +1,7 @@
 // Scene to PNG: the pure compositor (SPEC.md, Scene to PNG). RGBA, straight alpha, row-major.
 import { rawColors } from "@/constants/rawColors";
 import type { WavePlan } from "@/src/engine/behaviour/plan";
+import { HALO_STEP, haloTable } from "@/src/engine/effects/halo";
 import {
   FLAME_LIFT,
   POLE_LOOK,
@@ -1252,36 +1253,6 @@ function medalIn(r: Raster, e: Entity, box: Box, px: number, input: PngInput): v
   );
   if (!coinIn(flat, mark, cx - x0, cy - y0, d, input)) return;
   drawImage(r, alpha < 1 ? faded(flat, alpha) : flat, { x: x0, y: y0, w: flat.w, h: flat.h });
-}
-
-/** erf, Abramowitz and Stegun 7.1.26 (error under 1.5e-7). */
-function erf(x: number): number {
-  const t = 1 / (1 + 0.3275911 * Math.abs(x));
-  const y =
-    1 -
-    ((((1.061405429 * t - 1.453152027) * t + 1.421413741) * t - 0.284496736) * t + 0.254829592) *
-      t *
-      Math.exp(-x * x);
-  return x < 0 ? -y : y;
-}
-
-const HALO_STEP = 0.25;
-
-/** The shadow's alpha by distance r in HALO_STEP steps: the disc of radius R convolved with a 2D Gaussian, integrated along the axis (the disc's chord at x blurs as erf). */
-function haloTable(R: number, sigma: number, reach: number): number[] {
-  const norm = 1 / (sigma * Math.sqrt(2 * Math.PI));
-  const dx = 0.1;
-  const rows = Array.from({ length: Math.ceil((2 * R) / dx) + 1 }, (_, i) => {
-    const x = -R + i * dx;
-    return { x, chord: erf(Math.sqrt(Math.max(0, R * R - x * x)) / (sigma * Math.SQRT2)) };
-  });
-  return Array.from({ length: Math.ceil(reach / HALO_STEP) + 2 }, (_, i) => {
-    const r = i * HALO_STEP;
-    let sum = 0;
-    for (const row of rows)
-      sum += norm * Math.exp(-((row.x - r) ** 2) / (2 * sigma * sigma)) * row.chord * dx;
-    return sum;
-  });
 }
 
 /** A painted cell (G8L-19c): the app's clip of `size` dp round the point, the 4 x 2 sheet behind it at the cell. */

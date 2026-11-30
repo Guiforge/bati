@@ -43,6 +43,15 @@ describe("noshadow", () => {
     withProbe("noshadow");
     expect((await shadow()).boxShadow).toBeUndefined();
   });
+  test("gradshadow swaps the blur for a gradient and keeps the centre", async () => {
+    withProbe("gradshadow");
+    const style = await shadow();
+    expect(style.boxShadow).toBeUndefined();
+    expect(String(style.experimental_backgroundImage)).toContain("radial-gradient");
+    expect(style.width).toBeGreaterThan(5);
+    expect(style.marginLeft).toBeCloseTo(-((style.width as number) - 5) / 2);
+    expect(screen.getByTestId("x/shadow", { hidden: true }).props.pointerEvents).toBe("none");
+  });
   test("disc keeps its glow by default and drops it with the probe", () => {
     const look = { token: "gold", blur: 4, spread: 2 } as Parameters<typeof disc>[0];
     expect(disc(look, 8)).toHaveProperty("boxShadow");

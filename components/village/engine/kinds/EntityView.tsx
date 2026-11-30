@@ -18,6 +18,7 @@ import { useLoadReport } from "../dev/loads";
 import { probeOn } from "../runtime/villageRuntime";
 import { paintedPart, RestLevelContext, type Source, useDecodeLevel } from "./art";
 import { DoorsContext } from "./doors";
+import { softShadow } from "./gradShadow";
 import type { EntityViewProps } from "./index";
 import { MapImage as Image } from "./MapImage";
 
@@ -91,6 +92,7 @@ export function ContactShadow({
   return (
     <View
       testID={`${id}/shadow`}
+      pointerEvents="none"
       style={{
         position: "absolute",
         left: box.x - pose.x + (box.w - core) / 2,
@@ -100,9 +102,7 @@ export function ContactShadow({
         borderRadius: core / 2,
         backgroundColor: colour,
         opacity: figureShadowAlpha(light),
-        ...(!probeOn("noshadow") && {
-          boxShadow: `0 0 ${box.w * SOFT_CONTACT.blur}px ${box.w * SOFT_CONTACT.spread}px ${colour}`,
-        }),
+        ...softShadow(core, core, colour, box.w * SOFT_CONTACT.blur, box.w * SOFT_CONTACT.spread),
         transform: [{ scaleY: box.h / Math.max(1e-6, box.w) }],
       }}
     />

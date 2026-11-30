@@ -1,6 +1,6 @@
 import { rawColors } from "@/constants/rawColors";
 import type { DiscLook } from "@/src/engine/effects/motion";
-import { probeOn } from "../runtime/villageRuntime";
+import { softShadow } from "./gradShadow";
 
 // A soft disc as png's drawLight reads it: a disc of `size` (a capsule `len` taller) and a box shadow around it.
 export const disc = (look: Omit<DiscLook, "size">, size: number) => {
@@ -11,7 +11,7 @@ export const disc = (look: Omit<DiscLook, "size">, size: number) => {
     height: size + (look.len ?? 0),
     borderRadius: size / 2,
     backgroundColor: colour,
-    ...(!probeOn("noshadow") && { boxShadow: `0 0 ${look.blur}px ${look.spread}px ${colour}` }),
+    ...softShadow(size, size + (look.len ?? 0), colour, look.blur, look.spread),
     // a ground pool: the disc and its glow squashed flat, as png's drawLight does
     ...(look.flat ? { transform: [{ scaleY: look.flat }] } : {}),
   } as const;

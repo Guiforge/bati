@@ -1,0 +1,32 @@
+[
+  {
+    "id": "R2-CODE-01",
+    "title": "coinCells scans the whole grid on every compose, even with no masks or in object mode",
+    "severity": "C",
+    "pillar": "Readable",
+    "where": "src/engine/scene/compose.ts:233",
+    "evidence": "const coins = coinCells(layers.overlay, occupancy) runs before the mode/masks guard; it returns early only when no plaque exists, otherwise loops size[0]*size[1] cells x coins per compose. Not per frame (useScene.ts:19/36), result unused when mode is an object or masks are absent.",
+    "lens": "code",
+    "effort": "S",
+    "status": "open",
+    "fix_plan": "",
+    "sources": [],
+    "commit": "",
+    "cause": "Hoisted outside the guard that uses it."
+  },
+  {
+    "id": "R2-CODE-02",
+    "title": "R1-CODE-05/06/07 confirmed real but documented debt, not regressions",
+    "severity": "C",
+    "pillar": "Readable",
+    "where": "components/village/engine/VillageMap.tsx:737",
+    "evidence": "ponytail comments still present at VillageMap.tsx:737, src/engine/scene/costs.ts:76, kinds/Actor.tsx:173 with named triggers; unchanged by the 4 commits.",
+    "lens": "code",
+    "effort": "S",
+    "status": "open",
+    "fix_plan": "",
+    "sources": [],
+    "commit": "",
+    "cause": "Deliberate shortcuts with triggers."
+  }
+]

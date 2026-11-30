@@ -84,7 +84,7 @@ export const config = {
       },
       {
         duration: [1500, 3000],
-        frames: [2, 1, 2],
+        frames: [2],
         id: "tail",
         next: ["sit", "prowl"],
         opens: false,
@@ -158,7 +158,7 @@ export const config = {
       },
       {
         duration: [1500, 3000],
-        frames: [2, 1, 2],
+        frames: [2],
         id: "tail",
         next: ["sit", "prowl"],
         opens: false,

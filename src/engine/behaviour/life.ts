@@ -33,6 +33,7 @@ export type LifeStep = {
   rare: boolean;
   walk: boolean;
 };
+// ponytail: the cat's tail pose holds one sitting frame; its sheet frames 0 and 1 are walking bodies, so [2,1,2] popped lying/sitting. Trigger: a painted tail-only cycle on the sitting body.
 /** The sheet frame an animal shows `local` ms into the wave: its step's frames cycled at `fps`, the first step's first frame before any. */
 export function frameAt(steps: readonly LifeStep[], local: number, fps: number): number {
   "worklet";

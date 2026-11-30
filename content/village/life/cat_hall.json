@@ -43,7 +43,7 @@
       "id": "tail",
       "weight": 30,
       "duration": [1500, 3000],
-      "frames": [2, 1, 2],
+      "frames": [2],
       "next": ["sit", "prowl"],
       "opens": false,
       "rare": false,

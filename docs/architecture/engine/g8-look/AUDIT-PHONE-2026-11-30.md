@@ -37,3 +37,13 @@ Clips: levels 1, 6, 12, zoomed in day and night, and zoom 0.6 panned to the edge
 | new | Figures' foot shadows are hard 25 x 3 dp strokes | `scene/art.ts:34-37` | shorter cast | no |
 | 6 | Stream and fountain jets are still | `Water.tsx` re-exports EntityView | drifting glints, after the rest | no |
 | new | Faint vertical seam at night, zoomed out | unmeasured | re-check after note 1 | ? |
+
+## Lot B (code, no paint)
+
+Done: still villagers breathe (`breathScale`, motion.ts), walkers mirror on a leftward segment, the cat plays its step
+frames (`frameAt`, tail `[2,1,2]`), the water carrier hauls in 2.5 s from a hand point in front of the rim, softer foot
+shadows (`FOOT_SHADOW`), hens hidden, the dummy soldier's tool drawn after the body on a narrow -15/+20 arc (the painted blade in `soldier_body.webp` stays under it).
+
+Still owed, all paint: hens (restore `light: "any"` and both sheet paths in `hen.json` and `hen_barn.json`, the blockout was
+`life/blockout/hen.webp`; see the `ponytail:` in `plan.ts` `placeSpots`), a splash for the well (no existing effect kind
+fits: the rig burst is sparks), walk-away views for `walkBack`, the soldier's painted blade in `soldier_body.webp`.

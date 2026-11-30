@@ -681,8 +681,8 @@ export const config: {
     parts: [
       { art: "fx.rig.soldier.target", at: [109, 0], motion: "spar.target", px: 398 },
       { art: "fx.rig.soldier.legs", at: [-32, -66], motion: "still", px: 168 },
-      { art: "fx.rig.soldier.tool", at: [-2, -223], motion: "spar.tool", parent: 3, px: 266 },
       { art: "fx.rig.soldier.body", at: [-34, -116], motion: "spar.body", px: 322 },
+      { art: "fx.rig.soldier.tool", at: [-2, -223], motion: "spar.tool", parent: 2, px: 266 },
     ],
     scale: 0.58,
   },
@@ -693,8 +693,8 @@ export const config: {
     parts: [
       { art: "fx.rig.soldier.target", at: [109, 0], motion: "spar.target", px: 398 },
       { art: "fx.rig.soldier.legs", at: [-32, -66], motion: "still", px: 168 },
-      { art: "fx.rig.soldier.tool", at: [-2, -223], motion: "spar.tool", parent: 3, px: 266 },
       { art: "fx.rig.soldier.body", at: [-34, -116], motion: "spar.body", px: 322 },
+      { art: "fx.rig.soldier.tool", at: [-2, -223], motion: "spar.tool", parent: 2, px: 266 },
     ],
     scale: 0.58,
   },

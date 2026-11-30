@@ -634,7 +634,7 @@ export const RIG_CURVES: Record<RigMotion, Curve> = {
   },
   // the soldier at his straw dummy (pass 2): the wooden blade drawn back, a fast cut onto the dummy with the body
   // behind it, held, raised slowly; the dummy on its stake rocks back from the blow and settles
-  "spar.tool": { loop: "spar", deg: [0.2, 0, 0, 0.45, -18, 0, 0.55, 72, 1, 0.7, 70, 0, 1, 0, 0] },
+  "spar.tool": { loop: "spar", deg: [0.2, 0, 0, 0.45, -15, 0, 0.55, 20, 1, 0.7, 19, 0, 1, 0, 0] },
   "spar.body": {
     loop: "spar",
     deg: [0.2, 0, 0, 0.45, -6, 0, 0.55, 11, 1, 0.7, 9, 0, 1, 0, 0],

@@ -1082,17 +1082,17 @@
         "motion": "still"
       },
       {
-        "art": "fx.rig.soldier.tool",
-        "at": [-2, -223],
-        "px": 266,
-        "motion": "spar.tool",
-        "parent": 3
-      },
-      {
         "art": "fx.rig.soldier.body",
         "at": [-34, -116],
         "px": 322,
         "motion": "spar.body"
+      },
+      {
+        "art": "fx.rig.soldier.tool",
+        "at": [-2, -223],
+        "px": 266,
+        "motion": "spar.tool",
+        "parent": 2
       }
     ],
     "scale": 0.58
@@ -1114,17 +1114,17 @@
         "motion": "still"
       },
       {
-        "art": "fx.rig.soldier.tool",
-        "at": [-2, -223],
-        "px": 266,
-        "motion": "spar.tool",
-        "parent": 3
-      },
-      {
         "art": "fx.rig.soldier.body",
         "at": [-34, -116],
         "px": 322,
         "motion": "spar.body"
+      },
+      {
+        "art": "fx.rig.soldier.tool",
+        "at": [-2, -223],
+        "px": 266,
+        "motion": "spar.tool",
+        "parent": 2
       }
     ],
     "flip": true,

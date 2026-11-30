@@ -59,6 +59,36 @@ Measured on the Fairphone 6 (29/11, evening), then coded:
   the quality levels), and a share-card capture to confirm it still renders.
 - Deliberately not done: 1.7 (securing pass, row 15), 3.2 and phase 4 (rows 13 and 16), 2.2 (cut).
 
+Measured on the Fairphone 6 (29 to 30/11, night), then coded:
+
+- **M10** (`perf/M10-20261129`, hardware bitmaps plus level 1 at 0.7): life 3 577 frames in 60 s,
+  1.5 % janky, p50 34 ms; pans 5 to 6 % missed deadlines, p90 about 50 ms; process start to ready
+  2 001 ms. Skia's Scratch textures are a bounded cache (80.6 MiB after pans, flat at rest and
+  through one more pass). PSS 465 MB at rest, 525 to 584 after pans.
+- **Max zoom** (`perf/MAXZOOM-20261129`, through the dev route's new `zoom=`): frames hold (p50 34 to
+  36 ms, no upload); render targets grow 14.8 to 74.3 MiB over six pans; PSS 494 to 600 MB.
+- **Coded since, not yet on a phone:** the open decodes each image once (the window's level before
+  layout) and an unchanged rest re-renders nothing; probe switches on the dev route
+  (`probe=noshadow,nofilter,nofar`) to attribute the render targets; the host breakdown in jest
+  (`perf/hosts-12-night.md`: 654 React hosts, about 1 012 native views); the owner's two bugs: the
+  night vignette now covers the whole map (it was sized to the opening screen), and traders no longer
+  stand on the fire's veiled cells (first fix too broad, it removed two villagers; narrowed to the fire).
+- **Full jest** (30/11): the suites tonight's commits moved are re-pinned with their reason or fixed;
+  the eight red before tonight (HANDOFF list) are left to the securing pass.
+
+### Next phone session (one install of HEAD)
+
+1. `maxzoom.sh <dir>` four times: no probe, `&probe=noshadow`, `&probe=nofilter`, `&probe=nofar`;
+   once by day. Decides 4.1 (blurs) and DECISIONS row 22 (bake the night sheets if the filter holds
+   15 MiB or more).
+2. `perf.sh <serial> M11`: open marks after the single-decode fix, a third and fourth pan pass for
+   the native heap growth.
+3. Look at the night map while panning (the vignette frame) and at the campfire by night.
+4. A share card: it must still render (software bitmaps outside the map).
+5. PSS of the Village tab without the map, the basis DECISIONS row 19 proposes.
+6. With `trace_processor_shell` on PATH (DECISIONS row 23, the owner's to install), re-run
+   `perf-summary.sh` on M9 and M10 for the jank types.
+
 Corrections found while coding:
 
 - World and ground tiles never registered with the load gate, so they never held `ready`. 2.5 only

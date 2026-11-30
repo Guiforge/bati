@@ -385,7 +385,7 @@ describe.each([
       return t;
     };
 
-    test("without a facing there is no turn node and the host's transform keeps its five entries", async () => {
+    test("without a facing there is no turn node and the host's transform keeps its six entries", async () => {
       await mount();
       expect(screen.queryByTestId(TURN, { hidden: true })).toBeNull();
       const style = hostOf(TRADER).props.jestAnimatedStyle?.value as { transform: object[] };
@@ -394,6 +394,7 @@ describe.each([
         "translateY",
         "rotate",
         "scale",
+        "scaleX",
         "scaleY",
       ]);
     });

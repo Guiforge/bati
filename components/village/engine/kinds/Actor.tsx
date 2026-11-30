@@ -1,4 +1,4 @@
-import { type ReactNode, useContext, useEffect, useRef } from "react";
+import { type ComponentProps, type ReactNode, useContext, useEffect, useRef } from "react";
 import { PixelRatio, View } from "react-native";
 import Animated, {
   type SharedValue,
@@ -14,6 +14,7 @@ import {
   gestureScale,
   gestureY,
 } from "@/src/engine/behaviour/gestures";
+import { frameAt } from "@/src/engine/behaviour/life";
 import type { WaveActor, WaveSegment } from "@/src/engine/behaviour/plan";
 import { activeSegment, coordAt, veilAlpha } from "@/src/engine/behaviour/plan";
 import { daySeed } from "@/src/engine/core/rng";
@@ -52,6 +53,8 @@ import { DoorsContext } from "./doors";
 import { ContactShadow, EntityView } from "./EntityView";
 import type { EntityViewProps } from "./index";
 import { MapImage as Image } from "./MapImage";
+
+const AnimatedImage = Animated.createAnimatedComponent(Image);
 
 const TURN_MS = 180;
 
@@ -209,6 +212,34 @@ const nightFilter = (kind: Entity, light: "day" | "night") =>
     ? { filter: `brightness(${NIGHT_FIGURE_BRIGHTNESS})` }
     : {};
 
+/** An animal's sheet, slid under its clip to the frame its step names (frameAt) on the clock: the image is the one host, moved by transform. */
+function SheetImage({
+  steps,
+  startMs,
+  t,
+  fps,
+  frameW,
+  style,
+  ...props
+}: ComponentProps<typeof Image> & {
+  steps: WaveActor["steps"];
+  startMs: number;
+  t: SharedValue<number>;
+  fps: number;
+  frameW: number;
+}) {
+  const slide = useAnimatedStyle(() => ({
+    transform: [{ translateX: -frameAt(steps, t.get() - startMs, fps) * frameW }],
+  }));
+  return <AnimatedImage {...props} style={[style, slide]} />;
+}
+
+/** A trader walking left is drawn mirrored: its sheets are painted facing right. */
+function facingOf(kind: WaveActor["kind"], act: WaveSegment | undefined): number {
+  "worklet";
+  return kind === "trader" && act?.state === "walk" && act.to[0] < act.from[0] ? -1 : 1;
+}
+
 /** The breath of a trader at work (1 when it walks or stands idle). */
 function breathOf(
   still: boolean,
@@ -221,6 +252,59 @@ function breathOf(
   return !still && kind === "trader" && act?.state === "act" && act.work
     ? breathScale(t, phase)
     : 1;
+}
+
+/** The actor's one body image: an animal's slides by frame, a trader's stands. */
+function Body({
+  actor,
+  figure: { art, pose, box, size },
+  level,
+  tint,
+  settle,
+  startMs,
+  t,
+}: {
+  actor: WaveActor;
+  figure: ReturnType<typeof figureOf>;
+  level: number;
+  tint: string | undefined;
+  settle: () => void;
+  startMs: number;
+  t: SharedValue<number>;
+}) {
+  const imageProps =
+    art &&
+    size &&
+    ({
+      testID: `${actor.id}/body`,
+      source: { uri: uriOf(art.src), width: size.w, height: size.h },
+      svgVariables: { "--detail": level },
+      contentFit: "contain",
+      transition: 0,
+      tintColor: tint,
+      onLoad: settle,
+      onError: (e: { error: string }) => {
+        reportError("village.image", e.error);
+        settle();
+      },
+    } as const);
+  const flat = { position: "absolute", left: 0, top: 0, width: box?.w, height: box?.h } as const;
+  return imageProps ? (
+    // one host per actor: its source swaps in place at a segment change, and the old frame is the host's own until the new one decodes (no second host for the budget to count).
+    actor.kind === "animal" ? (
+      <SheetImage
+        {...imageProps}
+        style={flat}
+        steps={actor.steps}
+        startMs={startMs}
+        t={t}
+        fps={art?.fps ?? 1}
+        frameW={pose?.w ?? 0}
+      />
+    ) : (
+      <Image {...imageProps} style={flat} />
+    )
+  ) : null;
 }
 
 /** A plan actor: one host at its painting's pose, moved by transform alone from the clock; re-rendered only when `seg` changes. */
@@ -277,30 +361,24 @@ export function PlanActor({
         },
         { rotate: `${stepOf(gesture, act, local, 1)}deg` },
         { scale: stepOf(gesture, act, local, 2) },
-        // about the feet (transformOrigin below): a trader at work breathes
+        // about the feet (transformOrigin below): a walker faces where it walks, a trader at work breathes
+        { scaleX: facingOf(actor.kind, act) },
         { scaleY: breathOf(still, actor.kind, act, t.get(), phase) },
       ],
     };
   });
   const kind = { kind: actor.kind, configId: actor.configId };
-  const body =
-    art && size ? (
-      // one host per actor: its source swaps in place at a segment change, and the old frame is the host's own until the new one decodes (no second host for the budget to count).
-      <Image
-        testID={`${actor.id}/body`}
-        source={{ uri: uriOf(art.src), width: size.w, height: size.h }}
-        svgVariables={{ "--detail": level }}
-        contentFit="contain"
-        transition={0}
-        tintColor={tint}
-        style={{ position: "absolute", left: 0, top: 0, width: box?.w, height: box?.h }}
-        onLoad={settle}
-        onError={(e) => {
-          reportError("village.image", e.error);
-          settle();
-        }}
-      />
-    ) : null;
+  const body = (
+    <Body
+      actor={actor}
+      figure={{ art, pose, box, size }}
+      level={level}
+      tint={tint}
+      settle={settle}
+      startMs={startMs}
+      t={t}
+    />
+  );
   return (
     <Animated.View
       testID={actor.id}
@@ -314,7 +392,7 @@ export function PlanActor({
           height: pose?.h ?? 0,
           // an animal clips its sheet in its own wrapper, so its shadow can spill below the feet
           overflow: actor.kind === "air" ? "hidden" : "visible",
-          // the feet: the cell centre sits at -pose.x in the host, and the breath pivots there
+          // the feet: the cell centre sits at -pose.x in the host, and the mirror and the breath both pivot there
           transformOrigin: `${-(pose?.x ?? 0)}px 100%`,
           ...nightFilter(kind as Entity, light),
         },

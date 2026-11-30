@@ -33,6 +33,19 @@ export type LifeStep = {
   rare: boolean;
   walk: boolean;
 };
+/** The sheet frame an animal shows `local` ms into the wave: its step's frames cycled at `fps`, the first step's first frame before any. */
+export function frameAt(steps: readonly LifeStep[], local: number, fps: number): number {
+  "worklet";
+  let at: LifeStep | undefined = steps[0];
+  for (let i = 0; i < steps.length; i++) {
+    const s = steps[i];
+    if (s && s.t0 <= local) at = s;
+  }
+  if (!at || at.frames.length === 0) return 0;
+  const k = Math.floor(((local - at.t0) * fps) / 1000);
+  return at.frames[Math.max(k, 0) % at.frames.length] ?? 0;
+}
+
 export type LifeSegment = {
   state: "act" | "walk";
   from: Point;

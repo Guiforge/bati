@@ -14,10 +14,11 @@ export type Painting = {
   h: number;
   /** The foot of the figure in the painting's pixels (actor sheets). */
   anchor?: readonly [number, number];
-  /** A multi-frame animal sheet: one frame's size and the frames' grid; the first frame is drawn. */
+  /** A multi-frame animal sheet: one frame's size and the frames' grid, and its frame rate. */
   frame?: readonly [number, number];
   columns?: number;
   rows?: number;
+  fps?: number;
 };
 type Node = Record<string, unknown> | undefined;
 
@@ -128,6 +129,7 @@ export function animalFrameOf(configId: string, light: "day" | "night"): Paintin
       frame: sheet?.frame as Painting["frame"],
       columns: sheet?.columns as number,
       rows: sheet?.rows as number,
+      fps: sheet?.fps as number,
     }
   );
 }

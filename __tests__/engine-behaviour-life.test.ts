@@ -4,6 +4,7 @@ import * as content from "@/content/village/generated/index.node";
 import {
   type AnimalPlan,
   type AnimalSpot,
+  frameAt,
   type LifeConfig,
   type LifeInput,
   planLife,
@@ -397,5 +398,23 @@ describe("planLife horizon", () => {
           expect(v).toBeLessThanOrEqual(1.1 * speed + 1e-6);
         }
     expect(walks).toBeGreaterThan(50);
+  });
+});
+
+describe("frameAt", () => {
+  const step = (t0: number, frames: number[]) => ({
+    pose: "p",
+    t0,
+    duration: 1000,
+    frames,
+    rare: false,
+    walk: false,
+  });
+  test("cycles the step's frames at fps, holds a one-frame step, and rests on the first step before any", () => {
+    const steps = [step(100, [2]), step(1100, [2, 1, 2])];
+    expect(frameAt(steps, 0, 8)).toBe(2);
+    expect(frameAt(steps, 600, 8)).toBe(2);
+    // 8 fps: 125 ms a frame, from the second step's start
+    expect([1100, 1225, 1350, 1475].map((t) => frameAt(steps, t, 8))).toEqual([2, 1, 2, 2]);
   });
 });

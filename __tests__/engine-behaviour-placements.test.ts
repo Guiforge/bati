@@ -17,7 +17,13 @@ import { type Cell, cellKey } from "@/src/engine/core/grid";
 import { ART_CELL_PX, CELL_DP, type Point, project } from "@/src/engine/core/projection";
 import { blocksAt } from "@/src/engine/nav/occupancy";
 import type { StageMask } from "@/src/engine/pick/pick";
-import { CONTACT_SHADOW, FIGURE_HEIGHT, FIGURE_SCALE, footShadow } from "@/src/engine/scene/art";
+import {
+  CONTACT_SHADOW,
+  FIGURE_HEIGHT,
+  FIGURE_SCALE,
+  FOOT_SHADOW,
+  footShadow,
+} from "@/src/engine/scene/art";
 import { composeScene } from "@/src/engine/scene/compose";
 import { islandOn } from "@/src/engine/scene/fields";
 import { standingAt } from "@/src/engine/scene/ground";
@@ -624,15 +630,15 @@ describe("contact shadow and feet placement", () => {
   const blockers = (scene: Scene) =>
     scene.layers.objects.filter((e) => e.kind === "building" || e.kind === "decor");
 
-  test("footShadow is the ellipse box of width poseW * 0.35, height 0.4 of that, centred on the feet", () => {
+  test("footShadow is the ellipse box of width poseW * 0.35, height 0.4 x FOOT_SHADOW.tall of that, centred on the feet", () => {
     expect(CONTACT_SHADOW).toEqual({ w: 0.35, h: 0.4, max: 11 });
     // G8L-41: the contact stretched by the figure's cast, SUN.len x FIGURE_HEIGHT to the right, leaning with SUN.dir
-    const cast = SUN.len * FIGURE_HEIGHT;
+    const cast = SUN.len * FIGURE_HEIGHT * FOOT_SHADOW.cast;
     const shadow = footShadow([10, 20], 20);
     expect(shadow.x).toBeCloseTo(6.5, 9);
-    expect(shadow.y).toBeCloseTo(18.6 + (SUN.dir[1] * cast) / 2, 9);
+    expect(shadow.y).toBeCloseTo(17.9 + (SUN.dir[1] * cast) / 2, 9);
     expect(shadow.w).toBeCloseTo(7 + cast, 9);
-    expect(shadow.h).toBeCloseTo(2.8, 9);
+    expect(shadow.h).toBeCloseTo(4.2, 9);
     // G8L-19c: a wide canvas never widens the contact past `max` a figure, at G8L-33's FIGURE_SCALE
     expect(footShadow([10, 20], 100).w).toBeCloseTo(CONTACT_SHADOW.max * FIGURE_SCALE + cast, 9);
     expect(footShadow([10, 20], 100, 2).w).toBeCloseTo(

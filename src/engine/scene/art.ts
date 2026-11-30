@@ -22,6 +22,10 @@ export const figureScale = (kind: string) => (kind === "air" ? 1 : FIGURE_SCALE)
 /** A standing figure's height in dp at FIGURE_SCALE (G8L-36): what its cast shadow is SUN.len of. */
 export const FIGURE_HEIGHT = 20;
 
+/** Phone audit 2026-11-30: a 25 x 3 dp cast read as a hard stroke. A figure's shadow keeps this share of the cast and this
+ * multiple of the contact's height, so it reads as a soft contact shadow leaning right, not a line. */
+export const FOOT_SHADOW = { cast: 0.5, tall: 1.5 } as const;
+
 /** The bounding box of the shadow ellipse (G8L-41): the contact under the feet stretched toward screen right by the
  * figure's cast, SUN.len x its height, leaning as SUN.dir does, so a villager casts the buildings' shadow. */
 export function footShadow(
@@ -32,8 +36,8 @@ export function footShadow(
   // G8L-19c: never wider than a figure's feet (`max` dp a figure), whatever empty margin its painting carries: a walk
   // sheet's wide canvas drew a black blob under the walker
   const w = Math.min(poseW * CONTACT_SHADOW.w, CONTACT_SHADOW.max * FIGURE_SCALE * figures);
-  const h = w * CONTACT_SHADOW.h;
-  const cast = SUN.len * FIGURE_HEIGHT;
+  const h = w * CONTACT_SHADOW.h * FOOT_SHADOW.tall;
+  const cast = SUN.len * FIGURE_HEIGHT * FOOT_SHADOW.cast;
   return { x: fx - w / 2, y: fy - h / 2 + (SUN.dir[1] * cast) / 2, w: w + cast, h };
 }
 

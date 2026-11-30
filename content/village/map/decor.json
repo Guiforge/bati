@@ -1955,11 +1955,11 @@
       "offIsland": null,
       "onTop": "observatory",
       "roofOffset": {
-        "rough": [0, 6],
-        "solid": [0, 6],
-        "grand": [0, 6],
-        "legendary": [0, 6],
-        "mythic": [0, 6]
+        "rough": [0, 0],
+        "solid": [0, 0],
+        "grand": [0, 0],
+        "legendary": [0, 0],
+        "mythic": [0, 0]
       },
       "until": null
     },
@@ -1989,11 +1989,11 @@
       "offIsland": null,
       "onTop": "watchtower",
       "roofOffset": {
-        "rough": [0, 6],
-        "solid": [0, 6],
-        "grand": [0, 6],
-        "legendary": [0, 6],
-        "mythic": [0, 6]
+        "rough": [0, -3],
+        "solid": [0, -3],
+        "grand": [0, -3],
+        "legendary": [0, -3],
+        "mythic": [0, -3]
       },
       "until": null
     },

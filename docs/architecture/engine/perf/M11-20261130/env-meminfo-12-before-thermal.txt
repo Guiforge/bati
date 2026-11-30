@@ -1,0 +1,40 @@
+IsStatusOverride: false
+ThermalEventListeners:
+	callbacks: 4
+	killed: false
+	broadcasts count: -1
+ThermalStatusListeners:
+	callbacks: 14
+	killed: false
+	broadcasts count: -1
+Thermal Status: 0
+Cached temperatures:
+	Temperature{mValue=25.0, mType=2, mName=battery, mStatus=0}
+	Temperature{mValue=43.3, mType=0, mName=CPU0, mStatus=0}
+	Temperature{mValue=44.1, mType=0, mName=CPU1, mStatus=0}
+	Temperature{mValue=43.7, mType=0, mName=CPU2, mStatus=0}
+	Temperature{mValue=43.7, mType=0, mName=CPU3, mStatus=0}
+	Temperature{mValue=44.5, mType=0, mName=CPU4, mStatus=0}
+	Temperature{mValue=43.3, mType=0, mName=CPU5, mStatus=0}
+	Temperature{mValue=46.2, mType=0, mName=CPU6, mStatus=0}
+	Temperature{mValue=47.4, mType=0, mName=CPU7, mStatus=0}
+	Temperature{mValue=40.0, mType=1, mName=GPU0, mStatus=0}
+	Temperature{mValue=40.8, mType=1, mName=GPU1, mStatus=0}
+	Temperature{mValue=37.2, mType=9, mName=nsp0, mStatus=0}
+	Temperature{mValue=37.2, mType=9, mName=nsp2, mStatus=0}
+	Temperature{mValue=36.8, mType=9, mName=nsp3, mStatus=0}
+	Temperature{mValue=30.697, mType=3, mName=skin, mStatus=0}
+	Temperature{mValue=23.0, mType=8, mName=socd, mStatus=0}
+	Temperature{mValue=0.002, mType=6, mName=vbat, mStatus=6}
+HAL Ready: true
+HAL connection:
+	ThermalHAL AIDL 3  connected: yes
+Current temperatures from HAL:
+	Temperature{mValue=26.0, mType=2, mName=battery, mStatus=0}
+	Temperature{mValue=14.0, mType=8, mName=socd, mStatus=0}
+	Temperature{mValue=0.009, mType=6, mName=vbat, mStatus=6}
+	Temperature{mValue=32.0, mType=9, mName=nsp3, mStatus=0}
+	Temperature{mValue=32.0, mType=9, mName=nsp2, mStatus=0}
+	Temperature{mValue=32.8, mType=1, mName=GPU0, mStatus=0}
+	Temperature{mValue=33.3, mType=0, mName=CPU7, mStatus=0}
+	Temperature{mValue=33.2, mType=1, mName=GPU1, mStatus=0}

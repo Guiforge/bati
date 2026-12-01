@@ -9,9 +9,11 @@
 import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
-import { project } from "@/src/engine/core/projection";
+import * as content from "@/content/village/generated/index.node";
+import { type Point, project } from "@/src/engine/core/projection";
 import { bodyVisualOf } from "@/src/engine/scene/art";
 import { castBox, SUN } from "@/src/engine/scene/shadows";
+import { buildStream } from "@/src/engine/scene/stream";
 import type { Entity } from "@/src/engine/scene/types";
 import { casterOf, castMap, coverAt, shadeRgb } from "./cast-shadows";
 import { ROOT } from "./format";
@@ -34,7 +36,7 @@ export const PLINTH: {
   /** One switch: "off" nothing, "A" shadow and foot, "B" A plus the yard-tinted ring and the eroded edge. */
   variant: "B",
   /** The buildings it applies to (configId). */
-  ids: ["quarry", "archery_range", "castle_wall", "tent", "dragon_lair", "barn"],
+  ids: ["quarry", "archery_range", "castle_wall", "tent", "dragon_lair", "barn", "observatory"],
   /** `gate`: dp past the footprint's outline over which the cast shadow fades in (inside it the body hides it). `reach`: dp
    * deep from the plinth's outline the shadow lies (the skirt's shadow is one wide blob under the whole plinth: laid on
    * all of it, the plinth went dark; the ring alone matches the shaded grass beyond its edge). */
@@ -57,11 +59,18 @@ export const PLINTH: {
 const OVERRIDES: Readonly<
   Record<string, Partial<Pick<typeof PLINTH, "foot" | "ring" | "erode">> & { lift?: number }>
 > = {
+  // Lot E: min 5 -> 9, so the cart ramp and the boulder past the slab's front corner (about 11 dp wide) go with the edge
   quarry: {
     lift: 7,
     foot: { band: 18, mul: { day: 0.72, night: 0.8 } },
     ring: { reach: 22, tint: 0.9 },
-    erode: { min: 5, max: 14, scale: 9, soft: 5 },
+    erode: { min: 9, max: 16, scale: 9, soft: 5 },
+  },
+  // Lot E: the range's sand yard (10 to 12) ended in one long straight edge, the quarry's ragged front fits it too
+  archery_range: {
+    lift: 5,
+    ring: { reach: 20, tint: 0.9 },
+    erode: { min: 6, max: 15, scale: 10, soft: 5 },
   },
 };
 
@@ -307,6 +316,22 @@ type Job = {
   yardK: number;
 };
 
+/**
+ * Lot E: a painting's floor never lies on the stream. The tent's painted earth ran west over the water, the archery range's
+ * slab bit the bank: what lies within `WATER.foot` dp of its column's foot (the ground the painting stands on, not a wall
+ * or a roof seen above the water), inside the stream's widest bank and `WATER.clear` dp past the footprint (a drape on its
+ * edge stays) is cut, feathered over `WATER.soft` dp.
+ */
+const WATER = { foot: 30, soft: 2, clear: [24, 32] } as const;
+let streamBank: readonly Point[] | undefined;
+/** Per pixel of `r`, how much of it lies on the stream (0..1), or null when the stream misses the painting. */
+function waterOver(r: Raster, pose: Entity["pose"], k: number): Float32Array | null {
+  streamBank ??= buildStream(content.waterConfig()).points;
+  const poly = streamBank.map(([x, y]) => [(x - pose.x) * k, (y - pose.y) * k] as const);
+  if (!poly.some(([x, y]) => x >= 0 && y >= 0 && x < r.w && y < r.h)) return null;
+  return blur(polyMask(r.w, r.h, [poly]), r.w, r.h, Math.max(1, Math.round((WATER.soft * k) / 2)));
+}
+
 /** The plinth of one lit painting, in place (the cast map and the yard are read, never written). */
 // biome-ignore lint/complexity/noExcessiveCognitiveComplexity: one per-pixel bake pass, split would hide the shared rasters
 function groundPlinth(r: Raster, job: Job, cast: ReturnType<typeof castMap>): void {
@@ -325,12 +350,19 @@ function groundPlinth(r: Raster, job: Job, cast: ReturnType<typeof castMap>): vo
   }
   const band = P.foot.band * k;
   const [pa, pb] = [P.erode.min, P.erode.max];
+  const water = waterOver(r, pose, k);
   for (let py = 0; py < r.h; py++) {
     const y = pose.y + (py + 0.5) / k;
     for (let px = 0; px < r.w; px++) {
       const i = (py * r.w + px) * 4;
       if ((r.data[i + 3] ?? 0) === 0) continue;
       const x = pose.x + (px + 0.5) / k;
+      const wet = water ? (water[py * r.w + px] ?? 0) : 0;
+      if (wet > 0 && ((feet[px] ?? 0) - py) / k < WATER.foot) {
+        // a wall or a drape standing on the footprint's edge reads onto the water on screen: only the floor past it goes
+        const off = smooth(WATER.clear[0], WATER.clear[1], out(x, y));
+        r.data[i + 3] = Math.round((r.data[i + 3] ?? 0) * (1 - wet * off));
+      }
       // plate-light's rule: the plinth is what lies on the land in front of the footprint's front faces; the back edges
       // stand behind the body (a crane or a rack there would be eaten with them), so they keep their painted edge
       const pl = smooth(

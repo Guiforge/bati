@@ -1,7 +1,7 @@
 import { type Cell, cellKey, type Grid, getCell } from "../core/grid";
 import { rngFromKey } from "../core/rng";
 import { astar, type CostGrid } from "../nav/astar";
-import { walkerCosts } from "../roads/costs";
+import { hearthBack, walkerCosts } from "../roads/costs";
 import { islandAt } from "../scene/island";
 import type { BuildingId, Content, DayBand, QualityLevel } from "../scene/types";
 import { type ByBand, inBand, unequal, weightOf } from "./band";
@@ -161,12 +161,16 @@ function weighted(
   const band = inBand(actor?.byBand, input.band)?.places;
   // equal weights over every place the actor may reach are no weights: today's scores, unrounded
   const table = band && unequal(all, band) ? band : undefined;
+  const back = new Set(hearthBack(content.mapAt(input.villageLevel).places.roadRank).map(cellKey));
   return [...names]
     .map((p) => {
       const cells = placeCells(content, input.villageLevel, input.standing, p);
       // the campfire's cells behind its bowl put the feet under it: kept only when no open cell remains (offVeilPlaces says which places)
+      // nor the cells behind and beside it, where a walker is drawn into its painting (roads/costs.ts hearthBack)
       const open = cells.filter(
-        (c) => !offVeil.includes(p) || !input.veil || !(getCell(input.veil, c) ?? 0),
+        (c) =>
+          !back.has(cellKey(c)) &&
+          (!offVeil.includes(p) || !input.veil || !(getCell(input.veil, c) ?? 0)),
       );
       return {
         cells: open.length > 0 ? open : cells,

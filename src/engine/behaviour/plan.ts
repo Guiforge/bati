@@ -7,7 +7,7 @@ import { cycleMs } from "../core/time";
 import type { EffectKind } from "../effects/registry";
 import { seatEffects } from "../effects/seats";
 import { astar } from "../nav/astar";
-import { walkerCosts } from "../roads/costs";
+import { hearthBack, walkerCosts } from "../roads/costs";
 import { drawnStage } from "../scene/buildings";
 import { islandOn } from "../scene/fields";
 import { islandAt } from "../scene/island";
@@ -413,7 +413,8 @@ function party(
   const square = placeCells(content, level, w.standing, squarePlace(content));
   const animals = w.spots.map((s) => s.cell);
   const costs = walkerCosts(content, level, islandAt(content, level, w.standing), animals);
-  const taken = new Set([...w.forbidden, ...roles.map((r) => cellKey(startOf(r)))]);
+  const back = hearthBack(content.mapAt(level).places.roadRank).map(cellKey);
+  const taken = new Set([...w.forbidden, ...back, ...roles.map((r) => cellKey(startOf(r)))]);
   const cost = (rt: readonly Cell[]) =>
     rt.slice(1).reduce((n, c) => n + (getCell(costs, c) ?? 0), 0);
   for (const r of roles) {

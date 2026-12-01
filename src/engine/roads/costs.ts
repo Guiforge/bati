@@ -27,6 +27,27 @@ function drawnStreets(content: Content, villageLevel: number): Set<string> {
   return used;
 }
 
+/** The heart's back and sides, as offsets from its cell: its painting is three cells wide, so a walker on them is drawn behind its bowl, hidden or seen through its pillars, or through its log pile ("walks under the fire"). */
+const HEARTH_BACK: readonly Cell[] = [
+  [-1, -1],
+  [0, -1],
+  [1, -1],
+  [-1, 0],
+  [1, 0],
+];
+/** The cells of HEARTH_BACK round a map's heart. */
+export function hearthBack(heart: readonly [number, number]): Cell[] {
+  return HEARTH_BACK.map(([dx, dy]) => [Math.floor(heart[0]) + dx, Math.floor(heart[1]) + dy]);
+}
+function detourHeart(grid: CostGrid, heart: readonly [number, number]): void {
+  for (const cell of hearthBack(heart)) {
+    const price = getCell(grid, cell);
+    if (price !== undefined && Number.isFinite(price)) setCell(grid, cell, price + HEARTH_DETOUR);
+  }
+}
+// shortcut: a price, not a wall, so the plaza stays connected and the square's own cells stay goals; upgrade to a wall if a walker still crosses it.
+const HEARTH_DETOUR = 18;
+
 /** Walker costs over the layout grid: roads.costs by ground (null = Infinity), a path cell not drawn at this level at the grass price (walkers keep to the roads they are seen on, G8L-10c), Infinity off the island and on plot footprints, built or not (legacy grilleCouts), when roads.closed lists "offIsland"/"plots"; rampart cells, the statue cell, the vocation object cells (content.vocationConfig().objects.cells) and `animals` always Infinity. */
 export function walkerCosts(
   content: Content,
@@ -34,7 +55,7 @@ export function walkerCosts(
   island: Grid<Uint8Array>,
   animals: readonly Cell[] = [],
 ): CostGrid {
-  const { layout, roads } = content.mapAt(villageLevel);
+  const { layout, roads, places } = content.mapAt(villageLevel);
   const grid = makeGrid(Float32Array, [layout.origin, layout.origin], [layout.size, layout.size]);
   const closed = (c: Cell) => setCell(grid, c, Number.POSITIVE_INFINITY);
   const drawn = drawnStreets(content, villageLevel);
@@ -56,6 +77,7 @@ export function walkerCosts(
     ...squareBlocks(content, villageLevel),
   ])
     closed(footprint.corner);
+  detourHeart(grid, places.roadRank);
   for (const a of animals) closed(a);
   return grid;
 }

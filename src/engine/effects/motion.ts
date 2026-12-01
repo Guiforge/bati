@@ -422,10 +422,12 @@ function rising(
   "worklet";
   if (field === "dx")
     return look.drift * u + (look.rise < 0 ? 0 : (2 + 3 * u) * Math.sin(TAU * u * 1.5 + s));
-  if (field === "dy") return -look.rise * u;
+  // smoke lingers at its chimney, then climbs: with two layers half a loop apart, a linear climb left the lowest
+  // puff up to half the rise above the pot, and the column read as detached on half the frames
+  if (field === "dy") return -look.rise * (smoke ? u * u : u);
   if (field === "scale") return 1 + (look.grow - 1) * u;
-  // born at the chimney, thinning as it climbs: smoke fades in over a little more of its loop than a spark
-  return look.alpha * Math.min(1, (smoke ? 4 : 6) * u) * (1 - u);
+  // born at the chimney, thinning as it climbs: smoke is full within a tenth of its loop, at the pot, while it lingers
+  return look.alpha * Math.min(1, (smoke ? 10 : 6) * u) * (1 - u);
 }
 
 /** One field of particle `n` of `count` at clock `t`: its offset from the effect's point in dp, its size factor, or its opacity (0 to 1). A number per call: a worklet allocates nothing. */

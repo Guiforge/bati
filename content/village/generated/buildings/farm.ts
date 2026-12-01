@@ -56,6 +56,7 @@ export const building: BuildingContent = {
       use: "smoke.chimney",
     },
     { at: "hand:sign_smoke_chimney_mythic", count: 4, from: { rank: 9 }, use: "smoke.chimney" },
+    { at: "hand:sign_smoke_chimney_left_mythic", count: 3, from: { rank: 9 }, use: "smoke.small" },
   ],
   footprint: [2, 3],
   gag: {
@@ -92,6 +93,7 @@ export const building: BuildingContent = {
       pane_legendary_0: [316, 806],
       pane_solid_0: [576, 846],
       sign_smoke_chimney_grand: [435, 540],
+      sign_smoke_chimney_left_mythic: [243, 594],
       sign_smoke_chimney_legendary: [432, 632],
       sign_smoke_chimney_mythic: [481, 576],
       sign_smoke_chimney_rough: [500, 698],

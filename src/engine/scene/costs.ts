@@ -2,7 +2,7 @@
 // Each image is drawn at the entity's `pose` (its layout size).
 
 import type { EffectsContent } from "@/content/village/generated/types";
-import { lightKindOf, particleLookOf } from "../effects/motion";
+import { isTongue, lightKindOf, particleLookOf } from "../effects/motion";
 import type { EffectKind } from "../effects/registry";
 import { GROUND_RASTER } from "./ground";
 import type { EntityKind, SLOT_PARTS } from "./kinds";
@@ -173,6 +173,8 @@ function particleCost(
 ): RenderCost {
   if (preset?.kind !== "particles" || !particleLookOf(preset, light)) return NOTHING;
   if (painted && preset.particle === "flame") return cost(2 + (preset.pole ? 1 : 0), 1, [], 1);
+  // a great flame: its host and its painting
+  if (painted && isTongue(preset.particle)) return cost(2, 1, [], 1);
   return cost(1 + count, 1, [], painted ? count : 0);
 }
 

@@ -7,6 +7,8 @@ import {
   FLAME_LIFT,
   fieldDiscs,
   flameCell,
+  greatFlame,
+  isTongue,
   LIGHT_LOOKS,
   type LightKind,
   lightAlpha,
@@ -221,6 +223,58 @@ function Flame({
         </Animated.View>
       </View>
     </>
+  );
+}
+
+/** A great fire's own painted flame (the body or the tip of the mythic campfire's): its whole painting in a square
+ * standing on its point, one host stretched, narrowed and leaned about the point on the clock (greatFlame). */
+function GreatFlame({
+  c,
+  art,
+  size,
+  tip,
+  pose,
+  t,
+}: {
+  c: EffectCandidate;
+  art: Painting;
+  size: number;
+  tip: boolean;
+  pose: Pose;
+  t: SharedValue<number>;
+}) {
+  const style = useAnimatedStyle(() => {
+    const now = t.get();
+    return {
+      transform: [
+        { scaleX: greatFlame(now, tip, "sx") },
+        { scaleY: greatFlame(now, tip, "sy") },
+        { skewX: `${greatFlame(now, tip, "skew")}deg` },
+      ],
+    };
+  });
+  // a host of no size at the foot: it scales and leans about the foot itself
+  return (
+    <Animated.View
+      testID={c.id}
+      pointerEvents="none"
+      style={[
+        {
+          position: "absolute",
+          left: c.at[0] - pose.x,
+          top: c.at[1] - pose.y,
+          width: 0,
+          height: 0,
+        },
+        style,
+      ]}
+    >
+      <View
+        style={{ position: "absolute", left: -size / 2, top: -size, width: size, height: size }}
+      >
+        <PartImage art={art} size={size} />
+      </View>
+    </Animated.View>
   );
 }
 
@@ -478,6 +532,47 @@ function Rig({
 const nightLight = (preset: Parameters<typeof lightKindOf>[0], light: "day" | "night") =>
   light === "night" ? lightKindOf(preset) : null;
 
+type ParticlesPreset = Extract<
+  NonNullable<Parameters<typeof particleLookOf>[0]>,
+  { kind: "particles" }
+>;
+
+/** A painted flame's host (a torch's cell flip-book, a great fire's swaying painting), or null for any other field. */
+function paintedFlame(
+  c: EffectCandidate,
+  preset: ParticlesPreset,
+  art: Painting,
+  light: "day" | "night",
+  pose: Pose,
+  t: SharedValue<number>,
+) {
+  if (isTongue(preset.particle))
+    return (
+      <GreatFlame
+        key={c.id}
+        c={c}
+        art={art}
+        size={preset.size}
+        tip={preset.particle === "tongueTip"}
+        pose={pose}
+        t={t}
+      />
+    );
+  if (preset.particle !== "flame") return null;
+  return (
+    <Flame
+      key={c.id}
+      c={c}
+      art={art}
+      size={preset.size}
+      pole={preset.pole}
+      light={light}
+      pose={pose}
+      t={t}
+    />
+  );
+}
+
 /**
  * A building's seated effects (G8L-19), drawn as png's `discsAt` draws them: its night lights, one host per light kind,
  * and its particle fields, two layer hosts each. The clock rests under reduced motion, so they hold their rest pose: lit, never empty.
@@ -502,19 +597,8 @@ export function BuildingEffects({ entity, light }: { entity: Entity; light: "day
     const slot = slots.get(c.id);
     if (!look || !slot || preset?.kind !== "particles") return null;
     const art = preset.art ? sheetArt(preset.art, light) : undefined;
-    if (art && preset.particle === "flame")
-      return (
-        <Flame
-          key={c.id}
-          c={c}
-          art={art}
-          size={preset.size}
-          pole={preset.pole}
-          light={light}
-          pose={entity.pose}
-          t={doors.t}
-        />
-      );
+    const flame = art && paintedFlame(c, preset, art, light, entity.pose, doors.t);
+    if (flame) return flame;
     return (
       <Layer
         key={c.id}

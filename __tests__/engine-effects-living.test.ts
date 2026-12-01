@@ -5,6 +5,8 @@ import * as content from "@/content/village/generated/index.node";
 import {
   breathScale,
   discsAt,
+  flameSwell,
+  greatFlame,
   lightAlpha,
   PARTICLE_LOOKS,
   particleAt,
@@ -63,6 +65,30 @@ describe("night lights", () => {
   });
 });
 
+describe("the great fire's flame", () => {
+  // owner 2026-12-01: the mythic campfire's painted flame sways itself, as painted at every rest pose
+  test("stands as painted at every multiple of 5 s, and moves between them", () => {
+    for (const t of [0, 5000, 35000])
+      for (const tip of [false, true]) {
+        expect(greatFlame(t, tip, "sx")).toBeCloseTo(1, 6);
+        expect(greatFlame(t, tip, "sy")).toBeCloseTo(1, 6);
+        expect(greatFlame(t, tip, "skew")).toBeCloseTo(0, 6);
+      }
+    const sy = Array.from({ length: 50 }, (_, i) => greatFlame(i * 100, true, "sy"));
+    expect(Math.max(...sy) - Math.min(...sy)).toBeGreaterThan(0.05);
+    expect(Math.max(...sy)).toBeLessThan(1.2);
+  });
+
+  test("its light on the paving swells with it", () => {
+    const at = (t: number) => lightAlpha("hearth", t, 0.3);
+    // the swell's peak and trough within the first second
+    const ts = Array.from({ length: 50 }, (_, i) => i * 20);
+    const hi = ts.reduce((a, b) => (flameSwell(b) > flameSwell(a) ? b : a));
+    const lo = ts.reduce((a, b) => (flameSwell(b) < flameSwell(a) ? b : a));
+    expect(at(hi)).toBeGreaterThan(at(lo));
+  });
+});
+
 describe("trophy signs", () => {
   // G8L-19c (WOW-CHECKLIST rule 2): the campfire burns a painted flame instead of spark dots, the well's glints are gone
   // PARKED.effects (parked.ts) takes the vector sparks out of every building: the forge keeps its painted smoke and brazier.
@@ -72,8 +98,9 @@ describe("trophy signs", () => {
       expect(usesOf(at(day, "forge") ?? at(day, "campfire"))).toEqual(
         expect.arrayContaining([expect.stringMatching(/^(sparks|brazier)/)]),
       );
+      // its mythic stage burns its own painting's flame, cut out and swaying (flame.great.*)
       expect(usesOf(at(day, "campfire"))).toEqual(
-        expect.arrayContaining([expect.stringMatching(/^brazier/)]),
+        expect.arrayContaining([expect.stringMatching(/^(brazier|flame\.great)/)]),
       );
       expect(usesOf(at(day, "well"))).not.toContain("drops");
     }

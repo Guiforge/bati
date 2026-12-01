@@ -55,7 +55,9 @@ export type ParticleKind =
   | "star"
   | "magic"
   | "fireflies"
-  | "flame";
+  | "flame"
+  | "tongue"
+  | "tongueTip";
 /** A particle's look; `periodMs` its loop, `rise` and `drift` how far it travels up and right over it, `night` drawn by night only. */
 export type ParticleLook = Omit<DiscLook, "size"> & {
   periodMs: number;
@@ -198,7 +200,72 @@ export const PARTICLE_LOOKS: Record<ParticleKind, ParticleLook> = {
     grow: 1,
     alpha: 1,
   },
+  // a great fire's own painted flame cut from its painting (the mythic campfire), swaying about its foot (greatFlame)
+  tongue: {
+    blur: 0,
+    spread: 0,
+    token: "isoFlammeCoeur",
+    periodMs: 5000,
+    rise: 0,
+    drift: 0,
+    grow: 1,
+    alpha: 1,
+  },
+  tongueTip: {
+    blur: 0,
+    spread: 0,
+    token: "isoFlammeCoeur",
+    periodMs: 5000,
+    rise: 0,
+    drift: 0,
+    grow: 1,
+    alpha: 1,
+  },
 };
+
+/** The particles that are a great fire's painted flame: one whole painting (a 1 x 1 sheet) standing on its point. */
+export function isTongue(particle: string): boolean {
+  "worklet";
+  return particle === "tongue" || particle === "tongueTip";
+}
+
+/** How far above its point a painted flame's square is centred: a flame's cell a share of its size (its drawing's
+ * foot a tenth above the cell's bottom), a great flame's half its size (its painting's foot is the square's bottom). */
+const liftOf = (particle: string, size: number): number =>
+  particle === "flame" ? FLAME_LIFT * size : isTongue(particle) ? size / 2 : 0;
+
+/** A great fire's flame (the mythic campfire's, owner 2026-12-01: "the effects need to be redone"): its painting cut in
+ * two, the body and the tall tip, each stretched, narrowed and leaned about its foot by sums of sines whose periods are
+ * 5 s / n, so the loop is 5 s long and never reads as one; the tip whips harder, on quicker flicks of its own. At every
+ * multiple of 5 s (reduced motion, fige) every sine is 0: the flame stands as painted. */
+// shortcut: the two layers (assets/images/village/iso/effects/flame_great_*) were cut once from the lit mythic paintings,
+// and the flame above the bowl's back rim (an ellipse, centre 451,748, radii 161 x 62 px) erased from both the source and
+// the lit copies; a lit re-bake that moves the tone leaves the layers a shade off the bowl. Cut them in trophy-light.ts
+// if the campfire's mythic is ever repainted or its tone drifts.
+export const GREAT_FLAME = {
+  body: { stretch: 0.06, narrow: 0.025, lean: 1.6 },
+  tip: { stretch: 0.13, narrow: 0.05, lean: 4.5 },
+} as const;
+
+/** The body's swell at clock `t`, -1 to 1: the flame's breath, which the hearth's light on the paving follows. */
+export function flameSwell(t: number): number {
+  "worklet";
+  // TAU is declared further down: a worklet captures what it reads when it is defined
+  const s = (n: number) => Math.sin((2 * Math.PI * n * t) / 5000);
+  return 0.5 * s(3) + 0.3 * s(7) + 0.2 * s(13);
+}
+
+/** A great flame's transform at clock `t`: `sx` and `sy` its scale about its foot, `skew` its lean in degrees. */
+export function greatFlame(t: number, tip: boolean, field: "sx" | "sy" | "skew"): number {
+  "worklet";
+  const s = (n: number) => Math.sin((2 * Math.PI * n * t) / 5000);
+  const g = tip ? GREAT_FLAME.tip : GREAT_FLAME.body;
+  // the tip rides half the body's swell with quicker flicks of its own, and leans on a quicker sway
+  const swell = tip ? 0.5 * flameSwell(t) + 0.3 * s(9) + 0.2 * s(17) : flameSwell(t);
+  if (field === "sy") return 1 + g.stretch * swell;
+  if (field === "sx") return 1 - g.narrow * swell;
+  return g.lean * (tip ? 0.45 * s(4) + 0.35 * s(6) + 0.2 * s(11) : 0.6 * s(2) + 0.4 * s(5));
+}
 
 /** A painted sheet's cells (G8L-19c): 4 x 2, every effect sheet alike. */
 export const SHEET_CELLS = { columns: 4, rows: 2 } as const;
@@ -281,8 +348,9 @@ export function lightAlpha(kind: string, t: number, seed: number): number {
   if (kind === "fire") return flame;
   if (kind === "pool") return 0.8 * flame;
   if (kind === "blaze") return 0.7 * flame;
-  // the fire's flicker softened, riding a slow breath (3.3 s): the plaza's light swells and settles
-  if (kind === "hearth") return 0.2 + 0.08 * w(3300, 1) + 0.12 * (flame - 0.72);
+  // the great fire's light on the paving swells with its flame (flameSwell, the same clock, no seed), a little of the
+  // fire's flicker on top: one rhythm for the flame and its light, never a disc pulsing on its own beat
+  if (kind === "hearth") return 0.2 + 0.07 * flameSwell(t) + 0.08 * (flame - 0.72);
   // a crystal and a beam glint rarely and briefly, then rest dim
   if (kind === "crystal" || kind === "beam") return 0.35 + 0.6 * Math.max(0, w(4100, 1)) ** 8;
   if (kind === "glyph") return 0.65 + 0.22 * w(5300, 1) + 0.1 * w(1900, 2.3);
@@ -320,6 +388,12 @@ function glint(look: ParticleLook, u: number, n: number, field: ParticleField): 
   if (field === "dx") return (n % 2 === 0 ? 1 : -1) * look.drift * (u - 0.5);
   if (field === "dy") return -6 * arc;
   return field === "scale" ? 1 : look.alpha * arc;
+}
+
+/** A field that stands as painted: on its point, whole, opaque. */
+function stillField(field: ParticleField): number {
+  "worklet";
+  return field === "dx" || field === "dy" ? 0 : 1;
 }
 
 /** In place, twinkling; a firefly also wanders `wander` dp round its point. */
@@ -371,6 +445,8 @@ export function particleAt(
   if (particle === "drops") return glint(look, u, n, field);
   if (particle === "flame")
     return field === "alpha" ? 1 : field === "scale" ? 1 + 0.05 * Math.sin(TAU * u * 7 + s) : 0;
+  // a great flame's sway is its host's transform (greatFlame): as a field it stands still
+  if (isTongue(particle)) return stillField(field);
   if (particle === "star" || particle === "fireflies")
     return twinkle(look, u, n, s, particle === "fireflies" ? 6 : 0, field);
   return rising(look, u, s, particle === "smoke", field);
@@ -405,7 +481,11 @@ export function particleLookOf(
 /** A field's layers: a rising field is two clusters of discs half a loop apart, so one always rises while the other
  * fades; glints, stars and fireflies twinkle in place, one cluster is enough. */
 export const layersOf = (particle: string): number =>
-  particle === "drops" || particle === "star" || particle === "fireflies" || particle === "flame"
+  particle === "drops" ||
+  particle === "star" ||
+  particle === "fireflies" ||
+  particle === "flame" ||
+  isTongue(particle)
     ? 1
     : 2;
 
@@ -433,7 +513,8 @@ export function fieldDiscs(
   id: string,
 ): { dx: number; dy: number; size: number; alpha: number; cell: number }[] {
   const rng = rngFromKey(`field:${id}`);
-  if (particle === "flame") return [{ dx: 0, dy: 0, size, alpha: 1, cell: 0 }];
+  if (particle === "flame" || isTongue(particle))
+    return [{ dx: 0, dy: 0, size, alpha: 1, cell: 0 }];
   const rising = particle !== "drops" && particle !== "star" && particle !== "fireflies";
   // a painted puff's cell of the sheet: consecutive puffs of a layer never repeat one
   const first = Math.floor(rng() * 8);
@@ -517,8 +598,8 @@ export function discsAt(
       ...look,
       id: `${c.id}/${k}`,
       x: c.at[0] + dx + scale * d.dx,
-      // a flame's cell stands on its point, the drawing's foot a tenth above the cell's bottom
-      y: c.at[1] + dy + scale * d.dy - (preset.particle === "flame" ? FLAME_LIFT * d.size : 0),
+      // a painted flame stands on its point
+      y: c.at[1] + dy + scale * d.dy - liftOf(preset.particle, d.size),
       size: d.size * scale,
       blur: look.blur * scale,
       spread: look.spread * scale,
@@ -527,6 +608,8 @@ export function discsAt(
         ? { art, cell: preset.particle === "flame" ? flameCell(t, seedOf(c.id)) : d.cell }
         : {}),
       ...(preset.pole ? { pole: preset.pole } : {}),
+      // a whole painting, not a cell of a 4 x 2 sheet: png draws it as a rig's part, unturned at the rest pose
+      ...(isTongue(preset.particle) ? { deg: 0 } : {}),
     }));
   });
 }

@@ -539,7 +539,20 @@ export function litJobs(): LitJob[] {
  */
 export const NIGHT_LOCAL = { sat: 1.3 } as const;
 
-const HOW = `one light for every trophy, by tools/engine/trophy-light.ts (G8L-40), run by npm run content: the source painting pulled ${ONE_LIGHT.value * 100} % toward the family's median luminance (gain ${ONE_LIGHT.gain.day.join(" to ")}, night ${ONE_LIGHT.gain.night.join(" to ")}), its colour cast ${ONE_LIGHT.cast.day * 100} % (night ${ONE_LIGHT.cast.night * 100} %) toward the family's, a ${ONE_LIGHT.side * 100} % lit side on the left, by day its material ${Math.round((ONE_LIGHT.pop.value - 1) * 100)} % brighter and ${Math.round((ONE_LIGHT.pop.sat - 1) * 100)} % more saturated (G8L-56) (${ONE_LIGHT.sideFix * 100} % on a painting lit from the right), painted lights kept, by night the daylit paintings (${[...DAY_PAINTED].join(", ") || "none"}) graded to night after the family pull, the warm spill of the open fires of ${[...SPILLS].join(", ") || "none"} on the material around them and a cool moon rim on the edges facing the upper left (G8L-51), the water of ${WATER_NIGHT.ids.join(", ")} catching the moon and its lamps (G8L-63), the material's departure from the night family's cast x${NIGHT_LOCAL.sat} (G8L-79); by day a warm sun rim on the edges facing the upper left, a cool shade on those facing away, the material's lights toward gold and its darks toward violet (G8L-56), the rampart's pieces by day receded as scenery, ${RECEDE.desat * 100} % of their saturation and ${RECEDE.contrast * 100} % of their contrast taken out (G8L-63), alpha kept, no model call; the painting is the source's`;
+/**
+ * Lot H: the late stages that read like a mobile game by day (the barn's red roof and orange walls, the observatory's
+ * gold dome), by key, after the family pull so no family median moves (R6). The loud pixels (saturation over 0.25,
+ * full past 0.6) lose up to `desat` of their saturation and `value` of their value, tilted by `tilt` (reds to brick,
+ * gold to brass); a muted pixel is untouched. A value of 0 puts the paintings back, the sources are untouched.
+ */
+export const DAY_MUTE = {
+  keys: ["barn/mythic", "observatory/mythic"],
+  desat: 0.25,
+  value: 0.06,
+  tilt: [0.96, 1, 1.04],
+} as const;
+
+const HOW = `one light for every trophy, by tools/engine/trophy-light.ts (G8L-40), run by npm run content: the source painting pulled ${ONE_LIGHT.value * 100} % toward the family's median luminance (gain ${ONE_LIGHT.gain.day.join(" to ")}, night ${ONE_LIGHT.gain.night.join(" to ")}), its colour cast ${ONE_LIGHT.cast.day * 100} % (night ${ONE_LIGHT.cast.night * 100} %) toward the family's, a ${ONE_LIGHT.side * 100} % lit side on the left, by day its material ${Math.round((ONE_LIGHT.pop.value - 1) * 100)} % brighter and ${Math.round((ONE_LIGHT.pop.sat - 1) * 100)} % more saturated (G8L-56) (${ONE_LIGHT.sideFix * 100} % on a painting lit from the right), painted lights kept, by night the daylit paintings (${[...DAY_PAINTED].join(", ") || "none"}) graded to night after the family pull, the warm spill of the open fires of ${[...SPILLS].join(", ") || "none"} on the material around them and a cool moon rim on the edges facing the upper left (G8L-51), the water of ${WATER_NIGHT.ids.join(", ")} catching the moon and its lamps (G8L-63), the material's departure from the night family's cast x${NIGHT_LOCAL.sat} (G8L-79); by day a warm sun rim on the edges facing the upper left, a cool shade on those facing away, the material's lights toward gold and its darks toward violet (G8L-56), the rampart's pieces by day receded as scenery, ${RECEDE.desat * 100} % of their saturation and ${RECEDE.contrast * 100} % of their contrast taken out (G8L-63), the loud colours of ${DAY_MUTE.keys.join(", ")} by day up to ${DAY_MUTE.desat * 100} % less saturated and ${DAY_MUTE.value * 100} % darker, reds to brick and gold to brass (lot H), alpha kept, no model call; the painting is the source's`;
 
 /**
  * R2-COMP-01: the outer pair (the keep's round tower and the monument's statue, outside the wall) by night: the same
@@ -590,6 +603,32 @@ function veilNight(d: Uint8Array, w: number): void {
       d[i + n] = Math.round(c + k * (dim + (moon - dim) * V.mix - c));
     });
   }
+}
+
+function dayMute(d: Uint8Array): void {
+  const M = DAY_MUTE;
+  for (let i = 0; i < d.length; i += 4) {
+    if (!d[i + 3]) continue;
+    const c = rgbAt(d, i);
+    const loud = smooth(0.25, 0.6, saturation(c));
+    if (loud <= 0) continue;
+    const l = lum(...c);
+    const s = 1 - M.desat * loud;
+    const v = 1 - M.value * loud;
+    for (let k = 0; k < 3; k++)
+      d[i + k] = clamp((l + ((c[k] ?? 0) - l) * s) * v * (1 + ((M.tilt[k] ?? 1) - 1) * loud));
+  }
+}
+
+/** A day painting's last steps: the sun rim, then lot H's mute on its keys. */
+function dayFinish(
+  im: { w: number; data: Uint8Array },
+  key: string,
+  m: Measure,
+  piece: boolean,
+): void {
+  sunRim(im.data, im.w, m, piece);
+  if ((DAY_MUTE.keys as readonly string[]).includes(key)) dayMute(im.data);
 }
 
 function nightLocal(d: Uint8Array, cast: Rgb): void {
@@ -683,7 +722,7 @@ export function bakeOneLight(): void {
         );
         if (job.light === "night")
           nightFinish(im, `${job.id}/${job.visual}`, m, job.piece, waterDay, families.night.cast);
-        else sunRim(im.data, im.w, m, job.piece);
+        else dayFinish(im, `${job.id}/${job.visual}`, m, job.piece);
       });
       // G8L-63: the rampart by day is scenery (DAY_LOOK.scenery), receded toward its stretch's mean so no seam shows
       const sceneryMean = new Map<string, number>();

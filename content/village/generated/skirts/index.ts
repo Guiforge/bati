@@ -387,12 +387,12 @@ export function skirtsConfig() {
       night: { h: 301, key: "content/village/generated/skirts/3e08eaf0e6b14fc6.webp", w: 800 },
     },
     "skirt:well@8,9#legendary": {
-      day: { h: 301, key: "content/village/generated/skirts/897472b67081ffe6.webp", w: 800 },
-      night: { h: 301, key: "content/village/generated/skirts/005dd88f939d83d8.webp", w: 800 },
+      day: { h: 301, key: "content/village/generated/skirts/910a478c8c877265.webp", w: 800 },
+      night: { h: 301, key: "content/village/generated/skirts/a607f7f4e000ae4c.webp", w: 800 },
     },
     "skirt:well@8,9#mythic": {
-      day: { h: 301, key: "content/village/generated/skirts/00906149223b56f3.webp", w: 800 },
-      night: { h: 301, key: "content/village/generated/skirts/9992127215469063.webp", w: 800 },
+      day: { h: 301, key: "content/village/generated/skirts/cf36a21950f93f4a.webp", w: 800 },
+      night: { h: 301, key: "content/village/generated/skirts/483803378675004e.webp", w: 800 },
     },
     "skirt:well@8,9#rough": {
       day: { h: 301, key: "content/village/generated/skirts/3d761073c225dbb2.webp", w: 800 },

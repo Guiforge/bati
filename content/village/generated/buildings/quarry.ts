@@ -17,7 +17,9 @@ export const building: BuildingContent = {
   ],
   crowns: [],
   district: "crafts",
-  effects: [],
+  effects: [
+    { at: "hand:fire_legendary", count: 1, from: { rank: 7 }, until: { rank: 9 }, use: "torch" },
+  ],
   footprint: [2, 2],
   gag: {
     beats: [
@@ -34,6 +36,7 @@ export const building: BuildingContent = {
     offsets: { teaserAt: [282, -40] },
     points: {
       anchor0: [470, 430],
+      fire_legendary: [468, 978],
       gagSlot: [330, 1078],
       lit_grand_0: [341, 811],
       lit_legendary_0: [466, 969],

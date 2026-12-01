@@ -31,6 +31,7 @@ export const config = {
     },
     {
       at: ["place:square", "place:gate"],
+      faces: "left",
       from: 1,
       id: "basket",
       image: "repos/repos_porte_panier",
@@ -49,6 +50,7 @@ export const config = {
       from: 6,
       id: "talking",
       image: "repos/repos_discutent",
+      mirror: false,
       needs: "neighbour",
     },
     {
@@ -58,7 +60,14 @@ export const config = {
       image: "repos/repos_range_caisses",
       needs: null,
     },
-    { at: ["building:well"], from: 8, id: "draws_water", image: "repos/repos_puise", needs: null },
+    {
+      at: ["building:well"],
+      from: 8,
+      id: "draws_water",
+      image: "repos/repos_puise",
+      mirror: false,
+      needs: null,
+    },
     {
       at: ["place:gate"],
       from: 9,
@@ -76,8 +85,8 @@ export const config = {
       mirror: false,
       pose: "asleep",
       seats: [
-        [5, 9],
-        [4, 10],
+        [6, 9],
+        [5, 10],
       ],
       when: "building:campfire",
     },

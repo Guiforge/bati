@@ -9,7 +9,10 @@ export const config: {
   "burst.reveal": EffectOf<"sheet">;
   drops: EffectOf<"particles">;
   embers: EffectOf<"particles">;
+  "embers.fire": EffectOf<"particles">;
   falls: EffectOf<"particles">;
+  "falls.arc": EffectOf<"particles">;
+  "falls.spout": EffectOf<"particles">;
   fireflies: EffectOf<"particles">;
   flame: EffectOf<"glow">;
   "flame.sleeping": EffectOf<"glow">;
@@ -49,6 +52,7 @@ export const config: {
   "light.crystal": EffectOf<"glow">;
   "light.fire": EffectOf<"glow">;
   "light.glyph": EffectOf<"glow">;
+  "light.hearth": EffectOf<"glow">;
   "light.pool": EffectOf<"glow">;
   "light.window": EffectOf<"glow">;
   motes: EffectOf<"particles">;
@@ -78,6 +82,7 @@ export const config: {
   "shimmer.basin": EffectOf<"shimmer">;
   "shimmer.ford": EffectOf<"shimmer">;
   smoke: EffectOf<"particles">;
+  "smoke.breath": EffectOf<"particles">;
   "smoke.chimney": EffectOf<"particles">;
   "smoke.cottage": EffectOf<"particles">;
   "smoke.forge": EffectOf<"particles">;
@@ -120,7 +125,10 @@ export const config: {
   },
   drops: { count: 1, family: "water", kind: "particles", particle: "drops", size: 1.6 },
   embers: { count: 1, family: "fire", kind: "particles", particle: "embers", size: 4 },
+  "embers.fire": { count: 2, family: "fire", kind: "particles", particle: "embers", size: 2 },
   falls: { count: 1, family: "water", kind: "particles", particle: "falls", size: 2.2 },
+  "falls.arc": { count: 3, family: "water", kind: "particles", particle: "falls", size: 2.2 },
+  "falls.spout": { count: 2, family: "water", kind: "particles", particle: "spout", size: 1.8 },
   fireflies: { count: 1, family: "fireflies", kind: "particles", particle: "fireflies", size: 2.5 },
   flame: { breath: 1, family: "fire", kind: "glow" },
   "flame.sleeping": { breath: 0.42, family: "fire", kind: "glow" },
@@ -563,6 +571,7 @@ export const config: {
   "light.crystal": { family: "fire", kind: "glow", light: "crystal" },
   "light.fire": { family: "fire", kind: "glow", light: "fire" },
   "light.glyph": { family: "fire", kind: "glow", light: "glyph" },
+  "light.hearth": { family: "fire", kind: "glow", light: "hearth" },
   "light.pool": { family: "fire", kind: "glow", light: "pool" },
   "light.window": { family: "lights", kind: "glow", light: "window" },
   motes: { count: 1, family: "lights", kind: "particles", particle: "magic", size: 2.5 },
@@ -799,6 +808,14 @@ export const config: {
     kind: "particles",
     particle: "smoke",
     size: 12,
+  },
+  "smoke.breath": {
+    art: "fx.smoke.wood",
+    count: 1,
+    family: "smoke",
+    kind: "particles",
+    particle: "smoke",
+    size: 9,
   },
   "smoke.chimney": {
     art: "fx.smoke.wood",

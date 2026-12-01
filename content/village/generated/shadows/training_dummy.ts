@@ -56,10 +56,11 @@ export const shadows: Record<string, StageShadow> = {
     tiles: ["ground:ground.raster@7,0"],
   },
   solid: {
-    path: "M51.84,72L75.84,84L99.84,72L75.84,60Z",
+    path: "M55.84,70L55.84,74L75.84,84L99.84,72L75.84,60Z",
     polygons: [
       [
-        [51.84, 72],
+        [55.84, 70],
+        [55.84, 74],
         [75.84, 84],
         [99.84, 72],
         [75.84, 60],

@@ -28,7 +28,16 @@ export const building: BuildingContent = {
   ],
   crowns: [],
   district: "training",
-  effects: [],
+  effects: [
+    {
+      at: "hand:beacon_legendary",
+      count: 1,
+      from: { base: 7, rank: 3 },
+      until: { base: 9, rank: 3 },
+      use: "brazier.small",
+    },
+    { at: "hand:beacon_mythic", count: 1, from: { base: 9, rank: 3 }, use: "brazier.small" },
+  ],
   footprint: [1, 1],
   gag: {
     beats: [
@@ -47,6 +56,8 @@ export const building: BuildingContent = {
       anchor0: [450, 75],
       anchor1: [510, 745],
       anchor2: [450, 200],
+      beacon_legendary: [447, 275],
+      beacon_mythic: [453, 325],
       doorway_grand_0: [372, 709],
       doorway_grand_1: [517, 715],
       doorway_legendary_0: [383, 547],

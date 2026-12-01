@@ -35,7 +35,7 @@ export const config: SquareArt["water"] = {
       },
     },
   },
-  reflections: { course: 0.15, delays: 5, guard: 0.5, length: 0.12, margin: 0.08 },
+  reflections: { course: 0.5, delays: 3, guard: 0.5, length: 0.3, margin: 0.03 },
   ribbon: {
     amplitude: 0.55,
     fade: 2,

@@ -90,9 +90,9 @@ export const building: BuildingContent = {
   site: {},
   sounds: [],
   stages: {
-    grand: { anchor: [448, 1102], production: false, status: "judged", visual: "grand" },
-    legendary: { anchor: [448, 1130], production: false, status: "judged", visual: "legendary" },
-    mythic: { anchor: [448, 1102], production: false, status: "judged", visual: "mythic" },
+    grand: { anchor: [448, 948], production: false, status: "judged", visual: "grand" },
+    legendary: { anchor: [448, 900], production: false, status: "judged", visual: "legendary" },
+    mythic: { anchor: [371, 680], production: false, status: "judged", visual: "mythic" },
     rough: { anchor: [448, 1076], production: false, status: "judged", visual: "rough" },
     solid: { anchor: [448, 1071], production: false, status: "judged", visual: "solid" },
   },

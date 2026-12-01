@@ -24,7 +24,7 @@ export const config: SquareArt["earnedSlots"] = {
   rampartStones: {
     cells: [
       [17, 14],
-      [9, 16],
+      [8, 16],
       [14, 16],
     ],
     from: 6,

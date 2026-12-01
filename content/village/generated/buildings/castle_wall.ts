@@ -23,7 +23,24 @@ export const building: BuildingContent = {
   ],
   crowns: [],
   district: "training",
-  effects: [],
+  effects: [
+    {
+      at: "hand:torch_legendary_0",
+      count: 1,
+      from: { base: 7, rank: 3 },
+      until: { base: 9, rank: 3 },
+      use: "torch",
+    },
+    {
+      at: "hand:torch_legendary_1",
+      count: 1,
+      from: { base: 7, rank: 3 },
+      until: { base: 9, rank: 3 },
+      use: "torch",
+    },
+    { at: "hand:torch_mythic_0", count: 1, from: { base: 9, rank: 3 }, use: "torch" },
+    { at: "hand:torch_mythic_1", count: 1, from: { base: 9, rank: 3 }, use: "torch" },
+  ],
   footprint: [1, 3],
   gag: {
     beats: [
@@ -44,6 +61,10 @@ export const building: BuildingContent = {
       gagSlot: [250, 948],
       light0: [433, 697],
       light1: [615, 583],
+      torch_legendary_0: [498, 768],
+      torch_legendary_1: [655, 663],
+      torch_mythic_0: [435, 743],
+      torch_mythic_1: [620, 648],
     },
   },
   id: "castle_wall",

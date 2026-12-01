@@ -614,7 +614,7 @@
       "grass",
       "grass",
       "path",
-      "grass",
+      "path",
       "grass",
       "grass",
       "path",
@@ -979,7 +979,7 @@
         [4, 7],
         [4, 6]
       ],
-      "armory": [[12, 10], [13, 10], [14, 10], [14, 9]],
+      "armory": [[12, 10], [13, 10], [14, 10], [14, 9], [14, 8], [15, 8]],
       "barn": [
         [12, 10],
         [11, 10],
@@ -1214,9 +1214,7 @@
         [17, 10],
         [18, 10],
         [18, 9],
-        [18, 8],
-        [18, 7],
-        [18, 6]
+        [18, 8]
       ],
       "well": [[12, 10], [11, 10], [10, 10], [9, 10], [8, 10]],
       "windmill": [
@@ -1881,7 +1879,7 @@
   },
   "placements": [
     { "building": "archery_range", "at": [4, 3] },
-    { "building": "armory", "at": [15, 8] },
+    { "building": "armory", "at": [15, 6] },
     { "building": "barn", "at": [-3, -3] },
     { "building": "campfire", "at": [12, 11] },
     { "building": "castle_wall", "at": [17, 9] },
@@ -1899,7 +1897,7 @@
     { "building": "quarry", "at": [7, -1] },
     { "building": "tent", "at": [4, 8] },
     { "building": "training_dummy", "at": [4, 1] },
-    { "building": "watchtower", "at": [17, 6] },
+    { "building": "watchtower", "at": [19, 8] },
     { "building": "well", "at": [8, 9] },
     { "building": "windmill", "at": [-8, -1] },
     { "building": "wizard_tower", "at": [4, -6] }

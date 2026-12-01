@@ -379,6 +379,23 @@ export const SPILLS = new Set<string>(
   ["rough", "solid", "grand", "legendary", "mythic"].map((v) => `campfire/${v}`),
 );
 
+/** Round 7: a painting that stands beside the great fire takes its light on that side: `strength` of the flame colour,
+ * nothing left of `from` of its width and full at its right edge (the fountain stands left of the campfire at every
+ * level, and came out icy blue beside it). */
+export const FIRE_SIDE = { strength: 0.7, from: 0.3 } as const;
+export const SIDE_LIT = new Set<string>(
+  ["rough", "solid", "grand", "legendary", "mythic"].map((v) => `fountain/${v}`),
+);
+
+function fireSide(d: Uint8Array, w: number): void {
+  const fire = rgbOf(FIRE_SPILL.token);
+  for (let p = 0; p < d.length / 4; p++) {
+    if (!(d[p * 4 + 3] ?? 0) || nightLight(rgbAt(d, p * 4)) > 0.5) continue;
+    const a = FIRE_SIDE.strength * smooth(FIRE_SIDE.from, 1, (p % w) / w);
+    if (a > 0.004) warm(d, p * 4, a, fire);
+  }
+}
+
 /** G8L-56 pass 4: the statue lit from below by its braziers, `strength` of the flame colour, full from `full` of the
  * body's height (top 0, foot 1) down, nothing over `dark`: plinth and legs lit, shoulders, head and spear left bronze. */
 export function fireSpill(d: Uint8Array, w: number): void {
@@ -605,6 +622,7 @@ function nightFinish(
   if (SPILLS.has(key)) fireSpill(im.data, im.w);
   const day = waterDay.get(key);
   if (day?.length === im.data.length) waterNight(im.data, day);
+  if (SIDE_LIT.has(key)) fireSide(im.data, im.w);
   nightLocal(im.data, cast);
   if ((OUTER_NIGHT.ids as readonly string[]).includes(key.split("/")[0] ?? "")) outerNight(im.data);
   moonRim(im.data, im.w, m, piece);

@@ -8,6 +8,7 @@ import { ScrollView, StatusBar } from "react-native";
 import { Text, XStack, YStack } from "tamagui";
 import { AppButton } from "@/components/common/AppButton";
 import { ScreenBackButton } from "@/components/common/ScreenBackButton";
+import { APP_BAND, PHONE_AREA } from "@/components/village/engine/appFrame";
 import * as content from "@/components/village/engine/content";
 import { ClaimedBasesContext } from "@/components/village/engine/runtime/useScene";
 import { villageRuntime } from "@/components/village/engine/runtime/villageRuntime";
@@ -17,6 +18,7 @@ import { trainingOf } from "@/components/village/training";
 import { ISO_POC } from "@/constants/isoPoc";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { JOUR_SEUL } from "@/src/distribution";
+import { project } from "@/src/engine/core/projection";
 import { composeScene } from "@/src/engine/scene/compose";
 import { standingAt } from "@/src/engine/scene/ground";
 import { LAYERS } from "@/src/engine/scene/kinds";
@@ -39,6 +41,9 @@ import { bandAt, lightOf } from "@/src/village/light";
  * - `quality`: `rich` (default), `standard` or `lite`.
  * - `zoom`: a camera zoom, or `max` for the last zoom step; the map opens there, centred on the scene,
  *   instead of the opening framing (perf.sh's pan-max: adb cannot pinch).
+ * - `at`: `gx,gy`, with `zoom`: centres the zoomed view on that grid cell's projection instead of the scene's middle.
+ * - `cadre`: `app` lays the map out in the app's map area (PHONE_AREA, 412 x 775 dp, top left) with the app's band
+ *   (APP_BAND), as the village tab shows it; absent, the map fills the screen with no band.
  * - `probe`: comma list of measurement switches, off by default: `noshadow` (no soft shadow on map hosts),
  *   `nofilter` (no CSS filter on night figures), `nofar` (far set off, every host decodes at the level),
  *   `blurshadow` (the outset shadows as blurred boxShadow, the pre-gradient look; gradients are the default).
@@ -58,6 +63,8 @@ export type DevIsoParams = Partial<
     | "hide"
     | "quality"
     | "zoom"
+    | "at"
+    | "cadre"
     | "probe",
     string
   >
@@ -171,7 +178,12 @@ function DevIso({ params }: { params: DevIsoParams }) {
     const zoom = params.zoom === "max" ? steps[steps.length - 1] : Number(params.zoom);
     if (params.zoom === undefined || zoom === undefined || !(zoom > 0)) return;
     const b = composeScene(input, content).bounds;
-    villageRuntime.camera = { zoom, x: b.x + b.w / 2, y: b.y + b.h / 2 };
+    const [gx, gy] = (params.at ?? "").split(",").map(Number);
+    const cell =
+      params.at !== undefined && Number.isFinite(gx) && Number.isFinite(gy)
+        ? project([gx ?? 0, gy ?? 0])
+        : null;
+    villageRuntime.camera = { zoom, x: cell?.[0] ?? b.x + b.w / 2, y: cell?.[1] ?? b.y + b.h / 2 };
   });
   const hidden = (params.hide ?? "").split(",").filter(Boolean);
   // biome-ignore lint/correctness/useExhaustiveDependencies: `hidden` is derived from the param, which is the trigger.
@@ -237,12 +249,15 @@ function DevIso({ params }: { params: DevIsoParams }) {
           </ScrollView>
         </XStack>
       )}
-      <YStack flex={1}>
+      <YStack
+        {...(params.cadre === "app" ? { width: PHONE_AREA.w, height: PHONE_AREA.h } : { flex: 1 })}
+      >
         {/* remounted per level and light, with drawnInput cleared on press: the map holds a change until its next wave, too slow for an audit */}
         <ClaimedBasesContext.Provider value={devBases(params, input)}>
           <VillageMap
             key={`${level}-${input.light}`}
             input={input}
+            {...(params.cadre === "app" ? { band: APP_BAND } : {})}
             shown={LAYERS.filter((l) => !hidden.includes(l))}
             life={{ focused, reducedMotion, fige: params.fige === "1", e2e: false }}
           />

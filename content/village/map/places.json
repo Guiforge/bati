@@ -31,7 +31,7 @@
       "walkTarget": true
     },
     "dragon_lair": {
-      "cells": [[11, 2], [12, 2]],
+      "cells": [[10, 3], [11, 3]],
       "from": 8,
       "walkTarget": false
     },
@@ -86,7 +86,7 @@
       "walkTarget": true
     },
     "quarry": {
-      "cells": [[8, 0], [7, 0]],
+      "cells": [[7, 1], [6, 1]],
       "from": 3,
       "walkTarget": false
     },

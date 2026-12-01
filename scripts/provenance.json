@@ -15296,11 +15296,6 @@
     "model": "generate-skirts",
     "derived_from": ["content/village/map/dressing.json", "content/village/buildings/castle_wall"]
   },
-  "content/village/generated/skirts/440b8c72aaa8a163.webp": {
-    "provider": "engine",
-    "model": "generate-skirts",
-    "derived_from": ["content/village/map/dressing.json", "content/village/buildings/druid_grove"]
-  },
   "content/village/generated/skirts/481ff38af2be13fe.webp": {
     "provider": "engine",
     "model": "generate-skirts",

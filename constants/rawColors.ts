@@ -304,7 +304,7 @@ export const rawColors = {
   /** A cast shadow on the painted terrain (alentours, flag `sol`): #2E3552 at 40 %, the bible's mix, over the painting. */
   isoOmbrePeinte: "rgba(46, 53, 82, 0.4)",
   /** A figure's cast shadow (G8L-41): the same slate at the day mix of the baked cast shadows (SUN.mix). */
-  isoOmbrePortee: "rgba(46, 53, 82, 0.55)",
+  isoOmbrePortee: "rgba(46, 53, 82, 0.75)",
   /** The bible's slate, #2E3552, as a bare colour (loupe BC): the forest masses' ground shadows (Alentours.tsx), given its opacity by its gradient stops. */
   isoArdoise: "#2E3552",
   /** The cart's cast shadow (loupe BC r4): a plain slate, greener than isoArdoise, which read violet on the road. */

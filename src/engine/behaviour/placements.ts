@@ -67,8 +67,19 @@ const pairFootprint = (a: Cell, b: Cell): Footprint => ({
   corner: [Math.min(a[0], b[0]), Math.min(a[1], b[1])],
   size: [Math.abs(a[0] - b[0]) + 1, Math.abs(a[1] - b[1]) + 1],
 });
-/** A cell and its eight neighbours. */
-const AROUND: Cell[] = [-1, 0, 1].flatMap((dx) => [-1, 0, 1].map((dy): Cell => [dx, dy]));
+/** Lot I: how far (cells, the larger axis) a resting figure keeps from another resting figure in the same painting
+ * (`TWIN_REACH`) and from a place where a trader in it works (`TRADER_REACH`): at one cell, the well's porter and a
+ * farmer idle three cells off read as one woman painted twice. The trader's reach stays short: at 6 every trade's
+ * places cover the centre and the rule gives way everywhere. */
+const TWIN_REACH = 6;
+const TRADER_REACH = 3;
+const REACH: Cell[] = Array.from(
+  { length: (2 * TRADER_REACH + 1) ** 2 },
+  (_, i): Cell => [
+    (i % (2 * TRADER_REACH + 1)) - TRADER_REACH,
+    Math.floor(i / (2 * TRADER_REACH + 1)) - TRADER_REACH,
+  ],
+);
 const NEIGHBOURS: Cell[] = [
   [1, 0],
   [-1, 0],
@@ -371,12 +382,12 @@ function rolesNear(d: Day, drawn: (role: string) => boolean) {
     const roles = [...traded]
       .sort((a, b) => dist(a) - dist(b) || (a < b ? -1 : 1))
       .map((id) => d.cfg.tradeOfBuilding[`building:${id}`] ?? "");
-    return [...new Set(roles)].slice(0, NEAR_TRADES);
+    return [...new Set(roles)];
   };
 }
 
 /** Each figure's trade: the nearest building's, unless a figure already dealt a cell or less away wears it, or `twin`
- * says a trader in the same painting works a cell or less away, then the next nearest's (G8L-19c, R3-GPC-05: no two
+ * says a trader in the same painting works within TRADER_REACH, then the next nearest's (G8L-19c, R3-GPC-05: no two
  * identical figures side by side, the fire's crowd mixed). */
 function rolesOf(
   d: Day,
@@ -387,18 +398,23 @@ function rolesOf(
   const near = rolesNear(d, drawn);
   const out: string[] = [];
   figs.forEach((f, i) => {
-    const options = near(f.cell);
-    const beside = new Set(
-      figs
-        .slice(0, i)
-        .flatMap((g, j) =>
-          Math.max(Math.abs(g.cell[0] - f.cell[0]), Math.abs(g.cell[1] - f.cell[1])) <= 1
-            ? [out[j]]
-            : [],
-        ),
-    );
+    const all = near(f.cell);
+    const options = all.slice(0, NEAR_TRADES);
+    const dealt = (reach: number) =>
+      new Set(
+        figs
+          .slice(0, i)
+          .flatMap((g, j) =>
+            Math.max(Math.abs(g.cell[0] - f.cell[0]), Math.abs(g.cell[1] - f.cell[1])) <= reach
+              ? [out[j]]
+              : [],
+          ),
+      );
+    const [beside, around] = [dealt(1), dealt(TWIN_REACH)];
     out.push(
-      options.find((r) => !beside.has(r) && !twin(r, i)) ??
+      // past the nearest few when they all would clone a figure in sight (lot I), before any clone
+      all.find((r) => !around.has(r) && !twin(r, i)) ??
+        all.find((r) => !beside.has(r) && !twin(r, i)) ??
         options.find((r) => !beside.has(r)) ??
         options[0] ??
         "",
@@ -407,7 +423,7 @@ function rolesOf(
   return out;
 }
 
-/** R3-GPC-05: whether figure `i` resting idle in trade `r` would stand a cell or less from a place a shown trader
+/** R3-GPC-05: whether figure `i` resting idle in trade `r` would stand TRADER_REACH or less from a place a shown trader
  * works whose idle painting is the same (`keyOf`): the two read as twins. Pose paintings are no trader's. */
 function traderTwin(d: Day, keyOf: (role: string) => string | undefined) {
   const near = new Map<string, Set<string>>();
@@ -415,7 +431,7 @@ function traderTwin(d: Day, keyOf: (role: string) => string | undefined) {
   const standing = d.standing as BuildingId[];
   const around = (p: string) =>
     placeCells(d.content, d.n, standing, p).flatMap(([x, y]) =>
-      AROUND.map(([dx, dy]) => cellKey([x + dx, y + dy])),
+      REACH.map(([dx, dy]) => cellKey([x + dx, y + dy])),
     );
   for (const a of tradesShown(d.content, standing)) {
     const key = keyOf(a) ?? "";

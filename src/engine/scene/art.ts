@@ -12,7 +12,7 @@ const table = (t: unknown, key: string) =>
 export const PROP_ANCHOR = [120, 212] as const;
 
 /** The contact shadow under a figure's feet: width as a fraction of the pose width, height as a fraction of that width. */
-export const CONTACT_SHADOW = { w: 0.35, h: 0.4, max: 11 } as const;
+export const CONTACT_SHADOW = { w: 0.5, h: 0.4, max: 15 } as const;
 /** G8L-33: every villager and animal of the map (plan figures, residents) at this share of its painting's size, about
  * its feet, its contact shadow with it. Rig villagers painted inside effects carry their own preset `scale`, set by
  * G8L-36 to the same standing height (about 20 dp). */
@@ -24,7 +24,7 @@ export const FIGURE_HEIGHT = 20;
 
 /** Phone audit 2026-11-30: a 25 x 3 dp cast read as a hard stroke. A figure's shadow keeps this share of the cast and this
  * multiple of the contact's height, so it reads as a soft contact shadow leaning right, not a line. */
-export const FOOT_SHADOW = { cast: 0.5, tall: 1.5 } as const;
+export const FOOT_SHADOW = { cast: 0.25, tall: 1.5 } as const;
 
 /** The bounding box of the shadow ellipse (G8L-41): the contact under the feet stretched toward screen right by the
  * figure's cast, SUN.len x its height, leaning as SUN.dir does, so a villager casts the buildings' shadow. */

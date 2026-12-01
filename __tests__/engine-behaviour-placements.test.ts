@@ -212,12 +212,12 @@ function distance(cell: Cell, id: string, n: number): number {
 }
 /** The trades of the nearest built buildings that have one (all of them when several tie). */
 /** The trades of the three nearest trade buildings (G8L-19c: a figure takes the nearest one unless a neighbour wears it). */
-function nearestTrades(cell: Cell, n: number): Set<string> {
+function nearestTrades(cell: Cell, n: number, count = 3): Set<string> {
   const traded = standingAt(content, n).filter((id) => config.tradeOfBuilding[`building:${id}`]);
   const trades = [...traded]
     .sort((a, b) => distance(cell, a, n) - distance(cell, b, n))
     .map((id) => config.tradeOfBuilding[`building:${id}`] ?? "");
-  return new Set([...new Set(trades)].slice(0, 3));
+  return new Set([...new Set(trades)].slice(0, count));
 }
 
 describe("how many, and where", () => {
@@ -292,14 +292,17 @@ describe("how many, and where", () => {
 });
 
 describe("what each one is", () => {
-  test("the role is the trade of one of the three nearest built buildings", () => {
+  // lot I: past the nearest three only when each of them would clone a figure in sight (rolesOf), so most stay near
+  test("the role is the trade of a built building, of one of the three nearest for most figures", () => {
     for (const n of LEVELS) {
       const scene = sceneAt(n, 2);
       expect(inhabitants(scene).length).toBeLessThanOrEqual(capOf(n));
       const wrong = inhabitants(scene)
-        .filter((e) => !nearestTrades(cellOf(e), n).has(roleOf(e)))
-        .map((e) => `${e.id} wants ${[...nearestTrades(cellOf(e), n)]}`);
+        .filter((e) => !nearestTrades(cellOf(e), n, Infinity).has(roleOf(e)))
+        .map((e) => `${e.id} wants ${[...nearestTrades(cellOf(e), n, Infinity)]}`);
       expect({ n, wrong }).toEqual({ n, wrong: [] });
+      const far = inhabitants(scene).filter((e) => !nearestTrades(cellOf(e), n).has(roleOf(e)));
+      expect(far.length * 2).toBeLessThanOrEqual(inhabitants(scene).length);
       for (const e of inhabitants(scene)) expect(e.configId).toBe(roleOf(e));
     }
   });
@@ -633,15 +636,16 @@ describe("contact shadow and feet placement", () => {
   const blockers = (scene: Scene) =>
     scene.layers.objects.filter((e) => e.kind === "building" || e.kind === "decor");
 
-  test("footShadow is the ellipse box of width poseW * 0.35, height 0.4 x FOOT_SHADOW.tall of that, centred on the feet", () => {
-    expect(CONTACT_SHADOW).toEqual({ w: 0.35, h: 0.4, max: 11 });
+  test("footShadow is the ellipse box of width poseW * 0.5, height 0.4 x FOOT_SHADOW.tall of that, centred on the feet", () => {
+    expect(CONTACT_SHADOW).toEqual({ w: 0.5, h: 0.4, max: 15 });
     // G8L-41: the contact stretched by the figure's cast, SUN.len x FIGURE_HEIGHT to the right, leaning with SUN.dir
     const cast = SUN.len * FIGURE_HEIGHT * FOOT_SHADOW.cast;
     const shadow = footShadow([10, 20], 20);
-    expect(shadow.x).toBeCloseTo(6.5, 9);
-    expect(shadow.y).toBeCloseTo(17.9 + (SUN.dir[1] * cast) / 2, 9);
-    expect(shadow.w).toBeCloseTo(7 + cast, 9);
-    expect(shadow.h).toBeCloseTo(4.2, 9);
+    // lot I: w = min(20 x 0.5, 15 x 2/3) = 10, h = 10 x 0.4 x FOOT_SHADOW.tall (1.5) = 6
+    expect(shadow.x).toBeCloseTo(5, 9);
+    expect(shadow.y).toBeCloseTo(17 + (SUN.dir[1] * cast) / 2, 9);
+    expect(shadow.w).toBeCloseTo(10 + cast, 9);
+    expect(shadow.h).toBeCloseTo(6, 9);
     // G8L-19c: a wide canvas never widens the contact past `max` a figure, at G8L-33's FIGURE_SCALE
     expect(footShadow([10, 20], 100).w).toBeCloseTo(CONTACT_SHADOW.max * FIGURE_SCALE + cast, 9);
     expect(footShadow([10, 20], 100, 2).w).toBeCloseTo(

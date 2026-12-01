@@ -7,6 +7,7 @@ import {
   CONTACT_SHADOW,
   FIGURE_HEIGHT,
   FIGURE_SCALE,
+  FOOT_SHADOW,
   figureScale,
   footShadow,
 } from "@/src/engine/scene/art";
@@ -29,7 +30,7 @@ test("two thirds, birds aside", () => {
 test("a contact shadow is two thirds of a full figure's, cap included", () => {
   const full = (w: number) => Math.min(w * CONTACT_SHADOW.w, CONTACT_SHADOW.max);
   // G8L-41: the box is the contact stretched by the figure's cast (SUN.len x its height), so the contact is what is left
-  const cast = SUN.len * FIGURE_HEIGHT;
+  const cast = SUN.len * FIGURE_HEIGHT * FOOT_SHADOW.cast;
   for (const w of [20, 40, 90])
     expect(footShadow([0, 0], w * FIGURE_SCALE).w - cast).toBeCloseTo(full(w) * FIGURE_SCALE, 6);
 });

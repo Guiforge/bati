@@ -34,7 +34,7 @@ export const PLINTH: {
   /** One switch: "off" nothing, "A" shadow and foot, "B" A plus the yard-tinted ring and the eroded edge. */
   variant: "B",
   /** The buildings it applies to (configId). */
-  ids: ["quarry", "archery_range", "castle_wall", "tent", "dragon_lair", "barn"],
+  ids: ["quarry", "archery_range", "castle_wall", "tent", "dragon_lair", "barn", "campfire"],
   /** `gate`: dp past the footprint's outline over which the cast shadow fades in (inside it the body hides it). `reach`: dp
    * deep from the plinth's outline the shadow lies (the skirt's shadow is one wide blob under the whole plinth: laid on
    * all of it, the plinth went dark; the ring alone matches the shaded grass beyond its edge). */
@@ -46,6 +46,20 @@ export const PLINTH: {
   /** The edge eaten between `min` and `max` dp deep by noise of `scale` dp, over `soft` dp. */
   erode: { min: 4, max: 8, scale: 16, soft: 2 },
 };
+
+/**
+ * Owner round 8: the campfire's mythic earth pad is a brown slab laid on the plaza's flagstones, with a dark rim at its
+ * foot. It takes a wide, soft, ragged edge (the paving shows through it) and no dark foot: its yard is not laid (generate-skirts
+ * YARD_PAVED), so the ring takes nothing from it.
+ */
+const OVERRIDES: Readonly<Record<string, Partial<Pick<typeof PLINTH, "foot" | "ring" | "erode">>>> =
+  {
+    campfire: {
+      foot: { band: 18, mul: { day: 0.9, night: 0.92 } },
+      ring: { reach: 12, tint: 0 },
+      erode: { min: 12, max: 22, scale: 13, soft: 10 },
+    },
+  };
 
 const smooth = (a: number, b: number, x: number) => {
   const t = Math.max(0, Math.min(1, (x - a) / (b - a)));
@@ -146,7 +160,7 @@ type Job = {
 /** The plinth of one lit painting, in place (the cast map and the yard are read, never written). */
 // biome-ignore lint/complexity/noExcessiveCognitiveComplexity: one per-pixel bake pass, split would hide the shared rasters
 function groundPlinth(r: Raster, job: Job, cast: ReturnType<typeof castMap>): void {
-  const P = PLINTH;
+  const P = { ...PLINTH, ...OVERRIDES[job.building.configId] };
   const { pose, footprint } = job.building;
   const k = r.w / pose.w;
   const dist = insideDistance(r, k);

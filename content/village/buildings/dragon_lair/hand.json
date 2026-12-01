@@ -2,6 +2,10 @@
   "offsets": { "teaserAt": [272, -40] },
   "points": {
     "anchor0": [610, 470],
+    "breath_grand": [438, 742],
+    "breath_mythic": [380, 838],
+    "breath_rough": [425, 850],
+    "breath_solid": [458, 700],
     "effect_grand": [363.33, 910.15],
     "effect_mythic": [572, 84],
     "effect_rough": [390.88, 892.38],
@@ -22,6 +26,9 @@
     "lit_solid_2": [651, 846],
     "lit_solid_3": [667, 755],
     "lit_solid_4": [625, 724],
-    "lit_solid_5": [649, 801]
+    "lit_solid_5": [649, 801],
+    "torch_rough": [553, 852],
+    "torch_solid_0": [330, 807],
+    "torch_solid_1": [662, 732]
   }
 }

@@ -31,7 +31,137 @@
       "until": { "rank": 9 },
       "use": "rig.water.left"
     },
-    { "at": "hand:g8l25_water_mythic", "from": { "rank": 9 }, "use": "rig.water.left" }
+    { "at": "hand:g8l25_water_mythic", "from": { "rank": 9 }, "use": "rig.water.left" },
+    {
+      "at": "hand:fall_rough_0",
+      "from": { "rank": 1 },
+      "use": "falls.spout",
+      "until": { "rank": 3 },
+      "count": 3
+    },
+    {
+      "at": "hand:fall_solid_0",
+      "from": { "rank": 3 },
+      "use": "falls.spout",
+      "until": { "rank": 5 },
+      "count": 3
+    },
+    {
+      "at": "hand:fall_solid_1",
+      "from": { "rank": 3 },
+      "use": "falls.spout",
+      "until": { "rank": 5 },
+      "count": 3
+    },
+    {
+      "at": "hand:fall_solid_2",
+      "from": { "rank": 3 },
+      "use": "falls.spout",
+      "until": { "rank": 5 },
+      "count": 3
+    },
+    {
+      "at": "hand:fall_grand_0",
+      "from": { "rank": 5 },
+      "use": "falls.spout",
+      "until": { "rank": 7 },
+      "count": 3
+    },
+    {
+      "at": "hand:fall_grand_1",
+      "from": { "rank": 5 },
+      "use": "falls.spout",
+      "until": { "rank": 7 },
+      "count": 3
+    },
+    {
+      "at": "hand:fall_grand_2",
+      "from": { "rank": 5 },
+      "use": "falls.spout",
+      "until": { "rank": 7 },
+      "count": 3
+    },
+    {
+      "at": "hand:fall_legendary_0",
+      "from": { "rank": 7 },
+      "use": "falls.spout",
+      "until": { "rank": 9 },
+      "count": 3
+    },
+    {
+      "at": "hand:fall_legendary_1",
+      "from": { "rank": 7 },
+      "use": "falls.spout",
+      "until": { "rank": 9 },
+      "count": 3
+    },
+    { "at": "hand:fall_mythic_1", "from": { "rank": 9 }, "use": "falls", "count": 3 },
+    { "at": "hand:fall_mythic_2", "from": { "rank": 9 }, "use": "falls", "count": 3 },
+    {
+      "at": "hand:splash_rough_0",
+      "count": 3,
+      "from": { "rank": 1 },
+      "use": "drops",
+      "until": { "rank": 3 }
+    },
+    {
+      "at": "hand:splash_solid_0",
+      "count": 3,
+      "from": { "rank": 3 },
+      "use": "drops",
+      "until": { "rank": 5 }
+    },
+    {
+      "at": "hand:splash_solid_1",
+      "count": 3,
+      "from": { "rank": 3 },
+      "use": "drops",
+      "until": { "rank": 5 }
+    },
+    {
+      "at": "hand:splash_solid_2",
+      "count": 3,
+      "from": { "rank": 3 },
+      "use": "drops",
+      "until": { "rank": 5 }
+    },
+    {
+      "at": "hand:splash_grand_0",
+      "count": 3,
+      "from": { "rank": 5 },
+      "use": "drops",
+      "until": { "rank": 7 }
+    },
+    {
+      "at": "hand:splash_grand_1",
+      "count": 3,
+      "from": { "rank": 5 },
+      "use": "drops",
+      "until": { "rank": 7 }
+    },
+    {
+      "at": "hand:splash_grand_2",
+      "count": 3,
+      "from": { "rank": 5 },
+      "use": "drops",
+      "until": { "rank": 7 }
+    },
+    {
+      "at": "hand:splash_legendary_0",
+      "count": 3,
+      "from": { "rank": 7 },
+      "use": "drops",
+      "until": { "rank": 9 }
+    },
+    {
+      "at": "hand:splash_legendary_1",
+      "count": 3,
+      "from": { "rank": 7 },
+      "use": "drops",
+      "until": { "rank": 9 }
+    },
+    { "at": "hand:splash_mythic_0", "count": 3, "from": { "rank": 9 }, "use": "drops" },
+    { "at": "hand:splash_mythic_2", "count": 3, "from": { "rank": 9 }, "use": "drops" }
   ],
   "footprint": [2, 2],
   "gag": {

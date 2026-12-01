@@ -5,7 +5,47 @@
     { "at": "hand:effect_rough", "from": { "rank": 1 }, "until": { "rank": 3 }, "use": "embers" },
     { "at": "hand:effect_solid", "from": { "rank": 3 }, "until": { "rank": 4 }, "use": "embers" },
     { "at": "hand:effect_grand", "from": { "rank": 4 }, "until": { "rank": 5 }, "use": "embers" },
-    { "at": "hand:effect_mythic", "from": { "rank": 5 }, "use": "embers" }
+    { "at": "hand:effect_mythic", "from": { "rank": 5 }, "use": "embers" },
+    {
+      "at": "hand:breath_rough",
+      "from": { "rank": 1 },
+      "use": "smoke.breath",
+      "until": { "rank": 3 }
+    },
+    {
+      "at": "hand:breath_solid",
+      "from": { "rank": 3 },
+      "use": "smoke.breath",
+      "until": { "rank": 4 }
+    },
+    {
+      "at": "hand:breath_grand",
+      "from": { "rank": 4 },
+      "use": "smoke.breath",
+      "until": { "rank": 5 }
+    },
+    { "at": "hand:breath_mythic", "from": { "rank": 5 }, "use": "smoke.breath" },
+    {
+      "at": "hand:torch_rough",
+      "count": 1,
+      "from": { "rank": 1 },
+      "until": { "rank": 3 },
+      "use": "torch"
+    },
+    {
+      "at": "hand:torch_solid_0",
+      "count": 1,
+      "from": { "rank": 3 },
+      "until": { "rank": 4 },
+      "use": "torch"
+    },
+    {
+      "at": "hand:torch_solid_1",
+      "count": 1,
+      "from": { "rank": 3 },
+      "until": { "rank": 4 },
+      "use": "torch"
+    }
   ],
   "footprint": [3, 3],
   "gag": {

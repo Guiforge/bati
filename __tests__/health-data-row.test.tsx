@@ -18,6 +18,8 @@ jest.mock("expo", () => ({
 const mockPush = jest.fn();
 jest.mock("expo-router", () => ({ useRouter: () => ({ push: mockPush }) }));
 jest.mock("@/db/client", () => ({ db: {}, schema: {}, runMigrations: jest.fn() }));
+const mockReportError = jest.fn();
+jest.mock("@/src/reportError", () => ({ reportError: mockReportError }));
 
 const { HealthDataRow } =
   require("@/components/settings/HealthDataRow") as typeof import("@/components/settings/HealthDataRow");
@@ -32,6 +34,7 @@ let listeners: Listener[] = [];
 beforeEach(() => {
   listeners = [];
   mockPush.mockClear();
+  mockReportError.mockClear();
   jest.spyOn(AppState, "addEventListener").mockImplementation((_type, listener) => {
     listeners.push(listener as Listener);
     return { remove: () => undefined } as ReturnType<typeof AppState.addEventListener>;
@@ -51,7 +54,7 @@ async function mount() {
 test("Health Connect ready: the row opens the screen", async () => {
   mockSdkStatus.mockReturnValue(3);
   await mount();
-  expect(screen.queryByText("Install or update Health Connect")).toBeNull();
+  expect(screen.queryByText("Install")).toBeNull();
   await fireEvent.press(screen.getByTestId("settings-health-data"));
   expect(mockPush).toHaveBeenCalledWith("/health-data");
 });
@@ -66,7 +69,11 @@ test("to install or update: the row says so and opens the store, then the screen
   mockSdkStatus.mockReturnValue(2);
   const open = jest.spyOn(Linking, "openURL").mockResolvedValue(undefined);
   await mount();
-  expect(screen.getByText("Install or update Health Connect")).toBeTruthy();
+  expect(screen.getByText("Install")).toBeTruthy();
+  // One word fits on the row; TalkBack still hears the whole sentence.
+  expect(
+    screen.getByLabelText("Devices and health data, Install or update Health Connect"),
+  ).toBeTruthy();
 
   await fireEvent.press(screen.getByTestId("settings-health-data"));
   expect(open).toHaveBeenCalledWith(STORE_URL);
@@ -77,7 +84,7 @@ test("to install or update: the row says so and opens the store, then the screen
   await act(() => {
     for (const listener of listeners) listener("active");
   });
-  expect(screen.queryByText("Install or update Health Connect")).toBeNull();
+  expect(screen.queryByText("Install")).toBeNull();
   await fireEvent.press(screen.getByTestId("settings-health-data"));
   expect(mockPush).toHaveBeenCalledWith("/health-data");
 });
@@ -92,4 +99,13 @@ test("no store app: the same page in a browser", async () => {
   await fireEvent.press(screen.getByTestId("settings-health-data"));
   await act(async () => {});
   expect(open).toHaveBeenLastCalledWith(WEB_URL);
+});
+
+test("no store and no browser: reported, never silent", async () => {
+  mockSdkStatus.mockReturnValue(2);
+  jest.spyOn(Linking, "openURL").mockRejectedValue(new Error("No Activity found to handle Intent"));
+  await mount();
+  await fireEvent.press(screen.getByTestId("settings-health-data"));
+  await act(async () => {});
+  expect(mockReportError).toHaveBeenCalledWith("healthExport.install", expect.any(Error));
 });

@@ -50,7 +50,11 @@ export function HealthDataRow() {
       testID="settings-health-data"
       icon={<Activity size={22} color="text" />}
       label={t("healthExport.row")}
+      // One word on the right: SettingRow cuts its value at 55 % of the row, on one line.
       value={install ? t("healthExport.install") : undefined}
+      aria-label={
+        install ? `${t("healthExport.row")}, ${t("healthExport.install_hint")}` : undefined
+      }
       opens
       onPress={install ? openStore : () => router.push("/health-data" as never)}
     />

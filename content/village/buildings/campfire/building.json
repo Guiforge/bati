@@ -6,6 +6,31 @@
   "banner": false,
   "effects": [
     {
+      "at": "hand:hearth_rough",
+      "from": { "rank": 1 },
+      "use": "light.hearth",
+      "until": { "rank": 3 }
+    },
+    {
+      "at": "hand:hearth_solid",
+      "from": { "rank": 3 },
+      "use": "light.hearth",
+      "until": { "rank": 5 }
+    },
+    {
+      "at": "hand:hearth_grand",
+      "from": { "rank": 5 },
+      "use": "light.hearth",
+      "until": { "rank": 7 }
+    },
+    {
+      "at": "hand:hearth_legendary",
+      "from": { "rank": 7 },
+      "use": "light.hearth",
+      "until": { "rank": 9 }
+    },
+    { "at": "hand:hearth_mythic", "from": { "rank": 9 }, "use": "light.hearth" },
+    {
       "at": "hand:sign_smoke_small_rough",
       "count": 3,
       "from": { "rank": 1 },
@@ -107,7 +132,46 @@
       "from": { "rank": 7 },
       "until": { "rank": 9 },
       "use": "brazier.small"
-    }
+    },
+    {
+      "at": "hand:fire_solid",
+      "from": { "rank": 3 },
+      "use": "torch",
+      "until": { "rank": 5 },
+      "count": 1
+    },
+    {
+      "at": "hand:fire_legendary",
+      "from": { "rank": 7 },
+      "use": "brazier",
+      "until": { "rank": 9 },
+      "count": 1
+    },
+    {
+      "at": "hand:sign_sparks_rough",
+      "from": { "rank": 1 },
+      "use": "embers.fire",
+      "until": { "rank": 3 }
+    },
+    {
+      "at": "hand:sign_sparks_solid",
+      "from": { "rank": 3 },
+      "use": "embers.fire",
+      "until": { "rank": 5 }
+    },
+    {
+      "at": "hand:sign_sparks_grand",
+      "from": { "rank": 5 },
+      "use": "embers.fire",
+      "until": { "rank": 7 }
+    },
+    {
+      "at": "hand:sign_sparks_legendary",
+      "from": { "rank": 7 },
+      "use": "embers.fire",
+      "until": { "rank": 9 }
+    },
+    { "at": "hand:sign_sparks_mythic", "from": { "rank": 9 }, "use": "embers.fire" }
   ],
   "footprint": [1, 1],
   "gag": {

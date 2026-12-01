@@ -9,6 +9,7 @@ import {
   veilCoins,
   veilOf,
 } from "../behaviour/placements";
+import { CELL_DP } from "../core/projection";
 import { ambiance } from "../lighting/ambiance";
 import { ambianceEntities, cloudShadowEntities } from "../lighting/entities";
 import { buildOccupancy } from "../nav/occupancy";
@@ -230,7 +231,8 @@ export function composeScene(
     ),
   );
   const { mode } = input;
-  const coins = coinCells(layers.overlay, occupancy);
+  const { box } = content.inhabitantsConfig().cover;
+  const coins = coinCells(layers.overlay, occupancy, { w: box.w * CELL_DP, h: box.h * CELL_DP });
   // Without masks the 30 % cover rule cannot be read, so nobody is placed.
   if (typeof mode !== "object" && options.masks) {
     const { masks } = options;

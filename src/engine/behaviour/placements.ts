@@ -594,20 +594,25 @@ export function crownFront(
   return out;
 }
 
-/** The cells whose feet point lies under a rank coin (overlay's "plaque"): the coin is drawn over a figure standing there. */
+/** The cells where a rank coin (overlay's "plaque") is drawn over a figure standing there: its box, `figure` (dp, feet
+ * at the bottom centre) wide and tall, meets the coin. A zero box tests the feet point alone; that let a seated man sit
+ * with his head under the tent's coin (round 7). */
 export function coinCells(
   overlay: readonly Entity[],
   over: Pick<Grid, "origin" | "size">,
+  figure: { w: number; h: number } = { w: 0, h: 0 },
 ): Set<string> {
   const out = new Set<string>();
   const coins = overlay.filter((e) => e.slot.some((s) => s.visual === "plaque"));
   if (coins.length === 0) return out;
+  const half = figure.w / 2;
   for (let y = 0; y < over.size[1]; y++)
     for (let x = 0; x < over.size[0]; x++) {
       const cell: Cell = [over.origin[0] + x, over.origin[1] + y];
       const [fx, fy] = project([cell[0] + 0.5, cell[1] + 0.5]);
-      if (coins.some(({ pose: r }) => fx >= r.x && fx < r.x + r.w && fy >= r.y && fy < r.y + r.h))
-        out.add(cellKey(cell));
+      const meets = ({ pose: r }: Entity) =>
+        fx + half >= r.x && fx - half < r.x + r.w && fy >= r.y && fy - figure.h < r.y + r.h;
+      if (coins.some(meets)) out.add(cellKey(cell));
     }
   return out;
 }

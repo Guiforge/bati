@@ -131,7 +131,7 @@ export const config: {
   drops: { count: 1, family: "water", kind: "particles", particle: "drops", size: 1.6 },
   embers: { count: 1, family: "fire", kind: "particles", particle: "embers", size: 4 },
   "embers.fire": { count: 2, family: "fire", kind: "particles", particle: "embers", size: 2 },
-  "embers.great": { count: 1, family: "fire", kind: "particles", particle: "embers", size: 1.4 },
+  "embers.great": { count: 3, family: "fire", kind: "particles", particle: "embers", size: 2 },
   falls: { count: 1, family: "water", kind: "particles", particle: "falls", size: 2.2 },
   "falls.arc": { count: 3, family: "water", kind: "particles", particle: "falls", size: 2.2 },
   "falls.spout": { count: 2, family: "water", kind: "particles", particle: "spout", size: 1.8 },

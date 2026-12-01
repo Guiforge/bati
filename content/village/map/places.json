@@ -36,7 +36,7 @@
       "walkTarget": false
     },
     "druid_grove": {
-      "cells": [[0, -4], [1, -4], [-1, -6]],
+      "cells": [[0, -5], [1, -5], [-1, -7]],
       "from": 5,
       "walkTarget": true
     },

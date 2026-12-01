@@ -189,8 +189,8 @@
   "embers.great": {
     "kind": "particles",
     "particle": "embers",
-    "count": 3,
-    "size": 2,
+    "count": 6,
+    "size": 4,
     "family": "fire"
   },
   "light.pool": {

@@ -1,0 +1,6 @@
+- Victoria: el mejor momento de la noche, frente a tus sesiones pasadas.
+- Cada ejercicio muestra tu progreso en 12 sesiones, y una lista reúne todos tus récords.
+- Crea una misión o un movimiento desde el selector sin salir del editor. Un modo de orden mueve los ejercicios.
+- Un jefe permanece oculto hasta que te lo encuentras.
+- Una salida GPS que pierde la señal en un túnel cuenta igualmente ese tiempo.
+- Los pitidos de la cuenta atrás dejan los botones de tus auriculares a tu música.

@@ -1,0 +1,6 @@
+- Sieg: der beste Moment des Abends neben deinen früheren Einheiten.
+- Jede Übung zeigt deinen Fortschritt über 12 Einheiten, und eine Liste sammelt alle deine Rekorde.
+- Erstelle Quests und Bewegungen direkt aus der Auswahl, ohne den Editor zu verlassen. Ein Sortiermodus ordnet die Übungen.
+- Ein Boss bleibt verborgen, bis du ihm begegnest.
+- Eine GPS-Tour, die im Tunnel das Signal verliert, zählt diese Zeit trotzdem.
+- Die Countdown-Pieptöne überlassen die Tasten deines Headsets deiner Musik.

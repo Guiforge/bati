@@ -119,12 +119,13 @@
     "evidence": "loop/renders/round-0/t1-jour-open.png x0-480 y380-820 and x430-700 y380-720",
     "lens": "art",
     "effort": "M",
-    "status": "researching",
+    "status": "parked",
     "fix_plan": "",
     "sources": [],
     "commit": "",
     "cause": "Large dark region with crisp contour and no texture change; sits above the stream bank (unsure: baked shadow or terrain layer)",
-    "round": 7
+    "round": 7,
+    "parked_reason": "needs paint or an owner decision (loop/research/R1-ART-08.md, loop/PARKING.md)"
   },
   {
     "id": "R1-ART-09",
@@ -1844,12 +1845,13 @@
     "evidence": "loop/audit/round-4-verify.json",
     "lens": "verify",
     "effort": "M",
-    "status": "researching",
+    "status": "parked",
     "fix_plan": "",
     "sources": [],
     "commit": "",
     "note": "surfaced when dev-iso began claiming bases; a real max hero already saw it",
-    "round": 7
+    "round": 7,
+    "parked_reason": "needs paint or an owner decision (loop/research/R5-NEW-01.md, loop/PARKING.md)"
   },
   {
     "id": "R5-NEW-02",

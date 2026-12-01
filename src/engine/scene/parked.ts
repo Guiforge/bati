@@ -73,18 +73,7 @@ export const PARKED = {
   /** Yard props (`skirtPiece`) by the art name dressing.json's kits draw. */
   yardProps: new Set<string>(["menhir_1", "rochers_a"]),
   /** Effect presets that read as vector (no painting, no glow); painted flames and smoke, sails, rigs and glows stay. */
-  effects: new Set<string>([
-    "banner",
-    "drops",
-    "embers",
-    "falls",
-    "motes",
-    "runes",
-    "shimmer.basin",
-    "shimmer.ford",
-    "sparks",
-    "star",
-  ]),
+  effects: new Set<string>(["banner", "embers", "motes", "runes", "sparks", "star"]),
   /** layout.json terrain stamps that only gave the parked off-island pieces of 10 to 12 a footprint and a shadow (G8L-11b). */
   terrain: new Set<string>([
     "terrain_10.t10",

@@ -1,41 +1,16 @@
 // Water: stream ribbon, reflections, bridges, waterfalls (docs/architecture/engine/questions/G4-07.md).
 import type { Cell } from "../core/grid";
-import { project } from "../core/projection";
+import { type Point, project } from "../core/projection";
 import type { OnIsland } from "./fields";
 import { entityId } from "./ids";
 import { KINDS } from "./kinds";
 import { artPose, diamondPose } from "./poses";
 import { round3 } from "./round";
-import type { Content, Entity, EntityId, Scene, SceneInput, SquareEntry } from "./types";
+import { streamCourse } from "./stream";
 
-/** Water, bridge and waterfall cells as one chain, end to end (4-neighbours); throws on a gap or a branch. */
-export function waterChain(
-  water: Pick<ReturnType<Content["waterConfig"]>, "water" | "bridges" | "waterfalls">,
-): Cell[] {
-  const cells = [...water.water, ...water.bridges, ...water.waterfalls];
-  const has = new Set(cells.map(([x, y]) => `${x},${y}`));
-  const nbrs = ([x, y]: Cell): Cell[] =>
-    (
-      [
-        [x + 1, y],
-        [x - 1, y],
-        [x, y + 1],
-        [x, y - 1],
-      ] as const
-    ).filter(([a, b]) => has.has(`${a},${b}`));
-  const chain: Cell[] = [];
-  const seen = new Set<string>();
-  for (let c: Cell | undefined = cells.find((k) => nbrs(k).length <= 1); c; ) {
-    seen.add(`${c[0]},${c[1]}`);
-    chain.push(c);
-    c = nbrs(c).find(([a, b]) => !seen.has(`${a},${b}`));
-  }
-  const seenAll = new Set(chain.map(([x, y]) => `${x},${y}`));
-  const bad =
-    cells.find((k) => nbrs(k).length > 2) ?? cells.find(([x, y]) => !seenAll.has(`${x},${y}`));
-  if (bad) throw new Error(`waterChain: cell ${bad.join(",")} is a branch or past a gap`);
-  return chain;
-}
+export { waterChain } from "./stream";
+
+import type { Content, Entity, EntityId, Scene, SceneInput, SquareEntry } from "./types";
 
 /** The ribbon cells of the ground layer: the whole chain, reflections only on island water. */
 export function ribbonEntities(_input: SceneInput, content: Content, on?: OnIsland): Entity[] {
@@ -47,7 +22,22 @@ export function ribbonEntities(_input: SceneInput, content: Content, on?: OnIsla
   const presets = Object.entries(content.effectsConfig())
     .flatMap(([id, p]) => (p.family === "water" && p.kind === "shimmer" ? [{ id, p }] : []))
     .sort((a, b) => a.p.radius - b.p.radius);
-  // Not waterChain: the ground generator proves the chain, a scene only lists its cells.
+  // a reflection glides `course` of a cell down the stream's centre line, every other one `margin` off it to a side
+  const { chain, centres, dirs } = streamCourse(water);
+  const { course, margin } = water.reflections;
+  const glide = new Map(
+    chain.map(([x, y], i) => {
+      const [cx, cy] = centres[i] as Point;
+      const [dx, dy] = dirs[i] as Point;
+      const side = (i % 2 === 0 ? 1 : -1) * margin;
+      const [sx, sy] = [cx - dy * side - (dx * course) / 2, cy + dx * side - (dy * course) / 2];
+      const r = (p: Point): Point => [round3(p[0]), round3(p[1])];
+      return [
+        `${x},${y}`,
+        [r(project([sx, sy])), r(project([sx + dx * course, sy + dy * course]))],
+      ];
+    }),
+  );
   return [...water.water, ...water.bridges, ...water.waterfalls].map(([x, y]) => {
     const ford = [
       [1, 0],
@@ -77,6 +67,7 @@ export function ribbonEntities(_input: SceneInput, content: Content, on?: OnIsla
                 kind: row.p.kind,
                 family: row.p.family,
                 at: [round3(pose.x + pose.w / 2), round3(pose.y + pose.h / 2)],
+                ...(glide.has(`${x},${y}`) ? { points: glide.get(`${x},${y}`) } : {}),
               },
             ]
           : [],

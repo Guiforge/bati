@@ -74,6 +74,7 @@ import { Ground } from "./layers/Ground";
 import { Objects } from "./layers/Objects";
 import { Focus, Glows, Overlay } from "./layers/Overlay";
 import { PaintedForest } from "./layers/PaintedForest";
+import { StreamGlints } from "./layers/StreamGlints";
 import { World } from "./layers/World";
 import { placeMoment } from "./runtime/moment";
 import { planPulse } from "./runtime/pulse";
@@ -639,6 +640,7 @@ export function VillageMap({
           camera={cam.camera}
           area={area}
         />
+        <StreamGlints scene={scene} t={t} light={light} />
         <Glows scene={scene} t={t} light={light} quietUntil={grown.quietUntil} />
       </>
     ),

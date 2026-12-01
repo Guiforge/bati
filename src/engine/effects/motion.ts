@@ -18,7 +18,15 @@ export type DiscLook = {
   flat?: number;
 };
 
-export type LightKind = "window" | "fire" | "crystal" | "beam" | "glyph" | "pool" | "blaze";
+export type LightKind =
+  | "window"
+  | "fire"
+  | "crystal"
+  | "beam"
+  | "glyph"
+  | "pool"
+  | "blaze"
+  | "hearth";
 /** All warm (G8L-19 judge, A10: cool dots read as UI beacons) but the glyph. A pool is firelight cast on the ground before a
  * hearth, wide and flat. Tokens name constants/rawColors.ts. */
 export const LIGHT_LOOKS: Record<LightKind, DiscLook> = {
@@ -31,6 +39,9 @@ export const LIGHT_LOOKS: Record<LightKind, DiscLook> = {
   pool: { size: 8, blur: 30, spread: 16, token: "isoLueur", flat: 0.42 },
   // a great fire's light thrown round it (G8L-19c: the mythic forge's tower lit nothing, the hall's torches): round, wide, soft
   blaze: { size: 2, blur: 64, spread: 30, token: "isoLueur" },
+  // a great hearth's light breathing on the paving round it, live over the baked pool and blaze (which never move):
+  // flat on the ground, wide and faint, so it reads as light rising and falling, never as a disc
+  hearth: { size: 4, blur: 70, spread: 34, token: "isoLueur", flat: 0.55 },
 };
 
 export type ParticleKind =
@@ -39,6 +50,7 @@ export type ParticleKind =
   | "embers"
   | "drops"
   | "falls"
+  | "spout"
   | "runes"
   | "star"
   | "magic"
@@ -110,11 +122,26 @@ export const PARTICLE_LOOKS: Record<ParticleKind, ParticleLook> = {
   falls: {
     blur: 2,
     spread: 0.5,
-    token: "isoEcumePale",
+    // pale blue, so it reads moving down a jet painted near white (G8 life pass: a pale disc vanished on it)
+    token: "isoEcumeVive",
+    len: 2.5,
     periodMs: 1250,
     rise: -22,
     drift: 0,
     grow: 1.3,
+    alpha: 0.6,
+    byNight: { token: "isoEcumePaleNuit", alpha: 0.6 },
+  },
+  // the same foam down a fountain's short jet: a third of a waterfall's drop, a little quicker
+  spout: {
+    blur: 1.6,
+    spread: 0.4,
+    token: "isoEcumeVive",
+    len: 1.6,
+    periodMs: 1000,
+    rise: -9,
+    drift: 0,
+    grow: 1.2,
     alpha: 0.6,
     byNight: { token: "isoEcumePaleNuit", alpha: 0.6 },
   },
@@ -254,10 +281,33 @@ export function lightAlpha(kind: string, t: number, seed: number): number {
   if (kind === "fire") return flame;
   if (kind === "pool") return 0.8 * flame;
   if (kind === "blaze") return 0.7 * flame;
+  // the fire's flicker softened, riding a slow breath (3.3 s): the plaza's light swells and settles
+  if (kind === "hearth") return 0.2 + 0.08 * w(3300, 1) + 0.12 * (flame - 0.72);
   // a crystal and a beam glint rarely and briefly, then rest dim
   if (kind === "crystal" || kind === "beam") return 0.35 + 0.6 * Math.max(0, w(4100, 1)) ** 8;
   if (kind === "glyph") return 0.65 + 0.22 * w(5300, 1) + 0.1 * w(1900, 2.3);
   return sum(LIGHT_RHYTHMS.window);
+}
+
+/** A stream reflection (the ribbon's shimmer): a pale, mostly blurred streak lying along the water, gliding downstream
+ * while it swells in and out. One loop of `periodMs` (it divides the 5 s cycle, so a rest pose is a frame). */
+export const REFLECTION_LOOK = {
+  periodMs: 2500,
+  /** The streak's thickness, dp: its length is water.json's `reflections.length`. */
+  size: 1.6,
+  blur: 4,
+  spread: 0,
+  day: { token: "isoCendreClaire", alpha: 0.5 },
+  night: { token: "isoEcumePaleNuit", alpha: 0.6 },
+} as const;
+
+/** A reflection group's share of its glide (`u`, 0 to 1) or its opacity at clock `t`: group `g` of `delays` starts
+ * that share of a loop late, so the stream never glints in step. */
+export function reflectionAt(t: number, g: number, delays: number, field: "u" | "alpha"): number {
+  "worklet";
+  const p = (t / REFLECTION_LOOK.periodMs + g / delays) % 1;
+  const u = p < 0 ? p + 1 : p;
+  return field === "u" ? u : Math.sin(Math.PI * u) ** 2;
 }
 
 export type ParticleField = "dx" | "dy" | "scale" | "alpha";
@@ -389,7 +439,7 @@ export function fieldDiscs(
   const first = Math.floor(rng() * 8);
   // a rising cluster stands half its climb tall; an in-place one is spread round its point
   const tall = rising ? look.rise / 2 : 3;
-  const wide = particle === "smoke" ? 3 : particle === "falls" ? 1.5 : 6;
+  const wide = particle === "smoke" ? 3 : particle === "falls" || particle === "spout" ? 1.5 : 6;
   return Array.from({ length: count }, (_, k) => ({
     dx: (rng() - 0.5) * 2 * wide,
     dy: rising ? (-k / Math.max(1, count)) * tall : (rng() - 0.5) * 2 * tall,

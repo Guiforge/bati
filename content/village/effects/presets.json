@@ -38,6 +38,13 @@
     "size": 2.2,
     "family": "water"
   },
+  "falls.spout": {
+    "kind": "particles",
+    "particle": "spout",
+    "count": 2,
+    "size": 1.8,
+    "family": "water"
+  },
   "fireflies": {
     "kind": "particles",
     "particle": "fireflies",
@@ -130,6 +137,14 @@
     "family": "smoke",
     "art": "fx.smoke.wood"
   },
+  "smoke.breath": {
+    "kind": "particles",
+    "particle": "smoke",
+    "count": 1,
+    "size": 9,
+    "family": "smoke",
+    "art": "fx.smoke.wood"
+  },
   "smoke.cottage": {
     "kind": "particles",
     "particle": "smoke",
@@ -151,6 +166,18 @@
     "count": 1,
     "size": 2.5,
     "family": "lights"
+  },
+  "light.hearth": {
+    "kind": "glow",
+    "light": "hearth",
+    "family": "fire"
+  },
+  "embers.fire": {
+    "kind": "particles",
+    "particle": "embers",
+    "count": 2,
+    "size": 2,
+    "family": "fire"
   },
   "light.pool": {
     "kind": "glow",

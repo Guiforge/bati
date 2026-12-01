@@ -107,6 +107,6 @@ export function resolveEffects(
   });
   // firelight (a fire's glow, its pool, a great fire's blaze) lies under the painted flames that cast it (A1: the level 1
   // campfire's glow drew over its flame, an orange disc by night)
-  const warm = (c: EffectCandidate) => /^light\.(fire|pool|blaze)$/.test(c.use);
+  const warm = (c: EffectCandidate) => /^light\.(fire|pool|blaze|hearth)$/.test(c.use);
   return [...lights.filter(warm), ...effects, ...lights.filter((c) => !warm(c))];
 }

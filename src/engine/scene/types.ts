@@ -58,7 +58,8 @@ export type EffectCandidate = {
   kind: EffectKind;
   family: string;
   at: Point;
-  /** A light group's every point, `at` first (G8L-19): one host draws them all. */
+  /** A light group's every point, `at` first (G8L-19): one host draws them all. A water reflection's glide: where it
+   * starts on the stream's centre line, then where it ends downstream. */
   points?: readonly Point[];
   /** A particle layer's discs (G8L-19): its host moves them as one. A rig's views (G8L-25). */
   count?: number;

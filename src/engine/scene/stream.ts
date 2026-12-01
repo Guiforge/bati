@@ -5,7 +5,6 @@ import type { Cell } from "../core/grid";
 import { type Point, project } from "../core/projection";
 import { rngFromKey } from "../core/rng";
 import type { Content } from "./types";
-import { waterChain } from "./water";
 
 export type Stream = {
   band: string;
@@ -17,6 +16,35 @@ export type Stream = {
     { d: string; fill: string; opacity: number; clip: boolean; stroke: null }[]
   >;
 };
+
+/** Water, bridge and waterfall cells as one chain, end to end (4-neighbours); throws on a gap or a branch. */
+export function waterChain(
+  water: Pick<ReturnType<Content["waterConfig"]>, "water" | "bridges" | "waterfalls">,
+): Cell[] {
+  const cells = [...water.water, ...water.bridges, ...water.waterfalls];
+  const has = new Set(cells.map(([x, y]) => `${x},${y}`));
+  const nbrs = ([x, y]: Cell): Cell[] =>
+    (
+      [
+        [x + 1, y],
+        [x - 1, y],
+        [x, y + 1],
+        [x, y - 1],
+      ] as const
+    ).filter(([a, b]) => has.has(`${a},${b}`));
+  const chain: Cell[] = [];
+  const seen = new Set<string>();
+  for (let c: Cell | undefined = cells.find((k) => nbrs(k).length <= 1); c; ) {
+    seen.add(`${c[0]},${c[1]}`);
+    chain.push(c);
+    c = nbrs(c).find(([a, b]) => !seen.has(`${a},${b}`));
+  }
+  const seenAll = new Set(chain.map(([x, y]) => `${x},${y}`));
+  const bad =
+    cells.find((k) => nbrs(k).length > 2) ?? cells.find(([x, y]) => !seenAll.has(`${x},${y}`));
+  if (bad) throw new Error(`waterChain: cell ${bad.join(",")} is a branch or past a gap`);
+  return chain;
+}
 
 const r1 = (n: number) => finite(Math.round(n * 10) / 10, "stream.r1");
 
@@ -59,30 +87,20 @@ function outline(line: readonly Point[], half: readonly number[]): Point[] {
   return [...sides.map(([l]) => l), ...sides.map(([, r]) => r).reverse()];
 }
 
-/**
- * The stream along the whole chain. `points` are the vertices of its widest bank, in map dp:
- * the bounds a ground tile must cover.
- */
-export function buildStream(water: ReturnType<Content["waterConfig"]>): {
-  stream: Stream;
-  points: Point[];
+/** The stream's centre line, one point per chain cell in grid units, with each cell's direction along the chain (the
+ * water's flow, chain order) and which cells are painted pieces (bridges, waterfalls). */
+export function streamCourse(water: ReturnType<Content["waterConfig"]>): {
+  chain: Cell[];
+  centres: Point[];
+  dirs: Point[];
+  fixed: boolean[];
 } {
   const chain: Cell[] = waterChain(water);
   const painted = new Set([...water.bridges, ...water.waterfalls].map(([x, y]) => `${x},${y}`));
-  const {
-    amplitude,
-    period,
-    half,
-    waver,
-    waverPeriod,
-    seed,
-    paintedHalf,
-    fade: FADE,
-  } = water.ribbon;
+  const { amplitude, period, seed, fade: FADE } = water.ribbon;
   const fixed = chain.map(([x, y]) => painted.has(`${x},${y}`));
   const [x0, y0] = chain[0] ?? [0, 0];
   const phase = 2 * Math.PI * rngFromKey(`${seed}:${x0},${y0}:70`)();
-  const phaseW = 2 * Math.PI * rngFromKey(`${seed}:${x0},${y0}:71`)();
   const dirs = chain.map((c, i): Point => {
     const a = chain[i - 1] ?? c;
     const b = chain[i + 1] ?? c;
@@ -96,6 +114,21 @@ export function buildStream(water: ReturnType<Content["waterConfig"]>): {
     const o = amplitude * Math.sin((2 * Math.PI * i) / period + phase) * fade(i);
     return [x + 0.5 - dy * o, y + 0.5 + dx * o];
   });
+  return { chain, centres, dirs, fixed };
+}
+
+/**
+ * The stream along the whole chain. `points` are the vertices of its widest bank, in map dp:
+ * the bounds a ground tile must cover.
+ */
+export function buildStream(water: ReturnType<Content["waterConfig"]>): {
+  stream: Stream;
+  points: Point[];
+} {
+  const { chain, centres, dirs, fixed } = streamCourse(water);
+  const { half, waver, waverPeriod, seed, paintedHalf } = water.ribbon;
+  const [x0, y0] = chain[0] ?? [0, 0];
+  const phaseW = 2 * Math.PI * rngFromKey(`${seed}:${x0},${y0}:71`)();
   const halves = chain.map((_, i) =>
     fixed[i] ? paintedHalf : half + waver * Math.sin((2 * Math.PI * i) / waverPeriod + phaseW),
   );

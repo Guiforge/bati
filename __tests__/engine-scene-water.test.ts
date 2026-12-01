@@ -97,7 +97,10 @@ describe("reflections", () => {
           use: c.use,
           kind: "shimmer",
           family: "water",
+          points: c.points,
         });
+        // a reflection glides from a start to an end down the stream
+        expect(c.points).toHaveLength(2);
       }
     }
   });

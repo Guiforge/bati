@@ -274,7 +274,9 @@ What to know before touching a migration or a formula:
 
 ## Releases
 
-Commit to main; the hooks and CI are the gate, not a review step. `npm run release` cuts a
+Work goes through a pull request. The ruleset on `main` requires the CI `check` and `secrets` jobs,
+so turn on auto-merge (`gh pr merge --auto --merge`) and move on: GitHub merges when green and
+never when red. Only `npm run release` pushes to `main` directly, through the admin bypass. It cuts a
 release; the `release` skill (`.claude/skills/release/SKILL.md`) covers changelogs, the tag
 workflow and F-Droid. The release keystore
 ([`plugins/withAndroidReleaseSigning.js`](plugins/withAndroidReleaseSigning.js)) is the one
@@ -302,12 +304,13 @@ Managed by [prek](https://github.com/j178/prek) via [`.pre-commit-config.yaml`](
   is: Play's length limits and the release notes of every listed language, which 2.12.0 found out
   about in the `play` job, after the tag.
   `licenses:check` runs when `package-lock.json` is staged.
-- **pre-push**: `npm test`.
+- **pre-push**: `npm run deadcode` (2 s). The jest suite is not a hook: CI runs it on every pull
+  request, and the ruleset makes that the gate. Run it by hand when a change needs it.
 
 - While working: `npm run test:quick` (`jest --onlyChanged`) runs only the suites that import an
   uncommitted file. A loop, never a gate: suites that read through `fs` are outside its graph, so
-  a `drizzle/*.sql` change finds 1 suite of the ~60 that migrate a database. The pre-push and CI
-  run everything, and splitting the suite into a daily and a heavy tier was weighed on
+  a `drizzle/*.sql` change finds 1 suite of the ~60 that migrate a database. CI
+  runs everything, and splitting the suite into a daily and a heavy tier was weighed on
   2026-11-19 and refused: the heavy suites are the data-safety and sync ones.
 - Run everything by hand: `npx prek run --all-files`
 - Skip once: `git commit --no-verify`

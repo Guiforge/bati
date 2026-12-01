@@ -21,7 +21,8 @@ function trial(i: number, animals: readonly Cell[] = []) {
   return { level, layout, island, costs: walkerCosts(content, level, island, animals) };
 }
 
-const plotCells = (): Set<string> => {
+/** Plot cells, the `passable` ones (a bridge carrying the road) apart: `passable` true lists those instead. */
+const plotCells = (passable = false): Set<string> => {
   const { layout } = content.mapAt(12);
   const out = new Set<string>();
   // every building of the content: the monument and the keep have a plot and no layout step (G8L-48, G8L-68)
@@ -29,8 +30,12 @@ const plotCells = (): Set<string> => {
     const p = layout.plots[id];
     const fp = content.footprints[id];
     if (!p || !fp) continue;
+    const open = new Set(
+      (content.passable[id] ?? []).map(([i, j]) => cellKey([p[0] + i, p[1] + j])),
+    );
     for (let x = p[0]; x < p[0] + fp[0]; x++)
-      for (let y = p[1]; y < p[1] + fp[1]; y++) out.add(cellKey([x, y]));
+      for (let y = p[1]; y < p[1] + fp[1]; y++)
+        if (open.has(cellKey([x, y])) === passable) out.add(cellKey([x, y]));
   }
   return out;
 };
@@ -147,6 +152,26 @@ describe("walkerCosts", () => {
         return getCell(costs, [x ?? 0, y ?? 0]) !== Number.POSITIVE_INFINITY;
       });
       expect([i, open]).toEqual([i, []]);
+    }
+  });
+
+  // option A: the high road's bridge stands on the grand route over the stream, and walkers keep crossing it
+  test("a building's passable cells keep their ground's price, built or not: the high road carries the grand route", () => {
+    const open = [...plotCells(true)];
+    expect(open.sort()).toEqual(["1,10", "2,10"]);
+    for (let i = 0; i < 12; i++) {
+      const { level, layout, costs } = trial(i);
+      const drawn = drawnAt(level);
+      const got = open.map((k) => {
+        const [x = 0, y = 0] = k.split(",").map(Number);
+        return getCell(costs, [x, y]);
+      });
+      const want = open.map((k) => {
+        const [x = 0, y = 0] = k.split(",").map(Number);
+        return groundCost(layout.ground[y - layout.origin]?.[x - layout.origin], drawn.has(k));
+      });
+      expect([i, got]).toEqual([i, want]);
+      expect(got.every(Number.isFinite)).toBe(true);
     }
   });
 

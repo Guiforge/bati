@@ -1,4 +1,5 @@
 // Water: stream ribbon, reflections, bridges, waterfalls (docs/architecture/engine/questions/G4-07.md).
+import { overlaps } from "../core/footprint";
 import type { Cell } from "../core/grid";
 import { type Point, project } from "../core/projection";
 import type { OnIsland } from "./fields";
@@ -76,11 +77,18 @@ export function ribbonEntities(_input: SceneInput, content: Content, on?: OnIsla
   });
 }
 
-/** The bridges and the waterfall pieces of the objects layer. */
-export function waterPieceEntities(input: SceneInput, content: Content, on?: OnIsland): Entity[] {
+/** The bridges and the waterfall pieces of the objects layer; a bridge piece gives way to a drawn building standing on its cell (the high road carries the route over it). */
+export function waterPieceEntities(
+  input: SceneInput,
+  content: Content,
+  on?: OnIsland,
+  buildings: readonly Entity[] = [],
+): Entity[] {
   const water = content.waterConfig();
   const art = water.pieces;
   const shown = (list: readonly Cell[]) => list.filter(([x, y]) => !on || on(x, y));
+  const covered = (corner: Cell) =>
+    buildings.some((b) => b.kind === "building" && overlaps(b.footprint, { corner, size: [1, 1] }));
   const piece = (
     kind: "bridge" | "water",
     configId: string,
@@ -100,7 +108,9 @@ export function waterPieceEntities(input: SceneInput, content: Content, on?: OnI
     traits: {},
   });
   return [
-    ...shown(water.bridges).map((c) => piece("bridge", "water.bridge", c, undefined, art.bridge)),
+    ...shown(water.bridges)
+      .filter((c) => !covered(c))
+      .map((c) => piece("bridge", "water.bridge", c, undefined, art.bridge)),
     ...shown(water.waterfalls).flatMap((c) =>
       (["edge", "fall"] as const).map((p) =>
         piece("water", "water.waterfall", c, p, art.waterfall[p]),

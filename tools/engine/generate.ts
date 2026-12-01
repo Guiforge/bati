@@ -573,11 +573,17 @@ export function generateConfigModule(): string {
   const bs = buildings();
   const eager = Object.fromEntries(shipped().map(([id, { images }]) => [id, { images }]));
   const footprints = Object.fromEntries(Object.entries(bs).map(([id, b]) => [id, b.footprint]));
+  // the footprint cells walkers cross (a bridge carrying the road), beside the footprints: the costs read them for
+  // every plot, built or not, without loading a building module
+  const passable = Object.fromEntries(
+    Object.entries(bs).flatMap(([id, b]) => (b.passable.length > 0 ? [[id, b.passable]] : [])),
+  );
   // The exports a scene reads at load carry a named type; the rest stay literals (the kinds live in kinds/).
   // Every ground art key is a kind now (G5-30, G5-32), served by kinds/, so config.ts carries only these.
   const typed: Record<string, [string, unknown]> = {
     buildings: ['Record<BuildingKey, Pick<BuildingContent, "images">>', eager],
     footprints: ["Record<BuildingKey, [number, number]>", footprints],
+    passable: ["Partial<Record<BuildingKey, readonly [number, number][]>>", passable],
   };
   const exports: [string, string][] = [
     ...Object.entries(typed).map(([k, [t, v]]): [string, string] => [

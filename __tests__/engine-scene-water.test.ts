@@ -20,6 +20,11 @@ const inputAt = (level: number): SceneInput => ({
   ...maxed,
   village: { ...maxed.village, villageLevel: level },
 });
+/** The same village with the high road not built: its bridge does not stand on the stream's (2, 10) piece. */
+const unbuiltRoad = (level: number): SceneInput => ({
+  ...inputAt(level),
+  drawn: { ...maxed.drawn, high_road: 0 },
+});
 const LEVELS = Array.from({ length: 12 }, (_, i) => i + 1);
 const key = ([x, y]: readonly number[]) => `${x},${y}`;
 const find = (list: readonly Entity[], id: string) => list.find((e) => e.id === id);
@@ -48,10 +53,8 @@ const ribbons = (level: number, c: Content = content) =>
 // G8L-33: composeScene drops the vector shimmer presets (parked.ts); the candidates are the part's own output
 const candidates = (level: number, c: Content = content) =>
   ribbonEntities(inputAt(level), c, islandOn(c, level));
-const pieces = (level: number, c: Content = content) =>
-  composeScene(inputAt(level), c).layers.objects.filter(
-    (e) => e.kind === "bridge" || e.kind === "water",
-  );
+const pieces = (level: number, c: Content = content, input = inputAt(level)) =>
+  composeScene(input, c).layers.objects.filter((e) => e.kind === "bridge" || e.kind === "water");
 
 describe("stream ribbon", () => {
   test("a ribbon segment lies on each cell of the whole chain at every level, in the ground layer", () => {
@@ -128,7 +131,7 @@ describe("reflections", () => {
 
 describe("bridges", () => {
   test("a bridge stands on each bridge cell of the island, in the objects layer", () => {
-    const list = pieces(12).filter((e) => e.kind === "bridge");
+    const list = pieces(12, content, unbuiltRoad(12)).filter((e) => e.kind === "bridge");
     expect(list.map((e) => e.id).sort()).toEqual(
       BRIDGES.map(([x, y]) => `bridge:water.bridge@${x},${y}`).sort(),
     );
@@ -141,8 +144,23 @@ describe("bridges", () => {
     expect(e.slot).toEqual([{ part: "body", visual: "bridge" }]);
   });
 
+  // option A: the high road's bridge carries the grand route over the stream at (1, 10)-(2, 10)
+  test("a drawn building standing on a bridge cell replaces its piece; unbuilt, the piece stays", () => {
+    const ids = (input: SceneInput) =>
+      pieces(12, content, input)
+        .filter((e) => e.kind === "bridge")
+        .map((e) => e.id)
+        .sort();
+    expect(ids(inputAt(12))).toEqual(["bridge:water.bridge@2,2"]);
+    expect(ids(unbuiltRoad(12))).toEqual(["bridge:water.bridge@2,10", "bridge:water.bridge@2,2"]);
+    const road = composeScene(inputAt(12), content).layers.objects.find(
+      (e) => e.id === "building:high_road",
+    );
+    expect(road?.footprint).toEqual({ corner: [1, 10], size: [2, 1] });
+  });
+
   test("a bridge lies on its cell's front corner, anchored like its painting", () => {
-    const e = find(pieces(12), "bridge:water.bridge@2,10");
+    const e = find(pieces(12, content, unbuiltRoad(12)), "bridge:water.bridge@2,10");
     assert(e);
     const art = content.waterConfig().pieces.bridge;
     const [fx, fy] = project([3, 11]);
@@ -155,9 +173,10 @@ describe("bridges", () => {
   });
 
   test("bridgeAt names the bridge under a cell, for a walker to sort onTop of", () => {
-    const scene = composeScene(inputAt(12), content);
+    const scene = composeScene(unbuiltRoad(12), content);
     expect(bridgeAt(scene, [2, 2])).toBe("bridge:water.bridge@2,2");
     expect(bridgeAt(scene, [2, 10])).toBe("bridge:water.bridge@2,10");
+    expect(bridgeAt(composeScene(inputAt(12), content), [2, 10])).toBeNull();
     expect(bridgeAt(scene, [3, 3])).toBeNull();
     expect(bridgeAt(scene, [2, 3])).toBeNull();
   });
@@ -167,7 +186,7 @@ describe("waterfall", () => {
   test("content has none today, so no water piece beyond the bridges", () => {
     expect(content.waterConfig().waterfalls).toEqual([]);
     expect(
-      pieces(12)
+      pieces(12, content, unbuiltRoad(12))
         .map((e) => e.id)
         .sort(),
     ).toEqual(BRIDGES.map(([x, y]) => `bridge:water.bridge@${x},${y}`).sort());

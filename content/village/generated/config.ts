@@ -2761,7 +2761,7 @@ export const footprints: Record<BuildingKey, [number, number]> = {
   forge: [2, 2],
   fountain: [2, 2],
   heroes_hall: [3, 3],
-  high_road: [1, 2],
+  high_road: [2, 1],
   keep: [1, 1],
   monument: [1, 1],
   observatory: [2, 2],
@@ -2772,6 +2772,12 @@ export const footprints: Record<BuildingKey, [number, number]> = {
   well: [1, 1],
   windmill: [2, 2],
   wizard_tower: [1, 1],
+};
+export const passable: Partial<Record<BuildingKey, readonly [number, number][]>> = {
+  high_road: [
+    [0, 0],
+    [1, 0],
+  ],
 };
 
 export type Ambiances = MapContent["ambiances"];

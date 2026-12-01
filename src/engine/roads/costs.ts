@@ -48,7 +48,23 @@ function detourHeart(grid: CostGrid, heart: readonly [number, number]): void {
 // shortcut: a price, not a wall, so the plaza stays connected and the square's own cells stay goals; upgrade to a wall if a walker still crosses it.
 const HEARTH_DETOUR = 18;
 
-/** Walker costs over the layout grid: roads.costs by ground (null = Infinity), a path cell not drawn at this level at the grass price (walkers keep to the roads they are seen on, G8L-10c), Infinity off the island and on plot footprints, built or not (legacy grilleCouts), when roads.closed lists "offIsland"/"plots"; rampart cells, the statue cell, the vocation object cells (content.vocationConfig().objects.cells) and `animals` always Infinity. */
+/** Every plot's footprint cells, built or not, but a building's `passable` ones (a bridge carrying the road). */
+function closedPlotCells(
+  content: Content,
+  layout: { plots: Record<string, readonly number[]> },
+): Cell[] {
+  return content.buildingIds.flatMap((id) => {
+    const [x = 0, y = 0] = layout.plots[id] ?? [];
+    const [w, d] = content.footprints[id];
+    const open = new Set((content.passable[id] ?? []).map(([i, j]) => `${i},${j}`));
+    const cells: Cell[] = [];
+    for (let i = 0; i < w; i++)
+      for (let j = 0; j < d; j++) if (!open.has(`${i},${j}`)) cells.push([x + i, y + j]);
+    return cells;
+  });
+}
+
+/** Walker costs over the layout grid: roads.costs by ground (null = Infinity), a path cell not drawn at this level at the grass price (walkers keep to the roads they are seen on, G8L-10c), Infinity off the island and on plot footprints but their `passable` cells, built or not (legacy grilleCouts), when roads.closed lists "offIsland"/"plots"; rampart cells, the statue cell, the vocation object cells (content.vocationConfig().objects.cells) and `animals` always Infinity. */
 export function walkerCosts(
   content: Content,
   villageLevel: number,
@@ -66,12 +82,7 @@ export function walkerCosts(
     setCell(grid, c, cost ?? Number.POSITIVE_INFINITY);
     if (roads.closed.includes("offIsland") && getCell(island, c) !== 1) closed(c);
   });
-  if (roads.closed.includes("plots"))
-    for (const id of content.buildingIds) {
-      const [x, y] = layout.plots[id];
-      const [w, d] = content.footprints[id];
-      for (let i = 0; i < w; i++) for (let j = 0; j < d; j++) closed([x + i, y + j]);
-    }
+  if (roads.closed.includes("plots")) for (const c of closedPlotCells(content, layout)) closed(c);
   for (const { footprint } of [
     ...rampartBlocks(content, villageLevel),
     ...squareBlocks(content, villageLevel),

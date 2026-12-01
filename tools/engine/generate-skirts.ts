@@ -55,8 +55,12 @@ export const YARD_LAY = { opacity: 1, back: [-1.05, -0.35], edge: 6, paint: [0.1
  * (its cast shadow and, by night, the ground's own firelight stay). The campfire's mythic brazier (rank 10 then, so levels 10
  * to 12) stood on a slab of bare earth that broke the cobbled ring at 10 and 11 and the flagstone ring at 12.
  */
+// The high road (option A) stands on the grand route over the stream: a yard of earth would cover the water and the road.
 // shortcut: a table read off the stills; derive it from a paving mask of the land paint if one is ever painted.
-export const YARD_PAVED: Readonly<Record<string, readonly string[]>> = { campfire: ["mythic"] };
+export const YARD_PAVED: Readonly<Record<string, readonly string[]>> = {
+  campfire: ["mythic"],
+  high_road: ["rough", "solid", "grand", "legendary", "mythic"],
+};
 const RENDER_DIR = path.join(ROOT, "tools/render");
 
 type Light = "day" | "night";

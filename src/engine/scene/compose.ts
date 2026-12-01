@@ -130,7 +130,7 @@ function parts(input: SceneInput, content: Content, options: ComposeOptions, t: 
     fields: t("ground", () => fieldEntities(input, content, on)),
     vocation: t("buildings", () => vocationEntities(input, content, on)),
     statue: statue ? [statue] : [],
-    water: t("ground", () => waterPieceEntities(input, content, on)),
+    water: t("ground", () => waterPieceEntities(input, content, on, buildings)),
     earned: t("buildings", () => earnedEntities(input, content, on)),
     walls: t("buildings", () => rampartEntities(input, content, buildings, on, options)),
     ribbons: t("ground", () => ribbonEntities(input, content, on).map(unparked)),

@@ -55,6 +55,7 @@
       "until": { "rank": 9 }
     }
   ],
+  "passable": [[0, 0], [1, 0]],
   "scale": 1.25,
   "stages": {
     "rough": { "anchor": [356, 1030], "production": false, "status": "judged", "visual": "rough" },

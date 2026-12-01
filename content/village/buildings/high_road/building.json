@@ -9,7 +9,7 @@
     { "at": "hand:sign_falls_mythic_0", "count": 4, "from": { "rank": 9 }, "use": "falls" },
     { "at": "hand:sign_falls_mythic_1", "count": 4, "from": { "rank": 9 }, "use": "falls" }
   ],
-  "footprint": [1, 2],
+  "footprint": [2, 1],
   "gag": {
     "beats": [
       {
@@ -66,7 +66,7 @@
       "status": "judged",
       "visual": "legendary"
     },
-    "mythic": { "anchor": [371, 680], "production": false, "status": "judged", "visual": "mythic" }
+    "mythic": { "anchor": [525, 680], "production": false, "status": "judged", "visual": "mythic" }
   },
   "teasers": [
     {

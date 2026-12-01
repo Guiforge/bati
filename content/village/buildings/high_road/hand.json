@@ -1,18 +1,18 @@
 {
-  "offsets": { "teaserAt": [-98, 0] },
+  "offsets": { "teaserAt": [98, 0] },
   "points": {
-    "anchor0": [580, 650],
-    "anchor1": [705, 300],
-    "anchor2": [500, 520],
-    "gagSlot": [170, 998],
-    "light0": [575, 355],
-    "light1": [645, 450],
-    "light2": [335, 515],
-    "light3": [385, 645],
-    "lit_grand_0": [320, 892],
-    "lit_legendary_0": [513, 817],
-    "sign_drops_pool_mythic": [520, 930],
-    "sign_falls_mythic_0": [436, 700],
-    "sign_falls_mythic_1": [594, 584]
+    "anchor0": [316, 650],
+    "anchor1": [191, 300],
+    "anchor2": [396, 520],
+    "gagSlot": [726, 998],
+    "light0": [321, 355],
+    "light1": [251, 450],
+    "light2": [561, 515],
+    "light3": [511, 645],
+    "lit_grand_0": [576, 892],
+    "lit_legendary_0": [383, 817],
+    "sign_drops_pool_mythic": [376, 930],
+    "sign_falls_mythic_0": [460, 700],
+    "sign_falls_mythic_1": [302, 584]
   }
 }

@@ -4,63 +4,63 @@ import type { StageShadow } from "../types";
 /** @public */
 export const shadows: Record<string, StageShadow> = {
   grand: {
-    path: "M123.84,84L171.84,108L219.84,84L171.84,60Z",
+    path: "M171.84,84L219.84,108L267.84,84L219.84,60Z",
     polygons: [
       [
-        [123.84, 84],
-        [171.84, 108],
-        [219.84, 84],
-        [171.84, 60],
+        [171.84, 84],
+        [219.84, 108],
+        [267.84, 84],
+        [219.84, 60],
       ],
     ],
-    tiles: ["ground:ground.raster@7,0", "ground:ground.raster@8,0"],
+    tiles: ["ground:ground.raster@8,0"],
   },
   legendary: {
-    path: "M123.84,84L171.84,108L219.84,84L171.84,60Z",
+    path: "M171.84,84L219.84,108L267.84,84L219.84,60Z",
     polygons: [
       [
-        [123.84, 84],
-        [171.84, 108],
-        [219.84, 84],
-        [171.84, 60],
+        [171.84, 84],
+        [219.84, 108],
+        [267.84, 84],
+        [219.84, 60],
       ],
     ],
-    tiles: ["ground:ground.raster@7,0", "ground:ground.raster@8,0"],
+    tiles: ["ground:ground.raster@8,0"],
   },
   mythic: {
-    path: "M123.84,84L171.84,108L215.84,82L171.84,60Z",
+    path: "M171.84,84L219.84,108L263.84,82L219.84,60Z",
     polygons: [
       [
-        [123.84, 84],
-        [171.84, 108],
-        [215.84, 82],
-        [171.84, 60],
+        [171.84, 84],
+        [219.84, 108],
+        [263.84, 82],
+        [219.84, 60],
       ],
     ],
-    tiles: ["ground:ground.raster@7,0", "ground:ground.raster@8,0"],
+    tiles: ["ground:ground.raster@8,0"],
   },
   rough: {
-    path: "M123.84,84L171.84,108L219.84,84L171.84,60Z",
+    path: "M171.84,84L219.84,108L267.84,84L219.84,60Z",
     polygons: [
       [
-        [123.84, 84],
-        [171.84, 108],
-        [219.84, 84],
-        [171.84, 60],
+        [171.84, 84],
+        [219.84, 108],
+        [267.84, 84],
+        [219.84, 60],
       ],
     ],
-    tiles: ["ground:ground.raster@7,0", "ground:ground.raster@8,0"],
+    tiles: ["ground:ground.raster@8,0"],
   },
   solid: {
-    path: "M123.84,84L171.84,108L219.84,84L171.84,60Z",
+    path: "M171.84,84L219.84,108L267.84,84L219.84,60Z",
     polygons: [
       [
-        [123.84, 84],
-        [171.84, 108],
-        [219.84, 84],
-        [171.84, 60],
+        [171.84, 84],
+        [219.84, 108],
+        [267.84, 84],
+        [219.84, 60],
       ],
     ],
-    tiles: ["ground:ground.raster@7,0", "ground:ground.raster@8,0"],
+    tiles: ["ground:ground.raster@8,0"],
   },
 };

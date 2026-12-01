@@ -16,7 +16,7 @@ const props = [
   "decor:bottes_de_foin_1@-2,5",
   "decor:bottes_de_foin_2@1,3",
   "decor:caisses_1@16,19",
-  "decor:caisses_2@6,9",
+  "decor:caisses_2@3,7",
   "decor:charrette_1@-8,1",
   "decor:charrette_1@18,22",
   "decor:chat_1@-2,6",
@@ -61,7 +61,7 @@ const props = [
   "decor:sacs_de_grain_2@5,11",
   "decor:sacs_de_grain_3@-2,6",
   "decor:tas_de_bois_2@4,11",
-  "decor:tonneaux_1@6,8",
+  "decor:tonneaux_1@3,8",
   "decor:tonneaux_3@-4,-7",
 ];
 

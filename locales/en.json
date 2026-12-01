@@ -339,8 +339,7 @@
     "editor_search": "Search",
     "editor_no_results": "No exercise matches that.",
     "editor_target": "Target",
-    "editor_remove": "Remove",
-    "editor_save": "Save quest",
+    "editor_remove": "Remove exercise {{n}}",
     "editor_incomplete_exercises": "Add at least one exercise.",
     "editor_incomplete_name": "Your quest needs a name.",
     "editor_delete": "Delete",
@@ -411,7 +410,14 @@
     "gps_off": "GPS: no",
     "gps_distance_note": "Without GPS, a distance goal cannot be measured.",
     "gps_allow_location": "Allow location",
-    "go_without_gps": "Go out without GPS"
+    "go_without_gps": "Go out without GPS",
+    "editor_exercise_up": "Move exercise {{n}} up",
+    "editor_exercise_down": "Move exercise {{n}} down",
+    "editor_delete_quest": "Delete this quest",
+    "editor_reorder": "Reorder",
+    "editor_reorder_label": "Reorder the exercises",
+    "editor_reorder_done_label": "Done reordering",
+    "editor_moved": "{{name}}, position {{n}} of {{total}}"
   },
   "adventures": {
     "editor_saved": "Adventure saved",
@@ -504,7 +510,6 @@
     "editor_balance_push_streak_other": "{{count}} steps in a row push without pulling. A pulling step between them rests the shoulders.",
     "editor_outings_no_hit": "Outings don't hit the boss. Add a strength session, or pick a route.",
     "editor_summary_boss": "Boss: {{name}}",
-    "editor_save": "Save",
     "editor_error": "The adventure could not be saved. Try again.",
     "editor_frozen": "A playthrough is under way. Its steps and its end stay as they are until you finish it or leave it, from the adventure's page.",
     "editor_retire": "Retire this adventure",
@@ -597,7 +602,6 @@
     "pattern_none": "Unset",
     "seconds_per_rep": "Seconds per rep",
     "seconds_per_rep_hint": "Used to estimate how long a quest takes.",
-    "save": "Save",
     "name_required": "Give the exercise a name.",
     "save_failed": "Could not save the exercise."
   },
@@ -1239,7 +1243,8 @@
     "drop_distance_title": "Remove the distance?",
     "drop_distance_body": "The leagues it gave the road go with it.",
     "drop_distance_confirm": "Remove",
-    "forget_body_by_hand": "The XP it earned goes with it, and it no longer counts for your flame or your oath. This cannot be undone."
+    "forget_body_by_hand": "The XP it earned goes with it, and it no longer counts for your flame or your oath. This cannot be undone.",
+    "left_next_unmet": "Another boss is still standing."
   },
   "achievements": {
     "progress": "{{unlocked}} / {{total}} unlocked",
@@ -1398,7 +1403,8 @@
     "on": "On",
     "off": "Off",
     "list_and": "{{a}} and {{b}}",
-    "file_received": "File received"
+    "file_received": "File received",
+    "save": "Save"
   },
   "splash": {
     "loading": "Building your village…"
@@ -1420,7 +1426,8 @@
     "share": "Share my creations",
     "share_hint": "One file with what you choose, photos included.",
     "import_failed": "The file could not be opened. Try again.",
-    "smith_greeting": "Everything gets forged here, even your monsters. Tell me what you need, I'll bring the fire."
+    "smith_greeting": "Everything gets forged here, even your monsters. Tell me what you need, I'll bring the fire.",
+    "exchanges": "Exchanges"
   },
   "village": {
     "iso": {
@@ -3261,7 +3268,6 @@
     "title_new": "New boss",
     "title_edit": "Edit boss",
     "saved": "Boss saved",
-    "save": "Save boss",
     "save_failed": "The boss could not be saved. Try again.",
     "name_missing": "Give your boss a name.",
     "monster": "Its monster",
@@ -3444,9 +3450,16 @@
     "history_question_body": "The sessions already in your journal go too, newest first. You can do it later from this screen.",
     "history_yes": "Yes, send them",
     "history_later": "Not now",
-    "failed_one": "{{count}} session refused by Health Connect",
-    "failed_other": "{{count}} sessions refused by Health Connect",
+    "failed_one": "{{count}} session refused by Health Connect. Bati tries again after its next update.",
+    "failed_other": "{{count}} sessions refused by Health Connect. Bati tries again after its next update.",
     "detail_sent": "Sent to Health Connect",
-    "detail_waiting": "Waiting to be sent to Health Connect"
+    "detail_waiting": "Waiting to be sent to Health Connect",
+    "install": "Install",
+    "install_hint": "Install or update Health Connect",
+    "sent_one": "{{count}} session in Health Connect",
+    "sent_other": "{{count}} sessions in Health Connect",
+    "status": "{{sent}}, {{waiting}}",
+    "sends_label": "What Bati sends",
+    "sends": "Each session's name, its start and end, and the reps or seconds of each movement. For walks, runs and rides, the distance, and the route if you allow it. A session you write down afterwards stays in Bati. No calories or heart rate: Bati knows neither your weight nor your pulse."
   }
 }

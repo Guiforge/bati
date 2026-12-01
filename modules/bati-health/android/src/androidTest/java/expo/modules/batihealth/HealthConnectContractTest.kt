@@ -5,6 +5,7 @@ import androidx.health.connect.client.records.DistanceRecord
 import androidx.health.connect.client.records.ExerciseRouteResult
 import androidx.health.connect.client.records.ExerciseSessionRecord
 import androidx.health.connect.client.records.Record
+import androidx.health.connect.client.records.metadata.Metadata
 import androidx.health.connect.client.request.ReadRecordsRequest
 import androidx.health.connect.client.time.TimeRangeFilter
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -176,6 +177,23 @@ class HealthConnectContractTest {
       upsert(record(version = 2, outing = true, meters = null))
       assertEquals(1, held(ExerciseSessionRecord::class, id).size)
       assertTrue(held(DistanceRecord::class, "$id-distance").isEmpty())
+    }
+
+  @Test
+  fun aTypedDistanceIsAManualEntry_evenOverAMeasuredOne() =
+    runBlocking {
+      upsert(record(version = 0, outing = true, meters = 5120.0))
+      assertEquals(
+        Metadata.RECORDING_METHOD_ACTIVELY_RECORDED,
+        held(DistanceRecord::class, "$id-distance").single().metadata.recordingMethod,
+      )
+
+      upsert(
+        record(version = 1, outing = true, meters = 5300.0).apply { getJSONObject("distance").put("manual", true) },
+      )
+      val distance = held(DistanceRecord::class, "$id-distance").single()
+      assertEquals(5300.0, distance.distance.inMeters, 0.01)
+      assertEquals(Metadata.RECORDING_METHOD_MANUAL_ENTRY, distance.metadata.recordingMethod)
     }
 
   @Test

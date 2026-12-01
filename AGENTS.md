@@ -200,10 +200,11 @@ outlived it.
   map whose every entry was `null`. `__tests__/android-permissions.test.ts` fails on any
   permission not justified, blocked, or stripped. It is a ratchet: write the justification, never
   widen the list to make a build pass. It also has a blind spot worth knowing: it reads
-  *dependency* manifests, and a config plugin writes permissions no manifest declares. `expo-audio`
-  is back for the session countdown beeps, and none of what got it thrown out came with it —
-  because its `app.json` entry passes options instead of being a bare string, which the fourth
-  test in that file is the only thing holding in place.
+  *dependency* manifests, and a config plugin writes permissions no manifest declares. Code is
+  blinder still: `expo-audio` came back for the countdown beeps with every permission switched
+  off, and still built a MediaSession per player, which took the hero's headset buttons away
+  from their music. The beeps are a SoundPool in `modules/bati-beeps` now, and the fourth test in
+  that file keeps audio libraries out of the dependencies.
 - **The platform tells you what it deprecated once, in a console, after you shipped.** The Play
   Console reported both a deprecated edge-to-edge parameter and an orientation restriction, and
   both were generated XML nobody in this repo had written: `expo prebuild` puts
@@ -273,7 +274,9 @@ What to know before touching a migration or a formula:
 
 ## Releases
 
-Commit to main; the hooks and CI are the gate, not a review step. `npm run release` cuts a
+Work goes through a pull request. The ruleset on `main` requires the CI `check` and `secrets` jobs,
+so turn on auto-merge (`gh pr merge --auto --merge`) and move on: GitHub merges when green and
+never when red. Only `npm run release` pushes to `main` directly, through the admin bypass. It cuts a
 release; the `release` skill (`.claude/skills/release/SKILL.md`) covers changelogs, the tag
 workflow and F-Droid. The release keystore
 ([`plugins/withAndroidReleaseSigning.js`](plugins/withAndroidReleaseSigning.js)) is the one
@@ -301,15 +304,13 @@ Managed by [prek](https://github.com/j178/prek) via [`.pre-commit-config.yaml`](
   is: Play's length limits and the release notes of every listed language, which 2.12.0 found out
   about in the `play` job, after the tag.
   `licenses:check` runs when `package-lock.json` is staged.
-- **pre-push**: `npm run test:changed`, the suites jest links to files changed since the
-  branch's upstream (`origin/main` when it has none). CI runs the whole suite. Jest's graph only follows imports, so a change to a
-  `.sql` migration or a locale JSON can skip the suite that reads it: run `npm test` (or
-  `npm run test:fast`, 8 workers instead of 4, when nothing else is running) before trusting it.
+- **pre-push**: `npm run deadcode` (2 s). The jest suite is not a hook: CI runs it on every pull
+  request, and the ruleset makes that the gate. Run it by hand when a change needs it.
 
 - While working: `npm run test:quick` (`jest --onlyChanged`) runs only the suites that import an
   uncommitted file. A loop, never a gate: suites that read through `fs` are outside its graph, so
-  a `drizzle/*.sql` change finds 1 suite of the ~60 that migrate a database. The pre-push and CI
-  run everything, and splitting the suite into a daily and a heavy tier was weighed on
+  a `drizzle/*.sql` change finds 1 suite of the ~60 that migrate a database. CI
+  runs everything, and splitting the suite into a daily and a heavy tier was weighed on
   2026-11-19 and refused: the heavy suites are the data-safety and sync ones.
 - Run everything by hand: `npx prek run --all-files`
 - Skip once: `git commit --no-verify`

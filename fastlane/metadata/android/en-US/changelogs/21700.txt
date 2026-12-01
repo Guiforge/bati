@@ -1,0 +1,6 @@
+- Victory: the evening's best moment, set against your own past sessions.
+- Each exercise shows your progress over 12 sessions, and one list gathers all your records.
+- Create a quest or a movement from the picker without leaving the editor. A reorder mode moves the exercises.
+- A boss stays hidden until you meet it.
+- A GPS outing that loses the signal in a tunnel still counts that time.
+- Countdown beeps leave your headset buttons to your music.

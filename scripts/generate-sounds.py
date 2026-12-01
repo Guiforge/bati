@@ -20,7 +20,7 @@ from pathlib import Path
 # 22.05 kHz is twice the highest partial these tones have. Doubling it doubles the file for
 # frequencies that are not in the signal.
 RATE = 22050
-OUT = Path(__file__).resolve().parents[1] / "assets" / "sounds"
+OUT = Path(__file__).resolve().parents[1] / "modules" / "bati-beeps" / "android" / "src" / "main" / "res" / "raw"
 
 # A sine that starts and stops at a non-zero sample clicks — the discontinuity is broadband and
 # louder than the tone. Five milliseconds of fade at each end is inaudible and removes it.
@@ -63,11 +63,11 @@ def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     # A short, dry tick for 3-2-1, and a longer one a fifth above it for the zero. The interval
     # is what carries "this one is different" when the phone is in a pocket.
-    tone(OUT / "tick.wav", 880, 70)
-    tone(OUT / "go.wav", 1320, 250)
+    tone(OUT / "beep_tick.wav", 880, 70)
+    tone(OUT / "beep_go.wav", 1320, 250)
     # Halfway through a per-side hold: change sides. Two short beeps at the zero's pitch, so it
     # reads as "not the end" against the single long one that does end the set.
-    notes(OUT / "switch.wav", [(1320, 90), (0, 70), (1320, 90)])
+    notes(OUT / "beep_switch.wav", [(1320, 90), (0, 70), (1320, 90)])
 
 
 if __name__ == "__main__":

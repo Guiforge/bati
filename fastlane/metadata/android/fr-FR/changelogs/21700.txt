@@ -1,0 +1,6 @@
+- Victoire : le moment fort de la soirée, mis face à tes séances passées.
+- Chaque exercice montre ta progression sur 12 séances, et une liste réunit tous tes records.
+- Crée une quête ou un mouvement depuis le sélecteur, sans quitter l'éditeur. Un mode réordonne les exercices.
+- Un boss reste caché tant que tu ne l'as pas rencontré.
+- Une sortie GPS qui perd le signal dans un tunnel compte quand même ce temps.
+- Les bips du compte à rebours laissent les boutons de ton casque à ta musique.

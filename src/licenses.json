@@ -3898,7 +3898,7 @@
     },
     {
       "name": "cross-spawn",
-      "version": "7.0.6",
+      "version": "7.1.2",
       "license": "MIT",
       "notices": [
         { "copyright": ["Copyright (c) 2018 Made With MOXY Lda <hello@moxy.studio>"], "text": 35 }
@@ -4292,14 +4292,6 @@
     {
       "name": "expo-asset",
       "version": "58.0.21",
-      "license": "MIT",
-      "notices": [
-        { "copyright": ["Copyright (c) 2015-present 650 Industries, Inc. (aka Expo)"], "text": 2 }
-      ]
-    },
-    {
-      "name": "expo-audio",
-      "version": "58.0.12",
       "license": "MIT",
       "notices": [
         { "copyright": ["Copyright (c) 2015-present 650 Industries, Inc. (aka Expo)"], "text": 2 }

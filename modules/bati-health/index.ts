@@ -26,6 +26,16 @@ const native = requireOptionalNativeModule<BatiHealthNativeModule>("BatiHealth")
 
 /** `HealthConnectClient.SDK_AVAILABLE`. 2, a provider to install or update, is unavailable too. */
 const SDK_AVAILABLE = 3;
+/**
+ * `SDK_UNAVAILABLE_PROVIDER_UPDATE_REQUIRED`: Android 9 to 13, where Health Connect is an app of its
+ * own, and it is missing, too old or disabled. Android 14 and later have it built in.
+ */
+const SDK_PROVIDER_UPDATE_REQUIRED = 2;
+
+/** Health Connect could be here after an install or an update from the store. */
+export function healthConnectNeedsProvider(): boolean {
+  return native?.sdkStatus() === SDK_PROVIDER_UPDATE_REQUIRED;
+}
 
 /**
  * How long Health Connect has to put its screen up. It answers without one once the hero has

@@ -9,6 +9,7 @@ import {
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import {
+  AccessibilityInfo,
   Keyboard,
   KeyboardAvoidingView,
   Platform,
@@ -19,7 +20,6 @@ import {
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Separator, Text, XStack, YStack } from "tamagui";
 import { AppButton, AppIconButton } from "@/components/common/AppButton";
-import { Button } from "@/components/common/Button";
 import { Card } from "@/components/common/Card";
 import { Chip } from "@/components/common/Chip";
 import { ConfirmDialog } from "@/components/common/ConfirmDialog";
@@ -29,7 +29,7 @@ import { StatusBand } from "@/components/common/StatusBand";
 import { Stepper } from "@/components/common/Stepper";
 import { useToast } from "@/components/common/Toast";
 import { leavesWithoutAsking, useTabLeaveGuard } from "@/components/common/useTabLeaveGuard";
-import { ChevronLeft, Plus, Trash2, X } from "@/components/icons";
+import { ChevronDown, ChevronLeft, ChevronUp, Plus, X } from "@/components/icons";
 import { ExercisePickerSheet } from "@/components/quests/ExercisePickerSheet";
 import { getExerciseThumb, getQuestAsset, QUEST_ASSETS } from "@/constants/assetMap";
 import {
@@ -145,6 +145,10 @@ export function QuestEditor({ returnOnSave = false }: { returnOnSave?: boolean }
   const [picked, setPicked] = useState<PickedExercise[]>([]);
   const [imagePath, setImagePath] = useState(NO_COVER);
   const [pickerOpen, setPickerOpen] = useState(false);
+  // The order is set in its own mode: the cards fold to one line each, with up and down and
+  // nothing that deletes. Arrows on every full card cost 57 dp a card and sat 3 dp from remove.
+  const [reorderMode, setReorderMode] = useState(false);
+  const reordering = reorderMode && picked.length >= 2;
   const [busy, setBusy] = useState(false);
   const [dialog, setDialog] = useState<DialogState | null>(null);
   // Set by a save that found the name empty: the field goes red until the hero types.
@@ -358,6 +362,21 @@ export function QuestEditor({ returnOnSave = false }: { returnOnSave?: boolean }
     setPicked((prev) => prev.filter((p) => p.uid !== uid));
   }, []);
 
+  // The order is the session's order: `setQuestExercises` writes `sortOrder` from this array.
+  // By uid, read inside the updater: two quick taps before a render must move twice, not undo.
+  const moveExercise = (uid: number, direction: -1 | 1) =>
+    setPicked((prev) => {
+      const index = prev.findIndex((p) => p.uid === uid);
+      const to = index + direction;
+      const a = prev[index];
+      const b = prev[to];
+      if (!a || !b) return prev;
+      const next = [...prev];
+      next[index] = b;
+      next[to] = a;
+      return next;
+    });
+
   const patchExercise = useCallback((uid: number, patch: Partial<PickedExercise>) => {
     setPicked((prev) => prev.map((p) => (p.uid === uid ? { ...p, ...patch } : p)));
   }, []);
@@ -541,17 +560,6 @@ export function QuestEditor({ returnOnSave = false }: { returnOnSave?: boolean }
                   {questId == null ? t("quests.editor_new_title") : t("quests.editor_edit_title")}
                 </Text>
               </XStack>
-
-              {questId != null ? (
-                <AppIconButton
-                  onPress={confirmDelete}
-                  disabled={busy}
-                  accessibilityRole="button"
-                  accessibilityLabel={t("quests.editor_delete")}
-                >
-                  <Trash2 size={20} color="danger" strokeWidth={2.5} />
-                </AppIconButton>
-              ) : null}
             </XStack>
 
             {/* The cover leads, as it does in the movement editor: a quest is a card in a gallery
@@ -652,70 +660,92 @@ export function QuestEditor({ returnOnSave = false }: { returnOnSave?: boolean }
               </YStack>
             </Card>
 
-            <Text fontWeight="700" fontSize={18} color="text">
-              {t("quests.exercises_list")}
-            </Text>
+            <XStack minH={44} items="center" justify="space-between" gap="3">
+              <Text flex={1} minW={0} fontWeight="700" fontSize={18} color="text">
+                {t("quests.exercises_list")}
+              </Text>
+              <ReorderSwitch
+                count={picked.length}
+                on={reordering}
+                onToggle={() => setReorderMode(!reordering)}
+              />
+            </XStack>
 
-            {picked.map((p, i) => {
-              const exercise = exercisesById[p.exerciseId];
-              if (!exercise) return null;
+            {reordering ? (
+              <ReorderList
+                // The same rows the cards draw: a movement the list cannot name is skipped there too.
+                rows={picked.flatMap((p) => {
+                  const exercise = exercisesById[p.exerciseId];
+                  return exercise ? [{ uid: p.uid, name: exerciseName(exercise) }] : [];
+                })}
+                onMove={moveExercise}
+              />
+            ) : (
+              picked.map((p, i) => {
+                const exercise = exercisesById[p.exerciseId];
+                if (!exercise) return null;
 
-              return (
-                <Card key={p.uid}>
-                  <YStack gap="3">
-                    <XStack items="center" gap="3">
-                      <YStack width={48} height={48} rounded="4" overflow="hidden" bg="background">
-                        <Image
-                          source={assetByExerciseId.get(exercise.id)}
-                          style={{ width: "100%", height: "100%" }}
-                          contentFit="cover"
-                          transition={0}
+                return (
+                  <Card key={p.uid}>
+                    <YStack gap="3">
+                      <XStack items="center" gap="3">
+                        <YStack
+                          width={48}
+                          height={48}
+                          rounded="4"
+                          overflow="hidden"
+                          bg="background"
+                        >
+                          <Image
+                            source={assetByExerciseId.get(exercise.id)}
+                            style={{ width: "100%", height: "100%" }}
+                            contentFit="cover"
+                            transition={0}
+                          />
+                        </YStack>
+                        <Text flex={1} fontWeight="700" fontSize={16} color="text">
+                          {i + 1}. {exerciseName(exercise)}
+                        </Text>
+                        <AppIconButton
+                          onPress={() => removeExercise(p.uid)}
+                          accessibilityRole="button"
+                          accessibilityLabel={t("quests.editor_remove", { n: i + 1 })}
+                        >
+                          <X size={18} color="text" />
+                        </AppIconButton>
+                      </XStack>
+
+                      <XStack gap="2">
+                        <Chip
+                          label={t("quests.config_reps")}
+                          tone={p.type === "reps" ? "primary" : "default"}
+                          onPress={() =>
+                            patchExercise(p.uid, { type: "reps", value: DEFAULT_TARGET_VALUE.reps })
+                          }
                         />
-                      </YStack>
-                      <Text flex={1} fontWeight="700" fontSize={16} color="text">
-                        {i + 1}. {exerciseName(exercise)}
-                      </Text>
-                      <Button
-                        size="2"
-                        circular
-                        hitSlop={12}
-                        icon={<X size={14} />}
-                        accessibilityRole="button"
-                        accessibilityLabel={t("quests.editor_remove")}
-                        onPress={() => removeExercise(p.uid)}
-                      />
-                    </XStack>
+                        <Chip
+                          label={t("quests.config_seconds")}
+                          tone={p.type === "time" ? "primary" : "default"}
+                          onPress={() =>
+                            patchExercise(p.uid, { type: "time", value: DEFAULT_TARGET_VALUE.time })
+                          }
+                        />
+                      </XStack>
 
-                    <XStack gap="2">
-                      <Chip
-                        label={t("quests.config_reps")}
-                        tone={p.type === "reps" ? "primary" : "default"}
-                        onPress={() =>
-                          patchExercise(p.uid, { type: "reps", value: DEFAULT_TARGET_VALUE.reps })
-                        }
+                      <Stepper
+                        label={t("quests.editor_target")}
+                        value={p.value}
+                        min={targetRangeFor(p.type, exercise?.style).min}
+                        max={targetRangeFor(p.type, exercise?.style).max}
+                        step={p.type === "time" ? REST_STEP : 1}
+                        suffix={p.type === "time" ? SECONDS_SUFFIX[language] : ""}
+                        onChange={(value) => patchExercise(p.uid, { value })}
                       />
-                      <Chip
-                        label={t("quests.config_seconds")}
-                        tone={p.type === "time" ? "primary" : "default"}
-                        onPress={() =>
-                          patchExercise(p.uid, { type: "time", value: DEFAULT_TARGET_VALUE.time })
-                        }
-                      />
-                    </XStack>
-
-                    <Stepper
-                      label={t("quests.editor_target")}
-                      value={p.value}
-                      min={targetRangeFor(p.type, exercise?.style).min}
-                      max={targetRangeFor(p.type, exercise?.style).max}
-                      step={p.type === "time" ? REST_STEP : 1}
-                      suffix={p.type === "time" ? SECONDS_SUFFIX[language] : ""}
-                      onChange={(value) => patchExercise(p.uid, { value })}
-                    />
-                  </YStack>
-                </Card>
-              );
-            })}
+                    </YStack>
+                  </Card>
+                );
+              })
+            )}
 
             {/* The trigger lives here, not in the sheet: its label names *this* screen's action,
               and substitution opens the same sheet from a row with a different one. */}
@@ -735,6 +765,22 @@ export function QuestEditor({ returnOnSave = false }: { returnOnSave?: boolean }
                 color="error"
               >
                 {t("quests.editor_incomplete_exercises")}
+              </Text>
+            ) : null}
+
+            {/* At the end of the form, in red, as in the boss editor: the header held a bin icon
+              beside the title, the one control there a stray tap could cost a quest. */}
+            {questId != null ? (
+              <Text
+                testID="quest-delete"
+                onPress={busy ? undefined : confirmDelete}
+                minH={44}
+                color="error"
+                fontWeight="700"
+                accessibilityRole="button"
+                accessibilityState={{ disabled: busy }}
+              >
+                {t("quests.editor_delete_quest")}
               </Text>
             ) : null}
 
@@ -779,7 +825,7 @@ export function QuestEditor({ returnOnSave = false }: { returnOnSave?: boolean }
           borderColor="borderStrong"
         >
           <AppButton testID="quest-save" height={56} disabled={busy} onPress={save}>
-            {t("quests.editor_save")}
+            {t("common.save")}
           </AppButton>
         </YStack>
       </KeyboardAvoidingView>
@@ -803,4 +849,93 @@ export function QuestEditor({ returnOnSave = false }: { returnOnSave?: boolean }
 
 export default function QuestEditorRoute() {
   return <QuestEditor />;
+}
+
+/** The switch beside "Exercises": into the reorder mode, and out of it. */
+function ReorderSwitch({
+  count,
+  on,
+  onToggle,
+}: {
+  count: number;
+  on: boolean;
+  onToggle: () => void;
+}) {
+  const { t } = useTranslation();
+  // Below two movements there is no order to set.
+  if (count < 2) return null;
+  return (
+    <XStack
+      testID="quest-reorder"
+      minH={44}
+      items="center"
+      opacity="press:0.7"
+      onPress={onToggle}
+      accessibilityRole="button"
+      accessibilityLabel={
+        on ? t("quests.editor_reorder_done_label") : t("quests.editor_reorder_label")
+      }
+    >
+      <Text fontSize={15} fontWeight="600" color="primaryText">
+        {on ? t("common.done") : t("quests.editor_reorder")}
+      </Text>
+    </XStack>
+  );
+}
+
+/**
+ * The reorder mode: one line per movement, up and down 18 dp apart so their touch areas (8 dp of
+ * hitSlop each) never meet, and nothing that deletes. Focus stays on the pressed button, which then
+ * names another movement, so each move is said aloud with where it went: read from the list once it
+ * has rendered, so two quick taps announce where the movement really landed.
+ */
+function ReorderList({
+  rows,
+  onMove,
+}: {
+  rows: { uid: number; name: string }[];
+  onMove: (uid: number, direction: -1 | 1) => void;
+}) {
+  const { t } = useTranslation();
+  const [moved, setMoved] = useState<number | null>(null);
+  useEffect(() => {
+    if (moved === null) return;
+    const at = rows.findIndex((r) => r.uid === moved);
+    const row = rows[at];
+    if (row) {
+      AccessibilityInfo.announceForAccessibility(
+        t("quests.editor_moved", { name: row.name, n: at + 1, total: rows.length }),
+      );
+    }
+    setMoved(null);
+  }, [moved, rows, t]);
+  const move = (uid: number, direction: -1 | 1) => {
+    onMove(uid, direction);
+    setMoved(uid);
+  };
+  return rows.map((row, i) => (
+    <Card key={row.uid} testID={`quest-reorder-row-${i}`} p="3">
+      <XStack items="center" gap="4">
+        <Text flex={1} minW={0} fontWeight="700" fontSize={16} color="text" numberOfLines={2}>
+          {i + 1}. {row.name}
+        </Text>
+        <AppIconButton
+          disabled={i === 0}
+          onPress={() => move(row.uid, -1)}
+          accessibilityRole="button"
+          accessibilityLabel={t("quests.editor_exercise_up", { n: i + 1 })}
+        >
+          <ChevronUp size={18} color="text" />
+        </AppIconButton>
+        <AppIconButton
+          disabled={i === rows.length - 1}
+          onPress={() => move(row.uid, 1)}
+          accessibilityRole="button"
+          accessibilityLabel={t("quests.editor_exercise_down", { n: i + 1 })}
+        >
+          <ChevronDown size={18} color="text" />
+        </AppIconButton>
+      </XStack>
+    </Card>
+  ));
 }

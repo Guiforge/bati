@@ -97,32 +97,7 @@ export function VillagerSays({
       gap="2"
       items="flex-start"
     >
-      {/* The face, not the figure: at this size a full body is a smudge. It sits in an ink
-          medallion, top-aligned with the bubble, so the tail points at its centre. */}
-      <YStack
-        testID="villager-medallion"
-        width={48}
-        height={48}
-        rounded={24}
-        bg="bgDark"
-        borderWidth={1.5}
-        borderColor="borderStrong"
-        items="center"
-        justify="center"
-      >
-        {/* Head and shoulders: the art is drawn larger than the circle and moved so the square
-            `VILLAGER_FACES` measured around the head fills it. The whole half figure made a 13 dp
-            face nobody could read (villager audit, 2026-10-06). */}
-        <YStack width={FACE} height={FACE} rounded={FACE / 2} overflow="hidden">
-          <Image
-            testID="villager-face"
-            source={getVillagerAsset(villager, pose)}
-            style={faceStyle(VILLAGER_FACES[villager][pose])}
-            accessibilityElementsHidden
-            importantForAccessibility="no-hide-descendants"
-          />
-        </YStack>
-      </YStack>
+      <VillagerMedallion villager={villager} pose={pose} />
       {/* A parchment bubble beside the medallion, in the banner and in the flow alike. Its tail
           sits in the gap beside the medallion (overlapping it by 1 dp) and points at the face, so
           the slot's overflow never clips it. */}
@@ -164,5 +139,46 @@ export function VillagerSays({
         </Paragraph>
       </YStack>
     </XStack>
+  );
+}
+
+/**
+ * The villager's face in its ink medallion, the one `VillagerSays` puts beside its bubble. Alone,
+ * it is a villager present without speaking: the Forge's smith once the hero has made something.
+ */
+export function VillagerMedallion({
+  villager,
+  pose,
+}: {
+  villager: VillagerId;
+  pose: VillagerPose;
+}) {
+  // The face, not the figure: at this size a full body is a smudge. It sits in an ink medallion,
+  // top-aligned with a bubble beside it, so the tail points at its centre.
+  return (
+    <YStack
+      testID="villager-medallion"
+      width={48}
+      height={48}
+      rounded={24}
+      bg="bgDark"
+      borderWidth={1.5}
+      borderColor="borderStrong"
+      items="center"
+      justify="center"
+    >
+      {/* Head and shoulders: the art is drawn larger than the circle and moved so the square
+          `VILLAGER_FACES` measured around the head fills it. The whole half figure made a 13 dp
+          face nobody could read (villager audit, 2026-10-06). */}
+      <YStack width={FACE} height={FACE} rounded={FACE / 2} overflow="hidden">
+        <Image
+          testID="villager-face"
+          source={getVillagerAsset(villager, pose)}
+          style={faceStyle(VILLAGER_FACES[villager][pose])}
+          accessibilityElementsHidden
+          importantForAccessibility="no-hide-descendants"
+        />
+      </YStack>
+    </YStack>
   );
 }

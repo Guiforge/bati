@@ -221,7 +221,6 @@
     "editor_balance_push_streak_other": "{{count}} étapes de suite poussent sans tirer. Une étape de tirage entre elles repose les épaules.",
     "editor_outings_no_hit": "Les sorties ne frappent pas le boss. Ajoute une séance de force, ou choisis une route.",
     "editor_summary_boss": "Boss : {{name}}",
-    "editor_save": "Enregistrer",
     "editor_error": "L'aventure n'a pas pu être enregistrée. Réessaie.",
     "editor_frozen": "Une partie est en cours. Ses étapes et sa fin restent telles quelles jusqu'à ce que tu la finisses ou la laisses, depuis la page de l'aventure.",
     "editor_retire": "Retirer cette aventure",
@@ -384,7 +383,8 @@
     "retry": "Réessayer",
     "saving": "Enregistrement…",
     "list_and": "{{a}} et {{b}}",
-    "file_received": "Fichier reçu"
+    "file_received": "Fichier reçu",
+    "save": "Enregistrer"
   },
   "credits": {
     "attribution_example": "Exemple d'attribution (depuis game-icons.net) : \"Icons made by {author}. Available on https://game-icons.net\".",
@@ -469,7 +469,6 @@
     "pattern_none": "Non défini",
     "seconds_per_rep": "Secondes par répétition",
     "seconds_per_rep_hint": "Sert à estimer la durée d'une quête.",
-    "save": "Enregistrer",
     "name_required": "Donne un nom à cet exercice.",
     "save_failed": "Impossible d'enregistrer l'exercice."
   },
@@ -901,7 +900,8 @@
     "drop_distance_title": "Retirer la distance ?",
     "drop_distance_body": "Les lieues qu'elle a données à la route repartent avec elle.",
     "drop_distance_confirm": "Retirer",
-    "forget_body_by_hand": "L'XP qu'elle t'a rapporté repart avec elle, et elle ne compte plus pour ta flamme ni pour ton serment. C'est irréversible."
+    "forget_body_by_hand": "L'XP qu'elle t'a rapporté repart avec elle, et elle ne compte plus pour ta flamme ni pour ton serment. C'est irréversible.",
+    "left_next_unmet": "Un autre boss tient encore debout."
   },
   "language": "Langue",
   "light": "Clair",
@@ -984,8 +984,7 @@
     "editor_name": "Nom",
     "editor_name_placeholder": "Forge du matin",
     "editor_new_title": "Nouvelle quête",
-    "editor_remove": "Retirer",
-    "editor_save": "Enregistrer la quête",
+    "editor_remove": "Retirer l'exercice {{n}}",
     "editor_no_results": "Aucun exercice ne correspond.",
     "editor_search": "Rechercher",
     "editor_target": "Objectif",
@@ -1116,7 +1115,14 @@
     "gps_off": "GPS : non",
     "gps_distance_note": "Sans GPS, un objectif de distance ne se mesure pas.",
     "gps_allow_location": "Autoriser la position",
-    "go_without_gps": "Sortir sans GPS"
+    "go_without_gps": "Sortir sans GPS",
+    "editor_exercise_up": "Monter l'exercice {{n}}",
+    "editor_exercise_down": "Descendre l'exercice {{n}}",
+    "editor_delete_quest": "Supprimer cette quête",
+    "editor_reorder": "Réordonner",
+    "editor_reorder_label": "Réordonner les exercices",
+    "editor_reorder_done_label": "Finir de réordonner",
+    "editor_moved": "{{name}}, position {{n}} sur {{total}}"
   },
   "recovery": {
     "description": "Une séance s'est arrêtée en cours de route.",
@@ -1509,7 +1515,8 @@
     "share": "Partager mes créations",
     "share_hint": "Un seul fichier avec ce que tu choisis, photos comprises.",
     "import_failed": "Le fichier n'a pas pu être ouvert. Réessaie.",
-    "smith_greeting": "Ici, tout se forge, même tes monstres. Dis-moi ce qu'il te faut, je fournis le feu."
+    "smith_greeting": "Ici, tout se forge, même tes monstres. Dis-moi ce qu'il te faut, je fournis le feu.",
+    "exchanges": "Échanges"
   },
   "village": {
     "iso": {
@@ -3389,7 +3396,6 @@
     "title_new": "Nouveau boss",
     "title_edit": "Modifier le boss",
     "saved": "Boss enregistré",
-    "save": "Enregistrer le boss",
     "save_failed": "Le boss n'a pas pu être enregistré. Réessaie.",
     "name_missing": "Donne un nom à ton boss.",
     "monster": "Son monstre",
@@ -3582,10 +3588,18 @@
     "history_question_body": "Les séances déjà dans ton journal partent aussi, les plus récentes d'abord. Tu peux le faire plus tard depuis cet écran.",
     "history_yes": "Oui, les envoyer",
     "history_later": "Pas maintenant",
-    "failed_one": "{{count}} séance refusée par Connexion Santé",
-    "failed_many": "{{count}} séances refusées par Connexion Santé",
-    "failed_other": "{{count}} séances refusées par Connexion Santé",
+    "failed_one": "{{count}} séance refusée par Connexion Santé. Bati réessaie à sa prochaine mise à jour.",
+    "failed_many": "{{count}} séances refusées par Connexion Santé. Bati réessaie à sa prochaine mise à jour.",
+    "failed_other": "{{count}} séances refusées par Connexion Santé. Bati réessaie à sa prochaine mise à jour.",
     "detail_sent": "Envoyée à Connexion Santé",
-    "detail_waiting": "En attente d'envoi à Connexion Santé"
+    "detail_waiting": "En attente d'envoi à Connexion Santé",
+    "install": "Installer",
+    "install_hint": "Installer ou mettre à jour Connexion Santé",
+    "sent_one": "{{count}} séance dans Connexion Santé",
+    "sent_many": "{{count}} séances dans Connexion Santé",
+    "sent_other": "{{count}} séances dans Connexion Santé",
+    "status": "{{sent}}, {{waiting}}",
+    "sends_label": "Ce que Bati envoie",
+    "sends": "Le nom de chaque séance, son début et sa fin, et les répétitions ou les secondes de chaque mouvement. Pour une marche, une course ou une sortie à vélo, la distance, et le parcours si tu l'autorises. Une séance notée après coup reste dans Bati. Ni calories ni fréquence cardiaque : Bati ne connaît ni ton poids ni ton pouls."
   }
 }

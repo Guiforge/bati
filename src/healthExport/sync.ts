@@ -7,6 +7,7 @@ import {
   markHealthExported,
   markHealthFailed,
   markHealthWriting,
+  retryHealthRefused,
 } from "@/db/healthExport";
 import {
   deletePreference,
@@ -18,6 +19,7 @@ import {
 import { i18n } from "@/i18n";
 import { resolveAppLanguage } from "@/src/i18n/deviceLanguage";
 import { reportError } from "@/src/reportError";
+import { appVersion } from "@/src/updateCheck";
 import type { HealthPort } from "./port";
 import { healthRecordIds, type NotesFormat, toHealthRecord } from "./record";
 
@@ -30,11 +32,13 @@ import { healthRecordIds, type NotesFormat, toHealthRecord } from "./record";
  * - historyAsked: "1" once "send your past sessions too?" was asked. Never asked again.
  * - historyRunning: "1" while past sessions are being sent. The only state a run keeps: what is
  *   left is recomputed from the journal, so a kill resumes and nothing is sent twice.
+ * - refusedRetried: the app version that last gave refused sessions another try.
  */
 export const HEALTH_EXPORT_SINCE = "healthExportSince";
 export const HEALTH_EXPORT_ROUTE = "healthExportRoute";
 export const HEALTH_HISTORY_ASKED = "healthHistoryAsked";
 export const HEALTH_HISTORY_RUNNING = "healthHistoryRunning";
+export const HEALTH_REFUSED_RETRIED = "healthRefusedRetried";
 
 /**
  * Entries per batch: one Health Connect call (`upsertMany`, at most 40 records with distances, an
@@ -58,6 +62,8 @@ export type HealthHistory = {
 
 type Details = {
   pending: number;
+  /** Sessions Health Connect holds (`HealthExportPlan.sent`). */
+  sent: number;
   failed: number;
   /** "With the GPS route": on, and Android still allows it. */
   route: boolean;
@@ -112,6 +118,7 @@ export async function readHealthExportState(port: HealthPort): Promise<HealthExp
   const plan = await healthExportPlan(await getDeviceId(), since);
   const details: Details = {
     pending: plan.owed.length + plan.remove.length,
+    sent: plan.sent,
     failed: plan.failed,
     route: await routeOption(port),
     history: {
@@ -251,6 +258,7 @@ async function syncOnce(port: HealthPort): Promise<void> {
   if (!port.available()) return;
   const since = await exportSince();
   if (since === null || !(await port.hasPermission())) return;
+  await retryRefusedOncePerVersion();
 
   const run: Run = {
     port,
@@ -268,6 +276,17 @@ async function syncOnce(port: HealthPort): Promise<void> {
     await yieldToUi();
   }
   if (run.failure !== null) throw run.failure;
+}
+
+/**
+ * A refusal is Health Connect's answer to what this build wrote, so a new build asks again: a
+ * mapper fixed in an update heals what the last one had refused. Still refused, it is reported
+ * once more and counted again. A dev build keeps one version, so it never retries by itself.
+ */
+async function retryRefusedOncePerVersion(): Promise<void> {
+  if ((await getPreference(HEALTH_REFUSED_RETRIED)) === appVersion) return;
+  await retryHealthRefused();
+  await setPreference(HEALTH_REFUSED_RETRIED, appVersion);
 }
 
 /** One batch. Recomputed from the journal each time: a session finished meanwhile goes first. */
@@ -305,7 +324,8 @@ async function writeBatch(run: Run, keys: ExportKey[]): Promise<"more" | "stoppe
   const { port } = run;
   const { language, format, fallbackTitle } = run.wording;
   const routeAllowed = await port.hasRoutePermission();
-  const routeOn = routeAllowed && (await routeOption(port));
+  // Not `routeOption`: it would ask Health Connect again what was just asked.
+  const routeOn = routeAllowed && (await flag(HEALTH_EXPORT_ROUTE));
   // A record keeps the route choice of its first write; a new one takes the option's.
   const withRoute = (key: ExportKey) => routeAllowed && (key.route ?? routeOn);
   const firstWrite = new Set(keys.filter((key) => key.route === null).map((key) => key.uuid));

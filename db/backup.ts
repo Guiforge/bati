@@ -984,6 +984,8 @@ export const DEVICE_LOCAL_PREFERENCES = [
   "healthExportRoute",
   "healthHistoryAsked",
   "healthHistoryRunning",
+  // Which app version last retried the sessions this phone's Health Connect refused.
+  "healthRefusedRetried",
 ] as const;
 
 /**

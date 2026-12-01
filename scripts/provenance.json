@@ -172,15 +172,39 @@
     "reencoded": "cwebp -q 85, from squire_path.jpg"
   },
   "assets/images/adventures/the_golem.webp": {
-    "model": "flux-2-pro-preview",
-    "provider": "Black Forest Labs (direct API)",
-    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
-    "prompt": "A dramatic low-angle wide shot inside a shattered mountain cavern: the colossal silhouette of a stone golem built from grey boulders looms far back in the drifting mist, red-orange magma light glowing from the cracks between its stones; broken pillars and rubble litter the foreground while cold god rays cut through the dust. The lair is empty, ominous and immense. Rendered as a dark-fantasy Franco-Belgian graphic-novel illustration with thick, confident black ink outlines and flat cel-shaded color fills with hard-edged shadows. The palette is anchored in deep obsidian blue (#0B0F19) with electric-blue rim light and high-contrast volumetric lighting; the edges of the frame fall off into darkness like a soft vignette so the art blends into a dark app background. A full-bleed widescreen 4:3 landscape composition that fills the entire frame edge to edge, cinematic and immersive.",
-    "seed": 1743388424,
+    "derived_from": "the previous cover (see `previous`), with the golem painted out: OpenAI gpt-image-2.6-sunburst (images/edits) repainted the whole frame from it, padded to 3:2, and only a soft ellipse around where the golem stood (x 285-745, y 150-650, 28 px blur) was pasted back onto the original; everything outside it is the previous render. F-04, a hero sees no boss before meeting it",
+    "model": "gpt-image-2.6-sunburst",
+    "provider": "OpenAI (Images API, edits)",
+    "licence": "OpenAI terms: the API customer owns the output. The rest of the frame is the previous render, same licence as below. Shipped with the rest of assets/ under CC BY-SA 4.0",
+    "prompt": "Edit this illustration: remove the stone golem completely. Where it stood, paint the empty far end of the ruined cavern: the back wall and arches, broken pillars, drifting grey mist and dust, the same cold god rays from the broken dome, and a faint red-orange magma glow seeping from cracks in the floor, as if something huge had just been here. No creature, no figure, no statue, no silhouette anywhere. Keep everything else identical: framing, pillars, rubble, embers, light, the thick black ink outlines and flat cel-shaded Franco-Belgian style, the palette.",
+    "params": {
+      "model": "gpt-image-2.6-sunburst",
+      "size": "1536x1024",
+      "quality": "high",
+      "output_format": "png",
+      "n": 1
+    },
+    "signed_original": {
+      "file": "009fa165dff844d1.png",
+      "sha256": "009fa165dff844d15245a3b2cdb83ca9cdfc1b544f54147f07f84200ededf540",
+      "kept_in": "~/.cache/bati-covers/golem/"
+    },
+    "cost_usd": 0.0488,
     "width": 1024,
     "height": 768,
-    "generated": "2026-08-02",
-    "reencoded": "cwebp -q 85, from the_golem.jpg"
+    "generated": "2026-11-30",
+    "reencoded": "cwebp -q 85, from the composite",
+    "previous": {
+      "model": "flux-2-pro-preview",
+      "provider": "Black Forest Labs (direct API)",
+      "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
+      "prompt": "A dramatic low-angle wide shot inside a shattered mountain cavern: the colossal silhouette of a stone golem built from grey boulders looms far back in the drifting mist, red-orange magma light glowing from the cracks between its stones; broken pillars and rubble litter the foreground while cold god rays cut through the dust. The lair is empty, ominous and immense. Rendered as a dark-fantasy Franco-Belgian graphic-novel illustration with thick, confident black ink outlines and flat cel-shaded color fills with hard-edged shadows. The palette is anchored in deep obsidian blue (#0B0F19) with electric-blue rim light and high-contrast volumetric lighting; the edges of the frame fall off into darkness like a soft vignette so the art blends into a dark app background. A full-bleed widescreen 4:3 landscape composition that fills the entire frame edge to edge, cinematic and immersive.",
+      "seed": 1743388424,
+      "width": 1024,
+      "height": 768,
+      "generated": "2026-08-02",
+      "reencoded": "cwebp -q 85, from the_golem.jpg"
+    }
   },
   "assets/images/animals/bear-adult-rare.webp": {
     "model": "flux-3-image",
@@ -10020,17 +10044,17 @@
     "generated": "2026-08-02",
     "reencoded": "cwebp -q 85, from placeholder.jpg"
   },
-  "assets/sounds/go.wav": {
+  "modules/bati-beeps/android/src/main/res/raw/beep_go.wav": {
     "generated_by": "scripts/generate-sounds.py",
-    "how": "1320 Hz sine wave, 250 ms, 22.05 kHz mono 16-bit PCM, with a 5 ms linear fade at each end so the waveform starts and stops at zero instead of clicking. Written by Python's stdlib `wave` — no sample pack, no recording, no third-party material: the file is a formula, and `python3 scripts/generate-sounds.py` reproduces it byte for byte. A fifth above tick.wav and three times as long, so the zero is distinguishable from the three counts before it with the phone in a pocket.",
+    "how": "1320 Hz sine wave, 250 ms, 22.05 kHz mono 16-bit PCM, with a 5 ms linear fade at each end so the waveform starts and stops at zero instead of clicking. Written by Python's stdlib `wave` — no sample pack, no recording, no third-party material: the file is a formula, and `python3 scripts/generate-sounds.py` reproduces it byte for byte. A fifth above beep_tick.wav and three times as long, so the zero is distinguishable from the three counts before it with the phone in a pocket.",
     "licence": "CC0-1.0 — generated by this repository's own script from a formula"
   },
-  "assets/sounds/switch.wav": {
+  "modules/bati-beeps/android/src/main/res/raw/beep_switch.wav": {
     "generated_by": "scripts/generate-sounds.py",
-    "how": "Two 1320 Hz sine beeps of 90 ms separated by 70 ms of silence, 22.05 kHz mono 16-bit PCM, each with a 5 ms linear fade at each end. Written by Python's stdlib `wave` — no sample pack, no recording, no third-party material: `python3 scripts/generate-sounds.py` reproduces it byte for byte. Same pitch as go.wav but doubled, so the halfway switch of a per-side hold is not mistaken for the end of the set.",
+    "how": "Two 1320 Hz sine beeps of 90 ms separated by 70 ms of silence, 22.05 kHz mono 16-bit PCM, each with a 5 ms linear fade at each end. Written by Python's stdlib `wave` — no sample pack, no recording, no third-party material: `python3 scripts/generate-sounds.py` reproduces it byte for byte. Same pitch as beep_go.wav but doubled, so the halfway switch of a per-side hold is not mistaken for the end of the set.",
     "licence": "CC0-1.0 — generated by this repository's own script from a formula"
   },
-  "assets/sounds/tick.wav": {
+  "modules/bati-beeps/android/src/main/res/raw/beep_tick.wav": {
     "generated_by": "scripts/generate-sounds.py",
     "how": "880 Hz sine wave, 70 ms, 22.05 kHz mono 16-bit PCM, with a 5 ms linear fade at each end so the waveform starts and stops at zero instead of clicking. Written by Python's stdlib `wave` — no sample pack, no recording, no third-party material: the file is a formula, and `python3 scripts/generate-sounds.py` reproduces it byte for byte.",
     "licence": "CC0-1.0 — generated by this repository's own script from a formula"

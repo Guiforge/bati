@@ -134,6 +134,7 @@ describe("db/journal", () => {
   });
 
   const journal = () => require("../db/journal") as typeof import("../db/journal");
+  const bossFights = () => require("../db/bossFights") as typeof import("../db/bossFights");
 
   function exerciseId(enName: string): number {
     const row = t.sqlite
@@ -448,7 +449,12 @@ describe("db/journal", () => {
     const report = await journal().getKillReport(killing);
     assert(report);
     expect(report.title).toEqual(BOSSES.fire_dragon.name);
-    expect(report.nextBoss).toEqual(BOSSES.stone_golem.name);
+    // The Iron Lord has no fight yet: the report says one still stands, without its name.
+    expect(report.nextBoss).toEqual({ name: null });
+    // Met the way the app does it: the session start writes the fight (loadLiveBossFight).
+    await bossFights().getOrCreateBossFight(902, "medium");
+    const met = await journal().getKillReport(killing);
+    expect(met?.nextBoss).toEqual({ name: BOSSES.stone_golem.name });
     const [kill] = await journal().getBossKills();
     expect(kill?.title).toEqual(BOSSES.fire_dragon.name);
 
@@ -482,5 +488,32 @@ describe("db/journal", () => {
     const standing = await journal().getStandingBosses();
     expect(standing.map((b) => b.adventureId)).toEqual([902]);
     expect(standing[0]?.imagePath).toBe("stone_golem.webp");
+  });
+
+  // F-04: met is "its fight exists", which a session of the campaign creates before the boss is
+  // shown. Beaten or not does not matter; a campaign never started stays unmet.
+  test("a standing boss is met once its fight exists, and the met ones come first", async () => {
+    const quest = t.sqlite.prepare("SELECT id FROM quests LIMIT 1").get() as { id: number };
+    t.sqlite.exec(`
+      DELETE FROM adventure_runs;
+      DELETE FROM boss_fights;
+      DELETE FROM adventures WHERE kind = 'boss' OR id IN (901, 902, 903);
+      INSERT INTO adventures (id, questId, kind, enTitle, frTitle, bossImagePath, sortOrder) VALUES
+        (901, ${quest.id}, 'boss', 'The Druid''s Path', 'La Voie', 'fire_dragon.webp', 0),
+        (902, ${quest.id}, 'boss', 'The Iron Lord', 'Le Seigneur', 'stone_golem.webp', 1);
+    `);
+    const met = async () =>
+      (await journal().getStandingBosses()).map((b) => [b.adventureId, b.met]);
+    expect(await met()).toEqual([
+      [901, false],
+      [902, false],
+    ]);
+
+    // Met comes first, ahead of an earlier campaign in the gallery the hero has not started.
+    await bossFights().getOrCreateBossFight(902, "medium");
+    expect(await met()).toEqual([
+      [902, true],
+      [901, false],
+    ]);
   });
 });

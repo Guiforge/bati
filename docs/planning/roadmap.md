@@ -385,10 +385,11 @@ The art half was the original scope. The audio half comes from *Zombies, Run!*, 
 product is one idea worth stealing: **the story arrives during the effort, not around it.** Bati
 has the fiction (`db/adventures-narrative.ts`), and it delivers it in
 `components/adventures/NarrativeModal.tsx` — a modal, i.e. exactly the moment the hero is not
-training. The audio plumbing now exists in the small: `expo-audio` is back for the session
-countdown beeps (`src/sounds.ts`), with its config plugin stripped of everything that got the
-first attempt thrown out — no microphone, no foreground media service, no androidx.media3. It
-plays a bundled clip on demand and nothing more; narration is still a project, not a switch.
+training. The audio plumbing exists in the small: the session countdown beeps (`src/sounds.ts`)
+are a SoundPool in `modules/bati-beeps`, with no microphone, no media service and no
+MediaSession. `expo-audio` played them until 2026-11-30, when its per-player MediaSession was
+found holding the hero's headset buttons. It plays a bundled clip on demand and nothing more;
+narration is still a project, and a MediaSession decision, not a switch.
 The first attempt was removed in 1.8.1 because the sound map was entirely `null` and the switch
 drove a foreground media service for silence (F-Droid MR !45076, finding 5).
 
@@ -478,6 +479,12 @@ row on the same screen, sent newest first in batches and recomputed from the jou
 resumes and nothing is sent twice; one line, "sent" or "waiting", in the session detail. Three
 write permissions, nothing read. Left for Guillaume: the Play Console health declaration and Data
 safety form (`docs/store/play-health-connect.md`), before the tag that ships it.
+
+After the 2026-11-30 audit: a session Health Connect refused is tried again once per app version,
+so a mapper fixed in an update heals it; Android 9 to 13 phones without Health Connect get a
+Settings row to the store instead of nothing; a typed outing distance is written as a manual
+entry; and the screen says what Bati sends (and why no calories) and how many sessions Health
+Connect holds.
 
 The two older pieces, as first written:
 

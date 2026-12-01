@@ -205,9 +205,11 @@ export function KillReport({
           <NFact tone="quiet">
             <NMuted fontSize={13.5} lineHeight="19px">
               {t("journal.left_victories", { count: report.victories })}{" "}
-              {report.nextBoss
-                ? t("journal.left_next", { boss: pick(report.nextBoss, language) })
-                : t("journal.left_all")}
+              {report.nextBoss === null
+                ? t("journal.left_all")
+                : report.nextBoss.name === null
+                  ? t("journal.left_next_unmet")
+                  : t("journal.left_next", { boss: pick(report.nextBoss.name, language) })}
             </NMuted>
           </NFact>
         </NBlock>

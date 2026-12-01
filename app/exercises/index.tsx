@@ -375,7 +375,7 @@ export default function ExerciseCatalogue() {
               {t("exercises.catalogue_title")}
             </Text>
           </XStack>
-          <ForgeButton />
+          <ForgeButton section="exercises" />
         </XStack>
         {/* The count leaves the title row: beside "Create" it cut the title to "E…" at 130 %. */}
         <Text color="textSecondary" fontSize={13}>

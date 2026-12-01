@@ -141,7 +141,9 @@ export function AppIconButton({ children, ...buttonProps }: AppIconButtonProps) 
       bg="bgLight"
       borderWidth={1}
       borderColor="borderStrong"
-      opacity="press:0.9"
+      // A disabled one is drawn faded: the first "up" and the last "down" of a reorder list looked
+      // exactly like the arrows that work.
+      opacity={buttonProps.disabled === true ? 0.35 : "press:0.9"}
       // Always said, as on `AppButton` above.
       aria-disabled={buttonProps.disabled === true}
       {...buttonProps}

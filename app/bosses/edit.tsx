@@ -470,7 +470,7 @@ export default function BossEditor() {
             aria-disabled={busy || draft === null}
             onPress={save}
           >
-            {t("boss_editor.save")}
+            {t("common.save")}
           </AppButton>
         </YStack>
       </KeyboardAvoidingView>

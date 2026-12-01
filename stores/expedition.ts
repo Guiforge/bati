@@ -316,8 +316,8 @@ function buzz(context: string): void {
  * string: the phone is in a pocket, and a buzz per kilometre is the whole message.
  *
  * A vibration rather than a cue from `src/sounds.ts`, which mixes under the hero's music on
- * purpose: a 70 ms tick is inaudible at running pace, and making it audible would reopen the
- * `expo-audio` configuration that already cost a microphone and three permissions.
+ * purpose: a 70 ms tick is inaudible at running pace, and making it audible means taking audio
+ * focus, a decision audio in this app has already paid for twice (see `src/sounds.ts`).
  *
  * `leaguesCrossed` is a high-water mark because credited distance can go *down*: closing a pause
  * window takes back what it advanced (`RULES.pauseAfterMs`), so a hero who stops just past the

@@ -325,8 +325,8 @@ two failures this family hit.
 
 ## Not built
 
-No sound. `expo-audio` is in the project again, but only as `src/sounds.ts`, which plays two
-generated beeps for the session countdown; giving a villager a voice is a content project, not a
+No sound. The only audio is `src/sounds.ts`, which plays three generated beeps for the session
+countdown through `modules/bati-beeps`; giving a villager a voice is a content project, not a
 plumbing one. No dialogue tree, no reply choices, no villager-given
 quests, no affinity, no villager who remembers a session by name. The layer supports all of it
 without being rebuilt; none of it is here.

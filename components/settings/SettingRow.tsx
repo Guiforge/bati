@@ -17,6 +17,8 @@ type SettingRowProps = {
   /** Set for a row that opens a screen or a sheet: it draws a chevron. A row that changes a value in
    * place draws none, so a hero can tell the two apart before tapping (audit 2026-11-20, F5). */
   opens?: boolean;
+  /** What TalkBack says instead of the label and value, when the value is shortened to fit. */
+  "aria-label"?: string;
 };
 
 /** One row of Settings: an icon, a label, and on the right what a tap does: the value it changes,
@@ -31,10 +33,12 @@ export function SettingRow({
   disabled,
   checked,
   opens,
+  "aria-label": ariaLabel,
 }: SettingRowProps) {
   return (
     <Button
       testID={testID}
+      aria-label={ariaLabel}
       bg="surface"
       borderColor="borderStrong"
       borderWidth={1}

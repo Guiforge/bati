@@ -15,7 +15,7 @@ import {
   getAdventureAsset,
   getBossAsset,
   getExerciseThumb,
-  getQuestThumb,
+  getQuestAsset,
 } from "@/constants/assetMap";
 import { type Adventure, listAdventures } from "@/db/adventures";
 import { type Exercise, isUserExercise, listExercises } from "@/db/exercises";
@@ -304,7 +304,7 @@ function rowsOf(
       id: q.id,
       title: localizedTitle(q, language),
       note: `${t("quests.import_rounds", { count: q.rounds })} · ${t("packs.quest_slots", { count: q.exercises.length })}`,
-      image: getQuestThumb(q.imagePath) ?? undefined,
+      image: getQuestAsset(q.imagePath ?? ""),
     })),
     bosses: made.bosses.map((b) => ({
       id: b.id,

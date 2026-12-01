@@ -1879,7 +1879,7 @@
     "wheat": [14, 23, 19.5, 26.5]
   },
   "placements": [
-    { "building": "archery_range", "at": [3, 3] },
+    { "building": "archery_range", "at": [4, 3] },
     { "building": "armory", "at": [15, 8] },
     { "building": "barn", "at": [-3, -2] },
     { "building": "campfire", "at": [12, 11] },

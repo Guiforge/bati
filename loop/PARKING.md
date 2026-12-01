@@ -12,3 +12,8 @@ Good ideas and owner questions out of this loop's scope.
 ## Owner question, round 6
 
 - R3-CA-01: at tiers 7-8 the farm's legendary painting holds a giant corn stalk with a ladder that towers over the cottage and reads as a scaffold or a tree. It is painted into the trophy you approved (a "Jack and the beanstalk" style gag). Keep it, or repaint the farm's legendary without it (FLUX, about 0.30 USD)?
+
+## Owner question, round 7
+
+- R1-ART-08: the hard-edged dark blobs on the T1-T3 meadow (left of the stream) are not the cloud shadows or the veil: `hide=cloudShadows` and `hide=ambiance` leave them untouched, `hide=ground` removes them. They are painted into the baked ground (the Klein `land-l01/02` and `interior` paintings in ground-paint.json). Fixing it means re-toning or repainting that ground art (and a content re-bake of every level it covers). Do you want it repainted (FLUX), flattened by a low-frequency tone pass in the ground bake, or left? See loop/research/R1-ART-08.md.
+- R5-NEW-01: the observatory's T7+ painting (dome and a long telescope tube aimed up-left) reaches over the windmill's hut and base. Draw order is right (observatory plot [-6,4] is five cells in front of the windmill [-8,-1]) and there is no hand offset; shifting the anchor un-grounds the tower. Do you want (a) the tube shortened or turned in the painting (retouch, 5 webps), (b) the windmill moved one or two cells west or north (changes T7-T12), or (c) left as a crowded pair? See loop/research/R5-NEW-01.md.

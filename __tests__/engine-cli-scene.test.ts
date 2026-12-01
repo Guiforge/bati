@@ -233,7 +233,7 @@ describe("engine inspect", () => {
 
   test("a flag before the command is reported as the command found", () => {
     const list =
-      "agree | assets | budget | check | diff | film | inspect | life | new | place | png | profile | render | roads | scene | schema | sheet | validate | wave";
+      "agree | assets | budget | check | diff | film | inspect | life | move | new | place | png | profile | render | roads | scene | schema | sheet | validate | wave";
     expect(run(["--light", "scene", "night"])).toEqual({
       code: 2,
       stdout: "",

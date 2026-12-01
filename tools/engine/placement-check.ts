@@ -2,7 +2,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { MAX_BUILDING_LEVEL } from "../../constants/buildingLevels";
 import * as content from "../../content/village/generated/index.node";
-import type { BuildingCode } from "../../db/schema";
+import { type BuildingCode, buildingCodes } from "../../db/schema";
 import { type Cell, forEachCell, getCell } from "../../src/engine/core/grid";
 import type { Point as PxPoint } from "../../src/engine/core/projection";
 import { walkerCosts } from "../../src/engine/roads/costs";
@@ -19,6 +19,7 @@ import { footprintCells, islandAt, type LayoutData, plotsOf } from "./places-che
 import { doorTargets, unreachableOf } from "./roads-cmd";
 import { building as buildingSchema } from "./schema/building";
 import { stageFor } from "./stages";
+import { type ContentError, validateContent } from "./validate";
 
 // The placement rules of one building at one cell: plot, shadow, door (SPEC.md, Building validation).
 
@@ -94,7 +95,7 @@ const handOf = (id: string, opts: PlacementOptions, art: Art) => {
     : {};
   return { ...art.points, ...own };
 };
-const movedTo = (layout: LayoutData, id: string, at: Cell): LayoutData => ({
+export const movedTo = (layout: LayoutData, id: string, at: Cell): LayoutData => ({
   ...layout,
   placements: layout.placements.some((p) => p.building === id)
     ? layout.placements.map((p) => (p.building === id ? { ...p, at } : p))
@@ -365,4 +366,40 @@ export function placeCells(
       if (checkPlacement(id, [x, y], world, "", { building, ...(art && { art }) }).length === 0)
         cells.push([x, y]);
   return cells;
+}
+
+/** Every placement of `layout` against its building file and the placement rules (the layout branch of `validate`). */
+export function layoutErrors(layout: LayoutData, decor: Decor): ContentError[] {
+  const world = { layout, decor };
+  return layout.placements.flatMap((p, i): ContentError[] => {
+    const file = join(ROOT, "content/village/buildings", p.building, "building.json");
+    // G8L-48: or a building with no player rank, crowns only (the monument)
+    const rankless = () =>
+      Object.keys((JSON.parse(readFileSync(file, "utf8")) as { stages?: object }).stages ?? {})
+        .length === 0;
+    if (
+      !existsSync(file) ||
+      !((buildingCodes as readonly string[]).includes(p.building) || rankless())
+    )
+      return [
+        {
+          path: `layout.placements.${i}.building`,
+          expected: "a building of buildingCodes with a building.json",
+          found: JSON.stringify(p.building),
+        },
+      ];
+    // a building.json that is not JSON, or off its schema, is reported by its own validation
+    let def: unknown;
+    try {
+      def = JSON.parse(readFileSync(file, "utf8"));
+    } catch {
+      return [];
+    }
+    if (validateContent("building", def).length > 0) return [];
+    return checkPlacement(p.building, p.at, world, `layout.placements.${i}.at`).map((e) => ({
+      path: e.path,
+      expected: e.message,
+      found: null,
+    }));
+  });
 }

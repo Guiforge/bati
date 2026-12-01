@@ -146,7 +146,7 @@ describe("engine run(), in process", () => {
       code: 2,
       stdout: env(
         "command",
-        "agree | assets | budget | check | diff | film | inspect | life | new | place | png | profile | render | roads | scene | schema | sheet | validate | wave",
+        "agree | assets | budget | check | diff | film | inspect | life | move | new | place | png | profile | render | roads | scene | schema | sheet | validate | wave",
         "nosuch",
       ),
       stderr: "",
@@ -156,7 +156,7 @@ describe("engine run(), in process", () => {
       stdout: "",
       stderr: err(
         "command",
-        "agree | assets | budget | check | diff | film | inspect | life | new | place | png | profile | render | roads | scene | schema | sheet | validate | wave",
+        "agree | assets | budget | check | diff | film | inspect | life | move | new | place | png | profile | render | roads | scene | schema | sheet | validate | wave",
         "nosuch",
       ),
     });
@@ -168,7 +168,7 @@ describe("engine run(), in process", () => {
       stdout: "",
       stderr: err(
         "command",
-        "agree | assets | budget | check | diff | film | inspect | life | new | place | png | profile | render | roads | scene | schema | sheet | validate | wave",
+        "agree | assets | budget | check | diff | film | inspect | life | move | new | place | png | profile | render | roads | scene | schema | sheet | validate | wave",
         null,
       ),
     });
@@ -176,7 +176,7 @@ describe("engine run(), in process", () => {
       code: 2,
       stdout: env(
         "command",
-        "agree | assets | budget | check | diff | film | inspect | life | new | place | png | profile | render | roads | scene | schema | sheet | validate | wave",
+        "agree | assets | budget | check | diff | film | inspect | life | move | new | place | png | profile | render | roads | scene | schema | sheet | validate | wave",
         null,
       ),
       stderr: "",

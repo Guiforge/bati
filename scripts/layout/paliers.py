@@ -23,7 +23,8 @@ import subprocess
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-PATH = ROOT / "content/village/map/layout.json"
+# An optional file argument points it at another copy of the layout (the tests'); no argument keeps the committed one.
+PATH = pathlib.Path(next((a for a in sys.argv[1:] if not a.startswith("--")), ROOT / "content/village/map/layout.json"))
 
 # The tier each building's plot joins the island: outward from the fire, the camp first.
 PLOT = {
@@ -197,8 +198,12 @@ def main():
             sys.exit(1)
         return
     # One line, then the repo's Biome lays it out as committed (it keeps an object expanded only when its source is).
-    PATH.write_text(json.dumps(L, ensure_ascii=False) + "\n")
-    subprocess.run([str(ROOT / "node_modules/.bin/biome"), "format", "--write", str(PATH)], check=True, cwd=ROOT)
+    # Through stdin under the committed file's name: Biome refuses a path outside the repo (a test's temp copy).
+    fmt = subprocess.run(
+        [str(ROOT / "node_modules/.bin/biome"), "format", f"--stdin-file-path={ROOT / 'content/village/map/layout.json'}"],
+        input=json.dumps(L, ensure_ascii=False) + "\n", capture_output=True, text=True, check=True, cwd=ROOT,
+    )
+    PATH.write_text(fmt.stdout)
     print("levels and steps written;", {t: sum(1 for v in tier.values() if v <= t) for t in (1, 3, 6, 9, 12)})
 
 

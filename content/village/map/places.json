@@ -101,7 +101,7 @@
       "walkTarget": false
     },
     "training_dummy": {
-      "cells": [[4, 2]],
+      "cells": [[3, 1]],
       "from": 1,
       "walkTarget": false
     },

@@ -85,14 +85,8 @@ repos:
         pass_filenames: false
         files: ^package-lock\.json$
 
-      - id: jest
-        name: npm test
-        entry: npm test
-        language: system
-        pass_filenames: false
-        always_run: true
-        stages: [pre-push]
-
+      # The full jest suite runs in CI on every pull request, and `main` requires that check.
+      # Running it again at push cost minutes per push for no extra safety.
       - id: deadcode
         name: deadcode (knip)
         entry: npm run deadcode

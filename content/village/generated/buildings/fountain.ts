@@ -197,7 +197,7 @@ export const building: BuildingContent = {
       g8l25_water_mythic: [770, 895],
       g8l25_water_rough: [690, 980],
       g8l25_water_solid: [790, 900],
-      gagSlot: [170, 1059],
+      gagSlot: [250, 960],
       lit_grand_0: [426, 1020],
       lit_grand_1: [468, 953],
       lit_grand_2: [504, 950],

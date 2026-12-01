@@ -19,8 +19,6 @@ export const order: readonly string[] = [
   "decor:fanal_1@-1,10",
   "building:quarry",
   "building:archery_range",
-  "decor:caisses_2@3,7",
-  "decor:tonneaux_1@3,8",
   "building:high_road",
   "building:dragon_lair",
   "building:tent",

@@ -32,7 +32,7 @@ export { staticOrder } from "./order";
 export { roadsAt } from "./roads";
 export { shadowsOf } from "./shadows";
 export { skirtsConfig } from "./skirts";
-export const imageFingerprint = "02108dcf4c155641";
+export const imageFingerprint = "ff210321189bece7";
 const actorSheets = {
   acolyte: {
     asleep: {
@@ -5428,13 +5428,13 @@ const buildings = {
   high_road: {
     grand: {
       day: {
-        anchor: [448, 948],
+        anchor: [356, 902],
         h: 1152,
         src: require("../buildings/high_road/grand.jour.webp"),
         w: 896,
       },
       night: {
-        anchor: [448, 948],
+        anchor: [356, 902],
         h: 1152,
         src: require("../buildings/high_road/grand.nuit.webp"),
         w: 896,
@@ -5442,13 +5442,13 @@ const buildings = {
     },
     legendary: {
       day: {
-        anchor: [448, 900],
+        anchor: [425, 888],
         h: 1152,
         src: require("../buildings/high_road/legendary.jour.webp"),
         w: 896,
       },
       night: {
-        anchor: [448, 900],
+        anchor: [425, 888],
         h: 1152,
         src: require("../buildings/high_road/legendary.nuit.webp"),
         w: 896,
@@ -5456,13 +5456,13 @@ const buildings = {
     },
     mythic: {
       day: {
-        anchor: [371, 680],
+        anchor: [556, 649],
         h: 1152,
         src: require("../buildings/high_road/mythic.jour.webp"),
         w: 896,
       },
       night: {
-        anchor: [371, 680],
+        anchor: [556, 649],
         h: 1152,
         src: require("../buildings/high_road/mythic.nuit.webp"),
         w: 896,
@@ -5470,13 +5470,13 @@ const buildings = {
     },
     rough: {
       day: {
-        anchor: [448, 1076],
+        anchor: [356, 1030],
         h: 1152,
         src: require("../buildings/high_road/rough.jour.webp"),
         w: 896,
       },
       night: {
-        anchor: [448, 1076],
+        anchor: [356, 1030],
         h: 1152,
         src: require("../buildings/high_road/rough.nuit.webp"),
         w: 896,
@@ -5484,13 +5484,13 @@ const buildings = {
     },
     solid: {
       day: {
-        anchor: [448, 1071],
+        anchor: [356, 1025],
         h: 1152,
         src: require("../buildings/high_road/solid.jour.webp"),
         w: 896,
       },
       night: {
-        anchor: [448, 1071],
+        anchor: [356, 1025],
         h: 1152,
         src: require("../buildings/high_road/solid.nuit.webp"),
         w: 896,
@@ -7694,25 +7694,25 @@ const skirts = {
     day: { h: 298, src: require("./skirts/bda44caa30de3d00.webp"), w: 795 },
     night: { h: 298, src: require("./skirts/43a826ed35a65bbf.webp"), w: 795 },
   },
-  "skirt:high_road@18,17#grand": {
-    day: { h: 298, src: require("./skirts/7c904638b6604168.webp"), w: 794 },
-    night: { h: 298, src: require("./skirts/710b7234fea2ec63.webp"), w: 794 },
+  "skirt:high_road@1,10#grand": {
+    day: { h: 298, src: require("./skirts/bd732d8509625935.webp"), w: 803 },
+    night: { h: 298, src: require("./skirts/1acd505f0a7469c6.webp"), w: 803 },
   },
-  "skirt:high_road@18,17#legendary": {
-    day: { h: 298, src: require("./skirts/5d0cf37aaa921333.webp"), w: 794 },
-    night: { h: 298, src: require("./skirts/aebbf2b48f65745e.webp"), w: 794 },
+  "skirt:high_road@1,10#legendary": {
+    day: { h: 298, src: require("./skirts/8af2a973756d35cb.webp"), w: 794 },
+    night: { h: 298, src: require("./skirts/4b1b415e1872a6e4.webp"), w: 794 },
   },
-  "skirt:high_road@18,17#mythic": {
-    day: { h: 298, src: require("./skirts/9dbc91310f25e25b.webp"), w: 794 },
-    night: { h: 298, src: require("./skirts/7332587b37b23c0f.webp"), w: 794 },
+  "skirt:high_road@1,10#mythic": {
+    day: { h: 298, src: require("./skirts/165c3b8ebbaf5f2f.webp"), w: 794 },
+    night: { h: 298, src: require("./skirts/343a84ffef20a3dd.webp"), w: 794 },
   },
-  "skirt:high_road@18,17#rough": {
-    day: { h: 298, src: require("./skirts/d105d4bbdd4a717a.webp"), w: 794 },
-    night: { h: 298, src: require("./skirts/548a5207b8b9e552.webp"), w: 794 },
+  "skirt:high_road@1,10#rough": {
+    day: { h: 298, src: require("./skirts/8af951eb16de43f9.webp"), w: 803 },
+    night: { h: 298, src: require("./skirts/a5f5800a201460db.webp"), w: 803 },
   },
-  "skirt:high_road@18,17#solid": {
-    day: { h: 298, src: require("./skirts/d9625035e80c8a34.webp"), w: 794 },
-    night: { h: 298, src: require("./skirts/ea3b7211d60affc3.webp"), w: 794 },
+  "skirt:high_road@1,10#solid": {
+    day: { h: 298, src: require("./skirts/8f89d8a38f58f115.webp"), w: 803 },
+    night: { h: 298, src: require("./skirts/d710b38636ed2a4b.webp"), w: 803 },
   },
   "skirt:keep@15,19#keep": {
     day: { h: 257, src: require("./skirts/aac8def8306b2b2b.webp"), w: 601 },
@@ -8078,7 +8078,7 @@ const water = {
     [2, 10],
   ],
   core: 0.08,
-  onStream: ["decor:bosquet_b@2,-7", "decor:pecheur_1@2,11"],
+  onStream: ["decor:bosquet_b@2,-7", "decor:pecheur_1@2,13"],
   pieces: {
     bridge: {
       anchor: [256, 704],

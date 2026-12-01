@@ -230,25 +230,25 @@ export function skirtsConfig() {
       day: { h: 298, key: "content/village/generated/skirts/bda44caa30de3d00.webp", w: 795 },
       night: { h: 298, key: "content/village/generated/skirts/43a826ed35a65bbf.webp", w: 795 },
     },
-    "skirt:high_road@18,17#grand": {
-      day: { h: 298, key: "content/village/generated/skirts/7c904638b6604168.webp", w: 794 },
-      night: { h: 298, key: "content/village/generated/skirts/710b7234fea2ec63.webp", w: 794 },
+    "skirt:high_road@1,10#grand": {
+      day: { h: 298, key: "content/village/generated/skirts/bd732d8509625935.webp", w: 803 },
+      night: { h: 298, key: "content/village/generated/skirts/1acd505f0a7469c6.webp", w: 803 },
     },
-    "skirt:high_road@18,17#legendary": {
-      day: { h: 298, key: "content/village/generated/skirts/5d0cf37aaa921333.webp", w: 794 },
-      night: { h: 298, key: "content/village/generated/skirts/aebbf2b48f65745e.webp", w: 794 },
+    "skirt:high_road@1,10#legendary": {
+      day: { h: 298, key: "content/village/generated/skirts/8af2a973756d35cb.webp", w: 794 },
+      night: { h: 298, key: "content/village/generated/skirts/4b1b415e1872a6e4.webp", w: 794 },
     },
-    "skirt:high_road@18,17#mythic": {
-      day: { h: 298, key: "content/village/generated/skirts/9dbc91310f25e25b.webp", w: 794 },
-      night: { h: 298, key: "content/village/generated/skirts/7332587b37b23c0f.webp", w: 794 },
+    "skirt:high_road@1,10#mythic": {
+      day: { h: 298, key: "content/village/generated/skirts/165c3b8ebbaf5f2f.webp", w: 794 },
+      night: { h: 298, key: "content/village/generated/skirts/343a84ffef20a3dd.webp", w: 794 },
     },
-    "skirt:high_road@18,17#rough": {
-      day: { h: 298, key: "content/village/generated/skirts/d105d4bbdd4a717a.webp", w: 794 },
-      night: { h: 298, key: "content/village/generated/skirts/548a5207b8b9e552.webp", w: 794 },
+    "skirt:high_road@1,10#rough": {
+      day: { h: 298, key: "content/village/generated/skirts/8af951eb16de43f9.webp", w: 803 },
+      night: { h: 298, key: "content/village/generated/skirts/a5f5800a201460db.webp", w: 803 },
     },
-    "skirt:high_road@18,17#solid": {
-      day: { h: 298, key: "content/village/generated/skirts/d9625035e80c8a34.webp", w: 794 },
-      night: { h: 298, key: "content/village/generated/skirts/ea3b7211d60affc3.webp", w: 794 },
+    "skirt:high_road@1,10#solid": {
+      day: { h: 298, key: "content/village/generated/skirts/8f89d8a38f58f115.webp", w: 803 },
+      night: { h: 298, key: "content/village/generated/skirts/d710b38636ed2a4b.webp", w: 803 },
     },
     "skirt:keep@15,19#keep": {
       day: { h: 257, key: "content/village/generated/skirts/aac8def8306b2b2b.webp", w: 601 },

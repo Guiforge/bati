@@ -3,68 +3,9 @@ import type { StageShadow } from "../types";
 
 /** @public */
 export const shadows: Record<string, StageShadow> = {
-  grand: {
-    path: "M19.84,424L-16.16,446L3.84,456L51.84,432L27.84,420Z",
-    polygons: [
-      [
-        [19.84, 424],
-        [-16.16, 446],
-        [3.84, 456],
-        [51.84, 432],
-        [27.84, 420],
-      ],
-    ],
-    tiles: ["ground:ground.raster@12,0"],
-  },
-  legendary: {
-    path: "M-12.16,444L-12.16,448L3.84,456L51.84,432L35.84,424L-8.16,442Z",
-    polygons: [
-      [
-        [-12.16, 444],
-        [-12.16, 448],
-        [3.84, 456],
-        [51.84, 432],
-        [35.84, 424],
-        [-8.16, 442],
-      ],
-    ],
-    tiles: ["ground:ground.raster@12,0"],
-  },
-  mythic: {
-    path: "M-0.16,434L-16.16,446L3.84,456L51.84,432L27.84,420Z",
-    polygons: [
-      [
-        [-0.16, 434],
-        [-16.16, 446],
-        [3.84, 456],
-        [51.84, 432],
-        [27.84, 420],
-      ],
-    ],
-    tiles: ["ground:ground.raster@12,0"],
-  },
-  rough: {
-    path: "M-20.16,444L3.84,456L51.84,432L27.84,420Z",
-    polygons: [
-      [
-        [-20.16, 444],
-        [3.84, 456],
-        [51.84, 432],
-        [27.84, 420],
-      ],
-    ],
-    tiles: ["ground:ground.raster@12,0"],
-  },
-  solid: {
-    path: "M-20.16,444L3.84,456L51.84,432L27.84,420Z",
-    polygons: [
-      [
-        [-20.16, 444],
-        [3.84, 456],
-        [51.84, 432],
-        [27.84, 420],
-      ],
-    ],
-    tiles: ["ground:ground.raster@12,0"],
-  },
+  grand: { path: "", polygons: [], tiles: [] },
+  legendary: { path: "", polygons: [], tiles: [] },
+  mythic: { path: "", polygons: [], tiles: [] },
+  rough: { path: "", polygons: [], tiles: [] },
+  solid: { path: "", polygons: [], tiles: [] },
 };

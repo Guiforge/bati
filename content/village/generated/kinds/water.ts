@@ -12,7 +12,7 @@ export const config: SquareArt["water"] = {
     [2, 10],
   ],
   core: 0.08,
-  onStream: ["decor:bosquet_b@2,-7", "decor:pecheur_1@2,11"],
+  onStream: ["decor:bosquet_b@2,-7", "decor:pecheur_1@2,13"],
   pieces: {
     bridge: {
       anchor: [256, 704],

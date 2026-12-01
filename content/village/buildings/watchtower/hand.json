@@ -4,6 +4,8 @@
     "anchor0": [450, 75],
     "anchor1": [510, 745],
     "anchor2": [450, 200],
+    "beacon_legendary": [447, 275],
+    "beacon_mythic": [453, 325],
     "doorway_grand_0": [372, 709],
     "doorway_grand_1": [517, 715],
     "doorway_legendary_0": [383, 547],

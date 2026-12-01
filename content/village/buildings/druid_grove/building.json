@@ -4,7 +4,38 @@
     { "at": "hand:anchor1", "from": { "rank": 9 }, "kind": "magic" }
   ],
   "district": "calm",
-  "effects": [{ "at": "hand:g8l25_torch", "count": 1, "from": { "rank": 1 }, "use": "torch.post" }],
+  "effects": [
+    { "at": "hand:g8l25_torch", "count": 1, "from": { "rank": 1 }, "use": "torch.post" },
+    {
+      "at": "hand:fireflies_rough",
+      "count": 3,
+      "from": { "rank": 1 },
+      "use": "fireflies",
+      "until": { "rank": 3 }
+    },
+    {
+      "at": "hand:fireflies_solid",
+      "count": 3,
+      "from": { "rank": 3 },
+      "use": "fireflies",
+      "until": { "rank": 5 }
+    },
+    {
+      "at": "hand:fireflies_grand",
+      "count": 3,
+      "from": { "rank": 5 },
+      "use": "fireflies",
+      "until": { "rank": 7 }
+    },
+    {
+      "at": "hand:fireflies_legendary",
+      "count": 3,
+      "from": { "rank": 7 },
+      "use": "fireflies",
+      "until": { "rank": 9 }
+    },
+    { "at": "hand:fireflies_mythic", "count": 3, "from": { "rank": 9 }, "use": "fireflies" }
+  ],
   "footprint": [2, 2],
   "gag": {
     "beats": [

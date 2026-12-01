@@ -5,7 +5,21 @@
     { "at": "hand:anchor2", "from": { "base": 9, "rank": 3 }, "kind": "magic" }
   ],
   "district": "training",
-  "effects": [],
+  "effects": [
+    {
+      "at": "hand:beacon_legendary",
+      "count": 1,
+      "from": { "rank": 3, "base": 7 },
+      "use": "brazier.small",
+      "until": { "rank": 3, "base": 9 }
+    },
+    {
+      "at": "hand:beacon_mythic",
+      "count": 1,
+      "from": { "rank": 3, "base": 9 },
+      "use": "brazier.small"
+    }
+  ],
   "footprint": [1, 1],
   "gag": {
     "beats": [

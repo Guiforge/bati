@@ -1,7 +1,16 @@
 {
   "anchors": [{ "at": "hand:anchor0", "from": { "rank": 9 }, "kind": "magic" }],
   "district": "crafts",
-  "effects": [],
+  "effects": [
+    {
+      "at": "hand:fire_legendary",
+      "count": 1,
+      "from": { "rank": 7 },
+      "use": "torch",
+      "until": { "rank": 9 }
+    },
+    { "at": "hand:fire_mythic", "count": 1, "from": { "rank": 9 }, "use": "torch" }
+  ],
   "footprint": [2, 2],
   "gag": {
     "beats": [

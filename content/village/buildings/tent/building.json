@@ -11,7 +11,22 @@
       "from": { "rank": 1 },
       "until": { "rank": 3 },
       "use": "torch"
-    }
+    },
+    {
+      "at": "hand:coals_legendary_0",
+      "count": 1,
+      "from": { "rank": 7 },
+      "use": "torch",
+      "until": { "rank": 9 }
+    },
+    {
+      "at": "hand:coals_legendary_1",
+      "count": 1,
+      "from": { "rank": 7 },
+      "use": "torch",
+      "until": { "rank": 9 }
+    },
+    { "at": "hand:brazier_mythic", "count": 1, "from": { "rank": 9 }, "use": "torch" }
   ],
   "footprint": [2, 2],
   "gag": {

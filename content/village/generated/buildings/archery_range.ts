@@ -22,7 +22,7 @@ export const building: BuildingContent = {
   ],
   crowns: [],
   district: "training",
-  effects: [],
+  effects: [{ at: "hand:torch_mythic", count: 1, from: { rank: 9 }, use: "torch" }],
   footprint: [2, 3],
   gag: {
     beats: [
@@ -42,6 +42,7 @@ export const building: BuildingContent = {
       gagSlot: [420, 975],
       opening_mythic_0: [330, 650],
       opening_mythic_1: [500, 600],
+      torch_mythic: [522, 560],
     },
   },
   id: "archery_range",

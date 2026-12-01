@@ -1,7 +1,7 @@
 {
   "anchors": [{ "at": "hand:anchor0", "from": { "rank": 9 }, "kind": "magic" }],
   "district": "training",
-  "effects": [],
+  "effects": [{ "at": "hand:torch_mythic", "count": 1, "from": { "rank": 9 }, "use": "torch" }],
   "footprint": [2, 3],
   "gag": {
     "beats": [

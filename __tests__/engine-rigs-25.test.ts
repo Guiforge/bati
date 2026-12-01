@@ -8,6 +8,7 @@ import {
   RIG_IMPACT,
   RIG_LOOPS,
   rigBurst,
+  rigPeriod,
   rigPose,
   seedOf,
 } from "@/src/engine/effects/motion";
@@ -70,7 +71,7 @@ describe("the motion", () => {
   });
 
   test("the hammer lifts slowly, falls fast and throws its sparks at the anvil", () => {
-    const { periodMs } = RIG_LOOPS.strike;
+    const periodMs = rigPeriod("strike", 0);
     const one = [{ at: [0, 0], motion: "strike.tool" }];
     const deg = (u: number) => rigPose(one, 0, u * periodMs, 0, 2);
     // the fall (0.45 to 0.58 of the loop) is faster than the lift (0.64 to 1)
@@ -87,7 +88,7 @@ describe("the motion", () => {
       { at: [0, -100], motion: "strike.body" },
       { at: [50, -130], motion: "strike.tool", parent: 0 },
     ];
-    const t = (RIG_IMPACT.strike ?? 0) * RIG_LOOPS.strike.periodMs;
+    const t = (RIG_IMPACT.strike ?? 0) * rigPeriod("strike", 0);
     const body = rigPose(parts, 0, t, 0, 2);
     const [dx, dy, tool] = pose(parts, 1, t, 0);
     const own = rigPose([{ at: [0, 0], motion: "strike.tool" }], 0, t, 0, 2);
@@ -115,9 +116,8 @@ describe("the motion", () => {
     const c = smith?.c ? [smith.c] : [];
     const at = (t: number) => discsAt(c, new Set(c.map((x) => x.id)), presets, t, "day");
     // the impact of this smith's own loop: his phase shifts it inside the hold
-    const t =
-      ((RIG_IMPACT.strike ?? 0) - seedOf(smith?.c.id ?? "") * RIG_LOOPS.strike.hold) *
-      RIG_LOOPS.strike.periodMs;
+    const seed = seedOf(smith?.c.id ?? "");
+    const t = ((RIG_IMPACT.strike ?? 0) - seed * RIG_LOOPS.strike.hold) * rigPeriod("strike", seed);
     // its contact shadow first, then its parts in order
     const [shadow, legs, hammer, body] = at(t);
     expect(shadow?.token).toBe("isoShadowVeil");

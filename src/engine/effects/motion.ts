@@ -856,11 +856,18 @@ export function rigHosts(preset: {
   };
 }
 
-/** Where in its loop a rig is at clock `t`: 0 to 1, each rig its phase inside the rest hold. */
+/** A rig's own loop length: its loop's period, up to half again as long by seed (never shorter: a hammer would hop). A phase inside the hold alone kept two
+ * women hauling water 300 px apart in step (round 7); a period of their own drifts them apart, and t = 0 stays the
+ * painted pose. */
+export function rigPeriod(loop: RigLoop, seed: number): number {
+  "worklet";
+  return RIG_LOOPS[loop].periodMs * (1 + 0.5 * seed);
+}
+
+/** Where in its loop a rig is at clock `t`: 0 to 1, each rig its phase inside the rest hold and its own period. */
 export function rigU(loop: RigLoop, t: number, seed: number): number {
   "worklet";
-  const l = RIG_LOOPS[loop];
-  const p = (t / l.periodMs + seed * l.hold) % 1;
+  const p = (t / rigPeriod(loop, seed) + seed * RIG_LOOPS[loop].hold) % 1;
   return p < 0 ? p + 1 : p;
 }
 

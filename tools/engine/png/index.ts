@@ -9,7 +9,7 @@ import { roadPaints } from "@/src/engine/scene/art";
 import { COIN_ARTS, liftLook } from "@/src/engine/scene/overlay";
 import { ROOT } from "../format";
 import { actorsAt } from "./actors";
-import { drawScene, type PngInput, type Raster } from "./draw";
+import { drawScene, mirror, type PngInput, type Raster } from "./draw";
 import { appWave, levelOfGround } from "./lights";
 import { bodyKey, bodySheet, partRefs, roadPiecesOf } from "./resolve";
 import { drawTtf, textWidth } from "./ttf";
@@ -163,7 +163,11 @@ export function pngFrames(input: PngInput, ts: readonly number[], options: Optio
       },
       (e) => {
         const raster = rasters.get(keyOf(e) ?? "");
-        return raster ? { ...raster, sheet: sheetOf(e)?.sheet } : null;
+        if (!raster) return null;
+        // a mirrored figure (traits.mirror): its pose is already flipped across the feet, the painting turns with it
+        const body = e.traits.mirror ? { ...raster, data: raster.data.slice() } : raster;
+        if (e.traits.mirror) mirror(body);
+        return { ...body, sheet: sheetOf(e)?.sheet };
       },
       (e) =>
         refsOf(e).flatMap((r) => {

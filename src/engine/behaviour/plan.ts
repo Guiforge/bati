@@ -23,6 +23,7 @@ import type {
   Scene,
   SceneInput,
 } from "../scene/types";
+import { mirroredFor, sideOfInterest, twinsAt } from "./facing";
 import {
   type AnimalPlan,
   type AnimalSpot,
@@ -45,6 +46,8 @@ export type WaveSegment = {
   /** When the rank applies: t0 - rankLeadMs (trade.json, 120) for a walk segment, clamped at 0. */
   rankFrom: number;
   work?: true;
+  /** A trader's stop drawn mirrored (facing.ts): it looks left at what it stands by, or turns from a twin. */
+  face?: -1;
   /** Night only: the building whose door this trader act stands at, drawn in front of that building. */
   door?: BuildingId;
 };
@@ -228,6 +231,33 @@ type World = {
   landings: Map<string, Home>;
 };
 type Mover = { segments: readonly TradeSegment[]; end: Cell };
+
+/** Whether a trader standing on a cell is drawn mirrored (facing.ts): it looks at its point of interest, or, looking at
+ * nothing, turns the other way from an inhabitant in the same painting within twinsAt. Stable for the whole stop. */
+function traderLooks(
+  content: Content,
+  level: number,
+  standing: readonly BuildingId[],
+  objects: readonly Entity[],
+): (role: string, cell: Cell) => boolean {
+  type Sheet = { day: { key: string } };
+  const sheets = content.actorSheetsConfig() as Record<string, Record<string, Sheet | undefined>>;
+  const figures = objects.flatMap((e) => {
+    const [role = "", pose = "idle"] =
+      e.slot.find((p) => p.part === "body")?.visual.split(".") ?? [];
+    const key = sheets[role]?.[pose]?.day.key;
+    return e.kind === "inhabitant" && key
+      ? [{ cell: e.footprint.corner, key, mirror: e.traits.mirror === true }]
+      : [];
+  });
+  const cells = figures.map((f) => f.cell);
+  return (role, cell) => {
+    const side = sideOfInterest(content, level, standing, cell, cells);
+    if (side !== 0) return mirroredFor(side, {});
+    const key = sheets[role]?.idle?.day.key;
+    return figures.some((f) => f.key === key && !f.mirror && twinsAt(f.cell, cell));
+  };
+}
 
 /** A trader who does not walk this wave: at work when it stands on one of its own places (G8L-19), else idle. */
 const stay = (at: Cell, horizon: number, work = false): TradeSegment[] => [
@@ -700,6 +730,7 @@ export function planWave(input: WaveInput): WavePlan {
             )
           );
         });
+  const looks = traderLooks(content, level, w.standing, objects);
   const tradeActors = roles.map((r): WaveActor => {
     const t = traders[r] as Mover;
     ends[`trader:${r}`] = t.end;
@@ -708,7 +739,11 @@ export function planWave(input: WaveInput): WavePlan {
       kind: "trader",
       configId: r,
       steps: [],
-      segments: t.segments.flatMap((s) => toWave(w.order, s, lead, doorAt)),
+      segments: t.segments.flatMap((s) =>
+        toWave(w.order, s, lead, doorAt).map((g) =>
+          s.state === "act" && looks(r, s.from) ? { ...g, face: -1 as const } : g,
+        ),
+      ),
       ...((content.actorsConfig() as Record<string, { lines: string | null } | undefined>)[r]
         ?.lines === null && { extra: true as const }),
     };

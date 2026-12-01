@@ -18,6 +18,9 @@ const pose = z.strictObject({
   from: level,
   needs: z.enum(["wall", "neighbour"]).nullable(),
   image: z.string().min(1),
+  // behaviour/facing.ts: false keeps the painting as drawn (two talkers, a lit well block); the side it looks at, right unless said
+  mirror: z.literal(false).optional(),
+  faces: z.enum(["left", "right"]).optional(),
 });
 
 const story = z.strictObject({

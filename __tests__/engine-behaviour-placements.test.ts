@@ -82,6 +82,9 @@ const cellOf = (e: Entity): Cell => {
 };
 const feetOf = (e: Entity): Point => project([cellOf(e)[0] + 0.5, cellOf(e)[1] + 0.5]);
 const roleOf = (e: Entity) => e.id.slice("inhabitant:".length).split("@")[0] ?? "";
+/** Where a figure's anchor lands, `ax` dp into its painting: a mirrored figure's box is flipped across its feet (facing.ts). */
+const anchorX = (e: Entity, ax: number) =>
+  e.traits.mirror ? e.pose.x + e.pose.w - ax : e.pose.x + ax;
 const poseOf = (e: Entity) => e.slot.find((s) => s.part === "body")?.visual.split(".")[1] ?? "";
 const footprintCells = (e: Entity): Cell[] =>
   Array.from({ length: e.footprint.size[0] * e.footprint.size[1] }, (_, i) => [
@@ -408,7 +411,7 @@ describe("the rest poses as actor sheets", () => {
           expect(s.scale === undefined).toBe(pose === "idle");
           expect(e.pose.w).toBeCloseTo(s.frame[0] * ks, 6);
           expect(e.pose.h).toBeCloseTo(s.frame[1] * ks, 6);
-          expect(e.pose.x + s.anchor[0] * ks).toBeCloseTo(cx, 6);
+          expect(anchorX(e, s.anchor[0] * ks)).toBeCloseTo(cx, 6);
           expect(e.pose.y + s.anchor[1] * ks).toBeCloseTo(cy, 6);
           checked++;
         }

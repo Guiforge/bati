@@ -60,7 +60,8 @@
       "at": ["place:square", "place:gate"],
       "from": 1,
       "needs": null,
-      "image": "repos/repos_porte_panier"
+      "image": "repos/repos_porte_panier",
+      "faces": "left"
     },
     {
       "id": "reads",
@@ -81,7 +82,8 @@
       "at": ["place:square", "place:gate"],
       "from": 6,
       "needs": "neighbour",
-      "image": "repos/repos_discutent"
+      "image": "repos/repos_discutent",
+      "mirror": false
     },
     {
       "id": "stacks_crates",
@@ -95,7 +97,8 @@
       "at": ["building:well"],
       "from": 8,
       "needs": null,
-      "image": "repos/repos_puise"
+      "image": "repos/repos_puise",
+      "mirror": false
     },
     {
       "id": "looks_far",

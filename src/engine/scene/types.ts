@@ -155,6 +155,8 @@ export type Entity = {
     minHitDp?: number;
     /** The contact shadow's ellipse box in map dp (inhabitants). */
     contact?: { x: number; y: number; w: number; h: number };
+    /** A standing figure drawn mirrored (behaviour/facing.ts): its pose is already flipped across its feet, so it turns about the box's centre. */
+    mirror?: true;
     /** A skirt's earth patch outline in map dp. */
     patch?: readonly Point[];
     /** The earth look of a skirt's patch, a dressing.json kit entry. */

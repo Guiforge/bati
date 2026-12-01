@@ -1382,7 +1382,7 @@ function drawPainted(
 }
 
 /** Mirrors a raster across, in place. */
-function mirror(r: Raster): void {
+export function mirror(r: Raster): void {
   for (let y = 0; y < r.h; y++)
     for (let x = 0; x < r.w / 2; x++) {
       const [a, b] = [(y * r.w + x) * 4, (y * r.w + (r.w - 1 - x)) * 4];

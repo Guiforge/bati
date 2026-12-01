@@ -13,6 +13,7 @@ import { entityId } from "../scene/ids";
 import { KINDS } from "../scene/kinds";
 import type { BuildingId, Content, Entity, SceneInput } from "../scene/types";
 import { type ByBand, inBand, unequal, type Weights, weightOf } from "./band";
+import { mirroredFor, sideOfInterest, twinsAt } from "./facing";
 import { placeCells, tradesShown } from "./trade";
 
 /** The square: the first shared place of trade.json, the one content names first. */
@@ -37,6 +38,9 @@ type Config = {
     readonly at: readonly string[];
     readonly from: number;
     readonly needs: string | null;
+    /** facing.ts mirroredFor: false keeps the painting as drawn; `faces`, the side it looks at (right unless said). */
+    readonly mirror?: boolean;
+    readonly faces?: "left" | "right";
   }[];
   readonly stories: readonly {
     readonly when: string | null;
@@ -427,6 +431,24 @@ function traderTwin(d: Day, keyOf: (role: string) => string | undefined) {
   };
 }
 
+/** Each figure mirrored or not (facing.ts): it looks at its point of interest; one that looks at nothing turns the
+ * other way from an earlier figure in the same painting (`keyOf`) standing within twinsAt, so the two are no twins. */
+function mirrorsOf(d: Day, keyOf: (i: number) => string | undefined): boolean[] {
+  const standing = d.standing as BuildingId[];
+  const others = d.figs.map((f) => f.cell);
+  const out: boolean[] = [];
+  d.figs.forEach((f, i) => {
+    const sheet: { mirror?: boolean; faces?: "left" | "right" } =
+      d.cfg.poses.find((p) => p.id === f.pose) ?? {};
+    const side = sideOfInterest(d.content, d.n, standing, f.cell, others);
+    const twin = d.figs
+      .slice(0, i)
+      .some((g, j) => keyOf(j) === keyOf(i) && !out[j] && twinsAt(g.cell, f.cell));
+    out.push(mirroredFor(side, sheet) || (side === 0 && twin && sheet.mirror !== false));
+  });
+  return out;
+}
+
 /** How far above its footprint's back edge a building must cover a figure's feet to veil it, map dp: one cell row, a roof, not a low wall. */
 export const VEIL_RISE_DP = CELL_DP / 2;
 
@@ -686,6 +708,11 @@ export function placeInhabitants(
     (r) => sheets[r] !== undefined,
     traderTwin(d, (r) => sheets[r]?.idle.day.key),
   );
+  const mirrors = mirrorsOf(d, (i) => {
+    const r = roles[i] ?? "";
+    const pose = d.figs[i]?.pose || "idle";
+    return sheets[r]?.[pose]?.day.key ?? sheets[r]?.idle.day.key;
+  });
   const k = CELL_DP / ART_CELL_PX;
   const painted = new Set<string>();
   return d.figs.flatMap((f, i) => {
@@ -702,6 +729,10 @@ export function placeInhabitants(
     const quiet = size[0] * size[1] > 1 && painted.has(pair);
     painted.add(pair);
     const [fx, fy] = project([f.cell[0] + 0.5, f.cell[1] + 0.5]);
+    const x = fx - anchor[0] * ks;
+    const w = day.w * ks;
+    // mirrored about the feet: the box flips across fx, so the renderer turns it about its own centre
+    const mirror = !quiet && mirrors[i] === true;
     return {
       id: entityId("inhabitant", r, f.cell),
       kind: "inhabitant",
@@ -711,12 +742,15 @@ export function placeInhabitants(
       rankRule: KINDS.inhabitant.rankRule,
       blocks: KINDS.inhabitant.blocks,
       // the sheet's anchor (the feet) stands on the cell centre
-      pose: { x: fx - anchor[0] * ks, y: fy - anchor[1] * ks, w: day.w * ks, h: day.h * ks },
+      pose: { x: mirror ? 2 * fx - x - w : x, y: fy - anchor[1] * ks, w, h: day.h * ks },
       configId: r,
       // a pair's painting holds both talkers around its drawer's feet: one shadow there, as wide as the figures it holds
       traits: quiet
         ? {}
-        : { contact: footShadow([fx, fy], day.w * ks * size[0] * size[1], size[0] * size[1]) },
+        : {
+            contact: footShadow([fx, fy], w * size[0] * size[1], size[0] * size[1]),
+            ...(mirror && { mirror: true as const }),
+          },
     };
   });
 }

@@ -61,7 +61,8 @@ const TURN_MS = 180;
 /** An inhabitant: its slot parts like every kind. Turned by a tap through a mirror wrapper that exists only while it has a facing. */
 export function Actor(props: EntityViewProps) {
   const facing = useFacing(props.entity.id);
-  const pop = useBreath(props.entity.id, props.entity.kind === "inhabitant");
+  const mirror = props.entity.traits.mirror ? -1 : 1;
+  const pop = useBreath(props.entity.id, props.entity.kind === "inhabitant", mirror);
   return facing ? (
     <Turned {...props} facing={facing} pop={pop} />
   ) : (
@@ -69,13 +70,16 @@ export function Actor(props: EntityViewProps) {
   );
 }
 
-/** A still inhabitant breathes: its host swells about the feet on the map's clock (no timer of its own), still under reduced motion; `undefined` for any other kind. */
-function useBreath(id: string, on: boolean) {
+/** A still inhabitant breathes: its host swells about the feet on the map's clock (no timer of its own), still under reduced motion; `undefined` for any other kind. `mirror` -1 turns it about its box's centre for good (traits.mirror: the box is already flipped across the feet). */
+function useBreath(id: string, on: boolean, mirror: number) {
   const doors = useContext(DoorsContext);
   const reducedMotion = useContext(ReducedMotionContext);
   const phase = daySeed(id) / 10000;
   const style = useAnimatedStyle(() => ({
-    transform: [{ scaleY: doors && !reducedMotion ? breathScale(doors.t.get(), phase) : 1 }],
+    transform: [
+      { scaleX: mirror },
+      { scaleY: doors && !reducedMotion ? breathScale(doors.t.get(), phase) : 1 },
+    ],
   }));
   return on ? { style } : undefined;
 }
@@ -87,9 +91,11 @@ function Turned({
 }: EntityViewProps & { facing: Facing; pop: ReturnType<typeof useBreath> }) {
   const turn = useSharedValue(1);
   const reducedMotion = useContext(ReducedMotionContext);
+  // the tap names a side on screen, the host's own mirror sits under this turn
+  const sens = facing.sens * (props.entity.traits.mirror ? -1 : 1);
   useEffect(() => {
-    turn.set(reducedMotion ? facing.sens : withTiming(facing.sens, { duration: TURN_MS }));
-  }, [facing, turn, reducedMotion]);
+    turn.set(reducedMotion ? sens : withTiming(sens, { duration: TURN_MS }));
+  }, [sens, turn, reducedMotion]);
   const { pose } = props.entity;
   const fx = pose.x + pose.w / 2;
   const style = useAnimatedStyle(() => ({
@@ -234,10 +240,12 @@ function SheetImage({
   return <AnimatedImage {...props} style={[style, slide]} />;
 }
 
-/** A trader or a bird going left is drawn mirrored: their sheets are painted facing right (a bird's crossing is a walk segment too). */
+/** A trader or a bird going left is drawn mirrored: their sheets are painted facing right (a bird's crossing is a walk segment too). A trader's stop keeps the side plan.ts gave it (`face`, facing.ts). */
 function facingOf(kind: WaveActor["kind"], act: WaveSegment | undefined): number {
   "worklet";
-  return kind !== "animal" && act?.state === "walk" && act.to[0] < act.from[0] ? -1 : 1;
+  if (kind === "animal") return 1;
+  if (act?.state === "walk") return act.to[0] < act.from[0] ? -1 : 1;
+  return act?.face ?? 1;
 }
 
 /** The breath of a trader at work (1 when it walks or stands idle). */
@@ -491,7 +499,12 @@ function Mirror({
   const style = useAnimatedStyle(() => ({
     transform: [
       { translateX: fx },
-      { scaleX: turnHeld(segments, startMs, t.get(), at, until) ? turn.get() : 1 },
+      // the tap names a side on screen: undo the stop's own mirror (its host's facingOf) under it
+      {
+        scaleX: turnHeld(segments, startMs, t.get(), at, until)
+          ? turn.get() * (activeSegment(segments, t.get() - startMs)?.face ?? 1)
+          : 1,
+      },
       { translateX: -fx },
     ],
   }));

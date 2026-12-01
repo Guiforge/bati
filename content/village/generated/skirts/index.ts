@@ -135,24 +135,24 @@ export function skirtsConfig() {
       night: { h: 298, key: "content/village/generated/skirts/5a4cbbab77108f25.webp", w: 801 },
     },
     "skirt:druid_grove@0,-6#grand": {
-      day: { h: 302, key: "content/village/generated/skirts/23e62086588e384f.webp", w: 801 },
-      night: { h: 302, key: "content/village/generated/skirts/b30e5fc9d01215c4.webp", w: 801 },
+      day: { h: 302, key: "content/village/generated/skirts/6e60d9ff6a090da1.webp", w: 801 },
+      night: { h: 302, key: "content/village/generated/skirts/ee625d3661f367e3.webp", w: 801 },
     },
     "skirt:druid_grove@0,-6#legendary": {
-      day: { h: 302, key: "content/village/generated/skirts/440b8c72aaa8a163.webp", w: 801 },
-      night: { h: 302, key: "content/village/generated/skirts/fc19684e682f326f.webp", w: 801 },
+      day: { h: 302, key: "content/village/generated/skirts/da0dea904b7f4902.webp", w: 801 },
+      night: { h: 302, key: "content/village/generated/skirts/0cca6451c704b50f.webp", w: 801 },
     },
     "skirt:druid_grove@0,-6#mythic": {
-      day: { h: 302, key: "content/village/generated/skirts/dfa9a0f546eca260.webp", w: 801 },
-      night: { h: 302, key: "content/village/generated/skirts/a252fee3eaaf73f5.webp", w: 801 },
+      day: { h: 302, key: "content/village/generated/skirts/ea7bf4859e3af252.webp", w: 801 },
+      night: { h: 302, key: "content/village/generated/skirts/0d61aee17ceb45a2.webp", w: 801 },
     },
     "skirt:druid_grove@0,-6#rough": {
-      day: { h: 302, key: "content/village/generated/skirts/d29f600cbeb8b0ec.webp", w: 801 },
-      night: { h: 302, key: "content/village/generated/skirts/e214c1cbd10fb1c4.webp", w: 801 },
+      day: { h: 302, key: "content/village/generated/skirts/1fac75ab3816cfd3.webp", w: 801 },
+      night: { h: 302, key: "content/village/generated/skirts/88d55fe183f3c023.webp", w: 801 },
     },
     "skirt:druid_grove@0,-6#solid": {
-      day: { h: 302, key: "content/village/generated/skirts/9a6b3e392e0677d8.webp", w: 801 },
-      night: { h: 302, key: "content/village/generated/skirts/2d20f380c45751f8.webp", w: 801 },
+      day: { h: 302, key: "content/village/generated/skirts/ee03e2b5f05d0466.webp", w: 801 },
+      night: { h: 302, key: "content/village/generated/skirts/cb0c435e2fe6d712.webp", w: 801 },
     },
     "skirt:farm@-2,2#grand": {
       day: { h: 305, key: "content/village/generated/skirts/d0f63d6c0a908f9a.webp", w: 808 },

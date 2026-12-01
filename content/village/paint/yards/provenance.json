@@ -53,7 +53,7 @@
     "model": "flux-3-image-klein",
     "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
     "derived_from": "the day ground raster, at the level the building first stands at, of the building's skirt box (tools/engine/generate-ground-raster.ts)",
-    "how": "G8L-30 (G8L-16 procedure, new plot of the portrait layout): a Klein paint-over of the yard in context (docs/architecture/engine/g8-look/tracks/g8l-30/paint.py, attempt 1, candidate 1, seed 3872221354), cut by cut.py under the feathered yard mask of inputs.ts; the ground around is not kept"
+    "how": "G8L-30 (G8L-16 procedure, new plot of the portrait layout): a Klein paint-over of the yard in context (docs/architecture/engine/g8-look/tracks/g8l-30/paint.py, attempt 1, candidate 1, seed 3872221354), cut by cut.py under the feathered yard mask of inputs.ts; the ground around is not kept; 2026-12-01 retouch: the painted stream corner and its bank line (lower right) cleared to alpha 0 so the real stream shows, not a second misaligned one (owner issue 4)"
   },
   "content/village/paint/yards/farm.webp": {
     "provider": "Black Forest Labs (direct API)",

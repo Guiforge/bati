@@ -362,11 +362,13 @@ export function lightAlpha(kind: string, t: number, seed: number): number {
 export const REFLECTION_LOOK = {
   periodMs: 2500,
   /** The streak's thickness, dp: its length is water.json's `reflections.length`. */
-  size: 1.6,
-  blur: 4,
+  size: 1.2,
+  // a soft streak, mostly blur: a flat pill read as a stone on the water (round 7)
+  blur: 5,
   spread: 0,
-  day: { token: "isoCendreClaire", alpha: 0.5 },
-  night: { token: "isoEcumePaleNuit", alpha: 0.6 },
+  day: { token: "isoEcumePale", alpha: 0.55 },
+  // moonlight: cool and bright, never the grey of the night's foam
+  night: { token: "isoEcumeVive", alpha: 0.8 },
 } as const;
 
 /** A reflection group's share of its glide (`u`, 0 to 1) or its opacity at clock `t`: group `g` of `delays` starts

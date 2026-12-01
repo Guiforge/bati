@@ -28,8 +28,24 @@ export function StreamGlints({
   );
   if (glints.length === 0) return null;
   const { delays, length, course } = waterConfig().reflections;
+  // each cell glints twice, the second streak half a glide on and in the next group: a few streaks at different
+  // phases on screen at once, never one pill alone (round 7), for no extra host
+  const twice = glints.flatMap((c, i) => {
+    const [dx, dy] = [(c.to[0] - c.from[0]) / 2, (c.to[1] - c.from[1]) / 2];
+    // across the flow, a third of the glide to the other side
+    const [ax, ay] = [-dy / 1.5, dx / 1.5];
+    const echo: Glint = {
+      id: `${c.id}/echo`,
+      from: [c.from[0] + dx + ax, c.from[1] + dy + ay],
+      to: [c.to[0] + dx + ax, c.to[1] + dy + ay],
+    };
+    return [
+      { c, g: i % delays },
+      { c: echo, g: (i + 1) % delays },
+    ];
+  });
   const groups = Array.from({ length: delays }, (_, g) =>
-    glints.filter((_, i) => i % delays === g),
+    twice.filter((x) => x.g === g).map((x) => x.c),
   );
   return groups.map((list, g) =>
     list[0] ? (

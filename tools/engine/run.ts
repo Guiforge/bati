@@ -56,8 +56,9 @@ import { contactSheet, FILM_MAX_FRAMES, filmTimes } from "./film";
 import { ROOT } from "./format";
 import { walkImages, webpSize } from "./generate";
 import { runLife } from "./life-cmd";
+import { runMove } from "./move-cmd";
 import { runPlace } from "./place-cmd";
-import { checkPlacement, type Decor } from "./placement-check";
+import { type Decor, layoutErrors } from "./placement-check";
 import { checkPlaces, type LayoutData, type PlaceData } from "./places-check";
 import { encodeRaster, png, pngFrames, renderInstalled } from "./png";
 import { appUi, buildingPanel, COMPACT_TITLE, type PanelPainting, WALK_SCRIM } from "./png/app-ui";
@@ -93,7 +94,7 @@ import { type ContentError, validateContent } from "./validate";
 import { runWave } from "./wave-cmd";
 
 const COMMANDS =
-  "agree | assets | budget | check | diff | film | inspect | life | new | place | png | profile | render | roads | scene | schema | sheet | validate | wave";
+  "agree | assets | budget | check | diff | film | inspect | life | move | new | place | png | profile | render | roads | scene | schema | sheet | validate | wave";
 const KINDS: readonly string[] = Object.keys(SCHEMAS).sort();
 const MAP_DIR = "content/village/map";
 const REPO_DIR = "content/village";
@@ -143,38 +144,7 @@ function crossFile(kind: string, data: unknown): ContentError[] {
   if (kind === "dressing")
     return checkDressing(data as { kits: Record<string, { pieces: string[] }> });
   if (kind === "layout") {
-    const world = { layout: data as LayoutData, decor: mapJson("decor") as Decor };
-    return world.layout.placements.flatMap((p, i): ContentError[] => {
-      const file = path.join(ROOT, REPO_DIR, "buildings", p.building, "building.json");
-      // G8L-48: or a building with no player rank, crowns only (the monument)
-      const rankless = () =>
-        Object.keys((JSON.parse(fs.readFileSync(file, "utf8")) as { stages?: object }).stages ?? {})
-          .length === 0;
-      if (
-        !fs.existsSync(file) ||
-        !((buildingCodes as readonly string[]).includes(p.building) || rankless())
-      )
-        return [
-          {
-            path: `layout.placements.${i}.building`,
-            expected: "a building of buildingCodes with a building.json",
-            found: JSON.stringify(p.building),
-          },
-        ];
-      // a building.json that is not JSON, or off its schema, is reported by its own validation
-      let def: unknown;
-      try {
-        def = readJson(file);
-      } catch {
-        return [];
-      }
-      if (validateContent("building", def).length > 0) return [];
-      return checkPlacement(p.building, p.at, world, `layout.placements.${i}.at`).map((e) => ({
-        path: e.path,
-        expected: e.message,
-        found: null,
-      }));
-    });
+    return layoutErrors(data as LayoutData, mapJson("decor") as Decor);
   }
   if (kind !== "places") return [];
   const layout = mapJson("layout") as LayoutData;
@@ -1277,6 +1247,7 @@ const ARGV_ONLY = new Map<string, (argv: readonly string[]) => Result>([
   ["budget", runBudget],
   ["life", runLife],
   ["roads", runRoads],
+  ["move", runMove],
   ["place", runPlace],
   ["wave", runWave],
   ["profile", runProfile],

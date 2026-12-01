@@ -205,6 +205,23 @@ describe("overlay", () => {
     expect(px(r, Math.floor(cx + 60), Math.floor(cy))).toEqual([0, 0, 0, 0]);
   });
 
+  test("grid labels a negative cell with its minus sign, and draws no labels under scale 1", () => {
+    const { r } = drawn(["grid"]);
+    const minus = (GLYPHS["-"] ?? []).flatMap((row, y) =>
+      [...row].flatMap((c, x) => (c === "#" ? [[x, y] as const] : [])),
+    );
+    // a lit minus (white, alpha 255) sits at some offset whose whole 5x7 bar is white
+    const white = (x: number, y: number) => px(r, x, y).join() === "255,255,255,255";
+    const found = lit(r).some((i) => {
+      const [x, y] = [(i % r.w) - 0, Math.floor(i / r.w) - 3];
+      return minus.every(([dx, dy]) => white(x + dx, y + dy));
+    });
+    expect(found).toBe(true);
+    const { r: small } = drawn(["grid"], synthScene(), 0.5);
+    const solid = lit(small).filter((i) => small.data[i * 4 + 3] === 255);
+    expect(solid).toEqual([]);
+  });
+
   test("grid draws pixels outside every entity box", () => {
     const { r } = drawn(["grid"]);
     const outside = lit(r).filter((i) => {

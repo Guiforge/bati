@@ -8,6 +8,8 @@ export const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname)
 export const HARNESS = path.join(ROOT, "tools/harness");
 export const ENGINE_DOCS = path.join(ROOT, "docs/architecture/engine");
 export const TASKS_FILE = path.join(ENGINE_DOCS, "tasks.json");
+/** Done tasks moved out of tasks.json so agents read a short list; the harness still sees them. */
+export const TASKS_ARCHIVE = path.join(ENGINE_DOCS, "progress/tasks-done.json");
 export const STATE = path.join(ROOT, ".harness");
 
 export const STATUSES = ["todo", "done", "blocked", "waiting-human"];
@@ -211,12 +213,20 @@ export function hitLimit(logFile, from = 0, patterns = []) {
 
 // ---------- task list ----------
 
-export function loadTasks() {
-  return readJson(TASKS_FILE);
+const archived = (archive) => (fs.existsSync(archive) ? readJson(archive).tasks : []);
+
+/** tasks.json plus the archive, archived first; an id in both is the active file's (it changed since). */
+export function loadTasks(file = TASKS_FILE, archive = TASKS_ARCHIVE) {
+  const list = readJson(file);
+  const active = new Set(list.tasks.map((t) => t.id));
+  return { ...list, tasks: [...archived(archive).filter((t) => !active.has(t.id)), ...list.tasks] };
 }
 
-export function saveTasks(list) {
-  writeJson(TASKS_FILE, list);
+/** Writes tasks.json without the archived tasks, unless one changed (a reset to todo): that one comes back. */
+export function saveTasks(list, file = TASKS_FILE, archive = TASKS_ARCHIVE) {
+  const frozen = new Map(archived(archive).map((t) => [t.id, JSON.stringify(t)]));
+  const tasks = list.tasks.filter((t) => frozen.get(t.id) !== JSON.stringify(t));
+  writeJson(file, { ...list, tasks });
 }
 
 function shapeProblems(t, where) {

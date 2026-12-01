@@ -995,6 +995,7 @@ Run with `tsx` (a dev dependency, MIT) against `tools/engine/cli.ts`, which impo
 | `film --level 12 --from 0 --to 5000 --step 250 --out film.png` | Node | a contact sheet: the same view at successive instants, walkers and effects at their place for each `t` |
 | `check building <id>`, `check actor <id>` | Node | one verdict after adding or changing content: `validate`, the budget delta, the thing drawn in its place by day and by night, the measurable rows of the style bible |
 | `place <building>` | Node | the cells where the building fits (Seams) |
+| `move <id>=<x>,<y> ... [--json]` | Node | moves buildings in layout.json, all together (a swap passes): `x,y` is the footprint corner with the smallest gx and gy; reruns `scripts/layout/paliers.py`, validates the whole layout and restores the file byte for byte on any error. It lists what it did not touch (the building's `island.access`, its `places.json` stand spots, the `decor.json` props tied to it) and the line `npm run content && npm run engine -- validate`: run `npm run content` to see the move in renders |
 
 ### Scene to PNG, without a browser
 

@@ -41,6 +41,7 @@ import {
   saveTasks,
   sh,
   shAsync,
+  TASKS_ARCHIVE,
   TASKS_FILE,
   tail,
   validateTasks,
@@ -703,9 +704,15 @@ const mergedSinceFull = [];
 /** Harness-owned and Guillaume-owned files, kept across every reset of the main checkout. */
 function keptFiles() {
   const inDir = (d) => (fs.existsSync(d) ? fs.readdirSync(d).map((f) => path.join(d, f)) : []);
-  return [TASKS_FILE, PROGRESS, REVIEW, VALIDATIONS, ...inDir(NOTES), ...inDir(QUESTIONS)].filter(
-    (f) => fs.existsSync(f),
-  );
+  return [
+    TASKS_FILE,
+    TASKS_ARCHIVE,
+    PROGRESS,
+    REVIEW,
+    VALIDATIONS,
+    ...inDir(NOTES),
+    ...inDir(QUESTIONS),
+  ].filter((f) => fs.existsSync(f));
 }
 
 function snapshot() {
@@ -714,7 +721,7 @@ function snapshot() {
 
 function restore(saved, { tasks = true } = {}) {
   for (const [f, text] of saved) {
-    if (!tasks && f === TASKS_FILE) continue;
+    if (!tasks && (f === TASKS_FILE || f === TASKS_ARCHIVE)) continue;
     fs.mkdirSync(path.dirname(f), { recursive: true });
     fs.writeFileSync(f, text);
   }

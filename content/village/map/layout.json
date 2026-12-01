@@ -358,7 +358,7 @@
       "grass",
       "path",
       "grass",
-      "grass",
+      "path",
       "grass",
       "grass",
       "grass",
@@ -424,7 +424,7 @@
       "path",
       "grass",
       "grass",
-      "grass",
+      "path",
       "grass",
       "grass",
       "grass",
@@ -1065,7 +1065,8 @@
         [11, 6],
         [11, 5],
         [11, 4],
-        [11, 3]
+        [11, 3],
+        [11, 2]
       ],
       "druid_grove": [
         [12, 10],
@@ -1182,7 +1183,8 @@
         [8, 3],
         [8, 2],
         [7, 2],
-        [7, 1]
+        [7, 1],
+        [7, 0]
       ],
       "tent": [[12, 10], [11, 10], [10, 10], [9, 10], [8, 10], [7, 10], [6, 10], [5, 10], [4, 10]],
       "training_dummy": [
@@ -1885,7 +1887,7 @@
     { "building": "campfire", "at": [12, 11] },
     { "building": "castle_wall", "at": [17, 9] },
     { "building": "champion_arena", "at": [-8, -6] },
-    { "building": "dragon_lair", "at": [10, 0] },
+    { "building": "dragon_lair", "at": [11, -1] },
     { "building": "druid_grove", "at": [0, -6] },
     { "building": "farm", "at": [-2, 2] },
     { "building": "forge", "at": [12, 7] },
@@ -1895,7 +1897,7 @@
     { "building": "keep", "at": [15, 19] },
     { "building": "monument", "at": [10, 18] },
     { "building": "observatory", "at": [-6, 4] },
-    { "building": "quarry", "at": [6, -1] },
+    { "building": "quarry", "at": [7, -2] },
     { "building": "tent", "at": [4, 8] },
     { "building": "training_dummy", "at": [4, 1] },
     { "building": "watchtower", "at": [17, 6] },

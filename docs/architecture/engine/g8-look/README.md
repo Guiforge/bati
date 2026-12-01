@@ -24,13 +24,17 @@ suite is red in many places by design. Section 5 is the list.
   from 7, dressed flagstones on the avenue at 10 and every heart street at 11, the star square at 12 (G8L-66 paint,
   star rebuilt by G8L-89, reads as light tips round the campfire's yard). Network pruned with main streets (G8L-10).
 - **Keep**: rankless building `keep` at cell (15, 19), south edge (`content/village/buildings/keep/building.json`,
-  crowns from 7, 9, 10, 11, 12, `scale` 1.156 since G8L-89; stages `keep_base`, `keep_roofed`, `keep_full`,
+  crowns from 7, 9, 10, 11, 12, `scale` 1.156 since G8L-89, growing to 1.23 at 11 and 1.3 at 12 (lot D, a silhouette step at
+  the opening; above 1.3 the sprite softens at zoom 2.667); stages `keep_base`, `keep_roofed`, `keep_full`,
   `keep_hoard`, `keep`, level 12 cones in aged brass). Hidden 0 % and hides 0 % at every level (wave 20 cover). Earth
   ring at its foot (G8L-92). Opens the village drawer, wears no coin.
 - **Monument**: rankless `monument` (`RanklessId = "monument" | "keep"`, hand-kept in
-  `content/village/generated/types.ts`), crowns `scale` 1.3694 (70 %, G8L-82). 10: plinth with a planted sword,
+  `content/village/generated/types.ts`), crowns `scale` 1.3694 (70 %, G8L-82) at 10, 1.44 at 11, 1.5 at 12 (lot D). 10: plinth with a planted sword,
   braziers; 11: statue under a crimson veil (moonlit, `VEIL_NIGHT`); 12: unveiled weathered bronze hero (G8L-65,
   muted by G8L-75). Stands at the gate, not at the heart (G8L-48; wave 11 puts its yard at cell (10, 18), verify).
+- **Plaza banners** (lot D): two red `etendard_1` at cells (13, 14) and (15, 12), the fire plaza's south corners,
+  from 10 until 12; at 12 two gold `etendard_or_1` take the same cells (red turns gold), the third gold one stays at
+  (13, 19) beside the keep.
 - **Heart**: the campfire is the heart at every level (solid ring, grand flagstone circle with torches, legendary
   bronze bowl on wrought-iron feet, mythic brazier on four stone piers since G8L-82: no lions). Mythic lays no yard
   (`YARD_PAVED`).
@@ -56,8 +60,9 @@ suite is red in many places by design. Section 5 is the list.
 - **Title**: full block "tier · Niveau N · hero title" with the crest line; while walking (past 1.04 x the opening
   zoom) a folded one-line title "Rochebrune  Capitale éternelle" over an 80 dp scrim (`WALK_SCRIM`); drawer strip "Ton
   village, palier 12".
-- **Camera**: opening frame at `OPENING_FLOOR` 0.69 for 7 to 12 (width-bound), `OPENING_INSET` 12 dp, lifted at 10 to
-  12 by `layout.json` `zoom.openingLift` 73 dp as far as no trophy is cut. Walking clamp (`TOWN` in
+- **Camera**: opening frame at `OPENING_FLOOR` 0.69 for 7 to 12 (width-bound), `OPENING_INSET` 12 dp, lifted by
+  `layout.json` `zoom.openingLift` (screen dp) as far as no trophy is cut: 30 at 1, then a ramp 8, 14, 25 from 7 to 9
+  and 25 to 12 (lot D, was a 73 dp jump at 10 that saturated at 25), so the town's foot holds still from 8 to 12. Walking clamp (`TOWN` in
   `src/engine/core/camera.ts`: share 1, margin 0.15, ramp 0.1, foot 0.85): past the opening the visible map stays in
   the built hull plus 15 %, and the town's lowest foot never sits above 85 % of the map box (G8L-93).
 - **Life**: walkers back (`content/village/map/quality.json` `walkersPerWave` lite 2, standard 3, rich 4, G8L-49);

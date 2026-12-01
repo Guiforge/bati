@@ -57,16 +57,16 @@
   ],
   "scale": 1.25,
   "stages": {
-    "rough": { "anchor": [448, 1076], "production": false, "status": "judged", "visual": "rough" },
-    "solid": { "anchor": [448, 1071], "production": false, "status": "judged", "visual": "solid" },
-    "grand": { "anchor": [448, 948], "production": false, "status": "judged", "visual": "grand" },
+    "rough": { "anchor": [356, 1030], "production": false, "status": "judged", "visual": "rough" },
+    "solid": { "anchor": [356, 1025], "production": false, "status": "judged", "visual": "solid" },
+    "grand": { "anchor": [356, 902], "production": false, "status": "judged", "visual": "grand" },
     "legendary": {
-      "anchor": [448, 900],
+      "anchor": [425, 888],
       "production": false,
       "status": "judged",
       "visual": "legendary"
     },
-    "mythic": { "anchor": [525, 680], "production": false, "status": "judged", "visual": "mythic" }
+    "mythic": { "anchor": [556, 649], "production": false, "status": "judged", "visual": "mythic" }
   },
   "teasers": [
     {

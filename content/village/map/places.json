@@ -76,7 +76,7 @@
       "walkTarget": true
     },
     "high_road": {
-      "cells": [[18, 16], [17, 18], [19, 17], [19, 18], [18, 19]],
+      "cells": [[3, 11], [1, 11]],
       "from": 8,
       "walkTarget": false
     },

@@ -635,9 +635,11 @@ describe("engine camera opening box", () => {
     expect(spans).toHaveLength(12);
     const zooms = levels.map((n) => frameAt(n).zoom);
     expect(zooms.map((z) => Math.round(z * 1e3) / 1e3)).toEqual([
-      1.36, 1.22, 0.965, 0.79, 0.775, 0.715, 0.69, 0.69, 0.69, 0.69, 0.69, 0.69,
+      1.485, 1.32, 0.885, 0.77, 0.76, 0.715, 0.69, 0.635, 0.63, 0.63, 0.63, 0.63,
     ]);
-    expect(zooms.every((z) => z >= OPENING_FLOOR && z <= (steps[2] ?? 1))).toBe(true);
+    // 2026-12-01: the floor is per level (layout.json zoom.openingFloor), 0.69 to level 7, lower from 8 where the village spreads
+    const floorAt = (n: number) => mapMeta.zoom.openingFloor?.[n - 1] ?? OPENING_FLOOR;
+    expect(zooms.every((z, i) => z >= floorAt(i + 1) - 1e-9 && z <= (steps[2] ?? 1))).toBe(true);
     const ratios = levels.slice(1).map((n) => ({
       n,
       ratio: (zooms[n - 1] ?? 0) / (zooms[n - 2] ?? 1),

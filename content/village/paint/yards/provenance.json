@@ -18,7 +18,7 @@
     "model": "flux-3-image-klein",
     "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
     "derived_from": "the level 12 day ground raster of the building's skirt box (tools/engine/generate-ground-raster.ts)",
-    "how": "G8L-16: a Klein paint-over of the yard in context (docs/architecture/engine/g8-look/tracks/g8l-16/paint.py, attempt 1, candidate 0, seed 1106759423), cut by cut.py under the feathered yard mask of inputs.ts; the ground around is not kept"
+    "how": "G8L-16: a Klein paint-over of the yard in context (docs/architecture/engine/g8-look/tracks/g8l-16/paint.py, attempt 1, candidate 0, seed 1106759423), cut by cut.py under the feathered yard mask of inputs.ts; the ground around is not kept; Lot E (docs/architecture/engine/g8-look/tracks/lot-e/retouch.py yards, 2026-12-01): its earth ran to the box's bottom edge, a straight cut under the barn once it moved a cell north; alpha faded out over the bottom 68 px along an irregular line, pixel edit, no repaint"
   },
   "content/village/paint/yards/campfire.webp": {
     "provider": "Black Forest Labs (direct API)",

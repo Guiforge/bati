@@ -26,18 +26,6 @@
     },
     {
       "kind": "dressing",
-      "source": "dressing-l01-03.webp",
-      "box": {
-        "x": -250.785,
-        "y": 70.777,
-        "w": 506.314,
-        "h": 302.467
-      },
-      "from": 1,
-      "until": 3
-    },
-    {
-      "kind": "dressing",
       "source": "camp.webp",
       "box": {
         "x": -120.0,

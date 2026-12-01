@@ -52,7 +52,9 @@ engine's own layers, then cut, by `docs/architecture/engine/g8-look/tracks/g8l-0
   dry-stone wall, rail fence and tall grass on that level's outline, with the island's bays filled with meadow.
 - `plots-lNN.webp`, from level N on: a calm, lighter patch under the plot of each building that first stands at N.
 - `fields.webp`, from level 4 on: the striped fields, since the interior covers the code's.
-- `dressing-l01.webp` (level 1) and `dressing-l01-03.webp` (levels 1 to 3): logs, stumps, staked plots.
+- `dressing-l01.webp` (level 1): the staked forge and fountain plots. Its logs and stumps, and the whole of
+  `dressing-l01-03.webp` (levels 1 to 3, logs and stumps), were cut away in Lot E (`tracks/lot-e/retouch.py`): red and
+  pink, with no ink line and no contact shadow.
 
 Every rim, plot and dressing source is toned to the interior first (their low-frequency difference on plain grass is
 added), so no tone seam shows where two paintings meet. A source with the island's frame but its own crop has a smaller

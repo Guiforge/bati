@@ -1,4 +1,4 @@
-// Lot E: a building's painted plinth (the quarry's ochre diamond) ends in a hard cut edge on the grass, and hides the
+// Lot E: a building's painted plinth (the range's sand yard) ends in a hard cut edge on the grass, and hides the
 // skirt's shadow and contact baked into the ground under it. This bake step works on the lit copies the app draws
 // (content/village/generated/lit/, never the source paintings), after the skirts are baked, and only for the ids in
 // PLINTH.ids. Step 1 (variants A and B): the plinth takes the skirt's cast shadow (same map, same tint, shadeRgb) outside
@@ -36,7 +36,7 @@ export const PLINTH: {
   /** One switch: "off" nothing, "A" shadow and foot, "B" A plus the yard-tinted ring and the eroded edge. */
   variant: "B",
   /** The buildings it applies to (configId). */
-  ids: ["quarry", "archery_range", "castle_wall", "tent", "dragon_lair", "barn", "observatory"],
+  ids: ["archery_range", "castle_wall", "tent", "dragon_lair", "barn", "observatory"],
   /** `gate`: dp past the footprint's outline over which the cast shadow fades in (inside it the body hides it). `reach`: dp
    * deep from the plinth's outline the shadow lies (the skirt's shadow is one wide blob under the whole plinth: laid on
    * all of it, the plinth went dark; the ring alone matches the shaded grass beyond its edge). */
@@ -49,24 +49,12 @@ export const PLINTH: {
   erode: { min: 4, max: 8, scale: 16, soft: 2 },
 };
 
-/**
- * Owner, 1 Dec: the quarry's earth slab still read as a sticker, its 4-8 dp bite too small for a 2x2 pad with thick
- * painted sides. It takes a wide, soft, ragged front edge that its yard shows through, a deeper yard-tinted ring and a
- * lighter foot (the painted side faces are dark already). `lift`: dp above the footprint's front line the edge counts as
- * plinth too, since the slab's top rim lies on the line, not past it. Back edges keep the plate rule: the crane and the
- * block cart stand on them.
- */
+/** Per-building plinth values. `lift`: dp above the footprint's front line the edge counts as plinth too (a slab whose
+ * top rim lies on the line, not past it). */
 const OVERRIDES: Readonly<
   Record<string, Partial<Pick<typeof PLINTH, "foot" | "ring" | "erode">> & { lift?: number }>
 > = {
-  // Lot E: min 5 -> 9, so the cart ramp and the boulder past the slab's front corner (about 11 dp wide) go with the edge
-  quarry: {
-    lift: 7,
-    foot: { band: 18, mul: { day: 0.72, night: 0.8 } },
-    ring: { reach: 22, tint: 0.9 },
-    erode: { min: 9, max: 16, scale: 9, soft: 5 },
-  },
-  // Lot E: the range's sand yard (10 to 12) ended in one long straight edge, the quarry's ragged front fits it too
+  // Lot E: the range's sand yard (10 to 12) ended in one long straight edge: a wide ragged front
   archery_range: {
     lift: 5,
     ring: { reach: 20, tint: 0.9 },

@@ -10,28 +10,28 @@
     {
       "at": "hand:g8l25_water_rough",
       "from": { "rank": 1 },
-      "until": { "rank": 3 },
-      "use": "rig.water.left"
+      "use": "rig.water.left",
+      "until": { "rank": 2 }
     },
     {
       "at": "hand:g8l25_water_solid",
-      "from": { "rank": 3 },
-      "until": { "rank": 5 },
-      "use": "rig.water.left"
+      "from": { "rank": 2 },
+      "use": "rig.water.left",
+      "until": { "rank": 3 }
     },
     {
       "at": "hand:g8l25_water_grand",
-      "from": { "rank": 5 },
-      "until": { "rank": 7 },
-      "use": "rig.water.left"
+      "from": { "rank": 3 },
+      "use": "rig.water.left",
+      "until": { "rank": 3, "base": 7 }
     },
     {
       "at": "hand:g8l25_water_legendary",
-      "from": { "rank": 7 },
-      "until": { "rank": 9 },
-      "use": "rig.water.left"
+      "from": { "rank": 3, "base": 7 },
+      "use": "rig.water.left",
+      "until": { "rank": 3, "base": 9 }
     },
-    { "at": "hand:g8l25_water_mythic", "from": { "rank": 9 }, "use": "rig.water.left" },
+    { "at": "hand:g8l25_water_mythic", "from": { "rank": 3, "base": 9 }, "use": "rig.water.left" },
     {
       "at": "hand:fall_rough_0",
       "from": { "rank": 1 },

@@ -90,24 +90,24 @@
   },
   "quarry": {
     "rough": {
-      "box": [0.305, 0.589, 0.706, 0.875],
-      "what": "front de roche sous un hangar de bois"
+      "box": [0.131, 0.606, 0.883, 0.957],
+      "what": "piquets, cordeau et première entaille"
     },
     "solid": {
-      "box": [0.328, 0.458, 0.703, 0.873],
-      "what": "gradins de pierre et palan"
+      "box": [0.134, 0.674, 0.894, 0.931],
+      "what": "fosse d'un gradin et traîneau"
     },
     "grand": {
-      "box": [0.213, 0.355, 0.883, 0.854],
-      "what": "gradins de blocs et palan"
+      "box": [0.145, 0.527, 0.895, 0.951],
+      "what": "fosse à deux gradins, rampe de planches"
     },
     "legendary": {
-      "box": [0.214, 0.161, 0.882, 0.869],
-      "what": "falaise taillée en gradins, roue"
+      "box": [0.148, 0.531, 0.895, 0.931],
+      "what": "fosse à trois gradins, bloc sur son traîneau"
     },
     "mythic": {
-      "box": [0.296, 0.044, 0.803, 0.857],
-      "what": "tour de pierre et grande roue"
+      "box": [0.424, 0.516, 0.58, 0.625],
+      "what": "chèvre de levage sur le bloc"
     }
   },
   "windmill": {
@@ -394,24 +394,24 @@
   },
   "high_road": {
     "rough": {
-      "box": [0.631, 0.682, 0.818, 0.809],
-      "what": "cairn au bout du pont"
+      "box": [0.189, 0.705, 0.623, 0.907],
+      "what": "passerelle de rondins"
     },
     "solid": {
-      "box": [0.637, 0.626, 0.922, 0.78],
-      "what": "cairn, lanterne et fanion"
+      "box": [0.088, 0.669, 0.847, 1.0],
+      "what": "pont de planches sur chevalets"
     },
     "grand": {
-      "box": [0.665, 0.552, 0.979, 0.741],
-      "what": "cairn et lanternes du pont"
+      "box": [0.114, 0.69, 0.643, 0.928],
+      "what": "arche de pierre sur le ruisseau"
     },
     "legendary": {
-      "box": [0.708, 0.477, 0.958, 0.705],
-      "what": "tour de garde du pont"
+      "box": [0.055, 0.661, 0.688, 0.944],
+      "what": "deux arches de pierre"
     },
     "mythic": {
-      "box": [0.658, 0.141, 0.951, 0.469],
-      "what": "tour de garde du pont"
+      "box": [0.013, 0.64, 0.45, 0.95],
+      "what": "trois arches et deux lanternes"
     }
   },
   "dragon_lair": {

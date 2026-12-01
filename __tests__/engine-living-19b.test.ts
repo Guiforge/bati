@@ -21,8 +21,8 @@ const inside = (poly: readonly P[], [x, y]: P) => {
 };
 
 // wave 6: the stream's vector flow (Flow.tsx) is taken out, the stream stays baked; moving water comes back as a painted raster
-// PARKED.effects (parked.ts) takes the vector falls out of the scene: the high road's entries stay in its content, the
-// scene seats none, and the look table still holds the falls' motion.
+// PARKED.effects (parked.ts) takes the vector falls out of the scene; the high road's repaint (T12) dropped its two entries,
+// and the look table still holds the falls' motion.
 describe("the high road's falls", () => {
   test("the mythic falls are parked, the pool has no glints, the falls' look still slides down", () => {
     const road = Object.values(sceneOf({ n: 12, light: "day", quality: "standard", day: 1 }).layers)
@@ -30,8 +30,9 @@ describe("the high road's falls", () => {
       .find((e) => e.kind === "building" && e.configId === "high_road");
     const uses = (road?.traits.effects ?? []).map((c) => c.use);
     expect(uses.filter((u) => u === "falls")).toHaveLength(0);
+    // T12 repaint: the bridge no longer has waterfalls, its content holds no falls either
     expect(content.buildingOf("high_road").effects.filter((e) => e.use === "falls")).toHaveLength(
-      2,
+      0,
     );
     // G8L-19c: the pool's glints were code-drawn dots (WOW-CHECKLIST rule 2)
     expect(uses).not.toContain("drops");

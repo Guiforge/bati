@@ -1,14 +1,10 @@
 {
   "anchors": [
     { "at": "hand:anchor0", "from": { "rank": 9 }, "kind": "water" },
-    { "at": "hand:anchor1", "from": { "rank": 9 }, "kind": "window" },
     { "at": "hand:anchor2", "from": { "rank": 9 }, "kind": "magic" }
   ],
   "banner": false,
-  "effects": [
-    { "at": "hand:sign_falls_mythic_0", "count": 4, "from": { "rank": 9 }, "use": "falls" },
-    { "at": "hand:sign_falls_mythic_1", "count": 4, "from": { "rank": 9 }, "use": "falls" }
-  ],
+  "effects": [],
   "footprint": [2, 1],
   "gag": {
     "beats": [
@@ -47,27 +43,22 @@
   },
   "id": "high_road",
   "lights": [
-    { "at": "hand:lit_grand_0", "from": { "rank": 5 }, "kind": "window", "until": { "rank": 7 } },
-    {
-      "at": "hand:lit_legendary_0",
-      "from": { "rank": 7 },
-      "kind": "window",
-      "until": { "rank": 9 }
-    }
+    { "at": "hand:lit_mythic_0", "from": { "rank": 9 }, "kind": "window" },
+    { "at": "hand:lit_mythic_1", "from": { "rank": 9 }, "kind": "window" }
   ],
   "passable": [[0, 0], [1, 0]],
   "scale": 1.25,
   "stages": {
     "rough": { "anchor": [356, 1030], "production": false, "status": "judged", "visual": "rough" },
-    "solid": { "anchor": [356, 1025], "production": false, "status": "judged", "visual": "solid" },
-    "grand": { "anchor": [356, 902], "production": false, "status": "judged", "visual": "grand" },
+    "solid": { "anchor": [356, 1030], "production": false, "status": "judged", "visual": "solid" },
+    "grand": { "anchor": [356, 1030], "production": false, "status": "judged", "visual": "grand" },
     "legendary": {
-      "anchor": [425, 888],
+      "anchor": [356, 1030],
       "production": false,
       "status": "judged",
       "visual": "legendary"
     },
-    "mythic": { "anchor": [556, 649], "production": false, "status": "judged", "visual": "mythic" }
+    "mythic": { "anchor": [356, 1030], "production": false, "status": "judged", "visual": "mythic" }
   },
   "teasers": [
     {

@@ -1165,7 +1165,9 @@
         [-2, 7],
         [-3, 7],
         [-4, 7],
-        [-4, 6]
+        [-4, 6],
+        [-4, 5],
+        [-4, 4]
       ],
       "quarry": [
         [12, 10],
@@ -1894,7 +1896,7 @@
     { "building": "high_road", "at": [18, 17] },
     { "building": "keep", "at": [15, 19] },
     { "building": "monument", "at": [10, 18] },
-    { "building": "observatory", "at": [-6, 6] },
+    { "building": "observatory", "at": [-6, 4] },
     { "building": "quarry", "at": [7, -2] },
     { "building": "tent", "at": [4, 8] },
     { "building": "training_dummy", "at": [4, 1] },

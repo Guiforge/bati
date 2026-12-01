@@ -40,7 +40,7 @@ export const building: BuildingContent = {
         { at: "hand:g8l35_brazier_left_monument_chantier", from: { rank: 0 }, kind: "fire" },
         { at: "hand:g8l35_brazier_right_monument_chantier", from: { rank: 0 }, kind: "fire" },
       ],
-      scale: 1.3694,
+      scale: 1.44,
       visual: "monument_chantier",
     },
     {
@@ -54,7 +54,7 @@ export const building: BuildingContent = {
         { at: "hand:g8l35_brazier_left_monument", from: { rank: 0 }, kind: "fire" },
         { at: "hand:g8l35_brazier_right_monument", from: { rank: 0 }, kind: "fire" },
       ],
-      scale: 1.3694,
+      scale: 1.5,
       visual: "monument",
     },
   ],

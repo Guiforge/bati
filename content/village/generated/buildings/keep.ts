@@ -37,7 +37,7 @@ export const building: BuildingContent = {
         { at: "hand:g8l75_lit_3_keep_hoard", from: { rank: 0 }, kind: "window" },
         { at: "hand:g8l75_lit_4_keep_hoard", from: { rank: 0 }, kind: "window" },
       ],
-      scale: 1.156,
+      scale: 1.23,
       visual: "keep_hoard",
     },
     {
@@ -50,7 +50,7 @@ export const building: BuildingContent = {
         { at: "hand:g8l75_lit_3_keep", from: { rank: 0 }, kind: "window" },
         { at: "hand:g8l75_lit_4_keep", from: { rank: 0 }, kind: "window" },
       ],
-      scale: 1.156,
+      scale: 1.3,
       visual: "keep",
     },
   ],

@@ -15249,6 +15249,11 @@
     "model": "generate-skirts",
     "derived_from": ["content/village/map/dressing.json", "content/village/buildings/forge"]
   },
+  "content/village/generated/skirts/39f24cfa0337ae4b.webp": {
+    "provider": "engine",
+    "model": "generate-skirts",
+    "derived_from": ["content/village/map/dressing.json", "content/village/buildings/monument"]
+  },
   "content/village/generated/skirts/3d04d0eb9a16258d.webp": {
     "provider": "engine",
     "model": "generate-skirts",
@@ -15301,6 +15306,11 @@
       "content/village/map/dressing.json",
       "content/village/buildings/training_dummy"
     ]
+  },
+  "content/village/generated/skirts/490fff841f7b41ca.webp": {
+    "provider": "engine",
+    "model": "generate-skirts",
+    "derived_from": ["content/village/map/dressing.json", "content/village/buildings/keep"]
   },
   "content/village/generated/skirts/4954f676cf0c5ea7.webp": {
     "provider": "engine",
@@ -15397,11 +15407,6 @@
     "provider": "engine",
     "model": "generate-skirts",
     "derived_from": ["content/village/map/dressing.json", "content/village/buildings/windmill"]
-  },
-  "content/village/generated/skirts/64696c86f6f894a7.webp": {
-    "provider": "engine",
-    "model": "generate-skirts",
-    "derived_from": ["content/village/map/dressing.json", "content/village/buildings/keep"]
   },
   "content/village/generated/skirts/6564385a991bc3f5.webp": {
     "provider": "engine",
@@ -15565,6 +15570,11 @@
     "model": "generate-skirts",
     "derived_from": ["content/village/map/dressing.json", "content/village/buildings/farm"]
   },
+  "content/village/generated/skirts/854f2a80885af541.webp": {
+    "provider": "engine",
+    "model": "generate-skirts",
+    "derived_from": ["content/village/map/dressing.json", "content/village/buildings/keep"]
+  },
   "content/village/generated/skirts/863928222a3fa665.webp": {
     "provider": "engine",
     "model": "generate-skirts",
@@ -15681,11 +15691,6 @@
     "model": "generate-skirts",
     "derived_from": ["content/village/map/dressing.json", "content/village/buildings/armory"]
   },
-  "content/village/generated/skirts/97a615457141f675.webp": {
-    "provider": "engine",
-    "model": "generate-skirts",
-    "derived_from": ["content/village/map/dressing.json", "content/village/buildings/keep"]
-  },
   "content/village/generated/skirts/9879f157fb9d302d.webp": {
     "provider": "engine",
     "model": "generate-skirts",
@@ -15705,11 +15710,6 @@
     "provider": "engine",
     "model": "generate-skirts",
     "derived_from": ["content/village/map/dressing.json", "content/village/buildings/castle_wall"]
-  },
-  "content/village/generated/skirts/9e0d8197a36fdb62.webp": {
-    "provider": "engine",
-    "model": "generate-skirts",
-    "derived_from": ["content/village/map/dressing.json", "content/village/buildings/monument"]
   },
   "content/village/generated/skirts/a28badf56411aa4b.webp": {
     "provider": "engine",
@@ -15766,6 +15766,11 @@
     "model": "generate-skirts",
     "derived_from": ["content/village/map/dressing.json", "content/village/buildings/windmill"]
   },
+  "content/village/generated/skirts/b085e2c438319533.webp": {
+    "provider": "engine",
+    "model": "generate-skirts",
+    "derived_from": ["content/village/map/dressing.json", "content/village/buildings/monument"]
+  },
   "content/village/generated/skirts/b0ebe8cb73d3b19b.webp": {
     "provider": "engine",
     "model": "generate-skirts",
@@ -15793,6 +15798,11 @@
       "content/village/map/dressing.json",
       "content/village/buildings/training_dummy"
     ]
+  },
+  "content/village/generated/skirts/b364a787d6ea48c4.webp": {
+    "provider": "engine",
+    "model": "generate-skirts",
+    "derived_from": ["content/village/map/dressing.json", "content/village/buildings/keep"]
   },
   "content/village/generated/skirts/b455781a023d79db.webp": {
     "provider": "engine",
@@ -15846,11 +15856,6 @@
     "provider": "engine",
     "model": "generate-skirts",
     "derived_from": ["content/village/map/dressing.json", "content/village/buildings/druid_grove"]
-  },
-  "content/village/generated/skirts/bfef220f964a66c5.webp": {
-    "provider": "engine",
-    "model": "generate-skirts",
-    "derived_from": ["content/village/map/dressing.json", "content/village/buildings/keep"]
   },
   "content/village/generated/skirts/c09c0e5376a536ff.webp": {
     "provider": "engine",
@@ -15961,11 +15966,6 @@
     "model": "generate-skirts",
     "derived_from": ["content/village/map/dressing.json", "content/village/buildings/armory"]
   },
-  "content/village/generated/skirts/db99eac3844904ac.webp": {
-    "provider": "engine",
-    "model": "generate-skirts",
-    "derived_from": ["content/village/map/dressing.json", "content/village/buildings/keep"]
-  },
   "content/village/generated/skirts/dd25f24ae46ac746.webp": {
     "provider": "engine",
     "model": "generate-skirts",
@@ -16060,6 +16060,11 @@
     "model": "generate-skirts",
     "derived_from": ["content/village/map/dressing.json", "content/village/buildings/heroes_hall"]
   },
+  "content/village/generated/skirts/edac9b848689a392.webp": {
+    "provider": "engine",
+    "model": "generate-skirts",
+    "derived_from": ["content/village/map/dressing.json", "content/village/buildings/keep"]
+  },
   "content/village/generated/skirts/ee03e2b5f05d0466.webp": {
     "provider": "engine",
     "model": "generate-skirts",
@@ -16099,11 +16104,6 @@
     "provider": "engine",
     "model": "generate-skirts",
     "derived_from": ["content/village/map/dressing.json", "content/village/buildings/watchtower"]
-  },
-  "content/village/generated/skirts/f80fa40d49420afb.webp": {
-    "provider": "engine",
-    "model": "generate-skirts",
-    "derived_from": ["content/village/map/dressing.json", "content/village/buildings/monument"]
   },
   "content/village/generated/skirts/f8b7956189a80cd9.webp": {
     "provider": "engine",

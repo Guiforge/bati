@@ -79,7 +79,7 @@ export const building: BuildingContent = {
     { at: "hand:g8l25_cook_solid", from: { rank: 3 }, until: { rank: 5 }, use: "rig.cook" },
     { at: "hand:g8l25_cook_grand", from: { rank: 5 }, until: { rank: 7 }, use: "rig.cook" },
     { at: "hand:g8l25_cook_legendary", from: { rank: 7 }, until: { rank: 9 }, use: "rig.cook" },
-    { at: "hand:g8l25_stoker_mythic", from: { rank: 9 }, use: "rig.stoker.left" },
+    { at: "hand:g8l25_stoker_mythic", from: { rank: 9 }, use: "rig.stoker" },
     {
       at: "hand:g8l65_torch_left_grand",
       count: 1,

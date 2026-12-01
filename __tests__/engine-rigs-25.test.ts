@@ -45,9 +45,7 @@ describe("who works where", () => {
         "campfire rig.cook",
       ]),
     );
-    expect(at(12)).toEqual(
-      expect.arrayContaining(["forge rig.smith.left", "campfire rig.stoker.left"]),
-    );
+    expect(at(12)).toEqual(expect.arrayContaining(["forge rig.smith.left", "campfire rig.stoker"]));
   });
 
   test("the workers switched off in pass 2 do not draw (their presets stay for a repaint)", () => {

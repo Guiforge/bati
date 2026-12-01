@@ -104,7 +104,7 @@
       "until": { "rank": 9 },
       "use": "rig.cook"
     },
-    { "at": "hand:g8l25_stoker_mythic", "from": { "rank": 9 }, "use": "rig.stoker.left" },
+    { "at": "hand:g8l25_stoker_mythic", "from": { "rank": 9 }, "use": "rig.stoker" },
     {
       "at": "hand:g8l65_torch_left_grand",
       "count": 1,

@@ -48,6 +48,24 @@ export const PLINTH: {
 };
 
 /**
+ * Owner, 1 Dec: the quarry's earth slab still read as a sticker, its 4-8 dp bite too small for a 2x2 pad with thick
+ * painted sides. It takes a wide, soft, ragged front edge that its yard shows through, a deeper yard-tinted ring and a
+ * lighter foot (the painted side faces are dark already). `lift`: dp above the footprint's front line the edge counts as
+ * plinth too, since the slab's top rim lies on the line, not past it. Back edges keep the plate rule: the crane and the
+ * block cart stand on them.
+ */
+const OVERRIDES: Readonly<
+  Record<string, Partial<Pick<typeof PLINTH, "foot" | "ring" | "erode">> & { lift?: number }>
+> = {
+  quarry: {
+    lift: 7,
+    foot: { band: 18, mul: { day: 0.72, night: 0.8 } },
+    ring: { reach: 22, tint: 0.9 },
+    erode: { min: 5, max: 14, scale: 9, soft: 5 },
+  },
+};
+
+/**
  * Owner round 8: an open brazier on pillars (the campfire's mythic stage) stands on a brown earth slab that read as pasted
  * on the plaza's flagstones. The slab is taken out of its lit painting, so the paving shows under the bowl; what stays
  * (the three pillars, the log pile, the left pole, in art px of the 896 x 1152 painting) gets a soft contact shadow where
@@ -292,7 +310,7 @@ type Job = {
 /** The plinth of one lit painting, in place (the cast map and the yard are read, never written). */
 // biome-ignore lint/complexity/noExcessiveCognitiveComplexity: one per-pixel bake pass, split would hide the shared rasters
 function groundPlinth(r: Raster, job: Job, cast: ReturnType<typeof castMap>): void {
-  const P = PLINTH;
+  const P: typeof PLINTH & { lift?: number } = { ...PLINTH, ...OVERRIDES[job.building.configId] };
   const { pose, footprint } = job.building;
   const k = r.w / pose.w;
   const dist = insideDistance(r, k);
@@ -315,7 +333,11 @@ function groundPlinth(r: Raster, job: Job, cast: ReturnType<typeof castMap>): vo
       const x = pose.x + (px + 0.5) / k;
       // plate-light's rule: the plinth is what lies on the land in front of the footprint's front faces; the back edges
       // stand behind the body (a crane or a rack there would be eaten with them), so they keep their painted edge
-      const pl = smooth(-PLATE.feather, PLATE.feather, y - groundLine(footprint, x));
+      const pl = smooth(
+        -PLATE.feather,
+        PLATE.feather,
+        y - groundLine(footprint, x) + (P.lift ?? 0),
+      );
       if (pl <= 0) continue;
       const rgb = [r.data[i] ?? 0, r.data[i + 1] ?? 0, r.data[i + 2] ?? 0];
       // 1: the skirt's shadow, only outside the footprint; then the foot along the lower edge

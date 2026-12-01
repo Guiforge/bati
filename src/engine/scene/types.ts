@@ -189,6 +189,8 @@ export type Opening = Rect & {
   readonly newest?: readonly Rect[];
   /** Screen dp the opening raises the town by, as far as nothing is cut (layout.json zoom.openingLift, G8L-82). */
   readonly lift?: number;
+  /** The farthest zoom the opening may pull back to at this level (layout.json zoom.openingFloor); absent: OPENING_FLOOR. */
+  readonly floor?: number;
 };
 
 /**

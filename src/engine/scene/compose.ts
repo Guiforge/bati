@@ -324,6 +324,7 @@ function openingCore(
     outward(s.box),
   );
   const lift = content.mapMeta.zoom.openingLift?.[level - 1] ?? 0;
+  const floor = content.mapMeta.zoom.openingFloor?.[level - 1];
   // span = w gives x = fx exactly; a wider span leaves slack on both sides, so rounding cannot cut
   return {
     x: span === w ? fx : round3(fx + w / 2 - span / 2),
@@ -332,6 +333,7 @@ function openingCore(
     h,
     ...(heart && { heart: outward(heart), trophies: trophies.map((s) => outward(s.box)), newest }),
     ...(lift > 0 && { lift }),
+    ...(floor !== undefined && { floor }),
   };
 }
 const outward = (b: Rect): Rect => {

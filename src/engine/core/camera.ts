@@ -220,7 +220,7 @@ export function frameScene(
 // VillageMap frames on every render: the search runs once per scene and area.
 let last: { box: Opening; key: string; cam: Camera } | undefined;
 
-/** G8L-38: the closest zoom down to OPENING_FLOOR with no trophy cut (openingAt); at the floor, the fewest cuts. */
+/** G8L-38: the closest zoom down to the level's floor (Opening.floor, else OPENING_FLOOR) with no trophy cut (openingAt); at the floor, the fewest cuts. */
 function openingRule(box: Opening, area: Area, band: Band, cap: number): Camera {
   const key = `${area.w} ${area.h} ${band.top} ${band.bottom} ${cap}`;
   if (last?.box === box && last.key === key) return last.cam;
@@ -232,13 +232,14 @@ function openingRule(box: Opening, area: Area, band: Band, cap: number): Camera 
   const h = Math.max(...must.map((t) => t.y + t.h)) - y0;
   const bandH = area.h - band.top - band.bottom;
   const fit = Math.min((area.w - 2 * OPENING_INSET) / w, (bandH - 2 * OPENING_INSET) / h);
-  const start = Math.max(OPENING_FLOOR, Math.min(cap, Math.floor(fit / ZOOM_STEP) * ZOOM_STEP));
+  const floor = box.floor ?? OPENING_FLOOR;
+  const start = Math.max(floor, Math.min(cap, Math.floor(fit / ZOOM_STEP) * ZOOM_STEP));
   let z = start;
   // shortcut: coarse steps of 5 ZOOM_STEPs, then back up the last one; a clean zoom between two coarse ones that are
   // not is missed (none on the shipped levels, measured in tracks/g8l-38); scan every step if one ever is
   const clean = (q: number) => openingAt(box, area, band, q, true).cuts === 0;
-  while (!clean(z) && z - 5 * ZOOM_STEP >= OPENING_FLOOR - 1e-9) z -= 5 * ZOOM_STEP;
-  if (!clean(z)) z = OPENING_FLOOR;
+  while (!clean(z) && z - 5 * ZOOM_STEP >= floor - 1e-9) z -= 5 * ZOOM_STEP;
+  if (!clean(z)) z = floor;
   while (z + ZOOM_STEP <= start + 1e-9 && clean(z + ZOOM_STEP)) z += ZOOM_STEP;
   const { cam: at } = openingAt(box, area, band, z);
   last = { box, key, cam: at };
@@ -334,7 +335,7 @@ export function openingAt(
   const all = [...trophies, ...must];
   const hull = Math.max(...all.map((r) => r.x + r.w)) - Math.min(...all.map((r) => r.x));
   const inset =
-    z <= OPENING_FLOOR + E
+    z <= (box.floor ?? OPENING_FLOOR) + E
       ? Math.max(0, Math.min(OPENING_INSET, (area.w - hull * z) / 2))
       : OPENING_INSET;
   const v: View = {

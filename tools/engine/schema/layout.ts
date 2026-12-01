@@ -87,6 +87,8 @@ const definition = z
       openingSpan: z.array(z.number().positive()).optional(),
       /** Per village level, the screen dp the opening raises the town by, as far as nothing it frames gets cut (G8L-82: the front corner of 10 to 12 out of the title's gradient). */
       openingLift: z.array(z.number().min(0)).optional(),
+      /** Per village level, the farthest the opening may pull back (camera.ts OPENING_FLOOR when absent): the village of the last levels opens wider than 0.69 allows, never past 0.57. */
+      openingFloor: z.array(z.number().min(0.57).max(1)).optional(),
       /** Decor the opening frames whole like a building, and the cover check counts as a trophy (G8L-26: the monument). */
       landmarks: z.array(z.string().min(1)).optional(),
       groundPxPerDp: z.int().positive(),

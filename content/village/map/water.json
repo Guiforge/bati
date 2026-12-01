@@ -80,7 +80,7 @@
     "paintedHalf": 0.36,
     "fade": 2
   },
-  "onStream": ["decor:bosquet_b@2,-7", "decor:pecheur_1@2,11"],
+  "onStream": ["decor:bosquet_b@2,-7", "decor:pecheur_1@2,13"],
   "stream": {
     "band": {
       "day": "isoEauVive",

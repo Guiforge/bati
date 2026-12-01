@@ -208,7 +208,7 @@ describe("floatingIn", () => {
   test("the real map's off-island decor is exactly decor.json's offIsland props", () => {
     const ids = offIslandDecor(content.mapAt(12));
     expect(ids.has("decor:piece_bourg_f_v1@-11,-8")).toBe(true);
-    expect(ids.has("decor:pecheur_1@2,11")).toBe(false);
+    expect(ids.has("decor:pecheur_1@2,13")).toBe(false);
   });
 
   test("does not count an entity with an empty footprint, a skirt piece over water", () => {

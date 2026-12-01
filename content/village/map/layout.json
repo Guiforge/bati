@@ -741,7 +741,7 @@
       "grass",
       "grass",
       "grass",
-      "path",
+      "grass",
       "grass"
     ],
     [
@@ -772,7 +772,7 @@
       "grass",
       "grass",
       "grass",
-      "path",
+      "grass",
       "grass"
     ],
     [
@@ -803,7 +803,7 @@
       "grass",
       "grass",
       "grass",
-      "path",
+      "grass",
       "grass"
     ],
     [
@@ -834,7 +834,7 @@
       "grass",
       "grass",
       "grass",
-      "path",
+      "grass",
       "grass"
     ],
     [
@@ -865,8 +865,8 @@
       "grass",
       "grass",
       "grass",
-      "path",
-      "path"
+      "grass",
+      "grass"
     ],
     [
       "grass",
@@ -897,7 +897,7 @@
       "grass",
       "grass",
       "grass",
-      "path"
+      "grass"
     ],
     [
       "grass",
@@ -928,7 +928,7 @@
       "grass",
       "grass",
       "grass",
-      "path"
+      "grass"
     ],
     [
       "grass",
@@ -958,8 +958,8 @@
       "grass",
       "tree",
       "grass",
-      "path",
-      "path"
+      "grass",
+      "grass"
     ]
   ],
   "island": {
@@ -1905,7 +1905,8 @@
     [13, 16],
     [14, 16],
     [15, 16],
-    [16, 16]
+    [16, 16],
+    [17, 16]
   ],
   "roofPoints": {
     "castle_wall_grand": [705, 520],

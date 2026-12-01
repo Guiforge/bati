@@ -34,7 +34,7 @@ describe("rampart entities", () => {
   test("every wall cell on the island is a wall entity owned by the content's owner", () => {
     const list = walls(inputAt(12));
     expect(list.map((e) => e.id).sort()).toEqual(CELLS.map(wallId).sort());
-    expect(CELLS).toHaveLength(17);
+    expect(CELLS).toHaveLength(15);
     for (const cell of CELLS) {
       const e = find(list, wallId(cell));
       assert(e);
@@ -76,8 +76,9 @@ describe("rampart entities", () => {
       "10,16": "run_gx",
       "11,16": "end_mgx",
       "13,16": "end",
-      "16,16": "end_mgx", // the corner [17, 16] is open: the Grand Chemin gate stands there
-      "17,15": "end_mgy",
+      "16,16": "run_gx",
+      "17,16": "corner", // closed again: the high road left the corner for the stream on the grand route (option A)
+      "17,15": "run_gy",
       "17,12": "run_gy", // joins the owner's footprint at [17, 9..11]
     };
     const list = walls(inputAt(12));
@@ -90,7 +91,7 @@ describe("rampart entities", () => {
 
   test("rampartPiece answers the same piece for a cell", () => {
     expect(rampartPiece(content, [3, 16], 12)).toBe("end");
-    expect(rampartPiece(content, [16, 16], 12)).toBe("end_mgx");
+    expect(rampartPiece(content, [17, 16], 12)).toBe("corner");
     expect(rampartPiece(content, [17, 12], 12)).toBe("run_gy");
   });
 
@@ -127,7 +128,7 @@ describe("rampart entities", () => {
 
   test("no wall entity before the owner is drawn, a cell off the island has none", () => {
     expect(walls(inputAt(12, 0))).toEqual([]);
-    // G8L-26: level 1 -> 2, no rampart cell is on the island at level 1 now (5 of 17 at level 2)
+    // G8L-26: level 1 -> 2, no rampart cell is on the island at level 1 now (5 of 15 at level 2)
     const on = islandOn(content, 2);
     const shown = CELLS.filter(([x, y]) => on(x as number, y as number));
     expect(shown.length).toBeGreaterThan(0);
@@ -147,11 +148,11 @@ describe("rampart entities", () => {
         expect({ level, id, kept: now.has(id) }).toEqual({ level, id, kept: true });
       before = now;
     }
-    expect(before.size).toBe(17);
+    expect(before.size).toBe(15);
   });
 
   test("every pose float is rounded to 1e-3", () => {
-    expect(walls(inputAt(12))).toHaveLength(17);
+    expect(walls(inputAt(12))).toHaveLength(15);
     for (const e of walls(inputAt(12)))
       for (const v of Object.values(e.pose))
         expect({ id: e.id, v, ok: Math.round(v * 1e3) / 1e3 === v && !Object.is(v, -0) }).toEqual({
@@ -163,7 +164,7 @@ describe("rampart entities", () => {
 });
 
 describe("rampart obstacles", () => {
-  test("rampartBlocks lists the 17 cells as 1 x 1 cross footprints", () => {
+  test("rampartBlocks lists the 15 cells as 1 x 1 cross footprints", () => {
     expect(rampartBlocks(content, 12)).toEqual(
       CELLS.map((corner) => ({ footprint: { corner, size: [1, 1] }, blocks: "cross" })),
     );
@@ -227,7 +228,7 @@ describe("rampart stretch from the owner's stage", () => {
       assert(e);
       expect({ rank, count: list.length, slot: e.slot }).toEqual({
         rank,
-        count: 17,
+        count: 15,
         slot: [{ part: "body", visual: `${stretch}_run_gx` }],
       });
     }

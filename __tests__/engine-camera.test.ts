@@ -635,7 +635,9 @@ describe("engine camera opening box", () => {
     expect(spans).toHaveLength(12);
     const zooms = levels.map((n) => frameAt(n).zoom);
     expect(zooms.map((z) => Math.round(z * 1e3) / 1e3)).toEqual([
-      1.485, 1.32, 0.885, 0.77, 0.76, 0.715, 0.69, 0.635, 0.63, 0.63, 0.63, 0.63,
+      // 2026-12-01: the high road on the stream (option A) leaves the south edge: 9 to 12 open at 0.635, not 0.63
+      1.485,
+      1.32, 0.885, 0.77, 0.76, 0.715, 0.69, 0.635, 0.635, 0.635, 0.635, 0.635,
     ]);
     // 2026-12-01: the floor is per level (layout.json zoom.openingFloor), 0.69 to level 7, lower from 8 where the village spreads
     const floorAt = (n: number) => mapMeta.zoom.openingFloor?.[n - 1] ?? OPENING_FLOOR;

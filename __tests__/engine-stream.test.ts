@@ -150,7 +150,7 @@ describe("stream content", () => {
   });
 
   test("water.json names the decor whose foot sits on the stream by design", () => {
-    expect(onStream).toEqual(["decor:bosquet_b@2,-7", "decor:pecheur_1@2,11"]);
+    expect(onStream).toEqual(["decor:bosquet_b@2,-7", "decor:pecheur_1@2,13"]);
   });
 
   test.each(LEVELS)(

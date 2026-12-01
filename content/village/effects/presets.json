@@ -38,6 +38,13 @@
     "size": 2.2,
     "family": "water"
   },
+  "falls.arc": {
+    "kind": "particles",
+    "particle": "falls",
+    "count": 3,
+    "size": 2.2,
+    "family": "water"
+  },
   "falls.spout": {
     "kind": "particles",
     "particle": "spout",

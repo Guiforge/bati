@@ -95,8 +95,18 @@
       "count": 3,
       "until": { "rank": 3, "base": 9 }
     },
-    { "at": "hand:fall_mythic_1", "from": { "rank": 3, "base": 9 }, "use": "falls", "count": 3 },
-    { "at": "hand:fall_mythic_2", "from": { "rank": 3, "base": 9 }, "use": "falls", "count": 3 },
+    {
+      "at": "hand:fall_mythic_1",
+      "from": { "rank": 3, "base": 9 },
+      "use": "falls.arc",
+      "count": 3
+    },
+    {
+      "at": "hand:fall_mythic_2",
+      "from": { "rank": 3, "base": 9 },
+      "use": "falls.arc",
+      "count": 3
+    },
     {
       "at": "hand:splash_rough_0",
       "count": 3,

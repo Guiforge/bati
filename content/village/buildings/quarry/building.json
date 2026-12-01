@@ -8,8 +8,7 @@
       "from": { "rank": 7 },
       "use": "torch",
       "until": { "rank": 9 }
-    },
-    { "at": "hand:fire_mythic", "count": 1, "from": { "rank": 9 }, "use": "torch" }
+    }
   ],
   "footprint": [2, 2],
   "gag": {

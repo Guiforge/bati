@@ -67,7 +67,7 @@
           "kind": "window"
         }
       ],
-      "scale": 1.23,
+      "scale": 1.19,
       "visual": "keep_hoard"
     },
     {
@@ -110,7 +110,7 @@
           "kind": "window"
         }
       ],
-      "scale": 1.3,
+      "scale": 1.22,
       "visual": "keep"
     }
   ],

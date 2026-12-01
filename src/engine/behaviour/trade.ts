@@ -34,7 +34,7 @@ export type TradeInput = {
   favoured: string | null;
   inhabitants: readonly Cell[];
   animals: readonly Cell[];
-  /** scene.veil: a cell a painting in front covers (1 or 2) is never a standing spot where an open one remains. */
+  /** scene.veil: a cell a painting in front covers (1, 2 or 3) is never a standing spot where an open one remains. */
   veil?: Grid<Uint8Array>;
 };
 export type TradeWave = {
@@ -167,11 +167,16 @@ function weighted(
       const cells = placeCells(content, input.villageLevel, input.standing, p);
       // the campfire's cells behind its bowl put the feet under it: kept only when no open cell remains (offVeilPlaces says which places)
       // nor the cells behind and beside it, where a walker is drawn into its painting (roads/costs.ts hearthBack)
-      const open = cells.filter(
-        (c) =>
+      // and never a cell a roof veils (1) or whose body a painting hides (3): a trader there would spend the wave hidden
+      const open = cells.filter((c) => {
+        const veiled = input.veil ? (getCell(input.veil, c) ?? 0) : 0;
+        return (
           !back.has(cellKey(c)) &&
-          (!offVeil.includes(p) || !input.veil || !(getCell(input.veil, c) ?? 0)),
-      );
+          veiled !== 1 &&
+          veiled !== 3 &&
+          (!offVeil.includes(p) || veiled === 0)
+        );
+      });
       return {
         cells: open.length > 0 ? open : cells,
         weight: weightOf(table, p),
@@ -302,7 +307,9 @@ function planMover(w: World, role: string, start: Cell): { mover: TradeMover; en
 export function planTrades(content: Content, input: TradeInput): TradeWave {
   const { villageLevel: level, standing, day, wave } = input;
   const roles = tradesShown(content, standing);
-  const occupied = new Set([...input.inhabitants, ...input.animals].map(cellKey));
+  // the heart's back and sides are nobody's start, goal or chatty stop (only crossed, at a price: roads/costs.ts)
+  const back = hearthBack(content.mapAt(level).places.roadRank);
+  const occupied = new Set([...input.inhabitants, ...input.animals, ...back].map(cellKey));
   const w: World = {
     content,
     input,

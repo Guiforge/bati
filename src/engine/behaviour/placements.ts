@@ -5,13 +5,15 @@ import { ART_CELL_PX, CELL_DP, project, type Rect } from "../core/projection";
 import { rngFromKey } from "../core/rng";
 import { blocksAt, type OccupancyGrid } from "../nav/occupancy";
 import type { StageMask } from "../pick/pick";
+import { hearthBack } from "../roads/costs";
 import { FIGURE_SCALE, footShadow } from "../scene/art";
 import { islandOn } from "../scene/fields";
 import { standingAt } from "../scene/ground";
 import { entityId } from "../scene/ids";
 import { KINDS } from "../scene/kinds";
-import type { Content, Entity, SceneInput } from "../scene/types";
+import type { BuildingId, Content, Entity, SceneInput } from "../scene/types";
 import { type ByBand, inBand, unequal, type Weights, weightOf } from "./band";
+import { placeCells, tradesShown } from "./trade";
 
 /** The square: the first shared place of trade.json, the one content names first. */
 export const squarePlace = (content: Content): string =>
@@ -61,6 +63,8 @@ const pairFootprint = (a: Cell, b: Cell): Footprint => ({
   corner: [Math.min(a[0], b[0]), Math.min(a[1], b[1])],
   size: [Math.abs(a[0] - b[0]) + 1, Math.abs(a[1] - b[1]) + 1],
 });
+/** A cell and its eight neighbours. */
+const AROUND: Cell[] = [-1, 0, 1].flatMap((dx) => [-1, 0, 1].map((dy): Cell => [dx, dy]));
 const NEIGHBOURS: Cell[] = [
   [1, 0],
   [-1, 0],
@@ -311,9 +315,12 @@ function givePoses(d: Day) {
   }
   const walled = (c: Cell) =>
     NEIGHBOURS.some(([dx = 0, dy = 0]) => blocksAt(d.occupancy, [c[0] + dx, c[1] + dy]) !== "none");
+  // A rest pose is one painting for every trade: worn twice in a day it draws twins, so each is worn once.
+  const worn = new Set(d.figs.map((f) => f.pose));
   for (const f of d.figs.filter((x) => x.pose === "")) {
     const pool = open.filter(
       (p) =>
+        !worn.has(p.id) &&
         p.needs !== "neighbour" &&
         p.at.some((t) => f.tags.includes(t)) &&
         (p.needs !== "wall" || (walled(f.cell) && d.leans(f.cell))),
@@ -322,9 +329,8 @@ function givePoses(d: Day) {
     // idle always weighs 1, so pose weights read against it: only weights of 1 (or none) are today's uniform pick
     if (!w || pool.every((p) => weightOf(w, p.id) === 1)) {
       f.pose = pool[Math.floor(d.rng() * (pool.length + 1))]?.id ?? "idle";
-      continue;
-    }
-    f.pose = weightedPose(pool, w, d.rng());
+    } else f.pose = weightedPose(pool, w, d.rng());
+    worn.add(f.pose);
   }
 }
 
@@ -365,12 +371,14 @@ function rolesNear(d: Day, drawn: (role: string) => boolean) {
   };
 }
 
-/** Each figure's trade: the nearest building's, unless a figure already dealt a cell or less away wears it, then the
- * next nearest's (G8L-19c: no two identical figures side by side, the fire's crowd mixed). */
+/** Each figure's trade: the nearest building's, unless a figure already dealt a cell or less away wears it, or `twin`
+ * says a trader in the same painting works a cell or less away, then the next nearest's (G8L-19c, R3-GPC-05: no two
+ * identical figures side by side, the fire's crowd mixed). */
 function rolesOf(
   d: Day,
   figs: readonly { cell: Cell }[],
   drawn: (role: string) => boolean,
+  twin: (role: string, i: number) => boolean = () => false,
 ): string[] {
   const near = rolesNear(d, drawn);
   const out: string[] = [];
@@ -385,9 +393,38 @@ function rolesOf(
             : [],
         ),
     );
-    out.push(options.find((r) => !beside.has(r)) ?? options[0] ?? "");
+    out.push(
+      options.find((r) => !beside.has(r) && !twin(r, i)) ??
+        options.find((r) => !beside.has(r)) ??
+        options[0] ??
+        "",
+    );
   });
   return out;
+}
+
+/** R3-GPC-05: whether figure `i` resting idle in trade `r` would stand a cell or less from a place a shown trader
+ * works whose idle painting is the same (`keyOf`): the two read as twins. Pose paintings are no trader's. */
+function traderTwin(d: Day, keyOf: (role: string) => string | undefined) {
+  const near = new Map<string, Set<string>>();
+  const actors = d.content.actorsConfig() as Record<string, { places: readonly string[] }>;
+  const standing = d.standing as BuildingId[];
+  const around = (p: string) =>
+    placeCells(d.content, d.n, standing, p).flatMap(([x, y]) =>
+      AROUND.map(([dx, dy]) => cellKey([x + dx, y + dy])),
+    );
+  for (const a of tradesShown(d.content, standing)) {
+    const key = keyOf(a) ?? "";
+    near.set(
+      key,
+      new Set([...(near.get(key) ?? []), ...(actors[a]?.places ?? []).flatMap(around)]),
+    );
+  }
+  return (r: string, i: number): boolean => {
+    const f = d.figs[i];
+    const key = keyOf(r);
+    return !!f && !!key && (f.pose || "idle") === "idle" && !!near.get(key)?.has(cellKey(f.cell));
+  };
 }
 
 /** How far above its footprint's back edge a building must cover a figure's feet to veil it, map dp: one cell row, a roof, not a low wall. */
@@ -417,6 +454,9 @@ const FEET_SPAN_DP = CELL_DP / 8;
  * edge within 2 dp of the feet a feet span either side. A walker reads as standing behind it, but a small animal that
  * keeps the cell all wave would stand on that edge or hidden, so it never takes such a cell (G8L-29: the hall's cat on
  * the well and the campfire).
+ * 3 on a cell whose feet show but whose standing body a building it lies behind paints over for HIDDEN_SHARE or more
+ * (a banner, a pillar, a tree): a walker passes behind it, but a trader never waits there (people pass: hidden behind
+ * the campfire's banners).
  */
 export function veilOf(
   objects: readonly Entity[],
@@ -441,31 +481,50 @@ export function veilOf(
     for (let x = 0; x < grid.size[0]; x++) {
       const cell: Cell = [grid.origin[0] + x, grid.origin[1] + y];
       const one = { corner: cell, size: [1, 1] as const };
+      const ahead = fronts.filter((f) => behind(one, f.e.footprint));
       const [px, py] = project([cell[0] + 0.5, cell[1] + 0.5]);
-      const veiled = fronts.some(
-        (f) =>
-          paints(f, px, py) &&
-          behind(one, f.e.footprint) &&
-          backEdgeY(f.e.footprint, px) - py >= VEIL_RISE_DP,
-      );
-      const low =
-        !veiled &&
-        fronts.some(
-          (f) =>
-            behind(one, f.e.footprint) &&
-            (paints(f, px, py) ||
-              [px - FEET_SPAN_DP, px, px + FEET_SPAN_DP].some(
-                (fx) => paints(f, fx, py + 2) && !paints(f, fx, py - 2),
-              )),
-        );
-      if (veiled) grid.data[y * grid.size[0] + x] = 1;
-      else if (low) grid.data[y * grid.size[0] + x] = 2;
+      grid.data[y * grid.size[0] + x] = veilLevel(ahead, paints, px, py);
     }
   return grid;
 }
 
+/** veilOf's value for feet at (px, py), from the buildings drawn in front of that cell (`ahead`) and what each paints. */
+function veilLevel<F extends { e: Entity }>(
+  ahead: readonly F[],
+  paints: (f: F, x: number, y: number) => boolean,
+  px: number,
+  py: number,
+): number {
+  const roof = (f: F) => backEdgeY(f.e.footprint, px) - py >= VEIL_RISE_DP;
+  if (ahead.some((f) => paints(f, px, py) && roof(f))) return 1;
+  const edge = (f: F) =>
+    [px - FEET_SPAN_DP, px, px + FEET_SPAN_DP].some(
+      (fx) => paints(f, fx, py + 2) && !paints(f, fx, py - 2),
+    );
+  if (ahead.some((f) => paints(f, px, py) || edge(f))) return 2;
+  const covers = (x: number, y: number) => ahead.some((f) => paints(f, x, y));
+  return ahead.length > 0 && bodyShare(covers, px, py) >= HIDDEN_SHARE ? 3 : 0;
+}
+
 /** A standing figure's box at the map's one human scale (G8L-36), dp: as wide as its body, as tall as its head. */
 const STANDING = { w: 12, h: 22 } as const;
+
+/** The share of a standing figure's box, feet at (fx, fy), that `covers` says is painted over: 3 x 5 samples. */
+function bodyShare(covers: (x: number, y: number) => boolean, fx: number, fy: number): number {
+  let hit = 0;
+  for (let i = 0; i < 3; i++)
+    for (let j = 0; j < 5; j++)
+      if (
+        covers(
+          fx - STANDING.w / 2 + ((i + 0.5) * STANDING.w) / 3,
+          fy - ((j + 0.5) * STANDING.h) / 5,
+        )
+      )
+        hit++;
+  return hit / 15;
+}
+/** Veil 3 from this share of a standing body covered: more than the inhabitants' 30 % cover rule (a low fence passes), under half. */
+const HIDDEN_SHARE = 0.4;
 
 /** Whether a standing figure with its feet at (fx, fy) has a sample of its box on an opaque cell of the mask. */
 function standsOver(
@@ -565,6 +624,8 @@ export function placeInhabitants(
   const covered = new Map<string, boolean>();
   const { on: onPainting, inFront, leans } = paintingRule(cfg, objects, masks);
   const crowned = new Set(crownFront(objects, occupancy, masks));
+  // the heart's back and sides draw a figure into its painting (roads/costs.ts hearthBack): no one rests there
+  const back = new Set(hearthBack(map.places.roadRank).map(cellKey));
   const d: Day = {
     n,
     cfg,
@@ -580,7 +641,7 @@ export function placeInhabitants(
     free: (c, footprint = cell1(c)) => {
       const key = cellKey(c);
       if (!on(c[0], c[1]) || blocksAt(occupancy, c) !== "none") return false;
-      if (onPainting(c) || inFront(c) || coins.has(key)) return false;
+      if (onPainting(c) || inFront(c) || coins.has(key) || back.has(key)) return false;
       if (cellsOf(footprint).some((x) => crowned.has(cellKey(x)))) return false;
       if (d.figs.some((f) => cellKey(f.cell) === key)) return false;
       if (footprint.size[0] * footprint.size[1] > 1) return fits(c, footprint);
@@ -612,10 +673,19 @@ export function placeInhabitants(
     givePoses(d);
   }
 
-  type Sheet = { anchor: readonly [number, number]; day: { w: number; h: number }; scale?: number };
+  type Sheet = {
+    anchor: readonly [number, number];
+    day: { w: number; h: number; key?: string };
+    scale?: number;
+  };
   const sheets: Record<string, ({ idle: Sheet } & Record<string, Sheet | undefined>) | undefined> =
     content.actorSheetsConfig();
-  const roles = rolesOf(d, d.figs, (r) => sheets[r] !== undefined);
+  const roles = rolesOf(
+    d,
+    d.figs,
+    (r) => sheets[r] !== undefined,
+    traderTwin(d, (r) => sheets[r]?.idle.day.key),
+  );
   const k = CELL_DP / ART_CELL_PX;
   const painted = new Set<string>();
   return d.figs.flatMap((f, i) => {

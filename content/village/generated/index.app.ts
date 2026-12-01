@@ -32,7 +32,7 @@ export { staticOrder } from "./order";
 export { roadsAt } from "./roads";
 export { shadowsOf } from "./shadows";
 export { skirtsConfig } from "./skirts";
-export const imageFingerprint = "51519b04deb3604a";
+export const imageFingerprint = "e9cda5ffb537cbae";
 const actorSheets = {
   acolyte: {
     asleep: {
@@ -4322,6 +4322,42 @@ const effectSheets = {
     },
     rows: 2,
   },
+  "fx.flame.great.body": {
+    anchor: [120, 240],
+    columns: 1,
+    day: {
+      h: 240,
+      src: require("../../../assets/images/village/iso/effects/flame_great_body.webp"),
+      w: 240,
+    },
+    fps: 1,
+    frame: [240, 240],
+    frames: 1,
+    night: {
+      h: 240,
+      src: require("../../../assets/images/village/iso/effects/flame_great_body_night.webp"),
+      w: 240,
+    },
+    rows: 1,
+  },
+  "fx.flame.great.tip": {
+    anchor: [95, 190],
+    columns: 1,
+    day: {
+      h: 190,
+      src: require("../../../assets/images/village/iso/effects/flame_great_tip.webp"),
+      w: 190,
+    },
+    fps: 1,
+    frame: [190, 190],
+    frames: 1,
+    night: {
+      h: 190,
+      src: require("../../../assets/images/village/iso/effects/flame_great_tip_night.webp"),
+      w: 190,
+    },
+    rows: 1,
+  },
   "fx.rig.smith.tool": {
     anchor: [108, 108],
     columns: 1,
@@ -5093,25 +5129,25 @@ const skirts = {
     day: { h: 298, src: require("./skirts/7e336d9813289f93.webp"), w: 794 },
     night: { h: 298, src: require("./skirts/c250846469964c96.webp"), w: 794 },
   },
-  "skirt:armory@15,8#grand": {
+  "skirt:armory@15,6#grand": {
     day: { h: 298, src: require("./skirts/97360e9e169c65eb.webp"), w: 794 },
-    night: { h: 298, src: require("./skirts/1bafef59b150fcc5.webp"), w: 794 },
+    night: { h: 298, src: require("./skirts/1a53866efd7f05ba.webp"), w: 794 },
   },
-  "skirt:armory@15,8#legendary": {
+  "skirt:armory@15,6#legendary": {
     day: { h: 298, src: require("./skirts/09f608c673aa1f80.webp"), w: 794 },
-    night: { h: 298, src: require("./skirts/a4c77654f1b5cf76.webp"), w: 794 },
+    night: { h: 298, src: require("./skirts/f498f67cff89e4af.webp"), w: 794 },
   },
-  "skirt:armory@15,8#mythic": {
+  "skirt:armory@15,6#mythic": {
     day: { h: 298, src: require("./skirts/db59dbb73b403115.webp"), w: 794 },
-    night: { h: 298, src: require("./skirts/27ada11c20039a6d.webp"), w: 794 },
+    night: { h: 298, src: require("./skirts/7c82e10b1888a2d9.webp"), w: 794 },
   },
-  "skirt:armory@15,8#rough": {
+  "skirt:armory@15,6#rough": {
     day: { h: 298, src: require("./skirts/3d04d0eb9a16258d.webp"), w: 794 },
-    night: { h: 298, src: require("./skirts/fdcadd67594de729.webp"), w: 794 },
+    night: { h: 298, src: require("./skirts/fd45bb17296db054.webp"), w: 794 },
   },
-  "skirt:armory@15,8#solid": {
+  "skirt:armory@15,6#solid": {
     day: { h: 298, src: require("./skirts/4f082fd5d4ee3b60.webp"), w: 794 },
-    night: { h: 298, src: require("./skirts/4943ce68d1f6f6e0.webp"), w: 794 },
+    night: { h: 298, src: require("./skirts/db6897537146ac13.webp"), w: 794 },
   },
   "skirt:barn@-3,-3#grand": {
     day: { h: 298, src: require("./skirts/25d6004b0d8af58b.webp"), w: 794 },
@@ -5135,15 +5171,15 @@ const skirts = {
   },
   "skirt:campfire@12,11#grand": {
     day: { h: 298, src: require("./skirts/886dd6861ab97926.webp"), w: 794 },
-    night: { h: 298, src: require("./skirts/48d99a2e661b122f.webp"), w: 794 },
+    night: { h: 298, src: require("./skirts/863928222a3fa665.webp"), w: 794 },
   },
   "skirt:campfire@12,11#legendary": {
     day: { h: 298, src: require("./skirts/a30761ac28a9247a.webp"), w: 794 },
-    night: { h: 298, src: require("./skirts/8dbb866f8429ac94.webp"), w: 794 },
+    night: { h: 298, src: require("./skirts/7147b3686ad43898.webp"), w: 794 },
   },
   "skirt:campfire@12,11#mythic": {
-    day: { h: 298, src: require("./skirts/92349889a9b286ba.webp"), w: 794 },
-    night: { h: 298, src: require("./skirts/9500cb2c99e1d90e.webp"), w: 794 },
+    day: { h: 298, src: require("./skirts/cc682bfe9b131823.webp"), w: 794 },
+    night: { h: 298, src: require("./skirts/fce47d1ccff9230b.webp"), w: 794 },
   },
   "skirt:campfire@12,11#rough": {
     day: { h: 298, src: require("./skirts/2a0c4319863ddbc1.webp"), w: 794 },
@@ -5151,59 +5187,59 @@ const skirts = {
   },
   "skirt:campfire@12,11#solid": {
     day: { h: 298, src: require("./skirts/ddbf0a2f96ff290f.webp"), w: 794 },
-    night: { h: 298, src: require("./skirts/5270231ad42bbaf0.webp"), w: 794 },
+    night: { h: 298, src: require("./skirts/8b8214edcb071c58.webp"), w: 794 },
   },
   "skirt:castle_wall@17,9#grand": {
     day: { h: 252, src: require("./skirts/31c4660e450d0b35.webp"), w: 648 },
-    night: { h: 252, src: require("./skirts/f34897d0933ce821.webp"), w: 648 },
+    night: { h: 252, src: require("./skirts/251010f3a936e2e7.webp"), w: 648 },
   },
   "skirt:castle_wall@17,9#legendary": {
     day: { h: 252, src: require("./skirts/76f84418b8ae9be7.webp"), w: 648 },
-    night: { h: 252, src: require("./skirts/de9ef1664cf4cd79.webp"), w: 648 },
+    night: { h: 252, src: require("./skirts/b693d6193eb7f8ed.webp"), w: 648 },
   },
   "skirt:castle_wall@17,9#mythic": {
     day: { h: 252, src: require("./skirts/f5117e6202b41236.webp"), w: 648 },
-    night: { h: 252, src: require("./skirts/24e650cbae150311.webp"), w: 648 },
+    night: { h: 252, src: require("./skirts/75178fb5a308a82c.webp"), w: 648 },
   },
   "skirt:castle_wall@17,9#rough": {
     day: { h: 252, src: require("./skirts/9d49f411a6c0e01c.webp"), w: 648 },
-    night: { h: 252, src: require("./skirts/430b88c6f33e6097.webp"), w: 648 },
+    night: { h: 252, src: require("./skirts/2509c0bc82c05444.webp"), w: 648 },
   },
   "skirt:castle_wall@17,9#solid": {
     day: { h: 252, src: require("./skirts/b687cb547a430572.webp"), w: 648 },
-    night: { h: 252, src: require("./skirts/ea11de5b62c94f7c.webp"), w: 648 },
+    night: { h: 252, src: require("./skirts/aa9c738467fd46ac.webp"), w: 648 },
   },
-  "skirt:champion_arena@-8,-6#grand": {
+  "skirt:champion_arena@-8,-8#grand": {
     day: { h: 298, src: require("./skirts/d6ec9e04b214d2a4.webp"), w: 794 },
-    night: { h: 298, src: require("./skirts/2ba825f867fd078e.webp"), w: 794 },
+    night: { h: 298, src: require("./skirts/56be93cc64b42102.webp"), w: 794 },
   },
-  "skirt:champion_arena@-8,-6#mythic": {
+  "skirt:champion_arena@-8,-8#mythic": {
     day: { h: 298, src: require("./skirts/5da132ceff510244.webp"), w: 794 },
-    night: { h: 298, src: require("./skirts/9c4c810d52c6cfa6.webp"), w: 794 },
+    night: { h: 298, src: require("./skirts/29a788fbee8ab6fb.webp"), w: 794 },
   },
-  "skirt:champion_arena@-8,-6#rough": {
+  "skirt:champion_arena@-8,-8#rough": {
     day: { h: 298, src: require("./skirts/c68894d40f071457.webp"), w: 794 },
-    night: { h: 298, src: require("./skirts/2ea7b02b2e65548b.webp"), w: 794 },
+    night: { h: 298, src: require("./skirts/7230f5bf7105054c.webp"), w: 794 },
   },
-  "skirt:champion_arena@-8,-6#solid": {
+  "skirt:champion_arena@-8,-8#solid": {
     day: { h: 298, src: require("./skirts/e696b287d1891037.webp"), w: 794 },
-    night: { h: 298, src: require("./skirts/20b018f7d1415ed8.webp"), w: 794 },
+    night: { h: 298, src: require("./skirts/def5adcf20fc5aee.webp"), w: 794 },
   },
-  "skirt:dragon_lair@10,0#grand": {
-    day: { h: 298, src: require("./skirts/dc7505b1d6386bd5.webp"), w: 801 },
-    night: { h: 298, src: require("./skirts/dd0ffec14cb302a2.webp"), w: 801 },
+  "skirt:dragon_lair@10,-1#grand": {
+    day: { h: 298, src: require("./skirts/b234e4a469aa81d8.webp"), w: 794 },
+    night: { h: 298, src: require("./skirts/0b25019f0fea7256.webp"), w: 794 },
   },
-  "skirt:dragon_lair@10,0#mythic": {
-    day: { h: 298, src: require("./skirts/ecaa92340923b2ca.webp"), w: 801 },
-    night: { h: 298, src: require("./skirts/8a8ca7736439b5a4.webp"), w: 801 },
+  "skirt:dragon_lair@10,-1#mythic": {
+    day: { h: 298, src: require("./skirts/eec0017e3627d939.webp"), w: 794 },
+    night: { h: 298, src: require("./skirts/201c89a46cbf17e6.webp"), w: 794 },
   },
-  "skirt:dragon_lair@10,0#rough": {
-    day: { h: 298, src: require("./skirts/bb3323ab4e484e14.webp"), w: 801 },
-    night: { h: 298, src: require("./skirts/7bd29f3af42e5583.webp"), w: 801 },
+  "skirt:dragon_lair@10,-1#rough": {
+    day: { h: 298, src: require("./skirts/954c3b8b109d20ae.webp"), w: 794 },
+    night: { h: 298, src: require("./skirts/9561d2c55c2724be.webp"), w: 794 },
   },
-  "skirt:dragon_lair@10,0#solid": {
-    day: { h: 298, src: require("./skirts/a41b30f380bbfcaa.webp"), w: 801 },
-    night: { h: 298, src: require("./skirts/38409de137676e80.webp"), w: 801 },
+  "skirt:dragon_lair@10,-1#solid": {
+    day: { h: 298, src: require("./skirts/b63fdc5aa4ed8173.webp"), w: 794 },
+    night: { h: 298, src: require("./skirts/e28ef19971d9f538.webp"), w: 794 },
   },
   "skirt:druid_grove@0,-6#grand": {
     day: { h: 302, src: require("./skirts/6e60d9ff6a090da1.webp"), w: 801 },
@@ -5231,11 +5267,11 @@ const skirts = {
   },
   "skirt:farm@-2,2#legendary": {
     day: { h: 305, src: require("./skirts/608f8d07a51901a2.webp"), w: 808 },
-    night: { h: 305, src: require("./skirts/aae437608f3150ed.webp"), w: 808 },
+    night: { h: 305, src: require("./skirts/fc76408986821bc7.webp"), w: 808 },
   },
   "skirt:farm@-2,2#mythic": {
     day: { h: 305, src: require("./skirts/41a8279b373052a1.webp"), w: 808 },
-    night: { h: 305, src: require("./skirts/a9890fc516b0d65f.webp"), w: 808 },
+    night: { h: 305, src: require("./skirts/828c7a1d32c5870d.webp"), w: 808 },
   },
   "skirt:farm@-2,2#rough": {
     day: { h: 305, src: require("./skirts/818e87b3f527fa7d.webp"), w: 808 },
@@ -5247,15 +5283,15 @@ const skirts = {
   },
   "skirt:forge@12,7#grand": {
     day: { h: 298, src: require("./skirts/18fcdd9aefdb89a9.webp"), w: 794 },
-    night: { h: 298, src: require("./skirts/288a9289560b157e.webp"), w: 794 },
+    night: { h: 298, src: require("./skirts/391f327f3e2b4103.webp"), w: 794 },
   },
   "skirt:forge@12,7#legendary": {
     day: { h: 298, src: require("./skirts/eaba3db2e2e98ef6.webp"), w: 794 },
-    night: { h: 298, src: require("./skirts/fa803d98dd15e6b2.webp"), w: 794 },
+    night: { h: 298, src: require("./skirts/b6dbd9e0c19bd0d9.webp"), w: 794 },
   },
   "skirt:forge@12,7#mythic": {
     day: { h: 298, src: require("./skirts/6d9e4649e31d9a6b.webp"), w: 794 },
-    night: { h: 298, src: require("./skirts/3d9559c24d492281.webp"), w: 794 },
+    night: { h: 298, src: require("./skirts/059d61d91f01625c.webp"), w: 794 },
   },
   "skirt:forge@12,7#rough": {
     day: { h: 298, src: require("./skirts/e6548a2bd7c0ad2d.webp"), w: 794 },
@@ -5263,7 +5299,7 @@ const skirts = {
   },
   "skirt:forge@12,7#solid": {
     day: { h: 298, src: require("./skirts/f8b7956189a80cd9.webp"), w: 794 },
-    night: { h: 298, src: require("./skirts/88a581ca13649ee3.webp"), w: 794 },
+    night: { h: 298, src: require("./skirts/8008ad076f26ddfb.webp"), w: 794 },
   },
   "skirt:fountain@10,13#grand": {
     day: { h: 301, src: require("./skirts/5592d8e935b7ef7d.webp"), w: 799 },
@@ -5291,7 +5327,7 @@ const skirts = {
   },
   "skirt:heroes_hall@7,4#mythic": {
     day: { h: 298, src: require("./skirts/ed5b96bc501a85af.webp"), w: 795 },
-    night: { h: 298, src: require("./skirts/14d3b1f4b9a492dc.webp"), w: 795 },
+    night: { h: 298, src: require("./skirts/434aabe1d76b1421.webp"), w: 795 },
   },
   "skirt:heroes_hall@7,4#rough": {
     day: { h: 298, src: require("./skirts/70ffc1f0fd0bd813.webp"), w: 795 },
@@ -5343,35 +5379,35 @@ const skirts = {
   },
   "skirt:monument@10,18#monument": {
     day: { h: 292, src: require("./skirts/4e202183ce2d48aa.webp"), w: 700 },
-    night: { h: 292, src: require("./skirts/52002f6628b28d24.webp"), w: 700 },
+    night: { h: 292, src: require("./skirts/8e7e668312aa1d87.webp"), w: 700 },
   },
   "skirt:monument@10,18#monument_chantier": {
     day: { h: 292, src: require("./skirts/ebc15787f78118dc.webp"), w: 700 },
-    night: { h: 292, src: require("./skirts/d60045a63c557d19.webp"), w: 700 },
+    night: { h: 292, src: require("./skirts/5a7ca665a03583d2.webp"), w: 700 },
   },
   "skirt:monument@10,18#monument_fondation": {
     day: { h: 292, src: require("./skirts/758f84c5455d2f14.webp"), w: 700 },
     night: { h: 292, src: require("./skirts/7778b0c0f3a09c9f.webp"), w: 700 },
   },
-  "skirt:observatory@-6,4#grand": {
-    day: { h: 298, src: require("./skirts/f7d1294fc70b5e63.webp"), w: 794 },
-    night: { h: 298, src: require("./skirts/f3c72c8802ffee59.webp"), w: 794 },
+  "skirt:observatory@-2,8#grand": {
+    day: { h: 298, src: require("./skirts/bbefd7ec0494542f.webp"), w: 794 },
+    night: { h: 298, src: require("./skirts/97064867fdf58e92.webp"), w: 794 },
   },
-  "skirt:observatory@-6,4#legendary": {
+  "skirt:observatory@-2,8#legendary": {
     day: { h: 298, src: require("./skirts/1f208df5562a5baa.webp"), w: 794 },
-    night: { h: 298, src: require("./skirts/945e87d71a909b62.webp"), w: 794 },
+    night: { h: 298, src: require("./skirts/0cc6d9fb475898bc.webp"), w: 794 },
   },
-  "skirt:observatory@-6,4#mythic": {
+  "skirt:observatory@-2,8#mythic": {
     day: { h: 298, src: require("./skirts/6bdfbc1817a2fd99.webp"), w: 794 },
-    night: { h: 298, src: require("./skirts/669bb9b8332baf8d.webp"), w: 794 },
+    night: { h: 298, src: require("./skirts/8e07668cc0287f17.webp"), w: 794 },
   },
-  "skirt:observatory@-6,4#rough": {
+  "skirt:observatory@-2,8#rough": {
     day: { h: 298, src: require("./skirts/e0c6c24d8c45e551.webp"), w: 794 },
-    night: { h: 298, src: require("./skirts/199a53f9a9862e56.webp"), w: 794 },
+    night: { h: 298, src: require("./skirts/a98ac537e1a689af.webp"), w: 794 },
   },
-  "skirt:observatory@-6,4#solid": {
+  "skirt:observatory@-2,8#solid": {
     day: { h: 298, src: require("./skirts/015318f44b17a690.webp"), w: 794 },
-    night: { h: 298, src: require("./skirts/549488b41a392b5a.webp"), w: 794 },
+    night: { h: 298, src: require("./skirts/634e583cfcb50895.webp"), w: 794 },
   },
   "skirt:quarry@7,-1#grand": {
     day: { h: 298, src: require("./skirts/ffc9b4333ec554d9.webp"), w: 794 },
@@ -5383,7 +5419,7 @@ const skirts = {
   },
   "skirt:quarry@7,-1#mythic": {
     day: { h: 298, src: require("./skirts/c3d840d672b7ad85.webp"), w: 794 },
-    night: { h: 298, src: require("./skirts/7794d39b353c282e.webp"), w: 794 },
+    night: { h: 298, src: require("./skirts/a28badf56411aa4b.webp"), w: 794 },
   },
   "skirt:quarry@7,-1#rough": {
     day: { h: 298, src: require("./skirts/9d3875a831f9d836.webp"), w: 794 },
@@ -5433,25 +5469,25 @@ const skirts = {
     day: { h: 298, src: require("./skirts/8acecf942e71b4df.webp"), w: 794 },
     night: { h: 298, src: require("./skirts/b455781a023d79db.webp"), w: 794 },
   },
-  "skirt:watchtower@17,6#grand": {
+  "skirt:watchtower@19,8#grand": {
     day: { h: 298, src: require("./skirts/5e6648e4b25dee5b.webp"), w: 794 },
-    night: { h: 298, src: require("./skirts/806843a0a9843422.webp"), w: 794 },
+    night: { h: 298, src: require("./skirts/67a6af37bd97a400.webp"), w: 794 },
   },
-  "skirt:watchtower@17,6#legendary": {
+  "skirt:watchtower@19,8#legendary": {
     day: { h: 298, src: require("./skirts/fc06d05d29965768.webp"), w: 794 },
-    night: { h: 298, src: require("./skirts/fd0a6b21cccc33ca.webp"), w: 794 },
+    night: { h: 298, src: require("./skirts/add5d909328493bb.webp"), w: 794 },
   },
-  "skirt:watchtower@17,6#mythic": {
+  "skirt:watchtower@19,8#mythic": {
     day: { h: 298, src: require("./skirts/3e31378c23d0ec12.webp"), w: 794 },
-    night: { h: 298, src: require("./skirts/f3e080bb7336c9c8.webp"), w: 794 },
+    night: { h: 298, src: require("./skirts/773f1a3e75d40749.webp"), w: 794 },
   },
-  "skirt:watchtower@17,6#rough": {
+  "skirt:watchtower@19,8#rough": {
     day: { h: 298, src: require("./skirts/280a51012b07ce56.webp"), w: 794 },
-    night: { h: 298, src: require("./skirts/d46756867dbb986d.webp"), w: 794 },
+    night: { h: 298, src: require("./skirts/f567d64d21e4323a.webp"), w: 794 },
   },
-  "skirt:watchtower@17,6#solid": {
+  "skirt:watchtower@19,8#solid": {
     day: { h: 298, src: require("./skirts/49cbd5ff5a02fbca.webp"), w: 794 },
-    night: { h: 298, src: require("./skirts/0f76d9b51827979e.webp"), w: 794 },
+    night: { h: 298, src: require("./skirts/ebb8c6295a082f19.webp"), w: 794 },
   },
   "skirt:well@8,9#grand": {
     day: { h: 301, src: require("./skirts/7e1fcd9097154bb0.webp"), w: 800 },
@@ -5463,7 +5499,7 @@ const skirts = {
   },
   "skirt:well@8,9#mythic": {
     day: { h: 301, src: require("./skirts/cf36a21950f93f4a.webp"), w: 800 },
-    night: { h: 301, src: require("./skirts/683783a659782a66.webp"), w: 800 },
+    night: { h: 301, src: require("./skirts/3be741780daa9766.webp"), w: 800 },
   },
   "skirt:well@8,9#rough": {
     day: { h: 301, src: require("./skirts/3d761073c225dbb2.webp"), w: 800 },
@@ -5483,7 +5519,7 @@ const skirts = {
   },
   "skirt:windmill@-8,-1#mythic": {
     day: { h: 300, src: require("./skirts/7dc0c8ce49e9d708.webp"), w: 796 },
-    night: { h: 300, src: require("./skirts/7aab6eed17b28795.webp"), w: 796 },
+    night: { h: 300, src: require("./skirts/7f4bda52d5c74f2d.webp"), w: 796 },
   },
   "skirt:windmill@-8,-1#rough": {
     day: { h: 300, src: require("./skirts/b02abdf88c9bc96a.webp"), w: 796 },

@@ -10,13 +10,18 @@ export const config: {
   drops: EffectOf<"particles">;
   embers: EffectOf<"particles">;
   "embers.fire": EffectOf<"particles">;
+  "embers.great": EffectOf<"particles">;
   falls: EffectOf<"particles">;
   "falls.arc": EffectOf<"particles">;
   "falls.spout": EffectOf<"particles">;
   fireflies: EffectOf<"particles">;
   flame: EffectOf<"glow">;
+  "flame.great.body": EffectOf<"particles">;
+  "flame.great.tip": EffectOf<"particles">;
   "flame.sleeping": EffectOf<"glow">;
   "fx.flame": EffectOf<"sheet">;
+  "fx.flame.great.body": EffectOf<"sheet">;
+  "fx.flame.great.tip": EffectOf<"sheet">;
   "fx.rig.champion.body": EffectOf<"sheet">;
   "fx.rig.champion.legs": EffectOf<"sheet">;
   "fx.rig.champion.tool": EffectOf<"sheet">;
@@ -126,11 +131,28 @@ export const config: {
   drops: { count: 1, family: "water", kind: "particles", particle: "drops", size: 1.6 },
   embers: { count: 1, family: "fire", kind: "particles", particle: "embers", size: 4 },
   "embers.fire": { count: 2, family: "fire", kind: "particles", particle: "embers", size: 2 },
+  "embers.great": { count: 1, family: "fire", kind: "particles", particle: "embers", size: 1.4 },
   falls: { count: 1, family: "water", kind: "particles", particle: "falls", size: 2.2 },
   "falls.arc": { count: 3, family: "water", kind: "particles", particle: "falls", size: 2.2 },
   "falls.spout": { count: 2, family: "water", kind: "particles", particle: "spout", size: 1.8 },
   fireflies: { count: 1, family: "fireflies", kind: "particles", particle: "fireflies", size: 2.5 },
   flame: { breath: 1, family: "fire", kind: "glow" },
+  "flame.great.body": {
+    art: "fx.flame.great.body",
+    count: 1,
+    family: "fire",
+    kind: "particles",
+    particle: "tongue",
+    size: 37.5,
+  },
+  "flame.great.tip": {
+    art: "fx.flame.great.tip",
+    count: 1,
+    family: "fire",
+    kind: "particles",
+    particle: "tongueTip",
+    size: 29.6875,
+  },
   "flame.sleeping": { breath: 0.42, family: "fire", kind: "glow" },
   "fx.flame": {
     anchor: [64, 120],
@@ -145,6 +167,34 @@ export const config: {
     rest: 0,
     rows: 2,
     sheet: "flame_sheet",
+  },
+  "fx.flame.great.body": {
+    anchor: [120, 240],
+    columns: 1,
+    day: "assets/images/village/iso/effects/flame_great_body.webp",
+    family: "fire",
+    fps: 1,
+    holds: [0],
+    kind: "sheet",
+    night: "assets/images/village/iso/effects/flame_great_body_night.webp",
+    production: true,
+    rest: 0,
+    rows: 1,
+    sheet: "flame_great_body",
+  },
+  "fx.flame.great.tip": {
+    anchor: [95, 190],
+    columns: 1,
+    day: "assets/images/village/iso/effects/flame_great_tip.webp",
+    family: "fire",
+    fps: 1,
+    holds: [0],
+    kind: "sheet",
+    night: "assets/images/village/iso/effects/flame_great_tip_night.webp",
+    production: true,
+    rest: 0,
+    rows: 1,
+    sheet: "flame_great_tip",
   },
   "fx.rig.champion.body": {
     anchor: [143, 143],

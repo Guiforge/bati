@@ -26,7 +26,7 @@ const props = [
   "decor:etal_1@9,12",
   "decor:lanterne_1@9,11",
   "decor:lanterne_2@-1,-7",
-  "decor:lanterne_2@-2,-4",
+  "decor:lanterne_2@-2,-5",
   "decor:lanterne_2@-3,8",
   "decor:lanterne_2@1,-2",
   "decor:lanterne_2@1,-3",

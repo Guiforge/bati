@@ -1757,11 +1757,11 @@
     },
     {
       "building": null,
-      "cell": [-2, -4],
+      "cell": [-2, -5],
       "foot": null,
       "footprint": [1, 1],
       "from": 11,
-      "id": "decor:lanterne_2@-2,-4",
+      "id": "decor:lanterne_2@-2,-5",
       "mirror": null,
       "name": "lanterne_2",
       "offIsland": null,

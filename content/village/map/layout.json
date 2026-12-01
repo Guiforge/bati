@@ -316,7 +316,7 @@
       "grass",
       "grass",
       "grass",
-      "grass",
+      "path",
       "grass",
       "grass",
       "grass",
@@ -1007,7 +1007,8 @@
         [-4, 3],
         [-4, 2],
         [-4, 1],
-        [-4, 0]
+        [-4, 0],
+        [-4, -1]
       ],
       "campfire": [[13, 11]],
       "castle_wall": [
@@ -1880,7 +1881,7 @@
   "placements": [
     { "building": "archery_range", "at": [4, 3] },
     { "building": "armory", "at": [15, 6] },
-    { "building": "barn", "at": [-3, -2] },
+    { "building": "barn", "at": [-3, -3] },
     { "building": "campfire", "at": [12, 11] },
     { "building": "castle_wall", "at": [17, 9] },
     { "building": "champion_arena", "at": [-8, -6] },

@@ -724,9 +724,12 @@ export function bakeOneLight(): void {
  * G8L-69: a rampart piece's foot: in each column, the lowest `band` of the image's height above its lowest opaque px
  * darkened to `mul` at the bottom (a smoothstep up), so the wall stands on the ground (the judges: "no foot"); by day
  * the piece also takes DAY_LOOK.scenery.wall of its value, under the decor's scenery grade (a rampart as light as the
- * buildings pulled the eye).
+ * buildings pulled the eye), and by night WALL_NIGHT.
  */
 export const WALL_FOOT = { band: 0.09, mul: 0.5 } as const;
+/** Round 7: by night a rampart piece takes this share of its value: the moonlit stone came out pale lilac, lighter than
+ * the lit houses behind it, and pulled the eye off the fires. */
+export const WALL_NIGHT = 0.7;
 
 /** Column `x`'s lowest opaque row, -1 when it has none. */
 function footRow(d: Uint8Array, w: number, h: number, x: number): number {
@@ -738,7 +741,7 @@ function footRow(d: Uint8Array, w: number, h: number, x: number): number {
 function wallFoot(d: Uint8Array, w: number, light: Light): void {
   const h = d.length / 4 / w;
   const band = Math.max(1, Math.round(WALL_FOOT.band * h));
-  const v = light === "day" ? DAY_LOOK.scenery.wall : 1;
+  const v = light === "day" ? DAY_LOOK.scenery.wall : WALL_NIGHT;
   for (let x = 0; x < w; x++) {
     const foot = footRow(d, w, h, x);
     for (let y = 0; y < h; y++) {

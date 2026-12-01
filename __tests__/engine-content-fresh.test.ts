@@ -671,7 +671,8 @@ describe("generated order modules", () => {
     // G8L-21: + 9, two market stalls, four street lanterns and the monument's three stages (174 before)
     // G8L-26: 183 -> 180, final layout drops three static objects
     // G8L-33 and wave 18: the quiet village parks the decor props and every skirt piece (parked.ts), 180 -> 71
-    expect(order.length).toBe(71);
+    // plaza banners: + 2 red of 10 to 12 at the fire plaza, the gold of 12 back on their own cells (counted, not run: 75)
+    expect(order.length).toBe(75);
     expect(order.filter((id, i) => order.indexOf(id) !== i)).toEqual([]);
     const maxed: SceneInput = JSON.parse(
       readFileSync(join(__dirname, "fixtures/engine/scene/every-building-max.json"), "utf8"),

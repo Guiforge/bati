@@ -1926,7 +1926,7 @@
     {
       "building": null,
       "cell": [13, 14],
-      "foot": null,
+      "foot": [13.0, 14.0],
       "footprint": [1, 1],
       "from": 10,
       "id": "decor:etendard_1@13,14",
@@ -1935,12 +1935,12 @@
       "offIsland": null,
       "onTop": null,
       "roofOffset": null,
-      "until": 12
+      "until": null
     },
     {
       "building": null,
       "cell": [15, 12],
-      "foot": null,
+      "foot": [15.0, 12.0],
       "footprint": [1, 1],
       "from": 10,
       "id": "decor:etendard_1@15,12",
@@ -1949,15 +1949,15 @@
       "offIsland": null,
       "onTop": null,
       "roofOffset": null,
-      "until": 12
+      "until": null
     },
     {
       "building": null,
-      "cell": [13, 14],
+      "cell": [11, 17],
       "foot": null,
       "footprint": [1, 1],
       "from": 12,
-      "id": "decor:etendard_or_1@13,14",
+      "id": "decor:etendard_or_1@11,17",
       "mirror": null,
       "name": "etendard_or_1",
       "offIsland": null,
@@ -1968,7 +1968,7 @@
     {
       "building": null,
       "cell": [13, 19],
-      "foot": null,
+      "foot": [13.55, 19.0],
       "footprint": [1, 1],
       "from": 12,
       "id": "decor:etendard_or_1@13,19",
@@ -1981,11 +1981,11 @@
     },
     {
       "building": null,
-      "cell": [15, 12],
+      "cell": [20, 10],
       "foot": null,
       "footprint": [1, 1],
       "from": 12,
-      "id": "decor:etendard_or_1@15,12",
+      "id": "decor:etendard_or_1@20,10",
       "mirror": null,
       "name": "etendard_or_1",
       "offIsland": null,

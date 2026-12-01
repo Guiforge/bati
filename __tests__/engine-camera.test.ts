@@ -751,13 +751,14 @@ describe("engine camera opening box", () => {
   });
 
   test.each(levels)(
-    "level %i: down, the built extent is shorter than the band and centred in it, raised by the lift at 10 to 12",
+    "level %i: down, the built extent is shorter than the band and centred in it, raised by the level's lift",
     (n) => {
       const f = frameAt(n);
       const s = onScreen(f, openingBox(sceneAt(n)));
       const mid = (APP_BAND.top + bandFoot) / 2;
       expect(s.b - s.t).toBeLessThan(bandH);
-      const lift = (mapMeta.zoom.openingLift?.[n - 1] ?? 0) * f.zoom;
+      // the lift is screen dp (compose.ts moves the target by lift / zoom map dp), so it is not scaled by the zoom
+      const lift = mapMeta.zoom.openingLift?.[n - 1] ?? 0;
       const off = (s.t + s.b) / 2 - mid;
       // lifted as far as no trophy is cut (G8L-82): up, by no more than the lift; unlifted, centred
       expect(lift === 0 ? Math.abs(off) < 1e-6 : off < -1e-6 && off >= -lift).toBe(true);

@@ -94,7 +94,7 @@ export const mapMeta: {
     groundPxPerDp: 4,
     hysteresis: 0.06,
     openingFloor: [0.69, 0.69, 0.69, 0.69, 0.69, 0.69, 0.69, 0.625, 0.615, 0.615, 0.615, 0.615],
-    openingLift: [0, 0, 0, 0, 0, 0, 0, 0, 0, 73, 73, 73],
+    openingLift: [30, 0, 0, 0, 0, 0, 8, 14, 25, 25, 25, 25],
     openingSpan: [291, 342, 402, 472, 477, 518, 562, 562, 578, 578, 578, 578],
     steps: [0.6, 1, 1.75, 2.667],
     worldDecode: { inner: 0.7, innerNight: 0.5, outer: 0.5 },

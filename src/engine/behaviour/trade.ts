@@ -313,7 +313,11 @@ export function planTrades(content: Content, input: TradeInput): TradeWave {
   const w: World = {
     content,
     input,
-    costs: walkerCosts(content, level, islandAt(content, level, standing), input.animals),
+    // a resting villager's cell is closed as an animal's is: a walker crossing it walked through the seated man (round 7)
+    costs: walkerCosts(content, level, islandAt(content, level, standing), [
+      ...input.inhabitants,
+      ...input.animals,
+    ]),
     taken: new Set(occupied),
     occupied,
   };

@@ -1878,7 +1878,7 @@
     { "building": "barn", "at": [-3, -3] },
     { "building": "campfire", "at": [12, 11] },
     { "building": "castle_wall", "at": [17, 9] },
-    { "building": "champion_arena", "at": [-8, -6] },
+    { "building": "champion_arena", "at": [-8, -8] },
     { "building": "dragon_lair", "at": [10, -1] },
     { "building": "druid_grove", "at": [0, -6] },
     { "building": "farm", "at": [-2, 2] },

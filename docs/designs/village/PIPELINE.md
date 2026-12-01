@@ -126,6 +126,7 @@ C'est le travail de LIFE, **en cours** : ce qui suit décrit l'existant, pas un 
 | Commandes lourdes (jest complet, tsc, Gradle) | `scripts/iso/team/heavy.sh <commande>` (2 emplacements) | cité par `CLAUDE.md` |
 | Commit d'équipe | `scripts/iso/team/commit.sh` | non lu ici |
 | Vie (LIFE) | `scripts/life/*.py` | docstrings lues, non lancées (sauf `status.py`, aucun effet vu) |
+| Nommer une case, déplacer un bâtiment | `npm run engine -- png --level N --light day --overlay grid --out f.png`, puis `npm run engine -- move forge=12,7` | lancés le 01/12 |
 
 ## 6. L'atelier : voir le village sans émulateur
 
@@ -147,6 +148,12 @@ node scripts/atelier/atelier.js render --tier 12 --query 'peint=sol,foret'    # 
 - **`check`** : mesures d'un état, tableau à l'écran et `check-<sha>.json`. Paliers 1, 6, 12 par défaut (`--tier 1,6,12`). Code de sortie 1 si une porte échoue ; la dernière ligne les nomme (`GATE FAILED: occlusion 5, anchors 9, depth 0, hooks 3, tap 0, motion 0`) et **additionne les paliers lancés** : pour un palier, lire ses lignes `GATE` ; tout le détail reste imprimé. Portes : occlusion (un bâtiment à moins de 85 % visible, en px écran), ancrages (pied du bâtiment, ligne opaque la plus basse près du coin, à plus de 2 px écran ; sprites invisibles écartés), profondeur (toute paire où `derriere(a, b)` vaut et où a est dessiné après b), crochets (`layout/hooks.json` : une boîte couverte à plus de 1 % ; fichier absent = rien vérifié), tap (un bâtiment sans 400 px écran non couverts par un bâtiment ou un mur plus tardif), accessoires (`props` : moins de 50 % visible), budget de mouvement (68 noeuds). `--query haut=1` met tous les bâtiments au plus haut stade dessiné par la carte (les stades `legendary` et `mythic` ne le sont jamais). Aussi rapportés : miniature 1/8 floutée, luminance coeur contre périphérie, tailles des images (tailles sources : le web ne réduit pas au décodage comme Android). ~55 s par palier. Limites : l'ordre de peinture est l'ordre du DOM, un sprite tourné (ailes) n'occlut pas, villageois et murs sans test de pied, les accessoires sont peints à pied fixe donc leur test vaut toujours 0 : **ce test ne voit pas un accessoire qui flotte**.
   `node scripts/atelier/atelier.js check --tier 6 --light nuit`
 - **Besoin** : `playwright-core` et Chromium de l'installation gstack (`ATELIER_PLAYWRIGHT` pour un autre chemin).
+
+### Déplacer un bâtiment (01/12/2026)
+
+On nomme une case au lieu de la décrire. `npm run engine -- png --level 6 --light day --overlay grid --out grille.png` écrit `gx,gy` au centre de chaque case de la carte, avec une ligne plus forte toutes les 5 cases à partir de 0 (les étiquettes disparaissent sous `--scale 1`). Puis `npm run engine -- move forge=12,7 barn=-3,-2` : un jeton par bâtiment, tous appliqués ensemble (un échange passe), `x,y` désigne le coin de l'emprise au plus petit `gx` et `gy`. La commande recalcule les paliers (`scripts/layout/paliers.py`), valide tout le plan et remet le fichier à l'octet près si une règle tombe (emprise, ombre, porte).
+
+Ce qu'elle ne fait pas, et imprime : l'accès d'île du bâtiment, ses places debout (`places.json`) et les décors liés (`decor.json`, `"building"`), qui restent des choix à la main. Aucun rendu ne montre le déplacement avant `npm run content` : l'atelier, `engine png` et l'appli lisent le contenu généré. Ensuite `npm run engine -- validate` vérifie aussi les places.
 
 ### Taille du téléphone et calibrage (04/11/2026)
 

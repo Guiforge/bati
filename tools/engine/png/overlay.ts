@@ -47,6 +47,37 @@ const diamond = (corner: Pt, w: number, h: number): Pt[] =>
 const meets = (a: Rect, b: Rect) =>
   a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y;
 
+/** Every integer cell as a faint diamond, every fifth line stronger, and (at scale 1 or more) its `gx,gy` at its centre. */
+function gridLayer(r: Raster, bounds: Rect, px: (p: Pt) => Pt, k: number): void {
+  const corners = [0, 1].flatMap((i) =>
+    [0, 1].map((j) => unproject([bounds.x + i * bounds.w, bounds.y + j * bounds.h])),
+  );
+  const span = (a: 0 | 1) => corners.map((c) => c[a]);
+  const [g0, g1] = [Math.min(...span(0)), Math.max(...span(0))];
+  const [h0, h1] = [Math.min(...span(1)), Math.max(...span(1))];
+  const [cells, majors, names]: [Pt[][], Pt[][], [string, Pt][]] = [[], [], []];
+  const fifth = (g: number) => ((g % 5) + 5) % 5 === 0;
+  // only the map's own cells are named: one beyond it is never a place `engine move` takes
+  const { origin, size } = content.mapAt(1).layout;
+  const onMap = (g: number) => g >= origin && g < origin + size;
+  for (let gx = Math.floor(g0); gx < g1; gx++) {
+    for (let gy = Math.floor(h0); gy < h1; gy++) {
+      cells.push(diamond([gx, gy], 1, 1).map(px));
+      // A fifth line is the cell's own two edges at gx and gy, so the next cell does not double it.
+      const line = (a: Pt, b: Pt) => majors.push([a, b].map((c) => px(project(c) as Pt)));
+      if (fifth(gx)) line([gx, gy], [gx, gy + 1]);
+      if (fifth(gy)) line([gx, gy], [gx + 1, gy]);
+      // shortcut: labels need room for ~"-12,-12" per cell, so a zoomed-out render is lines only.
+      if (k >= 1 && onMap(gx) && onMap(gy))
+        names.push([`${gx},${gy}`, px(project([gx + 0.5, gy + 0.5]) as Pt)]);
+    }
+  }
+  fillToken(r, strokeMask(r.w, r.h, cells, 1), "white", 0.3);
+  fillToken(r, strokeMask(r.w, r.h, majors, 1), "white", 0.4);
+  for (const [text, [cx, cy]] of names)
+    label(r, Math.round(cx - (text.length * 6 - 1) / 2), Math.round(cy - 3), text, "white");
+}
+
 /** Draws the overlays onto `r` and returns the legend. */
 export function overlay(
   r: Raster,
@@ -68,19 +99,7 @@ export function overlay(
     legend[String(i + 1)] = { id: e.id, layer, rank, cost: costOf(scene, layer, e) };
   });
   const has = (n: OverlayName) => names.includes(n);
-  if (has("grid")) {
-    const corners = [0, 1].flatMap((i) =>
-      [0, 1].map((j) => unproject([bounds.x + i * bounds.w, bounds.y + j * bounds.h])),
-    );
-    const span = (a: 0 | 1) => corners.map((c) => c[a]);
-    const [g0, g1] = [Math.min(...span(0)), Math.max(...span(0))];
-    const [h0, h1] = [Math.min(...span(1)), Math.max(...span(1))];
-    const cells: Pt[][] = [];
-    for (let gx = Math.floor(g0); gx < g1; gx++) {
-      for (let gy = Math.floor(h0); gy < h1; gy++) cells.push(diamond([gx, gy], 1, 1).map(px));
-    }
-    fillToken(r, strokeMask(r.w, r.h, cells, 1), "white", 0.3);
-  }
+  if (has("grid")) gridLayer(r, bounds, px, k);
   if (has("footprints")) {
     const outlines = listed.map(({ e }) =>
       diamond(e.footprint.corner as Pt, e.footprint.size[0], e.footprint.size[1]).map(px),

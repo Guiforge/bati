@@ -11,6 +11,7 @@ import { contactShadow, opaque, shadowPath } from "../../src/engine/scene/shadow
 import type { Polygon } from "../../src/engine/scene/types";
 import { formatWithBiome, ROOT } from "./format";
 import { groundTilePlan } from "./generate-ground-raster";
+import { YARD_PAVED } from "./generate-skirts";
 import { plotsOf } from "./places-check";
 import { building as buildingSchema } from "./schema/building";
 
@@ -141,7 +142,8 @@ export function generateShadowModules(): Record<string, string> {
   for (const [id, grid] of Object.entries(grids)) {
     const shadows: Record<string, StageShadow> = {};
     for (const [stage, polys] of Object.entries(grid).sort(([a], [b]) => (a < b ? -1 : 1))) {
-      const drawn = polys.map((p) => p.map(pt));
+      // an open brazier on pillars (YARD_PAVED) has no footprint-shaped shadow: the diamond showed through under its bowl
+      const drawn = YARD_PAVED[id]?.includes(stage) ? [] : polys.map((p) => p.map(pt));
       const polygons = ONE_TILE.has(id) ? toMainTile(drawn, ground) : drawn;
       shadows[stage] = {
         path: shadowPath(polygons),

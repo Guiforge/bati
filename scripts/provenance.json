@@ -15241,11 +15241,6 @@
     "model": "generate-skirts",
     "derived_from": ["content/village/map/dressing.json", "content/village/buildings/farm"]
   },
-  "content/village/generated/skirts/3aebd7b24ba6d6d4.webp": {
-    "provider": "engine",
-    "model": "generate-skirts",
-    "derived_from": ["content/village/map/dressing.json", "content/village/buildings/campfire"]
-  },
   "content/village/generated/skirts/3d04d0eb9a16258d.webp": {
     "provider": "engine",
     "model": "generate-skirts",
@@ -15301,10 +15296,10 @@
     "model": "generate-skirts",
     "derived_from": ["content/village/map/dressing.json", "content/village/buildings/castle_wall"]
   },
-  "content/village/generated/skirts/460a548eb2a4f654.webp": {
+  "content/village/generated/skirts/440b8c72aaa8a163.webp": {
     "provider": "engine",
     "model": "generate-skirts",
-    "derived_from": ["content/village/map/dressing.json", "content/village/buildings/campfire"]
+    "derived_from": ["content/village/map/dressing.json", "content/village/buildings/druid_grove"]
   },
   "content/village/generated/skirts/481ff38af2be13fe.webp": {
     "provider": "engine",
@@ -15634,10 +15629,20 @@
     "model": "generate-skirts",
     "derived_from": ["content/village/map/dressing.json", "content/village/buildings/well"]
   },
+  "content/village/generated/skirts/92349889a9b286ba.webp": {
+    "provider": "engine",
+    "model": "generate-skirts",
+    "derived_from": ["content/village/map/dressing.json", "content/village/buildings/campfire"]
+  },
   "content/village/generated/skirts/95008e1c4bb78eb3.webp": {
     "provider": "engine",
     "model": "generate-skirts",
     "derived_from": ["content/village/map/dressing.json", "content/village/buildings/archery_range"]
+  },
+  "content/village/generated/skirts/9500cb2c99e1d90e.webp": {
+    "provider": "engine",
+    "model": "generate-skirts",
+    "derived_from": ["content/village/map/dressing.json", "content/village/buildings/campfire"]
   },
   "content/village/generated/skirts/95da5f269c4ce50e.webp": {
     "provider": "engine",

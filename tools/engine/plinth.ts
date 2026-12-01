@@ -34,7 +34,7 @@ export const PLINTH: {
   /** One switch: "off" nothing, "A" shadow and foot, "B" A plus the yard-tinted ring and the eroded edge. */
   variant: "B",
   /** The buildings it applies to (configId). */
-  ids: ["quarry", "archery_range", "castle_wall", "tent", "dragon_lair", "barn", "campfire"],
+  ids: ["quarry", "archery_range", "castle_wall", "tent", "dragon_lair", "barn"],
   /** `gate`: dp past the footprint's outline over which the cast shadow fades in (inside it the body hides it). `reach`: dp
    * deep from the plinth's outline the shadow lies (the skirt's shadow is one wide blob under the whole plinth: laid on
    * all of it, the plinth went dark; the ring alone matches the shaded grass beyond its edge). */
@@ -48,18 +48,150 @@ export const PLINTH: {
 };
 
 /**
- * Owner round 8: the campfire's mythic earth pad is a brown slab laid on the plaza's flagstones, with a dark rim at its
- * foot. It takes a wide, soft, ragged edge (the paving shows through it) and no dark foot: its yard is not laid (generate-skirts
- * YARD_PAVED), so the ring takes nothing from it.
+ * Owner round 8: an open brazier on pillars (the campfire's mythic stage) stands on a brown earth slab that read as pasted
+ * on the plaza's flagstones. The slab is taken out of its lit painting, so the paving shows under the bowl; what stays
+ * (the three pillars, the log pile, the left pole, in art px of the 896 x 1152 painting) gets a soft contact shadow where
+ * it meets the stone. Hand-placed from the painting: ponytail: upgrade to a mask file in the building's folder if a
+ * second painting needs it.
  */
-const OVERRIDES: Readonly<Record<string, Partial<Pick<typeof PLINTH, "foot" | "ring" | "erode">>>> =
-  {
-    campfire: {
-      foot: { band: 18, mul: { day: 0.9, night: 0.92 } },
-      ring: { reach: 12, tint: 0 },
-      erode: { min: 12, max: 22, scale: 13, soft: 10 },
-    },
-  };
+const OPEN_STAGES: Readonly<Record<string, readonly string[]>> = { campfire: ["mythic"] };
+const KEEP: readonly (readonly (readonly [number, number])[])[] = [
+  [
+    [292, 805],
+    [375, 800],
+    [378, 900],
+    [392, 925],
+    [355, 964],
+    [276, 932],
+    [290, 910],
+  ],
+  [
+    [416, 850],
+    [497, 850],
+    [500, 970],
+    [512, 990],
+    [500, 1013],
+    [435, 1014],
+    [408, 992],
+    [418, 970],
+  ],
+  [
+    [540, 800],
+    [617, 800],
+    [622, 915],
+    [630, 930],
+    [578, 964],
+    [516, 930],
+    [532, 910],
+  ],
+  [
+    [606, 762],
+    [712, 790],
+    [744, 875],
+    [740, 912],
+    [692, 952],
+    [606, 898],
+  ],
+  [
+    [246, 880],
+    [264, 880],
+    [264, 892],
+    [246, 892],
+  ],
+];
+/** Rows above this (art px) are the bowl and its flames: never the slab. */
+const SLAB_TOP = 862;
+const SHADOW = {
+  dx: 8,
+  dy: 10,
+  blur: 16,
+  rgb: [25, 18, 12],
+  strength: { day: 0.75, night: 0.6 },
+} as const;
+
+/** A polygon set as a 0..1 mask over w x h (even-odd scan). */
+// biome-ignore lint/complexity/noExcessiveCognitiveComplexity: one per-pixel pass over shared rasters
+function polyMask(w: number, h: number, polys: typeof KEEP, dx = 0, dy = 0): Float32Array {
+  const m = new Float32Array(w * h);
+  for (const poly of polys)
+    for (let y = 0; y < h; y++) {
+      const xs: number[] = [];
+      for (let i = 0; i < poly.length; i++) {
+        const [a, b] = [
+          poly[i] as readonly [number, number],
+          poly[(i + 1) % poly.length] as readonly [number, number],
+        ];
+        const [ay, by] = [a[1] + dy, b[1] + dy];
+        if (y + 0.5 >= Math.min(ay, by) && y + 0.5 < Math.max(ay, by))
+          xs.push(a[0] + dx + ((y + 0.5 - ay) * (b[0] - a[0])) / (by - ay));
+      }
+      xs.sort((p, q) => p - q);
+      for (let k = 0; k + 1 < xs.length; k += 2)
+        for (
+          let x = Math.max(0, Math.round(xs[k] ?? 0));
+          x < Math.min(w, Math.round(xs[k + 1] ?? 0));
+          x++
+        )
+          m[y * w + x] = 1;
+    }
+  return m;
+}
+
+/** Three box blurs of radius r: a close gaussian. */
+// biome-ignore lint/complexity/noExcessiveCognitiveComplexity: one per-pixel pass over shared rasters
+function blur(m: Float32Array, w: number, h: number, r: number): Float32Array {
+  let a = m;
+  for (let pass = 0; pass < 3; pass++) {
+    const tmp = new Float32Array(a.length);
+    for (let y = 0; y < h; y++) {
+      let sum = 0;
+      for (let x = -r; x <= r; x++) sum += a[y * w + Math.min(w - 1, Math.max(0, x))] ?? 0;
+      for (let x = 0; x < w; x++) {
+        tmp[y * w + x] = sum / (2 * r + 1);
+        sum += (a[y * w + Math.min(w - 1, x + r + 1)] ?? 0) - (a[y * w + Math.max(0, x - r)] ?? 0);
+      }
+    }
+    const out = new Float32Array(a.length);
+    for (let x = 0; x < w; x++) {
+      let sum = 0;
+      for (let y = -r; y <= r; y++) sum += tmp[Math.min(h - 1, Math.max(0, y)) * w + x] ?? 0;
+      for (let y = 0; y < h; y++) {
+        out[y * w + x] = sum / (2 * r + 1);
+        sum +=
+          (tmp[Math.min(h - 1, y + r + 1) * w + x] ?? 0) - (tmp[Math.max(0, y - r) * w + x] ?? 0);
+      }
+    }
+    a = out;
+  }
+  return a;
+}
+
+/** The open brazier's lit painting, in place: the earth slab out, a contact shadow under what stands on the stone. */
+// biome-ignore lint/complexity/noExcessiveCognitiveComplexity: one per-pixel pass over shared rasters
+function openBrazier(r: Raster, light: Light): void {
+  const { w, h } = r;
+  const keep = blur(polyMask(w, h, KEEP), w, h, 2);
+  const cast = blur(polyMask(w, h, KEEP.slice(0, 4), SHADOW.dx, SHADOW.dy), w, h, SHADOW.blur);
+  for (let py = 0; py < h; py++)
+    for (let px = 0; px < w; px++) {
+      const p = py * w + px;
+      const i = p * 4;
+      const a = (r.data[i + 3] ?? 0) / 255;
+      const kept = py < SLAB_TOP ? 1 : Math.min(1, (keep[p] ?? 0) * 1.3);
+      const left = a * kept;
+      const under = (cast[p] ?? 0) * SHADOW.strength[light];
+      const out = left + under * (1 - left);
+      if (out <= 0) {
+        r.data[i + 3] = 0;
+        continue;
+      }
+      for (let c = 0; c < 3; c++)
+        r.data[i + c] = Math.round(
+          ((r.data[i + c] ?? 0) * left + (SHADOW.rgb[c] ?? 0) * under * (1 - left)) / out,
+        );
+      r.data[i + 3] = Math.round(out * 255);
+    }
+}
 
 const smooth = (a: number, b: number, x: number) => {
   const t = Math.max(0, Math.min(1, (x - a) / (b - a)));
@@ -160,7 +292,7 @@ type Job = {
 /** The plinth of one lit painting, in place (the cast map and the yard are read, never written). */
 // biome-ignore lint/complexity/noExcessiveCognitiveComplexity: one per-pixel bake pass, split would hide the shared rasters
 function groundPlinth(r: Raster, job: Job, cast: ReturnType<typeof castMap>): void {
-  const P = { ...PLINTH, ...OVERRIDES[job.building.configId] };
+  const P = PLINTH;
   const { pose, footprint } = job.building;
   const k = r.w / pose.w;
   const dist = insideDistance(r, k);
@@ -230,9 +362,12 @@ export function groundPlinths(skirts: readonly Entity[]): void {
   fs.mkdirSync(cache, { recursive: true });
   const work = fs.mkdtempSync(path.join(cache, "plinth-"));
   try {
-    const jobs: (Job & { file: string; cast: ReturnType<typeof castMap> })[] = [];
+    const jobs: (Job & { file: string; cast: ReturnType<typeof castMap>; open: boolean })[] = [];
     for (const skirt of skirts) {
-      const building = PLINTH.ids.includes(skirt.configId) ? ownerOfSkirt(skirt) : undefined;
+      const owner = ownerOfSkirt(skirt);
+      const stage = owner && bodyVisualOf(owner);
+      const open = !!stage && !!OPEN_STAGES[skirt.configId]?.includes(stage);
+      const building = PLINTH.ids.includes(skirt.configId) || open ? owner : undefined;
       const caster = building && casterOf(building);
       if (!building || !caster) continue;
       const key = `${building.configId}/${bodyVisualOf(building)}`;
@@ -253,6 +388,7 @@ export function groundPlinths(skirts: readonly Entity[]): void {
           yardK: yard.w / skirt.pose.w,
           file,
           cast,
+          open,
         });
       }
     }
@@ -260,7 +396,8 @@ export function groundPlinths(skirts: readonly Entity[]): void {
     const files: string[] = [];
     jobs.forEach((j, n) => {
       const im = decode(work, path.join(ROOT, j.file), String(n));
-      groundPlinth(im, j, j.cast);
+      if (j.open) openBrazier(im, j.light);
+      else groundPlinth(im, j, j.cast);
       const head = Buffer.alloc(8);
       head.writeUInt32BE(im.w, 0);
       head.writeUInt32BE(im.h, 4);

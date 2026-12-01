@@ -33,6 +33,8 @@ export type ExportSession = {
   outing: Locomotion | null;
   /** `leaguesM`: what the journal credited, measured or typed by the hero for this outing. */
   distanceM: number | null;
+  /** The hero typed the distance (`byHand = 'distance'`): Health Connect files it as a manual entry. */
+  distanceTyped: boolean;
   /** The outing's fixes, only when this record carries its route; null otherwise. */
   route: readonly HealthRoutePoint[] | null;
 };
@@ -54,8 +56,11 @@ export type HealthRecord = {
   end: number;
   offsetMinutes: number;
   segments: HealthSegment[];
-  /** A `DistanceRecord` over the same times, with its own client id, written and deleted with it. */
-  distance: { id: string; meters: number } | null;
+  /**
+   * A `DistanceRecord` over the same times, with its own client id, written and deleted with it.
+   * `manual`: typed by the hero, so recorded as a manual entry rather than measured.
+   */
+  distance: { id: string; meters: number; manual: boolean } | null;
   route: HealthRoutePoint[] | null;
 };
 
@@ -170,7 +175,10 @@ function outingRecord(session: ExportSession, outing: Locomotion): HealthRecord 
     end,
     offsetMinutes: session.tzOffsetMin ?? 0,
     segments: [],
-    distance: meters > 0 ? { id: distanceRecordId(session.uuid), meters } : null,
+    distance:
+      meters > 0
+        ? { id: distanceRecordId(session.uuid), meters, manual: session.distanceTyped }
+        : null,
     route: route && route.length > 0 ? route : null,
   };
 }

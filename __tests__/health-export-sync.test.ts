@@ -152,6 +152,86 @@ describe("Health Connect export", () => {
     });
   });
 
+  const RETRIED = "healthRefusedRetried";
+  const preference = (key: string) =>
+    (
+      t.sqlite.prepare("SELECT value FROM user_preferences WHERE key = ?").get(key) as
+        | { value: string }
+        | undefined
+    )?.value;
+  const ledger = (uuid: string) =>
+    t.sqlite
+      .prepare("SELECT version, route, failed FROM health_export WHERE sessionUuid = ?")
+      .get(uuid) as { version: number; route: number; failed: string | null } | undefined;
+
+  test("a refused session is tried again once per app version, and lands when the new build fixes it", async () => {
+    const hc = fakeHealthConnect();
+    await switchedOn(hc);
+    const refused = await play([15, 12], 20);
+    hc.state.refused.add(`bati-${refused.uuid}`);
+    await sync().syncHealthConnect(hc.port);
+    const thisVersion = preference(RETRIED);
+    expect(thisVersion).toBeDefined();
+    expect(ledger(refused.uuid)?.failed).not.toBeNull();
+
+    // The same build: a refusal stays a refusal.
+    hc.state.refused.clear();
+    await sync().syncHealthConnect(hc.port);
+    expect(hc.records.has(`bati-${refused.uuid}`)).toBe(false);
+
+    // An update: another version than the one that last retried.
+    t.sqlite.prepare("UPDATE user_preferences SET value = 'older' WHERE key = ?").run(RETRIED);
+    await sync().syncHealthConnect(hc.port);
+
+    expect(hc.records.has(`bati-${refused.uuid}`)).toBe(true);
+    expect(ledger(refused.uuid)).toMatchObject({ failed: null });
+    expect(preference(RETRIED)).toBe(thisVersion);
+    expect(await sync().readHealthExportState(hc.port)).toMatchObject({ failed: 0, sent: 1 });
+  });
+
+  test("a refused correction is retried with the route choice of its first write", async () => {
+    const hc = fakeHealthConnect();
+    await switchedOn(hc);
+    const { uuid } = await play([15, 12], 20);
+    await sync().syncHealthConnect(hc.port);
+    // As if the first write had carried a route, then a correction was refused.
+    t.sqlite
+      .prepare(
+        "UPDATE health_export SET route = 1, version = 5, failed = 'bad' WHERE sessionUuid = ?",
+      )
+      .run(uuid);
+    t.sqlite.prepare("UPDATE user_preferences SET value = 'older' WHERE key = ?").run(RETRIED);
+
+    const { retryHealthRefused } =
+      require("../db/healthExport") as typeof import("../db/healthExport");
+    await retryHealthRefused();
+
+    expect(ledger(uuid)).toEqual({ version: -1, route: 1, failed: null });
+  });
+
+  test("sent counts what Health Connect holds: never an announced write, a refusal or another phone's session", async () => {
+    const hc = fakeHealthConnect();
+    await switchedOn(hc);
+    const written = await play([15, 12], 40);
+    await sync().syncHealthConnect(hc.port);
+    const announced = await play([10, 10], 30);
+    const refused = await play([9, 9], 20);
+    const theirs = await play([8, 8], 10);
+    t.sqlite
+      .prepare("UPDATE completed_sessions SET originDevice = 'their-phone' WHERE id = ?")
+      .run(theirs.id);
+    const { markHealthWriting, markHealthFailed, healthExportPlan } =
+      require("../db/healthExport") as typeof import("../db/healthExport");
+    await markHealthWriting(announced.uuid, false);
+    await markHealthFailed(refused.uuid, 0, "segment outside the session");
+
+    const { getDeviceId } = require("../db/preferences") as typeof import("../db/preferences");
+    const plan = await healthExportPlan(await getDeviceId(), new Date(0));
+
+    expect(plan.sent).toBe(1);
+    expect(ledger(written.uuid)?.version).toBeGreaterThanOrEqual(0);
+  });
+
   test("switching off during a run stops it before the next session", async () => {
     const hc = fakeHealthConnect();
     await switchedOn(hc);

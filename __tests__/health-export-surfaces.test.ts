@@ -13,7 +13,7 @@ const ALLOWED = [
   // Starts the export in the background after a save and on app state changes; renders nothing.
   "app/_layout.tsx",
   "app/health-data.tsx",
-  // The Settings row that leads there, rendered only where Health Connect is.
+  // The Settings row that leads there, or to the store where Health Connect can be installed.
   "components/settings/HealthDataRow.tsx",
   "components/settings/HealthExportOptions.tsx",
   // The session detail, one tap from the Journal: the one line.

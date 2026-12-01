@@ -1,3 +1,4 @@
+import type { TFunction } from "i18next";
 import { useTranslation } from "react-i18next";
 import { Text } from "tamagui";
 import { Clock, Map as MapIcon } from "@/components/icons";
@@ -13,14 +14,23 @@ type Props = {
   onHistory(start: boolean): void;
 };
 
+/** What Health Connect holds and what it still waits for, in one line; null when both are 0. */
+function statusLine(details: Props["details"], t: TFunction): string | null {
+  const sent = details.sent > 0 ? t("healthExport.sent", { count: details.sent }) : null;
+  const waiting =
+    details.pending > 0 ? t("healthExport.pending", { count: details.pending }) : null;
+  return sent && waiting ? t("healthExport.status", { sent, waiting }) : (sent ?? waiting);
+}
+
 /**
  * What sits under the Health Connect switch: while it is on, "with the GPS route" and the past
- * sessions (a row, or their progress and a way to stop); on or withdrawn, the counts. Progress lives here and
- * nowhere else in the app.
+ * sessions (a row, or their progress and a way to stop); on or withdrawn, the counts: what Health
+ * Connect holds, what waits, what it refused. Progress lives here and nowhere else in the app.
  */
 export function HealthExportOptions({ details, busy, routeRefused, onRoute, onHistory }: Props) {
   const { t } = useTranslation();
   const { route, history } = details;
+  const status = statusLine(details, t);
   return (
     <>
       {/* Only while the switch reads on: withdrawn, it reads off and offers nothing under it. */}
@@ -66,9 +76,9 @@ export function HealthExportOptions({ details, busy, routeRefused, onRoute, onHi
       ) : null}
 
       {/* While a run is on, its batch in flight would read as waiting: the progress says it. */}
-      {details.pending > 0 && !history.running ? (
+      {status && !history.running ? (
         <Text testID="health-export-pending" fontSize="3" color="textSecondary" px="3">
-          {t("healthExport.pending", { count: details.pending })}
+          {status}
         </Text>
       ) : null}
       {details.failed > 0 ? (

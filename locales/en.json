@@ -3303,9 +3303,16 @@
     "history_question_body": "The sessions already in your journal go too, newest first. You can do it later from this screen.",
     "history_yes": "Yes, send them",
     "history_later": "Not now",
-    "failed_one": "{{count}} session refused by Health Connect",
-    "failed_other": "{{count}} sessions refused by Health Connect",
+    "failed_one": "{{count}} session refused by Health Connect. Bati tries again after its next update.",
+    "failed_other": "{{count}} sessions refused by Health Connect. Bati tries again after its next update.",
     "detail_sent": "Sent to Health Connect",
-    "detail_waiting": "Waiting to be sent to Health Connect"
+    "detail_waiting": "Waiting to be sent to Health Connect",
+    "install": "Install",
+    "install_hint": "Install or update Health Connect",
+    "sent_one": "{{count}} session in Health Connect",
+    "sent_other": "{{count}} sessions in Health Connect",
+    "status": "{{sent}}, {{waiting}}",
+    "sends_label": "What Bati sends",
+    "sends": "Each session's name, its start and end, and the reps or seconds of each movement. For walks, runs and rides, the distance, and the route if you allow it. A session you write down afterwards stays in Bati. No calories or heart rate: Bati knows neither your weight nor your pulse."
   }
 }

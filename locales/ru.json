@@ -3555,11 +3555,20 @@
     "history_question_body": "Тренировки, которые уже есть в журнале, тоже уйдут, сначала самые новые. Это можно сделать и позже на этом экране.",
     "history_yes": "Да, отправить",
     "history_later": "Не сейчас",
-    "failed_one": "{{count}} тренировка отклонена Health Connect",
-    "failed_few": "{{count}} тренировки отклонены Health Connect",
-    "failed_many": "{{count}} тренировок отклонено Health Connect",
-    "failed_other": "{{count}} тренировок отклонено Health Connect",
+    "failed_one": "{{count}} тренировка отклонена Health Connect. Bati попробует снова после следующего обновления.",
+    "failed_few": "{{count}} тренировки отклонены Health Connect. Bati попробует снова после следующего обновления.",
+    "failed_many": "{{count}} тренировок отклонено Health Connect. Bati попробует снова после следующего обновления.",
+    "failed_other": "{{count}} тренировок отклонено Health Connect. Bati попробует снова после следующего обновления.",
     "detail_sent": "Отправлено в Health Connect",
-    "detail_waiting": "Ждёт отправки в Health Connect"
+    "detail_waiting": "Ждёт отправки в Health Connect",
+    "install": "Установить",
+    "install_hint": "Установить или обновить Health Connect",
+    "sent_one": "{{count}} тренировка в Health Connect",
+    "sent_few": "{{count}} тренировки в Health Connect",
+    "sent_many": "{{count}} тренировок в Health Connect",
+    "sent_other": "{{count}} тренировки в Health Connect",
+    "status": "{{sent}}, {{waiting}}",
+    "sends_label": "Что отправляет Bati",
+    "sends": "Название каждой тренировки, её начало и конец, повторения или секунды каждого упражнения. Для прогулок, пробежек и велопоездок: дистанция и, если ты разрешишь, маршрут. Тренировка, записанная задним числом, остаётся в Bati. Ни калорий, ни частоты пульса: Bati не знает ни твоего веса, ни твоего пульса."
   }
 }

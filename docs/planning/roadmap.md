@@ -480,6 +480,12 @@ resumes and nothing is sent twice; one line, "sent" or "waiting", in the session
 write permissions, nothing read. Left for Guillaume: the Play Console health declaration and Data
 safety form (`docs/store/play-health-connect.md`), before the tag that ships it.
 
+After the 2026-11-30 audit: a session Health Connect refused is tried again once per app version,
+so a mapper fixed in an update heals it; Android 9 to 13 phones without Health Connect get a
+Settings row to the store instead of nothing; a typed outing distance is written as a manual
+entry; and the screen says what Bati sends (and why no calories) and how many sessions Health
+Connect holds.
+
 The two older pieces, as first written:
 
 **A BLE heart-rate strap first**, because it is the only version that shows the heart rate

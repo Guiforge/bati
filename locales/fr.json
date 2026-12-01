@@ -3441,10 +3441,18 @@
     "history_question_body": "Les séances déjà dans ton journal partent aussi, les plus récentes d'abord. Tu peux le faire plus tard depuis cet écran.",
     "history_yes": "Oui, les envoyer",
     "history_later": "Pas maintenant",
-    "failed_one": "{{count}} séance refusée par Connexion Santé",
-    "failed_many": "{{count}} séances refusées par Connexion Santé",
-    "failed_other": "{{count}} séances refusées par Connexion Santé",
+    "failed_one": "{{count}} séance refusée par Connexion Santé. Bati réessaie à sa prochaine mise à jour.",
+    "failed_many": "{{count}} séances refusées par Connexion Santé. Bati réessaie à sa prochaine mise à jour.",
+    "failed_other": "{{count}} séances refusées par Connexion Santé. Bati réessaie à sa prochaine mise à jour.",
     "detail_sent": "Envoyée à Connexion Santé",
-    "detail_waiting": "En attente d'envoi à Connexion Santé"
+    "detail_waiting": "En attente d'envoi à Connexion Santé",
+    "install": "Installer",
+    "install_hint": "Installer ou mettre à jour Connexion Santé",
+    "sent_one": "{{count}} séance dans Connexion Santé",
+    "sent_many": "{{count}} séances dans Connexion Santé",
+    "sent_other": "{{count}} séances dans Connexion Santé",
+    "status": "{{sent}}, {{waiting}}",
+    "sends_label": "Ce que Bati envoie",
+    "sends": "Le nom de chaque séance, son début et sa fin, et les répétitions ou les secondes de chaque mouvement. Pour une marche, une course ou une sortie à vélo, la distance, et le parcours si tu l'autorises. Une séance notée après coup reste dans Bati. Ni calories ni fréquence cardiaque : Bati ne connaît ni ton poids ni ton pouls."
   }
 }

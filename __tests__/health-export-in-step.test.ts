@@ -63,6 +63,17 @@ test("without Health Connect nothing is scheduled or called", () => {
   watch.remove();
 });
 
+test("Health Connect installed after the app started: the next save is exported", async () => {
+  let installed = false;
+  const later = { ...port(false), available: () => installed };
+  const watch = keepHealthExportInStep(later);
+  installed = true;
+  useSessionStore.setState({ savedResult: saved });
+  await jest.advanceTimersByTimeAsync(3000);
+  expect(mockSyncHealthConnect).toHaveBeenCalledTimes(1);
+  watch.remove();
+});
+
 test("a failed run is tried once more a minute later, and only once at a time", async () => {
   const { syncHealthConnectQuietly, RETRY_AFTER_MS } =
     require("../src/healthExport/inStep") as typeof import("../src/healthExport/inStep");

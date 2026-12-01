@@ -1,4 +1,4 @@
-import { eq, inArray, isNull, notInArray, or, sql } from "drizzle-orm";
+import { eq, inArray, isNotNull, isNull, notInArray, or, sql } from "drizzle-orm";
 import type { ExportSession } from "@/src/healthExport/record";
 import type { AppLanguage } from "@/src/i18n/deviceLanguage";
 import { localizedName, localizedTitle } from "@/src/i18n/localized";
@@ -32,6 +32,11 @@ export type HealthExportPlan = {
   remove: string[];
   /** Entries Health Connect refused at their current version. */
   failed: number;
+  /**
+   * Entries Health Connect holds, confirmed and not refused. A corrected entry counts here and in
+   * `owed` at once: Health Connect holds its older version until the correction lands.
+   */
+  sent: number;
   /** Eligible entries, and how many of them this phone has written or tried. */
   total: number;
   done: number;
@@ -106,9 +111,13 @@ export async function healthExportPlan(deviceId: string, since: Date): Promise<H
   const history: ExportKey[] = [];
   let failed = 0;
   let done = 0;
+  let sent = 0;
   for (const row of rows) {
     // -1 is a write announced, not confirmed (`markHealthWriting`).
-    if (row.written !== null && row.written >= 0) done++;
+    if (row.written !== null && row.written >= 0) {
+      done++;
+      if (row.failed === null) sent++;
+    }
     if (owedNormally(row, deviceId, sinceMs)) owed.push(keyOf(row));
     else if (row.written === null) history.push(keyOf(row));
     else if (row.failed !== null) failed++;
@@ -128,7 +137,15 @@ export async function healthExportPlan(deviceId: string, since: Date): Promise<H
       ),
     );
 
-  return { owed, history, remove: gone.map((r) => r.uuid), failed, total: rows.length, done };
+  return {
+    owed,
+    history,
+    remove: gone.map((r) => r.uuid),
+    failed,
+    sent,
+    total: rows.length,
+    done,
+  };
 }
 
 /**
@@ -197,6 +214,7 @@ export async function exportSessions(
       sets: session.outing === null ? (sets.get(session.id) ?? []) : [],
       outing: session.outing,
       distanceM: session.outing === null ? null : session.leaguesM,
+      distanceTyped: session.byHand === "distance",
       route: route ? await pointsOf(key.uuid) : null,
     });
   }
@@ -269,6 +287,18 @@ export async function markHealthFailed(
     .insert(healthExport)
     .values({ sessionUuid, version, failed: reason })
     .onConflictDoUpdate({ target: healthExport.sessionUuid, set: { version, failed: reason } });
+}
+
+/**
+ * Every refused entry is owed again, as a write announced (-1, see `markHealthWriting`): its route
+ * choice is kept, a deletion still reaches it. Called once per app version (`syncHealthConnect`),
+ * so a fix to the mapper heals what an earlier build had refused.
+ */
+export async function retryHealthRefused(): Promise<void> {
+  await db
+    .update(healthExport)
+    .set({ version: -1, failed: null })
+    .where(isNotNull(healthExport.failed));
 }
 
 /** Health Connect no longer holds these. */

@@ -155,8 +155,8 @@ describe("props", () => {
   });
 
   test("a banner or beacon stands on its building's roof, from level 11 and 12", () => {
-    const fanal = "decor:fanal_1@16,5";
-    const fanion = "decor:fanion_or_1@16,5";
+    const fanal = "decor:fanal_1@19,6";
+    const fanion = "decor:fanion_or_1@19,6";
     expect([10, 11, 12].map((l) => find(objects(inputAt(l)), fanal)?.onTop)).toEqual([
       undefined,
       "building:watchtower",

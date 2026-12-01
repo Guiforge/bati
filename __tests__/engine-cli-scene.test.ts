@@ -144,11 +144,11 @@ describe("engine inspect", () => {
     expect(out(r).config).toEqual(JSON.parse(JSON.stringify(content.buildingOf("forge"))));
   });
 
-  // G8L-18b: bosquet_b@-6,-7 left the arena's new plot; @15,6 is the bush the scene still draws
+  // G8L-18b: bosquet_b@-6,-7 left the arena's new plot; @17,4 (moved off the armory plot) is the bush the scene still draws
   test("a decor entity resolves its decor config and painting, once its art is in production", () => {
     // the CLI reads the generated content module: run it against that module with decor, camp and forest art flagged production: true
     const decor = expected({}, allProduction(content)).layers.objects.find(
-      (e) => e.id === "decor:bosquet_b@15,6",
+      (e) => e.id === "decor:bosquet_b@17,4",
     );
     expect(decor?.configId).toBe("bosquet_b");
     let r: ReturnType<typeof run> | undefined;
@@ -160,7 +160,7 @@ describe("engine inspect", () => {
         });
         r = (require("@/tools/engine/run") as typeof import("@/tools/engine/run")).run([
           "inspect",
-          "decor:bosquet_b@15,6",
+          "decor:bosquet_b@17,4",
           "--json",
         ]);
       });
@@ -182,11 +182,11 @@ describe("engine inspect", () => {
 
   test("a decor entity is not in the real scene: its art is not in production, so inspect finds no such id", () => {
     expect(
-      expected({}).layers.objects.find((e) => e.id === "decor:bosquet_b@15,6"),
+      expected({}).layers.objects.find((e) => e.id === "decor:bosquet_b@17,4"),
     ).toBeUndefined();
-    expect(run(["inspect", "decor:bosquet_b@15,6", "--json"])).toEqual({
+    expect(run(["inspect", "decor:bosquet_b@17,4", "--json"])).toEqual({
       code: 2,
-      stdout: env("entityId", "an entity id of the scene", "decor:bosquet_b@15,6"),
+      stdout: env("entityId", "an entity id of the scene", "decor:bosquet_b@17,4"),
       stderr: "",
     });
   });

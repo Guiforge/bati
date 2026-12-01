@@ -6,7 +6,7 @@
       "walkTarget": false
     },
     "armory": {
-      "cells": [[14, 8], [14, 9], [15, 10], [16, 10]],
+      "cells": [[14, 6], [14, 7], [15, 8], [16, 8]],
       "from": 3,
       "walkTarget": true
     },
@@ -106,7 +106,7 @@
       "walkTarget": false
     },
     "watchtower": {
-      "cells": [[18, 6]],
+      "cells": [[18, 7]],
       "from": 6,
       "walkTarget": true
     },

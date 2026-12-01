@@ -13,7 +13,7 @@ Every fix must serve at least one pillar. If it serves none, it goes to PARKING.
 
 ## 1. Hard rules
 
-- **Never run Jest, Maestro, or any emulator.** Too slow. Allowed fast checks only: TypeScript typecheck (`tsc --noEmit`) and lint, and only if they finish in under 1 minute.
+- **Never run Jest, Maestro, or any emulator.** Too slow. Allowed fast checks only: TypeScript typecheck (`npm run typecheck`) and lint, and only if they finish in under 1 minute.
 - Judge visuals from images rendered by the village **atelier** (same engine as the app). Find its render command in the repo docs before starting.
 - **No vector-drawn decorative elements.** Painted assets only.
 - No characters inside building paintings (life comes from light animations: windows, fire, smoke).

@@ -26,6 +26,8 @@ dev, `--no-dev --minify` and `.perf` release workflows.
 
 ## Checks
 
+- Types: `npm run typecheck`, never `npx tsc`: in a worktree with no `node_modules`, `npx` downloads
+  a TypeScript of its own and prints no errors without having read the project's types.
 - Dead code: `npm run deadcode` — named for the job, not for knip, because a script sharing a
   name with its own binary in `node_modules/.bin` is one of the things `expo-doctor` fails on.
 - Dependencies and project shape: `npx expo-doctor`, green since 2026-08-17 (19/19 on SDK 58) and a CI
@@ -106,7 +108,7 @@ errors, nearly all in dependency types: Tamagui's `transition`/`enterStyle` and 
 `ImageSource` do not accept an explicit `undefined`, and `reducedMotion ? undefined : "bouncy"`
 is how every animation here is switched off. Re-measured on 2026-10-22 after Tamagui 3: 139 (143 on 3.1.10, 2026-11-01; 148 on 3.2.3, 2026-11-06; 153 on 3.3.3, 2026-11-21),
 now spread through the app's own code as much as dependency types. Re-measure with
-`npx tsc --noEmit --exactOptionalPropertyTypes` when Tamagui is bumped; enable it under 20.
+`npm run typecheck -- --exactOptionalPropertyTypes` when Tamagui is bumped; enable it under 20.
 
 Under `noUncheckedIndexedAccess` a test that needs `rows[0]` as a *value* — not inside an
 `expect()` — narrows it with `assert(row)` from `node:assert/strict`, which is an assertion
@@ -299,7 +301,7 @@ Managed by [prek](https://github.com/j178/prek) via [`.pre-commit-config.yaml`](
 
 - **pre-commit**: file hygiene, `gitleaks` secret scan, `zizmor` on the workflows (a finding
   that is deliberate gets a `# zizmor: ignore[…]` with its reason, never a looser config),
-  `biome check --write` on staged files, `tsc --noEmit` when a `.ts`/`.tsx` is staged, and the
+  `biome check --write` on staged files, `npm run typecheck` when a `.ts`/`.tsx` is staged, and the
   store listing suites (`language-surfaces`, `changelog`) when `fastlane/metadata/` or `app.json`
   is: Play's length limits and the release notes of every listed language, which 2.12.0 found out
   about in the `play` job, after the tag.

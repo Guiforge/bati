@@ -118,7 +118,16 @@ fi
 devices="$(adb devices 9>&-)"
 # Any state counts as running: an emulator `offline` mid-reboot is still somebody's.
 mapfile -t running < <(awk 'NR > 1 && $1 ~ /^emulator-/ { print $1 }' <<<"$devices")
-mapfile -t ready < <(awk 'NR > 1 && $1 ~ /^emulator-/ && $2 == "device" { print $1 }' <<<"$devices")
+mapfile -t booted < <(awk 'NR > 1 && $1 ~ /^emulator-/ && $2 == "device" { print $1 }' <<<"$devices")
+# Only a slot AVD is ever handed out: another session's emulator (a read-only bench, a 32-bit AVD)
+# runs with no claim file and would otherwise look free.
+ready=()
+for s in "${booted[@]}"; do
+  name="$(adb -s "$s" emu avd name 9>&- 2>/dev/null | head -n 1 | tr -d '\r')"
+  for slot in "${slots[@]}"; do
+    [ "$name" = "${slot#* }" ] && ready+=("$s")
+  done
+done
 
 if [ -n "$held" ]; then
   case " ${running[*]} " in

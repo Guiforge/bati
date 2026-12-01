@@ -201,7 +201,7 @@
     "android": "expo run:android",
     "android:release": "cd android && BATI_CONTENT=dev ./gradlew :app:createBundleReleaseJsAndAssets --rerun installRelease -PbatiLocalId=.perf -PreactNativeArchitectures=arm64-v8a",
     "audit:shots": "bash scripts/audit-shots.sh",
-    "check": "biome check --write --error-on-warnings . && npx tsc -p tsconfig.json --noEmit",
+    "check": "biome check --write --error-on-warnings . && npm run typecheck",
     "content": "tsx tools/engine/content-main.ts",
     "content:bake": "tsx tools/engine/bake-ground-main.ts",
     "db:generate": "npx drizzle-kit generate",
@@ -226,6 +226,7 @@
     "test:watch": "jest --watch",
     "test:changed": "jest --changedSince=\"$(git rev-parse -q --verify '@{u}' || echo origin/main)\"",
     "test:fast": "jest --maxWorkers=50%",
+    "typecheck": "node_modules/.bin/tsc --noEmit --project tsconfig.json",
     "web": "expo start --web"
   },
   "allowScripts": {

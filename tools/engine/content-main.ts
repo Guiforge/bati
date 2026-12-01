@@ -32,6 +32,11 @@ if (missing) {
   console.error(missing);
   process.exit(1);
 }
+// /tmp is a tmpfs with a per-user quota statfs does not show: shared task caches there killed bakes mid-run (27/11)
+if (process.env.ENGINE_CACHE?.startsWith("/tmp/"))
+  console.warn(
+    `ENGINE_CACHE=${process.env.ENGINE_CACHE} is on /tmp: a bake caches 1 to 6 GB; prefer ~/.cache/bati-engine/<task> and delete it when done.`,
+  );
 
 // G8L-40: the trophies' one-light copies first, so the building modules below point at them
 let t = performance.now();

@@ -119,11 +119,12 @@
     "evidence": "loop/renders/round-0/t1-jour-open.png x0-480 y380-820 and x430-700 y380-720",
     "lens": "art",
     "effort": "M",
-    "status": "open",
+    "status": "researching",
     "fix_plan": "",
     "sources": [],
     "commit": "",
-    "cause": "Large dark region with crisp contour and no texture change; sits above the stream bank (unsure: baked shadow or terrain layer)"
+    "cause": "Large dark region with crisp contour and no texture change; sits above the stream bank (unsure: baked shadow or terrain layer)",
+    "round": 7
   },
   {
     "id": "R1-ART-09",
@@ -394,12 +395,13 @@
     "evidence": "loop/renders/round-0/t12-jour-open.png y1700-2399 (also t9, t6 jour-open, and nuit)",
     "lens": "composition",
     "effort": "S",
-    "status": "open",
+    "status": "parked",
     "fix_plan": "",
     "sources": [],
     "commit": "",
     "cause": "Opening camera centre/offset sits above the village centroid; the forest band below the market has no focal point",
-    "triage": "possibly an atelier artifact: the app lays its title block over the foot of the map (camera band.bottom); check before fixing"
+    "triage": "possibly an atelier artifact: the app lays its title block over the foot of the map (camera band.bottom); check before fixing",
+    "parked_reason": "atelier artifact: the app lays its title block over the foot of the map"
   },
   {
     "id": "R1-COMP-02",
@@ -1086,12 +1088,12 @@
     "evidence": "Every other stone building is grey-beige; the lair is a pink-orange mass with glowing orange veins in daylight, and it stays pink at night. The tent red-white stripes are the most saturated area of the frame. Scale and palette read as a different set.",
     "lens": "ART CONSISTENCY",
     "effort": "M",
-    "status": "fixing",
+    "status": "parked",
     "fix_plan": "",
     "sources": [],
-    "commit": "9cffaec9b",
+    "commit": "9cffaec9b kept; retry a4a70129c reverted by 4c49effd8",
     "cause": "Sprite palette not normalised to the stone/earth ramp; no per-sprite saturation clamp.",
-    "verified": "round-5: partial, circus tent calmer, dragon lair rock barely moved (sat 90 -> 85)",
+    "verified": "round-6 verifier: partial, trophies duller, and the bake moved every building night copy (family median): reverted",
     "retry": "R6: stronger pull on the lair rock only",
     "round": 6
   },
@@ -1605,13 +1607,14 @@
     "evidence": "t7/t8-jour-z175 render ~(1500-1950,2070-2290 in sheet-doubled coords): flat cream disc with hard rim, lighter than all terrain; at night it becomes the largest amber pool, brighter than the bonfire",
     "lens": "art consistency",
     "effort": "M",
-    "status": "fixing",
+    "status": "reverted",
     "fix_plan": "",
     "sources": [],
-    "commit": "",
+    "commit": "6104b2573 reverted by 5556391a7",
     "cause": "New tier art ships a large unfeathered pad that the engine pad pass does not blend",
     "needs_paint": "true",
-    "round": 6
+    "round": 6,
+    "verified": "round-6 verifier: partial, trophies duller, and the bake moved every building night copy (family median): reverted"
   },
   {
     "id": "R3-CA-04",
@@ -1841,11 +1844,12 @@
     "evidence": "loop/audit/round-4-verify.json",
     "lens": "verify",
     "effort": "M",
-    "status": "open",
+    "status": "researching",
     "fix_plan": "",
     "sources": [],
     "commit": "",
-    "note": "surfaced when dev-iso began claiming bases; a real max hero already saw it"
+    "note": "surfaced when dev-iso began claiming bases; a real max hero already saw it",
+    "round": 7
   },
   {
     "id": "R5-NEW-02",

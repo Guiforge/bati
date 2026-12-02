@@ -4729,10 +4729,19 @@ export const map: MapContent = {
       },
       guardian_bear: {
         cells: [
+          [6, -6],
+          [-6, -3],
+        ],
+        from: 5,
+        walkTarget: false,
+      },
+      guardian_bear_early: {
+        cells: [
           [6, 1],
           [9, 2],
         ],
         from: 1,
+        until: 4,
         walkTarget: false,
       },
       guardian_boar: {
@@ -4774,10 +4783,8 @@ export const map: MapContent = {
       guardian_salmon: { cells: [[9, 2]], from: 1, walkTarget: false },
       guardian_stag: {
         cells: [
-          [-3, -5],
-          [-2, -5],
-          [-1, -2],
-          [1, 11],
+          [-6, -3],
+          [6, -6],
         ],
         from: 5,
         walkTarget: false,

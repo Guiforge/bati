@@ -134,10 +134,7 @@ export const config = {
       id: "sentry_asleep",
       mirror: null,
       pose: "asleep",
-      seats: [
-        [19, 11],
-        [16, 9],
-      ],
+      seats: [[16, 9]],
       when: "building:watchtower",
     },
     {
@@ -156,9 +153,9 @@ export const config = {
       mirror: null,
       pose: "pushups",
       seats: [
-        [10, 4],
         [6, 5],
         [6, 6],
+        [5, 12],
       ],
       when: "building:heroes_hall",
     },
@@ -170,7 +167,7 @@ export const config = {
       pose: "juggles",
       seats: [
         [14, 12],
-        [13, 13],
+        [6, 12],
       ],
       when: "building:campfire",
     },
@@ -180,7 +177,10 @@ export const config = {
       id: "sausage_thief",
       mirror: null,
       pose: "dog_thief",
-      seats: [[13, 13]],
+      seats: [
+        [13, 13],
+        [5, 13],
+      ],
       when: "building:campfire",
     },
     {
@@ -192,6 +192,7 @@ export const config = {
       seats: [
         [3, 13],
         [3, 14],
+        [2, 9],
       ],
       when: "building:tent",
     },
@@ -204,6 +205,7 @@ export const config = {
       seats: [
         [8, 13],
         [7, 13],
+        [4, 12],
       ],
       when: "building:fountain",
     },
@@ -220,6 +222,7 @@ export const config = {
       when: "building:barn",
     },
   ],
+  storyMax: 3,
   storyShare: 0.5,
   tradeOfBuilding: {
     "building:armory": "smith",

@@ -5098,7 +5098,7 @@
     "model": "flux-3-image-klein",
     "provider": "Black Forest Labs (direct API)",
     "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
-    "how": "G8L-19c: charcoal forge smoke, graded from the painted smoke sheet by docs/architecture/engine/g8-look/tracks/g8l-19c/fx.py tints, no FLUX call"
+    "how": "G8L-19c: charcoal forge smoke, graded from the painted smoke sheet by docs/architecture/engine/g8-look/tracks/g8l-19c/fx.py tints, no FLUX call. Fun lot 2026-12-02: pulled 60 % toward ash grey (168, 162, 156) and alpha x 0.8, so the smaller forge's chimney smoke over the lawn reads as smoke, not a dirty patch (docs/architecture/engine/g8-look/tracks/fun-forge-smoke/lighten.py, no model call)"
   },
   "assets/images/village/iso/effects/smoke_night.webp": {
     "derived_from": "assets/images/village/iso/effects/smoke_sheet.webp",

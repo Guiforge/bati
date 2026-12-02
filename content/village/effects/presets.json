@@ -354,7 +354,7 @@
     "kind": "particles",
     "particle": "smoke",
     "count": 2,
-    "size": 22,
+    "size": 15,
     "family": "smoke",
     "art": "fx.smoke.forge"
   },

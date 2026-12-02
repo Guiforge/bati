@@ -961,7 +961,7 @@ export const config: {
     family: "smoke",
     kind: "particles",
     particle: "smoke",
-    size: 22,
+    size: 15,
   },
   "smoke.small": {
     art: "fx.smoke.wood",

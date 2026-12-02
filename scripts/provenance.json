@@ -5533,23 +5533,23 @@
   "assets/images/village/iso/gags/gag_pecheur.webp": {
     "model": "gpt-image-2.6-sunburst (OpenAI Images API), quality high, complexity medium, session fun-gags",
     "provider": "OpenAI Images API",
-    "derived_from": "~/.cache/bati-art-loop/iso/fun/out/pecheur_a.png (sha256 b795ca9fd87036ce)",
-    "how": "Fun lot (~/.cache/bati-art-loop/iso/fun: prep.py, paint.py, fit.py): no mannequin; image 1 a style sheet of three finished rest poses (repos_dort, repos_range_caisses, repos_regarde_loin) on flat magenta, one edit painting a new scene (candidate a, first attempt); the model's own alpha, partial alpha snapped (60 to 230) and specks under 400 px dropped, scaled so a standing adult is 368 px on the 768 villager canvas (pose scale 0.625, pxScale 3.2 in scripts/iso/blockouts/renders/gags/), its ground point put on the sidecar's anchor; sidecar mask computed (8 px cells, any alpha over 127); WebP q90 with alpha (PIL, method 6).",
-    "prompt": "Image 1 shows four finished resting villagers and props of a hand-painted isometric dark-fantasy medieval village game, on a flat magenta background. Paint ONE new small scene for the same game, in exactly the same style, ink line, level of finish, colour range, viewpoint (seen from slightly above, three-quarter view) and scale of the people: An old fisherman with a long white beard and a wide straw hat, sitting on a small three-legged wooden stool, seen from the side facing left. He holds a long wooden fishing rod in both hands, bent in a deep arc toward the left as if he had hooked a huge fish, but at the end of the taut line dangles one tiny silver fish no bigger than a finger. He stares at it in disbelief. A wicker creel stands by his stool. The rod and the line reach far out to the left of the picture. Everything stands on one flat ground, the whole scene full length and centred, filling about two thirds of the picture width, nothing cut by the edges. The figures read clearly from far away: bold simple silhouettes, clearly coloured clothes, visible faces with expressions. Medieval clothes of wool, linen and leather, nothing modern. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside, visible brush strokes, light from the upper left, matte surfaces, nothing 3D-rendered. The background stays a flat uniform magenta #FF00FF that fills the whole picture: no ground, no grass, no cast shadow, no other object, no text.",
+    "derived_from": "~/.cache/bati-art-loop/iso/fun/out/pecheur_b.png (sha256 0c24c127f3dcf461)",
+    "how": "Fun lot (~/.cache/bati-art-loop/iso/fun: prep.py, paint.py, fit.py): no mannequin; image 1 a style sheet of three finished rest poses (repos_dort, repos_range_caisses, repos_regarde_loin) on flat magenta, one edit painting a new scene (candidate b, second attempt: the first's tiny fish was lost at phone size, the prompt asked for it closer and clearly visible); the model's own alpha, partial alpha snapped (60 to 230) and specks under 400 px dropped, scaled so a standing adult is 368 px on the 768 villager canvas (pose scale 0.625, pxScale 3.2 in scripts/iso/blockouts/renders/gags/), its ground point put on the sidecar's anchor; sidecar mask computed (8 px cells, any alpha over 127); WebP q90 with alpha (PIL, method 6).",
+    "prompt": "Image 1 shows four finished resting villagers and props of a hand-painted isometric dark-fantasy medieval village game, on a flat magenta background. Paint ONE new small scene for the same game, in exactly the same style, ink line, level of finish, colour range, viewpoint (seen from slightly above, three-quarter view) and scale of the people: An old fisherman with a long white beard and a wide straw hat, sitting on a small three-legged wooden stool, seen from the side facing left. He leans back pulling hard on a long wooden fishing rod bent in a deep arc as if he had hooked a monster, and at the end of the short taut line, close in front of him, dangles one comically small bright silver fish, clearly visible, wriggling, a few water drops flying off it. He stares at it, eyebrows raised, deeply disappointed. A wicker creel stands by his stool. Everything fits well inside the picture. Everything stands on one flat ground, the whole scene full length and centred, filling about two thirds of the picture width, nothing cut by the edges. The figures read clearly from far away: bold simple silhouettes, clearly coloured clothes, visible faces with expressions. Medieval clothes of wool, linen and leather, nothing modern. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside, visible brush strokes, light from the upper left, matte surfaces, nothing 3D-rendered. The background stays a flat uniform magenta #FF00FF that fills the whole picture: no ground, no grass, no cast shadow, no other object, no text.",
     "tokens": {
-      "input_tokens": 1365,
+      "input_tokens": 1379,
       "input_tokens_details": {
         "image_tokens": 1024,
-        "text_tokens": 341
+        "text_tokens": 355
       },
       "output_tokens": 1756,
       "output_tokens_details": {
         "image_tokens": 1756,
         "text_tokens": 0
       },
-      "total_tokens": 3121
+      "total_tokens": 3135
     },
-    "cost": 0.0626,
+    "cost": 0.0627,
     "date": "2026-12-02",
     "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0"
   },

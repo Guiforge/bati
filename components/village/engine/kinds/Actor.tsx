@@ -255,9 +255,10 @@ function breathOf(
   act: WaveSegment | undefined,
   t: number,
   phase: number,
+  breathes: boolean,
 ): number {
   "worklet";
-  return !still && kind === "trader" && act?.state === "act" && act.work
+  return !still && (breathes || (kind === "trader" && act?.state === "act" && act.work))
     ? breathScale(t, phase)
     : 1;
 }
@@ -345,6 +346,12 @@ export function PlanActor({
   const gesture = actor.kind === "trader" ? gestureOf(content, actor.configId) : null;
   const { veils } = actor;
   const { fade, tint } = lookOf(actor.kind);
+  // An animal whose life entry says `breath` (the guardian's still poses) breathes all the time, as an inhabitant does:
+  // a slow scale about its feet on the map's clock, never a frame swap (two swapped frames read as a flicker).
+  const breathes =
+    actor.kind === "animal" &&
+    (content.lifeConfig() as Readonly<Record<string, { breath?: boolean }>>)[actor.configId]
+      ?.breath === true;
   const still = useContext(ReducedMotionContext);
   const phase = daySeed(actor.id) / 10000;
   const { art, pose, box, size } = figureOf(
@@ -371,7 +378,7 @@ export function PlanActor({
         { scale: stepOf(gesture, act, local, 2) },
         // about the feet (transformOrigin below): a walker faces where it walks, a trader at work breathes
         { scaleX: facingOf(actor.kind, act) },
-        { scaleY: breathOf(still, actor.kind, act, t.get(), phase) },
+        { scaleY: breathOf(still, actor.kind, act, t.get(), phase, breathes) },
       ],
     };
   });

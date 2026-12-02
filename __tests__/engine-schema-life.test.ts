@@ -233,6 +233,13 @@ describe("life schema", () => {
     expect(pathsOf({ ...hen(), light: "dusk" })).toEqual(["life.light"]);
   });
 
+  test("breath is an optional boolean: the guardians breathe on the map, the pond does not", () => {
+    expect(errs({ ...hen(), breath: true })).toEqual([]);
+    expect(pathsOf({ ...hen(), breath: "yes" })).toEqual(["life.breath"]);
+    expect(real("guardian_bear_adult").breath).toBe(true);
+    expect(real("guardian_salmon_adult").breath).toBeUndefined();
+  });
+
   test("crest is optional, none or <animal>.<stage>, anything else fails at life.crest", () => {
     expect(errs({ ...hen(), crest: "none" })).toEqual([]);
     expect(errs({ ...hen(), crest: "bear.legendary" })).toEqual([]);

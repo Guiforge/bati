@@ -54,6 +54,8 @@ export const life = z
     count: z.int().min(1),
     perWave: z.strictObject({ max: z.int().min(1), more: z.number().min(0).max(1) }),
     presence: z.number().gt(0).max(1),
+    /** Breathes on the map: a slow scale about its feet (Actor.tsx breathOf), for still poses; absent, only its frames move. */
+    breath: z.boolean().optional(),
     sheet: z
       .strictObject({ id, frames: z.int().min(1), fps: z.number().positive(), ...sheetShape })
       .superRefine(sheetRules),

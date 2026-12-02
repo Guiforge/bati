@@ -4,6 +4,7 @@
   "home": "building:heroes_hall",
   "stage": null,
   "light": "any",
+  "crest": "none",
   "count": 1,
   "perWave": {
     "max": 1,

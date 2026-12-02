@@ -240,7 +240,7 @@ describe("life schema", () => {
       expect({ crest, p: pathsOf({ ...hen(), crest }) }).toEqual({ crest, p: ["life.crest"] });
   });
 
-  test.failing("the hall's cat shows with no crest, each guardian on its own crest", () => {
+  test("the hall's cat shows with no crest, each guardian on its own crest", () => {
     expect(real("cat_hall").crest).toBe("none");
     expect(real("cat").crest).toBeUndefined();
     for (const stage of ["young", "adult", "venerable", "legendary"]) {

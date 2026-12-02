@@ -32,7 +32,7 @@ export { staticOrder } from "./order";
 export { roadsAt } from "./roads";
 export { shadowsOf } from "./shadows";
 export { skirtsConfig } from "./skirts";
-export const imageFingerprint = "92759d5a194a4d9d";
+export const imageFingerprint = "f8bedeca39ca938a";
 const actorSheets = {
   acolyte: {
     asleep: {
@@ -7509,16 +7509,16 @@ const rampart = {
 } as const;
 const skirts = {
   "skirt:archery_range@4,3#grand": {
-    day: { h: 298, src: require("./skirts/32fb2e07f009f8ab.webp"), w: 794 },
-    night: { h: 298, src: require("./skirts/5016fa0145723113.webp"), w: 794 },
+    day: { h: 298, src: require("./skirts/9f843ebb80aaaaac.webp"), w: 794 },
+    night: { h: 298, src: require("./skirts/a6acd6dc815433e3.webp"), w: 794 },
   },
   "skirt:archery_range@4,3#legendary": {
     day: { h: 298, src: require("./skirts/d7e708314af153e3.webp"), w: 794 },
     night: { h: 298, src: require("./skirts/452b6195801a2bca.webp"), w: 794 },
   },
   "skirt:archery_range@4,3#mythic": {
-    day: { h: 298, src: require("./skirts/8e093d61686e03fb.webp"), w: 794 },
-    night: { h: 298, src: require("./skirts/5ea1596648bf26d3.webp"), w: 794 },
+    day: { h: 298, src: require("./skirts/2f26ffa22ec8c75e.webp"), w: 794 },
+    night: { h: 298, src: require("./skirts/7216716f9030c020.webp"), w: 794 },
   },
   "skirt:archery_range@4,3#rough": {
     day: { h: 298, src: require("./skirts/95008e1c4bb78eb3.webp"), w: 794 },
@@ -7661,8 +7661,8 @@ const skirts = {
     night: { h: 302, src: require("./skirts/96a8522ad83603b8.webp"), w: 801 },
   },
   "skirt:druid_grove@0,-7#mythic": {
-    day: { h: 302, src: require("./skirts/ea7bf4859e3af252.webp"), w: 801 },
-    night: { h: 302, src: require("./skirts/5f7d948217e9b818.webp"), w: 801 },
+    day: { h: 302, src: require("./skirts/c71773e9e5da4f27.webp"), w: 801 },
+    night: { h: 302, src: require("./skirts/062d0da49515232f.webp"), w: 801 },
   },
   "skirt:druid_grove@0,-7#rough": {
     day: { h: 302, src: require("./skirts/1fac75ab3816cfd3.webp"), w: 801 },
@@ -7682,7 +7682,7 @@ const skirts = {
   },
   "skirt:farm@-2,2#mythic": {
     day: { h: 305, src: require("./skirts/41a8279b373052a1.webp"), w: 808 },
-    night: { h: 305, src: require("./skirts/828c7a1d32c5870d.webp"), w: 808 },
+    night: { h: 305, src: require("./skirts/330e4a8d47097d71.webp"), w: 808 },
   },
   "skirt:farm@-2,2#rough": {
     day: { h: 305, src: require("./skirts/818e87b3f527fa7d.webp"), w: 808 },
@@ -7753,12 +7753,12 @@ const skirts = {
     night: { h: 298, src: require("./skirts/665b0947415ca8fb.webp"), w: 803 },
   },
   "skirt:high_road@1,10#legendary": {
-    day: { h: 298, src: require("./skirts/6dde0119974abb62.webp"), w: 803 },
-    night: { h: 298, src: require("./skirts/fe09ac9956d9386b.webp"), w: 803 },
+    day: { h: 298, src: require("./skirts/ec3a97b0b772ef3b.webp"), w: 803 },
+    night: { h: 298, src: require("./skirts/ab4f3253d1638d9c.webp"), w: 803 },
   },
   "skirt:high_road@1,10#mythic": {
-    day: { h: 298, src: require("./skirts/5623d5faae9ea270.webp"), w: 803 },
-    night: { h: 298, src: require("./skirts/f6b73113cf82c034.webp"), w: 803 },
+    day: { h: 298, src: require("./skirts/d4744159bd6973b8.webp"), w: 803 },
+    night: { h: 298, src: require("./skirts/b9a583eb89e1bd35.webp"), w: 803 },
   },
   "skirt:high_road@1,10#rough": {
     day: { h: 298, src: require("./skirts/d88ea3a493c433f2.webp"), w: 803 },
@@ -7802,7 +7802,7 @@ const skirts = {
   },
   "skirt:observatory@-2,8#grand": {
     day: { h: 298, src: require("./skirts/bbefd7ec0494542f.webp"), w: 794 },
-    night: { h: 298, src: require("./skirts/c6df8a2f29cde71e.webp"), w: 794 },
+    night: { h: 298, src: require("./skirts/85d509ce82177152.webp"), w: 794 },
   },
   "skirt:observatory@-2,8#legendary": {
     day: { h: 298, src: require("./skirts/1f208df5562a5baa.webp"), w: 794 },
@@ -7825,12 +7825,12 @@ const skirts = {
     night: { h: 298, src: require("./skirts/58f3e384bbb2123f.webp"), w: 794 },
   },
   "skirt:quarry@7,-1#legendary": {
-    day: { h: 298, src: require("./skirts/bb2c7ef692cc0f91.webp"), w: 794 },
-    night: { h: 298, src: require("./skirts/04a3d0887b10fbac.webp"), w: 794 },
+    day: { h: 298, src: require("./skirts/38e8de81714b6779.webp"), w: 794 },
+    night: { h: 298, src: require("./skirts/7daa5df7cf85c58f.webp"), w: 794 },
   },
   "skirt:quarry@7,-1#mythic": {
-    day: { h: 298, src: require("./skirts/2c789628c9131eee.webp"), w: 794 },
-    night: { h: 298, src: require("./skirts/c398df11fadd159f.webp"), w: 794 },
+    day: { h: 298, src: require("./skirts/3202da69a98a5959.webp"), w: 794 },
+    night: { h: 298, src: require("./skirts/92a9092b8c162d12.webp"), w: 794 },
   },
   "skirt:quarry@7,-1#rough": {
     day: { h: 298, src: require("./skirts/983078e5958c3a8c.webp"), w: 794 },
@@ -7849,8 +7849,8 @@ const skirts = {
     night: { h: 299, src: require("./skirts/771ad1d9ddc10066.webp"), w: 796 },
   },
   "skirt:tent@4,8#mythic": {
-    day: { h: 299, src: require("./skirts/3516ca13ba060ec9.webp"), w: 796 },
-    night: { h: 299, src: require("./skirts/7685364fb103a09c.webp"), w: 796 },
+    day: { h: 299, src: require("./skirts/66e51b187414ead9.webp"), w: 796 },
+    night: { h: 299, src: require("./skirts/d0301bf487e3a0d4.webp"), w: 796 },
   },
   "skirt:tent@4,8#rough": {
     day: { h: 299, src: require("./skirts/ce0d6ac2511c083f.webp"), w: 796 },
@@ -7870,7 +7870,7 @@ const skirts = {
   },
   "skirt:training_dummy@3,0#mythic": {
     day: { h: 298, src: require("./skirts/79cff723aa38f445.webp"), w: 794 },
-    night: { h: 298, src: require("./skirts/2349d7b835cc0d78.webp"), w: 794 },
+    night: { h: 298, src: require("./skirts/30058e56d9fedd5d.webp"), w: 794 },
   },
   "skirt:training_dummy@3,0#rough": {
     day: { h: 298, src: require("./skirts/ca84bff9bb20cb2c.webp"), w: 794 },
@@ -7910,7 +7910,7 @@ const skirts = {
   },
   "skirt:well@8,9#mythic": {
     day: { h: 301, src: require("./skirts/cf36a21950f93f4a.webp"), w: 800 },
-    night: { h: 301, src: require("./skirts/217ad63e80afde90.webp"), w: 800 },
+    night: { h: 301, src: require("./skirts/a5d9c35480ce2b39.webp"), w: 800 },
   },
   "skirt:well@8,9#rough": {
     day: { h: 301, src: require("./skirts/3d761073c225dbb2.webp"), w: 800 },

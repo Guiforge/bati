@@ -8195,7 +8195,7 @@
   "assets/images/village/iso/sol/terrain_11.v11.recul.webp": {
     "derived_from": "assets/images/village/iso/sol/terrain_11.v11.webp",
     "how": "off-island ground pushed back by tools/engine/decor-recede.ts calm (G8L-33), run by npm run content: the source file with 78 % of its local contrast and 72 % of its saturation kept, then the day land grade of tools/engine/day-land.ts as countryside (G8L-56), alpha kept, no model call; the painting is the source's",
-    "model": "FLUX Klein (flux-3-image-klein, Black Forest Labs API) + OpenAI gpt-image-2.6-sunburst (G8L-47) + OpenAI gpt-image-2.6-sunburst (G8L-50) + OpenAI gpt-image-2.6-sunburst (G8L-55) + OpenAI gpt-image-2.6-sunburst (G8L-62) + OpenAI gpt-image-2.6-sunburst (G8L-66) + OpenAI gpt-image-2.6-sunburst (G8L-76) + OpenAI gpt-image-2.6-sunburst (G8L-80) + OpenAI gpt-image-2.6-sunburst (G8L-84) + OpenAI gpt-image-2.6-sunburst (G8L-97)",
+    "model": "FLUX Klein (flux-3-image-klein, Black Forest Labs API) + OpenAI gpt-image-2.6-sunburst (G8L-47) + OpenAI gpt-image-2.6-sunburst (G8L-50) + OpenAI gpt-image-2.6-sunburst (G8L-55) + OpenAI gpt-image-2.6-sunburst (G8L-62) + OpenAI gpt-image-2.6-sunburst (G8L-66) + OpenAI gpt-image-2.6-sunburst (G8L-76) + OpenAI gpt-image-2.6-sunburst (G8L-80) + OpenAI gpt-image-2.6-sunburst (G8L-84) + OpenAI gpt-image-2.6-sunburst (G8L-97) + OpenAI gpt-image-2.6-sunburst (ranks lot)",
     "provider": "Black Forest Labs (direct API)",
     "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
   },
@@ -8657,7 +8657,7 @@
   "assets/images/village/iso/sol/terrain_21.v11.recul.webp": {
     "derived_from": "assets/images/village/iso/sol/terrain_21.v11.webp",
     "how": "off-island ground pushed back by tools/engine/decor-recede.ts calm (G8L-33), run by npm run content: the source file with 78 % of its local contrast and 72 % of its saturation kept, then the day land grade of tools/engine/day-land.ts as countryside (G8L-56), alpha kept, no model call; the painting is the source's",
-    "model": "FLUX Klein (flux-3-image-klein, Black Forest Labs API) + OpenAI gpt-image-2.6-sunburst (G8L-47) + OpenAI gpt-image-2.6-sunburst (G8L-50) + OpenAI gpt-image-2.6-sunburst (G8L-55) + OpenAI gpt-image-2.6-sunburst (G8L-62) + OpenAI gpt-image-2.6-sunburst (G8L-66) + OpenAI gpt-image-2.6-sunburst (G8L-76) + OpenAI gpt-image-2.6-sunburst (G8L-80) + OpenAI gpt-image-2.6-sunburst (G8L-84) + OpenAI gpt-image-2.6-sunburst (G8L-97)",
+    "model": "FLUX Klein (flux-3-image-klein, Black Forest Labs API) + OpenAI gpt-image-2.6-sunburst (G8L-47) + OpenAI gpt-image-2.6-sunburst (G8L-50) + OpenAI gpt-image-2.6-sunburst (G8L-55) + OpenAI gpt-image-2.6-sunburst (G8L-62) + OpenAI gpt-image-2.6-sunburst (G8L-66) + OpenAI gpt-image-2.6-sunburst (G8L-76) + OpenAI gpt-image-2.6-sunburst (G8L-80) + OpenAI gpt-image-2.6-sunburst (G8L-84) + OpenAI gpt-image-2.6-sunburst (G8L-97) + OpenAI gpt-image-2.6-sunburst (ranks lot)",
     "provider": "Black Forest Labs (direct API)",
     "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
   },
@@ -10212,16 +10212,17 @@
     "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
   },
   "content/village/buildings/archery_range/grand.jour.webp": {
-    "model": "flux-3-image (Black Forest Labs (direct API))",
-    "derived_from": "docs/designs/village-buildings/archery_range/final/grand_t1_v1.png",
-    "how": "the final painting of the stage placed on the family canvas, re-encoded WebP q90. The edge of the ground was cleaned by mask (grey footprint plate, straight diamond edge, key magenta fringe; scripts/bld/sans_losange.py), without FLUX.",
-    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
+    "model": "gpt-image-2.6-sunburst (OpenAI Images API), quality high, complexity medium, session ranks",
+    "derived_from": "~/.cache/bati-art-loop/iso/ranks/archery_grand_a.png (sha256 cec706c4be5e31bd)",
+    "how": "painted from the old grand stage on flat magenta with the legendary stage as image 3 (the model's own alpha), used at its own scale and place (its yard's front corner on the anchor), partial alpha snapped and soft halo dropped; WebP q90. Ranks lot: a wide fenced yard, a long low shelter and four targets, so grand no longer repeats rough and solid. OpenAI, not FLUX: the owner's ranks lot (2026-12-02) asked for the 2.6 model, as for the T12 repaint.",
+    "prompt": "Image 1 is a building of a hand-painted isometric dark-fantasy village, on a flat magenta background, in a fixed 2:1 isometric view. Image 2 shows it in place on the village map. Image 3 is the same archery range two stages later. Repaint image 1 as the stage between image 1 and image 3: clearly bigger than image 1, lower and simpler than image 3. A wide sandy shooting yard as wide as the one of image 3; along its back a long low open timber shelter with a shingle roof on posts, bows and quivers hanging under it; along the right side a row of four straw targets on wooden stands; a low split-rail fence along the front edge; one tall pole with a yellow pennant at the left corner; a barrel of arrows and a bench. Keep exactly the same camera, the same position on the image, the same ground patch under it with the same outline and size, and the same ground contact: it stands where image 1 stands, nothing moved or rescaled. Everything that is not the building and its own ground patch is empty transparent background, no grass around it. Light from the upper left. Hand painted and inked like a Belgian comic: a dark-brown ink outline and thin ink lines, visible brush strokes, muted rich colours, nothing 3D-rendered, nothing glossy. No text, no letters, no people, no animal.",
+    "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0"
   },
   "content/village/buildings/archery_range/grand.nuit.webp": {
-    "model": "flux-3-image (Black Forest Labs (direct API))",
-    "derived_from": "docs/designs/village-buildings/archery_range/final/grand_t1_v1.png",
-    "how": "its night, rebuilt offline from the shipped day sprite by scripts/bld/relight.py: famille_jour.nuit, the day painting's own lights (fires, lit panes, lanterns) kept by an emissive key with a small warm halo, and a warm rim from the ground pool at the stage anchor; alpha identical, no FLUX. The edge of the ground was cleaned by mask (grey footprint plate, straight diamond edge, key magenta fringe; scripts/bld/sans_losange.py), without FLUX.",
-    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
+    "model": "gpt-image-2.6-sunburst (OpenAI Images API), quality high, complexity medium, session ranks",
+    "derived_from": "content/village/buildings/archery_range/grand.jour.webp",
+    "how": "its night, rebuilt offline from the shipped day sprite by scripts/bld/relight.py: famille_jour.nuit, the day painting's own lights (fires, lit panes, lanterns) kept by an emissive key with a small warm halo, and a warm rim from the ground pool at the stage anchor; alpha identical, no FLUX. Ranks lot: rebuilt from the new day (comme_avant false, the silhouette moved on purpose).",
+    "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0"
   },
   "content/village/buildings/archery_range/legendary.jour.webp": {
     "model": "flux-3-image (Black Forest Labs (direct API))",
@@ -10236,16 +10237,17 @@
     "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
   },
   "content/village/buildings/archery_range/mythic.jour.webp": {
-    "model": "flux-3-image-klein (Black Forest Labs (direct API)); G8L-85 boxes: gpt-image-2.6-sunburst (OpenAI Images API)",
-    "derived_from": "~/.cache/bati-art-loop/iso/g8l-42/archery_a1_c0.png (signed original b90cb5d8549a4f76.png)",
-    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use; G8L-85 boxes: OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0",
-    "how": "G8L-44: the owner's pick of G8L-42's round 2, candidate 1 (the gallery), a FLUX 3 Image Klein edit (docs/architecture/engine/g8-look/tracks/g8l-42/paint.py, archery/cut-archery), keyed from magenta, fitted on the previous mythic's width and front corner, its earth regraded toward the yard's (docs/architecture/engine/g8-look/tracks/g8l-44/archery.py), WebP q90. G8L-85: the three red hangings under the roof keep their shape, gold border and fringe, but their red field is PLAIN cloth, nothing on it, no device. (docs/architecture/engine/g8-look/tracks/g8l-85/paint85.py, job archery_hangings, sheet s2 candidate c0), pasted inside its boxes under a feathered mask, alpha unchanged."
+    "model": "gpt-image-2.6-sunburst (OpenAI Images API), quality high, complexity medium, session ranks",
+    "derived_from": "~/.cache/bati-art-loop/iso/ranks/archery_myth_a.png (sha256 0d9b76829dfe3203)",
+    "how": "painted from the stage below on flat magenta (the model's own alpha) with that stage on the level-12 ground raster as image 2; registered back onto the stage canvas by an alpha-overlap fit of its ground part (scale 0.976), partial alpha snapped and any soft halo farther than 3 px from the opaque paint dropped (ranks/work/tone.py clean); WebP q90. Ranks lot: a gilded tower with its banner, a carved gallery, an archer statue, two braziers. OpenAI, not FLUX: the owner's ranks lot (2026-12-02) asked for the 2.6 model, as for the T12 repaint.",
+    "prompt": "Image 1 is a building of a hand-painted isometric dark-fantasy village, on a flat magenta background, in a fixed 2:1 isometric view. Image 2 shows it in place on the village map. Repaint image 1 as the final, mythic stage of this archery range, the most spectacular building of its district. Keep its sandy shooting yard, the long open shooting gallery along the back and the row of targets on the right. Make it grand and festive: the gallery becomes carved timber on a pale stone base with gilded ridge ornaments; at its left end a TALL square stone and timber tower, three storeys, with a steep roof crowned by a gilded finial and a long crimson and gold swallow-tailed banner, a balcony with hanging crimson drapes; the targets have gilded rims and stand under a crimson canopy; two tall banner poles with crimson and gold pennants at the yard's front corners; two lit iron braziers with bright fires at the gallery's front; a tall stone statue of an archer drawing a bow on a pedestal in the middle of the yard's front edge. Keep exactly the same camera, the same position on the image, the same ground patch under it with the same outline and size, and the same ground contact: it stands where image 1 stands, nothing moved or rescaled. Everything that is not the building and its own ground patch is empty transparent background, no grass around it. Light from the upper left. Hand painted and inked like a Belgian comic: a dark-brown ink outline and thin ink lines, visible brush strokes, muted rich colours, nothing 3D-rendered, nothing glossy. No text, no letters, no people, no animal.",
+    "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0"
   },
   "content/village/buildings/archery_range/mythic.nuit.webp": {
-    "model": "flux-3-image-klein (Black Forest Labs (direct API))",
-    "derived_from": "~/.cache/bati-art-loop/iso/g8l-42/archery_a1_c0.png (signed original b90cb5d8549a4f76.png)",
-    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
-    "how": "its night, rebuilt offline from the shipped day sprite by scripts/bld/relight.py: famille_jour.nuit, the day painting's own lights (fires, lit panes, lanterns) kept by an emissive key with a small warm halo, and a warm rim from the ground pool at the stage anchor; alpha identical, no FLUX. G8L-44: rebuilt from the gallery's day, two lit openings under its roof (hand.json opening_mythic_0 and _1). G8L-85: relit from the new day inside the repainted boxes only, the shipped night kept outside them."
+    "model": "gpt-image-2.6-sunburst (OpenAI Images API), quality high, complexity medium, session ranks",
+    "derived_from": "content/village/buildings/archery_range/mythic.jour.webp",
+    "how": "its night, rebuilt offline from the shipped day sprite by scripts/bld/relight.py: famille_jour.nuit, the day painting's own lights (fires, lit panes, lanterns) kept by an emissive key with a small warm halo, and a warm rim from the ground pool at the stage anchor; alpha identical, no FLUX. Ranks lot: rebuilt from the new day (comme_avant false, the silhouette moved on purpose).",
+    "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0"
   },
   "content/village/buildings/archery_range/rough.jour.webp": {
     "derived_from": "~/.cache/bati-art-loop/iso/g8l-58/archery_range_c0.png (image 1: the shipped rough and solid side by side on magenta, image 2: the shipped grand)",
@@ -11235,16 +11237,17 @@
     "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
   },
   "content/village/buildings/druid_grove/mythic.jour.webp": {
-    "model": "flux-3-image-klein (Black Forest Labs (direct API))",
-    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
-    "derived_from": "~/.cache/bati-art-loop/iso/g8l-44/druid_grove_a1_i0.png (signed original fdf0da1377172018.png)",
-    "how": "G8L-44: the owner's pick of three mythic candidates, a FLUX 3 Image Klein edit of the previous mythic (docs/architecture/engine/g8-look/tracks/g8l-44/paint.py and ship.py), keyed from magenta, its front corner on the previous mythic's, the pink left on its ground edge taken out, WebP q90."
+    "model": "gpt-image-2.6-sunburst (OpenAI Images API), quality high, complexity medium, session ranks",
+    "derived_from": "~/.cache/bati-art-loop/iso/ranks/druid_myth_a.png (sha256 44bc5671ff394998)",
+    "how": "painted from the stage below on flat magenta (the model's own alpha) with that stage on the level-12 ground raster as image 2; registered back onto the stage canvas by an alpha-overlap fit of its ground part (scale 0.998), partial alpha snapped and any soft halo farther than 3 px from the opaque paint dropped (ranks/work/tone.py clean); WebP q90. Ranks lot: glowing runes, lanterns in the blossom, a luminous pool, gilded arches and two green-fire braziers. OpenAI, not FLUX: the owner's ranks lot (2026-12-02) asked for the 2.6 model, as for the T12 repaint.",
+    "prompt": "Image 1 is a building of a hand-painted isometric dark-fantasy village, on a flat magenta background, in a fixed 2:1 isometric view. Image 2 shows it in place on the village map. Repaint image 1 as the final, mythic stage of this sacred grove, a place of living magic. Keep the great blossoming oak, the wooden stair-tower at its foot, the ring of standing stones and the ground patch exactly. Add magic: every standing stone carved with glowing pale-green runes; a soft glowing green-gold aura in the blossom crown with small glowing lanterns and fireflies of light hanging in its branches; a glowing round pool of luminous blue-green water at the oak's front foot; a ring of tall slender stone arches joining the standing stones two by two, crowned with gilded leaf ornaments; two tall braziers with green-gold magic flames. Keep exactly the same camera, the same position on the image, the same ground patch under it with the same outline and size, and the same ground contact: it stands where image 1 stands, nothing moved or rescaled. Everything that is not the building and its own ground patch is empty transparent background, no grass around it. Light from the upper left. Hand painted and inked like a Belgian comic: a dark-brown ink outline and thin ink lines, visible brush strokes, muted rich colours, nothing 3D-rendered, nothing glossy. No text, no letters, no people, no animal.",
+    "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0"
   },
   "content/village/buildings/druid_grove/mythic.nuit.webp": {
-    "model": "flux-3-image-klein (Black Forest Labs (direct API))",
-    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
-    "derived_from": "~/.cache/bati-art-loop/iso/g8l-44/druid_grove_a1_i0.png (signed original fdf0da1377172018.png)",
-    "how": "its night, rebuilt offline from the shipped day sprite by scripts/bld/relight.py: famille_jour.nuit, the day painting's own lights (fires, lit panes, lanterns) kept by an emissive key with a small warm halo, and a warm rim from the ground pool at the stage anchor; alpha identical, no FLUX. G8L-44: rebuilt from the new day."
+    "model": "gpt-image-2.6-sunburst (OpenAI Images API), quality high, complexity medium, session ranks",
+    "derived_from": "content/village/buildings/druid_grove/mythic.jour.webp",
+    "how": "its night, rebuilt offline from the shipped day sprite by scripts/bld/relight.py: famille_jour.nuit, the day painting's own lights (fires, lit panes, lanterns) kept by an emissive key with a small warm halo, and a warm rim from the ground pool at the stage anchor; alpha identical, no FLUX. Ranks lot: rebuilt from the new day (comme_avant false, the silhouette moved on purpose).",
+    "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0"
   },
   "content/village/buildings/druid_grove/rough.jour.webp": {
     "model": "flux-3-image (Black Forest Labs (direct API))",
@@ -12053,29 +12056,29 @@
     "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0"
   },
   "content/village/buildings/high_road/legendary.jour.webp": {
-    "model": "gpt-image-2.6-sunburst (OpenAI Images API), quality high, complexity medium, session t12-repaint",
-    "derived_from": "~/.cache/bati-art-loop/iso/t12-repaint/hr_legendary.png (sha256 ec72e311f7bbc96f)",
-    "how": "T12 repaint: painted from a grey blockout of the plot on magenta (two stone arches), with the tier-12 capture crop and the top stage as references; 1024x1536 output cropped to the canvas; the model's own alpha, stone toned to the rampart grey by a per-channel gain (no model), shifted on the canvas to the common anchor [356, 1030]; WebP q90. OpenAI, not FLUX: the owner asked for the 2.6 model for this repaint (2026-12-01).",
-    "prompt": "Image 1 is a grey blockout on a flat magenta background, in a fixed isometric 2:1 view, its deck running from the upper left down to the lower right. Image 2 shows where it will stand, in a hand-painted dark-fantasy village map, over the narrow bright stream (ignore the big old bridge drawn there now). Image 3 is the same crossing at its final stage, a stone road bridge: this is an EARLIER stage of it, drawn in exactly its style. Paint image 1 as a stone road bridge with two round arches and one stout pier standing in the stream, a nearly flat paved deck, a low parapet, short paved aprons at both ends. Like image 3 but shorter, two arches only and no lanterns. Keep the exact position, length, height and camera of the blockout. NO pond, NO water, NO cliff, NO rocks under it, NO waterfall, NO grass, NO ground under or around it: everything that is not the bridge, including the space under the deck, is empty background. Weathered wood and the cool grey stone of image 3, never pink. Light from the upper left. Hand painted and inked like a Belgian comic: a dark-brown ink outline and thin ink lines, visible brush strokes, nothing 3D-rendered, nothing glossy. No text, no letters, no people, no figure, no animal.",
+    "model": "gpt-image-2.6-sunburst (OpenAI Images API), quality high, complexity medium, session ranks",
+    "derived_from": "~/.cache/bati-art-loop/iso/ranks/hr_leg_b.png (sha256 876a04ec0447abc5)",
+    "how": "painted from the stage below on flat magenta (the model's own alpha) with that stage on the level-12 ground raster as image 2; registered back onto the stage canvas by an alpha-overlap fit of its ground part (scale 0.724), partial alpha snapped and any soft halo farther than 3 px from the opaque paint dropped (ranks/work/tone.py clean), stone toned to the old two-arch stage by a per-channel gain; WebP q90. Ranks lot: the two-arch bridge gains a gatehouse tower at its upper-left end. OpenAI, not FLUX: the owner's ranks lot (2026-12-02) asked for the 2.6 model, as for the T12 repaint.",
+    "prompt": "Image 1 is a stone road bridge on a flat magenta background, in a fixed isometric 2:1 view, its deck running from the upper left down to the lower right, its round arches on the front face. Image 2 shows it in place in a hand-painted dark-fantasy village map, crossing a narrow stream. Image 3 is the village's own rampart gate, for the stone and the towers. Repaint image 1 as the next, fortified stage of this bridge. Keep the bridge itself exactly: the same deck, the same two arches and pier, the same position, ends, length and camera. At the upper-left end of the deck add a square stone GATEHOUSE TOWER astride the road: the road passes through it under a round-arched gateway with a raised iron portcullis, two storeys above with narrow arrow slits, a crenellated top and a steep pointed dark slate roof like the towers of image 3, about three times as tall above the deck as the arches are. One long crimson banner with a gold border hangs from its front face. The plain parapet becomes a low crenellated parapet. Everything that is not the bridge and what stands on it, including the openings under the arches and through any gate, is empty transparent background: NO pond, NO water, NO cliff, NO rocks under it, NO grass, NO ground under or around it. Weathered cool grey stone, the same grey as image 3, never pink or beige. Light from the upper left, the front faces a shade cooler. Hand painted and inked like a Belgian comic: a dark-brown ink outline and thin ink lines on the stone joints, visible brush strokes, nothing 3D-rendered, nothing glossy. No text, no letters, no people, no figure, no animal.",
     "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0"
   },
   "content/village/buildings/high_road/legendary.nuit.webp": {
-    "model": "gpt-image-2.6-sunburst (OpenAI Images API), quality high, complexity medium, session t12-repaint",
+    "model": "gpt-image-2.6-sunburst (OpenAI Images API), quality high, complexity medium, session ranks",
     "derived_from": "content/village/buildings/high_road/legendary.jour.webp",
-    "how": "its night, rebuilt offline from the shipped day sprite by scripts/bld/relight.py: famille_jour.nuit, the day painting's own lights (fires, lit panes, lanterns) kept by an emissive key with a small warm halo, and a warm rim from the ground pool at the stage anchor; alpha identical, no FLUX.",
+    "how": "its night, rebuilt offline from the shipped day sprite by scripts/bld/relight.py: famille_jour.nuit, the day painting's own lights (fires, lit panes, lanterns) kept by an emissive key with a small warm halo, and a warm rim from the ground pool at the stage anchor; alpha identical, no FLUX. Ranks lot: rebuilt from the new day (comme_avant false, the silhouette moved on purpose).",
     "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0"
   },
   "content/village/buildings/high_road/mythic.jour.webp": {
-    "model": "gpt-image-2.6-sunburst (OpenAI Images API), quality high, complexity medium, session t12-repaint",
-    "derived_from": "~/.cache/bati-art-loop/iso/t12-repaint/hr_top3L.png (sha256 a2611991a3faedb4)",
-    "how": "T12 repaint: painted from a grey blockout of the plot plus approaches on magenta (three-arch road bridge, two lanterns), with the tier-12 capture crop as reference; 1344x1728 output; the model's own alpha, stone toned to the rampart grey by a per-channel gain (no model), shifted on the canvas to the common anchor [356, 1030]; WebP q90. OpenAI, not FLUX: the owner asked for the 2.6 model for this repaint (2026-12-01).",
-    "prompt": "Image 1 is a grey blockout on a flat magenta background: a stone road bridge in a fixed isometric 2:1 view, its deck running from the upper left down to the lower right. Image 2 shows where it will stand, in a hand-painted dark-fantasy village map: it replaces the old bridge there and carries the high road over the narrow bright stream. Paint image 1 as that bridge, keeping the exact position, length, height, outline and camera of the blockout. Three round arches on its front face: a slightly taller one in the middle and one each side, the two piers between them standing in the stream, clear voussoir stones. One small iron lantern on a short stone post at each end of the parapet, the glass painted unlit pale amber. The deck is nearly flat with a very low crown, a worn paved road wide enough for a cart, a low parapet on both sides. The piers stand in the water and end at the waterline with small cutwaters. Each end ramps down to a short paved apron of the same stone, level with the map, that a cobbled road can meet. NO towers, NO gate, NO pond, NO water, NO cliff, NO rocks, NO waterfall, NO grass, NO ground under or around it: everything that is not bridge, including the opening under each arch, is empty background. Do not copy the old bridge's towers, pond or rocks from image 2. Weathered grey stone, the same cool warm-grey as the crenellated rampart wall at the bottom left of image 2, never pink or beige, worn edges, a little moss and a few ivy sprigs in the joints. Light from the upper left, the front face a shade cooler. Hand painted and inked like a Belgian comic: a dark-brown ink outline around the whole bridge and thin ink lines on the stone joints, visible brush strokes, nothing 3D-rendered, nothing smooth or glossy. No text, no letters, no people, no figure, no animal.",
+    "model": "gpt-image-2.6-sunburst (OpenAI Images API), quality high, complexity medium, session ranks",
+    "derived_from": "~/.cache/bati-art-loop/iso/ranks/hr_myth_a.png (sha256 f2ffc7c372ff1d81)",
+    "how": "painted from the stage below on flat magenta (the model's own alpha) with that stage on the level-12 ground raster as image 2; registered back onto the stage canvas by an alpha-overlap fit of its ground part (scale 0.67), partial alpha snapped and any soft halo farther than 3 px from the opaque paint dropped (ranks/work/tone.py clean); WebP q90. Ranks lot: the fortified bridge made monumental (gilded spire and trim, sun emblem, two guardian statues, two lit braziers, a lantern). OpenAI, not FLUX: the owner's ranks lot (2026-12-02) asked for the 2.6 model, as for the T12 repaint.",
+    "prompt": "Image 1 is a stone road bridge on a flat magenta background, in a fixed isometric 2:1 view, its deck running from the upper left down to the lower right, a square gate tower at its upper-left end, its round arches on the front face. Image 2 shows it in place in a hand-painted dark-fantasy village map, crossing a narrow stream. Image 3 is the village's own rampart gate, for the stone and the towers. Repaint image 1 as the final, mythic stage of this bridge: a monumental royal bridge, the wonder of the village. Keep the bridge, its deck, arches, ends, length, camera and the gate tower's place exactly. Make it spectacular: the gate tower grows one storey taller and is crowned by a tall gilded spire with a gold finial, gold trim on its crenellations, a gilded sun emblem above the gateway, two long crimson banners with gold borders hanging from it. On the parapet above the middle pier stand a PAIR of great statues of armoured guardian knights on tall carved pedestals, one on each side of the road facing across it, each holding a gilded sword point-down, nearly as tall as the gate tower's gateway is high. Two bronze braziers with bright orange flames on short stone posts at the lower-right end of the deck, a lit iron lantern with warm glowing glass on the parapet between the statues and the tower, small gilded caps on the parapet merlons. Everything that is not the bridge and what stands on it, including the openings under the arches and through any gate, is empty transparent background: NO pond, NO water, NO cliff, NO rocks under it, NO grass, NO ground under or around it. Weathered cool grey stone, the same grey as image 3, never pink or beige. Light from the upper left, the front faces a shade cooler. Hand painted and inked like a Belgian comic: a dark-brown ink outline and thin ink lines on the stone joints, visible brush strokes, nothing 3D-rendered, nothing glossy. No text, no letters, no people, no figure, no animal.",
     "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0"
   },
   "content/village/buildings/high_road/mythic.nuit.webp": {
-    "model": "gpt-image-2.6-sunburst (OpenAI Images API), quality high, complexity medium, session t12-repaint",
+    "model": "gpt-image-2.6-sunburst (OpenAI Images API), quality high, complexity medium, session ranks",
     "derived_from": "content/village/buildings/high_road/mythic.jour.webp",
-    "how": "its night, rebuilt offline from the shipped day sprite by scripts/bld/relight.py: famille_jour.nuit, the day painting's own lights (fires, lit panes, lanterns) kept by an emissive key with a small warm halo, and a warm rim from the ground pool at the stage anchor; alpha identical, no FLUX. T12 repaint: the two lantern panes (hand points pane_mythic_0 and pane_mythic_1) lit by a local warm lift of the day's amber glass, no model, kept under the pane discs by relight.py.",
+    "how": "its night, rebuilt offline from the shipped day sprite by scripts/bld/relight.py: famille_jour.nuit, the day painting's own lights (fires, lit panes, lanterns) kept by an emissive key with a small warm halo, and a warm rim from the ground pool at the stage anchor; alpha identical, no FLUX. Ranks lot: rebuilt from the new day (comme_avant false, the silhouette moved on purpose).",
     "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0"
   },
   "content/village/buildings/high_road/rough.jour.webp": {
@@ -12478,29 +12481,29 @@
     "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0"
   },
   "content/village/buildings/quarry/legendary.jour.webp": {
-    "model": "gpt-image-2.6-sunburst (OpenAI Images API), quality high, complexity medium, session t12-repaint",
-    "derived_from": "~/.cache/bati-art-loop/iso/t12-repaint/quarry_legendary.png (sha256 18cec47d80b1d2bd)",
-    "how": "T12 repaint: repainted in context on the round-9 tier-8 capture (the three-step pit and the block on its sled, no hoist), with the kept top stage as image 2; cut out by a non-grass matte inside the grown footprint, colour-matched to the capture; WebP q90. OpenAI, not FLUX: the owner asked for the 2.6 model for this repaint (2026-12-01). The plot's back-right corner sample (art px 755, 933) cleared to alpha 0 in an 11 px square, feathered, so the contact shadow does not take the corner.",
-    "prompt": "Image 1 is a crop of a hand-painted isometric dark-fantasy village map. In its middle stands a stone quarry painted as a flat brown diamond slab with straight hard edges: it looks like a tile dropped on the landscape. Image 2 is the same place much later, with the quarry at its final stage: a stepped pit dug into the meadow with a plank ramp and a small tripod hoist over a cut block. Repaint image 1 so the quarry belongs to the meadow, as an EARLIER stage of the quarry of image 2, drawn in exactly its style. Remove the slab and everything of the old quarry, then, inside the ground diamond whose corners are at 50% across and 56% down (back), 81% across and 71% down (right), 50% across and 87% down (front) and 18% across and 71% down (left) of the image, paint: the pit three steps deep, the same as image 2 with its plank ramp and the big cut stone block on its wooden sled at the back corner, but without the tripod hoist. Around it the grass runs right up to an irregular broken edge of earth; no slab, no platform, no straight edge, no diamond outline. Where the old slab stood, continue the meadow of image 1 naturally (add no tent, no camp, nothing that is not in image 1). Paint out the round level badge with a number, the loose props standing in front of the slab (a boulder on steps, a white block on rollers) and any small standing figure: ground there. Every other building, the tents, the paths and the stream stay exactly as in image 1. Light from the upper left. Same camera, same scale, same framing as image 1. Hand painted and inked like a Belgian comic, thin dark-brown ink lines, muted greens, warm earth, pale stone greys, nothing 3D-rendered. No text, no letters, no people, no figure, no animal.",
+    "model": "gpt-image-2.6-sunburst (OpenAI Images API), quality high, complexity medium, session ranks",
+    "derived_from": "~/.cache/bati-art-loop/iso/ranks/q_leg_a.png (sha256 5cea2be18b3ea99f)",
+    "how": "repainted in context on the level-12 ground raster under the stage canvas (the grand stage composited), with the new mythic as image 2; cut by the difference to that raster or a non-grass matte inside the grown pit region, the crane by a non-grass matte (ranks/work/qcut.py, qfinal.py), colour-matched to the raster; the plot's back-right corner sample (art px 755, 933) cleared as on the other stages; WebP q90. Ranks lot: a deep pit and a tall wooden crane. OpenAI, not FLUX: the owner's ranks lot (2026-12-02) asked for the 2.6 model, as for the T12 repaint.",
+    "prompt": "Image 1 is a hand-painted isometric dark-fantasy village map seen from a fixed 2:1 isometric camera. In its lower middle a small stone quarry is dug into the meadow: a pit two steps deep with pale cut stone faces, a plank ramp and a few blocks. Repaint image 1 so the quarry is at a LATER, bigger stage. The quarry stays a pit dug INTO the grass, in the same place, inside the same ground diamond, its rim an irregular broken edge of earth with the grass running right up to it: no slab, no platform, no straight edge, no diamond outline. Image 2 is the same place much later, with the quarry at its final stage. Paint the stage just BEFORE image 2, in exactly its style: the pit dug three steps deeper than in image 1, almost as wide as in image 2, with plain pale cut stone terraces, the plank ramp down one side, ladders, no scaffold tower, no crystal, no gold, no fire. At the same back-left corner of the rim where image 2 has its treadwheel crane, a simpler wooden crane: one tall timber mast braced by two slanting legs, a long boom with a rope and hook holding a cut block, a hand winch at its foot, no wheel; it rises above the quarry about as high as the pit is wide. Two tidy stacks of squared blocks along the right rim, one block on a wooden sled at the front rim. Everything else stays exactly as in image 1: the grass, the stream, the two small tents, the fence and the sandy track, same camera, same scale, same framing, nothing moved. Light from the upper left, the right-facing stone faces in shade. Hand painted and inked like a Belgian comic, thin dark-brown ink lines, muted greens, warm earth, pale stone greys, nothing 3D-rendered. No text, no letters, no people, no figure, no animal.",
     "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0"
   },
   "content/village/buildings/quarry/legendary.nuit.webp": {
-    "model": "gpt-image-2.6-sunburst (OpenAI Images API), quality high, complexity medium, session t12-repaint",
+    "model": "gpt-image-2.6-sunburst (OpenAI Images API), quality high, complexity medium, session ranks",
     "derived_from": "content/village/buildings/quarry/legendary.jour.webp",
-    "how": "its night, rebuilt offline from the shipped day sprite by scripts/bld/relight.py (ecrire, comme_avant false: the silhouette moved on purpose); alpha identical to the day, no model. The plot's back-right corner sample (art px 755, 933) cleared to alpha 0 in an 11 px square, feathered, so the contact shadow does not take the corner.",
+    "how": "its night, rebuilt offline from the shipped day sprite by scripts/bld/relight.py: famille_jour.nuit, the day painting's own lights (fires, lit panes, lanterns) kept by an emissive key with a small warm halo, and a warm rim from the ground pool at the stage anchor; alpha identical, no FLUX. Ranks lot: rebuilt from the new day (comme_avant false, the silhouette moved on purpose).",
     "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0"
   },
   "content/village/buildings/quarry/mythic.jour.webp": {
-    "model": "gpt-image-2.6-sunburst (OpenAI Images API), quality high, complexity medium, session t12-repaint",
-    "derived_from": "~/.cache/bati-art-loop/iso/t12-repaint/quarry_c2.png (sha256 8809cff91c678364)",
-    "how": "T12 repaint: repainted in context on the round-9 tier-12 capture: the slab replaced by a stepped pit dug into the meadow, plank ramp, tripod hoist over a block on a sled; cut out by a non-grass matte inside the grown footprint, colour-matched to the capture; WebP q90. OpenAI, not FLUX: the owner asked for the 2.6 model for this repaint (2026-12-01). The plot's back-right corner sample (art px 755, 933) cleared to alpha 0 in an 11 px square, feathered, so the contact shadow does not take the corner.",
-    "prompt": "Image 1 is a crop of a hand-painted isometric dark-fantasy village map, at its highest level. In its middle stands a stone quarry painted as a flat brown diamond slab with straight hard edges, a stepped pit, a big stone block on a wooden sled and a tall wooden crane: it looks like a tile dropped on the landscape. Repaint image 1 so the quarry belongs to the meadow. Remove the slab, the crane, the flags and everything of the old quarry, and dig a quarry pit INTO the grass instead, inside the ground diamond whose corners are at 50% across and 56% down (back), 81% across and 71% down (right), 50% across and 87% down (front) and 18% across and 71% down (left) of the image. Three stepped pale stone faces cut down into the ground, a plank ramp down one side; at the back corner a small low wooden hoist (a short tripod of three poles with a rope) over one big cut stone block on a wooden sled. The hoist stays low, no taller than one third of a cell. Around the pit the grass runs right up to an irregular, broken grassy rim of earth, a few loose blocks and rubble fading into the grass; no slab, no platform, no straight edge, no diamond outline. Where the old slab and crane stood behind the pit, continue the meadow and the yard of the little camp (the two tents, the fenced earth yard) naturally. Also paint out the round golden laurel badge with a number and the small standing robed figure: ground there. Every other building, the tents, the path, the stream stay exactly as in image 1. Light from the upper left, the right-facing stone faces in shade. Same camera, same scale, same framing. Hand painted and inked like a Belgian comic, thin dark-brown ink lines, muted greens, warm earth, pale stone greys, nothing 3D-rendered. No text, no letters, no people, no figure, no animal.",
+    "model": "gpt-image-2.6-sunburst (OpenAI Images API), quality high, complexity medium, session ranks",
+    "derived_from": "~/.cache/bati-art-loop/iso/ranks/q_myth_b.png (sha256 901abe39fbe2d66a)",
+    "how": "repainted in context on the level-12 ground raster under the stage canvas (the grand stage composited); cut by the difference to that raster or a non-grass matte inside the grown pit region, the crane by a non-grass matte (ranks/work/qcut.py, qfinal.py), colour-matched to the raster; the plot's back-right corner sample (art px 755, 933) cleared as on the other stages; WebP q90. Ranks lot: terraces, a tall treadwheel crane, a gold and crystal vein, two braziers, a monumental block on its sledge. OpenAI, not FLUX: the owner's ranks lot (2026-12-02) asked for the 2.6 model, as for the T12 repaint.",
+    "prompt": "Image 1 is a hand-painted isometric dark-fantasy village map seen from a fixed 2:1 isometric camera. In its lower middle a small stone quarry is dug into the meadow: a pit two steps deep with pale cut stone faces, a plank ramp and a few blocks. Repaint image 1 so the quarry is at a LATER, bigger stage. The quarry stays a pit dug INTO the grass, in the same place, inside the same ground diamond, its rim an irregular broken edge of earth with the grass running right up to it: no slab, no platform, no straight edge, no diamond outline. This is its final, legendary stage, the pride of the village: a deep quarry of five terraces of pale cut stone stepping down to a dark floor, plank walkways and a scaffold tower on the back face, a thick seam of glowing pale-blue and gold crystal veins in the back rock face. At the back-left corner of the rim stands a TALL timber treadwheel crane, its big wheel upright beside a tall A-frame mast and a long boom reaching over the pit with a rope and a hanging block; it is the tallest thing in the image near the quarry, about one and a half times as tall as the pit is wide. On the front rim, one huge carved monumental block on a heavy wooden sledge. Two lit iron braziers on posts at the ramp's top, stacks of squared blocks on the right rim, a red pennant on the crane's top. Everything else stays exactly as in image 1: the grass, the stream, the two small tents, the fence and the sandy track, same camera, same scale, same framing, nothing moved. Light from the upper left, the right-facing stone faces in shade. Hand painted and inked like a Belgian comic, thin dark-brown ink lines, muted greens, warm earth, pale stone greys, nothing 3D-rendered. No text, no letters, no people, no figure, no animal.",
     "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0"
   },
   "content/village/buildings/quarry/mythic.nuit.webp": {
-    "model": "gpt-image-2.6-sunburst (OpenAI Images API), quality high, complexity medium, session t12-repaint",
+    "model": "gpt-image-2.6-sunburst (OpenAI Images API), quality high, complexity medium, session ranks",
     "derived_from": "content/village/buildings/quarry/mythic.jour.webp",
-    "how": "its night, rebuilt offline from the shipped day sprite by scripts/bld/relight.py (ecrire, comme_avant false: the silhouette moved on purpose); alpha identical to the day, no model. The plot's back-right corner sample (art px 755, 933) cleared to alpha 0 in an 11 px square, feathered, so the contact shadow does not take the corner.",
+    "how": "its night, rebuilt offline from the shipped day sprite by scripts/bld/relight.py: famille_jour.nuit, the day painting's own lights (fires, lit panes, lanterns) kept by an emissive key with a small warm halo, and a warm rim from the ground pool at the stage anchor; alpha identical, no FLUX. Ranks lot: rebuilt from the new day (comme_avant false, the silhouette moved on purpose).",
     "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0"
   },
   "content/village/buildings/quarry/rough.jour.webp": {
@@ -12686,16 +12689,17 @@
     "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
   },
   "content/village/buildings/tent/mythic.jour.webp": {
-    "derived_from": "~/.cache/bati-art-loop/iso/g8l-67/tent_c0.png (image 1: the shipped mythic on magenta, image 2 the shipped legendary)",
-    "how": "G8L-67: repainted lower and wider so the observatory and the champion arena keep the height in the north-west quarter, richer instead of taller (docs/architecture/engine/g8-look/tracks/g8l-67/nw.py, prompt in COMMON + BRIEF + TAIL), keyed, scaled to at most MAX_W and MAX_H, its front corner on the stage anchor, WebP q90. G8L-85: over the entrance, the crossed spears and the wreath become plain crimson cloth with its gold border; the round red shield by the weapon rack is a PLAIN red shield with an iron boss; the chest's front panel is plain red leather with its brass corners, no wreath. (docs/architecture/engine/g8-look/tracks/g8l-85/paint85.py, job tent_mythic, sheet s3 candidate c0), pasted inside its boxes under a feathered mask, alpha unchanged. 2026-11-30 local retouch (R3-CA-04, pixel edit, no repaint): the red and salmon hue band (hue -30 to 38 degrees, emissive fire kept) pulled 30 % toward its own grey so the crimson sits with the tan of ranks 5-6 and the village palette; the night copy takes the same edit, it is not re-derived (relight.py no longer reproduces the shipped night).",
-    "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0",
-    "model": "gpt-image-2.6-sunburst (OpenAI Images API)"
+    "model": "gpt-image-2.6-sunburst (OpenAI Images API), quality high, complexity medium, session ranks",
+    "derived_from": "~/.cache/bati-art-loop/iso/ranks/tent_myth_a.png (sha256 58f4d115e67c0a44)",
+    "how": "painted from the stage below on flat magenta (the model's own alpha) with that stage on the level-12 ground raster as image 2; registered back onto the stage canvas by an alpha-overlap fit of its ground part (scale 0.996), partial alpha snapped and any soft halo farther than 3 px from the opaque paint dropped (ranks/work/tone.py clean); WebP q90. Ranks lot: the pavilion grows a second tier, a gilded crown finial and banner, pennants and standards. OpenAI, not FLUX: the owner's ranks lot (2026-12-02) asked for the 2.6 model, as for the T12 repaint.",
+    "prompt": "Image 1 is a building of a hand-painted isometric dark-fantasy village, on a flat magenta background, in a fixed 2:1 isometric view. Image 2 shows it in place on the village map. Repaint image 1 as the final, mythic stage of this war camp: a royal campaign pavilion that towers over the camp. Keep its ground patch, its round striped crimson and cream body, its open front with the brazier. Make it spectacular and much TALLER: a second, higher tier of striped roof rising from the middle into a tall conical peak, crowned by a gilded crown finial and a long crimson and gold swallow-tailed banner; a ring of gilded tent poles each topped by a small gold pennant; gold-embroidered scalloped valances; two tall crimson standards with gold sun emblems on poles flanking the entrance; the brazier at the entrance burning bright. Keep exactly the same camera, the same position on the image, the same ground patch under it with the same outline and size, and the same ground contact: it stands where image 1 stands, nothing moved or rescaled. Everything that is not the building and its own ground patch is empty transparent background, no grass around it. Light from the upper left. Hand painted and inked like a Belgian comic: a dark-brown ink outline and thin ink lines, visible brush strokes, muted rich colours, nothing 3D-rendered, nothing glossy. No text, no letters, no people, no animal.",
+    "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0"
   },
   "content/village/buildings/tent/mythic.nuit.webp": {
-    "derived_from": "~/.cache/bati-art-loop/iso/g8l-67/tent_c0.png (image 1: the shipped mythic on magenta, image 2 the shipped legendary)",
-    "how": "its night, rebuilt offline from the shipped day sprite by scripts/bld/relight.py: famille_jour.nuit, the day painting's own lights (fires, lit panes, lanterns) kept by an emissive key with a small warm halo, and a warm rim from the ground pool at the stage anchor; alpha identical, no FLUX. G8L-67: rebuilt from the new day. G8L-85: relit from the new day inside the repainted boxes only, the shipped night kept outside them. 2026-11-30 local retouch (R3-CA-04, pixel edit, no repaint): the red and salmon hue band (hue -30 to 38 degrees, emissive fire kept) pulled 30 % toward its own grey so the crimson sits with the tan of ranks 5-6 and the village palette; the night copy takes the same edit, it is not re-derived (relight.py no longer reproduces the shipped night).",
-    "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0",
-    "model": "gpt-image-2.6-sunburst (OpenAI Images API)"
+    "model": "gpt-image-2.6-sunburst (OpenAI Images API), quality high, complexity medium, session ranks",
+    "derived_from": "content/village/buildings/tent/mythic.jour.webp",
+    "how": "its night, rebuilt offline from the shipped day sprite by scripts/bld/relight.py: famille_jour.nuit, the day painting's own lights (fires, lit panes, lanterns) kept by an emissive key with a small warm halo, and a warm rim from the ground pool at the stage anchor; alpha identical, no FLUX. Ranks lot: rebuilt from the new day (comme_avant false, the silhouette moved on purpose).",
+    "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0"
   },
   "content/village/buildings/tent/rough.jour.webp": {
     "derived_from": "~/.cache/bati-art-loop/iso/g8l-58/tent_c0.png (image 1: the shipped rough and solid side by side on magenta, image 2: the shipped grand)",
@@ -15146,10 +15150,10 @@
     "model": "generate-skirts",
     "derived_from": ["content/village/map/dressing.json", "content/village/buildings/fountain"]
   },
-  "content/village/generated/skirts/04a3d0887b10fbac.webp": {
+  "content/village/generated/skirts/062d0da49515232f.webp": {
     "provider": "engine",
     "model": "generate-skirts",
-    "derived_from": ["content/village/map/dressing.json", "content/village/buildings/quarry"]
+    "derived_from": ["content/village/map/dressing.json", "content/village/buildings/druid_grove"]
   },
   "content/village/generated/skirts/070bb8bcb5f27298.webp": {
     "provider": "engine",
@@ -15299,11 +15303,6 @@
     "model": "generate-skirts",
     "derived_from": ["content/village/map/dressing.json", "content/village/buildings/keep"]
   },
-  "content/village/generated/skirts/217ad63e80afde90.webp": {
-    "provider": "engine",
-    "model": "generate-skirts",
-    "derived_from": ["content/village/map/dressing.json", "content/village/buildings/well"]
-  },
   "content/village/generated/skirts/2293677a4a15137b.webp": {
     "provider": "engine",
     "model": "generate-skirts",
@@ -15313,14 +15312,6 @@
     "provider": "engine",
     "model": "generate-skirts",
     "derived_from": ["content/village/map/dressing.json", "content/village/buildings/barn"]
-  },
-  "content/village/generated/skirts/2349d7b835cc0d78.webp": {
-    "provider": "engine",
-    "model": "generate-skirts",
-    "derived_from": [
-      "content/village/map/dressing.json",
-      "content/village/buildings/training_dummy"
-    ]
   },
   "content/village/generated/skirts/23fa73c80a6a980a.webp": {
     "provider": "engine",
@@ -15360,10 +15351,18 @@
     "model": "generate-skirts",
     "derived_from": ["content/village/map/dressing.json", "content/village/buildings/campfire"]
   },
-  "content/village/generated/skirts/2c789628c9131eee.webp": {
+  "content/village/generated/skirts/2f26ffa22ec8c75e.webp": {
     "provider": "engine",
     "model": "generate-skirts",
-    "derived_from": ["content/village/map/dressing.json", "content/village/buildings/quarry"]
+    "derived_from": ["content/village/map/dressing.json", "content/village/buildings/archery_range"]
+  },
+  "content/village/generated/skirts/30058e56d9fedd5d.webp": {
+    "provider": "engine",
+    "model": "generate-skirts",
+    "derived_from": [
+      "content/village/map/dressing.json",
+      "content/village/buildings/training_dummy"
+    ]
   },
   "content/village/generated/skirts/30af20823f07dcbc.webp": {
     "provider": "engine",
@@ -15383,30 +15382,35 @@
     "model": "generate-skirts",
     "derived_from": ["content/village/map/dressing.json", "content/village/buildings/wizard_tower"]
   },
+  "content/village/generated/skirts/3202da69a98a5959.webp": {
+    "provider": "engine",
+    "model": "generate-skirts",
+    "derived_from": ["content/village/map/dressing.json", "content/village/buildings/quarry"]
+  },
   "content/village/generated/skirts/322184621b48011a.webp": {
     "provider": "engine",
     "model": "generate-skirts",
     "derived_from": ["content/village/map/dressing.json", "content/village/buildings/high_road"]
   },
-  "content/village/generated/skirts/32fb2e07f009f8ab.webp": {
+  "content/village/generated/skirts/330e4a8d47097d71.webp": {
     "provider": "engine",
     "model": "generate-skirts",
-    "derived_from": ["content/village/map/dressing.json", "content/village/buildings/archery_range"]
+    "derived_from": ["content/village/map/dressing.json", "content/village/buildings/farm"]
   },
   "content/village/generated/skirts/33d5ba5b2c3b295f.webp": {
     "provider": "engine",
     "model": "generate-skirts",
     "derived_from": ["content/village/map/dressing.json", "content/village/buildings/archery_range"]
   },
-  "content/village/generated/skirts/3516ca13ba060ec9.webp": {
-    "provider": "engine",
-    "model": "generate-skirts",
-    "derived_from": ["content/village/map/dressing.json", "content/village/buildings/tent"]
-  },
   "content/village/generated/skirts/3612917d7f540f5b.webp": {
     "provider": "engine",
     "model": "generate-skirts",
     "derived_from": ["content/village/map/dressing.json", "content/village/buildings/barn"]
+  },
+  "content/village/generated/skirts/38e8de81714b6779.webp": {
+    "provider": "engine",
+    "model": "generate-skirts",
+    "derived_from": ["content/village/map/dressing.json", "content/village/buildings/quarry"]
   },
   "content/village/generated/skirts/38f1671b0cd2bdda.webp": {
     "provider": "engine",
@@ -15496,20 +15500,10 @@
     "model": "generate-skirts",
     "derived_from": ["content/village/map/dressing.json", "content/village/buildings/armory"]
   },
-  "content/village/generated/skirts/5016fa0145723113.webp": {
-    "provider": "engine",
-    "model": "generate-skirts",
-    "derived_from": ["content/village/map/dressing.json", "content/village/buildings/archery_range"]
-  },
   "content/village/generated/skirts/5592d8e935b7ef7d.webp": {
     "provider": "engine",
     "model": "generate-skirts",
     "derived_from": ["content/village/map/dressing.json", "content/village/buildings/fountain"]
-  },
-  "content/village/generated/skirts/5623d5faae9ea270.webp": {
-    "provider": "engine",
-    "model": "generate-skirts",
-    "derived_from": ["content/village/map/dressing.json", "content/village/buildings/high_road"]
   },
   "content/village/generated/skirts/56be93cc64b42102.webp": {
     "provider": "engine",
@@ -15570,16 +15564,6 @@
     "model": "generate-skirts",
     "derived_from": ["content/village/map/dressing.json", "content/village/buildings/watchtower"]
   },
-  "content/village/generated/skirts/5ea1596648bf26d3.webp": {
-    "provider": "engine",
-    "model": "generate-skirts",
-    "derived_from": ["content/village/map/dressing.json", "content/village/buildings/archery_range"]
-  },
-  "content/village/generated/skirts/5f7d948217e9b818.webp": {
-    "provider": "engine",
-    "model": "generate-skirts",
-    "derived_from": ["content/village/map/dressing.json", "content/village/buildings/druid_grove"]
-  },
   "content/village/generated/skirts/6020613979e38ccd.webp": {
     "provider": "engine",
     "model": "generate-skirts",
@@ -15625,6 +15609,11 @@
     "model": "generate-skirts",
     "derived_from": ["content/village/map/dressing.json", "content/village/buildings/high_road"]
   },
+  "content/village/generated/skirts/66e51b187414ead9.webp": {
+    "provider": "engine",
+    "model": "generate-skirts",
+    "derived_from": ["content/village/map/dressing.json", "content/village/buildings/tent"]
+  },
   "content/village/generated/skirts/685e48c8e9441f76.webp": {
     "provider": "engine",
     "model": "generate-skirts",
@@ -15645,11 +15634,6 @@
     "model": "generate-skirts",
     "derived_from": ["content/village/map/dressing.json", "content/village/buildings/forge"]
   },
-  "content/village/generated/skirts/6dde0119974abb62.webp": {
-    "provider": "engine",
-    "model": "generate-skirts",
-    "derived_from": ["content/village/map/dressing.json", "content/village/buildings/high_road"]
-  },
   "content/village/generated/skirts/6de6936e0c866afc.webp": {
     "provider": "engine",
     "model": "generate-skirts",
@@ -15664,6 +15648,11 @@
     "provider": "engine",
     "model": "generate-skirts",
     "derived_from": ["content/village/map/dressing.json", "content/village/buildings/campfire"]
+  },
+  "content/village/generated/skirts/7216716f9030c020.webp": {
+    "provider": "engine",
+    "model": "generate-skirts",
+    "derived_from": ["content/village/map/dressing.json", "content/village/buildings/archery_range"]
   },
   "content/village/generated/skirts/7230f5bf7105054c.webp": {
     "provider": "engine",
@@ -15682,11 +15671,6 @@
     "provider": "engine",
     "model": "generate-skirts",
     "derived_from": ["content/village/map/dressing.json", "content/village/buildings/monument"]
-  },
-  "content/village/generated/skirts/7685364fb103a09c.webp": {
-    "provider": "engine",
-    "model": "generate-skirts",
-    "derived_from": ["content/village/map/dressing.json", "content/village/buildings/tent"]
   },
   "content/village/generated/skirts/76f84418b8ae9be7.webp": {
     "provider": "engine",
@@ -15736,6 +15720,11 @@
     "model": "generate-skirts",
     "derived_from": ["content/village/map/dressing.json", "content/village/buildings/armory"]
   },
+  "content/village/generated/skirts/7daa5df7cf85c58f.webp": {
+    "provider": "engine",
+    "model": "generate-skirts",
+    "derived_from": ["content/village/map/dressing.json", "content/village/buildings/quarry"]
+  },
   "content/village/generated/skirts/7dc0c8ce49e9d708.webp": {
     "provider": "engine",
     "model": "generate-skirts",
@@ -15766,10 +15755,10 @@
     "model": "generate-skirts",
     "derived_from": ["content/village/map/dressing.json", "content/village/buildings/farm"]
   },
-  "content/village/generated/skirts/828c7a1d32c5870d.webp": {
+  "content/village/generated/skirts/85d509ce82177152.webp": {
     "provider": "engine",
     "model": "generate-skirts",
-    "derived_from": ["content/village/map/dressing.json", "content/village/buildings/farm"]
+    "derived_from": ["content/village/map/dressing.json", "content/village/buildings/observatory"]
   },
   "content/village/generated/skirts/863928222a3fa665.webp": {
     "provider": "engine",
@@ -15824,15 +15813,15 @@
     "model": "generate-skirts",
     "derived_from": ["content/village/map/dressing.json", "content/village/buildings/observatory"]
   },
-  "content/village/generated/skirts/8e093d61686e03fb.webp": {
-    "provider": "engine",
-    "model": "generate-skirts",
-    "derived_from": ["content/village/map/dressing.json", "content/village/buildings/archery_range"]
-  },
   "content/village/generated/skirts/910a478c8c877265.webp": {
     "provider": "engine",
     "model": "generate-skirts",
     "derived_from": ["content/village/map/dressing.json", "content/village/buildings/well"]
+  },
+  "content/village/generated/skirts/92a9092b8c162d12.webp": {
+    "provider": "engine",
+    "model": "generate-skirts",
+    "derived_from": ["content/village/map/dressing.json", "content/village/buildings/quarry"]
   },
   "content/village/generated/skirts/95008e1c4bb78eb3.webp": {
     "provider": "engine",
@@ -15889,10 +15878,25 @@
     "model": "generate-skirts",
     "derived_from": ["content/village/map/dressing.json", "content/village/buildings/castle_wall"]
   },
+  "content/village/generated/skirts/9f843ebb80aaaaac.webp": {
+    "provider": "engine",
+    "model": "generate-skirts",
+    "derived_from": ["content/village/map/dressing.json", "content/village/buildings/archery_range"]
+  },
   "content/village/generated/skirts/a30761ac28a9247a.webp": {
     "provider": "engine",
     "model": "generate-skirts",
     "derived_from": ["content/village/map/dressing.json", "content/village/buildings/campfire"]
+  },
+  "content/village/generated/skirts/a5d9c35480ce2b39.webp": {
+    "provider": "engine",
+    "model": "generate-skirts",
+    "derived_from": ["content/village/map/dressing.json", "content/village/buildings/well"]
+  },
+  "content/village/generated/skirts/a6acd6dc815433e3.webp": {
+    "provider": "engine",
+    "model": "generate-skirts",
+    "derived_from": ["content/village/map/dressing.json", "content/village/buildings/archery_range"]
   },
   "content/village/generated/skirts/a98ac537e1a689af.webp": {
     "provider": "engine",
@@ -15908,6 +15912,11 @@
     "provider": "engine",
     "model": "generate-skirts",
     "derived_from": ["content/village/map/dressing.json", "content/village/buildings/wizard_tower"]
+  },
+  "content/village/generated/skirts/ab4f3253d1638d9c.webp": {
+    "provider": "engine",
+    "model": "generate-skirts",
+    "derived_from": ["content/village/map/dressing.json", "content/village/buildings/high_road"]
   },
   "content/village/generated/skirts/add5d909328493bb.webp": {
     "provider": "engine",
@@ -15959,15 +15968,15 @@
     "model": "generate-skirts",
     "derived_from": ["content/village/map/dressing.json", "content/village/buildings/campfire"]
   },
+  "content/village/generated/skirts/b9a583eb89e1bd35.webp": {
+    "provider": "engine",
+    "model": "generate-skirts",
+    "derived_from": ["content/village/map/dressing.json", "content/village/buildings/high_road"]
+  },
   "content/village/generated/skirts/ba032a5d276a1dc4.webp": {
     "provider": "engine",
     "model": "generate-skirts",
     "derived_from": ["content/village/map/dressing.json", "content/village/buildings/barn"]
-  },
-  "content/village/generated/skirts/bb2c7ef692cc0f91.webp": {
-    "provider": "engine",
-    "model": "generate-skirts",
-    "derived_from": ["content/village/map/dressing.json", "content/village/buildings/quarry"]
   },
   "content/village/generated/skirts/bbc787a1073b8051.webp": {
     "provider": "engine",
@@ -15992,11 +16001,6 @@
     "model": "generate-skirts",
     "derived_from": ["content/village/map/dressing.json", "content/village/buildings/wizard_tower"]
   },
-  "content/village/generated/skirts/c398df11fadd159f.webp": {
-    "provider": "engine",
-    "model": "generate-skirts",
-    "derived_from": ["content/village/map/dressing.json", "content/village/buildings/quarry"]
-  },
   "content/village/generated/skirts/c68894d40f071457.webp": {
     "provider": "engine",
     "model": "generate-skirts",
@@ -16005,10 +16009,10 @@
       "content/village/buildings/champion_arena"
     ]
   },
-  "content/village/generated/skirts/c6df8a2f29cde71e.webp": {
+  "content/village/generated/skirts/c71773e9e5da4f27.webp": {
     "provider": "engine",
     "model": "generate-skirts",
-    "derived_from": ["content/village/map/dressing.json", "content/village/buildings/observatory"]
+    "derived_from": ["content/village/map/dressing.json", "content/village/buildings/druid_grove"]
   },
   "content/village/generated/skirts/ca84bff9bb20cb2c.webp": {
     "provider": "engine",
@@ -16053,12 +16057,22 @@
     "model": "generate-skirts",
     "derived_from": ["content/village/map/dressing.json", "content/village/buildings/keep"]
   },
+  "content/village/generated/skirts/d0301bf487e3a0d4.webp": {
+    "provider": "engine",
+    "model": "generate-skirts",
+    "derived_from": ["content/village/map/dressing.json", "content/village/buildings/tent"]
+  },
   "content/village/generated/skirts/d0f63d6c0a908f9a.webp": {
     "provider": "engine",
     "model": "generate-skirts",
     "derived_from": ["content/village/map/dressing.json", "content/village/buildings/farm"]
   },
   "content/village/generated/skirts/d41a7b2f7bfc99c5.webp": {
+    "provider": "engine",
+    "model": "generate-skirts",
+    "derived_from": ["content/village/map/dressing.json", "content/village/buildings/high_road"]
+  },
+  "content/village/generated/skirts/d4744159bd6973b8.webp": {
     "provider": "engine",
     "model": "generate-skirts",
     "derived_from": ["content/village/map/dressing.json", "content/village/buildings/high_road"]
@@ -16175,11 +16189,6 @@
     "model": "generate-skirts",
     "derived_from": ["content/village/map/dressing.json", "content/village/buildings/windmill"]
   },
-  "content/village/generated/skirts/ea7bf4859e3af252.webp": {
-    "provider": "engine",
-    "model": "generate-skirts",
-    "derived_from": ["content/village/map/dressing.json", "content/village/buildings/druid_grove"]
-  },
   "content/village/generated/skirts/eaba3db2e2e98ef6.webp": {
     "provider": "engine",
     "model": "generate-skirts",
@@ -16199,6 +16208,11 @@
     "provider": "engine",
     "model": "generate-skirts",
     "derived_from": ["content/village/map/dressing.json", "content/village/buildings/wizard_tower"]
+  },
+  "content/village/generated/skirts/ec3a97b0b772ef3b.webp": {
+    "provider": "engine",
+    "model": "generate-skirts",
+    "derived_from": ["content/village/map/dressing.json", "content/village/buildings/high_road"]
   },
   "content/village/generated/skirts/ecdaa1fa9bf2f0a4.webp": {
     "provider": "engine",
@@ -16260,11 +16274,6 @@
     "model": "generate-skirts",
     "derived_from": ["content/village/map/dressing.json", "content/village/buildings/watchtower"]
   },
-  "content/village/generated/skirts/f6b73113cf82c034.webp": {
-    "provider": "engine",
-    "model": "generate-skirts",
-    "derived_from": ["content/village/map/dressing.json", "content/village/buildings/high_road"]
-  },
   "content/village/generated/skirts/f8b7956189a80cd9.webp": {
     "provider": "engine",
     "model": "generate-skirts",
@@ -16299,11 +16308,6 @@
     "provider": "engine",
     "model": "generate-skirts",
     "derived_from": ["content/village/map/dressing.json", "content/village/buildings/heroes_hall"]
-  },
-  "content/village/generated/skirts/fe09ac9956d9386b.webp": {
-    "provider": "engine",
-    "model": "generate-skirts",
-    "derived_from": ["content/village/map/dressing.json", "content/village/buildings/high_road"]
   },
   "docs/designs/village/growth/scratch/bakeoff/chemins_flux_1.png": {
     "model": "flux-3-image",

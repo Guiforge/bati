@@ -32,7 +32,7 @@ describe("engine place: where a building fits", () => {
     const cells = cellsOf(["place", "forge", "--json"]);
     // G8L-26: well 7,14 -> 8,9, the final layout moved it
     expect(has(cells, 8, 9)).toBe(false);
-    // G8L-10c: the hall moved from (8,7) to (7,4) in G8L-14
+    // G8L-10c: the hall moved from (8,7) to (7,4) in G8L-14, then to (7,3) when the centre opened (8,5 stays under it)
     expect(has(cells, 8, 5)).toBe(false);
     expect(checkPlacement("forge", [8, 9], world(), "p")).toContainEqual({
       rule: "plot",

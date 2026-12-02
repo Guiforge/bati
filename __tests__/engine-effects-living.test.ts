@@ -52,16 +52,18 @@ describe("night lights", () => {
     expect(solid.every((l) => l.from.rank === 3 && l.until?.rank === 5)).toBe(true);
   });
 
-  test("a window breathes, a fire flickers, both stay lit", () => {
+  test("a window holds still, a fire flickers, both stay lit", () => {
     // over 20 s: a crystal and a beam glint rarely (A10)
     const at = (kind: string) =>
       Array.from({ length: 200 }, (_, i) => lightAlpha(kind, i * 100, 0.3));
-    for (const kind of ["window", "fire", "crystal", "glyph", "beam"]) {
+    for (const kind of ["fire", "crystal", "glyph", "beam"]) {
       const a = at(kind);
       expect(Math.min(...a)).toBeGreaterThan(0.3);
       expect(Math.max(...a)).toBeLessThanOrEqual(1.0001);
       expect(Math.max(...a) - Math.min(...a)).toBeGreaterThan(0.05);
     }
+    // owner's lot 2026-12-02: a window's breathing cost an animated node for a swing no phone shows
+    expect(new Set(at("window"))).toEqual(new Set([0.86]));
   });
 });
 
@@ -215,7 +217,7 @@ describe("round 3: light on the ground, villagers from level 1", () => {
 
   test("no two lights share one rhythm: each source has its own period and phase", () => {
     const series = (seed: number) =>
-      Array.from({ length: 40 }, (_, i) => lightAlpha("window", i * 250, seed));
+      Array.from({ length: 40 }, (_, i) => lightAlpha("fire", i * 250, seed));
     expect(series(0.1)).not.toEqual(series(0.6));
   });
 });

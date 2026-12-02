@@ -51,11 +51,37 @@ function LightGroup({
   pose: Pose;
   t: SharedValue<number>;
 }) {
-  const look = LIGHT_LOOKS[kind];
   const seed = seedOf(c.id);
   const style = useAnimatedStyle(() => ({ opacity: lightAlpha(kind, t.get(), seed) }));
   return (
     <Animated.View testID={c.id} pointerEvents="none" style={[StyleSheet.absoluteFill, style]}>
+      <LightDiscs c={c} kind={kind} pose={pose} />
+    </Animated.View>
+  );
+}
+
+/** A building light: windows hold still, every other kind on the clock (two components, a hook is never conditional). */
+function Light(p: { c: EffectCandidate; kind: LightKind; pose: Pose; t: SharedValue<number> }) {
+  return p.kind === "window" ? <StillLights c={p.c} pose={p.pose} /> : <LightGroup {...p} />;
+}
+
+/** Windows hold still (their breathing was a 2.5 dp disc swinging 0.86 to 1, invisible on a phone): no animated host, no node on the clock. */
+function StillLights({ c, pose }: { c: EffectCandidate; pose: Pose }) {
+  return (
+    <View
+      testID={c.id}
+      pointerEvents="none"
+      style={[StyleSheet.absoluteFill, { opacity: lightAlpha("window", 0, seedOf(c.id)) }]}
+    >
+      <LightDiscs c={c} kind="window" pose={pose} />
+    </View>
+  );
+}
+
+function LightDiscs({ c, kind, pose }: { c: EffectCandidate; kind: LightKind; pose: Pose }) {
+  const look = LIGHT_LOOKS[kind];
+  return (
+    <>
       {(c.points ?? [c.at]).map((p, i) => (
         <View
           // biome-ignore lint/suspicious/noArrayIndexKey: a group's points are fixed for the candidate, in content order
@@ -70,7 +96,7 @@ function LightGroup({
           ]}
         />
       ))}
-    </Animated.View>
+    </>
   );
 }
 
@@ -592,7 +618,7 @@ export function BuildingEffects({ entity, light }: { entity: Entity; light: "day
       return <Rig key={c.id} c={c} preset={preset} light={light} pose={entity.pose} t={doors.t} />;
     // a light is a night's: by day its disc floated on a plinth with nothing lit
     const glow = nightLight(preset, light);
-    if (glow) return <LightGroup key={c.id} c={c} kind={glow} pose={entity.pose} t={doors.t} />;
+    if (glow) return <Light key={c.id} c={c} kind={glow} pose={entity.pose} t={doors.t} />;
     const look = particleLookOf(preset, light);
     const slot = slots.get(c.id);
     if (!look || !slot || preset?.kind !== "particles") return null;

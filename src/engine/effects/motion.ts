@@ -312,13 +312,8 @@ export function seedOf(id: string): number {
 
 /** A window's breathing and a fire's flicker: a rest opacity plus waves of [amplitude, base period ms, phase]. */
 export const LIGHT_RHYTHMS = {
-  window: {
-    rest: 0.86,
-    waves: [
-      [0.09, 6100, 1],
-      [0.05, 2300, 2.7],
-    ],
-  },
+  // windows hold still: the breathing swung a 2.5 dp disc 0.86 to 1, invisible on a phone, for an animated node each
+  window: { rest: 0.86, waves: [] },
   fire: {
     rest: 0.72,
     waves: [

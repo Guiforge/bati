@@ -31,7 +31,6 @@
       "use": "rig.water.left",
       "until": { "rank": 3, "base": 9 }
     },
-    { "at": "hand:g8l25_water_mythic", "from": { "rank": 3, "base": 9 }, "use": "rig.water.left" },
     {
       "at": "hand:fall_rough_0",
       "from": { "rank": 1 },

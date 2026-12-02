@@ -77,6 +77,10 @@
           "at": "hand:g8l75_beacon_keep",
           "count": 1,
           "use": "brazier.small"
+        },
+        {
+          "at": "hand:cloth_keep",
+          "use": "cloth.keep"
         }
       ],
       "from": 12,

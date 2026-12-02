@@ -90,7 +90,7 @@ describe("level 12 at night", () => {
     const ids = (forge?.traits.effects ?? [])
       .filter((c) => c.use === "smoke.forge")
       .map((c) => c.id);
-    expect(ids.length).toBe(4);
+    expect(ids.length).toBe(2);
     const before = ids.map(styleOf);
     await act(async () => {
       await bridge?.advanceTime(400);

@@ -148,8 +148,9 @@ describe("resolveEffects count, preset and position", () => {
       at: [round(10 + 338 * kf), round(20 + 808 * kf)],
       count: 3,
     });
-    // G8L-19c: the forge's smoke is its own darker preset, two fields: the chimney's and the tower's
-    expect(l.filter((c) => c.use === "smoke.forge")).toHaveLength(4);
+    // G8L-19c: the forge's smoke is its own darker preset; life lot 2026-12-02: the chimney's field only, the tower's
+    // second column cost two animated nodes for a smoke the chimney already says
+    expect(l.filter((c) => c.use === "smoke.forge")).toHaveLength(2);
   });
 
   test("a missing point or a missing preset gives no candidate", () => {

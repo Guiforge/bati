@@ -284,6 +284,72 @@
     "family": "water",
     "art": "fx.fountain.jets"
   },
+  "fx.cloth.keep": {
+    "kind": "sheet",
+    "sheet": "cloth_keep",
+    "columns": 4,
+    "rows": 2,
+    "fps": 11,
+    "holds": [0, 1, 2, 3, 4, 5, 6, 7],
+    "rest": 0,
+    "family": "water",
+    "day": "assets/images/village/iso/effects/cloth_keep.webp",
+    "night": "assets/images/village/iso/effects/cloth_keep_night.webp",
+    "anchor": [160, 288],
+    "production": true
+  },
+  "cloth.keep": {
+    "kind": "particles",
+    "particle": "flame",
+    "count": 1,
+    "size": 48.8,
+    "family": "water",
+    "art": "fx.cloth.keep"
+  },
+  "fx.cloth.fire.l": {
+    "kind": "sheet",
+    "sheet": "cloth_fire_l",
+    "columns": 4,
+    "rows": 2,
+    "fps": 11,
+    "holds": [0, 1, 2, 3, 4, 5, 6, 7],
+    "rest": 0,
+    "family": "water",
+    "day": "assets/images/village/iso/effects/cloth_fire_l.webp",
+    "night": "assets/images/village/iso/effects/cloth_fire_l_night.webp",
+    "anchor": [128, 230],
+    "production": true
+  },
+  "cloth.fire.l": {
+    "kind": "particles",
+    "particle": "flame",
+    "count": 1,
+    "size": 40,
+    "family": "water",
+    "art": "fx.cloth.fire.l"
+  },
+  "fx.cloth.fire.r": {
+    "kind": "sheet",
+    "sheet": "cloth_fire_r",
+    "columns": 4,
+    "rows": 2,
+    "fps": 11,
+    "holds": [0, 1, 2, 3, 4, 5, 6, 7],
+    "rest": 0,
+    "family": "water",
+    "day": "assets/images/village/iso/effects/cloth_fire_r.webp",
+    "night": "assets/images/village/iso/effects/cloth_fire_r_night.webp",
+    "anchor": [128, 230],
+    "production": true
+  },
+  "cloth.fire.r": {
+    "kind": "particles",
+    "particle": "flame",
+    "count": 1,
+    "size": 40,
+    "family": "water",
+    "art": "fx.cloth.fire.r"
+  },
   "smoke.forge": {
     "kind": "particles",
     "particle": "smoke",

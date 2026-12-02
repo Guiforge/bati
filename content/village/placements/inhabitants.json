@@ -140,6 +140,22 @@
       "pose": "asleep",
       "figures": 1,
       "mirror": null
+    },
+    {
+      "id": "bridge_gazer",
+      "when": "building:high_road",
+      "at": "place:high_road",
+      "pose": "looks_far",
+      "figures": 1,
+      "mirror": false
+    },
+    {
+      "id": "fountain_draw",
+      "when": "building:fountain",
+      "at": "place:fountain",
+      "pose": "draws_water",
+      "figures": 1,
+      "mirror": false
     }
   ]
 }

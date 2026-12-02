@@ -83,12 +83,6 @@
       "use": "torch"
     },
     { "at": "hand:g8l19c_tower_mythic", "count": 1, "from": { "rank": 9 }, "use": "brazier" },
-    {
-      "at": "hand:g8l19c_tower_smoke_mythic",
-      "count": 1,
-      "from": { "rank": 9 },
-      "use": "smoke.forge"
-    },
     { "at": "hand:g8l19c_tower_sparks_mythic", "count": 1, "from": { "rank": 9 }, "use": "sparks" },
     {
       "at": "hand:g8l25_smith_rough",

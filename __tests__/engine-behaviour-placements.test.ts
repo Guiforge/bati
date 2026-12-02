@@ -101,6 +101,14 @@ const SEATS = OLD_MAN.seats;
 // the sentry_asleep story's seats (inhabitants.json, from the watchtower)
 const SENTRY = config.stories.find((s) => s.id === "sentry_asleep");
 assert(SENTRY);
+// a figure in a story's pose on one of its seats (life lot 2026-12-02: the bridge gazer, the fountain drawer)
+const seated = (id: string, pose: string) => (scene: Scene) => {
+  const story = config.stories.find((s) => s.id === id);
+  assert(story);
+  return inhabitants(scene).some(
+    (e) => poseOf(e) === pose && story.seats.some((s) => cellKey(s) === cellKey(cellOf(e))),
+  );
+};
 const squareOf = (n: number) => placesOf(n, "square");
 const pairsOf = (scene: Scene): Entity[][] => {
   const byFootprint = new Map<string, Entity[]>();
@@ -497,6 +505,8 @@ describe("pairs and stories", () => {
         (e) =>
           poseOf(e) === "asleep" && SENTRY.seats.some((s) => cellKey(s) === cellKey(cellOf(e))),
       ),
+    bridge_gazer: seated("bridge_gazer", "looks_far"),
+    fountain_draw: seated("fountain_draw", "draws_water"),
     forge_quarrel: (scene: Scene, n: number) =>
       pairsOf(scene).some((p) =>
         p.some((e) => placesOf(n, "forge").some((c) => cellKey(c) === cellKey(cellOf(e)))),

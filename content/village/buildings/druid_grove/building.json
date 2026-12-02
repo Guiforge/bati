@@ -4,7 +4,15 @@
     { "at": "hand:anchor1", "from": { "rank": 9 }, "kind": "magic" }
   ],
   "district": "calm",
-  "effects": [{ "at": "hand:g8l25_torch", "count": 1, "from": { "rank": 1 }, "use": "torch.post" }],
+  "effects": [
+    {
+      "at": "hand:g8l25_torch",
+      "count": 1,
+      "from": { "rank": 1 },
+      "use": "torch.post",
+      "until": { "rank": 9 }
+    }
+  ],
   "footprint": [2, 2],
   "gag": {
     "beats": [

@@ -71,8 +71,14 @@
       "walkTarget": true
     },
     "guardian_bear": {
+      "cells": [[6, -6], [-6, -3]],
+      "from": 5,
+      "walkTarget": false
+    },
+    "guardian_bear_early": {
       "cells": [[6, 1], [9, 2]],
       "from": 1,
+      "until": 4,
       "walkTarget": false
     },
     "guardian_boar": {
@@ -103,7 +109,7 @@
       "walkTarget": false
     },
     "guardian_stag": {
-      "cells": [[-3, -5], [-2, -5], [-1, -2], [1, 11]],
+      "cells": [[-6, -3], [6, -6]],
       "from": 5,
       "walkTarget": false
     },

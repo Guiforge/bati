@@ -453,14 +453,18 @@ describe("the guardian follows the hero's crest", () => {
   });
 
   test("the bear stands on its own cells at every level, never with the hall's cat", () => {
+    // levels 1 to 4 by the heroes hall (guardian_bear_early), from 5 in the open where the grown hall hides nothing
+    const at = (level: number) =>
+      content.mapAt(level).places.cells as Record<string, { cells: number[][] }>;
     const cells = new Set(
-      (
-        content.mapAt(12).places.cells as Record<string, { cells: number[][] }>
-      ).guardian_bear?.cells.map((c) => `${c[0]},${c[1]}`),
+      [...(at(12).guardian_bear?.cells ?? []), ...(at(1).guardian_bear_early?.cells ?? [])].map(
+        (c) => `${c[0]},${c[1]}`,
+      ),
     );
     for (let level = 1; level <= 12; level++) {
       const actors = plan({ animal: "bear", stage: "adult" }, level).actors;
-      const bear = actors.filter((a) => a.configId === "guardian_bear_adult");
+      const id = level <= 4 ? "guardian_bear_adult_early" : "guardian_bear_adult";
+      const bear = actors.filter((a) => a.configId === id);
       expect({ level, n: bear.length }).toEqual({ level, n: 1 });
       expect({ level, cell: cells.has(bear[0]?.id.split("@")[1] ?? "") }).toEqual({
         level,

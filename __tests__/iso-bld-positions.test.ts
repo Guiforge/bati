@@ -40,11 +40,11 @@ const TOUS: readonly BuildingCode[] = [
 ];
 
 // G8L-19 re-placed every light on the stages' night paintings: the first rank each kind lights at, per building, read off
-// the content; G8L-77b moved the mythic stage from rank 10 to 9, the T12 repaint left the quarry unlit below its mythic and the ranks lot lit the mythic braziers, lanterns and crystals of the high road, the quarry and the archery range (only the campfire burned from rank 1 before; G8L-19 round 1 lit most windows from the first stage)
+// the content; G8L-77b moved the mythic stage from rank 10 to 9, the T12 repaint left the quarry unlit below its mythic and the ranks lot lit the mythic braziers, lanterns and crystals of the high road, the quarry and the archery range, and the finishing lot lit the high road's grand lantern and left the barn's open rough shelter unlit (only the campfire burned from rank 1 before; G8L-19 round 1 lit most windows from the first stage)
 const FIRST_LIT: Record<string, Record<string, number>> = {
   archery_range: { fenetre: 9, fire: 9 },
   armory: { fenetre: 1 },
-  barn: { fenetre: 1 },
+  barn: { fenetre: 2 },
   campfire: { fire: 1 },
   castle_wall: {},
   champion_arena: { fenetre: 1 },
@@ -54,7 +54,7 @@ const FIRST_LIT: Record<string, Record<string, number>> = {
   forge: { fenetre: 5, fire: 3 },
   fountain: { fenetre: 1 },
   heroes_hall: { fenetre: 3, fire: 1 },
-  high_road: { fenetre: 9, fire: 9 },
+  high_road: { fenetre: 5, fire: 9 },
   observatory: { fenetre: 1 },
   quarry: { crystal: 9, fire: 9 },
   tent: { fenetre: 3, fire: 9 },

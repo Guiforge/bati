@@ -4,9 +4,11 @@
     "anchor0": [288, 962],
     "anchor2": [325, 846],
     "gagSlot": [480, 1094],
+    "lit_grand_0": [722, 995],
     "lit_mythic_0": [387, 800],
     "lit_mythic_1": [490, 960],
     "lit_mythic_2": [588, 925],
+    "pane_grand_0": [722, 995],
     "pane_mythic_0": [387, 800]
   }
 }

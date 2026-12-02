@@ -98,8 +98,8 @@
       "what": "fosse d'un gradin et traîneau"
     },
     "grand": {
-      "box": [0.145, 0.527, 0.895, 0.951],
-      "what": "fosse à deux gradins, rampe de planches"
+      "box": [0.15, 0.447, 0.863, 0.929],
+      "what": "cabane et chèvre de levage au bord de la fosse"
     },
     "legendary": {
       "box": [0.134, 0.268, 0.491, 0.556],
@@ -164,8 +164,8 @@
       "what": "halle de bois et bannière rouge"
     },
     "grand": {
-      "box": [0.28, 0.381, 0.92, 0.764],
-      "what": "halle à toit de bardeaux, bannière"
+      "box": [0.15, 0.25, 0.9, 0.75],
+      "what": "halle aux têtes de dragon, braseros"
     },
     "mythic": {
       "box": [0.108, 0.028, 0.896, 0.754],
@@ -174,8 +174,8 @@
   },
   "farm": {
     "rough": {
-      "box": [0.231, 0.625, 0.78, 0.849],
-      "what": "ferme au toit de chaume et potager"
+      "box": [0.279, 0.616, 0.698, 0.835],
+      "what": "hutte de torchis et feu de cuisine"
     },
     "solid": {
       "box": [0.28, 0.473, 0.822, 0.837],
@@ -306,8 +306,8 @@
   },
   "barn": {
     "rough": {
-      "box": [0.306, 0.589, 0.709, 0.866],
-      "what": "grande grange de planches"
+      "box": [0.29, 0.59, 0.67, 0.825],
+      "what": "abri de paille ouvert sur une meule"
     },
     "solid": {
       "box": [0.242, 0.458, 0.817, 0.841],
@@ -332,8 +332,8 @@
       "what": "palissade et porte à barre"
     },
     "solid": {
-      "box": [0.408, 0.584, 0.708, 0.862],
-      "what": "porte de rondins sur socle de pierre"
+      "box": [0.365, 0.596, 0.769, 0.911],
+      "what": "porte de pierre à linteau"
     },
     "grand": {
       "box": [0.468, 0.49, 0.858, 0.9],
@@ -402,8 +402,8 @@
       "what": "pont de planches sur chevalets"
     },
     "grand": {
-      "box": [0.114, 0.69, 0.643, 0.928],
-      "what": "arche de pierre sur le ruisseau"
+      "box": [0.107, 0.666, 0.89, 0.98],
+      "what": "long pont de pierre à deux arches, lanterne"
     },
     "legendary": {
       "box": [0.049, 0.292, 0.2, 0.7],

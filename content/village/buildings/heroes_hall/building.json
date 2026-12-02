@@ -53,7 +53,7 @@
       "count": 1,
       "from": { "rank": 4 },
       "until": { "rank": 5 },
-      "use": "torch.post"
+      "use": "torch"
     }
   ],
   "footprint": [3, 3],
@@ -90,6 +90,7 @@
     { "at": "hand:lit_grand_0", "from": { "rank": 4 }, "kind": "window", "until": { "rank": 5 } },
     { "at": "hand:lit_grand_1", "from": { "rank": 4 }, "kind": "window", "until": { "rank": 5 } },
     { "at": "hand:lit_grand_2", "from": { "rank": 4 }, "kind": "window", "until": { "rank": 5 } },
+    { "at": "hand:lit_grand_3", "from": { "rank": 4 }, "kind": "fire", "until": { "rank": 5 } },
     { "at": "hand:lit_mythic_0", "from": { "rank": 5 }, "kind": "fire" },
     { "at": "hand:lit_mythic_1", "from": { "rank": 5 }, "kind": "window" },
     { "at": "hand:lit_mythic_2", "from": { "rank": 5 }, "kind": "window" },

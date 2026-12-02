@@ -44,6 +44,7 @@
   },
   "id": "high_road",
   "lights": [
+    { "at": "hand:lit_grand_0", "from": { "rank": 5 }, "kind": "window", "until": { "rank": 7 } },
     { "at": "hand:lit_mythic_0", "from": { "rank": 9 }, "kind": "window" },
     { "at": "hand:lit_mythic_1", "from": { "rank": 9 }, "kind": "fire" },
     { "at": "hand:lit_mythic_2", "from": { "rank": 9 }, "kind": "fire" }

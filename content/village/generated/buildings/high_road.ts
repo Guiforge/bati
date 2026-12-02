@@ -46,9 +46,11 @@ export const building: BuildingContent = {
       anchor0: [288, 962],
       anchor2: [325, 846],
       gagSlot: [480, 1094],
+      lit_grand_0: [722, 995],
       lit_mythic_0: [387, 800],
       lit_mythic_1: [490, 960],
       lit_mythic_2: [588, 925],
+      pane_grand_0: [722, 995],
       pane_mythic_0: [387, 800],
     },
   },
@@ -62,6 +64,7 @@ export const building: BuildingContent = {
     { from: { rank: 9 }, stage: "mythic" },
   ],
   lights: [
+    { at: "hand:lit_grand_0", from: { rank: 5 }, kind: "window", until: { rank: 7 } },
     { at: "hand:lit_mythic_0", from: { rank: 9 }, kind: "window" },
     { at: "hand:lit_mythic_1", from: { rank: 9 }, kind: "fire" },
     { at: "hand:lit_mythic_2", from: { rank: 9 }, kind: "fire" },
@@ -69,7 +72,7 @@ export const building: BuildingContent = {
   magic: null,
   nightSprites: [],
   opaque: {
-    grand: [12, 99, 73, 134, 112],
+    grand: [12, 95, 100, 144, 112],
     legendary: [5, 41, 78, 137, 112],
     mythic: [7, 42, 79, 137, 112],
     rough: [20, 101, 71, 131, 112],

@@ -67,7 +67,7 @@ export const building: BuildingContent = {
   magic: null,
   nightSprites: [],
   opaque: {
-    grand: [13, 75, 104, 139, 112],
+    grand: [16, 64, 97, 134, 112],
     legendary: [7, 38, 107, 138, 112],
     mythic: [6, 20, 108, 138, 112],
     rough: [11, 86, 102, 139, 112],

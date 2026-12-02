@@ -84,7 +84,7 @@ export const building: BuildingContent = {
     legendary: [28, 47, 109, 133, 112],
     mythic: [15, 19, 109, 136, 112],
     rough: [43, 91, 82, 135, 112],
-    solid: [41, 84, 87, 132, 112],
+    solid: [40, 85, 87, 132, 112],
   },
   passable: [],
   perch: false,

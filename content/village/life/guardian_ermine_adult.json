@@ -13,9 +13,9 @@
   "presence": 1,
   "sheet": {
     "id": "guardian_ermine_adult",
-    "frames": 3,
-    "fps": 1,
-    "anchor": [193.0, 397],
+    "frames": 12,
+    "fps": 6,
+    "anchor": [193.0, 424.4],
     "day": "assets/images/village/iso/creatures/guardian_ermine_adult.webp",
     "night": "assets/images/village/iso/creatures/guardian_ermine_adult.nuit.webp",
     "production": false
@@ -34,7 +34,10 @@
       "id": "watch",
       "weight": 1,
       "duration": [3000, 6000],
-      "frames": [0],
+      "frames": [
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 2, 2, 2,
+        2, 2, 3, 3, 3, 3, 3, 3, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+      ],
       "next": ["proud", "own", "prowl"],
       "opens": true,
       "rare": false,
@@ -44,7 +47,10 @@
       "id": "proud",
       "weight": 1,
       "duration": [3000, 6000],
-      "frames": [1],
+      "frames": [
+        4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 5, 5, 5, 5, 5, 5, 6, 6, 6, 6, 6, 7, 7,
+        7, 7, 7, 7, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4
+      ],
       "next": ["watch", "own"],
       "opens": true,
       "rare": false,
@@ -54,7 +60,10 @@
       "id": "own",
       "weight": 1,
       "duration": [3000, 6000],
-      "frames": [2],
+      "frames": [
+        8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 9, 9, 9, 9, 9, 10, 10, 10, 10, 10, 9,
+        9, 11, 11, 11, 11, 11, 11, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8
+      ],
       "next": ["watch", "proud", "stretch"],
       "opens": true,
       "rare": false,
@@ -74,7 +83,7 @@
       "id": "stretch",
       "weight": 1,
       "duration": [1500, 2500],
-      "frames": [2],
+      "frames": [8],
       "next": ["watch"],
       "opens": false,
       "rare": true,

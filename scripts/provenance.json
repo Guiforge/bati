@@ -6679,31 +6679,34 @@
     "model": "gpt-image-2.6-sunburst (OpenAI Images API), quality high, complexity medium",
     "provider": "OpenAI Images API",
     "derived_from": [
-      "~/.cache/bati-art-loop/iso/gardien/out/ermine4_a.png",
+      "~/.cache/bati-art-loop/iso/gardien/out/wow_ermine_adult_a_a.png",
       "~/.cache/bati-art-loop/iso/gardien/out/ermine_adult_bc_a.png",
+      "~/.cache/bati-art-loop/iso/gardien/out/anim_ermine_adult_idle_a.png",
+      "~/.cache/bati-art-loop/iso/gardien/out/anim_ermine_adult_look_a.png",
+      "~/.cache/bati-art-loop/iso/gardien/out/anim_ermine_adult_rise_a.png",
       "assets/images/village/iso/creatures/guardian_ermine_adult.webp"
     ],
-    "how": "Guardian lot (~/.cache/bati-art-loop/iso/gardien: paint.py/paint2.py/paint3.py for the first pose, paint4.py for the other two, cut.py/cut2.py/cut3.py, sheet3.py, lot2.py). Three still poses side by side, one frame each: (a) from the four-ages edit, (b) and (c) from one edit that took (a) as image 1 (the same individual, its grey, scars and cloth) and the style sheet as image 2. The model's own alpha, partial alpha snapped (60 to 230), specks under 400 px dropped; (a) sized to the map (lot2.py SIZES), (b) and (c) by the same art px per model px, all three on one feet anchor, each with a soft contact shadow leaning right like SUN.dir. The breath is the map's slow scale about the feet (life breath: true), not a frame. WebP q90 with alpha (PIL, method 6). Night: scripts/iso/famille_jour.nuit with no lights, as cat_bande.nuit.webp.",
+    "how": "Guardian wow lot (~/.cache/bati-art-loop/iso/gardien: wow2.py repaints one figure per edit from the adult pose (identity) and, for poses b and c, the stage's new pose a (regalia); strip3.py paints each animation as one strip edit of the pose tiled 3 or 4 times; take.py, build3.py, lot3.py). A strip's cells are registered on the planted feet; an idle pastes only what changed on cell 0, so the rest of the body is pixel-identical between frames. One canvas, one feet anchor, one contact shadow per pose. The model's own alpha snapped, magenta un-mixed from half-transparent paint. Played on twos at 6 fps with holds (life poses' frames). WebP q88 with alpha. Night: scripts/iso/famille_jour.nuit with no lights, as cat_bande.nuit.webp.",
     "edits": [
       {
-        "file": "~/.cache/bati-art-loop/iso/gardien/out/ermine4_a.png",
-        "sha256": "c224275ccc894afa",
-        "session": "gardien-lot",
-        "prompt": "Image 1 shows the same white ermine at four ages, from left to right. Paint four guardian white ermines again, same order, well apart in one row with clear magenta between them, each one sitting upright on its hind legs like a sentinel, three-quarter view toward the lower left, head raised, its black tail tip curled at its feet, watching quietly: a legendary guardian keeping watch, not a pet, not a mascot, nothing cute. Keep the coat colours, build and face of image 1. The four share one ground line and one scale. Left: a young ermine already alert and impressive, sleek, never a kit, about nine tenths the size of the adult. Second: the adult ermine, full grown, a thick white winter coat, the black tail tip. Third: the same animal old: a thinner, slightly yellowed coat, grey around the eyes and muzzle. Fourth: the legendary one, the largest, thick fur, a broad chest, old healed scars across the face and a dark faded pale blue-grey wool cloth knotted round its neck, worn and frayed. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no magic, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: no ground, no grass, no cast shadow, no other object.",
+        "file": "~/.cache/bati-art-loop/iso/gardien/out/wow_ermine_adult_a_a.png",
+        "sha256": "9ef54eb5b6fa1bd3",
+        "session": "gardien-wow-12",
+        "prompt": "Image 1 shows a white ermine (stoat in winter coat), the guardian animal of an isometric village game. Paint one single white ermine (stoat in winter coat) again, the same individual (its coat colours, markings, face), the same pose as image 1: sitting upright on its hind legs, head raised, black tail tip curled at its feet, at the same place, one figure only. Keep it exactly as image 1, full grown, its coat, its face, its build; only finer, crisper drawing, sharper ink lines and fur strokes, a proud strong presence. Nothing glows: no light in the eyes, no aura, no fire, no sparkle; the magic is in its majesty. Not a pet, not a mascot, nothing cute. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: no ground, no grass, no cast shadow, no other object.",
         "tokens": {
-          "input_tokens": 2997,
+          "input_tokens": 2929,
           "input_tokens_details": {
             "image_tokens": 2560,
-            "text_tokens": 437
+            "text_tokens": 369
           },
           "output_tokens": 1372,
           "output_tokens_details": {
             "image_tokens": 1372,
             "text_tokens": 0
           },
-          "total_tokens": 4369
+          "total_tokens": 4301
         },
-        "cost": 0.0639
+        "cost": 0.0635
       },
       {
         "file": "~/.cache/bati-art-loop/iso/gardien/out/ermine_adult_bc_a.png",
@@ -6724,6 +6727,66 @@
           "total_tokens": 3807
         },
         "cost": 0.0595
+      },
+      {
+        "file": "~/.cache/bati-art-loop/iso/gardien/out/anim_ermine_adult_idle_a.png",
+        "sha256": "af4c5e9bd0d08046",
+        "session": "gardien-wow-16",
+        "prompt": "Image 1 is an animation strip for a game: 4 frames side by side of one white ermine, a legendary guardian, each frame in its own equal column. Repaint the strip as the frames of one smooth animation of this same individual: exactly its coat colours, markings, face, build, size, age, grey hairs, scars, and every cord, charm, collar, crest shield, mantle, flower and bird image 1 has (and nothing it lacks), the same ink outline and brush finish, the same light from the upper left. Every figure stays in its own column, at the same place and the same scale as in image 1, its feet on the same ground line. The body, the hind legs and everything on the body stay exactly as in image 1; only the head and the tail tip move. Frame 1 (left): exactly as image 1. Frame 2: the head turned toward the viewer's left, ears forward. Frame 3: the head turned toward the viewer's right, the black tail tip flicked up. Frame 4: the head turned toward the viewer, looking at us, whiskers forward. Calm and proud, not cute, not a cartoon, no motion lines. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: no ground, no grass, no cast shadow, no other object.",
+        "tokens": {
+          "input_tokens": 2983,
+          "input_tokens_details": {
+            "image_tokens": 2524,
+            "text_tokens": 459
+          },
+          "output_tokens": 2065,
+          "output_tokens_details": {
+            "image_tokens": 2065,
+            "text_tokens": 0
+          },
+          "total_tokens": 5048
+        },
+        "cost": 0.0845
+      },
+      {
+        "file": "~/.cache/bati-art-loop/iso/gardien/out/anim_ermine_adult_look_a.png",
+        "sha256": "b083bc0da68b0bfc",
+        "session": "gardien-wow-26",
+        "prompt": "Image 1 is an animation strip for a game: 4 frames side by side of one white ermine, a legendary guardian, each frame in its own equal column. Repaint the strip as the frames of one smooth animation of this same individual: exactly its coat colours, markings, face, build, size, age, grey hairs, scars, and every cord, charm, collar, crest shield, mantle, flower and bird image 1 has (and nothing it lacks), the same ink outline and brush finish, the same light from the upper left. Every figure stays in its own column, at the same place and the same scale as in image 1, its feet on the same ground line. The legs, the body and everything on the body stay exactly as in image 1; only the head and neck move. Frame 1 (left): exactly as image 1. Frame 2: the head lowered, sniffing the ground. Frame 3: the head raised high, looking toward the viewer's left. Frame 4: the head raised high, looking toward the viewer, ears forward. Calm and proud, not cute, not a cartoon, no motion lines. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: no ground, no grass, no cast shadow, no other object.",
+        "tokens": {
+          "input_tokens": 2910,
+          "input_tokens_details": {
+            "image_tokens": 2464,
+            "text_tokens": 446
+          },
+          "output_tokens": 1054,
+          "output_tokens_details": {
+            "image_tokens": 1054,
+            "text_tokens": 0
+          },
+          "total_tokens": 3964
+        },
+        "cost": 0.0536
+      },
+      {
+        "file": "~/.cache/bati-art-loop/iso/gardien/out/anim_ermine_adult_rise_a.png",
+        "sha256": "3826cade969b15e9",
+        "session": "gardien-wow-26",
+        "prompt": "Image 1 is an animation strip for a game: 4 frames side by side of one white ermine, a legendary guardian, each frame in its own equal column. Repaint the strip as the frames of one smooth animation of this same individual: exactly its coat colours, markings, face, build, size, age, grey hairs, scars, and every cord, charm, collar, crest shield, mantle, flower and bird image 1 has (and nothing it lacks), the same ink outline and brush finish, the same light from the upper left. Every figure stays in its own column, at the same place and the same scale as in image 1, its feet on the same ground line. The hind feet and the tail stay planted exactly as in image 1. Frame 1 (left): exactly as image 1. Frame 2: stretching up even taller on its hind legs, head turned toward the viewer's left. Frame 3: as tall, head turned toward the viewer's right. Frame 4: dropping a little lower, head toward the viewer, forepaws tucked to its chest. Calm and proud, not cute, not a cartoon, no motion lines. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: no ground, no grass, no cast shadow, no other object.",
+        "tokens": {
+          "input_tokens": 2972,
+          "input_tokens_details": {
+            "image_tokens": 2524,
+            "text_tokens": 448
+          },
+          "output_tokens": 2065,
+          "output_tokens_details": {
+            "image_tokens": 2065,
+            "text_tokens": 0
+          },
+          "total_tokens": 5037
+        },
+        "cost": 0.0844
       }
     ],
     "cost": 0,
@@ -6734,30 +6797,33 @@
     "model": "gpt-image-2.6-sunburst (OpenAI Images API), quality high, complexity medium",
     "provider": "OpenAI Images API",
     "derived_from": [
-      "~/.cache/bati-art-loop/iso/gardien/out/ermine4_a.png",
-      "~/.cache/bati-art-loop/iso/gardien/out/ermine_adult_bc_a.png"
+      "~/.cache/bati-art-loop/iso/gardien/out/wow_ermine_adult_a_a.png",
+      "~/.cache/bati-art-loop/iso/gardien/out/ermine_adult_bc_a.png",
+      "~/.cache/bati-art-loop/iso/gardien/out/anim_ermine_adult_idle_a.png",
+      "~/.cache/bati-art-loop/iso/gardien/out/anim_ermine_adult_look_a.png",
+      "~/.cache/bati-art-loop/iso/gardien/out/anim_ermine_adult_rise_a.png"
     ],
-    "how": "Guardian lot (~/.cache/bati-art-loop/iso/gardien: paint.py/paint2.py/paint3.py for the first pose, paint4.py for the other two, cut.py/cut2.py/cut3.py, sheet3.py, lot2.py). Three still poses side by side, one frame each: (a) from the four-ages edit, (b) and (c) from one edit that took (a) as image 1 (the same individual, its grey, scars and cloth) and the style sheet as image 2. The model's own alpha, partial alpha snapped (60 to 230), specks under 400 px dropped; (a) sized to the map (lot2.py SIZES), (b) and (c) by the same art px per model px, all three on one feet anchor, each with a soft contact shadow leaning right like SUN.dir. The breath is the map's slow scale about the feet (life breath: true), not a frame. WebP q90 with alpha (PIL, method 6).",
+    "how": "Guardian wow lot (~/.cache/bati-art-loop/iso/gardien: wow2.py repaints one figure per edit from the adult pose (identity) and, for poses b and c, the stage's new pose a (regalia); strip3.py paints each animation as one strip edit of the pose tiled 3 or 4 times; take.py, build3.py, lot3.py). A strip's cells are registered on the planted feet; an idle pastes only what changed on cell 0, so the rest of the body is pixel-identical between frames. One canvas, one feet anchor, one contact shadow per pose. The model's own alpha snapped, magenta un-mixed from half-transparent paint. Played on twos at 6 fps with holds (life poses' frames). WebP q88 with alpha.",
     "edits": [
       {
-        "file": "~/.cache/bati-art-loop/iso/gardien/out/ermine4_a.png",
-        "sha256": "c224275ccc894afa",
-        "session": "gardien-lot",
-        "prompt": "Image 1 shows the same white ermine at four ages, from left to right. Paint four guardian white ermines again, same order, well apart in one row with clear magenta between them, each one sitting upright on its hind legs like a sentinel, three-quarter view toward the lower left, head raised, its black tail tip curled at its feet, watching quietly: a legendary guardian keeping watch, not a pet, not a mascot, nothing cute. Keep the coat colours, build and face of image 1. The four share one ground line and one scale. Left: a young ermine already alert and impressive, sleek, never a kit, about nine tenths the size of the adult. Second: the adult ermine, full grown, a thick white winter coat, the black tail tip. Third: the same animal old: a thinner, slightly yellowed coat, grey around the eyes and muzzle. Fourth: the legendary one, the largest, thick fur, a broad chest, old healed scars across the face and a dark faded pale blue-grey wool cloth knotted round its neck, worn and frayed. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no magic, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: no ground, no grass, no cast shadow, no other object.",
+        "file": "~/.cache/bati-art-loop/iso/gardien/out/wow_ermine_adult_a_a.png",
+        "sha256": "9ef54eb5b6fa1bd3",
+        "session": "gardien-wow-12",
+        "prompt": "Image 1 shows a white ermine (stoat in winter coat), the guardian animal of an isometric village game. Paint one single white ermine (stoat in winter coat) again, the same individual (its coat colours, markings, face), the same pose as image 1: sitting upright on its hind legs, head raised, black tail tip curled at its feet, at the same place, one figure only. Keep it exactly as image 1, full grown, its coat, its face, its build; only finer, crisper drawing, sharper ink lines and fur strokes, a proud strong presence. Nothing glows: no light in the eyes, no aura, no fire, no sparkle; the magic is in its majesty. Not a pet, not a mascot, nothing cute. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: no ground, no grass, no cast shadow, no other object.",
         "tokens": {
-          "input_tokens": 2997,
+          "input_tokens": 2929,
           "input_tokens_details": {
             "image_tokens": 2560,
-            "text_tokens": 437
+            "text_tokens": 369
           },
           "output_tokens": 1372,
           "output_tokens_details": {
             "image_tokens": 1372,
             "text_tokens": 0
           },
-          "total_tokens": 4369
+          "total_tokens": 4301
         },
-        "cost": 0.0639
+        "cost": 0.0635
       },
       {
         "file": "~/.cache/bati-art-loop/iso/gardien/out/ermine_adult_bc_a.png",
@@ -6778,9 +6844,69 @@
           "total_tokens": 3807
         },
         "cost": 0.0595
+      },
+      {
+        "file": "~/.cache/bati-art-loop/iso/gardien/out/anim_ermine_adult_idle_a.png",
+        "sha256": "af4c5e9bd0d08046",
+        "session": "gardien-wow-16",
+        "prompt": "Image 1 is an animation strip for a game: 4 frames side by side of one white ermine, a legendary guardian, each frame in its own equal column. Repaint the strip as the frames of one smooth animation of this same individual: exactly its coat colours, markings, face, build, size, age, grey hairs, scars, and every cord, charm, collar, crest shield, mantle, flower and bird image 1 has (and nothing it lacks), the same ink outline and brush finish, the same light from the upper left. Every figure stays in its own column, at the same place and the same scale as in image 1, its feet on the same ground line. The body, the hind legs and everything on the body stay exactly as in image 1; only the head and the tail tip move. Frame 1 (left): exactly as image 1. Frame 2: the head turned toward the viewer's left, ears forward. Frame 3: the head turned toward the viewer's right, the black tail tip flicked up. Frame 4: the head turned toward the viewer, looking at us, whiskers forward. Calm and proud, not cute, not a cartoon, no motion lines. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: no ground, no grass, no cast shadow, no other object.",
+        "tokens": {
+          "input_tokens": 2983,
+          "input_tokens_details": {
+            "image_tokens": 2524,
+            "text_tokens": 459
+          },
+          "output_tokens": 2065,
+          "output_tokens_details": {
+            "image_tokens": 2065,
+            "text_tokens": 0
+          },
+          "total_tokens": 5048
+        },
+        "cost": 0.0845
+      },
+      {
+        "file": "~/.cache/bati-art-loop/iso/gardien/out/anim_ermine_adult_look_a.png",
+        "sha256": "b083bc0da68b0bfc",
+        "session": "gardien-wow-26",
+        "prompt": "Image 1 is an animation strip for a game: 4 frames side by side of one white ermine, a legendary guardian, each frame in its own equal column. Repaint the strip as the frames of one smooth animation of this same individual: exactly its coat colours, markings, face, build, size, age, grey hairs, scars, and every cord, charm, collar, crest shield, mantle, flower and bird image 1 has (and nothing it lacks), the same ink outline and brush finish, the same light from the upper left. Every figure stays in its own column, at the same place and the same scale as in image 1, its feet on the same ground line. The legs, the body and everything on the body stay exactly as in image 1; only the head and neck move. Frame 1 (left): exactly as image 1. Frame 2: the head lowered, sniffing the ground. Frame 3: the head raised high, looking toward the viewer's left. Frame 4: the head raised high, looking toward the viewer, ears forward. Calm and proud, not cute, not a cartoon, no motion lines. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: no ground, no grass, no cast shadow, no other object.",
+        "tokens": {
+          "input_tokens": 2910,
+          "input_tokens_details": {
+            "image_tokens": 2464,
+            "text_tokens": 446
+          },
+          "output_tokens": 1054,
+          "output_tokens_details": {
+            "image_tokens": 1054,
+            "text_tokens": 0
+          },
+          "total_tokens": 3964
+        },
+        "cost": 0.0536
+      },
+      {
+        "file": "~/.cache/bati-art-loop/iso/gardien/out/anim_ermine_adult_rise_a.png",
+        "sha256": "3826cade969b15e9",
+        "session": "gardien-wow-26",
+        "prompt": "Image 1 is an animation strip for a game: 4 frames side by side of one white ermine, a legendary guardian, each frame in its own equal column. Repaint the strip as the frames of one smooth animation of this same individual: exactly its coat colours, markings, face, build, size, age, grey hairs, scars, and every cord, charm, collar, crest shield, mantle, flower and bird image 1 has (and nothing it lacks), the same ink outline and brush finish, the same light from the upper left. Every figure stays in its own column, at the same place and the same scale as in image 1, its feet on the same ground line. The hind feet and the tail stay planted exactly as in image 1. Frame 1 (left): exactly as image 1. Frame 2: stretching up even taller on its hind legs, head turned toward the viewer's left. Frame 3: as tall, head turned toward the viewer's right. Frame 4: dropping a little lower, head toward the viewer, forepaws tucked to its chest. Calm and proud, not cute, not a cartoon, no motion lines. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: no ground, no grass, no cast shadow, no other object.",
+        "tokens": {
+          "input_tokens": 2972,
+          "input_tokens_details": {
+            "image_tokens": 2524,
+            "text_tokens": 448
+          },
+          "output_tokens": 2065,
+          "output_tokens_details": {
+            "image_tokens": 2065,
+            "text_tokens": 0
+          },
+          "total_tokens": 5037
+        },
+        "cost": 0.0844
       }
     ],
-    "cost": 0.1234,
+    "cost": 0.3455,
     "date": "2026-12-02",
     "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0"
   },
@@ -6788,51 +6914,135 @@
     "model": "gpt-image-2.6-sunburst (OpenAI Images API), quality high, complexity medium",
     "provider": "OpenAI Images API",
     "derived_from": [
-      "~/.cache/bati-art-loop/iso/gardien/out/ermine4_a.png",
-      "~/.cache/bati-art-loop/iso/gardien/out/ermine_legendary_bc_a.png",
+      "~/.cache/bati-art-loop/iso/gardien/out/wow_ermine_legendary_a_a.png",
+      "~/.cache/bati-art-loop/iso/gardien/out/wow_ermine_legendary_b_a.png",
+      "~/.cache/bati-art-loop/iso/gardien/out/wow_ermine_legendary_c_a.png",
+      "~/.cache/bati-art-loop/iso/gardien/out/anim_ermine_legendary_idle_a.png",
+      "~/.cache/bati-art-loop/iso/gardien/out/anim_ermine_legendary_look_a.png",
+      "~/.cache/bati-art-loop/iso/gardien/out/anim_ermine_legendary_rise_a.png",
       "assets/images/village/iso/creatures/guardian_ermine_legendary.webp"
     ],
-    "how": "Guardian lot (~/.cache/bati-art-loop/iso/gardien: paint.py/paint2.py/paint3.py for the first pose, paint4.py for the other two, cut.py/cut2.py/cut3.py, sheet3.py, lot2.py). Three still poses side by side, one frame each: (a) from the four-ages edit, (b) and (c) from one edit that took (a) as image 1 (the same individual, its grey, scars and cloth) and the style sheet as image 2. The model's own alpha, partial alpha snapped (60 to 230), specks under 400 px dropped; (a) sized to the map (lot2.py SIZES), (b) and (c) by the same art px per model px, all three on one feet anchor, each with a soft contact shadow leaning right like SUN.dir. The breath is the map's slow scale about the feet (life breath: true), not a frame. WebP q90 with alpha (PIL, method 6). Night: scripts/iso/famille_jour.nuit with no lights, as cat_bande.nuit.webp.",
+    "how": "Guardian wow lot (~/.cache/bati-art-loop/iso/gardien: wow2.py repaints one figure per edit from the adult pose (identity) and, for poses b and c, the stage's new pose a (regalia); strip3.py paints each animation as one strip edit of the pose tiled 3 or 4 times; take.py, build3.py, lot3.py). A strip's cells are registered on the planted feet; an idle pastes only what changed on cell 0, so the rest of the body is pixel-identical between frames. One canvas, one feet anchor, one contact shadow per pose. The model's own alpha snapped, magenta un-mixed from half-transparent paint. Played on twos at 6 fps with holds (life poses' frames). WebP q88 with alpha. Night: scripts/iso/famille_jour.nuit with no lights, as cat_bande.nuit.webp.",
     "edits": [
       {
-        "file": "~/.cache/bati-art-loop/iso/gardien/out/ermine4_a.png",
-        "sha256": "c224275ccc894afa",
-        "session": "gardien-lot",
-        "prompt": "Image 1 shows the same white ermine at four ages, from left to right. Paint four guardian white ermines again, same order, well apart in one row with clear magenta between them, each one sitting upright on its hind legs like a sentinel, three-quarter view toward the lower left, head raised, its black tail tip curled at its feet, watching quietly: a legendary guardian keeping watch, not a pet, not a mascot, nothing cute. Keep the coat colours, build and face of image 1. The four share one ground line and one scale. Left: a young ermine already alert and impressive, sleek, never a kit, about nine tenths the size of the adult. Second: the adult ermine, full grown, a thick white winter coat, the black tail tip. Third: the same animal old: a thinner, slightly yellowed coat, grey around the eyes and muzzle. Fourth: the legendary one, the largest, thick fur, a broad chest, old healed scars across the face and a dark faded pale blue-grey wool cloth knotted round its neck, worn and frayed. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no magic, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: no ground, no grass, no cast shadow, no other object.",
+        "file": "~/.cache/bati-art-loop/iso/gardien/out/wow_ermine_legendary_a_a.png",
+        "sha256": "462378ea78a47e9a",
+        "session": "gardien-wow-12",
+        "prompt": "Image 1 shows a white ermine (stoat in winter coat), the guardian animal of an isometric village game. Paint one single white ermine (stoat in winter coat) again, the same individual (its coat colours, markings, face), the same pose as image 1: sitting upright on its hind legs, head raised, black tail tip curled at its feet, at the same place, one figure only. It is the legendary guardian, a creature of legend, larger than life and majestic: a thick ivory winter coat gone silver at the muzzle, a long luxuriant tail with its black tip, old scars across the face; a worked leather and bronze collar round its neck bearing a small heraldic crest shield; a mantle of faded pale blue-grey and old gold cloth with a woven border, draped over its shoulders like a little cloak; a thin gold band round its tail; small wild flowers and moss springing on the ground right at its paws; two small blue butterflies near its head. Regal, ancient, proud, a beast from a saga. Nothing glows: no light in the eyes, no aura, no fire, no sparkle; the magic is in its majesty. Not a pet, not a mascot, nothing cute. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: nothing round it but the moss and flowers at its feet, no cast shadow, no other object.",
         "tokens": {
-          "input_tokens": 2997,
+          "input_tokens": 3026,
           "input_tokens_details": {
             "image_tokens": 2560,
-            "text_tokens": 437
+            "text_tokens": 466
           },
           "output_tokens": 1372,
           "output_tokens_details": {
             "image_tokens": 1372,
             "text_tokens": 0
           },
-          "total_tokens": 4369
+          "total_tokens": 4398
         },
-        "cost": 0.0639
+        "cost": 0.064
       },
       {
-        "file": "~/.cache/bati-art-loop/iso/gardien/out/ermine_legendary_bc_a.png",
-        "sha256": "dc855dcad4c29390",
-        "session": "gardien-lot",
-        "prompt": "Image 1 shows one white ermine, a legendary guardian of an isometric village game. Paint this very same animal again twice, side by side, well apart, with clear magenta between them: the same individual, with exactly its coat colours, markings, build, age, grey hairs, scars and the cloth round its neck if image 1 has them (and none if image 1 has none), the same size and the same finish as image 1. Left: standing on all four paws, body long and low, head high, alert, looking far over the village. Right: standing straight up on its hind legs, as tall as it can, forepaws tucked against its chest, head high, watching like a sentinel. Proud and calm, not a pet, not a mascot, nothing cute. Each figure about as large as the one in image 1. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no magic, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: no ground, no grass, no cast shadow, no other object.",
+        "file": "~/.cache/bati-art-loop/iso/gardien/out/wow_ermine_legendary_b_a.png",
+        "sha256": "770d4c3eebc8c43d",
+        "session": "gardien-wow-14",
+        "prompt": "Image 1 shows a white ermine (stoat in winter coat), the guardian animal of an isometric village game. Paint one single white ermine (stoat in winter coat) again, the same individual (its coat colours, markings, face), the same pose as image 1: standing on all four paws, body long and low, head high, alert, at the same place, one figure only. It is the legendary guardian, a creature of legend, larger than life and majestic: a thick ivory winter coat gone silver at the muzzle, a long luxuriant tail with its black tip, old scars across the face; a worked leather and bronze collar round its neck bearing a small heraldic crest shield; a mantle of faded pale blue-grey and old gold cloth with a woven border, draped over its shoulders like a little cloak; a thin gold band round its tail; small wild flowers and moss springing on the ground right at its paws; two small blue butterflies near its head. Regal, ancient, proud, a beast from a saga. Image 3 shows this very animal at this age in another pose: copy from it exactly its colours, grey, scars, cords, charms, collar, crest shield, mantle and any bird or butterflies, so the two match. Nothing glows: no light in the eyes, no aura, no fire, no sparkle; the magic is in its majesty. Not a pet, not a mascot, nothing cute. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: nothing round it but the moss and flowers at its feet, no cast shadow, no other object.",
         "tokens": {
-          "input_tokens": 2435,
+          "input_tokens": 4104,
           "input_tokens_details": {
-            "image_tokens": 2048,
-            "text_tokens": 387
+            "image_tokens": 3584,
+            "text_tokens": 520
           },
           "output_tokens": 1372,
           "output_tokens_details": {
             "image_tokens": 1372,
             "text_tokens": 0
           },
-          "total_tokens": 3807
+          "total_tokens": 5476
         },
-        "cost": 0.0595
+        "cost": 0.0725
+      },
+      {
+        "file": "~/.cache/bati-art-loop/iso/gardien/out/wow_ermine_legendary_c_a.png",
+        "sha256": "5ea8dd8b13ea63c1",
+        "session": "gardien-wow-14",
+        "prompt": "Image 1 shows a white ermine (stoat in winter coat), the guardian animal of an isometric village game. Paint one single white ermine (stoat in winter coat) again, the same individual (its coat colours, markings, face), the same pose as image 1: standing straight up on its hind legs, forepaws tucked to its chest, head high, at the same place, one figure only. It is the legendary guardian, a creature of legend, larger than life and majestic: a thick ivory winter coat gone silver at the muzzle, a long luxuriant tail with its black tip, old scars across the face; a worked leather and bronze collar round its neck bearing a small heraldic crest shield; a mantle of faded pale blue-grey and old gold cloth with a woven border, draped over its shoulders like a little cloak; a thin gold band round its tail; small wild flowers and moss springing on the ground right at its paws; two small blue butterflies near its head. Regal, ancient, proud, a beast from a saga. Image 3 shows this very animal at this age in another pose: copy from it exactly its colours, grey, scars, cords, charms, collar, crest shield, mantle and any bird or butterflies, so the two match. Nothing glows: no light in the eyes, no aura, no fire, no sparkle; the magic is in its majesty. Not a pet, not a mascot, nothing cute. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: nothing round it but the moss and flowers at its feet, no cast shadow, no other object.",
+        "tokens": {
+          "input_tokens": 4107,
+          "input_tokens_details": {
+            "image_tokens": 3584,
+            "text_tokens": 523
+          },
+          "output_tokens": 1372,
+          "output_tokens_details": {
+            "image_tokens": 1372,
+            "text_tokens": 0
+          },
+          "total_tokens": 5479
+        },
+        "cost": 0.0725
+      },
+      {
+        "file": "~/.cache/bati-art-loop/iso/gardien/out/anim_ermine_legendary_idle_a.png",
+        "sha256": "8f698d2e4bc07a1c",
+        "session": "gardien-wow-16",
+        "prompt": "Image 1 is an animation strip for a game: 4 frames side by side of one white ermine, a legendary guardian, each frame in its own equal column. Repaint the strip as the frames of one smooth animation of this same individual: exactly its coat colours, markings, face, build, size, age, grey hairs, scars, and every cord, charm, collar, crest shield, mantle, flower and bird image 1 has (and nothing it lacks), the same ink outline and brush finish, the same light from the upper left. Every figure stays in its own column, at the same place and the same scale as in image 1, its feet on the same ground line. The body, the hind legs and everything on the body stay exactly as in image 1; only the head and the tail tip move. Frame 1 (left): exactly as image 1. Frame 2: the head turned toward the viewer's left, ears forward. Frame 3: the head turned toward the viewer's right, the black tail tip flicked up. Frame 4: the head turned toward the viewer, looking at us, whiskers forward. Calm and proud, not cute, not a cartoon, no motion lines. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: no ground, no grass, no cast shadow, no other object.",
+        "tokens": {
+          "input_tokens": 2983,
+          "input_tokens_details": {
+            "image_tokens": 2524,
+            "text_tokens": 459
+          },
+          "output_tokens": 2065,
+          "output_tokens_details": {
+            "image_tokens": 2065,
+            "text_tokens": 0
+          },
+          "total_tokens": 5048
+        },
+        "cost": 0.0845
+      },
+      {
+        "file": "~/.cache/bati-art-loop/iso/gardien/out/anim_ermine_legendary_look_a.png",
+        "sha256": "74c1ba555a257262",
+        "session": "gardien-wow-26",
+        "prompt": "Image 1 is an animation strip for a game: 4 frames side by side of one white ermine, a legendary guardian, each frame in its own equal column. Repaint the strip as the frames of one smooth animation of this same individual: exactly its coat colours, markings, face, build, size, age, grey hairs, scars, and every cord, charm, collar, crest shield, mantle, flower and bird image 1 has (and nothing it lacks), the same ink outline and brush finish, the same light from the upper left. Every figure stays in its own column, at the same place and the same scale as in image 1, its feet on the same ground line. The legs, the body and everything on the body stay exactly as in image 1; only the head and neck move. Frame 1 (left): exactly as image 1. Frame 2: the head lowered, sniffing the ground. Frame 3: the head raised high, looking toward the viewer's left. Frame 4: the head raised high, looking toward the viewer, ears forward. Calm and proud, not cute, not a cartoon, no motion lines. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: no ground, no grass, no cast shadow, no other object.",
+        "tokens": {
+          "input_tokens": 2910,
+          "input_tokens_details": {
+            "image_tokens": 2464,
+            "text_tokens": 446
+          },
+          "output_tokens": 1054,
+          "output_tokens_details": {
+            "image_tokens": 1054,
+            "text_tokens": 0
+          },
+          "total_tokens": 3964
+        },
+        "cost": 0.0536
+      },
+      {
+        "file": "~/.cache/bati-art-loop/iso/gardien/out/anim_ermine_legendary_rise_a.png",
+        "sha256": "b9b7b1ab3a88778e",
+        "session": "gardien-wow-26",
+        "prompt": "Image 1 is an animation strip for a game: 4 frames side by side of one white ermine, a legendary guardian, each frame in its own equal column. Repaint the strip as the frames of one smooth animation of this same individual: exactly its coat colours, markings, face, build, size, age, grey hairs, scars, and every cord, charm, collar, crest shield, mantle, flower and bird image 1 has (and nothing it lacks), the same ink outline and brush finish, the same light from the upper left. Every figure stays in its own column, at the same place and the same scale as in image 1, its feet on the same ground line. The hind feet and the tail stay planted exactly as in image 1. Frame 1 (left): exactly as image 1. Frame 2: stretching up even taller on its hind legs, head turned toward the viewer's left. Frame 3: as tall, head turned toward the viewer's right. Frame 4: dropping a little lower, head toward the viewer, forepaws tucked to its chest. Calm and proud, not cute, not a cartoon, no motion lines. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: no ground, no grass, no cast shadow, no other object.",
+        "tokens": {
+          "input_tokens": 2972,
+          "input_tokens_details": {
+            "image_tokens": 2524,
+            "text_tokens": 448
+          },
+          "output_tokens": 2065,
+          "output_tokens_details": {
+            "image_tokens": 2065,
+            "text_tokens": 0
+          },
+          "total_tokens": 5037
+        },
+        "cost": 0.0844
       }
     ],
     "cost": 0,
@@ -6843,53 +7053,137 @@
     "model": "gpt-image-2.6-sunburst (OpenAI Images API), quality high, complexity medium",
     "provider": "OpenAI Images API",
     "derived_from": [
-      "~/.cache/bati-art-loop/iso/gardien/out/ermine4_a.png",
-      "~/.cache/bati-art-loop/iso/gardien/out/ermine_legendary_bc_a.png"
+      "~/.cache/bati-art-loop/iso/gardien/out/wow_ermine_legendary_a_a.png",
+      "~/.cache/bati-art-loop/iso/gardien/out/wow_ermine_legendary_b_a.png",
+      "~/.cache/bati-art-loop/iso/gardien/out/wow_ermine_legendary_c_a.png",
+      "~/.cache/bati-art-loop/iso/gardien/out/anim_ermine_legendary_idle_a.png",
+      "~/.cache/bati-art-loop/iso/gardien/out/anim_ermine_legendary_look_a.png",
+      "~/.cache/bati-art-loop/iso/gardien/out/anim_ermine_legendary_rise_a.png"
     ],
-    "how": "Guardian lot (~/.cache/bati-art-loop/iso/gardien: paint.py/paint2.py/paint3.py for the first pose, paint4.py for the other two, cut.py/cut2.py/cut3.py, sheet3.py, lot2.py). Three still poses side by side, one frame each: (a) from the four-ages edit, (b) and (c) from one edit that took (a) as image 1 (the same individual, its grey, scars and cloth) and the style sheet as image 2. The model's own alpha, partial alpha snapped (60 to 230), specks under 400 px dropped; (a) sized to the map (lot2.py SIZES), (b) and (c) by the same art px per model px, all three on one feet anchor, each with a soft contact shadow leaning right like SUN.dir. The breath is the map's slow scale about the feet (life breath: true), not a frame. WebP q90 with alpha (PIL, method 6).",
+    "how": "Guardian wow lot (~/.cache/bati-art-loop/iso/gardien: wow2.py repaints one figure per edit from the adult pose (identity) and, for poses b and c, the stage's new pose a (regalia); strip3.py paints each animation as one strip edit of the pose tiled 3 or 4 times; take.py, build3.py, lot3.py). A strip's cells are registered on the planted feet; an idle pastes only what changed on cell 0, so the rest of the body is pixel-identical between frames. One canvas, one feet anchor, one contact shadow per pose. The model's own alpha snapped, magenta un-mixed from half-transparent paint. Played on twos at 6 fps with holds (life poses' frames). WebP q88 with alpha.",
     "edits": [
       {
-        "file": "~/.cache/bati-art-loop/iso/gardien/out/ermine4_a.png",
-        "sha256": "c224275ccc894afa",
-        "session": "gardien-lot",
-        "prompt": "Image 1 shows the same white ermine at four ages, from left to right. Paint four guardian white ermines again, same order, well apart in one row with clear magenta between them, each one sitting upright on its hind legs like a sentinel, three-quarter view toward the lower left, head raised, its black tail tip curled at its feet, watching quietly: a legendary guardian keeping watch, not a pet, not a mascot, nothing cute. Keep the coat colours, build and face of image 1. The four share one ground line and one scale. Left: a young ermine already alert and impressive, sleek, never a kit, about nine tenths the size of the adult. Second: the adult ermine, full grown, a thick white winter coat, the black tail tip. Third: the same animal old: a thinner, slightly yellowed coat, grey around the eyes and muzzle. Fourth: the legendary one, the largest, thick fur, a broad chest, old healed scars across the face and a dark faded pale blue-grey wool cloth knotted round its neck, worn and frayed. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no magic, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: no ground, no grass, no cast shadow, no other object.",
+        "file": "~/.cache/bati-art-loop/iso/gardien/out/wow_ermine_legendary_a_a.png",
+        "sha256": "462378ea78a47e9a",
+        "session": "gardien-wow-12",
+        "prompt": "Image 1 shows a white ermine (stoat in winter coat), the guardian animal of an isometric village game. Paint one single white ermine (stoat in winter coat) again, the same individual (its coat colours, markings, face), the same pose as image 1: sitting upright on its hind legs, head raised, black tail tip curled at its feet, at the same place, one figure only. It is the legendary guardian, a creature of legend, larger than life and majestic: a thick ivory winter coat gone silver at the muzzle, a long luxuriant tail with its black tip, old scars across the face; a worked leather and bronze collar round its neck bearing a small heraldic crest shield; a mantle of faded pale blue-grey and old gold cloth with a woven border, draped over its shoulders like a little cloak; a thin gold band round its tail; small wild flowers and moss springing on the ground right at its paws; two small blue butterflies near its head. Regal, ancient, proud, a beast from a saga. Nothing glows: no light in the eyes, no aura, no fire, no sparkle; the magic is in its majesty. Not a pet, not a mascot, nothing cute. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: nothing round it but the moss and flowers at its feet, no cast shadow, no other object.",
         "tokens": {
-          "input_tokens": 2997,
+          "input_tokens": 3026,
           "input_tokens_details": {
             "image_tokens": 2560,
-            "text_tokens": 437
+            "text_tokens": 466
           },
           "output_tokens": 1372,
           "output_tokens_details": {
             "image_tokens": 1372,
             "text_tokens": 0
           },
-          "total_tokens": 4369
+          "total_tokens": 4398
         },
-        "cost": 0.0639
+        "cost": 0.064
       },
       {
-        "file": "~/.cache/bati-art-loop/iso/gardien/out/ermine_legendary_bc_a.png",
-        "sha256": "dc855dcad4c29390",
-        "session": "gardien-lot",
-        "prompt": "Image 1 shows one white ermine, a legendary guardian of an isometric village game. Paint this very same animal again twice, side by side, well apart, with clear magenta between them: the same individual, with exactly its coat colours, markings, build, age, grey hairs, scars and the cloth round its neck if image 1 has them (and none if image 1 has none), the same size and the same finish as image 1. Left: standing on all four paws, body long and low, head high, alert, looking far over the village. Right: standing straight up on its hind legs, as tall as it can, forepaws tucked against its chest, head high, watching like a sentinel. Proud and calm, not a pet, not a mascot, nothing cute. Each figure about as large as the one in image 1. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no magic, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: no ground, no grass, no cast shadow, no other object.",
+        "file": "~/.cache/bati-art-loop/iso/gardien/out/wow_ermine_legendary_b_a.png",
+        "sha256": "770d4c3eebc8c43d",
+        "session": "gardien-wow-14",
+        "prompt": "Image 1 shows a white ermine (stoat in winter coat), the guardian animal of an isometric village game. Paint one single white ermine (stoat in winter coat) again, the same individual (its coat colours, markings, face), the same pose as image 1: standing on all four paws, body long and low, head high, alert, at the same place, one figure only. It is the legendary guardian, a creature of legend, larger than life and majestic: a thick ivory winter coat gone silver at the muzzle, a long luxuriant tail with its black tip, old scars across the face; a worked leather and bronze collar round its neck bearing a small heraldic crest shield; a mantle of faded pale blue-grey and old gold cloth with a woven border, draped over its shoulders like a little cloak; a thin gold band round its tail; small wild flowers and moss springing on the ground right at its paws; two small blue butterflies near its head. Regal, ancient, proud, a beast from a saga. Image 3 shows this very animal at this age in another pose: copy from it exactly its colours, grey, scars, cords, charms, collar, crest shield, mantle and any bird or butterflies, so the two match. Nothing glows: no light in the eyes, no aura, no fire, no sparkle; the magic is in its majesty. Not a pet, not a mascot, nothing cute. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: nothing round it but the moss and flowers at its feet, no cast shadow, no other object.",
         "tokens": {
-          "input_tokens": 2435,
+          "input_tokens": 4104,
           "input_tokens_details": {
-            "image_tokens": 2048,
-            "text_tokens": 387
+            "image_tokens": 3584,
+            "text_tokens": 520
           },
           "output_tokens": 1372,
           "output_tokens_details": {
             "image_tokens": 1372,
             "text_tokens": 0
           },
-          "total_tokens": 3807
+          "total_tokens": 5476
         },
-        "cost": 0.0595
+        "cost": 0.0725
+      },
+      {
+        "file": "~/.cache/bati-art-loop/iso/gardien/out/wow_ermine_legendary_c_a.png",
+        "sha256": "5ea8dd8b13ea63c1",
+        "session": "gardien-wow-14",
+        "prompt": "Image 1 shows a white ermine (stoat in winter coat), the guardian animal of an isometric village game. Paint one single white ermine (stoat in winter coat) again, the same individual (its coat colours, markings, face), the same pose as image 1: standing straight up on its hind legs, forepaws tucked to its chest, head high, at the same place, one figure only. It is the legendary guardian, a creature of legend, larger than life and majestic: a thick ivory winter coat gone silver at the muzzle, a long luxuriant tail with its black tip, old scars across the face; a worked leather and bronze collar round its neck bearing a small heraldic crest shield; a mantle of faded pale blue-grey and old gold cloth with a woven border, draped over its shoulders like a little cloak; a thin gold band round its tail; small wild flowers and moss springing on the ground right at its paws; two small blue butterflies near its head. Regal, ancient, proud, a beast from a saga. Image 3 shows this very animal at this age in another pose: copy from it exactly its colours, grey, scars, cords, charms, collar, crest shield, mantle and any bird or butterflies, so the two match. Nothing glows: no light in the eyes, no aura, no fire, no sparkle; the magic is in its majesty. Not a pet, not a mascot, nothing cute. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: nothing round it but the moss and flowers at its feet, no cast shadow, no other object.",
+        "tokens": {
+          "input_tokens": 4107,
+          "input_tokens_details": {
+            "image_tokens": 3584,
+            "text_tokens": 523
+          },
+          "output_tokens": 1372,
+          "output_tokens_details": {
+            "image_tokens": 1372,
+            "text_tokens": 0
+          },
+          "total_tokens": 5479
+        },
+        "cost": 0.0725
+      },
+      {
+        "file": "~/.cache/bati-art-loop/iso/gardien/out/anim_ermine_legendary_idle_a.png",
+        "sha256": "8f698d2e4bc07a1c",
+        "session": "gardien-wow-16",
+        "prompt": "Image 1 is an animation strip for a game: 4 frames side by side of one white ermine, a legendary guardian, each frame in its own equal column. Repaint the strip as the frames of one smooth animation of this same individual: exactly its coat colours, markings, face, build, size, age, grey hairs, scars, and every cord, charm, collar, crest shield, mantle, flower and bird image 1 has (and nothing it lacks), the same ink outline and brush finish, the same light from the upper left. Every figure stays in its own column, at the same place and the same scale as in image 1, its feet on the same ground line. The body, the hind legs and everything on the body stay exactly as in image 1; only the head and the tail tip move. Frame 1 (left): exactly as image 1. Frame 2: the head turned toward the viewer's left, ears forward. Frame 3: the head turned toward the viewer's right, the black tail tip flicked up. Frame 4: the head turned toward the viewer, looking at us, whiskers forward. Calm and proud, not cute, not a cartoon, no motion lines. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: no ground, no grass, no cast shadow, no other object.",
+        "tokens": {
+          "input_tokens": 2983,
+          "input_tokens_details": {
+            "image_tokens": 2524,
+            "text_tokens": 459
+          },
+          "output_tokens": 2065,
+          "output_tokens_details": {
+            "image_tokens": 2065,
+            "text_tokens": 0
+          },
+          "total_tokens": 5048
+        },
+        "cost": 0.0845
+      },
+      {
+        "file": "~/.cache/bati-art-loop/iso/gardien/out/anim_ermine_legendary_look_a.png",
+        "sha256": "74c1ba555a257262",
+        "session": "gardien-wow-26",
+        "prompt": "Image 1 is an animation strip for a game: 4 frames side by side of one white ermine, a legendary guardian, each frame in its own equal column. Repaint the strip as the frames of one smooth animation of this same individual: exactly its coat colours, markings, face, build, size, age, grey hairs, scars, and every cord, charm, collar, crest shield, mantle, flower and bird image 1 has (and nothing it lacks), the same ink outline and brush finish, the same light from the upper left. Every figure stays in its own column, at the same place and the same scale as in image 1, its feet on the same ground line. The legs, the body and everything on the body stay exactly as in image 1; only the head and neck move. Frame 1 (left): exactly as image 1. Frame 2: the head lowered, sniffing the ground. Frame 3: the head raised high, looking toward the viewer's left. Frame 4: the head raised high, looking toward the viewer, ears forward. Calm and proud, not cute, not a cartoon, no motion lines. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: no ground, no grass, no cast shadow, no other object.",
+        "tokens": {
+          "input_tokens": 2910,
+          "input_tokens_details": {
+            "image_tokens": 2464,
+            "text_tokens": 446
+          },
+          "output_tokens": 1054,
+          "output_tokens_details": {
+            "image_tokens": 1054,
+            "text_tokens": 0
+          },
+          "total_tokens": 3964
+        },
+        "cost": 0.0536
+      },
+      {
+        "file": "~/.cache/bati-art-loop/iso/gardien/out/anim_ermine_legendary_rise_a.png",
+        "sha256": "b9b7b1ab3a88778e",
+        "session": "gardien-wow-26",
+        "prompt": "Image 1 is an animation strip for a game: 4 frames side by side of one white ermine, a legendary guardian, each frame in its own equal column. Repaint the strip as the frames of one smooth animation of this same individual: exactly its coat colours, markings, face, build, size, age, grey hairs, scars, and every cord, charm, collar, crest shield, mantle, flower and bird image 1 has (and nothing it lacks), the same ink outline and brush finish, the same light from the upper left. Every figure stays in its own column, at the same place and the same scale as in image 1, its feet on the same ground line. The hind feet and the tail stay planted exactly as in image 1. Frame 1 (left): exactly as image 1. Frame 2: stretching up even taller on its hind legs, head turned toward the viewer's left. Frame 3: as tall, head turned toward the viewer's right. Frame 4: dropping a little lower, head toward the viewer, forepaws tucked to its chest. Calm and proud, not cute, not a cartoon, no motion lines. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: no ground, no grass, no cast shadow, no other object.",
+        "tokens": {
+          "input_tokens": 2972,
+          "input_tokens_details": {
+            "image_tokens": 2524,
+            "text_tokens": 448
+          },
+          "output_tokens": 2065,
+          "output_tokens_details": {
+            "image_tokens": 2065,
+            "text_tokens": 0
+          },
+          "total_tokens": 5037
+        },
+        "cost": 0.0844
       }
     ],
-    "cost": 0.1234,
+    "cost": 0.4315,
     "date": "2026-12-02",
     "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0"
   },
@@ -6897,51 +7191,93 @@
     "model": "gpt-image-2.6-sunburst (OpenAI Images API), quality high, complexity medium",
     "provider": "OpenAI Images API",
     "derived_from": [
-      "~/.cache/bati-art-loop/iso/gardien/out/ermine4_a.png",
-      "~/.cache/bati-art-loop/iso/gardien/out/ermine_venerable_bc_a.png",
+      "~/.cache/bati-art-loop/iso/gardien/out/wow_ermine_venerable_a_a.png",
+      "~/.cache/bati-art-loop/iso/gardien/out/wow_ermine_venerable_b_a.png",
+      "~/.cache/bati-art-loop/iso/gardien/out/wow_ermine_venerable_c_a.png",
+      "~/.cache/bati-art-loop/iso/gardien/out/anim_ermine_venerable_idle_a.png",
       "assets/images/village/iso/creatures/guardian_ermine_venerable.webp"
     ],
-    "how": "Guardian lot (~/.cache/bati-art-loop/iso/gardien: paint.py/paint2.py/paint3.py for the first pose, paint4.py for the other two, cut.py/cut2.py/cut3.py, sheet3.py, lot2.py). Three still poses side by side, one frame each: (a) from the four-ages edit, (b) and (c) from one edit that took (a) as image 1 (the same individual, its grey, scars and cloth) and the style sheet as image 2. The model's own alpha, partial alpha snapped (60 to 230), specks under 400 px dropped; (a) sized to the map (lot2.py SIZES), (b) and (c) by the same art px per model px, all three on one feet anchor, each with a soft contact shadow leaning right like SUN.dir. The breath is the map's slow scale about the feet (life breath: true), not a frame. WebP q90 with alpha (PIL, method 6). Night: scripts/iso/famille_jour.nuit with no lights, as cat_bande.nuit.webp.",
+    "how": "Guardian wow lot (~/.cache/bati-art-loop/iso/gardien: wow2.py repaints one figure per edit from the adult pose (identity) and, for poses b and c, the stage's new pose a (regalia); strip3.py paints each animation as one strip edit of the pose tiled 3 or 4 times; take.py, build3.py, lot3.py). A strip's cells are registered on the planted feet; an idle pastes only what changed on cell 0, so the rest of the body is pixel-identical between frames. One canvas, one feet anchor, one contact shadow per pose. The model's own alpha snapped, magenta un-mixed from half-transparent paint. Played on twos at 6 fps with holds (life poses' frames). WebP q88 with alpha. Night: scripts/iso/famille_jour.nuit with no lights, as cat_bande.nuit.webp.",
     "edits": [
       {
-        "file": "~/.cache/bati-art-loop/iso/gardien/out/ermine4_a.png",
-        "sha256": "c224275ccc894afa",
-        "session": "gardien-lot",
-        "prompt": "Image 1 shows the same white ermine at four ages, from left to right. Paint four guardian white ermines again, same order, well apart in one row with clear magenta between them, each one sitting upright on its hind legs like a sentinel, three-quarter view toward the lower left, head raised, its black tail tip curled at its feet, watching quietly: a legendary guardian keeping watch, not a pet, not a mascot, nothing cute. Keep the coat colours, build and face of image 1. The four share one ground line and one scale. Left: a young ermine already alert and impressive, sleek, never a kit, about nine tenths the size of the adult. Second: the adult ermine, full grown, a thick white winter coat, the black tail tip. Third: the same animal old: a thinner, slightly yellowed coat, grey around the eyes and muzzle. Fourth: the legendary one, the largest, thick fur, a broad chest, old healed scars across the face and a dark faded pale blue-grey wool cloth knotted round its neck, worn and frayed. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no magic, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: no ground, no grass, no cast shadow, no other object.",
+        "file": "~/.cache/bati-art-loop/iso/gardien/out/wow_ermine_venerable_a_a.png",
+        "sha256": "c536962e62440635",
+        "session": "gardien-wow-12",
+        "prompt": "Image 1 shows a white ermine (stoat in winter coat), the guardian animal of an isometric village game. Paint one single white ermine (stoat in winter coat) again, the same individual (its coat colours, markings, face), the same pose as image 1: sitting upright on its hind legs, head raised, black tail tip curled at its feet, at the same place, one figure only. It is the same animal grown old and venerable, larger and more massive than image 1: a thick ivory winter coat gone silver at the muzzle, a long luxuriant tail with its black tip, old scars across the face. Woven cords of faded pale blue-grey and undyed wool with small charms (carved bone, wooden beads, a little bronze bell) and a few short ribbons are tied round its neck: a storied old guardian the village has honoured for years. Nothing glows: no light in the eyes, no aura, no fire, no sparkle; the magic is in its majesty. Not a pet, not a mascot, nothing cute. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: no ground, no grass, no cast shadow, no other object.",
         "tokens": {
-          "input_tokens": 2997,
+          "input_tokens": 2988,
           "input_tokens_details": {
             "image_tokens": 2560,
-            "text_tokens": 437
+            "text_tokens": 428
           },
           "output_tokens": 1372,
           "output_tokens_details": {
             "image_tokens": 1372,
             "text_tokens": 0
           },
-          "total_tokens": 4369
+          "total_tokens": 4360
         },
-        "cost": 0.0639
+        "cost": 0.0638
       },
       {
-        "file": "~/.cache/bati-art-loop/iso/gardien/out/ermine_venerable_bc_a.png",
-        "sha256": "4ab7bf7621731f30",
-        "session": "gardien-lot",
-        "prompt": "Image 1 shows one white ermine, a legendary guardian of an isometric village game. Paint this very same animal again twice, side by side, well apart, with clear magenta between them: the same individual, with exactly its coat colours, markings, build, age, grey hairs, scars and the cloth round its neck if image 1 has them (and none if image 1 has none), the same size and the same finish as image 1. Left: standing on all four paws, body long and low, head high, alert, looking far over the village. Right: standing straight up on its hind legs, as tall as it can, forepaws tucked against its chest, head high, watching like a sentinel. Proud and calm, not a pet, not a mascot, nothing cute. Each figure about as large as the one in image 1. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no magic, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: no ground, no grass, no cast shadow, no other object.",
+        "file": "~/.cache/bati-art-loop/iso/gardien/out/wow_ermine_venerable_b_a.png",
+        "sha256": "8c5c4f8e9b4d970a",
+        "session": "gardien-wow-14",
+        "prompt": "Image 1 shows a white ermine (stoat in winter coat), the guardian animal of an isometric village game. Paint one single white ermine (stoat in winter coat) again, the same individual (its coat colours, markings, face), the same pose as image 1: standing on all four paws, body long and low, head high, alert, at the same place, one figure only. It is the same animal grown old and venerable, larger and more massive than image 1: a thick ivory winter coat gone silver at the muzzle, a long luxuriant tail with its black tip, old scars across the face. Woven cords of faded pale blue-grey and undyed wool with small charms (carved bone, wooden beads, a little bronze bell) and a few short ribbons are tied round its neck: a storied old guardian the village has honoured for years. Image 3 shows this very animal at this age in another pose: copy from it exactly its colours, grey, scars, cords, charms, collar, crest shield, mantle and any bird or butterflies, so the two match. Nothing glows: no light in the eyes, no aura, no fire, no sparkle; the magic is in its majesty. Not a pet, not a mascot, nothing cute. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: no ground, no grass, no cast shadow, no other object.",
         "tokens": {
-          "input_tokens": 2435,
+          "input_tokens": 4066,
           "input_tokens_details": {
-            "image_tokens": 2048,
-            "text_tokens": 387
+            "image_tokens": 3584,
+            "text_tokens": 482
           },
           "output_tokens": 1372,
           "output_tokens_details": {
             "image_tokens": 1372,
             "text_tokens": 0
           },
-          "total_tokens": 3807
+          "total_tokens": 5438
         },
-        "cost": 0.0595
+        "cost": 0.0723
+      },
+      {
+        "file": "~/.cache/bati-art-loop/iso/gardien/out/wow_ermine_venerable_c_a.png",
+        "sha256": "6a2ca1e187ada0b4",
+        "session": "gardien-wow-14",
+        "prompt": "Image 1 shows a white ermine (stoat in winter coat), the guardian animal of an isometric village game. Paint one single white ermine (stoat in winter coat) again, the same individual (its coat colours, markings, face), the same pose as image 1: standing straight up on its hind legs, forepaws tucked to its chest, head high, at the same place, one figure only. It is the same animal grown old and venerable, larger and more massive than image 1: a thick ivory winter coat gone silver at the muzzle, a long luxuriant tail with its black tip, old scars across the face. Woven cords of faded pale blue-grey and undyed wool with small charms (carved bone, wooden beads, a little bronze bell) and a few short ribbons are tied round its neck: a storied old guardian the village has honoured for years. Image 3 shows this very animal at this age in another pose: copy from it exactly its colours, grey, scars, cords, charms, collar, crest shield, mantle and any bird or butterflies, so the two match. Nothing glows: no light in the eyes, no aura, no fire, no sparkle; the magic is in its majesty. Not a pet, not a mascot, nothing cute. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: no ground, no grass, no cast shadow, no other object.",
+        "tokens": {
+          "input_tokens": 4069,
+          "input_tokens_details": {
+            "image_tokens": 3584,
+            "text_tokens": 485
+          },
+          "output_tokens": 1372,
+          "output_tokens_details": {
+            "image_tokens": 1372,
+            "text_tokens": 0
+          },
+          "total_tokens": 5441
+        },
+        "cost": 0.0723
+      },
+      {
+        "file": "~/.cache/bati-art-loop/iso/gardien/out/anim_ermine_venerable_idle_a.png",
+        "sha256": "3ca4517cab1847f3",
+        "session": "gardien-wow-16",
+        "prompt": "Image 1 is an animation strip for a game: 4 frames side by side of one white ermine, a legendary guardian, each frame in its own equal column. Repaint the strip as the frames of one smooth animation of this same individual: exactly its coat colours, markings, face, build, size, age, grey hairs, scars, and every cord, charm, collar, crest shield, mantle, flower and bird image 1 has (and nothing it lacks), the same ink outline and brush finish, the same light from the upper left. Every figure stays in its own column, at the same place and the same scale as in image 1, its feet on the same ground line. The body, the hind legs and everything on the body stay exactly as in image 1; only the head and the tail tip move. Frame 1 (left): exactly as image 1. Frame 2: the head turned toward the viewer's left, ears forward. Frame 3: the head turned toward the viewer's right, the black tail tip flicked up. Frame 4: the head turned toward the viewer, looking at us, whiskers forward. Calm and proud, not cute, not a cartoon, no motion lines. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: no ground, no grass, no cast shadow, no other object.",
+        "tokens": {
+          "input_tokens": 2983,
+          "input_tokens_details": {
+            "image_tokens": 2524,
+            "text_tokens": 459
+          },
+          "output_tokens": 2065,
+          "output_tokens_details": {
+            "image_tokens": 2065,
+            "text_tokens": 0
+          },
+          "total_tokens": 5048
+        },
+        "cost": 0.0845
       }
     ],
     "cost": 0,
@@ -6952,53 +7288,95 @@
     "model": "gpt-image-2.6-sunburst (OpenAI Images API), quality high, complexity medium",
     "provider": "OpenAI Images API",
     "derived_from": [
-      "~/.cache/bati-art-loop/iso/gardien/out/ermine4_a.png",
-      "~/.cache/bati-art-loop/iso/gardien/out/ermine_venerable_bc_a.png"
+      "~/.cache/bati-art-loop/iso/gardien/out/wow_ermine_venerable_a_a.png",
+      "~/.cache/bati-art-loop/iso/gardien/out/wow_ermine_venerable_b_a.png",
+      "~/.cache/bati-art-loop/iso/gardien/out/wow_ermine_venerable_c_a.png",
+      "~/.cache/bati-art-loop/iso/gardien/out/anim_ermine_venerable_idle_a.png"
     ],
-    "how": "Guardian lot (~/.cache/bati-art-loop/iso/gardien: paint.py/paint2.py/paint3.py for the first pose, paint4.py for the other two, cut.py/cut2.py/cut3.py, sheet3.py, lot2.py). Three still poses side by side, one frame each: (a) from the four-ages edit, (b) and (c) from one edit that took (a) as image 1 (the same individual, its grey, scars and cloth) and the style sheet as image 2. The model's own alpha, partial alpha snapped (60 to 230), specks under 400 px dropped; (a) sized to the map (lot2.py SIZES), (b) and (c) by the same art px per model px, all three on one feet anchor, each with a soft contact shadow leaning right like SUN.dir. The breath is the map's slow scale about the feet (life breath: true), not a frame. WebP q90 with alpha (PIL, method 6).",
+    "how": "Guardian wow lot (~/.cache/bati-art-loop/iso/gardien: wow2.py repaints one figure per edit from the adult pose (identity) and, for poses b and c, the stage's new pose a (regalia); strip3.py paints each animation as one strip edit of the pose tiled 3 or 4 times; take.py, build3.py, lot3.py). A strip's cells are registered on the planted feet; an idle pastes only what changed on cell 0, so the rest of the body is pixel-identical between frames. One canvas, one feet anchor, one contact shadow per pose. The model's own alpha snapped, magenta un-mixed from half-transparent paint. Played on twos at 6 fps with holds (life poses' frames). WebP q88 with alpha.",
     "edits": [
       {
-        "file": "~/.cache/bati-art-loop/iso/gardien/out/ermine4_a.png",
-        "sha256": "c224275ccc894afa",
-        "session": "gardien-lot",
-        "prompt": "Image 1 shows the same white ermine at four ages, from left to right. Paint four guardian white ermines again, same order, well apart in one row with clear magenta between them, each one sitting upright on its hind legs like a sentinel, three-quarter view toward the lower left, head raised, its black tail tip curled at its feet, watching quietly: a legendary guardian keeping watch, not a pet, not a mascot, nothing cute. Keep the coat colours, build and face of image 1. The four share one ground line and one scale. Left: a young ermine already alert and impressive, sleek, never a kit, about nine tenths the size of the adult. Second: the adult ermine, full grown, a thick white winter coat, the black tail tip. Third: the same animal old: a thinner, slightly yellowed coat, grey around the eyes and muzzle. Fourth: the legendary one, the largest, thick fur, a broad chest, old healed scars across the face and a dark faded pale blue-grey wool cloth knotted round its neck, worn and frayed. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no magic, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: no ground, no grass, no cast shadow, no other object.",
+        "file": "~/.cache/bati-art-loop/iso/gardien/out/wow_ermine_venerable_a_a.png",
+        "sha256": "c536962e62440635",
+        "session": "gardien-wow-12",
+        "prompt": "Image 1 shows a white ermine (stoat in winter coat), the guardian animal of an isometric village game. Paint one single white ermine (stoat in winter coat) again, the same individual (its coat colours, markings, face), the same pose as image 1: sitting upright on its hind legs, head raised, black tail tip curled at its feet, at the same place, one figure only. It is the same animal grown old and venerable, larger and more massive than image 1: a thick ivory winter coat gone silver at the muzzle, a long luxuriant tail with its black tip, old scars across the face. Woven cords of faded pale blue-grey and undyed wool with small charms (carved bone, wooden beads, a little bronze bell) and a few short ribbons are tied round its neck: a storied old guardian the village has honoured for years. Nothing glows: no light in the eyes, no aura, no fire, no sparkle; the magic is in its majesty. Not a pet, not a mascot, nothing cute. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: no ground, no grass, no cast shadow, no other object.",
         "tokens": {
-          "input_tokens": 2997,
+          "input_tokens": 2988,
           "input_tokens_details": {
             "image_tokens": 2560,
-            "text_tokens": 437
+            "text_tokens": 428
           },
           "output_tokens": 1372,
           "output_tokens_details": {
             "image_tokens": 1372,
             "text_tokens": 0
           },
-          "total_tokens": 4369
+          "total_tokens": 4360
         },
-        "cost": 0.0639
+        "cost": 0.0638
       },
       {
-        "file": "~/.cache/bati-art-loop/iso/gardien/out/ermine_venerable_bc_a.png",
-        "sha256": "4ab7bf7621731f30",
-        "session": "gardien-lot",
-        "prompt": "Image 1 shows one white ermine, a legendary guardian of an isometric village game. Paint this very same animal again twice, side by side, well apart, with clear magenta between them: the same individual, with exactly its coat colours, markings, build, age, grey hairs, scars and the cloth round its neck if image 1 has them (and none if image 1 has none), the same size and the same finish as image 1. Left: standing on all four paws, body long and low, head high, alert, looking far over the village. Right: standing straight up on its hind legs, as tall as it can, forepaws tucked against its chest, head high, watching like a sentinel. Proud and calm, not a pet, not a mascot, nothing cute. Each figure about as large as the one in image 1. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no magic, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: no ground, no grass, no cast shadow, no other object.",
+        "file": "~/.cache/bati-art-loop/iso/gardien/out/wow_ermine_venerable_b_a.png",
+        "sha256": "8c5c4f8e9b4d970a",
+        "session": "gardien-wow-14",
+        "prompt": "Image 1 shows a white ermine (stoat in winter coat), the guardian animal of an isometric village game. Paint one single white ermine (stoat in winter coat) again, the same individual (its coat colours, markings, face), the same pose as image 1: standing on all four paws, body long and low, head high, alert, at the same place, one figure only. It is the same animal grown old and venerable, larger and more massive than image 1: a thick ivory winter coat gone silver at the muzzle, a long luxuriant tail with its black tip, old scars across the face. Woven cords of faded pale blue-grey and undyed wool with small charms (carved bone, wooden beads, a little bronze bell) and a few short ribbons are tied round its neck: a storied old guardian the village has honoured for years. Image 3 shows this very animal at this age in another pose: copy from it exactly its colours, grey, scars, cords, charms, collar, crest shield, mantle and any bird or butterflies, so the two match. Nothing glows: no light in the eyes, no aura, no fire, no sparkle; the magic is in its majesty. Not a pet, not a mascot, nothing cute. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: no ground, no grass, no cast shadow, no other object.",
         "tokens": {
-          "input_tokens": 2435,
+          "input_tokens": 4066,
           "input_tokens_details": {
-            "image_tokens": 2048,
-            "text_tokens": 387
+            "image_tokens": 3584,
+            "text_tokens": 482
           },
           "output_tokens": 1372,
           "output_tokens_details": {
             "image_tokens": 1372,
             "text_tokens": 0
           },
-          "total_tokens": 3807
+          "total_tokens": 5438
         },
-        "cost": 0.0595
+        "cost": 0.0723
+      },
+      {
+        "file": "~/.cache/bati-art-loop/iso/gardien/out/wow_ermine_venerable_c_a.png",
+        "sha256": "6a2ca1e187ada0b4",
+        "session": "gardien-wow-14",
+        "prompt": "Image 1 shows a white ermine (stoat in winter coat), the guardian animal of an isometric village game. Paint one single white ermine (stoat in winter coat) again, the same individual (its coat colours, markings, face), the same pose as image 1: standing straight up on its hind legs, forepaws tucked to its chest, head high, at the same place, one figure only. It is the same animal grown old and venerable, larger and more massive than image 1: a thick ivory winter coat gone silver at the muzzle, a long luxuriant tail with its black tip, old scars across the face. Woven cords of faded pale blue-grey and undyed wool with small charms (carved bone, wooden beads, a little bronze bell) and a few short ribbons are tied round its neck: a storied old guardian the village has honoured for years. Image 3 shows this very animal at this age in another pose: copy from it exactly its colours, grey, scars, cords, charms, collar, crest shield, mantle and any bird or butterflies, so the two match. Nothing glows: no light in the eyes, no aura, no fire, no sparkle; the magic is in its majesty. Not a pet, not a mascot, nothing cute. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: no ground, no grass, no cast shadow, no other object.",
+        "tokens": {
+          "input_tokens": 4069,
+          "input_tokens_details": {
+            "image_tokens": 3584,
+            "text_tokens": 485
+          },
+          "output_tokens": 1372,
+          "output_tokens_details": {
+            "image_tokens": 1372,
+            "text_tokens": 0
+          },
+          "total_tokens": 5441
+        },
+        "cost": 0.0723
+      },
+      {
+        "file": "~/.cache/bati-art-loop/iso/gardien/out/anim_ermine_venerable_idle_a.png",
+        "sha256": "3ca4517cab1847f3",
+        "session": "gardien-wow-16",
+        "prompt": "Image 1 is an animation strip for a game: 4 frames side by side of one white ermine, a legendary guardian, each frame in its own equal column. Repaint the strip as the frames of one smooth animation of this same individual: exactly its coat colours, markings, face, build, size, age, grey hairs, scars, and every cord, charm, collar, crest shield, mantle, flower and bird image 1 has (and nothing it lacks), the same ink outline and brush finish, the same light from the upper left. Every figure stays in its own column, at the same place and the same scale as in image 1, its feet on the same ground line. The body, the hind legs and everything on the body stay exactly as in image 1; only the head and the tail tip move. Frame 1 (left): exactly as image 1. Frame 2: the head turned toward the viewer's left, ears forward. Frame 3: the head turned toward the viewer's right, the black tail tip flicked up. Frame 4: the head turned toward the viewer, looking at us, whiskers forward. Calm and proud, not cute, not a cartoon, no motion lines. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: no ground, no grass, no cast shadow, no other object.",
+        "tokens": {
+          "input_tokens": 2983,
+          "input_tokens_details": {
+            "image_tokens": 2524,
+            "text_tokens": 459
+          },
+          "output_tokens": 2065,
+          "output_tokens_details": {
+            "image_tokens": 2065,
+            "text_tokens": 0
+          },
+          "total_tokens": 5048
+        },
+        "cost": 0.0845
       }
     ],
-    "cost": 0.1234,
+    "cost": 0.2929,
     "date": "2026-12-02",
     "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0"
   },
@@ -7006,31 +7384,32 @@
     "model": "gpt-image-2.6-sunburst (OpenAI Images API), quality high, complexity medium",
     "provider": "OpenAI Images API",
     "derived_from": [
-      "~/.cache/bati-art-loop/iso/gardien/out/ermine4_a.png",
+      "~/.cache/bati-art-loop/iso/gardien/out/wow_ermine_young_a_a.png",
       "~/.cache/bati-art-loop/iso/gardien/out/ermine_young_bc_a.png",
+      "~/.cache/bati-art-loop/iso/gardien/out/anim_ermine_young_idle_a.png",
       "assets/images/village/iso/creatures/guardian_ermine_young.webp"
     ],
-    "how": "Guardian lot (~/.cache/bati-art-loop/iso/gardien: paint.py/paint2.py/paint3.py for the first pose, paint4.py for the other two, cut.py/cut2.py/cut3.py, sheet3.py, lot2.py). Three still poses side by side, one frame each: (a) from the four-ages edit, (b) and (c) from one edit that took (a) as image 1 (the same individual, its grey, scars and cloth) and the style sheet as image 2. The model's own alpha, partial alpha snapped (60 to 230), specks under 400 px dropped; (a) sized to the map (lot2.py SIZES), (b) and (c) by the same art px per model px, all three on one feet anchor, each with a soft contact shadow leaning right like SUN.dir. The breath is the map's slow scale about the feet (life breath: true), not a frame. WebP q90 with alpha (PIL, method 6). Night: scripts/iso/famille_jour.nuit with no lights, as cat_bande.nuit.webp.",
+    "how": "Guardian wow lot (~/.cache/bati-art-loop/iso/gardien: wow2.py repaints one figure per edit from the adult pose (identity) and, for poses b and c, the stage's new pose a (regalia); strip3.py paints each animation as one strip edit of the pose tiled 3 or 4 times; take.py, build3.py, lot3.py). A strip's cells are registered on the planted feet; an idle pastes only what changed on cell 0, so the rest of the body is pixel-identical between frames. One canvas, one feet anchor, one contact shadow per pose. The model's own alpha snapped, magenta un-mixed from half-transparent paint. Played on twos at 6 fps with holds (life poses' frames). WebP q88 with alpha. Night: scripts/iso/famille_jour.nuit with no lights, as cat_bande.nuit.webp.",
     "edits": [
       {
-        "file": "~/.cache/bati-art-loop/iso/gardien/out/ermine4_a.png",
-        "sha256": "c224275ccc894afa",
-        "session": "gardien-lot",
-        "prompt": "Image 1 shows the same white ermine at four ages, from left to right. Paint four guardian white ermines again, same order, well apart in one row with clear magenta between them, each one sitting upright on its hind legs like a sentinel, three-quarter view toward the lower left, head raised, its black tail tip curled at its feet, watching quietly: a legendary guardian keeping watch, not a pet, not a mascot, nothing cute. Keep the coat colours, build and face of image 1. The four share one ground line and one scale. Left: a young ermine already alert and impressive, sleek, never a kit, about nine tenths the size of the adult. Second: the adult ermine, full grown, a thick white winter coat, the black tail tip. Third: the same animal old: a thinner, slightly yellowed coat, grey around the eyes and muzzle. Fourth: the legendary one, the largest, thick fur, a broad chest, old healed scars across the face and a dark faded pale blue-grey wool cloth knotted round its neck, worn and frayed. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no magic, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: no ground, no grass, no cast shadow, no other object.",
+        "file": "~/.cache/bati-art-loop/iso/gardien/out/wow_ermine_young_a_a.png",
+        "sha256": "7eb89074a54b08c8",
+        "session": "gardien-wow-12",
+        "prompt": "Image 1 shows a white ermine (stoat in winter coat), the guardian animal of an isometric village game. Paint one single white ermine (stoat in winter coat) again, the same individual (its coat colours, markings, face), the same pose as image 1: sitting upright on its hind legs, head raised, black tail tip curled at its feet, at the same place, one figure only. Keep it exactly as image 1: a young ermine already sleek and alert, never a kit, its coat, its face, its build; only finer, crisper drawing, sharper ink lines and fur strokes. Nothing glows: no light in the eyes, no aura, no fire, no sparkle; the magic is in its majesty. Not a pet, not a mascot, nothing cute. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: no ground, no grass, no cast shadow, no other object.",
         "tokens": {
-          "input_tokens": 2997,
+          "input_tokens": 2934,
           "input_tokens_details": {
             "image_tokens": 2560,
-            "text_tokens": 437
+            "text_tokens": 374
           },
           "output_tokens": 1372,
           "output_tokens_details": {
             "image_tokens": 1372,
             "text_tokens": 0
           },
-          "total_tokens": 4369
+          "total_tokens": 4306
         },
-        "cost": 0.0639
+        "cost": 0.0636
       },
       {
         "file": "~/.cache/bati-art-loop/iso/gardien/out/ermine_young_bc_a.png",
@@ -7051,6 +7430,26 @@
           "total_tokens": 3807
         },
         "cost": 0.0595
+      },
+      {
+        "file": "~/.cache/bati-art-loop/iso/gardien/out/anim_ermine_young_idle_a.png",
+        "sha256": "e67382493738e76f",
+        "session": "gardien-wow-16",
+        "prompt": "Image 1 is an animation strip for a game: 4 frames side by side of one white ermine, a legendary guardian, each frame in its own equal column. Repaint the strip as the frames of one smooth animation of this same individual: exactly its coat colours, markings, face, build, size, age, grey hairs, scars, and every cord, charm, collar, crest shield, mantle, flower and bird image 1 has (and nothing it lacks), the same ink outline and brush finish, the same light from the upper left. Every figure stays in its own column, at the same place and the same scale as in image 1, its feet on the same ground line. The body, the hind legs and everything on the body stay exactly as in image 1; only the head and the tail tip move. Frame 1 (left): exactly as image 1. Frame 2: the head turned toward the viewer's left, ears forward. Frame 3: the head turned toward the viewer's right, the black tail tip flicked up. Frame 4: the head turned toward the viewer, looking at us, whiskers forward. Calm and proud, not cute, not a cartoon, no motion lines. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: no ground, no grass, no cast shadow, no other object.",
+        "tokens": {
+          "input_tokens": 2983,
+          "input_tokens_details": {
+            "image_tokens": 2524,
+            "text_tokens": 459
+          },
+          "output_tokens": 2065,
+          "output_tokens_details": {
+            "image_tokens": 2065,
+            "text_tokens": 0
+          },
+          "total_tokens": 5048
+        },
+        "cost": 0.0845
       }
     ],
     "cost": 0,
@@ -7061,30 +7460,31 @@
     "model": "gpt-image-2.6-sunburst (OpenAI Images API), quality high, complexity medium",
     "provider": "OpenAI Images API",
     "derived_from": [
-      "~/.cache/bati-art-loop/iso/gardien/out/ermine4_a.png",
-      "~/.cache/bati-art-loop/iso/gardien/out/ermine_young_bc_a.png"
+      "~/.cache/bati-art-loop/iso/gardien/out/wow_ermine_young_a_a.png",
+      "~/.cache/bati-art-loop/iso/gardien/out/ermine_young_bc_a.png",
+      "~/.cache/bati-art-loop/iso/gardien/out/anim_ermine_young_idle_a.png"
     ],
-    "how": "Guardian lot (~/.cache/bati-art-loop/iso/gardien: paint.py/paint2.py/paint3.py for the first pose, paint4.py for the other two, cut.py/cut2.py/cut3.py, sheet3.py, lot2.py). Three still poses side by side, one frame each: (a) from the four-ages edit, (b) and (c) from one edit that took (a) as image 1 (the same individual, its grey, scars and cloth) and the style sheet as image 2. The model's own alpha, partial alpha snapped (60 to 230), specks under 400 px dropped; (a) sized to the map (lot2.py SIZES), (b) and (c) by the same art px per model px, all three on one feet anchor, each with a soft contact shadow leaning right like SUN.dir. The breath is the map's slow scale about the feet (life breath: true), not a frame. WebP q90 with alpha (PIL, method 6).",
+    "how": "Guardian wow lot (~/.cache/bati-art-loop/iso/gardien: wow2.py repaints one figure per edit from the adult pose (identity) and, for poses b and c, the stage's new pose a (regalia); strip3.py paints each animation as one strip edit of the pose tiled 3 or 4 times; take.py, build3.py, lot3.py). A strip's cells are registered on the planted feet; an idle pastes only what changed on cell 0, so the rest of the body is pixel-identical between frames. One canvas, one feet anchor, one contact shadow per pose. The model's own alpha snapped, magenta un-mixed from half-transparent paint. Played on twos at 6 fps with holds (life poses' frames). WebP q88 with alpha.",
     "edits": [
       {
-        "file": "~/.cache/bati-art-loop/iso/gardien/out/ermine4_a.png",
-        "sha256": "c224275ccc894afa",
-        "session": "gardien-lot",
-        "prompt": "Image 1 shows the same white ermine at four ages, from left to right. Paint four guardian white ermines again, same order, well apart in one row with clear magenta between them, each one sitting upright on its hind legs like a sentinel, three-quarter view toward the lower left, head raised, its black tail tip curled at its feet, watching quietly: a legendary guardian keeping watch, not a pet, not a mascot, nothing cute. Keep the coat colours, build and face of image 1. The four share one ground line and one scale. Left: a young ermine already alert and impressive, sleek, never a kit, about nine tenths the size of the adult. Second: the adult ermine, full grown, a thick white winter coat, the black tail tip. Third: the same animal old: a thinner, slightly yellowed coat, grey around the eyes and muzzle. Fourth: the legendary one, the largest, thick fur, a broad chest, old healed scars across the face and a dark faded pale blue-grey wool cloth knotted round its neck, worn and frayed. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no magic, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: no ground, no grass, no cast shadow, no other object.",
+        "file": "~/.cache/bati-art-loop/iso/gardien/out/wow_ermine_young_a_a.png",
+        "sha256": "7eb89074a54b08c8",
+        "session": "gardien-wow-12",
+        "prompt": "Image 1 shows a white ermine (stoat in winter coat), the guardian animal of an isometric village game. Paint one single white ermine (stoat in winter coat) again, the same individual (its coat colours, markings, face), the same pose as image 1: sitting upright on its hind legs, head raised, black tail tip curled at its feet, at the same place, one figure only. Keep it exactly as image 1: a young ermine already sleek and alert, never a kit, its coat, its face, its build; only finer, crisper drawing, sharper ink lines and fur strokes. Nothing glows: no light in the eyes, no aura, no fire, no sparkle; the magic is in its majesty. Not a pet, not a mascot, nothing cute. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: no ground, no grass, no cast shadow, no other object.",
         "tokens": {
-          "input_tokens": 2997,
+          "input_tokens": 2934,
           "input_tokens_details": {
             "image_tokens": 2560,
-            "text_tokens": 437
+            "text_tokens": 374
           },
           "output_tokens": 1372,
           "output_tokens_details": {
             "image_tokens": 1372,
             "text_tokens": 0
           },
-          "total_tokens": 4369
+          "total_tokens": 4306
         },
-        "cost": 0.0639
+        "cost": 0.0636
       },
       {
         "file": "~/.cache/bati-art-loop/iso/gardien/out/ermine_young_bc_a.png",
@@ -7105,9 +7505,29 @@
           "total_tokens": 3807
         },
         "cost": 0.0595
+      },
+      {
+        "file": "~/.cache/bati-art-loop/iso/gardien/out/anim_ermine_young_idle_a.png",
+        "sha256": "e67382493738e76f",
+        "session": "gardien-wow-16",
+        "prompt": "Image 1 is an animation strip for a game: 4 frames side by side of one white ermine, a legendary guardian, each frame in its own equal column. Repaint the strip as the frames of one smooth animation of this same individual: exactly its coat colours, markings, face, build, size, age, grey hairs, scars, and every cord, charm, collar, crest shield, mantle, flower and bird image 1 has (and nothing it lacks), the same ink outline and brush finish, the same light from the upper left. Every figure stays in its own column, at the same place and the same scale as in image 1, its feet on the same ground line. The body, the hind legs and everything on the body stay exactly as in image 1; only the head and the tail tip move. Frame 1 (left): exactly as image 1. Frame 2: the head turned toward the viewer's left, ears forward. Frame 3: the head turned toward the viewer's right, the black tail tip flicked up. Frame 4: the head turned toward the viewer, looking at us, whiskers forward. Calm and proud, not cute, not a cartoon, no motion lines. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: no ground, no grass, no cast shadow, no other object.",
+        "tokens": {
+          "input_tokens": 2983,
+          "input_tokens_details": {
+            "image_tokens": 2524,
+            "text_tokens": 459
+          },
+          "output_tokens": 2065,
+          "output_tokens_details": {
+            "image_tokens": 2065,
+            "text_tokens": 0
+          },
+          "total_tokens": 5048
+        },
+        "cost": 0.0845
       }
     ],
-    "cost": 0.1234,
+    "cost": 0.2076,
     "date": "2026-12-02",
     "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0"
   },

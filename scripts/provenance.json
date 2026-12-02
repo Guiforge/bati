@@ -6912,174 +6912,119 @@
     "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0"
   },
   "assets/images/village/iso/repos/repos_assis_tonneau.webp": {
-    "model": "flux-3-image",
-    "provider": "Black Forest Labs (direct API)",
-    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
-    "signed_original": {
-      "file": "eca76d09797f7daf.png",
-      "sha256": "eca76d09797f7daf17be7c76cc0b312b638eb4a54b146a1bd68c0a220c09aca5"
-    },
-    "prompt": "Every figure is drawn with a thick, continuous, solid black ink contour around every shape, about as thick as a finger, with no gaps. Colour is two or three flat cel-shading tones per material with hard edges: no painterly rendering, no texture, no rim light, no white edge, no halo. Every figure is fully painted, a whole body with a head and a face, nothing left as a plain mannequin shape.  Image 1 is a flat-shaded blockout that fixes the exact shape, the orthographic camera angle, the framing, the footprint and the base colour of every material of this object. Paint exactly this object as an illustration: the same silhouette, every part in the same place and at the same size, and the colours of image 1 kept as they are, since they are already the colours of the night. It is night: cold moonlight comes from the upper left, so the faces turned to the left are pale and bluish and the faces turned to the right are in deep shadow, exactly as in image 1. The only warm colours are inside the openings, nothing; the walls and the ground around them keep their cold night colours.The object stands alone on a flat studio backdrop of pure chroma green (#00FF00), evenly lit, untouched by the night scene, that fills the whole image from edge to edge, all four corners included; the object ends at its own base and everything around it is that same flat colour. The base is bare, clean-cut stone or timber right up to its inked edge. A stocky village blacksmith sitting on a hooped wooden barrel with both hands on the knees, a cream linen shirt, a brown leather apron, dark trousers and boots, Every fill is flat, with no gradient: the stone is dull desaturated slate grey with no blue tint, the timber is dark umber brown, and every face turned right is in deep obsidian shadow. No purple, violet or lavender anywhere: the shadows are almost neutral blue-black with very little colour, and the stone, plaster and timber are all dull and desaturated. Image 2 is a finished village character in the exact ink weight and flat shading wanted: copy its contour thickness, its flat tones and its muted colours, and keep the shape, the pose, the angle and the framing of image 1.  Rendered as a dark-fantasy Franco-Belgian graphic-novel illustration with thick, confident black ink outlines and flat cel-shaded color fills with hard-edged shadows. The palette is a cold, desaturated night: the object's shadows are deep obsidian blue (#0B0F19), a cold pale moonlight catches its top edges, and hard-edged cool moonlight falls on it from the upper left. One object alone, seen from above in the same orthographic three-quarter view as image 1, on the flat background described above. Hand-made pre-industrial materials, named by what they are: dressed stone, rough-hewn timber, red-brown clay tiles, straw thatch, wrought iron, woven cloth. The artwork is unsigned and wordless.",
-    "seed": null,
-    "width": 768,
-    "height": 768,
-    "generated": "2026-10-31",
-    "references": [
-      {
-        "path": "scripts/iso/blockouts/renders/repos/repos_assis_tonneau.green.png",
-        "sha256": "7fb177546261629f3da4a90462de0e09e83c313933df5eab0d8fd7b8f6d4dd91"
+    "model": "gpt-image-2.6-sunburst (OpenAI Images API), quality high, complexity medium, session repos-paint",
+    "provider": "OpenAI Images API",
+    "derived_from": "~/.cache/bati-art-loop/iso/repos/out/assis_tonneau_a.png (sha256 2578c5dedef22c00), from the FLUX mannequin it replaces (git show 9c78e3ae4:assets/images/village/iso/repos/repos_assis_tonneau.webp)",
+    "how": "Repos paint lot (~/.cache/bati-art-loop/iso/repos: prep.py, paint.py, fit.py): the faceless mannequin of this resting pose cropped onto flat magenta at 1024 as image 1, the finished repos_porte_panier and the smith walker as the style sheet (image 2), one edit (candidate a, first attempt); the model's own alpha, partial alpha snapped (60 to 230) and specks under 400 px dropped, mapped back to the 768 canvas by the inverse crop and the best overlap with the mannequin's opaque mask (scale, dx, dy = 1.02, 0, +1), its lowest opaque row put back on the mannequin's so the feet line and the sidecar's anchor hold; sidecar mask recomputed (8 px cells, any alpha over 127), anchor unchanged; WebP q90 with alpha (PIL, method 6).",
+    "prompt": "Image 1 is an unfinished grey mannequin of a resting villager, with its prop, for a hand-painted isometric dark-fantasy medieval village game, on a flat magenta background. Image 2 shows two finished villagers of the same game: copy only their painting style, their ink line and their level of finish, none of their shapes, faces or clothes. Repaint image 1 as a finished painting: exactly the same pose, the same silhouette, the same size and the same position on the picture, the feet and the prop on exactly the same spots. An old man with a short grey beard and thinning grey hair, weathered tan skin, sitting on a wooden barrel with dark iron hoops, hands on his knees; a moss-green wool tunic, a brown leather apron, dark brown hose and worn boots. The blank bucket-shaped head becomes a real human head with a visible face and hair; the props become real painted objects with wood grain, metal and stone. Medieval peasant clothes of wool, linen and leather, muted but clearly coloured, nothing modern. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, no thicker than on the bald man of image 2, thin ink lines inside, visible brush strokes, light from the upper left, matte surfaces, nothing 3D-rendered. The background stays a flat uniform magenta #FF00FF that fills the whole picture: no ground, no cast shadow, no other object, no text.",
+    "tokens": {
+      "input_tokens": 2379,
+      "input_tokens_details": {
+        "image_tokens": 2048,
+        "text_tokens": 331
       },
-      {
-        "path": "docs/designs/village-iso-v1/evidence/T40/peinture2/repos_assis_tonneau_ref.png",
-        "sha256": "e0eb727be0cd4916989e9c4a4e65afa7410abac276605536d12e927c4b2ea5c5"
-      }
-    ],
-    "original_size": [768, 768],
-    "cutout": "adaptive key measured on the signed original (iso_loop recut), alpha of the candidate kept, no blockout mask",
-    "reencoded": "WebP q90 with alpha (PIL, method 6)",
-    "edited": false,
-    "accepted_by": "chef",
-    "review": {
-      "verdict": "pass",
-      "failed_items": [],
-      "file": "docs/designs/village-iso-v1/reviews/T40-peinture.md"
-    }
+      "output_tokens": 1756,
+      "output_tokens_details": {
+        "image_tokens": 1756,
+        "text_tokens": 0
+      },
+      "total_tokens": 4135
+    },
+    "cost": 0.0708,
+    "date": "2026-12-02",
+    "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0"
   },
   "assets/images/village/iso/repos/repos_balaie.webp": {
-    "model": "flux-3-image",
-    "provider": "Black Forest Labs (direct API)",
-    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
-    "signed_original": {
-      "file": "f098eb98ac62e2f1.png",
-      "sha256": "f098eb98ac62e2f13d1516ee0137f33b06fd9b5f7733d5577dafef61c0986857"
-    },
-    "prompt": "Every figure is drawn with a thick, continuous, solid black ink contour around every shape, about as thick as a finger, with no gaps. Colour is two or three flat cel-shading tones per material with hard edges: no painterly rendering, no texture, no rim light, no white edge, no halo. Every figure is fully painted, a whole body with a head and a face, nothing left as a plain mannequin shape.  Image 1 is a flat-shaded blockout that fixes the exact shape, the orthographic camera angle, the framing, the footprint and the base colour of every material of this object. Paint exactly this object as an illustration: the same silhouette, every part in the same place and at the same size, and the colours of image 1 kept as they are, since they are already the colours of the night. It is night: cold moonlight comes from the upper left, so the faces turned to the left are pale and bluish and the faces turned to the right are in deep shadow, exactly as in image 1. The only warm colours are inside the openings, nothing; the walls and the ground around them keep their cold night colours.The object stands alone on a flat studio backdrop of pure chroma green (#00FF00), evenly lit, untouched by the night scene, that fills the whole image from edge to edge, all four corners included; the object ends at its own base and everything around it is that same flat colour. The base is bare, clean-cut stone or timber right up to its inked edge. A village farmer sweeping, bent forward holding a long wooden broom diagonally with its bristles on the ground, in a long brown smock with a pale canvas apron, Every fill is flat, with no gradient: the stone is dull desaturated slate grey with no blue tint, the timber is dark umber brown, and every face turned right is in deep obsidian shadow. No purple, violet or lavender anywhere: the shadows are almost neutral blue-black with very little colour, and the stone, plaster and timber are all dull and desaturated. Image 2 is a finished village character in the exact ink weight and flat shading wanted: copy its contour thickness, its flat tones and its muted colours, and keep the shape, the pose, the angle and the framing of image 1.  Rendered as a dark-fantasy Franco-Belgian graphic-novel illustration with thick, confident black ink outlines and flat cel-shaded color fills with hard-edged shadows. The palette is a cold, desaturated night: the object's shadows are deep obsidian blue (#0B0F19), a cold pale moonlight catches its top edges, and hard-edged cool moonlight falls on it from the upper left. One object alone, seen from above in the same orthographic three-quarter view as image 1, on the flat background described above. Hand-made pre-industrial materials, named by what they are: dressed stone, rough-hewn timber, red-brown clay tiles, straw thatch, wrought iron, woven cloth. The artwork is unsigned and wordless.",
-    "seed": null,
-    "width": 768,
-    "height": 768,
-    "generated": "2026-10-31",
-    "references": [
-      {
-        "path": "scripts/iso/blockouts/renders/repos/repos_balaie.green.png",
-        "sha256": "487088532b56fd4c222de2c0f167e5fb0031e3533c238950040e8faa6b01dd74"
+    "model": "gpt-image-2.6-sunburst (OpenAI Images API), quality high, complexity medium, session repos-paint",
+    "provider": "OpenAI Images API",
+    "derived_from": "~/.cache/bati-art-loop/iso/repos/out/balaie_a.png (sha256 66b514cb4a717524), from the FLUX mannequin it replaces (git show 9c78e3ae4:assets/images/village/iso/repos/repos_balaie.webp)",
+    "how": "Repos paint lot (~/.cache/bati-art-loop/iso/repos: prep.py, paint.py, fit.py): the faceless mannequin of this resting pose cropped onto flat magenta at 1024 as image 1, the finished repos_porte_panier and the smith walker as the style sheet (image 2), one edit (candidate a, first attempt); the model's own alpha, partial alpha snapped (60 to 230) and specks under 400 px dropped, mapped back to the 768 canvas by the inverse crop and the best overlap with the mannequin's opaque mask (scale, dx, dy = 1.02, +6, 0), its lowest opaque row put back on the mannequin's so the feet line and the sidecar's anchor hold; sidecar mask recomputed (8 px cells, any alpha over 127), anchor unchanged; WebP q90 with alpha (PIL, method 6).",
+    "prompt": "Image 1 is an unfinished grey mannequin of a resting villager, with its prop, for a hand-painted isometric dark-fantasy medieval village game, on a flat magenta background. Image 2 shows two finished villagers of the same game: copy only their painting style, their ink line and their level of finish, none of their shapes, faces or clothes. Repaint image 1 as a finished painting: exactly the same pose, the same silhouette, the same size and the same position on the picture, the feet and the prop on exactly the same spots. A young woman with a fair freckled face and a red-brown braid, a pale cream headscarf tied at the nape, sweeping with a straw besom broom on a wooden handle; a faded madder-red wool dress, a linen apron, sleeves rolled up. The blank bucket-shaped head becomes a real human head with a visible face and hair; the props become real painted objects with wood grain, metal and stone. Medieval peasant clothes of wool, linen and leather, muted but clearly coloured, nothing modern. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, no thicker than on the bald man of image 2, thin ink lines inside, visible brush strokes, light from the upper left, matte surfaces, nothing 3D-rendered. The background stays a flat uniform magenta #FF00FF that fills the whole picture: no ground, no cast shadow, no other object, no text.",
+    "tokens": {
+      "input_tokens": 2384,
+      "input_tokens_details": {
+        "image_tokens": 2048,
+        "text_tokens": 336
       },
-      {
-        "path": "docs/designs/village-iso-v1/evidence/T40/peinture2/repos_balaie_ref.png",
-        "sha256": "e0eb727be0cd4916989e9c4a4e65afa7410abac276605536d12e927c4b2ea5c5"
-      }
-    ],
-    "original_size": [768, 768],
-    "cutout": "adaptive key measured on the signed original (iso_loop recut), alpha of the candidate kept, no blockout mask",
-    "reencoded": "WebP q90 with alpha (PIL, method 6)",
-    "edited": false,
-    "accepted_by": "chef",
-    "review": {
-      "verdict": "pass",
-      "failed_items": [],
-      "file": "docs/designs/village-iso-v1/reviews/T40-peinture.md"
-    }
+      "output_tokens": 1756,
+      "output_tokens_details": {
+        "image_tokens": 1756,
+        "text_tokens": 0
+      },
+      "total_tokens": 4140
+    },
+    "cost": 0.0708,
+    "date": "2026-12-02",
+    "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0"
   },
   "assets/images/village/iso/repos/repos_discutent.webp": {
-    "model": "flux-3-image",
-    "provider": "Black Forest Labs (direct API)",
-    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
-    "signed_original": {
-      "file": "f1170e4aa4dedcaf.png",
-      "sha256": "f1170e4aa4dedcaf4de78e71338559aa8d011d46318c0fedcdf4fcdfd9d042bc"
-    },
-    "prompt": "Every figure is drawn with a thick, continuous, solid black ink contour around every shape, about as thick as a finger, with no gaps. Colour is two or three flat cel-shading tones per material with hard edges: no painterly rendering, no texture, no rim light, no white edge, no halo. Every figure is fully painted, a whole body with a head and a face, nothing left as a plain mannequin shape.  Image 1 is a flat-shaded blockout that fixes the exact shape, the orthographic camera angle, the framing, the footprint and the base colour of every material of this object. Paint exactly this object as an illustration: the same silhouette, every part in the same place and at the same size, and the colours of image 1 kept as they are, since they are already the colours of the night. It is night: cold moonlight comes from the upper left, so the faces turned to the left are pale and bluish and the faces turned to the right are in deep shadow, exactly as in image 1. The only warm colours are inside the openings, nothing; the walls and the ground around them keep their cold night colours.The object stands alone on a flat studio backdrop of pure chroma green (#00FF00), evenly lit, untouched by the night scene, that fills the whole image from edge to edge, all four corners included; the object ends at its own base and everything around it is that same flat colour. The base is bare, clean-cut stone or timber right up to its inked edge. Two village people standing in profile facing each other in conversation, both in the same muted brown and slate robes, the left one gesturing with an open hand. Their faces are simple comic faces: dots and short strokes for the eyes, a small line for the mouth, no realistic shading on the faces, skin in the same muted tone as image 2. Both fully painted with head, face and hands, thick black contour, flat cel-shading, no rim light, Every fill is flat, with no gradient: the stone is dull desaturated slate grey with no blue tint, the timber is dark umber brown, and every face turned right is in deep obsidian shadow. No purple, violet or lavender anywhere: the shadows are almost neutral blue-black with very little colour, and the stone, plaster and timber are all dull and desaturated. Image 2 is a finished village character in the exact ink weight and flat shading wanted: copy its contour thickness, its flat tones and its muted colours, and keep the shape, the pose, the angle and the framing of image 1.  Rendered as a dark-fantasy Franco-Belgian graphic-novel illustration with thick, confident black ink outlines and flat cel-shaded color fills with hard-edged shadows. The palette is a cold, desaturated night: the object's shadows are deep obsidian blue (#0B0F19), a cold pale moonlight catches its top edges, and hard-edged cool moonlight falls on it from the upper left. One object alone, seen from above in the same orthographic three-quarter view as image 1, on the flat background described above. Hand-made pre-industrial materials, named by what they are: dressed stone, rough-hewn timber, red-brown clay tiles, straw thatch, wrought iron, woven cloth. The artwork is unsigned and wordless.",
-    "seed": null,
-    "width": 768,
-    "height": 768,
-    "generated": "2026-10-31",
-    "references": [
-      {
-        "path": "scripts/iso/blockouts/renders/repos/repos_discutent.green.png",
-        "sha256": "2572b6a83c604253400df6de1dfc8441e81cd3696aa6c04c283a9251c8594057"
+    "model": "gpt-image-2.6-sunburst (OpenAI Images API), quality high, complexity medium, session repos-paint",
+    "provider": "OpenAI Images API",
+    "derived_from": "~/.cache/bati-art-loop/iso/repos/out/discutent_a.png (sha256 32598c58596b3874), from the FLUX mannequin it replaces (git show 9c78e3ae4:assets/images/village/iso/repos/repos_discutent.webp)",
+    "how": "Repos paint lot (~/.cache/bati-art-loop/iso/repos: prep.py, paint.py, fit.py): the faceless mannequin of this resting pose cropped onto flat magenta at 1024 as image 1, the finished repos_porte_panier and the smith walker as the style sheet (image 2), one edit (candidate a, first attempt); the model's own alpha, partial alpha snapped (60 to 230) and specks under 400 px dropped, mapped back to the 768 canvas by the inverse crop and the best overlap with the mannequin's opaque mask (scale, dx, dy = 1.02, +3, +3), its lowest opaque row put back on the mannequin's so the feet line and the sidecar's anchor hold; sidecar mask recomputed (8 px cells, any alpha over 127), anchor unchanged; WebP q90 with alpha (PIL, method 6).",
+    "prompt": "Image 1 is an unfinished grey mannequin of a resting villager, with its prop, for a hand-painted isometric dark-fantasy medieval village game, on a flat magenta background. Image 2 shows two finished villagers of the same game: copy only their painting style, their ink line and their level of finish, none of their shapes, faces or clothes. Repaint image 1 as a finished painting: exactly the same pose, the same silhouette, the same size and the same position on the picture, the feet and the prop on exactly the same spots. Two villagers talking. On the left a middle-aged man with dark brown skin, short black curly hair and a short beard, gesturing with an open hand, in a long ochre-brown wool tunic with a rope belt. On the right a young woman with light olive skin and black hair in a bun, listening with her hands clasped, in a dull blue wool dress with a cream linen apron. The blank bucket-shaped head becomes a real human head with a visible face and hair; the props become real painted objects with wood grain, metal and stone. Medieval peasant clothes of wool, linen and leather, muted but clearly coloured, nothing modern. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, no thicker than on the bald man of image 2, thin ink lines inside, visible brush strokes, light from the upper left, matte surfaces, nothing 3D-rendered. The background stays a flat uniform magenta #FF00FF that fills the whole picture: no ground, no cast shadow, no other object, no text.",
+    "tokens": {
+      "input_tokens": 2410,
+      "input_tokens_details": {
+        "image_tokens": 2048,
+        "text_tokens": 362
       },
-      {
-        "path": "docs/designs/village-iso-v1/evidence/T40/peinture3/repos_discutent_ref.png",
-        "sha256": "4625113c969d0209ef05a94451c457697f0323e103c841df423fe780def50c10"
-      }
-    ],
-    "original_size": [768, 768],
-    "cutout": "adaptive key measured on the signed original (iso_loop recut), alpha of the candidate kept, no blockout mask",
-    "reencoded": "WebP q90 with alpha (PIL, method 6)",
-    "edited": false,
-    "accepted_by": "chef",
-    "review": {
-      "verdict": "pass",
-      "failed_items": [],
-      "file": "docs/designs/village-iso-v1/reviews/T40-peinture.md"
-    }
+      "output_tokens": 1756,
+      "output_tokens_details": {
+        "image_tokens": 1756,
+        "text_tokens": 0
+      },
+      "total_tokens": 4166
+    },
+    "cost": 0.0709,
+    "date": "2026-12-02",
+    "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0"
   },
   "assets/images/village/iso/repos/repos_dort.webp": {
-    "model": "flux-3-image",
-    "provider": "Black Forest Labs (direct API)",
-    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
-    "signed_original": {
-      "file": "e1c2e790f2fa44fb.png",
-      "sha256": "e1c2e790f2fa44fbb7a6bcc0b35d9dad8ea239e3848b11d312d3feadcddab201"
-    },
-    "prompt": "Every figure is drawn with a thick, continuous, solid black ink contour around every shape, about as thick as a finger, with no gaps. Colour is two or three flat cel-shading tones per material with hard edges: no painterly rendering, no texture, no rim light, no white edge, no halo. Every figure is fully painted, a whole body with a head and a face, nothing left as a plain mannequin shape.  Image 1 is a flat-shaded blockout that fixes the exact shape, the orthographic camera angle, the framing, the footprint and the base colour of every material of this object. Paint exactly this object as an illustration: the same silhouette, every part in the same place and at the same size, and the colours of image 1 kept as they are, since they are already the colours of the night. It is night: cold moonlight comes from the upper left, so the faces turned to the left are pale and bluish and the faces turned to the right are in deep shadow, exactly as in image 1. The only warm colours are inside the openings, nothing; the walls and the ground around them keep their cold night colours.The object stands alone on a flat studio backdrop of pure chroma green (#00FF00), evenly lit, untouched by the night scene, that fills the whole image from edge to edge, all four corners included; the object ends at its own base and everything around it is that same flat colour. The base is bare, clean-cut stone or timber right up to its inked edge. Only the person is painted, sitting on the ground asleep, leaning back on nothing: no wall, no stone, no background object. A village farmer with the head dropped on the chest and the arms crossed, in a long brown smock, Every fill is flat, with no gradient: the stone is dull desaturated slate grey with no blue tint, the timber is dark umber brown, and every face turned right is in deep obsidian shadow. No purple, violet or lavender anywhere: the shadows are almost neutral blue-black with very little colour, and the stone, plaster and timber are all dull and desaturated. Image 2 is a finished village character in the exact ink weight and flat shading wanted: copy its contour thickness, its flat tones and its muted colours, and keep the shape, the pose, the angle and the framing of image 1.  Rendered as a dark-fantasy Franco-Belgian graphic-novel illustration with thick, confident black ink outlines and flat cel-shaded color fills with hard-edged shadows. The palette is a cold, desaturated night: the object's shadows are deep obsidian blue (#0B0F19), a cold pale moonlight catches its top edges, and hard-edged cool moonlight falls on it from the upper left. One object alone, seen from above in the same orthographic three-quarter view as image 1, on the flat background described above. Hand-made pre-industrial materials, named by what they are: dressed stone, rough-hewn timber, red-brown clay tiles, straw thatch, wrought iron, woven cloth. The artwork is unsigned and wordless.",
-    "seed": null,
-    "width": 768,
-    "height": 768,
-    "generated": "2026-10-31",
-    "references": [
-      {
-        "path": "scripts/iso/blockouts/renders/repos/repos_dort.green.png",
-        "sha256": "fd29f93063bc67c80e6aa6be5bdee4a0f220c8cd4e84fbe2709c6bb41dd76d8c"
+    "model": "gpt-image-2.6-sunburst (OpenAI Images API), quality high, complexity medium, session repos-paint",
+    "provider": "OpenAI Images API",
+    "derived_from": "~/.cache/bati-art-loop/iso/repos/out/dort_a.png (sha256 7feee22ccbc2e3fa), from the FLUX mannequin it replaces (git show 9c78e3ae4:assets/images/village/iso/repos/repos_dort.webp)",
+    "how": "Repos paint lot (~/.cache/bati-art-loop/iso/repos: prep.py, paint.py, fit.py): the faceless mannequin of this resting pose cropped onto flat magenta at 1024 as image 1, the finished repos_porte_panier and the smith walker as the style sheet (image 2), one edit (candidate a, first attempt); the model's own alpha, partial alpha snapped (60 to 230) and specks under 400 px dropped, mapped back to the 768 canvas by the inverse crop and the best overlap with the mannequin's opaque mask (scale, dx, dy = 1.04, +3, +3), its lowest opaque row put back on the mannequin's so the feet line and the sidecar's anchor hold; sidecar mask recomputed (8 px cells, any alpha over 127), anchor unchanged; WebP q90 with alpha (PIL, method 6).",
+    "prompt": "Image 1 is an unfinished grey mannequin of a resting villager, with its prop, for a hand-painted isometric dark-fantasy medieval village game, on a flat magenta background. Image 2 shows two finished villagers of the same game: copy only their painting style, their ink line and their level of finish, none of their shapes, faces or clothes. Repaint image 1 as a finished painting: exactly the same pose, the same silhouette, the same size and the same position on the picture, the feet and the prop on exactly the same spots. A young man with a mop of copper-red hair asleep, sitting with his arms crossed and his chin on his chest, eyes closed, a dark green wool cloak with the hood down over a brown tunic, worn boots. The blank bucket-shaped head becomes a real human head with a visible face and hair; the props become real painted objects with wood grain, metal and stone. Medieval peasant clothes of wool, linen and leather, muted but clearly coloured, nothing modern. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, no thicker than on the bald man of image 2, thin ink lines inside, visible brush strokes, light from the upper left, matte surfaces, nothing 3D-rendered. The background stays a flat uniform magenta #FF00FF that fills the whole picture: no ground, no cast shadow, no other object, no text.",
+    "tokens": {
+      "input_tokens": 2372,
+      "input_tokens_details": {
+        "image_tokens": 2048,
+        "text_tokens": 324
       },
-      {
-        "path": "docs/designs/village-iso-v1/evidence/T40/peinture2/repos_dort_ref.png",
-        "sha256": "6ee3c7e0b31877c4a2bacc8d2106b08f694bc20487d56dbdb4479813fee0c291"
-      }
-    ],
-    "original_size": [768, 768],
-    "cutout": "adaptive key measured on the signed original (iso_loop recut), alpha of the candidate kept, no blockout mask",
-    "reencoded": "WebP q90 with alpha (PIL, method 6)",
-    "edited": false,
-    "accepted_by": "chef",
-    "review": {
-      "verdict": "pass",
-      "failed_items": [],
-      "file": "docs/designs/village-iso-v1/reviews/T40-peinture.md"
-    }
+      "output_tokens": 1756,
+      "output_tokens_details": {
+        "image_tokens": 1756,
+        "text_tokens": 0
+      },
+      "total_tokens": 4128
+    },
+    "cost": 0.0707,
+    "date": "2026-12-02",
+    "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0"
   },
   "assets/images/village/iso/repos/repos_lit.webp": {
-    "model": "flux-3-image",
-    "provider": "Black Forest Labs (direct API)",
-    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
-    "signed_original": {
-      "file": "fbe40a95050f0b8a.png",
-      "sha256": "fbe40a95050f0b8ae1aed86a804ecf6dc2f81d8ce3e59bd53a78e4e5b79118db"
-    },
-    "prompt": "Image 1 is a flat-shaded blockout that fixes the exact shape, the orthographic camera angle, the framing, the footprint and the base colour of every material of this object. Paint exactly this object as an illustration: the same silhouette, every part in the same place and at the same size, and the colours of image 1 kept as they are, since they are already the colours of the night. It is night: cold moonlight comes from the upper left, so the faces turned to the left are pale and bluish and the faces turned to the right are in deep shadow, exactly as in image 1. The only warm colours are inside the openings, nothing; the walls and the ground around them keep their cold night colours.The object stands alone on a flat studio backdrop of pure chroma green (#00FF00), evenly lit, untouched by the night scene, that fills the whole image from edge to edge, all four corners included; the object ends at its own base and everything around it is that same flat colour. The base is bare, clean-cut stone or timber right up to its inked edge. A village sage standing and reading, holding an unrolled parchment in both hands in front of the chest with the head bent down, in a long dark slate-blue robe, Every fill is flat, with no gradient: the stone is dull desaturated slate grey with no blue tint, the timber is dark umber brown, and every face turned right is in deep obsidian shadow. No purple, violet or lavender anywhere: the shadows are almost neutral blue-black with very little colour, and the stone, plaster and timber are all dull and desaturated. Every outline is a thick, continuous, solid black ink line, about as thick as a finger, with no gaps and no thin hatching. Shading is crisp cel-shading in two or three flat tones per material, with hard edges.  Image 2 is a finished village character in the app's own artwork: take from it the style, the face, the materials and the colours, and keep the shape, the pose, the angle and the framing of image 1. Every figure has a full head with a face, and a whole body. The colours stay muted and dull: no bright red, no light blue, no violet, no shiny metal highlights.  Rendered as a dark-fantasy Franco-Belgian graphic-novel illustration with thick, confident black ink outlines and flat cel-shaded color fills with hard-edged shadows. The palette is a cold, desaturated night: the object's shadows are deep obsidian blue (#0B0F19), a cold pale moonlight catches its top edges, and hard-edged cool moonlight falls on it from the upper left. One object alone, seen from above in the same orthographic three-quarter view as image 1, on the flat background described above. Hand-made pre-industrial materials, named by what they are: dressed stone, rough-hewn timber, red-brown clay tiles, straw thatch, wrought iron, woven cloth. The artwork is unsigned and wordless.",
-    "seed": null,
-    "width": 768,
-    "height": 768,
-    "generated": "2026-10-31",
-    "references": [
-      {
-        "path": "scripts/iso/blockouts/renders/repos/repos_lit.green.png",
-        "sha256": "f6849251b6d246e647741dab035dbd0ace1201c93eaad850388806477ae913eb"
+    "model": "gpt-image-2.6-sunburst (OpenAI Images API), quality high, complexity medium, session repos-paint",
+    "provider": "OpenAI Images API",
+    "derived_from": "~/.cache/bati-art-loop/iso/repos/out/lit_a.png (sha256 c98ba1fb239fae45), from the FLUX mannequin it replaces (git show 9c78e3ae4:assets/images/village/iso/repos/repos_lit.webp)",
+    "how": "Repos paint lot (~/.cache/bati-art-loop/iso/repos: prep.py, paint.py, fit.py): the faceless mannequin of this resting pose cropped onto flat magenta at 1024 as image 1, the finished repos_porte_panier and the smith walker as the style sheet (image 2), one edit (candidate a, first attempt); the model's own alpha, partial alpha snapped (60 to 230) and specks under 400 px dropped, mapped back to the 768 canvas by the inverse crop and the best overlap with the mannequin's opaque mask (scale, dx, dy = 1.04, +3, -1), its lowest opaque row put back on the mannequin's so the feet line and the sidecar's anchor hold; sidecar mask recomputed (8 px cells, any alpha over 127), anchor unchanged; WebP q90 with alpha (PIL, method 6).",
+    "prompt": "Image 1 is an unfinished grey mannequin of a resting villager, with its prop, for a hand-painted isometric dark-fantasy medieval village game, on a flat magenta background. Image 2 shows two finished villagers of the same game: copy only their painting style, their ink line and their level of finish, none of their shapes, faces or clothes. Repaint image 1 as a finished painting: exactly the same pose, the same silhouette, the same size and the same position on the picture, the feet and the prop on exactly the same spots. A middle-aged man with olive skin, a bald crown with a grey fringe, reading an open leather-bound book held in both hands, the book open toward the viewer with pale pages; a long russet-brown wool robe with a darker blue tabard and a leather belt. The blank bucket-shaped head becomes a real human head with a visible face and hair; the props become real painted objects with wood grain, metal and stone. Medieval peasant clothes of wool, linen and leather, muted but clearly coloured, nothing modern. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, no thicker than on the bald man of image 2, thin ink lines inside, visible brush strokes, light from the upper left, matte surfaces, nothing 3D-rendered. The background stays a flat uniform magenta #FF00FF that fills the whole picture: no ground, no cast shadow, no other object, no text.",
+    "tokens": {
+      "input_tokens": 2383,
+      "input_tokens_details": {
+        "image_tokens": 2048,
+        "text_tokens": 335
       },
-      {
-        "path": "docs/designs/village-iso-v1/evidence/T40/peinture/repos_lit_ref.png",
-        "sha256": "53582c0985ada8544be77b7ebd468a3afecf23d61a08628adffd44171c416bb0"
-      }
-    ],
-    "original_size": [768, 768],
-    "cutout": "adaptive key measured on the signed original (iso_loop recut), alpha of the candidate kept, no blockout mask",
-    "reencoded": "WebP q90 with alpha (PIL, method 6)",
-    "edited": false,
-    "accepted_by": "chef",
-    "review": {
-      "verdict": "pass",
-      "failed_items": [],
-      "file": "docs/designs/village-iso-v1/reviews/T40-peinture.md"
-    }
+      "output_tokens": 1756,
+      "output_tokens_details": {
+        "image_tokens": 1756,
+        "text_tokens": 0
+      },
+      "total_tokens": 4139
+    },
+    "cost": 0.0708,
+    "date": "2026-12-02",
+    "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0"
   },
   "assets/images/village/iso/repos/repos_porte_panier.webp": {
     "model": "flux-3-image",
@@ -7116,106 +7061,73 @@
     }
   },
   "assets/images/village/iso/repos/repos_puise.webp": {
-    "model": "flux-3-image",
-    "provider": "Black Forest Labs (direct API)",
-    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
-    "signed_original": {
-      "file": "257835e8f58f0dce.png",
-      "sha256": "257835e8f58f0dce60c70d235c49d606ae6da1bbafccc81195347a3157f0e458"
-    },
-    "prompt": "Every figure is drawn with a thick, continuous, solid black ink contour around every shape, about as thick as a finger, with no gaps. Colour is two or three flat cel-shading tones per material with hard edges: no painterly rendering, no texture, no rim light, no white edge, no halo. Every figure is fully painted, a whole body with a head and a face, nothing left as a plain mannequin shape.  Image 1 is a flat-shaded blockout that fixes the exact shape, the orthographic camera angle, the framing, the footprint and the base colour of every material of this object. Paint exactly this object as an illustration: the same silhouette, every part in the same place and at the same size, and the colours of image 1 kept as they are, since they are already the colours of the night. It is night: cold moonlight comes from the upper left, so the faces turned to the left are pale and bluish and the faces turned to the right are in deep shadow, exactly as in image 1. The only warm colours are inside the openings, nothing; the walls and the ground around them keep their cold night colours.The object stands alone on a flat studio backdrop of pure chroma green (#00FF00), evenly lit, untouched by the night scene, that fills the whole image from edge to edge, all four corners included; the object ends at its own base and everything around it is that same flat colour. The base is bare, clean-cut stone or timber right up to its inked edge. A village figure bent over a low round stone well rim, one hand on the handle of a full wooden bucket standing on the rim, in a brown hooded robe, Every fill is flat, with no gradient: the stone is dull desaturated slate grey with no blue tint, the timber is dark umber brown, and every face turned right is in deep obsidian shadow. No purple, violet or lavender anywhere: the shadows are almost neutral blue-black with very little colour, and the stone, plaster and timber are all dull and desaturated. Image 2 is a finished village character in the exact ink weight and flat shading wanted: copy its contour thickness, its flat tones and its muted colours, and keep the shape, the pose, the angle and the framing of image 1.  Rendered as a dark-fantasy Franco-Belgian graphic-novel illustration with thick, confident black ink outlines and flat cel-shaded color fills with hard-edged shadows. The palette is a cold, desaturated night: the object's shadows are deep obsidian blue (#0B0F19), a cold pale moonlight catches its top edges, and hard-edged cool moonlight falls on it from the upper left. One object alone, seen from above in the same orthographic three-quarter view as image 1, on the flat background described above. Hand-made pre-industrial materials, named by what they are: dressed stone, rough-hewn timber, red-brown clay tiles, straw thatch, wrought iron, woven cloth. The artwork is unsigned and wordless.",
-    "seed": null,
-    "width": 768,
-    "height": 768,
-    "generated": "2026-10-31",
-    "references": [
-      {
-        "path": "scripts/iso/blockouts/renders/repos/repos_puise.green.png",
-        "sha256": "15b9e2727c0830d1c18b9d23df41b811f45469c1b358d5ebca2479fdfd5fd7d8"
+    "model": "gpt-image-2.6-sunburst (OpenAI Images API), quality high, complexity medium, session repos-paint",
+    "provider": "OpenAI Images API",
+    "derived_from": "~/.cache/bati-art-loop/iso/repos/out/puise_a.png (sha256 8b03f400c59a521f), from the FLUX mannequin it replaces (git show 9c78e3ae4:assets/images/village/iso/repos/repos_puise.webp)",
+    "how": "Repos paint lot (~/.cache/bati-art-loop/iso/repos: prep.py, paint.py, fit.py): the faceless mannequin of this resting pose cropped onto flat magenta at 1024 as image 1, the finished repos_porte_panier and the smith walker as the style sheet (image 2), one edit (candidate a, first attempt); the model's own alpha, partial alpha snapped (60 to 230) and specks under 400 px dropped, mapped back to the 768 canvas by the inverse crop and the best overlap with the mannequin's opaque mask (scale, dx, dy = 1.02, -3, +1), its lowest opaque row put back on the mannequin's so the feet line and the sidecar's anchor hold; sidecar mask recomputed (8 px cells, any alpha over 127), anchor unchanged; WebP q90 with alpha (PIL, method 6).",
+    "prompt": "Image 1 is an unfinished grey mannequin of a resting villager, with its prop, for a hand-painted isometric dark-fantasy medieval village game, on a flat magenta background. Image 2 shows two finished villagers of the same game: copy only their painting style, their ink line and their level of finish, none of their shapes, faces or clothes. Repaint image 1 as a finished painting: exactly the same pose, the same silhouette, the same size and the same position on the picture, the feet and the prop on exactly the same spots. A woman of about forty with brown skin and dark hair tied back under an ochre kerchief, leaning to lift a wooden bucket with iron bands from a long stone water trough made of grey cut stone blocks with mossy joints and dark water inside; a rust-orange wool bodice over a cream shirt with rolled sleeves. The blank bucket-shaped head becomes a real human head with a visible face and hair; the props become real painted objects with wood grain, metal and stone. Medieval peasant clothes of wool, linen and leather, muted but clearly coloured, nothing modern. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, no thicker than on the bald man of image 2, thin ink lines inside, visible brush strokes, light from the upper left, matte surfaces, nothing 3D-rendered. The background stays a flat uniform magenta #FF00FF that fills the whole picture: no ground, no cast shadow, no other object, no text.",
+    "tokens": {
+      "input_tokens": 2391,
+      "input_tokens_details": {
+        "image_tokens": 2048,
+        "text_tokens": 343
       },
-      {
-        "path": "docs/designs/village-iso-v1/evidence/T40/peinture2/repos_puise_ref.png",
-        "sha256": "6ee3c7e0b31877c4a2bacc8d2106b08f694bc20487d56dbdb4479813fee0c291"
-      }
-    ],
-    "original_size": [768, 768],
-    "cutout": "adaptive key measured on the signed original (iso_loop recut), alpha of the candidate kept, no blockout mask",
-    "reencoded": "WebP q90 with alpha (PIL, method 6)",
-    "edited": false,
-    "accepted_by": "chef",
-    "review": {
-      "verdict": "pass",
-      "failed_items": [],
-      "file": "docs/designs/village-iso-v1/reviews/T40-peinture.md"
-    }
+      "output_tokens": 1756,
+      "output_tokens_details": {
+        "image_tokens": 1756,
+        "text_tokens": 0
+      },
+      "total_tokens": 4147
+    },
+    "cost": 0.0708,
+    "date": "2026-12-02",
+    "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0"
   },
   "assets/images/village/iso/repos/repos_range_caisses.webp": {
-    "model": "flux-3-image",
-    "provider": "Black Forest Labs (direct API)",
-    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
-    "signed_original": {
-      "file": "dd5060032b5a73c8.png",
-      "sha256": "dd5060032b5a73c871f412964d109db2c5091049f1e912e40fb24f88f2c703c4"
-    },
-    "prompt": "Every figure is drawn with a thick, continuous, solid black ink contour around every shape, about as thick as a finger, with no gaps. Colour is two or three flat cel-shading tones per material with hard edges: no painterly rendering, no texture, no rim light, no white edge, no halo. Every figure is fully painted, a whole body with a head and a face, nothing left as a plain mannequin shape.  Image 1 is a flat-shaded blockout that fixes the exact shape, the orthographic camera angle, the framing, the footprint and the base colour of every material of this object. Paint exactly this object as an illustration: the same silhouette, every part in the same place and at the same size, and the colours of image 1 kept as they are, since they are already the colours of the night. It is night: cold moonlight comes from the upper left, so the faces turned to the left are pale and bluish and the faces turned to the right are in deep shadow, exactly as in image 1. The only warm colours are inside the openings, nothing; the walls and the ground around them keep their cold night colours.The object stands alone on a flat studio backdrop of pure chroma green (#00FF00), evenly lit, untouched by the night scene, that fills the whole image from edge to edge, all four corners included; the object ends at its own base and everything around it is that same flat colour. The base is bare, clean-cut stone or timber right up to its inked edge. A village farmer bent over lifting a plain wooden crate, with two more plain wooden crates stacked beside, flat brown wood with no grain texture, in a long brown smock with a pale apron, Every fill is flat, with no gradient: the stone is dull desaturated slate grey with no blue tint, the timber is dark umber brown, and every face turned right is in deep obsidian shadow. No purple, violet or lavender anywhere: the shadows are almost neutral blue-black with very little colour, and the stone, plaster and timber are all dull and desaturated. Image 2 is a finished village character in the exact ink weight and flat shading wanted: copy its contour thickness, its flat tones and its muted colours, and keep the shape, the pose, the angle and the framing of image 1.  Rendered as a dark-fantasy Franco-Belgian graphic-novel illustration with thick, confident black ink outlines and flat cel-shaded color fills with hard-edged shadows. The palette is a cold, desaturated night: the object's shadows are deep obsidian blue (#0B0F19), a cold pale moonlight catches its top edges, and hard-edged cool moonlight falls on it from the upper left. One object alone, seen from above in the same orthographic three-quarter view as image 1, on the flat background described above. Hand-made pre-industrial materials, named by what they are: dressed stone, rough-hewn timber, red-brown clay tiles, straw thatch, wrought iron, woven cloth. The artwork is unsigned and wordless.",
-    "seed": null,
-    "width": 768,
-    "height": 768,
-    "generated": "2026-10-31",
-    "references": [
-      {
-        "path": "scripts/iso/blockouts/renders/repos/repos_range_caisses.green.png",
-        "sha256": "b665b351ce1b1824e1b7d2763c091311951e728568aff4f4158c725e6bd5f01b"
+    "model": "gpt-image-2.6-sunburst (OpenAI Images API), quality high, complexity medium, session repos-paint",
+    "provider": "OpenAI Images API",
+    "derived_from": "~/.cache/bati-art-loop/iso/repos/out/range_caisses_a.png (sha256 8a33a96380612345), from the FLUX mannequin it replaces (git show 9c78e3ae4:assets/images/village/iso/repos/repos_range_caisses.webp)",
+    "how": "Repos paint lot (~/.cache/bati-art-loop/iso/repos: prep.py, paint.py, fit.py): the faceless mannequin of this resting pose cropped onto flat magenta at 1024 as image 1, the finished repos_porte_panier and the smith walker as the style sheet (image 2), one edit (candidate a, first attempt); the model's own alpha, partial alpha snapped (60 to 230) and specks under 400 px dropped, mapped back to the 768 canvas by the inverse crop and the best overlap with the mannequin's opaque mask (scale, dx, dy = 1.02, +3, +2), its lowest opaque row put back on the mannequin's so the feet line and the sidecar's anchor hold; sidecar mask recomputed (8 px cells, any alpha over 127), anchor unchanged; WebP q90 with alpha (PIL, method 6).",
+    "prompt": "Image 1 is an unfinished grey mannequin of a resting villager, with its prop, for a hand-painted isometric dark-fantasy medieval village game, on a flat magenta background. Image 2 shows two finished villagers of the same game: copy only their painting style, their ink line and their level of finish, none of their shapes, faces or clothes. Repaint image 1 as a finished painting: exactly the same pose, the same silhouette, the same size and the same position on the picture, the feet and the prop on exactly the same spots. A stocky bald man with a thick brown beard and ruddy skin carrying a wooden crate, next to a stack of three wooden crates made of planks with nailed corners and a rope tied round the top one; a grey-green linen shirt with rolled sleeves, a brown leather apron. The blank bucket-shaped head becomes a real human head with a visible face and hair; the props become real painted objects with wood grain, metal and stone. Medieval peasant clothes of wool, linen and leather, muted but clearly coloured, nothing modern. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, no thicker than on the bald man of image 2, thin ink lines inside, visible brush strokes, light from the upper left, matte surfaces, nothing 3D-rendered. The background stays a flat uniform magenta #FF00FF that fills the whole picture: no ground, no cast shadow, no other object, no text.",
+    "tokens": {
+      "input_tokens": 2384,
+      "input_tokens_details": {
+        "image_tokens": 2048,
+        "text_tokens": 336
       },
-      {
-        "path": "docs/designs/village-iso-v1/evidence/T40/peinture2/repos_range_caisses_ref.png",
-        "sha256": "e0eb727be0cd4916989e9c4a4e65afa7410abac276605536d12e927c4b2ea5c5"
-      }
-    ],
-    "original_size": [768, 768],
-    "cutout": "adaptive key measured on the signed original (iso_loop recut), alpha of the candidate kept, no blockout mask",
-    "reencoded": "WebP q90 with alpha (PIL, method 6)",
-    "edited": false,
-    "accepted_by": "chef",
-    "review": {
-      "verdict": "pass",
-      "failed_items": [],
-      "file": "docs/designs/village-iso-v1/reviews/T40-peinture.md"
-    }
+      "output_tokens": 1756,
+      "output_tokens_details": {
+        "image_tokens": 1756,
+        "text_tokens": 0
+      },
+      "total_tokens": 4140
+    },
+    "cost": 0.0708,
+    "date": "2026-12-02",
+    "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0"
   },
   "assets/images/village/iso/repos/repos_regarde_loin.webp": {
-    "model": "flux-3-image",
-    "provider": "Black Forest Labs (direct API)",
-    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
-    "signed_original": {
-      "file": "a233ed73fdfaf577.png",
-      "sha256": "a233ed73fdfaf577712ef0bec248f08cd7526608a435d7385a351f64e3081108"
-    },
-    "prompt": "Image 1 is a flat-shaded blockout that fixes the exact shape, the orthographic camera angle, the framing, the footprint and the base colour of every material of this object. Paint exactly this object as an illustration: the same silhouette, every part in the same place and at the same size, and the colours of image 1 kept as they are, since they are already the colours of the night. It is night: cold moonlight comes from the upper left, so the faces turned to the left are pale and bluish and the faces turned to the right are in deep shadow, exactly as in image 1. The only warm colours are inside the openings, nothing; the walls and the ground around them keep their cold night colours.The object stands alone on a flat studio backdrop of pure chroma green (#00FF00), evenly lit, untouched by the night scene, that fills the whole image from edge to edge, all four corners included; the object ends at its own base and everything around it is that same flat colour. The base is bare, clean-cut stone or timber right up to its inked edge. A village lookout leaning with both elbows on a wooden fence rail, the chin raised looking into the distance and one foot crossed over the other, in a long dark slate-blue hooded coat, Every fill is flat, with no gradient: the stone is dull desaturated slate grey with no blue tint, the timber is dark umber brown, and every face turned right is in deep obsidian shadow. No purple, violet or lavender anywhere: the shadows are almost neutral blue-black with very little colour, and the stone, plaster and timber are all dull and desaturated. Every outline is a thick, continuous, solid black ink line, about as thick as a finger, with no gaps and no thin hatching. Shading is crisp cel-shading in two or three flat tones per material, with hard edges.  Image 2 is a finished village character in the app's own artwork: take from it the style, the face, the materials and the colours, and keep the shape, the pose, the angle and the framing of image 1. Every figure has a full head with a face, and a whole body. The colours stay muted and dull: no bright red, no light blue, no violet, no shiny metal highlights.  Rendered as a dark-fantasy Franco-Belgian graphic-novel illustration with thick, confident black ink outlines and flat cel-shaded color fills with hard-edged shadows. The palette is a cold, desaturated night: the object's shadows are deep obsidian blue (#0B0F19), a cold pale moonlight catches its top edges, and hard-edged cool moonlight falls on it from the upper left. One object alone, seen from above in the same orthographic three-quarter view as image 1, on the flat background described above. Hand-made pre-industrial materials, named by what they are: dressed stone, rough-hewn timber, red-brown clay tiles, straw thatch, wrought iron, woven cloth. The artwork is unsigned and wordless.",
-    "seed": null,
-    "width": 768,
-    "height": 768,
-    "generated": "2026-10-31",
-    "references": [
-      {
-        "path": "scripts/iso/blockouts/renders/repos/repos_regarde_loin.green.png",
-        "sha256": "a00ed481fd363919136ca1279f5606a37808e9e23d89b837fdc8b3a64cf6d69d"
+    "model": "gpt-image-2.6-sunburst (OpenAI Images API), quality high, complexity medium, session repos-paint",
+    "provider": "OpenAI Images API",
+    "derived_from": "~/.cache/bati-art-loop/iso/repos/out/regarde_loin_a.png (sha256 128d21fe6dff8c83), from the FLUX mannequin it replaces (git show 9c78e3ae4:assets/images/village/iso/repos/repos_regarde_loin.webp)",
+    "how": "Repos paint lot (~/.cache/bati-art-loop/iso/repos: prep.py, paint.py, fit.py): the faceless mannequin of this resting pose cropped onto flat magenta at 1024 as image 1, the finished repos_porte_panier and the smith walker as the style sheet (image 2), one edit (candidate a, first attempt); the model's own alpha, partial alpha snapped (60 to 230) and specks under 400 px dropped, mapped back to the 768 canvas by the inverse crop and the best overlap with the mannequin's opaque mask (scale, dx, dy = 1.00, 0, -1), its lowest opaque row put back on the mannequin's so the feet line and the sidecar's anchor hold; sidecar mask recomputed (8 px cells, any alpha over 127), anchor unchanged; WebP q90 with alpha (PIL, method 6).",
+    "prompt": "Image 1 is an unfinished grey mannequin of a resting villager, with its prop, for a hand-painted isometric dark-fantasy medieval village game, on a flat magenta background. Image 2 shows two finished villagers of the same game: copy only their painting style, their ink line and their level of finish, none of their shapes, faces or clothes. Repaint image 1 as a finished painting: exactly the same pose, the same silhouette, the same size and the same position on the picture, the feet and the prop on exactly the same spots. A lanky young man with black hair and light skin, a mustard-yellow wool scarf, leaning his forearms on a weathered wooden fence of split grey-brown rails and posts, looking far away into the distance; a dark teal wool tunic and brown trousers. The blank bucket-shaped head becomes a real human head with a visible face and hair; the props become real painted objects with wood grain, metal and stone. Medieval peasant clothes of wool, linen and leather, muted but clearly coloured, nothing modern. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, no thicker than on the bald man of image 2, thin ink lines inside, visible brush strokes, light from the upper left, matte surfaces, nothing 3D-rendered. The background stays a flat uniform magenta #FF00FF that fills the whole picture: no ground, no cast shadow, no other object, no text.",
+    "tokens": {
+      "input_tokens": 2381,
+      "input_tokens_details": {
+        "image_tokens": 2048,
+        "text_tokens": 333
       },
-      {
-        "path": "docs/designs/village-iso-v1/evidence/T40/peinture/repos_regarde_loin_ref.png",
-        "sha256": "f8b5be4424c3707f88b576c438d05b484c8c5aab8155eff4568d9ff533670733"
-      }
-    ],
-    "original_size": [768, 768],
-    "cutout": "adaptive key measured on the signed original (iso_loop recut), alpha of the candidate kept, no blockout mask",
-    "reencoded": "WebP q90 with alpha (PIL, method 6)",
-    "edited": false,
-    "accepted_by": "chef",
-    "review": {
-      "verdict": "pass",
-      "failed_items": [],
-      "file": "docs/designs/village-iso-v1/reviews/T40-peinture.md"
-    }
+      "output_tokens": 1756,
+      "output_tokens_details": {
+        "image_tokens": 1756,
+        "text_tokens": 0
+      },
+      "total_tokens": 4137
+    },
+    "cost": 0.0708,
+    "date": "2026-12-02",
+    "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0"
   },
   "assets/images/village/iso/rigs/champion_body.webp": {
     "derived_from": "assets/images/village/iso/pieces/villageois_champion_face.webp",

@@ -279,6 +279,39 @@ describe.each([
       expect(buildingsDrawn()).toEqual([...standingAt(content, 2)].sort());
     });
 
+    test("the guardian bar, folded at first, picks the species, the stage, the band and the next day", async () => {
+      await open({ palier: "12", jour: "3" });
+      expect(screen.queryByTestId("dev-iso-gardiens")).toBeNull();
+      await fireEvent.press(screen.getByTestId("dev-iso-gardien"));
+      expect(screen.getByTestId("dev-iso-gardiens")).toBeTruthy();
+      await fireEvent.press(screen.getByTestId("dev-iso-gardien-stag"));
+      await act(async () => {});
+      expect(lastInput()?.village.crest).toEqual({ animal: "stag", stage: "adult" });
+      await fireEvent.press(screen.getByTestId("dev-iso-stade-legendary"));
+      await act(async () => {});
+      expect(lastInput()?.village.crest).toEqual({ animal: "stag", stage: "legendary" });
+      await fireEvent.press(screen.getByTestId("dev-iso-bande-dusk"));
+      await act(async () => {});
+      expect(lastInput()).toMatchObject({ band: "dusk", light: "day", day: 3 });
+      await fireEvent.press(screen.getByTestId("dev-iso-jour-suivant"));
+      await act(async () => {});
+      expect(lastInput()?.day).toBe(4);
+      await fireEvent.press(screen.getByTestId("dev-iso-gardien-aucun"));
+      await act(async () => {});
+      expect(lastInput()?.village.crest).toBeNull();
+    });
+
+    test("the guardian bar starts from the link's crest, and the light toggle drops a chosen band", async () => {
+      await open({ palier: "12", crest: "horse.venerable", bande: "night" });
+      await fireEvent.press(screen.getByTestId("dev-iso-gardien"));
+      expect(screen.getByTestId("dev-iso-gardien-horse")).toBeTruthy();
+      expect(lastInput()).toMatchObject({ band: "night", light: "night" });
+      await fireEvent.press(screen.getByTestId("dev-iso-ambiance"));
+      await act(async () => {});
+      expect(lastInput()?.light).toBe("day");
+      expect(lastInput()?.village.crest).toEqual({ animal: "horse", stage: "venerable" });
+    });
+
     test("L4-T02: each higher level draws every building the level below drew, never fewer", async () => {
       installBridge();
       await open({ palier: "1" });

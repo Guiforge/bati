@@ -176,6 +176,43 @@ export function devBases(
 }
 
 const PALIERS = Array.from({ length: 12 }, (_, i) => i + 1);
+// The guardian bar's choices: the crest animals (db/crestRules) and stages, the time bands. Dev-only copy, no i18n.
+const GUARDIANS: readonly [string, string][] = [
+  ["", "Aucun"],
+  ["bear", "Ours"],
+  ["stag", "Cerf"],
+  ["horse", "Cheval"],
+  ["ermine", "Hermine"],
+  ["boar", "Sanglier"],
+  ["salmon", "Saumon"],
+];
+const STAGE_NAMES: Readonly<Record<(typeof CREST_STAGES)[number], string>> = {
+  young: "Jeune",
+  adult: "Adulte",
+  venerable: "Vénérable",
+  legendary: "Légendaire",
+};
+const BAND_NAMES: Readonly<Record<(typeof BANDS)[number], string>> = {
+  dawn: "Aube",
+  day: "Jour",
+  dusk: "Soir",
+  night: "Nuit",
+};
+
+/** One compact choice of the dev bars: the selected one filled, the others outlined. */
+function Choice(p: { testID: string; on: boolean; label: string; onPress: () => void }) {
+  return (
+    <AppButton
+      testID={p.testID}
+      fullWidth={false}
+      size="2"
+      variant={p.on ? "primary" : "outline"}
+      onPress={p.onPress}
+    >
+      <Text>{p.label}</Text>
+    </AppButton>
+  );
+}
 
 function DevIso({ params }: { params: DevIsoParams }) {
   const focused = useIsFocused();
@@ -187,7 +224,21 @@ function DevIso({ params }: { params: DevIsoParams }) {
     String(devSceneInput(params, { now, dayOnly: JOUR_SEUL }).village.villageLevel),
   );
   const [ambiance, setAmbiance] = useState(params.ambiance);
-  const input = devSceneInput({ ...params, palier: level, ambiance }, { now, dayOnly: JOUR_SEUL });
+  // The guardian bar drives the same state as the crest=, bande= and jour= params (kept for the atelier).
+  const [crest, setCrest] = useState(params.crest);
+  const [bande, setBande] = useState(params.bande);
+  const [jour, setJour] = useState(params.jour);
+  const [guardianBar, setGuardianBar] = useState(false);
+  const input = devSceneInput(
+    { ...params, palier: level, ambiance, crest, bande, jour },
+    { now, dayOnly: JOUR_SEUL },
+  );
+  const shownCrest = input.village.crest;
+  // a choice redraws the map from a fresh mount: the guardian's spot and pose are drawn once per opening
+  const choose = (f: () => void) => {
+    villageRuntime.drawnInput = null;
+    f();
+  };
   const night = input.light === "night";
   // Seeded once before the map mounts: useCamera starts from villageRuntime.camera (clamped) when set.
   useState(() => {
@@ -259,13 +310,67 @@ function DevIso({ params }: { params: DevIsoParams }) {
               variant="outline"
               onPress={() => {
                 villageRuntime.drawnInput = null;
+                setBande(undefined);
                 setAmbiance(night ? "jour" : "nuit");
               }}
             >
               <Text>{night ? "Jour" : "Nuit"}</Text>
             </AppButton>
+            <Choice
+              testID="dev-iso-gardien"
+              on={guardianBar}
+              label="Gardien"
+              onPress={() => setGuardianBar(!guardianBar)}
+            />
           </ScrollView>
         </XStack>
+      )}
+      {params.nu === "1" || !guardianBar ? null : (
+        <YStack testID="dev-iso-gardiens">
+          <ScrollView horizontal>
+            {GUARDIANS.map(([animal, label]) => (
+              <Choice
+                key={animal || "none"}
+                testID={`dev-iso-gardien-${animal || "aucun"}`}
+                on={(shownCrest?.animal ?? "") === animal}
+                label={label}
+                onPress={() =>
+                  choose(() =>
+                    setCrest(animal ? `${animal}.${shownCrest?.stage ?? "adult"}` : undefined),
+                  )
+                }
+              />
+            ))}
+          </ScrollView>
+          <ScrollView horizontal>
+            {CREST_STAGES.map((stage) => (
+              <Choice
+                key={stage}
+                testID={`dev-iso-stade-${stage}`}
+                on={shownCrest?.stage === stage}
+                label={STAGE_NAMES[stage]}
+                onPress={() => choose(() => setCrest(`${shownCrest?.animal ?? "bear"}.${stage}`))}
+              />
+            ))}
+          </ScrollView>
+          <ScrollView horizontal>
+            {BANDS.map((b) => (
+              <Choice
+                key={b}
+                testID={`dev-iso-bande-${b}`}
+                on={input.band === b}
+                label={BAND_NAMES[b]}
+                onPress={() => choose(() => setBande(b))}
+              />
+            ))}
+            <Choice
+              testID="dev-iso-jour-suivant"
+              on={false}
+              label={`Jour ${input.day} +1`}
+              onPress={() => choose(() => setJour(String(input.day + 1)))}
+            />
+          </ScrollView>
+        </YStack>
       )}
       <YStack
         {...(params.cadre === "app" ? { width: PHONE_AREA.w, height: PHONE_AREA.h } : { flex: 1 })}
@@ -273,7 +378,7 @@ function DevIso({ params }: { params: DevIsoParams }) {
         {/* remounted per level and light, with drawnInput cleared on press: the map holds a change until its next wave, too slow for an audit */}
         <ClaimedBasesContext.Provider value={devBases(params, input)}>
           <VillageMap
-            key={`${level}-${input.light}`}
+            key={`${level}-${input.light}-${crest}-${input.band}-${input.day}`}
             input={input}
             {...(params.cadre === "app" ? { band: APP_BAND } : {})}
             shown={LAYERS.filter((l) => !hidden.includes(l))}

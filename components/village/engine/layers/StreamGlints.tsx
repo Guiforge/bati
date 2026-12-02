@@ -9,8 +9,8 @@ import { disc } from "../kinds/disc";
 type Glint = { id: string; from: Point; to: Point };
 
 /** The stream's reflections (the ribbon's shimmer candidates): pale streaks gliding downstream. `delays` animated hosts
- * for the whole stream, each holding every `delays`-th reflection still inside it, a loop share apart, so the water
- * never glints in step. Under reduced motion the clock rests and they hold one pose. */
+ * for the whole stream, each holding every `delays`-th reflection in stream order, a loop share apart, so the swell
+ * runs down the water with the glide. Under reduced motion the clock rests and they hold one pose. */
 export function StreamGlints({
   scene,
   t,
@@ -28,24 +28,25 @@ export function StreamGlints({
   );
   if (glints.length === 0) return null;
   const { delays, length, course } = waterConfig().reflections;
-  // each cell glints twice, the second streak half a glide on and in the next group: a few streaks at different
-  // phases on screen at once, never one pill alone (round 7), for no extra host
-  const twice = glints.flatMap((c, i) => {
-    const [dx, dy] = [(c.to[0] - c.from[0]) / 2, (c.to[1] - c.from[1]) / 2];
-    // across the flow, a third of the glide to the other side
-    const [ax, ay] = [-dy / 1.5, dx / 1.5];
-    const echo: Glint = {
-      id: `${c.id}/echo`,
-      from: [c.from[0] + dx + ax, c.from[1] + dy + ay],
-      to: [c.to[0] + dx + ax, c.to[1] + dy + ay],
-    };
+  // each cell glints twice, the second streak on the centre line half a cell further (a streak off the line sat on
+  // the bank, river pass): a few streaks at once, never one pill alone (round 7), for no extra host
+  const twice = glints.flatMap((c) => {
+    const [dx, dy] = [(c.to[0] - c.from[0]) / course / 2, (c.to[1] - c.from[1]) / course / 2];
     return [
-      { c, g: i % delays },
-      { c: echo, g: (i + 1) % delays },
-    ];
+      c,
+      {
+        id: `${c.id}/echo`,
+        from: [c.from[0] + dx, c.from[1] + dy],
+        to: [c.to[0] + dx, c.to[1] + dy],
+      },
+    ] as Glint[];
   });
+  // in stream order, each streak a group later than the one upstream of it: the swell travels downstream with the
+  // glide (the old order ran it upstream, against the glide, and the water read as blinking in place)
+  const along = (c: Glint) => c.from[0] * (c.to[0] - c.from[0]) + c.from[1] * (c.to[1] - c.from[1]);
+  const ordered = [...twice].sort((a, b) => along(a) - along(b));
   const groups = Array.from({ length: delays }, (_, g) =>
-    twice.filter((x) => x.g === g).map((x) => x.c),
+    ordered.filter((_, k) => (delays - (k % delays)) % delays === g),
   );
   return groups.map((list, g) =>
     list[0] ? (
@@ -79,10 +80,10 @@ function Group({
   light: "day" | "night";
 }) {
   const look = { ...REFLECTION_LOOK, ...REFLECTION_LOOK[light] };
-  // the group's glide: the mean of its reflections' (one host moves them all)
+  // the group's glide: the mean of its reflections', stretched to GLIDE (one host moves them all)
   const [gx, gy] = list
     .reduce<Point>((a, c) => [a[0] + c.to[0] - c.from[0], a[1] + c.to[1] - c.from[1]], [0, 0])
-    .map((v) => v / list.length) as unknown as Point;
+    .map((v) => (v / list.length) * REFLECTION_LOOK.glide) as unknown as Point;
   const style = useAnimatedStyle(() => {
     const u = reflectionAt(t.get(), g, delays, "u");
     return {
@@ -108,7 +109,9 @@ function Group({
             style={{
               position: "absolute",
               left: c.from[0],
-              top: c.from[1],
+              // shortcut: the painted water lies a little south of the vector centre line (streaks rode the north
+              // bank, river pass); a flat nudge until stream.webp and streamCourse are re-aligned
+              top: c.from[1] + REFLECTION_LOOK.nudge,
               width: 0,
               height: 0,
               transform: [{ rotate: `${deg}deg` }],

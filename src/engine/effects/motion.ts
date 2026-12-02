@@ -361,14 +361,19 @@ export function lightAlpha(kind: string, t: number, seed: number): number {
  * while it swells in and out. One loop of `periodMs` (it divides the 5 s cycle, so a rest pose is a frame). */
 export const REFLECTION_LOOK = {
   periodMs: 2500,
+  /** How far a streak travels in a loop, in `reflections.course`: two, a whole cell, so the streaks hand over from
+   * cell to cell and the water carries them (river pass: half a cell read as a blink in place at phone scale). */
+  glide: 2,
+  /** dp down the screen: onto the painted water, which sits south of the centre line the streaks are laid on. */
+  nudge: 5,
   /** The streak's thickness, dp: its length is water.json's `reflections.length`. */
-  size: 1.2,
+  size: 2,
   // a soft streak, mostly blur: a flat pill read as a stone on the water (round 7)
-  blur: 5,
+  blur: 3,
   spread: 0,
-  day: { token: "isoEcumePale", alpha: 0.55 },
+  day: { token: "isoEcumeVive", alpha: 0.85 },
   // moonlight: cool and bright, never the grey of the night's foam
-  night: { token: "isoEcumeVive", alpha: 0.8 },
+  night: { token: "isoEcumeVive", alpha: 1 },
 } as const;
 
 /** A reflection group's share of its glide (`u`, 0 to 1) or its opacity at clock `t`: group `g` of `delays` starts

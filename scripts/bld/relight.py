@@ -28,7 +28,7 @@ import sys
 
 sys.path[:0] = [str(pathlib.Path(__file__).resolve().parents[1] / d) for d in ("iso", "bld")]
 from famille_jour import HALO, HALO_PX, LUEUR, nuit  # noqa: E402
-from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageMath  # noqa: E402
+from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageMath, ImageStat  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 STADES = ["rough", "solid", "grand", "legendary", "mythic"]
@@ -50,6 +50,15 @@ CREME_TINT = (0.80, 0.70, 0.56)  # what a cream pixel is multiplied by: darker, 
 LIFT, BLOOM, BLOOM_GAIN = 1.0, 3.2, 2.6
 COEUR = (255, 226, 168)  # the heart of a lit pane: hotter than LUEUR, never white
 RIM_UP = 0.10  # its heart stands this far above the anchor (fractions of the width): walls, more than the ground plate
+# Finishing lot: stages whose magic glows are cool (green fire, runes, a luminous pool, a crystal vein), which the warm
+# key grades to dull blue. Each is kept lit from the day painting inside hand-drawn boxes (canvas px) where its hue band
+# (degrees), saturation and value ramps (fractions) hold, with a halo of its own mean colour. shortcut: boxes by hand,
+# not an authored emissive mask; repaint the stage and they must be redrawn.
+FROIDS = {
+    ("druid_grove", "mythic"): {"teinte": (60, 200), "sat": (0.10, 0.22), "val": (0.45, 0.60),
+                                "zones": [(275, 520, 345, 615), (615, 520, 690, 615), (415, 865, 525, 945), (100, 640, 800, 1060)]},
+    ("quarry", "mythic"): {"teinte": (120, 230), "sat": (0.07, 0.14), "val": (0.62, 0.75), "zones": [(400, 585, 705, 800)]},
+}
 POINT = re.compile(r"^(pane|doorway|opening)_(rough|solid|grand|legendary|mythic)_\d+$")
 DISC = {"pane": 0.030, "doorway": 0.045, "opening": 0.10}  # a lit opening's disc radius (a window, a door, an open shed front), as a fraction of the sprite width
 VISIBLE = 30  # lit pixels (key at half or more) for a sprite to count as gaining a visible light
@@ -87,6 +96,20 @@ def cle(jour: Image.Image, sat: tuple[float, float] = SAT) -> Image.Image:
     return k.filter(ImageFilter.GaussianBlur(0.8))
 
 
+def cle_froide(jour: Image.Image, f: dict) -> Image.Image:
+    """L, 0-255: the cool glow of a FROIDS entry, inside its boxes only."""
+    h, s, v = jour.convert("RGB").convert("HSV").split()
+    zones = Image.new("L", jour.size, 0)
+    for z in f["zones"]:
+        ImageDraw.Draw(zones).rectangle(z, fill=255)
+    k = ImageChops.multiply(jour.getchannel("A").point(lambda x: 255 if x > 200 else 0), zones)
+    for m in (h.point(lambda x: 255 if f["teinte"][0] <= x * 360 / 255 <= f["teinte"][1] else 0),
+              s.point(rampe(*f["sat"])), v.point(rampe(*f["val"]))):
+        k = ImageChops.multiply(k, m)
+    k = k.filter(ImageFilter.MinFilter(3)).filter(ImageFilter.MaxFilter(3))  # drop speckles
+    return k.filter(ImageFilter.GaussianBlur(0.8))
+
+
 def bord(jour: Image.Image, ancre: tuple[int, int], gain: float = 1.0) -> Image.Image:
     """RGB to add: the day colours lit by the ground pool at `ancre`, a Gaussian RIM_RX by RIM_RY of the width."""
     w, h = jour.size
@@ -109,20 +132,21 @@ def disques(size: tuple[int, int], points: list[tuple[str, int, int]]) -> Image.
 
 
 def rallumer(jour: Image.Image, sat: tuple[float, float] = SAT, ancre: tuple[int, int] | None = None,
-             gain: float = 1.0) -> Image.Image:
+             gain: float = 1.0, froid: dict | None = None) -> Image.Image:
     """The night of a day sprite (RGBA): the family's grade, with the day's own lights kept, and the pool's rim when
-    `ancre` (the stage anchor, where the pool stands) is given. Same alpha."""
+    `ancre` (the stage anchor, where the pool stands) is given, and the cool glows of a FROIDS entry `froid`. Same alpha."""
     jour = jour.convert("RGBA")
     base = nuit(jour, None)
     if ancre is not None:
         base = Image.merge("RGBA", (*ImageChops.add(base.convert("RGB"), bord(jour, ancre, gain)).split(), jour.getchannel("A")))
-    k = cle(jour, sat)
-    if k.point(lambda x: 255 if x >= 128 else 0).getbbox() is None:
-        return base  # nothing lit by day: the plain grade (and the rim)
-    chaud = jour.convert("RGB").point(lambda x: min(255, round(x * GAIN)))
-    rgb = Image.composite(chaud, base.convert("RGB"), k)
-    halo = k.filter(ImageFilter.GaussianBlur(HALO_PX)).point(lambda x: min(round(255 * HALO), round(x * HALO_GAIN)))
-    rgb = Image.composite(ImageChops.screen(rgb, Image.new("RGB", rgb.size, LUEUR)), rgb, halo)
+    rgb = base.convert("RGB")
+    for k, lueur in [(cle(jour, sat), LUEUR)] + ([(cle_froide(jour, froid), None)] if froid else []):
+        if k.point(lambda x: 255 if x >= 128 else 0).getbbox() is None:
+            continue  # nothing lit by day in this band: the plain grade (and the rim)
+        lueur = lueur or tuple(round(c) for c in ImageStat.Stat(jour.convert("RGB"), k).mean)  # the glow's own colour
+        rgb = Image.composite(jour.convert("RGB").point(lambda x: min(255, round(x * GAIN))), rgb, k)
+        halo = k.filter(ImageFilter.GaussianBlur(HALO_PX)).point(lambda x: min(round(255 * HALO), round(x * HALO_GAIN)))
+        rgb = Image.composite(ImageChops.screen(rgb, Image.new("RGB", rgb.size, lueur)), rgb, halo)
     out = rgb.convert("RGBA")
     out.putalpha(jour.getchannel("A"))
     return out
@@ -188,7 +212,8 @@ def ecrire(jour_path: pathlib.Path, nuit_path: pathlib.Path, comme_avant: bool =
     avant_im = Image.open(nuit_path).convert("RGBA") if comme_avant and nuit_path.exists() else None
     avant = avant_im.getchannel("A").tobytes() if avant_im else None
     ancre, ouv = stade_de(nuit_path)
-    out = rallumer(jour, sat, ancre, SOMBRES.get(nuit_path.parent.name, 1.0))
+    out = rallumer(jour, sat, ancre, SOMBRES.get(nuit_path.parent.name, 1.0),
+                   FROIDS.get((nuit_path.parent.name, nuit_path.name.split(".")[0])))
     if avant_im and ouv:
         # shortcut: the pasted panes are re-read from the lossy WebP, so each rerun re-encodes them once more; keep
         # the Klein paints next to the content if reruns ever become routine

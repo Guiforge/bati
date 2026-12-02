@@ -46,6 +46,16 @@ assert R.allumes(lit) >= 100 and R.allumes(plain) == 0
 # nothing lit by day: the plain grade, byte for byte
 assert R.rallumer(plain).tobytes() == nuit(plain, None).tobytes()
 
+# a cool glow (green magic fire) is graded dull by the warm key alone, kept lit with its hue band, halo of its own colour
+vert = mur(False)
+ImageDraw.Draw(vert).rectangle((70, 70, 85, 89), fill=(120, 240, 110, 255))
+assert sum(R.rallumer(vert).getpixel(pane)[:3]) < sum(vert.getpixel(pane)[:3]) * 0.7
+VERT = {"teinte": (70, 200), "sat": (0.15, 0.30), "val": (0.55, 0.70), "zones": [(60, 60, 95, 99)]}
+f = R.rallumer(vert, froid=VERT)
+assert sum(f.getpixel(pane)[:3]) >= sum(vert.getpixel(pane)[:3]) * 0.95, f.getpixel(pane)
+assert f.getpixel((64, 80))[1] > nuit(vert, None).getpixel((64, 80))[1], "no green halo beside the glow"
+assert R.rallumer(plain, froid=VERT).tobytes() == nuit(plain, None).tobytes()
+
 # twice gives the same bytes
 assert webp(R.rallumer(lit)) == webp(R.rallumer(lit))
 

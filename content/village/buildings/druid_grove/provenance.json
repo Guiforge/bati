@@ -237,7 +237,7 @@
   "content/village/buildings/druid_grove/mythic.nuit.webp": {
     "model": "gpt-image-2.6-sunburst (OpenAI Images API), quality high, complexity medium, session ranks",
     "derived_from": "content/village/buildings/druid_grove/mythic.jour.webp",
-    "how": "its night, rebuilt offline from the shipped day sprite by scripts/bld/relight.py: famille_jour.nuit, the day painting's own lights (fires, lit panes, lanterns) kept by an emissive key with a small warm halo, and a warm rim from the ground pool at the stage anchor; alpha identical, no FLUX. Ranks lot: rebuilt from the new day (comme_avant false, the silhouette moved on purpose).",
+    "how": "its night, rebuilt offline from the shipped day sprite by scripts/bld/relight.py: famille_jour.nuit, the day painting's own lights (fires, lit panes, lanterns) kept by an emissive key with a small warm halo, and a warm rim from the ground pool at the stage anchor; alpha identical, no FLUX. Ranks lot: rebuilt from the new day (comme_avant false, the silhouette moved on purpose). Finishing lot: its cool magic glows (green-fire braziers, rune stones, the luminous pool) kept lit from the day painting too, by relight.py FROIDS (hand boxes, a hue band, saturation and value ramps, a halo of the glow's own colour).",
     "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0"
   },
   "content/village/buildings/druid_grove/rough.jour.webp": {

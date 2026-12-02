@@ -569,6 +569,42 @@ export const buildings: Record<BuildingKey, Pick<BuildingContent, "images">> = {
         day: { h: 1152, key: "content/village/generated/lit/campfire/grand.jour.webp", w: 896 },
         night: { h: 1152, key: "content/village/generated/lit/campfire/grand.nuit.webp", w: 896 },
       },
+      great_fire_10: {
+        day: {
+          h: 1152,
+          key: "content/village/generated/lit/campfire/great_fire_10.jour.webp",
+          w: 896,
+        },
+        night: {
+          h: 1152,
+          key: "content/village/generated/lit/campfire/great_fire_10.nuit.webp",
+          w: 896,
+        },
+      },
+      great_fire_11: {
+        day: {
+          h: 1152,
+          key: "content/village/generated/lit/campfire/great_fire_11.jour.webp",
+          w: 896,
+        },
+        night: {
+          h: 1152,
+          key: "content/village/generated/lit/campfire/great_fire_11.nuit.webp",
+          w: 896,
+        },
+      },
+      great_fire_12: {
+        day: {
+          h: 1152,
+          key: "content/village/generated/lit/campfire/great_fire_12.jour.webp",
+          w: 896,
+        },
+        night: {
+          h: 1152,
+          key: "content/village/generated/lit/campfire/great_fire_12.nuit.webp",
+          w: 896,
+        },
+      },
       legendary: {
         day: { h: 1152, key: "content/village/generated/lit/campfire/legendary.jour.webp", w: 896 },
         night: {

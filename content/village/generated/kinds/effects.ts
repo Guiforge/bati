@@ -16,12 +16,12 @@ export const config: {
   "falls.spout": EffectOf<"particles">;
   fireflies: EffectOf<"particles">;
   flame: EffectOf<"glow">;
-  "flame.great.body": EffectOf<"particles">;
-  "flame.great.tip": EffectOf<"particles">;
+  "flame.great": EffectOf<"particles">;
   "flame.sleeping": EffectOf<"glow">;
+  "fountain.jets": EffectOf<"particles">;
   "fx.flame": EffectOf<"sheet">;
-  "fx.flame.great.body": EffectOf<"sheet">;
-  "fx.flame.great.tip": EffectOf<"sheet">;
+  "fx.flame.great": EffectOf<"sheet">;
+  "fx.fountain.jets": EffectOf<"sheet">;
   "fx.rig.champion.body": EffectOf<"sheet">;
   "fx.rig.champion.legs": EffectOf<"sheet">;
   "fx.rig.champion.tool": EffectOf<"sheet">;
@@ -137,23 +137,23 @@ export const config: {
   "falls.spout": { count: 2, family: "water", kind: "particles", particle: "spout", size: 1.8 },
   fireflies: { count: 1, family: "fireflies", kind: "particles", particle: "fireflies", size: 2.5 },
   flame: { breath: 1, family: "fire", kind: "glow" },
-  "flame.great.body": {
-    art: "fx.flame.great.body",
+  "flame.great": {
+    art: "fx.flame.great",
     count: 1,
     family: "fire",
     kind: "particles",
-    particle: "tongue",
-    size: 37.5,
-  },
-  "flame.great.tip": {
-    art: "fx.flame.great.tip",
-    count: 1,
-    family: "fire",
-    kind: "particles",
-    particle: "tongueTip",
-    size: 29.6875,
+    particle: "flame",
+    size: 41.25,
   },
   "flame.sleeping": { breath: 0.42, family: "fire", kind: "glow" },
+  "fountain.jets": {
+    art: "fx.fountain.jets",
+    count: 1,
+    family: "water",
+    kind: "particles",
+    particle: "flame",
+    size: 80,
+  },
   "fx.flame": {
     anchor: [64, 120],
     columns: 4,
@@ -168,33 +168,33 @@ export const config: {
     rows: 2,
     sheet: "flame_sheet",
   },
-  "fx.flame.great.body": {
-    anchor: [120, 240],
-    columns: 1,
-    day: "assets/images/village/iso/effects/flame_great_body.webp",
+  "fx.flame.great": {
+    anchor: [132, 238],
+    columns: 4,
+    day: "assets/images/village/iso/effects/flame_great.webp",
     family: "fire",
-    fps: 1,
-    holds: [0],
+    fps: 11,
+    holds: [0, 1, 2, 3, 4, 5, 6, 7],
     kind: "sheet",
-    night: "assets/images/village/iso/effects/flame_great_body_night.webp",
+    night: "assets/images/village/iso/effects/flame_great_night.webp",
     production: true,
     rest: 0,
-    rows: 1,
-    sheet: "flame_great_body",
+    rows: 2,
+    sheet: "flame_great",
   },
-  "fx.flame.great.tip": {
-    anchor: [95, 190],
-    columns: 1,
-    day: "assets/images/village/iso/effects/flame_great_tip.webp",
-    family: "fire",
-    fps: 1,
-    holds: [0],
+  "fx.fountain.jets": {
+    anchor: [192, 346],
+    columns: 4,
+    day: "assets/images/village/iso/effects/fountain_jets.webp",
+    family: "water",
+    fps: 11,
+    holds: [0, 1, 2, 3, 4, 5, 6, 7],
     kind: "sheet",
-    night: "assets/images/village/iso/effects/flame_great_tip_night.webp",
+    night: "assets/images/village/iso/effects/fountain_jets_night.webp",
     production: true,
     rest: 0,
-    rows: 1,
-    sheet: "flame_great_tip",
+    rows: 2,
+    sheet: "fountain_jets",
   },
   "fx.rig.champion.body": {
     anchor: [143, 143],

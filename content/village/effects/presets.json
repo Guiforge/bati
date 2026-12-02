@@ -240,49 +240,49 @@
     "anchor": [64, 120],
     "production": true
   },
-  "fx.flame.great.body": {
+  "fx.flame.great": {
     "kind": "sheet",
-    "sheet": "flame_great_body",
-    "columns": 1,
-    "rows": 1,
-    "fps": 1,
-    "holds": [0],
+    "sheet": "flame_great",
+    "columns": 4,
+    "rows": 2,
+    "fps": 11,
+    "holds": [0, 1, 2, 3, 4, 5, 6, 7],
     "rest": 0,
     "family": "fire",
-    "day": "assets/images/village/iso/effects/flame_great_body.webp",
-    "night": "assets/images/village/iso/effects/flame_great_body_night.webp",
-    "anchor": [120, 240],
+    "day": "assets/images/village/iso/effects/flame_great.webp",
+    "night": "assets/images/village/iso/effects/flame_great_night.webp",
+    "anchor": [132, 238],
     "production": true
   },
-  "fx.flame.great.tip": {
+  "flame.great": {
+    "kind": "particles",
+    "particle": "flame",
+    "count": 1,
+    "size": 41.25,
+    "family": "fire",
+    "art": "fx.flame.great"
+  },
+  "fx.fountain.jets": {
     "kind": "sheet",
-    "sheet": "flame_great_tip",
-    "columns": 1,
-    "rows": 1,
-    "fps": 1,
-    "holds": [0],
+    "sheet": "fountain_jets",
+    "columns": 4,
+    "rows": 2,
+    "fps": 11,
+    "holds": [0, 1, 2, 3, 4, 5, 6, 7],
     "rest": 0,
-    "family": "fire",
-    "day": "assets/images/village/iso/effects/flame_great_tip.webp",
-    "night": "assets/images/village/iso/effects/flame_great_tip_night.webp",
-    "anchor": [95, 190],
+    "family": "water",
+    "day": "assets/images/village/iso/effects/fountain_jets.webp",
+    "night": "assets/images/village/iso/effects/fountain_jets_night.webp",
+    "anchor": [192, 346],
     "production": true
   },
-  "flame.great.body": {
+  "fountain.jets": {
     "kind": "particles",
-    "particle": "tongue",
+    "particle": "flame",
     "count": 1,
-    "size": 37.5,
-    "family": "fire",
-    "art": "fx.flame.great.body"
-  },
-  "flame.great.tip": {
-    "kind": "particles",
-    "particle": "tongueTip",
-    "count": 1,
-    "size": 29.6875,
-    "family": "fire",
-    "art": "fx.flame.great.tip"
+    "size": 80,
+    "family": "water",
+    "art": "fx.fountain.jets"
   },
   "smoke.forge": {
     "kind": "particles",

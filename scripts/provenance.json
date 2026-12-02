@@ -5035,6 +5035,22 @@
     "how": "its night, graded and relit offline by scripts/iso/famille_jour.py (no FLUX)",
     "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
   },
+  "assets/images/village/iso/effects/flame_great.webp": {
+    "model": "gpt-image-2.6-sunburst (OpenAI Images API), quality high, session paint10",
+    "provider": "OpenAI Images API",
+    "derived_from": "~/.cache/bati-art-loop/iso/paint10/flame_a.png (sha256 484afdbc834a359a)",
+    "how": "The great fire's flip-book: the old single painted flame (body + tip) in each quarter of a 2 x 2 grid on magenta, repainted as four poses; each pose cut, shrunk by 1/1.4 into a 264 px cell with its base at 0.9 of the cell, poses on twos (0 0 1 1 2 2 3 3) in a 4 x 2 sheet.",
+    "prompt": "Image 1 is a 2 by 2 grid on a flat magenta background, the same hand-painted flame of a great bonfire in each quarter: two broad flame tongues rising from a bed of embers, the right one taller with a long whipping tip. Repaint it as four frames of a looping hand-drawn flip-book animation of that same fire, one frame per quarter, read left to right, top to bottom. Keep the top left frame as it is. In the three others the fire is the same size, the same width at its base, its base on the same line at the bottom of the quarter, the same colours and the same painted style, only its tongues move: in the second the tongues lean and lick to the left and the tall tip splits in two; in the third the left tongue rises tallest and the right one curls down, a small detached flicker above; in the fourth they lean to the right, the tip stretched thin and high. Each frame stays inside its own quarter with a clear margin, nothing crosses into another quarter. Hand painted and inked like a Belgian comic: warm orange and yellow flames with pale yellow cores, thin red-brown ink edges, visible brush strokes, nothing 3D-rendered, no glow halo, no smoke, no sparks. Everything that is not flame is a fully transparent background. No bowl, no logs, no text.",
+    "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0"
+  },
+  "assets/images/village/iso/effects/flame_great_night.webp": {
+    "model": "gpt-image-2.6-sunburst (OpenAI Images API), quality high, session paint10",
+    "provider": "OpenAI Images API",
+    "derived_from": "~/.cache/bati-art-loop/iso/paint10/flame_a.png (sha256 484afdbc834a359a)",
+    "how": "The great fire's flip-book: the old single painted flame (body + tip) in each quarter of a 2 x 2 grid on magenta, repainted as four poses; each pose cut, shrunk by 1/1.4 into a 264 px cell with its base at 0.9 of the cell, poses on twos (0 0 1 1 2 2 3 3) in a 4 x 2 sheet. Night: the day sheet lifted x1.10, x1.14, x1.11 per channel, as the old flame's night art was.",
+    "prompt": "Image 1 is a 2 by 2 grid on a flat magenta background, the same hand-painted flame of a great bonfire in each quarter: two broad flame tongues rising from a bed of embers, the right one taller with a long whipping tip. Repaint it as four frames of a looping hand-drawn flip-book animation of that same fire, one frame per quarter, read left to right, top to bottom. Keep the top left frame as it is. In the three others the fire is the same size, the same width at its base, its base on the same line at the bottom of the quarter, the same colours and the same painted style, only its tongues move: in the second the tongues lean and lick to the left and the tall tip splits in two; in the third the left tongue rises tallest and the right one curls down, a small detached flicker above; in the fourth they lean to the right, the tip stretched thin and high. Each frame stays inside its own quarter with a clear margin, nothing crosses into another quarter. Hand painted and inked like a Belgian comic: warm orange and yellow flames with pale yellow cores, thin red-brown ink edges, visible brush strokes, nothing 3D-rendered, no glow halo, no smoke, no sparks. Everything that is not flame is a fully transparent background. No bowl, no logs, no text.",
+    "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0"
+  },
   "assets/images/village/iso/effects/flame_sheet.webp": {
     "model": "flux-3-image-klein",
     "provider": "Black Forest Labs (direct API)",
@@ -5048,6 +5064,20 @@
     "width": 1024,
     "height": 512,
     "how": "G8L-19c: Klein text to image on black, attempt 1; keyed by luminance, the eight drawings cut by the gaps in the alpha into 128 px cells (docs/architecture/engine/g8-look/tracks/g8l-19c/fx.py pick)"
+  },
+  "assets/images/village/iso/effects/fountain_jets.webp": {
+    "model": "flux-3-image (Black Forest Labs direct API), procedural cut, no new model call",
+    "provider": "Black Forest Labs (direct API)",
+    "derived_from": "~/.cache/bati-art-loop/iso/paint10/fountain_mythic_before.jour.webp (the previous mythic fountain, FLUX, loop R4)",
+    "how": "The fountain's jets flip-book: the previous mythic painting's own water streams and splash rings cut out by colour (teal-white, bright, low saturation), in four phases of opacity and light bands running down the streams (46 px), one 512 px cell round the fountain shrunk to 384 px, phases 0 1 2 3 0 1 2 3 in a 4 x 2 sheet.",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
+  },
+  "assets/images/village/iso/effects/fountain_jets_night.webp": {
+    "model": "flux-3-image (Black Forest Labs direct API), procedural cut, no new model call",
+    "provider": "Black Forest Labs (direct API)",
+    "derived_from": "~/.cache/bati-art-loop/iso/paint10/fountain_mythic_before.nuit.webp (the previous mythic fountain, FLUX, loop R4)",
+    "how": "The fountain's jets flip-book: the previous mythic painting's own water streams and splash rings cut out by colour (teal-white, bright, low saturation), in four phases of opacity and light bands running down the streams (46 px), one 512 px cell round the fountain shrunk to 384 px, phases 0 1 2 3 0 1 2 3 in a 4 x 2 sheet.",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
   },
   "assets/images/village/iso/effects/smoke_forge.webp": {
     "derived_from": "assets/images/village/iso/effects/smoke_sheet.webp",
@@ -10625,6 +10655,45 @@
     "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0",
     "model": "gpt-image-2.6-sunburst (OpenAI Images API)"
   },
+  "content/village/buildings/campfire/great_fire_10.jour.webp": {
+    "model": "gpt-image-2.6-sunburst (OpenAI Images API), quality high, session paint10",
+    "derived_from": "~/.cache/bati-art-loop/iso/paint10/d10_mythic.png (sha256 25ec1808b1d08bc1)",
+    "how": "Village tier 10 crown of the great fire (owner approved paid repaint, 2026-12-02): painted from the mythic great fire (image 1, on magenta, 1.5x) with the tier-12 capture crop as image 2; 1344x1728 output, the model's own alpha, resized to the 896 x 1152 canvas, WebP q90.",
+    "prompt": "Image 1 is one sprite of a hand-painted isometric dark-fantasy village map, on a flat magenta background: the village's great fire, a wide bronze bowl of burning embers raised on three square stone pillars, a stack of logs on its right, two ragged red banners on poles, on a round patch of beaten earth. Image 2 shows it in place, in the paved village square. Repaint image 1 at exactly the same size, position, scale and camera. Keep the bronze bowl and its flames, the three pillars, the log stack and the earth patch exactly as they are. Replace the round patch of beaten earth with a low round dais of two shallow circular steps of pale cut stone, the same stone as the three pillars, worn and a little mossy in the joints, as wide as the earth patch was. On the dais, behind and beside the bowl, stand four slender square stone obelisks, about twice as tall as the pillars: one at the far left, one at the back left, one at the back right and one at the far right, none in front of the bowl. Each obelisk is topped by a small round bronze fire cup holding glowing embers, with no flame above the cup. The log stack and the two red banners stay where they are. Nothing may stand in front of the bowl or the pillars: the front of the ring stays low so the whole bowl, its pillars and the space at its left front stay fully visible. Everything that is not the great fire and its earth patch is a fully transparent background: no paving, no grass, no square, no other building. Light from the upper left, the right-facing faces in shade. Hand painted and inked like a Belgian comic: a dark-brown ink outline and thin ink lines, visible brush strokes, muted weathered colours matching image 2, nothing 3D-rendered, nothing glossy. No text, no letters, no people, no figure, no animal.",
+    "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0"
+  },
+  "content/village/buildings/campfire/great_fire_10.nuit.webp": {
+    "model": "gpt-image-2.6-sunburst (OpenAI Images API), quality high, session paint10",
+    "derived_from": "content/village/buildings/campfire/great_fire_10.jour.webp",
+    "how": "its night, rebuilt offline from the shipped day sprite by scripts/bld/relight.py: famille_jour.nuit, the day painting's own lights kept by an emissive key with a small warm halo; plus a warm rim from the ground pool at the crown anchor [448, 1088] at gain 2 (relight.rallumer), since a crown is no ladder stage and relight.py alone gives it none; alpha identical, no model.",
+    "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0"
+  },
+  "content/village/buildings/campfire/great_fire_11.jour.webp": {
+    "model": "gpt-image-2.6-sunburst (OpenAI Images API), quality high, session paint10",
+    "derived_from": "~/.cache/bati-art-loop/iso/paint10/d11_d10.png (sha256 23afac658d3eb2ef)",
+    "how": "Village tier 11 crown of the great fire (owner approved paid repaint, 2026-12-02): painted from the tier-10 crown (image 1) with the same capture crop; 1344x1728 output, the model's own alpha, resized to the 896 x 1152 canvas, WebP q90.",
+    "prompt": "Image 1 is one sprite of a hand-painted isometric dark-fantasy village map, on a flat magenta background: the village's great fire, a wide bronze bowl of burning embers raised on three square stone pillars, a stack of logs on its right, two ragged red banners on poles, on a round patch of beaten earth, on a round stone dais of two steps with four slender stone obelisks topped by small fire cups. Image 2 shows it in place, in the paved village square. Repaint image 1 at exactly the same size, position, scale and camera. Keep the bronze bowl and its flames, the three pillars, the log stack and the earth patch exactly as they are. Keep the dais, the four obelisks and their fire cups exactly. Join the four obelisks along the back of the dais with three round stone arches springing from obelisk to obelisk, a carved stone frieze running along their top, so the back half of the dais is framed by a curved arcade; nothing between the bowl and the viewer. Replace the two ragged red banners with two tall straight banners of deep crimson cloth with a broad gold border and a gold sun emblem, hanging from gilded crossbars on taller poles with gilded spear finials, at the same two places. Nothing may stand in front of the bowl or the pillars: the front of the ring stays low so the whole bowl, its pillars and the space at its left front stay fully visible. Everything that is not the great fire and its earth patch is a fully transparent background: no paving, no grass, no square, no other building. Light from the upper left, the right-facing faces in shade. Hand painted and inked like a Belgian comic: a dark-brown ink outline and thin ink lines, visible brush strokes, muted weathered colours matching image 2, nothing 3D-rendered, nothing glossy. No text, no letters, no people, no figure, no animal.",
+    "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0"
+  },
+  "content/village/buildings/campfire/great_fire_11.nuit.webp": {
+    "model": "gpt-image-2.6-sunburst (OpenAI Images API), quality high, session paint10",
+    "derived_from": "content/village/buildings/campfire/great_fire_11.jour.webp",
+    "how": "its night, rebuilt offline from the shipped day sprite by scripts/bld/relight.py: famille_jour.nuit, the day painting's own lights kept by an emissive key with a small warm halo; plus a warm rim from the ground pool at the crown anchor [448, 1088] at gain 2 (relight.rallumer), since a crown is no ladder stage and relight.py alone gives it none; alpha identical, no model.",
+    "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0"
+  },
+  "content/village/buildings/campfire/great_fire_12.jour.webp": {
+    "model": "gpt-image-2.6-sunburst (OpenAI Images API), quality high, session paint10",
+    "derived_from": "~/.cache/bati-art-loop/iso/paint10/d12_d11.png (sha256 b9ffc8bc39b38b70)",
+    "how": "Village tier 12 crown of the great fire (owner approved paid repaint, 2026-12-02): painted from the tier-11 crown (image 1) with the same capture crop; re-registered on the canvas (x0.975 about the anchor, 3 px left, 18 px down) to stand where tier 11 stands; 1344x1728 output, the model's own alpha, resized to the 896 x 1152 canvas, WebP q90.",
+    "prompt": "Image 1 is one sprite of a hand-painted isometric dark-fantasy village map, on a flat magenta background: the village's great fire, a wide bronze bowl of burning embers raised on three square stone pillars, a stack of logs on its right, two ragged red banners on poles, on a round patch of beaten earth, on a round stone dais framed at the back by a curved stone arcade on four obelisks topped by small fire cups, with two crimson and gold banners. Image 2 shows it in place, in the paved village square. Repaint image 1 at exactly the same size, position, scale and camera. Keep the bronze bowl and its flames, the three pillars, the log stack and the earth patch exactly as they are. Keep the dais, the arcade, the obelisks, their fire cups and the two banners exactly. On top of the middle arch of the arcade, raise a large upright gilded bronze sun disc with long straight rays, about as wide as the bowl, shining gold. Cover the obelisks' capitals and the arcade's frieze with gilded bronze bands, and turn the bronze bowl into polished gold with the same shape. The bowl's flames stay as they are. Nothing may stand in front of the bowl or the pillars: the front of the ring stays low so the whole bowl, its pillars and the space at its left front stay fully visible. Everything that is not the great fire and its earth patch is a fully transparent background: no paving, no grass, no square, no other building. Light from the upper left, the right-facing faces in shade. Hand painted and inked like a Belgian comic: a dark-brown ink outline and thin ink lines, visible brush strokes, muted weathered colours matching image 2, nothing 3D-rendered, nothing glossy. No text, no letters, no people, no figure, no animal.",
+    "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0"
+  },
+  "content/village/buildings/campfire/great_fire_12.nuit.webp": {
+    "model": "gpt-image-2.6-sunburst (OpenAI Images API), quality high, session paint10",
+    "derived_from": "content/village/buildings/campfire/great_fire_12.jour.webp",
+    "how": "its night, rebuilt offline from the shipped day sprite by scripts/bld/relight.py: famille_jour.nuit, the day painting's own lights kept by an emissive key with a small warm halo; plus a warm rim from the ground pool at the crown anchor [448, 1088] at gain 2 (relight.rallumer), since a crown is no ladder stage and relight.py alone gives it none; alpha identical, no model.",
+    "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0"
+  },
   "content/village/buildings/campfire/legendary.jour.webp": {
     "derived_from": "~/.cache/bati-art-loop/iso/g8l-65/fire_c0.png (image 1: the shipped solid, grand and legendary side by side on magenta, then the shipped rough and mythic)",
     "how": "G8L-65: a hearth that grows, repainted wider and richer each rank and still low (docs/architecture/engine/g8-look/tracks/g8l-65/fire65.py, PROMPT), keyed, scaled to at most MAX_W, its front corner on the stage anchor, WebP q90. G8L-82: the four lion heads and paws become wrought-iron feet, the four banners plain cloth (docs/architecture/engine/g8-look/tracks/g8l-82/fire82.py, PROMPT, candidate c0), keyed and pasted under a feathered mask on the shipped painting.",
@@ -11694,17 +11763,17 @@
     "model": "gpt-image-2.6-sunburst (OpenAI Images API)"
   },
   "content/village/buildings/fountain/mythic.jour.webp": {
-    "derived_from": "~/.cache/bati-art-loop/iso/r4-fountain/top_fountain_c4.png (signed original acd0a9a480c1233d.png, sha256 acd0a9a480c1233dfa5aaae9c2de2a32cc1d2506fe151bed9174d99296c6cf9e; image 1: the shipped legendary on magenta)",
-    "how": "Loop R4 (R2-PRO-04): the top stage repainted as a taller civic fountain, two stacked basins on a petrified column with crystals, a ring of jets, so it reads as a new and prouder monument than the legendary; prompt in docs/architecture/engine/g8-look/tracks/r4-fountain/paint.py (variant c) (G8L-85 top85.py's brief, FLUX 3 Image), keyed, scaled to at most 128 x 100 dp with its front corner on the stage anchor (top85.py cut), WebP q90.",
-    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
-    "model": "flux-3-image (Black Forest Labs direct API)",
-    "prompt": "Image 1 shows the village fountain of an isometric dark-fantasy village game, alone on flat magenta: a wide low terrace of pale travertine pools on a square of flagstones. Paint the SAME fountain at its next and final rank, a trophy the player earned: it must read at a glance as a new, prouder and taller monument, never the same pools tinted gold, while a player still recognises the same pale cream stone with white lime drips and turquoise water. Keep the same square flagstone plot, the same size, centred where it is, the same front corner, camera, isometric angle and scale as image 1. The most splendid fountain of the realm, kept LOW and BROAD: a wide low basin of richly carved cream stone with a scalloped moulded rim and thin gold bands, on a ring of shallow steps filling the plot, a ring of slender water jets arching inward from the rim toward the centre; from the centre a short stout carved stone column wrapped in flowing white petrified lime carrying TWO stacked scalloped basins only, a short jet of water on top spilling over every rim in clear curtains, white foam where it lands; white lime crusts and stone drips under each basin, clusters of pale violet and white crystals growing from the crusts, deep turquoise water with reflections, a low carved stone bollard with a small brass lantern at each corner of the plot. The whole fountain, top jet included, is wider than twice its height and stays in the lower third of the picture, like image 1. Paint in the hand of image 1: hand painted and inked like a Belgian comic, nothing vector, nothing 3D-rendered, thin broken dark-brown ink lines, painted light from the upper left, muted earthy palette, natural pale stone; gold only as thin bands and small accents. Plain carved mouldings only. No text, no letters, no people. The background stays one flat untextured pure magenta (#FF00FF) everywhere around the fountain, no halo, no shadow on the magenta."
+    "model": "gpt-image-2.6-sunburst (OpenAI Images API), quality high, session paint10",
+    "derived_from": "~/.cache/bati-art-loop/iso/paint10/fountain_a.png (sha256 9b88d37b40fe8fe4; image 1: the previous mythic, ~/.cache/bati-art-loop/iso/paint10/fountain_mythic_before.jour.webp)",
+    "how": "Paint lot 2026-12-02: the mythic fountain repainted with no falling water (its jets are the fountain.jets flip-book now) and plain carved stone lips with a gilded band instead of the white dripping fringes that read as ice; 1344x1776 output on magenta padding, the model's own alpha, cropped to the 896 x 1163 canvas, no shift (base silhouette fitted at scale 1, offset 0), WebP q90.",
+    "prompt": "Image 1 is one sprite of a hand-painted isometric dark-fantasy village map, on a flat magenta background: a three-tier stone fountain with a twisted column, three round bowls of teal water, purple crystals at the foot of the column, a round basin with gilded band on a square stepped stone base with three small lanterns. Repaint image 1 at exactly the same size, position, scale and camera, keeping the base, the steps, the lanterns, the basin, the column, the crystals and the three bowls exactly as they are, with two changes only. First, remove every falling and spouting stream of water: no jet at the top, no arcs, no streams from the bowls' rims, no splash rings; the water in each bowl and in the basin stays as a calm teal surface with a few soft ripples, and where a stream hid the column, the bowls or the basin, paint what is behind it. Second, the cream-white dripping fringes hanging under the two upper bowls look like icicles: repaint them as the bowls' carved stone lips, a plain rounded rim of the same warm pale stone as the column, with a thin gilded band, no drips, no icicles, no white. Everything that is not the fountain stays a flat magenta background. Light from the upper left. Hand painted and inked like a Belgian comic, thin dark-brown ink lines, visible brush strokes, muted colours, nothing 3D-rendered. No text, no people, no figure, no animal.",
+    "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0"
   },
   "content/village/buildings/fountain/mythic.nuit.webp": {
-    "derived_from": "~/.cache/bati-art-loop/iso/r4-fountain/top_fountain_c4.png (signed original acd0a9a480c1233d.png, sha256 acd0a9a480c1233dfa5aaae9c2de2a32cc1d2506fe151bed9174d99296c6cf9e; image 1: the shipped legendary on magenta)",
-    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
-    "model": "flux-3-image (Black Forest Labs direct API)",
-    "how": "its night, rebuilt offline from the shipped day sprite by scripts/bld/relight.py: famille_jour.nuit, the day painting's own lights (fires, lit panes, lanterns) kept by an emissive key with a small warm halo, and a warm rim from the ground pool at the stage anchor; alpha identical, no FLUX. Loop R4: rebuilt from the new day."
+    "model": "gpt-image-2.6-sunburst (OpenAI Images API), quality high, session paint10",
+    "derived_from": "content/village/buildings/fountain/mythic.jour.webp",
+    "how": "its night, rebuilt offline from the shipped day sprite by scripts/bld/relight.py: famille_jour.nuit, the day painting's own lights kept by an emissive key with a small warm halo; alpha identical, no model.",
+    "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0"
   },
   "content/village/buildings/fountain/rough.jour.webp": {
     "model": "flux-3-image (Black Forest Labs (direct API))",
@@ -13696,6 +13765,42 @@
     "derived_from": ["content/village/buildings/campfire/grand.nuit.webp"],
     "how": "one light for every trophy, by tools/engine/trophy-light.ts (G8L-40), run by npm run content: the source painting pulled 60 % toward the family's median luminance (gain 0.75 to 1.5, night 0.5 to 1.5), its colour cast 40 % (night 20 %) toward the family's, a 10 % lit side on the left, by day its material 12 % brighter and 25 % more saturated (G8L-56) (18 % on a painting lit from the right), painted lights kept, by night the daylit paintings (none) graded to night after the family pull, the warm spill of the open fires of campfire/rough, campfire/solid, campfire/grand, campfire/legendary, campfire/mythic on the material around them and a cool moon rim on the edges facing the upper left (G8L-51), the water of fountain catching the moon and its lamps (G8L-63), the material's departure from the night family's cast x1.3 (G8L-79); by day a warm sun rim on the edges facing the upper left, a cool shade on those facing away, the material's lights toward gold and its darks toward violet (G8L-56), the rampart's pieces by day receded as scenery, 32 % of their saturation and 15 % of their contrast taken out (G8L-63), the loud colours of barn/mythic, observatory/mythic by day up to 25 % less saturated and 6 % darker, reds to brick and gold to brass (lot H), alpha kept, no model call; the painting is the source's"
   },
+  "content/village/generated/lit/campfire/great_fire_10.jour.webp": {
+    "provider": "engine",
+    "model": "trophy-light",
+    "derived_from": ["content/village/buildings/campfire/great_fire_10.jour.webp"],
+    "how": "one light for every trophy, by tools/engine/trophy-light.ts (G8L-40), run by npm run content: the source painting pulled 60 % toward the family's median luminance (gain 0.75 to 1.5, night 0.5 to 1.5), its colour cast 40 % (night 20 %) toward the family's, a 10 % lit side on the left, by day its material 12 % brighter and 25 % more saturated (G8L-56) (18 % on a painting lit from the right), painted lights kept, by night the daylit paintings (none) graded to night after the family pull, the warm spill of the open fires of campfire/rough, campfire/solid, campfire/grand, campfire/legendary, campfire/mythic on the material around them and a cool moon rim on the edges facing the upper left (G8L-51), the water of fountain catching the moon and its lamps (G8L-63), the material's departure from the night family's cast x1.3 (G8L-79); by day a warm sun rim on the edges facing the upper left, a cool shade on those facing away, the material's lights toward gold and its darks toward violet (G8L-56), the rampart's pieces by day receded as scenery, 32 % of their saturation and 15 % of their contrast taken out (G8L-63), the loud colours of barn/mythic, observatory/mythic by day up to 25 % less saturated and 6 % darker, reds to brick and gold to brass (lot H), alpha kept, no model call; the painting is the source's"
+  },
+  "content/village/generated/lit/campfire/great_fire_10.nuit.webp": {
+    "provider": "engine",
+    "model": "trophy-light",
+    "derived_from": ["content/village/buildings/campfire/great_fire_10.nuit.webp"],
+    "how": "one light for every trophy, by tools/engine/trophy-light.ts (G8L-40), run by npm run content: the source painting pulled 60 % toward the family's median luminance (gain 0.75 to 1.5, night 0.5 to 1.5), its colour cast 40 % (night 20 %) toward the family's, a 10 % lit side on the left, by day its material 12 % brighter and 25 % more saturated (G8L-56) (18 % on a painting lit from the right), painted lights kept, by night the daylit paintings (none) graded to night after the family pull, the warm spill of the open fires of campfire/rough, campfire/solid, campfire/grand, campfire/legendary, campfire/mythic on the material around them and a cool moon rim on the edges facing the upper left (G8L-51), the water of fountain catching the moon and its lamps (G8L-63), the material's departure from the night family's cast x1.3 (G8L-79); by day a warm sun rim on the edges facing the upper left, a cool shade on those facing away, the material's lights toward gold and its darks toward violet (G8L-56), the rampart's pieces by day receded as scenery, 32 % of their saturation and 15 % of their contrast taken out (G8L-63), the loud colours of barn/mythic, observatory/mythic by day up to 25 % less saturated and 6 % darker, reds to brick and gold to brass (lot H), alpha kept, no model call; the painting is the source's"
+  },
+  "content/village/generated/lit/campfire/great_fire_11.jour.webp": {
+    "provider": "engine",
+    "model": "trophy-light",
+    "derived_from": ["content/village/buildings/campfire/great_fire_11.jour.webp"],
+    "how": "one light for every trophy, by tools/engine/trophy-light.ts (G8L-40), run by npm run content: the source painting pulled 60 % toward the family's median luminance (gain 0.75 to 1.5, night 0.5 to 1.5), its colour cast 40 % (night 20 %) toward the family's, a 10 % lit side on the left, by day its material 12 % brighter and 25 % more saturated (G8L-56) (18 % on a painting lit from the right), painted lights kept, by night the daylit paintings (none) graded to night after the family pull, the warm spill of the open fires of campfire/rough, campfire/solid, campfire/grand, campfire/legendary, campfire/mythic on the material around them and a cool moon rim on the edges facing the upper left (G8L-51), the water of fountain catching the moon and its lamps (G8L-63), the material's departure from the night family's cast x1.3 (G8L-79); by day a warm sun rim on the edges facing the upper left, a cool shade on those facing away, the material's lights toward gold and its darks toward violet (G8L-56), the rampart's pieces by day receded as scenery, 32 % of their saturation and 15 % of their contrast taken out (G8L-63), the loud colours of barn/mythic, observatory/mythic by day up to 25 % less saturated and 6 % darker, reds to brick and gold to brass (lot H), alpha kept, no model call; the painting is the source's"
+  },
+  "content/village/generated/lit/campfire/great_fire_11.nuit.webp": {
+    "provider": "engine",
+    "model": "trophy-light",
+    "derived_from": ["content/village/buildings/campfire/great_fire_11.nuit.webp"],
+    "how": "one light for every trophy, by tools/engine/trophy-light.ts (G8L-40), run by npm run content: the source painting pulled 60 % toward the family's median luminance (gain 0.75 to 1.5, night 0.5 to 1.5), its colour cast 40 % (night 20 %) toward the family's, a 10 % lit side on the left, by day its material 12 % brighter and 25 % more saturated (G8L-56) (18 % on a painting lit from the right), painted lights kept, by night the daylit paintings (none) graded to night after the family pull, the warm spill of the open fires of campfire/rough, campfire/solid, campfire/grand, campfire/legendary, campfire/mythic on the material around them and a cool moon rim on the edges facing the upper left (G8L-51), the water of fountain catching the moon and its lamps (G8L-63), the material's departure from the night family's cast x1.3 (G8L-79); by day a warm sun rim on the edges facing the upper left, a cool shade on those facing away, the material's lights toward gold and its darks toward violet (G8L-56), the rampart's pieces by day receded as scenery, 32 % of their saturation and 15 % of their contrast taken out (G8L-63), the loud colours of barn/mythic, observatory/mythic by day up to 25 % less saturated and 6 % darker, reds to brick and gold to brass (lot H), alpha kept, no model call; the painting is the source's"
+  },
+  "content/village/generated/lit/campfire/great_fire_12.jour.webp": {
+    "provider": "engine",
+    "model": "trophy-light",
+    "derived_from": ["content/village/buildings/campfire/great_fire_12.jour.webp"],
+    "how": "one light for every trophy, by tools/engine/trophy-light.ts (G8L-40), run by npm run content: the source painting pulled 60 % toward the family's median luminance (gain 0.75 to 1.5, night 0.5 to 1.5), its colour cast 40 % (night 20 %) toward the family's, a 10 % lit side on the left, by day its material 12 % brighter and 25 % more saturated (G8L-56) (18 % on a painting lit from the right), painted lights kept, by night the daylit paintings (none) graded to night after the family pull, the warm spill of the open fires of campfire/rough, campfire/solid, campfire/grand, campfire/legendary, campfire/mythic on the material around them and a cool moon rim on the edges facing the upper left (G8L-51), the water of fountain catching the moon and its lamps (G8L-63), the material's departure from the night family's cast x1.3 (G8L-79); by day a warm sun rim on the edges facing the upper left, a cool shade on those facing away, the material's lights toward gold and its darks toward violet (G8L-56), the rampart's pieces by day receded as scenery, 32 % of their saturation and 15 % of their contrast taken out (G8L-63), the loud colours of barn/mythic, observatory/mythic by day up to 25 % less saturated and 6 % darker, reds to brick and gold to brass (lot H), alpha kept, no model call; the painting is the source's"
+  },
+  "content/village/generated/lit/campfire/great_fire_12.nuit.webp": {
+    "provider": "engine",
+    "model": "trophy-light",
+    "derived_from": ["content/village/buildings/campfire/great_fire_12.nuit.webp"],
+    "how": "one light for every trophy, by tools/engine/trophy-light.ts (G8L-40), run by npm run content: the source painting pulled 60 % toward the family's median luminance (gain 0.75 to 1.5, night 0.5 to 1.5), its colour cast 40 % (night 20 %) toward the family's, a 10 % lit side on the left, by day its material 12 % brighter and 25 % more saturated (G8L-56) (18 % on a painting lit from the right), painted lights kept, by night the daylit paintings (none) graded to night after the family pull, the warm spill of the open fires of campfire/rough, campfire/solid, campfire/grand, campfire/legendary, campfire/mythic on the material around them and a cool moon rim on the edges facing the upper left (G8L-51), the water of fountain catching the moon and its lamps (G8L-63), the material's departure from the night family's cast x1.3 (G8L-79); by day a warm sun rim on the edges facing the upper left, a cool shade on those facing away, the material's lights toward gold and its darks toward violet (G8L-56), the rampart's pieces by day receded as scenery, 32 % of their saturation and 15 % of their contrast taken out (G8L-63), the loud colours of barn/mythic, observatory/mythic by day up to 25 % less saturated and 6 % darker, reds to brick and gold to brass (lot H), alpha kept, no model call; the painting is the source's"
+  },
   "content/village/generated/lit/campfire/legendary.jour.webp": {
     "provider": "engine",
     "model": "trophy-light",
@@ -15046,11 +15151,6 @@
     "model": "generate-skirts",
     "derived_from": ["content/village/map/dressing.json", "content/village/buildings/quarry"]
   },
-  "content/village/generated/skirts/059d61d91f01625c.webp": {
-    "provider": "engine",
-    "model": "generate-skirts",
-    "derived_from": ["content/village/map/dressing.json", "content/village/buildings/forge"]
-  },
   "content/village/generated/skirts/070bb8bcb5f27298.webp": {
     "provider": "engine",
     "model": "generate-skirts",
@@ -15111,6 +15211,11 @@
     "model": "generate-skirts",
     "derived_from": ["content/village/map/dressing.json", "content/village/buildings/barn"]
   },
+  "content/village/generated/skirts/0fd9895374be1982.webp": {
+    "provider": "engine",
+    "model": "generate-skirts",
+    "derived_from": ["content/village/map/dressing.json", "content/village/buildings/fountain"]
+  },
   "content/village/generated/skirts/13432a739ec93831.webp": {
     "provider": "engine",
     "model": "generate-skirts",
@@ -15135,6 +15240,11 @@
     "provider": "engine",
     "model": "generate-skirts",
     "derived_from": ["content/village/map/dressing.json", "content/village/buildings/wizard_tower"]
+  },
+  "content/village/generated/skirts/1a0fac99b99164b9.webp": {
+    "provider": "engine",
+    "model": "generate-skirts",
+    "derived_from": ["content/village/map/dressing.json", "content/village/buildings/campfire"]
   },
   "content/village/generated/skirts/1a53866efd7f05ba.webp": {
     "provider": "engine",
@@ -15179,11 +15289,6 @@
     "model": "generate-skirts",
     "derived_from": ["content/village/map/dressing.json", "content/village/buildings/druid_grove"]
   },
-  "content/village/generated/skirts/1fb7b4ff10da414d.webp": {
-    "provider": "engine",
-    "model": "generate-skirts",
-    "derived_from": ["content/village/map/dressing.json", "content/village/buildings/fountain"]
-  },
   "content/village/generated/skirts/1fc24f158a4b3480.webp": {
     "provider": "engine",
     "model": "generate-skirts",
@@ -15193,6 +15298,11 @@
     "provider": "engine",
     "model": "generate-skirts",
     "derived_from": ["content/village/map/dressing.json", "content/village/buildings/keep"]
+  },
+  "content/village/generated/skirts/217ad63e80afde90.webp": {
+    "provider": "engine",
+    "model": "generate-skirts",
+    "derived_from": ["content/village/map/dressing.json", "content/village/buildings/well"]
   },
   "content/village/generated/skirts/2293677a4a15137b.webp": {
     "provider": "engine",
@@ -15293,15 +15403,15 @@
     "model": "generate-skirts",
     "derived_from": ["content/village/map/dressing.json", "content/village/buildings/tent"]
   },
-  "content/village/generated/skirts/3562a392c959523f.webp": {
-    "provider": "engine",
-    "model": "generate-skirts",
-    "derived_from": ["content/village/map/dressing.json", "content/village/buildings/fountain"]
-  },
   "content/village/generated/skirts/3612917d7f540f5b.webp": {
     "provider": "engine",
     "model": "generate-skirts",
     "derived_from": ["content/village/map/dressing.json", "content/village/buildings/barn"]
+  },
+  "content/village/generated/skirts/38f1671b0cd2bdda.webp": {
+    "provider": "engine",
+    "model": "generate-skirts",
+    "derived_from": ["content/village/map/dressing.json", "content/village/buildings/campfire"]
   },
   "content/village/generated/skirts/391f327f3e2b4103.webp": {
     "provider": "engine",
@@ -15345,6 +15455,11 @@
     "provider": "engine",
     "model": "generate-skirts",
     "derived_from": ["content/village/map/dressing.json", "content/village/buildings/farm"]
+  },
+  "content/village/generated/skirts/41eff730ef43a500.webp": {
+    "provider": "engine",
+    "model": "generate-skirts",
+    "derived_from": ["content/village/map/dressing.json", "content/village/buildings/forge"]
   },
   "content/village/generated/skirts/452b6195801a2bca.webp": {
     "provider": "engine",
@@ -15437,6 +15552,11 @@
     "model": "generate-skirts",
     "derived_from": ["content/village/map/dressing.json", "content/village/buildings/farm"]
   },
+  "content/village/generated/skirts/5c615592ec36a2f6.webp": {
+    "provider": "engine",
+    "model": "generate-skirts",
+    "derived_from": ["content/village/map/dressing.json", "content/village/buildings/campfire"]
+  },
   "content/village/generated/skirts/5da132ceff510244.webp": {
     "provider": "engine",
     "model": "generate-skirts",
@@ -15469,6 +15589,11 @@
     "provider": "engine",
     "model": "generate-skirts",
     "derived_from": ["content/village/map/dressing.json", "content/village/buildings/windmill"]
+  },
+  "content/village/generated/skirts/604c7624a743d44b.webp": {
+    "provider": "engine",
+    "model": "generate-skirts",
+    "derived_from": ["content/village/map/dressing.json", "content/village/buildings/campfire"]
   },
   "content/village/generated/skirts/608f8d07a51901a2.webp": {
     "provider": "engine",
@@ -15557,6 +15682,11 @@
     "provider": "engine",
     "model": "generate-skirts",
     "derived_from": ["content/village/map/dressing.json", "content/village/buildings/monument"]
+  },
+  "content/village/generated/skirts/7685364fb103a09c.webp": {
+    "provider": "engine",
+    "model": "generate-skirts",
+    "derived_from": ["content/village/map/dressing.json", "content/village/buildings/tent"]
   },
   "content/village/generated/skirts/76f84418b8ae9be7.webp": {
     "provider": "engine",
@@ -15824,6 +15954,11 @@
     "model": "generate-skirts",
     "derived_from": ["content/village/map/dressing.json", "content/village/buildings/heroes_hall"]
   },
+  "content/village/generated/skirts/b93192bfa69f6437.webp": {
+    "provider": "engine",
+    "model": "generate-skirts",
+    "derived_from": ["content/village/map/dressing.json", "content/village/buildings/campfire"]
+  },
   "content/village/generated/skirts/ba032a5d276a1dc4.webp": {
     "provider": "engine",
     "model": "generate-skirts",
@@ -15883,12 +16018,12 @@
       "content/village/buildings/training_dummy"
     ]
   },
-  "content/village/generated/skirts/cc1abbc0a7ae2440.webp": {
+  "content/village/generated/skirts/cc682bfe9b131823.webp": {
     "provider": "engine",
     "model": "generate-skirts",
-    "derived_from": ["content/village/map/dressing.json", "content/village/buildings/well"]
+    "derived_from": ["content/village/map/dressing.json", "content/village/buildings/campfire"]
   },
-  "content/village/generated/skirts/cc682bfe9b131823.webp": {
+  "content/village/generated/skirts/cdc8d08204da280a.webp": {
     "provider": "engine",
     "model": "generate-skirts",
     "derived_from": ["content/village/map/dressing.json", "content/village/buildings/campfire"]
@@ -15940,6 +16075,11 @@
     "provider": "engine",
     "model": "generate-skirts",
     "derived_from": ["content/village/map/dressing.json", "content/village/buildings/archery_range"]
+  },
+  "content/village/generated/skirts/d82b2b261b034bb4.webp": {
+    "provider": "engine",
+    "model": "generate-skirts",
+    "derived_from": ["content/village/map/dressing.json", "content/village/buildings/fountain"]
   },
   "content/village/generated/skirts/d88ea3a493c433f2.webp": {
     "provider": "engine",
@@ -16016,11 +16156,6 @@
       "content/village/map/dressing.json",
       "content/village/buildings/champion_arena"
     ]
-  },
-  "content/village/generated/skirts/e6fca953ced8902a.webp": {
-    "provider": "engine",
-    "model": "generate-skirts",
-    "derived_from": ["content/village/map/dressing.json", "content/village/buildings/tent"]
   },
   "content/village/generated/skirts/e756d3d41dd3a167.webp": {
     "provider": "engine",

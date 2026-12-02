@@ -171,7 +171,8 @@
       "until": { "rank": 3, "base": 9 }
     },
     { "at": "hand:splash_mythic_0", "count": 3, "from": { "rank": 3, "base": 9 }, "use": "drops" },
-    { "at": "hand:splash_mythic_2", "count": 3, "from": { "rank": 3, "base": 9 }, "use": "drops" }
+    { "at": "hand:splash_mythic_2", "count": 3, "from": { "rank": 3, "base": 9 }, "use": "drops" },
+    { "at": "hand:jets_mythic", "from": { "rank": 3, "base": 9 }, "use": "fountain.jets" }
   ],
   "footprint": [2, 2],
   "gag": {

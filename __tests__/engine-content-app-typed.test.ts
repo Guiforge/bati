@@ -163,6 +163,7 @@ describe("composeScene over each index", () => {
       .filter((e) => {
         const def = node.buildingOf(e.configId);
         if (def && Object.keys(def.stages).length === 0 && def.crowns.length > 0) return false; // crowns only
+        if (e.traits.crown) return false; // a ranked building wearing its level's crown (the great fire from 10)
         const body = e.slot.find((p) => p.part === "body")?.visual;
         const rank = input.drawn[e.configId as BuildingId];
         const found = def && rank ? drawnStage(def, rank, 0, "day", "app") : undefined;

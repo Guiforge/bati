@@ -98,6 +98,9 @@ const placesOf = (n: number, name: string): Cell[] =>
 const OLD_MAN = config.stories.find((s) => s.id === "old_man_asleep");
 assert(OLD_MAN);
 const SEATS = OLD_MAN.seats;
+// the sentry_asleep story's seats (inhabitants.json, from the watchtower)
+const SENTRY = config.stories.find((s) => s.id === "sentry_asleep");
+assert(SENTRY);
 const squareOf = (n: number) => placesOf(n, "square");
 const pairsOf = (scene: Scene): Entity[][] => {
   const byFootprint = new Map<string, Entity[]>();
@@ -488,6 +491,11 @@ describe("pairs and stories", () => {
     old_man_asleep: (scene: Scene) =>
       inhabitants(scene).some(
         (e) => poseOf(e) === "asleep" && SEATS.some((s) => cellKey(s) === cellKey(cellOf(e))),
+      ),
+    sentry_asleep: (scene: Scene) =>
+      inhabitants(scene).some(
+        (e) =>
+          poseOf(e) === "asleep" && SENTRY.seats.some((s) => cellKey(s) === cellKey(cellOf(e))),
       ),
     forge_quarrel: (scene: Scene, n: number) =>
       pairsOf(scene).some((p) =>

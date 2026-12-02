@@ -228,7 +228,7 @@ export const building: BuildingContent = {
       g8l25_cook_legendary: [330, 905],
       g8l25_cook_rough: [335, 1010],
       g8l25_cook_solid: [335, 975],
-      g8l25_stoker_mythic: [300, 1000],
+      g8l25_stoker_mythic: [355, 1005],
       g8l65_brazier_left_legendary: [278, 928],
       g8l65_brazier_right_legendary: [620, 924],
       g8l65_torch_left_grand: [297, 815],

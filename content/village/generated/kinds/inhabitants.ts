@@ -108,6 +108,18 @@ export const config = {
       seats: [],
       when: null,
     },
+    {
+      at: "place:gate",
+      figures: 1,
+      id: "sentry_asleep",
+      mirror: null,
+      pose: "asleep",
+      seats: [
+        [19, 11],
+        [16, 9],
+      ],
+      when: "building:watchtower",
+    },
   ],
   tradeOfBuilding: {
     "building:armory": "smith",

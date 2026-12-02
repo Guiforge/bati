@@ -758,7 +758,7 @@ export const config: {
     scale: 0.58,
   },
   "rig.stoker": {
-    burst: [92, -4],
+    burst: [205, -517],
     family: "villagers",
     kind: "rig",
     parts: [

@@ -129,7 +129,7 @@
   "frameAnchor": "building:heroes_hall",
   "roadEnds": [[0, 10], [19, 10], [12, 19]],
   "roadRank": [12, 11],
-  "seats": { "old_man_asleep": [[6, 9], [5, 10]] },
+  "seats": { "old_man_asleep": [[6, 9], [5, 10]], "sentry_asleep": [[19, 11], [16, 9]] },
   "southRoad": [
     [13, 20.6],
     [15.5, 21],

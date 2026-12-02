@@ -132,6 +132,14 @@
       "pose": "basket",
       "figures": 1,
       "mirror": null
+    },
+    {
+      "id": "sentry_asleep",
+      "when": "building:watchtower",
+      "at": "place:gate",
+      "pose": "asleep",
+      "figures": 1,
+      "mirror": null
     }
   ]
 }

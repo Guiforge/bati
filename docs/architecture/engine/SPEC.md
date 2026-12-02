@@ -507,7 +507,7 @@ The village has three kinds of life. Each starts from the algorithm it has today
 | System | Today | Format | Algorithm |
 | --- | --- | --- | --- |
 | Trades (7 walkers) | `planifierVague`, `planDe`, `planFete` in `marcheurs.ts` | `actors/<id>.json` + `behaviours/trade.json` | a state machine wait, choose, walk, act; `choose` scores destinations as route cost plus a seeded nudge, own places first, legs chained while one fits the 14 s horizon |
-| Inhabitants (3 to 12, still) | `placerHabitants`, `donnerPoses`, `rassembler` in `habitants.ts` | `placements/inhabitants.json` | a daily placement in `composeScene`: count by village level, groups, pose needs (a wall, a neighbour), talking pairs, stories, the 30 % occlusion check on the building masks of the stage drawn (`ComposeOptions.masks`) |
+| Inhabitants (3 to 12, still) | `placerHabitants`, `donnerPoses`, `rassembler` in `habitants.ts` | `placements/inhabitants.json` | a daily placement in `composeScene`: count by village level, groups, pose needs (a wall, a neighbour), talking pairs, stories (seated gags such as the fire juggler or the stubborn donkey; `storyShare` caps them at half the day's count, so the day's shuffle changes which play), the 30 % occlusion check on the building masks of the stage drawn (`ComposeOptions.masks`) |
 | Animals | `vieAnimaux.ts`, `planifierAnimaux` | `life/<animal>.json` | a table of poses with weight, duration, next poses and a rare act, plus one short walk loop |
 
 ```json

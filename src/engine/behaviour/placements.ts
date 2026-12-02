@@ -49,6 +49,8 @@ type Config = {
     readonly figures: number;
     readonly seats: readonly Cell[];
   }[];
+  /** The most of the day's count stories take (floor of count x share); absent, no cap. */
+  readonly storyShare?: number;
 };
 type Places = Readonly<
   Record<string, { readonly cells: Cell[]; readonly from: number } | undefined>
@@ -258,10 +260,12 @@ function playStory(d: Day, s: Config["stories"][number]) {
 
 function playStories(d: Day) {
   const open = d.cfg.poses.filter((p) => p.from <= d.n).map((p) => p.id);
+  // the day's shuffle decides which stories fit under the cap, so the gags change from one day to the next
+  const cap = Math.floor(d.count * (d.cfg.storyShare ?? 1));
   for (const s of d.shuffle(d.cfg.stories)) {
     const built = !s.when || d.standing.includes(idOf(s.when));
-    if (built && open.includes(s.pose) && s.figures <= room(d) && !(s.figures > 1 && d.paired))
-      playStory(d, s);
+    const fits = s.figures <= room(d) && d.figs.length + s.figures <= cap;
+    if (built && open.includes(s.pose) && fits && !(s.figures > 1 && d.paired)) playStory(d, s);
   }
 }
 

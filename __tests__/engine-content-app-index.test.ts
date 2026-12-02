@@ -119,7 +119,7 @@ describe("generated app and dev index text", () => {
     expect(text).not.toContain("blockout/");
     for (const arg of requireArgs(text))
       expect(arg).toMatch(
-        /^"(\.\/skirts\/[0-9a-f]{16}\.webp|\.\/lit\/[a-z_]+\/[a-z_0-9]+\.(jour|nuit)\.webp|\.\.\/buildings\/[a-z_]+\/[a-z_/0-9]+\.(jour|nuit)\.webp|\.\.\/\.\.\/\.\.\/assets\/images\/village\/iso\/(accessoires|creatures|foret|champs|sol|rempart|pieces|repos|effects|rigs|rituel)\/[a-z_0-9.-]+\.webp)"$/,
+        /^"(\.\/skirts\/[0-9a-f]{16}\.webp|\.\/lit\/[a-z_]+\/[a-z_0-9]+\.(jour|nuit)\.webp|\.\.\/buildings\/[a-z_]+\/[a-z_/0-9]+\.(jour|nuit)\.webp|\.\.\/\.\.\/\.\.\/assets\/images\/village\/iso\/(accessoires|creatures|foret|champs|sol|rempart|pieces|repos|gags|effects|rigs|rituel)\/[a-z_0-9.-]+\.webp)"$/,
       );
   });
 

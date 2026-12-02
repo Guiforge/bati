@@ -383,7 +383,7 @@ describe("the rest poses as actor sheets", () => {
     [1, 6, 12].flatMap((n) => [1, 2, 3].flatMap((day) => inhabitants(sceneAt(n, day))));
 
   test("each rest pose is a one-frame production sheet of every trade, anchored and sized by its sidecar", () => {
-    expect(config.poses.length).toBe(9);
+    expect(config.poses.length).toBe(15);
     for (const [role, s] of Object.entries(sheets))
       for (const p of config.poses) {
         const sh = s[p.id];
@@ -506,6 +506,13 @@ describe("pairs and stories", () => {
           poseOf(e) === "asleep" && SENTRY.seats.some((s) => cellKey(s) === cellKey(cellOf(e))),
       ),
     bridge_gazer: seated("bridge_gazer", "looks_far"),
+    // the fun lot's gags (2026-12-02)
+    hero_pushups: seated("hero_pushups", "pushups"),
+    fire_juggler: seated("fire_juggler", "juggles"),
+    sausage_thief: seated("sausage_thief", "dog_thief"),
+    tiny_catch: seated("tiny_catch", "fishes"),
+    fountain_drunk: seated("fountain_drunk", "drunk"),
+    stubborn_donkey: seated("stubborn_donkey", "donkey"),
     forge_quarrel: (scene: Scene, n: number) =>
       pairsOf(scene).some((p) =>
         p.some((e) => placesOf(n, "forge").some((c) => cellKey(c) === cellKey(cellOf(e)))),
@@ -775,6 +782,15 @@ describe("a pair that cannot form", () => {
     expect(inhabitants(scene).length).toBeLessThanOrEqual(
       content.inhabitantsConfig().countByLevel[11] ?? 0,
     );
+  });
+
+  // the fun lot's gags wear poses no group tags (their `at` is no group), so only a story seats them
+  test("storyShare caps the day's stories: a share under one figure seats no gag, the real half seats some", () => {
+    const GAGS = ["pushups", "juggles", "dog_thief", "fishes", "drunk", "donkey"];
+    const gags = (c: typeof content) =>
+      DAYS.flatMap((day) => inhabitants(at(c, 12, day)).filter((e) => GAGS.includes(poseOf(e))));
+    expect(gags(withCfg((c) => ({ ...c, storyShare: 0.01 }) as typeof c))).toEqual([]);
+    expect(gags(content).length).toBeGreaterThan(0);
   });
 
   test("a cover limit of zero refuses pairs whose footprint hides a figure, and none is placed hidden", () => {

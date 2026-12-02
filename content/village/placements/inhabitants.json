@@ -106,6 +106,49 @@
       "from": 9,
       "needs": null,
       "image": "repos/repos_regarde_loin"
+    },
+    {
+      "id": "pushups",
+      "at": ["place:heroes_hall"],
+      "from": 1,
+      "needs": null,
+      "image": "gags/gag_pompes"
+    },
+    {
+      "id": "juggles",
+      "at": ["place:fire"],
+      "from": 1,
+      "needs": null,
+      "image": "gags/gag_jongleur"
+    },
+    {
+      "id": "dog_thief",
+      "at": ["place:fire"],
+      "from": 1,
+      "needs": null,
+      "image": "gags/gag_chien_saucisses"
+    },
+    {
+      "id": "fishes",
+      "at": ["place:high_road"],
+      "from": 1,
+      "needs": null,
+      "image": "gags/gag_pecheur",
+      "mirror": false
+    },
+    {
+      "id": "drunk",
+      "at": ["place:fountain"],
+      "from": 2,
+      "needs": null,
+      "image": "gags/gag_ivrogne"
+    },
+    {
+      "id": "donkey",
+      "at": ["building:barn"],
+      "from": 5,
+      "needs": null,
+      "image": "gags/gag_ane_tetu"
     }
   ],
   "stories": [
@@ -148,6 +191,55 @@
       "pose": "looks_far",
       "figures": 1,
       "mirror": false
+    },
+    {
+      "id": "hero_pushups",
+      "when": "building:heroes_hall",
+      "at": "place:heroes_hall",
+      "pose": "pushups",
+      "figures": 1,
+      "mirror": null
+    },
+    {
+      "id": "fire_juggler",
+      "when": "building:campfire",
+      "at": "place:fire",
+      "pose": "juggles",
+      "figures": 1,
+      "mirror": null
+    },
+    {
+      "id": "sausage_thief",
+      "when": "building:campfire",
+      "at": "place:fire",
+      "pose": "dog_thief",
+      "figures": 1,
+      "mirror": null
+    },
+    {
+      "id": "tiny_catch",
+      "when": "building:tent",
+      "at": "place:tent",
+      "pose": "fishes",
+      "figures": 1,
+      "mirror": false
+    },
+    {
+      "id": "fountain_drunk",
+      "when": "building:fountain",
+      "at": "place:fountain",
+      "pose": "drunk",
+      "figures": 1,
+      "mirror": null
+    },
+    {
+      "id": "stubborn_donkey",
+      "when": "building:barn",
+      "at": "place:barn",
+      "pose": "donkey",
+      "figures": 1,
+      "mirror": null
     }
-  ]
+  ],
+  "storyShare": 0.5
 }

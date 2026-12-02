@@ -57,7 +57,7 @@ describe("placements schema", () => {
     expect(p.cover).toEqual({ max: 0.3, box: { w: 0.5, h: 0.9 }, samples: [5, 9] });
   });
 
-  test("nine rest poses with their first level and needs, three small stories", () => {
+  test("nine rest poses and six gags with their first level and needs, eleven small stories, half the count at most", () => {
     const p = real();
     expect(
       p.poses.map((x: { id: string; from: number; needs: string | null }) => [
@@ -75,6 +75,12 @@ describe("placements schema", () => {
       ["stacks_crates", 7, null],
       ["draws_water", 8, null],
       ["looks_far", 9, null],
+      ["pushups", 1, null],
+      ["juggles", 1, null],
+      ["dog_thief", 1, null],
+      ["fishes", 1, null],
+      ["drunk", 2, null],
+      ["donkey", 5, null],
     ]);
     expect(
       p.stories.map((s: { id: string; pose: string; figures: number }) => [
@@ -86,7 +92,16 @@ describe("placements schema", () => {
       ["old_man_asleep", "asleep", 1],
       ["forge_quarrel", "talking", 2],
       ["apprentice_basket", "basket", 1],
+      ["sentry_asleep", "asleep", 1],
+      ["bridge_gazer", "looks_far", 1],
+      ["hero_pushups", "pushups", 1],
+      ["fire_juggler", "juggles", 1],
+      ["sausage_thief", "dog_thief", 1],
+      ["tiny_catch", "fishes", 1],
+      ["fountain_drunk", "drunk", 1],
+      ["stubborn_donkey", "donkey", 1],
     ]);
+    expect(p.storyShare).toBe(0.5);
   });
 
   test("the planted bad-cover fixture fails at placements.cover.max", () => {

@@ -93,6 +93,8 @@ const HORS_INDEX = new Set([
   "effects",
   "rigs",
   "rituel",
+  // the fun lot's gag scenes (2026-12-02), engine stories only
+  "gags",
 ]);
 
 function fichiers(): Map<string, string> {

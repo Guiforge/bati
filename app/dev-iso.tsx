@@ -65,7 +65,8 @@ export type DevIsoParams = Partial<
     | "zoom"
     | "at"
     | "cadre"
-    | "probe",
+    | "probe"
+    | "jour",
     string
   >
 >;
@@ -137,7 +138,8 @@ export function devSceneInput(
     layers: { paintedGround: on("sol"), paintedForest: on("foret"), paintedDecor: on("decor") },
     mode: single ? { single: single[0] } : "map",
     quality: QUALITIES.find((q) => q === params.quality) ?? "rich",
-    day: 1,
+    // `jour`: the day number the inhabitants' daily draw is seeded by (which stories play), 1 unless given
+    day: /^\d+$/.test(params.jour ?? "") ? Number(params.jour) : 1,
     partyGathering: false,
   };
 }

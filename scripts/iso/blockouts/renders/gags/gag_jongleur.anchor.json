@@ -1,0 +1,8 @@
+{
+  "canvas": "villager",
+  "size": [768, 768],
+  "anchor": [384.0, 640.0],
+  "anchorKind": "cellCenter",
+  "pxScale": 3.2,
+  "note": "No Blender blockout: painted directly (fun lot, 2026-12-02). pxScale only sets the pose scale, 2 / 3.2 = 0.625, at which its standing adult (368 px) is as tall as the rest poses' people."
+}

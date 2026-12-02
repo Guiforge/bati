@@ -69,6 +69,9 @@ export const placements = z
     }),
     poses: z.array(pose).min(1),
     stories: z.array(story),
+    // the most of the day's count stories may take (floor of count x share): the rest are the trades' own figures,
+    // and the day's shuffle picks which stories play; absent, stories take what room is left
+    storyShare: z.number().gt(0).max(1).optional(),
     // pose weights are read against idle's fixed 1: {all: 2} makes figures busier, only weights of 1 leave the draw as it is
     byBand: byBand(
       z.strictObject({ groups: weights.optional(), poses: weights.optional() }),

@@ -73,10 +73,17 @@ const REST: [string, string, [number, number], number][] = [
   ["stacks_crates", "range_caisses", [540.001, 577.999], 5 / 16], // 2 / 6.173
   ["sweeps", "balaie", [287.001, 575.001], 7 / 16], // 2 / 4.676
   ["talking", "discutent", [384, 647.998], 6 / 16], // 2 / 4.926
+  // the fun lot's gags (gags/gag_*, painted without a blockout): pxScale 3.2 puts their people at the rest poses' height
+  ["pushups", "gags/gag_pompes", [384, 600], 10 / 16],
+  ["juggles", "gags/gag_jongleur", [384, 640], 10 / 16],
+  ["dog_thief", "gags/gag_chien_saucisses", [384, 600], 10 / 16],
+  ["fishes", "gags/gag_pecheur", [470, 620], 10 / 16],
+  ["drunk", "gags/gag_ivrogne", [384, 600], 10 / 16],
+  ["donkey", "gags/gag_ane_tetu", [384, 600], 10 / 16],
 ];
 const rest = Object.fromEntries(
   REST.map(([pose, file, anchor, scale]) => {
-    const key = `${I}/repos/repos_${file}.webp`;
+    const key = file.includes("/") ? `${I}/${file}.webp` : `${I}/repos/repos_${file}.webp`;
     return [
       pose,
       {

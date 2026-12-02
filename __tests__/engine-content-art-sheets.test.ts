@@ -218,6 +218,38 @@ describe("sheets in the node index", () => {
       "guardian_bear_legendary",
       "guardian_bear_venerable",
       "guardian_bear_young",
+      "guardian_boar_adult",
+      "guardian_boar_legendary",
+      "guardian_boar_venerable",
+      "guardian_boar_young",
+      "guardian_ermine_adult",
+      "guardian_ermine_adult_ground",
+      "guardian_ermine_legendary",
+      "guardian_ermine_legendary_ground",
+      "guardian_ermine_venerable",
+      "guardian_ermine_venerable_ground",
+      "guardian_ermine_young",
+      "guardian_ermine_young_ground",
+      "guardian_horse_adult",
+      "guardian_horse_adult_early",
+      "guardian_horse_legendary",
+      "guardian_horse_legendary_early",
+      "guardian_horse_venerable",
+      "guardian_horse_venerable_early",
+      "guardian_horse_young",
+      "guardian_horse_young_early",
+      "guardian_salmon_adult",
+      "guardian_salmon_legendary",
+      "guardian_salmon_venerable",
+      "guardian_salmon_young",
+      "guardian_stag_adult",
+      "guardian_stag_adult_early",
+      "guardian_stag_legendary",
+      "guardian_stag_legendary_early",
+      "guardian_stag_venerable",
+      "guardian_stag_venerable_early",
+      "guardian_stag_young",
+      "guardian_stag_young_early",
       "hen",
       "hen_barn",
       "mice",
@@ -238,11 +270,16 @@ describe("sheets in the node index", () => {
     expect(sh.animalSheets.mice).toEqual(strip(3, 155, 109, [77.5, 109], "mouse_bande"));
   });
 
-  test("a guardian is one still frame, anchored at its body's middle on the ground", () => {
+  test("a guardian is its painting and its breath, anchored at its body's middle on the ground", () => {
+    // two frames: the painting and its warped breath, looped at 1.25 fps
     expect(sh.animalSheets.guardian_bear_adult).toEqual({
-      ...strip(1, 478, 347, [212.5, 293.8], "guardian_bear_adult"),
-      fps: 1,
+      ...strip(2, 478, 347, [212.5, 293.8], "guardian_bear_adult"),
+      fps: 1.25,
     });
+    // the ermine's wall and ground entries share one sheet
+    expect(sh.animalSheets.guardian_ermine_adult_ground).toEqual(
+      sh.animalSheets.guardian_ermine_adult,
+    );
   });
 
   test("the hens (hidden until painted), the dragon and fireflies have no image", () => {

@@ -4735,6 +4735,62 @@ export const map: MapContent = {
         from: 1,
         walkTarget: false,
       },
+      guardian_boar: {
+        cells: [
+          [4, 11],
+          [6, 11],
+        ],
+        from: 1,
+        walkTarget: false,
+      },
+      guardian_ermine_ground: {
+        cells: [
+          [9, 2],
+          [14, 12],
+        ],
+        from: 1,
+        until: 5,
+        walkTarget: false,
+      },
+      guardian_horse: {
+        cells: [
+          [-2, 5],
+          [-1, 6],
+          [0, 6],
+          [18, 5],
+        ],
+        from: 3,
+        walkTarget: false,
+      },
+      guardian_horse_early: {
+        cells: [
+          [3, 6],
+          [1, 6],
+        ],
+        from: 1,
+        until: 2,
+        walkTarget: false,
+      },
+      guardian_salmon: { cells: [[9, 2]], from: 1, walkTarget: false },
+      guardian_stag: {
+        cells: [
+          [-3, -5],
+          [-2, -5],
+          [-1, -2],
+          [1, 11],
+        ],
+        from: 5,
+        walkTarget: false,
+      },
+      guardian_stag_early: {
+        cells: [
+          [1, 11],
+          [4, 11],
+        ],
+        from: 1,
+        until: 4,
+        walkTarget: false,
+      },
       heroes_hall: {
         cells: [
           [6, 4],

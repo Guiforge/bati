@@ -4967,7 +4967,7 @@
     "model": "gpt-image-2.6-sunburst (OpenAI Images API), quality high, complexity medium, session gardien-pilot",
     "provider": "OpenAI Images API",
     "derived_from": "~/.cache/bati-art-loop/iso/gardien/out/bear_a.png (sha256 7169b73b8609caa8), through its day sheet assets/images/village/iso/creatures/guardian_bear_adult.webp",
-    "how": "Guardian pilot (~/.cache/bati-art-loop/iso/gardien: prep.py, paint.py, cut.py, sheet.py): the four bear portraits of assets/images/animals on magenta as image 1, two finished villagers and the painted cat as the style sheet (image 2), one edit painting the four ages in a row (first attempt; this stage's figure split out by opaque column runs, the young one replaced by a second edit). The model's own alpha, partial alpha snapped; scaled to its body width (adult and venerable 379 art px, legendary 457, so 31.6 and 38.1 dp on the map), a soft contact shadow painted under it leaning right like SUN.dir (alpha 0.42, blur 3.5 percent of the width), on a one-frame canvas anchored at the body's middle 5 percent above its lowest pixel; WebP q90 with alpha (PIL, method 6). Night: scripts/iso/famille_jour.nuit with no lights, as cat_bande.nuit.webp.",
+    "how": "Guardian pilot (~/.cache/bati-art-loop/iso/gardien: prep.py, paint.py, cut.py, sheet.py): the four bear portraits of assets/images/animals on magenta as image 1, two finished villagers and the painted cat as the style sheet (image 2), one edit painting the four ages in a row (first attempt; this stage's figure split out by opaque column runs, the young one replaced by a second edit). The model's own alpha, partial alpha snapped; scaled to its body width (adult and venerable 379 art px, legendary 457), a soft contact shadow painted under it leaning right like SUN.dir, anchored at the body's middle 5 percent above its lowest pixel. Frame 1 is the same painting warped for the breath (1.6 percent taller, 0.8 percent wider about the feet). WebP q90 with alpha (PIL, method 6). Night: scripts/iso/famille_jour.nuit with no lights, as cat_bande.nuit.webp.",
     "prompt": "Image 1 shows the same brown bear at four ages, from left to right. Paint the same four bears again, same order, well apart in one row, each one calm and resting, lying on its belly with its forelegs stretched in front and its head raised, watching quietly: a guardian keeping watch, not a pet and not a mascot. Keep each bear's fur colour, build and face from image 1. Left: a young cub, small and round, short legs, soft fluffy fur, big ears. Second: an adult brown bear, strong, full grown. Third: the same bear old: a grey muzzle, grey around the eyes, a greying back, thinner fur. Fourth: the legendary bear, the largest, massive shoulders, a thick ruff, old healed scars across the face, a dark faded crimson wool cloth knotted round its neck. The four bears share one ground line and one scale, the cub about half the length of the adult, the legendary bear a little larger than the adult. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no magic, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: no ground, no grass, no cast shadow, no other object.",
     "tokens": {
       "input_tokens": 2977,
@@ -4990,7 +4990,7 @@
     "model": "gpt-image-2.6-sunburst (OpenAI Images API), quality high, complexity medium, session gardien-pilot",
     "provider": "OpenAI Images API",
     "derived_from": "~/.cache/bati-art-loop/iso/gardien/out/bear_a.png (sha256 7169b73b8609caa8)",
-    "how": "Guardian pilot (~/.cache/bati-art-loop/iso/gardien: prep.py, paint.py, cut.py, sheet.py): the four bear portraits of assets/images/animals on magenta as image 1, two finished villagers and the painted cat as the style sheet (image 2), one edit painting the four ages in a row (first attempt; this stage's figure split out by opaque column runs, the young one replaced by a second edit). The model's own alpha, partial alpha snapped; scaled to its body width (adult and venerable 379 art px, legendary 457, so 31.6 and 38.1 dp on the map), a soft contact shadow painted under it leaning right like SUN.dir (alpha 0.42, blur 3.5 percent of the width), on a one-frame canvas anchored at the body's middle 5 percent above its lowest pixel; WebP q90 with alpha (PIL, method 6).",
+    "how": "Guardian pilot (~/.cache/bati-art-loop/iso/gardien: prep.py, paint.py, cut.py, sheet.py): the four bear portraits of assets/images/animals on magenta as image 1, two finished villagers and the painted cat as the style sheet (image 2), one edit painting the four ages in a row (first attempt; this stage's figure split out by opaque column runs, the young one replaced by a second edit). The model's own alpha, partial alpha snapped; scaled to its body width (adult and venerable 379 art px, legendary 457), a soft contact shadow painted under it leaning right like SUN.dir, anchored at the body's middle 5 percent above its lowest pixel. Frame 1 is the same painting warped for the breath (1.6 percent taller, 0.8 percent wider about the feet). WebP q90 with alpha (PIL, method 6).",
     "prompt": "Image 1 shows the same brown bear at four ages, from left to right. Paint the same four bears again, same order, well apart in one row, each one calm and resting, lying on its belly with its forelegs stretched in front and its head raised, watching quietly: a guardian keeping watch, not a pet and not a mascot. Keep each bear's fur colour, build and face from image 1. Left: a young cub, small and round, short legs, soft fluffy fur, big ears. Second: an adult brown bear, strong, full grown. Third: the same bear old: a grey muzzle, grey around the eyes, a greying back, thinner fur. Fourth: the legendary bear, the largest, massive shoulders, a thick ruff, old healed scars across the face, a dark faded crimson wool cloth knotted round its neck. The four bears share one ground line and one scale, the cub about half the length of the adult, the legendary bear a little larger than the adult. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no magic, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: no ground, no grass, no cast shadow, no other object.",
     "tokens": {
       "input_tokens": 2977,
@@ -5013,7 +5013,7 @@
     "model": "gpt-image-2.6-sunburst (OpenAI Images API), quality high, complexity medium, session gardien-pilot",
     "provider": "OpenAI Images API",
     "derived_from": "~/.cache/bati-art-loop/iso/gardien/out/bear_a.png (sha256 7169b73b8609caa8), through its day sheet assets/images/village/iso/creatures/guardian_bear_legendary.webp",
-    "how": "Guardian pilot (~/.cache/bati-art-loop/iso/gardien: prep.py, paint.py, cut.py, sheet.py): the four bear portraits of assets/images/animals on magenta as image 1, two finished villagers and the painted cat as the style sheet (image 2), one edit painting the four ages in a row (first attempt; this stage's figure split out by opaque column runs, the young one replaced by a second edit). The model's own alpha, partial alpha snapped; scaled to its body width (adult and venerable 379 art px, legendary 457, so 31.6 and 38.1 dp on the map), a soft contact shadow painted under it leaning right like SUN.dir (alpha 0.42, blur 3.5 percent of the width), on a one-frame canvas anchored at the body's middle 5 percent above its lowest pixel; WebP q90 with alpha (PIL, method 6). Night: scripts/iso/famille_jour.nuit with no lights, as cat_bande.nuit.webp.",
+    "how": "Guardian pilot (~/.cache/bati-art-loop/iso/gardien: prep.py, paint.py, cut.py, sheet.py): the four bear portraits of assets/images/animals on magenta as image 1, two finished villagers and the painted cat as the style sheet (image 2), one edit painting the four ages in a row (first attempt; this stage's figure split out by opaque column runs, the young one replaced by a second edit). The model's own alpha, partial alpha snapped; scaled to its body width (adult and venerable 379 art px, legendary 457), a soft contact shadow painted under it leaning right like SUN.dir, anchored at the body's middle 5 percent above its lowest pixel. Frame 1 is the same painting warped for the breath (1.6 percent taller, 0.8 percent wider about the feet). WebP q90 with alpha (PIL, method 6). Night: scripts/iso/famille_jour.nuit with no lights, as cat_bande.nuit.webp.",
     "prompt": "Image 1 shows the same brown bear at four ages, from left to right. Paint the same four bears again, same order, well apart in one row, each one calm and resting, lying on its belly with its forelegs stretched in front and its head raised, watching quietly: a guardian keeping watch, not a pet and not a mascot. Keep each bear's fur colour, build and face from image 1. Left: a young cub, small and round, short legs, soft fluffy fur, big ears. Second: an adult brown bear, strong, full grown. Third: the same bear old: a grey muzzle, grey around the eyes, a greying back, thinner fur. Fourth: the legendary bear, the largest, massive shoulders, a thick ruff, old healed scars across the face, a dark faded crimson wool cloth knotted round its neck. The four bears share one ground line and one scale, the cub about half the length of the adult, the legendary bear a little larger than the adult. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no magic, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: no ground, no grass, no cast shadow, no other object.",
     "tokens": {
       "input_tokens": 2977,
@@ -5036,7 +5036,7 @@
     "model": "gpt-image-2.6-sunburst (OpenAI Images API), quality high, complexity medium, session gardien-pilot",
     "provider": "OpenAI Images API",
     "derived_from": "~/.cache/bati-art-loop/iso/gardien/out/bear_a.png (sha256 7169b73b8609caa8)",
-    "how": "Guardian pilot (~/.cache/bati-art-loop/iso/gardien: prep.py, paint.py, cut.py, sheet.py): the four bear portraits of assets/images/animals on magenta as image 1, two finished villagers and the painted cat as the style sheet (image 2), one edit painting the four ages in a row (first attempt; this stage's figure split out by opaque column runs, the young one replaced by a second edit). The model's own alpha, partial alpha snapped; scaled to its body width (adult and venerable 379 art px, legendary 457, so 31.6 and 38.1 dp on the map), a soft contact shadow painted under it leaning right like SUN.dir (alpha 0.42, blur 3.5 percent of the width), on a one-frame canvas anchored at the body's middle 5 percent above its lowest pixel; WebP q90 with alpha (PIL, method 6).",
+    "how": "Guardian pilot (~/.cache/bati-art-loop/iso/gardien: prep.py, paint.py, cut.py, sheet.py): the four bear portraits of assets/images/animals on magenta as image 1, two finished villagers and the painted cat as the style sheet (image 2), one edit painting the four ages in a row (first attempt; this stage's figure split out by opaque column runs, the young one replaced by a second edit). The model's own alpha, partial alpha snapped; scaled to its body width (adult and venerable 379 art px, legendary 457), a soft contact shadow painted under it leaning right like SUN.dir, anchored at the body's middle 5 percent above its lowest pixel. Frame 1 is the same painting warped for the breath (1.6 percent taller, 0.8 percent wider about the feet). WebP q90 with alpha (PIL, method 6).",
     "prompt": "Image 1 shows the same brown bear at four ages, from left to right. Paint the same four bears again, same order, well apart in one row, each one calm and resting, lying on its belly with its forelegs stretched in front and its head raised, watching quietly: a guardian keeping watch, not a pet and not a mascot. Keep each bear's fur colour, build and face from image 1. Left: a young cub, small and round, short legs, soft fluffy fur, big ears. Second: an adult brown bear, strong, full grown. Third: the same bear old: a grey muzzle, grey around the eyes, a greying back, thinner fur. Fourth: the legendary bear, the largest, massive shoulders, a thick ruff, old healed scars across the face, a dark faded crimson wool cloth knotted round its neck. The four bears share one ground line and one scale, the cub about half the length of the adult, the legendary bear a little larger than the adult. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no magic, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: no ground, no grass, no cast shadow, no other object.",
     "tokens": {
       "input_tokens": 2977,
@@ -5059,7 +5059,7 @@
     "model": "gpt-image-2.6-sunburst (OpenAI Images API), quality high, complexity medium, session gardien-pilot",
     "provider": "OpenAI Images API",
     "derived_from": "~/.cache/bati-art-loop/iso/gardien/out/bear_a.png (sha256 7169b73b8609caa8), through its day sheet assets/images/village/iso/creatures/guardian_bear_venerable.webp",
-    "how": "Guardian pilot (~/.cache/bati-art-loop/iso/gardien: prep.py, paint.py, cut.py, sheet.py): the four bear portraits of assets/images/animals on magenta as image 1, two finished villagers and the painted cat as the style sheet (image 2), one edit painting the four ages in a row (first attempt; this stage's figure split out by opaque column runs, the young one replaced by a second edit). The model's own alpha, partial alpha snapped; scaled to its body width (adult and venerable 379 art px, legendary 457, so 31.6 and 38.1 dp on the map), a soft contact shadow painted under it leaning right like SUN.dir (alpha 0.42, blur 3.5 percent of the width), on a one-frame canvas anchored at the body's middle 5 percent above its lowest pixel; WebP q90 with alpha (PIL, method 6). Night: scripts/iso/famille_jour.nuit with no lights, as cat_bande.nuit.webp.",
+    "how": "Guardian pilot (~/.cache/bati-art-loop/iso/gardien: prep.py, paint.py, cut.py, sheet.py): the four bear portraits of assets/images/animals on magenta as image 1, two finished villagers and the painted cat as the style sheet (image 2), one edit painting the four ages in a row (first attempt; this stage's figure split out by opaque column runs, the young one replaced by a second edit). The model's own alpha, partial alpha snapped; scaled to its body width (adult and venerable 379 art px, legendary 457), a soft contact shadow painted under it leaning right like SUN.dir, anchored at the body's middle 5 percent above its lowest pixel. Frame 1 is the same painting warped for the breath (1.6 percent taller, 0.8 percent wider about the feet). WebP q90 with alpha (PIL, method 6). Night: scripts/iso/famille_jour.nuit with no lights, as cat_bande.nuit.webp.",
     "prompt": "Image 1 shows the same brown bear at four ages, from left to right. Paint the same four bears again, same order, well apart in one row, each one calm and resting, lying on its belly with its forelegs stretched in front and its head raised, watching quietly: a guardian keeping watch, not a pet and not a mascot. Keep each bear's fur colour, build and face from image 1. Left: a young cub, small and round, short legs, soft fluffy fur, big ears. Second: an adult brown bear, strong, full grown. Third: the same bear old: a grey muzzle, grey around the eyes, a greying back, thinner fur. Fourth: the legendary bear, the largest, massive shoulders, a thick ruff, old healed scars across the face, a dark faded crimson wool cloth knotted round its neck. The four bears share one ground line and one scale, the cub about half the length of the adult, the legendary bear a little larger than the adult. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no magic, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: no ground, no grass, no cast shadow, no other object.",
     "tokens": {
       "input_tokens": 2977,
@@ -5082,7 +5082,7 @@
     "model": "gpt-image-2.6-sunburst (OpenAI Images API), quality high, complexity medium, session gardien-pilot",
     "provider": "OpenAI Images API",
     "derived_from": "~/.cache/bati-art-loop/iso/gardien/out/bear_a.png (sha256 7169b73b8609caa8)",
-    "how": "Guardian pilot (~/.cache/bati-art-loop/iso/gardien: prep.py, paint.py, cut.py, sheet.py): the four bear portraits of assets/images/animals on magenta as image 1, two finished villagers and the painted cat as the style sheet (image 2), one edit painting the four ages in a row (first attempt; this stage's figure split out by opaque column runs, the young one replaced by a second edit). The model's own alpha, partial alpha snapped; scaled to its body width (adult and venerable 379 art px, legendary 457, so 31.6 and 38.1 dp on the map), a soft contact shadow painted under it leaning right like SUN.dir (alpha 0.42, blur 3.5 percent of the width), on a one-frame canvas anchored at the body's middle 5 percent above its lowest pixel; WebP q90 with alpha (PIL, method 6).",
+    "how": "Guardian pilot (~/.cache/bati-art-loop/iso/gardien: prep.py, paint.py, cut.py, sheet.py): the four bear portraits of assets/images/animals on magenta as image 1, two finished villagers and the painted cat as the style sheet (image 2), one edit painting the four ages in a row (first attempt; this stage's figure split out by opaque column runs, the young one replaced by a second edit). The model's own alpha, partial alpha snapped; scaled to its body width (adult and venerable 379 art px, legendary 457), a soft contact shadow painted under it leaning right like SUN.dir, anchored at the body's middle 5 percent above its lowest pixel. Frame 1 is the same painting warped for the breath (1.6 percent taller, 0.8 percent wider about the feet). WebP q90 with alpha (PIL, method 6).",
     "prompt": "Image 1 shows the same brown bear at four ages, from left to right. Paint the same four bears again, same order, well apart in one row, each one calm and resting, lying on its belly with its forelegs stretched in front and its head raised, watching quietly: a guardian keeping watch, not a pet and not a mascot. Keep each bear's fur colour, build and face from image 1. Left: a young cub, small and round, short legs, soft fluffy fur, big ears. Second: an adult brown bear, strong, full grown. Third: the same bear old: a grey muzzle, grey around the eyes, a greying back, thinner fur. Fourth: the legendary bear, the largest, massive shoulders, a thick ruff, old healed scars across the face, a dark faded crimson wool cloth knotted round its neck. The four bears share one ground line and one scale, the cub about half the length of the adult, the legendary bear a little larger than the adult. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no magic, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: no ground, no grass, no cast shadow, no other object.",
     "tokens": {
       "input_tokens": 2977,
@@ -5105,7 +5105,7 @@
     "model": "gpt-image-2.6-sunburst (OpenAI Images API), quality high, complexity medium, session gardien-pilot",
     "provider": "OpenAI Images API",
     "derived_from": "~/.cache/bati-art-loop/iso/gardien/out/bearyoung_b.png (sha256 9dbce98093253d1d), through its day sheet assets/images/village/iso/creatures/guardian_bear_young.webp",
-    "how": "Guardian pilot (~/.cache/bati-art-loop/iso/gardien: prep.py, paint2.py, cut.py, sheet.py): the young bear portrait on magenta as image 1, the style sheet as image 2, one edit (candidate b) asking for a yearling already impressive, not a cub. The model's own alpha, partial alpha snapped; scaled to a 327 art px body (27.2 dp on the map), a soft contact shadow painted under it leaning right like SUN.dir, on a one-frame canvas anchored at the body's middle 5 percent above its lowest pixel; WebP q90 with alpha (PIL, method 6). Night: scripts/iso/famille_jour.nuit with no lights, as cat_bande.nuit.webp.",
+    "how": "Guardian pilot (~/.cache/bati-art-loop/iso/gardien: prep.py, paint2.py, cut.py, sheet.py): the young bear portrait on magenta as image 1, the style sheet as image 2, one edit (candidate b) asking for a yearling already impressive, not a cub. The model's own alpha, partial alpha snapped; scaled to a 327 art px body, a soft contact shadow painted under it leaning right like SUN.dir, anchored at the body's middle 5 percent above its lowest pixel. Frame 1 is the same painting warped for the breath (1.6 percent taller, 0.8 percent wider about the feet). WebP q90 with alpha (PIL, method 6). Night: scripts/iso/famille_jour.nuit with no lights, as cat_bande.nuit.webp.",
     "prompt": "Image 1 shows the young bear of a legendary guardian. Paint it as a young guardian bear, already impressive: a yearling past the cub age, long-legged and strong, about the size of a grown man, lying on its belly with its forelegs stretched in front and its head raised, alert, watching quietly, not cute, not a pet, not a mascot. Keep the fur colour and face of image 1, lighter build than a full adult, bright clean fur. Centred, filling about two thirds of the picture. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no magic, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: no ground, no grass, no cast shadow, no other object.",
     "tokens": {
       "input_tokens": 2365,
@@ -5128,7 +5128,7 @@
     "model": "gpt-image-2.6-sunburst (OpenAI Images API), quality high, complexity medium, session gardien-pilot",
     "provider": "OpenAI Images API",
     "derived_from": "~/.cache/bati-art-loop/iso/gardien/out/bearyoung_b.png (sha256 9dbce98093253d1d)",
-    "how": "Guardian pilot (~/.cache/bati-art-loop/iso/gardien: prep.py, paint2.py, cut.py, sheet.py): the young bear portrait on magenta as image 1, the style sheet as image 2, one edit (candidate b) asking for a yearling already impressive, not a cub. The model's own alpha, partial alpha snapped; scaled to a 327 art px body (27.2 dp on the map), a soft contact shadow painted under it leaning right like SUN.dir, on a one-frame canvas anchored at the body's middle 5 percent above its lowest pixel; WebP q90 with alpha (PIL, method 6).",
+    "how": "Guardian pilot (~/.cache/bati-art-loop/iso/gardien: prep.py, paint2.py, cut.py, sheet.py): the young bear portrait on magenta as image 1, the style sheet as image 2, one edit (candidate b) asking for a yearling already impressive, not a cub. The model's own alpha, partial alpha snapped; scaled to a 327 art px body, a soft contact shadow painted under it leaning right like SUN.dir, anchored at the body's middle 5 percent above its lowest pixel. Frame 1 is the same painting warped for the breath (1.6 percent taller, 0.8 percent wider about the feet). WebP q90 with alpha (PIL, method 6).",
     "prompt": "Image 1 shows the young bear of a legendary guardian. Paint it as a young guardian bear, already impressive: a yearling past the cub age, long-legged and strong, about the size of a grown man, lying on its belly with its forelegs stretched in front and its head raised, alert, watching quietly, not cute, not a pet, not a mascot. Keep the fur colour and face of image 1, lighter build than a full adult, bright clean fur. Centred, filling about two thirds of the picture. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no magic, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: no ground, no grass, no cast shadow, no other object.",
     "tokens": {
       "input_tokens": 2365,
@@ -5144,6 +5144,926 @@
       "total_tokens": 4121
     },
     "cost": 0.0707,
+    "date": "2026-12-02",
+    "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0"
+  },
+  "assets/images/village/iso/creatures/guardian_boar_adult.nuit.webp": {
+    "model": "gpt-image-2.6-sunburst (OpenAI Images API), quality high, complexity medium, session gardien-lot",
+    "provider": "OpenAI Images API",
+    "derived_from": "~/.cache/bati-art-loop/iso/gardien/out/boar4_a.png (sha256 e72fd61c7ddf0ee6), through its day sheet assets/images/village/iso/creatures/guardian_boar_adult.webp",
+    "how": "Guardian lot (~/.cache/bati-art-loop/iso/gardien: prep2.py, paint3.py, cut2.py, sheet.py, lot.py): the four boar portraits of assets/images/animals on magenta in a row as image 1, two finished villagers and the painted cat as the style sheet (image 2), one edit painting the four ages in a row (first attempt), this stage split out by opaque column runs. The model's own alpha, partial alpha snapped (60 to 230) and specks under 400 px dropped; scaled to its size on the map (lot.py SIZES), a soft contact shadow painted under it leaning right like SUN.dir (none under the pond), on a canvas anchored at its feet (the pond at its middle). Frame 1 is the same painting warped for the breath (1.6 percent taller, 0.8 percent wider about the feet). WebP q90 with alpha (PIL, method 6). Night: scripts/iso/famille_jour.nuit with no lights, as cat_bande.nuit.webp.",
+    "prompt": "Image 1 shows the same wild boar at four ages, from left to right. Paint four guardian wild boars again, same order, well apart in one row with clear magenta between them, each one standing calmly on all four legs, three-quarter view with the body turned toward the lower left, head low and watching, watching quietly: a legendary guardian keeping watch, not a pet, not a mascot, nothing cute. Keep the coat colours, build and face of image 1. The four share one ground line and one scale. Left: a young boar already impressive, strong, with short tusks, never a striped piglet, about four fifths the length of the adult. Second: the adult boar, full grown, a bristly crest along the back, curved tusks. Third: the same animal old: a grey muzzle, grey bristles along the back, worn tusks. Fourth: the legendary one, the largest, a huge hump of bristles, long curved tusks, old healed scars across the flank and a dark faded ochre wool cloth knotted round its neck, worn and frayed. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no magic, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: no ground, no grass, no cast shadow, no other object.",
+    "tokens": {
+      "input_tokens": 3001,
+      "input_tokens_details": {
+        "image_tokens": 2560,
+        "text_tokens": 441
+      },
+      "output_tokens": 1372,
+      "output_tokens_details": {
+        "image_tokens": 1372,
+        "text_tokens": 0
+      },
+      "total_tokens": 4373
+    },
+    "cost": 0,
+    "date": "2026-12-02",
+    "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0"
+  },
+  "assets/images/village/iso/creatures/guardian_boar_adult.webp": {
+    "model": "gpt-image-2.6-sunburst (OpenAI Images API), quality high, complexity medium, session gardien-lot",
+    "provider": "OpenAI Images API",
+    "derived_from": "~/.cache/bati-art-loop/iso/gardien/out/boar4_a.png (sha256 e72fd61c7ddf0ee6)",
+    "how": "Guardian lot (~/.cache/bati-art-loop/iso/gardien: prep2.py, paint3.py, cut2.py, sheet.py, lot.py): the four boar portraits of assets/images/animals on magenta in a row as image 1, two finished villagers and the painted cat as the style sheet (image 2), one edit painting the four ages in a row (first attempt), this stage split out by opaque column runs. The model's own alpha, partial alpha snapped (60 to 230) and specks under 400 px dropped; scaled to its size on the map (lot.py SIZES), a soft contact shadow painted under it leaning right like SUN.dir (none under the pond), on a canvas anchored at its feet (the pond at its middle). Frame 1 is the same painting warped for the breath (1.6 percent taller, 0.8 percent wider about the feet). WebP q90 with alpha (PIL, method 6).",
+    "prompt": "Image 1 shows the same wild boar at four ages, from left to right. Paint four guardian wild boars again, same order, well apart in one row with clear magenta between them, each one standing calmly on all four legs, three-quarter view with the body turned toward the lower left, head low and watching, watching quietly: a legendary guardian keeping watch, not a pet, not a mascot, nothing cute. Keep the coat colours, build and face of image 1. The four share one ground line and one scale. Left: a young boar already impressive, strong, with short tusks, never a striped piglet, about four fifths the length of the adult. Second: the adult boar, full grown, a bristly crest along the back, curved tusks. Third: the same animal old: a grey muzzle, grey bristles along the back, worn tusks. Fourth: the legendary one, the largest, a huge hump of bristles, long curved tusks, old healed scars across the flank and a dark faded ochre wool cloth knotted round its neck, worn and frayed. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no magic, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: no ground, no grass, no cast shadow, no other object.",
+    "tokens": {
+      "input_tokens": 3001,
+      "input_tokens_details": {
+        "image_tokens": 2560,
+        "text_tokens": 441
+      },
+      "output_tokens": 1372,
+      "output_tokens_details": {
+        "image_tokens": 1372,
+        "text_tokens": 0
+      },
+      "total_tokens": 4373
+    },
+    "cost": 0.0639,
+    "date": "2026-12-02",
+    "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0"
+  },
+  "assets/images/village/iso/creatures/guardian_boar_legendary.nuit.webp": {
+    "model": "gpt-image-2.6-sunburst (OpenAI Images API), quality high, complexity medium, session gardien-lot",
+    "provider": "OpenAI Images API",
+    "derived_from": "~/.cache/bati-art-loop/iso/gardien/out/boar4_a.png (sha256 e72fd61c7ddf0ee6), through its day sheet assets/images/village/iso/creatures/guardian_boar_legendary.webp",
+    "how": "Guardian lot (~/.cache/bati-art-loop/iso/gardien: prep2.py, paint3.py, cut2.py, sheet.py, lot.py): the four boar portraits of assets/images/animals on magenta in a row as image 1, two finished villagers and the painted cat as the style sheet (image 2), one edit painting the four ages in a row (first attempt), this stage split out by opaque column runs. The model's own alpha, partial alpha snapped (60 to 230) and specks under 400 px dropped; scaled to its size on the map (lot.py SIZES), a soft contact shadow painted under it leaning right like SUN.dir (none under the pond), on a canvas anchored at its feet (the pond at its middle). Frame 1 is the same painting warped for the breath (1.6 percent taller, 0.8 percent wider about the feet). WebP q90 with alpha (PIL, method 6). Night: scripts/iso/famille_jour.nuit with no lights, as cat_bande.nuit.webp.",
+    "prompt": "Image 1 shows the same wild boar at four ages, from left to right. Paint four guardian wild boars again, same order, well apart in one row with clear magenta between them, each one standing calmly on all four legs, three-quarter view with the body turned toward the lower left, head low and watching, watching quietly: a legendary guardian keeping watch, not a pet, not a mascot, nothing cute. Keep the coat colours, build and face of image 1. The four share one ground line and one scale. Left: a young boar already impressive, strong, with short tusks, never a striped piglet, about four fifths the length of the adult. Second: the adult boar, full grown, a bristly crest along the back, curved tusks. Third: the same animal old: a grey muzzle, grey bristles along the back, worn tusks. Fourth: the legendary one, the largest, a huge hump of bristles, long curved tusks, old healed scars across the flank and a dark faded ochre wool cloth knotted round its neck, worn and frayed. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no magic, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: no ground, no grass, no cast shadow, no other object.",
+    "tokens": {
+      "input_tokens": 3001,
+      "input_tokens_details": {
+        "image_tokens": 2560,
+        "text_tokens": 441
+      },
+      "output_tokens": 1372,
+      "output_tokens_details": {
+        "image_tokens": 1372,
+        "text_tokens": 0
+      },
+      "total_tokens": 4373
+    },
+    "cost": 0,
+    "date": "2026-12-02",
+    "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0"
+  },
+  "assets/images/village/iso/creatures/guardian_boar_legendary.webp": {
+    "model": "gpt-image-2.6-sunburst (OpenAI Images API), quality high, complexity medium, session gardien-lot",
+    "provider": "OpenAI Images API",
+    "derived_from": "~/.cache/bati-art-loop/iso/gardien/out/boar4_a.png (sha256 e72fd61c7ddf0ee6)",
+    "how": "Guardian lot (~/.cache/bati-art-loop/iso/gardien: prep2.py, paint3.py, cut2.py, sheet.py, lot.py): the four boar portraits of assets/images/animals on magenta in a row as image 1, two finished villagers and the painted cat as the style sheet (image 2), one edit painting the four ages in a row (first attempt), this stage split out by opaque column runs. The model's own alpha, partial alpha snapped (60 to 230) and specks under 400 px dropped; scaled to its size on the map (lot.py SIZES), a soft contact shadow painted under it leaning right like SUN.dir (none under the pond), on a canvas anchored at its feet (the pond at its middle). Frame 1 is the same painting warped for the breath (1.6 percent taller, 0.8 percent wider about the feet). WebP q90 with alpha (PIL, method 6).",
+    "prompt": "Image 1 shows the same wild boar at four ages, from left to right. Paint four guardian wild boars again, same order, well apart in one row with clear magenta between them, each one standing calmly on all four legs, three-quarter view with the body turned toward the lower left, head low and watching, watching quietly: a legendary guardian keeping watch, not a pet, not a mascot, nothing cute. Keep the coat colours, build and face of image 1. The four share one ground line and one scale. Left: a young boar already impressive, strong, with short tusks, never a striped piglet, about four fifths the length of the adult. Second: the adult boar, full grown, a bristly crest along the back, curved tusks. Third: the same animal old: a grey muzzle, grey bristles along the back, worn tusks. Fourth: the legendary one, the largest, a huge hump of bristles, long curved tusks, old healed scars across the flank and a dark faded ochre wool cloth knotted round its neck, worn and frayed. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no magic, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: no ground, no grass, no cast shadow, no other object.",
+    "tokens": {
+      "input_tokens": 3001,
+      "input_tokens_details": {
+        "image_tokens": 2560,
+        "text_tokens": 441
+      },
+      "output_tokens": 1372,
+      "output_tokens_details": {
+        "image_tokens": 1372,
+        "text_tokens": 0
+      },
+      "total_tokens": 4373
+    },
+    "cost": 0.0639,
+    "date": "2026-12-02",
+    "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0"
+  },
+  "assets/images/village/iso/creatures/guardian_boar_venerable.nuit.webp": {
+    "model": "gpt-image-2.6-sunburst (OpenAI Images API), quality high, complexity medium, session gardien-lot",
+    "provider": "OpenAI Images API",
+    "derived_from": "~/.cache/bati-art-loop/iso/gardien/out/boar4_a.png (sha256 e72fd61c7ddf0ee6), through its day sheet assets/images/village/iso/creatures/guardian_boar_venerable.webp",
+    "how": "Guardian lot (~/.cache/bati-art-loop/iso/gardien: prep2.py, paint3.py, cut2.py, sheet.py, lot.py): the four boar portraits of assets/images/animals on magenta in a row as image 1, two finished villagers and the painted cat as the style sheet (image 2), one edit painting the four ages in a row (first attempt), this stage split out by opaque column runs. The model's own alpha, partial alpha snapped (60 to 230) and specks under 400 px dropped; scaled to its size on the map (lot.py SIZES), a soft contact shadow painted under it leaning right like SUN.dir (none under the pond), on a canvas anchored at its feet (the pond at its middle). Frame 1 is the same painting warped for the breath (1.6 percent taller, 0.8 percent wider about the feet). WebP q90 with alpha (PIL, method 6). Night: scripts/iso/famille_jour.nuit with no lights, as cat_bande.nuit.webp.",
+    "prompt": "Image 1 shows the same wild boar at four ages, from left to right. Paint four guardian wild boars again, same order, well apart in one row with clear magenta between them, each one standing calmly on all four legs, three-quarter view with the body turned toward the lower left, head low and watching, watching quietly: a legendary guardian keeping watch, not a pet, not a mascot, nothing cute. Keep the coat colours, build and face of image 1. The four share one ground line and one scale. Left: a young boar already impressive, strong, with short tusks, never a striped piglet, about four fifths the length of the adult. Second: the adult boar, full grown, a bristly crest along the back, curved tusks. Third: the same animal old: a grey muzzle, grey bristles along the back, worn tusks. Fourth: the legendary one, the largest, a huge hump of bristles, long curved tusks, old healed scars across the flank and a dark faded ochre wool cloth knotted round its neck, worn and frayed. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no magic, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: no ground, no grass, no cast shadow, no other object.",
+    "tokens": {
+      "input_tokens": 3001,
+      "input_tokens_details": {
+        "image_tokens": 2560,
+        "text_tokens": 441
+      },
+      "output_tokens": 1372,
+      "output_tokens_details": {
+        "image_tokens": 1372,
+        "text_tokens": 0
+      },
+      "total_tokens": 4373
+    },
+    "cost": 0,
+    "date": "2026-12-02",
+    "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0"
+  },
+  "assets/images/village/iso/creatures/guardian_boar_venerable.webp": {
+    "model": "gpt-image-2.6-sunburst (OpenAI Images API), quality high, complexity medium, session gardien-lot",
+    "provider": "OpenAI Images API",
+    "derived_from": "~/.cache/bati-art-loop/iso/gardien/out/boar4_a.png (sha256 e72fd61c7ddf0ee6)",
+    "how": "Guardian lot (~/.cache/bati-art-loop/iso/gardien: prep2.py, paint3.py, cut2.py, sheet.py, lot.py): the four boar portraits of assets/images/animals on magenta in a row as image 1, two finished villagers and the painted cat as the style sheet (image 2), one edit painting the four ages in a row (first attempt), this stage split out by opaque column runs. The model's own alpha, partial alpha snapped (60 to 230) and specks under 400 px dropped; scaled to its size on the map (lot.py SIZES), a soft contact shadow painted under it leaning right like SUN.dir (none under the pond), on a canvas anchored at its feet (the pond at its middle). Frame 1 is the same painting warped for the breath (1.6 percent taller, 0.8 percent wider about the feet). WebP q90 with alpha (PIL, method 6).",
+    "prompt": "Image 1 shows the same wild boar at four ages, from left to right. Paint four guardian wild boars again, same order, well apart in one row with clear magenta between them, each one standing calmly on all four legs, three-quarter view with the body turned toward the lower left, head low and watching, watching quietly: a legendary guardian keeping watch, not a pet, not a mascot, nothing cute. Keep the coat colours, build and face of image 1. The four share one ground line and one scale. Left: a young boar already impressive, strong, with short tusks, never a striped piglet, about four fifths the length of the adult. Second: the adult boar, full grown, a bristly crest along the back, curved tusks. Third: the same animal old: a grey muzzle, grey bristles along the back, worn tusks. Fourth: the legendary one, the largest, a huge hump of bristles, long curved tusks, old healed scars across the flank and a dark faded ochre wool cloth knotted round its neck, worn and frayed. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no magic, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: no ground, no grass, no cast shadow, no other object.",
+    "tokens": {
+      "input_tokens": 3001,
+      "input_tokens_details": {
+        "image_tokens": 2560,
+        "text_tokens": 441
+      },
+      "output_tokens": 1372,
+      "output_tokens_details": {
+        "image_tokens": 1372,
+        "text_tokens": 0
+      },
+      "total_tokens": 4373
+    },
+    "cost": 0.0639,
+    "date": "2026-12-02",
+    "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0"
+  },
+  "assets/images/village/iso/creatures/guardian_boar_young.nuit.webp": {
+    "model": "gpt-image-2.6-sunburst (OpenAI Images API), quality high, complexity medium, session gardien-lot",
+    "provider": "OpenAI Images API",
+    "derived_from": "~/.cache/bati-art-loop/iso/gardien/out/boar4_a.png (sha256 e72fd61c7ddf0ee6), through its day sheet assets/images/village/iso/creatures/guardian_boar_young.webp",
+    "how": "Guardian lot (~/.cache/bati-art-loop/iso/gardien: prep2.py, paint3.py, cut2.py, sheet.py, lot.py): the four boar portraits of assets/images/animals on magenta in a row as image 1, two finished villagers and the painted cat as the style sheet (image 2), one edit painting the four ages in a row (first attempt), this stage split out by opaque column runs. The model's own alpha, partial alpha snapped (60 to 230) and specks under 400 px dropped; scaled to its size on the map (lot.py SIZES), a soft contact shadow painted under it leaning right like SUN.dir (none under the pond), on a canvas anchored at its feet (the pond at its middle). Frame 1 is the same painting warped for the breath (1.6 percent taller, 0.8 percent wider about the feet). WebP q90 with alpha (PIL, method 6). Night: scripts/iso/famille_jour.nuit with no lights, as cat_bande.nuit.webp.",
+    "prompt": "Image 1 shows the same wild boar at four ages, from left to right. Paint four guardian wild boars again, same order, well apart in one row with clear magenta between them, each one standing calmly on all four legs, three-quarter view with the body turned toward the lower left, head low and watching, watching quietly: a legendary guardian keeping watch, not a pet, not a mascot, nothing cute. Keep the coat colours, build and face of image 1. The four share one ground line and one scale. Left: a young boar already impressive, strong, with short tusks, never a striped piglet, about four fifths the length of the adult. Second: the adult boar, full grown, a bristly crest along the back, curved tusks. Third: the same animal old: a grey muzzle, grey bristles along the back, worn tusks. Fourth: the legendary one, the largest, a huge hump of bristles, long curved tusks, old healed scars across the flank and a dark faded ochre wool cloth knotted round its neck, worn and frayed. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no magic, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: no ground, no grass, no cast shadow, no other object.",
+    "tokens": {
+      "input_tokens": 3001,
+      "input_tokens_details": {
+        "image_tokens": 2560,
+        "text_tokens": 441
+      },
+      "output_tokens": 1372,
+      "output_tokens_details": {
+        "image_tokens": 1372,
+        "text_tokens": 0
+      },
+      "total_tokens": 4373
+    },
+    "cost": 0,
+    "date": "2026-12-02",
+    "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0"
+  },
+  "assets/images/village/iso/creatures/guardian_boar_young.webp": {
+    "model": "gpt-image-2.6-sunburst (OpenAI Images API), quality high, complexity medium, session gardien-lot",
+    "provider": "OpenAI Images API",
+    "derived_from": "~/.cache/bati-art-loop/iso/gardien/out/boar4_a.png (sha256 e72fd61c7ddf0ee6)",
+    "how": "Guardian lot (~/.cache/bati-art-loop/iso/gardien: prep2.py, paint3.py, cut2.py, sheet.py, lot.py): the four boar portraits of assets/images/animals on magenta in a row as image 1, two finished villagers and the painted cat as the style sheet (image 2), one edit painting the four ages in a row (first attempt), this stage split out by opaque column runs. The model's own alpha, partial alpha snapped (60 to 230) and specks under 400 px dropped; scaled to its size on the map (lot.py SIZES), a soft contact shadow painted under it leaning right like SUN.dir (none under the pond), on a canvas anchored at its feet (the pond at its middle). Frame 1 is the same painting warped for the breath (1.6 percent taller, 0.8 percent wider about the feet). WebP q90 with alpha (PIL, method 6).",
+    "prompt": "Image 1 shows the same wild boar at four ages, from left to right. Paint four guardian wild boars again, same order, well apart in one row with clear magenta between them, each one standing calmly on all four legs, three-quarter view with the body turned toward the lower left, head low and watching, watching quietly: a legendary guardian keeping watch, not a pet, not a mascot, nothing cute. Keep the coat colours, build and face of image 1. The four share one ground line and one scale. Left: a young boar already impressive, strong, with short tusks, never a striped piglet, about four fifths the length of the adult. Second: the adult boar, full grown, a bristly crest along the back, curved tusks. Third: the same animal old: a grey muzzle, grey bristles along the back, worn tusks. Fourth: the legendary one, the largest, a huge hump of bristles, long curved tusks, old healed scars across the flank and a dark faded ochre wool cloth knotted round its neck, worn and frayed. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no magic, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: no ground, no grass, no cast shadow, no other object.",
+    "tokens": {
+      "input_tokens": 3001,
+      "input_tokens_details": {
+        "image_tokens": 2560,
+        "text_tokens": 441
+      },
+      "output_tokens": 1372,
+      "output_tokens_details": {
+        "image_tokens": 1372,
+        "text_tokens": 0
+      },
+      "total_tokens": 4373
+    },
+    "cost": 0.0639,
+    "date": "2026-12-02",
+    "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0"
+  },
+  "assets/images/village/iso/creatures/guardian_ermine_adult.nuit.webp": {
+    "model": "gpt-image-2.6-sunburst (OpenAI Images API), quality high, complexity medium, session gardien-lot",
+    "provider": "OpenAI Images API",
+    "derived_from": "~/.cache/bati-art-loop/iso/gardien/out/ermine4_a.png (sha256 c224275ccc894afa), through its day sheet assets/images/village/iso/creatures/guardian_ermine_adult.webp",
+    "how": "Guardian lot (~/.cache/bati-art-loop/iso/gardien: prep2.py, paint3.py, cut2.py, sheet.py, lot.py): the four ermine portraits of assets/images/animals on magenta in a row as image 1, two finished villagers and the painted cat as the style sheet (image 2), one edit painting the four ages in a row (first attempt), this stage split out by opaque column runs. The model's own alpha, partial alpha snapped (60 to 230) and specks under 400 px dropped; scaled to its size on the map (lot.py SIZES), a soft contact shadow painted under it leaning right like SUN.dir (none under the pond), on a canvas anchored at its feet (the pond at its middle). Frame 1 is the same painting warped for the breath (1.6 percent taller, 0.8 percent wider about the feet). WebP q90 with alpha (PIL, method 6). Night: scripts/iso/famille_jour.nuit with no lights, as cat_bande.nuit.webp.",
+    "prompt": "Image 1 shows the same white ermine at four ages, from left to right. Paint four guardian white ermines again, same order, well apart in one row with clear magenta between them, each one sitting upright on its hind legs like a sentinel, three-quarter view toward the lower left, head raised, its black tail tip curled at its feet, watching quietly: a legendary guardian keeping watch, not a pet, not a mascot, nothing cute. Keep the coat colours, build and face of image 1. The four share one ground line and one scale. Left: a young ermine already alert and impressive, sleek, never a kit, about nine tenths the size of the adult. Second: the adult ermine, full grown, a thick white winter coat, the black tail tip. Third: the same animal old: a thinner, slightly yellowed coat, grey around the eyes and muzzle. Fourth: the legendary one, the largest, thick fur, a broad chest, old healed scars across the face and a dark faded pale blue-grey wool cloth knotted round its neck, worn and frayed. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no magic, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: no ground, no grass, no cast shadow, no other object.",
+    "tokens": {
+      "input_tokens": 2997,
+      "input_tokens_details": {
+        "image_tokens": 2560,
+        "text_tokens": 437
+      },
+      "output_tokens": 1372,
+      "output_tokens_details": {
+        "image_tokens": 1372,
+        "text_tokens": 0
+      },
+      "total_tokens": 4369
+    },
+    "cost": 0,
+    "date": "2026-12-02",
+    "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0"
+  },
+  "assets/images/village/iso/creatures/guardian_ermine_adult.webp": {
+    "model": "gpt-image-2.6-sunburst (OpenAI Images API), quality high, complexity medium, session gardien-lot",
+    "provider": "OpenAI Images API",
+    "derived_from": "~/.cache/bati-art-loop/iso/gardien/out/ermine4_a.png (sha256 c224275ccc894afa)",
+    "how": "Guardian lot (~/.cache/bati-art-loop/iso/gardien: prep2.py, paint3.py, cut2.py, sheet.py, lot.py): the four ermine portraits of assets/images/animals on magenta in a row as image 1, two finished villagers and the painted cat as the style sheet (image 2), one edit painting the four ages in a row (first attempt), this stage split out by opaque column runs. The model's own alpha, partial alpha snapped (60 to 230) and specks under 400 px dropped; scaled to its size on the map (lot.py SIZES), a soft contact shadow painted under it leaning right like SUN.dir (none under the pond), on a canvas anchored at its feet (the pond at its middle). Frame 1 is the same painting warped for the breath (1.6 percent taller, 0.8 percent wider about the feet). WebP q90 with alpha (PIL, method 6).",
+    "prompt": "Image 1 shows the same white ermine at four ages, from left to right. Paint four guardian white ermines again, same order, well apart in one row with clear magenta between them, each one sitting upright on its hind legs like a sentinel, three-quarter view toward the lower left, head raised, its black tail tip curled at its feet, watching quietly: a legendary guardian keeping watch, not a pet, not a mascot, nothing cute. Keep the coat colours, build and face of image 1. The four share one ground line and one scale. Left: a young ermine already alert and impressive, sleek, never a kit, about nine tenths the size of the adult. Second: the adult ermine, full grown, a thick white winter coat, the black tail tip. Third: the same animal old: a thinner, slightly yellowed coat, grey around the eyes and muzzle. Fourth: the legendary one, the largest, thick fur, a broad chest, old healed scars across the face and a dark faded pale blue-grey wool cloth knotted round its neck, worn and frayed. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no magic, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: no ground, no grass, no cast shadow, no other object.",
+    "tokens": {
+      "input_tokens": 2997,
+      "input_tokens_details": {
+        "image_tokens": 2560,
+        "text_tokens": 437
+      },
+      "output_tokens": 1372,
+      "output_tokens_details": {
+        "image_tokens": 1372,
+        "text_tokens": 0
+      },
+      "total_tokens": 4369
+    },
+    "cost": 0.0639,
+    "date": "2026-12-02",
+    "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0"
+  },
+  "assets/images/village/iso/creatures/guardian_ermine_legendary.nuit.webp": {
+    "model": "gpt-image-2.6-sunburst (OpenAI Images API), quality high, complexity medium, session gardien-lot",
+    "provider": "OpenAI Images API",
+    "derived_from": "~/.cache/bati-art-loop/iso/gardien/out/ermine4_a.png (sha256 c224275ccc894afa), through its day sheet assets/images/village/iso/creatures/guardian_ermine_legendary.webp",
+    "how": "Guardian lot (~/.cache/bati-art-loop/iso/gardien: prep2.py, paint3.py, cut2.py, sheet.py, lot.py): the four ermine portraits of assets/images/animals on magenta in a row as image 1, two finished villagers and the painted cat as the style sheet (image 2), one edit painting the four ages in a row (first attempt), this stage split out by opaque column runs. The model's own alpha, partial alpha snapped (60 to 230) and specks under 400 px dropped; scaled to its size on the map (lot.py SIZES), a soft contact shadow painted under it leaning right like SUN.dir (none under the pond), on a canvas anchored at its feet (the pond at its middle). Frame 1 is the same painting warped for the breath (1.6 percent taller, 0.8 percent wider about the feet). WebP q90 with alpha (PIL, method 6). Night: scripts/iso/famille_jour.nuit with no lights, as cat_bande.nuit.webp.",
+    "prompt": "Image 1 shows the same white ermine at four ages, from left to right. Paint four guardian white ermines again, same order, well apart in one row with clear magenta between them, each one sitting upright on its hind legs like a sentinel, three-quarter view toward the lower left, head raised, its black tail tip curled at its feet, watching quietly: a legendary guardian keeping watch, not a pet, not a mascot, nothing cute. Keep the coat colours, build and face of image 1. The four share one ground line and one scale. Left: a young ermine already alert and impressive, sleek, never a kit, about nine tenths the size of the adult. Second: the adult ermine, full grown, a thick white winter coat, the black tail tip. Third: the same animal old: a thinner, slightly yellowed coat, grey around the eyes and muzzle. Fourth: the legendary one, the largest, thick fur, a broad chest, old healed scars across the face and a dark faded pale blue-grey wool cloth knotted round its neck, worn and frayed. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no magic, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: no ground, no grass, no cast shadow, no other object.",
+    "tokens": {
+      "input_tokens": 2997,
+      "input_tokens_details": {
+        "image_tokens": 2560,
+        "text_tokens": 437
+      },
+      "output_tokens": 1372,
+      "output_tokens_details": {
+        "image_tokens": 1372,
+        "text_tokens": 0
+      },
+      "total_tokens": 4369
+    },
+    "cost": 0,
+    "date": "2026-12-02",
+    "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0"
+  },
+  "assets/images/village/iso/creatures/guardian_ermine_legendary.webp": {
+    "model": "gpt-image-2.6-sunburst (OpenAI Images API), quality high, complexity medium, session gardien-lot",
+    "provider": "OpenAI Images API",
+    "derived_from": "~/.cache/bati-art-loop/iso/gardien/out/ermine4_a.png (sha256 c224275ccc894afa)",
+    "how": "Guardian lot (~/.cache/bati-art-loop/iso/gardien: prep2.py, paint3.py, cut2.py, sheet.py, lot.py): the four ermine portraits of assets/images/animals on magenta in a row as image 1, two finished villagers and the painted cat as the style sheet (image 2), one edit painting the four ages in a row (first attempt), this stage split out by opaque column runs. The model's own alpha, partial alpha snapped (60 to 230) and specks under 400 px dropped; scaled to its size on the map (lot.py SIZES), a soft contact shadow painted under it leaning right like SUN.dir (none under the pond), on a canvas anchored at its feet (the pond at its middle). Frame 1 is the same painting warped for the breath (1.6 percent taller, 0.8 percent wider about the feet). WebP q90 with alpha (PIL, method 6).",
+    "prompt": "Image 1 shows the same white ermine at four ages, from left to right. Paint four guardian white ermines again, same order, well apart in one row with clear magenta between them, each one sitting upright on its hind legs like a sentinel, three-quarter view toward the lower left, head raised, its black tail tip curled at its feet, watching quietly: a legendary guardian keeping watch, not a pet, not a mascot, nothing cute. Keep the coat colours, build and face of image 1. The four share one ground line and one scale. Left: a young ermine already alert and impressive, sleek, never a kit, about nine tenths the size of the adult. Second: the adult ermine, full grown, a thick white winter coat, the black tail tip. Third: the same animal old: a thinner, slightly yellowed coat, grey around the eyes and muzzle. Fourth: the legendary one, the largest, thick fur, a broad chest, old healed scars across the face and a dark faded pale blue-grey wool cloth knotted round its neck, worn and frayed. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no magic, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: no ground, no grass, no cast shadow, no other object.",
+    "tokens": {
+      "input_tokens": 2997,
+      "input_tokens_details": {
+        "image_tokens": 2560,
+        "text_tokens": 437
+      },
+      "output_tokens": 1372,
+      "output_tokens_details": {
+        "image_tokens": 1372,
+        "text_tokens": 0
+      },
+      "total_tokens": 4369
+    },
+    "cost": 0.0639,
+    "date": "2026-12-02",
+    "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0"
+  },
+  "assets/images/village/iso/creatures/guardian_ermine_venerable.nuit.webp": {
+    "model": "gpt-image-2.6-sunburst (OpenAI Images API), quality high, complexity medium, session gardien-lot",
+    "provider": "OpenAI Images API",
+    "derived_from": "~/.cache/bati-art-loop/iso/gardien/out/ermine4_a.png (sha256 c224275ccc894afa), through its day sheet assets/images/village/iso/creatures/guardian_ermine_venerable.webp",
+    "how": "Guardian lot (~/.cache/bati-art-loop/iso/gardien: prep2.py, paint3.py, cut2.py, sheet.py, lot.py): the four ermine portraits of assets/images/animals on magenta in a row as image 1, two finished villagers and the painted cat as the style sheet (image 2), one edit painting the four ages in a row (first attempt), this stage split out by opaque column runs. The model's own alpha, partial alpha snapped (60 to 230) and specks under 400 px dropped; scaled to its size on the map (lot.py SIZES), a soft contact shadow painted under it leaning right like SUN.dir (none under the pond), on a canvas anchored at its feet (the pond at its middle). Frame 1 is the same painting warped for the breath (1.6 percent taller, 0.8 percent wider about the feet). WebP q90 with alpha (PIL, method 6). Night: scripts/iso/famille_jour.nuit with no lights, as cat_bande.nuit.webp.",
+    "prompt": "Image 1 shows the same white ermine at four ages, from left to right. Paint four guardian white ermines again, same order, well apart in one row with clear magenta between them, each one sitting upright on its hind legs like a sentinel, three-quarter view toward the lower left, head raised, its black tail tip curled at its feet, watching quietly: a legendary guardian keeping watch, not a pet, not a mascot, nothing cute. Keep the coat colours, build and face of image 1. The four share one ground line and one scale. Left: a young ermine already alert and impressive, sleek, never a kit, about nine tenths the size of the adult. Second: the adult ermine, full grown, a thick white winter coat, the black tail tip. Third: the same animal old: a thinner, slightly yellowed coat, grey around the eyes and muzzle. Fourth: the legendary one, the largest, thick fur, a broad chest, old healed scars across the face and a dark faded pale blue-grey wool cloth knotted round its neck, worn and frayed. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no magic, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: no ground, no grass, no cast shadow, no other object.",
+    "tokens": {
+      "input_tokens": 2997,
+      "input_tokens_details": {
+        "image_tokens": 2560,
+        "text_tokens": 437
+      },
+      "output_tokens": 1372,
+      "output_tokens_details": {
+        "image_tokens": 1372,
+        "text_tokens": 0
+      },
+      "total_tokens": 4369
+    },
+    "cost": 0,
+    "date": "2026-12-02",
+    "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0"
+  },
+  "assets/images/village/iso/creatures/guardian_ermine_venerable.webp": {
+    "model": "gpt-image-2.6-sunburst (OpenAI Images API), quality high, complexity medium, session gardien-lot",
+    "provider": "OpenAI Images API",
+    "derived_from": "~/.cache/bati-art-loop/iso/gardien/out/ermine4_a.png (sha256 c224275ccc894afa)",
+    "how": "Guardian lot (~/.cache/bati-art-loop/iso/gardien: prep2.py, paint3.py, cut2.py, sheet.py, lot.py): the four ermine portraits of assets/images/animals on magenta in a row as image 1, two finished villagers and the painted cat as the style sheet (image 2), one edit painting the four ages in a row (first attempt), this stage split out by opaque column runs. The model's own alpha, partial alpha snapped (60 to 230) and specks under 400 px dropped; scaled to its size on the map (lot.py SIZES), a soft contact shadow painted under it leaning right like SUN.dir (none under the pond), on a canvas anchored at its feet (the pond at its middle). Frame 1 is the same painting warped for the breath (1.6 percent taller, 0.8 percent wider about the feet). WebP q90 with alpha (PIL, method 6).",
+    "prompt": "Image 1 shows the same white ermine at four ages, from left to right. Paint four guardian white ermines again, same order, well apart in one row with clear magenta between them, each one sitting upright on its hind legs like a sentinel, three-quarter view toward the lower left, head raised, its black tail tip curled at its feet, watching quietly: a legendary guardian keeping watch, not a pet, not a mascot, nothing cute. Keep the coat colours, build and face of image 1. The four share one ground line and one scale. Left: a young ermine already alert and impressive, sleek, never a kit, about nine tenths the size of the adult. Second: the adult ermine, full grown, a thick white winter coat, the black tail tip. Third: the same animal old: a thinner, slightly yellowed coat, grey around the eyes and muzzle. Fourth: the legendary one, the largest, thick fur, a broad chest, old healed scars across the face and a dark faded pale blue-grey wool cloth knotted round its neck, worn and frayed. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no magic, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: no ground, no grass, no cast shadow, no other object.",
+    "tokens": {
+      "input_tokens": 2997,
+      "input_tokens_details": {
+        "image_tokens": 2560,
+        "text_tokens": 437
+      },
+      "output_tokens": 1372,
+      "output_tokens_details": {
+        "image_tokens": 1372,
+        "text_tokens": 0
+      },
+      "total_tokens": 4369
+    },
+    "cost": 0.0639,
+    "date": "2026-12-02",
+    "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0"
+  },
+  "assets/images/village/iso/creatures/guardian_ermine_young.nuit.webp": {
+    "model": "gpt-image-2.6-sunburst (OpenAI Images API), quality high, complexity medium, session gardien-lot",
+    "provider": "OpenAI Images API",
+    "derived_from": "~/.cache/bati-art-loop/iso/gardien/out/ermine4_a.png (sha256 c224275ccc894afa), through its day sheet assets/images/village/iso/creatures/guardian_ermine_young.webp",
+    "how": "Guardian lot (~/.cache/bati-art-loop/iso/gardien: prep2.py, paint3.py, cut2.py, sheet.py, lot.py): the four ermine portraits of assets/images/animals on magenta in a row as image 1, two finished villagers and the painted cat as the style sheet (image 2), one edit painting the four ages in a row (first attempt), this stage split out by opaque column runs. The model's own alpha, partial alpha snapped (60 to 230) and specks under 400 px dropped; scaled to its size on the map (lot.py SIZES), a soft contact shadow painted under it leaning right like SUN.dir (none under the pond), on a canvas anchored at its feet (the pond at its middle). Frame 1 is the same painting warped for the breath (1.6 percent taller, 0.8 percent wider about the feet). WebP q90 with alpha (PIL, method 6). Night: scripts/iso/famille_jour.nuit with no lights, as cat_bande.nuit.webp.",
+    "prompt": "Image 1 shows the same white ermine at four ages, from left to right. Paint four guardian white ermines again, same order, well apart in one row with clear magenta between them, each one sitting upright on its hind legs like a sentinel, three-quarter view toward the lower left, head raised, its black tail tip curled at its feet, watching quietly: a legendary guardian keeping watch, not a pet, not a mascot, nothing cute. Keep the coat colours, build and face of image 1. The four share one ground line and one scale. Left: a young ermine already alert and impressive, sleek, never a kit, about nine tenths the size of the adult. Second: the adult ermine, full grown, a thick white winter coat, the black tail tip. Third: the same animal old: a thinner, slightly yellowed coat, grey around the eyes and muzzle. Fourth: the legendary one, the largest, thick fur, a broad chest, old healed scars across the face and a dark faded pale blue-grey wool cloth knotted round its neck, worn and frayed. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no magic, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: no ground, no grass, no cast shadow, no other object.",
+    "tokens": {
+      "input_tokens": 2997,
+      "input_tokens_details": {
+        "image_tokens": 2560,
+        "text_tokens": 437
+      },
+      "output_tokens": 1372,
+      "output_tokens_details": {
+        "image_tokens": 1372,
+        "text_tokens": 0
+      },
+      "total_tokens": 4369
+    },
+    "cost": 0,
+    "date": "2026-12-02",
+    "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0"
+  },
+  "assets/images/village/iso/creatures/guardian_ermine_young.webp": {
+    "model": "gpt-image-2.6-sunburst (OpenAI Images API), quality high, complexity medium, session gardien-lot",
+    "provider": "OpenAI Images API",
+    "derived_from": "~/.cache/bati-art-loop/iso/gardien/out/ermine4_a.png (sha256 c224275ccc894afa)",
+    "how": "Guardian lot (~/.cache/bati-art-loop/iso/gardien: prep2.py, paint3.py, cut2.py, sheet.py, lot.py): the four ermine portraits of assets/images/animals on magenta in a row as image 1, two finished villagers and the painted cat as the style sheet (image 2), one edit painting the four ages in a row (first attempt), this stage split out by opaque column runs. The model's own alpha, partial alpha snapped (60 to 230) and specks under 400 px dropped; scaled to its size on the map (lot.py SIZES), a soft contact shadow painted under it leaning right like SUN.dir (none under the pond), on a canvas anchored at its feet (the pond at its middle). Frame 1 is the same painting warped for the breath (1.6 percent taller, 0.8 percent wider about the feet). WebP q90 with alpha (PIL, method 6).",
+    "prompt": "Image 1 shows the same white ermine at four ages, from left to right. Paint four guardian white ermines again, same order, well apart in one row with clear magenta between them, each one sitting upright on its hind legs like a sentinel, three-quarter view toward the lower left, head raised, its black tail tip curled at its feet, watching quietly: a legendary guardian keeping watch, not a pet, not a mascot, nothing cute. Keep the coat colours, build and face of image 1. The four share one ground line and one scale. Left: a young ermine already alert and impressive, sleek, never a kit, about nine tenths the size of the adult. Second: the adult ermine, full grown, a thick white winter coat, the black tail tip. Third: the same animal old: a thinner, slightly yellowed coat, grey around the eyes and muzzle. Fourth: the legendary one, the largest, thick fur, a broad chest, old healed scars across the face and a dark faded pale blue-grey wool cloth knotted round its neck, worn and frayed. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no magic, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: no ground, no grass, no cast shadow, no other object.",
+    "tokens": {
+      "input_tokens": 2997,
+      "input_tokens_details": {
+        "image_tokens": 2560,
+        "text_tokens": 437
+      },
+      "output_tokens": 1372,
+      "output_tokens_details": {
+        "image_tokens": 1372,
+        "text_tokens": 0
+      },
+      "total_tokens": 4369
+    },
+    "cost": 0.0639,
+    "date": "2026-12-02",
+    "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0"
+  },
+  "assets/images/village/iso/creatures/guardian_horse_adult.nuit.webp": {
+    "model": "gpt-image-2.6-sunburst (OpenAI Images API), quality high, complexity medium, session gardien-lot",
+    "provider": "OpenAI Images API",
+    "derived_from": "~/.cache/bati-art-loop/iso/gardien/out/horse4_a.png (sha256 402448e9dfeca22a), through its day sheet assets/images/village/iso/creatures/guardian_horse_adult.webp",
+    "how": "Guardian lot (~/.cache/bati-art-loop/iso/gardien: prep2.py, paint3.py, cut2.py, sheet.py, lot.py): the four horse portraits of assets/images/animals on magenta in a row as image 1, two finished villagers and the painted cat as the style sheet (image 2), one edit painting the four ages in a row (first attempt), this stage split out by opaque column runs. The model's own alpha, partial alpha snapped (60 to 230) and specks under 400 px dropped; scaled to its size on the map (lot.py SIZES), a soft contact shadow painted under it leaning right like SUN.dir (none under the pond), on a canvas anchored at its feet (the pond at its middle). Frame 1 is the same painting warped for the breath (1.6 percent taller, 0.8 percent wider about the feet). WebP q90 with alpha (PIL, method 6). Night: scripts/iso/famille_jour.nuit with no lights, as cat_bande.nuit.webp.",
+    "prompt": "Image 1 shows the same horse at four ages, from left to right. Paint four guardian horses again, same order, well apart in one row with clear magenta between them, each one standing calmly on all four legs, three-quarter view with the body turned toward the lower left, head raised and ears forward, watching quietly: a legendary guardian keeping watch, not a pet, not a mascot, nothing cute. Keep the coat colours, build and face of image 1. The four share one ground line and one scale. Left: a young horse already impressive, tall and long-legged, strong, never a foal, about nine tenths the size of the adult. Second: the adult horse, a powerful bay warhorse, full grown, a long black mane. Third: the same animal old: a grey muzzle, grey around the eyes, a greying mane, a slightly dipped back. Fourth: the legendary one, the largest, massive and muscular, a long thick mane, old healed scars on the shoulder and a dark faded slate blue wool cloth knotted round its neck, worn and frayed. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no magic, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: no ground, no grass, no cast shadow, no other object.",
+    "tokens": {
+      "input_tokens": 2994,
+      "input_tokens_details": {
+        "image_tokens": 2560,
+        "text_tokens": 434
+      },
+      "output_tokens": 1372,
+      "output_tokens_details": {
+        "image_tokens": 1372,
+        "text_tokens": 0
+      },
+      "total_tokens": 4366
+    },
+    "cost": 0,
+    "date": "2026-12-02",
+    "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0"
+  },
+  "assets/images/village/iso/creatures/guardian_horse_adult.webp": {
+    "model": "gpt-image-2.6-sunburst (OpenAI Images API), quality high, complexity medium, session gardien-lot",
+    "provider": "OpenAI Images API",
+    "derived_from": "~/.cache/bati-art-loop/iso/gardien/out/horse4_a.png (sha256 402448e9dfeca22a)",
+    "how": "Guardian lot (~/.cache/bati-art-loop/iso/gardien: prep2.py, paint3.py, cut2.py, sheet.py, lot.py): the four horse portraits of assets/images/animals on magenta in a row as image 1, two finished villagers and the painted cat as the style sheet (image 2), one edit painting the four ages in a row (first attempt), this stage split out by opaque column runs. The model's own alpha, partial alpha snapped (60 to 230) and specks under 400 px dropped; scaled to its size on the map (lot.py SIZES), a soft contact shadow painted under it leaning right like SUN.dir (none under the pond), on a canvas anchored at its feet (the pond at its middle). Frame 1 is the same painting warped for the breath (1.6 percent taller, 0.8 percent wider about the feet). WebP q90 with alpha (PIL, method 6).",
+    "prompt": "Image 1 shows the same horse at four ages, from left to right. Paint four guardian horses again, same order, well apart in one row with clear magenta between them, each one standing calmly on all four legs, three-quarter view with the body turned toward the lower left, head raised and ears forward, watching quietly: a legendary guardian keeping watch, not a pet, not a mascot, nothing cute. Keep the coat colours, build and face of image 1. The four share one ground line and one scale. Left: a young horse already impressive, tall and long-legged, strong, never a foal, about nine tenths the size of the adult. Second: the adult horse, a powerful bay warhorse, full grown, a long black mane. Third: the same animal old: a grey muzzle, grey around the eyes, a greying mane, a slightly dipped back. Fourth: the legendary one, the largest, massive and muscular, a long thick mane, old healed scars on the shoulder and a dark faded slate blue wool cloth knotted round its neck, worn and frayed. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no magic, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: no ground, no grass, no cast shadow, no other object.",
+    "tokens": {
+      "input_tokens": 2994,
+      "input_tokens_details": {
+        "image_tokens": 2560,
+        "text_tokens": 434
+      },
+      "output_tokens": 1372,
+      "output_tokens_details": {
+        "image_tokens": 1372,
+        "text_tokens": 0
+      },
+      "total_tokens": 4366
+    },
+    "cost": 0.0639,
+    "date": "2026-12-02",
+    "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0"
+  },
+  "assets/images/village/iso/creatures/guardian_horse_legendary.nuit.webp": {
+    "model": "gpt-image-2.6-sunburst (OpenAI Images API), quality high, complexity medium, session gardien-lot",
+    "provider": "OpenAI Images API",
+    "derived_from": "~/.cache/bati-art-loop/iso/gardien/out/horse4_a.png (sha256 402448e9dfeca22a), through its day sheet assets/images/village/iso/creatures/guardian_horse_legendary.webp",
+    "how": "Guardian lot (~/.cache/bati-art-loop/iso/gardien: prep2.py, paint3.py, cut2.py, sheet.py, lot.py): the four horse portraits of assets/images/animals on magenta in a row as image 1, two finished villagers and the painted cat as the style sheet (image 2), one edit painting the four ages in a row (first attempt), this stage split out by opaque column runs. The model's own alpha, partial alpha snapped (60 to 230) and specks under 400 px dropped; scaled to its size on the map (lot.py SIZES), a soft contact shadow painted under it leaning right like SUN.dir (none under the pond), on a canvas anchored at its feet (the pond at its middle). Frame 1 is the same painting warped for the breath (1.6 percent taller, 0.8 percent wider about the feet). WebP q90 with alpha (PIL, method 6). Night: scripts/iso/famille_jour.nuit with no lights, as cat_bande.nuit.webp.",
+    "prompt": "Image 1 shows the same horse at four ages, from left to right. Paint four guardian horses again, same order, well apart in one row with clear magenta between them, each one standing calmly on all four legs, three-quarter view with the body turned toward the lower left, head raised and ears forward, watching quietly: a legendary guardian keeping watch, not a pet, not a mascot, nothing cute. Keep the coat colours, build and face of image 1. The four share one ground line and one scale. Left: a young horse already impressive, tall and long-legged, strong, never a foal, about nine tenths the size of the adult. Second: the adult horse, a powerful bay warhorse, full grown, a long black mane. Third: the same animal old: a grey muzzle, grey around the eyes, a greying mane, a slightly dipped back. Fourth: the legendary one, the largest, massive and muscular, a long thick mane, old healed scars on the shoulder and a dark faded slate blue wool cloth knotted round its neck, worn and frayed. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no magic, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: no ground, no grass, no cast shadow, no other object.",
+    "tokens": {
+      "input_tokens": 2994,
+      "input_tokens_details": {
+        "image_tokens": 2560,
+        "text_tokens": 434
+      },
+      "output_tokens": 1372,
+      "output_tokens_details": {
+        "image_tokens": 1372,
+        "text_tokens": 0
+      },
+      "total_tokens": 4366
+    },
+    "cost": 0,
+    "date": "2026-12-02",
+    "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0"
+  },
+  "assets/images/village/iso/creatures/guardian_horse_legendary.webp": {
+    "model": "gpt-image-2.6-sunburst (OpenAI Images API), quality high, complexity medium, session gardien-lot",
+    "provider": "OpenAI Images API",
+    "derived_from": "~/.cache/bati-art-loop/iso/gardien/out/horse4_a.png (sha256 402448e9dfeca22a)",
+    "how": "Guardian lot (~/.cache/bati-art-loop/iso/gardien: prep2.py, paint3.py, cut2.py, sheet.py, lot.py): the four horse portraits of assets/images/animals on magenta in a row as image 1, two finished villagers and the painted cat as the style sheet (image 2), one edit painting the four ages in a row (first attempt), this stage split out by opaque column runs. The model's own alpha, partial alpha snapped (60 to 230) and specks under 400 px dropped; scaled to its size on the map (lot.py SIZES), a soft contact shadow painted under it leaning right like SUN.dir (none under the pond), on a canvas anchored at its feet (the pond at its middle). Frame 1 is the same painting warped for the breath (1.6 percent taller, 0.8 percent wider about the feet). WebP q90 with alpha (PIL, method 6).",
+    "prompt": "Image 1 shows the same horse at four ages, from left to right. Paint four guardian horses again, same order, well apart in one row with clear magenta between them, each one standing calmly on all four legs, three-quarter view with the body turned toward the lower left, head raised and ears forward, watching quietly: a legendary guardian keeping watch, not a pet, not a mascot, nothing cute. Keep the coat colours, build and face of image 1. The four share one ground line and one scale. Left: a young horse already impressive, tall and long-legged, strong, never a foal, about nine tenths the size of the adult. Second: the adult horse, a powerful bay warhorse, full grown, a long black mane. Third: the same animal old: a grey muzzle, grey around the eyes, a greying mane, a slightly dipped back. Fourth: the legendary one, the largest, massive and muscular, a long thick mane, old healed scars on the shoulder and a dark faded slate blue wool cloth knotted round its neck, worn and frayed. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no magic, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: no ground, no grass, no cast shadow, no other object.",
+    "tokens": {
+      "input_tokens": 2994,
+      "input_tokens_details": {
+        "image_tokens": 2560,
+        "text_tokens": 434
+      },
+      "output_tokens": 1372,
+      "output_tokens_details": {
+        "image_tokens": 1372,
+        "text_tokens": 0
+      },
+      "total_tokens": 4366
+    },
+    "cost": 0.0639,
+    "date": "2026-12-02",
+    "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0"
+  },
+  "assets/images/village/iso/creatures/guardian_horse_venerable.nuit.webp": {
+    "model": "gpt-image-2.6-sunburst (OpenAI Images API), quality high, complexity medium, session gardien-lot",
+    "provider": "OpenAI Images API",
+    "derived_from": "~/.cache/bati-art-loop/iso/gardien/out/horse4_a.png (sha256 402448e9dfeca22a), through its day sheet assets/images/village/iso/creatures/guardian_horse_venerable.webp",
+    "how": "Guardian lot (~/.cache/bati-art-loop/iso/gardien: prep2.py, paint3.py, cut2.py, sheet.py, lot.py): the four horse portraits of assets/images/animals on magenta in a row as image 1, two finished villagers and the painted cat as the style sheet (image 2), one edit painting the four ages in a row (first attempt), this stage split out by opaque column runs. The model's own alpha, partial alpha snapped (60 to 230) and specks under 400 px dropped; scaled to its size on the map (lot.py SIZES), a soft contact shadow painted under it leaning right like SUN.dir (none under the pond), on a canvas anchored at its feet (the pond at its middle). Frame 1 is the same painting warped for the breath (1.6 percent taller, 0.8 percent wider about the feet). WebP q90 with alpha (PIL, method 6). Night: scripts/iso/famille_jour.nuit with no lights, as cat_bande.nuit.webp.",
+    "prompt": "Image 1 shows the same horse at four ages, from left to right. Paint four guardian horses again, same order, well apart in one row with clear magenta between them, each one standing calmly on all four legs, three-quarter view with the body turned toward the lower left, head raised and ears forward, watching quietly: a legendary guardian keeping watch, not a pet, not a mascot, nothing cute. Keep the coat colours, build and face of image 1. The four share one ground line and one scale. Left: a young horse already impressive, tall and long-legged, strong, never a foal, about nine tenths the size of the adult. Second: the adult horse, a powerful bay warhorse, full grown, a long black mane. Third: the same animal old: a grey muzzle, grey around the eyes, a greying mane, a slightly dipped back. Fourth: the legendary one, the largest, massive and muscular, a long thick mane, old healed scars on the shoulder and a dark faded slate blue wool cloth knotted round its neck, worn and frayed. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no magic, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: no ground, no grass, no cast shadow, no other object.",
+    "tokens": {
+      "input_tokens": 2994,
+      "input_tokens_details": {
+        "image_tokens": 2560,
+        "text_tokens": 434
+      },
+      "output_tokens": 1372,
+      "output_tokens_details": {
+        "image_tokens": 1372,
+        "text_tokens": 0
+      },
+      "total_tokens": 4366
+    },
+    "cost": 0,
+    "date": "2026-12-02",
+    "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0"
+  },
+  "assets/images/village/iso/creatures/guardian_horse_venerable.webp": {
+    "model": "gpt-image-2.6-sunburst (OpenAI Images API), quality high, complexity medium, session gardien-lot",
+    "provider": "OpenAI Images API",
+    "derived_from": "~/.cache/bati-art-loop/iso/gardien/out/horse4_a.png (sha256 402448e9dfeca22a)",
+    "how": "Guardian lot (~/.cache/bati-art-loop/iso/gardien: prep2.py, paint3.py, cut2.py, sheet.py, lot.py): the four horse portraits of assets/images/animals on magenta in a row as image 1, two finished villagers and the painted cat as the style sheet (image 2), one edit painting the four ages in a row (first attempt), this stage split out by opaque column runs. The model's own alpha, partial alpha snapped (60 to 230) and specks under 400 px dropped; scaled to its size on the map (lot.py SIZES), a soft contact shadow painted under it leaning right like SUN.dir (none under the pond), on a canvas anchored at its feet (the pond at its middle). Frame 1 is the same painting warped for the breath (1.6 percent taller, 0.8 percent wider about the feet). WebP q90 with alpha (PIL, method 6).",
+    "prompt": "Image 1 shows the same horse at four ages, from left to right. Paint four guardian horses again, same order, well apart in one row with clear magenta between them, each one standing calmly on all four legs, three-quarter view with the body turned toward the lower left, head raised and ears forward, watching quietly: a legendary guardian keeping watch, not a pet, not a mascot, nothing cute. Keep the coat colours, build and face of image 1. The four share one ground line and one scale. Left: a young horse already impressive, tall and long-legged, strong, never a foal, about nine tenths the size of the adult. Second: the adult horse, a powerful bay warhorse, full grown, a long black mane. Third: the same animal old: a grey muzzle, grey around the eyes, a greying mane, a slightly dipped back. Fourth: the legendary one, the largest, massive and muscular, a long thick mane, old healed scars on the shoulder and a dark faded slate blue wool cloth knotted round its neck, worn and frayed. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no magic, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: no ground, no grass, no cast shadow, no other object.",
+    "tokens": {
+      "input_tokens": 2994,
+      "input_tokens_details": {
+        "image_tokens": 2560,
+        "text_tokens": 434
+      },
+      "output_tokens": 1372,
+      "output_tokens_details": {
+        "image_tokens": 1372,
+        "text_tokens": 0
+      },
+      "total_tokens": 4366
+    },
+    "cost": 0.0639,
+    "date": "2026-12-02",
+    "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0"
+  },
+  "assets/images/village/iso/creatures/guardian_horse_young.nuit.webp": {
+    "model": "gpt-image-2.6-sunburst (OpenAI Images API), quality high, complexity medium, session gardien-lot",
+    "provider": "OpenAI Images API",
+    "derived_from": "~/.cache/bati-art-loop/iso/gardien/out/horse4_a.png (sha256 402448e9dfeca22a), through its day sheet assets/images/village/iso/creatures/guardian_horse_young.webp",
+    "how": "Guardian lot (~/.cache/bati-art-loop/iso/gardien: prep2.py, paint3.py, cut2.py, sheet.py, lot.py): the four horse portraits of assets/images/animals on magenta in a row as image 1, two finished villagers and the painted cat as the style sheet (image 2), one edit painting the four ages in a row (first attempt), this stage split out by opaque column runs. The model's own alpha, partial alpha snapped (60 to 230) and specks under 400 px dropped; scaled to its size on the map (lot.py SIZES), a soft contact shadow painted under it leaning right like SUN.dir (none under the pond), on a canvas anchored at its feet (the pond at its middle). Frame 1 is the same painting warped for the breath (1.6 percent taller, 0.8 percent wider about the feet). WebP q90 with alpha (PIL, method 6). Night: scripts/iso/famille_jour.nuit with no lights, as cat_bande.nuit.webp.",
+    "prompt": "Image 1 shows the same horse at four ages, from left to right. Paint four guardian horses again, same order, well apart in one row with clear magenta between them, each one standing calmly on all four legs, three-quarter view with the body turned toward the lower left, head raised and ears forward, watching quietly: a legendary guardian keeping watch, not a pet, not a mascot, nothing cute. Keep the coat colours, build and face of image 1. The four share one ground line and one scale. Left: a young horse already impressive, tall and long-legged, strong, never a foal, about nine tenths the size of the adult. Second: the adult horse, a powerful bay warhorse, full grown, a long black mane. Third: the same animal old: a grey muzzle, grey around the eyes, a greying mane, a slightly dipped back. Fourth: the legendary one, the largest, massive and muscular, a long thick mane, old healed scars on the shoulder and a dark faded slate blue wool cloth knotted round its neck, worn and frayed. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no magic, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: no ground, no grass, no cast shadow, no other object.",
+    "tokens": {
+      "input_tokens": 2994,
+      "input_tokens_details": {
+        "image_tokens": 2560,
+        "text_tokens": 434
+      },
+      "output_tokens": 1372,
+      "output_tokens_details": {
+        "image_tokens": 1372,
+        "text_tokens": 0
+      },
+      "total_tokens": 4366
+    },
+    "cost": 0,
+    "date": "2026-12-02",
+    "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0"
+  },
+  "assets/images/village/iso/creatures/guardian_horse_young.webp": {
+    "model": "gpt-image-2.6-sunburst (OpenAI Images API), quality high, complexity medium, session gardien-lot",
+    "provider": "OpenAI Images API",
+    "derived_from": "~/.cache/bati-art-loop/iso/gardien/out/horse4_a.png (sha256 402448e9dfeca22a)",
+    "how": "Guardian lot (~/.cache/bati-art-loop/iso/gardien: prep2.py, paint3.py, cut2.py, sheet.py, lot.py): the four horse portraits of assets/images/animals on magenta in a row as image 1, two finished villagers and the painted cat as the style sheet (image 2), one edit painting the four ages in a row (first attempt), this stage split out by opaque column runs. The model's own alpha, partial alpha snapped (60 to 230) and specks under 400 px dropped; scaled to its size on the map (lot.py SIZES), a soft contact shadow painted under it leaning right like SUN.dir (none under the pond), on a canvas anchored at its feet (the pond at its middle). Frame 1 is the same painting warped for the breath (1.6 percent taller, 0.8 percent wider about the feet). WebP q90 with alpha (PIL, method 6).",
+    "prompt": "Image 1 shows the same horse at four ages, from left to right. Paint four guardian horses again, same order, well apart in one row with clear magenta between them, each one standing calmly on all four legs, three-quarter view with the body turned toward the lower left, head raised and ears forward, watching quietly: a legendary guardian keeping watch, not a pet, not a mascot, nothing cute. Keep the coat colours, build and face of image 1. The four share one ground line and one scale. Left: a young horse already impressive, tall and long-legged, strong, never a foal, about nine tenths the size of the adult. Second: the adult horse, a powerful bay warhorse, full grown, a long black mane. Third: the same animal old: a grey muzzle, grey around the eyes, a greying mane, a slightly dipped back. Fourth: the legendary one, the largest, massive and muscular, a long thick mane, old healed scars on the shoulder and a dark faded slate blue wool cloth knotted round its neck, worn and frayed. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no magic, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: no ground, no grass, no cast shadow, no other object.",
+    "tokens": {
+      "input_tokens": 2994,
+      "input_tokens_details": {
+        "image_tokens": 2560,
+        "text_tokens": 434
+      },
+      "output_tokens": 1372,
+      "output_tokens_details": {
+        "image_tokens": 1372,
+        "text_tokens": 0
+      },
+      "total_tokens": 4366
+    },
+    "cost": 0.0639,
+    "date": "2026-12-02",
+    "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0"
+  },
+  "assets/images/village/iso/creatures/guardian_salmon_adult.nuit.webp": {
+    "model": "gpt-image-2.6-sunburst (OpenAI Images API), quality high, complexity medium, session gardien-lot",
+    "provider": "OpenAI Images API",
+    "derived_from": "~/.cache/bati-art-loop/iso/gardien/out/salmon4_a.png (sha256 6cd16c9e7cfed5b8), through its day sheet assets/images/village/iso/creatures/guardian_salmon_adult.webp",
+    "how": "Guardian lot (~/.cache/bati-art-loop/iso/gardien: prep2.py, paint3.py, cut2.py, sheet.py, lot.py): the four salmon portraits of assets/images/animals on magenta in a row as image 1, two finished villagers and the painted cat as the style sheet (image 2), one edit painting the four ages in a row (first attempt), this stage split out by opaque column runs. The model's own alpha, partial alpha snapped (60 to 230) and specks under 400 px dropped; scaled to its size on the map (lot.py SIZES), a soft contact shadow painted under it leaning right like SUN.dir (none under the pond), on a canvas anchored at its feet (the pond at its middle). Frame 1 is the same painting warped for the breath (1.6 percent taller, 0.8 percent wider about the feet). WebP q90 with alpha (PIL, method 6). Night: scripts/iso/famille_jour.nuit with no lights, as cat_bande.nuit.webp.",
+    "prompt": "Image 1 shows the same salmon at four ages. Paint four small natural ponds for an isometric village, from left to right, same order, well apart in one row with clear magenta between them, each seen from above at the game's isometric camera, about thirty degrees down, an irregular oval of dark clear water wider than tall. In each pond the salmon of image 1, keeping its silver and dark spotted colours, breaks the surface in the middle in a calm arc, its head and the front half of its body out of the water, a ring of ripples and a few white splashes round it. Left: the smallest pond, a plain ring of mossy grey stones, a young salmon. Second: a little larger, mossy stones and a few reeds, the adult salmon. Third: larger again, stones, reeds and a flat stone slab at its edge, an old salmon with a darker hooked jaw and faded spots. Fourth: the largest, an old carved stone kerb round the water, reeds and water lilies, the legendary salmon, the largest, a hooked jaw and old scars. A legendary guardian's pond, not a garden ornament. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no magic, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: nothing outside each pond's edge, no cast shadow, no other object.",
+    "tokens": {
+      "input_tokens": 3006,
+      "input_tokens_details": {
+        "image_tokens": 2560,
+        "text_tokens": 446
+      },
+      "output_tokens": 1372,
+      "output_tokens_details": {
+        "image_tokens": 1372,
+        "text_tokens": 0
+      },
+      "total_tokens": 4378
+    },
+    "cost": 0,
+    "date": "2026-12-02",
+    "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0"
+  },
+  "assets/images/village/iso/creatures/guardian_salmon_adult.webp": {
+    "model": "gpt-image-2.6-sunburst (OpenAI Images API), quality high, complexity medium, session gardien-lot",
+    "provider": "OpenAI Images API",
+    "derived_from": "~/.cache/bati-art-loop/iso/gardien/out/salmon4_a.png (sha256 6cd16c9e7cfed5b8)",
+    "how": "Guardian lot (~/.cache/bati-art-loop/iso/gardien: prep2.py, paint3.py, cut2.py, sheet.py, lot.py): the four salmon portraits of assets/images/animals on magenta in a row as image 1, two finished villagers and the painted cat as the style sheet (image 2), one edit painting the four ages in a row (first attempt), this stage split out by opaque column runs. The model's own alpha, partial alpha snapped (60 to 230) and specks under 400 px dropped; scaled to its size on the map (lot.py SIZES), a soft contact shadow painted under it leaning right like SUN.dir (none under the pond), on a canvas anchored at its feet (the pond at its middle). Frame 1 is the same painting warped for the breath (1.6 percent taller, 0.8 percent wider about the feet). WebP q90 with alpha (PIL, method 6).",
+    "prompt": "Image 1 shows the same salmon at four ages. Paint four small natural ponds for an isometric village, from left to right, same order, well apart in one row with clear magenta between them, each seen from above at the game's isometric camera, about thirty degrees down, an irregular oval of dark clear water wider than tall. In each pond the salmon of image 1, keeping its silver and dark spotted colours, breaks the surface in the middle in a calm arc, its head and the front half of its body out of the water, a ring of ripples and a few white splashes round it. Left: the smallest pond, a plain ring of mossy grey stones, a young salmon. Second: a little larger, mossy stones and a few reeds, the adult salmon. Third: larger again, stones, reeds and a flat stone slab at its edge, an old salmon with a darker hooked jaw and faded spots. Fourth: the largest, an old carved stone kerb round the water, reeds and water lilies, the legendary salmon, the largest, a hooked jaw and old scars. A legendary guardian's pond, not a garden ornament. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no magic, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: nothing outside each pond's edge, no cast shadow, no other object.",
+    "tokens": {
+      "input_tokens": 3006,
+      "input_tokens_details": {
+        "image_tokens": 2560,
+        "text_tokens": 446
+      },
+      "output_tokens": 1372,
+      "output_tokens_details": {
+        "image_tokens": 1372,
+        "text_tokens": 0
+      },
+      "total_tokens": 4378
+    },
+    "cost": 0.0639,
+    "date": "2026-12-02",
+    "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0"
+  },
+  "assets/images/village/iso/creatures/guardian_salmon_legendary.nuit.webp": {
+    "model": "gpt-image-2.6-sunburst (OpenAI Images API), quality high, complexity medium, session gardien-lot",
+    "provider": "OpenAI Images API",
+    "derived_from": "~/.cache/bati-art-loop/iso/gardien/out/salmon4_a.png (sha256 6cd16c9e7cfed5b8), through its day sheet assets/images/village/iso/creatures/guardian_salmon_legendary.webp",
+    "how": "Guardian lot (~/.cache/bati-art-loop/iso/gardien: prep2.py, paint3.py, cut2.py, sheet.py, lot.py): the four salmon portraits of assets/images/animals on magenta in a row as image 1, two finished villagers and the painted cat as the style sheet (image 2), one edit painting the four ages in a row (first attempt), this stage split out by opaque column runs. The model's own alpha, partial alpha snapped (60 to 230) and specks under 400 px dropped; scaled to its size on the map (lot.py SIZES), a soft contact shadow painted under it leaning right like SUN.dir (none under the pond), on a canvas anchored at its feet (the pond at its middle). Frame 1 is the same painting warped for the breath (1.6 percent taller, 0.8 percent wider about the feet). WebP q90 with alpha (PIL, method 6). Night: scripts/iso/famille_jour.nuit with no lights, as cat_bande.nuit.webp.",
+    "prompt": "Image 1 shows the same salmon at four ages. Paint four small natural ponds for an isometric village, from left to right, same order, well apart in one row with clear magenta between them, each seen from above at the game's isometric camera, about thirty degrees down, an irregular oval of dark clear water wider than tall. In each pond the salmon of image 1, keeping its silver and dark spotted colours, breaks the surface in the middle in a calm arc, its head and the front half of its body out of the water, a ring of ripples and a few white splashes round it. Left: the smallest pond, a plain ring of mossy grey stones, a young salmon. Second: a little larger, mossy stones and a few reeds, the adult salmon. Third: larger again, stones, reeds and a flat stone slab at its edge, an old salmon with a darker hooked jaw and faded spots. Fourth: the largest, an old carved stone kerb round the water, reeds and water lilies, the legendary salmon, the largest, a hooked jaw and old scars. A legendary guardian's pond, not a garden ornament. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no magic, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: nothing outside each pond's edge, no cast shadow, no other object.",
+    "tokens": {
+      "input_tokens": 3006,
+      "input_tokens_details": {
+        "image_tokens": 2560,
+        "text_tokens": 446
+      },
+      "output_tokens": 1372,
+      "output_tokens_details": {
+        "image_tokens": 1372,
+        "text_tokens": 0
+      },
+      "total_tokens": 4378
+    },
+    "cost": 0,
+    "date": "2026-12-02",
+    "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0"
+  },
+  "assets/images/village/iso/creatures/guardian_salmon_legendary.webp": {
+    "model": "gpt-image-2.6-sunburst (OpenAI Images API), quality high, complexity medium, session gardien-lot",
+    "provider": "OpenAI Images API",
+    "derived_from": "~/.cache/bati-art-loop/iso/gardien/out/salmon4_a.png (sha256 6cd16c9e7cfed5b8)",
+    "how": "Guardian lot (~/.cache/bati-art-loop/iso/gardien: prep2.py, paint3.py, cut2.py, sheet.py, lot.py): the four salmon portraits of assets/images/animals on magenta in a row as image 1, two finished villagers and the painted cat as the style sheet (image 2), one edit painting the four ages in a row (first attempt), this stage split out by opaque column runs. The model's own alpha, partial alpha snapped (60 to 230) and specks under 400 px dropped; scaled to its size on the map (lot.py SIZES), a soft contact shadow painted under it leaning right like SUN.dir (none under the pond), on a canvas anchored at its feet (the pond at its middle). Frame 1 is the same painting warped for the breath (1.6 percent taller, 0.8 percent wider about the feet). WebP q90 with alpha (PIL, method 6).",
+    "prompt": "Image 1 shows the same salmon at four ages. Paint four small natural ponds for an isometric village, from left to right, same order, well apart in one row with clear magenta between them, each seen from above at the game's isometric camera, about thirty degrees down, an irregular oval of dark clear water wider than tall. In each pond the salmon of image 1, keeping its silver and dark spotted colours, breaks the surface in the middle in a calm arc, its head and the front half of its body out of the water, a ring of ripples and a few white splashes round it. Left: the smallest pond, a plain ring of mossy grey stones, a young salmon. Second: a little larger, mossy stones and a few reeds, the adult salmon. Third: larger again, stones, reeds and a flat stone slab at its edge, an old salmon with a darker hooked jaw and faded spots. Fourth: the largest, an old carved stone kerb round the water, reeds and water lilies, the legendary salmon, the largest, a hooked jaw and old scars. A legendary guardian's pond, not a garden ornament. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no magic, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: nothing outside each pond's edge, no cast shadow, no other object.",
+    "tokens": {
+      "input_tokens": 3006,
+      "input_tokens_details": {
+        "image_tokens": 2560,
+        "text_tokens": 446
+      },
+      "output_tokens": 1372,
+      "output_tokens_details": {
+        "image_tokens": 1372,
+        "text_tokens": 0
+      },
+      "total_tokens": 4378
+    },
+    "cost": 0.0639,
+    "date": "2026-12-02",
+    "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0"
+  },
+  "assets/images/village/iso/creatures/guardian_salmon_venerable.nuit.webp": {
+    "model": "gpt-image-2.6-sunburst (OpenAI Images API), quality high, complexity medium, session gardien-lot",
+    "provider": "OpenAI Images API",
+    "derived_from": "~/.cache/bati-art-loop/iso/gardien/out/salmon4_a.png (sha256 6cd16c9e7cfed5b8), through its day sheet assets/images/village/iso/creatures/guardian_salmon_venerable.webp",
+    "how": "Guardian lot (~/.cache/bati-art-loop/iso/gardien: prep2.py, paint3.py, cut2.py, sheet.py, lot.py): the four salmon portraits of assets/images/animals on magenta in a row as image 1, two finished villagers and the painted cat as the style sheet (image 2), one edit painting the four ages in a row (first attempt), this stage split out by opaque column runs. The model's own alpha, partial alpha snapped (60 to 230) and specks under 400 px dropped; scaled to its size on the map (lot.py SIZES), a soft contact shadow painted under it leaning right like SUN.dir (none under the pond), on a canvas anchored at its feet (the pond at its middle). Frame 1 is the same painting warped for the breath (1.6 percent taller, 0.8 percent wider about the feet). WebP q90 with alpha (PIL, method 6). Night: scripts/iso/famille_jour.nuit with no lights, as cat_bande.nuit.webp.",
+    "prompt": "Image 1 shows the same salmon at four ages. Paint four small natural ponds for an isometric village, from left to right, same order, well apart in one row with clear magenta between them, each seen from above at the game's isometric camera, about thirty degrees down, an irregular oval of dark clear water wider than tall. In each pond the salmon of image 1, keeping its silver and dark spotted colours, breaks the surface in the middle in a calm arc, its head and the front half of its body out of the water, a ring of ripples and a few white splashes round it. Left: the smallest pond, a plain ring of mossy grey stones, a young salmon. Second: a little larger, mossy stones and a few reeds, the adult salmon. Third: larger again, stones, reeds and a flat stone slab at its edge, an old salmon with a darker hooked jaw and faded spots. Fourth: the largest, an old carved stone kerb round the water, reeds and water lilies, the legendary salmon, the largest, a hooked jaw and old scars. A legendary guardian's pond, not a garden ornament. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no magic, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: nothing outside each pond's edge, no cast shadow, no other object.",
+    "tokens": {
+      "input_tokens": 3006,
+      "input_tokens_details": {
+        "image_tokens": 2560,
+        "text_tokens": 446
+      },
+      "output_tokens": 1372,
+      "output_tokens_details": {
+        "image_tokens": 1372,
+        "text_tokens": 0
+      },
+      "total_tokens": 4378
+    },
+    "cost": 0,
+    "date": "2026-12-02",
+    "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0"
+  },
+  "assets/images/village/iso/creatures/guardian_salmon_venerable.webp": {
+    "model": "gpt-image-2.6-sunburst (OpenAI Images API), quality high, complexity medium, session gardien-lot",
+    "provider": "OpenAI Images API",
+    "derived_from": "~/.cache/bati-art-loop/iso/gardien/out/salmon4_a.png (sha256 6cd16c9e7cfed5b8)",
+    "how": "Guardian lot (~/.cache/bati-art-loop/iso/gardien: prep2.py, paint3.py, cut2.py, sheet.py, lot.py): the four salmon portraits of assets/images/animals on magenta in a row as image 1, two finished villagers and the painted cat as the style sheet (image 2), one edit painting the four ages in a row (first attempt), this stage split out by opaque column runs. The model's own alpha, partial alpha snapped (60 to 230) and specks under 400 px dropped; scaled to its size on the map (lot.py SIZES), a soft contact shadow painted under it leaning right like SUN.dir (none under the pond), on a canvas anchored at its feet (the pond at its middle). Frame 1 is the same painting warped for the breath (1.6 percent taller, 0.8 percent wider about the feet). WebP q90 with alpha (PIL, method 6).",
+    "prompt": "Image 1 shows the same salmon at four ages. Paint four small natural ponds for an isometric village, from left to right, same order, well apart in one row with clear magenta between them, each seen from above at the game's isometric camera, about thirty degrees down, an irregular oval of dark clear water wider than tall. In each pond the salmon of image 1, keeping its silver and dark spotted colours, breaks the surface in the middle in a calm arc, its head and the front half of its body out of the water, a ring of ripples and a few white splashes round it. Left: the smallest pond, a plain ring of mossy grey stones, a young salmon. Second: a little larger, mossy stones and a few reeds, the adult salmon. Third: larger again, stones, reeds and a flat stone slab at its edge, an old salmon with a darker hooked jaw and faded spots. Fourth: the largest, an old carved stone kerb round the water, reeds and water lilies, the legendary salmon, the largest, a hooked jaw and old scars. A legendary guardian's pond, not a garden ornament. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no magic, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: nothing outside each pond's edge, no cast shadow, no other object.",
+    "tokens": {
+      "input_tokens": 3006,
+      "input_tokens_details": {
+        "image_tokens": 2560,
+        "text_tokens": 446
+      },
+      "output_tokens": 1372,
+      "output_tokens_details": {
+        "image_tokens": 1372,
+        "text_tokens": 0
+      },
+      "total_tokens": 4378
+    },
+    "cost": 0.0639,
+    "date": "2026-12-02",
+    "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0"
+  },
+  "assets/images/village/iso/creatures/guardian_salmon_young.nuit.webp": {
+    "model": "gpt-image-2.6-sunburst (OpenAI Images API), quality high, complexity medium, session gardien-lot",
+    "provider": "OpenAI Images API",
+    "derived_from": "~/.cache/bati-art-loop/iso/gardien/out/salmon4_a.png (sha256 6cd16c9e7cfed5b8), through its day sheet assets/images/village/iso/creatures/guardian_salmon_young.webp",
+    "how": "Guardian lot (~/.cache/bati-art-loop/iso/gardien: prep2.py, paint3.py, cut2.py, sheet.py, lot.py): the four salmon portraits of assets/images/animals on magenta in a row as image 1, two finished villagers and the painted cat as the style sheet (image 2), one edit painting the four ages in a row (first attempt), this stage split out by opaque column runs. The model's own alpha, partial alpha snapped (60 to 230) and specks under 400 px dropped; scaled to its size on the map (lot.py SIZES), a soft contact shadow painted under it leaning right like SUN.dir (none under the pond), on a canvas anchored at its feet (the pond at its middle). Frame 1 is the same painting warped for the breath (1.6 percent taller, 0.8 percent wider about the feet). WebP q90 with alpha (PIL, method 6). Night: scripts/iso/famille_jour.nuit with no lights, as cat_bande.nuit.webp.",
+    "prompt": "Image 1 shows the same salmon at four ages. Paint four small natural ponds for an isometric village, from left to right, same order, well apart in one row with clear magenta between them, each seen from above at the game's isometric camera, about thirty degrees down, an irregular oval of dark clear water wider than tall. In each pond the salmon of image 1, keeping its silver and dark spotted colours, breaks the surface in the middle in a calm arc, its head and the front half of its body out of the water, a ring of ripples and a few white splashes round it. Left: the smallest pond, a plain ring of mossy grey stones, a young salmon. Second: a little larger, mossy stones and a few reeds, the adult salmon. Third: larger again, stones, reeds and a flat stone slab at its edge, an old salmon with a darker hooked jaw and faded spots. Fourth: the largest, an old carved stone kerb round the water, reeds and water lilies, the legendary salmon, the largest, a hooked jaw and old scars. A legendary guardian's pond, not a garden ornament. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no magic, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: nothing outside each pond's edge, no cast shadow, no other object.",
+    "tokens": {
+      "input_tokens": 3006,
+      "input_tokens_details": {
+        "image_tokens": 2560,
+        "text_tokens": 446
+      },
+      "output_tokens": 1372,
+      "output_tokens_details": {
+        "image_tokens": 1372,
+        "text_tokens": 0
+      },
+      "total_tokens": 4378
+    },
+    "cost": 0,
+    "date": "2026-12-02",
+    "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0"
+  },
+  "assets/images/village/iso/creatures/guardian_salmon_young.webp": {
+    "model": "gpt-image-2.6-sunburst (OpenAI Images API), quality high, complexity medium, session gardien-lot",
+    "provider": "OpenAI Images API",
+    "derived_from": "~/.cache/bati-art-loop/iso/gardien/out/salmon4_a.png (sha256 6cd16c9e7cfed5b8)",
+    "how": "Guardian lot (~/.cache/bati-art-loop/iso/gardien: prep2.py, paint3.py, cut2.py, sheet.py, lot.py): the four salmon portraits of assets/images/animals on magenta in a row as image 1, two finished villagers and the painted cat as the style sheet (image 2), one edit painting the four ages in a row (first attempt), this stage split out by opaque column runs. The model's own alpha, partial alpha snapped (60 to 230) and specks under 400 px dropped; scaled to its size on the map (lot.py SIZES), a soft contact shadow painted under it leaning right like SUN.dir (none under the pond), on a canvas anchored at its feet (the pond at its middle). Frame 1 is the same painting warped for the breath (1.6 percent taller, 0.8 percent wider about the feet). WebP q90 with alpha (PIL, method 6).",
+    "prompt": "Image 1 shows the same salmon at four ages. Paint four small natural ponds for an isometric village, from left to right, same order, well apart in one row with clear magenta between them, each seen from above at the game's isometric camera, about thirty degrees down, an irregular oval of dark clear water wider than tall. In each pond the salmon of image 1, keeping its silver and dark spotted colours, breaks the surface in the middle in a calm arc, its head and the front half of its body out of the water, a ring of ripples and a few white splashes round it. Left: the smallest pond, a plain ring of mossy grey stones, a young salmon. Second: a little larger, mossy stones and a few reeds, the adult salmon. Third: larger again, stones, reeds and a flat stone slab at its edge, an old salmon with a darker hooked jaw and faded spots. Fourth: the largest, an old carved stone kerb round the water, reeds and water lilies, the legendary salmon, the largest, a hooked jaw and old scars. A legendary guardian's pond, not a garden ornament. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no magic, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: nothing outside each pond's edge, no cast shadow, no other object.",
+    "tokens": {
+      "input_tokens": 3006,
+      "input_tokens_details": {
+        "image_tokens": 2560,
+        "text_tokens": 446
+      },
+      "output_tokens": 1372,
+      "output_tokens_details": {
+        "image_tokens": 1372,
+        "text_tokens": 0
+      },
+      "total_tokens": 4378
+    },
+    "cost": 0.0639,
+    "date": "2026-12-02",
+    "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0"
+  },
+  "assets/images/village/iso/creatures/guardian_stag_adult.nuit.webp": {
+    "model": "gpt-image-2.6-sunburst (OpenAI Images API), quality high, complexity medium, session gardien-lot",
+    "provider": "OpenAI Images API",
+    "derived_from": "~/.cache/bati-art-loop/iso/gardien/out/stag4_a.png (sha256 0aa3127f7de22f38), through its day sheet assets/images/village/iso/creatures/guardian_stag_adult.webp",
+    "how": "Guardian lot (~/.cache/bati-art-loop/iso/gardien: prep2.py, paint3.py, cut2.py, sheet.py, lot.py): the four stag portraits of assets/images/animals on magenta in a row as image 1, two finished villagers and the painted cat as the style sheet (image 2), one edit painting the four ages in a row (first attempt), this stage split out by opaque column runs. The model's own alpha, partial alpha snapped (60 to 230) and specks under 400 px dropped; scaled to its size on the map (lot.py SIZES), a soft contact shadow painted under it leaning right like SUN.dir (none under the pond), on a canvas anchored at its feet (the pond at its middle). Frame 1 is the same painting warped for the breath (1.6 percent taller, 0.8 percent wider about the feet). WebP q90 with alpha (PIL, method 6). Night: scripts/iso/famille_jour.nuit with no lights, as cat_bande.nuit.webp.",
+    "prompt": "Image 1 shows the same red deer stag at four ages, from left to right. Paint four guardian red deer stags again, same order, well apart in one row with clear magenta between them, each one lying down calmly with its legs folded under it, head high and turned toward the viewer's left, watching quietly: a legendary guardian keeping watch, not a pet, not a mascot, nothing cute. Keep the coat colours, build and face of image 1. The four share one ground line and one scale. Left: a young stag already impressive, long-legged and strong, with a first full set of branching antlers, never a fawn, no spots, about four fifths the length of the adult. Second: the adult stag, full grown, a broad neck, large many-tined antlers. Third: the same animal old: a grey muzzle, grey around the eyes, a greying neck and back, the same great antlers. Fourth: the legendary one, the largest, a thick shaggy neck mane, huge antlers, old healed scars across the shoulder and a dark faded teal green wool cloth knotted round its neck, worn and frayed. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no magic, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: no ground, no grass, no cast shadow, no other object.",
+    "tokens": {
+      "input_tokens": 3010,
+      "input_tokens_details": {
+        "image_tokens": 2560,
+        "text_tokens": 450
+      },
+      "output_tokens": 1372,
+      "output_tokens_details": {
+        "image_tokens": 1372,
+        "text_tokens": 0
+      },
+      "total_tokens": 4382
+    },
+    "cost": 0,
+    "date": "2026-12-02",
+    "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0"
+  },
+  "assets/images/village/iso/creatures/guardian_stag_adult.webp": {
+    "model": "gpt-image-2.6-sunburst (OpenAI Images API), quality high, complexity medium, session gardien-lot",
+    "provider": "OpenAI Images API",
+    "derived_from": "~/.cache/bati-art-loop/iso/gardien/out/stag4_a.png (sha256 0aa3127f7de22f38)",
+    "how": "Guardian lot (~/.cache/bati-art-loop/iso/gardien: prep2.py, paint3.py, cut2.py, sheet.py, lot.py): the four stag portraits of assets/images/animals on magenta in a row as image 1, two finished villagers and the painted cat as the style sheet (image 2), one edit painting the four ages in a row (first attempt), this stage split out by opaque column runs. The model's own alpha, partial alpha snapped (60 to 230) and specks under 400 px dropped; scaled to its size on the map (lot.py SIZES), a soft contact shadow painted under it leaning right like SUN.dir (none under the pond), on a canvas anchored at its feet (the pond at its middle). Frame 1 is the same painting warped for the breath (1.6 percent taller, 0.8 percent wider about the feet). WebP q90 with alpha (PIL, method 6).",
+    "prompt": "Image 1 shows the same red deer stag at four ages, from left to right. Paint four guardian red deer stags again, same order, well apart in one row with clear magenta between them, each one lying down calmly with its legs folded under it, head high and turned toward the viewer's left, watching quietly: a legendary guardian keeping watch, not a pet, not a mascot, nothing cute. Keep the coat colours, build and face of image 1. The four share one ground line and one scale. Left: a young stag already impressive, long-legged and strong, with a first full set of branching antlers, never a fawn, no spots, about four fifths the length of the adult. Second: the adult stag, full grown, a broad neck, large many-tined antlers. Third: the same animal old: a grey muzzle, grey around the eyes, a greying neck and back, the same great antlers. Fourth: the legendary one, the largest, a thick shaggy neck mane, huge antlers, old healed scars across the shoulder and a dark faded teal green wool cloth knotted round its neck, worn and frayed. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no magic, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: no ground, no grass, no cast shadow, no other object.",
+    "tokens": {
+      "input_tokens": 3010,
+      "input_tokens_details": {
+        "image_tokens": 2560,
+        "text_tokens": 450
+      },
+      "output_tokens": 1372,
+      "output_tokens_details": {
+        "image_tokens": 1372,
+        "text_tokens": 0
+      },
+      "total_tokens": 4382
+    },
+    "cost": 0.0639,
+    "date": "2026-12-02",
+    "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0"
+  },
+  "assets/images/village/iso/creatures/guardian_stag_legendary.nuit.webp": {
+    "model": "gpt-image-2.6-sunburst (OpenAI Images API), quality high, complexity medium, session gardien-lot",
+    "provider": "OpenAI Images API",
+    "derived_from": "~/.cache/bati-art-loop/iso/gardien/out/stag4_a.png (sha256 0aa3127f7de22f38), through its day sheet assets/images/village/iso/creatures/guardian_stag_legendary.webp",
+    "how": "Guardian lot (~/.cache/bati-art-loop/iso/gardien: prep2.py, paint3.py, cut2.py, sheet.py, lot.py): the four stag portraits of assets/images/animals on magenta in a row as image 1, two finished villagers and the painted cat as the style sheet (image 2), one edit painting the four ages in a row (first attempt), this stage split out by opaque column runs. The model's own alpha, partial alpha snapped (60 to 230) and specks under 400 px dropped; scaled to its size on the map (lot.py SIZES), a soft contact shadow painted under it leaning right like SUN.dir (none under the pond), on a canvas anchored at its feet (the pond at its middle). Frame 1 is the same painting warped for the breath (1.6 percent taller, 0.8 percent wider about the feet). WebP q90 with alpha (PIL, method 6). Night: scripts/iso/famille_jour.nuit with no lights, as cat_bande.nuit.webp.",
+    "prompt": "Image 1 shows the same red deer stag at four ages, from left to right. Paint four guardian red deer stags again, same order, well apart in one row with clear magenta between them, each one lying down calmly with its legs folded under it, head high and turned toward the viewer's left, watching quietly: a legendary guardian keeping watch, not a pet, not a mascot, nothing cute. Keep the coat colours, build and face of image 1. The four share one ground line and one scale. Left: a young stag already impressive, long-legged and strong, with a first full set of branching antlers, never a fawn, no spots, about four fifths the length of the adult. Second: the adult stag, full grown, a broad neck, large many-tined antlers. Third: the same animal old: a grey muzzle, grey around the eyes, a greying neck and back, the same great antlers. Fourth: the legendary one, the largest, a thick shaggy neck mane, huge antlers, old healed scars across the shoulder and a dark faded teal green wool cloth knotted round its neck, worn and frayed. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no magic, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: no ground, no grass, no cast shadow, no other object.",
+    "tokens": {
+      "input_tokens": 3010,
+      "input_tokens_details": {
+        "image_tokens": 2560,
+        "text_tokens": 450
+      },
+      "output_tokens": 1372,
+      "output_tokens_details": {
+        "image_tokens": 1372,
+        "text_tokens": 0
+      },
+      "total_tokens": 4382
+    },
+    "cost": 0,
+    "date": "2026-12-02",
+    "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0"
+  },
+  "assets/images/village/iso/creatures/guardian_stag_legendary.webp": {
+    "model": "gpt-image-2.6-sunburst (OpenAI Images API), quality high, complexity medium, session gardien-lot",
+    "provider": "OpenAI Images API",
+    "derived_from": "~/.cache/bati-art-loop/iso/gardien/out/stag4_a.png (sha256 0aa3127f7de22f38)",
+    "how": "Guardian lot (~/.cache/bati-art-loop/iso/gardien: prep2.py, paint3.py, cut2.py, sheet.py, lot.py): the four stag portraits of assets/images/animals on magenta in a row as image 1, two finished villagers and the painted cat as the style sheet (image 2), one edit painting the four ages in a row (first attempt), this stage split out by opaque column runs. The model's own alpha, partial alpha snapped (60 to 230) and specks under 400 px dropped; scaled to its size on the map (lot.py SIZES), a soft contact shadow painted under it leaning right like SUN.dir (none under the pond), on a canvas anchored at its feet (the pond at its middle). Frame 1 is the same painting warped for the breath (1.6 percent taller, 0.8 percent wider about the feet). WebP q90 with alpha (PIL, method 6).",
+    "prompt": "Image 1 shows the same red deer stag at four ages, from left to right. Paint four guardian red deer stags again, same order, well apart in one row with clear magenta between them, each one lying down calmly with its legs folded under it, head high and turned toward the viewer's left, watching quietly: a legendary guardian keeping watch, not a pet, not a mascot, nothing cute. Keep the coat colours, build and face of image 1. The four share one ground line and one scale. Left: a young stag already impressive, long-legged and strong, with a first full set of branching antlers, never a fawn, no spots, about four fifths the length of the adult. Second: the adult stag, full grown, a broad neck, large many-tined antlers. Third: the same animal old: a grey muzzle, grey around the eyes, a greying neck and back, the same great antlers. Fourth: the legendary one, the largest, a thick shaggy neck mane, huge antlers, old healed scars across the shoulder and a dark faded teal green wool cloth knotted round its neck, worn and frayed. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no magic, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: no ground, no grass, no cast shadow, no other object.",
+    "tokens": {
+      "input_tokens": 3010,
+      "input_tokens_details": {
+        "image_tokens": 2560,
+        "text_tokens": 450
+      },
+      "output_tokens": 1372,
+      "output_tokens_details": {
+        "image_tokens": 1372,
+        "text_tokens": 0
+      },
+      "total_tokens": 4382
+    },
+    "cost": 0.0639,
+    "date": "2026-12-02",
+    "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0"
+  },
+  "assets/images/village/iso/creatures/guardian_stag_venerable.nuit.webp": {
+    "model": "gpt-image-2.6-sunburst (OpenAI Images API), quality high, complexity medium, session gardien-lot",
+    "provider": "OpenAI Images API",
+    "derived_from": "~/.cache/bati-art-loop/iso/gardien/out/stag4_a.png (sha256 0aa3127f7de22f38), through its day sheet assets/images/village/iso/creatures/guardian_stag_venerable.webp",
+    "how": "Guardian lot (~/.cache/bati-art-loop/iso/gardien: prep2.py, paint3.py, cut2.py, sheet.py, lot.py): the four stag portraits of assets/images/animals on magenta in a row as image 1, two finished villagers and the painted cat as the style sheet (image 2), one edit painting the four ages in a row (first attempt), this stage split out by opaque column runs. The model's own alpha, partial alpha snapped (60 to 230) and specks under 400 px dropped; scaled to its size on the map (lot.py SIZES), a soft contact shadow painted under it leaning right like SUN.dir (none under the pond), on a canvas anchored at its feet (the pond at its middle). Frame 1 is the same painting warped for the breath (1.6 percent taller, 0.8 percent wider about the feet). WebP q90 with alpha (PIL, method 6). Night: scripts/iso/famille_jour.nuit with no lights, as cat_bande.nuit.webp.",
+    "prompt": "Image 1 shows the same red deer stag at four ages, from left to right. Paint four guardian red deer stags again, same order, well apart in one row with clear magenta between them, each one lying down calmly with its legs folded under it, head high and turned toward the viewer's left, watching quietly: a legendary guardian keeping watch, not a pet, not a mascot, nothing cute. Keep the coat colours, build and face of image 1. The four share one ground line and one scale. Left: a young stag already impressive, long-legged and strong, with a first full set of branching antlers, never a fawn, no spots, about four fifths the length of the adult. Second: the adult stag, full grown, a broad neck, large many-tined antlers. Third: the same animal old: a grey muzzle, grey around the eyes, a greying neck and back, the same great antlers. Fourth: the legendary one, the largest, a thick shaggy neck mane, huge antlers, old healed scars across the shoulder and a dark faded teal green wool cloth knotted round its neck, worn and frayed. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no magic, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: no ground, no grass, no cast shadow, no other object.",
+    "tokens": {
+      "input_tokens": 3010,
+      "input_tokens_details": {
+        "image_tokens": 2560,
+        "text_tokens": 450
+      },
+      "output_tokens": 1372,
+      "output_tokens_details": {
+        "image_tokens": 1372,
+        "text_tokens": 0
+      },
+      "total_tokens": 4382
+    },
+    "cost": 0,
+    "date": "2026-12-02",
+    "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0"
+  },
+  "assets/images/village/iso/creatures/guardian_stag_venerable.webp": {
+    "model": "gpt-image-2.6-sunburst (OpenAI Images API), quality high, complexity medium, session gardien-lot",
+    "provider": "OpenAI Images API",
+    "derived_from": "~/.cache/bati-art-loop/iso/gardien/out/stag4_a.png (sha256 0aa3127f7de22f38)",
+    "how": "Guardian lot (~/.cache/bati-art-loop/iso/gardien: prep2.py, paint3.py, cut2.py, sheet.py, lot.py): the four stag portraits of assets/images/animals on magenta in a row as image 1, two finished villagers and the painted cat as the style sheet (image 2), one edit painting the four ages in a row (first attempt), this stage split out by opaque column runs. The model's own alpha, partial alpha snapped (60 to 230) and specks under 400 px dropped; scaled to its size on the map (lot.py SIZES), a soft contact shadow painted under it leaning right like SUN.dir (none under the pond), on a canvas anchored at its feet (the pond at its middle). Frame 1 is the same painting warped for the breath (1.6 percent taller, 0.8 percent wider about the feet). WebP q90 with alpha (PIL, method 6).",
+    "prompt": "Image 1 shows the same red deer stag at four ages, from left to right. Paint four guardian red deer stags again, same order, well apart in one row with clear magenta between them, each one lying down calmly with its legs folded under it, head high and turned toward the viewer's left, watching quietly: a legendary guardian keeping watch, not a pet, not a mascot, nothing cute. Keep the coat colours, build and face of image 1. The four share one ground line and one scale. Left: a young stag already impressive, long-legged and strong, with a first full set of branching antlers, never a fawn, no spots, about four fifths the length of the adult. Second: the adult stag, full grown, a broad neck, large many-tined antlers. Third: the same animal old: a grey muzzle, grey around the eyes, a greying neck and back, the same great antlers. Fourth: the legendary one, the largest, a thick shaggy neck mane, huge antlers, old healed scars across the shoulder and a dark faded teal green wool cloth knotted round its neck, worn and frayed. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no magic, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: no ground, no grass, no cast shadow, no other object.",
+    "tokens": {
+      "input_tokens": 3010,
+      "input_tokens_details": {
+        "image_tokens": 2560,
+        "text_tokens": 450
+      },
+      "output_tokens": 1372,
+      "output_tokens_details": {
+        "image_tokens": 1372,
+        "text_tokens": 0
+      },
+      "total_tokens": 4382
+    },
+    "cost": 0.0639,
+    "date": "2026-12-02",
+    "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0"
+  },
+  "assets/images/village/iso/creatures/guardian_stag_young.nuit.webp": {
+    "model": "gpt-image-2.6-sunburst (OpenAI Images API), quality high, complexity medium, session gardien-lot",
+    "provider": "OpenAI Images API",
+    "derived_from": "~/.cache/bati-art-loop/iso/gardien/out/stag4_a.png (sha256 0aa3127f7de22f38), through its day sheet assets/images/village/iso/creatures/guardian_stag_young.webp",
+    "how": "Guardian lot (~/.cache/bati-art-loop/iso/gardien: prep2.py, paint3.py, cut2.py, sheet.py, lot.py): the four stag portraits of assets/images/animals on magenta in a row as image 1, two finished villagers and the painted cat as the style sheet (image 2), one edit painting the four ages in a row (first attempt), this stage split out by opaque column runs. The model's own alpha, partial alpha snapped (60 to 230) and specks under 400 px dropped; scaled to its size on the map (lot.py SIZES), a soft contact shadow painted under it leaning right like SUN.dir (none under the pond), on a canvas anchored at its feet (the pond at its middle). Frame 1 is the same painting warped for the breath (1.6 percent taller, 0.8 percent wider about the feet). WebP q90 with alpha (PIL, method 6). Night: scripts/iso/famille_jour.nuit with no lights, as cat_bande.nuit.webp.",
+    "prompt": "Image 1 shows the same red deer stag at four ages, from left to right. Paint four guardian red deer stags again, same order, well apart in one row with clear magenta between them, each one lying down calmly with its legs folded under it, head high and turned toward the viewer's left, watching quietly: a legendary guardian keeping watch, not a pet, not a mascot, nothing cute. Keep the coat colours, build and face of image 1. The four share one ground line and one scale. Left: a young stag already impressive, long-legged and strong, with a first full set of branching antlers, never a fawn, no spots, about four fifths the length of the adult. Second: the adult stag, full grown, a broad neck, large many-tined antlers. Third: the same animal old: a grey muzzle, grey around the eyes, a greying neck and back, the same great antlers. Fourth: the legendary one, the largest, a thick shaggy neck mane, huge antlers, old healed scars across the shoulder and a dark faded teal green wool cloth knotted round its neck, worn and frayed. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no magic, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: no ground, no grass, no cast shadow, no other object.",
+    "tokens": {
+      "input_tokens": 3010,
+      "input_tokens_details": {
+        "image_tokens": 2560,
+        "text_tokens": 450
+      },
+      "output_tokens": 1372,
+      "output_tokens_details": {
+        "image_tokens": 1372,
+        "text_tokens": 0
+      },
+      "total_tokens": 4382
+    },
+    "cost": 0,
+    "date": "2026-12-02",
+    "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0"
+  },
+  "assets/images/village/iso/creatures/guardian_stag_young.webp": {
+    "model": "gpt-image-2.6-sunburst (OpenAI Images API), quality high, complexity medium, session gardien-lot",
+    "provider": "OpenAI Images API",
+    "derived_from": "~/.cache/bati-art-loop/iso/gardien/out/stag4_a.png (sha256 0aa3127f7de22f38)",
+    "how": "Guardian lot (~/.cache/bati-art-loop/iso/gardien: prep2.py, paint3.py, cut2.py, sheet.py, lot.py): the four stag portraits of assets/images/animals on magenta in a row as image 1, two finished villagers and the painted cat as the style sheet (image 2), one edit painting the four ages in a row (first attempt), this stage split out by opaque column runs. The model's own alpha, partial alpha snapped (60 to 230) and specks under 400 px dropped; scaled to its size on the map (lot.py SIZES), a soft contact shadow painted under it leaning right like SUN.dir (none under the pond), on a canvas anchored at its feet (the pond at its middle). Frame 1 is the same painting warped for the breath (1.6 percent taller, 0.8 percent wider about the feet). WebP q90 with alpha (PIL, method 6).",
+    "prompt": "Image 1 shows the same red deer stag at four ages, from left to right. Paint four guardian red deer stags again, same order, well apart in one row with clear magenta between them, each one lying down calmly with its legs folded under it, head high and turned toward the viewer's left, watching quietly: a legendary guardian keeping watch, not a pet, not a mascot, nothing cute. Keep the coat colours, build and face of image 1. The four share one ground line and one scale. Left: a young stag already impressive, long-legged and strong, with a first full set of branching antlers, never a fawn, no spots, about four fifths the length of the adult. Second: the adult stag, full grown, a broad neck, large many-tined antlers. Third: the same animal old: a grey muzzle, grey around the eyes, a greying neck and back, the same great antlers. Fourth: the legendary one, the largest, a thick shaggy neck mane, huge antlers, old healed scars across the shoulder and a dark faded teal green wool cloth knotted round its neck, worn and frayed. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no magic, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: no ground, no grass, no cast shadow, no other object.",
+    "tokens": {
+      "input_tokens": 3010,
+      "input_tokens_details": {
+        "image_tokens": 2560,
+        "text_tokens": 450
+      },
+      "output_tokens": 1372,
+      "output_tokens_details": {
+        "image_tokens": 1372,
+        "text_tokens": 0
+      },
+      "total_tokens": 4382
+    },
+    "cost": 0.0639,
     "date": "2026-12-02",
     "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0"
   },

@@ -184,7 +184,7 @@
     { "at": "hand:g8l19c_tower_mythic", "from": { "rank": 9 }, "kind": "blaze" }
   ],
   "perch": true,
-  "scale": 1.25,
+  "scale": 1.15,
   "sounds": [{ "byZoom": true, "loop": "forge", "maxVolume": 0.7 }],
   "stages": {
     "rough": { "anchor": [448, 1079], "production": false, "status": "judged", "visual": "rough" },

@@ -44,7 +44,7 @@
     { "at": "hand:lit_grand_2", "from": { "rank": 3 }, "kind": "window" },
     { "at": "hand:lit_grand_3", "from": { "rank": 3 }, "kind": "window" }
   ],
-  "scale": 1.25,
+  "scale": 1.125,
   "stages": {
     "rough": { "anchor": [448, 1065], "production": false, "status": "judged", "visual": "rough" },
     "solid": { "anchor": [448, 1066], "production": false, "status": "judged", "visual": "solid" },

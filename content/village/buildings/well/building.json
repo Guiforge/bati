@@ -127,7 +127,7 @@
       "kind": "fire"
     }
   ],
-  "scale": 1.25,
+  "scale": 1.125,
   "stages": {
     "rough": { "anchor": [448, 1097], "production": false, "status": "judged", "visual": "rough" },
     "solid": { "anchor": [448, 1096], "production": false, "status": "judged", "visual": "solid" },

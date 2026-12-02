@@ -270,11 +270,11 @@ describe("sheets in the node index", () => {
     expect(sh.animalSheets.mice).toEqual(strip(3, 155, 109, [77.5, 109], "mouse_bande"));
   });
 
-  test("a guardian is its painting and its breath, anchored at its body's middle on the ground", () => {
-    // two frames: the painting and its warped breath, looped at 1.25 fps
+  test("a guardian is three still poses on one feet anchor, anchored at its body's middle on the ground", () => {
+    // three still poses (watch, proud, own), one frame each: the breath is the map's scale about the feet, not a frame
     expect(sh.animalSheets.guardian_bear_adult).toEqual({
-      ...strip(2, 478, 347, [212.5, 293.8], "guardian_bear_adult"),
-      fps: 1.25,
+      ...strip(3, 510, 502, [227, 455], "guardian_bear_adult"),
+      fps: 1,
     });
     // the ermine's wall and ground entries share one sheet
     expect(sh.animalSheets.guardian_ermine_adult_ground).toEqual(

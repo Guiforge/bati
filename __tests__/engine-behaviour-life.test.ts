@@ -513,6 +513,33 @@ describe("the guardian follows the hero's crest", () => {
   });
 });
 
+describe("the guardian's day has a rhythm", () => {
+  // byBand: proud at dawn, watching by day, its own act at dusk, watching at night; one pose per opening (pinnedPlan)
+  test("the band's favourite pose is drawn on most openings of that band, the others on some", () => {
+    const g = cfg("guardian_bear_adult");
+    const spot = {
+      id: "animal:g@0,0",
+      configId: "guardian_bear_adult",
+      cell: [0, 0] as Cell,
+      rank: 0,
+    };
+    const poseAt = (day: number, band: "dawn" | "day" | "dusk" | "night") =>
+      planLife({
+        ...input({ day, light: band === "night" ? "night" : "day", band }),
+        life: { guardian_bear_adult: g },
+        animals: [spot],
+        opened: { day, band },
+      })[0]?.steps.map((s) => s.pose);
+    const favourite = { dawn: "proud", day: "watch", dusk: "own", night: "watch" } as const;
+    for (const band of ["dawn", "day", "dusk", "night"] as const) {
+      const poses = Array.from({ length: 100 }, (_, d) => poseAt(d, band));
+      for (const p of poses) expect(p).toHaveLength(1);
+      const hits = poses.filter((p) => p?.[0] === favourite[band]).length;
+      expect({ band, many: hits > 55 && hits < 100 }).toEqual({ band, many: true });
+    }
+  });
+});
+
 describe("frameAt", () => {
   const step = (t0: number, frames: number[]) => ({
     pose: "p",

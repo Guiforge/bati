@@ -15,7 +15,7 @@
     "id": "guardian_bear_young",
     "frames": 6,
     "fps": 6,
-    "anchor": [185.5, 401.5],
+    "anchor": [161.5, 350.6],
     "day": "assets/images/village/iso/creatures/guardian_bear_young.webp",
     "night": "assets/images/village/iso/creatures/guardian_bear_young.nuit.webp",
     "production": false
@@ -36,7 +36,7 @@
       "duration": [3000, 6000],
       "frames": [
         0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 2, 2, 2, 3, 3,
-        3, 3, 3, 3, 3, 3, 3, 3, 2, 2, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+        3, 3, 3, 3, 3, 3, 3, 3, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
       ],
       "next": ["proud", "own", "prowl"],
       "opens": true,

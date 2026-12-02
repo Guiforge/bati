@@ -4729,8 +4729,8 @@ export const map: MapContent = {
       },
       guardian_bear: {
         cells: [
-          [9, 7],
-          [4, -1],
+          [6, 1],
+          [9, 2],
         ],
         from: 1,
         walkTarget: false,

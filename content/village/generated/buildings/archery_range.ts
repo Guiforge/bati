@@ -22,7 +22,10 @@ export const building: BuildingContent = {
   ],
   crowns: [],
   district: "training",
-  effects: [{ at: "hand:torch_mythic", count: 1, from: { rank: 9 }, use: "torch" }],
+  effects: [
+    { at: "hand:cloth_archery", from: { rank: 9 }, use: "cloth.archery" },
+    { at: "hand:torch_mythic", count: 1, from: { rank: 9 }, use: "torch" },
+  ],
   footprint: [2, 3],
   gag: {
     beats: [
@@ -39,6 +42,7 @@ export const building: BuildingContent = {
     offsets: { teaserAt: [-98, 0] },
     points: {
       anchor0: [162, 412],
+      cloth_archery: [337, 256],
       gagSlot: [420, 975],
       lit_mythic_0: [290, 745],
       lit_mythic_1: [125, 506],

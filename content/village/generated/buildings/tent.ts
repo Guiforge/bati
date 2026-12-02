@@ -29,6 +29,7 @@ export const building: BuildingContent = {
   crowns: [],
   district: "training",
   effects: [
+    { at: "hand:cloth_tent", from: { rank: 9 }, use: "cloth.tent" },
     { at: "hand:g8l19c_ring_rough", count: 1, from: { rank: 1 }, until: { rank: 3 }, use: "torch" },
     { at: "hand:coals_legendary_0", count: 1, from: { rank: 7 }, until: { rank: 9 }, use: "torch" },
     { at: "hand:coals_legendary_1", count: 1, from: { rank: 7 }, until: { rank: 9 }, use: "torch" },
@@ -51,6 +52,7 @@ export const building: BuildingContent = {
     points: {
       anchor0: [525, 504],
       anchor1: [357, 679],
+      cloth_tent: [688, 284],
       coals_legendary_0: [233, 843],
       coals_legendary_1: [428, 913],
       g8l19c_ring_rough: [539, 985],

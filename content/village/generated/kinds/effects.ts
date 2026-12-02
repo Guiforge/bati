@@ -7,7 +7,9 @@ export const config: {
   brazier: EffectOf<"particles">;
   "brazier.small": EffectOf<"particles">;
   "burst.reveal": EffectOf<"sheet">;
+  "cloth.archery": EffectOf<"particles">;
   "cloth.keep": EffectOf<"particles">;
+  "cloth.tent": EffectOf<"particles">;
   drops: EffectOf<"particles">;
   embers: EffectOf<"particles">;
   "embers.fire": EffectOf<"particles">;
@@ -20,7 +22,9 @@ export const config: {
   "flame.great": EffectOf<"particles">;
   "flame.sleeping": EffectOf<"glow">;
   "fountain.jets": EffectOf<"particles">;
+  "fx.cloth.archery": EffectOf<"sheet">;
   "fx.cloth.keep": EffectOf<"sheet">;
+  "fx.cloth.tent": EffectOf<"sheet">;
   "fx.flame": EffectOf<"sheet">;
   "fx.flame.great": EffectOf<"sheet">;
   "fx.fountain.jets": EffectOf<"sheet">;
@@ -130,6 +134,14 @@ export const config: {
     rows: 2,
     sheet: "reveal_burst",
   },
+  "cloth.archery": {
+    art: "fx.cloth.archery",
+    count: 1,
+    family: "water",
+    kind: "particles",
+    particle: "flame",
+    size: 60,
+  },
   "cloth.keep": {
     art: "fx.cloth.keep",
     count: 1,
@@ -137,6 +149,14 @@ export const config: {
     kind: "particles",
     particle: "flame",
     size: 48.8,
+  },
+  "cloth.tent": {
+    art: "fx.cloth.tent",
+    count: 1,
+    family: "water",
+    kind: "particles",
+    particle: "flame",
+    size: 60,
   },
   drops: { count: 1, family: "water", kind: "particles", particle: "drops", size: 1.6 },
   embers: { count: 1, family: "fire", kind: "particles", particle: "embers", size: 4 },
@@ -164,6 +184,20 @@ export const config: {
     particle: "flame",
     size: 80,
   },
+  "fx.cloth.archery": {
+    anchor: [192, 346],
+    columns: 4,
+    day: "assets/images/village/iso/effects/cloth_archery.webp",
+    family: "water",
+    fps: 11,
+    holds: [0, 1, 2, 3, 4, 5, 6, 7],
+    kind: "sheet",
+    night: "assets/images/village/iso/effects/cloth_archery_night.webp",
+    production: true,
+    rest: 0,
+    rows: 2,
+    sheet: "cloth_archery",
+  },
   "fx.cloth.keep": {
     anchor: [160, 288],
     columns: 4,
@@ -177,6 +211,20 @@ export const config: {
     rest: 0,
     rows: 2,
     sheet: "cloth_keep",
+  },
+  "fx.cloth.tent": {
+    anchor: [192, 346],
+    columns: 4,
+    day: "assets/images/village/iso/effects/cloth_tent.webp",
+    family: "water",
+    fps: 11,
+    holds: [0, 1, 2, 3, 4, 5, 6, 7],
+    kind: "sheet",
+    night: "assets/images/village/iso/effects/cloth_tent_night.webp",
+    production: true,
+    rest: 0,
+    rows: 2,
+    sheet: "cloth_tent",
   },
   "fx.flame": {
     anchor: [64, 120],

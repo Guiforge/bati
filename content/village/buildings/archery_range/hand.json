@@ -1,6 +1,7 @@
 {
   "offsets": { "teaserAt": [-98, 0] },
   "points": {
+    "cloth_archery": [337, 256],
     "anchor0": [162, 412],
     "gagSlot": [420, 975],
     "lit_mythic_0": [290, 745],

@@ -1,7 +1,8 @@
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { type BuildingCode, buildingCodes } from "../../db/schema";
-import { ART_CELL_PX } from "../../src/engine/core/projection";
+import { ART_CELL_PX, CELL_DP } from "../../src/engine/core/projection";
+import { FLAME_LIFT } from "../../src/engine/effects/motion";
 import { opaque } from "../../src/engine/scene/shadows";
 import { ROOT } from "./format";
 import {
@@ -99,7 +100,7 @@ type Building = {
   }[];
 };
 type Hand = { points: Record<string, Point> };
-type Preset = { kind: string; particle?: string };
+type Preset = { kind: string; particle?: string; size?: number; art?: string };
 const readJson = <T>(rel: string): T => JSON.parse(readFileSync(join(ROOT, rel), "utf8"));
 const lookup = (tree: unknown, dotted: string): unknown =>
   dotted
@@ -250,6 +251,16 @@ export function besideByDesign(
     ])
       .filter(([dx = 0, dy = 0]) => Math.hypot(dx, dy) <= r)
       .some(([dx = 0, dy = 0]) => opaque(mask, x + dx, y + dy));
+  }
+  // a flip-book cloth flies from its pole into the sky: its point hangs where the renderer puts it (the cell's centre
+  // lowered by FLAME_LIFT), so the cell it draws, not the point, meets the silhouette (the fun lot's streamers)
+  if (preset?.kind === "particles" && preset.particle === "flame" && preset.art && preset.size) {
+    const side = preset.size / ((CELL_DP / ART_CELL_PX) * building.scale);
+    const cy = y - FLAME_LIFT * side;
+    return Array.from({ length: 17 * 17 }, (_, i) => [
+      x + ((i % 17) / 16 - 0.5) * side,
+      cy + (Math.floor(i / 17) / 16 - 0.5) * side,
+    ]).some(([px = 0, py = 0]) => opaque(mask, px, py));
   }
   const anchor = building.stages[stage]?.anchor;
   if (preset?.kind !== "rig" || anchor === undefined) return false;

@@ -5,6 +5,7 @@
   ],
   "district": "training",
   "effects": [
+    { "at": "hand:cloth_tent", "from": { "rank": 9 }, "use": "cloth.tent" },
     {
       "at": "hand:g8l19c_ring_rough",
       "count": 1,

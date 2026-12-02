@@ -2,7 +2,7 @@
 import pathlib, sys, numpy as np
 from PIL import Image
 from scipy import ndimage as nd
-R=str(pathlib.Path(__file__).resolve().parents[5])+'/'
+R=str(pathlib.Path(__file__).resolve().parents[6])+'/'
 def hsv(a):
     rgb=a[...,:3].astype(float)/255
     mx=rgb.max(-1); mn=rgb.min(-1); d=mx-mn+1e-6

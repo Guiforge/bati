@@ -18393,5 +18393,33 @@
     "cost": 0.0626,
     "date": "2026-12-02",
     "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0"
+  },
+  "assets/images/village/iso/effects/cloth_archery.webp": {
+    "model": "OpenAI gpt-image-2.6-sunburst (OpenAI Images API), procedural cut, no new model call",
+    "provider": "OpenAI (Images API)",
+    "derived_from": "content/village/buildings/archery_range/mythic.jour.webp at 454f19515 (ranks lot, gpt-image-2.6-sunburst)",
+    "how": "A streamer flip-book (docs/architecture/engine/g8-look/tracks/life-cloth/streamer.py): the archery range's mythic tower streamer: 14 px swing and a 4 px ripple running to the tails, 384 px cells; the cloth is everything painted in its box past the pole, sheared column by column with its hoist edge fixed, four poses with pose 0 the painting exactly, cells 0 0 1 1 2 2 3 3 in a 4 x 2 sheet, WebP q90.",
+    "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0"
+  },
+  "assets/images/village/iso/effects/cloth_archery_night.webp": {
+    "model": "OpenAI gpt-image-2.6-sunburst (OpenAI Images API), procedural cut, no new model call",
+    "provider": "OpenAI (Images API)",
+    "derived_from": "content/village/buildings/archery_range/mythic.nuit.webp at 454f19515 (ranks lot, gpt-image-2.6-sunburst)",
+    "how": "A streamer flip-book (docs/architecture/engine/g8-look/tracks/life-cloth/streamer.py): the archery range's mythic tower streamer: 14 px swing and a 4 px ripple running to the tails, 384 px cells; the cloth is everything painted in its box past the pole, sheared column by column with its hoist edge fixed, four poses with pose 0 the painting exactly, cells 0 0 1 1 2 2 3 3 in a 4 x 2 sheet, WebP q90.",
+    "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0"
+  },
+  "assets/images/village/iso/effects/cloth_tent.webp": {
+    "model": "OpenAI gpt-image-2.6-sunburst (OpenAI Images API), procedural cut, no new model call",
+    "provider": "OpenAI (Images API)",
+    "derived_from": "content/village/buildings/tent/mythic.jour.webp at 454f19515 (ranks lot, gpt-image-2.6-sunburst)",
+    "how": "A streamer flip-book (docs/architecture/engine/g8-look/tracks/life-cloth/streamer.py): the tent's mythic crown streamer: 14 px swing and a 4 px ripple running to the tails, 384 px cells; the cloth is everything painted in its box past the pole, sheared column by column with its hoist edge fixed, four poses with pose 0 the painting exactly, cells 0 0 1 1 2 2 3 3 in a 4 x 2 sheet, WebP q90.",
+    "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0"
+  },
+  "assets/images/village/iso/effects/cloth_tent_night.webp": {
+    "model": "OpenAI gpt-image-2.6-sunburst (OpenAI Images API), procedural cut, no new model call",
+    "provider": "OpenAI (Images API)",
+    "derived_from": "content/village/buildings/tent/mythic.nuit.webp at 454f19515 (ranks lot, gpt-image-2.6-sunburst)",
+    "how": "A streamer flip-book (docs/architecture/engine/g8-look/tracks/life-cloth/streamer.py): the tent's mythic crown streamer: 14 px swing and a 4 px ripple running to the tails, 384 px cells; the cloth is everything painted in its box past the pole, sheared column by column with its hoist edge fixed, four poses with pose 0 the painting exactly, cells 0 0 1 1 2 2 3 3 in a 4 x 2 sheet, WebP q90.",
+    "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0"
   }
 }

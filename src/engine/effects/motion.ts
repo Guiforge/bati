@@ -376,15 +376,17 @@ export const REFLECTION_LOOK = {
  * each row's offset downstream (in `reflections.course` half-steps) and its blobs' offsets across the flow (dp). */
 export const FOAM_LOOK = {
   // blobs closer than their size: they melt into one soft band, never a row of bubbles
-  size: 4.5,
+  // across is laid on the water (the flow turned a quarter on the ground, then projected), so the band lies flat
+  size: 5,
   blur: 3,
-  spread: 1,
+  spread: 0,
   rows: [
-    { down: 0.25, across: [-10, -7.5, -5, -2.5, 0, 2.5, 5, 7.5, 10], alpha: 0.75 },
-    { down: 0.75, across: [-6, -3, 0, 3, 6], alpha: 0.4 },
+    { down: 0.25, across: [-10, -7.5, -5, -2.5, 0, 2.5, 5, 7.5, 10], alpha: 0.6 },
+    { down: 0.75, across: [-6, -3, 0, 3, 6], alpha: 0.3 },
   ],
-  day: { token: "isoEcumePale" },
-  night: { token: "isoEcumePaleNuit" },
+  // by night the pale foam on dark water read as a lamp: dimmer
+  day: { token: "isoEcumePale", dim: 1 },
+  night: { token: "isoEcumePaleNuit", dim: 0.55 },
 } as const;
 
 /** A reflection group's share of its glide (`u`, 0 to 1) or its opacity at clock `t`: group `g` of `delays` starts

@@ -1,6 +1,6 @@
 import { StyleSheet, View } from "react-native";
 import Animated, { type SharedValue, useAnimatedStyle } from "react-native-reanimated";
-import { type Point, unproject } from "@/src/engine/core/projection";
+import { type Point, project, unproject } from "@/src/engine/core/projection";
 import { FOAM_LOOK, REFLECTION_LOOK, reflectionAt } from "@/src/engine/effects/motion";
 import type { Scene } from "@/src/engine/scene/types";
 import { waterConfig } from "../content";
@@ -83,9 +83,11 @@ function Foam({ list, light }: { list: Glint[]; light: "day" | "night" }) {
     <View testID="stream-foam" pointerEvents="none" style={StyleSheet.absoluteFill}>
       {list.flatMap((c) => {
         const [dx, dy] = [c.to[0] - c.from[0], c.to[1] - c.from[1]];
-        const n = Math.hypot(dx, dy) || 1;
-        // across the flow on screen: the flow turned a quarter
-        const [px, py] = [-dy / n, dx / n];
+        // across the flow on the water: the flow turned a quarter on the ground (grid), back on screen, unit length
+        const [gx, gy] = unproject([dx, dy]);
+        const [ax, ay] = project([-gy, gx]);
+        const n = Math.hypot(ax, ay) || 1;
+        const [px, py] = [ax / n, ay / n];
         return look.rows.flatMap((row, r) =>
           row.across.map((a, i) => (
             <View
@@ -96,7 +98,7 @@ function Foam({ list, light }: { list: Glint[]; light: "day" | "night" }) {
                 {
                   left: c.from[0] + row.down * dx + a * px - look.size / 2,
                   top: c.from[1] + REFLECTION_LOOK.nudge + row.down * dy + a * py - look.size / 2,
-                  opacity: row.alpha,
+                  opacity: row.alpha * look.dim,
                 },
               ]}
             />

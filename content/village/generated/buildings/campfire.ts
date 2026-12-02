@@ -54,8 +54,6 @@ export const building: BuildingContent = {
     {
       anchor: [448, 1088],
       effects: [
-        { at: "hand:cloth_fire_l_11", use: "cloth.fire.l" },
-        { at: "hand:cloth_fire_r_11", use: "cloth.fire.r" },
         { at: "hand:flame_great", use: "flame.great" },
         { at: "hand:hearth_mythic", use: "light.hearth" },
         { at: "hand:sign_smoke_small_mythic", count: 3, use: "smoke.small" },
@@ -84,8 +82,6 @@ export const building: BuildingContent = {
     {
       anchor: [448, 1088],
       effects: [
-        { at: "hand:cloth_fire_l", use: "cloth.fire.l" },
-        { at: "hand:cloth_fire_r", use: "cloth.fire.r" },
         { at: "hand:flame_great", use: "flame.great" },
         { at: "hand:hearth_mythic", use: "light.hearth" },
         { at: "hand:sign_smoke_small_mythic", count: 3, use: "smoke.small" },
@@ -222,10 +218,6 @@ export const building: BuildingContent = {
     points: {
       anchor0: [460, 830],
       anchor1: [445, 545],
-      cloth_fire_l: [257, 812],
-      cloth_fire_l_11: [256, 810],
-      cloth_fire_r: [622, 811],
-      cloth_fire_r_11: [622, 808],
       fire_legendary: [450, 815],
       fire_solid: [455, 930],
       flame_great: [450, 750],

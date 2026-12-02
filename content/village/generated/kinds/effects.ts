@@ -7,8 +7,6 @@ export const config: {
   brazier: EffectOf<"particles">;
   "brazier.small": EffectOf<"particles">;
   "burst.reveal": EffectOf<"sheet">;
-  "cloth.fire.l": EffectOf<"particles">;
-  "cloth.fire.r": EffectOf<"particles">;
   "cloth.keep": EffectOf<"particles">;
   drops: EffectOf<"particles">;
   embers: EffectOf<"particles">;
@@ -22,8 +20,6 @@ export const config: {
   "flame.great": EffectOf<"particles">;
   "flame.sleeping": EffectOf<"glow">;
   "fountain.jets": EffectOf<"particles">;
-  "fx.cloth.fire.l": EffectOf<"sheet">;
-  "fx.cloth.fire.r": EffectOf<"sheet">;
   "fx.cloth.keep": EffectOf<"sheet">;
   "fx.flame": EffectOf<"sheet">;
   "fx.flame.great": EffectOf<"sheet">;
@@ -134,22 +130,6 @@ export const config: {
     rows: 2,
     sheet: "reveal_burst",
   },
-  "cloth.fire.l": {
-    art: "fx.cloth.fire.l",
-    count: 1,
-    family: "water",
-    kind: "particles",
-    particle: "flame",
-    size: 40,
-  },
-  "cloth.fire.r": {
-    art: "fx.cloth.fire.r",
-    count: 1,
-    family: "water",
-    kind: "particles",
-    particle: "flame",
-    size: 40,
-  },
   "cloth.keep": {
     art: "fx.cloth.keep",
     count: 1,
@@ -183,34 +163,6 @@ export const config: {
     kind: "particles",
     particle: "flame",
     size: 80,
-  },
-  "fx.cloth.fire.l": {
-    anchor: [128, 230],
-    columns: 4,
-    day: "assets/images/village/iso/effects/cloth_fire_l.webp",
-    family: "water",
-    fps: 11,
-    holds: [0, 1, 2, 3, 4, 5, 6, 7],
-    kind: "sheet",
-    night: "assets/images/village/iso/effects/cloth_fire_l_night.webp",
-    production: true,
-    rest: 0,
-    rows: 2,
-    sheet: "cloth_fire_l",
-  },
-  "fx.cloth.fire.r": {
-    anchor: [128, 230],
-    columns: 4,
-    day: "assets/images/village/iso/effects/cloth_fire_r.webp",
-    family: "water",
-    fps: 11,
-    holds: [0, 1, 2, 3, 4, 5, 6, 7],
-    kind: "sheet",
-    night: "assets/images/village/iso/effects/cloth_fire_r_night.webp",
-    production: true,
-    rest: 0,
-    rows: 2,
-    sheet: "cloth_fire_r",
   },
   "fx.cloth.keep": {
     anchor: [160, 288],

@@ -36,8 +36,6 @@
     {
       "anchor": [448, 1088],
       "effects": [
-        { "at": "hand:cloth_fire_l_11", "use": "cloth.fire.l" },
-        { "at": "hand:cloth_fire_r_11", "use": "cloth.fire.r" },
         { "at": "hand:flame_great", "use": "flame.great" },
         { "at": "hand:hearth_mythic", "use": "light.hearth" },
         { "at": "hand:sign_smoke_small_mythic", "count": 3, "use": "smoke.small" },
@@ -66,8 +64,6 @@
     {
       "anchor": [448, 1088],
       "effects": [
-        { "at": "hand:cloth_fire_l", "use": "cloth.fire.l" },
-        { "at": "hand:cloth_fire_r", "use": "cloth.fire.r" },
         { "at": "hand:flame_great", "use": "flame.great" },
         { "at": "hand:hearth_mythic", "use": "light.hearth" },
         { "at": "hand:sign_smoke_small_mythic", "count": 3, "use": "smoke.small" },

@@ -1,13 +1,15 @@
-"""Cloth flip-books (life lot, 2026-12-02): the keep's pennant at level 12 and the great fire's two sun standards at
-levels 11 and 12 move in the wind on the `flame` particle's 4 x 2 sheet, as the fountain jets do. No model call.
+"""Cloth flip-book (life lot, 2026-12-02): the keep's pennant at level 12 moves in the wind on the `flame` particle's
+4 x 2 sheet, as the fountain jets do. No model call.
 
-Each cloth is cut from its painting by colour (mask.py), then sheared row by row with its hoist (top) edge fixed:
-dx(y) = A * ((y - y0) / h) ** 1.5 * s. The pennant: A = 10 px, s = sin(phase) for phases 0, 90, 180, 270 plus a 3 px
-ripple running down it; the standards: A = 4 px outward only (s = 0, 0.5, 1, 0.5), so a cloth never covers the bowl.
-Pose 0 is the painting exactly. Cells p0 p0 p1 p1 p2 p2 p3 p3, square, centred on the cloth; a hand point is the cell
-centre plus 0.4 of the cell below it (FLAME_LIFT). Crown 11 uses crown 12's standards, its points 1 to 3 px higher.
+The cloth is cut from its painting by colour (mask.py), then sheared row by row with its hoist (top) edge fixed:
+dx(y) = A * ((y - y0) / h) ** 1.5 * sin(phase) for phases 0, 90, 180, 270, A = 10 px, plus a 3 px ripple running
+down it. Pose 0 is the painting exactly. Cells p0 p0 p1 p1 p2 p2 p3 p3, square (320 px), centred on the cloth; the hand
+point is the cell centre plus 0.4 of the cell below it (FLAME_LIFT).
 
-    $U cloth.py          # the six sheets and the masks (WORK); reads keep.{jour,nuit}.webp WITH its pennant (ff06af90a)
+Tried and dropped in the same lot: the great fire's two sun standards (A = 4 px outward only, the painting left under
+them). At 4 px (0.6 dp) the motion did not read even at zoom 3, and a larger swing shows the unerased cloth beneath.
+
+    $U cloth.py          # the sheets and the mask (WORK); reads keep.{jour,nuit}.webp WITH its pennant (ff06af90a)
     $U cloth.py erase    # once, after: the pennant out of keep.{jour,nuit}.webp, the flip-book draws it
 """
 import json, math, pathlib, sys, numpy as np
@@ -38,10 +40,8 @@ def poses(img, m, A, sign, ripple):
     res = []
     for k in range(4):
         ph = k * math.pi / 2
-        if ripple:  # the pennant: a full sine, a ripple running down it, pose 0 the painting
-            dx = A * u ** 1.5 * math.sin(ph) + ripple * u * (np.sin(2 * math.pi * u * 1.5 - ph) - np.sin(2 * math.pi * u * 1.5))
-        else:  # a standard: outward only, 0, half, full, half
-            dx = sign * A * u ** 1.5 * [0, 0.5, 1, 0.5][k]
+        # a full sine, a ripple running down the cloth, pose 0 the painting
+        dx = A * u ** 1.5 * math.sin(ph) + ripple * u * (np.sin(2 * math.pi * u * 1.5 - ph) - np.sin(2 * math.pi * u * 1.5))
         p = shift_rows(lay, dx)
         rgb = np.where(p[..., 3:4] > 1e-4, p[..., :3] / np.maximum(p[..., 3:4], 1e-4), 0)
         res.append(np.clip(np.dstack([rgb, p[..., 3:4]]) * 255 + 0.5, 0, 255).astype(np.uint8))
@@ -57,8 +57,6 @@ def sheet(posed, centre, C, order):
 
 JOBS = [  # name, day path, night path, box, trim, cell, amplitude, outward sign, ripple, order
     ('cloth_keep', 'content/village/buildings/keep/keep.jour.webp', 'content/village/buildings/keep/keep.nuit.webp', (465, 320, 570, 650), 2, 320, 10, 0, 3, [0, 0, 1, 1, 2, 2, 3, 3]),
-    ('cloth_fire_l', 'content/village/buildings/campfire/great_fire_12.jour.webp', 'content/village/buildings/campfire/great_fire_12.nuit.webp', (210, 585, 300, 850), 8, 256, 4, -1, 0, [0, 0, 1, 1, 2, 2, 3, 3]),
-    ('cloth_fire_r', 'content/village/buildings/campfire/great_fire_12.jour.webp', 'content/village/buildings/campfire/great_fire_12.nuit.webp', (580, 585, 670, 850), 8, 256, 4, 1, 0, [0, 0, 1, 1, 2, 2, 3, 3]),
 ]
 def erase_keep():
     """The keep's sprite without its pennant (its flip-book draws it): alpha 0 under the mask. Run once, after the sheets."""

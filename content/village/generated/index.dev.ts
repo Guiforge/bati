@@ -32,7 +32,7 @@ export { staticOrder } from "./order";
 export { roadsAt } from "./roads";
 export { shadowsOf } from "./shadows";
 export { skirtsConfig } from "./skirts";
-export const imageFingerprint = "bcb21dfea556afe8";
+export const imageFingerprint = "115a4832586c940d";
 const actorSheets = {
   acolyte: {
     asleep: {
@@ -6772,42 +6772,6 @@ const effectSheets = {
       h: 640,
       src: require("../../../assets/images/village/iso/effects/cloth_keep_night.webp"),
       w: 1280,
-    },
-    rows: 2,
-  },
-  "fx.cloth.fire.l": {
-    anchor: [128, 230],
-    columns: 4,
-    day: {
-      h: 512,
-      src: require("../../../assets/images/village/iso/effects/cloth_fire_l.webp"),
-      w: 1024,
-    },
-    fps: 11,
-    frame: [256, 256],
-    frames: 8,
-    night: {
-      h: 512,
-      src: require("../../../assets/images/village/iso/effects/cloth_fire_l_night.webp"),
-      w: 1024,
-    },
-    rows: 2,
-  },
-  "fx.cloth.fire.r": {
-    anchor: [128, 230],
-    columns: 4,
-    day: {
-      h: 512,
-      src: require("../../../assets/images/village/iso/effects/cloth_fire_r.webp"),
-      w: 1024,
-    },
-    fps: 11,
-    frame: [256, 256],
-    frames: 8,
-    night: {
-      h: 512,
-      src: require("../../../assets/images/village/iso/effects/cloth_fire_r_night.webp"),
-      w: 1024,
     },
     rows: 2,
   },

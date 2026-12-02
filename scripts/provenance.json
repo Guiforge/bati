@@ -5035,34 +5035,6 @@
     "how": "its night, graded and relit offline by scripts/iso/famille_jour.py (no FLUX)",
     "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
   },
-  "assets/images/village/iso/effects/cloth_fire_l.webp": {
-    "model": "OpenAI gpt-image-2.6-sunburst (OpenAI Images API), procedural cut, no new model call",
-    "provider": "OpenAI (Images API)",
-    "derived_from": "content/village/buildings/campfire/great_fire_12.jour.webp (great fire crown 12, gpt-image-2.6-sunburst)",
-    "how": "A cloth flip-book (docs/architecture/engine/g8-look/tracks/life-cloth/cloth.py): the great fire's left sun standard (levels 11 and 12): 4 px outward swing, 256 px cells; the cloth cut from the painting by colour (life-cloth/mask.py), sheared row by row with its hoist edge fixed, four poses with pose 0 the painting exactly, cells 0 0 1 1 2 2 3 3 in a 4 x 2 sheet, WebP q90.",
-    "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0"
-  },
-  "assets/images/village/iso/effects/cloth_fire_l_night.webp": {
-    "model": "OpenAI gpt-image-2.6-sunburst (OpenAI Images API), procedural cut, no new model call",
-    "provider": "OpenAI (Images API)",
-    "derived_from": "content/village/buildings/campfire/great_fire_12.nuit.webp (great fire crown 12, gpt-image-2.6-sunburst)",
-    "how": "A cloth flip-book (docs/architecture/engine/g8-look/tracks/life-cloth/cloth.py): the great fire's left sun standard (levels 11 and 12): 4 px outward swing, 256 px cells; the cloth cut from the painting by colour (life-cloth/mask.py), sheared row by row with its hoist edge fixed, four poses with pose 0 the painting exactly, cells 0 0 1 1 2 2 3 3 in a 4 x 2 sheet, WebP q90.",
-    "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0"
-  },
-  "assets/images/village/iso/effects/cloth_fire_r.webp": {
-    "model": "OpenAI gpt-image-2.6-sunburst (OpenAI Images API), procedural cut, no new model call",
-    "provider": "OpenAI (Images API)",
-    "derived_from": "content/village/buildings/campfire/great_fire_12.jour.webp (great fire crown 12, gpt-image-2.6-sunburst)",
-    "how": "A cloth flip-book (docs/architecture/engine/g8-look/tracks/life-cloth/cloth.py): the great fire's right sun standard (levels 11 and 12): 4 px outward swing, the bowl in front left in the painting, 256 px cells; the cloth cut from the painting by colour (life-cloth/mask.py), sheared row by row with its hoist edge fixed, four poses with pose 0 the painting exactly, cells 0 0 1 1 2 2 3 3 in a 4 x 2 sheet, WebP q90.",
-    "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0"
-  },
-  "assets/images/village/iso/effects/cloth_fire_r_night.webp": {
-    "model": "OpenAI gpt-image-2.6-sunburst (OpenAI Images API), procedural cut, no new model call",
-    "provider": "OpenAI (Images API)",
-    "derived_from": "content/village/buildings/campfire/great_fire_12.nuit.webp (great fire crown 12, gpt-image-2.6-sunburst)",
-    "how": "A cloth flip-book (docs/architecture/engine/g8-look/tracks/life-cloth/cloth.py): the great fire's right sun standard (levels 11 and 12): 4 px outward swing, the bowl in front left in the painting, 256 px cells; the cloth cut from the painting by colour (life-cloth/mask.py), sheared row by row with its hoist edge fixed, four poses with pose 0 the painting exactly, cells 0 0 1 1 2 2 3 3 in a 4 x 2 sheet, WebP q90.",
-    "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0"
-  },
   "assets/images/village/iso/effects/cloth_keep.webp": {
     "model": "OpenAI gpt-image-2.6-sunburst (OpenAI Images API), procedural cut, no new model call",
     "provider": "OpenAI (Images API)",

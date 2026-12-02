@@ -41,11 +41,12 @@ AREA, K = (-638, -230, 1156, 748), 2
 LEVELS = range(7, 13)
 RAMP = {7: 0.55, 8: 0.8, 9: 1.0, 10: 1.0, 11: 1.0, 12: 1.0}
 LP_DP, LP_GAIN, TEX_DP, TEX_GAIN = 28, 0.7, 6, 0.9
+GRAIN_GAIN = 0.35  # the old lawn's own grain and soft patches (below LP_DP) at this gain: calm, not plastic
 FEATHER_DP, KEEP_DP, EDGE_DP = 12, 3, (6, 18)
 YARD_DP, YARD_KEEP = 12, 0.35
 # land px boxes (x0, y0, x1, y1) kept whole: tilled rows west, the north fields, the market strip, the two edge woods
 BOXES = [(380, 800, 900, 1060), (1120, 40, 1540, 220), (1660, 450, 1900, 670), (80, 540, 580, 840), (1920, 800, 2230, 1000)]
-PATH_BOX = (1200, 1020, 1880, 1400)  # the painted path from the square's south-east arm to the island's edge
+PATH_BOX = (1150, 1000, 1900, 1460)  # the painted path from the square's south-east arm to the island's edge
 CALM = ("Image 1 is the ground of a small walled town seen from above at an angle (isometric), without its buildings: "
         "a grassy plateau with a blue stream crossing it diagonally, beige paved streets in right-angled zigzags, a "
         "round paved square with a compass star near the bottom, a few tilled plots and fields, and a rough grassy edge "
@@ -104,10 +105,11 @@ def masks(n, L):
     x0, y0, x1, y1 = PATH_BOX
     path = np.zeros_like(inside)
     s = sm[y0:y1, x0:x1]
-    path[y0:y1, x0:x1] = (s[..., 0] >= s[..., 1] * 0.95) & (s.max(-1) > med.max() * 1.35)
+    path[y0:y1, x0:x1] = (s[..., 0] >= s[..., 1] * 0.97) & (s.max(-1) > med.max() * 1.25)
     path = nd.binary_opening(path, iterations=2)
     lab, k = nd.label(path)
     path = np.isin(lab, 1 + np.flatnonzero(nd.sum(path, lab, range(1, k + 1)) > 800))
+    path = nd.binary_dilation(path, iterations=10)
     keep = nd.binary_dilation(roads | square | plots | path, iterations=6) | nd.binary_dilation(stream, iterations=12)
     yard = Image.new("L", (W, H))
     d = ImageDraw.Draw(yard)
@@ -130,7 +132,8 @@ def canvas():
     T = np.asarray(Image.open(WORK / "island_a1.fit.png").convert("RGB"), float)
     tex = T - nd.gaussian_filter(T, (TEX_DP * K, TEX_DP * K, 0))
     m = lawn > 0
-    c = O[m].mean(0) + LP_GAIN * (lp - O[m].mean(0)) + TEX_GAIN * tex
+    band = (O - lp) * nd.gaussian_filter(lawn, 2)[..., None]  # the old lawn's detail below LP_DP: grain and mid patches, tufts and puddles at GRAIN_GAIN only
+    c = O[m].mean(0) + LP_GAIN * (lp - O[m].mean(0)) + TEX_GAIN * tex + GRAIN_GAIN * band
     return c - c[m].mean(0) + O[m].mean(0)
 
 
@@ -156,7 +159,7 @@ def apply():
 
 HOW = ("G8L-97 (docs/architecture/engine/g8-look/tracks/g8l-97/land97.py): the lawn between the streets calmed for the "
        "big buildings of the late levels: one canvas for levels 7 to 12 (level 12's lawn low-passed over {lp} dp by "
-       "normalised convolution at {lg} of its swing, plus the high-pass above {tex} dp of one OpenAI gpt-image-2.6-sunburst repaint of level "
+       "normalised convolution at {lg} of its swing, plus {gg} of its own detail below that, plus the high-pass above {tex} dp of one OpenAI gpt-image-2.6-sunburst repaint of level "
        "12's land, prompt CALM there, mean matched per channel to the old lawn), laid through soft masks (feather {f} dp) "
        "that keep the streets, square, stream, plots, edge woods, the south-east painted path and a {e0}-{e1} dp edge "
        "band as they were, pulled back to {yk} near each building's yard, at {ramp} of its weight on this level; WebP q90 "
@@ -168,9 +171,8 @@ def prov():
     d = json.loads(p.read_text())
     for n in LEVELS:
         e = d[f"land-l{n:02d}.webp"]
-        if "G8L-97" in e["how"]:
-            continue
-        e["how"] += " " + HOW.format(lp=LP_DP, lg=LP_GAIN, tex=TEX_DP, f=FEATHER_DP, e0=EDGE_DP[0], e1=EDGE_DP[1], yk=YARD_KEEP,
+        e["how"] = e["how"].split(" G8L-97 (")[0]  # this track's sentence is the last one: rewritten, never doubled
+        e["how"] += " " + HOW.format(lp=LP_DP, lg=LP_GAIN, gg=GRAIN_GAIN, tex=TEX_DP, f=FEATHER_DP, e0=EDGE_DP[0], e1=EDGE_DP[1], yk=YARD_KEEP,
                                      ramp=RAMP[n])
         if "G8L-97" not in e["model"]:
             e["model"] += " + OpenAI gpt-image-2.6-sunburst (G8L-97)"

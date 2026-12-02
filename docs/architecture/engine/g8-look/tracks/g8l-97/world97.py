@@ -10,10 +10,15 @@ The phone's map frame shows column 1 of the 3 x 4 grid (terrain_11 above the isl
                     the stream's blue
     modest (9, 10)  terrain_11.v9 and terrain_21.v10: the same repaint laid only under soft patches (PATCH_SEED, about
                     PATCH_SHARE of the tile), over that level's own tile
+    near (11 on)    the rows the phone shows of terrain_21 (below the wall) and terrain_11 (round the island's top)
+                    repainted again as a crop (CROPS, prompt NEAR: about half of the woods cleared for small farms),
+                    because the whole-tile edit left those rows almost as they were; laid over the full result under
+                    the crop's mask feathered CROP_DP, then the same edge and stream masks
 terrain_22 (the thin strip below on the right, .v8 from 8 on) has no late variant and is left alone.
 
     U=<python with numpy, scipy, pillow, opencv>
     $U world97.py paint <tile> <tag>    # one edit, WORK/<tile>_<tag>.png (refuses past CAP)
+    $U world97.py near <tile> <tag>     # one crop edit, WORK/<tile>_near_<tag>.png
     $U world97.py apply                 # the five sources in place, from WORK's picks (PICK) and the HEAD originals
     $U world97.py prov
 """
@@ -38,6 +43,9 @@ TILE_DP = 591
 EDGE_DP = (20, 60)
 PATCH_SEED, PATCH_SHARE = 97, 0.4
 PICK = {"terrain_21.v11": "a1", "terrain_11.v11": "a1", "terrain_12.v11": "a1"}
+CROPS = {"terrain_21.v11": (200, 1400), "terrain_11.v11": (950, 1910)}  # tile px rows the phone shows
+NEAR_PICK = {"terrain_21.v11": "a1", "terrain_11.v11": "a1"}
+CROP_DP = 30
 MODEST = {"terrain_11.v9": "terrain_11.v11", "terrain_21.v10": "terrain_21.v11"}
 FULL = ("Image 1 is open countryside seen from above at an angle (isometric), far below and around a small fortified "
         "town: hedged fields, dark woods, an earth track, a few farms and a stream. Make this countryside visibly "
@@ -50,6 +58,18 @@ FULL = ("Image 1 is open countryside seen from above at an angle (isometric), fa
         "stream, the bridges, the earth track and the picture's four edges (what touches each edge stays as it is). "
         "Same camera, scale, framing and soft light from the upper left; the same muted, low-saturation, slightly dark "
         "palette; hand-painted gouache in the manner of a Franco-Belgian comic background. No text, no people.")
+
+
+NEAR = ("Image 1 is a strip of open countryside seen from above at an angle (isometric), just outside a rich "
+        "fortified town: woods, hedged fields, an earth track. Show that the town's land is thriving: clear about half "
+        "of the woods (keep the darkest, oldest stands and the tree belts along the hedges) and put there small "
+        "farmsteads with a barn and a yard, a tiny hamlet of four or five houses, tidy parcels of muted ochre wheat, "
+        "green crops and brown ploughland, an orchard in rows, haystacks, a fenced pasture with a few sheep. Every "
+        "house tiny, no bigger than a fingertip at this scale, low and simple, much smaller than a town building. "
+        "Everything far away, low contrast and clearly background. Keep exactly in place: the earth track, any water, "
+        "and the picture's four edges (what touches each edge stays as it is). Same camera, scale, framing and soft "
+        "light from the upper left; the same muted, low-saturation, slightly dark palette; hand-painted gouache in "
+        "the manner of a Franco-Belgian comic background. No text, no people.")
 
 
 def head(name):
@@ -81,6 +101,57 @@ def paint(tile, tag):
     O.call(out, FULL, [src], "1264x2128", "high", "medium")
     (WORK / f"{tile}_{tag}.prompt.txt").write_text(FULL + "\n")
     print(json.dumps({"out": out.name, "seconds": round(time.time() - t), "spent": round(spent(), 4)}))
+
+
+def near(tile, tag):
+    out = WORK / f"{tile}_near_{tag}.png"
+    if out.exists():
+        sys.exit("a candidate is never re-rolled in place")
+    if spent() + 0.12 > CAP:
+        sys.exit(f"cap: {spent():.3f} $")
+    r0, r1 = CROPS[tile]
+    src = WORK / f"{tile}.near.in.png"
+    Image.fromarray(head(tile)[r0:r1].astype(np.uint8)).resize((1264, r1 - r0), Image.LANCZOS).save(src)
+    sys.path.insert(0, str(HERE.parent / "g8l-46"))
+    import oai as O
+    O.SESSION, O.LEDGER, O.PROV, O.CAP = "g8l-97", LEDGER, WORK / "provenance-calls.json", 50
+    t = time.time()
+    O.call(out, NEAR, [src], f"1264x{r1 - r0}", "high", "medium")
+    print(json.dumps({"out": out.name, "seconds": round(time.time() - t), "spent": round(spent(), 4)}))
+
+
+def register(S, O):
+    """O registered onto S (ECC affine at half size), mean and spread matched per channel."""
+    S = S.astype(np.uint8)
+    O = np.asarray(Image.fromarray(O.astype(np.uint8)).resize((S.shape[1], S.shape[0]), Image.LANCZOS))
+    g = lambda a: cv2.GaussianBlur(cv2.cvtColor(cv2.resize(a, None, fx=.5, fy=.5), cv2.COLOR_RGB2GRAY).astype(np.float32) / 255, (0, 0), 1.5)
+    M = np.eye(2, 3, dtype=np.float32)
+    try:
+        _, M = cv2.findTransformECC(g(S), g(O), M, cv2.MOTION_AFFINE,
+                                    (cv2.TERM_CRITERIA_EPS | cv2.TERM_CRITERIA_COUNT, 200, 1e-6), None, 5)
+    except cv2.error:
+        M = np.eye(2, 3, dtype=np.float32)
+    M[:, 2] *= 2
+    R = cv2.warpAffine(O, M, (S.shape[1], S.shape[0]), flags=cv2.INTER_LANCZOS4 | cv2.WARP_INVERSE_MAP,
+                       borderMode=cv2.BORDER_REFLECT).astype(float)
+    Sf = S.astype(float)
+    return (R - R.mean((0, 1))) / R.std((0, 1)) * Sf.std((0, 1)) + Sf.mean((0, 1))
+
+
+def with_near(tile, C):
+    """The full repaint with the crop repaint laid over its rows, feathered CROP_DP inside the crop's edges."""
+    if tile not in NEAR_PICK:
+        return C
+    r0, r1 = CROPS[tile]
+    T = head(tile)
+    N = register(T[r0:r1], np.asarray(Image.open(WORK / f"{tile}_near_{NEAR_PICK[tile]}.png").convert("RGB"), float))
+    k = T.shape[1] / TILE_DP
+    m = np.zeros(T.shape[:2])
+    m[r0:r1] = 1
+    m = nd.gaussian_filter(nd.binary_erosion(m > 0, iterations=int(CROP_DP * k)).astype(float), CROP_DP * k / 3)
+    full = C.copy()
+    full[r0:r1] = N
+    return C * (1 - m[..., None]) + full * m[..., None]
 
 
 def fit(tile, tag):
@@ -128,7 +199,7 @@ def save(name, rgb):
 def apply():
     full = {}
     for tile, tag in PICK.items():
-        T, C = head(tile), fit(tile, tag)
+        T, C = head(tile), with_near(tile, fit(tile, tag))
         w = edge_weight(T.shape) * (1 - water(T))
         full[tile] = C
         save(tile, T * (1 - w[..., None]) + C * w[..., None])
@@ -144,14 +215,17 @@ def prov():
     d = json.loads(p.read_text())
     for tile in list(PICK) + list(MODEST):
         e = d[f"assets/images/village/iso/sol/{tile}.webp"]
-        if "G8L-97" in e["how"]:
-            continue
+        e["how"] = e["how"].split(" G8L-97 (")[0]  # this track's sentence is the last one: rewritten, never doubled
         if tile in PICK:
             e["how"] += (f" G8L-97 (docs/architecture/engine/g8-look/tracks/g8l-97/world97.py): levels 11 on, the tile "
                          f"repainted by OpenAI gpt-image-2.6-sunburst (candidate {PICK[tile]}, quality high, complexity "
                          f"medium, prompt FULL there: more small farms, fields, orchards, hay and hamlets, some forest "
                          f"kept), registered, mean and spread matched per channel, blended over a mask feathered "
-                         f"{EDGE_DP[0]}-{EDGE_DP[1]} dp from each side and kept off the stream, WebP q88")
+                         f"{EDGE_DP[0]}-{EDGE_DP[1]} dp from each side and kept off the stream"
+                         + (f"; the rows {CROPS[tile][0]}-{CROPS[tile][1]} px the phone shows repainted again as a crop "
+                            f"(candidate {NEAR_PICK[tile]}, prompt NEAR there: about half of the woods cleared for small "
+                            f"farms and a hamlet), laid over it feathered {CROP_DP} dp" if tile in NEAR_PICK else "")
+                         + ", WebP q88")
         else:
             e["how"] += (f" G8L-97 (docs/architecture/engine/g8-look/tracks/g8l-97/world97.py): a first step of "
                          f"prosperity, {MODEST[tile]}'s G8L-97 repaint laid under soft patches (seed {PATCH_SEED}, about "
@@ -167,5 +241,7 @@ if __name__ == "__main__":
     cmd = sys.argv[1]
     if cmd == "paint":
         paint(sys.argv[2], sys.argv[3])
+    elif cmd == "near":
+        near(sys.argv[2], sys.argv[3])
     else:
         {"apply": apply, "prov": prov}[cmd]()

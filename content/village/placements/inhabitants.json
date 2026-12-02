@@ -148,14 +148,6 @@
       "pose": "looks_far",
       "figures": 1,
       "mirror": false
-    },
-    {
-      "id": "fountain_draw",
-      "when": "building:fountain",
-      "at": "place:fountain",
-      "pose": "draws_water",
-      "figures": 1,
-      "mirror": false
     }
   ]
 }

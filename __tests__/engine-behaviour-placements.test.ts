@@ -506,7 +506,6 @@ describe("pairs and stories", () => {
           poseOf(e) === "asleep" && SENTRY.seats.some((s) => cellKey(s) === cellKey(cellOf(e))),
       ),
     bridge_gazer: seated("bridge_gazer", "looks_far"),
-    fountain_draw: seated("fountain_draw", "draws_water"),
     forge_quarrel: (scene: Scene, n: number) =>
       pairsOf(scene).some((p) =>
         p.some((e) => placesOf(n, "forge").some((c) => cellKey(c) === cellKey(cellOf(e)))),

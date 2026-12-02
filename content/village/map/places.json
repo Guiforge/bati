@@ -131,7 +131,6 @@
   "roadRank": [12, 11],
   "seats": {
     "bridge_gazer": [[1, 11]],
-    "fountain_draw": [[12, 14]],
     "old_man_asleep": [[6, 9], [5, 10], [4, 10]],
     "sentry_asleep": [[19, 11], [16, 9]]
   },

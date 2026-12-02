@@ -130,15 +130,6 @@ export const config = {
       seats: [[1, 11]],
       when: "building:high_road",
     },
-    {
-      at: "place:fountain",
-      figures: 1,
-      id: "fountain_draw",
-      mirror: false,
-      pose: "draws_water",
-      seats: [[12, 14]],
-      when: "building:fountain",
-    },
   ],
   tradeOfBuilding: {
     "building:armory": "smith",

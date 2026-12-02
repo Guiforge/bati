@@ -163,7 +163,7 @@ export const building: BuildingContent = {
   passable: [],
   perch: false,
   sails: [],
-  scale: 1.25,
+  scale: 1.125,
   seasonDecor: { roofMask: null },
   site: {},
   sounds: [],

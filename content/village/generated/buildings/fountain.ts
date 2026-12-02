@@ -47,7 +47,6 @@ export const building: BuildingContent = {
       until: { base: 9, rank: 3 },
       use: "rig.water.left",
     },
-    { at: "hand:g8l25_water_mythic", from: { base: 9, rank: 3 }, use: "rig.water.left" },
     {
       at: "hand:fall_rough_0",
       count: 3,

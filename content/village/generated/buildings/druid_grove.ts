@@ -32,7 +32,9 @@ export const building: BuildingContent = {
   ],
   crowns: [],
   district: "calm",
-  effects: [{ at: "hand:g8l25_torch", count: 1, from: { rank: 1 }, use: "torch.post" }],
+  effects: [
+    { at: "hand:g8l25_torch", count: 1, from: { rank: 1 }, until: { rank: 9 }, use: "torch.post" },
+  ],
   footprint: [2, 2],
   gag: {
     beats: [

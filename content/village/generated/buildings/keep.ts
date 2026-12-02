@@ -42,7 +42,10 @@ export const building: BuildingContent = {
     },
     {
       anchor: [288, 905],
-      effects: [{ at: "hand:g8l75_beacon_keep", count: 1, use: "brazier.small" }],
+      effects: [
+        { at: "hand:g8l75_beacon_keep", count: 1, use: "brazier.small" },
+        { at: "hand:cloth_keep", use: "cloth.keep" },
+      ],
       from: 12,
       lights: [
         { at: "hand:g8l75_beacon_keep", from: { rank: 0 }, kind: "fire" },
@@ -62,6 +65,7 @@ export const building: BuildingContent = {
   hand: {
     offsets: {},
     points: {
+      cloth_keep: [514, 608],
       g8l75_beacon_keep: [137, 285],
       g8l75_lit_0_keep: [252, 460],
       g8l75_lit_0_keep_full: [252, 496],

@@ -87,6 +87,7 @@ export const config = {
       seats: [
         [6, 9],
         [5, 10],
+        [4, 10],
       ],
       when: "building:campfire",
     },
@@ -119,6 +120,24 @@ export const config = {
         [16, 9],
       ],
       when: "building:watchtower",
+    },
+    {
+      at: "place:high_road",
+      figures: 1,
+      id: "bridge_gazer",
+      mirror: false,
+      pose: "looks_far",
+      seats: [[1, 11]],
+      when: "building:high_road",
+    },
+    {
+      at: "place:fountain",
+      figures: 1,
+      id: "fountain_draw",
+      mirror: false,
+      pose: "draws_water",
+      seats: [[12, 14]],
+      when: "building:fountain",
     },
   ],
   tradeOfBuilding: {

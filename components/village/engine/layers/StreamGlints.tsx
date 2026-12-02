@@ -1,7 +1,7 @@
 import { StyleSheet, View } from "react-native";
 import Animated, { type SharedValue, useAnimatedStyle } from "react-native-reanimated";
 import { type Point, unproject } from "@/src/engine/core/projection";
-import { REFLECTION_LOOK, reflectionAt } from "@/src/engine/effects/motion";
+import { FOAM_LOOK, REFLECTION_LOOK, reflectionAt } from "@/src/engine/effects/motion";
 import type { Scene } from "@/src/engine/scene/types";
 import { waterConfig } from "../content";
 import { disc } from "../kinds/disc";
@@ -30,6 +30,8 @@ export function StreamGlints({
   const { reflections, bridges } = waterConfig();
   const { delays, length, course } = reflections;
   const bridge = new Set(bridges.map(([x, y]) => `${x},${y}`));
+  // the wakes below a bridge: drawn as still foam (Foam), out of the moving groups
+  const foam: Glint[] = [];
   // each cell glints twice, the second streak on the centre line half a cell further (a streak off the line sat on
   // the bank, river pass): a few streaks at once, never one pill alone (round 7), for no extra host
   const twice = glints.flatMap((c) => {
@@ -42,8 +44,9 @@ export function StreamGlints({
     // a ford just below a bridge: a third streak half a cell upstream, the wake coming out from under the deck (a
     // streak starts a quarter cell above its cell's centre, so the cell upstream's centre is 1.5 half-steps back)
     const [ux, uy] = unproject([c.from[0] - 1.5 * dx, c.from[1] - 1.5 * dy]);
-    const wake = c.use === "shimmer.ford" && bridge.has(`${Math.floor(ux)},${Math.floor(uy)}`);
-    return wake ? [c, at(1, `${c.id}/echo`), at(-1, `${c.id}/foam`)] : [c, at(1, `${c.id}/echo`)];
+    if (c.use === "shimmer.ford" && bridge.has(`${Math.floor(ux)},${Math.floor(uy)}`))
+      foam.push(at(-1, `${c.id}/foam`));
+    return [c, at(1, `${c.id}/echo`)];
   });
   // in stream order, each streak a group later than the one upstream of it: the swell travels downstream with the
   // glide (the old order ran it upstream, against the glide, and the water read as blinking in place)
@@ -52,18 +55,55 @@ export function StreamGlints({
   const groups = Array.from({ length: delays }, (_, g) =>
     ordered.filter((_, k) => (delays - (k % delays)) % delays === g),
   );
-  return groups.map((list, g) =>
-    list[0] ? (
-      <Group
-        key={list[0].id}
-        list={list}
-        g={g}
-        delays={delays}
-        share={length / course}
-        t={t}
-        light={light}
-      />
-    ) : null,
+  return (
+    <>
+      {groups.map((list, g) =>
+        list[0] ? (
+          <Group
+            key={list[0].id}
+            list={list}
+            g={g}
+            delays={delays}
+            share={length / course}
+            t={t}
+            light={light}
+          />
+        ) : null,
+      )}
+      {foam.length > 0 ? <Foam list={foam} light={light} /> : null}
+    </>
+  );
+}
+
+/** White water where the stream comes out from under a bridge: FOAM_LOOK's rows of soft blobs across the flow, still
+ * (a plain View, no animated host). */
+function Foam({ list, light }: { list: Glint[]; light: "day" | "night" }) {
+  const look = { ...FOAM_LOOK, ...FOAM_LOOK[light] };
+  return (
+    <View testID="stream-foam" pointerEvents="none" style={StyleSheet.absoluteFill}>
+      {list.flatMap((c) => {
+        const [dx, dy] = [c.to[0] - c.from[0], c.to[1] - c.from[1]];
+        const n = Math.hypot(dx, dy) || 1;
+        // across the flow on screen: the flow turned a quarter
+        const [px, py] = [-dy / n, dx / n];
+        return look.rows.flatMap((row, r) =>
+          row.across.map((a, i) => (
+            <View
+              // biome-ignore lint/suspicious/noArrayIndexKey: a wake's blobs are fixed by FOAM_LOOK, in order
+              key={`${c.id}/${r}/${i}`}
+              style={[
+                disc(look, look.size, true),
+                {
+                  left: c.from[0] + row.down * dx + a * px - look.size / 2,
+                  top: c.from[1] + REFLECTION_LOOK.nudge + row.down * dy + a * py - look.size / 2,
+                  opacity: row.alpha,
+                },
+              ]}
+            />
+          )),
+        );
+      })}
+    </View>
   );
 }
 

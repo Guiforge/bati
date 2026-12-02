@@ -371,6 +371,22 @@ export const REFLECTION_LOOK = {
   night: { token: "isoEcumeVive", alpha: 1 },
 } as const;
 
+/** White water at a bridge's piers (fun lot): still soft blobs across the stream where it comes out from under a deck,
+ * whiter, shorter and denser than a glint, so the wake reads as foam, not as one more streak; never animated. `rows`:
+ * each row's offset downstream (in `reflections.course` half-steps) and its blobs' offsets across the flow (dp). */
+export const FOAM_LOOK = {
+  // blobs closer than their size: they melt into one soft band, never a row of bubbles
+  size: 4.5,
+  blur: 3,
+  spread: 1,
+  rows: [
+    { down: 0.25, across: [-10, -7.5, -5, -2.5, 0, 2.5, 5, 7.5, 10], alpha: 0.75 },
+    { down: 0.75, across: [-6, -3, 0, 3, 6], alpha: 0.4 },
+  ],
+  day: { token: "isoEcumePale" },
+  night: { token: "isoEcumePaleNuit" },
+} as const;
+
 /** A reflection group's share of its glide (`u`, 0 to 1) or its opacity at clock `t`: group `g` of `delays` starts
  * that share of a loop late, so the stream never glints in step. */
 export function reflectionAt(t: number, g: number, delays: number, field: "u" | "alpha"): number {

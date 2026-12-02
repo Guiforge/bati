@@ -13,9 +13,9 @@
   "presence": 1,
   "sheet": {
     "id": "guardian_salmon_legendary",
-    "frames": 3,
-    "fps": 2.5,
-    "anchor": [365.0, 301.9],
+    "frames": 6,
+    "fps": 6,
+    "anchor": [446.4, 539.5],
     "day": "assets/images/village/iso/creatures/guardian_salmon_legendary.webp",
     "night": "assets/images/village/iso/creatures/guardian_salmon_legendary.nuit.webp",
     "production": false
@@ -34,7 +34,10 @@
       "id": "watch",
       "weight": 1,
       "duration": [3000, 6000],
-      "frames": [0],
+      "frames": [
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0,
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+      ],
       "next": ["proud", "own", "prowl"],
       "opens": true,
       "rare": false,
@@ -44,7 +47,10 @@
       "id": "proud",
       "weight": 1,
       "duration": [3000, 6000],
-      "frames": [0],
+      "frames": [
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 1, 1, 2,
+        2, 3, 3, 4, 4, 5, 5, 5, 5, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+      ],
       "next": ["watch", "own"],
       "opens": true,
       "rare": false,
@@ -54,7 +60,10 @@
       "id": "own",
       "weight": 1,
       "duration": [3000, 6000],
-      "frames": [0, 0, 0, 0, 0, 0, 1, 2, 2],
+      "frames": [
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 1, 1, 2,
+        2, 3, 3, 4, 4, 5, 5, 5, 5, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+      ],
       "next": ["watch", "proud", "stretch"],
       "opens": true,
       "rare": false,
@@ -74,7 +83,7 @@
       "id": "stretch",
       "weight": 1,
       "duration": [1500, 2500],
-      "frames": [0, 0, 0, 0, 0, 0, 1, 2, 2],
+      "frames": [0],
       "next": ["watch"],
       "opens": false,
       "rare": true,

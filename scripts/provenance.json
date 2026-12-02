@@ -7551,30 +7551,72 @@
     "model": "gpt-image-2.6-sunburst (OpenAI Images API), quality high, complexity medium",
     "provider": "OpenAI Images API",
     "derived_from": [
-      "~/.cache/bati-art-loop/iso/gardien/out/salmon_adult_leap_a.png",
+      "~/.cache/bati-art-loop/iso/gardien/out/salmon4_a.png",
+      "~/.cache/bati-art-loop/iso/gardien/out/anim_salmon_adult_leap1_a.png",
+      "~/.cache/bati-art-loop/iso/gardien/out/anim_salmon_adult_leap2_a.png",
       "assets/images/village/iso/creatures/guardian_salmon_adult.webp"
     ],
-    "how": "Guardian lot (~/.cache/bati-art-loop/iso/gardien: paint5.py, sheet3.py salmon, lot2.py): one edit painting the stage's pond three times (the salmon's back breaking the surface, the leap, the splash) from the four-ages pond as image 1 and the style sheet as image 2; the three panels cut by column runs, scaled alike, aligned on the bottom rim. The leap and splash frames are the calm frame with only the water's interior (lily pads and reeds kept) and the fish above the rim taken from their own panel, so the pond never moves between frames. WebP q90 with alpha (PIL, method 6). Night: scripts/iso/famille_jour.nuit with no lights, as cat_bande.nuit.webp.",
+    "how": "Guardian wow lot (~/.cache/bati-art-loop/iso/gardien: wow2.py repaints one figure per edit from the adult pose (identity) and, for poses b and c, the stage's new pose a (regalia); strip3.py paints each animation as one strip edit of the pose tiled 3 or 4 times; take.py, build3.py, lot3.py). A strip's cells are registered on the planted feet; an idle pastes only what changed on cell 0, so the rest of the body is pixel-identical between frames. One canvas, one feet anchor, one contact shadow per pose. The model's own alpha snapped, magenta un-mixed from half-transparent paint. Played on twos at 6 fps with holds (life poses' frames). WebP q88 with alpha. Night: scripts/iso/famille_jour.nuit with no lights, as cat_bande.nuit.webp.",
     "edits": [
       {
-        "file": "~/.cache/bati-art-loop/iso/gardien/out/salmon_adult_leap_a.png",
-        "sha256": "99cf5276e99a6654",
+        "file": "~/.cache/bati-art-loop/iso/gardien/out/salmon4_a.png",
+        "sha256": "6cd16c9e7cfed5b8",
         "session": "gardien-lot",
-        "prompt": "Image 1 shows a small pond of an isometric village game, the home of a legendary salmon. Paint this very same pond three times in a row, well apart, with clear magenta between them: each copy identical to image 1, the same oval of water, the same stones, reeds, slabs and carvings in the same places, the same size, the same salmon (its colours, spots, jaw, scars). Only the water and the salmon change. Left: calm water, only the salmon's dark back and dorsal fin breaking the surface in the middle, a soft V of ripples. Middle: the salmon leaping clear out of the water, its whole body in a high arc above the middle of the pond, drops of water falling from it, rings on the water under it. Right: the moment after, the salmon gone under, a burst of white spray and wide rings in the middle of the pond. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no magic, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: nothing outside each pond's edge, no cast shadow, no other object.",
+        "prompt": "Image 1 shows the same salmon at four ages. Paint four small natural ponds for an isometric village, from left to right, same order, well apart in one row with clear magenta between them, each seen from above at the game's isometric camera, about thirty degrees down, an irregular oval of dark clear water wider than tall. In each pond the salmon of image 1, keeping its silver and dark spotted colours, breaks the surface in the middle in a calm arc, its head and the front half of its body out of the water, a ring of ripples and a few white splashes round it. Left: the smallest pond, a plain ring of mossy grey stones, a young salmon. Second: a little larger, mossy stones and a few reeds, the adult salmon. Third: larger again, stones, reeds and a flat stone slab at its edge, an old salmon with a darker hooked jaw and faded spots. Fourth: the largest, an old carved stone kerb round the water, reeds and water lilies, the legendary salmon, the largest, a hooked jaw and old scars. A legendary guardian's pond, not a garden ornament. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no magic, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: nothing outside each pond's edge, no cast shadow, no other object.",
         "tokens": {
-          "input_tokens": 2447,
+          "input_tokens": 3006,
           "input_tokens_details": {
-            "image_tokens": 2048,
-            "text_tokens": 399
+            "image_tokens": 2560,
+            "text_tokens": 446
           },
           "output_tokens": 1372,
           "output_tokens_details": {
             "image_tokens": 1372,
             "text_tokens": 0
           },
-          "total_tokens": 3819
+          "total_tokens": 4378
         },
-        "cost": 0.0596
+        "cost": 0.0639
+      },
+      {
+        "file": "~/.cache/bati-art-loop/iso/gardien/out/anim_salmon_adult_leap1_a.png",
+        "sha256": "5f98cc065e7d2a12",
+        "session": "gardien-wow-9",
+        "prompt": "Image 1 is an animation strip for a game: 3 frames side by side of one salmon in its pond, a legendary guardian, each frame in its own equal column. Repaint the strip as the frames of one smooth animation of this same individual: exactly its coat colours, markings, face, build, size, age, grey hairs, scars, and every cord, charm, collar, crest shield, mantle, flower and bird image 1 has (and nothing it lacks), the same ink outline and brush finish, the same light from the upper left. Every figure stays in its own column, at the same place and the same scale as in image 1, its feet on the same ground line. The pond's stones, kerb, reeds, lilies, slabs and anything on its edge stay exactly as in image 1; only the water and the salmon change. Frame 1 (left): calm water, a soft V of ripples where the salmon swims under the surface, no fish visible. Frame 2: the salmon's dark back and dorsal fin breaking the surface in the middle, a ring of ripples. Frame 3: the salmon bursting up out of the water, head and half its body out, drops flying. Calm and proud, not cute, not a cartoon, no motion lines. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: nothing outside each pond's edge, no cast shadow, no other object.",
+        "tokens": {
+          "input_tokens": 2938,
+          "input_tokens_details": {
+            "image_tokens": 2464,
+            "text_tokens": 474
+          },
+          "output_tokens": 1054,
+          "output_tokens_details": {
+            "image_tokens": 1054,
+            "text_tokens": 0
+          },
+          "total_tokens": 3992
+        },
+        "cost": 0.0538
+      },
+      {
+        "file": "~/.cache/bati-art-loop/iso/gardien/out/anim_salmon_adult_leap2_a.png",
+        "sha256": "d05e6476dd12faf5",
+        "session": "gardien-wow-10",
+        "prompt": "Image 1 is an animation strip for a game: 3 frames side by side of one salmon in its pond, a legendary guardian, each frame in its own equal column. Repaint the strip as the frames of one smooth animation of this same individual: exactly its coat colours, markings, face, build, size, age, grey hairs, scars, and every cord, charm, collar, crest shield, mantle, flower and bird image 1 has (and nothing it lacks), the same ink outline and brush finish, the same light from the upper left. Every figure stays in its own column, at the same place and the same scale as in image 1, its feet on the same ground line. The pond's stones, kerb, reeds, lilies, slabs and anything on its edge stay exactly as in image 1; only the water and the salmon change. Frame 1 (left): the salmon leaping clear of the water in a high arc above the middle of the pond, drops falling from it. Frame 2: the salmon diving back in head first, a burst of white spray. Frame 3: the salmon gone under, wide rings spreading on the water, a few drops settling. Calm and proud, not cute, not a cartoon, no motion lines. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: nothing outside each pond's edge, no cast shadow, no other object.",
+        "tokens": {
+          "input_tokens": 2932,
+          "input_tokens_details": {
+            "image_tokens": 2464,
+            "text_tokens": 468
+          },
+          "output_tokens": 1054,
+          "output_tokens_details": {
+            "image_tokens": 1054,
+            "text_tokens": 0
+          },
+          "total_tokens": 3986
+        },
+        "cost": 0.0537
       }
     ],
     "cost": 0,
@@ -7584,31 +7626,75 @@
   "assets/images/village/iso/creatures/guardian_salmon_adult.webp": {
     "model": "gpt-image-2.6-sunburst (OpenAI Images API), quality high, complexity medium",
     "provider": "OpenAI Images API",
-    "derived_from": ["~/.cache/bati-art-loop/iso/gardien/out/salmon_adult_leap_a.png"],
-    "how": "Guardian lot (~/.cache/bati-art-loop/iso/gardien: paint5.py, sheet3.py salmon, lot2.py): one edit painting the stage's pond three times (the salmon's back breaking the surface, the leap, the splash) from the four-ages pond as image 1 and the style sheet as image 2; the three panels cut by column runs, scaled alike, aligned on the bottom rim. The leap and splash frames are the calm frame with only the water's interior (lily pads and reeds kept) and the fish above the rim taken from their own panel, so the pond never moves between frames. WebP q90 with alpha (PIL, method 6).",
+    "derived_from": [
+      "~/.cache/bati-art-loop/iso/gardien/out/salmon4_a.png",
+      "~/.cache/bati-art-loop/iso/gardien/out/anim_salmon_adult_leap1_a.png",
+      "~/.cache/bati-art-loop/iso/gardien/out/anim_salmon_adult_leap2_a.png"
+    ],
+    "how": "Guardian wow lot (~/.cache/bati-art-loop/iso/gardien: wow2.py repaints one figure per edit from the adult pose (identity) and, for poses b and c, the stage's new pose a (regalia); strip3.py paints each animation as one strip edit of the pose tiled 3 or 4 times; take.py, build3.py, lot3.py). A strip's cells are registered on the planted feet; an idle pastes only what changed on cell 0, so the rest of the body is pixel-identical between frames. One canvas, one feet anchor, one contact shadow per pose. The model's own alpha snapped, magenta un-mixed from half-transparent paint. Played on twos at 6 fps with holds (life poses' frames). WebP q88 with alpha.",
     "edits": [
       {
-        "file": "~/.cache/bati-art-loop/iso/gardien/out/salmon_adult_leap_a.png",
-        "sha256": "99cf5276e99a6654",
+        "file": "~/.cache/bati-art-loop/iso/gardien/out/salmon4_a.png",
+        "sha256": "6cd16c9e7cfed5b8",
         "session": "gardien-lot",
-        "prompt": "Image 1 shows a small pond of an isometric village game, the home of a legendary salmon. Paint this very same pond three times in a row, well apart, with clear magenta between them: each copy identical to image 1, the same oval of water, the same stones, reeds, slabs and carvings in the same places, the same size, the same salmon (its colours, spots, jaw, scars). Only the water and the salmon change. Left: calm water, only the salmon's dark back and dorsal fin breaking the surface in the middle, a soft V of ripples. Middle: the salmon leaping clear out of the water, its whole body in a high arc above the middle of the pond, drops of water falling from it, rings on the water under it. Right: the moment after, the salmon gone under, a burst of white spray and wide rings in the middle of the pond. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no magic, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: nothing outside each pond's edge, no cast shadow, no other object.",
+        "prompt": "Image 1 shows the same salmon at four ages. Paint four small natural ponds for an isometric village, from left to right, same order, well apart in one row with clear magenta between them, each seen from above at the game's isometric camera, about thirty degrees down, an irregular oval of dark clear water wider than tall. In each pond the salmon of image 1, keeping its silver and dark spotted colours, breaks the surface in the middle in a calm arc, its head and the front half of its body out of the water, a ring of ripples and a few white splashes round it. Left: the smallest pond, a plain ring of mossy grey stones, a young salmon. Second: a little larger, mossy stones and a few reeds, the adult salmon. Third: larger again, stones, reeds and a flat stone slab at its edge, an old salmon with a darker hooked jaw and faded spots. Fourth: the largest, an old carved stone kerb round the water, reeds and water lilies, the legendary salmon, the largest, a hooked jaw and old scars. A legendary guardian's pond, not a garden ornament. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no magic, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: nothing outside each pond's edge, no cast shadow, no other object.",
         "tokens": {
-          "input_tokens": 2447,
+          "input_tokens": 3006,
           "input_tokens_details": {
-            "image_tokens": 2048,
-            "text_tokens": 399
+            "image_tokens": 2560,
+            "text_tokens": 446
           },
           "output_tokens": 1372,
           "output_tokens_details": {
             "image_tokens": 1372,
             "text_tokens": 0
           },
-          "total_tokens": 3819
+          "total_tokens": 4378
         },
-        "cost": 0.0596
+        "cost": 0.0639
+      },
+      {
+        "file": "~/.cache/bati-art-loop/iso/gardien/out/anim_salmon_adult_leap1_a.png",
+        "sha256": "5f98cc065e7d2a12",
+        "session": "gardien-wow-9",
+        "prompt": "Image 1 is an animation strip for a game: 3 frames side by side of one salmon in its pond, a legendary guardian, each frame in its own equal column. Repaint the strip as the frames of one smooth animation of this same individual: exactly its coat colours, markings, face, build, size, age, grey hairs, scars, and every cord, charm, collar, crest shield, mantle, flower and bird image 1 has (and nothing it lacks), the same ink outline and brush finish, the same light from the upper left. Every figure stays in its own column, at the same place and the same scale as in image 1, its feet on the same ground line. The pond's stones, kerb, reeds, lilies, slabs and anything on its edge stay exactly as in image 1; only the water and the salmon change. Frame 1 (left): calm water, a soft V of ripples where the salmon swims under the surface, no fish visible. Frame 2: the salmon's dark back and dorsal fin breaking the surface in the middle, a ring of ripples. Frame 3: the salmon bursting up out of the water, head and half its body out, drops flying. Calm and proud, not cute, not a cartoon, no motion lines. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: nothing outside each pond's edge, no cast shadow, no other object.",
+        "tokens": {
+          "input_tokens": 2938,
+          "input_tokens_details": {
+            "image_tokens": 2464,
+            "text_tokens": 474
+          },
+          "output_tokens": 1054,
+          "output_tokens_details": {
+            "image_tokens": 1054,
+            "text_tokens": 0
+          },
+          "total_tokens": 3992
+        },
+        "cost": 0.0538
+      },
+      {
+        "file": "~/.cache/bati-art-loop/iso/gardien/out/anim_salmon_adult_leap2_a.png",
+        "sha256": "d05e6476dd12faf5",
+        "session": "gardien-wow-10",
+        "prompt": "Image 1 is an animation strip for a game: 3 frames side by side of one salmon in its pond, a legendary guardian, each frame in its own equal column. Repaint the strip as the frames of one smooth animation of this same individual: exactly its coat colours, markings, face, build, size, age, grey hairs, scars, and every cord, charm, collar, crest shield, mantle, flower and bird image 1 has (and nothing it lacks), the same ink outline and brush finish, the same light from the upper left. Every figure stays in its own column, at the same place and the same scale as in image 1, its feet on the same ground line. The pond's stones, kerb, reeds, lilies, slabs and anything on its edge stay exactly as in image 1; only the water and the salmon change. Frame 1 (left): the salmon leaping clear of the water in a high arc above the middle of the pond, drops falling from it. Frame 2: the salmon diving back in head first, a burst of white spray. Frame 3: the salmon gone under, wide rings spreading on the water, a few drops settling. Calm and proud, not cute, not a cartoon, no motion lines. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: nothing outside each pond's edge, no cast shadow, no other object.",
+        "tokens": {
+          "input_tokens": 2932,
+          "input_tokens_details": {
+            "image_tokens": 2464,
+            "text_tokens": 468
+          },
+          "output_tokens": 1054,
+          "output_tokens_details": {
+            "image_tokens": 1054,
+            "text_tokens": 0
+          },
+          "total_tokens": 3986
+        },
+        "cost": 0.0537
       }
     ],
-    "cost": 0.0596,
+    "cost": 0.1714,
     "date": "2026-12-02",
     "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0"
   },
@@ -7616,30 +7702,72 @@
     "model": "gpt-image-2.6-sunburst (OpenAI Images API), quality high, complexity medium",
     "provider": "OpenAI Images API",
     "derived_from": [
-      "~/.cache/bati-art-loop/iso/gardien/out/salmon_legendary_leap_a.png",
+      "~/.cache/bati-art-loop/iso/gardien/out/wow_salmon_legendary_a_a.png",
+      "~/.cache/bati-art-loop/iso/gardien/out/anim_salmon_legendary_leap1_a.png",
+      "~/.cache/bati-art-loop/iso/gardien/out/anim_salmon_legendary_leap2_a.png",
       "assets/images/village/iso/creatures/guardian_salmon_legendary.webp"
     ],
-    "how": "Guardian lot (~/.cache/bati-art-loop/iso/gardien: paint5.py, sheet3.py salmon, lot2.py): one edit painting the stage's pond three times (the salmon's back breaking the surface, the leap, the splash) from the four-ages pond as image 1 and the style sheet as image 2; the three panels cut by column runs, scaled alike, aligned on the bottom rim. The leap and splash frames are the calm frame with only the water's interior (lily pads and reeds kept) and the fish above the rim taken from their own panel, so the pond never moves between frames. WebP q90 with alpha (PIL, method 6). Night: scripts/iso/famille_jour.nuit with no lights, as cat_bande.nuit.webp.",
+    "how": "Guardian wow lot (~/.cache/bati-art-loop/iso/gardien: wow2.py repaints one figure per edit from the adult pose (identity) and, for poses b and c, the stage's new pose a (regalia); strip3.py paints each animation as one strip edit of the pose tiled 3 or 4 times; take.py, build3.py, lot3.py). A strip's cells are registered on the planted feet; an idle pastes only what changed on cell 0, so the rest of the body is pixel-identical between frames. One canvas, one feet anchor, one contact shadow per pose. The model's own alpha snapped, magenta un-mixed from half-transparent paint. Played on twos at 6 fps with holds (life poses' frames). WebP q88 with alpha. Night: scripts/iso/famille_jour.nuit with no lights, as cat_bande.nuit.webp.",
     "edits": [
       {
-        "file": "~/.cache/bati-art-loop/iso/gardien/out/salmon_legendary_leap_a.png",
-        "sha256": "81ce52c96b7a013b",
-        "session": "gardien-lot",
-        "prompt": "Image 1 shows a small pond of an isometric village game, the home of a legendary salmon. Paint this very same pond three times in a row, well apart, with clear magenta between them: each copy identical to image 1, the same oval of water, the same stones, reeds, slabs and carvings in the same places, the same size, the same salmon (its colours, spots, jaw, scars). Only the water and the salmon change. Left: calm water, only the salmon's dark back and dorsal fin breaking the surface in the middle, a soft V of ripples. Middle: the salmon leaping clear out of the water, its whole body in a high arc above the middle of the pond, drops of water falling from it, rings on the water under it. Right: the moment after, the salmon gone under, a burst of white spray and wide rings in the middle of the pond. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no magic, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: nothing outside each pond's edge, no cast shadow, no other object.",
+        "file": "~/.cache/bati-art-loop/iso/gardien/out/wow_salmon_legendary_a_a.png",
+        "sha256": "e4df40082f5c2c8d",
+        "session": "gardien-wow-9",
+        "prompt": "Image 1 shows the small pond of a legendary salmon, the guardian of an isometric village game, its salmon breaking the surface in the middle. Paint the same pond again as the pond of a legend, larger: an old carved stone kerb round the water, worked with knots and a small crest shield, and three tall weathered standing stones carved with faded crimson and gold bands rising behind it; water lilies in flower, reeds, moss and small wild flowers springing at the kerb; a kingfisher perched on the kerb; the salmon the largest, a great hooked jaw, silver and dark spotted, old scars, breaking the surface. Seen from above at the game's isometric camera, about thirty degrees down, an oval wider than tall, the same place, one pond only. Nothing glows: no light, no aura, no sparkle; the magic is in its age and majesty. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: nothing outside the pond's own edge, no cast shadow, no other object.",
         "tokens": {
-          "input_tokens": 2447,
+          "input_tokens": 2945,
           "input_tokens_details": {
-            "image_tokens": 2048,
-            "text_tokens": 399
+            "image_tokens": 2560,
+            "text_tokens": 385
           },
           "output_tokens": 1372,
           "output_tokens_details": {
             "image_tokens": 1372,
             "text_tokens": 0
           },
-          "total_tokens": 3819
+          "total_tokens": 4317
         },
-        "cost": 0.0596
+        "cost": 0.0636
+      },
+      {
+        "file": "~/.cache/bati-art-loop/iso/gardien/out/anim_salmon_legendary_leap1_a.png",
+        "sha256": "e672d4a8a63f720d",
+        "session": "gardien-wow-9",
+        "prompt": "Image 1 is an animation strip for a game: 3 frames side by side of one salmon in its pond, a legendary guardian, each frame in its own equal column. Repaint the strip as the frames of one smooth animation of this same individual: exactly its coat colours, markings, face, build, size, age, grey hairs, scars, and every cord, charm, collar, crest shield, mantle, flower and bird image 1 has (and nothing it lacks), the same ink outline and brush finish, the same light from the upper left. Every figure stays in its own column, at the same place and the same scale as in image 1, its feet on the same ground line. The pond's stones, kerb, reeds, lilies, slabs and anything on its edge stay exactly as in image 1; only the water and the salmon change. Frame 1 (left): calm water, a soft V of ripples where the salmon swims under the surface, no fish visible. Frame 2: the salmon's dark back and dorsal fin breaking the surface in the middle, a ring of ripples. Frame 3: the salmon bursting up out of the water, head and half its body out, drops flying. Calm and proud, not cute, not a cartoon, no motion lines. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: nothing outside each pond's edge, no cast shadow, no other object.",
+        "tokens": {
+          "input_tokens": 2938,
+          "input_tokens_details": {
+            "image_tokens": 2464,
+            "text_tokens": 474
+          },
+          "output_tokens": 1054,
+          "output_tokens_details": {
+            "image_tokens": 1054,
+            "text_tokens": 0
+          },
+          "total_tokens": 3992
+        },
+        "cost": 0.0538
+      },
+      {
+        "file": "~/.cache/bati-art-loop/iso/gardien/out/anim_salmon_legendary_leap2_a.png",
+        "sha256": "94bbd9db44c353c8",
+        "session": "gardien-wow-10",
+        "prompt": "Image 1 is an animation strip for a game: 3 frames side by side of one salmon in its pond, a legendary guardian, each frame in its own equal column. Repaint the strip as the frames of one smooth animation of this same individual: exactly its coat colours, markings, face, build, size, age, grey hairs, scars, and every cord, charm, collar, crest shield, mantle, flower and bird image 1 has (and nothing it lacks), the same ink outline and brush finish, the same light from the upper left. Every figure stays in its own column, at the same place and the same scale as in image 1, its feet on the same ground line. The pond's stones, kerb, reeds, lilies, slabs and anything on its edge stay exactly as in image 1; only the water and the salmon change. Frame 1 (left): the salmon leaping clear of the water in a high arc above the middle of the pond, drops falling from it. Frame 2: the salmon diving back in head first, a burst of white spray. Frame 3: the salmon gone under, wide rings spreading on the water, a few drops settling. Calm and proud, not cute, not a cartoon, no motion lines. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: nothing outside each pond's edge, no cast shadow, no other object.",
+        "tokens": {
+          "input_tokens": 2932,
+          "input_tokens_details": {
+            "image_tokens": 2464,
+            "text_tokens": 468
+          },
+          "output_tokens": 1054,
+          "output_tokens_details": {
+            "image_tokens": 1054,
+            "text_tokens": 0
+          },
+          "total_tokens": 3986
+        },
+        "cost": 0.0537
       }
     ],
     "cost": 0,
@@ -7649,31 +7777,75 @@
   "assets/images/village/iso/creatures/guardian_salmon_legendary.webp": {
     "model": "gpt-image-2.6-sunburst (OpenAI Images API), quality high, complexity medium",
     "provider": "OpenAI Images API",
-    "derived_from": ["~/.cache/bati-art-loop/iso/gardien/out/salmon_legendary_leap_a.png"],
-    "how": "Guardian lot (~/.cache/bati-art-loop/iso/gardien: paint5.py, sheet3.py salmon, lot2.py): one edit painting the stage's pond three times (the salmon's back breaking the surface, the leap, the splash) from the four-ages pond as image 1 and the style sheet as image 2; the three panels cut by column runs, scaled alike, aligned on the bottom rim. The leap and splash frames are the calm frame with only the water's interior (lily pads and reeds kept) and the fish above the rim taken from their own panel, so the pond never moves between frames. WebP q90 with alpha (PIL, method 6).",
+    "derived_from": [
+      "~/.cache/bati-art-loop/iso/gardien/out/wow_salmon_legendary_a_a.png",
+      "~/.cache/bati-art-loop/iso/gardien/out/anim_salmon_legendary_leap1_a.png",
+      "~/.cache/bati-art-loop/iso/gardien/out/anim_salmon_legendary_leap2_a.png"
+    ],
+    "how": "Guardian wow lot (~/.cache/bati-art-loop/iso/gardien: wow2.py repaints one figure per edit from the adult pose (identity) and, for poses b and c, the stage's new pose a (regalia); strip3.py paints each animation as one strip edit of the pose tiled 3 or 4 times; take.py, build3.py, lot3.py). A strip's cells are registered on the planted feet; an idle pastes only what changed on cell 0, so the rest of the body is pixel-identical between frames. One canvas, one feet anchor, one contact shadow per pose. The model's own alpha snapped, magenta un-mixed from half-transparent paint. Played on twos at 6 fps with holds (life poses' frames). WebP q88 with alpha.",
     "edits": [
       {
-        "file": "~/.cache/bati-art-loop/iso/gardien/out/salmon_legendary_leap_a.png",
-        "sha256": "81ce52c96b7a013b",
-        "session": "gardien-lot",
-        "prompt": "Image 1 shows a small pond of an isometric village game, the home of a legendary salmon. Paint this very same pond three times in a row, well apart, with clear magenta between them: each copy identical to image 1, the same oval of water, the same stones, reeds, slabs and carvings in the same places, the same size, the same salmon (its colours, spots, jaw, scars). Only the water and the salmon change. Left: calm water, only the salmon's dark back and dorsal fin breaking the surface in the middle, a soft V of ripples. Middle: the salmon leaping clear out of the water, its whole body in a high arc above the middle of the pond, drops of water falling from it, rings on the water under it. Right: the moment after, the salmon gone under, a burst of white spray and wide rings in the middle of the pond. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no magic, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: nothing outside each pond's edge, no cast shadow, no other object.",
+        "file": "~/.cache/bati-art-loop/iso/gardien/out/wow_salmon_legendary_a_a.png",
+        "sha256": "e4df40082f5c2c8d",
+        "session": "gardien-wow-9",
+        "prompt": "Image 1 shows the small pond of a legendary salmon, the guardian of an isometric village game, its salmon breaking the surface in the middle. Paint the same pond again as the pond of a legend, larger: an old carved stone kerb round the water, worked with knots and a small crest shield, and three tall weathered standing stones carved with faded crimson and gold bands rising behind it; water lilies in flower, reeds, moss and small wild flowers springing at the kerb; a kingfisher perched on the kerb; the salmon the largest, a great hooked jaw, silver and dark spotted, old scars, breaking the surface. Seen from above at the game's isometric camera, about thirty degrees down, an oval wider than tall, the same place, one pond only. Nothing glows: no light, no aura, no sparkle; the magic is in its age and majesty. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: nothing outside the pond's own edge, no cast shadow, no other object.",
         "tokens": {
-          "input_tokens": 2447,
+          "input_tokens": 2945,
           "input_tokens_details": {
-            "image_tokens": 2048,
-            "text_tokens": 399
+            "image_tokens": 2560,
+            "text_tokens": 385
           },
           "output_tokens": 1372,
           "output_tokens_details": {
             "image_tokens": 1372,
             "text_tokens": 0
           },
-          "total_tokens": 3819
+          "total_tokens": 4317
         },
-        "cost": 0.0596
+        "cost": 0.0636
+      },
+      {
+        "file": "~/.cache/bati-art-loop/iso/gardien/out/anim_salmon_legendary_leap1_a.png",
+        "sha256": "e672d4a8a63f720d",
+        "session": "gardien-wow-9",
+        "prompt": "Image 1 is an animation strip for a game: 3 frames side by side of one salmon in its pond, a legendary guardian, each frame in its own equal column. Repaint the strip as the frames of one smooth animation of this same individual: exactly its coat colours, markings, face, build, size, age, grey hairs, scars, and every cord, charm, collar, crest shield, mantle, flower and bird image 1 has (and nothing it lacks), the same ink outline and brush finish, the same light from the upper left. Every figure stays in its own column, at the same place and the same scale as in image 1, its feet on the same ground line. The pond's stones, kerb, reeds, lilies, slabs and anything on its edge stay exactly as in image 1; only the water and the salmon change. Frame 1 (left): calm water, a soft V of ripples where the salmon swims under the surface, no fish visible. Frame 2: the salmon's dark back and dorsal fin breaking the surface in the middle, a ring of ripples. Frame 3: the salmon bursting up out of the water, head and half its body out, drops flying. Calm and proud, not cute, not a cartoon, no motion lines. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: nothing outside each pond's edge, no cast shadow, no other object.",
+        "tokens": {
+          "input_tokens": 2938,
+          "input_tokens_details": {
+            "image_tokens": 2464,
+            "text_tokens": 474
+          },
+          "output_tokens": 1054,
+          "output_tokens_details": {
+            "image_tokens": 1054,
+            "text_tokens": 0
+          },
+          "total_tokens": 3992
+        },
+        "cost": 0.0538
+      },
+      {
+        "file": "~/.cache/bati-art-loop/iso/gardien/out/anim_salmon_legendary_leap2_a.png",
+        "sha256": "94bbd9db44c353c8",
+        "session": "gardien-wow-10",
+        "prompt": "Image 1 is an animation strip for a game: 3 frames side by side of one salmon in its pond, a legendary guardian, each frame in its own equal column. Repaint the strip as the frames of one smooth animation of this same individual: exactly its coat colours, markings, face, build, size, age, grey hairs, scars, and every cord, charm, collar, crest shield, mantle, flower and bird image 1 has (and nothing it lacks), the same ink outline and brush finish, the same light from the upper left. Every figure stays in its own column, at the same place and the same scale as in image 1, its feet on the same ground line. The pond's stones, kerb, reeds, lilies, slabs and anything on its edge stay exactly as in image 1; only the water and the salmon change. Frame 1 (left): the salmon leaping clear of the water in a high arc above the middle of the pond, drops falling from it. Frame 2: the salmon diving back in head first, a burst of white spray. Frame 3: the salmon gone under, wide rings spreading on the water, a few drops settling. Calm and proud, not cute, not a cartoon, no motion lines. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: nothing outside each pond's edge, no cast shadow, no other object.",
+        "tokens": {
+          "input_tokens": 2932,
+          "input_tokens_details": {
+            "image_tokens": 2464,
+            "text_tokens": 468
+          },
+          "output_tokens": 1054,
+          "output_tokens_details": {
+            "image_tokens": 1054,
+            "text_tokens": 0
+          },
+          "total_tokens": 3986
+        },
+        "cost": 0.0537
       }
     ],
-    "cost": 0.0596,
+    "cost": 0.1711,
     "date": "2026-12-02",
     "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0"
   },
@@ -7681,30 +7853,72 @@
     "model": "gpt-image-2.6-sunburst (OpenAI Images API), quality high, complexity medium",
     "provider": "OpenAI Images API",
     "derived_from": [
-      "~/.cache/bati-art-loop/iso/gardien/out/salmon_venerable_leap_a.png",
+      "~/.cache/bati-art-loop/iso/gardien/out/wow_salmon_venerable_a_a.png",
+      "~/.cache/bati-art-loop/iso/gardien/out/anim_salmon_venerable_leap1_a.png",
+      "~/.cache/bati-art-loop/iso/gardien/out/anim_salmon_venerable_leap2_a.png",
       "assets/images/village/iso/creatures/guardian_salmon_venerable.webp"
     ],
-    "how": "Guardian lot (~/.cache/bati-art-loop/iso/gardien: paint5.py, sheet3.py salmon, lot2.py): one edit painting the stage's pond three times (the salmon's back breaking the surface, the leap, the splash) from the four-ages pond as image 1 and the style sheet as image 2; the three panels cut by column runs, scaled alike, aligned on the bottom rim. The leap and splash frames are the calm frame with only the water's interior (lily pads and reeds kept) and the fish above the rim taken from their own panel, so the pond never moves between frames. WebP q90 with alpha (PIL, method 6). Night: scripts/iso/famille_jour.nuit with no lights, as cat_bande.nuit.webp.",
+    "how": "Guardian wow lot (~/.cache/bati-art-loop/iso/gardien: wow2.py repaints one figure per edit from the adult pose (identity) and, for poses b and c, the stage's new pose a (regalia); strip3.py paints each animation as one strip edit of the pose tiled 3 or 4 times; take.py, build3.py, lot3.py). A strip's cells are registered on the planted feet; an idle pastes only what changed on cell 0, so the rest of the body is pixel-identical between frames. One canvas, one feet anchor, one contact shadow per pose. The model's own alpha snapped, magenta un-mixed from half-transparent paint. Played on twos at 6 fps with holds (life poses' frames). WebP q88 with alpha. Night: scripts/iso/famille_jour.nuit with no lights, as cat_bande.nuit.webp.",
     "edits": [
       {
-        "file": "~/.cache/bati-art-loop/iso/gardien/out/salmon_venerable_leap_a.png",
-        "sha256": "b519356bbe3b44db",
-        "session": "gardien-lot",
-        "prompt": "Image 1 shows a small pond of an isometric village game, the home of a legendary salmon. Paint this very same pond three times in a row, well apart, with clear magenta between them: each copy identical to image 1, the same oval of water, the same stones, reeds, slabs and carvings in the same places, the same size, the same salmon (its colours, spots, jaw, scars). Only the water and the salmon change. Left: calm water, only the salmon's dark back and dorsal fin breaking the surface in the middle, a soft V of ripples. Middle: the salmon leaping clear out of the water, its whole body in a high arc above the middle of the pond, drops of water falling from it, rings on the water under it. Right: the moment after, the salmon gone under, a burst of white spray and wide rings in the middle of the pond. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no magic, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: nothing outside each pond's edge, no cast shadow, no other object.",
+        "file": "~/.cache/bati-art-loop/iso/gardien/out/wow_salmon_venerable_a_a.png",
+        "sha256": "f95883152942843d",
+        "session": "gardien-wow-9",
+        "prompt": "Image 1 shows the small pond of a legendary salmon, the guardian of an isometric village game, its salmon breaking the surface in the middle. Paint the same pond again as an older, larger pond: the same water and the same salmon grown old, a darker hooked jaw, faded spots, old scars; weathered river stones round it, thick reeds and rushes grown at its edges, a flat mossy stone slab, a few water lilies; a storied pond the village has kept for years. Seen from above at the game's isometric camera, about thirty degrees down, an oval wider than tall, the same place, one pond only. Nothing glows: no light, no aura, no sparkle; the magic is in its age and majesty. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: nothing outside the pond's own edge, no cast shadow, no other object.",
         "tokens": {
-          "input_tokens": 2447,
+          "input_tokens": 2916,
           "input_tokens_details": {
-            "image_tokens": 2048,
-            "text_tokens": 399
+            "image_tokens": 2560,
+            "text_tokens": 356
           },
           "output_tokens": 1372,
           "output_tokens_details": {
             "image_tokens": 1372,
             "text_tokens": 0
           },
-          "total_tokens": 3819
+          "total_tokens": 4288
         },
-        "cost": 0.0596
+        "cost": 0.0635
+      },
+      {
+        "file": "~/.cache/bati-art-loop/iso/gardien/out/anim_salmon_venerable_leap1_a.png",
+        "sha256": "e80fc9757524a7dc",
+        "session": "gardien-wow-9",
+        "prompt": "Image 1 is an animation strip for a game: 3 frames side by side of one salmon in its pond, a legendary guardian, each frame in its own equal column. Repaint the strip as the frames of one smooth animation of this same individual: exactly its coat colours, markings, face, build, size, age, grey hairs, scars, and every cord, charm, collar, crest shield, mantle, flower and bird image 1 has (and nothing it lacks), the same ink outline and brush finish, the same light from the upper left. Every figure stays in its own column, at the same place and the same scale as in image 1, its feet on the same ground line. The pond's stones, kerb, reeds, lilies, slabs and anything on its edge stay exactly as in image 1; only the water and the salmon change. Frame 1 (left): calm water, a soft V of ripples where the salmon swims under the surface, no fish visible. Frame 2: the salmon's dark back and dorsal fin breaking the surface in the middle, a ring of ripples. Frame 3: the salmon bursting up out of the water, head and half its body out, drops flying. Calm and proud, not cute, not a cartoon, no motion lines. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: nothing outside each pond's edge, no cast shadow, no other object.",
+        "tokens": {
+          "input_tokens": 2938,
+          "input_tokens_details": {
+            "image_tokens": 2464,
+            "text_tokens": 474
+          },
+          "output_tokens": 1054,
+          "output_tokens_details": {
+            "image_tokens": 1054,
+            "text_tokens": 0
+          },
+          "total_tokens": 3992
+        },
+        "cost": 0.0538
+      },
+      {
+        "file": "~/.cache/bati-art-loop/iso/gardien/out/anim_salmon_venerable_leap2_a.png",
+        "sha256": "c7d940e2a47e858d",
+        "session": "gardien-wow-10",
+        "prompt": "Image 1 is an animation strip for a game: 3 frames side by side of one salmon in its pond, a legendary guardian, each frame in its own equal column. Repaint the strip as the frames of one smooth animation of this same individual: exactly its coat colours, markings, face, build, size, age, grey hairs, scars, and every cord, charm, collar, crest shield, mantle, flower and bird image 1 has (and nothing it lacks), the same ink outline and brush finish, the same light from the upper left. Every figure stays in its own column, at the same place and the same scale as in image 1, its feet on the same ground line. The pond's stones, kerb, reeds, lilies, slabs and anything on its edge stay exactly as in image 1; only the water and the salmon change. Frame 1 (left): the salmon leaping clear of the water in a high arc above the middle of the pond, drops falling from it. Frame 2: the salmon diving back in head first, a burst of white spray. Frame 3: the salmon gone under, wide rings spreading on the water, a few drops settling. Calm and proud, not cute, not a cartoon, no motion lines. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: nothing outside each pond's edge, no cast shadow, no other object.",
+        "tokens": {
+          "input_tokens": 2932,
+          "input_tokens_details": {
+            "image_tokens": 2464,
+            "text_tokens": 468
+          },
+          "output_tokens": 1054,
+          "output_tokens_details": {
+            "image_tokens": 1054,
+            "text_tokens": 0
+          },
+          "total_tokens": 3986
+        },
+        "cost": 0.0537
       }
     ],
     "cost": 0,
@@ -7714,31 +7928,75 @@
   "assets/images/village/iso/creatures/guardian_salmon_venerable.webp": {
     "model": "gpt-image-2.6-sunburst (OpenAI Images API), quality high, complexity medium",
     "provider": "OpenAI Images API",
-    "derived_from": ["~/.cache/bati-art-loop/iso/gardien/out/salmon_venerable_leap_a.png"],
-    "how": "Guardian lot (~/.cache/bati-art-loop/iso/gardien: paint5.py, sheet3.py salmon, lot2.py): one edit painting the stage's pond three times (the salmon's back breaking the surface, the leap, the splash) from the four-ages pond as image 1 and the style sheet as image 2; the three panels cut by column runs, scaled alike, aligned on the bottom rim. The leap and splash frames are the calm frame with only the water's interior (lily pads and reeds kept) and the fish above the rim taken from their own panel, so the pond never moves between frames. WebP q90 with alpha (PIL, method 6).",
+    "derived_from": [
+      "~/.cache/bati-art-loop/iso/gardien/out/wow_salmon_venerable_a_a.png",
+      "~/.cache/bati-art-loop/iso/gardien/out/anim_salmon_venerable_leap1_a.png",
+      "~/.cache/bati-art-loop/iso/gardien/out/anim_salmon_venerable_leap2_a.png"
+    ],
+    "how": "Guardian wow lot (~/.cache/bati-art-loop/iso/gardien: wow2.py repaints one figure per edit from the adult pose (identity) and, for poses b and c, the stage's new pose a (regalia); strip3.py paints each animation as one strip edit of the pose tiled 3 or 4 times; take.py, build3.py, lot3.py). A strip's cells are registered on the planted feet; an idle pastes only what changed on cell 0, so the rest of the body is pixel-identical between frames. One canvas, one feet anchor, one contact shadow per pose. The model's own alpha snapped, magenta un-mixed from half-transparent paint. Played on twos at 6 fps with holds (life poses' frames). WebP q88 with alpha.",
     "edits": [
       {
-        "file": "~/.cache/bati-art-loop/iso/gardien/out/salmon_venerable_leap_a.png",
-        "sha256": "b519356bbe3b44db",
-        "session": "gardien-lot",
-        "prompt": "Image 1 shows a small pond of an isometric village game, the home of a legendary salmon. Paint this very same pond three times in a row, well apart, with clear magenta between them: each copy identical to image 1, the same oval of water, the same stones, reeds, slabs and carvings in the same places, the same size, the same salmon (its colours, spots, jaw, scars). Only the water and the salmon change. Left: calm water, only the salmon's dark back and dorsal fin breaking the surface in the middle, a soft V of ripples. Middle: the salmon leaping clear out of the water, its whole body in a high arc above the middle of the pond, drops of water falling from it, rings on the water under it. Right: the moment after, the salmon gone under, a burst of white spray and wide rings in the middle of the pond. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no magic, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: nothing outside each pond's edge, no cast shadow, no other object.",
+        "file": "~/.cache/bati-art-loop/iso/gardien/out/wow_salmon_venerable_a_a.png",
+        "sha256": "f95883152942843d",
+        "session": "gardien-wow-9",
+        "prompt": "Image 1 shows the small pond of a legendary salmon, the guardian of an isometric village game, its salmon breaking the surface in the middle. Paint the same pond again as an older, larger pond: the same water and the same salmon grown old, a darker hooked jaw, faded spots, old scars; weathered river stones round it, thick reeds and rushes grown at its edges, a flat mossy stone slab, a few water lilies; a storied pond the village has kept for years. Seen from above at the game's isometric camera, about thirty degrees down, an oval wider than tall, the same place, one pond only. Nothing glows: no light, no aura, no sparkle; the magic is in its age and majesty. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: nothing outside the pond's own edge, no cast shadow, no other object.",
         "tokens": {
-          "input_tokens": 2447,
+          "input_tokens": 2916,
           "input_tokens_details": {
-            "image_tokens": 2048,
-            "text_tokens": 399
+            "image_tokens": 2560,
+            "text_tokens": 356
           },
           "output_tokens": 1372,
           "output_tokens_details": {
             "image_tokens": 1372,
             "text_tokens": 0
           },
-          "total_tokens": 3819
+          "total_tokens": 4288
         },
-        "cost": 0.0596
+        "cost": 0.0635
+      },
+      {
+        "file": "~/.cache/bati-art-loop/iso/gardien/out/anim_salmon_venerable_leap1_a.png",
+        "sha256": "e80fc9757524a7dc",
+        "session": "gardien-wow-9",
+        "prompt": "Image 1 is an animation strip for a game: 3 frames side by side of one salmon in its pond, a legendary guardian, each frame in its own equal column. Repaint the strip as the frames of one smooth animation of this same individual: exactly its coat colours, markings, face, build, size, age, grey hairs, scars, and every cord, charm, collar, crest shield, mantle, flower and bird image 1 has (and nothing it lacks), the same ink outline and brush finish, the same light from the upper left. Every figure stays in its own column, at the same place and the same scale as in image 1, its feet on the same ground line. The pond's stones, kerb, reeds, lilies, slabs and anything on its edge stay exactly as in image 1; only the water and the salmon change. Frame 1 (left): calm water, a soft V of ripples where the salmon swims under the surface, no fish visible. Frame 2: the salmon's dark back and dorsal fin breaking the surface in the middle, a ring of ripples. Frame 3: the salmon bursting up out of the water, head and half its body out, drops flying. Calm and proud, not cute, not a cartoon, no motion lines. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: nothing outside each pond's edge, no cast shadow, no other object.",
+        "tokens": {
+          "input_tokens": 2938,
+          "input_tokens_details": {
+            "image_tokens": 2464,
+            "text_tokens": 474
+          },
+          "output_tokens": 1054,
+          "output_tokens_details": {
+            "image_tokens": 1054,
+            "text_tokens": 0
+          },
+          "total_tokens": 3992
+        },
+        "cost": 0.0538
+      },
+      {
+        "file": "~/.cache/bati-art-loop/iso/gardien/out/anim_salmon_venerable_leap2_a.png",
+        "sha256": "c7d940e2a47e858d",
+        "session": "gardien-wow-10",
+        "prompt": "Image 1 is an animation strip for a game: 3 frames side by side of one salmon in its pond, a legendary guardian, each frame in its own equal column. Repaint the strip as the frames of one smooth animation of this same individual: exactly its coat colours, markings, face, build, size, age, grey hairs, scars, and every cord, charm, collar, crest shield, mantle, flower and bird image 1 has (and nothing it lacks), the same ink outline and brush finish, the same light from the upper left. Every figure stays in its own column, at the same place and the same scale as in image 1, its feet on the same ground line. The pond's stones, kerb, reeds, lilies, slabs and anything on its edge stay exactly as in image 1; only the water and the salmon change. Frame 1 (left): the salmon leaping clear of the water in a high arc above the middle of the pond, drops falling from it. Frame 2: the salmon diving back in head first, a burst of white spray. Frame 3: the salmon gone under, wide rings spreading on the water, a few drops settling. Calm and proud, not cute, not a cartoon, no motion lines. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: nothing outside each pond's edge, no cast shadow, no other object.",
+        "tokens": {
+          "input_tokens": 2932,
+          "input_tokens_details": {
+            "image_tokens": 2464,
+            "text_tokens": 468
+          },
+          "output_tokens": 1054,
+          "output_tokens_details": {
+            "image_tokens": 1054,
+            "text_tokens": 0
+          },
+          "total_tokens": 3986
+        },
+        "cost": 0.0537
       }
     ],
-    "cost": 0.0596,
+    "cost": 0.171,
     "date": "2026-12-02",
     "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0"
   },
@@ -7746,30 +8004,72 @@
     "model": "gpt-image-2.6-sunburst (OpenAI Images API), quality high, complexity medium",
     "provider": "OpenAI Images API",
     "derived_from": [
-      "~/.cache/bati-art-loop/iso/gardien/out/salmon_young_leap_a.png",
+      "~/.cache/bati-art-loop/iso/gardien/out/salmon4_a.png",
+      "~/.cache/bati-art-loop/iso/gardien/out/anim_salmon_young_leap1_a.png",
+      "~/.cache/bati-art-loop/iso/gardien/out/anim_salmon_young_leap2_a.png",
       "assets/images/village/iso/creatures/guardian_salmon_young.webp"
     ],
-    "how": "Guardian lot (~/.cache/bati-art-loop/iso/gardien: paint5.py, sheet3.py salmon, lot2.py): one edit painting the stage's pond three times (the salmon's back breaking the surface, the leap, the splash) from the four-ages pond as image 1 and the style sheet as image 2; the three panels cut by column runs, scaled alike, aligned on the bottom rim. The leap and splash frames are the calm frame with only the water's interior (lily pads and reeds kept) and the fish above the rim taken from their own panel, so the pond never moves between frames. WebP q90 with alpha (PIL, method 6). Night: scripts/iso/famille_jour.nuit with no lights, as cat_bande.nuit.webp.",
+    "how": "Guardian wow lot (~/.cache/bati-art-loop/iso/gardien: wow2.py repaints one figure per edit from the adult pose (identity) and, for poses b and c, the stage's new pose a (regalia); strip3.py paints each animation as one strip edit of the pose tiled 3 or 4 times; take.py, build3.py, lot3.py). A strip's cells are registered on the planted feet; an idle pastes only what changed on cell 0, so the rest of the body is pixel-identical between frames. One canvas, one feet anchor, one contact shadow per pose. The model's own alpha snapped, magenta un-mixed from half-transparent paint. Played on twos at 6 fps with holds (life poses' frames). WebP q88 with alpha. Night: scripts/iso/famille_jour.nuit with no lights, as cat_bande.nuit.webp.",
     "edits": [
       {
-        "file": "~/.cache/bati-art-loop/iso/gardien/out/salmon_young_leap_a.png",
-        "sha256": "100eed35bd4c0cad",
+        "file": "~/.cache/bati-art-loop/iso/gardien/out/salmon4_a.png",
+        "sha256": "6cd16c9e7cfed5b8",
         "session": "gardien-lot",
-        "prompt": "Image 1 shows a small pond of an isometric village game, the home of a legendary salmon. Paint this very same pond three times in a row, well apart, with clear magenta between them: each copy identical to image 1, the same oval of water, the same stones, reeds, slabs and carvings in the same places, the same size, the same salmon (its colours, spots, jaw, scars). Only the water and the salmon change. Left: calm water, only the salmon's dark back and dorsal fin breaking the surface in the middle, a soft V of ripples. Middle: the salmon leaping clear out of the water, its whole body in a high arc above the middle of the pond, drops of water falling from it, rings on the water under it. Right: the moment after, the salmon gone under, a burst of white spray and wide rings in the middle of the pond. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no magic, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: nothing outside each pond's edge, no cast shadow, no other object.",
+        "prompt": "Image 1 shows the same salmon at four ages. Paint four small natural ponds for an isometric village, from left to right, same order, well apart in one row with clear magenta between them, each seen from above at the game's isometric camera, about thirty degrees down, an irregular oval of dark clear water wider than tall. In each pond the salmon of image 1, keeping its silver and dark spotted colours, breaks the surface in the middle in a calm arc, its head and the front half of its body out of the water, a ring of ripples and a few white splashes round it. Left: the smallest pond, a plain ring of mossy grey stones, a young salmon. Second: a little larger, mossy stones and a few reeds, the adult salmon. Third: larger again, stones, reeds and a flat stone slab at its edge, an old salmon with a darker hooked jaw and faded spots. Fourth: the largest, an old carved stone kerb round the water, reeds and water lilies, the legendary salmon, the largest, a hooked jaw and old scars. A legendary guardian's pond, not a garden ornament. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no magic, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: nothing outside each pond's edge, no cast shadow, no other object.",
         "tokens": {
-          "input_tokens": 2447,
+          "input_tokens": 3006,
           "input_tokens_details": {
-            "image_tokens": 2048,
-            "text_tokens": 399
+            "image_tokens": 2560,
+            "text_tokens": 446
           },
           "output_tokens": 1372,
           "output_tokens_details": {
             "image_tokens": 1372,
             "text_tokens": 0
           },
-          "total_tokens": 3819
+          "total_tokens": 4378
         },
-        "cost": 0.0596
+        "cost": 0.0639
+      },
+      {
+        "file": "~/.cache/bati-art-loop/iso/gardien/out/anim_salmon_young_leap1_a.png",
+        "sha256": "e33100578cdd9ba0",
+        "session": "gardien-wow-9",
+        "prompt": "Image 1 is an animation strip for a game: 3 frames side by side of one salmon in its pond, a legendary guardian, each frame in its own equal column. Repaint the strip as the frames of one smooth animation of this same individual: exactly its coat colours, markings, face, build, size, age, grey hairs, scars, and every cord, charm, collar, crest shield, mantle, flower and bird image 1 has (and nothing it lacks), the same ink outline and brush finish, the same light from the upper left. Every figure stays in its own column, at the same place and the same scale as in image 1, its feet on the same ground line. The pond's stones, kerb, reeds, lilies, slabs and anything on its edge stay exactly as in image 1; only the water and the salmon change. Frame 1 (left): calm water, a soft V of ripples where the salmon swims under the surface, no fish visible. Frame 2: the salmon's dark back and dorsal fin breaking the surface in the middle, a ring of ripples. Frame 3: the salmon bursting up out of the water, head and half its body out, drops flying. Calm and proud, not cute, not a cartoon, no motion lines. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: nothing outside each pond's edge, no cast shadow, no other object.",
+        "tokens": {
+          "input_tokens": 2938,
+          "input_tokens_details": {
+            "image_tokens": 2464,
+            "text_tokens": 474
+          },
+          "output_tokens": 1054,
+          "output_tokens_details": {
+            "image_tokens": 1054,
+            "text_tokens": 0
+          },
+          "total_tokens": 3992
+        },
+        "cost": 0.0538
+      },
+      {
+        "file": "~/.cache/bati-art-loop/iso/gardien/out/anim_salmon_young_leap2_a.png",
+        "sha256": "d089677bf35798e6",
+        "session": "gardien-wow-10",
+        "prompt": "Image 1 is an animation strip for a game: 3 frames side by side of one salmon in its pond, a legendary guardian, each frame in its own equal column. Repaint the strip as the frames of one smooth animation of this same individual: exactly its coat colours, markings, face, build, size, age, grey hairs, scars, and every cord, charm, collar, crest shield, mantle, flower and bird image 1 has (and nothing it lacks), the same ink outline and brush finish, the same light from the upper left. Every figure stays in its own column, at the same place and the same scale as in image 1, its feet on the same ground line. The pond's stones, kerb, reeds, lilies, slabs and anything on its edge stay exactly as in image 1; only the water and the salmon change. Frame 1 (left): the salmon leaping clear of the water in a high arc above the middle of the pond, drops falling from it. Frame 2: the salmon diving back in head first, a burst of white spray. Frame 3: the salmon gone under, wide rings spreading on the water, a few drops settling. Calm and proud, not cute, not a cartoon, no motion lines. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: nothing outside each pond's edge, no cast shadow, no other object.",
+        "tokens": {
+          "input_tokens": 2932,
+          "input_tokens_details": {
+            "image_tokens": 2464,
+            "text_tokens": 468
+          },
+          "output_tokens": 1054,
+          "output_tokens_details": {
+            "image_tokens": 1054,
+            "text_tokens": 0
+          },
+          "total_tokens": 3986
+        },
+        "cost": 0.0537
       }
     ],
     "cost": 0,
@@ -7779,31 +8079,75 @@
   "assets/images/village/iso/creatures/guardian_salmon_young.webp": {
     "model": "gpt-image-2.6-sunburst (OpenAI Images API), quality high, complexity medium",
     "provider": "OpenAI Images API",
-    "derived_from": ["~/.cache/bati-art-loop/iso/gardien/out/salmon_young_leap_a.png"],
-    "how": "Guardian lot (~/.cache/bati-art-loop/iso/gardien: paint5.py, sheet3.py salmon, lot2.py): one edit painting the stage's pond three times (the salmon's back breaking the surface, the leap, the splash) from the four-ages pond as image 1 and the style sheet as image 2; the three panels cut by column runs, scaled alike, aligned on the bottom rim. The leap and splash frames are the calm frame with only the water's interior (lily pads and reeds kept) and the fish above the rim taken from their own panel, so the pond never moves between frames. WebP q90 with alpha (PIL, method 6).",
+    "derived_from": [
+      "~/.cache/bati-art-loop/iso/gardien/out/salmon4_a.png",
+      "~/.cache/bati-art-loop/iso/gardien/out/anim_salmon_young_leap1_a.png",
+      "~/.cache/bati-art-loop/iso/gardien/out/anim_salmon_young_leap2_a.png"
+    ],
+    "how": "Guardian wow lot (~/.cache/bati-art-loop/iso/gardien: wow2.py repaints one figure per edit from the adult pose (identity) and, for poses b and c, the stage's new pose a (regalia); strip3.py paints each animation as one strip edit of the pose tiled 3 or 4 times; take.py, build3.py, lot3.py). A strip's cells are registered on the planted feet; an idle pastes only what changed on cell 0, so the rest of the body is pixel-identical between frames. One canvas, one feet anchor, one contact shadow per pose. The model's own alpha snapped, magenta un-mixed from half-transparent paint. Played on twos at 6 fps with holds (life poses' frames). WebP q88 with alpha.",
     "edits": [
       {
-        "file": "~/.cache/bati-art-loop/iso/gardien/out/salmon_young_leap_a.png",
-        "sha256": "100eed35bd4c0cad",
+        "file": "~/.cache/bati-art-loop/iso/gardien/out/salmon4_a.png",
+        "sha256": "6cd16c9e7cfed5b8",
         "session": "gardien-lot",
-        "prompt": "Image 1 shows a small pond of an isometric village game, the home of a legendary salmon. Paint this very same pond three times in a row, well apart, with clear magenta between them: each copy identical to image 1, the same oval of water, the same stones, reeds, slabs and carvings in the same places, the same size, the same salmon (its colours, spots, jaw, scars). Only the water and the salmon change. Left: calm water, only the salmon's dark back and dorsal fin breaking the surface in the middle, a soft V of ripples. Middle: the salmon leaping clear out of the water, its whole body in a high arc above the middle of the pond, drops of water falling from it, rings on the water under it. Right: the moment after, the salmon gone under, a burst of white spray and wide rings in the middle of the pond. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no magic, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: nothing outside each pond's edge, no cast shadow, no other object.",
+        "prompt": "Image 1 shows the same salmon at four ages. Paint four small natural ponds for an isometric village, from left to right, same order, well apart in one row with clear magenta between them, each seen from above at the game's isometric camera, about thirty degrees down, an irregular oval of dark clear water wider than tall. In each pond the salmon of image 1, keeping its silver and dark spotted colours, breaks the surface in the middle in a calm arc, its head and the front half of its body out of the water, a ring of ripples and a few white splashes round it. Left: the smallest pond, a plain ring of mossy grey stones, a young salmon. Second: a little larger, mossy stones and a few reeds, the adult salmon. Third: larger again, stones, reeds and a flat stone slab at its edge, an old salmon with a darker hooked jaw and faded spots. Fourth: the largest, an old carved stone kerb round the water, reeds and water lilies, the legendary salmon, the largest, a hooked jaw and old scars. A legendary guardian's pond, not a garden ornament. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no magic, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: nothing outside each pond's edge, no cast shadow, no other object.",
         "tokens": {
-          "input_tokens": 2447,
+          "input_tokens": 3006,
           "input_tokens_details": {
-            "image_tokens": 2048,
-            "text_tokens": 399
+            "image_tokens": 2560,
+            "text_tokens": 446
           },
           "output_tokens": 1372,
           "output_tokens_details": {
             "image_tokens": 1372,
             "text_tokens": 0
           },
-          "total_tokens": 3819
+          "total_tokens": 4378
         },
-        "cost": 0.0596
+        "cost": 0.0639
+      },
+      {
+        "file": "~/.cache/bati-art-loop/iso/gardien/out/anim_salmon_young_leap1_a.png",
+        "sha256": "e33100578cdd9ba0",
+        "session": "gardien-wow-9",
+        "prompt": "Image 1 is an animation strip for a game: 3 frames side by side of one salmon in its pond, a legendary guardian, each frame in its own equal column. Repaint the strip as the frames of one smooth animation of this same individual: exactly its coat colours, markings, face, build, size, age, grey hairs, scars, and every cord, charm, collar, crest shield, mantle, flower and bird image 1 has (and nothing it lacks), the same ink outline and brush finish, the same light from the upper left. Every figure stays in its own column, at the same place and the same scale as in image 1, its feet on the same ground line. The pond's stones, kerb, reeds, lilies, slabs and anything on its edge stay exactly as in image 1; only the water and the salmon change. Frame 1 (left): calm water, a soft V of ripples where the salmon swims under the surface, no fish visible. Frame 2: the salmon's dark back and dorsal fin breaking the surface in the middle, a ring of ripples. Frame 3: the salmon bursting up out of the water, head and half its body out, drops flying. Calm and proud, not cute, not a cartoon, no motion lines. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: nothing outside each pond's edge, no cast shadow, no other object.",
+        "tokens": {
+          "input_tokens": 2938,
+          "input_tokens_details": {
+            "image_tokens": 2464,
+            "text_tokens": 474
+          },
+          "output_tokens": 1054,
+          "output_tokens_details": {
+            "image_tokens": 1054,
+            "text_tokens": 0
+          },
+          "total_tokens": 3992
+        },
+        "cost": 0.0538
+      },
+      {
+        "file": "~/.cache/bati-art-loop/iso/gardien/out/anim_salmon_young_leap2_a.png",
+        "sha256": "d089677bf35798e6",
+        "session": "gardien-wow-10",
+        "prompt": "Image 1 is an animation strip for a game: 3 frames side by side of one salmon in its pond, a legendary guardian, each frame in its own equal column. Repaint the strip as the frames of one smooth animation of this same individual: exactly its coat colours, markings, face, build, size, age, grey hairs, scars, and every cord, charm, collar, crest shield, mantle, flower and bird image 1 has (and nothing it lacks), the same ink outline and brush finish, the same light from the upper left. Every figure stays in its own column, at the same place and the same scale as in image 1, its feet on the same ground line. The pond's stones, kerb, reeds, lilies, slabs and anything on its edge stay exactly as in image 1; only the water and the salmon change. Frame 1 (left): the salmon leaping clear of the water in a high arc above the middle of the pond, drops falling from it. Frame 2: the salmon diving back in head first, a burst of white spray. Frame 3: the salmon gone under, wide rings spreading on the water, a few drops settling. Calm and proud, not cute, not a cartoon, no motion lines. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: nothing outside each pond's edge, no cast shadow, no other object.",
+        "tokens": {
+          "input_tokens": 2932,
+          "input_tokens_details": {
+            "image_tokens": 2464,
+            "text_tokens": 468
+          },
+          "output_tokens": 1054,
+          "output_tokens_details": {
+            "image_tokens": 1054,
+            "text_tokens": 0
+          },
+          "total_tokens": 3986
+        },
+        "cost": 0.0537
       }
     ],
-    "cost": 0.0596,
+    "cost": 0.1714,
     "date": "2026-12-02",
     "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0"
   },

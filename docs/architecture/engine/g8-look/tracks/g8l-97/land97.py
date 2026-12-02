@@ -40,10 +40,10 @@ FLAT = pathlib.Path.home() / ".cache/bati-art-loop/iso/g8l-50/flat"
 AREA, K = (-638, -230, 1156, 748), 2
 LEVELS = range(7, 13)
 RAMP = {7: 0.55, 8: 0.8, 9: 1.0, 10: 1.0, 11: 1.0, 12: 1.0}
-LP_DP, LP_GAIN, TEX_DP, TEX_GAIN = 28, 0.7, 6, 0.9
-GRAIN_GAIN = 0.35  # the old lawn's own grain and soft patches (below LP_DP) at this gain: calm, not plastic
+LP_DP, LP_GAIN, TEX_DP, TEX_GAIN = 28, 0.5, 6, 0.9
+GRAIN_GAIN = 0.25  # the old lawn's own grain and soft patches (below LP_DP) at this gain: calm, not plastic
 FEATHER_DP, KEEP_DP, EDGE_DP = 12, 3, (6, 18)
-YARD_DP, YARD_KEEP = 12, 0.35
+YARD_DP, YARD_KEEP = 12, 0.55
 # land px boxes (x0, y0, x1, y1) kept whole: tilled rows west, the north fields, the market strip, the two edge woods
 BOXES = [(380, 800, 900, 1060), (1120, 40, 1540, 220), (1660, 450, 1900, 670), (80, 540, 580, 840), (1920, 800, 2230, 1000)]
 PATH_BOX = (1150, 1000, 1900, 1460)  # the painted path from the square's south-east arm to the island's edge

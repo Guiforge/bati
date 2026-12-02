@@ -294,6 +294,9 @@ export function VillageScene({ iso = INTEGRATION }: { iso?: boolean } = {}) {
   const risen = new Set(growth.map((g) => g.code));
 
   const [scene, setScene] = useState<VillageSceneData | null>(null);
+  // The day the village opened with: its inhabitants and gags are drawn from it and do not re-roll at midnight while
+  // the screen stays on (the guardian's own pin is useWave's `opened`).
+  const [openedDay] = useState(() => jourDe(Date.now(), new Date().getTimezoneOffset()));
   const [feeds, setFeeds] = useState<RecentFeeds | null>(null);
   // Read with the scene, in the same focus: one answer for the whole header, so the glow is never
   // drawn for a hero whose crest has simply not arrived yet.
@@ -982,7 +985,7 @@ export function VillageScene({ iso = INTEGRATION }: { iso?: boolean } = {}) {
     // the new map's painted layers are on (G8-04); constants/isoPoc.ts ALENTOURS stays the legacy map's until G9
     layers: { paintedGround: true, paintedForest: true, paintedDecor: true },
     mode: "map",
-    day: jourDe(Date.now(), new Date().getTimezoneOffset()),
+    day: openedDay,
     // The map owns the party: it gathers on a new `session` key (reduced motion) and overwrites this.
     partyGathering: false,
   };

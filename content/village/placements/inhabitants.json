@@ -241,5 +241,6 @@
       "mirror": null
     }
   ],
-  "storyShare": 0.5
+  "storyShare": 0.5,
+  "storyMax": 3
 }

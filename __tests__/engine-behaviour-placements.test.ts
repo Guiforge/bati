@@ -793,6 +793,29 @@ describe("a pair that cannot form", () => {
     expect(gags(content).length).toBeGreaterThan(0);
   });
 
+  // owner 2026-12-02: a few gags a day, never all at once, and which ones changes with the day
+  test("storyMax: at most three story scenes a day at any level, and no gag plays every day", () => {
+    const seated = config.stories as unknown as { id: string; pose: string; seats: Cell[] }[];
+    const playing = (scene: Scene) =>
+      seated
+        .filter((s) =>
+          inhabitants(scene).some(
+            (e) => poseOf(e) === s.pose && s.seats.some((c) => cellKey(c) === cellKey(cellOf(e))),
+          ),
+        )
+        .map((s) => s.id);
+    for (const n of [5, 12]) {
+      const days = DAYS.map((day) => playing(at(content, n, day)));
+      for (const d of days) expect(d.length).toBeLessThanOrEqual(3);
+      for (const id of new Set(days.flat()))
+        expect({ n, id, days: days.filter((d) => d.includes(id)).length }).not.toEqual({
+          n,
+          id,
+          days: DAYS.length,
+        });
+    }
+  }, 300_000);
+
   test("a cover limit of zero refuses pairs whose footprint hides a figure, and none is placed hidden", () => {
     const stub = withCfg((c) => ({ ...c, cover: { ...c.cover, max: 0 } }));
     for (const n of [6, 9, 12])

@@ -15,7 +15,7 @@
     "id": "guardian_boar_young",
     "frames": 6,
     "fps": 6,
-    "anchor": [169.5, 294.0],
+    "anchor": [184.5, 262.3],
     "day": "assets/images/village/iso/creatures/guardian_boar_young.webp",
     "night": "assets/images/village/iso/creatures/guardian_boar_young.nuit.webp",
     "production": false
@@ -35,8 +35,8 @@
       "weight": 1,
       "duration": [3000, 6000],
       "frames": [
-        1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 3, 3, 3, 4, 4,
-        4, 4, 4, 4, 4, 4, 4, 4, 3, 3, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1
+        1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 3, 3, 3,
+        4, 4, 4, 4, 4, 4, 4, 4, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1
       ],
       "next": ["proud", "own", "prowl"],
       "opens": true,

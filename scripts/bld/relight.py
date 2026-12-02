@@ -57,7 +57,7 @@ RIM_UP = 0.10  # its heart stands this far above the anchor (fractions of the wi
 FROIDS = {
     ("druid_grove", "mythic"): {"teinte": (60, 200), "sat": (0.10, 0.22), "val": (0.45, 0.60),
                                 "zones": [(275, 520, 345, 615), (615, 520, 690, 615), (415, 865, 525, 945), (100, 640, 800, 1060)]},
-    ("quarry", "mythic"): {"teinte": (120, 230), "sat": (0.07, 0.14), "val": (0.62, 0.75), "zones": [(400, 585, 705, 800)]},
+    ("quarry", "mythic"): {"teinte": (120, 230), "sat": (0.05, 0.12), "val": (0.57, 0.70), "zones": [(400, 585, 705, 800)]},
 }
 POINT = re.compile(r"^(pane|doorway|opening)_(rough|solid|grand|legendary|mythic)_\d+$")
 DISC = {"pane": 0.030, "doorway": 0.045, "opening": 0.10}  # a lit opening's disc radius (a window, a door, an open shed front), as a fraction of the sprite width

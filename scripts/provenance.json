@@ -10668,7 +10668,7 @@
   "content/village/buildings/campfire/great_fire_10.nuit.webp": {
     "model": "gpt-image-2.6-sunburst (OpenAI Images API), quality high, session paint10",
     "derived_from": "content/village/buildings/campfire/great_fire_10.jour.webp",
-    "how": "its night, rebuilt offline from the shipped day sprite by scripts/bld/relight.py: famille_jour.nuit, the day painting's own lights kept by an emissive key with a small warm halo; plus a warm rim from the ground pool at the crown anchor [448, 1088] at gain 2 (relight.rallumer), since a crown is no ladder stage and relight.py alone gives it none; alpha identical, no model. Finishing lot: plus the fire's own warm light from the bowl (art px 448, 760), a Gaussian 320 by 300 px at gain 1.7 on the pillars and arches, which stood cool blue on the orange plaza (~/.cache/bati-art-loop/iso/finish/crown.py).",
+    "how": "its night, rebuilt offline from the shipped day sprite by scripts/bld/relight.py: famille_jour.nuit, the day painting's own lights kept by an emissive key with a small warm halo; plus a warm rim from the ground pool at the crown anchor [448, 1088] at gain 2 (relight.rallumer), since a crown is no ladder stage and relight.py alone gives it none; alpha identical, no model. Finishing lot: plus the fire's own warm light from the bowl (art px 448, 720), a Gaussian 340 by 320 px at gain 3 on the pillars and arches, which stood cool blue on the orange plaza (~/.cache/bati-art-loop/iso/finish/crown.py).",
     "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0"
   },
   "content/village/buildings/campfire/great_fire_11.jour.webp": {
@@ -10681,7 +10681,7 @@
   "content/village/buildings/campfire/great_fire_11.nuit.webp": {
     "model": "gpt-image-2.6-sunburst (OpenAI Images API), quality high, session paint10",
     "derived_from": "content/village/buildings/campfire/great_fire_11.jour.webp",
-    "how": "its night, rebuilt offline from the shipped day sprite by scripts/bld/relight.py: famille_jour.nuit, the day painting's own lights kept by an emissive key with a small warm halo; plus a warm rim from the ground pool at the crown anchor [448, 1088] at gain 2 (relight.rallumer), since a crown is no ladder stage and relight.py alone gives it none; alpha identical, no model. Finishing lot: plus the fire's own warm light from the bowl (art px 448, 760), a Gaussian 320 by 300 px at gain 1.7 on the pillars and arches, which stood cool blue on the orange plaza (~/.cache/bati-art-loop/iso/finish/crown.py).",
+    "how": "its night, rebuilt offline from the shipped day sprite by scripts/bld/relight.py: famille_jour.nuit, the day painting's own lights kept by an emissive key with a small warm halo; plus a warm rim from the ground pool at the crown anchor [448, 1088] at gain 2 (relight.rallumer), since a crown is no ladder stage and relight.py alone gives it none; alpha identical, no model. Finishing lot: plus the fire's own warm light from the bowl (art px 448, 720), a Gaussian 340 by 320 px at gain 3 on the pillars and arches, which stood cool blue on the orange plaza (~/.cache/bati-art-loop/iso/finish/crown.py).",
     "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0"
   },
   "content/village/buildings/campfire/great_fire_12.jour.webp": {
@@ -10694,7 +10694,7 @@
   "content/village/buildings/campfire/great_fire_12.nuit.webp": {
     "model": "gpt-image-2.6-sunburst (OpenAI Images API), quality high, session paint10",
     "derived_from": "content/village/buildings/campfire/great_fire_12.jour.webp",
-    "how": "its night, rebuilt offline from the shipped day sprite by scripts/bld/relight.py: famille_jour.nuit, the day painting's own lights kept by an emissive key with a small warm halo; plus a warm rim from the ground pool at the crown anchor [448, 1088] at gain 2 (relight.rallumer), since a crown is no ladder stage and relight.py alone gives it none; alpha identical, no model. Finishing lot: plus the fire's own warm light from the bowl (art px 448, 760), a Gaussian 320 by 300 px at gain 1.7 on the pillars and arches, which stood cool blue on the orange plaza (~/.cache/bati-art-loop/iso/finish/crown.py).",
+    "how": "its night, rebuilt offline from the shipped day sprite by scripts/bld/relight.py: famille_jour.nuit, the day painting's own lights kept by an emissive key with a small warm halo; plus a warm rim from the ground pool at the crown anchor [448, 1088] at gain 2 (relight.rallumer), since a crown is no ladder stage and relight.py alone gives it none; alpha identical, no model. Finishing lot: plus the fire's own warm light from the bowl (art px 448, 720), a Gaussian 340 by 320 px at gain 3 on the pillars and arches, which stood cool blue on the orange plaza (~/.cache/bati-art-loop/iso/finish/crown.py).",
     "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0"
   },
   "content/village/buildings/campfire/legendary.jour.webp": {

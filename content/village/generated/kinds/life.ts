@@ -361,8 +361,7 @@ export const config = {
         duration: [3000, 6000],
         frames: [
           0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 2, 2, 2, 3,
-          3, 3, 3, 3, 3, 3, 3, 3, 3, 2, 2, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-          0,
+          3, 3, 3, 3, 3, 3, 3, 3, 3, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
         ],
         id: "watch",
         next: ["proud", "own", "prowl"],
@@ -453,8 +452,7 @@ export const config = {
         duration: [3000, 6000],
         frames: [
           0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 2, 2, 2, 3,
-          3, 3, 3, 3, 3, 3, 3, 3, 3, 2, 2, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-          0,
+          3, 3, 3, 3, 3, 3, 3, 3, 3, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
         ],
         id: "watch",
         next: ["proud", "own", "prowl"],
@@ -545,8 +543,7 @@ export const config = {
         duration: [3000, 6000],
         frames: [
           0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 2, 2, 2, 3,
-          3, 3, 3, 3, 3, 3, 3, 3, 3, 2, 2, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-          0,
+          3, 3, 3, 3, 3, 3, 3, 3, 3, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
         ],
         id: "watch",
         next: ["proud", "own", "prowl"],
@@ -637,8 +634,7 @@ export const config = {
         duration: [3000, 6000],
         frames: [
           0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 2, 2, 2, 3,
-          3, 3, 3, 3, 3, 3, 3, 3, 3, 2, 2, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-          0,
+          3, 3, 3, 3, 3, 3, 3, 3, 3, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
         ],
         id: "watch",
         next: ["proud", "own", "prowl"],
@@ -729,8 +725,7 @@ export const config = {
         duration: [3000, 6000],
         frames: [
           0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 2, 2, 2, 3,
-          3, 3, 3, 3, 3, 3, 3, 3, 3, 2, 2, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-          0,
+          3, 3, 3, 3, 3, 3, 3, 3, 3, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
         ],
         id: "watch",
         next: ["proud", "own", "prowl"],
@@ -815,8 +810,7 @@ export const config = {
         duration: [3000, 6000],
         frames: [
           0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 2, 2, 2, 3,
-          3, 3, 3, 3, 3, 3, 3, 3, 3, 2, 2, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-          0,
+          3, 3, 3, 3, 3, 3, 3, 3, 3, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
         ],
         id: "watch",
         next: ["proud", "own", "prowl"],
@@ -901,8 +895,7 @@ export const config = {
         duration: [3000, 6000],
         frames: [
           0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 2, 2, 2, 3,
-          3, 3, 3, 3, 3, 3, 3, 3, 3, 2, 2, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-          0,
+          3, 3, 3, 3, 3, 3, 3, 3, 3, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
         ],
         id: "watch",
         next: ["proud", "own", "prowl"],
@@ -956,7 +949,7 @@ export const config = {
     rare: { chance: 0.1, window: 5 },
     rest: [0],
     sheet: {
-      anchor: [185.5, 401.5],
+      anchor: [161.5, 350.6],
       day: "assets/images/village/iso/creatures/guardian_bear_young.webp",
       fps: 6,
       frames: 6,
@@ -987,8 +980,7 @@ export const config = {
         duration: [3000, 6000],
         frames: [
           0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 2, 2, 2, 3,
-          3, 3, 3, 3, 3, 3, 3, 3, 3, 2, 2, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-          0,
+          3, 3, 3, 3, 3, 3, 3, 3, 3, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
         ],
         id: "watch",
         next: ["proud", "own", "prowl"],
@@ -1042,7 +1034,7 @@ export const config = {
     rare: { chance: 0.1, window: 5 },
     rest: [0],
     sheet: {
-      anchor: [185.5, 401.5],
+      anchor: [161.5, 350.6],
       day: "assets/images/village/iso/creatures/guardian_bear_young.webp",
       fps: 6,
       frames: 6,
@@ -1072,8 +1064,8 @@ export const config = {
       {
         duration: [3000, 6000],
         frames: [
-          4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 5, 5, 6, 6, 6, 7,
-          7, 7, 7, 7, 7, 7, 7, 7, 7, 6, 6, 5, 5, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4,
+          4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 5, 5, 6, 6,
+          6, 7, 7, 7, 7, 7, 7, 7, 7, 5, 5, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4,
           4,
         ],
         id: "watch",
@@ -1086,7 +1078,7 @@ export const config = {
       {
         duration: [3000, 6000],
         frames: [
-          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 2, 2, 1, 1, 2, 2, 3, 3,
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 2, 2, 2, 1, 1, 3, 3,
           3, 3, 3, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
         ],
         id: "proud",
@@ -1134,7 +1126,99 @@ export const config = {
     rare: { chance: 0.1, window: 5 },
     rest: [4],
     sheet: {
-      anchor: [227.1, 350.7],
+      anchor: [227.1, 360.7],
+      day: "assets/images/village/iso/creatures/guardian_boar_adult.webp",
+      fps: 6,
+      frames: 12,
+      id: "guardian_boar_adult",
+      night: "assets/images/village/iso/creatures/guardian_boar_adult.nuit.webp",
+      production: false,
+    },
+    stage: null,
+    system: "life",
+    walk: { reach: 2, speed: 0.5 },
+  },
+  guardian_boar_adult_early: {
+    breath: true,
+    byBand: {
+      dawn: { poses: { proud: 6 } },
+      day: { poses: { watch: 6 } },
+      dusk: { poses: { own: 6 } },
+      night: { poses: { watch: 8 } },
+    },
+    count: 1,
+    crest: "boar.adult",
+    home: "place:guardian_boar_early",
+    id: "guardian_boar_adult_early",
+    light: "any",
+    perWave: { max: 1, more: 0 },
+    poses: [
+      {
+        duration: [3000, 6000],
+        frames: [
+          4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 5, 5, 6, 6,
+          6, 7, 7, 7, 7, 7, 7, 7, 7, 5, 5, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4,
+          4,
+        ],
+        id: "watch",
+        next: ["proud", "own", "prowl"],
+        opens: true,
+        rare: false,
+        walk: false,
+        weight: 1,
+      },
+      {
+        duration: [3000, 6000],
+        frames: [
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 2, 2, 2, 1, 1, 3, 3,
+          3, 3, 3, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        ],
+        id: "proud",
+        next: ["watch", "own"],
+        opens: true,
+        rare: false,
+        walk: false,
+        weight: 1,
+      },
+      {
+        duration: [3000, 6000],
+        frames: [
+          8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 9, 9, 9, 11, 11, 11, 9, 9, 9, 10, 10, 10, 10, 10, 10,
+          10, 10, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8,
+        ],
+        id: "own",
+        next: ["watch", "proud", "stretch"],
+        opens: true,
+        rare: false,
+        walk: false,
+        weight: 1,
+      },
+      {
+        duration: [9000, 11000],
+        frames: [4],
+        id: "prowl",
+        next: ["watch"],
+        opens: false,
+        rare: false,
+        walk: true,
+        weight: 1,
+      },
+      {
+        duration: [1500, 2500],
+        frames: [8],
+        id: "stretch",
+        next: ["watch"],
+        opens: false,
+        rare: true,
+        walk: false,
+        weight: 1,
+      },
+    ],
+    presence: 1,
+    rare: { chance: 0.1, window: 5 },
+    rest: [4],
+    sheet: {
+      anchor: [227.1, 360.7],
       day: "assets/images/village/iso/creatures/guardian_boar_adult.webp",
       fps: 6,
       frames: 12,
@@ -1164,8 +1248,8 @@ export const config = {
       {
         duration: [3000, 6000],
         frames: [
-          4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 5, 5, 6, 6, 6, 7,
-          7, 7, 7, 7, 7, 7, 7, 7, 7, 6, 6, 5, 5, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4,
+          4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 5, 5, 6, 6,
+          6, 7, 7, 7, 7, 7, 7, 7, 7, 5, 5, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4,
           4,
         ],
         id: "watch",
@@ -1178,7 +1262,7 @@ export const config = {
       {
         duration: [3000, 6000],
         frames: [
-          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 2, 2, 1, 1, 2, 2, 3, 3,
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 2, 2, 2, 1, 1, 3, 3,
           3, 3, 3, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
         ],
         id: "proud",
@@ -1226,7 +1310,99 @@ export const config = {
     rare: { chance: 0.1, window: 5 },
     rest: [4],
     sheet: {
-      anchor: [357, 552.8],
+      anchor: [357, 577.8],
+      day: "assets/images/village/iso/creatures/guardian_boar_legendary.webp",
+      fps: 6,
+      frames: 12,
+      id: "guardian_boar_legendary",
+      night: "assets/images/village/iso/creatures/guardian_boar_legendary.nuit.webp",
+      production: false,
+    },
+    stage: null,
+    system: "life",
+    walk: { reach: 2, speed: 0.5 },
+  },
+  guardian_boar_legendary_early: {
+    breath: true,
+    byBand: {
+      dawn: { poses: { proud: 6 } },
+      day: { poses: { watch: 6 } },
+      dusk: { poses: { own: 6 } },
+      night: { poses: { watch: 8 } },
+    },
+    count: 1,
+    crest: "boar.legendary",
+    home: "place:guardian_boar_early",
+    id: "guardian_boar_legendary_early",
+    light: "any",
+    perWave: { max: 1, more: 0 },
+    poses: [
+      {
+        duration: [3000, 6000],
+        frames: [
+          4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 5, 5, 6, 6,
+          6, 7, 7, 7, 7, 7, 7, 7, 7, 5, 5, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4,
+          4,
+        ],
+        id: "watch",
+        next: ["proud", "own", "prowl"],
+        opens: true,
+        rare: false,
+        walk: false,
+        weight: 1,
+      },
+      {
+        duration: [3000, 6000],
+        frames: [
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 2, 2, 2, 1, 1, 3, 3,
+          3, 3, 3, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        ],
+        id: "proud",
+        next: ["watch", "own"],
+        opens: true,
+        rare: false,
+        walk: false,
+        weight: 1,
+      },
+      {
+        duration: [3000, 6000],
+        frames: [
+          8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 9, 9, 9, 11, 11, 11, 9, 9, 9, 10, 10, 10, 10, 10, 10,
+          10, 10, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8,
+        ],
+        id: "own",
+        next: ["watch", "proud", "stretch"],
+        opens: true,
+        rare: false,
+        walk: false,
+        weight: 1,
+      },
+      {
+        duration: [9000, 11000],
+        frames: [4],
+        id: "prowl",
+        next: ["watch"],
+        opens: false,
+        rare: false,
+        walk: true,
+        weight: 1,
+      },
+      {
+        duration: [1500, 2500],
+        frames: [8],
+        id: "stretch",
+        next: ["watch"],
+        opens: false,
+        rare: true,
+        walk: false,
+        weight: 1,
+      },
+    ],
+    presence: 1,
+    rare: { chance: 0.1, window: 5 },
+    rest: [4],
+    sheet: {
+      anchor: [357, 577.8],
       day: "assets/images/village/iso/creatures/guardian_boar_legendary.webp",
       fps: 6,
       frames: 12,
@@ -1256,8 +1432,94 @@ export const config = {
       {
         duration: [3000, 6000],
         frames: [
-          1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 3, 3, 3, 4,
-          4, 4, 4, 4, 4, 4, 4, 4, 4, 3, 3, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+          1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 3, 3,
+          3, 4, 4, 4, 4, 4, 4, 4, 4, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+          1,
+        ],
+        id: "watch",
+        next: ["proud", "own", "prowl"],
+        opens: true,
+        rare: false,
+        walk: false,
+        weight: 1,
+      },
+      {
+        duration: [3000, 6000],
+        frames: [0],
+        id: "proud",
+        next: ["watch", "own"],
+        opens: true,
+        rare: false,
+        walk: false,
+        weight: 1,
+      },
+      {
+        duration: [3000, 6000],
+        frames: [5],
+        id: "own",
+        next: ["watch", "proud", "stretch"],
+        opens: true,
+        rare: false,
+        walk: false,
+        weight: 1,
+      },
+      {
+        duration: [9000, 11000],
+        frames: [1],
+        id: "prowl",
+        next: ["watch"],
+        opens: false,
+        rare: false,
+        walk: true,
+        weight: 1,
+      },
+      {
+        duration: [1500, 2500],
+        frames: [5],
+        id: "stretch",
+        next: ["watch"],
+        opens: false,
+        rare: true,
+        walk: false,
+        weight: 1,
+      },
+    ],
+    presence: 1,
+    rare: { chance: 0.1, window: 5 },
+    rest: [1],
+    sheet: {
+      anchor: [285.5, 480.2],
+      day: "assets/images/village/iso/creatures/guardian_boar_venerable.webp",
+      fps: 6,
+      frames: 6,
+      id: "guardian_boar_venerable",
+      night: "assets/images/village/iso/creatures/guardian_boar_venerable.nuit.webp",
+      production: false,
+    },
+    stage: null,
+    system: "life",
+    walk: { reach: 2, speed: 0.5 },
+  },
+  guardian_boar_venerable_early: {
+    breath: true,
+    byBand: {
+      dawn: { poses: { proud: 6 } },
+      day: { poses: { watch: 6 } },
+      dusk: { poses: { own: 6 } },
+      night: { poses: { watch: 8 } },
+    },
+    count: 1,
+    crest: "boar.venerable",
+    home: "place:guardian_boar_early",
+    id: "guardian_boar_venerable_early",
+    light: "any",
+    perWave: { max: 1, more: 0 },
+    poses: [
+      {
+        duration: [3000, 6000],
+        frames: [
+          1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 3, 3,
+          3, 4, 4, 4, 4, 4, 4, 4, 4, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
           1,
         ],
         id: "watch",
@@ -1342,8 +1604,8 @@ export const config = {
       {
         duration: [3000, 6000],
         frames: [
-          1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 3, 3, 3, 4,
-          4, 4, 4, 4, 4, 4, 4, 4, 4, 3, 3, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+          1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 3, 3,
+          3, 4, 4, 4, 4, 4, 4, 4, 4, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
           1,
         ],
         id: "watch",
@@ -1398,7 +1660,93 @@ export const config = {
     rare: { chance: 0.1, window: 5 },
     rest: [1],
     sheet: {
-      anchor: [169.5, 294],
+      anchor: [184.5, 262.3],
+      day: "assets/images/village/iso/creatures/guardian_boar_young.webp",
+      fps: 6,
+      frames: 6,
+      id: "guardian_boar_young",
+      night: "assets/images/village/iso/creatures/guardian_boar_young.nuit.webp",
+      production: false,
+    },
+    stage: null,
+    system: "life",
+    walk: { reach: 2, speed: 0.5 },
+  },
+  guardian_boar_young_early: {
+    breath: true,
+    byBand: {
+      dawn: { poses: { proud: 6 } },
+      day: { poses: { watch: 6 } },
+      dusk: { poses: { own: 6 } },
+      night: { poses: { watch: 8 } },
+    },
+    count: 1,
+    crest: "boar.young",
+    home: "place:guardian_boar_early",
+    id: "guardian_boar_young_early",
+    light: "any",
+    perWave: { max: 1, more: 0 },
+    poses: [
+      {
+        duration: [3000, 6000],
+        frames: [
+          1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 3, 3,
+          3, 4, 4, 4, 4, 4, 4, 4, 4, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+          1,
+        ],
+        id: "watch",
+        next: ["proud", "own", "prowl"],
+        opens: true,
+        rare: false,
+        walk: false,
+        weight: 1,
+      },
+      {
+        duration: [3000, 6000],
+        frames: [0],
+        id: "proud",
+        next: ["watch", "own"],
+        opens: true,
+        rare: false,
+        walk: false,
+        weight: 1,
+      },
+      {
+        duration: [3000, 6000],
+        frames: [5],
+        id: "own",
+        next: ["watch", "proud", "stretch"],
+        opens: true,
+        rare: false,
+        walk: false,
+        weight: 1,
+      },
+      {
+        duration: [9000, 11000],
+        frames: [1],
+        id: "prowl",
+        next: ["watch"],
+        opens: false,
+        rare: false,
+        walk: true,
+        weight: 1,
+      },
+      {
+        duration: [1500, 2500],
+        frames: [5],
+        id: "stretch",
+        next: ["watch"],
+        opens: false,
+        rare: true,
+        walk: false,
+        weight: 1,
+      },
+    ],
+    presence: 1,
+    rare: { chance: 0.1, window: 5 },
+    rest: [1],
+    sheet: {
+      anchor: [184.5, 262.3],
       day: "assets/images/village/iso/creatures/guardian_boar_young.webp",
       fps: 6,
       frames: 6,
@@ -1428,8 +1776,8 @@ export const config = {
       {
         duration: [3000, 6000],
         frames: [
-          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 2, 2,
-          2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 2, 2,
+          2, 2, 2, 1, 1, 1, 3, 3, 3, 3, 3, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
         ],
         id: "watch",
         next: ["proud", "own", "prowl"],
@@ -1454,8 +1802,8 @@ export const config = {
       {
         duration: [3000, 6000],
         frames: [
-          8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 9, 9, 9, 9, 9, 10, 10, 10, 10, 10,
-          9, 9, 11, 11, 11, 11, 11, 11, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8,
+          8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 9, 9, 9, 9, 9, 9, 9, 9, 8, 8, 8, 8,
+          8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8,
         ],
         id: "own",
         next: ["watch", "proud", "stretch"],
@@ -1489,7 +1837,7 @@ export const config = {
     rare: { chance: 0.1, window: 5 },
     rest: [0],
     sheet: {
-      anchor: [193, 424.4],
+      anchor: [193, 538.2],
       day: "assets/images/village/iso/creatures/guardian_ermine_adult.webp",
       fps: 6,
       frames: 12,
@@ -1519,8 +1867,8 @@ export const config = {
       {
         duration: [3000, 6000],
         frames: [
-          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 2, 2,
-          2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 2, 2,
+          2, 2, 2, 1, 1, 1, 3, 3, 3, 3, 3, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
         ],
         id: "watch",
         next: ["proud", "own", "prowl"],
@@ -1545,8 +1893,8 @@ export const config = {
       {
         duration: [3000, 6000],
         frames: [
-          8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 9, 9, 9, 9, 9, 10, 10, 10, 10, 10,
-          9, 9, 11, 11, 11, 11, 11, 11, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8,
+          8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 9, 9, 9, 9, 9, 9, 9, 9, 8, 8, 8, 8,
+          8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8,
         ],
         id: "own",
         next: ["watch", "proud", "stretch"],
@@ -1580,7 +1928,7 @@ export const config = {
     rare: { chance: 0.1, window: 5 },
     rest: [0],
     sheet: {
-      anchor: [193, 424.4],
+      anchor: [193, 538.2],
       day: "assets/images/village/iso/creatures/guardian_ermine_adult.webp",
       fps: 6,
       frames: 12,
@@ -1610,8 +1958,8 @@ export const config = {
       {
         duration: [3000, 6000],
         frames: [
-          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 2, 2,
-          2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 2, 2,
+          2, 2, 2, 1, 1, 1, 3, 3, 3, 3, 3, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
         ],
         id: "watch",
         next: ["proud", "own", "prowl"],
@@ -1636,7 +1984,7 @@ export const config = {
       {
         duration: [3000, 6000],
         frames: [
-          8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 9, 9, 9, 9, 9, 10, 10, 10, 10, 10,
+          8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 9, 9, 9, 10, 10, 10, 10, 10, 10, 10,
           9, 9, 11, 11, 11, 11, 11, 11, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8,
         ],
         id: "own",
@@ -1671,7 +2019,7 @@ export const config = {
     rare: { chance: 0.1, window: 5 },
     rest: [0],
     sheet: {
-      anchor: [325.2, 703.3],
+      anchor: [422.9, 1002.6],
       day: "assets/images/village/iso/creatures/guardian_ermine_legendary.webp",
       fps: 6,
       frames: 12,
@@ -1701,8 +2049,8 @@ export const config = {
       {
         duration: [3000, 6000],
         frames: [
-          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 2, 2,
-          2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 2, 2,
+          2, 2, 2, 1, 1, 1, 3, 3, 3, 3, 3, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
         ],
         id: "watch",
         next: ["proud", "own", "prowl"],
@@ -1727,7 +2075,7 @@ export const config = {
       {
         duration: [3000, 6000],
         frames: [
-          8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 9, 9, 9, 9, 9, 10, 10, 10, 10, 10,
+          8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 9, 9, 9, 10, 10, 10, 10, 10, 10, 10,
           9, 9, 11, 11, 11, 11, 11, 11, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8,
         ],
         id: "own",
@@ -1762,7 +2110,7 @@ export const config = {
     rare: { chance: 0.1, window: 5 },
     rest: [0],
     sheet: {
-      anchor: [325.2, 703.3],
+      anchor: [422.9, 1002.6],
       day: "assets/images/village/iso/creatures/guardian_ermine_legendary.webp",
       fps: 6,
       frames: 12,
@@ -1792,8 +2140,8 @@ export const config = {
       {
         duration: [3000, 6000],
         frames: [
-          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 2, 2,
-          2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 2, 2,
+          2, 2, 2, 1, 1, 1, 3, 3, 3, 3, 3, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
         ],
         id: "watch",
         next: ["proud", "own", "prowl"],
@@ -1847,7 +2195,7 @@ export const config = {
     rare: { chance: 0.1, window: 5 },
     rest: [0],
     sheet: {
-      anchor: [237, 598.3],
+      anchor: [234, 598.3],
       day: "assets/images/village/iso/creatures/guardian_ermine_venerable.webp",
       fps: 6,
       frames: 6,
@@ -1877,8 +2225,8 @@ export const config = {
       {
         duration: [3000, 6000],
         frames: [
-          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 2, 2,
-          2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 2, 2,
+          2, 2, 2, 1, 1, 1, 3, 3, 3, 3, 3, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
         ],
         id: "watch",
         next: ["proud", "own", "prowl"],
@@ -1932,7 +2280,7 @@ export const config = {
     rare: { chance: 0.1, window: 5 },
     rest: [0],
     sheet: {
-      anchor: [237, 598.3],
+      anchor: [234, 598.3],
       day: "assets/images/village/iso/creatures/guardian_ermine_venerable.webp",
       fps: 6,
       frames: 6,
@@ -1962,8 +2310,8 @@ export const config = {
       {
         duration: [3000, 6000],
         frames: [
-          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 2, 2,
-          2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 2, 2,
+          2, 2, 2, 1, 1, 1, 3, 3, 3, 3, 3, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
         ],
         id: "watch",
         next: ["proud", "own", "prowl"],
@@ -2047,8 +2395,8 @@ export const config = {
       {
         duration: [3000, 6000],
         frames: [
-          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 2, 2,
-          2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 2, 2,
+          2, 2, 2, 1, 1, 1, 3, 3, 3, 3, 3, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
         ],
         id: "watch",
         next: ["proud", "own", "prowl"],
@@ -2132,9 +2480,8 @@ export const config = {
       {
         duration: [3000, 6000],
         frames: [
-          4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 5, 5, 6, 6, 6, 7,
-          7, 7, 7, 7, 7, 7, 7, 7, 7, 6, 6, 5, 5, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4,
-          4,
+          4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 5, 5, 6, 6, 6, 7, 7, 7,
+          7, 7, 7, 7, 7, 7, 7, 7, 5, 5, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4,
         ],
         id: "watch",
         next: ["proud", "own", "prowl"],
@@ -2224,9 +2571,8 @@ export const config = {
       {
         duration: [3000, 6000],
         frames: [
-          4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 5, 5, 6, 6, 6, 7,
-          7, 7, 7, 7, 7, 7, 7, 7, 7, 6, 6, 5, 5, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4,
-          4,
+          4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 5, 5, 6, 6, 6, 7, 7, 7,
+          7, 7, 7, 7, 7, 7, 7, 7, 5, 5, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4,
         ],
         id: "watch",
         next: ["proud", "own", "prowl"],
@@ -2316,9 +2662,8 @@ export const config = {
       {
         duration: [3000, 6000],
         frames: [
-          4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 5, 5, 6, 6, 6, 7,
-          7, 7, 7, 7, 7, 7, 7, 7, 7, 6, 6, 5, 5, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4,
-          4,
+          4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 5, 5, 6, 6, 6, 7, 7, 7,
+          7, 7, 7, 7, 7, 7, 7, 7, 5, 5, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4,
         ],
         id: "watch",
         next: ["proud", "own", "prowl"],
@@ -2408,9 +2753,8 @@ export const config = {
       {
         duration: [3000, 6000],
         frames: [
-          4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 5, 5, 6, 6, 6, 7,
-          7, 7, 7, 7, 7, 7, 7, 7, 7, 6, 6, 5, 5, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4,
-          4,
+          4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 5, 5, 6, 6, 6, 7, 7, 7,
+          7, 7, 7, 7, 7, 7, 7, 7, 5, 5, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4,
         ],
         id: "watch",
         next: ["proud", "own", "prowl"],
@@ -2500,9 +2844,8 @@ export const config = {
       {
         duration: [3000, 6000],
         frames: [
-          1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 3, 3, 3, 4,
-          4, 4, 4, 4, 4, 4, 4, 4, 4, 3, 3, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
-          1,
+          1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 3, 3, 3, 4, 4, 4,
+          4, 4, 4, 4, 4, 4, 4, 4, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
         ],
         id: "watch",
         next: ["proud", "own", "prowl"],
@@ -2586,9 +2929,8 @@ export const config = {
       {
         duration: [3000, 6000],
         frames: [
-          1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 3, 3, 3, 4,
-          4, 4, 4, 4, 4, 4, 4, 4, 4, 3, 3, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
-          1,
+          1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 3, 3, 3, 4, 4, 4,
+          4, 4, 4, 4, 4, 4, 4, 4, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
         ],
         id: "watch",
         next: ["proud", "own", "prowl"],
@@ -2672,9 +3014,8 @@ export const config = {
       {
         duration: [3000, 6000],
         frames: [
-          1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 3, 3, 3, 4,
-          4, 4, 4, 4, 4, 4, 4, 4, 4, 3, 3, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
-          1,
+          1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 3, 3, 3, 4, 4, 4,
+          4, 4, 4, 4, 4, 4, 4, 4, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
         ],
         id: "watch",
         next: ["proud", "own", "prowl"],
@@ -2728,7 +3069,7 @@ export const config = {
     rare: { chance: 0.1, window: 5 },
     rest: [1],
     sheet: {
-      anchor: [214, 504.2],
+      anchor: [191.3, 511.9],
       day: "assets/images/village/iso/creatures/guardian_horse_young.webp",
       fps: 6,
       frames: 6,
@@ -2758,9 +3099,8 @@ export const config = {
       {
         duration: [3000, 6000],
         frames: [
-          1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 3, 3, 3, 4,
-          4, 4, 4, 4, 4, 4, 4, 4, 4, 3, 3, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
-          1,
+          1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 3, 3, 3, 4, 4, 4,
+          4, 4, 4, 4, 4, 4, 4, 4, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
         ],
         id: "watch",
         next: ["proud", "own", "prowl"],
@@ -2814,7 +3154,7 @@ export const config = {
     rare: { chance: 0.1, window: 5 },
     rest: [1],
     sheet: {
-      anchor: [214, 504.2],
+      anchor: [191.3, 511.9],
       day: "assets/images/village/iso/creatures/guardian_horse_young.webp",
       fps: 6,
       frames: 6,
@@ -2843,7 +3183,7 @@ export const config = {
       {
         duration: [3000, 6000],
         frames: [
-          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0,
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 4, 4, 4, 0, 0, 0, 0, 0, 0,
           0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
         ],
         id: "watch",
@@ -2856,8 +3196,8 @@ export const config = {
       {
         duration: [3000, 6000],
         frames: [
-          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 1, 1,
-          2, 2, 3, 3, 4, 4, 5, 5, 5, 5, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 4, 4, 4, 0,
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
         ],
         id: "proud",
         next: ["watch", "own"],
@@ -2869,8 +3209,8 @@ export const config = {
       {
         duration: [3000, 6000],
         frames: [
-          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 1, 1,
-          2, 2, 3, 3, 4, 4, 5, 5, 5, 5, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 4, 4, 4, 0,
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
         ],
         id: "own",
         next: ["watch", "proud", "stretch"],
@@ -2904,10 +3244,10 @@ export const config = {
     rare: { chance: 0.1, window: 5 },
     rest: [0],
     sheet: {
-      anchor: [273.5, 239.6],
+      anchor: [272.5, 363.6],
       day: "assets/images/village/iso/creatures/guardian_salmon_adult.webp",
       fps: 6,
-      frames: 6,
+      frames: 5,
       id: "guardian_salmon_adult",
       night: "assets/images/village/iso/creatures/guardian_salmon_adult.nuit.webp",
       production: false,
@@ -2933,7 +3273,7 @@ export const config = {
       {
         duration: [3000, 6000],
         frames: [
-          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0,
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 4, 4, 4, 0, 0, 0, 0, 0, 0,
           0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
         ],
         id: "watch",
@@ -2946,8 +3286,8 @@ export const config = {
       {
         duration: [3000, 6000],
         frames: [
-          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 1, 1,
-          2, 2, 3, 3, 4, 4, 5, 5, 5, 5, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 4, 4, 4, 0,
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
         ],
         id: "proud",
         next: ["watch", "own"],
@@ -2959,8 +3299,8 @@ export const config = {
       {
         duration: [3000, 6000],
         frames: [
-          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 1, 1,
-          2, 2, 3, 3, 4, 4, 5, 5, 5, 5, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 4, 4, 4, 0,
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
         ],
         id: "own",
         next: ["watch", "proud", "stretch"],
@@ -2994,10 +3334,10 @@ export const config = {
     rare: { chance: 0.1, window: 5 },
     rest: [0],
     sheet: {
-      anchor: [446.4, 539.5],
+      anchor: [446.4, 705.5],
       day: "assets/images/village/iso/creatures/guardian_salmon_legendary.webp",
       fps: 6,
-      frames: 6,
+      frames: 5,
       id: "guardian_salmon_legendary",
       night: "assets/images/village/iso/creatures/guardian_salmon_legendary.nuit.webp",
       production: false,
@@ -3023,7 +3363,7 @@ export const config = {
       {
         duration: [3000, 6000],
         frames: [
-          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0,
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 4, 4, 4, 0, 0, 0, 0, 0, 0,
           0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
         ],
         id: "watch",
@@ -3036,8 +3376,8 @@ export const config = {
       {
         duration: [3000, 6000],
         frames: [
-          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 1, 1,
-          2, 2, 3, 3, 4, 4, 5, 5, 5, 5, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 4, 4, 4, 0,
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
         ],
         id: "proud",
         next: ["watch", "own"],
@@ -3049,8 +3389,8 @@ export const config = {
       {
         duration: [3000, 6000],
         frames: [
-          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 1, 1,
-          2, 2, 3, 3, 4, 4, 5, 5, 5, 5, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 4, 4, 4, 0,
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
         ],
         id: "own",
         next: ["watch", "proud", "stretch"],
@@ -3084,10 +3424,10 @@ export const config = {
     rare: { chance: 0.1, window: 5 },
     rest: [0],
     sheet: {
-      anchor: [347.9, 350.4],
+      anchor: [347.9, 454.4],
       day: "assets/images/village/iso/creatures/guardian_salmon_venerable.webp",
       fps: 6,
-      frames: 6,
+      frames: 5,
       id: "guardian_salmon_venerable",
       night: "assets/images/village/iso/creatures/guardian_salmon_venerable.nuit.webp",
       production: false,
@@ -3113,7 +3453,7 @@ export const config = {
       {
         duration: [3000, 6000],
         frames: [
-          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0,
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 4, 4, 4, 0, 0, 0, 0, 0, 0,
           0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
         ],
         id: "watch",
@@ -3126,8 +3466,8 @@ export const config = {
       {
         duration: [3000, 6000],
         frames: [
-          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 1, 1,
-          2, 2, 3, 3, 4, 4, 5, 5, 5, 5, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 4, 4, 4, 0,
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
         ],
         id: "proud",
         next: ["watch", "own"],
@@ -3139,8 +3479,8 @@ export const config = {
       {
         duration: [3000, 6000],
         frames: [
-          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 1, 1,
-          2, 2, 3, 3, 4, 4, 5, 5, 5, 5, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 4, 4, 4, 0,
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
         ],
         id: "own",
         next: ["watch", "proud", "stretch"],
@@ -3174,10 +3514,10 @@ export const config = {
     rare: { chance: 0.1, window: 5 },
     rest: [0],
     sheet: {
-      anchor: [228.5, 253.1],
+      anchor: [228.5, 333.1],
       day: "assets/images/village/iso/creatures/guardian_salmon_young.webp",
       fps: 6,
-      frames: 6,
+      frames: 5,
       id: "guardian_salmon_young",
       night: "assets/images/village/iso/creatures/guardian_salmon_young.nuit.webp",
       production: false,
@@ -3204,9 +3544,9 @@ export const config = {
       {
         duration: [3000, 6000],
         frames: [
-          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 2, 2, 2, 3,
-          3, 3, 3, 3, 3, 3, 3, 3, 3, 2, 2, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-          0,
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1,
+          2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+          0, 0, 0, 0, 0, 0,
         ],
         id: "watch",
         next: ["proud", "own", "prowl"],
@@ -3296,9 +3636,9 @@ export const config = {
       {
         duration: [3000, 6000],
         frames: [
-          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 2, 2, 2, 3,
-          3, 3, 3, 3, 3, 3, 3, 3, 3, 2, 2, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-          0,
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1,
+          2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+          0, 0, 0, 0, 0, 0,
         ],
         id: "watch",
         next: ["proud", "own", "prowl"],
@@ -3388,9 +3728,9 @@ export const config = {
       {
         duration: [3000, 6000],
         frames: [
-          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 2, 2, 2, 3,
-          3, 3, 3, 3, 3, 3, 3, 3, 3, 2, 2, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-          0,
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1,
+          2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+          0, 0, 0, 0, 0, 0,
         ],
         id: "watch",
         next: ["proud", "own", "prowl"],
@@ -3450,7 +3790,7 @@ export const config = {
     rare: { chance: 0.1, window: 5 },
     rest: [0],
     sheet: {
-      anchor: [356.2, 889.5],
+      anchor: [428.4, 1067.2],
       day: "assets/images/village/iso/creatures/guardian_stag_legendary.webp",
       fps: 6,
       frames: 11,
@@ -3480,9 +3820,9 @@ export const config = {
       {
         duration: [3000, 6000],
         frames: [
-          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 2, 2, 2, 3,
-          3, 3, 3, 3, 3, 3, 3, 3, 3, 2, 2, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-          0,
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1,
+          2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+          0, 0, 0, 0, 0, 0,
         ],
         id: "watch",
         next: ["proud", "own", "prowl"],
@@ -3542,7 +3882,7 @@ export const config = {
     rare: { chance: 0.1, window: 5 },
     rest: [0],
     sheet: {
-      anchor: [356.2, 889.5],
+      anchor: [428.4, 1067.2],
       day: "assets/images/village/iso/creatures/guardian_stag_legendary.webp",
       fps: 6,
       frames: 11,
@@ -3572,9 +3912,9 @@ export const config = {
       {
         duration: [3000, 6000],
         frames: [
-          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 2, 2, 2, 3,
-          3, 3, 3, 3, 3, 3, 3, 3, 3, 2, 2, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-          0,
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1,
+          2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+          0, 0, 0, 0, 0, 0,
         ],
         id: "watch",
         next: ["proud", "own", "prowl"],
@@ -3658,9 +3998,9 @@ export const config = {
       {
         duration: [3000, 6000],
         frames: [
-          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 2, 2, 2, 3,
-          3, 3, 3, 3, 3, 3, 3, 3, 3, 2, 2, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-          0,
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1,
+          2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+          0, 0, 0, 0, 0, 0,
         ],
         id: "watch",
         next: ["proud", "own", "prowl"],
@@ -3744,9 +4084,9 @@ export const config = {
       {
         duration: [3000, 6000],
         frames: [
-          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 2, 2, 2, 3,
-          3, 3, 3, 3, 3, 3, 3, 3, 3, 2, 2, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-          0,
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1,
+          2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+          0, 0, 0, 0, 0, 0,
         ],
         id: "watch",
         next: ["proud", "own", "prowl"],
@@ -3800,7 +4140,7 @@ export const config = {
     rare: { chance: 0.1, window: 5 },
     rest: [0],
     sheet: {
-      anchor: [234, 539.8],
+      anchor: [237, 493.7],
       day: "assets/images/village/iso/creatures/guardian_stag_young.webp",
       fps: 6,
       frames: 6,
@@ -3830,9 +4170,9 @@ export const config = {
       {
         duration: [3000, 6000],
         frames: [
-          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 2, 2, 2, 3,
-          3, 3, 3, 3, 3, 3, 3, 3, 3, 2, 2, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-          0,
+          0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1,
+          2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+          0, 0, 0, 0, 0, 0,
         ],
         id: "watch",
         next: ["proud", "own", "prowl"],
@@ -3886,7 +4226,7 @@ export const config = {
     rare: { chance: 0.1, window: 5 },
     rest: [0],
     sheet: {
-      anchor: [234, 539.8],
+      anchor: [237, 493.7],
       day: "assets/images/village/iso/creatures/guardian_stag_young.webp",
       fps: 6,
       frames: 6,

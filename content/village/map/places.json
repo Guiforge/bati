@@ -185,7 +185,7 @@
     "hero_pushups": [[6, 5], [6, 6], [5, 12]],
     "old_man_asleep": [[6, 9], [5, 10], [4, 10]],
     "sausage_thief": [[13, 13], [5, 13]],
-    "sentry_asleep": [[16, 9]],
+    "sentry_asleep": [[16, 9], [18, 10]],
     "stubborn_donkey": [[-5, 0], [-3, 0]],
     "tiny_catch": [[3, 13], [3, 14], [2, 9]]
   },

@@ -13,9 +13,9 @@
   "presence": 1,
   "sheet": {
     "id": "guardian_ermine_venerable",
-    "frames": 2,
-    "fps": 1.25,
-    "anchor": [85.5, 289.0],
+    "frames": 3,
+    "fps": 1,
+    "anchor": [223.5, 488],
     "day": "assets/images/village/iso/creatures/guardian_ermine_venerable.webp",
     "night": "assets/images/village/iso/creatures/guardian_ermine_venerable.nuit.webp",
     "production": false
@@ -32,53 +32,76 @@
   "poses": [
     {
       "id": "watch",
-      "weight": 40,
+      "weight": 1,
       "duration": [3000, 6000],
-      "frames": [0, 1],
-      "next": ["look", "doze", "prowl", "stretch"],
+      "frames": [0],
+      "next": ["proud", "own", "prowl"],
       "opens": true,
       "rare": false,
       "walk": false
     },
     {
-      "id": "look",
-      "weight": 30,
-      "duration": [1500, 3000],
-      "frames": [0, 1],
-      "next": ["watch", "prowl"],
-      "opens": false,
+      "id": "proud",
+      "weight": 1,
+      "duration": [3000, 6000],
+      "frames": [1],
+      "next": ["watch", "own"],
+      "opens": true,
       "rare": false,
       "walk": false
     },
     {
-      "id": "doze",
-      "weight": 20,
-      "duration": [2000, 4000],
-      "frames": [0, 1],
-      "next": ["watch", "prowl"],
-      "opens": false,
+      "id": "own",
+      "weight": 1,
+      "duration": [3000, 6000],
+      "frames": [2],
+      "next": ["watch", "proud", "stretch"],
+      "opens": true,
       "rare": false,
       "walk": false
     },
     {
       "id": "prowl",
-      "weight": 25,
+      "weight": 1,
       "duration": [9000, 11000],
-      "frames": [0, 1],
-      "next": ["watch", "doze"],
+      "frames": [0],
+      "next": ["watch"],
       "opens": false,
       "rare": false,
       "walk": true
     },
     {
       "id": "stretch",
-      "weight": 10,
+      "weight": 1,
       "duration": [1500, 2500],
-      "frames": [0, 1],
+      "frames": [2],
       "next": ["watch"],
       "opens": false,
       "rare": true,
       "walk": false
     }
-  ]
+  ],
+  "byBand": {
+    "dawn": {
+      "poses": {
+        "proud": 6
+      }
+    },
+    "day": {
+      "poses": {
+        "watch": 6
+      }
+    },
+    "dusk": {
+      "poses": {
+        "own": 6
+      }
+    },
+    "night": {
+      "poses": {
+        "watch": 8
+      }
+    }
+  },
+  "breath": true
 }

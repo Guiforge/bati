@@ -134,7 +134,10 @@ export const config = {
       id: "sentry_asleep",
       mirror: null,
       pose: "asleep",
-      seats: [[16, 9]],
+      seats: [
+        [16, 9],
+        [18, 10],
+      ],
       when: "building:watchtower",
     },
     {

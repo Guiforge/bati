@@ -1,0 +1,84 @@
+{
+  "id": "guardian_salmon_venerable",
+  "system": "life",
+  "home": "place:guardian_salmon",
+  "stage": null,
+  "light": "any",
+  "crest": "salmon.venerable",
+  "count": 1,
+  "perWave": {
+    "max": 1,
+    "more": 0
+  },
+  "presence": 1,
+  "sheet": {
+    "id": "guardian_salmon_venerable",
+    "frames": 2,
+    "fps": 1.25,
+    "anchor": [314.0, 238.8],
+    "day": "assets/images/village/iso/creatures/guardian_salmon_venerable.webp",
+    "night": "assets/images/village/iso/creatures/guardian_salmon_venerable.nuit.webp",
+    "production": false
+  },
+  "rest": [0],
+  "rare": {
+    "chance": 0.1,
+    "window": 5
+  },
+  "walk": {
+    "speed": 0.5,
+    "reach": 2
+  },
+  "poses": [
+    {
+      "id": "rest",
+      "weight": 40,
+      "duration": [3000, 6000],
+      "frames": [0, 1],
+      "next": ["ripple", "drift", "prowl", "stretch"],
+      "opens": true,
+      "rare": false,
+      "walk": false
+    },
+    {
+      "id": "ripple",
+      "weight": 30,
+      "duration": [1500, 3000],
+      "frames": [0, 1],
+      "next": ["rest", "prowl"],
+      "opens": false,
+      "rare": false,
+      "walk": false
+    },
+    {
+      "id": "drift",
+      "weight": 20,
+      "duration": [2000, 4000],
+      "frames": [0, 1],
+      "next": ["rest", "prowl"],
+      "opens": false,
+      "rare": false,
+      "walk": false
+    },
+    {
+      "id": "prowl",
+      "weight": 25,
+      "duration": [9000, 11000],
+      "frames": [0, 1],
+      "next": ["rest", "drift"],
+      "opens": false,
+      "rare": false,
+      "walk": true
+    },
+    {
+      "id": "stretch",
+      "weight": 10,
+      "duration": [1500, 2500],
+      "frames": [0, 1],
+      "next": ["rest"],
+      "opens": false,
+      "rare": true,
+      "walk": false
+    }
+  ]
+}

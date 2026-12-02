@@ -1,0 +1,84 @@
+{
+  "id": "guardian_salmon_young",
+  "system": "life",
+  "home": "place:guardian_salmon",
+  "stage": null,
+  "light": "any",
+  "crest": "salmon.young",
+  "count": 1,
+  "perWave": {
+    "max": 1,
+    "more": 0
+  },
+  "presence": 1,
+  "sheet": {
+    "id": "guardian_salmon_young",
+    "frames": 2,
+    "fps": 1.25,
+    "anchor": [235.0, 158.0],
+    "day": "assets/images/village/iso/creatures/guardian_salmon_young.webp",
+    "night": "assets/images/village/iso/creatures/guardian_salmon_young.nuit.webp",
+    "production": false
+  },
+  "rest": [0],
+  "rare": {
+    "chance": 0.1,
+    "window": 5
+  },
+  "walk": {
+    "speed": 0.5,
+    "reach": 2
+  },
+  "poses": [
+    {
+      "id": "rest",
+      "weight": 40,
+      "duration": [3000, 6000],
+      "frames": [0, 1],
+      "next": ["ripple", "drift", "prowl", "stretch"],
+      "opens": true,
+      "rare": false,
+      "walk": false
+    },
+    {
+      "id": "ripple",
+      "weight": 30,
+      "duration": [1500, 3000],
+      "frames": [0, 1],
+      "next": ["rest", "prowl"],
+      "opens": false,
+      "rare": false,
+      "walk": false
+    },
+    {
+      "id": "drift",
+      "weight": 20,
+      "duration": [2000, 4000],
+      "frames": [0, 1],
+      "next": ["rest", "prowl"],
+      "opens": false,
+      "rare": false,
+      "walk": false
+    },
+    {
+      "id": "prowl",
+      "weight": 25,
+      "duration": [9000, 11000],
+      "frames": [0, 1],
+      "next": ["rest", "drift"],
+      "opens": false,
+      "rare": false,
+      "walk": true
+    },
+    {
+      "id": "stretch",
+      "weight": 10,
+      "duration": [1500, 2500],
+      "frames": [0, 1],
+      "next": ["rest"],
+      "opens": false,
+      "rare": true,
+      "walk": false
+    }
+  ]
+}

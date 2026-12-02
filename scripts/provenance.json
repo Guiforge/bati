@@ -5823,31 +5823,34 @@
     "model": "gpt-image-2.6-sunburst (OpenAI Images API), quality high, complexity medium",
     "provider": "OpenAI Images API",
     "derived_from": [
-      "~/.cache/bati-art-loop/iso/gardien/out/boar4_a.png",
+      "~/.cache/bati-art-loop/iso/gardien/out/wow_boar_adult_a_a.png",
       "~/.cache/bati-art-loop/iso/gardien/out/boar_adult_bc_a.png",
+      "~/.cache/bati-art-loop/iso/gardien/out/anim_boar_adult_idle_a.png",
+      "~/.cache/bati-art-loop/iso/gardien/out/anim_boar_adult_shake_a.png",
+      "~/.cache/bati-art-loop/iso/gardien/out/anim_boar_adult_root_a.png",
       "assets/images/village/iso/creatures/guardian_boar_adult.webp"
     ],
-    "how": "Guardian lot (~/.cache/bati-art-loop/iso/gardien: paint.py/paint2.py/paint3.py for the first pose, paint4.py for the other two, cut.py/cut2.py/cut3.py, sheet3.py, lot2.py). Three still poses side by side, one frame each: (a) from the four-ages edit, (b) and (c) from one edit that took (a) as image 1 (the same individual, its grey, scars and cloth) and the style sheet as image 2. The model's own alpha, partial alpha snapped (60 to 230), specks under 400 px dropped; (a) sized to the map (lot2.py SIZES), (b) and (c) by the same art px per model px, all three on one feet anchor, each with a soft contact shadow leaning right like SUN.dir. The breath is the map's slow scale about the feet (life breath: true), not a frame. WebP q90 with alpha (PIL, method 6). Night: scripts/iso/famille_jour.nuit with no lights, as cat_bande.nuit.webp.",
+    "how": "Guardian wow lot (~/.cache/bati-art-loop/iso/gardien: wow2.py repaints one figure per edit from the adult pose (identity) and, for poses b and c, the stage's new pose a (regalia); strip3.py paints each animation as one strip edit of the pose tiled 3 or 4 times; take.py, build3.py, lot3.py). A strip's cells are registered on the planted feet; an idle pastes only what changed on cell 0, so the rest of the body is pixel-identical between frames. One canvas, one feet anchor, one contact shadow per pose. The model's own alpha snapped, magenta un-mixed from half-transparent paint. Played on twos at 6 fps with holds (life poses' frames). WebP q88 with alpha. Night: scripts/iso/famille_jour.nuit with no lights, as cat_bande.nuit.webp.",
     "edits": [
       {
-        "file": "~/.cache/bati-art-loop/iso/gardien/out/boar4_a.png",
-        "sha256": "e72fd61c7ddf0ee6",
-        "session": "gardien-lot",
-        "prompt": "Image 1 shows the same wild boar at four ages, from left to right. Paint four guardian wild boars again, same order, well apart in one row with clear magenta between them, each one standing calmly on all four legs, three-quarter view with the body turned toward the lower left, head low and watching, watching quietly: a legendary guardian keeping watch, not a pet, not a mascot, nothing cute. Keep the coat colours, build and face of image 1. The four share one ground line and one scale. Left: a young boar already impressive, strong, with short tusks, never a striped piglet, about four fifths the length of the adult. Second: the adult boar, full grown, a bristly crest along the back, curved tusks. Third: the same animal old: a grey muzzle, grey bristles along the back, worn tusks. Fourth: the legendary one, the largest, a huge hump of bristles, long curved tusks, old healed scars across the flank and a dark faded ochre wool cloth knotted round its neck, worn and frayed. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no magic, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: no ground, no grass, no cast shadow, no other object.",
+        "file": "~/.cache/bati-art-loop/iso/gardien/out/wow_boar_adult_a_a.png",
+        "sha256": "701cb42ed722bd34",
+        "session": "gardien-wow-11",
+        "prompt": "Image 1 shows a wild boar, the guardian animal of an isometric village game. Paint one single wild boar again, the same individual (its coat colours, markings, face), the same pose as image 1: standing calmly on all four legs, head low, watching, at the same place, one figure only. Keep it exactly as image 1, full grown, its coat, its face, its build; only finer, crisper drawing, sharper ink lines and fur strokes, a proud strong presence. Nothing glows: no light in the eyes, no aura, no fire, no sparkle; the magic is in its majesty. Not a pet, not a mascot, nothing cute. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: no ground, no grass, no cast shadow, no other object.",
         "tokens": {
-          "input_tokens": 3001,
+          "input_tokens": 2910,
           "input_tokens_details": {
             "image_tokens": 2560,
-            "text_tokens": 441
+            "text_tokens": 350
           },
           "output_tokens": 1372,
           "output_tokens_details": {
             "image_tokens": 1372,
             "text_tokens": 0
           },
-          "total_tokens": 4373
+          "total_tokens": 4282
         },
-        "cost": 0.0639
+        "cost": 0.0634
       },
       {
         "file": "~/.cache/bati-art-loop/iso/gardien/out/boar_adult_bc_a.png",
@@ -5868,6 +5871,66 @@
           "total_tokens": 3798
         },
         "cost": 0.0595
+      },
+      {
+        "file": "~/.cache/bati-art-loop/iso/gardien/out/anim_boar_adult_idle_a.png",
+        "sha256": "0581875999b84edf",
+        "session": "gardien-wow-15",
+        "prompt": "Image 1 is an animation strip for a game: 4 frames side by side of one wild boar, a legendary guardian, each frame in its own equal column. Repaint the strip as the frames of one smooth animation of this same individual: exactly its coat colours, markings, face, build, size, age, grey hairs, scars, and every cord, charm, collar, crest shield, mantle, flower and bird image 1 has (and nothing it lacks), the same ink outline and brush finish, the same light from the upper left. Every figure stays in its own column, at the same place and the same scale as in image 1, its feet on the same ground line. Only the head and the ears move; the body, the folded legs and everything on the body stay exactly as in image 1. Frame 1 (left): exactly as image 1. Frame 2: the head turned a little toward the viewer. Frame 3: the head turned toward the viewer, snout up, the ear nearest us flicked back. Frame 4: as frame 3, both ears up again. Calm and proud, not cute, not a cartoon, no motion lines. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: no ground, no grass, no cast shadow, no other object.",
+        "tokens": {
+          "input_tokens": 2916,
+          "input_tokens_details": {
+            "image_tokens": 2464,
+            "text_tokens": 452
+          },
+          "output_tokens": 1054,
+          "output_tokens_details": {
+            "image_tokens": 1054,
+            "text_tokens": 0
+          },
+          "total_tokens": 3970
+        },
+        "cost": 0.0536
+      },
+      {
+        "file": "~/.cache/bati-art-loop/iso/gardien/out/anim_boar_adult_shake_a.png",
+        "sha256": "84caf6ff5ff6da35",
+        "session": "gardien-wow-25",
+        "prompt": "Image 1 is an animation strip for a game: 4 frames side by side of one wild boar, a legendary guardian, each frame in its own equal column. Repaint the strip as the frames of one smooth animation of this same individual: exactly its coat colours, markings, face, build, size, age, grey hairs, scars, and every cord, charm, collar, crest shield, mantle, flower and bird image 1 has (and nothing it lacks), the same ink outline and brush finish, the same light from the upper left. Every figure stays in its own column, at the same place and the same scale as in image 1, its feet on the same ground line. The four hooves stay planted at the same place in every frame. Frame 1 (left): exactly as image 1. Frame 2: shaking itself like a wet dog: head and shoulders twisted one way, bristles standing and flying, a little dust. Frame 3: shaking the other way, ears flapping, bristles flying, dust and bits of earth thrown off. Frame 4: settled again, head up, a little dust drifting down. Calm and proud, not cute, not a cartoon, no motion lines. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: no ground, no grass, no cast shadow, no other object.",
+        "tokens": {
+          "input_tokens": 2922,
+          "input_tokens_details": {
+            "image_tokens": 2464,
+            "text_tokens": 458
+          },
+          "output_tokens": 1054,
+          "output_tokens_details": {
+            "image_tokens": 1054,
+            "text_tokens": 0
+          },
+          "total_tokens": 3976
+        },
+        "cost": 0.0537
+      },
+      {
+        "file": "~/.cache/bati-art-loop/iso/gardien/out/anim_boar_adult_root_a.png",
+        "sha256": "45cae7920624cb33",
+        "session": "gardien-wow-25",
+        "prompt": "Image 1 is an animation strip for a game: 4 frames side by side of one wild boar, a legendary guardian, each frame in its own equal column. Repaint the strip as the frames of one smooth animation of this same individual: exactly its coat colours, markings, face, build, size, age, grey hairs, scars, and every cord, charm, collar, crest shield, mantle, flower and bird image 1 has (and nothing it lacks), the same ink outline and brush finish, the same light from the upper left. Every figure stays in its own column, at the same place and the same scale as in image 1, its feet on the same ground line. The legs, the body and everything on the body stay exactly as in image 1; only the head, the snout and the soil move. Frame 1 (left): exactly as image 1. Frame 2: the snout pushed deeper into the earth, a spray of soil thrown up. Frame 3: the head lifted a little, earth on its snout, chewing. Frame 4: the snout back in the earth, digging, soil flying. Calm and proud, not cute, not a cartoon, no motion lines. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: no ground, no grass, no cast shadow, no other object.",
+        "tokens": {
+          "input_tokens": 2924,
+          "input_tokens_details": {
+            "image_tokens": 2464,
+            "text_tokens": 460
+          },
+          "output_tokens": 1054,
+          "output_tokens_details": {
+            "image_tokens": 1054,
+            "text_tokens": 0
+          },
+          "total_tokens": 3978
+        },
+        "cost": 0.0537
       }
     ],
     "cost": 0,
@@ -5878,30 +5941,33 @@
     "model": "gpt-image-2.6-sunburst (OpenAI Images API), quality high, complexity medium",
     "provider": "OpenAI Images API",
     "derived_from": [
-      "~/.cache/bati-art-loop/iso/gardien/out/boar4_a.png",
-      "~/.cache/bati-art-loop/iso/gardien/out/boar_adult_bc_a.png"
+      "~/.cache/bati-art-loop/iso/gardien/out/wow_boar_adult_a_a.png",
+      "~/.cache/bati-art-loop/iso/gardien/out/boar_adult_bc_a.png",
+      "~/.cache/bati-art-loop/iso/gardien/out/anim_boar_adult_idle_a.png",
+      "~/.cache/bati-art-loop/iso/gardien/out/anim_boar_adult_shake_a.png",
+      "~/.cache/bati-art-loop/iso/gardien/out/anim_boar_adult_root_a.png"
     ],
-    "how": "Guardian lot (~/.cache/bati-art-loop/iso/gardien: paint.py/paint2.py/paint3.py for the first pose, paint4.py for the other two, cut.py/cut2.py/cut3.py, sheet3.py, lot2.py). Three still poses side by side, one frame each: (a) from the four-ages edit, (b) and (c) from one edit that took (a) as image 1 (the same individual, its grey, scars and cloth) and the style sheet as image 2. The model's own alpha, partial alpha snapped (60 to 230), specks under 400 px dropped; (a) sized to the map (lot2.py SIZES), (b) and (c) by the same art px per model px, all three on one feet anchor, each with a soft contact shadow leaning right like SUN.dir. The breath is the map's slow scale about the feet (life breath: true), not a frame. WebP q90 with alpha (PIL, method 6).",
+    "how": "Guardian wow lot (~/.cache/bati-art-loop/iso/gardien: wow2.py repaints one figure per edit from the adult pose (identity) and, for poses b and c, the stage's new pose a (regalia); strip3.py paints each animation as one strip edit of the pose tiled 3 or 4 times; take.py, build3.py, lot3.py). A strip's cells are registered on the planted feet; an idle pastes only what changed on cell 0, so the rest of the body is pixel-identical between frames. One canvas, one feet anchor, one contact shadow per pose. The model's own alpha snapped, magenta un-mixed from half-transparent paint. Played on twos at 6 fps with holds (life poses' frames). WebP q88 with alpha.",
     "edits": [
       {
-        "file": "~/.cache/bati-art-loop/iso/gardien/out/boar4_a.png",
-        "sha256": "e72fd61c7ddf0ee6",
-        "session": "gardien-lot",
-        "prompt": "Image 1 shows the same wild boar at four ages, from left to right. Paint four guardian wild boars again, same order, well apart in one row with clear magenta between them, each one standing calmly on all four legs, three-quarter view with the body turned toward the lower left, head low and watching, watching quietly: a legendary guardian keeping watch, not a pet, not a mascot, nothing cute. Keep the coat colours, build and face of image 1. The four share one ground line and one scale. Left: a young boar already impressive, strong, with short tusks, never a striped piglet, about four fifths the length of the adult. Second: the adult boar, full grown, a bristly crest along the back, curved tusks. Third: the same animal old: a grey muzzle, grey bristles along the back, worn tusks. Fourth: the legendary one, the largest, a huge hump of bristles, long curved tusks, old healed scars across the flank and a dark faded ochre wool cloth knotted round its neck, worn and frayed. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no magic, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: no ground, no grass, no cast shadow, no other object.",
+        "file": "~/.cache/bati-art-loop/iso/gardien/out/wow_boar_adult_a_a.png",
+        "sha256": "701cb42ed722bd34",
+        "session": "gardien-wow-11",
+        "prompt": "Image 1 shows a wild boar, the guardian animal of an isometric village game. Paint one single wild boar again, the same individual (its coat colours, markings, face), the same pose as image 1: standing calmly on all four legs, head low, watching, at the same place, one figure only. Keep it exactly as image 1, full grown, its coat, its face, its build; only finer, crisper drawing, sharper ink lines and fur strokes, a proud strong presence. Nothing glows: no light in the eyes, no aura, no fire, no sparkle; the magic is in its majesty. Not a pet, not a mascot, nothing cute. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: no ground, no grass, no cast shadow, no other object.",
         "tokens": {
-          "input_tokens": 3001,
+          "input_tokens": 2910,
           "input_tokens_details": {
             "image_tokens": 2560,
-            "text_tokens": 441
+            "text_tokens": 350
           },
           "output_tokens": 1372,
           "output_tokens_details": {
             "image_tokens": 1372,
             "text_tokens": 0
           },
-          "total_tokens": 4373
+          "total_tokens": 4282
         },
-        "cost": 0.0639
+        "cost": 0.0634
       },
       {
         "file": "~/.cache/bati-art-loop/iso/gardien/out/boar_adult_bc_a.png",
@@ -5922,9 +5988,69 @@
           "total_tokens": 3798
         },
         "cost": 0.0595
+      },
+      {
+        "file": "~/.cache/bati-art-loop/iso/gardien/out/anim_boar_adult_idle_a.png",
+        "sha256": "0581875999b84edf",
+        "session": "gardien-wow-15",
+        "prompt": "Image 1 is an animation strip for a game: 4 frames side by side of one wild boar, a legendary guardian, each frame in its own equal column. Repaint the strip as the frames of one smooth animation of this same individual: exactly its coat colours, markings, face, build, size, age, grey hairs, scars, and every cord, charm, collar, crest shield, mantle, flower and bird image 1 has (and nothing it lacks), the same ink outline and brush finish, the same light from the upper left. Every figure stays in its own column, at the same place and the same scale as in image 1, its feet on the same ground line. Only the head and the ears move; the body, the folded legs and everything on the body stay exactly as in image 1. Frame 1 (left): exactly as image 1. Frame 2: the head turned a little toward the viewer. Frame 3: the head turned toward the viewer, snout up, the ear nearest us flicked back. Frame 4: as frame 3, both ears up again. Calm and proud, not cute, not a cartoon, no motion lines. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: no ground, no grass, no cast shadow, no other object.",
+        "tokens": {
+          "input_tokens": 2916,
+          "input_tokens_details": {
+            "image_tokens": 2464,
+            "text_tokens": 452
+          },
+          "output_tokens": 1054,
+          "output_tokens_details": {
+            "image_tokens": 1054,
+            "text_tokens": 0
+          },
+          "total_tokens": 3970
+        },
+        "cost": 0.0536
+      },
+      {
+        "file": "~/.cache/bati-art-loop/iso/gardien/out/anim_boar_adult_shake_a.png",
+        "sha256": "84caf6ff5ff6da35",
+        "session": "gardien-wow-25",
+        "prompt": "Image 1 is an animation strip for a game: 4 frames side by side of one wild boar, a legendary guardian, each frame in its own equal column. Repaint the strip as the frames of one smooth animation of this same individual: exactly its coat colours, markings, face, build, size, age, grey hairs, scars, and every cord, charm, collar, crest shield, mantle, flower and bird image 1 has (and nothing it lacks), the same ink outline and brush finish, the same light from the upper left. Every figure stays in its own column, at the same place and the same scale as in image 1, its feet on the same ground line. The four hooves stay planted at the same place in every frame. Frame 1 (left): exactly as image 1. Frame 2: shaking itself like a wet dog: head and shoulders twisted one way, bristles standing and flying, a little dust. Frame 3: shaking the other way, ears flapping, bristles flying, dust and bits of earth thrown off. Frame 4: settled again, head up, a little dust drifting down. Calm and proud, not cute, not a cartoon, no motion lines. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: no ground, no grass, no cast shadow, no other object.",
+        "tokens": {
+          "input_tokens": 2922,
+          "input_tokens_details": {
+            "image_tokens": 2464,
+            "text_tokens": 458
+          },
+          "output_tokens": 1054,
+          "output_tokens_details": {
+            "image_tokens": 1054,
+            "text_tokens": 0
+          },
+          "total_tokens": 3976
+        },
+        "cost": 0.0537
+      },
+      {
+        "file": "~/.cache/bati-art-loop/iso/gardien/out/anim_boar_adult_root_a.png",
+        "sha256": "45cae7920624cb33",
+        "session": "gardien-wow-25",
+        "prompt": "Image 1 is an animation strip for a game: 4 frames side by side of one wild boar, a legendary guardian, each frame in its own equal column. Repaint the strip as the frames of one smooth animation of this same individual: exactly its coat colours, markings, face, build, size, age, grey hairs, scars, and every cord, charm, collar, crest shield, mantle, flower and bird image 1 has (and nothing it lacks), the same ink outline and brush finish, the same light from the upper left. Every figure stays in its own column, at the same place and the same scale as in image 1, its feet on the same ground line. The legs, the body and everything on the body stay exactly as in image 1; only the head, the snout and the soil move. Frame 1 (left): exactly as image 1. Frame 2: the snout pushed deeper into the earth, a spray of soil thrown up. Frame 3: the head lifted a little, earth on its snout, chewing. Frame 4: the snout back in the earth, digging, soil flying. Calm and proud, not cute, not a cartoon, no motion lines. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: no ground, no grass, no cast shadow, no other object.",
+        "tokens": {
+          "input_tokens": 2924,
+          "input_tokens_details": {
+            "image_tokens": 2464,
+            "text_tokens": 460
+          },
+          "output_tokens": 1054,
+          "output_tokens_details": {
+            "image_tokens": 1054,
+            "text_tokens": 0
+          },
+          "total_tokens": 3978
+        },
+        "cost": 0.0537
       }
     ],
-    "cost": 0.1234,
+    "cost": 0.2839,
     "date": "2026-12-02",
     "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0"
   },
@@ -5932,51 +6058,135 @@
     "model": "gpt-image-2.6-sunburst (OpenAI Images API), quality high, complexity medium",
     "provider": "OpenAI Images API",
     "derived_from": [
-      "~/.cache/bati-art-loop/iso/gardien/out/boar4_a.png",
-      "~/.cache/bati-art-loop/iso/gardien/out/boar_legendary_bc_a.png",
+      "~/.cache/bati-art-loop/iso/gardien/out/wow_boar_legendary_a_a.png",
+      "~/.cache/bati-art-loop/iso/gardien/out/wow_boar_legendary_b_a.png",
+      "~/.cache/bati-art-loop/iso/gardien/out/wow_boar_legendary_c_a.png",
+      "~/.cache/bati-art-loop/iso/gardien/out/anim_boar_legendary_idle_a.png",
+      "~/.cache/bati-art-loop/iso/gardien/out/anim_boar_legendary_shake_a.png",
+      "~/.cache/bati-art-loop/iso/gardien/out/anim_boar_legendary_root_a.png",
       "assets/images/village/iso/creatures/guardian_boar_legendary.webp"
     ],
-    "how": "Guardian lot (~/.cache/bati-art-loop/iso/gardien: paint.py/paint2.py/paint3.py for the first pose, paint4.py for the other two, cut.py/cut2.py/cut3.py, sheet3.py, lot2.py). Three still poses side by side, one frame each: (a) from the four-ages edit, (b) and (c) from one edit that took (a) as image 1 (the same individual, its grey, scars and cloth) and the style sheet as image 2. The model's own alpha, partial alpha snapped (60 to 230), specks under 400 px dropped; (a) sized to the map (lot2.py SIZES), (b) and (c) by the same art px per model px, all three on one feet anchor, each with a soft contact shadow leaning right like SUN.dir. The breath is the map's slow scale about the feet (life breath: true), not a frame. WebP q90 with alpha (PIL, method 6). Night: scripts/iso/famille_jour.nuit with no lights, as cat_bande.nuit.webp.",
+    "how": "Guardian wow lot (~/.cache/bati-art-loop/iso/gardien: wow2.py repaints one figure per edit from the adult pose (identity) and, for poses b and c, the stage's new pose a (regalia); strip3.py paints each animation as one strip edit of the pose tiled 3 or 4 times; take.py, build3.py, lot3.py). A strip's cells are registered on the planted feet; an idle pastes only what changed on cell 0, so the rest of the body is pixel-identical between frames. One canvas, one feet anchor, one contact shadow per pose. The model's own alpha snapped, magenta un-mixed from half-transparent paint. Played on twos at 6 fps with holds (life poses' frames). WebP q88 with alpha. Night: scripts/iso/famille_jour.nuit with no lights, as cat_bande.nuit.webp.",
     "edits": [
       {
-        "file": "~/.cache/bati-art-loop/iso/gardien/out/boar4_a.png",
-        "sha256": "e72fd61c7ddf0ee6",
-        "session": "gardien-lot",
-        "prompt": "Image 1 shows the same wild boar at four ages, from left to right. Paint four guardian wild boars again, same order, well apart in one row with clear magenta between them, each one standing calmly on all four legs, three-quarter view with the body turned toward the lower left, head low and watching, watching quietly: a legendary guardian keeping watch, not a pet, not a mascot, nothing cute. Keep the coat colours, build and face of image 1. The four share one ground line and one scale. Left: a young boar already impressive, strong, with short tusks, never a striped piglet, about four fifths the length of the adult. Second: the adult boar, full grown, a bristly crest along the back, curved tusks. Third: the same animal old: a grey muzzle, grey bristles along the back, worn tusks. Fourth: the legendary one, the largest, a huge hump of bristles, long curved tusks, old healed scars across the flank and a dark faded ochre wool cloth knotted round its neck, worn and frayed. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no magic, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: no ground, no grass, no cast shadow, no other object.",
+        "file": "~/.cache/bati-art-loop/iso/gardien/out/wow_boar_legendary_a_a.png",
+        "sha256": "f0e1581d2b17d310",
+        "session": "gardien-wow-11",
+        "prompt": "Image 1 shows a wild boar, the guardian animal of an isometric village game. Paint one single wild boar again, the same individual (its coat colours, markings, face), the same pose as image 1: standing calmly on all four legs, head low, watching, at the same place, one figure only. It is the legendary guardian, a creature of legend, larger than life and majestic: a grey muzzle, a great silver crest of bristles along the back, long worn curved tusks, old scars across the flank; a worked leather and bronze collar round its neck bearing a small heraldic crest shield; a mantle of faded ochre and old gold cloth with a woven border, draped over its back like a caparison; its great tusks capped in gold; small wild flowers and moss springing on the ground right at its hooves; a small wren perched on its back. Regal, ancient, proud, a beast from a saga. Nothing glows: no light in the eyes, no aura, no fire, no sparkle; the magic is in its majesty. Not a pet, not a mascot, nothing cute. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: nothing round it but the moss and flowers at its feet, no cast shadow, no other object.",
         "tokens": {
-          "input_tokens": 3001,
+          "input_tokens": 3009,
           "input_tokens_details": {
             "image_tokens": 2560,
-            "text_tokens": 441
+            "text_tokens": 449
           },
           "output_tokens": 1372,
           "output_tokens_details": {
             "image_tokens": 1372,
             "text_tokens": 0
           },
-          "total_tokens": 4373
+          "total_tokens": 4381
         },
         "cost": 0.0639
       },
       {
-        "file": "~/.cache/bati-art-loop/iso/gardien/out/boar_legendary_bc_a.png",
-        "sha256": "fc23cc4a04ac0a47",
-        "session": "gardien-lot",
-        "prompt": "Image 1 shows one wild boar, a legendary guardian of an isometric village game. Paint this very same animal again twice, side by side, well apart, with clear magenta between them: the same individual, with exactly its coat colours, markings, build, age, grey hairs, scars and the cloth round its neck if image 1 has them (and none if image 1 has none), the same size and the same finish as image 1. Left: lying down on its belly with its legs folded under it, head up, watching calmly. Right: rooting: head low, snout pushed into the earth, digging, a little loose soil thrown up at its snout. Proud and calm, not a pet, not a mascot, nothing cute. Each figure about as large as the one in image 1. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no magic, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: no ground, no grass, no cast shadow, no other object.",
+        "file": "~/.cache/bati-art-loop/iso/gardien/out/wow_boar_legendary_b_a.png",
+        "sha256": "1fe7dcbe385bec88",
+        "session": "gardien-wow-13",
+        "prompt": "Image 1 shows a wild boar, the guardian animal of an isometric village game. Paint one single wild boar again, the same individual (its coat colours, markings, face), the same pose as image 1: lying on its belly with its legs folded under it, head up, at the same place, one figure only. It is the legendary guardian, a creature of legend, larger than life and majestic: a grey muzzle, a great silver crest of bristles along the back, long worn curved tusks, old scars across the flank; a worked leather and bronze collar round its neck bearing a small heraldic crest shield; a mantle of faded ochre and old gold cloth with a woven border, draped over its back like a caparison; its great tusks capped in gold; small wild flowers and moss springing on the ground right at its hooves; a small wren perched on its back. Regal, ancient, proud, a beast from a saga. Image 3 shows this very animal at this age in another pose: copy from it exactly its colours, grey, scars, cords, charms, collar, crest shield, mantle and any bird or butterflies, so the two match. Nothing glows: no light in the eyes, no aura, no fire, no sparkle; the magic is in its majesty. Not a pet, not a mascot, nothing cute. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: nothing round it but the moss and flowers at its feet, no cast shadow, no other object.",
         "tokens": {
-          "input_tokens": 2426,
+          "input_tokens": 4091,
           "input_tokens_details": {
-            "image_tokens": 2048,
-            "text_tokens": 378
+            "image_tokens": 3584,
+            "text_tokens": 507
           },
           "output_tokens": 1372,
           "output_tokens_details": {
             "image_tokens": 1372,
             "text_tokens": 0
           },
-          "total_tokens": 3798
+          "total_tokens": 5463
         },
-        "cost": 0.0595
+        "cost": 0.0724
+      },
+      {
+        "file": "~/.cache/bati-art-loop/iso/gardien/out/wow_boar_legendary_c_a.png",
+        "sha256": "223351fd998229e0",
+        "session": "gardien-wow-13",
+        "prompt": "Image 1 shows a wild boar, the guardian animal of an isometric village game. Paint one single wild boar again, the same individual (its coat colours, markings, face), the same pose as image 1: rooting, head low, snout in the earth, a little loose soil thrown up, at the same place, one figure only. It is the legendary guardian, a creature of legend, larger than life and majestic: a grey muzzle, a great silver crest of bristles along the back, long worn curved tusks, old scars across the flank; a worked leather and bronze collar round its neck bearing a small heraldic crest shield; a mantle of faded ochre and old gold cloth with a woven border, draped over its back like a caparison; its great tusks capped in gold; small wild flowers and moss springing on the ground right at its hooves; a small wren perched on its back. Regal, ancient, proud, a beast from a saga. Image 3 shows this very animal at this age in another pose: copy from it exactly its colours, grey, scars, cords, charms, collar, crest shield, mantle and any bird or butterflies, so the two match. Nothing glows: no light in the eyes, no aura, no fire, no sparkle; the magic is in its majesty. Not a pet, not a mascot, nothing cute. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: nothing round it but the moss and flowers at its feet, no cast shadow, no other object.",
+        "tokens": {
+          "input_tokens": 4095,
+          "input_tokens_details": {
+            "image_tokens": 3584,
+            "text_tokens": 511
+          },
+          "output_tokens": 1372,
+          "output_tokens_details": {
+            "image_tokens": 1372,
+            "text_tokens": 0
+          },
+          "total_tokens": 5467
+        },
+        "cost": 0.0724
+      },
+      {
+        "file": "~/.cache/bati-art-loop/iso/gardien/out/anim_boar_legendary_idle_a.png",
+        "sha256": "eba66595e50f556d",
+        "session": "gardien-wow-15",
+        "prompt": "Image 1 is an animation strip for a game: 4 frames side by side of one wild boar, a legendary guardian, each frame in its own equal column. Repaint the strip as the frames of one smooth animation of this same individual: exactly its coat colours, markings, face, build, size, age, grey hairs, scars, and every cord, charm, collar, crest shield, mantle, flower and bird image 1 has (and nothing it lacks), the same ink outline and brush finish, the same light from the upper left. Every figure stays in its own column, at the same place and the same scale as in image 1, its feet on the same ground line. Only the head and the ears move; the body, the folded legs and everything on the body stay exactly as in image 1. Frame 1 (left): exactly as image 1. Frame 2: the head turned a little toward the viewer. Frame 3: the head turned toward the viewer, snout up, the ear nearest us flicked back. Frame 4: as frame 3, both ears up again. Calm and proud, not cute, not a cartoon, no motion lines. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: no ground, no grass, no cast shadow, no other object.",
+        "tokens": {
+          "input_tokens": 2916,
+          "input_tokens_details": {
+            "image_tokens": 2464,
+            "text_tokens": 452
+          },
+          "output_tokens": 1054,
+          "output_tokens_details": {
+            "image_tokens": 1054,
+            "text_tokens": 0
+          },
+          "total_tokens": 3970
+        },
+        "cost": 0.0536
+      },
+      {
+        "file": "~/.cache/bati-art-loop/iso/gardien/out/anim_boar_legendary_shake_a.png",
+        "sha256": "358619650f293ec2",
+        "session": "gardien-wow-25",
+        "prompt": "Image 1 is an animation strip for a game: 4 frames side by side of one wild boar, a legendary guardian, each frame in its own equal column. Repaint the strip as the frames of one smooth animation of this same individual: exactly its coat colours, markings, face, build, size, age, grey hairs, scars, and every cord, charm, collar, crest shield, mantle, flower and bird image 1 has (and nothing it lacks), the same ink outline and brush finish, the same light from the upper left. Every figure stays in its own column, at the same place and the same scale as in image 1, its feet on the same ground line. The four hooves stay planted at the same place in every frame. Frame 1 (left): exactly as image 1. Frame 2: shaking itself like a wet dog: head and shoulders twisted one way, bristles standing and flying, a little dust. Frame 3: shaking the other way, ears flapping, bristles flying, dust and bits of earth thrown off. Frame 4: settled again, head up, a little dust drifting down. Calm and proud, not cute, not a cartoon, no motion lines. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: no ground, no grass, no cast shadow, no other object.",
+        "tokens": {
+          "input_tokens": 2922,
+          "input_tokens_details": {
+            "image_tokens": 2464,
+            "text_tokens": 458
+          },
+          "output_tokens": 1054,
+          "output_tokens_details": {
+            "image_tokens": 1054,
+            "text_tokens": 0
+          },
+          "total_tokens": 3976
+        },
+        "cost": 0.0537
+      },
+      {
+        "file": "~/.cache/bati-art-loop/iso/gardien/out/anim_boar_legendary_root_a.png",
+        "sha256": "ab05cc6b2aa006e0",
+        "session": "gardien-wow-25",
+        "prompt": "Image 1 is an animation strip for a game: 4 frames side by side of one wild boar, a legendary guardian, each frame in its own equal column. Repaint the strip as the frames of one smooth animation of this same individual: exactly its coat colours, markings, face, build, size, age, grey hairs, scars, and every cord, charm, collar, crest shield, mantle, flower and bird image 1 has (and nothing it lacks), the same ink outline and brush finish, the same light from the upper left. Every figure stays in its own column, at the same place and the same scale as in image 1, its feet on the same ground line. The legs, the body and everything on the body stay exactly as in image 1; only the head, the snout and the soil move. Frame 1 (left): exactly as image 1. Frame 2: the snout pushed deeper into the earth, a spray of soil thrown up. Frame 3: the head lifted a little, earth on its snout, chewing. Frame 4: the snout back in the earth, digging, soil flying. Calm and proud, not cute, not a cartoon, no motion lines. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: no ground, no grass, no cast shadow, no other object.",
+        "tokens": {
+          "input_tokens": 2924,
+          "input_tokens_details": {
+            "image_tokens": 2464,
+            "text_tokens": 460
+          },
+          "output_tokens": 1054,
+          "output_tokens_details": {
+            "image_tokens": 1054,
+            "text_tokens": 0
+          },
+          "total_tokens": 3978
+        },
+        "cost": 0.0537
       }
     ],
     "cost": 0,
@@ -5987,53 +6197,137 @@
     "model": "gpt-image-2.6-sunburst (OpenAI Images API), quality high, complexity medium",
     "provider": "OpenAI Images API",
     "derived_from": [
-      "~/.cache/bati-art-loop/iso/gardien/out/boar4_a.png",
-      "~/.cache/bati-art-loop/iso/gardien/out/boar_legendary_bc_a.png"
+      "~/.cache/bati-art-loop/iso/gardien/out/wow_boar_legendary_a_a.png",
+      "~/.cache/bati-art-loop/iso/gardien/out/wow_boar_legendary_b_a.png",
+      "~/.cache/bati-art-loop/iso/gardien/out/wow_boar_legendary_c_a.png",
+      "~/.cache/bati-art-loop/iso/gardien/out/anim_boar_legendary_idle_a.png",
+      "~/.cache/bati-art-loop/iso/gardien/out/anim_boar_legendary_shake_a.png",
+      "~/.cache/bati-art-loop/iso/gardien/out/anim_boar_legendary_root_a.png"
     ],
-    "how": "Guardian lot (~/.cache/bati-art-loop/iso/gardien: paint.py/paint2.py/paint3.py for the first pose, paint4.py for the other two, cut.py/cut2.py/cut3.py, sheet3.py, lot2.py). Three still poses side by side, one frame each: (a) from the four-ages edit, (b) and (c) from one edit that took (a) as image 1 (the same individual, its grey, scars and cloth) and the style sheet as image 2. The model's own alpha, partial alpha snapped (60 to 230), specks under 400 px dropped; (a) sized to the map (lot2.py SIZES), (b) and (c) by the same art px per model px, all three on one feet anchor, each with a soft contact shadow leaning right like SUN.dir. The breath is the map's slow scale about the feet (life breath: true), not a frame. WebP q90 with alpha (PIL, method 6).",
+    "how": "Guardian wow lot (~/.cache/bati-art-loop/iso/gardien: wow2.py repaints one figure per edit from the adult pose (identity) and, for poses b and c, the stage's new pose a (regalia); strip3.py paints each animation as one strip edit of the pose tiled 3 or 4 times; take.py, build3.py, lot3.py). A strip's cells are registered on the planted feet; an idle pastes only what changed on cell 0, so the rest of the body is pixel-identical between frames. One canvas, one feet anchor, one contact shadow per pose. The model's own alpha snapped, magenta un-mixed from half-transparent paint. Played on twos at 6 fps with holds (life poses' frames). WebP q88 with alpha.",
     "edits": [
       {
-        "file": "~/.cache/bati-art-loop/iso/gardien/out/boar4_a.png",
-        "sha256": "e72fd61c7ddf0ee6",
-        "session": "gardien-lot",
-        "prompt": "Image 1 shows the same wild boar at four ages, from left to right. Paint four guardian wild boars again, same order, well apart in one row with clear magenta between them, each one standing calmly on all four legs, three-quarter view with the body turned toward the lower left, head low and watching, watching quietly: a legendary guardian keeping watch, not a pet, not a mascot, nothing cute. Keep the coat colours, build and face of image 1. The four share one ground line and one scale. Left: a young boar already impressive, strong, with short tusks, never a striped piglet, about four fifths the length of the adult. Second: the adult boar, full grown, a bristly crest along the back, curved tusks. Third: the same animal old: a grey muzzle, grey bristles along the back, worn tusks. Fourth: the legendary one, the largest, a huge hump of bristles, long curved tusks, old healed scars across the flank and a dark faded ochre wool cloth knotted round its neck, worn and frayed. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no magic, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: no ground, no grass, no cast shadow, no other object.",
+        "file": "~/.cache/bati-art-loop/iso/gardien/out/wow_boar_legendary_a_a.png",
+        "sha256": "f0e1581d2b17d310",
+        "session": "gardien-wow-11",
+        "prompt": "Image 1 shows a wild boar, the guardian animal of an isometric village game. Paint one single wild boar again, the same individual (its coat colours, markings, face), the same pose as image 1: standing calmly on all four legs, head low, watching, at the same place, one figure only. It is the legendary guardian, a creature of legend, larger than life and majestic: a grey muzzle, a great silver crest of bristles along the back, long worn curved tusks, old scars across the flank; a worked leather and bronze collar round its neck bearing a small heraldic crest shield; a mantle of faded ochre and old gold cloth with a woven border, draped over its back like a caparison; its great tusks capped in gold; small wild flowers and moss springing on the ground right at its hooves; a small wren perched on its back. Regal, ancient, proud, a beast from a saga. Nothing glows: no light in the eyes, no aura, no fire, no sparkle; the magic is in its majesty. Not a pet, not a mascot, nothing cute. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: nothing round it but the moss and flowers at its feet, no cast shadow, no other object.",
         "tokens": {
-          "input_tokens": 3001,
+          "input_tokens": 3009,
           "input_tokens_details": {
             "image_tokens": 2560,
-            "text_tokens": 441
+            "text_tokens": 449
           },
           "output_tokens": 1372,
           "output_tokens_details": {
             "image_tokens": 1372,
             "text_tokens": 0
           },
-          "total_tokens": 4373
+          "total_tokens": 4381
         },
         "cost": 0.0639
       },
       {
-        "file": "~/.cache/bati-art-loop/iso/gardien/out/boar_legendary_bc_a.png",
-        "sha256": "fc23cc4a04ac0a47",
-        "session": "gardien-lot",
-        "prompt": "Image 1 shows one wild boar, a legendary guardian of an isometric village game. Paint this very same animal again twice, side by side, well apart, with clear magenta between them: the same individual, with exactly its coat colours, markings, build, age, grey hairs, scars and the cloth round its neck if image 1 has them (and none if image 1 has none), the same size and the same finish as image 1. Left: lying down on its belly with its legs folded under it, head up, watching calmly. Right: rooting: head low, snout pushed into the earth, digging, a little loose soil thrown up at its snout. Proud and calm, not a pet, not a mascot, nothing cute. Each figure about as large as the one in image 1. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no magic, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: no ground, no grass, no cast shadow, no other object.",
+        "file": "~/.cache/bati-art-loop/iso/gardien/out/wow_boar_legendary_b_a.png",
+        "sha256": "1fe7dcbe385bec88",
+        "session": "gardien-wow-13",
+        "prompt": "Image 1 shows a wild boar, the guardian animal of an isometric village game. Paint one single wild boar again, the same individual (its coat colours, markings, face), the same pose as image 1: lying on its belly with its legs folded under it, head up, at the same place, one figure only. It is the legendary guardian, a creature of legend, larger than life and majestic: a grey muzzle, a great silver crest of bristles along the back, long worn curved tusks, old scars across the flank; a worked leather and bronze collar round its neck bearing a small heraldic crest shield; a mantle of faded ochre and old gold cloth with a woven border, draped over its back like a caparison; its great tusks capped in gold; small wild flowers and moss springing on the ground right at its hooves; a small wren perched on its back. Regal, ancient, proud, a beast from a saga. Image 3 shows this very animal at this age in another pose: copy from it exactly its colours, grey, scars, cords, charms, collar, crest shield, mantle and any bird or butterflies, so the two match. Nothing glows: no light in the eyes, no aura, no fire, no sparkle; the magic is in its majesty. Not a pet, not a mascot, nothing cute. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: nothing round it but the moss and flowers at its feet, no cast shadow, no other object.",
         "tokens": {
-          "input_tokens": 2426,
+          "input_tokens": 4091,
           "input_tokens_details": {
-            "image_tokens": 2048,
-            "text_tokens": 378
+            "image_tokens": 3584,
+            "text_tokens": 507
           },
           "output_tokens": 1372,
           "output_tokens_details": {
             "image_tokens": 1372,
             "text_tokens": 0
           },
-          "total_tokens": 3798
+          "total_tokens": 5463
         },
-        "cost": 0.0595
+        "cost": 0.0724
+      },
+      {
+        "file": "~/.cache/bati-art-loop/iso/gardien/out/wow_boar_legendary_c_a.png",
+        "sha256": "223351fd998229e0",
+        "session": "gardien-wow-13",
+        "prompt": "Image 1 shows a wild boar, the guardian animal of an isometric village game. Paint one single wild boar again, the same individual (its coat colours, markings, face), the same pose as image 1: rooting, head low, snout in the earth, a little loose soil thrown up, at the same place, one figure only. It is the legendary guardian, a creature of legend, larger than life and majestic: a grey muzzle, a great silver crest of bristles along the back, long worn curved tusks, old scars across the flank; a worked leather and bronze collar round its neck bearing a small heraldic crest shield; a mantle of faded ochre and old gold cloth with a woven border, draped over its back like a caparison; its great tusks capped in gold; small wild flowers and moss springing on the ground right at its hooves; a small wren perched on its back. Regal, ancient, proud, a beast from a saga. Image 3 shows this very animal at this age in another pose: copy from it exactly its colours, grey, scars, cords, charms, collar, crest shield, mantle and any bird or butterflies, so the two match. Nothing glows: no light in the eyes, no aura, no fire, no sparkle; the magic is in its majesty. Not a pet, not a mascot, nothing cute. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: nothing round it but the moss and flowers at its feet, no cast shadow, no other object.",
+        "tokens": {
+          "input_tokens": 4095,
+          "input_tokens_details": {
+            "image_tokens": 3584,
+            "text_tokens": 511
+          },
+          "output_tokens": 1372,
+          "output_tokens_details": {
+            "image_tokens": 1372,
+            "text_tokens": 0
+          },
+          "total_tokens": 5467
+        },
+        "cost": 0.0724
+      },
+      {
+        "file": "~/.cache/bati-art-loop/iso/gardien/out/anim_boar_legendary_idle_a.png",
+        "sha256": "eba66595e50f556d",
+        "session": "gardien-wow-15",
+        "prompt": "Image 1 is an animation strip for a game: 4 frames side by side of one wild boar, a legendary guardian, each frame in its own equal column. Repaint the strip as the frames of one smooth animation of this same individual: exactly its coat colours, markings, face, build, size, age, grey hairs, scars, and every cord, charm, collar, crest shield, mantle, flower and bird image 1 has (and nothing it lacks), the same ink outline and brush finish, the same light from the upper left. Every figure stays in its own column, at the same place and the same scale as in image 1, its feet on the same ground line. Only the head and the ears move; the body, the folded legs and everything on the body stay exactly as in image 1. Frame 1 (left): exactly as image 1. Frame 2: the head turned a little toward the viewer. Frame 3: the head turned toward the viewer, snout up, the ear nearest us flicked back. Frame 4: as frame 3, both ears up again. Calm and proud, not cute, not a cartoon, no motion lines. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: no ground, no grass, no cast shadow, no other object.",
+        "tokens": {
+          "input_tokens": 2916,
+          "input_tokens_details": {
+            "image_tokens": 2464,
+            "text_tokens": 452
+          },
+          "output_tokens": 1054,
+          "output_tokens_details": {
+            "image_tokens": 1054,
+            "text_tokens": 0
+          },
+          "total_tokens": 3970
+        },
+        "cost": 0.0536
+      },
+      {
+        "file": "~/.cache/bati-art-loop/iso/gardien/out/anim_boar_legendary_shake_a.png",
+        "sha256": "358619650f293ec2",
+        "session": "gardien-wow-25",
+        "prompt": "Image 1 is an animation strip for a game: 4 frames side by side of one wild boar, a legendary guardian, each frame in its own equal column. Repaint the strip as the frames of one smooth animation of this same individual: exactly its coat colours, markings, face, build, size, age, grey hairs, scars, and every cord, charm, collar, crest shield, mantle, flower and bird image 1 has (and nothing it lacks), the same ink outline and brush finish, the same light from the upper left. Every figure stays in its own column, at the same place and the same scale as in image 1, its feet on the same ground line. The four hooves stay planted at the same place in every frame. Frame 1 (left): exactly as image 1. Frame 2: shaking itself like a wet dog: head and shoulders twisted one way, bristles standing and flying, a little dust. Frame 3: shaking the other way, ears flapping, bristles flying, dust and bits of earth thrown off. Frame 4: settled again, head up, a little dust drifting down. Calm and proud, not cute, not a cartoon, no motion lines. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: no ground, no grass, no cast shadow, no other object.",
+        "tokens": {
+          "input_tokens": 2922,
+          "input_tokens_details": {
+            "image_tokens": 2464,
+            "text_tokens": 458
+          },
+          "output_tokens": 1054,
+          "output_tokens_details": {
+            "image_tokens": 1054,
+            "text_tokens": 0
+          },
+          "total_tokens": 3976
+        },
+        "cost": 0.0537
+      },
+      {
+        "file": "~/.cache/bati-art-loop/iso/gardien/out/anim_boar_legendary_root_a.png",
+        "sha256": "ab05cc6b2aa006e0",
+        "session": "gardien-wow-25",
+        "prompt": "Image 1 is an animation strip for a game: 4 frames side by side of one wild boar, a legendary guardian, each frame in its own equal column. Repaint the strip as the frames of one smooth animation of this same individual: exactly its coat colours, markings, face, build, size, age, grey hairs, scars, and every cord, charm, collar, crest shield, mantle, flower and bird image 1 has (and nothing it lacks), the same ink outline and brush finish, the same light from the upper left. Every figure stays in its own column, at the same place and the same scale as in image 1, its feet on the same ground line. The legs, the body and everything on the body stay exactly as in image 1; only the head, the snout and the soil move. Frame 1 (left): exactly as image 1. Frame 2: the snout pushed deeper into the earth, a spray of soil thrown up. Frame 3: the head lifted a little, earth on its snout, chewing. Frame 4: the snout back in the earth, digging, soil flying. Calm and proud, not cute, not a cartoon, no motion lines. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: no ground, no grass, no cast shadow, no other object.",
+        "tokens": {
+          "input_tokens": 2924,
+          "input_tokens_details": {
+            "image_tokens": 2464,
+            "text_tokens": 460
+          },
+          "output_tokens": 1054,
+          "output_tokens_details": {
+            "image_tokens": 1054,
+            "text_tokens": 0
+          },
+          "total_tokens": 3978
+        },
+        "cost": 0.0537
       }
     ],
-    "cost": 0.1234,
+    "cost": 0.3697,
     "date": "2026-12-02",
     "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0"
   },
@@ -6041,51 +6335,93 @@
     "model": "gpt-image-2.6-sunburst (OpenAI Images API), quality high, complexity medium",
     "provider": "OpenAI Images API",
     "derived_from": [
-      "~/.cache/bati-art-loop/iso/gardien/out/boar4_a.png",
-      "~/.cache/bati-art-loop/iso/gardien/out/boar_venerable_bc_a.png",
+      "~/.cache/bati-art-loop/iso/gardien/out/wow_boar_venerable_a_a.png",
+      "~/.cache/bati-art-loop/iso/gardien/out/wow_boar_venerable_b_a.png",
+      "~/.cache/bati-art-loop/iso/gardien/out/wow_boar_venerable_c_a.png",
+      "~/.cache/bati-art-loop/iso/gardien/out/anim_boar_venerable_idle_a.png",
       "assets/images/village/iso/creatures/guardian_boar_venerable.webp"
     ],
-    "how": "Guardian lot (~/.cache/bati-art-loop/iso/gardien: paint.py/paint2.py/paint3.py for the first pose, paint4.py for the other two, cut.py/cut2.py/cut3.py, sheet3.py, lot2.py). Three still poses side by side, one frame each: (a) from the four-ages edit, (b) and (c) from one edit that took (a) as image 1 (the same individual, its grey, scars and cloth) and the style sheet as image 2. The model's own alpha, partial alpha snapped (60 to 230), specks under 400 px dropped; (a) sized to the map (lot2.py SIZES), (b) and (c) by the same art px per model px, all three on one feet anchor, each with a soft contact shadow leaning right like SUN.dir. The breath is the map's slow scale about the feet (life breath: true), not a frame. WebP q90 with alpha (PIL, method 6). Night: scripts/iso/famille_jour.nuit with no lights, as cat_bande.nuit.webp.",
+    "how": "Guardian wow lot (~/.cache/bati-art-loop/iso/gardien: wow2.py repaints one figure per edit from the adult pose (identity) and, for poses b and c, the stage's new pose a (regalia); strip3.py paints each animation as one strip edit of the pose tiled 3 or 4 times; take.py, build3.py, lot3.py). A strip's cells are registered on the planted feet; an idle pastes only what changed on cell 0, so the rest of the body is pixel-identical between frames. One canvas, one feet anchor, one contact shadow per pose. The model's own alpha snapped, magenta un-mixed from half-transparent paint. Played on twos at 6 fps with holds (life poses' frames). WebP q88 with alpha. Night: scripts/iso/famille_jour.nuit with no lights, as cat_bande.nuit.webp.",
     "edits": [
       {
-        "file": "~/.cache/bati-art-loop/iso/gardien/out/boar4_a.png",
-        "sha256": "e72fd61c7ddf0ee6",
-        "session": "gardien-lot",
-        "prompt": "Image 1 shows the same wild boar at four ages, from left to right. Paint four guardian wild boars again, same order, well apart in one row with clear magenta between them, each one standing calmly on all four legs, three-quarter view with the body turned toward the lower left, head low and watching, watching quietly: a legendary guardian keeping watch, not a pet, not a mascot, nothing cute. Keep the coat colours, build and face of image 1. The four share one ground line and one scale. Left: a young boar already impressive, strong, with short tusks, never a striped piglet, about four fifths the length of the adult. Second: the adult boar, full grown, a bristly crest along the back, curved tusks. Third: the same animal old: a grey muzzle, grey bristles along the back, worn tusks. Fourth: the legendary one, the largest, a huge hump of bristles, long curved tusks, old healed scars across the flank and a dark faded ochre wool cloth knotted round its neck, worn and frayed. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no magic, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: no ground, no grass, no cast shadow, no other object.",
+        "file": "~/.cache/bati-art-loop/iso/gardien/out/wow_boar_venerable_a_a.png",
+        "sha256": "19d9b98a26399a53",
+        "session": "gardien-wow-11",
+        "prompt": "Image 1 shows a wild boar, the guardian animal of an isometric village game. Paint one single wild boar again, the same individual (its coat colours, markings, face), the same pose as image 1: standing calmly on all four legs, head low, watching, at the same place, one figure only. It is the same animal grown old and venerable, larger and more massive than image 1: a grey muzzle, a great silver crest of bristles along the back, long worn curved tusks, old scars across the flank. Woven cords of faded ochre and undyed wool with small charms (carved bone, wooden beads, a little bronze bell) and a few short ribbons are tied round its neck and one tusk: a storied old guardian the village has honoured for years. Nothing glows: no light in the eyes, no aura, no fire, no sparkle; the magic is in its majesty. Not a pet, not a mascot, nothing cute. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: no ground, no grass, no cast shadow, no other object.",
         "tokens": {
-          "input_tokens": 3001,
+          "input_tokens": 2972,
           "input_tokens_details": {
             "image_tokens": 2560,
-            "text_tokens": 441
+            "text_tokens": 412
           },
           "output_tokens": 1372,
           "output_tokens_details": {
             "image_tokens": 1372,
             "text_tokens": 0
           },
-          "total_tokens": 4373
+          "total_tokens": 4344
         },
-        "cost": 0.0639
+        "cost": 0.0638
       },
       {
-        "file": "~/.cache/bati-art-loop/iso/gardien/out/boar_venerable_bc_a.png",
-        "sha256": "4347fa6f3c2a9636",
-        "session": "gardien-lot",
-        "prompt": "Image 1 shows one wild boar, a legendary guardian of an isometric village game. Paint this very same animal again twice, side by side, well apart, with clear magenta between them: the same individual, with exactly its coat colours, markings, build, age, grey hairs, scars and the cloth round its neck if image 1 has them (and none if image 1 has none), the same size and the same finish as image 1. Left: lying down on its belly with its legs folded under it, head up, watching calmly. Right: rooting: head low, snout pushed into the earth, digging, a little loose soil thrown up at its snout. Proud and calm, not a pet, not a mascot, nothing cute. Each figure about as large as the one in image 1. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no magic, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: no ground, no grass, no cast shadow, no other object.",
+        "file": "~/.cache/bati-art-loop/iso/gardien/out/wow_boar_venerable_b_a.png",
+        "sha256": "b668405f19baf30c",
+        "session": "gardien-wow-13",
+        "prompt": "Image 1 shows a wild boar, the guardian animal of an isometric village game. Paint one single wild boar again, the same individual (its coat colours, markings, face), the same pose as image 1: lying on its belly with its legs folded under it, head up, at the same place, one figure only. It is the same animal grown old and venerable, larger and more massive than image 1: a grey muzzle, a great silver crest of bristles along the back, long worn curved tusks, old scars across the flank. Woven cords of faded ochre and undyed wool with small charms (carved bone, wooden beads, a little bronze bell) and a few short ribbons are tied round its neck and one tusk: a storied old guardian the village has honoured for years. Image 3 shows this very animal at this age in another pose: copy from it exactly its colours, grey, scars, cords, charms, collar, crest shield, mantle and any bird or butterflies, so the two match. Nothing glows: no light in the eyes, no aura, no fire, no sparkle; the magic is in its majesty. Not a pet, not a mascot, nothing cute. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: no ground, no grass, no cast shadow, no other object.",
         "tokens": {
-          "input_tokens": 2426,
+          "input_tokens": 4054,
           "input_tokens_details": {
-            "image_tokens": 2048,
-            "text_tokens": 378
+            "image_tokens": 3584,
+            "text_tokens": 470
           },
           "output_tokens": 1372,
           "output_tokens_details": {
             "image_tokens": 1372,
             "text_tokens": 0
           },
-          "total_tokens": 3798
+          "total_tokens": 5426
         },
-        "cost": 0.0595
+        "cost": 0.0722
+      },
+      {
+        "file": "~/.cache/bati-art-loop/iso/gardien/out/wow_boar_venerable_c_a.png",
+        "sha256": "cfe4e97e987e6952",
+        "session": "gardien-wow-13",
+        "prompt": "Image 1 shows a wild boar, the guardian animal of an isometric village game. Paint one single wild boar again, the same individual (its coat colours, markings, face), the same pose as image 1: rooting, head low, snout in the earth, a little loose soil thrown up, at the same place, one figure only. It is the same animal grown old and venerable, larger and more massive than image 1: a grey muzzle, a great silver crest of bristles along the back, long worn curved tusks, old scars across the flank. Woven cords of faded ochre and undyed wool with small charms (carved bone, wooden beads, a little bronze bell) and a few short ribbons are tied round its neck and one tusk: a storied old guardian the village has honoured for years. Image 3 shows this very animal at this age in another pose: copy from it exactly its colours, grey, scars, cords, charms, collar, crest shield, mantle and any bird or butterflies, so the two match. Nothing glows: no light in the eyes, no aura, no fire, no sparkle; the magic is in its majesty. Not a pet, not a mascot, nothing cute. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: no ground, no grass, no cast shadow, no other object.",
+        "tokens": {
+          "input_tokens": 4058,
+          "input_tokens_details": {
+            "image_tokens": 3584,
+            "text_tokens": 474
+          },
+          "output_tokens": 1372,
+          "output_tokens_details": {
+            "image_tokens": 1372,
+            "text_tokens": 0
+          },
+          "total_tokens": 5430
+        },
+        "cost": 0.0723
+      },
+      {
+        "file": "~/.cache/bati-art-loop/iso/gardien/out/anim_boar_venerable_idle_a.png",
+        "sha256": "41afe75b931fd2f2",
+        "session": "gardien-wow-15",
+        "prompt": "Image 1 is an animation strip for a game: 4 frames side by side of one wild boar, a legendary guardian, each frame in its own equal column. Repaint the strip as the frames of one smooth animation of this same individual: exactly its coat colours, markings, face, build, size, age, grey hairs, scars, and every cord, charm, collar, crest shield, mantle, flower and bird image 1 has (and nothing it lacks), the same ink outline and brush finish, the same light from the upper left. Every figure stays in its own column, at the same place and the same scale as in image 1, its feet on the same ground line. Only the head and the ears move; the body, the folded legs and everything on the body stay exactly as in image 1. Frame 1 (left): exactly as image 1. Frame 2: the head turned a little toward the viewer. Frame 3: the head turned toward the viewer, snout up, the ear nearest us flicked back. Frame 4: as frame 3, both ears up again. Calm and proud, not cute, not a cartoon, no motion lines. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: no ground, no grass, no cast shadow, no other object.",
+        "tokens": {
+          "input_tokens": 2916,
+          "input_tokens_details": {
+            "image_tokens": 2464,
+            "text_tokens": 452
+          },
+          "output_tokens": 1054,
+          "output_tokens_details": {
+            "image_tokens": 1054,
+            "text_tokens": 0
+          },
+          "total_tokens": 3970
+        },
+        "cost": 0.0536
       }
     ],
     "cost": 0,
@@ -6096,53 +6432,95 @@
     "model": "gpt-image-2.6-sunburst (OpenAI Images API), quality high, complexity medium",
     "provider": "OpenAI Images API",
     "derived_from": [
-      "~/.cache/bati-art-loop/iso/gardien/out/boar4_a.png",
-      "~/.cache/bati-art-loop/iso/gardien/out/boar_venerable_bc_a.png"
+      "~/.cache/bati-art-loop/iso/gardien/out/wow_boar_venerable_a_a.png",
+      "~/.cache/bati-art-loop/iso/gardien/out/wow_boar_venerable_b_a.png",
+      "~/.cache/bati-art-loop/iso/gardien/out/wow_boar_venerable_c_a.png",
+      "~/.cache/bati-art-loop/iso/gardien/out/anim_boar_venerable_idle_a.png"
     ],
-    "how": "Guardian lot (~/.cache/bati-art-loop/iso/gardien: paint.py/paint2.py/paint3.py for the first pose, paint4.py for the other two, cut.py/cut2.py/cut3.py, sheet3.py, lot2.py). Three still poses side by side, one frame each: (a) from the four-ages edit, (b) and (c) from one edit that took (a) as image 1 (the same individual, its grey, scars and cloth) and the style sheet as image 2. The model's own alpha, partial alpha snapped (60 to 230), specks under 400 px dropped; (a) sized to the map (lot2.py SIZES), (b) and (c) by the same art px per model px, all three on one feet anchor, each with a soft contact shadow leaning right like SUN.dir. The breath is the map's slow scale about the feet (life breath: true), not a frame. WebP q90 with alpha (PIL, method 6).",
+    "how": "Guardian wow lot (~/.cache/bati-art-loop/iso/gardien: wow2.py repaints one figure per edit from the adult pose (identity) and, for poses b and c, the stage's new pose a (regalia); strip3.py paints each animation as one strip edit of the pose tiled 3 or 4 times; take.py, build3.py, lot3.py). A strip's cells are registered on the planted feet; an idle pastes only what changed on cell 0, so the rest of the body is pixel-identical between frames. One canvas, one feet anchor, one contact shadow per pose. The model's own alpha snapped, magenta un-mixed from half-transparent paint. Played on twos at 6 fps with holds (life poses' frames). WebP q88 with alpha.",
     "edits": [
       {
-        "file": "~/.cache/bati-art-loop/iso/gardien/out/boar4_a.png",
-        "sha256": "e72fd61c7ddf0ee6",
-        "session": "gardien-lot",
-        "prompt": "Image 1 shows the same wild boar at four ages, from left to right. Paint four guardian wild boars again, same order, well apart in one row with clear magenta between them, each one standing calmly on all four legs, three-quarter view with the body turned toward the lower left, head low and watching, watching quietly: a legendary guardian keeping watch, not a pet, not a mascot, nothing cute. Keep the coat colours, build and face of image 1. The four share one ground line and one scale. Left: a young boar already impressive, strong, with short tusks, never a striped piglet, about four fifths the length of the adult. Second: the adult boar, full grown, a bristly crest along the back, curved tusks. Third: the same animal old: a grey muzzle, grey bristles along the back, worn tusks. Fourth: the legendary one, the largest, a huge hump of bristles, long curved tusks, old healed scars across the flank and a dark faded ochre wool cloth knotted round its neck, worn and frayed. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no magic, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: no ground, no grass, no cast shadow, no other object.",
+        "file": "~/.cache/bati-art-loop/iso/gardien/out/wow_boar_venerable_a_a.png",
+        "sha256": "19d9b98a26399a53",
+        "session": "gardien-wow-11",
+        "prompt": "Image 1 shows a wild boar, the guardian animal of an isometric village game. Paint one single wild boar again, the same individual (its coat colours, markings, face), the same pose as image 1: standing calmly on all four legs, head low, watching, at the same place, one figure only. It is the same animal grown old and venerable, larger and more massive than image 1: a grey muzzle, a great silver crest of bristles along the back, long worn curved tusks, old scars across the flank. Woven cords of faded ochre and undyed wool with small charms (carved bone, wooden beads, a little bronze bell) and a few short ribbons are tied round its neck and one tusk: a storied old guardian the village has honoured for years. Nothing glows: no light in the eyes, no aura, no fire, no sparkle; the magic is in its majesty. Not a pet, not a mascot, nothing cute. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: no ground, no grass, no cast shadow, no other object.",
         "tokens": {
-          "input_tokens": 3001,
+          "input_tokens": 2972,
           "input_tokens_details": {
             "image_tokens": 2560,
-            "text_tokens": 441
+            "text_tokens": 412
           },
           "output_tokens": 1372,
           "output_tokens_details": {
             "image_tokens": 1372,
             "text_tokens": 0
           },
-          "total_tokens": 4373
+          "total_tokens": 4344
         },
-        "cost": 0.0639
+        "cost": 0.0638
       },
       {
-        "file": "~/.cache/bati-art-loop/iso/gardien/out/boar_venerable_bc_a.png",
-        "sha256": "4347fa6f3c2a9636",
-        "session": "gardien-lot",
-        "prompt": "Image 1 shows one wild boar, a legendary guardian of an isometric village game. Paint this very same animal again twice, side by side, well apart, with clear magenta between them: the same individual, with exactly its coat colours, markings, build, age, grey hairs, scars and the cloth round its neck if image 1 has them (and none if image 1 has none), the same size and the same finish as image 1. Left: lying down on its belly with its legs folded under it, head up, watching calmly. Right: rooting: head low, snout pushed into the earth, digging, a little loose soil thrown up at its snout. Proud and calm, not a pet, not a mascot, nothing cute. Each figure about as large as the one in image 1. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no magic, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: no ground, no grass, no cast shadow, no other object.",
+        "file": "~/.cache/bati-art-loop/iso/gardien/out/wow_boar_venerable_b_a.png",
+        "sha256": "b668405f19baf30c",
+        "session": "gardien-wow-13",
+        "prompt": "Image 1 shows a wild boar, the guardian animal of an isometric village game. Paint one single wild boar again, the same individual (its coat colours, markings, face), the same pose as image 1: lying on its belly with its legs folded under it, head up, at the same place, one figure only. It is the same animal grown old and venerable, larger and more massive than image 1: a grey muzzle, a great silver crest of bristles along the back, long worn curved tusks, old scars across the flank. Woven cords of faded ochre and undyed wool with small charms (carved bone, wooden beads, a little bronze bell) and a few short ribbons are tied round its neck and one tusk: a storied old guardian the village has honoured for years. Image 3 shows this very animal at this age in another pose: copy from it exactly its colours, grey, scars, cords, charms, collar, crest shield, mantle and any bird or butterflies, so the two match. Nothing glows: no light in the eyes, no aura, no fire, no sparkle; the magic is in its majesty. Not a pet, not a mascot, nothing cute. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: no ground, no grass, no cast shadow, no other object.",
         "tokens": {
-          "input_tokens": 2426,
+          "input_tokens": 4054,
           "input_tokens_details": {
-            "image_tokens": 2048,
-            "text_tokens": 378
+            "image_tokens": 3584,
+            "text_tokens": 470
           },
           "output_tokens": 1372,
           "output_tokens_details": {
             "image_tokens": 1372,
             "text_tokens": 0
           },
-          "total_tokens": 3798
+          "total_tokens": 5426
         },
-        "cost": 0.0595
+        "cost": 0.0722
+      },
+      {
+        "file": "~/.cache/bati-art-loop/iso/gardien/out/wow_boar_venerable_c_a.png",
+        "sha256": "cfe4e97e987e6952",
+        "session": "gardien-wow-13",
+        "prompt": "Image 1 shows a wild boar, the guardian animal of an isometric village game. Paint one single wild boar again, the same individual (its coat colours, markings, face), the same pose as image 1: rooting, head low, snout in the earth, a little loose soil thrown up, at the same place, one figure only. It is the same animal grown old and venerable, larger and more massive than image 1: a grey muzzle, a great silver crest of bristles along the back, long worn curved tusks, old scars across the flank. Woven cords of faded ochre and undyed wool with small charms (carved bone, wooden beads, a little bronze bell) and a few short ribbons are tied round its neck and one tusk: a storied old guardian the village has honoured for years. Image 3 shows this very animal at this age in another pose: copy from it exactly its colours, grey, scars, cords, charms, collar, crest shield, mantle and any bird or butterflies, so the two match. Nothing glows: no light in the eyes, no aura, no fire, no sparkle; the magic is in its majesty. Not a pet, not a mascot, nothing cute. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: no ground, no grass, no cast shadow, no other object.",
+        "tokens": {
+          "input_tokens": 4058,
+          "input_tokens_details": {
+            "image_tokens": 3584,
+            "text_tokens": 474
+          },
+          "output_tokens": 1372,
+          "output_tokens_details": {
+            "image_tokens": 1372,
+            "text_tokens": 0
+          },
+          "total_tokens": 5430
+        },
+        "cost": 0.0723
+      },
+      {
+        "file": "~/.cache/bati-art-loop/iso/gardien/out/anim_boar_venerable_idle_a.png",
+        "sha256": "41afe75b931fd2f2",
+        "session": "gardien-wow-15",
+        "prompt": "Image 1 is an animation strip for a game: 4 frames side by side of one wild boar, a legendary guardian, each frame in its own equal column. Repaint the strip as the frames of one smooth animation of this same individual: exactly its coat colours, markings, face, build, size, age, grey hairs, scars, and every cord, charm, collar, crest shield, mantle, flower and bird image 1 has (and nothing it lacks), the same ink outline and brush finish, the same light from the upper left. Every figure stays in its own column, at the same place and the same scale as in image 1, its feet on the same ground line. Only the head and the ears move; the body, the folded legs and everything on the body stay exactly as in image 1. Frame 1 (left): exactly as image 1. Frame 2: the head turned a little toward the viewer. Frame 3: the head turned toward the viewer, snout up, the ear nearest us flicked back. Frame 4: as frame 3, both ears up again. Calm and proud, not cute, not a cartoon, no motion lines. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: no ground, no grass, no cast shadow, no other object.",
+        "tokens": {
+          "input_tokens": 2916,
+          "input_tokens_details": {
+            "image_tokens": 2464,
+            "text_tokens": 452
+          },
+          "output_tokens": 1054,
+          "output_tokens_details": {
+            "image_tokens": 1054,
+            "text_tokens": 0
+          },
+          "total_tokens": 3970
+        },
+        "cost": 0.0536
       }
     ],
-    "cost": 0.1234,
+    "cost": 0.2619,
     "date": "2026-12-02",
     "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0"
   },
@@ -6150,31 +6528,32 @@
     "model": "gpt-image-2.6-sunburst (OpenAI Images API), quality high, complexity medium",
     "provider": "OpenAI Images API",
     "derived_from": [
-      "~/.cache/bati-art-loop/iso/gardien/out/boar4_a.png",
+      "~/.cache/bati-art-loop/iso/gardien/out/wow_boar_young_a_a.png",
       "~/.cache/bati-art-loop/iso/gardien/out/boar_young_bc_a.png",
+      "~/.cache/bati-art-loop/iso/gardien/out/anim_boar_young_idle_a.png",
       "assets/images/village/iso/creatures/guardian_boar_young.webp"
     ],
-    "how": "Guardian lot (~/.cache/bati-art-loop/iso/gardien: paint.py/paint2.py/paint3.py for the first pose, paint4.py for the other two, cut.py/cut2.py/cut3.py, sheet3.py, lot2.py). Three still poses side by side, one frame each: (a) from the four-ages edit, (b) and (c) from one edit that took (a) as image 1 (the same individual, its grey, scars and cloth) and the style sheet as image 2. The model's own alpha, partial alpha snapped (60 to 230), specks under 400 px dropped; (a) sized to the map (lot2.py SIZES), (b) and (c) by the same art px per model px, all three on one feet anchor, each with a soft contact shadow leaning right like SUN.dir. The breath is the map's slow scale about the feet (life breath: true), not a frame. WebP q90 with alpha (PIL, method 6). Night: scripts/iso/famille_jour.nuit with no lights, as cat_bande.nuit.webp.",
+    "how": "Guardian wow lot (~/.cache/bati-art-loop/iso/gardien: wow2.py repaints one figure per edit from the adult pose (identity) and, for poses b and c, the stage's new pose a (regalia); strip3.py paints each animation as one strip edit of the pose tiled 3 or 4 times; take.py, build3.py, lot3.py). A strip's cells are registered on the planted feet; an idle pastes only what changed on cell 0, so the rest of the body is pixel-identical between frames. One canvas, one feet anchor, one contact shadow per pose. The model's own alpha snapped, magenta un-mixed from half-transparent paint. Played on twos at 6 fps with holds (life poses' frames). WebP q88 with alpha. Night: scripts/iso/famille_jour.nuit with no lights, as cat_bande.nuit.webp.",
     "edits": [
       {
-        "file": "~/.cache/bati-art-loop/iso/gardien/out/boar4_a.png",
-        "sha256": "e72fd61c7ddf0ee6",
-        "session": "gardien-lot",
-        "prompt": "Image 1 shows the same wild boar at four ages, from left to right. Paint four guardian wild boars again, same order, well apart in one row with clear magenta between them, each one standing calmly on all four legs, three-quarter view with the body turned toward the lower left, head low and watching, watching quietly: a legendary guardian keeping watch, not a pet, not a mascot, nothing cute. Keep the coat colours, build and face of image 1. The four share one ground line and one scale. Left: a young boar already impressive, strong, with short tusks, never a striped piglet, about four fifths the length of the adult. Second: the adult boar, full grown, a bristly crest along the back, curved tusks. Third: the same animal old: a grey muzzle, grey bristles along the back, worn tusks. Fourth: the legendary one, the largest, a huge hump of bristles, long curved tusks, old healed scars across the flank and a dark faded ochre wool cloth knotted round its neck, worn and frayed. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no magic, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: no ground, no grass, no cast shadow, no other object.",
+        "file": "~/.cache/bati-art-loop/iso/gardien/out/wow_boar_young_a_a.png",
+        "sha256": "d6fb3142c0d0a6fd",
+        "session": "gardien-wow-11",
+        "prompt": "Image 1 shows a wild boar, the guardian animal of an isometric village game. Paint one single wild boar again, the same individual (its coat colours, markings, face), the same pose as image 1: standing calmly on all four legs, head low, watching, at the same place, one figure only. Keep it exactly as image 1: a young boar already strong with short tusks, never a striped piglet, its coat, its face, its build; only finer, crisper drawing, sharper ink lines and fur strokes. Nothing glows: no light in the eyes, no aura, no fire, no sparkle; the magic is in its majesty. Not a pet, not a mascot, nothing cute. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: no ground, no grass, no cast shadow, no other object.",
         "tokens": {
-          "input_tokens": 3001,
+          "input_tokens": 2919,
           "input_tokens_details": {
             "image_tokens": 2560,
-            "text_tokens": 441
+            "text_tokens": 359
           },
           "output_tokens": 1372,
           "output_tokens_details": {
             "image_tokens": 1372,
             "text_tokens": 0
           },
-          "total_tokens": 4373
+          "total_tokens": 4291
         },
-        "cost": 0.0639
+        "cost": 0.0635
       },
       {
         "file": "~/.cache/bati-art-loop/iso/gardien/out/boar_young_bc_a.png",
@@ -6195,6 +6574,26 @@
           "total_tokens": 3798
         },
         "cost": 0.0595
+      },
+      {
+        "file": "~/.cache/bati-art-loop/iso/gardien/out/anim_boar_young_idle_a.png",
+        "sha256": "309f6cb0c3fef76f",
+        "session": "gardien-wow-15",
+        "prompt": "Image 1 is an animation strip for a game: 4 frames side by side of one wild boar, a legendary guardian, each frame in its own equal column. Repaint the strip as the frames of one smooth animation of this same individual: exactly its coat colours, markings, face, build, size, age, grey hairs, scars, and every cord, charm, collar, crest shield, mantle, flower and bird image 1 has (and nothing it lacks), the same ink outline and brush finish, the same light from the upper left. Every figure stays in its own column, at the same place and the same scale as in image 1, its feet on the same ground line. Only the head and the ears move; the body, the folded legs and everything on the body stay exactly as in image 1. Frame 1 (left): exactly as image 1. Frame 2: the head turned a little toward the viewer. Frame 3: the head turned toward the viewer, snout up, the ear nearest us flicked back. Frame 4: as frame 3, both ears up again. Calm and proud, not cute, not a cartoon, no motion lines. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: no ground, no grass, no cast shadow, no other object.",
+        "tokens": {
+          "input_tokens": 2916,
+          "input_tokens_details": {
+            "image_tokens": 2464,
+            "text_tokens": 452
+          },
+          "output_tokens": 1054,
+          "output_tokens_details": {
+            "image_tokens": 1054,
+            "text_tokens": 0
+          },
+          "total_tokens": 3970
+        },
+        "cost": 0.0536
       }
     ],
     "cost": 0,
@@ -6205,30 +6604,31 @@
     "model": "gpt-image-2.6-sunburst (OpenAI Images API), quality high, complexity medium",
     "provider": "OpenAI Images API",
     "derived_from": [
-      "~/.cache/bati-art-loop/iso/gardien/out/boar4_a.png",
-      "~/.cache/bati-art-loop/iso/gardien/out/boar_young_bc_a.png"
+      "~/.cache/bati-art-loop/iso/gardien/out/wow_boar_young_a_a.png",
+      "~/.cache/bati-art-loop/iso/gardien/out/boar_young_bc_a.png",
+      "~/.cache/bati-art-loop/iso/gardien/out/anim_boar_young_idle_a.png"
     ],
-    "how": "Guardian lot (~/.cache/bati-art-loop/iso/gardien: paint.py/paint2.py/paint3.py for the first pose, paint4.py for the other two, cut.py/cut2.py/cut3.py, sheet3.py, lot2.py). Three still poses side by side, one frame each: (a) from the four-ages edit, (b) and (c) from one edit that took (a) as image 1 (the same individual, its grey, scars and cloth) and the style sheet as image 2. The model's own alpha, partial alpha snapped (60 to 230), specks under 400 px dropped; (a) sized to the map (lot2.py SIZES), (b) and (c) by the same art px per model px, all three on one feet anchor, each with a soft contact shadow leaning right like SUN.dir. The breath is the map's slow scale about the feet (life breath: true), not a frame. WebP q90 with alpha (PIL, method 6).",
+    "how": "Guardian wow lot (~/.cache/bati-art-loop/iso/gardien: wow2.py repaints one figure per edit from the adult pose (identity) and, for poses b and c, the stage's new pose a (regalia); strip3.py paints each animation as one strip edit of the pose tiled 3 or 4 times; take.py, build3.py, lot3.py). A strip's cells are registered on the planted feet; an idle pastes only what changed on cell 0, so the rest of the body is pixel-identical between frames. One canvas, one feet anchor, one contact shadow per pose. The model's own alpha snapped, magenta un-mixed from half-transparent paint. Played on twos at 6 fps with holds (life poses' frames). WebP q88 with alpha.",
     "edits": [
       {
-        "file": "~/.cache/bati-art-loop/iso/gardien/out/boar4_a.png",
-        "sha256": "e72fd61c7ddf0ee6",
-        "session": "gardien-lot",
-        "prompt": "Image 1 shows the same wild boar at four ages, from left to right. Paint four guardian wild boars again, same order, well apart in one row with clear magenta between them, each one standing calmly on all four legs, three-quarter view with the body turned toward the lower left, head low and watching, watching quietly: a legendary guardian keeping watch, not a pet, not a mascot, nothing cute. Keep the coat colours, build and face of image 1. The four share one ground line and one scale. Left: a young boar already impressive, strong, with short tusks, never a striped piglet, about four fifths the length of the adult. Second: the adult boar, full grown, a bristly crest along the back, curved tusks. Third: the same animal old: a grey muzzle, grey bristles along the back, worn tusks. Fourth: the legendary one, the largest, a huge hump of bristles, long curved tusks, old healed scars across the flank and a dark faded ochre wool cloth knotted round its neck, worn and frayed. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no magic, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: no ground, no grass, no cast shadow, no other object.",
+        "file": "~/.cache/bati-art-loop/iso/gardien/out/wow_boar_young_a_a.png",
+        "sha256": "d6fb3142c0d0a6fd",
+        "session": "gardien-wow-11",
+        "prompt": "Image 1 shows a wild boar, the guardian animal of an isometric village game. Paint one single wild boar again, the same individual (its coat colours, markings, face), the same pose as image 1: standing calmly on all four legs, head low, watching, at the same place, one figure only. Keep it exactly as image 1: a young boar already strong with short tusks, never a striped piglet, its coat, its face, its build; only finer, crisper drawing, sharper ink lines and fur strokes. Nothing glows: no light in the eyes, no aura, no fire, no sparkle; the magic is in its majesty. Not a pet, not a mascot, nothing cute. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: no ground, no grass, no cast shadow, no other object.",
         "tokens": {
-          "input_tokens": 3001,
+          "input_tokens": 2919,
           "input_tokens_details": {
             "image_tokens": 2560,
-            "text_tokens": 441
+            "text_tokens": 359
           },
           "output_tokens": 1372,
           "output_tokens_details": {
             "image_tokens": 1372,
             "text_tokens": 0
           },
-          "total_tokens": 4373
+          "total_tokens": 4291
         },
-        "cost": 0.0639
+        "cost": 0.0635
       },
       {
         "file": "~/.cache/bati-art-loop/iso/gardien/out/boar_young_bc_a.png",
@@ -6249,9 +6649,29 @@
           "total_tokens": 3798
         },
         "cost": 0.0595
+      },
+      {
+        "file": "~/.cache/bati-art-loop/iso/gardien/out/anim_boar_young_idle_a.png",
+        "sha256": "309f6cb0c3fef76f",
+        "session": "gardien-wow-15",
+        "prompt": "Image 1 is an animation strip for a game: 4 frames side by side of one wild boar, a legendary guardian, each frame in its own equal column. Repaint the strip as the frames of one smooth animation of this same individual: exactly its coat colours, markings, face, build, size, age, grey hairs, scars, and every cord, charm, collar, crest shield, mantle, flower and bird image 1 has (and nothing it lacks), the same ink outline and brush finish, the same light from the upper left. Every figure stays in its own column, at the same place and the same scale as in image 1, its feet on the same ground line. Only the head and the ears move; the body, the folded legs and everything on the body stay exactly as in image 1. Frame 1 (left): exactly as image 1. Frame 2: the head turned a little toward the viewer. Frame 3: the head turned toward the viewer, snout up, the ear nearest us flicked back. Frame 4: as frame 3, both ears up again. Calm and proud, not cute, not a cartoon, no motion lines. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: no ground, no grass, no cast shadow, no other object.",
+        "tokens": {
+          "input_tokens": 2916,
+          "input_tokens_details": {
+            "image_tokens": 2464,
+            "text_tokens": 452
+          },
+          "output_tokens": 1054,
+          "output_tokens_details": {
+            "image_tokens": 1054,
+            "text_tokens": 0
+          },
+          "total_tokens": 3970
+        },
+        "cost": 0.0536
       }
     ],
-    "cost": 0.1234,
+    "cost": 0.1766,
     "date": "2026-12-02",
     "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0"
   },

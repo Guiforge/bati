@@ -225,6 +225,18 @@ describe.each([
       for (const crest of [undefined, "bear", "bear.old", "wyvern.adult", "bear.adult.x"])
         expect(devSceneInput({ crest }, clock()).village.crest).toBeNull();
     });
+
+    test("bande forces the time band and its light, over ambiance and the clock", () => {
+      expect(devSceneInput({ bande: "dusk" }, clock(MIDNIGHT))).toMatchObject({
+        band: "dusk",
+        light: "day",
+      });
+      expect(devSceneInput({ bande: "night", ambiance: "jour" }, clock(NOON))).toMatchObject({
+        band: "night",
+        light: "night",
+      });
+      expect(devSceneInput({ bande: "noon" }, clock(NOON)).band).toBe("day");
+    });
   });
 
   describe("app/dev-iso.tsx", () => {

@@ -171,6 +171,8 @@ export function useWave(a: {
 }): WavePlan | null {
   const { ready, at, session, boundaryRef } = a;
   const [plan, setPlan] = useState<WavePlan | null>(null);
+  // The guardian's spot and pose are drawn from the day and band the map opened at: neither changes while it stays on screen.
+  const [opened] = useState(() => ({ day: a.input.day, band: a.input.band }));
   const planned = useRef(-1);
 
   const planAt = (at: number, swaps = false) => {
@@ -190,6 +192,7 @@ export function useWave(a: {
       // shortcut: no crest animal -> practice mapping in the content yet, so no trade is favoured; wire favouredTrade when content gives one.
       favoured: null,
       last: villageRuntime.plan?.wave,
+      opened,
     });
     const prev = villageRuntime.plan;
     // A chain restarted while the last wave still runs (a mode stopped the clock, a touch resumed it): walkers leave from where they stand.

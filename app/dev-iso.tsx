@@ -45,6 +45,8 @@ import { bandAt, lightOf } from "@/src/village/light";
  * - `at`: `gx,gy`, with `zoom`: centres the zoomed view on that grid cell's projection instead of the scene's middle.
  * - `cadre`: `app` lays the map out in the app's map area (PHONE_AREA, 412 x 775 dp, top left) with the app's band
  *   (APP_BAND), as the village tab shows it; absent, the map fills the screen with no band.
+ * - `bande`: `dawn`, `day`, `dusk` or `night` forces the time band (and its light), so the guardian's pose and spot of that
+ *   band show; with `jour` (the day number) the opening is fully chosen.
  * - `crest`: `<animal>.<stage>` (`bear.adult`, `salmon.legendary`): the hero's crest, so its guardian shows; absent or invalid, none.
  * - `probe`: comma list of measurement switches, off by default: `noshadow` (no soft shadow on map hosts),
  *   `nofilter` (no CSS filter on night figures), `nofar` (far set off, every host decodes at the level),
@@ -69,6 +71,7 @@ export type DevIsoParams = Partial<
     | "cadre"
     | "probe"
     | "crest"
+    | "bande"
     | "jour",
     string
   >
@@ -76,6 +79,7 @@ export type DevIsoParams = Partial<
 
 const QUALITIES = ["rich", "standard", "lite"] as const;
 const CREST_STAGES = ["young", "adult", "venerable", "legendary"] as const;
+const BANDS = ["dawn", "day", "dusk", "night"] as const;
 
 /** `crest=bear.adult`: an animal of db/crestRules and a stage, else no crest. */
 function devCrest(raw: string | undefined): SceneInput["village"]["crest"] {
@@ -120,6 +124,7 @@ export function devSceneInput(
         )
   ) as SceneInput["drawn"];
   const band =
+    BANDS.find((b) => b === params.bande) ??
     forcedLight(params.ambiance) ??
     bandAt(clock.now, { dayOnly: clock.dayOnly || params.jourseul === "1" });
   const light = lightOf(band);

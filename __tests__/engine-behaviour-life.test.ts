@@ -338,7 +338,8 @@ describe("planLife over 1000 seeds", () => {
 });
 
 describe("planLife horizon", () => {
-  const kinds = Object.keys(life);
+  // the guardian holds one pose and has no spot in this synthetic village: its own tests are above
+  const kinds = Object.keys(life).filter((id) => !id.startsWith("guardian_"));
   const lightOf = (id: string) => (cfg(id).light === "night" ? "night" : "day");
 
   // biome-ignore lint/complexity/noExcessiveCognitiveComplexity: one flat list of rules
@@ -467,6 +468,48 @@ describe("the guardian follows the hero's crest", () => {
       });
       expect(actors.some((a) => a.configId === "cat_hall")).toBe(false);
     }
+  });
+
+  // The guardian's spot and pose come from the day and band the map opened at (WaveInput.opened, kept by useWave for its
+  // mount): later waves, a band change or midnight on screen change neither; another opening may.
+  test("the guardian never changes spot or pose while the map stays open, and may on another opening", () => {
+    const bear: Crest = { animal: "bear", stage: "adult" };
+    const seen = (
+      opened: { day: number; band: "dawn" | "day" | "dusk" | "night" },
+      day: number,
+      band: "dawn" | "day" | "dusk" | "night",
+      wave: number,
+    ) => {
+      const light = band === "night" ? "night" : "day";
+      const p = planWave(
+        waveInputFor({
+          content,
+          input: villageInput(12, light, null, "standard", day, band, "max", {}, null, bear),
+          scene: sceneOf({ n: 12, light, quality: "standard", day, band, bases: maxBases(12) }),
+          startMs: wave * 15_000,
+          waveSinceMount: wave,
+          start: {},
+          party: false,
+          favoured: null,
+          opened,
+        }),
+      );
+      const a = p.actors.find((x) => x.configId === "guardian_bear_adult");
+      return `${a?.id} ${a?.steps?.map((st) => st.pose).join("+")}`;
+    };
+    const bands = ["dawn", "day", "dusk", "night"] as const;
+    const openings = new Set<string>();
+    for (let day = 1; day <= 20; day++)
+      for (const band of bands) {
+        const o = { day, band };
+        const first = seen(o, day, band, 0);
+        openings.add(first);
+        // a later wave, the next band, the next day: the same spot and pose while the map stays open
+        expect(seen(o, day, band, 5)).toBe(first);
+        expect(seen(o, day, bands[(bands.indexOf(band) + 1) % 4] ?? "day", 9)).toBe(first);
+        expect(seen(o, day + 1, band, 400)).toBe(first);
+      }
+    expect(openings.size).toBeGreaterThan(1);
   });
 });
 

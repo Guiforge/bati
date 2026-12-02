@@ -24,6 +24,15 @@ export type LifeInput = {
   wave: number;
   sinceMount: number;
   horizonMs: number;
+  /** The day and band the map was opened at: the guardian's pose is drawn from them, so it never changes on screen; absent, the wave's. */
+  opened?: Opened;
+};
+/** The day and band the village map was opened at (useWave, once per mount). */
+export type Opened = { day: number; band?: DayBand };
+/** A guardian: a life entry on a hero crest (`crest: "<animal>.<stage>"`; "none" is the hall's cat, no guardian). */
+export const isGuardian = (c: object): boolean => {
+  const crest = (c as { crest?: string }).crest;
+  return crest !== undefined && crest !== "none";
 };
 export type LifeStep = {
   pose: string;
@@ -307,12 +316,41 @@ function planAnimal(x: Ctx, a: AnimalSpot, walks: boolean, rare: boolean): Anima
   };
 }
 
+/** The guardian holds one pose, drawn from the day and band the map was opened at (weighted by its byBand), for the whole
+ * wave and every wave after it while the map stays on screen: the pose's frames loop in place, it never switches pose. */
+function pinnedPlan(input: LifeInput, kind: string, c: LifeConfig, a: AnimalSpot): AnimalPlan {
+  const o = input.opened ?? { day: input.day, band: input.band };
+  const w = inBand((c as { byBand?: ByBand<{ poses?: Weights }> }).byBand, o.band)?.poses;
+  const still = c.poses
+    .filter((p) => !p.rare && !p.walk)
+    .map((p) => ({ ...p, weight: p.weight * weightOf(w, p.id) }));
+  const p = pick(still, rngFromKey(`${o.day}:${o.band ?? "day"}:${kind}:pose`)());
+  const step = {
+    pose: p.id,
+    t0: 0,
+    duration: bound(input),
+    frames: p.frames,
+    rare: false,
+    walk: false,
+  };
+  return {
+    id: a.id,
+    configId: kind,
+    rest: p.frames[0] ?? 0,
+    steps: [step],
+    segments: [{ state: "act", from: a.cell, to: a.cell, t0: 0, duration: input.horizonMs }],
+    loop: null,
+    cells: [a.cell],
+  };
+}
+
 export function planLife(input: LifeInput): AnimalPlan[] {
   const { day, wave } = input;
   const taken = new Set(input.animals.map((a) => cellKey(a.cell)));
   return Object.entries(input.life).flatMap(([kind, c]) => {
     const mine = input.animals.filter((a) => a.configId === kind);
     if (mine.length === 0 || !isOut(c, input, kind)) return [];
+    if (isGuardian(c)) return mine.map((a) => pinnedPlan(input, kind, c, a));
     const draw = rngFromKey(`${day}:${wave}:${kind}:walkers`);
     let walkers = 1;
     for (let i = 1; i < c.perWave.max; i++) if (draw() < c.perWave.more) walkers++;

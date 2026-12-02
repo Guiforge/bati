@@ -5,6 +5,8 @@ const point = z.tuple([z.number(), z.number()]);
 const place = z.strictObject({
   cells: z.array(cell),
   from: z.int().min(1).max(12),
+  /** The last village level the place is open at; absent, every level from `from` on. */
+  until: z.int().min(1).max(12).optional(),
   walkTarget: z.boolean(),
 });
 

@@ -28,7 +28,9 @@ import { mirroredFor, sideOfInterest, twinsAt } from "./facing";
 import {
   type AnimalPlan,
   type AnimalSpot,
+  isGuardian,
   type LifeStep,
+  type Opened,
   planLife,
   type VisualStage,
 } from "./life";
@@ -85,6 +87,8 @@ export type WaveInput = {
   stages: Readonly<Record<string, VisualStage>>;
   /** The hero's crest: a life entry with a `crest` shows only on its match ("bear.adult"), "none" only with no crest; absent, none. */
   crest?: Crest | null;
+  /** The day and band the map was opened at (useWave, once per mount): the guardian's spot and pose; absent, the wave's own. */
+  opened?: Opened;
 };
 export type WavePlan = {
   wave: number;
@@ -104,7 +108,10 @@ export type WavePlan = {
   }[];
 };
 
-type PlaceTable = Record<string, { cells: number[][]; from: number; walkTarget: boolean }>;
+type PlaceTable = Record<
+  string,
+  { cells: number[][]; from: number; until?: number; walkTarget: boolean }
+>;
 type Order = readonly Pick<Entity, "id" | "footprint" | "kind" | "configId">[];
 type Spot = AnimalSpot & {
   kind: "animal" | "air";
@@ -330,7 +337,8 @@ function homeCells(w: World, home: string): Home {
   const open =
     kind === "building"
       ? w.standing.some((id) => id === name)
-      : (p?.from ?? Number.POSITIVE_INFINITY) <= input.villageLevel;
+      : (p?.from ?? Number.POSITIVE_INFINITY) <= input.villageLevel &&
+        input.villageLevel <= (p?.until ?? Number.POSITIVE_INFINITY);
   if (!open) return none;
   if (p && p.cells.length > 0)
     return {
@@ -355,6 +363,24 @@ function homeCells(w: World, home: string): Home {
 // shortcut: an art measurement held in code, because no rampart piece entry has a `top` field yet (schema outside this task); upgrade by reading a piece's `top` from square.json.
 const WALL_TOP = 0.45;
 
+/** A life entry with a `crest` shows only on that crest ("none": only with none); without one, always. */
+const onCrest = (c: object, crest: string) => ((c as { crest?: string }).crest ?? crest) === crest;
+/** The seeded order of an entry's home cells, by day; the guardian's by the day and band the map was opened at, so it
+ * can stand elsewhere on the next visit but never moves while the map stays on screen (a cut: it has no painted walk). */
+const homeSeed = (input: WaveInput, cfgId: string, c: object) => {
+  if (!isGuardian(c)) return rngFromKey(`${input.day}:${cfgId}:home`);
+  const o = input.opened ?? { day: input.day, band: input.band };
+  return rngFromKey(`${o.day}:${o.band ?? "day"}:${cfgId}:home`);
+};
+/** The start cells an entry keeps: those still in its pool (home, free, outside the statics); the guardian keeps none, its opening picks. */
+function keptCells(input: WaveInput, prefix: string, pool: readonly Cell[], c: object): Cell[] {
+  if (isGuardian(c)) return [];
+  const open = new Set(pool.map(cellKey));
+  return Object.entries(input.start)
+    .filter(([id, cell]) => id.startsWith(prefix) && open.has(cellKey(cell)))
+    .map(([, cell]) => cell);
+}
+
 // Instances keep the cells the previous wave ended on, else take a seeded pick of the open cells.
 function placeSpots(w: World): void {
   const { input } = w;
@@ -366,14 +392,12 @@ function placeSpots(w: World): void {
   // ponytail: hen.json and hen_barn.json are hidden here, not deleted: `light: "night"` with no night painting never passes this filter, so the blockout chevrons spawn nowhere; trigger: the painted hen sheet, then restore `light: "any"` and both sheet paths (the blockout, life/blockout/hen.webp, was deleted as an orphan: `git log --diff-filter=D -- content/village/life/blockout/hen.webp`).
   const crest = input.crest ? `${input.crest.animal}.${input.crest.stage}` : "none";
   const painted = Object.entries(input.content.lifeConfig()).filter(
-    ([, c]) =>
-      ((c as { crest?: string }).crest ?? crest) === crest &&
-      (c.light === "any" || (c.light === side && c.sheet[side])),
+    ([, c]) => onCrest(c, crest) && (c.light === "any" || (c.light === side && c.sheet[side])),
   );
   for (const [cfgId, c] of painted) {
     const kind = c.light === "any" ? "animal" : "air";
     const prefix = `${kind}:${cfgId}@`;
-    const h = rngFromKey(`${input.day}:${cfgId}:home`);
+    const h = homeSeed(input, cfgId, c);
     const home = homeCells(w, c.home);
     const wall = home.raised.size > 0 && c.home !== "perches";
     if (c.home === "perches") w.landings.set(cfgId, home);
@@ -405,11 +429,7 @@ function placeSpots(w: World): void {
       .map((cell) => ({ cell, k: h() }))
       .sort((a, b) => a.k - b.k)
       .map((x) => x.cell);
-    // A start cell is kept only while it is still one of the pool's cells (home, free, outside the statics).
-    const open = new Set(pool.map(cellKey));
-    const kept = Object.entries(input.start)
-      .filter(([id, cell]) => id.startsWith(prefix) && open.has(cellKey(cell)))
-      .map(([, cell]) => cell);
+    const kept = keptCells(input, prefix, pool, c);
     const keptKeys = new Set(kept.map(cellKey));
     const fresh = pool.filter((cell) => !keptKeys.has(cellKey(cell)));
     // every perch can hold a bird: one with no free perch left to fly to keeps its act table in place
@@ -534,6 +554,7 @@ function lifeActors(
       staticOrder,
       light: input.light,
       band: input.band,
+      ...(input.opened && { opened: input.opened }),
       stages: input.stages,
       lands: (id) => w.landings.get(id)?.cells,
       // An animal walks round the static entities: a loop stays a reach away from them, so its box
@@ -954,6 +975,8 @@ export function waveInputFor(a: {
   favoured: string | null;
   /** The last planned wave's number, if any. */
   last?: number;
+  /** The day and band the map was opened at (useWave keeps them for its mount). */
+  opened?: Opened;
 }): WaveInput {
   const { input, content } = a;
   const light = input.light === "night" ? "night" : "day";
@@ -980,5 +1003,6 @@ export function waveInputFor(a: {
     quality: input.quality,
     stages,
     crest: input.village.crest,
+    ...(a.opened && { opened: a.opened }),
   };
 }

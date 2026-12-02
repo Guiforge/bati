@@ -8195,7 +8195,7 @@
   "assets/images/village/iso/sol/terrain_11.v11.recul.webp": {
     "derived_from": "assets/images/village/iso/sol/terrain_11.v11.webp",
     "how": "off-island ground pushed back by tools/engine/decor-recede.ts calm (G8L-33), run by npm run content: the source file with 78 % of its local contrast and 72 % of its saturation kept, then the day land grade of tools/engine/day-land.ts as countryside (G8L-56), alpha kept, no model call; the painting is the source's",
-    "model": "FLUX Klein (flux-3-image-klein, Black Forest Labs API) + OpenAI gpt-image-2.6-sunburst (G8L-47) + OpenAI gpt-image-2.6-sunburst (G8L-50) + OpenAI gpt-image-2.6-sunburst (G8L-55) + OpenAI gpt-image-2.6-sunburst (G8L-62) + OpenAI gpt-image-2.6-sunburst (G8L-66) + OpenAI gpt-image-2.6-sunburst (G8L-76) + OpenAI gpt-image-2.6-sunburst (G8L-80) + OpenAI gpt-image-2.6-sunburst (G8L-84)",
+    "model": "FLUX Klein (flux-3-image-klein, Black Forest Labs API) + OpenAI gpt-image-2.6-sunburst (G8L-47) + OpenAI gpt-image-2.6-sunburst (G8L-50) + OpenAI gpt-image-2.6-sunburst (G8L-55) + OpenAI gpt-image-2.6-sunburst (G8L-62) + OpenAI gpt-image-2.6-sunburst (G8L-66) + OpenAI gpt-image-2.6-sunburst (G8L-76) + OpenAI gpt-image-2.6-sunburst (G8L-80) + OpenAI gpt-image-2.6-sunburst (G8L-84) + OpenAI gpt-image-2.6-sunburst (G8L-97)",
     "provider": "Black Forest Labs (direct API)",
     "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
   },
@@ -8216,7 +8216,7 @@
   "assets/images/village/iso/sol/terrain_11.v9.recul.webp": {
     "derived_from": "assets/images/village/iso/sol/terrain_11.v9.webp",
     "how": "off-island ground pushed back by tools/engine/decor-recede.ts calm (G8L-33), run by npm run content: the source file with 78 % of its local contrast and 72 % of its saturation kept, then the day land grade of tools/engine/day-land.ts as countryside (G8L-56), alpha kept, no model call; the painting is the source's",
-    "model": "FLUX Klein (flux-3-image-klein, Black Forest Labs API) + OpenAI gpt-image-2.6-sunburst (G8L-47) + OpenAI gpt-image-2.6-sunburst (G8L-50) + OpenAI gpt-image-2.6-sunburst (G8L-55) + OpenAI gpt-image-2.6-sunburst (G8L-66) + OpenAI gpt-image-2.6-sunburst (G8L-76) + OpenAI gpt-image-2.6-sunburst (G8L-80) + OpenAI gpt-image-2.6-sunburst (G8L-84)",
+    "model": "FLUX Klein (flux-3-image-klein, Black Forest Labs API) + OpenAI gpt-image-2.6-sunburst (G8L-47) + OpenAI gpt-image-2.6-sunburst (G8L-50) + OpenAI gpt-image-2.6-sunburst (G8L-55) + OpenAI gpt-image-2.6-sunburst (G8L-66) + OpenAI gpt-image-2.6-sunburst (G8L-76) + OpenAI gpt-image-2.6-sunburst (G8L-80) + OpenAI gpt-image-2.6-sunburst (G8L-84) + OpenAI gpt-image-2.6-sunburst (G8L-97)",
     "provider": "Black Forest Labs (direct API)",
     "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
   },
@@ -8342,7 +8342,7 @@
   "assets/images/village/iso/sol/terrain_12.v11.recul.webp": {
     "derived_from": "assets/images/village/iso/sol/terrain_12.v11.webp",
     "how": "off-island ground pushed back by tools/engine/decor-recede.ts calm (G8L-33), run by npm run content: the source file with 78 % of its local contrast and 72 % of its saturation kept, then the day land grade of tools/engine/day-land.ts as countryside (G8L-56), alpha kept, no model call; the painting is the source's",
-    "model": "FLUX Klein (flux-3-image-klein, Black Forest Labs API) + OpenAI gpt-image-2.6-sunburst (G8L-47) + OpenAI gpt-image-2.6-sunburst (G8L-50) + OpenAI gpt-image-2.6-sunburst (G8L-55) + OpenAI gpt-image-2.6-sunburst (G8L-62) + OpenAI gpt-image-2.6-sunburst (G8L-66) + OpenAI gpt-image-2.6-sunburst (G8L-76) + OpenAI gpt-image-2.6-sunburst (G8L-80) + OpenAI gpt-image-2.6-sunburst (G8L-84)",
+    "model": "FLUX Klein (flux-3-image-klein, Black Forest Labs API) + OpenAI gpt-image-2.6-sunburst (G8L-47) + OpenAI gpt-image-2.6-sunburst (G8L-50) + OpenAI gpt-image-2.6-sunburst (G8L-55) + OpenAI gpt-image-2.6-sunburst (G8L-62) + OpenAI gpt-image-2.6-sunburst (G8L-66) + OpenAI gpt-image-2.6-sunburst (G8L-76) + OpenAI gpt-image-2.6-sunburst (G8L-80) + OpenAI gpt-image-2.6-sunburst (G8L-84) + OpenAI gpt-image-2.6-sunburst (G8L-97)",
     "provider": "Black Forest Labs (direct API)",
     "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
   },
@@ -8636,7 +8636,7 @@
   "assets/images/village/iso/sol/terrain_21.v10.recul.webp": {
     "derived_from": "assets/images/village/iso/sol/terrain_21.v10.webp",
     "how": "off-island ground pushed back by tools/engine/decor-recede.ts calm (G8L-33), run by npm run content: the source file with 78 % of its local contrast and 72 % of its saturation kept, then the day land grade of tools/engine/day-land.ts as countryside (G8L-56), alpha kept, no model call; the painting is the source's",
-    "model": "FLUX Klein (flux-3-image-klein, Black Forest Labs API) + OpenAI gpt-image-2.6-sunburst (G8L-47) + OpenAI gpt-image-2.6-sunburst (G8L-50) + OpenAI gpt-image-2.6-sunburst (G8L-55) + OpenAI gpt-image-2.6-sunburst (G8L-62) + OpenAI gpt-image-2.6-sunburst (G8L-66) + OpenAI gpt-image-2.6-sunburst (G8L-76) + OpenAI gpt-image-2.6-sunburst (G8L-80) + OpenAI gpt-image-2.6-sunburst (G8L-84)",
+    "model": "FLUX Klein (flux-3-image-klein, Black Forest Labs API) + OpenAI gpt-image-2.6-sunburst (G8L-47) + OpenAI gpt-image-2.6-sunburst (G8L-50) + OpenAI gpt-image-2.6-sunburst (G8L-55) + OpenAI gpt-image-2.6-sunburst (G8L-62) + OpenAI gpt-image-2.6-sunburst (G8L-66) + OpenAI gpt-image-2.6-sunburst (G8L-76) + OpenAI gpt-image-2.6-sunburst (G8L-80) + OpenAI gpt-image-2.6-sunburst (G8L-84) + OpenAI gpt-image-2.6-sunburst (G8L-97)",
     "provider": "Black Forest Labs (direct API)",
     "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
   },
@@ -8657,7 +8657,7 @@
   "assets/images/village/iso/sol/terrain_21.v11.recul.webp": {
     "derived_from": "assets/images/village/iso/sol/terrain_21.v11.webp",
     "how": "off-island ground pushed back by tools/engine/decor-recede.ts calm (G8L-33), run by npm run content: the source file with 78 % of its local contrast and 72 % of its saturation kept, then the day land grade of tools/engine/day-land.ts as countryside (G8L-56), alpha kept, no model call; the painting is the source's",
-    "model": "FLUX Klein (flux-3-image-klein, Black Forest Labs API) + OpenAI gpt-image-2.6-sunburst (G8L-47) + OpenAI gpt-image-2.6-sunburst (G8L-50) + OpenAI gpt-image-2.6-sunburst (G8L-55) + OpenAI gpt-image-2.6-sunburst (G8L-62) + OpenAI gpt-image-2.6-sunburst (G8L-66) + OpenAI gpt-image-2.6-sunburst (G8L-76) + OpenAI gpt-image-2.6-sunburst (G8L-80) + OpenAI gpt-image-2.6-sunburst (G8L-84)",
+    "model": "FLUX Klein (flux-3-image-klein, Black Forest Labs API) + OpenAI gpt-image-2.6-sunburst (G8L-47) + OpenAI gpt-image-2.6-sunburst (G8L-50) + OpenAI gpt-image-2.6-sunburst (G8L-55) + OpenAI gpt-image-2.6-sunburst (G8L-62) + OpenAI gpt-image-2.6-sunburst (G8L-66) + OpenAI gpt-image-2.6-sunburst (G8L-76) + OpenAI gpt-image-2.6-sunburst (G8L-80) + OpenAI gpt-image-2.6-sunburst (G8L-84) + OpenAI gpt-image-2.6-sunburst (G8L-97)",
     "provider": "Black Forest Labs (direct API)",
     "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
   },

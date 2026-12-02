@@ -15,7 +15,7 @@
     "id": "guardian_stag_young",
     "frames": 6,
     "fps": 6,
-    "anchor": [234.0, 539.8],
+    "anchor": [237.0, 493.7],
     "day": "assets/images/village/iso/creatures/guardian_stag_young.webp",
     "night": "assets/images/village/iso/creatures/guardian_stag_young.nuit.webp",
     "production": false
@@ -35,8 +35,9 @@
       "weight": 1,
       "duration": [3000, 6000],
       "frames": [
-        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 2, 2, 2, 3, 3,
-        3, 3, 3, 3, 3, 3, 3, 3, 2, 2, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 2,
+        2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        0, 0, 0, 0
       ],
       "next": ["proud", "own", "prowl"],
       "opens": true,

@@ -16,6 +16,7 @@ import { VillageMap } from "@/components/village/engine/VillageMap";
 import { ecrireDump } from "@/components/village/iso/dumpSprites";
 import { trainingOf } from "@/components/village/training";
 import { ISO_POC } from "@/constants/isoPoc";
+import { ANIMALS } from "@/db/crestRules";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { JOUR_SEUL } from "@/src/distribution";
 import { project } from "@/src/engine/core/projection";
@@ -44,6 +45,7 @@ import { bandAt, lightOf } from "@/src/village/light";
  * - `at`: `gx,gy`, with `zoom`: centres the zoomed view on that grid cell's projection instead of the scene's middle.
  * - `cadre`: `app` lays the map out in the app's map area (PHONE_AREA, 412 x 775 dp, top left) with the app's band
  *   (APP_BAND), as the village tab shows it; absent, the map fills the screen with no band.
+ * - `crest`: `<animal>.<stage>` (`bear.adult`, `salmon.legendary`): the hero's crest, so its guardian shows; absent or invalid, none.
  * - `probe`: comma list of measurement switches, off by default: `noshadow` (no soft shadow on map hosts),
  *   `nofilter` (no CSS filter on night figures), `nofar` (far set off, every host decodes at the level),
  *   `blurshadow` (the outset shadows as blurred boxShadow, the pre-gradient look; gradients are the default).
@@ -66,12 +68,21 @@ export type DevIsoParams = Partial<
     | "at"
     | "cadre"
     | "probe"
+    | "crest"
     | "jour",
     string
   >
 >;
 
 const QUALITIES = ["rich", "standard", "lite"] as const;
+const CREST_STAGES = ["young", "adult", "venerable", "legendary"] as const;
+
+/** `crest=bear.adult`: an animal of db/crestRules and a stage, else no crest. */
+function devCrest(raw: string | undefined): SceneInput["village"]["crest"] {
+  const [, animal = "", stage] = /^([a-z]+)\.([a-z]+)$/.exec(raw ?? "") ?? [];
+  const s = CREST_STAGES.find((x) => x === stage);
+  return (ANIMALS as readonly string[]).includes(animal) && s ? { animal, stage: s } : null;
+}
 
 // Own keys only: `"toString" in buildings` is true.
 const isBuilding = (id: string): id is BuildingId => Object.hasOwn(content.buildings, id);
@@ -120,7 +131,7 @@ export function devSceneInput(
       schemaVersion: 1,
       villageLevel: level,
       buildings: drawn,
-      crest: null,
+      crest: devCrest(params.crest),
       vocation: null,
       seed: 1,
       earned: [],

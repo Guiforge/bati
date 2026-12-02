@@ -11,10 +11,13 @@ import {
   rareReport,
   type VisualStage,
 } from "@/src/engine/behaviour/life";
+import { planWave, type WavePlan, waveInputFor } from "@/src/engine/behaviour/plan";
 import type { Footprint } from "@/src/engine/core/footprint";
 import type { Cell } from "@/src/engine/core/grid";
 import { rngFromKey } from "@/src/engine/core/rng";
 import { mergeRanks, slotFits } from "@/src/engine/scene/merge";
+import type { Crest } from "@/src/engine/scene/types";
+import { maxBases, sceneOf, villageInput } from "@/tools/engine/scene-cmd";
 
 const HORIZON = content.tradeConfig().horizonMs;
 // the hens are hidden in content until painted (`light: "night"`, no sheet, see plan.ts placeSpots); the planner is still held to them as day animals
@@ -404,6 +407,66 @@ describe("planLife horizon", () => {
           expect(v).toBeLessThanOrEqual(1.1 * speed + 1e-6);
         }
     expect(walks).toBeGreaterThan(50);
+  });
+});
+
+// The guardian: one life entry per crest stage (`crest: "bear.adult"`), placed by placeSpots only on its crest; the
+// hall's cat (`crest: "none"`) only with no crest, so a shown guardian adds no animated node.
+describe("the guardian follows the hero's crest", () => {
+  const plan = (crest: Crest | null, level = 12, day = 3): WavePlan =>
+    planWave(
+      waveInputFor({
+        content,
+        input: villageInput(level, "day", null, "standard", day, "day", "max", {}, null, crest),
+        scene: sceneOf({
+          n: level,
+          light: "day",
+          quality: "standard",
+          day,
+          bases: maxBases(level),
+        }),
+        startMs: 0,
+        waveSinceMount: 0,
+        start: {},
+        party: false,
+        favoured: null,
+      }),
+    );
+  const shown = (p: WavePlan) =>
+    p.actors
+      .map((a) => a.configId)
+      .filter((id) => id.startsWith("guardian_") || id === "cat_hall")
+      .sort();
+
+  test("no crest: the hall's cat and no guardian", () => {
+    expect(shown(plan(null))).toEqual(["cat_hall"]);
+  });
+
+  test.failing("bear.adult: the adult bear alone, the hall's cat hidden", () => {
+    expect(shown(plan({ animal: "bear", stage: "adult" }))).toEqual(["guardian_bear_adult"]);
+  });
+
+  test.failing("each bear stage shows its own entry and no other", () => {
+    for (const stage of ["young", "adult", "venerable", "legendary"] as const)
+      expect(shown(plan({ animal: "bear", stage }))).toEqual([`guardian_bear_${stage}`]);
+  });
+
+  test.failing("the bear stands on its own cells at every level, never with the hall's cat", () => {
+    const cells = new Set(
+      (
+        content.mapAt(12).places.cells as Record<string, { cells: number[][] }>
+      ).guardian_bear?.cells.map((c) => `${c[0]},${c[1]}`),
+    );
+    for (let level = 1; level <= 12; level++) {
+      const actors = plan({ animal: "bear", stage: "adult" }, level).actors;
+      const bear = actors.filter((a) => a.configId === "guardian_bear_adult");
+      expect({ level, n: bear.length }).toEqual({ level, n: 1 });
+      expect({ level, cell: cells.has(bear[0]?.id.split("@")[1] ?? "") }).toEqual({
+        level,
+        cell: true,
+      });
+      expect(actors.some((a) => a.configId === "cat_hall")).toBe(false);
+    }
   });
 });
 

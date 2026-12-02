@@ -232,4 +232,27 @@ describe("life schema", () => {
     expect(pathsOf({ ...hen(), stage: "huge" })).toEqual(["life.stage"]);
     expect(pathsOf({ ...hen(), light: "dusk" })).toEqual(["life.light"]);
   });
+
+  test("crest is optional, none or <animal>.<stage>, anything else fails at life.crest", () => {
+    expect(errs({ ...hen(), crest: "none" })).toEqual([]);
+    expect(errs({ ...hen(), crest: "bear.legendary" })).toEqual([]);
+    for (const crest of ["bear", "bear.old", "Bear.adult", "", 1])
+      expect({ crest, p: pathsOf({ ...hen(), crest }) }).toEqual({ crest, p: ["life.crest"] });
+  });
+
+  test.failing("the hall's cat shows with no crest, each guardian on its own crest", () => {
+    expect(real("cat_hall").crest).toBe("none");
+    expect(real("cat").crest).toBeUndefined();
+    for (const stage of ["young", "adult", "venerable", "legendary"]) {
+      const g = real(`guardian_bear_${stage}`);
+      expect({ stage, e: errs(g) }).toEqual({ stage, e: [] });
+      expect(g).toMatchObject({
+        crest: `bear.${stage}`,
+        home: "place:guardian_bear",
+        light: "any",
+        count: 1,
+        presence: 1,
+      });
+    }
+  });
 });

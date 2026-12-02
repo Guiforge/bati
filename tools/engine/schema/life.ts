@@ -46,6 +46,11 @@ export const life = z
       .regex(/^(building|place):[A-Za-z][A-Za-z0-9_]*$|^perches$/, "a ref or perches"),
     stage: z.enum(["rough", "solid", "grand", "legendary", "mythic"]).nullable(),
     light: z.enum(["day", "night", "any"]),
+    /** Shown only for this hero crest (`<animal>.<stage>`), or with no crest at all (`none`); absent, always. */
+    crest: z
+      .string()
+      .regex(/^none$|^[a-z]+\.(young|adult|venerable|legendary)$/, "none or <animal>.<stage>")
+      .optional(),
     count: z.int().min(1),
     perWave: z.strictObject({ max: z.int().min(1), more: z.number().min(0).max(1) }),
     presence: z.number().gt(0).max(1),

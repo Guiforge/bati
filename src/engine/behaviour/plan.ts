@@ -16,6 +16,7 @@ import { hostOf, PARKED, restingHosts } from "../scene/parked";
 import type {
   BuildingId,
   Content,
+  Crest,
   DayBand,
   Entity,
   EntityId,
@@ -82,6 +83,8 @@ export type WaveInput = {
   quality: QualityLevel;
   /** Standing buildings -> drawn stage. */
   stages: Readonly<Record<string, VisualStage>>;
+  /** The hero's crest: a life entry with a `crest` shows only on its match ("bear.adult"), "none" only with no crest; absent, none. */
+  crest?: Crest | null;
 };
 export type WavePlan = {
   wave: number;
@@ -361,8 +364,11 @@ function placeSpots(w: World): void {
   // A flier of the other light stays home too (G8L-25: the birds' shadows crossed the night, lighter than its ground)
   const side = input.light === "night" ? "night" : "day";
   // ponytail: hen.json and hen_barn.json are hidden here, not deleted: `light: "night"` with no night painting never passes this filter, so the blockout chevrons spawn nowhere; trigger: the painted hen sheet, then restore `light: "any"` and both sheet paths (the blockout, life/blockout/hen.webp, was deleted as an orphan: `git log --diff-filter=D -- content/village/life/blockout/hen.webp`).
+  const crest = input.crest ? `${input.crest.animal}.${input.crest.stage}` : "none";
   const painted = Object.entries(input.content.lifeConfig()).filter(
-    ([, c]) => c.light === "any" || (c.light === side && c.sheet[side]),
+    ([, c]) =>
+      ((c as { crest?: string }).crest ?? crest) === crest &&
+      (c.light === "any" || (c.light === side && c.sheet[side])),
   );
   for (const [cfgId, c] of painted) {
     const kind = c.light === "any" ? "animal" : "air";
@@ -973,5 +979,6 @@ export function waveInputFor(a: {
     band: input.band,
     quality: input.quality,
     stages,
+    crest: input.village.crest,
   };
 }

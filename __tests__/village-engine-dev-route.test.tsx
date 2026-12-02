@@ -212,6 +212,19 @@ describe.each([
       ])
         expect(devSceneInput(p, clock())).toEqual(full(12));
     });
+
+    test("crest=<animal>.<stage> gives the hero that crest, anything else none", () => {
+      expect(devSceneInput({ crest: "bear.legendary" }, clock()).village.crest).toEqual({
+        animal: "bear",
+        stage: "legendary",
+      });
+      expect(devSceneInput({ crest: "salmon.young" }, clock()).village.crest).toEqual({
+        animal: "salmon",
+        stage: "young",
+      });
+      for (const crest of [undefined, "bear", "bear.old", "wyvern.adult", "bear.adult.x"])
+        expect(devSceneInput({ crest }, clock()).village.crest).toBeNull();
+    });
   });
 
   describe("app/dev-iso.tsx", () => {

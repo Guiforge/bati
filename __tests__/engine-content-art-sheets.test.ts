@@ -214,6 +214,10 @@ describe("sheets in the node index", () => {
       "cat_hall",
       "dragon",
       "fireflies",
+      "guardian_bear_adult",
+      "guardian_bear_legendary",
+      "guardian_bear_venerable",
+      "guardian_bear_young",
       "hen",
       "hen_barn",
       "mice",
@@ -232,6 +236,13 @@ describe("sheets in the node index", () => {
     expect(sh.animalSheets.cat).toEqual(strip(3, 157, 128, [78.5, 128], "cat_bande"));
     expect(sh.animalSheets.birds).toEqual(strip(3, 142, 106, [71, 106], "bird_bande"));
     expect(sh.animalSheets.mice).toEqual(strip(3, 155, 109, [77.5, 109], "mouse_bande"));
+  });
+
+  test("a guardian is one still frame, anchored at its body's middle on the ground", () => {
+    expect(sh.animalSheets.guardian_bear_adult).toEqual({
+      ...strip(1, 478, 347, [212.5, 293.8], "guardian_bear_adult"),
+      fps: 1,
+    });
   });
 
   test("the hens (hidden until painted), the dragon and fireflies have no image", () => {

@@ -4727,6 +4727,14 @@ export const map: MapContent = {
         from: 6,
         walkTarget: true,
       },
+      guardian_bear: {
+        cells: [
+          [9, 7],
+          [4, -1],
+        ],
+        from: 1,
+        walkTarget: false,
+      },
       heroes_hall: {
         cells: [
           [6, 4],

@@ -58,7 +58,7 @@ describe("engine life command", () => {
   });
 
   // the guardian: a life entry like any other, one per crest stage
-  test.failing("life guardian_bear_adult --json reports the bear's rare acts", () => {
+  test("life guardian_bear_adult --json reports the bear's rare acts", () => {
     const r = run(["life", "guardian_bear_adult", "--days", "30", "--json"]);
     expect(r.code).toBe(0);
     expect(JSON.parse(r.stdout)).toMatchObject({ id: "guardian_bear_adult", days: 30 });

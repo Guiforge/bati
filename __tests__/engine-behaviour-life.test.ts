@@ -442,16 +442,16 @@ describe("the guardian follows the hero's crest", () => {
     expect(shown(plan(null))).toEqual(["cat_hall"]);
   });
 
-  test.failing("bear.adult: the adult bear alone, the hall's cat hidden", () => {
+  test("bear.adult: the adult bear alone, the hall's cat hidden", () => {
     expect(shown(plan({ animal: "bear", stage: "adult" }))).toEqual(["guardian_bear_adult"]);
   });
 
-  test.failing("each bear stage shows its own entry and no other", () => {
+  test("each bear stage shows its own entry and no other", () => {
     for (const stage of ["young", "adult", "venerable", "legendary"] as const)
       expect(shown(plan({ animal: "bear", stage }))).toEqual([`guardian_bear_${stage}`]);
   });
 
-  test.failing("the bear stands on its own cells at every level, never with the hall's cat", () => {
+  test("the bear stands on its own cells at every level, never with the hall's cat", () => {
     const cells = new Set(
       (
         content.mapAt(12).places.cells as Record<string, { cells: number[][] }>

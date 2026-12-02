@@ -32,7 +32,7 @@ export { staticOrder } from "./order";
 export { roadsAt } from "./roads";
 export { shadowsOf } from "./shadows";
 export { skirtsConfig } from "./skirts";
-export const imageFingerprint = "3f536f000c5590da";
+export const imageFingerprint = "1a26bcbe62e414a6";
 const actorSheets = {
   acolyte: {
     asleep: {
@@ -5564,6 +5564,78 @@ const animalSheets = {
     frame: null,
     frames: 2,
     night: null,
+    rows: 1,
+  },
+  guardian_bear_adult: {
+    anchor: [212.5, 293.8],
+    columns: 1,
+    day: {
+      h: 347,
+      src: require("../../../assets/images/village/iso/creatures/guardian_bear_adult.webp"),
+      w: 478,
+    },
+    fps: 1,
+    frame: [478, 347],
+    frames: 1,
+    night: {
+      h: 347,
+      src: require("../../../assets/images/village/iso/creatures/guardian_bear_adult.nuit.webp"),
+      w: 478,
+    },
+    rows: 1,
+  },
+  guardian_bear_legendary: {
+    anchor: [255.5, 361.2],
+    columns: 1,
+    day: {
+      h: 426,
+      src: require("../../../assets/images/village/iso/creatures/guardian_bear_legendary.webp"),
+      w: 576,
+    },
+    fps: 1,
+    frame: [576, 426],
+    frames: 1,
+    night: {
+      h: 426,
+      src: require("../../../assets/images/village/iso/creatures/guardian_bear_legendary.nuit.webp"),
+      w: 576,
+    },
+    rows: 1,
+  },
+  guardian_bear_venerable: {
+    anchor: [212.5, 287.1],
+    columns: 1,
+    day: {
+      h: 340,
+      src: require("../../../assets/images/village/iso/creatures/guardian_bear_venerable.webp"),
+      w: 478,
+    },
+    fps: 1,
+    frame: [478, 340],
+    frames: 1,
+    night: {
+      h: 340,
+      src: require("../../../assets/images/village/iso/creatures/guardian_bear_venerable.nuit.webp"),
+      w: 478,
+    },
+    rows: 1,
+  },
+  guardian_bear_young: {
+    anchor: [183.5, 234.8],
+    columns: 1,
+    day: {
+      h: 280,
+      src: require("../../../assets/images/village/iso/creatures/guardian_bear_young.webp"),
+      w: 412,
+    },
+    fps: 1,
+    frame: [412, 280],
+    frames: 1,
+    night: {
+      h: 280,
+      src: require("../../../assets/images/village/iso/creatures/guardian_bear_young.nuit.webp"),
+      w: 412,
+    },
     rows: 1,
   },
   hen: {

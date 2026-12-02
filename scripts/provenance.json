@@ -4963,6 +4963,190 @@
     "how": "the retained P4 day painting, re-encoded WebP q90",
     "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
   },
+  "assets/images/village/iso/creatures/guardian_bear_adult.nuit.webp": {
+    "model": "gpt-image-2.6-sunburst (OpenAI Images API), quality high, complexity medium, session gardien-pilot",
+    "provider": "OpenAI Images API",
+    "derived_from": "~/.cache/bati-art-loop/iso/gardien/out/bear_a.png (sha256 7169b73b8609caa8), through its day sheet assets/images/village/iso/creatures/guardian_bear_adult.webp",
+    "how": "Guardian pilot (~/.cache/bati-art-loop/iso/gardien: prep.py, paint.py, cut.py, sheet.py): the four bear portraits of assets/images/animals on magenta as image 1, two finished villagers and the painted cat as the style sheet (image 2), one edit painting the four ages in a row (first attempt; this stage's figure split out by opaque column runs, the young one replaced by a second edit). The model's own alpha, partial alpha snapped; scaled to its body width (adult and venerable 379 art px, legendary 457, so 31.6 and 38.1 dp on the map), a soft contact shadow painted under it leaning right like SUN.dir (alpha 0.42, blur 3.5 percent of the width), on a one-frame canvas anchored at the body's middle 5 percent above its lowest pixel; WebP q90 with alpha (PIL, method 6). Night: scripts/iso/famille_jour.nuit with no lights, as cat_bande.nuit.webp.",
+    "prompt": "Image 1 shows the same brown bear at four ages, from left to right. Paint the same four bears again, same order, well apart in one row, each one calm and resting, lying on its belly with its forelegs stretched in front and its head raised, watching quietly: a guardian keeping watch, not a pet and not a mascot. Keep each bear's fur colour, build and face from image 1. Left: a young cub, small and round, short legs, soft fluffy fur, big ears. Second: an adult brown bear, strong, full grown. Third: the same bear old: a grey muzzle, grey around the eyes, a greying back, thinner fur. Fourth: the legendary bear, the largest, massive shoulders, a thick ruff, old healed scars across the face, a dark faded crimson wool cloth knotted round its neck. The four bears share one ground line and one scale, the cub about half the length of the adult, the legendary bear a little larger than the adult. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no magic, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: no ground, no grass, no cast shadow, no other object.",
+    "tokens": {
+      "input_tokens": 2977,
+      "input_tokens_details": {
+        "image_tokens": 2560,
+        "text_tokens": 417
+      },
+      "output_tokens": 1372,
+      "output_tokens_details": {
+        "image_tokens": 1372,
+        "text_tokens": 0
+      },
+      "total_tokens": 4349
+    },
+    "cost": 0,
+    "date": "2026-12-02",
+    "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0"
+  },
+  "assets/images/village/iso/creatures/guardian_bear_adult.webp": {
+    "model": "gpt-image-2.6-sunburst (OpenAI Images API), quality high, complexity medium, session gardien-pilot",
+    "provider": "OpenAI Images API",
+    "derived_from": "~/.cache/bati-art-loop/iso/gardien/out/bear_a.png (sha256 7169b73b8609caa8)",
+    "how": "Guardian pilot (~/.cache/bati-art-loop/iso/gardien: prep.py, paint.py, cut.py, sheet.py): the four bear portraits of assets/images/animals on magenta as image 1, two finished villagers and the painted cat as the style sheet (image 2), one edit painting the four ages in a row (first attempt; this stage's figure split out by opaque column runs, the young one replaced by a second edit). The model's own alpha, partial alpha snapped; scaled to its body width (adult and venerable 379 art px, legendary 457, so 31.6 and 38.1 dp on the map), a soft contact shadow painted under it leaning right like SUN.dir (alpha 0.42, blur 3.5 percent of the width), on a one-frame canvas anchored at the body's middle 5 percent above its lowest pixel; WebP q90 with alpha (PIL, method 6).",
+    "prompt": "Image 1 shows the same brown bear at four ages, from left to right. Paint the same four bears again, same order, well apart in one row, each one calm and resting, lying on its belly with its forelegs stretched in front and its head raised, watching quietly: a guardian keeping watch, not a pet and not a mascot. Keep each bear's fur colour, build and face from image 1. Left: a young cub, small and round, short legs, soft fluffy fur, big ears. Second: an adult brown bear, strong, full grown. Third: the same bear old: a grey muzzle, grey around the eyes, a greying back, thinner fur. Fourth: the legendary bear, the largest, massive shoulders, a thick ruff, old healed scars across the face, a dark faded crimson wool cloth knotted round its neck. The four bears share one ground line and one scale, the cub about half the length of the adult, the legendary bear a little larger than the adult. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no magic, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: no ground, no grass, no cast shadow, no other object.",
+    "tokens": {
+      "input_tokens": 2977,
+      "input_tokens_details": {
+        "image_tokens": 2560,
+        "text_tokens": 417
+      },
+      "output_tokens": 1372,
+      "output_tokens_details": {
+        "image_tokens": 1372,
+        "text_tokens": 0
+      },
+      "total_tokens": 4349
+    },
+    "cost": 0.0638,
+    "date": "2026-12-02",
+    "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0"
+  },
+  "assets/images/village/iso/creatures/guardian_bear_legendary.nuit.webp": {
+    "model": "gpt-image-2.6-sunburst (OpenAI Images API), quality high, complexity medium, session gardien-pilot",
+    "provider": "OpenAI Images API",
+    "derived_from": "~/.cache/bati-art-loop/iso/gardien/out/bear_a.png (sha256 7169b73b8609caa8), through its day sheet assets/images/village/iso/creatures/guardian_bear_legendary.webp",
+    "how": "Guardian pilot (~/.cache/bati-art-loop/iso/gardien: prep.py, paint.py, cut.py, sheet.py): the four bear portraits of assets/images/animals on magenta as image 1, two finished villagers and the painted cat as the style sheet (image 2), one edit painting the four ages in a row (first attempt; this stage's figure split out by opaque column runs, the young one replaced by a second edit). The model's own alpha, partial alpha snapped; scaled to its body width (adult and venerable 379 art px, legendary 457, so 31.6 and 38.1 dp on the map), a soft contact shadow painted under it leaning right like SUN.dir (alpha 0.42, blur 3.5 percent of the width), on a one-frame canvas anchored at the body's middle 5 percent above its lowest pixel; WebP q90 with alpha (PIL, method 6). Night: scripts/iso/famille_jour.nuit with no lights, as cat_bande.nuit.webp.",
+    "prompt": "Image 1 shows the same brown bear at four ages, from left to right. Paint the same four bears again, same order, well apart in one row, each one calm and resting, lying on its belly with its forelegs stretched in front and its head raised, watching quietly: a guardian keeping watch, not a pet and not a mascot. Keep each bear's fur colour, build and face from image 1. Left: a young cub, small and round, short legs, soft fluffy fur, big ears. Second: an adult brown bear, strong, full grown. Third: the same bear old: a grey muzzle, grey around the eyes, a greying back, thinner fur. Fourth: the legendary bear, the largest, massive shoulders, a thick ruff, old healed scars across the face, a dark faded crimson wool cloth knotted round its neck. The four bears share one ground line and one scale, the cub about half the length of the adult, the legendary bear a little larger than the adult. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no magic, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: no ground, no grass, no cast shadow, no other object.",
+    "tokens": {
+      "input_tokens": 2977,
+      "input_tokens_details": {
+        "image_tokens": 2560,
+        "text_tokens": 417
+      },
+      "output_tokens": 1372,
+      "output_tokens_details": {
+        "image_tokens": 1372,
+        "text_tokens": 0
+      },
+      "total_tokens": 4349
+    },
+    "cost": 0,
+    "date": "2026-12-02",
+    "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0"
+  },
+  "assets/images/village/iso/creatures/guardian_bear_legendary.webp": {
+    "model": "gpt-image-2.6-sunburst (OpenAI Images API), quality high, complexity medium, session gardien-pilot",
+    "provider": "OpenAI Images API",
+    "derived_from": "~/.cache/bati-art-loop/iso/gardien/out/bear_a.png (sha256 7169b73b8609caa8)",
+    "how": "Guardian pilot (~/.cache/bati-art-loop/iso/gardien: prep.py, paint.py, cut.py, sheet.py): the four bear portraits of assets/images/animals on magenta as image 1, two finished villagers and the painted cat as the style sheet (image 2), one edit painting the four ages in a row (first attempt; this stage's figure split out by opaque column runs, the young one replaced by a second edit). The model's own alpha, partial alpha snapped; scaled to its body width (adult and venerable 379 art px, legendary 457, so 31.6 and 38.1 dp on the map), a soft contact shadow painted under it leaning right like SUN.dir (alpha 0.42, blur 3.5 percent of the width), on a one-frame canvas anchored at the body's middle 5 percent above its lowest pixel; WebP q90 with alpha (PIL, method 6).",
+    "prompt": "Image 1 shows the same brown bear at four ages, from left to right. Paint the same four bears again, same order, well apart in one row, each one calm and resting, lying on its belly with its forelegs stretched in front and its head raised, watching quietly: a guardian keeping watch, not a pet and not a mascot. Keep each bear's fur colour, build and face from image 1. Left: a young cub, small and round, short legs, soft fluffy fur, big ears. Second: an adult brown bear, strong, full grown. Third: the same bear old: a grey muzzle, grey around the eyes, a greying back, thinner fur. Fourth: the legendary bear, the largest, massive shoulders, a thick ruff, old healed scars across the face, a dark faded crimson wool cloth knotted round its neck. The four bears share one ground line and one scale, the cub about half the length of the adult, the legendary bear a little larger than the adult. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no magic, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: no ground, no grass, no cast shadow, no other object.",
+    "tokens": {
+      "input_tokens": 2977,
+      "input_tokens_details": {
+        "image_tokens": 2560,
+        "text_tokens": 417
+      },
+      "output_tokens": 1372,
+      "output_tokens_details": {
+        "image_tokens": 1372,
+        "text_tokens": 0
+      },
+      "total_tokens": 4349
+    },
+    "cost": 0.0638,
+    "date": "2026-12-02",
+    "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0"
+  },
+  "assets/images/village/iso/creatures/guardian_bear_venerable.nuit.webp": {
+    "model": "gpt-image-2.6-sunburst (OpenAI Images API), quality high, complexity medium, session gardien-pilot",
+    "provider": "OpenAI Images API",
+    "derived_from": "~/.cache/bati-art-loop/iso/gardien/out/bear_a.png (sha256 7169b73b8609caa8), through its day sheet assets/images/village/iso/creatures/guardian_bear_venerable.webp",
+    "how": "Guardian pilot (~/.cache/bati-art-loop/iso/gardien: prep.py, paint.py, cut.py, sheet.py): the four bear portraits of assets/images/animals on magenta as image 1, two finished villagers and the painted cat as the style sheet (image 2), one edit painting the four ages in a row (first attempt; this stage's figure split out by opaque column runs, the young one replaced by a second edit). The model's own alpha, partial alpha snapped; scaled to its body width (adult and venerable 379 art px, legendary 457, so 31.6 and 38.1 dp on the map), a soft contact shadow painted under it leaning right like SUN.dir (alpha 0.42, blur 3.5 percent of the width), on a one-frame canvas anchored at the body's middle 5 percent above its lowest pixel; WebP q90 with alpha (PIL, method 6). Night: scripts/iso/famille_jour.nuit with no lights, as cat_bande.nuit.webp.",
+    "prompt": "Image 1 shows the same brown bear at four ages, from left to right. Paint the same four bears again, same order, well apart in one row, each one calm and resting, lying on its belly with its forelegs stretched in front and its head raised, watching quietly: a guardian keeping watch, not a pet and not a mascot. Keep each bear's fur colour, build and face from image 1. Left: a young cub, small and round, short legs, soft fluffy fur, big ears. Second: an adult brown bear, strong, full grown. Third: the same bear old: a grey muzzle, grey around the eyes, a greying back, thinner fur. Fourth: the legendary bear, the largest, massive shoulders, a thick ruff, old healed scars across the face, a dark faded crimson wool cloth knotted round its neck. The four bears share one ground line and one scale, the cub about half the length of the adult, the legendary bear a little larger than the adult. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no magic, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: no ground, no grass, no cast shadow, no other object.",
+    "tokens": {
+      "input_tokens": 2977,
+      "input_tokens_details": {
+        "image_tokens": 2560,
+        "text_tokens": 417
+      },
+      "output_tokens": 1372,
+      "output_tokens_details": {
+        "image_tokens": 1372,
+        "text_tokens": 0
+      },
+      "total_tokens": 4349
+    },
+    "cost": 0,
+    "date": "2026-12-02",
+    "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0"
+  },
+  "assets/images/village/iso/creatures/guardian_bear_venerable.webp": {
+    "model": "gpt-image-2.6-sunburst (OpenAI Images API), quality high, complexity medium, session gardien-pilot",
+    "provider": "OpenAI Images API",
+    "derived_from": "~/.cache/bati-art-loop/iso/gardien/out/bear_a.png (sha256 7169b73b8609caa8)",
+    "how": "Guardian pilot (~/.cache/bati-art-loop/iso/gardien: prep.py, paint.py, cut.py, sheet.py): the four bear portraits of assets/images/animals on magenta as image 1, two finished villagers and the painted cat as the style sheet (image 2), one edit painting the four ages in a row (first attempt; this stage's figure split out by opaque column runs, the young one replaced by a second edit). The model's own alpha, partial alpha snapped; scaled to its body width (adult and venerable 379 art px, legendary 457, so 31.6 and 38.1 dp on the map), a soft contact shadow painted under it leaning right like SUN.dir (alpha 0.42, blur 3.5 percent of the width), on a one-frame canvas anchored at the body's middle 5 percent above its lowest pixel; WebP q90 with alpha (PIL, method 6).",
+    "prompt": "Image 1 shows the same brown bear at four ages, from left to right. Paint the same four bears again, same order, well apart in one row, each one calm and resting, lying on its belly with its forelegs stretched in front and its head raised, watching quietly: a guardian keeping watch, not a pet and not a mascot. Keep each bear's fur colour, build and face from image 1. Left: a young cub, small and round, short legs, soft fluffy fur, big ears. Second: an adult brown bear, strong, full grown. Third: the same bear old: a grey muzzle, grey around the eyes, a greying back, thinner fur. Fourth: the legendary bear, the largest, massive shoulders, a thick ruff, old healed scars across the face, a dark faded crimson wool cloth knotted round its neck. The four bears share one ground line and one scale, the cub about half the length of the adult, the legendary bear a little larger than the adult. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no magic, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: no ground, no grass, no cast shadow, no other object.",
+    "tokens": {
+      "input_tokens": 2977,
+      "input_tokens_details": {
+        "image_tokens": 2560,
+        "text_tokens": 417
+      },
+      "output_tokens": 1372,
+      "output_tokens_details": {
+        "image_tokens": 1372,
+        "text_tokens": 0
+      },
+      "total_tokens": 4349
+    },
+    "cost": 0.0638,
+    "date": "2026-12-02",
+    "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0"
+  },
+  "assets/images/village/iso/creatures/guardian_bear_young.nuit.webp": {
+    "model": "gpt-image-2.6-sunburst (OpenAI Images API), quality high, complexity medium, session gardien-pilot",
+    "provider": "OpenAI Images API",
+    "derived_from": "~/.cache/bati-art-loop/iso/gardien/out/bearyoung_b.png (sha256 9dbce98093253d1d), through its day sheet assets/images/village/iso/creatures/guardian_bear_young.webp",
+    "how": "Guardian pilot (~/.cache/bati-art-loop/iso/gardien: prep.py, paint2.py, cut.py, sheet.py): the young bear portrait on magenta as image 1, the style sheet as image 2, one edit (candidate b) asking for a yearling already impressive, not a cub. The model's own alpha, partial alpha snapped; scaled to a 327 art px body (27.2 dp on the map), a soft contact shadow painted under it leaning right like SUN.dir, on a one-frame canvas anchored at the body's middle 5 percent above its lowest pixel; WebP q90 with alpha (PIL, method 6). Night: scripts/iso/famille_jour.nuit with no lights, as cat_bande.nuit.webp.",
+    "prompt": "Image 1 shows the young bear of a legendary guardian. Paint it as a young guardian bear, already impressive: a yearling past the cub age, long-legged and strong, about the size of a grown man, lying on its belly with its forelegs stretched in front and its head raised, alert, watching quietly, not cute, not a pet, not a mascot. Keep the fur colour and face of image 1, lighter build than a full adult, bright clean fur. Centred, filling about two thirds of the picture. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no magic, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: no ground, no grass, no cast shadow, no other object.",
+    "tokens": {
+      "input_tokens": 2365,
+      "input_tokens_details": {
+        "image_tokens": 2048,
+        "text_tokens": 317
+      },
+      "output_tokens": 1756,
+      "output_tokens_details": {
+        "image_tokens": 1756,
+        "text_tokens": 0
+      },
+      "total_tokens": 4121
+    },
+    "cost": 0,
+    "date": "2026-12-02",
+    "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0"
+  },
+  "assets/images/village/iso/creatures/guardian_bear_young.webp": {
+    "model": "gpt-image-2.6-sunburst (OpenAI Images API), quality high, complexity medium, session gardien-pilot",
+    "provider": "OpenAI Images API",
+    "derived_from": "~/.cache/bati-art-loop/iso/gardien/out/bearyoung_b.png (sha256 9dbce98093253d1d)",
+    "how": "Guardian pilot (~/.cache/bati-art-loop/iso/gardien: prep.py, paint2.py, cut.py, sheet.py): the young bear portrait on magenta as image 1, the style sheet as image 2, one edit (candidate b) asking for a yearling already impressive, not a cub. The model's own alpha, partial alpha snapped; scaled to a 327 art px body (27.2 dp on the map), a soft contact shadow painted under it leaning right like SUN.dir, on a one-frame canvas anchored at the body's middle 5 percent above its lowest pixel; WebP q90 with alpha (PIL, method 6).",
+    "prompt": "Image 1 shows the young bear of a legendary guardian. Paint it as a young guardian bear, already impressive: a yearling past the cub age, long-legged and strong, about the size of a grown man, lying on its belly with its forelegs stretched in front and its head raised, alert, watching quietly, not cute, not a pet, not a mascot. Keep the fur colour and face of image 1, lighter build than a full adult, bright clean fur. Centred, filling about two thirds of the picture. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no magic, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: no ground, no grass, no cast shadow, no other object.",
+    "tokens": {
+      "input_tokens": 2365,
+      "input_tokens_details": {
+        "image_tokens": 2048,
+        "text_tokens": 317
+      },
+      "output_tokens": 1756,
+      "output_tokens_details": {
+        "image_tokens": 1756,
+        "text_tokens": 0
+      },
+      "total_tokens": 4121
+    },
+    "cost": 0.0707,
+    "date": "2026-12-02",
+    "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0"
+  },
   "assets/images/village/iso/dragon_lair/grand.jour.webp": {
     "model": "FLUX (Black Forest Labs API), the F1 day repaint of the blockout dragon_lair_grand",
     "derived_from": "docs/designs/village-loop/evidence/F1-vague4/dragon_lair_grand_v2.a1.post4.cut.webp",
@@ -18421,189 +18605,5 @@
     "generated_by": "scripts/generate-sounds.py",
     "how": "880 Hz sine wave, 70 ms, 22.05 kHz mono 16-bit PCM, with a 5 ms linear fade at each end so the waveform starts and stops at zero instead of clicking. Written by Python's stdlib `wave` — no sample pack, no recording, no third-party material: the file is a formula, and `python3 scripts/generate-sounds.py` reproduces it byte for byte.",
     "licence": "CC0-1.0 — generated by this repository's own script from a formula"
-  },
-  "assets/images/village/iso/creatures/guardian_bear_adult.webp": {
-    "model": "gpt-image-2.6-sunburst (OpenAI Images API), quality high, complexity medium, session gardien-pilot",
-    "provider": "OpenAI Images API",
-    "derived_from": "~/.cache/bati-art-loop/iso/gardien/out/bear_a.png (sha256 7169b73b8609caa8)",
-    "how": "Guardian pilot (~/.cache/bati-art-loop/iso/gardien: prep.py, paint.py, cut.py, sheet.py): the four bear portraits of assets/images/animals on magenta as image 1, two finished villagers and the painted cat as the style sheet (image 2), one edit painting the four ages in a row (first attempt; this stage's figure split out by opaque column runs, the young one replaced by a second edit). The model's own alpha, partial alpha snapped; scaled to its body width (adult and venerable 379 art px, legendary 457, so 31.6 and 38.1 dp on the map), a soft contact shadow painted under it leaning right like SUN.dir (alpha 0.42, blur 3.5 percent of the width), on a one-frame canvas anchored at the body's middle 5 percent above its lowest pixel; WebP q90 with alpha (PIL, method 6).",
-    "prompt": "Image 1 shows the same brown bear at four ages, from left to right. Paint the same four bears again, same order, well apart in one row, each one calm and resting, lying on its belly with its forelegs stretched in front and its head raised, watching quietly: a guardian keeping watch, not a pet and not a mascot. Keep each bear's fur colour, build and face from image 1. Left: a young cub, small and round, short legs, soft fluffy fur, big ears. Second: an adult brown bear, strong, full grown. Third: the same bear old: a grey muzzle, grey around the eyes, a greying back, thinner fur. Fourth: the legendary bear, the largest, massive shoulders, a thick ruff, old healed scars across the face, a dark faded crimson wool cloth knotted round its neck. The four bears share one ground line and one scale, the cub about half the length of the adult, the legendary bear a little larger than the adult. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no magic, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: no ground, no grass, no cast shadow, no other object.",
-    "tokens": {
-      "input_tokens": 2977,
-      "input_tokens_details": {
-        "image_tokens": 2560,
-        "text_tokens": 417
-      },
-      "output_tokens": 1372,
-      "output_tokens_details": {
-        "image_tokens": 1372,
-        "text_tokens": 0
-      },
-      "total_tokens": 4349
-    },
-    "cost": 0.0638,
-    "date": "2026-12-02",
-    "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0"
-  },
-  "assets/images/village/iso/creatures/guardian_bear_adult.nuit.webp": {
-    "model": "gpt-image-2.6-sunburst (OpenAI Images API), quality high, complexity medium, session gardien-pilot",
-    "provider": "OpenAI Images API",
-    "derived_from": "~/.cache/bati-art-loop/iso/gardien/out/bear_a.png (sha256 7169b73b8609caa8), through its day sheet assets/images/village/iso/creatures/guardian_bear_adult.webp",
-    "how": "Guardian pilot (~/.cache/bati-art-loop/iso/gardien: prep.py, paint.py, cut.py, sheet.py): the four bear portraits of assets/images/animals on magenta as image 1, two finished villagers and the painted cat as the style sheet (image 2), one edit painting the four ages in a row (first attempt; this stage's figure split out by opaque column runs, the young one replaced by a second edit). The model's own alpha, partial alpha snapped; scaled to its body width (adult and venerable 379 art px, legendary 457, so 31.6 and 38.1 dp on the map), a soft contact shadow painted under it leaning right like SUN.dir (alpha 0.42, blur 3.5 percent of the width), on a one-frame canvas anchored at the body's middle 5 percent above its lowest pixel; WebP q90 with alpha (PIL, method 6). Night: scripts/iso/famille_jour.nuit with no lights, as cat_bande.nuit.webp.",
-    "prompt": "Image 1 shows the same brown bear at four ages, from left to right. Paint the same four bears again, same order, well apart in one row, each one calm and resting, lying on its belly with its forelegs stretched in front and its head raised, watching quietly: a guardian keeping watch, not a pet and not a mascot. Keep each bear's fur colour, build and face from image 1. Left: a young cub, small and round, short legs, soft fluffy fur, big ears. Second: an adult brown bear, strong, full grown. Third: the same bear old: a grey muzzle, grey around the eyes, a greying back, thinner fur. Fourth: the legendary bear, the largest, massive shoulders, a thick ruff, old healed scars across the face, a dark faded crimson wool cloth knotted round its neck. The four bears share one ground line and one scale, the cub about half the length of the adult, the legendary bear a little larger than the adult. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no magic, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: no ground, no grass, no cast shadow, no other object.",
-    "tokens": {
-      "input_tokens": 2977,
-      "input_tokens_details": {
-        "image_tokens": 2560,
-        "text_tokens": 417
-      },
-      "output_tokens": 1372,
-      "output_tokens_details": {
-        "image_tokens": 1372,
-        "text_tokens": 0
-      },
-      "total_tokens": 4349
-    },
-    "cost": 0,
-    "date": "2026-12-02",
-    "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0"
-  },
-  "assets/images/village/iso/creatures/guardian_bear_venerable.webp": {
-    "model": "gpt-image-2.6-sunburst (OpenAI Images API), quality high, complexity medium, session gardien-pilot",
-    "provider": "OpenAI Images API",
-    "derived_from": "~/.cache/bati-art-loop/iso/gardien/out/bear_a.png (sha256 7169b73b8609caa8)",
-    "how": "Guardian pilot (~/.cache/bati-art-loop/iso/gardien: prep.py, paint.py, cut.py, sheet.py): the four bear portraits of assets/images/animals on magenta as image 1, two finished villagers and the painted cat as the style sheet (image 2), one edit painting the four ages in a row (first attempt; this stage's figure split out by opaque column runs, the young one replaced by a second edit). The model's own alpha, partial alpha snapped; scaled to its body width (adult and venerable 379 art px, legendary 457, so 31.6 and 38.1 dp on the map), a soft contact shadow painted under it leaning right like SUN.dir (alpha 0.42, blur 3.5 percent of the width), on a one-frame canvas anchored at the body's middle 5 percent above its lowest pixel; WebP q90 with alpha (PIL, method 6).",
-    "prompt": "Image 1 shows the same brown bear at four ages, from left to right. Paint the same four bears again, same order, well apart in one row, each one calm and resting, lying on its belly with its forelegs stretched in front and its head raised, watching quietly: a guardian keeping watch, not a pet and not a mascot. Keep each bear's fur colour, build and face from image 1. Left: a young cub, small and round, short legs, soft fluffy fur, big ears. Second: an adult brown bear, strong, full grown. Third: the same bear old: a grey muzzle, grey around the eyes, a greying back, thinner fur. Fourth: the legendary bear, the largest, massive shoulders, a thick ruff, old healed scars across the face, a dark faded crimson wool cloth knotted round its neck. The four bears share one ground line and one scale, the cub about half the length of the adult, the legendary bear a little larger than the adult. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no magic, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: no ground, no grass, no cast shadow, no other object.",
-    "tokens": {
-      "input_tokens": 2977,
-      "input_tokens_details": {
-        "image_tokens": 2560,
-        "text_tokens": 417
-      },
-      "output_tokens": 1372,
-      "output_tokens_details": {
-        "image_tokens": 1372,
-        "text_tokens": 0
-      },
-      "total_tokens": 4349
-    },
-    "cost": 0.0638,
-    "date": "2026-12-02",
-    "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0"
-  },
-  "assets/images/village/iso/creatures/guardian_bear_venerable.nuit.webp": {
-    "model": "gpt-image-2.6-sunburst (OpenAI Images API), quality high, complexity medium, session gardien-pilot",
-    "provider": "OpenAI Images API",
-    "derived_from": "~/.cache/bati-art-loop/iso/gardien/out/bear_a.png (sha256 7169b73b8609caa8), through its day sheet assets/images/village/iso/creatures/guardian_bear_venerable.webp",
-    "how": "Guardian pilot (~/.cache/bati-art-loop/iso/gardien: prep.py, paint.py, cut.py, sheet.py): the four bear portraits of assets/images/animals on magenta as image 1, two finished villagers and the painted cat as the style sheet (image 2), one edit painting the four ages in a row (first attempt; this stage's figure split out by opaque column runs, the young one replaced by a second edit). The model's own alpha, partial alpha snapped; scaled to its body width (adult and venerable 379 art px, legendary 457, so 31.6 and 38.1 dp on the map), a soft contact shadow painted under it leaning right like SUN.dir (alpha 0.42, blur 3.5 percent of the width), on a one-frame canvas anchored at the body's middle 5 percent above its lowest pixel; WebP q90 with alpha (PIL, method 6). Night: scripts/iso/famille_jour.nuit with no lights, as cat_bande.nuit.webp.",
-    "prompt": "Image 1 shows the same brown bear at four ages, from left to right. Paint the same four bears again, same order, well apart in one row, each one calm and resting, lying on its belly with its forelegs stretched in front and its head raised, watching quietly: a guardian keeping watch, not a pet and not a mascot. Keep each bear's fur colour, build and face from image 1. Left: a young cub, small and round, short legs, soft fluffy fur, big ears. Second: an adult brown bear, strong, full grown. Third: the same bear old: a grey muzzle, grey around the eyes, a greying back, thinner fur. Fourth: the legendary bear, the largest, massive shoulders, a thick ruff, old healed scars across the face, a dark faded crimson wool cloth knotted round its neck. The four bears share one ground line and one scale, the cub about half the length of the adult, the legendary bear a little larger than the adult. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no magic, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: no ground, no grass, no cast shadow, no other object.",
-    "tokens": {
-      "input_tokens": 2977,
-      "input_tokens_details": {
-        "image_tokens": 2560,
-        "text_tokens": 417
-      },
-      "output_tokens": 1372,
-      "output_tokens_details": {
-        "image_tokens": 1372,
-        "text_tokens": 0
-      },
-      "total_tokens": 4349
-    },
-    "cost": 0,
-    "date": "2026-12-02",
-    "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0"
-  },
-  "assets/images/village/iso/creatures/guardian_bear_legendary.webp": {
-    "model": "gpt-image-2.6-sunburst (OpenAI Images API), quality high, complexity medium, session gardien-pilot",
-    "provider": "OpenAI Images API",
-    "derived_from": "~/.cache/bati-art-loop/iso/gardien/out/bear_a.png (sha256 7169b73b8609caa8)",
-    "how": "Guardian pilot (~/.cache/bati-art-loop/iso/gardien: prep.py, paint.py, cut.py, sheet.py): the four bear portraits of assets/images/animals on magenta as image 1, two finished villagers and the painted cat as the style sheet (image 2), one edit painting the four ages in a row (first attempt; this stage's figure split out by opaque column runs, the young one replaced by a second edit). The model's own alpha, partial alpha snapped; scaled to its body width (adult and venerable 379 art px, legendary 457, so 31.6 and 38.1 dp on the map), a soft contact shadow painted under it leaning right like SUN.dir (alpha 0.42, blur 3.5 percent of the width), on a one-frame canvas anchored at the body's middle 5 percent above its lowest pixel; WebP q90 with alpha (PIL, method 6).",
-    "prompt": "Image 1 shows the same brown bear at four ages, from left to right. Paint the same four bears again, same order, well apart in one row, each one calm and resting, lying on its belly with its forelegs stretched in front and its head raised, watching quietly: a guardian keeping watch, not a pet and not a mascot. Keep each bear's fur colour, build and face from image 1. Left: a young cub, small and round, short legs, soft fluffy fur, big ears. Second: an adult brown bear, strong, full grown. Third: the same bear old: a grey muzzle, grey around the eyes, a greying back, thinner fur. Fourth: the legendary bear, the largest, massive shoulders, a thick ruff, old healed scars across the face, a dark faded crimson wool cloth knotted round its neck. The four bears share one ground line and one scale, the cub about half the length of the adult, the legendary bear a little larger than the adult. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no magic, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: no ground, no grass, no cast shadow, no other object.",
-    "tokens": {
-      "input_tokens": 2977,
-      "input_tokens_details": {
-        "image_tokens": 2560,
-        "text_tokens": 417
-      },
-      "output_tokens": 1372,
-      "output_tokens_details": {
-        "image_tokens": 1372,
-        "text_tokens": 0
-      },
-      "total_tokens": 4349
-    },
-    "cost": 0.0638,
-    "date": "2026-12-02",
-    "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0"
-  },
-  "assets/images/village/iso/creatures/guardian_bear_legendary.nuit.webp": {
-    "model": "gpt-image-2.6-sunburst (OpenAI Images API), quality high, complexity medium, session gardien-pilot",
-    "provider": "OpenAI Images API",
-    "derived_from": "~/.cache/bati-art-loop/iso/gardien/out/bear_a.png (sha256 7169b73b8609caa8), through its day sheet assets/images/village/iso/creatures/guardian_bear_legendary.webp",
-    "how": "Guardian pilot (~/.cache/bati-art-loop/iso/gardien: prep.py, paint.py, cut.py, sheet.py): the four bear portraits of assets/images/animals on magenta as image 1, two finished villagers and the painted cat as the style sheet (image 2), one edit painting the four ages in a row (first attempt; this stage's figure split out by opaque column runs, the young one replaced by a second edit). The model's own alpha, partial alpha snapped; scaled to its body width (adult and venerable 379 art px, legendary 457, so 31.6 and 38.1 dp on the map), a soft contact shadow painted under it leaning right like SUN.dir (alpha 0.42, blur 3.5 percent of the width), on a one-frame canvas anchored at the body's middle 5 percent above its lowest pixel; WebP q90 with alpha (PIL, method 6). Night: scripts/iso/famille_jour.nuit with no lights, as cat_bande.nuit.webp.",
-    "prompt": "Image 1 shows the same brown bear at four ages, from left to right. Paint the same four bears again, same order, well apart in one row, each one calm and resting, lying on its belly with its forelegs stretched in front and its head raised, watching quietly: a guardian keeping watch, not a pet and not a mascot. Keep each bear's fur colour, build and face from image 1. Left: a young cub, small and round, short legs, soft fluffy fur, big ears. Second: an adult brown bear, strong, full grown. Third: the same bear old: a grey muzzle, grey around the eyes, a greying back, thinner fur. Fourth: the legendary bear, the largest, massive shoulders, a thick ruff, old healed scars across the face, a dark faded crimson wool cloth knotted round its neck. The four bears share one ground line and one scale, the cub about half the length of the adult, the legendary bear a little larger than the adult. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no magic, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: no ground, no grass, no cast shadow, no other object.",
-    "tokens": {
-      "input_tokens": 2977,
-      "input_tokens_details": {
-        "image_tokens": 2560,
-        "text_tokens": 417
-      },
-      "output_tokens": 1372,
-      "output_tokens_details": {
-        "image_tokens": 1372,
-        "text_tokens": 0
-      },
-      "total_tokens": 4349
-    },
-    "cost": 0,
-    "date": "2026-12-02",
-    "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0"
-  },
-  "assets/images/village/iso/creatures/guardian_bear_young.webp": {
-    "model": "gpt-image-2.6-sunburst (OpenAI Images API), quality high, complexity medium, session gardien-pilot",
-    "provider": "OpenAI Images API",
-    "derived_from": "~/.cache/bati-art-loop/iso/gardien/out/bearyoung_b.png (sha256 9dbce98093253d1d)",
-    "how": "Guardian pilot (~/.cache/bati-art-loop/iso/gardien: prep.py, paint2.py, cut.py, sheet.py): the young bear portrait on magenta as image 1, the style sheet as image 2, one edit (candidate b) asking for a yearling already impressive, not a cub. The model's own alpha, partial alpha snapped; scaled to a 327 art px body (27.2 dp on the map), a soft contact shadow painted under it leaning right like SUN.dir, on a one-frame canvas anchored at the body's middle 5 percent above its lowest pixel; WebP q90 with alpha (PIL, method 6).",
-    "prompt": "Image 1 shows the young bear of a legendary guardian. Paint it as a young guardian bear, already impressive: a yearling past the cub age, long-legged and strong, about the size of a grown man, lying on its belly with its forelegs stretched in front and its head raised, alert, watching quietly, not cute, not a pet, not a mascot. Keep the fur colour and face of image 1, lighter build than a full adult, bright clean fur. Centred, filling about two thirds of the picture. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no magic, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: no ground, no grass, no cast shadow, no other object.",
-    "tokens": {
-      "input_tokens": 2365,
-      "input_tokens_details": {
-        "image_tokens": 2048,
-        "text_tokens": 317
-      },
-      "output_tokens": 1756,
-      "output_tokens_details": {
-        "image_tokens": 1756,
-        "text_tokens": 0
-      },
-      "total_tokens": 4121
-    },
-    "cost": 0.0707,
-    "date": "2026-12-02",
-    "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0"
-  },
-  "assets/images/village/iso/creatures/guardian_bear_young.nuit.webp": {
-    "model": "gpt-image-2.6-sunburst (OpenAI Images API), quality high, complexity medium, session gardien-pilot",
-    "provider": "OpenAI Images API",
-    "derived_from": "~/.cache/bati-art-loop/iso/gardien/out/bearyoung_b.png (sha256 9dbce98093253d1d), through its day sheet assets/images/village/iso/creatures/guardian_bear_young.webp",
-    "how": "Guardian pilot (~/.cache/bati-art-loop/iso/gardien: prep.py, paint2.py, cut.py, sheet.py): the young bear portrait on magenta as image 1, the style sheet as image 2, one edit (candidate b) asking for a yearling already impressive, not a cub. The model's own alpha, partial alpha snapped; scaled to a 327 art px body (27.2 dp on the map), a soft contact shadow painted under it leaning right like SUN.dir, on a one-frame canvas anchored at the body's middle 5 percent above its lowest pixel; WebP q90 with alpha (PIL, method 6). Night: scripts/iso/famille_jour.nuit with no lights, as cat_bande.nuit.webp.",
-    "prompt": "Image 1 shows the young bear of a legendary guardian. Paint it as a young guardian bear, already impressive: a yearling past the cub age, long-legged and strong, about the size of a grown man, lying on its belly with its forelegs stretched in front and its head raised, alert, watching quietly, not cute, not a pet, not a mascot. Keep the fur colour and face of image 1, lighter build than a full adult, bright clean fur. Centred, filling about two thirds of the picture. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no magic, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: no ground, no grass, no cast shadow, no other object.",
-    "tokens": {
-      "input_tokens": 2365,
-      "input_tokens_details": {
-        "image_tokens": 2048,
-        "text_tokens": 317
-      },
-      "output_tokens": 1756,
-      "output_tokens_details": {
-        "image_tokens": 1756,
-        "text_tokens": 0
-      },
-      "total_tokens": 4121
-    },
-    "cost": 0,
-    "date": "2026-12-02",
-    "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0"
   }
 }

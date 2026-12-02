@@ -59,6 +59,9 @@ const definition = z
       )
       .default([]),
     banner: z.boolean().default(true),
+    // Ranks lot: the rank coin's shift from the plot's front corner, in cells (gx, gy), for a painting whose
+    // front corner is its centre (the high road's arches)
+    coin: z.tuple([z.number(), z.number()]).optional(),
     clanMark: z
       .strictObject({ at, forms: z.record(text, text) })
       .nullable()

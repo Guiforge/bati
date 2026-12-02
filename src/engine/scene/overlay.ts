@@ -747,7 +747,9 @@ function clearCoin(
   masks: MasksOf | undefined,
 ): Rect | null {
   const d = PLAQUE.d;
-  const [x0, y0] = e.footprint.corner;
+  const [cx, cy] = e.footprint.corner;
+  const [ox, oy] = content.buildingOf(e.configId as BuildingId).coin ?? [0, 0];
+  const [x0, y0] = [cx + ox, cy + oy];
   const [sx, sy] = e.footprint.size;
   const b = paintedBox(e, content);
   // G8L-93: the wall's stretches too (the fountain's coin stood on the rampart's turret at 12)

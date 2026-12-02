@@ -11,6 +11,7 @@ export const building: BuildingContent = {
   ],
   banner: false,
   clanMark: null,
+  coin: [0.8, 0.8],
   contact: [
     [0.65, 0.1],
     [1.25, 0.05],
@@ -42,7 +43,7 @@ export const building: BuildingContent = {
   hand: {
     offsets: { teaserAt: [98, 0] },
     points: {
-      anchor0: [310, 985],
+      anchor0: [288, 962],
       anchor2: [325, 846],
       gagSlot: [480, 1094],
       lit_mythic_0: [387, 800],

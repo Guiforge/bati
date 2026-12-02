@@ -4,6 +4,7 @@
     { "at": "hand:anchor2", "from": { "rank": 9 }, "kind": "magic" }
   ],
   "banner": false,
+  "coin": [0.8, 0.8],
   "effects": [],
   "footprint": [2, 1],
   "gag": {

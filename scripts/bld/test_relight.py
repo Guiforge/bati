@@ -55,6 +55,8 @@ f = R.rallumer(vert, froid=VERT)
 assert sum(f.getpixel(pane)[:3]) >= sum(vert.getpixel(pane)[:3]) * 0.95, f.getpixel(pane)
 assert f.getpixel((64, 80))[1] > nuit(vert, None).getpixel((64, 80))[1], "no green halo beside the glow"
 assert R.rallumer(plain, froid=VERT).tobytes() == nuit(plain, None).tobytes()
+# a list of glows (the quarry's crystal and gold veins): one entry in a list is that entry
+assert R.rallumer(vert, froid=[VERT]).tobytes() == f.tobytes()
 
 # twice gives the same bytes
 assert webp(R.rallumer(lit)) == webp(R.rallumer(lit))

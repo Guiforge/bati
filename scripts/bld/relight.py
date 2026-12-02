@@ -57,7 +57,16 @@ RIM_UP = 0.10  # its heart stands this far above the anchor (fractions of the wi
 FROIDS = {
     ("druid_grove", "mythic"): {"teinte": (60, 200), "sat": (0.10, 0.22), "val": (0.45, 0.60),
                                 "zones": [(275, 520, 345, 615), (615, 520, 690, 615), (415, 865, 525, 945), (100, 640, 800, 1060)]},
-    ("quarry", "mythic"): {"teinte": (120, 230), "sat": (0.05, 0.12), "val": (0.57, 0.70), "zones": [(400, 585, 705, 800)]},
+    # fun lot: a list holds several glows; the gold vein round the crystals (bright saturated yellow, a band cle() misses:
+    # it stands no brighter than the rock round it) is kept lit too
+    ("quarry", "mythic"): [{"teinte": (120, 230), "sat": (0.05, 0.12), "val": (0.57, 0.70), "zones": [(400, 585, 705, 800)]},
+                           {"teinte": (38, 60), "sat": (0.45, 0.60), "val": (0.65, 0.78), "zones": [(400, 585, 705, 800)], "fin": True}],
+}
+# Fun lot: soft glows painted over a stage's night where its glow has no colour of its own to key on (the quarry's crystals
+# are pale cream-grey like the rock round them): ellipses (canvas px: centre, radii), screened in their colour at `gain`.
+# shortcut: placed by hand on the painting; repaint the stage and they must be moved.
+HALOS = {
+    ("quarry", "mythic"): [(462, 664, 96, 72, (140, 220, 255), 1.0), (640, 776, 52, 62, (140, 220, 255), 0.95)],
 }
 POINT = re.compile(r"^(pane|doorway|opening)_(rough|solid|grand|legendary|mythic)_\d+$")
 DISC = {"pane": 0.030, "doorway": 0.045, "opening": 0.10}  # a lit opening's disc radius (a window, a door, an open shed front), as a fraction of the sprite width
@@ -106,7 +115,8 @@ def cle_froide(jour: Image.Image, f: dict) -> Image.Image:
     for m in (h.point(lambda x: 255 if f["teinte"][0] <= x * 360 / 255 <= f["teinte"][1] else 0),
               s.point(rampe(*f["sat"])), v.point(rampe(*f["val"]))):
         k = ImageChops.multiply(k, m)
-    k = k.filter(ImageFilter.MinFilter(3)).filter(ImageFilter.MaxFilter(3))  # drop speckles
+    if not f.get("fin"):  # a thin glow (a vein's 2 px seams) is all speckle to the opening
+        k = k.filter(ImageFilter.MinFilter(3)).filter(ImageFilter.MaxFilter(3))  # drop speckles
     return k.filter(ImageFilter.GaussianBlur(0.8))
 
 
@@ -132,7 +142,7 @@ def disques(size: tuple[int, int], points: list[tuple[str, int, int]]) -> Image.
 
 
 def rallumer(jour: Image.Image, sat: tuple[float, float] = SAT, ancre: tuple[int, int] | None = None,
-             gain: float = 1.0, froid: dict | None = None) -> Image.Image:
+             gain: float = 1.0, froid: dict | list[dict] | None = None, halos: list | None = None) -> Image.Image:
     """The night of a day sprite (RGBA): the family's grade, with the day's own lights kept, and the pool's rim when
     `ancre` (the stage anchor, where the pool stands) is given, and the cool glows of a FROIDS entry `froid`. Same alpha."""
     jour = jour.convert("RGBA")
@@ -140,13 +150,19 @@ def rallumer(jour: Image.Image, sat: tuple[float, float] = SAT, ancre: tuple[int
     if ancre is not None:
         base = Image.merge("RGBA", (*ImageChops.add(base.convert("RGB"), bord(jour, ancre, gain)).split(), jour.getchannel("A")))
     rgb = base.convert("RGB")
-    for k, lueur in [(cle(jour, sat), LUEUR)] + ([(cle_froide(jour, froid), None)] if froid else []):
+    froids = [froid] if isinstance(froid, dict) else (froid or [])
+    for k, lueur in [(cle(jour, sat), LUEUR)] + [(cle_froide(jour, f), None) for f in froids]:
         if k.point(lambda x: 255 if x >= 128 else 0).getbbox() is None:
             continue  # nothing lit by day in this band: the plain grade (and the rim)
         lueur = lueur or tuple(round(c) for c in ImageStat.Stat(jour.convert("RGB"), k).mean)  # the glow's own colour
         rgb = Image.composite(jour.convert("RGB").point(lambda x: min(255, round(x * GAIN))), rgb, k)
         halo = k.filter(ImageFilter.GaussianBlur(HALO_PX)).point(lambda x: min(round(255 * HALO), round(x * HALO_GAIN)))
         rgb = Image.composite(ImageChops.screen(rgb, Image.new("RGB", rgb.size, lueur)), rgb, halo)
+    for cx, cy, rx, ry, couleur, g in halos or []:
+        f = Image.new("L", rgb.size, 0)
+        f.paste(Image.radial_gradient("L").point(lambda d: round(255 * g * max(0.0, 1 - d / 128) ** 1.6)).resize((2 * rx, 2 * ry)),
+                (cx - rx, cy - ry))
+        rgb = Image.composite(ImageChops.screen(rgb, Image.new("RGB", rgb.size, couleur)), rgb, f)
     out = rgb.convert("RGBA")
     out.putalpha(jour.getchannel("A"))
     return out
@@ -213,7 +229,8 @@ def ecrire(jour_path: pathlib.Path, nuit_path: pathlib.Path, comme_avant: bool =
     avant = avant_im.getchannel("A").tobytes() if avant_im else None
     ancre, ouv = stade_de(nuit_path)
     out = rallumer(jour, sat, ancre, SOMBRES.get(nuit_path.parent.name, 1.0),
-                   FROIDS.get((nuit_path.parent.name, nuit_path.name.split(".")[0])))
+                   FROIDS.get((nuit_path.parent.name, nuit_path.name.split(".")[0])),
+                   HALOS.get((nuit_path.parent.name, nuit_path.name.split(".")[0])))
     if avant_im and ouv:
         # shortcut: the pasted panes are re-read from the lossy WebP, so each rerun re-encodes them once more; keep
         # the Klein paints next to the content if reruns ever become routine

@@ -34,7 +34,11 @@
     "slot": "hand:gagSlot"
   },
   "id": "archery_range",
-  "lights": [],
+  "lights": [
+    { "at": "hand:lit_mythic_0", "from": { "rank": 9 }, "kind": "fire" },
+    { "at": "hand:lit_mythic_1", "from": { "rank": 9 }, "kind": "window" },
+    { "at": "hand:lit_mythic_2", "from": { "rank": 9 }, "kind": "window" }
+  ],
   "scale": 1.25,
   "stages": {
     "rough": { "anchor": [448, 1089], "production": false, "status": "judged", "visual": "rough" },

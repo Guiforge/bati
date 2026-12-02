@@ -156,16 +156,17 @@
     "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
   },
   "content/village/buildings/archery_range/grand.jour.webp": {
-    "model": "flux-3-image (Black Forest Labs (direct API))",
-    "derived_from": "docs/designs/village-buildings/archery_range/final/grand_t1_v1.png",
-    "how": "the final painting of the stage placed on the family canvas, re-encoded WebP q90. The edge of the ground was cleaned by mask (grey footprint plate, straight diamond edge, key magenta fringe; scripts/bld/sans_losange.py), without FLUX.",
-    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
+    "model": "gpt-image-2.6-sunburst (OpenAI Images API), quality high, complexity medium, session ranks",
+    "derived_from": "~/.cache/bati-art-loop/iso/ranks/archery_grand_a.png (sha256 cec706c4be5e31bd)",
+    "how": "painted from the old grand stage on flat magenta with the legendary stage as image 3 (the model's own alpha), used at its own scale and place (its yard's front corner on the anchor), partial alpha snapped and soft halo dropped; WebP q90. Ranks lot: a wide fenced yard, a long low shelter and four targets, so grand no longer repeats rough and solid. OpenAI, not FLUX: the owner's ranks lot (2026-12-02) asked for the 2.6 model, as for the T12 repaint.",
+    "prompt": "Image 1 is a building of a hand-painted isometric dark-fantasy village, on a flat magenta background, in a fixed 2:1 isometric view. Image 2 shows it in place on the village map. Image 3 is the same archery range two stages later. Repaint image 1 as the stage between image 1 and image 3: clearly bigger than image 1, lower and simpler than image 3. A wide sandy shooting yard as wide as the one of image 3; along its back a long low open timber shelter with a shingle roof on posts, bows and quivers hanging under it; along the right side a row of four straw targets on wooden stands; a low split-rail fence along the front edge; one tall pole with a yellow pennant at the left corner; a barrel of arrows and a bench. Keep exactly the same camera, the same position on the image, the same ground patch under it with the same outline and size, and the same ground contact: it stands where image 1 stands, nothing moved or rescaled. Everything that is not the building and its own ground patch is empty transparent background, no grass around it. Light from the upper left. Hand painted and inked like a Belgian comic: a dark-brown ink outline and thin ink lines, visible brush strokes, muted rich colours, nothing 3D-rendered, nothing glossy. No text, no letters, no people, no animal.",
+    "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0"
   },
   "content/village/buildings/archery_range/grand.nuit.webp": {
-    "model": "flux-3-image (Black Forest Labs (direct API))",
-    "derived_from": "docs/designs/village-buildings/archery_range/final/grand_t1_v1.png",
-    "how": "its night, rebuilt offline from the shipped day sprite by scripts/bld/relight.py: famille_jour.nuit, the day painting's own lights (fires, lit panes, lanterns) kept by an emissive key with a small warm halo, and a warm rim from the ground pool at the stage anchor; alpha identical, no FLUX. The edge of the ground was cleaned by mask (grey footprint plate, straight diamond edge, key magenta fringe; scripts/bld/sans_losange.py), without FLUX.",
-    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
+    "model": "gpt-image-2.6-sunburst (OpenAI Images API), quality high, complexity medium, session ranks",
+    "derived_from": "content/village/buildings/archery_range/grand.jour.webp",
+    "how": "its night, rebuilt offline from the shipped day sprite by scripts/bld/relight.py: famille_jour.nuit, the day painting's own lights (fires, lit panes, lanterns) kept by an emissive key with a small warm halo, and a warm rim from the ground pool at the stage anchor; alpha identical, no FLUX. Ranks lot: rebuilt from the new day (comme_avant false, the silhouette moved on purpose).",
+    "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0"
   },
   "content/village/buildings/archery_range/legendary.jour.webp": {
     "model": "flux-3-image (Black Forest Labs (direct API))",
@@ -180,16 +181,17 @@
     "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
   },
   "content/village/buildings/archery_range/mythic.jour.webp": {
-    "model": "flux-3-image-klein (Black Forest Labs (direct API)); G8L-85 boxes: gpt-image-2.6-sunburst (OpenAI Images API)",
-    "derived_from": "~/.cache/bati-art-loop/iso/g8l-42/archery_a1_c0.png (signed original b90cb5d8549a4f76.png)",
-    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use; G8L-85 boxes: OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0",
-    "how": "G8L-44: the owner's pick of G8L-42's round 2, candidate 1 (the gallery), a FLUX 3 Image Klein edit (docs/architecture/engine/g8-look/tracks/g8l-42/paint.py, archery/cut-archery), keyed from magenta, fitted on the previous mythic's width and front corner, its earth regraded toward the yard's (docs/architecture/engine/g8-look/tracks/g8l-44/archery.py), WebP q90. G8L-85: the three red hangings under the roof keep their shape, gold border and fringe, but their red field is PLAIN cloth, nothing on it, no device. (docs/architecture/engine/g8-look/tracks/g8l-85/paint85.py, job archery_hangings, sheet s2 candidate c0), pasted inside its boxes under a feathered mask, alpha unchanged."
+    "model": "gpt-image-2.6-sunburst (OpenAI Images API), quality high, complexity medium, session ranks",
+    "derived_from": "~/.cache/bati-art-loop/iso/ranks/archery_myth_a.png (sha256 0d9b76829dfe3203)",
+    "how": "painted from the stage below on flat magenta (the model's own alpha) with that stage on the level-12 ground raster as image 2; registered back onto the stage canvas by an alpha-overlap fit of its ground part (scale 0.976), partial alpha snapped and any soft halo farther than 3 px from the opaque paint dropped (ranks/work/tone.py clean); WebP q90. Ranks lot: a gilded tower with its banner, a carved gallery, an archer statue, two braziers. OpenAI, not FLUX: the owner's ranks lot (2026-12-02) asked for the 2.6 model, as for the T12 repaint.",
+    "prompt": "Image 1 is a building of a hand-painted isometric dark-fantasy village, on a flat magenta background, in a fixed 2:1 isometric view. Image 2 shows it in place on the village map. Repaint image 1 as the final, mythic stage of this archery range, the most spectacular building of its district. Keep its sandy shooting yard, the long open shooting gallery along the back and the row of targets on the right. Make it grand and festive: the gallery becomes carved timber on a pale stone base with gilded ridge ornaments; at its left end a TALL square stone and timber tower, three storeys, with a steep roof crowned by a gilded finial and a long crimson and gold swallow-tailed banner, a balcony with hanging crimson drapes; the targets have gilded rims and stand under a crimson canopy; two tall banner poles with crimson and gold pennants at the yard's front corners; two lit iron braziers with bright fires at the gallery's front; a tall stone statue of an archer drawing a bow on a pedestal in the middle of the yard's front edge. Keep exactly the same camera, the same position on the image, the same ground patch under it with the same outline and size, and the same ground contact: it stands where image 1 stands, nothing moved or rescaled. Everything that is not the building and its own ground patch is empty transparent background, no grass around it. Light from the upper left. Hand painted and inked like a Belgian comic: a dark-brown ink outline and thin ink lines, visible brush strokes, muted rich colours, nothing 3D-rendered, nothing glossy. No text, no letters, no people, no animal.",
+    "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0"
   },
   "content/village/buildings/archery_range/mythic.nuit.webp": {
-    "model": "flux-3-image-klein (Black Forest Labs (direct API))",
-    "derived_from": "~/.cache/bati-art-loop/iso/g8l-42/archery_a1_c0.png (signed original b90cb5d8549a4f76.png)",
-    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
-    "how": "its night, rebuilt offline from the shipped day sprite by scripts/bld/relight.py: famille_jour.nuit, the day painting's own lights (fires, lit panes, lanterns) kept by an emissive key with a small warm halo, and a warm rim from the ground pool at the stage anchor; alpha identical, no FLUX. G8L-44: rebuilt from the gallery's day, two lit openings under its roof (hand.json opening_mythic_0 and _1). G8L-85: relit from the new day inside the repainted boxes only, the shipped night kept outside them."
+    "model": "gpt-image-2.6-sunburst (OpenAI Images API), quality high, complexity medium, session ranks",
+    "derived_from": "content/village/buildings/archery_range/mythic.jour.webp",
+    "how": "its night, rebuilt offline from the shipped day sprite by scripts/bld/relight.py: famille_jour.nuit, the day painting's own lights (fires, lit panes, lanterns) kept by an emissive key with a small warm halo, and a warm rim from the ground pool at the stage anchor; alpha identical, no FLUX. Ranks lot: rebuilt from the new day (comme_avant false, the silhouette moved on purpose).",
+    "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0"
   },
   "content/village/buildings/archery_range/rough.jour.webp": {
     "derived_from": "~/.cache/bati-art-loop/iso/g8l-58/archery_range_c0.png (image 1: the shipped rough and solid side by side on magenta, image 2: the shipped grand)",

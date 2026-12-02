@@ -40,8 +40,8 @@
       "what": "tente rouge et or aux lances"
     },
     "mythic": {
-      "box": [0.229, 0.01, 0.818, 0.759],
-      "what": "tente à voiles empilées"
+      "box": [0.31, 0.028, 0.74, 0.484],
+      "what": "pavillon à couronne dorée"
     }
   },
   "training_dummy": {
@@ -102,12 +102,12 @@
       "what": "fosse à deux gradins, rampe de planches"
     },
     "legendary": {
-      "box": [0.148, 0.531, 0.895, 0.931],
-      "what": "fosse à trois gradins, bloc sur son traîneau"
+      "box": [0.134, 0.268, 0.491, 0.556],
+      "what": "grue de bois au bord de la fosse"
     },
     "mythic": {
-      "box": [0.424, 0.516, 0.58, 0.625],
-      "what": "chèvre de levage sur le bloc"
+      "box": [0.057, 0.145, 0.737, 0.694],
+      "what": "grue à roue et veine d'or et de cristal"
     }
   },
   "windmill": {
@@ -226,16 +226,16 @@
       "what": "rangée de cibles"
     },
     "grand": {
-      "box": [0.428, 0.556, 0.755, 0.83],
-      "what": "rangée de cibles et carquois"
+      "box": [0.134, 0.341, 0.915, 0.66],
+      "what": "abri long et rangée de cibles"
     },
     "legendary": {
       "box": [0.508, 0.434, 0.895, 0.844],
       "what": "cibles et carquois"
     },
     "mythic": {
-      "box": [0.032, 0.134, 0.757, 0.906],
-      "what": "cibles géantes et traits de vent"
+      "box": [0.033, 0.024, 0.324, 0.73],
+      "what": "tour dorée à bannière"
     }
   },
   "druid_grove": {
@@ -256,8 +256,8 @@
       "what": "tronc géant et cercle de menhirs"
     },
     "mythic": {
-      "box": [0.28, 0.009, 0.836, 0.845],
-      "what": "chêne géant aux pierres levées"
+      "box": [0.2, 0.027, 0.893, 0.6],
+      "what": "chêne illuminé et arches dorées"
     }
   },
   "fountain": {
@@ -406,12 +406,12 @@
       "what": "arche de pierre sur le ruisseau"
     },
     "legendary": {
-      "box": [0.055, 0.661, 0.688, 0.944],
-      "what": "deux arches de pierre"
+      "box": [0.049, 0.292, 0.2, 0.7],
+      "what": "tour-porte et bannière sur le pont"
     },
     "mythic": {
-      "box": [0.013, 0.64, 0.45, 0.95],
-      "what": "trois arches et deux lanternes"
+      "box": [0.069, 0.296, 0.513, 0.755],
+      "what": "tour-porte dorée et statues de gardiens"
     }
   },
   "dragon_lair": {

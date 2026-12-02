@@ -1,10 +1,11 @@
 {
   "offsets": { "teaserAt": [-98, 0] },
   "points": {
-    "anchor0": [350, 345],
+    "anchor0": [162, 412],
     "gagSlot": [420, 975],
-    "opening_mythic_0": [330, 650],
-    "opening_mythic_1": [500, 600],
-    "torch_mythic": [522, 560]
+    "lit_mythic_0": [290, 745],
+    "lit_mythic_1": [125, 506],
+    "lit_mythic_2": [206, 506],
+    "torch_mythic": [500, 655]
   }
 }

@@ -4789,7 +4789,8 @@ export const map: MapContent = {
         until: 2,
         walkTarget: false,
       },
-      guardian_salmon: { cells: [[1, 0]], from: 1, walkTarget: false },
+      guardian_salmon: { cells: [[1, 13]], from: 5, walkTarget: false },
+      guardian_salmon_early: { cells: [[1, 0]], from: 1, until: 4, walkTarget: false },
       guardian_stag: {
         cells: [
           [-6, -2],

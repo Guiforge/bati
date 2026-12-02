@@ -6160,7 +6160,43 @@ const animalSheets = {
     },
     rows: 1,
   },
+  guardian_salmon_adult_early: {
+    anchor: [272.5, 363.6],
+    columns: 5,
+    day: {
+      h: 581,
+      src: require("../../../assets/images/village/iso/creatures/guardian_salmon_adult.webp"),
+      w: 3040,
+    },
+    fps: 6,
+    frame: [608, 581],
+    frames: 5,
+    night: {
+      h: 581,
+      src: require("../../../assets/images/village/iso/creatures/guardian_salmon_adult.nuit.webp"),
+      w: 3040,
+    },
+    rows: 1,
+  },
   guardian_salmon_legendary: {
+    anchor: [446.4, 705.5],
+    columns: 5,
+    day: {
+      h: 1042,
+      src: require("../../../assets/images/village/iso/creatures/guardian_salmon_legendary.webp"),
+      w: 4960,
+    },
+    fps: 6,
+    frame: [992, 1042],
+    frames: 5,
+    night: {
+      h: 1042,
+      src: require("../../../assets/images/village/iso/creatures/guardian_salmon_legendary.nuit.webp"),
+      w: 4960,
+    },
+    rows: 1,
+  },
+  guardian_salmon_legendary_early: {
     anchor: [446.4, 705.5],
     columns: 5,
     day: {
@@ -6196,7 +6232,43 @@ const animalSheets = {
     },
     rows: 1,
   },
+  guardian_salmon_venerable_early: {
+    anchor: [347.9, 454.4],
+    columns: 5,
+    day: {
+      h: 676,
+      src: require("../../../assets/images/village/iso/creatures/guardian_salmon_venerable.webp"),
+      w: 3870,
+    },
+    fps: 6,
+    frame: [774, 676],
+    frames: 5,
+    night: {
+      h: 676,
+      src: require("../../../assets/images/village/iso/creatures/guardian_salmon_venerable.nuit.webp"),
+      w: 3870,
+    },
+    rows: 1,
+  },
   guardian_salmon_young: {
+    anchor: [228.5, 333.1],
+    columns: 5,
+    day: {
+      h: 494,
+      src: require("../../../assets/images/village/iso/creatures/guardian_salmon_young.webp"),
+      w: 2550,
+    },
+    fps: 6,
+    frame: [510, 494],
+    frames: 5,
+    night: {
+      h: 494,
+      src: require("../../../assets/images/village/iso/creatures/guardian_salmon_young.nuit.webp"),
+      w: 2550,
+    },
+    rows: 1,
+  },
+  guardian_salmon_young_early: {
     anchor: [228.5, 333.1],
     columns: 5,
     day: {

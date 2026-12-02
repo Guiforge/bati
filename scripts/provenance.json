@@ -4971,10 +4971,12 @@
       "~/.cache/bati-art-loop/iso/gardien/out/bear_adult_bc_a.png",
       "~/.cache/bati-art-loop/iso/gardien/out/anim_bear_adult_idle_a.png",
       "~/.cache/bati-art-loop/iso/gardien/out/anim_bear_adult_rear_a.png",
+      "~/.cache/bati-art-loop/iso/gardien/out/inb_bear_adult_rear_mid_a.png",
       "~/.cache/bati-art-loop/iso/gardien/out/anim_bear_adult_sniff_a.png",
+      "~/.cache/bati-art-loop/iso/gardien/out/inb_bear_adult_sniff_mid_a.png",
       "assets/images/village/iso/creatures/guardian_bear_adult.webp"
     ],
-    "how": "Guardian wow lot (~/.cache/bati-art-loop/iso/gardien: wow2.py repaints one figure per edit from the adult pose (identity) and, for poses b and c, the stage's new pose a (regalia); strip3.py paints each animation as one strip edit of the pose tiled 3 or 4 times; take.py, build3.py, lot3.py). A strip's cells are registered on the planted feet; an idle pastes only what changed on cell 0, so the rest of the body is pixel-identical between frames. One canvas, one feet anchor, one contact shadow per pose. The model's own alpha snapped, magenta un-mixed from half-transparent paint. Played on twos at 6 fps with holds (life poses' frames). WebP q88 with alpha. Audit fix round (young.py juveniles, ermine.py, new strips): build3.grade mutes pink scars to brown-red and the boar's mauve to grey-brown, dust() recolours the pink hoof puffs earth ochre-grey, mist() keeps only the breath joined to the stag's mouth and fades it, a legendary's grass base is feathered, the salmon rests on its back under the surface and its leap is lifted clear of the stones. Night: scripts/iso/famille_jour.nuit with no lights, as cat_bande.nuit.webp.",
+    "how": "Guardian wow lot (~/.cache/bati-art-loop/iso/gardien: wow2.py repaints one figure per edit from the adult pose (identity) and, for poses b and c, the stage's new pose a (regalia); strip3.py paints each animation as one strip edit of the pose tiled 3 or 4 times; take.py, build3.py, lot3.py). A strip's cells are registered on the planted feet; an idle pastes only what changed on cell 0, so the rest of the body is pixel-identical between frames. One canvas, one feet anchor, one contact shadow per pose. The model's own alpha snapped, magenta un-mixed from half-transparent paint. Played on twos at 6 fps with holds (life poses' frames). WebP q88 with alpha. Audit fix round (young.py juveniles, ermine.py, new strips): build3.grade mutes pink scars to brown-red and the boar's mauve to grey-brown, dust() recolours the pink hoof puffs earth ochre-grey, mist() keeps only the breath joined to the stag's mouth and fades it, a legendary's grass base is feathered, the salmon rests on its back under the surface and its leap is lifted clear of the stones. Second fix round (inb.py, gr.py): in-betweens painted as column 2 of a strip-sized edit between two finished cells; the legendary bear's rear stands on one patch of ground painted alone, under each cell's bear cut out by a ground-free edit used only as a mask; the salmon's quiet roll (tail flick, rings) pasted on the water like the leap. Night: scripts/iso/famille_jour.nuit with no lights, as cat_bande.nuit.webp.",
     "edits": [
       {
         "file": "~/.cache/bati-art-loop/iso/gardien/out/wow_bear_adult_a_a.png",
@@ -5057,6 +5059,26 @@
         "cost": 0.0537
       },
       {
+        "file": "~/.cache/bati-art-loop/iso/gardien/out/inb_bear_adult_rear_mid_a.png",
+        "sha256": "920a017bd1e16f63",
+        "session": "gardien-fix2-1",
+        "prompt": "Image 1 is an animation strip for a game: four equal columns of one brown bear, a legendary guardian. Columns 1, 3 and 4 are finished frames: keep them exactly as they are, pixel for pixel. Column 2 is empty: paint in it the in-between drawing that comes between column 1 and column 3: the bear halfway through rearing up: its forequarters lifted off the ground to mid height, the body slanted about forty-five degrees, the front legs bent and hanging forward below the chest, the hind legs planted exactly where they are in column 1, the head level. Same individual: exactly its coat colours, markings, face, build, size, age, grey hairs, scars, and every cord, charm, collar, crest shield, mantle, flower and bird the other columns have (and nothing they lack), the same ink outline and brush finish, the same light from the upper left, at the same scale, its feet on the same ground line as column 1. Any patch of ground, grass and flowers under its feet is exactly the one of column 1. Calm and proud, not cute, not a cartoon, no motion lines. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: no ground, no grass, no cast shadow, no other object.",
+        "tokens": {
+          "input_tokens": 2913,
+          "input_tokens_details": {
+            "image_tokens": 2464,
+            "text_tokens": 449
+          },
+          "output_tokens": 1054,
+          "output_tokens_details": {
+            "image_tokens": 1054,
+            "text_tokens": 0
+          },
+          "total_tokens": 3967
+        },
+        "cost": 0.0536
+      },
+      {
         "file": "~/.cache/bati-art-loop/iso/gardien/out/anim_bear_adult_sniff_a.png",
         "sha256": "d578382a7780fabd",
         "session": "gardien-wow-3",
@@ -5075,6 +5097,26 @@
           "total_tokens": 3971
         },
         "cost": 0.0536
+      },
+      {
+        "file": "~/.cache/bati-art-loop/iso/gardien/out/inb_bear_adult_sniff_mid_a.png",
+        "sha256": "0eafcd39cd415312",
+        "session": "gardien-fix2-2",
+        "prompt": "Image 1 is an animation strip for a game: four equal columns of one brown bear, a legendary guardian. Columns 1, 3 and 4 are finished frames: keep them exactly as they are, pixel for pixel. Column 2 is empty: paint in it the in-between drawing that comes between column 1 and column 3: the head turned straight toward the viewer, facing us, the muzzle raised, sniffing the air, both forepaws on the ground. Same individual: exactly its coat colours, markings, face, build, size, age, grey hairs, scars, and every cord, charm, collar, crest shield, mantle, flower and bird the other columns have (and nothing they lack), the same ink outline and brush finish, the same light from the upper left, at the same scale, its feet on the same ground line as column 1. The body below the shoulders, the hind legs and everything on the body stay exactly as in column 1; only the head and the neck move. Calm and proud, not cute, not a cartoon, no motion lines. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: no ground, no grass, no cast shadow, no other object.",
+        "tokens": {
+          "input_tokens": 2895,
+          "input_tokens_details": {
+            "image_tokens": 2464,
+            "text_tokens": 431
+          },
+          "output_tokens": 1054,
+          "output_tokens_details": {
+            "image_tokens": 1054,
+            "text_tokens": 0
+          },
+          "total_tokens": 3949
+        },
+        "cost": 0.0535
       }
     ],
     "cost": 0,
@@ -5089,9 +5131,11 @@
       "~/.cache/bati-art-loop/iso/gardien/out/bear_adult_bc_a.png",
       "~/.cache/bati-art-loop/iso/gardien/out/anim_bear_adult_idle_a.png",
       "~/.cache/bati-art-loop/iso/gardien/out/anim_bear_adult_rear_a.png",
-      "~/.cache/bati-art-loop/iso/gardien/out/anim_bear_adult_sniff_a.png"
+      "~/.cache/bati-art-loop/iso/gardien/out/inb_bear_adult_rear_mid_a.png",
+      "~/.cache/bati-art-loop/iso/gardien/out/anim_bear_adult_sniff_a.png",
+      "~/.cache/bati-art-loop/iso/gardien/out/inb_bear_adult_sniff_mid_a.png"
     ],
-    "how": "Guardian wow lot (~/.cache/bati-art-loop/iso/gardien: wow2.py repaints one figure per edit from the adult pose (identity) and, for poses b and c, the stage's new pose a (regalia); strip3.py paints each animation as one strip edit of the pose tiled 3 or 4 times; take.py, build3.py, lot3.py). A strip's cells are registered on the planted feet; an idle pastes only what changed on cell 0, so the rest of the body is pixel-identical between frames. One canvas, one feet anchor, one contact shadow per pose. The model's own alpha snapped, magenta un-mixed from half-transparent paint. Played on twos at 6 fps with holds (life poses' frames). WebP q88 with alpha. Audit fix round (young.py juveniles, ermine.py, new strips): build3.grade mutes pink scars to brown-red and the boar's mauve to grey-brown, dust() recolours the pink hoof puffs earth ochre-grey, mist() keeps only the breath joined to the stag's mouth and fades it, a legendary's grass base is feathered, the salmon rests on its back under the surface and its leap is lifted clear of the stones.",
+    "how": "Guardian wow lot (~/.cache/bati-art-loop/iso/gardien: wow2.py repaints one figure per edit from the adult pose (identity) and, for poses b and c, the stage's new pose a (regalia); strip3.py paints each animation as one strip edit of the pose tiled 3 or 4 times; take.py, build3.py, lot3.py). A strip's cells are registered on the planted feet; an idle pastes only what changed on cell 0, so the rest of the body is pixel-identical between frames. One canvas, one feet anchor, one contact shadow per pose. The model's own alpha snapped, magenta un-mixed from half-transparent paint. Played on twos at 6 fps with holds (life poses' frames). WebP q88 with alpha. Audit fix round (young.py juveniles, ermine.py, new strips): build3.grade mutes pink scars to brown-red and the boar's mauve to grey-brown, dust() recolours the pink hoof puffs earth ochre-grey, mist() keeps only the breath joined to the stag's mouth and fades it, a legendary's grass base is feathered, the salmon rests on its back under the surface and its leap is lifted clear of the stones. Second fix round (inb.py, gr.py): in-betweens painted as column 2 of a strip-sized edit between two finished cells; the legendary bear's rear stands on one patch of ground painted alone, under each cell's bear cut out by a ground-free edit used only as a mask; the salmon's quiet roll (tail flick, rings) pasted on the water like the leap.",
     "edits": [
       {
         "file": "~/.cache/bati-art-loop/iso/gardien/out/wow_bear_adult_a_a.png",
@@ -5174,6 +5218,26 @@
         "cost": 0.0537
       },
       {
+        "file": "~/.cache/bati-art-loop/iso/gardien/out/inb_bear_adult_rear_mid_a.png",
+        "sha256": "920a017bd1e16f63",
+        "session": "gardien-fix2-1",
+        "prompt": "Image 1 is an animation strip for a game: four equal columns of one brown bear, a legendary guardian. Columns 1, 3 and 4 are finished frames: keep them exactly as they are, pixel for pixel. Column 2 is empty: paint in it the in-between drawing that comes between column 1 and column 3: the bear halfway through rearing up: its forequarters lifted off the ground to mid height, the body slanted about forty-five degrees, the front legs bent and hanging forward below the chest, the hind legs planted exactly where they are in column 1, the head level. Same individual: exactly its coat colours, markings, face, build, size, age, grey hairs, scars, and every cord, charm, collar, crest shield, mantle, flower and bird the other columns have (and nothing they lack), the same ink outline and brush finish, the same light from the upper left, at the same scale, its feet on the same ground line as column 1. Any patch of ground, grass and flowers under its feet is exactly the one of column 1. Calm and proud, not cute, not a cartoon, no motion lines. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: no ground, no grass, no cast shadow, no other object.",
+        "tokens": {
+          "input_tokens": 2913,
+          "input_tokens_details": {
+            "image_tokens": 2464,
+            "text_tokens": 449
+          },
+          "output_tokens": 1054,
+          "output_tokens_details": {
+            "image_tokens": 1054,
+            "text_tokens": 0
+          },
+          "total_tokens": 3967
+        },
+        "cost": 0.0536
+      },
+      {
         "file": "~/.cache/bati-art-loop/iso/gardien/out/anim_bear_adult_sniff_a.png",
         "sha256": "d578382a7780fabd",
         "session": "gardien-wow-3",
@@ -5192,9 +5256,29 @@
           "total_tokens": 3971
         },
         "cost": 0.0536
+      },
+      {
+        "file": "~/.cache/bati-art-loop/iso/gardien/out/inb_bear_adult_sniff_mid_a.png",
+        "sha256": "0eafcd39cd415312",
+        "session": "gardien-fix2-2",
+        "prompt": "Image 1 is an animation strip for a game: four equal columns of one brown bear, a legendary guardian. Columns 1, 3 and 4 are finished frames: keep them exactly as they are, pixel for pixel. Column 2 is empty: paint in it the in-between drawing that comes between column 1 and column 3: the head turned straight toward the viewer, facing us, the muzzle raised, sniffing the air, both forepaws on the ground. Same individual: exactly its coat colours, markings, face, build, size, age, grey hairs, scars, and every cord, charm, collar, crest shield, mantle, flower and bird the other columns have (and nothing they lack), the same ink outline and brush finish, the same light from the upper left, at the same scale, its feet on the same ground line as column 1. The body below the shoulders, the hind legs and everything on the body stay exactly as in column 1; only the head and the neck move. Calm and proud, not cute, not a cartoon, no motion lines. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: no ground, no grass, no cast shadow, no other object.",
+        "tokens": {
+          "input_tokens": 2895,
+          "input_tokens_details": {
+            "image_tokens": 2464,
+            "text_tokens": 431
+          },
+          "output_tokens": 1054,
+          "output_tokens_details": {
+            "image_tokens": 1054,
+            "text_tokens": 0
+          },
+          "total_tokens": 3949
+        },
+        "cost": 0.0535
       }
     ],
-    "cost": 0.2839,
+    "cost": 0.391,
     "date": "2026-12-02",
     "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0"
   },
@@ -5207,10 +5291,15 @@
       "~/.cache/bati-art-loop/iso/gardien/out/wow_bear_legendary_c_b.png",
       "~/.cache/bati-art-loop/iso/gardien/out/anim_bear_legendary_idle_a.png",
       "~/.cache/bati-art-loop/iso/gardien/out/anim_bear_legendary_rear_a.png",
+      "~/.cache/bati-art-loop/iso/gardien/out/inb_bear_legendary_rear_mid_b.png",
       "~/.cache/bati-art-loop/iso/gardien/out/anim_bear_legendary_sniff_a.png",
+      "~/.cache/bati-art-loop/iso/gardien/out/inb_bear_legendary_sniff_mid_b.png",
+      "~/.cache/bati-art-loop/iso/gardien/out/gr_ground_a.png",
+      "~/.cache/bati-art-loop/iso/gardien/out/gr_bare_a.png",
+      "~/.cache/bati-art-loop/iso/gardien/out/gr_bare0_a.png",
       "assets/images/village/iso/creatures/guardian_bear_legendary.webp"
     ],
-    "how": "Guardian wow lot (~/.cache/bati-art-loop/iso/gardien: wow2.py repaints one figure per edit from the adult pose (identity) and, for poses b and c, the stage's new pose a (regalia); strip3.py paints each animation as one strip edit of the pose tiled 3 or 4 times; take.py, build3.py, lot3.py). A strip's cells are registered on the planted feet; an idle pastes only what changed on cell 0, so the rest of the body is pixel-identical between frames. One canvas, one feet anchor, one contact shadow per pose. The model's own alpha snapped, magenta un-mixed from half-transparent paint. Played on twos at 6 fps with holds (life poses' frames). WebP q88 with alpha. Audit fix round (young.py juveniles, ermine.py, new strips): build3.grade mutes pink scars to brown-red and the boar's mauve to grey-brown, dust() recolours the pink hoof puffs earth ochre-grey, mist() keeps only the breath joined to the stag's mouth and fades it, a legendary's grass base is feathered, the salmon rests on its back under the surface and its leap is lifted clear of the stones. Night: scripts/iso/famille_jour.nuit with no lights, as cat_bande.nuit.webp.",
+    "how": "Guardian wow lot (~/.cache/bati-art-loop/iso/gardien: wow2.py repaints one figure per edit from the adult pose (identity) and, for poses b and c, the stage's new pose a (regalia); strip3.py paints each animation as one strip edit of the pose tiled 3 or 4 times; take.py, build3.py, lot3.py). A strip's cells are registered on the planted feet; an idle pastes only what changed on cell 0, so the rest of the body is pixel-identical between frames. One canvas, one feet anchor, one contact shadow per pose. The model's own alpha snapped, magenta un-mixed from half-transparent paint. Played on twos at 6 fps with holds (life poses' frames). WebP q88 with alpha. Audit fix round (young.py juveniles, ermine.py, new strips): build3.grade mutes pink scars to brown-red and the boar's mauve to grey-brown, dust() recolours the pink hoof puffs earth ochre-grey, mist() keeps only the breath joined to the stag's mouth and fades it, a legendary's grass base is feathered, the salmon rests on its back under the surface and its leap is lifted clear of the stones. Second fix round (inb.py, gr.py): in-betweens painted as column 2 of a strip-sized edit between two finished cells; the legendary bear's rear stands on one patch of ground painted alone, under each cell's bear cut out by a ground-free edit used only as a mask; the salmon's quiet roll (tail flick, rings) pasted on the water like the leap. Night: scripts/iso/famille_jour.nuit with no lights, as cat_bande.nuit.webp.",
     "edits": [
       {
         "file": "~/.cache/bati-art-loop/iso/gardien/out/wow_bear_legendary_a_a.png",
@@ -5313,6 +5402,26 @@
         "cost": 0.0537
       },
       {
+        "file": "~/.cache/bati-art-loop/iso/gardien/out/inb_bear_legendary_rear_mid_b.png",
+        "sha256": "94f4a764e258f6a9",
+        "session": "gardien-fix2-3",
+        "prompt": "Image 1 is an animation strip for a game: four equal columns of one brown bear, a legendary guardian. Columns 1, 3 and 4 are finished frames: keep them exactly as they are, pixel for pixel. Column 2 is empty: paint in it the in-between drawing that comes between column 1 and column 3: the bear halfway through rearing up: its forequarters lifted off the ground to mid height, the body slanted about forty-five degrees, the front legs bent and hanging forward below the chest, the hind legs planted exactly where they are in column 1, the head level, its head only halfway up between the head of column 1 and the head of column 3, clearly lower than column 3. Same individual: exactly its coat colours, markings, face, build, size, age, grey hairs, scars, and every cord, charm, collar, crest shield, mantle, flower and bird the other columns have (and nothing they lack), the same ink outline and brush finish, the same light from the upper left, at the same scale, its feet on the same ground line as column 1. Any patch of ground, grass and flowers under its feet is exactly the one of column 1. Calm and proud, not cute, not a cartoon, no motion lines. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: no ground, no grass, no cast shadow, no other object.",
+        "tokens": {
+          "input_tokens": 2940,
+          "input_tokens_details": {
+            "image_tokens": 2464,
+            "text_tokens": 476
+          },
+          "output_tokens": 1054,
+          "output_tokens_details": {
+            "image_tokens": 1054,
+            "text_tokens": 0
+          },
+          "total_tokens": 3994
+        },
+        "cost": 0.0538
+      },
+      {
         "file": "~/.cache/bati-art-loop/iso/gardien/out/anim_bear_legendary_sniff_a.png",
         "sha256": "d2e146f27196838b",
         "session": "gardien-wow-3",
@@ -5331,6 +5440,86 @@
           "total_tokens": 3971
         },
         "cost": 0.0536
+      },
+      {
+        "file": "~/.cache/bati-art-loop/iso/gardien/out/inb_bear_legendary_sniff_mid_b.png",
+        "sha256": "7e9e878a9d67918f",
+        "session": "gardien-fix2-7",
+        "prompt": "Image 1 is an animation strip for a game: four equal columns of one brown bear, a legendary guardian. Columns 1, 3 and 4 are finished frames: keep them exactly as they are, pixel for pixel. Column 2 is empty: paint in it the in-between drawing that comes between column 1 and column 3: the head turned straight toward the viewer, facing us, the muzzle raised, sniffing the air, both forepaws on the ground. Same individual: exactly its coat colours, markings, face, build, size, age, grey hairs, scars, and every cord, charm, collar, crest shield, mantle, flower and bird the other columns have (and nothing they lack), the same ink outline and brush finish, the same light from the upper left, at the same scale, its feet on the same ground line as column 1. The body below the shoulders, the hind legs and everything on the body stay exactly as in column 1; only the head and the neck move. Calm and proud, not cute, not a cartoon, no motion lines. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: no ground, no grass, no cast shadow, no other object.",
+        "tokens": {
+          "input_tokens": 2895,
+          "input_tokens_details": {
+            "image_tokens": 2464,
+            "text_tokens": 431
+          },
+          "output_tokens": 1054,
+          "output_tokens_details": {
+            "image_tokens": 1054,
+            "text_tokens": 0
+          },
+          "total_tokens": 3949
+        },
+        "cost": 0.0535
+      },
+      {
+        "file": "~/.cache/bati-art-loop/iso/gardien/out/gr_ground_a.png",
+        "sha256": "7aaf5ff092013a9a",
+        "session": "gardien-fix2-3",
+        "prompt": "Image 1 shows a brown bear standing on a small round patch of earth, grass and little flowers, in the left column, on a flat magenta background. Remove the bear completely and keep only its patch of ground: the same patch, the same shape, size and place, the same earth, grass blades, leaves and flowers, and where the bear's paws stood, continue the same earth and grass. Nothing else: no bear, no paw, no shadow, no cloth, no bird. Every other part of the picture stays flat magenta #FF00FF. Same hand-painted inked style as image 2. Image 2 shows finished figures of the same game: copy only their painting style. ",
+        "tokens": {
+          "input_tokens": 2635,
+          "input_tokens_details": {
+            "image_tokens": 2464,
+            "text_tokens": 171
+          },
+          "output_tokens": 1054,
+          "output_tokens_details": {
+            "image_tokens": 1054,
+            "text_tokens": 0
+          },
+          "total_tokens": 3689
+        },
+        "cost": 0.0522
+      },
+      {
+        "file": "~/.cache/bati-art-loop/iso/gardien/out/gr_bare_a.png",
+        "sha256": "95a8f2326f907500",
+        "session": "gardien-fix2-4",
+        "prompt": "Image 1 shows four drawings of one brown bear rearing up, each standing on a small patch of earth, grass and little flowers, on a flat magenta background. Remove only the patches of ground: no earth, no grass, no flowers, no leaves under or round the bears, flat magenta #FF00FF there instead. Keep each bear exactly as it is, pixel for pixel, at the same place and size: its whole hind paws and claws, its fur, its mantle, collar, crest shield and the bird on its shoulder. Image 2 shows finished figures of the same game: copy only their painting style. ",
+        "tokens": {
+          "input_tokens": 2620,
+          "input_tokens_details": {
+            "image_tokens": 2464,
+            "text_tokens": 156
+          },
+          "output_tokens": 1054,
+          "output_tokens_details": {
+            "image_tokens": 1054,
+            "text_tokens": 0
+          },
+          "total_tokens": 3674
+        },
+        "cost": 0.0522
+      },
+      {
+        "file": "~/.cache/bati-art-loop/iso/gardien/out/gr_bare0_a.png",
+        "sha256": "0ee2a39f927c9a89",
+        "session": "gardien-fix2-5",
+        "prompt": "Image 1 shows a brown bear standing on all four legs on a small patch of earth, grass and little flowers, in the left column, on a flat magenta background. Remove only the patch of ground: no earth, no grass, no flowers, no leaves under or round the bear, flat magenta #FF00FF there instead. Keep the bear exactly as it is, pixel for pixel, at the same place and size: its four whole paws and claws, its fur, its mantle, collar, crest shield and the bird on its back. Image 2 shows finished figures of the same game: copy only their painting style. ",
+        "tokens": {
+          "input_tokens": 2621,
+          "input_tokens_details": {
+            "image_tokens": 2464,
+            "text_tokens": 157
+          },
+          "output_tokens": 1054,
+          "output_tokens_details": {
+            "image_tokens": 1054,
+            "text_tokens": 0
+          },
+          "total_tokens": 3675
+        },
+        "cost": 0.0522
       }
     ],
     "cost": 0,
@@ -5346,9 +5535,14 @@
       "~/.cache/bati-art-loop/iso/gardien/out/wow_bear_legendary_c_b.png",
       "~/.cache/bati-art-loop/iso/gardien/out/anim_bear_legendary_idle_a.png",
       "~/.cache/bati-art-loop/iso/gardien/out/anim_bear_legendary_rear_a.png",
-      "~/.cache/bati-art-loop/iso/gardien/out/anim_bear_legendary_sniff_a.png"
+      "~/.cache/bati-art-loop/iso/gardien/out/inb_bear_legendary_rear_mid_b.png",
+      "~/.cache/bati-art-loop/iso/gardien/out/anim_bear_legendary_sniff_a.png",
+      "~/.cache/bati-art-loop/iso/gardien/out/inb_bear_legendary_sniff_mid_b.png",
+      "~/.cache/bati-art-loop/iso/gardien/out/gr_ground_a.png",
+      "~/.cache/bati-art-loop/iso/gardien/out/gr_bare_a.png",
+      "~/.cache/bati-art-loop/iso/gardien/out/gr_bare0_a.png"
     ],
-    "how": "Guardian wow lot (~/.cache/bati-art-loop/iso/gardien: wow2.py repaints one figure per edit from the adult pose (identity) and, for poses b and c, the stage's new pose a (regalia); strip3.py paints each animation as one strip edit of the pose tiled 3 or 4 times; take.py, build3.py, lot3.py). A strip's cells are registered on the planted feet; an idle pastes only what changed on cell 0, so the rest of the body is pixel-identical between frames. One canvas, one feet anchor, one contact shadow per pose. The model's own alpha snapped, magenta un-mixed from half-transparent paint. Played on twos at 6 fps with holds (life poses' frames). WebP q88 with alpha. Audit fix round (young.py juveniles, ermine.py, new strips): build3.grade mutes pink scars to brown-red and the boar's mauve to grey-brown, dust() recolours the pink hoof puffs earth ochre-grey, mist() keeps only the breath joined to the stag's mouth and fades it, a legendary's grass base is feathered, the salmon rests on its back under the surface and its leap is lifted clear of the stones.",
+    "how": "Guardian wow lot (~/.cache/bati-art-loop/iso/gardien: wow2.py repaints one figure per edit from the adult pose (identity) and, for poses b and c, the stage's new pose a (regalia); strip3.py paints each animation as one strip edit of the pose tiled 3 or 4 times; take.py, build3.py, lot3.py). A strip's cells are registered on the planted feet; an idle pastes only what changed on cell 0, so the rest of the body is pixel-identical between frames. One canvas, one feet anchor, one contact shadow per pose. The model's own alpha snapped, magenta un-mixed from half-transparent paint. Played on twos at 6 fps with holds (life poses' frames). WebP q88 with alpha. Audit fix round (young.py juveniles, ermine.py, new strips): build3.grade mutes pink scars to brown-red and the boar's mauve to grey-brown, dust() recolours the pink hoof puffs earth ochre-grey, mist() keeps only the breath joined to the stag's mouth and fades it, a legendary's grass base is feathered, the salmon rests on its back under the surface and its leap is lifted clear of the stones. Second fix round (inb.py, gr.py): in-betweens painted as column 2 of a strip-sized edit between two finished cells; the legendary bear's rear stands on one patch of ground painted alone, under each cell's bear cut out by a ground-free edit used only as a mask; the salmon's quiet roll (tail flick, rings) pasted on the water like the leap.",
     "edits": [
       {
         "file": "~/.cache/bati-art-loop/iso/gardien/out/wow_bear_legendary_a_a.png",
@@ -5451,6 +5645,26 @@
         "cost": 0.0537
       },
       {
+        "file": "~/.cache/bati-art-loop/iso/gardien/out/inb_bear_legendary_rear_mid_b.png",
+        "sha256": "94f4a764e258f6a9",
+        "session": "gardien-fix2-3",
+        "prompt": "Image 1 is an animation strip for a game: four equal columns of one brown bear, a legendary guardian. Columns 1, 3 and 4 are finished frames: keep them exactly as they are, pixel for pixel. Column 2 is empty: paint in it the in-between drawing that comes between column 1 and column 3: the bear halfway through rearing up: its forequarters lifted off the ground to mid height, the body slanted about forty-five degrees, the front legs bent and hanging forward below the chest, the hind legs planted exactly where they are in column 1, the head level, its head only halfway up between the head of column 1 and the head of column 3, clearly lower than column 3. Same individual: exactly its coat colours, markings, face, build, size, age, grey hairs, scars, and every cord, charm, collar, crest shield, mantle, flower and bird the other columns have (and nothing they lack), the same ink outline and brush finish, the same light from the upper left, at the same scale, its feet on the same ground line as column 1. Any patch of ground, grass and flowers under its feet is exactly the one of column 1. Calm and proud, not cute, not a cartoon, no motion lines. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: no ground, no grass, no cast shadow, no other object.",
+        "tokens": {
+          "input_tokens": 2940,
+          "input_tokens_details": {
+            "image_tokens": 2464,
+            "text_tokens": 476
+          },
+          "output_tokens": 1054,
+          "output_tokens_details": {
+            "image_tokens": 1054,
+            "text_tokens": 0
+          },
+          "total_tokens": 3994
+        },
+        "cost": 0.0538
+      },
+      {
         "file": "~/.cache/bati-art-loop/iso/gardien/out/anim_bear_legendary_sniff_a.png",
         "sha256": "d2e146f27196838b",
         "session": "gardien-wow-3",
@@ -5469,9 +5683,89 @@
           "total_tokens": 3971
         },
         "cost": 0.0536
+      },
+      {
+        "file": "~/.cache/bati-art-loop/iso/gardien/out/inb_bear_legendary_sniff_mid_b.png",
+        "sha256": "7e9e878a9d67918f",
+        "session": "gardien-fix2-7",
+        "prompt": "Image 1 is an animation strip for a game: four equal columns of one brown bear, a legendary guardian. Columns 1, 3 and 4 are finished frames: keep them exactly as they are, pixel for pixel. Column 2 is empty: paint in it the in-between drawing that comes between column 1 and column 3: the head turned straight toward the viewer, facing us, the muzzle raised, sniffing the air, both forepaws on the ground. Same individual: exactly its coat colours, markings, face, build, size, age, grey hairs, scars, and every cord, charm, collar, crest shield, mantle, flower and bird the other columns have (and nothing they lack), the same ink outline and brush finish, the same light from the upper left, at the same scale, its feet on the same ground line as column 1. The body below the shoulders, the hind legs and everything on the body stay exactly as in column 1; only the head and the neck move. Calm and proud, not cute, not a cartoon, no motion lines. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: no ground, no grass, no cast shadow, no other object.",
+        "tokens": {
+          "input_tokens": 2895,
+          "input_tokens_details": {
+            "image_tokens": 2464,
+            "text_tokens": 431
+          },
+          "output_tokens": 1054,
+          "output_tokens_details": {
+            "image_tokens": 1054,
+            "text_tokens": 0
+          },
+          "total_tokens": 3949
+        },
+        "cost": 0.0535
+      },
+      {
+        "file": "~/.cache/bati-art-loop/iso/gardien/out/gr_ground_a.png",
+        "sha256": "7aaf5ff092013a9a",
+        "session": "gardien-fix2-3",
+        "prompt": "Image 1 shows a brown bear standing on a small round patch of earth, grass and little flowers, in the left column, on a flat magenta background. Remove the bear completely and keep only its patch of ground: the same patch, the same shape, size and place, the same earth, grass blades, leaves and flowers, and where the bear's paws stood, continue the same earth and grass. Nothing else: no bear, no paw, no shadow, no cloth, no bird. Every other part of the picture stays flat magenta #FF00FF. Same hand-painted inked style as image 2. Image 2 shows finished figures of the same game: copy only their painting style. ",
+        "tokens": {
+          "input_tokens": 2635,
+          "input_tokens_details": {
+            "image_tokens": 2464,
+            "text_tokens": 171
+          },
+          "output_tokens": 1054,
+          "output_tokens_details": {
+            "image_tokens": 1054,
+            "text_tokens": 0
+          },
+          "total_tokens": 3689
+        },
+        "cost": 0.0522
+      },
+      {
+        "file": "~/.cache/bati-art-loop/iso/gardien/out/gr_bare_a.png",
+        "sha256": "95a8f2326f907500",
+        "session": "gardien-fix2-4",
+        "prompt": "Image 1 shows four drawings of one brown bear rearing up, each standing on a small patch of earth, grass and little flowers, on a flat magenta background. Remove only the patches of ground: no earth, no grass, no flowers, no leaves under or round the bears, flat magenta #FF00FF there instead. Keep each bear exactly as it is, pixel for pixel, at the same place and size: its whole hind paws and claws, its fur, its mantle, collar, crest shield and the bird on its shoulder. Image 2 shows finished figures of the same game: copy only their painting style. ",
+        "tokens": {
+          "input_tokens": 2620,
+          "input_tokens_details": {
+            "image_tokens": 2464,
+            "text_tokens": 156
+          },
+          "output_tokens": 1054,
+          "output_tokens_details": {
+            "image_tokens": 1054,
+            "text_tokens": 0
+          },
+          "total_tokens": 3674
+        },
+        "cost": 0.0522
+      },
+      {
+        "file": "~/.cache/bati-art-loop/iso/gardien/out/gr_bare0_a.png",
+        "sha256": "0ee2a39f927c9a89",
+        "session": "gardien-fix2-5",
+        "prompt": "Image 1 shows a brown bear standing on all four legs on a small patch of earth, grass and little flowers, in the left column, on a flat magenta background. Remove only the patch of ground: no earth, no grass, no flowers, no leaves under or round the bear, flat magenta #FF00FF there instead. Keep the bear exactly as it is, pixel for pixel, at the same place and size: its four whole paws and claws, its fur, its mantle, collar, crest shield and the bird on its back. Image 2 shows finished figures of the same game: copy only their painting style. ",
+        "tokens": {
+          "input_tokens": 2621,
+          "input_tokens_details": {
+            "image_tokens": 2464,
+            "text_tokens": 157
+          },
+          "output_tokens": 1054,
+          "output_tokens_details": {
+            "image_tokens": 1054,
+            "text_tokens": 0
+          },
+          "total_tokens": 3675
+        },
+        "cost": 0.0522
       }
     ],
-    "cost": 0.3698,
+    "cost": 0.6337,
     "date": "2026-12-02",
     "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0"
   },
@@ -5485,7 +5779,7 @@
       "~/.cache/bati-art-loop/iso/gardien/out/anim_bear_venerable_idle_a.png",
       "assets/images/village/iso/creatures/guardian_bear_venerable.webp"
     ],
-    "how": "Guardian wow lot (~/.cache/bati-art-loop/iso/gardien: wow2.py repaints one figure per edit from the adult pose (identity) and, for poses b and c, the stage's new pose a (regalia); strip3.py paints each animation as one strip edit of the pose tiled 3 or 4 times; take.py, build3.py, lot3.py). A strip's cells are registered on the planted feet; an idle pastes only what changed on cell 0, so the rest of the body is pixel-identical between frames. One canvas, one feet anchor, one contact shadow per pose. The model's own alpha snapped, magenta un-mixed from half-transparent paint. Played on twos at 6 fps with holds (life poses' frames). WebP q88 with alpha. Audit fix round (young.py juveniles, ermine.py, new strips): build3.grade mutes pink scars to brown-red and the boar's mauve to grey-brown, dust() recolours the pink hoof puffs earth ochre-grey, mist() keeps only the breath joined to the stag's mouth and fades it, a legendary's grass base is feathered, the salmon rests on its back under the surface and its leap is lifted clear of the stones. Night: scripts/iso/famille_jour.nuit with no lights, as cat_bande.nuit.webp.",
+    "how": "Guardian wow lot (~/.cache/bati-art-loop/iso/gardien: wow2.py repaints one figure per edit from the adult pose (identity) and, for poses b and c, the stage's new pose a (regalia); strip3.py paints each animation as one strip edit of the pose tiled 3 or 4 times; take.py, build3.py, lot3.py). A strip's cells are registered on the planted feet; an idle pastes only what changed on cell 0, so the rest of the body is pixel-identical between frames. One canvas, one feet anchor, one contact shadow per pose. The model's own alpha snapped, magenta un-mixed from half-transparent paint. Played on twos at 6 fps with holds (life poses' frames). WebP q88 with alpha. Audit fix round (young.py juveniles, ermine.py, new strips): build3.grade mutes pink scars to brown-red and the boar's mauve to grey-brown, dust() recolours the pink hoof puffs earth ochre-grey, mist() keeps only the breath joined to the stag's mouth and fades it, a legendary's grass base is feathered, the salmon rests on its back under the surface and its leap is lifted clear of the stones. Second fix round (inb.py, gr.py): in-betweens painted as column 2 of a strip-sized edit between two finished cells; the legendary bear's rear stands on one patch of ground painted alone, under each cell's bear cut out by a ground-free edit used only as a mask; the salmon's quiet roll (tail flick, rings) pasted on the water like the leap. Night: scripts/iso/famille_jour.nuit with no lights, as cat_bande.nuit.webp.",
     "edits": [
       {
         "file": "~/.cache/bati-art-loop/iso/gardien/out/wow_bear_venerable_a_a.png",
@@ -5581,7 +5875,7 @@
       "~/.cache/bati-art-loop/iso/gardien/out/wow_bear_venerable_c_b.png",
       "~/.cache/bati-art-loop/iso/gardien/out/anim_bear_venerable_idle_a.png"
     ],
-    "how": "Guardian wow lot (~/.cache/bati-art-loop/iso/gardien: wow2.py repaints one figure per edit from the adult pose (identity) and, for poses b and c, the stage's new pose a (regalia); strip3.py paints each animation as one strip edit of the pose tiled 3 or 4 times; take.py, build3.py, lot3.py). A strip's cells are registered on the planted feet; an idle pastes only what changed on cell 0, so the rest of the body is pixel-identical between frames. One canvas, one feet anchor, one contact shadow per pose. The model's own alpha snapped, magenta un-mixed from half-transparent paint. Played on twos at 6 fps with holds (life poses' frames). WebP q88 with alpha. Audit fix round (young.py juveniles, ermine.py, new strips): build3.grade mutes pink scars to brown-red and the boar's mauve to grey-brown, dust() recolours the pink hoof puffs earth ochre-grey, mist() keeps only the breath joined to the stag's mouth and fades it, a legendary's grass base is feathered, the salmon rests on its back under the surface and its leap is lifted clear of the stones.",
+    "how": "Guardian wow lot (~/.cache/bati-art-loop/iso/gardien: wow2.py repaints one figure per edit from the adult pose (identity) and, for poses b and c, the stage's new pose a (regalia); strip3.py paints each animation as one strip edit of the pose tiled 3 or 4 times; take.py, build3.py, lot3.py). A strip's cells are registered on the planted feet; an idle pastes only what changed on cell 0, so the rest of the body is pixel-identical between frames. One canvas, one feet anchor, one contact shadow per pose. The model's own alpha snapped, magenta un-mixed from half-transparent paint. Played on twos at 6 fps with holds (life poses' frames). WebP q88 with alpha. Audit fix round (young.py juveniles, ermine.py, new strips): build3.grade mutes pink scars to brown-red and the boar's mauve to grey-brown, dust() recolours the pink hoof puffs earth ochre-grey, mist() keeps only the breath joined to the stag's mouth and fades it, a legendary's grass base is feathered, the salmon rests on its back under the surface and its leap is lifted clear of the stones. Second fix round (inb.py, gr.py): in-betweens painted as column 2 of a strip-sized edit between two finished cells; the legendary bear's rear stands on one patch of ground painted alone, under each cell's bear cut out by a ground-free edit used only as a mask; the salmon's quiet roll (tail flick, rings) pasted on the water like the leap.",
     "edits": [
       {
         "file": "~/.cache/bati-art-loop/iso/gardien/out/wow_bear_venerable_a_a.png",
@@ -5678,7 +5972,7 @@
       "~/.cache/bati-art-loop/iso/gardien/out/anim_bear_young_idle_f1.png",
       "assets/images/village/iso/creatures/guardian_bear_young.webp"
     ],
-    "how": "Guardian wow lot (~/.cache/bati-art-loop/iso/gardien: wow2.py repaints one figure per edit from the adult pose (identity) and, for poses b and c, the stage's new pose a (regalia); strip3.py paints each animation as one strip edit of the pose tiled 3 or 4 times; take.py, build3.py, lot3.py). A strip's cells are registered on the planted feet; an idle pastes only what changed on cell 0, so the rest of the body is pixel-identical between frames. One canvas, one feet anchor, one contact shadow per pose. The model's own alpha snapped, magenta un-mixed from half-transparent paint. Played on twos at 6 fps with holds (life poses' frames). WebP q88 with alpha. Audit fix round (young.py juveniles, ermine.py, new strips): build3.grade mutes pink scars to brown-red and the boar's mauve to grey-brown, dust() recolours the pink hoof puffs earth ochre-grey, mist() keeps only the breath joined to the stag's mouth and fades it, a legendary's grass base is feathered, the salmon rests on its back under the surface and its leap is lifted clear of the stones. Night: scripts/iso/famille_jour.nuit with no lights, as cat_bande.nuit.webp.",
+    "how": "Guardian wow lot (~/.cache/bati-art-loop/iso/gardien: wow2.py repaints one figure per edit from the adult pose (identity) and, for poses b and c, the stage's new pose a (regalia); strip3.py paints each animation as one strip edit of the pose tiled 3 or 4 times; take.py, build3.py, lot3.py). A strip's cells are registered on the planted feet; an idle pastes only what changed on cell 0, so the rest of the body is pixel-identical between frames. One canvas, one feet anchor, one contact shadow per pose. The model's own alpha snapped, magenta un-mixed from half-transparent paint. Played on twos at 6 fps with holds (life poses' frames). WebP q88 with alpha. Audit fix round (young.py juveniles, ermine.py, new strips): build3.grade mutes pink scars to brown-red and the boar's mauve to grey-brown, dust() recolours the pink hoof puffs earth ochre-grey, mist() keeps only the breath joined to the stag's mouth and fades it, a legendary's grass base is feathered, the salmon rests on its back under the surface and its leap is lifted clear of the stones. Second fix round (inb.py, gr.py): in-betweens painted as column 2 of a strip-sized edit between two finished cells; the legendary bear's rear stands on one patch of ground painted alone, under each cell's bear cut out by a ground-free edit used only as a mask; the salmon's quiet roll (tail flick, rings) pasted on the water like the leap. Night: scripts/iso/famille_jour.nuit with no lights, as cat_bande.nuit.webp.",
     "edits": [
       {
         "file": "~/.cache/bati-art-loop/iso/gardien/out/wow_bear_young_a_f1.png",
@@ -5774,7 +6068,7 @@
       "~/.cache/bati-art-loop/iso/gardien/out/wow_bear_young_c_f1.png",
       "~/.cache/bati-art-loop/iso/gardien/out/anim_bear_young_idle_f1.png"
     ],
-    "how": "Guardian wow lot (~/.cache/bati-art-loop/iso/gardien: wow2.py repaints one figure per edit from the adult pose (identity) and, for poses b and c, the stage's new pose a (regalia); strip3.py paints each animation as one strip edit of the pose tiled 3 or 4 times; take.py, build3.py, lot3.py). A strip's cells are registered on the planted feet; an idle pastes only what changed on cell 0, so the rest of the body is pixel-identical between frames. One canvas, one feet anchor, one contact shadow per pose. The model's own alpha snapped, magenta un-mixed from half-transparent paint. Played on twos at 6 fps with holds (life poses' frames). WebP q88 with alpha. Audit fix round (young.py juveniles, ermine.py, new strips): build3.grade mutes pink scars to brown-red and the boar's mauve to grey-brown, dust() recolours the pink hoof puffs earth ochre-grey, mist() keeps only the breath joined to the stag's mouth and fades it, a legendary's grass base is feathered, the salmon rests on its back under the surface and its leap is lifted clear of the stones.",
+    "how": "Guardian wow lot (~/.cache/bati-art-loop/iso/gardien: wow2.py repaints one figure per edit from the adult pose (identity) and, for poses b and c, the stage's new pose a (regalia); strip3.py paints each animation as one strip edit of the pose tiled 3 or 4 times; take.py, build3.py, lot3.py). A strip's cells are registered on the planted feet; an idle pastes only what changed on cell 0, so the rest of the body is pixel-identical between frames. One canvas, one feet anchor, one contact shadow per pose. The model's own alpha snapped, magenta un-mixed from half-transparent paint. Played on twos at 6 fps with holds (life poses' frames). WebP q88 with alpha. Audit fix round (young.py juveniles, ermine.py, new strips): build3.grade mutes pink scars to brown-red and the boar's mauve to grey-brown, dust() recolours the pink hoof puffs earth ochre-grey, mist() keeps only the breath joined to the stag's mouth and fades it, a legendary's grass base is feathered, the salmon rests on its back under the surface and its leap is lifted clear of the stones. Second fix round (inb.py, gr.py): in-betweens painted as column 2 of a strip-sized edit between two finished cells; the legendary bear's rear stands on one patch of ground painted alone, under each cell's bear cut out by a ground-free edit used only as a mask; the salmon's quiet roll (tail flick, rings) pasted on the water like the leap.",
     "edits": [
       {
         "file": "~/.cache/bati-art-loop/iso/gardien/out/wow_bear_young_a_f1.png",
@@ -7626,7 +7920,7 @@
       "~/.cache/bati-art-loop/iso/gardien/out/anim_horse_adult_paw_a.png",
       "assets/images/village/iso/creatures/guardian_horse_adult.webp"
     ],
-    "how": "Guardian wow lot (~/.cache/bati-art-loop/iso/gardien: wow2.py repaints one figure per edit from the adult pose (identity) and, for poses b and c, the stage's new pose a (regalia); strip3.py paints each animation as one strip edit of the pose tiled 3 or 4 times; take.py, build3.py, lot3.py). A strip's cells are registered on the planted feet; an idle pastes only what changed on cell 0, so the rest of the body is pixel-identical between frames. One canvas, one feet anchor, one contact shadow per pose. The model's own alpha snapped, magenta un-mixed from half-transparent paint. Played on twos at 6 fps with holds (life poses' frames). WebP q88 with alpha. Audit fix round (young.py juveniles, ermine.py, new strips): build3.grade mutes pink scars to brown-red and the boar's mauve to grey-brown, dust() recolours the pink hoof puffs earth ochre-grey, mist() keeps only the breath joined to the stag's mouth and fades it, a legendary's grass base is feathered, the salmon rests on its back under the surface and its leap is lifted clear of the stones. Night: scripts/iso/famille_jour.nuit with no lights, as cat_bande.nuit.webp.",
+    "how": "Guardian wow lot (~/.cache/bati-art-loop/iso/gardien: wow2.py repaints one figure per edit from the adult pose (identity) and, for poses b and c, the stage's new pose a (regalia); strip3.py paints each animation as one strip edit of the pose tiled 3 or 4 times; take.py, build3.py, lot3.py). A strip's cells are registered on the planted feet; an idle pastes only what changed on cell 0, so the rest of the body is pixel-identical between frames. One canvas, one feet anchor, one contact shadow per pose. The model's own alpha snapped, magenta un-mixed from half-transparent paint. Played on twos at 6 fps with holds (life poses' frames). WebP q88 with alpha. Audit fix round (young.py juveniles, ermine.py, new strips): build3.grade mutes pink scars to brown-red and the boar's mauve to grey-brown, dust() recolours the pink hoof puffs earth ochre-grey, mist() keeps only the breath joined to the stag's mouth and fades it, a legendary's grass base is feathered, the salmon rests on its back under the surface and its leap is lifted clear of the stones. Second fix round (inb.py, gr.py): in-betweens painted as column 2 of a strip-sized edit between two finished cells; the legendary bear's rear stands on one patch of ground painted alone, under each cell's bear cut out by a ground-free edit used only as a mask; the salmon's quiet roll (tail flick, rings) pasted on the water like the leap. Night: scripts/iso/famille_jour.nuit with no lights, as cat_bande.nuit.webp.",
     "edits": [
       {
         "file": "~/.cache/bati-art-loop/iso/gardien/out/wow_horse_adult_a_a.png",
@@ -7743,7 +8037,7 @@
       "~/.cache/bati-art-loop/iso/gardien/out/anim_horse_adult_mane_a.png",
       "~/.cache/bati-art-loop/iso/gardien/out/anim_horse_adult_paw_a.png"
     ],
-    "how": "Guardian wow lot (~/.cache/bati-art-loop/iso/gardien: wow2.py repaints one figure per edit from the adult pose (identity) and, for poses b and c, the stage's new pose a (regalia); strip3.py paints each animation as one strip edit of the pose tiled 3 or 4 times; take.py, build3.py, lot3.py). A strip's cells are registered on the planted feet; an idle pastes only what changed on cell 0, so the rest of the body is pixel-identical between frames. One canvas, one feet anchor, one contact shadow per pose. The model's own alpha snapped, magenta un-mixed from half-transparent paint. Played on twos at 6 fps with holds (life poses' frames). WebP q88 with alpha. Audit fix round (young.py juveniles, ermine.py, new strips): build3.grade mutes pink scars to brown-red and the boar's mauve to grey-brown, dust() recolours the pink hoof puffs earth ochre-grey, mist() keeps only the breath joined to the stag's mouth and fades it, a legendary's grass base is feathered, the salmon rests on its back under the surface and its leap is lifted clear of the stones.",
+    "how": "Guardian wow lot (~/.cache/bati-art-loop/iso/gardien: wow2.py repaints one figure per edit from the adult pose (identity) and, for poses b and c, the stage's new pose a (regalia); strip3.py paints each animation as one strip edit of the pose tiled 3 or 4 times; take.py, build3.py, lot3.py). A strip's cells are registered on the planted feet; an idle pastes only what changed on cell 0, so the rest of the body is pixel-identical between frames. One canvas, one feet anchor, one contact shadow per pose. The model's own alpha snapped, magenta un-mixed from half-transparent paint. Played on twos at 6 fps with holds (life poses' frames). WebP q88 with alpha. Audit fix round (young.py juveniles, ermine.py, new strips): build3.grade mutes pink scars to brown-red and the boar's mauve to grey-brown, dust() recolours the pink hoof puffs earth ochre-grey, mist() keeps only the breath joined to the stag's mouth and fades it, a legendary's grass base is feathered, the salmon rests on its back under the surface and its leap is lifted clear of the stones. Second fix round (inb.py, gr.py): in-betweens painted as column 2 of a strip-sized edit between two finished cells; the legendary bear's rear stands on one patch of ground painted alone, under each cell's bear cut out by a ground-free edit used only as a mask; the salmon's quiet roll (tail flick, rings) pasted on the water like the leap.",
     "edits": [
       {
         "file": "~/.cache/bati-art-loop/iso/gardien/out/wow_horse_adult_a_a.png",
@@ -7862,7 +8156,7 @@
       "~/.cache/bati-art-loop/iso/gardien/out/anim_horse_legendary_paw_a.png",
       "assets/images/village/iso/creatures/guardian_horse_legendary.webp"
     ],
-    "how": "Guardian wow lot (~/.cache/bati-art-loop/iso/gardien: wow2.py repaints one figure per edit from the adult pose (identity) and, for poses b and c, the stage's new pose a (regalia); strip3.py paints each animation as one strip edit of the pose tiled 3 or 4 times; take.py, build3.py, lot3.py). A strip's cells are registered on the planted feet; an idle pastes only what changed on cell 0, so the rest of the body is pixel-identical between frames. One canvas, one feet anchor, one contact shadow per pose. The model's own alpha snapped, magenta un-mixed from half-transparent paint. Played on twos at 6 fps with holds (life poses' frames). WebP q88 with alpha. Audit fix round (young.py juveniles, ermine.py, new strips): build3.grade mutes pink scars to brown-red and the boar's mauve to grey-brown, dust() recolours the pink hoof puffs earth ochre-grey, mist() keeps only the breath joined to the stag's mouth and fades it, a legendary's grass base is feathered, the salmon rests on its back under the surface and its leap is lifted clear of the stones. Night: scripts/iso/famille_jour.nuit with no lights, as cat_bande.nuit.webp.",
+    "how": "Guardian wow lot (~/.cache/bati-art-loop/iso/gardien: wow2.py repaints one figure per edit from the adult pose (identity) and, for poses b and c, the stage's new pose a (regalia); strip3.py paints each animation as one strip edit of the pose tiled 3 or 4 times; take.py, build3.py, lot3.py). A strip's cells are registered on the planted feet; an idle pastes only what changed on cell 0, so the rest of the body is pixel-identical between frames. One canvas, one feet anchor, one contact shadow per pose. The model's own alpha snapped, magenta un-mixed from half-transparent paint. Played on twos at 6 fps with holds (life poses' frames). WebP q88 with alpha. Audit fix round (young.py juveniles, ermine.py, new strips): build3.grade mutes pink scars to brown-red and the boar's mauve to grey-brown, dust() recolours the pink hoof puffs earth ochre-grey, mist() keeps only the breath joined to the stag's mouth and fades it, a legendary's grass base is feathered, the salmon rests on its back under the surface and its leap is lifted clear of the stones. Second fix round (inb.py, gr.py): in-betweens painted as column 2 of a strip-sized edit between two finished cells; the legendary bear's rear stands on one patch of ground painted alone, under each cell's bear cut out by a ground-free edit used only as a mask; the salmon's quiet roll (tail flick, rings) pasted on the water like the leap. Night: scripts/iso/famille_jour.nuit with no lights, as cat_bande.nuit.webp.",
     "edits": [
       {
         "file": "~/.cache/bati-art-loop/iso/gardien/out/wow_horse_legendary_a_a.png",
@@ -8000,7 +8294,7 @@
       "~/.cache/bati-art-loop/iso/gardien/out/anim_horse_legendary_mane_a.png",
       "~/.cache/bati-art-loop/iso/gardien/out/anim_horse_legendary_paw_a.png"
     ],
-    "how": "Guardian wow lot (~/.cache/bati-art-loop/iso/gardien: wow2.py repaints one figure per edit from the adult pose (identity) and, for poses b and c, the stage's new pose a (regalia); strip3.py paints each animation as one strip edit of the pose tiled 3 or 4 times; take.py, build3.py, lot3.py). A strip's cells are registered on the planted feet; an idle pastes only what changed on cell 0, so the rest of the body is pixel-identical between frames. One canvas, one feet anchor, one contact shadow per pose. The model's own alpha snapped, magenta un-mixed from half-transparent paint. Played on twos at 6 fps with holds (life poses' frames). WebP q88 with alpha. Audit fix round (young.py juveniles, ermine.py, new strips): build3.grade mutes pink scars to brown-red and the boar's mauve to grey-brown, dust() recolours the pink hoof puffs earth ochre-grey, mist() keeps only the breath joined to the stag's mouth and fades it, a legendary's grass base is feathered, the salmon rests on its back under the surface and its leap is lifted clear of the stones.",
+    "how": "Guardian wow lot (~/.cache/bati-art-loop/iso/gardien: wow2.py repaints one figure per edit from the adult pose (identity) and, for poses b and c, the stage's new pose a (regalia); strip3.py paints each animation as one strip edit of the pose tiled 3 or 4 times; take.py, build3.py, lot3.py). A strip's cells are registered on the planted feet; an idle pastes only what changed on cell 0, so the rest of the body is pixel-identical between frames. One canvas, one feet anchor, one contact shadow per pose. The model's own alpha snapped, magenta un-mixed from half-transparent paint. Played on twos at 6 fps with holds (life poses' frames). WebP q88 with alpha. Audit fix round (young.py juveniles, ermine.py, new strips): build3.grade mutes pink scars to brown-red and the boar's mauve to grey-brown, dust() recolours the pink hoof puffs earth ochre-grey, mist() keeps only the breath joined to the stag's mouth and fades it, a legendary's grass base is feathered, the salmon rests on its back under the surface and its leap is lifted clear of the stones. Second fix round (inb.py, gr.py): in-betweens painted as column 2 of a strip-sized edit between two finished cells; the legendary bear's rear stands on one patch of ground painted alone, under each cell's bear cut out by a ground-free edit used only as a mask; the salmon's quiet roll (tail flick, rings) pasted on the water like the leap.",
     "edits": [
       {
         "file": "~/.cache/bati-art-loop/iso/gardien/out/wow_horse_legendary_a_a.png",
@@ -8137,7 +8431,7 @@
       "~/.cache/bati-art-loop/iso/gardien/out/anim_horse_venerable_idle_a.png",
       "assets/images/village/iso/creatures/guardian_horse_venerable.webp"
     ],
-    "how": "Guardian wow lot (~/.cache/bati-art-loop/iso/gardien: wow2.py repaints one figure per edit from the adult pose (identity) and, for poses b and c, the stage's new pose a (regalia); strip3.py paints each animation as one strip edit of the pose tiled 3 or 4 times; take.py, build3.py, lot3.py). A strip's cells are registered on the planted feet; an idle pastes only what changed on cell 0, so the rest of the body is pixel-identical between frames. One canvas, one feet anchor, one contact shadow per pose. The model's own alpha snapped, magenta un-mixed from half-transparent paint. Played on twos at 6 fps with holds (life poses' frames). WebP q88 with alpha. Audit fix round (young.py juveniles, ermine.py, new strips): build3.grade mutes pink scars to brown-red and the boar's mauve to grey-brown, dust() recolours the pink hoof puffs earth ochre-grey, mist() keeps only the breath joined to the stag's mouth and fades it, a legendary's grass base is feathered, the salmon rests on its back under the surface and its leap is lifted clear of the stones. Night: scripts/iso/famille_jour.nuit with no lights, as cat_bande.nuit.webp.",
+    "how": "Guardian wow lot (~/.cache/bati-art-loop/iso/gardien: wow2.py repaints one figure per edit from the adult pose (identity) and, for poses b and c, the stage's new pose a (regalia); strip3.py paints each animation as one strip edit of the pose tiled 3 or 4 times; take.py, build3.py, lot3.py). A strip's cells are registered on the planted feet; an idle pastes only what changed on cell 0, so the rest of the body is pixel-identical between frames. One canvas, one feet anchor, one contact shadow per pose. The model's own alpha snapped, magenta un-mixed from half-transparent paint. Played on twos at 6 fps with holds (life poses' frames). WebP q88 with alpha. Audit fix round (young.py juveniles, ermine.py, new strips): build3.grade mutes pink scars to brown-red and the boar's mauve to grey-brown, dust() recolours the pink hoof puffs earth ochre-grey, mist() keeps only the breath joined to the stag's mouth and fades it, a legendary's grass base is feathered, the salmon rests on its back under the surface and its leap is lifted clear of the stones. Second fix round (inb.py, gr.py): in-betweens painted as column 2 of a strip-sized edit between two finished cells; the legendary bear's rear stands on one patch of ground painted alone, under each cell's bear cut out by a ground-free edit used only as a mask; the salmon's quiet roll (tail flick, rings) pasted on the water like the leap. Night: scripts/iso/famille_jour.nuit with no lights, as cat_bande.nuit.webp.",
     "edits": [
       {
         "file": "~/.cache/bati-art-loop/iso/gardien/out/wow_horse_venerable_a_a.png",
@@ -8233,7 +8527,7 @@
       "~/.cache/bati-art-loop/iso/gardien/out/wow_horse_venerable_c_a.png",
       "~/.cache/bati-art-loop/iso/gardien/out/anim_horse_venerable_idle_a.png"
     ],
-    "how": "Guardian wow lot (~/.cache/bati-art-loop/iso/gardien: wow2.py repaints one figure per edit from the adult pose (identity) and, for poses b and c, the stage's new pose a (regalia); strip3.py paints each animation as one strip edit of the pose tiled 3 or 4 times; take.py, build3.py, lot3.py). A strip's cells are registered on the planted feet; an idle pastes only what changed on cell 0, so the rest of the body is pixel-identical between frames. One canvas, one feet anchor, one contact shadow per pose. The model's own alpha snapped, magenta un-mixed from half-transparent paint. Played on twos at 6 fps with holds (life poses' frames). WebP q88 with alpha. Audit fix round (young.py juveniles, ermine.py, new strips): build3.grade mutes pink scars to brown-red and the boar's mauve to grey-brown, dust() recolours the pink hoof puffs earth ochre-grey, mist() keeps only the breath joined to the stag's mouth and fades it, a legendary's grass base is feathered, the salmon rests on its back under the surface and its leap is lifted clear of the stones.",
+    "how": "Guardian wow lot (~/.cache/bati-art-loop/iso/gardien: wow2.py repaints one figure per edit from the adult pose (identity) and, for poses b and c, the stage's new pose a (regalia); strip3.py paints each animation as one strip edit of the pose tiled 3 or 4 times; take.py, build3.py, lot3.py). A strip's cells are registered on the planted feet; an idle pastes only what changed on cell 0, so the rest of the body is pixel-identical between frames. One canvas, one feet anchor, one contact shadow per pose. The model's own alpha snapped, magenta un-mixed from half-transparent paint. Played on twos at 6 fps with holds (life poses' frames). WebP q88 with alpha. Audit fix round (young.py juveniles, ermine.py, new strips): build3.grade mutes pink scars to brown-red and the boar's mauve to grey-brown, dust() recolours the pink hoof puffs earth ochre-grey, mist() keeps only the breath joined to the stag's mouth and fades it, a legendary's grass base is feathered, the salmon rests on its back under the surface and its leap is lifted clear of the stones. Second fix round (inb.py, gr.py): in-betweens painted as column 2 of a strip-sized edit between two finished cells; the legendary bear's rear stands on one patch of ground painted alone, under each cell's bear cut out by a ground-free edit used only as a mask; the salmon's quiet roll (tail flick, rings) pasted on the water like the leap.",
     "edits": [
       {
         "file": "~/.cache/bati-art-loop/iso/gardien/out/wow_horse_venerable_a_a.png",
@@ -8330,7 +8624,7 @@
       "~/.cache/bati-art-loop/iso/gardien/out/anim_horse_young_idle_f1.png",
       "assets/images/village/iso/creatures/guardian_horse_young.webp"
     ],
-    "how": "Guardian wow lot (~/.cache/bati-art-loop/iso/gardien: wow2.py repaints one figure per edit from the adult pose (identity) and, for poses b and c, the stage's new pose a (regalia); strip3.py paints each animation as one strip edit of the pose tiled 3 or 4 times; take.py, build3.py, lot3.py). A strip's cells are registered on the planted feet; an idle pastes only what changed on cell 0, so the rest of the body is pixel-identical between frames. One canvas, one feet anchor, one contact shadow per pose. The model's own alpha snapped, magenta un-mixed from half-transparent paint. Played on twos at 6 fps with holds (life poses' frames). WebP q88 with alpha. Audit fix round (young.py juveniles, ermine.py, new strips): build3.grade mutes pink scars to brown-red and the boar's mauve to grey-brown, dust() recolours the pink hoof puffs earth ochre-grey, mist() keeps only the breath joined to the stag's mouth and fades it, a legendary's grass base is feathered, the salmon rests on its back under the surface and its leap is lifted clear of the stones. Night: scripts/iso/famille_jour.nuit with no lights, as cat_bande.nuit.webp.",
+    "how": "Guardian wow lot (~/.cache/bati-art-loop/iso/gardien: wow2.py repaints one figure per edit from the adult pose (identity) and, for poses b and c, the stage's new pose a (regalia); strip3.py paints each animation as one strip edit of the pose tiled 3 or 4 times; take.py, build3.py, lot3.py). A strip's cells are registered on the planted feet; an idle pastes only what changed on cell 0, so the rest of the body is pixel-identical between frames. One canvas, one feet anchor, one contact shadow per pose. The model's own alpha snapped, magenta un-mixed from half-transparent paint. Played on twos at 6 fps with holds (life poses' frames). WebP q88 with alpha. Audit fix round (young.py juveniles, ermine.py, new strips): build3.grade mutes pink scars to brown-red and the boar's mauve to grey-brown, dust() recolours the pink hoof puffs earth ochre-grey, mist() keeps only the breath joined to the stag's mouth and fades it, a legendary's grass base is feathered, the salmon rests on its back under the surface and its leap is lifted clear of the stones. Second fix round (inb.py, gr.py): in-betweens painted as column 2 of a strip-sized edit between two finished cells; the legendary bear's rear stands on one patch of ground painted alone, under each cell's bear cut out by a ground-free edit used only as a mask; the salmon's quiet roll (tail flick, rings) pasted on the water like the leap. Night: scripts/iso/famille_jour.nuit with no lights, as cat_bande.nuit.webp.",
     "edits": [
       {
         "file": "~/.cache/bati-art-loop/iso/gardien/out/wow_horse_young_a_f1.png",
@@ -8426,7 +8720,7 @@
       "~/.cache/bati-art-loop/iso/gardien/out/wow_horse_young_c_f1.png",
       "~/.cache/bati-art-loop/iso/gardien/out/anim_horse_young_idle_f1.png"
     ],
-    "how": "Guardian wow lot (~/.cache/bati-art-loop/iso/gardien: wow2.py repaints one figure per edit from the adult pose (identity) and, for poses b and c, the stage's new pose a (regalia); strip3.py paints each animation as one strip edit of the pose tiled 3 or 4 times; take.py, build3.py, lot3.py). A strip's cells are registered on the planted feet; an idle pastes only what changed on cell 0, so the rest of the body is pixel-identical between frames. One canvas, one feet anchor, one contact shadow per pose. The model's own alpha snapped, magenta un-mixed from half-transparent paint. Played on twos at 6 fps with holds (life poses' frames). WebP q88 with alpha. Audit fix round (young.py juveniles, ermine.py, new strips): build3.grade mutes pink scars to brown-red and the boar's mauve to grey-brown, dust() recolours the pink hoof puffs earth ochre-grey, mist() keeps only the breath joined to the stag's mouth and fades it, a legendary's grass base is feathered, the salmon rests on its back under the surface and its leap is lifted clear of the stones.",
+    "how": "Guardian wow lot (~/.cache/bati-art-loop/iso/gardien: wow2.py repaints one figure per edit from the adult pose (identity) and, for poses b and c, the stage's new pose a (regalia); strip3.py paints each animation as one strip edit of the pose tiled 3 or 4 times; take.py, build3.py, lot3.py). A strip's cells are registered on the planted feet; an idle pastes only what changed on cell 0, so the rest of the body is pixel-identical between frames. One canvas, one feet anchor, one contact shadow per pose. The model's own alpha snapped, magenta un-mixed from half-transparent paint. Played on twos at 6 fps with holds (life poses' frames). WebP q88 with alpha. Audit fix round (young.py juveniles, ermine.py, new strips): build3.grade mutes pink scars to brown-red and the boar's mauve to grey-brown, dust() recolours the pink hoof puffs earth ochre-grey, mist() keeps only the breath joined to the stag's mouth and fades it, a legendary's grass base is feathered, the salmon rests on its back under the surface and its leap is lifted clear of the stones. Second fix round (inb.py, gr.py): in-betweens painted as column 2 of a strip-sized edit between two finished cells; the legendary bear's rear stands on one patch of ground painted alone, under each cell's bear cut out by a ground-free edit used only as a mask; the salmon's quiet roll (tail flick, rings) pasted on the water like the leap.",
     "edits": [
       {
         "file": "~/.cache/bati-art-loop/iso/gardien/out/wow_horse_young_a_f1.png",
@@ -8520,9 +8814,10 @@
       "~/.cache/bati-art-loop/iso/gardien/out/salmon4_a.png",
       "~/.cache/bati-art-loop/iso/gardien/out/anim_salmon_adult_leap1_a.png",
       "~/.cache/bati-art-loop/iso/gardien/out/anim_salmon_adult_leap2_a.png",
+      "~/.cache/bati-art-loop/iso/gardien/out/anim_salmon_adult_roll_a.png",
       "assets/images/village/iso/creatures/guardian_salmon_adult.webp"
     ],
-    "how": "Guardian wow lot (~/.cache/bati-art-loop/iso/gardien: wow2.py repaints one figure per edit from the adult pose (identity) and, for poses b and c, the stage's new pose a (regalia); strip3.py paints each animation as one strip edit of the pose tiled 3 or 4 times; take.py, build3.py, lot3.py). A strip's cells are registered on the planted feet; an idle pastes only what changed on cell 0, so the rest of the body is pixel-identical between frames. One canvas, one feet anchor, one contact shadow per pose. The model's own alpha snapped, magenta un-mixed from half-transparent paint. Played on twos at 6 fps with holds (life poses' frames). WebP q88 with alpha. Audit fix round (young.py juveniles, ermine.py, new strips): build3.grade mutes pink scars to brown-red and the boar's mauve to grey-brown, dust() recolours the pink hoof puffs earth ochre-grey, mist() keeps only the breath joined to the stag's mouth and fades it, a legendary's grass base is feathered, the salmon rests on its back under the surface and its leap is lifted clear of the stones. Night: scripts/iso/famille_jour.nuit with no lights, as cat_bande.nuit.webp.",
+    "how": "Guardian wow lot (~/.cache/bati-art-loop/iso/gardien: wow2.py repaints one figure per edit from the adult pose (identity) and, for poses b and c, the stage's new pose a (regalia); strip3.py paints each animation as one strip edit of the pose tiled 3 or 4 times; take.py, build3.py, lot3.py). A strip's cells are registered on the planted feet; an idle pastes only what changed on cell 0, so the rest of the body is pixel-identical between frames. One canvas, one feet anchor, one contact shadow per pose. The model's own alpha snapped, magenta un-mixed from half-transparent paint. Played on twos at 6 fps with holds (life poses' frames). WebP q88 with alpha. Audit fix round (young.py juveniles, ermine.py, new strips): build3.grade mutes pink scars to brown-red and the boar's mauve to grey-brown, dust() recolours the pink hoof puffs earth ochre-grey, mist() keeps only the breath joined to the stag's mouth and fades it, a legendary's grass base is feathered, the salmon rests on its back under the surface and its leap is lifted clear of the stones. Second fix round (inb.py, gr.py): in-betweens painted as column 2 of a strip-sized edit between two finished cells; the legendary bear's rear stands on one patch of ground painted alone, under each cell's bear cut out by a ground-free edit used only as a mask; the salmon's quiet roll (tail flick, rings) pasted on the water like the leap. Night: scripts/iso/famille_jour.nuit with no lights, as cat_bande.nuit.webp.",
     "edits": [
       {
         "file": "~/.cache/bati-art-loop/iso/gardien/out/salmon4_a.png",
@@ -8583,6 +8878,26 @@
           "total_tokens": 3986
         },
         "cost": 0.0537
+      },
+      {
+        "file": "~/.cache/bati-art-loop/iso/gardien/out/anim_salmon_adult_roll_a.png",
+        "sha256": "b36fe2b61084b990",
+        "session": "gardien-fix2-adult",
+        "prompt": "Image 1 is an animation strip for a game: 3 frames side by side of one salmon in its pond, a legendary guardian, each frame in its own equal column. Repaint the strip as the frames of one smooth animation of this same individual: exactly its coat colours, markings, face, build, size, age, grey hairs, scars, and every cord, charm, collar, crest shield, mantle, flower and bird image 1 has (and nothing it lacks), the same ink outline and brush finish, the same light from the upper left. Every figure stays in its own column, at the same place and the same scale as in image 1, its feet on the same ground line. The pond's stones, kerb, reeds, lilies, slabs and anything on its edge stay exactly as in image 1; only the water and the salmon change. Frame 1 (left): the salmon's long dark back rolling slowly at the surface in the middle of the pond, the dorsal fin just out of the water, a soft wake behind it. Frame 2: the salmon's tail fin flicking up out of the water at the surface, a few drops, the back already under. Frame 3: the salmon gone under, two small rings spreading on the water where the tail was. Calm and proud, not cute, not a cartoon, no motion lines. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: nothing outside each pond's edge, no cast shadow, no other object.",
+        "tokens": {
+          "input_tokens": 2952,
+          "input_tokens_details": {
+            "image_tokens": 2464,
+            "text_tokens": 488
+          },
+          "output_tokens": 1054,
+          "output_tokens_details": {
+            "image_tokens": 1054,
+            "text_tokens": 0
+          },
+          "total_tokens": 4006
+        },
+        "cost": 0.0538
       }
     ],
     "cost": 0,
@@ -8595,9 +8910,10 @@
     "derived_from": [
       "~/.cache/bati-art-loop/iso/gardien/out/salmon4_a.png",
       "~/.cache/bati-art-loop/iso/gardien/out/anim_salmon_adult_leap1_a.png",
-      "~/.cache/bati-art-loop/iso/gardien/out/anim_salmon_adult_leap2_a.png"
+      "~/.cache/bati-art-loop/iso/gardien/out/anim_salmon_adult_leap2_a.png",
+      "~/.cache/bati-art-loop/iso/gardien/out/anim_salmon_adult_roll_a.png"
     ],
-    "how": "Guardian wow lot (~/.cache/bati-art-loop/iso/gardien: wow2.py repaints one figure per edit from the adult pose (identity) and, for poses b and c, the stage's new pose a (regalia); strip3.py paints each animation as one strip edit of the pose tiled 3 or 4 times; take.py, build3.py, lot3.py). A strip's cells are registered on the planted feet; an idle pastes only what changed on cell 0, so the rest of the body is pixel-identical between frames. One canvas, one feet anchor, one contact shadow per pose. The model's own alpha snapped, magenta un-mixed from half-transparent paint. Played on twos at 6 fps with holds (life poses' frames). WebP q88 with alpha. Audit fix round (young.py juveniles, ermine.py, new strips): build3.grade mutes pink scars to brown-red and the boar's mauve to grey-brown, dust() recolours the pink hoof puffs earth ochre-grey, mist() keeps only the breath joined to the stag's mouth and fades it, a legendary's grass base is feathered, the salmon rests on its back under the surface and its leap is lifted clear of the stones.",
+    "how": "Guardian wow lot (~/.cache/bati-art-loop/iso/gardien: wow2.py repaints one figure per edit from the adult pose (identity) and, for poses b and c, the stage's new pose a (regalia); strip3.py paints each animation as one strip edit of the pose tiled 3 or 4 times; take.py, build3.py, lot3.py). A strip's cells are registered on the planted feet; an idle pastes only what changed on cell 0, so the rest of the body is pixel-identical between frames. One canvas, one feet anchor, one contact shadow per pose. The model's own alpha snapped, magenta un-mixed from half-transparent paint. Played on twos at 6 fps with holds (life poses' frames). WebP q88 with alpha. Audit fix round (young.py juveniles, ermine.py, new strips): build3.grade mutes pink scars to brown-red and the boar's mauve to grey-brown, dust() recolours the pink hoof puffs earth ochre-grey, mist() keeps only the breath joined to the stag's mouth and fades it, a legendary's grass base is feathered, the salmon rests on its back under the surface and its leap is lifted clear of the stones. Second fix round (inb.py, gr.py): in-betweens painted as column 2 of a strip-sized edit between two finished cells; the legendary bear's rear stands on one patch of ground painted alone, under each cell's bear cut out by a ground-free edit used only as a mask; the salmon's quiet roll (tail flick, rings) pasted on the water like the leap.",
     "edits": [
       {
         "file": "~/.cache/bati-art-loop/iso/gardien/out/salmon4_a.png",
@@ -8658,9 +8974,29 @@
           "total_tokens": 3986
         },
         "cost": 0.0537
+      },
+      {
+        "file": "~/.cache/bati-art-loop/iso/gardien/out/anim_salmon_adult_roll_a.png",
+        "sha256": "b36fe2b61084b990",
+        "session": "gardien-fix2-adult",
+        "prompt": "Image 1 is an animation strip for a game: 3 frames side by side of one salmon in its pond, a legendary guardian, each frame in its own equal column. Repaint the strip as the frames of one smooth animation of this same individual: exactly its coat colours, markings, face, build, size, age, grey hairs, scars, and every cord, charm, collar, crest shield, mantle, flower and bird image 1 has (and nothing it lacks), the same ink outline and brush finish, the same light from the upper left. Every figure stays in its own column, at the same place and the same scale as in image 1, its feet on the same ground line. The pond's stones, kerb, reeds, lilies, slabs and anything on its edge stay exactly as in image 1; only the water and the salmon change. Frame 1 (left): the salmon's long dark back rolling slowly at the surface in the middle of the pond, the dorsal fin just out of the water, a soft wake behind it. Frame 2: the salmon's tail fin flicking up out of the water at the surface, a few drops, the back already under. Frame 3: the salmon gone under, two small rings spreading on the water where the tail was. Calm and proud, not cute, not a cartoon, no motion lines. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: nothing outside each pond's edge, no cast shadow, no other object.",
+        "tokens": {
+          "input_tokens": 2952,
+          "input_tokens_details": {
+            "image_tokens": 2464,
+            "text_tokens": 488
+          },
+          "output_tokens": 1054,
+          "output_tokens_details": {
+            "image_tokens": 1054,
+            "text_tokens": 0
+          },
+          "total_tokens": 4006
+        },
+        "cost": 0.0538
       }
     ],
-    "cost": 0.1714,
+    "cost": 0.2252,
     "date": "2026-12-02",
     "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0"
   },
@@ -8671,9 +9007,10 @@
       "~/.cache/bati-art-loop/iso/gardien/out/wow_salmon_legendary_a_a.png",
       "~/.cache/bati-art-loop/iso/gardien/out/anim_salmon_legendary_leap1_a.png",
       "~/.cache/bati-art-loop/iso/gardien/out/anim_salmon_legendary_leap2_a.png",
+      "~/.cache/bati-art-loop/iso/gardien/out/anim_salmon_legendary_roll_a.png",
       "assets/images/village/iso/creatures/guardian_salmon_legendary.webp"
     ],
-    "how": "Guardian wow lot (~/.cache/bati-art-loop/iso/gardien: wow2.py repaints one figure per edit from the adult pose (identity) and, for poses b and c, the stage's new pose a (regalia); strip3.py paints each animation as one strip edit of the pose tiled 3 or 4 times; take.py, build3.py, lot3.py). A strip's cells are registered on the planted feet; an idle pastes only what changed on cell 0, so the rest of the body is pixel-identical between frames. One canvas, one feet anchor, one contact shadow per pose. The model's own alpha snapped, magenta un-mixed from half-transparent paint. Played on twos at 6 fps with holds (life poses' frames). WebP q88 with alpha. Audit fix round (young.py juveniles, ermine.py, new strips): build3.grade mutes pink scars to brown-red and the boar's mauve to grey-brown, dust() recolours the pink hoof puffs earth ochre-grey, mist() keeps only the breath joined to the stag's mouth and fades it, a legendary's grass base is feathered, the salmon rests on its back under the surface and its leap is lifted clear of the stones. Night: scripts/iso/famille_jour.nuit with no lights, as cat_bande.nuit.webp.",
+    "how": "Guardian wow lot (~/.cache/bati-art-loop/iso/gardien: wow2.py repaints one figure per edit from the adult pose (identity) and, for poses b and c, the stage's new pose a (regalia); strip3.py paints each animation as one strip edit of the pose tiled 3 or 4 times; take.py, build3.py, lot3.py). A strip's cells are registered on the planted feet; an idle pastes only what changed on cell 0, so the rest of the body is pixel-identical between frames. One canvas, one feet anchor, one contact shadow per pose. The model's own alpha snapped, magenta un-mixed from half-transparent paint. Played on twos at 6 fps with holds (life poses' frames). WebP q88 with alpha. Audit fix round (young.py juveniles, ermine.py, new strips): build3.grade mutes pink scars to brown-red and the boar's mauve to grey-brown, dust() recolours the pink hoof puffs earth ochre-grey, mist() keeps only the breath joined to the stag's mouth and fades it, a legendary's grass base is feathered, the salmon rests on its back under the surface and its leap is lifted clear of the stones. Second fix round (inb.py, gr.py): in-betweens painted as column 2 of a strip-sized edit between two finished cells; the legendary bear's rear stands on one patch of ground painted alone, under each cell's bear cut out by a ground-free edit used only as a mask; the salmon's quiet roll (tail flick, rings) pasted on the water like the leap. Night: scripts/iso/famille_jour.nuit with no lights, as cat_bande.nuit.webp.",
     "edits": [
       {
         "file": "~/.cache/bati-art-loop/iso/gardien/out/wow_salmon_legendary_a_a.png",
@@ -8734,6 +9071,26 @@
           "total_tokens": 3986
         },
         "cost": 0.0537
+      },
+      {
+        "file": "~/.cache/bati-art-loop/iso/gardien/out/anim_salmon_legendary_roll_a.png",
+        "sha256": "396fb7ce43429922",
+        "session": "gardien-fix2-legendary",
+        "prompt": "Image 1 is an animation strip for a game: 3 frames side by side of one salmon in its pond, a legendary guardian, each frame in its own equal column. Repaint the strip as the frames of one smooth animation of this same individual: exactly its coat colours, markings, face, build, size, age, grey hairs, scars, and every cord, charm, collar, crest shield, mantle, flower and bird image 1 has (and nothing it lacks), the same ink outline and brush finish, the same light from the upper left. Every figure stays in its own column, at the same place and the same scale as in image 1, its feet on the same ground line. The pond's stones, kerb, reeds, lilies, slabs and anything on its edge stay exactly as in image 1; only the water and the salmon change. Frame 1 (left): the salmon's long dark back rolling slowly at the surface in the middle of the pond, the dorsal fin just out of the water, a soft wake behind it. Frame 2: the salmon's tail fin flicking up out of the water at the surface, a few drops, the back already under. Frame 3: the salmon gone under, two small rings spreading on the water where the tail was. Calm and proud, not cute, not a cartoon, no motion lines. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: nothing outside each pond's edge, no cast shadow, no other object.",
+        "tokens": {
+          "input_tokens": 2952,
+          "input_tokens_details": {
+            "image_tokens": 2464,
+            "text_tokens": 488
+          },
+          "output_tokens": 1054,
+          "output_tokens_details": {
+            "image_tokens": 1054,
+            "text_tokens": 0
+          },
+          "total_tokens": 4006
+        },
+        "cost": 0.0538
       }
     ],
     "cost": 0,
@@ -8746,9 +9103,10 @@
     "derived_from": [
       "~/.cache/bati-art-loop/iso/gardien/out/wow_salmon_legendary_a_a.png",
       "~/.cache/bati-art-loop/iso/gardien/out/anim_salmon_legendary_leap1_a.png",
-      "~/.cache/bati-art-loop/iso/gardien/out/anim_salmon_legendary_leap2_a.png"
+      "~/.cache/bati-art-loop/iso/gardien/out/anim_salmon_legendary_leap2_a.png",
+      "~/.cache/bati-art-loop/iso/gardien/out/anim_salmon_legendary_roll_a.png"
     ],
-    "how": "Guardian wow lot (~/.cache/bati-art-loop/iso/gardien: wow2.py repaints one figure per edit from the adult pose (identity) and, for poses b and c, the stage's new pose a (regalia); strip3.py paints each animation as one strip edit of the pose tiled 3 or 4 times; take.py, build3.py, lot3.py). A strip's cells are registered on the planted feet; an idle pastes only what changed on cell 0, so the rest of the body is pixel-identical between frames. One canvas, one feet anchor, one contact shadow per pose. The model's own alpha snapped, magenta un-mixed from half-transparent paint. Played on twos at 6 fps with holds (life poses' frames). WebP q88 with alpha. Audit fix round (young.py juveniles, ermine.py, new strips): build3.grade mutes pink scars to brown-red and the boar's mauve to grey-brown, dust() recolours the pink hoof puffs earth ochre-grey, mist() keeps only the breath joined to the stag's mouth and fades it, a legendary's grass base is feathered, the salmon rests on its back under the surface and its leap is lifted clear of the stones.",
+    "how": "Guardian wow lot (~/.cache/bati-art-loop/iso/gardien: wow2.py repaints one figure per edit from the adult pose (identity) and, for poses b and c, the stage's new pose a (regalia); strip3.py paints each animation as one strip edit of the pose tiled 3 or 4 times; take.py, build3.py, lot3.py). A strip's cells are registered on the planted feet; an idle pastes only what changed on cell 0, so the rest of the body is pixel-identical between frames. One canvas, one feet anchor, one contact shadow per pose. The model's own alpha snapped, magenta un-mixed from half-transparent paint. Played on twos at 6 fps with holds (life poses' frames). WebP q88 with alpha. Audit fix round (young.py juveniles, ermine.py, new strips): build3.grade mutes pink scars to brown-red and the boar's mauve to grey-brown, dust() recolours the pink hoof puffs earth ochre-grey, mist() keeps only the breath joined to the stag's mouth and fades it, a legendary's grass base is feathered, the salmon rests on its back under the surface and its leap is lifted clear of the stones. Second fix round (inb.py, gr.py): in-betweens painted as column 2 of a strip-sized edit between two finished cells; the legendary bear's rear stands on one patch of ground painted alone, under each cell's bear cut out by a ground-free edit used only as a mask; the salmon's quiet roll (tail flick, rings) pasted on the water like the leap.",
     "edits": [
       {
         "file": "~/.cache/bati-art-loop/iso/gardien/out/wow_salmon_legendary_a_a.png",
@@ -8809,9 +9167,29 @@
           "total_tokens": 3986
         },
         "cost": 0.0537
+      },
+      {
+        "file": "~/.cache/bati-art-loop/iso/gardien/out/anim_salmon_legendary_roll_a.png",
+        "sha256": "396fb7ce43429922",
+        "session": "gardien-fix2-legendary",
+        "prompt": "Image 1 is an animation strip for a game: 3 frames side by side of one salmon in its pond, a legendary guardian, each frame in its own equal column. Repaint the strip as the frames of one smooth animation of this same individual: exactly its coat colours, markings, face, build, size, age, grey hairs, scars, and every cord, charm, collar, crest shield, mantle, flower and bird image 1 has (and nothing it lacks), the same ink outline and brush finish, the same light from the upper left. Every figure stays in its own column, at the same place and the same scale as in image 1, its feet on the same ground line. The pond's stones, kerb, reeds, lilies, slabs and anything on its edge stay exactly as in image 1; only the water and the salmon change. Frame 1 (left): the salmon's long dark back rolling slowly at the surface in the middle of the pond, the dorsal fin just out of the water, a soft wake behind it. Frame 2: the salmon's tail fin flicking up out of the water at the surface, a few drops, the back already under. Frame 3: the salmon gone under, two small rings spreading on the water where the tail was. Calm and proud, not cute, not a cartoon, no motion lines. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: nothing outside each pond's edge, no cast shadow, no other object.",
+        "tokens": {
+          "input_tokens": 2952,
+          "input_tokens_details": {
+            "image_tokens": 2464,
+            "text_tokens": 488
+          },
+          "output_tokens": 1054,
+          "output_tokens_details": {
+            "image_tokens": 1054,
+            "text_tokens": 0
+          },
+          "total_tokens": 4006
+        },
+        "cost": 0.0538
       }
     ],
-    "cost": 0.1711,
+    "cost": 0.2249,
     "date": "2026-12-02",
     "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0"
   },
@@ -8822,9 +9200,10 @@
       "~/.cache/bati-art-loop/iso/gardien/out/wow_salmon_venerable_a_a.png",
       "~/.cache/bati-art-loop/iso/gardien/out/anim_salmon_venerable_leap1_a.png",
       "~/.cache/bati-art-loop/iso/gardien/out/anim_salmon_venerable_leap2_a.png",
+      "~/.cache/bati-art-loop/iso/gardien/out/anim_salmon_venerable_roll_a.png",
       "assets/images/village/iso/creatures/guardian_salmon_venerable.webp"
     ],
-    "how": "Guardian wow lot (~/.cache/bati-art-loop/iso/gardien: wow2.py repaints one figure per edit from the adult pose (identity) and, for poses b and c, the stage's new pose a (regalia); strip3.py paints each animation as one strip edit of the pose tiled 3 or 4 times; take.py, build3.py, lot3.py). A strip's cells are registered on the planted feet; an idle pastes only what changed on cell 0, so the rest of the body is pixel-identical between frames. One canvas, one feet anchor, one contact shadow per pose. The model's own alpha snapped, magenta un-mixed from half-transparent paint. Played on twos at 6 fps with holds (life poses' frames). WebP q88 with alpha. Audit fix round (young.py juveniles, ermine.py, new strips): build3.grade mutes pink scars to brown-red and the boar's mauve to grey-brown, dust() recolours the pink hoof puffs earth ochre-grey, mist() keeps only the breath joined to the stag's mouth and fades it, a legendary's grass base is feathered, the salmon rests on its back under the surface and its leap is lifted clear of the stones. Night: scripts/iso/famille_jour.nuit with no lights, as cat_bande.nuit.webp.",
+    "how": "Guardian wow lot (~/.cache/bati-art-loop/iso/gardien: wow2.py repaints one figure per edit from the adult pose (identity) and, for poses b and c, the stage's new pose a (regalia); strip3.py paints each animation as one strip edit of the pose tiled 3 or 4 times; take.py, build3.py, lot3.py). A strip's cells are registered on the planted feet; an idle pastes only what changed on cell 0, so the rest of the body is pixel-identical between frames. One canvas, one feet anchor, one contact shadow per pose. The model's own alpha snapped, magenta un-mixed from half-transparent paint. Played on twos at 6 fps with holds (life poses' frames). WebP q88 with alpha. Audit fix round (young.py juveniles, ermine.py, new strips): build3.grade mutes pink scars to brown-red and the boar's mauve to grey-brown, dust() recolours the pink hoof puffs earth ochre-grey, mist() keeps only the breath joined to the stag's mouth and fades it, a legendary's grass base is feathered, the salmon rests on its back under the surface and its leap is lifted clear of the stones. Second fix round (inb.py, gr.py): in-betweens painted as column 2 of a strip-sized edit between two finished cells; the legendary bear's rear stands on one patch of ground painted alone, under each cell's bear cut out by a ground-free edit used only as a mask; the salmon's quiet roll (tail flick, rings) pasted on the water like the leap. Night: scripts/iso/famille_jour.nuit with no lights, as cat_bande.nuit.webp.",
     "edits": [
       {
         "file": "~/.cache/bati-art-loop/iso/gardien/out/wow_salmon_venerable_a_a.png",
@@ -8885,6 +9264,26 @@
           "total_tokens": 3986
         },
         "cost": 0.0537
+      },
+      {
+        "file": "~/.cache/bati-art-loop/iso/gardien/out/anim_salmon_venerable_roll_a.png",
+        "sha256": "d4d5008934a64c9b",
+        "session": "gardien-fix2-venerable",
+        "prompt": "Image 1 is an animation strip for a game: 3 frames side by side of one salmon in its pond, a legendary guardian, each frame in its own equal column. Repaint the strip as the frames of one smooth animation of this same individual: exactly its coat colours, markings, face, build, size, age, grey hairs, scars, and every cord, charm, collar, crest shield, mantle, flower and bird image 1 has (and nothing it lacks), the same ink outline and brush finish, the same light from the upper left. Every figure stays in its own column, at the same place and the same scale as in image 1, its feet on the same ground line. The pond's stones, kerb, reeds, lilies, slabs and anything on its edge stay exactly as in image 1; only the water and the salmon change. Frame 1 (left): the salmon's long dark back rolling slowly at the surface in the middle of the pond, the dorsal fin just out of the water, a soft wake behind it. Frame 2: the salmon's tail fin flicking up out of the water at the surface, a few drops, the back already under. Frame 3: the salmon gone under, two small rings spreading on the water where the tail was. Calm and proud, not cute, not a cartoon, no motion lines. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: nothing outside each pond's edge, no cast shadow, no other object.",
+        "tokens": {
+          "input_tokens": 2952,
+          "input_tokens_details": {
+            "image_tokens": 2464,
+            "text_tokens": 488
+          },
+          "output_tokens": 1054,
+          "output_tokens_details": {
+            "image_tokens": 1054,
+            "text_tokens": 0
+          },
+          "total_tokens": 4006
+        },
+        "cost": 0.0538
       }
     ],
     "cost": 0,
@@ -8897,9 +9296,10 @@
     "derived_from": [
       "~/.cache/bati-art-loop/iso/gardien/out/wow_salmon_venerable_a_a.png",
       "~/.cache/bati-art-loop/iso/gardien/out/anim_salmon_venerable_leap1_a.png",
-      "~/.cache/bati-art-loop/iso/gardien/out/anim_salmon_venerable_leap2_a.png"
+      "~/.cache/bati-art-loop/iso/gardien/out/anim_salmon_venerable_leap2_a.png",
+      "~/.cache/bati-art-loop/iso/gardien/out/anim_salmon_venerable_roll_a.png"
     ],
-    "how": "Guardian wow lot (~/.cache/bati-art-loop/iso/gardien: wow2.py repaints one figure per edit from the adult pose (identity) and, for poses b and c, the stage's new pose a (regalia); strip3.py paints each animation as one strip edit of the pose tiled 3 or 4 times; take.py, build3.py, lot3.py). A strip's cells are registered on the planted feet; an idle pastes only what changed on cell 0, so the rest of the body is pixel-identical between frames. One canvas, one feet anchor, one contact shadow per pose. The model's own alpha snapped, magenta un-mixed from half-transparent paint. Played on twos at 6 fps with holds (life poses' frames). WebP q88 with alpha. Audit fix round (young.py juveniles, ermine.py, new strips): build3.grade mutes pink scars to brown-red and the boar's mauve to grey-brown, dust() recolours the pink hoof puffs earth ochre-grey, mist() keeps only the breath joined to the stag's mouth and fades it, a legendary's grass base is feathered, the salmon rests on its back under the surface and its leap is lifted clear of the stones.",
+    "how": "Guardian wow lot (~/.cache/bati-art-loop/iso/gardien: wow2.py repaints one figure per edit from the adult pose (identity) and, for poses b and c, the stage's new pose a (regalia); strip3.py paints each animation as one strip edit of the pose tiled 3 or 4 times; take.py, build3.py, lot3.py). A strip's cells are registered on the planted feet; an idle pastes only what changed on cell 0, so the rest of the body is pixel-identical between frames. One canvas, one feet anchor, one contact shadow per pose. The model's own alpha snapped, magenta un-mixed from half-transparent paint. Played on twos at 6 fps with holds (life poses' frames). WebP q88 with alpha. Audit fix round (young.py juveniles, ermine.py, new strips): build3.grade mutes pink scars to brown-red and the boar's mauve to grey-brown, dust() recolours the pink hoof puffs earth ochre-grey, mist() keeps only the breath joined to the stag's mouth and fades it, a legendary's grass base is feathered, the salmon rests on its back under the surface and its leap is lifted clear of the stones. Second fix round (inb.py, gr.py): in-betweens painted as column 2 of a strip-sized edit between two finished cells; the legendary bear's rear stands on one patch of ground painted alone, under each cell's bear cut out by a ground-free edit used only as a mask; the salmon's quiet roll (tail flick, rings) pasted on the water like the leap.",
     "edits": [
       {
         "file": "~/.cache/bati-art-loop/iso/gardien/out/wow_salmon_venerable_a_a.png",
@@ -8960,9 +9360,29 @@
           "total_tokens": 3986
         },
         "cost": 0.0537
+      },
+      {
+        "file": "~/.cache/bati-art-loop/iso/gardien/out/anim_salmon_venerable_roll_a.png",
+        "sha256": "d4d5008934a64c9b",
+        "session": "gardien-fix2-venerable",
+        "prompt": "Image 1 is an animation strip for a game: 3 frames side by side of one salmon in its pond, a legendary guardian, each frame in its own equal column. Repaint the strip as the frames of one smooth animation of this same individual: exactly its coat colours, markings, face, build, size, age, grey hairs, scars, and every cord, charm, collar, crest shield, mantle, flower and bird image 1 has (and nothing it lacks), the same ink outline and brush finish, the same light from the upper left. Every figure stays in its own column, at the same place and the same scale as in image 1, its feet on the same ground line. The pond's stones, kerb, reeds, lilies, slabs and anything on its edge stay exactly as in image 1; only the water and the salmon change. Frame 1 (left): the salmon's long dark back rolling slowly at the surface in the middle of the pond, the dorsal fin just out of the water, a soft wake behind it. Frame 2: the salmon's tail fin flicking up out of the water at the surface, a few drops, the back already under. Frame 3: the salmon gone under, two small rings spreading on the water where the tail was. Calm and proud, not cute, not a cartoon, no motion lines. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: nothing outside each pond's edge, no cast shadow, no other object.",
+        "tokens": {
+          "input_tokens": 2952,
+          "input_tokens_details": {
+            "image_tokens": 2464,
+            "text_tokens": 488
+          },
+          "output_tokens": 1054,
+          "output_tokens_details": {
+            "image_tokens": 1054,
+            "text_tokens": 0
+          },
+          "total_tokens": 4006
+        },
+        "cost": 0.0538
       }
     ],
-    "cost": 0.171,
+    "cost": 0.2248,
     "date": "2026-12-02",
     "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0"
   },
@@ -8973,9 +9393,10 @@
       "~/.cache/bati-art-loop/iso/gardien/out/salmon4_a.png",
       "~/.cache/bati-art-loop/iso/gardien/out/anim_salmon_young_leap1_a.png",
       "~/.cache/bati-art-loop/iso/gardien/out/anim_salmon_young_leap2_a.png",
+      "~/.cache/bati-art-loop/iso/gardien/out/anim_salmon_young_roll_a.png",
       "assets/images/village/iso/creatures/guardian_salmon_young.webp"
     ],
-    "how": "Guardian wow lot (~/.cache/bati-art-loop/iso/gardien: wow2.py repaints one figure per edit from the adult pose (identity) and, for poses b and c, the stage's new pose a (regalia); strip3.py paints each animation as one strip edit of the pose tiled 3 or 4 times; take.py, build3.py, lot3.py). A strip's cells are registered on the planted feet; an idle pastes only what changed on cell 0, so the rest of the body is pixel-identical between frames. One canvas, one feet anchor, one contact shadow per pose. The model's own alpha snapped, magenta un-mixed from half-transparent paint. Played on twos at 6 fps with holds (life poses' frames). WebP q88 with alpha. Audit fix round (young.py juveniles, ermine.py, new strips): build3.grade mutes pink scars to brown-red and the boar's mauve to grey-brown, dust() recolours the pink hoof puffs earth ochre-grey, mist() keeps only the breath joined to the stag's mouth and fades it, a legendary's grass base is feathered, the salmon rests on its back under the surface and its leap is lifted clear of the stones. Night: scripts/iso/famille_jour.nuit with no lights, as cat_bande.nuit.webp.",
+    "how": "Guardian wow lot (~/.cache/bati-art-loop/iso/gardien: wow2.py repaints one figure per edit from the adult pose (identity) and, for poses b and c, the stage's new pose a (regalia); strip3.py paints each animation as one strip edit of the pose tiled 3 or 4 times; take.py, build3.py, lot3.py). A strip's cells are registered on the planted feet; an idle pastes only what changed on cell 0, so the rest of the body is pixel-identical between frames. One canvas, one feet anchor, one contact shadow per pose. The model's own alpha snapped, magenta un-mixed from half-transparent paint. Played on twos at 6 fps with holds (life poses' frames). WebP q88 with alpha. Audit fix round (young.py juveniles, ermine.py, new strips): build3.grade mutes pink scars to brown-red and the boar's mauve to grey-brown, dust() recolours the pink hoof puffs earth ochre-grey, mist() keeps only the breath joined to the stag's mouth and fades it, a legendary's grass base is feathered, the salmon rests on its back under the surface and its leap is lifted clear of the stones. Second fix round (inb.py, gr.py): in-betweens painted as column 2 of a strip-sized edit between two finished cells; the legendary bear's rear stands on one patch of ground painted alone, under each cell's bear cut out by a ground-free edit used only as a mask; the salmon's quiet roll (tail flick, rings) pasted on the water like the leap. Night: scripts/iso/famille_jour.nuit with no lights, as cat_bande.nuit.webp.",
     "edits": [
       {
         "file": "~/.cache/bati-art-loop/iso/gardien/out/salmon4_a.png",
@@ -9036,6 +9457,26 @@
           "total_tokens": 3986
         },
         "cost": 0.0537
+      },
+      {
+        "file": "~/.cache/bati-art-loop/iso/gardien/out/anim_salmon_young_roll_a.png",
+        "sha256": "833ef79f7f41ac17",
+        "session": "gardien-fix2-young",
+        "prompt": "Image 1 is an animation strip for a game: 3 frames side by side of one salmon in its pond, a legendary guardian, each frame in its own equal column. Repaint the strip as the frames of one smooth animation of this same individual: exactly its coat colours, markings, face, build, size, age, grey hairs, scars, and every cord, charm, collar, crest shield, mantle, flower and bird image 1 has (and nothing it lacks), the same ink outline and brush finish, the same light from the upper left. Every figure stays in its own column, at the same place and the same scale as in image 1, its feet on the same ground line. The pond's stones, kerb, reeds, lilies, slabs and anything on its edge stay exactly as in image 1; only the water and the salmon change. Frame 1 (left): the salmon's long dark back rolling slowly at the surface in the middle of the pond, the dorsal fin just out of the water, a soft wake behind it. Frame 2: the salmon's tail fin flicking up out of the water at the surface, a few drops, the back already under. Frame 3: the salmon gone under, two small rings spreading on the water where the tail was. Calm and proud, not cute, not a cartoon, no motion lines. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: nothing outside each pond's edge, no cast shadow, no other object.",
+        "tokens": {
+          "input_tokens": 2952,
+          "input_tokens_details": {
+            "image_tokens": 2464,
+            "text_tokens": 488
+          },
+          "output_tokens": 1054,
+          "output_tokens_details": {
+            "image_tokens": 1054,
+            "text_tokens": 0
+          },
+          "total_tokens": 4006
+        },
+        "cost": 0.0538
       }
     ],
     "cost": 0,
@@ -9048,9 +9489,10 @@
     "derived_from": [
       "~/.cache/bati-art-loop/iso/gardien/out/salmon4_a.png",
       "~/.cache/bati-art-loop/iso/gardien/out/anim_salmon_young_leap1_a.png",
-      "~/.cache/bati-art-loop/iso/gardien/out/anim_salmon_young_leap2_a.png"
+      "~/.cache/bati-art-loop/iso/gardien/out/anim_salmon_young_leap2_a.png",
+      "~/.cache/bati-art-loop/iso/gardien/out/anim_salmon_young_roll_a.png"
     ],
-    "how": "Guardian wow lot (~/.cache/bati-art-loop/iso/gardien: wow2.py repaints one figure per edit from the adult pose (identity) and, for poses b and c, the stage's new pose a (regalia); strip3.py paints each animation as one strip edit of the pose tiled 3 or 4 times; take.py, build3.py, lot3.py). A strip's cells are registered on the planted feet; an idle pastes only what changed on cell 0, so the rest of the body is pixel-identical between frames. One canvas, one feet anchor, one contact shadow per pose. The model's own alpha snapped, magenta un-mixed from half-transparent paint. Played on twos at 6 fps with holds (life poses' frames). WebP q88 with alpha. Audit fix round (young.py juveniles, ermine.py, new strips): build3.grade mutes pink scars to brown-red and the boar's mauve to grey-brown, dust() recolours the pink hoof puffs earth ochre-grey, mist() keeps only the breath joined to the stag's mouth and fades it, a legendary's grass base is feathered, the salmon rests on its back under the surface and its leap is lifted clear of the stones.",
+    "how": "Guardian wow lot (~/.cache/bati-art-loop/iso/gardien: wow2.py repaints one figure per edit from the adult pose (identity) and, for poses b and c, the stage's new pose a (regalia); strip3.py paints each animation as one strip edit of the pose tiled 3 or 4 times; take.py, build3.py, lot3.py). A strip's cells are registered on the planted feet; an idle pastes only what changed on cell 0, so the rest of the body is pixel-identical between frames. One canvas, one feet anchor, one contact shadow per pose. The model's own alpha snapped, magenta un-mixed from half-transparent paint. Played on twos at 6 fps with holds (life poses' frames). WebP q88 with alpha. Audit fix round (young.py juveniles, ermine.py, new strips): build3.grade mutes pink scars to brown-red and the boar's mauve to grey-brown, dust() recolours the pink hoof puffs earth ochre-grey, mist() keeps only the breath joined to the stag's mouth and fades it, a legendary's grass base is feathered, the salmon rests on its back under the surface and its leap is lifted clear of the stones. Second fix round (inb.py, gr.py): in-betweens painted as column 2 of a strip-sized edit between two finished cells; the legendary bear's rear stands on one patch of ground painted alone, under each cell's bear cut out by a ground-free edit used only as a mask; the salmon's quiet roll (tail flick, rings) pasted on the water like the leap.",
     "edits": [
       {
         "file": "~/.cache/bati-art-loop/iso/gardien/out/salmon4_a.png",
@@ -9111,9 +9553,29 @@
           "total_tokens": 3986
         },
         "cost": 0.0537
+      },
+      {
+        "file": "~/.cache/bati-art-loop/iso/gardien/out/anim_salmon_young_roll_a.png",
+        "sha256": "833ef79f7f41ac17",
+        "session": "gardien-fix2-young",
+        "prompt": "Image 1 is an animation strip for a game: 3 frames side by side of one salmon in its pond, a legendary guardian, each frame in its own equal column. Repaint the strip as the frames of one smooth animation of this same individual: exactly its coat colours, markings, face, build, size, age, grey hairs, scars, and every cord, charm, collar, crest shield, mantle, flower and bird image 1 has (and nothing it lacks), the same ink outline and brush finish, the same light from the upper left. Every figure stays in its own column, at the same place and the same scale as in image 1, its feet on the same ground line. The pond's stones, kerb, reeds, lilies, slabs and anything on its edge stay exactly as in image 1; only the water and the salmon change. Frame 1 (left): the salmon's long dark back rolling slowly at the surface in the middle of the pond, the dorsal fin just out of the water, a soft wake behind it. Frame 2: the salmon's tail fin flicking up out of the water at the surface, a few drops, the back already under. Frame 3: the salmon gone under, two small rings spreading on the water where the tail was. Calm and proud, not cute, not a cartoon, no motion lines. Image 2 shows finished figures of the same hand-painted isometric dark-fantasy medieval village game: copy only their painting style, their thin dark-brown ink outline and their level of finish, none of their shapes. Seen from above at the game's isometric camera, about thirty degrees down, three-quarter view, the body turned toward the lower left. Hand painted and inked like a Belgian comic: a thin dark-brown ink outline, thin ink lines inside for the fur, visible brush strokes, light from the upper left, matte surfaces, natural animal colours, nothing 3D-rendered. No glow anywhere, no light in the eyes, no ember, no fire, no armour, no saddle, no text. The background is a flat uniform magenta #FF00FF that fills the whole picture: nothing outside each pond's edge, no cast shadow, no other object.",
+        "tokens": {
+          "input_tokens": 2952,
+          "input_tokens_details": {
+            "image_tokens": 2464,
+            "text_tokens": 488
+          },
+          "output_tokens": 1054,
+          "output_tokens_details": {
+            "image_tokens": 1054,
+            "text_tokens": 0
+          },
+          "total_tokens": 4006
+        },
+        "cost": 0.0538
       }
     ],
-    "cost": 0.1714,
+    "cost": 0.2252,
     "date": "2026-12-02",
     "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0"
   },

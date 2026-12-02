@@ -6457,7 +6457,7 @@
       "file": "docs/designs/village-iso-v1/reviews/T36-lotDG.md"
     },
     "note": "candidate c0, placed by evidence/T36/entree on the blockout's feet line and centre",
-    "how": " G8L-25b: its outer black ink ring taken off by docs/architecture/engine/g8-look/tracks/g8l-25b/soften.py (rule 2), the tap mask rewritten from the new alpha."
+    "how": " G8L-25b: its outer black ink ring taken off by docs/architecture/engine/g8-look/tracks/g8l-25b/soften.py (rule 2), the tap mask rewritten from the new alpha. Repos paint lot (2026-12-02): the leftover grey-blue blockout prop on a pole at her right (art px x 270 to 345, y 470 to 640) cleared by alpha, pixel edit, no model; specks under 200 px dropped, sidecar mask recomputed, WebP q90 (PIL, method 6)."
   },
   "assets/images/village/iso/pieces/villageois_minstrel_face.webp": {
     "model": "flux-3-image",

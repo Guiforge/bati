@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Bulle, ContenuVillageois } from "@/components/village/iso/Bulle";
+import { Bulle, ContenuVillageois } from "@/components/village/MapBubble";
 import type { Role } from "@/components/village/walkers";
 
 export type BubbleVillager = {

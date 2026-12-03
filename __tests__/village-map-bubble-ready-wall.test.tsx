@@ -7,7 +7,7 @@ import { createRef } from "react";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 import { TamaguiProvider } from "tamagui";
 
-import { ContenuBatiment } from "@/components/village/iso/Bulle";
+import { ContenuBatiment } from "@/components/village/MapBubble";
 import type { VillageBuilding } from "@/db/village";
 import type { VillageYearsView } from "@/db/villageYears";
 import { i18n } from "@/i18n";

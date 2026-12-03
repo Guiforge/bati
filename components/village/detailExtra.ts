@@ -1,4 +1,4 @@
-// What the village detail sheet and the iso bubble (iso/Bulle.tsx) load and format the same way:
+// What the village detail sheet and the iso bubble (MapBubble.tsx) load and format the same way:
 // the deeds behind a number, fetched only when opened, and the date of a deed.
 
 import { type FinishedAdventureSummary, listFinishedRunSummaries } from "@/db/adventures";

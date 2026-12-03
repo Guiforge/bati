@@ -8,7 +8,7 @@ import { BackHandler, StyleSheet } from "react-native";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 import { TamaguiProvider } from "tamagui";
 import { apresTap, type Ouverture, QUEUE_BULLE } from "@/components/village/bubbleLayout";
-import { Bulle, ContenuBatiment, ContenuVillageois } from "@/components/village/iso/Bulle";
+import { Bulle, ContenuBatiment, ContenuVillageois } from "@/components/village/MapBubble";
 import type { BuildingCode } from "@/db/schema";
 import type { VillageBuilding } from "@/db/village";
 import { i18n } from "@/i18n";

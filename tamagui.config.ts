@@ -204,7 +204,7 @@ const journal = {
   pastelBlue: rawColors.ink800,
 };
 
-// The iso bubble's parchment (`<Theme name="parchment">` in components/village/iso/Bulle.tsx): the
+// The iso bubble's parchment (`<Theme name="parchment">` in components/village/MapBubble.tsxx): the
 // shared figures (level, pips, bar, deeds) read ink on paper without knowing it. Ink 12.6:1,
 // gold700 for the gold (6:1), a lighter paper for the bar's track.
 const parchment = {

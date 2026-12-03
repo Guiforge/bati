@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-import { Bulle, ContenuBatiment } from "@/components/village/iso/Bulle";
+import { Bulle, ContenuBatiment } from "@/components/village/MapBubble";
 import type { RecentFeeds } from "@/db/milestone";
 import type { BuildingCode } from "@/db/schema";
 import type { VillageBuilding } from "@/db/village";

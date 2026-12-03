@@ -310,6 +310,28 @@
       ]
     },
     {
+      "name": "@babel/helper-string-parser",
+      "version": "7.29.17",
+      "license": "MIT",
+      "notices": [
+        {
+          "copyright": ["Copyright (c) 2014-present Sebastian McKenzie and other contributors"],
+          "text": 0
+        }
+      ]
+    },
+    {
+      "name": "@babel/helper-validator-identifier",
+      "version": "7.29.17",
+      "license": "MIT",
+      "notices": [
+        {
+          "copyright": ["Copyright (c) 2014-present Sebastian McKenzie and other contributors"],
+          "text": 0
+        }
+      ]
+    },
+    {
       "name": "@babel/helper-validator-identifier",
       "version": "7.29.7",
       "license": "MIT",
@@ -359,6 +381,17 @@
     {
       "name": "@babel/parser",
       "version": "7.29.15",
+      "license": "MIT",
+      "notices": [
+        {
+          "copyright": ["Copyright (C) 2012-2014 by various contributors (see AUTHORS)"],
+          "text": 1
+        }
+      ]
+    },
+    {
+      "name": "@babel/parser",
+      "version": "7.29.17",
       "license": "MIT",
       "notices": [
         {
@@ -1042,6 +1075,17 @@
       ]
     },
     {
+      "name": "@babel/types",
+      "version": "7.29.17",
+      "license": "MIT",
+      "notices": [
+        {
+          "copyright": ["Copyright (c) 2014-present Sebastian McKenzie and other contributors"],
+          "text": 0
+        }
+      ]
+    },
+    {
       "name": "@bcoe/v8-coverage",
       "version": "0.2.3",
       "license": "MIT",
@@ -1092,7 +1136,7 @@
     },
     {
       "name": "@expo/cli",
-      "version": "58.1.22",
+      "version": "58.1.23",
       "license": "MIT",
       "notices": [
         { "copyright": ["Copyright (c) 2015-present 650 Industries, Inc. (aka Expo)"], "text": 2 },
@@ -1227,7 +1271,7 @@
     },
     {
       "name": "@expo/metro",
-      "version": "58.0.0",
+      "version": "58.1.0",
       "license": "MIT",
       "notices": [
         {
@@ -1241,7 +1285,7 @@
     },
     {
       "name": "@expo/metro-config",
-      "version": "58.0.24",
+      "version": "58.0.25",
       "license": "MIT",
       "notices": [
         { "copyright": ["Copyright (c) 2015-present 650 Industries, Inc. (aka Expo)"], "text": 2 }
@@ -1249,7 +1293,7 @@
     },
     {
       "name": "@expo/metro-file-map",
-      "version": "58.0.7",
+      "version": "58.0.8",
       "license": "MIT",
       "notices": [
         { "copyright": ["Copyright (c) 2015-present 650 Industries, Inc. (aka Expo)"], "text": 2 }
@@ -1257,7 +1301,7 @@
     },
     {
       "name": "@expo/metro-runtime",
-      "version": "58.0.17",
+      "version": "58.0.18",
       "license": "MIT",
       "notices": [
         { "copyright": ["Copyright (c) 2015-present 650 Industries, Inc. (aka Expo)"], "text": 2 }
@@ -1313,7 +1357,7 @@
     },
     {
       "name": "@expo/router-server",
-      "version": "58.0.24",
+      "version": "58.0.25",
       "license": "MIT",
       "notices": [
         { "copyright": ["Copyright (c) 2015-present 650 Industries, Inc. (aka Expo)"], "text": 2 }
@@ -3053,6 +3097,12 @@
       "notices": [{ "copyright": ["Copyright (c) Microsoft Corporation."], "text": 25 }]
     },
     {
+      "name": "@types/connect",
+      "version": "3.4.38",
+      "license": "MIT",
+      "notices": [{ "copyright": ["Copyright (c) Microsoft Corporation."], "text": 25 }]
+    },
+    {
       "name": "@types/geojson",
       "version": "7946.0.16",
       "license": "MIT",
@@ -3101,8 +3151,22 @@
       "notices": [{ "copyright": ["Copyright (c) Microsoft Corporation."], "text": 25 }]
     },
     {
+      "name": "@types/source-map",
+      "version": "0.5.2",
+      "license": "MIT",
+      "notices": [
+        { "copyright": ["Copyright (c) Microsoft Corporation. All rights reserved."], "text": 25 }
+      ]
+    },
+    {
       "name": "@types/stack-utils",
       "version": "2.0.3",
+      "license": "MIT",
+      "notices": [{ "copyright": ["Copyright (c) Microsoft Corporation."], "text": 25 }]
+    },
+    {
+      "name": "@types/ws",
+      "version": "7.4.7",
       "license": "MIT",
       "notices": [{ "copyright": ["Copyright (c) Microsoft Corporation."], "text": 25 }]
     },
@@ -3477,7 +3541,7 @@
     },
     {
       "name": "babel-preset-expo",
-      "version": "58.0.27",
+      "version": "58.0.28",
       "license": "MIT",
       "notices": [
         { "copyright": ["Copyright (c) 2015-present 650 Industries, Inc. (aka Expo)"], "text": 2 }
@@ -4283,7 +4347,7 @@
     },
     {
       "name": "expo",
-      "version": "58.1.0",
+      "version": "58.1.1",
       "license": "MIT",
       "notices": [
         { "copyright": ["Copyright (c) 2015-present 650 Industries, Inc. (aka Expo)"], "text": 2 }
@@ -4315,7 +4379,7 @@
     },
     {
       "name": "expo-file-system",
-      "version": "58.0.15",
+      "version": "58.0.16",
       "license": "MIT",
       "notices": [
         { "copyright": ["Copyright (c) 2015-present 650 Industries, Inc. (aka Expo)"], "text": 2 }
@@ -4427,7 +4491,7 @@
     },
     {
       "name": "expo-modules-core",
-      "version": "58.2.0",
+      "version": "58.2.1",
       "license": "MIT",
       "notices": [
         { "copyright": ["Copyright (c) 2015-present 650 Industries, Inc. (aka Expo)"], "text": 2 }
@@ -4459,7 +4523,7 @@
     },
     {
       "name": "expo-router",
-      "version": "58.0.33",
+      "version": "58.0.34",
       "license": "MIT",
       "notices": [
         { "copyright": ["Copyright (c) 2015-present 650 Industries, Inc. (aka Expo)"], "text": 2 },
@@ -4476,7 +4540,7 @@
     },
     {
       "name": "expo-server",
-      "version": "58.1.0",
+      "version": "58.1.1",
       "license": "MIT",
       "notices": [
         { "copyright": ["Copyright (c) 2015-present 650 Industries, Inc. (aka Expo)"], "text": 2 }
@@ -4647,6 +4711,12 @@
       "notices": [{ "copyright": ["Copyright (c) Facebook, Inc. and its affiliates."], "text": 4 }]
     },
     {
+      "name": "flow-estree",
+      "version": "0.340.0",
+      "license": "MIT",
+      "notices": [{ "copyright": ["Flow Team (declared in package.json)"], "text": 4 }]
+    },
+    {
       "name": "flow-parser",
       "version": "0.327.0",
       "license": "MIT",
@@ -4663,6 +4733,12 @@
       "version": "0.336.0",
       "license": "MIT",
       "notices": [{ "copyright": ["Copyright (c) Facebook, Inc. and its affiliates."], "text": 4 }]
+    },
+    {
+      "name": "flow-parser",
+      "version": "0.340.0",
+      "license": "MIT",
+      "notices": [{ "copyright": ["Flow Team (declared in package.json)"], "text": 4 }]
     },
     {
       "name": "foreground-child",
@@ -5789,6 +5865,12 @@
       "notices": [{ "copyright": ["metro (declared in package.json)"], "text": 4 }]
     },
     {
+      "name": "metro",
+      "version": "0.88.1",
+      "license": "MIT",
+      "notices": [{ "copyright": ["metro (declared in package.json)"], "text": 4 }]
+    },
+    {
       "name": "metro-babel-transformer",
       "version": "0.87.1",
       "license": "MIT",
@@ -5799,6 +5881,14 @@
     {
       "name": "metro-babel-transformer",
       "version": "0.87.3",
+      "license": "MIT",
+      "notices": [
+        { "copyright": ["metro-babel-transformer (declared in package.json)"], "text": 4 }
+      ]
+    },
+    {
+      "name": "metro-babel-transformer",
+      "version": "0.88.1",
       "license": "MIT",
       "notices": [
         { "copyright": ["metro-babel-transformer (declared in package.json)"], "text": 4 }
@@ -5813,6 +5903,12 @@
     {
       "name": "metro-cache",
       "version": "0.87.3",
+      "license": "MIT",
+      "notices": [{ "copyright": ["metro-cache (declared in package.json)"], "text": 4 }]
+    },
+    {
+      "name": "metro-cache",
+      "version": "0.88.1",
       "license": "MIT",
       "notices": [{ "copyright": ["metro-cache (declared in package.json)"], "text": 4 }]
     },
@@ -5825,6 +5921,12 @@
     {
       "name": "metro-cache-key",
       "version": "0.87.3",
+      "license": "MIT",
+      "notices": [{ "copyright": ["metro-cache-key (declared in package.json)"], "text": 4 }]
+    },
+    {
+      "name": "metro-cache-key",
+      "version": "0.88.1",
       "license": "MIT",
       "notices": [{ "copyright": ["metro-cache-key (declared in package.json)"], "text": 4 }]
     },
@@ -5837,6 +5939,12 @@
     {
       "name": "metro-config",
       "version": "0.87.3",
+      "license": "MIT",
+      "notices": [{ "copyright": ["metro-config (declared in package.json)"], "text": 4 }]
+    },
+    {
+      "name": "metro-config",
+      "version": "0.88.1",
       "license": "MIT",
       "notices": [{ "copyright": ["metro-config (declared in package.json)"], "text": 4 }]
     },
@@ -5849,6 +5957,12 @@
     {
       "name": "metro-core",
       "version": "0.87.3",
+      "license": "MIT",
+      "notices": [{ "copyright": ["metro-core (declared in package.json)"], "text": 4 }]
+    },
+    {
+      "name": "metro-core",
+      "version": "0.88.1",
       "license": "MIT",
       "notices": [{ "copyright": ["metro-core (declared in package.json)"], "text": 4 }]
     },
@@ -5861,6 +5975,12 @@
     {
       "name": "metro-file-map",
       "version": "0.87.3",
+      "license": "MIT",
+      "notices": [{ "copyright": ["metro-file-map (declared in package.json)"], "text": 4 }]
+    },
+    {
+      "name": "metro-file-map",
+      "version": "0.88.1",
       "license": "MIT",
       "notices": [{ "copyright": ["metro-file-map (declared in package.json)"], "text": 4 }]
     },
@@ -5873,6 +5993,12 @@
     {
       "name": "metro-minify-terser",
       "version": "0.87.3",
+      "license": "MIT",
+      "notices": [{ "copyright": ["metro-minify-terser (declared in package.json)"], "text": 4 }]
+    },
+    {
+      "name": "metro-minify-terser",
+      "version": "0.88.1",
       "license": "MIT",
       "notices": [{ "copyright": ["metro-minify-terser (declared in package.json)"], "text": 4 }]
     },
@@ -5885,6 +6011,12 @@
     {
       "name": "metro-resolver",
       "version": "0.87.3",
+      "license": "MIT",
+      "notices": [{ "copyright": ["metro-resolver (declared in package.json)"], "text": 4 }]
+    },
+    {
+      "name": "metro-resolver",
+      "version": "0.88.1",
       "license": "MIT",
       "notices": [{ "copyright": ["metro-resolver (declared in package.json)"], "text": 4 }]
     },
@@ -5897,6 +6029,12 @@
     {
       "name": "metro-runtime",
       "version": "0.87.3",
+      "license": "MIT",
+      "notices": [{ "copyright": ["metro-runtime (declared in package.json)"], "text": 4 }]
+    },
+    {
+      "name": "metro-runtime",
+      "version": "0.88.1",
       "license": "MIT",
       "notices": [{ "copyright": ["metro-runtime (declared in package.json)"], "text": 4 }]
     },
@@ -5909,6 +6047,12 @@
     {
       "name": "metro-source-map",
       "version": "0.87.3",
+      "license": "MIT",
+      "notices": [{ "copyright": ["metro-source-map (declared in package.json)"], "text": 4 }]
+    },
+    {
+      "name": "metro-source-map",
+      "version": "0.88.1",
       "license": "MIT",
       "notices": [{ "copyright": ["metro-source-map (declared in package.json)"], "text": 4 }]
     },
@@ -5921,6 +6065,12 @@
     {
       "name": "metro-symbolicate",
       "version": "0.87.3",
+      "license": "MIT",
+      "notices": [{ "copyright": ["metro-symbolicate (declared in package.json)"], "text": 4 }]
+    },
+    {
+      "name": "metro-symbolicate",
+      "version": "0.88.1",
       "license": "MIT",
       "notices": [{ "copyright": ["metro-symbolicate (declared in package.json)"], "text": 4 }]
     },
@@ -5935,6 +6085,14 @@
     {
       "name": "metro-transform-plugins",
       "version": "0.87.3",
+      "license": "MIT",
+      "notices": [
+        { "copyright": ["metro-transform-plugins (declared in package.json)"], "text": 4 }
+      ]
+    },
+    {
+      "name": "metro-transform-plugins",
+      "version": "0.88.1",
       "license": "MIT",
       "notices": [
         { "copyright": ["metro-transform-plugins (declared in package.json)"], "text": 4 }
@@ -5949,6 +6107,12 @@
     {
       "name": "metro-transform-worker",
       "version": "0.87.3",
+      "license": "MIT",
+      "notices": [{ "copyright": ["metro-transform-worker (declared in package.json)"], "text": 4 }]
+    },
+    {
+      "name": "metro-transform-worker",
+      "version": "0.88.1",
       "license": "MIT",
       "notices": [{ "copyright": ["metro-transform-worker (declared in package.json)"], "text": 4 }]
     },
@@ -6266,7 +6430,7 @@
     },
     {
       "name": "noxcturnal",
-      "version": "0.1.14",
+      "version": "0.2.2",
       "license": "MIT",
       "notices": [
         {
@@ -6326,6 +6490,12 @@
     {
       "name": "ob1",
       "version": "0.87.3",
+      "license": "MIT",
+      "notices": [{ "copyright": ["ob1 (declared in package.json)"], "text": 4 }]
+    },
+    {
+      "name": "ob1",
+      "version": "0.88.1",
       "license": "MIT",
       "notices": [{ "copyright": ["ob1 (declared in package.json)"], "text": 4 }]
     },
@@ -7302,7 +7472,7 @@
     },
     {
       "name": "source-map-js",
-      "version": "1.2.4",
+      "version": "1.3.0",
       "license": "BSD-3-Clause",
       "notices": [
         {

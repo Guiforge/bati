@@ -111,14 +111,16 @@ describe("the shipped ledger", () => {
 
   // G8L-54 to 67, 85 and 95 repainted some stages with gpt-image (OpenAI): the day painting's `how` names
   // its round, its night is rebuilt offline from it. Every other building image is FLUX.
-  test("every building image resolves to bfl, or to openai with its G8L round named", () => {
+  // The December lots (ranks, finishing, T12 repaint, paint, Fix5) had no G8L number: their `how` names the
+  // lot with the commit that painted it and its date, e.g. "Ranks lot (12346965d, 2026-12-02): ".
+  test("every building image resolves to bfl, or to openai with its round named", () => {
     const keys = isoKeys.filter((k) => building.test(k));
     const other = keys.filter((k) => providerOf(k, ledger, licences) !== "bfl");
     expect(other.filter((k) => providerOf(k, ledger, licences) !== "openai")).toEqual([]);
     expect(other.length).toBeGreaterThan(0);
-    const unnamed = other.filter(
-      (k) => !/^G8L-\d+|rebuilt offline from the shipped day/.test(ledger[k]?.how ?? ""),
-    );
+    const round =
+      /^(?:G8L-\d+|[A-Z][A-Za-z0-9 ]* lot \([0-9a-f]{9}, \d{4}-\d{2}-\d{2}\): )|rebuilt offline from the shipped day/;
+    const unnamed = other.filter((k) => !round.test(ledger[k]?.how ?? ""));
     expect(unnamed).toEqual([]);
   });
 

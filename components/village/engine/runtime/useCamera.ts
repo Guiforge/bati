@@ -24,8 +24,6 @@ import {
   pinchCentre,
   reframeTarget,
   revealIn,
-  type Town,
-  townInto,
   zoomLevelOf,
 } from "@/src/engine/core/camera";
 import type { Point, Rect } from "@/src/engine/core/projection";
@@ -40,12 +38,10 @@ export type CameraArgs = {
   growing: boolean;
   /** Land at once instead of easing. */
   reducedMotion: boolean;
-  /** G8L-87: the town the walking camera keeps in view (camera.ts townInto). */
-  town?: Town;
   /** The painted rows the whole view stays inside (camera.ts holdView). */
   world?: Rect;
   /** The window as a stand-in for the unmeasured first render, and the frame on it: its level is the one the first layout will pick. */
-  opening?: { area: Area; frame: Camera; town: Town };
+  opening?: { area: Area; frame: Camera };
 };
 export type CameraApi = {
   /** The live pose. */
@@ -93,7 +89,7 @@ export function panInto(c: Camera, dx: number, dy: number, l: CameraLimits): Cam
   const z = c.zoom;
   c.x = clampAxis(c.x - dx / z, l.island.x, l.island.w, l.area.w / z);
   c.y = clampAxis(c.y - dy / z, l.island.y, l.island.h, l.area.h / z);
-  return holdView(l.town ? townInto(c, l.town, l.area) : c, l);
+  return holdView(c, l);
 }
 
 /** Pinch by k around a focal (dp from the area centre), in place: the point under it stays under it. */
@@ -103,7 +99,7 @@ export function pinchInto(c: Camera, k: number, fx: number, fy: number, l: Camer
   c.x = clampAxis(pinchCentre(c.x, fx, c.zoom, z), l.island.x, l.island.w, l.area.w / z);
   c.y = clampAxis(pinchCentre(c.y, fy, c.zoom, z), l.island.y, l.island.h, l.area.h / z);
   c.zoom = z;
-  return holdView(l.town ? townInto(c, l.town, l.area) : c, l);
+  return holdView(c, l);
 }
 
 // shortcut: the spec's pan decay and glide length are not in layout.json; move them to content when a task tunes them.
@@ -129,7 +125,6 @@ function placeholderLevel(opening: CameraArgs["opening"], island: Rect, world?: 
     zoom.steps,
     zoom.steps[0] ?? 0,
     floorOf(opening.frame, island, opening.area),
-    opening.town,
     world,
   );
   return zoomLevelOf(clampCamera(opening.frame, l).zoom, -1, zoom);
@@ -141,7 +136,6 @@ export function useCamera({
   frame,
   growing,
   reducedMotion,
-  town,
   world,
   opening,
 }: CameraArgs): CameraApi {
@@ -151,7 +145,6 @@ export function useCamera({
     zoom.steps,
     zoom.steps[0] ?? 0,
     floorOf(frame, island, area),
-    town,
     world,
   );
   // A zero-width area makes the frame zoom 0 and the clamp NaN: it stays raw until the first layout.

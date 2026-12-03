@@ -21,8 +21,6 @@ import {
   coverOf,
   frameScene,
   openingBox,
-  type Town,
-  townBox,
 } from "@/src/engine/core/camera";
 import { intersects, grown as padded, viewRect, visibleSet } from "@/src/engine/core/reach";
 import { ambiance } from "@/src/engine/lighting/ambiance";
@@ -137,19 +135,12 @@ const openingOn = (
   if (area.w > 0) return undefined;
   const on = { w: win.width, h: win.height };
   const frame = frameScene(opened, on, mapMeta.zoom, band);
-  return { area: on, frame, town: townOf(opened, frame.zoom, band) };
+  return { area: on, frame };
 };
 
 /** G8L-90: the map's height and the folded title's scrim, which the coins fade out under (overlay.ts underTitle). */
 const underOf = (area: Area, band: Band | undefined) =>
   band?.walk ? { h: area.h, scrim: band.walk } : undefined;
-
-/** G8L-87: pinched in, the town stays in view above the folded title (camera.ts townInto). */
-const townOf = (opened: Opening, opening: number, band: Band | undefined): Town => ({
-  box: townBox(opened),
-  opening,
-  bottom: band?.walk ?? band?.bottom ?? 0,
-});
 
 // shortcut: RNGH is required on first render of the overlay, not imported, because importing it installs UI-runtime bindings that suites rendering the map without gestures cannot satisfy; import it at the top once the map is mounted only with gestures (G6).
 function Gestures({
@@ -474,7 +465,6 @@ export function VillageMap({
     frame,
     growing: grown.playing,
     reducedMotion: modes.reducedMotion,
-    town: townOf(opened, frame.zoom, band),
     // the window stands in for the unmeasured area, so the first decode is already at the level the layout will pick
     opening: pre,
   });

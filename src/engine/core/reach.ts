@@ -12,8 +12,8 @@ export function viewRect(c: Camera, viewport: Area): Rect {
 
 /**
  * Every map dp a pan at `zoom` can bring on screen: the island clamp's extreme centres on each axis, grown by the
- * view. shortcut: the walking camera's town clamp (townInto) only narrows this, so the rect is a superset near
- * the opening; tighten it if a gate ever needs the town's reach.
+ * view. shortcut: the painted-rows clamp (holdView, `limits.world`) only narrows this, so the rect is a superset
+ * zoomed out; tighten it if a gate ever needs that reach.
  */
 export function reachRect(limits: CameraLimits, viewport: Area, zoom: number): Rect {
   const z = clampZoom(zoom, limits.zmin, limits.zmax);

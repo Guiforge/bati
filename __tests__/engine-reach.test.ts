@@ -13,7 +13,7 @@ import type { Scene } from "@/src/engine/scene/types";
 import { APP_BAND } from "@/tools/engine/png/resolve";
 import { villageInput } from "@/tools/engine/scene-cmd";
 
-// The camera's island clamp: the playable box is the middle half of the island.
+// The camera's island clamp: the centre stays on the island's box.
 const island = { x: -1000, y: -400, w: 2400, h: 1600 };
 const viewports = [
   { w: 372, h: 828 },

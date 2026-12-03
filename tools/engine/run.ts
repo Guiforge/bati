@@ -21,12 +21,12 @@ import {
 import {
   type Band,
   type Camera,
+  cameraLimits,
+  clampCamera,
   coverOf,
   frameScene,
   openingAt,
   openingBox,
-  townBox,
-  townInto,
 } from "@/src/engine/core/camera";
 import type { Rect } from "@/src/engine/core/projection";
 import { drawnStage } from "@/src/engine/scene/buildings";
@@ -626,23 +626,22 @@ function frameOf(flag: Flag, scene: Scene, box: Opening, band: Band) {
  */
 function closeFrame(scene: Scene, box: Opening, band: Band, z: number, focus: string | null) {
   const e = focus && scene.layers.objects.find((o) => o.id === entityId("building", focus));
-  // G8L-87: the app's walking clamp, so a still frames only what a player can (camera.ts townInto)
-  const town = {
-    box: townBox(box),
-    opening: frameScene(box, PHONE_AREA, content.mapMeta.zoom, band).zoom,
-    bottom: WALK_SCRIM,
-  };
-  // G8L-93: no focus, a pinch centred on the town: its middle on the visible map's (the title folded), then the clamp
+  // the app's clamp, so a still frames only what a player can (camera.ts clampCamera)
+  const limits = cameraLimits(scene.bounds, PHONE_AREA, content.mapMeta.zoom.steps, 0, 0);
+  // G8L-93: no focus, a pinch centred on the built box: its middle on the visible map's (the title folded)
   if (!e) {
-    const t = town.box;
     const mid = (band.top + PHONE_AREA.h - WALK_SCRIM) / 2;
-    const at = { zoom: z, x: t.x + t.w / 2, y: t.y + t.h / 2 - (mid - PHONE_AREA.h / 2) / z };
-    return townInto(at, town, PHONE_AREA);
+    const at = {
+      zoom: z,
+      x: box.x + box.w / 2,
+      y: box.y + box.h / 2 - (mid - PHONE_AREA.h / 2) / z,
+    };
+    return clampCamera(at, limits);
   }
   const b = paintedBox(e, content);
   const free = band.top + (PHONE_AREA.h - band.top - band.bottom) / 2;
   const at = { zoom: z, x: b.x + b.w / 2, y: b.y + b.h / 2 - (free - PHONE_AREA.h / 2) / z };
-  return townInto(at, town, PHONE_AREA);
+  return clampCamera(at, limits);
 }
 
 /** The band the interface covers: the app's, or with `--title compact` the sketch's smaller title block (G8L-52). */

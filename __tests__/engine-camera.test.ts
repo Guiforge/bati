@@ -7,6 +7,7 @@ import path from "node:path";
 import { buildingOf } from "@/content/village/generated/buildings";
 import { mapMeta } from "@/content/village/generated/config";
 import { groundAt } from "@/content/village/generated/ground";
+import * as content from "@/content/village/generated/index.node";
 import { mapAt } from "@/content/village/generated/map";
 import { maskOf } from "@/content/village/generated/masks";
 import {
@@ -37,6 +38,7 @@ import {
 import type { Rect } from "@/src/engine/core/projection";
 import { rngFromKey } from "@/src/engine/core/rng";
 import type { Entity, Scene } from "@/src/engine/scene/types";
+import { innerWorld } from "@/src/engine/scene/world";
 import { APP_BAND, PHONE_AREA } from "@/tools/engine/png/resolve";
 import { sceneOf } from "@/tools/engine/scene-cmd";
 
@@ -55,14 +57,14 @@ const island: Rect = { x: 100, y: 50, w: 600, h: 400 };
 const area: Area = { w: 400, h: 800 };
 const frame: Camera = { zoom: 0.5, x: 400, y: 250 };
 const floor = 0.3;
-// The playable middle half of the box: a quarter of w and h cut off on each side.
+// A box for the scalar clamps below (a quarter of the island's w and h cut off on each side).
 const playable: Rect = { x: 250, y: 150, w: 300, h: 200 };
 const limits: CameraLimits = { island: playable, area, zmin: floor, zmax: top };
 
 describe("engine camera limits", () => {
-  test("the limits keep the middle half of the island box, the floor and the last step", () => {
+  test("the limits keep the whole island box, the floor and the last step", () => {
     expect(cameraLimits(island, area, steps, floor, frame.zoom)).toEqual({
-      island: playable,
+      island,
       area,
       zmin: floor,
       zmax: top,
@@ -810,6 +812,34 @@ describe("engine camera opening box", () => {
     },
   );
 
+  // owner's phone, 2026-12: pinched in, the pan reached less far than zoomed out (the walking town clamp, removed)
+  test.each(levels)(
+    "level %i: closer than the opening, every building's middle comes to the band's middle",
+    (n) => {
+      const f = frameAt(n);
+      const l = cameraLimits(
+        groundAt(n).area,
+        PHONE_AREA,
+        mapMeta.zoom.steps,
+        steps[0] ?? 0,
+        f.zoom,
+        innerWorld(content, n),
+      );
+      const mid = APP_BAND.top + bandH / 2;
+      for (const z of [1, ...steps].filter((s) => s > f.zoom))
+        for (const { id, box } of painted(sceneAt(n))) {
+          const want = {
+            zoom: z,
+            x: box.x + box.w / 2,
+            y: box.y + box.h / 2 - (mid - PHONE_AREA.h / 2) / z,
+          };
+          const c = clampCamera(want, l);
+          const off = Math.max(Math.abs(c.x - want.x), Math.abs(c.y - want.y));
+          expect({ id, z, centred: off < 1e-6 }).toEqual({ id, z, centred: true });
+        }
+    },
+  );
+
   test.each(levels)("level %i: the reframe gesture returns to the opening", (n) => {
     const f = frameAt(n);
     const l = cameraLimits(
@@ -823,7 +853,7 @@ describe("engine camera opening box", () => {
     expect(clampCamera(reframeTarget(away, f, false), l)).toEqual(f);
   });
 
-  // probed on the reference implementation: the opening frame sits inside the middle half of the island at every level
+  // probed on the reference implementation: the opening frame sits inside the island at every level
   test.each(levels)("level %i: the island clamp leaves the opening frame where it is", (n) => {
     const f = frameAt(n);
     const l = cameraLimits(
@@ -842,12 +872,14 @@ describe("engine camera opening box", () => {
       const scene = sceneAt(n);
       const tiles = scene.layers.world.map((e) => e.pose);
       const f = frameAt(n);
+      // the app's limits: the centre on the whole island, the view on the painted rows (VillageMap passes innerWorld)
       const l = cameraLimits(
         groundAt(n).area,
         PHONE_AREA,
         mapMeta.zoom.steps,
         steps[0] ?? 0,
         fitZoom(groundAt(n).area, PHONE_AREA),
+        innerWorld(content, n),
       );
       const far = 1e6;
       for (const c of [

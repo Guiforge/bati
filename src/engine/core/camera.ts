@@ -9,20 +9,17 @@ export type Area = { w: number; h: number };
 export type ZoomSteps = { readonly steps: readonly number[]; readonly hysteresis: number };
 /** frameMargin: the share of the binding axis the opening box fills (layout.json zoom.frameMargin). */
 export type FrameZoom = ZoomSteps & { readonly frameMargin: number };
-/** G8L-87: the town the walking camera keeps in view (townInto): the built hull, the opening zoom, the title's dp at the foot while walking. */
-export type Town = { box: Rect; opening: number; bottom: number };
 /** world: the painted rows the whole view stays inside (the outer rows are another hand, owner's phone audit 2026-11-30). */
 export type CameraLimits = {
   island: Rect;
   area: Area;
   zmin: number;
   zmax: number;
-  town?: Town;
   world?: Rect;
 };
 /**
  * The dp of the area the app's interface covers: the top scrim and the title block at the foot. The opening frame fits
- * and centres in the rest. G8L-87: `walk`, the foot's dp once the title folds to one line (pinched in).
+ * and centres in the rest. G8L-87: `walk`, the foot's dp once the title folds to one line (pinched in): its scrim.
  */
 export type Band = { readonly top: number; readonly bottom: number; readonly walk?: number };
 const NO_BAND: Band = { top: 0, bottom: 0 };
@@ -46,28 +43,21 @@ const cam = (zoom: number, x: number, y: number): Camera => ({ zoom, x, y });
 // The layout schema guarantees at least two steps, so the fallback never runs on valid content.
 const lastStep = (steps: readonly number[]): number => steps[steps.length - 1] ?? 0;
 
-// The playable box is the middle half of the island: the rim of the diamond stays out of reach.
+// The centre stays on the island's box at every zoom (owner's phone, 2026-12: closer in, an edge building comes to the
+// centre); holdView keeps the view itself on the painted rows, so zoomed out it shows no further.
 export function cameraLimits(
   island: Rect,
   area: Area,
   steps: readonly number[],
   floor: number,
   frameZoom: number,
-  town?: Town,
   world?: Rect,
 ): CameraLimits {
-  const box = {
-    x: island.x + island.w / 4,
-    y: island.y + island.h / 4,
-    w: island.w / 2,
-    h: island.h / 2,
-  };
   return {
-    island: box,
+    island,
     area,
     zmin: Math.min(floor, frameZoom),
     zmax: lastStep(steps),
-    ...(town && { town }),
     ...(world && { world }),
   };
 }
@@ -119,56 +109,7 @@ export function clampCamera(c: Camera, l: CameraLimits): Camera {
     clampAxis(c.x, l.island.x, l.island.w, l.area.w / zoom),
     clampAxis(c.y, l.island.y, l.island.h, l.area.h / zoom),
   );
-  return holdView(l.town ? townInto(out, l.town, l.area) : out, l);
-}
-
-/**
- * G8L-87: closer than the opening, the walking camera keeps the town on screen: the visible map (the area less
- * `Town.bottom`, the folded title) stays inside the built hull (townBox) grown `margin` of the visible map each way, on
- * each axis (`share` 1; a hull narrower than the view is kept whole), so the town fills far more than half of it. One
- * pinch on the keep left half the screen to the forest under the wall; asking only half the area (share 0.71 a side)
- * left it at 40 %, 0.85 at 34 %. The share ramps in from the opening zoom to `ramp` past it, so a pinch from a camera
- * panned off the town glides back instead of jumping; at the opening and below, only the island clamps.
- */
-/**
- * G8L-93: `foot`, the town's lowest painted foot (townBox's bottom) never sits higher than this share of the area's
- * height, unless the north limit holds the camera: the margin alone let the south wall's foot rise to 71 to 76 % of the
- * area and left 30 to 40 % of the screen to the forest under it. 0.85 of the 775 dp map box is 72 % of the reference
- * phone's 915 dp screen (where the judges measured), about 36 dp above the folded title's scrim.
- */
-const TOWN = { share: 1, margin: 0.15, ramp: 0.1, foot: 0.85 } as const;
-
-/** Clamps `c` in place to the town (TOWN), at its zoom. */
-export function townInto(c: Camera, t: Town, area: Area): Camera {
-  "worklet";
-  const k = TOWN.share * Math.min(1, Math.max(0, (c.zoom / t.opening - 1) / TOWN.ramp));
-  if (!(k > 0)) return c;
-  const vw = area.w / c.zoom;
-  const vh = (area.h - t.bottom) / c.zoom;
-  // the visible map's middle sits this far above the area's
-  const off = t.bottom / (2 * c.zoom);
-  const gx = TOWN.margin * vw;
-  const gy = TOWN.margin * vh;
-  c.x = clampAxis(c.x, t.box.x - gx, t.box.w + 2 * gx, vw, k);
-  c.y = clampAxis(c.y - off, t.box.y - gy, t.box.h + 2 * gy, vh, k) + off;
-  // the foot at TOWN.foot of the area down at most (ramped in with k), never past clampAxis' north limit
-  const south = t.box.y + t.box.h - ((TOWN.foot - 0.5) * area.h) / c.zoom;
-  const north = t.box.y - gy + Math.min(vh * k, t.box.h + 2 * gy) - vh / 2 + off;
-  if (c.y > south) c.y = Math.max(north, c.y - k * (c.y - south));
-  return c;
-}
-
-/** G8L-87: the built hull the walking camera keeps in view: the union of the standing buildings' painted boxes (Opening.trophies), else the opening box. */
-export function townBox(box: Opening): Rect {
-  const t = box.trophies;
-  if (!t || t.length === 0) return { x: box.x, y: box.y, w: box.w, h: box.h };
-  const [x0, y0] = [Math.min(...t.map((r) => r.x)), Math.min(...t.map((r) => r.y))];
-  return {
-    x: x0,
-    y: y0,
-    w: Math.max(...t.map((r) => r.x + r.w)) - x0,
-    h: Math.max(...t.map((r) => r.y + r.h)) - y0,
-  };
+  return holdView(out, l);
 }
 
 /** The built extent compose measured on the masks (Scene.opening), else the union of the poses of the shown buildings (wall stretches, bridges and decor are not buildings), or the scene bounds when none shows. */

@@ -62,9 +62,9 @@ suite is red in many places by design. Section 5 is the list.
   village, palier 12".
 - **Camera**: opening frame at `OPENING_FLOOR` 0.69 for 7 to 12 (width-bound), `OPENING_INSET` 12 dp, lifted by
   `layout.json` `zoom.openingLift` (screen dp) as far as no trophy is cut: 30 at 1, then a ramp 8, 14, 25 from 7 to 9
-  and 25 to 12 (lot D, was a 73 dp jump at 10 that saturated at 25), so the town's foot holds still from 8 to 12. Walking clamp (`TOWN` in
-  `src/engine/core/camera.ts`: share 1, margin 0.15, ramp 0.1, foot 0.85): past the opening the visible map stays in
-  the built hull plus 15 %, and the town's lowest foot never sits above 85 % of the map box (G8L-93).
+  and 25 to 12 (lot D, was a 73 dp jump at 10 that saturated at 25), so the town's foot holds still from 8 to 12. The walking clamp (G8L-87 and G8L-93's `TOWN`, the view held on the
+  built hull past the opening) was removed on 2026-12-03 after the owner's phone test: pinched in, the pan reached less
+  far than zoomed out. The centre now stays on the island's box at every zoom, the view on the painted rows (`holdView`).
 - **Life**: walkers back (`content/village/map/quality.json` `walkersPerWave` lite 2, standard 3, rich 4, G8L-49);
   level-up ritual (`components/village/useChangeRitual.ts`) glides to each level's new pieces, monument main at 10 to
   12, keep beats; whole engine map behind `BUILD_LOCAL` (dev and `.perf` only).
@@ -302,12 +302,10 @@ full suite through `heavy.sh` on the current LTS, and read `Test Suites:` throug
   columns; `png/ttf.ts` (one glyph's outline); `svgPolys` in `png/app-ui.ts`; `buildingPanel` strings follow `fr.json`.
 
 **B. Camera and frame**
-- [ ] `engine-camera`: `townInto` (no change at or below the opening, the ramp, view inside hull plus margin, narrow
-  hull whole, `TOWN.foot` 0.85, no-focus centring), `townBox`, `clampAxis` `share`; opening frames at 10 to 12
+- [ ] `engine-camera`: `clampAxis` `share`; opening frames at 10 to 12
   (`openingLift`); "newest" at 7, 9, 10 to 12 (keep from 7, crowned campfire; `landmarks` gone); opening box heights at
   10 to 12; "the opening box is the level's span" fails at 4 to 8 (sails widen the box); floor and heart pins;
   `OPENING_FLOOR` 0.69, `OPENING_INSET` 12.
-- [ ] `useCamera` tests for `panInto`/`pinchInto` with a `town`.
 - [ ] Wherever the opening zoom is read: `engine-pick-padding` (wizard tower's 48 dp reach list),
   `village-engine-map-frame`, `engine-cli-png-frame`, `-view`, `-scene`, `engine-cli-film`, `engine-agree*`.
 - [ ] Schema test's zoom fixture and `engine-content-fresh`'s expected zoom (`openingLift` new).

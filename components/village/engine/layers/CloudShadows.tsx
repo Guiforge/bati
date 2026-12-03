@@ -4,6 +4,7 @@ import Svg, { Defs, Ellipse, RadialGradient, Stop } from "react-native-svg";
 import { rawColors } from "@/constants/rawColors";
 import { finitePose } from "@/src/engine/core/finite";
 import { cloudDrift } from "@/src/engine/core/time";
+import { isMist, MIST } from "@/src/engine/lighting/entities";
 import type { Scene } from "@/src/engine/scene/types";
 
 const OPACITY = 0.13;
@@ -23,8 +24,10 @@ function Drifting({ scene, t }: { scene: Scene; t: SharedValue<number> }) {
     >
       {scene.layers.cloudShadows.map((e) => {
         const { x, y, w, h } = finitePose(e, "CloudShadows");
-        const id = "g";
-        const c = rawColors.isoOmbreNuage;
+        const mist = isMist(e);
+        const id = mist ? "m" : "g";
+        const c = mist ? rawColors.isoBrume : rawColors.isoOmbreNuage;
+        const o = mist ? MIST.opacity : OPACITY;
         return (
           <View
             key={e.id}
@@ -35,8 +38,8 @@ function Drifting({ scene, t }: { scene: Scene; t: SharedValue<number> }) {
             <Svg width={w} height={h}>
               <Defs>
                 <RadialGradient id={id} cx="50%" cy="50%" rx="50%" ry="50%">
-                  <Stop offset="0" stopColor={c} stopOpacity={OPACITY} />
-                  <Stop offset="0.55" stopColor={c} stopOpacity={OPACITY * 0.75} />
+                  <Stop offset="0" stopColor={c} stopOpacity={o} />
+                  <Stop offset="0.55" stopColor={c} stopOpacity={o * 0.75} />
                   <Stop offset="1" stopColor={c} stopOpacity={0} />
                 </RadialGradient>
               </Defs>

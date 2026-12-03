@@ -11,7 +11,7 @@ import {
 } from "../behaviour/placements";
 import { CELL_DP } from "../core/projection";
 import { ambiance } from "../lighting/ambiance";
-import { ambianceEntities, cloudShadowEntities } from "../lighting/entities";
+import { ambianceEntities, cloudShadowEntities, mistEntities } from "../lighting/entities";
 import { buildOccupancy } from "../nav/occupancy";
 import { artEntryOf } from "./art";
 import { type ComposeOptions as BuildingOptions, buildingEntities, drawnStage } from "./buildings";
@@ -217,7 +217,16 @@ export function composeScene(
   const cyclic = (list: Entity[]): Entity[] => list.map((e) => ({ ...e, cyclic: true }));
   layers.ambiance = t("shadows", () => cyclic(ambianceEntities(content, view, bounds)));
   layers.cloudShadows = t("shadows", () =>
-    cyclic(cloudShadowEntities(content, input, view, bounds)),
+    cyclic([
+      ...cloudShadowEntities(content, input, view, bounds),
+      ...mistEntities(
+        content,
+        input,
+        view,
+        p.ribbons,
+        p.fields.filter((e) => e.kind === "field"),
+      ),
+    ]),
   );
   const occupancy = t("order", () =>
     buildOccupancy(

@@ -34,6 +34,7 @@ import {
   planLife,
   type VisualStage,
 } from "./life";
+import { crossesThisWave } from "./mood";
 import { squarePlace } from "./placements";
 import {
   onOwnPlace,
@@ -601,36 +602,50 @@ function lifeActors(
       horizonMs,
     }).map((p) => [kind, p]);
   };
-  return [...plansOf("animal", w.order), ...plansOf("air", [])].map(([kind, p]): WaveActor => {
-    const spot = w.spots.find((s) => s.id === p.id) as Spot;
-    ends[p.id] = spot.cell;
-    const landing = w.landings.get(spot.configId);
-    // G8L-19c: a bird never lands on a roof (it sat in the chimney smoke) nor skims the grass: it crosses the sky
-    if (landing) return crossing(spot, content, horizonMs, lead);
-    // WOW-CHECKLIST rule 5 (G8L-19c): an animal has no painted walk, so it never slides: it keeps its spot all wave
-    const at = (c: readonly [number, number]): Point => {
-      const [ox, oy] = spot.offset ?? [0, 0];
-      const [x, y] = centre(kind === "animal" ? spot.cell : c);
-      return [x + ox, y + oy];
-    };
-    return {
-      id: p.id,
-      kind,
-      configId: p.configId,
-      steps: still ? p.steps.map((s) => ({ ...s, frames: s.frames.slice(0, 1) })) : p.steps,
-      ...(still && { still: true as const }),
-      ...(spot.offset ? { offset: spot.offset } : {}),
-      segments: p.segments.map((g) => ({
-        state: g.state,
-        from: at(g.from),
-        to: at(g.to),
-        t0: g.t0,
-        durationMs: g.duration,
-        rank: kind === "air" ? null : spot.rank,
-        rankFrom: g.state === "walk" ? Math.max(0, g.t0 - lead) : g.t0,
-      })),
-    };
-  });
+  return [...plansOf("animal", w.order), ...plansOf("air", [])].flatMap(
+    ([kind, p]): WaveActor[] => {
+      const spot = w.spots.find((s) => s.id === p.id) as Spot;
+      ends[p.id] = spot.cell;
+      const landing = w.landings.get(spot.configId);
+      // G8L-19c: a bird never lands on a roof (it sat in the chimney smoke) nor skims the grass: it crosses the sky,
+      // a flock (fix5: `flights`) only on some waves
+      if (landing) {
+        const { flights } = content.lifeConfig()[
+          spot.configId as keyof ReturnType<typeof content.lifeConfig>
+        ] as {
+          flights?: number;
+        };
+        return crossesThisWave(input.day, input.waveNumber, spot.configId, flights)
+          ? [crossing(spot, content, horizonMs, lead)]
+          : [];
+      }
+      // WOW-CHECKLIST rule 5 (G8L-19c): an animal has no painted walk, so it never slides: it keeps its spot all wave
+      const at = (c: readonly [number, number]): Point => {
+        const [ox, oy] = spot.offset ?? [0, 0];
+        const [x, y] = centre(kind === "animal" ? spot.cell : c);
+        return [x + ox, y + oy];
+      };
+      return [
+        {
+          id: p.id,
+          kind,
+          configId: p.configId,
+          steps: still ? p.steps.map((s) => ({ ...s, frames: s.frames.slice(0, 1) })) : p.steps,
+          ...(still && { still: true as const }),
+          ...(spot.offset ? { offset: spot.offset } : {}),
+          segments: p.segments.map((g) => ({
+            state: g.state,
+            from: at(g.from),
+            to: at(g.to),
+            t0: g.t0,
+            durationMs: g.duration,
+            rank: kind === "air" ? null : spot.rank,
+            rankFrom: g.state === "walk" ? Math.max(0, g.t0 - lead) : g.t0,
+          })),
+        },
+      ];
+    },
+  );
 }
 
 /** A crossing bird's shadow (G8L-19c, WOW-CHECKLIST rule 5: the cheap good trick): how far either side of its cell it

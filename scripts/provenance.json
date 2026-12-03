@@ -4963,6 +4963,16 @@
     "how": "the retained P4 day painting, re-encoded WebP q90",
     "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
   },
+  "assets/images/village/iso/creatures/bird_flock.nuit.webp": {
+    "model": "none (composed from bird_bande.webp by script)",
+    "derived_from": ["assets/images/village/iso/creatures/bird_flock.webp"],
+    "how": "Its night: scripts/iso/famille_jour.nuit with no lights (the flock is a day flier; the path is there because a sheet names both)."
+  },
+  "assets/images/village/iso/creatures/bird_flock.webp": {
+    "model": "none (composed from bird_bande.webp by script)",
+    "derived_from": ["assets/images/village/iso/creatures/bird_bande.webp"],
+    "how": "The flock of a living-village lot (fix5): seven birds of bird_bande.webp (its wings-up and wings-down frames, scaled 0.5 to 0.72) laid in a loose V on one 460x230 frame by ~/.cache/bati-art-loop/iso/gardien/flock/flock.py, no paid call. Air draws it as one shadow crossing the sky, as it draws the birds. WebP q88 with alpha."
+  },
   "assets/images/village/iso/creatures/guardian_bear_adult.nuit.webp": {
     "model": "gpt-image-2.6-sunburst (OpenAI Images API), quality high, complexity medium",
     "provider": "OpenAI Images API",

@@ -1,4 +1,6 @@
 // The entities of the ambiance and cloud shadow layers (G4-09).
+import { dayMood } from "../behaviour/mood";
+import { rngFromKey } from "../core/rng";
 import { entityId } from "../scene/ids";
 import { KINDS } from "../scene/kinds";
 import { round3 } from "../scene/round";
@@ -68,6 +70,54 @@ export function cloudShadowEntities(
         y: round3(bounds.y + c.y * bounds.h - c.ry),
         w: round3(2 * c.rx),
         h: round3(2 * c.ry),
+      },
+    }),
+  );
+}
+
+/** The mist of a misty day (fix5, behaviour/mood.ts): pale stretched patches, dp, at `opacity`, drawn and drifted by the
+ * cloud layer's one wrapper, so they add no animated host. */
+export const MIST = { w: 300, h: 80, opacity: 0.2, onStream: 2, onFields: 1 } as const;
+
+/** A mist patch among the cloud layer's entities. */
+export const isMist = (e: Pick<Entity, "configId">) => e.configId.startsWith("mist_");
+
+/**
+ * On a misty day, by day, where clouds are drawn (rich): two patches over the stream and one over the fields (a third on
+ * the stream when no field is shown), each centred on a seeded pick of their pieces, so one day keeps its mist.
+ */
+export function mistEntities(
+  content: Content,
+  input: SceneInput,
+  view: AmbianceView,
+  stream: readonly Entity[],
+  fields: readonly Entity[],
+): Entity[] {
+  if (
+    !view.cloudShadows ||
+    input.mode === "still" ||
+    !content.mapMeta.quality[input.quality].cloudShadows ||
+    dayMood(input.day) !== "misty"
+  )
+    return [];
+  const h = rngFromKey(`${input.day}:mist`);
+  const pick = (list: readonly Entity[], n: number) =>
+    list
+      .map((e) => ({ e, k: h() }))
+      .sort((a, b) => a.k - b.k)
+      .slice(0, n)
+      .map((x) => x.e);
+  const onFields = pick(fields, MIST.onFields);
+  const under = [...pick(stream, MIST.onStream + MIST.onFields - onFields.length), ...onFields];
+  const footprint = span(content);
+  return under.map((e, i) =>
+    make("cloudShadow", entityId("cloudShadow", `mist_${i}`), `mist_${i}`, {
+      footprint,
+      pose: {
+        x: round3(e.pose.x + e.pose.w / 2 - MIST.w / 2),
+        y: round3(e.pose.y + e.pose.h / 2 - MIST.h / 2),
+        w: MIST.w,
+        h: MIST.h,
       },
     }),
   );

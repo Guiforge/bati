@@ -10,6 +10,7 @@ import {
   sailTurn,
 } from "@/src/engine/effects/motion";
 import type { AmbianceView } from "@/src/engine/lighting/ambiance";
+import { isMist, MIST } from "@/src/engine/lighting/entities";
 import { LIGHT_TOKEN } from "@/src/engine/lighting/lights";
 import {
   BIRD_SHADOW,
@@ -422,6 +423,10 @@ function roadCell(
 type Box = { x: number; y: number; w: number; h: number };
 
 /** Fills the mask's pixels with a token colour at an extra alpha factor. */
+/** A cloud shadow's colour token and opacity, or a misty day's patch of mist (fix5). */
+const cloudPaint = (e: Entity): [string, number] =>
+  isMist(e) ? ["isoBrume", MIST.opacity] : ["isoOmbreNuage", 0.13];
+
 export function fillToken(r: Raster, mask: Uint8Array, name: string, k = 1): void {
   const { c, a } = colour(name);
   for (let p = 0; p < mask.length; p++) if (mask[p]) blend(r, p * 4, c, a * k);
@@ -806,8 +811,7 @@ export function drawScene(
   };
   const flat = (e: Entity) => {
     const box = local(e.pose);
-    if (e.kind === "cloudShadow")
-      fillToken(out, fillMask(w, h, ellipse(box)), "isoOmbreNuage", 0.13);
+    if (e.kind === "cloudShadow") fillToken(out, fillMask(w, h, ellipse(box)), ...cloudPaint(e));
     else if (e.kind === "ambiance") drawAmbiance(out, e, box);
     else if (e.kind === "overlay") drawClaim(out, e, box, k / (input.zoom ?? 1), input);
     else {

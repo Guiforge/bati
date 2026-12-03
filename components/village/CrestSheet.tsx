@@ -6,7 +6,6 @@ import { FormSheet } from "@/components/common/FormSheet";
 import { Check, ChevronRight } from "@/components/icons";
 import { PortraitImage } from "@/components/village/AnimalPortrait";
 import { Crest, type CrestShape } from "@/components/village/Crest";
-import { PRACTICE_KEY, sentence } from "@/components/village/crestText";
 import { usePortraitSlug } from "@/components/village/usePortraitSlug";
 import { ANIMAL_TOKEN } from "@/constants/animalColors";
 import { ANIMAL_PORTRAITS } from "@/constants/animalPortraits";
@@ -23,6 +22,7 @@ import {
 import { preferences } from "@/db/preferences";
 import { useFontScaled } from "@/hooks/useFontScaled";
 import { reportError } from "@/src/reportError";
+import { PRACTICE_KEY, sentence } from "@/src/village/crestText";
 
 /** One sheet, two views: the stack of two modals this would be is where the ghost panes come from. */
 export type CrestView = "why" | "pick" | "motto";

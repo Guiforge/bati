@@ -2,7 +2,7 @@ import { useTranslation } from "react-i18next";
 import type { Crest } from "@/db/crest";
 import type { Animal, CrestStage } from "@/db/crestRules";
 import { dayKey } from "@/db/dates";
-import { PRACTICE_KEY, sentence } from "./crestText";
+import { PRACTICE_KEY, sentence } from "@/src/village/crestText";
 
 type Line = Pick<Crest, "animal" | "second" | "quarters" | "stage" | "manual">;
 

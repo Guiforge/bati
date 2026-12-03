@@ -1,6 +1,5 @@
 import type { TFunction } from "i18next";
 import type { CrestShape } from "@/components/village/Crest";
-import { PRACTICE_KEY, sentence } from "@/components/village/crestText";
 import type { Crest } from "@/db/crest";
 import { ANIMAL_OF } from "@/db/crestRules";
 import { formatTargetValue } from "@/db/targets";
@@ -8,6 +7,7 @@ import { MAX_TIER, TIER_LEVEL_FLOORS, TIER_NAMES, type VillageTier } from "@/db/
 import { FEW_SESSIONS } from "@/db/villageNewsRules";
 import type { AppLanguage } from "@/src/i18n/deviceLanguage";
 import { localizedName } from "@/src/i18n/localized";
+import { PRACTICE_KEY, sentence } from "@/src/village/crestText";
 import type { Feast } from "./feasts";
 
 /**

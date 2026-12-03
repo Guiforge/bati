@@ -30,8 +30,8 @@ import {
   VIEW_H,
   VIEW_W,
 } from "@/src/village/crestGeometry";
+import { CREST_ICON, PRACTICE_KEY, sentence } from "@/src/village/crestText";
 import { CREST_PLATE_PAD } from "./crestFootprint";
-import { CREST_ICON, PRACTICE_KEY, sentence } from "./crestText";
 
 /** What `getCrest` renders, less the evidence and stages the drawing does not read. */
 export type CrestShape = Pick<

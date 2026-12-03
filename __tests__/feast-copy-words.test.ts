@@ -9,8 +9,8 @@ import {
   tierSentence,
 } from "@/components/session/bigFeastText";
 import type { Feast } from "@/components/session/feasts";
-import { sentence } from "@/components/village/crestText";
 import { i18n } from "@/i18n";
+import { sentence } from "@/src/village/crestText";
 
 jest.mock("@/db/client", () => ({ db: {}, schema: {}, runMigrations: jest.fn() }));
 

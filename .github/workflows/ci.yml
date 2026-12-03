@@ -26,7 +26,14 @@ jobs:
         with:
           node-version: lts/*
           cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            tools/render/package-lock.json
       - run: npm ci
+      # `engine png` libraries (pngjs, @jsquash/webp, wasm only, no binary download) live outside the
+      # root lockfile so F-Droid never installs them. Without them 18 engine suites skip silently
+      # on renderInstalled(). Lockfile-pinned, install scripts off.
+      - run: npm run render:setup
       # `biome ci` refuses --write, so a stray autofix cannot slip in here; --reporter=github turns
       # each diagnostic into a PR annotation. --error-on-warnings: a warning that cannot fail
       # anything is a comment with syntax highlighting. Six rules sat at "warn" and blocked

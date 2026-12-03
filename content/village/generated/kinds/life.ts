@@ -4994,7 +4994,7 @@ export const config = {
     poses: [
       {
         duration: [1500, 3000],
-        frames: [2, 0, 2],
+        frames: [2],
         id: "sniff",
         next: ["scurry", "groom", "stand"],
         opens: true,
@@ -5004,7 +5004,7 @@ export const config = {
       },
       {
         duration: [1200, 2500],
-        frames: [0, 1, 0, 1],
+        frames: [0],
         id: "groom",
         next: ["sniff", "scurry"],
         opens: false,

@@ -14,7 +14,7 @@ import { round3 } from "@/src/engine/scene/round";
 import { contactShadow, overlapArea, sailSweep, shadowPath } from "@/src/engine/scene/shadows";
 import type { SceneInput } from "@/src/engine/scene/types";
 import { groundTilePlan } from "@/tools/engine/generate-ground-raster";
-import { stageShadowsGrid } from "@/tools/engine/generate-shadows";
+import { landRect, stageShadowsGrid } from "@/tools/engine/generate-shadows";
 import { plotsOf } from "@/tools/engine/places-check";
 import { sceneOf } from "@/tools/engine/scene-cmd";
 
@@ -307,6 +307,33 @@ describe("every shipped shadow lists its baked tiles", () => {
   test("no shipped shadow lists a vector tile id any more", () => {
     for (const { s } of everyStage)
       expect(s.tiles.filter((t) => !t.startsWith("ground:ground.raster@"))).toEqual([]);
+  });
+});
+
+describe("landRect: a contact shadow stops at the land's edge", () => {
+  // a 2 x 2 plot at [7, -1]; land is the cells listed
+  const land = (cells: string[]) => (x: number, y: number) => cells.includes(`${x},${y}`);
+  test("the push past the east and north edges is kept where the next cells are land", () => {
+    expect(landRect([7, -1], [2, 2], land(["9,-1", "9,0", "7,-2", "8,-2"]))).toEqual({
+      x: 7,
+      y: -2,
+      w: 3,
+      h: 3,
+    });
+  });
+  test("an edge with one cell off the land is cut at the plot (827b0db4f: the quarry on the east edge)", () => {
+    expect(landRect([7, -1], [2, 2], land(["9,0", "7,-2", "8,-2"]))).toEqual({
+      x: 7,
+      y: -2,
+      w: 2,
+      h: 3,
+    });
+    expect(landRect([7, -1], [2, 2], land(["9,-1", "9,0", "7,-2"]))).toEqual({
+      x: 7,
+      y: -1,
+      w: 3,
+      h: 2,
+    });
   });
 });
 

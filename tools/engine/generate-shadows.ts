@@ -92,16 +92,41 @@ export function stageShadowsGrid(
   );
 }
 
+/**
+ * The grid rect a plot's contact shadow may cover: the plot, plus the cell row past its east and north edges (where
+ * contactShadow pushes it) when that row is land. A plot on the land's edge keeps its shadow off the void: 827b0db4f put
+ * the quarry on the east edge, and the watchtower, the dragon lair and the arena stand on the east or north edge too.
+ */
+export function landRect(
+  plot: Point,
+  footprint: Point,
+  land: (gx: number, gy: number) => boolean,
+): Rect {
+  const cells = (n: number, at: (i: number) => [number, number]) =>
+    Array.from({ length: n }, (_, i) => at(i)).every(([gx, gy]) => land(gx, gy));
+  const east = cells(footprint[1], (j) => [plot[0] + footprint[0], plot[1] + j]) ? 1 : 0;
+  const north = cells(footprint[0], (i) => [plot[0] + i, plot[1] - 1]) ? 1 : 0;
+  return { x: plot[0], y: plot[1] - north, w: footprint[0] + east, h: footprint[1] + north };
+}
+
 /** The stage shadows of a building folder, `{}` when it has no art. */
-function gridOf(id: string, plots: Plots): Record<string, Polygon[]> {
+function gridOf(
+  id: string,
+  plots: Plots,
+  land: (gx: number, gy: number) => boolean,
+): Record<string, Polygon[]> {
   const masksFile = `${BUILDINGS}/${id}/masks.json`;
   if (!existsSync(join(ROOT, masksFile))) return {};
   const plot = plots[id];
   if (plot === undefined) throw new Error(`layout.placements: no placement for ${id}`);
-  return stageShadowsGrid(
-    // Parsed as generate.ts does: a file that leaves `scale` to its default still casts the same shadow.
-    { ...buildingSchema.parse(read(`${BUILDINGS}/${id}/building.json`)), plot },
-    read(masksFile).masks,
+  // Parsed as generate.ts does: a file that leaves `scale` to its default still casts the same shadow.
+  const building = { ...buildingSchema.parse(read(`${BUILDINGS}/${id}/building.json`)), plot };
+  const rect = landRect(plot, building.footprint, land);
+  return Object.fromEntries(
+    Object.entries(stageShadowsGrid(building, read(masksFile).masks)).map(([stage, polys]) => [
+      stage,
+      polys.map((p) => clipTo(p, rect)),
+    ]),
   );
 }
 
@@ -131,11 +156,15 @@ export function generateShadowModules(): Record<string, string> {
     groundArea(content, content.mapMeta.levels),
     content.mapMeta.zoom.groundPxPerDp,
   );
-  const plots = plotsOf(read("content/village/map/layout.json"));
+  const layout = read("content/village/map/layout.json");
+  const plots = plotsOf(layout);
+  const [o, n] = [layout.origin as number, layout.size as number];
+  const land = (gx: number, gy: number) =>
+    gx >= o && gy >= o && gx < o + n && gy < o + n && layout.levels[gy - o][gx - o] !== null;
   const grids = Object.fromEntries(
     readdirSync(join(ROOT, BUILDINGS))
       .sort()
-      .map((id) => [id, gridOf(id, plots)] as const)
+      .map((id) => [id, gridOf(id, plots, land)] as const)
       .filter(([, g]) => Object.keys(g).length > 0),
   );
   const ids = Object.keys(grids);

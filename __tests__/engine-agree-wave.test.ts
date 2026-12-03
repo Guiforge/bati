@@ -5,7 +5,7 @@ import { AGREE_LEVELS, type AgreeDeps, compareBoxes, runAgree } from "@/tools/en
 import { actorBoxes } from "@/tools/engine/png/actors";
 import { appWave } from "@/tools/engine/png/lights";
 import { type Box, drawnBoxes, partBoxes } from "@/tools/engine/png/resolve";
-import { sceneOf } from "@/tools/engine/scene-cmd";
+import { maxBases, sceneOf } from "@/tools/engine/scene-cmd";
 
 const AREA = { w: 1080 / 2.625, h: 2400 / 2.625 };
 const B: Box = { x: 10, y: 20, w: 30, h: 40 };
@@ -49,11 +49,24 @@ describe("compareBoxes on actor ids", () => {
 });
 
 describe("runAgree with the actors", () => {
-  const scene12 = sceneOf({ n: 12, light: "day", quality: "standard", day: 1 });
+  // 50b1e1f2d: the max hero's bases appWave plans on
+  const scene12 = sceneOf({
+    n: 12,
+    light: "day",
+    quality: "standard",
+    day: 1,
+    bases: maxBases(12),
+  });
   const actors = () => actorBoxes(appWave(12, "day"), "day", 0);
   // the app side of every level: png's own scene boxes, plus what the bridge reads of the actors
   const appOf = (level: number, edit: (b: Record<string, Box>) => void = () => undefined) => {
-    const scene = sceneOf({ n: level, light: "day", quality: "standard", day: 1 });
+    const scene = sceneOf({
+      n: level,
+      light: "day",
+      quality: "standard",
+      day: 1,
+      bases: maxBases(level),
+    });
     const boxes = {
       ...drawnBoxes(scene, "day", content, level),
       ...partBoxes(scene, "day", content),

@@ -5,7 +5,7 @@ import * as content from "@/content/village/generated/index.node";
 import { hostOf, PARKED, restingHosts } from "@/src/engine/scene/parked";
 import { DISTRICT_GENRES, DISTRICT_WALL_GENRE, maxLevel } from "@/src/engine/scene/square";
 import { appWave } from "@/tools/engine/png/lights";
-import { sceneOf } from "@/tools/engine/scene-cmd";
+import { maxBases, sceneOf } from "@/tools/engine/scene-cmd";
 
 const map = content.mapAt(maxLevel(content));
 const levels = Array.from({ length: maxLevel(content) }, (_, i) => i + 1);
@@ -32,7 +32,8 @@ describe("the parked list names what content has", () => {
 
 describe.each(levels)("level %i", (n) => {
   for (const light of ["day", "night"] as const) {
-    const scene = sceneOf({ n, light, quality: "standard", day: 1 });
+    // the scene appWave plans on (50b1e1f2d: a max hero's bases, as dev-iso), so the resting figures are the plan's
+    const scene = sceneOf({ n, light, quality: "standard", day: 1, bases: maxBases(n) });
     const all = Object.values(scene.layers).flat();
     const objects = scene.layers.objects;
 

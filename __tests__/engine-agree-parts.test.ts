@@ -10,12 +10,14 @@ import { actorBoxes } from "@/tools/engine/png/actors";
 import { drawScene, type Raster } from "@/tools/engine/png/draw";
 import { appWave } from "@/tools/engine/png/lights";
 import { type Box, drawnBoxes, partBoxes } from "@/tools/engine/png/resolve";
-import { sceneOf } from "@/tools/engine/scene-cmd";
+import { maxBases, sceneOf } from "@/tools/engine/scene-cmd";
 
 type Sheet = { frame: [number, number]; anchor: [number, number] };
 type Img = { w: number; h: number };
 
-const dayScene = (n: number) => sceneOf({ n, light: "day", quality: "standard", day: 1 });
+// 50b1e1f2d: runAgree and appWave read a max hero's bases, as dev-iso does
+const dayScene = (n: number) =>
+  sceneOf({ n, light: "day", quality: "standard", day: 1, bases: maxBases(n) });
 const find = (scene: Scene, id: string): Entity => {
   const e = Object.values(scene.layers)
     .flat()

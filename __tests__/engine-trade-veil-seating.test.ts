@@ -2,12 +2,12 @@
 
 import * as content from "@/content/village/generated/index.node";
 import { planWave, waveInputFor } from "@/src/engine/behaviour/plan";
-import { sceneOf, villageInput } from "@/tools/engine/scene-cmd";
+import { maxBases, sceneOf, villageInput } from "@/tools/engine/scene-cmd";
 
 // the veil keeps traders off the fire's hidden cells; it must not seat fewer of them (the apprentice and the mason
 // vanished when every place dodged veiled cells, because a moved stop lands on a host another figure already rests by)
 const seated = (level: number, light: "day" | "night", veil: boolean) => {
-  const scene = sceneOf({ n: level, light, quality: "standard", day: 1 });
+  const scene = sceneOf({ n: level, light, quality: "standard", day: 1, bases: maxBases(level) });
   const wave = planWave(
     waveInputFor({
       content,

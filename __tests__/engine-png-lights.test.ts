@@ -6,9 +6,11 @@ import { LAYERS } from "@/src/engine/scene/kinds";
 import type { Scene } from "@/src/engine/scene/types";
 import { drawScene, type PngInput } from "@/tools/engine/png/draw";
 import { appWave, levelOfGround, lightsAt } from "@/tools/engine/png/lights";
-import { sceneOf } from "@/tools/engine/scene-cmd";
+import { maxBases, sceneOf } from "@/tools/engine/scene-cmd";
 
-const night = (n: number) => sceneOf({ n, light: "night", quality: "standard", day: 1 });
+// 50b1e1f2d: appWave plans on a max hero's bases, so the scene its lights are read on does too
+const night = (n: number) =>
+  sceneOf({ n, light: "night", quality: "standard", day: 1, bases: maxBases(n) });
 const LUEUR = [0xf0, 0xa8, 0x48];
 const pixel = (r: { w: number; data: Uint8Array }, x: number, y: number) => {
   const i = (Math.floor(y) * r.w + Math.floor(x)) * 4;
@@ -158,7 +160,7 @@ describe("night lights", () => {
   });
 
   test("by day the app wave has no door glow", () => {
-    const day = sceneOf({ n: 12, light: "day", quality: "standard", day: 1 });
+    const day = sceneOf({ n: 12, light: "day", quality: "standard", day: 1, bases: maxBases(12) });
     expect(lightsAt(day, appWave(12, "day"), "day", 0).filter((l) => l.kind === "door")).toEqual(
       [],
     );

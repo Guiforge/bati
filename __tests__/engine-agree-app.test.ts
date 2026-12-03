@@ -4,9 +4,11 @@ import { animalFrameOf } from "@/components/village/engine/kinds/art";
 import { activeSegment, doorStops, planWave, waveInputFor } from "@/src/engine/behaviour/plan";
 import { DOOR_GLOW } from "@/src/engine/lighting/lights";
 import { appWave, lightsAt } from "@/tools/engine/png/lights";
-import { sceneOf, villageInput } from "@/tools/engine/scene-cmd";
+import { maxBases, sceneOf, villageInput } from "@/tools/engine/scene-cmd";
 
-const scene = (n: number) => sceneOf({ n, light: "night", quality: "standard", day: 1 });
+// 50b1e1f2d: the app (dev-iso) and appWave claim a max hero's bases, so the scene they plan on does too
+const scene = (n: number) =>
+  sceneOf({ n, light: "night", quality: "standard", day: 1, bases: maxBases(n) });
 
 describe.each([6, 12])("level %i at night: png's lights are the app's", (n) => {
   // one waveInputFor, two content indexes: png plans on index.node, the app on its own door

@@ -4,7 +4,7 @@ import { AGREE_LEVELS, type AgreeDeps, missingLights, runAgree } from "@/tools/e
 import type { Scenes } from "@/tools/engine/atelier";
 import { drawScene } from "@/tools/engine/png/draw";
 import { drawnBoxes, partBoxes } from "@/tools/engine/png/resolve";
-import { sceneOf } from "@/tools/engine/scene-cmd";
+import { maxBases, sceneOf } from "@/tools/engine/scene-cmd";
 
 // The app's rule: one light per door stop (probed at its middle instant), plus one per artless air actor.
 // G8L-19: the farmer lives at the well and the herbalist at the tent: the night wave stops at the grove, twice at the forge at 6
@@ -55,7 +55,14 @@ describe("missingLights: the app's lights against png's drawing", () => {
       appBoxes: (levels) => {
         const scenes: Scenes = {};
         for (const n of levels) {
-          const scene = sceneOf({ n, light: "day", quality: "standard", day: 1 });
+          // 50b1e1f2d: the max hero's bases appWave plans on
+          const scene = sceneOf({
+            n,
+            light: "day",
+            quality: "standard",
+            day: 1,
+            bases: maxBases(n),
+          });
           scenes[String(n)] = {
             boxes: { ...drawnBoxes(scene, "day", content), ...partBoxes(scene, "day", content) },
             area,

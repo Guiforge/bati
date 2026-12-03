@@ -146,8 +146,6 @@ export function healthJournal(t: { sqlite: Database.Database }) {
   };
 }
 
-export type HealthJournal = ReturnType<typeof healthJournal>;
-
 type LedgerRow = { sessionUuid: string; version: number; route: number; failed: string | null };
 
 /** One entry, one record: Health Connect holds exactly the sent entries, under their own ids. */

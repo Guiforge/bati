@@ -314,6 +314,12 @@ Managed by [prek](https://github.com/j178/prek) via [`.pre-commit-config.yaml`](
   a `drizzle/*.sql` change finds 1 suite of the ~60 that migrate a database. CI
   runs everything, and splitting the suite into a daily and a heavy tier was weighed on
   2026-11-19 and refused: the heavy suites are the data-safety and sync ones.
+- The village engine's suites (`__tests__/engine-*`, `__tests__/village-engine-*`) are a run of their own
+  since 2026-12-03: `npm run test:engine` (`jest.engine.config.js`, with the engine folders' coverage
+  thresholds), `npm test` is the app's, `npm run test:all` both. This is not that tier: the engine run is
+  chosen by path (CI's `engine` job runs it when an engine path changes, and on every push to main), both
+  runs are gates, nothing is nightly-only. The engine changes apart from app releases, and was 88 % of the
+  suite's seconds. A suite that tests engine code is named for it; see `src/engine/README.md`.
 - Run everything by hand: `npx prek run --all-files`
 - Skip once: `git commit --no-verify`
 - Coming from the old husky setup? Run `git config --unset core.hooksPath` once.

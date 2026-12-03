@@ -6,7 +6,7 @@ Task:
 {{TASK}}
 ```
 
-Read `docs/architecture/engine/SPEC.md` (the sections in `spec`, Hard rules, Rendering rules, Performance, Agent tooling) and `git diff {{BASE}}..HEAD`. Run the task's tests if it helps (`npx jest <files>`).
+Read `docs/architecture/engine/SPEC.md` (the sections in `spec`, Hard rules, Rendering rules, Performance, Agent tooling) and `git diff {{BASE}}..HEAD`. Run the task's tests if it helps (`npx jest -c jest.engine.config.js <files>`; an app suite: plain `npx jest`).
 
 Existing engine tests and fixtures this task changed outside its `writes` (allowed only when the task's own behaviour change made them outdated):
 

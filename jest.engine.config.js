@@ -1,0 +1,20 @@
+// The village engine's run: `npm run test:engine`. Its suites are `__tests__/engine-*` and
+// `__tests__/village-engine-*`, its coverage the engine's folders, with their own thresholds.
+// components/village/engine has none of its own: it was under ./components/ before the split.
+const { base, ENGINE_SUITES, ENGINE_FOLDERS } = require("./jest.base.js");
+
+module.exports = {
+  ...base,
+  testMatch: [`**/__tests__/{${ENGINE_SUITES.join(",")}}-*.{spec,test}.{js,jsx,ts,tsx}`],
+  collectCoverageFrom: [
+    ...ENGINE_FOLDERS.map((f) => `${f}/**/*.{ts,tsx}`),
+    "!**/*.d.ts",
+    "!**/__tests__/**",
+  ],
+  coverageDirectory: "<rootDir>/coverage/engine",
+  coverageThreshold: {
+    "./src/engine/": { lines: 100, branches: 87, functions: 100 },
+    "./src/village/": { statements: 100, lines: 100, branches: 99, functions: 100 },
+    "./tools/engine/": { lines: 97, branches: 88, functions: 100 },
+  },
+};

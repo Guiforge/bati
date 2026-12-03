@@ -26,14 +26,8 @@ jobs:
         with:
           node-version: lts/*
           cache: npm
-          cache-dependency-path: |
-            package-lock.json
-            tools/render/package-lock.json
+          cache-dependency-path: package-lock.json
       - run: npm ci
-      # `engine png` libraries (pngjs, @jsquash/webp, wasm only, no binary download) live outside the
-      # root lockfile so F-Droid never installs them. Without them 18 engine suites skip silently
-      # on renderInstalled(). Lockfile-pinned, install scripts off.
-      - run: npm run render:setup
       # `biome ci` refuses --write, so a stray autofix cannot slip in here; --reporter=github turns
       # each diagnostic into a PR annotation. --error-on-warnings: a warning that cannot fail
       # anything is a comment with syntax highlighting. Six rules sat at "warn" and blocked
@@ -42,6 +36,7 @@ jobs:
       - run: npx tsc --noEmit --project tsconfig.json
       # Pillow decodes the boss art for __tests__/boss-art-frames.test.ts, which fails in CI without it.
       - run: sudo apt-get update -q && sudo apt-get install -y --no-install-recommends python3-pil
+      # The app's suites: the engine's are the `engine` job's (jest.engine.config.js).
       - run: npm test -- --coverage --maxWorkers=4
       # Dead code is a correctness problem, not tidiness: saveSessionState() had five tests and
       # no callers, which is how its payload drifted from the real writer's unnoticed. Knip is at
@@ -107,6 +102,58 @@ jobs:
           npx expo prebuild -p android --clean
           git add -A android
           git diff --cached --exit-code --stat -- android
+
+  # The village engine's suites (`npm run test:engine`, jest.engine.config.js), apart from the app's: the
+  # engine does not change with each app release, and its suites are most of the suite's seconds. They
+  # run on every push to main, and on a pull request that touches a path below. The job itself always
+  # runs and reports success when nothing engine moved: a job skipped by a job-level `if` reports
+  # "skipped", which a required check accepts as passing too, but a skipped job cannot be told apart
+  # from one whose condition broke, and making `engine` required later would need no change here.
+  engine:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # a pull request checks out its merge commit: HEAD^1 is the base it merges into
+          fetch-depth: 2
+          persist-credentials: false
+      # The engine's code and content, its suites with their fixtures and helpers, what those suites
+      # read outside the engine (the reference figures under docs/architecture/engine, the provenance
+      # ledger, the layout script, two constants files), and what decides how jest runs.
+      - name: Engine paths changed
+        id: paths
+        env:
+          EVENT: ${{ github.event_name }}
+        run: |
+          if [ "$EVENT" != pull_request ]; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          changed=$(git diff --name-only HEAD^1 HEAD)
+          if printf '%s\n' "$changed" | grep -qE '^(src/engine/|src/village/|components/village/|tools/engine/|tools/render/|content/village/|__tests__/(engine|village-engine)-|__tests__/fixtures/engine/|__tests__/helpers/|docs/architecture/engine/|scripts/layout/|scripts/provenance\.json$|constants/(rawColors|isoPoc)\.ts$|jest\.|package(-lock)?\.json$|\.github/workflows/ci\.yml$)'; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=false" >> "$GITHUB_OUTPUT"
+            echo "No engine path changed: the engine suites do not run." >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - if: steps.paths.outputs.run == 'true'
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: lts/*
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            tools/render/package-lock.json
+      - if: steps.paths.outputs.run == 'true'
+        run: npm ci
+      # `engine png` libraries (pngjs, @jsquash/webp, wasm only, no binary download) live outside the
+      # root lockfile so F-Droid never installs them. Without them 18 engine suites skip silently
+      # on renderInstalled(). Lockfile-pinned, install scripts off.
+      - if: steps.paths.outputs.run == 'true'
+        run: npm run render:setup
+      - if: steps.paths.outputs.run == 'true'
+        run: npm run test:engine -- --coverage --maxWorkers=4
 
   # The pre-commit hook reads staged changes only, and --no-verify skips it. This reads every commit
   # and is its own job so that one full clone is not paid for by the checks above.

@@ -1089,7 +1089,7 @@ The harness runs the preflight before a run (Running it, step 1). A session star
 
 ### Agent loop
 
-1. While iterating: `npx jest engine-` (patterns before any flag: `--testPathIgnorePatterns` swallows what follows it).
+1. While iterating: `npm run test:engine -- engine-` (patterns before any flag: `--testPathIgnorePatterns` swallows what follows it).
 2. When a legacy file or a shared module is touched, add `iso- village- villager reduced-motion locale built language`.
 3. Commit every green step, about one per service, under about 400 changed lines, in the foreground with a 600 000 ms timeout, never while a background job runs. When a hook rewrote files, `git add` them and commit again.
 4. One heavy command at a time (full jest, `tsc`, `expo export`): pre-commit `tsc` is itself heavy.

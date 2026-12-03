@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // The fast gate's tests: the suites related to the files the task changed, with the coverage of the
 // engine files among them. Run 9 lost two merges (R-32, G7-15) to tools/engine's 100 % of functions,
-// seen only by the full suite 20 min after the merge. A folder's 100 % in package.json holds only if
+// seen only by the full suite 20 min after the merge. A folder's 100 % in jest.engine.config.js holds only if
 // each of its files is at 100 %, so each changed file is held to its folder's 100 % metrics;
 // thresholds under 100 are aggregates no single file can be held to, and stay the full suite's.
 // Only the related suites run (Guillaume, 2026-11-19): the whole suite runs at the end of a wave.
@@ -11,12 +11,13 @@
 // Usage: node tools/harness/coverage-changed.mjs <branch>
 import { execFileSync, spawnSync } from "node:child_process";
 import fs from "node:fs";
+import { createRequire } from "node:module";
 
 const branch = process.argv[2];
 if (!branch) throw new Error("usage: coverage-changed.mjs <branch>");
 const ENGINE = ["./src/engine/", "./tools/engine/"];
 const git = (...a) => execFileSync("git", a, { encoding: "utf8" }).trim();
-const { jest } = JSON.parse(fs.readFileSync("package.json", "utf8"));
+const jest = createRequire(import.meta.url)("../../jest.engine.config.js");
 const base = git("merge-base", "HEAD", branch);
 
 // committed, staged and unstaged changes since the branch, and new files not yet added
@@ -52,7 +53,15 @@ const coverage = held.length
   : ["--passWithNoTests"];
 const r = spawnSync(
   "npx",
-  ["jest", ...coverage, "--testTimeout=60000", "--findRelatedTests", ...changed],
+  [
+    "jest",
+    "-c",
+    "jest.engine.config.js",
+    ...coverage,
+    "--testTimeout=60000",
+    "--findRelatedTests",
+    ...changed,
+  ],
   { stdio: "inherit" },
 );
 process.exit(r.status ?? 1);

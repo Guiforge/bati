@@ -248,9 +248,20 @@ function generate(path: string, mode: "app" | "dev", skirts: SkirtsConfig): stri
   );
 }
 
+// Byte-identical paintings under several names (a ground tile shared by two level bands) ship once: the
+// first name read stands for every copy, so Metro bundles one file. Keyed by content, kept for the process.
+const firstByBytes = new Map<string, string>();
+const sameBytes = (key: string): string => {
+  const h = createHash("sha256")
+    .update(readFileSync(join(ROOT, key)))
+    .digest("hex");
+  if (!firstByBytes.has(h)) firstByBytes.set(h, key);
+  return firstByBytes.get(h) ?? key;
+};
+
 // The one place a painting becomes a "@n@" require placeholder: its path relative to `path`'s folder goes on srcs.
 function layerRequire({ key, w, h }: Img, srcs: string[], path: string) {
-  const rel = posix.relative(posix.dirname(path), key);
+  const rel = posix.relative(posix.dirname(path), sameBytes(key));
   srcs.push(rel.startsWith(".") ? rel : `./${rel}`);
   return { h, src: `@${srcs.length - 1}@`, w };
 }

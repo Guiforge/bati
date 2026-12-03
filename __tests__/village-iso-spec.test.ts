@@ -1,5 +1,5 @@
 import { readFileSync } from "node:fs";
-import { DONNEES_BLD } from "@/components/village/iso/donneesBld";
+import { DONNEES_BLD } from "@/components/village/buildingDataTable";
 import {
   ambiances,
   batiments,

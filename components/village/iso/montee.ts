@@ -7,6 +7,7 @@
 // `MONTEE_PAR_RANG`, which rides with the engine flag: off in every published build.
 
 import { rangsDeBase } from "@/components/village/buildingData";
+import { DONNEES_BLD } from "@/components/village/buildingDataTable";
 import { BATIMENT_MOTEUR } from "@/constants/isoPoc";
 import type { BuildingCode } from "@/db/schema";
 import {
@@ -17,7 +18,6 @@ import {
   drawnLevel,
   type VillageBuilding,
 } from "@/db/village";
-import { DONNEES_BLD } from "./donneesBld";
 
 export const MONTEE_PAR_RANG: boolean = BATIMENT_MOTEUR;
 

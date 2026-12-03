@@ -6,9 +6,9 @@
 // shortcut: the zones read heights.json (L0-T05), whose stages without a blockout are estimates;
 // heights.py replaces each estimate as blender delivers the stage, nothing to change here.
 
+import { DONNEES_BLD } from "@/components/village/buildingDataTable";
 import type { BuildingCode } from "@/db/schema";
 import heightsRaw from "@/scripts/iso/exports/heights.json";
-import { DONNEES_BLD } from "./donneesBld";
 import { emplacements } from "./isoLayout";
 
 export type Point = readonly [number, number];

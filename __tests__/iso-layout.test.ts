@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
-import { DONNEES_BLD } from "@/components/village/iso/donneesBld";
+import { DONNEES_BLD } from "@/components/village/buildingDataTable";
 import {
   CASES,
   type Case,

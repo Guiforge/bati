@@ -2,8 +2,9 @@
 // The 21 painted buildings, built from content: PEINTURES[code] (sprites, masks) and
 // PEINTURES[code].donnees (building.json + hand.json). One suite for all, the assertions the
 // retired per-building suites made, plus the exact link to the generated index and masks.json.
+
+import { DONNEES_BLD } from "@/components/village/buildingDataTable";
 import { etatBatiment } from "@/components/village/iso/batiment";
-import { DONNEES_BLD } from "@/components/village/iso/donneesBld";
 import { PEINTS, PEINTURES } from "@/components/village/paintedBuildings";
 import { opaque } from "@/components/village/spriteMask";
 import { buildingCeiling } from "@/constants/buildingLevels";

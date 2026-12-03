@@ -1,5 +1,5 @@
+import { DONNEES_BLD } from "@/components/village/buildingDataTable";
 import { batimentEssai } from "@/components/village/iso/batimentEssai";
-import { DONNEES_BLD } from "@/components/village/iso/donneesBld";
 import { zoneOmbre } from "@/components/village/iso/ombres";
 import { buildingCodes } from "@/db/schema";
 

@@ -46,11 +46,13 @@ export function Ambiance({
   // the area's box at the live camera, in the clip's dp; top-left origin, so native and web agree
   const screen = useAnimatedStyle(() => {
     const c = camera.get();
+    // the camera is zoom 0 until its first frame: a NaN or infinite transform there (finite-svg test, level 1 day)
+    const zoom = c.zoom > 0 ? c.zoom : 1;
     return {
       transform: [
-        { translateX: viewStart(c.x, area.w, c.zoom) - world.x },
-        { translateY: viewStart(c.y, area.h, c.zoom) - world.y },
-        { scale: 1 / c.zoom },
+        { translateX: viewStart(c.x, area.w, zoom) - world.x },
+        { translateY: viewStart(c.y, area.h, zoom) - world.y },
+        { scale: 1 / zoom },
       ],
     };
   });

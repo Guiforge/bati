@@ -75,66 +75,53 @@ export function cloudShadowEntities(
   );
 }
 
-/** The mist of a misty day (fix5, behaviour/mood.ts): pale stretched patches, dp, at `opacity`, drawn and drifted by the
- * cloud layer's one wrapper, so they add no animated host. */
-export const MIST = { w: 380, h: 100, opacity: 0.3, onStream: 2, onFields: 1, clear: 2 } as const;
+/** The mist of a misty day (fix5, behaviour/mood.ts): pale stretched patches, dp, at `opacity`, drawn by the cloud layer
+ * but outside its drifting wrapper (a drifting patch would cross the village), so they add no animated host. `clear` is
+ * the dp kept between a patch's box and the built area's. */
+export const MIST = { w: 380, h: 100, opacity: 0.18, clear: 24 } as const;
 
 /** A mist patch among the cloud layer's entities. */
 export const isMist = (e: Pick<Entity, "configId">) => e.configId.startsWith("mist_");
 
 /**
- * On a misty day, by day, where clouds are drawn (rich): two patches over the stream and one over the fields (a third on
- * the stream when no field is shown), each centred on a seeded pick of their pieces, so one day keeps its mist. A piece
- * within `clear` cells of a building is never picked: the cloud layer draws over the objects, and mist on a facade read
- * as a washed-out building.
+ * On a misty day, by day, where clouds are drawn (rich): three patches around the built area (the screen box of every
+ * building, wall and district piece, grown by `clear`), one above it on the outer fields, one below it on the forest edge
+ * and one on a seeded side, each slid along its edge by a seeded draw, so one day keeps its mist. The cloud layer draws
+ * over the objects, so a patch never reaches into that box: it grows with the village and the mist moves out with it.
  */
 export function mistEntities(
   content: Content,
   input: SceneInput,
   view: AmbianceView,
-  stream: readonly Entity[],
-  fields: readonly Entity[],
-  buildings: readonly Entity[],
+  built: readonly Entity[],
 ): Entity[] {
   if (
     !view.cloudShadows ||
     input.mode === "still" ||
     !content.mapMeta.quality[input.quality].cloudShadows ||
-    dayMood(input.day) !== "misty"
+    dayMood(input.day) !== "misty" ||
+    built.length === 0
   )
     return [];
-  const near = (e: Entity) =>
-    buildings.some((b) => {
-      const [bx, by] = b.footprint.corner;
-      const [ex, ey] = e.footprint.corner;
-      const c = MIST.clear;
-      return (
-        ex + e.footprint.size[0] > bx - c &&
-        ex < bx + b.footprint.size[0] + c &&
-        ey + e.footprint.size[1] > by - c &&
-        ey < by + b.footprint.size[1] + c
-      );
-    });
+  const c = MIST.clear;
+  const x0 = Math.min(...built.map((b) => b.pose.x)) - c;
+  const y0 = Math.min(...built.map((b) => b.pose.y)) - c;
+  const x1 = Math.max(...built.map((b) => b.pose.x + b.pose.w)) + c;
+  const y1 = Math.max(...built.map((b) => b.pose.y + b.pose.h)) + c;
   const h = rngFromKey(`${input.day}:mist`);
-  const pick = (list: readonly Entity[], n: number) =>
-    list
-      .filter((e) => !near(e))
-      .map((e) => ({ e, k: h() }))
-      .sort((a, b) => a.k - b.k)
-      .slice(0, n)
-      .map((x) => x.e);
-  const onFields = pick(fields, MIST.onFields);
-  const under = [...pick(stream, MIST.onStream + MIST.onFields - onFields.length), ...onFields];
+  // a seeded spot along an edge from a to b (the patch's own size off), never past it on a small village
+  const along = (a: number, b: number, size: number) => a + h() * Math.max(0, b - a - size);
+  const side = h() < 0.5;
+  const spots = [
+    { x: along(x0, x1, MIST.w), y: y0 - MIST.h },
+    { x: along(x0, x1, MIST.w), y: y1 },
+    { x: side ? x0 - MIST.w : x1, y: along(y0, y1, MIST.h) },
+  ];
   const footprint = span(content);
-  return under.map((e, i) =>
+  return spots.map((s, i) =>
     make("cloudShadow", entityId("cloudShadow", `mist_${i}`), `mist_${i}`, {
       footprint,
-      pose: {
-        x: round3(e.pose.x + e.pose.w / 2 - MIST.w / 2),
-        y: round3(e.pose.y + e.pose.h / 2 - MIST.h / 2),
-        w: MIST.w,
-        h: MIST.h,
-      },
+      pose: { x: round3(s.x), y: round3(s.y), w: MIST.w, h: MIST.h },
     }),
   );
 }

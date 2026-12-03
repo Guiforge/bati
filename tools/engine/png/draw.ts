@@ -423,9 +423,30 @@ function roadCell(
 type Box = { x: number; y: number; w: number; h: number };
 
 /** Fills the mask's pixels with a token colour at an extra alpha factor. */
-/** A cloud shadow's colour token and opacity, or a misty day's patch of mist (fix5). */
-const cloudPaint = (e: Entity): [string, number] =>
-  isMist(e) ? ["isoBrume", MIST.opacity] : ["isoOmbreNuage", 0.13];
+/** A cloud shadow: a flat ellipse of isoOmbreNuage at 0.13. */
+const cloudPaint = (): [string, number] => ["isoOmbreNuage", 0.13];
+
+/** A misty day's patch (fix5), as CloudShadows.tsx draws it: two ellipses, each a radial gradient o, 0.75o at 0.55, 0. */
+function mistPatch(r: Raster, b: Box): void {
+  const { c } = colour("isoBrume");
+  const o = MIST.opacity;
+  const blobs = [
+    [0.42, 0.55, 0.42, 0.45],
+    [0.66, 0.42, 0.32, 0.4],
+  ] as const;
+  const fall = (d: number) =>
+    d >= 1 ? 0 : d < 0.55 ? o * (1 - (0.25 * d) / 0.55) : o * 0.75 * ((1 - d) / 0.45);
+  for (let y = Math.max(0, Math.floor(b.y)); y < Math.min(r.h, Math.ceil(b.y + b.h)); y++)
+    for (let x = Math.max(0, Math.floor(b.x)); x < Math.min(r.w, Math.ceil(b.x + b.w)); x++)
+      for (const [cx, cy, rx, ry] of blobs) {
+        const d = Math.hypot(
+          (x + 0.5 - b.x - cx * b.w) / (rx * b.w),
+          (y + 0.5 - b.y - cy * b.h) / (ry * b.h),
+        );
+        const a = fall(d);
+        if (a > 0) blend(r, (y * r.w + x) * 4, c, a);
+      }
+}
 
 export function fillToken(r: Raster, mask: Uint8Array, name: string, k = 1): void {
   const { c, a } = colour(name);
@@ -811,7 +832,9 @@ export function drawScene(
   };
   const flat = (e: Entity) => {
     const box = local(e.pose);
-    if (e.kind === "cloudShadow") fillToken(out, fillMask(w, h, ellipse(box)), ...cloudPaint(e));
+    if (e.kind === "cloudShadow" && isMist(e)) mistPatch(out, box);
+    else if (e.kind === "cloudShadow")
+      fillToken(out, fillMask(w, h, ellipse(box)), ...cloudPaint());
     else if (e.kind === "ambiance") drawAmbiance(out, e, box);
     else if (e.kind === "overlay") drawClaim(out, e, box, k / (input.zoom ?? 1), input);
     else {

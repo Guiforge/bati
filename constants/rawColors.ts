@@ -296,7 +296,7 @@ export const rawColors = {
   isoEclatEau: "#8FA8C8",
   /** The two cloud shadows crossing the map (bible §5, E5): the bible's shadow, drawn at 18 %. */
   isoOmbreNuage: "#2E3552",
-  /** The mist of a misty day (fix5): a pale, slightly warm grey, drawn at 30 %. */
+  /** The mist of a misty day (fix5): a pale, slightly warm grey, drawn at 18 %. */
   isoBrume: "#E4E6DF",
   /** The forest floor, from the frame's top to its bottom. */
   isoForetLoin: "#1B4A44",

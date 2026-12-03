@@ -219,14 +219,7 @@ export function composeScene(
   layers.cloudShadows = t("shadows", () =>
     cyclic([
       ...cloudShadowEntities(content, input, view, bounds),
-      ...mistEntities(
-        content,
-        input,
-        view,
-        p.ribbons,
-        p.fields.filter((e) => e.kind === "field"),
-        p.buildings,
-      ),
+      ...mistEntities(content, input, view, [...p.buildings, ...p.walls, ...districts]),
     ]),
   );
   const occupancy = t("order", () =>

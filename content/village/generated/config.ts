@@ -2467,26 +2467,26 @@ export const buildings: Record<BuildingKey, Pick<BuildingContent, "images">> = {
       },
       "elements/sails_grand": {
         day: {
-          h: 705,
+          h: 708,
           key: "content/village/buildings/windmill/elements/sails_grand.jour.webp",
-          w: 688,
+          w: 691,
         },
         night: {
-          h: 705,
+          h: 708,
           key: "content/village/buildings/windmill/elements/sails_grand.nuit.webp",
-          w: 688,
+          w: 691,
         },
       },
       "elements/sails_legendary": {
         day: {
-          h: 842,
+          h: 843,
           key: "content/village/buildings/windmill/elements/sails_legendary.jour.webp",
-          w: 885,
+          w: 936,
         },
         night: {
-          h: 842,
+          h: 843,
           key: "content/village/buildings/windmill/elements/sails_legendary.nuit.webp",
-          w: 885,
+          w: 936,
         },
       },
       "elements/sails_mythic": {
@@ -2503,26 +2503,26 @@ export const buildings: Record<BuildingKey, Pick<BuildingContent, "images">> = {
       },
       "elements/sails_rough": {
         day: {
-          h: 379,
+          h: 389,
           key: "content/village/buildings/windmill/elements/sails_rough.jour.webp",
-          w: 369,
+          w: 379,
         },
         night: {
-          h: 379,
+          h: 389,
           key: "content/village/buildings/windmill/elements/sails_rough.nuit.webp",
-          w: 369,
+          w: 379,
         },
       },
       "elements/sails_solid": {
         day: {
-          h: 515,
+          h: 524,
           key: "content/village/buildings/windmill/elements/sails_solid.jour.webp",
-          w: 504,
+          w: 505,
         },
         night: {
-          h: 515,
+          h: 524,
           key: "content/village/buildings/windmill/elements/sails_solid.nuit.webp",
-          w: 504,
+          w: 505,
         },
       },
       "elements/teaser_r2": {

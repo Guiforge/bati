@@ -48,7 +48,7 @@ export const config = {
       night: { h: 768, key: "assets/images/village/iso/gags/gag_chien_saucisses.webp", w: 768 },
       production: true,
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     donkey: {
       anchor: [384, 600],
@@ -60,7 +60,7 @@ export const config = {
       night: { h: 768, key: "assets/images/village/iso/gags/gag_ane_tetu.webp", w: 768 },
       production: true,
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     draws_water: {
       anchor: [496, 445],
@@ -84,7 +84,7 @@ export const config = {
       night: { h: 768, key: "assets/images/village/iso/gags/gag_ivrogne.webp", w: 768 },
       production: true,
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     fishes: {
       anchor: [470, 620],
@@ -96,7 +96,7 @@ export const config = {
       night: { h: 768, key: "assets/images/village/iso/gags/gag_pecheur.webp", w: 768 },
       production: true,
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     idle: {
       anchor: [384, 704],
@@ -119,7 +119,7 @@ export const config = {
       night: { h: 768, key: "assets/images/village/iso/gags/gag_jongleur.webp", w: 768 },
       production: true,
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     looks_far: {
       anchor: [314.002, 534.999],
@@ -143,7 +143,7 @@ export const config = {
       night: { h: 768, key: "assets/images/village/iso/gags/gag_pompes.webp", w: 768 },
       production: true,
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     reads: {
       anchor: [384, 669.999],
@@ -263,7 +263,7 @@ export const config = {
       night: { h: 768, key: "assets/images/village/iso/gags/gag_chien_saucisses.webp", w: 768 },
       production: true,
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     donkey: {
       anchor: [384, 600],
@@ -275,7 +275,7 @@ export const config = {
       night: { h: 768, key: "assets/images/village/iso/gags/gag_ane_tetu.webp", w: 768 },
       production: true,
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     draws_water: {
       anchor: [496, 445],
@@ -299,7 +299,7 @@ export const config = {
       night: { h: 768, key: "assets/images/village/iso/gags/gag_ivrogne.webp", w: 768 },
       production: true,
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     fishes: {
       anchor: [470, 620],
@@ -311,7 +311,7 @@ export const config = {
       night: { h: 768, key: "assets/images/village/iso/gags/gag_pecheur.webp", w: 768 },
       production: true,
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     idle: {
       anchor: [384, 704],
@@ -334,7 +334,7 @@ export const config = {
       night: { h: 768, key: "assets/images/village/iso/gags/gag_jongleur.webp", w: 768 },
       production: true,
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     looks_far: {
       anchor: [314.002, 534.999],
@@ -358,7 +358,7 @@ export const config = {
       night: { h: 768, key: "assets/images/village/iso/gags/gag_pompes.webp", w: 768 },
       production: true,
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     reads: {
       anchor: [384, 669.999],
@@ -478,7 +478,7 @@ export const config = {
       night: { h: 768, key: "assets/images/village/iso/gags/gag_chien_saucisses.webp", w: 768 },
       production: true,
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     donkey: {
       anchor: [384, 600],
@@ -490,7 +490,7 @@ export const config = {
       night: { h: 768, key: "assets/images/village/iso/gags/gag_ane_tetu.webp", w: 768 },
       production: true,
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     draws_water: {
       anchor: [496, 445],
@@ -514,7 +514,7 @@ export const config = {
       night: { h: 768, key: "assets/images/village/iso/gags/gag_ivrogne.webp", w: 768 },
       production: true,
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     fishes: {
       anchor: [470, 620],
@@ -526,7 +526,7 @@ export const config = {
       night: { h: 768, key: "assets/images/village/iso/gags/gag_pecheur.webp", w: 768 },
       production: true,
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     idle: {
       anchor: [384, 704],
@@ -557,7 +557,7 @@ export const config = {
       night: { h: 768, key: "assets/images/village/iso/gags/gag_jongleur.webp", w: 768 },
       production: true,
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     looks_far: {
       anchor: [314.002, 534.999],
@@ -581,7 +581,7 @@ export const config = {
       night: { h: 768, key: "assets/images/village/iso/gags/gag_pompes.webp", w: 768 },
       production: true,
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     reads: {
       anchor: [384, 669.999],
@@ -717,7 +717,7 @@ export const config = {
       night: { h: 768, key: "assets/images/village/iso/gags/gag_chien_saucisses.webp", w: 768 },
       production: true,
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     donkey: {
       anchor: [384, 600],
@@ -729,7 +729,7 @@ export const config = {
       night: { h: 768, key: "assets/images/village/iso/gags/gag_ane_tetu.webp", w: 768 },
       production: true,
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     draws_water: {
       anchor: [496, 445],
@@ -753,7 +753,7 @@ export const config = {
       night: { h: 768, key: "assets/images/village/iso/gags/gag_ivrogne.webp", w: 768 },
       production: true,
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     fishes: {
       anchor: [470, 620],
@@ -765,7 +765,7 @@ export const config = {
       night: { h: 768, key: "assets/images/village/iso/gags/gag_pecheur.webp", w: 768 },
       production: true,
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     idle: {
       anchor: [384, 736],
@@ -792,7 +792,7 @@ export const config = {
       night: { h: 768, key: "assets/images/village/iso/gags/gag_jongleur.webp", w: 768 },
       production: true,
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     looks_far: {
       anchor: [314.002, 534.999],
@@ -816,7 +816,7 @@ export const config = {
       night: { h: 768, key: "assets/images/village/iso/gags/gag_pompes.webp", w: 768 },
       production: true,
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     reads: {
       anchor: [384, 669.999],
@@ -944,7 +944,7 @@ export const config = {
       night: { h: 768, key: "assets/images/village/iso/gags/gag_chien_saucisses.webp", w: 768 },
       production: true,
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     donkey: {
       anchor: [384, 600],
@@ -956,7 +956,7 @@ export const config = {
       night: { h: 768, key: "assets/images/village/iso/gags/gag_ane_tetu.webp", w: 768 },
       production: true,
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     draws_water: {
       anchor: [496, 445],
@@ -980,7 +980,7 @@ export const config = {
       night: { h: 768, key: "assets/images/village/iso/gags/gag_ivrogne.webp", w: 768 },
       production: true,
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     fishes: {
       anchor: [470, 620],
@@ -992,7 +992,7 @@ export const config = {
       night: { h: 768, key: "assets/images/village/iso/gags/gag_pecheur.webp", w: 768 },
       production: true,
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     idle: {
       anchor: [384, 729],
@@ -1023,7 +1023,7 @@ export const config = {
       night: { h: 768, key: "assets/images/village/iso/gags/gag_jongleur.webp", w: 768 },
       production: true,
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     looks_far: {
       anchor: [314.002, 534.999],
@@ -1047,7 +1047,7 @@ export const config = {
       night: { h: 768, key: "assets/images/village/iso/gags/gag_pompes.webp", w: 768 },
       production: true,
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     reads: {
       anchor: [384, 669.999],
@@ -1183,7 +1183,7 @@ export const config = {
       night: { h: 768, key: "assets/images/village/iso/gags/gag_chien_saucisses.webp", w: 768 },
       production: true,
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     donkey: {
       anchor: [384, 600],
@@ -1195,7 +1195,7 @@ export const config = {
       night: { h: 768, key: "assets/images/village/iso/gags/gag_ane_tetu.webp", w: 768 },
       production: true,
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     draws_water: {
       anchor: [496, 445],
@@ -1219,7 +1219,7 @@ export const config = {
       night: { h: 768, key: "assets/images/village/iso/gags/gag_ivrogne.webp", w: 768 },
       production: true,
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     fishes: {
       anchor: [470, 620],
@@ -1231,7 +1231,7 @@ export const config = {
       night: { h: 768, key: "assets/images/village/iso/gags/gag_pecheur.webp", w: 768 },
       production: true,
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     idle: {
       anchor: [384, 704],
@@ -1258,7 +1258,7 @@ export const config = {
       night: { h: 768, key: "assets/images/village/iso/gags/gag_jongleur.webp", w: 768 },
       production: true,
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     looks_far: {
       anchor: [314.002, 534.999],
@@ -1282,7 +1282,7 @@ export const config = {
       night: { h: 768, key: "assets/images/village/iso/gags/gag_pompes.webp", w: 768 },
       production: true,
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     reads: {
       anchor: [384, 669.999],
@@ -1410,7 +1410,7 @@ export const config = {
       night: { h: 768, key: "assets/images/village/iso/gags/gag_chien_saucisses.webp", w: 768 },
       production: true,
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     donkey: {
       anchor: [384, 600],
@@ -1422,7 +1422,7 @@ export const config = {
       night: { h: 768, key: "assets/images/village/iso/gags/gag_ane_tetu.webp", w: 768 },
       production: true,
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     draws_water: {
       anchor: [496, 445],
@@ -1446,7 +1446,7 @@ export const config = {
       night: { h: 768, key: "assets/images/village/iso/gags/gag_ivrogne.webp", w: 768 },
       production: true,
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     fishes: {
       anchor: [470, 620],
@@ -1458,7 +1458,7 @@ export const config = {
       night: { h: 768, key: "assets/images/village/iso/gags/gag_pecheur.webp", w: 768 },
       production: true,
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     idle: {
       anchor: [384, 729],
@@ -1489,7 +1489,7 @@ export const config = {
       night: { h: 768, key: "assets/images/village/iso/gags/gag_jongleur.webp", w: 768 },
       production: true,
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     looks_far: {
       anchor: [314.002, 534.999],
@@ -1513,7 +1513,7 @@ export const config = {
       night: { h: 768, key: "assets/images/village/iso/gags/gag_pompes.webp", w: 768 },
       production: true,
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     reads: {
       anchor: [384, 669.999],
@@ -1649,7 +1649,7 @@ export const config = {
       night: { h: 768, key: "assets/images/village/iso/gags/gag_chien_saucisses.webp", w: 768 },
       production: true,
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     donkey: {
       anchor: [384, 600],
@@ -1661,7 +1661,7 @@ export const config = {
       night: { h: 768, key: "assets/images/village/iso/gags/gag_ane_tetu.webp", w: 768 },
       production: true,
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     draws_water: {
       anchor: [496, 445],
@@ -1685,7 +1685,7 @@ export const config = {
       night: { h: 768, key: "assets/images/village/iso/gags/gag_ivrogne.webp", w: 768 },
       production: true,
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     fishes: {
       anchor: [470, 620],
@@ -1697,7 +1697,7 @@ export const config = {
       night: { h: 768, key: "assets/images/village/iso/gags/gag_pecheur.webp", w: 768 },
       production: true,
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     idle: {
       anchor: [384, 704],
@@ -1728,7 +1728,7 @@ export const config = {
       night: { h: 768, key: "assets/images/village/iso/gags/gag_jongleur.webp", w: 768 },
       production: true,
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     looks_far: {
       anchor: [314.002, 534.999],
@@ -1752,7 +1752,7 @@ export const config = {
       night: { h: 768, key: "assets/images/village/iso/gags/gag_pompes.webp", w: 768 },
       production: true,
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     reads: {
       anchor: [384, 669.999],
@@ -1888,7 +1888,7 @@ export const config = {
       night: { h: 768, key: "assets/images/village/iso/gags/gag_chien_saucisses.webp", w: 768 },
       production: true,
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     donkey: {
       anchor: [384, 600],
@@ -1900,7 +1900,7 @@ export const config = {
       night: { h: 768, key: "assets/images/village/iso/gags/gag_ane_tetu.webp", w: 768 },
       production: true,
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     draws_water: {
       anchor: [496, 445],
@@ -1924,7 +1924,7 @@ export const config = {
       night: { h: 768, key: "assets/images/village/iso/gags/gag_ivrogne.webp", w: 768 },
       production: true,
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     fishes: {
       anchor: [470, 620],
@@ -1936,7 +1936,7 @@ export const config = {
       night: { h: 768, key: "assets/images/village/iso/gags/gag_pecheur.webp", w: 768 },
       production: true,
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     idle: {
       anchor: [384, 736],
@@ -1963,7 +1963,7 @@ export const config = {
       night: { h: 768, key: "assets/images/village/iso/gags/gag_jongleur.webp", w: 768 },
       production: true,
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     looks_far: {
       anchor: [314.002, 534.999],
@@ -1987,7 +1987,7 @@ export const config = {
       night: { h: 768, key: "assets/images/village/iso/gags/gag_pompes.webp", w: 768 },
       production: true,
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     reads: {
       anchor: [384, 669.999],
@@ -2115,7 +2115,7 @@ export const config = {
       night: { h: 768, key: "assets/images/village/iso/gags/gag_chien_saucisses.webp", w: 768 },
       production: true,
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     donkey: {
       anchor: [384, 600],
@@ -2127,7 +2127,7 @@ export const config = {
       night: { h: 768, key: "assets/images/village/iso/gags/gag_ane_tetu.webp", w: 768 },
       production: true,
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     draws_water: {
       anchor: [496, 445],
@@ -2151,7 +2151,7 @@ export const config = {
       night: { h: 768, key: "assets/images/village/iso/gags/gag_ivrogne.webp", w: 768 },
       production: true,
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     fishes: {
       anchor: [470, 620],
@@ -2163,7 +2163,7 @@ export const config = {
       night: { h: 768, key: "assets/images/village/iso/gags/gag_pecheur.webp", w: 768 },
       production: true,
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     idle: {
       anchor: [384, 704],
@@ -2194,7 +2194,7 @@ export const config = {
       night: { h: 768, key: "assets/images/village/iso/gags/gag_jongleur.webp", w: 768 },
       production: true,
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     looks_far: {
       anchor: [314.002, 534.999],
@@ -2218,7 +2218,7 @@ export const config = {
       night: { h: 768, key: "assets/images/village/iso/gags/gag_pompes.webp", w: 768 },
       production: true,
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     reads: {
       anchor: [384, 669.999],
@@ -2354,7 +2354,7 @@ export const config = {
       night: { h: 768, key: "assets/images/village/iso/gags/gag_chien_saucisses.webp", w: 768 },
       production: true,
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     donkey: {
       anchor: [384, 600],
@@ -2366,7 +2366,7 @@ export const config = {
       night: { h: 768, key: "assets/images/village/iso/gags/gag_ane_tetu.webp", w: 768 },
       production: true,
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     draws_water: {
       anchor: [496, 445],
@@ -2390,7 +2390,7 @@ export const config = {
       night: { h: 768, key: "assets/images/village/iso/gags/gag_ivrogne.webp", w: 768 },
       production: true,
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     fishes: {
       anchor: [470, 620],
@@ -2402,7 +2402,7 @@ export const config = {
       night: { h: 768, key: "assets/images/village/iso/gags/gag_pecheur.webp", w: 768 },
       production: true,
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     idle: {
       anchor: [384, 704],
@@ -2433,7 +2433,7 @@ export const config = {
       night: { h: 768, key: "assets/images/village/iso/gags/gag_jongleur.webp", w: 768 },
       production: true,
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     looks_far: {
       anchor: [314.002, 534.999],
@@ -2457,7 +2457,7 @@ export const config = {
       night: { h: 768, key: "assets/images/village/iso/gags/gag_pompes.webp", w: 768 },
       production: true,
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     reads: {
       anchor: [384, 669.999],
@@ -2593,7 +2593,7 @@ export const config = {
       night: { h: 768, key: "assets/images/village/iso/gags/gag_chien_saucisses.webp", w: 768 },
       production: true,
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     donkey: {
       anchor: [384, 600],
@@ -2605,7 +2605,7 @@ export const config = {
       night: { h: 768, key: "assets/images/village/iso/gags/gag_ane_tetu.webp", w: 768 },
       production: true,
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     draws_water: {
       anchor: [496, 445],
@@ -2629,7 +2629,7 @@ export const config = {
       night: { h: 768, key: "assets/images/village/iso/gags/gag_ivrogne.webp", w: 768 },
       production: true,
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     fishes: {
       anchor: [470, 620],
@@ -2641,7 +2641,7 @@ export const config = {
       night: { h: 768, key: "assets/images/village/iso/gags/gag_pecheur.webp", w: 768 },
       production: true,
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     idle: {
       anchor: [384, 736],
@@ -2668,7 +2668,7 @@ export const config = {
       night: { h: 768, key: "assets/images/village/iso/gags/gag_jongleur.webp", w: 768 },
       production: true,
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     looks_far: {
       anchor: [314.002, 534.999],
@@ -2692,7 +2692,7 @@ export const config = {
       night: { h: 768, key: "assets/images/village/iso/gags/gag_pompes.webp", w: 768 },
       production: true,
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     reads: {
       anchor: [384, 669.999],
@@ -2820,7 +2820,7 @@ export const config = {
       night: { h: 768, key: "assets/images/village/iso/gags/gag_chien_saucisses.webp", w: 768 },
       production: true,
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     donkey: {
       anchor: [384, 600],
@@ -2832,7 +2832,7 @@ export const config = {
       night: { h: 768, key: "assets/images/village/iso/gags/gag_ane_tetu.webp", w: 768 },
       production: true,
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     draws_water: {
       anchor: [496, 445],
@@ -2856,7 +2856,7 @@ export const config = {
       night: { h: 768, key: "assets/images/village/iso/gags/gag_ivrogne.webp", w: 768 },
       production: true,
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     fishes: {
       anchor: [470, 620],
@@ -2868,7 +2868,7 @@ export const config = {
       night: { h: 768, key: "assets/images/village/iso/gags/gag_pecheur.webp", w: 768 },
       production: true,
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     idle: {
       anchor: [384, 704],
@@ -2891,7 +2891,7 @@ export const config = {
       night: { h: 768, key: "assets/images/village/iso/gags/gag_jongleur.webp", w: 768 },
       production: true,
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     looks_far: {
       anchor: [314.002, 534.999],
@@ -2915,7 +2915,7 @@ export const config = {
       night: { h: 768, key: "assets/images/village/iso/gags/gag_pompes.webp", w: 768 },
       production: true,
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     reads: {
       anchor: [384, 669.999],
@@ -3035,7 +3035,7 @@ export const config = {
       night: { h: 768, key: "assets/images/village/iso/gags/gag_chien_saucisses.webp", w: 768 },
       production: true,
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     donkey: {
       anchor: [384, 600],
@@ -3047,7 +3047,7 @@ export const config = {
       night: { h: 768, key: "assets/images/village/iso/gags/gag_ane_tetu.webp", w: 768 },
       production: true,
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     draws_water: {
       anchor: [496, 445],
@@ -3071,7 +3071,7 @@ export const config = {
       night: { h: 768, key: "assets/images/village/iso/gags/gag_ivrogne.webp", w: 768 },
       production: true,
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     fishes: {
       anchor: [470, 620],
@@ -3083,7 +3083,7 @@ export const config = {
       night: { h: 768, key: "assets/images/village/iso/gags/gag_pecheur.webp", w: 768 },
       production: true,
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     idle: {
       anchor: [384, 704],
@@ -3106,7 +3106,7 @@ export const config = {
       night: { h: 768, key: "assets/images/village/iso/gags/gag_jongleur.webp", w: 768 },
       production: true,
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     looks_far: {
       anchor: [314.002, 534.999],
@@ -3130,7 +3130,7 @@ export const config = {
       night: { h: 768, key: "assets/images/village/iso/gags/gag_pompes.webp", w: 768 },
       production: true,
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     reads: {
       anchor: [384, 669.999],
@@ -3250,7 +3250,7 @@ export const config = {
       night: { h: 768, key: "assets/images/village/iso/gags/gag_chien_saucisses.webp", w: 768 },
       production: true,
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     donkey: {
       anchor: [384, 600],
@@ -3262,7 +3262,7 @@ export const config = {
       night: { h: 768, key: "assets/images/village/iso/gags/gag_ane_tetu.webp", w: 768 },
       production: true,
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     draws_water: {
       anchor: [496, 445],
@@ -3286,7 +3286,7 @@ export const config = {
       night: { h: 768, key: "assets/images/village/iso/gags/gag_ivrogne.webp", w: 768 },
       production: true,
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     fishes: {
       anchor: [470, 620],
@@ -3298,7 +3298,7 @@ export const config = {
       night: { h: 768, key: "assets/images/village/iso/gags/gag_pecheur.webp", w: 768 },
       production: true,
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     idle: {
       anchor: [384, 704],
@@ -3329,7 +3329,7 @@ export const config = {
       night: { h: 768, key: "assets/images/village/iso/gags/gag_jongleur.webp", w: 768 },
       production: true,
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     looks_far: {
       anchor: [314.002, 534.999],
@@ -3353,7 +3353,7 @@ export const config = {
       night: { h: 768, key: "assets/images/village/iso/gags/gag_pompes.webp", w: 768 },
       production: true,
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     reads: {
       anchor: [384, 669.999],
@@ -3489,7 +3489,7 @@ export const config = {
       night: { h: 768, key: "assets/images/village/iso/gags/gag_chien_saucisses.webp", w: 768 },
       production: true,
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     donkey: {
       anchor: [384, 600],
@@ -3501,7 +3501,7 @@ export const config = {
       night: { h: 768, key: "assets/images/village/iso/gags/gag_ane_tetu.webp", w: 768 },
       production: true,
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     draws_water: {
       anchor: [496, 445],
@@ -3525,7 +3525,7 @@ export const config = {
       night: { h: 768, key: "assets/images/village/iso/gags/gag_ivrogne.webp", w: 768 },
       production: true,
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     fishes: {
       anchor: [470, 620],
@@ -3537,7 +3537,7 @@ export const config = {
       night: { h: 768, key: "assets/images/village/iso/gags/gag_pecheur.webp", w: 768 },
       production: true,
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     idle: {
       anchor: [384, 704],
@@ -3564,7 +3564,7 @@ export const config = {
       night: { h: 768, key: "assets/images/village/iso/gags/gag_jongleur.webp", w: 768 },
       production: true,
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     looks_far: {
       anchor: [314.002, 534.999],
@@ -3588,7 +3588,7 @@ export const config = {
       night: { h: 768, key: "assets/images/village/iso/gags/gag_pompes.webp", w: 768 },
       production: true,
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     reads: {
       anchor: [384, 669.999],

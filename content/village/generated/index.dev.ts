@@ -109,7 +109,7 @@ const actorSheets = {
         w: 768,
       },
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     donkey: {
       anchor: [384, 600],
@@ -128,7 +128,7 @@ const actorSheets = {
         w: 768,
       },
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     draws_water: {
       anchor: [496, 445],
@@ -166,7 +166,7 @@ const actorSheets = {
         w: 768,
       },
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     fishes: {
       anchor: [470, 620],
@@ -185,7 +185,7 @@ const actorSheets = {
         w: 768,
       },
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     idle: {
       anchor: [384, 704],
@@ -222,7 +222,7 @@ const actorSheets = {
         w: 768,
       },
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     looks_far: {
       anchor: [314.002, 534.999],
@@ -260,7 +260,7 @@ const actorSheets = {
         w: 768,
       },
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     reads: {
       anchor: [384, 669.999],
@@ -450,7 +450,7 @@ const actorSheets = {
         w: 768,
       },
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     donkey: {
       anchor: [384, 600],
@@ -469,7 +469,7 @@ const actorSheets = {
         w: 768,
       },
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     draws_water: {
       anchor: [496, 445],
@@ -507,7 +507,7 @@ const actorSheets = {
         w: 768,
       },
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     fishes: {
       anchor: [470, 620],
@@ -526,7 +526,7 @@ const actorSheets = {
         w: 768,
       },
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     idle: {
       anchor: [384, 704],
@@ -563,7 +563,7 @@ const actorSheets = {
         w: 768,
       },
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     looks_far: {
       anchor: [314.002, 534.999],
@@ -601,7 +601,7 @@ const actorSheets = {
         w: 768,
       },
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     reads: {
       anchor: [384, 669.999],
@@ -791,7 +791,7 @@ const actorSheets = {
         w: 768,
       },
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     donkey: {
       anchor: [384, 600],
@@ -810,7 +810,7 @@ const actorSheets = {
         w: 768,
       },
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     draws_water: {
       anchor: [496, 445],
@@ -848,7 +848,7 @@ const actorSheets = {
         w: 768,
       },
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     fishes: {
       anchor: [470, 620],
@@ -867,7 +867,7 @@ const actorSheets = {
         w: 768,
       },
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     idle: {
       anchor: [384, 704],
@@ -904,7 +904,7 @@ const actorSheets = {
         w: 768,
       },
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     looks_far: {
       anchor: [314.002, 534.999],
@@ -942,7 +942,7 @@ const actorSheets = {
         w: 768,
       },
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     reads: {
       anchor: [384, 669.999],
@@ -1132,7 +1132,7 @@ const actorSheets = {
         w: 768,
       },
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     donkey: {
       anchor: [384, 600],
@@ -1151,7 +1151,7 @@ const actorSheets = {
         w: 768,
       },
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     draws_water: {
       anchor: [496, 445],
@@ -1189,7 +1189,7 @@ const actorSheets = {
         w: 768,
       },
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     fishes: {
       anchor: [470, 620],
@@ -1208,7 +1208,7 @@ const actorSheets = {
         w: 768,
       },
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     idle: {
       anchor: [384, 736],
@@ -1245,7 +1245,7 @@ const actorSheets = {
         w: 768,
       },
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     looks_far: {
       anchor: [314.002, 534.999],
@@ -1283,7 +1283,7 @@ const actorSheets = {
         w: 768,
       },
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     reads: {
       anchor: [384, 669.999],
@@ -1473,7 +1473,7 @@ const actorSheets = {
         w: 768,
       },
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     donkey: {
       anchor: [384, 600],
@@ -1492,7 +1492,7 @@ const actorSheets = {
         w: 768,
       },
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     draws_water: {
       anchor: [496, 445],
@@ -1530,7 +1530,7 @@ const actorSheets = {
         w: 768,
       },
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     fishes: {
       anchor: [470, 620],
@@ -1549,7 +1549,7 @@ const actorSheets = {
         w: 768,
       },
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     idle: {
       anchor: [384, 729],
@@ -1586,7 +1586,7 @@ const actorSheets = {
         w: 768,
       },
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     looks_far: {
       anchor: [314.002, 534.999],
@@ -1624,7 +1624,7 @@ const actorSheets = {
         w: 768,
       },
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     reads: {
       anchor: [384, 669.999],
@@ -1814,7 +1814,7 @@ const actorSheets = {
         w: 768,
       },
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     donkey: {
       anchor: [384, 600],
@@ -1833,7 +1833,7 @@ const actorSheets = {
         w: 768,
       },
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     draws_water: {
       anchor: [496, 445],
@@ -1871,7 +1871,7 @@ const actorSheets = {
         w: 768,
       },
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     fishes: {
       anchor: [470, 620],
@@ -1890,7 +1890,7 @@ const actorSheets = {
         w: 768,
       },
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     idle: {
       anchor: [384, 704],
@@ -1927,7 +1927,7 @@ const actorSheets = {
         w: 768,
       },
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     looks_far: {
       anchor: [314.002, 534.999],
@@ -1965,7 +1965,7 @@ const actorSheets = {
         w: 768,
       },
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     reads: {
       anchor: [384, 669.999],
@@ -2155,7 +2155,7 @@ const actorSheets = {
         w: 768,
       },
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     donkey: {
       anchor: [384, 600],
@@ -2174,7 +2174,7 @@ const actorSheets = {
         w: 768,
       },
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     draws_water: {
       anchor: [496, 445],
@@ -2212,7 +2212,7 @@ const actorSheets = {
         w: 768,
       },
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     fishes: {
       anchor: [470, 620],
@@ -2231,7 +2231,7 @@ const actorSheets = {
         w: 768,
       },
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     idle: {
       anchor: [384, 729],
@@ -2268,7 +2268,7 @@ const actorSheets = {
         w: 768,
       },
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     looks_far: {
       anchor: [314.002, 534.999],
@@ -2306,7 +2306,7 @@ const actorSheets = {
         w: 768,
       },
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     reads: {
       anchor: [384, 669.999],
@@ -2496,7 +2496,7 @@ const actorSheets = {
         w: 768,
       },
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     donkey: {
       anchor: [384, 600],
@@ -2515,7 +2515,7 @@ const actorSheets = {
         w: 768,
       },
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     draws_water: {
       anchor: [496, 445],
@@ -2553,7 +2553,7 @@ const actorSheets = {
         w: 768,
       },
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     fishes: {
       anchor: [470, 620],
@@ -2572,7 +2572,7 @@ const actorSheets = {
         w: 768,
       },
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     idle: {
       anchor: [384, 704],
@@ -2609,7 +2609,7 @@ const actorSheets = {
         w: 768,
       },
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     looks_far: {
       anchor: [314.002, 534.999],
@@ -2647,7 +2647,7 @@ const actorSheets = {
         w: 768,
       },
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     reads: {
       anchor: [384, 669.999],
@@ -2837,7 +2837,7 @@ const actorSheets = {
         w: 768,
       },
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     donkey: {
       anchor: [384, 600],
@@ -2856,7 +2856,7 @@ const actorSheets = {
         w: 768,
       },
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     draws_water: {
       anchor: [496, 445],
@@ -2894,7 +2894,7 @@ const actorSheets = {
         w: 768,
       },
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     fishes: {
       anchor: [470, 620],
@@ -2913,7 +2913,7 @@ const actorSheets = {
         w: 768,
       },
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     idle: {
       anchor: [384, 736],
@@ -2950,7 +2950,7 @@ const actorSheets = {
         w: 768,
       },
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     looks_far: {
       anchor: [314.002, 534.999],
@@ -2988,7 +2988,7 @@ const actorSheets = {
         w: 768,
       },
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     reads: {
       anchor: [384, 669.999],
@@ -3178,7 +3178,7 @@ const actorSheets = {
         w: 768,
       },
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     donkey: {
       anchor: [384, 600],
@@ -3197,7 +3197,7 @@ const actorSheets = {
         w: 768,
       },
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     draws_water: {
       anchor: [496, 445],
@@ -3235,7 +3235,7 @@ const actorSheets = {
         w: 768,
       },
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     fishes: {
       anchor: [470, 620],
@@ -3254,7 +3254,7 @@ const actorSheets = {
         w: 768,
       },
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     idle: {
       anchor: [384, 704],
@@ -3291,7 +3291,7 @@ const actorSheets = {
         w: 768,
       },
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     looks_far: {
       anchor: [314.002, 534.999],
@@ -3329,7 +3329,7 @@ const actorSheets = {
         w: 768,
       },
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     reads: {
       anchor: [384, 669.999],
@@ -3519,7 +3519,7 @@ const actorSheets = {
         w: 768,
       },
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     donkey: {
       anchor: [384, 600],
@@ -3538,7 +3538,7 @@ const actorSheets = {
         w: 768,
       },
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     draws_water: {
       anchor: [496, 445],
@@ -3576,7 +3576,7 @@ const actorSheets = {
         w: 768,
       },
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     fishes: {
       anchor: [470, 620],
@@ -3595,7 +3595,7 @@ const actorSheets = {
         w: 768,
       },
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     idle: {
       anchor: [384, 704],
@@ -3632,7 +3632,7 @@ const actorSheets = {
         w: 768,
       },
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     looks_far: {
       anchor: [314.002, 534.999],
@@ -3670,7 +3670,7 @@ const actorSheets = {
         w: 768,
       },
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     reads: {
       anchor: [384, 669.999],
@@ -3860,7 +3860,7 @@ const actorSheets = {
         w: 768,
       },
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     donkey: {
       anchor: [384, 600],
@@ -3879,7 +3879,7 @@ const actorSheets = {
         w: 768,
       },
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     draws_water: {
       anchor: [496, 445],
@@ -3917,7 +3917,7 @@ const actorSheets = {
         w: 768,
       },
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     fishes: {
       anchor: [470, 620],
@@ -3936,7 +3936,7 @@ const actorSheets = {
         w: 768,
       },
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     idle: {
       anchor: [384, 736],
@@ -3973,7 +3973,7 @@ const actorSheets = {
         w: 768,
       },
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     looks_far: {
       anchor: [314.002, 534.999],
@@ -4011,7 +4011,7 @@ const actorSheets = {
         w: 768,
       },
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     reads: {
       anchor: [384, 669.999],
@@ -4201,7 +4201,7 @@ const actorSheets = {
         w: 768,
       },
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     donkey: {
       anchor: [384, 600],
@@ -4220,7 +4220,7 @@ const actorSheets = {
         w: 768,
       },
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     draws_water: {
       anchor: [496, 445],
@@ -4258,7 +4258,7 @@ const actorSheets = {
         w: 768,
       },
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     fishes: {
       anchor: [470, 620],
@@ -4277,7 +4277,7 @@ const actorSheets = {
         w: 768,
       },
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     idle: {
       anchor: [384, 704],
@@ -4314,7 +4314,7 @@ const actorSheets = {
         w: 768,
       },
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     looks_far: {
       anchor: [314.002, 534.999],
@@ -4352,7 +4352,7 @@ const actorSheets = {
         w: 768,
       },
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     reads: {
       anchor: [384, 669.999],
@@ -4542,7 +4542,7 @@ const actorSheets = {
         w: 768,
       },
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     donkey: {
       anchor: [384, 600],
@@ -4561,7 +4561,7 @@ const actorSheets = {
         w: 768,
       },
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     draws_water: {
       anchor: [496, 445],
@@ -4599,7 +4599,7 @@ const actorSheets = {
         w: 768,
       },
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     fishes: {
       anchor: [470, 620],
@@ -4618,7 +4618,7 @@ const actorSheets = {
         w: 768,
       },
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     idle: {
       anchor: [384, 704],
@@ -4655,7 +4655,7 @@ const actorSheets = {
         w: 768,
       },
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     looks_far: {
       anchor: [314.002, 534.999],
@@ -4693,7 +4693,7 @@ const actorSheets = {
         w: 768,
       },
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     reads: {
       anchor: [384, 669.999],
@@ -4883,7 +4883,7 @@ const actorSheets = {
         w: 768,
       },
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     donkey: {
       anchor: [384, 600],
@@ -4902,7 +4902,7 @@ const actorSheets = {
         w: 768,
       },
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     draws_water: {
       anchor: [496, 445],
@@ -4940,7 +4940,7 @@ const actorSheets = {
         w: 768,
       },
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     fishes: {
       anchor: [470, 620],
@@ -4959,7 +4959,7 @@ const actorSheets = {
         w: 768,
       },
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     idle: {
       anchor: [384, 704],
@@ -4996,7 +4996,7 @@ const actorSheets = {
         w: 768,
       },
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     looks_far: {
       anchor: [314.002, 534.999],
@@ -5034,7 +5034,7 @@ const actorSheets = {
         w: 768,
       },
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     reads: {
       anchor: [384, 669.999],
@@ -5224,7 +5224,7 @@ const actorSheets = {
         w: 768,
       },
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     donkey: {
       anchor: [384, 600],
@@ -5243,7 +5243,7 @@ const actorSheets = {
         w: 768,
       },
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     draws_water: {
       anchor: [496, 445],
@@ -5281,7 +5281,7 @@ const actorSheets = {
         w: 768,
       },
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     fishes: {
       anchor: [470, 620],
@@ -5300,7 +5300,7 @@ const actorSheets = {
         w: 768,
       },
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     idle: {
       anchor: [384, 704],
@@ -5337,7 +5337,7 @@ const actorSheets = {
         w: 768,
       },
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     looks_far: {
       anchor: [314.002, 534.999],
@@ -5375,7 +5375,7 @@ const actorSheets = {
         w: 768,
       },
       rows: 1,
-      scale: 0.625,
+      scale: 0.75,
     },
     reads: {
       anchor: [384, 669.999],

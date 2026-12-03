@@ -1,6 +1,6 @@
 import type { BuildingData } from "@/components/village/buildingData";
+import { PEINTS } from "@/components/village/paintedBuildings";
 import type { BuildingCode } from "@/db/schema";
-import { PEINTS } from "./peints";
 
 /**
  * The buildings that go through the engine. The data comes from `PEINTS[code].donnees`, built from

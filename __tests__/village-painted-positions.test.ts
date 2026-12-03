@@ -1,6 +1,6 @@
 // The positions of the 21 painted buildings (content/village/buildings/<code>/hand.json): what a pass over the paintings fixes.
 
-import { PEINTURES } from "@/components/village/iso/peints";
+import { PEINTURES } from "@/components/village/paintedBuildings";
 import type { BuildingCode } from "@/db/schema";
 
 type Point = readonly [number, number];

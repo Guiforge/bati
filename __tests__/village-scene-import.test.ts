@@ -9,6 +9,6 @@ test("VillageScene imports with the shipped content", () => {
 });
 
 test("every painted building converts, the windmill included", () => {
-  const { PEINTURES } = require("@/components/village/iso/peints");
+  const { PEINTURES } = require("@/components/village/paintedBuildings");
   expect(PEINTURES.windmill?.donnees).toBeDefined();
 });

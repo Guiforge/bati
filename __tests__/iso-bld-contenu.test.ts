@@ -4,7 +4,7 @@
 // retired per-building suites made, plus the exact link to the generated index and masks.json.
 import { etatBatiment } from "@/components/village/iso/batiment";
 import { DONNEES_BLD } from "@/components/village/iso/donneesBld";
-import { PEINTS, PEINTURES } from "@/components/village/iso/peints";
+import { PEINTS, PEINTURES } from "@/components/village/paintedBuildings";
 import { opaque } from "@/components/village/spriteMask";
 import { buildingCeiling } from "@/constants/buildingLevels";
 import { BLD_PEINTS } from "@/constants/isoPoc";

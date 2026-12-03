@@ -1,9 +1,8 @@
 import { Image } from "expo-image";
 import { View } from "react-native";
-
+import { peintDe } from "@/components/village/paintedBuildings";
 import type { VisualStage } from "@/constants/buildingStages";
 import type { BuildingCode } from "@/db/schema";
-import { peintDe } from "./iso/peints";
 
 /** Was 72 as G8L-70's silhouette. */
 const TAILLE = 84;

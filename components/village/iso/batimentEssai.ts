@@ -1,4 +1,4 @@
-import type { BuildingData } from "./buildingData";
+import type { BuildingData } from "@/components/village/buildingData";
 
 // The engine's test building: the windmill's code and its existing stages, no new art. Every
 // sprite is null, so the engine draws placeholders. Ranks follow the ten-rank ladder of

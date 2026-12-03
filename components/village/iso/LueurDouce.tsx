@@ -3,7 +3,7 @@
 
 import { useId } from "react";
 import Svg, { Circle, Defs, RadialGradient, Stop } from "react-native-svg";
-import type { LightAnchor, Point } from "@/components/village/iso/buildingData";
+import type { LightAnchor, Point } from "@/components/village/buildingData";
 import { rawColors } from "@/constants/rawColors";
 
 /** A warm radial pool centred on a map point: isoLueur at 45 % in the heart, 0 % at the rim. */

@@ -3,8 +3,8 @@
 // content/village/buildings/<id>/masks.json and the generated index (building.json parsed, hand.json over the export's points). A building whose flag (constants/isoPoc.ts BLD_PEINTS) is off is not
 // listed here, so every reader sees the map of today.
 
+import type { BuildingData } from "@/components/village/buildingData";
 import { art, buildingOf } from "@/components/village/engine/content";
-import type { BuildingData } from "@/components/village/iso/buildingData";
 import { donneesDepuisContenu } from "@/components/village/iso/donneesContenu";
 import type { Masque } from "@/components/village/spriteMask";
 import type { VisualStage } from "@/constants/buildingStages";

@@ -17,7 +17,7 @@ import {
   type NightSprite,
   type Point,
   type Teaser,
-} from "@/components/village/iso/buildingData";
+} from "@/components/village/buildingData";
 import { buildingStageFor, type StageRule, type VisualStage } from "@/constants/buildingStages";
 
 export type { Marque };

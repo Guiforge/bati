@@ -8,7 +8,7 @@ import type {
   BuildingData,
   LightAnchor,
   Point,
-} from "@/components/village/iso/buildingData";
+} from "@/components/village/buildingData";
 import type { BuildingCode } from "@/db/schema";
 
 type Gate = { rank: number; base?: number };

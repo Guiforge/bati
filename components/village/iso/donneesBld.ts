@@ -1,4 +1,4 @@
-import type { BuildingData } from "@/components/village/iso/buildingData";
+import type { BuildingData } from "@/components/village/buildingData";
 import type { BuildingCode } from "@/db/schema";
 import { PEINTS } from "./peints";
 

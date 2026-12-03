@@ -6,7 +6,7 @@
 // marker, from the base rank claimed beside it (`claimableBases`). All of it is behind
 // `MONTEE_PAR_RANG`, which rides with the engine flag: off in every published build.
 
-import { rangsDeBase } from "@/components/village/iso/buildingData";
+import { rangsDeBase } from "@/components/village/buildingData";
 import { BATIMENT_MOTEUR } from "@/constants/isoPoc";
 import type { BuildingCode } from "@/db/schema";
 import {

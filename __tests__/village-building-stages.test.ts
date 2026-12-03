@@ -1,9 +1,5 @@
 import assert from "node:assert/strict";
-import {
-  type BuildingData,
-  gagBeatAt,
-  gagIsOneAtATime,
-} from "@/components/village/iso/buildingData";
+import { type BuildingData, gagBeatAt, gagIsOneAtATime } from "@/components/village/buildingData";
 import { PEINTURES } from "@/components/village/iso/peints";
 import { buildingCeiling, buildingStage } from "@/constants/buildingLevels";
 import {

@@ -37,6 +37,7 @@ import { getTokens, Sheet, Text, Theme, XStack, YStack } from "tamagui";
 import { Skeleton } from "@/components/common/Skeleton";
 import { bubbleModel } from "@/components/village/bubbleModel";
 import { DATE_OPTIONS, type Extra, loadExtra } from "@/components/village/detailExtra";
+import { useMouvementReduit } from "@/components/village/engine/runtime/freeze";
 import { Portrait } from "@/components/village/Portrait";
 import { feedsLine, nameOf } from "@/components/village/rows";
 import { BuildingFacts } from "@/components/village/VillageDetailSheet";
@@ -64,7 +65,6 @@ import {
   type Placement,
   QUEUE_BULLE,
 } from "./bulle";
-import { useMouvementReduit } from "./fige";
 import { LueurDouce } from "./LueurDouce";
 import { Marteau } from "./Marteau";
 

@@ -50,12 +50,12 @@ import {
   VillagerBubble,
 } from "@/components/village/engine/bubble/VillagerBubble";
 import { captionLengths } from "@/components/village/engine/runtime/captions";
+import { FigeContext } from "@/components/village/engine/runtime/freeze";
 import { ClaimedBasesContext } from "@/components/village/engine/runtime/useScene";
 import { ReducedMotionContext } from "@/components/village/engine/runtime/villageRuntime";
 import type { VillageMap } from "@/components/village/engine/VillageMap";
 import { forceEnDev, useAmbianceDev } from "@/components/village/iso/ambianceDev";
 import { hauteurMaxPanneau, mesurerFenetre } from "@/components/village/iso/bulle";
-import { FigeContext } from "@/components/village/iso/fige";
 import { amorce } from "@/components/village/iso/montee";
 import { groupFamilies } from "@/components/village/rows";
 import { BEST_MAX, rememberShownBest, shownBest, trainingOf } from "@/components/village/training";

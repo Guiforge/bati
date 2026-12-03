@@ -77,7 +77,7 @@ export function cloudShadowEntities(
 
 /** The mist of a misty day (fix5, behaviour/mood.ts): pale stretched patches, dp, at `opacity`, drawn and drifted by the
  * cloud layer's one wrapper, so they add no animated host. */
-export const MIST = { w: 300, h: 80, opacity: 0.2, onStream: 2, onFields: 1 } as const;
+export const MIST = { w: 380, h: 100, opacity: 0.3, onStream: 2, onFields: 1 } as const;
 
 /** A mist patch among the cloud layer's entities. */
 export const isMist = (e: Pick<Entity, "configId">) => e.configId.startsWith("mist_");

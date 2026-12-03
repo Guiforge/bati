@@ -206,16 +206,19 @@ describe("the generated module of the forge", () => {
     }
   });
 
+  // a085f6efc drew the forge at 1.15 (1.25 before): its smaller solid painting samples a smaller hull (baked 61af3e4f7)
   test("the solid stage is pinned as a literal, not recomputed", () => {
     expect(shadowsOf("forge").solid).toEqual({
-      path: "M79.84,250L79.84,254L123.84,276L159.84,258L159.84,246L123.84,228Z",
+      path: "M91.84,244L83.84,252L83.84,256L123.84,276L155.84,260L159.84,254L155.84,244L123.84,228Z",
       polygons: [
         [
-          [79.84, 250],
-          [79.84, 254],
+          [91.84, 244],
+          [83.84, 252],
+          [83.84, 256],
           [123.84, 276],
-          [159.84, 258],
-          [159.84, 246],
+          [155.84, 260],
+          [159.84, 254],
+          [155.84, 244],
           [123.84, 228],
         ],
       ],

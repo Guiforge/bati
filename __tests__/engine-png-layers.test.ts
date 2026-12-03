@@ -603,7 +603,8 @@ describe("partRefs reads the scene's box (R-22)", () => {
     const e = well();
     const boxes = e.slot.filter((s) => s.part !== "body").map((s) => s.box);
     // G8L-26: x -216.906 -> -72.906, y 251.938 -> 203.938, the well moved to 8,9
-    expect(boxes).toEqual([{ x: -72.906, y: 203.938, w: 23.438, h: 13.75 }]);
+    // a085f6efc drew the well at 1.125 (1.25 before) and f46409f5d moved its gag slot inboard
+    expect(boxes).toEqual([{ x: -61.687, y: 203.39, w: 21.094, h: 12.375 }]);
     expect(partRefs(e, "day", content).map((r) => r.box)).toEqual(boxes);
   });
 

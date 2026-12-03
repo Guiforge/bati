@@ -137,25 +137,26 @@ describe("gag and teaser (real forge content)", () => {
     expect(teaser(10)).toEqual([]);
   });
 
+  // a085f6efc drew the forge at 1.15 (1.25 before): every part box below scales with it
   test("the gag is the last beat reached, none before the first", () => {
     expect(slotOf("forge", 1)).toEqual([{ part: "body", visual: "rough" }]);
     expect(frontOf(slotOf("forge", 5))).toEqual([
       {
         part: "front",
         visual: "elements/gag_4",
-        box: { x: 122.656, y: 262.25, w: 23.438, h: 15 },
+        box: { x: 122.444, y: 263.35, w: 21.563, h: 13.8 },
       },
     ]);
     expect(frontOf(slotOf("forge", 6))).toEqual([
       {
         part: "front",
         visual: "elements/teaser_r6_iron_and_dark_stone",
-        box: { x: 149.219, y: 243.188, w: 26.563, h: 18.75 },
+        box: { x: 146.881, y: 245.813, w: 24.438, h: 17.25 },
       },
       {
         part: "front",
         visual: "elements/gag_6",
-        box: { x: 122.656, y: 254.438, w: 23.438, h: 22.813 },
+        box: { x: 122.444, y: 256.162, w: 21.563, h: 20.988 },
       },
     ]);
   });
@@ -166,12 +167,12 @@ describe("gag and teaser (real forge content)", () => {
       {
         part: "front",
         visual: "elements/teaser_r4_chimney_base",
-        box: { x: 149.219, y: 242.25, w: 26.563, h: 19.688 },
+        box: { x: 146.881, y: 244.95, w: 24.438, h: 18.113 },
       },
       {
         part: "front",
         visual: "elements/gag_4",
-        box: { x: 122.656, y: 260.844, w: 23.438, h: 15 },
+        box: { x: 122.444, y: 262.056, w: 21.563, h: 13.8 },
       },
     ]);
     // rank 5 reaches the teaser's until: gone.
@@ -448,15 +449,16 @@ describe("slot part boxes", () => {
       .flat()
       .filter((e) => e.kind === "building");
 
-  test("level 1 day: the well's gag_1 stands at {x: -72.906, y: 203.938, w: 23.438, h: 13.75}", () => {
+  test("level 1 day: the well's gag_1 stands at {x: -61.687, y: 203.39, w: 21.094, h: 12.375}", () => {
     const well = buildingsOf(sceneOf(1, "day")).find((e) => e.id === "building:well");
     assert(well);
     // G8L-26: pose x -238 -> -94, y 104.594 -> 56.594, box x -216.906 -> -72.906, y 251.938 -> 203.938, well moved to 8,9
     // pose {x: -94, y: 56.594, w: 140}, body 896 wide: k = 0.15625, gag_1 150 x 88, gagSlot [210, 1031]
-    expect(well.pose).toEqual({ x: -94, y: 56.594, w: 140, h: 182.031 });
+    // a085f6efc drew the well at 1.125 (1.25 before), f46409f5d moved its gag slot to [255, 1010]
+    expect(well.pose).toEqual({ x: -87, y: 73.734, w: 126, h: 163.828 });
     expect(well.slot.map((s) => [s.part, s.visual, s.box])).toEqual([
       ["body", "rough", undefined],
-      ["front", "elements/gag_1", { x: -72.906, y: 203.938, w: 23.438, h: 13.75 }],
+      ["front", "elements/gag_1", { x: -61.687, y: 203.39, w: 21.094, h: 12.375 }],
     ]);
   });
 

@@ -8,7 +8,7 @@ import { decodePng } from "@/tools/engine/diff";
 import { renderInstalled } from "@/tools/engine/png/index";
 import { APP_BAND, PHONE_AREA } from "@/tools/engine/png/resolve";
 import { run } from "@/tools/engine/run";
-import { sceneOf } from "@/tools/engine/scene-cmd";
+import { maxBases, sceneOf } from "@/tools/engine/scene-cmd";
 
 // Bakes and decodes PNGs, which CI runs once the render libraries are installed.
 jest.setTimeout(60_000);
@@ -44,7 +44,8 @@ describe("png --view app", () => {
   });
 
   withRender.each([1, 6, 12])("level %i: the canvas is the cover of the banded frame", (n) => {
-    const scene = sceneOf({ n, light: "day", quality: "standard", day: 1 });
+    // the png CLI draws a max hero's claimed bases (run.ts claimedBases, 50b1e1f2d), so the frame is that scene's
+    const scene = sceneOf({ n, light: "day", quality: "standard", day: 1, bases: maxBases(n) });
     const frame = frameScene(openingBox(scene), PHONE_AREA, mapMeta.zoom, APP_BAND);
     const cover = coverOf(frame, PHONE_AREA, scene.bounds);
     const r = run([

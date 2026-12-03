@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 // donneesDepuisContenu on the real content: the legacy constants/buildings data, rebuilt from
 // the generated entry + hand.json. The expected literals are the legacy dump.
 
-import { donneesDepuisContenu } from "@/components/village/iso/donneesContenu";
+import { donneesDepuisContenu } from "@/components/village/buildingDataFromContent";
 import campfireBuilding from "@/content/village/buildings/campfire/building.json";
 import campfireHand from "@/content/village/buildings/campfire/hand.json";
 import campfireMasks from "@/content/village/buildings/campfire/masks.json";

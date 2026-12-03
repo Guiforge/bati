@@ -57,8 +57,8 @@
   },
   "devDependencies": {
     "@babel/parser": "^8.1.0",
-    "@biomejs/biome": "^2.6.4",
-    "@j178/prek": "^0.5.9",
+    "@biomejs/biome": "^2.6.9",
+    "@j178/prek": "^0.5.12",
     "@react-native/jest-preset": "^0.88.1",
     "@testing-library/react-native": "^14.1.0",
     "@types/better-sqlite3": "^9.6.0",
@@ -71,10 +71,10 @@
     "better-sqlite3": "^13.0.3",
     "drizzle-kit": "^0.31.11",
     "expo-dev-client": "~58.0.22",
-    "fast-check": "^4.10.2",
+    "fast-check": "^4.11.0",
     "jest": "30.5.2",
     "jest-expo": "~58.0.16",
-    "knip": "^6.44.1",
+    "knip": "^6.48.0",
     "typescript": "~7.0.2"
   },
   "jest": {

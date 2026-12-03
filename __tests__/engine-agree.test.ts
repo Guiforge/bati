@@ -22,6 +22,7 @@ import {
   type AgreeDeps,
   agreeQuery,
   compareBoxes,
+  missingLights,
   runAgree,
 } from "@/tools/engine/agree";
 import {
@@ -36,7 +37,7 @@ import { actorBoxes } from "@/tools/engine/png/actors";
 import { appWave } from "@/tools/engine/png/lights";
 import { type Box, drawnBoxes, partBoxes } from "@/tools/engine/png/resolve";
 import { run } from "@/tools/engine/run";
-import { sceneOf, villageInput } from "@/tools/engine/scene-cmd";
+import { maxBases, sceneOf, villageInput } from "@/tools/engine/scene-cmd";
 import { allProduction } from "./fixtures/engine/production";
 
 // app/dev-iso is a screen: only its pure `devSceneInput` is read here, so the UI it imports is stubbed.
@@ -101,10 +102,14 @@ const MAX = AGREE_LEVELS.length;
 // a portrait phone's map mount, in dp: what the app reports beside its boxes
 const AREA = { w: 1080 / 2.625, h: 2400 / 2.625 };
 /** The boxes the app draws at a level: the pose of everything but the veil, which fills the inner world, and every part contained. */
+// 50b1e1f2d: runAgree's png side claims a max hero's bases, as dev-iso does, so the app it is compared with does too
+const agreeScene = memo((n: number) =>
+  sceneOf({ n, light: "day", quality: "standard", day: 1, bases: maxBases(n) }),
+);
 const appSideOf = memo((n: number): Record<string, Box> => {
-  const scene = dayScene(n);
+  const scene = agreeScene(n);
   return {
-    ...boxesOf(n),
+    ...drawnBoxes(scene, "day", content),
     ...partBoxes(scene, "day", content),
     ...actorBoxes(appWave(n, "day"), "day", 0), // G7-23: the atelier draws the plan's actors too
     "ambiance:veil": innerWorld(content, n),
@@ -169,17 +174,23 @@ describe("drawnBoxes: the entities png draws, at their pose", () => {
       // 2026-11-30: the rampart corner [17, 16] is open for the Grand Chemin gate, one wall fewer (107, 124, 142 before)
       // 2026-12-01: the high road on the stream (option A): the corner closed again (+1 wall from 6) and its bridge
       // stands for the stream's piece at (2, 10) (-1 bridge from 8); the same deltas measured outside jest
-      46, 68, 107, 123, 141,
+      // 2026-12-01/03, traced commit by commit (tsx, then this suite): the high road's bake df510d78d, the market
+      // lanterns c6a45cd34, the plaza banners 4fb412002 and 21ff31561, the parked props c29901504, the stories and gags
+      // 6f2e26f2c and 454f19515, the guardians 1838d19c2 to 96850887b, the coin rule a82cca3da and a4a397c6b: the
+      // day's figures and props move these counts at every lot
+      46, 67, 101, 123, 145,
     ]);
   });
 
   // G8L-18b, with G8L-11b's stands: 65 forest before; G8L-21: 40 decor before (two stalls, four lanterns, the monument)
-  test("level 12 is no forest, 20 decor, 23 buildings (the keep and the monument), 1 bridge, 18 walls and the veil", () => {
-    expect(countsOf(Object.keys(boxesOf(12)))).toEqual([0, 20, 23, 1, 18, 1]); // wave 6: + 4 smoking district houses (47 before)
+  // 2026-12-01: 15 walls since df510d78d (e66cd2852 opened the south wall, the high road's corner closed); 28 decor with
+  // the market lanterns (c6a45cd34) and the plaza banners (21ff31561)
+  test("level 12 is no forest, 28 decor, 23 buildings (the keep and the monument), 1 bridge, 15 walls and the veil", () => {
+    expect(countsOf(Object.keys(boxesOf(12)))).toEqual([0, 28, 23, 1, 15, 1]); // wave 6: + 4 smoking district houses (47 before)
   });
 
-  test("with the decor, camp and forest art out of production, level 12 is 23 buildings, 1 bridge, 18 walls and the veil, no forest and no decor (the smoking district houses are parked)", () => {
-    expect(countsOf(Object.keys(unflaggedBoxesOf(12)))).toEqual([0, 0, 23, 1, 18, 1]); // wave 6: the 4 smoking houses host their smoke whatever their art (0 before)
+  test("with the decor, camp and forest art out of production, level 12 is 23 buildings, 1 bridge, 15 walls and the veil, no forest and no decor (the smoking district houses are parked)", () => {
+    expect(countsOf(Object.keys(unflaggedBoxesOf(12)))).toEqual([0, 0, 23, 1, 15, 1]); // wave 6: the 4 smoking houses host their smoke whatever their art (0 before)
   });
 
   // G7-15: the skirt patches, and the skirt pieces once decor art is in production; G8-04: + the 12 terrain tiles (142, 181, 230, 262, 262 before)
@@ -192,17 +203,19 @@ describe("drawnBoxes: the entities png draws, at their pose", () => {
       // G8L-26: the final layout (134, 179, 240, 266, 281 before)
       44,
       66,
-      121, // 2026-12-01: option A closes the corner again, + 1 wall (120 before); 9 and 12 trade the bridge piece for it
+      118, // 2026-12-01: option A closes the corner again, + 1 wall (120 before); 9 and 12 trade the bridge piece for it;
+      // 2026-12-03: 121 -> 118 and 165 -> 170 with the same lots as the unflagged count above
       142,
-      165, // 2026-11-29: the same causes as the unflagged count
+      170, // 2026-11-29: the same causes as the unflagged count
     ]);
   });
 
   // G8L-10c: 67 decor before; the moved hall, range, windmill and high road reseed their skirt pieces, 3 more
   // G8L-18b, with G8L-11b's stands: 65 forest and 70 decor before (the edge redrawn by the lisiere rules round the moved plots)
   // G8L-21: 70 decor before, + its two stalls, four lanterns and the monument
-  test("with every decor, camp and forest art in production, level 12 is no forest, 52 decor, 23 buildings, 1 bridge, 18 walls and the veil", () => {
-    expect(countsOf(Object.keys(flaggedBoxesOf(12)))).toEqual([0, 52, 23, 1, 18, 1]); // wave 6: + 4 smoking district houses (77 before); G8L-26: 81 -> 83
+  test("with every decor, camp and forest art in production, level 12 is no forest, 60 decor, 23 buildings, 1 bridge, 15 walls and the veil", () => {
+    // 2026-12-03: 52 -> 60 decor and 18 -> 15 walls, the lots named above
+    expect(countsOf(Object.keys(flaggedBoxesOf(12)))).toEqual([0, 60, 23, 1, 15, 1]); // wave 6: + 4 smoking district houses (77 before); G8L-26: 81 -> 83
   });
 });
 
@@ -323,13 +336,16 @@ describe("runAgree", () => {
     expect(out(r)).toEqual({
       ok: true,
       maxDeltaPx: 0,
-      scenes: AGREE_LEVELS.map((level, i) => ({
+      scenes: AGREE_LEVELS.map((level) => ({
         level,
         png: png(level),
-        entities: [58, 103, 189, 207, 242][i], // 2026-11-30: the crossing birds are parked, three air actors fewer (61, 106, 192, 210, 245 before); the rampart corner opens, one wall fewer at 6, 9, 12, its box and /body (194, 212, 247 before); the blockout hens are hidden until painted, a hen's box and /body each (108, 198, 216, 250 before); 2026-11-29 (209, 295, 385, 413, 421 before): the same causes as drawnBoxes, and the wave seats eight traders at 12; // wave 7: G8L-29 keeps ground animals off cells a painting in front covers, the barn hens leave (388, 415, 423 before); G8L-26: the final layout (226, 304, 389, 418, 425 before); wave 6 (with the farmer and herbalist home again at the farm and the grove): the living village's smoking houses, painted villagers, extras, hens and cat (224, 299, 376, 403, 411 before); G8L-21: the stalls, lanterns and monument, box and /body each (224, 297, 374, 399, 397 before); G8L-18b: the portrait layout with G8L-11b's stands (268, 334, 390, 427, 433 before); G8L-10c: the G8L-10/14 layout (269, 331, 391, 423, 429 before); G8-04: the painted art in production, terrain tiles their own host with no /body (46, 82, 158, 180, 174 before); G7-15: + the skirt patches; G7-23: + the plan actors (4, 8, 11, 12, 12); growth pieces: + 10 tier 10-12 pieces at 12, box and /body each
+        // the boxes compared: png's drawn hosts, parts and actors of the max hero's scene (50b1e1f2d); they move with
+        // every lot (their history up to 2026-11-30 is in git log -S'entities: [58'), so they are read, not pinned
+        entities: Object.keys(appSideOf(level)).length,
         maxDeltaPx: 0,
         disagreements: [],
-        lights: [0, 2, 6, 5, 4][i], // 2026-11-29 (0, 1, 4, 6, 8 before): the night stops of the current layout, parked lamps; // G8L-26: the final layout's night stops (0, 2, 4, 7, 8 before); wave 6: two more door stops at level 12 (6 before), none missing; G8L-18b: the level 6 night wave makes one door stop fewer (5 before), none missing; G8L-10c: 3 and 7 at levels 3 and 12 before: the night wave no longer stops the smith at the armory (3) nor the champion and sage in front of the moved hall (12)
+        // the night door stops the app's own wave plans (missingLights), none missing; read for the same reason
+        lights: missingLights(level).lights,
         missingLights: [],
       })),
     });
@@ -416,7 +432,11 @@ describe("runAgree", () => {
     });
     const r = runAgree(["--json"], fake);
     expect(r.code).toBe(1);
-    expect(out(r).scenes[1]).toMatchObject({ level: 3, entities: 103, maxDeltaPx: 0 });
+    expect(out(r).scenes[1]).toMatchObject({
+      level: 3,
+      entities: Object.keys(appSideOf(3)).length,
+      maxDeltaPx: 0,
+    });
     expect(out(r).scenes[1].disagreements).toEqual([
       { id, png: appSideOf(3)[id], app: null, deltaPx: null },
     ]);

@@ -158,7 +158,8 @@ const PINNED_RECTS: Record<number, unknown[]> = {
     ["ground:2", { x: 42, y: -71, w: 284, h: 182 }],
     ["ground:4", { x: -430, y: 110, w: 133, h: 164 }],
     ["ground:5", { x: -298, y: 110, w: 341, h: 300 }],
-    ["ground:6", { x: 42, y: 110, w: 308, h: 300 }],
+    // 846e8aab1, the bake of the Dec 1 moves (armory, watchtower, dragon lair, observatory, arena), widens it 308 -> 341
+    ["ground:6", { x: 42, y: 110, w: 341, h: 300 }],
   ],
   4: [
     ["ground:0", { x: -374, y: -110, w: 77, h: 221 }],

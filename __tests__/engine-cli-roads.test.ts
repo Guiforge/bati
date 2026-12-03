@@ -160,7 +160,8 @@ describe("unreachableOf", () => {
 describe("doorTargets", () => {
   test("a door with a footpath targets its end, a closed cell included", () => {
     const r = report("6");
-    expect(r.footpaths[0]).toEqual({ id: "archery_range", door: [5, 6], to: [4, 6] });
+    // d37dec605 moved the archery range one cell east: its door is at [6, 6]
+    expect(r.footpaths[0]).toEqual({ id: "archery_range", door: [6, 6], to: [4, 6] });
     expect(doorTargets({ archery_range: [5, 6] }, r.footpaths, [[0, 0]], {})).toEqual([
       t("door", "archery_range", [4, 6]),
     ]);

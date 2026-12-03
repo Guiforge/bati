@@ -14,6 +14,7 @@ const layout: {
   levels: (number | null)[][];
   steps: Record<string, number>;
   island: { access: Record<string, [number, number][]> };
+  placements: { building: string; at: [number, number] }[];
 } = JSON.parse(readFileSync(join(__dirname, "../content/village/map/layout.json"), "utf8"));
 const O = layout.origin;
 const N = layout.size;
@@ -65,8 +66,13 @@ function holes(g: Island): string[] {
 }
 
 const ARENA = "champion_arena" as BuildingId;
-// G8L-18b: the arena at the north tip, [-8,-6] (at [5,17] before)
-const arenaFootprint = [-8, -7, -6].flatMap((x) => [-6, -5, -4].map((y) => [x, y] as const));
+// the arena's 3 x 3 plot at the north tip, read from the placements: G8L-18b put it at [-8,-6] (at [5,17] before),
+// 1be511ad0 two cells north at [-8,-8]
+const [ax, ay] = layout.placements.find((p) => p.building === ARENA)?.at ?? [
+  Number.NaN,
+  Number.NaN,
+];
+const arenaFootprint = [0, 1, 2].flatMap((i) => [0, 1, 2].map((j) => [ax + i, ay + j] as const));
 const nearCells = (cells: readonly (readonly [number, number])[], m: number): string[] => {
   const out = new Set<string>();
   for (const [cx, cy] of cells)
@@ -95,7 +101,9 @@ describe("islandAt", () => {
     // G8L-10c: 183, 222, 288, 402, 482, 526, 581 at levels 1 to 7 before G8L-10/14 rewrote the tiers with paliers.py;
     // G8L-18b (paliers.py on the portrait plots): 187, 224, 285, 408, 476, 518, 580, 612, 639, 678, 678, 678 before
     // G8L-26: 187, 225, 285, 434, 475, 508, 564, 596 -> 160, 214, 279, 427, 492, 503, 555, 587 at levels 1 to 8, island levels redrawn
-    expect(counts).toEqual([160, 214, 279, 427, 492, 503, 555, 587, 614, 670, 675, 678]);
+    // 2026-12-01/02: the building moves, each counted at its bake: 87c28ec9f (spacing moves), 260a85a47 (quarry), 846e8aab1
+    // (armory, watchtower, dragon lair, observatory, arena), 1d1020845 (training dummy and sacred grove, their levels)
+    expect(counts).toEqual([166, 219, 295, 436, 500, 511, 568, 595, 619, 670, 675, 678]);
   });
 
   test("a standing building brings its footprint plus two cells", () => {

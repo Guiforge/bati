@@ -334,7 +334,8 @@ describe("skirt piece counts and verdicts are pinned (no Math.hypot in the decis
         .join("");
     };
     expect(verdicts("barn")).toBe("BBFF");
-    // G8L-18b: at the north tip every piece is behind it (BBBF at [5,17])
-    expect(verdicts("champion_arena")).toBe("BBBB");
+    // G8L-18b: at the north tip every piece is behind it (BBBF at [5,17]); 1be511ad0 moved it two cells north, baked
+    // at 846e8aab1: three pieces, still all behind
+    expect(verdicts("champion_arena")).toBe("BBB");
   });
 });

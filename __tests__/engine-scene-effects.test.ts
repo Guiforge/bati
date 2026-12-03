@@ -22,8 +22,9 @@ describe("building effects in the scene", () => {
     const at = (id: string) =>
       forge.traits.effects?.find((c) => c.id === `building:forge/${id}`)?.at;
     // the hearth's chimney and the tower's top, in map dp
-    expect(at("fx_sign_smoke_chimney_mythic_smoke_forge_0")).toEqual([150.781, 191.157]);
-    expect(at("fx_g8l19c_tower_mythic_brazier_0")).toEqual([118.906, 142.876]);
+    // a085f6efc: the forge drawn at 1.15 (1.25 before) brings both points toward its anchor
+    expect(at("fx_sign_smoke_chimney_mythic_smoke_forge_0")).toEqual([148.319, 197.944]);
+    expect(at("fx_g8l19c_tower_mythic_brazier_0")).toEqual([118.994, 153.526]);
   });
 
   test("the scene gates a building's effects by its drawn base", () => {
@@ -41,26 +42,29 @@ describe("building effects in the scene", () => {
 
   // G8L-19: a building's night lights are candidates too (one light group per kind), so "no effects" means no effect entry
   // and no light
+  // Since the living-village lots every shipped building has effects, so the two cases are made on a copy of the
+  // content: the forge with neither effects nor lights, and the forge with its lights alone.
   test("a building with no effects and no lights still carries an empty list; one with lights only, its light groups", () => {
-    const scene = composeScene(villageInput(12, "night", null, "standard", 1), content, {});
-    const plain = Object.values(scene.layers)
-      .flat()
-      .filter(
-        (e) =>
-          e.kind === "building" &&
-          content.buildingOf(e.configId as never).effects.length === 0 &&
-          // the monument has crowns only (G8L-48): its braziers and fire light come from them
-          content.buildingOf(e.configId as never).crowns.length === 0,
-      );
-    const unlit = plain.filter((e) => content.buildingOf(e.configId as never).lights.length === 0);
-    expect(unlit.length).toBeGreaterThan(0);
-    for (const e of unlit) expect(e.traits.effects).toEqual([]);
-    // a lit one carries its light groups by night, nothing else (none while its lights wait for a later rank)
-    const lit = plain.filter((e) => !unlit.includes(e) && (e.traits.effects?.length ?? 0) > 0);
+    const forge = (keep: "none" | "lights") =>
+      ({
+        ...content,
+        buildingOf: (id: string) => {
+          const b = content.buildingOf(id as never);
+          return id === "forge"
+            ? { ...b, effects: [], lights: keep === "none" ? [] : b.lights }
+            : b;
+        },
+      }) as unknown as typeof content;
+    const at = (keep: "none" | "lights") =>
+      Object.values(
+        composeScene(villageInput(12, "night", null, "standard", 1), forge(keep), {}).layers,
+      )
+        .flat()
+        .find((e) => e.id === "building:forge");
+    expect(content.buildingOf("forge").lights.length).toBeGreaterThan(0);
+    expect(at("none")?.traits.effects).toEqual([]);
+    const lit = at("lights")?.traits.effects ?? [];
     expect(lit.length).toBeGreaterThan(0);
-    for (const e of lit)
-      expect(new Set(e.traits.effects?.map((c) => c.use.split(".")[0]))).toEqual(
-        new Set(["light"]),
-      );
+    expect(new Set(lit.map((c) => c.use.split(".")[0]))).toEqual(new Set(["light"]));
   });
 });

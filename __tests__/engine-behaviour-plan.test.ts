@@ -281,7 +281,10 @@ describe("planWave, depth", () => {
     // G8L-26: 4773 of 34556 on the final layout
     // 2026-11-29: 4069 of 34357 since G8L-33 (a resting trader keeps out of a building another rests by) and the observatory's cell (3a89578cc)
     // 2026-11-30: 4069 of 34408 since traders keep off the fire's veiled cells (1513312e3): more walk segments, the early count unchanged
-    expect([walks.length, walks.length - early.length]).toEqual([34408, 4069]);
+    // 2026-12-01/02, bisected on the seeds: the Dec 1 layout moves (34217/3996 at f46409f5d, 33764/3641 by 6fc0d3640),
+    // then 846e8aab1, the bake of the armory, watchtower, dragon lair, observatory and arena moves (39825/7431: longer
+    // routes behind the moved buildings), af7e4aead (the high road's old corner closed, 39832/7411) and 1d1020845 (lot S)
+    expect([walks.length, walks.length - early.length]).toEqual([39847, 7611]);
   });
 });
 

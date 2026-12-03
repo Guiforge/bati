@@ -91,7 +91,10 @@ describe("objects layer depth order", () => {
     // G8L-21: + 7 at level 12, two stalls, four lanterns and the monument (169 before)
     // G8L-26: 176 -> 173, final layout
     // G8L-33 and wave 18 (parked.ts): the props and every skirt piece wait, the keep's standards and pennants joined: 67
-    expect(shown.size).toBe(67);
+    // 2026-11-30 to 12-01, traced commit by commit: the market's and the gate's lanterns (0db021da7, fd6c6d085, c6a45cd34),
+    // the walls the openings removed and the high road's bridge (9cc0a1d7e, df510d78d), the parked crate and barrels
+    // (c29901504) and the plaza banners (4fb412002, 21ff31561): 71
+    expect(shown.size).toBe(71);
     expect(objectsOf(input, staticOrder()).map((e) => e.id)).toEqual(
       staticOrder().filter((id) => shown.has(id)),
     );

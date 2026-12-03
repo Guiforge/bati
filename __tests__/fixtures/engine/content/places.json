@@ -29,7 +29,7 @@
   "earnedSlots": {
     "ages": { "kind": "monument", "cells": [[14, 17], [15, 17], [16, 17]], "from": 6 },
     "bossStatues": { "kind": "monument", "cells": [[7, 11], [8, 11], [9, 11]], "from": 1 },
-    "rampartStones": { "kind": "monument", "cells": [[17, 14], [9, 16], [14, 16]], "from": 6 },
+    "rampartStones": { "kind": "monument", "cells": [[17, 14], [8, 16], [14, 16]], "from": 6 },
     "seasonBanners": { "kind": "trophy", "cells": [[13, 14], [14, 14]], "from": 3 },
     "trophies": { "kind": "trophy", "cells": [[12, 9], [13, 9]], "from": 1 }
   }

@@ -56,16 +56,26 @@ const only = (input: SceneInput, c: Content, options = {}): Entity[] =>
   composeScene(input, c, options).layers.objects.filter((e) => e.kind === "building");
 const find = (list: readonly Entity[], id: string) => list.find((e) => e.id === `building:${id}`);
 const bodyOf = (e: Entity | undefined) => e?.slot.find((p) => p.part === "body")?.visual;
-const drawnAt = (id: string, rank: number, base?: number, c: Content = content) =>
+const drawnAt = (id: string, rank: number, base?: number, c: Content = content, level?: number) =>
   bodyOf(
     find(
-      only({ ...maxed, drawn: { [id]: rank } as SceneInput["drawn"] }, c, {
-        index: "dev",
-        bases: base === undefined ? {} : { [id]: base },
-      }),
+      only(
+        {
+          ...maxed,
+          drawn: { [id]: rank } as SceneInput["drawn"],
+          ...(level !== undefined && { village: { ...maxed.village, villageLevel: level } }),
+        },
+        c,
+        {
+          index: "dev",
+          bases: base === undefined ? {} : { [id]: base },
+        },
+      ),
       id,
     ),
   );
+// e7d2cbf89: from village level 10 the campfire wears its level's crown whatever its rank, so its ladder reads at 9
+const LADDER_LEVEL = 9;
 const lastStage = (id: string) => {
   const l = bld(id).ladder;
   const last = l[l.length - 1];
@@ -116,7 +126,7 @@ describe("building entities", () => {
     const entries = bld(id).ladder.filter((e) => bld(id).stages[e.stage]);
     expect(entries.length).toBeGreaterThan(0);
     for (const entry of entries) {
-      expect(drawnAt(id, entry.from.rank, entry.from.base)).toBe(
+      expect(drawnAt(id, entry.from.rank, entry.from.base, content, LADDER_LEVEL)).toBe(
         bld(id).stages[entry.stage]?.visual,
       );
     }
@@ -126,8 +136,8 @@ describe("building entities", () => {
     const last = lastStage(id);
     const visual = bld(id).stages[last.stage]?.visual;
     expect(visual).toBeDefined();
-    expect(drawnAt(id, last.from.rank, last.from.base)).toBe(visual);
-    expect(drawnAt(id, 10, 10)).toBe(visual);
+    expect(drawnAt(id, last.from.rank, last.from.base, content, LADDER_LEVEL)).toBe(visual);
+    expect(drawnAt(id, 10, 10, content, LADDER_LEVEL)).toBe(visual);
   });
 });
 
@@ -175,13 +185,14 @@ describe("art index", () => {
     expect(forgeApp(forgeRanks.solid)).toBe(bld("forge").stages.solid?.visual);
   });
 
-  // Only the two crown-only buildings are judged production art today.
-  test("app with today's content draws only the keep and the monument", () => {
+  // Only the crowns are judged production art today: the two crown-only buildings and, since e7d2cbf89, the campfire's
+  // great fire crown it wears at level 12.
+  test("app with today's content draws only the crowned keep, monument and campfire", () => {
     expect(
       only(maxed, content, { index: "app" })
         .map((e) => e.id)
         .sort(),
-    ).toEqual(["building:keep", "building:monument"]);
+    ).toEqual(["building:campfire", "building:keep", "building:monument"]);
   });
 });
 
@@ -192,7 +203,8 @@ describe("pose", () => {
   };
 
   test("forge grand lands its anchor on the footprint front corner", () => {
-    expect(poseOf("forge", 5)).toEqual({ x: 50, y: 107.25, w: 140, h: 180 });
+    // a085f6efc: the forge drawn at scale 1.15 (1.25 before), 140 x 180 -> 128.8 x 165.6 on the same front corner
+    expect(poseOf("forge", 5)).toEqual({ x: 55.6, y: 120.75, w: 128.8, h: 165.6 });
   });
 
   test("a building with non-round numbers has every pose number rounded to 1e-3", () => {
@@ -216,7 +228,7 @@ describe("pose", () => {
     const b = bld("forge");
     const img = b.images.grand?.night;
     assert(img);
-    expect(poseOf("forge", 5, "night")?.w).toBe(round3((img.w * 1.25 * 48) / 384));
+    expect(poseOf("forge", 5, "night")?.w).toBe(round3((img.w * b.scale * 48) / 384));
   });
 });
 

@@ -73,8 +73,8 @@ describe("rampart entities", () => {
     const want: Record<string, string> = {
       "3,16": "end",
       "4,16": "run_gx",
-      "10,16": "run_gx",
-      "11,16": "end_mgx",
+      "7,16": "run_gx",
+      "8,16": "end_mgx", // e66cd2852 opened the south wall in front of the fountain (9 to 12 left), 8 ends the run
       "13,16": "end",
       "16,16": "run_gx",
       "17,16": "corner", // closed again: the high road left the corner for the stream on the grand route (option A)

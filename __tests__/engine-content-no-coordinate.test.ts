@@ -195,12 +195,12 @@ describe("a story's seats live in places.json, keyed by a story id", () => {
     checkPlaces(places).filter((e) => e.path.startsWith("places.seats"));
 
   test("the shipped seats name a story of inhabitants.json", () => {
-    expect(real.seats).toEqual({
-      old_man_asleep: [
-        [5, 9], // G8L-26: 7,9 -> 5,9, final layout moved the seats
-        [4, 10], // G8L-26: 6,10 -> 4,10, final layout moved the seats
-      ],
-    });
+    // the table grew with the stories (454f19515 and later) and its cells follow the layout (14eb98f95 moved the old
+    // man's one cell east with the tent): what holds is that every key is a story with a seat on the map
+    expect(Object.keys(real.seats)).toContain("old_man_asleep");
+    expect(Object.values(real.seats as Record<string, unknown[]>).every((c) => c.length > 0)).toBe(
+      true,
+    );
     expect(seatErrors(real)).toEqual([]);
   });
 

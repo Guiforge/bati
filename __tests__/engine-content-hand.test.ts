@@ -9,7 +9,8 @@ const handJson = (id: string) =>
 describe("generated building modules carry their hand", () => {
   test("the well module's hand is content/village/buildings/well/hand.json", () => {
     expect(content.buildingOf("well").hand).toEqual(handJson("well"));
-    expect(content.buildingOf("well").hand?.points.gagSlot).toEqual([210, 1031]);
+    // f46409f5d (R1-GLI-02): the gag slot moved inboard so the gags stand on the plinth
+    expect(content.buildingOf("well").hand?.points.gagSlot).toEqual([255, 1010]);
   });
 
   test("every building module's hand is its hand.json", () => {

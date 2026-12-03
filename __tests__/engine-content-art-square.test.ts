@@ -83,7 +83,7 @@ const SLOTS: Record<string, EarnedSlot> = {
     kind: "monument",
     cells: [
       [17, 14],
-      [9, 16],
+      [8, 16], // e66cd2852: the south wall opened in front of the fountain, [9, 16] is no wall cell any more
       [14, 16],
     ],
     from: 6,
@@ -476,7 +476,14 @@ describe("checkOwner", () => {
 });
 
 describe("squareRequires", () => {
-  const png = (n: string) => ({ key: `${I}/pieces/${n}.webp`, w: 10, h: 20 });
+  // 6288e6149: the generator reads each painting's bytes (one require per distinct image), so the keys are real files
+  const NAMES: Record<string, string> = {
+    a: "decor_arbre_a",
+    b: "decor_lanterne",
+    c: "decor_rochers_a",
+    d: "eau_canal_angle",
+  };
+  const png = (n: string) => ({ key: `${I}/pieces/${NAMES[n]}.webp`, w: 10, h: 20 });
   const tree = {
     kept: { anchor: [1, 2], day: png("a"), night: png("b"), production: true },
     unshipped: { anchor: [3, 4], day: png("c"), night: png("d"), production: false },
@@ -487,7 +494,7 @@ describe("squareRequires", () => {
     const value = squareRequires(tree, mode, srcs, "content/village/generated/index.app.ts");
     return { value, srcs };
   };
-  const rel = (n: string) => `../../../${I}/pieces/${n}.webp`;
+  const rel = (n: string) => `../../../${I}/pieces/${NAMES[n]}.webp`;
 
   test("app drops a production:false entry and the entry drops production", () => {
     expect(out("app")).toEqual({

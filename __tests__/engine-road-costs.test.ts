@@ -3,7 +3,7 @@
 import * as content from "@/content/village/generated/index.node";
 import { type Cell, cellKey, forEachCell, getCell } from "@/src/engine/core/grid";
 import { rngFromKey } from "@/src/engine/core/rng";
-import { walkerCosts } from "@/src/engine/roads/costs";
+import { hearthBack, walkerCosts } from "@/src/engine/roads/costs";
 import { trafficOf, usedStreets } from "@/src/engine/roads/network";
 import { drawnStage } from "@/src/engine/scene/buildings";
 import { standingAt } from "@/src/engine/scene/ground";
@@ -77,7 +77,8 @@ describe("walkerCosts", () => {
         content.mapAt(12).places.statue,
         ...content.vocationConfig().objects.cells,
       ];
-      expect(closed.length).toBeGreaterThan(18);
+      // e66cd2852 opened the south wall in front of the fountain: 15 wall cells, the statue and the object cells
+      expect(closed.length).toBeGreaterThan(15);
       const bad = closed.filter((c) => getCell(costs, c as Cell) !== Number.POSITIVE_INFINITY);
       expect([i, bad]).toEqual([i, []]);
     }
@@ -114,12 +115,14 @@ describe("walkerCosts", () => {
     for (let i = 0; i < 12; i++) {
       const { level, layout, island, costs } = trial(i);
       const drawn = drawnAt(level);
+      // 3c4251db2: the heart's back and sides cost their ground plus a detour of 18 (costs.ts HEARTH_DETOUR)
+      const back = new Set(hearthBack(content.mapAt(level).places.roadRank).map(cellKey));
       const bad: string[] = [];
       forEachCell(island, (c, v) => {
         if (v !== 1 || blocked.has(cellKey(c))) return;
         const g = layout.ground[c[1] - layout.origin]?.[c[0] - layout.origin];
         const shown = drawn.has(cellKey(c));
-        const want = groundCost(g, shown);
+        const want = groundCost(g, shown) + (back.has(cellKey(c)) ? 18 : 0);
         const kind = kindOf(g, shown);
         seen.set(kind, (seen.get(kind) ?? 0) + 1);
         if (getCell(costs, c) !== want) bad.push(`${cellKey(c)} ${g} ${getCell(costs, c)}`);

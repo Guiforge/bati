@@ -16,7 +16,7 @@ import {
   prendreOuverture,
   QUEUE_BULLE,
 } from "@/components/village/iso/bulle";
-import { carteDepuisEcran, ecranDepuisCarte } from "@/components/village/iso/navigation";
+import { carteDepuisEcran, ecranDepuisCarte } from "@/components/village/mapView";
 import { HAUTEUR_BARRE } from "@/src/village/tabLayout";
 
 jest.mock("@/db/client", () => ({ db: {}, schema: {}, runMigrations: jest.fn() }));

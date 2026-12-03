@@ -1,5 +1,5 @@
 // L6-T21: the view the iso map keeps when the area turns.
-import { type Limites, ramener, vueApresRedimension } from "@/components/village/iso/navigation";
+import { type Limites, ramener, vueApresRedimension } from "@/components/village/mapView";
 
 const limites = (w: number, h: number): Limites => ({
   ile: { x0: -300, x1: 300, y0: -200, y1: 200 },

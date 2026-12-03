@@ -225,6 +225,7 @@ export function composeScene(
         view,
         p.ribbons,
         p.fields.filter((e) => e.kind === "field"),
+        p.buildings,
       ),
     ]),
   );

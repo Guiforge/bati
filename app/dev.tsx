@@ -9,7 +9,7 @@ import { Card } from "@/components/common/Card";
 import { Paragraph } from "@/components/common/Paragraph";
 import { ScreenBackButton } from "@/components/common/ScreenBackButton";
 import { Crest, type CrestShape } from "@/components/village/Crest";
-import { useAmbianceDev } from "@/components/village/iso/ambianceDev";
+import { useAmbianceDev } from "@/components/village/engine/dev/forcedLight";
 import {
   calculateUserLevelFromXp,
   db,

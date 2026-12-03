@@ -7,9 +7,8 @@ import { GestureHandlerRootView } from "react-native-gesture-handler";
 import * as Reanimated from "react-native-reanimated";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 import { TamaguiProvider } from "tamagui";
-
+import { useAmbianceDev } from "@/components/village/engine/dev/forcedLight";
 import type { VillageMap } from "@/components/village/engine/VillageMap";
-import { useAmbianceDev } from "@/components/village/iso/ambianceDev";
 import { VillageScene } from "@/components/village/VillageScene";
 import { getVillageTierAsset } from "@/constants/assetMap";
 import { INTEGRATION } from "@/constants/isoPoc";

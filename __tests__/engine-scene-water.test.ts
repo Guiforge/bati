@@ -7,9 +7,10 @@ import * as content from "@/content/village/generated/index.node";
 import { ART_CELL_PX, CELL_DP, project } from "@/src/engine/core/projection";
 import { blocksAt } from "@/src/engine/nav/occupancy";
 import { composeScene } from "@/src/engine/scene/compose";
+import { streamCost } from "@/src/engine/scene/costs";
 import { islandOn } from "@/src/engine/scene/fields";
 import type { Content, Entity, SceneInput } from "@/src/engine/scene/types";
-import { bridgeAt, ribbonEntities } from "@/src/engine/scene/water";
+import { bridgeAt, ribbonEntities, streamGlints } from "@/src/engine/scene/water";
 
 const maxed: SceneInput = JSON.parse(
   readFileSync(join(__dirname, "fixtures/engine/scene/every-building-max.json"), "utf8"),
@@ -279,5 +280,45 @@ describe("reflection presets come from content", () => {
     expect(uses(content, "ground:water.ribbon@2,6")).toEqual(["shimmer.basin"]);
     expect(uses(swapped, "ground:water.ribbon@2,3")).toEqual(["shimmer.basin"]);
     expect(uses(swapped, "ground:water.ribbon@2,6")).toEqual(["shimmer.ford"]);
+  });
+});
+
+// P1: StreamGlints mounts what streamGlints deals, and streamCost counts it (the render audit holds the tree to it)
+describe("stream glints", () => {
+  const water = content.waterConfig();
+  const sceneAt = (level: number) =>
+    ({ layers: { ground: candidates(level) } }) as unknown as Parameters<typeof streamGlints>[0];
+
+  test("each reflection glints twice, dealt in stream order into `delays` groups; a ford under a bridge foams", () => {
+    const shimmer = candidates(12).flatMap((e) =>
+      (e.traits.effects ?? []).filter((c) => c.kind === "shimmer" && c.points),
+    );
+    const { groups, foam } = streamGlints(sceneAt(12), water);
+    expect(groups.length).toBe(water.reflections.delays);
+    const seats = groups.flat();
+    expect(seats.length).toBe(2 * shimmer.length);
+    expect(seats.filter((g) => g.id.endsWith("/echo")).length).toBe(shimmer.length);
+    // a bridge has a ford below it: the wake foams there and nowhere else
+    expect(foam.length).toBeGreaterThan(0);
+    for (const f of foam) expect(f.id).toMatch(/\/foam$/);
+    expect(streamGlints({ layers: { ground: [] } } as never, water)).toEqual({
+      groups: [[], [], []],
+      foam: [],
+    });
+  });
+
+  test("streamCost: a host per non-empty group, two views per reflection, the foam host and its blobs", () => {
+    const s = streamGlints(sceneAt(12), water);
+    const seats = s.groups.flat().length;
+    const blobs = 14 * s.foam.length; // FOAM_LOOK: rows of 9 and 5
+    const day = streamCost(s, "day");
+    expect(day.cost).toMatchObject({ hostViews: 3 + 2 * seats + 1 + blobs, animatedHosts: 3 });
+    expect(day.dimmed).toEqual({ views: 3 + blobs, images: 0 });
+    expect(streamCost(s, "night").dimmed).toEqual({ views: 3 + blobs, images: 0 });
+    const one = { groups: [[{ id: "a", from: [0, 0], to: [1, 1] }], [], []], foam: [] } as never;
+    expect(streamCost(one, "day")).toEqual({
+      cost: expect.objectContaining({ hostViews: 3, animatedHosts: 1 }),
+      dimmed: { views: 1, images: 0 },
+    });
   });
 });

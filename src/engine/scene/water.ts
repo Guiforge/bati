@@ -1,7 +1,7 @@
 // Water: stream ribbon, reflections, bridges, waterfalls (docs/architecture/engine/questions/G4-07.md).
 import { overlaps } from "../core/footprint";
 import type { Cell } from "../core/grid";
-import { type Point, project } from "../core/projection";
+import { type Point, project, unproject } from "../core/projection";
 import type { OnIsland } from "./fields";
 import { entityId } from "./ids";
 import { KINDS } from "./kinds";
@@ -129,4 +129,51 @@ export function bridgeAt(scene: Pick<Scene, "layers">, cell: Cell): EntityId | n
         e.footprint.corner[1] === cell[1],
     )?.id ?? null
   );
+}
+
+/** One stream reflection as StreamGlints draws it: a streak laid from `from` to `to`. */
+export type Glint = { id: string; from: Point; to: Point; use?: string };
+
+/**
+ * The stream's reflections as StreamGlints mounts them (the ribbon's shimmer candidates): each cell glints twice (the
+ * second streak half a cell further), in stream order, dealt into `delays` groups (one animated host each); the
+ * wakes below a bridge are still foam, out of the groups. One source for the view and its cost (costs.ts streamCost).
+ */
+export function streamGlints(
+  scene: Pick<Scene, "layers">,
+  water: Pick<ReturnType<Content["waterConfig"]>, "bridges" | "reflections">,
+): { groups: Glint[][]; foam: Glint[] } {
+  const glints: Glint[] = scene.layers.ground.flatMap((e) =>
+    (e.traits.effects ?? []).flatMap((c) => {
+      const [from, to] = c.points ?? [];
+      return c.kind === "shimmer" && from && to ? [{ id: c.id, from, to, use: c.use }] : [];
+    }),
+  );
+  const { delays, course } = water.reflections;
+  const bridge = new Set(water.bridges.map(([x, y]) => `${x},${y}`));
+  const foam: Glint[] = [];
+  // the second streak on the centre line half a cell further (a streak off the line sat on the bank, river pass): a
+  // few streaks at once, never one pill alone (round 7), for no extra host
+  const twice = glints.flatMap((c) => {
+    const [dx, dy] = [(c.to[0] - c.from[0]) / course / 2, (c.to[1] - c.from[1]) / course / 2];
+    const at = (k: number, id: string): Glint => ({
+      id,
+      from: [c.from[0] + k * dx, c.from[1] + k * dy],
+      to: [c.to[0] + k * dx, c.to[1] + k * dy],
+    });
+    // a ford just below a bridge: a third streak half a cell upstream, the wake coming out from under the deck (a
+    // streak starts a quarter cell above its cell's centre, so the cell upstream's centre is 1.5 half-steps back)
+    const [ux, uy] = unproject([c.from[0] - 1.5 * dx, c.from[1] - 1.5 * dy]);
+    if (c.use === "shimmer.ford" && bridge.has(`${Math.floor(ux)},${Math.floor(uy)}`))
+      foam.push(at(-1, `${c.id}/foam`));
+    return [c, at(1, `${c.id}/echo`)];
+  });
+  // in stream order, each streak a group later than the one upstream of it: the swell travels downstream with the
+  // glide (the old order ran it upstream, against the glide, and the water read as blinking in place)
+  const along = (c: Glint) => c.from[0] * (c.to[0] - c.from[0]) + c.from[1] * (c.to[1] - c.from[1]);
+  const ordered = [...twice].sort((a, b) => along(a) - along(b));
+  const groups = Array.from({ length: delays }, (_, g) =>
+    ordered.filter((_, k) => (delays - (k % delays)) % delays === g),
+  );
+  return { groups, foam };
 }

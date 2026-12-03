@@ -2,7 +2,7 @@
 // Each image is drawn at the entity's `pose` (its layout size).
 
 import type { EffectsContent } from "@/content/village/generated/types";
-import { isTongue, lightKindOf, particleLookOf } from "../effects/motion";
+import { FOAM_LOOK, isTongue, lightKindOf, particleLookOf } from "../effects/motion";
 import type { EffectKind } from "../effects/registry";
 import { GROUND_RASTER } from "./ground";
 import type { EntityKind, SLOT_PARTS } from "./kinds";
@@ -10,6 +10,7 @@ import { PLAQUE, ticksReach } from "./overlay";
 import { ROAD_LOOK_PREFIX } from "./roads";
 import type { ShadowsOf } from "./shadows";
 import type { Content, EffectCandidate, Entity, Scene } from "./types";
+import type { streamGlints } from "./water";
 
 /**
  * How an Svg of a row is sized against its entity's pose: "pose" and "tile" its box; a rank coin's own (Overlay.tsx):
@@ -144,7 +145,7 @@ const NOTHING: RenderCost = cost(0);
 /**
  * One seated candidate as BuildingEffects (kinds/Effects.tsx) mounts it, its plain views included (G8L-28):
  * - a rig: its own View holding `count` views, `hosts` animated, `images` images (rigHosts);
- * - a light group: one animated host and a glow view per point; a glow of no known light draws nothing;
+ * - a light group: one host and a glow view per point, the host animated unless the light is a window's; a glow of no known light draws nothing;
  * - a painted flame: its clip, the sliding host and the sheet image, and a torch's post under it;
  * - a particle layer: one animated host and `count` discs, each a clip View and its sheet image when painted;
  * - a particle with no look in this light draws nothing; any other kind is its EFFECT_RENDER_COSTS row.
@@ -157,10 +158,11 @@ export function effectCost(
   painted: boolean,
 ): RenderCost {
   if (c.kind === "rig") return cost(1 + (c.count ?? 0), c.hosts ?? 0, [], c.images ?? 0);
-  if (c.kind === "glow")
-    return light === "night" && lightKindOf(preset)
-      ? cost(1 + (c.points?.length ?? 1), 1)
-      : NOTHING;
+  if (c.kind === "glow") {
+    const kind = light === "night" ? lightKindOf(preset) : null;
+    // windows hold still (Effects.tsx StillLights): a plain View, no animated host
+    return kind ? cost(1 + (c.points?.length ?? 1), kind === "window" ? 0 : 1) : NOTHING;
+  }
   if (c.kind !== "particles") return EFFECT_RENDER_COSTS[c.kind];
   return particleCost(c.count ?? 1, preset, light, painted);
 }
@@ -221,6 +223,29 @@ export const DIMMED_COSTS: Record<
   ticks: { views: 1, images: 0 }, // a plaque's ticks View, gone while the coin is drawn under PLAQUE.ticks.min dp (ticksShown)
   nightContact: { views: 1, images: 0 }, // a contact shadow's View by night (figureShadowAlpha), full by day
   plaques: { views: 1, images: 0 }, // the coins' host, whose opacity ramps in from 0 at the level's opening zoom
+};
+
+/**
+ * The stream's reflections as StreamGlints mounts them from the scene, plan or none (water.ts streamGlints): one
+ * animated host per non-empty group, whose opacity swells from 0 (so it is dimmed), a wrapper turned onto the flow and
+ * its streak per reflection; the foam's host and FOAM_LOOK's blobs per wake, each blob below opacity 1 at its row's alpha.
+ */
+export const streamCost = (
+  s: ReturnType<typeof streamGlints>,
+  light: "day" | "night",
+): { cost: RenderCost; dimmed: { views: number; images: number } } => {
+  const groups = s.groups.filter((g) => g.length > 0).length;
+  const seats = s.groups.reduce((n, g) => n + g.length, 0);
+  const blobs = (dimmedOnly: boolean) =>
+    FOAM_LOOK.rows.reduce(
+      (n, r) => n + (!dimmedOnly || r.alpha * FOAM_LOOK[light].dim < 1 ? r.across.length : 0),
+      0,
+    ) * s.foam.length;
+  const foamHost = s.foam.length > 0 ? 1 : 0;
+  return {
+    cost: cost(groups + 2 * seats + foamHost + blobs(false), groups),
+    dimmed: { views: groups + blobs(true), images: 0 },
+  };
 };
 
 // The claim overlay: a pin that bobs and pulses, a glow and a light column (G8L-57) that breathe, one animated host each.

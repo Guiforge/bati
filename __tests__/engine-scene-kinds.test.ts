@@ -277,6 +277,10 @@ test("effectCost counts a seat as the app mounts it", () => {
   expect(effectCost({ kind: "glow", points }, fx["light.fire"], "night", false)).toStrictEqual(
     cost(3, 1),
   );
+  // a window holds still: its host is a plain View
+  expect(effectCost({ kind: "glow", points }, fx["light.window"], "night", false)).toStrictEqual(
+    cost(3, 0),
+  );
   expect(
     effectCost({ kind: "glow", points }, { kind: "glow", family: "fire" }, "night", false),
   ).toStrictEqual(cost(0));

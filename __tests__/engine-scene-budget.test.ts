@@ -35,11 +35,13 @@ import {
   MOMENT_COSTS,
   OVERLAY_COSTS,
   SITE_COSTS,
+  streamCost,
 } from "@/src/engine/scene/costs";
 import { GROUND_RASTER, standingAt } from "@/src/engine/scene/ground";
 import { entityId } from "@/src/engine/scene/ids";
 import type { EntityKind } from "@/src/engine/scene/kinds";
 import type { BuildingId, Entity, QualityLevel, Scene, SceneInput } from "@/src/engine/scene/types";
+import { streamGlints } from "@/src/engine/scene/water";
 import { sceneOf } from "@/tools/engine/scene-cmd";
 import { WALKERS, walkingContent } from "./helpers/walkingContent";
 
@@ -79,6 +81,9 @@ const SCREEN_PX = 425 * 946 * 2.625 ** 2;
 
 // A hand-made scene: the level 1 scene plus extra entities in the objects layer.
 const base = (quality: QualityLevel) => compose(1, "day", quality);
+// the stream's reflection groups (StreamGlints.tsx): animated hosts mounted plan or none, active under a plan
+const streamHosts = (s: Scene) =>
+  streamCost(streamGlints(s, content.waterConfig()), "day").cost.animatedHosts;
 const template = (scene: Scene): Entity => {
   const e = all(scene).find((x) => x.kind === "building");
   assert(e);
@@ -214,7 +219,9 @@ describe("budget, exact values", () => {
     expect(r.quality).toBe("rich");
     expect(r.lines.cloudShadows.value).toBe(2);
     expect(overlayByHand(scene, "day").animated).toBeGreaterThan(0);
-    expect(r.lines.mountedAnimatedHosts.value).toBe(overlayByHand(scene, "day").animated);
+    expect(r.lines.mountedAnimatedHosts.value).toBe(
+      overlayByHand(scene, "day").animated + streamHosts(scene),
+    );
     expect(r.lines.activeAnimatedHosts.value).toBe(0);
     expect(r.lines.walkersPerWave.value).toBe(0);
     expect(r.perKind.cloudShadow).toEqual({
@@ -426,9 +433,13 @@ describe("budget, waves and mounts", () => {
     // Recomputed by hand: the 2 walkers are plan actors now (KIND_COSTS.trader, 1 host each), not scene
     // inhabitants, so the totals are unchanged: 2 + glow 1 + magic 2 (a cloud shadow has no animated host of its own).
     expect(KIND_COSTS.trader.animatedHosts).toBe(1);
-    expect(r.lines.activeAnimatedHosts.value).toBe(5);
+    // and the stream's reflection groups, which run with any plan
+    expect(streamHosts(s)).toBe(3);
+    expect(r.lines.activeAnimatedHosts.value).toBe(5 + streamHosts(s));
     // the plan's 5, and the overlay's coins that stand at level 1 at rest
-    expect(r.lines.mountedAnimatedHosts.value).toBe(5 + overlayByHand(s, "day").animated);
+    expect(r.lines.mountedAnimatedHosts.value).toBe(
+      5 + overlayByHand(s, "day").animated + streamHosts(s),
+    );
   });
 
   // G8L-28: one over the ceiling, read from quality.json (re-based on the measure: 94 at lite, 126 mounted at rich)
@@ -436,7 +447,8 @@ describe("budget, waves and mounts", () => {
     const s = base("lite");
     const owner = onBuilding(s);
     const cap = content.mapMeta.quality.lite.activeAnimatedHosts;
-    const effectsOn = Array.from({ length: cap + 1 }, () => ({
+    // the stream's groups are active under any plan
+    const effectsOn = Array.from({ length: cap + 1 - streamHosts(s) }, () => ({
       owner,
       kind: "glow" as const,
       family: "a",
@@ -453,7 +465,9 @@ describe("budget, waves and mounts", () => {
     const r = run(s, "rich", planOf({ actors: animals }));
     // the plan actors; the cloud shadows have no animated host of their own
     // an animal mounts two animated hosts: its host and its sheet image, slid to the step's frame
-    expect(r.lines.mountedAnimatedHosts.value).toBe(2 * n + overlayByHand(s, "day").animated);
+    expect(r.lines.mountedAnimatedHosts.value).toBe(
+      2 * n + overlayByHand(s, "day").animated + streamHosts(s),
+    );
     expect(r.lines.mountedAnimatedHosts.ok).toBe(false);
   });
 
@@ -489,7 +503,7 @@ describe("budget, waves and mounts", () => {
     expect(r.lines.animalsAndBirds.value).toBe(sceneBirds + 2);
     // an air actor is an active host too (KIND_COSTS.air), a walker-free plan still counts animals
     // the animal's two animated hosts and the air actor's two (fix7: its sheet slides to the wing beat)
-    expect(r.lines.activeAnimatedHosts.value).toBe(4);
+    expect(r.lines.activeAnimatedHosts.value).toBe(4 + streamHosts(s));
   });
 
   test("plan actors add their KIND_COSTS rows to total and perKind", () => {
@@ -595,10 +609,13 @@ describe("budget, waves and mounts", () => {
     const s = base("rich");
     const worker = { ...actor("worker"), segments: seg(true) };
     const idler = { ...actor("idler"), segments: seg(false) };
-    expect(run(s, "rich", planOf({ actors: [idler] })).lines.activeAnimatedHosts.value).toBe(0);
+    // past the stream's reflection groups, active under any plan
+    expect(run(s, "rich", planOf({ actors: [idler] })).lines.activeAnimatedHosts.value).toBe(
+      streamHosts(s),
+    );
     expect(
       run(s, "rich", planOf({ actors: [worker, idler] })).lines.activeAnimatedHosts.value,
-    ).toBe(KIND_COSTS.trader.animatedHosts);
+    ).toBe(KIND_COSTS.trader.animatedHosts + streamHosts(s));
   });
 
   test("an ambiance entity with an unknown role makes budget throw", () => {

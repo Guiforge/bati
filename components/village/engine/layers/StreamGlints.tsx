@@ -3,10 +3,9 @@ import Animated, { type SharedValue, useAnimatedStyle } from "react-native-reani
 import { type Point, project, unproject } from "@/src/engine/core/projection";
 import { FOAM_LOOK, REFLECTION_LOOK, reflectionAt } from "@/src/engine/effects/motion";
 import type { Scene } from "@/src/engine/scene/types";
+import { type Glint, streamGlints } from "@/src/engine/scene/water";
 import { waterConfig } from "../content";
 import { disc } from "../kinds/disc";
-
-type Glint = { id: string; from: Point; to: Point; use?: string };
 
 /** The stream's reflections (the ribbon's shimmer candidates): pale streaks gliding downstream. `delays` animated hosts
  * for the whole stream, each holding every `delays`-th reflection in stream order, a loop share apart, so the swell
@@ -20,41 +19,9 @@ export function StreamGlints({
   t: SharedValue<number>;
   light: "day" | "night";
 }) {
-  const glints: Glint[] = scene.layers.ground.flatMap((e) =>
-    (e.traits.effects ?? []).flatMap((c) => {
-      const [from, to] = c.points ?? [];
-      return c.kind === "shimmer" && from && to ? [{ id: c.id, from, to, use: c.use }] : [];
-    }),
-  );
-  if (glints.length === 0) return null;
-  const { reflections, bridges } = waterConfig();
-  const { delays, length, course } = reflections;
-  const bridge = new Set(bridges.map(([x, y]) => `${x},${y}`));
-  // the wakes below a bridge: drawn as still foam (Foam), out of the moving groups
-  const foam: Glint[] = [];
-  // each cell glints twice, the second streak on the centre line half a cell further (a streak off the line sat on
-  // the bank, river pass): a few streaks at once, never one pill alone (round 7), for no extra host
-  const twice = glints.flatMap((c) => {
-    const [dx, dy] = [(c.to[0] - c.from[0]) / course / 2, (c.to[1] - c.from[1]) / course / 2];
-    const at = (k: number, id: string): Glint => ({
-      id,
-      from: [c.from[0] + k * dx, c.from[1] + k * dy],
-      to: [c.to[0] + k * dx, c.to[1] + k * dy],
-    });
-    // a ford just below a bridge: a third streak half a cell upstream, the wake coming out from under the deck (a
-    // streak starts a quarter cell above its cell's centre, so the cell upstream's centre is 1.5 half-steps back)
-    const [ux, uy] = unproject([c.from[0] - 1.5 * dx, c.from[1] - 1.5 * dy]);
-    if (c.use === "shimmer.ford" && bridge.has(`${Math.floor(ux)},${Math.floor(uy)}`))
-      foam.push(at(-1, `${c.id}/foam`));
-    return [c, at(1, `${c.id}/echo`)];
-  });
-  // in stream order, each streak a group later than the one upstream of it: the swell travels downstream with the
-  // glide (the old order ran it upstream, against the glide, and the water read as blinking in place)
-  const along = (c: Glint) => c.from[0] * (c.to[0] - c.from[0]) + c.from[1] * (c.to[1] - c.from[1]);
-  const ordered = [...twice].sort((a, b) => along(a) - along(b));
-  const groups = Array.from({ length: delays }, (_, g) =>
-    ordered.filter((_, k) => (delays - (k % delays)) % delays === g),
-  );
+  const water = waterConfig();
+  const { groups, foam } = streamGlints(scene, water);
+  const { delays, length, course } = water.reflections;
   return (
     <>
       {groups.map((list, g) =>

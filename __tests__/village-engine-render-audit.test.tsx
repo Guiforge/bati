@@ -40,11 +40,13 @@ import {
   type RenderCost,
   SAILS_COST,
   SLOT_PART_COSTS,
+  streamCost,
   svgBox,
 } from "@/src/engine/scene/costs";
 import { decodeSize } from "@/src/engine/scene/decode";
 import { ticksShown } from "@/src/engine/scene/overlay";
 import type { Entity, QualityLevel, Scene, SceneInput, SlotPart } from "@/src/engine/scene/types";
+import { streamGlints } from "@/src/engine/scene/water";
 import { innerWorld } from "@/src/engine/scene/world";
 import { villageInput } from "@/tools/engine/scene-cmd";
 
@@ -230,6 +232,9 @@ function dimmedRows(m: Measured, light: "day" | "night") {
   return rows;
 }
 
+const streamOf = (m: Measured, light: "day" | "night") =>
+  streamCost(streamGlints(m.scene, content.waterConfig()), light);
+
 function declared(m: Measured): Declared {
   const light = m.input.light === "night" ? "night" : "day";
   const sum: Declared = {
@@ -260,6 +265,10 @@ function declared(m: Measured): Declared {
   // one animated host for every rank coin
   if (plaquesOf(m.scene).length > 0) add(PLAQUE_LAYER_COST, 0, 0);
   for (const row of dimmedRows(m, light)) dimmed(row);
+  // the stream's reflections and foam, mounted from the scene (StreamGlints.tsx)
+  const stream = streamOf(m, light);
+  add(stream.cost, 0, 0);
+  dimmed(stream.dimmed);
   // one drift wrapper for the whole cloud layer
   if (m.scene.layers.cloudShadows.length > 0) add(CLOUD_LAYER_COST, 0, 0);
   // a map-level row other than the tiles has no size to give its Svgs
@@ -775,10 +784,10 @@ const envOf = (m: Measured) => ({
 });
 const sumRows = (rows: RenderCost[], f: "hostViews" | "animatedHosts" | "images") =>
   rows.reduce((a, r) => a + r[f], 0);
-// declared() minus its entity rows is what budget() does not count
+// declared() minus its entity rows and the stream (which budget() counts too) is what budget() does not count
 const mapLevel = (m: Measured) => {
   const light = m.input.light === "night" ? "night" : "day";
-  const own = entities(m.scene).flatMap((e) => rowsOf(e, light));
+  const own = [...entities(m.scene).flatMap((e) => rowsOf(e, light)), streamOf(m, light).cost];
   const d = declared(m);
   return {
     hostViews: d.hostViews - sumRows(own, "hostViews"),

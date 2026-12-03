@@ -17,12 +17,14 @@ import {
   partCost,
   type RenderCost,
   shadowTiles,
+  streamCost,
   svgBox,
   ZONE_EFFECT_KINDS,
 } from "./costs";
 import { type DecodeMb, decodeReport, imageHosts } from "./decode";
 import type { EntityKind } from "./kinds";
 import type { Content, Entity, QualityLevel, Rect, Scene } from "./types";
+import { streamGlints } from "./water";
 
 // Re-exported for the dev bridge, which reads the plan type where it reads the budget.
 export type { WavePlan } from "../behaviour/plan";
@@ -187,6 +189,9 @@ export function budget(
       { kind: "ground", pose: t.rect },
       { ...GROUND_TILE_COST, paths: t.paths, groups: t.groups },
     );
+  // The stream's reflections and foam mount from the scene, plan or none (StreamGlints.tsx).
+  const stream = streamCost(streamGlints(scene, content.waterConfig()), light).cost;
+  count({ kind: "ground", pose: { w: 0, h: 0 } }, stream);
   const lookup = (id: string, unknown: string) => {
     const o = byId.get(id);
     if (!o) throw new Error(`${unknown}: ${id}`);
@@ -233,7 +238,8 @@ export function budget(
     ? ofKind("cloudShadow").length * KIND_COSTS.cloudShadow.animatedHosts +
       activeActors.reduce((n, a) => n + KIND_COSTS[a.kind].animatedHosts, 0) +
       hosts.reduce((n, f) => n + costOf(f).animatedHosts, 0) +
-      doors.size * DOOR_GLOW_COST.animatedHosts
+      doors.size * DOOR_GLOW_COST.animatedHosts +
+      stream.animatedHosts
     : 0;
   const svgFx = effects.filter((f) => EFFECT_RENDER_COSTS[f.kind].svgs.length > 0);
   const screen = env.viewport.w * env.viewport.h * env.density ** 2;

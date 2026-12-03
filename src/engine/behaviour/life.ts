@@ -29,10 +29,11 @@ export type LifeInput = {
 };
 /** The day and band the village map was opened at (useWave, once per mount). */
 export type Opened = { day: number; band?: DayBand };
-/** A guardian: a life entry on a hero crest (`crest: "<animal>.<stage>"`; "none" is the hall's cat, no guardian). */
+/** A guardian: a life entry on a hero crest (`crest: "<animal>.<stage>"`; "none" is the hall's cat, no guardian), or
+ * one marked `pinned` (the two eyes watching before it arrives, on "none"). */
 export const isGuardian = (c: object): boolean => {
-  const crest = (c as { crest?: string }).crest;
-  return crest !== undefined && crest !== "none";
+  const { crest, pinned } = c as { crest?: string; pinned?: boolean };
+  return pinned === true || (crest !== undefined && crest !== "none");
 };
 export type LifeStep = {
   pose: string;

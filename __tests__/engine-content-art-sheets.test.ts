@@ -238,6 +238,7 @@ describe("sheets in the node index", () => {
       "guardian_ermine_venerable_ground",
       "guardian_ermine_young",
       "guardian_ermine_young_ground",
+      "guardian_eyes",
       "guardian_horse_adult",
       "guardian_horse_adult_early",
       "guardian_horse_legendary",

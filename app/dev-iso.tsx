@@ -343,6 +343,13 @@ function DevIso({ params }: { params: DevIsoParams }) {
             ))}
           </ScrollView>
           <ScrollView horizontal>
+            {/* before the 8th session there is no crest: only the two eyes watch from cover */}
+            <Choice
+              testID="dev-iso-stade-yeux"
+              on={!shownCrest}
+              label="Avant (yeux)"
+              onPress={() => choose(() => setCrest(undefined))}
+            />
             {CREST_STAGES.map((stage) => (
               <Choice
                 key={stage}

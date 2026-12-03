@@ -51,6 +51,8 @@ export const life = z
       .string()
       .regex(/^none$|^[a-z]+\.(young|adult|venerable|legendary)$/, "none or <animal>.<stage>")
       .optional(),
+    /** Keeps its cell and pose while the map is on screen, as a guardian does (life.ts isGuardian): the eyes before it arrives. */
+    pinned: z.literal(true).optional(),
     count: z.int().min(1),
     perWave: z.strictObject({ max: z.int().min(1), more: z.number().min(0).max(1) }),
     presence: z.number().gt(0).max(1),

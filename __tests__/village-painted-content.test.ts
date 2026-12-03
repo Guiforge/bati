@@ -10,6 +10,7 @@ import { opaque } from "@/components/village/spriteMask";
 import { buildingCeiling } from "@/constants/buildingLevels";
 import { BLD_PEINTS } from "@/constants/isoPoc";
 import { art } from "@/content/village/generated/index.dev";
+import { buildingOf } from "@/content/village/generated/index.node";
 import { buildingCodes, buildingDefinitions } from "@/db/schema";
 
 type Vue = { anchor: readonly number[]; w: number; h: number };
@@ -62,7 +63,11 @@ describe.each(buildingCodes)("%s", (code) => {
   });
 
   test("each stage's sprites carry the generated index's anchor and size, and the folder's mask", () => {
-    const index = INDEX[code] ?? {};
+    // e7d2cbf89: a crown (building.json `crowns`, the great fire's from level 10) is art in the index, no ladder stage.
+    const crowns = new Set(buildingOf(code).crowns.map((c) => c.visual));
+    const index = Object.fromEntries(
+      Object.entries(INDEX[code] ?? {}).filter(([stade]) => !crowns.has(stade)),
+    );
     expect(Object.keys(peint.stades).sort()).toEqual(Object.keys(index).sort());
     for (const [stade, vues] of Object.entries(index)) {
       const attendu = (v: Vue) => ({ anchor: [...v.anchor], size: [v.w, v.h] });

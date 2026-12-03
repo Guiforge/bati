@@ -77,11 +77,13 @@ describe("isoSpec.json, data for the future (§7) and the reperes", () => {
     }
     for (const code of mesures.filter((x) => !x.mesure).map((x) => x.code)) {
       const cle = batiments[code].emprise?.join("x") ?? "null";
+      // 74a0caa43 mirrored the high road (1x2 -> 2x1); a mirrored canvas has the same w and h (max and sum of the sides).
+      const miroir = batiments[code].emprise?.toReversed().join("x") ?? "null";
       const hauteurMax = Math.max(
         ...Object.values(hauteurs[code]?.stades ?? {}).map((s) => s.hauteurMax),
       );
       // 200 px is what tower1x1 leaves above the wizard tower, the tightest existing canvas.
-      const marge = (libre.get(cle) ?? 0) - hauteurMax * pxParHauteur;
+      const marge = (libre.get(cle) ?? libre.get(miroir) ?? 0) - hauteurMax * pxParHauteur;
       expect({ code, cle, assez: hauteurMax > 0 && marge >= 200 }).toEqual({
         code,
         cle,

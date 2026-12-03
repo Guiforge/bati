@@ -23,6 +23,7 @@ import {
 import { batiments } from "@/components/village/isoSpec";
 import { enveloppe, hauteurs, type Point, zoneOmbre } from "@/components/village/shadowZone";
 import spec from "@/constants/isoSpec.json";
+import { buildingOf } from "@/content/village/generated/index.node";
 import ambiancesJson from "@/content/village/map/ambiances.json";
 import layout from "@/content/village/map/layout.json";
 import { type BuildingCode, buildingCodes, buildingDefinitions } from "@/db/schema";
@@ -253,21 +254,36 @@ describe("layout.json, the master grid (L0-T03)", () => {
     );
   });
 
+  // 74a0caa43 mirrored the high road's paintings so its deck carries the grand route: [1, 2] -> [2, 1].
+  const MIRRORED: readonly BuildingCode[] = ["high_road"];
   test("footprints in building.json are blender's, from heights.json", () => {
     for (const code of buildingCodes) {
-      expect([code, batiments[code].emprise]).toEqual([code, hauteurs[code]?.emprise]);
+      const blender = hauteurs[code]?.emprise;
+      expect([code, batiments[code].emprise]).toEqual([
+        code,
+        MIRRORED.includes(code) ? blender?.toReversed() : blender,
+      ]);
       expect(emplacements[code].cases).toHaveLength(
         (hauteurs[code]?.emprise ?? []).reduce((a, b) => a * b, 1),
       );
     }
   });
 
+  // 681bf23a2: a building's `passable` cells carry the road (the high road's deck over the stream), so their ground is the road's.
+  const passable = (code: BuildingCode, [gx, gy]: Case) => {
+    const { coin } = emplacements[code];
+    return (buildingOf(code).passable ?? []).some(
+      ([x, y]) => coin[0] + x === gx && coin[1] + y === gy,
+    );
+  };
   test("every footprint is on grass, on the island, inside the grid, and alone", () => {
     const pris = new Map<string, BuildingCode>();
     for (const code of buildingCodes)
       for (const [gx, gy] of emplacements[code].cases) {
         expect([code, dansLaGrille([gx, gy])]).toEqual([code, true]);
-        expect([code, sol[gy]?.[gx]]).toEqual([code, porteDuRempart(gx, gy) ? "chemin" : "herbe"]);
+        const sous = sol[gy]?.[gx];
+        const attendu = porteDuRempart(gx, gy) ? "chemin" : "herbe";
+        expect([code, passable(code, [gx, gy]) ? attendu : sous]).toEqual([code, attendu]);
         expect([code, paliers[gy]?.[gx] != null]).toEqual([code, true]);
         expect([code, pris.get(`${gx},${gy}`)]).toEqual([code, undefined]);
         pris.set(`${gx},${gy}`, code);
@@ -432,8 +448,8 @@ describe("layout.json, the master grid (L0-T03)", () => {
   // behind only; whether they get a front path is a composition call for Guillaume at H1 (the map
   // was validated at H0). The second test fails as soon as one gets a front path: take it out of
   // DERRIERE then, never add one.
-  // barn: reached only by a back path, a composition choice (Guillaume, 6 Nov 2026)
-  const DERRIERE: readonly BuildingCode[] = ["barn"];
+  // barn left it on 2026-12-03: the layout moves since 6 Nov gave it a front path, so the ratchet tightened.
+  const DERRIERE: readonly BuildingCode[] = [];
   const servieDevant = (code: BuildingCode) => {
     const { coin, emprise, cases } = emplacements[code];
     const plot = Math.max(...cases.map(([gx, gy]) => paliers[gy]?.[gx] ?? 99));

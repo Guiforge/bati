@@ -53,7 +53,7 @@ const FIRST_LIT: Record<string, Record<string, number>> = {
   tent: { fenetre: 3, fire: 9 },
   training_dummy: { fenetre: 1, fire: 1, glyphe: 9 },
   watchtower: { fenetre: 1 },
-  well: { crystal: 9, fenetre: 1, fire: 1 },
+  well: { fenetre: 1, fire: 1 }, // 50b8be62a: no crystal over the well water
   windmill: { fenetre: 1 },
   wizard_tower: { fenetre: 5 },
 };

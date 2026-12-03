@@ -145,7 +145,7 @@
     },
     {
       "id": "donkey",
-      "at": ["building:barn"],
+      "at": ["place:barn"],
       "from": 5,
       "needs": null,
       "image": "gags/gag_ane_tetu"

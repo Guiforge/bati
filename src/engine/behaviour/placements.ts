@@ -256,7 +256,9 @@ function homeOf(d: Day, s: Config["stories"][number]): readonly Cell[] {
 }
 
 function playStory(d: Day, s: Config["stories"][number]) {
-  const spot = d.shuffle(homeOf(d, s).filter((c) => d.free(c)));
+  // a pose that leans on a wall plays only where there is masonry to lean on (sentry_asleep at 18,10 slept on air at 10 to 12)
+  const wall = d.cfg.poses.find((p) => p.id === s.pose)?.needs === "wall";
+  const spot = d.shuffle(homeOf(d, s).filter((c) => d.free(c) && (!wall || d.leans(c))));
   const two = s.figures > 1 ? pairIn(d, spot) : null;
   if (two) {
     d.paired = true;

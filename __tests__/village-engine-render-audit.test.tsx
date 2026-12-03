@@ -715,6 +715,8 @@ describe.each(CASES)("render audit, level %i %s", (n, light) => {
       const r = JSON.parse(
         readFileSync(join(__dirname, "../docs/architecture/engine/ratchets.json"), "utf8"),
       ) as { views: number; engineViews: number };
+      // 2026-12-03, owner: engineViews 654 -> 733, level 12 night's real tree (day is 682), accepted after the phone
+      // measure M13 (1.94 % of deadlines missed); the tree grew with the rank coins and the stream glints
       expect(m.all).toBeLessThanOrEqual(r.engineViews);
       expect(r.engineViews).toBeLessThan(r.views);
     });

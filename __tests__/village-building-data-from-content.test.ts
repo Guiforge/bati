@@ -19,10 +19,12 @@ const watchtower = buildingOf("watchtower");
 
 // Re-pinned 2026-11-29 (securing pass): the campfire's and watchtower's lights, anchors and gag moved with the
 // G8L-77b map (mythic from rank 9, not 10) and the repaints of their stages; read off the content as it stands.
+// Re-pinned 2026-12-03: bcd14ad55 dropped the three mythic flame lights (lit_mythic_0..2) for the painted
+// flame, and e7d2cbf89 (great fire crowns) re-measured the campfire top at 292.
 const CAMPFIRE = {
   code: "campfire",
   mesure: {
-    sommet: 512,
+    sommet: 292,
     contact: [
       [0, 0.3],
       [0.05, 0],
@@ -85,9 +87,6 @@ const CAMPFIRE = {
     { kind: "fire", at: [400, 815], fromRank: 7 },
     { kind: "fire", at: [500, 815], fromRank: 7 },
     { kind: "fire", at: [449, 822], fromRank: 7 },
-    { kind: "fire", at: [445, 560], fromRank: 9 },
-    { kind: "fire", at: [400, 660], fromRank: 9 },
-    { kind: "fire", at: [490, 650], fromRank: 9 },
     { kind: "fire", at: [445, 735], fromRank: 9 },
     { kind: "fire", at: [370, 760], fromRank: 9 },
     { kind: "fire", at: [525, 755], fromRank: 9 },

@@ -8420,7 +8420,7 @@
       "~/.cache/bati-art-loop/iso/gardien/out/eyes_b.png",
       "assets/images/village/iso/creatures/guardian_eyes.webp"
     ],
-    "how": "The guardian's two eyes before it arrives (~/.cache/bati-art-loop/iso/gardien: eyes.py paints one thicket at the forest edge with two plain eyes in its shadow, image 1 a crop of the village's own forest edge for style; eyesheet.py cuts the model's haze off its alpha, draws the hollow and its eyes 1.7 times larger (feathered paste, so they read at the phone's framing), scales it to 420 art px, and draws frame 1 by filling the two eye discs with the hollow's own dark and a thin lid line: frame 0 open, frame 1 shut). One soft contact shadow. WebP q88 with alpha. Night: scripts/iso/famille_jour.nuit with no lights, as cat_bande.nuit.webp.",
+    "how": "The guardian's two eyes before it arrives (~/.cache/bati-art-loop/iso/gardien: eyes.py paints one thicket at the forest edge with two plain eyes in its shadow, image 1 a crop of the village's own forest edge for style; eyesheet.py cuts the model's haze off its alpha, draws the hollow and its eyes 1.7 times larger (feathered paste, so they read at the phone's framing), scales it to 420 art px, and draws frame 1 by filling the two eye discs with the hollow's own dark and a thin lid line: frame 0 open, frame 1 shut). Fix5: the hollow darker (x0.62) and the irises lighter (x1.3, paint only, no glow), hollow grown 1.85, the clump 530 art px, and frame 2 the eyes glancing aside (each disc moved 2.5 art px over the hollow's dark). One soft contact shadow. WebP q88 with alpha. Night: scripts/iso/famille_jour.nuit with no lights, as cat_bande.nuit.webp.",
     "edits": [
       {
         "file": "~/.cache/bati-art-loop/iso/gardien/out/eyes_b.png",
@@ -8451,7 +8451,7 @@
     "model": "gpt-image-2.6-sunburst (OpenAI Images API), quality high, complexity medium",
     "provider": "OpenAI Images API",
     "derived_from": ["~/.cache/bati-art-loop/iso/gardien/out/eyes_b.png"],
-    "how": "The guardian's two eyes before it arrives (~/.cache/bati-art-loop/iso/gardien: eyes.py paints one thicket at the forest edge with two plain eyes in its shadow, image 1 a crop of the village's own forest edge for style; eyesheet.py cuts the model's haze off its alpha, draws the hollow and its eyes 1.7 times larger (feathered paste, so they read at the phone's framing), scales it to 420 art px, and draws frame 1 by filling the two eye discs with the hollow's own dark and a thin lid line: frame 0 open, frame 1 shut). One soft contact shadow. WebP q88 with alpha.",
+    "how": "The guardian's two eyes before it arrives (~/.cache/bati-art-loop/iso/gardien: eyes.py paints one thicket at the forest edge with two plain eyes in its shadow, image 1 a crop of the village's own forest edge for style; eyesheet.py cuts the model's haze off its alpha, draws the hollow and its eyes 1.7 times larger (feathered paste, so they read at the phone's framing), scales it to 420 art px, and draws frame 1 by filling the two eye discs with the hollow's own dark and a thin lid line: frame 0 open, frame 1 shut). Fix5: the hollow darker (x0.62) and the irises lighter (x1.3, paint only, no glow), hollow grown 1.85, the clump 530 art px, and frame 2 the eyes glancing aside (each disc moved 2.5 art px over the hollow's dark). One soft contact shadow. WebP q88 with alpha.",
     "edits": [
       {
         "file": "~/.cache/bati-art-loop/iso/gardien/out/eyes_b.png",

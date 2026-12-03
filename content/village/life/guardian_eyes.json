@@ -14,9 +14,9 @@
   "presence": 1,
   "sheet": {
     "id": "guardian_eyes",
-    "frames": 2,
+    "frames": 3,
     "fps": 6,
-    "anchor": [222.0, 291.2],
+    "anchor": [277.0, 364.5],
     "day": "assets/images/village/iso/creatures/guardian_eyes.webp",
     "night": "assets/images/village/iso/creatures/guardian_eyes.nuit.webp",
     "production": false
@@ -36,8 +36,9 @@
       "weight": 1,
       "duration": [3000, 6000],
       "frames": [
-        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-        0, 0, 0, 0, 0, 1, 1
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0,
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        0, 0, 0, 0, 0, 0, 0, 0, 2, 2, 2, 2, 2, 2, 2, 2, 0, 0, 0, 0, 0, 0, 1, 1
       ],
       "next": ["prowl", "stretch"],
       "opens": true,

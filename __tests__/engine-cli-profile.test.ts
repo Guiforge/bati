@@ -69,9 +69,19 @@ type Out = {
 };
 
 const parse = (stdout: string) => JSON.parse(stdout) as Out;
+// One sample of one pair instead of 5 batches of 10 (and a warm-up): the counters, the envelope and a fake clock's
+// ratios are the same at any count, and a profile run at full count costs seconds. The spike tests, which read the
+// batches, keep the command's own counts.
+const QUICK = { samples: 1, batch: 1 };
+const OWN_COUNTS = {};
 /** The in-process entry with deps: the reference file and the clock, which `run` has no flag for. */
-const profile = (args: string[], reference: string, now?: () => number) =>
-  runProfile(["--json", ...args], now ? { reference, now } : { reference });
+const profile = (
+  args: string[],
+  reference: string,
+  now?: () => number,
+  counts: { samples?: number; batch?: number } = QUICK,
+) =>
+  runProfile(["--json", ...args], now ? { reference, now, ...counts } : { reference, ...counts });
 
 const sceneOptions = {
   roads: roadsAt,
@@ -220,7 +230,7 @@ describe("profile command", () => {
   beforeAll(() => {
     try {
       // first: it reads budget's screen once per process, so runBudget's own budget calls stay out of the spied runs below
-      const r = run(["profile", "--level", "12", "--light", "night", "--json"]);
+      const r = run(["profile", "--level", "12", "--light", "night", "--json"], { profile: QUICK });
       fullCode = r.code;
       full = parse(r.stdout);
       const withSpy = (layer: string) => {
@@ -251,8 +261,9 @@ describe("profile command", () => {
         });
         try {
           const out = parse(
-            run(["profile", "--level", "12", "--light", "night", "--without", layer, "--json"])
-              .stdout,
+            run(["profile", "--level", "12", "--light", "night", "--without", layer, "--json"], {
+              profile: QUICK,
+            }).stdout,
           );
           return { out, calls, received };
         } finally {
@@ -426,7 +437,7 @@ describe("profile command", () => {
     expect(out.steps.planWave?.ok).toBe(false);
     expect(out.steps.budget?.ok).toBe(true);
     expect(out.failures).toEqual([]);
-    expect(runProfile(args, { reference: ref, now: tick() }).stdout).toMatch(
+    expect(runProfile(args, { reference: ref, now: tick(), ...QUICK }).stdout).toMatch(
       /^planWave: .* over \(advisory\)$/m,
     );
   });
@@ -490,7 +501,7 @@ describe("profile command", () => {
   });
 
   test("without --json, each step name appears in the output", () => {
-    const r = run(["profile", "--level", "1"]);
+    const r = run(["profile", "--level", "1"], { profile: QUICK });
     expect(r.code).toBe(r.stdout.includes(" FAIL") ? 1 : 0);
     for (const s of STEPS) expect(r.stdout).toContain(s);
   });
@@ -517,7 +528,9 @@ describe("profile command", () => {
       return { ...plan, effectsOn: [...plan.effectsOn, { owner, kind: "glow", family: "test" }] };
     });
     try {
-      const out = parse(run(["profile", "--level", "12", "--light", "night", "--json"]).stdout);
+      const out = parse(
+        run(["profile", "--level", "12", "--light", "night", "--json"], { profile: QUICK }).stdout,
+      );
       for (const l of LAYERS)
         expect([l, out.layers[l]?.animatedHosts]).toEqual([
           l,
@@ -661,7 +674,7 @@ describe("profile's budget step under calibration spikes", () => {
         f,
         JSON.stringify({ "12/night": { steps: { budget: referenceBudget ?? 1 }, layers: {} } }),
       );
-      return parse(profile(["--level", "12", "--light", "night"], f, () => t).stdout);
+      return parse(profile(["--level", "12", "--light", "night"], f, () => t, OWN_COUNTS).stdout);
     } finally {
       for (const s of spies) s.mockRestore();
     }

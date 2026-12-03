@@ -70,7 +70,15 @@ const standingOf = (scene: Scene): BuildingId[] =>
   scene.layers.objects.filter((e) => e.kind === "building").map((e) => e.configId as BuildingId);
 const stagesOf = (scene: Scene): Record<string, VisualStage> =>
   Object.fromEntries(standingOf(scene).map((id) => [id, "solid" as const]));
-const staticOrder = (scene: Scene) => scene.layers.objects.filter((e) => e.rankRule === "static");
+const orders = new Map<Scene, Entity[]>();
+const staticOrder = (scene: Scene) => {
+  let o = orders.get(scene);
+  if (!o) {
+    o = scene.layers.objects.filter((e) => e.rankRule === "static");
+    orders.set(scene, o);
+  }
+  return o;
+};
 
 type Trial = { scene: Scene; input: WaveInput };
 const trial = (
@@ -159,10 +167,9 @@ const boxOf = (a: Point, b: Point): Footprint => {
 
 describe("planWave, determinism", () => {
   test("the same input over 1000 seeds gives a byte-identical plan", () => {
-    for (let i = 0; i < SEEDS; i++) {
-      const { input } = trial(i);
-      expect(JSON.stringify(planWave(input))).toBe(JSON.stringify(planWave(input)));
-    }
+    // the shared pass plans each seed once; planning it again here is the second plan of the pair
+    for (const { t, plan } of plans())
+      expect(JSON.stringify(planWave(t.input))).toBe(JSON.stringify(plan));
   });
 });
 
@@ -203,6 +210,15 @@ describe("planWave, no teleport at a wave boundary", () => {
 describe("planWave, depth", () => {
   // The static entities a walker's cell box lies behind while it uses `rank`, per STEP ms sample.
   const STEP = 100;
+  // order.slice(0, rank).find(behind), without copying the order 150 times per actor
+  const firstBehind = (order: readonly Entity[], rank: number | null, box: Footprint) => {
+    const end = rank === null ? 0 : rank < 0 ? order.length + rank : Math.min(rank, order.length);
+    for (let i = 0; i < end; i++) {
+      const e = order[i] as Entity;
+      if (behind(box, e.footprint)) return e;
+    }
+    return undefined;
+  };
   const overdrawn = (a: WaveActor, order: readonly Entity[]): string[] => {
     const out: string[] = [];
     const origin = a.segments[0]?.from as Point;
@@ -212,8 +228,7 @@ describe("planWave, depth", () => {
       const at = posAt(a.segments, t, origin);
       // G8-09: a raised actor's points carry its offset; its cell is the point less the offset
       const box: Footprint = { corner: cellOf([at[0] - ox, at[1] - oy]), size: [1, 1] };
-      const hit =
-        rank === null ? undefined : order.slice(0, rank).find((e) => behind(box, e.footprint));
+      const hit = firstBehind(order, rank, box);
       if (hit) out.push(`${a.id}@${t} behind ${hit.id}`);
     }
     return out;
@@ -511,7 +526,10 @@ describe("inhabitants and the wave", () => {
 
 describe("planWave, door stops", () => {
   const WAVES = 40;
+  const planned = new Map<string, { scene: Scene; plans: WavePlan[] }>();
   const level12 = (light: "day" | "night"): { scene: Scene; plans: WavePlan[] } => {
+    const done = planned.get(light);
+    if (done) return done;
     const scene = sceneAt(12, light, "rich");
     const base = trial(0).input;
     const plans = Array.from({ length: WAVES }, (_, i) =>
@@ -526,6 +544,7 @@ describe("planWave, door stops", () => {
         waveSinceMount: i,
       }),
     );
+    planned.set(light, { scene, plans });
     return { scene, plans };
   };
   const doors = (plans: WavePlan[]) =>

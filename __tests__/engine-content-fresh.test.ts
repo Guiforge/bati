@@ -413,15 +413,18 @@ describe("generated ground raster modules", () => {
       ),
     );
   const dir = join(ROOT, GROUND_RASTER_DIR);
+  // Pure and deterministic, and both tests only read it: generated once for the describe (about 19 s a call).
+  let out: Record<string, string> = {};
+  beforeAll(() => {
+    out = generateGroundRasterModules(baked());
+  });
 
   test("the TS modules equal generateGroundRasterModules() of the committed hashes", () => {
-    const out = generateGroundRasterModules(baked());
     for (const [p, text] of Object.entries(out))
       expect({ p, text }).toEqual({ p, text: readFileSync(join(ROOT, p), "utf8") });
   });
 
   test("the directory holds the generated TS and the referenced webp, nothing else", () => {
-    const out = generateGroundRasterModules(baked());
     const webps = new Set(
       Object.values(baked()).flatMap((ts) => ts.map((t) => `${GROUND_RASTER_DIR}/${t.hash}.webp`)),
     );

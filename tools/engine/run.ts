@@ -68,7 +68,7 @@ import { decodeArt } from "./png/index";
 import { appWave } from "./png/lights";
 import { OVERLAY_NAMES, type OverlayName, overlay, scrims } from "./png/overlay";
 import { APP_BAND, PHONE_AREA } from "./png/resolve";
-import { runProfile } from "./profile-cmd";
+import { type ProfileDeps, runProfile } from "./profile-cmd";
 import { parseRitual, ritualFrames } from "./ritual-film";
 import { runRoads } from "./roads-cmd";
 import { scaffold, scaffoldVillager, stubErrors } from "./scaffold";
@@ -1240,6 +1240,7 @@ type Deps = {
   atelier?: (args: readonly string[]) => number | null;
   agree?: AgreeDeps;
   look?: string;
+  profile?: ProfileDeps;
 };
 
 const ARGV_ONLY = new Map<string, (argv: readonly string[]) => Result>([
@@ -1249,7 +1250,6 @@ const ARGV_ONLY = new Map<string, (argv: readonly string[]) => Result>([
   ["move", runMove],
   ["place", runPlace],
   ["wave", runWave],
-  ["profile", runProfile],
 ]);
 
 /** The commands with flags of their own (png, budget, render, sheet), or null for any other. */
@@ -1267,6 +1267,7 @@ function ownCommand(argv: readonly string[], deps: Deps): Result | null {
       ...deps,
       kit: { scene: pngScene, input: pngInput, validate: validateFile },
     });
+  if (first === "profile") return runProfile(argv, deps.profile);
   const own = ARGV_ONLY.get(first ?? "");
   if (own) return own(argv);
   if (first === "diff") return runDiff(argv, deps.atelier ?? spawnAtelier, deps.baselines);

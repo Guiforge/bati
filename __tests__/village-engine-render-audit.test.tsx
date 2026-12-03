@@ -155,6 +155,19 @@ async function measure(
   }
 }
 
+// The plan-less first mount of a level and light, measured once: four describes read the same mount, and each
+// mount is a fresh one (resetVillageRuntime), so a second mount of the same case measures the same tree.
+const mounted = new Map<string, Promise<Measured>>();
+const measureOnce = (n: number, light: "day" | "night"): Promise<Measured> => {
+  const k = `${n} ${light}`;
+  let m = mounted.get(k);
+  if (!m) {
+    m = measure(n, light);
+    mounted.set(k, m);
+  }
+  return m;
+};
+
 // ---- the declared side, from the tables of costs.ts only
 
 const FIELDS = ["hostViews", "animatedHosts", "fabricProps", "images"] as const;
@@ -471,7 +484,7 @@ const uriOf = (src: number) => {
 describe.each(CASES)("render audit, level %i %s", (n, light) => {
   let m: Measured;
   beforeAll(async () => {
-    m = await measure(n, light);
+    m = await measureOnce(n, light);
   });
 
   test("every host type under the map is View, the image host, Svg or an RNSVG virtual type", () => {
@@ -805,7 +818,7 @@ describe.each(CASES)(
   (n, light) => {
     let m: Measured;
     beforeAll(async () => {
-      m = await measure(n, light);
+      m = await measureOnce(n, light);
     });
 
     // images: budget() counts a slot part whose art content has not shipped, the audit's declared() does not; the images case of the main audit covers them
@@ -875,7 +888,7 @@ describe.each(CASES)(
   (n, light) => {
     let m: Measured;
     beforeAll(async () => {
-      m = await measure(n, light);
+      m = await measureOnce(n, light);
     });
 
     test("the mounted RNSVGPath and RNSVGGroup hosts equal budget's pathViews, split by type", () => {
@@ -909,7 +922,7 @@ describe.each(CASES)(
 // Android views (ExpoImageViewWrapper and its two inner image views). PRINT_HOSTS=1 writes the table.
 describe("host breakdown", () => {
   test("level 12, night, rich: every host counted once, by type and by kind", async () => {
-    const m = await measure(12, "night");
+    const m = await measureOnce(12, "night");
     const kindOf = (h: Host) => {
       const id = typeof h.props.testID === "string" ? h.props.testID : "";
       const k = /^([a-zA-Z]+)[:-]/.exec(id)?.[1];

@@ -478,6 +478,20 @@ describe("the guardian follows the hero's crest", () => {
   // mount): later waves, a band change or midnight on screen change neither; another opening may.
   test("the guardian never changes spot or pose while the map stays open, and may on another opening", () => {
     const bear: Crest = { animal: "bear", stage: "adult" };
+    // a scene is pure and only read: composed once per day and band, where the four waves of a case asked again
+    const scenes = new Map<string, ReturnType<typeof sceneOf>>();
+    const sceneAt = (
+      light: "day" | "night",
+      day: number,
+      band: "dawn" | "day" | "dusk" | "night",
+    ) => {
+      const k = `${day} ${band}`;
+      const done =
+        scenes.get(k) ??
+        sceneOf({ n: 12, light, quality: "standard", day, band, bases: maxBases(12) });
+      scenes.set(k, done);
+      return done;
+    };
     const seen = (
       opened: { day: number; band: "dawn" | "day" | "dusk" | "night" },
       day: number,
@@ -489,7 +503,7 @@ describe("the guardian follows the hero's crest", () => {
         waveInputFor({
           content,
           input: villageInput(12, light, null, "standard", day, band, "max", {}, null, bear),
-          scene: sceneOf({ n: 12, light, quality: "standard", day, band, bases: maxBases(12) }),
+          scene: sceneAt(light, day, band),
           startMs: wave * 15_000,
           waveSinceMount: wave,
           start: {},

@@ -37,7 +37,15 @@ const LEVELS = [1, 3, 6, 9, 12];
 const ENV = { density: 3, viewport: VIEWPORT };
 
 // Scene and first-wave plan (wave 0, day 1) of a village level, as wave-cmd plans it at that quality and light.
+// Pure, and only read: composed once per case (expectedEntry asks for each case up to nine times).
+const planned = new Map<string, ReturnType<typeof composeAndPlan>>();
 const sceneAndPlan = (n: number, light: Light, quality: QualityLevel) => {
+  const k = `${n} ${light} ${quality}`;
+  const done = planned.get(k) ?? composeAndPlan(n, light, quality);
+  planned.set(k, done);
+  return done;
+};
+const composeAndPlan = (n: number, light: Light, quality: QualityLevel) => {
   const scene = composeScene(villageInput(n, light, null, quality, 1), content, {
     roads: roadsAt,
     shadows: shadowsOf,
@@ -147,6 +155,16 @@ function expectedOutput(qualities: readonly QualityLevel[], tweak?: (r: BudgetRe
   };
 }
 
+// The command's output for one argv with no spy in place: deterministic, so run once per argv. The spied test
+// below calls `run` itself.
+const ran = new Map<string, ReturnType<typeof run>>();
+const runOnce = (argv: string[]) => {
+  const k = argv.join(" ");
+  const done = ran.get(k) ?? run(argv);
+  ran.set(k, done);
+  return done;
+};
+
 const parse = (stdout: string) => {
   expect(stdout.endsWith("\n")).toBe(true);
   expect(stdout.trimEnd().split("\n")).toHaveLength(1);
@@ -198,7 +216,7 @@ describe("budget command output", () => {
   afterEach(() => jest.restoreAllMocks());
 
   test("the default is standard, one entry, with the envelope at density 3", () => {
-    const r = run(["budget", "--json"]);
+    const r = runOnce(["budget", "--json"]);
     const want = expectedOutput(["standard"]);
     expect(r.code).toBe(0);
     expect(r.stderr).toBe("");
@@ -215,16 +233,16 @@ describe("budget command output", () => {
   });
 
   test("without --json the stdout is the same single JSON line", () => {
-    expect(run(["budget"])).toEqual(run(["budget", "--json"]));
+    expect(runOnce(["budget"])).toEqual(runOnce(["budget", "--json"]));
   });
 
   test.each(QUALITIES)("--quality %s reports that quality alone", (q) => {
-    const out = parse(run(["budget", "--quality", q]).stdout);
+    const out = parse(runOnce(["budget", "--quality", q]).stdout);
     expect(out.budgets).toEqual(expectedOutput([q]).budgets);
   });
 
   test("--quality all lists rich, standard and lite, ok on the re-based content", () => {
-    const r = run(["budget", "--quality", "all", "--json"]);
+    const r = runOnce(["budget", "--quality", "all", "--json"]);
     const out = parse(r.stdout);
     expect(r.code).toBe(0);
     expect(out.ok).toBe(true);
@@ -233,7 +251,7 @@ describe("budget command output", () => {
   });
 
   test("decodedMb carries one perZoom entry per zoom level, its value the largest", () => {
-    const out = parse(run(["budget", "--quality", "rich", "--json"]).stdout) as {
+    const out = parse(runOnce(["budget", "--quality", "rich", "--json"]).stdout) as {
       budgets: { lines: Record<string, Line & { perZoom: Line[] }> }[];
     };
     const line = out.budgets[0]?.lines.decodedMb;
@@ -245,7 +263,7 @@ describe("budget command output", () => {
   });
 
   test("--quality all: the rich entry prints pathViews and svgDrawnScreens, measured, with the re-based ceilings", () => {
-    const out = parse(run(["budget", "--quality", "all", "--json"]).stdout) as {
+    const out = parse(runOnce(["budget", "--quality", "all", "--json"]).stdout) as {
       ok: boolean;
       budgets: { quality: string; ok: boolean; lines: Record<string, Line> }[];
     };
@@ -265,7 +283,7 @@ describe("budget command output", () => {
   // G7-05: the ground is baked tile images; only the cast shadows stay vector
   // G8L-06: the night lost its code pools' paths, so the worst light is now the day's
   test("--quality all: the rich path views are the level 12 night ones, 150", () => {
-    const out = parse(run(["budget", "--quality", "all", "--json"]).stdout) as {
+    const out = parse(runOnce(["budget", "--quality", "all", "--json"]).stdout) as {
       budgets: { quality: string; lines: Record<string, Line> }[];
     };
     const rich = out.budgets.find((b) => b.quality === "rich");
@@ -277,7 +295,7 @@ describe("budget command output", () => {
   });
 
   test("a ceiling of Infinity prints as null", () => {
-    const out = parse(run(["budget", "--quality", "rich"]).stdout);
+    const out = parse(runOnce(["budget", "--quality", "rich"]).stdout);
     const rich = expectedEntry("rich");
     const infinite = Object.entries(rich.lines).filter(
       ([, l]) => l.ceiling === Number.POSITIVE_INFINITY,
@@ -447,7 +465,7 @@ describe("budget command output", () => {
       );
 
   test("--quality all: every ceiling is the measured value plus a margin, never above today's", () => {
-    const out = parse(run(["budget", "--quality", "all", "--json"]).stdout) as {
+    const out = parse(runOnce(["budget", "--quality", "all", "--json"]).stdout) as {
       budgets: Printed[];
     };
     expect(out.budgets).toHaveLength(3);
@@ -618,6 +636,6 @@ describe("shipped bytes", () => {
       total: want.imageBytes + tsBytes,
     });
     expect(Object.keys(shipped.images).length).toBeGreaterThan(1);
-    expect(parse(run(["budget", "--json"]).stdout).shipped).toEqual(shipped);
+    expect(parse(runOnce(["budget", "--json"]).stdout).shipped).toEqual(shipped);
   });
 });

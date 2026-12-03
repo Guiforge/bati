@@ -25,6 +25,9 @@ export type ProfileDeps = {
   reference?: string;
   /** The clock in ms; default process.hrtime (performance.now is whole ms under jest). */
   now?: () => number;
+  /** Samples and batch size; default SAMPLES and BATCH. The counters do not depend on them, only the step times. */
+  samples?: number;
+  batch?: number;
 };
 
 type Counters = Record<
@@ -357,8 +360,9 @@ export function runProfile(argv: readonly string[], deps: ProfileDeps = {}): Res
   sample(); // warm-up
   // Sample i: per step but budget, its best pair of the batch. A reference is the median of three times the samples, so its own noise stays out of every later run's band.
   const budgetPairs: { ms: number; calib: number }[] = [];
-  const samples = Array.from({ length: update ? 3 * SAMPLES : SAMPLES }, () => {
-    const batch = Array.from({ length: BATCH }, sample);
+  const perRun = deps.samples ?? SAMPLES;
+  const samples = Array.from({ length: update ? 3 * perRun : perRun }, () => {
+    const batch = Array.from({ length: deps.batch ?? BATCH }, sample);
     for (const s of batch) for (const [name, p] of s) if (name === "budget") budgetPairs.push(p);
     return (batch[0] ?? []).map(([name], i) => {
       const pairs = batch.map((s) => s[i]?.[1] ?? { ms: 0, ratio: 0, calib: 0 });

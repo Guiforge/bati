@@ -51,7 +51,17 @@ for (const m of [
 ])
   jest.mock(m, () => ({}));
 
-const dayScene = (n: number) => sceneOf({ n, light: "day", quality: "standard", day: 1 });
+// A level's day scene and the app's side of it are pure and only read (a test that tweaks boxes copies them first):
+// composed once per level, where runAgree's fakes asked for them on every call.
+const memo = <T>(f: (n: number) => T) => {
+  const done = new Map<number, T>();
+  return (n: number): T => {
+    const hit = done.get(n) ?? f(n);
+    done.set(n, hit);
+    return hit;
+  };
+};
+const dayScene = memo((n: number) => sceneOf({ n, light: "day", quality: "standard", day: 1 }));
 const boxesOf = (n: number) => drawnBoxes(dayScene(n), "day", content);
 // decor, camp and forest art flagged production: false, the state before G8-04 switched the painted art on
 const unflaggedBoxesOf = (n: number) => {
@@ -91,7 +101,7 @@ const MAX = AGREE_LEVELS.length;
 // a portrait phone's map mount, in dp: what the app reports beside its boxes
 const AREA = { w: 1080 / 2.625, h: 2400 / 2.625 };
 /** The boxes the app draws at a level: the pose of everything but the veil, which fills the inner world, and every part contained. */
-const appSideOf = (n: number): Record<string, Box> => {
+const appSideOf = memo((n: number): Record<string, Box> => {
   const scene = dayScene(n);
   return {
     ...boxesOf(n),
@@ -99,7 +109,7 @@ const appSideOf = (n: number): Record<string, Box> => {
     ...actorBoxes(appWave(n, "day"), "day", 0), // G7-23: the atelier draws the plan's actors too
     "ambiance:veil": innerWorld(content, n),
   };
-};
+});
 
 describe("drawnBoxes: the entities png draws, at their pose", () => {
   // wave 6: a smoking district house has no painting, but the app's Decor mounts its host for the smoke (G8L-19b); png

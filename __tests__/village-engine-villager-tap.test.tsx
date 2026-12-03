@@ -9,6 +9,7 @@ import { GestureHandlerRootView } from "react-native-gesture-handler";
 import { makeMutable } from "react-native-reanimated";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 import { TamaguiProvider } from "tamagui";
+import { QUEUE_BULLE } from "@/components/village/bubbleLayout";
 import { VillagerBubble } from "@/components/village/engine/bubble/VillagerBubble";
 import * as content from "@/components/village/engine/content";
 import { Actor, PlanActor } from "@/components/village/engine/kinds/Actor";
@@ -24,7 +25,6 @@ import {
   useFacing,
   villageRuntime,
 } from "@/components/village/engine/runtime/villageRuntime";
-import { QUEUE_BULLE } from "@/components/village/iso/bulle";
 import { VillageScene } from "@/components/village/VillageScene";
 import { indiceReplique } from "@/components/village/walkers";
 import * as crestDb from "@/db/crest";

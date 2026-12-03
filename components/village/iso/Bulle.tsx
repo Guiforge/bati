@@ -35,6 +35,17 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { getTokens, Sheet, Text, Theme, XStack, YStack } from "tamagui";
 
 import { Skeleton } from "@/components/common/Skeleton";
+import {
+  cleCible,
+  coteDuPanneau,
+  etatBulle,
+  hauteurMaxBulle,
+  hauteurMaxPanneau,
+  largeurBulle,
+  type Ouverture,
+  type Placement,
+  QUEUE_BULLE,
+} from "@/components/village/bubbleLayout";
 import { bubbleModel } from "@/components/village/bubbleModel";
 import { DATE_OPTIONS, type Extra, loadExtra } from "@/components/village/detailExtra";
 import { useMouvementReduit } from "@/components/village/engine/runtime/freeze";
@@ -56,17 +67,6 @@ import type { VillageYearsView } from "@/db/villageYears";
 import { reportError } from "@/src/reportError";
 import { HAUTEUR_BARRE } from "@/src/village/tabLayout";
 import type { AppLanguage } from "@/stores/settings";
-import {
-  cleCible,
-  coteDuPanneau,
-  etatBulle,
-  hauteurMaxBulle,
-  hauteurMaxPanneau,
-  largeurBulle,
-  type Ouverture,
-  type Placement,
-  QUEUE_BULLE,
-} from "./bulle";
 
 const OUVERTURE_MS = 150;
 const ECHELLE_DEPART = 0.96;

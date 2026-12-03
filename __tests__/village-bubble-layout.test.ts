@@ -15,7 +15,7 @@ import {
   placerBulle,
   prendreOuverture,
   QUEUE_BULLE,
-} from "@/components/village/iso/bulle";
+} from "@/components/village/bubbleLayout";
 import { carteDepuisEcran, ecranDepuisCarte } from "@/components/village/mapView";
 import { HAUTEUR_BARRE } from "@/src/village/tabLayout";
 

@@ -2,7 +2,7 @@
 import { spawnSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
-import { forbiddenImports, type Read } from "@/tools/engine/imports";
+import { forbiddenImports, type Read, valueImports } from "@/tools/engine/imports";
 
 const root = process.cwd();
 
@@ -279,4 +279,52 @@ test("the content door exempts exactly engine/content.ts", () => {
   expect(grit.match(/\$filename <: not r"[^"]*"/g)).toEqual([
     '$filename <: not r".*components/village/engine/content\\.ts"',
   ]);
+});
+
+// The tools/engine row (src/engine/CLAUDE.md, Import rules): no tools/engine file loads components/ by value.
+// Every file is read, so a direct check covers tools reaching components through another tool.
+function componentImports(file: string, src: string): string[] {
+  return valueImports(src, file).flatMap((spec) => {
+    const target = spec.startsWith("@/")
+      ? spec.slice(2)
+      : spec.startsWith(".")
+        ? path.posix.join(path.posix.dirname(file), spec)
+        : null;
+    return target !== null && /^components(\/|$)/.test(target) ? [`${file} -> ${spec}`] : [];
+  });
+}
+
+// A ratchet: shrink it, never add to it. Both read db/schema values, which src/village may not import.
+const TOOLS_INTO_COMPONENTS = [
+  "tools/engine/png/app-ui.ts -> @/components/village/bubbleModel",
+  "tools/engine/scene-cmd.ts -> @/components/village/training",
+];
+
+test("no tools/engine file imports components/, beyond the ratchet", () => {
+  const found = tsFiles(path.join(root, "tools/engine"), [".ts", ".tsx"])
+    .map(rel)
+    .flatMap((f) => componentImports(f, fs.readFileSync(path.join(root, f), "utf8")));
+  expect(found.sort()).toEqual(TOOLS_INTO_COMPONENTS);
+});
+
+test.each([
+  [
+    "an @/ alias",
+    'import { x } from "@/components/village/a";',
+    ["tools/engine/png/t.ts -> @/components/village/a"],
+  ],
+  [
+    "a relative path",
+    'export { x } from "../../../components/a";',
+    ["tools/engine/png/t.ts -> ../../../components/a"],
+  ],
+  [
+    "require()",
+    'const a = require("@/components/a");',
+    ["tools/engine/png/t.ts -> @/components/a"],
+  ],
+  ["a type-only import", 'import type { X } from "@/components/a";', []],
+  ["src/village", 'import { x } from "@/src/village/a";', []],
+])("the tools check reads %s", (_name, src, expected) => {
+  expect(componentImports("tools/engine/png/t.ts", src)).toEqual(expected);
 });

@@ -47,7 +47,7 @@ Learned on the guardian, rank and gag lots (2026-12). Each line cost a bake or a
 | `tools/engine/**` | `src/engine`, `src/village`, raw content JSON, zod | components |
 | `content/village/**` | nothing | n/a |
 
-`.biome/plugins/engineImports.grit` checks direct imports (the generated-index door for all of `components/village/`, no exception), `__tests__/engine-imports.test.ts` the transitive ones. No `.tsx` under `src/engine/` or `src/village/`.
+`.biome/plugins/engineImports.grit` checks direct imports (the generated-index door for all of `components/village/`, no exception), `__tests__/engine-imports.test.ts` the transitive ones, and the `tools/engine` row on every tool file, with a two-entry ratchet (`bubbleModel`, `training`: they read `db/schema` values, which `src/village` may not). No `.tsx` under `src/engine/` or `src/village/`.
 
 ## Vocabulary
 

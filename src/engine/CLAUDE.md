@@ -16,6 +16,20 @@ Pure village engine: data in, data out. Spec: `docs/architecture/engine/SPEC.md`
 10. Keep the `svgVariables` reload contract of `PlancheCarte.tsx`: it is the only way to re-decode an image.
 11. A pure function the UI thread calls lives in `src/engine` with a `"worklet"` directive, never as a copy under `components/`.
 
+## Visual lots (painting, placing, animating)
+
+Learned on the guardian, rank and gag lots (2026-12). Each line cost a bake or a build once.
+
+1. A spot is checked at every village level it is used at, not only the one in front of you: a building that grows later hides the cell (bear, salmon pond and boar each moved once for this).
+2. An audit render is centred on the thing's real cell (`at=gx,gy`) and one is taken at the phone framing (`cadre=app`), day and night. A render framed beside it gets judged blind.
+3. Commit the bake before any atelier build: a large dirty diff kills it with `spawnSync git ENOBUFS`. One writer in the tree, nobody writes during `npm run content`.
+4. A painted animation is one strip edit (4 or 5 frames), with each frame's changed region pasted on the strip's own first frame. Frame-by-frame edits drift in colour and size; a pasted head shows a seam. A frame that will not paint cleanly is dropped and the loop re-timed, never shipped.
+5. Paid calls: a hard USD cap per lot in the brief, at most three in flight, never two sharing an input file, no personal detail in a prompt. The ceilings in `scripts/iso/openai_loop.py` are the owner's to change.
+6. The painter does not judge its own lot. Independent auditors (`mara` for painting, `anim` for motion) read the pack, each finding is checked on the image before it is acted on, and two rounds are the limit.
+7. A lot that spans several agents leaves a `HANDOVER.md` (scripts, method, state) beside its audit pack; knowledge that outlives the lot goes to `docs/`, not the scratchpad.
+8. Guardian (`crest` on a life entry): nothing glows, no fire nearby, no mascot look. It keeps its cell and pose while the screen stays on (`pinnedPlan`), and breathes through the host scale (`breath: true`), never through a two-frame swap, which reads as flicker.
+9. `.perf` APK, when the owner asks for one: clean tree, delete `android/app/build/outputs/apk/release/app-release.apk` first (a stale one fails `packageRelease`), build, `./gradlew --stop`, `adb install -r`, never uninstall.
+
 ## Flags
 
 - No engine flag: the iso map has one engine.

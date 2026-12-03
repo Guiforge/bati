@@ -299,7 +299,7 @@ describe("building config leaves the eager index", () => {
     const forge = buildingOf("forge");
     expect(Object.keys(forge).sort()).toEqual(forgeKeys);
     expect(forge.ladder).toEqual(forgeLadder);
-    expect(forge.scale).toBe(1.25);
+    expect(forge.scale).toBe(1.15); // a085f6efc: five buildings drawn smaller at the centre
     expect("plot" in forge).toBe(false);
     expect(forge.footprint).toEqual([2, 2]);
     expect(forge.images).toEqual(forgeImages);
@@ -600,54 +600,13 @@ describe("actor-side config kinds leave the eager config", () => {
       "horizonMs",
     ]);
     expect(kindOf("inhabitants").countByLevel).toEqual([3, 4, 5, 5, 6, 7, 8, 9, 10, 10, 11, 12]);
-    // G8L-19 round 2: the hall's cat and the barn's hens
-    expect(Object.keys(kindOf("life")).sort()).toEqual([
-      "birds",
-      "cat",
-      "cat_hall",
-      "dragon",
-      "fireflies",
-      "guardian_bear_adult",
-      "guardian_bear_legendary",
-      "guardian_bear_venerable",
-      "guardian_bear_young",
-      "guardian_boar_adult",
-      "guardian_boar_legendary",
-      "guardian_boar_venerable",
-      "guardian_boar_young",
-      "guardian_ermine_adult",
-      "guardian_ermine_adult_ground",
-      "guardian_ermine_legendary",
-      "guardian_ermine_legendary_ground",
-      "guardian_ermine_venerable",
-      "guardian_ermine_venerable_ground",
-      "guardian_ermine_young",
-      "guardian_ermine_young_ground",
-      "guardian_eyes",
-      "guardian_horse_adult",
-      "guardian_horse_adult_early",
-      "guardian_horse_legendary",
-      "guardian_horse_legendary_early",
-      "guardian_horse_venerable",
-      "guardian_horse_venerable_early",
-      "guardian_horse_young",
-      "guardian_horse_young_early",
-      "guardian_salmon_adult",
-      "guardian_salmon_legendary",
-      "guardian_salmon_venerable",
-      "guardian_salmon_young",
-      "guardian_stag_adult",
-      "guardian_stag_adult_early",
-      "guardian_stag_legendary",
-      "guardian_stag_legendary_early",
-      "guardian_stag_venerable",
-      "guardian_stag_venerable_early",
-      "guardian_stag_young",
-      "guardian_stag_young_early",
-      "hen",
-      "hen_barn",
-      "mice",
-    ]);
+    // every life file is a kind and nothing else: the list moved with each lot (the flock 0726a34d1, the early guardian
+    // spots cbe3a8337 and 24475b0be), the rule never did
+    const lifeFiles = readdirSync(join(__dirname, "../content/village/life"))
+      .filter((f) => f.endsWith(".json"))
+      .map((f) => f.slice(0, -".json".length));
+    expect(lifeFiles).toContain("flock");
+    expect(Object.keys(kindOf("life")).sort()).toEqual(lifeFiles.sort());
     expect(kindOf("effects")["burst.reveal"].rest).toBe(3);
     expect(kindOf("effects")["shimmer.basin"].radius).toBe(190);
     // G8L-27: the order is the priority (lite keeps water, fire, smoke, lights), the cottages' scenery before villagers
@@ -680,9 +639,15 @@ describe("actor-side config kinds leave the eager config", () => {
       day: { h: 106, key: "assets/images/village/iso/creatures/bird_bande.webp", w: 426 },
     });
     // G8L-19c, G8L-25, G8L-25b: and the painted smoke and flame sheets and the rig parts
+    // f07ce6ad6: cloths in the wind; e7d2cbf89: the great flame and the fountain's jets
     expect(Object.keys(kindOf("effectSheets"))).toEqual([
       "burst.reveal",
+      "fx.cloth.archery",
+      "fx.cloth.keep",
+      "fx.cloth.tent",
       "fx.flame",
+      "fx.flame.great",
+      "fx.fountain.jets",
       "fx.rig.champion.body",
       "fx.rig.champion.legs",
       "fx.rig.champion.tool",

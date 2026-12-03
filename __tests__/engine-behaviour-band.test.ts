@@ -135,7 +135,11 @@ describe("today's content ignores the band", () => {
       expect(json(sceneWith(i, level, "dusk"))).toBe(json(sceneWith(i, level, "day")));
     }
     // witness: the band is read, so a weighted fixture does tell dusk from day
-    expect(json(sceneWith(1, 12, "dusk", posed))).not.toBe(json(sceneWith(1, 12, "day", posed)));
+    // (day 1 alone no longer shows it since the plaza was re-laid: some day of the first twenty must)
+    const differs = Array.from({ length: 20 }, (_, i) => i + 1).some(
+      (d) => json(sceneWith(d, 12, "dusk", posed)) !== json(sceneWith(d, 12, "day", posed)),
+    );
+    expect(differs).toBe(true);
   });
 
   test("planWave gives byte-identical plans at day and at dusk over 1000 seeds", () => {
@@ -420,36 +424,49 @@ describe("byBand weights shared places, life poses and movers, and inhabitant gr
     expect(e[0]?.expected).toMatch(/place:nowhere/);
   });
 
-  // life: the hen at dusk flaps heavily and one hen at most walks
+  // life: the cat at dusk washes more and walks less. It was the hen until a4ace0d8d hid the hens (light night, no
+  // painted sheet, so placeSpots never spawns them); the cat is the animal with art the other suites moved to.
   type Life = ReturnType<Content["lifeConfig"]>;
   const lifeOf = (band: object): Content =>
     ({
       ...content,
       lifeConfig: () => {
         const l = content.lifeConfig() as unknown as Record<string, object>;
-        return { ...l, hen: { ...l.hen, byBand: band } } as unknown as Life;
+        return { ...l, cat: { ...l.cat, byBand: band } } as unknown as Life;
       },
     }) as unknown as Content;
-  const hens = (plans: WavePlan[]) =>
-    plans.flatMap((p) => p.actors.filter((a) => a.configId === "hen"));
-  const scratchShare = (plans: WavePlan[]) => {
-    const steps = hens(plans).flatMap((a) => a.steps);
-    return steps.filter((s) => s.pose === "scratch").length / steps.length;
+  const cats = (plans: WavePlan[]) =>
+    plans.flatMap((p) => p.actors.filter((a) => a.configId === "cat"));
+  const washShare = (plans: WavePlan[]) => {
+    const steps = cats(plans).flatMap((a) => a.steps);
+    return steps.filter((s) => s.pose === "wash").length / steps.length;
   };
+  // any ground animal that walks: the cat alone may sit through 60 dusks
   const walking = (p: WavePlan) =>
-    p.actors.filter((a) => a.configId === "hen" && a.steps.some((s) => s.walk)).length;
-  const heavy = lifeOf({ dusk: { poses: { scratch: 1000 }, movers: 1 } });
-  const asleep = lifeOf({ dusk: { movers: 0 } });
+    p.actors.filter((a) => a.kind === "animal" && a.steps.some((s) => s.walk)).length;
+  const heavy = lifeOf({ dusk: { poses: { wash: 1000 }, movers: 1 } });
+  // every life entry with zero movers at dusk
+  const asleep = {
+    ...content,
+    lifeConfig: () =>
+      Object.fromEntries(
+        Object.entries(content.lifeConfig() as unknown as Record<string, object>).map(([k, v]) => [
+          k,
+          { ...v, byBand: { dusk: { movers: 0 } } },
+        ]),
+      ) as unknown as Life,
+  } as unknown as Content;
 
   test("life at dusk takes the heavy pose more, and is unchanged by day", () => {
     const [plain, weighted] = [plansOf("dusk", N), plansOf("dusk", N, heavy)];
-    expect(scratchShare(weighted)).toBeGreaterThan(scratchShare(plain));
+    expect(cats(plain).length).toBeGreaterThan(0);
+    expect(washShare(weighted)).toBeGreaterThan(washShare(plain));
     expect(plansOf("day", N, heavy).map(json)).toEqual(plansOf("day", N).map(json));
   });
 
   test("a life band with zero movers has no walking animals, and day is unchanged", () => {
     const sleeping = plansOf("dusk", N, asleep);
-    expect(hens(sleeping).length).toBeGreaterThan(0);
+    expect(cats(sleeping).length).toBeGreaterThan(0);
     expect(sleeping.map(walking)).toEqual(sleeping.map(() => 0));
     expect(plansOf("dusk", N).some((p) => walking(p) > 0)).toBe(true);
     expect(plansOf("day", N, asleep).map(json)).toEqual(plansOf("day", N).map(json));

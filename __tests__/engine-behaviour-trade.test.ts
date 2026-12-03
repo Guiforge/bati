@@ -14,7 +14,7 @@ import {
 import { type Cell, cellKey, forEachCell, getCell } from "@/src/engine/core/grid";
 import { rngFromKey } from "@/src/engine/core/rng";
 import { astar } from "@/src/engine/nav/astar";
-import { walkerCosts } from "@/src/engine/roads/costs";
+import { hearthBack, walkerCosts } from "@/src/engine/roads/costs";
 import { islandAt } from "@/src/engine/scene/island";
 import type { BuildingId, QualityLevel } from "@/src/engine/scene/types";
 import { walkingContent } from "./helpers/walkingContent";
@@ -66,7 +66,8 @@ function build(i: number): Trial {
   return {
     input,
     wave: planTrades(walking, input),
-    costs: walkerCosts(content, level, island, input.animals),
+    // planTrades closes a resting villager's cell as an animal's (a walker crossed the seated man, round 7)
+    costs: walkerCosts(content, level, island, [...input.inhabitants, ...input.animals]),
   };
 }
 
@@ -156,10 +157,17 @@ function targetProblems(i: number, t: Trial, m: TradeMover): unknown[] {
         (r.length - 1 > trade.longWalkCells ? style.stop : 0) +
         (style.pause[0] ?? 0) <=
       trade.horizonMs;
+    // planTrades keeps the heart's back out of a place's cells while another remains (trade.ts weighted, hearthBack)
+    const back = new Set(
+      hearthBack(content.mapAt(t.input.villageLevel).places.roadRank).map(cellKey),
+    );
     const best = Math.min(
       ...own
         .filter(
-          (c) => !here.has(cellKey(c)) && (!taken.has(cellKey(c)) || cellKey(c) === cellKey(goal)),
+          (c) =>
+            !back.has(cellKey(c)) &&
+            !here.has(cellKey(c)) &&
+            (!taken.has(cellKey(c)) || cellKey(c) === cellKey(goal)),
         )
         .map((c) => astar(t.costs, leg[0] as Cell, c))
         .filter((r): r is Cell[] => r !== null && fits(r))

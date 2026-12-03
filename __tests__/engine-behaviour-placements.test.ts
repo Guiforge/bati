@@ -11,12 +11,13 @@ import { maskOf } from "@/content/village/generated/masks";
 import { staticOrder } from "@/content/village/generated/order";
 import { roadsAt } from "@/content/village/generated/roads";
 import { shadowsOf } from "@/content/village/generated/shadows";
-import { squarePlace } from "@/src/engine/behaviour/placements";
+import { coinCells, squarePlace } from "@/src/engine/behaviour/placements";
 import { behind } from "@/src/engine/core/footprint";
 import { type Cell, cellKey } from "@/src/engine/core/grid";
 import { ART_CELL_PX, CELL_DP, type Point, project } from "@/src/engine/core/projection";
 import { blocksAt } from "@/src/engine/nav/occupancy";
 import type { StageMask } from "@/src/engine/pick/pick";
+import { hearthBack } from "@/src/engine/roads/costs";
 import {
   CONTACT_SHADOW,
   FIGURE_HEIGHT,
@@ -29,6 +30,7 @@ import { islandOn } from "@/src/engine/scene/fields";
 import { standingAt } from "@/src/engine/scene/ground";
 import { KINDS } from "@/src/engine/scene/kinds";
 import { sortObjects } from "@/src/engine/scene/order";
+import { coinDrawn } from "@/src/engine/scene/overlay";
 import { restingHosts } from "@/src/engine/scene/parked";
 import { SUN } from "@/src/engine/scene/shadows";
 import type { Entity, Scene } from "@/src/engine/scene/types";
@@ -206,8 +208,27 @@ const feetOnFront = (scene: Scene, cell: Cell) => {
       );
     });
 };
+// placeInhabitants keeps idle figures off the heart's back (roads/costs.ts hearthBack) and off the cells a rank coin
+// is drawn over (compose.ts coinCells with the cover box): those are no standing spot either
+const coinMemo = new WeakMap<Scene, Set<string>>();
+const coinsOf = (scene: Scene) => {
+  const known = coinMemo.get(scene);
+  if (known) return known;
+  const { box } = content.inhabitantsConfig().cover;
+  const plaques = scene.layers.overlay.filter((e) => e.slot.some((p) => p.visual === "plaque"));
+  const made = coinCells(plaques.map(coinDrawn), scene.occupancy, {
+    w: box.w * CELL_DP,
+    h: box.h * CELL_DP,
+  });
+  coinMemo.set(scene, made);
+  return made;
+};
 const eligible = (scene: Scene, n: number, cell: Cell) =>
   islandOn(content, n)(cell[0], cell[1]) &&
+  !hearthBack(content.mapAt(n).places.roadRank).some((c) => cellKey(c) === cellKey(cell)) &&
+  !coinsOf(scene).has(cellKey(cell)) &&
+  // G8L-36 crownFront: nobody rests in front of a crown, the great fire's too since e7d2cbf89 (crowns from level 10)
+  !(scene.crownFront ?? []).includes(cellKey(cell)) &&
   blocksAt(scene.occupancy, cell) === "none" &&
   coverAtCell(scene, cell) <= config.cover.max &&
   !feetOnPainting(scene, cell) &&
@@ -470,10 +491,12 @@ describe("the 30 % rule", () => {
 });
 
 describe("pairs and stories", () => {
-  const where = (find: (scene: Scene, n: number) => boolean) => {
-    for (const n of LEVELS) for (const day of DAYS) if (find(sceneAt(n, day), n)) return [n, day];
+  const where = (find: (scene: Scene, n: number) => boolean, days: readonly number[] = DAYS) => {
+    for (const n of LEVELS) for (const day of days) if (find(sceneAt(n, day), n)) return [n, day];
     return null;
   };
+  // sentry_asleep first plays on day 18 (level 6, seat [14,8], 61bacc710): its search runs days 1 to 20
+  const DAYS_TO_20 = Array.from({ length: 20 }, (_, i) => i + 1);
 
   test("a talking pair is two inhabitants on one two-cell footprint, each with its own box, the pair painted once", () => {
     const at = where((scene) => pairsOf(scene).length > 0);
@@ -531,7 +554,8 @@ describe("pairs and stories", () => {
   test.each(Object.keys(storyAt) as (keyof typeof storyAt)[])(
     "the story %s plays at some level and day of the real composed scene",
     (id) => {
-      expect(where((scene, n) => storyAt[id](scene, n))).not.toBeNull();
+      const days = id === "sentry_asleep" ? DAYS_TO_20 : DAYS;
+      expect(where((scene, n) => storyAt[id](scene, n), days)).not.toBeNull();
     },
     300_000,
   );
@@ -594,15 +618,24 @@ describe("the party", () => {
     300_000,
   );
 
-  test("at least three stand on the square on eight of ten days at some level from 6", () => {
-    const best = LEVELS.filter((n) => n >= 6).map((n) => {
+  // 2026-12-03: the owner looked at the phone and accepted the emptier fire square (the hearth's back and the coins
+  // closed, the plaza re-laid). Measured over days 1 to 20: level 6 has someone on the square on 18 days (34 figure-days,
+  // three or more on 7), level 12 on 16 days (18 figure-days). The floors sit just under, so a square emptied further fails.
+  test.each([
+    [6, 17, 32],
+    [12, 15, 16],
+  ])(
+    "level %i, days 1 to 20: someone on the square on %i days at least, %i figure-days at least",
+    (n, days, figures) => {
       const square = new Set(squareOf(n).map(cellKey));
-      return DAYS.filter(
-        (d) => inhabitants(sceneAt(n, d)).filter((e) => square.has(cellKey(cellOf(e)))).length >= 3,
-      ).length;
-    });
-    expect(Math.max(...best)).toBeGreaterThanOrEqual(8);
-  }, 300_000);
+      const on = Array.from({ length: 20 }, (_, i) => i + 1).map(
+        (d) => inhabitants(sceneAt(n, d)).filter((e) => square.has(cellKey(cellOf(e)))).length,
+      );
+      expect(on.filter((k) => k > 0).length).toBeGreaterThanOrEqual(days);
+      expect(on.reduce((a, b) => a + b, 0)).toBeGreaterThanOrEqual(figures);
+    },
+    300_000,
+  );
 });
 
 describe("the CLI", () => {

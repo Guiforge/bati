@@ -10,7 +10,7 @@ import { join } from "node:path";
 import * as content from "@/content/village/generated/index.node";
 import { maskOf } from "@/content/village/generated/masks";
 import { staticOrder as staticOrderOf } from "@/content/village/generated/order";
-import type { VisualStage } from "@/src/engine/behaviour/life";
+import { isGuardian, type VisualStage } from "@/src/engine/behaviour/life";
 import {
   activeSegment,
   coordAt,
@@ -29,6 +29,7 @@ import { type Cell, cellKey } from "@/src/engine/core/grid";
 import { type Point, tileAt } from "@/src/engine/core/projection";
 import { rngFromKey } from "@/src/engine/core/rng";
 import { cycleMs } from "@/src/engine/core/time";
+import { hearthBack } from "@/src/engine/roads/costs";
 import { composeScene } from "@/src/engine/scene/compose";
 import { slotFits } from "@/src/engine/scene/merge";
 import type { BuildingId, Entity, QualityLevel, Scene, SceneInput } from "@/src/engine/scene/types";
@@ -203,7 +204,8 @@ describe("planWave, no teleport at a wave boundary", () => {
       }
     }
     expect(shown).toBeGreaterThan(missing.length * 10);
-    expect(missing.every((id) => id.startsWith("trader:"))).toBe(true);
+    // a flier with `flights` (the flock) crosses only some waves (mood.ts crossesThisWave): absent from most by design
+    expect(missing.filter((id) => !id.startsWith("trader:") && !id.startsWith("air:"))).toEqual([]);
   });
 });
 
@@ -283,9 +285,11 @@ describe("planWave, depth", () => {
   });
 });
 
-/** Every square cell holds an actor's end or an inhabitant: the party can bring nobody more. */
+/** Every square cell holds an actor's end or an inhabitant, or is the heart's back (plan.ts party: nobody's goal,
+ * roads/costs.ts hearthBack): the party can bring nobody more. */
 const squareFull = (t: Trial, plan: WavePlan, square: ReadonlySet<string>) => {
   const held = new Set([
+    ...hearthBack(content.mapAt(t.input.villageLevel).places.roadRank).map(cellKey),
     ...plan.actors.map((a) => cellKey(plan.ends[a.id] as Cell)),
     ...t.scene.layers.objects
       .filter((e) => e.kind === "inhabitant")
@@ -315,7 +319,15 @@ describe("planWave, the party", () => {
     });
     expect(partyPlans().every(({ plan }) => plan.party)).toBe(true);
     expect(seen.filter((x) => !x.on && !x.full).map((x) => x.id)).toEqual([]);
-    expect(seen.filter((x) => x.on).length).toBeGreaterThan(seen.length / 2);
+    // the party gathers: every plan with a square brings traders onto it (the "more than half of all traders" witness
+    // went under half once the heart's back left the party's goals, roads/costs.ts hearthBack)
+    const gathered = partyPlans()
+      .filter(({ t, plan }) => squareOf(t).size > 0 && traders(plan).length > 0)
+      .map(({ t, plan }) =>
+        traders(plan).some((a) => squareOf(t).has(cellKey(plan.ends[a.id] as Cell))),
+      );
+    expect(gathered.length).toBeGreaterThan(0);
+    expect(gathered.filter((g) => !g)).toEqual([]);
   });
 
   test("without party the plan is not a party and some trader ends off the square", () => {
@@ -380,14 +392,28 @@ describe("planWave, caps and quality", () => {
     }
   });
 
-  test("at lite the plan has no animal and no air actor", () => {
+  // plan.ts `still`: a quality without animals and birds keeps the guardian alone, on its first frame, with no breath
+  test("at lite the plan has no animal and no air actor but a guardian held still on one frame", () => {
+    const life = content.lifeConfig() as unknown as Record<string, object>;
+    const guardian = (a: WaveActor) => isGuardian(life[a.configId] ?? {});
     let withTraders = 0;
+    let guardians = 0;
     for (let i = 0; i < 40; i++) {
       const plan = planWave(trial(i, {}, "lite").input);
-      expect(plan.actors.filter((a: WaveActor) => a.kind !== "trader")).toEqual([]);
+      const others = plan.actors.filter((a: WaveActor) => a.kind !== "trader");
+      expect(others.filter((a) => !guardian(a)).map((a) => a.id)).toEqual([]);
+      for (const g of others) {
+        guardians++;
+        expect({ id: g.id, still: g.still, frames: g.steps.map((s) => s.frames.length) }).toEqual({
+          id: g.id,
+          still: true,
+          frames: g.steps.map(() => 1),
+        });
+      }
       if (traders(plan).length > 0) withTraders++;
     }
     expect(withTraders).toBeGreaterThan(0);
+    expect(guardians).toBeGreaterThan(0);
   });
 
   test("at rich an animal and an air actor appear, ids follow the naming scheme", () => {

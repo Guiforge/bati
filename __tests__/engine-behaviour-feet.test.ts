@@ -66,6 +66,12 @@ const cellOf = (a: WaveActor, t: number): Cell => {
   return tileAt([px - ox, py - oy]);
 };
 
+// 681bf23a2: a building's `passable` cells carry the road (the high road's deck over the stream): open ground.
+const carries = (e: Entity, [x, y]: Cell) =>
+  (content.passable[e.configId as keyof typeof content.passable] ?? []).some(
+    ([i, j]) => e.footprint.corner[0] + i === x && e.footprint.corner[1] + j === y,
+  );
+
 // Ground truth from the scene and the content: the island, the water, the footprints that block.
 function groundViolations(level: number, light: "day" | "night", day: number, wave: number) {
   const scene = sceneAt(level, light, day);
@@ -88,7 +94,7 @@ function groundViolations(level: number, light: "day" | "night", day: number, wa
         ? "off the island"
         : wet.has(cellKey(c)) && !bridged.has(cellKey(c))
           ? "in water"
-          : solid.find((e) => overlaps(e.footprint, here))?.id;
+          : solid.find((e) => overlaps(e.footprint, here) && !carries(e, c))?.id;
       checked++;
       if (why) bad.push(`${level}/${light}/d${day}/w${wave} ${a.id} t${t} cell ${c} ${why}`);
     }

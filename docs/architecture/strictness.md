@@ -1,5 +1,5 @@
 ---
-title: Strictness: tsconfig, Biome, GritQL plugins
+title: "Strictness: tsconfig, Biome, GritQL plugins"
 type: technical
 status: active
 updated: 2026-12-03

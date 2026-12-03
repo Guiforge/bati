@@ -19,7 +19,7 @@ npm run licenses:check           # when the lockfile moves
 npx expo-doctor                  # when a dependency moves
 ```
 
-Builds and measurements: the `android-builds` skill. Driving the app: the `device-check` skill.
+Builds and measurements (dev, `--no-dev --minify`, `.perf` release): the `android-builds` skill. Driving the app: the `device-check` skill.
 
 ## Don't run
 
@@ -28,10 +28,13 @@ Builds and measurements: the `android-builds` skill. Driving the app: the `devic
 - **Expo Go**: it cannot run this app; use the dev build.
 - **`adb uninstall com.guiforge.bati`** (or `pm clear` on it) to fix `INSTALL_FAILED_UPDATE_INCOMPATIBLE`:
   it deletes the hero's SQLite database. The dev build installs beside it as `com.guiforge.bati.dev`
-  ([`plugins/withAndroidLocalAppId.js`](plugins/withAndroidLocalAppId.js)). Hook-enforced.
+  ([`plugins/withAndroidLocalAppId.js`](plugins/withAndroidLocalAppId.js)), and the measuring build as
+  `com.guiforge.bati.perf`; both hold their own database. Hook-enforced.
 - **`npm run db:generate`** output committed unread (see Database migrations).
 - **`git checkout -- <path>`, `git restore <path>`, `git stash pop`**: they discard the user's
   uncommitted work. Hook-enforced ([`.claude/hooks/guard-bash.sh`](.claude/hooks/guard-bash.sh)).
+- **`maestro test` without `--device <serial>`**: Maestro ignores `ANDROID_SERIAL` and once wiped
+  the USB phone's app. Hook-enforced.
 - A performance number from a dev build.
 
 ## Working rules
@@ -61,9 +64,9 @@ Each one passed `tsc`, Biome and jest, and showed only on a device.
 // GOOD: act only when the question was on screen (FormSheet's onClose already does this).
 <Sheet open={open} onOpenChange={(o) => { if (!o && open) disconnect() }} />
 
-// BAD: jest.mock factories are hoisted above the const: the screen binds `undefined` for the
-// whole file, the first test fails oddly and the next ones find no testID.
-const create = jest.fn(); jest.mock("@/db/x", () => ({ create }));
+// BAD: jest.mock factories are hoisted above the const, which is still `undefined` when the
+// factory runs: the screen binds it for the whole file, the next tests find no testID.
+const mockCreate = jest.fn(); jest.mock("@/db/x", () => ({ create: mockCreate }));
 // GOOD: read the mock at call time.
 const mockCreate = jest.fn(); jest.mock("@/db/x", () => ({ create: (...a: unknown[]) => mockCreate(...a) }));
 
@@ -125,7 +128,7 @@ Every rule is a bug that shipped past a green `tsc` + Biome + jest. The bug behi
 - **Copy lives in `locales/*.json`, all of it**, read through [`src/i18n/copy.ts`](src/i18n/copy.ts);
   the exceptions are in [`docs/product/writing.md`](docs/product/writing.md) § *Where copy lives*.
 - **Copy has rules, and most of them are measured.** No em dash reaches a reader, the app says
-  `tu`, the policy `vous` (`__tests__/locale-style.test.ts`, `writing.md`). Docs and comments are exempt.
+  `tu`, only the policy says `vous` (`__tests__/locale-style.test.ts`, `writing.md`). Docs and comments are exempt.
 
 ### Data safety
 

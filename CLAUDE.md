@@ -5,7 +5,7 @@
 Required, installed globally (`git clone --depth 1 https://github.com/garrytan/gstack.git
 ~/.claude/skills/gstack && cd ~/.claude/skills/gstack && ./setup --team`).
 [`.claude/hooks/check-gstack.sh`](.claude/hooks/check-gstack.sh) blocks every skill call while it
-is missing: do not work around it. Use `/browse` for all web browsing.
+is missing. If it is missing, stop and tell the user to install it; do not work around it. Use `/browse` for all web browsing.
 
 ## Skill routing
 

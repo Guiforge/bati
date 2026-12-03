@@ -1,12 +1,10 @@
 {
   "permissions": {
     "allow": [
-      "Bash(npx tsc --noEmit*)",
-      "Bash(rtk tsc *)",
-      "Bash(npx jest __tests__/*)",
-      "Bash(npm run test:quick*)",
-      "Bash(npm run deadcode)",
-      "Bash(adb exec-out screencap *)"
+      "Bash(npx tsc --noEmit)",
+      "Bash(npx tsc -p tsconfig.json --noEmit)",
+      "Bash(npm run test:quick)",
+      "Bash(npm run deadcode)"
     ]
   },
   "hooks": {

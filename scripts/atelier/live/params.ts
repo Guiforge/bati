@@ -3,7 +3,6 @@
 import * as content from "@/components/village/engine/content";
 import { rawColors } from "@/constants/rawColors";
 import { LIGHT_LOOKS, LIGHT_RHYTHMS, PARTICLE_LOOKS } from "@/src/engine/effects/motion";
-import { BIRD_SHADOW } from "@/src/engine/scene/art";
 
 export type Knob = {
   group: string;
@@ -306,14 +305,6 @@ export function knobs(): Knob[] {
       map.ambiances.day,
       "washOpacity",
       [0, 0.6, 0.01],
-    ),
-    field(
-      "Birds",
-      "bird shadow opacity",
-      "src/engine/scene/art.ts BIRD_SHADOW.alpha",
-      BIRD_SHADOW,
-      "alpha",
-      [0, 1, 0.01],
     ),
     fields(
       "Camera",

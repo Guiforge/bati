@@ -64,7 +64,7 @@ export const KIND_COSTS: Record<EntityKind, RenderCost> = {
   animal: cost(3, 2, [], 1), // the host, its contact shadow View, the wrapper that clips its sheet to one frame (not the shadow), and the sheet's image, slid to the step's frame: the second animated host
   trophy: cost(),
   monument: cost(),
-  air: cost(1, 1, [], 1), // the first frame of its sheet
+  air: cost(1, 2, [], 1), // the host (its flight) and its sheet image, slid to the wing beat's frame (fix7): two animated hosts, as an animal
   cloudShadow: cost(1, 0, ["pose"]), // the drift is CLOUD_LAYER_COST's one animated wrapper
   overlay: cost(),
   field: cost(0), // baked into the ground tile images; drawn as nothing of its own

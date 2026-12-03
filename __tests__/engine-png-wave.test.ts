@@ -23,11 +23,11 @@ import {
 import * as content from "@/content/village/generated/index.node";
 import { gestureOf, gestureY, STEP_BOB, STEP_MS } from "@/src/engine/behaviour/gestures";
 import { pointAt, type WaveActor, type WavePlan } from "@/src/engine/behaviour/plan";
-import { BIRD_SHADOW, figureScale, footShadow } from "@/src/engine/scene/art";
+import { figureScale, footShadow } from "@/src/engine/scene/art";
 import { artPose } from "@/src/engine/scene/poses";
 import type { Scene } from "@/src/engine/scene/types";
 import { type ActorDraw, actorArt, actorsAt } from "@/tools/engine/png/actors";
-import { colour, drawScene, type PngInput, type Raster } from "@/tools/engine/png/draw";
+import { drawScene, type PngInput, type Raster } from "@/tools/engine/png/draw";
 import { png, renderInstalled } from "@/tools/engine/png/index";
 import { run } from "@/tools/engine/run";
 
@@ -328,9 +328,8 @@ describe("drawScene paints the actors", () => {
       },
     );
     expect(asked.sort()).toEqual(["air:birds@0,0", "animal:cat@1,1", "trader:smith"]);
-    // G8L-19c: a bird is only its shadow on the ground, its painting filled with BIRD_SHADOW
-    const ink = colour(BIRD_SHADOW.token).c;
-    expect(px(r, -80, -35)).toEqual([...ink, Math.round(255 * BIRD_SHADOW.alpha)]);
+    // fix7: a bird is drawn as painted (it was a faded ink silhouette)
+    expect(px(r, -80, -35)).toEqual(RED);
     const dot = px(r, 20, -30);
     expect([
       dot[3],

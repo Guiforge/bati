@@ -6,7 +6,6 @@ import Animated, {
   useSharedValue,
   withTiming,
 } from "react-native-reanimated";
-import { rawColors } from "@/constants/rawColors";
 import {
   type Gesture,
   gestureOf,
@@ -20,7 +19,6 @@ import { activeSegment, coordAt, veilAlpha } from "@/src/engine/behaviour/plan";
 import { daySeed } from "@/src/engine/core/rng";
 import { breathScale } from "@/src/engine/effects/motion";
 import {
-  BIRD_SHADOW,
   figureScale,
   footShadow,
   NIGHT_FIGURE_BRIGHTNESS,
@@ -195,10 +193,6 @@ function holdOver(segments: readonly WaveSegment[], seg: number, startMs: number
   );
 }
 
-/** A bird is drawn as its shadow on the ground alone (G8L-19c): its painting filled with BIRD_SHADOW, faded. */
-const lookOf = (kind: WaveActor["kind"]): { fade: number; tint?: string } =>
-  kind === "air" ? { fade: BIRD_SHADOW.alpha, tint: rawColors[BIRD_SHADOW.token] } : { fade: 1 };
-
 /** A step's lift (0), lean (1) or scale (2) at `local`; at rest outside a walk segment. */
 function stepOf(
   gesture: Gesture | null,
@@ -263,12 +257,11 @@ function breathOf(
     : 1;
 }
 
-/** The actor's one body image: an animal's slides by frame, a trader's stands. */
+/** The actor's one body image: an animal's or a bird's slides by frame (a bird's wing beat), a trader's stands. */
 function Body({
   actor,
   figure: { art, pose, box, size },
   level,
-  tint,
   settle,
   startMs,
   t,
@@ -276,7 +269,6 @@ function Body({
   actor: WaveActor;
   figure: ReturnType<typeof figureOf>;
   level: number;
-  tint: string | undefined;
   settle: () => void;
   startMs: number;
   t: SharedValue<number>;
@@ -290,7 +282,6 @@ function Body({
       svgVariables: { "--detail": level },
       contentFit: "contain",
       transition: 0,
-      tintColor: tint,
       onLoad: settle,
       onError: (e: { error: string }) => {
         reportError("village.image", e.error);
@@ -300,7 +291,7 @@ function Body({
   const flat = { position: "absolute", left: 0, top: 0, width: box?.w, height: box?.h } as const;
   return imageProps ? (
     // one host per actor: its source swaps in place at a segment change, and the old frame is the host's own until the new one decodes (no second host for the budget to count).
-    actor.kind === "animal" ? (
+    actor.kind !== "trader" ? (
       <SheetImage
         {...imageProps}
         style={flat}
@@ -345,7 +336,6 @@ export function PlanActor({
   // Read on the JS side; a worklet gets the string. Only a trader has a gesture.
   const gesture = actor.kind === "trader" ? gestureOf(content, actor.configId) : null;
   const { veils } = actor;
-  const { fade, tint } = lookOf(actor.kind);
   // An animal whose life entry says `breath` (the guardian's still poses) breathes all the time, as an inhabitant does:
   // a slow scale about its feet on the map's clock, never a frame swap (two swapped frames read as a flicker).
   const breathes =
@@ -368,8 +358,8 @@ export function PlanActor({
     const act = activeSegment(actor.segments, local);
     // scalars only: the frame allocates nothing but the style it returns, whose shape never changes
     return {
-      // hidden behind a building it would seem to stand on (A2); a bird is only its shadow gliding over the ground
-      opacity: veilAlpha(veils, local) * fade,
+      // hidden behind a building it would seem to stand on (A2); a bird is drawn painted, flapping (fix7: its shadow read as a dark blob)
+      opacity: veilAlpha(veils, local),
       transform: [
         { translateX: coordAt(actor.segments, local, 0) },
         {
@@ -389,7 +379,6 @@ export function PlanActor({
       actor={actor}
       figure={{ art, pose, box, size }}
       level={level}
-      tint={tint}
       settle={settle}
       startMs={startMs}
       t={t}

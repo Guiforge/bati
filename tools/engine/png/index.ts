@@ -187,8 +187,8 @@ export function pngFrames(input: PngInput, ts: readonly number[], options: Optio
         const raster = rasters.get(d.found.art.key);
         if (!raster) return null;
         const { columns, rows, frame, frames, fps } = d.found.sheet;
-        // the app draws the first frame of a sheet
-        return { ...raster, sheet: { columns, rows, frame, frames, fps, rest: 0 } };
+        // the cell drawActors names (a bird's wing beat, else the first)
+        return { ...raster, sheet: { columns, rows, frame, frames, fps, rest: d.frame } };
       },
     );
     options.after?.(out);

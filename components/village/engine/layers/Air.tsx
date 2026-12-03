@@ -49,7 +49,7 @@ function Dot({ actor, startMs, t }: { actor: WaveActor; startMs: number; t: Shar
   );
 }
 
-/** The plan's air actors: birds draw the first frame of their sheet, fireflies a glowing dot; both are moved by the clock alone. */
+/** The plan's air actors: birds draw their sheet flapping (frameAt on their crossing step), fireflies a glowing dot; both are moved by the clock alone. */
 export function Air({
   plan,
   t,

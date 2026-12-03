@@ -1,6 +1,7 @@
 // The plan's traders, animals and birds as the app draws them at time t: position from plan.ts's worklets, sheet from kinds/art.ts, depth from the segments' ranks.
 import * as content from "@/content/village/generated/index.node";
 import { gestureOf, gestureRotate, gestureY } from "@/src/engine/behaviour/gestures";
+import { frameAt } from "@/src/engine/behaviour/life";
 import {
   activeSegment,
   pointAt,
@@ -37,6 +38,9 @@ export type ActorDraw = {
   alpha: number;
   /** The figure turned about its box's centre, degrees clockwise: PlanActor's rotate (a step's lean, a work swing). */
   deg: number;
+  /** The sheet cell drawn: a bird's wing beat (frameAt, as Body's SheetImage), 0 for the rest. */
+  // shortcut: an animal's png draws cell 0 while the app slides it too; give it frameAt when a capture needs its pose
+  frame: number;
 };
 
 export type Art = { key: string; w: number; h: number };
@@ -78,6 +82,10 @@ export function actorArt(
   return sheet && art ? { art, sheet } : undefined;
 }
 
+/** A bird's wing beat on the clock, as Body's SheetImage slides it; cell 0 for the rest. */
+const beatOf = (a: WaveActor, local: number, fps: number) =>
+  a.kind === "air" ? frameAt(a.steps, local, fps) : 0;
+
 const drawOf = (a: WaveActor, local: number, light: "day" | "night"): ActorDraw | null => {
   if (a.kind === "air" && !nodeHasArt(a.configId, light)) return null; // a firefly: lights.ts draws it
   const sheet = sheetOf(a.kind, a.segments[segmentAt(a.segments, local)]);
@@ -113,6 +121,7 @@ const drawOf = (a: WaveActor, local: number, light: "day" | "night"): ActorDraw 
     found,
     alpha: veilAlpha(a.veils, local),
     deg: gesture && seg ? gestureRotate(gesture, seg, local) : 0,
+    frame: beatOf(a, local, info.fps),
     rank:
       a.kind === "air"
         ? null

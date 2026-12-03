@@ -488,8 +488,8 @@ describe("budget, waves and mounts", () => {
     const r = run(s, "rich", plan);
     expect(r.lines.animalsAndBirds.value).toBe(sceneBirds + 2);
     // an air actor is an active host too (KIND_COSTS.air), a walker-free plan still counts animals
-    // the animal's two animated hosts and the air actor's one
-    expect(r.lines.activeAnimatedHosts.value).toBe(3);
+    // the animal's two animated hosts and the air actor's two (fix7: its sheet slides to the wing beat)
+    expect(r.lines.activeAnimatedHosts.value).toBe(4);
   });
 
   test("plan actors add their KIND_COSTS rows to total and perKind", () => {
@@ -679,10 +679,10 @@ describe("budget, door glows", () => {
     expect(with_.active - without.active).toBe(2 * DOOR_GLOW_COST.animatedHosts);
   });
 
-  test("an air actor costs one animated host drawing the first frame of its sheet", () => {
+  test("an air actor costs two animated hosts: its flight and its sheet slid to the wing beat", () => {
     expect(KIND_COSTS.air).toEqual({
       hostViews: 1,
-      animatedHosts: 1,
+      animatedHosts: 2,
       fabricProps: 0,
       paths: 0,
       groups: 0,

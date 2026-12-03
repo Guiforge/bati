@@ -648,12 +648,12 @@ function lifeActors(
   );
 }
 
-/** A crossing bird's shadow (G8L-19c, WOW-CHECKLIST rule 5: the cheap good trick): how far either side of its cell it
+/** A crossing bird (G8L-19c, WOW-CHECKLIST rule 5: the cheap good trick): how far either side of its cell it
  * starts and ends, dp, from past one edge of the island to past the other, and how much its line slopes. The bird is
- * never drawn, only its shadow gliding over the ground (Air.tsx, png's actorPainter). */
+ * drawn painted and flapping in the air layer (fix7; its shadow alone read as a dark blob), Air.tsx and png's actorPainter. */
 export const FLIGHT = { reach: 520, rise: 60 } as const;
 
-/** A bird's crossing (G8L-19c): its shadow's one straight glide over the whole wave, from past one side of the island to
+/** A bird's crossing (G8L-19c): its one straight flight over the whole wave, from past one side of the island to
  * past the other, its side and slope seeded by the day and its spot. It starts and ends off the island, so
  * the jump back between two waves is never seen. */
 function crossing(spot: Spot, content: Content, horizonMs: number, lead: number): WaveActor {

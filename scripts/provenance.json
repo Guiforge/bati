@@ -4966,12 +4966,12 @@
   "assets/images/village/iso/creatures/bird_flock.nuit.webp": {
     "model": "none (composed from bird_bande.webp by script)",
     "derived_from": ["assets/images/village/iso/creatures/bird_flock.webp"],
-    "how": "Its night: scripts/iso/famille_jour.nuit with no lights (the flock is a day flier; the path is there because a sheet names both)."
+    "how": "Its night: scripts/iso/famille_jour.nuit with no lights over the whole 4-frame strip (the flock is a day flier; the path is there because a sheet names both)."
   },
   "assets/images/village/iso/creatures/bird_flock.webp": {
     "model": "none (composed from bird_bande.webp by script)",
     "derived_from": ["assets/images/village/iso/creatures/bird_bande.webp"],
-    "how": "The flock of a living-village lot (fix5): seven birds of bird_bande.webp (its wings-up and wings-down frames, scaled 0.5 to 0.72) laid in a loose V on one 460x230 frame by ~/.cache/bati-art-loop/iso/gardien/flock/flock.py, no paid call. Air draws it as one shadow crossing the sky, as it draws the birds. WebP q88 with alpha."
+    "how": "The flock of a living-village lot (fix5): seven birds of bird_bande.webp (its wings-up and wings-down frames, scaled 0.5 to 0.72) in a loose V. fix7: a 4-frame flap strip (4 x 460x230), each bird cycling up, up, down, down from its own phase and lifting 2 art px on the downstroke, by ~/.cache/bati-art-loop/iso/gardien/flock/flock7.py, no paid call. Air draws it painted, its sheet sliding to the wing beat. WebP q88 with alpha."
   },
   "assets/images/village/iso/creatures/guardian_bear_adult.nuit.webp": {
     "model": "gpt-image-2.6-sunburst (OpenAI Images API), quality high, complexity medium",

@@ -54,9 +54,6 @@ export const FIGURE_SHADOW = {
 export const figureShadowAlpha = (light: "day" | "night") =>
   light === "night" ? FIGURE_SHADOW.night : 1;
 
-/** A crossing bird is drawn as its shadow on the ground (G8L-19c): its painting filled with this token at this opacity. */
-export const BIRD_SHADOW = { token: "isoInk", alpha: 0.2 } as const;
-
 /** Until night actor sheets exist (they are the day images in content), a figure's body draws darker at night: one factor, read by the PNG and by the app. */
 export const NIGHT_FIGURE_BRIGHTNESS = 0.5;
 export const nightFigure = (e: Entity, light: "day" | "night") =>

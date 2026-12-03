@@ -13,7 +13,6 @@ import type { AmbianceView } from "@/src/engine/lighting/ambiance";
 import { isMist, MIST } from "@/src/engine/lighting/entities";
 import { LIGHT_TOKEN } from "@/src/engine/lighting/lights";
 import {
-  BIRD_SHADOW,
   FIGURE_SHADOW,
   figureShadowAlpha,
   NIGHT_FIGURE_BRIGHTNESS,
@@ -511,19 +510,6 @@ function dimmed(img: Raster, factor: number): Raster {
   return { ...img, data };
 }
 
-/** A bird's shadow: its painting filled with BIRD_SHADOW's token, its alpha scaled by BIRD_SHADOW's. */
-function silhouette(img: Raster): Raster {
-  const { c } = colour(BIRD_SHADOW.token);
-  const data = copyOf(img.data);
-  for (let i = 0; i < data.length; i += 4) {
-    data[i] = c[0];
-    data[i + 1] = c[1];
-    data[i + 2] = c[2];
-    data[i + 3] = Math.round((data[i + 3] ?? 0) * BIRD_SHADOW.alpha);
-  }
-  return { ...img, data };
-}
-
 /** A copy of the raster with its alpha scaled: a figure fading at a veil (plan.ts veilAlpha), as the app's host opacity. */
 export function faded(img: Raster, alpha: number): Raster {
   const data = copyOf(img.data);
@@ -719,10 +705,9 @@ function fillFloor(r: Raster, colourValue: string, area: Box): void {
 /** The box an entity's art is drawn in: a baked ground tile bleeds into its neighbours. */
 const poseOf = (e: Entity) => (e.configId === GROUND_RASTER ? bled(e.pose) : e.pose);
 
-/** A figure's raster as drawn: a bird only its shadow on the ground (BIRD_SHADOW, as Air.tsx tints and fades it), a
- * villager darker at night. */
-const figureArt = (d: ActorDraw, img: Raster, dim: boolean): Raster =>
-  d.kind === "air" ? silhouette(img) : dim ? dimmed(img, NIGHT_FIGURE_BRIGHTNESS) : img;
+/** A figure's raster as drawn: a villager darker at night, a bird as painted. */
+const figureArt = (img: Raster, dim: boolean): Raster =>
+  dim ? dimmed(img, NIGHT_FIGURE_BRIGHTNESS) : img;
 
 /** The plan's actors at `t`: the ground ones sit among the objects layer's statics by rank (before the r-th static go those of rank <= r, as Objects.tsx places them), the air ones follow the air layer. */
 function actorPainter(
@@ -739,7 +724,7 @@ function actorPainter(
     if (!img || d.alpha <= 0) return;
     const dim = nightFigure({ kind: d.kind } as Entity, input.light);
     if (d.shadow) shade(out, local(d.shadow), dim, d.alpha * figureShadowAlpha(input.light));
-    const art = figureArt(d, img, dim);
+    const art = figureArt(img, dim);
     const seen = d.alpha < 1 ? faded(art, d.alpha) : art;
     if (d.deg !== 0 && d.kind === "trader") leaned(out, seen, local(d.box), d.deg, t);
     else drawArt(out, seen, local(d.box), t);

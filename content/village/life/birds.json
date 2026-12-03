@@ -53,7 +53,7 @@
       "id": "visit",
       "weight": 30,
       "duration": [9000, 12000],
-      "frames": [0, 1],
+      "frames": [0, 0, 1, 1],
       "next": ["perched"],
       "opens": false,
       "rare": false,

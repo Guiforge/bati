@@ -32,7 +32,7 @@ export { staticOrder } from "./order";
 export { roadsAt } from "./roads";
 export { shadowsOf } from "./shadows";
 export { skirtsConfig } from "./skirts";
-export const imageFingerprint = "13ed6e9b8cbd8e00";
+export const imageFingerprint = "efe21f3400834a64";
 const actorSheets = {
   acolyte: {
     asleep: {
@@ -5566,6 +5566,24 @@ const animalSheets = {
     night: null,
     rows: 1,
   },
+  flock: {
+    anchor: [254, 214],
+    columns: 1,
+    day: {
+      h: 230,
+      src: require("../../../assets/images/village/iso/creatures/bird_flock.webp"),
+      w: 460,
+    },
+    fps: 8,
+    frame: [460, 230],
+    frames: 1,
+    night: {
+      h: 230,
+      src: require("../../../assets/images/village/iso/creatures/bird_flock.nuit.webp"),
+      w: 460,
+    },
+    rows: 1,
+  },
   guardian_bear_adult: {
     anchor: [221.3, 659.3],
     columns: 14,
@@ -5999,20 +6017,20 @@ const animalSheets = {
     rows: 1,
   },
   guardian_eyes: {
-    anchor: [222, 291.2],
-    columns: 2,
+    anchor: [277, 364.5],
+    columns: 3,
     day: {
-      h: 351,
+      h: 440,
       src: require("../../../assets/images/village/iso/creatures/guardian_eyes.webp"),
-      w: 888,
+      w: 1662,
     },
     fps: 6,
-    frame: [444, 351],
-    frames: 2,
+    frame: [554, 440],
+    frames: 3,
     night: {
-      h: 351,
+      h: 440,
       src: require("../../../assets/images/village/iso/creatures/guardian_eyes.nuit.webp"),
-      w: 888,
+      w: 1662,
     },
     rows: 1,
   },
@@ -10609,8 +10627,8 @@ const skirts = {
     night: { h: 299, src: require("./skirts/d62cf60f35e000f5.webp"), w: 796 },
   },
   "skirt:tent@4,8#mythic": {
-    day: { h: 299, src: require("./skirts/3ae8fbb52dd8d984.webp"), w: 796 },
-    night: { h: 299, src: require("./skirts/846661e22cf69595.webp"), w: 796 },
+    day: { h: 299, src: require("./skirts/5d00badf98ac6a41.webp"), w: 796 },
+    night: { h: 299, src: require("./skirts/af42adb50fbae2d1.webp"), w: 796 },
   },
   "skirt:tent@4,8#rough": {
     day: { h: 299, src: require("./skirts/ce0d6ac2511c083f.webp"), w: 796 },

@@ -52,7 +52,7 @@ export const building: BuildingContent = {
     points: {
       anchor0: [525, 504],
       anchor1: [357, 679],
-      cloth_tent: [688, 284],
+      cloth_tent: [865, 271],
       coals_legendary_0: [233, 843],
       coals_legendary_1: [428, 913],
       g8l19c_ring_rough: [539, 985],
@@ -109,7 +109,7 @@ export const building: BuildingContent = {
   opaque: {
     grand: [8, 44, 103, 138, 112],
     legendary: [0, 37, 111, 138, 112],
-    mythic: [2, 4, 110, 138, 112],
+    mythic: [2, 4, 112, 138, 112],
     rough: [20, 85, 87, 137, 112],
     solid: [14, 66, 97, 138, 112],
   },

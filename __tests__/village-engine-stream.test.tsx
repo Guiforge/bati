@@ -7,7 +7,7 @@ import { bled, GROUND_BLEED, GROUND_RASTER } from "@/src/engine/scene/ground";
 import { LAYERS } from "@/src/engine/scene/kinds";
 import { buildStream } from "@/src/engine/scene/stream";
 import type { Entity, Scene } from "@/src/engine/scene/types";
-import { groundPngInput } from "@/tools/engine/generate-ground-raster";
+import { groundPngInput, groundRaster } from "@/tools/engine/generate-ground-raster";
 import { gradeNightGround } from "@/tools/engine/ground-night";
 import { drawScene } from "@/tools/engine/png/draw";
 import { png, renderInstalled } from "@/tools/engine/png/index";
@@ -112,10 +112,13 @@ describe("Ground draws the stream band", () => {
         const scene = sceneOf({ n: 1, light, quality: "standard", day: 1 });
         const ribbons = scene.layers.ground.filter((e) => e.configId === RIBBON);
         expect(ribbons.length).toBeGreaterThan(0);
-        // G8L-06: a night tile is the day's vector ground graded, so the night reference is drawn the same way
-        const vector = (rect: Entity["pose"], stream: boolean) => {
+        // The reference is the bake itself (groundRaster): G8L-36 paints the water inside the stream's band and G8L-56
+        // grades the day's land, so the vector stream's flat colour is no longer what a tile holds there. The stream-less
+        // vector draw still shows the stream is what is there. G8L-06: a night tile is the day's vector ground graded.
+        const baked = (rect: Entity["pose"]) => groundRaster(1, light, rect);
+        const vector = (rect: Entity["pose"]) => {
           const input = groundPngInput(1, "day", rect);
-          const r = drawScene(stream ? input : { ...input, stream: [] }, () => null);
+          const r = drawScene({ ...input, stream: [] }, () => null);
           if (light === "night") gradeNightGround(r, input.scene.bounds, input.scale ?? 1, 1);
           return r;
         };
@@ -129,9 +132,9 @@ describe("Ground draws the stream band", () => {
         const tiles = cells.filter((c, i, l) => l.findIndex((d) => d.tile.id === c.tile.id) === i);
         const pixels = tiles.flatMap(({ tile }, k) => {
           const drawn = drawnTile(scene, tile, light);
-          const withStream = vector(tile.pose, true);
+          const withStream = baked(tile.pose);
           // one stream-less draw is enough to show the stream changes the pixel; each costs seconds
-          const without = k === 0 ? vector(tile.pose, false) : undefined;
+          const without = k === 0 ? vector(tile.pose) : undefined;
           return cells
             .filter((c) => c.tile.id === tile.id)
             .map((c) => {

@@ -15,7 +15,8 @@
     "id": "guardian_salmon_legendary",
     "frames": 7,
     "fps": 6,
-    "anchor": [446.4, 705.5],
+    "anchor": [334.8, 529.125],
+    "scale": 1.3333333333333333,
     "day": "assets/images/village/iso/creatures/guardian_salmon_legendary.webp",
     "night": "assets/images/village/iso/creatures/guardian_salmon_legendary.nuit.webp",
     "production": false

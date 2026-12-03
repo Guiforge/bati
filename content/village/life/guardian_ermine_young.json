@@ -15,7 +15,8 @@
     "id": "guardian_ermine_young",
     "frames": 12,
     "fps": 6,
-    "anchor": [174.6, 476.3],
+    "anchor": [130.95, 357.225],
+    "scale": 1.3333333333333333,
     "day": "assets/images/village/iso/creatures/guardian_ermine_young.webp",
     "night": "assets/images/village/iso/creatures/guardian_ermine_young.nuit.webp",
     "production": false

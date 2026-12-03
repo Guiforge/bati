@@ -15,7 +15,8 @@
     "id": "guardian_boar_young",
     "frames": 12,
     "fps": 6,
-    "anchor": [192.3, 263.9],
+    "anchor": [144.225, 197.925],
+    "scale": 1.3333333333333333,
     "day": "assets/images/village/iso/creatures/guardian_boar_young.webp",
     "night": "assets/images/village/iso/creatures/guardian_boar_young.nuit.webp",
     "production": false

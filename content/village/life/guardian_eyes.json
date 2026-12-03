@@ -16,7 +16,8 @@
     "id": "guardian_eyes",
     "frames": 3,
     "fps": 6,
-    "anchor": [277.0, 364.5],
+    "anchor": [207.75, 273.375],
+    "scale": 1.3333333333333333,
     "day": "assets/images/village/iso/creatures/guardian_eyes.webp",
     "night": "assets/images/village/iso/creatures/guardian_eyes.nuit.webp",
     "production": false

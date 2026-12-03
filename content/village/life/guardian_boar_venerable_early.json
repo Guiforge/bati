@@ -15,7 +15,8 @@
     "id": "guardian_boar_venerable",
     "frames": 12,
     "fps": 6,
-    "anchor": [305.6, 514.8],
+    "anchor": [229.2, 386.1],
+    "scale": 1.3333333333333333,
     "day": "assets/images/village/iso/creatures/guardian_boar_venerable.webp",
     "night": "assets/images/village/iso/creatures/guardian_boar_venerable.nuit.webp",
     "production": false

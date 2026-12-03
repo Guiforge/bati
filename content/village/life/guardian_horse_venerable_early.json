@@ -15,7 +15,8 @@
     "id": "guardian_horse_venerable",
     "frames": 12,
     "fps": 6,
-    "anchor": [297.4, 687.6],
+    "anchor": [223.05, 515.7],
+    "scale": 1.3333333333333333,
     "day": "assets/images/village/iso/creatures/guardian_horse_venerable.webp",
     "night": "assets/images/village/iso/creatures/guardian_horse_venerable.nuit.webp",
     "production": false

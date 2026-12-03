@@ -15,7 +15,8 @@
     "id": "guardian_salmon_young",
     "frames": 7,
     "fps": 6,
-    "anchor": [319.9, 466.6],
+    "anchor": [239.925, 349.95],
+    "scale": 1.3333333333333333,
     "day": "assets/images/village/iso/creatures/guardian_salmon_young.webp",
     "night": "assets/images/village/iso/creatures/guardian_salmon_young.nuit.webp",
     "production": false

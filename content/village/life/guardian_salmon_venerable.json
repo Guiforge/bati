@@ -15,7 +15,8 @@
     "id": "guardian_salmon_venerable",
     "frames": 7,
     "fps": 6,
-    "anchor": [400.0, 522.3],
+    "anchor": [300, 391.725],
+    "scale": 1.3333333333333333,
     "day": "assets/images/village/iso/creatures/guardian_salmon_venerable.webp",
     "night": "assets/images/village/iso/creatures/guardian_salmon_venerable.nuit.webp",
     "production": false

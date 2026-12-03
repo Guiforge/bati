@@ -44,7 +44,10 @@ export type ActorDraw = {
 };
 
 export type Art = { key: string; w: number; h: number };
-export type Sheet = SheetInfo & { anchor: [number, number] } & Record<"day" | "night", Art | null>;
+export type Sheet = SheetInfo & { anchor: [number, number]; scale?: number } & Record<
+    "day" | "night",
+    Art | null
+  >;
 
 // shortcut: copy of kinds/art.ts segmentAt because tools may not import components and src/engine is outside G7-23's writes; engine-png-wave-app checks it against the real Objects render; upgrade by moving it to src/engine/behaviour/plan.ts as a worklet both import
 const segmentAt = (segments: readonly WaveSegment[], local: number): number => {
@@ -86,6 +89,9 @@ export function actorArt(
 const beatOf = (a: WaveActor, local: number, fps: number) =>
   a.kind === "air" ? frameAt(a.steps, local, fps) : 0;
 
+/** A trader stands on its painting as the app does (no sheet scale), an animal at its sheet's (Actor.tsx figureOf). */
+const sheetScale = (kind: string, s: Sheet) => (kind === "trader" ? 1 : (s.scale ?? 1));
+
 const drawOf = (a: WaveActor, local: number, light: "day" | "night"): ActorDraw | null => {
   if (a.kind === "air" && !nodeHasArt(a.configId, light)) return null; // a firefly: lights.ts draws it
   const sheet = sheetOf(a.kind, a.segments[segmentAt(a.segments, local)]);
@@ -99,7 +105,7 @@ const drawOf = (a: WaveActor, local: number, light: "day" | "night"): ActorDraw 
     { anchor: info.anchor, day: layer, night: layer },
     foot,
     light,
-    figureScale(a.kind),
+    figureScale(a.kind) * sheetScale(a.kind, info),
   );
   // PlanActor adds gestureY to translateY, the shadow and the figure with it
   // shortcut: the gesture's scale is not drawn (the pick's crouch), so png is off by it inside a pick; add it to drawTurned when a capture shows it

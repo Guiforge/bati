@@ -15,7 +15,8 @@
     "id": "guardian_bear_adult",
     "frames": 14,
     "fps": 6,
-    "anchor": [221.3, 659.3],
+    "anchor": [165.975, 494.475],
+    "scale": 1.3333333333333333,
     "day": "assets/images/village/iso/creatures/guardian_bear_adult.webp",
     "night": "assets/images/village/iso/creatures/guardian_bear_adult.nuit.webp",
     "production": false

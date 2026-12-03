@@ -139,7 +139,7 @@ function figureOf(actor: WaveActor, sheet: string, light: "day" | "night", level
           { anchor: [art.anchor[0], art.anchor[1]], day: layer, night: layer },
           [0, 0],
           light,
-          figureScale(actor.kind),
+          figureScale(actor.kind) * (art.scale ?? 1),
         )
       : undefined;
   // a multi-frame sheet is laid out by columns x rows from the host's top-left; the host clips to the first frame

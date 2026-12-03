@@ -15,7 +15,8 @@
     "id": "guardian_ermine_legendary",
     "frames": 12,
     "fps": 6,
-    "anchor": [422.9, 1002.6],
+    "anchor": [317.175, 751.95],
+    "scale": 1.3333333333333333,
     "day": "assets/images/village/iso/creatures/guardian_ermine_legendary.webp",
     "night": "assets/images/village/iso/creatures/guardian_ermine_legendary.nuit.webp",
     "production": false

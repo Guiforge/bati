@@ -19,6 +19,8 @@ export type Painting = {
   columns?: number;
   rows?: number;
   fps?: number;
+  /** An animal sheet stored under the figures' 12 px per dp: map size over painting size (4/3 at 9). */
+  scale?: number;
 };
 type Node = Record<string, unknown> | undefined;
 
@@ -130,6 +132,7 @@ export function animalFrameOf(configId: string, light: "day" | "night"): Paintin
       columns: sheet?.columns as number,
       rows: sheet?.rows as number,
       fps: sheet?.fps as number,
+      scale: sheet?.scale as number | undefined,
     }
   );
 }

@@ -61,7 +61,14 @@ export const life = z
     /** Breathes on the map: a slow scale about its feet (Actor.tsx breathOf), for still poses; absent, only its frames move. */
     breath: z.boolean().optional(),
     sheet: z
-      .strictObject({ id, frames: z.int().min(1), fps: z.number().positive(), ...sheetShape })
+      .strictObject({
+        id,
+        frames: z.int().min(1),
+        fps: z.number().positive(),
+        ...sheetShape,
+        /** Map size over painting size, against the 12 px per dp figures are painted at: 4/3 for a sheet stored at 9 px per dp (a density-4 phone decodes up to 8.8). Absent, 1. */
+        scale: z.number().positive().optional(),
+      })
       .superRefine(sheetRules),
     rest: z.array(frame).min(1),
     rare: z.strictObject({ chance: z.number().gt(0).lt(1), window: z.int().min(1) }),

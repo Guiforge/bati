@@ -15,7 +15,8 @@
     "id": "guardian_salmon_adult",
     "frames": 7,
     "fps": 6,
-    "anchor": [368.0, 490.6],
+    "anchor": [276, 367.95],
+    "scale": 1.3333333333333333,
     "day": "assets/images/village/iso/creatures/guardian_salmon_adult.webp",
     "night": "assets/images/village/iso/creatures/guardian_salmon_adult.nuit.webp",
     "production": false

@@ -686,7 +686,7 @@ export type SizedSheet = {
   day: SheetImage | null;
   night: SheetImage | null;
   production: boolean;
-  /** A rest pose only: its painting's px per art px of a trade figure (villager canvas pxScale over the pose's). */
+  /** A rest pose: its painting's px per art px of a trade figure (villager canvas pxScale over the pose's); an animal: map size over painting size (life schema). */
   scale?: number;
 };
 export type SheetArt = {

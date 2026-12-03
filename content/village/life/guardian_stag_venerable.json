@@ -15,7 +15,8 @@
     "id": "guardian_stag_venerable",
     "frames": 11,
     "fps": 6,
-    "anchor": [302.9, 767.4],
+    "anchor": [227.175, 575.55],
+    "scale": 1.3333333333333333,
     "day": "assets/images/village/iso/creatures/guardian_stag_venerable.webp",
     "night": "assets/images/village/iso/creatures/guardian_stag_venerable.nuit.webp",
     "production": false

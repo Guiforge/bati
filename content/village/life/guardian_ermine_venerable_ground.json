@@ -15,7 +15,8 @@
     "id": "guardian_ermine_venerable",
     "frames": 12,
     "fps": 6,
-    "anchor": [254.3, 798.1],
+    "anchor": [190.725, 598.575],
+    "scale": 1.3333333333333333,
     "day": "assets/images/village/iso/creatures/guardian_ermine_venerable.webp",
     "night": "assets/images/village/iso/creatures/guardian_ermine_venerable.nuit.webp",
     "production": false

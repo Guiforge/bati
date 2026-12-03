@@ -15,7 +15,8 @@
     "id": "guardian_horse_young",
     "frames": 12,
     "fps": 6,
-    "anchor": [191.3, 524.8],
+    "anchor": [143.475, 393.6],
+    "scale": 1.3333333333333333,
     "day": "assets/images/village/iso/creatures/guardian_horse_young.webp",
     "night": "assets/images/village/iso/creatures/guardian_horse_young.nuit.webp",
     "production": false

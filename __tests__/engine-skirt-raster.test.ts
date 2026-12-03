@@ -49,6 +49,13 @@ const artSkirts = (
   (index as { art: { skirts: never } }).art.skirts;
 
 const K = 2; // SKIRT_PX_PER_DP, half the ground's 4 (G8L-15)
+// The skirts to bake, and their bake, are pure and only read: worked out once for the file, where every test asked
+// again (the bake of every skirt in both lights is most of this suite's time).
+let bakeList: Entity[] | undefined;
+const toBake = (): Entity[] => {
+  bakeList ??= skirtsToBake();
+  return bakeList;
+};
 const level12 = () => sceneOf({ n: 12, light: "day", quality: "standard", day: 1 });
 const skirtsOf12 = (): Entity[] => level12().layers.ground.filter((e) => e.kind === "skirt");
 const pixel = (r: { w: number; data: Uint8Array }, px: number, py: number) => {
@@ -70,7 +77,7 @@ describe("what is baked", () => {
   // G8L-41: one image per skirt and stage, its cast shadow baked in (the visual is `<id>#<stage>`): every skirt id of
   // level 12 is baked, once for each stage the app can draw (110 in all), and each visual once
   test("skirtsToBake is every skirt id of level 12, once for each stage", () => {
-    const baked = skirtsToBake();
+    const baked = toBake();
     expect(new Set(baked.map((e) => e.id))).toEqual(new Set(skirtsOf12().map((e) => e.id)));
     const visuals = baked.map((e) => bodyVisualOf(e));
     expect(visuals.length).toBe(110);
@@ -80,7 +87,7 @@ describe("what is baked", () => {
 
 describe("one skirt's raster", () => {
   const entity = () => {
-    const e = skirtsToBake()[0];
+    const e = toBake()[0];
     assert(e);
     return e;
   };
@@ -96,7 +103,7 @@ describe("one skirt's raster", () => {
 
   test("every trophy has a painted yard whose box holds its footprint's centre", () => {
     const yards = yardsOf();
-    for (const e of skirtsToBake()) {
+    for (const e of toBake()) {
       const y = yards[e.configId];
       assert(y, `no yard for ${e.configId}`);
       // the yard's own corner: where its building stood when it was painted (the keep's, G8L-68, moved since; the
@@ -118,7 +125,7 @@ describe("one skirt's raster", () => {
     "every trophy's yard lies under its building where it stands now, even when it has moved",
     () => {
       // G8L-16: the yard is placed by its building's footprint corner, not by the map box it was painted over
-      for (const e of skirtsToBake()) {
+      for (const e of toBake()) {
         // a stage YARD_PAVED names lays no yard (the mythic campfire's brazier stands on its own flagstones)
         if (YARD_PAVED[e.configId]?.includes((bodyVisualOf(e) ?? "").split("#")[1] ?? "")) continue;
         const [w, h] = [Math.ceil(e.pose.w * K), Math.ceil(e.pose.h * K)];
@@ -183,7 +190,7 @@ describe("one skirt's raster", () => {
       expect([r > g, g > b]).toEqual([true, true]);
     }
     for (const id of Object.keys(POOL_LIGHT))
-      expect(skirtsToBake().some((e) => e.configId === id)).toBe(true);
+      expect(toBake().some((e) => e.configId === id)).toBe(true);
   });
 
   withRender("the same entity bakes to the same bytes and the same hash twice", () => {
@@ -200,7 +207,7 @@ describe("the committed content", () => {
     const config = skirtsConfig();
     // G8L-41: keyed by visual (`<id>#<stage>`): one entry for every stage skirtsToBake bakes, level 12's among them
     expect(Object.keys(config).sort()).toEqual(
-      skirtsToBake()
+      toBake()
         .map((e) => bodyVisualOf(e) ?? e.id)
         .sort(),
     );
@@ -248,7 +255,7 @@ describe("the committed content", () => {
   test("the committed input digest is the recomputed one", () => {
     const committed = require(`@/content/village/generated/skirts/input`) as { input: string };
     expect(committed.input).toMatch(/^[0-9a-f]{16}$/);
-    expect(committed.input).toBe(skirtInputDigest(skirtsToBake()));
+    expect(committed.input).toBe(skirtInputDigest(toBake()));
   });
 
   test("the ledger holds an engine entry for every skirt webp and none for a file that is gone", () => {
@@ -269,12 +276,15 @@ describe("the committed content", () => {
 });
 
 describe("the build output", () => {
-  const bakeAll = (): BakedSkirt[] =>
-    skirtsToBake().map((entity) => ({
+  let all: BakedSkirt[] | undefined;
+  const bakeAll = (): BakedSkirt[] => {
+    all ??= toBake().map((entity) => ({
       entity,
       day: bakeSkirt(entity, "day"),
       night: bakeSkirt(entity, "night"),
     }));
+    return all;
+  };
 
   withRender(
     "the modules of a fresh bake equal the committed files and the webps their bytes",

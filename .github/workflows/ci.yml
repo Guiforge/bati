@@ -111,7 +111,10 @@ jobs:
   # from one whose condition broke, and making `engine` required later would need no change here.
   engine:
     runs-on: ubuntu-26.04
-    timeout-minutes: 30
+    # Measured 2026-12-03 on a workstation (4 workers, coverage): 61 min, about 42 once the skirt bake ran once instead
+    # of twice, bounded by village-engine-hidden-work (one file, 40 seeds, 42 min). The runner is about 2.2 times
+    # slower (the app's run: 5 min 38 s here against 2 min 31 s there), so about 90 min. Lower it when that suite is cut.
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:

@@ -1009,7 +1009,7 @@ describe("budget, path views and Svg drawn area", () => {
     const r = budget(scene, null, q, envAt(scene, 12, "day"), withGround);
     const json = content.mapMeta.quality[q];
     expect(Number.isInteger(json.pathViews)).toBe(true);
-    expect(json.pathViews).toBe(165); // phase 4: 63 -> 165, level 12 night plain 150 x 1.10 (the coins and their tick arcs are Svgs)
+    expect(json.pathViews).toBe(160); // phase 4: 63 -> 165, level 12 night plain 150 x 1.10; 2026-12-04: 160, the measure 145 x 1.10 (the coins and their tick arcs are Svgs)
     expect(json.pathViews).toBeLessThan(100_000);
     expect(r.lines.pathViews.ceiling).toBe(json.pathViews);
     expect(r.lines.svgDrawnScreens.ceiling).toBe(json.svgDrawnScreens);
@@ -1042,7 +1042,7 @@ describe("budget, path views and Svg drawn area", () => {
     const capOf = (ws: typeof worst) =>
       Math.ceil(Math.max(...ws.map((w) => w.pathViews.value)) * 1.1);
     expect(r.pathViews).toBe(Math.min(capOf(worst), capOf(plain)));
-    expect(r.pathViews).toBe(165); // min(ceil(150 x 1.1), ceil(150 x 1.1)), the coins counted (was 63: 59 and 57 x 1.1)
+    expect(r.pathViews).toBe(160); // 2026-12-04 shrunk to the measure: min(ceil(145 x 1.1), ...), the coins counted (was 63: 59 and 57 x 1.1)
     const richMax = Math.max(...worst.map((w) => w.svgDrawnScreens.value));
     expect(r.svgDrawnScreens).toBeGreaterThanOrEqual(richMax);
     expect(r.svgDrawnScreens).toBeLessThanOrEqual(Math.ceil(richMax * 1.1 * 100) / 100);

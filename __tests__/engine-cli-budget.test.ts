@@ -282,7 +282,7 @@ describe("budget command output", () => {
 
   // G7-05: the ground is baked tile images; only the cast shadows stay vector
   // G8L-06: the night lost its code pools' paths, so the worst light is now the day's
-  test("--quality all: the rich path views are the level 12 night ones, 150", () => {
+  test("--quality all: the rich path views are the level 12 night ones, under the shared ceiling", () => {
     const out = parse(runOnce(["budget", "--quality", "all", "--json"]).stdout) as {
       budgets: { quality: string; lines: Record<string, Line> }[];
     };
@@ -290,7 +290,11 @@ describe("budget command output", () => {
     // G8L-18b portrait layout: 58 before
     // G8L-26: 55 -> 59 on the final layout
     // phase 4: 150, the night: every coin wears its rim there (59 on the tiles and the pins alone, day)
-    expect(rich?.lines.pathViews?.value).toBe(150);
+    // the value moves with each art lot (4a575f40a, the campfire's slab gone: 150 -> 148; 145 on 2026-12-04), so it is
+    // held by the ceiling, not pinned
+    expect(rich?.lines.pathViews?.value).toBeLessThanOrEqual(
+      content.mapMeta.quality.rich.pathViews,
+    );
     expect(rich?.lines.pathViews?.value).toBe(expectedEntry("rich").lines.pathViews?.value);
   });
 
@@ -353,6 +357,7 @@ describe("budget command output", () => {
   // rich 251.26, 369.61, 427.34 and standard 271.02, 297.35 at zooms 1 to 3). walkersPerWave 4 / 3 / 2 since G8L-49
   // wave 7: G8L-29 keeps ground animals off cells a painting in front covers (barn hens gone), measure 112 / 113 rich
   // and standard, so the ceilings come down to the margin rule: 125 to 124 active, 126 to 125 mounted
+  // 2026-12-04: pathViews 165 to 160, the measure 145 x 1.10 (a shrink, lead's call)
   const TODAY = {
     lite: {
       activeAnimatedHosts: 79,
@@ -361,7 +366,7 @@ describe("budget command output", () => {
       distinctDecodePairs: 54,
       largestSvgScreens: 1,
       mountedAnimatedHosts: 115,
-      pathViews: 165,
+      pathViews: 160,
       svgCount: 100,
       svgDrawnScreens: 1.4,
       totalSvgBitmapScreens: 1.4,
@@ -375,7 +380,7 @@ describe("budget command output", () => {
       distinctDecodePairs: 59,
       largestSvgScreens: 1,
       mountedAnimatedHosts: 125,
-      pathViews: 165,
+      pathViews: 160,
       svgCount: 100,
       svgDrawnScreens: 2.04,
       totalSvgBitmapScreens: 2,
@@ -389,7 +394,7 @@ describe("budget command output", () => {
       distinctDecodePairs: 52,
       largestSvgScreens: 1,
       mountedAnimatedHosts: 123,
-      pathViews: 165,
+      pathViews: 160,
       svgCount: 100,
       svgDrawnScreens: 1.4,
       totalSvgBitmapScreens: 1.4,

@@ -7,7 +7,7 @@ import {
   VOLUME_BATIMENT,
   VOLUME_FOND,
   volumeBatiment,
-} from "@/components/village/iso/sonVillage";
+} from "@/components/village/engine/runtime/villageSound";
 
 const aire = { w: 400, h: 600 };
 // A map and a building centre on it, in dp; the rule reads only these numbers.

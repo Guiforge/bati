@@ -4,7 +4,7 @@ import { act, renderHook } from "@testing-library/react-native";
 import { AppState } from "react-native";
 import { makeMutable } from "react-native-reanimated";
 import { useVillageSound } from "@/components/village/engine/runtime/useVillageSound";
-import { SILENCE } from "@/components/village/iso/sonVillage";
+import { SILENCE } from "@/components/village/engine/runtime/villageSound";
 import type { Camera } from "@/src/engine/core/camera";
 import { project } from "@/src/engine/core/projection";
 import { setVillage } from "@/src/sounds";

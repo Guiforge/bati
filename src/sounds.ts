@@ -1,4 +1,4 @@
-import type { Niveaux } from "@/components/village/iso/sonVillage";
+import type { Niveaux } from "@/components/village/engine/runtime/villageSound";
 import { batiBeeps } from "@/modules/bati-beeps";
 import { reportError } from "@/src/reportError";
 

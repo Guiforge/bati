@@ -6,7 +6,7 @@ import { AppState } from "react-native";
 import { type SharedValue, useAnimatedReaction } from "react-native-reanimated";
 import { scheduleOnRN } from "react-native-worklets";
 // shortcut: the levels table and the camera key live in iso/, they move here when G8 deletes iso/.
-import { cleSon, type Niveaux, SILENCE } from "@/components/village/iso/sonVillage";
+import { cleSon, type Niveaux, SILENCE } from "@/components/village/engine/runtime/villageSound";
 import type { Area, Camera } from "@/src/engine/core/camera";
 import { project } from "@/src/engine/core/projection";
 import type { Entity, Scene } from "@/src/engine/scene/types";

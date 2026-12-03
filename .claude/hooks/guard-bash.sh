@@ -8,6 +8,9 @@
 # - git stash pop / apply: on a clean tree it pops an *old* WIP stash the user keeps on purpose.
 # - maestro test without --device: Maestro ignores ANDROID_SERIAL and picks any device. It once
 #   ran clearState on the USB phone and wiped its dev app.
+# - adb uninstall / pm uninstall / pm clear on com.guiforge.bati (not .dev): deletes the hero's
+#   SQLite database, the one fix for INSTALL_FAILED_UPDATE_INCOMPATIBLE that AGENTS.md forbids.
+#   `uninstall -k` keeps the data and is let through.
 #
 # Exit 2 sends the reason back to Claude and cancels the call. The user's own shell is untouched.
 
@@ -34,6 +37,11 @@ while IFS= read -r seg; do
   if grep -qE '(^|[[:space:]/])maestro[[:space:]]+(.*[[:space:]])?test([[:space:]]|$)' <<<"$seg" &&
     ! grep -qE -- '--device([^[:alnum:]_-]|$)' <<<"$seg"; then
     block "maestro test needs --device <serial> (it ignores ANDROID_SERIAL and may pick the USB phone). Use the emulator: --device emulator-5554."
+  fi
+  if grep -qE '(^|[[:space:]])(uninstall|clear)[[:space:]]' <<<"$seg" &&
+    grep -qE 'com\.guiforge\.bati([^.[:alnum:]_]|$)' <<<"$seg" &&
+    ! grep -qE 'uninstall[[:space:]]+(.*[[:space:]])?-k([[:space:]]|$)' <<<"$seg"; then
+    block "uninstalling or clearing com.guiforge.bati deletes the hero's SQLite database. The dev build installs beside it as com.guiforge.bati.dev (plugins/withAndroidLocalAppId.js); 'pm clear com.guiforge.bati.dev' is fine. Ask before touching the release app."
   fi
 done < <(sed -E 's/(&&|\|\||;|\|)/\n/g' <<<"$cmd")
 

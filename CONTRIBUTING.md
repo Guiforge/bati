@@ -35,7 +35,8 @@ running when you touch navigation or the session flow.
 
 ## What a good change looks like
 
-The rules that matter are in [`AGENTS.md`](AGENTS.md) under *Quality rules*, and every one of them
+The rules that matter are in [`AGENTS.md`](AGENTS.md) under *Quality rules* (the bug behind each is in
+[`docs/architecture/quality-rules.md`](docs/architecture/quality-rules.md)), and every one of them
 is a bug that got past a fully green build, and they are short. The three that come up most:
 
 - **Prefer a type over a test.** If a bug would be "we forgot to update the other place", make

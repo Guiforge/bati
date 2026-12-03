@@ -73,7 +73,7 @@ jobs:
       # architecture-specific, and both release builds include arm64-v8a.
       #
       # A failure here is either a real new warning or a baseline that has drifted. Neither is
-      # fixed by widening `android-lint-baseline.xml`: regenerate it the way AGENTS.md § Checks
+      # fixed by widening `android-lint-baseline.xml`: regenerate it the way docs/architecture/ci-gates.md § Checks
       # says (not `updateLintBaseline`, which lints debug) only after the warning is understood.
       - name: Lint
         working-directory: android

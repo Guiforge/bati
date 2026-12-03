@@ -13,9 +13,9 @@
   "presence": 1,
   "sheet": {
     "id": "guardian_ermine_venerable",
-    "frames": 6,
+    "frames": 12,
     "fps": 6,
-    "anchor": [234.0, 598.3],
+    "anchor": [254.3, 798.1],
     "day": "assets/images/village/iso/creatures/guardian_ermine_venerable.webp",
     "night": "assets/images/village/iso/creatures/guardian_ermine_venerable.nuit.webp",
     "production": false
@@ -47,7 +47,10 @@
       "id": "proud",
       "weight": 1,
       "duration": [3000, 6000],
-      "frames": [4],
+      "frames": [
+        4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 5, 5, 5, 5, 5, 5, 6, 6, 6, 6, 6, 7, 7,
+        7, 7, 7, 7, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4
+      ],
       "next": ["watch", "own"],
       "opens": true,
       "rare": false,
@@ -57,7 +60,10 @@
       "id": "own",
       "weight": 1,
       "duration": [3000, 6000],
-      "frames": [5],
+      "frames": [
+        8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 9, 9, 9, 10, 10, 10, 10, 10, 10, 10,
+        9, 9, 11, 11, 11, 11, 11, 11, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8
+      ],
       "next": ["watch", "proud", "stretch"],
       "opens": true,
       "rare": false,
@@ -77,7 +83,7 @@
       "id": "stretch",
       "weight": 1,
       "duration": [1500, 2500],
-      "frames": [5],
+      "frames": [8],
       "next": ["watch"],
       "opens": false,
       "rare": true,

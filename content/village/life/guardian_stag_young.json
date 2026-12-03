@@ -13,9 +13,9 @@
   "presence": 1,
   "sheet": {
     "id": "guardian_stag_young",
-    "frames": 6,
+    "frames": 11,
     "fps": 6,
-    "anchor": [237.0, 493.7],
+    "anchor": [243.4, 507.9],
     "day": "assets/images/village/iso/creatures/guardian_stag_young.webp",
     "night": "assets/images/village/iso/creatures/guardian_stag_young.nuit.webp",
     "production": false
@@ -48,7 +48,10 @@
       "id": "proud",
       "weight": 1,
       "duration": [3000, 6000],
-      "frames": [4],
+      "frames": [
+        4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 5, 5, 5, 5, 6, 6, 6, 6, 6, 7, 7,
+        7, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4
+      ],
       "next": ["watch", "own"],
       "opens": true,
       "rare": false,
@@ -58,7 +61,10 @@
       "id": "own",
       "weight": 1,
       "duration": [3000, 6000],
-      "frames": [5],
+      "frames": [
+        8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 9, 9, 9, 9, 9, 9, 9, 9, 9, 10, 10, 10,
+        10, 10, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8
+      ],
       "next": ["watch", "proud", "stretch"],
       "opens": true,
       "rare": false,
@@ -78,7 +84,7 @@
       "id": "stretch",
       "weight": 1,
       "duration": [1500, 2500],
-      "frames": [5],
+      "frames": [8],
       "next": ["watch"],
       "opens": false,
       "rare": true,

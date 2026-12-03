@@ -23,8 +23,8 @@ const decal = z.strictObject({
 
 // Light, by ambiance: every light listed must keep azimuth 225 deg and elevation 55 deg or higher.
 // The master grid's spacing rule (content/village/map/layout.json) assumes shadows fall toward +gx and
-// -gy and reach no further than heights.json says; __tests__/iso-layout.test.ts sweeps every
-// allowed light and goes red on one that breaks it.
+// -gy and reach no further than heights.json says; __tests__/village-iso-layout.test.ts checks that the
+// night light is the one the exports used.
 export const ambiances = z.strictObject({
   allowed: z.array(light),
   // Ground, decor, water and world colours by biome, as rawColors token names. `decor` and

@@ -9,7 +9,7 @@ import type { Content, Entity, Scene } from "@/src/engine/scene/types";
 import { innerWorld } from "@/src/engine/scene/world";
 import { contain, type SheetInfo } from "./draw";
 
-export { APP_BAND, APP_SCREEN, PHONE_AREA } from "@/components/village/engine/appFrame";
+export { APP_BAND, APP_SCREEN, PHONE_AREA } from "@/src/village/appFrame";
 
 export type Box = { x: number; y: number; w: number; h: number };
 

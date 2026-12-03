@@ -8,7 +8,6 @@ import { ScrollView, StatusBar } from "react-native";
 import { Text, XStack, YStack } from "tamagui";
 import { AppButton } from "@/components/common/AppButton";
 import { ScreenBackButton } from "@/components/common/ScreenBackButton";
-import { APP_BAND, PHONE_AREA } from "@/components/village/engine/appFrame";
 import * as content from "@/components/village/engine/content";
 import { writeDump } from "@/components/village/engine/dev/logDump";
 import { ClaimedBasesContext } from "@/components/village/engine/runtime/useScene";
@@ -25,6 +24,7 @@ import { standingAt } from "@/src/engine/scene/ground";
 import { LAYERS } from "@/src/engine/scene/kinds";
 import type { BuildingId, SceneInput } from "@/src/engine/scene/types";
 import { reportError } from "@/src/reportError";
+import { APP_BAND, PHONE_AREA } from "@/src/village/appFrame";
 import { bandAt, lightOf } from "@/src/village/light";
 
 /**

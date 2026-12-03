@@ -135,9 +135,11 @@ describe("stream ribbon, whole at every level", () => {
           on(...(e.footprint.corner as C)) &&
           (water.water as unknown as C[]).some((c) => key(c) === key(e.footprint.corner as C)),
       );
-      // PARKED.effects (parked.ts) takes the vector shimmer out of every ribbon: the water is baked, nothing sparkles on it.
+      // 77950a409 un-parked the ribbon's reflections (StreamGlints draws them): island water carries shimmer and nothing else.
       expect(islandWater.length).toBeGreaterThan(0);
-      for (const e of islandWater) expect(e.traits.effects ?? []).toEqual([]);
+      const uses = islandWater.flatMap((e) => (e.traits.effects ?? []).map((f) => f.use));
+      expect(uses.length).toBeGreaterThan(0);
+      expect(uses.filter((u) => !u.startsWith("shimmer."))).toEqual([]);
     },
   );
 });

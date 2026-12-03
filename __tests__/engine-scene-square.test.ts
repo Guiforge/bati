@@ -496,21 +496,22 @@ describe("invariant 5 over the square, water and rampart", () => {
     all(composeScene(rich(level), c))
       .filter((e) => mine(e) && !e.cyclic)
       .map((e) => e.id);
-  const withFall = (() => {
-    const [on1, on12] = [islandOn(content, 1), islandOn(content, 12)];
-    for (let x = -9; x < 20; x++)
-      for (let y = -9; y < 20; y++)
-        if (
-          on12(x, y) &&
-          !on1(x, y) &&
-          !content.mapAt(12).layout.rampart.some(([a, b]) => a === x && b === y)
-        )
-          return {
-            ...content,
-            waterConfig: () => ({ ...content.waterConfig(), waterfalls: [[x, y]] }),
-          } as unknown as Content;
-    return content;
-  })();
+  // A waterfall on a real chain cell (the stream's top end, [2,-8]) that joins the island after level 1: a waterfall on
+  // any other cell is a branch of the chain, which waterChain refuses (the scan of the first such cell found [-8,-8]).
+  const FALL = [2, -8] as const;
+  const withFall = {
+    ...content,
+    waterConfig: () => ({
+      ...content.waterConfig(),
+      water: content.waterConfig().water.filter(([x, y]) => x !== FALL[0] || y !== FALL[1]),
+      waterfalls: [FALL],
+    }),
+  } as unknown as Content;
+
+  test("the waterfall's cell is on the stream and joins the island after level 1", () => {
+    expect(content.waterConfig().water).toContainEqual([...FALL]);
+    expect([islandOn(content, 1)(...FALL), islandOn(content, 12)(...FALL)]).toEqual([false, true]);
+  });
 
   test("scene(l + 1) holds every non-cyclic id of scene(l), levels 1 to 12", () => {
     for (const c of [content, withFall]) {

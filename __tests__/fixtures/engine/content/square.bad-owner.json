@@ -45,6 +45,12 @@
           "day": "assets/images/village/iso/rempart/rough_run_gy.webp",
           "night": "assets/images/village/iso/rempart/rough_run_gy.nuit.webp",
           "production": true
+        },
+        "end_mgy": {
+          "anchor": [256, 576],
+          "day": "assets/images/village/iso/rempart/rough_end_mgy.webp",
+          "night": "assets/images/village/iso/rempart/rough_end_mgy.nuit.webp",
+          "production": true
         }
       },
       "solid": {
@@ -83,6 +89,12 @@
           "day": "assets/images/village/iso/rempart/solid_run_gy.webp",
           "night": "assets/images/village/iso/rempart/solid_run_gy.nuit.webp",
           "production": true
+        },
+        "end_mgy": {
+          "anchor": [256, 576],
+          "day": "assets/images/village/iso/rempart/solid_end_mgy.webp",
+          "night": "assets/images/village/iso/rempart/solid_end_mgy.nuit.webp",
+          "production": true
         }
       },
       "high": {
@@ -120,6 +132,12 @@
           "anchor": [256, 576],
           "day": "assets/images/village/iso/rempart/high_run_gy.webp",
           "night": "assets/images/village/iso/rempart/high_run_gy.nuit.webp",
+          "production": true
+        },
+        "end_mgy": {
+          "anchor": [256, 576],
+          "day": "assets/images/village/iso/rempart/high_end_mgy.webp",
+          "night": "assets/images/village/iso/rempart/high_end_mgy.nuit.webp",
           "production": true
         }
       }

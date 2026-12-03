@@ -175,7 +175,7 @@
     },
     "rampartStones": {
       "kind": "monument",
-      "cells": [[17, 14], [9, 16], [14, 16]],
+      "cells": [[17, 14], [8, 16], [14, 16]],
       "from": 6
     },
     "seasonBanners": {

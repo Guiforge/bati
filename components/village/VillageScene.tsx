@@ -56,7 +56,7 @@ import { ClaimedBasesContext } from "@/components/village/engine/runtime/useScen
 import { ReducedMotionContext } from "@/components/village/engine/runtime/villageRuntime";
 import type { VillageMap } from "@/components/village/engine/VillageMap";
 import { hauteurMaxPanneau, mesurerFenetre } from "@/components/village/iso/bulle";
-import { amorce } from "@/components/village/iso/montee";
+import { amorce } from "@/components/village/rankRise";
 import { groupFamilies } from "@/components/village/rows";
 import { BEST_MAX, rememberShownBest, shownBest, trainingOf } from "@/components/village/training";
 import { useChangeRitual } from "@/components/village/useChangeRitual";

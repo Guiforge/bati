@@ -1,7 +1,7 @@
 // Decisions A and B of the buildings track: an upgrade whose look changes has its own pending
 // marker (the base rank it was claimed at, one writer, no schema), every rank waits for a tap
 // behind MONTEE_PAR_RANG, and the visit's automatic claim stops evolving buildings on its own.
-import { amorce, enAttente } from "@/components/village/iso/montee";
+import { amorce, enAttente } from "@/components/village/rankRise";
 import { claimableBases, claimBases, getClaimedBases } from "@/db/village";
 
 let mockStore: Record<string, string> = {};

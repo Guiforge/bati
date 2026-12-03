@@ -4770,7 +4770,7 @@ export const map: MapContent = {
         until: 5,
         walkTarget: false,
       },
-      guardian_eyes: { cells: [[14, 12]], from: 1, until: 4, walkTarget: false },
+      guardian_eyes: { cells: [[4, 6]], from: 1, until: 4, walkTarget: false },
       guardian_horse: {
         cells: [
           [-2, 5],

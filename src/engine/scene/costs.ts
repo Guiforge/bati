@@ -227,8 +227,8 @@ export const DIMMED_COSTS: Record<
 
 /**
  * The stream's reflections as StreamGlints mounts them from the scene, plan or none (water.ts streamGlints): one
- * animated host per non-empty group, whose opacity swells from 0 (so it is dimmed), a wrapper turned onto the flow and
- * its streak per reflection; the foam's host and FOAM_LOOK's blobs per wake, each blob below opacity 1 at its row's alpha.
+ * animated host per non-empty group, whose opacity swells from 0 (so it is dimmed), one View per reflection (its streak,
+ * turned onto the flow about its own centre); the foam's host and FOAM_LOOK's blobs per wake, each blob below opacity 1 at its row's alpha.
  */
 export const streamCost = (
   s: ReturnType<typeof streamGlints>,
@@ -243,7 +243,7 @@ export const streamCost = (
     ) * s.foam.length;
   const foamHost = s.foam.length > 0 ? 1 : 0;
   return {
-    cost: cost(groups + 2 * seats + foamHost + blobs(false), groups),
+    cost: cost(groups + seats + foamHost + blobs(false), groups),
     dimmed: { views: groups + blobs(true), images: 0 },
   };
 };

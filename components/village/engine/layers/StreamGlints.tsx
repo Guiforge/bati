@@ -116,27 +116,22 @@ function Group({
         // a capsule stands upright: turned from vertical onto the flow
         const deg = (Math.atan2(dy, dx) * 180) / Math.PI - 90;
         return (
+          // one View per streak: its box is centred on the streak's point, so turning it about its own centre turns it
+          // about that point, as the zero-size wrapper it replaces did (one render node per streak instead of two)
           <View
             key={c.id}
             testID={c.id}
-            style={{
-              position: "absolute",
-              left: c.from[0],
-              // shortcut: the painted water lies a little south of the vector centre line (streaks rode the north
-              // bank, river pass); a flat nudge until stream.webp and streamCourse are re-aligned
-              top: c.from[1] + REFLECTION_LOOK.nudge,
-              width: 0,
-              height: 0,
-              transform: [{ rotate: `${deg}deg` }],
-            }}
-          >
-            <View
-              style={[
-                disc({ ...look, len }, look.size, true),
-                { left: -look.size / 2, top: -(look.size + len) / 2 },
-              ]}
-            />
-          </View>
+            style={[
+              disc({ ...look, len }, look.size, true),
+              {
+                left: c.from[0] - look.size / 2,
+                // shortcut: the painted water lies a little south of the vector centre line (streaks rode the north
+                // bank, river pass); a flat nudge until stream.webp and streamCourse are re-aligned
+                top: c.from[1] + REFLECTION_LOOK.nudge - (look.size + len) / 2,
+                transform: [{ rotate: `${deg}deg` }],
+              },
+            ]}
+          />
         );
       })}
     </Animated.View>

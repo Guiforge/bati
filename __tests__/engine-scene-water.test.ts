@@ -307,17 +307,17 @@ describe("stream glints", () => {
     });
   });
 
-  test("streamCost: a host per non-empty group, two views per reflection, the foam host and its blobs", () => {
+  test("streamCost: a host per non-empty group, one view per reflection, the foam host and its blobs", () => {
     const s = streamGlints(sceneAt(12), water);
     const seats = s.groups.flat().length;
     const blobs = 14 * s.foam.length; // FOAM_LOOK: rows of 9 and 5
     const day = streamCost(s, "day");
-    expect(day.cost).toMatchObject({ hostViews: 3 + 2 * seats + 1 + blobs, animatedHosts: 3 });
+    expect(day.cost).toMatchObject({ hostViews: 3 + seats + 1 + blobs, animatedHosts: 3 });
     expect(day.dimmed).toEqual({ views: 3 + blobs, images: 0 });
     expect(streamCost(s, "night").dimmed).toEqual({ views: 3 + blobs, images: 0 });
     const one = { groups: [[{ id: "a", from: [0, 0], to: [1, 1] }], [], []], foam: [] } as never;
     expect(streamCost(one, "day")).toEqual({
-      cost: expect.objectContaining({ hostViews: 3, animatedHosts: 1 }),
+      cost: expect.objectContaining({ hostViews: 2, animatedHosts: 1 }),
       dimmed: { views: 1, images: 0 },
     });
   });

@@ -3,6 +3,7 @@ import {
   BAND,
   BORDER,
   type CrestSize,
+  crossPath,
   crossRects,
   DIAMOND,
   filetInset,
@@ -13,7 +14,7 @@ import {
   ringsLayout,
   SHIELD,
   VIEW_W,
-} from "@/components/village/crestGeometry";
+} from "@/src/village/crestGeometry";
 
 // "Calé au pixel en 24": the ink line is one whole pixel wide and starts on a whole pixel, or the
 // phone anti-aliases it into a grey smear that reads as a different colour.
@@ -124,6 +125,12 @@ describe("crest cross", () => {
       expect(px(side?.h ?? 0, size)).toBeCloseTo(2, 10);
       expect(whole(px(bar?.x ?? 0.5, size))).toBe(true);
     }
+  });
+});
+
+describe("crest cross path", () => {
+  it("draws crossRects as two closed rectangles", () => {
+    expect(crossPath(24)).toBe("M48 0h4v112h-4ZM0 56h96v4h-96Z");
   });
 });
 

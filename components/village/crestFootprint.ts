@@ -1,5 +1,5 @@
 import { getTokenValue } from "tamagui";
-import { type CrestSize, VIEW_H, VIEW_W } from "./crestGeometry";
+import { type CrestSize, VIEW_H, VIEW_W } from "@/src/village/crestGeometry";
 
 // Not in crestGeometry: the token lookup loads tamagui, which the engine's node tools (png/app-ui.ts) cannot import.
 

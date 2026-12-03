@@ -14,7 +14,6 @@ import {
   type PracticeAnimal,
 } from "@/db/crestRules";
 import { useGameIcon } from "@/hooks/useGameIcon";
-import { CREST_PLATE_PAD } from "./crestFootprint";
 import {
   ANIMAL_BOX,
   BAND,
@@ -30,7 +29,8 @@ import {
   SHIELD,
   VIEW_H,
   VIEW_W,
-} from "./crestGeometry";
+} from "@/src/village/crestGeometry";
+import { CREST_PLATE_PAD } from "./crestFootprint";
 import { CREST_ICON, PRACTICE_KEY, sentence } from "./crestText";
 
 /** What `getCrest` renders, less the evidence and stages the drawing does not read. */

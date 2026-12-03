@@ -5,7 +5,6 @@
 import fs from "node:fs";
 import i18next, { type TFunction } from "i18next";
 import { type BubbleFacts, type BubbleModel, bubbleModel } from "@/components/village/bubbleModel";
-import { ANIMAL_BOX, SHIELD, VIEW_W } from "@/components/village/crestGeometry";
 import { CREST_ICON, sentence } from "@/components/village/crestText";
 import { ANIMAL_TOKEN } from "@/constants/animalColors";
 import { buildingCeiling } from "@/constants/buildingLevels";
@@ -15,6 +14,7 @@ import { type BuildingCode, buildingDefinitions, buildingLevelThresholds } from 
 import fr from "@/locales/fr.json";
 import type { Crest } from "@/src/engine/scene/types";
 import { TITLE_BLOCK } from "@/src/village/cameoAnchor";
+import { ANIMAL_BOX, SHIELD, VIEW_W } from "@/src/village/crestGeometry";
 import { HAUTEUR_BANDEAU, HAUTEUR_BARRE } from "@/src/village/tabLayout";
 import { contain, drawImage, fillMask, fillToken, type Pt, type Raster, strokeMask } from "./draw";
 import { APP_SCREEN } from "./resolve";

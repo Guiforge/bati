@@ -73,13 +73,13 @@ const REST: [string, string, [number, number], number][] = [
   ["stacks_crates", "range_caisses", [540.001, 577.999], 5 / 16], // 2 / 6.173
   ["sweeps", "balaie", [287.001, 575.001], 7 / 16], // 2 / 4.676
   ["talking", "discutent", [384, 647.998], 6 / 16], // 2 / 4.926
-  // the fun lot's gags (gags/gag_*, painted without a blockout): pxScale 3.2 puts their people at the rest poses' height
-  ["pushups", "gags/gag_pompes", [384, 600], 10 / 16],
-  ["juggles", "gags/gag_jongleur", [384, 640], 10 / 16],
-  ["dog_thief", "gags/gag_chien_saucisses", [384, 600], 10 / 16],
-  ["fishes", "gags/gag_pecheur", [470, 620], 10 / 16],
-  ["drunk", "gags/gag_ivrogne", [384, 600], 10 / 16],
-  ["donkey", "gags/gag_ane_tetu", [384, 600], 10 / 16],
+  // the fun lot's gags (gags/gag_*, painted without a blockout): 7388ecb05 bakes them at pose scale 0.75 (10/16 before)
+  ["pushups", "gags/gag_pompes", [384, 600], 12 / 16],
+  ["juggles", "gags/gag_jongleur", [384, 640], 12 / 16],
+  ["dog_thief", "gags/gag_chien_saucisses", [384, 600], 12 / 16],
+  ["fishes", "gags/gag_pecheur", [470, 620], 12 / 16],
+  ["drunk", "gags/gag_ivrogne", [384, 600], 12 / 16],
+  ["donkey", "gags/gag_ane_tetu", [384, 600], 12 / 16],
 ];
 const rest = Object.fromEntries(
   REST.map(([pose, file, anchor, scale]) => {
@@ -153,7 +153,13 @@ describe("checkSheet", () => {
 
 // The painted effect sheets: smoke, flame and the rig parts (G8L-19c, G8L-25, G8L-25b)
 const FX_SHEETS = [
+  // f07ce6ad6: cloths in the wind; e7d2cbf89: the great flame and the fountain's jets
+  "fx.cloth.archery",
+  "fx.cloth.keep",
+  "fx.cloth.tent",
   "fx.flame",
+  "fx.flame.great",
+  "fx.fountain.jets",
   "fx.rig.champion.body",
   "fx.rig.champion.legs",
   "fx.rig.champion.tool",
@@ -214,6 +220,7 @@ describe("sheets in the node index", () => {
       "cat_hall",
       "dragon",
       "fireflies",
+      "flock", // 0726a34d1: a passing flock on bird days
       "guardian_bear_adult",
       "guardian_bear_adult_early",
       "guardian_bear_legendary",
@@ -283,11 +290,13 @@ describe("sheets in the node index", () => {
     expect(sh.animalSheets.mice).toEqual(strip(3, 155, 109, [77.5, 109], "mouse_bande"));
   });
 
-  test("a guardian is three still poses on one feet anchor, anchored at its body's middle on the ground", () => {
-    // three still poses (watch, proud, own), one frame each: the breath is the map's scale about the feet, not a frame
+  test("a guardian is one strip on one feet anchor, stored at 9 px per dp and drawn at scale 4/3", () => {
+    // c59e5ee39: the bear's rear and sniff in-betweens make a 14-frame strip at 6 fps; 79d49519c stores the guardian
+    // sheets at 9 px per dp (frames and anchors by 3/4) and gives the sheet `scale` 4/3 so its map size is unchanged
     expect(sh.animalSheets.guardian_bear_adult).toEqual({
-      ...strip(3, 510, 502, [227, 455], "guardian_bear_adult"),
-      fps: 1,
+      ...strip(14, 372, 537, [165.975, 494.475], "guardian_bear_adult"),
+      fps: 6,
+      scale: 4 / 3,
     });
     // the ermine's wall and ground entries share one sheet
     expect(sh.animalSheets.guardian_ermine_adult_ground).toEqual(

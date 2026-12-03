@@ -23,7 +23,7 @@ import {
 import * as content from "@/content/village/generated/index.node";
 import { gestureOf, gestureY, STEP_BOB, STEP_MS } from "@/src/engine/behaviour/gestures";
 import { pointAt, type WaveActor, type WavePlan } from "@/src/engine/behaviour/plan";
-import { figureScale, footShadow } from "@/src/engine/scene/art";
+import { AIR_SCALE, figureScale, footShadow } from "@/src/engine/scene/art";
 import { artPose } from "@/src/engine/scene/poses";
 import type { Scene } from "@/src/engine/scene/types";
 import { type ActorDraw, actorArt, actorsAt } from "@/tools/engine/png/actors";
@@ -141,14 +141,14 @@ describe("actorsAt: what the app draws at time t", () => {
       true,
       true,
     ]);
-    // a bird is drawn at one frame of its 3-frame sheet: 142 x 106 art px
+    // a bird is drawn at one frame of its 3-frame sheet: 142 x 106 art px, at AIR_SCALE (3f0a6eb14: 1.5, so a wing beat shows)
     expect(near(got[2]?.box ?? {}, appBox(birds, "", "day", [20, -30]))).toEqual([
       true,
       true,
       true,
       true,
     ]);
-    expect(got[2]?.box.w).toBeCloseTo((142 * 48) / 384, 0);
+    expect(got[2]?.box.w).toBeCloseTo((142 * 48 * AIR_SCALE) / 384, 0);
   });
 
   test("a contact shadow is footShadow at the foot for a figure, none for an air actor", () => {

@@ -4963,6 +4963,18 @@
     "how": "the retained P4 day painting, re-encoded WebP q90",
     "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
   },
+  "assets/images/village/iso/creatures/bird_bande.nuit.webp": {
+    "model": "flux-3-image",
+    "provider": "Black Forest Labs (direct API)",
+    "how": "The night strip of the same FLUX sources as bird_bande.webp: docs/designs/village/life/provenance-creatures.json names both files in the sources' `strip` field. Entered in this ledger 2026-12-03 because bird_flock.nuit derives from the day strip.",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
+  },
+  "assets/images/village/iso/creatures/bird_bande.webp": {
+    "model": "flux-3-image",
+    "provider": "Black Forest Labs (direct API)",
+    "how": "The birds' 3-frame strip, assembled from the FLUX sources bird_wings_up, bird_wings_down and bird_perched (docs/designs/village/life/creatures-sources/), whose signed originals, prompts and references are recorded in docs/designs/village/life/provenance-creatures.json (their `strip` field names this file). Entered in this ledger 2026-12-03 because bird_flock derives from it.",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
+  },
   "assets/images/village/iso/creatures/bird_flock.nuit.webp": {
     "model": "none (composed from bird_bande.webp by script)",
     "derived_from": ["assets/images/village/iso/creatures/bird_flock.webp"],

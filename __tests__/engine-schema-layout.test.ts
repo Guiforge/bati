@@ -14,6 +14,7 @@ const errorsOf = (name: string) => validateContent("layout", fixture(name));
 const ZOOM = {
   frameMargin: 0.95,
   openingSpan: [291, 342, 402, 472, 477, 518, 562, 562, 578, 578, 578, 578], // G8L-26: [386,386,431,442,480,521,562x6] -> new span, final layout and landmarks
+  openingFloor: [0.69, 0.69, 0.69, 0.69, 0.69, 0.69, 0.69, 0.625, 0.615, 0.615, 0.615, 0.615], // 52c3c049d: levels 8 to 12 may pull back further
   openingLift: [30, 0, 0, 0, 0, 0, 8, 14, 25, 25, 25, 25], // lot D, 2026-12-01: a ramp from 7 (the keep extends the town south) to 25 dp at 9, where it saturates; 30 at 1 lifts the camp off the title
   groundPxPerDp: 4,
   steps: [0.6, 1, 1.75, 2.667],

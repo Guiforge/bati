@@ -1,4 +1,6 @@
 /** @jest-environment node */
+import { readdirSync } from "node:fs";
+import { join } from "node:path";
 import {
   type AssetInput,
   checkAssets,
@@ -213,7 +215,16 @@ describe("assets on the real repo", () => {
     expect(out.ok).toBe(out.production.length === 0);
     // pinned (183 before G8-04 switched 60 painted pieces on): an entry back in production, or a new gap, changes this count (questions/G3-12.md q2 breaks it down)
     // G8L-19b: 118, the five blockout walkBacks painted (123 before)
-    expect(paths.length).toBe(118);
+    // 2026-12-03: 168, by kind below. The 110 buildings, decor and effect gaps did not move; every life sheet is still
+    // unproduced (no provenance yet), and the life folder grew from 8 to 58: the guardians (49, with their early and
+    // ground spots) and the flock (0726a34d1)
+    const byKind = (k: string) => paths.filter((p) => p.startsWith(`${k}.`)).length;
+    const lifeFiles = readdirSync(join(__dirname, "../content/village/life")).filter((f) =>
+      f.endsWith(".json"),
+    );
+    expect([byKind("buildings"), byKind("decor"), byKind("effectSheets")]).toEqual([102, 7, 1]);
+    expect(byKind("animalSheets")).toBe(lifeFiles.length);
+    expect(paths.length).toBe(168);
   });
 
   test("assets takes no path: an argument is bad input, not a clean check of it", () => {
@@ -347,7 +358,8 @@ describe("readAssetInput", () => {
   test("walks the skirts of the node index so each skirt image is checked to exist", () => {
     const { index } = readAssetInput();
     const skirts = (index as { skirts?: Record<string, unknown> }).skirts;
-    // one skirt per building stage and trophy piece (21 at the first bake, 110 once every stage got its own yard)
-    expect(Object.keys(skirts ?? {}).length).toBe(110);
+    // one skirt per building stage and trophy piece (21 at the first bake, 110 once every stage got its own yard),
+    // 113 with the great fire's three crowns (e7d2cbf89: great_fire_10, 11 and 12)
+    expect(Object.keys(skirts ?? {}).length).toBe(113);
   });
 });

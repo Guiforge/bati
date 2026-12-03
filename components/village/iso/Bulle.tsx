@@ -38,6 +38,7 @@ import { Skeleton } from "@/components/common/Skeleton";
 import { bubbleModel } from "@/components/village/bubbleModel";
 import { DATE_OPTIONS, type Extra, loadExtra } from "@/components/village/detailExtra";
 import { useMouvementReduit } from "@/components/village/engine/runtime/freeze";
+import { Marteau } from "@/components/village/Hammer";
 import { Portrait } from "@/components/village/Portrait";
 import { feedsLine, nameOf } from "@/components/village/rows";
 import { BuildingFacts } from "@/components/village/VillageDetailSheet";
@@ -66,7 +67,6 @@ import {
   QUEUE_BULLE,
 } from "./bulle";
 import { LueurDouce } from "./LueurDouce";
-import { Marteau } from "./Marteau";
 
 const OUVERTURE_MS = 150;
 const ECHELLE_DEPART = 0.96;

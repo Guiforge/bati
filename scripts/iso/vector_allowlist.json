@@ -18,7 +18,7 @@
       "why": "contact cast shadow"
     },
     "components/village/iso/Reclame.tsx": { "allow": ["Ellipse"], "why": "soft halo (light)" },
-    "components/village/iso/Marteau.tsx": { "allow": ["Path"], "why": "UI hammer icon" },
+    "components/village/Hammer.tsxx": { "allow": ["Path"], "why": "UI hammer icon" },
     "components/village/iso/Effets.tsx": {
       "allow": ["Circle", "Path"],
       "why": "particles (runes, motes, embers, sparks)"

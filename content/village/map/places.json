@@ -99,7 +99,7 @@
       "walkTarget": false
     },
     "guardian_eyes": {
-      "cells": [[14, 12]],
+      "cells": [[4, 6]],
       "from": 1,
       "until": 4,
       "walkTarget": false

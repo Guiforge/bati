@@ -10,10 +10,10 @@ import { AppButton } from "@/components/common/AppButton";
 import { ScreenBackButton } from "@/components/common/ScreenBackButton";
 import { APP_BAND, PHONE_AREA } from "@/components/village/engine/appFrame";
 import * as content from "@/components/village/engine/content";
+import { writeDump } from "@/components/village/engine/dev/logDump";
 import { ClaimedBasesContext } from "@/components/village/engine/runtime/useScene";
 import { villageRuntime } from "@/components/village/engine/runtime/villageRuntime";
 import { VillageMap } from "@/components/village/engine/VillageMap";
-import { ecrireDump } from "@/components/village/iso/dumpSprites";
 import { trainingOf } from "@/components/village/training";
 import { ISO_POC } from "@/constants/isoPoc";
 import { ANIMALS } from "@/db/crestRules";
@@ -261,14 +261,13 @@ function DevIso({ params }: { params: DevIsoParams }) {
       reportError("dev-iso hide", new Error(`unknown layer ${n}`));
   }, [params.hide]);
   const name = params.dump?.replace(/[^\w.-]/g, "") || undefined;
-  // shortcut: the dump is the Scene, not the legacy sprite list scripts/iso/loupe_dump_pull.py and
-  // loupe_checks.py read, and ecrireDump is a legacy import; move the chunk writer under
-  // components/village/engine/dev/ and update or retire the loupe scripts before G8.
+  // shortcut: the dump is the Scene, not the legacy sprite list scripts/iso/loupe_checks.py and
+  // loupe_crop.py read; update or retire those loupe scripts before G8.
 
   // biome-ignore lint/correctness/useExhaustiveDependencies: the dump is of the first input only, once after mount.
   useEffect(() => {
     if (name) {
-      ecrireDump(
+      writeDump(
         name,
         composeScene(input, content, {
           bases: devBases(params, input),

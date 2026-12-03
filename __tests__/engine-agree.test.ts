@@ -47,7 +47,6 @@ for (const m of [
   "@/components/common/AppButton",
   "@/components/common/ScreenBackButton",
   "@/components/village/engine/VillageMap",
-  "@/components/village/iso/dumpSprites",
   "@/hooks/useReducedMotion",
 ])
   jest.mock(m, () => ({}));

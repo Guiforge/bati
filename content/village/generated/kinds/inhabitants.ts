@@ -137,6 +137,7 @@ export const config = {
       seats: [
         [16, 9],
         [18, 10],
+        [14, 8],
       ],
       when: "building:watchtower",
     },

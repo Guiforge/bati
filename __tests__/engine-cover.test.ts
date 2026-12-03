@@ -2,6 +2,9 @@
 import { coverAt } from "@/tools/engine/cover";
 import { renderInstalled } from "@/tools/engine/png/index";
 
+// Bakes and decodes PNGs, which CI runs once the render libraries are installed.
+jest.setTimeout(60_000);
+
 // The share of a building's painted pixels later sprites may hide, at any level (G8L-14). A ratchet: set at the
 // measured worst after the layout fix (quarry at levels 10 to 12, behind the training ground, the archery range and
 // the hall). Lower it when a move frees a trophy, never raise it to let one pass.

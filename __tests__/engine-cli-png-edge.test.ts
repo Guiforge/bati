@@ -6,6 +6,9 @@ import zlib from "node:zlib";
 import { renderInstalled } from "@/tools/engine/png/index";
 import { run } from "@/tools/engine/run";
 
+// Bakes and decodes PNGs, which CI runs once the render libraries are installed.
+jest.setTimeout(60_000);
+
 const withRender = renderInstalled() ? test : test.skip;
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "engine-cli-png-edge-"));
 afterAll(() => fs.rmSync(tmp, { recursive: true, force: true }));

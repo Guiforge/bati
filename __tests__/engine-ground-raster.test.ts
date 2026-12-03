@@ -44,6 +44,9 @@ import { drawScene, type PngInput, type Raster } from "@/tools/engine/png/draw";
 import { renderInstalled } from "@/tools/engine/png/index";
 import { sceneOf } from "@/tools/engine/scene-cmd";
 
+// Bakes and decodes PNGs, which CI runs once the render libraries are installed.
+jest.setTimeout(60_000);
+
 type Rect = { x: number; y: number; w: number; h: number };
 const LEVELS = Array.from({ length: 12 }, (_, i) => i + 1);
 const LIGHTS = ["day", "night"] as const;

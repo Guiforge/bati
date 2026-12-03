@@ -19,6 +19,9 @@ import { contain } from "@/tools/engine/png/draw";
 import { pngFrames, renderInstalled } from "@/tools/engine/png/index";
 import { villageInput } from "@/tools/engine/scene-cmd";
 
+// Bakes and decodes PNGs, which CI runs once the render libraries are installed.
+jest.setTimeout(60_000);
+
 type Art = { key: string; w: number; h: number };
 type Table = Record<string, { day: Art; night: Art; production?: boolean }>;
 

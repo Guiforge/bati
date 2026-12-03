@@ -10,6 +10,9 @@ import { APP_BAND, PHONE_AREA } from "@/tools/engine/png/resolve";
 import { run } from "@/tools/engine/run";
 import { sceneOf } from "@/tools/engine/scene-cmd";
 
+// Bakes and decodes PNGs, which CI runs once the render libraries are installed.
+jest.setTimeout(60_000);
+
 // the app's map box and the band its scrims cover, in dp (G8L-09)
 const AREA = PHONE_AREA;
 const withRender = renderInstalled() ? test : test.skip;

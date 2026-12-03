@@ -15,6 +15,9 @@ import { png, renderInstalled } from "@/tools/engine/png/index";
 import { roadPiecesOf } from "@/tools/engine/png/resolve";
 import { sceneOf } from "@/tools/engine/scene-cmd";
 
+// Bakes and decodes PNGs, which CI runs once the render libraries are installed.
+jest.setTimeout(60_000);
+
 type Rgba = [number, number, number, number];
 const CLEAR: Rgba = [0, 0, 0, 0];
 const colours = rawColors as Record<string, string>;

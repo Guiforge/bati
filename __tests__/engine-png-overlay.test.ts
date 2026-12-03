@@ -23,6 +23,9 @@ import { type Legend, overlay } from "@/tools/engine/png/overlay";
 import { partRefs } from "@/tools/engine/png/resolve";
 import { run } from "@/tools/engine/run";
 
+// Bakes and decodes PNGs, which CI runs once the render libraries are installed.
+jest.setTimeout(60_000);
+
 type Rgba = [number, number, number, number];
 const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), "engine-png-overlay-"));
 const withRender = renderInstalled() ? test : test.skip;

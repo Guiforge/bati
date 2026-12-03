@@ -12,6 +12,9 @@ import { appWave } from "@/tools/engine/png/lights";
 import { run } from "@/tools/engine/run";
 import { sceneOf } from "@/tools/engine/scene-cmd";
 
+// Bakes and decodes PNGs, which CI runs once the render libraries are installed.
+jest.setTimeout(60_000);
+
 jest.mock("@/tools/engine/png/index", () => {
   const actual = jest.requireActual("@/tools/engine/png/index");
   return { ...actual, png: jest.fn(actual.png) };

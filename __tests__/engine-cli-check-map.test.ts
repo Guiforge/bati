@@ -6,6 +6,9 @@ import { distance, type Row, TARGETS, TOLERANCE } from "@/tools/engine/look";
 import { renderInstalled } from "@/tools/engine/png/index";
 import { run } from "@/tools/engine/run";
 
+// Bakes and decodes PNGs, which CI runs once the render libraries are installed.
+jest.setTimeout(60_000);
+
 const withRender = renderInstalled() ? test : test.skip;
 const FIXTURES = path.resolve(__dirname, "fixtures/engine/look");
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "engine-cli-check-map-"));

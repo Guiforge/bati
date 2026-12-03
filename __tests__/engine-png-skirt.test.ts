@@ -6,6 +6,9 @@ import type { Raster } from "@/tools/engine/png/draw";
 import { png, renderInstalled } from "@/tools/engine/png/index";
 import { sceneOf } from "@/tools/engine/scene-cmd";
 
+// Bakes and decodes PNGs, which CI runs once the render libraries are installed.
+jest.setTimeout(60_000);
+
 // CI does not run `npm run render:setup`: these run wherever the renderer is installed and show as skipped elsewhere.
 const withRender = renderInstalled() ? test : test.skip;
 

@@ -32,6 +32,9 @@ import { gradeNightGround } from "@/tools/engine/ground-night";
 import { renderInstalled } from "@/tools/engine/png/index";
 import { sceneOf } from "@/tools/engine/scene-cmd";
 
+// Bakes and decodes PNGs, which CI runs once the render libraries are installed.
+jest.setTimeout(60_000);
+
 const ROOT = join(__dirname, "..");
 // CI does not run `npm run render:setup`: the webp encoder runs wherever the renderer is installed.
 const withRender = renderInstalled() ? test : test.skip;

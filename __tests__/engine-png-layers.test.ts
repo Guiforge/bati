@@ -22,6 +22,9 @@ import { png, renderInstalled } from "@/tools/engine/png/index";
 import { bodySheet, partRefs } from "@/tools/engine/png/resolve";
 import { villageInput } from "@/tools/engine/scene-cmd";
 
+// Bakes and decodes PNGs, which CI runs once the render libraries are installed.
+jest.setTimeout(60_000);
+
 type Rgba = [number, number, number, number];
 type Layer = (typeof LAYERS)[number];
 const FIX = path.join(__dirname, "fixtures/engine/png");

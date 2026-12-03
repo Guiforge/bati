@@ -31,6 +31,9 @@ import { drawScene, type PngInput, type Raster } from "@/tools/engine/png/draw";
 import { png, renderInstalled } from "@/tools/engine/png/index";
 import { run } from "@/tools/engine/run";
 
+// Bakes and decodes PNGs, which CI runs once the render libraries are installed.
+jest.setTimeout(60_000);
+
 type Rgba = [number, number, number, number];
 const FIX = path.join(__dirname, "fixtures/engine/png");
 const json = <T>(name: string): T => JSON.parse(fs.readFileSync(path.join(FIX, name), "utf8"));

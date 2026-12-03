@@ -360,7 +360,6 @@ const withRender = renderInstalled() ? test : test.skip;
 const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), "engine-png-wave-"));
 
 describe("png with no plan, and the CLI's --day --wave", () => {
-  const HASHES: Record<string, string> = json("hashes.json");
   // what G4-17 froze: the bodies alone; png fills no plan here because levelOfGround matches the ground by identity and a JSON fixture never matches (not because the ground is empty), so null and undefined draw alike
   withRender("plan null draws what png drew before: the G4-17 hash of level-1-day-cut", () => {
     const input = json<PngInput>("level-1-day-cut.json");
@@ -377,11 +376,14 @@ describe("png with no plan, and the CLI's --day --wave", () => {
         ),
       },
     } as unknown as PngInput;
-    expect(
+    // what png drew before the waves: the same input with no plan key at all. The frozen G4-17 hash moved with every
+    // repaint of the fixture's art (engine-png keeps it), so the guarantee is read here as plan null == no plan.
+    const before = Object.fromEntries(Object.entries(bodies).filter(([k]) => k !== "plan"));
+    const sha = (i: PngInput) =>
       createHash("sha256")
-        .update(png(bodies, { cacheDir: tmp() }))
-        .digest("hex"),
-    ).toBe(HASHES["level-1-day-cut.json"]);
+        .update(png(i, { cacheDir: tmp() }))
+        .digest("hex");
+    expect(sha(bodies)).toBe(sha(before as unknown as PngInput));
   });
 
   const bad = (p: string, expected: string, found: string | null) =>

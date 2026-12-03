@@ -104,24 +104,6 @@ describe("engine camera scalars", () => {
   });
 });
 
-/** Cells of an n x n grid over the box that sit in the diamond and in the view. */
-function diamondInView(box: Rect, a: Area, c: Camera, n: number): number {
-  const cx = box.x + box.w / 2;
-  const cy = box.y + box.h / 2;
-  let count = 0;
-  for (let i = 0; i < n; i++) {
-    for (let j = 0; j < n; j++) {
-      const px = box.x + ((i + 0.5) * box.w) / n;
-      const py = box.y + ((j + 0.5) * box.h) / n;
-      const inDiamond = Math.abs(px - cx) / (box.w / 2) + Math.abs(py - cy) / (box.h / 2) <= 1;
-      const inView =
-        Math.abs(px - c.x) <= a.w / c.zoom / 2 && Math.abs(py - c.y) <= a.h / c.zoom / 2;
-      if (inDiamond && inView) count++;
-    }
-  }
-  return count;
-}
-
 describe("engine camera clamp", () => {
   test("a camera already inside is returned with the same values", () => {
     const cam = { zoom: 1, x: 300, y: 200 };
@@ -191,21 +173,9 @@ describe("engine camera clamp", () => {
       expect(cases.every((k) => k.c.zoom === k.z)).toBe(true);
     });
 
-    test("the view holds half the diamond or a quarter of itself, within the sampling error", () => {
-      const cases = build();
-      // The playable half is inscribed in the diamond, so the land in view is at least the
-      // product of the per-axis overlaps, min(view w / 2, w / 2) x min(view h / 2, h / 2): half the
-      // diamond zoomed out, a quarter of the view zoomed in. A convex region meets at most 4N
-      // cells of an N x N grid: that many cells of the box is the tolerance.
-      const worst = cases.map((k) => {
-        const { box, a, c } = k;
-        const inView = diamondInView(box, a, c, N);
-        const cell = (box.w * box.h) / (N * N);
-        const need = (Math.min(a.w / c.zoom, box.w) * Math.min(a.h / c.zoom, box.h)) / 4;
-        return need - inView * cell - 4 * N * cell;
-      });
-      expect(Math.max(...worst)).toBeLessThanOrEqual(0);
-    });
+    // 1f5b8fb8c (owner's phone): the centre may reach the island's whole box, not only its middle half, so a view at a
+    // corner of the box can hold less than half the diamond; "half the diamond or a quarter of the view" is no longer a
+    // rule. What holds is the overlap above, and holdView keeps the view on the painted rows (holdView tests).
 
     test("clamping twice is clamping once", () => {
       const cases = build();
@@ -563,6 +533,8 @@ describe("engine camera opening box", () => {
       .map((e) => ({ id: e.id, box: e.kind === "building" ? maskBox(e) : e.pose }));
   const frameAt = (n: number) =>
     frameScene(openingBox(sceneAt(n)), PHONE_AREA, mapMeta.zoom, APP_BAND);
+  // 2026-12-01 (6fc0d3640, 52c3c049d): the floor is per level (layout.json zoom.openingFloor), 0.69 to level 7, lower from 8
+  const floorAt = (n: number) => mapMeta.zoom.openingFloor?.[n - 1] ?? OPENING_FLOOR;
 
   test("the generated content carries the frame margin", () => {
     expect(mapMeta.zoom.frameMargin).toBe(MARGIN);
@@ -617,8 +589,12 @@ describe("engine camera opening box", () => {
       const boxes = [...painted(sceneAt(n)).map((p) => p.box), ...turns];
       const y0 = Math.min(...boxes.map((b) => b.y));
       const o = openingBox(sceneAt(n));
-      // the table's span, or the built extent when that is wider (sails at 4 to 8, the observatory's move at 7 to 12)
-      expect(n <= 3 ? o.w === spans[n - 1] : o.w > (spans[n - 1] ?? 0)).toBe(true);
+      // the table's span, or the built extent when that is wider (compose.ts openingOf: sails at 4 to 8, the
+      // observatory's move at 7 to 12, and level 3 since the armory and the dragon lair moved, 846e8aab1)
+      const x0 = Math.min(...boxes.map((b) => b.x));
+      const x1 = Math.max(...boxes.map((b) => b.x + b.w));
+      expect(o.w).toBeGreaterThanOrEqual(spans[n - 1] ?? 0);
+      expect(o.w === spans[n - 1] || Math.abs(o.w - (x1 - x0)) < 0.002).toBe(true);
       const y1 = Math.max(...boxes.map((b) => b.y + b.h));
       // the extent rounded outward to the scene's 0.001 (invariant 4): never inside the painted boxes, at most 0.001 past them
       expect(o.y).toBeLessThanOrEqual(y0);
@@ -638,17 +614,18 @@ describe("engine camera opening box", () => {
     const zooms = levels.map((n) => frameAt(n).zoom);
     expect(zooms.map((z) => Math.round(z * 1e3) / 1e3)).toEqual([
       // 2026-12-01: the high road on the stream (option A) leaves the south edge: 9 to 12 open at 0.635, not 0.63
-      1.485,
-      1.32, 0.885, 0.77, 0.76, 0.715, 0.69, 0.635, 0.635, 0.635, 0.635, 0.635,
+      // 61af3e4f7 (a085f6efc, five buildings drawn smaller): 1.485, 1.32, 0.885, 0.77, 0.76 -> 1.51, 1.33, 0.9, 0.775,
+      // 0.77; c4652de00 (the windmill's sails recentred on their hub): 0.77, 0.715 -> 0.775, 0.72 at 5 and 6
+      1.51,
+      1.33, 0.9, 0.775, 0.775, 0.72, 0.69, 0.635, 0.635, 0.635, 0.635, 0.635,
     ]);
-    // 2026-12-01: the floor is per level (layout.json zoom.openingFloor), 0.69 to level 7, lower from 8 where the village spreads
-    const floorAt = (n: number) => mapMeta.zoom.openingFloor?.[n - 1] ?? OPENING_FLOOR;
     expect(zooms.every((z, i) => z >= floorAt(i + 1) - 1e-9 && z <= (steps[2] ?? 1))).toBe(true);
     const ratios = levels.slice(1).map((n) => ({
       n,
       ratio: (zooms[n - 1] ?? 0) / (zooms[n - 2] ?? 1),
     }));
-    expect(ratios.filter((r) => r.ratio > 1)).toEqual([]);
+    // 0.635 at 8 to 12 is computed per level, so equal zooms may differ in the last bit
+    expect(ratios.filter((r) => r.ratio > 1 + 1e-9)).toEqual([]);
     expect(ratios.filter((r) => r.ratio < (r.n <= 4 ? 0.75 : 0.92)).map((r) => r.n)).toEqual([]);
   });
 
@@ -657,10 +634,14 @@ describe("engine camera opening box", () => {
   // 0.70 or closer, all on tier 1, an accepted cost (owner, 2026-11-25); before, level 4 sat near and 8 to 12 on tier 0.
   // G8L-26: the same for tier 2's start (1:1); levels 1 and 2 open on tier 2 (the camp, 1.345 and 1.144), 3 to 12 on
   // tier 1 (all 12 were on tier 1 before)
-  test("no opening sits less than 8 % above the start of tier 1 or tier 2", () => {
+  // 52c3c049d (owner): levels 8 to 12 may pull back to 0.625 and 0.615, inside that 8 % of tier 1's start, still on
+  // tier 1; the rule binds the levels whose own floor leaves it room.
+  test("no opening sits less than 8 % above the start of tier 1 or tier 2, unless its level's floor is inside it", () => {
     const near = levels.filter((n) => {
       const z = frameAt(n).zoom;
-      return [steps[0] ?? 0, steps[1] ?? 0].some((start) => z > start && z < start * 1.08);
+      return [steps[0] ?? 0, steps[1] ?? 0].some(
+        (start) => z > start && z < start * 1.08 && floorAt(n) >= start * 1.08,
+      );
     });
     expect(near).toEqual([]);
     expect(levels.filter((n) => zoomLevelOf(frameAt(n).zoom, -1, mapMeta.zoom) === 1)).toEqual(
@@ -698,19 +679,22 @@ describe("engine camera opening box", () => {
       ? fresh.map((e) => ({ id: e.id, box: maskBox(e) }))
       : painted(scene).filter((p) => !p.id.startsWith("building:"));
   };
-  const atFloor = levels.filter((n) => frameAt(n).zoom === OPENING_FLOOR);
+  const atFloor = levels.filter((n) => frameAt(n).zoom === floorAt(n));
 
-  test("levels 1 to 6 open above the floor, 7 to 12 at it (0.85 until G8L-52)", () => {
+  // 52c3c049d: from 8 the floor is lower (0.625, then 0.615) and the closest no-cut zoom, 0.635, sits above it
+  test("levels 1 to 6 open above the floor, 7 at it, 8 to 12 above their own lower floor (0.85 until G8L-52)", () => {
     expect(OPENING_FLOOR).toBe(0.69);
-    expect(atFloor).toEqual(levels.slice(6));
-    expect(levels.filter((n) => frameAt(n).zoom > OPENING_FLOOR)).toEqual([1, 2, 3, 4, 5, 6]);
+    expect(atFloor).toEqual([7]);
+    expect(levels.filter((n) => frameAt(n).zoom > floorAt(n))).toEqual([
+      1, 2, 3, 4, 5, 6, 8, 9, 10, 11, 12,
+    ]);
   });
 
   // Owner, 2026-11-28 (observatory moved to (-6, 4)): the hull is wider than the screen less two insets at the floor, so
   // across the inset yields to the width and the spare is shared: the observatory (west) and the watchtower (east)
   // both whole, the same margin each side, the zoom still the floor.
   test.each([7, 8, 9, 10, 11, 12])(
-    "level %i: the hull is whole across at the floor, level-margined",
+    "level %i: the hull is whole across at or above its floor, level-margined",
     (n) => {
       const f = frameAt(n);
       const sides = painted(sceneAt(n))
@@ -718,7 +702,7 @@ describe("engine camera opening box", () => {
         .map(({ box }) => onScreen(f, box));
       const left = Math.min(...sides.map((s) => s.l));
       const right = PHONE_AREA.w - Math.max(...sides.map((s) => s.r));
-      expect(f.zoom).toBe(OPENING_FLOOR);
+      expect(f.zoom).toBeGreaterThanOrEqual(floorAt(n));
       expect(left).toBeGreaterThan(0);
       expect(left).toBeCloseTo(right, 1);
     },

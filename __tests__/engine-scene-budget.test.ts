@@ -584,30 +584,42 @@ describe("budget, waves and mounts", () => {
   // 9 animal and air actors (G8L-19's barn hens and hall cat); 46 seated effects whose rigs and layers are counted as
   // mounted (effectCost): active 78, mounted 79.
   test("the budget of a real planWave plan at level 12 day rich is ok", () => {
-    const { plan, r } = realPlan(false);
+    const { scene, plan, r } = realPlan(false);
     expect(plan.party).toBe(false);
     expect(failed(r)).toEqual([]);
     expect(r.ok).toBe(true);
-    // G8L-49: the walkers are back, at most quality.json's rich 4 (engine-shipped-walkers)
-    expect(r.lines.walkersPerWave).toEqual({ value: 4, ceiling: 4, ok: true });
-    // the hens are hidden until painted: 9 became 5
-    expect(r.lines.animalsAndBirds).toEqual({
-      value: 5,
-      ceiling: Number.POSITIVE_INFINITY,
+    // G8L-49: the walkers are back, at most quality.json's rich 4 (engine-shipped-walkers). The counts are the plan's
+    // own (they moved with every layout and life lot: 9 animals, then 5 with the hens hidden, 3 since the flock and the
+    // guardians); what is pinned is the contract: each line reads the plan, and stays under rich's ceilings.
+    const rich = content.mapMeta.quality.rich;
+    expect(r.lines.walkersPerWave).toEqual({
+      value: plan.walkers.length,
+      ceiling: rich.walkersPerWave,
       ok: true,
     });
-    expect(r.lines.activeAnimatedHosts).toEqual({ value: 57, ceiling: 88, ok: true });
-    expect(r.lines.mountedAnimatedHosts).toEqual({ value: 77, ceiling: 125, ok: true });
+    expect(plan.walkers.length).toBeGreaterThan(0);
+    expect(r.lines.animalsAndBirds.value).toBe(
+      all(scene).filter((e) => e.kind === "animal" || e.kind === "air").length +
+        plan.actors.filter((a) => a.kind !== "trader" && !a.still).length,
+    );
+    for (const k of ["activeAnimatedHosts", "mountedAnimatedHosts"] as const) {
+      expect(r.lines[k].ceiling).toBe(rich[k]);
+      expect(r.lines[k].value).toBeGreaterThan(0);
+    }
+    expect(r.lines.activeAnimatedHosts.value).toBeLessThanOrEqual(
+      r.lines.mountedAnimatedHosts.value,
+    );
   });
 
-  // G8L-28: the party lifts the walkers cap, so on the shipped content (rich walkersPerWave 4) it sends 5 traders walking
-  // to the square after a session: the one wave above the cap
-  test("the party plan at level 12 is the one wave above the walkers cap, every other line ok", () => {
+  // G8L-28: the party lifts the walkers cap, so it is the one wave that may go above it after a session. How many walk
+  // depends on the free square cells (5 on G8L-28's layout, 1 at HEAD where the square already holds its figures): the
+  // contract is that the walkers line is the only one that can fail, and fails only above the cap.
+  test("the party plan at level 12 may go above the walkers cap, every other line ok", () => {
     const { plan, r } = realPlan(true);
     expect(plan.party).toBe(true);
-    expect(r.lines.walkersPerWave).toEqual({ value: 5, ceiling: 4, ok: false });
-    expect(failed(r)).toEqual(["walkersPerWave"]);
-    expect(r.ok).toBe(false);
+    expect(r.lines.walkersPerWave.value).toBe(plan.walkers.length);
+    expect(r.lines.walkersPerWave.ok).toBe(plan.walkers.length <= r.lines.walkersPerWave.ceiling);
+    expect(failed(r).filter((l) => l !== "walkersPerWave")).toEqual([]);
   });
 
   test("a trader with only a work act is an active host, one with a plain act is not", () => {
@@ -922,10 +934,13 @@ describe("budget, path views and Svg drawn area", () => {
     // 34, 72, 47 and 93 more than the tiles' shadows (18, 16, 55, 53, 59, 57) alone
     [1, "day", 25],
     [1, "night", 37],
-    [6, "day", 89],
-    [6, "night", 125],
-    [12, "day", 106],
-    [12, "night", 150],
+    // 2026-12-01/02, rich level 12 night 150 -> 145 through 4a575f40a (the campfire's slab gone), 9cc0a1d7e, df510d78d
+    // (the high road onto the stream), 1d1020845 (lot S) and e9546cec6 (the ranks lot): the bakes moved which tiles
+    // hold a cast shadow and how many paths each holds; level 6 and level 12 by day moved with them
+    [6, "day", 86],
+    [6, "night", 122],
+    [12, "day", 101],
+    [12, "night", 145],
   ] as const)("level %i %s: pathViews is %i, as the mounted tree", (level, light, want) => {
     const scene = sceneAt(level, light);
     expect(
@@ -1162,10 +1177,9 @@ describe("budget, effects seated per quality level", () => {
       expect(
         seats.every((x) => x.kind === "rig" || EFFECT_RENDER_COSTS[x.kind].animatedHosts === 1),
       ).toBe(true);
-      // the vector shimmers are parked (PARKED.effects, parked.ts): the water family seats nothing, the seats are the
-      // buildings' own
-      expect(seats.filter((x) => x.family === "water")).toEqual([]);
-      expect(seats.length).toBeGreaterThan(2);
+      // a1d97a983: the stream's glints are seated again, on the painted water (one shared host per shimmer preset,
+      // counted above); the buildings' own seats are there too
+      expect(seats.filter((x) => x.family !== "water").length).toBeGreaterThan(2);
       const distinct = new Set(seats.map((x) => x.family)).size;
       expect(r.lines.familiesAtOnce.value).toBe(distinct);
       expect(distinct).toBeLessThanOrEqual(content.mapMeta.quality[q].familiesAtOnce);

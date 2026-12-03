@@ -2,7 +2,6 @@ import assert from "node:assert/strict";
 import { readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { DONNEES_BLD } from "@/components/village/buildingDataTable";
-import { enveloppe, hauteurs, type Point, zoneOmbre } from "@/components/village/iso/ombres";
 import {
   CASES,
   type Case,
@@ -22,6 +21,7 @@ import {
   toits,
 } from "@/components/village/isoLayout";
 import { batiments } from "@/components/village/isoSpec";
+import { enveloppe, hauteurs, type Point, zoneOmbre } from "@/components/village/shadowZone";
 import spec from "@/constants/isoSpec.json";
 import ambiancesJson from "@/content/village/map/ambiances.json";
 import layout from "@/content/village/map/layout.json";
@@ -31,7 +31,7 @@ import heightsRaw from "@/scripts/iso/exports/heights.json";
 
 // L0-T04. Everything is read from the real files: layout.json, isoSpec.json, and blender's
 // scripts/iso/exports/heights.json for the footprints, the shadows and the windmill's sails (the
-// zone itself is built by components/village/iso/ombres.ts, which the demo screen draws).
+// zone itself is built by components/village/shadowZone.ts, which the demo screen draws).
 
 const TIERS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] as const satisfies readonly VillageTier[];
 

@@ -17,8 +17,10 @@ export const CONTACT_SHADOW = { w: 0.5, h: 0.4, max: 15 } as const;
  * its feet, its contact shadow with it. Rig villagers painted inside effects carry their own preset `scale`, set by
  * G8L-36 to the same standing height (about 20 dp). */
 export const FIGURE_SCALE = 2 / 3;
-/** A plan actor's scale: a bird in the air keeps its size. */
-export const figureScale = (kind: string) => (kind === "air" ? 1 : FIGURE_SCALE);
+/** A bird in the air at this share of its painting (fix7: at 1 the flock's birds were 9 dp, too small to see a wing beat). */
+export const AIR_SCALE = 1.5;
+/** A plan actor's scale: a bird in the air is drawn larger, nearer the eye than the ground. */
+export const figureScale = (kind: string) => (kind === "air" ? AIR_SCALE : FIGURE_SCALE);
 /** A standing figure's height in dp at FIGURE_SCALE (G8L-36): what its cast shadow is SUN.len of. */
 export const FIGURE_HEIGHT = 20;
 

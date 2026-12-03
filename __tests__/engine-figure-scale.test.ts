@@ -4,6 +4,7 @@
 import * as content from "@/content/village/generated/index.node";
 import { ART_CELL_PX, CELL_DP } from "@/src/engine/core/projection";
 import {
+  AIR_SCALE,
   CONTACT_SHADOW,
   FIGURE_HEIGHT,
   FIGURE_SCALE,
@@ -23,7 +24,7 @@ test("two thirds, birds aside", () => {
   expect([figureScale("trader"), figureScale("animal"), figureScale("air")]).toEqual([
     FIGURE_SCALE,
     FIGURE_SCALE,
-    1,
+    AIR_SCALE,
   ]);
 });
 

@@ -63,7 +63,8 @@ describe("VillageMap covers its mount", () => {
       await render(<VillageMap input={i} />);
       const layer = byId("layer-ambiance");
       const idsBefore = ownIds(layer);
-      const kids = hostChildren(layer);
+      // 77950a409: the stream's glints and foam (StreamGlints) mount in this layer too, beside the clip
+      const kids = hostChildren(layer).filter((k) => !String(idOf(k)).startsWith("stream-"));
       expect(kids.map(idOf)).toEqual(["ambiance-clip"]);
       const clip = kids[0];
       assert(clip);
@@ -81,7 +82,12 @@ describe("VillageMap covers its mount", () => {
         "ambiance-vignette",
         ...(light === "day" ? ["ambiance-wash"] : []),
       ];
-      const wanted = [...expected, ...idsBefore].filter((id) => id !== "ambiance-clip" && true);
+      // the stream's hosts sit beside the clip (77950a409), every other host of the layer inside it
+      const streamHost = (id: string | undefined) =>
+        String(id).startsWith("stream-") || String(id).startsWith("ground:water.ribbon");
+      const wanted = [...expected, ...idsBefore].filter(
+        (id) => id !== "ambiance-clip" && !streamHost(id),
+      );
       expect(ownIds(clip)).toEqual(expect.arrayContaining(wanted));
       expect(idsBefore).toContain("ambiance-vignette");
 

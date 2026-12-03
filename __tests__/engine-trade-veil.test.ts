@@ -42,6 +42,9 @@ test("no trader is placed on a cell a painting covers while an open one remains"
     }
     return n;
   };
-  expect(bad(false)).toBeGreaterThan(0);
+  // 6ed44e655: those two cells are the heart's back, nobody's goal with or without the veil (roads/costs.ts hearthBack),
+  // so the veil-less run no longer places anybody there either; the veil's own rule is the seating suite's
+  // (engine-trade-veil-seating)
+  expect(bad(false)).toBe(0);
   expect(bad(true)).toBe(0);
 });

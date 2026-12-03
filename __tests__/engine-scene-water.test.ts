@@ -9,6 +9,7 @@ import { blocksAt } from "@/src/engine/nav/occupancy";
 import { composeScene } from "@/src/engine/scene/compose";
 import { streamCost } from "@/src/engine/scene/costs";
 import { islandOn } from "@/src/engine/scene/fields";
+import { waterChain } from "@/src/engine/scene/stream";
 import type { Content, Entity, SceneInput } from "@/src/engine/scene/types";
 import { bridgeAt, ribbonEntities, streamGlints } from "@/src/engine/scene/water";
 
@@ -32,13 +33,28 @@ const find = (list: readonly Entity[], id: string) => list.find((e) => e.id === 
 const round3 = (n: number) => Math.round(n * 1e3) / 1e3;
 const k = CELL_DP / ART_CELL_PX;
 
-// A cell that joins the island after level 1, is not water or bridge: where a waterfall is tested.
+// A cell that joins the island after level 1, is not water or bridge: where a waterfall is tested. Since 77950a409
+// the stream is one chain (waterChain throws on a branch or a gap), so the cell extends the chain at one of its ends.
 const FALL = (() => {
   const [on1, on12] = [islandOn(content, 1), islandOn(content, 12)];
-  const taken = new Set([...WATER, ...BRIDGES].map(key));
-  for (let x = -9; x < 20; x++)
-    for (let y = -9; y < 20; y++)
-      if (on12(x, y) && !on1(x, y) && !taken.has(key([x, y]))) return [x, y] as const;
+  const chain = waterChain(content.waterConfig());
+  const taken = new Set(chain.map(key));
+  const touching = (x: number, y: number) =>
+    [
+      [x + 1, y],
+      [x - 1, y],
+      [x, y + 1],
+      [x, y - 1],
+    ].filter((c) => taken.has(key(c))).length;
+  for (const [ex, ey] of [chain[0], chain.at(-1)].filter((c) => c !== undefined))
+    for (const [x, y] of [
+      [ex + 1, ey],
+      [ex - 1, ey],
+      [ex, ey + 1],
+      [ex, ey - 1],
+    ] as const)
+      if (on12(x, y) && !on1(x, y) && !taken.has(key([x, y])) && touching(x, y) === 1)
+        return [x, y] as const;
   return null;
 })();
 const withFalls = (cells: readonly (readonly [number, number])[]): Content =>

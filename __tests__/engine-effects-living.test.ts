@@ -169,8 +169,15 @@ describe("round 2: work, animals, sails", () => {
     );
   });
 
+  // the hall's cat and, since 91d228f37, the guardian's eyes on the stream bank are the hero's, there from level 1: the
+  // village's own animals are the rest
   test("each level up adds animals: none at 1 beyond birds, the cat on the wall by 6", () => {
-    const animals = (n: number) => appWave(n, "day").actors.filter((a) => a.kind === "animal");
+    const animals = (n: number) =>
+      appWave(n, "day").actors.filter(
+        (a) =>
+          a.kind === "animal" && a.configId !== "cat_hall" && !a.configId.startsWith("guardian_"),
+      );
+    expect(animals(1)).toEqual([]);
     expect(animals(6).length).toBeGreaterThan(animals(1).length);
     expect(animals(6).some((a) => a.configId === "cat")).toBe(true);
     expect(animals(12).length).toBeGreaterThanOrEqual(animals(6).length);

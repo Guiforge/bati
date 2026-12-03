@@ -323,8 +323,11 @@ describe("planTrades", () => {
       const pace = Math.max(...slow.map((s) => 1000 / (s.speed * (1 - trade.speedJitter))));
       const stop = Math.max(...slow.map((s) => s.stop));
       const pause = Math.max(...slow.map((s) => s.pause[0] ?? 0));
+      // 6ed44e655: the heart's back and sides are nobody's goal (planTrades holds them occupied); at levels 1 and 2 they
+      // are every cell of place:fire, so a minstrel on the square has nowhere to go
       const taken = new Set(
         [
+          ...hearthBack(content.mapAt(t.input.villageLevel).places.roadRank),
           ...t.input.inhabitants,
           ...t.input.animals,
           ...Object.entries(t.input.start)

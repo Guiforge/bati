@@ -281,12 +281,13 @@ describe("SHADOW_EXCEPTIONS (shrink only)", () => {
 
   test("every building in content passes the shadow rule with the list applied", () => {
     rulesRun();
-    // Not vacuous: with the list emptied the armory does fail, against the castle wall.
+    // Not vacuous: with the list emptied the castle wall does fail, against the rocks at 18,10 (the armory's five lines
+    // left the list when 2f6982457 moved it off the gatehouse).
     const kept = [...SHADOW_EXCEPTIONS];
     SHADOW_EXCEPTIONS.length = 0;
     try {
-      expect(runFor("armory").map((e) => e.message)).toContain(
-        "the shadow overlaps building:castle_wall",
+      expect(runFor("castle_wall").map((e) => e.message)).toContain(
+        "the shadow overlaps decor:rochers_a@18,10",
       );
     } finally {
       SHADOW_EXCEPTIONS.splice(0, 0, ...kept);

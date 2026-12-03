@@ -4,6 +4,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import * as content from "@/content/village/generated/index.node";
+import { overlaps } from "@/src/engine/core/footprint";
 import { composeScene } from "@/src/engine/scene/compose";
 import { diffScenes } from "@/src/engine/scene/diff";
 import type { Entity, LayerId, Scene, SceneInput } from "@/src/engine/scene/types";
@@ -143,7 +144,16 @@ describe("diffScenes on composed scenes", () => {
         const [from, to] = [real(l, light), real(l + 1, light)];
         const d = diffScenes(from, to);
         const before = new Map(all(from).map((e) => [e.id, e]));
-        expect({ l, notCyclic: d.removed.filter((id) => !before.get(id)?.cyclic) }).toEqual({
+        // 681bf23a2: a bridge piece gives way to a building that carries the road over its cell (the high road at 8)
+        const carried = (id: string) => {
+          const e = before.get(id);
+          return (
+            e?.kind === "bridge" &&
+            all(to).some((b) => b.kind === "building" && overlaps(b.footprint, e.footprint))
+          );
+        };
+        const gone = d.removed.filter((id) => !before.get(id)?.cyclic && !carried(id));
+        expect({ l, notCyclic: gone }).toEqual({
           l,
           notCyclic: [],
         });

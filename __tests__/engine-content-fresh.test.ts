@@ -849,6 +849,7 @@ describe("typed content exports and a scene without casts", () => {
     "types.ts:VillageState",
     "types.ts:VisualKey",
     "types.ts:VocationId",
+    "water.ts:Glint", // 3df8062b9: the stream's glints, one type for the view and its cost
   ];
   const NAMES = ["mapMeta", "buildings"];
   const MOVED = ["decor", "rampart", "water", "vocation", "statue", "earnedSlots", "effects"];

@@ -250,9 +250,18 @@ describe("masks load when the scene is composed (the inhabitants' cover rule rea
     await opened(input());
     await settle();
     const calls = spy.mock.calls.map((c) => c[0]);
-    // the compose asks first, then the load runs once through every building in depth order
-    expect(calls.slice(-LOAD_ORDER.length)).toEqual(LOAD_ORDER);
-    expect(distinct(calls.slice(0, -LOAD_ORDER.length))).toEqual(COMPOSE_ASKS);
+    // the compose asks first, then the load runs once through every building in depth order: the objects layer's
+    // (the Dec 1 moves reordered the literal list below, which stays as the level's shape)
+    const order = [
+      ...new Set(
+        compose(input())
+          .layers.objects.filter((e) => e.kind === "building")
+          .map((e) => e.configId),
+      ),
+    ];
+    expect(order.toSorted()).toEqual(LOAD_ORDER.toSorted());
+    expect(calls.slice(-order.length)).toEqual(order);
+    expect(distinct(calls.slice(0, -order.length))).toEqual(COMPOSE_ASKS);
   });
 
   test("not ready, one tap: maskOf was asked at open and the tap picks with every building's", async () => {

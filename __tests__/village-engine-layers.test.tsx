@@ -81,24 +81,24 @@ describe("VillageMap layers", () => {
   });
 
   // DECISIONS 2026-11-17, ruling 3: the light rays went
+  // 77950a409 (a1d97a983): the stream's glints, their streaks and its foam mount in the ambiance layer as well
+  const stream = (id: unknown) =>
+    String(id).startsWith("stream-") || String(id).startsWith("ground:water.ribbon");
+  const ambianceIds = () => ids(byId("layer-ambiance")).filter((id) => !stream(id));
+
   test("by day the ambiance layer holds veil, wash, vignette, in that order, and no ray band", async () => {
     const es = compose(input(6)).layers.ambiance;
     const veil = es.find((e) => e.configId === "veil");
     assert(veil);
     await render(<VillageMap input={input(6)} />);
-    expect(ids(byId("layer-ambiance"))).toEqual([
-      "ambiance-clip",
-      veil.id,
-      "ambiance-wash",
-      "ambiance-vignette",
-    ]);
+    expect(ambianceIds()).toEqual(["ambiance-clip", veil.id, "ambiance-wash", "ambiance-vignette"]);
   });
 
   // G8L-06: no veil and no code pool by night, the pools are baked into the buildings' skirts
   test("at night the layer holds the vignette alone: no veil, no wash, no pool", async () => {
     expect(ambianceOf(POOL_NIGHT, "night")).toEqual([]);
     await render(<VillageMap input={input(POOL_NIGHT, "night")} />);
-    expect(ids(byId("layer-ambiance"))).toEqual(["ambiance-clip", "ambiance-vignette"]);
+    expect(ambianceIds()).toEqual(["ambiance-clip", "ambiance-vignette"]);
   });
 
   test("vignette and wash are plain Views without any Svg, the wash takes its colour and opacity from the day ambiance", async () => {

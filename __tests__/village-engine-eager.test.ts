@@ -21,6 +21,8 @@ const ALLOW: Record<string, string> = {
   art: "the image require() table with sizes and anchors, which the first frame draws",
   buildings: "the eager building entries G5-28 kept: images with their sizes and anchors",
   footprints: "the eager building entries G5-28 kept: each building's size on the grid",
+  passable:
+    "681bf23a2: the footprint cells walkers cross (the high road's deck), read with the footprints for every plot",
   mapMeta: "G5-29's open scalars: grid size and origin, zoom steps, decode factors",
   imageFingerprint: "one string that keys the image cache",
 };

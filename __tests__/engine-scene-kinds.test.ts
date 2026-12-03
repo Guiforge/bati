@@ -249,17 +249,21 @@ test("exact cost rows", () => {
   expect(EFFECT_RENDER_COSTS.magic).toStrictEqual(cost(2, 2, ["pose"]));
 });
 
-test.each(tables)("%s: non-negative integers, animated <= host, no fabric props", (_n, table) => {
-  const rows = Object.values(table);
-  expect(rows.length).toBeGreaterThan(0);
-  for (const c of rows) {
-    for (const n of [c.hostViews, c.animatedHosts, c.fabricProps, c.images]) {
-      expect(Number.isInteger(n) && n >= 0).toBe(true);
+test.each(tables)(
+  "%s: non-negative integers, animated <= hosts and images, no fabric props",
+  (_n, table) => {
+    const rows = Object.values(table);
+    expect(rows.length).toBeGreaterThan(0);
+    for (const c of rows) {
+      for (const n of [c.hostViews, c.animatedHosts, c.fabricProps, c.images]) {
+        expect(Number.isInteger(n) && n >= 0).toBe(true);
+      }
+      // a07f508cb: an animated host is a View or an Image (the air actor's sheet image slides to its wing beat)
+      expect(c.animatedHosts).toBeLessThanOrEqual(c.hostViews + c.images);
+      expect(c.fabricProps).toBe(0);
     }
-    expect(c.animatedHosts).toBeLessThanOrEqual(c.hostViews);
-    expect(c.fabricProps).toBe(0);
-  }
-});
+  },
+);
 
 // G8L-28: a seat as BuildingEffects mounts it (kinds/Effects.tsx), what budget() sums and the render audit checks
 test("effectCost counts a seat as the app mounts it", () => {

@@ -118,7 +118,8 @@ describe("the forge against its own rules", () => {
   test("the test's own reading of the art is sound", () => {
     expect(CANVAS).toEqual([896, 1152]);
     for (const s of STAGES) expect(maskOf(s).bits.length).toBeGreaterThan(1000);
-    expect(MASK_EXCEPTIONS).toHaveLength(4);
+    // 12346965d repainted the archery range's mythic and dropped the point its line named: the list shrank to 3
+    expect(MASK_EXCEPTIONS).toHaveLength(3);
   });
 
   test("the forge passes every rule", () => {

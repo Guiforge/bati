@@ -150,8 +150,10 @@ describe("Ground draws the stream band", () => {
             });
         });
         // a painted level is baked lossy (G8L-02, PAINTED_QUALITY): its colours may move a few levels; the night is
-        // the painted day graded (G8L-06), so lossy too
-        const lossy = 8;
+        // the painted day graded (G8L-06), so lossy too. The committed tiles are the fresh bake's bytes (engine-ground-
+        // raster: two bakes give the committed ones), so a gap here is the encoder's alone: measured 2026-12-03 at the
+        // stream's sample points, 10 by day and 13 by night on the blue channel (WebP's 4:2:0 chroma at quality 85)
+        const lossy = 16;
         // a pixel transparent in both has no colour to compare: the lossy encoder zeroes what alpha 0 hides
         const clear = (p: { got: number[]; want: number[] }) => p.got[3] === 0 && p.want[3] === 0;
         expect(

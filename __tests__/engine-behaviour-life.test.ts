@@ -54,6 +54,8 @@ const homes: Record<string, Cell> = {
   // G8L-28: the two kinds G8L-19 added had no home here, so their rare act was never planned
   cat_hall: [6, 12],
   hen_barn: [10, 16],
+  // 0726a34d1 added the passing flock: without a home here it was never planned, so its rare act could not play
+  flock: [2, 22],
 };
 const spots = (): AnimalSpot[] => {
   const raw: { id: string; configId: string; cell: Cell }[] = [];

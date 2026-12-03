@@ -50,11 +50,6 @@ const readJson = <T>(rel: string): T => JSON.parse(readFileSync(join(ROOT, rel),
 
 /** Pairs whose shadow overlaps today: shrink only, a test refuses a line that no longer fails. `other` is `building:<id>` or a decor id. */
 export const SHADOW_EXCEPTIONS: { code: BuildingCode; stage: string; other: string }[] = [
-  { code: "armory", stage: "rough", other: "building:castle_wall" },
-  { code: "armory", stage: "solid", other: "building:castle_wall" },
-  { code: "armory", stage: "grand", other: "building:castle_wall" },
-  { code: "armory", stage: "legendary", other: "building:castle_wall" },
-  { code: "armory", stage: "mythic", other: "building:castle_wall" },
   { code: "castle_wall", stage: "rough", other: "decor:rochers_a@18,10" },
   { code: "castle_wall", stage: "solid", other: "decor:rochers_a@18,10" },
   { code: "castle_wall", stage: "grand", other: "decor:rochers_a@18,10" },

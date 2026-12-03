@@ -391,21 +391,22 @@ describe("VillageMap decode at rest", () => {
       assert(visual);
       const art = artOf(e, visual, content, "day");
       assert(art);
+      // a level 2+ rest holds the hosts off the rest view at the level 1 decode (village-engine-visible-decode):
+      // the level 6 body this reads lies off the level 3 rest view today, so it decodes, and says, level 1
+      const used =
+        level >= 2 && !visibleSet(compose(input()), { ...rested }, portrait, 0.125).has(e.id)
+          ? 1
+          : level;
       const size = decodeSize(
         { w: e.pose.w, h: e.pose.h },
         { w: art.w, h: art.h },
         PixelRatio.get(),
         null,
-        // a level 2+ rest holds the hosts off the rest view at the level 1 decode (village-engine-visible-decode)
-        zoom.decode[
-          level >= 2 && !visibleSet(compose(input()), { ...rested }, portrait, 0.125).has(e.id)
-            ? 1
-            : level
-        ] ?? 1,
+        zoom.decode[used] ?? 1,
       );
       expect(decoded).toEqual({ width: size.w, height: size.h });
       // expo-image hands native the variables as strings (resolveSvgVariables)
-      expect(body.props.svgVariables).toEqual({ "--detail": String(level) });
+      expect(body.props.svgVariables).toEqual({ "--detail": String(used) });
     },
   );
 

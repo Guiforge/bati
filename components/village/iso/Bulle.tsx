@@ -40,6 +40,8 @@ import { DATE_OPTIONS, type Extra, loadExtra } from "@/components/village/detail
 import { Portrait } from "@/components/village/Portrait";
 import { feedsLine, nameOf } from "@/components/village/rows";
 import { BuildingFacts } from "@/components/village/VillageDetailSheet";
+import type { Role } from "@/components/village/walkers";
+import { indiceReplique, MOMENT_REPLIQUE } from "@/components/village/walkers";
 import { buildingStageFor } from "@/constants/buildingStages";
 import { getDateTimeFormat } from "@/constants/dateFormatters";
 import { CONTENT_MAX_WIDTH } from "@/constants/layout";
@@ -65,8 +67,6 @@ import {
 import { useMouvementReduit } from "./fige";
 import { LueurDouce } from "./LueurDouce";
 import { Marteau } from "./Marteau";
-import type { Role } from "./marcheurs";
-import { indiceReplique, MOMENT_REPLIQUE } from "./marcheurs";
 
 const OUVERTURE_MS = 150;
 const ECHELLE_DEPART = 0.96;

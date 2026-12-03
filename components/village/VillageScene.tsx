@@ -56,7 +56,6 @@ import type { VillageMap } from "@/components/village/engine/VillageMap";
 import { forceEnDev, useAmbianceDev } from "@/components/village/iso/ambianceDev";
 import { hauteurMaxPanneau, mesurerFenetre } from "@/components/village/iso/bulle";
 import { FigeContext } from "@/components/village/iso/fige";
-import { jourDe } from "@/components/village/iso/marcheurs";
 import { amorce } from "@/components/village/iso/montee";
 import { groupFamilies } from "@/components/village/rows";
 import { BEST_MAX, rememberShownBest, shownBest, trainingOf } from "@/components/village/training";
@@ -77,6 +76,7 @@ import {
   villageHeroSlot,
   villageTitleTop,
 } from "@/components/village/villageArt";
+import { jourDe } from "@/components/village/walkers";
 import { getSportSpriteAsset, getVillageTierAsset } from "@/constants/assetMap";
 import { baseOf } from "@/constants/buildingStages";
 import { INTEGRATION, MOMENT_CONTRE_JOUR, RITUEL } from "@/constants/isoPoc";

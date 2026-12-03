@@ -19,7 +19,7 @@ import {
   tirer,
   VIES,
 } from "@/components/village/animalLife";
-import { hasard, rareLe, reposDuJour } from "@/components/village/iso/marcheurs";
+import { hasard, rareLe, reposDuJour } from "@/components/village/walkers";
 
 jest.mock("@/db/client", () => ({ db: {}, schema: {}, runMigrations: jest.fn() }));
 

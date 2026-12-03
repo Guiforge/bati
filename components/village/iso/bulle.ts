@@ -2,8 +2,8 @@
 // what it is about, where it opens, and what a further tap does to it. Pure, tested in
 // __tests__/iso-bulle.test.ts; the drawing is Bulle.tsx.
 
+import type { Role } from "@/components/village/walkers";
 import type { BuildingCode } from "@/db/schema";
-import type { Role } from "./marcheurs";
 
 /**
  * What a bubble is about. One door for every tappable thing of the scene: buildings, and (T26) the

@@ -15,7 +15,7 @@ import type { BuildingId, Content, Entity, SceneInput } from "../scene/types";
 import { type ByBand, inBand, unequal, type Weights, weightOf } from "./band";
 import { mirroredFor, sideOfInterest, twinsAt } from "./facing";
 import { isGuardian } from "./life";
-import { placeCells, tradesShown } from "./trade";
+import { placeCells, tradesShown, VEIL_COIN } from "./trade";
 
 /** The square: the first shared place of trade.json, the one content names first. */
 export const squarePlace = (content: Content): string =>
@@ -626,35 +626,36 @@ export function crownFront(
 }
 
 /** The cells where a rank coin (overlay's "plaque") is drawn over a figure standing there: its box, `figure` (dp, feet
- * at the bottom centre) wide and tall, meets the coin. A zero box tests the feet point alone; that let a seated man sit
- * with his head under the tent's coin (round 7). */
+ * at the bottom centre) wide and tall, meets the coin's drawn box (overlay coinDrawn: the laurel and ticks too; the
+ * disc alone left a miller under the windmill's laurel). A zero box tests the feet point alone; that let a seated man
+ * sit with his head under the tent's coin (round 7). */
 export function coinCells(
-  overlay: readonly Entity[],
+  coins: readonly Rect[],
   over: Pick<Grid, "origin" | "size">,
   figure: { w: number; h: number } = { w: 0, h: 0 },
 ): Set<string> {
   const out = new Set<string>();
-  const coins = overlay.filter((e) => e.slot.some((s) => s.visual === "plaque"));
   if (coins.length === 0) return out;
   const half = figure.w / 2;
   for (let y = 0; y < over.size[1]; y++)
     for (let x = 0; x < over.size[0]; x++) {
       const cell: Cell = [over.origin[0] + x, over.origin[1] + y];
       const [fx, fy] = project([cell[0] + 0.5, cell[1] + 0.5]);
-      const meets = ({ pose: r }: Entity) =>
+      const meets = (r: Rect) =>
         fx + half >= r.x && fx - half < r.x + r.w && fy >= r.y && fy - figure.h < r.y + r.h;
       if (coins.some(meets)) out.add(cellKey(cell));
     }
   return out;
 }
 
-/** A coin covers feet like a painting in front (veil 2): idle animals and off-veil traders keep off, walkers still cross. */
+/** Marks the coins' cells VEIL_COIN over veilOf's 0 and 2 (a hidden figure, 1 and 3, is hidden whatever covers it). */
 export function veilCoins(veil: Grid<Uint8Array>, coins: ReadonlySet<string>): void {
   for (let y = 0; y < veil.size[1]; y++)
     for (let x = 0; x < veil.size[0]; x++) {
       const i = y * veil.size[0] + x;
-      if (veil.data[i] === 0 && coins.has(cellKey([veil.origin[0] + x, veil.origin[1] + y])))
-        veil.data[i] = 2;
+      const v = veil.data[i];
+      if ((v === 0 || v === 2) && coins.has(cellKey([veil.origin[0] + x, veil.origin[1] + y])))
+        veil.data[i] = VEIL_COIN;
     }
 }
 

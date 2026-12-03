@@ -624,6 +624,14 @@ export function ticksShown(screen: number): boolean {
 export const ticksReach = (d: number) =>
   d * (0.5 + PLAQUE.ticks.at + PLAQUE.ticks.r + PLAQUE.ticks.outline);
 
+/** The box a plaque's coin covers as Overlay.tsx Coin draws it: the laurel round a top coin, the ticks under a short ladder's. */
+export function coinDrawn({ pose: { x, y, w }, traits: { mark } }: Entity): Rect {
+  const l = mark?.top ? w * MEDAL.laurel : w;
+  const top = y + (w - l) / 2;
+  const bottom = Math.max(top + l, mark?.of ? y + ticksReach(w) : y + w);
+  return { x: x + (w - l) / 2, y: top, w: l, h: bottom - top };
+}
+
 /**
  * coinTicks as three paths (M and L only, for png's flatten, nonzero): `halo`, every tick grown by PLAQUE.ticks.outline
  * (dark, so the light ticks read on bright ground), the `filled` ticks' discs and the `hollow` ones' rings (outer

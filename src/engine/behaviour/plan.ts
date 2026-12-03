@@ -35,7 +35,14 @@ import {
   type VisualStage,
 } from "./life";
 import { squarePlace } from "./placements";
-import { onOwnPlace, placeCells, planTrades, type TradeSegment, tradesShown } from "./trade";
+import {
+  onOwnPlace,
+  placeCells,
+  planTrades,
+  type TradeSegment,
+  tradesShown,
+  VEIL_COIN,
+} from "./trade";
 
 export type ActorKind = "trader" | "animal" | "air";
 export type WaveSegment = {
@@ -412,8 +419,15 @@ function placeSpots(w: World, guardiansOnly: boolean): void {
       .filter(
         (cell) => kind === "air" || wall || !w.order.some((e) => overlaps(e.footprint, one(cell))),
       )
-      // nor where a painting in front covers its feet (veilOf's 1 or 2): it keeps its spot all wave, and would stand hidden
-      .filter((cell) => kind === "air" || wall || !covered(cell))
+      // nor where a painting in front covers its feet (veilOf's 1 or 2) or a coin a figure (VEIL_COIN): it keeps its spot
+      // all wave, and would stand hidden. A guardian's hand-checked pond is wider than the figure box a laurel's corner grazes.
+      .filter(
+        (cell) =>
+          kind === "air" ||
+          wall ||
+          !covered(cell) ||
+          (isGuardian(c) && getCell(veil as Grid<Uint8Array>, cell) === VEIL_COIN),
+      )
       // A firefly never rests against a facade: a static orb on a wall reads as a door glow with nobody at it.
       .filter(
         (cell) =>

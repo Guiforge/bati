@@ -34,9 +34,14 @@ export type TradeInput = {
   favoured: string | null;
   inhabitants: readonly Cell[];
   animals: readonly Cell[];
-  /** scene.veil: a cell a painting in front covers (1, 2 or 3) is never a standing spot where an open one remains. */
+  /** scene.veil: a cell a painting in front covers (1, 2 or 3) is never a standing spot where an open one remains; a coin's (VEIL_COIN) never one. */
   veil?: Grid<Uint8Array>;
 };
+/** scene.veil on a cell a rank coin is drawn over (placements veilCoins): no trader stops there, a walker still crosses. */
+export const VEIL_COIN = 4;
+/** Whether a figure standing on `c` would be drawn under a rank coin. */
+const underCoin = (veil: Grid<Uint8Array> | undefined, c: Cell) =>
+  veil !== undefined && getCell(veil, c) === VEIL_COIN;
 export type TradeWave = {
   wave: number;
   movers: readonly TradeMover[];
@@ -164,7 +169,9 @@ function weighted(
   const back = new Set(hearthBack(content.mapAt(input.villageLevel).places.roadRank).map(cellKey));
   return [...names]
     .map((p) => {
-      const cells = placeCells(content, input.villageLevel, input.standing, p);
+      const cells = placeCells(content, input.villageLevel, input.standing, p).filter(
+        (c) => !underCoin(input.veil, c),
+      );
       // the campfire's cells behind its bowl put the feet under it: kept only when no open cell remains (offVeilPlaces says which places)
       // nor the cells behind and beside it, where a walker is drawn into its painting (roads/costs.ts hearthBack)
       // and never a cell a roof veils (1) or whose body a painting hides (3): a trader there would spend the wave hidden
@@ -202,13 +209,14 @@ function place(w: World, role: string): Cell | undefined {
     .find((c) => c);
 }
 
-/** A chatty stop in the middle of a long leg, never on a cell somebody stands on. */
+/** A chatty stop in the middle of a long leg, never on a cell somebody stands on nor under a coin. */
 function walkLeg(w: World, route: Route, t0: number, pace: number, stop: number) {
   const { longWalkCells } = w.content.tradeConfig();
   const mi = Math.floor((route.length - 1) / 2);
   const mid = route[mi] as Cell;
   const end = t0 + (route.length - 1) * pace;
-  if (!(stop > 0 && route.length - 1 > longWalkCells && !w.occupied.has(cellKey(mid))))
+  const free = !w.occupied.has(cellKey(mid)) && !underCoin(w.input.veil, mid);
+  if (!(stop > 0 && route.length - 1 > longWalkCells && free))
     return { segments: walk(route, t0, pace), fin: end };
   const tm = t0 + mi * pace;
   const stand: TradeSegment = { state: "act", from: mid, to: mid, t0: tm, durationMs: stop };

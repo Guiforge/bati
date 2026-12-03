@@ -21,7 +21,7 @@ import { GROUND_RASTER, groundArea } from "./ground";
 import { entityId } from "./ids";
 import { KINDS, LAYERS } from "./kinds";
 import { sortObjects } from "./order";
-import { overlayEntities, paintedBox, withSites } from "./overlay";
+import { coinDrawn, overlayEntities, paintedBox, withSites } from "./overlay";
 import { oneResidentPerBuilding, shown, unparked } from "./parked";
 import { rampartBlocks, rampartEntities } from "./rampart";
 import { roadEntities } from "./roads";
@@ -232,7 +232,11 @@ export function composeScene(
   );
   const { mode } = input;
   const { box } = content.inhabitantsConfig().cover;
-  const coins = coinCells(layers.overlay, occupancy, { w: box.w * CELL_DP, h: box.h * CELL_DP });
+  const plaques = layers.overlay.filter((e) => e.slot.some((s) => s.visual === "plaque"));
+  const coins = coinCells(plaques.map(coinDrawn), occupancy, {
+    w: box.w * CELL_DP,
+    h: box.h * CELL_DP,
+  });
   // Without masks the 30 % cover rule cannot be read, so nobody is placed.
   if (typeof mode !== "object" && options.masks) {
     const { masks } = options;

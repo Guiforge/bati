@@ -626,7 +626,11 @@ describe("engine camera opening box", () => {
     }));
     // 0.635 at 8 to 12 is computed per level, so equal zooms may differ in the last bit
     expect(ratios.filter((r) => r.ratio > 1 + 1e-9)).toEqual([]);
-    expect(ratios.filter((r) => r.ratio < (r.n <= 4 ? 0.75 : 0.92)).map((r) => r.n)).toEqual([]);
+    // The one exception, 2026-12-04 (lead's call): 2f6982457 made the armory a level-3 building, so the step into 3
+    // pulls back 32 % (1.33 -> 0.9). Pinned at its measured ratio, shrink-only: it may get closer to 0.75, never
+    // further. No other level gets one.
+    const floorFor = (n: number) => (n === 3 ? 0.676 : n <= 4 ? 0.75 : 0.92);
+    expect(ratios.filter((r) => r.ratio < floorFor(r.n)).map((r) => r.n)).toEqual([]);
   });
 
   // An opening just above a decode tier's start decodes the whole tier for a few % of size: within 8 % of the

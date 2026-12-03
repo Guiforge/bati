@@ -39,9 +39,10 @@ describe("night lights", () => {
           .filter((u) => u.startsWith("light."))
           .map((u) => `${b.configId}:${u}`),
       );
-      expect(
-        day.filter((u) => u !== "heroes_hall:light.fire" && u !== "campfire:light.fire"),
-      ).toEqual([]);
+      // 8db8e51e0 (the campfire's hearth) writes light.hearth as an effect, not a light, so it rides by day too; it is
+      // inert there: no glow draws by day (Effects.tsx nightLight, motion.ts) and effectCost counts it as nothing
+      const byDay = ["heroes_hall:light.fire", "campfire:light.fire", "campfire:light.hearth"];
+      expect(day.filter((u) => !byDay.includes(u))).toEqual([]);
     }
   });
 

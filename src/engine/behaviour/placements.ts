@@ -14,6 +14,7 @@ import { KINDS } from "../scene/kinds";
 import type { BuildingId, Content, Entity, SceneInput } from "../scene/types";
 import { type ByBand, inBand, unequal, type Weights, weightOf } from "./band";
 import { mirroredFor, sideOfInterest, twinsAt } from "./facing";
+import { isGuardian } from "./life";
 import { placeCells, tradesShown } from "./trade";
 
 /** The square: the first shared place of trade.json, the one content names first. */
@@ -55,7 +56,10 @@ type Config = {
   readonly storyMax?: number;
 };
 type Places = Readonly<
-  Record<string, { readonly cells: Cell[]; readonly from: number } | undefined>
+  Record<
+    string,
+    { readonly cells: Cell[]; readonly from: number; readonly until?: number } | undefined
+  >
 >;
 type Fig = { cell: Cell; pose: string; tags: string[]; footprint: Footprint };
 
@@ -680,6 +684,23 @@ export function placeInhabitants(
   const crowned = new Set(crownFront(objects, occupancy, masks));
   // the heart's back and sides draw a figure into its painting (roads/costs.ts hearthBack): no one rests there
   const back = new Set(hearthBack(map.places.roadRank).map(cellKey));
+  // nobody (a story's figure least of all) on the cells the hero's guardian may stand on today, nor beside them
+  const crest = input.village.crest
+    ? `${input.village.crest.animal}.${input.village.crest.stage}`
+    : "none";
+  const guarded = new Set(
+    Object.values(content.lifeConfig())
+      .filter((c) => isGuardian(c) && (c as { crest?: string }).crest === crest)
+      .flatMap((c) => {
+        const p = places[idOf(c.home)];
+        return c.home.startsWith("place:") && p && p.from <= n && n <= (p.until ?? n)
+          ? p.cells
+          : [];
+      })
+      .flatMap(([x, y]) =>
+        [-1, 0, 1].flatMap((dx) => [-1, 0, 1].map((dy) => cellKey([x + dx, y + dy]))),
+      ),
+  );
   const d: Day = {
     n,
     cfg,
@@ -695,7 +716,8 @@ export function placeInhabitants(
     free: (c, footprint = cell1(c)) => {
       const key = cellKey(c);
       if (!on(c[0], c[1]) || blocksAt(occupancy, c) !== "none") return false;
-      if (onPainting(c) || inFront(c) || coins.has(key) || back.has(key)) return false;
+      if (onPainting(c) || inFront(c) || coins.has(key) || back.has(key) || guarded.has(key))
+        return false;
       if (cellsOf(footprint).some((x) => crowned.has(cellKey(x)))) return false;
       if (d.figs.some((f) => cellKey(f.cell) === key)) return false;
       if (footprint.size[0] * footprint.size[1] > 1) return fits(c, footprint);

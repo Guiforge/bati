@@ -74,25 +74,25 @@
   "content/village/buildings/windmill/elements/sails_grand.jour.webp": {
     "model": "flux-3-image (Black Forest Labs (direct API))",
     "derived_from": "docs/designs/village-buildings/windmill/final/elements/teaser_sails_grand.raw.png",
-    "how": "the sail sheet keyed from magenta, scaled to its placed width, WebP q90",
+    "how": "the sail sheet keyed from magenta, scaled to its placed width, WebP q90. fix7 (2026-12-03): padded so the painted hub boss sits on the image centre, the point the app turns it about (scratchpad fix7/mill/recentre.py, hubs picked on 4x crops; it turned up to 25 art px off the hub), no FLUX",
     "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
   },
   "content/village/buildings/windmill/elements/sails_grand.nuit.webp": {
     "model": "flux-3-image (Black Forest Labs (direct API))",
     "derived_from": "docs/designs/village-buildings/windmill/final/elements/teaser_sails_grand.raw.png",
-    "how": "its day sails times the mill's own night-to-day ratio per channel (0.40, 0.40, 0.59), by docs/architecture/engine/g8-look/tracks/g8l-19c/sails.py (2026-11-25), no FLUX; then darkened and cooled once more (0.72, 0.72, 0.82) by docs/architecture/engine/g8-look/tracks/g8l-25/nights.py (2026-11-25), no FLUX",
+    "how": "its day sails times the mill's own night-to-day ratio per channel (0.40, 0.40, 0.59), by docs/architecture/engine/g8-look/tracks/g8l-19c/sails.py (2026-11-25), no FLUX; then darkened and cooled once more (0.72, 0.72, 0.82) by docs/architecture/engine/g8-look/tracks/g8l-25/nights.py (2026-11-25), no FLUX. fix7 (2026-12-03): padded so the painted hub boss sits on the image centre, the point the app turns it about (scratchpad fix7/mill/recentre.py, hubs picked on 4x crops; it turned up to 25 art px off the hub), no FLUX",
     "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
   },
   "content/village/buildings/windmill/elements/sails_legendary.jour.webp": {
     "model": "flux-3-image (Black Forest Labs (direct API))",
     "derived_from": "docs/designs/village-buildings/windmill/final/elements/teaser_sails_legendary.raw.png",
-    "how": "the sail sheet keyed from magenta, scaled to its placed width, WebP q90",
+    "how": "the sail sheet keyed from magenta, scaled to its placed width, WebP q90. fix7 (2026-12-03): padded so the painted hub boss sits on the image centre, the point the app turns it about (scratchpad fix7/mill/recentre.py, hubs picked on 4x crops; it turned up to 25 art px off the hub), no FLUX",
     "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
   },
   "content/village/buildings/windmill/elements/sails_legendary.nuit.webp": {
     "model": "flux-3-image (Black Forest Labs (direct API))",
     "derived_from": "docs/designs/village-buildings/windmill/final/elements/teaser_sails_legendary.raw.png",
-    "how": "its day sails times the mill's own night-to-day ratio per channel (0.36, 0.38, 0.57), by docs/architecture/engine/g8-look/tracks/g8l-19c/sails.py (2026-11-25), no FLUX; then darkened and cooled once more (0.72, 0.72, 0.82) by docs/architecture/engine/g8-look/tracks/g8l-25/nights.py (2026-11-25), no FLUX",
+    "how": "its day sails times the mill's own night-to-day ratio per channel (0.36, 0.38, 0.57), by docs/architecture/engine/g8-look/tracks/g8l-19c/sails.py (2026-11-25), no FLUX; then darkened and cooled once more (0.72, 0.72, 0.82) by docs/architecture/engine/g8-look/tracks/g8l-25/nights.py (2026-11-25), no FLUX. fix7 (2026-12-03): padded so the painted hub boss sits on the image centre, the point the app turns it about (scratchpad fix7/mill/recentre.py, hubs picked on 4x crops; it turned up to 25 art px off the hub), no FLUX",
     "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
   },
   "content/village/buildings/windmill/elements/sails_mythic.jour.webp": {
@@ -110,25 +110,25 @@
   "content/village/buildings/windmill/elements/sails_rough.jour.webp": {
     "model": "flux-3-image (Black Forest Labs (direct API))",
     "derived_from": "docs/designs/village-buildings/windmill/final/elements/teaser_sails_rough.raw.png",
-    "how": "the sail sheet keyed from magenta, scaled to its placed width, WebP q90",
+    "how": "the sail sheet keyed from magenta, scaled to its placed width, WebP q90. fix7 (2026-12-03): padded so the painted hub boss sits on the image centre, the point the app turns it about (scratchpad fix7/mill/recentre.py, hubs picked on 4x crops; it turned up to 25 art px off the hub), no FLUX",
     "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
   },
   "content/village/buildings/windmill/elements/sails_rough.nuit.webp": {
     "model": "flux-3-image (Black Forest Labs (direct API))",
     "derived_from": "docs/designs/village-buildings/windmill/final/elements/teaser_sails_rough.raw.png",
-    "how": "its day sails times the mill's own night-to-day ratio per channel (0.40, 0.41, 0.62), by docs/architecture/engine/g8-look/tracks/g8l-19c/sails.py (2026-11-25), no FLUX; then darkened and cooled once more (0.72, 0.72, 0.82) by docs/architecture/engine/g8-look/tracks/g8l-25/nights.py (2026-11-25), no FLUX",
+    "how": "its day sails times the mill's own night-to-day ratio per channel (0.40, 0.41, 0.62), by docs/architecture/engine/g8-look/tracks/g8l-19c/sails.py (2026-11-25), no FLUX; then darkened and cooled once more (0.72, 0.72, 0.82) by docs/architecture/engine/g8-look/tracks/g8l-25/nights.py (2026-11-25), no FLUX. fix7 (2026-12-03): padded so the painted hub boss sits on the image centre, the point the app turns it about (scratchpad fix7/mill/recentre.py, hubs picked on 4x crops; it turned up to 25 art px off the hub), no FLUX",
     "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
   },
   "content/village/buildings/windmill/elements/sails_solid.jour.webp": {
     "model": "flux-3-image (Black Forest Labs (direct API))",
     "derived_from": "docs/designs/village-buildings/windmill/final/elements/teaser_sails_solid.raw.png",
-    "how": "the sail sheet keyed from magenta, scaled to its placed width, WebP q90",
+    "how": "the sail sheet keyed from magenta, scaled to its placed width, WebP q90. fix7 (2026-12-03): padded so the painted hub boss sits on the image centre, the point the app turns it about (scratchpad fix7/mill/recentre.py, hubs picked on 4x crops; it turned up to 25 art px off the hub), no FLUX",
     "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
   },
   "content/village/buildings/windmill/elements/sails_solid.nuit.webp": {
     "model": "flux-3-image (Black Forest Labs (direct API))",
     "derived_from": "docs/designs/village-buildings/windmill/final/elements/teaser_sails_solid.raw.png",
-    "how": "its day sails times the mill's own night-to-day ratio per channel (0.37, 0.39, 0.58), by docs/architecture/engine/g8-look/tracks/g8l-19c/sails.py (2026-11-25), no FLUX; then darkened and cooled once more (0.72, 0.72, 0.82) by docs/architecture/engine/g8-look/tracks/g8l-25/nights.py (2026-11-25), no FLUX",
+    "how": "its day sails times the mill's own night-to-day ratio per channel (0.37, 0.39, 0.58), by docs/architecture/engine/g8-look/tracks/g8l-19c/sails.py (2026-11-25), no FLUX; then darkened and cooled once more (0.72, 0.72, 0.82) by docs/architecture/engine/g8-look/tracks/g8l-25/nights.py (2026-11-25), no FLUX. fix7 (2026-12-03): padded so the painted hub boss sits on the image centre, the point the app turns it about (scratchpad fix7/mill/recentre.py, hubs picked on 4x crops; it turned up to 25 art px off the hub), no FLUX",
     "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
   },
   "content/village/buildings/windmill/elements/teaser_r2.jour.webp": {

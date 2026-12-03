@@ -57,6 +57,13 @@ export function frameAt(steps: readonly LifeStep[], local: number, fps: number):
   return at.frames[Math.max(k, 0) % at.frames.length] ?? 0;
 }
 
+/** The one sheet frame `steps` ever show through frameAt, or null when they show more than one: a sheet that never
+ * changes frame needs no animated host (Actor.tsx HeldSheet, budget.ts actorCost). */
+export function stillFrame(steps: readonly Pick<LifeStep, "frames">[]): number | null {
+  const frames = new Set(steps.flatMap((s) => (s.frames.length > 0 ? s.frames : [0])));
+  return frames.size <= 1 ? ([...frames][0] ?? 0) : null;
+}
+
 export type LifeSegment = {
   state: "act" | "walk";
   from: Point;

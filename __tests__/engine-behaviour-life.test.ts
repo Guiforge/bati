@@ -9,6 +9,7 @@ import {
   type LifeInput,
   planLife,
   rareReport,
+  stillFrame,
   type VisualStage,
 } from "@/src/engine/behaviour/life";
 import { planWave, type WavePlan, waveInputFor } from "@/src/engine/behaviour/plan";
@@ -573,5 +574,14 @@ describe("frameAt", () => {
     expect(frameAt(steps, 600, 8)).toBe(2);
     // 8 fps: 125 ms a frame, from the second step's start
     expect([1100, 1225, 1350, 1475].map((t) => frameAt(steps, t, 8))).toEqual([2, 1, 2, 2]);
+  });
+
+  test("stillFrame: the one frame frameAt ever shows, or null when it shows more", () => {
+    expect(stillFrame([step(100, [2]), step(1100, [2, 2])])).toBe(2);
+    expect(stillFrame([step(100, [2]), step(1100, [2, 1, 2])])).toBeNull();
+    // no step, or a step without frames, shows frame 0
+    expect(stillFrame([])).toBe(0);
+    expect(stillFrame([step(0, [])])).toBe(0);
+    expect(stillFrame([step(0, []), step(100, [3])])).toBeNull();
   });
 });

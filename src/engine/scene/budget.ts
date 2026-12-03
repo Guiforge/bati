@@ -1,5 +1,6 @@
 // Static budgets: sums the render cost tables of a scene against quality.json.
 import type { EffectsContent } from "@/content/village/generated/types";
+import { stillFrame } from "../behaviour/life";
 import type { WaveActor, WavePlan } from "../behaviour/plan";
 import { artOf } from "./art";
 import {
@@ -131,6 +132,14 @@ function zoneKeyOf(f: Seat, owner: Entity): string {
   return `${f.kind}:${[...uses][0]}`;
 }
 
+/** A plan actor's row: its kind's, less the sheet's slide when the sheet holds one frame all wave (Actor.tsx HeldSheet). */
+export const actorCost = (a: Pick<WaveActor, "kind" | "steps">): RenderCost => {
+  const row = KIND_COSTS[a.kind];
+  return a.kind !== "trader" && stillFrame(a.steps) !== null
+    ? { ...row, animatedHosts: row.animatedHosts - 1 }
+    : row;
+};
+
 // Active hosts: a trader that walks or works (a gesture moves its style); an animal or air actor always.
 const isActive = (a: WaveActor, walkers: readonly string[]) =>
   a.kind !== "trader" ||
@@ -226,7 +235,7 @@ export function budget(
   for (const f of hosts) count(ownerOf(f.owner), costOf(f));
   // A plan actor is a host of its kind (no svg, so its pose is never read).
   const actors = plan?.actors ?? [];
-  for (const a of actors) count({ kind: a.kind, pose: { w: 0, h: 0 } }, KIND_COSTS[a.kind]);
+  for (const a of actors) count({ kind: a.kind, pose: { w: 0, h: 0 } }, actorCost(a));
   // A door glow is mounted for the wave, once per building that has a door stop in it.
   const doors = new Set(actors.flatMap((a) => a.segments.flatMap((s) => (s.door ? [s.door] : []))));
   for (const _ of doors) count({ kind: "building", pose: { w: 0, h: 0 } }, DOOR_GLOW_COST);
@@ -236,7 +245,7 @@ export function budget(
   const ofKind = (k: EntityKind) => entities.filter((e) => e.kind === k);
   const active = plan
     ? ofKind("cloudShadow").length * KIND_COSTS.cloudShadow.animatedHosts +
-      activeActors.reduce((n, a) => n + KIND_COSTS[a.kind].animatedHosts, 0) +
+      activeActors.reduce((n, a) => n + actorCost(a).animatedHosts, 0) +
       hosts.reduce((n, f) => n + costOf(f).animatedHosts, 0) +
       doors.size * DOOR_GLOW_COST.animatedHosts +
       stream.animatedHosts

@@ -19,6 +19,7 @@ import {
 } from "@/src/engine/behaviour/plan";
 import { seatEffects } from "@/src/engine/effects/seats";
 import {
+  actorCost,
   type BudgetLine,
   type BudgetReport,
   budget,
@@ -105,7 +106,11 @@ const actor = (id: string, kind: ActorKind = "trader"): WaveActor => ({
   kind,
   configId: id,
   segments: [],
-  steps: [],
+  // an animal or bird flaps between two frames, so its sheet slides (a held one is actorCost's other case)
+  steps:
+    kind === "trader"
+      ? []
+      : [{ pose: "p", t0: 0, duration: 1000, frames: [0, 1], rare: false, walk: false }],
 });
 const planOf = (over: Partial<WavePlan> = {}): WavePlan => ({
   wave: 0,
@@ -469,6 +474,18 @@ describe("budget, waves and mounts", () => {
       2 * n + overlayByHand(s, "day").animated + streamHosts(s),
     );
     expect(r.lines.mountedAnimatedHosts.ok).toBe(false);
+  });
+
+  test("an animal whose sheet holds one frame all wave mounts one animated host, not two (Actor.tsx HeldSheet)", () => {
+    const held = { ...actor("held", "animal"), steps: [] };
+    expect(actorCost(actor("a", "animal")).animatedHosts).toBe(2);
+    expect(actorCost(held)).toStrictEqual({ ...KIND_COSTS.animal, animatedHosts: 1 });
+    expect(actorCost({ ...actor("t"), steps: [] })).toBe(KIND_COSTS.trader);
+    const s = base("rich");
+    const [a, b] = [planOf({ actors: [actor("a", "animal")] }), planOf({ actors: [held] })];
+    expect(run(s, "rich", a).lines.activeAnimatedHosts.value).toBe(
+      run(s, "rich", b).lines.activeAnimatedHosts.value + 1,
+    );
   });
 
   test("6 cloud shadows of 3/8 screen pass largestSvgScreens and fail totalSvgBitmapScreens", () => {

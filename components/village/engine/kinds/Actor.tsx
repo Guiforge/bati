@@ -13,7 +13,7 @@ import {
   gestureScale,
   gestureY,
 } from "@/src/engine/behaviour/gestures";
-import { frameAt } from "@/src/engine/behaviour/life";
+import { frameAt, stillFrame } from "@/src/engine/behaviour/life";
 import type { WaveActor, WaveSegment } from "@/src/engine/behaviour/plan";
 import { activeSegment, coordAt, veilAlpha } from "@/src/engine/behaviour/plan";
 import { daySeed } from "@/src/engine/core/rng";
@@ -234,6 +234,17 @@ function SheetImage({
   return <AnimatedImage {...props} style={[style, slide]} />;
 }
 
+/** A sheet that holds one frame all wave (a sitting cat, a still guardian): the same slide as a plain style, so no
+ * worklet maps a constant every frame. */
+function HeldSheet({
+  frame,
+  frameW,
+  style,
+  ...props
+}: ComponentProps<typeof Image> & { frame: number; frameW: number }) {
+  return <Image {...props} style={[style, { transform: [{ translateX: -frame * frameW }] }]} />;
+}
+
 /** A trader or a bird going left is drawn mirrored: their sheets are painted facing right (a bird's crossing is a walk segment too). A trader's stop keeps the side plan.ts gave it (`face`, facing.ts). */
 function facingOf(kind: WaveActor["kind"], act: WaveSegment | undefined): number {
   "worklet";
@@ -289,9 +300,12 @@ function Body({
       },
     } as const);
   const flat = { position: "absolute", left: 0, top: 0, width: box?.w, height: box?.h } as const;
+  const held = stillFrame(actor.steps);
   return imageProps ? (
     // one host per actor: its source swaps in place at a segment change, and the old frame is the host's own until the new one decodes (no second host for the budget to count).
-    actor.kind !== "trader" ? (
+    actor.kind !== "trader" && held !== null ? (
+      <HeldSheet {...imageProps} style={flat} frame={held} frameW={pose?.w ?? 0} />
+    ) : actor.kind !== "trader" ? (
       <SheetImage
         {...imageProps}
         style={flat}

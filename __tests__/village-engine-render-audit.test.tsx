@@ -15,6 +15,7 @@ import { installBridge, uninstallBridge } from "@/components/village/engine/dev/
 import { type Painting, paintingOf } from "@/components/village/engine/kinds/art";
 import { resetVillageRuntime } from "@/components/village/engine/runtime/villageRuntime";
 import { VillageMap } from "@/components/village/engine/VillageMap";
+import { stillFrame } from "@/src/engine/behaviour/life";
 import type { WavePlan } from "@/src/engine/behaviour/plan";
 import { frameScene, openingBox, zoomLevelOf } from "@/src/engine/core/camera";
 import { grown, intersects, viewRect } from "@/src/engine/core/reach";
@@ -812,7 +813,10 @@ const planAdds = (m: Measured, plan: WavePlan) => {
 const artlessAnimals = (m: Measured, plan: WavePlan) => {
   const light = m.input.light === "night" ? "night" : "day";
   const sheets = content.art.animalSheets as Record<string, Record<string, unknown> | undefined>;
-  return plan.actors.filter((a) => a.kind === "animal" && !sheets[a.configId]?.[light]).length;
+  // a held sheet (budget.ts actorCost) already counts no slide
+  return plan.actors.filter(
+    (a) => a.kind === "animal" && !sheets[a.configId]?.[light] && stillFrame(a.steps) === null,
+  ).length;
 };
 const artless = (m: Measured, plan: WavePlan) => {
   const light = m.input.light === "night" ? "night" : "day";

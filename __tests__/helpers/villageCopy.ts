@@ -20,7 +20,7 @@ const ROOT = path.resolve(__dirname, "..", "..");
  * and the no-chores scans alike. One list: a file added to one scan is added to both.
  */
 export const COPY_FILES = [
-  "components/village/crestText.ts",
+  "src/village/crestText.ts",
   "components/village/crestLine.ts",
   "components/village/milestoneLine.ts",
   "components/village/barScale.ts",

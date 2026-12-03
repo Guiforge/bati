@@ -1,9 +1,9 @@
 // T32: what the village sounds like. Pure: which sounds play and how loud, from the camera and the
 // map's light. The files and the players live in src/sounds.ts, the only place that touches audio.
 
+import type { Ambiance } from "@/components/village/isoSpec";
 import type { Vue } from "@/components/village/mapView";
 import { ecranDepuisCarte } from "@/components/village/mapView";
-import type { Ambiance } from "./isoSpec";
 
 export type Niveaux = { jour: number; nuit: number; forge: number; moulin: number };
 export const SILENCE: Niveaux = { jour: 0, nuit: 0, forge: 0, moulin: 0 };

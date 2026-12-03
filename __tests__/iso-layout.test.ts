@@ -20,8 +20,8 @@ import {
   TAILLE,
   toits,
 } from "@/components/village/iso/isoLayout";
-import { batiments } from "@/components/village/iso/isoSpec";
 import { enveloppe, hauteurs, type Point, zoneOmbre } from "@/components/village/iso/ombres";
+import { batiments } from "@/components/village/isoSpec";
 import spec from "@/constants/isoSpec.json";
 import ambiancesJson from "@/content/village/map/ambiances.json";
 import layout from "@/content/village/map/layout.json";

@@ -3,7 +3,7 @@
 // unless `__DEV__`, so a published build never forces anything.
 
 import { create } from "zustand";
-import type { Ambiance } from "./isoSpec";
+import type { Ambiance } from "@/components/village/isoSpec";
 
 export const useAmbianceDev = create<{
   force: Ambiance | undefined;

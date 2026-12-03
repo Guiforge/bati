@@ -10,7 +10,7 @@ import {
   ORDRE_COUCHES,
   type PointsAccroche,
   vieDe,
-} from "@/components/village/iso/isoSpec";
+} from "@/components/village/isoSpec";
 import raw from "@/constants/isoSpec.json";
 import { rawColors } from "@/constants/rawColors";
 import ambiancesJson from "@/content/village/map/ambiances.json";

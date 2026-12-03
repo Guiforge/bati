@@ -2,10 +2,10 @@
 // building stands, the path, the water, the decor, and the village tier at which each cell joins
 // the island. Footprints come from each building.json (`footprint`); nothing here repeats them.
 
+import { batiments } from "@/components/village/isoSpec";
 import layout from "@/content/village/map/layout.json";
 import { type BuildingCode, buildingCodes } from "@/db/schema";
 import type { VillageTier } from "@/db/village";
-import { batiments } from "./isoSpec";
 
 export type Sol = "herbe" | "chemin" | "pont" | "eau" | "cascade" | "arbre" | "rochers" | "bosquet";
 

@@ -41,6 +41,7 @@ import { useMouvementReduit } from "@/components/village/engine/runtime/freeze";
 import { Marteau } from "@/components/village/Hammer";
 import { Portrait } from "@/components/village/Portrait";
 import { feedsLine, nameOf } from "@/components/village/rows";
+import { LueurDouce } from "@/components/village/SoftGlow";
 import { BuildingFacts } from "@/components/village/VillageDetailSheet";
 import type { Role } from "@/components/village/walkers";
 import { indiceReplique, MOMENT_REPLIQUE } from "@/components/village/walkers";
@@ -66,7 +67,6 @@ import {
   type Placement,
   QUEUE_BULLE,
 } from "./bulle";
-import { LueurDouce } from "./LueurDouce";
 
 const OUVERTURE_MS = 150;
 const ECHELLE_DEPART = 0.96;

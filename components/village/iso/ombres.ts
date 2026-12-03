@@ -7,9 +7,9 @@
 // heights.py replaces each estimate as blender delivers the stage, nothing to change here.
 
 import { DONNEES_BLD } from "@/components/village/buildingDataTable";
+import { emplacements } from "@/components/village/isoLayout";
 import type { BuildingCode } from "@/db/schema";
 import heightsRaw from "@/scripts/iso/exports/heights.json";
-import { emplacements } from "./isoLayout";
 
 export type Point = readonly [number, number];
 

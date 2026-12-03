@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { DONNEES_BLD } from "@/components/village/buildingDataTable";
+import { enveloppe, hauteurs, type Point, zoneOmbre } from "@/components/village/iso/ombres";
 import {
   CASES,
   type Case,
@@ -19,8 +20,7 @@ import {
   sol,
   TAILLE,
   toits,
-} from "@/components/village/iso/isoLayout";
-import { enveloppe, hauteurs, type Point, zoneOmbre } from "@/components/village/iso/ombres";
+} from "@/components/village/isoLayout";
 import { batiments } from "@/components/village/isoSpec";
 import spec from "@/constants/isoSpec.json";
 import ambiancesJson from "@/content/village/map/ambiances.json";

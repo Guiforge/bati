@@ -53,6 +53,24 @@ RETENUES.update({(13, 5): 1, (14, 5): 1})  # the dragon lair's margin shows the 
 # off from the gate's path (12, 17), which joins at 7. It joins with it.
 RETENUES.update({(12, 18): 7})
 RETENUES.update({(1, 8): 1, (1, 9): 1, (1, 10): 1, (2, 10): 1})
+# The levels the owner validated on the phone (2026-12-03), held where the rule now gives another tier. The building moves
+# of 14eb98f95 (tent) to fdb9056bd (heroes hall revert) edited `placements` by hand and never re-ran this script, so the
+# shipped island kept its earlier tiers round the moved plots; this table is that shipped island, cell for cell.
+# shortcut: frozen cells do not follow a later move; drop a building's cells here when `engine move` moves it again.
+SHIPPED = {
+    1: [(5, 3), (5, 4), (5, 5), (1, 6), (1, 11)],
+    2: [(6, 1), (7, 1), (1, 3), (2, 3), (3, 3), (1, 4), (1, 5), (15, 6), (15, 7), (0, 12), (1, 12), (2, 12), (3, 12), (4, 12)],
+    3: [(4, -3), (8, 1), (9, 1), (12, 2), (12, 3), (12, 4), (15, 8), (15, 9), (16, 10), (18, 10), (16, 11), (18, 11)],
+    4: [(15, 4), (16, 4), (17, 4), (18, 4), (19, 4), (16, 5), (17, 5), (18, 5), (17, 6), (-2, 8), (-1, 8)],
+    5: [(-3, 0), (-2, 0), (10, 2), (11, 2), (15, 3), (16, 3), (17, 3), (18, 3), (19, 3), (-3, 9), (-2, 9), (-1, 9), (-1, 10), (-1, 11), (-1, 12), (1, 13)],
+    7: [(-8, 3), (-7, 3), (-6, 3), (-8, 4), (-7, 4), (-6, 4), (-5, 4), (-8, 5), (-7, 5), (-6, 5), (-5, 5)],
+    8: [(13, 4), (14, 4)],
+    9: [(-5, -5), (-4, -5), (-3, -5), (15, 2)],
+    10: [(16, 0), (16, 2), (17, 2), (18, 2), (19, 2), (-3, 10), (-2, 10), (-4, 11), (-3, 11), (-2, 11), (0, 13)],
+    11: [(17, -1), (17, 0), (17, 1), (18, 1), (19, 1), (-1, 13)],
+    12: [(18, 0), (19, 0)],
+}
+RETENUES.update({c: t for t, cs in SHIPPED.items() for c in cs})
 REMPART = 4  # the south corner (gate, L of wall, road, field) arrives at tier 4, where the painted `.t1-3` ground bands give way
 CHAMPS = 4
 MARGE_PLOT = 2

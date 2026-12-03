@@ -240,6 +240,6 @@ describe("engine grid, the real village layout", () => {
       layout.levels.map((r) => r.map((l) => String.fromCharCode(l ?? 0)).join("")),
       (ch) => ch.charCodeAt(0),
     );
-    expect([g.size, digest(Array.from(g.data))]).toEqual([[29, 29], 332260806]); // 2026-11-29: 1025963494 -> 332260806, paliers.py after the observatory moved to (-6, 4) (14d07b7dd); G8L-26: 1210972296 -> 1025963494, final layout levels; G8L-18b: paliers.py on the portrait plots (was 1534181937); G8L-10c: G8L-10/14 rewrote the levels with paliers.py (was 900189500)
+    expect([g.size, digest(Array.from(g.data))]).toEqual([[29, 29], 2253663487]); // 2026-12-01: 332260806 -> 1661183791 -> 2253663487, the cells paliers.py moves for the training dummy (f421a68e3) and the sacred grove (e4b252cdb); 2026-11-29: 1025963494 -> 332260806, paliers.py after the observatory moved to (-6, 4) (14d07b7dd); G8L-26: 1210972296 -> 1025963494, final layout levels; G8L-18b: paliers.py on the portrait plots (was 1534181937); G8L-10c: G8L-10/14 rewrote the levels with paliers.py (was 900189500)
   });
 });

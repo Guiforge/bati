@@ -4,7 +4,7 @@ import path from "node:path";
 import { Image } from "expo-image";
 import * as SecureStore from "expo-secure-store";
 import { imageFingerprint } from "@/components/village/engine/content";
-import { viderCacheSiSpritesChanges } from "@/components/village/iso/cacheImages";
+import { viderCacheSiSpritesChanges } from "@/components/village/engine/runtime/imageCache";
 import {
   generateDevIndex,
   imageFingerprint as hashImages,

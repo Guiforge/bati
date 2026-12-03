@@ -38,7 +38,7 @@ export function castBox(pose: { x: number; y: number; w: number; h: number }) {
   };
 }
 
-/** components/village/iso/masque.ts:8 opaque(), re-read: that file is components/, never imported here. */
+/** components/village/spriteMask.ts:8 opaque(), re-read: that file is components/, never imported here. */
 export function opaque(
   m: { pas: number; w: number; h: number; bits: string },
   u: number,

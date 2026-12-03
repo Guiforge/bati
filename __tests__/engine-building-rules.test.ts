@@ -6,7 +6,7 @@
 // forge's real content and must produce an error of its rule; the positive case is the real thing.
 import fs, { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { opaque } from "@/components/village/iso/masque";
+import { opaque } from "@/components/village/spriteMask";
 import { type BuildingCode, buildingCodes } from "@/db/schema";
 import {
   type BuildingError,

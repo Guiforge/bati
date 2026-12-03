@@ -6,6 +6,7 @@
 import { art, buildingOf } from "@/components/village/engine/content";
 import type { BuildingData } from "@/components/village/iso/buildingData";
 import { donneesDepuisContenu } from "@/components/village/iso/donneesContenu";
+import type { Masque } from "@/components/village/spriteMask";
 import type { VisualStage } from "@/constants/buildingStages";
 import { BLD_PEINTS } from "@/constants/isoPoc";
 import archery_rangeMasks from "@/content/village/buildings/archery_range/masks.json";
@@ -31,7 +32,6 @@ import windmillMasks from "@/content/village/buildings/windmill/masks.json";
 import wizard_towerMasks from "@/content/village/buildings/wizard_tower/masks.json";
 import { type BuildingCode, buildingCodes } from "@/db/schema";
 import type { Ambiance, SpriteIso } from "./isoSpec";
-import type { Masque } from "./masque";
 
 export type PeintBld = {
   stades: Readonly<Partial<Record<VisualStage, Record<Ambiance, SpriteIso>>>>;

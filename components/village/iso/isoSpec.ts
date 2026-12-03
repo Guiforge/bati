@@ -4,6 +4,7 @@
 // at load and a bad spec throws on import instead of drawing something wrong.
 
 import { buildingOf } from "@/components/village/engine/content";
+import type { Masque } from "@/components/village/spriteMask";
 import { buildingCeiling, buildingStage } from "@/constants/buildingLevels";
 import raw from "@/constants/isoSpec.json";
 import { rawColors } from "@/constants/rawColors";
@@ -14,7 +15,6 @@ import {
   buildingCodes,
   buildingDefinitions,
 } from "@/db/schema";
-import type { Masque } from "./masque";
 
 export type Ambiance = "nuit" | "jour";
 /** `defautNuit` is `defaut` with the vector ground's night tokens (rawColors `<token>Nuit`): the tiles take it by night. */

@@ -37,9 +37,7 @@ or {
     and {
       $src <: r"['\"](?:@/|(?:\.\./)+)content/village/generated/index\.(?:app|dev|node)(?:\.ts)?['\"]",
       $filename <: r".*components/village/.*",
-      // ponytail: iso/peints.ts is the legacy map's dev-art import (since G3-22), deleted with
-      // the legacy map in G8. A ratchet: this list only shrinks, never add a file to it.
-      $filename <: not r".*components/village/(?:engine/content|iso/peints)\.ts",
+      $filename <: not r".*components/village/engine/content\.ts",
       register_diagnostic(span=$src, message="components/village must not import content/village/generated/index.app, index.dev or index.node: import components/village/engine/content.ts")
     }
   }

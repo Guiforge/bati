@@ -3,6 +3,7 @@
 // content/village/buildings/<id>/masks.json and the generated index (building.json parsed, hand.json over the export's points). A building whose flag (constants/isoPoc.ts BLD_PEINTS) is off is not
 // listed here, so every reader sees the map of today.
 
+import { art, buildingOf } from "@/components/village/engine/content";
 import type { BuildingData } from "@/components/village/iso/buildingData";
 import { donneesDepuisContenu } from "@/components/village/iso/donneesContenu";
 import { ELEMENTS_PEINTS } from "@/components/village/iso/elementsPeints";
@@ -29,7 +30,6 @@ import watchtowerMasks from "@/content/village/buildings/watchtower/masks.json";
 import wellMasks from "@/content/village/buildings/well/masks.json";
 import windmillMasks from "@/content/village/buildings/windmill/masks.json";
 import wizard_towerMasks from "@/content/village/buildings/wizard_tower/masks.json";
-import { art, buildingOf } from "@/content/village/generated/index.dev";
 import { type BuildingCode, buildingCodes } from "@/db/schema";
 import type { Ambiance, SpriteIso } from "./isoSpec";
 import type { Masque } from "./tapBatiment";
@@ -70,7 +70,7 @@ const MASQUES = {
   fountain: fountainMasks,
 };
 
-/** Every building as the generated dev index holds it: building.json parsed, its defaults applied (feux.ts reads it too). */
+/** Every building as the generated index holds it: building.json parsed, its defaults applied (feux.ts reads it too). */
 export const BATIMENTS = Object.fromEntries(
   buildingCodes.map((code) => [code, buildingOf(code)]),
 ) as Record<BuildingCode, ReturnType<typeof buildingOf>>;
@@ -78,9 +78,9 @@ export const BATIMENTS = Object.fromEntries(
 const ETAPES = ["rough", "solid", "grand", "legendary", "mythic"] as const;
 
 type Lumiere = { anchor: readonly number[]; h: number; src: number; w: number };
-const INDEX = art.buildings as Record<
-  BuildingCode,
-  Partial<Record<VisualStage, { day: Lumiere; night: Lumiere }>>
+// The production index paints fewer buildings than the dev one: an absent building or stage is a missing painting.
+const INDEX = art.buildings as Partial<
+  Record<BuildingCode, Partial<Record<VisualStage, { day: Lumiere; night: Lumiere }>>>
 >;
 
 const peintDeCode = (code: BuildingCode): PeintBld => {
@@ -89,7 +89,7 @@ const peintDeCode = (code: BuildingCode): PeintBld => {
   const { hand } = BATIMENTS[code];
   const stades: Partial<Record<VisualStage, Record<Ambiance, SpriteIso>>> = {};
   for (const stade of ETAPES) {
-    const lights = INDEX[code][stade];
+    const lights = INDEX[code]?.[stade];
     if (!lights) continue;
     const pivot = (hand.points as Record<string, readonly number[] | undefined>)[`hub_${stade}`];
     const sprite = (l: Lumiere): SpriteIso => ({

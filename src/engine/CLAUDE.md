@@ -47,7 +47,7 @@ Learned on the guardian, rank and gag lots (2026-12). Each line cost a bake or a
 | `tools/engine/**` | `src/engine`, `src/village`, raw content JSON, zod | components |
 | `content/village/**` | nothing | n/a |
 
-`.biome/plugins/engineImports.grit` checks direct imports (the generated-index door for all of `components/village/`, legacy `components/village/iso/peints.ts` its one exception until G8), `__tests__/engine-imports.test.ts` the transitive ones. No `.tsx` under `src/engine/` or `src/village/`.
+`.biome/plugins/engineImports.grit` checks direct imports (the generated-index door for all of `components/village/`, no exception), `__tests__/engine-imports.test.ts` the transitive ones. No `.tsx` under `src/engine/` or `src/village/`.
 
 ## Vocabulary
 

@@ -273,10 +273,10 @@ test("the GritQL plugin rejects index.dev under the legacy components/village/is
   expect(r.errors).toBeGreaterThan(0);
 });
 
-// A ratchet: the exempt files are the door itself and the legacy map, until G8 deletes it.
-test("the content door exempts exactly engine/content.ts and iso/peints.ts", () => {
+// A ratchet: the one exempt file is the door itself.
+test("the content door exempts exactly engine/content.ts", () => {
   const grit = fs.readFileSync(path.join(root, ".biome/plugins/engineImports.grit"), "utf8");
   expect(grit.match(/\$filename <: not r"[^"]*"/g)).toEqual([
-    '$filename <: not r".*components/village/(?:engine/content|iso/peints)\\.ts"',
+    '$filename <: not r".*components/village/engine/content\\.ts"',
   ]);
 });

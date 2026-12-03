@@ -32,7 +32,7 @@ export { staticOrder } from "./order";
 export { roadsAt } from "./roads";
 export { shadowsOf } from "./shadows";
 export { skirtsConfig } from "./skirts";
-export const imageFingerprint = "e0edc12aec075398";
+export const imageFingerprint = "080232ac2e44f158";
 const actorSheets = {
   acolyte: {
     asleep: {
@@ -7025,8 +7025,8 @@ const rampart = {
       },
       run_gy: {
         anchor: [256, 576],
-        day: { h: 640, src: require("./lit/rampart/rough_run_gy.jour.webp"), w: 512 },
-        night: { h: 640, src: require("./lit/rampart/rough_run_gy.nuit.webp"), w: 512 },
+        day: { h: 640, src: require("./lit/rampart/rough_end_mgy.jour.webp"), w: 512 },
+        night: { h: 640, src: require("./lit/rampart/rough_end_mgy.nuit.webp"), w: 512 },
       },
     },
     solid: {
@@ -7814,12 +7814,12 @@ const world = {
   "terrain_00.t7-12": {
     day: {
       h: 2124,
-      src: require("../../../assets/images/village/iso/sol/terrain_00.t7-12.recul.webp"),
+      src: require("../../../assets/images/village/iso/sol/terrain_00.t4-8.recul.webp"),
       w: 1257,
     },
     night: {
       h: 2124,
-      src: require("../../../assets/images/village/iso/sol/terrain_00.t7-12.nuit.webp"),
+      src: require("../../../assets/images/village/iso/sol/terrain_00.t4-8.nuit.webp"),
       w: 1257,
     },
   },
@@ -7850,12 +7850,12 @@ const world = {
   "terrain_01.t7-12": {
     day: {
       h: 2124,
-      src: require("../../../assets/images/village/iso/sol/terrain_01.t7-12.recul.webp"),
+      src: require("../../../assets/images/village/iso/sol/terrain_01.t4-8.recul.webp"),
       w: 1257,
     },
     night: {
       h: 2124,
-      src: require("../../../assets/images/village/iso/sol/terrain_01.t7-12.nuit.webp"),
+      src: require("../../../assets/images/village/iso/sol/terrain_01.t4-8.nuit.webp"),
       w: 1257,
     },
   },
@@ -7886,12 +7886,12 @@ const world = {
   "terrain_02.t7-12": {
     day: {
       h: 2124,
-      src: require("../../../assets/images/village/iso/sol/terrain_02.t7-12.recul.webp"),
+      src: require("../../../assets/images/village/iso/sol/terrain_02.t4-8.recul.webp"),
       w: 1257,
     },
     night: {
       h: 2124,
-      src: require("../../../assets/images/village/iso/sol/terrain_02.t7-12.nuit.webp"),
+      src: require("../../../assets/images/village/iso/sol/terrain_02.t4-8.nuit.webp"),
       w: 1257,
     },
   },
@@ -7934,12 +7934,12 @@ const world = {
   "terrain_10.t4": {
     day: {
       h: 2124,
-      src: require("../../../assets/images/village/iso/sol/terrain_10.t4.recul.webp"),
+      src: require("../../../assets/images/village/iso/sol/terrain_10.recul.webp"),
       w: 1257,
     },
     night: {
       h: 2124,
-      src: require("../../../assets/images/village/iso/sol/terrain_10.t4.nuit.webp"),
+      src: require("../../../assets/images/village/iso/sol/terrain_10.nuit.webp"),
       w: 1257,
     },
   },
@@ -8126,12 +8126,12 @@ const world = {
   "terrain_12.t4": {
     day: {
       h: 2124,
-      src: require("../../../assets/images/village/iso/sol/terrain_12.t4.recul.webp"),
+      src: require("../../../assets/images/village/iso/sol/terrain_12.recul.webp"),
       w: 1257,
     },
     night: {
       h: 2124,
-      src: require("../../../assets/images/village/iso/sol/terrain_12.t4.nuit.webp"),
+      src: require("../../../assets/images/village/iso/sol/terrain_12.nuit.webp"),
       w: 1257,
     },
   },
@@ -8198,12 +8198,12 @@ const world = {
   "terrain_20.t4": {
     day: {
       h: 2124,
-      src: require("../../../assets/images/village/iso/sol/terrain_20.t4.recul.webp"),
+      src: require("../../../assets/images/village/iso/sol/terrain_20.recul.webp"),
       w: 1257,
     },
     night: {
       h: 2124,
-      src: require("../../../assets/images/village/iso/sol/terrain_20.t4.nuit.webp"),
+      src: require("../../../assets/images/village/iso/sol/terrain_20.nuit.webp"),
       w: 1257,
     },
   },
@@ -8222,24 +8222,24 @@ const world = {
   "terrain_20.t5": {
     day: {
       h: 2124,
-      src: require("../../../assets/images/village/iso/sol/terrain_20.t5.recul.webp"),
+      src: require("../../../assets/images/village/iso/sol/terrain_20.recul.webp"),
       w: 1257,
     },
     night: {
       h: 2124,
-      src: require("../../../assets/images/village/iso/sol/terrain_20.t5.nuit.webp"),
+      src: require("../../../assets/images/village/iso/sol/terrain_20.nuit.webp"),
       w: 1257,
     },
   },
   "terrain_20.t7-12": {
     day: {
       h: 2124,
-      src: require("../../../assets/images/village/iso/sol/terrain_20.t7-12.recul.webp"),
+      src: require("../../../assets/images/village/iso/sol/terrain_20.t4-8.recul.webp"),
       w: 1257,
     },
     night: {
       h: 2124,
-      src: require("../../../assets/images/village/iso/sol/terrain_20.t7-12.nuit.webp"),
+      src: require("../../../assets/images/village/iso/sol/terrain_20.t4-8.nuit.webp"),
       w: 1257,
     },
   },
@@ -8294,12 +8294,12 @@ const world = {
   "terrain_21.t4": {
     day: {
       h: 2124,
-      src: require("../../../assets/images/village/iso/sol/terrain_21.t4.recul.webp"),
+      src: require("../../../assets/images/village/iso/sol/terrain_21.recul.webp"),
       w: 1257,
     },
     night: {
       h: 2124,
-      src: require("../../../assets/images/village/iso/sol/terrain_21.t4.nuit.webp"),
+      src: require("../../../assets/images/village/iso/sol/terrain_21.nuit.webp"),
       w: 1257,
     },
   },
@@ -8330,12 +8330,12 @@ const world = {
   "terrain_21.t7-12": {
     day: {
       h: 2124,
-      src: require("../../../assets/images/village/iso/sol/terrain_21.t7-12.recul.webp"),
+      src: require("../../../assets/images/village/iso/sol/terrain_21.t4-8.recul.webp"),
       w: 1257,
     },
     night: {
       h: 2124,
-      src: require("../../../assets/images/village/iso/sol/terrain_21.t7-12.nuit.webp"),
+      src: require("../../../assets/images/village/iso/sol/terrain_21.t4-8.nuit.webp"),
       w: 1257,
     },
   },
@@ -8390,12 +8390,12 @@ const world = {
   "terrain_22.t4": {
     day: {
       h: 2124,
-      src: require("../../../assets/images/village/iso/sol/terrain_22.t4.recul.webp"),
+      src: require("../../../assets/images/village/iso/sol/terrain_22.recul.webp"),
       w: 1257,
     },
     night: {
       h: 2124,
-      src: require("../../../assets/images/village/iso/sol/terrain_22.t4.nuit.webp"),
+      src: require("../../../assets/images/village/iso/sol/terrain_22.nuit.webp"),
       w: 1257,
     },
   },
@@ -8426,12 +8426,12 @@ const world = {
   "terrain_22.t7-12": {
     day: {
       h: 2124,
-      src: require("../../../assets/images/village/iso/sol/terrain_22.t7-12.recul.webp"),
+      src: require("../../../assets/images/village/iso/sol/terrain_22.t4-8.recul.webp"),
       w: 1257,
     },
     night: {
       h: 2124,
-      src: require("../../../assets/images/village/iso/sol/terrain_22.t7-12.nuit.webp"),
+      src: require("../../../assets/images/village/iso/sol/terrain_22.t4-8.nuit.webp"),
       w: 1257,
     },
   },
@@ -8474,12 +8474,12 @@ const world = {
   "terrain_30.t7-12": {
     day: {
       h: 2124,
-      src: require("../../../assets/images/village/iso/sol/terrain_30.t7-12.recul.webp"),
+      src: require("../../../assets/images/village/iso/sol/terrain_30.t4-8.recul.webp"),
       w: 1257,
     },
     night: {
       h: 2124,
-      src: require("../../../assets/images/village/iso/sol/terrain_30.t7-12.nuit.webp"),
+      src: require("../../../assets/images/village/iso/sol/terrain_30.t4-8.nuit.webp"),
       w: 1257,
     },
   },
@@ -8510,12 +8510,12 @@ const world = {
   "terrain_31.t7-12": {
     day: {
       h: 2124,
-      src: require("../../../assets/images/village/iso/sol/terrain_31.t7-12.recul.webp"),
+      src: require("../../../assets/images/village/iso/sol/terrain_31.t4-8.recul.webp"),
       w: 1257,
     },
     night: {
       h: 2124,
-      src: require("../../../assets/images/village/iso/sol/terrain_31.t7-12.nuit.webp"),
+      src: require("../../../assets/images/village/iso/sol/terrain_31.t4-8.nuit.webp"),
       w: 1257,
     },
   },
@@ -8546,12 +8546,12 @@ const world = {
   "terrain_32.t7-12": {
     day: {
       h: 2124,
-      src: require("../../../assets/images/village/iso/sol/terrain_32.t7-12.recul.webp"),
+      src: require("../../../assets/images/village/iso/sol/terrain_32.t4-8.recul.webp"),
       w: 1257,
     },
     night: {
       h: 2124,
-      src: require("../../../assets/images/village/iso/sol/terrain_32.t7-12.nuit.webp"),
+      src: require("../../../assets/images/village/iso/sol/terrain_32.t4-8.nuit.webp"),
       w: 1257,
     },
   },

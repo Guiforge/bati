@@ -93,7 +93,7 @@ export const config = {
       needs: null,
     },
     { at: ["place:fountain"], from: 2, id: "drunk", image: "gags/gag_ivrogne", needs: null },
-    { at: ["building:barn"], from: 5, id: "donkey", image: "gags/gag_ane_tetu", needs: null },
+    { at: ["place:barn"], from: 5, id: "donkey", image: "gags/gag_ane_tetu", needs: null },
   ],
   roles: ["smith", "farmer", "herbalist", "sage", "minstrel"],
   stories: [
@@ -146,7 +146,10 @@ export const config = {
       id: "bridge_gazer",
       mirror: false,
       pose: "looks_far",
-      seats: [[1, 11]],
+      seats: [
+        [1, 11],
+        [1, 12],
+      ],
       when: "building:high_road",
     },
     {

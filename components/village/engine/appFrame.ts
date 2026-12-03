@@ -1,7 +1,7 @@
 // The app's first view on the reference phone, shared by the PNG tool and the dev route (`cadre=app`).
 
-import { TITLE_BLOCK } from "@/components/chorus/cameoAnchor";
 import type { Area, Band } from "@/src/engine/core/camera";
+import { TITLE_BLOCK } from "@/src/village/cameoAnchor";
 import { HAUTEUR_BANDEAU, HAUTEUR_BARRE } from "@/src/village/tabLayout";
 
 /** The reference phone of the app's first view, 412 x 915 dp, edge to edge: status bar and gesture bar 24 dp each (insets, not constants in the app). */

@@ -1,5 +1,5 @@
-import { cameoBand, TITLE_BLOCK } from "@/components/chorus/cameoAnchor";
 import { CONTENT_MAX_WIDTH } from "@/constants/layout";
+import { cameoBand, TITLE_BLOCK } from "@/src/village/cameoAnchor";
 
 /**
  * How the village painting is cut to the window it lands in.

@@ -33,7 +33,6 @@ import Animated, {
 } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Text, XStack, YStack } from "tamagui";
-import { TITLE_BLOCK } from "@/components/chorus/cameoAnchor";
 import { VillagerCameo } from "@/components/chorus/VillagerCameo";
 import { AppButton } from "@/components/common/AppButton";
 import { FlameFlicker } from "@/components/common/FlameFlicker";
@@ -129,6 +128,7 @@ import type { BuildingId, QualityLevel, SceneInput } from "@/src/engine/scene/ty
 import { LOCALES } from "@/src/i18n/copy";
 import { reportError } from "@/src/reportError";
 import { appVersion } from "@/src/updateCheck";
+import { TITLE_BLOCK } from "@/src/village/cameoAnchor";
 import { claimableIds, drawnLevels } from "@/src/village/drawn";
 import type { VillageEvent } from "@/src/village/events";
 import type { GrowthItem } from "@/src/village/growth";

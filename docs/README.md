@@ -2,7 +2,7 @@
 title: Bati — Documentation
 type: category
 status: active
-updated: 2026-07-28
+updated: 2026-12-03
 related: [meta/wiki-protocol.md, CONTRIBUTING.md]
 ---
 
@@ -79,6 +79,9 @@ Single, up-to-date entry point for all Bati (fitness RPG) documentation.
 | [adding-a-language.md](architecture/adding-a-language.md) | Every surface a new language touches, in order, and the tests that hold each |
 | [data-safety.md](architecture/data-safety.md) | The gates that protect a hero's data at an update, and how to write a migration under them |
 | [exercise-ownership.md](architecture/exercise-ownership.md) | Seed content vs hero content in one table: name partition, retirement, migration rule |
+| [quality-rules.md](architecture/quality-rules.md) | The bug behind each of AGENTS.md's quality rules |
+| [strictness.md](architecture/strictness.md) | tsconfig flags, Biome domains, the GritQL plugins, `jest.setup.ts` |
+| [ci-gates.md](architecture/ci-gates.md) | Every CI gate and git hook, why it exists and how to run it by hand |
 | [wiki-protocol.md](meta/wiki-protocol.md) | How this docs folder is maintained as an LLM wiki |
 
 ## 📐 Feature Designs — [designs/](designs/)

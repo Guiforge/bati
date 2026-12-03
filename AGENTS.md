@@ -3,7 +3,39 @@
 ## Project overview
 
 Bati is a dark-fantasy fitness RPG built with Expo + React Native + Tamagui, using
-SQLite + Drizzle for offline-first persistence and Expo Router for navigation.
+SQLite + Drizzle for offline-first persistence and Expo Router for navigation. Where code lives:
+[`docs/architecture/technical-architecture.md`](docs/architecture/technical-architecture.md) § Project structure.
+
+## Commands
+
+```bash
+npx tsc --noEmit                 # types, whole project (tests included)
+npx biome check <files>          # lint + format, the files you touched
+npm run check                    # biome --write on the WHOLE tree + tsc: rewrites files you did not touch
+npx jest __tests__/<file>        # one suite
+npm run test:quick               # suites importing an uncommitted file: a loop, never a gate
+npm run deadcode                 # knip, 2 s, also the pre-push hook
+npm run licenses:check           # when the lockfile moves
+npx expo-doctor                  # when a dependency moves
+```
+
+Builds and measurements (dev, `--no-dev --minify`, `.perf` release): the `android-builds` skill. Driving the app: the `device-check` skill.
+
+## Don't run
+
+- **The full `npm test`** by default: CI runs it on every pull request and that is the gate. Run it
+  by hand when a change touches jest, `jest.setup.ts` or Expo's globals, on the current LTS.
+- **Expo Go**: it cannot run this app; use the dev build.
+- **`adb uninstall com.guiforge.bati`** (or `pm clear` on it) to fix `INSTALL_FAILED_UPDATE_INCOMPATIBLE`:
+  it deletes the hero's SQLite database. The dev build installs beside it as `com.guiforge.bati.dev`
+  ([`plugins/withAndroidLocalAppId.js`](plugins/withAndroidLocalAppId.js)), and the measuring build as
+  `com.guiforge.bati.perf`; both hold their own database. Hook-enforced.
+- **`npm run db:generate`** output committed unread (see Database migrations).
+- **`git checkout -- <path>`, `git restore <path>`, `git stash pop`**: they discard the user's
+  uncommitted work. Hook-enforced ([`.claude/hooks/guard-bash.sh`](.claude/hooks/guard-bash.sh)).
+- **`maestro test` without `--device <serial>`**: Maestro ignores `ANDROID_SERIAL` and once wiped
+  the USB phone's app. Hook-enforced.
+- A performance number from a dev build.
 
 ## Working rules
 
@@ -15,241 +47,88 @@ SQLite + Drizzle for offline-first persistence and Expo Router for navigation.
 - Follow [`docs/architecture/performance.md`](docs/architecture/performance.md) for RN
   performance rules (Zustand selectors, list virtualization, Reanimated, images).
 - Keep changes small, testable, and aligned with the existing architecture.
-- When you touch durable product or technical knowledge, update the docs wiki too.
+- A test added with a fix must fail without the fix. If it passes either way, it proves nothing.
+- When you touch durable product or technical knowledge, update the docs wiki too. A pitfall you
+  hit goes into Footguns below, or the skill it belongs to, in the same PR as the fix.
+- Run the relevant checks before finishing a change. If you move files or change imports, run
+  the type/style check again.
 
-## Running and measuring builds
+## Footguns
 
-Expo Go cannot run this app; use the dev build. Never uninstall an installed Bati to fix
-`INSTALL_FAILED_UPDATE_INCOMPATIBLE`: it deletes the SQLite database. Never take a performance
-number in dev. The `android-builds` skill (`.claude/skills/android-builds/SKILL.md`) has the
-dev, `--no-dev --minify` and `.perf` release workflows.
+Each one passed `tsc`, Biome and jest, and showed only on a device.
+
+```tsx
+// BAD: Tamagui's onOpenChange also fires when the *prop* `open` changes (and on mount),
+// so this disconnected sync the moment Settings opened.
+<Sheet open={open} onOpenChange={(o) => { if (!o) disconnect() }} />
+// GOOD: act only when the question was on screen (FormSheet's onClose already does this).
+<Sheet open={open} onOpenChange={(o) => { if (!o && open) disconnect() }} />
+
+// BAD: jest.mock factories are hoisted above the const, which is still `undefined` when the
+// factory runs: the screen binds it for the whole file, the next tests find no testID.
+const mockCreate = jest.fn(); jest.mock("@/db/x", () => ({ create: mockCreate }));
+// GOOD: read the mock at call time.
+const mockCreate = jest.fn(); jest.mock("@/db/x", () => ({ create: (...a: unknown[]) => mockCreate(...a) }));
+
+// BAD: AppButton grows to fill the row and Yoga gives the text zero width: one letter per line.
+<XStack><Text flex={1}>{label}</Text><AppButton>{cta}</AppButton></XStack>
+// GOOD: components/settings/SettingRow, or stack them.
+
+// BAD: Expo Router decodes params twice; Android grants only the exact content:// URI it sent.
+router.push(`/quest-import?uri=${encodeURIComponent(uri)}`)
+// GOOD: hold the URI in a module, route a token (src/incomingFile.ts).
+router.push(`/quest-import?n=${holdIncomingFile(uri)}`)
+```
 
 ## Checks
 
-- Dead code: `npm run deadcode` — named for the job, not for knip, because a script sharing a
-  name with its own binary in `node_modules/.bin` is one of the things `expo-doctor` fails on.
-- Dependencies and project shape: `npx expo-doctor`, green since 2026-08-17 (19/19 on SDK 58) and a CI
-  gate. It supersedes `expo install --check`, which was the gate while doctor had false
-  positives here. One of its checks is switched off in `package.json`'s `expo.doctor`:
-  `appConfigFieldsNotSyncedCheck` fires on any project with a committed `android/`, and ours is
-  committed for F-Droid's subdir check and regenerated by prebuild in every pipeline — the CI
-  prebuild-and-diff step is what actually proves those fields are in sync. No other *check* is
-  suppressed, and none should be: config plugins import `expo/config-plugins`, not
-  `@expo/config-plugins`, which is why the latter is not a dependency.
+Each gate, why it exists and how to run it by hand: [`docs/architecture/ci-gates.md`](docs/architecture/ci-gates.md).
 
-  Three packages are held out of the version check via `expo.install.exclude` — `jest`,
-  `@types/jest`, `typescript`. They run ahead of what SDK 58 expects (jest 30, TS 7) and are
-  verified by `npm test` and `tsc` on every push, so the SDK's expectation is advice here, not a
-  constraint. This list is for *tooling* only. Never add a native module to it: those are pinned
-  by `expo/bundledNativeModules.json` on purpose, F-Droid rebuilds them from source against the
-  SDK's React Native, and a version the SDK does not expect is their build error, not ours.
-
-- Three gates run only in CI, so run them by hand if a change plausibly moves one:
-  **dependency licences** (`npm run licenses:check`, also at commit when the lockfile changes)
-  blocks GPL/AGPL/LGPL/SSPL/BUSL in the shipped tree, whatever the suffix (`-only`, `-or-later`),
-  because F-Droid rejects what it cannot redistribute and does so a release cycle late; it is a
-  blocklist, not an allowlist, so adding an MIT package must never turn main red. APK size has no gate since 2026-10-18 (the 55 MiB budget was removed by choice); the
-  measured breakdown of where the megabytes are is in
-  [`docs/architecture/performance.md`](docs/architecture/performance.md) § Binary size.
-  **16 KB pages** ([`release.yml`](.github/workflows/release.yml)) fails the release if any `.so` in the APK or the AAB has a
-  `LOAD` segment aligned under 0x4000, which Play refuses from 2027-02-01. By hand, after
-  adding a native dependency: `unzip -o <apk> 'lib/*' -d /tmp/so && readelf -lW /tmp/so/lib/arm64-v8a/*.so
-  | grep LOAD`, every last column `0x4000` or more. Only arm64 is held to it: `armeabi-v7a` links at 4 KB.
-
-- **Secrets** are read twice: gitleaks on staged changes at commit, and on the whole history in
-  [`ci.yml`](.github/workflows/ci.yml), which is what catches a `--no-verify`. An accepted finding
-  goes in `.gitleaksignore` by fingerprint, after reading the value. If one is real, rotate it:
-  ignoring it or rewriting history does not take it back from a public repository.
-
-- **Android lint** runs in [`android-lint.yml`](.github/workflows/android-lint.yml), on any push
-  that touches `app.json`, `plugins/`, `android/` or the lockfile:
-  `cd android && ./gradlew :app:lintRelease`. It is the only place strictness is felt.
-  `lintVitalRelease` inside `assembleRelease` looks at `fatal` issues alone, and the whole
-  configuration, with the reason behind each `disable`, lives in
-  [`plugins/withAndroidLint.js`](plugins/withAndroidLint.js) rather than in a hand-edited
-  `build.gradle` that prebuild would erase. `android-lint-baseline.xml` sits at the repo root
-  because `prebuild --clean` deletes `android/` outright; regenerate it by deleting it and running
-  `./gradlew :app:lintRelease -Dlint.baselines.continue=true` (not `updateLintBaseline`, which
-  lints debug and adds entries CI never reports), never by hand, and treat it like the coverage
-  thresholds: shrink it, never widen it to make a build pass.
-
-- **Kotlin** under `modules/*/android` has two pinned CLI jars, run at commit and in
-  [`kotlin.yml`](.github/workflows/kotlin.yml): `scripts/ktlint.sh` for style, `scripts/detekt.sh`
-  for static analysis (swallowed catches, empty blocks, complexity). `detekt-baseline.xml` is a
-  ratchet like the lint baseline: shrink it, never widen it or switch a rule off in `detekt.yml`
-  to make a build pass.
-
-Run the relevant checks before finishing a change. If you move files or change imports,
-run the type/style check again.
-
-[`jest.setup.ts`](jest.setup.ts) does two things. It gives each test file its own `os.tmpdir()`,
-removed after the file, because helpers that `mkdtemp` and never clean up left ~100 folders in
-`$TMPDIR` a run. And it works around this: jest 30 refuses a `require` that happens
-outside the test scope, and Expo installs its WinterCG globals (`fetch`, `URL`,
-`__ExpoImportMetaRegistry`, …) as lazy getters that require on first touch. Reading each one
-during setup forces them to resolve while that is still legal. Deleting it, or dropping a name
-from its list, fails whole suites with "You are trying to `require` a file outside of the scope
-of the test code", seen first on Node 24. CI runs `lts/*`, which is Node 26
-since 2026-10 (checked 2026-11-10), so run `npm test` on the current LTS before trusting a green
-suite that touches jest or Expo. F-Droid builds on Debian's Node 24, the floor SDK 58 sets.
-
-### Strictness
-
-One `tsconfig.json`, and it covers the tests. `strict`, `noUncheckedIndexedAccess`,
-`noImplicitOverride`, `isolatedModules` + `verbatimModuleSyntax` (Metro transpiles one file at
-a time, so a type re-exported as a value is a runtime `undefined` nothing else catches),
-`erasableSyntaxOnly` (no `enum`, no `namespace` — `Difficulty` is an `as const` object and a
-type of the same name). Unused locals, fallthrough and console are Biome's job: it can autofix,
-`tsc` cannot. Deliberately absent: `noPropertyAccessFromIndexSignature` (would force
-`process.env["EXPO_PUBLIC_X"]`) and `exactOptionalPropertyTypes` — measured on 2026-08-16 at 50
-errors, nearly all in dependency types: Tamagui's `transition`/`enterStyle` and expo-image's
-`ImageSource` do not accept an explicit `undefined`, and `reducedMotion ? undefined : "bouncy"`
-is how every animation here is switched off. Re-measured on 2026-10-22 after Tamagui 3: 139 (143 on 3.1.10, 2026-11-01; 148 on 3.2.3, 2026-11-06; 153 on 3.3.3, 2026-11-21),
-now spread through the app's own code as much as dependency types. Re-measure with
-`npx tsc --noEmit --exactOptionalPropertyTypes` when Tamagui is bumped; enable it under 20.
-
-Under `noUncheckedIndexedAccess` a test that needs `rows[0]` as a *value* — not inside an
-`expect()` — narrows it with `assert(row)` from `node:assert/strict`, which is an assertion
-function; `expect(row).toBeDefined()` is not, and `!` is banned everywhere. Inside `expect()`,
-`?.` is enough: `expect(rows[0]?.value)` fails loudly on an empty array.
-
-Biome runs `react`, `reactNative` and `types` domains. Its React Native rules left `nursery` in
-2.6 (`noReactNativeRawText` is `correctness` now); the type-aware ones are still there, and a
-domain does not switch nursery rules on, so each is named in `biome.json` (`noFloatingPromises`).
-`noImportCycles` is an error everywhere except the 13 files already in a cycle, listed in the last
-override of `biome.json`: a ratchet, so shrink that list and never add to it. `devDependencies: false`
-keeps a dev dependency out of app code; only the tests and `drizzle.config.ts` may import one.
-dependency-cruiser is not an alternative while TypeScript is at 7: it needs `typescript` below 7,
-and without it reads 0 modules and exits 0.
-Tests run the `test` domain whole, except `useConsistentTestIt`: the suites mix `test` and `it`,
-and its autofix rewrote every one in a staged file. Markdown is not formatted. `noReactNativeRawText` only
-trusts `<Text>`; every project component that renders its children inside one is on its `skip`
-list — add a new wrapper there, do not turn the rule off. Six GritQL plugins under
-`.biome/plugins/` cover what no rule does: raw hex colours, identical ternary arms, dynamic
-`process.env` access (Babel inlines literal `EXPO_PUBLIC_*` reads at build time; `process.env[k]`
-or a destructuring is `undefined` in a production build and fine in dev), and any network call
-(`fetch`, sockets, expo-file-system transfers) outside `src/updateCheck.ts` and `src/cloudSync.ts`.
-A third module there is a change to the privacy policy first; see the plugin's header. A fifth
-rejects a `Sheet.ScrollView` without `onMoveShouldSetResponder`: Tamagui's hook there cancels the
-first tap of every button inside it, on a phone only (`adb input tap` sends no move). A sixth
-rejects a Tamagui 2 token spelling (`"$text"`, `"$4"`) outside the tests: Tamagui 3 takes tokens
-bare (`color="text"`, `p="4"`) and renders a sigil as nothing, while `tsc` lets most of them through.
-
-`types/expo.d.ts` is versioned so a fresh checkout type-checks with the same ambient types as a
-machine that has run the dev server. Typed routes (`.expo/types/router.d.ts`) are still only
-generated by `expo start`, so `Href` is checked locally and loosely typed in CI.
+- `npx expo-doctor` is green and a CI gate. Never add a native module to `expo.install.exclude`.
+- `npm run licenses:check` blocks GPL/AGPL/LGPL/SSPL/BUSL; F-Droid rejects them a release late.
+- 16 KB pages: every arm64 `.so` `LOAD` segment aligned to 0x4000, checked in `release.yml`.
+- gitleaks at commit and on the whole history in CI. A real secret is rotated, never ignored.
+- Android lint (`./gradlew :app:lintRelease`) and Kotlin ktlint/detekt: their baselines are
+  ratchets. Shrink them, never widen them to make a build pass.
+- **Strictness**: `strict` + `noUncheckedIndexedAccess`, one tsconfig for app and tests. `!` is
+  banned: narrow with `assert(row)` from `node:assert/strict`, or `?.` inside `expect()`. Six GritQL
+  plugins in `.biome/plugins/` reject raw hex, identical ternary arms, dynamic `process.env`,
+  network calls outside `src/updateCheck.ts`/`src/cloudSync.ts`, a `Sheet.ScrollView` without
+  `onMoveShouldSetResponder`, and Tamagui 2 token sigils. Full list and reasons:
+  [`docs/architecture/strictness.md`](docs/architecture/strictness.md).
 
 ## Quality rules
 
-Every rule below is a bug that shipped past a fully green `tsc` + `biome` + test suite. They
-come from a quality audit whose findings are all fixed; its page was deleted once that was true
-(`git log --diff-filter=D -- audit.md` if you want the full account). These are the habits that
-outlived it.
+Every rule is a bug that shipped past a green `tsc` + Biome + jest. The bug behind each one:
+[`docs/architecture/quality-rules.md`](docs/architecture/quality-rules.md).
 
-- **Prefer a type over a test.** When a bug is "we forgot to update the other place", make the
-  two places inseparable instead of testing that they agree — `SavedSessionState` is
-  `Pick<SessionState, …>`, so persisting a new field is a compile error until both sides
-  match. A type costs nothing to run and cannot rot.
-- **Assert state, not navigation.** A test that taps through a flow and checks the next screen
-  appeared passes while the data underneath is wrong. `.maestro/session-interruptions.yaml`
-  performed two boss-damage bugs and passed, because it only asserted that the UI came back.
-- **Test the path the app actually calls.** Coverage counts dead code as covered:
-  `saveSessionState()` had five tests and no callers, which is exactly how its payload drifted
-  from the real writer's without anyone noticing. Run `npm run deadcode` before trusting a green bar.
-- **One writer per piece of state.** Two functions serialising the same thing will diverge.
-- **One source per value.** A `language === "fr" ? …` copied fourteen times gets forgotten the
-  fifteenth — use `localizedTitle()`. Colours live in `constants/rawColors.ts` and nowhere else;
-  a lint plugin rejects raw hex everywhere but that file. The home screen widget had its own
-  copy of "which language does this speak", defaulting a never-chosen language to `fr` while the
-  app asked the device — so a fresh install spoke French on an English phone until Settings was
-  opened once. Both now call `resolveAppLanguage()`. The warm-up did the same with "what can this
-  hero do": quest slots asked `currentRungFor`, the warm-up asked only about equipment, and a hero
-  still on Squat was warmed up with Jump Squats. It reads the rungs through
-  `unavailableMovements()` now, and `content-invariants` sweeps every quest against the ladder.
-- **A second door to an action goes through the first door's handler.** The adventure's step row
-  opened the quest screen with its own URL, missing the run step id the CTA passed. The quest
-  screen starts a session either way, so a hero finished the same step on repeat with the next one
-  locked. `.maestro/adventure-journey.yaml` now enters by the row and asserts the step statuses
-  afterwards, the state the old flow never read.
-- **A test that stubs the rule cannot see the rule drift.** `__tests__/store-settings.test.ts`
-  mocked `@/src/i18n/deviceLanguage` wholesale, so the store's language resolution was verified
-  against a fake and the widget's real disagreement was invisible. Mock the *device*
-  (`expo-localization`), not the function under test.
-- **A control wired to nothing is invisible to every tool you own.** "Sound Effects" toggled a
-  `SOUNDS` map whose every entry was `null`; the Theme row was `disabled` with a comment for a
-  handler and no consumer of `s.theme` anywhere; `setReducedMotion` had no caller but its own
-  test. All three were *covered* — by tests asserting the plumbing writes to the database, which
-  is true and says nothing about whether anything reads it. knip cannot see them (the module is
-  imported), coverage cannot (the mock counts as a hit). The only question that finds them is
-  "who consumes this value?", and it has to be asked by a person. Ask it before adding the
-  fourth layer, not after a reviewer does.
+- **Prefer a type over a test.** Make two places inseparable (`SavedSessionState` is `Pick<SessionState, …>`).
+- **Assert state, not navigation.** A flow that checks the next screen appeared passes on wrong data.
+- **Test the path the app actually calls.** Coverage counts dead code; run `npm run deadcode`.
+- **One writer per piece of state.**
+- **One source per value.** `localizedTitle()`, `resolveAppLanguage()`, `unavailableMovements()`;
+  colours in `constants/rawColors.ts` only.
+- **A second door to an action goes through the first door's handler.**
+- **A test that stubs the rule cannot see the rule drift.** Mock the device (`expo-localization`), not the function under test.
+- **A control wired to nothing is invisible to every tool you own.** Ask "who consumes this value?".
 - **A ternary whose arms are identical is a dead parameter in disguise.**
-  `lang === "fr" ? \`${m} min\` : \`${m} min\`` shipped for months with six call sites feeding it
-  the live language. `.biome/plugins/noIdenticalTernaryArms.grit` rejects it now; Biome's own
-  `noUselessTernary` does not, it only covers boolean arms.
-- **A percentage size measures its parent, so the parent must never be conditional.** A tile that
-  asks for `31.5%` asks whatever node happens to be above it. Mount a wrapper for one state only —
-  a pulse, a badge, an animation — and that state silently re-parents the measurement: issue #29
-  collapsed a just-grown village tile to a sliver, its name wrapped to one letter per line, and a
-  restart "fixed" it by dropping the param that mounted the wrapper. Put the width on the
-  outermost node and render that node unconditionally; a component with two tree shapes is a
-  component with two layouts, and tests only ever see one of them.
-- **Every dependency arrives with permissions you did not ask for.** They land through manifest
-  merging, announce nothing, and surface months later in someone else's privacy report —
-  `expo-audio` held a microphone, a foreground media service and three permissions for a sound
-  map whose every entry was `null`. `__tests__/android-permissions.test.ts` fails on any
-  permission not justified, blocked, or stripped. It is a ratchet: write the justification, never
-  widen the list to make a build pass. It also has a blind spot worth knowing: it reads
-  *dependency* manifests, and a config plugin writes permissions no manifest declares. Code is
-  blinder still: `expo-audio` came back for the countdown beeps with every permission switched
-  off, and still built a MediaSession per player, which took the hero's headset buttons away
-  from their music. The beeps are a SoundPool in `modules/bati-beeps` now, and the fourth test in
-  that file keeps audio libraries out of the dependencies.
-- **The platform tells you what it deprecated once, in a console, after you shipped.** The Play
-  Console reported both a deprecated edge-to-edge parameter and an orientation restriction, and
-  both were generated XML nobody in this repo had written: `expo prebuild` puts
-  `android:statusBarColor` and `android:navigationBarColor` into `AppTheme` unconditionally, and
-  `orientation: "portrait"` in `app.json` becomes `android:screenOrientation`. Neither has an
-  `app.json` switch and neither survives being hand-edited, so both answers are config plugins.
-  Only one of the two has a lint check behind it: there is none for the window attributes, which
-  is why `__tests__/android-adaptive.test.ts` reads the committed prebuild output instead. The
-  portrait lock stays, deliberately, and `plugins/withAndroidLint.js` is where the reason is
-  written rather than in a silent baseline entry. Android 16 already ignores it on large screens,
-  so a tablet resizes the app today whichever way that decision goes.
-- **Never write game state before the thing that earned it exists.** Boss damage written during
-  a session survived quitting and was double-counted when a round restarted. Bank it in memory,
-  commit it in `saveSession`.
-- **A silent `catch` is a bug you find weeks late.** Use `reportError(context, error)`. If the
-  silence is deliberate — a dismissed share sheet is not a failure — write down why; an empty
-  block is a lint error.
-- **Coverage thresholds sit just under actual**, so they catch deletion. They are a ratchet,
-  not a target: raise them when coverage rises, never lower them to make a build pass.
-- **Seed content and hero content share one table.** `exercises` holds both, told apart by
-  `creator` (`Admin` vs `hero`), and the unique index on `enName` is partial *per population*: a
-  hero naming a movement can never make a future content migration fail, and a future migration
-  can never take a name away from a hero. One global index made the second case an app that never
-  opens again — a `UNIQUE` failure rolls the whole journal back, on every launch, forever. The
-  price is one rule: every migration statement that reaches `exercises` — writing it, or
-  reading one by `enName` from a join — scopes itself to `creator`. `__tests__/seed-migration-guard.test.ts` fails on any that does not, and
-  exempts everything below `0035` because those ran before a hero row could exist. See
-  [`docs/architecture/exercise-ownership.md`](docs/architecture/exercise-ownership.md).
-- **Mark a deliberate shortcut with a `ponytail:` comment** naming its ceiling and what would
-  trigger the real fix. "Refactor planned" tells the next reader nothing.
-- **Copy lives in `locales/*.json`, all of it.** A label, a name or a pool of lines written as a
-  `{ en, fr, … }` table in the code is prose a translator never sees: the first contributed
-  language arrived complete and still needed 300 strings written by hand before `tsc` passed.
-  Code that needs a `Localized` reads the block through
-  [`src/i18n/copy.ts`](src/i18n/copy.ts), typed on the code so a missing entry does not compile.
-  The four exceptions and their reasons are in
-  [`docs/product/writing.md`](docs/product/writing.md) § *Where copy lives*.
-- **Copy has rules, and most of them are measured.** No em dash reaches a reader, in either
-  language and on any surface: a comma, a colon, a full stop or brackets say the same thing. The
-  app says `tu` and only the policy says `vous`. A screen whose strings all have the same shape is
-  the shape's problem, not the words'. Removing a "not X, it's Y" means finding what the sentence
-  is about without the opposition, and compressing it keeps it.
-  `__tests__/locale-style.test.ts` and `__tests__/villagers.test.ts` hold what a machine can;
-  [`docs/product/writing.md`](docs/product/writing.md) holds the rest and says which is which.
-  The ban stops at what a reader sees: `docs/` and code comments are out of it on purpose.
+- **A percentage size measures its parent, so the parent must never be conditional** (issue #29).
+- **Every dependency arrives with permissions you did not ask for.** `__tests__/android-permissions.test.ts` is a ratchet.
+- **The platform tells you what it deprecated once, in a console, after you shipped.** Generated
+  XML is fixed by config plugins; `__tests__/android-adaptive.test.ts` reads the prebuild output.
+- **Never write game state before the thing that earned it exists.** Bank it in memory, commit it in `saveSession`.
+- **A silent `catch` is a bug you find weeks late.** Use `reportError(context, error)`, or write
+  down why the silence is deliberate. A Drizzle error message carries its parameters into the
+  feedback mail: never bind a secret as one.
+- **Coverage thresholds sit just under actual**: a ratchet, never lowered to pass.
+- **Seed content and hero content share one table.** Every migration statement reaching
+  `exercises` scopes itself to `creator` (`__tests__/seed-migration-guard.test.ts`,
+  [`exercise-ownership.md`](docs/architecture/exercise-ownership.md)).
+- **Mark a deliberate shortcut with a `ponytail:` comment** naming its ceiling and its trigger.
+- **Copy lives in `locales/*.json`, all of it**, read through [`src/i18n/copy.ts`](src/i18n/copy.ts);
+  the exceptions are in [`docs/product/writing.md`](docs/product/writing.md) § *Where copy lives*.
+- **Copy has rules, and most of them are measured.** No em dash reaches a reader, the app says
+  `tu`, only the policy says `vous` (`__tests__/locale-style.test.ts`, `writing.md`). Docs and comments are exempt.
 
 ### Data safety
 
@@ -274,50 +153,23 @@ What to know before touching a migration or a formula:
 
 ## Releases
 
-Work goes through a pull request. The ruleset on `main` requires the CI `check` and `secrets` jobs,
-so turn on auto-merge (`gh pr merge --auto --merge`) and move on: GitHub merges when green and
-never when red. Only `npm run release` pushes to `main` directly, through the admin bypass. It cuts a
-release; the `release` skill (`.claude/skills/release/SKILL.md`) covers changelogs, the tag
-workflow and F-Droid. The release keystore
+Work goes through a pull request: the ruleset on `main` requires CI `check` and `secrets`, so turn
+on auto-merge (`gh pr merge --auto --merge`) and move on. Only `npm run release` pushes to `main`;
+the `release` skill covers changelogs, tags and F-Droid. The release keystore
 ([`plugins/withAndroidReleaseSigning.js`](plugins/withAndroidReleaseSigning.js)) is the one
-irreversible asset here: lose it and the published app can never be updated again.
+irreversible asset: lose it and the published app can never be updated again.
 
-There are three distributions, and [`src/distribution.ts`](src/distribution.ts) is the only place
-that knows which one is running: `fdroid` (built by f-droid.org), `github` (the APK on GitHub
-Releases and in our own F-Droid repository, and what any dev or local build is) and `play`. Only
-`github` offers the version check. One tag makes two builds in
-[`release.yml`](.github/workflows/release.yml), `foss` and `play`, from the same commit: the foss
-APK is the only thing attached to the GitHub Release, the play AAB the only thing sent to Play.
-Code that differs by channel imports a flag from that module and never reads
-`EXPO_PUBLIC_DISTRIBUTION` itself. The table is in
-[`docs/fdroid.md`](docs/fdroid.md) § Three distributions.
+Three distributions, `fdroid`, `github` (also every dev build) and `play`, and
+[`src/distribution.ts`](src/distribution.ts) is the only place that knows which one is running:
+code that differs by channel imports a flag from it, never reads `EXPO_PUBLIC_DISTRIBUTION`.
+Details: [`docs/fdroid.md`](docs/fdroid.md) § Three distributions, [`ci-gates.md`](docs/architecture/ci-gates.md) § Releases.
 
 ## Git hooks
 
-Managed by [prek](https://github.com/j178/prek) via [`.pre-commit-config.yaml`](.pre-commit-config.yaml).
-`npm install` runs `prek install`, which writes the shims into `.git/hooks`.
-
-- **pre-commit**: file hygiene, `gitleaks` secret scan, `zizmor` on the workflows (a finding
-  that is deliberate gets a `# zizmor: ignore[…]` with its reason, never a looser config),
-  `biome check --write` on staged files, `tsc --noEmit` when a `.ts`/`.tsx` is staged, and the
-  store listing suites (`language-surfaces`, `changelog`) when `fastlane/metadata/` or `app.json`
-  is: Play's length limits and the release notes of every listed language, which 2.12.0 found out
-  about in the `play` job, after the tag.
-  `licenses:check` runs when `package-lock.json` is staged.
-- **pre-push**: `npm run deadcode` (2 s). The jest suite is not a hook: CI runs it on every pull
-  request, and the ruleset makes that the gate. Run it by hand when a change needs it.
-
-- While working: `npm run test:quick` (`jest --onlyChanged`) runs only the suites that import an
-  uncommitted file. A loop, never a gate: suites that read through `fs` are outside its graph, so
-  a `drizzle/*.sql` change finds 1 suite of the ~60 that migrate a database. CI
-  runs everything, and splitting the suite into a daily and a heavy tier was weighed on
-  2026-11-19 and refused: the heavy suites are the data-safety and sync ones.
-- Run everything by hand: `npx prek run --all-files`
-- Skip once: `git commit --no-verify`
-- Coming from the old husky setup? Run `git config --unset core.hooksPath` once.
-
-Unlike lint-staged, prek does not re-stage files it rewrote: the commit fails with
-"files were modified by this hook", so `git add` the fixes and commit again.
+prek ([`.pre-commit-config.yaml`](.pre-commit-config.yaml)), installed by `npm install`.
+pre-commit runs gitleaks, zizmor, `biome check --write` on staged files and `tsc`; pre-push runs
+`npm run deadcode`. prek does not re-stage what it rewrote: `git add` the fixes and commit again.
+Each hook and its triggers: [`ci-gates.md`](docs/architecture/ci-gates.md) § Git hooks.
 
 ## Database migrations
 

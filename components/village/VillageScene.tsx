@@ -55,8 +55,7 @@ import { ClaimedBasesContext } from "@/components/village/engine/runtime/useScen
 import { ReducedMotionContext } from "@/components/village/engine/runtime/villageRuntime";
 import type { VillageMap } from "@/components/village/engine/VillageMap";
 import { forceEnDev, useAmbianceDev } from "@/components/village/iso/ambianceDev";
-import { HAUTEUR_BARRE, hauteurMaxPanneau, mesurerFenetre } from "@/components/village/iso/bulle";
-import { aireDepuisFenetre, dispositionIso } from "@/components/village/iso/disposition";
+import { hauteurMaxPanneau, mesurerFenetre } from "@/components/village/iso/bulle";
 import { FigeContext } from "@/components/village/iso/fige";
 import { jourDe } from "@/components/village/iso/marcheurs";
 import { amorce } from "@/components/village/iso/montee";
@@ -135,6 +134,7 @@ import type { VillageEvent } from "@/src/village/events";
 import type { GrowthItem } from "@/src/village/growth";
 import { bandAt, lightOf } from "@/src/village/light";
 import { villageState } from "@/src/village/state";
+import { aireDepuisFenetre, dispositionIso, HAUTEUR_BARRE } from "@/src/village/tabLayout";
 import { useSettingsStore } from "@/stores/settings";
 import { useUserStore } from "@/stores/user";
 

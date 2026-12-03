@@ -1,13 +1,12 @@
 // Scene to PNG: debug layers (ids, footprints, ranks, grid, budget) and their legend.
 
-import { HAUTEUR_BARRE } from "@/components/village/iso/bulle";
-import { HAUTEUR_BANDEAU } from "@/components/village/iso/disposition";
 import { rawColors } from "@/constants/rawColors";
 import * as content from "@/content/village/generated/index.node";
 import { project, unproject } from "@/src/engine/core/projection";
 import { budget, type CostSum } from "@/src/engine/scene/budget";
 import { LAYERS } from "@/src/engine/scene/kinds";
 import type { Entity, LayerId, Rect, Scene } from "@/src/engine/scene/types";
+import { HAUTEUR_BANDEAU, HAUTEUR_BARRE } from "@/src/village/tabLayout";
 import { fillToken, type Pt, type Raster, strokeMask } from "./draw";
 import { drawText } from "./font";
 import { APP_BAND, APP_SCREEN } from "./resolve";

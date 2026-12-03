@@ -2,7 +2,6 @@
 import fs from "node:fs";
 import path from "node:path";
 import { z } from "zod";
-import { HAUTEUR_BANDEAU } from "@/components/village/iso/disposition";
 import type { VisualStage } from "@/constants/buildingStages";
 import { rawColors } from "@/constants/rawColors";
 import { groundAt } from "@/content/village/generated/ground";
@@ -35,6 +34,7 @@ import { paintedBox, selectionOf, walking } from "@/src/engine/scene/overlay";
 import { skirtGround } from "@/src/engine/scene/skirt";
 import { maxLevel } from "@/src/engine/scene/square";
 import type { BuildingId, Crest, Opening, Scene, SceneInput } from "@/src/engine/scene/types";
+import { HAUTEUR_BANDEAU } from "@/src/village/tabLayout";
 import { checkActor } from "./actors-check";
 import { type AgreeDeps, runAgree } from "./agree";
 import {

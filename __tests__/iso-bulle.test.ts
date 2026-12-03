@@ -7,7 +7,6 @@ import {
   CORPS_BATIMENT,
   coteDuPanneau,
   etatBulle,
-  HAUTEUR_BARRE,
   hauteurMaxBulle,
   hauteurMaxPanneau,
   largeurBulle,
@@ -18,6 +17,7 @@ import {
   QUEUE_BULLE,
 } from "@/components/village/iso/bulle";
 import { carteDepuisEcran, ecranDepuisCarte } from "@/components/village/iso/navigation";
+import { HAUTEUR_BARRE } from "@/src/village/tabLayout";
 
 jest.mock("@/db/client", () => ({ db: {}, schema: {}, runMigrations: jest.fn() }));
 

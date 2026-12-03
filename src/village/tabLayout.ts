@@ -4,6 +4,9 @@
 /** The drawer's strip at the foot of the page (T45): one button, the same height in both orientations. */
 export const HAUTEUR_BANDEAU = 56;
 
+/** The tab bar's height over the bottom inset, as the tabs layout sets it. */
+export const HAUTEUR_BARRE = 60;
+
 /**
  * The map's box in `w` x `h` dp, the screen's area above the tab bar: the whole page less the strip
  * that opens the drawer (T45), in portrait and in landscape alike. The list lives in the drawer.

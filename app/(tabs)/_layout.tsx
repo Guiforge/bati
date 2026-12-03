@@ -5,9 +5,9 @@ import { useTheme } from "tamagui";
 import { TabLabel } from "@/components/common/TabLabel";
 import { interceptTabPress } from "@/components/common/useTabLeaveGuard";
 import { Castle, Home, Map as MapIcon, Scroll, Sparkles } from "@/components/icons";
-import { colonneOnglets } from "@/components/village/iso/disposition";
 import { INTEGRATION } from "@/constants/isoPoc";
 import { CONTENT_MAX_WIDTH } from "@/constants/layout";
+import { colonneOnglets } from "@/src/village/tabLayout";
 
 // Flag on, the root stack leaves the content column to the tabs (colonneLibre): the bar and every
 // scene but the Village one keep it here, so only the iso map takes the whole window (L6-T21).

@@ -49,12 +49,12 @@ import type { BuildingCode } from "@/db/schema";
 import type { VillageBuilding } from "@/db/village";
 import type { VillageYearsView } from "@/db/villageYears";
 import { reportError } from "@/src/reportError";
+import { HAUTEUR_BARRE } from "@/src/village/tabLayout";
 import type { AppLanguage } from "@/stores/settings";
 import {
   cleCible,
   coteDuPanneau,
   etatBulle,
-  HAUTEUR_BARRE,
   hauteurMaxBulle,
   hauteurMaxPanneau,
   largeurBulle,

@@ -51,8 +51,6 @@ export function apresTap(ouverte: Ouverture | null, touchee: Ouverture | null): 
 
 /** Room kept between the bubble and the safe area's edge. */
 export const MARGE_BULLE = 8;
-/** The tab bar's height over the bottom inset, as the tabs layout sets it. */
-export const HAUTEUR_BARRE = 60;
 /** The tail's length, from the frame's edge to its point. */
 export const QUEUE_BULLE = 8;
 /** Half the tail's base, and the frame's radius beside it: the tail never leaves the straight edge. */

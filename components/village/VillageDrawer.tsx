@@ -4,7 +4,7 @@ import { Pressable } from "react-native";
 import { Text, XStack, YStack } from "tamagui";
 import { FormSheet } from "@/components/common/FormSheet";
 import { ChevronUp } from "@/components/icons";
-import { HAUTEUR_BANDEAU } from "@/components/village/iso/disposition";
+import { HAUTEUR_BANDEAU } from "@/src/village/tabLayout";
 
 /**
  * The foot of the iso village page (T45): one button, no badge, that opens the drawer. It says the

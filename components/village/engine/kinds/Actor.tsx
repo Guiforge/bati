@@ -350,6 +350,7 @@ export function PlanActor({
   // a slow scale about its feet on the map's clock, never a frame swap (two swapped frames read as a flicker).
   const breathes =
     actor.kind === "animal" &&
+    !actor.still &&
     (content.lifeConfig() as Readonly<Record<string, { breath?: boolean }>>)[actor.configId]
       ?.breath === true;
   const still = useContext(ReducedMotionContext);

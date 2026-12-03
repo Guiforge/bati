@@ -268,7 +268,8 @@ export function budget(
       "animalsAndBirds",
       ofKind("animal").length +
         ofKind("air").length +
-        actors.filter((a) => a.kind !== "trader").length,
+        // the still guardian a lite level keeps is not one of its animals
+        actors.filter((a) => a.kind !== "trader" && !a.still).length,
     ),
     cloudShadows: line("cloudShadows", ofKind("cloudShadow").length),
     svgCount: line("svgCount", total.svgs),

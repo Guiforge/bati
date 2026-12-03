@@ -66,6 +66,8 @@ export type WaveActor = {
   veils?: readonly (readonly [number, number])[];
   /** A silent extra (an actor with `lines: null`, G8L-27): drawn and placed, never picked, no line. */
   extra?: true;
+  /** A quality level without animals and birds (lite) keeps the guardian alone, on its first frame, with no breath. */
+  still?: true;
 };
 export type WaveInput = {
   scene: Scene;
@@ -382,7 +384,7 @@ function keptCells(input: WaveInput, prefix: string, pool: readonly Cell[], c: o
 }
 
 // Instances keep the cells the previous wave ended on, else take a seeded pick of the open cells.
-function placeSpots(w: World): void {
+function placeSpots(w: World, guardiansOnly: boolean): void {
   const { input } = w;
   const { veil } = input.scene;
   const covered = (c: Cell) => veil !== undefined && (getCell(veil, c) ?? 0) > 0;
@@ -392,7 +394,10 @@ function placeSpots(w: World): void {
   // ponytail: hen.json and hen_barn.json are hidden here, not deleted: `light: "night"` with no night painting never passes this filter, so the blockout chevrons spawn nowhere; trigger: the painted hen sheet, then restore `light: "any"` and both sheet paths (the blockout, life/blockout/hen.webp, was deleted as an orphan: `git log --diff-filter=D -- content/village/life/blockout/hen.webp`).
   const crest = input.crest ? `${input.crest.animal}.${input.crest.stage}` : "none";
   const painted = Object.entries(input.content.lifeConfig()).filter(
-    ([, c]) => onCrest(c, crest) && (c.light === "any" || (c.light === side && c.sheet[side])),
+    ([, c]) =>
+      onCrest(c, crest) &&
+      (!guardiansOnly || isGuardian(c)) &&
+      (c.light === "any" || (c.light === side && c.sheet[side])),
   );
   for (const [cfgId, c] of painted) {
     const kind = c.light === "any" ? "animal" : "air";
@@ -535,6 +540,7 @@ function lifeActors(
   const { content } = input;
   const horizonMs = content.tradeConfig().horizonMs;
   const lead = content.tradeConfig().rankLeadMs;
+  const still = !content.mapAt(input.villageLevel).quality[input.quality].animalsAndBirds;
   // An animal's loop stays on ground: the island, and water only under a bridge.
   const onIsland = islandOn(content, input.villageLevel);
   const water = content.waterConfig();
@@ -597,7 +603,8 @@ function lifeActors(
       id: p.id,
       kind,
       configId: p.configId,
-      steps: p.steps,
+      steps: still ? p.steps.map((s) => ({ ...s, frames: s.frames.slice(0, 1) })) : p.steps,
+      ...(still && { still: true as const }),
       ...(spot.offset ? { offset: spot.offset } : {}),
       segments: p.segments.map((g) => ({
         state: g.state,
@@ -699,7 +706,7 @@ export function planWave(input: WaveInput): WavePlan {
     spots: [],
     landings: new Map(),
   };
-  if (content.mapAt(level).quality[quality].animalsAndBirds) placeSpots(w);
+  placeSpots(w, !content.mapAt(level).quality[quality].animalsAndBirds);
 
   const tw = planTrades(content, {
     villageLevel: level,

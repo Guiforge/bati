@@ -1,4 +1,4 @@
-import { graineJour, type Pose, poseRepos, rareDuJour } from "./vieAnimaux";
+import { graineJour, type Pose, poseRepos, rareDuJour } from "@/components/village/animalLife";
 
 export const ROLES = [
   "smith",

@@ -2,7 +2,6 @@
 // tests hold its rules: no forbidden transition, drawn frequencies near the weights, durations in
 // their range and never repeated, determinism, a fixed rest pose, the walk the plan carries.
 import assert from "node:assert/strict";
-import { hasard, rareLe, reposDuJour } from "@/components/village/iso/marcheurs";
 import {
   type AnimalVie,
   type Comportement,
@@ -19,7 +18,8 @@ import {
   TOTAL_MS,
   tirer,
   VIES,
-} from "@/components/village/iso/vieAnimaux";
+} from "@/components/village/animalLife";
+import { hasard, rareLe, reposDuJour } from "@/components/village/iso/marcheurs";
 
 jest.mock("@/db/client", () => ({ db: {}, schema: {}, runMigrations: jest.fn() }));
 

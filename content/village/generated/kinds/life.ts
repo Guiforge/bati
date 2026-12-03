@@ -30,7 +30,7 @@ export const config = {
       },
       {
         duration: [9000, 12000],
-        frames: [0, 1],
+        frames: [0, 0, 1, 1],
         id: "visit",
         next: ["perched"],
         opens: false,
@@ -362,7 +362,7 @@ export const config = {
       },
       {
         duration: [9000, 12000],
-        frames: [0],
+        frames: [0, 1, 2, 3],
         id: "visit",
         next: ["perched"],
         opens: false,
@@ -387,8 +387,8 @@ export const config = {
     sheet: {
       anchor: [254, 214],
       day: "assets/images/village/iso/creatures/bird_flock.webp",
-      fps: 8,
-      frames: 1,
+      fps: 7,
+      frames: 4,
       id: "bird_flock",
       night: "assets/images/village/iso/creatures/bird_flock.nuit.webp",
       production: false,

@@ -32,7 +32,7 @@ export { staticOrder } from "./order";
 export { roadsAt } from "./roads";
 export { shadowsOf } from "./shadows";
 export { skirtsConfig } from "./skirts";
-export const imageFingerprint = "efe21f3400834a64";
+export const imageFingerprint = "7fb912b5e0ee3850";
 const actorSheets = {
   acolyte: {
     asleep: {
@@ -5568,19 +5568,19 @@ const animalSheets = {
   },
   flock: {
     anchor: [254, 214],
-    columns: 1,
+    columns: 4,
     day: {
       h: 230,
       src: require("../../../assets/images/village/iso/creatures/bird_flock.webp"),
-      w: 460,
+      w: 1840,
     },
-    fps: 8,
+    fps: 7,
     frame: [460, 230],
-    frames: 1,
+    frames: 4,
     night: {
       h: 230,
       src: require("../../../assets/images/village/iso/creatures/bird_flock.nuit.webp"),
-      w: 460,
+      w: 1840,
     },
     rows: 1,
   },

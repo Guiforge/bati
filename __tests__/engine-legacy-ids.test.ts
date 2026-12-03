@@ -1,8 +1,7 @@
 /** @jest-environment node */
-// The old-to-new id table of the port (SPEC.md § Ids): every legacy key of the demo map, one to one,
-// to an id of the grammar that names content which exists today.
+// The old-to-new id table of the port (SPEC.md § Ids), frozen since the demo map's deletion: every
+// legacy key, one to one, to an id of the grammar that names content which exists today.
 import fs from "node:fs";
-import { EMPRISES_CARTE } from "@/components/village/iso/carteDemo";
 import { parseEntityId } from "@/src/engine/scene/ids";
 import { run } from "@/tools/engine/run";
 import { validateContent } from "@/tools/engine/validate";
@@ -71,23 +70,21 @@ function names(id: string): boolean {
   }
 }
 
+/** The wall stretches' corners, as the legacy map (carteDemo.ts EMPRISES_CARTE) had them when it was deleted. */
+const PAN_CORNERS: Record<string, Cell> = {
+  "pan:0": [3, 16],
+  "pan:1": [13, 16],
+  "pan:2": [17, 12],
+};
+
 /** The cell the port reads for a legacy key: the one in a cell key, the corner of a wall stretch. */
 function legacyCell(key: string): Cell | undefined {
   const m = /^[a-z]+:(-?\d+),(-?\d+)$/.exec(key);
   if (m) return [Number(m[1]), Number(m[2])];
-  return key.startsWith("pan:") ? EMPRISES_CARTE[key]?.coin : undefined;
+  return PAN_CORNERS[key];
 }
 
 describe("legacy-ids.json", () => {
-  test("its keys are exactly the legacy keys: the demo map's, then h0 to h11", () => {
-    const legacy = [
-      ...Object.keys(EMPRISES_CARTE),
-      ...Array.from({ length: SLOTS }, (_, i) => `h${i}`),
-    ].sort();
-    expect(Object.keys(table()).sort()).toEqual(legacy);
-    expect(SLOTS).toBe(12);
-  });
-
   test("the table is one to one", () => {
     const values = Object.values(table());
     expect(new Set(values).size).toBe(values.length);

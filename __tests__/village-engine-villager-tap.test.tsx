@@ -25,7 +25,7 @@ import {
   villageRuntime,
 } from "@/components/village/engine/runtime/villageRuntime";
 import { QUEUE_BULLE } from "@/components/village/iso/bulle";
-import { indiceReplique } from "@/components/village/iso/habitants";
+import { indiceReplique } from "@/components/village/iso/marcheurs";
 import { VillageScene } from "@/components/village/VillageScene";
 import * as crestDb from "@/db/crest";
 import * as feedDb from "@/db/milestoneFeed";

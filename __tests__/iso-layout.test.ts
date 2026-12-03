@@ -22,7 +22,6 @@ import {
 } from "@/components/village/iso/isoLayout";
 import { batiments } from "@/components/village/iso/isoSpec";
 import { enveloppe, hauteurs, type Point, zoneOmbre } from "@/components/village/iso/ombres";
-import { pansMontres } from "@/components/village/iso/rempart";
 import spec from "@/constants/isoSpec.json";
 import ambiancesJson from "@/content/village/map/ambiances.json";
 import layout from "@/content/village/map/layout.json";
@@ -538,15 +537,6 @@ describe("layout.json, the master grid (L0-T03)", () => {
     ]);
     expect(rempart.filter((c) => !voisins(c).some((n) => ligne.has(cle(n))))).toEqual([]);
     expect(new Set(rempart.map(cle)).size).toBe(rempart.length);
-  });
-
-  test("a wall section is shown only when its cell is: its tier never comes before the ground", () => {
-    for (const t of TIERS) {
-      const visible = ileVisible(t, buildingCodes);
-      const montres = pansMontres(visible, buildingCodes);
-      expect([t, montres.filter((c) => !vu(visible, c))]).toEqual([t, []]);
-      expect([t, pansMontres(visible, ["campfire"])]).toEqual([t, []]);
-    }
   });
 
   // Iteration 3 (Guillaume: "the observatory is a bit too hidden"): nothing taller stands in front

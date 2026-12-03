@@ -10,8 +10,6 @@
     "scripts/atelier/web/*.{ts,tsx}",
     "content/village/generated/index.node.ts",
     "content/village/generated/index.app.ts",
-    "scripts/growth/masses.ts",
-    "scripts/layout/chemins.ts",
     "tools/engine/bake-ground-worker.ts"
   ],
   "project": [

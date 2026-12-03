@@ -2,22 +2,7 @@
 // tests hold its rules: no forbidden transition, drawn frequencies near the weights, durations in
 // their range and never repeated, determinism, a fixed rest pose, the walk the plan carries.
 import assert from "node:assert/strict";
-import {
-  ANIMAUX,
-  EMPRISES_ORDRE,
-  elementsMontes,
-  etatCarte,
-  stadeDemo,
-} from "@/components/village/iso/carteDemo";
-import {
-  type Carte,
-  hasard,
-  planifierAnimaux,
-  planifierVague,
-  rareLe,
-  reposDuJour,
-  viesSansMarche,
-} from "@/components/village/iso/marcheurs";
+import { hasard, rareLe, reposDuJour } from "@/components/village/iso/marcheurs";
 import {
   type AnimalVie,
   type Comportement,
@@ -181,57 +166,5 @@ describe("the poses", () => {
       expect(reposDuJour(JOUR, nom)).toBe(p);
     }
     expect(poseRepos("inconnu", 0.5)).toBe(0);
-  });
-});
-
-describe("in the wave plan", () => {
-  const { visible, montres } = etatCarte(12, true);
-  const m = elementsMontes(visible, montres, (code) => stadeDemo(code, 12));
-  const carte: Carte = {
-    visible,
-    montres,
-    obstacles: ANIMAUX.map((a) => a.piece.case),
-    occupees: [...m.figurines].map((f) => f.case),
-    vues: m.indices.flatMap((i) => EMPRISES_ORDRE[i] ?? []),
-    animaux: [...m.animaux].map((a) => ({ nom: a.nom, cellule: a.piece.case })),
-  };
-  const vagues = Array.from({ length: 80 }, (_, n) => n + 1).map((n) => {
-    const vague = planifierVague(carte, {}, JOUR, n);
-    const marche = planifierAnimaux(carte, vague, JOUR, n);
-    return { n, marche, tous: [...marche, ...viesSansMarche(carte, marche, JOUR, n)] };
-  });
-
-  test("every animal has a life in every wave, and at most two really move at once", () => {
-    for (const { marche, tous } of vagues) {
-      expect(tous.map((b) => b.nom).sort()).toEqual(carte.animaux?.map((a) => a.nom).sort());
-      for (const b of tous) expect(b.vie.length).toBeGreaterThan(0);
-      for (let t = 0; t < TOTAL_MS; t += 100)
-        expect(
-          marche.filter((b) => b.vie.some((e) => e.marche && t >= e.t0 && t < e.t0 + e.duree))
-            .length,
-        ).toBeLessThanOrEqual(2);
-    }
-  });
-
-  test("the walk's segments follow the plan's walking step", () => {
-    for (const { marche } of vagues)
-      for (const b of marche) {
-        const e = b.vie.find((x) => x.marche);
-        assert(e);
-        const [attente, aller, arret, retour] = b.segments;
-        expect(attente?.duree).toBe(e.t0);
-        expect((retour?.t0 ?? 0) + (retour?.duree ?? 0)).toBeCloseTo(e.t0 + e.duree, 6);
-        expect(aller?.etat).toBe("marcher");
-        expect(arret?.duree).toBeGreaterThan(1000);
-      }
-  });
-
-  test("two animals walk at different speeds, within 10 percent", () => {
-    const pas = vagues.flatMap((v) => v.marche.map((b) => b.segments[1]?.duree ?? 0));
-    expect(new Set(pas.map((d) => Math.round(d))).size).toBeGreaterThan(20);
-    for (const d of pas) {
-      expect(d).toBeGreaterThanOrEqual(1000 / (0.75 * 1.1) - 1e-6);
-      expect(d).toBeLessThanOrEqual(1000 / (0.75 * 0.9) + 1e-6);
-    }
   });
 });

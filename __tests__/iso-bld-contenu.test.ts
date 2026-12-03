@@ -37,12 +37,7 @@ describe.each(buildingCodes)("%s", (code) => {
     expect(new Set(tailles.map((t) => t.join("x"))).size).toBe(1);
   });
 
-  test("every sprite the data names is in the elements; nobody is painted", () => {
-    const noms = [
-      ...(data.teasers ?? []).map((t) => t.sprite),
-      ...data.gag.beats.map((b) => b.sprite),
-    ];
-    for (const n of noms) expect(peint.elements[n ?? ""]).toBeDefined();
+  test("nobody is painted", () => {
     expect(data.guardian).toBeUndefined();
   });
 

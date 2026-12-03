@@ -1,18 +1,11 @@
 // The positions of the 21 painted buildings (content/village/buildings/<code>/hand.json): what a pass over the paintings fixes.
-// The dp scale: a 2 x 2 building is a 768 px diamond on its canvas and 96 to 192 dp on screen (PROMPT.md section 7), so at the
-// farthest zoom 1 dp is 8 canvas px. A gag must keep 10 dp and a teaser 16 dp there.
 
 import { PEINTURES } from "@/components/village/iso/peints";
 import type { BuildingCode } from "@/db/schema";
 
-const PX_PAR_DP = 768 / 96;
-const GAG_MIN_PX = 10 * PX_PAR_DP;
-const TEASER_MIN_PX = 16 * PX_PAR_DP;
-
 type Point = readonly [number, number];
 type Sprites = {
   stades: Record<string, { jour: { size: Point; anchor: Point; ailes?: { pivot: Point } } }>;
-  elements: Record<string, { size: Point }>;
 };
 
 const TOUS: readonly BuildingCode[] = [
@@ -74,34 +67,6 @@ describe.each(TOUS)("%s: positions", (code) => {
   const ax = rough?.anchor[0] ?? 0;
   const ay = H - 64;
   const dedans = (x: number, y: number) => x >= 0 && x <= W && y >= 0 && y <= H;
-
-  test("the gag stands in the canvas, at or above the ground line, at 10 dp at least", () => {
-    expect(data.gag.slot).not.toBeNull();
-    for (const b of data.gag.beats) {
-      const e = sprites.elements[b.sprite ?? ""];
-      expect(e).toBeDefined();
-      const [w, h] = e?.size ?? [0, 0];
-      expect(Math.max(w, h)).toBeGreaterThanOrEqual(GAG_MIN_PX);
-      const [x, y] = b.at ?? data.gag.slot ?? [0, 0];
-      expect(dedans(x - w / 2, y - h)).toBe(true);
-      expect(dedans(x + w / 2, y)).toBe(true);
-      expect(y).toBeLessThanOrEqual(ay + 8);
-    }
-  });
-
-  test("the teaser stands in the canvas, at 16 dp at least", () => {
-    for (const t of data.teasers ?? []) {
-      const e = sprites.elements[t.sprite ?? ""];
-      expect(e).toBeDefined();
-      const [w, h] = e?.size ?? [0, 0];
-      expect(Math.max(w, h)).toBeGreaterThanOrEqual(TEASER_MIN_PX);
-      const x = ax + t.anchorOffset[0];
-      const y = ay + t.anchorOffset[1];
-      expect(dedans(x - w / 2, y - h)).toBe(true);
-      expect(dedans(x + w / 2, y)).toBe(true);
-      expect(y).toBeLessThanOrEqual(ay + 8);
-    }
-  });
 
   test("lights and anchors sit on the canvas, and none is the old fallback fire above the anchor", () => {
     for (const p of [...data.lights, ...(data.ancres ?? [])])

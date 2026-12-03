@@ -188,44 +188,6 @@ function paire(p: readonly number[], ou: string): Case {
  */
 export const rempart: readonly Case[] = layout.rampart.map((p, i) => paire(p, `rampart[${i}]`));
 
-/**
- * The wall's stretches: straight runs of `rempart`, the rows' first (the south wall, cut by its
- * gate), then the columns' of what is left (the east wall, cut by the watchtower and the
- * gatehouse), each back to front. The map draws a stretch as one element of its depth order.
- */
-export const troncons: readonly (readonly Case[])[] = (() => {
-  const restants = new Set(rempart.map(cle));
-  const tri = [...rempart].sort((a, b) => a[1] - b[1] || a[0] - b[0]);
-  const runs: Case[][] = [];
-  /** The run of sections left from `c` on, one step (dx, dy) at a time. */
-  const suivre = (c: Case, dx: number, dy: number) => {
-    const run: Case[] = [c];
-    for (let n: Case = [c[0] + dx, c[1] + dy]; restants.has(cle(n)); n = [n[0] + dx, n[1] + dy])
-      run.push(n);
-    return run;
-  };
-  for (const [dx, dy, min] of [
-    [1, 0, 2],
-    [0, 1, 1],
-  ] as const)
-    for (const c of tri) {
-      if (!restants.has(cle(c)) || restants.has(cle([c[0] - dx, c[1] - dy]))) continue;
-      const run = suivre(c, dx, dy);
-      if (run.length < min) continue;
-      for (const r of run) restants.delete(cle(r));
-      runs.push(run);
-    }
-  return runs;
-})();
-
-/** The plan's fields (layout.json `fields`): the corner cell and the size in cells. */
-export const champsDuPlan: readonly { coin: Case; taille: readonly [number, number] }[] =
-  layout.fields.map((r, i) => {
-    const [gx = -1, gy = -1, w = 0, h = 0] = r;
-    if (r.length !== 4 || w < 1 || h < 1) throw new Error(`layout.json fields[${i}]`);
-    return { coin: paire([gx, gy], `fields[${i}]`), taille: [w, h] as const };
-  });
-
 /** How far around an early building the ground comes with it: its widest shadow is under 2 cells. */
 const MARGE_EN_AVANCE = layout.island.aheadMargin;
 

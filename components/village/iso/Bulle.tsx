@@ -63,10 +63,10 @@ import {
   QUEUE_BULLE,
 } from "./bulle";
 import { useMouvementReduit } from "./fige";
-import { indiceReplique, MOMENT_REPLIQUE } from "./habitants";
 import { LueurDouce } from "./LueurDouce";
 import { Marteau } from "./Marteau";
 import type { Role } from "./marcheurs";
+import { indiceReplique, MOMENT_REPLIQUE } from "./marcheurs";
 
 const OUVERTURE_MS = 150;
 const ECHELLE_DEPART = 0.96;

@@ -19,16 +19,6 @@ export function derriere(a: Emprise, b: Emprise): boolean {
   return (avantX || avantY) && !(apresX || apresY);
 }
 
-/** Whether `a` and `b` share at least one cell. */
-export function chevauche(a: Emprise, b: Emprise): boolean {
-  return (
-    a.coin[0] < b.coin[0] + b.emprise[0] &&
-    b.coin[0] < a.coin[0] + a.emprise[0] &&
-    a.coin[1] < b.coin[1] + b.emprise[1] &&
-    b.coin[1] < a.coin[1] + a.emprise[1]
-  );
-}
-
 /**
  * The "lies behind" edges, counted once (n^2): the lisiere brings the scene to a few hundred
  * objects, and re-scanning the remaining ones at every step was n^3.

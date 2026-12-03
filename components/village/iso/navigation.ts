@@ -1,9 +1,10 @@
 // Pure bounds of the iso map's camera (pan, pinch, double-tap). Worklets: the gestures call them
 // on the UI thread, so they close over nothing but their arguments.
 
-import type { Vue } from "./carteDemo";
+/** The camera: zoom and the map point at the view's centre, in dp. */
+export type Vue = { zoom: number; x: number; y: number };
 
-/** The island's box in dp at zoom 1; `ileCentree` makes it relative to the map's centre. */
+/** The island's box in dp at zoom 1, relative to the map's centre. */
 export type Ile = { x0: number; x1: number; y0: number; y1: number };
 
 export type Limites = {
@@ -20,40 +21,9 @@ export type Limites = {
  * The share of the area the island always keeps in view (L6-T17): its edge may be dragged until a
  * half of the area, or all of the island when it is narrower, is left, so the forest beyond its rim
  * can be looked at. The rim goes `1 - PART_ILE` of the way across: 50 % (was 75 %: a frame of bare
- * world, audit of 31/10). monde.ts `etendue` reads the same constant to size what is painted.
+ * world, audit of 31/10).
  */
 export const PART_ILE = 0.5;
-
-/**
- * The box the pan bounds keep in view: the middle half of the island's box (a quarter of its width
- * and height inset on each side). The island is a diamond, not its box: a corner of the box holds
- * no land, so bounds on the whole box let the frame rest on bare forest (qa-audit1, 31/10). Any
- * point of the middle half of a diamond is on it, so keeping part of this box in view keeps land.
- */
-export function ileJouable(ile: Ile): Ile {
-  const [dx, dy] = [(ile.x1 - ile.x0) / 4, (ile.y1 - ile.y0) / 4];
-  return { x0: ile.x0 + dx, x1: ile.x1 - dx, y0: ile.y0 + dy, y1: ile.y1 - dy };
-}
-
-/**
- * The camera's limits, the one place they are made (useCameraIso and the tests call it): the
- * island's box `ile` (map dp, from its top left), the map's size, the area `w` x `h`, the game's zoom
- * floor `zoom.min` (never above `zoom.cadre`, the framing, so the whole island can always be seen).
- */
-export function limitesDe(
-  ile: Ile,
-  carte: { largeur: number; hauteur: number },
-  aire: { w: number; h: number },
-  zoom: { min: number; max: number; cadre: number },
-): Limites {
-  return {
-    ile: ileJouable(ileCentree(ile, carte.largeur, carte.hauteur)),
-    w: aire.w,
-    h: aire.h,
-    zmin: Math.min(zoom.min, zoom.cadre),
-    zmax: zoom.max,
-  };
-}
 
 /** Shifts for which the island, scaled by `zoom`, keeps `PART_ILE` of the area (or all of itself) in view. */
 function axe(lo: number, hi: number, zoom: number, taille: number): [number, number] {
@@ -79,16 +49,6 @@ export function ramener(v: Vue, l: Limites): Vue {
     zoom,
     x: Math.min(b.xMax, Math.max(b.xMin, v.x)),
     y: Math.min(b.yMax, Math.max(b.yMin, v.y)),
-  };
-}
-
-/** An island box moved to be relative to a map of `largeur` x `hauteur` dp. */
-export function ileCentree(ile: Ile, largeur: number, hauteur: number): Ile {
-  return {
-    x0: ile.x0 - largeur / 2,
-    x1: ile.x1 - largeur / 2,
-    y0: ile.y0 - hauteur / 2,
-    y1: ile.y1 - hauteur / 2,
   };
 }
 

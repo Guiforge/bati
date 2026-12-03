@@ -14,7 +14,7 @@ import {
   buildingCodes,
   buildingDefinitions,
 } from "@/db/schema";
-import type { Masque } from "./tapBatiment";
+import type { Masque } from "./masque";
 
 export type Ambiance = "nuit" | "jour";
 /** `defautNuit` is `defaut` with the vector ground's night tokens (rawColors `<token>Nuit`): the tiles take it by night. */
@@ -437,9 +437,6 @@ export const biomes: Record<Biome, BiomeSpec> = {
     },
   },
 };
-
-/** The painted images that carry the building's shadow on their socle already (isoSpec.json `socle`). */
-export const DEJA_PEINTE: ReadonlySet<string> = new Set(raw.socle.dejaPeinte);
 
 export const NOMS_ACCROCHE = liste<NomAccroche>(
   ["faite", "porte", "cheminee", "avantToits"],

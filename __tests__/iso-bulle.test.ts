@@ -17,14 +17,7 @@ import {
   prendreOuverture,
   QUEUE_BULLE,
 } from "@/components/village/iso/bulle";
-import { HAUTEUR, LARGEUR } from "@/components/village/iso/carteDemo";
 import { carteDepuisEcran, ecranDepuisCarte } from "@/components/village/iso/navigation";
-import {
-  ancreBatiment,
-  type Cible,
-  hautMasque,
-  type Masque,
-} from "@/components/village/iso/tapBatiment";
 
 jest.mock("@/db/client", () => ({ db: {}, schema: {}, runMigrations: jest.fn() }));
 
@@ -226,29 +219,10 @@ describe("apresTap", () => {
 });
 
 describe("where the tail aims", () => {
-  // 8 x 4 cells of 2 px; set: row 1 cols 2..5, row 2 cols 1..6.
-  const masque: Masque = { pas: 2, w: 8, h: 4, bits: "003C7E00" };
-
-  it("the top centre of the mask's box, in sprite px", () => {
-    expect(hautMasque(masque)).toEqual([8, 2]);
-    expect(hautMasque({ pas: 2, w: 8, h: 4, bits: "00000000" })).toEqual([8, 0]);
-  });
-
-  it("scaled onto the sprite's rectangle on the map", () => {
-    const cible: Cible = {
-      code: "forge",
-      rect: { x: 100, y: 50, w: 32, h: 16 },
-      taille: [16, 8],
-      masque,
-    };
-    expect(ancreBatiment("forge", [cible])).toEqual([116, 54]);
-    expect(ancreBatiment("well", [cible])).toBeNull();
-  });
-
   it("projects back to the area exactly where a tap there reads it", () => {
     const v = { zoom: 1.7, x: -40, y: 25 };
     const aire = { w: 390, h: 500 };
-    const carte = { largeur: LARGEUR, hauteur: HAUTEUR };
+    const carte = { largeur: 2400, hauteur: 1200 };
     const p: [number, number] = [612, 431];
     const [x, y] = ecranDepuisCarte(p, v, aire, carte);
     const retour = carteDepuisEcran([x, y], v, aire, carte);

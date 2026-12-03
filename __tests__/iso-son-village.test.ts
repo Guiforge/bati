@@ -1,5 +1,4 @@
 // T32: the village's volume rule and when it is silent. Pure.
-import { centreBatiment, ecranXY, HAUTEUR, LARGEUR } from "@/components/village/iso/carteDemo";
 import {
   fondDe,
   niveauxVillage,
@@ -11,8 +10,11 @@ import {
 } from "@/components/village/iso/sonVillage";
 
 const aire = { w: 400, h: 600 };
+// A map and a building centre on it, in dp; the rule reads only these numbers.
+const LARGEUR = 2400;
+const HAUTEUR = 1200;
+const centre: [number, number] = [900, 500];
 const carte = { largeur: LARGEUR, hauteur: HAUTEUR };
-const centre = ecranXY(centreBatiment("forge"));
 // A view with the building's centre in the middle of the area, at a zoom.
 const surLeBatiment = (zoom: number) => ({
   zoom,

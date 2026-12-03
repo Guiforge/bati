@@ -1,12 +1,11 @@
 // The painted buildings of the buildings track: the sprites of every stage (legendary and mythic
-// included), the elements (teasers, gag beats) and the engine's data, one entry per building, built from
+// included) and the engine's data, one entry per building, built from
 // content/village/buildings/<id>/masks.json and the generated index (building.json parsed, hand.json over the export's points). A building whose flag (constants/isoPoc.ts BLD_PEINTS) is off is not
 // listed here, so every reader sees the map of today.
 
 import { art, buildingOf } from "@/components/village/engine/content";
 import type { BuildingData } from "@/components/village/iso/buildingData";
 import { donneesDepuisContenu } from "@/components/village/iso/donneesContenu";
-import { ELEMENTS_PEINTS } from "@/components/village/iso/elementsPeints";
 import type { VisualStage } from "@/constants/buildingStages";
 import { BLD_PEINTS } from "@/constants/isoPoc";
 import archery_rangeMasks from "@/content/village/buildings/archery_range/masks.json";
@@ -32,16 +31,10 @@ import windmillMasks from "@/content/village/buildings/windmill/masks.json";
 import wizard_towerMasks from "@/content/village/buildings/wizard_tower/masks.json";
 import { type BuildingCode, buildingCodes } from "@/db/schema";
 import type { Ambiance, SpriteIso } from "./isoSpec";
-import type { Masque } from "./tapBatiment";
+import type { Masque } from "./masque";
 
 export type PeintBld = {
   stades: Readonly<Partial<Record<VisualStage, Record<Ambiance, SpriteIso>>>>;
-  /** By the data's sprite path (`elements/teaser_r2`): the image by light and its size, canvas px. */
-  elements: Readonly<
-    Record<string, { jour: number; nuit: number; size: readonly [w: number, h: number] }>
-  >;
-  /** A windmill's sail sheet by stage (anchor on the hub): the sprite's `ailes` pivot says where it turns. */
-  ailes?: Readonly<Partial<Record<VisualStage, Record<Ambiance, SpriteIso>>>>;
   donnees: BuildingData;
 };
 
@@ -106,7 +99,6 @@ const peintDeCode = (code: BuildingCode): PeintBld => {
   }
   return {
     stades,
-    ...ELEMENTS_PEINTS[code],
     donnees: donneesDepuisContenu(BATIMENTS[code], hand, masks),
   };
 };

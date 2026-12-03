@@ -171,7 +171,7 @@ export interface BuildingData {
   lights: readonly LightAnchor[];
   /** Pennant (solid) to glowing crest (mythic) share one position. Null until fixed. */
   clanMark: Point | null;
-  /** The buildings engine's extra layers (components/village/iso/batiment.ts); absent means none. */
+  /** The buildings engine's extra layers (components/village/buildingState.ts); absent means none. */
   teasers?: readonly Teaser[];
   /** The night-only object, as a list: the last entry whose rank is reached stands. */
   nightSprites?: readonly NightSprite[];

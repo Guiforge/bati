@@ -1937,7 +1937,7 @@
     },
     {
       "name": "@legendapp/list",
-      "version": "3.7.3",
+      "version": "3.9.2",
       "license": "MIT",
       "notices": [{ "copyright": ["Copyright (c) 2022 Moo.do LLC"], "text": 4 }]
     },
@@ -1963,7 +1963,7 @@
     },
     {
       "name": "@maplibre/maplibre-react-native",
-      "version": "11.5.1",
+      "version": "11.5.2",
       "license": "MIT",
       "notices": [
         {
@@ -2978,7 +2978,7 @@
     },
     {
       "name": "@testing-library/react-native",
-      "version": "14.1.0",
+      "version": "14.1.1",
       "license": "MIT",
       "notices": [{ "copyright": ["Copyright (c) 2018 Callstack and Rally Health"], "text": 4 }]
     },
@@ -3134,7 +3134,7 @@
     },
     {
       "name": "@types/react",
-      "version": "19.3.0",
+      "version": "19.3.3",
       "license": "MIT",
       "notices": [{ "copyright": ["Copyright (c) Microsoft Corporation."], "text": 25 }]
     },
@@ -4970,7 +4970,7 @@
     },
     {
       "name": "i18next",
-      "version": "27.2.2",
+      "version": "27.2.10",
       "license": "MIT",
       "notices": [{ "copyright": ["Copyright (c) 2011-present i18next"], "text": 2 }]
     },

@@ -15,7 +15,7 @@ import type { Entity, SlotPart } from "@/src/engine/scene/types";
 import { reportError } from "@/src/reportError";
 import { useLoadReport } from "../dev/loads";
 import { probeOn } from "../runtime/villageRuntime";
-import { paintedPart, RestLevelContext, type Source, useDecodeLevel } from "./art";
+import { paintedPart, type Source, useDecodeLevel } from "./art";
 import { DoorsContext } from "./doors";
 import { softShadow } from "./gradShadow";
 import type { EntityViewProps } from "./index";
@@ -33,6 +33,7 @@ export function PartImage({
   /** The first-frame gate's key, unique in the map when several parts share a testID (two `front` parts). */
   loadKey?: string;
   source: Source;
+  /** The level the source is decoded at (useDecodeLevel, far-aware), not the rest level: a host leaving the far set reloads only if it changes. */
   level: number;
   /** The image's own layout, when it is not the whole host (a sheet laid out by frames). */
   box?: ImageStyle;
@@ -155,7 +156,6 @@ export function EntityView({
   /** G8L-53: a building's host is animated (its tap pop); undefined keeps a plain View. Pass it on every render, not on some, or the host remounts. `filter`: the host's (a ready building's brightness, G8L-61's lifted rim). */
   pop?: { style: ReturnType<typeof useAnimatedStyle> | undefined; filter?: string };
 }) {
-  const level = useContext(RestLevelContext);
   const decode = useDecodeLevel(entity.id);
   const doors = useContext(DoorsContext);
   const { x, y, w, h } = finitePose(entity, "EntityView");
@@ -168,7 +168,7 @@ export function EntityView({
       <PartImage
         testID={`${entity.id}/body`}
         source={painted.source}
-        level={level}
+        level={decode}
         box={{
           position: "absolute",
           left: x,
@@ -215,7 +215,7 @@ export function EntityView({
             testID={`${entity.id}/${s.part}`}
             loadKey={`${entity.id}/${own}`}
             source={painted.source}
-            level={level}
+            level={decode}
             box={painted.box}
           />
         );
@@ -231,7 +231,7 @@ export function EntityView({
                   testID={`${entity.id}/${s.part}`}
                   loadKey={`${entity.id}/${s.part}`}
                   source={painted.source}
-                  level={level}
+                  level={decode}
                   box={painted.box}
                 />
               </Sails>

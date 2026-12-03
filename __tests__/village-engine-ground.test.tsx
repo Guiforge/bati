@@ -136,8 +136,8 @@ describe("Ground and World layers", () => {
         expect(sourceOf(h)).toEqual({ uri: uriOf(t.source), width: want.w, height: want.h });
         expect(sourceOf(h).uri.endsWith(`/${t.key}`)).toBe(true);
         expect(h.props.contentFit).toBe("contain");
-        // the reload contract: expo-image hands native the variables as strings
-        expect(h.props.svgVariables).toEqual({ "--detail": String(REST) });
+        // the reload contract: expo-image hands native the variables as strings, at the decoded level so a host leaving the far set reloads
+        expect(h.props.svgVariables).toEqual({ "--detail": String(far ? 1 : REST) });
         const style = StyleSheet.flatten(h.props.style) as Record<string, unknown>;
         expect(style).toMatchObject({
           position: "absolute",

@@ -1,4 +1,4 @@
-import { type ReactNode, useContext } from "react";
+import type { ReactNode } from "react";
 import { StyleSheet } from "react-native";
 import Animated, { type SharedValue, useAnimatedStyle } from "react-native-reanimated";
 import Svg, { Defs, Ellipse, RadialGradient, Stop } from "react-native-svg";
@@ -16,7 +16,7 @@ import {
   scaleAt,
 } from "../runtime/moment";
 import { flare } from "../runtime/pulse";
-import { paintedPart, RestLevelContext, useDecodeLevel } from "./art";
+import { paintedPart, useDecodeLevel } from "./art";
 import { softShadow } from "./gradShadow";
 import { MapImage as Image } from "./MapImage";
 
@@ -147,7 +147,6 @@ export function MomentInk({
   /** The slot before the growth: a rank inks only the parts it adds or changes. */
   before: readonly SlotPart[];
 }) {
-  const level = useContext(RestLevelContext);
   const decode = useDecodeLevel(entity.id);
   const ink = useAnimatedStyle(() => {
     const now = t.get();
@@ -174,7 +173,7 @@ export function MomentInk({
             // biome-ignore lint/suspicious/noArrayIndexKey: parts may share a name, the slot is fixed for the entity
             key={i}
             source={painted.source}
-            svgVariables={{ "--detail": level }}
+            svgVariables={{ "--detail": decode }}
             contentFit="contain"
             transition={0}
             tintColor={rawColors.isoInk}

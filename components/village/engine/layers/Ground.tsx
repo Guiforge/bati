@@ -1,4 +1,3 @@
-import { useContext } from "react";
 import { PixelRatio } from "react-native";
 import Svg, { ClipPath, Defs, G, Path } from "react-native-svg";
 import type { Rect } from "@/src/engine/core/projection";
@@ -9,7 +8,7 @@ import type { Entity, Scene, SceneInput } from "@/src/engine/scene/types";
 import { reportError } from "@/src/reportError";
 import { colourOf } from "../colour";
 import { groundRasterAt, mapMeta, shadowsOf } from "../content";
-import { openDecodeCap, RestLevelContext, uriOf, useDecodeLevel } from "../kinds/art";
+import { openDecodeCap, uriOf, useDecodeLevel } from "../kinds/art";
 import { MapImage as Image } from "../kinds/MapImage";
 import { Skirt } from "../kinds/Skirt";
 import { useHeldEntities } from "../runtime/useHeldEntities";
@@ -39,7 +38,6 @@ function TileImage({
   tile: { source: number; size: readonly [number, number] };
   onTile?: (id: string) => void;
 }) {
-  const rest = useContext(RestLevelContext);
   const decode = useDecodeLevel(entity.id);
   const { x, y, w, h } = bled(entity.pose);
   const size = decodeSize(
@@ -54,7 +52,7 @@ function TileImage({
       testID={entity.id}
       source={{ uri: uriOf(tile.source), width: size.w, height: size.h }}
       contentFit="contain"
-      svgVariables={{ "--detail": rest }}
+      svgVariables={{ "--detail": decode }}
       transition={0}
       style={{ position: "absolute", left: x, top: y, width: w, height: h }}
       onLoad={() => onTile?.(entity.id)}

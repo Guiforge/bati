@@ -92,7 +92,7 @@ describe("terrain hosts in the app", () => {
         expect(src?.uri).toBeTruthy();
         expect(src).toEqual({ uri: uriOf(art.src), width: want.w, height: want.h });
         expect(h.props.contentFit).toBe("cover");
-        expect(h.props.svgVariables).toEqual({ "--detail": String(REST) });
+        expect(h.props.svgVariables).toEqual({ "--detail": String(levelOf(scene, p.id)) });
         const style = StyleSheet.flatten(h.props.style) as Record<string, unknown>;
         expect(style).toMatchObject({ position: "absolute", ...p.pose });
       });

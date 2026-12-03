@@ -39,12 +39,13 @@ export function World({ input, cover }: { input: SceneInput; cover: Rect }) {
       {worldLayer(input, content).map((e) => {
         const art = table[e.slot[0]?.visual ?? ""]?.[light];
         if (!art) return null;
+        const decode = far?.has(e.id) ? 1 : rest;
         const size = decodeSize(
           e.pose,
           { w: art.w, h: art.h },
           PixelRatio.get(),
           openDecodeCap(),
-          (content.mapMeta.zoom.decode[far?.has(e.id) ? 1 : rest] ?? 1) *
+          (content.mapMeta.zoom.decode[decode] ?? 1) *
             worldScale(e.slot[0]?.visual ?? "", light, content.mapMeta.zoom.worldDecode),
         );
         return (
@@ -53,7 +54,7 @@ export function World({ input, cover }: { input: SceneInput; cover: Rect }) {
             testID={e.id}
             source={{ uri: uriOf(art.src), width: size.w, height: size.h }}
             contentFit="cover"
-            svgVariables={{ "--detail": rest }}
+            svgVariables={{ "--detail": decode }}
             transition={0}
             style={{
               position: "absolute",

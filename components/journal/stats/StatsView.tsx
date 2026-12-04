@@ -407,7 +407,6 @@ export function FlameBlock({ stats }: { stats: JournalStats }) {
           // and a formatted "1,822" is not one, so the figure has to arrive beside it.
           count: flame.best,
           days: number(language, flame.best),
-          date: shortDate(language, flame.bestEndedOn, now),
         })
       : "";
   // Short of the quota, the note says how many are missing: "2 keep it lit" beside "0 days lit"

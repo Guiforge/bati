@@ -135,5 +135,9 @@ describe("bossVictoryLine", () => {
       bossVictoryLine({ imagePath: "assets/images/bosses/iron_golem.jpg", bossName: "Gus" }, "fr"),
     ).toBeUndefined();
     expect(bossVictoryLine({ imagePath: "assets/other.jpg" }, "fr")).toBeUndefined();
+    // A rematch is titled with the legendary name, which the base boss's line does not use.
+    expect(
+      bossVictoryLine({ imagePath: "assets/images/bosses/iron_golem.jpg", tier: 1 }, "fr"),
+    ).toBeUndefined();
   });
 });

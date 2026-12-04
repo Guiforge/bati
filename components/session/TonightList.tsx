@@ -120,9 +120,16 @@ function bossBody(
  * The oath's reinforcement line. The first of the three names the guardian, who comes with the
  * 8th session: before that, the other two say the same thing without it.
  */
-function oathKeptLine(t: TFunction, seed: number, guardian: Animal | null): string {
-  return guardian
-    ? t(`session.tonight_oath_kept_${seed % 3}`, { animal: t(`village.crest_the_${guardian}`) })
+function oathKeptLine(
+  t: TFunction,
+  seed: number,
+  crest: CrestRead | null | undefined,
+): string | null {
+  // Still being read: whether the guardian has come is not known, and a line that named it and
+  // then lost it would flip under the hero's eyes.
+  if (crest === undefined) return null;
+  return crest
+    ? t(`session.tonight_oath_kept_${seed % 3}`, { animal: t(`village.crest_the_${crest.animal}`) })
     : pooled(t, "session.tonight_oath_kept", 3, seed, 1);
 }
 
@@ -280,7 +287,7 @@ function cardOf(
   villageName: string,
   language: AppLanguage,
   longestFlame: FlameLevel,
-  guardian: Animal | null,
+  crest: CrestRead | null | undefined,
 ): CardData | null {
   switch (f.kind) {
     case "reveal": {
@@ -376,8 +383,8 @@ function cardOf(
         title: t("oath.fulfilled_title"),
         body: [
           oathText(f.progress, i18n),
-          t("oath.fulfilled_subtitle"),
-          oathKeptLine(t, f.seed, guardian),
+          // The kept line says it, so the plain subtitle only stands in while the crest is read.
+          oathKeptLine(t, f.seed, crest) ?? t("oath.fulfilled_subtitle"),
           // No XP is the weekly cap and nothing else (`checkOathFulfilled`): said, or the missing
           // +250 reads as a bug to a hero who saw it last time.
           f.bonusXp > 0
@@ -593,15 +600,7 @@ export function TonightList({
   ];
   const cards = feasts.flatMap((f) =>
     f.size === "medium"
-      ? (cardOf(
-          t,
-          i18n,
-          f,
-          villageName,
-          language,
-          crest?.longestFlame ?? 0,
-          crest?.animal ?? null,
-        ) ?? [])
+      ? (cardOf(t, i18n, f, villageName, language, crest?.longestFlame ?? 0, crest) ?? [])
       : [],
   );
 

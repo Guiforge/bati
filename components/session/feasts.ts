@@ -144,12 +144,14 @@ function lineOnes(r: Result): Built<Feast>[] {
   const lines: Built<Feast>[] = [];
   if (r.levelUp && !r.tierUp) lines.push({ kind: "level", level: r.levelUp.newLevel });
   for (const building of r.villageGrowth) lines.push({ kind: "growth", building });
-  // What the save did to the Flame, said once. `sessionId` picks the line of the pool, so a screen
-  // mounted again over the same result reads the same one.
-  if (r.flameRelit) lines.push({ kind: "flameRelit", days: r.flameRelit, seed: r.sessionId ?? 0 });
-  if (r.weekKept) lines.push({ kind: "weekKept", seed: r.sessionId ?? 0 });
   for (const record of r.newRecords) lines.push({ kind: "record", record });
   if (r.standing) lines.push({ kind: "standing", standing: r.standing });
+  // What the save did to the Flame, said once, after the records so "+N more" never hides one. A
+  // relit flame wins over the week kept: they almost always land together, and the two lines
+  // would contradict ("the fire catches again" beside "your flame is still burning"). `sessionId`
+  // picks the line of the pool, so a screen mounted again reads the same one.
+  if (r.flameRelit) lines.push({ kind: "flameRelit", days: r.flameRelit, seed: r.sessionId ?? 0 });
+  else if (r.weekKept) lines.push({ kind: "weekKept", seed: r.sessionId ?? 0 });
   return lines;
 }
 

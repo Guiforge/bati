@@ -1014,6 +1014,41 @@ describe("TonightList reinforcement lines", () => {
     }
   });
 
+  test("a relit flame wins over the week kept, and a record is never under them", () => {
+    const kinds = rank({ flameRelit: 12, weekKept: true, sessionId: 3 }).map((f) => f.kind);
+    expect(kinds).toContain("flameRelit");
+    expect(kinds).not.toContain("weekKept");
+    const rec = {
+      isNewRecord: true,
+      recordType: "longest_outing",
+      newValue: 2,
+      previousValue: null,
+    } as never;
+    expect(
+      rank({ weekKept: true, newRecords: [rec] })
+        .map((f) => f.kind)
+        .join(),
+    ).toBe("record,weekKept");
+  });
+
+  test("a kept oath says nothing about the guardian while the crest is read, and drops the plain subtitle once it says its own", async () => {
+    const feasts = rank({ fulfilledOath: OATH, oathBonusXp: 120, sessionId: 0 });
+    // `show` defaults the crest to "read, none", so the loading state is mounted by hand.
+    await i18n.changeLanguage("fr");
+    useSettingsStore.setState({ language: "fr" });
+    const loading = await render(
+      <TamaguiProvider config={config} defaultTheme="dark">
+        <TonightList feasts={feasts} villageName="Brumeval" crest={undefined} />
+      </TamaguiProvider>,
+    );
+    expect(loading.queryByText(/Serment tenu|félicite|Promesse tenue/)).toBeNull();
+    expect(loading.getByText("Tu l'avais juré. Tu l'as fait.")).toBeTruthy();
+    await loading.unmount();
+    const loaded = await show(feasts, "fr", "Brumeval", null);
+    expect(loaded.getByText(/^Serment tenu\./)).toBeTruthy();
+    expect(loaded.queryByText("Tu l'avais juré. Tu l'as fait.")).toBeNull();
+  });
+
   test("a felled boss says its own victory line under its name", async () => {
     const line = "Après ta séance, le Baron de Fer est reparti sans un morceau de ton fer.";
     const { getByText } = await show(

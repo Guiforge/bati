@@ -101,32 +101,39 @@ export function bossVoice(imagePath: string): BossVoice {
 
 /**
  * The victory card's line for a felled boss, or nothing. A boss the hero named is not the painted
- * one the line is written about ("the Iron Baron left"), and an unpainted one has no voice.
+ * one the line is written about ("the Iron Baron left"), an unpainted one has no voice, and a
+ * rematch (tier 1 and up) is titled with the legendary name the line does not use.
  */
 export function bossVictoryLine(
-  fight: { imagePath: string; bossName?: string | null },
+  fight: { imagePath: string; bossName?: string | null; tier?: number },
   language: AppLanguage,
 ): string | undefined {
   const key = getBossKey(fight.imagePath);
-  return key && !fight.bossName ? BOSSES[key].victoryLine[language] : undefined;
+  return key && !fight.bossName && (fight.tier ?? 0) < 1
+    ? BOSSES[key].victoryLine[language]
+    : undefined;
 }
 
 /** The boss's opening line on the arena, or nothing for a named or unpainted boss. */
 export function bossArrivalLine(
-  fight: { imagePath: string; bossName?: string | null },
+  fight: { imagePath: string; bossName?: string | null; tier?: number },
   language: AppLanguage,
 ): string | undefined {
   const key = getBossKey(fight.imagePath);
-  return key && !fight.bossName ? BOSSES[key].arrival[language] : undefined;
+  return key && !fight.bossName && (fight.tier ?? 0) < 1
+    ? BOSSES[key].arrival[language]
+    : undefined;
 }
 
 /** What the felled boss says as it goes, or nothing. */
 export function bossDepartureLine(
-  fight: { imagePath: string; bossName?: string | null },
+  fight: { imagePath: string; bossName?: string | null; tier?: number },
   language: AppLanguage,
 ): string | undefined {
   const key = getBossKey(fight.imagePath);
-  return key && !fight.bossName ? BOSSES[key].departure[language] : undefined;
+  return key && !fight.bossName && (fight.tier ?? 0) < 1
+    ? BOSSES[key].departure[language]
+    : undefined;
 }
 
 const poolOf = (read: Parameters<typeof localized<string[]>>[0]) =>

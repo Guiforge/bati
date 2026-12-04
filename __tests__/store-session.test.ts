@@ -8,7 +8,7 @@ import { checkOathFulfilled } from "@/db/oaths";
 import { preferences } from "@/db/preferences";
 import { dropSlotSwap, saveQuestConfig } from "@/db/questConfig";
 import type { Quest } from "@/db/quests";
-import { getStreakInfo, updateStreakAfterSession } from "@/db/streaks";
+import { countSessionsSince, getStreakInfo, updateStreakAfterSession } from "@/db/streaks";
 import { computeSessionXp, MAX_SESSION_XP } from "@/db/xp";
 import { useSessionRecovery } from "@/hooks/useSessionRecovery";
 import { i18n } from "@/i18n";
@@ -119,6 +119,7 @@ jest.mock("@/db/preferences", () => ({
     clearSavedSession: jest.fn().mockResolvedValue(undefined),
     // Off by default here so the existing cases start on the countdown; the warm-up has its
     // own cases below.
+    getLanguage: jest.fn().mockResolvedValue("en"),
     getWarmupEnabled: jest.fn().mockResolvedValue(false),
     // Read by beginTrackingIfOuting, only exercised by the outing cases below.
     getDistanceUnit: jest.fn().mockResolvedValue("metric"),
@@ -160,6 +161,7 @@ jest.mock("@/db/streaks", () => {
     dormant: 0,
   };
   return {
+    countSessionsSince: jest.fn().mockResolvedValue(0),
     getStreakInfo: jest.fn().mockResolvedValue(flame),
     updateStreakAfterSession: jest.fn().mockResolvedValue(flame),
   };
@@ -1466,10 +1468,29 @@ describe("useSessionStore", () => {
           flame({ current: 46, dormant: 0, inWindow: 2, quota: 2 }),
         );
 
+        // Quota 2: one session this calendar week before, two after.
+        (countSessionsSince as jest.Mock).mockResolvedValueOnce(1).mockResolvedValueOnce(2);
+
         const result = await store.getState().saveSession(null);
 
         expect(result.flameRelit).toBe(46);
         expect(result.weekKept).toBe(true);
+      });
+
+      test("the week is kept once, on the session that reaches the quota of the calendar week", async () => {
+        // Quota 3, a steady hero: Monday, Wednesday, Friday, then a fourth session.
+        const week = async (before: number, after: number) => {
+          store.setState({ streakSeenBefore: null });
+          (getStreakInfo as jest.Mock).mockResolvedValueOnce(flame({ quota: 3 }));
+          (countSessionsSince as jest.Mock)
+            .mockResolvedValueOnce(before)
+            .mockResolvedValueOnce(after);
+          return (await store.getState().saveSession(null)).weekKept;
+        };
+        expect(await week(0, 1)).toBe(false);
+        expect(await week(1, 2)).toBe(false);
+        expect(await week(2, 3)).toBe(true);
+        expect(await week(3, 4)).toBe(false);
       });
 
       test("a first read that failed stays unknown on a retry, which does not read the row's day", async () => {

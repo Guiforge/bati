@@ -1,5 +1,5 @@
 import { startOfDay } from "date-fns";
-import { desc, sql } from "drizzle-orm";
+import { and, desc, gte, sql } from "drizzle-orm";
 import { ETERNAL_FLAME_DAYS, FLAME_DORMANT_DAYS, FLAME_PIVOT } from "@/constants/flame";
 import { isPausedOn, PAUSE_KEY, type PausePeriod, parsePausePeriods } from "@/constants/pause";
 import { weeklyGoal } from "@/constants/weeklyTargets";
@@ -652,4 +652,13 @@ async function readJournalFlameInputs(): Promise<[number, PausePeriod[], Date[]]
       .where(countsAsSession()),
   ]);
   return [quota, pauses, rows.map((r) => r.performedAt)];
+}
+
+/** Sessions done since `since` (the start of the calendar week): what "the week is kept" counts. */
+export async function countSessionsSince(since: Date): Promise<number> {
+  const [row] = await db
+    .select({ n: sql<number>`COUNT(*)` })
+    .from(completedQuest)
+    .where(and(gte(completedQuest.performedAt, since), countsAsSession()));
+  return row?.n ?? 0;
 }

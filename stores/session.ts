@@ -1,6 +1,7 @@
-import { differenceInCalendarDays, parseISO } from "date-fns";
+import { differenceInCalendarDays, parseISO, startOfWeek } from "date-fns";
 import { create } from "zustand";
 import { subscribeWithSelector } from "zustand/middleware";
+import { getWeekStart } from "@/constants/dateFormatters";
 import { type BuzzEvery, defaultsOf, type OutingDisplay, viewOf } from "@/constants/outingDisplay";
 import {
   buildWarmup,
@@ -84,7 +85,12 @@ import type {
   QuestTargetType,
   StopReason,
 } from "@/db/schema";
-import { getStreakInfo, type StreakInfo, updateStreakAfterSession } from "@/db/streaks";
+import {
+  countSessionsSince,
+  getStreakInfo,
+  type StreakInfo,
+  updateStreakAfterSession,
+} from "@/db/streaks";
 import type { Target } from "@/db/targets";
 import {
   isSuspiciousHold,
@@ -610,9 +616,21 @@ const RETURN_AFTER_DAYS = 7;
 type FlameBefore = {
   lastWorkoutDate: string | null;
   dormant: number;
-  inWindow: number;
   quota: number;
+  /** Sessions in the current calendar week, the week the lore says is kept once. */
+  weekCount: number;
 };
+
+/** Sessions so far this calendar week, on the week the app draws everywhere else. */
+async function sessionsThisWeek(): Promise<number> {
+  try {
+    const weekStartsOn = getWeekStart(resolveAppLanguage(await preferences.getLanguage()));
+    return await countSessionsSince(startOfWeek(new Date(), { weekStartsOn }));
+  } catch (error) {
+    reportError("session.weekCount", error);
+    return 0;
+  }
+}
 
 /** The flame before this save: read on the first pass, then kept for every retry. */
 async function streakSeenOnFirstPass(): Promise<FlameBefore | null> {
@@ -620,8 +638,8 @@ async function streakSeenOnFirstPass(): Promise<FlameBefore | null> {
   if (kept) return kept.seen;
   let seen: FlameBefore | null = null;
   try {
-    const { lastWorkoutDate, dormant, inWindow, quota } = await getStreakInfo();
-    seen = { lastWorkoutDate, dormant, inWindow, quota };
+    const { lastWorkoutDate, dormant, quota } = await getStreakInfo();
+    seen = { lastWorkoutDate, dormant, quota, weekCount: await sessionsThisWeek() };
   } catch (error) {
     reportError("session.streakBefore", error);
   }
@@ -633,6 +651,7 @@ async function streakSeenOnFirstPass(): Promise<FlameBefore | null> {
 function flameFacts(
   before: FlameBefore | null,
   after: StreakInfo,
+  weekCountAfter: number,
 ): Pick<SaveResult, "returningAfter" | "flameRelit" | "weekKept"> {
   if (!before) return { returningAfter: null, flameRelit: null, weekKept: false };
   const days = before.lastWorkoutDate
@@ -644,7 +663,7 @@ function flameFacts(
         ? { days, since: before.lastWorkoutDate }
         : null,
     flameRelit: before.dormant > 0 && after.current > 0 ? after.current : null,
-    weekKept: before.inWindow < before.quota && after.inWindow >= after.quota,
+    weekKept: before.quota > 0 && before.weekCount < before.quota && weekCountAfter >= before.quota,
   };
 }
 
@@ -2588,7 +2607,7 @@ export const useSessionStore = create<SessionState>()(
         heroXp: { before: oldTotalXp, after: newTotalXp },
         tierUp,
         villageGrowth,
-        ...flameFacts(flameBefore, streakAfter),
+        ...flameFacts(flameBefore, streakAfter, await sessionsThisWeek()),
         crestEvents: diffCrest(crestBefore, crestAfter),
         crestReveal: crestReveal(crestAfter, shown),
         crestLegendary: legendaryNews(crestAfter, shown),

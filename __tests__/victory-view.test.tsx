@@ -1017,10 +1017,16 @@ describe("VictoryView tonight", () => {
     expect(quiet.view.queryByText(/tonight_week_kept|tonight_flame_relit/)).toBeNull();
     await quiet.view.unmount();
 
-    const kept = await mountWithPendingSave(null, 12 * 60, { weekKept: true, flameRelit: 12 });
+    const kept = await mountWithPendingSave(null, 12 * 60, { weekKept: true });
     await kept.release();
     expect(kept.view.getByText("session.tonight_week_kept_0")).toBeTruthy();
-    expect(kept.view.getByText("session.tonight_flame_relit_0")).toBeTruthy();
+    await kept.view.unmount();
+
+    // Both at once: the relit flame is the one said.
+    const both = await mountWithPendingSave(null, 12 * 60, { weekKept: true, flameRelit: 12 });
+    await both.release();
+    expect(both.view.getByText("session.tonight_flame_relit_0")).toBeTruthy();
+    expect(both.view.queryByText("session.tonight_week_kept_0")).toBeNull();
   });
 
   it("shows the session time only once the save has landed, a blank before", async () => {

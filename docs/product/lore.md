@@ -8,7 +8,9 @@ related: [writing.md, glossary.md, ../gameplay/villagers.md, ../gameplay/boss-fi
 
 # Bati : l'histoire du village
 
-**Statut :** v5, validée par Guillaume le 04/12/2026. Seule source du lore dans le dépôt une fois versée en `docs/product/lore.md`. Écrite depuis le lore v4 (02/12) et le plan v5 (04/12), qui fait foi pour les lots et la release ; la v4 venait du lore v3 (01/12), de l'arbitrage v1, des audits A (faits et image), B (copie et voix), C (personas) et des décisions de Guillaume du 02/12. Lue contre `main` (`8d56f7e87`, v2.17.0) et le moteur iso (`feat/village-engine-clean`, `759335c64`, PR #260), qui part avec le lore dans la même release, **v3.0.0**.
+**Statut :** v5, validée par Guillaume le 04/12/2026. Seule source du lore dans le dépôt. Écrite depuis le lore v4 (02/12) et le plan v5 (04/12), qui fait foi pour les lots et la release ; la v4 venait du lore v3 (01/12), de l'arbitrage v1, des audits A (faits et image), B (copie et voix), C (personas) et des décisions de Guillaume du 02/12. Lue contre `main` (`8d56f7e87`, v2.17.0) et le moteur iso (`feat/village-engine-clean`, `759335c64`, PR #260), qui part avec le lore dans la même release, **v3.0.0**.
+
+Les chemins `content/village/**`, `src/engine/**` et `src/village/**` cités plus bas arrivent avec le moteur iso (PR #260) ; ils n'existent pas encore sur `main`.
 
 **La Flamme (§ 6.1) suit l'option A, tranchée le 02/12 après l'audit motivation** (audit E) : la Flamme vivante, sans mot d'absence.
 
@@ -48,7 +50,7 @@ related: [writing.md, glossary.md, ../gameplay/villagers.md, ../gameplay/boss-fi
 
 Une ligne de jeu est écrite entre guillemets « » après une étiquette (`Fiche :`, `Arrivée :`, `Départ :`, `Ligne de boss :`, `Revanche :`) ou dans une liste. Limites : 90 caractères (ligne d'ambiance, réplique, ligne de boss), 70 pour une ligne de repos, 16 pour un titre de niveau. Les `{{…}}` sont les variables de l'app. Une ligne marquée ⟲ ne voyage pas telle quelle : chaque langue la réinvente. Ce document écrit des espaces simples ; en copiant dans `fr.json`, mettre une espace insécable (U+00A0) devant « ? », « ! », « : », « ; » et à l'intérieur des « », comme le reste du fichier (`writing.md` § 2).
 
-Règles mesurées par `annexe-mesures.py` (annexe A) :
+Règles mesurées le 04/12/2026 contre `main` (annexe A) :
 
 - aucun « ! », sauf dans les lignes de rage d'un visiteur (`bosses.*.enrage`) ;
 - aucun tiret cadratin, nulle part ;
@@ -989,7 +991,7 @@ Vingt titres, un par niveau, mêmes seuils (`db/userLevel.ts`) ; au-delà du 20,
 | 19 | Immortel / Immortal | Mur des siècles | Wall of Ages | Il était là avant, il sera là après. |
 | 20 | Divin / Divine | Voûte céleste | Vault of Heaven | Le ciel lui-même, bâti pierre à pierre. |
 
-**Point ouvert (04/12)** : le titre 15, « Donjon » / *Keep*, porte le nom d'un bâtiment de la carte (`village.buildings.keep`, « Donjon » / "Keep", § 4), contre la règle ci-dessus, en fr et en en, et aussi dans les ébauches de (« Bergfried ») et ru (« Донжон »), qui sont les noms du bâtiment dans `de.json` et `ru.json`. À trancher avant V2 b3 ; ce document n'écrit pas le remplaçant.
+**Point ouvert (04/12)** : le titre 15, « Donjon » / *Keep*, porte le nom d'un bâtiment de la carte (`village.buildings.keep`, « Donjon » / "Keep", § 4), contre la règle ci-dessus, en fr et en en, et aussi dans les ébauches allemandes (« Bergfried ») et ru (« Донжон »), qui sont les noms du bâtiment dans `de.json` et `ru.json`. À trancher avant V2 b3 ; ce document n'écrit pas le remplaçant.
 
 Les mesures de longueur, y compris une ébauche en de et ru, sont en annexe A. Les titres marqués ⟲ sont à réinventer par langue si le mot de métier n'existe pas.
 
@@ -1457,7 +1459,7 @@ Le maire, le chroniqueur, la Chronique, l'ego, l'obstination, les chantiers, les
 
 ## Annexe A. Mesures
 
-Mesuré par `annexe-mesures.py` sur ce document (sections 1 à 10 pour les lignes de jeu, § 11 pour la copie de l'app, § 8.4 pour les titres). Le script est dans le scratchpad du lore v4. Mesures de la v4, non relancées sur tout le document. Les audits K et L (04/12) ont repris des lignes et écrit l'anglais des § 5, 6.1, 6.2, 8.1, 8.2 et 8.3 : chaque ligne reprise a été mesurée à part (plafonds, « ! », tiret cadratin, part de deux phrases par réserve).
+Mesuré le 04/12/2026 contre `main`, sur ce document (sections 1 à 10 pour les lignes de jeu, § 11 pour la copie de l'app, § 8.4 pour les titres). Mesures de la v4, non relancées sur tout le document. Les audits K et L (04/12) ont repris des lignes et écrit l'anglais des § 5, 6.1, 6.2, 8.1, 8.2 et 8.3 : chaque ligne reprise a été mesurée à part (plafonds, « ! », tiret cadratin, part de deux phrases par réserve).
 
 ### Longueurs
 

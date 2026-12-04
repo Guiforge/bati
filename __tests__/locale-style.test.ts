@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import * as fs from "node:fs";
 import * as path from "node:path";
 import { TOKEN } from "./helpers/villageCopy";
@@ -389,11 +390,13 @@ describe("locale typography", () => {
   });
 });
 
-// Voices: what the villagers, the bosses and the reminders say. Two ratchets, per language, each
-// with a frozen list of the violations that existed when the rule landed (lore v5, plan 4.2 and
-// 4.3). The list only shrinks: a new violation fails, and so does an entry that no longer
-// violates, so fixing a line forces its removal. Regenerate after a fix with
-// `UPDATE_VOICE_RATCHET=1 npx jest locale-style`, and read the diff: it may only remove lines.
+// Voices: what the villagers, the bosses and the reminders say. Each rule below is a ratchet, per
+// language, with a frozen list of the violations that existed when it landed (lore v5, plan 4.2 and
+// 4.3). An entry is `lang:key#hash` of the exact value, so rewriting a frozen line, even worse,
+// makes a new violation instead of hiding behind the old key. The list only shrinks: a new
+// violation fails, and so does an entry that no longer violates. After a fix,
+// `UPDATE_VOICE_RATCHET=1 npx jest locale-style` rewrites the file as frozen ∩ found: it can only
+// remove lines, and a new violation still fails.
 const VOICE_LANGS = ["fr", "en", "de", "es", "ru", "zh"] as const;
 type VoiceLang = (typeof VOICE_LANGS)[number];
 const VOICE_PREFIXES = ["villagers.", "bosses.", "boss.", "reminders.", "village.flavour"];
@@ -408,123 +411,235 @@ const BANG: Record<VoiceLang, RegExp> = {
   ru: /!/,
   zh: /[!！]/,
 };
-const BANG_ALLOWED = /^bosses\.[^.]+\.enrage/;
+const BANG_ALLOWED = /^bosses\.[^.]+\.enrage\[\d+\]$/;
 
 /**
- * No death, no threat (plan 4.3). `\b` only knows ASCII in JavaScript, so the bounds are written
- * out with `\p{L}` and the `u` flag; Chinese has no word boundary, so it has none.
+ * `\b` only knows ASCII in JavaScript, so word bounds are written out with `\p{L}` and the `u`
+ * flag. Chinese has no word boundary, so its lists have none. Stems end in `\p{L}*` where the
+ * language inflects (ru, de, es futures); each was checked against all six locale files, not only
+ * the voices, for what else it catches.
  */
 const w = (alt: string) => new RegExp(`(?<!\\p{L})(?:${alt})(?!\\p{L})`, "iu");
-const DEATH: Record<VoiceLang, RegExp> = {
+const NEVER = /(?!)/;
+const perLang = (r: Record<VoiceLang, RegExp>) => r;
+
+/** Plan 4.3, no death and no threat. `sang-froid`, `dead hang`, `dead bug` and `累死` are exercises and idiom. */
+const DEATH = perLang({
   fr: w(
-    "tuer|tue|tues|tuent|tué|tuée|tués|tuées|mourir|meurs|meurt|meurent|mort|morte|morts|mortes|cadavres?|sang",
+    "tu(?:er|e|es|ent|é|ée|és|ées|era|eras|erai|eront|ons|ez)|meur(?:s|t|ent|e|es)|mourr\\p{L}*|mouri\\p{L}*|mort\\p{L}*|cadavres?|sang(?!-froid)",
   ),
   en: w(
-    "kill|kills|killed|killing|killer|die|dies|died|dying|dead|death|deadly|corpses?|blood|bloody|murder",
+    "kill\\p{L}*|slay\\p{L}*|die|dies|died|dying|dead(?! (?:hang|bug)(?!\\p{L}))|death\\p{L}*|corpses?|blood\\p{L}*|murder\\p{L}*",
   ),
   de: w(
-    "töten|tötet|töte|getötet|sterben|stirbt|starb|gestorben|tot|tote|toten|toter|tod|leichen?|blut",
+    "töt\\p{L}*|getötet|sterb\\p{L}*|stirb\\p{L}*|starb|gestorben|tot|tote\\p{L}*|tod\\p{L}*|tödlich\\p{L}*|leichen?|blut\\p{L}*",
   ),
   es: w(
-    "matar|mato|matas|mata|matan|mató|matado|morir|muere|mueren|murió|muerto|muerta|muertos|muertas|muerte|cadáver|cadáveres|sangre",
+    "mat(?:ar\\p{L}*|o|as|a|an|ó|ado)|morir\\p{L}*|muer(?!d)\\p{L}*|muert\\p{L}*|murió|murieron|cadáver\\p{L}*|sangr\\p{L}*",
   ),
   ru: w(
-    "убить|убит\\p{L}*|убей\\p{L}*|убий\\p{L}*|умереть|умер\\p{L}*|умира\\p{L}*|мёртв\\p{L}*|мертв\\p{L}*|смерть|смерти|трупы?|труп\\p{L}*|кровь|крови|кровью",
+    "умр\\p{L}*|умер\\p{L}*|умира\\p{L}*|убь\\p{L}*|убив\\p{L}*|убий\\p{L}*|убит\\p{L}*|убей\\p{L}*|смерт\\p{L}*|мёртв\\p{L}*|мертв\\p{L}*|труп\\p{L}*|кровь|крови|кровью|кровав\\p{L}*|кровот\\p{L}*|кровоточ\\p{L}*",
   ),
-  zh: /[杀死尸血]/u,
-};
+  zh: /杀|(?<!累)死|尸|血/u,
+});
+
+/** Plan 4.3, no guilt for an absence. Checked by key, in the welcome, the reminders and the Flame. */
+const ABSENCE_KEYS = [
+  /^villagers\.[^.]+\.comeback/,
+  /^reminders\./,
+  /^journal\.flame_/,
+  /^village\.flame_/,
+];
+const ABSENCE = perLang({
+  fr: w("manqu(?:é|ée|és|ées|ait)|ça faisait longtemps|on t'attendait|enfin de retour|tu étais où"),
+  en: w(
+    "missed you|miss you|been gone|been away|long time|too long|waiting for you|finally back|where (?:were|have) you",
+  ),
+  de: w("vermisst|lange nicht|gewartet|endlich zurück|wo warst du|so lange"),
+  es: w(
+    "echamos de menos|echado de menos|te extrañ\\p{L}*|tanto tiempo|esperando|por fin de vuelta|dónde estabas",
+  ),
+  ru: w("скучал\\p{L}*|давно|ждали|ждал\\p{L}*|наконец-то вернул\\p{L}*|где ты был\\p{L}*"),
+  zh: /想你|好久|终于回来|你去哪/u,
+});
+
+/** Plan 4.3, a boss does not fall. */
+const FALLEN_KEYS = [/^boss\./, /^bosses\./, /^villagers\.[^.]+\.boss_defeated/];
+const FALLEN = perLang({
+  fr: w("tomb(?:é|ée|és|ées)"),
+  en: w("fell|fallen"),
+  de: w("gefallen"),
+  es: w("caíd[oa]s?"),
+  ru: w("пал|пала|пали"),
+  zh: /倒下/u,
+});
+
+/** Plan 4.3, the Flame is lit or banked, never "asleep" or "out". */
+const DORMANT_KEYS = [/^journal\.flame_/, /^village\.flame_/];
+const DORMANT = perLang({
+  fr: w("en veille|éteinte?s?"),
+  en: w("dormant|went out"),
+  de: NEVER,
+  es: NEVER,
+  ru: NEVER,
+  zh: NEVER,
+});
 
 /** Written exemptions, plan 4.3 (v4's, kept as they were). Each is a place where the word is the point. */
-const DEATH_EXEMPT: RegExp[] = [
-  /^villagers\.[^.]+\.pain_/, // pain stops the session, and says what hurts
-  /\.safety_line/, // the safety line names the real thing
-  /\.rest_messages/, // rest messages talk about bodies and recovery
+const EXEMPT: RegExp[] = [
+  /^session\.pain_/, // pain stops the session, and says what hurts
+  /(^|\.)safety_line$/, // the safety line names the real thing
+  /^rest_messages\./, // rest messages talk about bodies and recovery
   /^villagers\.herbalist\.rest\[5\]$/, // the herbalist's one line about blood and healing
-  /^session\.below_last_comeback/, // outside the voice prefixes today, kept for when it moves
-  /^home\.break_offer/, // same
-  /^journal\.lead_rest_lit$/, // same
-  /^journal\.lead_rest_out_/, // same
+  /^session\.below_last_comeback/, // the comeback load drop speaks of the absence on purpose
+  /^home\.break_offer/, // offering a break names the break
+  /^journal\.lead_rest_lit$/, // the lit Flame's lead line, validated as is
+  /^journal\.lead_rest_out_/, // the extinguished Flame's lead lines, validated as is
 ];
 
-function inVoices(key: string): boolean {
-  return VOICE_PREFIXES.some((p) => key.startsWith(p));
-}
+const BATI_PLUS = /Bati\s*(\+|＋|Plus)/i;
 
-/** The checkers, exported to the witness tests below so they run the code the real tests do. */
-function bangViolation(lang: VoiceLang, key: string, value: string): boolean {
-  return inVoices(key) && !BANG_ALLOWED.test(key) && BANG[lang].test(value);
-}
-function deathViolation(lang: VoiceLang, key: string, value: string): boolean {
-  return inVoices(key) && !DEATH_EXEMPT.some((r) => r.test(key)) && DEATH[lang].test(value);
-}
+const inVoices = (key: string) => VOICE_PREFIXES.some((p) => key.startsWith(p));
+const exempt = (key: string) => EXEMPT.some((r) => r.test(key));
+const inScope = (key: string, scope: RegExp[]) => scope.some((r) => r.test(key));
 
-function voiceViolations(
-  check: (lang: VoiceLang, key: string, value: string) => boolean,
-): string[] {
+/** The checkers, shared by the real tests and the witnesses so both run the same code. */
+const RULES = {
+  bang: (l: VoiceLang, k: string, v: string) =>
+    inVoices(k) && !BANG_ALLOWED.test(k) && BANG[l].test(v),
+  death: (l: VoiceLang, k: string, v: string) => inVoices(k) && !exempt(k) && DEATH[l].test(v),
+  absence: (l: VoiceLang, k: string, v: string) =>
+    inScope(k, ABSENCE_KEYS) && !exempt(k) && ABSENCE[l].test(v),
+  fallen: (l: VoiceLang, k: string, v: string) =>
+    inScope(k, FALLEN_KEYS) && !exempt(k) && FALLEN[l].test(v),
+  dormant: (l: VoiceLang, k: string, v: string) =>
+    inScope(k, DORMANT_KEYS) && !exempt(k) && DORMANT[l].test(v),
+};
+type Rule = keyof typeof RULES;
+const RULE_NAMES = Object.keys(RULES) as Rule[];
+
+/** `lang:key#hash`: the hash pins the exact value, so an edit to a frozen line is a new violation. */
+const idOf = (lang: string, e: Entry) =>
+  `${lang}:${e.key}#${createHash("sha1").update(e.value).digest("hex").slice(0, 8)}`;
+
+function found(rule: Rule): string[] {
   return VOICE_LANGS.flatMap((lang) =>
     entriesOf(`${lang}.json`)
-      .filter((e) => check(lang, e.key, e.value))
-      .map((e) => `${lang}:${e.key}`),
+      .filter((e) => RULES[rule](lang, e.key, e.value))
+      .map((e) => idOf(lang, e)),
   );
 }
 
-type Frozen = { bang: string[]; death: string[] };
-const FROZEN: Frozen = fs.existsSync(FROZEN_FILE)
-  ? JSON.parse(fs.readFileSync(FROZEN_FILE, "utf8"))
-  : { bang: [], death: [] };
+type Frozen = Record<Rule, string[]>;
+const FROZEN: Frozen = JSON.parse(fs.readFileSync(FROZEN_FILE, "utf8"));
 
 describe("voice ratchet", () => {
-  const found = {
-    bang: voiceViolations(bangViolation),
-    death: voiceViolations(deathViolation),
-  };
+  const now = Object.fromEntries(RULE_NAMES.map((r) => [r, found(r)])) as Frozen;
 
   if (process.env.UPDATE_VOICE_RATCHET === "1") {
-    fs.writeFileSync(FROZEN_FILE, `${JSON.stringify(found, null, 2)}\n`);
-    FROZEN.bang = found.bang;
-    FROZEN.death = found.death;
+    for (const r of RULE_NAMES) FROZEN[r] = FROZEN[r].filter((id) => now[r].includes(id));
+    fs.writeFileSync(FROZEN_FILE, `${JSON.stringify(FROZEN, null, 2)}\n`);
   }
 
-  it.each(["bang", "death"] as const)(
-    "%s: no new violation, and none left in the frozen list",
-    (rule) => {
-      const frozen = new Set(FROZEN[rule]);
-      const now = new Set(found[rule]);
-      expect([...now].filter((v) => !frozen.has(v))).toEqual([]);
-      // A fixed line must leave the list, or the list stops shrinking.
-      expect([...frozen].filter((v) => !now.has(v))).toEqual([]);
-    },
-  );
+  it.each(RULE_NAMES)("%s: no new violation, and none left in the frozen list", (rule) => {
+    const frozen = new Set(FROZEN[rule]);
+    const current = new Set(now[rule]);
+    expect([...current].filter((v) => !frozen.has(v))).toEqual([]);
+    // A fixed or edited line must leave the list, or the list stops shrinking.
+    expect([...frozen].filter((v) => !current.has(v))).toEqual([]);
+  });
 
-  // One witness per language: a sentence that must be refused, run through the real checker.
+  // One witness per language, plus an inflected one: a sentence the checker must refuse.
   it.each([
     ["fr", "Le dragon va te tuer ce soir."],
+    ["fr", "Tu mourras ici."],
+    ["fr", "Il te tuera."],
     ["en", "The road is dead quiet and the blood is cold."],
+    ["en", "I will slay you."],
     ["de", "Der Baron will dich töten."],
+    ["de", "Du stirbst hier."],
+    ["de", "Ein tödlicher Schlag."],
     ["es", "El rey quiere matar al pueblo."],
+    ["es", "Te mataré."],
+    ["es", "Morirás aquí."],
     ["ru", "Дракон хочет убить тебя."],
     ["ru", "Здесь лежит труп."],
+    ["ru", "Ты умрёшь здесь."],
+    ["ru", "Я тебя убью."],
+    ["ru", "Он грозит смертью."],
     ["zh", "龙想杀了你。"],
-  ] as const)("the %s death list refuses %s", (lang, sentence) => {
-    expect(deathViolation(lang, "bosses.x.idle[0]", sentence)).toBe(true);
-    // The same sentence is fine outside the voices, and under an exemption.
-    expect(deathViolation(lang, "settings.title", sentence)).toBe(false);
-    expect(deathViolation(lang, "villagers.herbalist.rest[5]", sentence)).toBe(false);
+  ] as const)("the %s death list refuses: %s", (lang, sentence) => {
+    expect(RULES.death(lang, "bosses.x.idle[0]", sentence)).toBe(true);
+    // Fine outside the voices, and under an exemption.
+    expect(RULES.death(lang, "settings.title", sentence)).toBe(false);
+    expect(RULES.death(lang, "villagers.herbalist.rest[5]", sentence)).toBe(false);
+  });
+
+  it.each([
+    ["fr", "Garde ton sang-froid."],
+    ["fr", "On ne meurtrit pas une rafale."],
+    ["es", "Así que la brasa muerde."],
+    ["en", "Try a dead hang today."],
+    ["en", "A dead bug, slow."],
+    ["zh", "今天累死了。"],
+  ] as const)("the %s death list lets through: %s", (lang, sentence) => {
+    expect(RULES.death(lang, "villagers.farmer.rest[1]", sentence)).toBe(false);
+  });
+
+  it.each([
+    ["fr", "Tu nous as manqué."],
+    ["en", "We missed you, it has been a long time."],
+    ["de", "Wir haben dich vermisst."],
+    ["es", "Te echamos de menos."],
+    ["ru", "Тебя так давно не было."],
+    ["zh", "好久不见。"],
+  ] as const)("the %s absence list refuses: %s", (lang, sentence) => {
+    expect(RULES.absence(lang, "villagers.watcher.comeback[0]", sentence)).toBe(true);
+    expect(RULES.absence(lang, "reminders.boss.title", sentence)).toBe(true);
+    expect(RULES.absence(lang, "villagers.watcher.menu_visit[0]", sentence)).toBe(false);
+  });
+
+  it.each([
+    ["fr", "Le Baron est tombé."],
+    ["en", "The baron fell."],
+    ["de", "Der Baron ist gefallen."],
+    ["es", "El barón ha caído."],
+    ["ru", "Барон пал."],
+    ["zh", "男爵倒下了。"],
+  ] as const)("the %s fallen list refuses: %s", (lang, sentence) => {
+    expect(RULES.fallen(lang, "villagers.smith.boss_defeated[0]", sentence)).toBe(true);
+    expect(RULES.fallen(lang, "settings.title", sentence)).toBe(false);
+  });
+
+  it("the dormant list refuses a sleeping or extinguished Flame under flame keys", () => {
+    expect(RULES.dormant("fr", "journal.flame_x", "Le feu est en veille.")).toBe(true);
+    expect(RULES.dormant("fr", "village.flame_x", "Ta flamme est éteinte.")).toBe(true);
+    expect(RULES.dormant("en", "village.flame_x", "The flame is dormant.")).toBe(true);
+    expect(RULES.dormant("fr", "journal.lead_rest_out_one", "Le feu est éteint.")).toBe(false);
   });
 
   it("the bang rule refuses ! outside enrage and allows it inside", () => {
-    expect(bangViolation("fr", "villagers.smith.greeting[0]", "Salut !")).toBe(true);
-    expect(bangViolation("es", "villagers.smith.greeting[0]", "¡Hola")).toBe(true);
-    expect(bangViolation("zh", "bosses.x.crit[0]", "好！")).toBe(true);
-    expect(bangViolation("fr", "bosses.x.enrage[0]", "Assez !")).toBe(false);
+    expect(RULES.bang("fr", "villagers.smith.greeting[0]", "Salut !")).toBe(true);
+    expect(RULES.bang("es", "villagers.smith.greeting[0]", "¡Hola")).toBe(true);
+    expect(RULES.bang("zh", "bosses.x.crit[0]", "好！")).toBe(true);
+    expect(RULES.bang("fr", "bosses.x.enrage_extra[0]", "Assez !")).toBe(true);
+    expect(RULES.bang("fr", "bosses.x.enrage[0]", "Assez !")).toBe(false);
+  });
+
+  it("the pain exemption is the session's, not the villagers'", () => {
+    expect(RULES.death("fr", "villagers.farmer.pain_x", "Je vais te tuer.")).toBe(true);
+    expect(RULES.death("fr", "session.pain_stop", "Je vais te tuer.")).toBe(false);
   });
 
   it("no Bati+ in the voices", () => {
     const hits = VOICE_LANGS.flatMap((lang) =>
       entriesOf(`${lang}.json`)
-        .filter((e) => inVoices(e.key) && e.value.includes("Bati+"))
+        .filter((e) => inVoices(e.key) && BATI_PLUS.test(e.value))
         .map((e) => `${lang}:${e.key}`),
     );
     expect(hits).toEqual([]);
+    for (const s of ["Bati+", "bati +", "Bati＋", "Bati Plus"])
+      expect(BATI_PLUS.test(s)).toBe(true);
+    expect(BATI_PLUS.test("Batiment")).toBe(false);
   });
 });

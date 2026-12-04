@@ -59,9 +59,19 @@ describe("who works where", () => {
 describe("the motion", () => {
   test("at a rest pose every part of every rig stands as painted, whatever its phase", () => {
     expect(rigPresets.length).toBeGreaterThan(0);
+    // 23f3b1ee0 stretches a rig's loop by its seed (rigPeriod), so its rest poses fall at whole periods of that length,
+    // no longer at 5 s and 20 s for every seed
+    const curves = RIG_CURVES as Record<
+      string,
+      { loop: Parameters<typeof rigPeriod>[0] } | undefined
+    >;
+    const loopOf = (p: { parts?: Part[] }) =>
+      (p.parts ?? []).map((x) => curves[x.motion]?.loop).find(Boolean) ?? "strike";
     const cases = rigPresets.flatMap(([, p]) =>
       [0, 0.37, 0.99].flatMap((seed) =>
-        [0, 5000, 20000].flatMap((t) => (p.parts ?? []).map((_, k) => ({ p, seed, t, k }))),
+        [0, 2, 8]
+          .map((m) => m * rigPeriod(loopOf(p), seed))
+          .flatMap((t) => (p.parts ?? []).map((_, k) => ({ p, seed, t, k }))),
       ),
     );
     for (const { p, seed, t, k } of cases)

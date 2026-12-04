@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import * as content from "@/content/village/generated/index.node";
 import { budget } from "@/src/engine/scene/budget";
 import { composeScene } from "@/src/engine/scene/compose";
-import { OVERLAY_COSTS, SITE_COSTS } from "@/src/engine/scene/costs";
+import { OVERLAY_COSTS, overlayCost, SITE_COSTS } from "@/src/engine/scene/costs";
 import { imageHosts } from "@/src/engine/scene/decode";
 import { SLOT_PARTS } from "@/src/engine/scene/kinds";
 import { haloPose, MARKER_DP, paintedBox } from "@/src/engine/scene/overlay";
@@ -250,12 +250,11 @@ describe("budget of the overlay and the site", () => {
   };
   const sum = (s: typeof busy) => budget(s, null, "standard", env, content);
 
-  test("the overlay layer costs its entities' OVERLAY_COSTS rows alone: the marks, then two pins, glows, columns and rings", () => {
+  test("the overlay layer costs its entities' overlayCost alone (OVERLAY_COSTS rows and their coins): the marks, then two pins, glows, columns and rings", () => {
     // G8L-93: coins and medals stand with or without a growth; the claim adds a ring, a glow, a column and a pin each
     expect(claims(busy.layers.overlay)).toHaveLength(8);
-    const rows = busy.layers.overlay.map(
-      (e) => OVERLAY_COSTS[(e.slot[0]?.visual ?? "") as keyof typeof OVERLAY_COSTS],
-    );
+    // f107cf0b5: a plaque or a medal costs its row plus the Coin it wears (coinCost), so each entity is overlayCost
+    const rows = busy.layers.overlay.map((e) => overlayCost(e, "day"));
     const total = (pick: (r: (typeof rows)[number]) => number) =>
       rows.reduce((n, r) => n + pick(r), 0);
     expect(sum(busy).perKind.overlay).toEqual({

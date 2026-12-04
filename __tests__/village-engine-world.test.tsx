@@ -119,7 +119,9 @@ describe("terrain hosts in the app", () => {
     const after = screen.getByTestId("terrain:terrain_10@0,1", { hidden: true });
     expect(after).toBe(before);
     expect(uri(after)).toBe(uriOf(world[at(4, "terrain:terrain_10@0,1")]?.day.src));
-    expect(uri(after)).not.toBe(u10);
+    // 0edd36985's deduped indexes: terrain_10.t4's painting is byte-identical to terrain_10's, so both name one file and
+    // the uri holds; the swap itself is read on row 0 below
+    expect(uri(after)).toBe(u10);
     // G8L-11: row 0 has its band too, so every place swaps at 4
     const after00 = uri(screen.getByTestId("terrain:terrain_00@0,0", { hidden: true }));
     expect(after00).toBe(uriOf(world[at(4, "terrain:terrain_00@0,0")]?.day.src));

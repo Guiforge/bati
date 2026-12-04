@@ -164,8 +164,10 @@ export function pngFrames(input: PngInput, ts: readonly number[], options: Optio
       (e) => {
         const raster = rasters.get(keyOf(e) ?? "");
         if (!raster) return null;
-        // a mirrored figure (traits.mirror): its pose is already flipped across the feet, the painting turns with it
-        const body = e.traits.mirror ? { ...raster, data: raster.data.slice() } : raster;
+        // a mirrored figure (traits.mirror): its pose is already flipped across the feet, the painting turns with it.
+        // A copy, never `data.slice()` (a Buffer's view, draw.ts copyOf): the flip wrote into the shared painting, so a
+        // film's next frame and any other figure of that painting drew it turned the other way
+        const body = e.traits.mirror ? { ...raster, data: new Uint8Array(raster.data) } : raster;
         if (e.traits.mirror) mirror(body);
         return { ...body, sheet: sheetOf(e)?.sheet };
       },

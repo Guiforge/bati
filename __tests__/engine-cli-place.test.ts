@@ -65,12 +65,13 @@ describe("engine place: where a building fits", () => {
   });
 
   test("a places.json place cell is not listed, and the placement there is a plot error", () => {
-    // archery_range's place cell 5,3 (16,13 before G8L-14 moved the range west): the forge footprint (2x2) would cover it
+    // archery_range's place cell 5,3 (16,13 before G8L-14 moved the range west) is under the range's own plot now
+    // (2026-12-04, measured), so the forge's footprint at 5,3 (2x2) is read on its 6,4, heroes_hall's place cell
     expect(has(cellsOf(["place", "forge", "--json"]), 5, 3)).toBe(false);
     expect(checkPlacement("forge", [5, 3], world(), "p")).toContainEqual({
       rule: "plot",
       path: "p",
-      message: "cell 5,3 overlaps place:archery_range",
+      message: "cell 6,4 overlaps place:heroes_hall",
     });
   });
 

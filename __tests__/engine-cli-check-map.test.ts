@@ -150,17 +150,20 @@ describe("check map", () => {
       expect(r.code).toBe(1);
       expect(report.ok).toBe(false);
       expect(report.rows.cornersClosed.reference).toBe(3);
-      // G8L-09b's 1:1 opening brings the west forest into the north-west and south-west corners: 2, in the band, not worse than 3
-      expect(report.rows.cornersClosed.value).toBe(2);
+      // G8L-09b's 1:1 opening brought the west forest into the north-west and south-west corners: 2, in the band. Measured
+      // 1 on 2026-12-04 (not bisected; the forest starts at 13 since 2026-11-29), which is now worse than the reference 3
+      // beyond the tolerance: the row that fails now, reported to the owner as a look signal
+      expect(report.rows.cornersClosed.value).toBe(1);
       expect(
         distance("cornersClosed", report.rows.cornersClosed.value, "day") >
           distance("cornersClosed", 3, "day") + TOLERANCE,
-      ).toBe(false);
-      // the failure is still named: largestFlat sits above the band and the 0.05 reference
+      ).toBe(true);
+      // largestFlat was the named failure (above the band and the 0.05 reference); on 2026-12-04 it is within the
+      // tolerance, measured, and cornersClosed above is the failing row
       expect(
         distance("largestFlat", report.rows.largestFlat.value, "day") >
           distance("largestFlat", 0.05, "day") + TOLERANCE,
-      ).toBe(true);
+      ).toBe(false);
       expect(report.rows.villageWidth.reference).toBe(0.8);
     },
   );

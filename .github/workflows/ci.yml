@@ -4,6 +4,11 @@ on:
   pull_request:
   push:
     branches: [main]
+  # The weekly whole run: the engine suites otherwise run only when an engine path moves, so this is
+  # what catches a dependency bump that broke them. Also the button to run them by hand.
+  schedule:
+    - cron: "17 4 * * 1"
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -108,7 +113,8 @@ jobs:
 
   # The village engine's suites (`npm run test:engine`, jest.engine.config.js), apart from the app's: the
   # engine does not change with each app release, and its suites are most of the suite's seconds. They
-  # run on every push to main, and on a pull request that touches a path below. Three jobs: `engine-paths`
+  # run on a pull request or a push to main that touches a path below, once a week on main, and by hand
+  # (owner, 2026-12-04: heavy suites must not slow the app's everyday work). Three jobs: `engine-paths`
   # decides whether they run, `engine-shard` runs them in 6 jest shards (about 90 min in one job on a
   # 4 vCPU runner was too close to the limit), and `engine` is the summary: it fails when a shard did,
   # merges the shards' coverage and holds it to the thresholds of jest.engine.config.js. `engine` always
@@ -134,12 +140,13 @@ jobs:
         env:
           EVENT: ${{ github.event_name }}
         run: |
-          if [ "$EVENT" != pull_request ]; then
+          if [ "$EVENT" != pull_request ] && [ "$EVENT" != push ]; then
             echo "run=true" >> "$GITHUB_OUTPUT"
             exit 0
           fi
+          # a push to main is a merge commit or a release commit: HEAD^1 is main before it
           changed=$(git diff --name-only HEAD^1 HEAD)
-          if printf '%s\n' "$changed" | grep -qE '^(src/engine/|src/village/|components/village/|tools/engine/|tools/render/|content/village/|__tests__/(engine|village-engine)-|__tests__/fixtures/engine/|__tests__/helpers/|docs/architecture/engine/|scripts/layout/|scripts/provenance\.json$|tools/engine-coverage-check\.js$|constants/(rawColors|isoPoc)\.ts$|jest\.|package(-lock)?\.json$|\.github/workflows/ci\.yml$)'; then
+          if printf '%s\n' "$changed" | grep -qE '^(src/engine/|src/village/|components/village/|tools/engine/|tools/render/|content/village/|__tests__/(engine|village-engine)-|__tests__/fixtures/engine/|__tests__/helpers/|docs/architecture/engine/|scripts/layout/|scripts/provenance\.json$|tools/engine-coverage-check\.js$|constants/(rawColors|isoPoc)\.ts$|jest\.|\.github/workflows/ci\.yml$)'; then
             echo "run=true" >> "$GITHUB_OUTPUT"
           else
             echo "run=false" >> "$GITHUB_OUTPUT"

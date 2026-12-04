@@ -26,6 +26,8 @@ Builds and measurements (dev, `--no-dev --minify`, `.perf` release): the `androi
 
 - **The full `npm test`** by default: CI runs it on every pull request and that is the gate. Run it
   by hand when a change touches jest, `jest.setup.ts` or Expo's globals, on the current LTS.
+- **`npm run test:engine`** (25 min sharded in CI, longer locally) unless you touched the village engine:
+  CI starts it only when an engine path moves, plus once a week. Never add a heavy suite to `npm test`.
 - **Expo Go**: it cannot run this app; use the dev build.
 - **`adb uninstall com.guiforge.bati`** (or `pm clear` on it) to fix `INSTALL_FAILED_UPDATE_INCOMPATIBLE`:
   it deletes the hero's SQLite database. The dev build installs beside it as `com.guiforge.bati.dev`

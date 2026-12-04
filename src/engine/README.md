@@ -28,8 +28,9 @@ What may import what is the table in `src/engine/CLAUDE.md` (Import rules), enfo
   that tests code in one of the folders above is named so, or its coverage lands in the wrong run.
 - Coverage: `npm run test:engine -- --coverage` holds `src/engine/`, `src/village/` and
   `tools/engine/` to their thresholds in `jest.engine.config.js`.
-- CI runs this when a pull request touches an engine path (the list is in `.github/workflows/ci.yml`),
-  and on every push to main: 6 jest shards (`engine-shard`, each with its threshold check off, coverage
+- CI runs this when a pull request or a push to main touches an engine path (the list is in
+  `.github/workflows/ci.yml`), once a week on main, and by hand (`gh workflow run CI`); a dependency
+  bump alone does not start it, the weekly run is its net: 6 jest shards (`engine-shard`, each with its threshold check off, coverage
   as JSON), then the `engine` job merges them and holds the sum to the thresholds of
   `jest.engine.config.js` (`tools/engine-coverage-check.js`). Locally it is one run with the thresholds on.
   The default `testTimeout` is 30 s; an explicit longer one multiplies `CI_TIMEOUT_FACTOR`

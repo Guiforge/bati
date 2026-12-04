@@ -146,7 +146,7 @@
     "language_ai_note": "Diese Sprache wurde von einer KI übersetzt, und bisher hat sie niemand gelesen, der fließend Deutsch spricht. Klingt ein Wort falsch? Sag es mir über „Feedback, eine Idee, ein Bug“ unten auf dieser Seite.",
     "avatar": "AVATAR",
     "village_name": "Name des Dorfs",
-    "crest_animal": "Dein Wächter",
+    "crest_animal": "Dein Schutztier",
     "village_section": "Dein Dorf",
     "avatar_custom": "Eigenes Foto",
     "tap_change": "Zum Ändern tippen",
@@ -884,8 +884,8 @@
     "tonight_tier_body": "Level {{level}}. Das Dorf bekommt ein neues Gesicht.",
     "tonight_tier_plain": "Das Dorf bekommt ein neues Gesicht.",
     "feast_view_village": "{{name}} ansehen",
-    "feast_reveal_kicker": "{{name}} hat einen Wächter",
-    "feast_reveal_kicker_unnamed": "Dein Dorf hat einen Wächter",
+    "feast_reveal_kicker": "{{name}} hat ein Schutztier",
+    "feast_reveal_kicker_unnamed": "Dein Dorf hat ein Schutztier",
     "feast_reveal_t1": "Im Wald regt sich etwas.",
     "feast_reveal_t2_bear": "Ein Bär kommt aus dem Wald.",
     "feast_reveal_t2_ermine": "Ein Hermelin schlüpft aus dem Wald.",
@@ -927,9 +927,9 @@
     "standing_equal": "Gleichauf mit deiner besten",
     "standing_gap": "{{gap}} unter deiner besten ({{value}}, {{date}})",
     "tonight_epilogue": "Deine Kampagne ist abgeschlossen.",
-    "tonight_week_kept_0": "Deine Sitzungen der Woche sind erledigt, und deine Flamme brennt weiter.",
+    "tonight_week_kept_0": "Deine Einheiten der Woche sind erledigt, und deine Flamme brennt weiter.",
     "tonight_week_kept_1": "Wochenziel erreicht: Der Minnesänger macht schon ein Lied daraus.",
-    "tonight_week_kept_2": "Alle Sitzungen, die du für diese Woche geplant hast, sind erledigt. Deine Flamme hält stand.",
+    "tonight_week_kept_2": "Alle Einheiten, die du für diese Woche geplant hast, sind erledigt. Deine Flamme hält stand.",
     "tonight_week_kept_3": "Woche gehalten. Der Schmied hat genickt, was bei ihm doppelt zählt.",
     "tonight_week_kept_4": "Das Lagerfeuer hält, und die Katze ist aus der Scheune gekommen, um sich zu wärmen.",
     "tonight_week_kept_5": "Wochenziel erreicht. Die Wächterin hat es zweimal in ihrem Register unterstrichen.",
@@ -937,7 +937,7 @@
     "tonight_flame_relit_1": "Bei {{days}} Tagen springt das Feuer so heftig wieder an, dass der Minnesänger seinen Hocker zurückzieht.",
     "tonight_oath_kept_0": "Du hast das Ziel deines Schwurs erreicht, und {{animal}} gratuliert dir.",
     "tonight_oath_kept_1": "Schwur gehalten. Der Minnesänger hat ihn schon in sein Lied aufgenommen, in den Refrain.",
-    "tonight_oath_kept_2": "Versprechen gehalten. Die Kämpferin hat ihre Kreide geholt, um einen Punkt zu markieren.",
+    "tonight_oath_kept_2": "Versprechen gehalten. Die Kämpferin hat ihre Kreide geholt, um einen Strich zu machen.",
     "tonight_anniversary_one": "Dein Dorf ist ein Jahr alt.",
     "tonight_anniversary_other": "Dein Dorf ist {{count}} Jahre alt.",
     "expedition_lap": "Aktuelle Wegstunde",
@@ -1036,8 +1036,8 @@
     "lead_nothing_month": "Im {{month}} noch kein Training.",
     "lead_record": "Neuer Rekord {{when}} bei {{movement}}.",
     "lead_rest_lit": "Heute nichts, und nichts verloren: Die Flamme hält bis {{day}}.",
-    "lead_rest_dormant_one": "Heute nichts. Das Feuer glimmt, deine Flamme von {{days}} Tag bleibt.",
-    "lead_rest_dormant_other": "Heute nichts. Das Feuer glimmt, deine Flamme von {{days}} Tagen bleibt.",
+    "lead_rest_dormant_one": "Heute nichts. Das Feuer glimmt, deine Flamme bleibt bei {{days}} Tag.",
+    "lead_rest_dormant_other": "Heute nichts. Das Feuer glimmt, deine Flamme bleibt bei {{days}} Tagen.",
     "lead_rest_out_one": "Heute nichts. {{count}} Einheit in sieben Tagen entzündet die Flamme wieder.",
     "lead_rest_out_other": "Heute nichts. {{count}} Einheiten in sieben Tagen entzünden die Flamme wieder.",
     "lead_veteran_since": "Seit {{month}} ist kein Rekord gefallen.",
@@ -1497,7 +1497,7 @@
     "crest_why_title_boar": "Warum das Wildschwein?",
     "crest_why_center_boar": "In der Mitte steht dein Wildschwein.",
     "crest_pick_desc_boar": "ein bisschen von allem",
-    "crest_why_intro": "Dein Wächter ergibt sich aus dem, was du in deinen Einheiten in Bati am häufigsten gemacht hast.",
+    "crest_why_intro": "Dein Schutztier ergibt sich aus dem, was du in deinen Einheiten in Bati am häufigsten gemacht hast.",
     "crest_why_bars": "Deine ersten 8 Einheiten",
     "crest_why_flame": "Oben steht deine längste Flamme.",
     "crest_why_rings": "Unten steht ein Ring für jedes Jahr des Dorfes.",
@@ -1505,10 +1505,10 @@
     "crest_why_chosen": "Von dir gewählt. Deine Einheiten sehen anders aus: {{n}} von 8 waren {{part}}, das wäre {{animal}}.",
     "crest_why_chosen_mixed": "Von dir gewählt. Deine Einheiten dagegen verteilen sich: {{list}}.",
     "crest_why_boar": "Deine ersten 8 Einheiten verteilen sich: {{list}}.",
-    "crest_why_pick": "Anderen Wächter wählen",
-    "crest_why_reset": "Zum Wächter deiner Einheiten zurückkehren",
-    "crest_pick_title": "Dein Wächter",
-    "crest_pick_stage": "Welchen du auch wählst, dein Wächter bleibt auf seiner Stufe: {{stage}}.",
+    "crest_why_pick": "Anderes Schutztier wählen",
+    "crest_why_reset": "Zum Schutztier deiner Einheiten zurückkehren",
+    "crest_pick_title": "Dein Schutztier",
+    "crest_pick_stage": "Welches du auch wählst, dein Schutztier bleibt auf seiner Stufe: {{stage}}.",
     "crest_pick_auto": "Das Tier deiner Einheiten ({{animal}})",
     "crest_pick_auto_sub": "{{practice}}, {{n}} von 8 Einheiten",
     "crest_count_strength": "Krafttraining",
@@ -1975,7 +1975,7 @@
         "Das Schwerste an diesem Handwerk ist, im richtigen Moment aufzuhören.",
         "Mach weiter, wann du willst. Ich hab's nicht eilig.",
         "Dreißig Jahre auf Metall geschlagen. Ich habe gelernt, eine Pause zu achten.",
-        "Schmiede in Ruhe. Der Lehrling schläft auf dem Blasebalg.",
+        "Die Schmiede ruht. Der Lehrling schläft auf dem Blasebalg.",
         "Atme, das Eisen kann warten.",
         "Ich lege den Hammer auch weg. Wir fangen zusammen wieder an.",
         "Noch ein Satz, und ein guter."
@@ -2019,7 +2019,7 @@
         "Ich nutze deine Pause, um mein Teleskop zu putzen. Wir machen weiter, wann du willst."
       ],
       "comeback": [
-        "Heute Abend habe ich deine Einheit beobachtet statt den Himmel, und bin ihr bis zum Ende gefolgt.",
+        "Heute Abend habe ich statt des Himmels deine Einheit beobachtet, bis zum Schluss.",
         "Während du deine Einheit gemacht hast, habe ich einen neuen Stern gefunden, und ich glaube, ich nenne ihn nach deinem Dorf.",
         "Einheit geschafft, und jede Einheit wie diese lässt das Dorf ein Stück weiter wachsen.",
         "Ich habe den Rauch des Lagerfeuers höher steigen sehen, als du fertig warst. Das Dorf hat deine Einheit gefeiert, glaube ich.",
@@ -2046,7 +2046,7 @@
         "Wähle, oder lass es. Beides sind gültige Antworten.",
         "Nimm dir Zeit zum Lesen, es gibt immer eine Quest, auf die du Lust bekommst.",
         "Wählen braucht Zeit, und währenddessen sehe ich den Wolken nach.",
-        "Dein Journal hält jede Einheit mit Datum fest, wie ich jeden Stern an seinem Platz."
+        "Dein Tagebuch hält jede Einheit mit Datum fest, wie ich jeden Stern an seinem Platz."
       ]
     },
     "herbalist": {
@@ -2054,7 +2054,7 @@
         "Trink. Sonst bereust du es in einer Stunde.",
         "Der Atem kommt vor den Beinen zurück. Immer in dieser Reihenfolge. Keine Sorge.",
         "Ich habe Mittel gegen vieles. Gegen Ungeduld habe ich keins gefunden.",
-        "Ruh dich in Ruhe aus: Beim Ausruhen repariert sich der Körper.",
+        "Ruh dich ganz entspannt aus: In der Pause erholt sich der Körper.",
         "Setz dich, wenn du willst. Die Leute halten das für Schummeln. Sie irren sich.",
         "Ein stechender Schmerz ist keine Anstrengung. Hör auf, ich bin morgen noch da.",
         "Hör auf, wann du willst. Sogar die Ziege macht Pausen, und die ist stur.",
@@ -2063,7 +2063,7 @@
         "Atme durch die Nase. Reine Rohrleitung, sonst nichts.",
         "Niemand dankt mir, wenn ich sage, sie sollen sich ausruhen, und am Ende tun es alle.",
         "Lass die Hände einen Moment hängen. Eine Pause wirkt besser, wenn du loslässt.",
-        "Setz dich, wenn du magst, aber links, die rechte Bank kippt.",
+        "Setz dich, wenn du magst, aber links, die rechte Bank steht schief.",
         "Trink einen Schluck. Der nächste Satz kann warten."
       ],
       "village_visit": [
@@ -2073,7 +2073,7 @@
         "Jede zusätzliche Mauer ist ein Luftzug weniger. Das zählt, im Winter.",
         "Ich erkenne jedes Dach an seinem Rauch. Ein nutzloses Talent, ich weiß.",
         "Nimm dir einen Moment und sieh dir dein Dorf an. Du hast es gebaut, Einheit für Einheit.",
-        "Sieh dir die Schornsteine an: Jedes Haus hat sein Feuer, der Winter wird milder.",
+        "Sieh dir die Schornsteine an: Jedes Haus hat jetzt sein Feuer, der Winter kann kommen.",
         "Schau die Wege entlang. Dort wachsen jetzt Blumen, weil das Dorf größer ist.",
         "Schau es an, ohne etwas verbessern zu wollen. Auch das ist eine Übung.",
         "Die Kinder haben jetzt Platz zum Rennen. Das ist alle meine Salben wert.",
@@ -2120,7 +2120,7 @@
         "Es ist ein schöner Ort. Das sage ich selten, also schreib es dir irgendwo auf.",
         "Man hat bei mir eine Ballade bestellt. Den Titel habe ich fertig. Der Rest muss warten.",
         "Pst. Ich habe einen Refrain. Ach nein. Das war die Mühle.",
-        "Wer singt da? Ah. Das Huhn. Sie hält den Ton länger als ich, und ohne Laute.",
+        "Wer singt da? Ah. Die Henne. Sie hält den Ton länger als ich, und ohne Laute.",
         "Neue Strophe: Die Ziege steht auf der Mauer, und die Wache bekommt sie nicht herunter."
       ],
       "comeback": [
@@ -2209,7 +2209,7 @@
         "Lieber sehe ich dich langsam wählen als in die falsche Richtung rennen.",
         "Die Mauern höher als am Anfang, mehr Dächer als vorher. Ich schreibe so etwas auf.",
         "Von hier oben sieht man besser als von da unten.",
-        "Questliste: Lies sie gut, bevor du aufbrichst, das erspart Umwege.",
+        "Questliste: Lies sie genau, bevor du aufbrichst, das erspart Umwege.",
         "Du bereitest dich vor. Man sieht es nicht sofort, aber hinterher schon.",
         "Ich notiere, was vorbeikommt. Du notierst, was dich reizt. Eigentlich dasselbe Handwerk.",
         "In einer Liste gibt es nichts zu fürchten. Ich prüfe das. Das ist mein Job.",
@@ -2231,7 +2231,7 @@
       "high_road": [
         "Deine Hohe Straße, die Straße aus all deinen Touren, ist gerade einen Rang gestiegen.",
         "Ein weiterer Rang auf der Hohen Straße. Jede Tour macht diese Straße länger.",
-        "Von hier oben: Die Straße ist länger als letzten Monat, und deine Touren haben sie gedehnt.",
+        "Von hier oben: Die Straße ist länger als letzten Monat, deine Touren haben sie verlängert.",
         "Die Händler nutzen das neue Stück schon. Sie denken, es war immer da. Lass sie.",
         "Karte aktualisiert: Die Hohe Straße reicht weiter, ich habe sie gerade neu gezeichnet.",
         "Längere Straße. Ich kann ihr weiter folgen als vorher, bis zum neuen Meilenstein.",
@@ -2419,7 +2419,7 @@
     },
     "handoff": {
       "intro": "Bati kann diese Clouds noch nicht direkt erreichen. Zwei Wege funktionieren heute.",
-      "onceTitle": "Dein Dorf einmal umziehen",
+      "onceTitle": "Dein Dorf einmal mitnehmen",
       "onceOnboarding": "Auf deinem anderen Gerät: Einstellungen, Datei speichern, und bring die Datei zu diesem (Quick Share, E-Mail, {{service}}). Dann hier: „Mein Dorf wiederherstellen“ antippen, dann „In einer Datei“, und dein Bati-Passwort eingeben.",
       "onceSettings": "Auf deinem anderen Gerät: Einstellungen, Datei speichern, und bring die Datei zu diesem (Quick Share, E-Mail, {{service}}). Dann hier: Einstellungen, Sicherung wiederherstellen.",
       "stepTitle": "Deine Geräte gleich halten",
@@ -2675,7 +2675,7 @@
     "rate": "Tempo oder Geschwindigkeit",
     "rate_pace": "Tempo",
     "rate_speed": "Geschwindigkeit",
-    "rate_note": "Wird in Anzeige, Sieg, Journal und geteilter Karte gleich gelesen.",
+    "rate_note": "Wird in Anzeige, Sieg, Tagebuch und geteilter Karte gleich gelesen.",
     "buzz": "Vibration",
     "buzz_1": "Jede Wegstunde",
     "buzz_5": "Alle 5 Wegstunden",
@@ -2762,7 +2762,7 @@
     "rowAskAgain": "Passwort nötig",
     "unlock": {
       "title": "Dein Passwort wieder eingeben",
-      "body": "Die Verschlüsselung war für dein Dorf eingeschaltet, aber dieses Telefon hat den Schlüssel nicht. Dein Dorf ist auf diesem Telefon sicher.",
+      "body": "Die Verschlüsselung war für dein Dorf eingeschaltet, aber dieses Handy hat den Schlüssel nicht. Dein Dorf ist auf diesem Handy sicher.",
       "haveCta": "Ich habe schon ein Passwort",
       "newCta": "Neues Passwort erstellen",
       "sourceBody": "Wo soll Bati nach etwas suchen, das mit deinem Passwort verschlossen ist?",
@@ -2936,7 +2936,7 @@
     "fire_dragon": {
       "name": "Feuerschuppe",
       "legendaryName": "Feuerschuppe der Gekrönte",
-      "victory_line": "Nach deiner Sitzung hat Feuerschuppe die Höhle zurückgegeben und dabei Funken gespuckt.",
+      "victory_line": "Nach deiner Einheit hat Feuerschuppe die Höhle zurückgegeben und dabei Funken gespuckt.",
       "arrival": "Diese Höhle ist mein Schlafzimmer, und dein Dorf hat mich geweckt.",
       "departure": "Behalt deine Höhle. Ich schlafe auf einem Vulkan, da ist es ruhiger.",
       "idle": [
@@ -2964,7 +2964,7 @@
     "stone_golem": {
       "name": "Der Steinbruchkönig",
       "legendaryName": "Der Große Steinbruchkönig",
-      "victory_line": "Nach deiner Sitzung hat der Steinbruchkönig seine Steine in deiner Mauer gelassen und ist heimgegangen.",
+      "victory_line": "Nach deiner Einheit ließ der Steinbruchkönig seine Steine in deiner Mauer und ging heim.",
       "arrival": "Die Steine deiner Mauer stammen aus meinem Steinbruch. Ich hole sie zurück.",
       "departure": "Behalt sie. Bei dir halten sie besser zusammen, die Undankbaren.",
       "idle": [
@@ -2989,7 +2989,7 @@
     "shadow_serpent": {
       "name": "Nachtschlinge",
       "legendaryName": "Nachtschlinge die Riesige",
-      "victory_line": "Deine Sitzung hat die letzte Laterne entzündet. Nachtschlinge hatte keinen Platz mehr.",
+      "victory_line": "Deine Einheit hat die letzte Laterne entzündet. Nachtschlinge hatte keinen Platz mehr.",
       "arrival": "Dein Dorf hat zu viele Laternen. Ich lösche sie aus und behalte die Nacht für mich.",
       "departure": "Bei all diesen Laternen beende ich meine Nacht lieber anderswo.",
       "idle": [
@@ -3009,7 +3009,7 @@
         "Ich bin in den Schatten geglitten. Dein Schlag hat nur die Hälfte von mir erwischt."
       ],
       "enrage": [
-        "Löscht diese Laternen! Alle!",
+        "Lösch diese Laternen! Alle!",
         "Schluss mit dem Warten!",
         "Wieder eine Laterne angezündet! Jetzt reicht es!"
       ]
@@ -3017,7 +3017,7 @@
     "forest_titan": {
       "name": "Wurzelvater",
       "legendaryName": "Der Wurzelgroßvater",
-      "victory_line": "Nach deiner Sitzung hat Wurzelvater seine Wurzeln unter deinem Pflaster hervorgezogen.",
+      "victory_line": "Nach deiner Einheit hat Wurzelvater seine Wurzeln unter deinem Pflaster hervorgezogen.",
       "arrival": "Rück ein Stück, meine Wurzeln waren vor deinen Mauern hier.",
       "departure": "Im Frühling schaue ich nach deinem Apfelbaum, er ist gut gepflegt.",
       "idle": [
@@ -3070,7 +3070,7 @@
     "iron_golem": {
       "name": "Der Eisenbaron",
       "legendaryName": "Der Stahlbaron",
-      "victory_line": "Nach deiner Sitzung ist der Eisenbaron abgezogen, ohne ein Stück von deinem Eisen.",
+      "victory_line": "Nach deiner Einheit ist der Eisenbaron abgezogen, ohne ein Stück von deinem Eisen.",
       "arrival": "Ich bin der Eisenbaron. Alles Eisen in deinem Dorf gehört von Rechts wegen mir.",
       "departure": "Behalt dein Eisen. Ein Baron jagt nicht Hufeisen hinterher.",
       "idle": [
@@ -3384,7 +3384,7 @@
     "history_progress": "{{done}} von {{total}} gesendet",
     "history_stop": "Anhalten",
     "history_question_title": "Auch deine früheren Einheiten senden?",
-    "history_question_body": "Die Einheiten, die schon in deinem Journal stehen, gehen mit, die neuesten zuerst. Du kannst es auch später auf diesem Bildschirm tun.",
+    "history_question_body": "Die Einheiten, die schon in deinem Tagebuch stehen, gehen mit, die neuesten zuerst. Du kannst es auch später auf diesem Bildschirm tun.",
     "history_yes": "Ja, senden",
     "history_later": "Jetzt nicht",
     "failed_one": "{{count}} Einheit von Health Connect abgelehnt. Bati versucht es nach dem nächsten Update erneut.",

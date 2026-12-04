@@ -957,10 +957,10 @@
     "standing_gap": "{{gap}} por debajo de tu mejor ({{value}}, {{date}})",
     "tonight_epilogue": "Tu campaña ha terminado.",
     "tonight_week_kept_0": "Tus sesiones de la semana están hechas, y tu llama sigue ardiendo.",
-    "tonight_week_kept_1": "Cuota de la semana cumplida: el Juglar ya está haciendo una canción.",
+    "tonight_week_kept_1": "Cuota de la semana cumplida: el Juglar ya está componiendo una canción con ello.",
     "tonight_week_kept_2": "Todas las sesiones que planeaste esta semana están hechas. Tu llama aguanta bien.",
     "tonight_week_kept_3": "Semana cumplida. El Herrero asintió, algo que en él cuenta doble.",
-    "tonight_week_kept_4": "La fogata aguanta, y el gato ha bajado del granero para calentarse.",
+    "tonight_week_kept_4": "La fogata aguanta, y el gato ha bajado del Granero para calentarse.",
     "tonight_week_kept_5": "Cuota de la semana cumplida. La Vigía la subrayó dos veces en su registro.",
     "tonight_flame_relit_0": "El fuego vuelve a prender, y tu llama recupera sus {{days}} días.",
     "tonight_flame_relit_1": "A los {{days}} días el fuego vuelve con tanta fuerza que el Juglar echa atrás su taburete.",
@@ -1977,7 +1977,7 @@
     "protectHeavyBody": "La copia de Google se detiene a los 25 MB. Elige una copia propia.",
     "protectNoLockTitle": "Android no hace copia de Bati",
     "protectNoLockBody": "Tu teléfono no tiene bloqueo de pantalla. Activa la copia automática.",
-    "heroSize": "Tu aldea: {{total}} MB, de los cuales fotos {{photos}} MB",
+    "heroSize": "Tu aldea: {{total}} MB, de ellos {{photos}} MB en fotos",
     "lastBackupToday": "Última copia: hoy",
     "lastBackupDays_one": "Última copia hace {{count}} día",
     "lastBackupDays_many": "Última copia hace {{count}} días",
@@ -2079,7 +2079,7 @@
       "menu_visit": [
         "Estás mirando. Eso ya es una forma de trabajo, siendo generosos.",
         "Si una misión no te encaja, elige otra. Yo cambio de martillo sin parar.",
-        "¿Demasiadas? Coge la primera. Una misión se juzga haciéndola.",
+        "¿Demasiadas? Toma la primera. Una misión se juzga haciéndola.",
         "Yo decido a martillazos. Tú puedes pensar antes. Eso es un lujo.",
         "Míralo todo, elige una cosa. Así no te dispersas.",
         "El hierro se enfría mientras eliges.",
@@ -2118,7 +2118,7 @@
         "Vi subir más alto el humo de la fogata cuando terminaste. Creo que la aldea celebraba tu sesión.",
         "Mientras alguien ponga una piedra, la aldea crece, y esta noche alguien la puso.",
         "Sesión terminada, y bien terminada. La apunto enseguida en mi cuaderno.",
-        "Dicen que las grandes cosas se hacen despacio, lo que me conviene, con mi ritmo.",
+        "Dicen que las grandes cosas se hacen despacio, y eso me viene bien, con lo lento que voy.",
         "El muro ha recibido una piedra más. La anoté, entre dos estrellas."
       ],
       "guide_home": [
@@ -2156,18 +2156,18 @@
         "Respira por la nariz. Son tuberías, sin más.",
         "Nadie me da las gracias por un consejo de descanso, y todos acaban siguiéndolo.",
         "Deja caer las manos un momento. El descanso funciona mejor si lo sueltas todo.",
-        "Siéntate si quieres, pero a la izquierda, el banco de la derecha se inclina.",
+        "Siéntate si quieres, pero a la izquierda, el banco de la derecha cojea.",
         "Bebe un poco. La siguiente serie puede esperar."
       ],
       "village_visit": [
         "Mi huerto se ha duplicado. No me quejo, pero escardo el doble.",
         "Mira ese rincón vacío. Plantaré hierbas ahí cuando la aldea crezca.",
-        "No cojas la menta del talud, la conté esta mañana y la vuelvo a contar esta noche.",
+        "No arranques la menta del talud, la conté esta mañana y la vuelvo a contar esta noche.",
         "Cada muro de más es una corriente de aire de menos. Eso cuenta, en invierno.",
         "Reconozco cada tejado por su humo. Un talento inútil, lo sé.",
         "Mira tu aldea un momento. La has construido tú, sesión a sesión.",
         "Mira las chimeneas: cada casa tiene ya su fuego, y el invierno dará menos miedo.",
-        "Mira los bordes de los caminos. Allí crecen flores desde que la aldea crece.",
+        "Mira los bordes de los caminos. Desde que la aldea es más grande, ahí salen flores.",
         "Míralo sin intentar arreglar nada. Eso también es un ejercicio.",
         "Los niños tienen sitio para correr. Eso vale todos mis ungüentos.",
         "Cuenta los tejados si quieres. Hay más que al principio.",
@@ -2182,7 +2182,7 @@
     },
     "minstrel": {
       "rest": [
-        "Ni un gesto. Una rima para «naranja»… No. Nadie la tiene.",
+        "No te muevas. Una rima para «lápiz»… No. Nadie la tiene.",
         "En la canción de tu sesión, esta pausa será una nota larga y suave.",
         "Añado un verso. Dos, vamos. ¿Nadie me para?",
         "Descansa, te toco una melodía mientras tomas aliento.",
@@ -2230,7 +2230,7 @@
     "farmer": {
       "rest": [
         "Llevo toda la mañana cargando sacos, así que nos sentamos y el molino esperará.",
-        "El campo de abajo duerme este año, así que lo dejo, tiene buena pinta.",
+        "El campo de abajo duerme este año, así que lo dejo, se le ve a gusto.",
         "El trabajo seguirá aquí dentro de dos minutos. Así de fiel es.",
         "No se cosecha sembrando con más fuerza. Tardé diez años en aprenderlo.",
         "¿Cada cuánto haces esto? Da igual. Lo que cuenta es volver.",
@@ -2271,7 +2271,7 @@
       "boss_defeated": [
         "Jefe fuera. Victoria para la aldea.",
         "Cedió. Y con estilo.",
-        "Terminó a lo grande. Nada que objetar.",
+        "Final a lo grande. Nada que objetar.",
         "El próximo ya habrá oído hablar de ti.",
         "Resististe. Eso es más raro que la fuerza.",
         "Momento único. Disfrútalo un segundo.",
@@ -2281,7 +2281,7 @@
     },
     "watcher": {
       "boss_defeated": [
-        "Jefe marchado. El camino está libre.",
+        "El jefe se fue. El camino está libre.",
         "Avistado en la cresta hace semanas. No habría apostado por el resultado.",
         "Camino del este: tranquilo. Gracias a ti.",
         "Desde la torre se ve lo que viene. Esta noche, nada.",
@@ -2302,7 +2302,7 @@
         "Prefiero verte elegir despacio que correr en la dirección equivocada.",
         "Muros más altos que al principio, más tejados que antes. Estas cosas las apunto.",
         "Desde aquí arriba se ve mejor que desde abajo.",
-        "Lista de misiones: léela bien antes de salir, evita rodeos.",
+        "Lista de misiones: léela bien antes de salir, te ahorra rodeos.",
         "Te estás preparando. No se nota enseguida, pero se nota después.",
         "Yo apunto lo que pasa. Tú apuntas lo que te tienta. En el fondo, el mismo oficio.",
         "No hay nada que temer en una lista. Lo compruebo. Es mi trabajo.",
@@ -3027,7 +3027,7 @@
     "16": "Catedral",
     "17": "Maravilla",
     "18": "Gran Obra",
-    "19": "Muro de los siglos",
+    "19": "Muro milenario",
     "20": "Bóveda celeste"
   },
   "paths": {
@@ -3076,7 +3076,7 @@
       "legendaryName": "El Gran Rey de la Cantera",
       "victory_line": "Tras tu sesión, el Rey de la Cantera dejó sus piedras en tu muro y se fue a casa.",
       "arrival": "Las piedras de tu muro vienen de mi cantera. He venido a recuperarlas.",
-      "departure": "Quédatelas. Se sostienen mejor en tu casa, las ingratas.",
+      "departure": "Quédatelas. Se portan mejor contigo, las ingratas.",
       "idle": [
         "Yo estaba aquí antes que tu aldea.",
         "Las montañas no tienen prisa.",
@@ -3110,7 +3110,7 @@
         "Una sombra fresquita bajo tu muro. Me instalo."
       ],
       "crit": [
-        "Me has visto. Es raro.",
+        "Me has visto. Eso pasa poco.",
         "Rápido. Ese golpe no lo vi venir.",
         "Ese ha iluminado un rincón. No me gusta."
       ],
@@ -3145,7 +3145,7 @@
       "resist": ["Corteza. Solo corteza.", "Golpeas el musgo. No siento nada."],
       "enrage": [
         "¡Todo el bosque se despierta!",
-        "¡Aparta tu aldea un poco más lejos! ¡Solo un poco!",
+        "¡Aparta tu aldea un poco! ¡Solo un poco!",
         "¡Tengo raíces bajo todos tus adoquines! ¡Todos!"
       ]
     },
@@ -3156,11 +3156,11 @@
       "arrival": "Perdona por los postigos, pero el viento que mueve tu molino es mío.",
       "departure": "Tu molino gira sin mí. Muy bien, soplaré en otro sitio.",
       "idle": [
-        "Golpeas en el vacío.",
+        "Golpeas al aire.",
         "Atrápame, pues.",
         "¿Has visto volar ese sombrero? Era yo.",
         "Soplo para llevarme tu colada, y solo se seca. No era el plan.",
-        "Los postigos que golpean soy yo."
+        "¿Esos postigos que golpean? Soy yo."
       ],
       "crit": [
         "Has golpeado al viento.",
@@ -3220,9 +3220,9 @@
     ],
     "consecutive_days": [
       {
-        "line_one": "¡Ni un día de descanso desde hace {{count}} día! Tómate uno para evitar el sobreentrenamiento.",
-        "line_other": "¡Ni un día de descanso desde hace {{count}} días! Tómate uno para evitar el sobreentrenamiento.",
-        "line_many": "¡Has entrenado {{count}} días seguidos! Tómate un día de descanso para no sobreentrenarte."
+        "line_one": "Llevas {{count}} día seguido entrenando. Tómate uno de descanso para evitar el sobreentrenamiento.",
+        "line_other": "Llevas {{count}} días seguidos entrenando. Tómate uno de descanso para evitar el sobreentrenamiento.",
+        "line_many": "Llevas {{count}} días seguidos entrenando. Tómate uno de descanso para evitar el sobreentrenamiento."
       },
       {
         "line_one": "{{count}} día seguido sin pausa. Hasta el Herrero deja el martillo.",
@@ -3237,9 +3237,9 @@
     ],
     "high_volume": [
       {
-        "line_one": "¡Has hecho {{count}} entrenamiento esta semana! Tu cuerpo necesita tiempo para recuperarse y hacerse más fuerte.",
-        "line_other": "¡Has hecho {{count}} entrenamientos esta semana! Tu cuerpo necesita tiempo para recuperarse y hacerse más fuerte.",
-        "line_many": "¡{{count}} entrenamientos esta semana! Tu cuerpo necesita tiempo para recuperarse y hacerse más fuerte."
+        "line_one": "Has hecho {{count}} entrenamiento esta semana. Tu cuerpo necesita tiempo para recuperarse y hacerse más fuerte.",
+        "line_other": "Has hecho {{count}} entrenamientos esta semana. Tu cuerpo necesita tiempo para recuperarse y hacerse más fuerte.",
+        "line_many": "Has hecho {{count}} entrenamientos esta semana. Tu cuerpo necesita tiempo para recuperarse y hacerse más fuerte."
       },
       {
         "line_one": "{{count}} entrenamiento esta semana, es mucho volumen. La fuerza se construye durante la recuperación.",

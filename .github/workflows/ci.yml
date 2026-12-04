@@ -136,7 +136,7 @@ jobs:
             exit 0
           fi
           changed=$(git diff --name-only HEAD^1 HEAD)
-          if printf '%s\n' "$changed" | grep -qE '^(src/engine/|src/village/|components/village/|tools/engine/|tools/render/|content/village/|__tests__/(engine|village-engine)-|__tests__/fixtures/engine/|__tests__/helpers/|docs/architecture/engine/|scripts/layout/|scripts/provenance\.json$|scripts/engine-coverage-check\.js$|constants/(rawColors|isoPoc)\.ts$|jest\.|package(-lock)?\.json$|\.github/workflows/ci\.yml$)'; then
+          if printf '%s\n' "$changed" | grep -qE '^(src/engine/|src/village/|components/village/|tools/engine/|tools/render/|content/village/|__tests__/(engine|village-engine)-|__tests__/fixtures/engine/|__tests__/helpers/|docs/architecture/engine/|scripts/layout/|scripts/provenance\.json$|tools/engine-coverage-check\.js$|constants/(rawColors|isoPoc)\.ts$|jest\.|package(-lock)?\.json$|\.github/workflows/ci\.yml$)'; then
             echo "run=true" >> "$GITHUB_OUTPUT"
           else
             echo "run=false" >> "$GITHUB_OUTPUT"
@@ -212,8 +212,8 @@ jobs:
           path: engine-coverage
       - if: needs.engine-paths.outputs.run == 'true'
         run: |
-          node scripts/engine-coverage-check.js --self-check
-          node scripts/engine-coverage-check.js engine-coverage
+          node tools/engine-coverage-check.js --self-check
+          node tools/engine-coverage-check.js engine-coverage
 
   # The pre-commit hook reads staged changes only, and --no-verify skips it. This reads every commit
   # and is its own job so that one full clone is not paid for by the checks above.

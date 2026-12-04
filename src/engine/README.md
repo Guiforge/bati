@@ -31,6 +31,6 @@ What may import what is the table in `src/engine/CLAUDE.md` (Import rules), enfo
 - CI runs this when a pull request touches an engine path (the list is in `.github/workflows/ci.yml`),
   and on every push to main: 6 jest shards (`engine-shard`, each with its threshold check off, coverage
   as JSON), then the `engine` job merges them and holds the sum to the thresholds of
-  `jest.engine.config.js` (`scripts/engine-coverage-check.js`). Locally it is one run with the thresholds on.
+  `jest.engine.config.js` (`tools/engine-coverage-check.js`). Locally it is one run with the thresholds on.
   The default `testTimeout` is 30 s; an explicit longer one multiplies `CI_TIMEOUT_FACTOR`
   (`__tests__/helpers/ciTimeout.ts`, 4 on CI).

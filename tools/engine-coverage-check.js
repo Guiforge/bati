@@ -1,12 +1,11 @@
 // Merges the coverage-final.json each `engine` shard of CI wrote and holds the merged run to the
 // thresholds of jest.engine.config.js, per path group, the way jest does (a group is every file under
 // its path, its percentage computed over their summed totals). Usage:
-//   node scripts/engine-coverage-check.js <dir with the shards' coverage-final.json, searched recursively>
+//   node tools/engine-coverage-check.js <dir with the shards' coverage-final.json, searched recursively>
 // `--self-check` runs an assert-based check of the merge and the comparison on synthetic data.
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
-// biome-ignore lint/correctness/noUndeclaredDependencies: a dependency of jest, which is what writes the coverage this reads; adding it to package.json would add a dependency
 const { createCoverageMap, createCoverageSummary } = require("istanbul-lib-coverage");
 
 const KEYS = ["statements", "branches", "functions", "lines"];
@@ -70,7 +69,7 @@ if (process.argv[2] === "--self-check") {
   selfCheck();
 } else {
   const dir = process.argv[2];
-  assert(dir, "usage: node scripts/engine-coverage-check.js <dir>");
+  assert(dir, "usage: node tools/engine-coverage-check.js <dir>");
   const rootDir = path.resolve(__dirname, "..");
   const { coverageThreshold } = require(path.join(rootDir, "jest.engine.config.js"));
   const jsons = findJson(dir);

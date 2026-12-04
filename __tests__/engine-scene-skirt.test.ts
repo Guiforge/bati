@@ -137,6 +137,24 @@ describe("skirt entities of composeScene", () => {
     }
   });
 
+  // 2026-12-04, owner: padded canvases share decode sizes (distinctDecodePairs 56 to 51 standard, 59 to 54 lite)
+  test.each(LEVELS)(
+    "level %i: a skirt's pose is its painted box padded right and down to the next multiple of 8 dp",
+    (level) => {
+      const patches = skirts(at(realContent, level).layers.ground);
+      expect(patches.length).toBeGreaterThan(0);
+      for (const p of patches) {
+        const [w, h] = p.traits.painted ?? [0, 0];
+        expect(w).toBeGreaterThan(0);
+        expect([p.pose.w % 8, p.pose.h % 8]).toEqual([0, 0]);
+        expect(p.pose.w - w).toBeGreaterThanOrEqual(0);
+        expect(p.pose.w - w).toBeLessThan(8);
+        expect(p.pose.h - h).toBeGreaterThanOrEqual(0);
+        expect(p.pose.h - h).toBeLessThan(8);
+      }
+    },
+  );
+
   test("the same building and cell give byte-identical skirts across two composes", () => {
     const a = at(shipping, 12);
     const b = at(shipping, 12);

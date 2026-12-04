@@ -105,6 +105,22 @@ describe("one skirt's raster", () => {
     }
   });
 
+  // 2026-12-04: the pose is padded to an 8 dp grid (distinctDecodePairs); the padding paints nothing
+  withRender("is transparent right of and below its painted box", () => {
+    const e = toBake().find(
+      (s) => Math.ceil((s.traits.painted?.[0] ?? 0) * K) < Math.ceil(s.pose.w * K),
+    );
+    assert(e?.traits.painted);
+    const [pw, ph] = e.traits.painted.map((v) => Math.ceil(v * K)) as [number, number];
+    for (const light of ["day", "night"] as const) {
+      const r = bakeSkirt(e, light).raster;
+      const outside = Array.from({ length: r.w * r.h }, (_, n) => n)
+        .filter((n) => n % r.w >= pw || Math.floor(n / r.w) >= ph)
+        .reduce((sum, n) => sum + (r.data[n * 4 + 3] ?? 0), 0);
+      expect(outside).toBe(0);
+    }
+  });
+
   test("every trophy has a painted yard whose box holds its footprint's centre", () => {
     const yards = yardsOf();
     for (const e of toBake()) {

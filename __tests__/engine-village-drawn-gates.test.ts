@@ -22,6 +22,11 @@ describe("claimableIds, a gate without a rank", () => {
     expect(claimableIds(input(6, 4))).toEqual(["watch"]);
   });
 
+  test("an upgrade never claimed (no entry in the bases) counts from base 0", () => {
+    expect(claimableIds({ ...input(6, 0), bases: {} })).toEqual(["watch"]);
+    expect(claimableIds({ ...input(0, 0), bases: {} })).toEqual([]);
+  });
+
   test("waits for nothing while the base stays on one side of the gate", () => {
     expect(claimableIds(input(4, 1))).toEqual([]);
     expect(claimableIds(input(7, 6))).toEqual([]);

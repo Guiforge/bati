@@ -2,11 +2,13 @@
 // alpha (so a repainted or resized sprite casts its new shape on the next bake), and the warm heart / darker rim grade
 // of the ground from level 6. The ground raster takes the shadows of what stands whatever the hero's ranks (decor,
 // forest, walls, hedges, the statue) and the grade; each building's skirt takes its own stage's shadow.
+
 import * as content from "@/content/village/generated/index.node";
 import { type Point, project, tileAt } from "@/src/engine/core/projection";
 import { islandOn } from "@/src/engine/scene/fields";
 import { SUN } from "@/src/engine/scene/shadows";
 import type { Entity, Rect, Scene } from "@/src/engine/scene/types";
+import { at0 } from "./at0";
 import { fileDigest } from "./bake-cache";
 import { DAY_LOOK } from "./day-look";
 import { colour, contain, fillMask, type Raster } from "./png/draw";
@@ -60,7 +62,7 @@ function boxPass(a: Float32Array, w: number, h: number, r: number, rows: boolean
   const [lines, len] = rows ? [h, w] : [w, h];
   const at = (line: number, i: number) => {
     const k = Math.min(len - 1, Math.max(0, i));
-    return a[rows ? line * w + k : k * w + line] ?? 0;
+    return at0(a, rows ? line * w + k : k * w + line);
   };
   for (let line = 0; line < lines; line++) {
     let sum = 0;
@@ -95,7 +97,7 @@ function silhouette(c: Caster): { x0: number; y0: number; w: number; h: number; 
       const u = Math.floor(((x0 + x + 0.5 - b.x) / b.w) * fw);
       const v = Math.floor(((y0 + y + 0.5 - b.y) / b.h) * fh);
       if (u < 0 || v < 0 || u >= fw || v >= fh) continue;
-      if ((c.art.data[((cy + v) * c.art.w + cx + u) * 4 + 3] ?? 0) > 100) on[y * w + x] = 1;
+      if (at0(c.art.data, ((cy + v) * c.art.w + cx + u) * 4 + 3) > 100) on[y * w + x] = 1;
     }
   return { x0, y0, w, h, on };
 }
@@ -175,7 +177,7 @@ export function castMap(casters: readonly Caster[], rect: Rect): CastMap {
   const F = new Float32Array(w * h);
   const S = new Float32Array(w * h);
   const raise = (i: number, v: number) => {
-    if ((A[i] ?? 0) < v) A[i] = v;
+    if (at0(A, i) < v) A[i] = v;
   };
   const put: Put = (cx, cy, rx, ry, v) => {
     const [ya, yb] = [
@@ -211,7 +213,7 @@ export function castMap(casters: readonly Caster[], rect: Rect): CastMap {
           raise(j * w + i, WALL_SEAM.core);
           F[j * w + i] = 1;
         }
-        S[j * w + i] = Math.max(S[j * w + i] ?? 0, v);
+        S[j * w + i] = Math.max(at0(S, j * w + i), v);
       });
     castRows(c, put);
   }
@@ -224,8 +226,8 @@ export function castMap(casters: readonly Caster[], rect: Rect): CastMap {
       1,
       SUN.weights[0] * (a1?.[i] ?? 0) +
         SUN.weights[1] * (a2?.[i] ?? 0) +
-        CONTACT.add * (foot[i] ?? 0) +
-        WALL_SEAM.add * (seam[i] ?? 0),
+        CONTACT.add * at0(foot, i) +
+        WALL_SEAM.add * at0(seam, i),
     );
   return { rect: { x: x0, y: y0, w, h }, w, h, a };
 }
@@ -249,7 +251,7 @@ export function coverAt(m: CastMap, x: number, y: number): number {
   const [i, j] = [Math.floor(u), Math.floor(v)];
   const [fu, fv] = [u - i, v - j];
   const at = (p: number, q: number) =>
-    p < 0 || q < 0 || p >= m.w || q >= m.h ? 0 : (m.a[q * m.w + p] ?? 0);
+    p < 0 || q < 0 || p >= m.w || q >= m.h ? 0 : at0(m.a, q * m.w + p);
   return (
     (at(i, j) * (1 - fu) + at(i + 1, j) * fu) * (1 - fv) +
     (at(i, j + 1) * (1 - fu) + at(i + 1, j + 1) * fu) * fv
@@ -265,11 +267,11 @@ const SHADE_DAY = DAY_LOOK.shadow.mul;
 /** The ground under a shadow: darker and bluer, its own grain kept (a mix, never a flat fill). */
 export function shadeRgb(rgb: number[], a: number, light: Light): void {
   for (let c = 0; c < 3; c++) {
-    const g = rgb[c] ?? 0;
+    const g = at0(rgb, c);
     rgb[c] =
       light === "day"
         ? g * (1 - a * (1 - (SHADE_DAY[c] ?? 1)))
-        : g * (1 - a) + (SHADOW[c] ?? 0) * a * (g / 255 + 0.35);
+        : g * (1 - a) + at0(SHADOW, c) * a * (g / 255 + 0.35);
   }
 }
 
@@ -290,7 +292,7 @@ export function shadeGround(
       const i = (y * r.w + x) * 4;
       const [mx, my] = [bounds.x + (x + 0.5) / k, bounds.y + (y + 0.5) / k];
       const a = coverAt(m, mx, my) * mix;
-      if (outside && (r.data[i + 3] ?? 0) < 255)
+      if (outside && at0(r.data, i + 3) < 255)
         shadeThin(r.data, i, a, coverAt(outside, mx, my) * mix, light);
       else if (a > 0.003) shadeOpaque(r.data, i, a, light);
     }
@@ -303,9 +305,9 @@ function shadeThin(d: Uint8Array, i: number, a: number, o: number, light: Light)
 
 /** One opaque ground pixel under a shadow of cover `a`. */
 function shadeOpaque(d: Uint8Array, i: number, a: number, light: Light): void {
-  const px = [d[i] ?? 0, d[i + 1] ?? 0, d[i + 2] ?? 0];
+  const px = [at0(d, i), at0(d, i + 1), at0(d, i + 2)];
   shadeRgb(px, a, light);
-  for (let c = 0; c < 3; c++) d[i + c] = clamp(px[c] ?? 0);
+  for (let c = 0; c < 3; c++) d[i + c] = clamp(at0(px, c));
 }
 
 /** A ground value under a skirt's transparent pixels: the shadow there is laid as a colour over the unknown ground. */
@@ -336,15 +338,15 @@ export function shadeSkirt(r: Raster, m: CastMap, pose: Rect, k: number, light: 
 
 /** One skirt pixel: the shaded yard over the shadow alone (cover `alone`, `a` when absent), straight alpha out. */
 function shadeSkirtPixel(d: Uint8Array, i: number, a: number, light: Light, alone = a): void {
-  const ay = (d[i + 3] ?? 0) / 255;
-  const px = [d[i] ?? 0, d[i + 1] ?? 0, d[i + 2] ?? 0];
+  const ay = at0(d, i + 3) / 255;
+  const px = [at0(d, i), at0(d, i + 1), at0(d, i + 2)];
   shadeRgb(px, a, light);
   const under = UNDER[light];
   const as = alone * under.k;
   if (ay + as <= 0) return;
   const out = ay + as * (1 - ay);
   for (let c = 0; c < 3; c++)
-    d[i + c] = clamp(((px[c] ?? 0) * ay + (under.c[c] ?? 0) * as * (1 - ay)) / out);
+    d[i + c] = clamp((at0(px, c) * ay + at0(under.c, c) * as * (1 - ay)) / out);
   d[i + 3] = clamp(out * 255);
 }
 
@@ -553,14 +555,14 @@ export function gradeHeart(
         (1 + H.slope.amount * Math.max(-1, Math.min(1, along)));
       const edge = Math.max(smooth(0.7, H.outer, rr), (1 - share(wx, wy)) * 0.85);
       const i = (y * r.w + x) * 4;
-      const [R, G, B] = [r.data[i] ?? 0, r.data[i + 1] ?? 0, r.data[i + 2] ?? 0];
+      const [R, G, B] = [at0(r.data, i), at0(r.data, i + 1), at0(r.data, i + 2)];
       const l = lum(R, G, B);
       const on = light === "day" ? 1 - edge : 0;
       const lc = l + (l - H.sun.mid) * H.sun.contrast * on;
       [R, G, B].forEach((v0, c) => {
         const v = lc + (v0 - l) * (1 - H.desat * edge + H.sun.sat * on);
         r.data[i + c] = clamp(
-          v * (1 + lift * (warm[c] ?? 1)) * (1 - dark * edge) + (H.cool[c] ?? 0) * edge,
+          v * (1 + lift * (warm[c] ?? 1)) * (1 - dark * edge) + at0(H.cool, c) * edge,
         );
       });
     }

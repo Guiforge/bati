@@ -5,6 +5,7 @@ import { rawColors } from "@/constants/rawColors";
 import * as content from "@/content/village/generated/index.node";
 import { doorStops, pointAt } from "@/src/engine/behaviour/plan";
 import { DOOR_GLOW, isFirefly, LIGHT_TOKEN } from "@/src/engine/lighting/lights";
+import { at0 } from "./at0";
 import type { Scenes } from "./atelier";
 import { actorBoxes } from "./png/actors";
 import { drawScene } from "./png/draw";
@@ -67,8 +68,8 @@ export function missingLights(
       { light: "night", ground: [], scene: { ...scene, bounds }, plan, ambiance: null, t: p.t },
       () => null,
     );
-    const px = [0, 1, 2, 3].map((i) => r.data[i] ?? 0);
-    return !(px[3] === 255 && LUEUR.every((c, i) => Math.abs((px[i] ?? 0) - c) <= 24));
+    const px = [0, 1, 2, 3].map((i) => at0(r.data, i));
+    return !(px[3] === 255 && LUEUR.every((c, i) => Math.abs(at0(px, i) - c) <= 24));
   });
   return { lights: probes.length, missing: missing.map(({ id, t, at }) => ({ id, t, at })) };
 }

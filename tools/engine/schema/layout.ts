@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { at0 } from "../at0";
 
 const cell = z.tuple([z.int(), z.int()]);
 const pair = z.tuple([z.number(), z.number()]);
@@ -143,8 +144,7 @@ const definition = z
     within(["rampart"], l.rampart);
     within(["northStreet", "cells"], l.northStreet.cells);
     l.zoom.steps.forEach((s, i) => {
-      if (i > 0 && s <= (l.zoom.steps[i - 1] ?? 0))
-        fail(ctx, ["zoom", "steps", i], "increasing", s);
+      if (i > 0 && s <= at0(l.zoom.steps, i - 1)) fail(ctx, ["zoom", "steps", i], "increasing", s);
     });
     if (l.zoom.decode.length !== l.zoom.steps.length)
       fail(ctx, ["zoom", "decode"], `${l.zoom.steps.length} factors`, l.zoom.decode);

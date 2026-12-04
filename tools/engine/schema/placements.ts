@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { at0 } from "../at0";
 import { ref } from "./actor";
 import { type Band, bandsOf, byBand, weights } from "./band";
 
@@ -82,7 +83,7 @@ export const placements = z
   .superRefine((p, ctx) => {
     const issue = (path: PropertyKey[], message: string) =>
       ctx.addIssue({ code: "custom", path, message });
-    if (p.countByLevel.some((n, i) => i > 0 && n < (p.countByLevel[i - 1] ?? 0)))
+    if (p.countByLevel.some((n, i) => i > 0 && n < at0(p.countByLevel, i - 1)))
       issue(["countByLevel"], "a count that never falls as the village level rises");
     const spoken = new Set(Object.keys(p.lineMoments));
     p.roles.forEach((r, i) => {

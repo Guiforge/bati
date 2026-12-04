@@ -1,4 +1,5 @@
 // Scene to PNG: the pure compositor (SPEC.md, Scene to PNG). RGBA, straight alpha, row-major.
+
 import { rawColors } from "@/constants/rawColors";
 import type { WavePlan } from "@/src/engine/behaviour/plan";
 import { HALO_STEP, haloTable } from "@/src/engine/effects/halo";
@@ -58,6 +59,7 @@ import {
   underTitle,
 } from "@/src/engine/scene/overlay";
 import type { Entity, Scene } from "@/src/engine/scene/types";
+import { at0 } from "../at0";
 import { type ActorDraw, actorsAt } from "./actors";
 import { lightsAt, type NightLight } from "./lights";
 
@@ -130,10 +132,10 @@ type Rgb = [number, number, number];
 export function blend(r: Raster, i: number, c: Rgb, a: number): void {
   if (a <= 0) return;
   const d = r.data;
-  const da = (d[i + 3] ?? 0) / 255;
+  const da = at0(d, i + 3) / 255;
   const oa = a + da * (1 - a);
   for (let k = 0; k < 3; k++) {
-    d[i + k] = Math.round(((c[k] ?? 0) * a + (d[i + k] ?? 0) * da * (1 - a)) / oa);
+    d[i + k] = Math.round((at0(c, k) * a + at0(d, i + k) * da * (1 - a)) / oa);
   }
   d[i + 3] = Math.round(oa * 255);
 }
@@ -150,10 +152,10 @@ function sample(img: Raster, area: Area): { c: Rgb; a: number } {
     for (let sx = Math.floor(area.x0); sx < area.x1; sx++) {
       const wt = wy * (Math.min(sx + 1, area.x1) - Math.max(sx, area.x0));
       const i = (sy * img.w + sx) * 4;
-      const a = ((img.data[i + 3] ?? 0) / 255) * wt;
+      const a = (at0(img.data, i + 3) / 255) * wt;
       sw += wt;
       sa += a;
-      for (let k = 0; k < 3; k++) sc[k] = (sc[k] ?? 0) + (img.data[i + k] ?? 0) * a;
+      for (let k = 0; k < 3; k++) sc[k] = at0(sc, k) + at0(img.data, i + k) * a;
     }
   }
   return { c: [sc[0] / sa, sc[1] / sa, sc[2] / sa], a: sa / sw };
@@ -194,7 +196,7 @@ export function drawImage(
     byBox.set(key, px6);
   }
   for (let i = 0; i < px6.length; i += 5)
-    blend(r, px6[i] ?? 0, [px6[i + 2] ?? 0, px6[i + 3] ?? 0, px6[i + 4] ?? 0], px6[i + 1] ?? 0);
+    blend(r, at0(px6, i), [at0(px6, i + 2), at0(px6, i + 3), at0(px6, i + 4)], at0(px6, i + 1));
 }
 
 const lerp = (a: Pt, b: Pt, t: number): Pt => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
@@ -215,7 +217,7 @@ export function flatten(d: string, ox: number, oy: number, k = 1): Pt[][] {
   let ctl: Pt = [0, 0];
   for (const [, cmd = "", args = ""] of d.matchAll(/([MLQTZ])([^MLQTZ]*)/g)) {
     const n = Array.from(args.matchAll(/-?[\d.]+(?:e-?\d+)?/g), (m) => Number(m[0]));
-    const p = (i: number): Pt => [(n[i] ?? 0) * k - ox, (n[i + 1] ?? 0) * k - oy];
+    const p = (i: number): Pt => [at0(n, i) * k - ox, at0(n, i + 1) * k - oy];
     if (cmd === "M") {
       cur = [p(0)];
       polys.push(cur);
@@ -503,8 +505,7 @@ function dimmed(img: Raster, factor: number): Raster {
   if (kept) return { ...img, data: kept };
   const data = copyOf(img.data);
   for (let i = 0; i < data.length; i += 4)
-    for (let k = 0; k < 3; k++)
-      data[i + k] = Math.min(255, Math.round((data[i + k] ?? 0) * factor));
+    for (let k = 0; k < 3; k++) data[i + k] = Math.min(255, Math.round(at0(data, i + k) * factor));
   if (!dimmedOf.has(img.data)) dimmedOf.set(img.data, new Map());
   dimmedOf.get(img.data)?.set(factor, data);
   return { ...img, data };
@@ -513,7 +514,7 @@ function dimmed(img: Raster, factor: number): Raster {
 /** A copy of the raster with its alpha scaled: a figure fading at a veil (plan.ts veilAlpha), as the app's host opacity. */
 export function faded(img: Raster, alpha: number): Raster {
   const data = copyOf(img.data);
-  for (let i = 3; i < data.length; i += 4) data[i] = Math.round((data[i] ?? 0) * alpha);
+  for (let i = 3; i < data.length; i += 4) data[i] = Math.round(at0(data, i) * alpha);
   return { ...img, data };
 }
 
@@ -607,12 +608,12 @@ function drawTurned(
       const v = ((-sin * dx + cos * dy + b.h / 2) / b.h) * img.h;
       if (u < 0 || v < 0 || u >= img.w || v >= img.h) continue;
       const i = (Math.floor(v) * img.w + Math.floor(u)) * 4;
-      const a = (img.data[i + 3] ?? 0) / 255;
+      const a = at0(img.data, i + 3) / 255;
       if (a > 0)
         blend(
           r,
           (y * r.w + x) * 4,
-          [img.data[i] ?? 0, img.data[i + 1] ?? 0, img.data[i + 2] ?? 0],
+          [at0(img.data, i), at0(img.data, i + 1), at0(img.data, i + 2)],
           a,
         );
     }
@@ -637,7 +638,7 @@ function gradient(stops: Stop[], t: number): number {
   const f = b.at === a.at ? 1 : Math.max(0, Math.min(1, (t - a.at) / (b.at - a.at)));
   const alpha = a.a + (b.a - a.a) * f;
   for (let k = 0; k < 3; k++) {
-    const [p, q] = [(a.c[k] ?? 0) * a.a, (b.c[k] ?? 0) * b.a];
+    const [p, q] = [at0(a.c, k) * a.a, at0(b.c, k) * b.a];
     scratch[k] = alpha <= 0 ? 0 : (p + (q - p) * f) / alpha;
   }
   return alpha;
@@ -884,7 +885,7 @@ function blurLine(
   for (let j = 0; j < n; j++) {
     let v = 0;
     for (let i = Math.max(-R, -j); i <= Math.min(R, n - 1 - j); i++)
-      v += (src[at + (j + i) * step] ?? 0) * (kern[i + R] ?? 0);
+      v += at0(src, at + (j + i) * step) * at0(kern, i + R);
     dst[at + j * step] = v;
   }
 }
@@ -910,7 +911,7 @@ function paintedBounds(
   let [x0, y0, x1, y1] = [r.w, r.h, -1, -1];
   for (let y = 0; y < r.h; y++)
     for (let x = 0; x < r.w; x++)
-      if ((r.data[(y * r.w + x) * 4 + 3] ?? 0) > 0) {
+      if (at0(r.data, (y * r.w + x) * 4 + 3) > 0) {
         x0 = Math.min(x0, x);
         y0 = Math.min(y0, y);
         x1 = Math.max(x1, x);
@@ -933,16 +934,16 @@ function dropShadow(
   const at = (x: number, y: number) => ((y + b.y0) * layer.w + x + b.x0) * 4;
   const a = new Float32Array(b.w * b.h);
   for (let y = 0; y < b.h; y++)
-    for (let x = 0; x < b.w; x++) a[y * b.w + x] = (d[at(x, y) + 3] ?? 0) / 255;
+    for (let x = 0; x < b.w; x++) a[y * b.w + x] = at0(d, at(x, y) + 3) / 255;
   gaussian(a, b.w, b.h, sigma);
   const { c } = colour(token);
   for (let y = 0; y < b.h; y++)
     for (let x = 0; x < b.w; x++) {
       const i = at(x, y);
-      const top: Rgb = [d[i] ?? 0, d[i + 1] ?? 0, d[i + 2] ?? 0];
-      const ta = (d[i + 3] ?? 0) / 255;
+      const top: Rgb = [at0(d, i), at0(d, i + 1), at0(d, i + 2)];
+      const ta = at0(d, i + 3) / 255;
       d.fill(0, i, i + 4);
-      blend(layer, i, c, a[y * b.w + x] ?? 0);
+      blend(layer, i, c, at0(a, y * b.w + x));
       blend(layer, i, top, ta);
     }
 }
@@ -962,12 +963,12 @@ function lift(r: Raster, draw: (dst: Raster) => void, k: number, brightness: num
   if (!b) return;
   const d = layer.data;
   for (let i = 0; i < d.length; i++)
-    if (i % 4 !== 3) d[i] = Math.min(255, Math.round((d[i] ?? 0) * brightness));
+    if (i % 4 !== 3) d[i] = Math.min(255, Math.round(at0(d, i) * brightness));
   for (const [blur, token] of SELECTED_RIM) dropShadow(layer, b, (blur * k) / 2, token);
   for (let y = b.y0; y < b.y0 + b.h; y++)
     for (let x = b.x0; x < b.x0 + b.w; x++) {
       const i = (y * r.w + x) * 4;
-      blend(r, i, [d[i] ?? 0, d[i + 1] ?? 0, d[i + 2] ?? 0], (d[i + 3] ?? 0) / 255);
+      blend(r, i, [at0(d, i), at0(d, i + 1), at0(d, i + 2)], at0(d, i + 3) / 255);
     }
 }
 
@@ -1148,7 +1149,7 @@ function drawFocus(r: Raster, light: "day" | "night"): void {
   const { c } = colour("isoInk");
   const d = r.data;
   for (let i = 0; i < d.length; i += 4) {
-    const [R, G, B] = [d[i] ?? 0, d[i + 1] ?? 0, d[i + 2] ?? 0];
+    const [R, G, B] = [at0(d, i), at0(d, i + 1), at0(d, i + 2)];
     const l = 0.3 * R + 0.59 * G + 0.11 * B;
     d[i] = Math.round(R + (l - R) * FOCUS.desat);
     d[i + 1] = Math.round(G + (l - G) * FOCUS.desat);
@@ -1215,7 +1216,7 @@ function drawClaim(r: Raster, e: Entity, box: Box, px: number, input: PngInput):
 /** The share of the ss x ss block at (x, y) a mask `w` wide covers. */
 function coverOf(mask: Uint8Array, w: number, x: number, y: number, ss: number): number {
   let n = 0;
-  for (let v = 0; v < ss; v++) for (let u = 0; u < ss; u++) n += mask[(y + v) * w + x + u] ?? 0;
+  for (let v = 0; v < ss; v++) for (let u = 0; u < ss; u++) n += at0(mask, (y + v) * w + x + u);
   return n / (ss * ss);
 }
 
@@ -1311,8 +1312,7 @@ export function drawLight(r: Raster, l: NightLight, local: (b: Box) => Box, k: n
       const d = Math.hypot(x + 0.5 - cx, Math.max(0, Math.abs(y + 0.5 - cy) - half) / flat);
       const f = d / HALO_STEP;
       const i = Math.floor(f);
-      const shadow =
-        d >= reach ? 0 : (table[i] ?? 0) + ((table[i + 1] ?? 0) - (table[i] ?? 0)) * (f - i);
+      const shadow = d >= reach ? 0 : at0(table, i) + (at0(table, i + 1) - at0(table, i)) * (f - i);
       const disc = Math.min(1, Math.max(0, (l.size * k) / 2 - d + 0.5));
       blend(r, (y * r.w + x) * 4, c, alpha * (1 - (1 - shadow) * (1 - disc)));
     }
@@ -1399,8 +1399,8 @@ export function mirror(r: Raster): void {
     for (let x = 0; x < r.w / 2; x++) {
       const [a, b] = [(y * r.w + x) * 4, (y * r.w + (r.w - 1 - x)) * 4];
       for (let c = 0; c < 4; c++) {
-        const v = r.data[a + c] ?? 0;
-        r.data[a + c] = r.data[b + c] ?? 0;
+        const v = at0(r.data, a + c);
+        r.data[a + c] = at0(r.data, b + c);
         r.data[b + c] = v;
       }
     }

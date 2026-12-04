@@ -1,6 +1,8 @@
 // How much of each building's painted pixels later-drawn sprites hide (G8L-14): a trophy must stay visible.
+
 import * as content from "@/content/village/generated/index.node";
 import type { Entity } from "@/src/engine/scene/types";
+import { at0 } from "./at0";
 import { contain, type Raster, type SheetInfo } from "./png/draw";
 import { decodeArt } from "./png/index";
 import { bodyKey, bodySheet, partRefs } from "./png/resolve";
@@ -26,7 +28,7 @@ function paint(top: Int32Array, w: number, h: number, i: number, { raster, box }
     for (let px = Math.max(0, Math.ceil(b.x - 0.5)); px < Math.min(w, b.x + b.w - 0.5); px++) {
       const sx = cx + Math.min(fw - 1, Math.floor(((px + 0.5 - b.x) * fw) / b.w));
       const sy = cy + Math.min(fh - 1, Math.floor(((py + 0.5 - b.y) * fh) / b.h));
-      if ((raster.data[(sy * raster.w + sx) * 4 + 3] ?? 0) < 128) continue;
+      if (at0(raster.data, (sy * raster.w + sx) * 4 + 3) < 128) continue;
       top[py * w + px] = i;
       out.push(py * w + px);
     }

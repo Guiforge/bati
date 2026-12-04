@@ -1,5 +1,7 @@
 // `diff`: render every baseline again and compare it to the stored PNG.
+
 import zlib from "node:zlib";
+import { at0 } from "./at0";
 import type { Raster } from "./png/draw";
 
 /** A run fails when more than this share of pixels changed by a ΔE76 above 2. */
@@ -14,7 +16,7 @@ const crcTable = Array.from({ length: 256 }, (_, n) => {
 });
 const crc = (b: Buffer) => {
   let c = 0xffffffff;
-  for (const x of b) c = (crcTable[(c ^ x) & 255] ?? 0) ^ (c >>> 8);
+  for (const x of b) c = at0(crcTable, (c ^ x) & 255) ^ (c >>> 8);
   return (c ^ 0xffffffff) >>> 0;
 };
 
@@ -29,13 +31,13 @@ function unfilter(raw: Buffer, h: number, bpp: number, stride: number): Uint8Arr
   let prev = new Uint8Array(stride);
   for (let y = 0; y < h; y++) {
     const at = y * (stride + 1);
-    const f = raw[at] ?? 0;
+    const f = at0(raw, at);
     if (f > 4) throw new Error(`filter type ${f}`);
     const cur = new Uint8Array(raw.subarray(at + 1, at + 1 + stride));
     for (let i = 0; i < stride; i++) {
-      const [a, b, c] = [cur[i - bpp] ?? 0, prev[i] ?? 0, prev[i - bpp] ?? 0];
+      const [a, b, c] = [cur[i - bpp] ?? 0, at0(prev, i), prev[i - bpp] ?? 0];
       const add = [0, a, b, (a + b) >> 1, paeth(a, b, c)][f] ?? 0;
-      cur[i] = ((cur[i] ?? 0) + add) & 255;
+      cur[i] = (at0(cur, i) + add) & 255;
     }
     rows.push(cur);
     prev = cur;
@@ -99,7 +101,7 @@ const LINEAR = Array.from({ length: 256 }, (_, v) => {
 /** A changed pixel is opaque red, the others the base at a third of its brightness. */
 function paint(out: Uint8Array, base: Uint8Array, i: number, hit: boolean): void {
   for (let k = 0; k < 3; k++)
-    out[i + k] = hit ? (k === 0 ? 255 : 0) : Math.round((base[i + k] ?? 0) / 3);
+    out[i + k] = hit ? (k === 0 ? 255 : 0) : Math.round(at0(base, i + k) / 3);
   out[i + 3] = 255;
 }
 const f = (t: number) => (t > 216 / 24389 ? Math.cbrt(t) : (24389 / 27 / 116) * t + 16 / 116);
@@ -123,7 +125,7 @@ export function compare(base: Raster, next: Raster): { changedShare: number; dif
   const diff: Raster = { w: base.w, h: base.h, data: new Uint8Array(base.data.length) };
   const same = base.w === next.w && base.h === next.h;
   const l = new Float64Array(6);
-  const d = (k: number) => (l[k] ?? 0) - (l[k + 3] ?? 0);
+  const d = (k: number) => at0(l, k) - at0(l, k + 3);
   let changed = 0;
   for (let i = 0; i < base.data.length; i += 4) {
     lab(base.data, i, l, 0);

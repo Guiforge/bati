@@ -1,6 +1,7 @@
 // The visual stage a building shows, rule B, as constants/buildingStages.ts buildingStageFor reads it (that module
 // imports constants/isoPoc.ts, and that expo-file-system, so a node script cannot import it). The ladders are one
 // copy, constants/stageLadders.ts; an equivalence test against buildingStageFor holds the lookup.
+
 import { buildingCeiling, MAX_BUILDING_LEVEL } from "../../constants/buildingLevels";
 import {
   DEED_LADDER as DEED,
@@ -11,6 +12,7 @@ import {
   UPGRADE_BASE_LADDER as UPGRADE_BASE,
 } from "../../constants/stageLadders";
 import { type BuildingCode, buildingDefinitions } from "../../db/schema";
+import { at0 } from "./at0";
 
 export const STAGES = ["rough", "solid", "grand", "legendary", "mythic"] as const;
 export type Stage = (typeof STAGES)[number];
@@ -54,10 +56,10 @@ export function stageMapOf(raw: string): StageMap | null {
   const tops = value.split("-").map(Number);
   const ok =
     /^\d+-\d+-\d+-\d+$/.test(value) &&
-    tops.every((t, i) => t >= (i === 0 ? 1 : (tops[i - 1] ?? 0) + 1) && t <= 9);
+    tops.every((t, i) => t >= (i === 0 ? 1 : at0(tops, i - 1) + 1) && t <= 9);
   return ok
     ? (Object.fromEntries(
-        STAGES.map((s, i) => [s, i === 0 ? 1 : (tops[i - 1] ?? 0) + 1]),
+        STAGES.map((s, i) => [s, i === 0 ? 1 : at0(tops, i - 1) + 1]),
       ) as StageMap)
     : null;
 }

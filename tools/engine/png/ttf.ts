@@ -1,8 +1,10 @@
 // Scene to PNG: a TrueType reader small enough for the app mock's few lines of text (`--ui app`), drawn with fillMask.
 // shortcut: no kerning, no ligatures, no hinting, glyf fonts only (no CFF); enough for a judge's still, upgrade if a mock
 // ever needs exact line widths.
+
 import fs from "node:fs";
 import path from "node:path";
+import { at0 } from "../at0";
 import { ROOT } from "../format";
 import { blend, colour, fillMask, type Pt, type Raster } from "./draw";
 
@@ -141,9 +143,9 @@ function simpleGlyph(d: Buffer, o: number): Pt[][] {
   let first = 0;
   return endPts.map((last) => {
     const pts = Array.from({ length: last - first + 1 }, (_, i) => ({
-      x: xs[first + i] ?? 0,
-      y: ys[first + i] ?? 0,
-      on: ((flags[first + i] ?? 0) & 1) === 1,
+      x: at0(xs, first + i),
+      y: at0(ys, first + i),
+      on: (at0(flags, first + i) & 1) === 1,
     }));
     first = last + 1;
     return contour(pts);
@@ -201,7 +203,7 @@ const SS = 4;
 /** The share of the SS x SS block at (x, y) the mask (`w` wide) covers. */
 function coverage(mask: Uint8Array, w: number, x: number, y: number): number {
   let n = 0;
-  for (let v = 0; v < SS; v++) for (let u = 0; u < SS; u++) n += mask[(y + v) * w + x + u] ?? 0;
+  for (let v = 0; v < SS; v++) for (let u = 0; u < SS; u++) n += at0(mask, (y + v) * w + x + u);
   return n / (SS * SS);
 }
 

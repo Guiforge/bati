@@ -5,10 +5,12 @@
 // takes every emitter of the level's standing scene, each yard (skirt) its own building's, by the same function, so a
 // pool runs from the ground onto the yard without a seam. It replaces the vector discs the app drew for `pool` and
 // `blaze` (motion.ts BAKED_LIGHTS) and the additive spills the yards had (G8L-15c).
+
 import * as content from "@/content/village/generated/index.node";
 import { project, unproject } from "@/src/engine/core/projection";
 import { LIGHT_TOKEN } from "@/src/engine/lighting/lights";
 import type { Entity, Rect } from "@/src/engine/scene/types";
+import { at0 } from "./at0";
 import { boxBlur } from "./decor-recede";
 import { loadGroundPaint } from "./ground-paint";
 import { colour, type Raster } from "./png/draw";
@@ -192,7 +194,7 @@ const seedOf = (text: string) => {
 function tintOf(token: string, gain: number): Rgb {
   const amber = colour("isoLueur").c;
   const c = colour(token).c.map(
-    (v, k) => v * (1 - FIRELIGHT.amber) + (amber[k] ?? 0) * FIRELIGHT.amber,
+    (v, k) => v * (1 - FIRELIGHT.amber) + at0(amber, k) * FIRELIGHT.amber,
   );
   const w = FIRELIGHT.white;
   return c.map((v) => ((v / 255) * (1 - w) + w) * gain) as Rgb;
@@ -392,7 +394,7 @@ export function lightAt(
     if (v <= 0) continue;
     if (v > (bySrc.get(e.src) ?? 0)) bySrc.set(e.src, v);
     wsum += v;
-    for (let c = 0; c < 3; c++) rgb[c] = (rgb[c] ?? 0) + v * (e.tint[c] ?? 0);
+    for (let c = 0; c < 3; c++) rgb[c] = at0(rgb, c) + v * at0(e.tint, c);
   }
   if (wsum <= 0) return [0, 0, 0, 0];
   const g = FIRELIGHT.grain;
@@ -459,13 +461,13 @@ function layUnder(r: Raster, k: number, L: Float32Array, under: Under): void {
   const fade = FIRELIGHT.beyond.fade;
   for (let n = 0; n < r.w * r.h; n++) {
     const i = n * 4;
-    const a = (r.data[i + 3] ?? 0) / 255;
-    const m = a < 1 ? smooth(0, fade, L[i] ?? 0) : 0;
+    const a = at0(r.data, i + 3) / 255;
+    const m = a < 1 ? smooth(0, fade, at0(L, i)) : 0;
     if (m <= 0) continue;
     const out = a + (1 - a) * m;
     for (let c = 0; c < 3; c++)
       r.data[i + c] = Math.round(
-        ((r.data[i + c] ?? 0) * a + (world.data[i + c] ?? 0) * (1 - a) * m) / out,
+        (at0(r.data, i + c) * a + at0(world.data, i + c) * (1 - a) * m) / out,
       );
     r.data[i + 3] = Math.round(out * 255);
   }
@@ -506,11 +508,11 @@ function surfaceOf(day: Uint8Array, w: number, h: number, rad: number): Float32A
   const m = new Float32Array(w * h);
   for (let n = 0; n < m.length; n++) {
     const i = n * 4;
-    m[n] = smooth(S.green[0], S.green[1], (day[i + 1] ?? 0) - (day[i] ?? 0));
+    m[n] = smooth(S.green[0], S.green[1], at0(day, i + 1) - at0(day, i));
   }
   boxBlur(m, w, h, rad);
   boxBlur(m, w, h, rad);
-  for (let n = 0; n < m.length; n++) m[n] = 1 - (1 - S.grass) * (m[n] ?? 0);
+  for (let n = 0; n < m.length; n++) m[n] = 1 - (1 - S.grass) * at0(m, n);
   return m;
 }
 
@@ -518,8 +520,8 @@ function surfaceOf(day: Uint8Array, w: number, h: number, rad: number): Float32A
  * with the gain divided out. */
 function lightHue(L: ArrayLike<number>): number[] {
   const F = FIRELIGHT;
-  const I = L[0] ?? 0;
-  const raw = [1, 2, 3].map((c) => ((L[c] ?? 0) / Math.max(I, 1e-6)) ** F.sat);
+  const I = at0(L, 0);
+  const raw = [1, 2, 3].map((c) => (at0(L, c) / Math.max(I, 1e-6)) ** F.sat);
   const top = Math.max(...raw, 1e-6) ** (1 / F.sat);
   return raw.map((v) => (v / top ** F.sat) * (top / F.gain));
 }
@@ -555,29 +557,27 @@ function layers(
   const alpha = new Float32Array(len);
   const own = new Float32Array(len * m);
   for (let n = 0; n < len; n++) {
-    const a = (img[n * 4 + 3] ?? 0) / 255;
+    const a = at0(img, n * 4 + 3) / 255;
     alpha[n] = a;
     channels.forEach((c, j) => {
       own[j * len + n] =
         m === 1
-          ? 0.299 * (img[n * 4] ?? 0) +
-            0.587 * (img[n * 4 + 1] ?? 0) +
-            0.114 * (img[n * 4 + 2] ?? 0)
-          : (img[n * 4 + c] ?? 0);
+          ? 0.299 * at0(img, n * 4) + 0.587 * at0(img, n * 4 + 1) + 0.114 * at0(img, n * 4 + 2)
+          : at0(img, n * 4 + c);
     });
   }
   const blurred = (rad: number) => {
     const out = new Float32Array(len * m);
-    if (rad <= 0) return out.fill(0).map((_, n) => own[n] ?? 0);
+    if (rad <= 0) return out.fill(0).map((_, n) => at0(own, n));
     const a = Float32Array.from(alpha);
     boxBlur(a, w, h, rad);
     boxBlur(a, w, h, rad);
     for (let j = 0; j < m; j++) {
       const v = new Float32Array(len);
-      for (let n = 0; n < len; n++) v[n] = (own[j * len + n] ?? 0) * (alpha[n] ?? 0);
+      for (let n = 0; n < len; n++) v[n] = at0(own, j * len + n) * at0(alpha, n);
       boxBlur(v, w, h, rad);
       boxBlur(v, w, h, rad);
-      for (let n = 0; n < len; n++) out[j * len + n] = (v[n] ?? 0) / Math.max(a[n] ?? 0, 1e-3);
+      for (let n = 0; n < len; n++) out[j * len + n] = at0(v, n) / Math.max(at0(a, n), 1e-3);
     }
     return out;
   };
@@ -605,7 +605,7 @@ function firePixel(
   resp: number,
   ambient: number,
 ): void {
-  const [d0, f0, b0] = [dayV.own[n] ?? 0, dayV.fine[n] ?? 0, dayV.broad[n] ?? 0];
+  const [d0, f0, b0] = [at0(dayV.own, n), at0(dayV.fine, n), at0(dayV.broad, n)];
   const F = FIRELIGHT;
   const i = n * 4;
   const I = L?.[0] ?? 0;
@@ -622,15 +622,15 @@ function firePixel(
   const len = dayV.own.length;
   const flat = Math.min(1, t * F.flatten.k) * F.flatten.share;
   for (let c = 0; c < 3; c++) {
-    const own = d[i + c] ?? 0;
+    const own = at0(d, i + c);
     const mid = nightV ? (nightV.fine[c * len + n] ?? own) - (nightV.broad[c * len + n] ?? own) : 0;
     const night = (own - mid * flat) * keep;
     if (I <= 0) {
       d[i + c] = Math.max(0, Math.min(255, Math.round(night)));
       continue;
     }
-    const ground = Math.max(0, value + F.hue * ((day[i + c] ?? 0) - d0));
-    const tint = hue[c] ?? 0;
+    const ground = Math.max(0, value + F.hue * (at0(day, i + c) - d0));
+    const tint = at0(hue, c);
     d[i + c] = Math.max(
       0,
       Math.min(255, Math.round(rollOff(night + ground * tint * t * F.bright))),

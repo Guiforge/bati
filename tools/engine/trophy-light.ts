@@ -5,9 +5,11 @@
 // shade side on the right, so every trophy is lit from the same side. The measure is recomputed from the paintings on
 // every run, never written per building, so a painting repainted later is corrected the same way. Alpha is never
 // touched (night alpha stays day alpha); painted lights (windows, fires: bright and warm) keep their colour.
+
 import fs from "node:fs";
 import path from "node:path";
 import { rawColors } from "@/constants/rawColors";
+import { at0 } from "./at0";
 import { bakeJobs, bakeKey, cached, codecInChildren, fileDigest } from "./bake-cache";
 import { DAY_LOOK } from "./day-look";
 import { opaqueMean, RECEDE, recede } from "./decor-recede";
@@ -66,7 +68,7 @@ const smooth = (a: number, b: number, x: number) => {
 function bodyColumns(d: Uint8Array, w: number): [number, number] {
   let [x0, x1] = [w, 0];
   for (let p = 0; p < d.length / 4; p++)
-    if ((d[p * 4 + 3] ?? 0) > 128) {
+    if (at0(d, p * 4 + 3) > 128) {
       x0 = Math.min(x0, p % w);
       x1 = Math.max(x1, p % w);
     }
@@ -74,7 +76,7 @@ function bodyColumns(d: Uint8Array, w: number): [number, number] {
 }
 
 /** One opaque pixel's colour, read once. */
-const rgbAt = (d: Uint8Array, i: number): Rgb => [d[i] ?? 0, d[i + 1] ?? 0, d[i + 2] ?? 0];
+const rgbAt = (d: Uint8Array, i: number): Rgb => [at0(d, i), at0(d, i + 1), at0(d, i + 2)];
 
 /** A painting's measure over its opaque pixels (alpha over 128). */
 export function measure(d: Uint8Array, w: number): Measure {
@@ -84,7 +86,7 @@ export function measure(d: Uint8Array, w: number): Measure {
   const cast: Rgb = [0, 0, 0];
   let [ss, ts, n] = [0, 0, 0];
   for (let p = 0; p < d.length / 4; p++) {
-    if ((d[p * 4 + 3] ?? 0) <= 128) continue;
+    if (at0(d, p * 4 + 3) <= 128) continue;
     const c = rgbAt(d, p * 4);
     const l = lum(...c);
     const half = p % w < mid ? side.left : side.right;
@@ -123,7 +125,7 @@ export function pooled(ms: readonly Measure[]): Measure {
   return {
     lum: avg((m) => m.lum),
     sat: avg((m) => m.sat),
-    cast: [0, 1, 2].map((c) => avg((m) => m.cast[c] ?? 0)) as Rgb,
+    cast: [0, 1, 2].map((c) => avg((m) => at0(m.cast, c))) as Rgb,
     leftOverRight: 1,
     x0: 0,
     x1: 0,
@@ -133,14 +135,14 @@ export function pooled(ms: readonly Measure[]): Measure {
 
 export const median = (xs: readonly number[]) => {
   const s = [...xs].sort((a, b) => a - b);
-  return s[Math.floor(s.length / 2)] ?? 0;
+  return at0(s, Math.floor(s.length / 2));
 };
 
 /** The family a light's paintings are pulled to: the median luminance and the median cast of all of them. */
 export function familyOf(ms: readonly Measure[]): { lum: number; cast: Rgb } {
   return {
     lum: median(ms.map((m) => m.lum)),
-    cast: [0, 1, 2].map((c) => median(ms.map((m) => m.cast[c] ?? 0))) as Rgb,
+    cast: [0, 1, 2].map((c) => median(ms.map((m) => at0(m.cast, c)))) as Rgb,
   };
 }
 
@@ -161,7 +163,7 @@ export function oneLight(
   const side = m.leftOverRight < 1 ? L.sideFix : L.side;
   const half = Math.max(1, (m.x1 - m.x0) / 2);
   for (let p = 0; p < d.length / 4; p++) {
-    if ((d[p * 4 + 3] ?? 0) === 0) continue;
+    if (at0(d, p * 4 + 3) === 0) continue;
     const u = Math.max(-1, Math.min(1, ((p % w) - (m.x0 + half)) / half)); // -1 left edge, 1 right edge
     tonePixel(d, p * 4, gain, shift, sideTint(sided ? side * u : 0, light), light);
   }
@@ -201,7 +203,7 @@ function tonePixel(
   const st = light === "day" ? (1 - keep) * ((tl - S.mid) / (tl < S.mid ? S.mid : 255 - S.mid)) : 0;
   const tone2 = st < 0 ? S.cool : S.warm;
   for (let c = 0; c < 3; c++)
-    d[i + c] = clamp((tl + ((t[c] ?? 0) - tl) * ps) * pv * knee + (tone2[c] ?? 0) * Math.abs(st));
+    d[i + c] = clamp((tl + (at0(t, c) - tl) * ps) * pv * knee + at0(tone2, c) * Math.abs(st));
 }
 
 /** G8L-51: how much a night pixel is a painted light (a flame, a lit window): bright, saturated and warm. A cream
@@ -254,15 +256,15 @@ export function waterNight(night: Uint8Array, day: Uint8Array): void {
   const W = WATER_NIGHT;
   const [moon, glow] = [rgbOf(MOON_RIM.token), rgbOf("isoLueur")];
   for (let i = 0; i < night.length; i += 4) {
-    if (!(night[i + 3] ?? 0) || !(day[i + 3] ?? 0)) continue;
+    if (!at0(night, i + 3) || !at0(day, i + 3)) continue;
     const c = rgbAt(day, i);
     const water = smooth(W.key[0], W.key[1], Math.min(c[1], c[2]) - c[0]);
     if (water <= 0) continue;
     const l = lum(...c) / 255;
     const g = W.glint * smooth(W.from, 230, l * 255);
     for (let k = 0; k < 3; k++) {
-      const light = (moon[k] ?? 0) * (1 - g * W.warm) + (glow[k] ?? 0) * g * W.warm;
-      night[i + k] = clamp((night[i + k] ?? 0) + water * light * (W.sheen * l + g));
+      const light = at0(moon, k) * (1 - g * W.warm) + at0(glow, k) * g * W.warm;
+      night[i + k] = clamp(at0(night, i + k) + water * light * (W.sheen * l + g));
     }
   }
 }
@@ -282,7 +284,7 @@ function rimShare(
 ): Float32Array {
   const h = d.length / 4 / w;
   const alpha = (x: number, y: number) =>
-    x < 0 || y < 0 || x >= w || y >= h ? 0 : (d[(y * w + x) * 4 + 3] ?? 0);
+    x < 0 || y < 0 || x >= w || y >= h ? 0 : at0(d, (y * w + x) * 4 + 3);
   const edge = (x: number, y: number) => {
     for (let k = 1; k <= reach; k++)
       if (alpha(Math.round(x + k * vx), Math.round(y + k * vy)) < 64)
@@ -307,19 +309,18 @@ export function unrimGround(d: Uint8Array, w: number, share: (p: number) => numb
   const add = rimShare(d, w, reach, MOON_RIM.dir[0], MOON_RIM.dir[1]);
   const moon = rgbOf(MOON_RIM.token);
   for (let p = 0; p < add.length; p++) {
-    const a = (add[p] ?? 0) * share(p);
+    const a = at0(add, p) * share(p);
     if (a > 0)
-      for (let c = 0; c < 3; c++) d[p * 4 + c] = clamp((d[p * 4 + c] ?? 0) - a * (moon[c] ?? 0));
+      for (let c = 0; c < 3; c++) d[p * 4 + c] = clamp(at0(d, p * 4 + c) - a * at0(moon, c));
   }
 }
 
 /** A painted light's highlight kneed at LIGHT_KNEE, then `a` of `moon` added, on the pixel at `i`. */
 function kneeAndRim(d: Uint8Array, i: number, a: number, moon: Rgb): void {
-  const l = lum(d[i] ?? 0, d[i + 1] ?? 0, d[i + 2] ?? 0);
+  const l = lum(at0(d, i), at0(d, i + 1), at0(d, i + 2));
   const f =
     l > LIGHT_KNEE.from ? (LIGHT_KNEE.from + (l - LIGHT_KNEE.from) * LIGHT_KNEE.keep) / l : 1;
-  for (let c = 0; c < 3; c++)
-    d[i + c] = clamp((d[i + c] ?? 0) * f + Math.max(0, a) * (moon[c] ?? 0));
+  for (let c = 0; c < 3; c++) d[i + c] = clamp(at0(d, i + c) * f + Math.max(0, a) * at0(moon, c));
 }
 
 /** Adds the moon's rim to one straight-alpha night painting in place, its painted lights' highlights kneed first. */
@@ -328,7 +329,7 @@ export function moonRim(d: Uint8Array, w: number, m: Measure, piece: boolean): v
   const [vx, vy] = piece ? [0, -1] : MOON_RIM.dir;
   const moon = rgbOf(MOON_RIM.token);
   const add = rimShare(d, w, reach, vx, vy);
-  for (let p = 0; p < add.length; p++) kneeAndRim(d, p * 4, add[p] ?? 0, moon);
+  for (let p = 0; p < add.length; p++) kneeAndRim(d, p * 4, at0(add, p), moon);
 }
 
 /**
@@ -353,13 +354,11 @@ export function sunRim(d: Uint8Array, w: number, m: Measure, piece: boolean): vo
     : rimShare(d, w, reach, -vx, -vy, SUN_RIM.cool);
   const sun = rgbOf(SUN_RIM.token);
   for (let p = 0; p < lit.length; p++) {
-    const [a, b] = [lit[p] ?? 0, shade[p] ?? 0];
+    const [a, b] = [at0(lit, p), at0(shade, p)];
     if (a <= 0 && b <= 0) continue;
     const i = p * 4;
     for (let c = 0; c < 3; c++)
-      d[i + c] = clamp(
-        (d[i + c] ?? 0) * (1 - b * ([1, 0.9, 0.6][c] ?? 1)) + a * (sun[c] ?? 0) * 0.6,
-      );
+      d[i + c] = clamp(at0(d, i + c) * (1 - b * ([1, 0.9, 0.6][c] ?? 1)) + a * at0(sun, c) * 0.6);
   }
 }
 
@@ -390,7 +389,7 @@ export const SIDE_LIT = new Set<string>(
 function fireSide(d: Uint8Array, w: number): void {
   const fire = rgbOf(FIRE_SPILL.token);
   for (let p = 0; p < d.length / 4; p++) {
-    if (!(d[p * 4 + 3] ?? 0) || nightLight(rgbAt(d, p * 4)) > 0.5) continue;
+    if (!at0(d, p * 4 + 3) || nightLight(rgbAt(d, p * 4)) > 0.5) continue;
     const a = FIRE_SIDE.strength * smooth(FIRE_SIDE.from, 1, (p % w) / w);
     if (a > 0.004) warm(d, p * 4, a, fire);
   }
@@ -403,13 +402,13 @@ export function fireSpill(d: Uint8Array, w: number): void {
   const h = n / w;
   let [y0, y1] = [h, 0];
   for (let p = 0; p < n; p++)
-    if ((d[p * 4 + 3] ?? 0) > 128) {
+    if (at0(d, p * 4 + 3) > 128) {
       y0 = Math.min(y0, Math.floor(p / w));
       y1 = Math.max(y1, Math.floor(p / w));
     }
   const fire = rgbOf(FIRE_SPILL.token);
   for (let p = 0; p < n; p++) {
-    if (!(d[p * 4 + 3] ?? 0) || nightLight(rgbAt(d, p * 4)) > 0.5) continue;
+    if (!at0(d, p * 4 + 3) || nightLight(rgbAt(d, p * 4)) > 0.5) continue;
     const t = (Math.floor(p / w) - y0) / Math.max(1, y1 - y0);
     const a = FIRE_SPILL.strength * smooth(FIRE_SPILL.dark, FIRE_SPILL.full, t);
     if (a > 0.004) warm(d, p * 4, a, fire);
@@ -419,8 +418,8 @@ export function fireSpill(d: Uint8Array, w: number): void {
 /** The glow on the material at `i`: `a` of `fire` added in proportion to the material's own value, plus a floor. */
 function warm(d: Uint8Array, i: number, a: number, fire: Rgb): void {
   for (let c = 0; c < 3; c++) {
-    const v = d[i + c] ?? 0;
-    d[i + c] = clamp(v + a * (fire[c] ?? 0) * (0.35 + v / 160));
+    const v = at0(d, i + c);
+    d[i + c] = clamp(v + a * at0(fire, c) * (0.35 + v / 160));
   }
 }
 
@@ -439,7 +438,7 @@ export const NIGHT_GRADE = { mul: [0.46, 0.5, 0.66], grey: 0.5 } as const;
 export function nightGrade(d: Uint8Array): void {
   const [mr, mg, mb] = NIGHT_GRADE.mul;
   for (let i = 0; i < d.length; i += 4) {
-    if ((d[i + 3] ?? 0) === 0) continue;
+    if (at0(d, i + 3) === 0) continue;
     const c = rgbAt(d, i);
     const fire = smooth(0.4, 0.65, saturation(c)) * smooth(165, 215, lum(...c));
     const l = lum(...c);
@@ -567,7 +566,7 @@ function outerNight(d: Uint8Array): void {
     if (!d[i + 3]) continue;
     const k = nightLight(rgbAt(d, i));
     const f = OUTER_NIGHT.material + (OUTER_NIGHT.lights - OUTER_NIGHT.material) * k;
-    for (let c = 0; c < 3; c++) d[i + c] = clamp((d[i + c] ?? 0) * f);
+    for (let c = 0; c < 3; c++) d[i + c] = clamp(at0(d, i + c) * f);
   }
 }
 
@@ -591,7 +590,7 @@ function veilNight(d: Uint8Array, w: number): void {
   const h = d.length / 4 / w;
   for (let i = 0; i < d.length; i += 4) {
     if (!d[i + 3]) continue;
-    const [r, g, b] = [d[i] ?? 0, d[i + 1] ?? 0, d[i + 2] ?? 0];
+    const [r, g, b] = [at0(d, i), at0(d, i + 1), at0(d, i + 2)];
     const red = Math.max(0, Math.min(1, (r - Math.max(g, b)) / Math.max(r, 1) / 0.4));
     const y = Math.floor(i / 4 / w) / h;
     const k = red * Math.max(0, Math.min(1, (V.below - y) / V.fade));
@@ -616,7 +615,7 @@ function dayMute(d: Uint8Array): void {
     const s = 1 - M.desat * loud;
     const v = 1 - M.value * loud;
     for (let k = 0; k < 3; k++)
-      d[i + k] = clamp((l + ((c[k] ?? 0) - l) * s) * v * (1 + ((M.tilt[k] ?? 1) - 1) * loud));
+      d[i + k] = clamp((l + (at0(c, k) - l) * s) * v * (1 + ((M.tilt[k] ?? 1) - 1) * loud));
   }
 }
 
@@ -643,8 +642,8 @@ function nightLocalPixel(d: Uint8Array, i: number, cast: Rgb): void {
   // the cast scaled to the pixel's value, as a pull adds it (tonePixel: x min(1, v / 60))
   const k0 = Math.min(1, l / 60);
   for (let k = 0; k < 3; k++) {
-    const base = l + (cast[k] ?? 0) * k0;
-    d[i + k] = clamp(base + ((c[k] ?? 0) - base) * s);
+    const base = l + at0(cast, k) * k0;
+    d[i + k] = clamp(base + (at0(c, k) - base) * s);
   }
 }
 
@@ -791,7 +790,7 @@ export const WALL_NIGHT = 0.7;
 /** Column `x`'s lowest opaque row, -1 when it has none. */
 function footRow(d: Uint8Array, w: number, h: number, x: number): number {
   let y = h - 1;
-  while (y >= 0 && (d[(y * w + x) * 4 + 3] ?? 0) < 100) y--;
+  while (y >= 0 && at0(d, (y * w + x) * 4 + 3) < 100) y--;
   return y;
 }
 
@@ -806,7 +805,7 @@ function wallFoot(d: Uint8Array, w: number, light: Light): void {
       if (!d[i + 3]) continue;
       const u = foot < 0 ? 1 : Math.max(0, Math.min(1, (foot - y) / band));
       const m = v * (WALL_FOOT.mul + (1 - WALL_FOOT.mul) * u * u * (3 - 2 * u));
-      for (let c = 0; c < 3; c++) d[i + c] = Math.round((d[i + c] ?? 0) * m);
+      for (let c = 0; c < 3; c++) d[i + c] = Math.round(at0(d, i + c) * m);
     }
   }
 }

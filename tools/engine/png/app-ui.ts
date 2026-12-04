@@ -16,6 +16,7 @@ import { TITLE_BLOCK } from "@/src/village/cameoAnchor";
 import { ANIMAL_BOX, SHIELD, VIEW_W } from "@/src/village/crestGeometry";
 import { CREST_ICON, sentence } from "@/src/village/crestText";
 import { HAUTEUR_BANDEAU, HAUTEUR_BARRE } from "@/src/village/tabLayout";
+import { at0 } from "../at0";
 import { contain, drawImage, fillMask, fillToken, type Pt, type Raster, strokeMask } from "./draw";
 import { APP_SCREEN } from "./resolve";
 import { drawTtf, fontAt, textWidth } from "./ttf";
@@ -153,7 +154,7 @@ function svgStep(p: SvgPen, polys: Pt[][], cmd: string, raw: number[]) {
   else if (C === "S") cubicTo(p, [2 * p.x - p.cx, 2 * p.y - p.cy, ...abs]);
   else if (C === "Q") quad(a, b, c, e);
   else if (C === "T") quad(2 * p.x - p.cx, 2 * p.y - p.cy, a, b);
-  else if (C === "A") line(abs[5] ?? 0, abs[6] ?? 0);
+  else if (C === "A") line(at0(abs, 5), at0(abs, 6));
   else if (C === "Z" && p.cur[0]) line(...p.cur[0]);
 }
 
@@ -457,7 +458,7 @@ const t = i18n.t.bind(i18n) as TFunction;
  * its code (every judged panel said "déjà 60 %", the fixture's one figure, and read as a stuck number).
  */
 function repFacts(code: BuildingCode, rank: number, top: boolean, muscle: boolean) {
-  const from = rank <= 1 ? 0 : (buildingLevelThresholds[rank] ?? 0);
+  const from = rank <= 1 ? 0 : at0(buildingLevelThresholds, rank);
   const to = top ? null : (buildingLevelThresholds[rank + 1] ?? null);
   const share = 0.15 + (([...code].reduce((n, c) => n * 31 + c.charCodeAt(0), 7) >>> 0) % 76) / 100;
   return {
@@ -580,7 +581,7 @@ function barRows(
   f: BubbleFacts & { nextTarget: number },
   ends: NonNullable<BubbleModel["ends"]>,
 ): Row[] {
-  const from = f.level <= 1 ? 0 : (buildingLevelThresholds[f.level] ?? 0);
+  const from = f.level <= 1 ? 0 : at0(buildingLevelThresholds, f.level);
   const w = RIGHT - X;
   return [
     gap(7),

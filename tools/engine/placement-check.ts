@@ -13,6 +13,7 @@ import { islandAt as engineIslandAt } from "../../src/engine/scene/island";
 import { type opaque, overlapArea, sailSweep } from "../../src/engine/scene/shadows";
 import { turningOf } from "../../src/engine/scene/slots";
 import type { Content, Gate } from "../../src/engine/scene/types";
+import { at0 } from "./at0";
 import { ROOT } from "./format";
 import { stageShadowsGrid } from "./generate-shadows";
 import { footprintCells, islandAt, type LayoutData, plotsOf } from "./places-check";
@@ -272,7 +273,7 @@ function doorErrors(id: string, moved: LayoutData, at: Cell, path: string): Plac
   if (content.buildingIds.some((b) => plots[b] === undefined)) return [];
   // G8L-48: a building with no player rank (the monument) has no door and no road of its own
   if (content.buildingOf(id).ladder.length === 0) return [];
-  const level = moved.steps[id] ?? 0;
+  const level = at0(moved.steps, id);
   const view = {
     ...content,
     mapAt: (n: number) => ({ ...content.mapAt(n), layout: { ...moved, plots: plotsOf(moved) } }),

@@ -2,11 +2,13 @@
 // content/village/paint/ground/, each laid over the code fills of a ground tile by a mask the engine owns: the
 // level's lawn for an interior, the road bands for a road material, nothing for a rim or a dressing. Every pixel is a
 // function of its map position alone, so neighbouring tiles agree in their shared bleed and no seam shows.
+
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import type { z } from "zod";
+import { at0 } from "./at0";
 import { ROOT } from "./format";
 import { blend, cellOf, fillMask, flatten, type PngInput, type Raster } from "./png/draw";
 import type { groundPaint } from "./schema/groundPaint";
@@ -171,12 +173,11 @@ function boxBlur(
   const at = (line: number, t: number) => (alongRows ? line * w + t : t * w + line);
   for (let line = 0; line < lines; line++) {
     let sum = 0;
-    for (let t = -r; t <= r; t++) sum += src[at(line, Math.min(len - 1, Math.max(0, t)))] ?? 0;
+    for (let t = -r; t <= r; t++) sum += at0(src, at(line, Math.min(len - 1, Math.max(0, t))));
     for (let t = 0; t < len; t++) {
       out[at(line, t)] = sum / (2 * r + 1);
       sum +=
-        (src[at(line, Math.min(len - 1, t + r + 1))] ?? 0) -
-        (src[at(line, Math.max(0, t - r))] ?? 0);
+        at0(src, at(line, Math.min(len - 1, t + r + 1))) - at0(src, at(line, Math.max(0, t - r)));
     }
   }
   return out;
@@ -206,7 +207,7 @@ function paddedBand(
 /** The cut of the blurred band at a map point: 0.5 moved by the edge noise. */
 function edgeCut(x: number, y: number): number {
   const n = ROAD_EDGE.periodsDp.reduce(
-    (sum, p, o) => sum + (ROAD_EDGE.weights[o] ?? 0) * valueNoise(x / p, y / p, 43 + o),
+    (sum, p, o) => sum + at0(ROAD_EDGE.weights, o) * valueNoise(x / p, y / p, 43 + o),
     0,
   );
   return 0.5 + ROAD_EDGE.wobble * (2 * n - 1);
@@ -231,7 +232,7 @@ function roadMask(out: Raster, input: PngInput, looks: readonly string[], m: Mas
   for (let i = 0; i < mask.length; i++) {
     const [px, py] = [i % out.w, Math.floor(i / out.w)];
     const j = (py + pad) * w + px + pad;
-    const b = soft[j] ?? 0;
+    const b = at0(soft, j);
     if (!m.inCells[i] || (b <= 0.5 - ROAD_EDGE.wobble && !band[j])) continue;
     const kept = !m.lawn[i] && band[j] === 1;
     mask[i] = kept || b > edgeCut(bx + (px + 0.5) / k, by + (py + 0.5) / k) ? 1 : 0;
@@ -258,11 +259,11 @@ export function sampleAt(img: Raster, u: number, v: number, c: [number, number, 
     [x1, y1, fx * fy],
   ] as const) {
     const i = (sy * img.w + sx) * 4;
-    const w = (wt * (img.data[i + 3] ?? 0)) / 255;
+    const w = (wt * at0(img.data, i + 3)) / 255;
     a += w;
-    c[0] += w * (img.data[i] ?? 0);
-    c[1] += w * (img.data[i + 1] ?? 0);
-    c[2] += w * (img.data[i + 2] ?? 0);
+    c[0] += w * at0(img.data, i);
+    c[1] += w * at0(img.data, i + 1);
+    c[2] += w * at0(img.data, i + 2);
   }
   if (a > 0) {
     c[0] /= a;

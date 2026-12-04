@@ -25,6 +25,9 @@ export type BossVoice = {
   legendaryName: Localized;
   /** What the victory card says once the boss has gone: the hero's session as the subject. */
   victoryLine: Localized;
+  /** What the monster says on reaching the village, and as it leaves once felled. */
+  arrival: Localized;
+  departure: Localized;
   /** Nothing notable happened; the boss fills the silence. */
   idle: LocalizedPool;
   /** The hero exceeded the target and rolled a crit. */
@@ -108,6 +111,24 @@ export function bossVictoryLine(
   return key && !fight.bossName ? BOSSES[key].victoryLine[language] : undefined;
 }
 
+/** The boss's opening line on the arena, or nothing for a named or unpainted boss. */
+export function bossArrivalLine(
+  fight: { imagePath: string; bossName?: string | null },
+  language: AppLanguage,
+): string | undefined {
+  const key = getBossKey(fight.imagePath);
+  return key && !fight.bossName ? BOSSES[key].arrival[language] : undefined;
+}
+
+/** What the felled boss says as it goes, or nothing. */
+export function bossDepartureLine(
+  fight: { imagePath: string; bossName?: string | null },
+  language: AppLanguage,
+): string | undefined {
+  const key = getBossKey(fight.imagePath);
+  return key && !fight.bossName ? BOSSES[key].departure[language] : undefined;
+}
+
 const poolOf = (read: Parameters<typeof localized<string[]>>[0]) =>
   localized(read) as LocalizedPool;
 
@@ -116,6 +137,8 @@ const voiceOf = (key: BossAssetKey): BossVoice => ({
   name: localized((l) => l.bosses[key].name),
   legendaryName: localized((l) => l.bosses[key].legendaryName),
   victoryLine: localized((l) => l.bosses[key].victory_line),
+  arrival: localized((l) => l.bosses[key].arrival),
+  departure: localized((l) => l.bosses[key].departure),
   idle: poolOf((l) => l.bosses[key].idle),
   crit: poolOf((l) => l.bosses[key].crit),
   resist: poolOf((l) => l.bosses[key].resist),

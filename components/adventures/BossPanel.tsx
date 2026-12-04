@@ -8,7 +8,7 @@ import { Shield, Target, Zap } from "@/components/icons";
 import { BossHpGauge } from "@/components/session/BossHpGauge";
 import { getHpPercent, getPhaseFromHp } from "@/components/session/bossPhase";
 import { getBossAsset } from "@/constants/assetMap";
-import { bossDisplayName } from "@/constants/bosses";
+import { bossArrivalLine, bossDepartureLine, bossDisplayName } from "@/constants/bosses";
 import { rawColors } from "@/constants/rawColors";
 import { type BossFight, threatRank } from "@/db/bossFights";
 import { useBossArt } from "@/hooks/useBossArt";
@@ -99,8 +99,10 @@ export function BossPanel({ fight, language }: { fight: BossFight; language: App
         <XStack items="center" gap="2">
           <Text flex={1} fontSize={12} color="textSecondary">
             {isDefeated
-              ? t("boss.victory_subtitle")
-              : (fight.bossLines?.intro[0] ?? t("boss.fight_intro"))}
+              ? (bossDepartureLine(fight, language) ?? t("boss.victory_subtitle"))
+              : (fight.bossLines?.intro[0] ??
+                bossArrivalLine(fight, language) ??
+                t("boss.fight_intro"))}
           </Text>
           {/* Threat, as bolts, from the pool the hero is actually facing — level scaling and
               rematch tier included. The Golem's 278 and a legendary Ranger's 2230 are different

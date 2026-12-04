@@ -3050,6 +3050,8 @@
       "name": "Écaille-de-Feu",
       "legendaryName": "Écaille-de-Feu le Couronné",
       "victory_line": "Après ta séance, Écaille-de-Feu a rendu la grotte en crachant des étincelles.",
+      "arrival": "Cette grotte est ma chambre, et ton village m'a réveillé.",
+      "departure": "Garde ta grotte. Je vais dormir sur un volcan, c'est plus calme.",
       "idle": [
         "La forge fait trop de bruit. Je dormais, moi.",
         "Prends ton temps. Je fais briller mes écailles en attendant.",
@@ -3073,6 +3075,8 @@
       "name": "Le Roi des Carrières",
       "legendaryName": "Le Grand Roi des Carrières",
       "victory_line": "Après ta séance, le Roi des Carrières a laissé ses pierres dans ton mur et il est reparti.",
+      "arrival": "Les pierres de ton mur viennent de ma carrière. Je viens les reprendre.",
+      "departure": "Garde-les. Elles se tiennent mieux chez toi, les ingrates.",
       "idle": [
         "J'étais là avant ton village.",
         "Les montagnes ne se pressent pas.",
@@ -3099,6 +3103,8 @@
       "name": "Ombre-Lovée",
       "legendaryName": "Ombre-Lovée la Gigantesque",
       "victory_line": "Ta séance a allumé la dernière lanterne. Ombre-Lovée n'avait plus où se mettre.",
+      "arrival": "Ton village a trop de lanternes. Je viens les éteindre et garder la nuit pour moi.",
+      "departure": "Avec toutes ces lanternes, je vais finir ma nuit ailleurs.",
       "idle": [
         "Éteins les lanternes, veux-tu.",
         "J'attends la nuit. La nuit, tout le village est dans l'ombre.",
@@ -3125,6 +3131,8 @@
       "name": "Le Père des Racines",
       "legendaryName": "Le Grand-Père des Racines",
       "victory_line": "Après ta séance, le Père des Racines a retiré ses racines de tes pavés.",
+      "arrival": "Pousse-toi un peu, mes racines passaient ici avant tes murs.",
+      "departure": "Je repasserai voir ton pommier au printemps, il est bien tenu.",
       "idle": [
         "Une feuille par an. Pourquoi me presserais-je ?",
         "Je compte le temps en saisons. Ta pause, pour moi, ça ne dure rien.",
@@ -3148,6 +3156,8 @@
       "name": "Le Spectre des Bourrasques",
       "legendaryName": "Le Spectre des Tempêtes",
       "victory_line": "Tu as tenu plus longtemps que son vent. Le Spectre est reparti en petite brise.",
+      "arrival": "Pardon pour les volets, mais le vent qui fait tourner ton moulin est à moi.",
+      "departure": "Ton moulin tourne sans moi. Très bien, je vais souffler ailleurs.",
       "idle": [
         "Tu frappes dans le vide.",
         "Attrape-moi, alors.",
@@ -3171,6 +3181,8 @@
       "name": "Le Baron de Fer",
       "legendaryName": "Le Baron d'Acier",
       "victory_line": "Après ta séance, le Baron de Fer est reparti sans un morceau de ton fer.",
+      "arrival": "Je suis le Baron de Fer. Tout le fer de ton village me revient de droit.",
+      "departure": "Garde ton fer. Un baron ne court pas après des fers à cheval.",
       "idle": [
         "La fonderie ne dort jamais. Moi non plus.",
         "Ton Forgeron me regarde de travers. Il a peur pour son fer.",

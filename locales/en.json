@@ -2935,6 +2935,8 @@
       "name": "Firescale",
       "legendaryName": "Firescale the Crowned",
       "victory_line": "After your session, Firescale gave the cave back, spitting sparks.",
+      "arrival": "This cave is my bedroom, and your village woke me up.",
+      "departure": "Keep your cave. I'll sleep on a volcano, it's quieter.",
       "idle": [
         "The forge is far too loud. I was asleep.",
         "Take your time. I'll polish my scales while I wait.",
@@ -2958,6 +2960,8 @@
       "name": "The Quarry King",
       "legendaryName": "The Great Quarry King",
       "victory_line": "After your session, the Quarry King left his stones in your wall and went home.",
+      "arrival": "The stones in your wall came from my quarry. I've come to take them back.",
+      "departure": "Keep them. They behave better at your place, the ungrateful lot.",
       "idle": [
         "I was here before your village.",
         "Mountains do not hurry.",
@@ -2981,6 +2985,8 @@
       "name": "Nightcoil",
       "legendaryName": "Nightcoil the Colossal",
       "victory_line": "Your session lit the last lantern. Nightcoil had nowhere left to go.",
+      "arrival": "Your village has too many lanterns. I've come to put them out and keep the night for myself.",
+      "departure": "With all these lanterns about, I'll finish my night somewhere else.",
       "idle": [
         "Put the lanterns out, would you.",
         "I'm waiting for nightfall. At night, the whole village is in shadow.",
@@ -3007,6 +3013,8 @@
       "name": "Rootfather",
       "legendaryName": "Grandfather Root",
       "victory_line": "After your session, Rootfather pulled his roots out from under your cobbles.",
+      "arrival": "Shift over a bit, my roots ran through here before your walls.",
+      "departure": "I'll be back in spring to see your apple tree, it's well kept.",
       "idle": [
         "One leaf a year. Why would I hurry?",
         "I count time in seasons. Your break is over in a blink for me.",
@@ -3030,6 +3038,8 @@
       "name": "The Gale Wraith",
       "legendaryName": "The Storm Wraith",
       "victory_line": "You outlasted his wind. The Wraith left as a gentle breeze.",
+      "arrival": "Sorry about the shutters, but the wind turning your mill belongs to me.",
+      "departure": "Your mill turns without me. Fine, I'll go and blow somewhere else.",
       "idle": [
         "You're swinging at thin air.",
         "Catch me, then.",
@@ -3049,6 +3059,8 @@
       "name": "The Iron Baron",
       "legendaryName": "The Steel Baron",
       "victory_line": "After your session, the Iron Baron left without a scrap of your iron.",
+      "arrival": "I am the Iron Baron. Every scrap of iron in your village is mine by right.",
+      "departure": "Keep your iron. A baron doesn't go chasing horseshoes.",
       "idle": [
         "The foundry never sleeps. Neither do I.",
         "Your Smith keeps glaring at me. He's worried about his iron.",

@@ -2937,6 +2937,8 @@
       "name": "Feuerschuppe",
       "legendaryName": "Feuerschuppe der Gekrönte",
       "victory_line": "Nach deiner Sitzung hat Feuerschuppe die Höhle zurückgegeben und dabei Funken gespuckt.",
+      "arrival": "Diese Höhle ist mein Schlafzimmer, und dein Dorf hat mich geweckt.",
+      "departure": "Behalt deine Höhle. Ich schlafe auf einem Vulkan, da ist es ruhiger.",
       "idle": [
         "Die Schmiede hat länger gebraucht, um mich zu brechen.",
         "Du brennst langsam, Held.",
@@ -2960,6 +2962,8 @@
       "name": "Der Steinbruchkönig",
       "legendaryName": "Der Große Steinbruchkönig",
       "victory_line": "Nach deiner Sitzung hat der Steinbruchkönig seine Steine in deiner Mauer gelassen und ist heimgegangen.",
+      "arrival": "Die Steine deiner Mauer stammen aus meinem Steinbruch. Ich hole sie zurück.",
+      "departure": "Behalt sie. Bei dir halten sie besser zusammen, die Undankbaren.",
       "idle": [
         "Ich war vor deinem Dorf da.",
         "Berge haben keine Eile.",
@@ -2983,6 +2987,8 @@
       "name": "Nachtschlinge",
       "legendaryName": "Nachtschlinge die Riesige",
       "victory_line": "Deine Sitzung hat die letzte Laterne entzündet. Nachtschlinge hatte keinen Platz mehr.",
+      "arrival": "Dein Dorf hat zu viele Laternen. Ich lösche sie aus und behalte die Nacht für mich.",
+      "departure": "Bei all diesen Laternen beende ich meine Nacht lieber anderswo.",
       "idle": [
         "Ich bin längst hinter dir.",
         "Atme. Ich kann warten.",
@@ -3006,6 +3012,8 @@
       "name": "Wurzelvater",
       "legendaryName": "Der Wurzelgroßvater",
       "victory_line": "Nach deiner Sitzung hat Wurzelvater seine Wurzeln unter deinem Pflaster hervorgezogen.",
+      "arrival": "Rück ein Stück, meine Wurzeln waren vor deinen Mauern hier.",
+      "departure": "Im Frühling schaue ich nach deinem Apfelbaum, er ist gut gepflegt.",
       "idle": [
         "Ich habe Bessere überdauert.",
         "Jahreszeiten, Held. Ich zähle in Jahreszeiten.",
@@ -3029,6 +3037,8 @@
       "name": "Der Böengeist",
       "legendaryName": "Der Sturmgeist",
       "victory_line": "Du hast länger durchgehalten als sein Wind. Der Böengeist ist als leichte Brise abgezogen.",
+      "arrival": "Verzeih die Fensterläden, aber der Wind, der deine Mühle dreht, gehört mir.",
+      "departure": "Deine Mühle dreht sich ohne mich. Gut, dann wehe ich eben woanders.",
       "idle": [
         "Du schlägst ins Leere.",
         "Dann fang mich doch.",
@@ -3055,6 +3065,8 @@
       "name": "Der Eisenbaron",
       "legendaryName": "Der Stahlbaron",
       "victory_line": "Nach deiner Sitzung ist der Eisenbaron abgezogen, ohne ein Stück von deinem Eisen.",
+      "arrival": "Ich bin der Eisenbaron. Alles Eisen in deinem Dorf gehört von Rechts wegen mir.",
+      "departure": "Behalt dein Eisen. Ein Baron jagt nicht Hufeisen hinterher.",
       "idle": [
         "Die Gießerei schläft nie. Ich auch nicht.",
         "Man hat mich gebaut, um mehr zu schuften als du.",

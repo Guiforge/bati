@@ -3050,6 +3050,8 @@
       "name": "Escama de Fuego",
       "legendaryName": "Escama de Fuego el Coronado",
       "victory_line": "Tras tu sesión, Escama de Fuego devolvió la cueva escupiendo chispas.",
+      "arrival": "Esta cueva es mi dormitorio, y tu aldea me ha despertado.",
+      "departure": "Quédate con tu cueva. Dormiré en un volcán, donde hay más calma.",
       "idle": [
         "La forja tardó más en quebrarme.",
         "Ardes despacio, héroe.",
@@ -3073,6 +3075,8 @@
       "name": "El Rey de la Cantera",
       "legendaryName": "El Gran Rey de la Cantera",
       "victory_line": "Tras tu sesión, el Rey de la Cantera dejó sus piedras en tu muro y se fue a casa.",
+      "arrival": "Las piedras de tu muro vienen de mi cantera. He venido a recuperarlas.",
+      "departure": "Quédatelas. Se sostienen mejor en tu casa, las ingratas.",
       "idle": [
         "Yo estaba aquí antes que tu aldea.",
         "Las montañas no tienen prisa.",
@@ -3092,6 +3096,8 @@
       "name": "Sombra Enroscada",
       "legendaryName": "Sombra Enroscada la Gigantesca",
       "victory_line": "Tu sesión encendió el último farol. Sombra Enroscada ya no tenía dónde meterse.",
+      "arrival": "Tu aldea tiene demasiados faroles. Vengo a apagarlos y a quedarme con la noche.",
+      "departure": "Con tantos faroles, acabaré mi noche en otro sitio.",
       "idle": [
         "Ya estoy detrás de ti.",
         "Respira. Puedo esperar.",
@@ -3115,6 +3121,8 @@
       "name": "Padre Raíz",
       "legendaryName": "El Abuelo de las Raíces",
       "victory_line": "Tras tu sesión, Padre Raíz sacó sus raíces de debajo de tus adoquines.",
+      "arrival": "Hazte a un lado, mis raíces pasaban por aquí antes que tus muros.",
+      "departure": "Volveré en primavera a ver tu manzano, está bien cuidado.",
       "idle": [
         "He sobrevivido a mejores que tú.",
         "Estaciones, héroe. Yo cuento en estaciones.",
@@ -3138,6 +3146,8 @@
       "name": "El Espectro de las Ráfagas",
       "legendaryName": "El Espectro de las Tormentas",
       "victory_line": "Aguantaste más que su viento. El Espectro de las Ráfagas se fue convertido en brisa suave.",
+      "arrival": "Perdona por los postigos, pero el viento que mueve tu molino es mío.",
+      "departure": "Tu molino gira sin mí. Muy bien, soplaré en otro sitio.",
       "idle": [
         "Golpeas al aire.",
         "Atrápame, pues.",
@@ -3164,6 +3174,8 @@
       "name": "El Barón de Hierro",
       "legendaryName": "El Barón de Acero",
       "victory_line": "Tras tu sesión, el Barón de Hierro se marchó sin una pizca de tu hierro.",
+      "arrival": "Soy el Barón de Hierro. Todo el hierro de tu aldea me pertenece por derecho.",
+      "departure": "Quédate con tu hierro. Un barón no persigue herraduras.",
       "idle": [
         "La fundición nunca duerme. Yo tampoco.",
         "Me construyeron para trabajar más que tú.",

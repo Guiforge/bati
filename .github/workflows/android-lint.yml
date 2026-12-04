@@ -48,7 +48,7 @@ jobs:
 
       # AGP does not accept the JDK the developer machine happens to have (25 at the time of
       # writing). 21 is what the Expo SDK builds against.
-      - uses: actions/setup-java@b843ebf9b913146b38da2eaa7aeddf76074ae1ad # v6.1.0
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
           distribution: temurin
           java-version: "21"
@@ -73,7 +73,7 @@ jobs:
       # architecture-specific, and both release builds include arm64-v8a.
       #
       # A failure here is either a real new warning or a baseline that has drifted. Neither is
-      # fixed by widening `android-lint-baseline.xml`: regenerate it the way AGENTS.md § Checks
+      # fixed by widening `android-lint-baseline.xml`: regenerate it the way docs/architecture/ci-gates.md § Checks
       # says (not `updateLintBaseline`, which lints debug) only after the warning is understood.
       - name: Lint
         working-directory: android

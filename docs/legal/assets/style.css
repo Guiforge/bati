@@ -307,6 +307,7 @@ html[data-lang="ru"] .prose > [lang="en"] {
   border-radius: 7px;
 }
 
+/* biome-ignore lint/style/noDescendingSpecificity: targets .cta links, never the .site-nav links the :hover rule styles */
 .cta a {
   border-radius: 7px;
   transition: transform 0.15s ease;
@@ -698,10 +699,12 @@ html[data-lang="ru"] .prose > [lang="en"] {
   border-top: 1px solid var(--hair);
 }
 
+/* biome-ignore lint/style/noDescendingSpecificity: the .zeros list never sits inside .systems, so the :hover rule cannot reach it */
 .zeros li {
   padding: 1.5rem 1.25rem 0 0;
 }
 
+/* biome-ignore lint/style/noDescendingSpecificity: the .zeros list never sits inside .systems, so the :hover rule cannot reach it */
 .zeros li + li {
   border-left: 1px solid var(--hair);
   padding-left: 1.5rem;

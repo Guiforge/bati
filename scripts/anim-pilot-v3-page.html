@@ -53,8 +53,10 @@ section.ex { border-top: 1px solid var(--line); padding-block: 28px; display: gr
 .seg input { position: absolute; opacity: 0; pointer-events: none; }
 .seg input:checked + label { border-color: var(--gold); color: var(--gold); }
 .seg input:focus-visible + label { outline: 2px solid var(--gold); outline-offset: 2px; }
+/* biome-ignore lint/style/noDescendingSpecificity: the :focus-visible outline is meant to win over the base textarea style */
 textarea { width: 100%; box-sizing: border-box; min-height: 3em; font: inherit; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 8px; }
 details { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; }
+/* biome-ignore lint/style/noDescendingSpecificity: the :focus-visible outline is meant to win over the base summary style */
 details > summary { cursor: pointer; font-weight: 600; }
 details[open] > summary { margin-bottom: 10px; }
 .gallery { display: grid; gap: 10px; }

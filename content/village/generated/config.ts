@@ -101,7 +101,7 @@ export const mapMeta: {
   },
   quality: {
     lite: {
-      activeAnimatedHosts: 74,
+      activeAnimatedHosts: 71,
       animalsAndBirds: false,
       animatedSvgChildren: 0,
       animatedSvgMaxDp: 256,

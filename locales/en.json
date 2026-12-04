@@ -2523,8 +2523,7 @@
     "card_title_unnamed": "News from the village",
     "card_open": "What's new",
     "version_label": "Version {{version}}, what's new",
-    "all_releases": "Every version's notes",
-    "watcher_line": "News in the village, reported from the tower. Details below."
+    "all_releases": "Every version's notes"
   },
   "reminders": {
     "win_on": "Reminder on. You can change the days in Settings.",

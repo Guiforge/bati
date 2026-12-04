@@ -2525,8 +2525,7 @@
     "card_title_unnamed": "Neues aus dem Dorf",
     "card_open": "Neuerungen",
     "version_label": "Version {{version}}, Neuerungen",
-    "all_releases": "Notizen aller Versionen",
-    "watcher_line": "Neues im Dorf, vom Turm berichtet. Die Einzelheiten stehen unten."
+    "all_releases": "Notizen aller Versionen"
   },
   "reminders": {
     "win_on": "Erinnerung an. Die Tage kannst du in den Einstellungen ändern.",

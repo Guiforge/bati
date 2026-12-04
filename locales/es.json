@@ -2627,8 +2627,7 @@
     "card_title_unnamed": "Novedades en el pueblo",
     "card_open": "Novedades",
     "version_label": "Versión {{version}}, novedades",
-    "all_releases": "Las notas de todas las versiones",
-    "watcher_line": "Novedades en la aldea, traídas desde la torre. El detalle está abajo."
+    "all_releases": "Las notas de todas las versiones"
   },
   "reminders": {
     "win_on": "Recordatorio activado. Puedes cambiar los días en Ajustes.",

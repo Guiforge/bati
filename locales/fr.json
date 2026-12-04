@@ -2627,8 +2627,7 @@
     "card_title_unnamed": "Du nouveau au village",
     "card_open": "Nouveautés",
     "version_label": "Version {{version}}, nouveautés",
-    "all_releases": "Les notes de toutes les versions",
-    "watcher_line": "Du neuf au village, rapporté de la tour. Le détail est ci-dessous."
+    "all_releases": "Les notes de toutes les versions"
   },
   "reminders": {
     "win_on": "Rappel activé. Tu peux changer les jours dans les Réglages.",

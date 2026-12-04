@@ -2391,8 +2391,7 @@
     "card_title_unnamed": "村里的新消息",
     "card_open": "看看新的",
     "version_label": "版本 {{version}}，有什么新",
-    "all_releases": "所有版本的说明",
-    "watcher_line": "村里有新消息，是从塔上传来的。详情在下面。"
+    "all_releases": "所有版本的说明"
   },
   "reminders": {
     "win_on": "提醒已开启。你可以在设置里修改日期。",

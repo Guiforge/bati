@@ -227,6 +227,17 @@ const ALLOWED_COUNTS: Record<string, Allowed> = {
     de: "{{count}} Einheit",
     es: "{{count}} sesión",
   },
+  // The crest says why the animal came: the mix the hero's past sessions already show.
+  "village.crest_line_boar": {
+    why: "fait",
+    fr: "{{animal}} veille sur {{place}}, car tes séances mêlent {{first}} et {{second}}.",
+    en: "{{animal}} watches over {{place}}, because your sessions mix {{first}} and {{second}}.",
+  },
+  "village.crest_line_boar_t": {
+    why: "fait",
+    fr: "{{animal}} veille sur {{place}} depuis aujourd'hui, car tes séances mêlent {{first}} et {{second}}.",
+    en: "From today, {{animal}} watches over {{place}}, because your sessions mix {{first}} and {{second}}.",
+  },
   "village.fact_sessions_other": {
     why: "fait",
     fr: "{{count}} séances",

@@ -4,14 +4,12 @@
 // same function grades the ground raster (island and countryside), the yards (generate-skirts.ts) and the night terrain
 // tiles and forest masses (regradeNightArt), so nothing reads as a slab or a cut-out. The light the village owns is
 // laid over it by night-light.ts.
-
 import fs from "node:fs";
 import path from "node:path";
 import * as content from "@/content/village/generated/index.node";
 import { type Point, unproject } from "@/src/engine/core/projection";
 import { islandOn } from "@/src/engine/scene/fields";
 import type { Rect } from "@/src/engine/scene/types";
-import { at0 } from "./at0";
 import { bakeJobs, bakeKey, cached, codecInChildren, fileDigest } from "./bake-cache";
 import { boxBlur, CALM, calm } from "./decor-recede";
 import { ROOT } from "./format";
@@ -50,8 +48,8 @@ const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 /** One straight-alpha pixel at `i` under the moon, in place; `wild` 0 on the island, 1 in the wild; `water` 0 to 1. */
 function moonPixel(d: Uint8Array, i: number, wild: number, water = 0, dim = 1): void {
   const G = NIGHT_GRADE;
-  const c = [at0(d, i), at0(d, i + 1), at0(d, i + 2)];
-  const y = 0.299 * at0(c, 0) + 0.587 * at0(c, 1) + 0.114 * at0(c, 2);
+  const c = [d[i] ?? 0, d[i + 1] ?? 0, d[i + 2] ?? 0];
+  const y = 0.299 * (c[0] ?? 0) + 0.587 * (c[1] ?? 0) + 0.114 * (c[2] ?? 0);
   let v = y * lerp(G.value.village, G.value.wild, wild);
   const from = lerp(G.shoulder.from, G.shoulder.wild, wild);
   if (v > from) v = from + (v - from) * G.shoulder.keep;
@@ -63,8 +61,8 @@ function moonPixel(d: Uint8Array, i: number, wild: number, water = 0, dim = 1): 
   const glint = water * Math.max(0, Math.min(1, (y - G.water.glint.from) / G.water.glint.span));
   for (let k = 0; k < 3; k++) {
     const tilt = lerp(G.tilt.village[k] ?? 1, G.tilt.wild[k] ?? 1, wild);
-    const out = v * tilt + keep * (at0(c, k) - y) * s;
-    d[i + k] = clamp(out + water * at0(G.water.sheen, k) + glint * at0(G.water.glint.add, k));
+    const out = v * tilt + keep * ((c[k] ?? 0) - y) * s;
+    d[i + k] = clamp(out + water * (G.water.sheen[k] ?? 0) + glint * (G.water.glint.add[k] ?? 0));
   }
 }
 

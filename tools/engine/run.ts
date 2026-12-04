@@ -1,5 +1,4 @@
 // Engine CLI logic. Exit codes: 0 ok, 1 failed check, 2 bad input, 3 skipped (no browser).
-
 import fs from "node:fs";
 import path from "node:path";
 import { z } from "zod";
@@ -47,7 +46,6 @@ import {
   isImageEntry,
 } from "./art-check";
 import { checkAssets, productionGaps, readAssetInput } from "./assets";
-import { at0 } from "./at0";
 import { atelierBoxes, browserMissing, exitOf, playwrightDir, spawnAtelier } from "./atelier";
 import { runBudget } from "./budget-cmd";
 import { checkBuilding } from "./building-check";
@@ -657,7 +655,7 @@ const uiBand = (flag: Flag): Band =>
 function readyGrowth(n: number, ranks: Readonly<Record<string, number>>): SceneInput["growth"] {
   if (n === 0) return null;
   const ready = content.buildingIds
-    .filter((id) => (buildingCodes as readonly string[]).includes(id) && at0(ranks, id) >= 1)
+    .filter((id) => (buildingCodes as readonly string[]).includes(id) && (ranks[id] ?? 0) >= 1)
     .slice(0, n);
   return { masked: [], sites: [], phase: "idle", ready: ready as BuildingId[] };
 }
@@ -708,7 +706,12 @@ function panelPainting(
   renderDir: string | undefined,
 ): PanelPainting | null {
   const up = buildingDefinitions[id as BuildingCode]?.prerequisiteBuilding;
-  const drawn = drawnStage(content.buildingOf(id), at0(ranks, id), up ? at0(ranks, up) : 0, "day");
+  const drawn = drawnStage(
+    content.buildingOf(id),
+    ranks[id] ?? 0,
+    up ? (ranks[up] ?? 0) : 0,
+    "day",
+  );
   if (!drawn) return null;
   const image = decodeArt(new Set([drawn.img.key]), { renderDir }).get(drawn.img.key) ?? null;
   return { stage: drawn.stage as VisualStage, image };
@@ -719,7 +722,7 @@ function uiState(flag: Flag, drawn: { zoom?: number; opening?: number }) {
   const level = Number(flag("--level"));
   const sel = flag("--selected") as BuildingId | null;
   const ranks = ranksAt(level, stateOf(flag("--state")) ?? "max");
-  const rank = sel ? at0(ranks, sel) : 0;
+  const rank = sel ? (ranks[sel] ?? 0) : 0;
   const panel = sel !== null && rank > 0;
   // pinched in from the opening, the app folds its title to one line over a shorter scrim
   const walk =

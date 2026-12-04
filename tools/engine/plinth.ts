@@ -6,7 +6,6 @@
 // ring is tinted toward the skirt's yard colour, then its edge is eroded 4 to 8 dp, irregularly, so the yard under it
 // takes over. Tap masks (content/village/buildings/<id>/masks.json) come from the source paintings' alpha, written by
 // scripts/bld/integrate.py: none of this touches them. "off" leaves every image as trophy-light wrote it.
-
 import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
@@ -16,7 +15,6 @@ import { bodyVisualOf } from "@/src/engine/scene/art";
 import { castBox, SUN } from "@/src/engine/scene/shadows";
 import { buildStream } from "@/src/engine/scene/stream";
 import type { Entity } from "@/src/engine/scene/types";
-import { at0 } from "./at0";
 import { casterOf, castMap, coverAt, shadeRgb } from "./cast-shadows";
 import { ROOT } from "./format";
 import { bakeSkirt, ownerOfSkirt } from "./generate-skirts";
@@ -145,8 +143,8 @@ function polyMask(w: number, h: number, polys: typeof KEEP, dx = 0, dy = 0): Flo
       xs.sort((p, q) => p - q);
       for (let k = 0; k + 1 < xs.length; k += 2)
         for (
-          let x = Math.max(0, Math.round(at0(xs, k)));
-          x < Math.min(w, Math.round(at0(xs, k + 1)));
+          let x = Math.max(0, Math.round(xs[k] ?? 0));
+          x < Math.min(w, Math.round(xs[k + 1] ?? 0));
           x++
         )
           m[y * w + x] = 1;
@@ -162,19 +160,20 @@ function blur(m: Float32Array, w: number, h: number, r: number): Float32Array {
     const tmp = new Float32Array(a.length);
     for (let y = 0; y < h; y++) {
       let sum = 0;
-      for (let x = -r; x <= r; x++) sum += at0(a, y * w + Math.min(w - 1, Math.max(0, x)));
+      for (let x = -r; x <= r; x++) sum += a[y * w + Math.min(w - 1, Math.max(0, x))] ?? 0;
       for (let x = 0; x < w; x++) {
         tmp[y * w + x] = sum / (2 * r + 1);
-        sum += at0(a, y * w + Math.min(w - 1, x + r + 1)) - at0(a, y * w + Math.max(0, x - r));
+        sum += (a[y * w + Math.min(w - 1, x + r + 1)] ?? 0) - (a[y * w + Math.max(0, x - r)] ?? 0);
       }
     }
     const out = new Float32Array(a.length);
     for (let x = 0; x < w; x++) {
       let sum = 0;
-      for (let y = -r; y <= r; y++) sum += at0(tmp, Math.min(h - 1, Math.max(0, y)) * w + x);
+      for (let y = -r; y <= r; y++) sum += tmp[Math.min(h - 1, Math.max(0, y)) * w + x] ?? 0;
       for (let y = 0; y < h; y++) {
         out[y * w + x] = sum / (2 * r + 1);
-        sum += at0(tmp, Math.min(h - 1, y + r + 1) * w + x) - at0(tmp, Math.max(0, y - r) * w + x);
+        sum +=
+          (tmp[Math.min(h - 1, y + r + 1) * w + x] ?? 0) - (tmp[Math.max(0, y - r) * w + x] ?? 0);
       }
     }
     a = out;
@@ -183,6 +182,7 @@ function blur(m: Float32Array, w: number, h: number, r: number): Float32Array {
 }
 
 /** The open brazier's lit painting, in place: the earth slab out, a contact shadow under what stands on the stone. */
+// biome-ignore lint/complexity/noExcessiveCognitiveComplexity: one per-pixel pass over shared rasters
 function openBrazier(r: Raster, light: Light): void {
   const { w, h } = r;
   const keep = blur(polyMask(w, h, KEEP), w, h, 2);
@@ -191,10 +191,10 @@ function openBrazier(r: Raster, light: Light): void {
     for (let px = 0; px < w; px++) {
       const p = py * w + px;
       const i = p * 4;
-      const a = at0(r.data, i + 3) / 255;
-      const kept = py < SLAB_TOP ? 1 : Math.min(1, at0(keep, p) * 1.3);
+      const a = (r.data[i + 3] ?? 0) / 255;
+      const kept = py < SLAB_TOP ? 1 : Math.min(1, (keep[p] ?? 0) * 1.3);
       const left = a * kept;
-      const under = at0(cast, p) * SHADOW.strength[light];
+      const under = (cast[p] ?? 0) * SHADOW.strength[light];
       const out = left + under * (1 - left);
       if (out <= 0) {
         r.data[i + 3] = 0;
@@ -202,7 +202,7 @@ function openBrazier(r: Raster, light: Light): void {
       }
       for (let c = 0; c < 3; c++)
         r.data[i + c] = Math.round(
-          (at0(r.data, i + c) * left + at0(SHADOW.rgb, c) * under * (1 - left)) / out,
+          ((r.data[i + c] ?? 0) * left + (SHADOW.rgb[c] ?? 0) * under * (1 - left)) / out,
         );
       r.data[i + 3] = Math.round(out * 255);
     }
@@ -236,14 +236,15 @@ function insideDistance(r: Raster, k: number): Float32Array {
   const { w, h } = r;
   const d = new Float32Array(w * h);
   const big = 1e6;
-  for (let i = 0; i < d.length; i++) d[i] = at0(r.data, i * 4 + 3) > 127 ? big : 0;
-  const at = (x: number, y: number) => (x < 0 || y < 0 || x >= w || y >= h ? 0 : at0(d, y * w + x));
+  for (let i = 0; i < d.length; i++) d[i] = (r.data[i * 4 + 3] ?? 0) > 127 ? big : 0;
+  const at = (x: number, y: number) =>
+    x < 0 || y < 0 || x >= w || y >= h ? 0 : (d[y * w + x] ?? 0);
   const [a, b] = [1, Math.SQRT2];
   for (let y = 0; y < h; y++)
     for (let x = 0; x < w; x++) {
       const i = y * w + x;
       d[i] = Math.min(
-        at0(d, i),
+        d[i] ?? 0,
         at(x - 1, y) + a,
         at(x, y - 1) + a,
         at(x - 1, y - 1) + b,
@@ -254,14 +255,14 @@ function insideDistance(r: Raster, k: number): Float32Array {
     for (let x = w - 1; x >= 0; x--) {
       const i = y * w + x;
       d[i] = Math.min(
-        at0(d, i),
+        d[i] ?? 0,
         at(x + 1, y) + a,
         at(x, y + 1) + a,
         at(x + 1, y + 1) + b,
         at(x - 1, y + 1) + b,
       );
     }
-  for (let i = 0; i < d.length; i++) d[i] = at0(d, i) / k;
+  for (let i = 0; i < d.length; i++) d[i] = (d[i] ?? 0) / k;
   return d;
 }
 
@@ -277,19 +278,19 @@ function outsideFootprint(fp: Entity["footprint"]): (x: number, y: number) => nu
   ].map(([a, b]) => project([a ?? 0, b ?? 0]));
   const edges = ring.map((p, i) => {
     const q = ring[(i + 1) % ring.length] ?? p;
-    const [ex, ey] = [at0(q, 0) - at0(p, 0), at0(q, 1) - at0(p, 1)];
+    const [ex, ey] = [(q[0] ?? 0) - (p[0] ?? 0), (q[1] ?? 0) - (p[1] ?? 0)];
     const len = Math.hypot(ex, ey) || 1;
     return { p, nx: ey / len, ny: -ex / len };
   });
   // the ring's winding decides which side of each edge is out: the centroid is inside
-  const [mx, my] = [0, 1].map((n) => ring.reduce((s, p) => s + at0(p, n), 0) / ring.length);
+  const [mx, my] = [0, 1].map((n) => ring.reduce((s, p) => s + (p[n] ?? 0), 0) / ring.length);
   return (x, y) =>
     Math.max(
       0,
       ...edges.map((e) => {
-        const side = (at0(e.p, 0) - (mx ?? 0)) * e.nx + (at0(e.p, 1) - (my ?? 0)) * e.ny;
+        const side = ((e.p[0] ?? 0) - (mx ?? 0)) * e.nx + ((e.p[1] ?? 0) - (my ?? 0)) * e.ny;
         const s = side >= 0 ? 1 : -1;
-        return s * ((x - at0(e.p, 0)) * e.nx + (y - at0(e.p, 1)) * e.ny);
+        return s * ((x - (e.p[0] ?? 0)) * e.nx + (y - (e.p[1] ?? 0)) * e.ny);
       }),
     );
 }
@@ -332,7 +333,7 @@ function groundPlinth(r: Raster, job: Job, cast: ReturnType<typeof castMap>): vo
   const feet = new Int32Array(r.w).fill(-1);
   for (let x = 0; x < r.w; x++) {
     let y = r.h - 1;
-    while (y >= 0 && at0(r.data, (y * r.w + x) * 4 + 3) < 100) y--;
+    while (y >= 0 && (r.data[(y * r.w + x) * 4 + 3] ?? 0) < 100) y--;
     feet[x] = y;
   }
   const band = P.foot.band * k;
@@ -342,13 +343,13 @@ function groundPlinth(r: Raster, job: Job, cast: ReturnType<typeof castMap>): vo
     const y = pose.y + (py + 0.5) / k;
     for (let px = 0; px < r.w; px++) {
       const i = (py * r.w + px) * 4;
-      if (at0(r.data, i + 3) === 0) continue;
+      if ((r.data[i + 3] ?? 0) === 0) continue;
       const x = pose.x + (px + 0.5) / k;
-      const wet = water ? at0(water, py * r.w + px) : 0;
-      if (wet > 0 && (at0(feet, px) - py) / k < WATER.foot) {
+      const wet = water ? (water[py * r.w + px] ?? 0) : 0;
+      if (wet > 0 && ((feet[px] ?? 0) - py) / k < WATER.foot) {
         // a wall or a drape standing on the footprint's edge reads onto the water on screen: only the floor past it goes
         const off = smooth(WATER.clear[0], WATER.clear[1], out(x, y));
-        r.data[i + 3] = Math.round(at0(r.data, i + 3) * (1 - wet * off));
+        r.data[i + 3] = Math.round((r.data[i + 3] ?? 0) * (1 - wet * off));
       }
       // plate-light's rule: the plinth is what lies on the land in front of the footprint's front faces; the back edges
       // stand behind the body (a crane or a rack there would be eaten with them), so they keep their painted edge
@@ -358,9 +359,9 @@ function groundPlinth(r: Raster, job: Job, cast: ReturnType<typeof castMap>): vo
         y - groundLine(footprint, x) + (P.lift ?? 0),
       );
       if (pl <= 0) continue;
-      const rgb = [at0(r.data, i), at0(r.data, i + 1), at0(r.data, i + 2)];
+      const rgb = [r.data[i] ?? 0, r.data[i + 1] ?? 0, r.data[i + 2] ?? 0];
       // 1: the skirt's shadow, only outside the footprint; then the foot along the lower edge
-      const d = at0(dist, py * r.w + px);
+      const d = dist[py * r.w + px] ?? 0;
       const a =
         coverAt(cast, x, y) *
         mix *
@@ -369,7 +370,7 @@ function groundPlinth(r: Raster, job: Job, cast: ReturnType<typeof castMap>): vo
         pl *
         (1 - smooth(0, P.shade.reach, d));
       if (a > 0.003) shadeRgb(rgb, a, job.light);
-      const f = smooth(0, band, at0(feet, px) - py);
+      const f = smooth(0, band, (feet[px] ?? 0) - py);
       const m = 1 - pl * (1 - P.foot.mul[job.light]) * (1 - f);
       let keep = 1;
       let tint = 0;
@@ -381,16 +382,16 @@ function groundPlinth(r: Raster, job: Job, cast: ReturnType<typeof castMap>): vo
         ];
         const inside = ux >= 0 && uy >= 0 && ux < job.yard.w && uy < job.yard.h;
         const yi = (uy * job.yard.w + ux) * 4;
-        const ya = inside ? at0(job.yard.data, yi + 3) / 255 : 0;
+        const ya = inside ? (job.yard.data[yi + 3] ?? 0) / 255 : 0;
         tint = pl * P.ring.tint * (1 - smooth(0, P.ring.reach, d)) * smooth(0.05, 0.5, ya);
         for (let c = 0; c < 3; c++)
-          rgb[c] = at0(rgb, c) * (1 - tint) + at0(job.yard.data, yi + c) * tint;
+          rgb[c] = (rgb[c] ?? 0) * (1 - tint) + (job.yard.data[yi + c] ?? 0) * tint;
         const e = pa + (pb - pa) * noise(x / P.erode.scale, y / P.erode.scale);
         keep = 1 - pl * (1 - smooth(e, e + P.erode.soft, d));
       }
       for (let c = 0; c < 3; c++)
-        r.data[i + c] = Math.max(0, Math.min(255, Math.round(at0(rgb, c) * m)));
-      r.data[i + 3] = Math.round(at0(r.data, i + 3) * keep);
+        r.data[i + c] = Math.max(0, Math.min(255, Math.round((rgb[c] ?? 0) * m)));
+      r.data[i + 3] = Math.round((r.data[i + 3] ?? 0) * keep);
     }
   }
 }

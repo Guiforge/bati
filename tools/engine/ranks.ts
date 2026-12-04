@@ -1,10 +1,8 @@
 // The fixture states' ranks, with the content handed in: the CLI passes its node index, the atelier's live page the app's.
-
 import { buildingCeiling, T3_MAX_LEVEL } from "@/constants/buildingLevels";
 import { buildingDefinitions } from "@/db/schema";
 import { standingAt } from "@/src/engine/scene/ground";
 import type { Content } from "@/src/engine/scene/types";
-import { at0 } from "./at0";
 import { HERO_RANKS } from "./heroRanks";
 
 export const STATES = ["max", "player", "hero"] as const;
@@ -34,14 +32,14 @@ export function ranksIn(
       }),
     );
   const steps: Record<string, number> = content.mapAt(n).layout.steps;
-  const recent = [...new Set(ids.map((id) => at0(steps, id)))].sort((a, b) => b - a).slice(0, 2);
+  const recent = [...new Set(ids.map((id) => steps[id] ?? 0))].sort((a, b) => b - a).slice(0, 2);
   const rankOf = (id: string): number => {
     const def = buildingDefinitions[id as keyof typeof buildingDefinitions];
     const allowed = Math.min(n, buildingCeiling({ tier: def.tier, code: id }));
     const up = def.prerequisiteBuilding;
     if (def.tier === 3 && up && ids.includes(up))
       return Math.max(1, Math.min(rankOf(up) - 2, T3_MAX_LEVEL, allowed));
-    return Math.max(1, allowed - (recent.includes(at0(steps, id)) ? 2 : 1));
+    return Math.max(1, allowed - (recent.includes(steps[id] ?? 0) ? 2 : 1));
   };
   if (state === "player") return Object.fromEntries(ids.map((id) => [id, rankOf(id)]));
   return Object.fromEntries(

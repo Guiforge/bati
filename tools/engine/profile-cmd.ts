@@ -1,5 +1,4 @@
 // `profile`: the time of each step and the counters of each layer, against the committed reference.
-
 import fs from "node:fs";
 import path from "node:path";
 import * as content from "@/content/village/generated/index.node";
@@ -17,7 +16,6 @@ import { standingAt } from "@/src/engine/scene/ground";
 import { LAYERS } from "@/src/engine/scene/kinds";
 import { maxLevel } from "@/src/engine/scene/square";
 import type { ComposePhase, Scene } from "@/src/engine/scene/types";
-import { at0 } from "./at0";
 import { runBudget } from "./budget-cmd";
 import { ROOT } from "./format";
 import { bad, flagError, flagsOf, line, type Result, villageInput } from "./scene-cmd";
@@ -86,7 +84,7 @@ function calibrate(): number {
   let far = 0;
   for (let i = 0, j = 1; i < FAR_READS; i++) {
     j = (Math.imul(j, 1103515245) + 12345) & (FAR.length - 1);
-    far += at0(FAR, j);
+    far += FAR[j] ?? 0;
   }
   return byId.size + JSON.parse(JSON.stringify(rows)).length + far;
 }

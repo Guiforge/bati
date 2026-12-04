@@ -1,11 +1,9 @@
 // Cross-file art rules shared by `engine validate` and the generator. Never throws: returns ContentError[].
 // Error shape: { path: dotted path into the validated file, expected, found }, so the generator throws
 // `${path}: expected ${expected}, found ${found}`.
-
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import type { EarnedSlot, Images } from "../../content/village/generated/types";
-import { at0 } from "./at0";
 import { ROOT } from "./format";
 import { footprintCells, islandAt, type LayoutData, plotsOf } from "./places-check";
 import type { ContentError } from "./validate";
@@ -68,10 +66,10 @@ function blocker(
 ): string | undefined {
   const same = (a: readonly number[], b: readonly number[]) => a[0] === b[0] && a[1] === b[1];
   const inside = (p: { cell: readonly number[]; footprint: readonly number[] }) =>
-    at0(c, 0) - at0(p.cell, 0) >= 0 &&
-    at0(c, 0) - at0(p.cell, 0) < (p.footprint[0] ?? 1) &&
-    at0(c, 1) - at0(p.cell, 1) >= 0 &&
-    at0(c, 1) - at0(p.cell, 1) < (p.footprint[1] ?? 1);
+    (c[0] ?? 0) - (p.cell[0] ?? 0) >= 0 &&
+    (c[0] ?? 0) - (p.cell[0] ?? 0) < (p.footprint[0] ?? 1) &&
+    (c[1] ?? 0) - (p.cell[1] ?? 0) >= 0 &&
+    (c[1] ?? 0) - (p.cell[1] ?? 0) < (p.footprint[1] ?? 1);
   const owner = Object.keys(plotsOf(layout)).find((code) =>
     footprintCells(layout, code).some((f) => same(f, c)),
   );

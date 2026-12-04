@@ -2,7 +2,6 @@
 // the painted layers of content/village/map/ground-paint.json laid over it (G8L-02, ground-paint.ts),
 // cut into whole-pixel tiles of at most TILE_MAX, stored as webp named by the hash of its bytes, and
 // served by content/village/generated/ground-raster (node: tile data; app: the same plus a require per image).
-
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import fs from "node:fs";
@@ -18,7 +17,6 @@ import { artOf, bodyVisualOf, type RoadPaint, roadPaints } from "@/src/engine/sc
 import { bled, GROUND_RASTER } from "@/src/engine/scene/ground";
 import { LAYERS } from "@/src/engine/scene/kinds";
 import type { Entity, Rect, Scene } from "@/src/engine/scene/types";
-import { at0 } from "./at0";
 import { bakeKey, cached, fileDigest } from "./bake-cache";
 import {
   type CastMap,
@@ -349,15 +347,15 @@ export const EDGE_FEATHER = { dp: 7 } as const;
 function featherEdge(r: Raster, k: number): void {
   const n = r.w * r.h;
   const a = new Float32Array(n);
-  for (let i = 0; i < n; i++) a[i] = at0(r.data, i * 4 + 3) / 255;
+  for (let i = 0; i < n; i++) a[i] = (r.data[i * 4 + 3] ?? 0) / 255;
   const b = Float32Array.from(a);
   const rad = Math.max(1, Math.round(EDGE_FEATHER.dp * k));
   boxBlur(b, r.w, r.h, rad);
   boxBlur(b, r.w, r.h, rad);
   for (let i = 0; i < n; i++) {
     if (!a[i]) continue;
-    const t = Math.max(0, Math.min(1, (at0(b, i) - 0.5) / 0.5));
-    r.data[i * 4 + 3] = Math.round(at0(a, i) * t * t * (3 - 2 * t) * 255);
+    const t = Math.max(0, Math.min(1, ((b[i] ?? 0) - 0.5) / 0.5));
+    r.data[i * 4 + 3] = Math.round((a[i] ?? 0) * t * t * (3 - 2 * t) * 255);
   }
 }
 

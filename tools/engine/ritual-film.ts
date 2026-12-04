@@ -27,7 +27,6 @@ import {
 import type { Camera } from "@/src/engine/core/camera";
 import type { Point } from "@/src/engine/core/projection";
 import type { Entity, Scene } from "@/src/engine/scene/types";
-import { at0 } from "./at0";
 import { drawLight, type Raster } from "./png/draw";
 import { decodeArt } from "./png/index";
 import { bodyKey } from "./png/resolve";
@@ -108,10 +107,10 @@ function block(src: Raster, x: number, y: number, m: number, out: Uint8Array, o:
   for (let dy = 0; dy < m; dy++)
     for (let dx = 0; dx < m; dx++) {
       const i = ((y * m + dy) * src.w + x * m + dx) * 4;
-      const al = at0(src.data, i + 3);
-      r += at0(src.data, i) * al;
-      g += at0(src.data, i + 1) * al;
-      b += at0(src.data, i + 2) * al;
+      const al = src.data[i + 3] ?? 0;
+      r += (src.data[i] ?? 0) * al;
+      g += (src.data[i + 1] ?? 0) * al;
+      b += (src.data[i + 2] ?? 0) * al;
       a += al;
     }
   const k = a > 0 ? 1 / a : 0;
@@ -122,8 +121,8 @@ function block(src: Raster, x: number, y: number, m: number, out: Uint8Array, o:
 function over(dst: Raster, i: number, px: readonly number[], a: number, add: boolean): void {
   if (a <= 0) return;
   for (let k = 0; k < 3; k++) {
-    const d = at0(dst.data, i + k);
-    const s = at0(px, k);
+    const d = dst.data[i + k] ?? 0;
+    const s = px[k] ?? 0;
     const screen = 255 - ((255 - d) * (255 - s)) / 255;
     dst.data[i + k] = Math.round((add ? screen : s) * a + d * (1 - a));
   }
@@ -139,8 +138,8 @@ function sample(src: Raster, u: number, v: number): [number, number, number, num
     (Math.min(src.h - 1, y) * src.w + Math.min(src.w - 1, x)) * 4;
   const [a, b, c, d] = [at(ix, iy), at(ix + 1, iy), at(ix, iy + 1), at(ix + 1, iy + 1)];
   for (let k = 0; k < 4; k++) {
-    const top = at0(src.data, a + k) * (1 - fx) + at0(src.data, b + k) * fx;
-    const bot = at0(src.data, c + k) * (1 - fx) + at0(src.data, d + k) * fx;
+    const top = (src.data[a + k] ?? 0) * (1 - fx) + (src.data[b + k] ?? 0) * fx;
+    const bot = (src.data[c + k] ?? 0) * (1 - fx) + (src.data[d + k] ?? 0) * fx;
     out[k] = top * (1 - fy) + bot * fy;
   }
   // outside the source, transparent (u, v past the edge by more than half a pixel)
@@ -192,8 +191,8 @@ function glint(out: Raster, body: Raster | undefined, box: Box, k: number, peak:
 function lighten(out: Raster, i: number, w: number): void {
   const warm = [255, 214, 150];
   for (let c = 0; c < 3; c++) {
-    const v = at0(out.data, i + c);
-    out.data[i + c] = Math.round(v + (at0(warm, c) - v) * w * (0.35 + (0.65 * v) / 255));
+    const v = out.data[i + c] ?? 0;
+    out.data[i + c] = Math.round(v + ((warm[c] ?? 0) - v) * w * (0.35 + (0.65 * v) / 255));
   }
 }
 
@@ -208,9 +207,9 @@ function pieceIn(out: Raster, before: Raster, after: Raster, box: Box, alpha: nu
     for (let x = x0; x < x1; x++) {
       const i = (y * out.w + x) * 4;
       for (let k = 0; k < 3; k++) {
-        const b = at0(after.data, i + k);
+        const b = after.data[i + k] ?? 0;
         if (b === before.data[i + k]) continue;
-        out.data[i + k] = Math.round(b * alpha + at0(out.data, i + k) * (1 - alpha));
+        out.data[i + k] = Math.round(b * alpha + (out.data[i + k] ?? 0) * (1 - alpha));
       }
     }
 }

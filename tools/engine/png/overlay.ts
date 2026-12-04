@@ -7,7 +7,6 @@ import { budget, type CostSum } from "@/src/engine/scene/budget";
 import { LAYERS } from "@/src/engine/scene/kinds";
 import type { Entity, LayerId, Rect, Scene } from "@/src/engine/scene/types";
 import { HAUTEUR_BANDEAU, HAUTEUR_BARRE } from "@/src/village/tabLayout";
-import { at0 } from "../at0";
 import { fillToken, type Pt, type Raster, strokeMask } from "./draw";
 import { drawText } from "./font";
 import { APP_BAND, APP_SCREEN } from "./resolve";
@@ -142,7 +141,7 @@ export function scrims(map: Raster, px: number, band = APP_BAND): Raster {
     for (let x = 0; x < out.w; x++) {
       const i = (y * out.w + x) * 4;
       for (const [k, c] of [r, g, b].entries()) {
-        out.data[i + k] = Math.round(c * a + at0(out.data, i + k) * (1 - a));
+        out.data[i + k] = Math.round(c * a + (out.data[i + k] ?? 0) * (1 - a));
       }
       out.data[i + 3] = 255;
     }

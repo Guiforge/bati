@@ -3,9 +3,7 @@
 // quieter and cooler than the village so the village reads first. Laid on the day ground raster (weighted by the island
 // share), the day yards (island) and the world tiles' day files (countryside), before any shadow or heart grade. The
 // night never sees it: the night grades start from the ungraded day.
-
 import type { Rect } from "@/src/engine/scene/types";
-import { at0 } from "./at0";
 import { DAY_LOOK } from "./day-look";
 import type { Raster } from "./png/draw";
 
@@ -17,10 +15,10 @@ const clamp = (v: number) => (v < 0 ? 0 : v > 255 ? 255 : Math.round(v));
 /** One straight-alpha pixel at `i`, `s` its island share (0 to 1). */
 export function dayLandPixel(d: Uint8Array, i: number, s: number): void {
   const D = DAY_LAND;
-  const rg = at0(d, i) - at0(d, i + 1);
+  const rg = (d[i] ?? 0) - (d[i + 1] ?? 0);
   const g = 1 - Math.max(0, Math.min(1, (rg - D.grass[0]) / (D.grass[1] - D.grass[0])));
-  const c = [0, 1, 2].map((k) => at0(d, i + k) * (1 + g * ((D.tilt[k] ?? 1) - 1)));
-  const l = 0.299 * at0(c, 0) + 0.587 * at0(c, 1) + 0.114 * at0(c, 2);
+  const c = [0, 1, 2].map((k) => (d[i + k] ?? 0) * (1 + g * ((D.tilt[k] ?? 1) - 1)));
+  const l = 0.299 * (c[0] ?? 0) + 0.587 * (c[1] ?? 0) + 0.114 * (c[2] ?? 0);
   const sat = D.sat.wild + (D.sat.island - D.sat.wild) * s;
   const value = D.value.wild + (D.value.island - D.value.wild) * s;
   const lg = 255 * (Math.max(0, l) / 255) ** (1 + (D.gamma - 1) * s);
@@ -29,8 +27,8 @@ export function dayLandPixel(d: Uint8Array, i: number, s: number): void {
   const split = t < 0 ? D.cool.map((v) => v * g) : D.warm;
   const haze = D.haze.a * (1 - s);
   for (let k = 0; k < 3; k++) {
-    const v = lc + (at0(c, k) - l) * sat + at0(split, k) * Math.abs(t);
-    d[i + k] = clamp(v + (at0(D.haze.c, k) - v) * haze);
+    const v = lc + ((c[k] ?? 0) - l) * sat + (split[k] ?? 0) * Math.abs(t);
+    d[i + k] = clamp(v + ((D.haze.c[k] ?? 0) - v) * haze);
   }
 }
 
@@ -54,8 +52,8 @@ export function gradeDayLand(
 export function gradeDayYard(r: Raster, bounds: Rect, k: number): void {
   gradeDayLand(r, bounds, k, () => 1);
   for (let i = 0; i < r.data.length; i += 4) {
-    const c = [0, 1, 2].map((n) => at0(r.data, i + n) * (DAY_LAND.yard[n] ?? 1));
-    const l = 0.299 * at0(c, 0) + 0.587 * at0(c, 1) + 0.114 * at0(c, 2);
-    for (let n = 0; n < 3; n++) r.data[i + n] = clamp(l + (at0(c, n) - l) * DAY_LAND.yardSat);
+    const c = [0, 1, 2].map((n) => (r.data[i + n] ?? 0) * (DAY_LAND.yard[n] ?? 1));
+    const l = 0.299 * (c[0] ?? 0) + 0.587 * (c[1] ?? 0) + 0.114 * (c[2] ?? 0);
+    for (let n = 0; n < 3; n++) r.data[i + n] = clamp(l + ((c[n] ?? 0) - l) * DAY_LAND.yardSat);
   }
 }

@@ -8,10 +8,8 @@
 //   hamlet and the farms live by night with no ground pool (those belong to trophies).
 // - G8L-63: `<name>.lune.webp` from `<name>.webp` (a night file): the painting moonlit (MOON_CLOTH); and the `.recul`
 //   grade is the day look's scenery (DAY_LOOK.scenery), now on every decor prop, a lamp's teal metal turned to iron.
-
 import fs from "node:fs";
 import path from "node:path";
-import { at0 } from "./at0";
 import { bakeJobs, bakeKey, cached, codecInChildren, fileDigest } from "./bake-cache";
 import { dayLandPixel } from "./day-land";
 import { DAY_LOOK } from "./day-look";
@@ -75,14 +73,14 @@ const HOW_LUEUR =
 const HOW_LUNE = `the decor night under the moon by tools/engine/decor-recede.ts (G8L-63), run by npm run content: each pixel ${MOON_CLOTH.mix * 100} % of the way to its value in the moon's colour, alpha kept, no model call; the painting is the source's`;
 
 const luma = (d: Uint8Array, i: number) =>
-  0.299 * at0(d, i) + 0.587 * at0(d, i + 1) + 0.114 * at0(d, i + 2);
+  0.299 * (d[i] ?? 0) + 0.587 * (d[i + 1] ?? 0) + 0.114 * (d[i + 2] ?? 0);
 
 /** The mean luma of an image's opaque pixels. */
 export function opaqueMean(d: Uint8Array): number {
   let sum = 0;
   let n = 0;
   for (let i = 0; i < d.length; i += 4)
-    if (at0(d, i + 3) > 0) {
+    if ((d[i + 3] ?? 0) > 0) {
       sum += luma(d, i);
       n++;
     }
@@ -93,11 +91,11 @@ export function opaqueMean(d: Uint8Array): number {
  * toward `mean` (the image's own when absent; a rampart stretch passes its pieces' pooled mean, so no seam). */
 export function recede(d: Uint8Array, weight?: Float32Array, mean = opaqueMean(d)): void {
   for (let i = 0; i < d.length; i += 4) {
-    const w = weight ? at0(weight, i / 4) : 1;
+    const w = weight ? (weight[i / 4] ?? 0) : 1;
     if (w <= 0) continue;
     const y = luma(d, i);
     for (let c = 0; c < 3; c++) {
-      const v = at0(d, i + c);
+      const v = d[i + c] ?? 0;
       const grey = v + (y - v) * RECEDE.desat;
       const out = (grey + (mean - grey) * RECEDE.contrast) * RECEDE.value;
       d[i + c] = Math.max(0, Math.min(255, Math.round(v + (out - v) * w)));
@@ -107,8 +105,8 @@ export function recede(d: Uint8Array, weight?: Float32Array, mean = opaqueMean(d
 
 /** How much a pixel is warm light (red over blue, bright): a lamp's glass, a fire bowl's flame. */
 function warmLight(d: Uint8Array, i: number): number {
-  const r = at0(d, i);
-  const b = at0(d, i + 2);
+  const r = d[i] ?? 0;
+  const b = d[i + 2] ?? 0;
   return (
     Math.max(0, Math.min(1, (r - b - 70) / 40)) * Math.max(0, Math.min(1, (luma(d, i) - 140) / 40))
   );
@@ -119,13 +117,13 @@ function warmLight(d: Uint8Array, i: number): number {
 export function ironLantern(d: Uint8Array): void {
   const { iron, glass } = RECEDE.lantern;
   for (let i = 0; i < d.length; i += 4) {
-    if (!at0(d, i + 3)) continue;
-    const [r, g, b] = [at0(d, i), at0(d, i + 1), at0(d, i + 2)];
+    if (!(d[i + 3] ?? 0)) continue;
+    const [r, g, b] = [d[i] ?? 0, d[i + 1] ?? 0, d[i + 2] ?? 0];
     const y = luma(d, i);
     const teal = Math.max(0, Math.min(1, (Math.min(g, b) - r - 4) / 16));
     const warm = warmLight(d, i);
     for (let c = 0; c < 3; c++) {
-      const v = at0(d, i + c);
+      const v = d[i + c] ?? 0;
       const metal = y * iron * ([0.96, 1, 1.08][c] ?? 1);
       const out = v + (metal - v) * teal;
       d[i + c] = Math.max(0, Math.min(255, Math.round(out * (1 - warm * (1 - glass)))));
@@ -145,10 +143,11 @@ export function boxBlur(m: Float32Array, w: number, h: number, r: number): void 
   ) => {
     for (let l = 0; l < lines; l++) {
       let acc = 0;
-      for (let k = -r; k <= r; k++) acc += at0(src, at(l, Math.max(0, Math.min(len - 1, k))));
+      for (let k = -r; k <= r; k++) acc += src[at(l, Math.max(0, Math.min(len - 1, k)))] ?? 0;
       for (let k = 0; k < len; k++) {
         dst[at(l, k)] = acc / (2 * r + 1);
-        acc += at0(src, at(l, Math.min(len - 1, k + r + 1))) - at0(src, at(l, Math.max(0, k - r)));
+        acc +=
+          (src[at(l, Math.min(len - 1, k + r + 1))] ?? 0) - (src[at(l, Math.max(0, k - r))] ?? 0);
       }
     }
   };
@@ -186,9 +185,9 @@ export function calm(
   const [br, bg, bb, ba] = weightedBlur(d, w, h, radius);
   for (let p = 0; p < w * h; p++) {
     const i = p * 4;
-    const a = at0(ba, p);
-    const t = at0(d, i + 3) > 0 && a > 0 ? toneAt(p % w, Math.floor(p / w)) : null;
-    if (t) tonePixel(d, i, [at0(br, p) / a, at0(bg, p) / a, at0(bb, p) / a], t);
+    const a = ba[p] ?? 0;
+    const t = (d[i + 3] ?? 0) > 0 && a > 0 ? toneAt(p % w, Math.floor(p / w)) : null;
+    if (t) tonePixel(d, i, [(br[p] ?? 0) / a, (bg[p] ?? 0) / a, (bb[p] ?? 0) / a], t);
   }
 }
 
@@ -196,8 +195,8 @@ export function calm(
 function weightedBlur(d: Uint8Array, w: number, h: number, r: number) {
   const out = [0, 1, 2, 3].map(() => new Float32Array(w * h));
   for (let p = 0; p < w * h; p++) {
-    const a = at0(d, p * 4 + 3) / 255;
-    for (let c = 0; c < 3; c++) (out[c] as Float32Array)[p] = at0(d, p * 4 + c) * a;
+    const a = (d[p * 4 + 3] ?? 0) / 255;
+    for (let c = 0; c < 3; c++) (out[c] as Float32Array)[p] = (d[p * 4 + c] ?? 0) * a;
     (out[3] as Float32Array)[p] = a;
   }
   for (const m of out) boxBlur(m, w, h, r);
@@ -206,10 +205,10 @@ function weightedBlur(d: Uint8Array, w: number, h: number, r: number) {
 
 /** One pixel at `i` toned against its blurred colour `base`. */
 function tonePixel(d: Uint8Array, i: number, base: readonly number[], t: Tone): void {
-  const v = base.map((b, c) => b + (at0(d, i + c) - b) * t.detail);
-  const y = 0.299 * at0(v, 0) + 0.587 * at0(v, 1) + 0.114 * at0(v, 2);
+  const v = base.map((b, c) => b + ((d[i + c] ?? 0) - b) * t.detail);
+  const y = 0.299 * (v[0] ?? 0) + 0.587 * (v[1] ?? 0) + 0.114 * (v[2] ?? 0);
   for (let c = 0; c < 3; c++)
-    d[i + c] = Math.max(0, Math.min(255, Math.round(y + (at0(v, c) - y) * t.sat + t.lift)));
+    d[i + c] = Math.max(0, Math.min(255, Math.round(y + ((v[c] ?? 0) - y) * t.sat + t.lift)));
 }
 
 /** The tone the road paint takes before it is laid, so that with the grass pass over it the road ends at CALM.road. */
@@ -232,24 +231,24 @@ export function stampMask(
   for (let p = 0; p < w * h; p++) {
     const i = p * 4;
     const diff =
-      Math.abs(at0(stamped, i) - at0(base, i)) +
-      Math.abs(at0(stamped, i + 1) - at0(base, i + 1)) +
-      Math.abs(at0(stamped, i + 2) - at0(base, i + 2));
+      Math.abs((stamped[i] ?? 0) - (base[i] ?? 0)) +
+      Math.abs((stamped[i + 1] ?? 0) - (base[i + 1] ?? 0)) +
+      Math.abs((stamped[i + 2] ?? 0) - (base[i + 2] ?? 0));
     m[p] = Math.max(0, Math.min(1, (diff - 15) / 45));
   }
   boxBlur(m, w, h, 12);
   boxBlur(m, w, h, 12);
-  for (let p = 0; p < m.length; p++) m[p] = Math.min(1, at0(m, p) * 2.5);
+  for (let p = 0; p < m.length; p++) m[p] = Math.min(1, (m[p] ?? 0) * 2.5);
   return m;
 }
 
 /** One glow pixel at `r` px from its window: screen-blended light, where the image is opaque. */
 function glowPixel(d: Uint8Array, i: number, r: number, light: readonly number[]): void {
   const g = WINDOW_GLOW;
-  if (at0(d, i + 3) === 0 || r > g.halo) return;
+  if ((d[i + 3] ?? 0) === 0 || r > g.halo) return;
   const f = (r <= g.core ? g.coreGain : 0) + g.haloGain * (1 - r / g.halo) ** 2;
   for (let c = 0; c < 3; c++)
-    d[i + c] = Math.round(255 - (255 - at0(d, i + c)) * (1 - (f * at0(light, c)) / 255));
+    d[i + c] = Math.round(255 - (255 - (d[i + c] ?? 0)) * (1 - (f * (light[c] ?? 0)) / 255));
 }
 
 /** Adds the window glows of `points` to a straight-alpha RGBA image in place. */
@@ -273,10 +272,10 @@ type Job = { out: string; source: string; kind: "recul" | "lueur" | "lune" };
 export function moonCloth(d: Uint8Array): void {
   const { mix, value, tilt } = MOON_CLOTH;
   for (let i = 0; i < d.length; i += 4) {
-    if (!at0(d, i + 3)) continue;
+    if (!(d[i + 3] ?? 0)) continue;
     const y = luma(d, i) * value;
     for (let c = 0; c < 3; c++) {
-      const v = at0(d, i + c);
+      const v = d[i + c] ?? 0;
       d[i + c] = Math.max(0, Math.min(255, Math.round(v + (y * (tilt[c] ?? 1) - v) * mix)));
     }
   }
@@ -295,14 +294,14 @@ function recul(img: Img, source: string, base: Img | undefined): void {
     // wave 15: the bowl takes the scenery grade, its flame keeps its day value
     const w = weight ?? new Float32Array(img.w * img.h).fill(1);
     for (let p = 0; p < w.length; p++) {
-      const r = at0(img.data, p * 4);
-      const b = at0(img.data, p * 4 + 2);
+      const r = img.data[p * 4] ?? 0;
+      const b = img.data[p * 4 + 2] ?? 0;
       // the flame's darker orange tongues too (red far over blue, any value); the gold bowl stays under 120
       const flame = Math.max(
         warmLight(img.data, p * 4),
         Math.max(0, Math.min(1, (r - b - 120) / 40)),
       );
-      w[p] = at0(w, p) * (1 - flame);
+      w[p] = (w[p] ?? 0) * (1 - flame);
     }
     weight = w;
   }

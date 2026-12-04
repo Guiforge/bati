@@ -1,6 +1,5 @@
 // G7-15: each building's earth patch rasterised at content build time into its own small day and night image,
 // named by the hash of its lossless webp bytes and served by content/village/generated/skirts (see skirtsConfig).
-
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import fs from "node:fs";
@@ -11,7 +10,6 @@ import { project, unproject } from "@/src/engine/core/projection";
 import { bodyVisualOf } from "@/src/engine/scene/art";
 import { castBox, SUN } from "@/src/engine/scene/shadows";
 import type { Entity, Rect } from "@/src/engine/scene/types";
-import { at0 } from "./at0";
 import { bakeKey, codecInChildren, fileDigest, keep, lookup } from "./bake-cache";
 import { casterArt, casterOf, castMap, shadeSkirt } from "./cast-shadows";
 import { DAY_LAND, gradeDayYard } from "./day-land";
@@ -277,8 +275,8 @@ export function yardRaster(entity: Entity, w: number, h: number, k: number): Ras
       pts.forEach(([qx, qy], n) => {
         const inside = qx >= 0 && qy >= 0 && qx < src.w && qy < src.h;
         const al = inside ? at(qx, qy, 3) / 255 : 0;
-        a += at0(wts, n) * al;
-        for (let c = 0; c < 3; c++) rgb[c] = at0(rgb, c) + at0(wts, n) * al * at(qx, qy, c);
+        a += (wts[n] ?? 0) * al;
+        for (let c = 0; c < 3; c++) rgb[c] = (rgb[c] ?? 0) + (wts[n] ?? 0) * al * at(qx, qy, c);
       });
       if (a <= 0) continue;
       const i = (py * w + px) * 4;
@@ -286,7 +284,7 @@ export function yardRaster(entity: Entity, w: number, h: number, k: number): Ras
       const [cx, cy] = entity.footprint.corner;
       const [fw, fh] = entity.footprint.size;
       const t = (gx - cx) / fw + (gy - cy) / fh - 1;
-      for (let c = 0; c < 3; c++) raster.data[i + c] = Math.round(at0(rgb, c) / a);
+      for (let c = 0; c < 3; c++) raster.data[i + c] = Math.round((rgb[c] ?? 0) / a);
       // G8L-16: faded to nothing before the image's box, so a wide front yard is never cut by it
       const fade = smooth(0, YARD_LAY.edge, Math.min(px, py, w - 1 - px, h - 1 - py));
       raster.data[i + 3] = Math.round(

@@ -1,5 +1,4 @@
 // content/village/map/*.json -> content/village/generated/index.node.ts (SPEC.md, Content and config > Generated indexes).
-
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { MAX_BUILDING_LEVEL } from "../../constants/buildingLevels";
@@ -19,7 +18,6 @@ import { PIECE_PREFIX } from "../../src/engine/scene/decor";
 import { levelsOf } from "../../src/engine/scene/square";
 import type { DecorNames } from "./art-check";
 import * as artCheck from "./art-check";
-import { at0 } from "./at0";
 import { withBuildingDefaults } from "./building-defaults";
 import { checkBuildingEffects } from "./effects-check";
 import { formatWithBiome, ROOT } from "./format";
@@ -242,7 +240,8 @@ export function checkCampProps(
 ): void {
   for (const p of decor.props) {
     if (!camp.includes(p.name)) continue;
-    const level = layout.levels[at0(p.cell, 1) - layout.origin]?.[at0(p.cell, 0) - layout.origin];
+    const level =
+      layout.levels[(p.cell[1] ?? 0) - layout.origin]?.[(p.cell[0] ?? 0) - layout.origin];
     if (level == null || level > 1)
       throw new Error(`${p.id}: camp prop not on a village level 1 cell`);
     if (p.from !== 1 || p.until !== null)

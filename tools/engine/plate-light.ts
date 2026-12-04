@@ -3,7 +3,6 @@
 // bake-ground-main.ts after the land is baked, on the lit night paintings trophy-light.ts wrote: a pixel is ground where
 // it lies on the land in front of the footprint's front faces (its two lower sides on screen, carried flat past its
 // corners), feathered `feather` dp across that line; walls and roofs stand above it and keep their own light.
-
 import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
@@ -11,7 +10,6 @@ import { mapMeta } from "@/content/village/generated/config";
 import { project } from "@/src/engine/core/projection";
 import { bodyVisualOf } from "@/src/engine/scene/art";
 import type { Entity } from "@/src/engine/scene/types";
-import { at0 } from "./at0";
 import { bakeKey, fileDigest, keep, lookup } from "./bake-cache";
 import { boxBlur } from "./decor-recede";
 import { ROOT } from "./format";
@@ -112,10 +110,10 @@ function lightPlate(night: Raster, day: Uint8Array, plate: Plate): void {
       const z = smooth(-PLATE.feather, PLATE.feather, y - backLine(footprint, x) + PLATE.back);
       const n = i / 4;
       const keep = 1 - g * (1 - (edge.all[n] ?? 1)) - (1 - g) * z * (1 - (edge.up[n] ?? 1));
-      night.data[i + 3] = Math.round(at0(night.data, i + 3) * keep);
+      night.data[i + 3] = Math.round((night.data[i + 3] ?? 0) * keep);
       for (let c = 0; c < 3; c++) {
-        const lightened = at0(night.data, i + c) * (1 - g) + at0(lit.data, i + c) * g;
-        night.data[i + c] = Math.round(lightened * keep + at0(PLATE.edgeTone, c) * (1 - keep));
+        const lightened = (night.data[i + c] ?? 0) * (1 - g) + (lit.data[i + c] ?? 0) * g;
+        night.data[i + c] = Math.round(lightened * keep + (PLATE.edgeTone[c] ?? 0) * (1 - keep));
       }
     }
   }
@@ -124,9 +122,9 @@ function lightPlate(night: Raster, day: Uint8Array, plate: Plate): void {
 /** The opaque mask of alpha `a` opened (eroded then dilated) by a box of 2 rad + 1 px: over 0 on the body. */
 function bodyOf(a: Float32Array, w: number, h: number, rad: number): Float32Array {
   const body = new Float32Array(a.length);
-  for (let i = 0; i < a.length; i++) body[i] = at0(a, i) > 0.5 ? 1 : 0;
+  for (let i = 0; i < a.length; i++) body[i] = (a[i] ?? 0) > 0.5 ? 1 : 0;
   boxBlur(body, w, h, rad);
-  for (let i = 0; i < a.length; i++) body[i] = at0(body, i) > 0.999 ? 1 : 0;
+  for (let i = 0; i < a.length; i++) body[i] = (body[i] ?? 0) > 0.999 ? 1 : 0;
   boxBlur(body, w, h, rad);
   return body;
 }
@@ -138,14 +136,14 @@ function edgeFade(r: Raster, k: number): { all: Float32Array; up: Float32Array }
   const n = r.w * r.h;
   const rad = Math.max(1, Math.round((PLATE.fade * k) / 2));
   const a = new Float32Array(n);
-  for (let i = 0; i < n; i++) a[i] = at0(r.data, i * 4 + 3) / 255;
+  for (let i = 0; i < n; i++) a[i] = (r.data[i * 4 + 3] ?? 0) / 255;
   const body = bodyOf(a, r.w, r.h, rad);
   boxBlur(a, r.w, r.h, rad);
   boxBlur(a, r.w, r.h, rad);
   const all = new Float32Array(n);
   const up = new Float32Array(n);
   for (let i = 0; i < n; i++) {
-    const f = at0(body, i) > 0.001 ? smooth(0.5, 1, at0(a, i)) : 1;
+    const f = (body[i] ?? 0) > 0.001 ? smooth(0.5, 1, a[i] ?? 0) : 1;
     const gx = (a[i + 1] ?? 0) - (a[i - 1] ?? 0);
     const gy = (a[i + r.w] ?? 0) - (a[i - r.w] ?? 0);
     const facing = smooth(0.4, 0.8, gy / Math.max(1e-6, Math.hypot(gx, gy)));

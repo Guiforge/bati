@@ -1557,7 +1557,7 @@
     "not_built": "尚未建造",
     "at_ceiling": "已到顶",
     "rank_of": "品阶 {{level}}（共 {{max}} 阶）",
-    "summit": "巅峰，是你一滴滴汗水换来的",
+    "summit": "巅峰，是一次次训练换来的",
     "feeds_done": "{{feeds}}：{{done}}",
     "next_tier": "你到等级 {{target}} 时升级",
     "next_prereq": "{{building}} 到品阶 {{target}} 时升级",

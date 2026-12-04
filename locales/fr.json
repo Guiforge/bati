@@ -1885,7 +1885,7 @@
     "not_built": "Pas encore bâti",
     "at_ceiling": "Au plafond",
     "rank_of": "Rang {{level}} sur {{max}}",
-    "summit": "Le sommet, gagné à la sueur de ton front",
+    "summit": "Le sommet, gagné séance après séance",
     "feeds_done": "{{feeds}} : {{done}}",
     "next_tier": "Monte quand tu atteins le niveau {{target}}",
     "next_prereq": "Monte quand le bâtiment {{building}} atteint le rang {{target}}",

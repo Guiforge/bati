@@ -1785,7 +1785,7 @@
     "not_built": "Noch nicht gebaut",
     "at_ceiling": "Am Maximum",
     "rank_of": "Rang {{level}} von {{max}}",
-    "summit": "Der Gipfel, im Schweiße deines Angesichts errungen",
+    "summit": "Der Gipfel, Einheit für Einheit errungen",
     "feeds_done": "{{feeds}}: {{done}}",
     "next_tier": "Steigt, wenn du Level {{target}} erreichst",
     "next_prereq": "Wächst, wenn das Gebäude {{building}} Rang {{target}} erreicht",

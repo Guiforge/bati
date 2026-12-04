@@ -24,7 +24,7 @@ import { DuoVictoryLine } from "@/components/multiplayer/DuoVictoryLine";
 import { ReminderAfterWin } from "@/components/session/ReminderAfterWin";
 import { ShareButton } from "@/components/share/ShareButton";
 import { getBossAsset, getQuestAsset } from "@/constants/assetMap";
-import { bossDisplayName } from "@/constants/bosses";
+import { bossDisplayName, bossVictoryLine } from "@/constants/bosses";
 import { getQuestColorTokensFromQuest } from "@/constants/exerciseColors";
 import { LEVEL_CARD_HEIGHT } from "@/constants/layout";
 import { fade, rawColors } from "@/constants/rawColors";
@@ -282,6 +282,7 @@ export function VictoryView() {
         felledBoss
           ? {
               name: bossDisplayName(felledBoss, language),
+              line: bossVictoryLine(felledBoss, language),
               finalBlow: felledByFinalBlow,
               own: !countsAsDeed(felledBoss),
             }

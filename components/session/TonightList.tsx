@@ -98,6 +98,34 @@ function bossLine(
   return t("boss.triumph_subtitle", { xp: formatCount(language, TRIUMPH_XP_BONUS) });
 }
 
+/** One line of a pool, by the session's number: the same line when the screen is read again. */
+const pooled = (t: TFunction, prefix: string, size: number, seed: number, first = 0) =>
+  t(`${prefix}_${first + (seed % (size - first))}`);
+
+/** The boss card's body: the boss's own line (the generic one for a boss the hero named), then the blow. */
+function bossBody(
+  t: TFunction,
+  f: Extract<Feast, { kind: "boss" }>,
+  language: AppLanguage,
+): string[] {
+  return [
+    f.line ?? t("boss.victory_subtitle"),
+    bossLine(t, f, language),
+    // An adventure the hero wrote pays its sessions and nothing more: said once, here.
+    f.own ? t("boss.own_pays_sessions") : null,
+  ].filter((line) => line !== null);
+}
+
+/**
+ * The oath's reinforcement line. The first of the three names the guardian, who comes with the
+ * 8th session: before that, the other two say the same thing without it.
+ */
+function oathKeptLine(t: TFunction, seed: number, guardian: Animal | null): string {
+  return guardian
+    ? t(`session.tonight_oath_kept_${seed % 3}`, { animal: t(`village.crest_the_${guardian}`) })
+    : pooled(t, "session.tonight_oath_kept", 3, seed, 1);
+}
+
 function LegendaryArt({ animal, longestFlame }: { animal: Animal; longestFlame: FlameLevel }) {
   const slug = usePortraitSlug(animal, "legendary", longestFlame);
   if (!(`${animal}-legendary` in ANIMAL_PORTRAITS)) return shield(animal);
@@ -213,6 +241,13 @@ function lineOf(
           level: f.building.newLevel,
         }),
       };
+    case "weekKept":
+      return { id: f.id, text: pooled(t, "session.tonight_week_kept", 6, f.seed) };
+    case "flameRelit":
+      return {
+        id: f.id,
+        text: t(`session.tonight_flame_relit_${f.seed % 2}`, { days: f.days }),
+      };
     case "record":
       return { id: f.id, text: recordLine(t, f, language, unit), badge: "record" };
     case "standing": {
@@ -245,6 +280,7 @@ function cardOf(
   villageName: string,
   language: AppLanguage,
   longestFlame: FlameLevel,
+  guardian: Animal | null,
 ): CardData | null {
   switch (f.kind) {
     case "reveal": {
@@ -330,13 +366,8 @@ function cardOf(
     case "boss":
       return {
         id: f.id,
-        title: t("boss.victory_title"),
-        body: [
-          f.name,
-          bossLine(t, f, language),
-          // An adventure the hero wrote pays its sessions and nothing more: said once, here.
-          f.own ? t("boss.own_pays_sessions") : null,
-        ].filter((line) => line !== null),
+        title: t("boss.victory_title", { boss: f.name }),
+        body: bossBody(t, f, language),
         art: <GameIcon name="sword" size={32} color="resourceGold" />,
       };
     case "oath":
@@ -346,6 +377,7 @@ function cardOf(
         body: [
           oathText(f.progress, i18n),
           t("oath.fulfilled_subtitle"),
+          oathKeptLine(t, f.seed, guardian),
           // No XP is the weekly cap and nothing else (`checkOathFulfilled`): said, or the missing
           // +250 reads as a bug to a hero who saw it last time.
           f.bonusXp > 0
@@ -561,7 +593,15 @@ export function TonightList({
   ];
   const cards = feasts.flatMap((f) =>
     f.size === "medium"
-      ? (cardOf(t, i18n, f, villageName, language, crest?.longestFlame ?? 0) ?? [])
+      ? (cardOf(
+          t,
+          i18n,
+          f,
+          villageName,
+          language,
+          crest?.longestFlame ?? 0,
+          crest?.animal ?? null,
+        ) ?? [])
       : [],
   );
 

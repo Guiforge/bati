@@ -1010,6 +1010,19 @@ describe("VictoryView tonight", () => {
     expect(view.queryByText("quests.reward_xp")).toBeNull();
   });
 
+  it("says one pool line for a kept week and one for a relit flame, and none otherwise", async () => {
+    // The mocked `t` echoes the key, and the fixture's session id (42) picks index 0 of both pools.
+    const quiet = await mountWithPendingSave();
+    await quiet.release();
+    expect(quiet.view.queryByText(/tonight_week_kept|tonight_flame_relit/)).toBeNull();
+    await quiet.view.unmount();
+
+    const kept = await mountWithPendingSave(null, 12 * 60, { weekKept: true, flameRelit: 12 });
+    await kept.release();
+    expect(kept.view.getByText("session.tonight_week_kept_0")).toBeTruthy();
+    expect(kept.view.getByText("session.tonight_flame_relit_0")).toBeTruthy();
+  });
+
   it("shows the session time only once the save has landed, a blank before", async () => {
     const { view, release } = await mountWithPendingSave(null, 12 * 60);
     expect(view.queryByText("12:00")).toBeNull();

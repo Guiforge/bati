@@ -23,6 +23,8 @@ export type BossVoice = {
   name: Localized;
   /** What the monster is called at tier ≥ 1 — the rematch form. Same beast, a bigger title. */
   legendaryName: Localized;
+  /** What the victory card says once the boss has gone: the hero's session as the subject. */
+  victoryLine: Localized;
   /** Nothing notable happened; the boss fills the silence. */
   idle: LocalizedPool;
   /** The hero exceeded the target and rolled a crit. */
@@ -94,6 +96,18 @@ export function bossVoice(imagePath: string): BossVoice {
   return BOSSES[getBossKey(imagePath) ?? "stone_golem"];
 }
 
+/**
+ * The victory card's line for a felled boss, or nothing. A boss the hero named is not the painted
+ * one the line is written about ("the Iron Baron left"), and an unpainted one has no voice.
+ */
+export function bossVictoryLine(
+  fight: { imagePath: string; bossName?: string | null },
+  language: AppLanguage,
+): string | undefined {
+  const key = getBossKey(fight.imagePath);
+  return key && !fight.bossName ? BOSSES[key].victoryLine[language] : undefined;
+}
+
 const poolOf = (read: Parameters<typeof localized<string[]>>[0]) =>
   localized(read) as LocalizedPool;
 
@@ -101,6 +115,7 @@ const poolOf = (read: Parameters<typeof localized<string[]>>[0]) =>
 const voiceOf = (key: BossAssetKey): BossVoice => ({
   name: localized((l) => l.bosses[key].name),
   legendaryName: localized((l) => l.bosses[key].legendaryName),
+  victoryLine: localized((l) => l.bosses[key].victory_line),
   idle: poolOf((l) => l.bosses[key].idle),
   crit: poolOf((l) => l.bosses[key].crit),
   resist: poolOf((l) => l.bosses[key].resist),

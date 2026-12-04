@@ -523,8 +523,8 @@ Nothing below was run; each is a device, full-suite or perf question.
   village"). Also: allow a reps-left count or keep the total.
 - **Vocation banners and ornaments**: the vocation banner's practice emblem, the hall's beast heads and atlantes, the
   tent's laurel sprays, the wall's cat on the parapet, the windmill's static mythic sails.
-- **What survives the folder cleanup**: `LIGHT-KNOBS.md`, `WOW-CHECKLIST.md` (the ten rules), `BUILD-PLAN.md`,
-  `growth-map.md`, and the track scripts the provenance rows cite (at least the land chain `land92.py`/`world92.py` and
+- **What survives the folder cleanup**: `LIGHT-KNOBS.md`, `growth-map.md` (`BUILD-PLAN.md`, `RED-BEFORE.md`, the rounds, notes and
+  questions were archived on 2026-12-04, outside the repository), and the track scripts the provenance rows cite (at least the land chain `land92.py`/`world92.py` and
   their inputs, `top85.py`, `land84.py`, `cover.ts.txt`, `measure92.py`, `stills.sh`/`pair.py`).
 - Smaller calls left open: the opening's top scrim or zoom floor at 10 and 11, the contact-shadow tone
   (`isoOmbrePeinte`), the life length behind two red suites, the road-hierarchy assertion, the herbalist's grass

@@ -14,7 +14,7 @@ known to be red, and gives one ready brief per follow-up session. The long versi
 - **Checks at push time:** `tsc`, Biome (whole repo, no error), `npx prek run --all-files`
   (14/14), `npm run deadcode`, `npx expo-doctor` (19/19), `engine -- validate`, `engine -- agree`
   (max 0.0334 px), `roads` 0 unreachable at 5, 8, 9, 12. Full jest: **9 red suites of 726**
-  (131 at the start of the pass, list in `RED-BEFORE.md`):
+  (131 at the start of the pass, list archived outside the repository):
   - `engine-content-fresh`: a scene type is not on the pinned list.
   - `engine-cli-budget`: a ceiling sits above measure plus margin after group H re-based them.
   - `engine-behaviour-plan`: a walk segment's rank 120 ms lead.

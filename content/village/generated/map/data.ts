@@ -5037,7 +5037,7 @@ export const map: MapContent = {
       growthCommitProps: 2,
       largestSvgScreens: 0.18,
       lifeAfterTouchMs: 30000,
-      mountedAnimatedHosts: 123,
+      mountedAnimatedHosts: 124,
       pathViews: 160,
       reactionsPerFrame: 3,
       sheetFps: 4,

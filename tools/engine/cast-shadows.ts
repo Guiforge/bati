@@ -12,6 +12,7 @@ import { DAY_LOOK } from "./day-look";
 import { colour, contain, fillMask, type Raster } from "./png/draw";
 import { decodeArt } from "./png/index";
 import { bodyKey, bodySheet } from "./png/resolve";
+import { litJobs } from "./trophy-light";
 
 type Light = "day" | "night";
 /** One caster: its painting (one cell when a sheet), the box it is drawn in, and for a building its contact
@@ -355,9 +356,15 @@ function artOf(keys: readonly string[]): Map<string, Raster> {
   return decoded;
 }
 
-/** The painting a caster's silhouette is read from: its day sheet, else its day painting. */
-const casterKey = (e: Entity): string | null =>
-  bodySheet(e, "day", content)?.key ?? bodyKey(e, "day", content);
+let litSources: Map<string, string> | undefined;
+/** The painting a caster's silhouette is read from: its day sheet, else its day painting. A lit copy is read through its
+ * source: the relight keeps every alpha, but the plinth bake (plinth.ts) erodes the edge of some lit copies in place
+ * after the skirts are baked, so a bake reading the committed lit file (engine-skirt-raster) cast another shadow. */
+const casterKey = (e: Entity): string | null => {
+  const key = bodySheet(e, "day", content)?.key ?? bodyKey(e, "day", content);
+  litSources ??= new Map(litJobs().map((j) => [j.out, j.source]));
+  return key && (litSources.get(key) ?? key);
+};
 
 /** G8L-73: what a caster's silhouette reads besides its entity, for the bake cache's keys (castInput names the painting
  * only): the painting, the sha256 of its bytes and its sheet's frames. */

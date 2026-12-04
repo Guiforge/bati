@@ -1472,6 +1472,22 @@ describe("useSessionStore", () => {
         expect(result.weekKept).toBe(true);
       });
 
+      test("a first read that failed stays unknown on a retry, which does not read the row's day", async () => {
+        const records = require("@/db/personalRecords") as { checkForNewRecords: jest.Mock };
+        (getStreakInfo as jest.Mock).mockRejectedValueOnce(new Error("db went away"));
+        records.checkForNewRecords.mockRejectedValueOnce(new Error("db went away"));
+        await expect(store.getState().saveSession(null)).rejects.toThrow("db went away");
+
+        const reads = (getStreakInfo as jest.Mock).mock.calls.length;
+        (getStreakInfo as jest.Mock).mockResolvedValueOnce(flame({ lastWorkoutDate: daysAgo(12) }));
+        const result = await store.getState().saveSession(null);
+
+        expect((getStreakInfo as jest.Mock).mock.calls.length).toBe(reads);
+        expect(result.returningAfter).toBeNull();
+        // The queued value was never consumed: drop it so it does not leak into the next case.
+        await getStreakInfo();
+      });
+
       test("an unreadable flame says nothing and does not fail the save", async () => {
         (getStreakInfo as jest.Mock).mockRejectedValueOnce(new Error("db went away"));
 

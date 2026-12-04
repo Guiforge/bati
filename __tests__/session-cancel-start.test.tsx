@@ -27,6 +27,7 @@ jest.mock("@/components/session/RestView", () => ({ RestView: () => null }));
 jest.mock("@/components/session/VictoryView", () => ({ VictoryView: () => null }));
 jest.mock("@/components/session/PainStopView", () => ({ PainStopView: () => null }));
 jest.mock("@/components/session/WarmupView", () => ({ WarmupView: () => null }));
+jest.mock("@/hooks/useBossHitHaptics", () => ({ useBossHitHaptics: () => {} }));
 
 type Slot = { exercise: { style: string } };
 const OUTING: { exercises: Slot[] } = { exercises: [{ exercise: { style: "expedition" } }] };

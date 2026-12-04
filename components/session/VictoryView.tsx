@@ -385,6 +385,7 @@ export function VictoryView() {
         await preferences.setComebackGreetedAfter(returning.since);
         return;
       }
+      if (cancelled) return;
       if (longestOuting(result)) cue("longest_outing");
     })().catch((e) => reportError("session.victoryCue", e));
     return () => {

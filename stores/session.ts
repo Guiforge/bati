@@ -504,10 +504,11 @@ interface SessionState {
   /**
    * The flame as the FIRST pass of `saveSession` read it, before the row existed, for the same
    * reason as `crestSeenBefore`: a retry would read a day that already holds this session and
-   * find the hero never away. `lastWorkoutDate` is null for a first session; `unreadable` when the
-   * read failed (reported), so the welcome is simply not said. Not persisted.
+   * find the hero never away. Wrapped like `crestSeenBefore`: `seen` is null when the first read
+   * failed (reported), and stays unknown on a retry, so the welcome is simply not said. Inside,
+   * `lastWorkoutDate` is null for a first session. Not persisted.
    */
-  streakSeenBefore: FlameBefore | null;
+  streakSeenBefore: { seen: FlameBefore | null } | null;
   /**
    * What the last `saveSession` returned, for the screens that open over the victory screen (the
    * big feast reads its facts here, never from a link). Cleared with the session.
@@ -616,16 +617,16 @@ type FlameBefore = {
 /** The flame before this save: read on the first pass, then kept for every retry. */
 async function streakSeenOnFirstPass(): Promise<FlameBefore | null> {
   const kept = useSessionStore.getState().streakSeenBefore;
-  if (kept) return kept;
+  if (kept) return kept.seen;
+  let seen: FlameBefore | null = null;
   try {
     const { lastWorkoutDate, dormant, inWindow, quota } = await getStreakInfo();
-    const seen = { lastWorkoutDate, dormant, inWindow, quota };
-    useSessionStore.setState({ streakSeenBefore: seen });
-    return seen;
+    seen = { lastWorkoutDate, dormant, inWindow, quota };
   } catch (error) {
     reportError("session.streakBefore", error);
-    return null;
   }
+  useSessionStore.setState({ streakSeenBefore: { seen } });
+  return seen;
 }
 
 /** What this save did to the flame, from the reading before it and the recount after. */

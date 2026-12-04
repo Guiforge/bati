@@ -113,7 +113,7 @@ screens does not keep producing the same faces; and its lines are about being ne
 deciding, never about the screen, because a villager commenting on "your journal" is describing
 the UI back at you.
 
-**`comeback` is keyed on the last workout date, not on when it was last shown.** `saveSession` reads that date before the session row is written and keeps it from the first pass, so a retried save still knows the gap; the victory screen then marks it greeted (`comebackGreetedAfter`) so a remounted screen does not say it twice. Storing "when did
+**`comeback` is keyed on the last workout date, not on when it was last shown.** `saveSession` reads that date before the session row is written and keeps it from the first pass, so a retried save still knows the gap; the victory screen then marks it greeted (`comebackGreetedAfter`) so a remounted screen does not say it twice. The welcome is said at most once, and can be skipped for good: a rarer cue (boss, first outing, High Road) takes the victory screen, the session ends on a pain stop, or the app is killed before the victory screen mounts. Storing "when did
 we greet" would re-greet on every app open during a long absence, reminding someone daily that
 they have stopped — which is the exact shame loop the pool is written against. None of the lines
 mention the absence either.

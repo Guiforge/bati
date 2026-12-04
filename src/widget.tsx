@@ -196,7 +196,7 @@ export function flameCell(
 /** The lit-day total is only read when nothing else is left to say: one journal read, not two. */
 async function readFlameCell() {
   const info = await getStreakInfo();
-  const quiet = getFlameLevel(info.current) === 0 && info.dormant === 0 && info.current === 0;
+  const quiet = info.dormant === 0 && info.current === 0;
   return flameCell(info, quiet ? (await getFlameDetail()).litDays : 0);
 }
 

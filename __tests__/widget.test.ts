@@ -251,6 +251,20 @@ describe("src/widget", () => {
     });
   });
 
+  test("a wiped count with lit days behind it reaches the widget as the total", async () => {
+    // Two sessions long past, the count wiped after 56 days: current 0, dormant 0, litDays > 0.
+    await addSession(200);
+    await addSession(199);
+    (require("../db/streaks") as typeof import("../db/streaks")).invalidateStreakInfo();
+    const { props, renderWidget } = taskProps("Flame");
+
+    await widget().widgetTaskHandler(props);
+
+    const texts = textsOf(renderWidget);
+    expect(texts.some((x) => /^🔥 \d+$/.test(x))).toBe(true);
+    expect(texts).toContain("days in all");
+  });
+
   test("the unit under the number agrees with it, in each language's own plural rule", () => {
     const { widgetUnit } = widget();
     // French counts 0 and 1 as singular, English only 1.

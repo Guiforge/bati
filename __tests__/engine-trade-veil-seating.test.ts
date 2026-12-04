@@ -34,9 +34,11 @@ const seated = (level: number, light: "day" | "night", veil: boolean) => {
 // a82cca3da; a change here is read before it is re-pinned.
 const VEIL_MOVES: Record<number, { out: string[]; in: string[] }> = {
   1: { out: [], in: [] },
-  6: { out: [], in: ["miller"] },
-  9: { out: ["mason", "pilgrim", "sage"], in: [] },
-  12: { out: ["gleaner", "mason", "sage"], in: ["porter"] },
+  // 2026-12-04, re-pinned as measured: the dropped resting figures move instead (placements.ts relocate) and take
+  // other hosts from the traders
+  6: { out: ["porter"], in: ["gleaner"] },
+  9: { out: ["mason", "sage"], in: ["porter"] },
+  12: { out: ["apprentice", "mason", "sage"], in: ["porter"] },
 };
 test.each([1, 6, 9, 12].flatMap((n) => [[n, "day"] as const, [n, "night"] as const]))(
   "level %i %s: the veil moves only the pinned traders",

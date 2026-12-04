@@ -15,15 +15,10 @@ import { maxBases, sceneOf } from "@/tools/engine/scene-cmd";
 // night plan's, 5 at 6 (grove twice, windmill, forge, well) and 4 at 12 (grove, windmill, well twice)
 // 2026-12-04: moved by the same door-stop lots as engine-png-lights (from 3c4251db2 on), re-pinned as measured: 6 at
 // 6 (the armory's door among them), 3 at 12
+// 2026-12-04: 3 at 6 since the resting figures the one-per-building rule dropped move instead (placements.ts
+// relocate): the well, the forge and the armory have a resident, so no trader stops at their doors that night
 const LIGHTS: Record<number, string[]> = {
-  6: [
-    "building:druid_grove/door",
-    "building:druid_grove/door",
-    "building:windmill/door",
-    "building:well/door",
-    "building:forge/door",
-    "building:armory/door",
-  ],
+  6: ["building:druid_grove/door", "building:druid_grove/door", "building:windmill/door"],
   12: ["building:farm/door", "building:well/door", "building:champion_arena/door"],
 };
 

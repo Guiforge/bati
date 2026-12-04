@@ -178,7 +178,8 @@ describe("drawnBoxes: the entities png draws, at their pose", () => {
       // lanterns c6a45cd34, the plaza banners 4fb412002 and 21ff31561, the parked props c29901504, the stories and gags
       // 6f2e26f2c and 454f19515, the guardians 1838d19c2 to 96850887b, the coin rule a82cca3da and a4a397c6b: the
       // day's figures and props move these counts at every lot
-      46, 67, 101, 123, 145,
+      // 2026-12-04: 46, 67, 101, 123, 145 before the figures the one-per-building rule dropped moved instead (relocate)
+      47, 69, 105, 126, 149,
     ]);
   });
 

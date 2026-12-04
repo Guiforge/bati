@@ -11,6 +11,7 @@ import { islandOn } from "../scene/fields";
 import { standingAt } from "../scene/ground";
 import { entityId } from "../scene/ids";
 import { KINDS } from "../scene/kinds";
+import { oneResidentPerBuilding, restingHosts } from "../scene/parked";
 import type { BuildingId, Content, Entity, SceneInput } from "../scene/types";
 import { type ByBand, inBand, unequal, type Weights, weightOf } from "./band";
 import { mirroredFor, sideOfInterest, twinsAt } from "./facing";
@@ -759,12 +760,9 @@ export function placeInhabitants(
   };
   const sheets: Record<string, ({ idle: Sheet } & Record<string, Sheet | undefined>) | undefined> =
     content.actorSheetsConfig();
-  const roles = rolesOf(
-    d,
-    d.figs,
-    (r) => sheets[r] !== undefined,
-    traderTwin(d, (r) => sheets[r]?.idle.day.key),
-  );
+  const drawn = (r: string) => sheets[r] !== undefined;
+  const twin = traderTwin(d, (r) => sheets[r]?.idle.day.key);
+  const roles = rolesOf(d, d.figs, drawn, twin);
   const mirrors = mirrorsOf(d, (i) => {
     const r = roles[i] ?? "";
     const pose = d.figs[i]?.pose || "idle";
@@ -772,11 +770,11 @@ export function placeInhabitants(
   });
   const k = CELL_DP / ART_CELL_PX;
   const painted = new Set<string>();
-  return d.figs.flatMap((f, i) => {
+  const build = (f: Fig, i: number): Entity | null => {
     const r = roles[i] ?? "";
     const sheet = sheets[r];
     // a figure whose trade has no sheet at all is dropped, never thrown on
-    if (!sheet) return [];
+    if (!sheet) return null;
     const pose = f.pose || "idle";
     const { anchor, day, scale = 1 } = sheet[pose] ?? sheet.idle;
     const ks = k * scale * FIGURE_SCALE;
@@ -809,5 +807,48 @@ export function placeInhabitants(
             ...(mirror && { mirror: true as const }),
           },
     };
+  };
+  const built = d.figs.map(build);
+  const out = built.filter((e) => e !== null);
+  const keep = new Set(oneResidentPerBuilding(out, objects));
+  if (input.partyGathering || keep.size === out.length) return out;
+  // G8L-33 keeps one resting figure per building (compose.ts): a figure dealt by a building that already has one moves
+  // to the nearest free place of a building that has none, idle, instead of being dropped there, so the crowd never
+  // falls while the village grows (4 -> 3 at level 4 with a crest). A dropped pair stays dropped.
+  const taken = restingHosts([...keep], objects);
+  const far = (a: Cell, b: Cell) => (a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2;
+  // one try at cell `c`: the trade is dealt again there, against the figures dealt before it; undone when it fails
+  const tryAt = (f: Fig, i: number, c: Cell): Entity | null => {
+    const old = { ...f };
+    const role = roles[i] ?? "";
+    Object.assign(f, { cell: c, pose: "idle", footprint: cell1(c) });
+    roles[i] = rolesOf(d, d.figs.slice(0, i + 1), drawn, twin)[i] ?? "";
+    const moved = build(f, i);
+    const [host] = moved ? restingHosts([moved], objects) : [];
+    if (moved && !taken.has(host)) {
+      taken.add(host);
+      return moved;
+    }
+    Object.assign(f, old);
+    roles[i] = role;
+    return null;
+  };
+  const relocate = (f: Fig, i: number): Entity | null => {
+    if (f.footprint.size[0] * f.footprint.size[1] > 1) return null;
+    // the places of the buildings nobody rests by yet, nearest first: where the deal would have put a figure for them
+    // then any cell, nearest first
+    const near = (list: readonly Cell[]) =>
+      [...list].sort((a, b) => far(a, f.cell) - far(b, f.cell));
+    const open = d.standing.filter((id) => !taken.has(id)).flatMap(d.cells);
+    for (const c of [...near(open), ...near(island)]) {
+      const moved = d.free(c) ? tryAt(f, i, c) : null;
+      if (moved) return moved;
+    }
+    return null;
+  };
+  return built.flatMap((e, i) => {
+    const f = d.figs[i];
+    if (!e || !f) return [];
+    return (keep.has(e) ? e : relocate(f, i)) ?? [];
   });
 }

@@ -358,6 +358,7 @@ describe("budget command output", () => {
   // wave 7: G8L-29 keeps ground animals off cells a painting in front covers (barn hens gone), measure 112 / 113 rich
   // and standard, so the ceilings come down to the margin rule: 125 to 124 active, 126 to 125 mounted
   // 2026-12-04: pathViews 165 to 160, the measure 145 x 1.10 (a shrink, lead's call)
+  // 2026-12-04, owner: standard mountedAnimatedHosts 123 to 124, twelve villagers at level 12 (phone measure M15)
   const TODAY = {
     lite: {
       activeAnimatedHosts: 79,
@@ -393,7 +394,7 @@ describe("budget command output", () => {
       dimmedImageHosts: 55,
       distinctDecodePairs: 52,
       largestSvgScreens: 1,
-      mountedAnimatedHosts: 123,
+      mountedAnimatedHosts: 124,
       pathViews: 160,
       svgCount: 100,
       svgDrawnScreens: 1.4,

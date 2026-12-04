@@ -80,8 +80,12 @@ describe("what is baked", () => {
     const baked = toBake();
     expect(new Set(baked.map((e) => e.id))).toEqual(new Set(skirtsOf12().map((e) => e.id)));
     const visuals = baked.map((e) => bodyVisualOf(e));
-    expect(visuals.length).toBe(110);
-    expect(new Set(visuals).size).toBe(110);
+    // the count moves with the buildings' stages (110 on 2026-11-29, 113 on 2026-12-04): it is the committed skirt
+    // index's, each visual once
+    const committed = Object.keys(skirtsConfig()).length;
+    expect(committed).toBeGreaterThan(100);
+    expect(visuals.length).toBe(committed);
+    expect(new Set(visuals).size).toBe(committed);
   });
 });
 

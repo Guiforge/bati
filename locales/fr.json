@@ -1538,8 +1538,8 @@
     "crest_line_one_t": "{{animal}} veille sur {{place}} depuis aujourd'hui.",
     "crest_line_pair": "{{first}} et {{second}} veillent sur {{place}}.",
     "crest_line_pair_t": "{{first}} et {{second}} veillent sur {{place}} depuis aujourd'hui.",
-    "crest_line_boar": "{{animal}} veille sur {{place}} : tu mêles {{first}} et {{second}}.",
-    "crest_line_boar_t": "{{animal}} veille sur {{place}} depuis aujourd'hui : tu mêles {{first}} et {{second}}.",
+    "crest_line_boar": "{{animal}} veille sur {{place}}, car tes séances mêlent {{first}} et {{second}}.",
+    "crest_line_boar_t": "{{animal}} veille sur {{place}} depuis aujourd'hui, car tes séances mêlent {{first}} et {{second}}.",
     "crest_bear_young": "un jeune ours",
     "crest_bear_adult": "un ours adulte",
     "crest_bear_venerable": "un ours vénérable",
@@ -2050,32 +2050,37 @@
     "smith": {
       "rest": [
         "Le fer aussi refroidit entre deux coups. Personne ne s'en plaint.",
-        "Tu souffles. Bon signe.",
-        "J'ai vu des enclumes tenir moins longtemps que toi.",
+        "Tu reprends ton souffle. Bien. La série d'après sera plus propre.",
+        "Rien ne presse. L'enclume non plus.",
         "Rien ne se forge d'un seul coup.",
-        "Prends ton temps. L'ouvrage ne se sauve pas en courant.",
-        "Un bras qui tremble, c'est un bras qui a servi.",
-        "Moi je m'assois entre deux pièces. Personne n'a jamais rien dit.",
+        "Prends ton temps. Je ne travaille jamais bien quand je me presse.",
+        "Je pose le marteau et je souffle aussi.",
+        "Moi aussi, je pose mon marteau entre deux fers à cheval. Souffle.",
         "Le plus dur dans ce métier, c'est de s'arrêter au bon moment.",
         "Repars quand tu veux. Je ne suis pas pressé.",
         "Trente ans à taper sur du métal. J'ai appris à respecter une pause.",
-        "Ce que tu viens de faire, ça se voit d'abord dans les mains.",
-        "Souffle. Le reste suit, ou pas. On verra."
+        "Forge au repos. L'apprenti dort sur le soufflet.",
+        "Souffle, le fer attendra.",
+        "Je pose le marteau aussi. On reprend ensemble.",
+        "Une série de plus, et bien faite."
       ],
       "guide_quests": ["Les quêtes, ce sont tes séances. Choisis-en une, je m'occupe du reste."],
       "menu_visit": [
         "Tu regardes. C'est déjà une forme de travail, si on est généreux.",
-        "Choisis mal, tu recommences. Je recommence tout le temps.",
-        "Je n'ai jamais compris ces tableaux. Moi je juge en tapant dessus.",
+        "Si une quête ne te va pas, prends-en une autre. Je change bien de marteau, moi.",
+        "Trop de choix ? Prends la première. Une quête se juge en la faisant.",
         "Moi je décide en tapant. Toi tu peux réfléchir avant. C'est un luxe.",
         "Regarde tout, choisis une chose. C'est comme ça qu'on ne s'éparpille pas.",
         "Le fer refroidit pendant que tu choisis.",
         "Tu peux rester là un moment. La forge attendra, elle attend toujours.",
-        "J'ai six marteaux, j'en prends toujours le même.",
+        "Une quête te plaît ? Refais-la autant que tu veux.",
         "J'ai vu des gens choisir une heure entière. Ils n'ont jamais rien forgé.",
-        "Tu choisis la pièce. La chaleur, c'est mon problème.",
+        "Tu choisis la quête. Le feu de la forge, c'est mon affaire.",
         "Rien de tout ça n'est urgent.",
-        "Tu sais déjà ce que tu vas prendre. Tu regardes pour te rassurer."
+        "Tu sais déjà laquelle tu veux. Tu regardes pour te rassurer.",
+        "Prends ton temps pour choisir. Moi, je fais chauffer la forge.",
+        "Une quête courte compte aussi. Un clou, c'est déjà du travail de forge.",
+        "Choisis ta quête. S'il lui faut du matériel, ma forge l'a déjà prêt."
       ]
     },
     "sage": {
@@ -2085,26 +2090,28 @@
         "J'ai lu beaucoup de choses sur la patience. Aucune ne m'a rendu patient.",
         "Ce qui se construit vite se défait vite, ce qui est ennuyeux et vrai depuis toujours.",
         "Tu es entre deux choses, ce qui est un endroit parfaitement honorable.",
-        "La lumière des étoiles met des siècles à venir. Elle n'a pas l'air pressée.",
+        "Souffle autant qu'il faut, ta prochaine série ne va nulle part.",
         "On me demande souvent le secret. Le secret, c'est de revenir.",
-        "Un instant de calme n'a jamais rien repris à personne.",
+        "Une pause ne t'enlève rien de ce que tu viens de faire, si longue soit-elle.",
         "Il n'y a rien à prouver dans les intervalles, seulement à respirer.",
         "Quarante ans de notes. Les progrès se lisent en mois, jamais en jours.",
-        "Le monde sait attendre.",
-        "L'impatience est un excellent moteur et un très mauvais guide."
+        "Prends le temps qu'il faut, puisque la série suivante commence quand tu le décides.",
+        "L'impatience est un excellent moteur et un très mauvais guide.",
+        "Le ciel est clair, alors je profite de ta pause pour trouver une étoile de plus.",
+        "Je profite de ta pause pour nettoyer mon télescope. On reprend quand tu veux."
       ],
       "comeback": [
-        "Te voilà. Le village n'a pas bougé, et il n'avait pas à bouger.",
-        "La porte n'était pas fermée. Elle ne l'est jamais, c'est là son intérêt.",
-        "On reprend là où on s'était arrêtés, et il n'y a pas d'ardoise à effacer.",
-        "Le temps passe pour tout le monde, y compris pour ceux qui s'entraînent.",
-        "Rien de ce que tu as bâti ne s'est défait, ces choses-là sont patientes.",
-        "Bienvenue. C'est tout ce que j'ai à dire, et c'est déjà beaucoup.",
-        "Prends ton temps. Le village garde ses propres heures.",
-        "Ce que tu sais, tu le sais encore. Le corps est rancunier, il se calmera."
+        "Ce soir, j'ai regardé ta séance plutôt que le ciel, et je l'ai suivie jusqu'au bout.",
+        "Pendant que tu faisais ta séance, j'ai trouvé une nouvelle étoile, et je crois que je vais lui donner le nom de ton village.",
+        "Séance finie, et chaque séance comme celle-ci aide le village à grandir un peu plus.",
+        "J'ai vu la fumée du feu de camp monter plus haut quand tu as fini. Le village fêtait ta séance, je crois.",
+        "Tant que quelqu'un pose une pierre, le village grandit, et ce soir quelqu'un l'a fait.",
+        "Séance finie, et bien finie. Je la note tout de suite dans mon carnet.",
+        "Il paraît que les grandes choses se font lentement, ce qui m'arrange, vu ma vitesse.",
+        "Le mur a pris une pierre de plus. Je l'ai notée, entre deux étoiles."
       ],
       "guide_home": [
-        "C'est ici qu'on te propose la prochaine chose à faire. Tu peux toujours choisir autre chose : c'est un avis, pas un ordre."
+        "C'est ici qu'on te propose la prochaine chose à faire. Si tu en préfères une autre, tu la choisis."
       ],
       "menu_visit": [
         "Regarder avant de choisir, c'est déjà choisir un peu.",
@@ -2118,7 +2125,10 @@
         "Tu n'as pas besoin de tout comprendre pour commencer.",
         "La curiosité est une bonne raison. Elle en vaut beaucoup d'autres.",
         "Rien de ce qui est écrit là ne t'attend avec une facture.",
-        "Choisis, ou ne choisis pas. Les deux sont des réponses valables."
+        "Choisis, ou ne choisis pas. Les deux sont des réponses valables.",
+        "Prends le temps de lire, il y a toujours une quête qui donne envie.",
+        "Choisir prend du temps, et pendant ce temps je regarde passer les nuages.",
+        "Ton journal garde chaque séance à sa date, comme je note chaque étoile à sa place."
       ]
     },
     "herbalist": {
@@ -2126,48 +2136,56 @@
         "Bois. Tu le regretteras dans une heure, sinon.",
         "Le souffle revient avant les jambes. Toujours dans cet ordre. Ne t'inquiète pas.",
         "J'ai des remèdes pour bien des choses. Pour l'impatience, je n'ai rien trouvé.",
-        "Le corps répare pendant que tu ne fais rien. C'est très mal réparti, je sais.",
+        "Repose-toi tranquille : c'est pendant le repos que le corps se répare.",
         "Assieds-toi si tu veux. Les gens croient que c'est de la triche, ils ont tort.",
         "Une douleur vive, ce n'est pas de l'effort. Arrête-toi là, je t'attends demain.",
-        "J'ai vu des gens bien plus costauds tomber faute de savoir s'arrêter.",
+        "Arrête-toi quand tu veux. Même la chèvre fait des pauses, et elle est têtue.",
         "Le sommeil fait plus pour tes muscles que tout ce que j'ai dans mes fioles.",
-        "Tu transpires. Le corps fait son travail.",
+        "Mets-toi à l'ombre si tu veux, sous le vieux chêne du bosquet.",
         "Respire par le nez. C'est de la tuyauterie, rien d'autre.",
-        "Personne ne m'a jamais remerciée pour un conseil de repos. Tout le monde revient.",
-        "Ce que tu ressens là a un nom, et je le connais."
+        "Personne ne me remercie pour un conseil de repos, et tout le monde finit par le suivre.",
+        "Laisse pendre tes mains un instant. Le repos marche mieux quand on relâche tout.",
+        "Assieds-toi si tu veux, mais à gauche, le banc de droite penche.",
+        "Bois un peu. La série suivante peut attendre."
       ],
       "village_visit": [
         "Mon jardin a doublé. Je ne me plains pas, mais je désherbe deux fois plus.",
-        "Il y a de la place pour un séchoir, maintenant.",
-        "On tombe moins malade dans un village bien bâti, et c'est vérifiable.",
+        "Regarde ce coin vide. J'y planterai des herbes quand le village aura grandi.",
+        "Ne cueille pas la menthe du talus, je l'ai comptée ce matin et je recompte ce soir.",
         "Chaque mur en plus, c'est un courant d'air en moins. Ça compte, l'hiver.",
         "Je reconnais chaque toit à sa fumée. Un talent inutile, je sais.",
-        "On m'a demandé un remède contre la fierté. Je n'en ai pas. Tant mieux.",
-        "Ce village respire mieux qu'avant. Je choisis mes mots, d'habitude.",
-        "Il pousse des choses ici qui ne poussaient pas.",
+        "Regarde ton village un moment. C'est toi qui l'as bâti, séance après séance.",
+        "Regarde les cheminées : chaque maison a son feu, maintenant, et l'hiver fera moins peur.",
+        "Regarde le bord des chemins. Des fleurs y poussent depuis que le village grandit.",
         "Regarde-le sans rien chercher à corriger. C'est un exercice, aussi.",
         "Les enfants ont de la place pour courir, maintenant. Ça vaut tous mes onguents.",
-        "J'ai vu des villages disparaître. Celui-là tiendra.",
-        "Reste là un moment. Ça soigne autant que mes fioles."
+        "Compte les toits si tu veux. Il y en a plus qu'au début.",
+        "Reste là un moment. Ça soigne autant que mes fioles.",
+        "Ne touche pas au pot bleu. Je l'ai étiqueté, je ne l'ai pas encore compris.",
+        "Regarde où tu marches : chaque herbe du talus a un nom, et certaines sont susceptibles.",
+        "Prends une tisane, c'est la même que d'habitude, je n'en fais qu'une."
       ],
       "guide_journal": [
-        "Un jour de repos, c'est ici qu'il faut regarder. La récupération se lit dans les chiffres bien avant de se voir dans le miroir."
+        "Ouvre-le les jours de repos : chaque séance y est notée, et tu vois d'un coup d'œil tout ce que tu as fait."
       ]
     },
     "minstrel": {
       "rest": [
-        "Ne bouge pas ! Je cherche une rime. C'est plus dur que ce que tu viens de faire.",
-        "Dans la chanson, cette pause durera trois secondes et sera très héroïque.",
-        "J'ajoute un vers. Deux, tiens. Tu y auras l'air bien plus calme que ça.",
-        "Dans les chansons, les héros ne s'arrêtent jamais. Tu sais comment ça finit ?",
-        "J'ai déjà le titre !",
-        "Tu veux la version où tu souffles, ou la version où tu ne souffles pas ?",
-        "Personne ne chante les pauses. Personne ! Tu vas voir ce que j'en fais.",
+        "Pas un geste. Une rime pour « quatorze »… Non. Personne n'en a.",
+        "Dans la chanson de ta séance, cette pause sera une note longue et douce.",
+        "J'ajoute un vers. Deux, tiens. Personne ne m'arrête ?",
+        "Repose-toi, je te joue un petit air pendant que tu souffles.",
+        "Ma chanson sur ta séance avance, j'ai déjà le premier couplet.",
+        "Tu veux la version lente, ou la très lente ? J'ai les deux.",
+        "Personne ne chante les pauses. Personne. Tu vas voir ce que j'en fais.",
         "Je note tout. Un jour ça se chantera dans des tavernes que tu ne verras jamais.",
         "La foule, dans ma tête, est absolument déchaînée. Tu ne peux pas l'entendre.",
-        "Reprends quand tu veux ! Moi, je suis payé au vers.",
-        "Il me faut un mot pour le bruit que tu fais. « Râle » ? Non. « Souffle » ? Mou.",
-        "C'est le moment où le public croit que c'est fini. Il a tort."
+        "Reprends quand tu veux. Moi, je suis payé au vers.",
+        "Une pause ? Parfait, j'en profite pour accorder mon luth.",
+        "C'est le moment où le public croit que c'est fini. Il a tort.",
+        "Je fredonne en attendant. Reprends quand tu veux, je garde le rythme.",
+        "Couplet trois. Ou quatre ? J'ai perdu le compte en accordant le luth.",
+        "Écoute. Non, rien. C'était la pause, je la trouvais très réussie."
       ],
       "village_visit": [
         "Une chanson pour chaque toit d'ici. Deux toits attendent encore. Les autres ont la leur.",
@@ -2175,29 +2193,33 @@
         "J'ai vu des capitales moins vivantes que ce coin de boue.",
         "Il faudrait un nom pour cette place. Je propose, personne n'écoute.",
         "Chaque bâtiment a son histoire. J'en ai inventé la moitié. Le reste est vrai, promis.",
-        "Les voyageurs demandent qui a bâti tout ça. Devine qui répond !",
+        "Les voyageurs demandent qui a bâti tout ça. Devine qui répond ?",
         "Un jour on chantera cet endroit ailleurs. Je m'en occupe personnellement.",
         "Regarde les toits. Non, vraiment. Voilà, c'était ça, le conseil.",
         "De la lumière aux fenêtres qui étaient noires.",
         "J'ai composé trois vers sur ce puits. Trois. On ne m'avait rien demandé.",
         "Les gens s'installent ici. Ils ne me demandent jamais pourquoi. Dommage.",
-        "C'est un bel endroit. Je le dis rarement, alors note-le quelque part."
+        "C'est un bel endroit. Je le dis rarement, alors note-le quelque part.",
+        "On m'a commandé une ballade. J'ai fini le titre. Le reste attendra.",
+        "Chut. Je tiens un refrain. Ah, non. C'était le moulin.",
+        "Qui chante ? Ah. La poule. Elle tient la note plus longtemps que moi, et sans luth.",
+        "Nouveau couplet : la chèvre est sur le mur, et le garde n'arrive pas à la descendre."
       ],
       "comeback": [
-        "Te revoilà ! J'avais gardé la chanson au chaud, elle est un peu froissée.",
-        "Quelqu'un est rentré ! Personne ne m'écoute, mais je le dis quand même.",
-        "J'ai continué l'histoire sans toi. Je ne vais pas te mentir. Elle était nettement moins bien.",
-        "Le héros revient au chapitre suivant !",
-        "Tu tombes bien, j'étais à court de matière.",
-        "On me demandait de tes nouvelles. J'inventais, comme d'habitude.",
-        "Le village est exactement comme tu l'as laissé, c'est le principe.",
-        "Je place ça ici, dans le refrain. Là. Ça ira très bien."
+        "Une séance ? Une séance. J'ai un couplet pour ça, attends… voilà.",
+        "Le feu crépite. Je prends ça pour des applaudissements.",
+        "Tu entends ? Tout le village chante. Bon, surtout moi, mais très fort.",
+        "Titre de la chanson : « La pierre du jour ». Je trouverai la suite.",
+        "Une bûche au feu, et je n'ai même pas eu le temps de prévenir le public. Le public, c'est la poule.",
+        "Ta séance est finie, alors je chante, et fort, parce que le village aime le bruit.",
+        "Séance finie ? J'ai une chanson toute prête pour ça, et ce soir je la chante en entier.",
+        "J'ai couru à la taverne pour annoncer ta séance. Ils trinquaient déjà."
       ]
     },
     "farmer": {
       "rest": [
-        "J'ai porté des sacs toute la matinée, alors on s'assoit et personne n'en meurt.",
-        "Un champ qui ne se repose pas donne moins l'année suivante, et toi tu es un champ.",
+        "J'ai porté des sacs toute la matinée, alors on s'assoit et le moulin attendra.",
+        "Le champ du bas dort cette année, alors je le laisse, il a l'air bien.",
         "Le travail sera encore là dans deux minutes. Il est très fidèle comme ça.",
         "On ne récolte pas en semant plus fort. J'ai mis dix ans à l'apprendre.",
         "Tu fais ça tous les combien ? Peu importe. Ce qui compte, c'est d'y revenir.",
@@ -2207,21 +2229,28 @@
         "J'ai vu passer des saisons entières, et aucune n'a rien fait pousser plus vite.",
         "Personne ne te regarde. C'est justement là que ça compte.",
         "Il y aura des jours moins bons et ils compteront pareil.",
-        "Un corps, c'est bête et appliqué, alors ça s'habitue à tout ce qu'on répète."
+        "La poule couve un caillou depuis mardi, alors on la laisse faire.",
+        "Le chien a pris ma place sur le banc, alors je m'assois par terre.",
+        "Le veau a mangé le portillon et on en fera un autre, voilà tout.",
+        "La pluie arrive et le foin est rentré, alors on s'assoit."
       ],
       "village_visit": [
         "Tout ça a poussé pendant que tu t'entraînais, et personne n'a eu besoin de le regarder.",
         "Le village grandit lentement, et c'est le seul rythme que je connaisse.",
-        "Chaque planche d'ici a été gagnée, et je pourrais te dire de quel hiver.",
+        "De mon champ, je vois tout le village, et il est plus grand chaque saison.",
         "Il y a plus de toits qu'avant, va savoir lesquels.",
         "On répare, on rebâtit, on recommence. Un village, ça vit comme ça.",
         "Je passe par là tous les matins et ça change sans qu'on le voie changer.",
-        "Le bois vient d'ici. Le reste aussi, si on remonte assez loin.",
+        "Le bois vient de la forêt d'à côté. La pierre, de la Carrière, alors tout est d'ici.",
         "Ce qui tient debout ici a été fait lentement, et deux fois quand il le fallait.",
-        "Tu regardes ton travail comme un fermier regarde son grenier en novembre.",
+        "Prends le temps de regarder ton village, c'est toi qui l'as fait grandir.",
         "Un village, ça ne se termine jamais, et je trouve ça plutôt rassurant.",
         "Les fondations ne se voient plus. Elles portent toujours le reste.",
-        "Rien ici n'est arrivé d'un coup. Absolument rien."
+        "Rien ici n'est arrivé d'un coup. Absolument rien.",
+        "Le veau a encore grandi, alors on a changé de barrière et personne n'en parle.",
+        "J'ai ouvert la barrière et les poules sont sorties voir, alors je les laisse voir.",
+        "J'ai compté les moutons, je me suis endormie au milieu, alors ils y sont tous.",
+        "Les poules ont pondu dans le foin de la Grange. Je cherche les œufs depuis ce matin."
       ],
       "guide_village": [
         "Rien ne s'achète ici. Ce que tu vois, tu l'as bâti en t'entraînant : un bâtiment par muscle."
@@ -2229,25 +2258,25 @@
     },
     "champion": {
       "boss_defeated": [
-        "C'est fini. Assieds-toi avant que tes jambes s'en aperçoivent.",
-        "Des plus grosses sont tombées. Pas beaucoup.",
-        "Bien frappé jusqu'au bout. Tout se décide là.",
+        "Boss parti. Victoire pour le village.",
+        "Craqué. Et avec style.",
+        "Fini en force. Rien à redire.",
         "Le suivant aura entendu parler de toi.",
         "Tu as tenu la distance. Plus rare que la force.",
-        "Ça ne se refera pas deux fois pareil. Regarde-le une seconde.",
+        "Moment unique. Profites-en une seconde.",
         "Reste debout un moment, le village aime voir qui rentre.",
         "Propre. Sans élégance, mais propre. L'élégance, plus tard."
       ]
     },
     "watcher": {
       "boss_defeated": [
-        "C'est tombé. Peu importe ce que c'était.",
+        "Boss reparti. La route est libre.",
         "Repéré à la crête il y a des semaines. Je n'aurais pas parié sur l'issue.",
         "Route de l'est : calme. Grâce à toi.",
         "Du haut de la tour on voit ce qui approche. Ce soir, rien.",
-        "J'ai fait rompre la garde. Elle peut dormir. Ça n'arrive pas souvent.",
+        "Tour : rien à signaler. Le garde a enfin retiré son casque.",
         "Rapport transmis, écrit exactement comme c'est arrivé.",
-        "C'était celle dont on ne revient pas. À ce compte-là, tu as triché.",
+        "Du haut de ma tour, j'ai regardé le boss partir jusqu'à ce qu'il disparaisse.",
         "Il y aura une histoire demain matin, fausse pour l'essentiel."
       ],
       "guide_adventures": [
@@ -2260,32 +2289,36 @@
         "Tu peux revenir sur ta décision. Ce n'est pas un traité de paix.",
         "Rien n'approche. Profites-en.",
         "Je préfère te voir choisir lentement que courir dans le mauvais sens.",
-        "Ce qui était impossible ne l'est plus. Je note ces choses-là.",
+        "Murs plus hauts qu'au début, toits plus nombreux. Je note ces choses-là.",
         "On voit mieux d'ici que d'en bas.",
-        "Une bonne reconnaissance vaut deux heures de marche économisées.",
+        "Liste des quêtes : bien la lire avant de partir, ça évite les détours.",
         "Tu te prépares. Ça ne se voit pas tout de suite, mais ça se voit après.",
         "Je note ce qui passe. Toi ce qui te tente. Même métier, au fond.",
-        "Rien à craindre dans une liste. Je vérifie, c'est mon travail."
+        "Rien à craindre dans une liste. Je vérifie, c'est mon travail.",
+        "Toits : tous là. Comptés deux fois, pour être sûre.",
+        "Horizon calme. Un mouton au loin, et j'ai failli sonner l'alerte.",
+        "Route de l'est, rien. Route du nord, la chèvre. Rapport clos.",
+        "Brouillard ce matin. Je ne vois même pas le bout de la rue."
       ],
       "first_outing": [
         "Première fois que la porte s'ouvre pour autre chose qu'un marchand. Noté, et pas en silence.",
         "Vu de la tour : une silhouette qui sort, la même qui rentre. La route compte à partir d'aujourd'hui.",
-        "Tout ce qui s'est fait avant tenait entre les murs, et aujourd'hui non.",
-        "Nouvelle ligne au journal. Une route, là où la carte ne disait rien.",
+        "Première sortie dehors : jusqu'ici, tout se passait entre les murs du village.",
+        "Nouvelle ligne au journal : une route tracée là où la carte était vide.",
         "Le garde de la porte a demandé qui c'était. Je lui ai dit. Il s'habituera.",
-        "Hors des murs, sur tes propres jambes, et retour. C'est comme ça que se trace la première lieue de n'importe quelle route.",
-        "Rapport : le terrain derrière la porte est un endroit où tu as posé le pied. Ce matin c'était une rumeur.",
+        "Ta première sortie hors du village, et te voilà de retour. Bien joué.",
+        "Rapport : le chemin derrière la porte porte tes traces. Ce matin, il n'y avait que celles des chèvres.",
         "Je surveille la route pour ce qui entre. Ce soir je l'ai surveillée pour quelqu'un qui sortait. Autre métier."
       ],
       "high_road": [
-        "La route a été prolongée d'un tronçon, avec les mêmes bottes à chaque fois, et j'ai vérifié.",
-        "Borne posée. Les maçons ne font pas ça pour un sentier que personne n'emprunte.",
-        "D'ici, la route paraît plus longue que le mois dernier, et rien ne l'a allongée sauf des lieues.",
+        "Ton Grand Chemin, la route faite de toutes tes sorties, vient de monter d'un rang.",
+        "Encore un rang sur le Grand Chemin. Chaque sortie que tu fais allonge cette route.",
+        "Vue d'ici : la route est plus longue que le mois dernier, et ce sont tes sorties qui l'ont allongée.",
         "Les marchands prennent déjà le nouveau tronçon. Ils croient qu'il a toujours été là. Laissons-les croire.",
-        "Mise à jour de la carte : le Grand Chemin va plus loin. Classé sous lieues parcourues, pas sous miracles.",
-        "Route plus longue, vue plus large. La tour n'a pas bougé ; ce qu'elle voit, si.",
+        "Carte à jour : le Grand Chemin va plus loin, et je viens de le redessiner.",
+        "Route plus longue. Je la suis des yeux plus loin qu'avant, jusqu'à la nouvelle borne.",
         "Une route grandit à force d'être parcourue, et celle-ci l'a été. Demande à la boue sur tes bottes.",
-        "Un tronçon de plus au Grand Chemin, et je sais exactement quelles lieues l'ont payé."
+        "Nouveau rang pour le Grand Chemin : chacune de tes sorties y a ajouté quelques pas."
       ],
       "longest_outing": [
         "La plus longue jusqu'ici. Après la crête, plus rien à voir, et j'ai dû faire confiance à la route.",
@@ -2293,9 +2326,9 @@
         "Hors de vue de la tour pendant un bon moment, une première. Je n'aime pas ça. Je l'ai noté quand même.",
         "Plus loin que toutes les sorties d'avant, et retour à ton allure, sans qu'on ait dû envoyer quelqu'un te chercher.",
         "Nouvelle marque pour la plus longue route. L'ancienne est encore au registre, barrée proprement.",
-        "C'est au-delà de la dernière borne que je sais nommer. À partir de là, la carte est à toi.",
-        "Plus longue distance, consignée, et ce qui se cachait après l'ancien point de demi-tour, tu l'as vu.",
-        "La plus longue que tu aies faite, à mon compte et à celui de la route. Deux registres, une ligne."
+        "Ta plus longue sortie jusqu'ici. De ma tour, je ne te voyais même plus.",
+        "Plus longue distance, notée. Je vais devoir agrandir la carte.",
+        "La plus longue que tu aies faite. Je l'ai inscrite au registre, en haut de la page."
       ]
     }
   },
@@ -2594,7 +2627,8 @@
     "card_title_unnamed": "Du nouveau au village",
     "card_open": "Nouveautés",
     "version_label": "Version {{version}}, nouveautés",
-    "all_releases": "Les notes de toutes les versions"
+    "all_releases": "Les notes de toutes les versions",
+    "watcher_line": "Du neuf au village, rapporté de la tour. Le détail est ci-dessous."
   },
   "reminders": {
     "win_on": "Rappel activé. Tu peux changer les jours dans les Réglages.",
@@ -3003,135 +3037,141 @@
   },
   "bosses": {
     "fire_dragon": {
-      "name": "Gueule-de-Cendre",
-      "legendaryName": "Gueule-de-Cendre couronnée",
+      "name": "Écaille-de-Feu",
+      "legendaryName": "Écaille-de-Feu le Couronné",
       "idle": [
-        "La forge a mis plus de temps à me briser.",
-        "Tu brûles lentement, héros.",
-        "Cendres. Tout n'est que cendres.",
-        "Ton petit village ferait d'excellentes brindilles.",
-        "J'ai dévoré des chevaliers mieux entraînés."
+        "La forge fait trop de bruit. Je dormais, moi.",
+        "Prends ton temps. Je fais briller mes écailles en attendant.",
+        "Je pourrais dormir mille ans de plus, si ton village se taisait.",
+        "Ton village fait du bruit dès le matin. C'est voulu ?",
+        "Tu fais une pause ? Moi, je réchauffe ma grotte."
       ],
       "crit": [
-        "Celui-là chauffait.",
-        "Ainsi la braise mord en retour.",
-        "Prudence, héros. Tu commences à m'impressionner."
+        "Ce coup-là m'a fait cracher une flamme.",
+        "Celui-là a fait sauter une écaille. Je l'aimais bien.",
+        "Prudence. Tu commences à m'impressionner."
       ],
-      "resist": ["L'écaille se moque de ta force.", "Tu astiques mon armure."],
+      "resist": ["Ça glisse sur mes écailles.", "Mes écailles sont plus dures que ce coup-là."],
       "enrage": [
-        "Alors nous brûlerons tous les deux !",
-        "J'emporterai le ciel avec moi !",
-        "Viens donc ! Le feu se souvient de toi !"
+        "Assez ! Je veux ma grotte, et en silence !",
+        "Je crache du feu, moi ! Un peu de respect !",
+        "Qui a allumé un feu dans ma grotte ! C'est mon travail !"
       ]
     },
     "stone_golem": {
       "name": "Le Roi des Carrières",
-      "legendaryName": "Le Dieu des Carrières",
+      "legendaryName": "Le Grand Roi des Carrières",
       "idle": [
         "J'étais là avant ton village.",
         "Les montagnes ne se pressent pas.",
-        "Use-moi, si tu peux.",
-        "Tes ancêtres me taillaient déjà.",
-        "Compte tes séries. Moi, je compte les siècles."
+        "Frappe tant que tu veux. Je suis en pierre.",
+        "Assieds-toi sur moi entre deux séries. Je fais un bon rocher.",
+        "Il manque des pierres à ma montagne. Je sais où elles sont."
       ],
       "crit": [
         "Une fissure. Une seule.",
-        "Tu as trouvé la faille.",
+        "Ce coup-là m'a fait tomber un caillou.",
         "Encore. Frappe là encore, si tu l'oses."
       ],
-      "resist": ["Pierre contre pierre.", "Tu frappes là où je suis le plus épais."],
+      "resist": [
+        "Rien. À cet endroit, je suis du granit.",
+        "Tu frappes là où je suis le plus épais."
+      ],
       "enrage": [
-        "Je m'écroulerai sur toi !",
-        "Même les ruines ont du poids !",
-        "La carrière sera ta tombe !"
+        "J'ai recompté ! Il manque un mur entier !",
+        "Chaque pierre de ce village est à moi !",
+        "Rends-moi mes cailloux ! Même les petits !"
       ]
     },
     "shadow_serpent": {
       "name": "Ombre-Lovée",
-      "legendaryName": "Ombre-Lovée l'Éternelle",
+      "legendaryName": "Ombre-Lovée la Gigantesque",
       "idle": [
-        "Je suis déjà derrière toi.",
-        "Respire. Je peux attendre.",
-        "Ton ombre n'est qu'un prêt.",
-        "Repose-toi. C'est là que je travaille le mieux.",
-        "À chaque répétition, je me love un peu plus près."
+        "Éteins les lanternes, veux-tu.",
+        "J'attends la nuit. La nuit, tout le village est dans l'ombre.",
+        "Je glisse sous les portes sans un bruit. Tu ne m'entends jamais venir.",
+        "Plus ton village grandit, plus il a de coins sombres pour moi.",
+        "Une ombre bien fraîche, sous ton mur. Je m'y installe."
       ],
       "crit": [
-        "Tu m'as vu. C'est rare.",
-        "Rapide. Plus que le précédent.",
-        "Celui-là m'a transpercée. Comment ?"
+        "Tu m'as vue. C'est rare.",
+        "Rapide. Ce coup-là, je ne l'ai pas vu venir.",
+        "Celui-là a éclairé un coin. Je n'aime pas ça."
       ],
-      "resist": ["Tu as frappé là où je n'étais pas.", "Les anneaux ne se brisent pas, héros."],
+      "resist": [
+        "Raté. J'ai glissé de côté.",
+        "Je me suis glissée dans l'ombre. Ton coup n'a touché que la moitié de moi."
+      ],
       "enrage": [
-        "Alors les ténèbres viendront avec des crocs !",
+        "Éteins ces lanternes ! Toutes !",
         "Fini d'attendre !",
-        "Je porterai ton ombre comme une couronne !"
+        "Encore une lanterne allumée ! Ça suffit !"
       ]
     },
     "forest_titan": {
       "name": "Le Père des Racines",
-      "legendaryName": "L'Aïeul des Racines",
+      "legendaryName": "Le Grand-Père des Racines",
       "idle": [
-        "J'ai survécu à de meilleurs que toi.",
-        "Des saisons, héros. Je compte en saisons.",
-        "Grandis, ou deviens terreau.",
-        "La forêt garde ceux qui abandonnent.",
-        "Ta sueur arrose mes racines. Continue."
+        "Une feuille par an. Pourquoi me presserais-je ?",
+        "Je compte le temps en saisons. Ta pause, pour moi, ça ne dure rien.",
+        "Ces pavés me chatouillent, et je suis trop poli pour le dire.",
+        "Un oiseau fait son nid dans mes branches. Ne fais pas trop de bruit.",
+        "Mes racines vont plus vite quand personne ne regarde."
       ],
       "crit": [
-        "Le duramen l'a senti.",
-        "Tu coupes profond. Bien.",
-        "Une tempête m'a pris moins que ça, jadis."
+        "Mon tronc a craqué. Joli coup.",
+        "Celui-là a remonté jusqu'aux feuilles.",
+        "Aucune tempête ne m'avait secoué comme ça."
       ],
-      "resist": ["De l'écorce, héros. Rien que de l'écorce.", "Le bois boit tes coups."],
+      "resist": ["De l'écorce. Rien que de l'écorce.", "Tu tapes dans la mousse. Je ne sens rien."],
       "enrage": [
-        "Tout le bosquet s'éveille !",
-        "Des racines jusqu'à l'os !",
-        "J'ai enterré des héros plus forts que toi !"
+        "Toute la forêt se réveille !",
+        "Pousse ton village un peu plus loin ! Juste un peu !",
+        "J'ai des racines sous tous tes pavés ! Tous !"
       ]
     },
     "wind_wraith": {
       "name": "Le Spectre des Bourrasques",
-      "legendaryName": "Le Souverain des Tempêtes",
+      "legendaryName": "Le Spectre des Tempêtes",
       "idle": [
         "Tu frappes dans le vide.",
         "Attrape-moi, alors.",
-        "Je suis l'air que tu respires.",
-        "Tes poumons sont à moi.",
-        "Souffle plus fort, petit soufflet."
+        "Tu as vu ce chapeau s'envoler ? C'était moi.",
+        "Je souffle sur ton linge pour l'emporter, et il sèche. Ce n'était pas le but.",
+        "Les volets qui claquent, c'est moi."
       ],
       "crit": [
-        "Tu as frappé le vent !",
+        "Tu as frappé le vent.",
         "Même moi j'ai senti le courant d'air.",
-        "Tu apprends à frapper ce qui n'existe pas."
+        "Comment tu fais pour toucher du vent ?"
       ],
-      "resist": ["À travers moi. Toujours à travers moi.", "On ne meurtrit pas une rafale."],
+      "resist": ["À travers moi. Toujours à travers moi.", "On ne retient pas une rafale."],
       "enrage": [
-        "Alors, que la tempête s'abatte !",
-        "Je disperserai ton village !",
-        "Respire tant que tu le peux encore !"
+        "Je suis une tempête, maintenant ! Une vraie !",
+        "Je disperserai ton linge, jusqu'au dernier drap !",
+        "Tout le vent d'ici est à moi !"
       ]
     },
     "iron_golem": {
-      "name": "Le Seigneur de Rouille",
-      "legendaryName": "Le Seigneur de Rouille reforgé",
+      "name": "Le Baron de Fer",
+      "legendaryName": "Le Baron d'Acier",
       "idle": [
         "La fonderie ne dort jamais. Moi non plus.",
-        "On m'a construit pour travailler plus que toi.",
-        "La rouille est patiente, héros.",
-        "Des quotas, héros. Le mien, c'est ta défaite.",
-        "J'ai pressé plus lourd que tout ce que tu soulèveras."
+        "Ton Forgeron me regarde de travers. Il a peur pour son fer.",
+        "Entre deux séries aussi, on m'appelle Monsieur le Baron.",
+        "Un baron a besoin de fer. Le tien fera l'affaire.",
+        "Ton fer brille plus que mon armure. C'est inacceptable."
       ],
       "crit": [
         "Un rivet arraché. Je l'ai senti partir.",
-        "Tu frappes comme un marteau qui sait où il va.",
-        "Garantie annulée. Bien frappé."
+        "Celui-là m'a cabossé.",
+        "Une plaque de moins, et on n'en fabrique plus."
       ],
-      "resist": ["Le fer ne se meurtrit pas.", "Tu fais sonner mes plaques, rien de plus."],
+      "resist": ["Le fer ne plie pas pour si peu.", "Tu fais sonner mes plaques, rien de plus."],
       "enrage": [
-        "La fournaise prend le dessus !",
-        "Je fondrai avant de plier !",
-        "Toute la fonderie meurt avec moi !"
+        "Je chauffe au rouge ! Rends-moi ce fer !",
+        "Un baron ne recule devant personne ! Surtout pas devant un village !",
+        "Tout ce fer est à moi ! Jusqu'au dernier clou !"
       ]
     }
   },

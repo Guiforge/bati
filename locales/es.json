@@ -2060,7 +2060,9 @@
         "Sigue cuando quieras. Yo no tengo prisa.",
         "Treinta años golpeando metal. He aprendido a respetar una pausa.",
         "Lo que acabas de hacer se nota primero en las manos.",
-        "Respira. El resto viene, o no. Ya veremos."
+        "Respira. El resto viene, o no. Ya veremos.",
+        "Yo también dejo el martillo. Empezamos de nuevo juntos.",
+        "Una serie más, y bien hecha."
       ],
       "guide_quests": ["Las misiones son tus sesiones. Elige una y yo me encargo del resto."],
       "menu_visit": [
@@ -2075,7 +2077,10 @@
         "He visto a gente elegir durante una hora. Nunca forjaron nada.",
         "Tú eliges la pieza. El calor es cosa mía.",
         "Nada de esto es urgente.",
-        "Ya sabes qué vas a elegir. Solo miras para convencerte."
+        "Ya sabes qué vas a elegir. Solo miras para convencerte.",
+        "Tómate tu tiempo para elegir. Yo caliento la forja.",
+        "Una misión corta también cuenta. Un clavo ya es trabajo de forja.",
+        "Elige tu misión. Si necesita equipo, mi forja ya lo tiene listo."
       ]
     },
     "sage": {
@@ -2091,7 +2096,9 @@
         "En las pausas no hay nada que demostrar, solo que respirar.",
         "Cuarenta años de notas. El progreso se lee en meses, nunca en días.",
         "El mundo sabe esperar.",
-        "La impaciencia es un motor excelente y una guía pésima."
+        "La impaciencia es un motor excelente y una guía pésima.",
+        "El cielo está despejado, así que aprovecho tu pausa para encontrar una estrella más.",
+        "Aprovecho tu pausa para limpiar mi telescopio. Seguimos cuando quieras."
       ],
       "comeback": [
         "Aquí estás. La aldea no se ha movido, y no tenía por qué.",
@@ -2118,7 +2125,10 @@
         "No hace falta entenderlo todo para empezar.",
         "La curiosidad es una buena razón. Vale por muchas otras.",
         "Nada de lo que hay escrito ahí te espera con una factura.",
-        "Elige, o no. Las dos son respuestas válidas."
+        "Elige, o no. Las dos son respuestas válidas.",
+        "Tómate tiempo para leer, siempre hay una misión que te apetece.",
+        "Elegir lleva tiempo, y mientras tanto yo miro pasar las nubes.",
+        "Tu diario guarda cada sesión en su fecha, como yo anoto cada estrella en su lugar."
       ]
     },
     "herbalist": {
@@ -2134,7 +2144,9 @@
         "Sudas. El cuerpo hace su trabajo.",
         "Respira por la nariz. Son tuberías, sin más.",
         "Nadie me ha dado nunca las gracias por aconsejar descanso. Todos vuelven.",
-        "Lo que sientes tiene nombre, y lo conozco."
+        "Lo que sientes tiene nombre, y lo conozco.",
+        "Siéntate si quieres, pero a la izquierda, el banco de la derecha se inclina.",
+        "Bebe un poco. La siguiente serie puede esperar."
       ],
       "village_visit": [
         "Mi huerto se ha duplicado. No me quejo, pero escardo el doble.",
@@ -2148,7 +2160,10 @@
         "Míralo sin intentar arreglar nada. Eso también es un ejercicio.",
         "Los niños tienen sitio para correr. Eso vale todos mis ungüentos.",
         "He visto desaparecer aldeas. Esta aguantará.",
-        "Quédate un rato. Cura tanto como mis frascos."
+        "Quédate un rato. Cura tanto como mis frascos.",
+        "No toques el tarro azul. Lo he etiquetado, pero todavía no lo he entendido.",
+        "Mira dónde pisas: cada hierba del talud tiene un nombre, y algunas son susceptibles.",
+        "Toma una infusión, es la de siempre, solo hago una."
       ],
       "guide_journal": [
         "En un día de descanso, aquí tienes dónde mirar. La recuperación se ve en los números mucho antes que en el espejo."
@@ -2167,7 +2182,10 @@
         "El público, dentro de mi cabeza, está enloquecido. Tú no lo oyes.",
         "¡Sigue cuando quieras! A mí me pagan por verso.",
         "Necesito una palabra para el ruido que haces. ¿«Gemido»? No. ¿«Jadeo»? Flojo.",
-        "Esta es la parte en la que el público cree que ha terminado. Se equivoca."
+        "Esta es la parte en la que el público cree que ha terminado. Se equivoca.",
+        "Tarareo mientras esperas. Retoma cuando quieras, yo mantengo el ritmo.",
+        "Estrofa tres. ¿O cuatro? Perdí la cuenta afinando el laúd.",
+        "Escucha. No, nada. Era la pausa, me pareció muy lograda."
       ],
       "village_visit": [
         "Una canción para cada tejado. Dos tejados aún esperan. Los demás ya tienen la suya.",
@@ -2181,7 +2199,11 @@
         "Luz en ventanas que antes estaban a oscuras.",
         "Escribí tres versos sobre ese pozo. Tres. Nadie me lo pidió.",
         "La gente se asienta aquí. Nunca me preguntan por qué. Una pena.",
-        "Es un buen lugar. No lo digo a menudo, así que apúntalo en algún sitio."
+        "Es un buen lugar. No lo digo a menudo, así que apúntalo en algún sitio.",
+        "Me encargaron una balada. Ya tengo el título. Lo demás puede esperar.",
+        "Chsss. Tengo un estribillo. Ah, no. Era el molino.",
+        "¿Quién canta? Ah. La gallina. Aguanta la nota más que yo, y sin laúd.",
+        "Nueva estrofa: la cabra está sobre el muro y el guardia no logra bajarla."
       ],
       "comeback": [
         "¡Aquí estás! Te guardé la canción calentita. Está un poco arrugada.",
@@ -2207,7 +2229,10 @@
         "He visto pasar estaciones enteras, y ninguna hizo crecer nada más rápido.",
         "Nadie te está mirando. Justo ahí es cuando cuenta.",
         "Habrá días peores y contarán igual.",
-        "Un cuerpo es tonto y aplicado, así que se acostumbra a lo que repitas."
+        "Un cuerpo es tonto y aplicado, así que se acostumbra a lo que repitas.",
+        "El perro ha ocupado mi sitio en el banco, así que me siento en el suelo.",
+        "El ternero se comió la puerta y haremos otra, y ya está.",
+        "Viene la lluvia y el heno ya está recogido, así que nos sentamos."
       ],
       "village_visit": [
         "Todo esto creció mientras entrenabas, y nadie tuvo que quedarse mirando.",
@@ -2221,7 +2246,11 @@
         "Miras tu propio trabajo como un granjero mira su granero en noviembre.",
         "Una aldea nunca se termina, y eso me parece bastante tranquilizador.",
         "Los cimientos ya no se ven. Siguen sosteniendo lo demás.",
-        "Nada de aquí llegó de golpe. Nada en absoluto."
+        "Nada de aquí llegó de golpe. Nada en absoluto.",
+        "El ternero ha crecido otra vez, así que cambiamos la valla y nadie lo menciona.",
+        "Abrí la valla y las gallinas salieron a mirar, así que las dejo mirar.",
+        "Conté las ovejas y me dormí a la mitad, así que están todas.",
+        "Las gallinas han puesto en el heno del granero. Llevo toda la mañana buscando huevos."
       ],
       "guide_village": [
         "Aquí no se compra nada. Lo que ves lo construiste entrenando: un edificio por músculo."
@@ -2265,7 +2294,11 @@
         "Un buen reconocimiento vale dos horas de camino ahorradas.",
         "Te estás preparando. No se nota enseguida, pero se nota después.",
         "Yo apunto lo que pasa. Tú apuntas lo que te tienta. En el fondo, el mismo oficio.",
-        "No hay nada que temer en una lista. Lo compruebo. Es mi trabajo."
+        "No hay nada que temer en una lista. Lo compruebo. Es mi trabajo.",
+        "Tejados: todos presentes. Contados dos veces, para estar segura.",
+        "Horizonte en calma. Una oveja a lo lejos, y casi doy la alarma.",
+        "Camino del este, nada. Camino del norte, la cabra. Informe cerrado.",
+        "Niebla esta mañana. Ni siquiera veo el final de la calle."
       ],
       "first_outing": [
         "Es la primera vez que la puerta se abre para algo que no sea comercio. Anotado, y no en silencio.",
@@ -2594,7 +2627,8 @@
     "card_title_unnamed": "Novedades en el pueblo",
     "card_open": "Novedades",
     "version_label": "Versión {{version}}, novedades",
-    "all_releases": "Las notas de todas las versiones"
+    "all_releases": "Las notas de todas las versiones",
+    "watcher_line": "Novedades en la aldea, traídas desde la torre. El detalle está abajo."
   },
   "reminders": {
     "win_on": "Recordatorio activado. Puedes cambiar los días en Ajustes.",
@@ -3003,8 +3037,8 @@
   },
   "bosses": {
     "fire_dragon": {
-      "name": "Fauce de Ceniza",
-      "legendaryName": "Fauce de Ceniza la Coronada",
+      "name": "Escama de Fuego",
+      "legendaryName": "Escama de Fuego el Coronado",
       "idle": [
         "La forja tardó más en quebrarme.",
         "Ardes despacio, héroe.",
@@ -3026,7 +3060,7 @@
     },
     "stone_golem": {
       "name": "El Rey de la Cantera",
-      "legendaryName": "El Dios de la Cantera",
+      "legendaryName": "El Gran Rey de la Cantera",
       "idle": [
         "Yo estaba aquí antes que tu aldea.",
         "Las montañas no tienen prisa.",
@@ -3044,7 +3078,7 @@
     },
     "shadow_serpent": {
       "name": "Sombra Enroscada",
-      "legendaryName": "Sombra Enroscada la Eterna",
+      "legendaryName": "Sombra Enroscada la Gigantesca",
       "idle": [
         "Ya estoy detrás de ti.",
         "Respira. Puedo esperar.",
@@ -3066,7 +3100,7 @@
     },
     "forest_titan": {
       "name": "Padre Raíz",
-      "legendaryName": "La Raíz Ancestral",
+      "legendaryName": "El Abuelo de las Raíces",
       "idle": [
         "He sobrevivido a mejores que tú.",
         "Estaciones, héroe. Yo cuento en estaciones.",
@@ -3088,7 +3122,7 @@
     },
     "wind_wraith": {
       "name": "El Espectro de las Ráfagas",
-      "legendaryName": "El Soberano de las Tormentas",
+      "legendaryName": "El Espectro de las Tormentas",
       "idle": [
         "Golpeas al aire.",
         "Atrápame, pues.",
@@ -3112,8 +3146,8 @@
       ]
     },
     "iron_golem": {
-      "name": "El Señor del Óxido",
-      "legendaryName": "El Señor del Óxido Reforjado",
+      "name": "El Barón de Hierro",
+      "legendaryName": "El Barón de Acero",
       "idle": [
         "La fundición nunca duerme. Yo tampoco.",
         "Me construyeron para trabajar más que tú.",

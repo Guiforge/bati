@@ -1448,8 +1448,8 @@
     "crest_line_one_t": "{{animal}} now watches over {{place}}.",
     "crest_line_pair": "{{first}} and {{second}} watch over {{place}}.",
     "crest_line_pair_t": "{{first}} and {{second}} now watch over {{place}}.",
-    "crest_line_boar": "{{animal}} watches over {{place}}: you mix {{first}} and {{second}}.",
-    "crest_line_boar_t": "{{animal}} now watches over {{place}}: you mix {{first}} and {{second}}.",
+    "crest_line_boar": "{{animal}} watches over {{place}}, because your sessions mix {{first}} and {{second}}.",
+    "crest_line_boar_t": "From today, {{animal}} watches over {{place}}, because your sessions mix {{first}} and {{second}}.",
     "crest_bear_young": "a young bear",
     "crest_bear_adult": "an adult bear",
     "crest_bear_venerable": "a venerable bear",
@@ -1955,32 +1955,37 @@
     "smith": {
       "rest": [
         "Iron cools between blows too. Nobody ever complained about that.",
-        "You're breathing hard. Good sign.",
-        "I've seen anvils give out sooner than you have.",
+        "Getting your breath back. Good. The next set will be cleaner.",
+        "No rush. The anvil isn't going anywhere either.",
         "Nothing gets forged in one blow.",
-        "Take your time. The work isn't going anywhere in a hurry.",
-        "An arm that shakes is an arm that got used.",
-        "I sit down between pieces. Nobody has ever said a word about it.",
+        "Take your time. I never do good work in a hurry.",
+        "I'm putting the hammer down and getting my breath too.",
+        "I put my hammer down between horseshoes too. Breathe.",
         "Hardest part of this trade is stopping at the right moment.",
         "Start again when you like. I'm in no rush.",
         "Thirty years hitting metal. I've learned to respect a pause.",
-        "What you just did shows in the hands first.",
-        "Breathe. The rest follows, or it doesn't. We'll see."
+        "Forge at rest. The apprentice is asleep on the bellows.",
+        "Breathe, the iron can wait.",
+        "I'm putting my hammer down too. We start again together.",
+        "One more set, and a good one."
       ],
       "guide_quests": ["Quests are your sessions. Pick one, and I'll see to the rest."],
       "menu_visit": [
         "You're looking. That's a form of work, if we're being generous.",
-        "Choose badly and you start over. I start over all the time.",
-        "I never understood these tables. I judge things by hitting them.",
+        "If a quest doesn't suit you, pick another. I switch hammers all the time.",
+        "Too many to pick from? Take the first. You judge a quest by doing it.",
         "I decide by hitting things. You get to think first. That's a luxury.",
         "Look at all of it, pick one. That's how you avoid spreading yourself thin.",
         "The iron cools while you choose.",
         "You can stand there a while. The forge will wait. It always waits.",
-        "I own six hammers. I always reach for the same one.",
+        "Like a quest? Do it again as often as you want.",
         "I've watched people choose for an hour. They never forged a thing.",
-        "You pick the piece. The heat is my problem.",
+        "You pick the quest. Keeping the forge hot is my job.",
         "None of this is urgent.",
-        "You already know what you'll take. You're looking for reassurance."
+        "You already know which one you want. You're just looking for reassurance.",
+        "Take your time choosing. I'll get the forge hot.",
+        "A short quest counts too. A nail is still forge work.",
+        "Pick your quest. If it needs gear, my forge has it ready."
       ]
     },
     "sage": {
@@ -1990,26 +1995,28 @@
         "I have read a great deal about patience. None of it made me patient.",
         "What is built quickly comes apart quickly, which is tedious and has always been true.",
         "You are between two things, which is a perfectly honourable place to be.",
-        "Starlight takes centuries to arrive. It doesn't appear to be in a hurry.",
+        "Breathe as long as you need, your next set isn't going anywhere.",
         "People ask me for the secret. The secret is coming back.",
-        "A quiet moment has never taken anything back from anyone.",
+        "A pause takes nothing away from what you just did, however long it lasts.",
         "There is nothing to prove in the gaps, only to breathe.",
         "Forty years of notes. Progress reads in months, never in days.",
-        "The world knows how to wait.",
-        "Impatience is an excellent engine and a very poor guide."
+        "Take the time you need, since the next set starts when you decide.",
+        "Impatience is an excellent engine and a very poor guide.",
+        "The sky is clear, so I'm using your break to find one more star.",
+        "I'm using your break to clean my telescope. We start again whenever you like."
       ],
       "comeback": [
-        "There you are. The village hasn't moved, and it had no need to.",
-        "The door wasn't locked. It never is, which is rather the point of it.",
-        "We pick up where we stopped, and there's no slate to wipe.",
-        "Time passes for everyone, including the people who train.",
-        "Nothing you built has come undone; these things are patient.",
-        "Welcome. That's all I have to say, and it's already a great deal.",
-        "Take your time. The village keeps its own hours.",
-        "What you know, you still know. The body sulks longer; it will settle."
+        "Tonight I watched your session instead of the sky, and I followed it right to the end.",
+        "While you were doing your session I found a new star, and I think I'll name it after your village.",
+        "Session done, and every session like this one helps the village grow a little more.",
+        "I saw the campfire smoke rise higher when you finished. The village was celebrating your session, I think.",
+        "As long as someone lays a stone the village grows, and tonight someone did.",
+        "Session done, and done well. I'm writing it in my notebook right away.",
+        "Great things are said to happen slowly, which suits me, given my pace.",
+        "The wall took one more stone. I noted it, between two stars."
       ],
       "guide_home": [
-        "This is where the app offers you the next thing. You can always pick something else, because it is an opinion rather than an order."
+        "This is where you're offered the next thing to do. If you'd rather do something else, you pick it."
       ],
       "menu_visit": [
         "Looking before choosing is already choosing, a little.",
@@ -2023,7 +2030,10 @@
         "You don't have to understand all of it to begin.",
         "Curiosity is a good reason. It's worth a great many others.",
         "Nothing written there is waiting for you with a bill.",
-        "Choose, or don't. Both are valid answers."
+        "Choose, or don't. Both are valid answers.",
+        "Take time to read through, there's always a quest you'll feel like doing.",
+        "Choosing takes time, and meanwhile I watch the clouds go by.",
+        "Your journal keeps every session on its date, the way I note every star in its place."
       ]
     },
     "herbalist": {
@@ -2031,48 +2041,56 @@
         "Drink. You'll regret it in an hour otherwise.",
         "Breath comes back before the legs do. Always that order. Don't worry.",
         "I have remedies for a great many things. For impatience I've found none.",
-        "The body repairs while you do nothing. Badly distributed, I'm aware.",
+        "Rest easy: it's while you rest that the body repairs itself.",
         "Sit down if you want. People think it's cheating. They're wrong.",
         "A sharp pain is not effort. Stop there, I will still be here tomorrow.",
-        "I've seen far stronger people go down for want of knowing when to stop.",
+        "Stop whenever you like. Even the goat takes breaks, and she's stubborn.",
         "Sleep does more for your muscles than anything I keep in a bottle.",
-        "You're sweating. Normal machinery.",
+        "Get in the shade if you like, under the old oak in the grove.",
         "Breathe through the nose. It's plain pipework.",
-        "Nobody has ever thanked me for advising rest. Everybody comes back.",
-        "What you're feeling has a name, and I know it."
+        "Nobody thanks me for telling them to rest, and everybody ends up doing it.",
+        "Let your hands hang loose for a moment. A rest works better when you let everything go.",
+        "Sit if you like, but on the left, the right-hand bench leans.",
+        "Have a sip. The next set can wait."
       ],
       "village_visit": [
         "My garden has doubled. I'm not complaining, but I weed twice as much.",
-        "There's room for a drying shed now.",
-        "People fall ill less in a well-built village, and that's checkable.",
+        "Look at that empty corner. I'll plant herbs there once the village grows.",
+        "Don't pick the mint on the bank, I counted it this morning and I'm counting again tonight.",
         "Every extra wall is one less draught. That counts, in winter.",
         "I know each roof by its smoke. A useless talent, I'm aware.",
-        "Someone asked me for a cure for pride. I haven't got one. Just as well.",
-        "This village breathes better than it did. I usually choose my words.",
-        "Things grow here that didn't grow before.",
+        "Take a moment to look at your village. You built it, one session at a time.",
+        "Look at the chimneys: every house has its fire now, so winter won't be so hard.",
+        "Look along the paths. Flowers grow there now that the village is bigger.",
         "Look at it without trying to fix anything. That's an exercise too.",
         "The children have room to run now. That's worth all my salves.",
-        "I've watched villages disappear. This one will hold.",
-        "Stay a while. It heals as well as anything in my bottles."
+        "Count the roofs if you like. There are more than at the start.",
+        "Stay a while. It heals as well as anything in my bottles.",
+        "Don't touch the blue pot. I've labelled it, I haven't worked it out yet.",
+        "Watch where you step: every weed on the bank has a name, and some are touchy.",
+        "Have some tea, it's the same as always, I only ever make the one."
       ],
       "guide_journal": [
-        "On a rest day, this is where to look. Recovery shows in the numbers well before it shows in the mirror."
+        "Open it on rest days: every session is logged here, and you can see everything you've done at a glance."
       ]
     },
     "minstrel": {
       "rest": [
-        "Hold still! I'm hunting a rhyme. It's harder than what you just did.",
-        "In the song, this pause lasts three seconds and is extremely heroic.",
-        "I'm adding a verse. Two, go on. You'll sound far calmer in it than this.",
-        "In the songs, heroes never stop. Do you know how that ends?",
-        "I've got the title already!",
-        "Do you want the version where you're gasping, or the one where you aren't?",
-        "Nobody sings about the pauses. Nobody! Watch what I do with that.",
+        "Don't move. A rhyme for 'orange'… No. Nobody has one.",
+        "In the song about your session, this break will be a long, soft note.",
+        "I'm adding a verse. Two, go on. Is nobody going to stop me?",
+        "Rest up, I'll play you a little tune while you catch your breath.",
+        "My song about your session is coming along, I've already got the first verse.",
+        "Do you want the slow version, or the very slow one? I have both.",
+        "Nobody sings about the pauses. Nobody. Watch what I do with that.",
         "I'm writing all this down. One day it'll be sung in taverns you'll never see.",
         "The crowd, inside my head, is absolutely losing it. You can't hear them.",
-        "Pick it up whenever you like! Me, I'm paid by the verse.",
-        "I need a word for the noise you're making. “Groan”? No. “Gasp”? Limp.",
-        "This is the part where the audience thinks it's over. They're wrong."
+        "Pick it up whenever you like. Me, I'm paid by the verse.",
+        "A break? Perfect, I'll use it to tune my lute.",
+        "This is the part where the audience thinks it's over. They're wrong.",
+        "I'll hum while you wait. Start again when you like, I'll keep the beat.",
+        "Verse three. Or four? I lost count tuning the lute.",
+        "Listen. No, nothing. That was the rest, I thought it went beautifully."
       ],
       "village_visit": [
         "A song for every roof here. Two roofs are still waiting. The others have theirs.",
@@ -2080,29 +2098,33 @@
         "I've seen capitals with less life in them than this patch of mud.",
         "This square needs a name. I suggest things. Nobody listens.",
         "Every building has a story. I invented half of them. The rest is true, promise.",
-        "Travellers ask who built all this. Guess who answers!",
+        "Travellers ask who built all this. Guess who answers?",
         "One day this place will be sung elsewhere. I'll see to it personally.",
         "Look at the roofs. No, properly. There. That was the advice.",
         "Light at the windows that used to be dark.",
         "I wrote three lines about that well. Three. Nobody asked me to.",
         "People settle here. They never ask me why. A shame, really.",
-        "It's a fine place. I don't say that often, so write it down somewhere."
+        "It's a fine place. I don't say that often, so write it down somewhere.",
+        "Someone ordered a ballad. I've finished the title. The rest can wait.",
+        "Shh. I've got a chorus. Ah, no. That was the mill.",
+        "Who's singing? Ah. The hen. She holds the note longer than I do, and without a lute.",
+        "New verse: the goat is on the wall, and the guard can't get her down."
       ],
       "comeback": [
-        "There you are! I kept the song warm. It's a little creased.",
-        "Somebody's home! Nobody listens to me, but I say it anyway.",
-        "I carried the story on without you. I won't lie to you. It was markedly worse.",
-        "The hero returns next chapter!",
-        "Good timing, I was running out of material.",
-        "People asked after you. I made things up, as usual.",
-        "The village is exactly as you left it, which is rather the point.",
-        "I'll put that here, in the chorus. There. It'll do nicely."
+        "A session? A session. I have a verse for that, hold on… there.",
+        "The fire crackles. I'm taking that as applause.",
+        "Hear that? The whole village is singing. Well, mostly me, but very loudly.",
+        "Song title: “Today's Stone”. I'll find the rest.",
+        "A log on the fire, and I didn't even get to warn the audience. The audience is the hen.",
+        "Your session's done, so I'm singing, and loud, because the village loves a bit of noise.",
+        "Session done? I've got a song ready for exactly this, and tonight I'm singing all of it.",
+        "I ran to the tavern to announce your session. They were already raising their mugs."
       ]
     },
     "farmer": {
       "rest": [
-        "I carried sacks all morning, so we sit down and nobody dies of it.",
-        "A field that never rests gives less the next year, and you are a field.",
+        "I carried sacks all morning, so we sit down and the mill can wait.",
+        "The bottom field is sleeping this year, so I let it, it looks happy.",
         "The work will still be here in two minutes. It's loyal that way.",
         "You don't harvest by sowing harder. It took me ten years to learn that.",
         "How often do you do this? Doesn't matter. What matters is coming back.",
@@ -2112,21 +2134,28 @@
         "I've watched whole seasons go past, and not one of them grew anything faster.",
         "Nobody is watching you. That's exactly when it counts.",
         "There'll be worse days and they'll count just the same.",
-        "A body is stupid and diligent, so it gets used to whatever you repeat."
+        "The hen has been sitting on a pebble since Tuesday, so we let her.",
+        "The dog took my spot on the bench, so I'm sitting on the ground.",
+        "The calf ate the little gate and we'll make another, that's all.",
+        "Rain's coming and the hay's in, so we sit down."
       ],
       "village_visit": [
         "All this grew while you were training, and nobody had to stand and watch it.",
         "The village grows slowly, and it's the only pace I know.",
-        "Every plank here was earned, and I could tell you which winter each one came from.",
+        "From my field I can see the whole village, and it gets bigger every season.",
         "There are more roofs than there were. Which ones, no idea.",
         "We mend, we rebuild, we start again. That's how a village lives.",
         "I come past every morning and it changes without anyone seeing it change.",
-        "The timber comes from here. So does the rest, if you go back far enough.",
+        "The timber's from the forest next door. The stone's from the Quarry, so it's all local.",
         "What stands here was built slowly, and twice over when it had to be.",
-        "You're looking at your own work the way a farmer looks at his barn in November.",
+        "Take a moment to look at your village, you're the one who made it grow.",
         "A village is never finished, and I find that fairly reassuring.",
         "You can't see the foundations any more. They still hold up the rest.",
-        "Nothing here arrived all at once. Nothing at all."
+        "Nothing here arrived all at once. Nothing at all.",
+        "The calf has grown again, so we changed the gate and nobody mentions it.",
+        "I opened the gate and the hens came out to look, so I let them look.",
+        "I counted the sheep and fell asleep halfway, so they're all there.",
+        "The hens laid in the barn hay. I've been hunting for eggs all morning."
       ],
       "guide_village": [
         "Nothing is bought here. What you see, you built by training: one building per muscle."
@@ -2134,29 +2163,29 @@
     },
     "champion": {
       "boss_defeated": [
-        "It's over. Sit down before your legs work that out.",
-        "Bigger things have gone down. Not many.",
-        "Struck well right to the end. That is where it is decided.",
+        "Boss gone. A win for the village.",
+        "Cracked. And in style.",
+        "Strong finish. Nothing to fix.",
         "The next one will have heard about you.",
         "You held the distance. Rarer than strength.",
-        "It won't happen the same way twice. Look at it a second.",
+        "A one-off. Enjoy it for a second.",
         "Stay standing a moment, the village likes to see who comes back.",
         "Clean. Not elegant, but clean. Elegance comes later."
       ]
     },
     "watcher": {
       "boss_defeated": [
-        "It's down. Doesn't matter what it was.",
+        "Boss gone. The road is clear.",
         "Spotted at the ridge weeks ago. I'd not have bet on the outcome.",
         "East road: quiet. Thanks to you.",
         "From the tower you see what's coming. Tonight, nothing.",
-        "I've stood the watch down. They can sleep. That doesn't happen often.",
+        "Tower: nothing to report. The guard has finally taken his helmet off.",
         "Report filed, written exactly as it happened.",
-        "That was the one nobody comes back from. So you cheated.",
+        "From my tower I watched the boss leave until it was out of sight.",
         "There'll be a story by morning, wrong in most of its details."
       ],
       "guide_adventures": [
-        "Adventures chain quests together and end on a boss. You can stop between two. It will wait."
+        "Adventures string quests together and end with a boss. You can stop between quests. The boss will wait."
       ],
       "menu_visit": [
         "I watch the road, you watch your options. Each to their post.",
@@ -2165,32 +2194,36 @@
         "You can go back on a decision. It isn't a peace treaty.",
         "Nothing's coming. Use it.",
         "I'd rather watch you choose slowly than run the wrong way.",
-        "What was impossible isn't any more. I write those down.",
+        "Walls higher than at the start, more roofs than before. I write those things down.",
         "You see better from up here than down there.",
-        "Good reconnaissance is worth two hours of walking saved.",
+        "Quest list: read it well before you set off, it saves detours.",
         "You're preparing. It doesn't show immediately, but it shows afterwards.",
         "I log what passes. You log what tempts you. Same trade, really.",
-        "Nothing to fear in a list. I check. It's my job."
+        "Nothing to fear in a list. I check. It's my job.",
+        "Roofs: all present. Counted twice, to be sure.",
+        "Horizon quiet. A sheep in the distance, and I nearly sounded the alarm.",
+        "East road, nothing. North road, the goat. Report closed.",
+        "Fog this morning. I can't even see the end of the street."
       ],
       "first_outing": [
         "First time the gate's opened for something other than trade. Noted, and not quietly.",
         "Seen from the tower: one figure going out, the same one coming back. The road counts from today.",
-        "Everything before today happened inside the walls, and today didn't.",
-        "New entry in the log. A road, where the map used to say nothing.",
+        "First outing outdoors: until now, everything happened inside the village walls.",
+        "New entry in the log: a road drawn where the map was blank.",
         "The gate guard asked who that was. I told him. He'll get used to it.",
-        "Outside the walls, on your own legs, and back. That's how the first league of every road gets drawn.",
-        "Report: the ground beyond the gate is now somewhere you've stood. It was a rumour this morning.",
+        "Your first outing beyond the village, and here you are, back again. Well done.",
+        "Report: the path beyond the gate has your tracks on it. This morning it only had the goats'.",
         "I watch the road for what comes in. Tonight I watched it for someone going out. Different job."
       ],
       "high_road": [
-        "The road's been pushed out a stretch further, in the same boots every time, and I've checked.",
-        "Milestone set. The masons don't do that for a path nobody walks.",
-        "From up here the road reads longer than it did last month, and nothing grew it but leagues.",
+        "Your High Road, the road made of all your outings, just went up a rank.",
+        "Another rank on the High Road. Every outing you take makes that road longer.",
+        "From up here: the road is longer than last month, and your outings are what stretched it.",
         "Traders are using the new stretch already. They think it was always there. Let them.",
-        "Update to the map: the High Road runs further. Filed under leagues walked, not under miracles.",
-        "Longer road, wider view. The tower didn't move; what it can see did.",
+        "Map updated: the High Road goes further, and I've just redrawn it.",
+        "Longer road. I can follow it further than before, all the way to the new milestone.",
         "A road grows by being walked, and this one has been. Ask the mud on your boots.",
-        "Another stretch of the High Road laid, and I know exactly whose leagues paid for it."
+        "New rank for the High Road: every one of your outings added a few steps to it."
       ],
       "longest_outing": [
         "Furthest yet. I lost you past the ridge and had to trust the road.",
@@ -2198,9 +2231,9 @@
         "Out of sight of the tower for a stretch, which is a first. I don't like it. I noted it anyway.",
         "Farther than any outing before it, and back at your own pace, with nobody sent after you.",
         "New mark for the longest road. The previous one is still in the log, crossed out neatly.",
-        "That's beyond the last milestone I could name. From here on, the map is yours to fill.",
-        "Longest distance, logged, and whatever was out there past the old turning point has been seen now.",
-        "Furthest you've gone, by my count and by the road's. Two ledgers, one line."
+        "Your longest outing yet. From my tower, I couldn't even see you any more.",
+        "Longest distance yet, logged. I'll need a bigger map.",
+        "The furthest you've gone. I've written it in the log, at the top of the page."
       ]
     }
   },
@@ -2490,7 +2523,8 @@
     "card_title_unnamed": "News from the village",
     "card_open": "What's new",
     "version_label": "Version {{version}}, what's new",
-    "all_releases": "Every version's notes"
+    "all_releases": "Every version's notes",
+    "watcher_line": "News in the village, reported from the tower. Details below."
   },
   "reminders": {
     "win_on": "Reminder on. You can change the days in Settings.",
@@ -2888,131 +2922,134 @@
   },
   "bosses": {
     "fire_dragon": {
-      "name": "Cindermaw",
-      "legendaryName": "Cindermaw the Crowned",
+      "name": "Firescale",
+      "legendaryName": "Firescale the Crowned",
       "idle": [
-        "The forge took longer to break me.",
-        "You burn slowly, hero.",
-        "Ash. All of it, ash.",
-        "Your little village would make fine kindling.",
-        "I have eaten knights with better form."
+        "The forge is far too loud. I was asleep.",
+        "Take your time. I'll polish my scales while I wait.",
+        "I could sleep another thousand years if your village kept quiet.",
+        "Your village is loud from dawn. Is that on purpose?",
+        "Taking a break? I'll keep my cave warm."
       ],
       "crit": [
-        "That one had heat in it.",
-        "So the ember bites back.",
-        "Careful, hero. You are starting to impress me."
+        "That hit made me cough up a flame.",
+        "That one knocked a scale loose. I was fond of it.",
+        "Careful. You are starting to impress me."
       ],
-      "resist": ["Scale does not care how hard you swing.", "You are polishing my armour."],
+      "resist": ["That slides right off my scales.", "My scales are harder than that hit."],
       "enrage": [
-        "Then we both burn!",
-        "I will take the sky with me!",
-        "Come then! The fire remembers you!"
+        "Enough! I want my cave, and quiet!",
+        "I breathe fire, you know! Show some respect!",
+        "Who lit a fire in my cave! That's my job!"
       ]
     },
     "stone_golem": {
       "name": "The Quarry King",
-      "legendaryName": "The Quarry God",
+      "legendaryName": "The Great Quarry King",
       "idle": [
         "I was here before your village.",
         "Mountains do not hurry.",
-        "Wear me down, then.",
-        "Your ancestors chipped at me too.",
-        "Count your sets. I count centuries."
+        "Hit me all you like. I'm made of stone.",
+        "Sit on me between sets. I make a good rock.",
+        "My mountain is missing some stones. I know where they are."
       ],
       "crit": [
         "A crack. One crack.",
-        "You found the seam.",
+        "That hit knocked a pebble off me.",
         "Again. Strike there again, if you dare."
       ],
-      "resist": ["Stone against stone.", "You strike where I am thickest."],
-      "enrage": ["I will fall on you!", "Even ruins have weight!", "The quarry will be your grave!"]
+      "resist": ["Nothing. I'm solid granite there.", "You hit me where I'm thickest."],
+      "enrage": [
+        "I counted again! A whole wall is missing!",
+        "Every stone in this village is mine!",
+        "Give me back my stones! Even the little ones!"
+      ]
     },
     "shadow_serpent": {
       "name": "Nightcoil",
-      "legendaryName": "Nightcoil Eternal",
+      "legendaryName": "Nightcoil the Colossal",
       "idle": [
-        "I am already behind you.",
-        "Breathe. I can wait.",
-        "Your shadow is mine on loan.",
-        "Rest. I do my best work while you rest.",
-        "Every rep, I coil a little closer."
+        "Put the lanterns out, would you.",
+        "I'm waiting for nightfall. At night, the whole village is in shadow.",
+        "I slide under doors without a sound. You never hear me coming.",
+        "The bigger your village grows, the more dark corners it has for me.",
+        "A nice cool shadow under your wall. I'm moving in."
       ],
       "crit": [
         "You saw me. Rare.",
-        "Quick. Quicker than the last one.",
-        "That one went through me. How?"
+        "Fast. I didn't see that one coming.",
+        "That one lit up a corner. I don't like it."
       ],
-      "resist": ["You struck where I was not.", "Coils do not break, hero."],
+      "resist": [
+        "Missed. I slipped out of the way.",
+        "I slipped into the shadow. Your hit only caught half of me."
+      ],
       "enrage": [
-        "Then the dark comes with teeth!",
+        "Put out those lanterns! All of them!",
         "No more waiting!",
-        "I will wear your shadow like a crown!"
+        "Another lantern lit! That's enough!"
       ]
     },
     "forest_titan": {
       "name": "Rootfather",
-      "legendaryName": "The Elder Root",
+      "legendaryName": "Grandfather Root",
       "idle": [
-        "I have outlasted better.",
-        "Seasons, hero. I count in seasons.",
-        "Grow, or be soil.",
-        "The forest keeps what quits.",
-        "Your sweat waters my roots. Continue."
+        "One leaf a year. Why would I hurry?",
+        "I count time in seasons. Your break is over in a blink for me.",
+        "These cobbles tickle, and I'm far too polite to say so.",
+        "A bird is nesting in my branches. Try not to make too much noise.",
+        "My roots move faster when nobody's looking."
       ],
       "crit": [
-        "The heartwood felt that.",
-        "You cut deep. Good.",
-        "A storm took less from me once."
+        "My trunk creaked. Nice hit.",
+        "That one reached all the way to my leaves.",
+        "No storm ever shook me like that."
       ],
-      "resist": ["Bark, hero. Only bark.", "The wood drinks your blows."],
+      "resist": ["Bark. Only bark.", "You're hitting moss. I can't feel a thing."],
       "enrage": [
-        "The whole grove wakes!",
-        "Roots to the bone!",
-        "I have buried stronger heroes than you!"
+        "The whole forest is waking up!",
+        "Move your village back a bit! Just a little!",
+        "My roots are under every one of your cobbles! Every one!"
       ]
     },
     "wind_wraith": {
       "name": "The Gale Wraith",
-      "legendaryName": "The Storm Sovereign",
+      "legendaryName": "The Storm Wraith",
       "idle": [
-        "You are swinging at weather.",
+        "You're swinging at thin air.",
         "Catch me, then.",
-        "I am the space you breathe.",
-        "Your lungs are mine to empty.",
-        "Blow harder, little bellows."
+        "Did you see that hat fly off? That was me.",
+        "I blow to carry your washing off, and it just dries. That wasn't the plan.",
+        "Those banging shutters are me."
       ],
-      "crit": [
-        "You struck the wind!",
-        "Even I felt the draught.",
-        "You are learning to hit what is not there."
-      ],
-      "resist": ["Through me. Always through me.", "You cannot bruise a gust."],
+      "crit": ["You struck the wind.", "Even I felt the draught.", "How do you even hit the wind?"],
+      "resist": ["Through me. Always through me.", "You cannot hold a gust."],
       "enrage": [
-        "Then let the storm land!",
-        "I will scatter your village!",
-        "Breathe while you still can!"
+        "I'm a storm now! A real one!",
+        "I will scatter your washing, down to the last sheet!",
+        "All the wind here is mine!"
       ]
     },
     "iron_golem": {
-      "name": "The Rustlord",
-      "legendaryName": "The Rustlord Reforged",
+      "name": "The Iron Baron",
+      "legendaryName": "The Steel Baron",
       "idle": [
         "The foundry never sleeps. Neither do I.",
-        "They built me to outwork you.",
-        "Rust is patient, hero.",
-        "Quotas, hero. Mine is your defeat.",
-        "I have pressed more than you will ever lift."
+        "Your Smith keeps glaring at me. He's worried about his iron.",
+        "Even between sets, you'll address me as Baron.",
+        "A baron needs iron. Yours will do nicely.",
+        "Your iron shines brighter than my armour. Unacceptable."
       ],
       "crit": [
         "A rivet gone. I felt it go.",
-        "You strike like a hammer that means it.",
-        "Warranty void. Well struck."
+        "That one put a dent in me.",
+        "One plate gone, and nobody makes them anymore."
       ],
-      "resist": ["Iron does not bruise.", "You are ringing my plates, nothing more."],
+      "resist": ["It takes more than that to bend iron.", "That just makes my plates ring."],
       "enrage": [
-        "The furnace takes over!",
-        "I will melt before I kneel!",
-        "The whole foundry dies with me!"
+        "I'm red-hot! Give me that iron!",
+        "A baron backs down for nobody! Least of all a village!",
+        "All this iron is mine! Down to the last nail!"
       ]
     }
   },

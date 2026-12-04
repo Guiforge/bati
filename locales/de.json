@@ -1965,7 +1965,9 @@
         "Mach weiter, wann du willst. Ich hab's nicht eilig.",
         "Dreißig Jahre auf Metall geschlagen. Ich habe gelernt, eine Pause zu achten.",
         "Was du gerade getan hast, sieht man zuerst an den Händen.",
-        "Atme. Der Rest kommt, oder eben nicht. Wir werden sehen."
+        "Atme. Der Rest kommt, oder eben nicht. Wir werden sehen.",
+        "Ich lege den Hammer auch weg. Wir fangen zusammen wieder an.",
+        "Noch ein Satz, und ein guter."
       ],
       "guide_quests": [
         "Quests sind deine Einheiten. Such dir eine aus, um den Rest kümmere ich mich."
@@ -1982,7 +1984,10 @@
         "Ich hab Leute eine Stunde lang wählen sehen. Die haben nie etwas geschmiedet.",
         "Du wählst das Stück. Die Hitze ist mein Problem.",
         "Nichts davon ist dringend.",
-        "Du weißt längst, was du nimmst. Du schaust nur, um dich zu beruhigen."
+        "Du weißt längst, was du nimmst. Du schaust nur, um dich zu beruhigen.",
+        "Lass dir Zeit mit der Wahl. Ich bringe die Schmiede auf Temperatur.",
+        "Auch eine kurze Quest zählt. Ein Nagel ist schon Schmiedearbeit.",
+        "Such dir eine Quest aus. Braucht sie Ausrüstung, hat meine Schmiede sie schon bereit."
       ]
     },
     "sage": {
@@ -1998,7 +2003,9 @@
         "In den Pausen gibt es nichts zu beweisen, nur zu atmen.",
         "Vierzig Jahre Notizen. Fortschritt misst man in Monaten, nie in Tagen.",
         "Die Welt versteht sich aufs Warten.",
-        "Ungeduld ist ein ausgezeichneter Antrieb und ein sehr schlechter Wegweiser."
+        "Ungeduld ist ein ausgezeichneter Antrieb und ein sehr schlechter Wegweiser.",
+        "Der Himmel ist klar, also nutze ich deine Pause, um noch einen Stern zu finden.",
+        "Ich nutze deine Pause, um mein Teleskop zu putzen. Wir machen weiter, wann du willst."
       ],
       "comeback": [
         "Da bist du ja. Das Dorf hat sich nicht bewegt, und es musste auch nicht.",
@@ -2025,7 +2032,10 @@
         "Du musst nicht alles verstehen, um anzufangen.",
         "Neugier ist ein guter Grund. Sie wiegt viele andere auf.",
         "Nichts, was dort steht, wartet mit einer Rechnung auf dich.",
-        "Wähle, oder lass es. Beides sind gültige Antworten."
+        "Wähle, oder lass es. Beides sind gültige Antworten.",
+        "Nimm dir Zeit zum Lesen, es gibt immer eine Quest, auf die du Lust bekommst.",
+        "Wählen braucht Zeit, und währenddessen sehe ich den Wolken nach.",
+        "Dein Journal hält jede Einheit mit Datum fest, wie ich jeden Stern an seinem Platz."
       ]
     },
     "herbalist": {
@@ -2041,7 +2051,9 @@
         "Du schwitzt. Der Körper tut seine Arbeit.",
         "Atme durch die Nase. Reine Rohrleitung, sonst nichts.",
         "Noch nie hat mir jemand für einen Rat zur Ruhe gedankt. Wiederkommen tun sie alle.",
-        "Was du da spürst, hat einen Namen, und ich kenne ihn."
+        "Was du da spürst, hat einen Namen, und ich kenne ihn.",
+        "Setz dich, wenn du magst, aber links, die rechte Bank kippt.",
+        "Trink einen Schluck. Der nächste Satz kann warten."
       ],
       "village_visit": [
         "Mein Garten hat sich verdoppelt. Ich beschwere mich nicht, aber ich jäte doppelt so viel.",
@@ -2055,7 +2067,10 @@
         "Schau es an, ohne etwas verbessern zu wollen. Auch das ist eine Übung.",
         "Die Kinder haben jetzt Platz zum Rennen. Das ist alle meine Salben wert.",
         "Ich habe Dörfer verschwinden sehen. Dieses hier wird bleiben.",
-        "Bleib eine Weile. Das heilt so gut wie alles in meinen Fläschchen."
+        "Bleib eine Weile. Das heilt so gut wie alles in meinen Fläschchen.",
+        "Fass den blauen Topf nicht an. Ich habe ihn beschriftet, aber noch nicht verstanden.",
+        "Pass auf, wo du hintrittst: Jedes Kraut am Hang hat einen Namen, manche sind empfindlich.",
+        "Nimm einen Tee, es ist der gleiche wie immer, ich mache nur den einen."
       ],
       "guide_journal": [
         "An einem Ruhetag lohnt sich der Blick hierher. Erholung zeigt sich in den Zahlen lange vor dem Spiegel."
@@ -2074,7 +2089,10 @@
         "Die Menge in meinem Kopf rastet völlig aus. Du kannst sie nicht hören.",
         "Mach weiter, wann du willst! Ich werde pro Strophe bezahlt.",
         "Ich brauche ein Wort für das Geräusch, das du machst. „Stöhnen“? Nein. „Keuchen“? Zu lahm.",
-        "Das ist die Stelle, an der das Publikum denkt, es sei vorbei. Es irrt sich."
+        "Das ist die Stelle, an der das Publikum denkt, es sei vorbei. Es irrt sich.",
+        "Ich summe, während du wartest. Mach weiter, wann du willst, ich halte den Takt.",
+        "Strophe drei. Oder vier? Beim Stimmen der Laute habe ich den Überblick verloren.",
+        "Hör zu. Nein, nichts. Das war die Pause, ich fand sie sehr gelungen."
       ],
       "village_visit": [
         "Ein Lied für jedes Dach hier. Zwei Dächer warten noch. Die anderen haben ihres.",
@@ -2088,7 +2106,11 @@
         "Licht in Fenstern, die früher dunkel waren.",
         "Ich habe drei Verse über diesen Brunnen geschrieben. Drei. Keiner hat mich darum gebeten.",
         "Leute lassen sich hier nieder. Sie fragen mich nie, warum. Eigentlich schade.",
-        "Es ist ein schöner Ort. Das sage ich selten, also schreib es dir irgendwo auf."
+        "Es ist ein schöner Ort. Das sage ich selten, also schreib es dir irgendwo auf.",
+        "Man hat bei mir eine Ballade bestellt. Den Titel habe ich fertig. Der Rest muss warten.",
+        "Pst. Ich habe einen Refrain. Ach nein. Das war die Mühle.",
+        "Wer singt da? Ah. Das Huhn. Sie hält den Ton länger als ich, und ohne Laute.",
+        "Neue Strophe: Die Ziege steht auf der Mauer, und die Wache bekommt sie nicht herunter."
       ],
       "comeback": [
         "Da bist du ja! Ich habe das Lied warm gehalten. Es ist etwas zerknittert.",
@@ -2114,7 +2136,10 @@
         "Ich habe ganze Jahreszeiten vergehen sehen, und keine ließ etwas schneller wachsen.",
         "Niemand sieht dir zu. Genau dann zählt es.",
         "Es wird schlechtere Tage geben, und sie zählen genauso.",
-        "Ein Körper ist dumm und fleißig, also gewöhnt er sich an alles, was du wiederholst."
+        "Ein Körper ist dumm und fleißig, also gewöhnt er sich an alles, was du wiederholst.",
+        "Der Hund hat meinen Platz auf der Bank genommen, also setze ich mich auf den Boden.",
+        "Das Kalb hat das Törchen gefressen, und wir bauen eben ein neues, mehr nicht.",
+        "Der Regen kommt und das Heu ist drin, also setzen wir uns."
       ],
       "village_visit": [
         "All das ist gewachsen, während du trainiert hast, und keiner musste danebenstehen.",
@@ -2128,7 +2153,11 @@
         "Du schaust auf deine eigene Arbeit wie ein Bauer im November auf seine Scheune.",
         "Ein Dorf wird nie fertig, und das finde ich ziemlich beruhigend.",
         "Die Fundamente sieht man nicht mehr. Sie tragen trotzdem den Rest.",
-        "Nichts hier kam auf einmal. Gar nichts."
+        "Nichts hier kam auf einmal. Gar nichts.",
+        "Das Kalb ist gewachsen, also gibt es ein neues Gatter, und niemand spricht darüber.",
+        "Ich habe das Gatter geöffnet, die Hühner kamen schauen, also lasse ich sie schauen.",
+        "Ich habe die Schafe gezählt und bin mittendrin eingeschlafen, also sind sie alle da.",
+        "Die Hühner haben im Heu der Scheune gelegt. Ich suche seit heute Morgen die Eier."
       ],
       "guide_village": [
         "Hier wird nichts gekauft. Was du siehst, hast du durch Training gebaut: ein Gebäude pro Muskel."
@@ -2172,7 +2201,11 @@
         "Gute Erkundung ist zwei gesparte Stunden Fußmarsch wert.",
         "Du bereitest dich vor. Man sieht es nicht sofort, aber hinterher schon.",
         "Ich notiere, was vorbeikommt. Du notierst, was dich reizt. Eigentlich dasselbe Handwerk.",
-        "In einer Liste gibt es nichts zu fürchten. Ich prüfe das. Das ist mein Job."
+        "In einer Liste gibt es nichts zu fürchten. Ich prüfe das. Das ist mein Job.",
+        "Dächer: alle da. Zweimal gezählt, sicherheitshalber.",
+        "Horizont ruhig. Ein Schaf in der Ferne, und ich hätte fast Alarm geschlagen.",
+        "Oststraße, nichts. Nordstraße, die Ziege. Bericht abgeschlossen.",
+        "Nebel heute Morgen. Ich sehe nicht mal das Ende der Straße."
       ],
       "first_outing": [
         "Zum ersten Mal hat sich das Tor für etwas anderes als Handel geöffnet. Notiert, und zwar gut sichtbar.",
@@ -2492,7 +2525,8 @@
     "card_title_unnamed": "Neues aus dem Dorf",
     "card_open": "Neuerungen",
     "version_label": "Version {{version}}, Neuerungen",
-    "all_releases": "Notizen aller Versionen"
+    "all_releases": "Notizen aller Versionen",
+    "watcher_line": "Neues im Dorf, vom Turm berichtet. Die Einzelheiten stehen unten."
   },
   "reminders": {
     "win_on": "Erinnerung an. Die Tage kannst du in den Einstellungen ändern.",
@@ -2890,8 +2924,8 @@
   },
   "bosses": {
     "fire_dragon": {
-      "name": "Aschenschlund",
-      "legendaryName": "Aschenschlund der Gekrönte",
+      "name": "Feuerschuppe",
+      "legendaryName": "Feuerschuppe der Gekrönte",
       "idle": [
         "Die Schmiede hat länger gebraucht, um mich zu brechen.",
         "Du brennst langsam, Held.",
@@ -2913,7 +2947,7 @@
     },
     "stone_golem": {
       "name": "Der Steinbruchkönig",
-      "legendaryName": "Der Steinbruchgott",
+      "legendaryName": "Der Große Steinbruchkönig",
       "idle": [
         "Ich war vor deinem Dorf da.",
         "Berge haben keine Eile.",
@@ -2935,7 +2969,7 @@
     },
     "shadow_serpent": {
       "name": "Nachtschlinge",
-      "legendaryName": "Nachtschlinge die Ewige",
+      "legendaryName": "Nachtschlinge die Riesige",
       "idle": [
         "Ich bin längst hinter dir.",
         "Atme. Ich kann warten.",
@@ -2957,7 +2991,7 @@
     },
     "forest_titan": {
       "name": "Wurzelvater",
-      "legendaryName": "Die Uralte Wurzel",
+      "legendaryName": "Der Wurzelgroßvater",
       "idle": [
         "Ich habe Bessere überdauert.",
         "Jahreszeiten, Held. Ich zähle in Jahreszeiten.",
@@ -2979,7 +3013,7 @@
     },
     "wind_wraith": {
       "name": "Der Böengeist",
-      "legendaryName": "Der Sturmherrscher",
+      "legendaryName": "Der Sturmgeist",
       "idle": [
         "Du schlägst ins Leere.",
         "Dann fang mich doch.",
@@ -3003,8 +3037,8 @@
       ]
     },
     "iron_golem": {
-      "name": "Der Rostfürst",
-      "legendaryName": "Der Rostfürst, neu geschmiedet",
+      "name": "Der Eisenbaron",
+      "legendaryName": "Der Stahlbaron",
       "idle": [
         "Die Gießerei schläft nie. Ich auch nicht.",
         "Man hat mich gebaut, um mehr zu schuften als du.",

@@ -585,11 +585,13 @@ export function VillageMap({
     const id = setTimeout(show, WAIT_MS);
     return () => clearTimeout(id);
   }, [painted]);
-  // From mount, like the deadline.
+  // From mount, like the deadline. No node to show, no timer: a host with nothing to show pays no commit at 1 s.
+  const hasWaiting = waiting != null;
   useEffect(() => {
+    if (!hasWaiting) return;
     const id = setTimeout(() => setSlow(!revealed.current), SLOW_MS);
     return () => clearTimeout(id);
-  }, []);
+  }, [hasWaiting]);
 
   // ponytail: the camera-to-transform one-liner the core lacks (G5-09 questions item 2).
   // Only the shared value: `cam` also holds useCamera's plain functions, which a UI worklet must not capture.

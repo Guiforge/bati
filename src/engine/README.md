@@ -2,7 +2,7 @@
 
 The isometric village of the Village tab: pure data in, a scene and a wave plan out, drawn by a thin
 React Native layer. It changes on its own rhythm, apart from app releases, so it is kept close to a
-library: its own folders, its own import rules, its own test run. Spec: `docs/architecture/engine/SPEC.md`.
+library: its own folders, its own import rules, its own test run. Spec: `docs/architecture/engine/SPEC.md`. Guardian painting recipe: `docs/architecture/engine/guardian-recipe.md`.
 
 ## The five folders
 

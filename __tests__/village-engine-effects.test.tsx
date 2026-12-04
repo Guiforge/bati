@@ -78,7 +78,8 @@ describe("level 12 at night", () => {
       expect(seated.has(c.id)).toBe(true);
       const [host] = hostsWithId(c.id);
       assert(host);
-      expect(host.children?.length).toBe(c.points?.length);
+      // a light written as an effect (8db8e51e0's light.hearth) has no points: one glow at its own spot
+      expect(host.children?.length).toBe(c.points?.length ?? 1);
     }
   }, 30_000);
 
@@ -108,7 +109,9 @@ describe("reduced motion", () => {
     await mount(12, "night", true);
     const ids = treeHosts()
       .map((h) => String(h.props.testID ?? ""))
-      .filter((id) => /\/fx_(sign_|lights_)/.test(id) && !/\/\d+$/.test(id));
+      .filter((id) => /\/fx_(sign_|lights_)/.test(id) && !/\/\d+$/.test(id))
+      // f07ce6ad6: windows hold still as plain Views (StillLights), no animated style to compare
+      .filter((id) => hostsWithId(id)[0]?.props.jestAnimatedStyle !== undefined);
     expect(ids.length).toBeGreaterThan(10);
     const before = ids.map(styleOf);
     await act(() => {

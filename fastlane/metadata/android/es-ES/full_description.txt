@@ -1,4 +1,4 @@
-Entrena como un héroe, construye como un rey.
+Cada sesión construye tu aldea.
 
 Bati convierte el entrenamiento de fuerza en un RPG de fantasía oscura. Un entrenamiento es una misión. Las repeticiones se convierten en daño contra un jefe. Los músculos que de verdad trabajas levantan los edificios de una aldea que crece a partir de lo que has levantado, no de lo que has comprado.
 
@@ -8,13 +8,14 @@ Manda la lógica del entrenamiento y el juego la amplifica. Nada decorativo se i
 LO QUE ENCONTRARÁS
 • Misiones: sesiones guiadas con objetivos que se adaptan a tu nivel
 • Aventuras: campañas de varias sesiones, con una historia entre etapas
-• Combates contra jefes: las repeticiones son daño, y las debilidades y los golpes críticos dan sentido a los números
+• Combates contra jefes: las repeticiones son daño
 • Salidas: camina, corre o pedalea, y la distancia recorrida hace crecer el camino que sale de la aldea
-• Una aldea: los edificios suben con el volumen que de verdad has registrado
-• Juramentos: elige un objetivo y deja que la app te ayude a cumplirlo
+• Una aldea: mapa isométrico, los edificios suben con el volumen que de verdad has registrado, con un momento en cada nueva etapa
+• Un guardián: tras unas sesiones, se une a tu aldea
+• Juramentos: un objetivo que eliges, congelado durante tus pausas
 • Recordatorios: los días que eliges, programados en el teléfono, sin servidor
 • Copias de seguridad: como archivo, o automáticas en una carpeta que elijas, cifradas si lo pides
-• Sincronización: un solo héroe en varios móviles
+• Sincronización: una sola aldea en varios móviles
 • Health Connect, desactivado por defecto: sesiones y salidas con su distancia, el recorrido GPS solo si lo pides, Bati no lee nada
 • Seis idiomas: español, inglés, francés, alemán, ruso, chino
 • Un diario: historial, récords, tu llama, equilibrio muscular
@@ -27,7 +28,7 @@ Tres funciones usan la red, cada una tras su propio interruptor en Ajustes, y la
 • Buscar actualizaciones. Una vez al día, la app pregunta a api.github.com si hay una versión más nueva. No se envía ningún identificador ni se descarga nada.
 • Sincronización entre dispositivos. Tu historial, cifrado en el móvil (AES-256-GCM), va a un servidor WebDAV o Nextcloud que tú eliges, que no puede leerlo. O a una carpeta que Syncthing mantiene al día, y entonces Bati no hace ninguna petición.
 
-Con las tres desactivadas, la app no hace ninguna petición de red. Solo dos archivos del código pueden hacer una desde JavaScript, y una regla de lint rechaza cualquier otra antes de publicarse.
+Con las tres desactivadas, la app no hace ninguna petición de red. Solo dos archivos del código pueden hacer una desde JavaScript.
 
 La ubicación solo se lee durante una salida, mediante un módulo GPS propio sobre el servicio de ubicación de Android. Sin servicios de Google Play, sin SDK de terceros.
 

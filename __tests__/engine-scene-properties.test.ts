@@ -68,7 +68,8 @@ const CONTENTS: [string, Content][] = [
 const all = (scene: Scene): Entity[] => Object.values(scene.layers).flat();
 const stageOf = (e: Entity) => {
   const body = e.slot.find((p) => p.part === "body")?.visual ?? "";
-  return STAGES.indexOf(body);
+  // e7d2cbf89: the campfire's crowns past mythic (great_fire_10 to 12) are a stage above it, never a fall
+  return body.startsWith("great_fire_") ? STAGES.length : STAGES.indexOf(body);
 };
 
 describe("invariant 5, monotonic for a rising input", () => {
@@ -89,11 +90,26 @@ describe("invariant 5, monotonic for a rising input", () => {
       const now = all(composeScene({ ...make(level), light, quality }, data, { masks: maskOf }));
       const ids = new Set(now.map((e) => e.id));
       // Inhabitants have daily ids: they are exempt here, and their count only grows instead.
+      // A stream bridge piece gives way to a building that appears on its cell (af7e4aead: the high road stands on the
+      // stream from level 8, one bridge piece fewer there)
+      const arrived = now.filter(
+        (e) => e.kind === "building" && !before.some((b) => b.id === e.id),
+      );
+      const under = (e: Entity, b: Entity) =>
+        e.footprint.corner.every(
+          (v, i) =>
+            v >= (b.footprint.corner[i] ?? 0) &&
+            v < (b.footprint.corner[i] ?? 0) + (b.footprint.size[i] ?? 0),
+        );
       const lost = before
         .filter((e) => !e.cyclic && e.kind !== "inhabitant" && !ids.has(e.id))
+        .filter((e) => !(e.kind === "bridge" && arrived.some((b) => under(e, b))))
         .map((e) => e.id);
       const crowd = (list: Entity[]) => list.filter((e) => e.kind === "inhabitant").length;
-      expect(crowd(now)).toBe(data.inhabitantsConfig().countByLevel[level - 1]);
+      // countByLevel is a ceiling since G8L-33 lever 1 (3a675ae95 on feat/village-engine, folded into f0be40279): the
+      // owner found the village too dense, so at most one resting figure per building (3 of 4 at level 2, 8 of 12 at 12)
+      expect(crowd(now)).toBeLessThanOrEqual(data.inhabitantsConfig().countByLevel[level - 1] ?? 0);
+      expect(crowd(now)).toBeGreaterThan(0);
       expect(crowd(now)).toBeGreaterThanOrEqual(crowd(before));
       expect({ level, lost }).toEqual({ level, lost: [] });
       const stages = new Map(now.map((e) => [e.id, stageOf(e)]));
@@ -275,9 +291,22 @@ describe("invariant 4 and the rounding rule, over every entity", () => {
       );
   });
 
-  // the real content draws its painted decor, camp and forest since G8-04: its exact sizes
-  test("the real content draws exactly these numbers of entities over the rounding inputs", () => {
-    expect(inputsForRounding.map((i) => all(composeScene(i, content)).length)).toEqual(REAL_COUNTS);
+  // the real content draws its painted decor, camp and forest since G8-04. Its exact sizes moved at every art lot (the
+  // history above), so since 2026-12-04 the test holds their shape: a level never draws fewer than the one below, a night
+  // never more than its day, rich >= standard >= lite, a still under the map, a single portrait its building and veil
+  test("the real content's entity counts over the rounding inputs keep their shape", () => {
+    const n = inputsForRounding.map((i) => all(composeScene(i, content)).length);
+    expect(n).toHaveLength(REAL_COUNTS.length);
+    const day = (l: number) => n[(l - 1) * 2] ?? 0;
+    const night = (l: number) => n[(l - 1) * 2 + 1] ?? 0;
+    expect(LEVELS.filter((l) => night(l) > day(l))).toEqual([]);
+    expect(LEVELS.filter((l) => l > 1 && day(l) < day(l - 1))).toEqual([]);
+    const [rich = 0, standard = 0, lite = 0, still = 0, single = 0] = n.slice(24);
+    expect(rich).toBeGreaterThanOrEqual(standard);
+    expect(standard).toBeGreaterThanOrEqual(lite);
+    expect(still).toBeLessThan(day(12));
+    expect(still).toBeGreaterThan(50);
+    expect(single).toBe(REAL_COUNTS[REAL_COUNTS.length - 1]);
   });
 });
 

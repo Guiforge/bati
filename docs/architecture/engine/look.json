@@ -302,7 +302,7 @@
       "nearBlack": 0.009,
       "skirt": true,
       "valueRange": 0.3,
-      "warmAccent": 0.176
+      "warmAccent": 0.22
     }
   },
   "building:fountain": {

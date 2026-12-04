@@ -1,5 +1,5 @@
 {
-  "countByLevel": [3, 4, 5, 5, 6, 7, 8, 9, 10, 10, 11, 12],
+  "countByLevel": [3, 4, 5, 5, 6, 7, 8, 8, 8, 8, 8, 8],
   "groups": ["place:square", "place:gate", "anyBuilding"],
   "roles": ["smith", "farmer", "herbalist", "sage", "minstrel"],
   "tradeOfBuilding": {

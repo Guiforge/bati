@@ -23,8 +23,9 @@ const DRAWN = [
   // G8L-29: an animal never takes a cell whose feet a painting in front covers (veilOf 1 or 2). 10,6 is under the
   // forge's veil (the cat stood there hidden all wave), and every barn cell is covered at 12: -4,0 by the barn's veil
   // (that hen was hidden too), -4,-1 and -4,-2 on its top edge. No barn hen stands at 12 until the barn has a free cell.
-  // 2026-12-04: the hall's cat and the apprentice leave at 12 since the dropped resting figures move instead of
-  // vanishing (placements.ts relocate): two more buildings have a resident, which a trader and an animal keep off
+  // 2026-12-04: the apprentice leaves at 12 since the dropped resting figures move instead of vanishing (placements.ts
+  // relocate): another building has a resident, which a trader keeps off; the hall's cat stands at 10,4 (9,7 before)
+  "animal:cat_hall@10,4",
   "trader:acolyte",
   "trader:champion",
   "trader:farmer",

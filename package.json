@@ -86,7 +86,6 @@
   "name": "bati",
   "private": true,
   "scripts": {
-    "harness": "node tools/harness/run.mjs",
     "android": "expo run:android",
     "android:release": "cd android && BATI_CONTENT=dev ./gradlew :app:createBundleReleaseJsAndAssets --rerun installRelease -PbatiLocalId=.perf -PreactNativeArchitectures=arm64-v8a",
     "audit:shots": "bash scripts/audit-shots.sh",

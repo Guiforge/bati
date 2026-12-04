@@ -1,7 +1,0 @@
-import { sceneOf } from "@/tools/engine/scene-cmd";
-import { emittersOf } from "@/tools/engine/night-light";
-const n = Number(process.argv[2] ?? 12);
-const s = sceneOf({ n, light: "night", quality: "standard", day: 1, state: "max" });
-const objs = Object.values(s.layers).flat();
-for (const e of objs) if (["monument","campfire","fountain"].includes(e.configId)) console.log(e.configId, e.id, JSON.stringify(e.pose), JSON.stringify(e.footprint));
-for (const m of emittersOf(objs, n)) console.log(m.src, m.x.toFixed(0), m.y.toFixed(0), m.r, m.p.toFixed(2), m.fp ? "fp" : "");

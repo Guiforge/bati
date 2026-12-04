@@ -1,8 +1,0 @@
-// G8L-43: which world and painted-forest entities a level draws, with their pose and art (to find what sits under the scrim).
-//   npx tsx docs/architecture/engine/g8-look/tracks/g8l-43/layers.ts <level>
-import { sceneOf } from "@/tools/engine/scene-cmd";
-
-const scene = sceneOf({ n: Number(process.argv[2]), light: "day", quality: "standard", day: 1, state: "max" });
-for (const l of ["world", "paintedForest"] as const)
-  for (const e of scene.layers[l])
-    process.stdout.write(`${l} ${e.kind} ${e.id} ${JSON.stringify(e.pose)} ${e.slot.map((s) => s.visual).join(",")}\n`);

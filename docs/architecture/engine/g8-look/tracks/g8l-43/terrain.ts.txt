@@ -1,6 +1,0 @@
-// Terrain-only stills: run.ts copied with imports made absolute and the map's layers cut to land when TERRAIN=1 (see run-terrain.ts).
-import { run } from "./run-terrain";
-const [n, light, out] = process.argv.slice(2);
-process.env.TERRAIN = "1";
-const r = run(["png", "--level", n, "--light", light, "--view", "app", "--ui", "scrims", "--state", "max", "--out", out]);
-process.stdout.write(r.stdout + r.stderr);

@@ -1,7 +1,0 @@
-// G8L-04: the road pieces of levels 1, 6 and 12 as JSON, for inputs.py (run from the repo root with tsx).
-import { writeFileSync } from "node:fs";
-import { roadsAt } from "@/content/village/generated/roads";
-
-const out: Record<string, unknown> = {};
-for (const l of [1, 6, 12]) out[l] = Object.values(roadsAt(l));
-writeFileSync(process.argv[2] as string, JSON.stringify(out));

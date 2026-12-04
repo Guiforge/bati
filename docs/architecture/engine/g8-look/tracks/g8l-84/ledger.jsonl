@@ -1,5 +1,0 @@
-{"model": "gpt-image-2.6-sunburst", "size": "1024x1872", "quality": "high", "complexity": "low", "dollars": 0.0504, "out": "l_tourney_c0.png", "seconds": 21, "error": null}
-{"model": "gpt-image-2.6-sunburst", "size": "1536x976", "quality": "high", "complexity": "low", "dollars": 0.0519, "out": "s_market84_c0.png", "seconds": 21, "error": null}
-{"model": "gpt-image-2.6-sunburst", "size": "1536x1552", "quality": "high", "complexity": "low", "dollars": 0.089, "out": "gravel_c0.png", "seconds": 29, "error": null}
-{"model": "gpt-image-2.6-sunburst", "size": "1536x928", "quality": "high", "complexity": "low", "dollars": 0.0, "out": "l_heart_c0.png", "seconds": 1, "error": "HTTP 429 credit_balance_exhausted (unbilled; openai_loop logged its reservation)"}
-{"model": "gpt-image-2.6-sunburst", "size": "1536x928", "quality": "high", "complexity": "low", "dollars": 0.0, "out": "l_heart_c0.png", "seconds": 1, "error": "HTTP 429 credit_balance_exhausted (unbilled; openai_loop logged its reservation)"}

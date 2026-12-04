@@ -12,12 +12,7 @@
     "content/village/generated/index.app.ts",
     "tools/engine/bake-ground-worker.ts"
   ],
-  "project": [
-    "**/*.{ts,tsx}",
-    "!.design-sync/**",
-    "!scripts/atelier/web/**",
-    "!docs/architecture/engine/g8-look/tracks/**"
-  ],
+  "project": ["**/*.{ts,tsx}", "!.design-sync/**", "!scripts/atelier/web/**"],
   "ignoreDependencies": [
     "expo-dev-client",
     "expo-updates",

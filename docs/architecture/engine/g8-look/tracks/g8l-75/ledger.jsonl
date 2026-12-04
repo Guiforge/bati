@@ -1,5 +1,0 @@
-{"model": "gpt-image-2.6-sunburst", "size": "2880x1024", "quality": "high", "complexity": "medium", "dollars": 0.0581, "out": "keep_c0.png", "seconds": 27, "error": null}
-{"model": "gpt-image-2.6-sunburst", "size": "1728x1024", "quality": "high", "complexity": "medium", "dollars": 0.0646, "out": "mon_c0.png", "seconds": 24, "error": null}
-{"model": "gpt-image-2.6-sunburst", "size": "1728x1024", "quality": "high", "complexity": "medium", "dollars": 0.064, "out": "mon_c1.png", "seconds": 20, "error": null}
-{"model": "gpt-image-2.6-sunburst", "size": "2880x1024", "quality": "high", "complexity": "medium", "dollars": 0.0565, "out": "keep_c1.png", "seconds": 24, "error": null}
-{"model": "gpt-image-2.6-sunburst", "size": "1728x1024", "quality": "high", "complexity": "medium", "dollars": 0.0643, "out": "mon_c2.png", "seconds": 21, "error": null}

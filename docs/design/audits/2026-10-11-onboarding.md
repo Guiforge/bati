@@ -339,7 +339,7 @@ stored `advanced` is read as `regular`; nothing is migrated.
 
 **The rule**, written in `docs/gameplay/progression.md` and coded once:
 
-```
+```text
 difficulty a quest starts at =
      the level the hero picks on the quest screen for this start
   ?? the saved config of this quest
@@ -372,7 +372,6 @@ difficulty a quest starts at =
   target after entering by "Commencer", by "Plus tard" then Home, and by an adventure step, and
   the three must be equal. `golden-hero` may move: read the list before regenerating.
 
-
 ### P2. The answer is editable in Settings (B2)
 
 A row next to "Matériel", labelled **"Point de départ"** ("niveau" is the hero's XP level in the
@@ -381,7 +380,6 @@ onboarding. One line under it says what it changes: "Règle les quêtes proposé
 quêtes que tu n'as jamais faites." It never touches saved configs, history or records. The
 onboarding screen's title becomes "Tu en es où ?" and its sentence "Tu pourras changer dans les
 Réglages." `docs/product/glossary.md` gets the entry.
-
 
 ### P3. Every onboarding screen fits at 130 % (B1)
 
@@ -393,14 +391,12 @@ Réglages." `docs/product/glossary.md` gets the entry.
   tard") and, where there is one, the safety line and the countdown are visible without
   scrolling. One before/after capture per screen and per scale.
 
-
 ### P4. No keyboard on the way in (F1)
 
 The village name arrives prefilled with a name drawn from one list of about twenty, the same in
 every language (place names are not translated; no list exists today, it is written once). The
 button is live on arrival; tapping the field edits it as today; the name stays editable in
 Settings. No "another name" link.
-
 
 ### P5. Buttons say what they do (F2, F12)
 
@@ -428,8 +424,6 @@ get the shared `ScreenBackButton`; step 4 has none ("Plus tard" is its exit).
 - Test: for a beginner, the first step of `buildWarmup` is in `NO_IMPACT` for `sessionCount` 0
   to 5.
 
-
-
 ### P7. Plain words and a `tu` safety line (F7, F8)
 
 - The two choices are sentences a non-player understands (P1). No "Régulier", no "Confirmé".
@@ -445,7 +439,6 @@ Step 4 shows, on an ink plate in the empty band, the four movement names, the ro
 minutes of the quest **as loaded by P1's loader** (`quest.rounds`, `estimateQuestSeconds`, the
 function Home uses): no literal figure. The subtitle moves onto the plate. Held to P3's criterion.
 
-
 ### P9. Home the evening of a session (F5, inside P-05)
 
 When a session was done today and nothing else qualifies, the stage says "Fait pour aujourd'hui."
@@ -460,7 +453,6 @@ and "Ta prochaine séance : <quête>, <minutes>". No date, no "demain".
   "done today". With no quest to name (a hero who only
   does outings), the first sentence stands alone.
 - No notification is added. If the reminder reads this new state, it says the same thing.
-
 
 ### P10. The reminder offer lands where it points (F6)
 
@@ -484,8 +476,6 @@ offer is still spent by the tap.
   is not widened to `bati-`, which would take `bati-sync-out.batb`. `nameIsId` in
   `src/deviceSync.ts` is an identity check on sync files and is not touched.
 
-
-
 ### P12. One duration on the victory screen (F11, traced)
 
 Cause: `VictoryView` freezes the duration when it opens; `saveSession` recomputes it with its own
@@ -497,7 +487,6 @@ survive a kill on "C'était court", which loses the short session as before), an
 `recordedDurationSeconds()` and `saveSession` read that instant. Test:
 a session under 120 s, kept after a delay, has the same duration on the victory screen and in the
 journal.
-
 
 ### Not fixed here
 

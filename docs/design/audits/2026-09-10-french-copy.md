@@ -1,6 +1,6 @@
 # Audit de la copie française, 10 septembre 2026
 
-Suite de l'audit du 31 août ([`docs/product/writing.md`](docs/product/writing.md)). Celui-là avait
+Suite de l'audit du 31 août ([`docs/product/writing.md`](../../product/writing.md)). Celui-là avait
 nettoyé `locales/*.json` : villageois, tirets cadratins, apostrophes, vouvoiement. Il n'avait pas
 touché à la copie qui vit **dans la base de données**, et c'est là que se trouvait presque tout ce
 qui sonnait faux.
@@ -20,7 +20,7 @@ d'origine étaient traduites de l'anglais.** Les deux voix cohabitaient dans la 
 > Suspends-toi à une barre bras complètement tendus et épaules relâchées, puis tire jusqu'à ce que
 > le menton dépasse la barre. Reviens en suspension complète à chaque répétition : la suspension
 > fait partie du mouvement, pas de la pause. *(Tractions, réécrit par 0047)*
-
+>
 > Cette épreuve brise les faibles, forge des légendes des résilients. Prouve ta volonté de fer.
 > *(Défi du Gantelet de Fer, 0006, jamais relu)*
 
@@ -69,10 +69,10 @@ Six bugs, le reste des calques. Les plus nets :
 
 ### Deux cliquets
 
-- **[`__tests__/seed-copy-shape.test.ts`](__tests__/seed-copy-shape.test.ts)** applique le plafond
+- **[`__tests__/seed-copy-shape.test.ts`](../../../__tests__/seed-copy-shape.test.ts)** applique le plafond
   de 75 % des villageois aux trois pools de la base, dans les deux langues. Il échoue sur l'état
   d'avant (92 %) et sur celui du premier jet de cette migration (86 % et 100 %).
-- **[`__tests__/db-migrate.test.ts`](__tests__/db-migrate.test.ts)** vérifie que le `when` du
+- **[`__tests__/db-migrate.test.ts`](../../../__tests__/db-migrate.test.ts)** vérifie que le `when` du
   journal est strictement croissant. C'est le seul champ qui décide si une migration doit encore
   tourner, il est tapé à la main, et deux entrées au même `when` veulent dire que la seconde ne
   s'appliquera jamais sur un appareil qui a déjà la première. En silence, et seulement sur le
@@ -221,7 +221,7 @@ fautes, donc rien n'a été appliqué.
 
 ## Vérifications
 
-```
+```text
 36 UPDATE, chacun touche exactement 1 ligne
 522 chaînes en base : 0 tiret cadratin, 0 vouvoiement (accents compris), 0 apostrophe courbe
 forme, base       : narrations 92 % → 68 %, quêtes 62 % → 70 %, aventures 38 % → 63 %  (plafond 75 %)

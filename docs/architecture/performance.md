@@ -130,6 +130,7 @@ Generic guides push these; the stack already gives them, so skip:
   first subscribed to the whole store while Home subscribed to `status`, which flips twice a set.
   Both select the action alone now and read `useSessionStore.getState().status` at the tap. Kept as
   the pattern to avoid in new code, not as a debt to go and pay.
+
 - **Re-reading a whole screen on every focus.** A tab stays mounted, so `useFocusEffect` runs on
   every return. Home ran 51 queries each time whether anything had changed or not. Its blocks go
   through [`useReloadOnChange`](../../hooks/useReloadOnChange.ts) now, which re-reads only when
@@ -137,12 +138,15 @@ Generic guides push these; the stack already gives them, so skip:
   covers every write without a list of tables to keep in step, and relies on reads never writing,
   which `__tests__/db-change-version.test.ts` holds for Home. The Journal does the same with its
   own narrower `getJournalVersion`.
+
 - **`ScrollView` + `.map()` for unbounded lists.** Fine for a handful of fixed items (e.g.
   a settings screen); wrong for anything that grows with user data (history, exercises) —
   use `@legendapp/list` instead, as the quest/adventure galleries already do.
+
 - **`Image` from `react-native` instead of `expo-image`.** No disk cache on Android,
   synchronous decode on the UI thread, causes flicker. Not present in this codebase today —
   keep new image usage on `expo-image`.
+
 - **A big image in a small slot.** An image's memory cost is its *source* resolution, not the
   size it renders at: a 1280² WebP decodes to ~6.5 MB of bitmap whether it fills the screen or a
   56px tile. The exercise picker sheet showed ten of them at once and janked every single frame
@@ -159,12 +163,14 @@ Generic guides push these; the stack already gives them, so skip:
   with 22%/200dp: the exclusion outlived the number it was reasoning about. At 480x640 they cost
   a third of that and 2.6 MB less APK. **When art is excluded from a downscale, the exclusion
   cites a number — go and check that number is still the one the code uses.**
+
 - **An infinite animation that ignores focus.** Tabs stay mounted, so a `withRepeat(..., -1)`
   started on one tab keeps running under every other screen. The village embers did: after one
   visit to the Village, the Quests list scrolled at 30 ms a frame instead of 16, with the UI
   thread at 70 % on a screen drawing nothing. A looping ambient animation reads `useIsFocused()`
   and stops when it is false: `FlameFlicker` cancels its loop, `VillageEmbers` unmounts (which
   cancels too). `__tests__/ambient-animations-focus.test.tsx` holds both.
+
 - **An ambient animation with no end, even on the screen you are looking at.** Focus was only
   half of it. While the screen *is* up, an endless loop never lets the window go idle, and idle
   is not a performance nicety: `uiautomator dump` waits for it, so Maestro, TalkBack and every
@@ -204,6 +210,7 @@ Generic guides push these; the stack already gives them, so skip:
   `__tests__/ambient-animations-focus.test.tsx` holds the flag and the prop list of both ambient
   worklets. The flag's documented cost is touch detection on a *pressable* that sits inside an
   animated transform; nothing here does (the painting's press is on its unmoving parent).
+
 - **Tamagui's `Progress` under a clock.** The bar under the rest, the timed set and the warm-up
   movement was a `Progress`, and on the Fairphone it held the JS thread at 33 to 42 % of a core
   and drew ~40 frames a second for as long as any of those screens was up, against 0 % on a set
@@ -226,6 +233,7 @@ Generic guides push these; the stack already gives them, so skip:
   whole rest, measured the same 6 %: what is left is the tick's own frame (a 112px numeral
   relaid out once a second), not the view around it. `__tests__/timer-bar.test.tsx` fails if
   `Progress` is imported anywhere again, or if the bar grows an animation.
+
 - **Measuring a scroll on a screen that does not scroll.** On a Fairphone 6 (release build, empty
   hero) "Home scrolls at 29 ms a frame, Quests at 19". Home fits its viewport, so the swipe scrolled
   nothing: the up swipe started on the scene, Tamagui fired its `onPress` on release, and the
@@ -236,17 +244,21 @@ Generic guides push these; the stack already gives them, so skip:
   `__tests__/home-drag-cancels-press.test.tsx`); another non-scrolling screen with big pressables
   needs the same, or the handler moves to the root layout. Before trusting a scroll number, check
   the screen moved.
+
 - **Reading `Janky frames (legacy)` and the p50 as what the hero sees.** Both count any frame over
   16 ms from its intended vsync, which on a phone with buffer stuffing includes waiting behind the
   previous frame. The same Adventures swipes read p50 30, 17 and 28 ms over three passes, with
   `Janky frames` (the deadline-based count) at 1.4, 0.8 and 1.4 %, under the Quests witness's
   2.0-2.1 %. Compare `Janky frames` and `Number Frame deadline missed` first; a legacy p50 that
   moves without them is pipeline state, not content.
+
 - **`flat` on a `Card` is an iOS saving.** Tamagui passes `shadowRadius`/`shadowOpacity` through to
   React Native, which draws them on iOS only; Android draws a shadow from `elevation`, which `Card`
   never sets. Keep list cards `flat`, but a slow Android scroll is not a shadow.
+
 - **Reanimated worklets closing over large objects.** Capture the one property you need,
   not the whole record — shipping a big closure to the UI thread costs a serialization pass.
+
 - **Context for fast-changing state.** Not used for app state here (Zustand owns it) — if
   a new `React.Context` is ever added for something that updates often (a timer, a scroll
   position), every consumer re-renders on each tick; prefer a store selector instead.

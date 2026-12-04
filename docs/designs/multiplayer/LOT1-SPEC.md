@@ -82,7 +82,6 @@ l'autre peut vivre jusqu'à 14 h derrière. Une enveloppe écrite son dimanche s
   de cette copie, décompte compris, comme pour tout le journal. Il compte les semaines notées tombées, toutes paires confondues.
 - **S12.** Le compte de l'autre peut baisser : sa dernière enveloppe est son état complet et gagne, même avec moins de
   jours (une séance supprimée chez lui). Un boss tombé, lui, ne recule jamais (S2). Tranché le 06/11.
-
 - **S10.** Une pause doit pouvoir partir sans séance. Quand une pause a touché la semaine en cours et que je n'ai rien
   envoyé depuis, la carte le dit (« Ta pause n'est pas encore partie. Envoie-la pour que le boss attende. ») et
   « Envoyer mes coups » marche à zéro coup : l'enveloppe part avec le bit `paused`. Sans cela, l'autre verrait le boss

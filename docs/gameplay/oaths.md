@@ -98,7 +98,7 @@ A "custom oath" toggle reveals the original metric/target/exercise form for exac
 
 ## Surfaces
 
-1. **Home card** ([OathCard.tsx](../../components/home/OathCard.tsx)) — shows the sworn oath's
+1. **Home card** (`OathCard.tsx`, since replaced by [OathStrip.tsx](../../components/home/OathStrip.tsx)) — shows the sworn oath's
    progress, or a "swear an oath" CTA when none is set. It never hides: it is the only entry
    point to the feature from Home. The [coach](coach-planning.md)
    ([useSmartAction.ts](../../components/home/useSmartAction.ts)) is purely reactive — it picks

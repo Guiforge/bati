@@ -104,7 +104,7 @@ Boss Fights are **special quests** where your performance directly damages the B
 
 ### Damage Formula
 
-```
+```text
 Base Damage = Result Value (reps or seconds)
 Critical Hit = Result >= Target (+50% bonus)
 Muscle Modifier:
@@ -332,10 +332,12 @@ pretend otherwise.
   it sits outside the length budget: a short quest shortens some other phase before it drops
   this one. That is §8.6.4, a safety rule rather than a preference — connective tissue adapts
   more slowly than muscle, and wrist/elbow overuse is the classic failure mode of hand-balancing.
+
 - **Cool-down: not built, on purpose.** Van Hooren & Peake 2018 find active cool-downs
   "largely ineffective" for soreness, recovery markers, range of motion, and they "do not
   appear to prevent injuries". Bati has no cool-down and should not grow one — the honest
   version would be an optional comfort ritual, sold as nothing more.
+
 - **Order**: compound / technical / skill movements first, while the nervous system is fresh;
   isolation and high-rep work last. Skill practice belongs at the *start*, never after
   fatiguing work — a shaky rep rehearses bad technique.

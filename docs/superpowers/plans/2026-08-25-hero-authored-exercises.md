@@ -51,17 +51,21 @@
 
 Ships alone. No schema change. Answers half the user's message.
 
-### Task 1: `useSessionInstructions` + the paused overlay shows the movement
+## Task 1: `useSessionInstructions` + the paused overlay shows the movement
 
 **Files:**
+
 - Create: `hooks/useSessionInstructions.ts`
 - Modify: `components/session/PausedOverlay.tsx`
 - Modify: `locales/en.json`, `locales/fr.json`
 - Test: `__tests__/paused-overlay.test.tsx` (new)
 
 **Interfaces:**
+
 - Consumes: `useSessionStore` (`stores/session.ts`) fields `status`, `prePauseStatus`, `quest`, `currentExerciseIndex`, `warmupSequence`, `warmupIndex`; `listExercises()` from `db/exercises`; `useSettingsStore(s => s.language)`.
+
 - Produces:
+
   ```ts
   export type SessionInstruction = {
     imagePath: string;
@@ -77,7 +81,6 @@ Ships alone. No schema change. Answers half the user's message.
 - During **rest**, `currentExerciseIndex` already points at the *next* exercise — `completeExercise` advances it before switching to `resting`, so the UI can say "Up Next". That means running and resting can share one branch, and during a rest the overlay usefully shows what is coming.
 - During **warm-up**, `warmupSequence[warmupIndex].exerciseName` is an `enName` that has to be looked up in the catalogue. `WarmupView` does that today with `listExercises()`; the hook takes over so there is only one copy.
 - `Quest.exercises[i].exercise` is a full `Exercise` (see `db/quests.ts`), so the running branch needs no query at all.
-
 - [ ] **Step 1: Write the failing test**
 
 Create `__tests__/paused-overlay.test.tsx`:
@@ -297,13 +300,15 @@ created — art, name and the full description, with the clock stopped."
 
 ---
 
-### Task 2: the warm-up stops truncating, and resolves seed rows only
+## Task 2: the warm-up stops truncating, and resolves seed rows only
 
 **Files:**
+
 - Modify: `components/session/WarmupView.tsx:70-135`
 - Test: `__tests__/warmup-view.test.tsx` (new)
 
 **Interfaces:**
+
 - Consumes: `useSessionInstructions()` from Task 1.
 - Produces: nothing new.
 
@@ -444,9 +449,10 @@ least of it."
 
 No feature attached. Worth shipping on its own: the bomb is already armed for anyone who ever gets a hero row, and this is what makes Phase 2 safe to write.
 
-### Task 3: partial unique indexes and `retiredAt`
+## Task 3: partial unique indexes and `retiredAt`
 
 **Files:**
+
 - Modify: `db/schema.ts:72-114`
 - Create: `drizzle/0035_hero_exercises.sql`
 - Modify: `drizzle/meta/_journal.json`, `drizzle/migrations.js`
@@ -454,11 +460,14 @@ No feature attached. Worth shipping on its own: the bomb is already armed for an
 - Test: `__tests__/db-exercises-partition.test.ts` (new)
 
 **Interfaces:**
+
 - Produces:
+
   ```ts
   // db/exercises.ts
   export type Exercise = { /* …existing fields… */ retiredAt: Date | null };
   ```
+
   Adding the field to the type is deliberate: `fetchExercises` and `getExerciseById` both build
   `Exercise` object literals, so the compiler lists every construction site that has to carry it.
 
@@ -652,12 +661,14 @@ indexes, one per creator, and the two populations stop being able to collide."
 
 ---
 
-### Task 4: the ratchet that keeps migrations off hero rows
+## Task 4: the ratchet that keeps migrations off hero rows
 
 **Files:**
+
 - Create: `__tests__/seed-migration-guard.test.ts`
 
 **Interfaces:**
+
 - Consumes: nothing. Reads `drizzle/*.sql` from disk, like `__tests__/fdroid-scanignore.test.ts`
   and `__tests__/changelog.test.ts` already do.
 - Produces: nothing. It is a gate.
@@ -781,15 +792,18 @@ from 0035 on that statement can find a row the hero wrote."
 
 ---
 
-### Task 5: name lookups resolve seed rows only
+## Task 5: name lookups resolve seed rows only
 
 **Files:**
+
 - Modify: `db/exercises.ts`
 - Modify: `components/session/WarmupView.tsx`, `hooks/useSessionInstructions.ts`
 - Test: `__tests__/db-exercises-partition.test.ts` (extend)
 
 **Interfaces:**
+
 - Produces:
+
   ```ts
   export const ADMIN_CREATOR = "Admin";
   export const USER_EXERCISE_CREATOR = "hero";
@@ -872,9 +886,11 @@ In `components/session/WarmupView.tsx`, replace the three bare lookups:
 ```tsx
 const found = catalogue.find((e) => e.enName === enName);
 ```
+
 ```tsx
 const exercise = catalogue.find((e) => e.enName === step.exerciseName);
 ```
+
 ```tsx
 const nextExercise = nextStep ? catalogue.find((e) => e.enName === nextStep.exerciseName) : undefined;
 ```
@@ -909,15 +925,19 @@ a name, that lookup needed an owner."
 
 # Phase 2 — Authoring
 
-### Task 6: the writers
+## Task 6: the writers
 
 **Files:**
+
 - Modify: `db/exercises.ts`
 - Test: `__tests__/db-exercises-authoring.test.ts` (new)
 
 **Interfaces:**
+
 - Consumes: `ADMIN_CREATOR`, `USER_EXERCISE_CREATOR`, `Exercise` (Task 5).
+
 - Produces:
+
   ```ts
   export type UserExerciseDraft = {
     /** One name for both locales — the row is bilingual, the hero is not. */
@@ -954,7 +974,6 @@ a name, that lookup needed an owner."
   `pickableExercises()` is for.
 - `createQuestTemplate` in `db/quests.ts` is the model for `.returning({ id })` plus a
   select-by-name fallback. Copy that shape.
-
 - [ ] **Step 1: Write the failing test**
 
 Create `__tests__/db-exercises-authoring.test.ts`:
@@ -1303,15 +1322,17 @@ records. Retire covers everything the hero has used; delete covers the typo."
 
 ---
 
-### Task 7: unclassified volume is counted out loud
+## Task 7: unclassified volume is counted out loud
 
 **Files:**
+
 - Modify: `db/muscleBalance.ts` (the `MuscleBalance` type and `computeMuscleBalance`)
 - Modify: `components/journal/MuscleBalanceCard.tsx`
 - Modify: `locales/en.json`, `locales/fr.json`
 - Test: `__tests__/db-muscleBalance.test.ts` (extend)
 
 **Interfaces:**
+
 - Consumes: `createUserExercise` (Task 6).
 - Produces: `MuscleBalance.unclassifiedResults: number`.
 
@@ -1450,15 +1471,17 @@ when it renders a zero."
 
 ---
 
-### Task 8: the editor screen
+## Task 8: the editor screen
 
 **Files:**
+
 - Create: `app/exercises/new.tsx`
 - Modify: `app/exercises/_layout.tsx`
 - Modify: `locales/en.json`, `locales/fr.json`
 - Test: `__tests__/exercise-editor.test.tsx` (new)
 
 **Interfaces:**
+
 - Consumes: `createUserExercise`, `updateUserExercise`, `DEFAULT_USER_EXERCISE_DRAFT`,
   `UserExerciseDraft`, `getExerciseById`, `isUserExercise` (Tasks 5–6).
 - Produces: route `/exercises/new`, optionally with `?id=<n>` to edit.
@@ -1941,9 +1964,10 @@ is counted nowhere."
 
 ---
 
-### Task 9: the catalogue shows, filters and manages hero movements
+## Task 9: the catalogue shows, filters and manages hero movements
 
 **Files:**
+
 - Modify: `constants/exerciseFilters.ts`
 - Modify: `app/exercises/index.tsx`
 - Modify: `app/exercises/[id].tsx`
@@ -1952,10 +1976,10 @@ is counted nowhere."
 - Test: `__tests__/exercise-filters.test.ts` (extend)
 
 **Interfaces:**
+
 - Consumes: `pickableExercises`, `isUserExercise`, `retireUserExercise`, `deleteUserExercise`,
   `getExerciseUsage` (Tasks 5–6).
 - Produces: `ExerciseFilters.mine: boolean` and `ExerciseFilters.retired: boolean`.
-
 - [ ] **Step 1: Write the failing test**
 
 Append to `__tests__/exercise-filters.test.ts`:
@@ -2196,9 +2220,10 @@ history — which is the whole difference between retiring and deleting."
 
 ---
 
-### Task 10: the content invariants keep meaning what they meant
+## Task 10: the content invariants keep meaning what they meant
 
 **Files:**
+
 - Modify: `__tests__/content-invariants.test.ts`
 
 **Interfaces:** none.
@@ -2256,14 +2281,16 @@ git commit -m "test: content invariants are about the catalogue we ship, not wha
 
 # Phase 3 — Art
 
-### Task 11: one resolver understands a URI
+## Task 11: one resolver understands a URI
 
 **Files:**
+
 - Modify: `constants/assetMap.ts:518-537`
 - Modify: `app/exercises/[id].tsx:29`
 - Test: `__tests__/assetMap.test.ts` (extend)
 
 **Interfaces:**
+
 - Produces: `getExerciseAsset(id: string)` and `getExerciseThumb(id: string)` return
   `{ uri: string }` for anything that looks like a URI, and the bundled `require()` otherwise.
 
@@ -2341,9 +2368,10 @@ git commit -m "refactor(assets): the exercise resolver understands a URI, so fiv
 
 ---
 
-### Task 12: pick an illustration, or a photo
+## Task 12: pick an illustration, or a photo
 
 **Files:**
+
 - Modify: `package.json` (add `expo-image-manipulator`)
 - Create: `components/exercises/ExerciseImagePicker.tsx`
 - Modify: `app/exercises/new.tsx`
@@ -2352,8 +2380,11 @@ git commit -m "refactor(assets): the exercise resolver understands a URI, so fiv
 - Test: `__tests__/exercise-image-picker.test.tsx` (new)
 
 **Interfaces:**
+
 - Consumes: `EXERCISE_THUMB_ASSETS` from `constants/assetMap.ts`, `UserExerciseDraft.imagePath`.
+
 - Produces:
+
   ```ts
   export function ExerciseImagePicker(props: {
     value: string;
@@ -2612,9 +2643,10 @@ couple of megabytes rather than fifty."
 
 ---
 
-### Task 13: the docs stop saying this was refused
+## Task 13: the docs stop saying this was refused
 
 **Files:**
+
 - Modify: `docs/planning/roadmap.md` (§ *Scanned and refused*)
 - Create: `docs/architecture/exercise-ownership.md`
 - Modify: `docs/architecture/README.md`, `docs/README.md`

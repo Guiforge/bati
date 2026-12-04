@@ -109,11 +109,13 @@ considered as approach C and set aside, not refuted.
 ## Approaches Considered
 
 ### Approach A: the floor alone (chosen)
+
 Chokepoint fix, dead tables deleted, three seed exercises, one screen, a leagues total in the
 journal. Effort S (human ~2 d / CC ~0.5 d). It answers all three of the questions this session
 started from; the road is what it defers, not the feature.
 
 ### Approach B: the floor plus the road
+
 A, plus leagues driving a `road` building through the existing `TIER_4_DRIVERS`. Effort M
 (human ~4 d / CC ~1 d). Chosen during the session, then **reversed after review**: the argument
 for it was that a leagues counter with no building would be a "control wired to nothing", which
@@ -122,6 +124,7 @@ consumed by the reader. The road's real cost is about half a day across eight pl
 floors would be guessed against league data that does not exist yet. It becomes v1.1.
 
 ### Approach C: the floor plus OpenTracks for distance
+
 A or B, with distance coming from OpenTracks over intent + content provider instead of the native
 module built on 2026-08-31. Deletes the Kotlin service, the battery tuning and the field test.
 Set aside: it depends on an app the hero must install separately, and it abandons the
@@ -133,7 +136,7 @@ and its manifest, so C would delete work not yet done rather than work already p
 
 **A — two currencies that cannot be exchanged, and the road deferred to v1.1.**
 
-```
+```text
   cardio rows                          strength / calisthenics / yoga rows
        │                                              │
        │ raw seconds (later: metres)                  │ repEquivalentSql
@@ -151,6 +154,7 @@ is also the whole economic fix: cardio never reaches `toRepEquivalent`, so no bo
 and no building threshold moves.
 
 ### The chokepoint, first and alone — and it is not one sentence
+
 `toRepEquivalent` and `repEquivalentSql` are the single point every aggregate routes through.
 They must return 0 for `cardio`. Three of the six call sites already have the style in scope
 (`village.ts:284`, `completed.ts:498`, `muscleBalance.ts:116,295` all join `exercises`).
@@ -175,6 +179,7 @@ needs handling explicitly or the default is unreachable and `tsc` stays quiet.
 This ships **before** any cardio row can exist.
 
 ### Leagues
+
 Their own query, deliberately not the style-volume one: `SUM(result_value)` over cardio rows.
 **Name the unit before writing it.** Summing raw seconds today and raw metres later into one
 column is precisely the unit-mixing bug `db/workUnits.ts` exists to fix, reintroduced one layer
@@ -211,6 +216,7 @@ that the list missed: the two `toHaveLength(20)` assertions, `docs/screens/villa
 locale key in each of `locales/en.json` and `locales/fr.json`.
 
 ### The road — v1.1, not v1
+
 A new building whose driver is `leagues`, using the `{ driver, floors }` shape that
 `TIER_4_DRIVERS` already has. Deferred so its floors can be chosen against real league totals
 rather than a guess. Until it lands, leagues are a number the journal shows and nothing gates. What it upgrades is reach, not output — the only village
@@ -223,6 +229,7 @@ the `BuildingDriver` union, the hardcoded driver chain at `village.ts:331-336`,
 and a leagues fetch threaded into `LevelInputs` and the `Promise.all` in `getVillageBuildings`.
 
 ### The entry: three quests, not an ad-hoc object
+
 **Revised in build, 2026-08-31.** This section imagined a synthetic quest assembled in memory.
 The mechanism was already on the shelf: `db/questConfig.ts` stores a target per slot that the
 hero edits before starting, persisted, which is exactly the "choose your duration" of D1. So the
@@ -239,6 +246,7 @@ What this defers: the stopwatch half of D1 — leaving with no target at all. A 
 carries one, and the clamp below is exactly why the untargeted case is its own piece of work.
 
 ### The door, landed 2026-09-01
+
 Three seeded quests made the outings *reachable*, and nobody reached them. Home's one
 suggestion comes from `useSmartAction`, whose two content rules follow the oath's exercise chain
 and the muscles the last thirty days went light on — and an expedition carries no muscles, on
@@ -275,6 +283,7 @@ reachable content, not a hypothetical: the editor's picker is `pickableExercises
 retired movements and nothing else, so a hero can put a walk in a quest next to anything.
 
 ### What a design review of the door found, 2026-09-01
+
 Seven things, none of them the band itself, all of them the generic quest screen worn by a quest
 that is one movement long.
 
@@ -306,6 +315,7 @@ the padding gutter, where only the scrim shows, the same tiles are at 12.98:1. *
 where the text is not.**
 
 ### The clamp, still owed by the stopwatch
+
 An ad-hoc, untargeted session: one round, one exercise, no target.
 
 **The clamp is the showstopper, found in review and verified.** `stores/session.ts:964` writes
@@ -366,6 +376,11 @@ without knowing how far — the RPG justification for "no objective", at the cos
   `leagues`-driven building. The stopwatch (leaving with no target at all) and the
   anti-task-killer screen are v2.1: the first needs the duration clamp solved, and the second
   needs a field report before it knows what to say.
+
+4. Distance: rides need it, and it arrives with the GPS work. The exhaustive switch must be in
+   place first (premise 7).
+5. The road's floors, in v1.1: league counts or something coarser, chosen against real totals
+   rather than invented. This deferral is the reason the road is not in v1.
 6. ~~`app/oath.tsx`'s custom form offers any non-retired exercise, so a hero can swear an
    `exercise_volume` oath on a cardio movement and sit at 0 forever once the chokepoint returns
    0. Either exclude cardio from that picker for volume metrics, or give leagues an oath metric
@@ -376,10 +391,6 @@ without knowing how far — the RPG justification for "no objective", at the cos
    walk tagged `legs` would show the balance card a leg trained in N sessions for a volume of
    nothing. With no muscle rows the same card says something true instead — those results come
    from an exercise with no muscles set, so they are not counted there.
-4. Distance: rides need it, and it arrives with the GPS work. The exhaustive switch must be in
-   place first (premise 7).
-5. The road's floors, in v1.1: league counts or something coarser, chosen against real totals
-   rather than invented. This deferral is the reason the road is not in v1.
 
 ## Success Criteria
 
@@ -412,6 +423,7 @@ tables, so no backup format changes.
 7. Then distance, which belongs to the GPS design, whose step 1 this was.
 
 ### After the audit, 2026-09-02
+
 A product audit of the shipped feature found six gaps. All six landed on `v2-gps`:
 
 1. **The goal is real.** The duration the hero set was ignored by the session. Now the expedition

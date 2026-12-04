@@ -32,4 +32,4 @@ filed for "Bati" and nothing here is legal advice.
 - **The contact, policy and update links**: the privacy policy, the support address and the
   version check point at this project and describe its behaviour, not yours.
 
-If you are unsure, write to **contact@getbati.app** before you publish.
+If you are unsure, write to **<contact@getbati.app>** before you publish.

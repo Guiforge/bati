@@ -3,12 +3,14 @@
 Written on 2026-11-07, before the code. Issue [#232](https://github.com/Guiforge/bati/issues/232).
 
 Guillaume's decisions of 07/11:
+
 - The database goes device to device.
 - It follows Syncthing.
 - It is private throughout: no Nostr profile, no signer.
 - The same Wi-Fi comes first; the internet route is Phase 2.
 
 After two persona audit rounds he also decided:
+
 - Nostr ships with Phase 2, not in v1.
 - Pairing has a text fallback for those who cannot scan.
 - A swap without a backup folder requires a copy saved elsewhere first.
@@ -36,10 +38,12 @@ network. The three network destinations the app has today stay three.
 | Conflict copy, never a silent overwrite | The `-kept-` copy and `mergePeer`, unchanged, plus a copy saved off the device before any swap |
 
 What Syncthing leaks by its own docs, and what we do instead:
+
 - **It puts the device ID in clear on the LAN.** Here the NSD name is an HMAC that rotates every hour.
 - **Its certificate is recognisable.** Here the CN is neutral, and the certificates are encrypted under TLS 1.3.
 
 Left out:
+
 - version vectors and index exchange, since there is one file and two peers;
 - the folder watcher;
 - block reuse between snapshots, and compression: a `.batb` is resealed with a fresh nonce, so nothing repeats or
@@ -55,8 +59,10 @@ Each rule has a number that a test reuses. The file is `__tests__/p2p-*.test.ts`
   - It is never a `pairs` row and never a companion.
   - It is never in a backup: it lives in SecureStore (`bati.p2p.link`), so a restore onto another device brings no
     link with it.
+
 - **L2.** At most one link in v1, stored as `{ v: 1, links: [link] }` so a later build can hold more without a new
   format. Pairing a third device replaces the link, after a confirmation that names the device being dropped.
+
 - **L3.** The pairing code carries:
   - the format version;
   - `expiresAt` (10 minutes);
@@ -67,6 +73,7 @@ Each rule has a number that a test reuses. The file is `__tests__/p2p-*.test.ts`
 
   B reads it from the camera, or from a code typed or pasted into a field inside the app under "Can't scan?".
   It is never read from a link or a shared image, exactly like the multiplayer kind 2.
+
 - **L4.** First connection:
   1. B pins A's device ID from the code before sending anything.
   2. A refuses any token that is expired, already used or unknown.
@@ -79,22 +86,28 @@ Each rule has a number that a test reuses. The file is `__tests__/p2p-*.test.ts`
      `HKDF-SHA256(rA ‖ rB, salt = idA ‖ idB, info = "bati/p2p/link/v1")`.
 
   Nothing in the code enters that secret, so someone who saw the code cannot name the NSD service.
+
 - **L4b.** B gets the vault the way a new device gets it today. B's first sync sees A's file as `locked` and asks
   for A's password or recovery words (`joinPeer`, `src/deviceSync.ts:70`). The key never travels in the channel.
+
 - **L5.** A token works once. After a successful pairing, or after 10 minutes, the same code fails with
   `codeExpired`.
+
 - **L6.** An unknown code version shows "Update Bati on the other device". An unknown route is skipped. A code with
   no route this build knows behaves like an unknown version.
+
 - **L7.** "Forget this device":
   - deletes the link and its pinned ID;
   - deletes its counter (`STORE_COUNTERS`) and its verdicts, through `forgetPeer`;
   - deletes the peer's received file.
 
   The lost-device copy says to change the password, since the other device still holds the vault key.
+
 - **L8.** The device key is a P-256 key in Android Keystore, non-exportable, created on the first pairing.
   - Its self-signed certificate is valid for 100 years. No date in it is ever checked: only its ID counts.
   - A reinstall loses the key, and the hero pairs again.
   - The screen says so when the other device presents an unknown ID (`unknownDevice`, §4).
+
 - **L9.** Pairing needs sync encryption on, as every sync account does (`prepareSyncAtLaunch`,
   `src/deviceSync.ts:401`). With it off, "My other device" goes through the same password step first, before any
   code is shown.
@@ -103,11 +116,13 @@ Each rule has a number that a test reuses. The file is `__tests__/p2p-*.test.ts`
 
 - **D1.** Discovery runs only while the sync sheet is open, on both devices. Nothing runs in the background, at
   launch, or after the sheet closes. The NSD registration and the listener are closed in the sheet's cleanup.
+
 - **D2.** NSD announces and browses `_bati._tcp`.
   - The instance name is the first 16 bytes, in hex, of `HMAC-SHA256(linkSecret, "bati/p2p/nsd" ‖ hour)`, where
     `hour = floor(unix / 3600)`.
   - Each side browses for the current hour and the hours on either side.
   - TXT records hold nothing.
+
 - **D3.** Connection order:
   1. the addresses where the peer was last reached (kept in the link);
   2. then NSD results, in arrival order.
@@ -122,6 +137,7 @@ Each rule has a number that a test reuses. The file is `__tests__/p2p-*.test.ts`
   through kept addresses only. Whoever learnt an address at pairing can reach the other on a Wi-Fi that drops mDNS
   (PLAN.md B19). The higher ID announces on NSD and publishes the offer. When two connections cross, both devices
   keep the one the lower ID started. Each side keeps where it reached the other, on the link's port, first next time.
+
 - **D4.** Each announcement carries a random instance id, drawn at each sheet opening. A known peer seen with a new
   instance id has restarted: the current connection is dropped and a new one is made.
 
@@ -171,6 +187,7 @@ Each rule has a number that a test reuses. The file is `__tests__/p2p-*.test.ts`
 - **S1.** `SyncAccount` gains `{ kind: "p2p" }` (one link, L2), and `remoteFor` gets its branch. v1 has one sync
   account at a time. Picking P2P replaces a WebDAV or folder account through the existing disconnect, and the
   reverse is also true.
+
 - **S2.** When `list()` returns:
   - It returns only once the peer's announcement has arrived and its file is received and verified, or the peer
     announced an empty outbox.
@@ -180,21 +197,26 @@ Each rule has a number that a test reuses. The file is `__tests__/p2p-*.test.ts`
   It returns two entries: the peer file and our own outbox.
   - Both have `modified: 0`, `etag` set to their SHA-256, and `size` set.
   - With `modified: 0` on both, `mustJoin` decides by name alone, identically on both devices.
+
 - **S2b.** A session runs `syncNow` once on connection, then once more on each side when a new file from the peer
   arrives while the sheet is open (at most 3 passes per session).
   - Each side's first pass judges the peer's old outbox, and its `write` sends the new one.
   - The second pass judges that new file.
 
   So one "Sync now" on both devices converges, and `holdBack` keeps exactly the meaning it has with a server.
+
 - **S3.** `read(name, destination)` copies the verified file from `p2p/in/`. The copy happens after
   `clearPeerScratch`, because `p2p/in/` is not in the scratch.
+
 - **S4.** `write(file, name)` replaces the outbox atomically.
   - If a peer is connected, it sends the file and returns the SHA-256 as the etag, but only once the peer has
     acknowledged it.
   - If no peer is connected, or the acknowledgement does not come within 60 s, it throws `peerGone`, and
     `STORE_UPLOADED` is not set.
+
 - **S5.** A name that is not the pinned peer's `bati-<installId>.batb` is refused at the announcement and never
   written. Neither the `-kept-` name nor a second installId ever comes from the peer.
+
 - **S6.** Before a swap, `keepThisDeviceOnServer` on P2P puts the `-kept-` copy where it lasts:
   - into the automatic backup folder when one is set;
   - otherwise the swap confirmation has one more step, "Save a copy of this device first" (Android "Save as").
@@ -209,11 +231,14 @@ Each rule has a number that a test reuses. The file is `__tests__/p2p-*.test.ts`
   - if any of this fails, the swap does not happen.
 
   `write` is never called with a `-kept-` name (S5).
+
 - **S7.** `syncNow` on a P2P account outside an open session returns `notNow` and does nothing. Launch sync
   (`prepareSyncAtLaunch`) skips P2P (D1): two launches within the same 30 s are too rare to keep a listener
   open for.
+
 - **S7b.** Nothing syncs on a device while a session, an outing or a timer runs on it: "Sync now"
   says "Finish your session first." The existing prompts already wait (`components/SyncPrompt.tsx:275`).
+
 - **S8.** The "Protect your hero" card counts a P2P sync in the last 7 days exactly like a device sync
   (data-safety.md). A P2P sync counts as successful only when the peer acknowledged our file (S4). `peerGone`
   and `interrupted` never count.
@@ -222,6 +247,7 @@ Each rule has a number that a test reuses. The file is `__tests__/p2p-*.test.ts`
 
 - **P1.** Nothing leaves the local network. The LAN sees only the hourly HMAC name, an address, a port and a TLS
   channel. The listener and the announcement exist only while the sheet is open.
+
 - **P2.** `privacy.md` gets a section, "Syncing two of your devices", in both languages:
   - EN: "When you sync two of your devices, they find each other on your Wi-Fi and talk directly, encrypted. Other
     devices on the same Wi-Fi can see that two devices are syncing, not who you are or what they send. Nothing goes
@@ -275,6 +301,7 @@ every integer here.
 | 9 | linked | random 32 (A to B, once the hero confirmed, L4) |
 
 Frozen vectors in `__tests__/fixtures/p2p/`:
+
 - `code-v1.json`: codes, their text form, and refused codes (expired, unknown version, unknown route, oversize name);
 - `names-v1.json`: the link secret from given `rA`/`rB`, and the NSD name over 3 hours;
 - `frames-v1.json`: each frame type, and the block list of a 300 KiB file.
@@ -328,6 +355,7 @@ view, which is the multiplayer `QrCode`.
 this device".
 
 **Each sync.**
+
 - Settings › Sync › "Sync now" opens the sheet: "Open Bati on {name} too. Sync starts by itself."
 - Connected: "Syncing with {name}. Keep both screens open." A progress line, "{x} of {y} MB", and "Cancel". Cancel
   closes the link, the `.part` is kept (T4) and nothing is written.
@@ -359,6 +387,7 @@ Open Bati on both to catch up." No red, no counter, and it does not come back on
 want it back." The only button is "Save a copy". The swap button appears only after the save has succeeded.
 
 **States Inès asked for.**
+
 - The sheet is one column.
 - At 130 % and 200 % on 360×640, and on a landscape tablet, the primary button stays visible without scrolling, and
   the QR shrinks to 60 % of the width before any text is cut.
@@ -437,6 +466,7 @@ All copy goes in `locales/*.json`, all six languages, under the rules of `docs/p
     IPv6 addresses, then the same TLS channel connects directly. No mailbox, no background job. A failure says
     `unreachable` and points to the same Wi-Fi or a hotspot. Tor or Wi-Fi Direct are decided on the D5 numbers.
     Situations, settings and tests: [PLAN.md](PLAN.md) §1 to §3, table C.
+
   - The audited draft for Nostr discovery, kept for that phase:
     - kind 21059, ephemeral;
     - a fresh secp256k1 key per event, Schnorr per BIP-340;

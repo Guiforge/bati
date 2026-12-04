@@ -27,7 +27,7 @@ l'économie numérique) les demande ainsi.
 - **Nom :** Guillaume Pouyat, personne physique (auteur du dépôt, voir le fichier `LICENSE`).
 - **Adresse postale :** [À COMPLÉTER : adresse]
 - **Téléphone :** [À COMPLÉTER : numéro de téléphone]
-- **Courriel :** contact@getbati.app
+- **Courriel :** <contact@getbati.app>
 - **Statut professionnel et numéro SIRET :** [À COMPLÉTER : SIRET, ou « non applicable » si Bati
   n'est pas exploité à titre professionnel]
 - **Directeur de la publication :** Guillaume Pouyat
@@ -39,7 +39,7 @@ Le site est une suite de pages statiques publiées par GitHub Pages.
 - **Société :** GitHub, Inc.
 - **Adresse :** [À COMPLÉTER : adresse de GitHub, Inc., à relever sur les conditions de service de
   GitHub à la date de mise à jour]
-- **Site :** https://github.com
+- **Site :** <https://github.com>
 
 ## Application
 
@@ -56,4 +56,4 @@ l'icône ne font pas partie de ces licences (voir `TRADEMARKS.md` dans le dépô
 
 ## Contact
 
-Pour toute question sur ces mentions, ou pour signaler un contenu : **contact@getbati.app**.
+Pour toute question sur ces mentions, ou pour signaler un contenu : **<contact@getbati.app>**.

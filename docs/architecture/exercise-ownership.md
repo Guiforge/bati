@@ -35,7 +35,7 @@ Seven migrations run bare `INSERT INTO exercises`, and [`db/migrate.ts`](../../d
 the whole journal inside one `BEGIN IMMEDIATE`. So a hero row named *Dead Bug* plus a later content
 migration seeding the official *Dead Bug* is:
 
-```
+```text
 UNIQUE constraint failed: exercises.enName
   -> ROLLBACK
   -> ensureMigrations() throws

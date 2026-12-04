@@ -83,10 +83,10 @@ const { GameIcon } = useGameIcon();
 
 ## 🚫 Anti-Patterns (Do Not Do This)
 
-1.  **No Light Theme logic**: Do not write `colorScheme === 'light' ? ... : ...`. Assume dark mode always.
-2.  **No inline styles**: Use Tamagui props (`p="$4"`, `bg="$bgDark"`).
-3.  **No hardcoded text**: Always use `t()`.
-4.  **No direct Icon imports**: Use `@/hooks/useGameIcon`.
+1. **No Light Theme logic**: Do not write `colorScheme === 'light' ? ... : ...`. Assume dark mode always.
+2. **No inline styles**: Use Tamagui props (`p="$4"`, `bg="$bgDark"`).
+3. **No hardcoded text**: Always use `t()`.
+4. **No direct Icon imports**: Use `@/hooks/useGameIcon`.
 
 ---
 

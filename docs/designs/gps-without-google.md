@@ -67,6 +67,7 @@ F-Droid React Native doc predates prebuild and Hermes.
 ## Approaches Considered
 
 ### Approach A: Local Expo module, JS writes points (chosen)
+
 `modules/bati-location`: Kotlin foreground service emits `Location` events to JS; JS filters
 and inserts into a `gps_points` table through Drizzle/expo-sqlite like every other write.
 Effort M (human ~7.5 d / CC ~1.9 d, the sum of Next Steps 4 and 6-8). Risk Med.
@@ -75,11 +76,13 @@ Con: points buffered in the service while Hermes is dead are lost until the rest
 relaunches the app; the trace gets a hole.
 
 ### Approach B: Local Expo module, Kotlin writes points
+
 Same service, opens the SQLite file natively. Survives JS death. Effort L (human ~8 d / CC ~2 d).
 Rejected for v1: two writers to one DB file, migrations mirrored in Kotlin SQL. Upgrade path if
 field tests show JS death is common.
 
 ### Approach C: `@react-native-community/geolocation` + 60-line Kotlin keep-alive shim
+
 Effort S. Rejected: last release September 2024, new-arch support unverified, and the
 permission ratchet would vouch for a dependency Bati does not control.
 
@@ -87,7 +90,7 @@ permission ratchet would vouch for a dependency Bati does not control.
 
 **A.** Smallest module that owns its whole loop, points stay on the existing write path.
 
-```
+```text
  GPS chip → LocationManager (GPS_PROVIDER, 1000 ms / 0 m)
               │ fix
               ▼
@@ -111,6 +114,7 @@ permission ratchet would vouch for a dependency Bati does not control.
 ```
 
 ### Native module (`modules/bati-location`, Android only)
+
 - `LocationManager.requestLocationUpdates(GPS_PROVIDER, 1000, 0f, listener)` — the GPSLogger
   call, without its AlarmManager duty cycle.
 - Foreground service: `startForeground(id, notification, FOREGROUND_SERVICE_TYPE_LOCATION)`,
@@ -147,17 +151,21 @@ permission ratchet would vouch for a dependency Bati does not control.
   Approach B upgrade.
 
 ### Filtering (JS, at read and at write)
+
 - Start gate: accuracy < 10 m sustained for 3 s (RunnerUp's mechanism minus its satellite
   check, which needs `GnssStatus` plumbing the gate does not earn).
+
 - Write raw points, reject only accuracy > 50 m and implausible speed per mode: > 8 m/s
   walking or running, > 25 m/s riding (28.8 km/h is routine on a bike downhill; 8 m/s would
   drop legitimate fixes and sink the 3 % distance criterion on the ridden T5 loop). These
   rejections are enforced in the service. Only the speed cap is passed via `start()`, because
   only it depends on how the hero is moving; the accuracy ceiling and the no-fix timeout are
   constants of the service itself (see the module section).
+
 - Monotonic guard (review 1A): JS keeps `lastT` per session and skips any fix with
   `t <= lastT` for storage (still counted for distance); `Location.getTime()` is the system
   clock on several ROMs, and an NTP step backwards must never be able to abort a batch.
+
 - Distance: paid in chords between auto-pause anchors, each at least `movingThresholdM` long,
   not as the sum of `distanceTo()` between consecutive fixes. At 1 Hz the receiver's scatter
   zig-zags across the true line and every zig is a metre nobody walked (up to a fifth on top,
@@ -165,8 +173,10 @@ permission ratchet would vouch for a dependency Bati does not control.
   2026-09-28, so outings banked before then were paid the sum. Every accepted fix is *stored*, raw and
   undecimated: the reducer is tuned against real traces, and a thinned trace cannot be re-read
   by a rule that changed after it was recorded.
+
 - Segment break on a jump > 200 m: the jump is excluded from distance and breaks the recap
   polyline; it does not touch the auto-pause state.
+
 - Auto-pause engages when the hero has not left their anchor for long enough, and lifts on the
   first accepted fix that clears it. The distance and the delay are one pace, and they live in
   `RULES` in [`src/gps/track.ts`](../../src/gps/track.ts), which is the only place either number
@@ -180,8 +190,10 @@ permission ratchet would vouch for a dependency Bati does not control.
   from it. Caught by `__tests__/gps-track.test.ts` before it ever ran on
   a real walk. Paused time is excluded from moving time and earns no
   quest credit — a time-mode GPS quest counts moving time only.
+
 - `providerEnabled: false` mid-session: auto-pause engages, the status pill reads "GPS off",
   and the service updates its notification text. Same reaction on `noFixTimeout`.
+
 - Elevation: climb only, with hysteresis. On a phone with a barometer the service smooths the
   pressure (3 s time constant) and attaches the height to every fix as `baro`, stored in
   `gps_points.baroCm` (migration 0065) so an orphan replay measures on the same sensor; the
@@ -190,6 +202,7 @@ permission ratchet would vouch for a dependency Bati does not control.
   the `ponytail:` on `baroClimbThresholdM`).
 
 ### Storage
+
 - `gps_points` table, `WITHOUT ROWID`, PK `(session_id, t)`, scaled integers
   (`lat_e7`, `lon_e7`, `ele_cm`, `acc_dm`, `speed_cms`). ~180 kB per hour at 1 Hz.
 - Written from JS through the existing Drizzle/expo-sqlite connection (WAL is already on),
@@ -226,6 +239,7 @@ permission ratchet would vouch for a dependency Bati does not control.
   have been persisting aggregates mid-session, a second writer for earned state.
 
 ### Screens
+
 - During the session: the numbers (distance, moving time, pace, GPS status pill) under a live map
   that follows the hero, `components/session/LiveMap.tsx`. It was "numbers only, no map" until
   2026-09-11, reversed at the owner's request. The screen is still never held awake on an outing,
@@ -244,6 +258,7 @@ permission ratchet would vouch for a dependency Bati does not control.
   pipeline's highest-value customer. Deliberate silences get the mandated written why.
 
 ### Export
+
 - GPX 1.1, pure TypeScript, `time` on every `trkpt`, XSD order `ele`/`time`/`extensions`,
   `gpxtpx` prefix. Shared through the system share sheet. No TCX, no FIT (Garmin SDK licence).
 
@@ -305,8 +320,10 @@ Play internal track needs the Data Safety form updated before the next upload.
 
 1. Time-mode quests (prerequisite, separate branch). Unscoped today and plausibly more
    product work than the module itself — it gets its own design doc before step 4 starts.
+
 2. Read GPSLogger `GpsLoggingService`, note, close the tab (GPL). Read OpenTracks and Traccar
    Client for the same mechanism in Apache-2.0 (copyable).
+
 3. Empty `modules/bati-location` with a manifest that declares the six permissions and a
    test justification, pushed to a branch, `workflow_dispatch` release build + F-Droid recipe
    dry run. **Done 2026-08-31**, except the F-Droid-side reproduction and the on-device
@@ -334,6 +351,7 @@ Play internal track needs the Data Safety form updated before the next upload.
    moved 0.10 MiB. So the estimate held, and the consequence is worth writing down: the
    remaining 4.84 MiB is enough for the screens, the exporter and the service, and **not**
    enough for a second native dependency. The next one costs a ratchet conversation.
+
 4. ~~Module: foreground service + listener + events.~~ **Written 2026-08-31**, and written is
    all it is. It compiles, type-checks, lints, and the suite is green, but **no device is
    attached, so not one fix has ever arrived through this code.** Nothing below is proven, and
@@ -383,13 +401,18 @@ Play internal track needs the Data Safety form updated before the next upload.
      deep sleep. Deliberate — an alarm would need the wake-up this design is trying to avoid —
      so on a sleeping phone the stop arrives late, costing a notification and never a wake lock;
    - `requestPermission` returning `undetermined` when the hero grants approximate only.
+
 5. Field test T5 (needs a GrapheneOS or /e/OS phone).
+
 6. `gps_points` migration, codec, service-side filter thresholds, session store aggregates,
    and the dev-only test-provider replay harness — a recorded trace replayed through the real
    service, filters and storage via `LocationManager.addTestProvider`, `__DEV__`-gated
    (review 7A) (2.5 d / 0.6 d).
+
 7. Session numbers screen, recap with MapLibre, tile host chosen, privacy line (2 d / 0.5 d).
+
 8. GPX export, battery-killer screen, Data Safety form (1 d / 0.25 d).
+
 9. v1.1: barometer elevation (tier 1), OpenTracks recipe (5 s sample, EMA α=0.3, 3 m steps),
    labelled "measured by barometer" in the UI. Shipped 2026-09-28 without the label: 1 Hz
    requested with a 3 s time constant, 3 m threshold.

@@ -126,7 +126,7 @@ source). Until then, every install starts by adding the address.
 So the address is only half of it. The other half is the **repository fingerprint** — the SHA-256
 of the certificate the index is signed with, which pins the key every future update must carry:
 
-```
+```text
 089db12838d660caf285be855d8e6d023407a50d98051b3843095ea09bba2d97
 ```
 
@@ -416,7 +416,7 @@ Version 2.0.0 reached the catalogue 4 MiB lighter than the GitHub APK of the sam
 
 One line of their log, 65 lines above the Gradle output, is the whole story:
 
-```
+```text
 INFO: Removing usual suspect 'com.google.android.gms(?!…)' at
       node_modules/@maplibre/maplibre-react-native/android/build.gradle
 ```

@@ -1,6 +1,7 @@
 ---
 category: Actions
 ---
+
 # AppButton
 
 The seal: Bati's one button family. `variant="primary"` (default) is a braise fill with a 3 px darker bottom edge and an Alegreya label; it is the screen's main action. `variant="outline"` is the secondary action, framed in ink.

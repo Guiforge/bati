@@ -30,7 +30,6 @@ place you live.
 
 - **Create** (header): the **[Forge](forge.md)**, where "New exercise" lives. The Forge's "See all"
   opens this list with **Mine** already on (`?mine=1`).
-
 - **Every movement, A–Z** by localized name — seed order was insertion order across six
   migrations and read as random.
 - **Search** on the localized name, so a French hero typing "tirage" finds "Tirage australien".

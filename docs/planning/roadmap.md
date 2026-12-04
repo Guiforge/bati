@@ -95,11 +95,14 @@ left is a person in the Play Console, not a keyboard.
 - **P1 — Screenshots must be regenerated after §2.** They must show the UI that ships, not the
   one before the device pass. Play caps them at **8 per device type** and rejects the ninth with
   a generic `PERMISSION_DENIED`; see `fastlane/metadata/README.md`.
+
 - **P2 — The self-hosted F-Droid repository.** `fdroid/config.yml` committed, secrets set, and
   the publishing half of `.github/workflows/pages.yml` has never run against a real index.
+
 - **P3 — iOS.** Apple Developer account, certificates, provisioning profiles — none of it exists,
   and none of it is code. It is the second incompressible wait after the Play closed test, so the
   only cheap move now is opening the account; everything else can follow the Android product.
+
 - **P3 — Desktop.** Closer than it looks and worth less than it looks, in that order.
   `react-native-web` ships, `npm run web` exists, and `metro.config.js:14` already resolves
   wa-sqlite's WASM binary — the web SQLite backend was made to bundle on purpose, so the database
@@ -152,10 +155,12 @@ that a screen is done — including the ones below.
   screens for the class of bug that opened this pass, a wrong-language string or a word wrapped
   mid-syllable, and with four locales since #100 there are twice as many languages to read them
   in.
+
 - **P2 — Legibility in bright ambient light.** `PRODUCT.md` requires it explicitly ("variable gym
   lighting"), and a dark-only app tests badly for it indoors. The contrast floor
   (`__tests__/color-contrast.test.ts`) is the half a machine can hold; the other half is a real
   screen outdoors, which `a700f75e` left open in writing.
+
 - **P2 — Cross-screen backlog**: unify card/control primitives across the legacy screens and
   `src/ui`; re-establish one-primary-action hierarchy on Home and the Quest/Adventure detail
   screens; then small-label readability in Journal/Session/Quest cards, onboarding/settings
@@ -680,7 +685,6 @@ fingerprints and so make every device see news once:
    upload the session in between) and `feedback`. The rule: **XP that was earned is never taken away, so the larger value
    wins** (and the feeling follows the later edit). Needs the fields in the fingerprint and in the merge, a migration,
    and the golden hero files to move on purpose (`UPDATE_GOLDEN=1`, the moved figures listed in the change).
-
 3. **Two edits of one row in the same second** : neither side is newer, so each keeps its own
    copy. Needs a content tie-break both devices compute alike (a hash of the row), in the same change.
 4. **`ownedEquipment` is one value, last writer wins**: two devices changing the list at once lose one side's

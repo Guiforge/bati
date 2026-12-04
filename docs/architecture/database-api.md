@@ -26,7 +26,7 @@ sources: [db/index.ts, db/schema.ts, db/preferences.ts, db/resources.ts, db/cres
 9. [Plans](#plans)
 10. [Preferences](#preferences)
 11. [Quests](#quests)
-12. [Resources](#resources)
+12. [Resources](#resources--removed)
 13. [Rest Suggestions](#rest-suggestions)
 14. [Scheduling](#scheduling)
 15. [Streaks](#streaks)

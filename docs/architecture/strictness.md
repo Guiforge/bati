@@ -37,7 +37,7 @@ keeps a dev dependency out of app code; only the tests and `drizzle.config.ts` m
 dependency-cruiser is not an alternative while TypeScript is at 7: it needs `typescript` below 7,
 and without it reads 0 modules and exits 0.
 Tests run the `test` domain whole, except `useConsistentTestIt`: the suites mix `test` and `it`,
-and its autofix rewrote every one in a staged file. Markdown is not formatted. `noReactNativeRawText` only
+and its autofix rewrote every one in a staged file. Biome leaves Markdown alone: rumdl formats it (see `ci-gates.md` § Git hooks). `noReactNativeRawText` only
 trusts `<Text>`; every project component that renders its children inside one is on its `skip`
 list — add a new wrapper there, do not turn the rule off. Six GritQL plugins under
 `.biome/plugins/` cover what no rule does: raw hex colours, identical ternary arms, dynamic

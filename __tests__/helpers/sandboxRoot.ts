@@ -21,7 +21,7 @@ export function sandboxRoot(
       // `thin`: a folder that keeps only the names listed for it
       if (thin[dir] && !thin[dir]?.includes(name)) continue;
       const onWay =
-        thin[rel] !== undefined ||
+        Object.keys(thin).some((t) => t === rel || t.startsWith(`${rel}${path.sep}`)) ||
         copied.some((c) => c === rel || c.startsWith(`${rel}${path.sep}`));
       if (copied.includes(rel))
         fs.cpSync(path.join(REAL, rel), path.join(root, rel), { recursive: true });
@@ -30,5 +30,11 @@ export function sandboxRoot(
     }
   };
   link(".");
+  // a folder the step writes (or empties) must be a real one here: through a symlink it would be the repo's own
+  for (const dir of [...Object.keys(thin), ...copied.map((c) => path.dirname(c))])
+    if (!fs.lstatSync(path.join(root, dir)).isDirectory())
+      throw new Error(
+        `sandboxRoot: ${dir} is a link to the repo, refusing to hand it to a step that writes`,
+      );
   return root;
 }

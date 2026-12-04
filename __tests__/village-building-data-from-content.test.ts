@@ -64,7 +64,7 @@ const CAMPFIRE = {
       },
       {
         rank: 9,
-        beat: "A dog asleep curled on a folded sack, round belly.",
+        beat: "A dog asleep curled up on a folded sack, nose under its tail.",
         sprite: "elements/gag_9",
       },
       {

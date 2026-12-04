@@ -17,9 +17,16 @@ const effect = z.strictObject({
   until: gate.optional(),
   use: text,
 });
+// The flame's kinds (the hero's flame tier, constants/flame.ts FlameLevel): `low` stands in for the light's kind at tier 0,
+// `high` is drawn in addition from tier 3. Only the campfire sets it; the baked consumers keep reading `kind`.
+const flameKinds = z.strictObject({
+  low: z.enum(["window", "fire"]),
+  high: z.enum(["hearth", "fire"]),
+});
 const light = z.strictObject({
   at,
   cycles: z.union([z.literal(1), z.literal(2), z.literal(3)]).optional(),
+  flame: flameKinds.optional(),
   from: gate,
   kind: z.enum(["fire", "crystal", "beam", "window", "glyph", "pool", "blaze"]),
   until: gate.optional(),

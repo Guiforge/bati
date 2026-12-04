@@ -982,6 +982,8 @@ export function VillageScene({ iso = INTEGRATION }: { iso?: boolean } = {}) {
     training,
     light: lightOf(band),
     band,
+    // the campfire's lights follow the flame tier (resolveEffects); nothing else reads it
+    flame: scene.flame,
     season: null,
     event: null,
     biome: "default",

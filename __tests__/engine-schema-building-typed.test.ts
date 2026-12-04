@@ -88,7 +88,8 @@ describe("building.json typed fields", () => {
       anchor: ["smoke", "window", "banner", "sail", "water", "magic"],
       // G8L-19 round 3: ground pools of firelight and the forge's blaze, and a light that ends at a rank
       light: ["fire", "crystal", "beam", "window", "glyph", "pool", "blaze"],
-      lightKeys: ["at", "byDay", "cycles", "from", "kind", "until"],
+      // LM: `flame`, the campfire lights that follow the hero's flame tier
+      lightKeys: ["at", "byDay", "cycles", "flame", "from", "kind", "until"],
     });
   });
 

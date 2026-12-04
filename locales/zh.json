@@ -538,7 +538,7 @@
     "fight_intro": "强敌挡住了你的去路。",
     "weakness": "弱点",
     "resistance": "抗性",
-    "threat": "威胁等级 {{rank}} / 4",
+    "threat": "强度 {{rank}} / 4",
     "final_blow": "你的最后一击落在了它身上，它撑不住了。",
     "triumph_subtitle": "胜利。它在你的攻势下撑不住了。+{{xp}} XP",
     "matchup_hint": "攻击它的弱点可造成 1.5× 伤害；它的抗性会让你的伤害减半。",

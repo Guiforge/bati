@@ -580,7 +580,7 @@
     "fight_intro": "Un enemigo poderoso te corta el paso.",
     "weakness": "Debilidad",
     "resistance": "Resistencia",
-    "threat": "Nivel de amenaza {{rank}} de 4",
+    "threat": "Fuerza {{rank}} de 4",
     "final_blow": "Tu último golpe dio en el blanco. Cedió.",
     "triumph_subtitle": "Triunfo. Cedió bajo tus golpes. +{{xp}} XP",
     "matchup_hint": "Contra su debilidad, tu daño ×1,5. Contra su resistencia, la mitad.",
@@ -1072,7 +1072,7 @@
     "lead_record": "Nuevo récord {{when}} en {{movement}}.",
     "lead_rest_lit": "Nada hoy, y nada perdido: la llama aguanta hasta {{day}}.",
     "lead_rest_dormant_one": "Nada hoy. El fuego está en brasas, tu llama conserva su {{days}} día.",
-    "lead_rest_dormant_many": "Nada hoy. Tu llama de {{days}} días está en reposo.",
+    "lead_rest_dormant_many": "Nada hoy. El fuego está en brasas, tu llama conserva sus {{days}} días.",
     "lead_rest_dormant_other": "Nada hoy. El fuego está en brasas, tu llama conserva sus {{days}} días.",
     "lead_rest_out_one": "Nada hoy. {{count}} sesión en siete días vuelve a encender la llama.",
     "lead_rest_out_many": "Nada hoy. {{count}} sesiones en siete días vuelven a encender la llama.",
@@ -1718,7 +1718,7 @@
     "tier_badge": "rango {{tier}} de {{max}}",
     "tier_next_line_one": "La aldea cambia de aspecto en tu nivel {{level}}, dentro de {{count}} nivel.",
     "tier_next_line_other": "La aldea cambia de aspecto en tu nivel {{level}}, dentro de {{count}} niveles.",
-    "tier_next_line_many": "La aldea cambia de aspecto al nivel {{level}} de tu héroe, dentro de {{count}} niveles.",
+    "tier_next_line_many": "La aldea cambia de aspecto en tu nivel {{level}}, dentro de {{count}} niveles.",
     "tier_final_line": "Último rango alcanzado en el nivel {{level}}. La aldea ya no cambiará de aspecto.",
     "tier_final_rest": "Los edificios de abajo aún suben.",
     "reward_kicker": "Esto lo ha construido tu misión",
@@ -2534,7 +2534,7 @@
       "body_other": "{{village}}: {{count}} sesiones, último entrenamiento {{when}}. ¿Traerlo a este dispositivo?",
       "unnamed": "Una aldea",
       "mine": "Es mi aldea",
-      "notMine": "No es el mío"
+      "notMine": "No es la mía"
     },
     "folder": {
       "intro": "Instala Syncthing-Fork (F-Droid o Play) en cada dispositivo, comparte una carpeta entre ellos, por ejemplo Syncthing/Bati, y elígela aquí. Bati escribe en ella un archivo sellado por dispositivo; Syncthing los lleva.",
@@ -3227,7 +3227,7 @@
       {
         "line_one": "{{count}} día seguido sin pausa. Hasta el Herrero deja el martillo.",
         "line_other": "{{count}} días seguidos sin pausa. Hasta el Herrero deja el martillo.",
-        "line_many": "{{count}} días seguidos sin parar. Hasta los héroes necesitan un respiro."
+        "line_many": "{{count}} días seguidos sin pausa. Hasta el Herrero deja el martillo."
       },
       {
         "line_one": "{{count}} día seguido entrenando. El descanso forma parte del plan, no lo interrumpe.",

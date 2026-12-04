@@ -559,7 +559,7 @@
     "fight_intro": "A powerful foe blocks your path.",
     "weakness": "Weakness",
     "resistance": "Resistance",
-    "threat": "Threat level {{rank}} of 4",
+    "threat": "Strength {{rank}} of 4",
     "final_blow": "Your last blow landed. It cracked.",
     "triumph_subtitle": "Triumph. It cracked under your own blows. +{{xp}} XP",
     "matchup_hint": "Strike its weakness for 1.5× damage; its resistance halves yours.",

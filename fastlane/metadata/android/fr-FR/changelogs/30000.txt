@@ -1,5 +1,5 @@
-- Ta flamme couve au lieu de disparaître, et son compte reste écrit, dans le Journal comme sur le widget.
-- Un boss craque et repart, et ta victoire dit que c'est ta séance qui l'a fait craquer.
-- Deux boss changent de nom : Écaille-de-Feu et le Baron de Fer.
+- Ta flamme couve au lieu de disparaître, et son compte reste écrit, au Journal et sur le widget.
+- Quand un boss craque et repart, ta victoire dit que ta séance l'a fait craquer.
+- Deux boss changent de nom (Écaille-de-Feu, Baron de Fer), et chaque revanche aussi.
 - Ton animal devient ton gardien.
-- Les titres de niveau changent de nom. Ton niveau, tes succès et ta flamme ne bougent pas.
+- Les titres de niveau et deux titres de succès changent. Ton niveau, tes succès et ta flamme restent.

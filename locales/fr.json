@@ -285,7 +285,7 @@
     "victory_subtitle": "Il a repris la route.",
     "victory_title": "{{boss}} a craqué",
     "weakness": "Faiblesse",
-    "threat": "Niveau de menace {{rank}} sur 4",
+    "threat": "Force {{rank}} sur 4",
     "final_blow": "Ton dernier coup a porté. Il a craqué.",
     "triumph_subtitle": "Triomphe. Il a craqué sous tes coups. +{{xp}} XP",
     "matchup_hint": "Sur sa faiblesse, tes dégâts ×1,5. Sur sa résistance, moitié moins.",

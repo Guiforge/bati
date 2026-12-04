@@ -559,7 +559,7 @@
     "fight_intro": "Ein mächtiger Gegner versperrt dir den Weg.",
     "weakness": "Schwäche",
     "resistance": "Resistenz",
-    "threat": "Bedrohungsstufe {{rank}} von 4",
+    "threat": "Stärke {{rank}} von 4",
     "final_blow": "Dein letzter Schlag saß. Er hat nachgegeben.",
     "triumph_subtitle": "Triumph. Er hat unter deinen eigenen Schlägen nachgegeben. +{{xp}} XP",
     "matchup_hint": "Auf seine Schwäche: Schaden ×1,5. Auf seine Resistenz: nur die Hälfte.",
@@ -2432,7 +2432,7 @@
       "body_other": "{{village}}: {{count}} Einheiten, zuletzt trainiert {{when}}. Auf dieses Gerät holen?",
       "unnamed": "Ein Dorf",
       "mine": "Das ist mein Dorf",
-      "notMine": "Nicht meiner"
+      "notMine": "Nicht meins"
     },
     "folder": {
       "intro": "Installiere Syncthing-Fork (F-Droid oder Play) auf jedem Gerät, teile einen Ordner zwischen ihnen, zum Beispiel Syncthing/Bati, und wähle ihn hier. Bati schreibt pro Gerät eine versiegelte Datei hinein; Syncthing trägt sie weiter.",

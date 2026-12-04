@@ -1742,6 +1742,8 @@
     "open_scene": "See the whole scene",
     "focus_line": "7-day focus · {{muscle}}",
     "flame_days": "{{days}} d",
+    "flame_banked": "Banked · {{days}} d",
+    "flame_banked_bare": "Banked",
     "next_title": "Next to rise",
     "build_title": "Next to build",
     "day_one_title": "Nothing has risen yet",

@@ -97,6 +97,7 @@ function setup(crest: crestDb.Crest | null, name = "Brumeval", pending = false) 
     totalXp: 3180,
     flame: 1 as const,
     streakDays: 4,
+    flameChip: { kind: "lit" as const, count: 4 },
     dominantSport: null,
     buildings: [],
   };
@@ -249,6 +250,7 @@ describe.each([
         totalXp: 3180,
         flame: 1,
         streakDays: 4,
+        flameChip: { kind: "lit" as const, count: 4 },
         dominantSport: null,
         buildings: [],
       });
@@ -300,6 +302,7 @@ describe.each([
         totalXp: 3180,
         flame: 1,
         streakDays: 4,
+        flameChip: { kind: "lit" as const, count: 4 },
         dominantSport: null,
         buildings: [],
       });

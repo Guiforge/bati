@@ -1758,6 +1758,8 @@
     "open_scene": "Посмотреть всю сцену",
     "focus_line": "Фокус за 7 дней · {{muscle}}",
     "flame_days": "{{days}} дн",
+    "flame_banked": "Огонь тлеет · {{days}} дн",
+    "flame_banked_bare": "Огонь тлеет",
     "next_title": "Следующим вырастет",
     "build_title": "Следующим построится",
     "day_one_title": "Пока ничего не выросло",

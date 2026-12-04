@@ -879,10 +879,15 @@ export function VillageScene({ iso = INTEGRATION }: { iso?: boolean } = {}) {
   // The level line's parts, shown with the level in bold and spoken whole.
   const levelHead = `${villageName ? `${tierName} · ` : ""}${beforeLevel}`;
   const levelTail = `${afterLevel} · ${scene.title[lang]}`;
+  const chip = scene.flameChip;
   const flameLine =
-    scene.flame > 0
-      ? `${t(`village.flame_${scene.flame}`)} · ${t("village.flame_days", { days: formatCount(language, scene.streakDays) })}`
-      : null;
+    chip.kind === "lit"
+      ? `${t(`village.flame_${scene.flame}`)} · ${t("village.flame_days", { days: formatCount(language, chip.count) })}`
+      : chip.kind === "total"
+        ? `${formatCount(language, chip.count)} ${t("journal.flame_total", { count: chip.count })}`
+        : chip.count === null
+          ? t("village.flame_banked_bare")
+          : t("village.flame_banked", { days: formatCount(language, chip.count) });
   const focusLine = scene.dominantSport
     ? t("village.focus_line", { muscle: MUSCLE_LABELS[scene.dominantSport.muscle][lang] })
     : null;
@@ -923,23 +928,21 @@ export function VillageScene({ iso = INTEGRATION }: { iso?: boolean } = {}) {
           ) : (
             <TitleText>{villageTitle}</TitleText>
           )}
-          {scene.flame > 0 && (
-            <XStack
-              items="center"
-              gap={5}
-              px={9}
-              py={3}
-              rounded={999}
-              bg="glassBg"
-              borderWidth={1}
-              borderColor="glassBorder"
-            >
-              <FlameFlicker size={14} />
-              <Text fontSize={11.5} fontWeight="600" color="text" numberOfLines={1}>
-                {flameLine}
-              </Text>
-            </XStack>
-          )}
+          <XStack
+            items="center"
+            gap={5}
+            px={9}
+            py={3}
+            rounded={999}
+            bg="glassBg"
+            borderWidth={1}
+            borderColor="glassBorder"
+          >
+            <FlameFlicker size={14} />
+            <Text fontSize={11.5} fontWeight="600" color="text" numberOfLines={1}>
+              {flameLine}
+            </Text>
+          </XStack>
         </XStack>
       </XStack>
       <Text fontSize={13} lineHeight={`${TEXT_LINE}px`} fontWeight="500" color="textSecondary">

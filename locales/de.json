@@ -1742,6 +1742,8 @@
     "open_scene": "Ganze Szene ansehen",
     "focus_line": "Fokus 7 Tage · {{muscle}}",
     "flame_days": "{{days}} T.",
+    "flame_banked": "Glut · {{days}} T.",
+    "flame_banked_bare": "Glut",
     "next_title": "Wächst als Nächstes",
     "build_title": "Als Nächstes zu bauen",
     "day_one_title": "Noch ist nichts gewachsen",

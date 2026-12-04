@@ -1525,6 +1525,8 @@
     "open_scene": "查看完整场景",
     "focus_line": "7 日焦点 · {{muscle}}",
     "flame_days": "{{days}} 天",
+    "flame_banked": "火封着 · {{days}} 天",
+    "flame_banked_bare": "火封着",
     "next_title": "下一个升级",
     "build_title": "下一个建造",
     "day_one_title": "还没有建筑升级",

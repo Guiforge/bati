@@ -378,6 +378,7 @@ describe("db/village", () => {
     expect(scene.level).toBe(1);
     expect(scene.flame).toBe(0);
     expect(scene.streakDays).toBe(0);
+    expect(scene.flameChip).toEqual({ kind: "banked", count: null });
     expect(scene.title.en).toBeTruthy();
     expect(scene.dominantSport).toBeNull();
     expect(scene.buildings).toHaveLength(21);

@@ -1821,6 +1821,8 @@
     "open_scene": "Ver la escena completa",
     "focus_line": "Enfoque 7 días · {{muscle}}",
     "flame_days": "{{days}} d",
+    "flame_banked": "Fuego en brasas · {{days}} d",
+    "flame_banked_bare": "Fuego en brasas",
     "next_title": "Lo próximo en subir",
     "build_title": "Lo próximo por construir",
     "day_one_title": "Todavía no ha subido nada",

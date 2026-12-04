@@ -137,6 +137,7 @@ describe.each([
       totalXp: 3180,
       flame: 0,
       streakDays: 0,
+      flameChip: { kind: "banked", count: null },
       dominantSport: null,
       buildings: [building("campfire", 4), building("forge", 4)],
     });

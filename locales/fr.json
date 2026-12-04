@@ -1841,6 +1841,8 @@
     "open_scene": "Voir la scène en entier",
     "focus_line": "Focus 7 jours · {{muscle}}",
     "flame_days": "{{days}} j",
+    "flame_banked": "Le feu couve · {{days}} j",
+    "flame_banked_bare": "Le feu couve",
     "next_title": "Prochain à monter",
     "build_title": "Prochain à bâtir",
     "day_one_title": "Rien n'est encore monté",

@@ -197,6 +197,7 @@ function mockScene(buildings: village.VillageBuilding[], over: Partial<village.V
     totalXp: 3180,
     flame: 0,
     streakDays: 0,
+    flameChip: { kind: "banked", count: null },
     dominantSport: null,
     buildings,
     ...over,
@@ -1316,6 +1317,7 @@ describe.each([
       totalXp: 3180,
       flame: 0,
       streakDays: 0,
+      flameChip: { kind: "banked", count: null },
       dominantSport: null,
       buildings: [campfire],
     });
@@ -1364,6 +1366,7 @@ describe.each([
         totalXp: 3180,
         flame: 0,
         streakDays: 0,
+        flameChip: { kind: "banked", count: null },
         dominantSport: null,
         buildings: [campfire],
       }),
@@ -1496,7 +1499,11 @@ describe.each([
    * the pair on Home and in the Journal that were fixed with it.
    */
   it("writes the flame's days with the language's thousands separator", async () => {
-    mockScene([campfire, forge, farm], { flame: 3, streakDays: 1822 });
+    mockScene([campfire, forge, farm], {
+      flame: 3,
+      streakDays: 1822,
+      flameChip: { kind: "lit", count: 1822 },
+    });
 
     const { findByText } = await renderScene();
 
@@ -1504,6 +1511,18 @@ describe.each([
     // (`village.flame_${n}`), which a dead-code sweep once deleted as "referenced nowhere" while
     // this test, matching only the day count, stayed green over "village.flame_3 · 1,822 d".
     expect(await findByText("Blaze · 1,822 d")).toBeTruthy();
+  });
+
+  it.each([
+    [{ kind: "banked", count: 45 }, "Banked · 45 d"],
+    [{ kind: "total", count: 128 }, "128 flame days in all"],
+    [{ kind: "banked", count: null }, "Banked"],
+  ] as const)("the chip is never empty: %j reads %s", async (flameChip, text) => {
+    mockScene([campfire, forge, farm], { flame: 0, flameChip });
+
+    const { findByText } = await renderScene();
+
+    expect(await findByText(text)).toBeTruthy();
   });
 
   it("a plain visit plays nothing", async () => {

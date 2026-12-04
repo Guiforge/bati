@@ -1445,7 +1445,7 @@
   "village": {
     "iso": {
       "habitant": "Dorfbewohner",
-      "statue": "Tierstatue ({{animal}}, {{matiere}}): öffnet dein Wappen",
+      "statue": "Statue deines Schutztiers ({{animal}}, {{matiere}}): öffnet dein Wappen",
       "statue_nu": "Statuensockel, noch leer: öffnet dein Blatt",
       "matiere_young": "Holz",
       "matiere_adult": "Stein",

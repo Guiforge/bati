@@ -1535,7 +1535,7 @@
   "village": {
     "iso": {
       "habitant": "Habitant",
-      "statue": "Statue de l'animal ({{animal}}, {{matiere}}) : ouvre ton blason",
+      "statue": "Statue de ton gardien ({{animal}}, {{matiere}}) : ouvre ton blason",
       "statue_nu": "Socle de la statue, encore vide : ouvre ta fiche",
       "matiere_young": "bois",
       "matiere_adult": "pierre",

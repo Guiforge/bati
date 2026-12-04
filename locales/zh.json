@@ -1703,7 +1703,7 @@
     "drawer_title": "你的村庄",
     "iso": {
       "habitant": "村民",
-      "statue": "动物雕像（{{animal}}，{{matiere}}）：打开你的纹章",
+      "statue": "你的守护兽雕像（{{animal}}，{{matiere}}）：打开你的纹章",
       "statue_nu": "雕像底座，还空着：打开你的角色页",
       "matiere_young": "木",
       "matiere_adult": "石",

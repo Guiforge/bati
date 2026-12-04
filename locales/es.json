@@ -1515,7 +1515,7 @@
   "village": {
     "iso": {
       "habitant": "Aldeano",
-      "statue": "Estatua del animal ({{animal}}, {{matiere}}): abre tu escudo",
+      "statue": "Estatua de tu guardián ({{animal}}, {{matiere}}): abre tu escudo",
       "statue_nu": "Pedestal de la estatua, aún vacío: abre tu ficha",
       "matiere_young": "madera",
       "matiere_adult": "piedra",

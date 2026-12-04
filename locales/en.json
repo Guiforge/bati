@@ -1445,7 +1445,7 @@
   "village": {
     "iso": {
       "habitant": "Villager",
-      "statue": "Animal statue ({{animal}}, {{matiere}}): opens your crest",
+      "statue": "Statue of your guardian ({{animal}}, {{matiere}}): opens your crest",
       "statue_nu": "Statue plinth, still empty: opens your sheet",
       "matiere_young": "wood",
       "matiere_adult": "stone",

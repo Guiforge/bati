@@ -1,8 +1,0 @@
-Starting: Intent { act=android.intent.action.VIEW dat=bati://dev-iso/... pkg=com.guiforge.bati.perf }
-Warning: Activity not started, its current task has been brought to the front
-Status: ok
-LaunchState: HOT
-Activity: com.guiforge.bati.perf/com.guiforge.bati.MainActivity
-TotalTime: 148
-WaitTime: 150
-Complete

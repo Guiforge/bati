@@ -1,7 +1,0 @@
-<?xml version='1.0' encoding='UTF-8' standalone='yes' ?
-<hierarchy rotation="0"
-<node index="0" text="" resource-id="" class="android.widget.FrameLayout" package="com.guiforge.bati.perf" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[0,0][1116,2484]" drawing-order="0" hint=""
-<node index="0" text="" resource-id="" class="android.widget.ScrollView" package="com.guiforge.bati.perf" content-desc="" checkable="false" checked="false" clickable="false" enabled="true" focusable="false" focused="false" scrollable="false" long-clickable="false" password="false" selected="false" bounds="[0,0][1116,2484]" drawing-order="1" hint="" /
-</node
-</hierarchy
-UI hierchary dumped to: /dev/stdout

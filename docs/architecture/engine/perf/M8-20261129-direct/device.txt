@@ -1,5 +1,0 @@
-Fairphone 6
-  level: 72
-  temperature: 290
-  Capacity level: -1
-Thermal Status: 0

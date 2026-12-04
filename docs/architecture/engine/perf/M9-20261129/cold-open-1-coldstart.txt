@@ -1,7 +1,0 @@
-Starting: Intent { act=android.intent.action.VIEW dat=bati://dev-iso/... pkg=com.guiforge.bati.perf }
-Status: ok
-LaunchState: COLD
-Activity: com.guiforge.bati.perf/com.guiforge.bati.MainActivity
-TotalTime: 1299
-WaitTime: 1307
-Complete

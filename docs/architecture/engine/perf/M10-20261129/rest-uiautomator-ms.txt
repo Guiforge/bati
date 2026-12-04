@@ -1,1 +1,0 @@
-uiautomator dump ms: 2909

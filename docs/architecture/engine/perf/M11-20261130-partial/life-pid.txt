@@ -1,2 +1,0 @@
-pid: 7500
-seconds: 60

@@ -6,8 +6,7 @@
 #
 #   scripts/iso/perf-emulator.sh <serial> <avd>     e.g. scripts/iso/perf-emulator.sh emulator-5554 bati-33
 #
-# The supervisor puts this line in deviceGate.commands of tools/harness/config.json:
-#   "commands": ["scripts/iso/perf-emulator.sh emulator-5554 bati-33"]
+# The harness that listed this line as a device-gate command (tools/harness) is gone; run it by hand.
 #
 # Notes from past runs:
 #  - a .perf build made from a git worktree needs the main checkout's android/app/debug.keystore,

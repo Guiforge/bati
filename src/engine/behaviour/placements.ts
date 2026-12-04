@@ -411,7 +411,7 @@ function rolesOf(
   d: Day,
   figs: readonly { cell: Cell }[],
   drawn: (role: string) => boolean,
-  twin: (role: string, i: number) => boolean = () => false,
+  twin: (role: string, i: number) => boolean,
 ): string[] {
   const near = rolesNear(d, drawn);
   const out: string[] = [];

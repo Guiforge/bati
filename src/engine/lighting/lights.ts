@@ -81,14 +81,7 @@ function tracePool(footprint: Footprint, key: string) {
     if (q >= 1) return 0;
     return 1 - q * q * (3 - 2 * q);
   };
-  /** Cells past the footprint at a map dp point, on the clean rounded square (no wobble): the day plinth's ruler. */
-  const past = (x: number, y: number) => {
-    const [gx, gy] = unproject([x, y]);
-    const u = (gx - c[0]) / a[0];
-    const v = (gy - c[1]) / a[1];
-    return (Math.abs(u) ** p + Math.abs(v) ** p) ** (1 / p) * (half + NIGHT_POOL.margin) - half;
-  };
-  return { centre: project(c), box, strength: strengthOf(size), weight, past };
+  return { centre: project(c), box, strength: strengthOf(size), weight };
 }
 
 /** A door glow and a firefly dot, in dp: the disc's size, then the box shadow's blur and spread around it. The door glow is

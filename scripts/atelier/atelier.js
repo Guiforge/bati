@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // The atelier: the village as images, drawn by the app's own components in a headless browser.
-// No emulator, no Metro server. Commands and examples: docs/designs/village/PIPELINE.md, section 6.
+// No emulator, no Metro server. Commands and examples: the header below and `npm run atelier:live`.
 //
 //   node scripts/atelier/atelier.js render --tier 6 --light nuit
 //   node scripts/atelier/atelier.js strip --light jour

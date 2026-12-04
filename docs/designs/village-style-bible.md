@@ -1,6 +1,6 @@
 # Bible de style du village iso
 
-Mara, 31/10. Mise à jour de la DA existante (DESIGN.md, DECISIONS.md, FIN-CAR, AUDIT-DA tour 2, T41, FIN-BAT), pas un départ de zéro. Grille de notes : `docs/designs/village-loop/rubric.md`.
+Mara, 31/10. Mise à jour de la DA existante (DESIGN.md, DECISIONS.md, FIN-CAR, AUDIT-DA tour 2, T41, FIN-BAT), pas un départ de zéro. (La grille de notes de la boucle visuelle est archivée hors du dépôt.)
 
 **En une phrase : la carte de Thronebreaker, encrée par un dessinateur de BD belge.** Un monde peint, chaud, dense et vivant, avec le trait sombre et la gentillesse de Bati.
 

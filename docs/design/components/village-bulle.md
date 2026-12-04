@@ -3,7 +3,7 @@ title: Village bubble (bulle BD), hammer marker, banner
 type: design
 status: draft
 updated: 2026-10-30
-related: [../design-system.md, ../../designs/village-iso-v1/PLAN-SPEC-VI.md]
+related: [../design-system.md]
 sources: [components/common/Recitatif.tsx, components/chorus/VillagerLine.tsx, components/chorus/VillagerCameo.tsx, components/village/VillageDetailSheet.tsx, components/common/FormSheet.tsx, components/village/iso/Reclame.tsx]
 ---
 
@@ -126,7 +126,7 @@ Code: `components/village/iso/bulle.ts` (pure rules), `components/village/iso/Bu
 
 ## Direction C: the building panel (04/11, replaces the bubble for buildings)
 
-Guillaume chose direction C (`docs/designs/village/game/idees.md`, mockups in `scratch/panneau/`). A tap on a building no longer opens a bubble that hides it: a parchment panel replaces the title. Villagers keep their small bubble, unchanged. Everything below is under `iso`; the published build and the old sheet do not change.
+Guillaume chose direction C (the game track's ideas note, archived outside the repository). A tap on a building no longer opens a bubble that hides it: a parchment panel replaces the title. Villagers keep their small bubble, unchanged. Everything below is under `iso`; the published build and the old sheet do not change.
 
 - **Shell.** `PanneauBulle` in `Bulle.tsx`: an absolute layer inside `VillageScene`'s tree, not a `Modal`, so a pushed screen (exercise, journal) covers it and on return it still shows on the same building, and the tab bar stays usable. Full width, docked on the bottom edge of the screen area (over the drawer strip). `bg="parchment"`, `bgDark` ink edge on the side facing the map, no tail. Fits its content, at most 35 % of the window (`hauteurMaxPanneau`); the content scrolls inside, a fade at the cut end (`parchmentClair` to `parchment`) shows only while there is more below. Back closes it. Opening: opacity and a 10 dp slide, 150 ms, none under reduced motion. Another building replaces the content in place, the panel stays mounted.
 - **Title gives way.** While a building's panel is up, and while a claim's growth plays, the title block, the villager cameo and the bottom scrim are hidden (and hidden from TalkBack); they come back when it closes.

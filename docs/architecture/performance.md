@@ -183,7 +183,7 @@ Generic guides push these; the stack already gives them, so skip:
   reduced motion, under a screen reader (`AccessibilityInfo.isScreenReaderEnabled`), in the frozen
   mode (`?fige=1`) and in E2E, so idle, Maestro and TalkBack still get their rest. Everything that
   moves reads that one clock; none loops on its own. The 60 s are the bound, not a promise of
-  cheapness: the cost is listed in `docs/designs/village-loop/perf-debt.md`.
+  cheapness: the cost was listed in the village loop's perf-debt note, now archived outside the repository.
 
   Three measurements are worth keeping, because they decide the shape of any ambient effect
   added later. First, **writing a shared value the value it already holds costs nothing**:

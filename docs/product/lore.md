@@ -21,7 +21,7 @@ Les chemins `content/village/**`, `src/engine/**` et `src/village/**` cités plu
 3. Les lots sont ceux du plan v5 : L0, V1, V2 (blocs b1 à b5), M, LM, T et L6. La correspondance avec ceux du plan v4 est en tête de l'annexe B.
 4. Entrent dans v3.0 : les répliques d'arrivée et de départ des 6 boss, la ligne de boss sous le résultat, les lignes de palier 1 à 4, les lignes de Flamme et de Serment tenus, les lignes d'ambiance et de repos, le Feu de camp qui suit la flamme. Restent Plus tard : les lignes de palier 5 à 8 (v3.1), les lignes de changement de palier et de revanche, les fiches des bâtiments, les objets laissés, la statue peinte, le partage de l'arrivée, les 18 visiteurs venus de loin, la Chronique-livre, les chantiers, le duo.
 5. Faits du moteur relus sur la branche le 04/12. Tiennent : cinq stades sauf l'Antre, la Salle et l'Arène ; statue du gardien ni dessinée ni tapable ; lumières du Feu de camp qui ne suivent encore que ses rangs ; monument (épée au niveau 10, voile au 11, héros de bronze au 12) ; os et squelettes de l'Antre encore peints ; `beat` « round belly » du Feu de camp. Corrigés : le gardien vit sur la carte, avec les deux yeux avant lui (§ 3) ; les sept villageois qui parlent marchent sur la carte et parlent quand on les touche, les autres marchent sans ligne (§ 3) ; le Forgeron vit à la Forge, la Fermière à la Ferme ; les gags sont une suite par bâtiment, pas un par rang (§ 4) ; le Donjon, oublié (§ 4) ; la Fontaine pétrifie des bottes (§ 4) ; le `beat` de la Fontaine est déjà réécrit (§ 12).
-6. Deux points ouverts trouvés en relisant : le titre de niveau 15 « Donjon » / *Keep* porte le nom d'un bâtiment de la carte (§ 8.4), et `village.summit` dit « sueur » (§ 11.4).
+6. Deux points ouverts trouvés en relisant : le titre de niveau 15 « Donjon » / *Keep* portait le nom d'un bâtiment de la carte (§ 8.4, devenu « Phare » le 04/12), et `village.summit` dit « sueur » (§ 11.4).
 7. § 8.2 corrigé : les lignes de palier 1 à 4 ont un emplacement, la légende `village.iso.legende`.
 8. Audits K (voix, tics d'écriture) et L (faits contre le code) appliqués le 04/12 ; l'anglais des lignes de v3.0 qui n'étaient qu'en fr est écrit.
 
@@ -984,14 +984,14 @@ Vingt titres, un par niveau, mêmes seuils (`db/userLevel.ts`) ; au-delà du 20,
 | 12 | Légende / Legend | Arc-boutant | Flying Buttress | Il porte de loin, et avec élégance. |
 | 13 | Mythique / Mythic | Clé de voûte ⟲ | Keystone | La pierre du haut, posée en dernier. |
 | 14 | Titan / Titan | Beffroi | Belfry | On l'entend de toute la vallée. |
-| 15 | Demi-dieu / Demigod | Donjon | Keep | Le dernier debout, le premier qu'on voit. |
+| 15 | Demi-dieu / Demigod | Phare | Lighthouse | Le dernier debout, le premier qu'on voit. |
 | 16 | Héros / Hero | Cathédrale | Cathedral | Plusieurs générations de chantier. |
 | 17 | Parangon / Paragon | Merveille | Wonder | On fait le voyage pour la voir. |
 | 18 | Ascendant / Ascended | Grand Œuvre | Great Work | Ce qu'on ne finit jamais tout à fait. |
 | 19 | Immortel / Immortal | Mur des siècles | Wall of Ages | Il était là avant, il sera là après. |
 | 20 | Divin / Divine | Voûte céleste | Vault of Heaven | Le ciel lui-même, bâti pierre à pierre. |
 
-**Point ouvert (04/12)** : le titre 15, « Donjon » / *Keep*, porte le nom d'un bâtiment de la carte (`village.buildings.keep`, « Donjon » / "Keep", § 4), contre la règle ci-dessus, en fr et en en, et aussi dans les ébauches allemandes (« Bergfried ») et ru (« Донжон »), qui sont les noms du bâtiment dans `de.json` et `ru.json`. À trancher avant V2 b3 ; ce document n'écrit pas le remplaçant.
+**Tranché (04/12)** : le titre 15 était « Donjon » / *Keep*, le nom d'un bâtiment de la carte (`village.buildings.keep`). Guillaume a choisi « Phare » / *Lighthouse*, qui garde la même phrase.
 
 Les mesures de longueur, y compris une ébauche en de et ru, sont en annexe A. Les titres marqués ⟲ sont à réinventer par langue si le mot de métier n'existe pas.
 
@@ -1513,7 +1513,7 @@ Mesuré le 04/12/2026 contre `main`, sur ce document (sections 1 à 10 pour les 
 | 12 | Arc-boutant (11) | Flying Buttress (15) | Strebebogen (11) | Аркбутан (8) |
 | 13 | Clé de voûte (12) | Keystone (8) | Schlussstein (12) | Замковый камень (15) |
 | 14 | Beffroi (7) | Belfry (6) | Glockenturm (11) | Колокольня (10) |
-| 15 | Donjon (6) | Keep (4) | Bergfried (9) | Донжон (6) |
+| 15 | Phare (5) | Lighthouse (10) | à traduire (T) | à traduire (T) |
 | 16 | Cathédrale (10) | Cathedral (9) | Kathedrale (10) | Собор (5) |
 | 17 | Merveille (9) | Wonder (6) | Weltwunder (10) | Чудо света (10) |
 | 18 | Grand Œuvre (11) | Great Work (10) | Großes Werk (11) | Великий труд (12) |
@@ -1596,4 +1596,4 @@ Correspondance avec le plan v4 : L1a et la part code de Lf vont en V1 ; L1b en V
 | Fusion du moteur, drapeaux à `BUILD_LOCAL`, cliquet passé sur la branche avant | § 3, § 4, § 10 | (plan v5) | M |
 | Feu de camp qui suit la flamme, lignes de palier 1 à 4 dans `village.iso.legende`, `beat` des gags, captures `2-village.jpg` et `4-victory.jpg` | § 6.1, § 8.2, § 12 | (plan v5) | LM |
 | `village.summit` (« sueur ») | § 11.4 | (relecture du 04/12) | LM, à écrire |
-| Titre 15 « Donjon » / *Keep*, homonyme du bâtiment de la carte | § 8.4 | (relecture du 04/12) | à trancher avant V2 b3 |
+| Titre 15 « Donjon » / *Keep*, homonyme du bâtiment de la carte | § 8.4 | (relecture du 04/12) | tranché le 04/12 : « Phare » / *Lighthouse* |

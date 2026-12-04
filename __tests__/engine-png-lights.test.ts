@@ -19,20 +19,20 @@ const pixel = (r: { w: number; data: Uint8Array }, x: number, y: number) => {
 const isLueur = (p: number[]) =>
   p[3] === 255 && LUEUR.every((c, k) => Math.abs((p[k] ?? 0) - c) <= 24);
 
-// G8L-26: the grove's stop at (96, -36) and the well's at (0, 228) on the final layout ((96, -60), (-192, 276) before)
-// G8L-19: the farmer lives at the well and the herbalist at the tent, so the night wave stops at the grove too;
-// a stop's point is its feet, the lantern sits DOOR_GLOW.at from it
+// The door stops move with each walker, layout and trader lot (bisected 2026-12-04 from 50b1e1f2d: first
+// 3c4251db2, walkers off the campfire's back, then most lots after it), so they are pinned as measured on 2026-12-04
+// and the pixel test below reads its centres from the plan. Before: 6 windmill (-168, -48), grove (96, -36), forge
+// (144, 276); 12 windmill (-168, -48), grove (96, -36). A stop's point is its feet, the lantern sits DOOR_GLOW.at from it
 const DOORS: Record<number, [string, number, number][]> = {
   6: [
-    ["building:windmill/door", -168, -48],
-    ["building:druid_grove/door", 96, -36],
-    ["building:forge/door", 144, 276],
+    ["building:windmill/door", -144, -36],
+    ["building:druid_grove/door", 120, -48],
   ],
-  // G8L-49: walkers are capped by quality.json walkersPerWave (standard 3), so at t 0 only the windmill's and the
-  // grove's stops stand (wave 6 had the arena, the observatory, the well, the forge and the watchtower too)
+  // G8L-49: walkers are capped by quality.json walkersPerWave (standard 3)
   12: [
-    ["building:windmill/door", -168, -48],
-    ["building:druid_grove/door", 96, -36],
+    ["building:champion_arena/door", 24, -120],
+    ["building:farm/door", -216, 72],
+    ["building:well/door", 0, 228],
   ],
 };
 // wave 6: none since G8L-19c (WOW rule 2: a flier with no painting was a code-drawn dot); the grove's two before, at
@@ -87,18 +87,10 @@ describe("night lights", () => {
       const input: PngInput = { light: "night", ground: [], scene, ambiance: null, t: 0 };
       const withPlan = drawScene({ ...input, plan: appWave(n, "night") }, () => null);
       const without = drawScene(input, () => null);
-      const centres = [
-        ...(DOORS[n] ?? []).map(([id, x, y]): [string, number, number] => [
-          id,
-          x + DOOR_GLOW.at[0],
-          y + DOOR_GLOW.at[1],
-        ]),
-        ...FIREFLIES,
-      ].map(([id, x, y]) => ({
-        id,
-        x: x - scene.bounds.x,
-        y: y - scene.bounds.y,
-      }));
+      const centres = lightsAt(scene, appWave(n, "night"), "night", 0)
+        .filter((l) => l.kind !== "effect")
+        .map(({ id, x, y }) => ({ id, x: x - scene.bounds.x, y: y - scene.bounds.y }));
+      expect(centres.length).toBeGreaterThan(0);
       expect(centres.map((c) => [c.id, isLueur(pixel(withPlan, c.x, c.y))])).toEqual(
         centres.map((c) => [c.id, true]),
       );

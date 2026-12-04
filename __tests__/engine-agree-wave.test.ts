@@ -16,22 +16,25 @@ const B: Box = { x: 10, y: 20, w: 30, h: 40 };
 // does not (he stood there before)
 // 2026-11-30: the crossing birds are parked (parked.ts PARKED.life): air:birds@-2,2, @12,7 and @13,7 before
 const DRAWN = [
-  "animal:cat@10,16",
+  // 2026-12-04, re-pinned as measured: the flock has art since 88dc9d36a (its 4-frame flap sheet), the cat stands at
+  // 17,12 (10,16 before) and the traders follow the seating lots (engine-trade-veil-seating: 6ed44e655, a82cca3da)
+  "air:flock@-1,2",
+  "animal:cat@17,12",
   // G8L-29: an animal never takes a cell whose feet a painting in front covers (veilOf 1 or 2). 10,6 is under the
   // forge's veil (the cat stood there hidden all wave), and every barn cell is covered at 12: -4,0 by the barn's veil
   // (that hen was hidden too), -4,-1 and -4,-2 on its top edge. No barn hen stands at 12 until the barn has a free cell.
   "animal:cat_hall@9,7",
-  // 2026-11-29: the wave at 12 seats eight traders (guard, herbalist, miller, pilgrim, sage, smith, squire are not in it)
-  // and the two barn hens stand at -1,0 and -1,1 (README 5.E: walkers per wave 2/3/4, the barn's free cell)
   "trader:acolyte",
   "trader:apprentice",
   "trader:champion",
   "trader:farmer",
-  "trader:gleaner",
-  "trader:mason",
-  "trader:minstrel",
+  "trader:herbalist",
   "trader:porter",
+  "trader:smith",
+  "trader:squire",
 ];
+// the trader the edit tests move or delete: one the wave at 12 seats
+const PICKED = "trader:smith";
 
 describe("compareBoxes on actor ids", () => {
   test("an actor missing on one side, or off by more than 1 px, is a disagreement", () => {
@@ -108,11 +111,11 @@ describe("runAgree with the actors", () => {
   test("an actor the app does not draw is a disagreement with app null", () => {
     const r = runAgree(
       ["--json"],
-      depsWith((b) => delete b["trader:mason"]),
+      depsWith((b) => delete b[PICKED]),
     );
     expect(r.code).toBe(1);
     expect(level12(r).disagreements).toEqual([
-      { id: "trader:mason", png: actors()["trader:mason"], app: null, deltaPx: null },
+      { id: PICKED, png: actors()[PICKED], app: null, deltaPx: null },
     ]);
   });
 
@@ -130,20 +133,20 @@ describe("runAgree with the actors", () => {
   });
 
   test("an actor 2 px off is a disagreement of 2 px, 1 px off is within the tolerance", () => {
-    const mason = actors()["trader:mason"];
+    const mason = actors()[PICKED];
     expect(mason).toBeDefined();
     const shift = (dx: number) =>
       runAgree(
         ["--json"],
         depsWith((b) => {
-          b["trader:mason"] = { ...(mason ?? B), x: (mason?.x ?? 0) + dx };
+          b[PICKED] = { ...(mason ?? B), x: (mason?.x ?? 0) + dx };
         }),
       );
     expect(shift(1).code).toBe(0);
     const r = shift(2);
     expect(r.code).toBe(1);
     expect(level12(r).disagreements).toEqual([
-      { id: "trader:mason", png: mason, app: { ...mason, x: (mason?.x ?? 0) + 2 }, deltaPx: 2 },
+      { id: PICKED, png: mason, app: { ...mason, x: (mason?.x ?? 0) + 2 }, deltaPx: 2 },
     ]);
   });
 });

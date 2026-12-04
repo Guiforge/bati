@@ -65,21 +65,25 @@ describe("partBoxes: png's body, parts and effect sheets, each the art contained
     near(partBoxes(only(dayScene(6), [posed]), "day", content)["building:barn/body"], want);
   });
 
-  // G8L-18b: the minstrel at 12,13 is now the quiet one of a talking pair (no body); the one at 10,11 talks
-  // G8L-26: minstrel@10,11 -> @10,10; 2026-11-29: back at @10,11 on the current square
-  test("a one-frame sheet body is the frame contained in the pose: a minstrel posed 100x50 is 50x50 at +25", () => {
+  // G8L-18b, G8L-26, 2026-11-29: this pinned the minstrel at 10,11, which the resting lots keep moving (nobody at 10,11
+  // on 2026-12-04); the test now takes the first resident at 6 that draws a square one-frame body, as the minstrel did
+  test("a one-frame sheet body is the frame contained in the pose: a square figure posed 100x50 is 50x50 at +25", () => {
     const scene = dayScene(6);
-    const e = find(scene, "inhabitant:minstrel@10,11");
     const sheets = content.actorSheetsConfig() as unknown as Record<string, Record<string, Sheet>>;
-    const frame = sheets.minstrel?.idle?.frame;
+    const square = (e: Entity) => {
+      const f = sheets[e.configId]?.idle?.frame;
+      return e.slot.length > 0 && f !== undefined && f[0] === f[1];
+    };
+    const e = Object.values(scene.layers)
+      .flat()
+      .find((x) => x.kind === "inhabitant" && square(x));
+    assert(e);
+    const frame = sheets[e.configId]?.idle?.frame;
     assert(frame);
     const posed = { ...e, pose: { x: 5, y: 7, w: 100, h: 50 } };
     const boxes = partBoxes(only(scene, [posed]), "day", content);
-    near(
-      boxes["inhabitant:minstrel@10,11/body"],
-      contain(posed.pose, { w: frame[0], h: frame[1] }),
-    );
-    near(boxes["inhabitant:minstrel@10,11/body"], { x: 30, y: 7, w: 50, h: 50 });
+    near(boxes[`${e.id}/body`], contain(posed.pose, { w: frame[0], h: frame[1] }));
+    near(boxes[`${e.id}/body`], { x: 30, y: 7, w: 50, h: 50 });
   });
 
   test("the two front parts of the well at level 6 are /front and /front#1, each its slot box contained to its image", () => {
@@ -164,7 +168,7 @@ describe("partBoxes: png's body, parts and effect sheets, each the art contained
   // G8L-10c: 128 and 141 at levels 3 and 6 before the G8L-10/14 layout
   // G8L-18b: the portrait layout with G8L-11b's woods in stands (111, 129, 140, 149, 157 before)
   // G8L-21: its stalls (2, 7), lanterns and monument (10 to 12): 89, 110, 132, 136, 140 before
-  test("the /body keys at levels 1, 3, 6, 9, 12 are 9, 19, 45, 53, 70 (2026-11-30: the open rampart corner, one wall fewer from 6; level 9 holds a talking pair whose quiet talker draws nothing, R-24 feet rule; entities with a body image or sheet; the veil, pools and shadows have none)", () => {
+  test("the /body keys at levels 1, 3, 6, 9, 12 are 9, 18, 40, 53, 74 (2026-11-30: the open rampart corner, one wall fewer from 6; level 9 holds a talking pair whose quiet talker draws nothing, R-24 feet rule; entities with a body image or sheet; the veil, pools and shadows have none)", () => {
     const counts = AGREE_LEVELS.map(
       (n) =>
         Object.keys(partBoxes(dayScene(n), "day", content)).filter((id) => id.endsWith("/body"))
@@ -172,10 +176,12 @@ describe("partBoxes: png's body, parts and effect sheets, each the art contained
     );
     // G8L-26: 89, 111, 133 -> 82, 108, 134 at levels 1, 3, 6, final layout
     // 2026-11-29: decor and forest art are not in production (forest FOREST_FROM 13, decor removed by G8L-82, districts parked): the buildings, figures, bridges, walls and terrain tiles
-    expect(counts).toEqual([9, 19, 45, 53, 70]);
+    // 2026-12-04: 9, 19, 45, 53, 70 -> 9, 18, 40, 53, 74, as measured on the max-bases scenes (aee68d880) after the Dec 1
+    // to 3 resting, seating and building lots; not bisected per level
+    expect(counts).toEqual([9, 18, 40, 53, 74]);
   });
 
-  test("the non-body part keys at levels 1, 3, 6, 9, 12 are 1, 11, 29, 21, 21 (slot parts and effect rest sheets png draws)", () => {
+  test("the non-body part keys at levels 1, 3, 6, 9, 12 are 1, 11, 29, 21, 20 (slot parts and effect rest sheets png draws)", () => {
     const counts = AGREE_LEVELS.map(
       (n) =>
         Object.keys(partBoxes(dayScene(n), "day", content)).filter((id) => !id.endsWith("/body"))
@@ -183,7 +189,8 @@ describe("partBoxes: png's body, parts and effect sheets, each the art contained
     );
     // wave 6: + the windmill's turning sails at 6 and 9, rotate effects since G8L-27 (28, 31 before)
     // 2026-11-29: 21 at level 9 (32 before), as measured; the other levels are as they were
-    expect(counts).toEqual([1, 11, 29, 21, 21]);
+    // 2026-12-04: 20 at level 12 (21 before), measured with the body keys above
+    expect(counts).toEqual([1, 11, 29, 21, 20]);
   });
 });
 

@@ -491,11 +491,14 @@ const uriOf = (src: number) => {
   return r?.uri ?? r?.testUri ?? "";
 };
 
+// a mount of the whole map: 5 s alone at load 1, past jest's 5 s default under a full run's load
+const MOUNT_MS = 60_000;
+
 describe.each(CASES)("render audit, level %i %s", (n, light) => {
   let m: Measured;
   beforeAll(async () => {
     m = await measureOnce(n, light);
-  });
+  }, MOUNT_MS);
 
   test("every host type under the map is View, the image host, Svg or an RNSVG virtual type", () => {
     expect(m.hosts.map((h) => h.type).filter((t) => !HOST_TYPES.has(t))).toEqual([]);
@@ -727,7 +730,7 @@ describe("render audit, level 12 day, decor and forest art flagged production: t
   beforeAll(async () => {
     mockProduction.on = true;
     m = await measure(12, "day");
-  });
+  }, MOUNT_MS);
   afterAll(() => {
     mockProduction.on = false;
   });
@@ -834,7 +837,7 @@ describe.each(CASES)(
     let m: Measured;
     beforeAll(async () => {
       m = await measureOnce(n, light);
-    });
+    }, MOUNT_MS);
 
     // images: budget() counts a slot part whose art content has not shipped, the audit's declared() does not; the images case of the main audit covers them
     test("the View and animated hosts equal budget(scene, null) plus the map-level rows", () => {
@@ -861,7 +864,7 @@ describe.each(LIVE)(
     let m: Measured;
     beforeAll(async () => {
       m = await measure(n, light, true, q);
-    });
+    }, MOUNT_MS);
 
     test("the host tree equals the plan-less tree plus budget()'s rows for the plan, exactly", () => {
       assert(m.plan);
@@ -904,7 +907,7 @@ describe.each(CASES)(
     let m: Measured;
     beforeAll(async () => {
       m = await measureOnce(n, light);
-    });
+    }, MOUNT_MS);
 
     test("the mounted RNSVGPath and RNSVGGroup hosts equal budget's pathViews, split by type", () => {
       const r = budget(m.scene, null, "rich", envOf(m), content);

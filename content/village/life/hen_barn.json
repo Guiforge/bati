@@ -1,0 +1,83 @@
+{
+  "id": "hen_barn",
+  "system": "life",
+  "home": "building:barn",
+  "stage": "solid",
+  "light": "night",
+  "count": 2,
+  "perWave": {
+    "max": 2,
+    "more": 0.35
+  },
+  "presence": 1,
+  "sheet": {
+    "id": "hen",
+    "frames": 3,
+    "fps": 8,
+    "anchor": [59, 84],
+    "day": null,
+    "night": null,
+    "production": false
+  },
+  "rest": [0],
+  "rare": {
+    "chance": 0.1,
+    "window": 5
+  },
+  "walk": {
+    "speed": 0.75,
+    "reach": 1
+  },
+  "poses": [
+    {
+      "id": "peck",
+      "weight": 45,
+      "duration": [2000, 4500],
+      "frames": [1, 0, 1, 0],
+      "next": ["scratch", "walk", "startle", "flap"],
+      "opens": true,
+      "rare": false,
+      "walk": false
+    },
+    {
+      "id": "scratch",
+      "weight": 25,
+      "duration": [1800, 3500],
+      "frames": [2, 0, 2, 0],
+      "next": ["peck", "walk", "startle"],
+      "opens": true,
+      "rare": false,
+      "walk": false
+    },
+    {
+      "id": "walk",
+      "weight": 20,
+      "duration": [4500, 6500],
+      "frames": [1, 2],
+      "next": ["peck", "scratch"],
+      "opens": false,
+      "rare": false,
+      "walk": true
+    },
+    {
+      "id": "startle",
+      "weight": 6,
+      "duration": [800, 1500],
+      "frames": [2],
+      "next": ["peck", "scratch", "walk"],
+      "opens": false,
+      "rare": false,
+      "walk": false
+    },
+    {
+      "id": "flap",
+      "weight": 20,
+      "duration": [1500, 2500],
+      "frames": [2, 1, 2, 1],
+      "next": ["peck", "walk"],
+      "opens": false,
+      "rare": true,
+      "walk": false
+    }
+  ]
+}

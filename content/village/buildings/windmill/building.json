@@ -1,0 +1,152 @@
+{
+  "anchors": [
+    { "at": "hand:anchor0", "from": { "rank": 9 }, "kind": "smoke" },
+    { "at": "hand:anchor1", "from": { "rank": 9 }, "kind": "window" },
+    { "at": "hand:anchor2", "from": { "rank": 9 }, "kind": "sail" },
+    { "at": "hand:anchor3", "from": { "rank": 9 }, "kind": "magic" }
+  ],
+  "district": "crafts",
+  "effects": [
+    {
+      "at": "hand:sails_rough",
+      "from": { "rank": 1 },
+      "until": { "rank": 3 },
+      "use": "sails.rough"
+    },
+    {
+      "at": "hand:sails_solid",
+      "from": { "rank": 3 },
+      "until": { "rank": 5 },
+      "use": "sails.solid"
+    },
+    {
+      "at": "hand:sails_grand",
+      "from": { "rank": 5 },
+      "until": { "rank": 7 },
+      "use": "sails.grand"
+    },
+    {
+      "at": "hand:sails_legendary",
+      "from": { "rank": 7 },
+      "until": { "rank": 9 },
+      "use": "sails.legendary"
+    }
+  ],
+  "footprint": [2, 2],
+  "gag": {
+    "beats": [
+      {
+        "beat": "A swollen tight sack tied by a rope to a wooden stake, a plain hat resting on the stake. Sober and quiet, matte, ink outlines, iso angle..",
+        "from": { "rank": 2 },
+        "visual": "elements/gag_2"
+      },
+      {
+        "beat": "A mended sack weighted down with two stones, a plain hat caught on a short wooden rail. Sober and quiet, matte, ink outlines, iso angle..",
+        "from": { "rank": 6 },
+        "visual": "elements/gag_6"
+      },
+      {
+        "beat": "A mended sack weighted with an iron anchor, beside a tall pole whose top carries a plain hat. Sober and quiet, matte, ink outlines, iso angle..",
+        "from": { "rank": 9 },
+        "visual": "elements/gag_10"
+      }
+    ],
+    "slot": "hand:gagSlot"
+  },
+  "id": "windmill",
+  "lights": [
+    { "at": "hand:lit_rough_0", "from": { "rank": 1 }, "kind": "window", "until": { "rank": 3 } },
+    { "at": "hand:lit_rough_1", "from": { "rank": 1 }, "kind": "window", "until": { "rank": 3 } },
+    { "at": "hand:lit_solid_0", "from": { "rank": 3 }, "kind": "window", "until": { "rank": 5 } },
+    { "at": "hand:lit_solid_1", "from": { "rank": 3 }, "kind": "window", "until": { "rank": 5 } },
+    { "at": "hand:lit_solid_2", "from": { "rank": 3 }, "kind": "window", "until": { "rank": 5 } },
+    { "at": "hand:lit_grand_0", "from": { "rank": 5 }, "kind": "window", "until": { "rank": 7 } },
+    { "at": "hand:lit_grand_1", "from": { "rank": 5 }, "kind": "window", "until": { "rank": 7 } },
+    { "at": "hand:lit_grand_2", "from": { "rank": 5 }, "kind": "window", "until": { "rank": 7 } },
+    { "at": "hand:lit_grand_3", "from": { "rank": 5 }, "kind": "window", "until": { "rank": 7 } },
+    { "at": "hand:lit_grand_4", "from": { "rank": 5 }, "kind": "window", "until": { "rank": 7 } },
+    { "at": "hand:lit_grand_5", "from": { "rank": 5 }, "kind": "window", "until": { "rank": 7 } },
+    {
+      "at": "hand:lit_legendary_0",
+      "from": { "rank": 7 },
+      "kind": "window",
+      "until": { "rank": 9 }
+    },
+    {
+      "at": "hand:lit_legendary_1",
+      "from": { "rank": 7 },
+      "kind": "window",
+      "until": { "rank": 9 }
+    },
+    {
+      "at": "hand:lit_legendary_2",
+      "from": { "rank": 7 },
+      "kind": "window",
+      "until": { "rank": 9 }
+    },
+    {
+      "at": "hand:lit_legendary_3",
+      "from": { "rank": 7 },
+      "kind": "window",
+      "until": { "rank": 9 }
+    },
+    {
+      "at": "hand:lit_legendary_4",
+      "from": { "rank": 7 },
+      "kind": "window",
+      "until": { "rank": 9 }
+    },
+    {
+      "at": "hand:lit_legendary_5",
+      "from": { "rank": 7 },
+      "kind": "window",
+      "until": { "rank": 9 }
+    },
+    { "at": "hand:lit_mythic_0", "from": { "rank": 9 }, "kind": "window" },
+    { "at": "hand:lit_mythic_1", "from": { "rank": 9 }, "kind": "window" },
+    { "at": "hand:lit_mythic_2", "from": { "rank": 9 }, "kind": "window" },
+    { "at": "hand:lit_mythic_3", "from": { "rank": 9 }, "kind": "window" },
+    { "at": "hand:lit_mythic_4", "from": { "rank": 9 }, "kind": "window" },
+    { "at": "hand:lit_mythic_5", "from": { "rank": 9 }, "kind": "window" }
+  ],
+  "scale": 1.25,
+  "sounds": [{ "byZoom": true, "loop": "moulin", "maxVolume": 0.7 }],
+  "stages": {
+    "rough": { "anchor": [448, 1085], "production": false, "status": "judged", "visual": "rough" },
+    "solid": { "anchor": [448, 1076], "production": false, "status": "judged", "visual": "solid" },
+    "grand": { "anchor": [448, 1088], "production": false, "status": "judged", "visual": "grand" },
+    "legendary": {
+      "anchor": [448, 1093],
+      "production": false,
+      "status": "judged",
+      "visual": "legendary"
+    },
+    "mythic": { "anchor": [448, 1088], "production": false, "status": "judged", "visual": "mythic" }
+  },
+  "teasers": [
+    {
+      "from": { "rank": 2 },
+      "offset": "hand:teaserAt",
+      "until": { "rank": 3 },
+      "visual": "elements/teaser_r2"
+    },
+    {
+      "from": { "rank": 4 },
+      "offset": "hand:teaserAt",
+      "until": { "rank": 5 },
+      "visual": "elements/teaser_r4"
+    },
+    {
+      "from": { "rank": 6 },
+      "offset": "hand:teaserAt",
+      "until": { "rank": 7 },
+      "visual": "elements/teaser_r6"
+    },
+    {
+      "from": { "rank": 8 },
+      "offset": "hand:teaserAt",
+      "until": { "rank": 9 },
+      "visual": "elements/teaser_r8"
+    }
+  ]
+}

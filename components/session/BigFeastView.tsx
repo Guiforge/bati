@@ -20,7 +20,6 @@ import { headingFont } from "@/components/common/headingFont";
 import { ChevronRight } from "@/components/icons";
 import { AnimalPortrait } from "@/components/village/AnimalPortrait";
 import { Crest, type CrestShape } from "@/components/village/Crest";
-import { CREST_ICON } from "@/components/village/crestText";
 import { getVillageTierAsset } from "@/constants/assetMap";
 import { fade, rawColors } from "@/constants/rawColors";
 import type { Animal, CrestStage } from "@/db/crestRules";
@@ -29,6 +28,7 @@ import type { VillageTier } from "@/db/village";
 import { useGameIcon } from "@/hooks/useGameIcon";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import type { AppLanguage } from "@/src/i18n/deviceLanguage";
+import { CREST_ICON } from "@/src/village/crestText";
 import { useSettingsStore } from "@/stores/settings";
 import {
   ageBody,

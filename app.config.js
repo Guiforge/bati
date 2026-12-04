@@ -87,5 +87,18 @@ module.exports = ({ config } = {}) => {
     ...base,
     android: { ...base.android, versionCode },
     extra: { ...base.extra, changelog: changelogFor(versionCode) },
+    // The atelier (scripts/atelier): the village map alone, as a browser page. Set by its CLI only.
+    ...(process.env.ATELIER_WEB
+      ? {
+          web: { ...base.web, output: "single" },
+          // the atelier's routes are not the app's: a dev server (atelier:live) must not rewrite .expo/types/router.d.ts with them
+          experiments: { ...base.experiments, typedRoutes: false },
+          extra: {
+            ...base.extra,
+            changelog: changelogFor(versionCode),
+            router: { root: "scripts/atelier/web" },
+          },
+        }
+      : {}),
   };
 };

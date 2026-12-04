@@ -1,0 +1,4 @@
+export const point = function (a: number) {
+  "worklet";
+  return { x: a };
+};

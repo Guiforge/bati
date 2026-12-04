@@ -12,8 +12,7 @@ import { headingFont } from "@/components/common/headingFont";
 import { SectionLabel } from "@/components/common/SectionLabel";
 import { oathText } from "@/components/oath/useOathText";
 import { Crest } from "@/components/village/Crest";
-import { crestFootprint } from "@/components/village/crestGeometry";
-import { PRACTICE_KEY, sentence } from "@/components/village/crestText";
+import { crestFootprint } from "@/components/village/crestFootprint";
 import { usePortraitSlug } from "@/components/village/usePortraitSlug";
 import { ANIMAL_PORTRAITS } from "@/constants/animalPortraits";
 import { getExerciseThumb, getVillageTierAsset } from "@/constants/assetMap";
@@ -31,6 +30,7 @@ import type { AppLanguage } from "@/src/i18n/deviceLanguage";
 import { formatList } from "@/src/i18n/list";
 import { localizedName, localizedText, localizedTitle } from "@/src/i18n/localized";
 import { reportError } from "@/src/reportError";
+import { PRACTICE_KEY, sentence } from "@/src/village/crestText";
 import { useSettingsStore } from "@/stores/settings";
 import {
   ageBody,

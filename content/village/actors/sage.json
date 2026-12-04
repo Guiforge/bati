@@ -1,0 +1,37 @@
+{
+  "id": "sage",
+  "system": "trade",
+  "home": "building:observatory",
+  "places": ["building:observatory", "place:square"],
+  "styles": ["stroller", "chatty"],
+  "sheets": {
+    "walk": {
+      "day": "assets/images/village/iso/pieces/villageois_sage_face.webp",
+      "night": "assets/images/village/iso/pieces/villageois_sage_face.webp",
+      "frames": 1,
+      "fps": 8,
+      "anchor": [384, 704],
+      "production": true
+    },
+    "walkBack": {
+      "day": "assets/images/village/iso/pieces/villageois_sage_face.webp",
+      "night": "assets/images/village/iso/pieces/villageois_sage_face.webp",
+      "frames": 1,
+      "fps": 8,
+      "anchor": [384, 704],
+      "production": true
+    },
+    "idle": {
+      "day": "assets/images/village/iso/pieces/villageois_sage_face.webp",
+      "night": "assets/images/village/iso/pieces/villageois_sage_face.webp",
+      "frames": 1,
+      "fps": 8,
+      "anchor": [384, 704],
+      "production": true
+    }
+  },
+  "gesture": "nod",
+  "practice": null,
+  "lines": "villagers.sage",
+  "looks": []
+}

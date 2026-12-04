@@ -366,7 +366,11 @@
         "heroes_hall": 0,
         "champion_arena": 0,
         "high_road": 0
-      }
+      },
+      "vocation": "strength",
+      "seed": 4267999683,
+      "earned": [],
+      "residents": []
     },
     "bosses": [
       {

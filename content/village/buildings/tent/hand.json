@@ -1,0 +1,30 @@
+{
+  "offsets": { "teaserAt": [232, -70] },
+  "points": {
+    "anchor0": [525, 504],
+    "anchor1": [357, 679],
+    "coals_legendary_0": [233, 843],
+    "coals_legendary_1": [428, 913],
+    "g8l19c_ring_rough": [539, 985],
+    "gagSlot": [110, 972],
+    "light0": [245, 870],
+    "light1": [430, 940],
+    "lit_grand_0": [352, 781],
+    "lit_grand_1": [629, 752],
+    "lit_grand_2": [589, 777],
+    "lit_grand_3": [671, 802],
+    "lit_grand_4": [327, 837],
+    "lit_legendary_0": [157, 812],
+    "lit_legendary_1": [230, 833],
+    "lit_legendary_2": [433, 904],
+    "lit_mythic_0": [342, 756],
+    "lit_mythic_1": [405, 844],
+    "lit_mythic_2": [406, 749],
+    "lit_mythic_3": [375, 800],
+    "lit_solid_0": [494, 952],
+    "lit_solid_1": [231, 885],
+    "opening_grand_0": [349, 782],
+    "opening_grand_1": [634, 789],
+    "opening_solid_0": [505, 905]
+  }
+}

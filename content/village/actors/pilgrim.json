@@ -1,0 +1,37 @@
+{
+  "id": "pilgrim",
+  "system": "trade",
+  "home": "building:high_road",
+  "places": ["place:gate"],
+  "styles": ["stroller", "chatty"],
+  "sheets": {
+    "walk": {
+      "day": "assets/images/village/iso/pieces/villageois_minstrel_face.webp",
+      "night": "assets/images/village/iso/pieces/villageois_minstrel_face.webp",
+      "frames": 1,
+      "fps": 8,
+      "anchor": [384, 704],
+      "production": true
+    },
+    "walkBack": {
+      "day": "assets/images/village/iso/pieces/villageois_minstrel_face.webp",
+      "night": "assets/images/village/iso/pieces/villageois_minstrel_face.webp",
+      "frames": 1,
+      "fps": 8,
+      "anchor": [384, 704],
+      "production": true
+    },
+    "idle": {
+      "day": "assets/images/village/iso/pieces/villageois_minstrel_face.webp",
+      "night": "assets/images/village/iso/pieces/villageois_minstrel_face.webp",
+      "frames": 1,
+      "fps": 8,
+      "anchor": [384, 704],
+      "production": true
+    }
+  },
+  "gesture": "nod",
+  "practice": null,
+  "lines": null,
+  "looks": []
+}

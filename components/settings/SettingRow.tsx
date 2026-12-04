@@ -8,6 +8,7 @@ type SettingRowProps = {
   icon: ReactNode;
   label: string;
   value?: string;
+  hint?: string;
   onPress: () => void;
   disabled?: boolean;
   /** Set for a row that is an on/off switch: TalkBack then reads it as one, with its state, and the
@@ -27,6 +28,7 @@ export function SettingRow({
   icon,
   label,
   value,
+  hint,
   onPress,
   disabled,
   checked,
@@ -54,9 +56,16 @@ export function SettingRow({
     >
       <XStack flex={1} items="center" gap="3">
         {icon}
-        <Text flex={1} fontSize="4" fontWeight="bold" color="text">
-          {label}
-        </Text>
+        <YStack flex={1}>
+          <Text fontSize="4" fontWeight="bold" color="text">
+            {label}
+          </Text>
+          {hint ? (
+            <Text fontSize="3" color="textSecondary">
+              {hint}
+            </Text>
+          ) : null}
+        </YStack>
         {checked === undefined && value ? (
           // Capped at just over half the row, and truncated rather than wrapped. `label` holds
           // the `flex={1}`, so it is the half that gives way: an unbounded value — a folder

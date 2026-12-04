@@ -1,0 +1,7 @@
+{
+  "id": "tent",
+  "footprint": [1, 1],
+  "stages": {
+    "rough": { "anchor": [448, 1079], "production": false, "status": "draft", "visual": "rough" }
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "light": "day",
+  "ground": [],
+  "scene": {
+    "layers": {
+      "world": [],
+      "ground": [],
+      "paintedForest": [],
+      "ambiance": [],
+      "objects": [
+        {
+          "id": "animal:birds",
+          "kind": "animal",
+          "layer": "objects",
+          "footprint": {
+            "corner": [0, 0],
+            "size": [1, 1]
+          },
+          "slot": [
+            {
+              "part": "body",
+              "visual": "birds"
+            }
+          ],
+          "rankRule": "fixedSlot",
+          "blocks": "none",
+          "configId": "birds",
+          "traits": {},
+          "pose": {
+            "x": 0,
+            "y": 0,
+            "w": 142,
+            "h": 106
+          }
+        }
+      ],
+      "air": [],
+      "cloudShadows": [],
+      "overlay": []
+    },
+    "occupancy": {
+      "origin": [0, 0],
+      "size": [0, 0],
+      "data": []
+    },
+    "bounds": {
+      "x": 0,
+      "y": 0,
+      "w": 142,
+      "h": 106
+    }
+  }
+}

@@ -2,6 +2,7 @@ import { and, eq, sql } from "drizzle-orm";
 import { getLocales } from "expo-localization";
 import { MAP_STYLE_IDS, type MapStyleId } from "@/constants/mapStyle";
 import { type OutingDisplay, parseOutingDisplay } from "@/constants/outingDisplay";
+import type { QualityLevel } from "@/src/engine/scene/types";
 import { reportError } from "../src/reportError";
 import { db, schema, type TransactionTx, transactionOrFallback } from "./client";
 import type { CrestCoat } from "./crestCoat";
@@ -846,3 +847,38 @@ export const preferences = {
     await setPreference("comebackGreetedAfter", lastWorkoutDate);
   },
 };
+
+/** The level the village map opens at (SPEC "Choosing the quality level" 8), and the phone it was chosen on. */
+export type VillageQualityLevel = {
+  level: QualityLevel;
+  source: "device" | "setting";
+  appVersion: string;
+  device: { model: string; ramClass: "low" | "normal" };
+};
+
+/** The stored level, only when it was written on this device; null otherwise (missing, malformed, another or an unidentified phone). */
+export async function getVillageQualityLevel(
+  device: VillageQualityLevel["device"],
+): Promise<VillageQualityLevel | null> {
+  const raw = await getPreference("villageQualityLevel");
+  if (raw === null) return null;
+  try {
+    const v = JSON.parse(raw) as VillageQualityLevel | null;
+    const ok =
+      v !== null &&
+      (v.level === "rich" || v.level === "standard" || v.level === "lite") &&
+      // an empty model names no phone: two unidentified phones of one RAM class must not share a level
+      device.model !== "" &&
+      v.device?.model === device.model &&
+      v.device.ramClass === device.ramClass;
+    return ok ? v : null;
+  } catch (error) {
+    // A malformed level falls back to the device's own, which the screen then writes over it.
+    reportError("preferences.villageQualityLevel", error);
+    return null;
+  }
+}
+
+export async function setVillageQualityLevel(value: VillageQualityLevel): Promise<void> {
+  await setPreference("villageQualityLevel", JSON.stringify(value));
+}

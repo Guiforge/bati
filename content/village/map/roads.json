@@ -1,0 +1,32 @@
+{
+  "camp": { "kind": "earth", "maxCells": 200, "squareKind": "earth" },
+  "closed": ["plots", "rampart", "offIsland"],
+  "costs": {
+    "bridge": 1,
+    "grass": 12,
+    "grove": null,
+    "path": 1,
+    "rocks": null,
+    "tree": null,
+    "water": null,
+    "waterfall": null
+  },
+  "exits": { "fork": 3.5, "mapMargin": 20, "reach": 8, "samples": 5 },
+  "footpaths": { "from": "door", "to": "nearestRoad" },
+  "kinds": {
+    "earth": { "look": "road_earth", "width": 0.5 },
+    "footpath": { "look": "road_earth", "width": 0.34 },
+    "paving": { "look": "road_paving", "width": 0.94 },
+    "stones": { "look": "road_stones", "width": 0.72 }
+  },
+  "rank": {
+    "anchor": "place:roadRank",
+    "edge": "max",
+    "else": "earth",
+    "metric": "chebyshev",
+    "steps": [[3, "paving"], [7, "stones"]]
+  },
+  "square": { "knots": 8, "radius": 1.5, "salt": 9, "seed": 11 },
+  "traffic": { "lane": 2, "through": 4, "widths": { "lane": 0.6, "main": 0.92, "track": 0.42 } },
+  "wander": { "nodeJitter": 0.12, "period": 7, "seed": 11, "sway": 0.2 }
+}

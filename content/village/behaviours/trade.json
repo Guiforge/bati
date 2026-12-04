@@ -1,0 +1,19 @@
+{
+  "maxMovers": 8,
+  "horizonMs": 14000,
+  "favourScale": 0.35,
+  "maxLegs": 4,
+  "nudge": 4,
+  "speedJitter": 0.1,
+  "headStartMs": 2000,
+  "rankLeadMs": 120,
+  "costs": {
+    "road": 1,
+    "bridge": 1,
+    "grass": 3
+  },
+  "longWalkCells": 4,
+  "partyHeadStartMs": 1500,
+  "sharedPlaces": ["place:square"],
+  "offVeilPlaces": ["place:fire"]
+}

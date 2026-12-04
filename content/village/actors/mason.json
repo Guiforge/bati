@@ -1,0 +1,37 @@
+{
+  "id": "mason",
+  "system": "trade",
+  "home": "building:quarry",
+  "places": ["place:gate"],
+  "styles": ["brisk", "stroller"],
+  "sheets": {
+    "walk": {
+      "day": "assets/images/village/iso/pieces/villageois_champion_face.webp",
+      "night": "assets/images/village/iso/pieces/villageois_champion_face.webp",
+      "frames": 1,
+      "fps": 8,
+      "anchor": [384, 704],
+      "production": true
+    },
+    "walkBack": {
+      "day": "assets/images/village/iso/pieces/villageois_champion_face.webp",
+      "night": "assets/images/village/iso/pieces/villageois_champion_face.webp",
+      "frames": 1,
+      "fps": 8,
+      "anchor": [384, 704],
+      "production": true
+    },
+    "idle": {
+      "day": "assets/images/village/iso/pieces/villageois_champion_face.webp",
+      "night": "assets/images/village/iso/pieces/villageois_champion_face.webp",
+      "frames": 1,
+      "fps": 8,
+      "anchor": [384, 704],
+      "production": true
+    }
+  },
+  "gesture": "pick",
+  "practice": null,
+  "lines": null,
+  "looks": []
+}

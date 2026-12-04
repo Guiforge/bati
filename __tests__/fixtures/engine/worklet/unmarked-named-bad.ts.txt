@@ -1,0 +1,9 @@
+import { useAnimatedStyle } from "react-native-reanimated";
+
+const helper = () => 1;
+
+function styleFn() {
+  return helper();
+}
+
+export const useX = () => useAnimatedStyle(styleFn);

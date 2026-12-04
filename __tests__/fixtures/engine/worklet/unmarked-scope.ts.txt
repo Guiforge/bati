@@ -1,0 +1,13 @@
+import { useAnimatedStyle } from "react-native-reanimated";
+
+export function useX() {
+  const plainLocal = () => 1;
+  function markedLocal() {
+    "worklet";
+    return 2;
+  }
+  function plainDecl() {
+    return 3;
+  }
+  return useAnimatedStyle(() => plainLocal() + markedLocal() + plainDecl());
+}

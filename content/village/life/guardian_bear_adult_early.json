@@ -1,0 +1,117 @@
+{
+  "id": "guardian_bear_adult_early",
+  "system": "life",
+  "home": "place:guardian_bear_early",
+  "stage": null,
+  "light": "any",
+  "crest": "bear.adult",
+  "count": 1,
+  "perWave": {
+    "max": 1,
+    "more": 0
+  },
+  "presence": 1,
+  "sheet": {
+    "id": "guardian_bear_adult",
+    "frames": 14,
+    "fps": 6,
+    "anchor": [165.975, 494.475],
+    "scale": 1.3333333333333333,
+    "day": "assets/images/village/iso/creatures/guardian_bear_adult.webp",
+    "night": "assets/images/village/iso/creatures/guardian_bear_adult.nuit.webp",
+    "production": false
+  },
+  "rest": [0],
+  "rare": {
+    "chance": 0.1,
+    "window": 5
+  },
+  "walk": {
+    "speed": 0.5,
+    "reach": 2
+  },
+  "poses": [
+    {
+      "id": "watch",
+      "weight": 1,
+      "duration": [3000, 6000],
+      "frames": [
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 2, 2, 2, 3, 3,
+        3, 3, 3, 3, 3, 3, 3, 3, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+      ],
+      "next": ["proud", "own", "prowl"],
+      "opens": true,
+      "rare": false,
+      "walk": false
+    },
+    {
+      "id": "proud",
+      "weight": 1,
+      "duration": [3000, 6000],
+      "frames": [
+        4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 8, 8, 5, 5, 6, 6, 7, 7, 7, 7, 7,
+        7, 7, 7, 7, 7, 7, 7, 6, 6, 6, 5, 5, 8, 8, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4
+      ],
+      "next": ["watch", "own"],
+      "opens": true,
+      "rare": false,
+      "walk": false
+    },
+    {
+      "id": "own",
+      "weight": 1,
+      "duration": [3000, 6000],
+      "frames": [
+        9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 10, 10, 10, 10, 10, 10, 11, 11, 11,
+        11, 11, 13, 13, 12, 12, 12, 12, 12, 10, 10, 10, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9
+      ],
+      "next": ["watch", "proud", "stretch"],
+      "opens": true,
+      "rare": false,
+      "walk": false
+    },
+    {
+      "id": "prowl",
+      "weight": 1,
+      "duration": [9000, 11000],
+      "frames": [0],
+      "next": ["watch"],
+      "opens": false,
+      "rare": false,
+      "walk": true
+    },
+    {
+      "id": "stretch",
+      "weight": 1,
+      "duration": [1500, 2500],
+      "frames": [9],
+      "next": ["watch"],
+      "opens": false,
+      "rare": true,
+      "walk": false
+    }
+  ],
+  "byBand": {
+    "dawn": {
+      "poses": {
+        "proud": 6
+      }
+    },
+    "day": {
+      "poses": {
+        "watch": 6
+      }
+    },
+    "dusk": {
+      "poses": {
+        "own": 6
+      }
+    },
+    "night": {
+      "poses": {
+        "watch": 8
+      }
+    }
+  },
+  "breath": true
+}

@@ -1,0 +1,64 @@
+{
+  "id": "flock",
+  "system": "life",
+  "home": "perches",
+  "stage": null,
+  "light": "day",
+  "flights": 0.15,
+  "count": 1,
+  "perWave": {
+    "max": 1,
+    "more": 0
+  },
+  "presence": 1,
+  "sheet": {
+    "id": "bird_flock",
+    "frames": 4,
+    "fps": 7,
+    "anchor": [254, 214],
+    "day": "assets/images/village/iso/creatures/bird_flock.webp",
+    "night": "assets/images/village/iso/creatures/bird_flock.nuit.webp",
+    "production": false
+  },
+  "rest": [0],
+  "rare": {
+    "chance": 0.1,
+    "window": 5
+  },
+  "walk": {
+    "speed": 3,
+    "reach": 3
+  },
+  "poses": [
+    {
+      "id": "perched",
+      "weight": 1,
+      "duration": [2000, 4000],
+      "frames": [0],
+      "next": ["visit", "wheel"],
+      "opens": true,
+      "rare": false,
+      "walk": false
+    },
+    {
+      "id": "visit",
+      "weight": 1,
+      "duration": [9000, 12000],
+      "frames": [0, 1, 2, 3],
+      "next": ["perched"],
+      "opens": false,
+      "rare": false,
+      "walk": true
+    },
+    {
+      "id": "wheel",
+      "weight": 1,
+      "duration": [1200, 2000],
+      "frames": [0],
+      "next": ["perched"],
+      "opens": false,
+      "rare": true,
+      "walk": false
+    }
+  ]
+}

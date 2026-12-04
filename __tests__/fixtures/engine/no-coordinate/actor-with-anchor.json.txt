@@ -1,0 +1,1 @@
+{ "id": "smith", "sheet": { "anchor": [71, 106], "frame": [142, 106], "offset": [3, 4] } }

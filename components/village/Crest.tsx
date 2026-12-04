@@ -17,7 +17,6 @@ import { useGameIcon } from "@/hooks/useGameIcon";
 import {
   ANIMAL_BOX,
   BAND,
-  CREST_PLATE_PAD,
   type CrestSize,
   crossPath,
   DIAMOND,
@@ -30,8 +29,9 @@ import {
   SHIELD,
   VIEW_H,
   VIEW_W,
-} from "./crestGeometry";
-import { CREST_ICON, PRACTICE_KEY, sentence } from "./crestText";
+} from "@/src/village/crestGeometry";
+import { CREST_ICON, PRACTICE_KEY, sentence } from "@/src/village/crestText";
+import { CREST_PLATE_PAD } from "./crestFootprint";
 
 /** What `getCrest` renders, less the evidence and stages the drawing does not read. */
 export type CrestShape = Pick<

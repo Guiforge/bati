@@ -1,0 +1,9 @@
+// @file components/village/engine/VillageMap.tsx
+import pkg from "pkg";
+import { other } from "../../../node_modules/pkg/index";
+export const both = [pkg, other];
+// @file node_modules/pkg/index.ts
+import { ground } from "../../content/village/generated/ground/level-03";
+export const other = ground;
+// @file content/village/generated/ground/level-03.ts
+export const ground = [[0, 1], [1, 0]];

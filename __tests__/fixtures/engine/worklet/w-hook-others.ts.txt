@@ -1,0 +1,25 @@
+import {
+  useAnimatedProps,
+  useAnimatedStyle,
+  useDerivedValue,
+  useFrameCallback,
+} from "react-native-reanimated";
+
+export function useX(x: { value: number }) {
+  useAnimatedStyle(() => {
+    const a = [x.value];
+    return a.length;
+  });
+  useDerivedValue(() => {
+    const a = [x.value];
+    return a.length;
+  });
+  useAnimatedProps(() => {
+    const a = [x.value];
+    return a.length;
+  });
+  useFrameCallback(() => {
+    const a = [x.value];
+    return a.length;
+  });
+}

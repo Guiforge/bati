@@ -6,7 +6,7 @@ import { oathText } from "@/components/oath/useOathText";
 import { spoken } from "@/components/session/bigFeastText";
 import { type Feast, type FeastFacts, rankFeasts } from "@/components/session/feasts";
 import { TonightList } from "@/components/session/TonightList";
-import { crestFootprint } from "@/components/village/crestGeometry";
+import { crestFootprint } from "@/components/village/crestFootprint";
 import { ANIMAL_PORTRAITS } from "@/constants/animalPortraits";
 import { achievementDefinitions } from "@/db/achievements";
 import type { Crest as CrestRead } from "@/db/crest";

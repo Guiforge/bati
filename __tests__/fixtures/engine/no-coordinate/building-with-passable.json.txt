@@ -1,0 +1,1 @@
+{ "id": "forge", "footprint": [3, 2], "passable": [[0, 0], [1, 1]], "anchors": [[10, 20]] }

@@ -1,0 +1,10 @@
+// @file components/village/engine/VillageMap.tsx
+import { ACTOR_IDS } from "@/content/village/generated/cast";
+export const count = ACTOR_IDS.length;
+// @file content/village/generated/cast.ts
+export const ACTOR_IDS = ["farmer", "smith"] as const;
+export type ActorId = (typeof ACTOR_IDS)[number];
+export const ACTOR_HOMES = {
+  farmer: "building:farm",
+  smith: "building:forge",
+} as const;

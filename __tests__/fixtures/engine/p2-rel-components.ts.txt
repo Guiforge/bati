@@ -1,0 +1,3 @@
+import { T } from "../../../components/Tile";
+
+export const bad = T;

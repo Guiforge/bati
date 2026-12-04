@@ -1,0 +1,7 @@
+// @file components/village/engine/VillageMap.tsx
+import type { ground as Level } from "@/content/village/generated/ground/level-03";
+export function groundOf(): typeof Level {
+  return require("@/content/village/generated/ground/level-03").ground;
+}
+// @file content/village/generated/ground/level-03.ts
+export const ground = [[0, 1], [1, 0]];

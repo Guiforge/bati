@@ -14,10 +14,12 @@ import { clientMock, createTestDb } from "./helpers/testDb";
  */
 const t = createTestDb();
 let dir: string;
+const mockReport = jest.fn();
 
 beforeAll(() => {
   jest.resetModules();
   jest.doMock("../db/client", () => clientMock(t));
+  jest.doMock("../src/reportError", () => ({ reportError: mockReport }));
   dir = fs.mkdtempSync(path.join(os.tmpdir(), "bati-keep-"));
 });
 
@@ -151,6 +153,110 @@ test("the hero's animal follows the backup, like the village name", async () => 
   expect(prefs(staged).crestAnimal).toBe("stag");
 });
 
+const CLAIMS = ["villageScenesPlayed", "villageUpgradeBases"];
+
+async function stagedWith(
+  name: string,
+  backupPrefs: Record<string, string>,
+  phone: Record<string, string>,
+) {
+  t.sqlite.prepare("DELETE FROM user_preferences WHERE key IN (?, ?)").run(...CLAIMS);
+  mockReport.mockClear();
+  const staged = path.join(dir, name);
+  await backup().snapshotDatabaseTo(staged);
+  const old = new Database(staged);
+  old.prepare("DELETE FROM user_preferences WHERE key IN (?, ?)").run(...CLAIMS);
+  for (const [k, v] of Object.entries(backupPrefs)) setPref(old, k, v);
+  old.close();
+  for (const [k, v] of Object.entries(phone)) setPref(t.sqlite, k, v);
+  await backup().keepDeviceSettings(staged);
+  return prefs(staged);
+}
+
+test.each(CLAIMS)("%s keeps the highest value per building across both sides", async (key) => {
+  const after = await stagedWith(
+    `max-${key}.db`,
+    { [key]: '{"forge":3,"windmill":1,"well":2}' },
+    { [key]: '{"forge":2,"windmill":4,"tavern":1}' },
+  );
+
+  expect(JSON.parse(after[key] ?? "null")).toEqual({ forge: 3, windmill: 4, well: 2, tavern: 1 });
+  expect(mockReport).not.toHaveBeenCalled();
+});
+
+test.each(CLAIMS)("%s set only on this phone survives the restore", async (key) => {
+  const after = await stagedWith(`phone-only-${key}.db`, {}, { [key]: '{"forge":2}' });
+
+  expect(JSON.parse(after[key] ?? "null")).toEqual({ forge: 2 });
+  expect(mockReport).not.toHaveBeenCalled();
+});
+
+test.each(CLAIMS)("%s set only in the backup arrives", async (key) => {
+  const after = await stagedWith(`backup-only-${key}.db`, { [key]: '{"forge":3}' }, {});
+
+  expect(JSON.parse(after[key] ?? "null")).toEqual({ forge: 3 });
+  expect(mockReport).not.toHaveBeenCalled();
+});
+
+test("the village claims are merged, not in the list of preferences the phone overwrites", () => {
+  for (const key of CLAIMS) {
+    expect(backup().MERGED_PREFERENCES).not.toContain(key);
+    expect(backup().DEVICE_LOCAL_PREFERENCES).not.toContain(key);
+  }
+});
+
+test.each(CLAIMS)(
+  "%s: a malformed value on this phone yields the backup's and is reported",
+  async (key) => {
+    const after = await stagedWith(
+      `bad-phone-${key}.db`,
+      { [key]: '{"forge":3}' },
+      { [key]: "not json" },
+    );
+
+    expect(JSON.parse(after[key] ?? "null")).toEqual({ forge: 3 });
+    expect(mockReport).toHaveBeenCalledTimes(1);
+    expect(mockReport).toHaveBeenCalledWith("backup.keepDeviceSettings", expect.any(Error));
+  },
+);
+
+test.each(CLAIMS)(
+  "%s: a malformed value in the backup yields this phone's and is reported",
+  async (key) => {
+    const after = await stagedWith(
+      `bad-backup-${key}.db`,
+      { [key]: "not json" },
+      { [key]: '{"forge":2}' },
+    );
+
+    expect(JSON.parse(after[key] ?? "null")).toEqual({ forge: 2 });
+    expect(mockReport).toHaveBeenCalledTimes(1);
+    expect(mockReport).toHaveBeenCalledWith("backup.keepDeviceSettings", expect.any(Error));
+  },
+);
+
+test.each(CLAIMS)("%s: a bad entry in the backup's object is dropped and reported", async (key) => {
+  const after = await stagedWith(
+    `bad-entry-backup-${key}.db`,
+    { [key]: '{"forge":"x","well":2}' },
+    { [key]: '{"forge":3}' },
+  );
+
+  expect(JSON.parse(after[key] ?? "null")).toEqual({ forge: 3, well: 2 });
+  expect(mockReport).toHaveBeenCalledWith("backup.keepDeviceSettings", expect.any(Error));
+});
+
+test.each(CLAIMS)("%s: a bad entry in this phone's object is dropped and reported", async (key) => {
+  const after = await stagedWith(
+    `bad-entry-phone-${key}.db`,
+    { [key]: '{"forge":2}' },
+    { [key]: '{"forge":null,"tavern":1}' },
+  );
+
+  expect(JSON.parse(after[key] ?? "null")).toEqual({ forge: 2, tavern: 1 });
+  expect(mockReport).toHaveBeenCalledWith("backup.keepDeviceSettings", expect.any(Error));
+});
+
 test("what this phone wrote to Health Connect leaves in no copy and survives a restore", async () => {
   t.sqlite.exec("DELETE FROM health_export");
   t.sqlite
@@ -256,4 +362,30 @@ test("the route option, the past sessions question and a history run stay this p
   ]);
   restored.close();
   t.sqlite.exec("DELETE FROM user_preferences WHERE key LIKE 'health%'");
+});
+
+describe("villageQualityLevel is device-local", () => {
+  const mine = '{"level":"lite","source":"device","device":{"model":"Mine","ramClass":"low"}}';
+  const theirs =
+    '{"level":"rich","source":"setting","device":{"model":"Theirs","ramClass":"normal"}}';
+
+  test("the list names it as device-local and never as merged", () => {
+    expect(backup().DEVICE_LOCAL_PREFERENCES).toContain("villageQualityLevel");
+    expect(backup().MERGED_PREFERENCES).not.toContain("villageQualityLevel");
+  });
+
+  test("the staged copy holds this phone's level and never the backup's", async () => {
+    const after = await stagedWith(
+      "quality-both.db",
+      { villageQualityLevel: theirs },
+      { villageQualityLevel: mine },
+    );
+    expect(after.villageQualityLevel).toBe(mine);
+  });
+
+  test("a phone with no level of its own drops the backup's", async () => {
+    t.sqlite.prepare("DELETE FROM user_preferences WHERE key = 'villageQualityLevel'").run();
+    const after = await stagedWith("quality-backup-only.db", { villageQualityLevel: theirs }, {});
+    expect(after).not.toHaveProperty("villageQualityLevel");
+  });
 });

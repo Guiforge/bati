@@ -1,0 +1,30 @@
+{
+  "offsets": { "teaserAt": [262, -20] },
+  "points": {
+    "anchor0": [481, 578],
+    "anchor1": [450, 708],
+    "anchor2": [565, 893],
+    "doorway_grand_0": [483, 794],
+    "doorway_legendary_0": [436, 816],
+    "doorway_legendary_1": [487, 903],
+    "doorway_solid_0": [334, 839],
+    "doorway_solid_1": [502, 866],
+    "gagSlot": [140, 1072],
+    "lit_grand_0": [498, 795],
+    "lit_legendary_0": [429, 812],
+    "lit_legendary_1": [316, 808],
+    "lit_legendary_2": [487, 883],
+    "lit_mythic_0": [292, 763],
+    "lit_solid_0": [492, 864],
+    "lit_solid_1": [330, 852],
+    "pane_grand_0": [312, 788],
+    "pane_legendary_0": [316, 806],
+    "pane_solid_0": [576, 846],
+    "sign_smoke_chimney_grand": [435, 540],
+    "sign_smoke_chimney_left_mythic": [243, 594],
+    "sign_smoke_chimney_legendary": [432, 632],
+    "sign_smoke_chimney_mythic": [481, 576],
+    "sign_smoke_chimney_rough": [462, 738],
+    "sign_smoke_chimney_solid": [422, 672]
+  }
+}

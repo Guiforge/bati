@@ -1,0 +1,6 @@
+{
+  "providers": {
+    "bfl": { "licence": "CC BY-SA 4.0", "match": "Black Forest Labs" },
+    "openai": { "licence": "CC BY-SA 4.0", "match": "OpenAI" }
+  }
+}

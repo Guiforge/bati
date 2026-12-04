@@ -1,0 +1,222 @@
+{
+  "allowed": ["night", "dusk"],
+  "biomes": {
+    "default": {
+      "decor": {
+        "colours": {
+          "grove": "isoTree",
+          "rocks": "isoRock",
+          "tree": "isoTree"
+        },
+        "family": "decor"
+      },
+      "fire": {
+        "core": "isoFlammeCoeur",
+        "flame": "isoFlamme",
+        "glow": "isoLueur",
+        "ink": "isoInk",
+        "smoke": "isoFumee"
+      },
+      "ground": {
+        "cliff": "isoCliff",
+        "cliffShadow": "isoCliffShadow",
+        "forestEdge": "isoForetSol",
+        "grass": "isoPre",
+        "grassAlt": "isoPreAlt",
+        "grassShadow": "isoPreOmbre",
+        "ink": "isoInk",
+        "path": "isoChemin",
+        "pathShadow": "isoCheminOmbre",
+        "pavedStreet": "isoRuePave",
+        "plinthShadow": "isoSocleShadow",
+        "plot": "isoTerre",
+        "pool": "isoAmberPool",
+        "stonedStreet": "isoRueEmpierree"
+      },
+      "pride": {
+        "cloth": "isoBanniere",
+        "glint": "isoEclat",
+        "ink": "isoInk",
+        "pole": "isoTronc",
+        "trim": "resourceGold",
+        "window": "isoLueur"
+      },
+      "smallLife": { "firefly": "isoLuciole" },
+      "variants": {
+        "chance": 0.15,
+        "darkening": {
+          "colour": "isoInk",
+          "opacities": [0.4, 0.24, 0.1]
+        },
+        "decals": {
+          "bush": {
+            "colour": "isoBuisson",
+            "onPath": false,
+            "stroke": 1.2,
+            "weight": 2
+          },
+          "flower": {
+            "colour": "isoFleur",
+            "onPath": false,
+            "stroke": 1.2,
+            "weight": 1
+          },
+          "leaf": {
+            "colour": "isoFeuille",
+            "onPath": true,
+            "stroke": 1.2,
+            "weight": 0
+          },
+          "pebble": {
+            "colour": "isoCaillou",
+            "onPath": true,
+            "stroke": 1.2,
+            "weight": 3
+          },
+          "scree": {
+            "colour": "isoRocaille",
+            "onPath": false,
+            "stroke": 1.2,
+            "weight": 1
+          },
+          "tallGrass": {
+            "colour": "isoHerbeHaute",
+            "onPath": false,
+            "stroke": 1.2,
+            "weight": 3
+          },
+          "tuft": {
+            "colour": "isoTouffe",
+            "onPath": false,
+            "stroke": 1.2,
+            "weight": 4
+          }
+        },
+        "earth": [
+          {
+            "colour": "isoTerre",
+            "weight": 4
+          },
+          {
+            "colour": "isoTerreAlt",
+            "weight": 2
+          },
+          {
+            "colour": "isoTerreSombre",
+            "weight": 2
+          }
+        ],
+        "edgeChance": 0.24,
+        "grass": [
+          {
+            "colour": "isoPreProfond",
+            "weight": 2
+          },
+          {
+            "colour": "isoPreAlt",
+            "weight": 3
+          },
+          {
+            "colour": "isoPre",
+            "weight": 5
+          },
+          {
+            "colour": "isoPreMousse",
+            "weight": 1
+          },
+          {
+            "colour": "isoPreClair",
+            "weight": 2
+          },
+          {
+            "colour": "isoPreSauge",
+            "weight": 2
+          },
+          {
+            "colour": "isoPreSec",
+            "weight": 1
+          }
+        ],
+        "patch": 4,
+        "path": [
+          {
+            "colour": "isoCheminSombre",
+            "weight": 2
+          },
+          {
+            "colour": "isoChemin",
+            "weight": 5
+          },
+          {
+            "colour": "isoCheminClair",
+            "weight": 2
+          }
+        ],
+        "pathEdge": "isoRocaille",
+        "pebbleRing": {
+          "rx": 1.8,
+          "ry": 1,
+          "stroke": 1.1
+        },
+        "seed": 7
+      },
+      "water": {
+        "colours": {
+          "bank": "isoTerreSombre",
+          "bankShadow": "isoCheminOmbre",
+          "core": "isoEauNuitCoeur",
+          "foam": "isoEcumeNuit",
+          "veil": "isoShadowVeil",
+          "water": "isoEauNuit",
+          "waterShadow": "isoEauNuitOmbre"
+        },
+        "family": "eau"
+      },
+      "world": {
+        "colours": {
+          "conifer": "isoArbreConifere",
+          "farForest": "isoForetLoin",
+          "forestGround": "isoForetSol",
+          "ink": "isoInk",
+          "paleTree": "isoArbreClair",
+          "rock": "isoRocheMonde",
+          "roundTree": "isoArbreRond",
+          "trunk": "isoTronc",
+          "veil": "isoNuitVoile",
+          "veilNone": "isoNuitVoileNul"
+        },
+        "seed": 20261030
+      }
+    }
+  },
+  "day": {
+    "veil": "isoJourVoile",
+    "vignette": "isoJourVignette",
+    "vignetteNone": "isoJourVignetteNul",
+    "wash": "isoJourLavis",
+    "washOpacity": 0.14
+  },
+  "dayHours": [7, 20],
+  "life": {
+    "day": {
+      "animals": true,
+      "birds": true,
+      "fireGlow": false,
+      "fireflies": false
+    },
+    "night": {
+      "animals": true,
+      "birds": false,
+      "fireGlow": true,
+      "fireflies": true
+    }
+  },
+  "night": {
+    "emissive": "emissive",
+    "light": "moon",
+    "materials": "materials",
+    "pools": "pools",
+    "tones": "tones",
+    "veil": "biome:world.colours.veil"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "name": "bati-render",
+  "private": true,
+  "description": "Libraries of `engine png`, kept out of the root lockfile so F-Droid's npm ci never installs them (SPEC.md, Scene to PNG).",
+  "type": "module",
+  "dependencies": {
+    "@jsquash/webp": "1.5.0",
+    "pngjs": "7.0.0"
+  }
+}

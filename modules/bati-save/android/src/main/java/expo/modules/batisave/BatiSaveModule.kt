@@ -1,6 +1,7 @@
 package expo.modules.batisave
 
 import android.app.Activity
+import android.app.ActivityManager
 import android.app.KeyguardManager
 import android.content.ActivityNotFoundException
 import android.content.ClipData
@@ -95,6 +96,15 @@ class BatiSaveModule : Module() {
       Function("isDeviceSecure") {
         val context = appContext.reactContext ?: throw Exceptions.ReactContextLost()
         (context.getSystemService(Context.KEYGUARD_SERVICE) as KeyguardManager).isDeviceSecure
+      }
+
+      /** The phone's RAM class: whether Android flags it low-RAM, and its total memory in bytes. */
+      Function("ramInfo") {
+        val context = appContext.reactContext ?: throw Exceptions.ReactContextLost()
+        val am = context.getSystemService(Context.ACTIVITY_SERVICE) as ActivityManager
+        val info = ActivityManager.MemoryInfo()
+        am.getMemoryInfo(info)
+        mapOf("lowRam" to am.isLowRamDevice, "totalMemBytes" to info.totalMem.toDouble())
       }
 
       AsyncFunction("writeTo") Coroutine { uri: String, sourcePath: String ->

@@ -1,0 +1,17 @@
+import { useAnimatedReaction, useAnimatedStyle } from "react-native-reanimated";
+
+const plain = (t: number) => t * 2;
+
+function alsoPlain(t: number) {
+  return t + 1;
+}
+
+export function useX(t: { value: number }) {
+  useAnimatedReaction(
+    () => plain(t.value),
+    (next) => {
+      alsoPlain(next);
+    },
+  );
+  return useAnimatedStyle(() => ({ opacity: plain(t.value) }));
+}

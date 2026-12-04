@@ -1,0 +1,73 @@
+{
+  "id": "fireflies",
+  "system": "life",
+  "home": "place:forestEdge",
+  "stage": null,
+  "light": "night",
+  "count": 10,
+  "perWave": {
+    "max": 2,
+    "more": 1
+  },
+  "presence": 1,
+  "sheet": {
+    "id": "firefly",
+    "frames": 2,
+    "fps": 8,
+    "anchor": [0, 0],
+    "day": null,
+    "night": null,
+    "production": false
+  },
+  "rest": [0],
+  "rare": {
+    "chance": 0.1,
+    "window": 5
+  },
+  "walk": {
+    "speed": 0.1,
+    "reach": 0.25
+  },
+  "poses": [
+    {
+      "id": "glow",
+      "weight": 50,
+      "duration": [2000, 4000],
+      "frames": [0, 1, 0],
+      "next": ["pulse", "drift", "sync"],
+      "opens": true,
+      "rare": false,
+      "walk": false
+    },
+    {
+      "id": "pulse",
+      "weight": 30,
+      "duration": [1500, 3000],
+      "frames": [0, 1, 0, 1],
+      "next": ["glow", "drift"],
+      "opens": false,
+      "rare": false,
+      "walk": false
+    },
+    {
+      "id": "drift",
+      "weight": 20,
+      "duration": [6000, 8000],
+      "frames": [1, 0],
+      "next": ["glow", "pulse"],
+      "opens": false,
+      "rare": false,
+      "walk": true
+    },
+    {
+      "id": "sync",
+      "weight": 10,
+      "duration": [1500, 2500],
+      "frames": [1],
+      "next": ["glow"],
+      "opens": false,
+      "rare": true,
+      "walk": false
+    }
+  ]
+}

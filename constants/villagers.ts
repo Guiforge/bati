@@ -58,18 +58,18 @@
  *
  * ## The cast
  *
- * Four named villagers, each anchored to a building the village already paints, so the cast
+ * Seven named villagers, each anchored to a building the village already paints, so the cast
  * cannot drift into inventing places that do not exist:
  *
  * | id | who | building | owns |
  * |---|---|---|---|
- * | `smith` | the Smith — gruff, concrete, talks about material | `armory` | records, strength |
+ * | `smith` | the Smith — gruff, concrete, talks about material | `forge` | records, strength |
  * | `watcher` | the Watcher — dry, tactical, sees things coming | `watchtower` | bosses, adventures |
  * | `sage` | the Sage — slow, sententious, takes the long view | `observatory` | guides, rest, returns |
  * | `champion` | the Champion — brief, technical, peer to peer | `champion_arena` | victories, firsts |
  * | `herbalist` | the Herbalist — brisk, knowing, unbribable | `druid_grove` | recovery, deloads |
  * | `minstrel` | the Minstrel — delighted, already telling it | `campfire` | streaks, comebacks |
- * | `farmer` | the Farmer — calm, unimpressed by hardship | `barn` | the ordinary daily work |
+ * | `farmer` | the Farmer — calm, unimpressed by hardship | `farm` | the ordinary daily work |
  *
  * **Villagers do not have glowing eyes.** The six player avatars all do, because the player is
  * the exceptional one. That single rule is what stops a villager reading as a second player
@@ -78,15 +78,10 @@
  * Full design: docs/gameplay/villagers.md.
  */
 
-export const VILLAGER_IDS = [
-  "smith",
-  "watcher",
-  "sage",
-  "champion",
-  "herbalist",
-  "minstrel",
-  "farmer",
-] as const;
+import { ACTOR_IDS } from "@/content/village/generated/cast";
+
+// One registry: add a villager in content/village/actors, then `npm run content`.
+export const VILLAGER_IDS = ACTOR_IDS;
 export type VillagerId = (typeof VILLAGER_IDS)[number];
 
 /**

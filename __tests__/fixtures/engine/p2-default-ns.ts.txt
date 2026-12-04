@@ -1,0 +1,3 @@
+import R, * as NS from "react";
+
+export const bad = [R, NS];

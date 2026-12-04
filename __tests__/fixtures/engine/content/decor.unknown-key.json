@@ -1,0 +1,86 @@
+{
+  "edge": [
+    {
+      "id": "decor:bosquet_b@-12,-13",
+      "name": "bosquet_b",
+      "kind": "bosquet",
+      "cell": [-12, -13],
+      "family": "decor",
+      "building": null,
+      "mirror": false
+    },
+    {
+      "id": "decor:arbre_a@-10,-12",
+      "name": "arbre_a",
+      "kind": "arbre",
+      "cell": [-10, -12],
+      "family": "decor",
+      "building": "druid_grove",
+      "mirror": false
+    }
+  ],
+  "props": [
+    {
+      "id": "decor:lanterne_1@9,11",
+      "name": "lanterne_1",
+      "cell": [9, 11],
+      "footprint": [1, 1],
+      "building": null,
+      "from": 1,
+      "until": null,
+      "foot": null,
+      "onTop": null,
+      "roofOffset": null,
+      "offIsland": null,
+      "mirror": null
+    },
+    {
+      "id": "decor:chat_1@4,7",
+      "name": "chat_1",
+      "cell": [4, 7],
+      "footprint": [1, 1],
+      "building": "farm",
+      "from": 3,
+      "until": null,
+      "foot": null,
+      "onTop": "farm",
+      "roofOffset": {
+        "grand": [-6, 19],
+        "solid": [-6, 9]
+      },
+      "offIsland": null,
+      "mirror": null
+    },
+    {
+      "id": "decor:charrette_1@18,22",
+      "name": "charrette_1",
+      "cell": [18, 22],
+      "footprint": [1, 1],
+      "building": null,
+      "from": 4,
+      "until": null,
+      "foot": [18.15, 22.54],
+      "onTop": null,
+      "roofOffset": null,
+      "offIsland": true,
+      "mirror": true
+    },
+    {
+      "id": "decor:etal_1@9,12",
+      "name": "etal_1",
+      "cell": [9, 12],
+      "footprint": [1, 1],
+      "building": "fountain",
+      "from": 6,
+      "until": 8,
+      "foot": null,
+      "onTop": null,
+      "roofOffset": null,
+      "offIsland": null,
+      "mirror": null
+    }
+  ],
+  "forestMasses": ["feuillus", "melangee", "bouleaux", "dense"],
+  "forestBorders": ["bord_coniferes", "bord_crete"],
+  "extra": 1
+}

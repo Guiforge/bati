@@ -1,0 +1,60 @@
+// Rejects an allocation inside a worklet (docs/architecture/engine/SPEC.md, "Hidden work, guarded
+// in jest", item 5): an array literal, an object literal, a `.map(` or `.join(` call (also
+// optional-chained), or a template string, with or without substitutions, however deep (if, for).
+// A worklet runs every frame on the UI thread, so each of these is an allocation per frame and a
+// GC pause that drops frames. Each allocation is reported once, on the node itself.
+// What counts as a worklet: any function whose body has a "worklet" directive (declaration,
+// expression, arrow with a block body, object or class method; a comment or "use strict" before
+// it does not matter), and any function inside the callback of useAnimatedStyle,
+// useAnimatedReaction, useDerivedValue, useAnimatedProps, useFrameCallback, runOnUI or scheduleOnUI, which Reanimated
+// workletizes with no directive. Any ancestor counts, so a helper nested in a worklet is covered;
+// a plain function that merely wraps a worklet is not.
+// Exemption: the value a useAnimatedStyle or useAnimatedProps callback returns (an arrow's
+// expression body, or the argument of a top-level `return` of that callback, not of a nested
+// function), with every object and array nested in it, directive or not. Reanimated needs that
+// style object: it is the hook's output, not per-frame scratch. All else in the callback is flagged.
+// Scoped by the biome.json override on src/engine and components/village/engine.
+// Known limits: only the spec's list is matched (filter, slice, concat, new Array, String() still
+// pass), a namespaced call such as `R.useAnimatedStyle(...)` is not recognised as a hook, a
+// `return` nested in an if or loop of a style callback is not exempt, a computed `xs["map"]()` is not caught, and a hook callback passed by name is not
+// followed (the jest suite checks that the called functions are worklets).
+// Regexes use (?:...) groups: a capture group makes Biome report the plugin as errored at info
+// level and let the code through. The message is a raw`...` snippet: a "..." string with escaped
+// quotes is mangled by Biome.
+language js
+
+or {
+  JsArrayExpression(),
+  JsObjectExpression(),
+  JsTemplateExpression(),
+  `$o.map($args)`,
+  `$o?.map($args)`,
+  `$o.join($args)`,
+  `$o?.join($args)`
+} as $alloc where {
+  or {
+    $alloc <: within JsFunctionBody(directives=some JsDirective() as $d where {
+      $d <: r"(?s)['\"]worklet['\"];?"
+    }),
+    $alloc <: within or {
+      JsArrowFunctionExpression(),
+      JsFunctionExpression()
+    } as $cb where {
+      $cb <: within `$callee($_)` where {
+        $callee <: r"(?:useAnimatedStyle|useAnimatedReaction|useDerivedValue|useAnimatedProps|useFrameCallback|runOnUI|scheduleOnUI)"
+      }
+    }
+  },
+  not {
+    $alloc <: within `$styleHook($styleCb)` where {
+      $styleHook <: r"(?:useAnimatedStyle|useAnimatedProps)",
+      or {
+        and { $styleCb <: JsArrowFunctionExpression(body=$ret), $ret <: not JsFunctionBody() },
+        $styleCb <: JsArrowFunctionExpression(body=JsFunctionBody(statements=some JsReturnStatement(argument=$ret))),
+        $styleCb <: JsFunctionExpression(body=JsFunctionBody(statements=some JsReturnStatement(argument=$ret)))
+      },
+      $ret <: contains $alloc
+    }
+  },
+  register_diagnostic(span=$alloc, message=raw`a "worklet" function must not allocate: no array or object literal, .map, .join or template string (an allocation per frame on the UI thread)`)
+}

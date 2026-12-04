@@ -1,0 +1,4 @@
+export const pair = (a: number, b: number) => {
+  "worklet";
+  return [a, b];
+};

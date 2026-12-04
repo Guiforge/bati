@@ -1,13 +1,21 @@
-import { AccessibilityInfo } from "react-native";
+import { AccessibilityInfo, Platform } from "react-native";
 import { create } from "zustand";
 import { type AvatarId, avatarIds, isAvatarId } from "@/constants/avatars";
 import type { MapStyleId } from "@/constants/mapStyle";
 import type { OutingDisplay } from "@/constants/outingDisplay";
 import { preferences } from "@/db";
-import type { DistanceUnit, PrepMode, WarmupTransition } from "@/db/preferences";
+import type {
+  DistanceUnit,
+  PrepMode,
+  VillageQualityLevel,
+  WarmupTransition,
+} from "@/db/preferences";
 import type { Locomotion } from "@/db/schema";
 import { i18n } from "@/i18n";
+import { deviceMemory } from "@/modules/bati-save";
 import { portLegacyAvatar } from "@/src/customAvatar";
+import { initialLevel } from "@/src/engine/quality/levels";
+import type { QualityLevel } from "@/src/engine/scene/types";
 import {
   type AppLanguage,
   getDevicePreferredAppLanguage,
@@ -18,6 +26,22 @@ import { reportError } from "@/src/reportError";
 import { requestWidgetsUpdate } from "@/src/widget";
 
 export type { AppLanguage };
+
+// ponytail: a copy of VillageScene's `thisDevice`. The two must agree, or a setting is written
+// under a key the map never reads. The fix is one exported function both call.
+function thisDevice(): VillageQualityLevel["device"] {
+  const c = Platform.constants as Record<string, unknown> | undefined;
+  return {
+    model: [c?.Brand, c?.Model].filter(Boolean).join(" "),
+    ramClass: initialLevel(deviceMemory()) === "lite" ? "low" : "normal",
+  };
+}
+
+// Loaded on first use: every other read here goes through `@/db`, which suites mock whole, and a
+// static import of db/preferences (src/updateCheck imports it too) would open the real database in each.
+const villageQualityDb = () => require("@/db/preferences") as typeof import("@/db/preferences");
+const currentAppVersion = () =>
+  (require("@/src/updateCheck") as typeof import("@/src/updateCheck")).appVersion;
 
 function normalizeAvatarId(value: string | null | undefined): AvatarId {
   return isAvatarId(value) ? value : avatarIds[0];
@@ -37,6 +61,8 @@ interface SettingsState {
   mapTilesEnabled: boolean;
   /** Which basemap look, under the tiles consent above; per device. */
   mapStyle: MapStyleId;
+  /** null until loaded; SPEC "Choosing the quality level" 5 and 8. */
+  villageQuality: { level: QualityLevel; source: "device" | "setting" } | null;
   /**
    * Whether the app may ask GitHub, once a day, whether a newer version has been published. The
    * other network call, off until asked for the same reason. See `src/updateCheck.ts`.
@@ -65,6 +91,8 @@ interface SettingsState {
   setDistanceUnit: (unit: DistanceUnit) => Promise<void>;
   setMapTilesEnabled: (enabled: boolean) => Promise<void>;
   setMapStyle: (id: MapStyleId) => Promise<void>;
+  loadVillageQuality: () => Promise<void>;
+  setVillageQuality: (level: "rich" | "lite") => Promise<void>;
   setUpdateCheckEnabled: (enabled: boolean) => Promise<void>;
   setPrepMode: (mode: PrepMode) => Promise<void>;
   setWarmupTransition: (value: WarmupTransition) => Promise<void>;
@@ -193,6 +221,7 @@ export const useSettingsStore = create<SettingsState>((set, get) => ({
   // what reaches a third party, so an unanswered question is a no. Both of them.
   mapTilesEnabled: false,
   mapStyle: "ember",
+  villageQuality: null,
   updateCheckEnabled: false,
   prepMode: "timer",
   warmupTransition: "auto",
@@ -248,6 +277,38 @@ export const useSettingsStore = create<SettingsState>((set, get) => ({
   setMapTilesEnabled: async (enabled) => {
     set({ mapTilesEnabled: enabled });
     await preferences.setMapTilesEnabled(enabled);
+  },
+
+  loadVillageQuality: async () => {
+    const device = thisDevice();
+    // An unidentified phone reads nothing back (getVillageQualityLevel): a choice there would be wired to nothing.
+    if (device.model === "") return;
+    let stored: VillageQualityLevel | null = null;
+    try {
+      stored = await villageQualityDb().getVillageQualityLevel(device);
+    } catch (error) {
+      reportError("settings.villageQualityRead", error);
+    }
+    set({
+      villageQuality: stored
+        ? { level: stored.level, source: stored.source }
+        : { level: initialLevel(deviceMemory()), source: "device" },
+    });
+  },
+
+  setVillageQuality: async (level) => {
+    try {
+      await villageQualityDb().setVillageQualityLevel({
+        level,
+        source: "setting",
+        appVersion: currentAppVersion(),
+        device: thisDevice(),
+      });
+    } catch (error) {
+      reportError("settings.villageQualityWrite", error);
+      return;
+    }
+    set({ villageQuality: { level, source: "setting" } });
   },
 
   setMapStyle: async (id) => {

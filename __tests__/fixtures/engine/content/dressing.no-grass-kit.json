@@ -1,0 +1,13 @@
+{
+  "kits": {
+    "path": {
+      "earth": {
+        "look": "skirt_earth",
+        "margin": 0.15,
+        "jitter": 0.5
+      },
+      "pieces": ["rochers_a"],
+      "density": 0.5
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "map:1:day": {
+    "cornersClosed": 3,
+    "largestFlat": 0.05,
+    "nearBlack": 0.16,
+    "valueRange": 0.6,
+    "villageWidth": 0.8,
+    "warmAccent": 0.1
+  },
+  "map:2:day": { "villageWidth": 0.5 }
+}

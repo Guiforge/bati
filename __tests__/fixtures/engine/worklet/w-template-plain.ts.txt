@@ -1,0 +1,4 @@
+export function label(): string {
+  "worklet";
+  return `idle`;
+}

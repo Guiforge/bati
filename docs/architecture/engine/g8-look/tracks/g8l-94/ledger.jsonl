@@ -1,0 +1,8 @@
+{"model": "gpt-image-2.6-sunburst", "size": "1024x1024", "quality": "high", "complexity": "medium", "dollars": 0.0707, "out": "armory_c0.png", "seconds": 28, "error": null}
+{"model": "gpt-image-2.6-sunburst", "size": "1024x1024", "quality": "high", "complexity": "medium", "dollars": 0.0707, "out": "armory_c1.png", "seconds": 30, "error": null}
+{"model": "gpt-image-2.6-sunburst", "size": "1536x928", "quality": "high", "complexity": "medium", "dollars": 0.0484, "out": "heart_c0.png", "seconds": 24, "error": null}
+{"model": "gpt-image-2.6-sunburst", "size": "1536x928", "quality": "high", "complexity": "medium", "dollars": 0.0484, "out": "heart_c1.png", "seconds": 21, "error": null}
+{"model": "gpt-image-2.6-sunburst", "size": "1104x1104", "quality": "high", "complexity": "medium", "dollars": 0.0672, "out": "tour_c0.png", "seconds": 32, "error": null}
+{"model": "gpt-image-2.6-sunburst", "size": "1104x1104", "quality": "high", "complexity": "medium", "dollars": 0.0672, "out": "tour_c1.png", "seconds": 31, "error": null}
+{"model": "gpt-image-2.6-sunburst", "size": "1536x1024", "quality": "high", "complexity": "medium", "dollars": 0.0548, "out": "flags_c0.png", "seconds": 22, "error": null}
+{"model": "gpt-image-2.6-sunburst", "size": "1536x1024", "quality": "high", "complexity": "medium", "dollars": 0.0548, "out": "flags_c1.png", "seconds": 26, "error": null}

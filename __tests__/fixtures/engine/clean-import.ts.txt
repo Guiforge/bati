@@ -1,0 +1,4 @@
+// Fixture, copied to src/engine/core/ by engine-imports.test.ts. Not compiled.
+import type { Grid } from "./grid";
+
+export type Clean = Grid;

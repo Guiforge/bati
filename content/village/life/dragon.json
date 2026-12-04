@@ -1,0 +1,73 @@
+{
+  "id": "dragon",
+  "system": "life",
+  "home": "building:dragon_lair",
+  "stage": "mythic",
+  "light": "any",
+  "count": 1,
+  "perWave": {
+    "max": 1,
+    "more": 0
+  },
+  "presence": 1,
+  "sheet": {
+    "id": "dragon",
+    "frames": 3,
+    "fps": 8,
+    "anchor": [0, 0],
+    "day": null,
+    "night": null,
+    "production": false
+  },
+  "rest": [0],
+  "rare": {
+    "chance": 0.1,
+    "window": 5
+  },
+  "walk": {
+    "speed": 0.3,
+    "reach": 1
+  },
+  "poses": [
+    {
+      "id": "breathe",
+      "weight": 60,
+      "duration": [3000, 6000],
+      "frames": [0, 1, 0],
+      "next": ["stir", "step", "wake"],
+      "opens": true,
+      "rare": false,
+      "walk": false
+    },
+    {
+      "id": "stir",
+      "weight": 25,
+      "duration": [1500, 3000],
+      "frames": [1, 2, 1],
+      "next": ["breathe", "step"],
+      "opens": false,
+      "rare": false,
+      "walk": false
+    },
+    {
+      "id": "step",
+      "weight": 15,
+      "duration": [7500, 10000],
+      "frames": [1, 2],
+      "next": ["breathe"],
+      "opens": false,
+      "rare": false,
+      "walk": true
+    },
+    {
+      "id": "wake",
+      "weight": 5,
+      "duration": [2000, 3000],
+      "frames": [2],
+      "next": ["breathe"],
+      "opens": false,
+      "rare": true,
+      "walk": false
+    }
+  ]
+}

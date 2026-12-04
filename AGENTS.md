@@ -9,10 +9,11 @@ SQLite + Drizzle for offline-first persistence and Expo Router for navigation. W
 ## Commands
 
 ```bash
-npx tsc --noEmit                 # types, whole project (tests included)
+npm run typecheck                # types, whole project (tests included); never `npx tsc`, which in a worktree with no node_modules downloads its own TypeScript and prints nothing
 npx biome check <files>          # lint + format, the files you touched
 npm run check                    # biome --write on the WHOLE tree + tsc: rewrites files you did not touch
 npx jest __tests__/<file>        # one suite
+npx jest -c jest.engine.config.js <name>   # one village engine suite (`engine-*`, `village-engine-*`): a run of their own, `npm run test:engine`, see src/engine/README.md
 npm run test:quick               # suites importing an uncommitted file: a loop, never a gate
 npm run deadcode                 # knip, 2 s, also the pre-push hook
 npm run licenses:check           # when the lockfile moves
@@ -25,6 +26,8 @@ Builds and measurements (dev, `--no-dev --minify`, `.perf` release): the `androi
 
 - **The full `npm test`** by default: CI runs it on every pull request and that is the gate. Run it
   by hand when a change touches jest, `jest.setup.ts` or Expo's globals, on the current LTS.
+- **`npm run test:engine`** (25 min sharded in CI, longer locally) unless you touched the village engine:
+  CI starts it only when an engine path moves, plus once a week. Never add a heavy suite to `npm test`.
 - **Expo Go**: it cannot run this app; use the dev build.
 - **`adb uninstall com.guiforge.bati`** (or `pm clear` on it) to fix `INSTALL_FAILED_UPDATE_INCOMPATIBLE`:
   it deletes the hero's SQLite database. The dev build installs beside it as `com.guiforge.bati.dev`

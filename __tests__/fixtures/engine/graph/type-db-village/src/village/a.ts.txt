@@ -1,0 +1,2 @@
+import type { T } from "@/db/schema";
+export type A = T;

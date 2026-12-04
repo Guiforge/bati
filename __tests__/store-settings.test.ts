@@ -32,6 +32,12 @@ const requestWidgetsUpdate = jest.fn<Promise<void>, []>();
 const reportError = jest.fn();
 const portLegacyAvatar = jest.fn<Promise<string | null>, [string]>();
 
+const villagePrefs = {
+  getVillageQualityLevel: jest.fn<Promise<unknown>, [unknown]>(),
+  setVillageQualityLevel: jest.fn<Promise<void>, [unknown]>(),
+};
+let phoneMemory = { lowRam: false, totalMemBytes: 8 * 1024 ** 3 };
+
 const keepAwake = {
   keepAwakeSet: jest.fn<Promise<string[]>, []>(),
   setKeepAwake: jest.fn<Promise<string[]>, [string, boolean]>(),
@@ -79,6 +85,9 @@ beforeAll(() => {
   jest.doMock("@/src/customAvatar", () => ({ portLegacyAvatar }));
   jest.doMock("@/src/reportError", () => ({ reportError }));
   jest.doMock("@/src/outingKeepAwake", () => keepAwake);
+  jest.doMock("@/db/preferences", () => villagePrefs);
+  jest.doMock("@/modules/bati-save", () => ({ deviceMemory: () => phoneMemory }));
+  jest.doMock("@/src/updateCheck", () => ({ appVersion: "2.5.0" }));
   // The *device* is mocked, not the module that reads it: the store and the home screen
   // widget must both resolve the language through the real `resolveAppLanguage`, and a test
   // that stubs that function out is a test that cannot see them disagree. "fr" so the device
@@ -87,6 +96,7 @@ beforeAll(() => {
     getLocales: () => [{ languageCode: "fr", languageTag: "fr-FR" }],
   }));
   jest.doMock("react-native", () => ({
+    Platform: { constants: { Brand: "Fairphone", Model: "FP6" } },
     AccessibilityInfo: {
       isReduceMotionEnabled: () => deviceReduceMotion(),
       addEventListener: (event: string, handler: (value: boolean) => void) => {
@@ -595,5 +605,88 @@ describe("useSettingsStore", () => {
     // And it is not swallowed: a widget that stops redrawing has to leave a trace somewhere.
     await Promise.resolve();
     expect(reportError).toHaveBeenCalledWith("widget.update", expect.any(Error));
+  });
+});
+
+describe("village quality (SPEC Choosing the quality level 5 and 8)", () => {
+  const DEVICE = { model: "Fairphone FP6", ramClass: "normal" };
+
+  beforeEach(() => {
+    villagePrefs.getVillageQualityLevel.mockReset();
+    villagePrefs.setVillageQualityLevel.mockReset().mockResolvedValue(undefined);
+    reportError.mockClear();
+    phoneMemory = { lowRam: false, totalMemBytes: 8 * 1024 ** 3 };
+    settingsStore().setState({ villageQuality: null });
+  });
+
+  test("setVillageQuality writes the setting with the device, then sets the state", async () => {
+    const store = settingsStore();
+    await store.getState().setVillageQuality("lite");
+    expect(villagePrefs.setVillageQualityLevel).toHaveBeenCalledWith({
+      level: "lite",
+      source: "setting",
+      appVersion: "2.5.0",
+      device: DEVICE,
+    });
+    expect(store.getState().villageQuality).toEqual({ level: "lite", source: "setting" });
+  });
+
+  test("a rejected write leaves the state unchanged and reports it", async () => {
+    const store = settingsStore();
+    const failure = new Error("disk full");
+    store.setState({ villageQuality: { level: "rich", source: "device" } });
+    villagePrefs.setVillageQualityLevel.mockRejectedValue(failure);
+    await store.getState().setVillageQuality("lite");
+    expect(store.getState().villageQuality).toEqual({ level: "rich", source: "device" });
+    expect(reportError).toHaveBeenCalledWith("settings.villageQualityWrite", failure);
+  });
+
+  test("the state is not set before the write settles", async () => {
+    const store = settingsStore();
+    let release: () => void = () => undefined;
+    villagePrefs.setVillageQualityLevel.mockReturnValue(new Promise<void>((r) => (release = r)));
+    const pending = store.getState().setVillageQuality("lite");
+    await Promise.resolve();
+    expect(store.getState().villageQuality).toBeNull();
+    release();
+    await pending;
+    expect(store.getState().villageQuality).toEqual({ level: "lite", source: "setting" });
+  });
+
+  test("load reads the stored level for this device", async () => {
+    const store = settingsStore();
+    villagePrefs.getVillageQualityLevel.mockResolvedValue({
+      level: "lite",
+      source: "setting",
+      appVersion: "2.4.0",
+      device: DEVICE,
+    });
+    await store.getState().loadVillageQuality();
+    expect(villagePrefs.getVillageQualityLevel).toHaveBeenCalledWith(DEVICE);
+    expect(store.getState().villageQuality).toEqual({ level: "lite", source: "setting" });
+  });
+
+  test("load falls back to the device level when nothing is stored", async () => {
+    const store = settingsStore();
+    villagePrefs.getVillageQualityLevel.mockResolvedValue(null);
+    phoneMemory = { lowRam: true, totalMemBytes: 2 * 1024 ** 3 };
+    await store.getState().loadVillageQuality();
+    expect(store.getState().villageQuality).toEqual({ level: "lite", source: "device" });
+  });
+
+  test("a failed read falls back to the device level and reports it", async () => {
+    const store = settingsStore();
+    const failure = new Error("locked");
+    villagePrefs.getVillageQualityLevel.mockRejectedValue(failure);
+    await store.getState().loadVillageQuality();
+    expect(store.getState().villageQuality).toEqual({ level: "rich", source: "device" });
+    expect(reportError).toHaveBeenCalledWith("settings.villageQualityRead", failure);
+  });
+
+  test("load on a roomy phone with nothing stored is rich from the device", async () => {
+    const store = settingsStore();
+    villagePrefs.getVillageQualityLevel.mockResolvedValue(null);
+    await store.getState().loadVillageQuality();
+    expect(store.getState().villageQuality).toEqual({ level: "rich", source: "device" });
   });
 });

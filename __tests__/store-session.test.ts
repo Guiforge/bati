@@ -4,7 +4,7 @@ import { PREP_SECONDS, WARMUP_SEQUENCE } from "@/constants/warmup";
 import { outingSecondsToday, untracedSecondsToday } from "@/db/completed";
 import { getCrest } from "@/db/crest";
 import type { Exercise } from "@/db/exercises";
-import { checkOathFulfilled } from "@/db/oaths";
+import { checkOathFulfilled, getOath } from "@/db/oaths";
 import { preferences } from "@/db/preferences";
 import { dropSlotSwap, saveQuestConfig } from "@/db/questConfig";
 import type { Quest } from "@/db/quests";
@@ -81,6 +81,8 @@ jest.mock("@/db/exercises", () => ({
 }));
 jest.mock("@/db/oaths", () => ({
   checkOathFulfilled: jest.fn().mockResolvedValue(null),
+  getOath: jest.fn().mockResolvedValue(null),
+  oathWeekStart: (oath: { weekStartsOn?: number }) => oath.weekStartsOn ?? 1,
   OATH_XP_BONUS: 50,
 }));
 jest.mock("@/db/questConfig", () => ({
@@ -161,6 +163,7 @@ jest.mock("@/db/streaks", () => {
     dormant: 0,
   };
   return {
+    getFlameLevel: jest.requireActual("@/db/streaks").getFlameLevel,
     countSessionsSince: jest.fn().mockResolvedValue(0),
     getStreakInfo: jest.fn().mockResolvedValue(flame),
     updateStreakAfterSession: jest.fn().mockResolvedValue(flame),
@@ -1491,6 +1494,43 @@ describe("useSessionStore", () => {
         expect(await week(1, 2)).toBe(false);
         expect(await week(2, 3)).toBe(true);
         expect(await week(3, 4)).toBe(false);
+      });
+
+      test("a flame back at one or two days is banked, not relit: the chip and Tonight agree", async () => {
+        (getStreakInfo as jest.Mock).mockResolvedValueOnce(
+          flame({ lastWorkoutDate: daysAgo(20), current: 0, dormant: 45 }),
+        );
+        (updateStreakAfterSession as jest.Mock).mockResolvedValueOnce(
+          flame({ current: 2, dormant: 0 }),
+        );
+
+        const result = await store.getState().saveSession(null);
+
+        expect(result.flameRelit).toBeNull();
+      });
+
+      test("the week is counted on the oath's frozen week, once, for before and after", async () => {
+        (getOath as jest.Mock).mockResolvedValueOnce({ weekStartsOn: 0 });
+        (getStreakInfo as jest.Mock).mockResolvedValueOnce(flame({ quota: 3 }));
+        (countSessionsSince as jest.Mock).mockClear();
+
+        await store.getState().saveSession(null);
+
+        const calls = (countSessionsSince as jest.Mock).mock.calls;
+        expect(calls).toHaveLength(2);
+        expect(calls[0]?.[0].getDay()).toBe(0);
+        expect(calls[1]?.[0].getTime()).toBe(calls[0]?.[0].getTime());
+      });
+
+      test("an unreadable week count is not a kept week", async () => {
+        (getStreakInfo as jest.Mock).mockResolvedValueOnce(flame({ quota: 1 }));
+        (countSessionsSince as jest.Mock)
+          .mockRejectedValueOnce(new Error("db went away"))
+          .mockResolvedValueOnce(1);
+
+        const result = await store.getState().saveSession(null);
+
+        expect(result.weekKept).toBe(false);
       });
 
       test("a first read that failed stays unknown on a retry, which does not read the row's day", async () => {

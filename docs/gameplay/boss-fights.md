@@ -211,7 +211,10 @@ damage numeral is struck over the middle of the art.
 There is no name column. `BossFight.enName` is the *campaign's* title, so the arena announced a fire
 dragon as "The Iron Lord's Conquest". `getBossKey()` reads the monster out of `bossImagePath` and
 [`constants/bosses.ts`](../../constants/bosses.ts) keys its name and its four taunt pools by that,
-reading the words out of the `bosses` block of `locales/*.json`.
+reading the words out of the `bosses` block of `locales/*.json`. Besides the pools it holds
+`victory_line`, `arrival` and `departure`, read through `bossVictoryLine`, `bossArrivalLine` and
+`bossDepartureLine`: a named boss, an unpainted one and a rematch (tier 1 and up) get none of the
+three, so the card and the arena fall back to what they say without a line.
 A typed `Record<BossAssetKey, BossVoice>` makes shipping a painting without its copy a compile
 error. The campaign title survives as the fallback for content with no painting.
 

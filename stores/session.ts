@@ -64,7 +64,13 @@ import {
   pricedLocomotion,
 } from "@/db/expeditions";
 import { deletePoints } from "@/db/gps";
-import { checkOathFulfilled, OATH_XP_BONUS, type OathProgress } from "@/db/oaths";
+import {
+  checkOathFulfilled,
+  getOath,
+  OATH_XP_BONUS,
+  type OathProgress,
+  oathWeekStart,
+} from "@/db/oaths";
 import {
   checkForNewRecords,
   getSessionStanding,
@@ -87,6 +93,7 @@ import type {
 } from "@/db/schema";
 import {
   countSessionsSince,
+  getFlameLevel,
   getStreakInfo,
   type StreakInfo,
   updateStreakAfterSession,
@@ -617,18 +624,43 @@ type FlameBefore = {
   lastWorkoutDate: string | null;
   dormant: number;
   quota: number;
-  /** Sessions in the current calendar week, the week the lore says is kept once. */
-  weekCount: number;
+  /** Sessions in the current calendar week, the week the lore says is kept once; null if unread. */
+  weekCount: number | null;
+  /** Start of that week (ms), fixed on the first pass so before and after count the same week. */
+  weekSince: number | null;
 };
 
-/** Sessions so far this calendar week, on the week the app draws everywhere else. */
-async function sessionsThisWeek(): Promise<number> {
+/** Where this calendar week starts: the oath's weeks when one is sworn, else the app's own. */
+async function weekStartNow(): Promise<number> {
+  const language = resolveAppLanguage(await preferences.getLanguage());
+  const oath = await getOath();
+  const weekStartsOn = oath ? oathWeekStart(oath, language) : getWeekStart(language);
+  return startOfWeek(new Date(), { weekStartsOn }).getTime();
+}
+
+/** Sessions since `since`; null when unreadable, which is not the same as none. */
+async function sessionsSince(since: number): Promise<number | null> {
   try {
-    const weekStartsOn = getWeekStart(resolveAppLanguage(await preferences.getLanguage()));
-    return await countSessionsSince(startOfWeek(new Date(), { weekStartsOn }));
+    return await countSessionsSince(new Date(since));
   } catch (error) {
     reportError("session.weekCount", error);
-    return 0;
+    return null;
+  }
+}
+
+/** The count in the week fixed on the first pass; null when that pass could not fix one. */
+async function weekCountAfter(before: FlameBefore | null): Promise<number | null> {
+  return before?.weekSince == null ? null : await sessionsSince(before.weekSince);
+}
+
+/** The week's start and the count in it, read together. Both null when unreadable. */
+async function weekReading(): Promise<Pick<FlameBefore, "weekCount" | "weekSince">> {
+  try {
+    const weekSince = await weekStartNow();
+    return { weekSince, weekCount: await sessionsSince(weekSince) };
+  } catch (error) {
+    reportError("session.weekStart", error);
+    return { weekSince: null, weekCount: null };
   }
 }
 
@@ -639,7 +671,7 @@ async function streakSeenOnFirstPass(): Promise<FlameBefore | null> {
   let seen: FlameBefore | null = null;
   try {
     const { lastWorkoutDate, dormant, quota } = await getStreakInfo();
-    seen = { lastWorkoutDate, dormant, quota, weekCount: await sessionsThisWeek() };
+    seen = { lastWorkoutDate, dormant, quota, ...(await weekReading()) };
   } catch (error) {
     reportError("session.streakBefore", error);
   }
@@ -651,7 +683,7 @@ async function streakSeenOnFirstPass(): Promise<FlameBefore | null> {
 function flameFacts(
   before: FlameBefore | null,
   after: StreakInfo,
-  weekCountAfter: number,
+  weekCountAfter: number | null,
 ): Pick<SaveResult, "returningAfter" | "flameRelit" | "weekKept"> {
   if (!before) return { returningAfter: null, flameRelit: null, weekKept: false };
   const days = before.lastWorkoutDate
@@ -662,8 +694,14 @@ function flameFacts(
       before.lastWorkoutDate && days >= RETURN_AFTER_DAYS
         ? { days, since: before.lastWorkoutDate }
         : null,
-    flameRelit: before.dormant > 0 && after.current > 0 ? after.current : null,
-    weekKept: before.quota > 0 && before.weekCount < before.quota && weekCountAfter >= before.quota,
+    // The chip says "banked" below level 1, so the line waits for a flame that is lit.
+    flameRelit: before.dormant > 0 && getFlameLevel(after.current) >= 1 ? after.current : null,
+    weekKept:
+      before.weekCount !== null &&
+      weekCountAfter !== null &&
+      before.quota > 0 &&
+      before.weekCount < before.quota &&
+      weekCountAfter >= before.quota,
   };
 }
 
@@ -2607,7 +2645,7 @@ export const useSessionStore = create<SessionState>()(
         heroXp: { before: oldTotalXp, after: newTotalXp },
         tierUp,
         villageGrowth,
-        ...flameFacts(flameBefore, streakAfter, await sessionsThisWeek()),
+        ...flameFacts(flameBefore, streakAfter, await weekCountAfter(flameBefore)),
         crestEvents: diffCrest(crestBefore, crestAfter),
         crestReveal: crestReveal(crestAfter, shown),
         crestLegendary: legendaryNews(crestAfter, shown),

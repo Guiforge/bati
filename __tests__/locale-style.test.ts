@@ -475,7 +475,7 @@ const FALLEN = perLang({
 });
 
 /** Plan 4.3, the Flame is lit or banked, never "asleep" or "out". */
-const DORMANT_KEYS = [/^journal\.flame_/, /^village\.flame_/];
+const DORMANT_KEYS = [/^journal\.flame_/, /^village\.flame_/, /^journal\.lead_rest_dormant_/];
 const DORMANT = perLang({
   fr: w("en veille|éteinte?s?"),
   en: w("dormant|went out"),
@@ -484,6 +484,27 @@ const DORMANT = perLang({
   ru: NEVER,
   zh: NEVER,
 });
+
+/**
+ * The player is never "the hero" in a voice: the villagers, the sync, the vault, the backup, the
+ * shelter, onboarding, the village and the rest messages address them as `tu`. Policy texts
+ * (`privacy.`, `safety.`) are out of scope by not being listed: they speak in the third person.
+ */
+const HERO_KEYS = [
+  /^(?:villagers|bosses|boss|reminders)\./,
+  /^village\.flavour/,
+  /^(?:sync|vault|backup|shelter|onboarding|village|rest_messages)\./,
+];
+const HERO = perLang({
+  fr: w("héros"),
+  en: w("heroes|hero"),
+  de: w("Helden|Held"),
+  es: w("héroes|héroe"),
+  ru: w("геро\\p{L}*"),
+  zh: /英雄/u,
+});
+/** A legit noun that is not the player: the building is a place, and says so. */
+const HERO_EXEMPT: RegExp[] = [/^village\.buildings\./];
 
 /** Written exemptions, plan 4.3 (v4's, kept as they were). Each is a place where the word is the point. */
 const EXEMPT: RegExp[] = [
@@ -514,6 +535,8 @@ const RULES = {
     inScope(k, FALLEN_KEYS) && !exempt(k) && FALLEN[l].test(v),
   dormant: (l: VoiceLang, k: string, v: string) =>
     inScope(k, DORMANT_KEYS) && !exempt(k) && DORMANT[l].test(v),
+  hero: (l: VoiceLang, k: string, v: string) =>
+    inScope(k, HERO_KEYS) && !inScope(k, HERO_EXEMPT) && HERO[l].test(v),
 };
 type Rule = keyof typeof RULES;
 const RULE_NAMES = Object.keys(RULES) as Rule[];
@@ -616,6 +639,26 @@ describe("voice ratchet", () => {
     expect(RULES.dormant("fr", "village.flame_x", "Ta flamme est éteinte.")).toBe(true);
     expect(RULES.dormant("en", "village.flame_x", "The flame is dormant.")).toBe(true);
     expect(RULES.dormant("fr", "journal.lead_rest_out_one", "Le feu est éteint.")).toBe(false);
+    expect(RULES.dormant("fr", "journal.lead_rest_dormant_one", "Le feu est en veille.")).toBe(
+      true,
+    );
+  });
+
+  it.each([
+    ["fr", "Le héros revient."],
+    ["en", "The hero returns, and the heroes cheer."],
+    ["de", "Der Held kehrt zurück, die Helden jubeln."],
+    ["es", "El héroe vuelve, los héroes celebran."],
+    ["ru", "Герой вернулся, героям слава."],
+    ["zh", "英雄回来了。"],
+  ] as const)("the %s hero list refuses the player called a hero: %s", (lang, sentence) => {
+    for (const key of ["villagers.x.greeting[0]", "sync.status", "vault.title", "backup.x"])
+      expect(RULES.hero(lang, key, sentence)).toBe(true);
+    // Policy texts and the building's name are not the player.
+    expect(RULES.hero(lang, "privacy.body", sentence)).toBe(false);
+    expect(RULES.hero(lang, "safety.body", sentence)).toBe(false);
+    expect(RULES.hero(lang, "village.buildings.hall.name", sentence)).toBe(false);
+    expect(RULES.hero("en", "villagers.x.greeting[0]", "Heroic deeds, Zeroes")).toBe(false);
   });
 
   it("the bang rule refuses ! outside enrage and allows it inside", () => {

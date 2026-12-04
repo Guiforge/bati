@@ -38,6 +38,7 @@
 ### Task 1: The palette
 
 **Files:**
+
 - Modify: `constants/rawColors.ts` (whole palette object and `DIFFICULTY_COLORS` comment)
 - Modify: `tamagui.config.ts` (the `dark` / `light` themes' `onPrimary`; nothing else)
 - Modify: `app.json:5,21,44` (`#0B0F19` → `#0C0D11`)
@@ -46,6 +47,7 @@
 - Create: `__tests__/raw-colors-fade.test.ts`
 
 **Interfaces:**
+
 - Produces: `rawColors.onPrimary` (`#FFF4E6`), `rawColors.primaryEdge` (`#7A2905`), theme key `$onPrimary` = `rawColors.onPrimary` in `dark` and `light`, `fade(hex: string, alpha: number): string` exported from `constants/rawColors.ts`. `rawColors.secondary` still exists after this task (Task 2 removes it).
 
 - [ ] **Step 1: Write the failing tests**
@@ -268,6 +270,7 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
 ### Task 2: Retire the magenta, give every use its meaning
 
 **Files:**
+
 - Modify: `components/common/AppButton.tsx` (drop `"secondary"` from `AppButtonVariant` and its branches)
 - Modify: `components/common/Chip.tsx`, `components/common/Tag.tsx` (drop the `secondary` tone)
 - Modify every call site the type errors list (expected: `app/dev.tsx`, `app/credits.tsx`, `app/exercises/index.tsx`, `app/exercises/[id].tsx`, `components/settings/SyncSetupSheet.tsx`, `components/settings/EncryptionSheet.tsx`, `app/(tabs)/adventures/index.tsx`, `app/(tabs)/adventures/[id].tsx`, `app/(tabs)/quests/index.tsx`, `app/(tabs)/quests/[id].tsx`, `components/quests/QuestConfigCard.tsx`, `components/quests/QuestExerciseRow.tsx`)
@@ -277,9 +280,9 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
 - Create: `__tests__/fill-labels.test.ts`
 
 **Interfaces:**
+
 - Consumes: `$onPrimary`, `$bgDark`, `$primaryText`, `$resourceGold`, `$resourceFire` (Task 1).
 - Produces: `AppButtonVariant = "primary" | "outline"`; Chip and Tag tones without `"secondary"`. `$secondary` no longer exists anywhere.
-
 - [ ] **Step 1: Write the failing test**
 
 Create `__tests__/fill-labels.test.ts`. It pins rule 1 of the spec across the source, the same trade `color-contrast.test.ts` makes (a text scan):
@@ -403,6 +406,7 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
 ### Task 3: Panels and the seal button
 
 **Files:**
+
 - Modify: `components/common/Card.tsx` (no shadow, `$3`, drop the `flat` prop)
 - Modify: the 4 `flat` callers: `app/(tabs)/quests/index.tsx:254`, `app/(tabs)/adventures/index.tsx:192`, `components/journal/SessionCard.tsx:116` (verify path with `rg -l "SessionCard" components`), `components/session/ExpeditionSummary.tsx:94` (verify path)
 - Modify: `components/common/AppButton.tsx` (seal), `components/common/Chip.tsx:33` (radii), `components/common/Tag.tsx:35` (radius)
@@ -410,9 +414,9 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
 - Create: `__tests__/app-button-seal.test.tsx`
 
 **Interfaces:**
+
 - Consumes: `$onPrimary`, `$primaryEdge` (Task 1).
 - Produces: `Card` props without `flat`; `AppButton` primary renders the seal. Tamagui v4 radius tokens used: `$1` = 3, `$3` = 7, `$6` = 16 (check `node_modules/@tamagui/config` v4 radius table once; if `$3` is not 7, use the token whose value is 7 and say so in the commit).
-
 - [ ] **Step 1: Write the failing test**
 
 Create `__tests__/app-button-seal.test.tsx`. Mirror the provider setup of `__tests__/testid-passthrough.test.tsx` (read it first; copy its imports and its render wrapper verbatim):
@@ -450,11 +454,11 @@ Expected: FAIL (no bottom edge; label is `$text`).
 - [ ] **Step 3: The seal**
 
 In `components/common/AppButton.tsx`:
+
 - `getColor`: `outline` → `"$text"`, primary → `"$onPrimary"`.
 - Props on `<Button>`: `rounded="$3"`; `fontFamily="$heading"`; for the primary variant only (when no `backgroundColor` override), `borderBottomWidth={3}` and `borderBottomColor="$primaryEdge"`; `pressStyle` for primary: `{ y: 2, borderBottomColor: "$primary", opacity: 0.95 }` (a translate, never a border-width change, so nothing below moves); for outline keep `{ opacity: 0.9, scale: 0.98 }`.
 - Remove `transition="quick"` from the primary press so it is immediate; keep it for outline.
 - `AppIconButton` stays a circle (`rounded={22}` on a 44 square): leave it.
-
 - [ ] **Step 4: Panels**
 
 `components/common/Card.tsx`: remove the shadow props block (`shadowColor`, `shadowRadius`, `shadowOpacity`, `shadowOffset`, `elevation` if any) and the `flat` prop from its props type; `rounded="$3"`; border stays 1 `$borderStrong`. Remove `flat` from its 4 callers (the compiler lists them).
@@ -489,6 +493,7 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
 ### Task 4: One source for every translucent colour
 
 **Files:**
+
 - Modify (rgba of the old ground typed by hand): `components/home/HomeStage.tsx:102-104`, `components/home/QuickActions.tsx:375`, `components/session/VictoryView.tsx:456`, `components/adventures/NarrativeModal.tsx:50`, `app/onboarding/village-setup.tsx:74,78`, `app/onboarding/training-level.tsx:70,74`, `app/onboarding/presentation.tsx:57,61`, `app/onboarding/first-session.tsx:99,103`
 - Modify (text shadows): `components/session/ExerciseHero.tsx:127`, `components/session/CountdownView.tsx:24`, `components/session/ActiveExerciseView.tsx:384,404`, and the `rgba(0,0,0,0.5)` shadows in the four onboarding files (`village-setup.tsx:101,116,125`, `training-level.tsx:87,96,143`, `presentation.tsx:79`, `first-session.tsx:115,124`)
 - Modify (sheet scrims typed by hand): `components/village/VillageDetailSheet.tsx:174`, `components/session/OutingGoalSheet.tsx:118`, `components/quests/ExercisePickerSheet.tsx:146` (verify paths with `rg -l 'rgba\(0,\s*0,\s*0,\s*0\.5\)'`)
@@ -496,6 +501,7 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
 - Test: the lint rule itself (Step 1)
 
 **Interfaces:**
+
 - Consumes: `fade` and `rawColors` from `@/constants/rawColors` (Task 1).
 
 - [ ] **Step 1: Extend the lint rule first, watch it fail**
@@ -505,13 +511,11 @@ Read `.biome/plugins/noRawHexColor.grit` and its header. Extend its pattern so a
 Expected: FAIL, listing exactly the literals above (if it lists others, they are in scope too; if the plugin cannot express it, report back with what you tried before changing approach).
 
 - [ ] **Step 2: Replace each literal**
-
 - `rgba(11, 15, 25, a)` (the old bgDark) → `fade(rawColors.bgDark, a)`.
 - `rgba(6, 8, 18, a)` (the old shadowColor) → `fade(rawColors.shadowColor, a)`.
 - Text shadow `rgba(0, 0, 0, 0.5)` → `fade(rawColors.black, 0.5)`.
 - Sheet overlay `bg="rgba(0,0,0,0.5)"` → `bg="$sheetScrim"`.
 Add `import { fade, rawColors } from "@/constants/rawColors";` where missing (keep import order Biome wants).
-
 - [ ] **Step 3: Verify**
 
 Run: `rtk proxy npx biome check app components src .biome` (expected clean), `rtk proxy npx tsc --noEmit`, then `rtk proxy npx jest --testPathIgnorePatterns /node_modules/ onboarding victory home exercise-hero countdown active-exercise narrative`
@@ -536,6 +540,7 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
 ### Task 5: Alegreya for titles, never for digits
 
 **Files:**
+
 - Modify: `package.json` / `package-lock.json` (add `@expo-google-fonts/alegreya`, remove `@expo-google-fonts/space-grotesk`)
 - Modify: `app/_layout.tsx:10-12,87-90` (font imports and `useFonts` keys)
 - Modify: `tamagui.config.ts:10-40` (`headingFont`)
@@ -545,6 +550,7 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
 - Create: `__tests__/heading-font.test.ts`
 
 **Interfaces:**
+
 - Produces: heading font family keys `Alegreya` (=400), `Alegreya_400Regular`, `Alegreya_700Bold`, `Alegreya_800ExtraBold` registered by `useFonts`, matched by `headingFont.face`.
 
 - [ ] **Step 1: Install and check the licence gate**
@@ -682,6 +688,7 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
 ### Task 6: Récitatif, phylactère, glyphs
 
 **Files:**
+
 - Create: `components/common/Recitatif.tsx`
 - Modify: `components/home/HomeStage.tsx:124` (the quest title H3 becomes a `Recitatif` pinned top-left of the art; the hero frame takes `borderWidth={1.5}` and `$3` radius where it draws its 16 px frame)
 - Modify: `components/session/VictoryView.tsx:449-500` (the bottom title block: kicker + title inside a `Recitatif` pinned bottom-left; hero frame `borderWidth={1.5}`)
@@ -693,9 +700,9 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
 - Test: `__tests__/recitatif.test.tsx` (create), `__tests__/victory-view.test.tsx`, `__tests__/villager-cameo.test.tsx`, `__tests__/villager-line.test.tsx` (extend)
 
 **Interfaces:**
+
 - Consumes: tokens from Task 1, `$3` / `$1` radius from Task 3, heading font from Task 5, `GameIcon` (`components/common/GameIcon.tsx`) with names from `hooks/useGameIcon.ts` (`wind` is the feather, `sword` the crossed swords, `flame` the fire silhouette, `scroll`, `wood` the axe, `lightning`).
 - Produces: `export function Recitatif({ children, testID }: { children: ReactNode; testID?: string })`, a self-sizing cartouche; the caller positions it.
-
 - [ ] **Step 1: Write the failing tests**
 
 `__tests__/recitatif.test.tsx` (copy the provider wrapper from `testid-passthrough.test.tsx`):
@@ -806,10 +813,10 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
 ### Task 7: The docs say what the code does
 
 **Files:**
+
 - Modify: `DESIGN.md` (front-matter colours, typography, rounded; prose that names Space Grotesk, indigo, magenta, the five resources, shadows)
 - Modify: `docs/design/design-system.md` (same snapshot)
 - Modify: `PRODUCT.md` only if a sentence contradicts the spec (it describes a "high-tech fantasy HUD": align it to "inked dark-fantasy BD" in one sentence, nothing else)
-
 - [ ] **Step 1: Rewrite the snapshots from the code, not from memory**
 
 Read `constants/rawColors.ts`, `tamagui.config.ts` and the spec. In `DESIGN.md` front-matter: every colour key with its new value, `secondary` and the five resources removed, `on-primary` and `primary-edge` added; `typography`: display/headline/title/label families become `Alegreya, Georgia, serif` with the new sizes from `headingFont`, and the label style moves to `NotoSans` 700 with letter spacing 2px; `rounded`: `tag: 3px ($1)`, `md: 7px ($3, cards, buttons, pressable chips)`, `sheet: 16px ($6)`, `full`. In the prose: replace every sentence about indigo, magenta, Space Grotesk, the pastel-pink secondary tag, shadows on cards, and resource colours, with the spec's rules 1 to 11 in the doc's own voice. Same for `docs/design/design-system.md`.

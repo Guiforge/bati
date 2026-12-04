@@ -39,7 +39,7 @@
 
 **Image Prompt**:
 
-```
+```text
 A muscular fantasy warrior in a deep squat position, wearing minimal armor, legs glowing with electric blue energy veins. Dark obsidian blue background (#0B0F19). Comic book style with thick black outlines, cel-shaded rendering, glowing muscles. The hero's face shows intense focus. Isolated character on dark void background. High contrast lighting with blue rim light. Franco-Belgian BD aesthetic, dynamic pose, thick outlines, vibrant but dark palette.
 ```
 
@@ -66,7 +66,7 @@ A muscular fantasy warrior in a deep squat position, wearing minimal armor, legs
 
 **Image Prompt**:
 
-```
+```text
 A heroic figure in push-up position, chest close to ground, arms forming perfect 90-degree angles. Their chest and arms glow with fiery orange-red energy, like dragon fire within. Dark fantasy comic book style, thick black outlines, dramatic shadows. Background: deep obsidian blue (#0B0F19) void with subtle fire embers floating. Cel-shaded rendering, high contrast, glowing muscle definition. Wide angle showing full body.
 ```
 
@@ -93,7 +93,7 @@ A heroic figure in push-up position, chest close to ground, arms forming perfect
 
 **Image Prompt**:
 
-```
+```text
 A powerful warrior hanging from an ancient stone bar, pulling themselves upward. Back muscles and biceps glowing with metallic silver-blue energy. Dark fantasy setting, thick comic book outlines, cel-shaded. Character wearing torn cloth, showing muscular definition. Background: dark void (#0B0F19) with subtle stone texture. Dynamic angle from below showing effort and strength. Glowing sweat drops, intense facial expression.
 ```
 
@@ -120,7 +120,7 @@ A powerful warrior hanging from an ancient stone bar, pulling themselves upward.
 
 **Image Prompt**:
 
-```
+```text
 A stoic hero in perfect plank position, body perfectly horizontal, core glowing with golden-white energy. Stone cracks appearing beneath their hands and feet. Dark fantasy comic book style, thick outlines, dramatic lighting. Background: deep blue-black void (#0B0F19). Character's face shows calm determination, not strain. Cel-shaded rendering, glowing core muscles visible through semi-transparent armor. Wide shot showing full body alignment.
 ```
 
@@ -147,7 +147,7 @@ A stoic hero in perfect plank position, body perfectly horizontal, core glowing 
 
 **Image Prompt**:
 
-```
+```text
 A nimble rogue in deep lunge position, front leg bent 90 degrees, back leg extended. Dark purple-blue shadows swirling around legs. Comic book style, thick black outlines, dynamic motion blur. Background: dark void (#0B0F19) with shadow tendrils. Character wearing light leather armor, face partially shadowed. Electric blue energy highlighting leg muscles. Cel-shaded, high contrast, action pose.
 ```
 
@@ -174,7 +174,7 @@ A nimble rogue in deep lunge position, front leg bent 90 degrees, back leg exten
 
 **Image Prompt**:
 
-```
+```text
 A fierce warrior captured mid-burpee, transitioning from push-up to explosive jump. Body surrounded by red-orange energy burst, motion lines indicating speed. Dark fantasy comic book style, thick outlines, dynamic action pose. Background: dark void (#0B0F19) with impact shockwaves. Facial expression: wild intensity, battle cry. Muscles glowing with kinetic energy. Cel-shaded, multiple motion blur frames showing movement sequence.
 ```
 
@@ -201,7 +201,7 @@ A fierce warrior captured mid-burpee, transitioning from push-up to explosive ju
 
 **Image Prompt**:
 
-```
+```text
 A focused warrior in plank position, one knee driving toward chest, other leg extended. Wearing simple monk robes, body glowing with white-blue energy. Comic book style, thick outlines, motion blur on moving leg. Background: dark void (#0B0F19) with faint mountain silhouettes. Calm facial expression despite intense movement. Cel-shaded rendering, wind lines indicating speed. Dynamic angle showing core engagement.
 ```
 
@@ -228,7 +228,7 @@ A focused warrior in plank position, one knee driving toward chest, other leg ex
 
 **Image Prompt**:
 
-```
+```text
 A massive warrior performing dips between two ancient stone pillars, arms supporting full body weight. Arms and chest glowing with golden-bronze energy. Dark fantasy comic book, thick outlines, heroic proportions. Background: dark void (#0B0F19) with crumbling pillars. Character's face shows concentrated power. Cel-shaded, dramatic lighting from below, massive muscle definition. Wide shot showing scale.
 ```
 
@@ -255,7 +255,7 @@ A massive warrior performing dips between two ancient stone pillars, arms suppor
 
 **Image Prompt**:
 
-```
+```text
 A warrior in pike position (inverted V), hips high, lowering head toward ground. Shoulders glowing with wind-blue energy swirls. Comic book style, thick outlines, dynamic angle. Background: dark void (#0B0F19) with arrow trail effects. Character wearing light archery gear. Facial expression: focused determination. Cel-shaded rendering, wind effects around shoulders. Side angle showing body alignment.
 ```
 
@@ -282,7 +282,7 @@ A warrior in pike position (inverted V), hips high, lowering head toward ground.
 
 **Image Prompt**:
 
-```
+```text
 A stoic guard sitting against invisible wall, thighs parallel to ground, back straight. Legs glowing with stone-grey energy, cracks forming on ground. Dark fantasy comic book, thick outlines. Background: dark void (#0B0F19) with faint castle wall texture behind. Character wearing guard armor, face calm but focused. Cel-shaded rendering, static hold pose showing immense control. Front view showing perfect 90-degree angles.
 ```
 
@@ -309,7 +309,7 @@ A stoic guard sitting against invisible wall, thighs parallel to ground, back st
 
 **Image Prompt**:
 
-```
+```text
 A warrior mid-jump, arms and legs fully extended in star shape. Electric blue lightning bolts radiating from body. Comic book style, thick outlines, motion blur. Background: dark void (#0B0F19) with lightning streaks. Facial expression: energized smile. Body glowing with electrical energy. Cel-shaded, high contrast, action lines showing speed. Dynamic angle capturing full extension.
 ```
 
@@ -336,7 +336,7 @@ A warrior mid-jump, arms and legs fully extended in star shape. Electric blue li
 
 **Image Prompt**:
 
-```
+```text
 A noble warrior running in place, one knee raised high to chest, other foot planted. Body glowing with holy golden-white light. Comic book style, thick outlines, motion lines. Background: dark void (#0B0F19) with divine light rays. Character wearing shining armor, cape flowing. Determined heroic expression. Cel-shaded, radiant energy aura. Dynamic side angle showing knee drive.
 ```
 
@@ -363,7 +363,7 @@ A noble warrior running in place, one knee raised high to chest, other foot plan
 
 **Image Prompt**:
 
-```
+```text
 A mage lying on back, performing bicycle crunch, elbow touching opposite knee. Purple-blue magical energy spiraling around torso. Comic book style, thick outlines. Background: dark void (#0B0F19) with arcane rune circles. Character wearing wizard robes, mystical tattoos glowing on abs. Focused expression. Cel-shaded, magical particle effects, spiral motion blur. Overhead angle showing rotation.
 ```
 
@@ -390,7 +390,7 @@ A mage lying on back, performing bicycle crunch, elbow touching opposite knee. P
 
 **Image Prompt**:
 
-```
+```text
 A knightly warrior in push-up position, hands forming diamond shape beneath chest, lowering body down. Arms glowing with crystal-blue energy. Comic book style, thick outlines, diamond-shaped light emanating from hands. Background: dark void (#0B0F19) with crystalline sparkles. Character in ornate armor. Face showing noble determination. Cel-shaded, radiant hand position emphasized. Close angle on upper body.
 ```
 
@@ -417,7 +417,7 @@ A knightly warrior in push-up position, hands forming diamond shape beneath ches
 
 **Image Prompt**:
 
-```
+```text
 An agile ranger balanced on one leg, other leg extended behind, torso hinged forward parallel to ground. Leg and back glowing with forest-green energy. Comic book style, thick outlines, perfect balance pose. Background: dark void (#0B0F19) with subtle leaf silhouettes. Character in ranger gear, bow on back. Calm focused expression. Cel-shaded, nature energy swirls. Side profile showing T-position.
 ```
 
@@ -444,7 +444,7 @@ An agile ranger balanced on one leg, other leg extended behind, torso hinged for
 
 **Image Prompt**:
 
-```
+```text
 A serene druid in cobra pose, chest lifted, arms straight, head tilted back. Body glowing with emerald-green nature energy, vine patterns on skin. Comic book style, thick outlines, peaceful expression. Background: dark void (#0B0F19) with floating leaf particles. Character barefoot, wearing nature-inspired clothing. Soft glowing aura. Cel-shaded, organic energy flow. Low angle showing arch.
 ```
 
@@ -471,7 +471,7 @@ A serene druid in cobra pose, chest lifted, arms straight, head tilted back. Bod
 
 **Image Prompt**:
 
-```
+```text
 A disciplined samurai in warrior 2 pose, front leg bent, back leg straight, arms extended horizontally holding katana pose. Body glowing with calm blue-white energy. Comic book style, thick outlines, noble posture. Background: dark void (#0B0F19) with cherry blossom petals floating. Traditional samurai attire. Serene focused expression. Cel-shaded, zen energy aura. Side view showing perfect alignment.
 ```
 
@@ -498,7 +498,7 @@ A disciplined samurai in warrior 2 pose, front leg bent, back leg straight, arms
 
 **Image Prompt**:
 
-```
+```text
 A nimble rogue mid-leap, body tilted, one leg extended behind, arms swinging for momentum. Dark purple speed trails. Comic book style, thick outlines, dynamic motion. Background: dark void (#0B0F19) with motion blur streaks. Light leather armor, hood up. Mischievous grin. Cel-shaded, high energy, lateral movement emphasis. Dynamic angle capturing sideways momentum.
 ```
 
@@ -525,7 +525,7 @@ A nimble rogue mid-leap, body tilted, one leg extended behind, arms swinging for
 
 **Image Prompt**:
 
-```
+```text
 A massive barbarian pressing imaginary weight overhead, arms fully extended, muscles bulging. Shoulders and arms glowing with orange-red power. Comic book style, thick outlines, powerful stance. Background: dark void (#0B0F19) with energy shockwaves. Character bare-chested, tribal tattoos glowing. Fierce battle cry expression. Cel-shaded, dramatic upward angle emphasizing shoulders. Power aura radiating.
 ```
 
@@ -552,7 +552,7 @@ A massive barbarian pressing imaginary weight overhead, arms fully extended, mus
 
 **Image Prompt**:
 
-```
+```text
 A mystical figure lying on back, legs and shoulders lifted off ground, body forming perfect curve. Core glowing with swirling multi-colored alchemical energy. Comic book style, thick outlines, tense static hold. Background: dark void (#0B0F19) with floating potion bottles and magical symbols. Character in alchemist robes. Concentrated expression. Cel-shaded, magical energy emanating from core. Side view showing hollow curve.
 ```
 

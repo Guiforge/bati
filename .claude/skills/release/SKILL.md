@@ -16,7 +16,7 @@ npm run release -- minor   # 1.0.0 -> 1.1.0
 
 It refuses a dirty tree, refuses a branch other than main, refuses to run when main and origin
 disagree, bumps `package.json` **and** `app.json` together, tags, and pushes. The tag is what
-[`.github/workflows/release.yml`](.github/workflows/release.yml) watches: it re-runs every gate
+[`.github/workflows/release.yml`](../../../.github/workflows/release.yml) watches: it re-runs every gate
 once, then builds twice from that commit (foss: armeabi-v7a + arm64, play: arm64 only, R8-minified — the R8 switches default to on in
 `plugins/withAndroidReleaseFlags.js`, so the `-P` flags the workflow and
 `fdroid/fdroiddata-recipe.yml` still pass are belt-and-braces rather than the source).
@@ -35,11 +35,11 @@ Play Console.
 
 The Play listing is `fastlane/metadata/android` with `fastlane/play/android` laid over it (empty
 for now). Changelogs are shared and never go in the overlay, so keep them free of anything that
-is true on one store only. [`docs/fdroid.md`](docs/fdroid.md) § Three distributions has the full
+is true on one store only. [`docs/fdroid.md`](../../../docs/fdroid.md) § Three distributions has the full
 table, and `docs/planning/roadmap.md` §1 covers the stores.
 
 The release keystore exists since 2026-07-31 and is wired through
-[`plugins/withAndroidReleaseSigning.js`](plugins/withAndroidReleaseSigning.js); a signed build was
+[`plugins/withAndroidReleaseSigning.js`](../../../plugins/withAndroidReleaseSigning.js); a signed build was
 verified with `apksigner`. It is the one irreversible asset here — lose it and the published app
 can never be updated again.
 

@@ -23,7 +23,7 @@ subsystem.
 Bar per muscle group, share of total training volume. Powers the coach's weak-area nudge
 ([coach-planning.md](coach-planning.md)).
 
-```
+```text
 Arms     ████████████████░░░░  32%
 Back     ████████████░░░░░░░░  24%
 Chest    ████████░░░░░░░░░░░░  16%
@@ -71,7 +71,7 @@ decides its own records again (`docs/testing/data-rules.md` R14).
 The number the weekly-goal coach rule compares against
 ([coach-planning.md](coach-planning.md)).
 
-```
+```text
 Mon ██  Tue ████  Wed  Thu ██████  Fri ████  Sat  Sun ████████
 Total: 5 sessions this week
 ```

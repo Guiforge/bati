@@ -214,7 +214,7 @@ Reminders and alerts.
 - **Contains**: A single pending notification, recomputed on launch and after each session
 - **Where**: Toggled in Settings; silent when no oath is sworn or permission is denied
 - **Status**: Implemented
-- **Doc**: [oaths.md](../gameplay/oaths.md#the-reminder-is-one-pending-notification-not-a-system)
+- **Doc**: [oaths.md](../gameplay/oaths.md#the-oath-does-not-chase-you-your-days-remind-you)
 
 ---
 

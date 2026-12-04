@@ -55,9 +55,12 @@ contents; a folder with a single page does not need one (`meta/` is the case). A
 
 - **Naming**: all pages use `kebab-case.md` (no spaces, no accents, no abbreviations
   unless the abbreviation is the established term, e.g. `ui-guide.md`, not `user-interface-guide.md`).
+
 - **One canonical file per topic/entity.** Prefer editing/merging over creating duplicates
   (see `gameplay/progression.md`, merged from the former `economy/` folder).
+
 - **Frontmatter** (every page): a YAML block at the very top:
+
   ```yaml
   ---
   title: Human Title
@@ -68,15 +71,20 @@ contents; a folder with a single page does not need one (`meta/` is the case). A
   sources: [app/..., db/..., raw/...]   # code/raw files that ground this page
   ---
   ```
+
   Exception: `design/design-system.md` uses YAML frontmatter for **design tokens** — leave
   it as is. Do not fabricate `updated` dates — set it only when you actually change content.
+
 - **Page structure** (concept/system pages): `Title → Summary → Status/Scope → Details →
   Related`. Keep this order consistent across similar pages.
+
 - **Cross-links**: relative links `[Text](../topic/file.md)` (or `[Text](file.md)` within
   the same folder). Trace app claims to code.
+
 - **External source of truth**: when a page's content is sourced from
   `proj/wiki/projets/bati*.md` (outside this repo), link it explicitly and treat conflicts
   in favor of that source — see `planning/roadmap.md`.
+
 - **Small pages**: keep under ~400 lines; split or link out beyond that.
 
 ---
@@ -84,8 +92,10 @@ contents; a folder with a single page does not need one (`meta/` is the case). A
 ## 🔄 Workflows
 
 ### 1. Ingest — add or update knowledge
+
 Trigger: a durable fact appears (a decision, a pattern, a gotcha, a new feature, a
 new source dropped in `raw/`).
+
 1. Find the right page (or create one in the correct topic folder).
 2. Write/update it; add or adjust cross-links to related pages.
 3. If a page was **added / removed / renamed**, update the topic folder's `README.md`
@@ -93,12 +103,15 @@ new source dropped in `raw/`).
    the log.
 
 ### 2. Query — answer from the wiki
+
 1. Read the [catalog](../README.md) to locate relevant pages.
 2. Read those pages; answer with `[Text](../topic/file.md)` citations.
 3. If the answer is novel and durable, file it into a page (then do Ingest step 3).
 
 ### 3. Lint — health check
+
 Scan `docs/` (schedule it, or run on demand) for:
+
 - Broken links; **orphan** pages (not reachable from the catalog or any page).
 - **Duplicated / contradictory** content across pages.
 - **Missing frontmatter**; stale `updated`; `status` drift.

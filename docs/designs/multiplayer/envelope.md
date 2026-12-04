@@ -77,7 +77,7 @@ que le fait qu'il s'ouvre : c'est la preuve que B détient la clé.
 
 AES-256-GCM par `bati-crypto`, avec `en-tête ‖ clé publique de B` en donnée associée. La clé de la paire :
 
-```
+```text
 partagé = X25519(ma clé privée, sa clé publique)
 clé     = HKDF-SHA256(partagé, sel vide, "bati pair v1" ‖ pair id 16 ‖ publique de A 32 ‖ publique de B 32, 32 octets)
 ```

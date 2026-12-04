@@ -33,6 +33,9 @@ jobs:
       # nothing until 2026-08-16.
       - run: npx biome ci --error-on-warnings --reporter=github .
       - run: npx tsc --noEmit --project tsconfig.json
+      # Markdown, checked the way biome checks the code: the prek hook fixes at commit, this only
+      # reports, so a `--no-verify` cannot land a broken link. Same version as the prek hook.
+      - run: pipx run rumdl==0.3.10 check --output-format github .
       # Pillow decodes the boss art for __tests__/boss-art-frames.test.ts, which fails in CI without it.
       - run: sudo apt-get update -q && sudo apt-get install -y --no-install-recommends python3-pil
       - run: npm test -- --coverage --maxWorkers=4

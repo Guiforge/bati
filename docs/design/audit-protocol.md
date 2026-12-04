@@ -82,7 +82,7 @@ reason it works, not a mood board. Its findings enter the ledger as proposals li
 
 Each persona returns findings in one shape, and nothing else:
 
-```
+```text
 [shot] 09-quest-detail
 [severity] blocker | friction | polish
 [claim] one sentence, about what the user cannot do or cannot see

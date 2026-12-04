@@ -3,7 +3,7 @@
 Date : 2026-10-09
 Repo : Guiforge/bati
 Status : APPROVED (audits design + 6 personas + technique + contre-audit, 09/10)
-Maquettes : https://claude.ai/artifact/VeMJ5Bsj6JTCnp8kP3m7zC (version 3), exportées en WebP dans `~/bati-design/village-personnalisation/` (hors du dépôt) : 0-plan, 1-ecu, 2-revelation, 3-fetes, 4-cinq-ans, 5-pieces-et-audits
+Maquettes : <https://claude.ai/artifact/VeMJ5Bsj6JTCnp8kP3m7zC> (version 3), exportées en WebP dans `~/bati-design/village-personnalisation/` (hors du dépôt) : 0-plan, 1-ecu, 2-revelation, 3-fetes, 4-cinq-ans, 5-pieces-et-audits
 Sources : notes Claude du projet « Bati » : `village-personnalisation-v4.md`, `village-gardien-design-prompt-v4.md`, `village-personnalisation-v3.md`, `village-gardien-plan-v2.md`
 
 ## Problème
@@ -52,6 +52,7 @@ La taille de l'APK n'est pas un critère pour ce chantier (choix de Guillaume) :
 ## Règles produit
 
 ### L'animal
+
 - Révélé à la 8e séance qui compte (`countsAsSession()`, `db/completed.ts`). L'import d'historique n'existe pas encore : quand il arrivera, ses séances ne compteront pas dans ce prédicat, et l'animal en héritera.
 - Table style → animal (`db/schema.ts`, style de l'exercice ; `outing` de la séance) : `strength` = Ours, `calisthenics` = Hermine, `yoga` = Saumon, `cardio` = Cerf, sortie `walk` ou `run` = Cerf, sortie `ride` = Cheval.
 - Pratique d'une séance = celle qui a le plus d'exercices faits ; égalité : force, callisthénie, yoga, course, vélo.
@@ -63,6 +64,7 @@ La taille de l'APK n'est pas un critère pour ce chantier (choix de Guillaume) :
 - Choix manuel optionnel (Réglages et fiche). Clés proposées : `crestAnimal` et `crestMotto` dans `MERGED_PREFERENCES` (`db/backup.ts`), `bigFeastsShown` en clé locale non fusionnée. Ne jamais écrire une valeur par défaut (sinon deux appareils divergent dans `db-peer-compare`) ; mettre à jour la règle R7 de `docs/testing/data-rules.md`. `countsAsSession` est un fragment SQL : le réutiliser, ne pas le réécrire en JS. Revenir à l'animal des séances écrit `auto`, jamais une suppression (une préférence n'a pas de tombstone). Valeur inconnue : `auto`. Choisir son 2e animal : il passe au centre, l'autre en bordure. Un animal choisi à la main porte un losange d'encre sur l'écu.
 
 ### L'écu (`Crest`)
+
 - Fond = 1er animal ; l'animal à l'encre (`bgDark`, 3:1 au moins sur chaque fond, 3,75 au pire) ; bordure = 2e animal.
 - Un filet d'encre sépare toujours deux couleurs d'animaux (bordure/fond, quartiers du sanglier) : 1 px en 24, 2 px au-delà, calé au pixel en 24.
 - La plus longue flamme (1 à 5) en or dans une bande d'encre en haut, DANS la bordure et sous le filet : la silhouette de l'écu reste entière, et un animal seul garde un liseré de sa couleur au-dessus de la bande (l'encre est la couleur du fond de l'app). Les anneaux (un par année du village, même une année sans séance) sont des cercles creux, tracés en or, sur une pastille d'encre : 5 par rangée, 2 rangées au plus, un espace visible entre deux ; au-delà de 10 la taille des anneaux baisse, jamais leur nombre (lisibles jusqu'à 14).
@@ -74,6 +76,7 @@ La taille de l'APK n'est pas un critère pour ce chantier (choix de Guillaume) :
 - Écarts mesurés (Machado 2009, ΔE OKLab ×100, seuil 10) : minimum 10,9 entre animaux dans les 4 vues (cerf et cheval en tritanopie) ; minimum 11,9 avec les tokens interdits.
 
 ### Les fêtes
+
 - Petite = une ligne dans « Ce soir ». Moyenne = une carte. Grande = plein écran, route modale (la victoire se démonte à « Continuer » : `VictoryView.tsx` `handleContinue`).
 - « Voir Brumeval » passe par le même chemin que « Voir ton village » (`handleViewVillage`, paramètre `grown`).
 - Une seule grande par séance. Ordre : l'épilogue de campagne (déjà plein écran aujourd'hui), la révélation, un Âge, l'anniversaire, un palier. Les autres deviennent des cartes. Boss vaincu et serment tenu restent des cartes.
@@ -83,11 +86,13 @@ La taille de l'APK n'est pas un critère pour ce chantier (choix de Guillaume) :
 - Animation : Reanimated, transform et opacité seulement, environ 1,6 s, jamais de boucle. Reduced motion via `@/hooks/useReducedMotion` (OS et réglage de l'app), pas celui de Reanimated : directement l'image finale.
 
 ### Les chiffres
+
 - Barre « faits / plus que » : « 320 XP faits » avant la moitié, « plus que 410 XP » après, toujours avec ses deux bouts (sur deux lignes à 130 %).
 - Aucun nombre de reps à faire nulle part. Une barre de bâtiment dit « 3 880 reps faites » avec ses bouts 3 000 … 4 000 : 4 000 est le palier, jamais « il reste 120 ».
 - Prochain jalon en séances ou en sorties. Estimateur par bâtiment (n'existe pas), selon ce qui le fait avancer (`relatedMuscle`, `relatedStyle` ou haut fait) : moyenne des 5 dernières séances qui l'ont nourri, arrondie vers le haut. En V-01 le rang max est 5 (`MAX_BUILDING_LEVEL`) : au rang max, pas de ligne de jalon. Exemple V-01 : « La Forge, rang 4 dans environ 2 séances de pectoraux » (la Forge avance avec le muscle chest). Les maquettes montrent des rangs 6 et 7 : ce sont des écrans V-03.
 
 ### V-03
+
 - Rangs 6 à 10, écrits « rang 7 » (LevelPips pleins puis le chiffre en or). Calés pour « tenir cinq ans » : un héros régulier (182 séances par an) atteint le rang 10 vers 5 ans. Bâtiments de volume : 2 400 / 4 800 / 10 000 / 20 000 / 40 000 unités (les rangs 6 et 7 gardent l'échelle qui met la Forge de l'état B au rang 6). Départs : niveaux du héros 18 / 26 / 34 / 42 / 50 (rangs 1 à 5 inchangés, ils suivent les paliers 1 à 5). Grand Chemin : 500 / 1 000 / 2 000 / 3 500 / 5 500 lieues. Aucun de ces rangs n'avait été publié.
 - Jalon : l'écran de victoire et « Prochain à monter » se taisent au-delà de 30 séances (`MILESTONE_QUIET_AFTER`), parce qu'une victoire qui annonce « dans 180 séances » sonne comme une corvée. La fiche du bâtiment garde « dans environ N séances ».
 - Une pierre gravée par niveau après 20, sur les Remparts, le niveau en gravure. Moellons en assises décalées d'une demi-pierre, 6 par ligne, un seul Svg par ligne, mis à l'échelle sur un écran étroit. Un liseré or pour un record, un double liseré pour un Âge (la forme, pas la couleur). Le texte se limite aux records, aux Âges et à un résumé par décennie (« Niveaux 70 à 79 : 94 séances »), par décennie quelle que soit la longueur du mur ; au-delà de 60 pierres, le dessin est aussi coupé par décennie. La ligne des Remparts dit « N pierres ».
@@ -97,11 +102,13 @@ La taille de l'APK n'est pas un critère pour ce chantier (choix de Guillaume) :
 - Devise (D18) : facultative, « aucune » par défaut. Affichée en italique sous l'écu (sous la légende) dans la fiche, pas dans le Svg de l'écu, et nulle part ailleurs : pas dans l'en-tête du Village. Les lignes du sélecteur de devise n'ont plus la vignette d'écu, répétée huit fois sans rien dire.
 
 ## Copie
+
 - Tu, apostrophe droite, aucun tiret long (tests `__tests__/locale-style.test.ts`).
 - Phrases entières par animal en fr, en, de, es (articles, élisions, genres) : environ 190 chaînes.
 - Mots interdits dans toute valeur de copie de la fonction, en 4 langues : gardien/guardian/Wächter/guardián, totem, lignée, chef, meuble, besant, annelet, écartelé, et « ancien » pour le stade.
 
 ## Données d'exemple (celles des maquettes)
+
 - Jour 1 : Hameau, niveau 1, aucune séance. La lueur, « Quelque chose observe Brumeval. »
 - A : Village, niveau 5 « Guerrier », Étincelle 4 j. 8e séance : 5 force, 2 course, 1 yoga. Ours. « Pompes 14, était 12 », +118 XP (1 000 XP avant).
 - B : niveau 21 « Divin », Cité florissante, Braise 9 j. 130 séances : 78 force, 39 course, 13 yoga. Ours adulte, le Cerf rejoint (39/130 = 30 %). Forge rang 6 en V-03 (rang 5 au plus en V-01).
@@ -110,6 +117,7 @@ La taille de l'APK n'est pas un critère pour ce chantier (choix de Guillaume) :
 - Sanglier : niveau 9 « Élite », Carrefour. 40 séances (14 force, 13 course, 13 yoga), quartiers force et course (course et yoga à égalité : la course est la plus récente).
 
 ## Fini quand (V-01)
+
 - Tests verts dans `db-peer-merge` : deux bases fusionnées dans les deux sens donnent le même écu, sanglier et égalités compris ; l'écu est ajouté à `measureHero` et le JSON golden mis à jour.
 - Une séance qui ne compte pas pour `countsAsSession()` ne compte pas pour l'animal.
 - `auto` survit à la fusion.
@@ -158,11 +166,17 @@ Qui a décidé : (G) = Guillaume, (O) = l'orchestrateur. Chaque décision ci-des
 | adulte et plus | non | `auto` ou `usual` | hors hiver | `<animal>-<stade>` |
 
   `<stade>` vaut `adult`, `venerable` ou `legendary`. Le choix est une chaîne : le rare s'il est gagné, voulu (`auto`) et livré, sinon l'hiver s'il est livré et que c'est l'hiver, sinon la base du même stade (`<animal>-<stade>`). Le rare n'est jamais remplacé par un autre animal ni par un autre stade. Quand il n'est pas livré (le cheval vénérable rare), le héros garde l'hiver au lieu de tomber sur la base : sinon il verrait la base en hiver quand un héros sans le rare voit l'hiver, et gagner le pelage lui ferait perdre un portrait.
+
 - **Hermine** (O) : sa base reste BLANCHE, comme dans V-01. Elle n'a pas de pelage d'hiver : 3 portraits de moins, soit 57 au lieu de 60. Son rare est mélanique, avec un contour d'encre bleu ardoise pour se lire en 96 dp. **Saumon** : son « hiver » est la phase de mer, argent mat.
+
 - **Où ils se voient** : les portraits remplacent la silhouette dans la grande fête et dans la fiche. **L'écu ne change pas** (glyphe à l'encre, mêmes paliers de détail). Le jeune n'a que son portrait de base.
+
 - **Direction héroïque** : pose fière, vue en légère contre-plongée de trois quarts, carrure, détails d'encre hachurée façon peintures existantes. Le vénérable et le légendaire sont épiques : cicatrices, majesté, et pour le légendaire une taille et une présence hors norme. Rien de mignon, des yeux d'animal (rien ne brille), un fond uni pour le détourage, l'animal entier avec une marge. Le jeune tient l'échelle de son âge par ses proportions.
+
 - **Pelages plausibles** : nobles, visibles en 96 dp, jamais magiques. Rien ne brille, aucune aura, aucune couleur qui n'existe pas dans la nature.
+
 - **L'Ours est refait** (O) : en style héroïque sur ses 4 stades, et `assets/images/animals/bear-*.webp` (f4701329) est remplacé. Les trois portraits du trio FLUX 3 y passent, le légendaire s'y ajoute.
+
 - **Budget** (G) : 40 € pour tout le chantier (décision du 11/10, relevé des 30 € et de l'arrêt à 25 € d'origine) et on livre par priorité :
   1. d'abord les 4 stades de base des 6 animaux (24 portraits) ;
   2. puis les pelages rares (18) ;
@@ -246,6 +260,7 @@ Le repli est la chaîne de `portraitSlug` : le rare s'il est livré, sinon l'hiv
 - La copie existe dans les 4 langues sans mot interdit ni corvée.
 
 ## Reste ouvert
+
 - Le texte de la révélation pour un héros qui a déjà plus de 8 séances à la mise à jour, retenu, une seule forme (un point après « Depuis ta 8e séance », jamais deux deux-points dans une phrase) : « Depuis ta 8e séance. 5 de tes 8 premières étaient de la force. » (le soir de la 8e : « 5 de tes 8 séances étaient de la force. »). Le sanglier : le fait en `$text`, « Tes 8 séances se partagent : force 3, endurance 3, yoga 2. » (tardif : « Depuis ta 8e séance. Tes 8 premières se partagent : … »), puis l'explication des couleurs sur sa propre ligne en `$textSecondary`, « Les couleurs de l'écu : force et endurance, tes deux pratiques en tête. » (clé `feast_reveal_boar_colors`, `revealColors`), sans « Aucune pratique ne passe 40 % ».
 - La grande fête est la route `app/big-feast.tsx`, ouverte par « Continuer » (`VictoryView`) sans rien dans le lien : elle lit la fête dans le résultat de `saveSession` gardé par le store (`savedResult`, vidé avec la séance) et se ferme sans rien marquer ni quitter s'il n'y a pas de séance terminée avec une grande fête non montrée (un lien forgé ne fait rien). Elle se marque dans `bigFeastsShown` à l'ouverture (`reveal`, `tier:<n>`). Fermer dépile la route puis rejoue le « Continuer » de la victoire (`goOn`) : même pile qu'avant (Accueil, puis 4 appuis retour pour sortir, mesuré). « Voir Brumeval » est le « Voir ton village » de la victoire (`seeVillage`, un `push`) ; le retour depuis le village arrive sur l'Accueil et laisse l'écran de séance sous la pile (un appui de plus pour sortir), comme le lien de la victoire avant le chantier. L'épilogue garde la place mais n'est listé dans « Ce soir » que s'il n'a pas de texte de sortie (« Ta campagne est terminée. »).
 - Le jour 1 : « la lueur » = deux yeux couleur os, fixes, à la place exacte de l'écu (même emplacement, même taille : le nom ne bouge pas quand l'écu arrive), pas de halo, pas de braise. Les braises de la peinture passent sous le bloc titre.

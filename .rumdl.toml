@@ -1,0 +1,22 @@
+# Markdown lint and format, run by prek at commit (`rumdl check --fix`) and by CI (`rumdl check .`).
+
+[global]
+# Line length: the docs keep one line per paragraph as often as they hard-wrap, and reflowing
+# them all would rewrite every page and every branch open against it.
+disable = [
+  "MD013",
+  # No space after `#`: its fix turns a pull request number opening a line (`#78 and #79`) into
+  # a heading.
+  "MD018",
+  # One top-level heading: privacy.md carries one per language, and plans one per phase. Its fix
+  # demotes the second one and every heading under it.
+  "MD025",
+  # Inline HTML: the README's centred banner and screenshot table, and privacy.md's per-language
+  # `<div lang>` blocks, are deliberate.
+  "MD033",
+  # Bold lead-ins over a short group (`**Entry**`, `**Last updated: ...**`) are the house style,
+  # not headings that lost their `#`.
+  "MD036",
+  # First line a heading: issue and PR templates, skills and CLAUDE.md start otherwise on purpose.
+  "MD041",
+]

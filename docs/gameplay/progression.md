@@ -28,7 +28,7 @@ inventory, no currency, no build menu, and no per-building progression.
 
 ## The loop
 
-```
+```text
 DO WORKOUT → session journal entry (append-only)
            → recompute: XP, level, flame, dominant sport, totals per muscle
            → village re-renders from the new derived state (no stored mutation)
@@ -194,7 +194,7 @@ exploiting session would otherwise stand as an unbeatable trophy.
 A workout runs at one of three difficulties, and the first one a hero meets on a quest is decided
 by one rule, coded once (`loadDefaultLevels` and `startingDifficulty` in `db/questConfig.ts`):
 
-```
+```text
 the level picked on the quest screen for this start
   ?? the saved config of this quest
   ?? the difficulty of the hero's last session of this quest (the journal)
@@ -294,10 +294,12 @@ The village is **one illustrated scene**, not a list of buildings to manage.
    first two months, and four levels between scenes is a long time to watch nothing change. The
    top half was deliberately left alone: the art there is already at the edge of what can escalate
    convincingly, and an intermediate step would read as a duplicate rather than a step.
+
 2. **Overlays** layer on top conditionally:
    - Flame intensity (0–3), from the current consistency streak
    - Dominant-sport visual (from the last 7 days of training)
    - A permanent banner per boss defeated (see [boss-fights.md](boss-fights.md))
+
 3. **Milestones** reveal a detail on the scene at a training-volume threshold —
    e.g. `totalArmReps >= 500` reveals a forge silhouette — not a separate badge/collection
    system, not a stored unlock.
@@ -395,7 +397,7 @@ shipped exactly one mobility quest. See [quests.md](quests.md).
 
 ## Victory screen (example)
 
-```
+```text
 ┌─────────────────────────────┐
 │    ⚔️ QUEST COMPLETE! ⚔️    │
 ├─────────────────────────────┤

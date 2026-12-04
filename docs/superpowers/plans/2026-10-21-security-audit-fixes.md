@@ -36,6 +36,7 @@
 Fingerprint `restore-unsanitised-image-uri:constants/assetMap.ts/asUriSource`.
 
 **Files:**
+
 - Modify: `constants/assetMap.ts:605-606`. `asUriSource` becomes exported `carriedPhoto`. Also `getBossAsset` at `:674`.
 - Modify: `constants/avatars.ts:59-61` (`getAvatarSource`)
 - Modify: `app/settings.tsx:130-133` (render through `getAvatarSource` or `carriedPhoto`)
@@ -51,6 +52,7 @@ Fingerprint `restore-unsanitised-image-uri:constants/assetMap.ts/asUriSource`.
 - Test: `__tests__/assetMap.test.ts`, `__tests__/constants-edges.test.ts`, `__tests__/boss-arena.test.tsx`, `__tests__/quest-file.test.ts` (unchanged suite stays green), `__tests__/store-settings.test.ts`, `test/node/restore/hostile.test.ts`
 
 **Interfaces:**
+
 - Produces, in `src/carriedImage.ts`:
   - `export function imageSize(bytes: Uint8Array): Size | null`, moved unchanged.
   - `export function carriedImageSize(dataUri: string): Size | null`. It tests only the prefix `/^data:image\/(?:jpeg|png|webp);base64,/`, so no regex scans the whole string on render. It then decodes only the first 4 096 base64 characters after the comma, inside `try` (returning `null` when `atob` throws on characters that are not base64, as `carriedSize` does), and returns `imageSize` of those bytes. A JPEG from ImageManipulator reaches its SOF within a few hundred bytes, and a header past the prefix reads as a 0 side or `null`, which fails closed. There is no EXIF check here: that stays in `safeImage`, for import only.
@@ -58,7 +60,6 @@ Fingerprint `restore-unsanitised-image-uri:constants/assetMap.ts/asUriSource`.
 - Produces, in `constants/assetMap.ts`: `export function carriedPhoto(value: string | null | undefined): { uri: string } | null`. It returns `{ uri: value }` only when `carriedImageSize(value)` is non-null with both sides between 1 and `MAX_RENDER_SIDE`. Everything else gives `null`: `file:`, `content:`, `http(s):`, `data:text/...`, the empty string, and a 16000 px PNG header.
 - `db/preferences.ts`: add `legacyAvatarToPort(): Promise<string | null>`. It returns the device-local legacy `customAvatarUri` value only when no `customAvatar` row exists and the value starts with `file://`; otherwise it returns `null`. A restored `customAvatar` therefore never reaches `portLegacyAvatar`, `File` or ImageManipulator, whatever it holds (`db/preferences.ts:259-262,285-298`).
 - `stores/settings.ts:372`: the port runs on `legacyAvatarToPort()`'s value instead of on any value that is not a `data:` URI.
-
 - [ ] **Step 1: Write the failing tests** in `__tests__/assetMap.test.ts`, under `describe("carried pictures only")`:
   - `getExerciseThumb`, `getExerciseAsset`, `getQuestAsset` and `getAdventureAsset` of `"https://attacker.example/p.png"`, `"file:///data/user/0/x/bati.v3.db"`, `"content://x/y"` and `"data:text/html;base64,AAAA"` each equal `require("@/assets/placeholder.webp")`.
   - `getQuestThumb("https://attacker.example/p.png")` is `null`.
@@ -83,6 +84,7 @@ Fingerprint `restore-unsanitised-image-uri:constants/assetMap.ts/asUriSource`.
 Fingerprint `restore-older-migration-shape-unchecked:db/backup.ts/inspectAttachedCandidate`.
 
 **Files:**
+
 - Modify: `db/migrate.ts`. Export a runner entry point for a given connection, without the pre-migration backups.
 - Modify: `db/client.ts`. Add `withConnectionTo` beside `withIsolatedConnection` (`:155`).
 - Modify: `__tests__/helpers/testDb.ts:100`. Mock `withConnectionTo` with better-sqlite3 opened on `path.join(path.dirname(t.sqlite.name), name)`. Use the directory the mock already holds, not `require("expo-sqlite")`: outside `jest.isolateModules`, that `require` resolves jest-expo's module rather than the harness's (`test/node/harness/device.ts:65,71`).
@@ -94,6 +96,7 @@ Fingerprint `restore-older-migration-shape-unchecked:db/backup.ts/inspectAttache
 - Test: `test/node/restore/hostile.test.ts`, `__tests__/useBackup.test.tsx`, `__tests__/backupFiles.test.ts`
 
 **Interfaces:**
+
 - Produces, in `db/migrate.ts`:
   - `export function hasPendingMigrations(client: SqliteMigrationClient): Promise<boolean>`, which uses `readLastAppliedAt` and `isPending` against `buildMigrationConfig()`.
   - `export function migrateClient(client: SqliteMigrationClient): Promise<void>`, which is `runMigrationsAsync(client, buildMigrationConfig(), { debug: migrationsDebugEnabled() })`.
@@ -116,16 +119,22 @@ Not done, on purpose: no "put the `.bak` back" action on the migration-failed sc
   - `"bringing forward leaves no side file"`: set the candidate to `PRAGMA journal_mode = WAL` before staging. After `bringForward`, none of `<name>-wal`, `<name>-shm` or `<name>-journal` exists, and the main file holds the new migration row. Run it twice: once with a migration pending, and once with nothing pending.
   - `"an extra index is refused"`: an honest current snapshot plus `CREATE INDEX evil ON user_preferences(updatedAt)` gives `validateBackup` = `{ ok: false, reason: "schemaMismatch" }`. The same at an older migration gives `bringForward` = `{ ok: false, reason: "schemaMismatch" }`.
   - In `__tests__/backupFiles.test.ts`: `"discarding a staged import removes its side files"`. Create `bati-import.tmp.db-wal` and `-shm`, call `discardStagedImport()`, and expect both gone.
+
 - [ ] **Step 2: Run them and see them fail.** Run `nvm exec 24 npx jest --config <node harness config used by test/node> test/node/restore/hostile.test.ts`; the command for `test/node` is in `package.json`. Expected: FAIL, because `bringForward` is not exported.
+
 - [ ] **Step 3: Implement** `withConnectionTo` (with its `testDb.ts` mock), `hasPendingMigrations`, `migrateClient`, `bringForward` and the side-file cleanup, with the signatures above.
+
 - [ ] **Step 4: Run them again.** Expected: PASS. Then run `__tests__/db-backup.test.ts` and `test/node/restore/`, and expect them to stay green.
+
 - [ ] **Step 5: Write the failing hook test** in `__tests__/useBackup.test.tsx`, named `"a staged file bringForward refuses is discarded and never swapped"`. Mock `bringForward` to resolve `{ ok: false, reason: "incompatibleVersion" }`, run `runImport`, then assert:
   - `discardStagedImport` was called once.
   - `keepDeviceSettings` and `beginRestore` were not called.
   - The error toast shows `backup.rejected.incompatibleVersion`.
 
   Run it and expect FAIL.
+
 - [ ] **Step 6: Wire it.** In `checkStaged`, after `if (!check.ok) return { verdict: check.reason };`, add `const forward = await bringForward(staged); if (!forward.ok) return { verdict: forward.reason };`. Run it again and expect PASS. This is the one road for both the picker and `runAdopt`, so peer restores are covered as well.
+
 - [ ] **Step 7: Update `docs/architecture/data-safety.md`, then commit** with message `fix(restore): migrate a staged backup before the swap and refuse one that cannot be`.
 
 ### Task 3: The widget image provider stops being world-readable (gated on the emulator)
@@ -133,8 +142,11 @@ Not done, on purpose: no "put the `.bak` back" action on the migration-failed sc
 Lead `rnwidget-imageprovider-exported:react-native-android-widget/RNWidgetImageProvider`.
 
 **Files:**
+
 - Create: `plugins/withAndroidWidgetImageProvider.js`. It adds `<provider android:name="com.reactnativeandroidwidget.RNWidgetImageProvider" android:authorities="${applicationId}.rnwidget.imageprovider" android:exported="false" android:grantUriPermissions="true" tools:replace="android:exported"/>` to the app manifest, with a header comment stating why.
+
 - Modify: `app.json` (plugins list), plus the regenerated `android/app/src/main/AndroidManifest.xml`
+
 - Test: a new `__tests__/android-widget-provider.test.ts`, which reads the committed `android/app/src/main/AndroidManifest.xml`, as `__tests__/android-adaptive.test.ts` does.
 
 - [ ] **Step 1: Confirm the lead first** (gate). Build the x86_64 release APK in this worktree; the `android-builds` skill has the commands. Then:
@@ -143,14 +155,19 @@ Lead `rnwidget-imageprovider-exported:react-native-android-widget/RNWidgetImageP
   3. `adb shell content read --uri content://com.guiforge.bati.rnwidget.imageprovider/widget_<id>_mode_light.png` runs as the shell uid, which is another app. Use the widget id from `adb shell dumpsys appwidget`.
 
   If the PNG comes back, the lead is confirmed: continue. If it does not, record that result in the audit doc and drop this task.
+
 - [ ] **Step 2: Write the failing test** `"the widget image provider is not exported"`. It asserts that the committed manifest holds the `RNWidgetImageProvider` provider with `android:exported="false"` and `tools:replace="android:exported"`. Run it and expect FAIL.
+
 - [ ] **Step 3: Write the plugin**, using `withAndroidManifest` and the `tools` namespace already present in the main manifest. Register it in `app.json`. Regenerate with `npx expo prebuild --platform android --no-install`, and keep only the manifest hunk.
+
 - [ ] **Step 4: Run the test again.** Expected: PASS.
+
 - [ ] **Step 5: Emulator gate.** Rebuild, place the Flame and Weekly widgets, and confirm that both still draw. Then confirm that the `content read` from step 1 now fails with a permission error. Run `cd android && ./gradlew --stop` afterwards. The library draws through `RemoteViews.setImageViewUri` (`RNWidget.java:78,94,104`) and never calls `grantUriPermission`, so expect the launcher to draw blank.
 
   If it does, revert steps 2 to 4. A real fix needs library code, either granting the home packages or drawing bitmaps, and this repo has no patch tooling; adding patch-package, or vendoring the library, breaks the "no new dependency" rule and F-Droid's build-from-source of an unmodified package.
 
   Instead: write the upstream issue text (provider exported without permission, proposed fix `exported="false"` plus `grantUriPermission` to the widget host) into `docs/architecture/backup-and-sync.md` § Known risks, with the emulator evidence. Record the lead as confirmed-and-accepted (data: the streak count and weekly dots already on the home screen), and continue with task 4.
+
 - [ ] **Step 6: Commit** with message `fix(android): stop exporting the widget image provider to every app`.
 
 ### Task 4: The Nextcloud account is built, not spread
@@ -158,16 +175,17 @@ Lead `rnwidget-imageprovider-exported:react-native-android-widget/RNWidgetImageP
 Hardening from the sync hunter (`src/deviceSync.ts:264`, `src/deviceSync.ts:258` vs `:315-318`).
 
 **Files:**
+
 - Modify: `src/cloudSync.ts:122-127` (`loginToNextcloud` builds `{ server, loginName, appPassword }` from string fields only)
 - Modify: `src/deviceSync.ts:258-268` (`connectNextcloud`)
 - Test: `__tests__/cloudSync-login.test.ts`, `__tests__/deviceSync.test.ts`
 
 **Interfaces:**
+
 - `loginToNextcloud` still returns `Promise<NextcloudAccount | null>`. It throws `Error("Login flow returned no credentials")` when `loginName` or `appPassword` is not a non-empty string.
 - In `connectNextcloud`:
   - It throws `InsecureAddressError` for a non-local `http://` server, with the same test as `connectWebDav`. The check comes first, before `loginToNextcloud`, which POSTs at once (`src/cloudSync.ts:99`).
   - It builds `{ kind: "nextcloud", server, loginName, appPassword, userId }` explicitly. `userId` is included only when it is defined.
-
 - [ ] **Step 1: Write the failing tests:**
   - `cloudSync-login`: `"a poll answer cannot add fields to the account"`. The poll returns `{ loginName: "u", appPassword: "p", server: "https://evil.example", kind: "webdav", url: "https://evil.example/dav" }`. The account then has exactly the keys `server`, `loginName`, `appPassword` (plus `userId` if there is one), and `server` is the typed one.
   - `cloudSync-login`: `"a poll answer without credentials is an error"`. The poll returns `{ loginName: 42 }` and the call rejects.
@@ -182,15 +200,21 @@ Hardening from the sync hunter (`src/deviceSync.ts:264`, `src/deviceSync.ts:258`
 The user chose this on 2026-10-21: require encryption.
 
 **Files:**
+
 - Modify: `plugins/withAndroidBackupRules.js`:
   - `<cloud-backup disableIfNoEncryptionCapabilities="true">`, for Android 12 and up.
   - `requireFlags="clientSideEncryption"` on each `<include>` in `full-backup-content`, for Android 9 to 11.
   - `<device-transfer>` stays unchanged.
   - The header comment says why.
+
 - Modify: the regenerated `android/app/src/main/res/xml/bati_backup_rules.xml` and `bati_data_extraction_rules.xml`
+
 - Modify: `plugins/withAndroidNetworkSecurity.js`, with a comment only. User CAs stay trusted, for self-hosters with a private CA; the user decided this on 2026-10-21, and the comment states the MDM/rogue-CA risk and that it is accepted.
+
 - Modify: `docs/architecture/backup-and-sync.md`, with one paragraph covering both.
+
 - Accepted trade-off, also written in the docs: on Android 9 to 11, `requireFlags` must all be set by the transport. A phone-to-phone transfer whose transport does not also set client-side encryption therefore drops the database. On Android 12+ device transfer is governed by `<device-transfer>`, which is unchanged. This follows the user's 2026-10-21 choice to require encryption.
+
 - Test: `__tests__/android-backup-rules.test.ts`
 
 - [ ] **Step 1: Write the failing tests.**
@@ -199,8 +223,11 @@ The user chose this on 2026-10-21: require encryption.
   - The `<device-transfer>` block has no such flag.
 
   Run them and expect FAIL.
+
 - [ ] **Step 2: Change the plugin and regenerate** with `npx expo prebuild --platform android --no-install`. Keep only the two XML hunks.
+
 - [ ] **Step 3: Run them again.** Expected: PASS.
+
 - [ ] **Step 4: Update the docs, then commit** with message `fix(android): keep the plaintext database out of unencrypted cloud backups`.
 
 ### Task 6: An adventure step completes only for its own quest, and only when it is current
@@ -208,13 +235,16 @@ The user chose this on 2026-10-21: require encryption.
 Hardening from the deep-link hunter (`db/adventures.ts:901-960`).
 
 **Files:**
+
 - Modify: `db/adventures.ts:901-960` (`completeAdventureRunStep`)
 - Modify: `stores/session.ts:2276-2279` (the caller passes the session's quest id)
 - Update: every existing `completeAdventureRunStep(...)` call in `__tests__/db-adventures*.test.ts` and `__tests__/store-session.test.ts` passes the step's quest id. Without it they no longer compile.
 - Test: `__tests__/db-adventures-campaign.test.ts`
 
 **Interfaces:**
+
 - `completeAdventureRunStep(input: { runStepId: number; completedSessionId: number; questId: number })`. The return type is unchanged.
+
 - When `current.questId !== input.questId`, or the step is not the run's current open step, it returns the same "ordinary training" result as an inactive run: `isFinished: false`, `nextRunStepId: null`, `nextQuestId: null`, and nothing written. The open status is the `AdventureStepStatus` value the run sets on the unlocked step; read `db/schema.ts:474` and `nextRunStep`.
 
 - [ ] **Step 1: Write the failing tests:**
@@ -222,18 +252,22 @@ Hardening from the deep-link hunter (`db/adventures.ts:901-960`).
   - `"a step that is not yet open cannot be completed"`.
 
   Run them and expect FAIL.
+
 - [ ] **Step 2: Implement the check, then update the caller.** Run the adventure suites (`__tests__/db-adventures*.test.ts`, `__tests__/store-session.test.ts`) and expect PASS.
   Before writing the check, confirm two things in source:
   - A resumed session (`SavedSessionState`, `stores/session.ts`) still carries the quest id the caller passes.
   - A new run's first step already has the open status.
 
   Add a test for each: `"a resumed session completes its step"` and `"the first step of a new run completes"`.
+
 - [ ] **Step 2b: Emulator check.** Run `.maestro/adventure-journey.yaml` on the AVD with `--device emulator-5554`, since Maestro ignores `ANDROID_SERIAL`. It enters by the step row and asserts the step statuses, so it proves the guard does not refuse a legitimate completion.
+
 - [ ] **Step 3: Commit** with message `fix(adventures): bind a run step to its quest and its turn`.
 
 ### Task 7: Small tightenings
 
 **Files and changes:**
+
 - `src/adventureOrigin.ts`: accept only `"/journal"`, or values starting with `"/journal/"` or `"/journal?"`. Everything else stays as it is.
   - Test (`__tests__/adventureOrigin.test.ts`, created if absent): `"/journalx?y=1"` gives `null`. `"/journal"`, `"/journal/boss"` and `"/journal?tab=x"` pass through unchanged.
 - `src/questFile.ts:376` (`safeImage` path branch): also reject values starting with `/`.

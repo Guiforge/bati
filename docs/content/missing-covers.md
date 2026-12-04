@@ -6,7 +6,6 @@
 > nothing onward. See [image-style-prompt.md](image-style-prompt.md) and
 > [`scripts/lib/flux.py`](../../scripts/lib/flux.py). The *inventory* below is still accurate.
 
-
 The app's `constants/assetMap.ts` is fully backed by files on disk, **but the actually
 seeded content** (the two hand-authored adventures in `0002`/`0003` — *The Lumber Route*
 and *The Golem* — plus their quests) was never given covers. Those rows resolve to
@@ -108,11 +107,14 @@ migration:
 
 1. **`assetMap.ts`** — add keys to `ADVENTURE_ASSETS` / `QUEST_ASSETS`
    (e.g. `lumber_route: require("@/assets/images/adventures/lumber_route.jpg")`).
+
 2. **Seed SQL** (new migration) — set `imagePath`:
+
    ```sql
    UPDATE `adventures` SET `imagePath` = 'assets/images/adventures/lumber_route.jpg' WHERE `enTitle` = 'The Lumber Route';
    UPDATE `adventures` SET `imagePath` = 'assets/images/adventures/the_golem.jpg'    WHERE `enTitle` = 'The Golem';
    UPDATE `quests`     SET `imagePath` = 'assets/images/quests/chop_wood.jpg'         WHERE `enTitle` = 'Chop Wood';
    -- …one per quest
    ```
+
    Adventure-step images auto-inherit from their quest (`0008` already runs the copy).

@@ -7,7 +7,7 @@ changent : relire les sources avant d'agir. Origine : point C6 de
 
 ## Ce que dit Google
 
-Source : https://developer.android.com/developer-verification (lue le 17/10/2026).
+Source : <https://developer.android.com/developer-verification> (lue le 17/10/2026).
 
 - Les développeurs doivent être vérifiés pour distribuer des applications sur les appareils Android
   certifiés. Deux voies : l'Android Developer Console (distribution hors Play uniquement) et la
@@ -29,7 +29,7 @@ Source : https://developer.android.com/developer-verification (lue le 17/10/2026
 
 ## Ce que dit F-Droid
 
-Source : https://f-droid.org/2025/09/29/google-developer-registration-decree.html (publié le
+Source : <https://f-droid.org/2025/09/29/google-developer-registration-decree.html> (publié le
 29/09/2025).
 
 - F-Droid s'oppose à l'enregistrement central des développeurs (frais, pièce d'identité, liste des

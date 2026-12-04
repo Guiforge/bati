@@ -5,13 +5,13 @@ description: Running Bati on a device or emulator (dev build beside the release,
 
 ## Running a dev build next to the release
 
-**Expo Go cannot run this app.** [`index.ts`](index.ts) registers the widget task handler from
+**Expo Go cannot run this app.** [`index.ts`](../../../index.ts) registers the widget task handler from
 `react-native-android-widget` at the entry point, and Expo Go does not ship that native module —
 it fails before the first screen. Same for the two config plugins under `plugins/`. Use a dev
 build (`expo-dev-client` is already installed).
 
 Debug builds carry an `applicationIdSuffix` of `.dev`
-([`plugins/withAndroidLocalAppId.js`](plugins/withAndroidLocalAppId.js)), so
+([`plugins/withAndroidLocalAppId.js`](../../../plugins/withAndroidLocalAppId.js)), so
 `com.guiforge.bati.dev` installs *beside* an existing release instead of colliding with it.
 Without it, Android rejects the install (`INSTALL_FAILED_UPDATE_INCOMPATIBLE`, the two variants
 are signed with different keys) and the usual workaround — uninstalling — takes the SQLite
@@ -54,13 +54,13 @@ real `Bati` in the app's own navy — three identical launchers under three iden
 the wrong app gets measured.
 
 The `.perf` suffix is what keeps it off the real app
-([`plugins/withAndroidLocalAppId.js`](plugins/withAndroidLocalAppId.js), on
+([`plugins/withAndroidLocalAppId.js`](../../../plugins/withAndroidLocalAppId.js), on
 `-PbatiLocalId`). Without it a local release build installs *over* the installed release, and on
 a machine with no release key that build is debug-signed — Android refuses the update, and the
 tempting fix takes the database. Nothing in CI or in the F-Droid recipe passes the flag, so the
 published id stays exactly `com.guiforge.bati`.
 
 R8 and resource shrinking are the default now
-([`plugins/withAndroidReleaseFlags.js`](plugins/withAndroidReleaseFlags.js)), so this really is
+([`plugins/withAndroidReleaseFlags.js`](../../../plugins/withAndroidReleaseFlags.js)), so this really is
 the shipped build rather than a release variant with the expensive parts switched off. Expect the
 first one to be slow: `expo.autolinking.buildFromSource` compiles every Expo module.

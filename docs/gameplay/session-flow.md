@@ -26,7 +26,7 @@ was there for it.
 
 ## 🎮 Session Lifecycle
 
-```
+```text
 ┌─────────────────────────────────────────────────────────────────┐
 │                                                                 │
 │   1. PRE-START (Quest Preview)                                  │
@@ -50,7 +50,7 @@ was there for it.
 
 **Purpose**: Preview what's coming, get mentally ready
 
-```
+```text
 ┌─────────────────────────────────────────────┐
 │              ← Back                         │
 ├─────────────────────────────────────────────┤
@@ -90,7 +90,7 @@ was there for it.
 
 **Purpose**: Focus on the current exercise, clear instructions
 
-```
+```text
 ┌─────────────────────────────────────────────┐
 │  ⏸️                    Round 2/3            │
 │  ━━━━━━━━━━━━━━━━━●━━━━━━━━━━━━━━━━        │
@@ -121,7 +121,7 @@ was there for it.
 
 #### For Time-Based Exercises
 
-```
+```text
 ┌─────────────────────────────────────────────┐
 │                                             │
 │              PLANK HOLD                     │
@@ -161,7 +161,7 @@ was there for it.
 
 **Purpose**: Recover, preview next exercise, option to skip
 
-```
+```text
 ┌─────────────────────────────────────────────┐
 │                 REST                        │
 ├─────────────────────────────────────────────┤
@@ -222,7 +222,7 @@ or the rest: reading what a movement is stops the clock and closing it starts it
 pays for not knowing the movement. The mockup below predates both the sound toggle and the
 movement's art and description that the overlay now draws.
 
-```
+```text
 ┌─────────────────────────────────────────────┐
 │                                             │
 │           ░░░░░░░░░░░░░░░░░░░░░░░           │
@@ -254,7 +254,7 @@ movement's art and description that the overlay now draws.
 
 **Purpose**: Celebrate, show rewards, collect feedback
 
-```
+```text
 ┌─────────────────────────────────────────────┐
 │                                             │
 │           🎆 QUEST COMPLETE! 🎆             │
@@ -407,12 +407,14 @@ deactivateKeepAwake();
 On "Finish", the session is committed to SQLite:
 
 **`completed_sessions`**
+
 - `questId` — link to the original quest
 - `performedAt` — timestamp
 - `durationSeconds` — `(Date.now() - startTime) - totalPausedTime`
 - `userLevel` — snapshot of the user's difficulty setting
 
 **`completed_exercises`**
+
 - One row per exercise performed: `exerciseId`, `roundIndex`, `resultValue` (reps or seconds held)
 
 Audio: three generated beeps (`tick`, `go`, `switch`) through `modules/bati-beeps`, a SoundPool

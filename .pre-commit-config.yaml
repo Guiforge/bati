@@ -34,6 +34,14 @@ repos:
     hooks:
       - id: zizmor
 
+  # Markdown: fixes what it can and fails on the rest (a dead link, a list that skips a number).
+  # The rules switched off, and why, are in .rumdl.toml. CI runs the same version without --fix.
+  - repo: https://github.com/rvben/rumdl-pre-commit
+    rev: v0.3.10
+    hooks:
+      - id: rumdl-check
+        args: [--fix]
+
   - repo: local
     hooks:
       - id: biome

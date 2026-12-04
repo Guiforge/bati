@@ -5,12 +5,15 @@ import os from "node:os";
 import path from "node:path";
 import * as nodeContent from "@/content/village/generated/index.node";
 import { maxLevel } from "@/src/engine/scene/square";
+import { CI_TIMEOUT_FACTOR } from "./helpers/ciTimeout";
 
 // SPEC The dev loop: each answers in under 5 s on the dev machine; jest fails one above 10 s.
 // The CLI runs as `node --import tsx`, not in jest's process: jest's transform makes the same
 // draw about 20 times slower (png of level 12: 28 s in process, 1.6 s under tsx), so in-process
 // time would measure jest. No npm in between (docs/architecture/engine/questions/G7-26.md).
-const LIMIT_MS = 10_000;
+// On CI the limit follows the runner (film: 27.7 s there on 2026-12-04, 2 to 4 times the workstation): the
+// budget is the dev machine's, the CI run only catches a command that stops answering.
+const LIMIT_MS = 10_000 * CI_TIMEOUT_FACTOR;
 const ROOT = path.resolve(__dirname, "..");
 jest.setTimeout(60_000);
 

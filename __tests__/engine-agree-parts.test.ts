@@ -168,7 +168,7 @@ describe("partBoxes: png's body, parts and effect sheets, each the art contained
   // G8L-10c: 128 and 141 at levels 3 and 6 before the G8L-10/14 layout
   // G8L-18b: the portrait layout with G8L-11b's woods in stands (111, 129, 140, 149, 157 before)
   // G8L-21: its stalls (2, 7), lanterns and monument (10 to 12): 89, 110, 132, 136, 140 before
-  test("the /body keys at levels 1, 3, 6, 9, 12 are 10, 20, 44, 54, 74 (2026-11-30: the open rampart corner, one wall fewer from 6; level 9 holds a talking pair whose quiet talker draws nothing, R-24 feet rule; entities with a body image or sheet; the veil, pools and shadows have none)", () => {
+  test("the /body keys at levels 1, 3, 6, 9, 12 are 10, 20, 44, 56, 78 (2026-11-30: the open rampart corner, one wall fewer from 6; level 9 holds a talking pair whose quiet talker draws nothing, R-24 feet rule; entities with a body image or sheet; the veil, pools and shadows have none)", () => {
     const counts = AGREE_LEVELS.map(
       (n) =>
         Object.keys(partBoxes(dayScene(n), "day", content)).filter((id) => id.endsWith("/body"))
@@ -179,9 +179,8 @@ describe("partBoxes: png's body, parts and effect sheets, each the art contained
     // 2026-12-04: 9, 19, 45, 53, 70 -> 9, 18, 40, 53, 74, as measured on the max-bases scenes (aee68d880) after the Dec 1
     // to 3 resting, seating and building lots; not bisected per level
     // 2026-12-04: 9, 18, 40, 53, 74 -> 10, 20, 44, 56, 78: a figure the one-per-building rule would drop moves to a free
-    // building's place instead (placements.ts relocate), so the crowd reaches countByLevel; 54, 74 at 9 and 12 with
-    // countByLevel 8 from level 7
-    expect(counts).toEqual([10, 20, 44, 54, 74]);
+    // building's place instead (placements.ts relocate), so the crowd reaches countByLevel
+    expect(counts).toEqual([10, 20, 44, 56, 78]);
   });
 
   test("the non-body part keys at levels 1, 3, 6, 9, 12 are 1, 11, 29, 21, 20 (slot parts and effect rest sheets png draws)", () => {

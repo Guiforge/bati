@@ -15,11 +15,8 @@ describe("placements schema", () => {
     expect(validateContent("placements", real())).toEqual([]);
   });
 
-  // 2026-12-04: 9, 10, 10, 11, 12 from level 8 on -> 8. A figure the one-per-building rule dropped now moves instead,
-  // so the crowd reaches this count; the drops had held level 12 to the 8 the owner accepted (G8L-33, "8 of 12 at
-  // 12") and the views ratchet of village-engine-render-audit (733 at 12 night) was measured on that crowd
-  test("the inhabitants count goes from 3 at village level 1 to 8 from level 7", () => {
-    expect(real().countByLevel).toEqual([3, 4, 5, 5, 6, 7, 8, 8, 8, 8, 8, 8]);
+  test("the inhabitants count goes from 3 at village level 1 to 12 at level 12", () => {
+    expect(real().countByLevel).toEqual([3, 4, 5, 5, 6, 7, 8, 9, 10, 10, 11, 12]);
   });
 
   test("the rules carried over from habitants.ts hold their values", () => {

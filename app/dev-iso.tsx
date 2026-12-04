@@ -158,8 +158,8 @@ export function devSceneInput(
     layers: { paintedGround: on("sol"), paintedForest: on("foret"), paintedDecor: on("decor") },
     mode: single ? { single: single[0] } : "map",
     quality: QUALITIES.find((q) => q === params.quality) ?? "rich",
-    // `jour`: the day number the inhabitants' daily draw is seeded by (which stories play), 1 unless given
     ...(/^[0-5]$/.test(params.flamme ?? "") && { flame: Number(params.flamme) }),
+    // `jour`: the day number the inhabitants' daily draw is seeded by (which stories play), 1 unless given
     day: /^\d+$/.test(params.jour ?? "") ? Number(params.jour) : 1,
     partyGathering: false,
   };

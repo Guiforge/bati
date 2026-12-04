@@ -48,6 +48,63 @@ describe("the campfire's lights follow the flame", () => {
   });
 });
 
+// every hearth source of a stage: its `light.hearth` effects and the hearth light a flame rule adds
+const run = (def: typeof camp, rank: number, flame: number) =>
+  resolveEffects(entity, def, { rank, base: 0, flame }, content.effectsConfig(), "night");
+const hearthEffects = (l: ReturnType<typeof run>) =>
+  l.filter((c) => c.use === "light.hearth" && !c.id.includes("fx_lights_")).length;
+const addedHearthPoints = (l: ReturnType<typeof run>) =>
+  l.find((c) => c.id.endsWith("fx_lights_hearth"))?.points?.length ?? 0;
+const crownDefs = (camp.crowns ?? []).map((c) => ({
+  ...camp,
+  lights: c.lights,
+  effects: c.effects,
+}));
+const stages = [
+  ...[1, 3, 5, 7, 9].map((rank) => ({ def: camp, rank })),
+  ...crownDefs.map((def) => ({ def, rank: 9 })),
+];
+
+describe("the hearth's light is never stacked by the flame", () => {
+  test.each([3, 4, 5])(
+    "tier %i adds one hearth point per stage, the authored hearth effects stay",
+    (flame) => {
+      for (const { def, rank } of stages) {
+        expect(addedHearthPoints(run(def, rank, flame))).toBe(1);
+        expect(hearthEffects(run(def, rank, flame))).toBe(hearthEffects(run(def, rank, 1)));
+      }
+    },
+  );
+
+  test.each([0, 1, 2])("tier %i adds none", (flame) => {
+    for (const { def, rank } of stages) expect(addedHearthPoints(run(def, rank, flame))).toBe(0);
+  });
+
+  test("tier 0 has no hearth at all, a low fire has no wide light on the paving", () => {
+    for (const { def, rank } of stages) {
+      const l = run(def, rank, 0);
+      expect(hearthEffects(l)).toBe(0);
+      expect(addedHearthPoints(l)).toBe(0);
+    }
+  });
+
+  test("tier 1 keeps every authored hearth effect", () => {
+    for (const { def, rank } of stages) expect(hearthEffects(run(def, rank, 1))).toBeGreaterThan(0);
+  });
+});
+
+describe("the tier-0 glow is firelight", () => {
+  test("it lies under the painted flames, like the fire's own light", () => {
+    for (const { def, rank } of stages) {
+      const l = run(def, rank, 0).map((c) => c.id);
+      const glow = l.findIndex((id) => id.endsWith("fx_lights_window"));
+      expect(glow).toBeGreaterThanOrEqual(0);
+      // everything drawn before the glow is a light: no painted effect is under it
+      expect(l.slice(0, glow).every((id) => id.includes("fx_lights_"))).toBe(true);
+    }
+  });
+});
+
 describe("nothing else reads the flame", () => {
   test("no other building's lights carry a flame rule", () => {
     for (const id of content.buildingIds) {

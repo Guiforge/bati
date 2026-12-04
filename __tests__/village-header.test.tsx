@@ -472,19 +472,19 @@ describe.each([
       ru: /С этого дня/,
       zh: /今天|现在/,
     } as const;
-    const args = { animal: "x", first: "a", second: "b", place: "p" };
+    const args = { animal: "x", first: "AAA", second: "BBB", place: "PPP" };
     it.each(["fr", "en", "de", "es", "ru", "zh"] as const)(
       "%s says today, and the boar names no apposition",
       (lng) => {
         const t = i18n.getFixedT(lng);
         for (const key of ["one_t", "pair_t", "boar_t"])
           expect(t(`village.crest_line_${key}`, args)).toMatch(TODAY[lng]);
-        // One clause after the place gives the reason, then both practices: "p, car tes séances
-        // mêlent a et b", never the bare apposition "…, a et b".
+        // One clause after the place gives the reason, then both practices: "PPP, car tes séances
+        // mêlent AAA et BBB", never the bare apposition "…, AAA et BBB".
         for (const key of ["boar", "boar_t"]) {
           const line = t(`village.crest_line_${key}`, args);
-          expect(line).toMatch(/p[^,，:：]*[,:，：] ?[^,，]*a[^,，]*b/);
-          expect(line).not.toMatch(/, a /);
+          expect(line).toMatch(/PPP[^,，:：]*[,:，：] ?[^,，]*AAA[^,，]*BBB/);
+          expect(line).not.toMatch(/[,，] ?AAA/);
         }
       },
     );

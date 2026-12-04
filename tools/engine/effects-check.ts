@@ -7,7 +7,7 @@ const DIR = "content/village/effects";
 const FAMILIES = "families.json";
 
 type Preset = { kind: EffectKind; family: string };
-type Light = { kind: string; flame?: { low: string; high: string } };
+type Light = { kind: string; flame?: { low: string; high?: string } };
 type Building = {
   effects: { use: string }[];
   lights: Light[];
@@ -79,18 +79,18 @@ export function checkBuildingEffects(
         : [err(`building.effects.${i}.use`, "a preset of effects", e.use)],
     ),
     ...building.lights.flatMap((l, i) =>
-      [
-        [`building.lights.${i}.kind`, l.kind],
-        ...(l.flame
-          ? ([
-              [`building.lights.${i}.flame.low`, l.flame.low],
-              [`building.lights.${i}.flame.high`, l.flame.high],
-            ] as const)
-          : []),
-      ].flatMap(([path, kind]) =>
-        Object.hasOwn(presets, `light.${kind}`) && presets[`light.${kind}`]?.kind === "glow"
+      // the light's own kind, and the two a flame rule swaps in (LM)
+      (
+        [
+          [`building.lights.${i}.kind`, l.kind],
+          [`building.lights.${i}.flame.low`, l.flame?.low],
+          [`building.lights.${i}.flame.high`, l.flame?.high],
+        ] as [string, string | undefined][]
+      ).flatMap(([path, kind]) =>
+        kind === undefined ||
+        (Object.hasOwn(presets, `light.${kind}`) && presets[`light.${kind}`]?.kind === "glow")
           ? []
-          : [err(path ?? "", `a glow preset light.${kind}`, kind ?? "")],
+          : [err(path, `a glow preset light.${kind}`, kind)],
       ),
     ),
   ];

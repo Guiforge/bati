@@ -79,7 +79,7 @@ const numberStyle = (k: number) =>
 // Ceiling: these strings appearing anywhere else — then move them to locales/.
 // `few` and `many` for a language that has them: the rule picks, and `other` stands in.
 type Unit = { one: string; other: string } & Partial<Record<PluralCategory, string>>;
-// `dormant` is one plain label, not a plural: it sits under the count of a sleeping flame, and
+// `dormant` ("the fire is banked") is one plain label, not a plural: it sits under the count of a sleeping flame, and
 // each word is short enough for a 110 dp cell.
 type WidgetStrings = {
   flame: string;
@@ -94,7 +94,7 @@ const STRINGS: Localized<WidgetStrings> = {
   fr: {
     flame: "FLAMME",
     days: { one: "jour", other: "jours" },
-    dormant: "en veille",
+    dormant: "couve",
     total: { one: "jour en tout", other: "jours en tout" },
     week: "SEMAINE",
     sessions: { one: "séance", other: "séances" },
@@ -102,7 +102,7 @@ const STRINGS: Localized<WidgetStrings> = {
   en: {
     flame: "FLAME",
     days: { one: "day", other: "days" },
-    dormant: "dormant",
+    dormant: "banked",
     total: { one: "day in all", other: "days in all" },
     week: "WEEK",
     sessions: { one: "session", other: "sessions" },
@@ -110,7 +110,7 @@ const STRINGS: Localized<WidgetStrings> = {
   de: {
     flame: "FLAMME",
     days: { one: "Tag", other: "Tage" },
-    dormant: "in Ruhe",
+    dormant: "glimmt",
     total: { one: "Tag gesamt", other: "Tage gesamt" },
     week: "WOCHE",
     sessions: { one: "Einheit", other: "Einheiten" },
@@ -118,7 +118,7 @@ const STRINGS: Localized<WidgetStrings> = {
   es: {
     flame: "LLAMA",
     days: { one: "día", other: "días" },
-    dormant: "en reposo",
+    dormant: "en brasas",
     total: { one: "día en total", other: "días en total" },
     week: "SEMANA",
     sessions: { one: "sesión", other: "sesiones" },
@@ -126,14 +126,14 @@ const STRINGS: Localized<WidgetStrings> = {
   ru: {
     flame: "ПЛАМЯ",
     days: { one: "день", few: "дня", many: "дней", other: "дней" },
-    dormant: "в покое",
+    dormant: "тлеет",
     total: { one: "день всего", few: "дня всего", many: "дней всего", other: "дня всего" },
     week: "НЕДЕЛЯ",
     sessions: { one: "тренировка", few: "тренировки", many: "тренировок", other: "тренировок" },
   },
   zh: {
     flame: "火焰",
-    dormant: "休眠",
+    dormant: "余烬",
     days: { one: "天", other: "天" },
     total: { one: "天累计", other: "天累计" },
     week: "本周",
@@ -182,23 +182,21 @@ export function flameCell(
 ) {
   const chip: FlameChip = flameChip({ current, dormant, litDays });
   return {
-    streak: chip.kind === "none" ? null : chip.count,
+    streak: chip.count,
     flameLevel: getFlameLevel(current),
     unit:
       chip.kind === "lit"
         ? ("days" as const)
-        : chip.kind === "none"
-          ? null
-          : chip.kind === "banked"
-            ? ("dormant" as const)
-            : ("total" as const),
+        : chip.kind === "banked"
+          ? ("dormant" as const)
+          : ("total" as const),
   };
 }
 
 /** The lit-day total is only read when nothing else is left to say: one journal read, not two. */
 async function readFlameCell() {
   const info = await getStreakInfo();
-  const quiet = getFlameLevel(info.current) === 0 && info.dormant === 0;
+  const quiet = getFlameLevel(info.current) === 0 && info.dormant === 0 && info.current === 0;
   return flameCell(info, quiet ? (await getFlameDetail()).litDays : 0);
 }
 
@@ -214,8 +212,7 @@ function FlameWidget({
 }: {
   streak: number | null;
   flameLevel: FlameLevel;
-  /** Null: nothing to say yet, the cell shows a dash and no unit. */
-  unit?: "days" | "dormant" | "total" | null;
+  unit?: "days" | "dormant" | "total";
   lang: Lang;
   size: CellSize;
 }) {
@@ -228,10 +225,11 @@ function FlameWidget({
           "1,822 days lit" is the widget having its own idea of how a number is written, which is
           how it came to have its own idea of which language it spoke (F-Droid MR !45076). */}
       <TextWidget
-        text={`🔥 ${streak === null ? "–" : formatCount(lang, streak)}`}
+        // A banked flame with no figure yet is the label alone; a dash is the error fallback.
+        text={`🔥${streak === null ? (unit === "dormant" ? "" : " –") : ` ${formatCount(lang, streak)}`}`}
         style={numberStyle(k)}
       />
-      <TextWidget text={unit === null ? "" : widgetUnit(lang, unit, streak)} style={unitStyle(k)} />
+      <TextWidget text={widgetUnit(lang, unit, streak)} style={unitStyle(k)} />
       <FlexWidget style={{ flexDirection: "row", flexGap: 4 * k, marginTop: 8 * k }}>
         {([0, 1, 2, 3, 4] as const).map((i) => (
           <FlexWidget

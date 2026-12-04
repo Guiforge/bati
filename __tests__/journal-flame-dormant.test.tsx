@@ -134,41 +134,31 @@ test("an abbreviated month ending the sentence does not get a second dot", async
   }
 });
 
-// The chip is never empty once a day has been lit, and never a verdict: lit, banked, the total.
-describe("the flame chip's three states", () => {
+// The chip is never empty and never a verdict: lit, banked, the total of lit days.
+describe("the flame chip's states", () => {
   const quiet = { dormant: 0, litUntil: null, bestIsCurrent: false, inWindow: 0 };
+  const chip = () => screen.getByTestId("journal-flame");
 
-  test("a first session, 1 day lit, says the total and not '1 day lit'", async () => {
-    await wrap(<FlameBlock stats={statsOf({ ...quiet, current: 1, litDays: 1 })} />);
-    expect(screen.getByTestId("journal-flame")).toHaveTextContent("1 flame day in all", {
-      exact: false,
-    });
-  });
-
-  test("two days lit says the total, from tier 0", async () => {
+  test("1 or 2 days lit is banked, on the live count", async () => {
     await wrap(<FlameBlock stats={statsOf({ ...quiet, current: 2, litDays: 9 })} />);
-    const block = screen.getByTestId("journal-flame");
-    expect(block).toHaveTextContent("9 flame days in all", { exact: false });
-    expect(block).not.toHaveTextContent("days lit", { exact: false });
+    expect(chip()).toHaveTextContent("2 dormant", { exact: false });
+    expect(chip()).not.toHaveTextContent("in all", { exact: false });
   });
 
   test("three days and more is the lit tier, on the live count", async () => {
     await wrap(<FlameBlock stats={statsOf({ ...quiet, current: 3, litDays: 40 })} />);
-    expect(screen.getByTestId("journal-flame")).toHaveTextContent("3 days lit", { exact: false });
+    expect(chip()).toHaveTextContent("3 days lit", { exact: false });
   });
 
   test("a wiped count with a lit past says the total, and a session in the window does not hide it", async () => {
     await wrap(<FlameBlock stats={statsOf({ ...quiet, current: 0, litDays: 128, inWindow: 1 })} />);
-    expect(screen.getByTestId("journal-flame")).toHaveTextContent("128 flame days in all", {
-      exact: false,
-    });
+    expect(chip()).toHaveTextContent("128 flame days in all", { exact: false });
   });
 
-  test("nothing at all before the first lit day", async () => {
+  test("before the first lit day the fire is banked with no figure", async () => {
     await wrap(<FlameBlock stats={statsOf({ ...quiet, current: 0, litDays: 0 })} />);
-    const block = screen.getByTestId("journal-flame");
-    expect(block).not.toHaveTextContent("in all", { exact: false });
-    expect(block).not.toHaveTextContent("days lit", { exact: false });
-    expect(block).not.toHaveTextContent("dormant", { exact: false });
+    expect(chip()).toHaveTextContent("dormant", { exact: false });
+    expect(chip()).not.toHaveTextContent(/\d+ dormant/);
+    expect(chip()).not.toHaveTextContent("in all", { exact: false });
   });
 });

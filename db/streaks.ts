@@ -62,15 +62,15 @@ export function getFlameLevel(streakDays: number): FlameLevel {
 }
 
 /**
- * What the flame chip says, on every surface that has one (widget, Journal). Three states and a
- * silence, never a verdict: lit when the flame has a tier, banked when a count sleeps, the total
- * of lit days when neither is left to say, and nothing only before the first lit day (I2).
+ * What the flame chip says, on every surface that has one (widget, Journal): never empty, never a
+ * verdict. Lit from the first tier; banked ("the fire is banked") while a count sleeps or the live
+ * count is 1 to 2 days, with that count; the total of lit days once the count is wiped; and
+ * banked with no figure before the first lit day.
  */
 export type FlameChip =
   | { kind: "lit"; count: number }
-  | { kind: "banked"; count: number }
-  | { kind: "total"; count: number }
-  | { kind: "none" };
+  | { kind: "banked"; count: number | null }
+  | { kind: "total"; count: number };
 
 export function flameChip({
   current,
@@ -83,8 +83,9 @@ export function flameChip({
 }): FlameChip {
   if (getFlameLevel(current) >= 1) return { kind: "lit", count: current };
   if (dormant > 0) return { kind: "banked", count: dormant };
+  if (current > 0) return { kind: "banked", count: current };
   if (litDays > 0) return { kind: "total", count: litDays };
-  return { kind: "none" };
+  return { kind: "banked", count: null };
 }
 
 function shiftDays(date: Date, days: number): Date {

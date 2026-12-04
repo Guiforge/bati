@@ -196,7 +196,7 @@ describe("src/widget", () => {
     });
   }
 
-  test("a sleeping flame shows its count with 'dormant' under it, not 'days'", async () => {
+  test("a sleeping flame shows its count with 'banked' under it, not 'days'", async () => {
     // The quota met 40 and 39 days ago, nothing since: out, with 12 lit days asleep.
     await addSession(40);
     await addSession(39);
@@ -208,7 +208,7 @@ describe("src/widget", () => {
 
     const texts = textsOf(renderWidget);
     expect(texts).toContain("🔥 12");
-    expect(texts).toContain("dormant");
+    expect(texts).toContain("banked");
     expect(texts).not.toContain("days");
   });
 
@@ -225,17 +225,22 @@ describe("src/widget", () => {
       expect(cell(0, 45, 128)).toMatchObject({ streak: 45, unit: "dormant", flameLevel: 0 });
     });
 
-    test("one or two days lit is below a tier: the total says it, not a 0", () => {
-      expect(cell(1, 0, 9)).toMatchObject({ streak: 9, unit: "total", flameLevel: 0 });
-      expect(cell(2, 0, 9)).toMatchObject({ streak: 9, unit: "total" });
+    test("one or two days lit is below a tier: banked, on the live count", () => {
+      expect(cell(1, 0, 9)).toMatchObject({ streak: 1, unit: "dormant", flameLevel: 0 });
+      expect(cell(2, 0, 9)).toMatchObject({ streak: 2, unit: "dormant" });
     });
 
     test("a wiped count with lit days behind it says the total", () => {
       expect(cell(0, 0, 128)).toMatchObject({ streak: 128, unit: "total" });
     });
 
-    test("nothing only before the first lit day", () => {
-      expect(cell(0, 0, 0)).toMatchObject({ streak: null, unit: null, flameLevel: 0 });
+    test("before the first lit day the fire is banked, with no figure and no dash", async () => {
+      expect(cell(0, 0, 0)).toMatchObject({ streak: null, unit: "dormant", flameLevel: 0 });
+      (require("../db/streaks") as typeof import("../db/streaks")).invalidateStreakInfo();
+      const { props, renderWidget } = taskProps("Flame");
+      await widget().widgetTaskHandler(props);
+      expect(textsOf(renderWidget)).toContain("🔥");
+      expect(textsOf(renderWidget)).toContain("banked");
     });
 
     test("the total's unit agrees with its number in each language", () => {

@@ -444,10 +444,12 @@ export function FlameBlock({ stats }: { stats: JournalStats }) {
         {/* "0 days lit" beside today's gold dot told a hero with one session that nothing counted.
             Until the flame is lit, the dots and the note below say where she stands. */}
         {/* Three states and a silence, from one rule (`flameChip`) shared with the widget: lit,
-            banked, the total of lit days, and nothing only before the first lit day. The old
+            banked (with no figure before the first lit day) and the total of lit days. The old
             guard hid the figure of a hero with a session in the window and the flame still out,
             who is the one who most needs to see a count. */}
-        {chip.kind === "none" ? null : (
+        {chip.count === null ? (
+          <NMuted fontSize={12}>{chipLabel}</NMuted>
+        ) : (
           <NNum fontSize={19} lineHeight="24px">
             {number(language, chip.count)}
             <NMuted fontSize={12}> {chipLabel}</NMuted>

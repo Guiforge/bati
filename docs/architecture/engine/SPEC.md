@@ -636,7 +636,7 @@ Quality, light and newly revealed stages change at a wave boundary only, when ev
 
 ### Images on the phone
 
-A source swap decodes for about 100 ms and shows nothing meanwhile. The old sprite stays visible until the new one fires `onLoad`, or the new source is prefetched one wave before; the site's scaffold covers the swap during a growth (`ECHAFAUDAGE_APRES_MS`, `chantier.ts:9`). The map opening stays clear (the floor colour) until its first view painted, the ground tiles and every host the gate holds (`loaded`), then fades in once over 220 ms (instant under reduced motion); a cap reveals it at 2.5 s from mount, and nothing later hides it again (`VillageMap.tsx` `FADE_MS`, `WAIT_MS`).
+A source swap decodes for about 100 ms and shows nothing meanwhile. The old sprite stays visible until the new one fires `onLoad`, or the new source is prefetched one wave before; the site's scaffold covers the swap during a growth (`ECHAFAUDAGE_APRES_MS`, `chantier.ts:9`). The map opening stays clear (the floor colour) until its first view painted, the ground tiles and every host the gate holds (`loaded`), then fades in once over 220 ms (instant under reduced motion); past 1 s from mount the host's `waiting` node (the tab's flame, `FlameFlicker`) shows centred on the floor, mounted only until the reveal, so a fast phone never flashes it; a cap reveals the map at 4.5 s from mount, and nothing later hides it again (`VillageMap.tsx` `FADE_MS`, `SLOW_MS`, `WAIT_MS`).
 
 ## Bati features the engine must carry
 
@@ -720,7 +720,7 @@ The rows below are what the village needs, taken from `feat/village-iso` at `47c
 | Sound: day and night bed at 0.35, forge and mill volume by zoom and closeness (≤ 0.7) | `sonVillage.ts`, `useSonVillage.ts` | muted unfocused, in background, frozen or with sound off |
 | Clock: 5 s cycle, 15 s waves, 60 s of life after focus or touch | `horloge.ts` | off under reduced motion, frozen mode, screen reader |
 | Animation families: 12, 9 seats in rotation | `familles.ts` | node ceiling: 64 in `DECISIONS.md`, 68 in `__tests__/iso-ciel.test.tsx`: the spec keeps 64 active at `rich` and 68 mounted (open question) |
-| Camera: pan with decay 0.985, pinch 0.3 to 1.0, double tap reframes (off during a growth), half the island always in view, framing on the built village, memory across rotation, focus on a building, re-decode at rest, 220 ms opening fade (once painted, 2.5 s cap) | `useCameraIso.ts`, `navigation.ts`, `detail.ts`, `ouverture.ts` |  |
+| Camera: pan with decay 0.985, pinch 0.3 to 1.0, double tap reframes (off during a growth), half the island always in view, framing on the built village, memory across rotation, focus on a building, re-decode at rest, 220 ms opening fade (once painted, flame past 1 s, 4.5 s cap) | `useCameraIso.ts`, `navigation.ts`, `detail.ts`, `ouverture.ts` |  |
 | Rotation unlocked on the Village tab only; map is the page minus the 56 dp drawer strip | `VillageScene.tsx`, `disposition.ts` |  |
 | Bubble: villager with a tail, building with a docked panel; bottom sheet above 130 % text or in landscape; Back closes | `Bulle.tsx`, `bulle.ts` | `VillageDetailSheet` stays as fallback |
 | Accessibility: the map is hidden from TalkBack; the drawer list is the way in, through the same handler as a tap | `IsoVillage.tsx`, `VillageDrawer.tsx`, `VillageLists.tsx` | a second door goes through the first door's handler (`AGENTS.md`) |

@@ -7,6 +7,7 @@ import { useEffect, useState } from "react";
 import { ScrollView, StatusBar } from "react-native";
 import { Text, XStack, YStack } from "tamagui";
 import { AppButton } from "@/components/common/AppButton";
+import { FlameFlicker } from "@/components/common/FlameFlicker";
 import { ScreenBackButton } from "@/components/common/ScreenBackButton";
 import * as content from "@/components/village/engine/content";
 import { writeDump } from "@/components/village/engine/dev/logDump";
@@ -389,6 +390,7 @@ function DevIso({ params }: { params: DevIsoParams }) {
             {...(params.cadre === "app" ? { band: APP_BAND } : {})}
             shown={LAYERS.filter((l) => !hidden.includes(l))}
             life={{ focused, reducedMotion, fige: params.fige === "1", e2e: false }}
+            waiting={<FlameFlicker />}
           />
         </ClaimedBasesContext.Provider>
       </YStack>

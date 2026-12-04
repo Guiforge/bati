@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { Fragment, type ReactNode, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Platform, StyleSheet, useWindowDimensions, View } from "react-native";
 import Animated, {
   cancelAnimation,
@@ -97,7 +97,10 @@ const OFF: ClockModes = { focused: false, reducedMotion: false, fige: false, e2e
 // Opening reveal: the map stays clear until its first view painted, then fades in once, short.
 const FADE_MS = 220;
 // The cap from mount: past it a slow phone shows the map half painted rather than an empty floor.
-const WAIT_MS = 2500;
+// 4.5 s: past 1 s the player sees the host's `waiting` node, so the map can wait longer than a blank floor could.
+const WAIT_MS = 4500;
+// A fast phone paints at about 0.8 s: before this the floor stays plain, never a loader that flashes.
+const SLOW_MS = 1000;
 const WEB = Platform.OS === "web";
 // G8L-53: a tapped building's pop, a few percent up and a spring back.
 const POP_SCALE = 1.05;
@@ -276,7 +279,10 @@ export function VillageMap({
   selected = null,
   free,
   onWalk,
+  waiting,
 }: {
+  /** Shown centred over the clear floor while the opening waits past 1 s, unmounted once the map reveals (the tab's flame). */
+  waiting?: ReactNode;
   /** G8L-81: called when the camera comes a pinch closer than the opening (true) and back (false): the title folds. */
   onWalk?: (walking: boolean) => void;
   /** G8L-53: the building whose panel is open: it pops once, keeps a steady halo, and the camera glides it into `free`. */
@@ -557,9 +563,12 @@ export function VillageMap({
   }, [reduced, quick]);
   // Once per mount: a later scene, level or quality never hides the map again.
   const revealed = useRef(false);
+  // The host's `waiting` node: mounted only between SLOW_MS and the reveal, so the steady view count holds nothing of it.
+  const [slow, setSlow] = useState(false);
   const show = () => {
     if (revealed.current) return;
     revealed.current = true;
+    setSlow(false);
     fade.set(
       withTiming(1, { duration: quick.get() ? 0 : FADE_MS, easing: Easing.out(Easing.quad) }),
     );
@@ -576,6 +585,11 @@ export function VillageMap({
     const id = setTimeout(show, WAIT_MS);
     return () => clearTimeout(id);
   }, [painted]);
+  // From mount, like the deadline.
+  useEffect(() => {
+    const id = setTimeout(() => setSlow(!revealed.current), SLOW_MS);
+    return () => clearTimeout(id);
+  }, []);
 
   // ponytail: the camera-to-transform one-liner the core lacks (G5-09 questions item 2).
   // Only the shared value: `cam` also holds useCamera's plain functions, which a UI worklet must not capture.
@@ -758,6 +772,7 @@ export function VillageMap({
           </RestLevelContext.Provider>
         </LoadReportContext.Provider>
       </Animated.View>
+      <Waiting shown={slow}>{waiting}</Waiting>
       <Caption caption={lineOf(grown.caption, rite.caption)} />
       {/* shortcut: gestures mount once the map is measured (their focal needs the area), over the layers; a single tap picks through usePick. */}
       {area.w > 0 && <Gestures cam={cam} area={area} tap={tap} />}
@@ -765,7 +780,22 @@ export function VillageMap({
   );
 }
 
+/** Outside the fading camera, or the fade would hide it too. */
+function Waiting({ shown, children }: { shown: boolean; children?: ReactNode }) {
+  if (!shown || !children) return null;
+  return (
+    <View
+      testID="village-waiting"
+      pointerEvents="none"
+      style={[StyleSheet.absoluteFill, styles.waiting]}
+    >
+      {children}
+    </View>
+  );
+}
+
 const styles = StyleSheet.create({
   map: { flex: 1, overflow: "hidden" },
   topLeft: { transformOrigin: [0, 0, 0] },
+  waiting: { alignItems: "center", justifyContent: "center" },
 });

@@ -1017,6 +1017,7 @@ export function VillageScene({ iso = INTEGRATION }: { iso?: boolean } = {}) {
             // the two scrims of heroLayers: the status bar's, and the title block's at the foot
             band={{ top: insets.top + 48, bottom: heroHeight - titleTop + 24, walk: WALK_SCRIM }}
             onWalk={setWalk}
+            waiting={<FlameFlicker />}
             selected={bulle}
             // G8L-53: the panel docks at the foot over the tab bar, at most hauteurMaxPanneau tall; the title gives way while it is open
             free={{

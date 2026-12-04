@@ -2,6 +2,7 @@
 // gate's hosts), then fades in once; a cap reveals it anyway, and nothing later hides it again.
 import assert from "node:assert/strict";
 import { act, fireEvent, render, screen } from "@testing-library/react-native";
+import { Text } from "react-native";
 import * as Reanimated from "react-native-reanimated";
 import { villageRuntime } from "@/components/village/engine/runtime/villageRuntime";
 import { VillageMap } from "@/components/village/engine/VillageMap";
@@ -11,7 +12,8 @@ type Node = NonNullable<typeof screen.root>;
 const IMAGE = "ViewManagerAdapter_ExpoImage";
 const TILE = "ground:ground.raster@";
 const FADE_MS = 220;
-const WAIT_MS = 2500;
+const WAIT_MS = 4500;
+const SLOW_MS = 1000;
 const LIFE = { focused: false, fige: false, e2e: false };
 const input = (n = 6) => villageInput(n, "day", null, "standard", 1);
 const advance = (ms: number) => act(() => jest.advanceTimersByTime(ms));
@@ -37,8 +39,13 @@ const load = (list: readonly Node[]) =>
     for (const h of list) await fireEvent(h, "load", { nativeEvent: { source: {} } });
   });
 const map = (n = 6, reducedMotion = false) => (
-  <VillageMap input={input(n)} life={reducedMotion ? { ...LIFE, reducedMotion } : undefined} />
+  <VillageMap
+    input={input(n)}
+    life={reducedMotion ? { ...LIFE, reducedMotion } : undefined}
+    waiting={<Text testID="flame">flame</Text>}
+  />
 );
+const flame = () => screen.queryByTestId("flame", { hidden: true });
 
 beforeEach(() => {
   jest.useFakeTimers({ doNotFake: ["nextTick", "queueMicrotask", "setImmediate"] });
@@ -78,7 +85,7 @@ describe("VillageMap opening reveal", () => {
     expect(opacity()).toBe(1);
   });
 
-  test("nothing ever loading, the cap reveals the map at 2.5 s", async () => {
+  test("nothing ever loading, the cap reveals the map at 4.5 s", async () => {
     await render(map());
     await advance(WAIT_MS - 1);
     expect(opacity()).toBe(0);
@@ -106,11 +113,43 @@ describe("VillageMap opening reveal", () => {
     expect(opacity()).toBe(1);
   });
 
-  test("with reduced motion and nothing loading, the cap shows it whole at 2.5 s", async () => {
+  test("with reduced motion and nothing loading, the cap shows it whole at 4.5 s", async () => {
     await render(map(6, true));
     await advance(WAIT_MS - 1);
     expect(opacity()).toBe(0);
     await advance(1);
     expect(opacity()).toBe(1);
+  });
+
+  test("a slow opening shows the host's waiting node from 1 s, and drops it at the reveal", async () => {
+    await render(map());
+    await advance(SLOW_MS - 1);
+    expect(flame()).toBeNull();
+    await advance(1);
+    expect(flame()).not.toBeNull();
+    await load(hosts());
+    expect(flame()).toBeNull();
+    await advance(WAIT_MS);
+    expect(flame()).toBeNull();
+  });
+
+  test("nothing loading, the waiting node stays until the 4.5 s cap, then goes", async () => {
+    await render(map());
+    await advance(WAIT_MS - 1);
+    expect(flame()).not.toBeNull();
+    await advance(1);
+    expect(flame()).toBeNull();
+  });
+
+  test("painted before 1 s, the waiting node never mounts (the same map unpainted shows it)", async () => {
+    const fast = await render(map());
+    await load(hosts());
+    await advance(WAIT_MS * 2);
+    expect(flame()).toBeNull();
+    await fast.unmount();
+    villageRuntime.camera = undefined;
+    await render(map());
+    await advance(SLOW_MS);
+    expect(flame()).not.toBeNull();
   });
 });

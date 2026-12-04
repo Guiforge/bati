@@ -675,7 +675,7 @@ describe("VillageMap opens on the shown buildings", () => {
 });
 
 describe("VillageMap opening with reduced motion toggled", () => {
-  test("flipping reduced motion at 1 s does not push the opening past the 2.5 s cap from mount", async () => {
+  test("flipping reduced motion at 1 s does not push the opening past the 4.5 s cap from mount", async () => {
     const life = (reducedMotion: boolean) => ({
       focused: false,
       fige: false,
@@ -691,7 +691,7 @@ describe("VillageMap opening with reduced motion toggled", () => {
     await advance(1000);
     expect(opacity()).toBe(0);
     await rerender(el(true));
-    await advance(1499);
+    await advance(3499);
     expect(opacity()).toBe(0);
     await advance(1);
     expect(opacity()).toBe(1);

@@ -48,8 +48,9 @@ Every call copies the style reference to its own file: parallel calls never shar
   strip), so with many calls in flight the ledger refuses before any charge. Keep at most 3.
 - Never wait on a process with `pgrep -f lot3.py` from a shell whose own command line holds
   "lot3.py": it matches itself and never ends.
-- `python3 -I scripts/bld/relight.py <building>` rewrites the nights of the building's other
-  stages too, and they are not byte-identical to the shipped ones: put those back from HEAD.
+- Re-grading a building's night with any script rewrites the nights of its other stages too, and
+  they are not byte-identical to the shipped ones: put those back from HEAD (`scripts/bld/relight.py`,
+  which did this, was archived on 2026-12-04).
 - Check every spot at every village level it is used at (a growing building hides the cell), and
   keep inhabitants off the shown guardian's cell and its 8 neighbours.
 - A guardian before the first crest is the eyes figure (`crest: "none"`, `pinned: true`).

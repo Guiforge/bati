@@ -25,8 +25,12 @@ const IMAGE = "ViewManagerAdapter_ExpoImage";
 const zoom = content.mapMeta.zoom;
 const area: Area = { w: 400, h: 800 };
 const input = villageInput(6, "day", null, "standard", 1);
+// the map's own options (useScene.ts optionsOf): without masks no inhabitant is placed, and a figure that crosses the
+// view's edge on a pan went unseen here
 const scene = composeScene(input, content, {
+  roads: content.roadsAt,
   shadows: content.shadowsOf,
+  masks: content.maskOf,
   order: content.staticOrder(),
 });
 const ground = content.groundAt(6).area;
@@ -52,8 +56,10 @@ const sources = () => {
   }
   return { out, count };
 };
-const entityOf = (testID: string) => testID.replace(/\/body$/, "");
 const sceneIds = new Set(Object.values(scene.layers).flatMap((l) => l.map((e) => e.id)));
+// a host's testID is its entity's id, or the id and a part (`/body`, a gag's `/front`)
+const entityOf = (testID: string) =>
+  sceneIds.has(testID) ? testID : testID.slice(0, testID.lastIndexOf("/"));
 
 /** A camera resting at `level` (the first step reading as it), centred on the island at `x`. */
 const cameraAt = (level: number, x: number): Camera => {

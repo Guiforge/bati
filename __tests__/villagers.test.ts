@@ -34,7 +34,11 @@ const FR = fr.villagers as unknown as Pools;
 const DE = de.villagers as unknown as Pools;
 const ES = es.villagers as unknown as Pools;
 
-/** Every language the lines ship in. The checks below that are not about French run on all of them. */
+/**
+ * Every language the lines ship in. zh stays out of the shape rule: its punctuation is not
+ * followed by a space, so the sentence split does not apply. ru is not in yet: its
+ * `watcher.menu_visit` has a 93-character line over the 90 cap, to fix with the copy pass.
+ */
 const ALL = [
   ["en", EN],
   ["fr", FR],

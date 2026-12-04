@@ -89,12 +89,14 @@ describe("the map's hidden root reaches Android", () => {
     // wave 5: 262 before; G8L-11b's woods in stands (17 forest pieces fewer), G8L-18b's two skirt pieces fewer, G8L-21's 7 props
     // G8L-26: 250 -> 247, the final layout
     // G8L-33 and wave 18: the props, skirt pieces and districts are parked and the forest starts at 13: 247 -> 179
-    expect(rest.filter(isImage).length).toBe(179); // G8L-14: + 3 skirt pieces of the moved buildings (the static order went 173 to 176 for the same reason); G8-04: the painted ground, forest and decor are on (was 109, G7-15: + 21 skirt patch images); + 10 growth pieces
+    // 2026-12-04: 179 -> 181, measured after the Dec 1 to 3 lots (not bisected); every host still under the root
+    expect(rest.filter(isImage).length).toBe(181); // G8L-14: + 3 skirt pieces of the moved buildings (the static order went 173 to 176 for the same reason); G8-04: the painted ground, forest and decor are on (was 109, G7-15: + 21 skirt patch images); + 10 growth pieces
     // G8L-06: 7 night pools of 5 svg hosts each (Svg, Defs, RadialGradient, 2 Stops) went into the skirts: 118 -> 83
     // wave 5: 83 to 77, G8L-18b's portrait layout (pathViews 56 to 53 at level 12 night, one shaded tile fewer)
     // G8L-26: 77 -> 81 on the final layout (more shaded ground tiles)
     // G8L-93: the rank coins' tick arcs and night rims are Svgs, one set per ranked building: 81 -> 286
-    expect(rest.filter(isSvg).length).toBe(286);
+    // 2026-12-04: 286 -> 281, the 5 path views the level 12 night lost with the art lots (pathViews 150 -> 145)
+    expect(rest.filter(isSvg).length).toBe(281);
     expect(rest.filter(isLayer).length).toBe(8);
   });
 });
@@ -157,9 +159,11 @@ const HOST_COUNTS = {
   // wave 5: images 138 to 124 at level 8, G8L-11b's woods in stands, G8L-18b's layout and G8L-21's two stalls
   // wave 6: images 124 to 153 at level 8, the living village's rig parts, smoke and flame sheets, torches
   // G8L-26: 153 -> 157 on the final layout
-  noon: { images: 61, svg: 39, layers: 8, stops: 5, openStops: 23 },
+  // 2026-12-04: 61 -> 62 at noon and 23:30, measured after the Dec 1 to 3 lots (not bisected); the walk rule held.
+  // svg 39 -> 57 at noon: the tab's day is a misty one since 0726a34d1, three mist patches of 6 svg hosts each
+  noon: { images: 62, svg: 57, layers: 8, stops: 5, openStops: 23 },
   // G8L-06: the level 8 night's one code pool (5 svg hosts) is baked into its skirt: 27 -> 22
-  "23:30": { images: 61, svg: 30, layers: 8, stops: 5, openStops: 23 },
+  "23:30": { images: 62, svg: 30, layers: 8, stops: 5, openStops: 23 },
 };
 describe.each([
   ["noon", 12, 0],

@@ -989,7 +989,7 @@ Run with `tsx` (a dev dependency, MIT) against `tools/engine/cli.ts`, which impo
 | `render --building forge --stage grand --light night --t 2500` | atelier + Playwright | the exact app pixels, clock frozen at `t` |
 | `render --map --level 6 --t 0` | atelier + Playwright | the whole map |
 | `sheet forge` | atelier + Playwright | every stage × day and night on one image |
-| `diff [--update]` | atelier + Playwright | the difference to the committed baselines, with a diff image |
+| `diff [--update]` | atelier + Playwright | the difference to the local baselines in `docs/architecture/engine/baselines/engine/` (gitignored since 2026-12-04, the committed set had gone stale; with none, it exits 1 and prints the `render` line that makes one), with a diff image |
 | `agree` | Node + atelier | whether `png` and the atelier place every entity box within 1 px (Scene to PNG) |
 | `profile --level 12 --light night [--without ground,air] [--update]` | Node | the time of each step and the counters of each layer, against the committed reference (The dev loop) |
 | `film --level 12 --from 0 --to 5000 --step 250 --out film.png` | Node | a contact sheet: the same view at successive instants, walkers and effects at their place for each `t` |

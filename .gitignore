@@ -111,6 +111,9 @@ docs/designs/village-loop/iter-*/*-planche.png
 # WorkBuddy agent state (session memory, not project data)
 .workbuddy/
 
+# engine `diff` baselines: made on demand, local only (the committed set went stale and was removed 2026-12-04).
+docs/architecture/engine/baselines/
+
 # village-buildings: maquette PNGs, explorations, baselines and per-round captures stay local (F-Droid clones the history); texts, report.json and the two r3 strips stay tracked.
 docs/designs/village-buildings/explore/
 docs/designs/village-buildings/baseline/

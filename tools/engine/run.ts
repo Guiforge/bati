@@ -1191,7 +1191,12 @@ function runDiff(
         .filter((f) => f.endsWith(".png"))
         .sort()
     : [];
-  if (files.length === 0) return stop(1, [], {});
+  // the folder is gitignored (the stored set went stale, removed 2026-12-04): baselines are made on demand, locally
+  if (files.length === 0)
+    return stop(1, [], {
+      errors: [{ path: path.relative(ROOT, baselinesDir), expected: NAME_SHAPE, found: "none" }],
+      hint: `no baseline to compare: make one with \`npm run engine -- render --map --level 6 --light night --out ${path.relative(ROOT, baselinesDir)}/level-6-night.png\` before the change, then rerun diff`,
+    });
   const badName = files.find((f) => baselineArgs(f) === null);
   if (badName !== undefined)
     return stop(1, [], { errors: [{ path: badName, expected: NAME_SHAPE, found: badName }] });

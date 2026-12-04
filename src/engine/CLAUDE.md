@@ -6,7 +6,7 @@ Pure village engine: data in, data out. Spec: `docs/architecture/engine/SPEC.md`
 
 1. Read `npm run engine -- schema <kind>` before writing a config; never guess a field.
 2. Run `validate` and `budget` after every content change; fix the first error first.
-3. A visual change is done only with its `png` (or `render`, `sheet`) capture looked at with Read, and `diff` clean or updated on purpose, with the reason in the commit.
+3. A visual change is done only with its `png` (or `render`, `sheet`) capture looked at with Read, and `diff` clean or updated on purpose, with the reason in the commit. `diff` baselines are local (gitignored): render them before the change, `diff` says how when none exist.
 4. Time and randomness only through `src/engine/core/time.ts` and `rng.ts`.
 5. Performance claims come from the phone, never from the atelier.
 6. Never `--no-verify`, `-n`, `SKIP=` or `core.hooksPath`; never weaken a hook, a coverage threshold, a Biome rule level or a knip ignore. Acceptance tests land in the task's first commit as `test.failing` that assert a value, and are all plain `test` before the merge.

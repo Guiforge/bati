@@ -421,8 +421,8 @@ full suite through `heavy.sh` on the current LTS, and read `Test Suites:` throug
 
 **G. Baselines, digests, goldens, profile**
 
-- [ ] Every png and still baseline (`docs/architecture/engine/baselines/engine/level-*`) at every level, day and night,
-  max, player and hero states; `npm run -s engine -- diff --update`.
+- [x] The `diff` baselines (`docs/architecture/engine/baselines/engine/level-*`): removed from the repo on 2026-12-04
+  (79 to 98 % of pixels stale at every level); the folder is gitignored and `diff` runs on baselines rendered locally.
 - [ ] Ground-raster, skirt, world, lit, mask, cast-shadow and night digests at every level (land rewritten 1 to 12;
   every lit copy moves when any painting changes: the family pull reads all of them).
 - [ ] `__tests__/fixtures/engine/png/hashes.json` for night changes; road fixture hash.

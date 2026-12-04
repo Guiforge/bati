@@ -56,6 +56,7 @@ const seed = (name = "level-6-night.png", from = "base") =>
 type Body = {
   ok: boolean;
   skipped?: string;
+  hint?: string;
   images: { file: string; changedShare: number; diffImage: string }[];
   errors?: { path: string; expected: string; found: string }[];
 };
@@ -230,13 +231,16 @@ describe("engine diff: run", () => {
     ]);
   });
 
-  test("an empty or missing baselines folder is exit 1, never 0", () => {
+  test("an empty or missing baselines folder is exit 1, never 0, and says how to make one", () => {
     const empty = call(["diff", "--json"]);
     expect(empty.result.code).toBe(1);
-    expect(body(empty.result.stdout)).toEqual({ ok: false, images: [] });
+    expect(body(empty.result.stdout)).toMatchObject({ ok: false, images: [] });
     const missing = call(["diff", "--json"], "base", 0, path.join(tmp, "nope"));
     expect(missing.result.code).toBe(1);
-    expect(body(missing.result.stdout)).toEqual({ ok: false, images: [] });
+    const b = body(missing.result.stdout);
+    expect(b).toMatchObject({ ok: false, images: [] });
+    expect(b.errors?.[0]?.found).toBe("none");
+    expect(b.hint).toContain("render --map");
     expect(missing.atelier).not.toHaveBeenCalled();
   });
 

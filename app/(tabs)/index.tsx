@@ -1,7 +1,7 @@
 import { useCallback, useState } from "react";
 import { PanResponder, ScrollView } from "react-native";
 import { YStack } from "tamagui";
-import { useComebackCue, useScreenGuide } from "@/components/chorus/screenCues";
+import { useScreenGuide } from "@/components/chorus/screenCues";
 import { VillagerLine } from "@/components/chorus/VillagerLine";
 import { HomeHeader } from "@/components/home/HomeHeader";
 import { HomeStage } from "@/components/home/HomeStage";
@@ -48,8 +48,6 @@ const dragCancelsPress = PanResponder.create({
 
 export default function HomeScreen() {
   useScreenGuide("guide_home");
-  // Only fires after a real absence, and never mentions it. See components/chorus/screenCues.ts.
-  useComebackCue();
   // What the journal says Home may show yet, read once and handed down; null while it loads.
   const [disclosed, setDisclosed] = useState<Disclosure | null>(null);
   useReloadOnChange(

@@ -23,6 +23,9 @@ jest.mock("@/hooks/useReducedMotion", () => ({
   useReducedMotion: () => mockReducedMotion,
 }));
 
+const mockSuccess = jest.fn();
+jest.mock("@/hooks/useHaptics", () => ({ useHaptics: () => ({ success: mockSuccess }) }));
+
 const TOTAL_HP = 400;
 
 function arena(currentHp: number, extra?: Partial<React.ComponentProps<typeof BossArena>>) {
@@ -263,5 +266,40 @@ describe("a hero boss's own pictures in the arena", () => {
     expect(standing).not.toEqual({ uri: DEFEATED });
     expect(standing).toEqual(await shown(TOTAL_HP, {}));
     expect(await shown(0, { art })).toEqual({ uri: DEFEATED });
+  });
+});
+
+describe("BossArena haptics", () => {
+  const hit = (isCritical: boolean) => ({
+    damage: 40,
+    isCritical,
+    weaknessBonus: false,
+  });
+
+  beforeEach(() => mockSuccess.mockClear());
+
+  it("feels a critical hit, once, and not an ordinary one", async () => {
+    const root = await render(arena(TOTAL_HP, { lastDamage: null }));
+    await act(() => root.rerender(arena(360, { lastDamage: hit(false) })));
+    expect(mockSuccess).not.toHaveBeenCalled();
+
+    const crit = hit(true);
+    await act(() => root.rerender(arena(320, { lastDamage: crit })));
+    expect(mockSuccess).toHaveBeenCalledTimes(1);
+
+    // The same hit seen again (a re-render) is not a second hit.
+    await act(() => root.rerender(arena(320, { lastDamage: crit })));
+    expect(mockSuccess).toHaveBeenCalledTimes(1);
+  });
+
+  it("feels the blow that fells the boss, though it is not a critical one", async () => {
+    const root = await render(arena(40, { lastDamage: null }));
+    await act(() => root.rerender(arena(0, { lastDamage: hit(false) })));
+    expect(mockSuccess).toHaveBeenCalledTimes(1);
+  });
+
+  it("does not replay the hit already on screen when the arena mounts", async () => {
+    await render(arena(0, { lastDamage: hit(true) }));
+    expect(mockSuccess).not.toHaveBeenCalled();
   });
 });

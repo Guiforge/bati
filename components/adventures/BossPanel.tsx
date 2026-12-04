@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { type ColorTokens, Text, XStack, YStack } from "tamagui";
 import { GameIcon } from "@/components/common/GameIcon";
-import { Shield, Skull, Target } from "@/components/icons";
+import { Shield, Target, Zap } from "@/components/icons";
 import { BossHpGauge } from "@/components/session/BossHpGauge";
 import { getHpPercent, getPhaseFromHp } from "@/components/session/bossPhase";
 import { getBossAsset } from "@/constants/assetMap";
@@ -16,7 +16,7 @@ import type { AppLanguage } from "@/src/i18n/deviceLanguage";
 
 const ART_HEIGHT = 140;
 /** threatRank is 1-4; identical glyphs still need stable keys. */
-const SKULL_KEYS = ["skull-1", "skull-2", "skull-3", "skull-4"] as const;
+const THREAT_KEYS = ["threat-1", "threat-2", "threat-3", "threat-4"] as const;
 
 /**
  * Who is waiting at the end of the campaign, and how far through it you already are.
@@ -102,7 +102,7 @@ export function BossPanel({ fight, language }: { fight: BossFight; language: App
               ? t("boss.victory_subtitle")
               : (fight.bossLines?.intro[0] ?? t("boss.fight_intro"))}
           </Text>
-          {/* Threat, as skulls, from the pool the hero is actually facing — level scaling and
+          {/* Threat, as bolts, from the pool the hero is actually facing — level scaling and
               rematch tier included. The Golem's 278 and a legendary Ranger's 2230 are different
               fights, and this is where the hero decides to walk in. */}
           <XStack
@@ -110,8 +110,8 @@ export function BossPanel({ fight, language }: { fight: BossFight; language: App
             gap={2}
             accessibilityLabel={t("boss.threat", { rank: threatRank(fight.totalHp) })}
           >
-            {SKULL_KEYS.slice(0, threatRank(fight.totalHp)).map((k) => (
-              <Skull key={k} size={12} color={`${isDefeated ? "textSecondary" : "error"}`} />
+            {THREAT_KEYS.slice(0, threatRank(fight.totalHp)).map((k) => (
+              <Zap key={k} size={12} color={`${isDefeated ? "textSecondary" : "error"}`} />
             ))}
           </XStack>
         </XStack>

@@ -178,6 +178,26 @@ function rateOf(locomotion: Locomotion): string {
   return parts === 2 ? "½" : parts === 4 ? "¼" : `1/${parts}`;
 }
 
+const longestOuting = (result: SaveResult) =>
+  result.newRecords.find((r) => r.recordType === "longest_outing");
+
+/**
+ * The cues that outrank the welcome, in the order of what is rarest: the boss, the first outing,
+ * the High Road. The Watcher owns the last two: he has the tower and the road, and before this the
+ * village encashed every league without a word about any of them. A first outing and the High
+ * Road's first level land together (`ROAD_FLOORS` starts at one league), so the rarer speaks.
+ */
+function rarerVictoryCue(
+  result: SaveResult,
+  isBossDefeat: boolean,
+): "boss_defeated" | "first_outing" | "high_road" | null {
+  if (isBossDefeat) return "boss_defeated";
+  const outing = longestOuting(result);
+  if (outing && outing.previousValue == null) return "first_outing";
+  if (result.villageGrowth.some((g) => g.code === "high_road")) return "high_road";
+  return null;
+}
+
 // biome-ignore lint/complexity/noExcessiveCognitiveComplexity: Post-workout summary screen (save, reveal, feedback, actions)
 export function VictoryView() {
   const { t } = useTranslation();
@@ -343,34 +363,33 @@ export function VictoryView() {
   // priority, so firing two would just mean the second silently overwrote the first and which one
   // you saw depended on effect ordering. A record is not cued at all: "Tonight" lists it, and a
   // fact is said once on this screen.
+  //
+  // The order is the rarity of what happened tonight: the boss, the first outing, the High Road,
+  // the welcome after a week away, then a longest outing. The welcome comes before the plain
+  // outing record, which "Tonight" lists anyway, and never before something rarer.
   useEffect(() => {
     if (!result) return;
-    if (isBossDefeat) {
-      cue("boss_defeated");
+    const rarer = rarerVictoryCue(result, isBossDefeat);
+    if (rarer) {
+      cue(rarer);
       return;
     }
-
-    /**
-     * The road, before the workshop's records.
-     *
-     * Three signals the session already carries, ordered by rarity. A first outing and the High
-     * Road's first level land together, because `ROAD_FLOORS` starts at one league, so the rarer
-     * of the two speaks. The Watcher owns all three: he has the tower and the road already, and
-     * before this the village encashed every league without a word about any of them.
-     */
-    const outing = result.newRecords.find((r) => r.recordType === "longest_outing");
-    if (outing && outing.previousValue == null) {
-      cue("first_outing");
-      return;
-    }
-    if (result.villageGrowth.some((g) => g.code === "high_road")) {
-      cue("high_road");
-      return;
-    }
-    if (outing) {
-      cue("longest_outing");
-      return;
-    }
+    let cancelled = false;
+    (async () => {
+      // Keyed on the date of the session before the gap, so a victory screen mounted again over
+      // the same result does not greet twice.
+      const returning = result.returningAfter;
+      if (returning && (await preferences.getComebackGreetedAfter()) !== returning.since) {
+        if (cancelled) return;
+        cue("comeback");
+        await preferences.setComebackGreetedAfter(returning.since);
+        return;
+      }
+      if (longestOuting(result)) cue("longest_outing");
+    })().catch((e) => reportError("session.victoryCue", e));
+    return () => {
+      cancelled = true;
+    };
   }, [result, isBossDefeat, cue]);
 
   // The rare coat's card has no screen of its own: showing it here is what marks it.

@@ -10,7 +10,7 @@ import type { Cameo } from "@/stores/chorus";
  * (the Village figure, `VillagerLine`) call it with the cameo they are showing, or null.
  *
  * Marking at cue time burnt tutorials nobody saw: the Village scene failing to load mounts no
- * figure, and Home's comeback greeting replaces guide_home in the store before its line renders.
+ * figure.
  * A guide has no second chance, so the flag follows the screen, not the store.
  */
 export function useGuideSeen(drawn: Cameo | null): void {

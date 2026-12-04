@@ -28,6 +28,8 @@ const mockPush = jest.fn();
 const mockDismissTo = jest.fn();
 const mockQuitSession = jest.fn();
 const mockMarkBigFeastShown = jest.fn().mockResolvedValue(undefined);
+const mockGreetedAfter = jest.fn().mockResolvedValue(null);
+const mockSetGreeted = jest.fn().mockResolvedValue(undefined);
 
 jest.mock("expo-router", () => ({
   useRouter: () => ({ push: mockPush, dismissTo: mockDismissTo, back: jest.fn() }),
@@ -82,6 +84,8 @@ jest.mock("@/db/preferences", () => ({
     clearSavedSession: jest.fn().mockResolvedValue(undefined),
     getWarmupEnabled: jest.fn().mockResolvedValue(false),
     markBigFeastShown: (...args: unknown[]) => mockMarkBigFeastShown(...args),
+    getComebackGreetedAfter: () => mockGreetedAfter(),
+    setComebackGreetedAfter: (...args: unknown[]) => mockSetGreeted(...args),
   },
 }));
 jest.mock("@/db", () => ({ preferences: {} }));
@@ -1066,6 +1070,74 @@ describe("VictoryView tonight", () => {
     await release();
 
     expect(cue).not.toHaveBeenCalled();
+  });
+
+  describe("the welcome after a week away", () => {
+    const returning = { days: 12, since: "2026-11-20" };
+    const outingRecord = (previousValue: number | null) => ({
+      ...record,
+      recordType: "longest_outing",
+      previousValue,
+    });
+
+    beforeEach(() => {
+      mockGreetedAfter.mockResolvedValue(null);
+      mockSetGreeted.mockClear();
+    });
+
+    it("welcomes the first session back once and marks the date it followed", async () => {
+      const { release } = await mountWithPendingSave(null, 12 * 60, { returningAfter: returning });
+      await release();
+
+      expect(cue.mock.calls).toEqual([["comeback"]]);
+      expect(mockSetGreeted).toHaveBeenCalledWith("2026-11-20");
+    });
+
+    it("does not welcome twice over the same gap", async () => {
+      mockGreetedAfter.mockResolvedValue("2026-11-20");
+      const { release } = await mountWithPendingSave(null, 12 * 60, { returningAfter: returning });
+      await release();
+
+      expect(cue).not.toHaveBeenCalled();
+      expect(mockSetGreeted).not.toHaveBeenCalled();
+    });
+
+    it("says nothing on a session that follows no gap", async () => {
+      const { release } = await mountWithPendingSave(null, 12 * 60, { returningAfter: null });
+      await release();
+
+      expect(cue).not.toHaveBeenCalled();
+    });
+
+    it("lets the first outing speak before the welcome, and the welcome before a plain longest outing", async () => {
+      const first = await mountWithPendingSave(null, 12 * 60, {
+        returningAfter: returning,
+        newRecords: [outingRecord(null)],
+      });
+      await first.release();
+      expect(cue.mock.calls).toEqual([["first_outing"]]);
+      expect(mockSetGreeted).not.toHaveBeenCalled();
+      await first.view.unmount();
+
+      cue.mockClear();
+      const longest = await mountWithPendingSave(null, 12 * 60, {
+        returningAfter: returning,
+        newRecords: [outingRecord(900)],
+      });
+      await longest.release();
+      expect(cue.mock.calls).toEqual([["comeback"]]);
+    });
+
+    it("keeps the longest outing for a welcome already said", async () => {
+      mockGreetedAfter.mockResolvedValue("2026-11-20");
+      const { release } = await mountWithPendingSave(null, 12 * 60, {
+        returningAfter: returning,
+        newRecords: [outingRecord(900)],
+      });
+      await release();
+
+      expect(cue.mock.calls).toEqual([["longest_outing"]]);
+    });
   });
 
   it("marks the reveal as seen when it was shown as a card, on the night of an epilogue", async () => {

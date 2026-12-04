@@ -1,7 +1,7 @@
 import { Image } from "expo-image";
 import { LinearGradient } from "expo-linear-gradient";
 import type { ReactNode } from "react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useWindowDimensions } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -14,6 +14,7 @@ import { getBossAsset } from "@/constants/assetMap";
 import { rawColors } from "@/constants/rawColors";
 import type { BossArt } from "@/db/bossVoice";
 import type { MuscleCode } from "@/db/schema";
+import { useHaptics } from "@/hooks/useHaptics";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { BossHpGauge } from "./BossHpGauge";
 import { getHpPercent, getPhaseFromHp, getPhaseLook } from "./bossPhase";
@@ -107,6 +108,21 @@ function useHitReaction(
 }
 
 /**
+ * A critical hit, and the blow that fells the boss, are felt in the hand: `success`, a pattern
+ * `heavyImpact` (every ordinary set) never makes. Once per hit, keyed on the hit's identity; the
+ * hit already on screen when the arena mounts is not replayed.
+ */
+function useHitHaptics(lastDamage: BossArenaProps["lastDamage"], currentHp: number): void {
+  const { success } = useHaptics();
+  const felt = useRef(lastDamage);
+  useEffect(() => {
+    if (!lastDamage || felt.current === lastDamage) return;
+    felt.current = lastDamage;
+    if (lastDamage.isCritical || currentHp <= 0) success();
+  }, [lastDamage, currentHp, success]);
+}
+
+/**
  * The painting's pose, one state at a time: down beats staggered beats flinching beats standing.
  * A crit recoils harder than an ordinary hit; a felled boss sinks and dims instead of standing
  * at zero as if nothing happened.
@@ -188,6 +204,7 @@ export function BossArena({
   const isDown = currentHp <= 0;
   const trailHp = useDamageTrail(currentHp, reducedMotion);
   const { showDamage, flinching } = useHitReaction(lastDamage, reducedMotion);
+  useHitHaptics(lastDamage, currentHp);
   const pulse = useEnragePulse(isEnraged && !isDown, reducedMotion);
   const [expanded, setExpanded] = useState(false);
 

@@ -1,12 +1,11 @@
 import { act, renderHook, waitFor } from "@testing-library/react-native";
 
-import { useComebackCue, useScreenGuide } from "@/components/chorus/screenCues";
+import { useScreenGuide } from "@/components/chorus/screenCues";
 import { useChorusStore } from "@/stores/chorus";
 import { useSettingsStore } from "@/stores/settings";
 
 jest.mock("@/db/client", () => ({ db: {}, schema: {}, runMigrations: jest.fn() }));
 jest.mock("@/src/widget", () => ({ requestWidgetsUpdate: jest.fn().mockResolvedValue(undefined) }));
-jest.mock("@/db/streaks", () => ({ getStreakInfo: jest.fn() }));
 // `useFocusEffect` is `useEffect` for a screen that is on top. With one hook rendered in
 // isolation it is always on top, so the two are the same thing here.
 let mockFocused = true;
@@ -39,7 +38,6 @@ const { preferences: prefs } = jest.requireMock("@/db") as {
     setComebackGreetedAfter: jest.Mock;
   };
 };
-const { getStreakInfo } = jest.requireMock("@/db/streaks") as { getStreakInfo: jest.Mock };
 
 /**
  * Mount a hook and let its effect's promise chain settle.
@@ -57,8 +55,6 @@ async function mountAndSettle(hook: () => void): Promise<void> {
 }
 
 const TODAY = new Date("2026-08-23T10:00:00Z");
-const daysAgo = (n: number) =>
-  new Date(TODAY.getTime() - n * 86_400_000).toISOString().slice(0, 10);
 
 beforeEach(() => {
   jest.clearAllMocks();
@@ -189,61 +185,5 @@ describe("cue owners", () => {
     expect(useChorusStore.getState().current).toBeNull();
     expect(prefs.getGuidesSeen).not.toHaveBeenCalled();
     expect(prefs.setGuidesSeen).not.toHaveBeenCalled();
-  });
-});
-
-describe("useComebackCue", () => {
-  // Home stays mounted behind a session: a cold start straight into one greeted the hero, marked
-  // them greeted, and the line then showed on the first rest.
-  it("does not greet while Home is not the focused screen", async () => {
-    mockFocused = false;
-    getStreakInfo.mockResolvedValue({ lastWorkoutDate: daysAgo(21) });
-
-    await mountAndSettle(() => useComebackCue());
-
-    expect(useChorusStore.getState().current).toBeNull();
-    expect(prefs.setComebackGreetedAfter).not.toHaveBeenCalled();
-  });
-
-  it("says nothing to someone who trained this week", async () => {
-    getStreakInfo.mockResolvedValue({ lastWorkoutDate: daysAgo(3) });
-
-    await mountAndSettle(() => useComebackCue());
-
-    expect(useChorusStore.getState().current).toBeNull();
-  });
-
-  it("greets someone coming back after a real absence", async () => {
-    getStreakInfo.mockResolvedValue({ lastWorkoutDate: daysAgo(21) });
-
-    await mountAndSettle(() => useComebackCue());
-
-    await waitFor(() => expect(useChorusStore.getState().current?.moment).toBe("comeback"));
-    expect(prefs.setComebackGreetedAfter).toHaveBeenCalledWith(daysAgo(21));
-  });
-
-  /**
-   * The one that matters. Keyed on the last *workout* date rather than on when the greeting was
-   * last shown, so opening the app again the next day — still away, still not training — says
-   * nothing. Re-greeting daily would be reminding someone every morning that they have stopped,
-   * which is the shame loop the whole pool is written against.
-   */
-  it("greets once per absence, not once per day away", async () => {
-    getStreakInfo.mockResolvedValue({ lastWorkoutDate: daysAgo(21) });
-    prefs.getComebackGreetedAfter.mockResolvedValue(daysAgo(21));
-
-    await mountAndSettle(() => useComebackCue());
-
-    expect(useChorusStore.getState().current).toBeNull();
-    expect(prefs.setComebackGreetedAfter).not.toHaveBeenCalled();
-  });
-
-  it("says nothing to someone who has never trained at all", async () => {
-    // A brand-new hero is not "back" — they have not been anywhere.
-    getStreakInfo.mockResolvedValue({ lastWorkoutDate: null });
-
-    await mountAndSettle(() => useComebackCue());
-
-    expect(useChorusStore.getState().current).toBeNull();
   });
 });

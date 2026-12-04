@@ -257,7 +257,7 @@ why bigger can never mean unwinnable; a high-tier legendary just goes to the wir
 pool is re-derived from the adventure at reset, so it also picks up rebalances and the new run's
 difficulty.
 
-**Threat rank** (`threatRank`, 1–4 skulls on the adventure screen's boss panel) reads the pool the
+**Threat rank** (`threatRank`, 1–4 bolts on the adventure screen's boss panel) reads the pool the
 hero is actually facing — level scaling and tier included — so The Golem's 278 and a legendary
 Ranger's 2230 announce themselves as different fights before the hero walks in.
 

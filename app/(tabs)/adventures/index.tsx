@@ -20,7 +20,7 @@ import { Paragraph } from "@/components/common/Paragraph";
 import { Recitatif } from "@/components/common/Recitatif";
 import { Skeleton, SkeletonCard } from "@/components/common/Skeleton";
 import { ForgeButton } from "@/components/forge/ForgeButton";
-import { Skull, Sparkles } from "@/components/icons";
+import { Sparkles, Zap } from "@/components/icons";
 import { type ArtSource, getAdventureAsset } from "@/constants/assetMap";
 import {
   type ActiveRunProgress,
@@ -87,7 +87,7 @@ type AdventureRow = {
   finishedCount: number;
   /** "★", "★★", "★★★", then "★ ×n" — how many times this campaign was completed. */
   starsLabel: string | null;
-  /** 1-4 skulls, null on a route: which of these has a monster worth the trip. */
+  /** 1-4 bolts, null on a route: which of these has a monster worth the trip. */
   threat: 1 | 2 | 3 | 4 | null;
   /** Written by the hero: the card says so, quietly. */
   byHero: boolean;
@@ -141,7 +141,7 @@ function buildAdventureRow(
 const COVER_IMAGE_STYLE = { width: "100%", height: "100%" } as const;
 
 /** threatRank is 1-4; identical glyphs still need stable keys. Same list as BossPanel's. */
-const SKULL_KEYS = ["skull-1", "skull-2", "skull-3", "skull-4"] as const;
+const THREAT_KEYS = ["threat-1", "threat-2", "threat-3", "threat-4"] as const;
 
 /**
  * A campaign poster: taller banner than a quest ticket, world-tinted card, and the step
@@ -208,7 +208,7 @@ function AdventureCard({
                 ) : undefined
               }
             />
-            {/* The same skulls the boss panel draws inside the campaign, read the same way. The
+            {/* The same bolts the boss panel draws inside the campaign, read the same way. The
                 `BOSS` tag says a monster exists; this says whether it is the Golem's 278 or the
                 Ranger's 1115, which is the question a browsing screen was not answering. */}
             {row.threat ? (
@@ -223,8 +223,8 @@ function AdventureCard({
                 borderColor="borderStrong"
                 accessibilityLabel={t("boss.threat", { rank: row.threat })}
               >
-                {SKULL_KEYS.slice(0, row.threat).map((k) => (
-                  <Skull key={k} size={14} color="error" />
+                {THREAT_KEYS.slice(0, row.threat).map((k) => (
+                  <Zap key={k} size={14} color="error" />
                 ))}
               </XStack>
             ) : null}

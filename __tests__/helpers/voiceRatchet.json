@@ -1,47 +1,7 @@
 {
-  "bang": [
-    "ru:boss.enraged#4b7f36b5",
-    "ru:boss.defeated#8702a095",
-    "ru:boss.victory_subtitle#7f1cea0c",
-    "ru:boss.final_blow#c82c797c",
-    "ru:boss.triumph_subtitle#0f94b383",
-    "ru:boss.triumph_own#503d13b7",
-    "ru:villagers.minstrel.rest[0]#5511aaf4",
-    "ru:villagers.minstrel.rest[4]#3a0205e8",
-    "ru:villagers.minstrel.rest[6]#9f34b76f",
-    "ru:villagers.minstrel.rest[9]#277a5ed1",
-    "ru:villagers.minstrel.village_visit[5]#8e31e22d",
-    "ru:villagers.minstrel.comeback[0]#9de0f2fb",
-    "ru:villagers.minstrel.comeback[1]#b0109856",
-    "ru:villagers.minstrel.comeback[3]#e53c8920",
-    "ru:bosses.wind_wraith.crit[0]#7eb50c44",
-    "zh:boss.enraged#033bf452",
-    "zh:boss.defeated#afff279a",
-    "zh:boss.victory_subtitle#0110e168",
-    "zh:boss.final_blow#a78cea03",
-    "zh:boss.triumph_subtitle#8006c756",
-    "zh:boss.triumph_own#87fbfdd1",
-    "zh:villagers.minstrel.rest[0]#87192e62",
-    "zh:villagers.minstrel.rest[4]#4b1e59e7",
-    "zh:villagers.minstrel.rest[6]#5ef652cd",
-    "zh:villagers.minstrel.rest[9]#5248bc54",
-    "zh:villagers.minstrel.village_visit[5]#8b678445",
-    "zh:villagers.minstrel.comeback[0]#9c5002fd",
-    "zh:villagers.minstrel.comeback[1]#b6004e44",
-    "zh:villagers.minstrel.comeback[3]#66e16994",
-    "zh:bosses.wind_wraith.crit[0]#e057468a"
-  ],
-  "death": [
-    "ru:villagers.farmer.rest[0]#a2c9f563",
-    "ru:bosses.iron_golem.enrage[2]#34d908e7",
-    "zh:villagers.farmer.rest[0]#505bfc7d",
-    "zh:bosses.iron_golem.enrage[2]#e4ccd5aa"
-  ],
+  "bang": [],
+  "death": [],
   "absence": [],
-  "fallen": [
-    "ru:boss.victory_subtitle#7f1cea0c",
-    "ru:boss.triumph_subtitle#0f94b383",
-    "ru:boss.triumph_own#503d13b7"
-  ],
+  "fallen": [],
   "dormant": []
 }

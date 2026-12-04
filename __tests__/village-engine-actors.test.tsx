@@ -1,6 +1,7 @@
 // G6-25: walkers and animals drawn from the WavePlan. The map runs under the dev bridge (the clock moves by hand, exactly
 // what advanceTime says), which is the path that gives a real plan in jest; the life-clock path is used where the test
 // is about timers (a re-render only at a segment change).
+import { CI_TIMEOUT_FACTOR } from "./helpers/ciTimeout";
 import "./helpers/gestureRuntime";
 
 import assert from "node:assert/strict";
@@ -442,27 +443,31 @@ describe("a clock that stops mid-wave", () => {
     expect(mockSeen.commits).toBe(0);
   });
 
-  test("a life extended by a touch ends off a wave boundary and leaves no commit and no timer", async () => {
-    jest.replaceProperty(content.mapMeta.quality.rich, "lifeAfterTouchMs", LIFE);
-    await render(<VillageMap input={input()} life={on} />);
-    await settle();
-    await advance(7300);
-    await fireEvent(screen.getByTestId("village-map", { hidden: true }), "touchStart");
-    // the life ends on the first rest pose LIFE after the touch (lifeTarget): one cycle past it is enough, and each
-    // simulated second of frames costs (G8L-29: 2 * LIFE was 360 s of frames at rich and crossed the 60 s timeout)
-    await advance(LIFE + cycleMs());
-    // the premise: the life ended inside the last wave, not on a wave boundary
-    const last = lastProps().plan;
-    assert(last);
-    expect(villageRuntime.t).toBeGreaterThan(last.startMs);
-    expect(villageRuntime.t).toBeLessThan(waveTarget(last.startMs));
-    await advance(200);
-    expect(jest.getTimerCount()).toBe(0);
-    mockSeen.commits = 0;
-    await advance(60000);
-    expect(mockSeen.commits).toBe(0);
-    // 60 s: jest's reanimated mock walks every animated style per frame (isAnimated is 50% of the profile), and the air and door hosts add to them
-  }, 60000);
+  test(
+    "a life extended by a touch ends off a wave boundary and leaves no commit and no timer",
+    async () => {
+      jest.replaceProperty(content.mapMeta.quality.rich, "lifeAfterTouchMs", LIFE);
+      await render(<VillageMap input={input()} life={on} />);
+      await settle();
+      await advance(7300);
+      await fireEvent(screen.getByTestId("village-map", { hidden: true }), "touchStart");
+      // the life ends on the first rest pose LIFE after the touch (lifeTarget): one cycle past it is enough, and each
+      // simulated second of frames costs (G8L-29: 2 * LIFE was 360 s of frames at rich and crossed the 60 s timeout)
+      await advance(LIFE + cycleMs());
+      // the premise: the life ended inside the last wave, not on a wave boundary
+      const last = lastProps().plan;
+      assert(last);
+      expect(villageRuntime.t).toBeGreaterThan(last.startMs);
+      expect(villageRuntime.t).toBeLessThan(waveTarget(last.startMs));
+      await advance(200);
+      expect(jest.getTimerCount()).toBe(0);
+      mockSeen.commits = 0;
+      await advance(60000);
+      expect(mockSeen.commits).toBe(0);
+      // 60 s: jest's reanimated mock walks every animated style per frame (isAnimated is 50% of the profile), and the air and door hosts add to them
+    },
+    60000 * CI_TIMEOUT_FACTOR,
+  );
 });
 
 describe("the sheets of production content", () => {
@@ -634,31 +639,39 @@ describe("two actors at one rank", () => {
     return ids.filter((id) => actors.some((a) => a.id === id));
   };
 
-  test("the nearer one by screen y is listed later, whatever the ids", async () => {
-    // champion is nearer (y 200) than smith (y 100): ids alone would list champion first
-    expect(
-      await order([
-        act1("trader:champion", "champion", [0, 200], [0, 200], "act"),
-        act1("trader:smith", "smith", [0, 100], [0, 100], "act"),
-      ]),
-    ).toEqual(["trader:smith", "trader:champion"]);
-    expect(
-      await order([
-        act1("trader:champion", "champion", [0, 100], [0, 100], "act"),
-        act1("trader:smith", "smith", [0, 200], [0, 200], "act"),
-      ]),
-    ).toEqual(["trader:champion", "trader:smith"]);
-  }, 30_000);
+  test(
+    "the nearer one by screen y is listed later, whatever the ids",
+    async () => {
+      // champion is nearer (y 200) than smith (y 100): ids alone would list champion first
+      expect(
+        await order([
+          act1("trader:champion", "champion", [0, 200], [0, 200], "act"),
+          act1("trader:smith", "smith", [0, 100], [0, 100], "act"),
+        ]),
+      ).toEqual(["trader:smith", "trader:champion"]);
+      expect(
+        await order([
+          act1("trader:champion", "champion", [0, 100], [0, 100], "act"),
+          act1("trader:smith", "smith", [0, 200], [0, 200], "act"),
+        ]),
+      ).toEqual(["trader:champion", "trader:smith"]);
+    },
+    30_000 * CI_TIMEOUT_FACTOR,
+  );
 
-  test("a walking segment counts at max(from y, to y)", async () => {
-    // smith walks 100 -> 300 (nearest end 300), champion stands at 250: smith is later
-    expect(
-      await order([
-        act1("trader:smith", "smith", [0, 100], [0, 300], "walk"),
-        act1("trader:champion", "champion", [0, 250], [0, 250], "act"),
-      ]),
-    ).toEqual(["trader:champion", "trader:smith"]);
-  }, 30_000);
+  test(
+    "a walking segment counts at max(from y, to y)",
+    async () => {
+      // smith walks 100 -> 300 (nearest end 300), champion stands at 250: smith is later
+      expect(
+        await order([
+          act1("trader:smith", "smith", [0, 100], [0, 300], "walk"),
+          act1("trader:champion", "champion", [0, 250], [0, 250], "act"),
+        ]),
+      ).toEqual(["trader:champion", "trader:smith"]);
+    },
+    30_000 * CI_TIMEOUT_FACTOR,
+  );
 });
 
 describe("a facing is released", () => {

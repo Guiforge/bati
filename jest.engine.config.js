@@ -11,6 +11,8 @@ module.exports = {
     "!**/*.d.ts",
     "!**/__tests__/**",
   ],
+  // A full village mount outlasts jest's 5 s on a CI runner; suites with a longer need say so themselves.
+  testTimeout: 30_000,
   coverageDirectory: "<rootDir>/coverage/engine",
   coverageThreshold: {
     "./src/engine/": { lines: 100, branches: 87, functions: 100 },

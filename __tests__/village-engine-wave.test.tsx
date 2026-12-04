@@ -12,9 +12,10 @@ import { cycleMs, waveTarget } from "@/src/engine/core/time";
 import * as compose from "@/src/engine/scene/compose";
 import type { Scene, SceneInput } from "@/src/engine/scene/types";
 import { villageInput } from "@/tools/engine/scene-cmd";
+import { CI_TIMEOUT_FACTOR } from "./helpers/ciTimeout";
 
 // Weight, not a hang: the full map mounts and steps whole waves; 5 s is crossed under a loaded full run.
-jest.setTimeout(30_000);
+jest.setTimeout(30_000 * CI_TIMEOUT_FACTOR);
 
 // `session` is the route param `grown`: the prop the builder adds to VillageMap.
 const Village = VillageMap as ComponentType<

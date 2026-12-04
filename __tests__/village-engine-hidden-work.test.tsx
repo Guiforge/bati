@@ -1,3 +1,4 @@
+import { CI_TIMEOUT_FACTOR } from "./helpers/ciTimeout";
 import "./helpers/gestureRuntime";
 import assert from "node:assert/strict";
 import { act, fireEvent, render, screen } from "@testing-library/react-native";
@@ -174,13 +175,17 @@ describe("composeScene runs once per (state hash, quality level)", () => {
 
   // React double-invokes a state initializer under StrictMode, so the mount costs 2: the point is that
   // it stays 2 (nothing composes in a render body, which would add a call per commit across the life).
-  test("under StrictMode the mount costs React's double initializer and the life adds nothing", async () => {
-    const calls = spy();
-    await render(wrap("rich", true));
-    await settle();
-    await advance(LIFE + 1000);
-    expect(calls).toHaveBeenCalledTimes(2);
-  }, 60000); // a whole life under StrictMode outlasts 5 s when the task's four suites share the machine
+  test(
+    "under StrictMode the mount costs React's double initializer and the life adds nothing",
+    async () => {
+      const calls = spy();
+      await render(wrap("rich", true));
+      await settle();
+      await advance(LIFE + 1000);
+      expect(calls).toHaveBeenCalledTimes(2);
+    },
+    60000 * CI_TIMEOUT_FACTOR,
+  ); // a whole life under StrictMode outlasts 5 s when the task's four suites share the machine
 });
 
 describe("a zoom level change touches image hosts only", () => {
@@ -260,86 +265,106 @@ describe("hidden work per wave on a ready map", () => {
         seen.map((s) => ({ ...s, wave: true, between: 0, stray: [], start: 1 })),
       );
     },
-    120000,
+    120000 * CI_TIMEOUT_FACTOR,
   );
 
   // A wave boundary that swaps the held input (here day to night) plans the new input in the same commit as its start.
-  test("the wave that swaps a held input commits at most 1 + legs, only at a leg", async () => {
-    const composed = jest.spyOn(compose, "composeScene");
-    const seen = await commitsPerWave(LEVEL, 1, 5000);
-    // Day once on mount, night once when it arrives held back: the swap itself composes nothing.
-    expect(composed).toHaveBeenCalledTimes(2);
-    expect(seen.slice(1).map((s) => ({ ...s, wave: s.wave <= 1 + s.legs }))).toEqual(
-      seen.slice(1).map((s) => ({ ...s, wave: true, between: 0, stray: [], start: 1 })),
-    );
-    // The new input itself is one commit: it is held, and its scene composed ahead.
-    expect(night.commits).toBe(1);
-    // Wave 1, the swap wave itself, is planned from the night input, not the stale day one.
-    // (the clock stops on the boundary of wave 4, which plans it: a fifth call, night too, not counted)
-    expect(
-      jest
-        .mocked(plan.planWave)
-        .mock.calls.slice(0, 4)
-        .map(([i]) => i.light),
-    ).toEqual(["day", "night", "night", "night"]);
-  }, 120000);
+  test(
+    "the wave that swaps a held input commits at most 1 + legs, only at a leg",
+    async () => {
+      const composed = jest.spyOn(compose, "composeScene");
+      const seen = await commitsPerWave(LEVEL, 1, 5000);
+      // Day once on mount, night once when it arrives held back: the swap itself composes nothing.
+      expect(composed).toHaveBeenCalledTimes(2);
+      expect(seen.slice(1).map((s) => ({ ...s, wave: s.wave <= 1 + s.legs }))).toEqual(
+        seen.slice(1).map((s) => ({ ...s, wave: true, between: 0, stray: [], start: 1 })),
+      );
+      // The new input itself is one commit: it is held, and its scene composed ahead.
+      expect(night.commits).toBe(1);
+      // Wave 1, the swap wave itself, is planned from the night input, not the stale day one.
+      // (the clock stops on the boundary of wave 4, which plans it: a fifth call, night too, not counted)
+      expect(
+        jest
+          .mocked(plan.planWave)
+          .mock.calls.slice(0, 4)
+          .map(([i]) => i.light),
+      ).toEqual(["day", "night", "night", "night"]);
+    },
+    120000 * CI_TIMEOUT_FACTOR,
+  );
 
-  test("a Profiler counts 0 commits after the life ends on a ready map", async () => {
-    shortLife();
-    let commits = 0;
-    await render(readyMap(() => commits++));
-    await settleReady();
-    await run(SHORT_LIFE + 1000, 1000, () => {});
-    expect(villageRuntime.t).toBe(SHORT_LIFE);
-    const atEnd = commits;
-    expect(atEnd).toBeGreaterThan(0);
-    await advance(60000);
-    expect(commits).toBe(atEnd);
-  }, 120000);
+  test(
+    "a Profiler counts 0 commits after the life ends on a ready map",
+    async () => {
+      shortLife();
+      let commits = 0;
+      await render(readyMap(() => commits++));
+      await settleReady();
+      await run(SHORT_LIFE + 1000, 1000, () => {});
+      expect(villageRuntime.t).toBe(SHORT_LIFE);
+      const atEnd = commits;
+      expect(atEnd).toBeGreaterThan(0);
+      await advance(60000);
+      expect(commits).toBe(atEnd);
+    },
+    120000 * CI_TIMEOUT_FACTOR,
+  );
 
-  test("planWave runs once per wave over a life: calls equal the distinct wave starts", async () => {
-    shortLife();
-    const first = jest.spyOn(plan, "planWave");
-    const again = jest.spyOn(plan, "replanWave");
-    await render(readyMap());
-    await settleReady();
-    await run(SHORT_LIFE + 1000, 1000, () => {});
-    const starts = [...first.mock.calls, ...again.mock.calls].map(([i]) => i.startMs);
-    expect(new Set(starts).size).toBeGreaterThanOrEqual(2);
-    expect(starts).toEqual([...new Set(starts)]);
-    expect(first.mock.calls.length + again.mock.calls.length).toBe(new Set(starts).size);
-  }, 120000);
+  test(
+    "planWave runs once per wave over a life: calls equal the distinct wave starts",
+    async () => {
+      shortLife();
+      const first = jest.spyOn(plan, "planWave");
+      const again = jest.spyOn(plan, "replanWave");
+      await render(readyMap());
+      await settleReady();
+      await run(SHORT_LIFE + 1000, 1000, () => {});
+      const starts = [...first.mock.calls, ...again.mock.calls].map(([i]) => i.startMs);
+      expect(new Set(starts).size).toBeGreaterThanOrEqual(2);
+      expect(starts).toEqual([...new Set(starts)]);
+      expect(first.mock.calls.length + again.mock.calls.length).toBe(new Set(starts).size);
+    },
+    120000 * CI_TIMEOUT_FACTOR,
+  );
 
   // G8L-29: Reanimated's jest updater hands each animated host's style to the View's setNativeProps every frame; the
   // preset's one shared recorder kept them all (30 MB a simulated second at level 6 rich) and ran these suites out of
   // memory. jest.setup.ts makes it a plain function: what it holds stays bounded, here 0, however long the life.
-  test("the host style updates held after a life of waves are no more than after the first", async () => {
-    shortLife();
-    const held = () => {
-      const f = (View.prototype as { setNativeProps?: unknown }).setNativeProps;
-      return jest.isMockFunction(f) ? f.mock.calls.length : 0;
-    };
-    const plans = planned();
-    await render(readyMap());
-    await settleReady();
-    await run(16000, 1000, () => {});
-    const afterOne = held();
-    await run(SHORT_LIFE, 1000, () => {});
-    // most of a 60 s life's 4 waves (15 s each)
-    expect(plans.length).toBeGreaterThanOrEqual(4);
-    expect(held()).toBeLessThanOrEqual(afterOne);
-    expect(jest.getTimerCount()).toBe(0);
-  }, 120000);
+  test(
+    "the host style updates held after a life of waves are no more than after the first",
+    async () => {
+      shortLife();
+      const held = () => {
+        const f = (View.prototype as { setNativeProps?: unknown }).setNativeProps;
+        return jest.isMockFunction(f) ? f.mock.calls.length : 0;
+      };
+      const plans = planned();
+      await render(readyMap());
+      await settleReady();
+      await run(16000, 1000, () => {});
+      const afterOne = held();
+      await run(SHORT_LIFE, 1000, () => {});
+      // most of a 60 s life's 4 waves (15 s each)
+      expect(plans.length).toBeGreaterThanOrEqual(4);
+      expect(held()).toBeLessThanOrEqual(afterOne);
+      expect(jest.getTimerCount()).toBe(0);
+    },
+    120000 * CI_TIMEOUT_FACTOR,
+  );
 
-  test("composeScene stays at 1 call through the full waves of a ready map", async () => {
-    shortLife();
-    const calls = jest.spyOn(compose, "composeScene");
-    await render(readyMap());
-    expect(calls).toHaveBeenCalledTimes(1);
-    await settleReady();
-    await run(SHORT_LIFE + 1000, 1000, () => {});
-    expect(calls).toHaveBeenCalledTimes(1);
-  }, 120000);
+  test(
+    "composeScene stays at 1 call through the full waves of a ready map",
+    async () => {
+      shortLife();
+      const calls = jest.spyOn(compose, "composeScene");
+      await render(readyMap());
+      expect(calls).toHaveBeenCalledTimes(1);
+      await settleReady();
+      await run(SHORT_LIFE + 1000, 1000, () => {});
+      expect(calls).toHaveBeenCalledTimes(1);
+    },
+    120000 * CI_TIMEOUT_FACTOR,
+  );
 
   // Host nodes of the whole map, and which of them changed props (jestAnimated* is the UI thread, not React).
   const hosts = () => {
@@ -368,31 +393,35 @@ describe("hidden work per wave on a ready map", () => {
           return g.t0 === t && isLeg(was, g);
         }),
     ).length;
-  test("a segment change of k walkers changes at most 3 * k host nodes", async () => {
-    const plans = planned();
-    await render(readyMap());
-    await settleReady();
-    const p = plans[0];
-    assert(p);
-    const at = changeInstants(p);
-    const times = [...at.keys()].sort((x, y) => x - y);
-    // Instants with nothing else changing within 150 ms either side.
-    const lone = times.filter((t) => times.every((u) => u === t || Math.abs(u - t) > 150));
-    expect(lone.length).toBeGreaterThan(2);
-    let now = 0;
-    const windows: { t: number; k: number; changed: number }[] = [];
-    for (const t of lone) {
-      if (t - 150 < now) continue;
-      await advance(t - 150 - now);
-      const before = snap();
-      await advance(300);
-      now = t + 150;
-      windows.push({ t, k: walkers(p, t), changed: changedSince(before).length });
-    }
-    // Some window holds a change (the control), and none moves more than 3 host nodes per walker.
-    expect(windows.some((w) => w.changed > 0)).toBe(true);
-    expect(windows.map((w) => w.changed <= 3 * w.k)).toEqual(windows.map(() => true));
-  }, 120000);
+  test(
+    "a segment change of k walkers changes at most 3 * k host nodes",
+    async () => {
+      const plans = planned();
+      await render(readyMap());
+      await settleReady();
+      const p = plans[0];
+      assert(p);
+      const at = changeInstants(p);
+      const times = [...at.keys()].sort((x, y) => x - y);
+      // Instants with nothing else changing within 150 ms either side.
+      const lone = times.filter((t) => times.every((u) => u === t || Math.abs(u - t) > 150));
+      expect(lone.length).toBeGreaterThan(2);
+      let now = 0;
+      const windows: { t: number; k: number; changed: number }[] = [];
+      for (const t of lone) {
+        if (t - 150 < now) continue;
+        await advance(t - 150 - now);
+        const before = snap();
+        await advance(300);
+        now = t + 150;
+        windows.push({ t, k: walkers(p, t), changed: changedSince(before).length });
+      }
+      // Some window holds a change (the control), and none moves more than 3 host nodes per walker.
+      expect(windows.some((w) => w.changed > 0)).toBe(true);
+      expect(windows.map((w) => w.changed <= 3 * w.k)).toEqual(windows.map(() => true));
+    },
+    120000 * CI_TIMEOUT_FACTOR,
+  );
 });
 
 // ---- G7-05: the ground is the baked tile images, and the map is ready when every one of them fired onLoad

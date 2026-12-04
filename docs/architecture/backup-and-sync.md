@@ -121,7 +121,7 @@ Written by `BatiCryptoV3.kt`, read by the same file and nowhere else: the JavaSc
 v3 header, the module hands it over already read. Format 2 files are on phones, in folders and on
 servers, and `BatiCryptoCore.kt` opens them exactly as it always did.
 
-```
+```text
 file    = "BATB" | 3 | install id 16 | counter u64 | sealed_at u64 ms | slot count u8
           | slot x n | file salt 32 | nonce prefix 7 | check 32 | segment x n
 slot    = kind u8 | length u16 | gen u32 | body
@@ -195,7 +195,7 @@ and the five newest copies are what keep one good file behind it.
 
 ### How the encryption fits together
 
-```
+```text
   mot de passe (15+ car.)          12 mots (BIP-39)
           |                               |
      Argon2id                          HKDF
@@ -223,7 +223,7 @@ nouvelle, voir plus bas), pas re-chiffrer l'historique.
 
 ### One file, from the outside in
 
-```
+```text
  "BATB" | version | appareil | compteur | date | slots... | sel | check | segments...
     ^        ^                                                  ^
     |        |                                                  +-- HMAC: la bonne clé? (avant tout
@@ -235,7 +235,7 @@ nouvelle, voir plus bas), pas re-chiffrer l'historique.
 
 Cinq règles, dans cet ordre de priorité. Elles ne changent pas quand on ajoute un format.
 
-```
+```text
  1. LIRE tout ce qu'on connaît      un build lit toutes les versions <= la sienne, pour toujours.
  2. ÉCRIRE dans le format du coffre le coffre n'écrit que dans son format.
  3. UN COFFRE NE RECULE JAMAIS      v3 ne redevient pas v2, même si un vieil appareil le voudrait.
@@ -248,7 +248,7 @@ Cinq règles, dans cet ordre de priorité. Elles ne changent pas quand on ajoute
 
 Ce que ça donne quand deux appareils n'ont pas la même version (synchro):
 
-```
+```text
    Téléphone A (build neuf, coffre v3)          Tablette B (vieux build, coffre v2)
 
    A voit le fichier de B (v2)  ---------->  jugé "oldKey": lu pour information, JAMAIS fusionné,
@@ -264,7 +264,7 @@ puis le plus grand nom de fichier, donc deux appareils ne s'attendent jamais.
 
 ### Recipe: adding format 4 (algorithm or layout change)
 
-```
+```text
   [ ] 1. Kotlin  : un BatiCryptoV4.kt à côté de V3. On ne modifie JAMAIS V2 ni V3.
   [ ] 2. Kotlin  : V3 reconnaît déjà version > 3 comme `NewerVersion` (déjà en place).
                    V4 doit, lui, lire 2, 3 et 4.

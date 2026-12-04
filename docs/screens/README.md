@@ -15,10 +15,12 @@ Maintained per the [wiki protocol](../meta/wiki-protocol.md).
 ## Screen map (by flow)
 
 **Entry**
+
 - [onboarding.md](onboarding.md) — first-run setup → Home
 - [home.md](home.md) — launch pad (level, current adventure, navbar)
 
 **Quests (quick workout)**
+
 - [quests.md](quests.md) — browse workouts → Quest Details
 - [quest-details.md](quest-details.md) — review + choose difficulty → Session
 - [exercises.md](exercises.md) — the catalogue: every movement, filtered → Exercise Details
@@ -28,22 +30,27 @@ Maintained per the [wiki protocol](../meta/wiki-protocol.md).
 - [session-details.md](session-details.md) — post-workout report
 
 **Adventures (campaign)**
+
 - [adventures.md](adventures.md) — browse campaigns → Adventure Details
 - [adventure-details.md](adventure-details.md) — steps + progress → Quest Details
 - [adventure-editor.md](adventure-editor.md) — write, edit or retire an adventure of one's own
 
 **Making things**
+
 - [forge.md](forge.md) — what the hero made, the doors to make more, the one import door
 - [boss-editor.md](boss-editor.md) — create or edit a hero boss: name, pictures per form, weakness, lines
 
 **Progression & rewards**
+
 - [village.md](village.md) — visual reward layer (village growth)
 
 **Planning (deferred)**
+
 - [goals.md](goals.md) — ⚠️ deferred, replaced by the Oath and the Home stage
 - [schedule.md](schedule.md) — ⚠️ deferred, replaced by the Oath and the Home stage
 
 **Preferences**
+
 - [settings.md](settings.md) — app preferences → Credits
 - [credits.md](credits.md) — attributions
 

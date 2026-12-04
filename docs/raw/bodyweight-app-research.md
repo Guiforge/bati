@@ -9,6 +9,7 @@ related: [README.md, ../content/workout-best-practices.md, ../gameplay/progressi
 # Designing a Bodyweight Fitness App: Complete Research for a Simple, Effective, and Playful Product
 
 ## TL;DR
+
 - **The science is clear and actionable**: 3–4 full-body sessions per week, 10–20 sets per muscle group per week spread across ≥2 sessions, sets taken to 1–3 reps in reserve (RIR), progression through exercise variations (push-up → archer → one-arm) rather than added load, and a 5–10 min dynamic warm-up (the cool-down has virtually no proven effect on soreness or injury).
 - **Gamification works, but with nuance**: the meta-analysis by Mazeas et al. (2022, JMIR, 16 RCTs, 2,407 participants) shows a small-to-medium effect (g = 0.42) on physical activity; streaks (Duolingo) and autonomy of choice boost adherence, but leaderboards and competition demotivate lower performers, and breaking a streak triggers abandonment — hence the importance of "repair" mechanics (streak freeze).
 - **The real problem to solve is retention**: fitness apps retain only about 3% of users at Day 30 (2023 average per Business of Apps), the best ~25%; product priority #1 is first-session activation and habit building (median 66 days, range 18–254 per Lally 2010), aligned with WHO recommendations (150–300 min/week + muscle strengthening ≥2 days/week, "some is better than none").
@@ -81,6 +82,7 @@ related: [README.md, ../content/workout-best-practices.md, ../gameplay/progressi
 **Overtraining (OTS).** Distinguish functional overreaching (recovery in days), non-functional overreaching (up to ~3 weeks), and overtraining syndrome (>2 months of underperformance, recovery in months/years). Signs: sustained performance decline (the most consensual marker — Grandou et al. 2020, across 22 studies), persistent fatigue, mood/sleep disturbances, elevated resting HR, recurring infections, appetite loss. Prevention: ≥1 full rest day/week, alternate hard/easy days, gradual progression, sufficient sleep and nutrition, training log.
 
 **Guardrails the app should implement**:
+
 - Fitness readiness questionnaire (PAR-Q type) and medical disclaimer at onboarding.
 - Technique first: demo videos, form cues, progression tests before unlocking a harder variation (don't allow skipping steps).
 - Conditional progression: only unlock the next variation once the user hits a threshold (e.g., "3×12 clean reps" before archer).
@@ -93,6 +95,7 @@ related: [README.md, ../content/workout-best-practices.md, ../gameplay/progressi
 **Overall effectiveness evidence.** The meta-analysis by Mazeas et al. (2022, *JMIR* 24(1):e26779, 16 RCTs, 2,407 participants) finds a **small-to-medium** effect of gamification on physical activity (Hedges g = 0.42; 95% CI [0.14, 0.69]), stronger on step count (+1,609 steps/day; CI [372, 2,847]) than on MVPA. Crucial point: **no significant effect after the follow-up period** (g = 0.09), suggesting gamification drives engagement during the intervention but durability depends on habit internalization. Across 15 RCTs, gamification adds **+500 to +2,183 steps/day** (the strongest effect being the MapTrek trial at +2,183 steps/day); competition outperforms collaboration and self-chosen goals outperform imposed ones.
 
 **Behavior change science.**
+
 - **Habit formation**: Lally et al. (2010, *European Journal of Social Psychology*, 96 participants) — median of 66 days to reach automaticity, range 18–254 days; exercise takes longer (median ~91 days in re-analyses); **missing one day does not compromise habit formation**. Implication: design for a 2–3 month horizon, forgive missed days, don't punish an isolated absence.
 - **Tiny habits / friction reduction**: aim for a first "I did it" within minutes; minimal sessions (1–10 min) to lower the barrier; anchor the session to an existing trigger.
 - **Self-determination theory (Ryan & Deci)**: durable motivation comes from satisfying 3 needs — autonomy (real choice of sessions/exercises), competence (visible progress, positive feedback, attainable goals), relatedness (community, partners). Competence is the strongest predictor of autonomous motivation. Controlling extrinsic rewards can erode intrinsic motivation (overjustification effect) — handle with care.
@@ -100,6 +103,7 @@ related: [README.md, ../content/workout-best-practices.md, ../gameplay/progressi
 **Fitness app retention and churn.** The numbers are brutal. Per *Business of Apps* benchmarks (Health & Fitness App Benchmarks): "Health and fitness apps had 3% retention rate by day 30 in 2023", with activation dropping from 26% at D1 to 10% at D28. A scoping review indicates ~70% of users abandon within the first 100 days, with the sharpest drop in the first two weeks. On paid subscriptions, *Business of Apps*/Antenna (2024) reports ~33% retention of annual fitness subscriptions (i.e., ~67% annual churn), described as "the steepest churn curve of any consumer subscription category", with a strong January effect (40–60% of cancellations by February). The #1 predictor of D30 retention is **completion rate of a first meaningful action on D1** (apps that nail activation retain 2–3× better). Social features increase retention by roughly 30%.
 
 **Which mechanics work vs backfire.**
+
 - **Streaks**: highly effective (they exploit Kahneman & Tversky's loss aversion). Duolingo calls streaks the "single most effective retention lever in the product"; users with a 7+ day streak are reportedly retained at ~2.4× the rate of others, and Duolingo's "Streak Wager" experiment produced "statistically significant increases in Day-1, Day-7 and Day-14 user retention, with Day-7 retention showing the greatest improvement at +14%" (Duolingo blog). BUT breaking a streak is "particularly demotivating" (Silverman & Barasch, 2023, *Journal of Consumer Research* 49(6):1095–1117) and pushes toward **abandonment** rather than restarting — unless a **repair** option is offered, which mitigates the effect. Hence "streak freeze" / "earn back" / grace mechanics. Tracking weekly completion rate rather than a strict consecutive counter avoids demoralization. (Note: these Duolingo figures come from practitioner/company sources, not peer-reviewed — illustrative.)
 - **Leaderboards / competition**: double-edged. The large-scale analysis of walking challenges (arXiv 1702.07437) shows the winner increases activity by +25% but **the last-place finisher drops 4% below baseline**. Yang & Goh (2023, *Journal of the Association for Information Systems*): rank/demotion feedback is "more discouraging for inactive exercisers". Zhang & Centola et al. (2016, *Preventive Medicine Reports*, RCT n=790) even show poorly designed social support can create a "downward spiral" by drawing attention to the least active. Implication: prefer competition against oneself (PRs, AMRAP/EMOM scores), skill-matched leagues, or collaborative challenges, rather than a global leaderboard that crushes beginners.
 - **Badges / levels / skill tree**: good for materializing progressive mastery (SDT competence). A skill progression tree (unlocking pistol squat, handstand, one-arm push-up) is especially suited to calisthenics and intrinsically motivating.
@@ -222,6 +226,7 @@ Evidence that resistance training solves it:
 6. **Measure beyond the scale**: weight fluctuates with water, glycogen and food volume. Waist circumference, photos, performance (reps, hold times) and weekly averages are better signals.
 
 #### 9.4 Product implications
+
 - Never present exercise as the deficit engine ("burn off that meal") — it sets up failure and encourages compensatory eating. Frame training as *keeping the muscle you have while diet handles the deficit*.
 - **Do not build calorie-counting or aggressive dieting features casually.** These are the mechanics most likely to harm users with disordered-eating tendencies. If nutrition guidance is included, keep it directional (protein targets, food quality, "moderate deficit"), avoid numeric weight goals as the central metric, and don't gamify eating less.
 - Track performance and waist/photos as primary progress signals; make weight optional and displayed as a trend, not a daily number.
@@ -253,6 +258,7 @@ Everything in Section 2 *is* the hypertrophy protocol: **10–20 hard sets per m
 - **Patience and realistic rates**: growth is slow and non-linear; beginners gain fastest, then rates fall sharply. Communicating this prevents the "3 weeks, no visible change, quit" churn pattern.
 
 #### 10.4 Product implications
+
 - The **volume tracker per muscle group per week** is the single most valuable hypertrophy feature: show the user they're inside the 10–20 set window per muscle and flag gaps (usually pull and hinge).
 - Prescribe in **RIR**, log RIR, and use it to auto-adjust: if the user reports 5+ RIR consistently, the variation is too easy → progress them.
 - Auto-check pattern balance weekly and warn on imbalance ("your pulling volume is 4 sets vs 16 pushing").
@@ -288,6 +294,7 @@ Practical consequence: **training bodyweight movements through full range of mot
 6. **Timeline**: expect early ROM gains within weeks (largely stretch tolerance) and structural adaptation over months. Extreme goals (full front splits, deep pancake) are multi-month-to-year projects.
 
 #### 11.4 Product implications
+
 - Position mobility as a **session type that preserves the streak on rest days** (10–15 min, low fatigue) — this is one of the cleanest overlaps between good programming and good retention design.
 - Prescribe full-ROM standards in exercise cues (depth targets, full lockout, full hang) and treat ROM as a progression axis, not an afterthought.
 - **Warm-up = dynamic, cool-down = static** should be hard-coded so users don't do it backwards.
@@ -300,6 +307,7 @@ Practical consequence: **training bodyweight movements through full range of mot
 ## Recommendations
 
 **Phase 1 — MVP (activation & habit).**
+
 1. **Onboarding <3 min with immediate first win**: short readiness questionnaire, level test (how many push-ups/squats), and a completed first mini-session BEFORE any subscription ask. This is the #1 retention lever (D1 activation).
 2. **WHO-aligned default goal**: 2–3 strength sessions/week + daily activity, adjustable; for sedentary users, start below the threshold.
 3. **Full-body training engine 3×/week** covering the 6–7 patterns (push H/V, pull H/V, squat, hinge, core), 10–20 sets/muscle/week distributed, sets at 1–3 RIR, default 60–120 s rest, integrated 5 min dynamic warm-up.
@@ -307,23 +315,32 @@ Practical consequence: **training bodyweight movements through full range of mot
 5. **Streak with forgiveness from day one**: weekly streak (sessions/week) rather than strict daily, + one free monthly "freeze" + "earn back". Never punish a single missed day (aligned with Lally: one absence doesn't break the habit).
 
 **Phase 2 — Depth & motivation.**
+
 6. **Calisthenics skill tree** (path to pistol, handstand push-up, one-arm push-up, muscle-up): materializes competence (SDT), intrinsically playful, differentiates from generic apps.
+
 7. **PRs and scores** (timed AMRAP/EMOM/Tabata): competition against oneself, safe for all levels.
+
 8. **Managed variety**: vary simple movements and session types (strength/hypertrophy/metabolic/mobility) for motivation, keeping key complex movements stable (Baz-Valle trade-off).
+
 9. **Safety guardrails**: RIR framing (never "to failure" by default), form videos, auto-deload every 4–8 weeks, overreach detection via self-report (sleep, pain, performance).
 
 **Phase 3 — Social & long-term retention.**
+
 10. **Careful social**: partners/friends (friend streaks), collaborative challenges, and **skill-matched leagues** — never a single global leaderboard that demotivates beginners (evidence: arXiv walking-challenge, Yang & Goh, Zhang & Centola).
+
 11. **Notifications treated as a product** (personalized, useful, never guilt-tripping).
+
 12. **Micro-win celebration** (animations/sounds on completion) and visible/shareable progress.
 
 **Thresholds that should change the strategy:**
+
 - If D30 retention < ~10%, the problem is activation/onboarding, not content → iterate on D1 time-to-value.
 - If session completion < 70%, sessions are too long/hard → shorten, lower friction, offer "minimal" versions.
 - If data shows low-ranked users dropping out → remove the global leaderboard, switch to PRs/leagues.
 - If gamification's effect fades after a few weeks (consistent with Mazeas: no post-intervention effect) → strengthen internalization (choice autonomy, meaning, self-chosen goals) rather than stacking extrinsic rewards.
 
 ## Caveats
+
 - **Meta-analysis generalization**: most volume/frequency/RIR studies involve young trained men; responses vary by age, sex, training level, and recovery capacity. Beginners progress with far less volume.
 - **Small samples**: the key variety/motivation study (Baz-Valle 2019) has only 19 subjects, no power analysis, and lasts 8 weeks — robust direction, uncertain magnitude.
 - **Short-term gamification evidence**: Mazeas 2022 finds no significant effect after follow-up; many retention/streak statistics (Duolingo, app benchmarks) come from commercial/practitioner sources, not peer-reviewed — treat as illustrative. The walking-challenge analysis (arXiv 1702.07437) is an observational preprint, not an RCT.

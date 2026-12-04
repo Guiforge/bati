@@ -609,6 +609,7 @@ movement: placeholder). `src/questFile.ts:57, 62, 348-363, 372`.
 Invariant: no accepted image string contains a scheme other than `data:`.
 
 **R69. Identity on import:** quest and hero movements are recognised by uuid, never by name.
+
 - Same quest uuid as one of the receiver's hero quests: updated in place (id, history kept; head
   and slots overwritten, `updatedAt` bumped), for a quest file; inside an adventure file the quest is
   reused as it is (R124). `asCopy` gives it a new uuidv7.
@@ -794,6 +795,7 @@ Invariant: `vaultFormat` is non-decreasing over any sequence of joins and passwo
 ### 7.2 Verdicts
 
 **R78. Verdict of one peer file** (`judge`), in this order:
+
 1. fetch fails, or size differs from the listing: exception, that peer is skipped this sync (R100);
 2. size > 256 MiB: `unreadable` (kept);
 3. opening throws: `unreadable` (not kept);

@@ -168,8 +168,8 @@ Details: [`docs/fdroid.md`](docs/fdroid.md) § Three distributions, [`ci-gates.m
 ## Git hooks
 
 prek ([`.pre-commit-config.yaml`](.pre-commit-config.yaml)), installed by `npm install`.
-pre-commit runs gitleaks, zizmor, `biome check --write` on staged files and `tsc`; pre-push runs
-`npm run deadcode`. prek does not re-stage what it rewrote: `git add` the fixes and commit again.
+pre-commit runs gitleaks, zizmor, `biome check --write` and `rumdl check --fix` on staged
+files, and `tsc`; pre-push runs `npm run deadcode`. prek does not re-stage what it rewrote: `git add` the fixes and commit again.
 Each hook and its triggers: [`ci-gates.md`](docs/architecture/ci-gates.md) § Git hooks.
 
 ## Database migrations

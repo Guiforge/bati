@@ -1,7 +1,7 @@
 # BD direction: visual identity refresh
 
 Validated by the owner on 2026-10-05, after a design review and an adversarial audit. The choices
-were made in the artifact "L'atelier des choix" (https://claude.ai/artifact/MBpGMarmn96QEFQ26iBiEz,
+were made in the artifact "L'atelier des choix" (<https://claude.ai/artifact/MBpGMarmn96QEFQ26iBiEz>,
 db document `choix/bati`, 14 decisions, all on the post-audit recommendation).
 
 ## Why

@@ -13,17 +13,26 @@
 ## Global Constraints
 
 - Dark-mode only. Tamagui tokens, no raw hex (lint plugin rejects it).
+
 - React Compiler is on: **no manual `useMemo`/`useCallback` added** beyond what a file already does.
+
 - Icons only through `@/components/icons` (Lucide) or `useGameIcon`.
+
 - Copy rules: no em dash anywhere a reader sees; the app says `tu`; `__tests__/locale-style.test.ts` measures it.
+
 - `noUncheckedIndexedAccess` is on; in a test, narrow `rows[0]` with `assert(row)` from `node:assert/strict`, never `!`.
+
 - `db/expeditions.ts` and `src/gps/track.ts` must stay free of any database import (two screen tests mock `db/*` module by module).
+
 - Commits in English. End every commit message with:
-  ```
+
+  ```text
   Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>
   Claude-Session: https://claude.ai/code/session_01Brutxc7NaqQC3BexTdhaWp
   ```
+
 - The user edits this repo in parallel: stage only the files each task names, never `biome check --write` on the whole tree.
+
 - Before finishing: `npm run check` and `npm test` green. CI runs Node 24 (`nvm exec 24 npm test` if jest setup is touched; it is not here).
 
 ## File map
@@ -53,14 +62,15 @@
 ### Task 1: The goal, watched on every fix
 
 **Files:**
+
 - Modify: `src/gps/track.ts` (after `credited`, end of file)
 - Modify: `stores/expedition.ts:40-70` (state and `Notification`), `:98-175` (`begin`)
 - Test: `__tests__/store-expedition.test.ts`
 
 **Interfaces:**
+
 - Produces: `export type OutingGoal = { type: "time"; seconds: number } | { type: "distance"; metres: number }` and `export function goalReached(goal: OutingGoal | null, track: TrackState): boolean` in `src/gps/track.ts`.
 - Produces: store state `goal: OutingGoal | null`, `goalReached: boolean`; `begin(sessionUuid, notification, mounted, unit, goal: OutingGoal | null = null, haptics = true)`; `Notification` gains `reached: string`.
-
 - [ ] **Step 1: Write the failing tests**
 
 In `__tests__/store-expedition.test.ts`, next to the other module mocks at the top:
@@ -242,6 +252,7 @@ git commit -m "The outing's goal is watched on every fix, and buzzes once when i
 ### Task 2: The session hands over the goal; the panel says it was reached
 
 **Files:**
+
 - Modify: `db/expeditions.ts` (append)
 - Modify: `stores/session.ts:560-612` (`mountedExpedition`, `beginTrackingIfOuting`), `:194-201` (`startSession` options), the call at `stores/session.ts` inside `startSession` (`beginTrackingIfOuting(quest, get().sessionUuid)`)
 - Modify: `components/session/ExpeditionPanel.tsx:17-26` (`statusKey`)
@@ -249,9 +260,9 @@ git commit -m "The outing's goal is watched on every fix, and buzzes once when i
 - Test: `__tests__/db-expeditions.test.ts`, `__tests__/expedition-panel.test.tsx`
 
 **Interfaces:**
+
 - Consumes: `OutingGoal` from Task 1.
 - Produces: `outingGoal(quest, distanceGoalM)`, `isMountedOuting(quest)` in `db/expeditions.ts`; `startSession(quest, level, { distanceGoalM?: number | null })`; locale key `session.expedition_reached`.
-
 - [ ] **Step 1: Failing tests**
 
 In `__tests__/db-expeditions.test.ts` add:
@@ -448,6 +459,7 @@ git commit -m "A session hands its goal to the outing, and the panel says when i
 ### Task 3: A distance goal in the saved quest config
 
 **Files:**
+
 - Modify: `db/targets.ts` (after `TIME_TARGET_MAX`)
 - Modify: `db/index.ts:70` (the `./targets` re-export line)
 - Modify: `db/questConfig.ts:24-36` (type), `:88-121` (`parseQuestConfig`), `:148-157` (`hasQuestOverrides`)
@@ -455,6 +467,7 @@ git commit -m "A session hands its goal to the outing, and the panel says when i
 - Test: `__tests__/db-quest-config.test.ts`, `__tests__/db-expeditions.test.ts`
 
 **Interfaces:**
+
 - Produces: `DISTANCE_GOAL_RANGE = { min: 500, max: 200_000 }`, `DISTANCE_GOAL_STEP = 500`, `DEFAULT_DISTANCE_GOAL_M = 3000` in `db/targets.ts`; `QuestConfig.distanceM?: number`; `estimateDistanceSeconds(metres: number, mounted: boolean): number`.
 
 - [ ] **Step 1: Failing tests**
@@ -582,15 +595,16 @@ git commit -m "A distance goal lives in the quest config, where a CHECK cannot r
 ### Task 4: Duration or distance, chosen on the quest screen
 
 **Files:**
+
 - Modify: `components/quests/QuestConfigCard.tsx:36-60` (hooks and helpers), `:130-160` (the slot stepper)
 - Modify: `app/(tabs)/quests/[id].tsx:362-385` (`derived`), `:437-447` (`proceedToSession`)
 - Modify: `locales/en.json` (`quests` block, next to `config_duration`), `locales/fr.json` (same)
 - Test: `__tests__/quest-details-expedition.test.tsx`
 
 **Interfaces:**
+
 - Consumes: `DISTANCE_GOAL_RANGE`, `DISTANCE_GOAL_STEP`, `DEFAULT_DISTANCE_GOAL_M` (Task 3, via the `@/db` barrel, which `QuestConfigCard` already imports `targetRangeFor` from), `isOutingSession` and `isMountedOuting`, `estimateDistanceSeconds` (`@/db/expeditions`), `formatDistance` (`@/constants/distanceFormat`).
 - Produces: locale key `quests.config_distance`.
-
 - [ ] **Step 1: Failing test**
 
 In `__tests__/quest-details-expedition.test.tsx`:
@@ -753,12 +767,14 @@ git commit -m "An outing is set by duration or by distance, and the session buzz
 ### Task 5: The Journal's rows say how far
 
 **Files:**
+
 - Modify: `db/completed.ts:249-285` (`CompletedSessionListItem`, `listCompletedSessions`)
 - Modify: `components/journal/SessionCard.tsx:14-30` (`JournalEntry`), `:59` (labels)
 - Modify: `app/(tabs)/journal/index.tsx:126-142` (entry mapping)
 - Test: `__tests__/db-completed.test.ts` (its `t = createTestDb()` fixture has no `beforeEach` wipe, so the test below clears the two tables itself)
 
 **Interfaces:**
+
 - Produces: `CompletedSessionListItem.leaguesM: number | null`; `JournalEntry.leaguesM: number | null`.
 
 - [ ] **Step 1: Failing test**
@@ -840,6 +856,7 @@ git commit -m "A walk's row in the Journal says how far"
 ### Task 6: Longest outing and ground covered, as records
 
 **Files:**
+
 - Modify: `db/personalRecords.ts:10-16` (`RecordType`), after `getLongestSession` (new query), `:186-207` (summary), `:209-270` (`checkForNewRecords`)
 - Modify: `components/journal/PersonalRecordsCard.tsx:97-140`
 - Modify: `components/session/NewRecordsBadge.tsx:21-50`
@@ -847,6 +864,7 @@ git commit -m "A walk's row in the Journal says how far"
 - Test: `__tests__/db-personalRecords.test.ts`, `__tests__/journal-cards.test.tsx`
 
 **Interfaces:**
+
 - Produces: `RecordType` gains `"longest_outing"`; `getLongestOuting(): Promise<PersonalRecord | null>`; summary gains `longestOuting: PersonalRecord | null` and `totalLeaguesM: number`; locale keys `journal.pr_ground`, `journal.pr_longest_outing`, `session.pr_longest_outing`.
 
 - [ ] **Step 1: Failing tests**
@@ -1089,6 +1107,7 @@ git commit -m "The longest outing is a record, and the Journal totals the ground
 ### Task 7: An oath sworn in leagues
 
 **Files:**
+
 - Modify: `db/gps.ts` (export `METRES_PER_LEAGUE`), `db/village.ts:278` (import it instead of declaring it)
 - Modify: `db/oaths.ts:15-22` (`oathMetrics`), `:74-85` (presets), `:180-240` (`measure`)
 - Modify: `app/oath.tsx:39-46` (`METRICS`), `:200-207` (`DEFAULT_TARGET`)
@@ -1096,6 +1115,7 @@ git commit -m "The longest outing is a record, and the Journal totals the ground
 - Test: `__tests__/db-oaths.test.ts`
 
 **Interfaces:**
+
 - Produces: `METRES_PER_LEAGUE` exported from `db/gps.ts`; `OathMetric` gains `"leagues"`; preset `leagues_50`; locale keys `oath.metric_label_leagues`, `oath.metric_leagues`.
 
 - [ ] **Step 1: Failing test**
@@ -1219,10 +1239,12 @@ git commit -m "An oath can be sworn in leagues, on the column the road already r
 ### Task 8: Home serves a leagues oath with a door out
 
 **Files:**
+
 - Modify: `components/home/useSmartAction.ts:1-15` (imports), `:126-170` (rule 2)
 - Test: `__tests__/home-smart-action.test.ts`
 
 **Interfaces:**
+
 - Consumes: `listOutings()` from `@/db/outings`; `OathProgress.oath.metric === "leagues"` (Task 7).
 
 - [ ] **Step 1: Failing test**
@@ -1309,6 +1331,7 @@ git commit -m "Home serves a leagues oath with a door out"
 ### Task 9: The road's floors, from a measured walk
 
 **Files:**
+
 - Modify: `db/village.ts:281-295` (`ROAD_FLOORS` and its comment)
 - Modify: `docs/content/missing-image.md:52-54` and `:654-660` (§9b)
 - Test: `__tests__/db-village-buildings.test.ts:185-198` (already pins level 1 at 1 league; unchanged)
@@ -1361,11 +1384,11 @@ git commit -m "The road's floors come from a measured walk, and its art is no lo
 ### Task 10: The product docs know expeditions exist
 
 **Files:**
+
 - Create: `docs/gameplay/expeditions.md`
 - Modify: `docs/gameplay/README.md:17-26` (list), `docs/README.md:54-60` (table)
 - Modify: `docs/product/feature-overview.md:44-63` (after "Active Session"; Village bullet), `docs/product/user-guide.md:92-98` (after "6) Set an objective"), `:151-162` (Home), `:123-137` (features by page)
 - Modify: `docs/designs/expeditions.md` (append a section)
-
 - [ ] **Step 1: `docs/gameplay/expeditions.md`**
 
 ```md

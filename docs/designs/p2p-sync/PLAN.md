@@ -35,6 +35,7 @@ What this covers in #232:
 So the PR says "Part of #232". A reply to the issue is drafted, then posted only when Guillaume says so.
 
 **Wi-Fi Direct: later, maybe.**
+
 - On Android 7 to 12 it needs the precise location permission.
 - The vendor's dialog differs from phone to phone.
 - Some phones drop their Wi-Fi while it is on.
@@ -42,6 +43,7 @@ So the PR says "Part of #232". A reply to the issue is drafted, then posted only
 It only helps when there is no shared network, and "your phone's hotspot" already covers that. It is decided on the numbers from device pass D5.
 
 **Existing behaviour this plan relies on**, read on 07/11:
+
 - peer verdicts `level | behind | unreadable | oldKey | newerVersion | replayed` (`deviceSync.ts:109`);
 - a joining device that `needsSecret` learns the other's password and never invents a second vault (`:1117`);
 - `syncWifiOnly` (`:200`);
@@ -63,6 +65,7 @@ P2P reuses all of them as they are.
 | Encryption password (existing) | Settings › Security | | Pairing requires it on (rule L9). A change on one device follows the existing `needsSecret` road on the other. | unit S13, node X12 |
 
 **Not settings, on purpose:**
+
 - the peer's name (it comes from the device, and the hero renames the phone in Android);
 - the relay list (constants, phase 4 maybe);
 - more than one linked device (one link in v1; linking another replaces it, rule L2). A phone, a tablet and a new phone at once is a visible limit, said in the help line of "My other device";
@@ -71,6 +74,7 @@ P2P reuses all of them as they are.
 ## 2. Every situation, what the hero sees, and the test that holds it
 
 Test levels:
+
 - **unit** and **UI**: jest and RNTL;
 - **node**: the node stage, `test/node/p2p/`, with two harness devices over Node `tls`/`net`, toxiproxy and a relay double on `ws`;
 - **kt**: Kotlin unit test;
@@ -162,6 +166,7 @@ All copy goes in `locales/*.json`, six languages, following `docs/product/writin
 ## 3. Tests, by level
 
 **Unit (jest).** Each one is red before its code.
+
 - **P1 to P5, pairing:** expiry, single use, nothing pinned before confirm, newer version, kill mid-pairing, one typo per group of the text code names that group.
 - **S1 to S14, `p2pSync.ts` and `deviceSync` additions:**
   - `list` holds our own file at `modified: 0`;
@@ -190,6 +195,7 @@ All copy goes in `locales/*.json`, six languages, following `docs/product/writin
 - **`p2p-native-surface.test.ts`:** the Kotlin source opens no URL and no host name.
 
 **UI (RNTL), U1 to U15:**
+
 1. the third choice is hidden with the flag off;
 2. the replace-server confirmation (with the both-open line), the replace-link confirmation, and "Link {name} again?" after a reinstall (U2b);
 3. QR, confirm with the last 4 of the ID, and linked;
@@ -209,16 +215,19 @@ All copy goes in `locales/*.json`, six languages, following `docs/product/writin
 Plus one test per error cause, each showing its exact message and action (`notInSight`, `blocked`, `codeExpired`, `codeTypo`, `unknownDevice`, `versionMismatch`, `interrupted`, `unreachable`, `noSpace`, `wifiOnly`, `offline`).
 
 **Node stage, X1 to X29, plus X19b and X22b** (the scenarios cited in §2):
+
 - a replayable seed, `SYNC_RUNS=20`;
 - every fault through toxiproxy or the doubles;
 - X29 records every byte on the LAN and to the relay.
 
 **Kotlin:**
+
 - K1 `P2pVectorTest.kt` reads the code, frames and meeting vectors;
 - K2: the listener drops an unauthenticated peer within 5 s and 1 KB;
 - K3: the TrustManager refuses anything but the pinned ID.
 
 **Device passes (release builds):**
+
 1. **D1:** two emulators, with Maestro adding a session on A and asserting the session count on B (state, not navigation). Fresh B adopts, then E3.
 2. **D2:** 130 % and 200 % on 360×640, in the longest language too (on the text code, `blocked` and the replace confirmations), TalkBack with pairing by text code (time it takes, written down), reduced motion, a landscape tablet.
 3. **D3:** two phones, normal Wi-Fi, guest Wi-Fi, a VPN on, and an mDNS-blocking router (B19). LineageOS without Google.

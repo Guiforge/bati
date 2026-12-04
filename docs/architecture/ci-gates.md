@@ -15,6 +15,7 @@ related: [../../AGENTS.md, strictness.md, quality-rules.md]
 
 - Dead code: `npm run deadcode` — named for the job, not for knip, because a script sharing a
   name with its own binary in `node_modules/.bin` is one of the things `expo-doctor` fails on.
+
 - Dependencies and project shape: `npx expo-doctor`, green since 2026-08-17 (19/19 on SDK 58) and a CI
   gate. It supersedes `expo install --check`, which was the gate while doctor had false
   positives here. One of its checks is switched off in `package.json`'s `expo.doctor`:
@@ -93,14 +94,15 @@ Managed by [prek](https://github.com/j178/prek) via [`.pre-commit-config.yaml`](
 
 - **pre-commit**: file hygiene, `gitleaks` secret scan, `zizmor` on the workflows (a finding
   that is deliberate gets a `# zizmor: ignore[…]` with its reason, never a looser config),
-  `biome check --write` on staged files, `tsc --noEmit` when a `.ts`/`.tsx` is staged, and the
+  `biome check --write` on staged files, `rumdl check --fix` on staged Markdown (it fixes what
+  it can and fails on the rest, a dead relative link first among them; `.rumdl.toml` lists the
+  rules switched off and why, and CI runs the same version without `--fix`), `tsc --noEmit` when a `.ts`/`.tsx` is staged, and the
   store listing suites (`language-surfaces`, `changelog`) when `fastlane/metadata/` or `app.json`
   is: Play's length limits and the release notes of every listed language, which 2.12.0 found out
   about in the `play` job, after the tag.
   `licenses:check` runs when `package-lock.json` is staged.
 - **pre-push**: `npm run deadcode` (2 s). The jest suite is not a hook: CI runs it on every pull
   request, and the ruleset makes that the gate. Run it by hand when a change needs it.
-
 - While working: `npm run test:quick` (`jest --onlyChanged`) runs only the suites that import an
   uncommitted file. A loop, never a gate: suites that read through `fs` are outside its graph, so
   a `drizzle/*.sql` change finds 1 suite of the ~60 that migrate a database. CI

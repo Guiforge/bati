@@ -37,13 +37,17 @@ Same as `docs/superpowers/plans/2026-10-05-bd-direction.md` § Global Constraint
 ---
 
 ### Task 1: Held state, flame, titles, destructive edge, labels (U, V, W, X, Y)
+
 Files: components/session/VictoryView.tsx, components/common/FlameFlicker.tsx, components/session/PausedOverlay.tsx, app/onboarding/training-level.tsx, settings and exercise-detail section headers, locales. Tests first per decision. Commit "A held victory says so; the flame is inked; one label recipe".
 
 ### Task 2: Journal gauge and craft (Z, AA)
+
 Files: Journal stats/level card and history rows (components/journal/*), components/journal/QuestLog.tsx, components/session/ProgressionChart.tsx, the Village sheet, the status-bar band. Tests first. Commit "One gauge in the Journal; chart, plate and sheet craft".
 
 ### Task 3: Docs
+
 DESIGN.md, docs/design/design-system.md, the spec (Iteration 4 section), touched docs/screens/*. Commit "Document iteration 4".
 
 ### Gate (orchestrator)
+
 Re-capture, plus a session over 2 minutes on a quest with art to show the level gauge and the plate; expert re-check of U-AA.

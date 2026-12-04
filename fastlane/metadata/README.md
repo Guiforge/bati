@@ -7,7 +7,7 @@ One directory, two stores. Google Play and F-Droid both read the
 [fastlane supply](https://docs.fastlane.tools/actions/supply/) layout, so the copy is written
 once and neither store gets a stale copy of the other's.
 
-```
+```text
 fastlane/metadata/android/
   en-US/ | fr-FR/ | de-DE/ | es-ES/
     title.txt               ≤ 30 characters

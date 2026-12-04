@@ -14,8 +14,7 @@ sources: [constants/assetMap.ts, drizzle, assets/images, db/muscles.ts, db/schem
 > directly, because the FLUX output licence follows the API key and an aggregator's terms grant
 > nothing onward. See [image-style-prompt.md](image-style-prompt.md) and
 > [`scripts/lib/flux.py`](../../scripts/lib/flux.py). The *inventory* below is still accurate.
-
-
+>
 > What art is still missing (three poses, see §8), what is covered, what exists but is
 > unused — and
 > [how to generate the gaps](#how-to-generate-missing-art).
@@ -293,6 +292,7 @@ The inverse problem — art shipped without content to use it:
 - **4 orphan adventure covers**: `guardian_oath`, `monk_enlightenment`, `ranger_journey`,
   `scout_trial` — present on disk and in `ADVENTURE_ASSETS`, but no seeded adventure references
   them. Either seed 4 more adventures to use them, or drop them.
+
 - ~~**1 duplicate exercise file**: `ranger_single_leg_deadlift_1`~~ — deleted in the §6 pass,
   along with the 6 poses the merges and `0018` had orphaned.
 

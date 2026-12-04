@@ -18,7 +18,7 @@ Built on [2026-09-10.md](2026-09-10.md), which already covers Home's day-one car
 quest detail's dilution (§3, "Choosing what to do"). Nothing here repeats those.
 
 Sources: shots `01`, `02`, `03`, `08`, `09`, `10` of the seeded English run; the source of
-[`OutsideBand.tsx`](../../../components/home/OutsideBand.tsx),
+`OutsideBand.tsx` (removed in #90),
 [`useSmartAction.ts`](../../../components/home/useSmartAction.ts),
 [`edit.tsx`](<../../../app/(tabs)/quests/edit.tsx>),
 [`QuestConfigCard.tsx`](../../../components/quests/QuestConfigCard.tsx) and
@@ -81,7 +81,7 @@ the shape everything else should be measured against.
 ### 1
 
 **[where]** outing setup
-**[from]** source, [`components/home/OutsideBand.tsx:205-213`](../../../components/home/OutsideBand.tsx), against [`app/(tabs)/quests/[id].tsx:556`](<../../../app/(tabs)/quests/[id].tsx>)
+**[from]** source, `components/home/OutsideBand.tsx:205-213`, against [`app/(tabs)/quests/[id].tsx:556`](<../../../app/(tabs)/quests/[id].tsx>)
 **[severity]** blocker
 **[claim]** The band's tile throws away the goal the hero set on the quest screen, so the whole five-tap setup flow has to be walked again every single time they go out.
 **[evidence]** `startOuting` calls `loadConfiguredQuest(questId, Difficulty.Medium)` and then
@@ -99,7 +99,7 @@ only when a duration was written, and the seed's suggestion is not a hero's choi
 ### 2
 
 **[where]** outing setup
-**[from]** source, [`app/(tabs)/quests/[id].tsx:542-563`](<../../../app/(tabs)/quests/[id].tsx>) against [`components/home/OutsideBand.tsx:158-164`](../../../components/home/OutsideBand.tsx)
+**[from]** source, [`app/(tabs)/quests/[id].tsx:542-563`](<../../../app/(tabs)/quests/[id].tsx>) against `components/home/OutsideBand.tsx:158-164`
 **[severity]** blocker
 **[claim]** The Set up path bypasses the live-session guard the one-tap path has, so configuring an outing while one is paused silently destroys it and orphans every GPS fix it wrote.
 **[evidence]** `startOuting` refuses to start over a live session: *"an outing paused by the
@@ -116,7 +116,7 @@ is neither `idle` nor `finished`, refuse and let the caller navigate to `/sessio
 ### 3
 
 **[where]** outing setup
-**[from]** source, [`components/home/OutsideBand.tsx:137,245-259,304-315`](../../../components/home/OutsideBand.tsx) and shot 01
+**[from]** source, `components/home/OutsideBand.tsx:137,245-259,304-315` and shot 01
 **[severity]** friction
 **[claim]** "Set up" is an invisible mode toggle that rewrites what all three tiles do, and it resets itself on every focus, so the hero cannot tell which gesture they are about to make.
 **[evidence]** `setup` is a boolean. On, a tile opens a screen; off, a tile starts a GPS session.
@@ -185,7 +185,7 @@ rests, and turn the unit chips into Duration / Distance. `isOutingSession` alrea
 ### 7
 
 **[where]** home
-**[from]** shot 01, source [`components/home/useSmartAction.ts:66-89`](../../../components/home/useSmartAction.ts) and [`components/home/OutsideBand.tsx:109-114`](../../../components/home/OutsideBand.tsx)
+**[from]** shot 01, source [`components/home/useSmartAction.ts:66-89`](../../../components/home/useSmartAction.ts) and `components/home/OutsideBand.tsx:109-114`
 **[severity]** friction
 **[claim]** Home's one filled button navigates instead of starting, on a rule the app has already broken twelve pixels lower down.
 **[evidence]** The earlier audit raised the symptom (§3, "Home's one filled button opens a page
@@ -220,7 +220,7 @@ both already there.
 ### 9
 
 **[where]** outing setup
-**[from]** source, [`components/home/OutsideBand.tsx:304-315`](../../../components/home/OutsideBand.tsx) and shots 09, 10 for the layout it lands on
+**[from]** source, `components/home/OutsideBand.tsx:304-315` and shots 09, 10 for the layout it lands on
 **[severity]** friction
 **[claim]** Set up sends a hero who wants one number to the full quest screen, which is built to sell a workout to someone who has not chosen yet.
 **[evidence]** The tile pushes `/quests/{id}?from=home`, the same route the gallery uses. What
@@ -248,7 +248,7 @@ opening the sheet, and drop the row above it.
 ### 11
 
 **[where]** home
-**[from]** shot 01, source [`components/home/OutsideBand.tsx:349-367`](../../../components/home/OutsideBand.tsx)
+**[from]** shot 01, source `components/home/OutsideBand.tsx:349-367`
 **[severity]** polish
 **[claim]** A 22 dp decorative disc is the only thing on Home that distinguishes a control which starts a GPS session from a control which opens a screen.
 **[evidence]** Shot 01: the three tiles are art, a name, and a small play triangle top right. The

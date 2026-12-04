@@ -302,6 +302,7 @@ effect, and an audit. Exactness comes first, style second; the scoring brief now
   That is the model inventing leg motion, which stabilising cannot fix. Every new picture is now fitted
   onto A before it is accepted (`tools/v6_align.py`). Only pike k1 and the reverse crunch extension
   needed it.
+
 - **More pictures per gesture.** The in-between guides come from the same fk helpers, with their
   parameters interpolated, so bones keep their length and pins stay put. Mirrors are free for front and
   top views (`flop` command). Each exercise now has:
@@ -318,6 +319,7 @@ effect, and an audit. Exactness comes first, style second; the scoring brief now
   - **World's greatest stretch:** 4, on the app's picture. The guides face left, and that hero has its
     own facing in the anatomy rules. The elbow-to-instep pose is dropped: it failed twice and was the
     picture that broke the end.
+
 - **Reference poses.** The CC0 key poses of open-exercise-figures (`figures/*.json`, downloaded as data
   only) were read as references. Nothing from them is in the pictures. The other datasets cannot be used
   for the pictures:
@@ -325,6 +327,7 @@ effect, and an audit. Exactness comes first, style second; the scoring brief now
     only. Its text is MIT.
   - **Open-Exercise-Art:** the artwork is GPL-3.
   - **free-exercise-db:** public domain, but not needed this round.
+
 - **Picks:** 2 candidates per pose, gpt-image-2.6-sunburst, scored blind. Claude overrode the scorer
   twice:
   - **Inverted row bottom (N24):** the scorer gave every candidate a 3 for a slightly lifted chin. N24
@@ -333,9 +336,12 @@ effect, and an audit. Exactness comes first, style second; the scoring brief now
     foreshortened, and straight legs matter more.
 
   The skater's airborne picture keeps both arms wide (3 of 5, 4 tries).
+
 - **Videos:** the BFL account is still at 0 credits. The site videos of these ten exercises no longer
   match their pictures, so they were set aside as `video_v5.mp4`.
+
 - Ledger total: 63.41 $ (cap raised to 80.73 $ by Guillaume, 20 $ more on OpenAI).
+
 - **Retry 2 (same day).** Three retries:
   - **Inverted row bottom:** N26 scored 4 on every line, with the head in line. It replaces N24.
   - **Skater hop airborne:** the guide now swings one arm across the chest. N26 scored 4 on every line.

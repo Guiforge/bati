@@ -21,6 +21,7 @@ PR 2 (natif) : `modules/bati-reminders`, `src/reminders.ts` (`replanReminders`,
 Cette phrase est affichée sous l'interrupteur. Si un comportement n'y rentre pas, c'est un bug de la spec.
 
 Ce que ça répond :
+
 - la demande reçue : « I really need to be able to set reminders, to remind myself to work out (eg 8pm) » ;
 - la roadmap 4.2 (P1) et l'audit business du 26/09 (priorité n°2, avant d'acheter du trafic).
 
@@ -44,6 +45,7 @@ Six promesses. Chaque règle de la spec en sert une, et chacune a son test.
 - **Effet attendu** : plus de séances les jours choisis, chez ceux qui veulent déjà s'entraîner. C'est exactement la demande.
 
 **Mesurer sans télémétrie** :
+
 - Play Console : cohortes « installateurs conservés » J7 / J30, avant et après la version. Petits nombres, à lire avec prudence.
 - Écran de debug : « Rappels postés : 12 · séances dans les 2 h : 7 · reportés : 2 · pauses : 0 ». Un testeur la colle s'il veut. Rien ne part tout seul.
 - Aux testeurs, après 2 semaines, une seule question : « Tu l'as coupé ? Pourquoi ? ».
@@ -61,6 +63,7 @@ Les 5 points ouverts de la v2 sont tranchés sur la reco. Chacun reste réversib
 | Actions sur la notif | **« Dans 1 h » + « Pause 7 jours »** | voir la section dédiée |
 
 **⚠️ Décision de la roadmap renversée.** La roadmap §4.2 dit « Decided: the days say when, the quota says whether ». On la renverse exprès :
+
 1. **Le quota qui coupe surprend.** Lun/mer/ven choisis, quota 2 : vendredi ne sonne pas, le joueur croit à un bug.
 2. **Deux « cette semaine » dans le code.** La flamme compte sur 7 jours glissants (`db/streaks.ts:341`), le serment en semaine calendaire figée (`db/oaths.ts:332`). Le rappel finirait par contredire un écran.
 3. **`setWindow` (prévu en §4.2) ne sonne pas en Doze.** Seules `setAndAllowWhileIdle` ou une alarme exacte passent.
@@ -70,7 +73,7 @@ Les 5 points ouverts de la v2 sont tranchés sur la reco. Chacun reste réversib
 
 ## Le modèle, en trois briques
 
-```
+```text
 Tes jours       (jours + heure)                 -> QUAND   (nouveau, à toi, synchronisé)
 Home            (la même fonction de choix)     -> QUOI    (existe : aventure > serment > muscles faibles)
 Flamme/serment  (quota)                         -> COMBIEN (existe, inchangé)
@@ -131,6 +134,7 @@ Deux, pas plus. Chacune fait ce que ni le tap ni le balayage ne font.
 - **Pause tapée par erreur** : les Réglages montrent « En pause · reprise lundi 5 » avec **Reprendre**. Pas de notif de confirmation, ce serait justement ce qui énerve.
 
 **Refusées :**
+
 - **« Commencer »** : le tap le fait déjà, et lancer une séance sans voir laquelle est une mauvaise surprise.
 - **« Pas aujourd'hui »** : balayer le fait déjà.
 - **« J'ai fait ma séance »** (façon Loop) : dans Bati, une séance se joue, elle ne se coche pas. Cocher créerait une fausse séance, avec XP, dégâts au boss et flamme.
@@ -173,6 +177,7 @@ Voix des locales : courte, sèche, bienveillante. Calculée au moment du plan, d
 Les traductions EN / DE / ES des variantes se font dans la PR 3, avec la même relecture que les autres textes.
 
 **Ligne en plus pour un serment hebdo**, seulement pour **la semaine en cours** du serment et seulement si c'est encore atteignable :
+
 - « Encore 2 séances et le serment tient cette semaine. » / « Two more and the oath holds this week. »
 - Quota déjà atteint : pas de ligne. « Une de plus, pour le plaisir ? » a été retiré : un rappel ne pousse pas au-delà d'une promesse tenue.
 - Plus atteignable, ou semaine suivante : pas de chiffre.
@@ -200,7 +205,7 @@ Pré-cochage depuis un quota, dans l'ordre de la semaine : 1 = mer · 2 = mar + 
 
 Section **Rappel** dans `app/settings.tsx`, au-dessus de la sauvegarde. L'interrupteur en premier :
 
-```
+```text
 RAPPEL
 Me rappeler de m'entraîner          [on]    <- allumer = permission + pré-remplissage
 Tu choisis tes jours et ton heure. Bati te rappelle une fois ces jours-là, sauf si ta séance
@@ -291,6 +296,7 @@ Dernier rappel : mardi à 20:04
 Il stocke et il poste, il ne réfléchit pas.
 
 **API JS → natif :**
+
 - `setPlan({ entries, dueToday, quietText, channelName, actionLabels })`
   - `entries` : **date locale `yyyy-MM-dd` + heure `HH:mm`** + titre + texte + id de variante. Jamais un epoch : si on change de fuseau, 20:00 reste 20:00 là où tu es. Kotlin calcule l'epoch à chaque armement avec `LocalDateTime.atZone(ZoneId.systemDefault())` (gère aussi le trou de l'heure d'été).
   - JS envoie **21 jours** d'entrées : les 14 de l'horizon, plus 7 de marge pour une pause tapée sur la notif sans rouvrir l'app. Le natif ne poste que les 14 premiers jours hors pause.
@@ -299,6 +305,7 @@ Il stocke et il poste, il ne réfléchit pas.
 - `setEnabled(bool)`, `pause(resumeDate)` (date locale de reprise, annule aussi un report en attente), `resume()`, `getState()` (interrupteur, `resumeDate`, `snoozedUntil`, journal des 10 derniers jours), `areEnabled()` (permission + canal), `clear()`.
 
 **Receivers :**
+
 1. **Alarme** : si ce jour est déjà dans le journal et que ce n'est pas le report, ne fait rien. Sinon poste la notif du jour (avec les 2 actions, `setAutoCancel`, `setTimeoutAfter` jusqu'à minuit, la date du jour en extra), la note dans le journal, arme la suivante.
 2. **Action « Dans 1 h »** : annule la notif. Si la date en extra n'est pas aujourd'hui, ou si maintenant + 60 min passe minuit, s'arrête là. Sinon enregistre un report `{ date: aujourd'hui, heure: maintenant + 60 min }` et arme l'alarme si c'est la plus proche. Le report posté n'a que l'action « Pause 7 jours ».
 3. **Action « Pause 7 jours »** : annule la notif, `resumeDate` = aujourd'hui + 7 (date locale), annule un report en attente, marque le jour « pause demandée » dans le journal. JS lit la pause via `getState()` au prochain plan.
@@ -341,6 +348,7 @@ Il stocke et il poste, il ne réfléchit pas.
 ## Tests
 
 **Unitaires (Jest) :**
+
 - `planReminders()` : heure d'été (les deux sens), changement de fuseau, semaine dim / lun, séance faite à 17h pour 20h, promenade GPS (ne coupe pas), repos aigu sur plusieurs jours vs deload, séance en cours puis abandonnée, pause (jour de reprise inclus, horizon décalé), horizon et dernier rappel (2e ligne sur le dernier posté), jour déjà rappelé jamais repris (redémarrage, heure changée après coup), `dueToday` yes / hold / no, serment (semaine en cours / atteint / plus atteignable / semaine suivante), langue.
 - Variantes : jamais deux fois la même d'affilée, reprise depuis la dernière postée.
 - `ignoredStreak()` : 3 d'affilée, aujourd'hui jamais compté, tap sur la notif qui sort le jour, séance qui remet à zéro, report compté une fois, pause qui ne compte pas, changement de réglage qui remet à zéro, 30 jours entre deux questions.
@@ -496,9 +504,9 @@ Relevées par l'audit final des quatre PR, assumées pour la v1 de la fonction :
 ## Sources
 
 - Code : commits `79960596` (retrait de goals/plans/scheduling) et `c7246643` (retrait d'`expo-notifications`), `db/streaks.ts`, `db/oaths.ts`, `db/completed.ts`, `db/restSuggestions.ts`, `db/backup.ts`, `components/home/useSmartAction.ts`, `src/deviceSync.ts`, `plugins/withAndroidBackupRules.js`, roadmap §4.2, `docs/gameplay/coach-planning.md`, `docs/gameplay/oaths.md`.
-- Bell et al. 2023, notifications et engagement, essai micro-randomisé : https://research-information.bris.ac.uk/en/publications/how-notifications-affect-engagement-with-a-behavior-change-app-re/
-- Android, alarmes (Doze, `setAndAllowWhileIdle`, reboot, `USE_EXACT_ALARM`) : https://developer.android.com/develop/background-work/services/alarms
-- Android 14, alarmes exactes refusées par défaut : https://developer.android.com/about/versions/14/changes/schedule-exact-alarms
-- Android, permission de notification en contexte : https://developer.android.com/develop/ui/compose/notifications/notification-permission
-- Loop Habit Tracker (rappel par habitude, action depuis la notif) : https://github.com/iSoron/uhabits
-- Tueurs de batterie : https://dontkillmyapp.com
+- Bell et al. 2023, notifications et engagement, essai micro-randomisé : <https://research-information.bris.ac.uk/en/publications/how-notifications-affect-engagement-with-a-behavior-change-app-re/>
+- Android, alarmes (Doze, `setAndAllowWhileIdle`, reboot, `USE_EXACT_ALARM`) : <https://developer.android.com/develop/background-work/services/alarms>
+- Android 14, alarmes exactes refusées par défaut : <https://developer.android.com/about/versions/14/changes/schedule-exact-alarms>
+- Android, permission de notification en contexte : <https://developer.android.com/develop/ui/compose/notifications/notification-permission>
+- Loop Habit Tracker (rappel par habitude, action depuis la notif) : <https://github.com/iSoron/uhabits>
+- Tueurs de batterie : <https://dontkillmyapp.com>

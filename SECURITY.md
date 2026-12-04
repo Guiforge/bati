@@ -2,7 +2,7 @@
 
 ## Reporting
 
-Email **contact@getbati.app**. Please do not open a public issue for a security problem.
+Email **<contact@getbati.app>**. Please do not open a public issue for a security problem.
 
 There is no bounty and no formal SLA (this is a personal project), but a report will be read and
 answered.
@@ -34,6 +34,7 @@ all are worth knowing before you write a report.
 Nothing else in the app may open a connection, and that is enforced rather than promised:
 [`.biome/plugins/noJsNetwork.grit`](.biome/plugins/noJsNetwork.grit) fails the build on any
 network call (`fetch`, sockets, expo-file-system transfers) outside those two modules.
+
 - **The feedback row in Settings**, which opens a `mailto:` draft in your own mail client,
   pre-filled and fully editable. Nothing is transmitted unless you press send yourself.
 

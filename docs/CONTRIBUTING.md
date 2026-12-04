@@ -76,6 +76,7 @@ Use the same section order across similar pages:
 ## When you find a contradiction
 
 Don't silently resolve it. Either:
+
 - pick the version backed by the strongest source of truth (external product wiki >
   `planning/roadmap.md` > everything else) and add a `⚠️ Status & scope` note
   explaining the correction and what changed, or

@@ -31,7 +31,7 @@ not ours, it ate one tap during the run, and nothing about it is a finding.
 
 ## 1. Findings
 
-### 1.1 Nothing in the panel says what the settings cost. Blocker.
+### 1.1 Nothing in the panel says what the settings cost. Blocker
 
 **Claim.** A hero changes six values without ever seeing the two numbers the change is for.
 
@@ -43,7 +43,7 @@ the only question either of them said they actually had: how long is this going 
 **Fix.** Put the live `≈ X min` in the panel's own header row, next to the `Custom` tag, where it
 stays on screen while the steppers are being used.
 
-### 1.2 Opening the panel shows nothing. Friction.
+### 1.2 Opening the panel shows nothing. Friction
 
 **Claim.** Tapping `Adjust this quest` produces no visible change, so the tap reads as failed.
 
@@ -54,7 +54,7 @@ scroll after a tap that changed nothing.
 
 **Fix.** Scroll the panel header to the top of the viewport on expand.
 
-### 1.3 The door to the whole panel is 22 dp tall. Friction.
+### 1.3 The door to the whole panel is 22 dp tall. Friction
 
 **Claim.** The only control that opens the settings is half the minimum touch target, on a screen
 used one-handed.
@@ -69,7 +69,7 @@ below it has the same shape and the same 22 dp.
 
 **Fix.** Make the whole card pressable, with `minHeight={48}`.
 
-### 1.4 One bad hold costs every setting. Friction.
+### 1.4 One bad hold costs every setting. Friction
 
 **Claim.** After a hold overshoots, the only recovery throws away everything else too.
 
@@ -81,7 +81,7 @@ the rows that caused the problem. No row has its own reset, and nothing offers a
 **Fix.** Move `Back to defaults` into the panel header beside the `Custom` tag, which already
 announces the state it undoes.
 
-### 1.5 A time target has no ceiling a body recognises. Friction.
+### 1.5 A time target has no ceiling a body recognises. Friction
 
 **Claim.** A wall sit can be set to 11 minutes 40, and the screen treats it exactly like 30
 seconds.
@@ -95,7 +95,7 @@ kind of guard rail; that guard rail is gone as of today.
 **Fix.** A per-movement ceiling derived from the movement's own `secondsPerRep` and pattern, or a
 confirmation past a sane multiple of the seeded target.
 
-### 1.6 The warm-up resizes itself and says nothing. Friction.
+### 1.6 The warm-up resizes itself and says nothing. Friction
 
 **Claim.** Changing a target silently adds minutes to the session in a different section of the
 screen.
@@ -107,7 +107,7 @@ would have carried it is off screen, see §1.1.
 
 **Fix.** Covered by §1.1: a live estimate in the panel header makes this visible for free.
 
-### 1.7 Round rest mirrors Rest until it is touched once. Friction.
+### 1.7 Round rest mirrors Rest until it is touched once. Friction
 
 **Claim.** Two steppers look independent, the second silently copies the first.
 
@@ -119,7 +119,7 @@ pins, and the two diverge with nothing to mark the change of behaviour.
 **Fix.** While `roundRestSeconds` is null, say so in the hint: `Same as rest`, and drop it on first
 touch.
 
-### 1.8 The editor stops you with a system dialog, one problem at a time. Friction.
+### 1.8 The editor stops you with a system dialog, one problem at a time. Friction
 
 **Claim.** Validation fires after the fact, in Android's own grey dialog, and points at nothing.
 
@@ -133,7 +133,7 @@ marked nor focused.
 **Fix.** Inline error under the field, and focus it. Mark `Name` as required before the first save
 rather than after it.
 
-### 1.9 The loudest control on an empty form is the one that cannot work. Friction.
+### 1.9 The loudest control on an empty form is the one that cannot work. Friction
 
 **Claim.** `Save quest` is full width and fully saturated on a form with no name and no exercises,
 while `Add an exercise`, the only thing that can be done, is a quiet outline button.
@@ -145,14 +145,14 @@ while `Add an exercise`, the only thing that can be done, is a quiet outline but
 **Fix.** Disable `Save quest` until `missingPiece` returns null, which also deletes §1.8's first
 dialog.
 
-### 1.10 `Rounds` is the one row with no subtitle. Polish.
+### 1.10 `Rounds` is the one row with no subtitle. Polish
 
 **Evidence.** `Rest` says `Between exercises`, `Round rest` says `Between rounds`, each slot says
 `Duration` or `Reps`. `Rounds 3` says nothing, and it is the value that multiplies all the others.
 
 **Fix.** A hint of its own: `The whole list, repeated`.
 
-### 1.11 Input placeholders are off palette. Polish.
+### 1.11 Input placeholders are off palette. Polish
 
 **Evidence.** Both placeholders in the editor render at `#B6B7BB`, the platform's neutral grey.
 Every other piece of secondary text in the app is the palette's blue tinted `$textSecondary`
@@ -162,7 +162,7 @@ own reflex list says secondary text on a coloured surface is tinted from that hu
 
 **Fix.** Set it once on a shared input, not eight times.
 
-### 1.12 The swap control has no visible name. Polish.
+### 1.12 The swap control has no visible name. Polish
 
 **Evidence.** The round double-arrow beside each movement carries
 `accessibilityLabel="Replace this exercise"`, which `uiautomator` reads and a person does not. It
@@ -171,7 +171,7 @@ is the only icon-only control in the panel.
 **Fix.** Nothing, or a one-word label, but do not leave it as the only unnamed control in a panel
 where every other row is labelled twice.
 
-### 1.13 Three widths on a wide window. Polish.
+### 1.13 Three widths on a wide window. Polish
 
 **Evidence.** At 1840x2208 the content column spans 301 to 1539, the `Start Quest` button spans 288
 to 1551, and the footer and tab bar separators run the full 1840. The button is 13 px wider than

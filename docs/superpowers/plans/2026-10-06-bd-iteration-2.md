@@ -38,21 +38,25 @@ Same as `docs/superpowers/plans/2026-10-05-bd-direction.md` § Global Constraint
 ### Task 1: Colour roles (G, H, the Protect banner)
 
 Files: Victory and its rewards (`components/session/VictoryView.tsx`, `SessionRewards.tsx`, `NewRecordsBadge.tsx`, `OathFulfilledCard.tsx`), oath progress (`app/oath.tsx` and its rows), `components/village/VillageLists.tsx` tier bar, boss weakness line (`components/session/BossArena.tsx`), `app/exercises/index.tsx`, `components/exercises/MineCaption.tsx`, `components/quests/ExercisePickerSheet.tsx`, `components/quests/QuestConfigCard.tsx` (only if its braise value is not a control), the "FIRST TRIAL" kicker (find with `rg -n "first_trial|FIRST TRIAL|firstTrial" components app locales`), the Home "Protect your hero" banner (find with `rg -n "protect" components/home`).
+
 - [ ] One failing test per family first (Victory XP value gold; oath bar gold; boss weakness braise; exercise "leads to" caption ash), then the changes, then `--testPathPatterns "victory|reward|record|oath|boss|exercise|village|home|color-contrast|fill-labels"`, tsc, biome. Commit "Gold is earned, braise is done".
 
 ### Task 2: No violet, one timer, titles everywhere (I, J, K)
 
 Files: adventure list and detail (`app/(tabs)/adventures/index.tsx`, `[id].tsx`), quest detail info card (`app/(tabs)/quests/[id].tsx`), `components/session/RestView.tsx` wash, every screen title listed in J (find each header with `rg -n` on its title key), `components/session/WarmupView.tsx`, `PrepView.tsx`/the pre-start countdown, `ActiveExerciseView.tsx`, `RestView.tsx` timers.
+
 - [ ] Tests: a title per family renders in the heading face (reuse the font assertion pattern of `__tests__/app-button-seal.test.tsx`); warm-up timer and pre-start countdown in the body face and `$text`; the quest-detail info card is not `pastelPurple`. Then the changes; `rg -n "pastelPurple" app components` to settle its fate. Run `--testPathPatterns "adventure|quest|rest|warmup|prep|countdown|settings|exercise|oath|journal|recap|heading-font|color-contrast"`, tsc, biome, deadcode. Commit "No violet, one timer, every title in the title font".
 
 ### Task 3: Controls on the scale and the history placeholder (L, N)
 
 Files: `app/onboarding/training-level.tsx`, `app/onboarding/village-setup.tsx`, the Share chip (`components/share/ShareButton.tsx` and the session-details screen), the stepper (`components/common/Stepper.tsx` or the active-set reps stepper in `ActiveExerciseView.tsx`), the tertiary links in `ActiveExerciseView.tsx`, `components/common/AppButton.tsx` disabled state, the Journal history row formatter (find "--").
+
 - [ ] Tests: AppButton disabled renders `$surface2` fill, `$textSecondary` label, no edge; the stepper renders the Minus icon; the history row never renders "--". Run `--testPathPatterns "onboarding|share|stepper|active|app-button-seal|journal|history|session-details"`, tsc, biome. Commit "Controls on the scale".
 
 ### Task 4: Engagement (M)
 
 Files: `components/session/BossArena.tsx` (gauge, art flex), `app/(tabs)/adventures/index.tsx` and `app/(tabs)/quests/index.tsx` (Recitatif on card art; mind the chips and the star already on quest art), `app/exercises/[id].tsx` (Recitatif on the art, frame `$3`), `components/session/WarmupView.tsx` (name `$heading` 20), `components/session/VictoryView.tsx` (kicker inside the Recitatif area, rewards gold from Task 1).
+
 - [ ] Tests: the boss gauge renders with the HP figure in the body face and its fill from `bossHpColor` in each phase; quest and adventure card titles render in a Recitatif; the exercise detail name in a Recitatif. Run `--testPathPatterns "boss|adventure|quest|exercise|warmup|victory"`, tsc, biome. Commit "Boss gauge, titles on art, a gold victory".
 
 ### Task 5: Docs

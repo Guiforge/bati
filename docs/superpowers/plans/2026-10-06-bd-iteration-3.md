@@ -34,16 +34,21 @@ Same as `docs/superpowers/plans/2026-10-05-bd-direction.md` § Global Constraint
 ---
 
 ### Task 1: Panels and buttons (O, P, Q)
+
 Files: NarrativeModal.tsx, ExerciseInstructions.tsx, VictoryView.tsx (+ its XP and level cards), QuestLog.tsx (Remove button). Tests first per surface. Commit "The narrative is a panel; every button in the family; rewards wait quietly".
 
 ### Task 2: Gold XP and small coherence (R, S)
+
 Files: components/home/HomeHeader.tsx, QuestLog.tsx (XP), app/(tabs)/quests/[id].tsx and app/(tabs)/adventures/[id].tsx (XP chips, difficulty tag), components/session/ProgressionChart.tsx, the Journal header (components/journal/nocturne.tsx or the Journal index), app/onboarding/first-session.tsx. Tests first. Commit "XP is gold everywhere; small coherence".
 
 ### Task 3: Engagement (T)
+
 Files: components/session/BossHpGauge.tsx -> InkGauge, VictoryView.tsx level card, QuestLog.tsx header plate. Tests first (gauge fill colour per use, reduced motion skips the animation, the plate renders the art + Recitatif). Commit "An earned gauge, a plate for every session".
 
 ### Task 4: Docs
+
 DESIGN.md, docs/design/design-system.md, the spec, docs/screens/* touched: decisions O-T in each doc's voice. Commit "Document iteration 3".
 
 ### Gate (orchestrator)
+
 Restart Metro, re-capture (`scripts/audit-shots.sh en`), expert audit iteration 3.

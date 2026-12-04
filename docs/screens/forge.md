@@ -64,7 +64,6 @@ apart. In this order, the most frequent first:
    [boss editor](boss-editor.md). A boss only exists to end an adventure, so it follows them.
 4. **Your exercises**: the same as quests; "See all" opens the catalogue on the hero's own (`?mine=1`).
 Then **Exchanges**, one label over the two ways a file travels:
-
 5. **Share my creations** (`forge-share`, only once the hero has made something): opens
    `/pack-share`, the list of everything they made and still use (adventures, quests, bosses,
    exercises), all ticked, with "All" and "None" per section. Share prepares one `.bati.json` file

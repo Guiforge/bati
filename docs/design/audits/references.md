@@ -365,5 +365,5 @@ Each of these is genuinely excellent and each fails on something Bati has decide
 ## Related
 
 - [../audit-protocol.md](../audit-protocol.md) - where these findings enter the ledger
-- [../../docs/gameplay/progression.md](../../docs/gameplay/progression.md) - XP, village, flame
-- [../../docs/gameplay/boss-fights.md](../../docs/gameplay/boss-fights.md) - the arena these would change
+- [../../docs/gameplay/progression.md](../../gameplay/progression.md) - XP, village, flame
+- [../../docs/gameplay/boss-fights.md](../../gameplay/boss-fights.md) - the arena these would change

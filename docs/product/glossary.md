@@ -222,7 +222,6 @@ Decisions nobody has taken yet.
 - **Mon héros à l'abri** / *My hero, safe* for the single place where the daily copy and device sync
   are chosen. **Enregistrer un fichier** / *Save a file* for Android's Save as, **Envoyer à une autre
   app** / *Send to another app* for the share sheet.
-
 - **Appareil** / *device* for a phone or tablet that runs Bati, in device sync ("My other device",
   "Forget this device"). Never "pair" or "companion": a *companion* is a multiplayer player, and the
   copy says *link* / *lier* / *verknüpfen* / *vincular* / *связать* / *连接* for two devices. German
@@ -233,7 +232,6 @@ Decisions nobody has taken yet.
 - **Partie** / *playthrough* / *Durchgang* / *partida* / ru *прохождение*, D-34. The hero *leaves* a
   playthrough ("Laisser la partie"), never abandons or fails it, and a left playthrough is shown
   nowhere. The code keeps its word, `adventure_runs`/`run`.
-
 - **备份密码** / *backup password* for what protects a backup, in Chinese too. Never 密码 alone in
   front of a hero: the screen already says which password it means.
 - **十二个词** / *the twelve words* for the recovery key, never 助记词 (the BIP-39 term of art,

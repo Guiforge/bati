@@ -7,7 +7,7 @@ Status: APPROVED
 Mode: Builder
 Supersedes: guiforge-main-design-20260830-143500.md
 Builds on: docs/designs/expeditions.md (31/08, premisses 1 à 8 acquises), docs/designs/gps-without-google.md
-Maquettes: https://claude.ai/code/artifact/1957bf93-c257-4d3b-85d5-ecb7da6ed1db (Départ, SortieLibre, Objectif, SessionBloc, Blocs, Arrêt, Atteint, Récap, Flux)
+Maquettes: <https://claude.ai/code/artifact/1957bf93-c257-4d3b-85d5-ecb7da6ed1db> (Départ, SortieLibre, Objectif, SessionBloc, Blocs, Arrêt, Atteint, Récap, Flux)
 Audit source: le texte passé à /office-hours le 02/09, dix constats et huit règles
 
 ## Problem Statement
@@ -165,11 +165,13 @@ refaire). Ce qu'il a apporté :
 ## Approaches Considered
 
 ### Approach A: Le week-end
+
 Mode libre vrai, tap direct, gros chiffre = unité, appui long, keep-awake conditionnel, niveau
 retiré. Effort S. C'est la v2.1 de B ; pas choisie seule parce qu'elle laisse le préparé au
 stepper de 360 taps et le pont à l'état de dessin.
 
 ### Approach C: La sortie sans écran
+
 Widget 1x1, notification comme tableau de bord, voix par lieue, écran de séance réduit. Effort M.
 Pas choisie parce qu'elle ne traite pas la porte préparée et que le widget ouvre par deep link ;
 sa meilleure idée, l'action « Terminer » sur la notification, est dans B. Sa voix par lieue a
@@ -258,7 +260,6 @@ il serait absurde de débloquer les longues sorties sans les payer.
   15 à vélo, sans réglage.
 - *Le gros chiffre porte son mot dès que le héros l'a choisi* (« Affichage des sorties », D-35 Q6) :
   pas de mot sous le gros chiffre par défaut, un mot dessous quand sa place n'est pas `auto`.
-
 - `components/session/ExpeditionPanel.tsx` : le 56 px suit `goal?.type`. `distance` → distance
   dès le premier fix ; `time` ou `null` → **`recordedDurationSeconds()`**, la fonction que
   `stores/session.ts` exporte déjà pour que la victoire et le journal ne racontent pas deux

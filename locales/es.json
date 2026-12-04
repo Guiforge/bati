@@ -1092,6 +1092,9 @@
     "flame_lit_one": "día de llama",
     "flame_lit_many": "días de llama",
     "flame_lit_other": "días de llama",
+    "flame_total_one": "día de llama en total",
+    "flame_total_many": "días de llama en total",
+    "flame_total_other": "días de llama en total",
     "flame_best_now": "Es tu mejor llama.",
     "flame_dormant": "en reposo",
     "flame_dormant_note": "Cada sesión o salida la mantiene en reposo.",
@@ -2585,8 +2588,10 @@
   },
   "whats_new": {
     "title": "Novedades de la {{version}}",
+    "intro": "Novedades en el pueblo, contadas desde la torre. El detalle, abajo.",
     "empty": "No hay notas para esta versión.",
-    "card_title": "Bati ya está en la {{version}}",
+    "card_title": "Novedades en {{village}}",
+    "card_title_unnamed": "Novedades en el pueblo",
     "card_open": "Novedades",
     "version_label": "Versión {{version}}, novedades",
     "all_releases": "Las notas de todas las versiones"

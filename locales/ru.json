@@ -1130,6 +1130,10 @@
     "flame_lit_few": "дня горит",
     "flame_lit_many": "дней горит",
     "flame_lit_other": "дня горит",
+    "flame_total_one": "день пламени всего",
+    "flame_total_few": "дня пламени всего",
+    "flame_total_many": "дней пламени всего",
+    "flame_total_other": "дня пламени всего",
     "flame_best_now": "Это твоё лучшее пламя.",
     "flame_dormant": "в покое",
     "flame_dormant_note": "Каждая тренировка или вылазка сохраняет его в покое.",
@@ -2688,8 +2692,10 @@
   },
   "whats_new": {
     "title": "Что нового в {{version}}",
+    "intro": "Новости в деревне, переданные с башни. Подробности ниже.",
     "empty": "Для этой версии заметок нет.",
-    "card_title": "Bati теперь {{version}}",
+    "card_title": "Новости из {{village}}",
+    "card_title_unnamed": "Новости из деревни",
     "card_open": "Что нового",
     "version_label": "Версия {{version}}, что нового",
     "all_releases": "Заметки о всех версиях"

@@ -212,6 +212,40 @@ describe("src/widget", () => {
     expect(texts).not.toContain("days");
   });
 
+  describe("the three-state flame cell, never a verdict", () => {
+    const cell = (current: number, dormant: number, litDays: number) =>
+      widget().flameCell({ current, dormant }, litDays);
+
+    test("lit from the first tier: the live count, in days", () => {
+      expect(cell(3, 0, 40)).toMatchObject({ streak: 3, unit: "days", flameLevel: 1 });
+      expect(cell(23, 0, 40)).toMatchObject({ streak: 23, unit: "days", flameLevel: 3 });
+    });
+
+    test("banked: the sleeping count wins, under its own label", () => {
+      expect(cell(0, 45, 128)).toMatchObject({ streak: 45, unit: "dormant", flameLevel: 0 });
+    });
+
+    test("one or two days lit is below a tier: the total says it, not a 0", () => {
+      expect(cell(1, 0, 9)).toMatchObject({ streak: 9, unit: "total", flameLevel: 0 });
+      expect(cell(2, 0, 9)).toMatchObject({ streak: 9, unit: "total" });
+    });
+
+    test("a wiped count with lit days behind it says the total", () => {
+      expect(cell(0, 0, 128)).toMatchObject({ streak: 128, unit: "total" });
+    });
+
+    test("nothing only before the first lit day", () => {
+      expect(cell(0, 0, 0)).toMatchObject({ streak: null, unit: null, flameLevel: 0 });
+    });
+
+    test("the total's unit agrees with its number in each language", () => {
+      const { widgetUnit } = widget();
+      expect(widgetUnit("en", "total", 1)).toBe("day in all");
+      expect(widgetUnit("en", "total", 128)).toBe("days in all");
+      expect(widgetUnit("fr", "total", 128)).toBe("jours en tout");
+    });
+  });
+
   test("the unit under the number agrees with it, in each language's own plural rule", () => {
     const { widgetUnit } = widget();
     // French counts 0 and 1 as singular, English only 1.

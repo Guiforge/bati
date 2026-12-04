@@ -1053,6 +1053,8 @@
     "unit_hold": "Haltezeit",
     "flame_lit_one": "Tag in Flammen",
     "flame_lit_other": "Tage in Flammen",
+    "flame_total_one": "Flammentag insgesamt",
+    "flame_total_other": "Flammentage insgesamt",
     "flame_best_now": "Das ist deine beste Flamme.",
     "flame_dormant": "in Ruhe",
     "flame_dormant_note": "Jede Einheit oder Tour hält sie in Ruhe.",
@@ -2484,8 +2486,10 @@
   },
   "whats_new": {
     "title": "Neu in {{version}}",
+    "intro": "Neues im Dorf, vom Turm gemeldet. Die Einzelheiten stehen unten.",
     "empty": "Keine Notizen zu dieser Version.",
-    "card_title": "Bati ist jetzt {{version}}",
+    "card_title": "Neues aus {{village}}",
+    "card_title_unnamed": "Neues aus dem Dorf",
     "card_open": "Neuerungen",
     "version_label": "Version {{version}}, Neuerungen",
     "all_releases": "Notizen aller Versionen"

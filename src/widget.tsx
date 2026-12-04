@@ -10,7 +10,15 @@ import {
 import { rawColors } from "@/constants/rawColors";
 import { ensureMigrations } from "@/db/migrate";
 import { preferences } from "@/db/preferences";
-import { type FlameLevel, getFlameLevel, getStreakInfo, getWeeklyProgress } from "@/db/streaks";
+import {
+  type FlameChip,
+  type FlameLevel,
+  flameChip,
+  getFlameDetail,
+  getFlameLevel,
+  getStreakInfo,
+  getWeeklyProgress,
+} from "@/db/streaks";
 import { formatCount } from "@/db/targets";
 import {
   type AppLanguage,
@@ -77,6 +85,8 @@ type WidgetStrings = {
   flame: string;
   days: Unit;
   dormant: string;
+  /** Under the total of lit days, shown only when nothing is lit or banked. */
+  total: Unit;
   week: string;
   sessions: Unit;
 };
@@ -85,6 +95,7 @@ const STRINGS: Localized<WidgetStrings> = {
     flame: "FLAMME",
     days: { one: "jour", other: "jours" },
     dormant: "en veille",
+    total: { one: "jour en tout", other: "jours en tout" },
     week: "SEMAINE",
     sessions: { one: "séance", other: "séances" },
   },
@@ -92,6 +103,7 @@ const STRINGS: Localized<WidgetStrings> = {
     flame: "FLAME",
     days: { one: "day", other: "days" },
     dormant: "dormant",
+    total: { one: "day in all", other: "days in all" },
     week: "WEEK",
     sessions: { one: "session", other: "sessions" },
   },
@@ -99,6 +111,7 @@ const STRINGS: Localized<WidgetStrings> = {
     flame: "FLAMME",
     days: { one: "Tag", other: "Tage" },
     dormant: "in Ruhe",
+    total: { one: "Tag gesamt", other: "Tage gesamt" },
     week: "WOCHE",
     sessions: { one: "Einheit", other: "Einheiten" },
   },
@@ -106,6 +119,7 @@ const STRINGS: Localized<WidgetStrings> = {
     flame: "LLAMA",
     days: { one: "día", other: "días" },
     dormant: "en reposo",
+    total: { one: "día en total", other: "días en total" },
     week: "SEMANA",
     sessions: { one: "sesión", other: "sesiones" },
   },
@@ -113,6 +127,7 @@ const STRINGS: Localized<WidgetStrings> = {
     flame: "ПЛАМЯ",
     days: { one: "день", few: "дня", many: "дней", other: "дней" },
     dormant: "в покое",
+    total: { one: "день всего", few: "дня всего", many: "дней всего", other: "дня всего" },
     week: "НЕДЕЛЯ",
     sessions: { one: "тренировка", few: "тренировки", many: "тренировок", other: "тренировок" },
   },
@@ -120,6 +135,7 @@ const STRINGS: Localized<WidgetStrings> = {
     flame: "火焰",
     dormant: "休眠",
     days: { one: "天", other: "天" },
+    total: { one: "天累计", other: "天累计" },
     week: "本周",
     sessions: { one: "次", other: "次" },
   },
@@ -134,7 +150,7 @@ type Lang = AppLanguage;
  */
 export function widgetUnit(
   lang: Lang,
-  unit: "days" | "sessions" | "dormant",
+  unit: "days" | "sessions" | "dormant" | "total",
   count: number | null,
 ): string {
   if (unit === "dormant") return STRINGS[lang].dormant;
@@ -156,17 +172,34 @@ async function getLang(): Promise<Lang> {
 // update tick self-heals.
 
 /**
- * What the flame cell shows: a sleeping count wins over the lit one (which is 0 then), under its
- * own label. One function for both render sites, so the headless task and the update poke cannot
- * disagree about which number is on the widget.
+ * What the flame cell shows, from the same chip rule as the Journal. The level dots stay on
+ * `current`, which is 0 while the flame is banked: they are lit or they are not. One function for
+ * both render sites, so the headless task and the update poke cannot disagree.
  */
-function flameCell({ current, dormant }: { current: number; dormant: number }) {
-  // The level dots stay on `current`, which is 0 while the flame sleeps: they are lit or they are not.
+export function flameCell(
+  { current, dormant }: { current: number; dormant: number },
+  litDays: number,
+) {
+  const chip: FlameChip = flameChip({ current, dormant, litDays });
   return {
-    streak: dormant > 0 ? dormant : current,
+    streak: chip.kind === "none" ? null : chip.count,
     flameLevel: getFlameLevel(current),
-    asleep: dormant > 0,
+    unit:
+      chip.kind === "lit"
+        ? ("days" as const)
+        : chip.kind === "none"
+          ? null
+          : chip.kind === "banked"
+            ? ("dormant" as const)
+            : ("total" as const),
   };
+}
+
+/** The lit-day total is only read when nothing else is left to say: one journal read, not two. */
+async function readFlameCell() {
+  const info = await getStreakInfo();
+  const quiet = getFlameLevel(info.current) === 0 && info.dormant === 0;
+  return flameCell(info, quiet ? (await getFlameDetail()).litDays : 0);
 }
 
 // Drawn by a headless Android task, never mounted in the React tree, so Fast Refresh has
@@ -175,13 +208,14 @@ function flameCell({ current, dormant }: { current: number; dormant: number }) {
 function FlameWidget({
   streak,
   flameLevel,
-  asleep = false,
+  unit = "days",
   lang,
   size,
 }: {
   streak: number | null;
   flameLevel: FlameLevel;
-  asleep?: boolean;
+  /** Null: nothing to say yet, the cell shows a dash and no unit. */
+  unit?: "days" | "dormant" | "total" | null;
   lang: Lang;
   size: CellSize;
 }) {
@@ -197,10 +231,7 @@ function FlameWidget({
         text={`🔥 ${streak === null ? "–" : formatCount(lang, streak)}`}
         style={numberStyle(k)}
       />
-      <TextWidget
-        text={widgetUnit(lang, asleep ? "dormant" : "days", streak)}
-        style={unitStyle(k)}
-      />
+      <TextWidget text={unit === null ? "" : widgetUnit(lang, unit, streak)} style={unitStyle(k)} />
       <FlexWidget style={{ flexDirection: "row", flexGap: 4 * k, marginTop: 8 * k }}>
         {([0, 1, 2, 3, 4] as const).map((i) => (
           <FlexWidget
@@ -282,8 +313,8 @@ function WeeklyWidget({
 }
 
 async function renderFlame(renderWidget: WidgetTaskHandlerProps["renderWidget"], size: CellSize) {
-  const [info, lang] = await Promise.all([getStreakInfo(), getLang()]);
-  renderWidget(<FlameWidget {...flameCell(info)} lang={lang} size={size} />);
+  const [cell, lang] = await Promise.all([readFlameCell(), getLang()]);
+  renderWidget(<FlameWidget {...cell} lang={lang} size={size} />);
 }
 
 async function renderWeekly(renderWidget: WidgetTaskHandlerProps["renderWidget"], size: CellSize) {
@@ -338,15 +369,11 @@ export async function widgetTaskHandler(props: WidgetTaskHandlerProps): Promise<
  */
 export async function requestWidgetsUpdate(): Promise<void> {
   if (Platform.OS !== "android") return;
-  const [streak, weekly, lang] = await Promise.all([
-    getStreakInfo(),
-    getWeeklyProgress(),
-    getLang(),
-  ]);
+  const [cell, weekly, lang] = await Promise.all([readFlameCell(), getWeeklyProgress(), getLang()]);
   await Promise.all([
     requestWidgetUpdate({
       widgetName: "Flame",
-      renderWidget: (info) => <FlameWidget {...flameCell(streak)} lang={lang} size={info} />,
+      renderWidget: (info) => <FlameWidget {...cell} lang={lang} size={info} />,
     }),
     requestWidgetUpdate({
       widgetName: "Weekly",

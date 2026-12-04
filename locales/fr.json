@@ -684,6 +684,9 @@
     "flame_lit_one": "jour allumé",
     "flame_lit_many": "jours allumés",
     "flame_lit_other": "jours allumés",
+    "flame_total_one": "jour de flamme en tout",
+    "flame_total_many": "jours de flamme en tout",
+    "flame_total_other": "jours de flamme en tout",
     "flame_best_now": "C'est ta meilleure flamme.",
     "flame_dormant": "en veille",
     "flame_dormant_note": "Chaque séance ou sortie la garde en veille.",
@@ -2585,8 +2588,10 @@
   },
   "whats_new": {
     "title": "Nouveautés de la {{version}}",
+    "intro": "Du neuf au village, rapporté de la tour. Le détail est ci-dessous.",
     "empty": "Pas de notes pour cette version.",
-    "card_title": "Bati passe en {{version}}",
+    "card_title": "Du nouveau à {{village}}",
+    "card_title_unnamed": "Du nouveau au village",
     "card_open": "Nouveautés",
     "version_label": "Version {{version}}, nouveautés",
     "all_releases": "Les notes de toutes les versions"

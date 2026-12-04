@@ -1052,6 +1052,8 @@
     "unit_hold": "hold",
     "flame_lit_one": "day lit",
     "flame_lit_other": "days lit",
+    "flame_total_one": "flame day in all",
+    "flame_total_other": "flame days in all",
     "flame_best_now": "This is your best flame.",
     "flame_dormant": "dormant",
     "flame_dormant_note": "Every session or outing keeps it dormant.",
@@ -2482,8 +2484,10 @@
   },
   "whats_new": {
     "title": "What's new in {{version}}",
+    "intro": "News in the village, reported from the tower. Details below.",
     "empty": "No notes for this version.",
-    "card_title": "Bati is now {{version}}",
+    "card_title": "News from {{village}}",
+    "card_title_unnamed": "News from the village",
     "card_open": "What's new",
     "version_label": "Version {{version}}, what's new",
     "all_releases": "Every version's notes"

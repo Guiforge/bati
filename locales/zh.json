@@ -1001,6 +1001,7 @@
     "unit_reps": "次",
     "unit_hold": "保持",
     "flame_lit_other": "天点燃",
+    "flame_total_other": "天火焰累计",
     "flame_best_now": "这是你最佳的火焰。",
     "flame_best_ended_other": "最佳火焰：{{days}} 天，止于 {{date}}。",
     "month_so_far": "{{month}}至今",
@@ -2351,8 +2352,10 @@
   },
   "whats_new": {
     "title": "{{version}} 有什么新",
+    "intro": "村里有新鲜事，从塔楼传来。详情见下。",
     "empty": "这个版本没有说明。",
-    "card_title": "Bati 已更新到 {{version}}",
+    "card_title": "{{village}}的新消息",
+    "card_title_unnamed": "村里的新消息",
     "card_open": "看看新的",
     "version_label": "版本 {{version}}，有什么新",
     "all_releases": "所有版本的说明"

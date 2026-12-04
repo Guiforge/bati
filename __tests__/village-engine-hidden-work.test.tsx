@@ -427,8 +427,8 @@ describe("hidden work per wave on a ready map", () => {
 // ---- G7-05: the ground is the baked tile images, and the map is ready when every one of them fired onLoad
 
 describe("tile readiness waits on the tile images' onLoad", () => {
-  const FADE_MS = 450;
-  const WAIT_MS = 1500;
+  const FADE_MS = 220;
+  const WAIT_MS = 2500;
   const opacity = () =>
     (
       Reanimated.getAnimatedStyle as unknown as (c: { props: Record<string, unknown> }) => {
@@ -460,10 +460,19 @@ describe("tile readiness waits on the tile images' onLoad", () => {
     expect(opacity()).toBe(0);
   });
 
-  test("firing onLoad on all of them makes it ready: the fade runs from then, before the 1.5 s deadline", async () => {
+  test("firing onLoad on all of them, the art loaded, makes it ready: the fade runs from then, before the 2.5 s cap", async () => {
     await mount();
     const tiles = tileImages();
     expect(tiles.length).toBe(15);
+    await load(
+      screen.root?.queryAll(
+        (n) =>
+          n.type === IMAGE &&
+          !tiles.includes(n) &&
+          (n.props.source as { uri?: string }[] | undefined)?.[0]?.uri !== undefined,
+        { includeSelf: true },
+      ) ?? [],
+    );
     await advance(100);
     expect(opacity()).toBe(0);
     await load(tiles);

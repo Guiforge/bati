@@ -1,0 +1,116 @@
+// The opening reveal: the map's camera stays clear until its first view painted (the ground tiles and the
+// gate's hosts), then fades in once; a cap reveals it anyway, and nothing later hides it again.
+import assert from "node:assert/strict";
+import { act, fireEvent, render, screen } from "@testing-library/react-native";
+import * as Reanimated from "react-native-reanimated";
+import { villageRuntime } from "@/components/village/engine/runtime/villageRuntime";
+import { VillageMap } from "@/components/village/engine/VillageMap";
+import { villageInput } from "@/tools/engine/scene-cmd";
+
+type Node = NonNullable<typeof screen.root>;
+const IMAGE = "ViewManagerAdapter_ExpoImage";
+const TILE = "ground:ground.raster@";
+const FADE_MS = 220;
+const WAIT_MS = 2500;
+const LIFE = { focused: false, fige: false, e2e: false };
+const input = (n = 6) => villageInput(n, "day", null, "standard", 1);
+const advance = (ms: number) => act(() => jest.advanceTimersByTime(ms));
+const opacity = () =>
+  (
+    Reanimated.getAnimatedStyle as unknown as (c: { props: Record<string, unknown> }) => {
+      opacity?: number;
+    }
+  )(screen.getByTestId("village-camera", { hidden: true }) as never).opacity;
+// every image host with a uri: the ground tiles (outside the gate) and the art hosts (in it)
+const hosts = () => {
+  assert(screen.root);
+  return screen.root.queryAll(
+    (n) =>
+      n.type === IMAGE &&
+      (n.props.source as { uri?: string }[] | undefined)?.[0]?.uri !== undefined,
+    { includeSelf: true },
+  );
+};
+const isTile = (h: Node) => String(h.props.testID).startsWith(TILE);
+const load = (list: readonly Node[]) =>
+  act(async () => {
+    for (const h of list) await fireEvent(h, "load", { nativeEvent: { source: {} } });
+  });
+const map = (n = 6, reducedMotion = false) => (
+  <VillageMap input={input(n)} life={reducedMotion ? { ...LIFE, reducedMotion } : undefined} />
+);
+
+beforeEach(() => {
+  jest.useFakeTimers({ doNotFake: ["nextTick", "queueMicrotask", "setImmediate"] });
+  villageRuntime.t = 0;
+  villageRuntime.camera = undefined;
+});
+afterEach(() => {
+  jest.useRealTimers();
+});
+
+describe("VillageMap opening reveal", () => {
+  test("the ground laid alone keeps the map clear; the gate's hosts loading fade it in over 220 ms", async () => {
+    await render(map());
+    const tiles = hosts().filter(isTile);
+    const art = hosts().filter((h) => !isTile(h));
+    expect(tiles.length).toBeGreaterThan(1);
+    expect(art.length).toBeGreaterThan(1);
+    await load(tiles);
+    await advance(FADE_MS * 2);
+    expect(opacity()).toBe(0);
+    await load(art);
+    await advance(FADE_MS / 2);
+    const mid = opacity() ?? 0;
+    expect(mid).toBeGreaterThan(0);
+    expect(mid).toBeLessThan(1);
+    await advance(FADE_MS / 2);
+    expect(opacity()).toBe(1);
+  });
+
+  test("the gate's hosts loaded but the ground not: still clear (the tiles are not in the gate)", async () => {
+    await render(map());
+    await load(hosts().filter((h) => !isTile(h)));
+    await advance(FADE_MS * 2);
+    expect(opacity()).toBe(0);
+    await load(hosts().filter(isTile));
+    await advance(FADE_MS);
+    expect(opacity()).toBe(1);
+  });
+
+  test("nothing ever loading, the cap reveals the map at 2.5 s", async () => {
+    await render(map());
+    await advance(WAIT_MS - 1);
+    expect(opacity()).toBe(0);
+    await advance(1 + FADE_MS);
+    expect(opacity()).toBe(1);
+  });
+
+  test("once revealed, a new level's scene (new tiles, new hosts not loaded) never hides it again", async () => {
+    await render(map(6));
+    await load(hosts());
+    await advance(FADE_MS);
+    expect(opacity()).toBe(1);
+    await screen.rerender(map(7));
+    expect(opacity()).toBe(1);
+    await advance(WAIT_MS + FADE_MS);
+    expect(opacity()).toBe(1);
+  });
+
+  test("with reduced motion the map shows whole, no fade, the moment it painted", async () => {
+    await render(map(6, true));
+    await load(hosts().filter(isTile));
+    await advance(100);
+    expect(opacity()).toBe(0);
+    await load(hosts().filter((h) => !isTile(h)));
+    expect(opacity()).toBe(1);
+  });
+
+  test("with reduced motion and nothing loading, the cap shows it whole at 2.5 s", async () => {
+    await render(map(6, true));
+    await advance(WAIT_MS - 1);
+    expect(opacity()).toBe(0);
+    await advance(1);
+    expect(opacity()).toBe(1);
+  });
+});

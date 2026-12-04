@@ -33,8 +33,6 @@ import { innerWorld } from "@/src/engine/scene/world";
 import { villageInput } from "@/tools/engine/scene-cmd";
 
 const IMAGE = "ViewManagerAdapter_ExpoImage";
-const FADE_MS = 450;
-const WAIT_MS = 1500;
 const zoom = content.mapMeta.zoom;
 const steps = zoom.steps;
 const advance = (ms: number) => act(() => jest.advanceTimersByTime(ms));
@@ -267,64 +265,7 @@ const mount = (n = 6, life?: { reducedMotion: boolean }) =>
 // the baked ground tile images, by the scene's ground entity ids
 const tiles = (n = 6) =>
   content.groundRasterAt(n, "day").tiles.map((_t, k) => ({ id: `ground:ground.raster@${k},0` }));
-const loaded = () => ({ nativeEvent: { source: {} } }); // fresh: expo-image redefines nativeEvent on it
 const opacity = () => getAnimatedStyle(byId("village-camera") as never).opacity;
-const layAllTiles = async () => {
-  for (const t of tiles()) await fireEvent(byId(t.id), "load", loaded());
-};
-
-describe("VillageMap opening fade", () => {
-  test("the map is clear until the ground tiles lay out, then fades in over 450 ms", async () => {
-    await mount();
-    expect(tiles().length).toBeGreaterThan(1);
-    await advance(100);
-    expect(opacity()).toBe(0);
-    await act(() => layAllTiles());
-    await advance(FADE_MS / 2);
-    const mid = opacity();
-    expect(mid).toBeGreaterThan(0);
-    expect(mid).toBeLessThan(1);
-    await advance(FADE_MS / 2);
-    expect(opacity()).toBe(1);
-  });
-
-  test("one ground tile still missing keeps the map clear until 1.5 s", async () => {
-    await mount();
-    const [missing, ...rest] = tiles();
-    assert(missing);
-    await act(async () => {
-      for (const t of rest) await fireEvent(byId(t.id), "load", loaded());
-    });
-    await advance(WAIT_MS - 1);
-    expect(opacity()).toBe(0);
-    await advance(1 + FADE_MS);
-    expect(opacity()).toBe(1);
-  });
-
-  test("no tile ever loading, the fade starts at 1.5 s and ends at 1950 ms", async () => {
-    await mount();
-    await advance(WAIT_MS - 1);
-    expect(opacity()).toBe(0);
-    await advance(1 + FADE_MS);
-    expect(opacity()).toBe(1);
-  });
-
-  test("with reduced motion the map shows whole the moment the ground is ready", async () => {
-    await mount(6, { reducedMotion: true });
-    await advance(100);
-    expect(opacity()).toBe(0);
-    await act(() => layAllTiles());
-    expect(opacity()).toBe(1);
-  });
-
-  test("with reduced motion and no tile, the map shows whole at 1.5 s", async () => {
-    await mount(6, { reducedMotion: true });
-    await advance(WAIT_MS - 1);
-    expect(opacity()).toBe(0);
-    await advance(1);
-    expect(opacity()).toBe(1);
-  });
-});
 
 describe("VillageMap rotation and memory", () => {
   const centre = (n = 6): Camera => {
@@ -734,7 +675,7 @@ describe("VillageMap opens on the shown buildings", () => {
 });
 
 describe("VillageMap opening with reduced motion toggled", () => {
-  test("flipping reduced motion at 1 s does not push the opening past 1.5 s from mount", async () => {
+  test("flipping reduced motion at 1 s does not push the opening past the 2.5 s cap from mount", async () => {
     const life = (reducedMotion: boolean) => ({
       focused: false,
       fige: false,
@@ -750,7 +691,9 @@ describe("VillageMap opening with reduced motion toggled", () => {
     await advance(1000);
     expect(opacity()).toBe(0);
     await rerender(el(true));
-    await advance(500);
+    await advance(1499);
+    expect(opacity()).toBe(0);
+    await advance(1);
     expect(opacity()).toBe(1);
   });
 });

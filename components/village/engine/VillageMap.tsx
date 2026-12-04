@@ -94,9 +94,10 @@ import {
 
 // Omitted `life` means not focused: the clock never starts.
 const OFF: ClockModes = { focused: false, reducedMotion: false, fige: false, e2e: false };
-// Opening fade: as legacy ouverture.ts (FONDU_OUVERTURE_MS, ATTENTE_SOL_MS).
-const FADE_MS = 450;
-const WAIT_MS = 1500;
+// Opening reveal: the map stays clear until its first view painted, then fades in once, short.
+const FADE_MS = 220;
+// The cap from mount: past it a slow phone shows the map half painted rather than an empty floor.
+const WAIT_MS = 2500;
 const WEB = Platform.OS === "web";
 // G8L-53: a tapped building's pop, a few percent up and a spring back.
 const POP_SCALE = 1.05;
@@ -251,6 +252,9 @@ export type GrowthProp = {
   /** The screen must pass hapticsEnabled and soundEnabled: omitted reads as on. */
   ctx?: GrowthContext;
 };
+
+/** The ground tiles laid (they are not in the gate) and the gate settled (the opening view; the atelier's: every host). */
+const paintedOf = (ground: boolean, gate: boolean) => ground && gate;
 
 /** The opening view grown by this share of the screen each side: a host this near still gates ready, so a first pan does not show it blank. */
 const OPENING_MARGIN = 0.25;
@@ -551,21 +555,27 @@ export function VillageMap({
   useEffect(() => {
     quick.set(reduced);
   }, [reduced, quick]);
+  // Once per mount: a later scene, level or quality never hides the map again.
+  const revealed = useRef(false);
   const show = () => {
+    if (revealed.current) return;
+    revealed.current = true;
     fade.set(
       withTiming(1, { duration: quick.get() ? 0 : FADE_MS, easing: Easing.out(Easing.quad) }),
     );
   };
-  // The ground ready shows the map at once; until then the deadline, armed at mount, does. Ready clears it.
-  // biome-ignore lint/correctness/useExhaustiveDependencies: only `ready` re-arms; `show` reads its inputs when it runs
+  // Painted shows the map; until then the deadline, armed at mount, does. Painted clears it.
+  const painted = paintedOf(ready, loaded);
+  // biome-ignore lint/correctness/useExhaustiveDependencies: only `painted` re-arms; `show` reads its inputs when it runs
   useEffect(() => {
-    if (ready) {
+    if (revealed.current) return;
+    if (painted) {
       show();
       return;
     }
     const id = setTimeout(show, WAIT_MS);
     return () => clearTimeout(id);
-  }, [ready]);
+  }, [painted]);
 
   // ponytail: the camera-to-transform one-liner the core lacks (G5-09 questions item 2).
   // Only the shared value: `cam` also holds useCamera's plain functions, which a UI worklet must not capture.

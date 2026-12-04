@@ -1,6 +1,6 @@
 // The render audit (G5-15): the host tree of VillageMap against the costs of src/engine/scene/costs.ts.
 // State audited: rich, the map laid out at 411 x 914 as on a phone (gesture host mounted), every ground
-// tile laid out, the opening fade run to its end (opacity 1), nothing animated moved on.
+// tile and every image of the first frame loaded, the opening fade run to its end (opacity 1), nothing animated moved on.
 import { bled, GROUND_RASTER } from "@/src/engine/scene/ground";
 import { entityId } from "@/src/engine/scene/ids";
 import "./helpers/gestureRuntime";
@@ -127,19 +127,20 @@ async function measure(
     });
     // the ground is ready when every baked tile image has loaded
     await loadTiles();
+    // every image of the first frame loaded: the map is painted, so it reveals (VillageMap holds it clear until then)
+    const images = screen.root?.queryAll((x) => x.type === IMAGE, { includeSelf: true }) ?? [];
+    for (const h of images) await fireEvent(h, "load", { nativeEvent: { source: {} } });
     if (bridge) {
-      // every image of the first frame loaded: the map is ready and plans its first wave, then the boundary plans the second
-      const images = screen.root?.queryAll((x) => x.type === IMAGE, { includeSelf: true }) ?? [];
-      for (const h of images) await fireEvent(h, "load", { nativeEvent: { source: {} } });
+      // live: the map is ready and plans its first wave, then the boundary plans the second
       await act(async () => {});
       await act(async () => {
         await bridge.advanceTime(16000);
       });
       plan = bridge.state().wave;
     }
-    // the ground is ready, the fade ends 450 ms later
+    // the map is painted, the fade ends 220 ms later
     await act(() => {
-      jest.advanceTimersByTime(450);
+      jest.advanceTimersByTime(220);
     });
     const roots = rootsOf(screen.toJSON());
     const all = roots.flatMap((r) => hostsUnder(r));

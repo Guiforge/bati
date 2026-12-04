@@ -212,8 +212,8 @@ describe("VillageMap objects layer", () => {
 
 // ---- G7-05: the ground is ready when every baked tile image reported, not when ten vector tiles did
 
-const FADE_MS = 450;
-const WAIT_MS = 1500;
+const FADE_MS = 220;
+const WAIT_MS = 2500;
 const TILE = "ground:ground.raster@";
 const opacity = () =>
   (
@@ -236,7 +236,7 @@ describe("VillageMap ground readiness", () => {
     jest.useRealTimers();
   });
 
-  test("level 12: as many tile images loaded as there were vector tiles keep the map clear until 1.5 s", async () => {
+  test("level 12: as many tile images loaded as there were vector tiles keep the map clear until the 2.5 s cap", async () => {
     await render(<VillageMap input={input(12)} />);
     const tiles = tileImages();
     expect(tiles.length).toBe(content.groundRasterAt(12, "day").tiles.length);
@@ -249,13 +249,15 @@ describe("VillageMap ground readiness", () => {
     expect(opacity()).toBe(1);
   });
 
-  test("level 12: the last of the fifteen tile images loading shows the map, fading over 450 ms", async () => {
+  test("level 12: the art loaded, the last of the fifteen tile images loading shows the map, fading over 220 ms", async () => {
     await render(<VillageMap input={input(12)} />);
     const tiles = tileImages();
     expect(tiles.length).toBe(15);
+    await load(imageHosts().filter((h) => !tiles.includes(h)));
+    await load(tiles.slice(1));
     await advance(100);
     expect(opacity()).toBe(0);
-    await load(tiles);
+    await load(tiles.slice(0, 1));
     await advance(FADE_MS / 2);
     const mid = opacity() ?? 0;
     expect(mid).toBeGreaterThan(0);

@@ -56,7 +56,7 @@
   "avatars": {
     "shadow": "Schatten",
     "scout": "Späherin",
-    "guardian": "Wächter",
+    "guardian": "Schildwache",
     "archmage": "Erzmagier",
     "elder": "Ältester",
     "archer": "Bogenschütze"
@@ -71,10 +71,10 @@
     "level_subtitle": "Damit deine ersten Einheiten passen. Das kannst du in den Einstellungen ändern.",
     "level_title": "Wo stehst du?",
     "next": "Weiter",
-    "restore_cta": "Meinen Helden wiederherstellen",
-    "restore_title": "Wo ist dein Held?",
-    "presentation_description": "Jede Einheit baut dein Dorf. Beginne dein Abenteuer noch heute.",
-    "presentation_title": "Dein Körper ist\ndeine Festung.",
+    "restore_cta": "Mein Dorf wiederherstellen",
+    "restore_title": "Hast du schon ein Dorf?",
+    "presentation_description": "Hier war nichts. Deine Einheiten legen die Steine.",
+    "presentation_title": "Jedes Dorf beginnt\nmit einem Stein.",
     "skip": "Überspringen",
     "valid": "Ein Name mit Gewicht",
     "village_name_placeholder": "Name deines Dorfs",
@@ -94,9 +94,9 @@
     "sworn_on": "Geschworen am {{date}}",
     "abandon": "Diesen Schwur aufgeben",
     "abandon_title": "Diesen Schwur aufgeben?",
-    "abandon_body": "Sein Fortschritt geht verloren.",
+    "abandon_body": "Der Schwur endet hier. Deine Einheiten bleiben im Tagebuch.",
     "replace_title": "Deinen aktuellen Schwur ersetzen?",
-    "replace_body": "Der laufende Schwur und sein Fortschritt werden aufgegeben.",
+    "replace_body": "Der aktuelle Schwur endet hier. Deine Einheiten bleiben im Tagebuch.",
     "replace_confirm": "Neuen Schwur leisten",
     "save_error": "Der Schwur konnte nicht gespeichert werden",
     "pick_metric": "WAS SCHWÖRST DU?",
@@ -146,7 +146,7 @@
     "language_ai_note": "Diese Sprache wurde von einer KI übersetzt, und bisher hat sie niemand gelesen, der fließend Deutsch spricht. Klingt ein Wort falsch? Sag es mir über „Feedback, eine Idee, ein Bug“ unten auf dieser Seite.",
     "avatar": "AVATAR",
     "village_name": "Name des Dorfs",
-    "crest_animal": "Dein Tier",
+    "crest_animal": "Dein Wächter",
     "village_section": "Dein Dorf",
     "avatar_custom": "Eigenes Foto",
     "tap_change": "Zum Ändern tippen",
@@ -491,7 +491,7 @@
     "editor_boss_lines_idle": "Wenn du triffst",
     "editor_boss_lines_crit": "Bei einem kritischen Treffer",
     "editor_boss_lines_enrage": "In die Enge getrieben",
-    "editor_boss_lines_defeat": "Wenn er fällt",
+    "editor_boss_lines_defeat": "Wenn er nachgibt",
     "editor_boss_lines_hint": "Ein Satz pro Zeile, höchstens 3. Sie kommen zu seinen eigenen hinzu; bei Beginn und Fall spricht der erste.",
     "editor_boss_art_title": "Seine Bilder",
     "editor_boss_art_fresh": "Normal",
@@ -552,18 +552,18 @@
   },
   "boss": {
     "hp": "LP",
-    "enraged": "RASEND!",
-    "defeated": "BESIEGT!",
+    "enraged": "RASEND",
+    "defeated": "BESIEGT",
     "victory_title": "{{boss}} hat nachgegeben",
-    "victory_subtitle": "Die Bestie ist gefallen!",
+    "victory_subtitle": "Er zieht seiner Wege.",
     "fight_intro": "Ein mächtiger Gegner versperrt dir den Weg.",
     "weakness": "Schwäche",
     "resistance": "Resistenz",
     "threat": "Bedrohungsstufe {{rank}} von 4",
-    "final_blow": "Mit deinem letzten Schlag gefällt!",
-    "triumph_subtitle": "Triumph! Er fällt unter deinen Schlägen. +{{xp}} XP",
+    "final_blow": "Dein letzter Schlag saß. Er hat nachgegeben.",
+    "triumph_subtitle": "Triumph. Er hat unter deinen eigenen Schlägen nachgegeben. +{{xp}} XP",
     "matchup_hint": "Auf seine Schwäche: Schaden ×1,5. Auf seine Resistenz: nur die Hälfte.",
-    "triumph_own": "Triumph! Er fällt unter deinen Schlägen.",
+    "triumph_own": "Triumph. Er hat unter deinen eigenen Schlägen nachgegeben.",
     "own_pays_sessions": "Ein selbst geschriebenes Abenteuer bringt nur die XP seiner Einheiten."
   },
   "exercise_editor": {
@@ -689,7 +689,7 @@
     "pain_rule": "Stechender Schmerz? Hör hier auf. Überspringen kostet nichts.",
     "pain_rule_last": "Stechender Schmerz? Hör hier auf.",
     "pain_stop": "Ich höre auf, es tut weh",
-    "pain_stop_line": "Gut, dass du auf dich gehört hast, nichts ist verloren",
+    "pain_stop_line": "Es war richtig, aufzuhören. Was getan ist, bleibt getan.",
     "pain_stop_quit_body": "Abbrechen löscht diese Einheit. Wenn es weh tut, höre lieber auf: Was du geschafft hast, bleibt.",
     "overtime": "BONUSZEIT",
     "pause_accessibility": "Einheit pausieren",
@@ -746,7 +746,7 @@
     "total_time_moving": "davon {{moving}} in Bewegung",
     "total_time_no_signal": "und {{time}} ohne Signal, als nicht gemessene Zeit gezählt",
     "up_next": "Als Nächstes",
-    "victory_title": "Quest geschafft!",
+    "victory_title": "Quest abgeschlossen",
     "village_growth_cta": "Dein Dorf ansehen",
     "xp_overshoot": "davon +{{count}} fürs Übertreffen deiner Ziele",
     "xp_outing_rate": "{{moving}} in Bewegung · gewertet als {{effort}} Anstrengung (draußen zählt eine Minute {{rate}})",
@@ -773,7 +773,7 @@
     "reserve_hint": "Hör mit 1 bis 2 Wiederholungen Reserve auf, nicht beim Muskelversagen.",
     "boss_weak_point": "{{muscle}}, Schwäche. Anderthalbfacher Schaden.",
     "boss_resisted": "{{muscle}}, gepanzert. Nur halber Schaden.",
-    "boss_down": "{{boss}} ist besiegt. Der Rest dieser Einheit gehört dir.",
+    "boss_down": "{{boss}} hat nachgegeben. Der Rest dieser Einheit gehört dir.",
     "hold_check_question": "{{time}} gehalten?",
     "hold_check_keep": "Behalten",
     "hold_check_target": "Ziel eintragen",
@@ -884,8 +884,8 @@
     "tonight_tier_body": "Level {{level}}. Das Dorf bekommt ein neues Gesicht.",
     "tonight_tier_plain": "Das Dorf bekommt ein neues Gesicht.",
     "feast_view_village": "{{name}} ansehen",
-    "feast_reveal_kicker": "{{name}} hat ein Tier",
-    "feast_reveal_kicker_unnamed": "Dein Dorf hat ein Tier",
+    "feast_reveal_kicker": "{{name}} hat einen Wächter",
+    "feast_reveal_kicker_unnamed": "Dein Dorf hat einen Wächter",
     "feast_reveal_t1": "Im Wald regt sich etwas.",
     "feast_reveal_t2_bear": "Ein Bär kommt aus dem Wald.",
     "feast_reveal_t2_ermine": "Ein Hermelin schlüpft aus dem Wald.",
@@ -1036,8 +1036,8 @@
     "lead_nothing_month": "Im {{month}} noch kein Training.",
     "lead_record": "Neuer Rekord {{when}} bei {{movement}}.",
     "lead_rest_lit": "Heute nichts, und nichts verloren: Die Flamme hält bis {{day}}.",
-    "lead_rest_dormant_one": "Heute nichts. Deine Flamme von {{days}} Tag ruht.",
-    "lead_rest_dormant_other": "Heute nichts. Deine Flamme von {{days}} Tagen ruht.",
+    "lead_rest_dormant_one": "Heute nichts. Das Feuer glimmt, deine Flamme von {{days}} Tag bleibt.",
+    "lead_rest_dormant_other": "Heute nichts. Das Feuer glimmt, deine Flamme von {{days}} Tagen bleibt.",
     "lead_rest_out_one": "Heute nichts. {{count}} Einheit in sieben Tagen entzündet die Flamme wieder.",
     "lead_rest_out_other": "Heute nichts. {{count}} Einheiten in sieben Tagen entzünden die Flamme wieder.",
     "lead_veteran_since": "Seit {{month}} ist kein Rekord gefallen.",
@@ -1067,8 +1067,8 @@
     "flame_total_one": "Flammentag insgesamt",
     "flame_total_other": "Flammentage insgesamt",
     "flame_best_now": "Das ist deine beste Flamme.",
-    "flame_dormant": "in Ruhe",
-    "flame_dormant_note": "Jede Einheit oder Tour hält sie in Ruhe.",
+    "flame_dormant": "Glut",
+    "flame_dormant_note": "Jede Einheit oder Tour hält die Glut am Leben.",
     "flame_best_ended_one": "Beste Flamme: {{days}} Tag.",
     "flame_best_ended_other": "Beste Flamme: {{days}} Tage.",
     "flame_since": "Brennt seit dem {{date}}.",
@@ -1275,7 +1275,7 @@
         "description": "Schließ 10 Trainings ab"
       },
       "sessions_25": {
-        "title": "Beharrlich",
+        "title": "Erste Lage",
         "description": "Schließ 25 Trainings ab"
       },
       "sessions_50": {
@@ -1287,7 +1287,7 @@
         "description": "Schließ 100 Trainings ab"
       },
       "sessions_250": {
-        "title": "Champion",
+        "title": "Ringmauer",
         "description": "Schließ 250 Trainings ab"
       },
       "sessions_500": {
@@ -1408,7 +1408,7 @@
     "retry": "Erneut versuchen",
     "go_back": "Zurück",
     "not_now": "Nicht jetzt",
-    "crit": "KRIT!",
+    "crit": "KRIT",
     "on": "An",
     "off": "Aus",
     "list_and": "{{a}} und {{b}}",
@@ -1459,8 +1459,8 @@
     "crest_line_one_t": "{{animal}} wacht seit heute über {{place}}.",
     "crest_line_pair": "{{first}} und {{second}} wachen über {{place}}.",
     "crest_line_pair_t": "{{first}} und {{second}} wachen seit heute über {{place}}.",
-    "crest_line_boar": "{{animal}} wacht über {{place}}: Du mischst {{first}} und {{second}}.",
-    "crest_line_boar_t": "{{animal}} wacht seit heute über {{place}}: Du mischst {{first}} und {{second}}.",
+    "crest_line_boar": "{{animal}} wacht über {{place}}, weil deine Einheiten {{first}} und {{second}} mischen.",
+    "crest_line_boar_t": "{{animal}} wacht seit heute über {{place}}, weil deine Einheiten {{first}} und {{second}} mischen.",
     "crest_bear_young": "ein junger Bär",
     "crest_bear_adult": "ein erwachsener Bär",
     "crest_bear_venerable": "ein ehrwürdiger Bär",
@@ -1497,7 +1497,7 @@
     "crest_why_title_boar": "Warum das Wildschwein?",
     "crest_why_center_boar": "In der Mitte steht dein Wildschwein.",
     "crest_pick_desc_boar": "ein bisschen von allem",
-    "crest_why_intro": "Das Tier ergibt sich aus dem, was du in deinen Einheiten in Bati am häufigsten gemacht hast.",
+    "crest_why_intro": "Dein Wächter ergibt sich aus dem, was du in deinen Einheiten in Bati am häufigsten gemacht hast.",
     "crest_why_bars": "Deine ersten 8 Einheiten",
     "crest_why_flame": "Oben steht deine längste Flamme.",
     "crest_why_rings": "Unten steht ein Ring für jedes Jahr des Dorfes.",
@@ -1505,10 +1505,10 @@
     "crest_why_chosen": "Von dir gewählt. Deine Einheiten sehen anders aus: {{n}} von 8 waren {{part}}, das wäre {{animal}}.",
     "crest_why_chosen_mixed": "Von dir gewählt. Deine Einheiten dagegen verteilen sich: {{list}}.",
     "crest_why_boar": "Deine ersten 8 Einheiten verteilen sich: {{list}}.",
-    "crest_why_pick": "Anderes Tier wählen",
-    "crest_why_reset": "Das Tier deiner Einheiten übernehmen",
-    "crest_pick_title": "Dein Tier",
-    "crest_pick_stage": "Welches du auch wählst, dein Tier ist {{stage}}.",
+    "crest_why_pick": "Anderen Wächter wählen",
+    "crest_why_reset": "Zum Wächter deiner Einheiten zurückkehren",
+    "crest_pick_title": "Dein Wächter",
+    "crest_pick_stage": "Welchen du auch wählst, dein Wächter bleibt auf seiner Stufe: {{stage}}.",
     "crest_pick_auto": "Das Tier deiner Einheiten ({{animal}})",
     "crest_pick_auto_sub": "{{practice}}, {{n}} von 8 Einheiten",
     "crest_count_strength": "Krafttraining",
@@ -1577,7 +1577,7 @@
     "flame_3": "Lohe",
     "flame_4": "Feuersbrunst",
     "flame_5": "Ewig",
-    "detail_tier_driver": "Wächst mit deinem Helden, Level {{level}}",
+    "detail_tier_driver": "Wächst mit dir, Level {{level}}",
     "detail_muscle_driver": "{{volume}} Wdh. {{muscle}}",
     "detail_style_driver": "{{volume}} Wdh. {{style}}",
     "detail_recent_title": "Einheiten, die es wachsen ließen",
@@ -1637,8 +1637,8 @@
     "tier_next_kicker": "Nächste Ausbaustufe des Dorfs",
     "tier_final_kicker": "Ausbaustufe des Dorfs",
     "tier_badge": "Ausbaustufe {{tier}} von {{max}}",
-    "tier_next_line_one": "Das Dorf ändert sein Aussehen bei Heldenlevel {{level}}, noch {{count}} Level.",
-    "tier_next_line_other": "Das Dorf ändert sein Aussehen bei Heldenlevel {{level}}, noch {{count}} Level.",
+    "tier_next_line_one": "Das Dorf ändert sein Aussehen bei deinem Level {{level}}, noch {{count}} Level.",
+    "tier_next_line_other": "Das Dorf ändert sein Aussehen bei deinem Level {{level}}, noch {{count}} Level.",
     "tier_final_line": "Letzte Ausbaustufe mit Level {{level}} erreicht. Das Dorf ändert sein Aussehen nicht mehr.",
     "tier_final_rest": "Die Gebäude darunter wachsen weiter.",
     "reward_kicker": "Das hat deine Quest gebaut",
@@ -1647,7 +1647,7 @@
     "building_rank": "Rang {{level}}",
     "not_built": "Noch nicht gebaut",
     "at_ceiling": "Am Maximum",
-    "next_tier": "Wächst, wenn dein Held Level {{target}} erreicht",
+    "next_tier": "Steigt, wenn du Level {{target}} erreichst",
     "next_prereq": "Wächst, wenn das Gebäude {{building}} Rang {{target}} erreicht",
     "build_prereq": "Erscheint, wenn das Gebäude {{building}} Rang {{target}} erreicht",
     "build_bosses": "Entsteht mit deinem ersten Sieg über einen Boss",
@@ -1662,7 +1662,7 @@
     "feeds_muscle_legs": "Wächst mit deinen Beinen",
     "feeds_style": "Wächst mit jeder {{what}}-Wiederholung",
     "feeds_prereq": "Folgt dem Gebäude {{building}}",
-    "feeds_tier": "Wächst mit deinem Helden",
+    "feeds_tier": "Wächst mit dir",
     "feeds_bosses": "Wächst mit neu besiegten Bossen",
     "feeds_rematches": "Wächst mit deinen Revanchen",
     "feeds_routes": "Wächst mit abgeschlossenen Routen",
@@ -1714,7 +1714,7 @@
     "family_deed": "Heldentaten",
     "family_deed_feeds": "erste Siege, Revanchen, Routen, Wegstunden",
     "family_starter": "Fundament",
-    "family_starter_feeds": "wachsen mit deinem Helden",
+    "family_starter_feeds": "wachsen mit dir",
     "family_unbuilt": "Noch nicht gebaut · {{count}}",
     "family_unbuilt_feeds": "eine Einheit baut eines",
     "family_rest": "Alles andere",
@@ -1761,7 +1761,7 @@
       "Vor Tagesanbruch kam ein Reisender durch und nannte keinen Namen.",
       "Die Schmieden sind heute Morgen still. Das bleibt nicht so.",
       "Reif auf den Dächern. Die Wache wurde wortlos abgelöst.",
-      "Die Laternen an der Straße werden schwächer. Das Dorf wartet.",
+      "Die Laternen an der Straße brennen. Das Dorf ist still.",
       "In der Nacht kam Regen. Die Wege erinnern sich daran.",
       "Ein Hund bellte ins Nichts, zweimal, und besann sich dann.",
       "Die Glocke läutete früh. Niemand hat gesagt, warum.",
@@ -1878,13 +1878,13 @@
     "saveHint": "Wohin du willst",
     "auto": "Automatische Sicherung",
     "autoOff": "Aus",
-    "protectTitle": "Schütze deinen Helden",
-    "protectBody": "Dein Held lebt auf diesem Handy. Schalte die automatische Sicherung ein.",
-    "protectHeavyTitle": "Dein Held wird schwer",
+    "protectTitle": "Schütze dein Dorf",
+    "protectBody": "Dein Dorf lebt auf diesem Handy. Schalte die automatische Sicherung ein.",
+    "protectHeavyTitle": "Dein Dorf wird schwer",
     "protectHeavyBody": "Die Google-Sicherung hört bei 25 MB auf. Wähle eine eigene Sicherung.",
     "protectNoLockTitle": "Android sichert Bati nicht",
     "protectNoLockBody": "Dein Handy hat keine Displaysperre. Schalte die automatische Sicherung ein.",
-    "heroSize": "Dein Held: {{total}} MB, davon Fotos {{photos}} MB",
+    "heroSize": "Dein Dorf: {{total}} MB, davon Fotos {{photos}} MB",
     "lastBackupToday": "Letzte Sicherung: heute",
     "lastBackupDays_one": "Letzte Sicherung vor {{count}} Tag",
     "lastBackupDays_other": "Letzte Sicherung vor {{count}} Tagen",
@@ -1909,7 +1909,7 @@
     "restoreFailedTitle": "Wiederherstellung abgebrochen",
     "phase": {
       "restoring": "Deine Daten werden eingespielt. Schließ Bati nicht.",
-      "restartRequired": "Fertig, dein Held kommt… Falls Bati nicht von selbst zurückkommt, schließ es und öffne es erneut.",
+      "restartRequired": "Fertig. Dein Dorf öffnet sich… Falls Bati nicht von selbst zurückkommt, schließ es und öffne es erneut.",
       "failed": "Nichts wurde ersetzt, deine Daten sind unberührt. Schließ Bati, öffne es erneut und probier dann eine andere Datei."
     },
     "rejected": {
@@ -1966,17 +1966,17 @@
     "smith": {
       "rest": [
         "Auch Eisen kühlt zwischen zwei Schlägen ab. Darüber hat sich noch nie jemand beschwert.",
-        "Du atmest schwer. Gutes Zeichen.",
-        "Ich habe schon Ambosse gesehen, die eher schlappgemacht haben als du.",
+        "Du kommst zu Atem. Gut. Der nächste Satz wird sauberer.",
+        "Keine Eile. Der Amboss läuft auch nicht weg.",
         "Nichts wird mit einem Schlag geschmiedet.",
-        "Lass dir Zeit. Die Arbeit läuft dir nicht davon.",
-        "Ein Arm, der zittert, ist ein Arm, der gearbeitet hat.",
-        "Ich setz mich zwischen zwei Stücken hin. Keiner hat je ein Wort darüber verloren.",
+        "Lass dir Zeit. Hastig arbeite ich nie gut.",
+        "Ich lege den Hammer weg und hole auch Luft.",
+        "Auch ich lege zwischen zwei Hufeisen den Hammer ab. Atme.",
         "Das Schwerste an diesem Handwerk ist, im richtigen Moment aufzuhören.",
         "Mach weiter, wann du willst. Ich hab's nicht eilig.",
         "Dreißig Jahre auf Metall geschlagen. Ich habe gelernt, eine Pause zu achten.",
-        "Was du gerade getan hast, sieht man zuerst an den Händen.",
-        "Atme. Der Rest kommt, oder eben nicht. Wir werden sehen.",
+        "Schmiede in Ruhe. Der Lehrling schläft auf dem Blasebalg.",
+        "Atme, das Eisen kann warten.",
         "Ich lege den Hammer auch weg. Wir fangen zusammen wieder an.",
         "Noch ein Satz, und ein guter."
       ],
@@ -1985,17 +1985,17 @@
       ],
       "menu_visit": [
         "Du schaust. Das ist auch eine Art Arbeit, wenn man großzügig ist.",
-        "Wähle schlecht, und du fängst von vorn an. Ich fange ständig von vorn an.",
-        "Diese Tabellen hab ich nie verstanden. Ich beurteile Dinge, indem ich draufhaue.",
+        "Passt dir eine Quest nicht, nimm eine andere. Ich wechsle ständig den Hammer.",
+        "Zu viele zur Auswahl? Nimm die erste. Eine Quest beurteilt man beim Machen.",
         "Ich entscheide mit dem Hammer. Du darfst vorher nachdenken. Das ist Luxus.",
         "Schau dir alles an, nimm eins. So verzettelst du dich nicht.",
         "Das Eisen kühlt ab, während du wählst.",
         "Du kannst eine Weile da stehen. Die Schmiede wartet. Sie wartet immer.",
-        "Ich hab sechs Hämmer. Ich greif immer zum selben.",
+        "Gefällt dir eine Quest? Mach sie so oft, wie du willst.",
         "Ich hab Leute eine Stunde lang wählen sehen. Die haben nie etwas geschmiedet.",
-        "Du wählst das Stück. Die Hitze ist mein Problem.",
+        "Die Quest wählst du. Die Schmiede heiß zu halten ist meine Sache.",
         "Nichts davon ist dringend.",
-        "Du weißt längst, was du nimmst. Du schaust nur, um dich zu beruhigen.",
+        "Du weißt schon, welche du willst. Du suchst nur Bestätigung.",
         "Lass dir Zeit mit der Wahl. Ich bringe die Schmiede auf Temperatur.",
         "Auch eine kurze Quest zählt. Ein Nagel ist schon Schmiedearbeit.",
         "Such dir eine Quest aus. Braucht sie Ausrüstung, hat meine Schmiede sie schon bereit."
@@ -2008,28 +2008,28 @@
         "Ich habe viel über Geduld gelesen. Geduldig hat mich nichts davon gemacht.",
         "Was schnell gebaut ist, zerfällt schnell, was lästig ist und schon immer so war.",
         "Du bist zwischen zwei Dingen, und das ist ein durchaus ehrenwerter Ort.",
-        "Sternenlicht braucht Jahrhunderte, um anzukommen. Es scheint keine Eile zu haben.",
+        "Atme, solange du brauchst, dein nächster Satz läuft nicht weg.",
         "Man fragt mich nach dem Geheimnis. Das Geheimnis ist wiederzukommen.",
-        "Ein ruhiger Moment hat noch niemandem etwas genommen.",
+        "Eine Pause nimmt nichts von dem weg, was du gerade getan hast, wie lang sie auch dauert.",
         "In den Pausen gibt es nichts zu beweisen, nur zu atmen.",
         "Vierzig Jahre Notizen. Fortschritt misst man in Monaten, nie in Tagen.",
-        "Die Welt versteht sich aufs Warten.",
+        "Nimm dir Zeit, der nächste Satz beginnt erst, wenn du es entscheidest.",
         "Ungeduld ist ein ausgezeichneter Antrieb und ein sehr schlechter Wegweiser.",
         "Der Himmel ist klar, also nutze ich deine Pause, um noch einen Stern zu finden.",
         "Ich nutze deine Pause, um mein Teleskop zu putzen. Wir machen weiter, wann du willst."
       ],
       "comeback": [
-        "Da bist du ja. Das Dorf hat sich nicht bewegt, und es musste auch nicht.",
-        "Die Tür war nicht verschlossen. Das ist sie nie, darum geht es ja.",
-        "Wir machen da weiter, wo wir aufgehört haben, und nichts muss ausradiert werden.",
-        "Die Zeit vergeht für alle, auch für die, die trainieren.",
-        "Nichts, was du gebaut hast, ist zerfallen; solche Dinge sind geduldig.",
-        "Willkommen. Mehr habe ich nicht zu sagen, und das ist schon viel.",
-        "Lass dir Zeit. Das Dorf hat seine eigenen Stunden.",
-        "Was du weißt, weißt du noch. Der Körper schmollt länger; er beruhigt sich wieder."
+        "Heute Abend habe ich deine Einheit beobachtet statt den Himmel, und bin ihr bis zum Ende gefolgt.",
+        "Während du deine Einheit gemacht hast, habe ich einen neuen Stern gefunden, und ich glaube, ich nenne ihn nach deinem Dorf.",
+        "Einheit geschafft, und jede Einheit wie diese lässt das Dorf ein Stück weiter wachsen.",
+        "Ich habe den Rauch des Lagerfeuers höher steigen sehen, als du fertig warst. Das Dorf hat deine Einheit gefeiert, glaube ich.",
+        "Solange jemand einen Stein legt, wächst das Dorf, und heute Abend hat jemand einen gelegt.",
+        "Einheit geschafft, und gut geschafft. Ich schreibe es gleich in mein Notizbuch.",
+        "Große Dinge geschehen angeblich langsam, was mir bei meinem Tempo gut passt.",
+        "Die Mauer hat einen Stein mehr. Ich habe es notiert, zwischen zwei Sternen."
       ],
       "guide_home": [
-        "Hier schlägt dir die App das Nächste vor. Du kannst immer etwas anderes wählen, denn es ist ein Rat, kein Befehl."
+        "Hier wird dir das Nächste vorgeschlagen. Willst du lieber etwas anderes tun, wählst du es selbst."
       ],
       "menu_visit": [
         "Schauen, bevor man wählt, ist schon ein bisschen Wählen.",
@@ -2054,52 +2054,52 @@
         "Trink. Sonst bereust du es in einer Stunde.",
         "Der Atem kommt vor den Beinen zurück. Immer in dieser Reihenfolge. Keine Sorge.",
         "Ich habe Mittel gegen vieles. Gegen Ungeduld habe ich keins gefunden.",
-        "Der Körper repariert sich, während du nichts tust. Ungerecht verteilt, ich weiß.",
+        "Ruh dich in Ruhe aus: Beim Ausruhen repariert sich der Körper.",
         "Setz dich, wenn du willst. Die Leute halten das für Schummeln. Sie irren sich.",
         "Ein stechender Schmerz ist keine Anstrengung. Hör auf, ich bin morgen noch da.",
-        "Ich habe viel Stärkere fallen sehen, weil sie nicht wussten, wann Schluss ist.",
+        "Hör auf, wann du willst. Sogar die Ziege macht Pausen, und die ist stur.",
         "Schlaf tut deinen Muskeln besser als alles, was ich in Fläschchen habe.",
-        "Du schwitzt. Der Körper tut seine Arbeit.",
+        "Geh in den Schatten, wenn du magst, unter die alte Eiche im Hain.",
         "Atme durch die Nase. Reine Rohrleitung, sonst nichts.",
-        "Noch nie hat mir jemand für einen Rat zur Ruhe gedankt. Wiederkommen tun sie alle.",
-        "Was du da spürst, hat einen Namen, und ich kenne ihn.",
+        "Niemand dankt mir, wenn ich sage, sie sollen sich ausruhen, und am Ende tun es alle.",
+        "Lass die Hände einen Moment hängen. Eine Pause wirkt besser, wenn du loslässt.",
         "Setz dich, wenn du magst, aber links, die rechte Bank kippt.",
         "Trink einen Schluck. Der nächste Satz kann warten."
       ],
       "village_visit": [
         "Mein Garten hat sich verdoppelt. Ich beschwere mich nicht, aber ich jäte doppelt so viel.",
-        "Jetzt ist Platz für einen Trockenschuppen.",
-        "In einem gut gebauten Dorf wird man seltener krank, und das lässt sich nachprüfen.",
+        "Sieh dir die leere Ecke an. Dort pflanze ich Kräuter, sobald das Dorf wächst.",
+        "Pflück die Minze am Hang nicht, ich habe sie heute früh gezählt, und heute Abend wieder.",
         "Jede zusätzliche Mauer ist ein Luftzug weniger. Das zählt, im Winter.",
         "Ich erkenne jedes Dach an seinem Rauch. Ein nutzloses Talent, ich weiß.",
-        "Jemand wollte ein Mittel gegen Stolz. Ich habe keins. Umso besser.",
-        "Dieses Dorf atmet besser als früher. Normalerweise wähle ich meine Worte.",
-        "Hier wächst jetzt, was früher nicht wuchs.",
+        "Nimm dir einen Moment und sieh dir dein Dorf an. Du hast es gebaut, Einheit für Einheit.",
+        "Sieh dir die Schornsteine an: Jedes Haus hat sein Feuer, der Winter wird milder.",
+        "Schau die Wege entlang. Dort wachsen jetzt Blumen, weil das Dorf größer ist.",
         "Schau es an, ohne etwas verbessern zu wollen. Auch das ist eine Übung.",
         "Die Kinder haben jetzt Platz zum Rennen. Das ist alle meine Salben wert.",
-        "Ich habe Dörfer verschwinden sehen. Dieses hier wird bleiben.",
+        "Zähl ruhig die Dächer. Es sind mehr als am Anfang.",
         "Bleib eine Weile. Das heilt so gut wie alles in meinen Fläschchen.",
         "Fass den blauen Topf nicht an. Ich habe ihn beschriftet, aber noch nicht verstanden.",
         "Pass auf, wo du hintrittst: Jedes Kraut am Hang hat einen Namen, manche sind empfindlich.",
         "Nimm einen Tee, es ist der gleiche wie immer, ich mache nur den einen."
       ],
       "guide_journal": [
-        "An einem Ruhetag lohnt sich der Blick hierher. Erholung zeigt sich in den Zahlen lange vor dem Spiegel."
+        "Öffne es an Ruhetagen: Jede Einheit steht hier, und du siehst auf einen Blick alles, was du getan hast."
       ]
     },
     "minstrel": {
       "rest": [
-        "Halt still! Ich suche einen Reim. Das ist schwerer als das, was du gerade gemacht hast.",
-        "Im Lied dauert diese Pause drei Sekunden und ist äußerst heldenhaft.",
-        "Ich füge eine Strophe hinzu. Zwei, na gut. Darin klingst du viel ruhiger als jetzt.",
-        "In den Liedern halten Helden nie an. Weißt du, wie das endet?",
-        "Den Titel hab ich schon!",
-        "Willst du die Version, in der du keuchst, oder die, in der du nicht keuchst?",
-        "Niemand besingt die Pausen. Niemand! Pass auf, was ich daraus mache.",
+        "Beweg dich nicht. Ein Reim auf „Orange“… Nein. Keiner hat einen.",
+        "Im Lied über deine Einheit wird diese Pause ein langer, sanfter Ton.",
+        "Ich füge eine Strophe hinzu. Zwei, na los. Hält mich keiner auf?",
+        "Ruh dich aus, ich spiele dir ein Liedchen, während du zu Atem kommst.",
+        "Mein Lied über deine Einheit kommt voran, die erste Strophe steht schon.",
+        "Willst du die langsame Version oder die sehr langsame? Ich habe beide.",
+        "Niemand besingt die Pausen. Niemand. Pass auf, was ich daraus mache.",
         "Ich schreibe alles auf. Eines Tages singt man das in Tavernen, die du nie sehen wirst.",
         "Die Menge in meinem Kopf rastet völlig aus. Du kannst sie nicht hören.",
-        "Mach weiter, wann du willst! Ich werde pro Strophe bezahlt.",
-        "Ich brauche ein Wort für das Geräusch, das du machst. „Stöhnen“? Nein. „Keuchen“? Zu lahm.",
+        "Mach weiter, wann du willst. Ich werde pro Strophe bezahlt.",
+        "Eine Pause? Perfekt, ich stimme derweil meine Laute.",
         "Das ist die Stelle, an der das Publikum denkt, es sei vorbei. Es irrt sich.",
         "Ich summe, während du wartest. Mach weiter, wann du willst, ich halte den Takt.",
         "Strophe drei. Oder vier? Beim Stimmen der Laute habe ich den Überblick verloren.",
@@ -2111,7 +2111,7 @@
         "Ich habe Hauptstädte gesehen, in denen weniger los war als in diesem Fleckchen Matsch.",
         "Dieser Platz braucht einen Namen. Ich mache Vorschläge. Keiner hört zu.",
         "Jedes Haus hat eine Geschichte. Die Hälfte ist erfunden. Der Rest ist wahr, versprochen.",
-        "Reisende fragen, wer das alles gebaut hat. Rate mal, wer antwortet!",
+        "Reisende fragen, wer das alles gebaut hat. Rate, wer antwortet.",
         "Eines Tages wird man anderswo von diesem Ort singen. Darum kümmere ich mich persönlich.",
         "Schau dir die Dächer an. Nein, richtig. Da. Das war der Rat.",
         "Licht in Fenstern, die früher dunkel waren.",
@@ -2124,20 +2124,20 @@
         "Neue Strophe: Die Ziege steht auf der Mauer, und die Wache bekommt sie nicht herunter."
       ],
       "comeback": [
-        "Da bist du ja! Ich habe das Lied warm gehalten. Es ist etwas zerknittert.",
-        "Jemand ist heimgekommen! Keiner hört mir zu, aber ich sag's trotzdem.",
-        "Ich habe die Geschichte ohne dich weitererzählt. Ich will dich nicht anlügen. Sie war deutlich schlechter.",
-        "Der Held kehrt im nächsten Kapitel zurück!",
-        "Gutes Timing, mir ging der Stoff aus.",
-        "Leute haben nach dir gefragt. Ich habe mir was ausgedacht, wie immer.",
-        "Das Dorf ist genau so, wie du es verlassen hast, und darum geht es ja.",
-        "Das kommt hierhin, in den Refrain. So. Das passt wunderbar."
+        "Eine Einheit? Eine Einheit. Dafür habe ich eine Strophe, warte… da.",
+        "Das Feuer knistert. Ich nehme das als Applaus.",
+        "Hörst du das? Das ganze Dorf singt. Na ja, größtenteils ich, aber sehr laut.",
+        "Liedtitel: „Der Stein von heute“. Den Rest finde ich noch.",
+        "Ein Scheit im Feuer, und ich konnte das Publikum nicht mal vorwarnen. Das Publikum ist das Huhn.",
+        "Deine Einheit ist geschafft, also singe ich, und laut, denn das Dorf liebt ein bisschen Lärm.",
+        "Einheit geschafft? Dafür habe ich genau ein Lied, und heute Abend singe ich es ganz.",
+        "Ich bin zur Taverne gerannt, um deine Einheit anzukündigen. Sie hoben schon die Krüge."
       ]
     },
     "farmer": {
       "rest": [
-        "Ich habe den ganzen Morgen Säcke geschleppt, also setzen wir uns, und keiner stirbt daran.",
-        "Ein Feld, das nie ruht, gibt im nächsten Jahr weniger, und du bist ein Feld.",
+        "Ich habe den ganzen Morgen Säcke geschleppt, also setzen wir uns, die Mühle kann warten.",
+        "Das untere Feld schläft dieses Jahr, also lasse ich es, es sieht zufrieden aus.",
         "Die Arbeit ist in zwei Minuten immer noch da. So treu ist sie.",
         "Man erntet nicht, indem man fester sät. Dafür habe ich zehn Jahre gebraucht.",
         "Wie oft machst du das? Egal. Wichtig ist, dass du wiederkommst.",
@@ -2147,7 +2147,7 @@
         "Ich habe ganze Jahreszeiten vergehen sehen, und keine ließ etwas schneller wachsen.",
         "Niemand sieht dir zu. Genau dann zählt es.",
         "Es wird schlechtere Tage geben, und sie zählen genauso.",
-        "Ein Körper ist dumm und fleißig, also gewöhnt er sich an alles, was du wiederholst.",
+        "Die Henne sitzt seit Dienstag auf einem Kiesel, also lassen wir sie.",
         "Der Hund hat meinen Platz auf der Bank genommen, also setze ich mich auf den Boden.",
         "Das Kalb hat das Törchen gefressen, und wir bauen eben ein neues, mehr nicht.",
         "Der Regen kommt und das Heu ist drin, also setzen wir uns."
@@ -2155,13 +2155,13 @@
       "village_visit": [
         "All das ist gewachsen, während du trainiert hast, und keiner musste danebenstehen.",
         "Das Dorf wächst langsam, und ein anderes Tempo kenne ich nicht.",
-        "Jedes Brett hier ist verdient, und ich weiß, aus welchem Winter jedes stammt.",
+        "Von meinem Feld sehe ich das ganze Dorf, und es wird jede Saison größer.",
         "Es gibt mehr Dächer als früher. Welche, keine Ahnung.",
         "Wir flicken, bauen neu, fangen wieder an. So lebt ein Dorf.",
         "Ich komme jeden Morgen vorbei, und es verändert sich, ohne dass es jemand sieht.",
-        "Das Holz kommt von hier. Der Rest auch, wenn man weit genug zurückgeht.",
+        "Das Holz ist aus dem Wald nebenan. Der Stein aus dem Steinbruch, alles von hier.",
         "Was hier steht, wurde langsam gebaut, und zweimal, wenn es sein musste.",
-        "Du schaust auf deine eigene Arbeit wie ein Bauer im November auf seine Scheune.",
+        "Nimm dir einen Moment und sieh dir dein Dorf an, du hast es wachsen lassen.",
         "Ein Dorf wird nie fertig, und das finde ich ziemlich beruhigend.",
         "Die Fundamente sieht man nicht mehr. Sie tragen trotzdem den Rest.",
         "Nichts hier kam auf einmal. Gar nichts.",
@@ -2176,29 +2176,29 @@
     },
     "champion": {
       "boss_defeated": [
-        "Es ist vorbei. Setz dich, bevor deine Beine das merken.",
-        "Größeres ist schon gefallen. Nicht viel.",
-        "Bis zum Ende gut geschlagen. Dort wird es entschieden.",
+        "Boss weg. Ein Sieg fürs Dorf.",
+        "Nachgegeben. Und das mit Stil.",
+        "Starker Abschluss. Nichts zu verbessern.",
         "Der Nächste wird von dir gehört haben.",
         "Du hast durchgehalten. Seltener als Kraft.",
-        "Das passiert nie zweimal gleich. Schau es dir einen Moment an.",
+        "Das gibt es nur einmal. Genieß es kurz.",
         "Bleib einen Moment stehen, das Dorf sieht gern, wer zurückkommt.",
         "Sauber. Nicht elegant, aber sauber. Eleganz kommt später."
       ]
     },
     "watcher": {
       "boss_defeated": [
-        "Es liegt am Boden. Egal, was es war.",
+        "Boss weg. Die Straße ist frei.",
         "Vor Wochen am Grat gesichtet. Auf den Ausgang hätte ich nicht gewettet.",
         "Oststraße: ruhig. Dank dir.",
         "Vom Turm aus sieht man, was kommt. Heute Nacht: nichts.",
-        "Ich habe die Wache wegtreten lassen. Sie kann schlafen. Das kommt nicht oft vor.",
+        "Turm: nichts zu melden. Die Wache hat endlich den Helm abgenommen.",
         "Bericht abgelegt, genau so geschrieben, wie es passiert ist.",
-        "Von dem kommt eigentlich keiner zurück. So gesehen hast du geschummelt.",
+        "Von meinem Turm aus habe ich den Boss ziehen sehen, bis er außer Sicht war.",
         "Bis zum Morgen gibt es eine Geschichte, in den meisten Einzelheiten falsch."
       ],
       "guide_adventures": [
-        "Abenteuer reihen Quests aneinander und enden mit einem Boss. Du kannst zwischen zweien aufhören. Er wartet."
+        "Abenteuer reihen Quests aneinander und enden mit einem Boss. Zwischen den Quests kannst du aufhören. Der Boss wartet."
       ],
       "menu_visit": [
         "Ich beobachte die Straße, du deine Möglichkeiten. Jeder auf seinem Posten.",
@@ -2207,9 +2207,9 @@
         "Du kannst eine Entscheidung zurücknehmen. Das ist kein Friedensvertrag.",
         "Nichts im Anmarsch. Nutz es.",
         "Lieber sehe ich dich langsam wählen als in die falsche Richtung rennen.",
-        "Was unmöglich war, ist es nicht mehr. So etwas schreibe ich auf.",
+        "Die Mauern höher als am Anfang, mehr Dächer als vorher. Ich schreibe so etwas auf.",
         "Von hier oben sieht man besser als von da unten.",
-        "Gute Erkundung ist zwei gesparte Stunden Fußmarsch wert.",
+        "Questliste: Lies sie gut, bevor du aufbrichst, das erspart Umwege.",
         "Du bereitest dich vor. Man sieht es nicht sofort, aber hinterher schon.",
         "Ich notiere, was vorbeikommt. Du notierst, was dich reizt. Eigentlich dasselbe Handwerk.",
         "In einer Liste gibt es nichts zu fürchten. Ich prüfe das. Das ist mein Job.",
@@ -2221,22 +2221,22 @@
       "first_outing": [
         "Zum ersten Mal hat sich das Tor für etwas anderes als Handel geöffnet. Notiert, und zwar gut sichtbar.",
         "Vom Turm aus gesehen: eine Gestalt geht hinaus, dieselbe kommt zurück. Die Straße zählt ab heute.",
-        "Alles vor heute geschah innerhalb der Mauern, und heute nicht.",
-        "Neuer Eintrag im Wachbuch. Eine Straße, wo die Karte früher nichts zeigte.",
+        "Erste Tour im Freien: Bis jetzt spielte sich alles innerhalb der Dorfmauern ab.",
+        "Neuer Eintrag im Register: eine Straße, wo die Karte leer war.",
         "Die Torwache hat gefragt, wer das war. Ich hab's ihr gesagt. Sie wird sich dran gewöhnen.",
-        "Hinaus aus den Mauern, auf eigenen Beinen, und zurück. So wird die erste Wegstunde jeder Straße gezeichnet.",
-        "Bericht: Das Land hinter dem Tor ist jetzt ein Ort, an dem du gestanden hast. Heute Morgen war es ein Gerücht.",
+        "Deine erste Tour über das Dorf hinaus, und da bist du wieder. Gut gemacht.",
+        "Bericht: Auf dem Weg hinter dem Tor sind deine Spuren. Heute Morgen waren es nur die der Ziegen.",
         "Ich halte auf der Straße Ausschau nach dem, was hereinkommt. Heute Nacht nach jemandem, der hinausging. Andere Arbeit."
       ],
       "high_road": [
-        "Die Straße wurde um ein Stück verlängert, jedes Mal in denselben Stiefeln, und ich habe nachgesehen.",
-        "Meilenstein gesetzt. Für einen Weg, den keiner geht, tun die Steinmetze das nicht.",
-        "Von hier oben wirkt die Straße länger als letzten Monat, und nichts als Wegstunden hat sie wachsen lassen.",
+        "Deine Hohe Straße, die Straße aus all deinen Touren, ist gerade einen Rang gestiegen.",
+        "Ein weiterer Rang auf der Hohen Straße. Jede Tour macht diese Straße länger.",
+        "Von hier oben: Die Straße ist länger als letzten Monat, und deine Touren haben sie gedehnt.",
         "Die Händler nutzen das neue Stück schon. Sie denken, es war immer da. Lass sie.",
-        "Nachtrag zur Karte: Die Hohe Straße reicht weiter. Abgelegt unter gegangenen Wegstunden, nicht unter Wundern.",
-        "Längere Straße, weitere Sicht. Der Turm hat sich nicht bewegt; was er sehen kann, schon.",
+        "Karte aktualisiert: Die Hohe Straße reicht weiter, ich habe sie gerade neu gezeichnet.",
+        "Längere Straße. Ich kann ihr weiter folgen als vorher, bis zum neuen Meilenstein.",
         "Eine Straße wächst mit jedem Schritt darauf, und auf dieser gab es viele. Frag den Schlamm an deinen Stiefeln.",
-        "Ein weiteres Stück der Hohen Straße liegt, und ich weiß genau, wessen Wegstunden es bezahlt haben."
+        "Neuer Rang für die Hohe Straße: Jede deiner Touren hat ein paar Schritte hinzugefügt."
       ],
       "longest_outing": [
         "So weit wie nie. Hinter dem Grat habe ich dich verloren und musste der Straße vertrauen.",
@@ -2244,9 +2244,9 @@
         "Eine ganze Weile außer Sichtweite des Turms, das ist neu. Das gefällt mir nicht. Notiert habe ich es trotzdem.",
         "Weiter als jede Tour zuvor, und zurück in deinem eigenen Tempo, ohne dass jemand nach dir suchen musste.",
         "Neue Marke für die längste Straße. Die alte steht noch im Wachbuch, sauber durchgestrichen.",
-        "Das liegt hinter dem letzten Meilenstein, den ich benennen kann. Ab hier füllst du die Karte.",
-        "Längste Strecke, eingetragen, und was jenseits des alten Wendepunkts lag, hast du jetzt gesehen.",
-        "So weit warst du noch nie, nach meiner Zählung und nach der der Straße. Zwei Bücher, eine Zeile."
+        "Deine längste Tour bisher. Von meinem Turm aus konnte ich dich nicht mal mehr sehen.",
+        "Weiteste Strecke bisher, eingetragen. Ich brauche eine größere Karte.",
+        "Das war dein weitester Weg. Ich habe ihn ins Register geschrieben, ganz oben auf der Seite."
       ]
     }
   },
@@ -2345,7 +2345,7 @@
     "rowStopped": "Gestoppt",
     "card": {
       "lostTitle": "Die Synchronisierung hat aufgehört",
-      "lostBody": "Dieses Gerät synchronisiert nicht mehr mit {{server}}, und du hast die Synchronisierung nicht ausgeschaltet. Dein Held ist noch da; verbinde dich neu, damit deine Geräte gleich bleiben.",
+      "lostBody": "Dieses Gerät synchronisiert nicht mehr mit {{server}}, und du hast die Synchronisierung nicht ausgeschaltet. Dein Dorf ist noch da. Verbinde dich neu, damit deine Geräte gleich bleiben.",
       "reconnect": "Neu verbinden",
       "forget": "Vergessen",
       "waitingTitle": "Dein anderes Gerät braucht sein Passwort",
@@ -2404,8 +2404,8 @@
     "secretForgot": "Vergessen? Auf deinem anderen Gerät: Einstellungen, Sicherungspasswort. Ist dort ein Fingerabdruck eingerichtet, können die 12 Wörter dort erneut angezeigt werden.",
     "useThisPassword": "Dieses Passwort verwenden",
     "pick": {
-      "whereIsIt": "Wo bewahrt Bati deinen Helden auf deinem anderen Gerät auf?",
-      "whereToKeep": "Wo willst du deinen Helden aufbewahren?",
+      "whereIsIt": "Wo bewahrt Bati dein Dorf auf deinem anderen Gerät auf?",
+      "whereToKeep": "Wo möchtest du dein Dorf aufbewahren?",
       "yourCloud": "deine Cloud",
       "back": "Ein anderer Dienst",
       "doorNextcloud": "Nextcloud",
@@ -2419,19 +2419,19 @@
     },
     "handoff": {
       "intro": "Bati kann diese Clouds noch nicht direkt erreichen. Zwei Wege funktionieren heute.",
-      "onceTitle": "Deinen Helden einmal umziehen",
-      "onceOnboarding": "Auf deinem anderen Gerät: Einstellungen, Datei speichern, und bring die Datei zu diesem (Quick Share, E-Mail, {{service}}). Dann hier: „Meinen Helden wiederherstellen“ antippen, dann „In einer Datei“, und dein Bati-Passwort eingeben.",
+      "onceTitle": "Dein Dorf einmal umziehen",
+      "onceOnboarding": "Auf deinem anderen Gerät: Einstellungen, Datei speichern, und bring die Datei zu diesem (Quick Share, E-Mail, {{service}}). Dann hier: „Mein Dorf wiederherstellen“ antippen, dann „In einer Datei“, und dein Bati-Passwort eingeben.",
       "onceSettings": "Auf deinem anderen Gerät: Einstellungen, Datei speichern, und bring die Datei zu diesem (Quick Share, E-Mail, {{service}}). Dann hier: Einstellungen, Sicherung wiederherstellen.",
       "stepTitle": "Deine Geräte gleich halten",
       "step": "Installiere Round Sync (F-Droid oder Play), füge dort {{service}} hinzu und stelle den Speicher per WebDAV bereit. Bati synchronisiert dann darüber, auf diesem Telefon.",
       "roundSyncCta": "Mit Round Sync einrichten"
     },
     "found": {
-      "title": "Dein Held, gefunden",
+      "title": "Dein Dorf, gefunden",
       "body_one": "{{village}}: {{count}} Einheit, zuletzt trainiert {{when}}. Auf dieses Gerät holen?",
       "body_other": "{{village}}: {{count}} Einheiten, zuletzt trainiert {{when}}. Auf dieses Gerät holen?",
-      "unnamed": "Ein Held",
-      "mine": "Das ist mein Held",
+      "unnamed": "Ein Dorf",
+      "mine": "Das ist mein Dorf",
       "notMine": "Nicht meiner"
     },
     "folder": {
@@ -2549,7 +2549,7 @@
     },
     "boss": {
       "0": "{{boss}} wankt. Nur noch {{hp}} LP.",
-      "1": "{{boss}} wartet. {{hp}} LP zu holen."
+      "1": "{{boss}}: noch {{hp}} LP zu holen."
     },
     "oath_exercise": {
       "0": "Zu deinem Schwur: Stufe {{n}} von {{total}}. {{quest}} wartet.",
@@ -2561,11 +2561,11 @@
     },
     "weak_muscles": {
       "0": "{{quest}} wartet. Heute dran: {{muscles}}.",
-      "1": "Dein Tag. {{quest}} holt nach, was hinterherhängt: {{muscles}}."
+      "1": "Dein Tag. {{quest}} trainiert: {{muscles}}."
     },
     "stale_quest": {
-      "0": "{{quest}} wartet schon eine Weile. Dein Tag.",
-      "1": "Nimm {{quest}} wieder auf, es ist eine Weile her."
+      "0": "{{quest}}, wann du magst.",
+      "1": "Dein Tag. {{quest}}, wenn du Lust hast."
     },
     "first_day": {
       "0": "Dein Tag. {{quest}}, etwa {{duration}}. Das erste Gebäude wartet.",
@@ -2762,7 +2762,7 @@
     "rowAskAgain": "Passwort nötig",
     "unlock": {
       "title": "Dein Passwort wieder eingeben",
-      "body": "Die Verschlüsselung war für deinen Helden eingeschaltet, aber dieses Telefon hat den Schlüssel nicht. Dein Held ist auf diesem Telefon sicher.",
+      "body": "Die Verschlüsselung war für dein Dorf eingeschaltet, aber dieses Telefon hat den Schlüssel nicht. Dein Dorf ist auf diesem Telefon sicher.",
       "haveCta": "Ich habe schon ein Passwort",
       "newCta": "Neues Passwort erstellen",
       "sourceBody": "Wo soll Bati nach etwas suchen, das mit deinem Passwort verschlossen ist?",
@@ -2810,7 +2810,7 @@
     "verifyBack": "Meine Wörter noch einmal ansehen",
     "doneTitle": "Notiert!",
     "doneWarnTitle": "Ohne dein Passwort oder deine 12 Wörter öffnet sich anderswo nichts",
-    "doneWarnBody": "Dieses Handy behält den Schlüssel, aber auf einem neuen Handy kann niemand deinen Helden ohne eines von beiden zurückholen. Auch wir nicht.",
+    "doneWarnBody": "Dieses Handy behält den Schlüssel, aber auf einem neuen Handy kann niemand dein Dorf ohne eines von beiden zurückholen. Auch wir nicht.",
     "doneRemind": "Erinnere mich ab und zu daran",
     "doneNoRemind": "Nein danke",
     "doneHow": "So funktioniert die Verschlüsselung",
@@ -2846,7 +2846,7 @@
     "checkBody": "Tippe dein Sicherungspasswort, um zu prüfen, dass du es noch weißt.",
     "checkCta": "Prüfen",
     "checkRight": "Gut gemacht, das ist das richtige.",
-    "checkWrong": "Nicht ganz. Dein Held ist hier sicher: versuche es noch einmal oder wähle ein neues.",
+    "checkWrong": "Nicht ganz. Dein Dorf ist hier sicher: versuche es noch einmal oder wähle ein neues.",
     "checkForgot": "Ich erinnere mich nicht mehr",
     "checkLater": "Später",
     "checkClose": "Schließen",
@@ -2865,9 +2865,9 @@
     "manageHold": "Deine Sicherungen sind durch dein Passwort geschützt. In ein paar Tagen wird dir hier ein stärkerer Schutz angeboten."
   },
   "shelter": {
-    "row": "Mein Held in Sicherheit",
+    "row": "Mein Dorf in Sicherheit",
     "choose": "Nicht gewählt",
-    "title": "Wo soll dein Held bleiben?",
+    "title": "Wo soll dein Dorf bleiben?",
     "doorPhone": "Auf diesem Telefon",
     "doorPhoneNote": "Eine Kopie pro Tag in einem Ordner deiner Wahl. Verlierst du dieses Handy, geht diese Kopie mit ihm.",
     "doorPhoneOn": "Eine Kopie pro Tag in {{folder}}. Tippen zum Ändern oder Beenden. Verlierst du dieses Handy, geht diese Kopie mit ihm.",
@@ -2896,26 +2896,26 @@
     "mobility": "Mobilität"
   },
   "level_titles": {
-    "1": "Lehrling",
-    "2": "Novize",
-    "3": "Rekrut",
-    "4": "Knappe",
-    "5": "Krieger",
-    "6": "Kämpfer",
-    "7": "Veteran",
-    "8": "Champion",
-    "9": "Elite",
-    "10": "Meister",
-    "11": "Großmeister",
-    "12": "Legende",
-    "13": "Mythisch",
-    "14": "Titan",
-    "15": "Halbgott",
-    "16": "Held",
-    "17": "Vollendeter",
-    "18": "Aufgestiegener",
-    "19": "Unsterblicher",
-    "20": "Göttlich"
+    "1": "Grundstein",
+    "2": "Kelle",
+    "3": "Mörtelträger",
+    "4": "Lot",
+    "5": "Winkel",
+    "6": "Dachstuhl",
+    "7": "Eckstein",
+    "8": "Türsturz",
+    "9": "Strebepfeiler",
+    "10": "Architekt",
+    "11": "Pfeiler",
+    "12": "Strebebogen",
+    "13": "Schlussstein",
+    "14": "Glockenturm",
+    "15": "Leuchtturm",
+    "16": "Kathedrale",
+    "17": "Wunderwerk",
+    "18": "Lebenswerk",
+    "19": "Mauer der Zeiten",
+    "20": "Himmelsgewölbe"
   },
   "paths": {
     "Muscle-Up": "Pfad des Ziehens",
@@ -2940,22 +2940,25 @@
       "arrival": "Diese Höhle ist mein Schlafzimmer, und dein Dorf hat mich geweckt.",
       "departure": "Behalt deine Höhle. Ich schlafe auf einem Vulkan, da ist es ruhiger.",
       "idle": [
-        "Die Schmiede hat länger gebraucht, um mich zu brechen.",
-        "Du brennst langsam, Held.",
-        "Asche. Alles nur Asche.",
-        "Dein kleines Dorf gäbe gutes Anzündholz ab.",
-        "Ich habe Ritter mit besserer Haltung gefressen."
+        "Die Schmiede ist viel zu laut. Ich habe geschlafen.",
+        "Lass dir Zeit. Ich poliere derweil meine Schuppen.",
+        "Ich könnte noch tausend Jahre schlafen, wenn dein Dorf leise wäre.",
+        "Dein Dorf ist schon im Morgengrauen laut. Ist das Absicht?",
+        "Pause? Ich halte meine Höhle warm."
       ],
       "crit": [
-        "Der war heiß.",
-        "Die Glut beißt also zurück.",
-        "Vorsicht, Held. Du fängst an, mich zu beeindrucken."
+        "Dieser Treffer hat mich eine Flamme husten lassen.",
+        "Der hat eine Schuppe gelockert. Ich mochte sie.",
+        "Vorsicht. Du fängst an, mich zu beeindrucken."
       ],
-      "resist": ["Schuppen ist es egal, wie fest du zuschlägst.", "Du polierst meine Rüstung."],
+      "resist": [
+        "Das rutscht einfach von meinen Schuppen ab.",
+        "Meine Schuppen sind härter als dieser Schlag."
+      ],
       "enrage": [
-        "Dann brennen wir beide!",
-        "Ich reiße den Himmel mit in die Tiefe!",
-        "Na komm! Das Feuer erinnert sich an dich!"
+        "Genug! Ich will meine Höhle und meine Ruhe!",
+        "Ich speie Feuer, weißt du! Zeig etwas Respekt!",
+        "Wer hat in meiner Höhle ein Feuer gemacht! Das ist mein Job!"
       ]
     },
     "stone_golem": {
@@ -2967,20 +2970,20 @@
       "idle": [
         "Ich war vor deinem Dorf da.",
         "Berge haben keine Eile.",
-        "Dann schleif mich doch ab.",
-        "Schon deine Ahnen haben an mir gemeißelt.",
-        "Zähl deine Sätze. Ich zähle Jahrhunderte."
+        "Schlag nur zu. Ich bin aus Stein.",
+        "Setz dich zwischen den Sätzen auf mich. Ich gebe einen guten Felsen ab.",
+        "Meinem Berg fehlen ein paar Steine. Ich weiß, wo sie sind."
       ],
       "crit": [
         "Ein Riss. Ein einziger Riss.",
-        "Du hast die Fuge gefunden.",
+        "Der Treffer hat ein Steinchen von mir abgeschlagen.",
         "Noch mal. Schlag noch mal dorthin, wenn du dich traust."
       ],
-      "resist": ["Stein gegen Stein.", "Du schlägst dort zu, wo ich am dicksten bin."],
+      "resist": ["Nichts. Da bin ich massiver Granit.", "Du triffst mich, wo ich am dicksten bin."],
       "enrage": [
-        "Ich stürze auf dich!",
-        "Selbst Ruinen haben Gewicht!",
-        "Der Steinbruch wird dein Grab!"
+        "Ich habe nochmal gezählt! Eine ganze Mauer fehlt!",
+        "Jeder Stein in diesem Dorf gehört mir!",
+        "Gib mir meine Steine zurück! Auch die kleinen!"
       ]
     },
     "shadow_serpent": {
@@ -2990,22 +2993,25 @@
       "arrival": "Dein Dorf hat zu viele Laternen. Ich lösche sie aus und behalte die Nacht für mich.",
       "departure": "Bei all diesen Laternen beende ich meine Nacht lieber anderswo.",
       "idle": [
-        "Ich bin längst hinter dir.",
-        "Atme. Ich kann warten.",
-        "Dein Schatten ist nur geliehen.",
-        "Ruh dich aus. Dann arbeite ich am besten.",
-        "Mit jeder Wiederholung rolle ich mich näher heran."
+        "Lösch die Laternen doch bitte.",
+        "Ich warte auf die Nacht. Nachts liegt das ganze Dorf im Schatten.",
+        "Ich gleite lautlos unter Türen durch. Du hörst mich nie kommen.",
+        "Je größer dein Dorf wird, desto mehr dunkle Ecken hat es für mich.",
+        "Ein schöner kühler Schatten unter deiner Mauer. Ich ziehe ein."
       ],
       "crit": [
         "Du hast mich gesehen. Selten.",
-        "Schnell. Schneller als der Letzte.",
-        "Der ging durch mich hindurch. Wie?"
+        "Schnell. Den habe ich nicht kommen sehen.",
+        "Der hat eine Ecke erhellt. Das gefällt mir nicht."
       ],
-      "resist": ["Du hast dort zugeschlagen, wo ich nicht war.", "Windungen brechen nicht, Held."],
+      "resist": [
+        "Daneben. Ich bin ausgewichen.",
+        "Ich bin in den Schatten geglitten. Dein Schlag hat nur die Hälfte von mir erwischt."
+      ],
       "enrage": [
-        "Dann kommt die Dunkelheit mit Zähnen!",
+        "Löscht diese Laternen! Alle!",
         "Schluss mit dem Warten!",
-        "Ich trage deinen Schatten wie eine Krone!"
+        "Wieder eine Laterne angezündet! Jetzt reicht es!"
       ]
     },
     "forest_titan": {
@@ -3015,22 +3021,22 @@
       "arrival": "Rück ein Stück, meine Wurzeln waren vor deinen Mauern hier.",
       "departure": "Im Frühling schaue ich nach deinem Apfelbaum, er ist gut gepflegt.",
       "idle": [
-        "Ich habe Bessere überdauert.",
-        "Jahreszeiten, Held. Ich zähle in Jahreszeiten.",
-        "Wachse, oder werde Erde.",
-        "Der Wald behält, wer aufgibt.",
-        "Dein Schweiß tränkt meine Wurzeln. Mach weiter."
+        "Ein Blatt im Jahr. Warum sollte ich mich beeilen?",
+        "Ich zähle die Zeit in Jahreszeiten. Deine Pause ist für mich im Nu vorbei.",
+        "Dieses Pflaster kitzelt, und ich bin viel zu höflich, es zu sagen.",
+        "In meinen Ästen nistet ein Vogel. Mach bitte nicht zu viel Lärm.",
+        "Meine Wurzeln bewegen sich schneller, wenn keiner hinsieht."
       ],
       "crit": [
-        "Das hat das Kernholz gespürt.",
-        "Du schneidest tief. Gut.",
-        "Ein Sturm hat mir einmal weniger genommen."
+        "Mein Stamm hat geknarzt. Schöner Treffer.",
+        "Der ging bis in meine Blätter.",
+        "So hat mich noch kein Sturm geschüttelt."
       ],
-      "resist": ["Rinde, Held. Nur Rinde.", "Das Holz trinkt deine Schläge."],
+      "resist": ["Rinde. Nur Rinde.", "Du triffst Moos. Ich spüre nichts."],
       "enrage": [
-        "Der ganze Hain erwacht!",
-        "Wurzeln bis auf die Knochen!",
-        "Ich habe stärkere Helden als dich begraben!"
+        "Der ganze Wald wacht auf!",
+        "Rück dein Dorf ein Stück zurück! Nur ein kleines Stück!",
+        "Meine Wurzeln liegen unter jedem deiner Pflastersteine! Unter jedem!"
       ]
     },
     "wind_wraith": {
@@ -3042,23 +3048,23 @@
       "idle": [
         "Du schlägst ins Leere.",
         "Dann fang mich doch.",
-        "Ich bin die Luft, die du atmest.",
-        "Deine Lungen leere ich, wann ich will.",
-        "Blas fester, kleiner Blasebalg."
+        "Hast du den Hut wegfliegen sehen? Das war ich.",
+        "Ich blase, um deine Wäsche fortzutragen, und sie trocknet nur. So war das nicht geplant.",
+        "Das Klappern der Fensterläden bin ich."
       ],
       "crit": [
-        "Du hast den Wind getroffen!",
+        "Du hast den Wind getroffen.",
         "Sogar ich habe den Luftzug gespürt.",
-        "Du lernst, zu treffen, was nicht da ist."
+        "Wie trifft man überhaupt den Wind?"
       ],
       "resist": [
         "Durch mich hindurch. Immer durch mich hindurch.",
-        "Eine Bö bekommt keine blauen Flecken."
+        "Eine Böe kann man nicht festhalten."
       ],
       "enrage": [
-        "Dann soll der Sturm losbrechen!",
-        "Ich werde dein Dorf verwehen!",
-        "Atme, solange du noch kannst!"
+        "Ich bin jetzt ein Sturm! Ein echter!",
+        "Ich verwehe deine Wäsche, bis zum letzten Laken!",
+        "Aller Wind hier gehört mir!"
       ]
     },
     "iron_golem": {
@@ -3069,21 +3075,24 @@
       "departure": "Behalt dein Eisen. Ein Baron jagt nicht Hufeisen hinterher.",
       "idle": [
         "Die Gießerei schläft nie. Ich auch nicht.",
-        "Man hat mich gebaut, um mehr zu schuften als du.",
-        "Rost ist geduldig, Held.",
-        "Mein Soll, Held: deine Niederlage.",
-        "Ich habe mehr gestemmt, als du je heben wirst."
+        "Dein Schmied starrt mich ständig an. Er sorgt sich um sein Eisen.",
+        "Auch zwischen den Sätzen nennst du mich Baron.",
+        "Ein Baron braucht Eisen. Deines tut es bestens.",
+        "Dein Eisen glänzt heller als meine Rüstung. Unannehmbar."
       ],
       "crit": [
         "Eine Niete weg. Ich hab gespürt, wie sie ging.",
-        "Du schlägst wie ein Hammer, der es ernst meint.",
-        "Garantie erloschen. Guter Schlag."
+        "Der hat mir eine Delle verpasst.",
+        "Eine Platte weg, und die macht heute keiner mehr."
       ],
-      "resist": ["Eisen bekommt keine Beulen.", "Du lässt meine Platten klingen, mehr nicht."],
+      "resist": [
+        "Um Eisen zu biegen, braucht es mehr als das.",
+        "Davon klingen nur meine Platten."
+      ],
       "enrage": [
-        "Der Schmelzofen übernimmt!",
-        "Ich schmelze, bevor ich knie!",
-        "Die ganze Gießerei stirbt mit mir!"
+        "Ich glühe! Gib mir das Eisen!",
+        "Ein Baron weicht vor niemandem! Schon gar nicht vor einem Dorf!",
+        "Das ganze Eisen gehört mir! Bis zum letzten Nagel!"
       ]
     }
   },
@@ -3104,12 +3113,12 @@
     ],
     "consecutive_days": [
       {
-        "line_one": "Du hast {{count}} Tag am Stück trainiert! Gönn dir einen Ruhetag, bevor du dich übertrainierst.",
-        "line_other": "Du hast {{count}} Tage am Stück trainiert! Gönn dir einen Ruhetag, bevor du dich übertrainierst."
+        "line_one": "Du hast {{count}} Tag am Stück trainiert. Gönn dir einen Ruhetag, um Übertraining zu vermeiden.",
+        "line_other": "Du hast {{count}} Tage am Stück trainiert. Gönn dir einen Ruhetag, um Übertraining zu vermeiden."
       },
       {
-        "line_one": "{{count}} Tag am Stück ohne Pause. Auch Helden brauchen eine.",
-        "line_other": "{{count}} Tage am Stück ohne Pause. Auch Helden brauchen eine."
+        "line_one": "{{count}} Tag am Stück ohne Pause. Sogar der Schmied legt den Hammer ab.",
+        "line_other": "{{count}} Tage am Stück ohne Pause. Sogar der Schmied legt den Hammer ab."
       },
       {
         "line_one": "{{count}} Tag Training in Folge. Ruhe gehört zum Plan, sie unterbricht ihn nicht.",
@@ -3118,8 +3127,8 @@
     ],
     "high_volume": [
       {
-        "line_one": "{{count}} Training diese Woche! Dein Körper braucht Zeit, um sich zu erholen und stärker zu werden.",
-        "line_other": "{{count}} Trainings diese Woche! Dein Körper braucht Zeit, um sich zu erholen und stärker zu werden."
+        "line_one": "Du hast diese Woche {{count}} Training absolviert. Dein Körper braucht Zeit, um sich zu erholen und stärker zu werden.",
+        "line_other": "Du hast diese Woche {{count}} Trainings absolviert. Dein Körper braucht Zeit, um sich zu erholen und stärker zu werden."
       },
       {
         "line_one": "{{count}} Training diese Woche, das ist ordentlich Volumen. Kraft entsteht in der Erholung.",

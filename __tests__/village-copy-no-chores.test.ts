@@ -232,11 +232,15 @@ const ALLOWED_COUNTS: Record<string, Allowed> = {
     why: "fait",
     fr: "{{animal}} veille sur {{place}}, car tes séances mêlent {{first}} et {{second}}.",
     en: "{{animal}} watches over {{place}}, because your sessions mix {{first}} and {{second}}.",
+    de: "{{animal}} wacht über {{place}}, weil deine Einheiten {{first}} und {{second}} mischen.",
+    es: "{{animal}} vela por {{place}}, porque tus sesiones mezclan {{first}} y {{second}}.",
   },
   "village.crest_line_boar_t": {
     why: "fait",
     fr: "{{animal}} veille sur {{place}} depuis aujourd'hui, car tes séances mêlent {{first}} et {{second}}.",
     en: "From today, {{animal}} watches over {{place}}, because your sessions mix {{first}} and {{second}}.",
+    de: "{{animal}} wacht seit heute über {{place}}, weil deine Einheiten {{first}} und {{second}} mischen.",
+    es: "{{animal}} vela por {{place}} desde hoy, porque tus sesiones mezclan {{first}} y {{second}}.",
   },
   "village.fact_sessions_other": {
     why: "fait",

@@ -57,7 +57,7 @@
   "avatars": {
     "shadow": "Sombra",
     "scout": "Exploradora",
-    "guardian": "Guardián",
+    "guardian": "Centinela",
     "archmage": "Archimago",
     "elder": "Anciano",
     "archer": "Arquero"
@@ -72,10 +72,10 @@
     "level_subtitle": "Para adaptar tus primeras sesiones. Podrás cambiarlo en Ajustes.",
     "level_title": "¿En qué punto estás?",
     "next": "Continuar",
-    "restore_cta": "Recuperar mi héroe",
-    "restore_title": "¿Dónde está tu héroe?",
-    "presentation_description": "Cada sesión construye tu aldea. Empieza tu aventura hoy.",
-    "presentation_title": "Tu cuerpo es\ntu fortaleza.",
+    "restore_cta": "Recuperar mi aldea",
+    "restore_title": "¿Ya tienes una aldea?",
+    "presentation_description": "Aquí no había nada. Tus sesiones ponen las piedras.",
+    "presentation_title": "Toda aldea empieza\npor una piedra.",
     "skip": "Omitir",
     "valid": "Un nombre que impone",
     "village_name_placeholder": "Nombre de tu aldea",
@@ -95,9 +95,9 @@
     "sworn_on": "Jurado el {{date}}",
     "abandon": "Renunciar a este juramento",
     "abandon_title": "¿Renunciar a este juramento?",
-    "abandon_body": "Se perderá su progreso.",
+    "abandon_body": "El juramento termina aquí. Tus sesiones siguen en el diario.",
     "replace_title": "¿Sustituir tu juramento actual?",
-    "replace_body": "El juramento en curso y su progreso se abandonarán.",
+    "replace_body": "El juramento en curso termina aquí. Tus sesiones siguen en el diario.",
     "replace_confirm": "Hacer el nuevo juramento",
     "save_error": "No se ha podido guardar el juramento",
     "pick_metric": "¿QUÉ JURAS?",
@@ -151,7 +151,7 @@
     "language_ai_note": "Este idioma lo ha traducido una IA y todavía no lo ha revisado ningún hablante nativo. ¿Alguna palabra suena rara? Cuéntamelo en «Una opinión, una idea, un error», al final de esta página.",
     "avatar": "AVATAR",
     "village_name": "Nombre de la aldea",
-    "crest_animal": "Tu animal",
+    "crest_animal": "Tu guardián",
     "village_section": "Tu aldea",
     "avatar_custom": "Foto propia",
     "tap_change": "Toca para cambiar",
@@ -508,7 +508,7 @@
     "editor_boss_lines_idle": "Cuando golpeas",
     "editor_boss_lines_crit": "Con un golpe crítico",
     "editor_boss_lines_enrage": "Acorralado",
-    "editor_boss_lines_defeat": "Cuando cae",
+    "editor_boss_lines_defeat": "Cuando cede",
     "editor_boss_lines_hint": "Una frase por línea, 3 como máximo. Se suman a las suyas; al empezar y al caer habla la primera.",
     "editor_boss_art_title": "Sus imágenes",
     "editor_boss_art_fresh": "Normal",
@@ -573,18 +573,18 @@
   },
   "boss": {
     "hp": "PV",
-    "enraged": "¡ENFURECIDO!",
-    "defeated": "¡DERROTADO!",
+    "enraged": "EN FURIA",
+    "defeated": "VENCIDO",
     "victory_title": "{{boss}} cedió",
-    "victory_subtitle": "¡La bestia ha caído!",
+    "victory_subtitle": "Ya se va por el camino.",
     "fight_intro": "Un enemigo poderoso te corta el paso.",
     "weakness": "Debilidad",
     "resistance": "Resistencia",
     "threat": "Nivel de amenaza {{rank}} de 4",
-    "final_blow": "¡Abatido por tu golpe final!",
-    "triumph_subtitle": "¡Triunfo! Cae bajo tus golpes. +{{xp}} XP",
+    "final_blow": "Tu último golpe dio en el blanco. Cedió.",
+    "triumph_subtitle": "Triunfo. Cedió bajo tus golpes. +{{xp}} XP",
     "matchup_hint": "Contra su debilidad, tu daño ×1,5. Contra su resistencia, la mitad.",
-    "triumph_own": "¡Triunfo! Cae bajo tus golpes.",
+    "triumph_own": "Triunfo. Cedió bajo tus golpes.",
     "own_pays_sessions": "Una aventura escrita por ti solo da la XP de sus sesiones."
   },
   "exercise_editor": {
@@ -713,7 +713,7 @@
     "pain_rule": "¿Dolor agudo? Para ahí. Saltar no cuesta nada.",
     "pain_rule_last": "¿Dolor agudo? Para ahí.",
     "pain_stop": "Paro, me duele",
-    "pain_stop_line": "Bien hecho por escucharte, no se pierde nada",
+    "pain_stop_line": "Hiciste bien en parar. Lo hecho, hecho está.",
     "pain_stop_quit_body": "Abandonar borra esta sesión. Si te duele, para mejor: lo que hiciste se queda.",
     "overtime": "TIEMPO EXTRA",
     "pause_accessibility": "Pausar la sesión",
@@ -773,7 +773,7 @@
     "total_time_moving": "de los cuales {{moving}} en movimiento",
     "total_time_no_signal": "y {{time}} sin señal, contado como tiempo no medido",
     "up_next": "A continuación",
-    "victory_title": "¡Misión cumplida!",
+    "victory_title": "Misión cumplida",
     "village_growth_cta": "Ver tu aldea",
     "xp_overshoot": "incluye +{{count}} por superar tus objetivos",
     "xp_outing_rate": "{{moving}} en movimiento · cuenta como {{effort}} de esfuerzo (al aire libre, un minuto vale {{rate}})",
@@ -800,7 +800,7 @@
     "reserve_hint": "Para con 1 o 2 repeticiones de reserva, no al fallo.",
     "boss_weak_point": "{{muscle}}: punto débil. 50 % más de daño.",
     "boss_resisted": "{{muscle}}: zona acorazada. La mitad de daño.",
-    "boss_down": "{{boss}} ha caído. El resto de esta sesión es tuyo.",
+    "boss_down": "{{boss}} ha cedido. El resto de la sesión es tuyo.",
     "hold_check_question": "¿Has aguantado {{time}}?",
     "hold_check_keep": "Conservar",
     "hold_check_target": "Usar el objetivo",
@@ -912,8 +912,8 @@
     "tonight_tier_body": "Nivel {{level}}. La aldea cambia de aspecto.",
     "tonight_tier_plain": "La aldea cambia de aspecto.",
     "feast_view_village": "Ver {{name}}",
-    "feast_reveal_kicker": "{{name}} tiene un animal",
-    "feast_reveal_kicker_unnamed": "Tu aldea tiene un animal",
+    "feast_reveal_kicker": "{{name}} tiene un guardián",
+    "feast_reveal_kicker_unnamed": "Tu aldea tiene un guardián",
     "feast_reveal_t1": "Algo se mueve en el bosque.",
     "feast_reveal_t2_bear": "Un oso sale del bosque.",
     "feast_reveal_t2_ermine": "Un armiño se desliza fuera del bosque.",
@@ -960,7 +960,7 @@
     "tonight_week_kept_1": "Cuota de la semana cumplida: el Juglar ya está haciendo una canción.",
     "tonight_week_kept_2": "Todas las sesiones que planeaste esta semana están hechas. Tu llama aguanta bien.",
     "tonight_week_kept_3": "Semana cumplida. El Herrero asintió, algo que en él cuenta doble.",
-    "tonight_week_kept_4": "La hoguera aguanta, y el gato ha bajado del granero para calentarse.",
+    "tonight_week_kept_4": "La fogata aguanta, y el gato ha bajado del granero para calentarse.",
     "tonight_week_kept_5": "Cuota de la semana cumplida. La Vigía la subrayó dos veces en su registro.",
     "tonight_flame_relit_0": "El fuego vuelve a prender, y tu llama recupera sus {{days}} días.",
     "tonight_flame_relit_1": "A los {{days}} días el fuego vuelve con tanta fuerza que el Juglar echa atrás su taburete.",
@@ -1071,9 +1071,9 @@
     "lead_nothing_month": "Todavía no has entrenado en {{month}}.",
     "lead_record": "Nuevo récord {{when}} en {{movement}}.",
     "lead_rest_lit": "Nada hoy, y nada perdido: la llama aguanta hasta {{day}}.",
-    "lead_rest_dormant_one": "Nada hoy. Tu llama de {{days}} día está en reposo.",
+    "lead_rest_dormant_one": "Nada hoy. El fuego está en brasas, tu llama conserva su {{days}} día.",
     "lead_rest_dormant_many": "Nada hoy. Tu llama de {{days}} días está en reposo.",
-    "lead_rest_dormant_other": "Nada hoy. Tu llama de {{days}} días está en reposo.",
+    "lead_rest_dormant_other": "Nada hoy. El fuego está en brasas, tu llama conserva sus {{days}} días.",
     "lead_rest_out_one": "Nada hoy. {{count}} sesión en siete días vuelve a encender la llama.",
     "lead_rest_out_many": "Nada hoy. {{count}} sesiones en siete días vuelven a encender la llama.",
     "lead_rest_out_other": "Nada hoy. {{count}} sesiones en siete días vuelven a encender la llama.",
@@ -1107,8 +1107,8 @@
     "flame_total_many": "días de llama en total",
     "flame_total_other": "días de llama en total",
     "flame_best_now": "Es tu mejor llama.",
-    "flame_dormant": "en reposo",
-    "flame_dormant_note": "Cada sesión o salida la mantiene en reposo.",
+    "flame_dormant": "fuego en brasas",
+    "flame_dormant_note": "Cada sesión o salida mantiene vivo el fuego en brasas.",
     "flame_best_ended_one": "Mejor llama: {{days}} día.",
     "flame_best_ended_many": "Mejor llama: {{days}} días.",
     "flame_best_ended_other": "Mejor llama: {{days}} días.",
@@ -1343,7 +1343,7 @@
         "description": "Completa 10 entrenamientos"
       },
       "sessions_25": {
-        "title": "Constante",
+        "title": "Primera hilada",
         "description": "Completa 25 entrenamientos"
       },
       "sessions_50": {
@@ -1355,7 +1355,7 @@
         "description": "Completa 100 entrenamientos"
       },
       "sessions_250": {
-        "title": "Campeón",
+        "title": "Muro perimetral",
         "description": "Completa 250 entrenamientos"
       },
       "sessions_500": {
@@ -1478,7 +1478,7 @@
     "retry": "Reintentar",
     "go_back": "Volver",
     "not_now": "Ahora no",
-    "crit": "¡CRÍTICO!",
+    "crit": "CRÍTICO",
     "on": "Activado",
     "off": "Desactivado",
     "list_and": "{{a}} y {{b}}",
@@ -1529,8 +1529,8 @@
     "crest_line_one_t": "{{animal}} vela por {{place}} desde hoy.",
     "crest_line_pair": "{{first}} y {{second}} velan por {{place}}.",
     "crest_line_pair_t": "{{first}} y {{second}} velan por {{place}} desde hoy.",
-    "crest_line_boar": "{{animal}} vela por {{place}}: mezclas {{first}} y {{second}}.",
-    "crest_line_boar_t": "{{animal}} vela por {{place}} desde hoy: mezclas {{first}} y {{second}}.",
+    "crest_line_boar": "{{animal}} vela por {{place}}, porque tus sesiones mezclan {{first}} y {{second}}.",
+    "crest_line_boar_t": "{{animal}} vela por {{place}} desde hoy, porque tus sesiones mezclan {{first}} y {{second}}.",
     "crest_bear_young": "un oso joven",
     "crest_bear_adult": "un oso adulto",
     "crest_bear_venerable": "un oso venerable",
@@ -1567,7 +1567,7 @@
     "crest_why_title_boar": "¿Por qué el jabalí?",
     "crest_why_center_boar": "En el centro, tu jabalí.",
     "crest_pick_desc_boar": "un poco de todo",
-    "crest_why_intro": "El animal viene de lo que haces más a menudo, según las sesiones que hiciste en Bati.",
+    "crest_why_intro": "Tu guardián viene de lo que haces más a menudo, según las sesiones que hiciste en Bati.",
     "crest_why_bars": "Tus primeras 8 sesiones",
     "crest_why_flame": "Arriba, tu llama más larga.",
     "crest_why_rings": "Abajo, un anillo por cada año de la aldea.",
@@ -1575,10 +1575,10 @@
     "crest_why_chosen": "Elegido por ti. Tus sesiones, en cambio, dan {{animal}}: {{n}} de 8 fueron {{part}}.",
     "crest_why_chosen_mixed": "Elegido por ti. Tus sesiones, en cambio, se reparten: {{list}}.",
     "crest_why_boar": "Tus primeras 8 sesiones se reparten: {{list}}.",
-    "crest_why_pick": "Elegir otro animal",
-    "crest_why_reset": "Volver al animal de tus sesiones",
-    "crest_pick_title": "Tu animal",
-    "crest_pick_stage": "Elijas el que elijas, tu animal es {{stage}}.",
+    "crest_why_pick": "Elegir otro guardián",
+    "crest_why_reset": "Volver al guardián de tus sesiones",
+    "crest_pick_title": "Tu guardián",
+    "crest_pick_stage": "Elijas el que elijas, tu guardián es {{stage}}.",
     "crest_pick_auto": "El de tus sesiones ({{animal}})",
     "crest_pick_auto_sub": "{{practice}}, {{n}} de 8 sesiones",
     "crest_count_strength": "de fuerza",
@@ -1651,7 +1651,7 @@
     "flame_3": "Llamarada",
     "flame_4": "Incendio",
     "flame_5": "Eterna",
-    "detail_tier_driver": "Crece con tu héroe, nivel {{level}}",
+    "detail_tier_driver": "Crece contigo, nivel {{level}}",
     "detail_muscle_driver": "{{volume}} reps de {{muscle}}",
     "detail_style_driver": "{{volume}} reps de {{style}}",
     "detail_recent_title": "Sesiones que lo hicieron subir",
@@ -1716,8 +1716,8 @@
     "tier_next_kicker": "Próximo rango de la aldea",
     "tier_final_kicker": "Rango de la aldea",
     "tier_badge": "rango {{tier}} de {{max}}",
-    "tier_next_line_one": "La aldea cambia de aspecto al nivel {{level}} de tu héroe, dentro de {{count}} nivel.",
-    "tier_next_line_other": "La aldea cambia de aspecto al nivel {{level}} de tu héroe, dentro de {{count}} niveles.",
+    "tier_next_line_one": "La aldea cambia de aspecto en tu nivel {{level}}, dentro de {{count}} nivel.",
+    "tier_next_line_other": "La aldea cambia de aspecto en tu nivel {{level}}, dentro de {{count}} niveles.",
     "tier_next_line_many": "La aldea cambia de aspecto al nivel {{level}} de tu héroe, dentro de {{count}} niveles.",
     "tier_final_line": "Último rango alcanzado en el nivel {{level}}. La aldea ya no cambiará de aspecto.",
     "tier_final_rest": "Los edificios de abajo aún suben.",
@@ -1727,7 +1727,7 @@
     "building_rank": "grado {{level}}",
     "not_built": "Aún sin construir",
     "at_ceiling": "En el tope",
-    "next_tier": "Sube cuando tu héroe llegue al nivel {{target}}",
+    "next_tier": "Sube cuando llegues al nivel {{target}}",
     "next_prereq": "Sube cuando el edificio {{building}} llegue al grado {{target}}",
     "build_prereq": "Aparece cuando el edificio {{building}} llegue al grado {{target}}",
     "build_bosses": "Se construye con tu primera victoria sobre un jefe",
@@ -1742,7 +1742,7 @@
     "feeds_muscle_legs": "Sube con tus piernas",
     "feeds_style": "Sube con cada repetición de {{what}}",
     "feeds_prereq": "Sigue al edificio {{building}}",
-    "feeds_tier": "Crece con tu héroe",
+    "feeds_tier": "Crece contigo",
     "feeds_bosses": "Sube con los jefes nuevos derrotados",
     "feeds_rematches": "Sube con tus revanchas",
     "feeds_routes": "Sube con las rutas terminadas",
@@ -1807,7 +1807,7 @@
     "family_deed": "Hazañas",
     "family_deed_feeds": "primeras victorias, revanchas, rutas, leguas",
     "family_starter": "Cimientos",
-    "family_starter_feeds": "crecen con tu héroe",
+    "family_starter_feeds": "crecen contigo",
     "family_unbuilt": "Aún sin construir · {{count}}",
     "family_unbuilt_feeds": "una sesión construye uno",
     "family_rest": "Todo lo demás",
@@ -1854,7 +1854,7 @@
       "Un viajero pasó antes del alba sin dejar su nombre.",
       "Las forjas están en silencio esta mañana. No seguirán así.",
       "Escarcha en los tejados. Hubo cambio de guardia sin una palabra.",
-      "Las linternas del camino se apagan poco a poco. La aldea espera.",
+      "Los faroles del camino están encendidos. La aldea está en calma.",
       "Llovió por la noche. Los senderos lo recuerdan.",
       "Un perro ladró a la nada, dos veces, y luego se lo pensó mejor.",
       "La campana sonó temprano. Nadie ha dicho por qué.",
@@ -1971,13 +1971,13 @@
     "saveHint": "Donde quieras",
     "auto": "Copia automática",
     "autoOff": "Desactivada",
-    "protectTitle": "Protege a tu héroe",
-    "protectBody": "Tu héroe vive en este teléfono. Activa la copia automática.",
-    "protectHeavyTitle": "Tu héroe pesa cada vez más",
+    "protectTitle": "Protege tu aldea",
+    "protectBody": "Tu aldea vive en este teléfono. Activa la copia automática.",
+    "protectHeavyTitle": "Tu aldea pesa cada vez más",
     "protectHeavyBody": "La copia de Google se detiene a los 25 MB. Elige una copia propia.",
     "protectNoLockTitle": "Android no hace copia de Bati",
     "protectNoLockBody": "Tu teléfono no tiene bloqueo de pantalla. Activa la copia automática.",
-    "heroSize": "Tu héroe: {{total}} MB, de los cuales fotos {{photos}} MB",
+    "heroSize": "Tu aldea: {{total}} MB, de los cuales fotos {{photos}} MB",
     "lastBackupToday": "Última copia: hoy",
     "lastBackupDays_one": "Última copia hace {{count}} día",
     "lastBackupDays_many": "Última copia hace {{count}} días",
@@ -2003,7 +2003,7 @@
     "restoreFailedTitle": "Restauración interrumpida",
     "phase": {
       "restoring": "Colocando tus datos. No cierres Bati.",
-      "restartRequired": "Hecho, tu héroe llega… Si Bati no vuelve por sí sola, ciérrala y vuelve a abrirla.",
+      "restartRequired": "Hecho, tu aldea llega… Si Bati no vuelve por sí sola, ciérrala y vuelve a abrirla.",
       "failed": "No se ha sustituido nada, tus datos siguen intactos. Cierra Bati, vuelve a abrirla y prueba otro archivo."
     },
     "rejected": {
@@ -2061,34 +2061,34 @@
     "smith": {
       "rest": [
         "El hierro también se enfría entre golpe y golpe. Nadie se ha quejado nunca.",
-        "Respiras fuerte. Buena señal.",
-        "He visto yunques rendirse antes que tú.",
+        "Recuperas el aliento. Bien. La serie siguiente saldrá más limpia.",
+        "Sin prisa. El yunque tampoco se va a ninguna parte.",
         "Nada se forja de un solo golpe.",
-        "Tómate tu tiempo. El trabajo no va a salir corriendo.",
-        "Un brazo que tiembla es un brazo que ha trabajado.",
-        "Yo me siento entre pieza y pieza. Nadie ha dicho nunca nada.",
+        "Tómate tu tiempo. Nunca trabajo bien con prisas.",
+        "Dejo el martillo y también tomo aliento.",
+        "Yo también dejo el martillo entre herradura y herradura. Respira.",
         "Lo más difícil de este oficio es parar en el momento justo.",
         "Sigue cuando quieras. Yo no tengo prisa.",
         "Treinta años golpeando metal. He aprendido a respetar una pausa.",
-        "Lo que acabas de hacer se nota primero en las manos.",
-        "Respira. El resto viene, o no. Ya veremos.",
+        "Forja en reposo. El aprendiz duerme sobre el fuelle.",
+        "Respira, el hierro puede esperar.",
         "Yo también dejo el martillo. Empezamos de nuevo juntos.",
         "Una serie más, y bien hecha."
       ],
       "guide_quests": ["Las misiones son tus sesiones. Elige una y yo me encargo del resto."],
       "menu_visit": [
         "Estás mirando. Eso ya es una forma de trabajo, siendo generosos.",
-        "Elige mal y empiezas de nuevo. Yo empiezo de nuevo todo el rato.",
-        "Nunca he entendido estas tablas. Yo juzgo las cosas golpeándolas.",
+        "Si una misión no te encaja, elige otra. Yo cambio de martillo sin parar.",
+        "¿Demasiadas? Coge la primera. Una misión se juzga haciéndola.",
         "Yo decido a martillazos. Tú puedes pensar antes. Eso es un lujo.",
         "Míralo todo, elige una cosa. Así no te dispersas.",
         "El hierro se enfría mientras eliges.",
         "Puedes quedarte ahí un rato. La forja esperará. Siempre espera.",
-        "Tengo seis martillos. Siempre uso el mismo.",
+        "¿Te gusta una misión? Repítela tantas veces como quieras.",
         "He visto a gente elegir durante una hora. Nunca forjaron nada.",
-        "Tú eliges la pieza. El calor es cosa mía.",
+        "Tú eliges la misión. Mantener caliente la forja es cosa mía.",
         "Nada de esto es urgente.",
-        "Ya sabes qué vas a elegir. Solo miras para convencerte.",
+        "Ya sabes cuál quieres. Solo miras para tranquilizarte.",
         "Tómate tu tiempo para elegir. Yo caliento la forja.",
         "Una misión corta también cuenta. Un clavo ya es trabajo de forja.",
         "Elige tu misión. Si necesita equipo, mi forja ya lo tiene listo."
@@ -2101,28 +2101,28 @@
         "He leído mucho sobre la paciencia. Nada de eso me hizo paciente.",
         "Lo que se construye rápido se deshace rápido, lo cual es tedioso y siempre ha sido cierto.",
         "Estás entre dos cosas, que es un lugar perfectamente honorable.",
-        "La luz de las estrellas tarda siglos en llegar. No parece tener prisa.",
+        "Respira cuanto necesites, tu próxima serie no va a ninguna parte.",
         "Me piden el secreto. El secreto es volver.",
-        "Un momento de calma nunca le ha quitado nada a nadie.",
+        "Una pausa no te quita nada de lo que acabas de hacer, por larga que sea.",
         "En las pausas no hay nada que demostrar, solo que respirar.",
         "Cuarenta años de notas. El progreso se lee en meses, nunca en días.",
-        "El mundo sabe esperar.",
+        "Tómate el tiempo que haga falta, porque la serie siguiente empieza cuando tú decidas.",
         "La impaciencia es un motor excelente y una guía pésima.",
         "El cielo está despejado, así que aprovecho tu pausa para encontrar una estrella más.",
         "Aprovecho tu pausa para limpiar mi telescopio. Seguimos cuando quieras."
       ],
       "comeback": [
-        "Aquí estás. La aldea no se ha movido, y no tenía por qué.",
-        "La puerta no estaba cerrada. Nunca lo está, y de eso se trata.",
-        "Seguimos donde lo dejamos, y no hay pizarra que borrar.",
-        "El tiempo pasa para todos, incluidos los que entrenan.",
-        "Nada de lo que construiste se ha deshecho; estas cosas son pacientes.",
-        "Te doy la bienvenida. Es todo lo que tengo que decir, y ya es mucho.",
-        "Tómate tu tiempo. La aldea lleva sus propias horas.",
-        "Lo que sabes, lo sigues sabiendo. El cuerpo es más rencoroso; ya se calmará."
+        "Esta noche he mirado tu sesión en lugar del cielo, y la he seguido hasta el final.",
+        "Mientras hacías tu sesión encontré una estrella nueva, y creo que le pondré el nombre de tu aldea.",
+        "Sesión terminada, y cada sesión como esta ayuda a la aldea a crecer un poco más.",
+        "Vi subir más alto el humo de la fogata cuando terminaste. Creo que la aldea celebraba tu sesión.",
+        "Mientras alguien ponga una piedra, la aldea crece, y esta noche alguien la puso.",
+        "Sesión terminada, y bien terminada. La apunto enseguida en mi cuaderno.",
+        "Dicen que las grandes cosas se hacen despacio, lo que me conviene, con mi ritmo.",
+        "El muro ha recibido una piedra más. La anoté, entre dos estrellas."
       ],
       "guide_home": [
-        "Aquí la app te propone lo siguiente. Siempre puedes elegir otra cosa: es un consejo, no una orden."
+        "Aquí te proponen lo siguiente que hacer. Si prefieres otra cosa, la eliges tú."
       ],
       "menu_visit": [
         "Mirar antes de elegir ya es elegir un poco.",
@@ -2147,52 +2147,52 @@
         "Bebe. Si no, te arrepentirás dentro de una hora.",
         "El aliento vuelve antes que las piernas. Siempre en ese orden. No te preocupes.",
         "Tengo remedios para muchas cosas. Para la impaciencia no he encontrado ninguno.",
-        "El cuerpo se repara mientras no haces nada. Mal repartido, lo sé.",
+        "Descansa sin prisa: es durante el descanso cuando el cuerpo se repara.",
         "Siéntate si quieres. La gente cree que es hacer trampa. Se equivoca.",
         "Un dolor agudo no es esfuerzo. Para ahí, mañana seguiré aquí.",
-        "He visto caer a gente mucho más fuerte por no saber cuándo parar.",
+        "Para cuando quieras. Hasta la cabra hace pausas, y es testaruda.",
         "El sueño hace más por tus músculos que cualquier cosa que guarde en mis frascos.",
-        "Sudas. El cuerpo hace su trabajo.",
+        "Ponte a la sombra si quieres, bajo el viejo roble de la arboleda.",
         "Respira por la nariz. Son tuberías, sin más.",
-        "Nadie me ha dado nunca las gracias por aconsejar descanso. Todos vuelven.",
-        "Lo que sientes tiene nombre, y lo conozco.",
+        "Nadie me da las gracias por un consejo de descanso, y todos acaban siguiéndolo.",
+        "Deja caer las manos un momento. El descanso funciona mejor si lo sueltas todo.",
         "Siéntate si quieres, pero a la izquierda, el banco de la derecha se inclina.",
         "Bebe un poco. La siguiente serie puede esperar."
       ],
       "village_visit": [
         "Mi huerto se ha duplicado. No me quejo, pero escardo el doble.",
-        "Ahora hay sitio para un secadero.",
-        "En una aldea bien construida se enferma menos, y eso se puede comprobar.",
+        "Mira ese rincón vacío. Plantaré hierbas ahí cuando la aldea crezca.",
+        "No cojas la menta del talud, la conté esta mañana y la vuelvo a contar esta noche.",
         "Cada muro de más es una corriente de aire de menos. Eso cuenta, en invierno.",
         "Reconozco cada tejado por su humo. Un talento inútil, lo sé.",
-        "Alguien me pidió un remedio contra el orgullo. No tengo. Mejor así.",
-        "Esta aldea respira mejor que antes. Y no lo digo a la ligera.",
-        "Aquí crecen cosas que antes no crecían.",
+        "Mira tu aldea un momento. La has construido tú, sesión a sesión.",
+        "Mira las chimeneas: cada casa tiene ya su fuego, y el invierno dará menos miedo.",
+        "Mira los bordes de los caminos. Allí crecen flores desde que la aldea crece.",
         "Míralo sin intentar arreglar nada. Eso también es un ejercicio.",
         "Los niños tienen sitio para correr. Eso vale todos mis ungüentos.",
-        "He visto desaparecer aldeas. Esta aguantará.",
+        "Cuenta los tejados si quieres. Hay más que al principio.",
         "Quédate un rato. Cura tanto como mis frascos.",
         "No toques el tarro azul. Lo he etiquetado, pero todavía no lo he entendido.",
         "Mira dónde pisas: cada hierba del talud tiene un nombre, y algunas son susceptibles.",
         "Toma una infusión, es la de siempre, solo hago una."
       ],
       "guide_journal": [
-        "En un día de descanso, aquí tienes dónde mirar. La recuperación se ve en los números mucho antes que en el espejo."
+        "Ábrelo los días de descanso: cada sesión queda anotada y ves de un vistazo todo lo que has hecho."
       ]
     },
     "minstrel": {
       "rest": [
-        "¡No te muevas! Busco una rima. Es más difícil que lo que acabas de hacer.",
-        "En la canción, esta pausa dura tres segundos y es heroica a más no poder.",
-        "Añado una estrofa. Dos, venga. En ella sonarás con mucha más calma que ahora.",
-        "En las canciones, los héroes nunca paran. ¿Sabes cómo acaba eso?",
-        "¡Ya tengo el título!",
-        "¿Quieres la versión en la que jadeas o en la que no?",
-        "Nadie le canta a las pausas. ¡Nadie! Verás lo que hago con eso.",
+        "Ni un gesto. Una rima para «naranja»… No. Nadie la tiene.",
+        "En la canción de tu sesión, esta pausa será una nota larga y suave.",
+        "Añado un verso. Dos, vamos. ¿Nadie me para?",
+        "Descansa, te toco una melodía mientras tomas aliento.",
+        "Mi canción sobre tu sesión avanza, ya tengo la primera estrofa.",
+        "¿Quieres la versión lenta o la muy lenta? Tengo las dos.",
+        "Nadie canta las pausas. Nadie. Verás lo que hago con eso.",
         "Lo apunto todo. Un día se cantará en tabernas que nunca verás.",
         "El público, dentro de mi cabeza, está enloquecido. Tú no lo oyes.",
-        "¡Sigue cuando quieras! A mí me pagan por verso.",
-        "Necesito una palabra para el ruido que haces. ¿«Gemido»? No. ¿«Jadeo»? Flojo.",
+        "Retoma cuando quieras. A mí me pagan por verso.",
+        "¿Una pausa? Perfecto, aprovecho para afinar el laúd.",
         "Esta es la parte en la que el público cree que ha terminado. Se equivoca.",
         "Tarareo mientras esperas. Retoma cuando quieras, yo mantengo el ritmo.",
         "Estrofa tres. ¿O cuatro? Perdí la cuenta afinando el laúd.",
@@ -2204,7 +2204,7 @@
         "He visto capitales con menos vida que este rincón de barro.",
         "Esta plaza necesita un nombre. Yo propongo. Nadie escucha.",
         "Cada edificio tiene su historia. La mitad me la inventé. El resto es verdad, lo prometo.",
-        "Los viajeros preguntan quién construyó todo esto. ¡Adivina quién contesta!",
+        "Los viajeros preguntan quién construyó todo esto. ¿Adivinas quién responde?",
         "Un día se cantará este lugar en otras partes. Me encargo yo personalmente.",
         "Mira los tejados. No, bien. Ahí. Ese era el consejo.",
         "Luz en ventanas que antes estaban a oscuras.",
@@ -2217,20 +2217,20 @@
         "Nueva estrofa: la cabra está sobre el muro y el guardia no logra bajarla."
       ],
       "comeback": [
-        "¡Aquí estás! Te guardé la canción calentita. Está un poco arrugada.",
-        "¡Alguien ha vuelto! Nadie me escucha, pero lo digo igual.",
-        "Seguí la historia sin ti. No te voy a mentir. Era bastante peor.",
-        "¡El héroe vuelve en el próximo capítulo!",
-        "Llegas justo a tiempo, me estaba quedando sin material.",
-        "La gente preguntaba por ti. Me inventé cosas, como siempre.",
-        "La aldea está tal como la dejaste, que es justo de lo que se trata.",
-        "Lo pongo aquí, en el estribillo. Ya está. Quedará muy bien."
+        "¿Una sesión? Una sesión. Tengo un pareado para eso, espera… ya está.",
+        "El fuego crepita. Lo tomo como un aplauso.",
+        "¿Oyes? Toda la aldea canta. Bueno, sobre todo yo, pero muy fuerte.",
+        "Título de la canción: «La piedra del día». Ya encontraré el resto.",
+        "Un leño al fuego, y ni tiempo he tenido de avisar al público. El público es la gallina.",
+        "Tu sesión ha terminado, así que canto, y fuerte, porque a la aldea le gusta el ruido.",
+        "¿Sesión terminada? Tengo una canción lista para esto, y esta noche la canto entera.",
+        "Corrí a la taberna a anunciar tu sesión. Ya estaban brindando."
       ]
     },
     "farmer": {
       "rest": [
-        "Llevo toda la mañana cargando sacos, así que nos sentamos y nadie se muere por ello.",
-        "Un campo que nunca descansa da menos al año siguiente, y tú eres un campo.",
+        "Llevo toda la mañana cargando sacos, así que nos sentamos y el molino esperará.",
+        "El campo de abajo duerme este año, así que lo dejo, tiene buena pinta.",
         "El trabajo seguirá aquí dentro de dos minutos. Así de fiel es.",
         "No se cosecha sembrando con más fuerza. Tardé diez años en aprenderlo.",
         "¿Cada cuánto haces esto? Da igual. Lo que cuenta es volver.",
@@ -2240,28 +2240,28 @@
         "He visto pasar estaciones enteras, y ninguna hizo crecer nada más rápido.",
         "Nadie te está mirando. Justo ahí es cuando cuenta.",
         "Habrá días peores y contarán igual.",
-        "Un cuerpo es tonto y aplicado, así que se acostumbra a lo que repitas.",
-        "El perro ha ocupado mi sitio en el banco, así que me siento en el suelo.",
-        "El ternero se comió la puerta y haremos otra, y ya está.",
+        "La gallina empolla una piedra desde el martes, así que la dejamos.",
+        "El perro me ha quitado el sitio en el banco, así que me siento en el suelo.",
+        "El ternero se comió el portillo y haremos otro, y ya está.",
         "Viene la lluvia y el heno ya está recogido, así que nos sentamos."
       ],
       "village_visit": [
         "Todo esto creció mientras entrenabas, y nadie tuvo que quedarse mirando.",
         "La aldea crece despacio, y es el único ritmo que conozco.",
-        "Cada tabla de aquí se ganó, y podría decirte de qué invierno viene cada una.",
+        "Desde mi campo veo toda la aldea, y cada temporada es más grande.",
         "Hay más tejados que antes. Cuáles, ni idea.",
         "Remendamos, reconstruimos, volvemos a empezar. Así vive una aldea.",
         "Paso cada mañana y cambia sin que nadie lo vea cambiar.",
-        "La madera es de aquí. El resto también, si te remontas lo suficiente.",
+        "La madera viene del bosque de al lado. La piedra, de la Cantera, así que todo es de aquí.",
         "Lo que hoy sigue en pie aquí se construyó despacio, y dos veces cuando hizo falta.",
-        "Miras tu propio trabajo como un granjero mira su granero en noviembre.",
+        "Tómate un momento para mirar tu aldea, eres tú quien la ha hecho crecer.",
         "Una aldea nunca se termina, y eso me parece bastante tranquilizador.",
         "Los cimientos ya no se ven. Siguen sosteniendo lo demás.",
         "Nada de aquí llegó de golpe. Nada en absoluto.",
-        "El ternero ha crecido otra vez, así que cambiamos la valla y nadie lo menciona.",
+        "El ternero ha crecido otra vez, así que cambiamos la valla y nadie dice nada.",
         "Abrí la valla y las gallinas salieron a mirar, así que las dejo mirar.",
         "Conté las ovejas y me dormí a la mitad, así que están todas.",
-        "Las gallinas han puesto en el heno del granero. Llevo toda la mañana buscando huevos."
+        "Las gallinas han puesto en el heno del Granero. Llevo toda la mañana buscando huevos."
       ],
       "guide_village": [
         "Aquí no se compra nada. Lo que ves lo construiste entrenando: un edificio por músculo."
@@ -2269,29 +2269,29 @@
     },
     "champion": {
       "boss_defeated": [
-        "Se acabó. Siéntate antes de que tus piernas se den cuenta.",
-        "Han caído cosas más grandes. No muchas.",
-        "Buenos golpes hasta el final. Ahí es donde se decide.",
+        "Jefe fuera. Victoria para la aldea.",
+        "Cedió. Y con estilo.",
+        "Terminó a lo grande. Nada que objetar.",
         "El próximo ya habrá oído hablar de ti.",
         "Resististe. Eso es más raro que la fuerza.",
-        "No volverá a pasar igual. Míralo un segundo.",
+        "Momento único. Disfrútalo un segundo.",
         "Quédate de pie un momento, a la aldea le gusta ver quién vuelve.",
         "Limpio. No elegante, pero limpio. La elegancia llega después."
       ]
     },
     "watcher": {
       "boss_defeated": [
-        "Ha caído. Da igual lo que fuera.",
+        "Jefe marchado. El camino está libre.",
         "Avistado en la cresta hace semanas. No habría apostado por el resultado.",
         "Camino del este: tranquilo. Gracias a ti.",
         "Desde la torre se ve lo que viene. Esta noche, nada.",
-        "He mandado retirarse a la guardia. Pueden dormir. No pasa a menudo.",
+        "Torre: sin novedad. El guardia por fin se ha quitado el casco.",
         "Informe archivado, escrito tal como pasó.",
-        "De ese no vuelve nadie. Visto así, has hecho trampa.",
+        "Desde mi torre vi al jefe irse hasta que desapareció.",
         "Por la mañana habrá una historia, equivocada en casi todos los detalles."
       ],
       "guide_adventures": [
-        "Las aventuras encadenan misiones y terminan con un jefe. Puedes parar entre dos. Te esperará."
+        "Las aventuras encadenan misiones y terminan con un jefe. Puedes parar entre dos: él esperará."
       ],
       "menu_visit": [
         "Yo vigilo el camino, tú tus opciones. Cada uno en su puesto.",
@@ -2300,9 +2300,9 @@
         "Puedes cambiar de decisión. No es un tratado de paz.",
         "No viene nada. Aprovéchalo.",
         "Prefiero verte elegir despacio que correr en la dirección equivocada.",
-        "Lo que era imposible ya no lo es. Eso lo apunto.",
+        "Muros más altos que al principio, más tejados que antes. Estas cosas las apunto.",
         "Desde aquí arriba se ve mejor que desde abajo.",
-        "Un buen reconocimiento vale dos horas de camino ahorradas.",
+        "Lista de misiones: léela bien antes de salir, evita rodeos.",
         "Te estás preparando. No se nota enseguida, pero se nota después.",
         "Yo apunto lo que pasa. Tú apuntas lo que te tienta. En el fondo, el mismo oficio.",
         "No hay nada que temer en una lista. Lo compruebo. Es mi trabajo.",
@@ -2314,22 +2314,22 @@
       "first_outing": [
         "Es la primera vez que la puerta se abre para algo que no sea comercio. Anotado, y no en silencio.",
         "Visto desde la torre: una figura que sale, la misma que vuelve. El camino cuenta desde hoy.",
-        "Todo lo anterior pasó dentro de las murallas, y hoy no.",
-        "Nueva entrada en el registro. Un camino, donde el mapa no decía nada.",
+        "Primera salida al exterior: hasta ahora todo pasaba entre los muros de la aldea.",
+        "Nueva entrada en el registro: un camino trazado donde el mapa estaba vacío.",
         "El guardia de la puerta preguntó quién era. Se lo dije. Ya se acostumbrará.",
-        "Fuera de las murallas, con tus propias piernas, y de vuelta. Así se traza la primera legua de cualquier camino.",
-        "Informe: el terreno tras la puerta es ahora un sitio que has pisado. Esta mañana era un rumor.",
+        "Tu primera salida de la aldea, y aquí estás, de vuelta. Bien hecho.",
+        "Informe: el camino tras la puerta lleva tus huellas. Esta mañana solo tenía las de las cabras.",
         "Vigilo el camino por si llega algo. Esta noche lo vigilé por alguien que se iba. Otro oficio."
       ],
       "high_road": [
-        "El camino se ha alargado un tramo más, siempre con las mismas botas, y lo he comprobado.",
-        "Hito colocado. Los canteros no hacen eso por un sendero que nadie recorre.",
-        "Desde aquí arriba el camino parece más largo que el mes pasado, y solo lo han alargado leguas.",
+        "Tu Camino Real, el camino hecho de todas tus salidas, acaba de subir un rango.",
+        "Otro rango en el Camino Real. Cada salida que haces alarga ese camino.",
+        "Visto desde aquí: el camino es más largo que el mes pasado, y tus salidas lo han alargado.",
         "Los mercaderes ya usan el tramo nuevo. Creen que siempre estuvo ahí. Déjalos.",
-        "Actualización del mapa: el Camino Real llega más lejos. Archivado en leguas recorridas, no en milagros.",
-        "Camino más largo, vista más amplia. La torre no se ha movido; lo que alcanza a ver, sí.",
+        "Mapa al día: el Camino Real llega más lejos, y acabo de redibujarlo.",
+        "Camino más largo. Lo sigo con la vista más lejos que antes, hasta el nuevo hito.",
         "Un camino crece a fuerza de recorrerlo, y este se ha recorrido. Pregúntale al barro de tus botas.",
-        "Otro tramo del Camino Real colocado, y sé exactamente qué leguas lo han pagado."
+        "Nuevo rango para el Camino Real: cada una de tus salidas le ha añadido unos pasos."
       ],
       "longest_outing": [
         "Lo más lejos hasta ahora. Te perdí tras la cresta y tuve que confiar en el camino.",
@@ -2337,9 +2337,9 @@
         "Fuera de la vista de la torre durante un buen rato, es la primera vez. No me gusta. Lo he anotado igualmente.",
         "Más lejos que cualquier salida anterior, y de vuelta a tu ritmo, sin que nadie tuviera que ir a buscarte.",
         "Nueva marca del camino más largo. La anterior sigue en el registro, bien tachada.",
-        "Eso está más allá del último hito que sé nombrar. A partir de aquí, el mapa lo llenas tú.",
-        "La distancia más larga, anotada, y lo que había más allá del antiguo punto de retorno ya lo has visto.",
-        "Lo más lejos que has llegado, según mi cuenta y la del camino. Dos registros, una línea."
+        "Tu salida más larga hasta ahora. Desde mi torre ya ni te veía.",
+        "Distancia más larga, anotada. Tendré que agrandar el mapa.",
+        "La más larga que has hecho. La he escrito en el registro, arriba de la página."
       ]
     }
   },
@@ -2440,7 +2440,7 @@
     "rowStopped": "Detenida",
     "card": {
       "lostTitle": "La sincronización se ha detenido",
-      "lostBody": "Este dispositivo ya no se sincroniza con {{server}}, y no la apagaste tú. Tu héroe sigue aquí; vuelve a conectarte para mantener tus dispositivos iguales.",
+      "lostBody": "Este dispositivo ya no se sincroniza con {{server}}, y no lo desconectaste tú. Tu aldea sigue aquí; vuelve a conectarte para mantener tus dispositivos al día.",
       "reconnect": "Volver a conectar",
       "forget": "Olvidarlo",
       "waitingTitle": "Tu otro dispositivo necesita su contraseña",
@@ -2505,8 +2505,8 @@
     "secretForgot": "¿La olvidaste? En tu otro dispositivo: Ajustes, Contraseña de las copias. Con una huella configurada allí, las 12 palabras pueden mostrarse de nuevo.",
     "useThisPassword": "Usar esta contraseña",
     "pick": {
-      "whereIsIt": "¿Dónde guarda Bati tu héroe en tu otro dispositivo?",
-      "whereToKeep": "¿Dónde quieres guardar tu héroe?",
+      "whereIsIt": "¿Dónde guarda Bati tu aldea en tu otro dispositivo?",
+      "whereToKeep": "¿Dónde quieres guardar tu aldea?",
       "yourCloud": "tu nube",
       "back": "Otro servicio",
       "doorNextcloud": "Nextcloud",
@@ -2520,20 +2520,20 @@
     },
     "handoff": {
       "intro": "Bati aún no puede llegar a estas nubes directamente. Hoy funcionan dos maneras.",
-      "onceTitle": "Mover tu héroe una vez",
-      "onceOnboarding": "En tu otro dispositivo: Ajustes, Guardar un archivo, y lleva el archivo a este (Quick Share, correo, {{service}}). Luego aquí, toca «Recuperar mi héroe», después «En un archivo», y escribe tu contraseña de Bati.",
+      "onceTitle": "Mover tu aldea una vez",
+      "onceOnboarding": "En tu otro dispositivo: Ajustes, Guardar un archivo, y lleva el archivo a este (Quick Share, correo, {{service}}). Luego aquí, toca «Recuperar mi aldea», después «En un archivo», y escribe tu contraseña de Bati.",
       "onceSettings": "En tu otro dispositivo: Ajustes, Guardar un archivo, y lleva el archivo a este (Quick Share, correo, {{service}}). Luego aquí: Ajustes, Restaurar una copia.",
       "stepTitle": "Mantener tus dispositivos iguales",
       "step": "Instala Round Sync (F-Droid o Play), añade {{service}} y sírvela por WebDAV. Bati se sincroniza entonces a través de él, en este teléfono.",
       "roundSyncCta": "Configurar con Round Sync"
     },
     "found": {
-      "title": "Tu héroe, encontrado",
+      "title": "Tu aldea, encontrada",
       "body_one": "{{village}}: {{count}} sesión, último entrenamiento {{when}}. ¿Traerlo a este dispositivo?",
       "body_many": "{{village}}: {{count}} sesiones, último entrenamiento {{when}}. ¿Traerlo a este dispositivo?",
       "body_other": "{{village}}: {{count}} sesiones, último entrenamiento {{when}}. ¿Traerlo a este dispositivo?",
-      "unnamed": "Un héroe",
-      "mine": "Es mi héroe",
+      "unnamed": "Una aldea",
+      "mine": "Es mi aldea",
       "notMine": "No es el mío"
     },
     "folder": {
@@ -2632,10 +2632,10 @@
   },
   "whats_new": {
     "title": "Novedades de la {{version}}",
-    "intro": "Novedades en el pueblo, contadas desde la torre. El detalle, abajo.",
+    "intro": "Novedades en la aldea, contadas desde la torre. El detalle, abajo.",
     "empty": "No hay notas para esta versión.",
     "card_title": "Novedades en {{village}}",
-    "card_title_unnamed": "Novedades en el pueblo",
+    "card_title_unnamed": "Novedades en la aldea",
     "card_open": "Novedades",
     "version_label": "Versión {{version}}, novedades",
     "all_releases": "Las notas de todas las versiones"
@@ -2651,7 +2651,7 @@
     },
     "boss": {
       "0": "{{boss}} se tambalea. {{hp}} PV, ni uno más.",
-      "1": "{{boss}} te espera. {{hp}} PV por arrancarle."
+      "1": "{{boss}}: {{hp}} PV por quitar."
     },
     "oath_exercise": {
       "0": "Hacia tu juramento: etapa {{n}} de {{total}}. {{quest}} te espera.",
@@ -2663,11 +2663,11 @@
     },
     "weak_muscles": {
       "0": "{{quest}} te espera. En el menú: {{muscles}}.",
-      "1": "Tu día. {{quest}} recupera lo que va atrasado: {{muscles}}."
+      "1": "Tu día. {{quest}} se ocupa de: {{muscles}}."
     },
     "stale_quest": {
-      "0": "{{quest}} te espera desde hace un rato. Tu día.",
-      "1": "Retoma {{quest}}, ya ha pasado un tiempo."
+      "0": "{{quest}}, cuando quieras.",
+      "1": "Tu día. {{quest}}, si te apetece."
     },
     "first_day": {
       "0": "Tu día. {{quest}}, unos {{duration}}. El primer edificio te espera.",
@@ -2873,7 +2873,7 @@
     "rowAskAgain": "Necesita tu contraseña",
     "unlock": {
       "title": "Volver a introducir tu contraseña",
-      "body": "El cifrado estaba activado para tu héroe, pero este teléfono no tiene la clave. Tu héroe está a salvo en este teléfono.",
+      "body": "El cifrado estaba activado para tu aldea, pero este teléfono no tiene la clave. Tu aldea está a salvo en este teléfono.",
       "haveCta": "Ya tengo una contraseña",
       "newCta": "Crear una contraseña nueva",
       "sourceBody": "¿Dónde debe buscar Bati algo cerrado con tu contraseña?",
@@ -2923,7 +2923,7 @@
     "verifyBack": "Volver a ver mis palabras",
     "doneTitle": "¡Anotado!",
     "doneWarnTitle": "Sin tu contraseña ni tus 12 palabras, nada se abre en otro sitio",
-    "doneWarnBody": "Este teléfono guarda la clave, pero en un teléfono nuevo nadie puede traer a tu héroe sin una de las dos. Ni siquiera nosotros.",
+    "doneWarnBody": "Este teléfono guarda la clave, pero en un teléfono nuevo nadie puede recuperar tu aldea sin una de las dos. Ni siquiera nosotros.",
     "doneRemind": "Pregúntamelo de vez en cuando",
     "doneNoRemind": "No, gracias",
     "doneHow": "Cómo funciona el cifrado",
@@ -2959,7 +2959,7 @@
     "checkBody": "Escribe tu contraseña de copias, para comprobar que la recuerdas.",
     "checkCta": "Comprobar",
     "checkRight": "Bien hecho, es la correcta.",
-    "checkWrong": "No del todo. Tu héroe está a salvo aquí: inténtalo de nuevo, o elige una nueva.",
+    "checkWrong": "No del todo. Tu aldea está a salvo aquí: inténtalo de nuevo, o elige una nueva.",
     "checkForgot": "No la recuerdo",
     "checkLater": "Más tarde",
     "checkClose": "Cerrar",
@@ -2978,9 +2978,9 @@
     "manageHold": "Tus copias están protegidas por tu contraseña. En unos días se te ofrecerá aquí una protección más sólida."
   },
   "shelter": {
-    "row": "Mi héroe a salvo",
+    "row": "Mi aldea a salvo",
     "choose": "Sin elegir aún",
-    "title": "¿Dónde guardar a tu héroe?",
+    "title": "¿Dónde guardar tu aldea?",
     "doorPhone": "En este teléfono",
     "doorPhoneNote": "Una copia al día en una carpeta que eliges. Si pierdes este teléfono, esta copia se va con él.",
     "doorPhoneOn": "Una copia al día en {{folder}}. Toca para cambiarla o pararla. Si pierdes este teléfono, esta copia se va con él.",
@@ -3009,26 +3009,26 @@
     "mobility": "Movilidad"
   },
   "level_titles": {
-    "1": "Aprendiz",
-    "2": "Novato",
-    "3": "Recluta",
-    "4": "Escudero",
-    "5": "Guerrero",
-    "6": "Luchador",
-    "7": "Veterano",
-    "8": "Campeón",
-    "9": "Élite",
-    "10": "Maestro",
-    "11": "Gran maestro",
-    "12": "Leyenda",
-    "13": "Mítico",
-    "14": "Titán",
-    "15": "Semidiós",
-    "16": "Héroe",
-    "17": "Parangón",
-    "18": "Ascendido",
-    "19": "Inmortal",
-    "20": "Divino"
+    "1": "Primera piedra",
+    "2": "Paleta",
+    "3": "Peón",
+    "4": "Plomada",
+    "5": "Escuadra",
+    "6": "Entramado",
+    "7": "Piedra angular",
+    "8": "Dintel",
+    "9": "Contrafuerte",
+    "10": "Plano",
+    "11": "Pilar",
+    "12": "Arbotante",
+    "13": "Clave de bóveda",
+    "14": "Campanario",
+    "15": "Faro",
+    "16": "Catedral",
+    "17": "Maravilla",
+    "18": "Gran Obra",
+    "19": "Muro de los siglos",
+    "20": "Bóveda celeste"
   },
   "paths": {
     "Muscle-Up": "Senda del tirón",
@@ -3053,22 +3053,22 @@
       "arrival": "Esta cueva es mi dormitorio, y tu aldea me ha despertado.",
       "departure": "Quédate con tu cueva. Dormiré en un volcán, donde hay más calma.",
       "idle": [
-        "La forja tardó más en quebrarme.",
-        "Ardes despacio, héroe.",
-        "Ceniza. Todo es ceniza.",
-        "Tu aldea sería buena yesca.",
-        "He devorado caballeros con mejor técnica."
+        "La forja hace demasiado ruido. Yo dormía.",
+        "Tómate tu tiempo. Mientras, le saco brillo a mis escamas.",
+        "Dormiría mil años más si tu aldea se callara.",
+        "Tu aldea hace ruido desde el amanecer. ¿Es a propósito?",
+        "¿Haces una pausa? Yo mantengo caliente mi cueva."
       ],
       "crit": [
-        "Ese quemaba.",
-        "Así que la brasa muerde.",
-        "Cuidado, héroe. Empiezas a impresionarme."
+        "Ese golpe me ha hecho escupir una llama.",
+        "Ese me ha soltado una escama. Le tenía cariño.",
+        "Cuidado. Empiezas a impresionarme."
       ],
-      "resist": ["A las escamas no les importa tu fuerza.", "Me estás puliendo la armadura."],
+      "resist": ["Resbala por mis escamas.", "Mis escamas son más duras que ese golpe."],
       "enrage": [
-        "¡Entonces ardemos los dos!",
-        "¡Me llevaré el cielo conmigo!",
-        "¡Ven, pues! ¡El fuego te recuerda!"
+        "¡Basta! ¡Quiero mi cueva, y en silencio!",
+        "¡Yo soy el que escupe fuego! ¡Un poco de respeto!",
+        "¿Quién ha encendido fuego en mi cueva? ¡Ese es mi trabajo!"
       ]
     },
     "stone_golem": {
@@ -3080,17 +3080,21 @@
       "idle": [
         "Yo estaba aquí antes que tu aldea.",
         "Las montañas no tienen prisa.",
-        "Desgástame, pues.",
-        "Tus antepasados ya me picaban.",
-        "Cuenta tus series. Yo cuento siglos."
+        "Golpea cuanto quieras. Soy de piedra.",
+        "Siéntate encima de mí entre serie y serie. Soy una buena roca.",
+        "A mi montaña le faltan piedras. Sé dónde están."
       ],
       "crit": [
         "Una grieta. Una sola.",
-        "Has encontrado la veta.",
+        "Ese golpe me ha hecho soltar una piedrecita.",
         "Otra vez. Golpea ahí otra vez, si te atreves."
       ],
-      "resist": ["Piedra contra piedra.", "Golpeas donde soy más grueso."],
-      "enrage": ["¡Caeré sobre ti!", "¡Hasta las ruinas pesan!", "¡La cantera será tu tumba!"]
+      "resist": ["Nada. Ahí soy puro granito.", "Golpeas donde soy más grueso."],
+      "enrage": [
+        "¡He vuelto a contar! ¡Falta un muro entero!",
+        "¡Cada piedra de esta aldea es mía!",
+        "¡Devuélveme mis piedras! ¡Hasta las pequeñas!"
+      ]
     },
     "shadow_serpent": {
       "name": "Sombra Enroscada",
@@ -3099,22 +3103,25 @@
       "arrival": "Tu aldea tiene demasiados faroles. Vengo a apagarlos y a quedarme con la noche.",
       "departure": "Con tantos faroles, acabaré mi noche en otro sitio.",
       "idle": [
-        "Ya estoy detrás de ti.",
-        "Respira. Puedo esperar.",
-        "Tu sombra es prestada.",
-        "Descansa. Es cuando mejor trabajo.",
-        "Con cada repetición, me enrosco un poco más cerca."
+        "Apaga los faroles, haz el favor.",
+        "Espero a la noche. De noche, toda la aldea queda en sombra.",
+        "Me deslizo bajo las puertas sin hacer ruido. Nunca me oyes llegar.",
+        "Cuanto más crece tu aldea, más rincones oscuros tiene para mí.",
+        "Una sombra fresquita bajo tu muro. Me instalo."
       ],
       "crit": [
-        "Me has visto. Qué raro.",
-        "Rápido. Más que el anterior.",
-        "Ese me atravesó. ¿Cómo?"
+        "Me has visto. Es raro.",
+        "Rápido. Ese golpe no lo vi venir.",
+        "Ese ha iluminado un rincón. No me gusta."
       ],
-      "resist": ["Has golpeado donde no estaba.", "Los anillos no se rompen, héroe."],
+      "resist": [
+        "Fallaste. Me deslicé a un lado.",
+        "Me deslicé a la sombra. Tu golpe solo alcanzó la mitad de mí."
+      ],
       "enrage": [
-        "¡Entonces la oscuridad vendrá con colmillos!",
+        "¡Apaga esos faroles! ¡Todos!",
         "¡Se acabó esperar!",
-        "¡Llevaré tu sombra como una corona!"
+        "¡Otro farol encendido! ¡Ya basta!"
       ]
     },
     "forest_titan": {
@@ -3124,22 +3131,22 @@
       "arrival": "Hazte a un lado, mis raíces pasaban por aquí antes que tus muros.",
       "departure": "Volveré en primavera a ver tu manzano, está bien cuidado.",
       "idle": [
-        "He sobrevivido a mejores que tú.",
-        "Estaciones, héroe. Yo cuento en estaciones.",
-        "Crece, o sé tierra.",
-        "El bosque se queda con quien abandona.",
-        "Tu sudor riega mis raíces. Sigue."
+        "Una hoja al año. ¿Por qué iba a correr?",
+        "Cuento el tiempo en estaciones. Tu pausa, para mí, no dura nada.",
+        "Estos adoquines me hacen cosquillas, y soy demasiado educado para decirlo.",
+        "Un pájaro anida en mis ramas. No hagas mucho ruido.",
+        "Mis raíces avanzan más rápido cuando nadie mira."
       ],
       "crit": [
-        "Eso lo ha notado el duramen.",
-        "Cortas hondo. Bien.",
-        "Una tormenta me quitó menos, una vez."
+        "Mi tronco ha crujido. Buen golpe.",
+        "Ese ha llegado hasta mis hojas.",
+        "Ninguna tormenta me había sacudido así."
       ],
-      "resist": ["Corteza, héroe. Solo corteza.", "La madera se bebe tus golpes."],
+      "resist": ["Corteza. Solo corteza.", "Golpeas el musgo. No siento nada."],
       "enrage": [
-        "¡Despierta toda la arboleda!",
-        "¡Raíces hasta el hueso!",
-        "¡He enterrado a héroes más fuertes que tú!"
+        "¡Todo el bosque se despierta!",
+        "¡Aparta tu aldea un poco más lejos! ¡Solo un poco!",
+        "¡Tengo raíces bajo todos tus adoquines! ¡Todos!"
       ]
     },
     "wind_wraith": {
@@ -3149,25 +3156,22 @@
       "arrival": "Perdona por los postigos, pero el viento que mueve tu molino es mío.",
       "departure": "Tu molino gira sin mí. Muy bien, soplaré en otro sitio.",
       "idle": [
-        "Golpeas al aire.",
+        "Golpeas en el vacío.",
         "Atrápame, pues.",
-        "Soy el aire que respiras.",
-        "Tus pulmones me pertenecen. Los vaciaré.",
-        "Sopla más fuerte, pequeño fuelle."
+        "¿Has visto volar ese sombrero? Era yo.",
+        "Soplo para llevarme tu colada, y solo se seca. No era el plan.",
+        "Los postigos que golpean soy yo."
       ],
       "crit": [
-        "¡Has golpeado al viento!",
+        "Has golpeado al viento.",
         "Hasta yo he notado la corriente.",
-        "Aprendes a golpear lo que no está."
+        "¿Cómo haces para tocar el viento?"
       ],
-      "resist": [
-        "A través de mí. Siempre a través de mí.",
-        "A una ráfaga no se le hacen moratones."
-      ],
+      "resist": ["A través de mí. Siempre a través de mí.", "Una ráfaga no se retiene."],
       "enrage": [
-        "¡Que se desate la tormenta!",
-        "¡Dispersaré tu aldea!",
-        "¡Respira mientras puedas!"
+        "¡Ahora soy una tormenta! ¡De las de verdad!",
+        "¡Esparciré tu colada, hasta la última sábana!",
+        "¡Todo el viento de aquí es mío!"
       ]
     },
     "iron_golem": {
@@ -3178,21 +3182,21 @@
       "departure": "Quédate con tu hierro. Un barón no persigue herraduras.",
       "idle": [
         "La fundición nunca duerme. Yo tampoco.",
-        "Me construyeron para trabajar más que tú.",
-        "El óxido es paciente, héroe.",
-        "Cuotas, héroe. La mía es tu derrota.",
-        "He prensado más de lo que tú levantarás jamás."
+        "Tu Herrero me mira de reojo. Teme por su hierro.",
+        "Entre serie y serie también me llaman señor Barón.",
+        "Un barón necesita hierro. El tuyo servirá.",
+        "Tu hierro brilla más que mi armadura. Inaceptable."
       ],
       "crit": [
         "Un remache menos. Lo he notado saltar.",
-        "Golpeas como un martillo que va en serio.",
-        "Garantía anulada. Buen golpe."
+        "Ese me ha abollado.",
+        "Una placa menos, y ya no las fabrican."
       ],
-      "resist": ["El hierro no se amorata.", "Solo haces sonar mis placas."],
+      "resist": ["El hierro no se dobla por tan poco.", "Solo haces sonar mis placas, nada más."],
       "enrage": [
-        "¡El horno toma el mando!",
-        "¡Me fundiré antes de arrodillarme!",
-        "¡Toda la fundición muere conmigo!"
+        "¡Me pongo al rojo! ¡Devuélveme ese hierro!",
+        "¡Un barón no retrocede ante nadie! ¡Y menos ante una aldea!",
+        "¡Todo este hierro es mío! ¡Hasta el último clavo!"
       ]
     }
   },
@@ -3216,13 +3220,13 @@
     ],
     "consecutive_days": [
       {
-        "line_one": "¡Has entrenado {{count}} día seguido! Tómate un día de descanso para no sobreentrenarte.",
-        "line_other": "¡Has entrenado {{count}} días seguidos! Tómate un día de descanso para no sobreentrenarte.",
+        "line_one": "¡Ni un día de descanso desde hace {{count}} día! Tómate uno para evitar el sobreentrenamiento.",
+        "line_other": "¡Ni un día de descanso desde hace {{count}} días! Tómate uno para evitar el sobreentrenamiento.",
         "line_many": "¡Has entrenado {{count}} días seguidos! Tómate un día de descanso para no sobreentrenarte."
       },
       {
-        "line_one": "{{count}} día seguido sin parar. Hasta los héroes necesitan un respiro.",
-        "line_other": "{{count}} días seguidos sin parar. Hasta los héroes necesitan un respiro.",
+        "line_one": "{{count}} día seguido sin pausa. Hasta el Herrero deja el martillo.",
+        "line_other": "{{count}} días seguidos sin pausa. Hasta el Herrero deja el martillo.",
         "line_many": "{{count}} días seguidos sin parar. Hasta los héroes necesitan un respiro."
       },
       {
@@ -3233,8 +3237,8 @@
     ],
     "high_volume": [
       {
-        "line_one": "¡{{count}} entrenamiento esta semana! Tu cuerpo necesita tiempo para recuperarse y hacerse más fuerte.",
-        "line_other": "¡{{count}} entrenamientos esta semana! Tu cuerpo necesita tiempo para recuperarse y hacerse más fuerte.",
+        "line_one": "¡Has hecho {{count}} entrenamiento esta semana! Tu cuerpo necesita tiempo para recuperarse y hacerse más fuerte.",
+        "line_other": "¡Has hecho {{count}} entrenamientos esta semana! Tu cuerpo necesita tiempo para recuperarse y hacerse más fuerte.",
         "line_many": "¡{{count}} entrenamientos esta semana! Tu cuerpo necesita tiempo para recuperarse y hacerse más fuerte."
       },
       {

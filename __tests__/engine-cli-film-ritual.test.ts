@@ -71,7 +71,13 @@ describe("film --ritual", () => {
 
   withRender("a level ritual draws the level without its new pieces, and with them", () => {
     const plain = film([]);
-    const level = film(["--ritual", "level"]);
+    // with the caption's line, whose opacity follows the main piece's peak (the level plan's fade)
+    const level = film([
+      "--ritual",
+      "level",
+      "--caption",
+      "assets/images/village/iso/rituel/dust_0_0.day.webp",
+    ]);
     expect(level.r.code).toBe(0);
     expect(pixels(level.out).equals(pixels(plain.out))).toBe(false);
   });

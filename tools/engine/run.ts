@@ -988,6 +988,9 @@ function rankFilm(
   raw: string,
   a: FilmArgs,
 ): Result | Raster[] {
+  // an id that is no building has no definition for the training marks to read
+  if (!(buildingCodes as readonly string[]).includes(spec.id))
+    return bad("ritual", "a building standing at --level", raw, a.asJson);
   const before = side({ ranks: { [spec.id]: spec.from } });
   const after = side({ ranks: { [spec.id]: spec.to } });
   if ("code" in before) return before;

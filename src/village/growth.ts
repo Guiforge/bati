@@ -159,7 +159,7 @@ function start(
   ids: readonly BuildingId[],
   stages: readonly BuildingId[],
   now: number,
-  ritual = false,
+  ritual: boolean,
 ): Result {
   const items = [...new Set(ids)].map((id, n): GrowthItem => {
     if (n >= PLAYED) return { id, moment: "swap" };

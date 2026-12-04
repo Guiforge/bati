@@ -85,6 +85,7 @@ describe("film --ritual", () => {
   test.each([
     [["--ritual", "nonsense"], "12"],
     [["--ritual", "quarry:3-2"], "12"],
+    [["--ritual", "nothing_here:1-2"], "12"],
     [["--ritual", "level"], "1"],
   ])("%j at level %s is refused naming the ritual", (extra, level) => {
     const { r } = film(extra, level);

@@ -298,11 +298,25 @@ export function yardRaster(entity: Entity, w: number, h: number, k: number): Ras
   return raster;
 }
 
-/** The patch of one skirt entity in a light at `SKIRT_PX_PER_DP`, ceil(pose * k) pixels, unencoded. */
+/** The patch of one skirt entity in a light at `SKIRT_PX_PER_DP`, ceil(pose * k) pixels, unencoded: its painted box, padded transparent right and down. */
 function skirtRaster(entity: Entity, light: Light): Raster {
   const k = SKIRT_PX_PER_DP;
+  const raster = paintedRaster(entity, light);
   const w = Math.ceil(entity.pose.w * k);
   const h = Math.ceil(entity.pose.h * k);
+  if (w === raster.w && h === raster.h) return raster;
+  const out: Raster = { w, h, data: new Uint8Array(w * h * 4) };
+  for (let y = 0; y < raster.h; y++)
+    out.data.set(raster.data.subarray(y * raster.w * 4, (y + 1) * raster.w * 4), y * w * 4);
+  return out;
+}
+
+/** The painted box of a skirt (`traits.painted`, else its pose) at `SKIRT_PX_PER_DP`, ceil(box * k) pixels. */
+function paintedRaster(entity: Entity, light: Light): Raster {
+  const k = SKIRT_PX_PER_DP;
+  const [pw, ph] = entity.traits.painted ?? [entity.pose.w, entity.pose.h];
+  const w = Math.ceil(pw * k);
+  const h = Math.ceil(ph * k);
   const raster = yardRaster(entity, w, h, k);
   // G8L-33: a quieter apron, by day and so by night, whose grade starts from it
   calm(raster.data, w, h, () => CALM.apron);

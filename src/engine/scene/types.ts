@@ -159,6 +159,8 @@ export type Entity = {
     mirror?: true;
     /** A skirt's earth patch outline in map dp. */
     patch?: readonly Point[];
+    /** A skirt's painted box size in dp, from its pose's corner: the pose past it is transparent padding (SKIRT_CANVAS_DP). */
+    painted?: readonly [number, number];
     /** The earth look of a skirt's patch, a dressing.json kit entry. */
     look?: string;
     /** A skirt piece's grid point, absolute, and its decor art name. */

@@ -44,6 +44,17 @@ const box = (poly: readonly Point[]): Rect => {
   };
 };
 
+/**
+ * A skirt's pose is its box padded right and down to a multiple of this many dp, transparent, so skirts of near sizes
+ * share one decode size (distinctDecodePairs, owner 2026-12-04); `traits.painted` keeps the box the image paints.
+ */
+const SKIRT_CANVAS_DP = 8;
+const padded = (r: Rect): Rect => ({
+  ...r,
+  w: Math.ceil(r.w / SKIRT_CANVAS_DP) * SKIRT_CANVAS_DP,
+  h: Math.ceil(r.h / SKIRT_CANVAS_DP) * SKIRT_CANVAS_DP,
+});
+
 const corners = (r: Rect): Point[] => [
   [r.x, r.y],
   [r.x + r.w, r.y + r.h],
@@ -96,6 +107,8 @@ function skirtOf(
     configId: b.configId,
   };
   const id = entityId("skirt", b.configId, [cx, cy]);
+  // the box holds the pool too (G8L-06), and the building's cast shadow (G8L-41), baked into the same image
+  const painted = box([...dp, ...poolCorners(b.footprint, id), ...corners(castBox(b.pose))]);
   const patch: Entity = {
     ...base,
     kind: "skirt",
@@ -105,13 +118,13 @@ function skirtOf(
     id,
     footprint: b.footprint,
     slot: [],
-    // the box holds the pool too (G8L-06), and the building's cast shadow (G8L-41), baked into the same image
-    pose: box([...dp, ...poolCorners(b.footprint, id), ...corners(castBox(b.pose))]),
+    pose: padded(painted),
     // ponytail: `look` names nothing yet; G7-15 defines where earth looks live and draws the patch with it.
     // G8L-41: the cast shadow is the drawn stage's, so the image is chosen by it (art.ts bodyVisualOf)
     traits: {
       patch: dp,
       look: kit.earth.look,
+      painted: [painted.w, painted.h],
       ...(b.traits.shadowStage && { shadowStage: b.traits.shadowStage }),
     },
   };

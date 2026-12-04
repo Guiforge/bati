@@ -1524,13 +1524,13 @@
       "legende": {
         "campfire": {
           "rough": "Una chispa prende. La oscuridad retrocede un paso.",
-          "solid": "La pila de leña es más alta que quien la apiló.",
+          "solid": "Bancos alrededor del fuego. El perro ya ha elegido el suyo.",
           "grand": "Un pastor, dos colinas más allá, ha visto el humo."
         },
         "tent": {
           "rough": "Tensaron una lona y hicieron de ella un hogar.",
           "solid": "Lona remendada, cama seca. La lluvia puede llamar cuanto quiera.",
-          "grand": "Un pabellón de rayas con estandarte y un perro dormido en el mejor sitio."
+          "grand": "Bajo la tienda, un cofre que el aprendiz intentó abrir con tres llaves y una cuchara."
         },
         "training_dummy": {
           "rough": "Atado a su poste, el muñeco de paja encaja cada golpe en silencio.",
@@ -1560,7 +1560,7 @@
         "windmill": {
           "rough": "Cuatro aspas desnudas esperan el primer viento de verdad.",
           "solid": "Incluso en calma, las aspas atrapan la brisa más leve.",
-          "grand": "Polvo de harina en la luz de la tarde. Todos vuelven algo más blancos."
+          "grand": "El molino tiene una galería, y el molinero sale a tomar el aire entre dos sacos de harina."
         },
         "farm": {
           "rough": "El espantapájaros ya está puesto, antes de que haya algo que guardar.",
@@ -1585,7 +1585,7 @@
         "castle_wall": {
           "rough": "Una hilera de estacas mantiene la noche a distancia cortés.",
           "solid": "Por el nuevo adarve de piedra pasan botas cada hora.",
-          "grand": "La puerta sigue abierta y los estandartes restallan encima."
+          "grand": "Una puerta en el muro. La cabra sigue pasando por encima."
         },
         "armory": {
           "rough": "En los soportes aún no cuelga nada, pero ya huele a aceite.",
@@ -1594,7 +1594,7 @@
         },
         "fountain": {
           "rough": "Una pila de piedra espera sus primeras gotas.",
-          "solid": "Contén el aliento y oirás el chorro tararear.",
+          "solid": "En el silencio se oye el chorro tararear.",
           "grand": "Un cantero cincela la última figura en el brocal."
         },
         "observatory": {
@@ -1608,7 +1608,7 @@
           "grand": "En enero, esta granja seguirá alimentando al pueblo."
         },
         "dragon_lair": {
-          "rough": "Lo que vive aquí dejó marcas de garras largas como un brazo.",
+          "rough": "Alguien ha firmado la pared de la cueva con una garra.",
           "solid": "De noche sale humo tibio de la cueva.",
           "grand": "Una sola moneda de oro yace en la ceniza, aún caliente."
         },

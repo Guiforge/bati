@@ -1454,13 +1454,13 @@
       "legende": {
         "campfire": {
           "rough": "One spark takes. The dark backs off a step.",
-          "solid": "The woodpile is taller than the man who stacked it.",
+          "solid": "Benches round the fire. The dog has already picked his.",
           "grand": "A shepherd two hills away has spotted the smoke."
         },
         "tent": {
           "rough": "They pulled a canvas tight and made a home of it.",
           "solid": "Patched canvas, dry bed. Rain can knock all it likes.",
-          "grand": "A striped pavilion with a banner, and a dog asleep in the best spot."
+          "grand": "Under the tent, a chest the apprentice has tried to open with three keys and a spoon."
         },
         "training_dummy": {
           "rough": "Bound to a post with rope, the straw dummy takes every blow in silence.",
@@ -1490,7 +1490,7 @@
         "windmill": {
           "rough": "Four bare sails wait for the first real wind.",
           "solid": "Even on a calm day, the sails catch the faintest breeze.",
-          "grand": "Flour dust hangs in the evening light. Everyone goes home a little whiter."
+          "grand": "The mill has a gallery, and the miller steps out there for air between sacks of flour."
         },
         "farm": {
           "rough": "The scarecrow is up before there is anything to guard.",
@@ -1515,7 +1515,7 @@
         "castle_wall": {
           "rough": "A line of stakes keeps the night at a polite distance.",
           "solid": "Along the new stone walkway, boots pass on the hour.",
-          "grand": "The gate stands open, banners snapping above it."
+          "grand": "A gate in the wall. The goat still goes over the top."
         },
         "armory": {
           "rough": "Nothing hangs on the racks yet, but the air already smells of oil.",
@@ -1524,7 +1524,7 @@
         },
         "fountain": {
           "rough": "A stone basin waits for its first drops.",
-          "solid": "Hold your breath and you can hear the jet humming.",
+          "solid": "In the quiet, you can hear the jet humming.",
           "grand": "A mason is chiselling the last figure on the rim."
         },
         "observatory": {
@@ -1538,7 +1538,7 @@
           "grand": "Come January, this barn will still be feeding the village."
         },
         "dragon_lair": {
-          "rough": "Something that lives here left claw marks as long as an arm.",
+          "rough": "Someone signed the cave wall with a claw.",
           "solid": "At night, warm smoke curls out of the cave.",
           "grand": "A single gold coin lies in the ash, still hot."
         },

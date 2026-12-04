@@ -1544,13 +1544,13 @@
       "legende": {
         "campfire": {
           "rough": "Une étincelle prend. La nuit recule d'un pas.",
-          "solid": "Le tas de bois est plus haut que celui qui l'a empilé.",
+          "solid": "Des bancs autour du feu. Le chien a déjà choisi le sien.",
           "grand": "Un berger, deux collines plus loin, a repéré la fumée."
         },
         "tent": {
           "rough": "On a tendu une toile et on en a fait une maison.",
           "solid": "Toile rapiécée, lit au sec. La pluie peut toujours tambouriner.",
-          "grand": "Un pavillon rayé, une bannière, et un chien endormi à la meilleure place."
+          "grand": "Sous la tente, un coffre que l'apprenti a essayé d'ouvrir avec trois clés et une cuillère."
         },
         "training_dummy": {
           "rough": "Ficelé à son poteau, le mannequin de paille encaisse tout sans un mot.",
@@ -1580,7 +1580,7 @@
         "windmill": {
           "rough": "Quatre ailes nues attendent le premier vrai vent.",
           "solid": "Même par temps calme, les ailes attrapent la moindre brise.",
-          "grand": "La farine flotte dans la lueur du soir. Chacun rentre un peu plus blanc."
+          "grand": "Le moulin a une galerie, et le meunier y prend l'air entre deux sacs de farine."
         },
         "farm": {
           "rough": "L'épouvantail est déjà planté, et il n'y a encore rien à garder.",
@@ -1605,7 +1605,7 @@
         "castle_wall": {
           "rough": "Une ligne de pieux tient la nuit à bonne distance.",
           "solid": "Sur le chemin de ronde neuf, des bottes passent à chaque heure.",
-          "grand": "La porte reste ouverte, sous des bannières qui claquent."
+          "grand": "Une porte dans le mur. La chèvre passe toujours par-dessus."
         },
         "armory": {
           "rough": "Rien ne pend encore aux râteliers, mais l'air sent déjà l'huile.",
@@ -1614,7 +1614,7 @@
         },
         "fountain": {
           "rough": "Un bassin de pierre attend ses premières gouttes.",
-          "solid": "Retiens ton souffle et tu entends le jet fredonner.",
+          "solid": "Dans le silence, on entend le jet fredonner.",
           "grand": "Un tailleur de pierre cisèle la dernière figure sur la margelle."
         },
         "observatory": {
@@ -1628,7 +1628,7 @@
           "grand": "En janvier, cette grange nourrira encore le village."
         },
         "dragon_lair": {
-          "rough": "Ce qui vit ici a laissé des griffures longues comme un bras.",
+          "rough": "Quelqu'un a signé la paroi de la grotte, à coups de griffes.",
           "solid": "La nuit, une fumée tiède s'enroule hors de la caverne.",
           "grand": "Une seule pièce d'or dans la cendre, encore chaude."
         },

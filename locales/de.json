@@ -1454,13 +1454,13 @@
       "legende": {
         "campfire": {
           "rough": "Ein Funke fängt. Die Dunkelheit weicht einen Schritt zurück.",
-          "solid": "Der Holzstapel ist höher als der Mann, der ihn aufgeschichtet hat.",
+          "solid": "Bänke ums Feuer. Der Hund hat sich seine schon ausgesucht.",
           "grand": "Ein Schäfer, zwei Hügel weiter, hat den Rauch bemerkt."
         },
         "tent": {
           "rough": "Man hat eine Plane gespannt und ein Zuhause daraus gemacht.",
           "solid": "Geflickte Plane, trockenes Bett. Der Regen kann klopfen, so viel er will.",
-          "grand": "Ein gestreiftes Zelt mit Banner und ein Hund, der am besten Platz schläft."
+          "grand": "Im Zelt eine Truhe, die der Lehrling mit drei Schlüsseln und einem Löffel öffnen wollte."
         },
         "training_dummy": {
           "rough": "An seinen Pfahl gebunden, steckt der Strohmann jeden Schlag stumm ein.",
@@ -1490,7 +1490,7 @@
         "windmill": {
           "rough": "Vier nackte Flügel warten auf den ersten echten Wind.",
           "solid": "Selbst bei Flaute fangen die Flügel den leisesten Hauch.",
-          "grand": "Mehlstaub hängt im Abendlicht. Alle gehen etwas weißer nach Hause."
+          "grand": "Die Mühle hat eine Galerie, auf der der Müller zwischen zwei Mehlsäcken Luft schnappt."
         },
         "farm": {
           "rough": "Die Vogelscheuche steht schon, bevor es etwas zu bewachen gibt.",
@@ -1515,7 +1515,7 @@
         "castle_wall": {
           "rough": "Eine Pfahlreihe hält die Nacht auf höflichem Abstand.",
           "solid": "Auf dem neuen Wehrgang aus Stein gehen jede Stunde Stiefel vorbei.",
-          "grand": "Das Tor steht offen, darüber knattern Banner."
+          "grand": "Ein Tor in der Mauer. Die Ziege geht trotzdem drüber."
         },
         "armory": {
           "rough": "An den Gestellen hängt noch nichts, aber es riecht schon nach Öl.",
@@ -1524,7 +1524,7 @@
         },
         "fountain": {
           "rough": "Ein Steinbecken wartet auf seine ersten Tropfen.",
-          "solid": "Halt den Atem an, und du hörst den Strahl summen.",
+          "solid": "In der Stille hört man den Strahl summen.",
           "grand": "Ein Steinmetz meißelt die letzte Figur in den Rand."
         },
         "observatory": {
@@ -1538,7 +1538,7 @@
           "grand": "Im Januar wird diese Scheune das Dorf noch immer ernähren."
         },
         "dragon_lair": {
-          "rough": "Was hier wohnt, hat armlange Kratzspuren hinterlassen.",
+          "rough": "Jemand hat die Höhlenwand mit einer Kralle signiert.",
           "solid": "Nachts kringelt warmer Rauch aus der Höhle.",
           "grand": "Eine einzelne Goldmünze liegt in der Asche, noch heiß."
         },

@@ -1460,7 +1460,7 @@
         "tent": {
           "rough": "They pulled a canvas tight and made a home of it.",
           "solid": "Patched canvas, dry bed. Rain can knock all it likes.",
-          "grand": "Under the tent, a chest the apprentice has tried to open with three keys and a spoon."
+          "grand": "A chest under the tent. The apprentice has tried three keys and a spoon."
         },
         "training_dummy": {
           "rough": "Bound to a post with rope, the straw dummy takes every blow in silence.",
@@ -1490,7 +1490,7 @@
         "windmill": {
           "rough": "Four bare sails wait for the first real wind.",
           "solid": "Even on a calm day, the sails catch the faintest breeze.",
-          "grand": "The mill has a gallery, and the miller steps out there for air between sacks of flour."
+          "grand": "The mill has a gallery, where the miller takes the air between sacks of flour."
         },
         "farm": {
           "rough": "The scarecrow is up before there is anything to guard.",

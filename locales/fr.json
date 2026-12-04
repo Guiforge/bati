@@ -1550,7 +1550,7 @@
         "tent": {
           "rough": "On a tendu une toile et on en a fait une maison.",
           "solid": "Toile rapiécée, lit au sec. La pluie peut toujours tambouriner.",
-          "grand": "Sous la tente, un coffre que l'apprenti a essayé d'ouvrir avec trois clés et une cuillère."
+          "grand": "Un coffre sous la tente. L'apprenti a essayé trois clés et une cuillère."
         },
         "training_dummy": {
           "rough": "Ficelé à son poteau, le mannequin de paille encaisse tout sans un mot.",

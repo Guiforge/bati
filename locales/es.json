@@ -1530,7 +1530,7 @@
         "tent": {
           "rough": "Tensaron una lona y hicieron de ella un hogar.",
           "solid": "Lona remendada, cama seca. La lluvia puede llamar cuanto quiera.",
-          "grand": "Bajo la tienda, un cofre que el aprendiz intentó abrir con tres llaves y una cuchara."
+          "grand": "Un cofre bajo la tienda. El aprendiz ya probó tres llaves y una cuchara."
         },
         "training_dummy": {
           "rough": "Atado a su poste, el muñeco de paja encaja cada golpe en silencio.",
@@ -1560,7 +1560,7 @@
         "windmill": {
           "rough": "Cuatro aspas desnudas esperan el primer viento de verdad.",
           "solid": "Incluso en calma, las aspas atrapan la brisa más leve.",
-          "grand": "El molino tiene una galería, y el molinero sale a tomar el aire entre dos sacos de harina."
+          "grand": "El molino tiene una galería, y el molinero toma el aire entre sacos de harina."
         },
         "farm": {
           "rough": "El espantapájaros ya está puesto, antes de que haya algo que guardar.",

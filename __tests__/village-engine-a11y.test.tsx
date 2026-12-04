@@ -162,9 +162,9 @@ const HOST_COUNTS = {
   // G8L-26: 153 -> 157 on the final layout
   // 2026-12-04: 61 -> 62 at noon and 23:30, measured after the Dec 1 to 3 lots (not bisected); the walk rule held.
   // svg 39 -> 57 at noon: the tab's day is a misty one since 0726a34d1, three mist patches of 6 svg hosts each
-  noon: { images: 62, svg: 57, layers: 8, stops: 5, openStops: 23 },
+  noon: { images: 62, svg: 57, layers: 8, stops: 6, openStops: 24 },
   // G8L-06: the level 8 night's one code pool (5 svg hosts) is baked into its skirt: 27 -> 22
-  "23:30": { images: 62, svg: 30, layers: 8, stops: 5, openStops: 23 },
+  "23:30": { images: 62, svg: 30, layers: 8, stops: 6, openStops: 24 },
 };
 describe.each([
   ["noon", 12, 0],
@@ -248,8 +248,9 @@ describe.each([
 
     test("with the drawer shut the walk reads the strip and the title only", () => {
       const seen = stops();
-      // 5 stops: the strip (button "Your village, tier 4", its own text is read with it) and the
-      // title block's four texts (name, header, level line, crest line)
+      // 6 stops: the strip (button "Your village, tier 4", its own text is read with it), the
+      // title block's four texts (name, header, level line, crest line) and the flame chip, which
+      // the lore keeps on screen in every state (never empty)
       expect(seen.length).toBe(want.stops);
       expect(buttons(seen)).toEqual(["Your village, tier 4"]);
     });
@@ -258,7 +259,7 @@ describe.each([
       await fireEvent.press(screen.getByTestId("village-drawer-open"));
       await screen.findAllByTestId("village-building-row", { hidden: true });
       const seen = stops();
-      // 23 stops: the strip and the title block (5), the drawer's heading text, Close button and 10
+      // 24 stops: the strip, the title block and the flame chip (6), the drawer's heading text, Close button and 10
       // more texts (12), the Forge and Campfire rows (a button each, 2) and 4 texts that sit beside
       // them, not inside the buttons
       expect(seen.length).toBe(want.openStops);

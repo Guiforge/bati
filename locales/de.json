@@ -1460,7 +1460,7 @@
         "tent": {
           "rough": "Man hat eine Plane gespannt und ein Zuhause daraus gemacht.",
           "solid": "Geflickte Plane, trockenes Bett. Der Regen kann klopfen, so viel er will.",
-          "grand": "Im Zelt eine Truhe, die der Lehrling mit drei Schlüsseln und einem Löffel öffnen wollte."
+          "grand": "Eine Truhe im Zelt. Der Lehrling hat drei Schlüssel und einen Löffel probiert."
         },
         "training_dummy": {
           "rough": "An seinen Pfahl gebunden, steckt der Strohmann jeden Schlag stumm ein.",
@@ -1490,7 +1490,7 @@
         "windmill": {
           "rough": "Vier nackte Flügel warten auf den ersten echten Wind.",
           "solid": "Selbst bei Flaute fangen die Flügel den leisesten Hauch.",
-          "grand": "Die Mühle hat eine Galerie, auf der der Müller zwischen zwei Mehlsäcken Luft schnappt."
+          "grand": "Die Mühle hat eine Galerie. Dort schnappt der Müller zwischen Mehlsäcken Luft."
         },
         "farm": {
           "rough": "Die Vogelscheuche steht schon, bevor es etwas zu bewachen gibt.",

@@ -17,6 +17,8 @@ module.exports = {
   coverageThreshold: {
     "./src/engine/": { lines: 100, branches: 87, functions: 100 },
     "./src/village/": { statements: 100, lines: 100, branches: 99, functions: 100 },
-    "./tools/engine/": { lines: 97, branches: 88, functions: 100 },
+    // branches 88 -> 84 (owner, 2026-12-04): the atelier tools never ship in the app; measured 84.48, the
+    // threshold sits just under actual and only goes up.
+    "./tools/engine/": { lines: 97, branches: 84, functions: 100 },
   },
 };

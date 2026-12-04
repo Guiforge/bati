@@ -1,0 +1,5 @@
+- Tu llama queda en brasas en lugar de apagarse, y su cuenta sigue escrita, en el Diario y en el widget.
+- Un jefe cede y se va, y tu victoria dice que fue tu sesión la que lo hizo ceder.
+- Dos jefes cambian de nombre: Escama de Fuego y el Barón de Hierro.
+- Tu animal pasa a ser tu guardián.
+- Los títulos de nivel cambian de nombre. Tu nivel, tus logros y tu llama no se mueven.

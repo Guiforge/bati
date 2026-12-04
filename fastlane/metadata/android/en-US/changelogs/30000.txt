@@ -1,0 +1,5 @@
+- Your flame smoulders instead of vanishing, and its count stays written, in the Journal and on the widget.
+- A boss cracks and leaves, and your victory says it was your session that cracked it.
+- Two bosses have new names: Firescale and the Iron Baron.
+- Your animal becomes your guardian.
+- Level titles have new names. Your level, achievements and flame stay as they are.

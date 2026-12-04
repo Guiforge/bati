@@ -394,7 +394,7 @@ describe("the rest poses as actor sheets", () => {
         (
           JSON.parse(
             fs.readFileSync(
-              path.join(__dirname, "..", `scripts/iso/blockouts/renders/${image}.anchor.json`),
+              path.join(__dirname, "..", `content/village/placements/anchors/${image}.anchor.json`),
               "utf8",
             ),
           ) as { pxScale: number }

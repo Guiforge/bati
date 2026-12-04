@@ -751,7 +751,7 @@ function readSheetArt(): SheetArt {
     const { anchor } = readJsonAt(`assets/images/village/iso/${image}.json`) as {
       anchor: [number, number];
     };
-    const { pxScale } = readJsonAt(`scripts/iso/blockouts/renders/${image}.anchor.json`) as {
+    const { pxScale } = readJsonAt(`content/village/placements/anchors/${image}.anchor.json`) as {
       pxScale: number;
     };
     // Snapped to 1/16: the nine heights stay within 8 % of their Blender scale and share four decode sizes (questions in review/G6-34, item 6).

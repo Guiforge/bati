@@ -533,7 +533,7 @@
     "hp": "生命值",
     "enraged": "狂暴！",
     "defeated": "已击败！",
-    "victory_title": "Boss 已击败！",
+    "victory_title": "{{boss}}认输了",
     "victory_subtitle": "巨兽已倒！",
     "fight_intro": "强敌挡住了你的去路。",
     "weakness": "弱点",
@@ -875,6 +875,17 @@
     "standing_equal": "与你的最佳持平",
     "standing_gap": "比你的最佳低 {{gap}}（{{value}}，{{date}}）",
     "tonight_epilogue": "你的战役已完成。",
+    "tonight_week_kept_0": "你这周的训练都完成了，你的火焰依然燃烧。",
+    "tonight_week_kept_1": "本周目标达成：吟游诗人已经在把它编成歌了。",
+    "tonight_week_kept_2": "你这周计划的所有训练都完成了。你的火焰稳稳燃着。",
+    "tonight_week_kept_3": "这一周守住了。铁匠点了点头，这在他那里算两次。",
+    "tonight_week_kept_4": "营火稳稳地烧着，猫也从谷仓里下来取暖了。",
+    "tonight_week_kept_5": "本周目标达成。守夜人在她的记录册里把它划了两道线。",
+    "tonight_flame_relit_0": "火重新烧了起来，你的火焰回到了{{days}}天。",
+    "tonight_flame_relit_1": "到了{{days}}天，火烧得那么旺，吟游诗人把凳子往后挪了挪。",
+    "tonight_oath_kept_0": "你达成了誓言的目标，{{animal}}向你道贺。",
+    "tonight_oath_kept_1": "誓言达成。吟游诗人已经把它编进了歌里，放在副歌。",
+    "tonight_oath_kept_2": "承诺兑现。冠军拿出粉笔，记下一分。",
     "tonight_anniversary_other": "你的村庄 {{count}} 岁了。",
     "victory_see_all": "查看全部",
     "victory_note": "今晚有什么想记下的吗？",
@@ -1003,7 +1014,7 @@
     "flame_lit_other": "天点燃",
     "flame_total_other": "天火焰累计",
     "flame_best_now": "这是你最佳的火焰。",
-    "flame_best_ended_other": "最佳火焰：{{days}} 天，止于 {{date}}。",
+    "flame_best_ended_other": "最佳火焰：{{days}} 天。",
     "month_so_far": "{{month}}至今",
     "month_vs_other": "对比 {{month}}，同样 {{count}} 天",
     "fig_quests_other": "任务",
@@ -2706,6 +2717,7 @@
     "fire_dragon": {
       "name": "火鳞",
       "legendaryName": "加冕火鳞",
+      "victory_line": "训练结束后，火鳞吐着火星，把山洞还了回来。",
       "idle": [
         "当年那座锻炉，花更久才烧裂我。",
         "你烧得慢，英雄。",
@@ -2720,6 +2732,7 @@
     "stone_golem": {
       "name": "采石王",
       "legendaryName": "采石大王",
+      "victory_line": "训练结束后，采石王把他的石头留在了你的墙里，回家去了。",
       "idle": [
         "你的村庄在之前，我就在了。",
         "山不急。",
@@ -2734,6 +2747,7 @@
     "shadow_serpent": {
       "name": "夜蟒",
       "legendaryName": "巨型夜蟒",
+      "victory_line": "你的训练点亮了最后一盏灯笼。夜蟒无处可藏了。",
       "idle": [
         "我已经在你身后了。",
         "呼吸，我等得起。",
@@ -2748,6 +2762,7 @@
     "forest_titan": {
       "name": "根父",
       "legendaryName": "根祖父",
+      "victory_line": "训练结束后，根父把他的根从你的铺路石下抽了出来。",
       "idle": [
         "比这更好的，我也熬过去了。",
         "按季算，英雄，我数的是季。",
@@ -2762,6 +2777,7 @@
     "wind_wraith": {
       "name": "狂风怨灵",
       "legendaryName": "风暴怨灵",
+      "victory_line": "你比他的风撑得更久。狂风怨灵化作一阵微风离开了。",
       "idle": [
         "你在对着天气挥拳。",
         "那来抓我啊。",
@@ -2776,6 +2792,7 @@
     "iron_golem": {
       "name": "铁甲男爵",
       "legendaryName": "精钢男爵",
+      "victory_line": "训练结束后，铁甲男爵走了，没带走你一片铁。",
       "idle": [
         "铸造厂不睡，我也不睡。",
         "他们造我，是为了比你能熬。",

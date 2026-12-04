@@ -554,7 +554,7 @@
     "hp": "LP",
     "enraged": "RASEND!",
     "defeated": "BESIEGT!",
-    "victory_title": "Boss besiegt!",
+    "victory_title": "{{boss}} hat nachgegeben",
     "victory_subtitle": "Die Bestie ist gefallen!",
     "fight_intro": "Ein mächtiger Gegner versperrt dir den Weg.",
     "weakness": "Schwäche",
@@ -927,6 +927,17 @@
     "standing_equal": "Gleichauf mit deiner besten",
     "standing_gap": "{{gap}} unter deiner besten ({{value}}, {{date}})",
     "tonight_epilogue": "Deine Kampagne ist abgeschlossen.",
+    "tonight_week_kept_0": "Deine Sitzungen der Woche sind erledigt, und deine Flamme brennt weiter.",
+    "tonight_week_kept_1": "Wochenziel erreicht: Der Minnesänger macht schon ein Lied daraus.",
+    "tonight_week_kept_2": "Alle Sitzungen, die du für diese Woche geplant hast, sind erledigt. Deine Flamme hält stand.",
+    "tonight_week_kept_3": "Woche gehalten. Der Schmied hat genickt, was bei ihm doppelt zählt.",
+    "tonight_week_kept_4": "Das Lagerfeuer hält, und die Katze ist aus der Scheune gekommen, um sich zu wärmen.",
+    "tonight_week_kept_5": "Wochenziel erreicht. Die Wächterin hat es zweimal in ihrem Register unterstrichen.",
+    "tonight_flame_relit_0": "Das Feuer springt wieder an, und deine Flamme steht wieder bei {{days}} Tagen.",
+    "tonight_flame_relit_1": "Bei {{days}} Tagen springt das Feuer so heftig wieder an, dass der Minnesänger seinen Hocker zurückzieht.",
+    "tonight_oath_kept_0": "Du hast das Ziel deines Schwurs erreicht, und {{animal}} gratuliert dir.",
+    "tonight_oath_kept_1": "Schwur gehalten. Der Minnesänger hat ihn schon in sein Lied aufgenommen, in den Refrain.",
+    "tonight_oath_kept_2": "Versprechen gehalten. Die Kämpferin hat ihre Kreide geholt, um einen Punkt zu markieren.",
     "tonight_anniversary_one": "Dein Dorf ist ein Jahr alt.",
     "tonight_anniversary_other": "Dein Dorf ist {{count}} Jahre alt.",
     "expedition_lap": "Aktuelle Wegstunde",
@@ -1058,8 +1069,8 @@
     "flame_best_now": "Das ist deine beste Flamme.",
     "flame_dormant": "in Ruhe",
     "flame_dormant_note": "Jede Einheit oder Tour hält sie in Ruhe.",
-    "flame_best_ended_one": "Beste Flamme: {{days}} Tag (zu Ende am {{date}}).",
-    "flame_best_ended_other": "Beste Flamme: {{days}} Tage (zu Ende am {{date}}).",
+    "flame_best_ended_one": "Beste Flamme: {{days}} Tag.",
+    "flame_best_ended_other": "Beste Flamme: {{days}} Tage.",
     "flame_since": "Brennt seit dem {{date}}.",
     "flame_span": "Brannte vom {{from}} bis zum {{to}}.",
     "level_quest_easy": "Leichte Quest",
@@ -2925,6 +2936,7 @@
     "fire_dragon": {
       "name": "Feuerschuppe",
       "legendaryName": "Feuerschuppe der Gekrönte",
+      "victory_line": "Nach deiner Sitzung hat Feuerschuppe die Höhle zurückgegeben und dabei Funken gespuckt.",
       "idle": [
         "Die Schmiede hat länger gebraucht, um mich zu brechen.",
         "Du brennst langsam, Held.",
@@ -2947,6 +2959,7 @@
     "stone_golem": {
       "name": "Der Steinbruchkönig",
       "legendaryName": "Der Große Steinbruchkönig",
+      "victory_line": "Nach deiner Sitzung hat der Steinbruchkönig seine Steine in deiner Mauer gelassen und ist heimgegangen.",
       "idle": [
         "Ich war vor deinem Dorf da.",
         "Berge haben keine Eile.",
@@ -2969,6 +2982,7 @@
     "shadow_serpent": {
       "name": "Nachtschlinge",
       "legendaryName": "Nachtschlinge die Riesige",
+      "victory_line": "Deine Sitzung hat die letzte Laterne entzündet. Nachtschlinge hatte keinen Platz mehr.",
       "idle": [
         "Ich bin längst hinter dir.",
         "Atme. Ich kann warten.",
@@ -2991,6 +3005,7 @@
     "forest_titan": {
       "name": "Wurzelvater",
       "legendaryName": "Der Wurzelgroßvater",
+      "victory_line": "Nach deiner Sitzung hat Wurzelvater seine Wurzeln unter deinem Pflaster hervorgezogen.",
       "idle": [
         "Ich habe Bessere überdauert.",
         "Jahreszeiten, Held. Ich zähle in Jahreszeiten.",
@@ -3013,6 +3028,7 @@
     "wind_wraith": {
       "name": "Der Böengeist",
       "legendaryName": "Der Sturmgeist",
+      "victory_line": "Du hast länger durchgehalten als sein Wind. Der Böengeist ist als leichte Brise abgezogen.",
       "idle": [
         "Du schlägst ins Leere.",
         "Dann fang mich doch.",
@@ -3038,6 +3054,7 @@
     "iron_golem": {
       "name": "Der Eisenbaron",
       "legendaryName": "Der Stahlbaron",
+      "victory_line": "Nach deiner Sitzung ist der Eisenbaron abgezogen, ohne ein Stück von deinem Eisen.",
       "idle": [
         "Die Gießerei schläft nie. Ich auch nicht.",
         "Man hat mich gebaut, um mehr zu schuften als du.",

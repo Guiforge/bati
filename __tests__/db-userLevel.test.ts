@@ -89,25 +89,25 @@ describe("db/userLevel", () => {
   });
 
   describe("getLevelTitle", () => {
-    test("returns Apprentice for level 1", () => {
+    test("returns First Stone for level 1", () => {
       const { getLevelTitle } = require("../db/userLevel") as typeof import("../db/userLevel");
-      expect(getLevelTitle(1).en).toBe("Apprentice");
+      expect(getLevelTitle(1).en).toBe("First Stone");
     });
 
-    test("returns Master for level 10", () => {
+    test("returns Architect for level 10", () => {
       const { getLevelTitle } = require("../db/userLevel") as typeof import("../db/userLevel");
-      expect(getLevelTitle(10).en).toBe("Master");
+      expect(getLevelTitle(10).en).toBe("Architect");
     });
 
-    test("returns Divine for level 20", () => {
+    test("returns Vault of Heaven for level 20", () => {
       const { getLevelTitle } = require("../db/userLevel") as typeof import("../db/userLevel");
-      expect(getLevelTitle(20).en).toBe("Divine");
+      expect(getLevelTitle(20).en).toBe("Vault of Heaven");
     });
 
-    test("stays Divine past 20, since the level is always shown beside it", () => {
+    test("stays Vault of Heaven past 20, since the level is always shown beside it", () => {
       const { getLevelTitle } = require("../db/userLevel") as typeof import("../db/userLevel");
-      expect(getLevelTitle(25).en).toBe("Divine");
-      expect(getLevelTitle(44).fr).toBe("Divin");
+      expect(getLevelTitle(25).en).toBe("Vault of Heaven");
+      expect(getLevelTitle(44).fr).toBe("Voûte céleste");
     });
   });
 
@@ -139,7 +139,7 @@ describe("db/userLevel", () => {
       const result = await getUserLevelInfo();
       expect(result.level).toBe(1);
       expect(result.totalXp).toBe(0);
-      expect(result.title.en).toBe("Apprentice");
+      expect(result.title.en).toBe("First Stone");
     });
 
     test("returns correct level info for XP", async () => {
@@ -154,7 +154,7 @@ describe("db/userLevel", () => {
       const result = await getUserLevelInfo();
       expect(result.level).toBe(3);
       expect(result.totalXp).toBe(350);
-      expect(result.title.en).toBe("Trainee");
+      expect(result.title.en).toBe("Hod Carrier");
       expect(result.currentLevelXp).toBe(50); // 350 - 300 (level 3 start)
       expect(result.xpToNextLevel).toBe(250); // 600 (level 4 start) - 350
     });

@@ -65,11 +65,11 @@ afterAll(() => i18n.changeLanguage("en"));
 afterEach(() => jest.restoreAllMocks());
 
 describe("the Settings screen", () => {
-  it("M14: shows 'Ton animal' in the village section once the shield is revealed", async () => {
+  it("M14: shows 'Ton gardien' in the village section once the shield is revealed", async () => {
     jest.spyOn(crestDb, "getCrest").mockResolvedValue(crest);
     await mount();
     expect(await screen.findByTestId("settings-crest-animal")).toBeTruthy();
-    expect(screen.getByText("Ton animal")).toBeTruthy();
+    expect(screen.getByText("Ton gardien")).toBeTruthy();
     expect(screen.getByText("le cerf")).toBeTruthy();
   });
 

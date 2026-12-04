@@ -56,7 +56,7 @@
   "avatars": {
     "shadow": "Shadow",
     "scout": "Scout",
-    "guardian": "Guardian",
+    "guardian": "Sentinel",
     "archmage": "Archmage",
     "elder": "Elder",
     "archer": "Archer"
@@ -71,10 +71,10 @@
     "level_subtitle": "This sets your first sessions. You can change it in Settings.",
     "level_title": "Where are you at?",
     "next": "Continue",
-    "restore_cta": "Restore my hero",
-    "restore_title": "Where is your hero?",
-    "presentation_description": "Every session builds your village. Start your adventure today.",
-    "presentation_title": "Your body is\nyour fortress.",
+    "restore_cta": "Restore my village",
+    "restore_title": "Already have a village?",
+    "presentation_description": "There was nothing here. Your sessions lay the stones.",
+    "presentation_title": "Every village starts\nwith a stone.",
     "skip": "Skip",
     "valid": "A worthy name",
     "village_name_placeholder": "Your village name",
@@ -94,9 +94,9 @@
     "sworn_on": "Sworn on {{date}}",
     "abandon": "Abandon this oath",
     "abandon_title": "Abandon this oath?",
-    "abandon_body": "Its progress will be lost.",
+    "abandon_body": "The oath stops here. Your sessions stay in the journal.",
     "replace_title": "Replace your current oath?",
-    "replace_body": "The oath in force and its progress will be abandoned.",
+    "replace_body": "The current oath stops here. Your sessions stay in the journal.",
     "replace_confirm": "Swear the new oath",
     "save_error": "Could not save the oath",
     "pick_metric": "WHAT DO YOU SWEAR?",
@@ -146,7 +146,7 @@
     "language_ai_note": "This language was translated by AI, and nobody fluent has read it yet. A word that sounds wrong? Tell me through Feedback, at the bottom of this page.",
     "avatar": "AVATAR",
     "village_name": "Village name",
-    "crest_animal": "Your animal",
+    "crest_animal": "Your guardian",
     "village_section": "Your village",
     "avatar_custom": "Custom photo",
     "tap_change": "Tap to change",
@@ -491,7 +491,7 @@
     "editor_boss_lines_idle": "When you hit it",
     "editor_boss_lines_crit": "On a critical hit",
     "editor_boss_lines_enrage": "Cornered",
-    "editor_boss_lines_defeat": "When it falls",
+    "editor_boss_lines_defeat": "When it cracks",
     "editor_boss_lines_hint": "One line per row, 3 at most. They join its own; for the opening and the fall, the first one speaks.",
     "editor_boss_art_title": "Its pictures",
     "editor_boss_art_fresh": "Normal",
@@ -552,18 +552,18 @@
   },
   "boss": {
     "hp": "HP",
-    "enraged": "ENRAGED!",
-    "defeated": "DEFEATED!",
-    "victory_title": "Boss Defeated!",
-    "victory_subtitle": "The beast has fallen!",
+    "enraged": "ENRAGED",
+    "defeated": "DEFEATED",
+    "victory_title": "{{boss}} cracked",
+    "victory_subtitle": "It's off down the road.",
     "fight_intro": "A powerful foe blocks your path.",
     "weakness": "Weakness",
     "resistance": "Resistance",
     "threat": "Threat level {{rank}} of 4",
-    "final_blow": "Felled by your final blow!",
-    "triumph_subtitle": "Triumph! Felled by your own blows. +{{xp}} XP",
+    "final_blow": "Your last blow landed. It cracked.",
+    "triumph_subtitle": "Triumph. It cracked under your own blows. +{{xp}} XP",
     "matchup_hint": "Strike its weakness for 1.5× damage; its resistance halves yours.",
-    "triumph_own": "Triumph! Felled by your own blows.",
+    "triumph_own": "Triumph. It cracked under your own blows.",
     "own_pays_sessions": "An adventure you wrote only pays the XP of its sessions."
   },
   "exercise_editor": {
@@ -689,7 +689,7 @@
     "pain_rule": "Sharp pain? Stop there. Skipping costs nothing.",
     "pain_rule_last": "Sharp pain? Stop there.",
     "pain_stop": "I'm stopping, it hurts",
-    "pain_stop_line": "Good call listening to your body, nothing is lost",
+    "pain_stop_line": "You were right to stop. What's done stays done.",
     "pain_stop_quit_body": "Quitting erases this session. If it hurts, stop instead: what you did stays.",
     "overtime": "BONUS TIME",
     "pause_accessibility": "Pause session",
@@ -746,7 +746,7 @@
     "total_time_moving": "of which {{moving}} moving",
     "total_time_no_signal": "and {{time}} without signal, counted as unmeasured time",
     "up_next": "Up Next",
-    "victory_title": "Quest Complete!",
+    "victory_title": "Quest Complete",
     "village_growth_cta": "View your village",
     "xp_overshoot": "incl. +{{count}} for beating your targets",
     "xp_outing_rate": "{{moving}} moving · counted as {{effort}} of effort (outdoors a minute is worth {{rate}})",
@@ -773,7 +773,7 @@
     "reserve_hint": "Stop with 1-2 reps left in the tank, not at failure.",
     "boss_weak_point": "{{muscle}}, weak point. 50% more damage.",
     "boss_resisted": "{{muscle}}, armoured. Half the damage.",
-    "boss_down": "{{boss}} is down. The rest of this session is yours.",
+    "boss_down": "{{boss}} cracked. The rest of this session is yours.",
     "hold_check_question": "Held {{time}}?",
     "hold_check_keep": "Keep it",
     "hold_check_target": "Log the target",
@@ -884,8 +884,8 @@
     "tonight_tier_body": "Level {{level}}. The village takes on a new look.",
     "tonight_tier_plain": "The village takes on a new look.",
     "feast_view_village": "See {{name}}",
-    "feast_reveal_kicker": "{{name}} has an animal",
-    "feast_reveal_kicker_unnamed": "Your village has an animal",
+    "feast_reveal_kicker": "{{name}} has a guardian",
+    "feast_reveal_kicker_unnamed": "Your village has a guardian",
     "feast_reveal_t1": "Something stirs in the forest.",
     "feast_reveal_t2_bear": "A bear comes out of the forest.",
     "feast_reveal_t2_ermine": "An ermine slips out of the forest.",
@@ -927,6 +927,17 @@
     "standing_equal": "Equal to your best",
     "standing_gap": "{{gap}} under your best ({{value}}, {{date}})",
     "tonight_epilogue": "Your campaign is complete.",
+    "tonight_week_kept_0": "This week's sessions are done, and your flame is still burning.",
+    "tonight_week_kept_1": "Weekly quota met: the Minstrel is already making a song of it.",
+    "tonight_week_kept_2": "Every session you planned this week is done. Your flame holds strong.",
+    "tonight_week_kept_3": "Week kept. The Smith nodded, which from him counts twice.",
+    "tonight_week_kept_4": "The campfire is holding up, and the cat has come down from the barn to get warm.",
+    "tonight_week_kept_5": "This week's quota kept. The Watcher underlined it twice in her log.",
+    "tonight_flame_relit_0": "The fire catches again, and your flame is back to {{days}} days.",
+    "tonight_flame_relit_1": "At {{days}} days the fire roars back so hard the Minstrel pulls his stool back.",
+    "tonight_oath_kept_0": "You hit your oath's goal, and {{animal}} congratulates you.",
+    "tonight_oath_kept_1": "Oath kept. The Minstrel has already put it in his song, in the chorus.",
+    "tonight_oath_kept_2": "Promise kept. The Champion got out her chalk to mark a point.",
     "tonight_anniversary_one": "Your village is one year old.",
     "tonight_anniversary_other": "Your village is {{count}} years old.",
     "expedition_lap": "Current league",
@@ -1025,8 +1036,8 @@
     "lead_nothing_month": "Nothing trained in {{month}} yet.",
     "lead_record": "A new {{movement}} record {{when}}.",
     "lead_rest_lit": "Nothing today, and nothing lost: the flame holds until {{day}}.",
-    "lead_rest_dormant_one": "Nothing today. Your {{days}}-day flame is dormant.",
-    "lead_rest_dormant_other": "Nothing today. Your {{days}}-day flame is dormant.",
+    "lead_rest_dormant_one": "Nothing today. The fire is banked, your flame keeps its {{days}} day.",
+    "lead_rest_dormant_other": "Nothing today. The fire is banked, your flame keeps its {{days}} days.",
     "lead_rest_out_one": "Nothing today. {{count}} session in seven days lights the flame again.",
     "lead_rest_out_other": "Nothing today. {{count}} sessions in seven days light the flame again.",
     "lead_veteran_since": "Nothing has fallen since {{month}}.",
@@ -1055,10 +1066,10 @@
     "flame_total_one": "flame day in all",
     "flame_total_other": "flame days in all",
     "flame_best_now": "This is your best flame.",
-    "flame_dormant": "dormant",
-    "flame_dormant_note": "Every session or outing keeps it dormant.",
-    "flame_best_ended_one": "Best flame: {{days}} day, ended {{date}}.",
-    "flame_best_ended_other": "Best flame: {{days}} days, ended {{date}}.",
+    "flame_dormant": "banked",
+    "flame_dormant_note": "Every session or outing keeps the banked fire going.",
+    "flame_best_ended_one": "Best flame: {{days}} day.",
+    "flame_best_ended_other": "Best flame: {{days}} days.",
     "flame_since": "Lit since {{date}}.",
     "flame_span": "Lit from {{from}} to {{to}}.",
     "level_quest_easy": "Easy quest",
@@ -1264,7 +1275,7 @@
         "description": "Complete 10 workouts"
       },
       "sessions_25": {
-        "title": "Dedicated",
+        "title": "First Course",
         "description": "Complete 25 workouts"
       },
       "sessions_50": {
@@ -1276,7 +1287,7 @@
         "description": "Complete 100 workouts"
       },
       "sessions_250": {
-        "title": "Champion",
+        "title": "Curtain Wall",
         "description": "Complete 250 workouts"
       },
       "sessions_500": {
@@ -1397,7 +1408,7 @@
     "retry": "Retry",
     "go_back": "Go back",
     "not_now": "Not now",
-    "crit": "CRIT!",
+    "crit": "CRIT",
     "on": "On",
     "off": "Off",
     "list_and": "{{a}} and {{b}}",
@@ -1486,7 +1497,7 @@
     "crest_why_title_boar": "Why the Boar?",
     "crest_why_center_boar": "In the middle, your boar.",
     "crest_pick_desc_boar": "a bit of everything",
-    "crest_why_intro": "The animal comes from what you do most often, going by the sessions you did in Bati.",
+    "crest_why_intro": "Your guardian comes from what you do most often, going by the sessions you did in Bati.",
     "crest_why_bars": "Your first 8 sessions",
     "crest_why_flame": "At the top, your longest flame.",
     "crest_why_rings": "At the bottom, one ring for each year of the village.",
@@ -1494,10 +1505,10 @@
     "crest_why_chosen": "Your choice. Your sessions would give {{animal}}: {{n}} of the first 8 were {{part}}.",
     "crest_why_chosen_mixed": "Your choice. Your sessions, though, split: {{list}}.",
     "crest_why_boar": "Your first 8 sessions split: {{list}}.",
-    "crest_why_pick": "Choose another animal",
-    "crest_why_reset": "Go back to your sessions' animal",
-    "crest_pick_title": "Your animal",
-    "crest_pick_stage": "Whichever you choose, your animal keeps its stage: {{stage}}.",
+    "crest_why_pick": "Choose another guardian",
+    "crest_why_reset": "Go back to your sessions' guardian",
+    "crest_pick_title": "Your guardian",
+    "crest_pick_stage": "Whichever you choose, your guardian keeps its stage: {{stage}}.",
     "crest_pick_auto": "The one from your sessions ({{animal}})",
     "crest_pick_auto_sub": "{{practice}}, {{n}} of 8 sessions",
     "crest_count_strength": "strength sessions",
@@ -1566,7 +1577,7 @@
     "flame_3": "Blaze",
     "flame_4": "Inferno",
     "flame_5": "Eternal",
-    "detail_tier_driver": "Grows with your hero, level {{level}}",
+    "detail_tier_driver": "Grows with you, level {{level}}",
     "detail_muscle_driver": "{{volume}} reps of {{muscle}} training",
     "detail_style_driver": "{{volume}} reps of {{style}}",
     "detail_recent_title": "Sessions that raised it",
@@ -1626,8 +1637,8 @@
     "tier_next_kicker": "Next village tier",
     "tier_final_kicker": "Village tier",
     "tier_badge": "tier {{tier}} of {{max}}",
-    "tier_next_line_one": "The village changes its look at hero level {{level}}, {{count}} level away.",
-    "tier_next_line_other": "The village changes its look at hero level {{level}}, {{count}} levels away.",
+    "tier_next_line_one": "The village changes its look at your level {{level}}, {{count}} level away.",
+    "tier_next_line_other": "The village changes its look at your level {{level}}, {{count}} levels away.",
     "tier_final_line": "Last tier reached at level {{level}}. The village will not change its look again.",
     "tier_final_rest": "The buildings below still rise.",
     "reward_kicker": "Your quest built this",
@@ -1636,7 +1647,7 @@
     "building_rank": "rank {{level}}",
     "not_built": "Not built yet",
     "at_ceiling": "At its ceiling",
-    "next_tier": "Rises when your hero reaches level {{target}}",
+    "next_tier": "Rises when you reach level {{target}}",
     "next_prereq": "Rises when the {{building}} reaches rank {{target}}",
     "build_prereq": "Appears when the {{building}} reaches rank {{target}}",
     "build_bosses": "Built by your first boss win",
@@ -1651,7 +1662,7 @@
     "feeds_muscle_legs": "Rises with your legs",
     "feeds_style": "Rises with every rep of {{what}}",
     "feeds_prereq": "Follows the {{building}}",
-    "feeds_tier": "Grows with your hero",
+    "feeds_tier": "Grows with you",
     "feeds_bosses": "Rises with new bosses beaten",
     "feeds_rematches": "Rises with your rematches",
     "feeds_routes": "Rises with finished routes",
@@ -1703,7 +1714,7 @@
     "family_deed": "Deeds",
     "family_deed_feeds": "first wins, rematches, routes, leagues",
     "family_starter": "Starters",
-    "family_starter_feeds": "grow with your hero",
+    "family_starter_feeds": "grow with you",
     "family_unbuilt": "Not built yet · {{count}}",
     "family_unbuilt_feeds": "one session builds one",
     "family_rest": "Everything else",
@@ -1750,7 +1761,7 @@
       "A traveller passed through before dawn and left no name.",
       "The forges are quiet this morning. They will not stay that way.",
       "Frost on the rooftops. The watch changed without a word.",
-      "Lanterns burn low along the road. The village waits.",
+      "The lanterns along the road are lit. The village is quiet.",
       "Rain came in the night. The paths remember it.",
       "A dog barked at nothing, twice, then thought better of it.",
       "The bell was rung early. Nobody has said why.",
@@ -1867,13 +1878,13 @@
     "saveHint": "Anywhere you like",
     "auto": "Automatic backup",
     "autoOff": "Off",
-    "protectTitle": "Protect your hero",
-    "protectBody": "Your hero lives on this phone. Turn on automatic backup.",
-    "protectHeavyTitle": "Your hero is getting heavy",
+    "protectTitle": "Protect your village",
+    "protectBody": "Your village lives on this phone. Turn on automatic backup.",
+    "protectHeavyTitle": "Your village is getting heavy",
     "protectHeavyBody": "Google's backup stops at 25 MB. Choose a backup of your own.",
     "protectNoLockTitle": "Android isn't backing up Bati",
     "protectNoLockBody": "Your phone has no screen lock. Turn on automatic backup.",
-    "heroSize": "Your hero: {{total}} MB, of which photos {{photos}} MB",
+    "heroSize": "Your village: {{total}} MB, of which photos {{photos}} MB",
     "lastBackupToday": "Last backup: today",
     "lastBackupDays_one": "Last backup {{count}} day ago",
     "lastBackupDays_other": "Last backup {{count}} days ago",
@@ -1898,7 +1909,7 @@
     "restoreFailedTitle": "Restore stopped",
     "phase": {
       "restoring": "Putting your data in place. Do not close Bati.",
-      "restartRequired": "Done. Opening your hero… If Bati does not come back by itself, close it and open it again.",
+      "restartRequired": "Done. Opening your village… If Bati does not come back by itself, close it and open it again.",
       "failed": "Nothing was replaced. Your data is untouched. Close Bati and open it again, then try another file."
     },
     "rejected": {
@@ -2332,7 +2343,7 @@
     "rowStopped": "Stopped",
     "card": {
       "lostTitle": "Sync has stopped",
-      "lostBody": "This device no longer syncs with {{server}}, and you did not turn it off. Your hero is still here; reconnect to keep your devices in step.",
+      "lostBody": "This device no longer syncs with {{server}}, and you did not turn it off. Your village is still here; reconnect to keep your devices in step.",
       "reconnect": "Reconnect",
       "forget": "Forget it",
       "waitingTitle": "Your other device needs its password",
@@ -2391,8 +2402,8 @@
     "secretForgot": "Forgot it? On your other device: Settings, Backup password. With a fingerprint set up there, the 12 words can be shown again.",
     "useThisPassword": "Use this password",
     "pick": {
-      "whereIsIt": "Where does Bati keep your hero on your other device?",
-      "whereToKeep": "Where do you want to keep your hero?",
+      "whereIsIt": "Where does Bati keep your village on your other device?",
+      "whereToKeep": "Where do you want to keep your village?",
       "yourCloud": "your cloud",
       "back": "Another service",
       "doorNextcloud": "Nextcloud",
@@ -2406,19 +2417,19 @@
     },
     "handoff": {
       "intro": "Bati cannot reach these clouds directly yet. Two ways work today.",
-      "onceTitle": "Move your hero once",
-      "onceOnboarding": "On your other device: Settings, Save a file, and bring the file to this one (Quick Share, email, {{service}}). Then, here, tap \"Restore my hero\", then \"In a file\", and enter your Bati password.",
+      "onceTitle": "Move your village once",
+      "onceOnboarding": "On your other device: Settings, Save a file, and bring the file to this one (Quick Share, email, {{service}}). Then, here, tap \"Restore my village\", then \"In a file\", and enter your Bati password.",
       "onceSettings": "On your other device: Settings, Save a file, and bring the file to this one (Quick Share, email, {{service}}). Then, here: Settings, Restore a backup.",
       "stepTitle": "Keep your devices in step",
       "step": "Install Round Sync (F-Droid or Play), add {{service}} to it, and serve it over WebDAV. Bati then syncs through it, on this phone.",
       "roundSyncCta": "Set up with Round Sync"
     },
     "found": {
-      "title": "Your hero, found",
+      "title": "Your village, found",
       "body_one": "{{village}}: {{count}} session, last trained {{when}}. Bring it to this device?",
       "body_other": "{{village}}: {{count}} sessions, last trained {{when}}. Bring it to this device?",
-      "unnamed": "A hero",
-      "mine": "This is my hero",
+      "unnamed": "A village",
+      "mine": "This is my village",
       "notMine": "Not mine"
     },
     "folder": {
@@ -2536,7 +2547,7 @@
     },
     "boss": {
       "0": "{{boss}} staggers. {{hp}} HP left.",
-      "1": "{{boss}} is waiting. {{hp}} HP to take."
+      "1": "{{boss}}: {{hp}} HP to take."
     },
     "oath_exercise": {
       "0": "Toward your oath: rung {{n}} of {{total}}. {{quest}} awaits.",
@@ -2548,11 +2559,11 @@
     },
     "weak_muscles": {
       "0": "{{quest}} awaits. On the menu: {{muscles}}.",
-      "1": "Your day. {{quest}} catches up on what lags: {{muscles}}."
+      "1": "Your day. {{quest}} works on: {{muscles}}."
     },
     "stale_quest": {
-      "0": "{{quest}} has been waiting a while. Your day.",
-      "1": "Pick {{quest}} back up. It has been a while."
+      "0": "{{quest}}, whenever you like.",
+      "1": "Your day. {{quest}}, if you feel like it."
     },
     "first_day": {
       "0": "Your day. {{quest}}, about {{duration}}. The first building is waiting.",
@@ -2749,7 +2760,7 @@
     "rowAskAgain": "Needs your password",
     "unlock": {
       "title": "Get your password back in",
-      "body": "Encryption was turned on for your hero, but this phone does not hold the key. Your hero is safe on this phone.",
+      "body": "Encryption was turned on for your village, but this phone does not hold the key. Your village is safe on this phone.",
       "haveCta": "I already have a password",
       "newCta": "Create a new password",
       "sourceBody": "Where should Bati look for something sealed with your password?",
@@ -2797,7 +2808,7 @@
     "verifyBack": "See my words again",
     "doneTitle": "Noted!",
     "doneWarnTitle": "Without your password or your 12 words, nothing opens elsewhere",
-    "doneWarnBody": "This phone keeps the key, but on a new phone nobody can bring your hero back without one of the two. Not even us.",
+    "doneWarnBody": "This phone keeps the key, but on a new phone nobody can bring your village back without one of the two. Not even us.",
     "doneRemind": "Ask me again from time to time",
     "doneNoRemind": "No thanks",
     "doneHow": "How the encryption works",
@@ -2833,7 +2844,7 @@
     "checkBody": "Type your backup password, to check that you still remember it.",
     "checkCta": "Check",
     "checkRight": "Well done, that's the right one.",
-    "checkWrong": "Not quite. Your hero is safe here: try again, or choose a new one.",
+    "checkWrong": "Not quite. Your village is safe here: try again, or choose a new one.",
     "checkForgot": "I don't remember it",
     "checkLater": "Later",
     "checkClose": "Close",
@@ -2852,9 +2863,9 @@
     "manageHold": "Your backups are protected by your password. Stronger protection will be offered here in a few days."
   },
   "shelter": {
-    "row": "My hero, safe",
+    "row": "My village, safe",
     "choose": "Not chosen yet",
-    "title": "Where to keep your hero?",
+    "title": "Where to keep your village?",
     "doorPhone": "On this phone",
     "doorPhoneNote": "One copy a day in a folder you pick. If you lose this phone, this copy goes with it.",
     "doorPhoneOn": "One copy a day in {{folder}}. Tap to change or stop it. If you lose this phone, this copy goes with it.",
@@ -2883,26 +2894,26 @@
     "mobility": "Mobility"
   },
   "level_titles": {
-    "1": "Apprentice",
-    "2": "Novice",
-    "3": "Trainee",
-    "4": "Squire",
-    "5": "Warrior",
-    "6": "Fighter",
-    "7": "Veteran",
-    "8": "Champion",
-    "9": "Elite",
-    "10": "Master",
-    "11": "Grandmaster",
-    "12": "Legend",
-    "13": "Mythic",
-    "14": "Titan",
-    "15": "Demigod",
-    "16": "Hero",
-    "17": "Paragon",
-    "18": "Ascended",
-    "19": "Immortal",
-    "20": "Divine"
+    "1": "First Stone",
+    "2": "Trowel",
+    "3": "Hod Carrier",
+    "4": "Plumb Line",
+    "5": "Set Square",
+    "6": "Timber Frame",
+    "7": "Cornerstone",
+    "8": "Lintel",
+    "9": "Buttress",
+    "10": "Architect",
+    "11": "Pillar",
+    "12": "Flying Buttress",
+    "13": "Keystone",
+    "14": "Belfry",
+    "15": "Keep",
+    "16": "Cathedral",
+    "17": "Wonder",
+    "18": "Great Work",
+    "19": "Wall of Ages",
+    "20": "Vault of Heaven"
   },
   "paths": {
     "Muscle-Up": "Path of the Pull",
@@ -2923,6 +2934,7 @@
     "fire_dragon": {
       "name": "Firescale",
       "legendaryName": "Firescale the Crowned",
+      "victory_line": "After your session, Firescale gave the cave back, spitting sparks.",
       "idle": [
         "The forge is far too loud. I was asleep.",
         "Take your time. I'll polish my scales while I wait.",
@@ -2945,6 +2957,7 @@
     "stone_golem": {
       "name": "The Quarry King",
       "legendaryName": "The Great Quarry King",
+      "victory_line": "After your session, the Quarry King left his stones in your wall and went home.",
       "idle": [
         "I was here before your village.",
         "Mountains do not hurry.",
@@ -2967,6 +2980,7 @@
     "shadow_serpent": {
       "name": "Nightcoil",
       "legendaryName": "Nightcoil the Colossal",
+      "victory_line": "Your session lit the last lantern. Nightcoil had nowhere left to go.",
       "idle": [
         "Put the lanterns out, would you.",
         "I'm waiting for nightfall. At night, the whole village is in shadow.",
@@ -2992,6 +3006,7 @@
     "forest_titan": {
       "name": "Rootfather",
       "legendaryName": "Grandfather Root",
+      "victory_line": "After your session, Rootfather pulled his roots out from under your cobbles.",
       "idle": [
         "One leaf a year. Why would I hurry?",
         "I count time in seasons. Your break is over in a blink for me.",
@@ -3014,6 +3029,7 @@
     "wind_wraith": {
       "name": "The Gale Wraith",
       "legendaryName": "The Storm Wraith",
+      "victory_line": "You outlasted his wind. The Wraith left as a gentle breeze.",
       "idle": [
         "You're swinging at thin air.",
         "Catch me, then.",
@@ -3032,6 +3048,7 @@
     "iron_golem": {
       "name": "The Iron Baron",
       "legendaryName": "The Steel Baron",
+      "victory_line": "After your session, the Iron Baron left without a scrap of your iron.",
       "idle": [
         "The foundry never sleeps. Neither do I.",
         "Your Smith keeps glaring at me. He's worried about his iron.",
@@ -3069,12 +3086,12 @@
     ],
     "consecutive_days": [
       {
-        "line_one": "You've trained {{count}} day in a row! Take a rest day to prevent overtraining.",
-        "line_other": "You've trained {{count}} days in a row! Take a rest day to prevent overtraining."
+        "line_one": "You've trained {{count}} day in a row. Take a rest day to prevent overtraining.",
+        "line_other": "You've trained {{count}} days in a row. Take a rest day to prevent overtraining."
       },
       {
-        "line_one": "{{count}} day in a row without a break. Even heroes need one.",
-        "line_other": "{{count}} days in a row without a break. Even heroes need one."
+        "line_one": "{{count}} day in a row without a break. Even the Smith puts his hammer down.",
+        "line_other": "{{count}} days in a row without a break. Even the Smith puts his hammer down."
       },
       {
         "line_one": "That's {{count}} straight day of training. Rest is part of the plan, not a pause from it.",
@@ -3083,8 +3100,8 @@
     ],
     "high_volume": [
       {
-        "line_one": "You've completed {{count}} workout this week! Your body needs time to recover and grow stronger.",
-        "line_other": "You've completed {{count}} workouts this week! Your body needs time to recover and grow stronger."
+        "line_one": "You've completed {{count}} workout this week. Your body needs time to recover and grow stronger.",
+        "line_other": "You've completed {{count}} workouts this week. Your body needs time to recover and grow stronger."
       },
       {
         "line_one": "{{count}} workout this week, which is serious volume. Recovery is where the strength actually builds.",

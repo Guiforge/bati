@@ -575,7 +575,7 @@
     "hp": "PV",
     "enraged": "¡ENFURECIDO!",
     "defeated": "¡DERROTADO!",
-    "victory_title": "¡Jefe derrotado!",
+    "victory_title": "{{boss}} cedió",
     "victory_subtitle": "¡La bestia ha caído!",
     "fight_intro": "Un enemigo poderoso te corta el paso.",
     "weakness": "Debilidad",
@@ -956,6 +956,17 @@
     "standing_equal": "Igual que tu mejor",
     "standing_gap": "{{gap}} por debajo de tu mejor ({{value}}, {{date}})",
     "tonight_epilogue": "Tu campaña ha terminado.",
+    "tonight_week_kept_0": "Tus sesiones de la semana están hechas, y tu llama sigue ardiendo.",
+    "tonight_week_kept_1": "Cuota de la semana cumplida: el Juglar ya está haciendo una canción.",
+    "tonight_week_kept_2": "Todas las sesiones que planeaste esta semana están hechas. Tu llama aguanta bien.",
+    "tonight_week_kept_3": "Semana cumplida. El Herrero asintió, algo que en él cuenta doble.",
+    "tonight_week_kept_4": "La hoguera aguanta, y el gato ha bajado del granero para calentarse.",
+    "tonight_week_kept_5": "Cuota de la semana cumplida. La Vigía la subrayó dos veces en su registro.",
+    "tonight_flame_relit_0": "El fuego vuelve a prender, y tu llama recupera sus {{days}} días.",
+    "tonight_flame_relit_1": "A los {{days}} días el fuego vuelve con tanta fuerza que el Juglar echa atrás su taburete.",
+    "tonight_oath_kept_0": "Has alcanzado el objetivo de tu juramento, y {{animal}} te felicita.",
+    "tonight_oath_kept_1": "Juramento cumplido. El Juglar ya lo ha metido en su canción, en el estribillo.",
+    "tonight_oath_kept_2": "Promesa cumplida. La Campeona sacó su tiza para marcar un punto.",
     "tonight_anniversary_one": "Tu aldea cumple un año.",
     "tonight_anniversary_other": "Tu aldea cumple {{count}} años.",
     "tonight_anniversary_many": "Tu aldea cumple {{count}} de años.",
@@ -1098,9 +1109,9 @@
     "flame_best_now": "Es tu mejor llama.",
     "flame_dormant": "en reposo",
     "flame_dormant_note": "Cada sesión o salida la mantiene en reposo.",
-    "flame_best_ended_one": "Mejor llama: {{days}} día (terminó el {{date}}).",
-    "flame_best_ended_many": "Mejor llama: {{days}} días (terminó el {{date}}).",
-    "flame_best_ended_other": "Mejor llama: {{days}} días (terminó el {{date}}).",
+    "flame_best_ended_one": "Mejor llama: {{days}} día.",
+    "flame_best_ended_many": "Mejor llama: {{days}} días.",
+    "flame_best_ended_other": "Mejor llama: {{days}} días.",
     "flame_since": "Encendida desde el {{date}}.",
     "flame_span": "Encendida del {{from}} al {{to}}.",
     "level_quest_easy": "Misión fácil",
@@ -3038,6 +3049,7 @@
     "fire_dragon": {
       "name": "Escama de Fuego",
       "legendaryName": "Escama de Fuego el Coronado",
+      "victory_line": "Tras tu sesión, Escama de Fuego devolvió la cueva escupiendo chispas.",
       "idle": [
         "La forja tardó más en quebrarme.",
         "Ardes despacio, héroe.",
@@ -3060,6 +3072,7 @@
     "stone_golem": {
       "name": "El Rey de la Cantera",
       "legendaryName": "El Gran Rey de la Cantera",
+      "victory_line": "Tras tu sesión, el Rey de la Cantera dejó sus piedras en tu muro y se fue a casa.",
       "idle": [
         "Yo estaba aquí antes que tu aldea.",
         "Las montañas no tienen prisa.",
@@ -3078,6 +3091,7 @@
     "shadow_serpent": {
       "name": "Sombra Enroscada",
       "legendaryName": "Sombra Enroscada la Gigantesca",
+      "victory_line": "Tu sesión encendió el último farol. Sombra Enroscada ya no tenía dónde meterse.",
       "idle": [
         "Ya estoy detrás de ti.",
         "Respira. Puedo esperar.",
@@ -3100,6 +3114,7 @@
     "forest_titan": {
       "name": "Padre Raíz",
       "legendaryName": "El Abuelo de las Raíces",
+      "victory_line": "Tras tu sesión, Padre Raíz sacó sus raíces de debajo de tus adoquines.",
       "idle": [
         "He sobrevivido a mejores que tú.",
         "Estaciones, héroe. Yo cuento en estaciones.",
@@ -3122,6 +3137,7 @@
     "wind_wraith": {
       "name": "El Espectro de las Ráfagas",
       "legendaryName": "El Espectro de las Tormentas",
+      "victory_line": "Aguantaste más que su viento. El Espectro de las Ráfagas se fue convertido en brisa suave.",
       "idle": [
         "Golpeas al aire.",
         "Atrápame, pues.",
@@ -3147,6 +3163,7 @@
     "iron_golem": {
       "name": "El Barón de Hierro",
       "legendaryName": "El Barón de Acero",
+      "victory_line": "Tras tu sesión, el Barón de Hierro se marchó sin una pizca de tu hierro.",
       "idle": [
         "La fundición nunca duerme. Yo tampoco.",
         "Me construyeron para trabajar más que tú.",

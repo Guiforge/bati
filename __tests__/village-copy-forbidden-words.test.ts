@@ -4,25 +4,26 @@ import { featureCopy, isReadable, LANGS, type Lang, sourceLiterals } from "./hel
 jest.mock("@/db/client", () => ({ db: {}, schema: {}, runMigrations: jest.fn() }));
 
 // The heraldic and genealogical vocabulary the design refused, in the four languages, plus the
-// word for a stage ("ancien" is already an avatar). A match is a whole word or the start of one
+// word for a stage ("ancien" is already an avatar). The guardian is no longer on the list: the
+// 2026-12-02 decision names it "ton gardien" on screen (lore § 11.8). A match is a whole word or the start of one
 // (plurals, feminines), never the end of a longer word: "chef" must not catch "Küchenchef".
 // Write the string correctly, never widen the exemptions.
 const L = String.raw`(?<![\p{L}\p{N}])`;
 const FORBIDDEN: Record<Lang, RegExp> = {
   fr: new RegExp(
-    `${L}(gardien|totem|lign[ée]e|chef|meuble|besant|annelet|[ée]cartel[ée]|ancien|vieux|vieil)`,
+    `${L}(totem|lign[ée]e|chef|meuble|besant|annelet|[ée]cartel[ée]|ancien|vieux|vieil)`,
     "iu",
   ),
   en: new RegExp(
-    `${L}(guardian|totem|lineage|chief|furniture|bezant|annulet|quartered|elder|ancient|old(?![\\p{L}]))`,
+    `${L}(totem|lineage|chief|furniture|bezant|annulet|quartered|elder|ancient|old(?![\\p{L}]))`,
     "iu",
   ),
   de: new RegExp(
-    `${L}(w[äa]chter|totem|abstammung|chef|m[öo]bel|besant|ringlein|geviert|h[äa]uptling|[äa]lteste|alt(?![\\p{L}])|alte[nmrs]?(?![\\p{L}]))`,
+    `${L}(totem|abstammung|chef|m[öo]bel|besant|ringlein|geviert|h[äa]uptling|[äa]lteste|alt(?![\\p{L}])|alte[nmrs]?(?![\\p{L}]))`,
     "iu",
   ),
   es: new RegExp(
-    `${L}(guardi[áa]n|t[óo]tem|linaje|mueble|besante|anillete|cuartelado|anciano|antiguo|jef[ea])`,
+    `${L}(t[óo]tem|linaje|mueble|besante|anillete|cuartelado|anciano|antiguo|jef[ea])`,
     "iu",
   ),
 };
@@ -35,7 +36,7 @@ const BOSS_KEY = /boss|rematch/;
 
 // The ambience line about the road says "old" of the road, not of an animal's stage. Frozen text
 // per language (Spanish needs none: "viejo" is not on its list), like the other allow-lists: an edit to the line re-opens every word on it, and
-// only the word of age is exempt, so "guardian" on this key stays red.
+// only the word of age is exempt, so "totem" on this key stays red.
 const OLD_ROAD_KEY = "village.flavour.15";
 const EN_ROAD = "The old road is quiet. It usually is, this time of year.";
 const OLD_ROAD: Partial<Record<Lang, string>> = {
@@ -46,7 +47,7 @@ const OLD_ROAD: Partial<Record<Lang, string>> = {
 const AGE_WORD = /^(vieux|vieil|old|alt|alte[nmrs]?)$/;
 const roadExemptionUsed = new Set<Lang>();
 
-// Every match counts, not the first: an exempt "jefe" must not hide a "guardián" after it.
+// Every match counts, not the first: an exempt "jefe" must not hide a "linaje" after it.
 function hits(lang: Lang, key: string, value: string): boolean {
   const all = new RegExp(FORBIDDEN[lang].source, "giu");
   return [...value.matchAll(all)].some((match) => {
@@ -62,12 +63,12 @@ function hits(lang: Lang, key: string, value: string): boolean {
 }
 
 it("sees what it is written for", () => {
-  expect(FORBIDDEN.fr.test("Le gardien du village")).toBe(true);
+  expect(FORBIDDEN.fr.test("Le totem du village")).toBe(true);
   expect(FORBIDDEN.fr.test("Un ancien ours")).toBe(true);
   expect(FORBIDDEN.en.test("An old bear")).toBe(true);
   expect(FORBIDDEN.en.test("An elder bear")).toBe(true);
   expect(FORBIDDEN.de.test("Ein alter Bär")).toBe(true);
-  expect(FORBIDDEN.de.test("Der Wächter")).toBe(true);
+  expect(FORBIDDEN.de.test("Das Totem")).toBe(true);
   expect(FORBIDDEN.es.test("Un oso anciano")).toBe(true);
   expect(FORBIDDEN.es.test("Un oso antiguo")).toBe(true);
   expect(FORBIDDEN.de.test("Der Häuptling")).toBe(true);
@@ -76,7 +77,7 @@ it("sees what it is written for", () => {
 
 it("reads every match, not the first", () => {
   expect(hits("es", "village.boss_x", "Vence al jefe")).toBe(false);
-  expect(hits("es", "village.boss_x", "Vence al jefe, guardián del linaje")).toBe(true);
+  expect(hits("es", "village.boss_x", "Vence al jefe, del linaje")).toBe(true);
   expect(hits("es", "village.x", "Vence a la jefa")).toBe(true);
   expect(hits("en", "session.tonight_anniversary_1", "One year old, an elder village")).toBe(true);
 });
@@ -146,6 +147,6 @@ it("has no dead road exemption", () => {
 });
 
 it("keeps every other forbidden word red on the road line", () => {
-  expect(hits("en", OLD_ROAD_KEY, `${EN_ROAD} A guardian.`)).toBe(true);
+  expect(hits("en", OLD_ROAD_KEY, `${EN_ROAD} A totem.`)).toBe(true);
   expect(hits("en", OLD_ROAD_KEY, EN_ROAD)).toBe(false);
 });

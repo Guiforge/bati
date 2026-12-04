@@ -10,7 +10,27 @@ const blank = (w: number, h: number) => ({ w, h, data: new Uint8Array(w * h * 4)
 const lit = (r: { data: Uint8Array }) =>
   r.data.filter((_, i) => i % 4 === 3 && r.data[i] !== 0).length;
 
+const ALEGREYA = "node_modules/@expo-google-fonts/alegreya/700Bold/Alegreya_700Bold.ttf";
+const withAlegreya = fs.existsSync(ALEGREYA) ? test : test.skip;
+
 describe("ttf glyph lookup", () => {
+  // U+1E67 is the one glyph of the heading font whose component is scaled (a 2 x 2 transform, not just an offset)
+  withAlegreya("a composite whose component is scaled draws", () => {
+    const r = blank(40, 40);
+    drawTtf(r, ALEGREYA, "\u1e67", 4, 30, 20, "text");
+    expect(lit(r)).toBeGreaterThan(20);
+  });
+
+  withFont(
+    "an accented letter is a composite of its base and its mark, and draws more than its base",
+    () => {
+      const [base, accented] = [blank(40, 40), blank(40, 40)];
+      drawTtf(base, FONT, "e", 4, 30, 20, "text");
+      drawTtf(accented, FONT, "\u00e9", 4, 30, 20, "text");
+      expect(lit(accented)).toBeGreaterThan(lit(base));
+    },
+  );
+
   withFont("a letter is wider than nothing, and draws", () => {
     expect(textWidth(FONT, "A", 20)).toBeGreaterThan(5);
     const r = blank(40, 40);

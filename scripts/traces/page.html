@@ -29,7 +29,6 @@ figcaption { font-size: .92rem; color: var(--doux); }
 .choisir { display: flex; flex-wrap: wrap; gap: 8px; }
 button { background: var(--panneau); color: var(--texte); border: 1px solid var(--trait); padding: 10px 16px; border-radius: 4px; font: 500 1rem var(--corps); cursor: pointer; }
 button[aria-pressed="true"] { background: var(--lueur); color: #15191A; border-color: var(--lueur); }
-button:focus-visible, textarea:focus-visible { outline: 2px solid var(--lueur); outline-offset: 2px; }
 .defile { overflow-x: auto; }
 table { border-collapse: collapse; font-size: .95rem; min-width: 760px; }
 th, td { text-align: left; padding: 8px 12px 8px 0; border-bottom: 1px solid var(--trait); vertical-align: top; }
@@ -37,6 +36,7 @@ th { color: var(--doux); font-weight: 500; }
 .question { display: grid; gap: 8px; }
 .question h3 { color: var(--texte); font-size: 1.1rem; }
 textarea { width: 100%; box-sizing: border-box; min-height: 90px; background: var(--panneau); color: var(--texte); border: 1px solid var(--trait); padding: 10px; font: inherit; border-radius: 4px; }
+button:focus-visible, textarea:focus-visible { outline: 2px solid var(--lueur); outline-offset: 2px; }
 #etat { font-size: .92rem; color: var(--mousse); min-height: 1.4em; }
 @media (max-width: 760px) {
   .villages { grid-template-columns: repeat(2, minmax(0, 1fr)); }

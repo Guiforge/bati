@@ -37,11 +37,11 @@ figcaption b { color: var(--texte); }
 .choix { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
 .choix button { appearance: none; background: none; border: 2px solid transparent; padding: 0; cursor: pointer; border-radius: 4px; color: inherit; font: inherit; }
 .choix button[aria-pressed="true"] { border-color: var(--lueur); }
-.choix button:focus-visible, .choisir button:focus-visible, textarea:focus-visible { outline: 2px solid var(--lueur); outline-offset: 2px; }
 .choisir { display: flex; flex-wrap: wrap; gap: 8px; }
 .choisir button { background: var(--panneau); color: var(--texte); border: 1px solid var(--trait); padding: 10px 16px; border-radius: 4px; font: 500 1rem var(--corps); cursor: pointer; }
 .choisir button[aria-pressed="true"] { background: var(--lueur); color: #15191A; border-color: var(--lueur); }
 textarea { width: 100%; box-sizing: border-box; min-height: 90px; background: var(--panneau); color: var(--texte); border: 1px solid var(--trait); padding: 10px; font: inherit; border-radius: 4px; }
+.choix button:focus-visible, .choisir button:focus-visible, textarea:focus-visible { outline: 2px solid var(--lueur); outline-offset: 2px; }
 #etat { font-size: .92rem; color: var(--mousse); min-height: 1.4em; }
 ul { margin: 0; padding-left: 1.2em; max-width: 68ch; display: grid; gap: 4px; }
 @media (max-width: 860px) {

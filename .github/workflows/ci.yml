@@ -4,6 +4,11 @@ on:
   pull_request:
   push:
     branches: [main]
+  # The weekly whole run: the engine suites otherwise run only when an engine path moves, so this is
+  # what catches a dependency bump that broke them. Also the button to run them by hand.
+  schedule:
+    - cron: "17 4 * * 1"
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -26,6 +31,7 @@ jobs:
         with:
           node-version: lts/*
           cache: npm
+          cache-dependency-path: package-lock.json
       - run: npm ci
       # `biome ci` refuses --write, so a stray autofix cannot slip in here; --reporter=github turns
       # each diagnostic into a PR annotation. --error-on-warnings: a warning that cannot fail
@@ -38,6 +44,7 @@ jobs:
       - run: pipx run rumdl==0.3.10 check --output-format github .
       # Pillow decodes the boss art for __tests__/boss-art-frames.test.ts, which fails in CI without it.
       - run: sudo apt-get update -q && sudo apt-get install -y --no-install-recommends python3-pil
+      # The app's suites: the engine's are the `engine` job's (jest.engine.config.js).
       - run: npm test -- --coverage --maxWorkers=4
       # Dead code is a correctness problem, not tidiness: saveSessionState() had five tests and
       # no callers, which is how its payload drifted from the real writer's unnoticed. Knip is at
@@ -103,6 +110,120 @@ jobs:
           npx expo prebuild -p android --clean
           git add -A android
           git diff --cached --exit-code --stat -- android
+
+  # The village engine's suites (`npm run test:engine`, jest.engine.config.js), apart from the app's: the
+  # engine does not change with each app release, and its suites are most of the suite's seconds. They
+  # run on a pull request or a push to main that touches a path below, once a week on main, and by hand
+  # (owner, 2026-12-04: heavy suites must not slow the app's everyday work). Three jobs: `engine-paths`
+  # decides whether they run, `engine-shard` runs them in 6 jest shards (about 90 min in one job on a
+  # 4 vCPU runner was too close to the limit), and `engine` is the summary: it fails when a shard did,
+  # merges the shards' coverage and holds it to the thresholds of jest.engine.config.js. `engine` always
+  # runs and reports success when nothing engine moved: a job skipped by a job-level `if` reports
+  # "skipped", which a required check accepts as passing too, but a skipped job cannot be told apart
+  # from one whose condition broke, and making `engine` required later would need no change here.
+  engine-paths:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 5
+    outputs:
+      run: ${{ steps.paths.outputs.run }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # a pull request checks out its merge commit: HEAD^1 is the base it merges into
+          fetch-depth: 2
+          persist-credentials: false
+      # The engine's code and content, its suites with their fixtures and helpers, what those suites
+      # read outside the engine (the reference figures under docs/architecture/engine, the provenance
+      # ledger, the layout script, two constants files), and what decides how jest runs.
+      - name: Engine paths changed
+        id: paths
+        env:
+          EVENT: ${{ github.event_name }}
+        run: |
+          if [ "$EVENT" != pull_request ] && [ "$EVENT" != push ]; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          # a push to main is a merge commit or a release commit: HEAD^1 is main before it
+          changed=$(git diff --name-only HEAD^1 HEAD)
+          if printf '%s\n' "$changed" | grep -qE '^(src/engine/|src/village/|components/village/|tools/engine/|tools/render/|content/village/|__tests__/(engine|village-engine)-|__tests__/fixtures/engine/|__tests__/helpers/|docs/architecture/engine/|scripts/layout/|scripts/provenance\.json$|tools/engine-coverage-check\.js$|constants/(rawColors|isoPoc)\.ts$|jest\.|\.github/workflows/ci\.yml$)'; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=false" >> "$GITHUB_OUTPUT"
+            echo "No engine path changed: the engine suites do not run." >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+  engine-shard:
+    needs: engine-paths
+    if: needs.engine-paths.outputs.run == 'true'
+    name: engine-shard ${{ matrix.shard }}/6
+    runs-on: ubuntu-26.04
+    # One sixth of the suites. The whole run took 112 min in one job; the slowest suite alone is under 60 min.
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4, 5, 6]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: lts/*
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            tools/render/package-lock.json
+      - run: npm ci
+      # `engine png` libraries (pngjs, @jsquash/webp, wasm only, no binary download) live outside the
+      # root lockfile so F-Droid never installs them. Without them 18 engine suites skip silently
+      # on renderInstalled(). Lockfile-pinned, install scripts off.
+      - run: npm run render:setup
+      # The thresholds are about the whole run, a shard sees a sixth of it: they are checked by `engine`
+      # on the merged coverage, so this shard's check is switched off here and nowhere else.
+      - run: npm run test:engine -- --shard=${{ matrix.shard }}/6 --maxWorkers=4 --coverage --coverageReporters=json --coverageThreshold='{}'
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: engine-coverage-${{ matrix.shard }}
+          path: coverage/engine/coverage-final.json
+          if-no-files-found: error
+          retention-days: 3
+
+  engine:
+    needs: [engine-paths, engine-shard]
+    # also when a shard failed or was skipped: this job is the one that says so
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-26.04
+    timeout-minutes: 15
+    steps:
+      - name: Shards
+        env:
+          RUN: ${{ needs.engine-paths.outputs.run }}
+          SHARDS: ${{ needs.engine-shard.result }}
+        run: |
+          if [ "$RUN" != true ]; then echo "No engine path changed: nothing to merge."; exit 0; fi
+          if [ "$SHARDS" != success ]; then echo "Engine shards: $SHARDS"; exit 1; fi
+      - if: needs.engine-paths.outputs.run == 'true'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - if: needs.engine-paths.outputs.run == 'true'
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: lts/*
+          cache: npm
+      - if: needs.engine-paths.outputs.run == 'true'
+        run: npm ci
+      - if: needs.engine-paths.outputs.run == 'true'
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: engine-coverage-*
+          path: engine-coverage
+      - if: needs.engine-paths.outputs.run == 'true'
+        run: |
+          node tools/engine-coverage-check.js --self-check
+          node tools/engine-coverage-check.js engine-coverage
 
   # The pre-commit hook reads staged changes only, and --no-verify skips it. This reads every commit
   # and is its own job so that one full clone is not paid for by the checks above.

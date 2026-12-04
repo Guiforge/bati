@@ -1,0 +1,3 @@
+const s = require("react-native-svg");
+
+export const bad = s;

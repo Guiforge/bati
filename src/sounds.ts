@@ -1,3 +1,4 @@
+import type { Niveaux } from "@/components/village/engine/runtime/villageSound";
 import { batiBeeps } from "@/modules/bati-beeps";
 import { reportError } from "@/src/reportError";
 
@@ -47,4 +48,20 @@ export function playCue(cue: Cue): void {
   } catch (error) {
     reportError("sound.play", error);
   }
+}
+
+// ---- The village (T32): silent for now ----
+// ponytail: the village's ground sound, forge, mill and anvil blow ran on expo-audio, which is out
+// (a MediaSession per player took the hero's headset buttons, P-03). They are no-ops until the
+// loops are ported to `modules/bati-beeps` or another player that owns no session; the callers and
+// the files under assets/sounds/village stay, so the port only has to fill these two bodies.
+
+/** The volumes the village should have. Silent until the native port. */
+export function setVillage(_niveaux: Niveaux): void {
+  // silent on purpose, see above
+}
+
+/** The anvil blow of a building's reveal (T37). Silent until the native port. */
+export function playHit(): void {
+  // silent on purpose, see above
 }

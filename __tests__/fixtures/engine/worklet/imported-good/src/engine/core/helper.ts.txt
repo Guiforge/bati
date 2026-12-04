@@ -1,0 +1,4 @@
+export function ease(t: number): number {
+  "worklet";
+  return t * t;
+}

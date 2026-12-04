@@ -1,0 +1,3 @@
+import "expo-font";
+
+export const bad = 1;

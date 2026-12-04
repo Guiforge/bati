@@ -1,3 +1,6 @@
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
 import {
   CAMEO_LINGER_MS,
   CUE_MOMENTS,
@@ -227,5 +230,54 @@ describe("how long a bubble stays", () => {
     const long = "x".repeat(LINE_LENGTH_CAP.guide);
     expect(cameoLingerMs(long, "guide")).toBe(LINE_LENGTH_CAP.guide * READ_MS_PER_CHAR);
     expect(cameoLingerMs(long, "guide")).toBeGreaterThan(CAMEO_LINGER_MS.guide);
+  });
+});
+
+describe("one villager registry", () => {
+  const root = path.join(__dirname, "..");
+  const actorDir = path.join(root, "content", "village", "actors");
+  const homes: Record<string, string> = {};
+  for (const f of fs.readdirSync(actorDir)) {
+    if (!f.endsWith(".json") || f === "styles.json") continue;
+    const actor = JSON.parse(fs.readFileSync(path.join(actorDir, f), "utf8")) as {
+      id?: unknown;
+      home?: unknown;
+      lines?: unknown;
+    };
+    assert(typeof actor.id === "string" && typeof actor.home === "string", f);
+    // an extra (`lines: null`, G8L-27) is no villager: no name, no line, not in the cast
+    if (actor.lines !== null) homes[actor.id] = actor.home;
+  }
+  assert(Object.keys(homes).length > 0);
+
+  // Maps id -> "building:<building column>" from every 4-column cast row.
+  const castTable = (text: string) => {
+    const out: Record<string, string> = {};
+    for (const line of text.split("\n")) {
+      const cells = line
+        .replace(/^\s*\*?\s*/, "")
+        .split("|")
+        .map((c) => c.trim());
+      const id = /^`(\w+)`$/.exec(cells[1] ?? "")?.[1];
+      const building = /^`(\w+)`$/.exec(cells[3] ?? "")?.[1];
+      if (id && building) out[id] = `building:${building}`;
+    }
+    return out;
+  };
+
+  test("VILLAGER_IDS is exactly the set of actor ids", () => {
+    expect([...VILLAGER_IDS].sort()).toEqual(Object.keys(homes).sort());
+  });
+
+  test("the cast table in constants/villagers.ts gives each villager their actor home", () => {
+    const text = fs.readFileSync(path.join(root, "constants", "villagers.ts"), "utf8");
+    expect(castTable(text)).toEqual(homes);
+  });
+
+  test("the cast table in docs/gameplay/villagers.md gives each villager their actor home", () => {
+    const text = fs.readFileSync(path.join(root, "docs", "gameplay", "villagers.md"), "utf8");
+    const section = text.split("## The cast")[1]?.split(/\n## /)[0];
+    assert(section);
+    expect(castTable(section)).toEqual(homes);
   });
 });

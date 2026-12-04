@@ -1,0 +1,4 @@
+export function label(n: number): string {
+  "worklet";
+  return `px ${n}`;
+}

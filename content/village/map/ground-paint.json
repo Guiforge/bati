@@ -1,0 +1,365 @@
+{
+  "day": [
+    {
+      "kind": "interior",
+      "source": "interior.webp",
+      "box": {
+        "x": -638.0,
+        "y": -230.0,
+        "w": 1156.0,
+        "h": 748.0
+      },
+      "from": 1,
+      "until": 12
+    },
+    {
+      "kind": "dressing",
+      "source": "dressing-l01.webp",
+      "box": {
+        "x": -125.477,
+        "y": 118.654,
+        "w": 299.16,
+        "h": 254.59
+      },
+      "from": 1,
+      "until": 1
+    },
+    {
+      "kind": "dressing",
+      "source": "camp.webp",
+      "box": {
+        "x": -120.0,
+        "y": 190.0,
+        "w": 290.0,
+        "h": 160.0
+      },
+      "from": 1,
+      "until": 1
+    },
+    {
+      "kind": "dressing",
+      "source": "stakes_forge.webp",
+      "box": {
+        "x": 14.0,
+        "y": 199.0,
+        "w": 211.0,
+        "h": 105.0
+      },
+      "from": 1,
+      "until": 1
+    },
+    {
+      "kind": "dressing",
+      "source": "stakes_fountain.webp",
+      "box": {
+        "x": -177.0,
+        "y": 247.0,
+        "w": 211.0,
+        "h": 105.0
+      },
+      "from": 1,
+      "until": 1
+    },
+    {
+      "kind": "dressing",
+      "source": "oldwell.webp",
+      "box": {
+        "x": -260,
+        "y": 210,
+        "w": 230,
+        "h": 130
+      },
+      "from": 1,
+      "until": 1
+    },
+    {
+      "kind": "rim",
+      "source": "land-l01.webp",
+      "box": {
+        "x": -638,
+        "y": -230,
+        "w": 1156,
+        "h": 748
+      },
+      "from": 1,
+      "until": 1
+    },
+    {
+      "kind": "stream",
+      "source": "land-l01.webp",
+      "box": {
+        "x": -638,
+        "y": -230,
+        "w": 1156,
+        "h": 748
+      },
+      "from": 1,
+      "until": 1
+    },
+    {
+      "kind": "rim",
+      "source": "land-l02.webp",
+      "box": {
+        "x": -638,
+        "y": -230,
+        "w": 1156,
+        "h": 748
+      },
+      "from": 2,
+      "until": 2
+    },
+    {
+      "kind": "stream",
+      "source": "land-l02.webp",
+      "box": {
+        "x": -638,
+        "y": -230,
+        "w": 1156,
+        "h": 748
+      },
+      "from": 2,
+      "until": 2
+    },
+    {
+      "kind": "rim",
+      "source": "land-l03.webp",
+      "box": {
+        "x": -638,
+        "y": -230,
+        "w": 1156,
+        "h": 748
+      },
+      "from": 3,
+      "until": 3
+    },
+    {
+      "kind": "stream",
+      "source": "land-l03.webp",
+      "box": {
+        "x": -638,
+        "y": -230,
+        "w": 1156,
+        "h": 748
+      },
+      "from": 3,
+      "until": 3
+    },
+    {
+      "kind": "rim",
+      "source": "land-l04.webp",
+      "box": {
+        "x": -638,
+        "y": -230,
+        "w": 1156,
+        "h": 748
+      },
+      "from": 4,
+      "until": 4
+    },
+    {
+      "kind": "stream",
+      "source": "land-l04.webp",
+      "box": {
+        "x": -638,
+        "y": -230,
+        "w": 1156,
+        "h": 748
+      },
+      "from": 4,
+      "until": 4
+    },
+    {
+      "kind": "rim",
+      "source": "land-l05.webp",
+      "box": {
+        "x": -638,
+        "y": -230,
+        "w": 1156,
+        "h": 748
+      },
+      "from": 5,
+      "until": 5
+    },
+    {
+      "kind": "stream",
+      "source": "land-l05.webp",
+      "box": {
+        "x": -638,
+        "y": -230,
+        "w": 1156,
+        "h": 748
+      },
+      "from": 5,
+      "until": 5
+    },
+    {
+      "kind": "rim",
+      "source": "land-l06.webp",
+      "box": {
+        "x": -638,
+        "y": -230,
+        "w": 1156,
+        "h": 748
+      },
+      "from": 6,
+      "until": 6
+    },
+    {
+      "kind": "stream",
+      "source": "land-l06.webp",
+      "box": {
+        "x": -638,
+        "y": -230,
+        "w": 1156,
+        "h": 748
+      },
+      "from": 6,
+      "until": 6
+    },
+    {
+      "kind": "rim",
+      "source": "land-l07.webp",
+      "box": {
+        "x": -638,
+        "y": -230,
+        "w": 1156,
+        "h": 748
+      },
+      "from": 7,
+      "until": 7
+    },
+    {
+      "kind": "stream",
+      "source": "land-l07.webp",
+      "box": {
+        "x": -638,
+        "y": -230,
+        "w": 1156,
+        "h": 748
+      },
+      "from": 7,
+      "until": 7
+    },
+    {
+      "kind": "rim",
+      "source": "land-l08.webp",
+      "box": {
+        "x": -638,
+        "y": -230,
+        "w": 1156,
+        "h": 748
+      },
+      "from": 8,
+      "until": 8
+    },
+    {
+      "kind": "stream",
+      "source": "land-l08.webp",
+      "box": {
+        "x": -638,
+        "y": -230,
+        "w": 1156,
+        "h": 748
+      },
+      "from": 8,
+      "until": 8
+    },
+    {
+      "kind": "rim",
+      "source": "land-l09.webp",
+      "box": {
+        "x": -638,
+        "y": -230,
+        "w": 1156,
+        "h": 748
+      },
+      "from": 9,
+      "until": 9
+    },
+    {
+      "kind": "stream",
+      "source": "land-l09.webp",
+      "box": {
+        "x": -638,
+        "y": -230,
+        "w": 1156,
+        "h": 748
+      },
+      "from": 9,
+      "until": 9
+    },
+    {
+      "kind": "rim",
+      "source": "land-l10.webp",
+      "box": {
+        "x": -638,
+        "y": -230,
+        "w": 1156,
+        "h": 748
+      },
+      "from": 10,
+      "until": 10
+    },
+    {
+      "kind": "stream",
+      "source": "land-l10.webp",
+      "box": {
+        "x": -638,
+        "y": -230,
+        "w": 1156,
+        "h": 748
+      },
+      "from": 10,
+      "until": 10
+    },
+    {
+      "kind": "rim",
+      "source": "land-l11.webp",
+      "box": {
+        "x": -638,
+        "y": -230,
+        "w": 1156,
+        "h": 748
+      },
+      "from": 11,
+      "until": 11
+    },
+    {
+      "kind": "stream",
+      "source": "land-l11.webp",
+      "box": {
+        "x": -638,
+        "y": -230,
+        "w": 1156,
+        "h": 748
+      },
+      "from": 11,
+      "until": 11
+    },
+    {
+      "kind": "rim",
+      "source": "land-l12.webp",
+      "box": {
+        "x": -638,
+        "y": -230,
+        "w": 1156,
+        "h": 748
+      },
+      "from": 12,
+      "until": 12
+    },
+    {
+      "kind": "stream",
+      "source": "land-l12.webp",
+      "box": {
+        "x": -638,
+        "y": -230,
+        "w": 1156,
+        "h": 748
+      },
+      "from": 12,
+      "until": 12
+    }
+  ],
+  "night": []
+}

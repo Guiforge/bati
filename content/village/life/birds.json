@@ -1,0 +1,73 @@
+{
+  "id": "birds",
+  "system": "life",
+  "home": "perches",
+  "stage": null,
+  "light": "day",
+  "count": 3,
+  "perWave": {
+    "max": 2,
+    "more": 0.5
+  },
+  "presence": 0.55,
+  "sheet": {
+    "id": "bird",
+    "frames": 3,
+    "fps": 8,
+    "anchor": [71, 106],
+    "day": "assets/images/village/iso/creatures/bird_bande.webp",
+    "night": "assets/images/village/iso/creatures/bird_bande.nuit.webp",
+    "production": false
+  },
+  "rest": [2],
+  "rare": {
+    "chance": 0.1,
+    "window": 5
+  },
+  "walk": {
+    "speed": 3,
+    "reach": 3
+  },
+  "poses": [
+    {
+      "id": "perched",
+      "weight": 40,
+      "duration": [2000, 4000],
+      "frames": [2],
+      "next": ["preen", "visit", "sing"],
+      "opens": true,
+      "rare": false,
+      "walk": false
+    },
+    {
+      "id": "preen",
+      "weight": 30,
+      "duration": [1500, 3000],
+      "frames": [2, 1, 2],
+      "next": ["perched", "visit"],
+      "opens": false,
+      "rare": false,
+      "walk": false
+    },
+    {
+      "id": "visit",
+      "weight": 30,
+      "duration": [9000, 12000],
+      "frames": [0, 0, 1, 1],
+      "next": ["perched"],
+      "opens": false,
+      "rare": false,
+      "walk": true
+    },
+    {
+      "id": "sing",
+      "weight": 10,
+      "duration": [1200, 2000],
+      "frames": [1, 2, 1, 2],
+      "next": ["perched"],
+      "opens": false,
+      "rare": true,
+      "walk": false
+    }
+  ]
+}

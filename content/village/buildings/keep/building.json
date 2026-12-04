@@ -1,0 +1,126 @@
+{
+  "banner": false,
+  "crowns": [
+    {
+      "anchor": [288, 905],
+      "effects": [],
+      "from": 7,
+      "lights": [],
+      "scale": 1.156,
+      "visual": "keep_base"
+    },
+    {
+      "anchor": [288, 905],
+      "effects": [],
+      "from": 9,
+      "lights": [],
+      "scale": 1.156,
+      "visual": "keep_roofed"
+    },
+    {
+      "anchor": [288, 905],
+      "effects": [],
+      "from": 10,
+      "lights": [
+        {
+          "at": "hand:g8l75_lit_0_keep_full",
+          "from": {
+            "rank": 0
+          },
+          "kind": "window"
+        },
+        {
+          "at": "hand:g8l75_lit_3_keep_full",
+          "from": {
+            "rank": 0
+          },
+          "kind": "window"
+        }
+      ],
+      "scale": 1.156,
+      "visual": "keep_full"
+    },
+    {
+      "anchor": [288, 905],
+      "effects": [],
+      "from": 11,
+      "lights": [
+        {
+          "at": "hand:g8l75_lit_0_keep_hoard",
+          "from": {
+            "rank": 0
+          },
+          "kind": "window"
+        },
+        {
+          "at": "hand:g8l75_lit_3_keep_hoard",
+          "from": {
+            "rank": 0
+          },
+          "kind": "window"
+        },
+        {
+          "at": "hand:g8l75_lit_4_keep_hoard",
+          "from": {
+            "rank": 0
+          },
+          "kind": "window"
+        }
+      ],
+      "scale": 1.19,
+      "visual": "keep_hoard"
+    },
+    {
+      "anchor": [288, 905],
+      "effects": [
+        {
+          "at": "hand:g8l75_beacon_keep",
+          "count": 1,
+          "use": "brazier.small"
+        },
+        {
+          "at": "hand:cloth_keep",
+          "use": "cloth.keep"
+        }
+      ],
+      "from": 12,
+      "lights": [
+        {
+          "at": "hand:g8l75_beacon_keep",
+          "from": {
+            "rank": 0
+          },
+          "kind": "fire"
+        },
+        {
+          "at": "hand:g8l75_lit_0_keep",
+          "from": {
+            "rank": 0
+          },
+          "kind": "window"
+        },
+        {
+          "at": "hand:g8l75_lit_3_keep",
+          "from": {
+            "rank": 0
+          },
+          "kind": "window"
+        },
+        {
+          "at": "hand:g8l75_lit_4_keep",
+          "from": {
+            "rank": 0
+          },
+          "kind": "window"
+        }
+      ],
+      "scale": 1.22,
+      "visual": "keep"
+    }
+  ],
+  "effects": [],
+  "footprint": [1, 1],
+  "id": "keep",
+  "lights": [],
+  "stages": {}
+}

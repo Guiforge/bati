@@ -1,0 +1,6 @@
+const CYCLE_MS = 5000;
+
+export function waveTarget(now: number): number {
+  "worklet";
+  return Math.ceil((now + 15000) / CYCLE_MS) * CYCLE_MS;
+}

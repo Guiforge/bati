@@ -1,10 +1,10 @@
 import { legendaryBody, legendaryTitle } from "@/components/session/bigFeastText";
 import type { Feast } from "@/components/session/feasts";
-import { sentence } from "@/components/village/crestText";
 import { ETERNAL_FLAME_DAYS } from "@/constants/flame";
 import type { Practice } from "@/db/crestRules";
 import { getFlameLevel } from "@/db/streaks";
 import { i18n } from "@/i18n";
+import { sentence } from "@/src/village/crestText";
 
 jest.mock("@/db/client", () => ({ db: {}, schema: {}, runMigrations: jest.fn() }));
 

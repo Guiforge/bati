@@ -1,0 +1,75 @@
+{
+  "light": "night",
+  "ground": [],
+  "scene": {
+    "layers": {
+      "world": [],
+      "ground": [],
+      "paintedForest": [],
+      "ambiance": [
+        {
+          "id": "ambiance:veil",
+          "kind": "ambiance",
+          "layer": "ambiance",
+          "slot": [{ "part": "body", "visual": "isoNuitVoile" }],
+          "rankRule": "static",
+          "blocks": "none",
+          "configId": "veil",
+          "traits": {},
+          "pose": { "x": -638, "y": -230, "w": 1156, "h": 748 },
+          "footprint": { "corner": [-9, -9], "size": [29, 29] },
+          "cyclic": true
+        },
+        {
+          "id": "ambiance:pool@8,7",
+          "kind": "ambiance",
+          "layer": "ambiance",
+          "slot": [{ "part": "body", "visual": "isoAmberPool" }],
+          "rankRule": "static",
+          "blocks": "none",
+          "configId": "pool",
+          "traits": {},
+          "owner": "building:heroes_hall",
+          "pose": { "x": -9.6, "y": 242.4, "w": 67.2, "h": 33.6 },
+          "footprint": { "corner": [11, 10], "size": [1, 1] },
+          "cyclic": true
+        }
+      ],
+      "objects": [
+        {
+          "id": "building:druid_grove",
+          "kind": "building",
+          "layer": "objects",
+          "footprint": { "corner": [-3, -5], "size": [2, 2] },
+          "slot": [
+            { "part": "body", "visual": "grand" },
+            {
+              "part": "front",
+              "visual": "elements/teaser_r6",
+              "box": { "x": 19.406, "y": -67.062, "w": 26.563, "h": 19.063 }
+            },
+            {
+              "part": "front",
+              "visual": "elements/gag_6",
+              "box": { "x": -7.156, "y": -75.968, "w": 23.438, "h": 15.625 }
+            }
+          ],
+          "rankRule": "static",
+          "blocks": "cross",
+          "pose": { "x": -22, "y": -218.781, "w": 140, "h": 182.5 },
+          "configId": "druid_grove",
+          "traits": {
+            "a11yDoor": "list",
+            "minHitDp": 48,
+            "shadow": [[[7.84, -74], [7.84, -70], [51.84, -48], [99.84, -72], [51.84, -96]]]
+          }
+        }
+      ],
+      "air": [],
+      "cloudShadows": [],
+      "overlay": []
+    },
+    "occupancy": { "origin": [0, 0], "size": [0, 0], "data": [] },
+    "bounds": { "x": -638, "y": -230, "w": 1156, "h": 748 }
+  }
+}

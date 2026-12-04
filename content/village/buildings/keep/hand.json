@@ -1,0 +1,23 @@
+{
+  "offsets": {},
+  "points": {
+    "g8l75_beacon_keep": [137, 285],
+    "cloth_keep": [514, 608],
+    "g8l75_lit_0_keep": [252, 460],
+    "g8l75_lit_0_keep_full": [252, 496],
+    "g8l75_lit_0_keep_hoard": [252, 467],
+    "g8l75_lit_1_keep": [324, 460],
+    "g8l75_lit_1_keep_full": [323, 497],
+    "g8l75_lit_1_keep_hoard": [324, 468],
+    "g8l75_lit_2_keep": [253, 579],
+    "g8l75_lit_2_keep_full": [252, 635],
+    "g8l75_lit_2_keep_hoard": [252, 584],
+    "g8l75_lit_3_keep": [325, 581],
+    "g8l75_lit_3_keep_full": [323, 634],
+    "g8l75_lit_3_keep_hoard": [324, 585],
+    "g8l75_lit_4_keep": [253, 699],
+    "g8l75_lit_4_keep_hoard": [252, 703],
+    "g8l75_lit_5_keep": [325, 700],
+    "g8l75_lit_5_keep_hoard": [324, 702]
+  }
+}

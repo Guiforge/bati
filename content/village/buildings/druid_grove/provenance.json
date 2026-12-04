@@ -1,0 +1,267 @@
+{
+  "assets/images/village/buildings/druid_grove.webp": {
+    "model": "flux-2-pro-preview",
+    "provider": "Black Forest Labs (direct API)",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
+    "prompt": "A single stylized ring of ancient standing stones wreathed in glowing emerald-green vines and moss, a sacred grove clearing at its center. Rendered as a small dark-fantasy comic-book emblem: one object, isolated and centered on a deep obsidian blue (#0B0F19) void background, thick black ink outlines, flat cel-shaded fills, a soft glowing rim light in the object's energy color. Full-bleed square 1:1 composition, no text, no characters, no scenery — just the glowing emblem.",
+    "seed": 2875135318,
+    "width": 1024,
+    "height": 1024,
+    "generated": "2026-08-02",
+    "reencoded": "cwebp -q 90, from druid_grove.png",
+    "cutout": "background flood-filled to alpha, threshold 30"
+  },
+  "assets/images/village/buildings/druid_grove_grand.webp": {
+    "model": "flux-2-pro-preview",
+    "provider": "Black Forest Labs (direct API)",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
+    "prompt": "A single stylized ring of ancient standing stones wreathed in glowing emerald-green vines and moss, a sacred grove clearing at its center. This is its final and most accomplished form: larger and richly detailed, with carved ornament, banners and polished metal fittings, standing on a worked stone base, and its glow strong, radiant and clearly brighter. Rendered as a small dark-fantasy comic-book emblem: one object, isolated and centered on a deep obsidian blue (#0B0F19) void background, thick black ink outlines, flat cel-shaded fills, a soft glowing rim light in the object's energy color. Full-bleed square 1:1 composition, no text, no characters, no scenery — just the glowing emblem.",
+    "seed": 1780401369,
+    "width": 1024,
+    "height": 1024,
+    "generated": "2026-08-03",
+    "reencoded": "cwebp -q 90, from druid_grove_grand.png",
+    "cutout": "background flood-filled to alpha, threshold 30"
+  },
+  "assets/images/village/buildings/druid_grove_rough.webp": {
+    "model": "flux-2-pro-preview",
+    "provider": "Black Forest Labs (direct API)",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
+    "prompt": "A single stylized ring of ancient standing stones wreathed in glowing emerald-green vines and moss, a sacred grove clearing at its center. This is its earliest and roughest form: smaller and plainly made from unfinished materials, weathered, patched and slightly crooked, with no ornament, and its glow reduced to a faint low ember. Rendered as a small dark-fantasy comic-book emblem: one object, isolated and centered on a deep obsidian blue (#0B0F19) void background, thick black ink outlines, flat cel-shaded fills, a soft glowing rim light in the object's energy color. Full-bleed square 1:1 composition, no text, no characters, no scenery — just the glowing emblem.",
+    "seed": 2738270119,
+    "width": 1024,
+    "height": 1024,
+    "generated": "2026-08-03",
+    "reencoded": "cwebp -q 90, from druid_grove_rough.png",
+    "cutout": "background flood-filled to alpha, threshold 30"
+  },
+  "assets/images/village/iso/druid_grove/grand.jour.webp": {
+    "model": "FLUX (Black Forest Labs API), the F1 day repaint of the blockout druid_grove_grand",
+    "derived_from": "docs/designs/village-loop/evidence/F1-vague4/druid_grove_grand_v2.a1.post4.cut.webp",
+    "how": "the retained day painting of F1, re-encoded WebP q90",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
+  },
+  "assets/images/village/iso/druid_grove/grand.nuit.webp": {
+    "model": "FLUX (Black Forest Labs API), the F1 day repaint of the blockout druid_grove_grand",
+    "derived_from": "docs/designs/village-loop/evidence/F1-vague4/druid_grove_grand_v2.a1.post4.cut.webp",
+    "how": "its night, graded and relit offline by scripts/iso/famille_jour.py (no FLUX)",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
+  },
+  "assets/images/village/iso/druid_grove/rough.jour.webp": {
+    "model": "FLUX (Black Forest Labs API), the F1 day repaint of the blockout druid_grove_rough",
+    "derived_from": "docs/designs/village-loop/evidence/F1-vague3/druid_grove_rough_v2.a1.post.cut.webp",
+    "how": "the retained day painting of F1, re-encoded WebP q90",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
+  },
+  "assets/images/village/iso/druid_grove/rough.nuit.webp": {
+    "model": "FLUX (Black Forest Labs API), the F1 day repaint of the blockout druid_grove_rough",
+    "derived_from": "docs/designs/village-loop/evidence/F1-vague3/druid_grove_rough_v2.a1.post.cut.webp",
+    "how": "its night, graded and relit offline by scripts/iso/famille_jour.py (no FLUX)",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
+  },
+  "assets/images/village/iso/druid_grove/solid.jour.webp": {
+    "model": "FLUX (Black Forest Labs API), the F1 day repaint of the blockout druid_grove_solid",
+    "derived_from": "docs/designs/village-loop/evidence/F1-vague4/druid_grove_solid_v2.a1.post4.cut.webp",
+    "how": "the retained day painting of F1, re-encoded WebP q90",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
+  },
+  "assets/images/village/iso/druid_grove/solid.nuit.webp": {
+    "model": "FLUX (Black Forest Labs API), the F1 day repaint of the blockout druid_grove_solid",
+    "derived_from": "docs/designs/village-loop/evidence/F1-vague4/druid_grove_solid_v2.a1.post4.cut.webp",
+    "how": "its night, graded and relit offline by scripts/iso/famille_jour.py (no FLUX)",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
+  },
+  "content/village/buildings/druid_grove/elements/gag_10.jour.webp": {
+    "model": "flux-3-image (Black Forest Labs (direct API))",
+    "derived_from": "docs/designs/village-buildings/druid_grove/final/elements/gag_10.raw.png",
+    "how": "the element keyed from magenta, shrunk to its map size, WebP q90",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
+  },
+  "content/village/buildings/druid_grove/elements/gag_10.nuit.webp": {
+    "model": "flux-3-image (Black Forest Labs (direct API))",
+    "derived_from": "docs/designs/village-buildings/druid_grove/final/elements/gag_10.raw.png",
+    "how": "its night, graded offline by scripts/bld/integrate.py (famille_jour.nuit, no FLUX)",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
+  },
+  "content/village/buildings/druid_grove/elements/gag_2.jour.webp": {
+    "model": "flux-3-image (Black Forest Labs (direct API))",
+    "derived_from": "docs/designs/village-buildings/druid_grove/final/elements/gag_2.raw.png",
+    "how": "the element keyed from magenta, shrunk to its map size, WebP q90",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
+  },
+  "content/village/buildings/druid_grove/elements/gag_2.nuit.webp": {
+    "model": "flux-3-image (Black Forest Labs (direct API))",
+    "derived_from": "docs/designs/village-buildings/druid_grove/final/elements/gag_2.raw.png",
+    "how": "its night, graded offline by scripts/bld/integrate.py (famille_jour.nuit, no FLUX)",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
+  },
+  "content/village/buildings/druid_grove/elements/gag_4.jour.webp": {
+    "model": "flux-3-image (Black Forest Labs (direct API))",
+    "derived_from": "docs/designs/village-buildings/druid_grove/final/elements/gag_4.raw.png",
+    "how": "the element keyed from magenta, shrunk to its map size, WebP q90",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
+  },
+  "content/village/buildings/druid_grove/elements/gag_4.nuit.webp": {
+    "model": "flux-3-image (Black Forest Labs (direct API))",
+    "derived_from": "docs/designs/village-buildings/druid_grove/final/elements/gag_4.raw.png",
+    "how": "its night, graded offline by scripts/bld/integrate.py (famille_jour.nuit, no FLUX)",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
+  },
+  "content/village/buildings/druid_grove/elements/gag_6.jour.webp": {
+    "model": "flux-3-image (Black Forest Labs (direct API))",
+    "derived_from": "docs/designs/village-buildings/druid_grove/final/elements/gag_6.raw.png",
+    "how": "the element keyed from magenta, shrunk to its map size, WebP q90",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
+  },
+  "content/village/buildings/druid_grove/elements/gag_6.nuit.webp": {
+    "model": "flux-3-image (Black Forest Labs (direct API))",
+    "derived_from": "docs/designs/village-buildings/druid_grove/final/elements/gag_6.raw.png",
+    "how": "its night, graded offline by scripts/bld/integrate.py (famille_jour.nuit, no FLUX)",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
+  },
+  "content/village/buildings/druid_grove/elements/gag_8.jour.webp": {
+    "model": "flux-3-image (Black Forest Labs (direct API))",
+    "derived_from": "docs/designs/village-buildings/druid_grove/final/elements/gag_8.raw.png",
+    "how": "the element keyed from magenta, shrunk to its map size, WebP q90",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
+  },
+  "content/village/buildings/druid_grove/elements/gag_8.nuit.webp": {
+    "model": "flux-3-image (Black Forest Labs (direct API))",
+    "derived_from": "docs/designs/village-buildings/druid_grove/final/elements/gag_8.raw.png",
+    "how": "its night, graded offline by scripts/bld/integrate.py (famille_jour.nuit, no FLUX)",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
+  },
+  "content/village/buildings/druid_grove/elements/gag_9.jour.webp": {
+    "model": "flux-3-image (Black Forest Labs (direct API))",
+    "derived_from": "docs/designs/village-buildings/druid_grove/final/elements/gag_9.raw.png",
+    "how": "the element keyed from magenta, shrunk to its map size, WebP q90",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
+  },
+  "content/village/buildings/druid_grove/elements/gag_9.nuit.webp": {
+    "model": "flux-3-image (Black Forest Labs (direct API))",
+    "derived_from": "docs/designs/village-buildings/druid_grove/final/elements/gag_9.raw.png",
+    "how": "its night, graded offline by scripts/bld/integrate.py (famille_jour.nuit, no FLUX)",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
+  },
+  "content/village/buildings/druid_grove/elements/teaser_r2.jour.webp": {
+    "model": "flux-3-image (Black Forest Labs (direct API))",
+    "derived_from": "docs/designs/village-buildings/druid_grove/final/elements/teaser_r2.raw.png",
+    "how": "the element keyed from magenta, shrunk to its map size, WebP q90",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
+  },
+  "content/village/buildings/druid_grove/elements/teaser_r2.nuit.webp": {
+    "model": "flux-3-image (Black Forest Labs (direct API))",
+    "derived_from": "docs/designs/village-buildings/druid_grove/final/elements/teaser_r2.raw.png",
+    "how": "its night, graded offline by scripts/bld/integrate.py (famille_jour.nuit, no FLUX)",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
+  },
+  "content/village/buildings/druid_grove/elements/teaser_r4.jour.webp": {
+    "model": "flux-3-image (Black Forest Labs (direct API))",
+    "derived_from": "docs/designs/village-buildings/druid_grove/final/elements/teaser_r4.raw.png",
+    "how": "the element keyed from magenta, shrunk to its map size, WebP q90",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
+  },
+  "content/village/buildings/druid_grove/elements/teaser_r4.nuit.webp": {
+    "model": "flux-3-image (Black Forest Labs (direct API))",
+    "derived_from": "docs/designs/village-buildings/druid_grove/final/elements/teaser_r4.raw.png",
+    "how": "its night, graded offline by scripts/bld/integrate.py (famille_jour.nuit, no FLUX)",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
+  },
+  "content/village/buildings/druid_grove/elements/teaser_r6.jour.webp": {
+    "model": "flux-3-image (Black Forest Labs (direct API))",
+    "derived_from": "docs/designs/village-buildings/druid_grove/final/elements/teaser_r6.raw.png",
+    "how": "the element keyed from magenta, shrunk to its map size, WebP q90",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
+  },
+  "content/village/buildings/druid_grove/elements/teaser_r6.nuit.webp": {
+    "model": "flux-3-image (Black Forest Labs (direct API))",
+    "derived_from": "docs/designs/village-buildings/druid_grove/final/elements/teaser_r6.raw.png",
+    "how": "its night, graded offline by scripts/bld/integrate.py (famille_jour.nuit, no FLUX)",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
+  },
+  "content/village/buildings/druid_grove/elements/teaser_r8.jour.webp": {
+    "model": "flux-3-image (Black Forest Labs (direct API))",
+    "derived_from": "docs/designs/village-buildings/druid_grove/final/elements/teaser_r8.raw.png",
+    "how": "the element keyed from magenta, shrunk to its map size, WebP q90",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
+  },
+  "content/village/buildings/druid_grove/elements/teaser_r8.nuit.webp": {
+    "model": "flux-3-image (Black Forest Labs (direct API))",
+    "derived_from": "docs/designs/village-buildings/druid_grove/final/elements/teaser_r8.raw.png",
+    "how": "its night, graded offline by scripts/bld/integrate.py (famille_jour.nuit, no FLUX)",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
+  },
+  "content/village/buildings/druid_grove/elements/teaser_r9.jour.webp": {
+    "model": "flux-3-image (Black Forest Labs (direct API))",
+    "derived_from": "docs/designs/village-buildings/druid_grove/final/elements/teaser_r9.raw.png",
+    "how": "the element keyed from magenta, shrunk to its map size, WebP q90",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
+  },
+  "content/village/buildings/druid_grove/elements/teaser_r9.nuit.webp": {
+    "model": "flux-3-image (Black Forest Labs (direct API))",
+    "derived_from": "docs/designs/village-buildings/druid_grove/final/elements/teaser_r9.raw.png",
+    "how": "its night, graded offline by scripts/bld/integrate.py (famille_jour.nuit, no FLUX)",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
+  },
+  "content/village/buildings/druid_grove/grand.jour.webp": {
+    "model": "flux-3-image (Black Forest Labs (direct API))",
+    "derived_from": "docs/designs/village-buildings/druid_grove/final/grand_t1_v2.png",
+    "how": "the final painting of the stage placed on the family canvas, re-encoded WebP q90. The edge of the ground was cleaned by mask (grey footprint plate, straight diamond edge, key magenta fringe; scripts/bld/sans_losange.py), without FLUX.",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
+  },
+  "content/village/buildings/druid_grove/grand.nuit.webp": {
+    "model": "flux-3-image (Black Forest Labs (direct API))",
+    "derived_from": "docs/designs/village-buildings/druid_grove/final/grand_t1_v2.png",
+    "how": "its night, rebuilt offline from the shipped day sprite by scripts/bld/relight.py: famille_jour.nuit, the day painting's own lights (fires, lit panes, lanterns) kept by an emissive key with a small warm halo, and a warm rim from the ground pool at the stage anchor; alpha identical, no FLUX. The edge of the ground was cleaned by mask (grey footprint plate, straight diamond edge, key magenta fringe; scripts/bld/sans_losange.py), without FLUX.",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
+  },
+  "content/village/buildings/druid_grove/legendary.jour.webp": {
+    "model": "flux-3-image (Black Forest Labs (direct API))",
+    "derived_from": "docs/designs/village-buildings/druid_grove/final/legendary_t1_v1.png",
+    "how": "the final painting of the stage placed on the family canvas, re-encoded WebP q90. The edge of the ground was cleaned by mask (grey footprint plate, straight diamond edge, key magenta fringe; scripts/bld/sans_losange.py), without FLUX.",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
+  },
+  "content/village/buildings/druid_grove/legendary.nuit.webp": {
+    "model": "flux-3-image (Black Forest Labs (direct API))",
+    "derived_from": "docs/designs/village-buildings/druid_grove/final/legendary_t1_v1.png",
+    "how": "its night, rebuilt offline from the shipped day sprite by scripts/bld/relight.py: famille_jour.nuit, the day painting's own lights (fires, lit panes, lanterns) kept by an emissive key with a small warm halo, and a warm rim from the ground pool at the stage anchor; alpha identical, no FLUX. The edge of the ground was cleaned by mask (grey footprint plate, straight diamond edge, key magenta fringe; scripts/bld/sans_losange.py), without FLUX. Its lit windows and doorways are a flux-3-image-klein night repaint pasted only under soft discs around the hand.json pane_/doorway_ points of the stage (G8L-05b, docs/architecture/engine/g8-look/tracks/g8l-05b), candidate 0 of attempt 1, prompt in paint.py; alpha identical. G8L-16: its lit openings lifted toward the warm light and bloomed on the wall around (relight.fenetres), and pale floors darkened and warmed where listed (relight.creme), by docs/architecture/engine/g8-look/tracks/g8l-16/windows.py; alpha identical, no FLUX.",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
+  },
+  "content/village/buildings/druid_grove/mythic.jour.webp": {
+    "model": "gpt-image-2.6-sunburst (OpenAI Images API), quality high, complexity medium, session ranks",
+    "derived_from": "~/.cache/bati-art-loop/iso/ranks/druid_myth_a.png (sha256 44bc5671ff394998)",
+    "how": "Ranks lot (12346965d, 2026-12-02): painted from the stage below on flat magenta (the model's own alpha) with that stage on the level-12 ground raster as image 2; registered back onto the stage canvas by an alpha-overlap fit of its ground part (scale 0.998), partial alpha snapped and any soft halo farther than 3 px from the opaque paint dropped (ranks/work/tone.py clean); WebP q90. Ranks lot: glowing runes, lanterns in the blossom, a luminous pool, gilded arches and two green-fire braziers. OpenAI, not FLUX: the owner's ranks lot (2026-12-02) asked for the 2.6 model, as for the T12 repaint.",
+    "prompt": "Image 1 is a building of a hand-painted isometric dark-fantasy village, on a flat magenta background, in a fixed 2:1 isometric view. Image 2 shows it in place on the village map. Repaint image 1 as the final, mythic stage of this sacred grove, a place of living magic. Keep the great blossoming oak, the wooden stair-tower at its foot, the ring of standing stones and the ground patch exactly. Add magic: every standing stone carved with glowing pale-green runes; a soft glowing green-gold aura in the blossom crown with small glowing lanterns and fireflies of light hanging in its branches; a glowing round pool of luminous blue-green water at the oak's front foot; a ring of tall slender stone arches joining the standing stones two by two, crowned with gilded leaf ornaments; two tall braziers with green-gold magic flames. Keep exactly the same camera, the same position on the image, the same ground patch under it with the same outline and size, and the same ground contact: it stands where image 1 stands, nothing moved or rescaled. Everything that is not the building and its own ground patch is empty transparent background, no grass around it. Light from the upper left. Hand painted and inked like a Belgian comic: a dark-brown ink outline and thin ink lines, visible brush strokes, muted rich colours, nothing 3D-rendered, nothing glossy. No text, no letters, no people, no animal.",
+    "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0"
+  },
+  "content/village/buildings/druid_grove/mythic.nuit.webp": {
+    "model": "gpt-image-2.6-sunburst (OpenAI Images API), quality high, complexity medium, session ranks",
+    "derived_from": "content/village/buildings/druid_grove/mythic.jour.webp",
+    "how": "its night, rebuilt offline from the shipped day sprite by scripts/bld/relight.py: famille_jour.nuit, the day painting's own lights (fires, lit panes, lanterns) kept by an emissive key with a small warm halo, and a warm rim from the ground pool at the stage anchor; alpha identical, no FLUX. Ranks lot: rebuilt from the new day (comme_avant false, the silhouette moved on purpose). Finishing lot: its cool magic glows (green-fire braziers, rune stones, the luminous pool) kept lit from the day painting too, by relight.py FROIDS (hand boxes, a hue band, saturation and value ramps, a halo of the glow's own colour).",
+    "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0"
+  },
+  "content/village/buildings/druid_grove/rough.jour.webp": {
+    "model": "flux-3-image (Black Forest Labs (direct API))",
+    "derived_from": "docs/designs/village-buildings/druid_grove/final/rough_t1_v1.png",
+    "how": "the final painting of the stage placed on the family canvas, re-encoded WebP q90. The edge of the ground was cleaned by mask (grey footprint plate, straight diamond edge, key magenta fringe; scripts/bld/sans_losange.py), without FLUX.",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
+  },
+  "content/village/buildings/druid_grove/rough.nuit.webp": {
+    "model": "flux-3-image (Black Forest Labs (direct API))",
+    "derived_from": "docs/designs/village-buildings/druid_grove/final/rough_t1_v1.png",
+    "how": "its night, rebuilt offline from the shipped day sprite by scripts/bld/relight.py: famille_jour.nuit, the day painting's own lights (fires, lit panes, lanterns) kept by an emissive key with a small warm halo, and a warm rim from the ground pool at the stage anchor; alpha identical, no FLUX. The edge of the ground was cleaned by mask (grey footprint plate, straight diamond edge, key magenta fringe; scripts/bld/sans_losange.py), without FLUX. Its lit windows and doorways are a flux-3-image-klein night repaint pasted only under soft discs around the hand.json pane_/doorway_ points of the stage (G8L-05b, docs/architecture/engine/g8-look/tracks/g8l-05b), candidate 0 of attempt 1, prompt in paint.py; alpha identical. G8L-16: its lit openings lifted toward the warm light and bloomed on the wall around (relight.fenetres), and pale floors darkened and warmed where listed (relight.creme), by docs/architecture/engine/g8-look/tracks/g8l-16/windows.py; alpha identical, no FLUX.",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
+  },
+  "content/village/buildings/druid_grove/solid.jour.webp": {
+    "model": "flux-3-image (Black Forest Labs (direct API))",
+    "derived_from": "docs/designs/village-buildings/druid_grove/final/solid_t1_v1.png",
+    "how": "the final painting of the stage placed on the family canvas, re-encoded WebP q90. The edge of the ground was cleaned by mask (grey footprint plate, straight diamond edge, key magenta fringe; scripts/bld/sans_losange.py), without FLUX.",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
+  },
+  "content/village/buildings/druid_grove/solid.nuit.webp": {
+    "model": "flux-3-image (Black Forest Labs (direct API))",
+    "derived_from": "docs/designs/village-buildings/druid_grove/final/solid_t1_v1.png",
+    "how": "its night, rebuilt offline from the shipped day sprite by scripts/bld/relight.py: famille_jour.nuit, the day painting's own lights (fires, lit panes, lanterns) kept by an emissive key with a small warm halo, and a warm rim from the ground pool at the stage anchor; alpha identical, no FLUX. The edge of the ground was cleaned by mask (grey footprint plate, straight diamond edge, key magenta fringe; scripts/bld/sans_losange.py), without FLUX. Its lit windows and doorways are a flux-3-image-klein night repaint pasted only under soft discs around the hand.json pane_/doorway_ points of the stage (G8L-05b, docs/architecture/engine/g8-look/tracks/g8l-05b), candidate 2 of attempt 1, prompt in paint.py; alpha identical. G8L-16: its lit openings lifted toward the warm light and bloomed on the wall around (relight.fenetres), and pale floors darkened and warmed where listed (relight.creme), by docs/architecture/engine/g8-look/tracks/g8l-16/windows.py; alpha identical, no FLUX.",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
+  }
+}

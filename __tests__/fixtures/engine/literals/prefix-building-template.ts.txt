@@ -1,0 +1,1 @@
+export const id = (gx: number) => `building:well@${gx},4`;

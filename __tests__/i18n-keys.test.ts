@@ -255,7 +255,8 @@ describe("i18n locale parity", () => {
     ["muscles", en.muscles, muscleCodes],
     ["equipment", en.equipment, equipmentCodes],
     ["patterns", en.patterns, movementPatterns],
-    ["village.buildings", en.village.buildings, buildingCodes],
+    // The monument and the keep are buildings with no rank (G8L-48, G8L-68) and a name of their own.
+    ["village.buildings", en.village.buildings, [...buildingCodes, "keep", "monument"]],
     ["bosses", en.bosses, Object.keys(BOSS_ASSETS)],
   ] as const)("%s holds an entry for each code and no other", (_name, block, codes) => {
     expect(Object.keys(block).sort()).toEqual([...codes].sort());

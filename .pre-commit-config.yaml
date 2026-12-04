@@ -52,7 +52,7 @@ repos:
 
       - id: tsc
         name: tsc --noEmit
-        entry: npx tsc --noEmit --project tsconfig.json
+        entry: npm run -s typecheck
         language: system
         pass_filenames: false
         files: \.(ts|tsx)$

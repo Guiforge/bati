@@ -1,0 +1,70 @@
+{
+  "id": "guardian_eyes",
+  "system": "life",
+  "home": "place:guardian_eyes",
+  "stage": null,
+  "light": "any",
+  "crest": "none",
+  "pinned": true,
+  "count": 1,
+  "perWave": {
+    "max": 1,
+    "more": 0
+  },
+  "presence": 1,
+  "sheet": {
+    "id": "guardian_eyes",
+    "frames": 3,
+    "fps": 6,
+    "anchor": [207.75, 273.375],
+    "scale": 1.3333333333333333,
+    "day": "assets/images/village/iso/creatures/guardian_eyes.webp",
+    "night": "assets/images/village/iso/creatures/guardian_eyes.nuit.webp",
+    "production": false
+  },
+  "rest": [0],
+  "rare": {
+    "chance": 0.1,
+    "window": 5
+  },
+  "walk": {
+    "speed": 0.5,
+    "reach": 2
+  },
+  "poses": [
+    {
+      "id": "watch",
+      "weight": 1,
+      "duration": [3000, 6000],
+      "frames": [
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0,
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        0, 0, 0, 0, 0, 0, 0, 0, 2, 2, 2, 2, 2, 2, 2, 2, 0, 0, 0, 0, 0, 0, 1, 1
+      ],
+      "next": ["prowl", "stretch"],
+      "opens": true,
+      "rare": false,
+      "walk": false
+    },
+    {
+      "id": "prowl",
+      "weight": 1,
+      "duration": [9000, 11000],
+      "frames": [0],
+      "next": ["watch"],
+      "opens": false,
+      "rare": false,
+      "walk": true
+    },
+    {
+      "id": "stretch",
+      "weight": 1,
+      "duration": [1500, 2500],
+      "frames": [0],
+      "next": ["watch"],
+      "opens": false,
+      "rare": true,
+      "walk": false
+    }
+  ]
+}

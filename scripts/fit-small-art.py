@@ -18,7 +18,7 @@ already slightly under a modern phone's pixel width. Shrinking them would be vis
 
 The villager cameos used to be excluded here too, on the grounds that a cameo is capped at 38% of
 the window height (~730px on a 3x screen) and so had almost nothing to give back. That ceiling is
-not the one that shipped: `components/chorus/cameoAnchor.ts` draws the figure at
+not the one that shipped: `src/village/cameoAnchor.ts` draws the figure at
 `min(22% of height, 45% of width, 200dp)`, which is 600px at 3x and usually nearer 530. The
 exclusion outlived the number it was reasoning about, which is exactly how a 3.1 MB bitmap ends
 up decoded over the running session screen — the one place in this app where a dropped frame is
@@ -54,7 +54,7 @@ SETS = [
     ("assets/images/village/sport_*.webp", 512, 90, 100, 4),
     ("assets/avatar/*.webp", 256, 90, 100, 4),
     # Cameos: 640 clears cameoMaxHeight's 200dp ceiling on a 3x screen with a little to spare.
-    # Keep this in step with HEIGHT_CAP in components/chorus/cameoAnchor.ts.
+    # Keep this in step with HEIGHT_CAP in src/village/cameoAnchor.ts.
     ("assets/images/villagers/*.webp", 640, 90, 100, 4),
     # Crest animal portraits: drawn up to 192dp, sized and encoded by animal_args() below (cwebp,
     # because PIL cannot do -sharp_yuv). 53 of them, 2.28 MiB at 512 and q90, about 0.67 here.

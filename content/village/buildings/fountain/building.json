@@ -1,0 +1,260 @@
+{
+  "anchors": [
+    { "at": "hand:anchor0", "from": { "rank": 1 }, "kind": "water" },
+    { "at": "hand:anchor1", "from": { "base": 9, "rank": 3 }, "kind": "banner" },
+    { "at": "hand:anchor2", "from": { "base": 9, "rank": 3 }, "kind": "magic" }
+  ],
+  "district": "calm",
+  "effects": [
+    { "at": "hand:g8l25_torch", "count": 1, "from": { "rank": 1 }, "use": "torch.post" },
+    {
+      "at": "hand:g8l25_water_rough",
+      "from": { "rank": 1 },
+      "use": "rig.water.left",
+      "until": { "rank": 2 }
+    },
+    {
+      "at": "hand:g8l25_water_solid",
+      "from": { "rank": 2 },
+      "use": "rig.water.left",
+      "until": { "rank": 3 }
+    },
+    {
+      "at": "hand:g8l25_water_grand",
+      "from": { "rank": 3 },
+      "use": "rig.water.left",
+      "until": { "rank": 3, "base": 7 }
+    },
+    {
+      "at": "hand:g8l25_water_legendary",
+      "from": { "rank": 3, "base": 7 },
+      "use": "rig.water.left",
+      "until": { "rank": 3, "base": 9 }
+    },
+    {
+      "at": "hand:fall_rough_0",
+      "from": { "rank": 1 },
+      "use": "falls.spout",
+      "count": 3,
+      "until": { "rank": 2 }
+    },
+    {
+      "at": "hand:fall_solid_0",
+      "from": { "rank": 2 },
+      "use": "falls.spout",
+      "count": 3,
+      "until": { "rank": 3 }
+    },
+    {
+      "at": "hand:fall_solid_1",
+      "from": { "rank": 2 },
+      "use": "falls.spout",
+      "count": 3,
+      "until": { "rank": 3 }
+    },
+    {
+      "at": "hand:fall_solid_2",
+      "from": { "rank": 2 },
+      "use": "falls.spout",
+      "count": 3,
+      "until": { "rank": 3 }
+    },
+    {
+      "at": "hand:fall_grand_0",
+      "from": { "rank": 3 },
+      "use": "falls.spout",
+      "count": 3,
+      "until": { "rank": 3, "base": 7 }
+    },
+    {
+      "at": "hand:fall_grand_1",
+      "from": { "rank": 3 },
+      "use": "falls.spout",
+      "count": 3,
+      "until": { "rank": 3, "base": 7 }
+    },
+    {
+      "at": "hand:fall_grand_2",
+      "from": { "rank": 3 },
+      "use": "falls.spout",
+      "count": 3,
+      "until": { "rank": 3, "base": 7 }
+    },
+    {
+      "at": "hand:fall_legendary_0",
+      "from": { "rank": 3, "base": 7 },
+      "use": "falls.spout",
+      "count": 3,
+      "until": { "rank": 3, "base": 9 }
+    },
+    {
+      "at": "hand:fall_legendary_1",
+      "from": { "rank": 3, "base": 7 },
+      "use": "falls.spout",
+      "count": 3,
+      "until": { "rank": 3, "base": 9 }
+    },
+    {
+      "at": "hand:fall_mythic_1",
+      "from": { "rank": 3, "base": 9 },
+      "use": "falls.arc",
+      "count": 3
+    },
+    {
+      "at": "hand:fall_mythic_2",
+      "from": { "rank": 3, "base": 9 },
+      "use": "falls.arc",
+      "count": 3
+    },
+    {
+      "at": "hand:splash_rough_0",
+      "count": 3,
+      "from": { "rank": 1 },
+      "use": "drops",
+      "until": { "rank": 2 }
+    },
+    {
+      "at": "hand:splash_solid_0",
+      "count": 3,
+      "from": { "rank": 2 },
+      "use": "drops",
+      "until": { "rank": 3 }
+    },
+    {
+      "at": "hand:splash_solid_1",
+      "count": 3,
+      "from": { "rank": 2 },
+      "use": "drops",
+      "until": { "rank": 3 }
+    },
+    {
+      "at": "hand:splash_solid_2",
+      "count": 3,
+      "from": { "rank": 2 },
+      "use": "drops",
+      "until": { "rank": 3 }
+    },
+    {
+      "at": "hand:splash_grand_0",
+      "count": 3,
+      "from": { "rank": 3 },
+      "use": "drops",
+      "until": { "rank": 3, "base": 7 }
+    },
+    {
+      "at": "hand:splash_grand_1",
+      "count": 3,
+      "from": { "rank": 3 },
+      "use": "drops",
+      "until": { "rank": 3, "base": 7 }
+    },
+    {
+      "at": "hand:splash_grand_2",
+      "count": 3,
+      "from": { "rank": 3 },
+      "use": "drops",
+      "until": { "rank": 3, "base": 7 }
+    },
+    {
+      "at": "hand:splash_legendary_0",
+      "count": 3,
+      "from": { "rank": 3, "base": 7 },
+      "use": "drops",
+      "until": { "rank": 3, "base": 9 }
+    },
+    {
+      "at": "hand:splash_legendary_1",
+      "count": 3,
+      "from": { "rank": 3, "base": 7 },
+      "use": "drops",
+      "until": { "rank": 3, "base": 9 }
+    },
+    { "at": "hand:splash_mythic_0", "count": 3, "from": { "rank": 3, "base": 9 }, "use": "drops" },
+    { "at": "hand:splash_mythic_2", "count": 3, "from": { "rank": 3, "base": 9 }, "use": "drops" },
+    { "at": "hand:jets_mythic", "from": { "rank": 3, "base": 9 }, "use": "fountain.jets" }
+  ],
+  "footprint": [2, 2],
+  "gag": {
+    "beats": [
+      {
+        "beat": "A pair of worn leather boots set side by side on a flat stone to dry, a first pale crust of limestone on the toe of one. Sober and quiet. Big simple shapes readable at phone size. Objects only, nobody, no statue, no letters, one subject alone on flat magenta, matte, ink outlines, same iso angle..",
+        "from": { "rank": 1 },
+        "visual": "elements/gag_1"
+      },
+      {
+        "beat": "The same pair of boots side by side, now entirely pale stone up to the ankle, the leather still showing at the tops. Sober and quiet. Big simple shapes readable at phone size. Objects only, nobody, no statue, no letters, one subject alone on flat magenta, matte, ink outlines, same iso angle..",
+        "from": { "rank": 2 },
+        "visual": "elements/gag_2"
+      },
+      {
+        "beat": "The pair of pale stone boots, with a stiff rag turned to pale stone lying folded beside them, and a small brush. Sober and quiet. Big simple shapes readable at phone size. Objects only, nobody, no statue, no letters, one subject alone on flat magenta, matte, ink outlines, same iso angle..",
+        "from": { "rank": 3 },
+        "visual": "elements/gag_3"
+      },
+      {
+        "beat": "The pair of pale stone boots with a wide-brimmed hat turned to pale stone resting on top of them, a small stone drip on the brim. Sober and quiet. Big simple shapes readable at phone size. Objects only, nobody, no statue, no letters, one subject alone on flat magenta, matte, ink outlines, same iso angle..",
+        "from": { "base": 7, "rank": 3 },
+        "visual": "elements/gag_7"
+      },
+      {
+        "beat": "The stone boots, and a mason's wooden mallet set down next to a tin mug, the mallet head already stuck to the ground in a lump of pale limestone. Sober and quiet. Big simple shapes readable at phone size. Objects only, nobody, no statue, no letters, one subject alone on flat magenta, matte, ink outlines, same iso angle..",
+        "from": { "base": 8, "rank": 3 },
+        "visual": "elements/gag_8"
+      },
+      {
+        "beat": "On one plank, in a neat row: the stone boots, the stone hat and the stone mallet, a pale crust creeping up the plank. Sober and quiet. Big simple shapes readable at phone size. Objects only, nobody, no statue, no letters, one subject alone on flat magenta, matte, ink outlines, same iso angle..",
+        "from": { "base": 9, "rank": 3 },
+        "visual": "elements/gag_9"
+      },
+      {
+        "beat": "The two pale stone boots side by side, empty, and leaning against them a flat cracked limestone plaque, broken along its cracks into six big chunky square tiles, two by three, with no body anywhere. Sober and quiet. Big simple shapes readable at phone size. Objects only, nobody, no statue, no letters, one subject alone on flat magenta, matte, ink outlines, same iso angle..",
+        "from": { "base": 9, "rank": 3 },
+        "visual": "elements/gag_10"
+      }
+    ],
+    "slot": "hand:gagSlot"
+  },
+  "id": "fountain",
+  "lights": [
+    { "at": "hand:lit_rough_0", "from": { "rank": 1 }, "kind": "window", "until": { "rank": 2 } },
+    { "at": "hand:lit_rough_1", "from": { "rank": 1 }, "kind": "window", "until": { "rank": 2 } },
+    { "at": "hand:lit_rough_2", "from": { "rank": 1 }, "kind": "window", "until": { "rank": 2 } },
+    { "at": "hand:lit_rough_3", "from": { "rank": 1 }, "kind": "window", "until": { "rank": 2 } },
+    { "at": "hand:lit_rough_4", "from": { "rank": 1 }, "kind": "window", "until": { "rank": 2 } },
+    { "at": "hand:lit_rough_5", "from": { "rank": 1 }, "kind": "window", "until": { "rank": 2 } },
+    { "at": "hand:lit_solid_0", "from": { "rank": 2 }, "kind": "window", "until": { "rank": 3 } },
+    { "at": "hand:lit_solid_1", "from": { "rank": 2 }, "kind": "window", "until": { "rank": 3 } },
+    { "at": "hand:lit_solid_2", "from": { "rank": 2 }, "kind": "window", "until": { "rank": 3 } },
+    { "at": "hand:lit_solid_3", "from": { "rank": 2 }, "kind": "window", "until": { "rank": 3 } },
+    { "at": "hand:lit_solid_4", "from": { "rank": 2 }, "kind": "window", "until": { "rank": 3 } },
+    { "at": "hand:lit_solid_5", "from": { "rank": 2 }, "kind": "window", "until": { "rank": 3 } },
+    { "at": "hand:lit_grand_0", "from": { "rank": 3 }, "kind": "window" },
+    { "at": "hand:lit_grand_1", "from": { "rank": 3 }, "kind": "window" },
+    { "at": "hand:lit_grand_2", "from": { "rank": 3 }, "kind": "window" },
+    { "at": "hand:lit_grand_3", "from": { "rank": 3 }, "kind": "window" },
+    { "at": "hand:lit_grand_4", "from": { "rank": 3 }, "kind": "window" },
+    { "at": "hand:lit_grand_5", "from": { "rank": 3 }, "kind": "window" },
+    { "at": "hand:g8l25_torch", "from": { "rank": 1 }, "kind": "pool" }
+  ],
+  "scale": 1.25,
+  "stages": {
+    "rough": { "anchor": [448, 1076], "production": false, "status": "judged", "visual": "rough" },
+    "solid": { "anchor": [448, 1076], "production": false, "status": "judged", "visual": "solid" },
+    "grand": { "anchor": [448, 1076], "production": false, "status": "judged", "visual": "grand" },
+    "legendary": {
+      "anchor": [448, 1076],
+      "production": false,
+      "status": "judged",
+      "visual": "legendary"
+    },
+    "mythic": { "anchor": [448, 1074], "production": false, "status": "judged", "visual": "mythic" }
+  },
+  "teasers": [
+    {
+      "from": { "base": 8, "rank": 3 },
+      "offset": "hand:teaserAt",
+      "until": { "base": 9, "rank": 4 },
+      "visual": "elements/teaser_b8_curved_former"
+    }
+  ]
+}

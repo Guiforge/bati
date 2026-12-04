@@ -1,0 +1,11 @@
+import { useAnimatedReaction } from "react-native-reanimated";
+
+export function useX(x: { value: number }) {
+  useAnimatedReaction(
+    () => x.value,
+    (p: { segments: { id: string }[] }) => {
+      const s = p.segments.map((g) => g.id).join(",");
+      return s.length;
+    },
+  );
+}

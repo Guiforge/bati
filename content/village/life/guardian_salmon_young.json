@@ -1,0 +1,116 @@
+{
+  "id": "guardian_salmon_young",
+  "system": "life",
+  "home": "place:guardian_salmon",
+  "stage": null,
+  "light": "any",
+  "crest": "salmon.young",
+  "count": 1,
+  "perWave": {
+    "max": 1,
+    "more": 0
+  },
+  "presence": 1,
+  "sheet": {
+    "id": "guardian_salmon_young",
+    "frames": 7,
+    "fps": 6,
+    "anchor": [239.925, 349.95],
+    "scale": 1.3333333333333333,
+    "day": "assets/images/village/iso/creatures/guardian_salmon_young.webp",
+    "night": "assets/images/village/iso/creatures/guardian_salmon_young.nuit.webp",
+    "production": false
+  },
+  "rest": [0],
+  "rare": {
+    "chance": 0.1,
+    "window": 5
+  },
+  "walk": {
+    "speed": 0.5,
+    "reach": 2
+  },
+  "poses": [
+    {
+      "id": "watch",
+      "weight": 1,
+      "duration": [3000, 6000],
+      "frames": [
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 2, 2, 2, 3, 3, 3, 4, 4, 4, 4, 0, 0, 0, 0, 0, 0, 5, 5,
+        6, 6, 6, 6, 0, 0, 0, 0, 0, 0
+      ],
+      "next": ["proud", "own", "prowl"],
+      "opens": true,
+      "rare": false,
+      "walk": false
+    },
+    {
+      "id": "proud",
+      "weight": 1,
+      "duration": [3000, 6000],
+      "frames": [
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 2, 2, 2, 3, 3, 3, 4, 4, 4, 4, 0, 0, 0, 0, 0, 0, 0, 0,
+        0, 0
+      ],
+      "next": ["watch", "own"],
+      "opens": true,
+      "rare": false,
+      "walk": false
+    },
+    {
+      "id": "own",
+      "weight": 1,
+      "duration": [3000, 6000],
+      "frames": [
+        0, 0, 0, 0, 0, 0, 0, 0, 5, 5, 6, 6, 6, 6, 0, 0, 0, 0, 0, 0, 1, 1, 1, 2, 2, 2, 3, 3, 3, 4, 4,
+        4, 4, 0, 0, 0, 0, 0, 0, 0, 0
+      ],
+      "next": ["watch", "proud", "stretch"],
+      "opens": true,
+      "rare": false,
+      "walk": false
+    },
+    {
+      "id": "prowl",
+      "weight": 1,
+      "duration": [9000, 11000],
+      "frames": [0],
+      "next": ["watch"],
+      "opens": false,
+      "rare": false,
+      "walk": true
+    },
+    {
+      "id": "stretch",
+      "weight": 1,
+      "duration": [1500, 2500],
+      "frames": [0],
+      "next": ["watch"],
+      "opens": false,
+      "rare": true,
+      "walk": false
+    }
+  ],
+  "byBand": {
+    "dawn": {
+      "poses": {
+        "proud": 6
+      }
+    },
+    "day": {
+      "poses": {
+        "watch": 6
+      }
+    },
+    "dusk": {
+      "poses": {
+        "own": 6
+      }
+    },
+    "night": {
+      "poses": {
+        "watch": 8
+      }
+    }
+  }
+}

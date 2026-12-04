@@ -1,0 +1,3 @@
+** MEMINFO in pid 1 [com.guiforge.bati.perf] **
+ Views:      600
+           TOTAL PSS:   290000            TOTAL RSS:   400000

@@ -11,6 +11,11 @@ jest.mock("@/db/client", () => ({ db: {}, schema: {}, runMigrations: jest.fn() }
 jest.mock("expo-router", () => ({
   useRouter: () => ({ back: mockBack, push: jest.fn() }),
   useLocalSearchParams: () => ({ id: "1" }),
+  // Like the real one for a test: run the callback once after mount, honour its cleanup.
+  useFocusEffect: (cb: () => undefined | (() => void)) => {
+    const { useEffect } = jest.requireActual<typeof import("react")>("react");
+    useEffect(() => cb(), []);
+  },
 }));
 jest.mock("@/components/journal/QuestLog", () => ({ QuestLog: () => null }));
 jest.mock("@/components/journal/PastSessionSheet", () => ({ PastSessionSheet: () => null }));

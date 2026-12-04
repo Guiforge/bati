@@ -1,0 +1,3 @@
+import R, { x } from "react-native";
+
+export const bad = [R, x];

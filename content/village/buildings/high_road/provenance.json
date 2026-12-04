@@ -1,0 +1,271 @@
+{
+  "assets/images/village/buildings/high_road.webp": {
+    "model": "flux-2-pro-preview",
+    "provider": "Black Forest Labs (direct API)",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
+    "prompt": "A single stylized weathered wooden crossroads signpost with two carved arm boards pointing opposite ways, planted in a low cairn of mossy flagstones with a few loose cobbles at its foot, a small cool pale-blue waystone lantern hanging from the post. No outer glow, aura or halo around the object. Rendered as a small dark-fantasy comic-book emblem: one object, isolated and centered on a deep obsidian blue (#0B0F19) void background, thick black ink outlines, flat cel-shaded fills, a soft glowing rim light in the object's energy color. Full-bleed square 1:1 composition, no text, no characters, no scenery — just the glowing emblem.",
+    "seed": 1937532537,
+    "width": 1024,
+    "height": 1024,
+    "generated": "2026-08-31",
+    "reencoded": "cwebp -q 90, from high_road.png",
+    "cutout": "background flood-filled to alpha, threshold 30"
+  },
+  "assets/images/village/buildings/high_road_grand.webp": {
+    "model": "flux-2-pro-preview",
+    "provider": "Black Forest Labs (direct API)",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
+    "prompt": "A single stylized weathered wooden crossroads signpost with two carved arm boards pointing opposite ways, planted in a low cairn of mossy flagstones with a few loose cobbles at its foot, a small cool pale-blue waystone lantern hanging from the post. No outer glow, aura or halo around the object. This is its final and most accomplished form: larger and richly detailed, with carved ornament, banners and polished metal fittings, standing on a worked stone base, and its glow strong, radiant and clearly brighter. Rendered as a small dark-fantasy comic-book emblem: one object, isolated and centered on a deep obsidian blue (#0B0F19) void background, thick black ink outlines, flat cel-shaded fills, a soft glowing rim light in the object's energy color. Full-bleed square 1:1 composition, no text, no characters, no scenery — just the glowing emblem.",
+    "seed": 327912829,
+    "width": 1024,
+    "height": 1024,
+    "generated": "2026-08-31",
+    "reencoded": "cwebp -q 90, from high_road_grand.png",
+    "cutout": "background flood-filled to alpha, threshold 30"
+  },
+  "assets/images/village/buildings/high_road_rough.webp": {
+    "model": "flux-2-pro-preview",
+    "provider": "Black Forest Labs (direct API)",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
+    "prompt": "A single stylized weathered wooden crossroads signpost with two carved arm boards pointing opposite ways, planted in a low cairn of mossy flagstones with a few loose cobbles at its foot, a small cool pale-blue waystone lantern hanging from the post. No outer glow, aura or halo around the object. This is its earliest and roughest form: smaller and plainly made from unfinished materials, weathered, patched and slightly crooked, with no ornament, and its glow reduced to a faint low ember. Rendered as a small dark-fantasy comic-book emblem: one object, isolated and centered on a deep obsidian blue (#0B0F19) void background, thick black ink outlines, flat cel-shaded fills, a soft glowing rim light in the object's energy color. Full-bleed square 1:1 composition, no text, no characters, no scenery — just the glowing emblem.",
+    "seed": 3668174339,
+    "width": 1024,
+    "height": 1024,
+    "generated": "2026-08-31",
+    "reencoded": "cwebp -q 90, from high_road_rough.png",
+    "cutout": "background flood-filled to alpha, threshold 30"
+  },
+  "assets/images/village/iso/high_road/grand.jour.webp": {
+    "model": "FLUX (Black Forest Labs API), the F1 day repaint of the blockout high_road_grand",
+    "derived_from": "docs/designs/village-loop/evidence/F1-vague4/high_road_grand.a1.post.cut.webp",
+    "how": "the retained day painting of F1, re-encoded WebP q90",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
+  },
+  "assets/images/village/iso/high_road/grand.nuit.webp": {
+    "model": "FLUX (Black Forest Labs API), the F1 day repaint of the blockout high_road_grand",
+    "derived_from": "docs/designs/village-loop/evidence/F1-vague4/high_road_grand.a1.post.cut.webp",
+    "how": "its night, graded and relit offline by scripts/iso/famille_jour.py (no FLUX)",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
+  },
+  "assets/images/village/iso/high_road/rough.jour.webp": {
+    "model": "FLUX (Black Forest Labs API), the F1 day repaint of the blockout high_road_rough",
+    "derived_from": "docs/designs/village-loop/evidence/F1-vague4/high_road_rough.a1.post.cut.webp",
+    "how": "the retained day painting of F1, re-encoded WebP q90",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
+  },
+  "assets/images/village/iso/high_road/rough.nuit.webp": {
+    "model": "FLUX (Black Forest Labs API), the F1 day repaint of the blockout high_road_rough",
+    "derived_from": "docs/designs/village-loop/evidence/F1-vague4/high_road_rough.a1.post.cut.webp",
+    "how": "its night, graded and relit offline by scripts/iso/famille_jour.py (no FLUX)",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
+  },
+  "assets/images/village/iso/high_road/solid.jour.webp": {
+    "model": "FLUX (Black Forest Labs API), the F1 day repaint of the blockout high_road_solid",
+    "derived_from": "docs/designs/village-loop/evidence/F1-vague4/high_road_solid.a2.post.cut.webp",
+    "how": "the retained day painting of F1, re-encoded WebP q90",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
+  },
+  "assets/images/village/iso/high_road/solid.nuit.webp": {
+    "model": "FLUX (Black Forest Labs API), the F1 day repaint of the blockout high_road_solid",
+    "derived_from": "docs/designs/village-loop/evidence/F1-vague4/high_road_solid.a2.post.cut.webp",
+    "how": "its night, graded and relit offline by scripts/iso/famille_jour.py (no FLUX)",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
+  },
+  "content/village/buildings/high_road/elements/gag_10.jour.webp": {
+    "model": "flux-3-image (Black Forest Labs (direct API))",
+    "derived_from": "docs/designs/village-buildings/high_road/final/elements/gag_10.raw.png",
+    "how": "the element keyed from magenta, shrunk to its map size, WebP q90. 2026-11-30 local retouch (no repaint): shrunk to two thirds inside the same canvas, bottom centre kept, because the gag stood as tall as the rank 12 door and the engine draws it at the image size with no scale of its own to lower.",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
+  },
+  "content/village/buildings/high_road/elements/gag_10.nuit.webp": {
+    "model": "flux-3-image (Black Forest Labs (direct API))",
+    "derived_from": "docs/designs/village-buildings/high_road/final/elements/gag_10.raw.png",
+    "how": "its night, graded offline by scripts/bld/integrate.py (famille_jour.nuit, no FLUX). 2026-11-30 local retouch (no repaint): shrunk to two thirds inside the same canvas, bottom centre kept, because the gag stood as tall as the rank 12 door and the engine draws it at the image size with no scale of its own to lower.",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
+  },
+  "content/village/buildings/high_road/elements/gag_2.jour.webp": {
+    "model": "flux-3-image (Black Forest Labs (direct API))",
+    "derived_from": "docs/designs/village-buildings/high_road/final/elements/gag_2.raw.png",
+    "how": "the element keyed from magenta, shrunk to its map size, WebP q90",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
+  },
+  "content/village/buildings/high_road/elements/gag_2.nuit.webp": {
+    "model": "flux-3-image (Black Forest Labs (direct API))",
+    "derived_from": "docs/designs/village-buildings/high_road/final/elements/gag_2.raw.png",
+    "how": "its night, graded offline by scripts/bld/integrate.py (famille_jour.nuit, no FLUX)",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
+  },
+  "content/village/buildings/high_road/elements/gag_4.jour.webp": {
+    "model": "flux-3-image (Black Forest Labs (direct API))",
+    "derived_from": "docs/designs/village-buildings/high_road/final/elements/gag_4.raw.png",
+    "how": "the element keyed from magenta, shrunk to its map size, WebP q90",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
+  },
+  "content/village/buildings/high_road/elements/gag_4.nuit.webp": {
+    "model": "flux-3-image (Black Forest Labs (direct API))",
+    "derived_from": "docs/designs/village-buildings/high_road/final/elements/gag_4.raw.png",
+    "how": "its night, graded offline by scripts/bld/integrate.py (famille_jour.nuit, no FLUX)",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
+  },
+  "content/village/buildings/high_road/elements/gag_6.jour.webp": {
+    "model": "flux-3-image (Black Forest Labs (direct API))",
+    "derived_from": "docs/designs/village-buildings/high_road/final/elements/gag_6.raw.png",
+    "how": "the element keyed from magenta, shrunk to its map size, WebP q90",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
+  },
+  "content/village/buildings/high_road/elements/gag_6.nuit.webp": {
+    "model": "flux-3-image (Black Forest Labs (direct API))",
+    "derived_from": "docs/designs/village-buildings/high_road/final/elements/gag_6.raw.png",
+    "how": "its night, graded offline by scripts/bld/integrate.py (famille_jour.nuit, no FLUX)",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
+  },
+  "content/village/buildings/high_road/elements/gag_8.jour.webp": {
+    "model": "flux-3-image (Black Forest Labs (direct API))",
+    "derived_from": "docs/designs/village-buildings/high_road/final/elements/gag_8.raw.png",
+    "how": "the element keyed from magenta, shrunk to its map size, WebP q90",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
+  },
+  "content/village/buildings/high_road/elements/gag_8.nuit.webp": {
+    "model": "flux-3-image (Black Forest Labs (direct API))",
+    "derived_from": "docs/designs/village-buildings/high_road/final/elements/gag_8.raw.png",
+    "how": "its night, graded offline by scripts/bld/integrate.py (famille_jour.nuit, no FLUX)",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
+  },
+  "content/village/buildings/high_road/elements/gag_9.jour.webp": {
+    "model": "flux-3-image (Black Forest Labs (direct API))",
+    "derived_from": "docs/designs/village-buildings/high_road/final/elements/gag_9.raw.png",
+    "how": "the element keyed from magenta, shrunk to its map size, WebP q90. The key magenta left in the cut-out was removed by mask (scripts/bld/sans_losange.py cle), without FLUX.",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
+  },
+  "content/village/buildings/high_road/elements/gag_9.nuit.webp": {
+    "model": "flux-3-image (Black Forest Labs (direct API))",
+    "derived_from": "docs/designs/village-buildings/high_road/final/elements/gag_9.raw.png",
+    "how": "its night, graded offline by scripts/bld/integrate.py (famille_jour.nuit, no FLUX). The key magenta left in the cut-out was removed by mask (scripts/bld/sans_losange.py cle), without FLUX.",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
+  },
+  "content/village/buildings/high_road/elements/teaser_r2.jour.webp": {
+    "model": "flux-3-image (Black Forest Labs (direct API))",
+    "derived_from": "docs/designs/village-buildings/high_road/final/elements/teaser_r2.raw.png",
+    "how": "the element keyed from magenta, shrunk to its map size, WebP q90",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
+  },
+  "content/village/buildings/high_road/elements/teaser_r2.nuit.webp": {
+    "model": "flux-3-image (Black Forest Labs (direct API))",
+    "derived_from": "docs/designs/village-buildings/high_road/final/elements/teaser_r2.raw.png",
+    "how": "its night, graded offline by scripts/bld/integrate.py (famille_jour.nuit, no FLUX)",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
+  },
+  "content/village/buildings/high_road/elements/teaser_r4.jour.webp": {
+    "model": "flux-3-image (Black Forest Labs (direct API))",
+    "derived_from": "docs/designs/village-buildings/high_road/final/elements/teaser_r4.raw.png",
+    "how": "the element keyed from magenta, shrunk to its map size, WebP q90",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
+  },
+  "content/village/buildings/high_road/elements/teaser_r4.nuit.webp": {
+    "model": "flux-3-image (Black Forest Labs (direct API))",
+    "derived_from": "docs/designs/village-buildings/high_road/final/elements/teaser_r4.raw.png",
+    "how": "its night, graded offline by scripts/bld/integrate.py (famille_jour.nuit, no FLUX)",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
+  },
+  "content/village/buildings/high_road/elements/teaser_r6.jour.webp": {
+    "model": "flux-3-image (Black Forest Labs (direct API))",
+    "derived_from": "docs/designs/village-buildings/high_road/final/elements/teaser_r6.raw.png",
+    "how": "the element keyed from magenta, shrunk to its map size, WebP q90",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
+  },
+  "content/village/buildings/high_road/elements/teaser_r6.nuit.webp": {
+    "model": "flux-3-image (Black Forest Labs (direct API))",
+    "derived_from": "docs/designs/village-buildings/high_road/final/elements/teaser_r6.raw.png",
+    "how": "its night, graded offline by scripts/bld/integrate.py (famille_jour.nuit, no FLUX)",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
+  },
+  "content/village/buildings/high_road/elements/teaser_r8.jour.webp": {
+    "model": "flux-3-image (Black Forest Labs (direct API))",
+    "derived_from": "docs/designs/village-buildings/high_road/final/elements/teaser_r8.raw.png",
+    "how": "the element keyed from magenta, shrunk to its map size, WebP q90. The key magenta left in the cut-out was removed by mask (scripts/bld/sans_losange.py cle), without FLUX.",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
+  },
+  "content/village/buildings/high_road/elements/teaser_r8.nuit.webp": {
+    "model": "flux-3-image (Black Forest Labs (direct API))",
+    "derived_from": "docs/designs/village-buildings/high_road/final/elements/teaser_r8.raw.png",
+    "how": "its night, graded offline by scripts/bld/integrate.py (famille_jour.nuit, no FLUX). The key magenta left in the cut-out was removed by mask (scripts/bld/sans_losange.py cle), without FLUX.",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
+  },
+  "content/village/buildings/high_road/elements/teaser_r9.jour.webp": {
+    "model": "flux-3-image (Black Forest Labs (direct API))",
+    "derived_from": "docs/designs/village-buildings/high_road/final/elements/teaser_r9.raw.png",
+    "how": "the element keyed from magenta, shrunk to its map size, WebP q90",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
+  },
+  "content/village/buildings/high_road/elements/teaser_r9.nuit.webp": {
+    "model": "flux-3-image (Black Forest Labs (direct API))",
+    "derived_from": "docs/designs/village-buildings/high_road/final/elements/teaser_r9.raw.png",
+    "how": "its night, graded offline by scripts/bld/integrate.py (famille_jour.nuit, no FLUX)",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
+  },
+  "content/village/buildings/high_road/grand.jour.webp": {
+    "model": "gpt-image-2.6-sunburst (OpenAI Images API), quality high, complexity medium, session finish",
+    "derived_from": "~/.cache/bati-art-loop/iso/finish/hr_grand_a.png (sha256 e94d598e59487bba)",
+    "how": "Finishing lot (d1cb02c3f, 2026-12-02): painted from the old grand stage on flat magenta, with the solid stage as image 3 and the legendary as image 4 (the model's own alpha), registered on the old stage's ground patch (best overlap of the opaque ground, scale 1.054, on the solid bridge's span), partial alpha snapped and soft halo dropped; WebP q90. Finishing lot: a long two-arch stone bridge with a lantern, as long as the wooden bridge, so grand no longer reads smaller than solid. OpenAI, not FLUX: the owner's finishing lot (2026-12-02) asked for the 2.6 model, as for the ranks lot.",
+    "prompt": "Image 1 is a building of a hand-painted isometric dark-fantasy village, on a flat magenta background, in a fixed 2:1 isometric view. Image 2 shows it in place on the village map. Image 3 is the same crossing one stage before, a long wooden bridge; image 4 is it one stage after, a stone bridge with a gatehouse tower. Repaint image 1 as a stage clearly between image 3 and image 4: a LONG pale stone bridge exactly as long as the wooden bridge of image 3, from the same upper-left bank to the same lower-right bank, on two round arches with a pier in the middle, a low plain stone parapet along both sides (no crenellations), cobbled deck, at its lower-right end a short stone milestone and an iron lantern on a post. No tower, no water: the stream under it is part of the map, not of the image. Keep exactly the same camera, the same position on the image, the same ground patch under it with the same outline and size, and the same ground contact: it stands where image 1 stands, nothing moved or rescaled. Everything that is not the building and its own ground patch is empty transparent background, no grass around it. Light from the upper left. Hand painted and inked like a Belgian comic: a dark-brown ink outline and thin ink lines, visible brush strokes, muted rich colours, nothing 3D-rendered, nothing glossy. No text, no letters, no people, no animal.",
+    "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0"
+  },
+  "content/village/buildings/high_road/grand.nuit.webp": {
+    "model": "gpt-image-2.6-sunburst (OpenAI Images API), quality high, complexity medium, session finish",
+    "derived_from": "content/village/buildings/high_road/grand.jour.webp",
+    "how": "its night, rebuilt offline from the shipped day sprite by scripts/bld/relight.py: famille_jour.nuit, the day painting's own lights (fires, lit panes, lanterns) kept by an emissive key with a small warm halo, and a warm rim from the ground pool at the stage anchor; alpha identical, no FLUX. Finishing lot: rebuilt from the new day (comme_avant false, the silhouette moved on purpose).",
+    "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0"
+  },
+  "content/village/buildings/high_road/legendary.jour.webp": {
+    "model": "gpt-image-2.6-sunburst (OpenAI Images API), quality high, complexity medium, session ranks",
+    "derived_from": "~/.cache/bati-art-loop/iso/ranks/hr_leg_b.png (sha256 876a04ec0447abc5)",
+    "how": "Ranks lot (17346a28f, 2026-12-02): painted from the stage below on flat magenta (the model's own alpha) with that stage on the level-12 ground raster as image 2; registered back onto the stage canvas by an alpha-overlap fit of its ground part (scale 0.724), partial alpha snapped and any soft halo farther than 3 px from the opaque paint dropped (ranks/work/tone.py clean), stone toned to the old two-arch stage by a per-channel gain; WebP q90. Ranks lot: the two-arch bridge gains a gatehouse tower at its upper-left end. OpenAI, not FLUX: the owner's ranks lot (2026-12-02) asked for the 2.6 model, as for the T12 repaint.",
+    "prompt": "Image 1 is a stone road bridge on a flat magenta background, in a fixed isometric 2:1 view, its deck running from the upper left down to the lower right, its round arches on the front face. Image 2 shows it in place in a hand-painted dark-fantasy village map, crossing a narrow stream. Image 3 is the village's own rampart gate, for the stone and the towers. Repaint image 1 as the next, fortified stage of this bridge. Keep the bridge itself exactly: the same deck, the same two arches and pier, the same position, ends, length and camera. At the upper-left end of the deck add a square stone GATEHOUSE TOWER astride the road: the road passes through it under a round-arched gateway with a raised iron portcullis, two storeys above with narrow arrow slits, a crenellated top and a steep pointed dark slate roof like the towers of image 3, about three times as tall above the deck as the arches are. One long crimson banner with a gold border hangs from its front face. The plain parapet becomes a low crenellated parapet. Everything that is not the bridge and what stands on it, including the openings under the arches and through any gate, is empty transparent background: NO pond, NO water, NO cliff, NO rocks under it, NO grass, NO ground under or around it. Weathered cool grey stone, the same grey as image 3, never pink or beige. Light from the upper left, the front faces a shade cooler. Hand painted and inked like a Belgian comic: a dark-brown ink outline and thin ink lines on the stone joints, visible brush strokes, nothing 3D-rendered, nothing glossy. No text, no letters, no people, no figure, no animal.",
+    "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0"
+  },
+  "content/village/buildings/high_road/legendary.nuit.webp": {
+    "model": "gpt-image-2.6-sunburst (OpenAI Images API), quality high, complexity medium, session ranks",
+    "derived_from": "content/village/buildings/high_road/legendary.jour.webp",
+    "how": "its night, rebuilt offline from the shipped day sprite by scripts/bld/relight.py: famille_jour.nuit, the day painting's own lights (fires, lit panes, lanterns) kept by an emissive key with a small warm halo, and a warm rim from the ground pool at the stage anchor; alpha identical, no FLUX. Ranks lot: rebuilt from the new day (comme_avant false, the silhouette moved on purpose).",
+    "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0"
+  },
+  "content/village/buildings/high_road/mythic.jour.webp": {
+    "model": "gpt-image-2.6-sunburst (OpenAI Images API), quality high, complexity medium, session ranks",
+    "derived_from": "~/.cache/bati-art-loop/iso/ranks/hr_myth_a.png (sha256 f2ffc7c372ff1d81)",
+    "how": "Ranks lot (17346a28f, 2026-12-02): painted from the stage below on flat magenta (the model's own alpha) with that stage on the level-12 ground raster as image 2; registered back onto the stage canvas by an alpha-overlap fit of its ground part (scale 0.67), partial alpha snapped and any soft halo farther than 3 px from the opaque paint dropped (ranks/work/tone.py clean); WebP q90. Ranks lot: the fortified bridge made monumental (gilded spire and trim, sun emblem, two guardian statues, two lit braziers, a lantern). OpenAI, not FLUX: the owner's ranks lot (2026-12-02) asked for the 2.6 model, as for the T12 repaint.",
+    "prompt": "Image 1 is a stone road bridge on a flat magenta background, in a fixed isometric 2:1 view, its deck running from the upper left down to the lower right, a square gate tower at its upper-left end, its round arches on the front face. Image 2 shows it in place in a hand-painted dark-fantasy village map, crossing a narrow stream. Image 3 is the village's own rampart gate, for the stone and the towers. Repaint image 1 as the final, mythic stage of this bridge: a monumental royal bridge, the wonder of the village. Keep the bridge, its deck, arches, ends, length, camera and the gate tower's place exactly. Make it spectacular: the gate tower grows one storey taller and is crowned by a tall gilded spire with a gold finial, gold trim on its crenellations, a gilded sun emblem above the gateway, two long crimson banners with gold borders hanging from it. On the parapet above the middle pier stand a PAIR of great statues of armoured guardian knights on tall carved pedestals, one on each side of the road facing across it, each holding a gilded sword point-down, nearly as tall as the gate tower's gateway is high. Two bronze braziers with bright orange flames on short stone posts at the lower-right end of the deck, a lit iron lantern with warm glowing glass on the parapet between the statues and the tower, small gilded caps on the parapet merlons. Everything that is not the bridge and what stands on it, including the openings under the arches and through any gate, is empty transparent background: NO pond, NO water, NO cliff, NO rocks under it, NO grass, NO ground under or around it. Weathered cool grey stone, the same grey as image 3, never pink or beige. Light from the upper left, the front faces a shade cooler. Hand painted and inked like a Belgian comic: a dark-brown ink outline and thin ink lines on the stone joints, visible brush strokes, nothing 3D-rendered, nothing glossy. No text, no letters, no people, no figure, no animal.",
+    "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0"
+  },
+  "content/village/buildings/high_road/mythic.nuit.webp": {
+    "model": "gpt-image-2.6-sunburst (OpenAI Images API), quality high, complexity medium, session ranks",
+    "derived_from": "content/village/buildings/high_road/mythic.jour.webp",
+    "how": "its night, rebuilt offline from the shipped day sprite by scripts/bld/relight.py: famille_jour.nuit, the day painting's own lights (fires, lit panes, lanterns) kept by an emissive key with a small warm halo, and a warm rim from the ground pool at the stage anchor; alpha identical, no FLUX. Ranks lot: rebuilt from the new day (comme_avant false, the silhouette moved on purpose).",
+    "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0"
+  },
+  "content/village/buildings/high_road/rough.jour.webp": {
+    "model": "gpt-image-2.6-sunburst (OpenAI Images API), quality high, complexity medium, session t12-repaint",
+    "derived_from": "~/.cache/bati-art-loop/iso/t12-repaint/hr_rough.png (sha256 e9028271d45c7971)",
+    "how": "T12 repaint lot (e5af90d3d, 2026-12-02): painted from a grey blockout of the plot on magenta (log footbridge), with the tier-12 capture crop and the top stage as references; 1024x1536 output cropped to the canvas; the model's own alpha, shifted on the canvas to the common anchor [356, 1030]; WebP q90. OpenAI, not FLUX: the owner asked for the 2.6 model for this repaint (2026-12-01).",
+    "prompt": "Image 1 is a grey blockout on a flat magenta background, in a fixed isometric 2:1 view, its deck running from the upper left down to the lower right. Image 2 shows where it will stand, in a hand-painted dark-fantasy village map, over the narrow bright stream (ignore the big old bridge drawn there now). Image 3 is the same crossing at its final stage, a stone road bridge: this is an EARLIER stage of it, drawn in exactly its style. Paint image 1 as the first crossing of the stream: a narrow footbridge of three rough split logs laid side by side, lashed with rope, on two pairs of short wooden stakes driven into the stream bed, one sagging rope handrail on posts along one side. No stone, no arch, no apron, only a worn earth patch at each end. Keep the exact position, length, height and camera of the blockout. NO pond, NO water, NO cliff, NO rocks under it, NO waterfall, NO grass, NO ground under or around it: everything that is not the bridge, including the space under the deck, is empty background. Weathered wood and the cool grey stone of image 3, never pink. Light from the upper left. Hand painted and inked like a Belgian comic: a dark-brown ink outline and thin ink lines, visible brush strokes, nothing 3D-rendered, nothing glossy. No text, no letters, no people, no figure, no animal.",
+    "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0"
+  },
+  "content/village/buildings/high_road/rough.nuit.webp": {
+    "model": "gpt-image-2.6-sunburst (OpenAI Images API), quality high, complexity medium, session t12-repaint",
+    "derived_from": "content/village/buildings/high_road/rough.jour.webp",
+    "how": "its night, rebuilt offline from the shipped day sprite by scripts/bld/relight.py: famille_jour.nuit, the day painting's own lights (fires, lit panes, lanterns) kept by an emissive key with a small warm halo, and a warm rim from the ground pool at the stage anchor; alpha identical, no FLUX.",
+    "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0"
+  },
+  "content/village/buildings/high_road/solid.jour.webp": {
+    "model": "gpt-image-2.6-sunburst (OpenAI Images API), quality high, complexity medium, session t12-repaint",
+    "derived_from": "~/.cache/bati-art-loop/iso/t12-repaint/hr_solid.png (sha256 c72df9dfe1787aed)",
+    "how": "T12 repaint lot (e5af90d3d, 2026-12-02): painted from a grey blockout of the plot on magenta (timber bridge on trestles), with the tier-12 capture crop and the top stage as references; 1024x1536 output cropped to the canvas; the model's own alpha, shifted on the canvas to the common anchor [356, 1030]; WebP q90. OpenAI, not FLUX: the owner asked for the 2.6 model for this repaint (2026-12-01).",
+    "prompt": "Image 1 is a grey blockout on a flat magenta background, in a fixed isometric 2:1 view, its deck running from the upper left down to the lower right. Image 2 shows where it will stand, in a hand-painted dark-fantasy village map, over the narrow bright stream (ignore the big old bridge drawn there now). Image 3 is the same crossing at its final stage, a stone road bridge: this is an EARLIER stage of it, drawn in exactly its style. Paint image 1 as a timber road bridge: a deck of thick sawn planks on log trestles standing in the stream, a simple wooden post-and-rail parapet on both sides, short ramps of planks down to the ground at each end, a few stones at the foot of each ramp. No stone arch. Keep the exact position, length, height and camera of the blockout. NO pond, NO water, NO cliff, NO rocks under it, NO waterfall, NO grass, NO ground under or around it: everything that is not the bridge, including the space under the deck, is empty background. Weathered wood and the cool grey stone of image 3, never pink. Light from the upper left. Hand painted and inked like a Belgian comic: a dark-brown ink outline and thin ink lines, visible brush strokes, nothing 3D-rendered, nothing glossy. No text, no letters, no people, no figure, no animal.",
+    "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0"
+  },
+  "content/village/buildings/high_road/solid.nuit.webp": {
+    "model": "gpt-image-2.6-sunburst (OpenAI Images API), quality high, complexity medium, session t12-repaint",
+    "derived_from": "content/village/buildings/high_road/solid.jour.webp",
+    "how": "its night, rebuilt offline from the shipped day sprite by scripts/bld/relight.py: famille_jour.nuit, the day painting's own lights (fires, lit panes, lanterns) kept by an emissive key with a small warm halo, and a warm rim from the ground pool at the stage anchor; alpha identical, no FLUX.",
+    "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0"
+  }
+}

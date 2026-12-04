@@ -1,0 +1,282 @@
+{
+  "_doc": "The iso grammar of the village POC, read by scripts/iso/*.py and by components/village/iso/*. One source: nothing here is copied anywhere else. Grid: gx grows to screen right-down, gy to screen left-down, z up, one unit = one cell edge. Blender: x = gx, y = -gy, z = z. Camera orthographic, rotation (60, 0, 45) degrees, looking along (-0.612, 0.612, -0.5): the front of the scene is large gx + gy.",
+  "S": 384,
+  "cellDp": 128,
+  "pxPerUnit": 271.529,
+  "cameraRotationDeg": [60, 0, 45],
+  "gridToBlender": {
+    "x": ["gx", 1],
+    "y": ["gy", -1],
+    "z": ["z", 1]
+  },
+  "cellToScreen": "screen.x = (gx - gy) * S / 2, screen.y = (gx + gy) * S / 4; the point is the grid corner (gx, gy) at ground level, relative to the corner (0, 0)",
+  "anchorMarginPx": 64,
+  "canvases": {
+    "building2x2": {
+      "w": 896,
+      "h": 1344,
+      "footprint": [2, 2],
+      "anchor": "footprintBottom"
+    },
+    "building2x3": {
+      "w": 1280,
+      "h": 1280,
+      "footprint": [2, 3],
+      "anchor": "footprintBottom"
+    },
+    "building3x3": {
+      "w": 1280,
+      "h": 1600,
+      "footprint": [3, 3],
+      "anchor": "footprintBottom"
+    },
+    "building1x2": {
+      "w": 896,
+      "h": 1152,
+      "footprint": [1, 2],
+      "anchor": "footprintBottom"
+    },
+    "building1x3": {
+      "w": 1280,
+      "h": 1216,
+      "footprint": [1, 3],
+      "anchor": "footprintBottom"
+    },
+    "tower1x1": {
+      "w": 512,
+      "h": 1280,
+      "footprint": [1, 1],
+      "anchor": "footprintBottom"
+    },
+    "decor1x1": {
+      "w": 512,
+      "h": 768,
+      "footprint": [1, 1],
+      "anchor": "footprintBottom"
+    },
+    "sails": {
+      "w": 768,
+      "h": 768,
+      "footprint": [0, 0],
+      "anchor": "center"
+    },
+    "villager": {
+      "w": 768,
+      "h": 768,
+      "footprint": [1, 1],
+      "anchor": "cellCenter",
+      "pxScale": 2
+    }
+  },
+  "triptych": {
+    "w": 2688,
+    "h": 1344,
+    "canvas": "building2x2",
+    "count": 3
+  },
+  "moon": {
+    "_doc": "The one light, fixed for good: azimuth 225 deg, elevation 55 deg. L points toward the moon, in Blender coordinates. It comes from screen left: the visible -y face (grid +gy, screen left) is lit (n.L 0.41), the visible +x face (screen right) is in shadow, the top is lightest (n.L 0.82). A pole's shadow runs toward screen right, about 0.70 x its height on screen.",
+    "azimuthDeg": 225,
+    "elevationDeg": 55,
+    "L": [-0.4056, -0.4056, 0.8192]
+  },
+  "tones": {
+    "_doc": "Three tones per material, chosen by n.L: top if n.L >= top, lit if n.L > lit, shadow otherwise, or if the pixel is occluded (direct light < occludedRatio x n.L).",
+    "top": 0.7,
+    "lit": 0.15,
+    "occludedRatio": 0.5
+  },
+  "lineThicknessPx": 8,
+  "_lineThickness": "Ink on tier_6's houses is about 2 px on buildings about 150 px wide, so about 10 px at our 768 px; 8 keeps the small parts (anvil, hood posts) from drowning.",
+  "materials": {
+    "_doc": "Three already-lit values per material [top, lit, shadow], final colours: the preamble asks FLUX to keep them as they are. Pipetted on the tier 1-7 buildings (2026-10-28), never on the sky or tier_6's cold windows; the source is beside each.",
+    "stone": {
+      "tones": ["#5A6266", "#4A4F52", "#22282E"],
+      "source": "tier_3 cottage gable #3E4547, tier_6 gate tower #615751 lit, #20272E shadow"
+    },
+    "plaster": {
+      "tones": ["#7A6E62", "#6A5A4C", "#2A2A2E"],
+      "source": "tier_6 half-timbered walls #664E3F"
+    },
+    "wood": {
+      "tones": ["#5A4E44", "#4E443C", "#241E1C"],
+      "source": "tier_3 timber frame #4E443C"
+    },
+    "darkwood": {
+      "tones": ["#4A3A30", "#46362D", "#1E1816"],
+      "source": "tier_6 gate doors #46362D"
+    },
+    "thatch": {
+      "tones": ["#3E5258", "#2C3A40", "#111F28"],
+      "source": "tier_3 roofs: moonlit rim #2B4048, shadow side #111F28"
+    },
+    "tile": {
+      "tones": ["#6A403A", "#55312E", "#241A1E"],
+      "source": "tier_6 red-brown roofs #302227 to #6B3A35"
+    },
+    "iron": {
+      "tones": ["#4C5560", "#3A424C", "#1A1E24"],
+      "source": "tier_6 lamp posts and hinges"
+    },
+    "canvas": {
+      "tones": ["#8A8478", "#6E6A60", "#2E2E30"],
+      "source": "tier_6 awnings, desaturated"
+    },
+    "banner": {
+      "tones": ["#6A2E28", "#5A2622", "#2A1416"],
+      "source": "tier_6 shop signs, dark red-brown, far from the magenta key"
+    }
+  },
+  "emissive": {
+    "_doc": "Warm sources: flat, never shaded, never shadowed, and they cast no shadow.",
+    "amber": "#E2BE7C",
+    "fire": "#F08A2E",
+    "_ember": "A banked bed of coals, darker and smaller than `fire`: the v5 probe's first attempt read the bright orange square as a lamp and lit the wall beside it on 8 renders out of 8.",
+    "ember": "#A8401C"
+  },
+  "pools": {
+    "_doc": "A window's light pool: the window quad projected onto the ground from a lamp F inside, lampInset behind the face and lampAbove its top edge. Only vertical emissive faces facing -y or +x, whose bottom edge is below maxSill.",
+    "lampInset": 0.3,
+    "lampAbove": 0.15,
+    "maxSill": 1.2
+  },
+  "background": {
+    "key": "#FF00FF",
+    "legacy": "#0B0F19",
+    "green": "#00FF00"
+  },
+  "island": {
+    "w": 8,
+    "h": 8
+  },
+  "zoom": {
+    "min": 0.3,
+    "max": 1.0
+  },
+  "nomImage": "<slug>/<stade>.<ambiance>.webp",
+  "pointsAccroche": {
+    "_doc": "Where season and event decor lands on a stage (§7). Each stage's .anchor.json export holds `pointsAccroche` in two forms: `px` (sprite pixels, origin at the sprite's top left, points [x, y]) and `grid` (grid units from the footprint's back corner, points [gx, gy, z]). `faite`, `porte` and `cheminee` are null on a stage without that part (forge rough has no door, the sails have no point at all); `avantToits` lists the eave points, empty without a roof. Schema only: the values come with each stage's exports, from `blender`; components/village/isoSpec.ts types them (PointsAccroche). Beside `px` and `grid`, `pointsAccroche` also holds `foyer` ({px, grid, demiLargeur}: top-face middle of the `fire` volume, else the largest `ember`, half-width in px; null without a hearth) and `fenetres` ([{px, grid, largeur, hauteur, face}]: the lit panes the camera sees, size in px, face `gauche` = wall facing +gy, `droite` = facing +gx). Same px convention as the other points (sprite top left); subtract `anchor` for footprint-relative. The app does not read `foyer` and `fenetres` (they stay for the Blender-side tools): its fire, smoke and window points come from building.json and hand.json, its doors from `portes`.",
+    "noms": ["faite", "porte", "cheminee", "avantToits"],
+    "extras": ["foyer", "fenetres"]
+  },
+  "exportsParStade": [
+    "volumes",
+    "masqueEmissif",
+    "pointsAccroche",
+    "masqueToit",
+    "ombre",
+    "flaques",
+    "masqueTap",
+    "ancrage"
+  ],
+  "couches": {
+    "_doc": "Draw order of one building, bottom to top. `decorSaison` is reserved right above the sprite and below the effects, empty in V1.",
+    "ordre": ["sol", "ombre", "flaques", "sprite", "decorSaison", "effets", "ui"],
+    "effets": ["flamme", "fumee", "ailes", "banniere"]
+  },
+  "portes": {
+    "armory_rough": [267.616, 1092.591],
+    "armory_solid": [560.32, 1083.883],
+    "barn_rough": [514.585, 1050.632],
+    "barn_solid": [500.8, 1053.668],
+    "castle_wall_rough": [832, 950.594],
+    "castle_wall_solid": [832, 941.188],
+    "champion_arena_grand": [640, 1350.842],
+    "champion_arena_rough": [640, 1235.067],
+    "champion_arena_solid": [640, 1364.951],
+    "dragon_lair_grand": [519.04, 1299.073],
+    "dragon_lair_rough": [558.4, 1279.394],
+    "dragon_lair_solid": [540.16, 1288.513],
+    "farm_grand": [733.12, 849.188],
+    "farm_rough": [765.76, 855.714],
+    "farm_solid": [736.959, 850.051],
+    "forge_grand": [198.4, 1116.519],
+    "forge_solid": [197.44, 1119.588],
+    "heroes_hall_grand": [650.56, 1172.175],
+    "heroes_hall_rough": [536.109, 1174.974],
+    "heroes_hall_solid": [470.08, 1123.787],
+    "high_road_grand": [590.08, 902.148],
+    "observatory_rough": [344.32, 1118.483],
+    "observatory_solid": [334.72, 1092.713],
+    "quarry_grand": [126.4, 1073.799],
+    "tent_grand": [310.72, 1114.313],
+    "tent_rough": [358.72, 1123.233],
+    "tent_solid": [325.12, 1125.828],
+    "windmill_grand": [300.16, 1124.296],
+    "windmill_rough": [348.16, 1128.083],
+    "windmill_solid": [315.52, 1135.428],
+    "wizard_tower_grand": [194.56, 1066.065],
+    "wizard_tower_rough": [198.4, 1138.002],
+    "wizard_tower_solid": [197.44, 1097.547]
+  },
+  "socle": {
+    "_doc": "L3-T01 (H1): the painted sprites do not carry the building's own shadow on its socle's top; the app draws it (ombres.ts ombreSocle, in the biome's `socleOmbre`) over the sprite, on the socle only. `dejaPeinte` lists the painted images that carry that shadow already: the app draws none over them. Empty since iter 4 (H3-15): the day sprites carry none. Keys are image names (isoSpec `nomImage`).",
+    "dejaPeinte": []
+  },
+  "batiments": {
+    "_doc": "The 21 buildings of db/schema.ts buildingCodes. Only the `repere` lives here: what makes the building recognisable at 30 % zoom, by its visible parts (checklist item 7), validated by Guillaume at H0. The footprint (emprise) is content/village/buildings/<code>/building.json `footprint`, the category is db/schema.ts, and the stages come from the ladder in constants/buildingLevels.ts.",
+    "campfire": {
+      "repere": "cercle de pierres autour de bûches croisées"
+    },
+    "tent": {
+      "repere": "toile en pointe sur deux mâts, rabat ouvert"
+    },
+    "training_dummy": {
+      "repere": "mannequin de paille sur un poteau en croix"
+    },
+    "archery_range": {
+      "repere": "cible ronde sur un chevalet devant une palissade basse"
+    },
+    "quarry": {
+      "repere": "front de roche taillé en gradins, blocs empilés au pied"
+    },
+    "forge": {
+      "repere": "enclume et foyer, la cheminée à partir du stade solid"
+    },
+    "well": {
+      "repere": "margelle ronde en pierre sous un petit toit à treuil"
+    },
+    "windmill": {
+      "repere": "tour et chapeau"
+    },
+    "farm": {
+      "repere": "maison basse au bord de carrés de sillons"
+    },
+    "wizard_tower": {
+      "repere": "tour fine coiffée d'un cône pointu"
+    },
+    "druid_grove": {
+      "repere": "cercle de pierres levées gravées, mangé de lierre"
+    },
+    "watchtower": {
+      "repere": "plate-forme haute sur des pieux"
+    },
+    "castle_wall": {
+      "repere": "pan de rempart crénelé percé d'une porte"
+    },
+    "armory": {
+      "repere": "bâtisse trapue en pierre, râtelier d'armes contre le mur"
+    },
+    "fountain": {
+      "repere": "bassin rond autour d'une colonne"
+    },
+    "observatory": {
+      "repere": "dôme fendu sur une tour basse"
+    },
+    "barn": {
+      "repere": "grand toit à deux pans au-dessus d'une porte double"
+    },
+    "dragon_lair": {
+      "repere": "gueule de grotte dans un rocher, ossements devant"
+    },
+    "heroes_hall": {
+      "repere": "arche de pierre entre deux bannières, trophée au fond"
+    },
+    "champion_arena": {
+      "repere": "enceinte ronde à gradins, ouverte au ciel"
+    },
+    "high_road": {
+      "repere": "poteau à deux flèches sur un tas de pierres, une lanterne pendue"
+    }
+  }
+}

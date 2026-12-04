@@ -6,7 +6,7 @@
  * The project's own jest config (preset, alias, transform) with three differences: it looks only under
  * test/node, it runs one test at a time (devices share servers), and it has no coverage and no thresholds.
  */
-const base = require("../../package.json").jest;
+const base = require("../../jest.config.js");
 
 module.exports = {
   ...base,

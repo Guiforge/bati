@@ -1,0 +1,9 @@
+// @file components/village/engine/VillageMap.tsx
+import { mapMeta } from "../../../content/village/generated/index.app";
+export const size = mapMeta.grid;
+// @file content/village/generated/index.app.ts
+export * from "./config";
+// @file content/village/generated/config.ts
+export const buildingIds = ["forge"] as const;
+export const mapMeta = { grid: 29 };
+export const map = { cells: [[0, 1]] };

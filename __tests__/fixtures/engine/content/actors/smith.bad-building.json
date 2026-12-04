@@ -1,0 +1,37 @@
+{
+  "id": "smith",
+  "system": "trade",
+  "home": "building:forge",
+  "places": ["building:forge", "building:nosuch"],
+  "styles": ["brisk", "stroller"],
+  "sheets": {
+    "walk": {
+      "day": "assets/images/village/iso/pieces/villageois_smith_face.webp",
+      "night": "assets/images/village/iso/pieces/villageois_smith_face.webp",
+      "frames": 1,
+      "fps": 8,
+      "anchor": [384, 704],
+      "production": true
+    },
+    "walkBack": {
+      "day": "assets/images/village/iso/blockout/pieces/villageois_smith_dos.webp",
+      "night": "assets/images/village/iso/blockout/pieces/villageois_smith_dos.webp",
+      "frames": 1,
+      "fps": 8,
+      "anchor": [384, 704],
+      "production": false
+    },
+    "idle": {
+      "day": "assets/images/village/iso/pieces/villageois_smith_face.webp",
+      "night": "assets/images/village/iso/pieces/villageois_smith_face.webp",
+      "frames": 1,
+      "fps": 8,
+      "anchor": [384, 704],
+      "production": true
+    }
+  },
+  "gesture": "hammer",
+  "practice": null,
+  "lines": "villagers.smith",
+  "looks": []
+}

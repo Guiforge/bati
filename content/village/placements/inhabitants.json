@@ -1,0 +1,246 @@
+{
+  "countByLevel": [3, 4, 5, 5, 6, 7, 8, 9, 10, 10, 11, 12],
+  "groups": ["place:square", "place:gate", "anyBuilding"],
+  "roles": ["smith", "farmer", "herbalist", "sage", "minstrel"],
+  "tradeOfBuilding": {
+    "building:armory": "smith",
+    "building:barn": "farmer",
+    "building:campfire": "minstrel",
+    "building:castle_wall": "watcher",
+    "building:champion_arena": "champion",
+    "building:druid_grove": "herbalist",
+    "building:farm": "farmer",
+    "building:forge": "smith",
+    "building:heroes_hall": "champion",
+    "building:observatory": "sage",
+    "building:watchtower": "watcher",
+    "building:windmill": "farmer",
+    "building:wizard_tower": "sage"
+  },
+  "groundPlaces": ["place:square", "place:gate", "place:fire", "place:forestEdge"],
+  "vocation": {
+    "near": "building:heroes_hall",
+    "within": 8,
+    "every": 2
+  },
+  "lineMoments": {
+    "champion": "boss_defeated",
+    "farmer": "rest",
+    "herbalist": "rest",
+    "minstrel": "rest",
+    "sage": "rest",
+    "smith": "rest",
+    "watcher": "menu_visit"
+  },
+  "cover": {
+    "max": 0.3,
+    "box": {
+      "w": 0.5,
+      "h": 0.9
+    },
+    "samples": [5, 9]
+  },
+  "poses": [
+    {
+      "id": "sweeps",
+      "at": ["place:gate", "anyBuilding"],
+      "from": 1,
+      "needs": null,
+      "image": "repos/repos_balaie"
+    },
+    {
+      "id": "barrel_seat",
+      "at": ["building:campfire", "place:square"],
+      "from": 1,
+      "needs": null,
+      "image": "repos/repos_assis_tonneau"
+    },
+    {
+      "id": "basket",
+      "at": ["place:square", "place:gate"],
+      "from": 1,
+      "needs": null,
+      "image": "repos/repos_porte_panier",
+      "faces": "left"
+    },
+    {
+      "id": "reads",
+      "at": ["place:square", "anyBuilding"],
+      "from": 3,
+      "needs": null,
+      "image": "repos/repos_lit"
+    },
+    {
+      "id": "asleep",
+      "at": ["anyBuilding"],
+      "from": 5,
+      "needs": "wall",
+      "image": "repos/repos_dort"
+    },
+    {
+      "id": "talking",
+      "at": ["place:square", "place:gate"],
+      "from": 6,
+      "needs": "neighbour",
+      "image": "repos/repos_discutent",
+      "mirror": false
+    },
+    {
+      "id": "stacks_crates",
+      "at": ["building:farm", "building:barn"],
+      "from": 7,
+      "needs": null,
+      "image": "repos/repos_range_caisses"
+    },
+    {
+      "id": "draws_water",
+      "at": ["building:well"],
+      "from": 8,
+      "needs": null,
+      "image": "repos/repos_puise",
+      "mirror": false
+    },
+    {
+      "id": "looks_far",
+      "at": ["place:gate"],
+      "from": 9,
+      "needs": null,
+      "image": "repos/repos_regarde_loin"
+    },
+    {
+      "id": "pushups",
+      "at": ["place:heroes_hall"],
+      "from": 1,
+      "needs": null,
+      "image": "gags/gag_pompes"
+    },
+    {
+      "id": "juggles",
+      "at": ["place:fire"],
+      "from": 1,
+      "needs": null,
+      "image": "gags/gag_jongleur"
+    },
+    {
+      "id": "dog_thief",
+      "at": ["place:fire"],
+      "from": 1,
+      "needs": null,
+      "image": "gags/gag_chien_saucisses"
+    },
+    {
+      "id": "fishes",
+      "at": ["place:high_road"],
+      "from": 1,
+      "needs": null,
+      "image": "gags/gag_pecheur",
+      "mirror": false
+    },
+    {
+      "id": "drunk",
+      "at": ["place:fountain"],
+      "from": 2,
+      "needs": null,
+      "image": "gags/gag_ivrogne"
+    },
+    {
+      "id": "donkey",
+      "at": ["place:barn"],
+      "from": 5,
+      "needs": null,
+      "image": "gags/gag_ane_tetu"
+    }
+  ],
+  "stories": [
+    {
+      "id": "old_man_asleep",
+      "when": "building:campfire",
+      "at": "place:fire",
+      "pose": "asleep",
+      "figures": 1,
+      "mirror": false
+    },
+    {
+      "id": "forge_quarrel",
+      "when": "building:forge",
+      "at": "building:forge",
+      "pose": "talking",
+      "figures": 2,
+      "mirror": null
+    },
+    {
+      "id": "apprentice_basket",
+      "when": null,
+      "at": "newestBuilding",
+      "pose": "basket",
+      "figures": 1,
+      "mirror": null
+    },
+    {
+      "id": "sentry_asleep",
+      "when": "building:watchtower",
+      "at": "place:gate",
+      "pose": "asleep",
+      "figures": 1,
+      "mirror": null
+    },
+    {
+      "id": "bridge_gazer",
+      "when": "building:high_road",
+      "at": "place:high_road",
+      "pose": "looks_far",
+      "figures": 1,
+      "mirror": false
+    },
+    {
+      "id": "hero_pushups",
+      "when": "building:heroes_hall",
+      "at": "place:heroes_hall",
+      "pose": "pushups",
+      "figures": 1,
+      "mirror": null
+    },
+    {
+      "id": "fire_juggler",
+      "when": "building:campfire",
+      "at": "place:fire",
+      "pose": "juggles",
+      "figures": 1,
+      "mirror": null
+    },
+    {
+      "id": "sausage_thief",
+      "when": "building:campfire",
+      "at": "place:fire",
+      "pose": "dog_thief",
+      "figures": 1,
+      "mirror": null
+    },
+    {
+      "id": "tiny_catch",
+      "when": "building:tent",
+      "at": "place:tent",
+      "pose": "fishes",
+      "figures": 1,
+      "mirror": false
+    },
+    {
+      "id": "fountain_drunk",
+      "when": "building:fountain",
+      "at": "place:fountain",
+      "pose": "drunk",
+      "figures": 1,
+      "mirror": null
+    },
+    {
+      "id": "stubborn_donkey",
+      "when": "building:barn",
+      "at": "place:barn",
+      "pose": "donkey",
+      "figures": 1,
+      "mirror": null
+    }
+  ],
+  "storyShare": 0.5,
+  "storyMax": 3
+}

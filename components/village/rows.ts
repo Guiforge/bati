@@ -1,7 +1,7 @@
 import type { TFunction } from "i18next";
 
 import { repsScale, type Scale } from "@/components/village/barScale";
-import { MUSCLE_LABELS } from "@/db/labels";
+import { repFeeds } from "@/components/village/bubbleModel";
 import { type BuildingCode, buildingDefinitions } from "@/db/schema";
 import {
   BUILDING_LABELS,
@@ -12,7 +12,6 @@ import {
   repsRungStart,
   type VillageBuilding,
 } from "@/db/village";
-import { inSentence } from "@/src/i18n/localized";
 import type { AppLanguage } from "@/stores/settings";
 
 /**
@@ -22,14 +21,6 @@ import type { AppLanguage } from "@/stores/settings";
  * building, and each used to phrase it on its own. One module per sentence means a new driver is
  * one edit, and the four places cannot disagree about what a rung costs.
  */
-
-/** What a rep building counts, as a label that can open a line: "Chest", "Yoga". */
-function repSubject(b: VillageBuilding, t: TFunction, lang: AppLanguage): string {
-  if (b.relatedMuscle) return MUSCLE_LABELS[b.relatedMuscle][lang];
-  const style = buildingDefinitions[b.code].relatedStyle ?? "strength";
-  const label = t(`village.style_${style}`);
-  return label.charAt(0).toUpperCase() + label.slice(1);
-}
 
 function prereqName(b: VillageBuilding, lang: AppLanguage): string {
   const code = buildingDefinitions[b.code].prerequisiteBuilding;
@@ -91,9 +82,8 @@ export function feedsLine(b: VillageBuilding, t: TFunction, language: AppLanguag
   const lang = language;
   switch (b.driver) {
     case "muscle":
-      return t(`village.feeds_muscle_${b.relatedMuscle}`);
     case "style":
-      return t("village.feeds_style", { what: inSentence(repSubject(b, t, lang), lang) });
+      return repFeeds(b, t, lang);
     case "prereq":
       return t("village.feeds_prereq", { building: prereqName(b, lang) });
     default:

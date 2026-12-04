@@ -1,0 +1,60 @@
+{
+  "id": "Forge",
+  "footprint": [2, 2],
+  "passable": [],
+  "district": "crafts",
+  "scale": 1.25,
+  "stages": {
+    "rough": { "visual": "rough", "anchor": [448, 1079], "status": "judged", "production": false },
+    "solid": { "visual": "solid", "anchor": [448, 1089], "status": "judged", "production": false },
+    "grand": { "visual": "grand", "anchor": [448, 1080], "status": "judged", "production": false },
+    "legendary": {
+      "visual": "legendary",
+      "anchor": [448, 1085],
+      "status": "judged",
+      "production": false
+    },
+    "mythic": { "visual": "mythic", "anchor": [448, 1078], "status": "draft", "production": false }
+  },
+  "lights": [
+    { "kind": "fire", "at": "hand:light0", "from": { "rank": 5 } },
+    { "kind": "fire", "at": "hand:light1", "from": { "rank": 7, "base": 2 }, "cycles": 3 }
+  ],
+  "effects": [
+    { "use": "sparks", "at": "hand:light0" },
+    { "use": "smoke", "at": "hand:anchor0", "from": { "rank": 10, "base": 2 }, "count": 2 }
+  ],
+  "addOns": [
+    {
+      "visual": "anvil",
+      "layer": "front",
+      "from": { "rank": 3 },
+      "until": { "rank": 6 },
+      "offset": "hand:teaserAt",
+      "animation": null
+    }
+  ],
+  "gag": {
+    "slot": "hand:gagSlot",
+    "beats": [{ "visual": "elements/gag_2", "beat": "A bellows.", "from": { "rank": 2 } }]
+  },
+  "teasers": [
+    {
+      "visual": "elements/teaser_r2_hearth_stones",
+      "offset": "hand:teaserAt",
+      "from": { "rank": 2 },
+      "until": { "rank": 3 }
+    }
+  ],
+  "nightSprites": [],
+  "guardian": null,
+  "clanMark": null,
+  "site": {},
+  "sails": [],
+  "magic": null,
+  "anchors": [{ "kind": "smoke", "at": "hand:anchor0", "from": { "rank": 10 } }],
+  "seasonDecor": { "roofMask": null },
+  "sounds": [{ "loop": "forge", "maxVolume": 0.7, "byZoom": true }],
+  "perch": true,
+  "banner": true
+}

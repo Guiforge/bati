@@ -1,0 +1,143 @@
+{
+  "anchors": [
+    { "at": "hand:anchor0", "from": { "rank": 9 }, "kind": "banner" },
+    { "at": "hand:anchor1", "from": { "rank": 9 }, "kind": "magic" }
+  ],
+  "district": "training",
+  "effects": [
+    {
+      "at": "hand:g8l19c_ring_rough",
+      "count": 1,
+      "from": { "rank": 1 },
+      "until": { "rank": 3 },
+      "use": "torch"
+    },
+    {
+      "at": "hand:coals_legendary_0",
+      "count": 1,
+      "from": { "rank": 7 },
+      "use": "torch",
+      "until": { "rank": 9 }
+    },
+    {
+      "at": "hand:coals_legendary_1",
+      "count": 1,
+      "from": { "rank": 7 },
+      "use": "torch",
+      "until": { "rank": 9 }
+    }
+  ],
+  "footprint": [2, 2],
+  "gag": {
+    "beats": [
+      {
+        "beat": "A tiny one-person tent with its single pole fallen over.",
+        "from": { "rank": 2 },
+        "visual": "elements/gag_2"
+      },
+      {
+        "beat": "A tiny tent collapsed flat with its pole lying across it.",
+        "from": { "rank": 4 },
+        "visual": "elements/gag_4"
+      },
+      {
+        "beat": "The same tiny tent pitched perfectly straight.",
+        "from": { "rank": 6 },
+        "visual": "elements/gag_6"
+      },
+      {
+        "beat": "The same tiny tent with a big dog asleep, paws out of the opening.",
+        "from": { "rank": 8 },
+        "visual": "elements/gag_8"
+      },
+      {
+        "beat": "The same tiny tent with a water bowl and a bone beside it.",
+        "from": { "rank": 9 },
+        "visual": "elements/gag_9"
+      },
+      {
+        "beat": "The same tiny tent with a big dog asleep on a folded blanket in front.",
+        "from": { "rank": 9 },
+        "visual": "elements/gag_10"
+      }
+    ],
+    "slot": "hand:gagSlot"
+  },
+  "id": "tent",
+  "lights": [
+    { "at": "hand:lit_solid_0", "from": { "rank": 3 }, "kind": "window", "until": { "rank": 5 } },
+    { "at": "hand:lit_solid_1", "from": { "rank": 3 }, "kind": "window", "until": { "rank": 5 } },
+    { "at": "hand:lit_grand_0", "from": { "rank": 5 }, "kind": "window", "until": { "rank": 7 } },
+    { "at": "hand:lit_grand_1", "from": { "rank": 5 }, "kind": "window", "until": { "rank": 7 } },
+    { "at": "hand:lit_grand_2", "from": { "rank": 5 }, "kind": "window", "until": { "rank": 7 } },
+    { "at": "hand:lit_grand_3", "from": { "rank": 5 }, "kind": "window", "until": { "rank": 7 } },
+    { "at": "hand:lit_grand_4", "from": { "rank": 5 }, "kind": "window", "until": { "rank": 7 } },
+    {
+      "at": "hand:lit_legendary_0",
+      "from": { "rank": 7 },
+      "kind": "window",
+      "until": { "rank": 9 }
+    },
+    {
+      "at": "hand:lit_legendary_1",
+      "from": { "rank": 7 },
+      "kind": "window",
+      "until": { "rank": 9 }
+    },
+    {
+      "at": "hand:lit_legendary_2",
+      "from": { "rank": 7 },
+      "kind": "window",
+      "until": { "rank": 9 }
+    },
+    { "at": "hand:lit_mythic_0", "from": { "rank": 9 }, "kind": "window" },
+    { "at": "hand:lit_mythic_1", "from": { "rank": 9 }, "kind": "fire" },
+    { "at": "hand:lit_mythic_2", "from": { "rank": 9 }, "kind": "window" },
+    { "at": "hand:lit_mythic_3", "from": { "rank": 9 }, "kind": "window" },
+    {
+      "at": "hand:g8l19c_ring_rough",
+      "from": { "rank": 1 },
+      "until": { "rank": 3 },
+      "kind": "pool"
+    }
+  ],
+  "scale": 1.25,
+  "stages": {
+    "rough": { "anchor": [448, 1093], "production": false, "status": "judged", "visual": "rough" },
+    "solid": { "anchor": [448, 1093], "production": false, "status": "judged", "visual": "solid" },
+    "grand": { "anchor": [448, 1093], "production": false, "status": "judged", "visual": "grand" },
+    "legendary": {
+      "anchor": [448, 1093],
+      "production": false,
+      "status": "judged",
+      "visual": "legendary"
+    },
+    "mythic": { "anchor": [448, 1093], "production": false, "status": "judged", "visual": "mythic" }
+  },
+  "teasers": [
+    {
+      "from": { "rank": 2 },
+      "offset": "hand:teaserAt",
+      "until": { "rank": 3 },
+      "visual": "elements/teaser_r2"
+    },
+    {
+      "from": { "rank": 4 },
+      "offset": "hand:teaserAt",
+      "until": { "rank": 5 },
+      "visual": "elements/teaser_r4"
+    },
+    {
+      "from": { "rank": 6 },
+      "offset": "hand:teaserAt",
+      "until": { "rank": 7 },
+      "visual": "elements/teaser_r6"
+    },
+    {
+      "from": { "rank": 8 },
+      "offset": "hand:teaserAt",
+      "until": { "rank": 9 },
+      "visual": "elements/teaser_r8"
+    }
+  ]
+}

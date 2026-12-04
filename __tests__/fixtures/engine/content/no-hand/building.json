@@ -1,0 +1,17 @@
+{
+  "anchors": [{ "at": "hand:chimney", "from": { "rank": 1 }, "kind": "smoke" }],
+  "footprint": [2, 2],
+  "id": "tent",
+  "stages": {
+    "rough": { "anchor": [448, 1093], "production": false, "status": "draft", "visual": "rough" },
+    "solid": { "anchor": [448, 1093], "production": false, "status": "draft", "visual": "solid" },
+    "grand": { "anchor": [448, 1093], "production": false, "status": "draft", "visual": "grand" },
+    "legendary": {
+      "anchor": [448, 1093],
+      "production": false,
+      "status": "draft",
+      "visual": "legendary"
+    },
+    "mythic": { "anchor": [448, 1093], "production": false, "status": "draft", "visual": "mythic" }
+  }
+}

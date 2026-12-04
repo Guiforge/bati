@@ -1,0 +1,3 @@
+import { layout } from "@/src/village/layout";
+
+export const bad = layout;

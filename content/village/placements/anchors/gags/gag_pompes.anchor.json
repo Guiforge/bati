@@ -1,0 +1,8 @@
+{
+  "canvas": "villager",
+  "size": [768, 768],
+  "anchor": [384.0, 600.0],
+  "anchorKind": "cellCenter",
+  "pxScale": 2.6667,
+  "note": "No Blender blockout: painted directly (fun lot, 2026-12-02). pxScale only sets the pose scale, 2 / 2.6667 = 0.75 (snapped to 1/16), at which the juggler (368 to 380 px, hat to sole) stands as tall as a villager: 274 px at scale 1 on the trade sheets, 623 px x 0.4375 on repos_balaie, about 23 dp on the map. 0.625 (2026-12-02) left them 20 dp, read small on the owner's phone (2026-12-03)."
+}

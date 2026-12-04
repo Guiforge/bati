@@ -1,0 +1,10 @@
+export function pick(now: number, on: boolean): number {
+  "worklet";
+  if (on) {
+    for (let i = 0; i < 2; i++) {
+      const xs = [now, i];
+      return xs.length;
+    }
+  }
+  return 0;
+}

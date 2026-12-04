@@ -1,0 +1,227 @@
+{
+  "anchors": [
+    { "at": "hand:anchor0", "from": { "rank": 9 }, "kind": "smoke" },
+    { "at": "hand:anchor1", "from": { "rank": 9 }, "kind": "magic" }
+  ],
+  "district": "crafts",
+  "effects": [
+    {
+      "at": "hand:sign_smoke_chimney_rough",
+      "count": 4,
+      "from": { "rank": 1 },
+      "use": "smoke.forge",
+      "until": { "rank": 3 }
+    },
+    {
+      "at": "hand:sign_smoke_chimney_solid",
+      "count": 4,
+      "from": { "rank": 3 },
+      "use": "smoke.forge",
+      "until": { "rank": 5 }
+    },
+    {
+      "at": "hand:sign_smoke_chimney_grand",
+      "count": 4,
+      "from": { "rank": 5 },
+      "use": "smoke.forge",
+      "until": { "rank": 7 }
+    },
+    {
+      "at": "hand:sign_smoke_chimney_legendary",
+      "count": 4,
+      "from": { "rank": 7 },
+      "use": "smoke.forge",
+      "until": { "rank": 9 }
+    },
+    {
+      "at": "hand:sign_smoke_chimney_mythic",
+      "count": 4,
+      "from": { "rank": 9 },
+      "use": "smoke.forge"
+    },
+    {
+      "at": "hand:sign_sparks_rough",
+      "count": 3,
+      "from": { "rank": 1 },
+      "use": "sparks",
+      "until": { "rank": 3 }
+    },
+    {
+      "at": "hand:sign_sparks_solid",
+      "count": 3,
+      "from": { "rank": 3 },
+      "use": "sparks",
+      "until": { "rank": 5 }
+    },
+    {
+      "at": "hand:sign_sparks_grand",
+      "count": 3,
+      "from": { "rank": 5 },
+      "use": "sparks",
+      "until": { "rank": 7 }
+    },
+    {
+      "at": "hand:sign_sparks_legendary",
+      "count": 3,
+      "from": { "rank": 7 },
+      "use": "sparks",
+      "until": { "rank": 9 }
+    },
+    { "at": "hand:sign_sparks_mythic", "count": 3, "from": { "rank": 9 }, "use": "sparks" },
+    {
+      "at": "hand:g8l19c_hearth_grand",
+      "count": 1,
+      "from": { "rank": 5 },
+      "until": { "rank": 7 },
+      "use": "brazier.small"
+    },
+    {
+      "at": "hand:g8l19c_lantern_grand",
+      "count": 1,
+      "from": { "rank": 5 },
+      "until": { "rank": 7 },
+      "use": "torch"
+    },
+    { "at": "hand:g8l19c_tower_mythic", "count": 1, "from": { "rank": 9 }, "use": "brazier" },
+    { "at": "hand:g8l19c_tower_sparks_mythic", "count": 1, "from": { "rank": 9 }, "use": "sparks" },
+    {
+      "at": "hand:g8l25_smith_rough",
+      "from": { "rank": 1 },
+      "until": { "rank": 3 },
+      "use": "rig.smith.left"
+    },
+    {
+      "at": "hand:g8l25_smith_solid",
+      "from": { "rank": 3 },
+      "until": { "rank": 5 },
+      "use": "rig.smith.left"
+    },
+    {
+      "at": "hand:g8l25_smith_grand",
+      "from": { "rank": 5 },
+      "until": { "rank": 7 },
+      "use": "rig.smith.left"
+    },
+    {
+      "at": "hand:g8l25_smith_legendary",
+      "from": { "rank": 7 },
+      "until": { "rank": 9 },
+      "use": "rig.smith.left"
+    },
+    { "at": "hand:g8l25_smith_mythic", "from": { "rank": 9 }, "use": "rig.smith.left" }
+  ],
+  "footprint": [2, 2],
+  "gag": {
+    "beats": [
+      {
+        "beat": "A small hand bellows of patched leather, lying on a low block. Sober and quiet, nobody, no letters, matte, ink outlines, iso angle..",
+        "from": { "rank": 2 },
+        "visual": "elements/gag_2"
+      },
+      {
+        "beat": "A small leather bellows with a wooden nozzle tipped on its side, a burst seam showing, a small heap of soft grey ash and soot on the ground beside it, an iron needle and a length of pale linen thread beside it. All dark areas are neutral grey, with no red and no pink anywhere. Sober and quiet, nobody, no letters, matte, ink outlines, iso angle..",
+        "from": { "rank": 4 },
+        "visual": "elements/gag_4"
+      },
+      {
+        "beat": "A larger bellows on a small frame, neatly mended, a pair of leather gloves folded on top. Sober and quiet, nobody, no letters, matte, ink outlines, iso angle..",
+        "from": { "rank": 6 },
+        "visual": "elements/gag_6"
+      },
+      {
+        "beat": "A plain sword on a block, its blade comically bent in a wide curve, matte iron, a small hammer beside it. Sober and quiet, nobody, no letters, matte, ink outlines, iso angle..",
+        "from": { "rank": 8 },
+        "visual": "elements/gag_8"
+      },
+      {
+        "beat": "A straight plain sword on a block, matte iron, with the old bent sword kept on a small wooden stand beside it. Sober and quiet, nobody, no letters, matte, ink outlines, iso angle..",
+        "from": { "rank": 9 },
+        "visual": "elements/gag_10"
+      }
+    ],
+    "slot": "hand:gagSlot"
+  },
+  "id": "forge",
+  "lights": [
+    { "at": "hand:lit_solid_0", "from": { "rank": 3 }, "kind": "fire", "until": { "rank": 5 } },
+    { "at": "hand:lit_solid_1", "from": { "rank": 3 }, "kind": "fire", "until": { "rank": 5 } },
+    { "at": "hand:lit_grand_0", "from": { "rank": 5 }, "kind": "window", "until": { "rank": 7 } },
+    { "at": "hand:lit_grand_1", "from": { "rank": 5 }, "kind": "fire", "until": { "rank": 7 } },
+    {
+      "at": "hand:lit_legendary_0",
+      "from": { "rank": 7 },
+      "kind": "window",
+      "until": { "rank": 9 }
+    },
+    { "at": "hand:lit_legendary_1", "from": { "rank": 7 }, "kind": "fire", "until": { "rank": 9 } },
+    { "at": "hand:lit_legendary_2", "from": { "rank": 7 }, "kind": "fire", "until": { "rank": 9 } },
+    { "at": "hand:lit_legendary_3", "from": { "rank": 7 }, "kind": "fire", "until": { "rank": 9 } },
+    { "at": "hand:lit_legendary_4", "from": { "rank": 7 }, "kind": "fire", "until": { "rank": 9 } },
+    { "at": "hand:lit_legendary_5", "from": { "rank": 7 }, "kind": "fire", "until": { "rank": 9 } },
+    { "at": "hand:lit_mythic_0", "from": { "rank": 9 }, "kind": "fire" },
+    { "at": "hand:lit_mythic_1", "from": { "rank": 9 }, "kind": "fire" },
+    { "at": "hand:lit_mythic_2", "from": { "rank": 9 }, "kind": "fire" },
+    { "at": "hand:lit_mythic_3", "from": { "rank": 9 }, "kind": "fire" },
+    { "at": "hand:lit_mythic_4", "from": { "rank": 9 }, "kind": "window" },
+    { "at": "hand:lit_mythic_5", "from": { "rank": 9 }, "kind": "window" },
+    { "at": "hand:pool_rough", "from": { "rank": 1 }, "kind": "pool", "until": { "rank": 3 } },
+    { "at": "hand:pool_solid", "from": { "rank": 3 }, "kind": "pool", "until": { "rank": 5 } },
+    { "at": "hand:pool_grand", "from": { "rank": 5 }, "kind": "pool", "until": { "rank": 7 } },
+    { "at": "hand:pool_legendary", "from": { "rank": 7 }, "kind": "pool", "until": { "rank": 9 } },
+    { "at": "hand:pool_mythic", "from": { "rank": 9 }, "kind": "pool" },
+    {
+      "at": "hand:g8l19c_hearth_grand",
+      "from": { "rank": 5 },
+      "until": { "rank": 7 },
+      "kind": "blaze"
+    },
+    {
+      "at": "hand:g8l19c_lantern_grand",
+      "from": { "rank": 5 },
+      "until": { "rank": 7 },
+      "kind": "fire"
+    },
+    { "at": "hand:g8l19c_tower_mythic", "from": { "rank": 9 }, "kind": "blaze" }
+  ],
+  "perch": true,
+  "scale": 1.15,
+  "sounds": [{ "byZoom": true, "loop": "forge", "maxVolume": 0.7 }],
+  "stages": {
+    "rough": { "anchor": [448, 1079], "production": false, "status": "judged", "visual": "rough" },
+    "solid": { "anchor": [448, 1089], "production": false, "status": "judged", "visual": "solid" },
+    "grand": { "anchor": [448, 1080], "production": false, "status": "judged", "visual": "grand" },
+    "legendary": {
+      "anchor": [448, 1085],
+      "production": false,
+      "status": "judged",
+      "visual": "legendary"
+    },
+    "mythic": { "anchor": [448, 1078], "production": false, "status": "judged", "visual": "mythic" }
+  },
+  "teasers": [
+    {
+      "from": { "rank": 2 },
+      "offset": "hand:teaserAt",
+      "until": { "rank": 3 },
+      "visual": "elements/teaser_r2_hearth_stones"
+    },
+    {
+      "from": { "rank": 4 },
+      "offset": "hand:teaserAt",
+      "until": { "rank": 5 },
+      "visual": "elements/teaser_r4_chimney_base"
+    },
+    {
+      "from": { "rank": 6 },
+      "offset": "hand:teaserAt",
+      "until": { "rank": 7 },
+      "visual": "elements/teaser_r6_iron_and_dark_stone"
+    },
+    {
+      "from": { "rank": 8 },
+      "offset": "hand:teaserAt",
+      "until": { "rank": 9 },
+      "visual": "elements/teaser_r8_crucible"
+    }
+  ]
+}

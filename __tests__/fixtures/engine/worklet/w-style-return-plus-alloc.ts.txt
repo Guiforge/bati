@@ -1,0 +1,9 @@
+import { useAnimatedStyle } from "react-native-reanimated";
+
+export function useX(x: { value: number }) {
+  useAnimatedStyle(() => {
+    const q = [x.value];
+    const label = `px ${x.value}`;
+    return { opacity: q.length + label.length };
+  });
+}

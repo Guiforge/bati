@@ -1,0 +1,43 @@
+{
+  "village": {
+    "schemaVersion": 1,
+    "villageLevel": 6,
+    "buildings": {
+      "forge": 3,
+      "tent": 5,
+      "well": 2,
+      "campfire": 6,
+      "quarry": 1,
+      "farm": 4,
+      "training_dummy": 1
+    },
+    "crest": null,
+    "vocation": null,
+    "seed": 1,
+    "earned": [],
+    "residents": []
+  },
+  "drawn": {
+    "forge": 3,
+    "tent": 5,
+    "well": 2,
+    "campfire": 6,
+    "quarry": 1,
+    "farm": 4,
+    "training_dummy": 1
+  },
+  "growth": null,
+  "light": "day",
+  "season": null,
+  "event": null,
+  "biome": "default",
+  "layers": {
+    "paintedGround": true,
+    "paintedForest": true,
+    "paintedDecor": true
+  },
+  "mode": "map",
+  "quality": "standard",
+  "day": 1,
+  "partyGathering": false
+}

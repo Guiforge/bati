@@ -1,0 +1,4 @@
+export function doubled(xs: number[]): number {
+  "worklet";
+  return xs.map((x) => x * 2).length;
+}

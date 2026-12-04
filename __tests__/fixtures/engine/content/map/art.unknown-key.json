@@ -1,0 +1,43 @@
+{
+  "camp": {
+    "lanterne_1": {
+      "day": "assets/images/village/iso/accessoires/lanterne_1.webp",
+      "night": "assets/images/village/iso/accessoires/lanterne_1.nuit.webp",
+      "production": true
+    }
+  },
+  "decor": {
+    "arbre_a": {
+      "day": "assets/images/village/iso/blockout/pieces/decor_arbre_a.webp",
+      "night": "assets/images/village/iso/blockout/pieces/decor_arbre_a.webp",
+      "production": false
+    },
+    "charrette_1": {
+      "day": "assets/images/village/iso/accessoires/charrette_1.webp",
+      "night": "assets/images/village/iso/accessoires/charrette_1.nuit.webp",
+      "production": true
+    }
+  },
+  "fields": {
+    "ble": {
+      "day": "assets/images/village/iso/champs/ble.webp",
+      "night": "assets/images/village/iso/champs/ble.nuit.webp",
+      "production": true
+    }
+  },
+  "forest": {
+    "feuillus": {
+      "day": "assets/images/village/iso/foret/feuillus.webp",
+      "night": "assets/images/village/iso/foret/feuillus.nuit.webp",
+      "production": true,
+      "extra": 1
+    }
+  },
+  "world": {
+    "terrain_00": {
+      "day": "assets/images/village/iso/sol/terrain_00.webp",
+      "night": "assets/images/village/iso/sol/terrain_00.nuit.webp",
+      "production": true
+    }
+  }
+}

@@ -10,6 +10,9 @@ import { ImageViewer } from "@/components/common/ImageViewer";
 import { ProgressBar } from "@/components/common/ProgressBar";
 import { SectionLabel } from "@/components/common/SectionLabel";
 import { tamaguiRef } from "@/components/common/tamaguiRef";
+import { ChevronRight } from "@/components/icons";
+import { bubbleModel } from "@/components/village/bubbleModel";
+import { DATE_OPTIONS, type Extra, loadExtra } from "@/components/village/detailExtra";
 import { LevelPips } from "@/components/village/LevelPips";
 import { buildingMilestoneLine } from "@/components/village/milestoneLine";
 import {
@@ -28,11 +31,9 @@ import { getAdventureAsset, getBossAsset, getBuildingIconAsset } from "@/constan
 import { getDateTimeFormat } from "@/constants/dateFormatters";
 import { CONTENT_MAX_WIDTH } from "@/constants/layout";
 import { rawColors } from "@/constants/rawColors";
-import { type FinishedAdventureSummary, listFinishedRunSummaries } from "@/db/adventures";
-import { type ContributingSession, getRecentContributingSessions } from "@/db/completed";
 import { MUSCLE_LABELS } from "@/db/labels";
 import type { RecentFeeds } from "@/db/milestone";
-import { buildingDefinitions } from "@/db/schema";
+import { type BuildingCode, buildingDefinitions } from "@/db/schema";
 import { formatCount } from "@/db/targets";
 import {
   type BossBanner,
@@ -44,7 +45,7 @@ import {
 import type { VillageYearsView } from "@/db/villageYears";
 import { SECONDS_PER_REP_EQUIVALENT } from "@/db/workUnits";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
-import { inSentence, localizedTitle } from "@/src/i18n/localized";
+import { inSentence, localizedName, localizedTitle } from "@/src/i18n/localized";
 import { reportError } from "@/src/reportError";
 import type { AppLanguage } from "@/stores/settings";
 
@@ -64,13 +65,10 @@ type Props = {
   feeds: RecentFeeds | null;
   /** The stones for the ramparts' sheet; null until read, then the sheet shows none. */
   years?: VillageYearsView | null;
+  /** Buildings ready to improve (iso map on), and what the button does; both absent otherwise. */
+  ready?: ReadonlySet<BuildingCode>;
+  onClaim?: (building: VillageBuilding) => void;
   bottomInset: number;
-};
-
-const DATE_OPTIONS: Intl.DateTimeFormatOptions = {
-  day: "numeric",
-  month: "short",
-  year: "numeric",
 };
 
 // "Recent work" rows can land three sessions on the same day; the date alone can't tell them
@@ -82,55 +80,14 @@ const RECENT_WORK_DATE_OPTIONS: Intl.DateTimeFormatOptions = {
   minute: "2-digit",
 };
 
-/** The detail sheet's second half: the deeds behind the number, fetched only when opened. */
-type Extra =
-  | { kind: "sessions"; sessions: ContributingSession[] }
-  | { kind: "adventures"; adventures: FinishedAdventureSummary[] }
-  | null;
-
-async function loadExtra(selected: VillageSelection): Promise<Extra> {
-  if (selected.kind === "boss") {
-    return { kind: "adventures", adventures: await listFinishedRunSummaries() };
-  }
-
-  const building = selected.building;
-
-  // The hall lists the routes that raised it, the arena the bosses fought again: the same
-  // split as the tally, so the list never shows a campaign the level did not count.
-  if (building.driver === "routes" || building.driver === "rematches") {
-    const summaries = await listFinishedRunSummaries();
-    return {
-      kind: "adventures",
-      adventures:
-        building.driver === "routes"
-          ? summaries.filter((s) => s.kind !== "boss")
-          : summaries.filter((s) => s.kind === "boss" && s.timesFinished > 1),
-    };
-  }
-
-  if (building.driver === "muscle" && building.relatedMuscle) {
-    return {
-      kind: "sessions",
-      sessions: await getRecentContributingSessions({ muscle: building.relatedMuscle }),
-    };
-  }
-
-  if (building.driver === "style") {
-    const style = buildingDefinitions[building.code].relatedStyle;
-    if (style) {
-      return { kind: "sessions", sessions: await getRecentContributingSessions({ style }) };
-    }
-  }
-
-  return null;
-}
-
 export function VillageDetailSheet({
   selected,
   onClose,
   language,
   feeds,
   years = null,
+  ready,
+  onClaim,
   bottomInset,
 }: Props) {
   const { t } = useTranslation();
@@ -238,6 +195,14 @@ export function VillageDetailSheet({
                 years={years}
                 formatDate={formatDate}
                 onClose={onClose}
+                onClaim={
+                  onClaim && ready?.has(shown.building.code)
+                    ? () => {
+                        onClose();
+                        onClaim(shown.building);
+                      }
+                    : undefined
+                }
               />
             ) : null}
             {shown?.kind === "boss" ? (
@@ -265,21 +230,111 @@ type DetailProps = {
   formatDate: (date: Date) => string;
 };
 
-// biome-ignore lint/complexity/noExcessiveCognitiveComplexity: one branch per driver, flat — the alternative is seven near-identical components
-function BuildingDetail({
-  building,
-  extra,
-  language,
-  formatDate,
-  feeds,
-  years,
-  onClose,
-}: DetailProps & {
+type FactsProps = DetailProps & {
   building: VillageBuilding;
   feeds: RecentFeeds | null;
   years: VillageYearsView | null;
   onClose: () => void;
+  /** Set when the building is ready to improve. */
+  onClaim?: () => void;
+  /** The iso card only: linked rows, the exercises, no repeated sentence. The old sheet leaves it out. */
+  surCarte?: boolean;
+  /** The card only: a built follower says "Follows the X" as a link that moves the panel to X. */
+  onSuivre?: (code: BuildingCode) => void;
+};
+
+function BuildingDetail(props: FactsProps) {
+  const { t } = useTranslation();
+  const { building, language } = props;
+  const built = building.level > 0;
+  const unbuiltMuscle = building.driver === "muscle" && building.level === 0;
+  return (
+    <YStack gap="4">
+      <XStack gap={13} items="center">
+        <Image
+          source={getBuildingIconAsset(building.code, building.relatedMuscle, building.level)}
+          style={{ width: 54, height: 54 }}
+          contentFit="contain"
+          tintColor={built ? undefined : rawColors.muted}
+        />
+        <YStack flex={1} minW={0} gap={3}>
+          <Text fontFamily="heading" fontWeight="700" fontSize={20} color="text">
+            {nameOf(building, language)}
+          </Text>
+          {/* An unbuilt muscle building already says "Built by training your arms" below, and
+              "Rises with your arms" right above it was the same sentence twice. */}
+          {unbuiltMuscle ? null : (
+            <Text fontSize={12.5} color="textSecondary">
+              {feedsLine(building, t, language)}
+            </Text>
+          )}
+        </YStack>
+        <BuildingLevel building={building} />
+      </XStack>
+      <BuildingFacts {...props} />
+    </YStack>
+  );
+}
+
+/** The building's level and its pips: in the sheet's header, and in the iso map's bubble. */
+export function BuildingLevel({
+  building,
+  aligne = "flex-end",
+}: {
+  building: VillageBuilding;
+  /** The panel reads it from the left, under the name. */
+  aligne?: "flex-start" | "flex-end";
 }) {
+  const { t } = useTranslation();
+  const built = building.level > 0;
+  return (
+    <YStack items={aligne} gap={5}>
+      <Text fontSize={13} fontWeight="600" color={`${built ? "resourceGold" : "textSecondary"}`}>
+        {levelText(building, t)}
+      </Text>
+      {built ? <LevelPips level={building.level} max={buildingCeiling(building)} /> : null}
+    </YStack>
+  );
+}
+
+function sessionTitle(
+  session: Record<
+    "enTitle" | "frTitle" | "deTitle" | "esTitle" | "ruTitle" | "zhTitle",
+    string | null | undefined
+  >,
+  language: AppLanguage,
+) {
+  if (!session.enTitle) return null;
+  return localizedTitle(
+    {
+      enTitle: session.enTitle,
+      frTitle: session.frTitle ?? "",
+      deTitle: session.deTitle ?? "",
+      esTitle: session.esTitle ?? "",
+      ruTitle: session.ruTitle ?? "",
+      zhTitle: session.zhTitle ?? "",
+    },
+    language,
+  );
+}
+
+/**
+ * What a building's figures say, under its name: the driver, the bar, the milestone, the deeds,
+ * the claim and the links. One writer for the sheet (list, Journal, flag off) and the iso bubble.
+ */
+// biome-ignore lint/complexity/noExcessiveCognitiveComplexity: one branch per driver, flat — the alternative is seven near-identical components
+export function BuildingFacts({
+  building,
+  extra,
+  language,
+  feeds,
+  years,
+  formatDate,
+  onClose,
+  onClaim,
+  surCarte = false,
+  onSuivre,
+}: FactsProps) {
   const { t } = useTranslation();
   const router = useRouter();
   const built = building.level > 0;
@@ -310,14 +365,19 @@ function BuildingDetail({
   // above "Built by your first rematch" said the same zero three times.
   const unbuiltDeed = building.tier === 4 && progress === null && !built;
 
-  const unbuiltMuscle = building.driver === "muscle" && building.level === 0;
   // The driver line already says "Appears when the Forge reaches rank 3, it is at rank 1": the
   // next line under the bar would repeat the first half.
   const unbuiltPrereq = building.driver === "prereq" && building.level === 0;
 
+  // G8L-78: on the card, a rep building under its top rank says its muscle once with the reps to
+  // the next rank, and the top rank draws a full gold bar where "At its ceiling" was.
+  const tete = surCarte ? bubbleModel(building, null, t, language) : null;
+
   // One sentence naming the deed that raises this building, in its own unit.
+  // biome-ignore lint/complexity/noExcessiveCognitiveComplexity: render branches per building state, refactoring risks changing behaviour
   const driverLine = (() => {
     if (unbuiltDeed) return nextLine(building, t, language);
+    if (tete?.progress) return tete.progress;
     switch (building.driver) {
       case "tier":
         return t("village.detail_tier_driver", { level: building.metricValue });
@@ -330,14 +390,14 @@ function BuildingDetail({
           : `${t("village.detail_muscle_driver", {
               volume: formatCount(language, building.metricValue),
               muscle: muscleLabel,
-            })}. ${repUnitNote}`;
+            })}${surCarte ? "" : `. ${repUnitNote}`}`;
       case "style":
         return building.level === 0
           ? t("village.detail_unlock_style", { style: styleLabel })
           : `${t("village.detail_style_driver", {
               volume: formatCount(language, building.metricValue),
               style: styleLabel,
-            })}. ${repUnitNote}`;
+            })}${surCarte ? "" : `. ${repUnitNote}`}`;
       case "prereq":
         return building.level === 0
           ? t("village.detail_prereq_locked", {
@@ -361,6 +421,16 @@ function BuildingDetail({
     }
   })();
 
+  // On the card, a building that waits for its tap does not also say it is at its ceiling, and a
+  // built follower says its sentence once (the driver line, which carries the rank).
+  const pretAuPlafond = surCarte && !!onClaim && building.nextTarget === null;
+  const suiveuse = surCarte && building.driver === "prereq" && built;
+  const open = (href: string) => {
+    // On the card, Back from the pushed screen returns to the same open panel; the sheet closes.
+    if (!surCarte) onClose();
+    router.push(href as never);
+  };
+
   const link = building.relatedMuscle || building.tier === 4 ? questLink(building) : null;
   // The arena counts rematches, not finishes: a boss beaten three times is two rematches.
   const listed =
@@ -371,43 +441,132 @@ function BuildingDetail({
         }))
       : [];
 
-  return (
-    <YStack gap="4">
-      <XStack gap={13} items="center">
-        <Image
-          source={getBuildingIconAsset(building.code, building.relatedMuscle, building.level)}
-          style={{ width: 54, height: 54 }}
-          contentFit="contain"
-          tintColor={built ? undefined : rawColors.muted}
-        />
-        <YStack flex={1} minW={0} gap={3}>
-          <Text fontFamily="heading" fontWeight="700" fontSize={20} color="text">
-            {nameOf(building, language)}
-          </Text>
-          {/* An unbuilt muscle building already says "Built by training your arms" below, and
-              "Rises with your arms" right above it was the same sentence twice. */}
-          {unbuiltMuscle ? null : (
-            <Text fontSize={12.5} color="textSecondary">
-              {feedsLine(building, t, language)}
-            </Text>
-          )}
-        </YStack>
-        <YStack items="flex-end" gap={5}>
-          <Text
-            fontSize={13}
-            fontWeight="600"
-            color={`${built ? "resourceGold" : "textSecondary"}`}
-          >
-            {levelText(building, t)}
-          </Text>
-          {built ? <LevelPips level={building.level} max={buildingCeiling(building)} /> : null}
-        </YStack>
-      </XStack>
-
-      <YStack gap="2">
-        <Text fontSize={13.5} lineHeight="20px" color="text">
-          {driverLine}
+  // The one action. On the card it stands first, before the deeds, so it never needs a scroll.
+  const reclame = onClaim ? (
+    <YStack gap="2">
+      {surCarte ? null : (
+        <Text fontSize={13} color="textSecondary">
+          {t("village.claim_ready_body", { name: nameOf(building, language) })}
         </Text>
+      )}
+      <AppButton
+        testID="village-claim"
+        // The bubble's one action (village-bulle.md): 48 dp, over AppButton's 44.
+        minH={48}
+        onPress={onClaim}
+        accessibilityRole="button"
+        accessibilityLabel={t("village.claim_action_a11y", {
+          name: nameOf(building, language),
+        })}
+      >
+        {t("village.claim_action")}
+      </AppButton>
+    </YStack>
+  ) : null;
+
+  const reclameEnHaut = surCarte ? reclame : null;
+  const reclameEnBas = surCarte ? null : reclame;
+
+  // On the card the movements come first, then the sessions that raised it (the mockup's order).
+  const exercices = surCarte &&
+    extra?.kind === "sessions" &&
+    (extra.exercises?.length ?? 0) > 0 && (
+      <YStack gap="2" testID="iso-bulle-exercices">
+        <SectionLabel>{t("village.detail_exercises_title")}</SectionLabel>
+        {extra.exercises?.map((exercise) => (
+          <XStack
+            key={exercise.exerciseId}
+            testID="iso-bulle-exercice"
+            justify="space-between"
+            gap="2"
+            minH={48}
+            items="center"
+            opacity="press:0.7"
+            onPress={() => open(`/exercises/${exercise.exerciseId}`)}
+            accessibilityRole="link"
+            accessibilityLabel={t("village.open_exercise_a11y", {
+              name: localizedName(exercise, language),
+            })}
+          >
+            <Text fontSize={12} color="primaryText" flex={1}>
+              {localizedName(exercise, language)}
+            </Text>
+            <Text fontSize={12} color="textSecondary">
+              {t("village.detail_recent_units", { volume: formatCount(language, exercise.volume) })}
+            </Text>
+            <ChevronRight size={16} color="primaryText" />
+          </XStack>
+        ))}
+      </YStack>
+    );
+
+  const recentes = extra?.kind === "sessions" && extra.sessions.length > 0 && (
+    <YStack gap="2">
+      <SectionLabel>{t("village.detail_recent_title")}</SectionLabel>
+      {extra.sessions.map((session) => {
+        const title = sessionTitle(session, language);
+        const when = getDateTimeFormat(language, RECENT_WORK_DATE_OPTIONS).format(
+          session.performedAt,
+        );
+        return (
+          <XStack
+            key={session.sessionId}
+            testID="iso-bulle-seance"
+            justify="space-between"
+            gap="2"
+            {...(surCarte
+              ? {
+                  minH: 48,
+                  items: "center" as const,
+                  opacity: "press:0.7" as const,
+                  onPress: () => open(`/journal/${session.sessionId}?from=village`),
+                  accessibilityRole: "link" as const,
+                  accessibilityLabel: t("village.open_session_a11y", {
+                    what: title ?? when,
+                  }),
+                }
+              : {})}
+          >
+            <Text fontSize={12} color={surCarte ? "primaryText" : "textSecondary"} flex={1}>
+              {`${title ? `${title} · ` : ""}${when}`}
+            </Text>
+            <Text fontSize={12} color="textSecondary">
+              {t("village.detail_recent_units", { volume: session.volume })}
+            </Text>
+            {surCarte ? <ChevronRight size={16} color="primaryText" /> : null}
+          </XStack>
+        );
+      })}
+    </YStack>
+  );
+
+  // A fragment: its rows are the parent's, so the sheet's gaps are the ones it always had.
+  return (
+    <>
+      {reclameEnHaut}
+      <YStack gap="2">
+        {suiveuse && onSuivre && prereqCode ? (
+          <XStack
+            testID="iso-bulle-suit"
+            minH={48}
+            items="center"
+            justify="space-between"
+            gap="2"
+            opacity="press:0.7"
+            onPress={() => onSuivre(prereqCode)}
+            accessibilityRole="link"
+            accessibilityLabel={t("village.follows_a11y", { building: prereqName })}
+          >
+            <Text fontSize={13.5} lineHeight="20px" color="primaryText" flex={1}>
+              {t("village.follows", { building: prereqName })}
+            </Text>
+            <ChevronRight size={16} color="primaryText" />
+          </XStack>
+        ) : (
+          <Text fontSize={13.5} lineHeight="20px" color="text">
+            {driverLine}
+          </Text>
+        )}
         {building.kept ? (
           <Text fontSize={12.5} lineHeight="18px" color="textSecondary">
             {t("village.kept_level")}
@@ -420,16 +579,21 @@ function BuildingDetail({
             progress={scale.progress}
             height={6}
             color="resourceGold"
-            ends={scale.ends}
+            // G8L-81: on the card, the hero's total against the next floor and the next rank (bubbleModel)
+            ends={tete?.ends ?? scale.ends}
           />
+        ) : tete?.summit ? (
+          <ProgressBar testID="iso-bulle-sommet-barre" progress={100} height={8} color="gold600" />
         ) : building.nextTarget === null ||
           building.driver === "tier" ||
           (building.driver === "prereq" && !unbuiltPrereq) ? (
-          <Text fontSize={12} color="textSecondary">
-            {building.code === "castle_wall"
-              ? withStones(nextLine(building, t, language), years?.years.stones.length ?? 0, t)
-              : nextLine(building, t, language)}
-          </Text>
+          pretAuPlafond || suiveuse ? null : (
+            <Text fontSize={12} color="textSecondary">
+              {building.code === "castle_wall"
+                ? withStones(nextLine(building, t, language), years?.years.stones.length ?? 0, t)
+                : nextLine(building, t, language)}
+            </Text>
+          )
         ) : null}
         {milestone ? (
           <Text fontSize={12.5} lineHeight="18px" color="text">
@@ -438,39 +602,19 @@ function BuildingDetail({
         ) : null}
       </YStack>
 
-      {extra?.kind === "sessions" && extra.sessions.length > 0 && (
-        <YStack gap="2">
-          <SectionLabel>{t("village.detail_recent_title")}</SectionLabel>
-          {extra.sessions.map((session) => {
-            const title = session.enTitle
-              ? localizedTitle(
-                  {
-                    enTitle: session.enTitle,
-                    frTitle: session.frTitle ?? "",
-                    deTitle: session.deTitle ?? "",
-                    esTitle: session.esTitle ?? "",
-                    ruTitle: session.ruTitle ?? "",
-                    zhTitle: session.zhTitle ?? "",
-                  },
-                  language,
-                )
-              : null;
-            const when = getDateTimeFormat(language, RECENT_WORK_DATE_OPTIONS).format(
-              session.performedAt,
-            );
-            return (
-              <XStack key={session.sessionId} justify="space-between" gap="2">
-                <Text fontSize={12} color="textSecondary" flex={1}>
-                  {`${title ? `${title} · ` : ""}${when}`}
-                </Text>
-                <Text fontSize={12} color="textSecondary">
-                  {t("village.detail_recent_units", { volume: session.volume })}
-                </Text>
-              </XStack>
-            );
-          })}
-        </YStack>
-      )}
+      {/* Before the long lists (a wall's stones, the deeds): the one action must not sit below a scroll of 24 stones. */}
+      {reclameEnBas}
+
+      {/* On the card the unit note is a footnote at the end, out of the middle of the figures. */}
+      {/* G8L-81: only where a hold fed this building (one of its movements is held): under the chest it was noise */}
+      {surCarte && built && extra?.kind === "sessions" && extra.holds ? (
+        <Text testID="iso-bulle-note" fontSize={11} lineHeight="16px" color="textSecondary">
+          {repUnitNote}
+        </Text>
+      ) : null}
+
+      {exercices}
+      {recentes}
 
       {listed.length > 0 && (
         <YStack gap="2">
@@ -541,7 +685,7 @@ function BuildingDetail({
           }}
         />
       ) : null}
-    </YStack>
+    </>
   );
 }
 

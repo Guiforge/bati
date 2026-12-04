@@ -40,3 +40,12 @@ afterAll(() => {
   os.tmpdir = realTmpdir;
   if (fileTmp) fs.rmSync(fileTmp, { recursive: true, force: true });
 });
+
+// Reanimated's jest updater hands every animated host's style to its `setNativeProps` on every
+// frame, and the preset's View shares one recording `jest.fn` for it: every frame's style is kept
+// until `clearAllMocks`. The living village has hundreds of animated hosts on a 180 s clock: about
+// 30 MB a simulated second, so a full life ran a suite out of memory. Nothing reads those calls.
+// The app is not concerned: on a device the update goes to the UI thread and nothing records it.
+jest.requireActual<{ default: { setNativeProps: () => void } }>(
+  "@react-native/jest-preset/jest/MockNativeMethods",
+).default.setNativeProps = () => {};

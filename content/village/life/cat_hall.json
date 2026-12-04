@@ -1,0 +1,84 @@
+{
+  "id": "cat_hall",
+  "system": "life",
+  "home": "building:heroes_hall",
+  "stage": null,
+  "light": "any",
+  "crest": "none",
+  "count": 1,
+  "perWave": {
+    "max": 1,
+    "more": 0
+  },
+  "presence": 1,
+  "sheet": {
+    "id": "cat",
+    "frames": 3,
+    "fps": 8,
+    "anchor": [78.5, 128],
+    "day": "assets/images/village/iso/creatures/cat_bande.webp",
+    "night": "assets/images/village/iso/creatures/cat_bande.nuit.webp",
+    "production": false
+  },
+  "rest": [2],
+  "rare": {
+    "chance": 0.1,
+    "window": 5
+  },
+  "walk": {
+    "speed": 0.5,
+    "reach": 2
+  },
+  "poses": [
+    {
+      "id": "sit",
+      "weight": 40,
+      "duration": [3000, 6000],
+      "frames": [2],
+      "next": ["tail", "wash", "prowl", "stretch"],
+      "opens": true,
+      "rare": false,
+      "walk": false
+    },
+    {
+      "id": "tail",
+      "weight": 30,
+      "duration": [1500, 3000],
+      "frames": [2],
+      "next": ["sit", "prowl"],
+      "opens": false,
+      "rare": false,
+      "walk": false
+    },
+    {
+      "id": "wash",
+      "weight": 20,
+      "duration": [2000, 4000],
+      "frames": [2],
+      "next": ["sit", "prowl"],
+      "opens": false,
+      "rare": false,
+      "walk": false
+    },
+    {
+      "id": "prowl",
+      "weight": 25,
+      "duration": [9000, 11000],
+      "frames": [2],
+      "next": ["sit", "wash"],
+      "opens": false,
+      "rare": false,
+      "walk": true
+    },
+    {
+      "id": "stretch",
+      "weight": 10,
+      "duration": [1500, 2500],
+      "frames": [2],
+      "next": ["sit"],
+      "opens": false,
+      "rare": true,
+      "walk": false
+    }
+  ]
+}

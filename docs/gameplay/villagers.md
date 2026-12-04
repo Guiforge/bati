@@ -36,13 +36,13 @@ drift into inventing places that do not exist.
 
 | id | who | building | owns |
 |---|---|---|---|
-| `smith` | the Smith — gruff, concrete, talks about material | `armory` | records, strength |
+| `smith` | the Smith — gruff, concrete, talks about material | `forge` | records, strength |
 | `watcher` | the Watcher — dry, tactical, sees things coming | `watchtower` | bosses, adventures |
 | `sage` | the Sage — slow, sententious, takes the long view | `observatory` | guides, rest, returns |
 | `champion` | the Champion — brief, technical, peer to peer | `champion_arena` | victories, firsts |
 | `herbalist` | the Herbalist — brisk, knowing, unbribable | `druid_grove` | recovery, deloads |
 | `minstrel` | the Minstrel — delighted, already telling it | `campfire` | streaks, comebacks |
-| `farmer` | the Farmer — calm, unimpressed by hardship | `barn` | the ordinary daily work |
+| `farmer` | the Farmer — calm, unimpressed by hardship | `farm` | the ordinary daily work |
 
 **Villagers do not have glowing eyes.** All six player avatars do, because the player is the
 exceptional one. That single rule is what stops a villager reading as a second player character,

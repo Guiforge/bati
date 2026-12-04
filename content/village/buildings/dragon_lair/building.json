@@ -1,0 +1,109 @@
+{
+  "anchors": [{ "at": "hand:anchor0", "from": { "rank": 5 }, "kind": "magic" }],
+  "district": "training",
+  "effects": [
+    { "at": "hand:effect_rough", "from": { "rank": 1 }, "until": { "rank": 3 }, "use": "embers" },
+    { "at": "hand:effect_solid", "from": { "rank": 3 }, "until": { "rank": 4 }, "use": "embers" },
+    { "at": "hand:effect_grand", "from": { "rank": 4 }, "until": { "rank": 5 }, "use": "embers" },
+    { "at": "hand:effect_mythic", "from": { "rank": 5 }, "use": "embers" },
+    {
+      "at": "hand:breath_rough",
+      "from": { "rank": 1 },
+      "use": "smoke.breath",
+      "until": { "rank": 3 }
+    },
+    {
+      "at": "hand:breath_solid",
+      "from": { "rank": 3 },
+      "use": "smoke.breath",
+      "until": { "rank": 4 }
+    },
+    {
+      "at": "hand:breath_grand",
+      "from": { "rank": 4 },
+      "use": "smoke.breath",
+      "until": { "rank": 5 }
+    },
+    { "at": "hand:breath_mythic", "from": { "rank": 5 }, "use": "smoke.breath" },
+    {
+      "at": "hand:torch_rough",
+      "count": 1,
+      "from": { "rank": 1 },
+      "until": { "rank": 3 },
+      "use": "torch"
+    },
+    {
+      "at": "hand:torch_solid_0",
+      "count": 1,
+      "from": { "rank": 3 },
+      "until": { "rank": 4 },
+      "use": "torch"
+    },
+    {
+      "at": "hand:torch_solid_1",
+      "count": 1,
+      "from": { "rank": 3 },
+      "until": { "rank": 4 },
+      "use": "torch"
+    }
+  ],
+  "footprint": [3, 3],
+  "gag": {
+    "beats": [
+      {
+        "beat": "A round wooden shield with a large scorched notch, leaning on a bucket of sand. Big simple shapes readable at phone size. Objects only, no people, no letters, one subject alone on flat magenta, matte, ink outlines, same isometric angle..",
+        "from": { "rank": 2 },
+        "visual": "elements/gag_2"
+      },
+      {
+        "beat": "A long-handled broom with a singed head beside a wooden bucket. Big simple shapes readable at phone size. Objects only, no people, no letters, one subject alone on flat magenta, matte, ink outlines, same isometric angle..",
+        "from": { "rank": 3 },
+        "visual": "elements/gag_3"
+      },
+      {
+        "beat": "Two heavy iron-toed boots set neatly side by side on a flat stone, a singed glove on top. Big simple shapes readable at phone size. Objects only, no people, no letters, one subject alone on flat magenta, matte, ink outlines, same isometric angle..",
+        "from": { "rank": 4 },
+        "visual": "elements/gag_4"
+      },
+      {
+        "beat": "A small plain wooden bowl of water on a flat stone and a wooden rake with worn teeth. Big simple shapes readable at phone size. Objects only, no people, no letters, one subject alone on flat magenta, matte, ink outlines, same isometric angle..",
+        "from": { "rank": 5 },
+        "visual": "elements/gag_5"
+      }
+    ],
+    "slot": "hand:gagSlot"
+  },
+  "id": "dragon_lair",
+  "lights": [
+    { "at": "hand:lit_rough_0", "from": { "rank": 1 }, "kind": "fire", "until": { "rank": 3 } },
+    { "at": "hand:lit_rough_1", "from": { "rank": 1 }, "kind": "fire", "until": { "rank": 3 } },
+    { "at": "hand:lit_rough_2", "from": { "rank": 1 }, "kind": "fire", "until": { "rank": 3 } },
+    { "at": "hand:lit_solid_0", "from": { "rank": 3 }, "kind": "fire", "until": { "rank": 4 } },
+    { "at": "hand:lit_solid_1", "from": { "rank": 3 }, "kind": "fire", "until": { "rank": 4 } },
+    { "at": "hand:lit_solid_2", "from": { "rank": 3 }, "kind": "fire", "until": { "rank": 4 } },
+    { "at": "hand:lit_solid_3", "from": { "rank": 3 }, "kind": "fire", "until": { "rank": 4 } },
+    { "at": "hand:lit_solid_4", "from": { "rank": 3 }, "kind": "fire", "until": { "rank": 4 } },
+    { "at": "hand:lit_solid_5", "from": { "rank": 3 }, "kind": "fire", "until": { "rank": 4 } },
+    { "at": "hand:lit_mythic_0", "from": { "rank": 5 }, "kind": "fire" },
+    { "at": "hand:lit_mythic_1", "from": { "rank": 5 }, "kind": "fire" },
+    { "at": "hand:lit_mythic_2", "from": { "rank": 5 }, "kind": "fire" },
+    { "at": "hand:lit_mythic_3", "from": { "rank": 5 }, "kind": "fire" },
+    { "at": "hand:lit_mythic_4", "from": { "rank": 5 }, "kind": "fire" },
+    { "at": "hand:lit_mythic_5", "from": { "rank": 5 }, "kind": "fire" }
+  ],
+  "scale": 1.25,
+  "stages": {
+    "rough": { "anchor": [448, 1072], "production": false, "status": "judged", "visual": "rough" },
+    "solid": { "anchor": [448, 1070], "production": false, "status": "judged", "visual": "solid" },
+    "grand": { "anchor": [448, 1076], "production": false, "status": "judged", "visual": "grand" },
+    "mythic": { "anchor": [448, 1084], "production": false, "status": "judged", "visual": "mythic" }
+  },
+  "teasers": [
+    {
+      "from": { "rank": 2 },
+      "offset": "hand:teaserAt",
+      "until": { "rank": 3 },
+      "visual": "elements/teaser_r2_stone_frame"
+    }
+  ]
+}

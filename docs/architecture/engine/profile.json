@@ -1,0 +1,160 @@
+{
+  "12/day": {
+    "steps": {
+      "content": 3.57,
+      "compose.ground": 0.337,
+      "compose.buildings": 0.336,
+      "compose.shadows": 0.037,
+      "compose.decor": 0.125,
+      "compose.skirts": 0.0953,
+      "compose.order": 2.14,
+      "planWave": 1.28,
+      "budget": 3.35
+    },
+    "layers": {
+      "world": {
+        "views": 0,
+        "svgs": 0,
+        "paths": 0,
+        "drawnScreens": 0,
+        "decodedMb": 122.21685791015625,
+        "animatedHosts": 0
+      },
+      "ground": {
+        "views": 84,
+        "svgs": 8,
+        "paths": 52,
+        "drawnScreens": 1.2723044397463001,
+        "decodedMb": 63.40412902832031,
+        "animatedHosts": 3
+      },
+      "paintedForest": {
+        "views": 0,
+        "svgs": 0,
+        "paths": 0,
+        "drawnScreens": 0,
+        "decodedMb": 0,
+        "animatedHosts": 0
+      },
+      "ambiance": {
+        "views": 1,
+        "svgs": 0,
+        "paths": 0,
+        "drawnScreens": 0,
+        "decodedMb": 0,
+        "animatedHosts": 0
+      },
+      "objects": {
+        "views": 231,
+        "svgs": 0,
+        "paths": 0,
+        "drawnScreens": 0,
+        "decodedMb": 82.5445671081543,
+        "animatedHosts": 73
+      },
+      "air": {
+        "views": 0,
+        "svgs": 0,
+        "paths": 0,
+        "drawnScreens": 0,
+        "decodedMb": 0,
+        "animatedHosts": 0
+      },
+      "cloudShadows": {
+        "views": 0,
+        "svgs": 0,
+        "paths": 0,
+        "drawnScreens": 0,
+        "decodedMb": 0,
+        "animatedHosts": 0
+      },
+      "overlay": {
+        "views": 81,
+        "svgs": 29,
+        "paths": 47,
+        "drawnScreens": 0.01606904613853999,
+        "decodedMb": 0,
+        "animatedHosts": 32
+      }
+    }
+  },
+  "12/night": {
+    "steps": {
+      "content": 3.91,
+      "compose.ground": 0.353,
+      "compose.buildings": 0.374,
+      "compose.shadows": 0.0387,
+      "compose.decor": 0.131,
+      "compose.skirts": 0.108,
+      "compose.order": 2.08,
+      "planWave": 1.17,
+      "budget": 3.51
+    },
+    "layers": {
+      "world": {
+        "views": 0,
+        "svgs": 0,
+        "paths": 0,
+        "drawnScreens": 0,
+        "decodedMb": 122.21685791015625,
+        "animatedHosts": 0
+      },
+      "ground": {
+        "views": 84,
+        "svgs": 8,
+        "paths": 52,
+        "drawnScreens": 1.2723044397463001,
+        "decodedMb": 63.40412902832031,
+        "animatedHosts": 3
+      },
+      "paintedForest": {
+        "views": 0,
+        "svgs": 0,
+        "paths": 0,
+        "drawnScreens": 0,
+        "decodedMb": 0,
+        "animatedHosts": 0
+      },
+      "ambiance": {
+        "views": 0,
+        "svgs": 0,
+        "paths": 0,
+        "drawnScreens": 0,
+        "decodedMb": 0,
+        "animatedHosts": 0
+      },
+      "objects": {
+        "views": 367,
+        "svgs": 0,
+        "paths": 0,
+        "drawnScreens": 0,
+        "decodedMb": 82.5445671081543,
+        "animatedHosts": 89
+      },
+      "air": {
+        "views": 0,
+        "svgs": 0,
+        "paths": 0,
+        "drawnScreens": 0,
+        "decodedMb": 0,
+        "animatedHosts": 0
+      },
+      "cloudShadows": {
+        "views": 0,
+        "svgs": 0,
+        "paths": 0,
+        "drawnScreens": 0,
+        "decodedMb": 0,
+        "animatedHosts": 0
+      },
+      "overlay": {
+        "views": 81,
+        "svgs": 52,
+        "paths": 93,
+        "drawnScreens": 0.03762606640965055,
+        "decodedMb": 0,
+        "animatedHosts": 32
+      }
+    }
+  }
+}

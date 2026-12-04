@@ -58,7 +58,7 @@ suite is red in many places by design. Section 5 is the list.
   sommet, gagné à la sueur de ton front" with a full gold bar at the top rank, colour portrait of the current painting
   (`Portrait.tsx`).
 - **Title**: full block "tier · Niveau N · hero title" with the crest line; while walking (past 1.04 x the opening
-  zoom) a folded one-line title "Rochebrune  Capitale éternelle" over an 80 dp scrim (`WALK_SCRIM`); drawer strip "Ton
+  zoom) a folded one-line title "Rochebrune Capitale éternelle" over an 80 dp scrim (`WALK_SCRIM`); drawer strip "Ton
   village, palier 12".
 - **Camera**: opening frame at `OPENING_FLOOR` 0.69 for 7 to 12 (width-bound), `OPENING_INSET` 12 dp, lifted by
   `layout.json` `zoom.openingLift` (screen dp) as far as no trophy is cut: 30 at 1, then a ramp 8, 14, 25 from 7 to 9
@@ -72,6 +72,7 @@ suite is red in many places by design. Section 5 is the list.
 ## 2. Decisions in force
 
 **Ladders and rank-to-painting map**
+
 - One table: `constants/stageLadders.ts`, read by `constants/buildingStages.ts` (app) and `tools/engine/stages.ts`.
   `TEN_RANK_LADDER` rough 1, solid 3, grand 5, legendary 7, mythic 9 (G8L-77b, owner adopted the 2-4-6-8 map so 10, 11,
   12 differ); `DEED_LADDER` 1/3/4/5 (no legendary; deeds are dragon_lair, heroes_hall, champion_arena);
@@ -81,6 +82,7 @@ suite is red in many places by design. Section 5 is the list.
   G8L-54 `claimedBases`); `app/dev-iso.tsx` clamps the same way.
 
 **Marks (as G8L-93 left them, `src/engine/scene/overlay.ts` `markOf`, `coinFigure`, `coinLook`)**
+
 - Laurel = a completed ladder of any length (3 of 3, 5 of 5, 10 of 10). Plain gold = a ten-rank ladder's last painting
   one short of its top (9 of 10). Everything else iron (`marks/medal-solid.webp`; gold `marks/coin-gold.webp`).
 - Every coin prints the bare rank at `numeralSize`; a short ladder adds one tick per rank on the ring's lower arc,
@@ -101,6 +103,7 @@ suite is red in many places by design. Section 5 is the list.
 - Marks colour rule (laurel on short ladders) is the owner's to confirm (section 7).
 
 **Light model** (knobs listed in `docs/architecture/engine/g8-look/LIGHT-KNOBS.md`; keep that file)
+
 - One light: sun from the upper left, one shadow length `SUN.len` 1.25, soft `FADE` 0.6, `CONTACT` seam under every
   building (`tools/engine/cast-shadows.ts`, `shadows.ts`); day shadows a violet multiply (`DAY_LOOK.shadow.mul`).
 - Day look: `DAY_LOOK` presets `golden` (shipped) and `neutral`, chosen by `BATI_DAY_LOOK` at bake time (anything else
@@ -123,6 +126,7 @@ suite is red in many places by design. Section 5 is the list.
   day alpha at plate edges).
 
 **Land grading and continuity**
+
 - Never repaint a level alone: land changes go through the chain (`tracks/g8l-50/chain50.py`, then each task's
   `landNN.py` over the last) and are measured with `measureNN.py` (G8L-50's measure: outside the intended mask, % of
   the box). Bar: every day pair under 2 %. Night pairs 2-3, 4-5, 8-9 sit over 2 % from lights and the level-gated
@@ -131,6 +135,7 @@ suite is red in many places by design. Section 5 is the list.
   a tile's source instead of touching it (G8L-92 south forest).
 
 **Bake, cache and proof**
+
 - `npm run -s content` caches each stage (`tools/engine/bake-cache.ts`); `BATI_BAKE_FULL=1` ignores the cache,
   `BATI_BAKE_JOBS` (default 6). Rule: incremental equals full, byte for byte. A code constant misses every key.
 - Proof (done at every wave since 18): sha256 of all 2047 files under `content/village/generated`,
@@ -140,17 +145,20 @@ suite is red in many places by design. Section 5 is the list.
 - Heavy commands (full jest, tsc, bakes) through `scripts/iso/team/heavy.sh`, two at a time at most.
 
 **Fixtures**
+
 - `--state hero` (`tools/engine/heroRanks.ts`): a balanced real player at each village level's floor (hero levels 1,
   3, 5, 8, 10, 13, 15, 18, 20, 25, 32, 40), from the golden hero's seeded history; no rank 10 anywhere; village 12
   extrapolated. This is the judging reference; `max` stays the second case, `player` unchanged.
 
 **Copy rules that blocked work**
+
 - No count of reps left: `village-copy-no-chores` rejects it and says never loosen the pattern. Distance is shown as
   the total done against the scale's end. Changing that is an owner decision first.
 - No em dash, `tu`, no new string without its six locales (`locale-style`, `built-locale-keys`,
   `village-copy-forbidden-words`).
 
 **House rules (owner)**
+
 - No crest, emblem or animal on any building or banner (G8L-72 removed G8L-71's hall emblem; G8L-85 swept the
   paintings). The crest lives on the title shield only (`png --crest` mock). Living animals in gags stay (G8L-92 owl
   revert); the dragon on the lair stays.
@@ -166,6 +174,7 @@ suite is red in many places by design. Section 5 is the list.
 ## 3. How to work on it
 
 **Engine CLI** (`npm run -s engine -- <cmd>`)
+
 - `validate`, `agree --json` (app vs png, max 0.033 px is normal; needs the bake committed, `git diff HEAD` overflows
   its buffer; one run failed on "the boxes child exited 1", rerun), `roads` (0 unreachable at 5, 8, 9, 12), `check`,
   `budget --quality all`, `profile --update`, `diff --update`, `film`, `render`.
@@ -190,6 +199,7 @@ night by `scripts/bld/relight.py` (or `mon.py` / `keep68.py night`), hand points
 `scripts/provenance.json` (the bake rewrites generated rows only).
 
 **Pitfalls that cost time**
+
 - `/tmp` is a per-user tmpfs quota shared by every agent: EDQUOT (errno -122, "UNKNOWN: unknown error, write") with
   `df` showing space. Put caches under `~/.cache`.
 - The rtk hook breaks `git` in worktrees: use `/usr/bin/git`. `pkill -f` and `pgrep -f` match themselves.
@@ -208,6 +218,7 @@ night by `scripts/bld/relight.py` (or `mon.py` / `keep68.py night`), hand points
 ## 4. Known defects, by layer
 
 **Land**
+
 - Tournament ground repainted at size and irregular flagstones on 10 to 12 (G8L-94, 2026-11-28, commit 094c84680;
   night only partly looked at). Before: tournament ground soft at one pinch (x1.3 resample at 2 px per dp): needs a repaint at size (`TOUR_BOX`,
   `tracks/g8l-92/land92.py`); a thin yellow-green rim on rails and bales.
@@ -223,6 +234,7 @@ night by `scripts/bld/relight.py` (or `mon.py` / `keep68.py night`), hand points
 - Hamlets small at frame corners; level 3 ghost fields hardly read; heath to farmland at 5 to 6 changes colour at once.
 
 **Buildings**
+
 - Observatory moved to (-6, 4) on 2026-11-28 (owner): the windmill is hidden 5.6 / 5.6 / 5.7 / 9.9 % at 9 to 12
   (was 18 / 18 / 20 / 30); the opening's across inset now shrinks to share what is left at the zoom floor (camera.ts, `mx`), so the dome
   and the watchtower both stand 4.1 dp inside the edges at 7 to 12. The land under its old footprint is plain grass
@@ -243,6 +255,7 @@ night by `scripts/bld/relight.py` (or `mon.py` / `keep68.py night`), hand points
 - Night: armory, archery, tent and dummy low ranks have no light of their own; beacons (`fanal_1`) cast no pool.
 
 **Light**
+
 - Market at night too bright after G8L-88's fourth lamp and `PAINTED_LAMP` (round 10 judges; G8L-91's fix was
   abandoned). Look at `PAINTED_LAMP`, the `lamps` list.
 - Heart yard at levels 5 to 8 flat at night; pale yards at night (a plate lighter than the land, quarry and tent yard,
@@ -254,6 +267,7 @@ night by `scripts/bld/relight.py` (or `mon.py` / `keep68.py night`), hand points
 - Contact shadow tone `isoOmbrePeinte` reads mauve on warm yard earth (shared token, owner of the shadow pass).
 
 **Marks and UI**
+
 - Coins since 2026-11-28/29 (owner, two judging rounds): the laurel only at 10 of 10; every coin shows the bare rank at
   one size; a short ladder's length is a small arc of light ticks under the coin (filled up to the rank, left to
   right), dropped under 16 screen dp of coin (`PLAQUE.ticks.min`); a ready pin keeps `PIN_APART` (14 dp at the floor)
@@ -266,11 +280,13 @@ night by `scripts/bld/relight.py` (or `mon.py` / `keep68.py night`), hand points
   summit bar has no ends; portrait small for wide paintings; reps sentence wraps at 390 dp.
 
 **Copy**
+
 - Fixed village sentence: the crest line ("Un ours veille sur Rochebrune.") is the same at every level.
 - "Niveau 40" (hero) in the title block against "palier 12" (village) in the drawer: two numbers, no owner named.
 - Legendary and mythic show the grand caption (three captions for five paintings). Draft in section 7.
 
 **Camera**
+
 - At 10 and 11 the keep and statue sit on the opening gradient's soft top (lift only 9 to 21 dp; a real fix needs a
   smaller scrim, a lower floor or a smaller town top).
 - Walking at 12: bottom strip of forest under the bridge (the 15 % margin); market and fields are not in the hull.
@@ -282,6 +298,7 @@ the fields the change moves (several rows were already off it); keep a diff file
 full suite through `heavy.sh` on the current LTS, and read `Test Suites:` through `rtk proxy` (rtk hides failed loads).
 
 **A. Overlay and marks (current rule: G8L-93; earlier pins from G8L-53, 57, 61, 64, 70, 74, 81, 87, 90 are all stale)**
+
 - [ ] `engine-scene-overlay`: `markOf` (`of`, laurel on short ladders, gold at 9 of 10), `coinFigure`, `coinLook(gold)`,
   `mark.gold`, `mark.top`, coin counts at every level (one per tappable ranked building, none on keep and monument),
   `clearCoin` near the wall (`paintedAt`, `onWall`, `overlayEntities`' `walls` argument), `plaqueFade` and `walking`
@@ -302,6 +319,7 @@ full suite through `heavy.sh` on the current LTS, and read `Test Suites:` throug
   columns; `png/ttf.ts` (one glyph's outline); `svgPolys` in `png/app-ui.ts`; `buildingPanel` strings follow `fr.json`.
 
 **B. Camera and frame**
+
 - [ ] `engine-camera`: `clampAxis` `share`; opening frames at 10 to 12
   (`openingLift`); "newest" at 7, 9, 10 to 12 (keep from 7, crowned campfire; `landmarks` gone); opening box heights at
   10 to 12; "the opening box is the level's span" fails at 4 to 8 (sails widen the box); floor and heart pins;
@@ -313,6 +331,7 @@ full suite through `heavy.sh` on the current LTS, and read `Test Suites:` throug
   `village-engine-map*`.
 
 **C. Ladders and stages (G8L-77b map)**
+
 - [ ] Pinned on the old map (mythic at 10): `engine-scene-buildings` (armory base 10 mythic), `engine-scene-shadows`
   ([10, "mythic"]), `engine-content-index`, `engine-content-app-typed`, `engine-scene-slots` (fountain's
   `teaser_b9_mythic_site` removed; G8L-71 slot test removed), `iso-building-stages` (f(3, 9), f(9, 10), the tables),
@@ -325,6 +344,7 @@ full suite through `heavy.sh` on the current LTS, and read `Test Suites:` throug
   `scripts/life/p1_ancres.py` keeps a ten-rank table. Fountain water rigs gate on ranks 5, 7, 9 an upgrade never reaches.
 
 **D. Scene content, counts and snapshots**
+
 - [ ] `engine-agree`, `-wave`, `-lights`, `-parts`: entity counts at 6, 7, 9, 10 to 12 (keep, monument crown, decor
   removed by G8L-82, cart gone, lamps parked), actor ids at 12, light counts, `minstrel@10,10`, `runAgree` 209/295.
 - [ ] `engine-scene-parked`: G8L-33's 63 names, G8L-69's six lanterns, G8L-79's six (13,15, 15,11, 7,11, 2,8, 19,15,
@@ -359,6 +379,7 @@ full suite through `heavy.sh` on the current LTS, and read `Test Suites:` throug
 - [ ] `engine-cli-check-map` level 1 `cornersClosed` pin (1, test pins 2); `engine-cli-check` (`check actor smith`).
 
 **E. Walkers and life (older reds, wave 5 to 8: verify which are still red)**
+
 - [ ] `engine-shipped-walkers` pins `walkersPerWave` 0: re-pin to 2/3/4. `helpers/walkingContent` (3, 6, 8) to align.
 - [ ] `engine-schema-trade`: `trade.json` `maxMovers` 8 against rich `walkersPerWave` (now 4). Budget's walker line
   (`engine-scene-budget` "3 walkers pass at standard and fail at lite", `engine-cli-budget`).
@@ -374,6 +395,7 @@ full suite through `heavy.sh` on the current LTS, and read `Test Suites:` throug
 - [ ] `engine-loop-budget` film at 12 took 10.36 s against 10 under load (green alone).
 
 **F. Light, land and bake constants**
+
 - [ ] Tests on `FIRELIGHT` (`pool` pow/reach/focus, `others` 0.2, `beyond.fade`, `bright`, `sat`, `hue`,
   `surface.grass`, `mid`, `fineDp`, `flatten`, `albedo`, `blurDp`, `detail`, `detailCap`; gone: `edgeDp`, `k`,
   `falloff`, `max`, `floor`, `opacity`, `under`), `layFirelight`'s last argument (`Under`), `lightAt` (t in 0 to 1),
@@ -398,6 +420,7 @@ full suite through `heavy.sh` on the current LTS, and read `Test Suites:` throug
 - [ ] `engine-bake-cache`: only `sourcesDigest` is tested.
 
 **G. Baselines, digests, goldens, profile**
+
 - [ ] Every png and still baseline (`docs/architecture/engine/baselines/engine/level-*`) at every level, day and night,
   max, player and hero states; `npm run -s engine -- diff --update`.
 - [ ] Ground-raster, skirt, world, lit, mask, cast-shadow and night digests at every level (land rewritten 1 to 12;
@@ -415,6 +438,7 @@ full suite through `heavy.sh` on the current LTS, and read `Test Suites:` throug
   `rig.water.left` (eye-checked only).
 
 **H. Budgets and costs**
+
 - [ ] `quality.json` budgets: lower to measure plus margin (G8L-33 left them high); `engine-cli-budget`,
   `engine-scene-budget` (rich wave at 12, effect seats at 12 night).
 - [ ] `decodedMb` standard zoom 3 ceiling 310.62 (measure 285.18 at wave 7; phone line 283): re-measure with the
@@ -426,6 +450,7 @@ full suite through `heavy.sh` on the current LTS, and read `Test Suites:` throug
 - [ ] Render audit and profile host counts; lite mounts 87 animated hosts at 12 night.
 
 **I. Copy and locale suites**
+
 - [ ] Locale tests for `monument`, `village.buildings.keep` (six locales), `village.rank_of`, `village.summit`,
   `village.feeds_done`; `village.rank_next` deleted; `village.silhouette_a11y` unused.
 - [ ] `iso-bulle-vue`: labels "Forge, Rank 3 of 10", `iso-bulle-portrait`, cases for `iso-bulle-rang`,
@@ -434,6 +459,7 @@ full suite through `heavy.sh` on the current LTS, and read `Test Suites:` throug
   `repFeeds`, `detailExtra` holds (mock `getExerciseById`).
 
 **J. Provenance and assets**
+
 - [ ] `how` lines not written: G8L-92 (`paint/ground/provenance.json` tags on land and night 4 to 12;
   `scripts/provenance.json` `terrain_20*`, `terrain_21*`, `terrain_22.v8`, the keep's yard). Lines that do not name
   their step: lit rampart pieces (foot), monument night (veil), lit night paintings (plate step).
@@ -454,6 +480,7 @@ full suite through `heavy.sh` on the current LTS, and read `Test Suites:` throug
   at `rounds/g8l-77/derive-hero-ranks.ts.txt`. Decide what stays (section 7).
 
 **K. knip, coverage, shortcuts, tooling debt**
+
 - [ ] `npm run deadcode`: new exports `decodeSource`, `sampleAt`, `calmSource`, `underOf`, `frontEdgeY`, `BEST_MAX`;
   `SceneInput.training.muscle` has no reader; `VillageScene`'s statue tap branch unreachable; `stadeSuivant.ts`.
   Track `.ts.txt` and Python/shell scripts need no ignore once `tracks/` goes.
@@ -472,6 +499,7 @@ full suite through `heavy.sh` on the current LTS, and read `Test Suites:` throug
 **Emulator smoke run, 2026-11-28** (dev build, API 35 `bati-bench` and API 28 `rec-api28`, hero seeded by the `/dev`
 screen at village levels 1 and 12; captures in `~/.cache/bati-engine/emu-smoke/`). No app crash, no red box; pinch,
 tap to sheet and night work. Found:
+
 - **Ground tile seams**: hard straight edges where two baked ground tiles differed in tone, worst at night. Fixed the
   same day (ebdafebcd, a581bea51): `featherEdge` and `calm` blurred each tile's alpha alone, clamped at its border, so
   neighbours disagreed by up to 255/255 on their shared strip; tiles are now feathered over a 16 dp margin and cropped
@@ -484,8 +512,8 @@ tap to sheet and night work. Found:
 - First launch over an old dev database: `healthExport.sync` "no such table: user_preferences" toast before the
   migrations finish. Dev-client reload crash (`App react context shouldn't be created before`) is dev tooling.
 
-
 Nothing below was run; each is a device, full-suite or perf question.
+
 - Full jest suite since wave 7 (only the four copy suites, `village-marks-rule`, `village-walk-clamp` and a few touched
   suites ran); Maestro flows; `scripts/upgrade-check.sh`.
 - Performance on the reference phone: decoded memory against the 283 MB line, 87 animated hosts at lite, per-coin

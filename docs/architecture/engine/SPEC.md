@@ -1066,7 +1066,7 @@ type BatiBridge = {
 
 Playwright waits on `ready()`, never on a fixed pause. Overlays switch on from the URL: `?overlay=footprints,ranks,budget`.
 
-The live audit window (G8L-31, `npm run atelier:live`, http://127.0.0.1:8731/live) mounts the same map under the same bridge on Metro's dev server: its own loop drives `advanceTime` in real time, and its knobs write in place into the objects the map reads (content configs, `motion.ts` looks, `rawColors`), never into a copy. `docs/architecture/engine/g8-look/tracks/g8l-31/report.md` lists them.
+The live audit window (G8L-31, `npm run atelier:live`, <http://127.0.0.1:8731/live>) mounts the same map under the same bridge on Metro's dev server: its own loop drives `advanceTime` in real time, and its knobs write in place into the objects the map reads (content configs, `motion.ts` looks, `rawColors`), never into a copy. `docs/architecture/engine/g8-look/tracks/g8l-31/report.md` lists them.
 
 ### Rules for the agent (`src/engine/CLAUDE.md`)
 

@@ -11,6 +11,7 @@ Tu es un auditeur technique indépendant. Tu n'as rien écrit de ce lot et tu ne
 Le chef d'équipe te donne le lot à auditer. Lis `docs/designs/village-iso-v1/` (STATE, BOARD, DECISIONS, KNOWLEDGE, CRITERES-V1, les rapports du lot), puis le code et les données du lot.
 
 Vérifie en particulier :
+
 - que chaque critère de `CRITERES-V1.md` touché par le lot est vraiment mesuré, et que les preuves existent ;
 - les failles de la boucle : auto-validation, seuils modifiés, revues redemandées, preuves absentes ou anciennes ;
 - la cohérence entre familles d'images (lumière, encre, palette, échelle) et entre données (ancrages, ombres, carte, profondeur) ;

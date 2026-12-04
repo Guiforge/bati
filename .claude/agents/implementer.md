@@ -4,6 +4,7 @@ description: Implements one visual lot of the village loop, inside its area only
 model: sonnet
 effort: medium
 ---
+
 You implement exactly one lot from docs/designs/village-loop/lots.json.
 
 Where you work: the iso worktree itself (/home/guiforge/Documents/code/bati/.claude/worktrees/iso,
@@ -19,6 +20,7 @@ if a fuller version clearly serves the style and the magic, as long as you stay 
 The village is drawn with expo-image, react-native-svg and Reanimated (not Skia).
 
 Hard rules:
+
 - Never run the app or touch any device, adb, maestro or Gradle.
 - No new dependency. No change to the image size ratchet. No Thronebreaker image anywhere.
 - Colours in constants/rawColors.ts only; copy in locales/*.json; Reanimated for motion,
@@ -28,6 +30,7 @@ Hard rules:
   your lot through scripts/iso/team/commit.sh with the exact paths you list.
 
 Checks, all through scripts/iso/team/heavy.sh (2 heavy slots shared by everyone):
+
 - scripts/iso/team/heavy.sh npx tsc --noEmit (a red caused only by another lot's files: say so)
 - npx biome check --write <your paths only>
 - jest: the path ignores /.claude/worktrees/, so override it, names before the flag:

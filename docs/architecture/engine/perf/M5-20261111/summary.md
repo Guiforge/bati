@@ -2,16 +2,18 @@
 
 Raw dumps beside this file. Verdict per target by hand in report.md.
 
-    milestone: M5
-    serial: 0c7eca63
-    model: Fairphone 6
-    android: 16
-    screen: 1116x2484, Physical density: 480
-    app:  versionCode=21303 minSdk=24 targetSdk=36  versionName=2.13.3
-    commit: 7d3cd6e7553986f37b2c0dbbd1730728750ad786
-    clk_tck: 100
-    date: 2026-11-11T13:46:52+01:00
-    map: bati://dev-iso?nu=1&palier=12&ambiance=nuit&quality=rich (village level 12, light nuit, quality rich except the quality-<q> phases)
+```text
+milestone: M5
+serial: 0c7eca63
+model: Fairphone 6
+android: 16
+screen: 1116x2484, Physical density: 480
+app:  versionCode=21303 minSdk=24 targetSdk=36  versionName=2.13.3
+commit: 7d3cd6e7553986f37b2c0dbbd1730728750ad786
+clk_tck: 100
+date: 2026-11-11T13:46:52+01:00
+map: bati://dev-iso?nu=1&palier=12&ambiance=nuit&quality=rich (village level 12, light nuit, quality rich except the quality-<q> phases)
+```
 
 ## Refresh rate, thermal and battery per phase
 
@@ -43,7 +45,7 @@ Raw dumps beside this file. Verdict per target by hand in report.md.
 Median map-ready: 1580 ms (target: G1 baseline, then down); median map-delta: 846 ms (target: <= +150 ms; ready - mount, a stand-in for the Village tab without the map, not comparable to the +304 ms emulator figure).
 Median TotalTime: 1359 ms; median largest opening frame: 524.3 ms.
 
-```
+```text
 [bati-perf] mount 109935549.41978
 [bati-perf] mount 109935549.41978, stack:
 [bati-perf] first commit 109935630.607071

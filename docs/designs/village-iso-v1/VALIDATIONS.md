@@ -4,7 +4,7 @@
 
 Une ligne par décision, datée. Exemples :
 
-```
+```text
 2026-11-02 H0: validé
 2026-11-02 H0: validé, mais le moulin passe au nord du canal
 2026-11-05 FLUX: continuer

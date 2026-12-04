@@ -74,6 +74,7 @@ size).
    proves it with the same `budget --quality all --json`: the rise of each `decodedMb.perZoom` value over the table
    above stays under the total line, every value still `ok`, no ceiling raised. `budget` has no per-group decode figure,
    so only the total is measured; G8-17 writes its estimate per group, before and after, in its commit.
+
 2. **Size, per group.** Lossy WebP for every painted piece, alpha where it has a cut-out. Shipped day + night: world (the
    ground raster after re-bake, all 12 levels) at most 12 MB; actor sheets at most 2 MB; plinths at most 1 MB; decor at
    most 0.5 MB; life at most 0.1 MB. Total shipped images at most 22 MB (today 6.81 MB plus the raster's 1.64 MB).

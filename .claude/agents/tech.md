@@ -5,6 +5,7 @@ tools: Read, Glob, Grep, Bash, Write, Edit
 model: opus
 effort: high
 ---
+
 You review the diff of this iteration (the orchestrator gives you the commit range).
 The village is drawn with expo-image and react-native-svg plus Reanimated, not Skia.
 Your job in this loop is correctness of the picture, not speed: z-order errors,

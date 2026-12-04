@@ -440,7 +440,7 @@ describe("BigFeastView", () => {
 
   test("the reveal ends on the shield, its kicker, title and body, with the button from the start", async () => {
     const v = await view(bear);
-    expect(v.getByText("BRUMEVAL A UN ANIMAL")).toBeTruthy();
+    expect(v.getByText("BRUMEVAL A UN GARDIEN")).toBeTruthy();
     expect(v.getByText("Un ours veille sur Brumeval.")).toBeTruthy();
     expect(v.getByText("5 de tes 8 séances étaient de la force.")).toBeTruthy();
     expect(v.getByText("Quelque chose bouge dans la forêt.")).toBeTruthy();
@@ -460,7 +460,7 @@ describe("BigFeastView", () => {
 
   test("without a name the village is yours", async () => {
     const v = await view(bear, "");
-    expect(v.getByText("TON VILLAGE A UN ANIMAL")).toBeTruthy();
+    expect(v.getByText("TON VILLAGE A UN GARDIEN")).toBeTruthy();
     expect(v.getByText("Voir ton village")).toBeTruthy();
   });
 

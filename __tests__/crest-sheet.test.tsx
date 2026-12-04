@@ -400,16 +400,16 @@ describe("the stage line under the options", () => {
       "Whichever you choose, your guardian keeps its stage: legendary.",
     ],
     de: [
-      "Welches du auch wählst, dein Tier ist jung.",
-      "Welches du auch wählst, dein Tier ist erwachsen.",
-      "Welches du auch wählst, dein Tier ist ehrwürdig.",
-      "Welches du auch wählst, dein Tier ist legendär.",
+      "Welches du auch wählst, dein Schutztier bleibt auf seiner Stufe: jung.",
+      "Welches du auch wählst, dein Schutztier bleibt auf seiner Stufe: erwachsen.",
+      "Welches du auch wählst, dein Schutztier bleibt auf seiner Stufe: ehrwürdig.",
+      "Welches du auch wählst, dein Schutztier bleibt auf seiner Stufe: legendär.",
     ],
     es: [
-      "Elijas el que elijas, tu animal es joven.",
-      "Elijas el que elijas, tu animal es adulto.",
-      "Elijas el que elijas, tu animal es venerable.",
-      "Elijas el que elijas, tu animal es legendario.",
+      "Elijas el que elijas, tu guardián es joven.",
+      "Elijas el que elijas, tu guardián es adulto.",
+      "Elijas el que elijas, tu guardián es venerable.",
+      "Elijas el que elijas, tu guardián es legendario.",
     ],
   } as const;
   // 8 sessions (young), then the thresholds of the sessions' animal: 40, 200, 500.

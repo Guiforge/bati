@@ -1240,7 +1240,7 @@ describe.each([
     expect(getByTestId("village-family-rest")).toBeTruthy();
   });
 
-  it("says when the painting changes next, in hero levels and XP", async () => {
+  it("says when the painting changes next, in levels and XP", async () => {
     mockScene([campfire, forge, farm]);
 
     const { findByTestId } = await renderScene();
@@ -1248,7 +1248,7 @@ describe.each([
 
     expect(tier.getByText("tier 4 of 12")).toBeTruthy();
     expect(
-      tier.getByText("The village changes its look at hero level 10, 2 levels away."),
+      tier.getByText("The village changes its look at your level 10, 2 levels away."),
     ).toBeTruthy();
     // Before the middle of the span it says what is done, with the two ends (no break inside a
     // part; the test's font scale stacks each end over two lines).

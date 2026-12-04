@@ -190,7 +190,9 @@ describe.each([
 
     it("the boar names its two practices", async () => {
       await mount(crestOf({ animal: "boar", quarters: ["strength", "run"] }));
-      expect(await line()).toBe("A boar watches over Brumeval: you mix strength and endurance.");
+      expect(await line()).toBe(
+        "A boar watches over Brumeval, because your sessions mix strength and endurance.",
+      );
     });
 
     it("while loading, nothing is asserted: no sentence, no glow, the name in its place", async () => {
@@ -460,23 +462,28 @@ describe.each([
   });
 
   describe("the reveal day and the boar's line, in every language", () => {
+    // What each language says on the day it is revealed (en and zh use "now" in the two short
+    // variants and "today" in the boar one).
     const TODAY = {
-      fr: "aujourd'hui",
-      en: "now watch",
-      de: "seit heute",
-      es: "desde hoy",
+      fr: /aujourd'hui/,
+      en: /today|now/,
+      de: /heute/,
+      es: /hoy/,
+      ru: /С этого дня/,
+      zh: /今天|现在/,
     } as const;
     const args = { animal: "x", first: "a", second: "b", place: "p" };
-    it.each(["fr", "en", "de", "es"] as const)(
+    it.each(["fr", "en", "de", "es", "ru", "zh"] as const)(
       "%s says today, and the boar names no apposition",
       (lng) => {
         const t = i18n.getFixedT(lng);
         for (const key of ["one_t", "pair_t", "boar_t"])
-          expect(t(`village.crest_line_${key}`, args)).toContain(TODAY[lng]);
-        // A colon, then what the hero does: "tu mêles a et b", not "…, a et b".
+          expect(t(`village.crest_line_${key}`, args)).toMatch(TODAY[lng]);
+        // One clause after the place gives the reason, then both practices: "p, car tes séances
+        // mêlent a et b", never the bare apposition "…, a et b".
         for (const key of ["boar", "boar_t"]) {
           const line = t(`village.crest_line_${key}`, args);
-          expect(line).toMatch(/p[^:]*: [^,]*a [^,]*b/);
+          expect(line).toMatch(/p[^,，:：]*[,:，：] ?[^,，]*a[^,，]*b/);
           expect(line).not.toMatch(/, a /);
         }
       },

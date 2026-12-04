@@ -46,6 +46,7 @@ for (const m of [
   "react-native",
   "tamagui",
   "@/components/common/AppButton",
+  "@/components/common/FlameFlicker",
   "@/components/common/ScreenBackButton",
   "@/components/village/engine/VillageMap",
   "@/hooks/useReducedMotion",

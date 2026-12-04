@@ -247,14 +247,23 @@ describe.each([1, 6, 12])("level %i at the opening zoom", (n) => {
   });
 });
 
-test("the thin buildings the audit named reach 48 dp on all four edges at their opening zoom", () => {
+test("the thin buildings the audit named reach 48 dp on every edge no neighbour paints, at their opening zoom", () => {
   const all = (n: number, id: string) => edgeCases(n).filter((c) => c.at === id && c.want === id);
   // the west edge of the dummy was held by the champion's feet box at day 1 (inhabitant:champion@4,2); since the dummy
   // moved to (3,0) (f421a68e3) nobody stands there on day 1, and all four edges answer
   expect(all(1, "building:training_dummy")).toHaveLength(4);
-  expect(all(6, "building:wizard_tower")).toHaveLength(4);
+  // 2026-12-04: at 6 and 12 the tower's west edge lies on the druid grove's painting, which wins it (the neighbour rule
+  // above), so three edges are the tower's own and the fourth the grove's; measured, not bisected (the grove moved at
+  // e4b252cdb and was repainted since)
+  for (const n of [6, 12]) {
+    const tower = edgeCases(n).filter((c) => c.at === "building:wizard_tower");
+    expect(tower.map((c) => c.want)).toEqual(
+      expect.arrayContaining(["building:druid_grove", "building:wizard_tower"]),
+    );
+    expect(tower.filter((c) => c.want === c.at)).toHaveLength(3);
+    expect(wrong(tower)).toEqual([]);
+  }
   expect(all(6, "building:windmill")).toHaveLength(4);
-  expect(all(12, "building:wizard_tower")).toHaveLength(4);
   expect(all(12, "building:observatory").length).toBeGreaterThanOrEqual(3);
 });
 

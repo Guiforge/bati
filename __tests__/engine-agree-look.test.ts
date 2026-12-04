@@ -221,7 +221,8 @@ describe("png's day look: geometry", () => {
       expect(cut?.layers.ambiance.map((e) => e.pose)).toEqual(
         whole.layers.ambiance.map((e) => e.pose),
       );
-      expect(cut && same(cut)).toEqual([140, 180].map(Math.ceil));
+      // a085f6efc draws the forge at 1.15, not 1.25: 140 x 180 -> ceil(140, 180 x 0.92) = 129 x 166
+      expect(cut && same(cut)).toEqual([140 * 0.92, 180 * 0.92].map(Math.ceil));
     });
 
     test("a single-building scene keeps the veil with the map's pose: no vignette rings the building", () => {

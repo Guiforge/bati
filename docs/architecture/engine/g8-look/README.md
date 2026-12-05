@@ -67,7 +67,7 @@ suite is red in many places by design. Section 5 is the list.
   far than zoomed out. The centre now stays on the island's box at every zoom, the view on the painted rows (`holdView`).
 - **Life**: walkers back (`content/village/map/quality.json` `walkersPerWave` lite 2, standard 3, rich 4, G8L-49);
   level-up ritual (`components/village/useChangeRitual.ts`) glides to each level's new pieces, monument main at 10 to
-  12, keep beats; whole engine map behind `BUILD_LOCAL` (dev and `.perf` only).
+  12, keep beats; whole engine map behind the engine flags (on in every build since 3.0.0, off under jest).
 
 ## 2. Decisions in force
 

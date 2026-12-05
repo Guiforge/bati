@@ -32,7 +32,7 @@ export {
 export type StageRule = "old" | "A" | "B";
 
 // Guillaume chose B (rank of the base building decides an upgrade's last stages). It rides with the
-// engine flag: off in every published build, so the old mapping is what ships until the engine does.
+// engine flag: on in every build, off under jest, where the old mapping stays.
 export const BUILDING_STAGES_RULE: StageRule = BATIMENT_MOTEUR ? "B" : "old";
 
 function lookup(ladder: Ladder, rank: number, fallback: VisualStage): VisualStage {

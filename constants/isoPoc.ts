@@ -1,5 +1,6 @@
 // Whether the iso village demo (app/dev-iso.tsx, bati://dev-iso) may open: in dev, and in the
-// `.perf` release build the team measures on. Never in a published build (F-Droid, GitHub, Play).
+// `.perf` release build the team measures on. Never in a published build (F-Droid, GitHub, Play);
+// the engine flags below are a separate rule.
 //
 // The `.perf` build has no __DEV__ and no environment variable (scripts/iso/team/gradle-perf.sh
 // only passes -PbatiLocalId=.perf, which becomes the application id suffix; see
@@ -25,23 +26,20 @@ function estBuildPerf(): boolean {
 
 export const ISO_POC: boolean = __DEV__ || estBuildPerf();
 
-// A local build: a dev client or a `.perf` release. Jest is __DEV__ too, so the suites keep seeing
-// the shipped values: `process.env.NODE_ENV` is a literal Babel inlines ("test" under jest,
-// "development" in a dev client), not a dynamic env read, and a published build has no __DEV__ and
-// the bare application id.
-const BUILD_LOCAL: boolean = (__DEV__ && process.env.NODE_ENV !== "test") || estBuildPerf();
+// The engine flags are on in every build, published ones included (release 3.0.0), and off under
+// jest so the suites keep seeing the pre-engine values. `process.env.NODE_ENV` is a literal Babel
+// inlines ("test" under jest), not a dynamic env read.
+const ENGINE_ON: boolean = process.env.NODE_ENV !== "test";
 
 // Whether the village tab draws the iso map (components/village/iso/IsoVillage.tsx) in place of the
-// painted scene. On in local builds (dev, `.perf`), off in every published build (F-Droid, GitHub,
-// Play) and under jest.
-// shortcut: a source rule, no setting or remote switch; a published build stays off until the lot 3
-// gate decides how it ships, then this becomes `true`.
-export const INTEGRATION: boolean = BUILD_LOCAL;
+// painted scene. On in every build, published ones included (3.0.0), off under jest.
+// shortcut: a source rule, no setting or remote switch; ship a kill switch only if a field bug needs one.
+export const INTEGRATION: boolean = ENGINE_ON;
 
-// The buildings engine (components/village/buildingState.ts): on in local builds, off in every
-// published one and under jest. It also carries the two things that ride with it, the upgrade rule B
+// The buildings engine (components/village/buildingState.ts): on in every build, off under
+// jest. It also carries the two things that ride with it, the upgrade rule B
 // (constants/buildingStages.ts) and the pending marker on every rank (montee.ts).
-export const BATIMENT_MOTEUR: boolean = BUILD_LOCAL;
+export const BATIMENT_MOTEUR: boolean = ENGINE_ON;
 
 // The Contre-jour upgrade moment (components/village/iso/moment.ts, IsoCroissance.tsx): off in every
 // build, because of its known bugs (docs/designs/village/life/summary-1.md). Off, an upgrade is the
@@ -51,9 +49,9 @@ export const MOMENT_CONTRE_JOUR: boolean = process.env.NODE_ENV === "test";
 
 // The change ritual (G8L-24, src/engine/behaviour/ritual.ts): a building that ranks up and a village that
 // levels up are played on the first opening of the Village tab after the change, under scaffold, dust and a
-// warm reveal. It turns the moment on in local builds only, off in every published build and under jest.
-// shortcut: a source rule like INTEGRATION; flip to `true` once Guillaume has judged it on a phone.
-export const RITUEL: boolean = BUILD_LOCAL;
+// warm reveal. On in every build, off under jest.
+// shortcut: a source rule like INTEGRATION; Guillaume judged it on a phone.
+export const RITUEL: boolean = ENGINE_ON;
 
 // How the iso map lives (PROMPT-EQUIPE-V1.md §6). `continu` (Guillaume, 01/11): the one clock runs
 // while the screen has the focus and stops 60 s after the last touch, with reduced motion, under a
@@ -68,44 +66,43 @@ export const DUREE_VIE_MS = 60000;
 export const COUCHES_ALENTOURS = ["sol", "foret", "decor"] as const;
 export type Alentours = Readonly<Record<(typeof COUCHES_ALENTOURS)[number], boolean>>;
 
-// Read in release too, like INTEGRATION, and all off until each layer is judged: `sol` the painted
+// Read in release too, like INTEGRATION, all on (judged on device): `sol` the painted
 // terrain under the vector paths and fields, `foret` the painted masses in groups round the island
 // (in place of the vector forest tiles and the lisiere's round trees), `decor` the painted props and
 // stories. No screen-fixed foreground plane: it is gone for good (loupe BC, G03).
 // app/dev-iso.tsx turns them on for a capture with `?peint=sol,foret,decor` (or `?peint=tout`).
-// shortcut: source rule, like INTEGRATION: all on in local builds, all off in a published one until
-// Guillaume has judged each layer; then flip that layer's value to `true` here.
+// shortcut: source rule, like INTEGRATION: all on in every build, off under jest.
 export const ALENTOURS: Alentours = {
-  sol: BUILD_LOCAL,
-  foret: BUILD_LOCAL,
-  decor: BUILD_LOCAL,
+  sol: ENGINE_ON,
+  foret: ENGINE_ON,
+  decor: ENGINE_ON,
 };
 
 // The painted buildings of the buildings track (docs/designs/village-buildings), each behind its
-// own flag: its paintings, its stages, teasers, gag and anchors go through the engine. Local builds
-// only, like INTEGRATION; off in every published build and under jest, so Bati looks as before.
+// own flag: its paintings, its stages, teasers, gag and anchors go through the engine. On in every
+// build like INTEGRATION; off under jest, so the suites see Bati as before.
 // shortcut: source rule, one line per building the integration script (scripts/bld/integrate.py)
-// has wired; a building is flipped to `true` here when Guillaume has judged it.
+// has wired; a building judged on device is on.
 export const BLD_PEINTS: Readonly<Record<string, boolean>> = {
-  fountain: BUILD_LOCAL,
-  well: BUILD_LOCAL,
-  farm: BUILD_LOCAL,
-  druid_grove: BUILD_LOCAL,
-  tent: BUILD_LOCAL,
-  windmill: BUILD_LOCAL,
-  champion_arena: BUILD_LOCAL,
-  heroes_hall: BUILD_LOCAL,
-  dragon_lair: BUILD_LOCAL,
-  castle_wall: BUILD_LOCAL,
-  quarry: BUILD_LOCAL,
-  barn: BUILD_LOCAL,
-  armory: BUILD_LOCAL,
-  forge: BUILD_LOCAL,
-  watchtower: BUILD_LOCAL,
-  archery_range: BUILD_LOCAL,
-  high_road: BUILD_LOCAL,
-  wizard_tower: BUILD_LOCAL,
-  training_dummy: BUILD_LOCAL,
-  observatory: BUILD_LOCAL,
-  campfire: BUILD_LOCAL,
+  fountain: ENGINE_ON,
+  well: ENGINE_ON,
+  farm: ENGINE_ON,
+  druid_grove: ENGINE_ON,
+  tent: ENGINE_ON,
+  windmill: ENGINE_ON,
+  champion_arena: ENGINE_ON,
+  heroes_hall: ENGINE_ON,
+  dragon_lair: ENGINE_ON,
+  castle_wall: ENGINE_ON,
+  quarry: ENGINE_ON,
+  barn: ENGINE_ON,
+  armory: ENGINE_ON,
+  forge: ENGINE_ON,
+  watchtower: ENGINE_ON,
+  archery_range: ENGINE_ON,
+  high_road: ENGINE_ON,
+  wizard_tower: ENGINE_ON,
+  training_dummy: ENGINE_ON,
+  observatory: ENGINE_ON,
+  campfire: ENGINE_ON,
 };

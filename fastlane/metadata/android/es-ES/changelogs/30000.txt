@@ -1,5 +1,6 @@
+- Tu aldea es un mapa vivo: toca un edificio y mira qué lo hace crecer.
 - Tu llama queda en brasas en lugar de apagarse, y su cuenta sigue escrita, en el Diario y en el widget.
-- Un jefe cede y se va, y tu victoria dice que fue tu sesión la que lo hizo ceder.
+- Un jefe cede y se va, y tu victoria dice que fue tu sesión.
 - Dos jefes cambian de nombre (Escama de Fuego, el Barón de Hierro), y cada revancha tiene un título nuevo.
 - Tu animal pasa a ser tu guardián.
 - Los títulos de nivel y dos títulos de logro cambian de nombre. Tu nivel, tus logros y tu llama no se mueven.

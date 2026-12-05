@@ -1,5 +1,6 @@
-- Deine Flamme glimmt weiter, statt zu verschwinden, und ihr Zähler bleibt stehen, im Tagebuch wie im Widget.
-- Ein Boss gibt nach und zieht weiter, und dein Sieg sagt, dass deine Einheit ihn dazu gebracht hat.
-- Zwei Bosse heißen jetzt anders (Feuerschuppe, der Eisenbaron), und jede Revanche hat einen neuen Titel.
+- Dein Dorf wird zur lebendigen Karte: Tippe auf ein Gebäude, sieh, was es wachsen lässt.
+- Deine Flamme glimmt weiter, statt zu verschwinden, und ihr Zähler bleibt, in Tagebuch und Widget.
+- Ein Boss gibt nach und geht, und dein Sieg sagt, dass deine Einheit es war.
+- Zwei Bosse heißen anders (Feuerschuppe, der Eisenbaron), jede Revanche hat einen neuen Titel.
 - Dein Tier wird dein Schutztier.
-- Die Stufentitel und zwei Erfolgstitel haben neue Namen. Deine Stufe, deine Erfolge und deine Flamme bleiben, wie sie sind.
+- Stufentitel und zwei Erfolgstitel heißen anders. Stufe, Erfolge und Flamme bleiben, wie sie sind.

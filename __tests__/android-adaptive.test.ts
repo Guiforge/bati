@@ -54,6 +54,21 @@ describe("android adaptive layout", () => {
     }
   });
 
+  // plugins/withAndroidOptionalFeatures.js: Play infers these as required (portrait lock, location
+  // permissions) and hides the app from Chromebooks, landscape tablets and GPS-less devices.
+  test.each([
+    "android.hardware.screen.portrait",
+    "android.hardware.location",
+    "android.hardware.location.gps",
+  ])("%s is declared optional", (name) => {
+    const manifest = read("android", "app", "src", "main", "AndroidManifest.xml");
+    expect(manifest).toMatch(
+      new RegExp(
+        `<uses-feature android:name="${name.replaceAll(".", "\\.")}" android:required="false"/>`,
+      ),
+    );
+  });
+
   test("the activity accepts being resized", () => {
     const manifest = read("android", "app", "src", "main", "AndroidManifest.xml");
     // From Android 16 both of these are ignored on large screens anyway, so declaring one buys

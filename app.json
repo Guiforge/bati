@@ -122,6 +122,7 @@
       "./plugins/withAndroidKeepRules",
       "./plugins/withAndroidTrimPermissions",
       "./plugins/withAndroidMailtoQuery",
+      "./plugins/withAndroidOptionalFeatures",
       "./plugins/withAndroidFileIntentScheme",
       "./plugins/withAndroidStaleFileIntent",
       "./plugins/withAndroidReproducibleNative",

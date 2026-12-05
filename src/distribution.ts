@@ -37,5 +37,8 @@ export const DISTRIBUTION = parse(process.env.EXPO_PUBLIC_DISTRIBUTION ?? "githu
  */
 export const UPDATE_CHECK_OFFERED = DISTRIBUTION === "github";
 
+/** The GitHub releases page lists APKs: same policy risk as the update card, so Play does not link it. */
+export const RELEASES_PAGE_OFFERED = DISTRIBUTION !== "play";
+
 /** The free Play build keeps one fixed daylight on the village map (VI-15); the other channels follow the hour. */
 export const JOUR_SEUL = DISTRIBUTION === "play";

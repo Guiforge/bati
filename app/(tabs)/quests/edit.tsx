@@ -414,12 +414,10 @@ export function QuestEditor({ returnOnSave = false }: { returnOnSave?: boolean }
     // it runs on both paths.
     const persist = async () => {
       if (questId == null) {
-        const allowed = await listQuestTemplates()
-          .then((rows) => canCreate("quests", rows.filter(isUserQuest).length))
-          .catch((error: unknown) => {
-            reportError("quests.editor.limit", error);
-            return true;
-          });
+        const allowed = await canCreate(
+          "quests",
+          async () => (await listQuestTemplates()).filter(isUserQuest).length,
+        );
         if (!allowed) {
           // shortcut: nothing visible yet, the "full forge" screen opens here once a limit is set
           // (LIMITS in src/plus.ts). Editing an existing quest and import are never gated.

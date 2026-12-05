@@ -76,7 +76,20 @@ export function usePlus(): boolean {
   return plus;
 }
 
-/** Whether one more exercise or quest may be written by hand. Import, restore and sync never ask. */
-export async function canCreate(kind: keyof typeof LIMITS, currentCount: number): Promise<boolean> {
-  return currentCount < LIMITS[kind] || (await can("forge"));
+/**
+ * Whether one more exercise or quest may be written by hand. Import, restore and sync never ask.
+ * The count is read only when a limit is set, and a count that cannot be read lets it through.
+ */
+export async function canCreate(
+  kind: keyof typeof LIMITS,
+  count: () => Promise<number>,
+): Promise<boolean> {
+  if (LIMITS[kind] === Number.POSITIVE_INFINITY) return true;
+  const current = await Promise.resolve()
+    .then(count)
+    .catch((error: unknown) => {
+      reportError(`plus.limit.${kind}`, error);
+      return 0;
+    });
+  return current < LIMITS[kind] || (await can("forge"));
 }

@@ -152,14 +152,12 @@ export default function ExerciseEditor() {
       name: trimmedName,
       description: description.trim(),
     };
-    // Only a new exercise counts, and a count that cannot be read lets it through.
+    // Only a new exercise counts.
     if (editingId === null) {
-      const allowed = await listExercises()
-        .then((rows) => canCreate("exercises", rows.filter(isUserExercise).length))
-        .catch((error: unknown) => {
-          reportError("exercises.editor.limit", error);
-          return true;
-        });
+      const allowed = await canCreate(
+        "exercises",
+        async () => (await listExercises()).filter(isUserExercise).length,
+      );
       if (!allowed) {
         // shortcut: nothing visible yet, the "full forge" screen opens here once a limit is set
         // (LIMITS in src/plus.ts); a hero over it is stopped silently until then.

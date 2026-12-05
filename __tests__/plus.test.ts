@@ -102,8 +102,15 @@ describe("canCreate", () => {
   test("true at any count while no limit is set, whatever the entitlement", async () => {
     const { canCreate } = load({ channel: "play", onSale: true, native: native([]) });
     for (const count of [0, 5, 10_000]) {
-      expect(await canCreate("exercises", count)).toBe(true);
-      expect(await canCreate("quests", count)).toBe(true);
+      expect(await canCreate("exercises", async () => count)).toBe(true);
+      expect(await canCreate("quests", async () => count)).toBe(true);
     }
+  });
+
+  test("reads no count while no limit is set", async () => {
+    const { canCreate } = load({ channel: "play", onSale: true, native: native([]) });
+    const count = jest.fn(async () => 0);
+    await canCreate("quests", count);
+    expect(count).not.toHaveBeenCalled();
   });
 });

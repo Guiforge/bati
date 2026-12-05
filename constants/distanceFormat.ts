@@ -13,13 +13,19 @@ import { RULES } from "@/src/gps/track";
  * persist as a number.
  *
  * The unit words are the same in every language Bati speaks (m, km, ft, mi, and a pace written
- * `/km`). The decimal separator is not: French, German and Spanish write "13,20 km", and a walker
+ * `/km`) except Russian, which writes its metric symbols in Cyrillic (`METRIC`). The decimal
+ * separator differs more: French, German and Spanish write "13,20 km", and a walker
  * reading "13.20" on her own distance read the whole screen as translated. `language` is required
  * so no screen can forget it.
  */
 const M_PER_MILE = 1609.344;
 const M_PER_FOOT = 0.3048;
 const FEET_PER_MILE = 5280;
+
+/** Metric symbols by language: Russian reads "км", and a Latin "km" there looked untranslated. */
+const METRIC = { m: "m", km: "km", kmh: "km/h" };
+const METRIC_RU = { m: "м", km: "км", kmh: "км/ч" };
+const metric = (language: string) => (language.startsWith("ru") ? METRIC_RU : METRIC);
 
 /** The metres in one unit a hero types a distance in: km, or miles. */
 export const METRES_PER_TYPED_UNIT: Record<DistanceUnit, number> = {
@@ -49,16 +55,19 @@ export function formatDistance(metres: number, unit: DistanceUnit, language: str
     return feet < FEET_PER_MILE ? `${feet} ft` : `${twoPlaces(whole / M_PER_MILE)} mi`;
   }
 
-  return whole < 1000 ? `${whole} m` : `${twoPlaces(whole / 1000)} km`;
+  const { m, km } = metric(language);
+  return whole < 1000 ? `${whole} ${m}` : `${twoPlaces(whole / 1000)} ${km}`;
 }
 
 /**
  * A height climbed, in whole metres or feet and never in the road's larger unit: a 1200 m day in
  * the hills printed "1.20 km" reads as how far it was.
  */
-export function formatElevation(metres: number, unit: DistanceUnit): string {
+export function formatElevation(metres: number, unit: DistanceUnit, language: string): string {
   if (!Number.isFinite(metres) || metres < 0) return "...";
-  return unit === "imperial" ? `${Math.round(metres / M_PER_FOOT)} ft` : `${Math.round(metres)} m`;
+  return unit === "imperial"
+    ? `${Math.round(metres / M_PER_FOOT)} ft`
+    : `${Math.round(metres)} ${metric(language).m}`;
 }
 
 /**
@@ -72,7 +81,12 @@ export function formatElevation(metres: number, unit: DistanceUnit): string {
  * on a panel that read "0 m" one line above. The two lines now agree on what going somewhere is,
  * because they read the same rule.
  */
-export function formatPace(metres: number, movingMs: number, unit: DistanceUnit): string {
+export function formatPace(
+  metres: number,
+  movingMs: number,
+  unit: DistanceUnit,
+  language: string,
+): string {
   if (
     !Number.isFinite(metres) ||
     !Number.isFinite(movingMs) ||
@@ -84,7 +98,7 @@ export function formatPace(metres: number, movingMs: number, unit: DistanceUnit)
 
   const perUnitM = unit === "imperial" ? M_PER_MILE : 1000;
   const total = Math.round((movingMs / 1000) * (perUnitM / metres));
-  const suffix = unit === "imperial" ? "/mi" : "/km";
+  const suffix = unit === "imperial" ? "/mi" : `/${metric(language).km}`;
   return `${Math.floor(total / 60)}:${String(total % 60).padStart(2, "0")} ${suffix}`;
 }
 
@@ -104,7 +118,7 @@ function formatSpeed(metres: number, movingMs: number, unit: DistanceUnit, langu
     minimumFractionDigits: 1,
     maximumFractionDigits: 1,
   }).format(perHour);
-  return `${value} ${unit === "imperial" ? "mph" : "km/h"}`;
+  return `${value} ${unit === "imperial" ? "mph" : metric(language).kmh}`;
 }
 
 /**
@@ -124,7 +138,7 @@ export function formatRate(
 ): string {
   return kind === "speed"
     ? formatSpeed(metres, movingMs, unit, language)
-    : formatPace(metres, movingMs, unit);
+    : formatPace(metres, movingMs, unit, language);
 }
 
 /**

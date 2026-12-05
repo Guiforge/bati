@@ -1,0 +1,2 @@
+- Les tuiles des actions rapides ne coupent plus le nom de l'activité.
+- En russe, les distances et les allures s'écrivent en км et м.

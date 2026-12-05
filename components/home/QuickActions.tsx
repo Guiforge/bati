@@ -460,6 +460,8 @@ export function QuickActions() {
                     fontWeight="700"
                     color="text"
                     numberOfLines={1}
+                    // Shrunk rather than cut: on a 94 dp tile the Spanish "Caminar" read "Cami…".
+                    adjustsFontSizeToFit
                   >
                     {t(`home.kind_${kind}`)}
                   </AppText>

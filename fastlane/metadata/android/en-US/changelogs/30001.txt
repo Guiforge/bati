@@ -1,0 +1,2 @@
+- The quick action tiles no longer cut the activity name.
+- In Russian, distances and paces now read км and м.

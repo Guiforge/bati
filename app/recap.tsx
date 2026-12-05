@@ -313,7 +313,7 @@ function Figures({
           <Figure
             testID="recap-climb"
             label={t("session.expedition_climb")}
-            value={formatElevation(ascentM, unit)}
+            value={formatElevation(ascentM, unit, language)}
           />
         </XStack>
       )}

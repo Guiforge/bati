@@ -1,0 +1,2 @@
+- Las fichas de acciones rápidas ya no cortan el nombre de la actividad.
+- En ruso, distancias y ritmos se escriben en км y м.

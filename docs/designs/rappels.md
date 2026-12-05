@@ -59,7 +59,7 @@ Les 5 points ouverts de la v2 sont tranchés sur la reco. Chacun reste réversib
 | Nom | section **« Rappel »**, pastilles **« Tes jours »** (en « Your days », de « Deine Tage », es « Tus días ») | « Jours de quête » se confond avec une quête (= une séance) et « quête du jour » (bonus d'XP) |
 | Une promenade GPS coupe le rappel ? | **non**, filtre `isWorkout` | la demande dit « work out ». `countsAsSession` reste pour la flamme |
 | Pause | **dès la v1 de la fonction** | c'est ce qui évite de tout couper et d'oublier de rallumer |
-| Lien sur le Home | **après la 1re séance enregistrée** | celui qui veut un rappel ne pense pas à fouiller les Réglages |
+| Lien sur le Home | **après la 2e séance enregistrée** | celui qui veut un rappel ne pense pas à fouiller les Réglages |
 | Actions sur la notif | **« Dans 1 h » + « Pause 7 jours »** | voir la section dédiée |
 
 **⚠️ Décision de la roadmap renversée.** La roadmap §4.2 dit « Decided: the days say when, the quota says whether ». On la renverse exprès :
@@ -246,7 +246,7 @@ Dernier rappel : mardi à 20:04
 
 1. **Réglages**, toujours.
 2. **Au serment hebdo**, une ligne.
-3. **Sur le Home, après la 1re séance enregistrée**, une seule fois : un **lien texte** sous la scène (famille `UpdateCard` / `WhatsNewCard` : un lien, une croix), jamais un bouton plein à côté de Commencer. Pas si tes jours sont déjà réglés.
+3. **Sur le Home, après la 2e séance enregistrée**, une seule fois : un **lien texte** sous la scène (famille `UpdateCard` / `WhatsNewCard` : un lien, une croix), jamais un bouton plein à côté de Commencer. Pas si tes jours sont déjà réglés.
 
 **Un seul avis sur le Home à la fois** : `NoticeSlot` donne la place au premier de `NOTICE_ORDER` (`components/home/noticeOrder.ts`) ; le rappel est l'avant-dernier, devant la vérification du mot de passe. Jamais dans l'onboarding, jamais pendant une séance, jamais sur l'écran de victoire.
 

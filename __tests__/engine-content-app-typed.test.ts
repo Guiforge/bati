@@ -191,17 +191,20 @@ describe("a stage that becomes judged production is drawn on index.app", () => {
       draw(c, input, "app")
         .layers.objects.find((e) => e.id === "building:forge")
         ?.slot.find((p) => p.part === "body")?.visual;
-    const cloned: BuildingContent = JSON.parse(JSON.stringify(forge));
-    const clone: Content = {
-      ...node,
-      buildingOf: (id: string) => (id === "forge" ? cloned : node.buildingOf(id)),
+    // forge as content, with its reached stage judged and production or not
+    const withStage = (production: boolean): Content => {
+      const cloned: BuildingContent = JSON.parse(JSON.stringify(forge));
+      const stage = cloned.stages[reached.stage];
+      assert(stage);
+      stage.status = "judged";
+      stage.production = production;
+      return {
+        ...node,
+        buildingOf: (id: string) => (id === "forge" ? cloned : node.buildingOf(id)),
+      };
     };
-    const stage = cloned.stages[reached.stage];
-    assert(stage);
-    stage.status = "judged";
-    stage.production = true;
-    expect(bodyOf(node)).toBeUndefined();
-    expect(bodyOf(clone)).toBe(reached.art.visual);
+    expect(bodyOf(withStage(false))).toBeUndefined();
+    expect(bodyOf(withStage(true))).toBe(reached.art.visual);
   });
 });
 

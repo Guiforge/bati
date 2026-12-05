@@ -97,7 +97,11 @@ test("writes the node index, the config and the cast first, then every module fa
   expect(mockLog[0]).toBe("relight");
   const exec = mockLog.findIndex((l) => l.startsWith("exec"));
   expect(mockLog[exec]).toMatch(/bake-ground-main\.ts$/);
-  expect(mockLog.at(-1)).toBe("lap bake child");
+  // the loading previews draw the baked map, so their child starts last
+  expect(mockLog.slice(-2)).toEqual([
+    "lap bake child",
+    expect.stringMatching(/^exec .*bake-preview-main\.ts$/),
+  ]);
   // the modules are all written before the child that imports them starts
   expect(mockLog.slice(exec).some((l) => l.startsWith("write"))).toBe(false);
 });

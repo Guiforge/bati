@@ -34,6 +34,7 @@ import { dayOf } from "@/db/reminders";
 import { type MuscleCode, muscleCodes } from "@/db/schema";
 import { replanRemindersNow } from "@/src/reminders";
 import { reportError } from "@/src/reportError";
+import { requestWidgetsUpdate } from "@/src/widget";
 import { useSettingsStore } from "@/stores/settings";
 
 const ZONE_WEEKS = Array.from({ length: ZONE_MAX_WEEKS }, (_, i) => i + 1);
@@ -83,6 +84,8 @@ export default function PauseScreen() {
     if (busy) return;
     setBusy(true);
     action()
+      // The flame widget skips paused days: redraw it now, not at the OS's next tick.
+      .then(() => requestWidgetsUpdate().catch((e) => reportError("widget.update", e)))
       .then(() => replanRemindersNow())
       .then(() => load())
       .catch((error) => reportError(context, error))

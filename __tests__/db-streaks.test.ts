@@ -1,7 +1,9 @@
 import assert from "node:assert/strict";
 import { sql } from "drizzle-orm";
 import { FLAME_DORMANT_DAYS, FLAME_PIVOT } from "../constants/flame";
+import { PAUSE_KEY } from "../constants/pause";
 import { DEFAULT_WEEKLY_QUOTA, WEEKLY_TARGETS } from "../constants/weeklyTargets";
+import { dayKey } from "../db/dates";
 import * as schema from "../db/schema";
 import { GOLDEN_NOW } from "./helpers/goldenHero";
 import { clientMock, createTestDb } from "./helpers/testDb";
@@ -198,6 +200,24 @@ describe("db/streaks", () => {
     swearWeekly(4);
 
     expect(await streaks().getWeeklyProgress()).toEqual({ done: 3, quota: 4 });
+  });
+
+  test("weekly progress skips paused days the way the flame does: the window reaches one day further back", async () => {
+    // Sessions 1, 3, 5 and 7 days ago; a pause covers the day between 1 and 3. The week is seven
+    // days that are not paused, so the session of 7 days ago is inside it.
+    for (const daysAgo of [1, 3, 5, 7]) await addSessionOnDate(daysAgo);
+    swearWeekly(4);
+    const day = (daysAgo: number) => {
+      const d = new Date();
+      d.setDate(d.getDate() - daysAgo);
+      return dayKey(d);
+    };
+    t.db
+      .insert(userPreferences)
+      .values({ key: PAUSE_KEY, value: JSON.stringify([{ from: day(2), until: day(1) }]) })
+      .run();
+
+    expect(await streaks().getWeeklyProgress()).toEqual({ done: 4, quota: 4 });
   });
 
   test("no weekly target the oath offers sits under the quota the crest measures its flame at", () => {

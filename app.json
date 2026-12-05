@@ -79,6 +79,10 @@
       [
         "react-native-android-widget",
         {
+          "fonts": [
+            "./node_modules/@expo-google-fonts/noto-sans/400Regular/NotoSans_400Regular.ttf",
+            "./node_modules/@expo-google-fonts/noto-sans/700Bold/NotoSans_700Bold.ttf"
+          ],
           "widgets": [
             {
               "name": "Flame",

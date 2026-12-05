@@ -4,10 +4,12 @@ import { Platform } from "react-native";
 import {
   FlexWidget,
   requestWidgetUpdate,
+  SvgWidget,
   TextWidget,
   type WidgetTaskHandlerProps,
 } from "react-native-android-widget";
 import { rawColors } from "@/constants/rawColors";
+import { dayKey } from "@/db/dates";
 import { ensureMigrations } from "@/db/migrate";
 import { preferences } from "@/db/preferences";
 import {
@@ -28,15 +30,29 @@ import {
 } from "@/src/i18n/deviceLanguage";
 import { type PluralCategory, pluralCategory } from "@/src/i18n/pluralRules";
 import { reportError } from "./reportError";
+import { flameGlyph, swordsGlyph } from "./widgetGlyphs";
 
 // These used to be literals, because importing tamagui.config into a headless task drags in
 // font loading and platform branches. constants/rawColors.ts is a plain object with type-only
 // imports, so it costs nothing at runtime and the widget shares the app's palette for real.
-const FLAME_COLOR = rawColors.resourceFire;
 const GOLD_COLOR = rawColors.resourceGold;
+const GOLD_TRACK_COLOR = rawColors.gold800;
 const DIM_COLOR = rawColors.muted;
 const TEXT_COLOR = rawColors.text;
 const SUBTLE_COLOR = rawColors.textSecondary;
+// One warm light on ink: the braise is the action (a lit flame), gold is what was earned.
+const BRAISE_COLOR = rawColors.primaryText;
+const EMBER_COLOR = rawColors.isoFlamme;
+const EMBER_HEART_COLOR = rawColors.isoFlammeCoeur;
+
+// The file names the plugin copies from @expo-google-fonts/noto-sans (app.json, `fonts`), minus
+// the extension: the library finds the asset by that prefix. The app's body face, never the
+// serif: the widget has no title and no figure in Alegreya (DESIGN.md, type rules).
+const FONT_REGULAR = "NotoSans_400Regular";
+const FONT_BOLD = "NotoSans_700Bold";
+
+/** From this local hour, a flame not yet fed today burns lower: no text, nothing to read. */
+const EVENING_HOUR = 20;
 
 // Same frame the app draws around its screens: a surface fading into the void, held by the
 // hairline border — not a flat dark slab.
@@ -68,10 +84,17 @@ function scaleFor(size: CellSize): number {
 }
 
 const titleStyle = (k: number) =>
-  ({ fontSize: 11 * k, letterSpacing: 2, color: SUBTLE_COLOR }) as const;
-const unitStyle = (k: number) => ({ fontSize: 11 * k, color: SUBTLE_COLOR }) as const;
-const numberStyle = (k: number) =>
-  ({ fontSize: 26 * k, fontWeight: "700", color: TEXT_COLOR, marginTop: 2 * k }) as const;
+  ({
+    fontSize: 11 * k,
+    letterSpacing: 2,
+    fontFamily: FONT_BOLD,
+    color: SUBTLE_COLOR,
+  }) as const;
+const unitStyle = (k: number) =>
+  ({ fontSize: 11 * k, fontFamily: FONT_REGULAR, color: SUBTLE_COLOR }) as const;
+const numberStyle = (k: number, color: `#${string}` = TEXT_COLOR) =>
+  ({ fontSize: 26 * k, fontFamily: FONT_BOLD, color }) as const;
+const glyphSize = (k: number) => 22 * k;
 
 // ponytail: two labels per widget, hardcoded next to their one consumer instead of wired
 // through i18next (whose init drags the whole app's locale files into the headless task).
@@ -83,6 +106,9 @@ type Unit = { one: string; other: string } & Partial<Record<PluralCategory, stri
 // each word is short enough for a 110 dp cell.
 type WidgetStrings = {
   flame: string;
+  /** The widget's name for a screen reader: the label above, in a case it will not spell out. */
+  flameName: string;
+  weekName: string;
   days: Unit;
   dormant: string;
   /** Under the total of lit days, shown only when nothing is lit or banked. */
@@ -93,6 +119,8 @@ type WidgetStrings = {
 const STRINGS: Localized<WidgetStrings> = {
   fr: {
     flame: "FLAMME",
+    flameName: "Flamme",
+    weekName: "Semaine",
     days: { one: "jour", other: "jours" },
     dormant: "couve",
     total: { one: "jour en tout", other: "jours en tout" },
@@ -101,6 +129,8 @@ const STRINGS: Localized<WidgetStrings> = {
   },
   en: {
     flame: "FLAME",
+    flameName: "Flame",
+    weekName: "Week",
     days: { one: "day", other: "days" },
     dormant: "banked",
     total: { one: "day in all", other: "days in all" },
@@ -109,6 +139,8 @@ const STRINGS: Localized<WidgetStrings> = {
   },
   de: {
     flame: "FLAMME",
+    flameName: "Flamme",
+    weekName: "Woche",
     days: { one: "Tag", other: "Tage" },
     dormant: "glimmt",
     total: { one: "Tag gesamt", other: "Tage gesamt" },
@@ -117,6 +149,8 @@ const STRINGS: Localized<WidgetStrings> = {
   },
   es: {
     flame: "LLAMA",
+    flameName: "Llama",
+    weekName: "Semana",
     days: { one: "día", other: "días" },
     dormant: "en brasas",
     total: { one: "día en total", other: "días en total" },
@@ -125,6 +159,8 @@ const STRINGS: Localized<WidgetStrings> = {
   },
   ru: {
     flame: "ПЛАМЯ",
+    flameName: "Пламя",
+    weekName: "Неделя",
     days: { one: "день", few: "дня", many: "дней", other: "дней" },
     dormant: "тлеет",
     total: { one: "день всего", few: "дня всего", many: "дней всего", other: "дня всего" },
@@ -133,6 +169,8 @@ const STRINGS: Localized<WidgetStrings> = {
   },
   zh: {
     flame: "火焰",
+    flameName: "火焰",
+    weekName: "本周",
     dormant: "余烬",
     days: { one: "天", other: "天" },
     total: { one: "天累计", other: "天累计" },
@@ -175,15 +213,26 @@ async function getLang(): Promise<Lang> {
  * What the flame cell shows, from the same chip rule as the Journal. The level dots stay on
  * `current`, which is 0 while the flame is banked: they are lit or they are not. One function for
  * both render sites, so the headless task and the update poke cannot disagree.
+ *
+ * The glyph is braise while the flame is lit, muted when it is banked or wiped. From 20:00 local
+ * time, a lit flame the hero has not fed today drops to the ember tone: `now` is a parameter so
+ * the hour is testable. `lastWorkoutDate` is the cached local day of the last session.
  */
 export function flameCell(
-  { current, dormant }: { current: number; dormant: number },
+  {
+    current,
+    dormant,
+    lastWorkoutDate = null,
+  }: { current: number; dormant: number; lastWorkoutDate?: string | null },
   litDays: number,
+  now: Date = new Date(),
 ) {
   const chip: FlameChip = flameChip({ current, dormant, litDays });
+  const unfedTonight = now.getHours() >= EVENING_HOUR && lastWorkoutDate !== dayKey(now);
   return {
     streak: chip.count,
     flameLevel: getFlameLevel(current),
+    glyph: (chip.kind !== "lit" ? "out" : unfedTonight ? "ember" : "lit") as GlyphState,
     unit:
       chip.kind === "lit"
         ? ("days" as const)
@@ -193,11 +242,18 @@ export function flameCell(
   };
 }
 
+type GlyphState = "lit" | "ember" | "out";
+const GLYPH_COLORS: Record<GlyphState, string> = {
+  lit: BRAISE_COLOR,
+  ember: EMBER_COLOR,
+  out: DIM_COLOR,
+};
+
 /** The lit-day total is only read when nothing else is left to say: one journal read, not two. */
-async function readFlameCell() {
+async function readFlameCell(now = new Date()) {
   const info = await getStreakInfo();
   const quiet = info.dormant === 0 && info.current === 0;
-  return flameCell(info, quiet ? (await getFlameDetail()).litDays : 0);
+  return flameCell(info, quiet ? (await getFlameDetail()).litDays : 0, now);
 }
 
 // Drawn by a headless Android task, never mounted in the React tree, so Fast Refresh has
@@ -206,30 +262,49 @@ async function readFlameCell() {
 function FlameWidget({
   streak,
   flameLevel,
+  glyph = "out",
   unit = "days",
   lang,
   size,
 }: {
   streak: number | null;
   flameLevel: FlameLevel;
+  glyph?: GlyphState;
   unit?: "days" | "dormant" | "total";
   lang: Lang;
   size: CellSize;
 }) {
   const s = STRINGS[lang];
   const k = scaleFor(size);
+  // A banked flame with no figure yet is the glyph alone; a dash is the error fallback.
+  const figure = streak === null ? (unit === "dormant" ? "" : "–") : formatCount(lang, streak);
+  const unitText = widgetUnit(lang, unit, streak);
   return (
-    <FlexWidget clickAction="OPEN_APP" style={ROOT_STYLE}>
+    <FlexWidget
+      clickAction="OPEN_URI"
+      clickActionData={{ uri: "bati:///journal" }}
+      accessibilityLabel={[`${s.flameName},`, figure, unitText].filter(Boolean).join(" ")}
+      style={ROOT_STYLE}
+    >
       <TextWidget text={s.flame} style={titleStyle(k)} />
       {/* The same separator the app writes: a widget saying "1822" beside a Journal saying
           "1,822 days lit" is the widget having its own idea of how a number is written, which is
           how it came to have its own idea of which language it spoke (F-Droid MR !45076). */}
-      <TextWidget
-        // A banked flame with no figure yet is the label alone; a dash is the error fallback.
-        text={`🔥${streak === null ? (unit === "dormant" ? "" : " –") : ` ${formatCount(lang, streak)}`}`}
-        style={numberStyle(k)}
-      />
-      <TextWidget text={widgetUnit(lang, unit, streak)} style={unitStyle(k)} />
+      <FlexWidget
+        style={{
+          flexDirection: "row",
+          alignItems: "center",
+          flexGap: 4 * k,
+          marginTop: 2 * k,
+        }}
+      >
+        <SvgWidget
+          svg={flameGlyph(GLYPH_COLORS[glyph])}
+          style={{ width: glyphSize(k), height: glyphSize(k) }}
+        />
+        {figure ? <TextWidget text={figure} style={numberStyle(k)} /> : null}
+      </FlexWidget>
+      <TextWidget text={unitText} style={unitStyle(k)} />
       <FlexWidget style={{ flexDirection: "row", flexGap: 4 * k, marginTop: 8 * k }}>
         {([0, 1, 2, 3, 4] as const).map((i) => (
           <FlexWidget
@@ -238,7 +313,13 @@ function FlameWidget({
               width: 8 * k,
               height: 8 * k,
               borderRadius: 4 * k,
-              backgroundColor: i < flameLevel ? FLAME_COLOR : DIM_COLOR,
+              // Lit dots in the flame's ember, the last one lit at its heart.
+              backgroundColor:
+                i >= flameLevel
+                  ? DIM_COLOR
+                  : i === flameLevel - 1
+                    ? EMBER_HEART_COLOR
+                    : EMBER_COLOR,
             }}
           />
         ))}
@@ -272,39 +353,62 @@ function WeeklyWidget({
 }) {
   const s = STRINGS[lang];
   const k = scaleFor(size);
-  const filled = done === null || quota === null ? 0 : Math.min(done, quota);
-  const rest = done === null || quota === null ? 1 : Math.max(quota - done, 0);
-  // The sworn quota reached is the week's small victory — it pays out in gold.
-  const doneColor = filled > 0 && rest === 0 ? GOLD_COLOR : FLAME_COLOR;
+  const known = done !== null && quota !== null;
+  // The sworn quota reached is the week's small victory: the count pays out in gold.
+  const met = known && quota > 0 && done >= quota;
   const barWidth = weeklyBarWidth(size, k);
+  const unitText = widgetUnit(lang, "sessions", quota);
+  const figure = known ? `${done}/${quota}` : "–/–";
   return (
-    <FlexWidget clickAction="OPEN_APP" style={ROOT_STYLE}>
+    <FlexWidget
+      clickAction="OPEN_URI"
+      clickActionData={{ uri: "bati:///oath" }}
+      accessibilityLabel={`${s.weekName}, ${figure} ${unitText}`}
+      style={ROOT_STYLE}
+    >
       <TextWidget text={s.week} style={titleStyle(k)} />
-      <TextWidget
-        text={done === null || quota === null ? "–/–" : `⚔️ ${done}/${quota}`}
-        style={numberStyle(k)}
-      />
-      {/* "1/3" reads as one of three sessions: the unit agrees with the quota. */}
-      <TextWidget text={widgetUnit(lang, "sessions", quota)} style={unitStyle(k)} />
       <FlexWidget
         style={{
           flexDirection: "row",
+          alignItems: "center",
+          flexGap: 4 * k,
+          marginTop: 2 * k,
+        }}
+      >
+        {known ? (
+          <SvgWidget
+            svg={swordsGlyph(TEXT_COLOR)}
+            style={{ width: glyphSize(k), height: glyphSize(k) }}
+          />
+        ) : null}
+        <TextWidget text={figure} style={numberStyle(k, met ? GOLD_COLOR : TEXT_COLOR)} />
+      </FlexWidget>
+      {/* "1/3" reads as one of three sessions: the unit agrees with the quota. */}
+      <TextWidget text={unitText} style={unitStyle(k)} />
+      {/* One segment per sworn session on a dark-gold track; each session done fills one. */}
+      <FlexWidget
+        style={{
+          flexDirection: "row",
+          flexGap: 2 * k,
           width: barWidth,
           height: 8 * k,
           borderRadius: 4 * k,
           marginTop: 8 * k,
-          backgroundColor: DIM_COLOR,
+          backgroundColor: GOLD_TRACK_COLOR,
         }}
       >
-        <FlexWidget
-          style={{
-            flex: filled,
-            height: "match_parent",
-            borderRadius: 4 * k,
-            backgroundColor: doneColor,
-          }}
-        />
-        <FlexWidget style={{ flex: rest, height: "match_parent" }} />
+        {Array.from({ length: known ? quota : 0 }, (_, i) => (
+          <FlexWidget
+            // biome-ignore lint/suspicious/noArrayIndexKey: fixed-length segments, never reordered
+            key={i}
+            style={{
+              flex: 1,
+              height: "match_parent",
+              borderRadius: 4 * k,
+              ...(i < (done ?? 0) ? { backgroundColor: GOLD_COLOR } : {}),
+            }}
+          />
+        ))}
       </FlexWidget>
     </FlexWidget>
   );

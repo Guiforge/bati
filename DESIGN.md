@@ -258,7 +258,9 @@ opts into `fontFamily="nocturne"` (Inter), since a font is not a theme value.
 - **No emoji in the chrome.** The streak flame (`FlameFlicker`, Home header and village) is the
   game-icons `flame` glyph through `GameIcon`: `$primaryText` while the streak is alive and
   animating, `$muted` once it is out. The flicker, the four gusts and the sizes are unchanged. The
-  home screen widget keeps its emoji (out of scope).
+  home screen widgets draw the same game-icons glyphs (`flame`, `sword`) through `SvgWidget`, tinted
+  by rewriting the SVG `fill` (`src/widgetGlyphs.ts`): braise while the flame is lit, `isoFlamme` from
+  20:00 if it is unfed, `$muted` once banked, bone for the swords.
 - **A held state says what it is.** A session under two minutes waits on "Keep it": Victory then
   shows the short-session block (title, body, Keep it, Discard) in the level card's slot, above
   the fold, and hides the whole stat row (Time and XP) and the level card: a lone half-width Time

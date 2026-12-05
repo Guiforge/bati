@@ -1,4 +1,5 @@
 import { AppState } from "react-native";
+import { rawColors } from "@/constants/rawColors";
 import { getChangeVersion } from "@/db/changeVersion";
 import { getSessionAggregates } from "@/db/completed";
 import { dayKey } from "@/db/dates";
@@ -83,6 +84,7 @@ export async function replanReminders(sessionHeld: boolean): Promise<void> {
     pauseDays: REMINDER_PAUSE_DAYS,
     lateMinutes: REMINDER_LATE_MINUTES,
     channelName: t("reminders.channel"),
+    color: rawColors.primary,
     actionLabels: {
       // Before a first session, the sheet behind it could only refuse (`before_first`): an empty
       // label leaves the button off the notification.

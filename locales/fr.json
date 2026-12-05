@@ -1303,6 +1303,7 @@
     "expedition_pocket_hint": "Tu peux ranger le téléphone, la sortie continue.",
     "summary_too_short_body_outing": "Ta sortie a duré {{duration}}. Garde-la et elle compte pour ta flamme et ton serment, ou jette-la, et il ne s'est rien passé.",
     "expedition_notification_finish": "Terminer",
+    "expedition_notification_channel": "Sorties en cours",
     "expedition_finish_confirm_title": "Terminer la sortie ?",
     "expedition_finish_confirm_body": "L'écran est resté allumé : confirme que tu veux t'arrêter.",
     "expedition_finish_confirm_keep": "Continuer",

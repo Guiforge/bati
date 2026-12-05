@@ -865,6 +865,7 @@
     "expedition_pocket_hint": "Можешь убрать телефон, вылазка продолжится.",
     "summary_too_short_body_outing": "Твоя вылазка длилась {{duration}}. Сохрани её, и она зачтётся в пламя и клятву, или отбрось, и ничего не было.",
     "expedition_notification_finish": "Закончить",
+    "expedition_notification_channel": "Текущие вылазки",
     "expedition_finish_confirm_title": "Закончить вылазку?",
     "expedition_finish_confirm_body": "Экран остался включённым, поэтому подтверди, что хочешь остановиться.",
     "expedition_finish_confirm_keep": "Продолжить",

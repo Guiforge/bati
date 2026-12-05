@@ -72,9 +72,27 @@ export type StartOptions = {
      * through that store as an extra property. Make it required when that type names it.
      */
     finish: string;
+    /** The notification channel's name in Android Settings, stable across quests. */
+    channel: string;
+    /** The accent, `#RRGGBB`, from `rawColors.primary`: the one colour the notification wears. */
+    color: string;
   };
   /** Metres per second, default 8 (walking or running). 25 for riding. */
   maxSpeedMs?: number;
+};
+
+/**
+ * What the notification shows besides its state word. `elapsedSeconds` is the recorded duration:
+ * the service turns it into a running chronometer (and shows `clock` instead while paused).
+ * `shortText` is the chip of an Android 16 Live Update, `goalPercent` its progress bar (0 to 100,
+ * -1 for a quest with no goal).
+ */
+export type ProgressUpdate = {
+  text: string;
+  clock: string;
+  elapsedSeconds: number;
+  shortText: string;
+  goalPercent: number;
 };
 
 /** Structurally an expo `EventSubscription`, spelled out so nothing but `expo` is imported. */
@@ -95,7 +113,7 @@ type BatiLocationNativeModule = {
   requestPermission(): Promise<PermissionResponse>;
   getPermissionStatus(): Promise<PermissionResponse>;
   requestNotificationPermission(): Promise<PermissionResponse>;
-  setProgress(text: string): void;
+  setProgress(update: ProgressUpdate): void;
   setReached(): void;
   // Every expo native module is an EventEmitter; spelling the one method used here beats
   // importing `NativeModule`, whose exported type is the constructor and carries no members.
@@ -212,8 +230,8 @@ export function start(options: StartOptions): boolean {
  * rather than a native sum of every accepted fix. Those two numbers differ on purpose, and the
  * notification is the one place the hero cannot check which they are reading.
  */
-export function setProgress(text: string): void {
-  native?.setProgress(text);
+export function setProgress(update: ProgressUpdate): void {
+  native?.setProgress(update);
 }
 
 /**

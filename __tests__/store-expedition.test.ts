@@ -75,6 +75,8 @@ const NOTIFICATION = {
   gpsOff: "o",
   reached: "r",
   finish: "f",
+  channel: "c",
+  color: "#C2410C",
 };
 
 const T0 = 1_760_000_000_000;
@@ -420,10 +422,13 @@ describe("stores/expedition", () => {
     // Twice: once the moment the service starts, so the notification carries a number from the
     // first glance rather than a bare status word for half a minute, and once on the flush.
     expect(mockSetProgress).toHaveBeenCalledTimes(2);
-    expect(mockSetProgress.mock.calls[0]?.[0]).toMatch(/^32:04 · /);
+    // The recorded duration travels as seconds, for the chronometer, and not inside the text.
+    expect(mockSetProgress.mock.calls[0]?.[0]).toMatchObject({
+      elapsedSeconds: 1924,
+      clock: "32:04",
+    });
     // Twenty-nine steps of 1.4 m, minus the gate the reducer holds open for the first three.
-    // Time first, because it is the only half that exists on every walk.
-    expect(mockSetProgress.mock.calls.at(-1)?.[0]).toMatch(/^32:04 · \d+ m$/);
+    expect(mockSetProgress.mock.calls.at(-1)?.[0].text).toMatch(/^\d+ m$/);
   });
 
   // The recovery card restarts the receiver before any session holds the walk: no clock to read.
@@ -432,7 +437,37 @@ describe("stores/expedition", () => {
     await store.getState().begin("s1", NOTIFICATION, false, "metric");
     for (let i = 0; i < 30; i += 1) emit(walking(i));
 
-    expect(mockSetProgress.mock.calls.at(-1)?.[0]).toMatch(/^0:[12]\d · \d+ m$/);
+    expect(mockSetProgress.mock.calls.at(-1)?.[0]).toMatchObject({
+      text: expect.stringMatching(/^\d+ m$/),
+      clock: expect.stringMatching(/^0:[12]\d$/),
+    });
+  });
+
+  test("a distance goal rides as a fraction, and no goal as -1", async () => {
+    await store.getState().begin("s1", NOTIFICATION, false, "metric", {
+      type: "distance",
+      metres: 1000,
+    });
+    for (let i = 0; i < 30; i += 1) emit(walking(i));
+    const { goalPercent, shortText } = mockSetProgress.mock.calls.at(-1)?.[0] ?? {};
+    expect(goalPercent).toBeGreaterThan(0);
+    expect(goalPercent).toBeLessThan(10);
+    // The Live Update's status-bar chip: the distance, short.
+    expect(shortText).toMatch(/^\d+ m$/);
+    await store.getState().end();
+
+    mockSetProgress.mockClear();
+    await store.getState().begin("s2", NOTIFICATION, false, "metric", null);
+    for (let i = 0; i < 30; i += 1) emit(walking(i));
+    expect(mockSetProgress.mock.calls.at(-1)?.[0].goalPercent).toBe(-1);
+  });
+
+  test("a met goal fills the bar", async () => {
+    await store
+      .getState()
+      .begin("s1", NOTIFICATION, false, "metric", { type: "distance", metres: 10 });
+    for (let i = 0; i < 20; i += 1) emit(walking(i));
+    expect(mockSetProgress.mock.calls.at(-1)?.[0].goalPercent).toBe(100);
   });
 
   describe("the outing display", () => {
@@ -448,7 +483,8 @@ describe("stores/expedition", () => {
       keepAwake: false,
       ...over,
     });
-    const lastLine = () => mockSetProgress.mock.calls.at(-1)?.[0] as string;
+    const lastLine = () =>
+      (mockSetProgress.mock.calls.at(-1)?.[0] as { text: string } | undefined)?.text ?? "";
     /** Thirty fixes: the flush writes the notification line once the buffer is full. */
     const walkSome = () => {
       for (let i = 0; i < 30; i += 1) emit(walking(i));
@@ -475,7 +511,7 @@ describe("stores/expedition", () => {
         mockSetProgress.mockClear();
         await store.getState().begin("s1", NOTIFICATION, false, "metric", goal);
         walkSome();
-        expect(lastLine()).toMatch(/^32:04 · \d+ m$/);
+        expect(lastLine()).toMatch(/^\d+ m$/);
         await store.getState().end();
       }
     });
@@ -485,7 +521,7 @@ describe("stores/expedition", () => {
         .getState()
         .begin("s1", NOTIFICATION, false, "metric", null, true, view({ big: "rate" }));
       walkSome();
-      expect(lastLine()).toMatch(/^32:04 · \d+:\d\d \/km$/);
+      expect(lastLine()).toMatch(/^\d+:\d\d \/km$/);
     });
 
     test("a speed reads km/h in the line when the big figure is the rate", async () => {
@@ -501,7 +537,7 @@ describe("stores/expedition", () => {
           view({ big: "rate", locomotion: "ride", rate: "speed" }),
         );
       walkSome();
-      expect(lastLine()).toMatch(/^32:04 · [\d.]+ km\/h$/);
+      expect(lastLine()).toMatch(/^[\d.]+ km\/h$/);
     });
 
     test("a remaining choice gives the distance left on a distance goal", async () => {
@@ -517,7 +553,7 @@ describe("stores/expedition", () => {
           view({ big: "remaining" }),
         );
       walkSome();
-      const left = Number(/^32:04 · (\d+) m$/.exec(lastLine())?.[1]);
+      const left = Number(/^(\d+) m$/.exec(lastLine())?.[1]);
       expect(left).toBeGreaterThan(900);
       expect(left).toBeLessThan(1000);
     });
@@ -540,7 +576,7 @@ describe("stores/expedition", () => {
       expect(store.getState().goalReached).toBe(true);
       expect(mockSetReached).toHaveBeenCalledTimes(1);
       // The ground covered (a distance goal leads with it), not the 0 m still to go.
-      expect(lastLine()).toMatch(/^32:04 · (2\d) m$/);
+      expect(lastLine()).toMatch(/^(2\d) m$/);
     });
 
     test("a time goal's remaining is the moving time left", async () => {
@@ -549,8 +585,8 @@ describe("stores/expedition", () => {
         .getState()
         .begin("s1", NOTIFICATION, false, "metric", goal, true, view({ big: "remaining" }));
       walkSome();
-      expect(lastLine()).toMatch(/^32:04 · \d+:\d\d$/);
-      expect(lastLine()).not.toMatch(/^32:04 · 32:04/);
+      expect(lastLine()).toMatch(/^\d+:\d\d$/);
+      expect(lastLine()).not.toMatch(/^32:04/);
     });
 
     test("a time goal with big `auto` shows the first small that is not the clock", async () => {
@@ -567,7 +603,7 @@ describe("stores/expedition", () => {
         );
       walkSome();
       // The fixes carry a height, so the climb (0 m so far) is the first small that is not the clock.
-      expect(lastLine()).toBe("32:04 · 0 m");
+      expect(lastLine()).toBe("0 m");
     });
 
     test("a walk-run never gets a rate, whatever the view asks", async () => {
@@ -583,7 +619,7 @@ describe("stores/expedition", () => {
           view({ big: "rate", walkRun: true }),
         );
       walkSome();
-      expect(lastLine()).toMatch(/^32:04 · \d+ m$/);
+      expect(lastLine()).toMatch(/^\d+ m$/);
     });
 
     test("the view is frozen: replacing the store's copy changes no later line", async () => {
@@ -592,7 +628,7 @@ describe("stores/expedition", () => {
         .begin("s1", NOTIFICATION, false, "metric", null, true, view({ big: "rate" }));
       store.setState({ view: view() });
       walkSome();
-      expect(lastLine()).toMatch(/^32:04 · \d+:\d\d \/km$/);
+      expect(lastLine()).toMatch(/^\d+:\d\d \/km$/);
     });
   });
 
@@ -606,9 +642,8 @@ describe("stores/expedition", () => {
     for (let i = 0; i < 30; i += 1) emit(walking(i));
 
     expect(mockSetProgress.mock.calls.length).toBeGreaterThan(0);
-    for (const [line] of mockSetProgress.mock.calls) {
-      expect(line).toMatch(/^\d+:\d\d · /);
-      expect(line).not.toMatch(/\/km|\/mi|km\/h|mph/);
+    for (const [{ text }] of mockSetProgress.mock.calls) {
+      expect(text).not.toMatch(/\/km|\/mi|km\/h|mph/);
     }
   });
 
@@ -621,19 +656,24 @@ describe("stores/expedition", () => {
    * shows up with or without a fix, and it comes from the session store's rule rather than a
    * second one kept here.
    */
-  test("the line carries the time before anything else, fix or no fix", async () => {
+  test("the time rides as seconds, fix or no fix, and never as a word on the line", async () => {
     jest.useFakeTimers();
     try {
       mockElapsedSeconds = 65;
       await store.getState().begin("s1", NOTIFICATION, false, "metric");
 
       jest.advanceTimersByTime(30_000);
-      expect(mockSetProgress).toHaveBeenLastCalledWith(`1:05 · ${NOTIFICATION.acquiring}`);
+      // The state word is native's: repeating it here printed "Finding the sky" twice.
+      expect(mockSetProgress).toHaveBeenLastCalledWith(
+        expect.objectContaining({ text: "", elapsedSeconds: 65 }),
+      );
 
       for (let i = 0; i < 5; i += 1) emit(walking(i));
       mockElapsedSeconds = 95;
       jest.advanceTimersByTime(30_000);
-      expect(mockSetProgress).toHaveBeenLastCalledWith(expect.stringMatching(/^1:35 · \d+ m$/));
+      expect(mockSetProgress).toHaveBeenLastCalledWith(
+        expect.objectContaining({ text: expect.stringMatching(/^\d+ m$/), elapsedSeconds: 95 }),
+      );
 
       await store.getState().end();
       mockSetProgress.mockClear();
@@ -1013,19 +1053,19 @@ describe("stores/expedition", () => {
         expect(store.getState().lap.fromMs).toBe(crossing);
       });
 
-      test("the notification line never carries two clocks", async () => {
+      test("the notification line never carries a clock", async () => {
         await store.getState().begin("s1", NOTIFICATION, false, "metric", null, true, {
           ...DEFAULT_LIVE_VIEW,
           big: "lap",
         });
         for (let i = 0; i <= 30; i++) emit(striding(i));
         const lines = mockSetProgress.mock.calls
-          .map(([line]) => String(line))
-          .filter((line) => !line.endsWith(NOTIFICATION.acquiring));
+          .map(([update]) => String(update.text))
+          .filter((line) => line !== "");
         expect(lines.length).toBeGreaterThan(0);
         for (const line of lines) {
-          expect(line).toMatch(/^\d+:\d\d · \d/);
-          expect(line).not.toMatch(/^\d+:\d\d · \d+:\d\d$/);
+          expect(line).toMatch(/^\d/);
+          expect(line).not.toMatch(/^\d+:\d\d$/);
         }
       });
     });

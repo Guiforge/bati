@@ -770,6 +770,7 @@
     "expedition_pocket_hint": "手机可以收起来，户外训练会继续。",
     "summary_too_short_body_outing": "这次户外训练持续了 {{duration}}。保留，它就算入你的火焰和誓言；放弃，就当什么都没发生。",
     "expedition_notification_finish": "结束",
+    "expedition_notification_channel": "进行中的户外训练",
     "expedition_make_quest": "把它变成任务",
     "expedition_made_quest": "已收进你的任务，就按你离开时的样子等着。",
     "expedition_permission_why": "户外训练期间 Bati 会读取你的位置，它只留在你自己的备份和同步里，不会离开这台手机。Android 马上要问了。",

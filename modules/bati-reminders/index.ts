@@ -32,6 +32,8 @@ export type NativePlan = ReminderPlan & {
   lateMinutes: number;
   /** The notification channel's name in Android's settings, in the app's language. */
   channelName: string;
+  /** The accent, `#RRGGBB`, from `rawColors.primary`. */
+  color: string;
   /** The three buttons: "Already moved elsewhere?", "In 1 hour" and "Pause 7 days". */
   actionLabels: { elsewhere: string; snooze: string; pause: string };
 };

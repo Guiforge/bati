@@ -33,6 +33,8 @@ describe("bati-location, without its native half", () => {
           gpsOff: "…",
           reached: "…",
           finish: "…",
+          channel: "…",
+          color: "#C2410C",
         },
       }),
     ).toBe(false);
@@ -128,7 +130,15 @@ describe("bati-location, without its native half", () => {
   test("moving a notification that does not exist is not an error", () => {
     // Called from a flush that can race the hero tapping Done, and on every build with no
     // service at all.
-    expect(() => setProgress("2.40 km")).not.toThrow();
+    expect(() =>
+      setProgress({
+        text: "2.40 km",
+        clock: "0:12",
+        elapsedSeconds: 12,
+        shortText: "2.40 km",
+        goalPercent: -1,
+      }),
+    ).not.toThrow();
   });
 
   test("reaching a goal that has no notification to reach is not an error", () => {
@@ -148,6 +158,8 @@ describe("bati-location, without its native half", () => {
           gpsOff: "…",
           reached: "…",
           finish: "…",
+          channel: "…",
+          color: "#C2410C",
         },
       }),
     ).not.toThrow();
@@ -202,5 +214,50 @@ describe("bati-location, as something autolinking can find", () => {
     // which reads as an autolinking bug and is not one.
     const gradle = fs.readFileSync(path.join(MODULE_ROOT, "android/build.gradle"), "utf8");
     expect(gradle).toContain('namespace "expo.modules.batilocation"');
+  });
+});
+
+// The notification's look is decided in Kotlin, which nothing compiles before a release tag: the
+// text of the source is the only thing a test can read.
+describe("bati-location, the outing notification", () => {
+  const dir = path.join(MODULE_ROOT, "android/src/main/java/expo/modules/batilocation");
+  const kotlin = fs
+    .readdirSync(dir)
+    .map((file) => fs.readFileSync(path.join(dir, file), "utf8"))
+    .join("\n");
+
+  test("wears the tower and no platform drawable", () => {
+    expect(kotlin).not.toContain("android.R.drawable");
+    expect(kotlin).toContain("R.drawable.ic_stat_bati");
+    for (const density of ["mdpi", "hdpi", "xhdpi", "xxhdpi", "xxxhdpi"]) {
+      expect(
+        fs.existsSync(
+          path.join(MODULE_ROOT, `android/src/main/res/drawable-${density}/ic_stat_bati.png`),
+        ),
+      ).toBe(true);
+    }
+  });
+
+  test("the channel is named by JS, not by the quest's title", () => {
+    expect(kotlin).not.toContain("NotificationChannel(CHANNEL_ID, title");
+    expect(kotlin).toContain("EXTRA_CHANNEL");
+  });
+
+  test("is a workout, public, and a promoted ongoing one with its permission", () => {
+    expect(kotlin).toContain("CATEGORY_WORKOUT");
+    expect(kotlin).toContain("VISIBILITY_PUBLIC");
+    expect(kotlin).toContain("setRequestPromotedOngoing(true)");
+    // Colorized notifications are never promoted.
+    expect(kotlin).not.toContain("setColorized");
+    const manifest = fs.readFileSync(
+      path.join(MODULE_ROOT, "android/src/main/AndroidManifest.xml"),
+      "utf8",
+    );
+    expect(manifest).toContain("android.permission.POST_PROMOTED_NOTIFICATIONS");
+  });
+
+  test("runs a chronometer re-based by every push, not swallowed by the early return", () => {
+    expect(kotlin).toContain("setUsesChronometer(true)");
+    expect(kotlin).toContain("REBASE_TOLERANCE_MS");
   });
 });

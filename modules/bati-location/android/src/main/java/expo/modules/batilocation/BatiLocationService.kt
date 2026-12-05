@@ -13,6 +13,7 @@ import android.content.Intent
 import android.content.IntentFilter
 import android.content.pm.PackageManager
 import android.content.pm.ServiceInfo
+import android.graphics.Color
 import android.hardware.Sensor
 import android.hardware.SensorEvent
 import android.hardware.SensorEventListener
@@ -30,6 +31,7 @@ import android.os.SystemClock
 import androidx.core.app.NotificationCompat
 import androidx.core.app.ServiceCompat
 import androidx.core.content.ContextCompat
+import androidx.core.graphics.drawable.IconCompat
 
 /**
  * The tracking loop: `LocationManager` at 1 Hz, inside a foreground service, for as long as an
@@ -111,6 +113,15 @@ class BatiLocationService :
   private var state = State.ACQUIRING
 
   private var title = ""
+
+  /**
+   * The channel's name in Settings, localized by JS. Empty on the START_STICKY replay: the channel
+   * the last start named is then left as it is, rather than renamed to the quest's title.
+   */
+  private var channelName = ""
+
+  /** The accent as `#RRGGBB`, or empty: then the system's own tint. Never colorized, which blocks promotion. */
+  private var accent = ""
   private var acquiringText = ""
   private var trackingText = ""
   private var pausedText = ""
@@ -132,7 +143,9 @@ class BatiLocationService :
       override fun onReceive(
         context: Context?,
         intent: Intent?,
-      ) = onFinishRequested()
+      ) {
+        if (intent?.action == ACTION_DISMISSED) promotionDismissed = true else onFinishRequested()
+      }
     }
 
   /**
@@ -158,6 +171,33 @@ class BatiLocationService :
   @Volatile
   private var progressText = ""
 
+  /**
+   * When the chronometer started, in wall-clock milliseconds, or 0 before JS has said how long the
+   * hero has been out. Re-based by every [setProgress]: the recorded duration is JS's, and a
+   * chronometer counting from the service's own start would disagree with the panel after a pause.
+   */
+  @Volatile
+  private var chronometerBase = 0L
+
+  /** The same duration as a clock, for the line a paused chronometer can no longer carry. */
+  @Volatile
+  private var clockText = ""
+
+  /** The figure for the status-bar chip of a promoted notification, e.g. "3.2 km". */
+  @Volatile
+  private var shortText = ""
+
+  /** The outing goal met so far, 0 to 100, or -1 when the quest has none. */
+  @Volatile
+  private var goalPercent = -1
+
+  /**
+   * Set when the hero swipes the notification away: it is not promoted again, so a dismissal is
+   * honoured for the rest of the outing.
+   */
+  @Volatile
+  private var promotionDismissed = false
+
   private var maxSpeed = 8f
 
   override fun onBind(intent: Intent?): IBinder? = null
@@ -171,7 +211,10 @@ class BatiLocationService :
     ContextCompat.registerReceiver(
       this,
       finishReceiver,
-      IntentFilter(ACTION_FINISH),
+      IntentFilter().apply {
+        addAction(ACTION_FINISH)
+        addAction(ACTION_DISMISSED)
+      },
       ContextCompat.RECEIVER_NOT_EXPORTED,
     )
   }
@@ -190,6 +233,7 @@ class BatiLocationService :
   private fun startTracking(intent: Intent) {
     handler.removeCallbacks(orphanTimeout)
     readOptions(intent)
+    promotionDismissed = false
 
     // Android 14+ throws SecurityException out of startForeground itself for a location-type
     // service without the grant, and a throw in onStartCommand is a crash rather than an error
@@ -272,6 +316,8 @@ class BatiLocationService :
 
   private fun readOptions(intent: Intent) {
     title = intent.getStringExtra(EXTRA_TITLE)?.ifEmpty { null } ?: title
+    channelName = intent.getStringExtra(EXTRA_CHANNEL).orEmpty()
+    accent = intent.getStringExtra(EXTRA_COLOR).orEmpty()
     acquiringText = intent.getStringExtra(EXTRA_ACQUIRING).orEmpty()
     trackingText = intent.getStringExtra(EXTRA_TRACKING).orEmpty()
     pausedText = intent.getStringExtra(EXTRA_PAUSED).orEmpty()
@@ -393,12 +439,16 @@ class BatiLocationService :
     }
 
   private fun ensureChannel() {
-    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return
+    val manager = getSystemService(NotificationManager::class.java)
+    // Replay after an OS restart: JS gave no name, and the channel the last outing named stays.
+    if (manager == null || Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return
+    if (channelName.isEmpty() && manager.getNotificationChannel(CHANNEL_ID) != null) return
     // Recreating with the same id renames rather than duplicates, so the channel follows the app
-    // language instead of pinning whatever it was first created in.
-    val channel = NotificationChannel(CHANNEL_ID, title, NotificationManager.IMPORTANCE_LOW)
+    // language. The name is the channel's own ("Outings in progress"), never the quest's title.
+    val name = channelName.ifEmpty { applicationInfo.loadLabel(packageManager).toString() }
+    val channel = NotificationChannel(CHANNEL_ID, name, NotificationManager.IMPORTANCE_LOW)
     channel.setShowBadge(false)
-    getSystemService(NotificationManager::class.java)?.createNotificationChannel(channel)
+    manager.createNotificationChannel(channel)
   }
 
   private fun notification(): Notification {
@@ -419,19 +469,28 @@ class BatiLocationService :
       }
     // "On the road" alone never changed once a walk had started, so the notification said the
     // same four words for an hour. The ground covered is the only thing about it that moves.
-    val line = if (progressText.isEmpty()) text else "$text \u00b7 $progressText"
+    // The system draws the running clock in the header; a paused outing (or one JS has not timed
+    // yet) has no chronometer to draw, so the duration moves into the text and stays still.
+    val chronometer = state != State.PAUSED && chronometerBase != 0L
+    val parts = listOf(text, if (chronometer) "" else clockText, progressText).filter { it.isNotEmpty() }
+    val line = parts.joinToString(" \u00b7 ")
     val builder =
       NotificationCompat
         .Builder(this, CHANNEL_ID)
-        // ponytail: a platform drawable, so the module ships no drawable of its own. Swap in a
-        // monochrome pin the day the notification is worth designing.
-        .setSmallIcon(android.R.drawable.ic_menu_mylocation)
+        .setSmallIcon(R.drawable.ic_stat_bati)
         .setContentTitle(title)
         .setContentText(line)
         .setContentIntent(launchIntent())
+        .setDeleteIntent(dismissIntent())
         .setOngoing(true)
         .setOnlyAlertOnce(true)
+        .setCategory(NotificationCompat.CATEGORY_WORKOUT)
+        .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
         .setForegroundServiceBehavior(NotificationCompat.FOREGROUND_SERVICE_IMMEDIATE)
+    val color = runCatching { Color.parseColor(accent) }.getOrNull()
+    if (color != null) builder.setColor(color)
+    if (chronometer) builder.setWhen(chronometerBase).setShowWhen(true).setUsesChronometer(true)
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.BAKLAVA && !promotionDismissed) promote(builder, color)
     // The only way out that works through a locked screen, which is where a walk actually ends:
     // the hero reads the line, the thumb is already on the notification, and the app never has
     // to be reopened. No icon on purpose - a notification action shows its label, and the icon
@@ -439,6 +498,38 @@ class BatiLocationService :
     if (finishText.isNotEmpty()) builder.addAction(0, finishText, finishIntent())
     return builder.build()
   }
+
+  /**
+   * Live Update (API 36): the status-bar chip carries [shortText], and a quest with a goal gets a
+   * progress bar toward it, with a mark at the halfway point and the tower as the tracker.
+   */
+  private fun promote(
+    builder: NotificationCompat.Builder,
+    color: Int?,
+  ) {
+    builder.setRequestPromotedOngoing(true)
+    if (shortText.isNotEmpty()) builder.setShortCriticalText(shortText)
+    if (goalPercent < 0) return
+    val half = NotificationCompat.ProgressStyle.Point(GOAL_MAX / 2)
+    if (color != null) half.setColor(color)
+    builder.setStyle(
+      NotificationCompat
+        .ProgressStyle()
+        .setProgressSegments(listOf(NotificationCompat.ProgressStyle.Segment(GOAL_MAX)))
+        .setProgressPoints(listOf(half))
+        .setProgress(goalPercent)
+        .setProgressTrackerIcon(IconCompat.createWithResource(this, R.drawable.ic_stat_bati)),
+    )
+  }
+
+  /** Swiped away: the receiver above stops promoting. Immutable, and addressed to this package alone. */
+  private fun dismissIntent(): PendingIntent =
+    PendingIntent.getBroadcast(
+      this,
+      2,
+      Intent(ACTION_DISMISSED).setPackage(packageName),
+      PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
+    )
 
   /**
    * Broadcast rather than an activity: tapping the body of this notification already reopens the
@@ -559,10 +650,19 @@ class BatiLocationService :
     const val EXTRA_GPS_OFF = "gpsOff"
     const val EXTRA_REACHED = "reached"
     const val EXTRA_FINISH = "finish"
+    const val EXTRA_CHANNEL = "channel"
+    const val EXTRA_COLOR = "color"
     const val EXTRA_MAX_SPEED = "maxSpeedMs"
 
     /** Namespaced and package-local: an implicit action is still an action somebody else can send. */
     private const val ACTION_FINISH = "expo.modules.batilocation.FINISH"
+    private const val ACTION_DISMISSED = "expo.modules.batilocation.DISMISSED"
+
+    /** The progress bar's length: one segment of a hundred, so a percentage is the position. */
+    private const val GOAL_MAX = 100
+
+    /** A re-base closer than this is the same chronometer: JS pushes on a clock, not on a change. */
+    private const val REBASE_TOLERANCE_MS = 2_000L
 
     private const val CHANNEL_ID = "bati-location"
     private const val NOTIFICATION_ID = 4711
@@ -597,10 +697,27 @@ class BatiLocationService :
      * it safe to call from a JS flush that raced the hero tapping Done.
      */
     @JvmStatic
-    fun setProgress(text: String) {
+    fun setProgress(
+      text: String,
+      clock: String,
+      elapsedSeconds: Double,
+      shortText: String,
+      goalPercent: Int,
+    ) {
       val service = running ?: return
-      if (service.progressText == text) return
+      val base = System.currentTimeMillis() - (elapsedSeconds * 1000).toLong()
+      // The base moves with every push, so equal text alone must not swallow it: a pause shifts
+      // the recorded duration without changing a word on the line.
+      val sameWords =
+        service.progressText == text && service.clockText == clock && service.shortText == shortText
+      val sameBase =
+        service.chronometerBase != 0L && kotlin.math.abs(service.chronometerBase - base) < REBASE_TOLERANCE_MS
+      if (sameWords && sameBase && service.goalPercent == goalPercent) return
       service.progressText = text
+      service.clockText = clock
+      service.chronometerBase = base
+      service.shortText = shortText
+      service.goalPercent = goalPercent
       service.renotify()
     }
 

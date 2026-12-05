@@ -812,6 +812,7 @@
     "expedition_pocket_hint": "Du kannst das Handy wegstecken, die Tour läuft weiter.",
     "summary_too_short_body_outing": "Deine Tour dauerte {{duration}}. Behalte sie, und sie zählt für deine Flamme und deinen Schwur, oder verwirf sie, und es ist nichts passiert.",
     "expedition_notification_finish": "Beenden",
+    "expedition_notification_channel": "Laufende Touren",
     "expedition_finish_confirm_title": "Die Tour beenden?",
     "expedition_finish_confirm_body": "Der Bildschirm war an, bestätige also, dass du aufhören willst.",
     "expedition_finish_confirm_keep": "Weitermachen",

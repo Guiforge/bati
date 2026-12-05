@@ -19,6 +19,7 @@ describe("pickNotice", () => {
       "update",
       "protect",
       "reminder",
+      "widget",
       "zone",
       "passwordCheck",
       null,

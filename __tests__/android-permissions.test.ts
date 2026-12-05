@@ -128,6 +128,11 @@ const ALLOWED: Record<string, string> = {
     "is tracking them would be silently absent, which is the opposite of what that notification " +
     "is for. And modules/bati-reminders, whose whole output is a notification the hero asked " +
     "for: asked when the reminder switch is turned on, never at launch (docs/designs/rappels.md).",
+  "android.permission.POST_PROMOTED_NOTIFICATIONS":
+    "modules/bati-location - a normal permission, granted at install with no prompt. Without it " +
+    "the outing notification stays an ordinary one; with it, on Android 16 and later, the " +
+    "notification can show as a Live Update: the distance as a chip in the status bar, and the " +
+    "goal as a progress bar. Nothing is read or sent, and below API 36 it does nothing.",
   "android.permission.health.WRITE_EXERCISE":
     "modules/bati-health - the Health Connect export (W-04): write exercise sessions. Write only, " +
     "nothing read, no heart rate, no steps. Asked by Health Connect's own screen, together with " +

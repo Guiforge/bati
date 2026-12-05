@@ -3,6 +3,7 @@ import { create } from "zustand";
 import { subscribeWithSelector } from "zustand/middleware";
 import { getWeekStart } from "@/constants/dateFormatters";
 import { type BuzzEvery, defaultsOf, type OutingDisplay, viewOf } from "@/constants/outingDisplay";
+import { rawColors } from "@/constants/rawColors";
 import {
   buildWarmup,
   PREP_SECONDS,
@@ -1583,6 +1584,10 @@ export function beginTrackingIfOuting(
     reached: i18n.t("session.expedition_reached"),
     // The one way out of a walk that survives a locked screen.
     finish: i18n.t("session.expedition_notification_finish"),
+    // The channel's own name, the same for every quest: the title above is a notification's, and
+    // Settings used to list the channel under whatever the last outing was called.
+    channel: i18n.t("session.expedition_notification_channel"),
+    color: rawColors.primary,
   };
 
   Promise.all([

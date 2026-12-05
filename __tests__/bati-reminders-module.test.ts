@@ -47,6 +47,7 @@ describe("bati-reminders, without its native half", () => {
         pauseDays: 7,
         lateMinutes: 60,
         channelName: "Reminders",
+        color: "#C2410C",
         actionLabels: {
           elsewhere: "Already moved elsewhere?",
           snooze: "In 1 hour",
@@ -91,6 +92,23 @@ describe("bati-reminders, both sides of the bridge", () => {
     expect(manifest).not.toMatch(/EXACT_ALARM|IGNORE_BATTERY/);
   });
 
+  test("wears the tower, keeps its words private on a lock screen, and guards empty labels", () => {
+    const source = kotlin();
+    expect(source).not.toContain("android.R.drawable");
+    expect(source).toContain("R.drawable.ic_stat_bati");
+    for (const density of ["mdpi", "hdpi", "xhdpi", "xxhdpi", "xxxhdpi"]) {
+      expect(
+        fs.existsSync(
+          path.join(MODULE_ROOT, `android/src/main/res/drawable-${density}/ic_stat_bati.png`),
+        ),
+      ).toBe(true);
+    }
+    expect(source).toContain("VISIBILITY_PRIVATE");
+    expect(source).toContain("setPublicVersion");
+    expect(source).toContain("snooze.isNotEmpty()");
+    expect(source).toContain("pause.isNotEmpty()");
+  });
+
   test("the tap opens the app directly, never through a receiver", () => {
     // A notification trampoline is forbidden from Android 12: the content intent is an activity.
     expect(kotlin()).toMatch(/PendingIntent\s*\.getActivity\(/);
@@ -132,6 +150,7 @@ describe("bati-reminders, with a native half", () => {
       pauseDays: 7,
       lateMinutes: 60,
       channelName: "Reminders",
+      color: "#C2410C",
       actionLabels: {
         elsewhere: "Already moved elsewhere?",
         snooze: "In 1 hour",

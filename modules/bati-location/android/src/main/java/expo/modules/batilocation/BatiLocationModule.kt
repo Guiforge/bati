@@ -62,8 +62,14 @@ class BatiLocationModule : Module() {
        * reducer's distance rather than a native sum of every fix. Native owns no strings here for
        * the same reason it owns none in the notification's four states.
        */
-      Function("setProgress") { text: String ->
-        BatiLocationService.setProgress(text)
+      Function("setProgress") { update: ProgressUpdate ->
+        BatiLocationService.setProgress(
+          update.text,
+          update.clock,
+          update.elapsedSeconds,
+          update.shortText,
+          update.goalPercent,
+        )
       }
 
       /** Marks the goal reached; see `BatiLocationService.setReached` for what that changes. */
@@ -218,6 +224,25 @@ class NotificationOptions : Record {
 
   /** The notification's one button. Empty means no button, which is what a build without it sends. */
   @Field val finish: String = ""
+
+  /** The channel's name in Settings. Empty leaves the channel as it is (see the service). */
+  @Field val channel: String = ""
+
+  /** The accent as `#RRGGBB`; empty means the system's tint. */
+  @Field val color: String = ""
+}
+
+/** What JS pushes to the notification: see `setProgress` in index.ts for each field. */
+class ProgressUpdate : Record {
+  @Field val text: String = ""
+
+  @Field val clock: String = ""
+
+  @Field val elapsedSeconds: Double = 0.0
+
+  @Field val shortText: String = ""
+
+  @Field val goalPercent: Int = -1
 }
 
 class StartOptions : Record {
@@ -235,6 +260,8 @@ class StartOptions : Record {
       putExtra(BatiLocationService.EXTRA_GPS_OFF, notification.gpsOff)
       putExtra(BatiLocationService.EXTRA_REACHED, notification.reached)
       putExtra(BatiLocationService.EXTRA_FINISH, notification.finish)
+      putExtra(BatiLocationService.EXTRA_CHANNEL, notification.channel)
+      putExtra(BatiLocationService.EXTRA_COLOR, notification.color)
       putExtra(BatiLocationService.EXTRA_MAX_SPEED, maxSpeedMs.toFloat())
     }
 }

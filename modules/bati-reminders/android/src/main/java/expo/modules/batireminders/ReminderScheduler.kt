@@ -6,6 +6,7 @@ import android.app.NotificationManager
 import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
+import android.graphics.Color
 import android.os.Build
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
@@ -196,19 +197,53 @@ internal object ReminderScheduler {
       }
     }
 
-    val labels = plan.optJSONObject("actionLabels")
-    val hour = LocalDay.timeOf(System.currentTimeMillis()).substringBefore(":").toInt()
+    val color = accentOf(plan)
     val builder =
       NotificationCompat
         .Builder(context, CHANNEL_ID)
-        .setSmallIcon(android.R.drawable.ic_popup_reminder)
+        .setSmallIcon(R.drawable.ic_stat_bati)
         .setContentTitle(title)
         .setStyle(NotificationCompat.BigTextStyle().bigText(body.ifEmpty { title }))
         .setContentIntent(tapIntent(context, due.date))
         .setAutoCancel(true)
         .setCategory(NotificationCompat.CATEGORY_REMINDER)
+        .setVisibility(NotificationCompat.VISIBILITY_PRIVATE)
+        .setPublicVersion(publicVersion(context, plan, color))
         .setTimeoutAfter(maxOf(0, LocalDay.endOf(due.date) - System.currentTimeMillis()))
     if (body.isNotEmpty()) builder.setContentText(body)
+    if (color != null) builder.setColor(color)
+    addActions(context, builder, due, plan.optJSONObject("actionLabels"))
+
+    try {
+      NotificationManagerCompat.from(context).notify(notificationId(due.date), builder.build())
+    } catch (_: SecurityException) {
+      // The grant was withdrawn between the check above and here. Nothing rang; Settings says why
+      // at the next launch, from `areEnabled`.
+    }
+  }
+
+  /** The plan's accent, or null: then the system's own tint. */
+  private fun accentOf(plan: JSONObject): Int? = runCatching { Color.parseColor(plan.optString("color")) }.getOrNull()
+
+  /** What a locked screen shows: the notification exists, its words stay private. */
+  private fun publicVersion(
+    context: Context,
+    plan: JSONObject,
+    color: Int?,
+  ) = NotificationCompat
+    .Builder(context, CHANNEL_ID)
+    .setSmallIcon(R.drawable.ic_stat_bati)
+    .setContentTitle(plan.optString("channelName", "Reminders"))
+    .apply { if (color != null) setColor(color) }
+    .build()
+
+  private fun addActions(
+    context: Context,
+    builder: NotificationCompat.Builder,
+    due: Due,
+    labels: JSONObject?,
+  ) {
+    val hour = LocalDay.timeOf(System.currentTimeMillis()).substringBefore(":").toInt()
     // First, and the only one of the three that answers the question the reminder asks: the session
     // was done somewhere Bati did not see. It opens the form for that day, and does not take the
     // reminder away: saving does (`clearToday`, or `clearDay` for another day), and a sheet closed unsaved leaves it standing.
@@ -217,17 +252,12 @@ internal object ReminderScheduler {
       builder.addAction(0, elsewhere, elsewhereIntent(context, due.date))
     }
     // One snooze a day: the second reminder offers only the pause.
-    if (!due.snooze && hour < LAST_SNOOZE_HOUR) {
-      builder.addAction(0, labels?.optString("snooze").orEmpty(), actionIntent(context, ACTION_SNOOZE, due.date))
+    val snooze = labels?.optString("snooze").orEmpty()
+    if (!due.snooze && hour < LAST_SNOOZE_HOUR && snooze.isNotEmpty()) {
+      builder.addAction(0, snooze, actionIntent(context, ACTION_SNOOZE, due.date))
     }
-    builder.addAction(0, labels?.optString("pause").orEmpty(), actionIntent(context, ACTION_PAUSE, due.date))
-
-    try {
-      NotificationManagerCompat.from(context).notify(notificationId(due.date), builder.build())
-    } catch (_: SecurityException) {
-      // The grant was withdrawn between the check above and here. Nothing rang; Settings says why
-      // at the next launch, from `areEnabled`.
-    }
+    val pause = labels?.optString("pause").orEmpty()
+    if (pause.isNotEmpty()) builder.addAction(0, pause, actionIntent(context, ACTION_PAUSE, due.date))
   }
 
   /** Whether `date` is the last day this phone will post before going quiet. */

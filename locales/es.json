@@ -839,6 +839,7 @@
     "expedition_pocket_hint": "Puedes guardar el móvil, la salida sigue.",
     "summary_too_short_body_outing": "Tu salida ha durado {{duration}}. Guárdala y cuenta para tu llama y tu juramento, o descártala y aquí no ha pasado nada.",
     "expedition_notification_finish": "Terminar",
+    "expedition_notification_channel": "Salidas en curso",
     "expedition_finish_confirm_title": "¿Terminar la salida?",
     "expedition_finish_confirm_body": "La pantalla se quedó encendida, así que confirma que quieres parar.",
     "expedition_finish_confirm_keep": "Seguir",

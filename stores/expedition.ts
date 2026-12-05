@@ -1,6 +1,6 @@
 import * as Haptics from "expo-haptics";
 import { create } from "zustand";
-import { formatClock } from "@/constants/distanceFormat";
+import { formatClock, formatDistance } from "@/constants/distanceFormat";
 import type { BuzzEvery } from "@/constants/outingDisplay";
 import { hasOutdoorSlot } from "@/db/expeditions";
 import { appendPoints, pointsOf } from "@/db/gps";
@@ -12,6 +12,7 @@ import {
   ensureNotificationPermission,
   isAvailable,
   type LocationFix,
+  type ProgressUpdate,
   requestPermission,
   type StartOptions,
   setProgress,
@@ -31,6 +32,7 @@ import {
 import {
   accept,
   EMPTY,
+  goalClockMs,
   goalReached,
   METRES_PER_LEAGUE,
   type OutingGoal,
@@ -159,8 +161,6 @@ let subscriptions: { remove(): void }[] = [];
 let buffer: LocationFix[] = [];
 /** Fixes since the notification line was last rewritten, see `PROGRESS_EVERY_FIXES`. */
 let fixesSinceProgress = 0;
-/** The wording the notification uses while no fix has landed, kept for `progressLine`. */
-let acquiringWord = "";
 /** The clock behind the notification's line, so it moves without a fix. Cleared by `end()`. */
 let progressTimer: ReturnType<typeof setInterval> | null = null;
 /**
@@ -231,34 +231,40 @@ export function bindSession(bridge: SessionBridge): void {
 }
 
 /**
- * The notification's second line, and the only surface an outing in a pocket has.
+ * What the notification says besides its state word, and the only surface an outing in a pocket
+ * has.
  *
- * The time comes first, because it is the only fact that always exists. The line used to be the
- * distance alone, so a walk whose sky never opened repeated "Finding the sky" for its whole
- * length - the one screen readable without unlocking, saying nothing about a walk that was
- * happening.
+ * The clock is not in `text`: the service draws it as a running chronometer from `elapsedSeconds`
+ * (and shows `clock` itself while paused), so the line carries the first figure that is not time.
+ * Before the first fix `text` is empty, because the state word already says the sky is not open:
+ * repeating it here printed "Finding the sky" twice.
  *
  * The seconds are `recordedDurationSeconds()`, the rule the panel and the journal already read,
  * so the notification cannot tell a third story about how long the hero has been out. It arrives
  * through `bindSession` rather than an import: `stores/session` imports this store, and the way
  * back was a require cycle, safe only while nothing used the other side at module scope.
  */
-function progressLine(
+function progressUpdate(
   track: TrackState,
   unit: DistanceUnit,
   view: LiveView,
   goal: OutingGoal | null,
   reached: boolean,
-): string {
+): ProgressUpdate {
   // Zero while no session holds the walk (the recovery card restarted the receiver and waits):
   // the trace's own span then, or the notification read 0:00 over a walk already under way.
   const traceSeconds =
     track.startedAt !== null && track.lastAt !== null ? (track.lastAt - track.startedAt) / 1000 : 0;
   const recordedSeconds = sessionBridge?.recordedSeconds() || Math.floor(traceSeconds);
-  const elapsed = formatClock(recordedSeconds * 1000);
+  const base = {
+    clock: formatClock(recordedSeconds * 1000),
+    elapsedSeconds: recordedSeconds,
+    shortText: formatDistance(track.distanceM, unit, i18n.language),
+    goalPercent: goalPercentOf(goal, track, reached),
+  };
   // `startedAt` is set by the first fix the gate accepts, so null is exactly "no sky yet" - the
   // same test the panel's status line makes.
-  if (track.startedAt === null) return `${elapsed} · ${acquiringWord}`;
+  if (track.startedAt === null) return { ...base, text: "", shortText: "" };
   // The notification's words come from i18n at `begin`, so its number follows the same language.
   const ctx = {
     track,
@@ -272,14 +278,25 @@ function progressLine(
     walkRun: view.walkRun,
     lapFromMs: null,
   };
-  // The clock is already on the line, so the second figure is the first one that is not it: the
-  // hero's big number, else their first small one, else the distance (today's line). The lap is a
-  // clock too: `32:04 · 3:12` is two unlabelled clocks, the confusion that removed moving time
-  // from the panel. That is why `lapFromMs` is null here and the line skips it.
+  // The clock is already carried by the chronometer, so the figure is the first one that is not
+  // it: the hero's big number, else their first small one, else the distance. The lap is a clock
+  // too: `32:04 · 3:12` is two unlabelled clocks, the confusion that removed moving time from the
+  // panel. That is why `lapFromMs` is null here and the line skips it.
   const places = resolvePlaces(view, ctx);
-  const second =
+  const figure =
     [places.big, ...places.small].find((m) => m !== "time" && m !== "lap") ?? "distance";
-  return `${elapsed} · ${figureText(second, ctx, false)}`;
+  return { ...base, text: figureText(figure, ctx, false) };
+}
+
+/** How much of the goal is met, 0 to 100, or -1 for a quest with none: the Live Update's bar. */
+function goalPercentOf(goal: OutingGoal | null, track: TrackState, reached: boolean): number {
+  if (goal === null) return -1;
+  if (reached) return 100;
+  const done =
+    goal.type === "time"
+      ? goalClockMs(track) / (goal.seconds * 1000)
+      : track.distanceM / goal.metres;
+  return Math.max(0, Math.min(100, Math.floor(done * 100)));
 }
 
 /**
@@ -301,7 +318,7 @@ function announceGoalReached(
 ): void {
   if (haptics) buzz("expedition.goalHaptic");
   setReached();
-  setProgress(progressLine(track, unit, view, goal, true));
+  setProgress(progressUpdate(track, unit, view, goal, true));
 }
 
 /** The one haptic call in this file, so a walk cannot end up with two ways of buzzing. */
@@ -368,7 +385,6 @@ export const useExpeditionStore = create<ExpeditionState>()((set, get) => ({
     fixesSinceProgress = 0;
     leaguesCrossed = 0;
     speedWindow = [];
-    acquiringWord = notification.acquiring;
     set({
       track: EMPTY,
       lastFix: null,
@@ -477,7 +493,7 @@ export const useExpeditionStore = create<ExpeditionState>()((set, get) => ({
         fixesSinceProgress += 1;
         if (fixesSinceProgress >= PROGRESS_EVERY_FIXES) {
           fixesSinceProgress = 0;
-          setProgress(progressLine(track, unit, view, goal, reached));
+          setProgress(progressUpdate(track, unit, view, goal, reached));
         }
         if (buffer.length >= FLUSH_EVERY) {
           flush(sessionUuid).catch((e) => reportError("expedition.flush", e));
@@ -527,7 +543,7 @@ export const useExpeditionStore = create<ExpeditionState>()((set, get) => ({
       // saying only "on the road" for half a minute, which is the half minute a hero is most
       // likely to look at it: they have just set off and want to see that something started.
       const tick = () =>
-        setProgress(progressLine(get().track, unit, view, goal, get().goalReached));
+        setProgress(progressUpdate(get().track, unit, view, goal, get().goalReached));
       tick();
       progressTimer = setInterval(tick, PROGRESS_EVERY_MS);
     }

@@ -26,7 +26,7 @@ import { computeSessionXp } from "./xp";
  */
 
 /** Same convention as DEV_HISTORY_NOTE: the marker is what makes the row removable. */
-export const DEV_EXPEDITION_NOTE = "__dev_expedition";
+export const DEV_EXPEDITION_NOTE = "Cold morning, steady legs. The loop round the lake felt easy.";
 
 /**
  * Where the demo outing happens.

@@ -23,6 +23,7 @@ import { getOrCreateBossFight } from "@/db/bossFights";
 import { clearSeededExpeditions, seedExpedition } from "@/db/devSeedExpedition";
 import { clearSeededHistory, countSeededSessions, seedHistory } from "@/db/devSeedHistory";
 import { preferences } from "@/db/preferences";
+import { baseRankOf, claimBases, claimStage, getVillageBuildings } from "@/db/village";
 import { useSettingsStore } from "@/stores/settings";
 import { useUserStore } from "@/stores/user";
 
@@ -228,6 +229,19 @@ export default function DevScreen() {
     [refresh],
   );
 
+  // For the store shots: every building claimed at its present stage, so the map shows no pending upgrade.
+  const claimVillage = useCallback(() => {
+    getVillageBuildings()
+      .then(async (buildings) => {
+        await claimStage(buildings);
+        await claimBases(
+          buildings.map((b) => ({ code: b.code, base: baseRankOf(buildings, b.code) })),
+        );
+        setStatus("Village claimed");
+      })
+      .catch((e: unknown) => setStatus(e instanceof Error ? e.message : "Claim failed"));
+  }, []);
+
   const clearSeed = useCallback(() => {
     clearSeededHistory()
       .then(() => {
@@ -365,6 +379,9 @@ export default function DevScreen() {
             </AppButton>
             <AppButton fullWidth={false} variant="outline" onPress={clearSeed}>
               Clear
+            </AppButton>
+            <AppButton fullWidth={false} variant="outline" onPress={claimVillage}>
+              Claim village
             </AppButton>
           </XStack>
           <Paragraph fontSize="2" color="textSecondary">

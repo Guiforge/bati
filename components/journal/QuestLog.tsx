@@ -560,7 +560,7 @@ function Ground({ data }: { data: QuestLogData }) {
         )}
         {session.ascentM != null && (
           <YStack>
-            <NNum fontSize={17}>{formatElevation(session.ascentM, distanceUnit)}</NNum>
+            <NNum fontSize={17}>{formatElevation(session.ascentM, distanceUnit, language)}</NNum>
             <NMuted fontSize={10.5}>{t("journal.ground_climbed")}</NMuted>
           </YStack>
         )}

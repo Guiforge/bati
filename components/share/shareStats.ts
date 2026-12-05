@@ -54,7 +54,7 @@ function outingStats(
         }
       : null,
     ascent > 0
-      ? { value: formatElevation(ascent, unit), label: t("journal.ground_climbed") }
+      ? { value: formatElevation(ascent, unit, language), label: t("journal.ground_climbed") }
       : null,
     xp(session, t, language),
   ];

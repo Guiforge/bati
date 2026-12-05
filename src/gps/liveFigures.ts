@@ -216,7 +216,7 @@ export function figureText(metric: OutingMetric, ctx: FigureContext, live: boole
     case "rateAvg":
       return formatRate(track.distanceM, track.movingMs, unit, language, rate);
     case "climb":
-      return formatElevation(track.ascentM, unit);
+      return formatElevation(track.ascentM, unit, language);
     case "remaining": {
       const goal = ctx.goal;
       if (goal === null) return "...";

@@ -109,7 +109,7 @@ export function LeaguesTable({
             end: true,
           })}
           {withClimb
-            ? cell(split.climbM === null ? "-" : formatElevation(split.climbM, unit), {
+            ? cell(split.climbM === null ? "-" : formatElevation(split.climbM, unit, language), {
                 gold: split.best,
                 end: true,
               })

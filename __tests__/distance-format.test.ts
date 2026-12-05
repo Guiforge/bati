@@ -33,6 +33,16 @@ describe("formatRate", () => {
   });
 });
 
+// Russian writes its metric symbols in Cyrillic; a Latin "km" there read as untranslated.
+test("Russian reads м, км, /км and км/ч, and keeps the imperial symbols", () => {
+  expect(formatDistance(8100, "metric", "ru")).toBe("8,10 км");
+  expect(formatDistance(500, "metric", "ru")).toBe("500 м");
+  expect(formatRate(1000, 358_000, "metric", "ru", "pace")).toBe("5:58 /км");
+  expect(formatRate(18_400, 3_600_000, "metric", "ru", "speed")).toBe("18,4 км/ч");
+  expect(formatElevation(245, "metric", "ru")).toBe("245 м");
+  expect(formatRate(1000, 312_000, "imperial", "ru", "pace")).toBe("8:22 /mi");
+});
+
 // The helper is the only converter in the app, so the numbers below are the contract: a mile is
 // 1609.344 m and a foot 0.3048 m, exactly, and nothing here may round its way past a threshold.
 
@@ -81,32 +91,32 @@ describe("formatDistance", () => {
 
 describe("formatPace", () => {
   test("five minutes for a kilometre", () => {
-    expect(formatPace(1000, 300_000, "metric")).toBe("5:00 /km");
+    expect(formatPace(1000, 300_000, "metric", "en")).toBe("5:00 /km");
   });
 
   test("the same run, per mile", () => {
     // 300 s/km × 1.609344 = 482.8 s = 8:03.
-    expect(formatPace(1000, 300_000, "imperial")).toBe("8:03 /mi");
-    expect(formatPace(1609.344, 482_803, "imperial")).toBe("8:03 /mi");
+    expect(formatPace(1000, 300_000, "imperial", "en")).toBe("8:03 /mi");
+    expect(formatPace(1609.344, 482_803, "imperial", "en")).toBe("8:03 /mi");
   });
 
   test("minutes are not clamped to an hour", () => {
-    expect(formatPace(100, 378_000, "metric")).toBe("63:00 /km");
+    expect(formatPace(100, 378_000, "metric", "en")).toBe("63:00 /km");
   });
 
   test("nothing covered, or no time on the clock, is not a pace", () => {
-    expect(formatPace(0, 300_000, "metric")).toBe("...");
-    expect(formatPace(1000, 0, "metric")).toBe("...");
-    expect(formatPace(Number.NaN, 1, "metric")).toBe("...");
+    expect(formatPace(0, 300_000, "metric", "en")).toBe("...");
+    expect(formatPace(1000, 0, "metric", "en")).toBe("...");
+    expect(formatPace(Number.NaN, 1, "metric", "en")).toBe("...");
   });
 
   // Live on a Fairphone 6, twenty-eight seconds into a walk that had not started: the panel read
   // "0 m" and "20049:10 /km" on the line under it. Receiver noise arrives before the anchor moves,
   // and a pace divided by centimetres is not surprising, it is nonsense.
   test("receiver noise under the reducer's threshold is not a pace", () => {
-    expect(formatPace(0.02, 28_000, "metric")).toBe("...");
-    expect(formatPace(RULES.movingThresholdM - 0.01, 28_000, "metric")).toBe("...");
-    expect(formatPace(RULES.movingThresholdM, 28_000, "metric")).toBe("46:40 /km");
+    expect(formatPace(0.02, 28_000, "metric", "en")).toBe("...");
+    expect(formatPace(RULES.movingThresholdM - 0.01, 28_000, "metric", "en")).toBe("...");
+    expect(formatPace(RULES.movingThresholdM, 28_000, "metric", "en")).toBe("46:40 /km");
   });
 });
 
@@ -148,15 +158,15 @@ describe("formatElevation", () => {
   // A height is never a distance on the road: 1200 m of climb is a mountain day, and "1.20 km"
   // reads as how far it was.
   test("stays in metres, or feet, however high", () => {
-    expect(formatElevation(0, "metric")).toBe("0 m");
-    expect(formatElevation(245.4, "metric")).toBe("245 m");
-    expect(formatElevation(1200, "metric")).toBe("1200 m");
-    expect(formatElevation(1200, "imperial")).toBe("3937 ft");
+    expect(formatElevation(0, "metric", "en")).toBe("0 m");
+    expect(formatElevation(245.4, "metric", "en")).toBe("245 m");
+    expect(formatElevation(1200, "metric", "en")).toBe("1200 m");
+    expect(formatElevation(1200, "imperial", "en")).toBe("3937 ft");
   });
 
   test("refuses what is not a height", () => {
-    expect(formatElevation(Number.NaN, "metric")).toBe("...");
-    expect(formatElevation(-3, "metric")).toBe("...");
+    expect(formatElevation(Number.NaN, "metric", "en")).toBe("...");
+    expect(formatElevation(-3, "metric", "en")).toBe("...");
   });
 });
 

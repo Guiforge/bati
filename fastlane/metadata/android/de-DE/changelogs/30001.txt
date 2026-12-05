@@ -1,0 +1,2 @@
+- Die Kacheln der Schnellaktionen schneiden den Namen der Aktivität nicht mehr ab.
+- Auf Russisch stehen Strecken und Tempo jetzt in км und м.

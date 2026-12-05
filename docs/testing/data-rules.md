@@ -354,7 +354,7 @@ protectDismissedDay, protectDismissals, backupWordsPending, passwordRemindersOn,
 passwordCheckStep/Due/Ignored, customAvatarUri (the pre-`customAvatar` cache path), crashLog, errorLog, eventLog, updateCheck,
 updateCheckedAt, updateDismissed, updateLatest, notesSeenVersion, languageChosenOn, guidesSeen,
 recentCameoLines, comebackGreetedAfter, backupEncryption, syncServer, syncWifiOnly,
-reminderAskedAt, reminderStreakFrom, reminderOfferDismissed, villageQualityLevel (R34c). `db/backup.ts:420-461`.
+reminderAskedAt, reminderStreakFrom, reminderOfferDismissed, widgetOfferClosed, villageQualityLevel (R34c). `db/backup.ts:420-461`.
 `savedSession` is dropped from a restored file and not kept. `db/backup.ts:469`.
 Invariant: after restore, each key above has the value it had before the restore, or is absent
 if it was absent; `savedSession` is absent.

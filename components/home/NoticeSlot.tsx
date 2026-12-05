@@ -12,6 +12,7 @@ import { SyncCard } from "@/components/home/SyncCard";
 import { syncNoticeKind } from "@/components/home/syncNoticeKind";
 import { UpdateCard } from "@/components/home/UpdateCard";
 import { WhatsNewCard } from "@/components/home/WhatsNewCard";
+import { WidgetCard } from "@/components/home/WidgetCard";
 import { SessionRecoveryCard } from "@/components/session/SessionRecoveryCard";
 import { lightWeekReason, lightWeekUntil } from "@/db/lightWeek";
 import { getActivePause, getZone, type Zone } from "@/db/pause";
@@ -24,6 +25,7 @@ import { reminderCardKind } from "@/src/reminders";
 import { reportError } from "@/src/reportError";
 import { checkForUpdate } from "@/src/updateCheck";
 import { hasUnseenNotes, releaseNotes } from "@/src/whatsNew";
+import { widgetOfferDue } from "@/src/widgetOffer";
 import { useSettingsStore } from "@/stores/settings";
 import { useSyncStore } from "@/stores/sync";
 
@@ -76,6 +78,7 @@ function Slot({ onLightWeekAnswered }: { onLightWeekAnswered?: () => void }) {
         p2pApart(),
         breakOfferDue(),
         getZone(),
+        widgetOfferDue(),
       ])
         .then(
           ([
@@ -93,6 +96,7 @@ function Slot({ onLightWeekAnswered }: { onLightWeekAnswered?: () => void }) {
             apart,
             breakOffer,
             sparedZone,
+            widget,
           ]) => {
             if (cancelled) return;
             const sync = syncNoticeKind({
@@ -113,6 +117,7 @@ function Slot({ onLightWeekAnswered }: { onLightWeekAnswered?: () => void }) {
               ["update", update !== null],
               ["protect", protect],
               ["reminder", reminder !== null],
+              ["widget", widget],
               ["zone", sparedZone !== null],
               ["passwordCheck", password],
             ];
@@ -159,6 +164,8 @@ function Slot({ onLightWeekAnswered }: { onLightWeekAnswered?: () => void }) {
       return <ProtectCard />;
     case "reminder":
       return <ReminderCard />;
+    case "widget":
+      return <WidgetCard />;
     case "breakOffer":
       return <BreakOfferCard />;
     case "zone":

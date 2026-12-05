@@ -2792,6 +2792,10 @@
     "version_label": "Version {{version}}, nouveautés",
     "all_releases": "Les notes de toutes les versions"
   },
+  "widgetCard": {
+    "line": "Ta flamme sur l'écran d'accueil ?",
+    "action": "L'ajouter"
+  },
   "reminders": {
     "win_on": "Rappel activé. Tu peux changer les jours dans les Réglages.",
     "win_yes": "Rappelle-moi",

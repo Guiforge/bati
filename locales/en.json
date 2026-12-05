@@ -2688,6 +2688,10 @@
     "version_label": "Version {{version}}, what's new",
     "all_releases": "Every version's notes"
   },
+  "widgetCard": {
+    "line": "Put your flame on the home screen?",
+    "action": "Add it"
+  },
   "reminders": {
     "win_on": "Reminder on. You can change the days in Settings.",
     "win_yes": "Remind me",

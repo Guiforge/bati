@@ -174,6 +174,15 @@ describe("a tap on the map", () => {
     expect(onTap.mock.calls).toEqual([[{ kind: "building", ownerId: "building:training_dummy" }]]);
   });
 
+  test("with a bubble up (tapsOff), the map ignores the tap that closes it", async () => {
+    const i = input();
+    const onTap = jest.fn();
+    const hit = opaquePoint(compose(i), framed(i));
+    await opened(i, { onTap, tapsOff: true });
+    await tapAt(hit.screen[0], hit.screen[1]);
+    expect(onTap).not.toHaveBeenCalled();
+  });
+
   test("on bare ground far from everything, onTap gets null", async () => {
     const onTap = jest.fn();
     await opened(input(), { onTap });

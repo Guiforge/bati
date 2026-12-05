@@ -1024,6 +1024,7 @@ export function VillageScene({ iso = INTEGRATION }: { iso?: boolean } = {}) {
               },
             }}
             onTap={onTap}
+            tapsOff={bulle !== null || villager !== null}
             // the two scrims of heroLayers: the status bar's, and the title block's at the foot
             band={{ top: insets.top + 48, bottom: heroHeight - titleTop + 24, walk: WALK_SCRIM }}
             onWalk={setWalk}

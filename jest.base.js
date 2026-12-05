@@ -27,7 +27,9 @@ const base = {
     "/node_modules/@react-native/babel-preset/",
   ],
   testMatch: ["**/__tests__/**/*.{spec,test}.{js,jsx,ts,tsx}"],
-  testPathIgnorePatterns: ["/node_modules/", "/.claude/worktrees/"],
+  testPathIgnorePatterns: ["/node_modules/", "/.claude/worktrees/", "/modules/bati-play/"],
+  // A local clone of Guiforge/bati-play (git-ignored) is not part of this tree.
+  modulePathIgnorePatterns: ["<rootDir>/modules/bati-play/"],
   coverageReporters: ["text", "lcov", "html"],
   setupFilesAfterEnv: ["<rootDir>/jest.setup.ts"],
   globalSetup: "<rootDir>/__tests__/helpers/assetStubs.js",

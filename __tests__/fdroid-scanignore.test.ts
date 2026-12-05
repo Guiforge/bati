@@ -46,6 +46,16 @@ function scannerObjectsTo(gradle: string): boolean {
   return LOCAL_MAVEN_URL.test(gradle) || USUAL_SUSPECTS.test(gradle);
 }
 
+/**
+ * The local modules this repo owns. `bati-play` is not one: it is Guiforge/bati-play, ignored by
+ * the VCS, cloned only by the play build and by hand, and its Gradle file names Google's billing
+ * library on purpose. F-Droid never sees it (docs/play-module.md), so a local clone must not fail
+ * this gate.
+ */
+function ownModules(names: string[]): string[] {
+  return names.filter((name) => name !== "bati-play");
+}
+
 function gradleFilesOf(pkgDir: string): string[] {
   const android = path.join(pkgDir, "android");
   if (!fs.existsSync(android)) return [];
@@ -74,11 +84,29 @@ describe("our own modules", () => {
   // `scandelete` covers node_modules only: a flagged line here is not deleted, it fails the build.
   test("no local module's build.gradle holds anything the scanner objects to", () => {
     const dir = path.join(ROOT, "modules");
-    const flagged = fs
-      .readdirSync(dir)
+    const flagged = ownModules(fs.readdirSync(dir))
       .flatMap((name) => gradleFilesOf(path.join(dir, name)))
       .filter((file) => scannerObjectsTo(fs.readFileSync(file, "utf8")));
     expect(flagged).toEqual([]);
+  });
+});
+
+describe("the Play module's local clone", () => {
+  test("is skipped by the scan above, and ignored by the VCS", () => {
+    expect(ownModules(["bati-crypto", "bati-play", "bati-reminders"])).toEqual([
+      "bati-crypto",
+      "bati-reminders",
+    ]);
+    expect(fs.readFileSync(path.join(ROOT, ".gitignore"), "utf8")).toMatch(
+      /^modules\/bati-play\/$/m,
+    );
+  });
+
+  test("a build.gradle like the one the clone holds is something the scanner objects to", () => {
+    // If this stops holding, the skip above is no longer needed.
+    expect(scannerObjectsTo("implementation 'com.android.billingclient:billing-ktx:9.1.0'")).toBe(
+      true,
+    );
   });
 });
 

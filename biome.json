@@ -18,7 +18,8 @@
       "!ds-bundle",
       "!.github",
       "!docs/legal/**/*.html",
-      "!drizzle"
+      "!drizzle",
+      "!modules/bati-play"
     ]
   },
   "formatter": {

@@ -1,0 +1,59 @@
+# The Play module
+
+Part of [Publishing through F-Droid](fdroid.md). The Google Play native module (Billing and
+In-App Review) is its own public repository, [Guiforge/bati-play](https://github.com/Guiforge/bati-play)
+(MIT), and not a folder of this one. Decision of 2026-12-06.
+
+## Why a separate repository
+
+The module links proprietary Google libraries, which F-Droid's scanner flags, and `scandelete`
+in our recipe covers `node_modules` only. Kept here, the module would need an fdroiddata merge
+request (`rm: modules/bati-play`) and a promise that nothing else ever lands beside it. Kept
+there, the F-Droid source tree holds no Google library at all and the recipe stays as it is.
+
+## How it works
+
+- [`release.yml`](../.github/workflows/release.yml) names one commit of `Guiforge/bati-play` in
+  `PLAY_MODULE_REF`, at the top of the file. The `play` build clones it into `modules/bati-play`
+  before `expo prebuild` autolinks `modules/`, and checks that `HEAD` is that commit.
+- The `foss` build never clones it, and fails (`No Play module in the foss build`) if the
+  directory exists. Its APK guards (`No Google Play Billing`, `No Google code`) stay as the proof.
+- The JavaScript never imports the folder: [`src/plus.ts`](../src/plus.ts) and
+  [`src/review.ts`](../src/review.ts) reach it by name with `requireOptionalNativeModule("BatiPlay")`,
+  which is `null` everywhere the module is absent (jest, F-Droid, GitHub, local builds).
+  `__tests__/play-module-not-imported.test.ts` holds that line.
+- `modules/bati-play/` is git-ignored, and biome, tsc, knip, jest and
+  `__tests__/fdroid-scanignore.test.ts` skip it, so a local clone breaks none of them.
+- The play build asks for one permission more than the foss one:
+  [`fdroid/expected-permissions-play.txt`](../fdroid/expected-permissions-play.txt) is the list the
+  `Permission list` step reads for that variant.
+
+## Bump the module
+
+1. Merge the change in `Guiforge/bati-play` (its CI compiles the module inside this app).
+2. Read the diff since the pinned commit, Gradle dependency bumps included: they are what the
+   Play build ships.
+3. Put the new full commit sha in `PLAY_MODULE_REF`, in a pull request here. The owner reviews it,
+   because it changes what the release workflow builds.
+
+Never a branch or a tag name: the build checks that `HEAD` equals the value.
+
+## Local development
+
+```bash
+git clone https://github.com/Guiforge/bati-play modules/bati-play
+EXPO_PUBLIC_DISTRIBUTION=play npx expo run:android
+```
+
+Remove the clone to get back to what F-Droid builds. After a Gradle build, `cd android && ./gradlew --stop`.
+
+## Launch-day checklist
+
+1. Create the products in Play Console (ids in `src/plus.ts`).
+2. Set `LIMITS` in `src/plus.ts`.
+3. Flip `PLUS_ON_SALE` in `src/distribution.ts`.
+4. Add the purchase sentence to the privacy policy.
+5. Update the Play listing and the changelog.
+6. Add a line to `MaintainerNotes` in the recipe.
+7. Test a purchase on a closed track.
+8. Run `scripts/upgrade-check.sh` (previous APK over new).

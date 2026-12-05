@@ -6,7 +6,7 @@ head_title: "Privacy policy for Bati"
 description: "Bati collects nothing about you. No account, no server of ours, no analytics. Offline first, with three exceptions, all off by default: the map, which tells a tile host roughly where you go, a daily question to GitHub about a newer version, and device sync, which sends your history encrypted to a server you choose."
 type: legal
 status: active
-updated: 2026-11-30
+updated: 2026-12-05
 permalink: /privacy/
 related: [../planning/roadmap.md]
 ---
@@ -42,7 +42,7 @@ francés: **<contact@getbati.app>**
 
 # Privacy Policy for Bati
 
-**Last updated: 30 November 2026**
+**Last updated: 5 December 2026**
 
 Bati is an offline-first training app. It has no account, no server of its own, and no analytics.
 This page exists because both app stores require a privacy policy URL, and because the short
@@ -275,7 +275,8 @@ photos it holds, the boss's included. The editor reminds you not to use a photo 
 their consent. It goes only where you send it from your phone's share sheet, and it is not
 encrypted. Photos you add to a session or an outing in the Journal (three at most) are shrunk the
 same way, and the re-encoding removes the location and camera data the original carried; they leave
-the phone only in a backup you make, an encrypted sync, or a share you choose. Decline the permission and the app works normally with the built-in images.
+the phone only in a backup you make, an encrypted sync, or a share you choose. Photos are chosen in Android's own photo picker: the app asks for no storage
+permission and sees only the images you pick. Without a photo, the app works normally with the built-in images.
 
 **Home-screen widget (Android, optional).** The flame widget reads your flame from
 the same on-device database.
@@ -370,7 +371,7 @@ Questions about this policy, and anything else (a bug, an idea, a feature you wi
 
 # Politique de confidentialité de Bati
 
-**Dernière mise à jour : 30 novembre 2026**
+**Dernière mise à jour : 5 décembre 2026**
 
 Bati est une application d'entraînement hors ligne d'abord. Pas de compte, pas de serveur à nous,
 pas d'analytics. Cette page existe parce que les deux stores exigent une URL de politique de
@@ -631,8 +632,9 @@ quelqu'un sans son accord. Il ne va que là où vous l'envoyez depuis le partage
 pas chiffré. Les photos que vous ajoutez à une séance ou à une sortie dans le Journal (trois au plus)
 sont réduites de la même façon, et le réencodage retire la position et les données de l'appareil photo
 de l'original ; elles ne quittent le téléphone que dans une sauvegarde que vous faites, une
-synchronisation chiffrée, ou un partage que vous choisissez. Vous pouvez refuser :
-l'application fonctionne normalement avec les images intégrées.
+synchronisation chiffrée, ou un partage que vous choisissez. Les photos se choisissent dans le
+sélecteur photo d'Android : l'application ne demande aucune autorisation de stockage et ne voit que
+les images choisies. Sans photo, l'application fonctionne normalement avec les images intégrées.
 
 **Widget d'écran d'accueil (Android, facultatif).** Le widget de flamme lit votre régularité
 dans la même base locale.

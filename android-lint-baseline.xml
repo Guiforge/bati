@@ -2,17 +2,6 @@
 <issues format="6" by="lint 9.2.1" type="baseline" client="gradle" dependencies="false" name="AGP (9.2.1)" variant="all" version="9.2.1">
 
     <issue
-        id="ScopedStorage"
-        message="WRITE_EXTERNAL_STORAGE no longer provides write access when targeting Android 10+"
-        errorLine1="  &lt;uses-permission android:name=&quot;android.permission.WRITE_EXTERNAL_STORAGE&quot; android:maxSdkVersion=&quot;32&quot; tools:replace=&quot;android:maxSdkVersion&quot;/>"
-        errorLine2="                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/AndroidManifest.xml"
-            line="10"
-            column="34"/>
-    </issue>
-
-    <issue
         id="NewApi"
         message="`android:windowSplashScreenBehavior` requires API level 33 (current min is 24)"
         errorLine1="    &lt;item name=&quot;android:windowSplashScreenBehavior&quot;>icon_preferred&lt;/item>"

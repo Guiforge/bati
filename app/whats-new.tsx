@@ -9,6 +9,7 @@ import { Card } from "@/components/common/Card";
 import { Paragraph } from "@/components/common/Paragraph";
 import { ScreenBackButton } from "@/components/common/ScreenBackButton";
 import { ExternalLink, ScrollText } from "@/components/icons";
+import { RELEASES_PAGE_OFFERED } from "@/src/distribution";
 import { reportError } from "@/src/reportError";
 import { appVersion } from "@/src/updateCheck";
 import { ALL_RELEASES_URL, markNotesSeen, releaseNotes } from "@/src/whatsNew";
@@ -61,19 +62,21 @@ export default function WhatsNewScreen() {
         </Card>
 
         {/* A hero who skipped versions sees only this one's notes; the rest are one page away. */}
-        <AppButton
-          testID="whats-new-all-releases"
-          variant="outline"
-          mt="3"
-          iconAfter={<ExternalLink size={16} color="textSecondary" />}
-          onPress={() => {
-            Linking.openURL(ALL_RELEASES_URL).catch((error: unknown) => {
-              reportError("whatsNew.openReleases", error);
-            });
-          }}
-        >
-          {t("whats_new.all_releases")}
-        </AppButton>
+        {RELEASES_PAGE_OFFERED ? (
+          <AppButton
+            testID="whats-new-all-releases"
+            variant="outline"
+            mt="3"
+            iconAfter={<ExternalLink size={16} color="textSecondary" />}
+            onPress={() => {
+              Linking.openURL(ALL_RELEASES_URL).catch((error: unknown) => {
+                reportError("whatsNew.openReleases", error);
+              });
+            }}
+          >
+            {t("whats_new.all_releases")}
+          </AppButton>
+        ) : null}
       </RNScrollView>
     </YStack>
   );

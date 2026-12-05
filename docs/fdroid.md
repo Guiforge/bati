@@ -269,9 +269,11 @@ the Play install-referrer library, for one reminder three idle days late. Removi
 patch script, the reminder, and twenty-two of the app's thirty-three Android permissions in one
 move. See [gameplay/oaths.md](gameplay/oaths.md) for what the product lost.
 
-What remains is `plugins/withAndroidTrimPermissions.js`, which drops four permissions the app
+What remains is `plugins/withAndroidTrimPermissions.js`, which drops six permissions the app
 never exercises: a camera `expo-image-picker` declares and nothing opens, the dev-client's
-overlay, and two kept from the `expo-audio` years — the microphone and `MODIFY_AUDIO_SETTINGS`.
+overlay, two kept from the `expo-audio` years — the microphone and `MODIFY_AUDIO_SETTINGS` — and
+the external-storage pair, which the system photo picker and the Storage Access Framework make
+unnecessary.
 `expo-audio` itself is gone since 2026-11-30 (the beeps are a SoundPool in `modules/bati-beeps`);
 both markers stay so the next audio library cannot bring them back unseen.
 

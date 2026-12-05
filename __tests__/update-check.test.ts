@@ -235,6 +235,7 @@ describe("the distribution decides who is offered the update", () => {
 
       expect(app.DISTRIBUTION).toBe(distribution);
       expect(app.UPDATE_CHECK_OFFERED).toBe(false);
+      expect(app.RELEASES_PAGE_OFFERED).toBe(distribution === "fdroid");
       await expect(app.checkForUpdate()).resolves.toBeNull();
       expect(fetchMock).not.toHaveBeenCalled();
     },
@@ -250,6 +251,7 @@ describe("the distribution decides who is offered the update", () => {
 
       expect(app.DISTRIBUTION).toBe("github");
       expect(app.UPDATE_CHECK_OFFERED).toBe(true);
+      expect(app.RELEASES_PAGE_OFFERED).toBe(true);
       await expect(app.checkForUpdate()).resolves.toBe("9.9.9");
       expect(fetchMock).toHaveBeenCalledTimes(1);
     },

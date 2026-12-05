@@ -9,7 +9,7 @@ import {
 import { encodePhoto } from "@/src/exercisePhoto";
 import { reportError } from "@/src/reportError";
 
-export type PhotoOutcome = "added" | "full" | "denied" | "cancelled";
+export type PhotoOutcome = "added" | "full" | "cancelled";
 
 /**
  * `expo-image-picker` copies the original, EXIF and GPS included, into the app cache. Once the
@@ -49,9 +49,6 @@ export async function chooseSessionPhotos(
 ): Promise<PhotoOutcome> {
   const room = MAX_SESSION_PHOTOS - live;
   if (room <= 0) return "full";
-  const permission = await ImagePicker.requestMediaLibraryPermissionsAsync();
-  if (!permission.granted) return "denied";
-
   const picked = await ImagePicker.launchImageLibraryAsync({
     mediaTypes: ImagePicker.MediaTypeOptions.Images,
     allowsMultipleSelection: true,

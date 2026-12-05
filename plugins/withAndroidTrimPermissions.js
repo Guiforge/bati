@@ -34,6 +34,11 @@ const { withAndroidManifest } = require("expo/config-plugins");
  *   stream and needs no permission. Kept stripped so a future library cannot bring it back unseen.
  * - **SYSTEM_ALERT_WINDOW** — drawing over other apps, from the dev-client tooling. Nothing in a
  *   release build has any business with it.
+ * - **READ_/WRITE_EXTERNAL_STORAGE** — declared by expo-image-picker and expo-file-system, capped
+ *   at API 32. Every photo goes through the system photo picker (`PickVisualMedia`), every backup
+ *   and import through the Storage Access Framework, and both hand back a granted `content://`
+ *   URI: no storage permission is ever needed. A `file://` intent from an app that targets
+ *   API 23 or older is the one thing this costs, on Android 8 and 9 only.
  *
  * If a feature ever needs one of these — taking an avatar photo with the camera, say — delete it
  * from the list rather than working around it. A permission removed here fails silently at
@@ -46,6 +51,8 @@ const REMOVE = [
   "android.permission.RECORD_AUDIO",
   "android.permission.MODIFY_AUDIO_SETTINGS",
   "android.permission.SYSTEM_ALERT_WINDOW",
+  "android.permission.READ_EXTERNAL_STORAGE",
+  "android.permission.WRITE_EXTERNAL_STORAGE",
 ];
 
 module.exports = function withAndroidTrimPermissions(config) {
@@ -67,7 +74,12 @@ module.exports = function withAndroidTrimPermissions(config) {
     manifest["uses-permission"] = [
       ...existing.filter((p) => !remove.includes(p.$?.["android:name"])),
       ...remove.map((name) => ({
-        $: { "android:name": name, "tools:node": "remove" },
+        $: {
+          "android:name": name,
+          "tools:node": "remove",
+          // Lint's ScopedStorage check reads the marker as a request for the permission it deletes.
+          ...(name.endsWith("_EXTERNAL_STORAGE") ? { "tools:ignore": "ScopedStorage" } : {}),
+        },
       })),
     ];
 

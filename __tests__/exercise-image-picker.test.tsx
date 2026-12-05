@@ -121,7 +121,6 @@ describe("picking a photo", () => {
     requestPermission.mockClear();
     launchLibrary.mockClear();
     mockSave.mockResolvedValue({ base64: "QUJD" });
-    requestPermission.mockResolvedValue({ granted: true });
     launchLibrary.mockResolvedValue({ canceled: false, assets: [{ uri: "file:///tmp/a.jpg" }] });
   });
 
@@ -131,15 +130,13 @@ describe("picking a photo", () => {
     expect(onChange).toHaveBeenCalledWith("data:image/jpeg;base64,QUJD");
   });
 
-  it("says so when the photo permission is refused, instead of doing nothing", async () => {
-    // A silently-declined permission is what made the avatar row inert forever.
-    requestPermission.mockResolvedValue({ granted: false });
-
+  it("opens the system photo picker without asking for a storage permission", async () => {
+    // The picker hands back only what the hero chose, and the APK no longer holds
+    // READ_EXTERNAL_STORAGE: asking for it would answer "denied" on Android 12 and older.
     await tapPhotoTile();
 
-    expect(launchLibrary).not.toHaveBeenCalled();
-    expect(mockShowError).toHaveBeenCalled();
-    expect(onChange).not.toHaveBeenCalled();
+    expect(requestPermission).not.toHaveBeenCalled();
+    expect(launchLibrary).toHaveBeenCalled();
   });
 
   it("changes nothing, and says nothing, when the hero backs out of the picker", async () => {

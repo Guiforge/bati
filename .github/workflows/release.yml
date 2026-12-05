@@ -225,8 +225,8 @@ jobs:
       # The generated default builds four architectures; the two x86 ones exist for emulators (no
       # phone ships them). The foss APK keeps armeabi-v7a because phones running a 32-bit
       # Android cannot install anything else (#227), at 10.8 MiB more for everyone: one APK and one
-      # versionCode, like Joplin and Miroji on f-droid.org. Play stays arm64: the
-      # issue is about F-Droid, and 32-bit there would be an untested answer from Play after the tag.
+      # versionCode, like Joplin and Miroji on f-droid.org. Play gets both too: the AAB hands each
+      # phone only its own ABI, so 32-bit costs arm64 users nothing there.
       # R8 minify + resource shrinking cut the dex from
       # ~18 MB to a fraction. All passed here rather than written into gradle.properties so a
       # local `expo run:android` keeps building fat and fast, and android/ stays drift-free;
@@ -240,7 +240,7 @@ jobs:
         run: |
           tasks=(assembleRelease)
           abis=armeabi-v7a,arm64-v8a
-          if [ "$VARIANT" = play ]; then tasks+=(bundleRelease); abis=arm64-v8a; fi
+          if [ "$VARIANT" = play ]; then tasks+=(bundleRelease); fi
           ./gradlew "${tasks[@]}" --no-daemon \
             -PreactNativeArchitectures="$abis" \
             -Pandroid.enableMinifyInReleaseBuilds=true \

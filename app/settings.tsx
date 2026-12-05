@@ -432,13 +432,6 @@ export default function SettingsScreen() {
 
   const pickCustomAvatar = useCallback(async () => {
     try {
-      const permission = await ImagePicker.requestMediaLibraryPermissionsAsync();
-      if (!permission.granted) {
-        // A silently-declined permission used to make this row do nothing, forever.
-        showError(t("settings.photos_denied"));
-        return;
-      }
-
       const result = await ImagePicker.launchImageLibraryAsync({
         mediaTypes: ImagePicker.MediaTypeOptions.Images,
         allowsEditing: true,

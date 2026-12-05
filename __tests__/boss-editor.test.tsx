@@ -74,7 +74,6 @@ jest.mock("@/db/heroBosses", () => ({
   }),
 }));
 jest.mock("expo-image-picker", () => ({
-  requestMediaLibraryPermissionsAsync: jest.fn().mockResolvedValue({ granted: true }),
   launchImageLibraryAsync: jest
     .fn()
     .mockResolvedValue({ canceled: false, assets: [{ uri: "file:///album/boss.jpg" }] }),

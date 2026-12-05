@@ -328,7 +328,8 @@ enabled on purpose — the same argument applies and a wrong call there is 295 b
 phone sold with a 32-bit Android, like the Galaxy A02, can install nothing else. f-droid.org could
 give those megabytes back on its own with one APK per ABI (`VercodeOperation`), at the price of a
 permanent versionCode jump, two builds per release, and changelogs that are named after the
-versionCode. Joplin and Miroji ship one APK there too. Play keeps arm64 alone.
+versionCode. Joplin and Miroji ship one APK there too. Play gets both ABIs in its AAB, and serves each phone
+only its own.
 
 What is left is the 21 MiB of art. Every file is already WebP and has been through one sizing
 pass; a second pass has to start by measuring the slot each one actually renders into, the way

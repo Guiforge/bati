@@ -159,7 +159,7 @@ export type ReminderCardKind = "check" | "offer" | null;
  * slot is `NoticeSlot`'s call (components/home/noticeOrder.ts), which shows one notice at a time:
  *
  * - `check`: three reminders in a row went by untouched, and Home has not asked this month;
- * - `offer`: the hero has logged a session, never chose days, and did not close this before.
+ * - `offer`: the hero has logged two sessions, never chose days, and did not close this before.
  */
 export async function reminderCardKind(now = new Date()): Promise<ReminderCardKind> {
   if (!Reminders.isAvailable()) return null;
@@ -181,7 +181,7 @@ export async function reminderCardKind(now = new Date()): Promise<ReminderCardKi
     reminderPrefs.offerDismissed(),
     getSessionAggregates(),
   ]);
-  return !dismissed && Object.keys(days).length === 0 && totalSessions > 0 ? "offer" : null;
+  return !dismissed && Object.keys(days).length === 0 && totalSessions >= 2 ? "offer" : null;
 }
 
 /**
@@ -209,15 +209,15 @@ export async function enableReminders(
   return true;
 }
 
-/** The victory screens that offer the reminder: the hero's 1st completed session, and the 3rd. */
-export const WIN_OFFER_SESSIONS = [1, 3];
+/** The victory screens that offer the reminder: the hero's 2nd completed session, and the 4th. */
+export const WIN_OFFER_SESSIONS = [2, 4];
 /** "Not now" answers after which the victory screen stops asking. */
 export const WIN_OFFER_MAX_NOT_NOWS = 2;
 
 /**
  * What the victory screen offers right after a session was kept: the weekdays to remind on, or null
  * when it stays quiet (reminders on, days chosen, the Home offer closed, two "Not now", or any
- * other session than the 1st and 3rd). Same rules as `ReminderCard`'s offer, plus the moment.
+ * other session than the 2nd and 4th). Same rules as `ReminderCard`'s offer, plus the moment.
  */
 export async function winReminderOffer(now = new Date()): Promise<{
   days: Weekday[];

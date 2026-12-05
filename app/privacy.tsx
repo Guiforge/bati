@@ -6,6 +6,7 @@ import { Card } from "@/components/common/Card";
 import { Paragraph } from "@/components/common/Paragraph";
 import { ScreenBackButton } from "@/components/common/ScreenBackButton";
 import { ShieldCheck } from "@/components/icons";
+import { UPDATE_CHECK_OFFERED } from "@/src/distribution";
 import { MINIMUM_AGE } from "@/src/minimumAge";
 
 /**
@@ -13,6 +14,8 @@ import { MINIMUM_AGE } from "@/src/minimumAge";
  * is that the app never touches one until the hero switches the map on. The same text is
  * published at the URL both stores require (docs/legal/privacy.md); this screen is what a hero
  * can actually reach mid-flight.
+ *
+ * The builds without the update check (Play, F-Droid) read the variants that do not describe it.
  *
  * Sections are listed rather than hand-written so adding one is a locale change, not a JSX one.
  */
@@ -47,7 +50,7 @@ export default function PrivacyScreen() {
       <RNScrollView contentContainerStyle={{ padding: 16, gap: 12, paddingBottom: 24 }}>
         <Card gap="3">
           <Paragraph color="text" fontWeight="700">
-            {t("privacy.summary")}
+            {t(UPDATE_CHECK_OFFERED ? "privacy.summary" : "privacy.summary_no_update")}
           </Paragraph>
         </Card>
 
@@ -57,7 +60,12 @@ export default function PrivacyScreen() {
               {t(`privacy.${section}_title`)}
             </Text>
             <Paragraph color="textSecondary">
-              {t(`privacy.${section}_body`, { age: MINIMUM_AGE })}
+              {t(
+                section === "never" && !UPDATE_CHECK_OFFERED
+                  ? "privacy.never_body_no_update"
+                  : `privacy.${section}_body`,
+                { age: MINIMUM_AGE },
+              )}
             </Paragraph>
           </Card>
         ))}

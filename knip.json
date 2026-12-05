@@ -10,7 +10,8 @@
     "scripts/atelier/web/*.{ts,tsx}",
     "content/village/generated/index.node.ts",
     "content/village/generated/index.app.ts",
-    "tools/engine/bake-ground-worker.ts"
+    "tools/engine/bake-ground-worker.ts",
+    "tools/engine/bake-preview-main.ts"
   ],
   "project": ["**/*.{ts,tsx}", "!.design-sync/**", "!scripts/atelier/web/**"],
   "ignoreDependencies": [

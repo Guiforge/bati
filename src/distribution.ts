@@ -42,3 +42,9 @@ export const RELEASES_PAGE_OFFERED = DISTRIBUTION !== "play";
 
 /** The free Play build keeps one fixed daylight on the village map (VI-15); the other channels follow the hour. */
 export const JOUR_SEUL = DISTRIBUTION === "play";
+
+/**
+ * The launch switch for the Play-only entitlement. Off: every channel behaves as it always did.
+ * Read only by `src/plus.ts`, which turns it into a yes or no; nothing else asks.
+ */
+export const PLUS_ON_SALE = false;

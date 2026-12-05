@@ -376,6 +376,8 @@ covers Android's own device-to-device restore, that copies the database) and the
 to `initialLevel`. The player may lower it: there is no maximum.
 Invariant: a level is only ever read on the phone that wrote it.
 
+**R34d. `plusEntitledCache` and `reviewAsked` are device-local** (`DEVICE_LOCAL_PREFERENCES`): what this phone's store account owned when last read, and whether the in-app review was asked. A restore or a sync never carries them.
+
 **R35. Outside the database, device-local by construction (SecureStore, never in the DB, never in
 Android's backup):** vault key and slots (`bati.backup.vault`), keyring, recovery key, install id
 and sealing counter (`bati.sync.identity`), sync account, answered, uploaded, ownEtag, verdicts,

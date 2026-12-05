@@ -55,6 +55,7 @@ import { formatTime } from "@/hooks/useSessionTimer";
 import type { AppLanguage } from "@/src/i18n/deviceLanguage";
 import { localizedTitle } from "@/src/i18n/localized";
 import { reportError } from "@/src/reportError";
+import { maybeAskForReview } from "@/src/review";
 import { useChorusStore } from "@/stores/chorus";
 import { isExpedition } from "@/stores/expedition";
 import { recordedDurationSeconds, type SaveResult, useSessionStore } from "@/stores/session";
@@ -393,6 +394,15 @@ export function VictoryView() {
       cancelled = true;
     };
   }, [result, isBossDefeat, cue]);
+
+  // After the save only, and once per saved result: the ask is a no-op off Play and without its module.
+  const tierUp = Boolean(result?.tierUp);
+  useEffect(() => {
+    if (!savedSessionId) return;
+    maybeAskForReview({ tierUp, bossDefeated: isBossDefeat }).catch((e: unknown) =>
+      reportError("victory.review", e),
+    );
+  }, [savedSessionId, tierUp, isBossDefeat]);
 
   // The rare coat's card has no screen of its own: showing it here is what marks it.
   const coatShown = feasts.some((f) => f.kind === "coat");

@@ -986,6 +986,10 @@ export const DEVICE_LOCAL_PREFERENCES = [
   "healthHistoryRunning",
   // Which app version last retried the sessions this phone's Health Connect refused.
   "healthRefusedRetried",
+  // What this phone's store account owned when last read (src/plus.ts), and whether the in-app
+  // review was asked (src/review.ts): both describe this install, not the hero.
+  "plusEntitledCache",
+  "reviewAsked",
 ] as const;
 
 /**

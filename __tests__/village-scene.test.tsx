@@ -12,6 +12,7 @@ import type { VillageMap } from "@/components/village/engine/VillageMap";
 import { VillageScene } from "@/components/village/VillageScene";
 import { getVillageTierAsset } from "@/constants/assetMap";
 import { INTEGRATION } from "@/constants/isoPoc";
+import { previewAt } from "@/content/village/generated/preview";
 import * as crestDb from "@/db/crest";
 import type { RecentFeeds } from "@/db/milestone";
 import * as feedDb from "@/db/milestoneFeed";
@@ -413,6 +414,23 @@ describe.each([
       );
       // The forge stands at rank 4: it shows, and grows to, its solid stage (claimed at 2, rough).
       expect(ctx?.visualStages?.get("forge")).toBe("solid");
+    });
+
+    it("while the map decodes it waits on a blurred preview of that very map, not the flame", async () => {
+      mockScene([campfire, forgeUp]);
+      mockMapProps.length = 0;
+      const { findByTestId } = await renderScene(true);
+      await findByTestId("iso-village");
+      const { waiting, input } = last() ?? {};
+      const source = previewAt(
+        input?.village.villageLevel ?? 0,
+        input?.light === "night" ? "night" : "day",
+      );
+      expect(source).not.toBeNull();
+      const props = (waiting as { props?: { source?: unknown; blurRadius?: number } } | null)
+        ?.props;
+      expect(props?.source).toBe(source);
+      expect(props?.blurRadius).toBeGreaterThan(0);
     });
 
     it("the bubble's button asks the map to grow; the stage and base are written when the map says so", async () => {

@@ -40,6 +40,7 @@ const mockReads = {
   lightWeek: "under" as string | null,
   rhythm: false,
   breakOffer: false,
+  widget: false,
 };
 jest.mock("@/src/deviceSync", () => ({
   lostSync: async () => mockReads.lost,
@@ -60,6 +61,7 @@ jest.mock("@/db/lightWeek", () => ({
 }));
 jest.mock("@/db/pause", () => ({ getActivePause: async () => null, getZone: async () => null }));
 jest.mock("@/src/breakOffer", () => ({ breakOfferDue: async () => mockReads.breakOffer }));
+jest.mock("@/src/widgetOffer", () => ({ widgetOfferDue: async () => mockReads.widget }));
 jest.mock("@/src/passwordReminders", () => ({ passwordCheckDue: async () => mockReads.password }));
 
 // The cards are stubs: what is asked is who gets the slot, each card has its own test.
@@ -78,6 +80,7 @@ jest.mock("@/components/home/WhatsNewCard", () => ({ WhatsNewCard: stub("home-wh
 jest.mock("@/components/home/UpdateCard", () => ({ UpdateCard: stub("home-update-dismiss") }));
 jest.mock("@/components/home/ProtectCard", () => ({ ProtectCard: stub("home-protect") }));
 jest.mock("@/components/home/ReminderCard", () => ({ ReminderCard: stub("home-reminder-offer") }));
+jest.mock("@/components/home/WidgetCard", () => ({ WidgetCard: stub("home-widget-offer") }));
 jest.mock("@/components/home/PasswordCheckCard", () => ({
   PasswordCheckCard: stub("home-password-check"),
 }));
@@ -95,6 +98,7 @@ const ALL = [
   "home-update-dismiss",
   "home-protect",
   "home-reminder-offer",
+  "home-widget-offer",
   "home-password-check",
 ];
 
@@ -119,6 +123,7 @@ beforeEach(() => {
     lightWeek: "under",
     rhythm: false,
     breakOffer: false,
+    widget: true,
   });
   useSettingsStore.setState({ updateCheckEnabled: true });
 });
@@ -144,7 +149,8 @@ describe("NoticeSlot", () => {
       [{ notes: false }, "home-update-dismiss"],
       [{ update: null }, "home-protect"],
       [{ protect: false }, "home-reminder-offer"],
-      [{ reminder: null }, "home-password-check"],
+      [{ reminder: null }, "home-widget-offer"],
+      [{ widget: false }, "home-password-check"],
     ];
     for (const [change, expected] of order) {
       Object.assign(mockReads, change);

@@ -2556,6 +2556,10 @@
     "version_label": "版本 {{version}}，有什么新",
     "all_releases": "所有版本的说明"
   },
+  "widgetCard": {
+    "line": "把火焰放到主屏幕上？",
+    "action": "添加"
+  },
   "reminders": {
     "win_on": "提醒已开启。你可以在设置里修改日期。",
     "win_yes": "提醒我",

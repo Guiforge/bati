@@ -2688,6 +2688,10 @@
     "version_label": "Version {{version}}, Neuerungen",
     "all_releases": "Notizen aller Versionen"
   },
+  "widgetCard": {
+    "line": "Deine Flamme auf den Startbildschirm?",
+    "action": "Hinzufügen"
+  },
   "reminders": {
     "win_on": "Erinnerung an. Die Tage kannst du in den Einstellungen ändern.",
     "win_yes": "Erinnere mich",

@@ -2790,6 +2790,10 @@
     "version_label": "Versión {{version}}, novedades",
     "all_releases": "Las notas de todas las versiones"
   },
+  "widgetCard": {
+    "line": "¿Tu llama en la pantalla de inicio?",
+    "action": "Añadir"
+  },
   "reminders": {
     "win_on": "Recordatorio activado. Puedes cambiar los días en Ajustes.",
     "win_yes": "Recuérdamelo",

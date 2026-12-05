@@ -22,6 +22,7 @@ export const NOTICE_ORDER = [
   "update",
   "protect",
   "reminder",
+  "widget",
   "zone",
   "passwordCheck",
 ] as const;

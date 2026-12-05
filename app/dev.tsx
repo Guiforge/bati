@@ -380,9 +380,6 @@ export default function DevScreen() {
             <AppButton fullWidth={false} variant="outline" onPress={clearSeed}>
               Clear
             </AppButton>
-            <AppButton fullWidth={false} variant="outline" onPress={claimVillage}>
-              Claim village
-            </AppButton>
           </XStack>
           <Paragraph fontSize="2" color="textSecondary">
             For profiling the real screens against a real row count. Sessions and exercises only,
@@ -400,6 +397,9 @@ export default function DevScreen() {
             village_stats, which nothing reads. Every level on that screen is derived from the
             session journal, so seeding history above is what actually grows the village.
           </Paragraph>
+          <AppButton fullWidth={false} variant="outline" onPress={claimVillage}>
+            Claim village
+          </AppButton>
         </Card>
 
         <CrestBoard />

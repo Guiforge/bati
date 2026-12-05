@@ -11,8 +11,8 @@ appId: com.guiforge.bati.dev
 
 - assertVisible:
     id: "onboarding-village-name"
-# The field arrives with a drawn name. An empty VILLAGE_NAME keeps it: Maestro cannot type
-# Chinese, and Latin text typed into the zh field is dropped.
+# The field arrives with a drawn name. An empty VILLAGE_NAME keeps it. Maestro's inputText does
+# type Chinese on the emulator (checked with 雾谷村); only Latin text in the zh field is dropped.
 - runFlow:
     when:
       true: "${typeof VILLAGE_NAME === 'undefined' || VILLAGE_NAME !== ''}"

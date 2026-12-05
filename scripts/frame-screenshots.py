@@ -12,7 +12,10 @@ The capture itself is a panel: ink stroke, bone hairline, soft ink shadow, runni
 edge like a panel that continues on the next page. The sigil and the name sit at the top right.
 Nothing here invents UI: the panel is exactly what the device displayed.
 
-Fonts come from node_modules/@expo-google-fonts, not from the system. Without --out the shots go
+Fonts come from node_modules/@expo-google-fonts, not from the system. One exception: zh-CN, since
+no @expo-google-fonts package here covers CJK, takes the system Noto Sans CJK SC (Fedora:
+google-noto-sans-cjk-vf-fonts) for its eyebrow and headline. This script only runs locally, no CI
+calls it, so the system dependency costs nothing. Without --out the shots go
 to fastlane/metadata/... and the web copies to docs/legal; with --out only the shots are written.
 """
 
@@ -27,6 +30,8 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 FONTS = ROOT / "node_modules" / "@expo-google-fonts"
 ALEGREYA = FONTS / "alegreya" / "800ExtraBold" / "Alegreya_800ExtraBold.ttf"
 NOTO = FONTS / "noto-sans" / "700Bold" / "NotoSans_700Bold.ttf"
+CJK = pathlib.Path("/usr/share/fonts/google-noto-sans-cjk-vf-fonts/NotoSansCJK-VF.ttc")
+CJK_SC_INDEX = 2  # the TTC holds JP, KR, SC, TC, HK in that order
 SIGIL = ROOT / "assets" / "icon.png"
 
 # Palette: DESIGN.md's own, so a screenshot and the app it shows belong to one world.
@@ -112,6 +117,18 @@ COPY = {
         "8-journal": ("PROGRESO", "Años de entrenamiento\nen una sola pantalla."),
         "9-recap": ("SALIDAS", "Lleva la misión\na la calle."),
     },
+    "zh-CN": {
+        "0-onboarding": ("欢迎", "你的训练，\n就是一场冒险。"),
+        "1-home": ("今天", "下一场训练，\n一点即达。"),
+        "2-quests": ("任务", "每次训练\n都是一个任务。"),
+        "3-quest-detail": ("举铁之前", "开练之前，\n先看完整场训练。"),
+        "4-session": ("训练途中", "超越\n上一次的自己。"),
+        "5-boss": ("首领战", "有些训练\n会反击。"),
+        "6-victory": ("胜利", "完成训练，\n战利品才会掉落。"),
+        "7-village": ("你的村庄", "这一切\n都是你的每一次练习建成的。"),
+        "8-journal": ("进度", "多年的训练，\n尽在一屏。"),
+        "9-recap": ("外出", "把任务\n带到街上去。"),
+    },
     "ru-RU": {
         "0-onboarding": ("ДОБРО ПОЖАЛОВАТЬ", "Твои тренировки\nкак приключение."),
         "1-home": ("СЕГОДНЯ", "Следующая тренировка\nв одно касание."),
@@ -135,9 +152,19 @@ STORE_ORDER = ["5-boss", "7-village", "4-session", "6-victory", "1-home", "2-que
 
 
 def font(path: pathlib.Path, size: int) -> ImageFont.FreeTypeFont:
+    if path == CJK:
+        if not path.is_file():
+            raise SystemExit(f"frame-screenshots: {path} is missing; install google-noto-sans-cjk-vf-fonts (Fedora)")
+        f = ImageFont.truetype(str(path), size, index=CJK_SC_INDEX)
+        f.set_variation_by_name("Bold")
+        return f
     if not path.is_file():
         raise SystemExit(f"frame-screenshots: {path} is missing; run npm install first")
     return ImageFont.truetype(str(path), size)
+
+
+# Eyebrow and headline faces; main() swaps both to the CJK face for zh.
+HEAD_FACE, EYE_FACE = ALEGREYA, NOTO
 
 
 def backdrop(stem: str) -> Image.Image:
@@ -186,11 +213,11 @@ def cartouche(canvas: Image.Image, xy: tuple[int, int], eyebrow: str, headline: 
     lines = headline.split("\n")
     size = 104
     while size > 56:
-        head = font(ALEGREYA, size)
+        head = font(HEAD_FACE, size)
         if max(d.textlength(line, font=head) for line in lines) <= max_w - 2 * pad_x:
             break
         size -= 2
-    eye = font(NOTO, 34)
+    eye = font(EYE_FACE, 34)
     inner_w = max(max(d.textlength(line, font=head) for line in lines), tracked_width(d, eyebrow, eye, 4))
     pitch = round(size * 1.05)
     cap = round(size * 0.72)
@@ -309,6 +336,10 @@ def main() -> int:
     if copy is None:
         print(f"no copy written for {args.locale}", file=sys.stderr)
         return 1
+
+    global HEAD_FACE, EYE_FACE
+    if args.locale.startswith("zh"):
+        HEAD_FACE = EYE_FACE = CJK
 
     src = pathlib.Path(args.src)
     shots = sorted(src.glob("*.png"))

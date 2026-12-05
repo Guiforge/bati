@@ -5,7 +5,7 @@ import { TamaguiProvider } from "tamagui";
 
 /**
  * The reminder line under Home's scene (docs/designs/rappels.md, "Où on le propose" and "Les
- * rappels ignorés"): the offer after the first session, the question after three ignored days, one
+ * rappels ignorés"): the offer after the second session, the question after three ignored days, one
  * at a time, and never beside the update or the release notes.
  */
 jest.mock("react-i18next", () => ({
@@ -48,6 +48,7 @@ jest.mock("@/db/reminders", () => ({
     streakFrom: async () => null,
     setStreakFrom: jest.fn().mockResolvedValue(undefined),
     offerDismissed: async () => mockDismissed,
+    winNotNows: async () => 0,
     dismissOffer: jest.fn().mockResolvedValue(undefined),
   },
 }));
@@ -56,7 +57,7 @@ jest.mock("@/stores/session", () => ({ useSessionStore: { getState: () => ({}) }
 
 import { format, subDays } from "date-fns";
 import { ReminderCard } from "@/components/home/ReminderCard";
-import { reminderCardKind } from "@/src/reminders";
+import { reminderCardKind, winReminderOffer } from "@/src/reminders";
 import config from "@/tamagui.config";
 
 const { reminderPrefs } = jest.requireMock("@/db/reminders") as {
@@ -76,14 +77,14 @@ beforeEach(() => {
   jest.clearAllMocks();
   mockState.enabled = false;
   mockState.log = [];
-  mockSessions = 1;
+  mockSessions = 2;
   mockDays = {};
   mockAskedAt = null;
   mockDismissed = false;
 });
 
 describe("reminderCardKind", () => {
-  test("the offer, after the first session, when no day was ever chosen", async () => {
+  test("the offer, after the second session, when no day was ever chosen", async () => {
     expect(await reminderCardKind()).toBe("offer");
   });
 
@@ -91,6 +92,8 @@ describe("reminderCardKind", () => {
     mockSessions = 0;
     expect(await reminderCardKind()).toBeNull();
     mockSessions = 1;
+    expect(await reminderCardKind()).toBeNull();
+    mockSessions = 2;
     mockDays = { mon: "20:00" };
     expect(await reminderCardKind()).toBeNull();
     mockDays = {};
@@ -110,6 +113,24 @@ describe("reminderCardKind", () => {
     mockState.enabled = true;
     mockState.log = ignoredDays.slice(1);
     expect(await reminderCardKind()).toBeNull();
+  });
+});
+
+describe("winReminderOffer", () => {
+  test("nothing after the first session, an offer after the second", async () => {
+    mockSessions = 1;
+    expect(await winReminderOffer()).toBeNull();
+    mockSessions = 2;
+    expect(await winReminderOffer()).not.toBeNull();
+  });
+
+  test("a hero past the second session is still offered once, at the fourth", async () => {
+    mockSessions = 3;
+    expect(await winReminderOffer()).toBeNull();
+    mockSessions = 4;
+    expect(await winReminderOffer()).not.toBeNull();
+    mockSessions = 5;
+    expect(await winReminderOffer()).toBeNull();
   });
 });
 

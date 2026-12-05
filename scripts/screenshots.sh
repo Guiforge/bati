@@ -118,7 +118,7 @@ run_out="$(mktemp -d)"
 # An audit keeps whatever it managed to photograph: twenty-five good screens are worth more than
 # a red run. A store run still aborts, because a half-captured listing must never get framed.
 # The hero's village name, a real one: "Testville" in the hero's own shot reads as a placeholder.
-case "${locale%%-*}" in fr) village="Valbrume" ;; *) village="Ironhold" ;; esac
+case "${locale%%-*}" in fr) village="Valbrume" ;; zh) village="" ;; *) village="Ironhold" ;; esac
 # `--device` because Maestro ignores ANDROID_SERIAL, which adb above honours: with a phone plugged
 # in beside an emulator, the shell commands set up one device and the flow ran on the other.
 maestro ${ANDROID_SERIAL:+--device "$ANDROID_SERIAL"} test --test-output-dir "$run_out" -e VILLAGE_NAME="$village" "$flow" || [ -n "${AUDIT:-}" ]

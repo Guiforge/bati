@@ -1,4 +1,4 @@
-Trainiere wie ein Held, baue wie ein König.
+Jede Einheit baut dein Dorf.
 
 Bati macht aus Krafttraining ein Dark-Fantasy-RPG. Ein Training ist eine Quest. Wiederholungen werden zu Schaden an einem Boss. Die Muskeln, die du wirklich trainierst, lassen die Gebäude eines Dorfs wachsen, das aus dem entsteht, was du gestemmt hast, nicht aus dem, was du gekauft hast.
 
@@ -8,13 +8,14 @@ Die Trainingslogik führt, das Spiel verstärkt sie. Nichts Dekoratives steht zw
 WAS DICH ERWARTET
 • Quests: angeleitete Einheiten mit Zielen, die sich deinem Level anpassen
 • Abenteuer: Kampagnen über mehrere Einheiten, mit einer Geschichte zwischen den Etappen
-• Bosskämpfe: Wiederholungen werden zu Schaden, Schwächen und kritische Treffer geben den Zahlen Bedeutung
+• Bosskämpfe: Wiederholungen werden zu Schaden
 • Touren: gehen, laufen oder radeln, die zurückgelegte Strecke lässt die Straße aus dem Dorf wachsen
-• Ein Dorf: Gebäude steigen im Level mit dem Volumen, das du wirklich erfasst hast
-• Schwüre: Wähl ein Ziel und lass dich von der App daran halten
+• Ein Dorf: isometrische Karte, Gebäude steigen im Level mit dem Volumen, das du wirklich erfasst hast, mit einem Moment je neuer Stufe
+• Ein Schutztier: nach ein paar Einheiten zieht es in dein Dorf ein
+• Schwüre: ein Ziel, das du wählst, eingefroren während deiner Pausen
 • Erinnerungen: an den Tagen, die du wählst, auf dem Handy geplant, ohne Server
 • Sicherungen: als Datei oder automatisch in einen Ordner deiner Wahl, auf Wunsch verschlüsselt
-• Synchronisierung: ein Held auf mehreren Handys
+• Synchronisierung: ein Dorf auf mehreren Handys
 • Health Connect, standardmäßig aus: Einheiten und Touren mit Strecke, GPS-Route nur auf Wunsch, Bati liest nichts
 • Sechs Sprachen: Deutsch, Englisch, Französisch, Spanisch, Russisch, Chinesisch
 • Ein Tagebuch: Verlauf, Rekorde, deine Flamme, Muskelgleichgewicht
@@ -27,7 +28,7 @@ Drei Funktionen nutzen das Netz, jede hinter einem eigenen Schalter in den Einst
 • Nach Updates suchen. Einmal am Tag fragt die App api.github.com, ob es eine neuere Version gibt. Keine Kennung wird gesendet, nichts wird heruntergeladen.
 • Geräte-Synchronisierung. Dein Verlauf, auf dem Handy verschlüsselt (AES-256-GCM), geht an einen WebDAV- oder Nextcloud-Server deiner Wahl, der ihn nicht lesen kann. Oder in einen Ordner, den Syncthing abgleicht, und Bati stellt dann gar keine Anfrage.
 
-Sind alle drei aus, stellt die App keine Netzwerkanfrage. Nur zwei Dateien im Code dürfen aus JavaScript eine stellen, eine Lint-Regel weist jede andere vor der Auslieferung zurück.
+Sind alle drei aus, stellt die App keine Netzwerkanfrage. Nur zwei Dateien im Code dürfen aus JavaScript eine stellen.
 
 Der Standort wird nur während einer Tour gelesen, von einem eigenen GPS-Modul auf Androids Standortdienst. Keine Google-Play-Dienste, kein Drittanbieter-SDK.
 

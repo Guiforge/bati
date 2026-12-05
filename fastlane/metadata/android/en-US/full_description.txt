@@ -1,4 +1,4 @@
-Train like a hero, build like a king.
+Every session builds your village.
 
 Bati turns strength training into a dark-fantasy RPG. A workout is a quest. Reps land as damage on a boss. The muscles you actually work raise the buildings of a village that grows out of what you lifted, not out of what you bought.
 
@@ -10,11 +10,12 @@ WHAT YOU GET
 • Adventures: multi-session campaigns with a story between steps
 • Boss fights: reps become damage; weaknesses and criticals make the numbers mean something
 • Outings: walk, run or ride; the ground you cover raises the road out of the village
-• A village: buildings level up from the volume you actually logged
-• Oaths: pick one goal and let the app hold you to it
+• A village: an isometric map, buildings level up from the volume you actually logged, with a moment at each new stage
+• A guardian: after a few sessions, it joins your village
+• Oaths: a goal you choose, frozen while you take a break
 • Reminders: on the days you choose, scheduled on the phone, no server
 • Backups: as a file, or automatic into a folder you pick, encrypted if you ask
-• Sync: one hero across several phones
+• Sync: one village across several phones
 • Health Connect, off by default: Bati writes your sessions and outings there, with their distance, the GPS route only if you ask, and reads nothing
 • Six languages: English, French, German, Spanish, Russian, Chinese
 • A journal: history, records, your flame, muscle balance

@@ -117,9 +117,13 @@ jest.mock("@/constants/isoPoc", () => {
   return live;
 });
 let mockJourSeul = false;
+let mockChannel = "github";
+let mockOnSale = false;
 jest.mock("@/src/distribution", () => {
   const live = { ...jest.requireActual("@/src/distribution") };
   Object.defineProperty(live, "JOUR_SEUL", { get: () => mockJourSeul, enumerable: true });
+  Object.defineProperty(live, "DISTRIBUTION", { get: () => mockChannel, enumerable: true });
+  Object.defineProperty(live, "PLUS_ON_SALE", { get: () => mockOnSale, enumerable: true });
   return live;
 });
 
@@ -1623,6 +1627,8 @@ describe.each([
     afterEach(() => {
       jest.useRealTimers();
       mockJourSeul = false;
+      mockChannel = "github";
+      mockOnSale = false;
       mockIntegration = false;
       jest.mocked(jest.requireMock("@/db/completed").getFirstSession).mockResolvedValue(null);
     });
@@ -1696,13 +1702,25 @@ describe.each([
       },
     );
 
-    it("on the channel that has only day, the map is day at night", async () => {
+    it("on play once the entitlement is on sale and not held, the map is day at night", async () => {
       clock(night(3));
       mockJourSeul = true;
+      mockChannel = "play";
+      mockOnSale = true;
       mockScene([campfire, forge]);
       mockMapProps.length = 0;
       await (await renderScene(true)).findByTestId("iso-village");
       expect(last()?.input.light).toBe("day");
+    });
+
+    it("on play while it is not on sale, the night is not locked", async () => {
+      clock(night(3));
+      mockJourSeul = true;
+      mockChannel = "play";
+      mockScene([campfire, forge]);
+      mockMapProps.length = 0;
+      await (await renderScene(true)).findByTestId("iso-village");
+      expect(last()?.input.light).toBe("night");
     });
 
     it("the claimable ids are claimableIds of the levels, the claimed stages and the bases", async () => {

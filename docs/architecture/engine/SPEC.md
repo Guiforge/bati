@@ -718,7 +718,7 @@ The rows below are what the village needs, taken from `feat/village-iso` at `47c
 | Totem statue at \[13, 12\]: wood, stone, bronze, gold by crest stage, plinth 1 to 1.3; empty plinth before the crest; tap opens the crest sheet | `statue.ts`, `Statue.tsx` |  |
 | Vocation: grounds round the square, 2 objects, 2 banners at the hall | `vocation.ts`, `EnsembleVocation.tsx` | a changed vocation swaps a set of the same size |
 | Districts (dev only today) | `quartiers.ts` | nothing recedes |
-| Day 7:00 to 19:59, night otherwise; the Play channel is day only unless Bati+ | `lumiere.ts`, `src/distribution.ts` `JOUR_SEUL` | channel rules read from `src/distribution.ts` only |
+| Day 7:00 to 19:59, night otherwise; the Play channel is day only once its entitlement is on sale and not held (`src/plus.ts`) | `lumiere.ts`, `src/distribution.ts` `JOUR_SEUL` | channel rules read from `src/distribution.ts` only |
 | Veil, vignette, night pools, 2 cloud shadows by day | `AmbianceCarte.tsx`, `OmbresNuages.tsx` | under every sprite |
 | Sound: day and night bed at 0.35, forge and mill volume by zoom and closeness (≤ 0.7) | `sonVillage.ts`, `useSonVillage.ts` | muted unfocused, in background, frozen or with sound off |
 | Clock: 5 s cycle, 15 s waves, 60 s of life after focus or touch | `horloge.ts` | off under reduced motion, frozen mode, screen reader |
@@ -877,7 +877,7 @@ These ceilings came from the old engine's tests (`__tests__/iso-ciel.test.tsx`, 
 
 Two budgets are missing and G7 adds them: **decoded MB per zoom level**, which `budget` reports today with no ceiling (155 MB at the deepest zoom on a 2.625 screen, 198 MB at 3.0), set from the phone's PSS; and the counter M5's open points at: the `Svg` raster area and the number of path views mounted in the first frame (`traces.md`: 298 ms of that frame is react-native-svg drawing them on the UI thread), because every static budget was green while the phone failed. Budgets are computed at densities 2.0, 2.625 and 3.0: the reference phone reports 480 dpi (3.0), not 2.625.
 
-`budget` also reports the shipped bytes reachable from `index.app.ts` (images by family and light, generated TS), and each perf report records the APK delta: shipped iso art is about 43 MiB today, against a 67 MiB published APK, and the size gate was removed on 2026-10-18 (`AGENTS.md`). Guillaume sets the size budget at G5; until he does (decided 2026-11-09, as above), `budget` reports the shipped bytes with no ceiling, as `AGENTS.md` has had no APK size gate since 2026-10-18, and no task waits on it. The Play build ships the night set too, because Bati+ unlocks night there.
+`budget` also reports the shipped bytes reachable from `index.app.ts` (images by family and light, generated TS), and each perf report records the APK delta: shipped iso art is about 43 MiB today, against a 67 MiB published APK, and the size gate was removed on 2026-10-18 (`AGENTS.md`). Guillaume sets the size budget at G5; until he does (decided 2026-11-09, as above), `budget` reports the shipped bytes with no ceiling, as `AGENTS.md` has had no APK size gate since 2026-10-18, and no task waits on it. The Play build ships the night set too, because the entitlement unlocks night there.
 
 ### Decode size
 

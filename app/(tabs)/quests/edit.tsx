@@ -41,7 +41,9 @@ import {
   getQuestTemplateById,
   heroFirst,
   isUserExercise,
+  isUserQuest,
   listExercises,
+  listQuestTemplates,
   pickableExercises,
   preferences,
   REST_RANGE,
@@ -61,6 +63,7 @@ import { useHaptics } from "@/hooks/useHaptics";
 import { useKeyboardShown } from "@/hooks/useKeyboardShown";
 import { formatList, quoted } from "@/src/i18n/list";
 import { localizedName, localizedText, localizedTitle } from "@/src/i18n/localized";
+import { canCreate } from "@/src/plus";
 import { reportError } from "@/src/reportError";
 import { useSettingsStore } from "@/stores/settings";
 
@@ -411,6 +414,15 @@ export function QuestEditor({ returnOnSave = false }: { returnOnSave?: boolean }
     // it runs on both paths.
     const persist = async () => {
       if (questId == null) {
+        const allowed = await canCreate(
+          "quests",
+          async () => (await listQuestTemplates()).filter(isUserQuest).length,
+        );
+        if (!allowed) {
+          // shortcut: nothing visible yet, the "full forge" screen opens here once a limit is set
+          // (LIMITS in src/plus.ts). Editing an existing quest and import are never gated.
+          return;
+        }
         const id = await createQuestTemplate({
           enTitle: trimmed,
           frTitle: trimmed,

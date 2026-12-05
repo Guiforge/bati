@@ -35,6 +35,7 @@ import {
   questTargetTypes,
 } from "@/db/schema";
 import { localizedName } from "@/src/i18n/localized";
+import { canCreate } from "@/src/plus";
 import { reportError } from "@/src/reportError";
 import { useSettingsStore } from "@/stores/settings";
 
@@ -151,6 +152,18 @@ export default function ExerciseEditor() {
       name: trimmedName,
       description: description.trim(),
     };
+    // Only a new exercise counts.
+    if (editingId === null) {
+      const allowed = await canCreate(
+        "exercises",
+        async () => (await listExercises()).filter(isUserExercise).length,
+      );
+      if (!allowed) {
+        // shortcut: nothing visible yet, the "full forge" screen opens here once a limit is set
+        // (LIMITS in src/plus.ts); a hero over it is stopped silently until then.
+        return;
+      }
+    }
     // A promise chain rather than `try ... finally`, which the React Compiler cannot lower: the
     // catch never rethrows, so `setSaving(false)` runs on both paths.
     setSaving(true);

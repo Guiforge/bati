@@ -51,6 +51,7 @@ is in place ahead of an optional Play subscription: when it comes, the billing c
 directory, `modules/bati-play-billing`, which the `foss` build deletes before prebuild and the
 f-droid.org recipe will delete with `rm:`. The `foss` build already fails if a
 `com/android/billingclient` class or the `BILLING` permission turns up in its APK.
+The recipe change that must land first: [the Play module merge request](fdroid-play-module-mr.md).
 
 **The Play listing is the shared one plus an overlay.** `fastlane/metadata/android` stays the
 base, read by F-Droid and by `app.config.js`. The `play` job copies it, lays

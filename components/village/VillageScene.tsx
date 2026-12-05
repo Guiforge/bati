@@ -127,6 +127,7 @@ import { initialLevel } from "@/src/engine/quality/levels";
 import { entityId, parseEntityId } from "@/src/engine/scene/ids";
 import type { BuildingId, QualityLevel, SceneInput } from "@/src/engine/scene/types";
 import { LOCALES } from "@/src/i18n/copy";
+import { usePlus } from "@/src/plus";
 import { reportError } from "@/src/reportError";
 import { appVersion } from "@/src/updateCheck";
 import { TITLE_BLOCK } from "@/src/village/cameoAnchor";
@@ -382,6 +383,7 @@ export function VillageScene({ iso = INTEGRATION }: { iso?: boolean } = {}) {
   const [firstSession, setFirstSession] =
     useState<Awaited<ReturnType<typeof getFirstSession>>>(null);
   const focused = useIsFocused();
+  const plus = usePlus();
   const fige = useContext(FigeContext);
   // The claim the map was asked to play, until it reports it through onClaim: one at a time.
   const [request, setRequest] = useState<ClaimRequest | undefined>(undefined);
@@ -972,8 +974,6 @@ export function VillageScene({ iso = INTEGRATION }: { iso?: boolean } = {}) {
       ) : null}
     </>
   );
-  // shortcut: `plus` is false, Bati+ does not exist yet; wire its entitlement here when it does.
-  const plus = false;
   const forced = forceEnDev(__DEV__, forceDev);
   // one band, and the light read from it, so the scene and its waves never disagree on the hour
   const band = forced ? DEV_LIGHT[forced] : bandAt(new Date(), { dayOnly: JOUR_SEUL && !plus });

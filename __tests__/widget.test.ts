@@ -315,6 +315,12 @@ describe("src/widget", () => {
       expect(flameCell(unfed, 0, new Date(2026, 11, 5, 19, 59)).glyph).toBe("lit");
       expect(flameCell(unfed, 0, night).glyph).toBe("ember");
       expect(flameCell(fed, 0, night).glyph).toBe("lit");
+      // A pause is a promise of no pressure: no dimming on a paused day.
+      const pause = [{ from: "2026-12-04", until: "2026-12-10" }];
+      expect(flameCell(unfed, 0, night, pause).glyph).toBe("lit");
+      expect(flameCell(unfed, 0, night, [{ from: "2026-11-01", until: "2026-12-05" }]).glyph).toBe(
+        "ember",
+      );
       // A banked flame is already out: nothing to dim.
       expect(flameCell({ current: 0, dormant: 40 }, 0, night).glyph).toBe("out");
     });

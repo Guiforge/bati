@@ -8,6 +8,7 @@ import {
   TextWidget,
   type WidgetTaskHandlerProps,
 } from "react-native-android-widget";
+import { isPausedOn, type PausePeriod } from "@/constants/pause";
 import { rawColors } from "@/constants/rawColors";
 import { dayKey } from "@/db/dates";
 import { ensureMigrations } from "@/db/migrate";
@@ -18,6 +19,7 @@ import {
   flameChip,
   getFlameDetail,
   getFlameLevel,
+  getPausePeriods,
   getStreakInfo,
   getWeeklyProgress,
 } from "@/db/streaks";
@@ -226,9 +228,14 @@ export function flameCell(
   }: { current: number; dormant: number; lastWorkoutDate?: string | null },
   litDays: number,
   now: Date = new Date(),
+  pauses: readonly PausePeriod[] = [],
 ) {
   const chip: FlameChip = flameChip({ current, dormant, litDays });
-  const unfedTonight = now.getHours() >= EVENING_HOUR && lastWorkoutDate !== dayKey(now);
+  // A pause is a promise of no pressure: the flame never dims on a paused day.
+  const unfedTonight =
+    now.getHours() >= EVENING_HOUR &&
+    lastWorkoutDate !== dayKey(now) &&
+    !isPausedOn(pauses, dayKey(now));
   return {
     streak: chip.count,
     flameLevel: getFlameLevel(current),
@@ -251,9 +258,9 @@ const GLYPH_COLORS: Record<GlyphState, string> = {
 
 /** The lit-day total is only read when nothing else is left to say: one journal read, not two. */
 async function readFlameCell(now = new Date()) {
-  const info = await getStreakInfo();
+  const [info, pauses] = await Promise.all([getStreakInfo(), getPausePeriods()]);
   const quiet = info.dormant === 0 && info.current === 0;
-  return flameCell(info, quiet ? (await getFlameDetail()).litDays : 0, now);
+  return flameCell(info, quiet ? (await getFlameDetail()).litDays : 0, now, pauses);
 }
 
 // Drawn by a headless Android task, never mounted in the React tree, so Fast Refresh has

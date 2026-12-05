@@ -1,6 +1,7 @@
-import { eq } from "drizzle-orm";
+import { eq, inArray } from "drizzle-orm";
 import type { LocationFix } from "@/modules/bati-location";
 import { accept, EMPTY, RULES } from "@/src/gps/track";
+import { getDevicePreferredAppLanguage } from "@/src/i18n/deviceLanguage";
 import { db, schema } from "./client";
 import { createCompletedSession } from "./completed";
 import { appendPoints } from "./gps";
@@ -25,8 +26,20 @@ import { computeSessionXp } from "./xp";
  * cannot produce, which is the failure mode this file exists to avoid, one storey up.
  */
 
-/** Same convention as DEV_HISTORY_NOTE: the marker is what makes the row removable. */
-export const DEV_EXPEDITION_NOTE = "Cold morning, steady legs. The loop round the lake felt easy.";
+/**
+ * The demo outing's note, in the app's language so a store shot of the recap carries no foreign
+ * text. Same convention as DEV_HISTORY_NOTE: the note is what makes the row removable, so every
+ * language's sentence is listed in DEV_EXPEDITION_NOTES.
+ */
+const NOTE_BY_LANGUAGE: Record<string, string> = {
+  en: "Cold morning, steady legs. The loop round the lake felt easy.",
+  fr: "Matin froid, jambes régulières. Le tour du lac est passé tout seul.",
+  de: "Kalter Morgen, gleichmäßige Beine. Die Runde um den See ging leicht.",
+  es: "Mañana fría, piernas firmes. La vuelta al lago salió fácil.",
+  ru: "Холодное утро, ровный шаг. Круг у озера дался легко.",
+  zh: "清晨很冷,腿很稳。绕湖一圈很轻松。",
+};
+const DEV_EXPEDITION_NOTES = Object.values(NOTE_BY_LANGUAGE);
 
 /**
  * Where the demo outing happens.
@@ -198,11 +211,11 @@ export async function clearSeededExpeditions(): Promise<void> {
   const rows = await db
     .select({ uuid: schema.completedQuest.uuid })
     .from(schema.completedQuest)
-    .where(eq(schema.completedQuest.notes, DEV_EXPEDITION_NOTE));
+    .where(inArray(schema.completedQuest.notes, DEV_EXPEDITION_NOTES));
 
   await db
     .delete(schema.completedQuest)
-    .where(eq(schema.completedQuest.notes, DEV_EXPEDITION_NOTE));
+    .where(inArray(schema.completedQuest.notes, DEV_EXPEDITION_NOTES));
 
   for (const row of rows) {
     if (row.uuid) await db.delete(schema.gpsPoints).where(eq(schema.gpsPoints.sessionId, row.uuid));
@@ -271,7 +284,7 @@ export async function seedExpedition(): Promise<SeededExpedition> {
       outing: { seconds: movingSeconds, locomotion: slot.locomotion ?? "walk" },
       userLevel: "medium",
     }),
-    notes: DEV_EXPEDITION_NOTE,
+    notes: NOTE_BY_LANGUAGE[getDevicePreferredAppLanguage()] ?? NOTE_BY_LANGUAGE.en,
     performedAt,
     exercises: [{ exerciseId: slot.exerciseId, sortOrder: 0, ...set }],
   });

@@ -182,7 +182,6 @@
     "report_bug_count_other": "{{count}} cierres inesperados",
     "report_bug_count_many": "{{count}} cierres inesperados",
     "no_mail_client": "No se ha encontrado ninguna app de correo en este dispositivo",
-    "photos_denied": "El acceso a las fotos está desactivado. Permítelo en los ajustes del sistema.",
     "sound": "Sonidos",
     "sound_hint": "Los pitidos de la sesión y el ambiente del pueblo.",
     "villagers": "Aldeanos",

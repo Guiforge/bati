@@ -117,8 +117,7 @@ export function SessionNotebook({
     setMessage(null);
     chooseSessionPhotos(uuid, photos.length)
       .then(async (outcome) => {
-        if (outcome === "denied") setMessage(t("settings.photos_denied"));
-        else if (outcome === "full") setMessage(t("journal.photos_full"));
+        if (outcome === "full") setMessage(t("journal.photos_full"));
         await reloadPhotos();
       })
       .catch((error: unknown) => {

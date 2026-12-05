@@ -176,7 +176,6 @@
     "report_bug_count_one": "{{count}} Absturz",
     "report_bug_count_other": "{{count}} Abstürze",
     "no_mail_client": "Keine E-Mail-App auf diesem Gerät gefunden",
-    "photos_denied": "Der Zugriff auf Fotos ist aus. Erlaube ihn in den Systemeinstellungen.",
     "sound": "Töne",
     "sound_hint": "Töne im Training und die Klänge des Dorfes.",
     "villagers": "Dorfbewohner",

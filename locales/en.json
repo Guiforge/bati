@@ -176,7 +176,6 @@
     "report_bug_count_one": "{{count}} crash",
     "report_bug_count_other": "{{count}} crashes",
     "no_mail_client": "No email app found on this device",
-    "photos_denied": "Photo access is off. Allow it in system settings.",
     "sound": "Sounds",
     "sound_hint": "Workout beeps and the village's ambient sound.",
     "villagers": "Villagers",

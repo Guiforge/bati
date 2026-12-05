@@ -83,13 +83,6 @@ export function ImageChoiceField({
   // The body and its error path are split rather than wrapped in `try ... finally`, which the
   // React Compiler cannot lower. The catch never rethrows, so `setBusy(false)` runs on both paths.
   const choosePhoto = async () => {
-    const permission = await ImagePicker.requestMediaLibraryPermissionsAsync();
-    if (!permission.granted) {
-      // A silently-declined permission used to make the avatar row do nothing, forever.
-      showError(t("settings.photos_denied"));
-      return;
-    }
-
     const picked = await ImagePicker.launchImageLibraryAsync({
       mediaTypes: ImagePicker.MediaTypeOptions.Images,
       allowsEditing: true,

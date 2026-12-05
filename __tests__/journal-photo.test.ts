@@ -13,7 +13,6 @@ jest.mock("expo-file-system", () => ({
 }));
 jest.mock("expo-image-picker", () => ({
   MediaTypeOptions: { Images: "Images" },
-  requestMediaLibraryPermissionsAsync: async () => ({ granted: true }),
   launchImageLibraryAsync: (options: unknown) => mockPick(options),
 }));
 jest.mock("@/src/exercisePhoto", () => ({

@@ -1,24 +1,19 @@
-import { differenceInCalendarDays, parseISO } from "date-fns";
 import { useFocusEffect } from "expo-router";
 import { useCallback } from "react";
 
-import { type GuideMoment, MOMENT_CAST } from "@/constants/villagers";
+import type { GuideMoment } from "@/constants/villagers";
 import { preferences } from "@/db";
-import { getStreakInfo } from "@/db/streaks";
 import { reportError } from "@/src/reportError";
 import { type CueOwner, useChorusStore } from "@/stores/chorus";
 
 /**
- * The two cues a *screen* raises, as opposed to the ones a session does.
+ * The cues a *screen* raises, as opposed to the ones a session does.
  *
- * Both consult something persisted before deciding, which is what keeps them out of the store:
+ * The guide consults something persisted before deciding, which is what keeps it out of the store:
  * `cue()` is synchronous and must stay that way — it runs inside a render effect — so anything
  * that needs a disk read to know whether it should fire does the reading here and calls `cue()`
  * only once it has an answer.
  */
-
-/** After this long away, a returning hero is greeted. Under it, nothing is said at all. */
-const ABSENCE_DAYS = 7;
 
 /**
  * Show a screen's first-visit guide, once ever.
@@ -46,7 +41,7 @@ export function useScreenGuide(moment: GuideMoment, { enabled = true } = {}): vo
           if (cancelled || seen.includes(moment)) return;
           // Marked seen by the drawer (`useGuideSeen`), once a villager is actually drawn saying
           // it. `cue` refuses a guide while an event or another guide speaks, and an accepted cue
-          // can still go undrawn (the Village failing to load, Home's comeback replacing it): a
+          // can still go undrawn (the Village failing to load): a
           // flag written here would burn a tutorial nobody read, and there is no second chance.
           cue(moment);
         })
@@ -82,51 +77,5 @@ export function useAmbientVisit(
     useCallback(() => {
       if (enabled) cue(moment, owner);
     }, [moment, owner, enabled, cue]),
-  );
-}
-
-/**
- * A first-visit guide on screen is not replaced by the greeting: it has one chance and the
- * greeting has many (not marked greeted, so the next visit owes it). Replacing it burnt
- * guide_home. Asked right before the cue, after the last await: the guide can land during one.
- */
-function guideSpeaking(): boolean {
-  const speaking = useChorusStore.getState().current;
-  return speaking !== null && MOMENT_CAST[speaking.moment].priority === "guide";
-}
-
-/**
- * Greet a hero who has been away, exactly once per absence.
- *
- * Keyed on the *last workout date* rather than on when the greeting was last shown. Storing "when
- * did we greet" would re-greet on every app open during a long absence — reminding someone daily
- * that they are not training, which is precisely the shame loop that the research says makes
- * people stop opening the app at all. None of the lines mention the absence either.
- */
-export function useComebackCue(): void {
-  const cue = useChorusStore((s) => s.cue);
-
-  // On focus, not on mount: Home stays mounted behind a session, so a cold start straight into
-  // one used to greet (and mark the hero greeted) under the rest screen, where the line then
-  // showed as the first rest's and held the ambient budget.
-  useFocusEffect(
-    useCallback(() => {
-      let cancelled = false;
-
-      (async () => {
-        const { lastWorkoutDate } = await getStreakInfo();
-        if (cancelled || !lastWorkoutDate) return;
-        if (differenceInCalendarDays(new Date(), parseISO(lastWorkoutDate)) < ABSENCE_DAYS) return;
-        if ((await preferences.getComebackGreetedAfter()) === lastWorkoutDate) return;
-        if (cancelled || guideSpeaking()) return;
-
-        cue("comeback");
-        await preferences.setComebackGreetedAfter(lastWorkoutDate);
-      })().catch((error) => reportError("chorus.comeback", error));
-
-      return () => {
-        cancelled = true;
-      };
-    }, [cue]),
   );
 }

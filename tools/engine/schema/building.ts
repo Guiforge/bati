@@ -14,12 +14,21 @@ const effect = z.strictObject({
   at,
   count: int.positive().optional(),
   from: gate.optional(),
+  // the flame tier (0 to 5) the effect shows from: the hearth's wide light stays out of a tier-0 fire (LM)
+  fromFlame: int.min(0).max(5).optional(),
   until: gate.optional(),
   use: text,
+});
+// The flame's kinds (the hero's flame tier, constants/flame.ts FlameLevel): `low` stands in for the light's kind at tier 0,
+// `high`, when given, is drawn in addition from tier 3 (one light per stage carries it). Only the campfire sets it; the baked consumers keep reading `kind`.
+const flameKinds = z.strictObject({
+  low: z.enum(["window", "fire"]),
+  high: z.enum(["hearth", "fire"]).optional(),
 });
 const light = z.strictObject({
   at,
   cycles: z.union([z.literal(1), z.literal(2), z.literal(3)]).optional(),
+  flame: flameKinds.optional(),
   from: gate,
   kind: z.enum(["fire", "crystal", "beam", "window", "glyph", "pool", "blaze"]),
   until: gate.optional(),

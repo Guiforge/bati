@@ -492,9 +492,9 @@ describe("TonightList", () => {
     });
     const { getByText, getAllByText } = await show(feasts);
     expect(getByText("Forge, rang 6")).toBeTruthy();
-    expect(getByText("Boss vaincu !")).toBeTruthy();
-    expect(getByText("Golem")).toBeTruthy();
-    expect(getByText("Triomphe ! Il tombe sous tes coups. +100 XP")).toBeTruthy();
+    expect(getByText("Golem a craqué")).toBeTruthy();
+    expect(getByText("Il a repris la route.")).toBeTruthy();
+    expect(getByText("Triomphe. Il a craqué sous tes coups. +100 XP")).toBeTruthy();
     expect(getAllByText("SERMENT ACCOMPLI")).toHaveLength(1);
     // The card keeps what the old reward card said: the oath itself and its bonus.
     expect(getByText(oathText(OATH, i18n))).toBeTruthy();
@@ -513,16 +513,15 @@ describe("TonightList", () => {
     const { getByText, queryByText } = await show(
       rankFeasts({ boss: { name: "Golem", finalBlow: true }, result: base }),
     );
-    expect(getByText("Boss vaincu !")).toBeTruthy();
-    expect(getByText("Golem")).toBeTruthy();
-    expect(getByText("Abattu par ton coup final !")).toBeTruthy();
+    expect(getByText("Golem a craqué")).toBeTruthy();
+    expect(getByText("Ton dernier coup a porté. Il a craqué.")).toBeTruthy();
     expect(queryByText(/Triomphe/)).toBeNull();
     expect(queryByText(/\+100 XP/)).toBeNull();
   });
 
   test("a hero's own boss says it pays its sessions and no Triumph XP", async () => {
     const triumph = await show(rankFeasts({ boss: { name: "Golem", own: true }, result: base }));
-    expect(triumph.getByText("Triomphe ! Il tombe sous tes coups.")).toBeTruthy();
+    expect(triumph.getByText("Triomphe. Il a craqué sous tes coups.")).toBeTruthy();
     expect(triumph.getByText(/^Une aventure écrite par toi ne rapporte que l'XP/)).toBeTruthy();
     expect(triumph.queryByText(/\+100/)).toBeNull();
     await triumph.unmount();
@@ -530,7 +529,7 @@ describe("TonightList", () => {
     const blow = await show(
       rankFeasts({ boss: { name: "Golem", finalBlow: true, own: true }, result: base }),
     );
-    expect(blow.getByText("Abattu par ton coup final !")).toBeTruthy();
+    expect(blow.getByText("Ton dernier coup a porté. Il a craqué.")).toBeTruthy();
     expect(blow.getByText(/^Une aventure écrite par toi ne rapporte que l'XP/)).toBeTruthy();
   });
 
@@ -888,7 +887,7 @@ describe("TonightList style", () => {
       imagePath: "squat.webp",
     });
     const named = await show(rankFeasts({ boss: { name: "Golem" }, result: base }), "en");
-    expect(family(named.getByText("Boss Defeated!"))).toMatch(/Alegreya/);
+    expect(family(named.getByText("Golem cracked"))).toMatch(/Alegreya/);
     await named.unmount();
     const digit = await show(
       rank({
@@ -950,5 +949,112 @@ describe("TonightList cap offer", () => {
     expect(mockAccept).toHaveBeenCalledWith(offer);
     expect(view.getByText("Saved: Russian Twist from your next session.")).toBeTruthy();
     expect(view.queryByTestId("tonight-cap-offer")).toBeNull();
+  });
+});
+
+describe("TonightList reinforcement lines", () => {
+  const WEEK = [
+    "Tes séances de la semaine sont faites, et ta flamme brûle toujours.",
+    "Quota de la semaine tenu : le Ménestrel en fait déjà une chanson.",
+    "Toutes tes séances prévues cette semaine sont faites. Ta flamme tient bon.",
+    "Semaine tenue. Le Forgeron a hoché la tête, ce qui compte double chez lui.",
+    "Le feu de camp tient bon, et le chat est descendu de la Grange pour s'y chauffer.",
+    "Quota de la semaine tenu. La Guetteuse l'a souligné deux fois dans son registre.",
+  ];
+
+  test("a kept week says one line of its pool, picked by the session", async () => {
+    for (const [i, line] of WEEK.entries()) {
+      const { getByText, queryByText, unmount } = await show(
+        rank({ weekKept: true, sessionId: i }),
+      );
+      expect(getByText(line)).toBeTruthy();
+      for (const other of WEEK.filter((l) => l !== line)) expect(queryByText(other)).toBeNull();
+      await unmount();
+    }
+  });
+
+  test("a week not kept says nothing", async () => {
+    const { queryByText } = await show(rank({ weekKept: false, flameRelit: null }));
+    expect(queryByText(/semaine/i)).toBeNull();
+  });
+
+  test("a relit flame says its days", async () => {
+    const first = await show(rank({ flameRelit: 38, sessionId: 0 }));
+    expect(first.getByText("Le feu repart, et ta flamme retrouve ses 38 jours.")).toBeTruthy();
+    await first.unmount();
+    const second = await show(rank({ flameRelit: 38, sessionId: 1 }), "en");
+    expect(
+      second.getByText("At 38 days the fire roars back so hard the Minstrel pulls his stool back."),
+    ).toBeTruthy();
+  });
+
+  const bear = { longestFlame: 0, rings: 0, animal: "bear" } as unknown as CrestRead;
+
+  test("a kept oath names the guardian once it has come, and never before", async () => {
+    const withGuardian = await show(
+      rank({ fulfilledOath: OATH, oathBonusXp: 120, sessionId: 0 }),
+      "fr",
+      "Brumeval",
+      bear,
+    );
+    expect(
+      withGuardian.getByText("Tu as atteint l'objectif de ton serment, et l'ours te félicite."),
+    ).toBeTruthy();
+    await withGuardian.unmount();
+
+    // Without a guardian the pool is the other two, whatever the session.
+    for (const [id, line] of [
+      [0, "Serment tenu. Le Ménestrel l'a déjà mis dans sa chanson, au refrain."],
+      [1, "Promesse tenue. La Championne a sorti sa craie pour marquer un point."],
+    ] as const) {
+      const alone = await show(rank({ fulfilledOath: OATH, oathBonusXp: 120, sessionId: id }));
+      expect(alone.getByText(line)).toBeTruthy();
+      expect(alone.queryByText(/félicite/)).toBeNull();
+      await alone.unmount();
+    }
+  });
+
+  test("a relit flame wins over the week kept, and a record is never under them", () => {
+    const kinds = rank({ flameRelit: 12, weekKept: true, sessionId: 3 }).map((f) => f.kind);
+    expect(kinds).toContain("flameRelit");
+    expect(kinds).not.toContain("weekKept");
+    const rec = {
+      isNewRecord: true,
+      recordType: "longest_outing",
+      newValue: 2,
+      previousValue: null,
+    } as never;
+    expect(
+      rank({ weekKept: true, newRecords: [rec] })
+        .map((f) => f.kind)
+        .join(),
+    ).toBe("record,weekKept");
+  });
+
+  test("a kept oath says nothing about the guardian while the crest is read, and drops the plain subtitle once it says its own", async () => {
+    const feasts = rank({ fulfilledOath: OATH, oathBonusXp: 120, sessionId: 0 });
+    // `show` defaults the crest to "read, none", so the loading state is mounted by hand.
+    await i18n.changeLanguage("fr");
+    useSettingsStore.setState({ language: "fr" });
+    const loading = await render(
+      <TamaguiProvider config={config} defaultTheme="dark">
+        <TonightList feasts={feasts} villageName="Brumeval" crest={undefined} />
+      </TamaguiProvider>,
+    );
+    expect(loading.queryByText(/Serment tenu|félicite|Promesse tenue/)).toBeNull();
+    expect(loading.getByText("Tu l'avais juré. Tu l'as fait.")).toBeTruthy();
+    await loading.unmount();
+    const loaded = await show(feasts, "fr", "Brumeval", null);
+    expect(loaded.getByText(/^Serment tenu\./)).toBeTruthy();
+    expect(loaded.queryByText("Tu l'avais juré. Tu l'as fait.")).toBeNull();
+  });
+
+  test("a felled boss says its own victory line under its name", async () => {
+    const line = "Après ta séance, le Baron de Fer est reparti sans un morceau de ton fer.";
+    const { getByText } = await show(
+      rankFeasts({ boss: { name: "Le Baron de Fer", line }, result: base }),
+    );
+    expect(getByText("Le Baron de Fer a craqué")).toBeTruthy();
+    expect(getByText(line)).toBeTruthy();
   });
 });

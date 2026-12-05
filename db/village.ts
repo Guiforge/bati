@@ -22,7 +22,14 @@ import {
   type ExerciseStyle,
   type MuscleCode,
 } from "./schema";
-import { type FlameLevel, getFlameLevel, getStreakInfo } from "./streaks";
+import {
+  type FlameChip,
+  type FlameLevel,
+  flameChip,
+  getFlameDetail,
+  getFlameLevel,
+  getStreakInfo,
+} from "./streaks";
 import { percent } from "./targets";
 import { getLevelTitle, getUserLevelInfo, getXpForLevel } from "./userLevel";
 import { repEquivalentSql } from "./workUnits";
@@ -995,6 +1002,8 @@ export type VillageScene = {
   flame: FlameLevel;
   /** Days the flame has stayed lit, which the flame's name alone does not say. */
   streakDays: number;
+  /** What the chip says, from the one rule the widget and the Journal share: never empty. */
+  flameChip: FlameChip;
   dominantSport: DominantSportOverlay;
   buildings: VillageBuilding[];
 };
@@ -1012,6 +1021,10 @@ export async function getVillageScene(): Promise<VillageScene> {
     getVillageBuildings(),
   ]);
 
+  // The lit-day total is read only when nothing else is left to say, as the widget does.
+  const quiet = streak.dormant === 0 && streak.current === 0;
+  const litDays = quiet ? (await getFlameDetail()).litDays : 0;
+
   return {
     tier: getVillageTier(levelInfo.level),
     level: levelInfo.level,
@@ -1019,6 +1032,7 @@ export async function getVillageScene(): Promise<VillageScene> {
     totalXp: levelInfo.totalXp,
     flame: getFlameLevel(streak.current),
     streakDays: streak.current,
+    flameChip: flameChip({ current: streak.current, dormant: streak.dormant, litDays }),
     dominantSport,
     buildings,
   };

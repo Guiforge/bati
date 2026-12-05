@@ -120,16 +120,17 @@ describe("the first victory after the update, for a three-year veteran", () => {
     expect(result.levelUp).toBeNull();
     expect(result.tierUp).toBeNull();
     expect(result.villageGrowth).toEqual([]);
-    // Two rows, one big: the village's third anniversary and the rare coat's card. No building line.
-    expect(kinds(feasts)).toEqual(["anniversary", "coat"]);
+    // Three rows, one big: the village's third anniversary, the week's quota this session keeps
+    // (the fixture's history), and the rare coat's card. No building line.
+    expect(kinds(feasts)).toEqual(["anniversary", "weekKept", "coat"]);
     expect(larges(feasts)).toHaveLength(1);
-    expect(feasts).toHaveLength(2);
+    expect(feasts).toHaveLength(3);
   });
 
   test("on a phone that has shown nothing, the night is three rows with a single big feast", async () => {
     const { feasts } = await firstNight({ shown: [] });
     // The reveal takes the screen; the anniversary is demoted to a card, as `rankFeasts` does.
-    expect(kinds(feasts)).toEqual(["reveal", "anniversary", "coat"]);
+    expect(kinds(feasts)).toEqual(["reveal", "weekKept", "anniversary", "coat"]);
     expect(larges(feasts)).toHaveLength(1);
   });
 
@@ -155,6 +156,7 @@ describe("the first victory after the update, for a three-year veteran", () => {
       "growth",
       "growth",
       "growth",
+      "weekKept",
       "anniversary",
       "coat",
     ]);

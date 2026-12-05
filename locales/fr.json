@@ -20,7 +20,7 @@
         "description": "Termine 10 entraînements"
       },
       "sessions_25": {
-        "title": "Dévoué",
+        "title": "Premier rang de pierres",
         "description": "Termine 25 entraînements"
       },
       "sessions_50": {
@@ -32,7 +32,7 @@
         "description": "Termine 100 entraînements"
       },
       "sessions_250": {
-        "title": "Champion",
+        "title": "Mur d'enceinte",
         "description": "Termine 250 entraînements"
       },
       "sessions_500": {
@@ -205,7 +205,7 @@
     "editor_boss_lines_idle": "Quand tu frappes",
     "editor_boss_lines_crit": "Sur un coup critique",
     "editor_boss_lines_enrage": "Acculé",
-    "editor_boss_lines_defeat": "Quand il tombe",
+    "editor_boss_lines_defeat": "Quand il craque",
     "editor_boss_lines_hint": "Une réplique par ligne, 3 au plus. Elles s'ajoutent aux siennes ; pour l'ouverture et la chute, c'est la première qui parle.",
     "editor_boss_art_title": "Ses images",
     "editor_boss_art_fresh": "Normal",
@@ -272,24 +272,24 @@
     "archer": "Archer",
     "archmage": "Archimage",
     "elder": "Ancien",
-    "guardian": "Gardien",
+    "guardian": "Sentinelle",
     "scout": "Éclaireuse",
     "shadow": "Ombre"
   },
   "boss": {
-    "defeated": "VAINCU !",
-    "enraged": "ENRAGÉ !",
+    "defeated": "VAINCU",
+    "enraged": "ENRAGÉ",
     "fight_intro": "Un ennemi puissant te barre la route.",
     "hp": "PV",
     "resistance": "Résistance",
-    "victory_subtitle": "La bête est tombée !",
-    "victory_title": "Boss vaincu !",
+    "victory_subtitle": "Il a repris la route.",
+    "victory_title": "{{boss}} a craqué",
     "weakness": "Faiblesse",
-    "threat": "Niveau de menace {{rank}} sur 4",
-    "final_blow": "Abattu par ton coup final !",
-    "triumph_subtitle": "Triomphe ! Il tombe sous tes coups. +{{xp}} XP",
+    "threat": "Force {{rank}} sur 4",
+    "final_blow": "Ton dernier coup a porté. Il a craqué.",
+    "triumph_subtitle": "Triomphe. Il a craqué sous tes coups. +{{xp}} XP",
     "matchup_hint": "Sur sa faiblesse, tes dégâts ×1,5. Sur sa résistance, moitié moins.",
-    "triumph_own": "Triomphe ! Il tombe sous tes coups.",
+    "triumph_own": "Triomphe. Il a craqué sous tes coups.",
     "own_pays_sessions": "Une aventure écrite par toi ne rapporte que l'XP de ses séances."
   },
   "chart": {
@@ -315,9 +315,9 @@
     "current_title": "SERMENT EN COURS",
     "sworn_on": "Juré le {{date}}",
     "abandon": "Renoncer à ce serment",
-    "abandon_body": "Sa progression sera perdue.",
+    "abandon_body": "Le serment s'arrête là. Tes séances restent au journal.",
     "abandon_title": "Renoncer à ce serment ?",
-    "replace_body": "Le serment en cours et sa progression seront abandonnés.",
+    "replace_body": "Le serment en cours s'arrête là. Tes séances restent au journal.",
     "replace_confirm": "Prêter le nouveau serment",
     "replace_title": "Remplacer ton serment actuel ?",
     "save_error": "Impossible d'enregistrer le serment",
@@ -371,7 +371,7 @@
     "cancel": "Annuler",
     "close": "Fermer",
     "continue": "Continuer",
-    "crit": "CRIT !",
+    "crit": "CRIT",
     "done": "Terminé",
     "decrease": "Diminuer {{label}}",
     "error": "Un problème est survenu",
@@ -479,6 +479,7 @@
     "your_numbers": "Tes chiffres",
     "mine": "Les miens",
     "filter_group_mine": "À toi",
+    "filter_group_style": "Style",
     "retired": "Retirés",
     "edit": "Modifier",
     "retire": "Retirer",
@@ -655,9 +656,9 @@
     "lead_nothing_month": "Aucun entraînement en {{month}} pour l'instant.",
     "lead_record": "Nouveau record {{when}} en {{movement}}.",
     "lead_rest_lit": "Rien aujourd'hui, et rien de perdu : la flamme tient jusqu'à {{day}}.",
-    "lead_rest_dormant_one": "Rien aujourd'hui. Ta flamme de {{days}} jour est en veille.",
-    "lead_rest_dormant_many": "Rien aujourd'hui. Ta flamme de {{days}} jours est en veille.",
-    "lead_rest_dormant_other": "Rien aujourd'hui. Ta flamme de {{days}} jours est en veille.",
+    "lead_rest_dormant_one": "Rien aujourd'hui. Le feu couve, ta flamme garde son {{days}} jour.",
+    "lead_rest_dormant_many": "Rien aujourd'hui. Le feu couve, ta flamme garde ses {{days}} jours.",
+    "lead_rest_dormant_other": "Rien aujourd'hui. Le feu couve, ta flamme garde ses {{days}} jours.",
     "lead_rest_out_one": "Rien aujourd'hui. {{count}} séance en sept jours rallume la flamme.",
     "lead_rest_out_many": "Rien aujourd'hui. {{count}} séances en sept jours rallument la flamme.",
     "lead_rest_out_other": "Rien aujourd'hui. {{count}} séances en sept jours rallument la flamme.",
@@ -687,12 +688,15 @@
     "flame_lit_one": "jour allumé",
     "flame_lit_many": "jours allumés",
     "flame_lit_other": "jours allumés",
+    "flame_total_one": "jour de flamme en tout",
+    "flame_total_many": "jours de flamme en tout",
+    "flame_total_other": "jours de flamme en tout",
     "flame_best_now": "C'est ta meilleure flamme.",
-    "flame_dormant": "en veille",
-    "flame_dormant_note": "Chaque séance ou sortie la garde en veille.",
-    "flame_best_ended_one": "Meilleure flamme : {{days}} jour (éteinte le {{date}}).",
-    "flame_best_ended_many": "Meilleure flamme : {{days}} jours (éteinte le {{date}}).",
-    "flame_best_ended_other": "Meilleure flamme : {{days}} jours (éteinte le {{date}}).",
+    "flame_dormant": "le feu couve",
+    "flame_dormant_note": "Chaque séance ou sortie garde le feu qui couve.",
+    "flame_best_ended_one": "Meilleure flamme : {{days}} jour.",
+    "flame_best_ended_many": "Meilleure flamme : {{days}} jours.",
+    "flame_best_ended_other": "Meilleure flamme : {{days}} jours.",
     "flame_since": "Allumée depuis le {{date}}.",
     "flame_span": "Allumée du {{from}} au {{to}}.",
     "level_quest_easy": "Quête facile",
@@ -923,10 +927,10 @@
     "level_subtitle": "Pour régler tes premières séances. Tu pourras changer dans les Réglages.",
     "level_title": "Tu en es où ?",
     "next": "Continuer",
-    "restore_cta": "Retrouver mon héros",
-    "restore_title": "Où est ton héros ?",
-    "presentation_description": "Chaque séance construit ton village. Commence ton aventure aujourd'hui.",
-    "presentation_title": "Ton corps est\nta forteresse.",
+    "restore_cta": "Retrouver mon village",
+    "restore_title": "Ton village existe déjà ?",
+    "presentation_description": "Ici, il n'y avait rien. Tes séances posent les pierres.",
+    "presentation_title": "Tout village commence\npar une pierre.",
     "skip": "Passer",
     "valid": "Un nom qui en impose",
     "village_name_placeholder": "Ton nom de village",
@@ -1177,7 +1181,7 @@
     "pain_rule": "Douleur vive ? Arrête-toi là. Passer ne coûte rien.",
     "pain_rule_last": "Douleur vive ? Arrête-toi là.",
     "pain_stop": "J'arrête, j'ai mal",
-    "pain_stop_line": "Bien joué d'avoir écouté ton corps, rien n'est perdu",
+    "pain_stop_line": "Tu as bien fait de t'arrêter. Ce qui est fait reste fait.",
     "pain_stop_quit_body": "Quitter efface cette séance. Si tu as mal, arrête-toi plutôt : ce que tu as fait reste.",
     "overtime": "TEMPS BONUS",
     "pause_accessibility": "Mettre la séance en pause",
@@ -1237,7 +1241,7 @@
     "total_time_moving": "dont {{moving}} en mouvement",
     "total_time_no_signal": "et {{time}} sans signal, compté comme du temps non mesuré",
     "up_next": "À suivre",
-    "victory_title": "Quête accomplie !",
+    "victory_title": "Quête accomplie",
     "village_growth_cta": "Voir ton village",
     "xp_overshoot": "dont +{{count}} pour avoir dépassé tes objectifs",
     "xp_outing_rate": "{{moving}} en mouvement : {{effort}} d'effort compte pour l'XP (dehors, une minute en vaut {{rate}})",
@@ -1264,7 +1268,7 @@
     "reserve_hint": "Garde 1 à 2 répétitions en réserve. Ne va pas à l'échec.",
     "boss_weak_point": "{{muscle}}, point faible. +50 % de dégâts.",
     "boss_resisted": "{{muscle}}, blindage. Moitié moins de dégâts.",
-    "boss_down": "{{boss}} est à terre. Le reste de la séance est à toi.",
+    "boss_down": "{{boss}} a craqué. Le reste de la séance est à toi.",
     "hold_check_question": "Tenu {{time}} ?",
     "hold_check_keep": "Garder",
     "hold_check_target": "Mettre l'objectif",
@@ -1372,12 +1376,12 @@
     "tonight_tier_9": "{{subject}} devient une Cité florissante.",
     "tonight_tier_10": "{{subject}} devient une {{tier}}.",
     "tonight_tier_11": "{{subject}} devient une {{tier}}.",
-    "tonight_tier_12": "{{subject}} devient une Capitale éternelle.",
+    "tonight_tier_12": "{{subject}} devient une Capitale.",
     "tonight_tier_body": "Niveau {{level}}. Le village change d'allure.",
     "tonight_tier_plain": "Le village change d'allure.",
     "feast_view_village": "Voir {{name}}",
-    "feast_reveal_kicker": "{{name}} a un animal",
-    "feast_reveal_kicker_unnamed": "Ton village a un animal",
+    "feast_reveal_kicker": "{{name}} a un gardien",
+    "feast_reveal_kicker_unnamed": "Ton village a un gardien",
     "feast_reveal_t1": "Quelque chose bouge dans la forêt.",
     "feast_reveal_t2_bear": "Un ours sort de la forêt.",
     "feast_reveal_t2_ermine": "Une hermine se glisse hors de la forêt.",
@@ -1420,6 +1424,17 @@
     "standing_equal": "Égal à ta meilleure",
     "standing_gap": "{{gap}} sous ta meilleure ({{value}}, le {{date}})",
     "tonight_epilogue": "Ta campagne est terminée.",
+    "tonight_week_kept_0": "Tes séances de la semaine sont faites, et ta flamme brûle toujours.",
+    "tonight_week_kept_1": "Quota de la semaine tenu : le Ménestrel en fait déjà une chanson.",
+    "tonight_week_kept_2": "Toutes tes séances prévues cette semaine sont faites. Ta flamme tient bon.",
+    "tonight_week_kept_3": "Semaine tenue. Le Forgeron a hoché la tête, ce qui compte double chez lui.",
+    "tonight_week_kept_4": "Le feu de camp tient bon, et le chat est descendu de la Grange pour s'y chauffer.",
+    "tonight_week_kept_5": "Quota de la semaine tenu. La Guetteuse l'a souligné deux fois dans son registre.",
+    "tonight_flame_relit_0": "Le feu repart, et ta flamme retrouve ses {{days}} jours.",
+    "tonight_flame_relit_1": "À {{days}} jours, le feu repart si fort que le Ménestrel a reculé son tabouret.",
+    "tonight_oath_kept_0": "Tu as atteint l'objectif de ton serment, et {{animal}} te félicite.",
+    "tonight_oath_kept_1": "Serment tenu. Le Ménestrel l'a déjà mis dans sa chanson, au refrain.",
+    "tonight_oath_kept_2": "Promesse tenue. La Championne a sorti sa craie pour marquer un point.",
     "tonight_anniversary_one": "Ton village a un an.",
     "tonight_anniversary_other": "Ton village a {{count}} ans.",
     "tonight_anniversary_many": "Ton village a {{count}} d'ans.",
@@ -1431,7 +1446,7 @@
   "settings": {
     "avatar": "AVATAR",
     "village_name": "Nom du village",
-    "crest_animal": "Ton animal",
+    "crest_animal": "Ton gardien",
     "village_section": "Ton village",
     "avatar_custom": "Photo perso",
     "equipment": "Matériel",
@@ -1521,7 +1536,7 @@
   "village": {
     "iso": {
       "habitant": "Habitant",
-      "statue": "Statue de l'animal ({{animal}}, {{matiere}}) : ouvre ton blason",
+      "statue": "Statue de ton gardien ({{animal}}, {{matiere}}) : ouvre ton blason",
       "statue_nu": "Socle de la statue, encore vide : ouvre ta fiche",
       "matiere_young": "bois",
       "matiere_adult": "pierre",
@@ -1530,13 +1545,13 @@
       "legende": {
         "campfire": {
           "rough": "Une étincelle prend. La nuit recule d'un pas.",
-          "solid": "Le tas de bois est plus haut que celui qui l'a empilé.",
+          "solid": "Des bancs autour du feu. Le chien a déjà choisi le sien.",
           "grand": "Un berger, deux collines plus loin, a repéré la fumée."
         },
         "tent": {
           "rough": "On a tendu une toile et on en a fait une maison.",
           "solid": "Toile rapiécée, lit au sec. La pluie peut toujours tambouriner.",
-          "grand": "Un pavillon rayé, une bannière, et un chien endormi à la meilleure place."
+          "grand": "Un coffre sous la tente. L'apprenti a essayé trois clés et une cuillère."
         },
         "training_dummy": {
           "rough": "Ficelé à son poteau, le mannequin de paille encaisse tout sans un mot.",
@@ -1566,7 +1581,7 @@
         "windmill": {
           "rough": "Quatre ailes nues attendent le premier vrai vent.",
           "solid": "Même par temps calme, les ailes attrapent la moindre brise.",
-          "grand": "La farine flotte dans la lueur du soir. Chacun rentre un peu plus blanc."
+          "grand": "Le moulin a une galerie, et le meunier y prend l'air entre deux sacs de farine."
         },
         "farm": {
           "rough": "L'épouvantail est déjà planté, et il n'y a encore rien à garder.",
@@ -1591,7 +1606,7 @@
         "castle_wall": {
           "rough": "Une ligne de pieux tient la nuit à bonne distance.",
           "solid": "Sur le chemin de ronde neuf, des bottes passent à chaque heure.",
-          "grand": "La porte reste ouverte, sous des bannières qui claquent."
+          "grand": "Une porte dans le mur. La chèvre passe toujours par-dessus."
         },
         "armory": {
           "rough": "Rien ne pend encore aux râteliers, mais l'air sent déjà l'huile.",
@@ -1600,7 +1615,7 @@
         },
         "fountain": {
           "rough": "Un bassin de pierre attend ses premières gouttes.",
-          "solid": "Retiens ton souffle et tu entends le jet fredonner.",
+          "solid": "Dans le silence, on entend le jet fredonner.",
           "grand": "Un tailleur de pierre cisèle la dernière figure sur la margelle."
         },
         "observatory": {
@@ -1614,7 +1629,7 @@
           "grand": "En janvier, cette grange nourrira encore le village."
         },
         "dragon_lair": {
-          "rough": "Ce qui vit ici a laissé des griffures longues comme un bras.",
+          "rough": "Quelqu'un a signé la paroi de la grotte, à coups de griffes.",
           "solid": "La nuit, une fumée tiède s'enroule hors de la caverne.",
           "grand": "Une seule pièce d'or dans la cendre, encore chaude."
         },
@@ -1655,8 +1670,8 @@
     "crest_line_one_t": "{{animal}} veille sur {{place}} depuis aujourd'hui.",
     "crest_line_pair": "{{first}} et {{second}} veillent sur {{place}}.",
     "crest_line_pair_t": "{{first}} et {{second}} veillent sur {{place}} depuis aujourd'hui.",
-    "crest_line_boar": "{{animal}} veille sur {{place}} : tu mêles {{first}} et {{second}}.",
-    "crest_line_boar_t": "{{animal}} veille sur {{place}} depuis aujourd'hui : tu mêles {{first}} et {{second}}.",
+    "crest_line_boar": "{{animal}} veille sur {{place}}, car tes séances mêlent {{first}} et {{second}}.",
+    "crest_line_boar_t": "{{animal}} veille sur {{place}} depuis aujourd'hui, car tes séances mêlent {{first}} et {{second}}.",
     "crest_bear_young": "un jeune ours",
     "crest_bear_adult": "un ours adulte",
     "crest_bear_venerable": "un ours vénérable",
@@ -1693,7 +1708,7 @@
     "crest_why_title_boar": "Pourquoi le Sanglier ?",
     "crest_why_center_boar": "Au centre, ton sanglier.",
     "crest_pick_desc_boar": "un peu de tout",
-    "crest_why_intro": "L'animal vient de ce que tu fais le plus souvent, d'après tes séances faites dans Bati.",
+    "crest_why_intro": "Ton gardien vient de ce que tu fais le plus souvent, d'après tes séances faites dans Bati.",
     "crest_why_bars": "Tes 8 premières séances",
     "crest_why_flame": "En haut, ta flamme la plus longue.",
     "crest_why_rings": "En bas, un anneau par année du village.",
@@ -1701,10 +1716,10 @@
     "crest_why_chosen": "Choisi par toi. Tes séances, elles, donnent {{animal}} : {{n}} séances {{part}} sur 8.",
     "crest_why_chosen_mixed": "Choisi par toi. Tes séances, elles, se partagent : {{list}}.",
     "crest_why_boar": "Tes 8 premières séances se partagent : {{list}}.",
-    "crest_why_pick": "Choisir un autre animal",
-    "crest_why_reset": "Reprendre l'animal de tes séances",
-    "crest_pick_title": "Ton animal",
-    "crest_pick_stage": "Quel que soit ton choix, ton animal est {{stage}}.",
+    "crest_why_pick": "Choisir un autre gardien",
+    "crest_why_reset": "Reprendre le gardien de tes séances",
+    "crest_pick_title": "Ton gardien",
+    "crest_pick_stage": "Quel que soit ton choix, ton gardien est {{stage}}.",
     "crest_pick_auto": "Celui de tes séances ({{animal}})",
     "crest_pick_auto_sub": "{{practice}}, {{n}} séances sur 8",
     "crest_count_strength": "de force",
@@ -1776,8 +1791,8 @@
     "flame_2": "Braise",
     "flame_3": "Brasier",
     "flame_4": "Fournaise",
-    "flame_5": "Éternelle",
-    "detail_tier_driver": "Grandit avec ton héros, niveau {{level}}",
+    "flame_5": "Soleil",
+    "detail_tier_driver": "Grandit avec toi, niveau {{level}}",
     "detail_muscle_driver": "Muscle visé : {{muscle}}, {{volume}} reps",
     "detail_style_driver": "{{volume}} reps de {{style}}",
     "detail_recent_title": "Séances qui l'ont fait monter",
@@ -1827,12 +1842,15 @@
     "open_scene": "Voir la scène en entier",
     "focus_line": "Focus 7 jours · {{muscle}}",
     "flame_days": "{{days}} j",
+    "flame_banked": "Le feu couve · {{days}} j",
+    "flame_banked_bare": "Le feu couve",
     "next_title": "Prochain à monter",
     "build_title": "Prochain à bâtir",
     "day_one_title": "Rien n'est encore monté",
     "day_one_body": "Ta première quête élève un bâtiment, et le muscle entraîné choisit lequel.",
     "cta_first": "Commencer ta première quête",
     "cta_feeds": "Trouver une quête pour ce muscle",
+    "cta_style": "Trouver des exercices de {{style}}",
     "cta_outing": "Trouver une sortie",
     "cta_quest": "Trouver une quête",
     "cta_boss": "Trouver un boss jamais vaincu",
@@ -1857,9 +1875,9 @@
     "tier_next_kicker": "Prochain palier du village",
     "tier_final_kicker": "Palier du village",
     "tier_badge": "palier {{tier}} sur {{max}}",
-    "tier_next_line_one": "Le village change d'allure au niveau {{level}} de ton héros, dans {{count}} niveau.",
-    "tier_next_line_other": "Le village change d'allure au niveau {{level}} de ton héros, dans {{count}} niveaux.",
-    "tier_next_line_many": "Le village change d'allure au niveau {{level}} de ton héros, dans {{count}} niveaux.",
+    "tier_next_line_one": "Le village change d'allure à ton niveau {{level}}, dans {{count}} niveau.",
+    "tier_next_line_other": "Le village change d'allure à ton niveau {{level}}, dans {{count}} niveaux.",
+    "tier_next_line_many": "Le village change d'allure à ton niveau {{level}}, dans {{count}} niveaux.",
     "tier_final_line": "Dernier palier atteint au niveau {{level}}. Le village ne changera plus d'allure.",
     "tier_final_rest": "Les bâtiments ci-dessous montent encore.",
     "reward_kicker": "Ta quête a bâti ça",
@@ -1869,9 +1887,9 @@
     "not_built": "Pas encore bâti",
     "at_ceiling": "Au plafond",
     "rank_of": "Rang {{level}} sur {{max}}",
-    "summit": "Le sommet, gagné à la sueur de ton front",
+    "summit": "Le sommet, gagné séance après séance",
     "feeds_done": "{{feeds}} : {{done}}",
-    "next_tier": "Monte quand ton héros atteint le niveau {{target}}",
+    "next_tier": "Monte quand tu atteins le niveau {{target}}",
     "next_prereq": "Monte quand le bâtiment {{building}} atteint le rang {{target}}",
     "build_prereq": "Apparaît quand le bâtiment {{building}} atteint le rang {{target}}",
     "build_bosses": "Se bâtit à ta première victoire sur un boss",
@@ -1886,7 +1904,7 @@
     "feeds_muscle_legs": "Monte avec tes jambes",
     "feeds_style": "Monte avec tes reps de {{what}}",
     "feeds_prereq": "Suit le bâtiment {{building}}",
-    "feeds_tier": "Grandit avec ton héros",
+    "feeds_tier": "Grandit avec toi",
     "feeds_bosses": "Monte avec les nouveaux boss vaincus",
     "feeds_rematches": "Monte avec tes revanches",
     "feeds_routes": "Monte avec les routes terminées",
@@ -1951,7 +1969,7 @@
     "family_deed": "Hauts faits",
     "family_deed_feeds": "premières victoires, revanches, routes, lieues",
     "family_starter": "Fondations",
-    "family_starter_feeds": "grandissent avec ton héros",
+    "family_starter_feeds": "grandissent avec toi",
     "family_unbuilt": "Pas encore bâtis · {{count}}",
     "family_unbuilt_feeds": "une séance suffit à en bâtir un",
     "family_rest": "Tout le reste",
@@ -1968,7 +1986,7 @@
       "9": "Cité florissante",
       "10": "Citadelle",
       "11": "Métropole",
-      "12": "Capitale éternelle"
+      "12": "Capitale"
     },
     "buildings": {
       "campfire": "Feu de camp",
@@ -2000,7 +2018,7 @@
       "Un voyageur est passé avant l'aube sans laisser son nom.",
       "Les forges sont silencieuses ce matin. Elles ne le resteront pas.",
       "Du givre sur les toits. La garde a changé sans un mot.",
-      "Les lanternes faiblissent le long de la route. Le village attend.",
+      "Les lanternes de la route sont allumées. Le village est calme.",
       "La pluie est venue dans la nuit. Les chemins s'en souviennent.",
       "Un chien a aboyé dans le vide, deux fois, puis s'est ravisé.",
       "La cloche a sonné tôt. Personne n'a dit pourquoi.",
@@ -2104,13 +2122,13 @@
     "saveHint": "Où tu veux",
     "auto": "Sauvegarde automatique",
     "autoOff": "Désactivée",
-    "protectTitle": "Protège ton héros",
-    "protectBody": "Ton héros vit sur ce téléphone. Active la sauvegarde automatique.",
-    "protectHeavyTitle": "Ton héros devient lourd",
+    "protectTitle": "Protège ton village",
+    "protectBody": "Ton village vit sur ce téléphone. Active la sauvegarde automatique.",
+    "protectHeavyTitle": "Ton village devient lourd",
     "protectHeavyBody": "La sauvegarde Google s'arrête à 25 Mo. Choisis une sauvegarde à toi.",
     "protectNoLockTitle": "Android ne sauvegarde pas Bati",
     "protectNoLockBody": "Ton téléphone n'a pas de verrouillage d'écran. Active la sauvegarde automatique.",
-    "heroSize": "Ton héros : {{total}} Mo, dont photos {{photos}} Mo",
+    "heroSize": "Ton village : {{total}} Mo, dont photos {{photos}} Mo",
     "lastBackupToday": "Dernière sauvegarde : aujourd'hui",
     "lastBackupDays_one": "Dernière sauvegarde il y a {{count}} jour",
     "lastBackupDays_many": "Dernière sauvegarde il y a {{count}} jours",
@@ -2136,7 +2154,7 @@
     "restoreFailedTitle": "Restauration interrompue",
     "phase": {
       "restoring": "Mise en place de tes données. Ne ferme pas Bati.",
-      "restartRequired": "C'est fait, ton héros arrive… Si Bati ne revient pas tout seul, ferme-le et rouvre-le.",
+      "restartRequired": "C'est fait, ton village arrive… Si Bati ne revient pas tout seul, ferme-le et rouvre-le.",
       "failed": "Rien n'a été remplacé, tes données sont intactes. Ferme Bati et rouvre-le, puis essaie un autre fichier."
     },
     "rejected": {
@@ -2194,32 +2212,37 @@
     "smith": {
       "rest": [
         "Le fer aussi refroidit entre deux coups. Personne ne s'en plaint.",
-        "Tu souffles. Bon signe.",
-        "J'ai vu des enclumes tenir moins longtemps que toi.",
+        "Tu reprends ton souffle. Bien. La série d'après sera plus propre.",
+        "Rien ne presse. L'enclume non plus.",
         "Rien ne se forge d'un seul coup.",
-        "Prends ton temps. L'ouvrage ne se sauve pas en courant.",
-        "Un bras qui tremble, c'est un bras qui a servi.",
-        "Moi je m'assois entre deux pièces. Personne n'a jamais rien dit.",
+        "Prends ton temps. Je ne travaille jamais bien quand je me presse.",
+        "Je pose le marteau et je souffle aussi.",
+        "Moi aussi, je pose mon marteau entre deux fers à cheval. Souffle.",
         "Le plus dur dans ce métier, c'est de s'arrêter au bon moment.",
         "Repars quand tu veux. Je ne suis pas pressé.",
         "Trente ans à taper sur du métal. J'ai appris à respecter une pause.",
-        "Ce que tu viens de faire, ça se voit d'abord dans les mains.",
-        "Souffle. Le reste suit, ou pas. On verra."
+        "Forge au repos. L'apprenti dort sur le soufflet.",
+        "Souffle, le fer attendra.",
+        "Je pose le marteau aussi. On reprend ensemble.",
+        "Une série de plus, et bien faite."
       ],
       "guide_quests": ["Les quêtes, ce sont tes séances. Choisis-en une, je m'occupe du reste."],
       "menu_visit": [
         "Tu regardes. C'est déjà une forme de travail, si on est généreux.",
-        "Choisis mal, tu recommences. Je recommence tout le temps.",
-        "Je n'ai jamais compris ces tableaux. Moi je juge en tapant dessus.",
+        "Si une quête ne te va pas, prends-en une autre. Je change bien de marteau, moi.",
+        "Trop de choix ? Prends la première. Une quête se juge en la faisant.",
         "Moi je décide en tapant. Toi tu peux réfléchir avant. C'est un luxe.",
         "Regarde tout, choisis une chose. C'est comme ça qu'on ne s'éparpille pas.",
         "Le fer refroidit pendant que tu choisis.",
         "Tu peux rester là un moment. La forge attendra, elle attend toujours.",
-        "J'ai six marteaux, j'en prends toujours le même.",
+        "Une quête te plaît ? Refais-la autant que tu veux.",
         "J'ai vu des gens choisir une heure entière. Ils n'ont jamais rien forgé.",
-        "Tu choisis la pièce. La chaleur, c'est mon problème.",
+        "Tu choisis la quête. Le feu de la forge, c'est mon affaire.",
         "Rien de tout ça n'est urgent.",
-        "Tu sais déjà ce que tu vas prendre. Tu regardes pour te rassurer."
+        "Tu sais déjà laquelle tu veux. Tu regardes pour te rassurer.",
+        "Prends ton temps pour choisir. Moi, je fais chauffer la forge.",
+        "Une quête courte compte aussi. Un clou, c'est déjà du travail de forge.",
+        "Choisis ta quête. S'il lui faut du matériel, ma forge l'a déjà prêt."
       ]
     },
     "sage": {
@@ -2229,26 +2252,28 @@
         "J'ai lu beaucoup de choses sur la patience. Aucune ne m'a rendu patient.",
         "Ce qui se construit vite se défait vite, ce qui est ennuyeux et vrai depuis toujours.",
         "Tu es entre deux choses, ce qui est un endroit parfaitement honorable.",
-        "La lumière des étoiles met des siècles à venir. Elle n'a pas l'air pressée.",
+        "Souffle autant qu'il faut, ta prochaine série ne va nulle part.",
         "On me demande souvent le secret. Le secret, c'est de revenir.",
-        "Un instant de calme n'a jamais rien repris à personne.",
+        "Une pause ne t'enlève rien de ce que tu viens de faire, si longue soit-elle.",
         "Il n'y a rien à prouver dans les intervalles, seulement à respirer.",
         "Quarante ans de notes. Les progrès se lisent en mois, jamais en jours.",
-        "Le monde sait attendre.",
-        "L'impatience est un excellent moteur et un très mauvais guide."
+        "Prends le temps qu'il faut, puisque la série suivante commence quand tu le décides.",
+        "L'impatience est un excellent moteur et un très mauvais guide.",
+        "Le ciel est clair, alors je profite de ta pause pour trouver une étoile de plus.",
+        "Je profite de ta pause pour nettoyer mon télescope. On reprend quand tu veux."
       ],
       "comeback": [
-        "Te voilà. Le village n'a pas bougé, et il n'avait pas à bouger.",
-        "La porte n'était pas fermée. Elle ne l'est jamais, c'est là son intérêt.",
-        "On reprend là où on s'était arrêtés, et il n'y a pas d'ardoise à effacer.",
-        "Le temps passe pour tout le monde, y compris pour ceux qui s'entraînent.",
-        "Rien de ce que tu as bâti ne s'est défait, ces choses-là sont patientes.",
-        "Bienvenue. C'est tout ce que j'ai à dire, et c'est déjà beaucoup.",
-        "Prends ton temps. Le village garde ses propres heures.",
-        "Ce que tu sais, tu le sais encore. Le corps est rancunier, il se calmera."
+        "Ce soir, j'ai regardé ta séance plutôt que le ciel, et je l'ai suivie jusqu'au bout.",
+        "Pendant que tu faisais ta séance, j'ai trouvé une nouvelle étoile, et je crois que je vais lui donner le nom de ton village.",
+        "Séance finie, et chaque séance comme celle-ci aide le village à grandir un peu plus.",
+        "J'ai vu la fumée du feu de camp monter plus haut quand tu as fini. Le village fêtait ta séance, je crois.",
+        "Tant que quelqu'un pose une pierre, le village grandit, et ce soir quelqu'un l'a fait.",
+        "Séance finie, et bien finie. Je la note tout de suite dans mon carnet.",
+        "Il paraît que les grandes choses se font lentement, ce qui m'arrange, vu ma vitesse.",
+        "Le mur a pris une pierre de plus. Je l'ai notée, entre deux étoiles."
       ],
       "guide_home": [
-        "C'est ici qu'on te propose la prochaine chose à faire. Tu peux toujours choisir autre chose : c'est un avis, pas un ordre."
+        "C'est ici qu'on te propose la prochaine chose à faire. Si tu en préfères une autre, tu la choisis."
       ],
       "menu_visit": [
         "Regarder avant de choisir, c'est déjà choisir un peu.",
@@ -2262,7 +2287,10 @@
         "Tu n'as pas besoin de tout comprendre pour commencer.",
         "La curiosité est une bonne raison. Elle en vaut beaucoup d'autres.",
         "Rien de ce qui est écrit là ne t'attend avec une facture.",
-        "Choisis, ou ne choisis pas. Les deux sont des réponses valables."
+        "Choisis, ou ne choisis pas. Les deux sont des réponses valables.",
+        "Prends le temps de lire, il y a toujours une quête qui donne envie.",
+        "Choisir prend du temps, et pendant ce temps je regarde passer les nuages.",
+        "Ton journal garde chaque séance à sa date, comme je note chaque étoile à sa place."
       ]
     },
     "herbalist": {
@@ -2270,48 +2298,56 @@
         "Bois. Tu le regretteras dans une heure, sinon.",
         "Le souffle revient avant les jambes. Toujours dans cet ordre. Ne t'inquiète pas.",
         "J'ai des remèdes pour bien des choses. Pour l'impatience, je n'ai rien trouvé.",
-        "Le corps répare pendant que tu ne fais rien. C'est très mal réparti, je sais.",
+        "Repose-toi tranquille : c'est pendant le repos que le corps se répare.",
         "Assieds-toi si tu veux. Les gens croient que c'est de la triche, ils ont tort.",
         "Une douleur vive, ce n'est pas de l'effort. Arrête-toi là, je t'attends demain.",
-        "J'ai vu des gens bien plus costauds tomber faute de savoir s'arrêter.",
+        "Arrête-toi quand tu veux. Même la chèvre fait des pauses, et elle est têtue.",
         "Le sommeil fait plus pour tes muscles que tout ce que j'ai dans mes fioles.",
-        "Tu transpires. Le corps fait son travail.",
+        "Mets-toi à l'ombre si tu veux, sous le vieux chêne du bosquet.",
         "Respire par le nez. C'est de la tuyauterie, rien d'autre.",
-        "Personne ne m'a jamais remerciée pour un conseil de repos. Tout le monde revient.",
-        "Ce que tu ressens là a un nom, et je le connais."
+        "Personne ne me remercie pour un conseil de repos, et tout le monde finit par le suivre.",
+        "Laisse pendre tes mains un instant. Le repos marche mieux quand on relâche tout.",
+        "Assieds-toi si tu veux, mais à gauche, le banc de droite penche.",
+        "Bois un peu. La série suivante peut attendre."
       ],
       "village_visit": [
         "Mon jardin a doublé. Je ne me plains pas, mais je désherbe deux fois plus.",
-        "Il y a de la place pour un séchoir, maintenant.",
-        "On tombe moins malade dans un village bien bâti, et c'est vérifiable.",
+        "Regarde ce coin vide. J'y planterai des herbes quand le village aura grandi.",
+        "Ne cueille pas la menthe du talus, je l'ai comptée ce matin et je recompte ce soir.",
         "Chaque mur en plus, c'est un courant d'air en moins. Ça compte, l'hiver.",
         "Je reconnais chaque toit à sa fumée. Un talent inutile, je sais.",
-        "On m'a demandé un remède contre la fierté. Je n'en ai pas. Tant mieux.",
-        "Ce village respire mieux qu'avant. Je choisis mes mots, d'habitude.",
-        "Il pousse des choses ici qui ne poussaient pas.",
+        "Regarde ton village un moment. C'est toi qui l'as bâti, séance après séance.",
+        "Regarde les cheminées : chaque maison a son feu, maintenant, et l'hiver fera moins peur.",
+        "Regarde le bord des chemins. Des fleurs y poussent depuis que le village grandit.",
         "Regarde-le sans rien chercher à corriger. C'est un exercice, aussi.",
         "Les enfants ont de la place pour courir, maintenant. Ça vaut tous mes onguents.",
-        "J'ai vu des villages disparaître. Celui-là tiendra.",
-        "Reste là un moment. Ça soigne autant que mes fioles."
+        "Compte les toits si tu veux. Il y en a plus qu'au début.",
+        "Reste là un moment. Ça soigne autant que mes fioles.",
+        "Ne touche pas au pot bleu. Je l'ai étiqueté, je ne l'ai pas encore compris.",
+        "Regarde où tu marches : chaque herbe du talus a un nom, et certaines sont susceptibles.",
+        "Prends une tisane, c'est la même que d'habitude, je n'en fais qu'une."
       ],
       "guide_journal": [
-        "Un jour de repos, c'est ici qu'il faut regarder. La récupération se lit dans les chiffres bien avant de se voir dans le miroir."
+        "Ouvre-le les jours de repos : chaque séance y est notée, et tu vois d'un coup d'œil tout ce que tu as fait."
       ]
     },
     "minstrel": {
       "rest": [
-        "Ne bouge pas ! Je cherche une rime. C'est plus dur que ce que tu viens de faire.",
-        "Dans la chanson, cette pause durera trois secondes et sera très héroïque.",
-        "J'ajoute un vers. Deux, tiens. Tu y auras l'air bien plus calme que ça.",
-        "Dans les chansons, les héros ne s'arrêtent jamais. Tu sais comment ça finit ?",
-        "J'ai déjà le titre !",
-        "Tu veux la version où tu souffles, ou la version où tu ne souffles pas ?",
-        "Personne ne chante les pauses. Personne ! Tu vas voir ce que j'en fais.",
+        "Pas un geste. Une rime pour « quatorze »… Non. Personne n'en a.",
+        "Dans la chanson de ta séance, cette pause sera une note longue et douce.",
+        "J'ajoute un vers. Deux, tiens. Personne ne m'arrête ?",
+        "Repose-toi, je te joue un petit air pendant que tu souffles.",
+        "Ma chanson sur ta séance avance, j'ai déjà le premier couplet.",
+        "Tu veux la version lente, ou la très lente ? J'ai les deux.",
+        "Personne ne chante les pauses. Personne. Tu vas voir ce que j'en fais.",
         "Je note tout. Un jour ça se chantera dans des tavernes que tu ne verras jamais.",
         "La foule, dans ma tête, est absolument déchaînée. Tu ne peux pas l'entendre.",
-        "Reprends quand tu veux ! Moi, je suis payé au vers.",
-        "Il me faut un mot pour le bruit que tu fais. « Râle » ? Non. « Souffle » ? Mou.",
-        "C'est le moment où le public croit que c'est fini. Il a tort."
+        "Reprends quand tu veux. Moi, je suis payé au vers.",
+        "Une pause ? Parfait, j'en profite pour accorder mon luth.",
+        "C'est le moment où le public croit que c'est fini. Il a tort.",
+        "Je fredonne en attendant. Reprends quand tu veux, je garde le rythme.",
+        "Couplet trois. Ou quatre ? J'ai perdu le compte en accordant le luth.",
+        "Écoute. Non, rien. C'était la pause, je la trouvais très réussie."
       ],
       "village_visit": [
         "Une chanson pour chaque toit d'ici. Deux toits attendent encore. Les autres ont la leur.",
@@ -2319,29 +2355,33 @@
         "J'ai vu des capitales moins vivantes que ce coin de boue.",
         "Il faudrait un nom pour cette place. Je propose, personne n'écoute.",
         "Chaque bâtiment a son histoire. J'en ai inventé la moitié. Le reste est vrai, promis.",
-        "Les voyageurs demandent qui a bâti tout ça. Devine qui répond !",
+        "Les voyageurs demandent qui a bâti tout ça. Devine qui répond ?",
         "Un jour on chantera cet endroit ailleurs. Je m'en occupe personnellement.",
         "Regarde les toits. Non, vraiment. Voilà, c'était ça, le conseil.",
         "De la lumière aux fenêtres qui étaient noires.",
         "J'ai composé trois vers sur ce puits. Trois. On ne m'avait rien demandé.",
         "Les gens s'installent ici. Ils ne me demandent jamais pourquoi. Dommage.",
-        "C'est un bel endroit. Je le dis rarement, alors note-le quelque part."
+        "C'est un bel endroit. Je le dis rarement, alors note-le quelque part.",
+        "On m'a commandé une ballade. J'ai fini le titre. Le reste attendra.",
+        "Chut. Je tiens un refrain. Ah, non. C'était le moulin.",
+        "Qui chante ? Ah. La poule. Elle tient la note plus longtemps que moi, et sans luth.",
+        "Nouveau couplet : la chèvre est sur le mur, et le garde n'arrive pas à la descendre."
       ],
       "comeback": [
-        "Te revoilà ! J'avais gardé la chanson au chaud, elle est un peu froissée.",
-        "Quelqu'un est rentré ! Personne ne m'écoute, mais je le dis quand même.",
-        "J'ai continué l'histoire sans toi. Je ne vais pas te mentir. Elle était nettement moins bien.",
-        "Le héros revient au chapitre suivant !",
-        "Tu tombes bien, j'étais à court de matière.",
-        "On me demandait de tes nouvelles. J'inventais, comme d'habitude.",
-        "Le village est exactement comme tu l'as laissé, c'est le principe.",
-        "Je place ça ici, dans le refrain. Là. Ça ira très bien."
+        "Une séance ? Une séance. J'ai un couplet pour ça, attends… voilà.",
+        "Le feu crépite. Je prends ça pour des applaudissements.",
+        "Tu entends ? Tout le village chante. Bon, surtout moi, mais très fort.",
+        "Titre de la chanson : « La pierre du jour ». Je trouverai la suite.",
+        "Une bûche au feu, et je n'ai même pas eu le temps de prévenir le public. Le public, c'est la poule.",
+        "Ta séance est finie, alors je chante, et fort, parce que le village aime le bruit.",
+        "Séance finie ? J'ai une chanson toute prête pour ça, et ce soir je la chante en entier.",
+        "J'ai couru à la taverne pour annoncer ta séance. Ils trinquaient déjà."
       ]
     },
     "farmer": {
       "rest": [
-        "J'ai porté des sacs toute la matinée, alors on s'assoit et personne n'en meurt.",
-        "Un champ qui ne se repose pas donne moins l'année suivante, et toi tu es un champ.",
+        "J'ai porté des sacs toute la matinée, alors on s'assoit et le moulin attendra.",
+        "Le champ du bas dort cette année, alors je le laisse, il a l'air bien.",
         "Le travail sera encore là dans deux minutes. Il est très fidèle comme ça.",
         "On ne récolte pas en semant plus fort. J'ai mis dix ans à l'apprendre.",
         "Tu fais ça tous les combien ? Peu importe. Ce qui compte, c'est d'y revenir.",
@@ -2351,21 +2391,28 @@
         "J'ai vu passer des saisons entières, et aucune n'a rien fait pousser plus vite.",
         "Personne ne te regarde. C'est justement là que ça compte.",
         "Il y aura des jours moins bons et ils compteront pareil.",
-        "Un corps, c'est bête et appliqué, alors ça s'habitue à tout ce qu'on répète."
+        "La poule couve un caillou depuis mardi, alors on la laisse faire.",
+        "Le chien a pris ma place sur le banc, alors je m'assois par terre.",
+        "Le veau a mangé le portillon et on en fera un autre, voilà tout.",
+        "La pluie arrive et le foin est rentré, alors on s'assoit."
       ],
       "village_visit": [
         "Tout ça a poussé pendant que tu t'entraînais, et personne n'a eu besoin de le regarder.",
         "Le village grandit lentement, et c'est le seul rythme que je connaisse.",
-        "Chaque planche d'ici a été gagnée, et je pourrais te dire de quel hiver.",
+        "De mon champ, je vois tout le village, et il est plus grand chaque saison.",
         "Il y a plus de toits qu'avant, va savoir lesquels.",
         "On répare, on rebâtit, on recommence. Un village, ça vit comme ça.",
         "Je passe par là tous les matins et ça change sans qu'on le voie changer.",
-        "Le bois vient d'ici. Le reste aussi, si on remonte assez loin.",
+        "Le bois vient de la forêt d'à côté. La pierre, de la Carrière, alors tout est d'ici.",
         "Ce qui tient debout ici a été fait lentement, et deux fois quand il le fallait.",
-        "Tu regardes ton travail comme un fermier regarde son grenier en novembre.",
+        "Prends le temps de regarder ton village, c'est toi qui l'as fait grandir.",
         "Un village, ça ne se termine jamais, et je trouve ça plutôt rassurant.",
         "Les fondations ne se voient plus. Elles portent toujours le reste.",
-        "Rien ici n'est arrivé d'un coup. Absolument rien."
+        "Rien ici n'est arrivé d'un coup. Absolument rien.",
+        "Le veau a encore grandi, alors on a changé de barrière et personne n'en parle.",
+        "J'ai ouvert la barrière et les poules sont sorties voir, alors je les laisse voir.",
+        "J'ai compté les moutons, je me suis endormie au milieu, alors ils y sont tous.",
+        "Les poules ont pondu dans le foin de la Grange. Je cherche les œufs depuis ce matin."
       ],
       "guide_village": [
         "Rien ne s'achète ici. Ce que tu vois, tu l'as bâti en t'entraînant : un bâtiment par muscle."
@@ -2373,25 +2420,25 @@
     },
     "champion": {
       "boss_defeated": [
-        "C'est fini. Assieds-toi avant que tes jambes s'en aperçoivent.",
-        "Des plus grosses sont tombées. Pas beaucoup.",
-        "Bien frappé jusqu'au bout. Tout se décide là.",
+        "Boss parti. Victoire pour le village.",
+        "Craqué. Et avec style.",
+        "Fini en force. Rien à redire.",
         "Le suivant aura entendu parler de toi.",
         "Tu as tenu la distance. Plus rare que la force.",
-        "Ça ne se refera pas deux fois pareil. Regarde-le une seconde.",
+        "Moment unique. Profites-en une seconde.",
         "Reste debout un moment, le village aime voir qui rentre.",
         "Propre. Sans élégance, mais propre. L'élégance, plus tard."
       ]
     },
     "watcher": {
       "boss_defeated": [
-        "C'est tombé. Peu importe ce que c'était.",
+        "Boss reparti. La route est libre.",
         "Repéré à la crête il y a des semaines. Je n'aurais pas parié sur l'issue.",
         "Route de l'est : calme. Grâce à toi.",
         "Du haut de la tour on voit ce qui approche. Ce soir, rien.",
-        "J'ai fait rompre la garde. Elle peut dormir. Ça n'arrive pas souvent.",
+        "Tour : rien à signaler. Le garde a enfin retiré son casque.",
         "Rapport transmis, écrit exactement comme c'est arrivé.",
-        "C'était celle dont on ne revient pas. À ce compte-là, tu as triché.",
+        "Du haut de ma tour, j'ai regardé le boss partir jusqu'à ce qu'il disparaisse.",
         "Il y aura une histoire demain matin, fausse pour l'essentiel."
       ],
       "guide_adventures": [
@@ -2404,32 +2451,36 @@
         "Tu peux revenir sur ta décision. Ce n'est pas un traité de paix.",
         "Rien n'approche. Profites-en.",
         "Je préfère te voir choisir lentement que courir dans le mauvais sens.",
-        "Ce qui était impossible ne l'est plus. Je note ces choses-là.",
+        "Murs plus hauts qu'au début, toits plus nombreux. Je note ces choses-là.",
         "On voit mieux d'ici que d'en bas.",
-        "Une bonne reconnaissance vaut deux heures de marche économisées.",
+        "Liste des quêtes : bien la lire avant de partir, ça évite les détours.",
         "Tu te prépares. Ça ne se voit pas tout de suite, mais ça se voit après.",
         "Je note ce qui passe. Toi ce qui te tente. Même métier, au fond.",
-        "Rien à craindre dans une liste. Je vérifie, c'est mon travail."
+        "Rien à craindre dans une liste. Je vérifie, c'est mon travail.",
+        "Toits : tous là. Comptés deux fois, pour être sûre.",
+        "Horizon calme. Un mouton au loin, et j'ai failli sonner l'alerte.",
+        "Route de l'est, rien. Route du nord, la chèvre. Rapport clos.",
+        "Brouillard ce matin. Je ne vois même pas le bout de la rue."
       ],
       "first_outing": [
         "Première fois que la porte s'ouvre pour autre chose qu'un marchand. Noté, et pas en silence.",
         "Vu de la tour : une silhouette qui sort, la même qui rentre. La route compte à partir d'aujourd'hui.",
-        "Tout ce qui s'est fait avant tenait entre les murs, et aujourd'hui non.",
-        "Nouvelle ligne au journal. Une route, là où la carte ne disait rien.",
+        "Première sortie dehors : jusqu'ici, tout se passait entre les murs du village.",
+        "Nouvelle ligne au journal : une route tracée là où la carte était vide.",
         "Le garde de la porte a demandé qui c'était. Je lui ai dit. Il s'habituera.",
-        "Hors des murs, sur tes propres jambes, et retour. C'est comme ça que se trace la première lieue de n'importe quelle route.",
-        "Rapport : le terrain derrière la porte est un endroit où tu as posé le pied. Ce matin c'était une rumeur.",
+        "Ta première sortie hors du village, et te voilà de retour. Bien joué.",
+        "Rapport : le chemin derrière la porte porte tes traces. Ce matin, il n'y avait que celles des chèvres.",
         "Je surveille la route pour ce qui entre. Ce soir je l'ai surveillée pour quelqu'un qui sortait. Autre métier."
       ],
       "high_road": [
-        "La route a été prolongée d'un tronçon, avec les mêmes bottes à chaque fois, et j'ai vérifié.",
-        "Borne posée. Les maçons ne font pas ça pour un sentier que personne n'emprunte.",
-        "D'ici, la route paraît plus longue que le mois dernier, et rien ne l'a allongée sauf des lieues.",
+        "Ton Grand Chemin, la route faite de toutes tes sorties, vient de monter d'un rang.",
+        "Encore un rang sur le Grand Chemin. Chaque sortie que tu fais allonge cette route.",
+        "Vue d'ici : la route est plus longue que le mois dernier, et ce sont tes sorties qui l'ont allongée.",
         "Les marchands prennent déjà le nouveau tronçon. Ils croient qu'il a toujours été là. Laissons-les croire.",
-        "Mise à jour de la carte : le Grand Chemin va plus loin. Classé sous lieues parcourues, pas sous miracles.",
-        "Route plus longue, vue plus large. La tour n'a pas bougé ; ce qu'elle voit, si.",
+        "Carte à jour : le Grand Chemin va plus loin, et je viens de le redessiner.",
+        "Route plus longue. Je la suis des yeux plus loin qu'avant, jusqu'à la nouvelle borne.",
         "Une route grandit à force d'être parcourue, et celle-ci l'a été. Demande à la boue sur tes bottes.",
-        "Un tronçon de plus au Grand Chemin, et je sais exactement quelles lieues l'ont payé."
+        "Nouveau rang pour le Grand Chemin : chacune de tes sorties y a ajouté quelques pas."
       ],
       "longest_outing": [
         "La plus longue jusqu'ici. Après la crête, plus rien à voir, et j'ai dû faire confiance à la route.",
@@ -2437,9 +2488,9 @@
         "Hors de vue de la tour pendant un bon moment, une première. Je n'aime pas ça. Je l'ai noté quand même.",
         "Plus loin que toutes les sorties d'avant, et retour à ton allure, sans qu'on ait dû envoyer quelqu'un te chercher.",
         "Nouvelle marque pour la plus longue route. L'ancienne est encore au registre, barrée proprement.",
-        "C'est au-delà de la dernière borne que je sais nommer. À partir de là, la carte est à toi.",
-        "Plus longue distance, consignée, et ce qui se cachait après l'ancien point de demi-tour, tu l'as vu.",
-        "La plus longue que tu aies faite, à mon compte et à celui de la route. Deux registres, une ligne."
+        "Ta plus longue sortie jusqu'ici. De ma tour, je ne te voyais même plus.",
+        "Plus longue distance, notée. Je vais devoir agrandir la carte.",
+        "La plus longue que tu aies faite. Je l'ai inscrite au registre, en haut de la page."
       ]
     }
   },
@@ -2540,7 +2591,7 @@
     "rowStopped": "Arrêtée",
     "card": {
       "lostTitle": "La synchro s'est arrêtée",
-      "lostBody": "Cet appareil ne se synchronise plus avec {{server}}, et ce n'est pas toi qui l'as coupée. Ton héros est toujours là ; reconnecte-toi pour garder tes appareils d'accord.",
+      "lostBody": "Cet appareil ne se synchronise plus avec {{server}}, et ce n'est pas toi qui l'as coupée. Ton village est toujours là ; reconnecte-toi pour garder tes appareils d'accord.",
       "reconnect": "Me reconnecter",
       "forget": "Laisser tomber",
       "waitingTitle": "Ton autre appareil attend son mot de passe",
@@ -2605,8 +2656,8 @@
     "secretForgot": "Oublié ? Sur ton autre appareil : Réglages, Mot de passe des sauvegardes. Si une empreinte y est configurée, les douze mots peuvent y être montrés à nouveau.",
     "useThisPassword": "Utiliser ce mot de passe",
     "pick": {
-      "whereIsIt": "Où Bati garde-t-il ton héros sur ton autre appareil ?",
-      "whereToKeep": "Où veux-tu garder ton héros ?",
+      "whereIsIt": "Où Bati garde-t-il ton village sur ton autre appareil ?",
+      "whereToKeep": "Où veux-tu garder ton village ?",
       "yourCloud": "ton cloud",
       "back": "Un autre service",
       "doorNextcloud": "Nextcloud",
@@ -2620,20 +2671,20 @@
     },
     "handoff": {
       "intro": "Bati ne sait pas encore joindre ces clouds directement. Deux façons marchent aujourd'hui.",
-      "onceTitle": "Déplacer ton héros une fois",
-      "onceOnboarding": "Sur ton autre appareil : Réglages, Enregistrer un fichier, et apporte le fichier à celui-ci (Quick Share, e-mail, {{service}}). Puis ici, appuie sur « Retrouver mon héros », puis « Dans un fichier », et saisis ton mot de passe Bati.",
+      "onceTitle": "Déplacer ton village une fois",
+      "onceOnboarding": "Sur ton autre appareil : Réglages, Enregistrer un fichier, et apporte le fichier à celui-ci (Quick Share, e-mail, {{service}}). Puis ici, appuie sur « Retrouver mon village », puis « Dans un fichier », et saisis ton mot de passe Bati.",
       "onceSettings": "Sur ton autre appareil : Réglages, Enregistrer un fichier, et apporte le fichier à celui-ci (Quick Share, e-mail, {{service}}). Puis ici : Réglages, Restaurer une sauvegarde.",
       "stepTitle": "Garder tes appareils d'accord",
       "step": "Installe Round Sync (F-Droid ou Play), ajoute-y {{service}}, et sers-le en WebDAV. Bati se synchronise alors à travers lui, sur ce téléphone.",
       "roundSyncCta": "Configurer avec Round Sync"
     },
     "found": {
-      "title": "Ton héros, retrouvé",
+      "title": "Ton village, retrouvé",
       "body_one": "{{village}} : {{count}} séance, dernier entraînement {{when}}. Le ramener sur cet appareil ?",
       "body_many": "{{village}} : {{count}} séances, dernier entraînement {{when}}. Le ramener sur cet appareil ?",
       "body_other": "{{village}} : {{count}} séances, dernier entraînement {{when}}. Le ramener sur cet appareil ?",
-      "unnamed": "Un héros",
-      "mine": "C'est mon héros",
+      "unnamed": "Un village",
+      "mine": "C'est mon village",
       "notMine": "Pas le mien"
     },
     "folder": {
@@ -2732,8 +2783,10 @@
   },
   "whats_new": {
     "title": "Nouveautés de la {{version}}",
+    "intro": "Du neuf au village, rapporté de la tour. Le détail est ci-dessous.",
     "empty": "Pas de notes pour cette version.",
-    "card_title": "Bati passe en {{version}}",
+    "card_title": "Du nouveau à {{village}}",
+    "card_title_unnamed": "Du nouveau au village",
     "card_open": "Nouveautés",
     "version_label": "Version {{version}}, nouveautés",
     "all_releases": "Les notes de toutes les versions"
@@ -2749,7 +2802,7 @@
     },
     "boss": {
       "0": "{{boss}} vacille. {{hp}} PV, pas un de plus.",
-      "1": "{{boss}} t'attend. {{hp}} PV à prendre."
+      "1": "{{boss}} : {{hp}} PV à prendre."
     },
     "oath_exercise": {
       "0": "Vers ton serment : étape {{n}} sur {{total}}. {{quest}} t'attend.",
@@ -2761,11 +2814,11 @@
     },
     "weak_muscles": {
       "0": "{{quest}} t'attend. Au menu : {{muscles}}.",
-      "1": "Ton jour. {{quest}} rattrape ce qui traîne : {{muscles}}."
+      "1": "Ton jour. {{quest}} s'occupe de : {{muscles}}."
     },
     "stale_quest": {
-      "0": "{{quest}} t'attend depuis un moment. Ton jour.",
-      "1": "Reprends {{quest}}, ça fait un moment."
+      "0": "{{quest}}, quand tu veux.",
+      "1": "Ton jour. {{quest}}, si le cœur t'en dit."
     },
     "first_day": {
       "0": "Ton jour. {{quest}}, ≈ {{duration}}. Le premier bâtiment attend.",
@@ -2971,7 +3024,7 @@
     "rowAskAgain": "À redonner",
     "unlock": {
       "title": "Retrouver ton mot de passe",
-      "body": "Le chiffrement était activé pour ton héros, mais ce téléphone n'a pas la clé. Ton héros est en sécurité sur ce téléphone.",
+      "body": "Le chiffrement était activé pour ton village, mais ce téléphone n'a pas la clé. Ton village est en sécurité sur ce téléphone.",
       "haveCta": "J'ai déjà un mot de passe",
       "newCta": "Créer un nouveau mot de passe",
       "sourceBody": "Où Bati doit-il chercher un fichier fermé par ton mot de passe ?",
@@ -3021,7 +3074,7 @@
     "verifyBack": "Revoir mes mots",
     "doneTitle": "C'est noté !",
     "doneWarnTitle": "Sans ton mot de passe ni tes douze mots, rien ne s'ouvre ailleurs",
-    "doneWarnBody": "Ce téléphone garde la clé, mais sur un nouveau téléphone personne ne peut ramener ton héros sans l'un des deux. Pas même nous.",
+    "doneWarnBody": "Ce téléphone garde la clé, mais sur un nouveau téléphone personne ne peut ramener ton village sans l'un des deux. Pas même nous.",
     "doneRemind": "Me le redemander de temps en temps",
     "doneNoRemind": "Non merci",
     "doneHow": "Comment marche le chiffrement",
@@ -3057,7 +3110,7 @@
     "checkBody": "Tape ton mot de passe des sauvegardes, pour vérifier que tu l'as toujours en tête.",
     "checkCta": "Vérifier",
     "checkRight": "Bien joué, c'est le bon.",
-    "checkWrong": "Pas tout à fait. Ton héros est en sécurité ici : réessaie, ou choisis-en un nouveau.",
+    "checkWrong": "Pas tout à fait. Ton village est en sécurité ici : réessaie, ou choisis-en un nouveau.",
     "checkForgot": "Je ne m'en souviens plus",
     "checkLater": "Plus tard",
     "checkClose": "Fermer",
@@ -3076,9 +3129,9 @@
     "manageHold": "Tes sauvegardes sont protégées par ton mot de passe. Une protection plus solide te sera proposée ici dans quelques jours."
   },
   "shelter": {
-    "row": "Mon héros à l'abri",
+    "row": "Mon village à l'abri",
     "choose": "À choisir",
-    "title": "Où garder ton héros ?",
+    "title": "Où garder ton village ?",
     "doorPhone": "Sur ce téléphone",
     "doorPhoneNote": "Une copie par jour dans un dossier que tu choisis. Si tu perds ce téléphone, cette copie part avec lui.",
     "doorPhoneOn": "Une copie par jour dans {{folder}}. Touche pour changer ou arrêter. Si tu perds ce téléphone, cette copie part avec lui.",
@@ -3107,26 +3160,26 @@
     "mobility": "Mobilité"
   },
   "level_titles": {
-    "1": "Apprenti",
-    "2": "Novice",
-    "3": "Recrue",
-    "4": "Écuyer",
-    "5": "Guerrier",
-    "6": "Combattant",
-    "7": "Vétéran",
-    "8": "Champion",
-    "9": "Élite",
-    "10": "Maître",
-    "11": "Grand Maître",
-    "12": "Légende",
-    "13": "Mythique",
-    "14": "Titan",
-    "15": "Demi-dieu",
-    "16": "Héros",
-    "17": "Parangon",
-    "18": "Ascendant",
-    "19": "Immortel",
-    "20": "Divin"
+    "1": "Première pierre",
+    "2": "Truelle",
+    "3": "Manœuvre",
+    "4": "Fil à plomb",
+    "5": "Équerre",
+    "6": "Charpente",
+    "7": "Pierre d'angle",
+    "8": "Linteau",
+    "9": "Contrefort",
+    "10": "Architecte",
+    "11": "Pilier",
+    "12": "Arc-boutant",
+    "13": "Clé de voûte",
+    "14": "Beffroi",
+    "15": "Phare",
+    "16": "Cathédrale",
+    "17": "Merveille",
+    "18": "Grand Œuvre",
+    "19": "Mur des siècles",
+    "20": "Voûte céleste"
   },
   "paths": {
     "Muscle-Up": "Voie de la Traction",
@@ -3145,135 +3198,159 @@
   },
   "bosses": {
     "fire_dragon": {
-      "name": "Gueule-de-Cendre",
-      "legendaryName": "Gueule-de-Cendre couronnée",
+      "name": "Écaille-de-Feu",
+      "legendaryName": "Écaille-de-Feu le Couronné",
+      "victory_line": "Après ta séance, Écaille-de-Feu a rendu la grotte en crachant des étincelles.",
+      "arrival": "Cette grotte est ma chambre, et ton village m'a réveillé.",
+      "departure": "Garde ta grotte. Je vais dormir sur un volcan, c'est plus calme.",
       "idle": [
-        "La forge a mis plus de temps à me briser.",
-        "Tu brûles lentement, héros.",
-        "Cendres. Tout n'est que cendres.",
-        "Ton petit village ferait d'excellentes brindilles.",
-        "J'ai dévoré des chevaliers mieux entraînés."
+        "La forge fait trop de bruit. Je dormais, moi.",
+        "Prends ton temps. Je fais briller mes écailles en attendant.",
+        "Je pourrais dormir mille ans de plus, si ton village se taisait.",
+        "Ton village fait du bruit dès le matin. C'est voulu ?",
+        "Tu fais une pause ? Moi, je réchauffe ma grotte."
       ],
       "crit": [
-        "Celui-là chauffait.",
-        "Ainsi la braise mord en retour.",
-        "Prudence, héros. Tu commences à m'impressionner."
+        "Ce coup-là m'a fait cracher une flamme.",
+        "Celui-là a fait sauter une écaille. Je l'aimais bien.",
+        "Prudence. Tu commences à m'impressionner."
       ],
-      "resist": ["L'écaille se moque de ta force.", "Tu astiques mon armure."],
+      "resist": ["Ça glisse sur mes écailles.", "Mes écailles sont plus dures que ce coup-là."],
       "enrage": [
-        "Alors nous brûlerons tous les deux !",
-        "J'emporterai le ciel avec moi !",
-        "Viens donc ! Le feu se souvient de toi !"
+        "Assez ! Je veux ma grotte, et en silence !",
+        "Je crache du feu, moi ! Un peu de respect !",
+        "Qui a allumé un feu dans ma grotte ! C'est mon travail !"
       ]
     },
     "stone_golem": {
       "name": "Le Roi des Carrières",
-      "legendaryName": "Le Dieu des Carrières",
+      "legendaryName": "Le Grand Roi des Carrières",
+      "victory_line": "Après ta séance, le Roi des Carrières a laissé ses pierres dans ton mur et il est reparti.",
+      "arrival": "Les pierres de ton mur viennent de ma carrière. Je viens les reprendre.",
+      "departure": "Garde-les. Elles se tiennent mieux chez toi, les ingrates.",
       "idle": [
         "J'étais là avant ton village.",
         "Les montagnes ne se pressent pas.",
-        "Use-moi, si tu peux.",
-        "Tes ancêtres me taillaient déjà.",
-        "Compte tes séries. Moi, je compte les siècles."
+        "Frappe tant que tu veux. Je suis en pierre.",
+        "Assieds-toi sur moi entre deux séries. Je fais un bon rocher.",
+        "Il manque des pierres à ma montagne. Je sais où elles sont."
       ],
       "crit": [
         "Une fissure. Une seule.",
-        "Tu as trouvé la faille.",
+        "Ce coup-là m'a fait tomber un caillou.",
         "Encore. Frappe là encore, si tu l'oses."
       ],
-      "resist": ["Pierre contre pierre.", "Tu frappes là où je suis le plus épais."],
+      "resist": [
+        "Rien. À cet endroit, je suis du granit.",
+        "Tu frappes là où je suis le plus épais."
+      ],
       "enrage": [
-        "Je m'écroulerai sur toi !",
-        "Même les ruines ont du poids !",
-        "La carrière sera ta tombe !"
+        "J'ai recompté ! Il manque un mur entier !",
+        "Chaque pierre de ce village est à moi !",
+        "Rends-moi mes cailloux ! Même les petits !"
       ]
     },
     "shadow_serpent": {
       "name": "Ombre-Lovée",
-      "legendaryName": "Ombre-Lovée l'Éternelle",
+      "legendaryName": "Ombre-Lovée la Gigantesque",
+      "victory_line": "Ta séance a allumé la dernière lanterne. Ombre-Lovée n'avait plus où se mettre.",
+      "arrival": "Ton village a trop de lanternes. Je viens les éteindre et garder la nuit pour moi.",
+      "departure": "Avec toutes ces lanternes, je vais finir ma nuit ailleurs.",
       "idle": [
-        "Je suis déjà derrière toi.",
-        "Respire. Je peux attendre.",
-        "Ton ombre n'est qu'un prêt.",
-        "Repose-toi. C'est là que je travaille le mieux.",
-        "À chaque répétition, je me love un peu plus près."
+        "Éteins les lanternes, veux-tu.",
+        "J'attends la nuit. La nuit, tout le village est dans l'ombre.",
+        "Je glisse sous les portes sans un bruit. Tu ne m'entends jamais venir.",
+        "Plus ton village grandit, plus il a de coins sombres pour moi.",
+        "Une ombre bien fraîche, sous ton mur. Je m'y installe."
       ],
       "crit": [
-        "Tu m'as vu. C'est rare.",
-        "Rapide. Plus que le précédent.",
-        "Celui-là m'a transpercée. Comment ?"
+        "Tu m'as vue. C'est rare.",
+        "Rapide. Ce coup-là, je ne l'ai pas vu venir.",
+        "Celui-là a éclairé un coin. Je n'aime pas ça."
       ],
-      "resist": ["Tu as frappé là où je n'étais pas.", "Les anneaux ne se brisent pas, héros."],
+      "resist": [
+        "Raté. J'ai glissé de côté.",
+        "Je me suis glissée dans l'ombre. Ton coup n'a touché que la moitié de moi."
+      ],
       "enrage": [
-        "Alors les ténèbres viendront avec des crocs !",
+        "Éteins ces lanternes ! Toutes !",
         "Fini d'attendre !",
-        "Je porterai ton ombre comme une couronne !"
+        "Encore une lanterne allumée ! Ça suffit !"
       ]
     },
     "forest_titan": {
       "name": "Le Père des Racines",
-      "legendaryName": "L'Aïeul des Racines",
+      "legendaryName": "Le Grand-Père des Racines",
+      "victory_line": "Après ta séance, le Père des Racines a retiré ses racines de tes pavés.",
+      "arrival": "Pousse-toi un peu, mes racines passaient ici avant tes murs.",
+      "departure": "Je repasserai voir ton pommier au printemps, il est bien tenu.",
       "idle": [
-        "J'ai survécu à de meilleurs que toi.",
-        "Des saisons, héros. Je compte en saisons.",
-        "Grandis, ou deviens terreau.",
-        "La forêt garde ceux qui abandonnent.",
-        "Ta sueur arrose mes racines. Continue."
+        "Une feuille par an. Pourquoi me presserais-je ?",
+        "Je compte le temps en saisons. Ta pause, pour moi, ça ne dure rien.",
+        "Ces pavés me chatouillent, et je suis trop poli pour le dire.",
+        "Un oiseau fait son nid dans mes branches. Ne fais pas trop de bruit.",
+        "Mes racines vont plus vite quand personne ne regarde."
       ],
       "crit": [
-        "Le duramen l'a senti.",
-        "Tu coupes profond. Bien.",
-        "Une tempête m'a pris moins que ça, jadis."
+        "Mon tronc a craqué. Joli coup.",
+        "Celui-là a remonté jusqu'aux feuilles.",
+        "Aucune tempête ne m'avait secoué comme ça."
       ],
-      "resist": ["De l'écorce, héros. Rien que de l'écorce.", "Le bois boit tes coups."],
+      "resist": ["De l'écorce. Rien que de l'écorce.", "Tu tapes dans la mousse. Je ne sens rien."],
       "enrage": [
-        "Tout le bosquet s'éveille !",
-        "Des racines jusqu'à l'os !",
-        "J'ai enterré des héros plus forts que toi !"
+        "Toute la forêt se réveille !",
+        "Pousse ton village un peu plus loin ! Juste un peu !",
+        "J'ai des racines sous tous tes pavés ! Tous !"
       ]
     },
     "wind_wraith": {
       "name": "Le Spectre des Bourrasques",
-      "legendaryName": "Le Souverain des Tempêtes",
+      "legendaryName": "Le Spectre des Tempêtes",
+      "victory_line": "Tu as tenu plus longtemps que son vent. Le Spectre est reparti en petite brise.",
+      "arrival": "Pardon pour les volets, mais le vent qui fait tourner ton moulin est à moi.",
+      "departure": "Ton moulin tourne sans moi. Très bien, je vais souffler ailleurs.",
       "idle": [
         "Tu frappes dans le vide.",
         "Attrape-moi, alors.",
-        "Je suis l'air que tu respires.",
-        "Tes poumons sont à moi.",
-        "Souffle plus fort, petit soufflet."
+        "Tu as vu ce chapeau s'envoler ? C'était moi.",
+        "Je souffle sur ton linge pour l'emporter, et il sèche. Ce n'était pas le but.",
+        "Les volets qui claquent, c'est moi."
       ],
       "crit": [
-        "Tu as frappé le vent !",
+        "Tu as frappé le vent.",
         "Même moi j'ai senti le courant d'air.",
-        "Tu apprends à frapper ce qui n'existe pas."
+        "Comment tu fais pour toucher du vent ?"
       ],
-      "resist": ["À travers moi. Toujours à travers moi.", "On ne meurtrit pas une rafale."],
+      "resist": ["À travers moi. Toujours à travers moi.", "On ne retient pas une rafale."],
       "enrage": [
-        "Alors, que la tempête s'abatte !",
-        "Je disperserai ton village !",
-        "Respire tant que tu le peux encore !"
+        "Je suis une tempête, maintenant ! Une vraie !",
+        "Je disperserai ton linge, jusqu'au dernier drap !",
+        "Tout le vent d'ici est à moi !"
       ]
     },
     "iron_golem": {
-      "name": "Le Seigneur de Rouille",
-      "legendaryName": "Le Seigneur de Rouille reforgé",
+      "name": "Le Baron de Fer",
+      "legendaryName": "Le Baron d'Acier",
+      "victory_line": "Après ta séance, le Baron de Fer est reparti sans un morceau de ton fer.",
+      "arrival": "Je suis le Baron de Fer. Tout le fer de ton village me revient de droit.",
+      "departure": "Garde ton fer. Un baron ne court pas après des fers à cheval.",
       "idle": [
         "La fonderie ne dort jamais. Moi non plus.",
-        "On m'a construit pour travailler plus que toi.",
-        "La rouille est patiente, héros.",
-        "Des quotas, héros. Le mien, c'est ta défaite.",
-        "J'ai pressé plus lourd que tout ce que tu soulèveras."
+        "Ton Forgeron me regarde de travers. Il a peur pour son fer.",
+        "Entre deux séries aussi, on m'appelle Monsieur le Baron.",
+        "Un baron a besoin de fer. Le tien fera l'affaire.",
+        "Ton fer brille plus que mon armure. C'est inacceptable."
       ],
       "crit": [
         "Un rivet arraché. Je l'ai senti partir.",
-        "Tu frappes comme un marteau qui sait où il va.",
-        "Garantie annulée. Bien frappé."
+        "Celui-là m'a cabossé.",
+        "Une plaque de moins, et on n'en fabrique plus."
       ],
-      "resist": ["Le fer ne se meurtrit pas.", "Tu fais sonner mes plaques, rien de plus."],
+      "resist": ["Le fer ne plie pas pour si peu.", "Tu fais sonner mes plaques, rien de plus."],
       "enrage": [
-        "La fournaise prend le dessus !",
-        "Je fondrai avant de plier !",
-        "Toute la fonderie meurt avec moi !"
+        "Je chauffe au rouge ! Rends-moi ce fer !",
+        "Un baron ne recule devant personne ! Surtout pas devant un village !",
+        "Tout ce fer est à moi ! Jusqu'au dernier clou !"
       ]
     }
   },
@@ -3302,9 +3379,9 @@
         "line_many": "Pas un jour de repos depuis {{count}} jours ! Prends-en un pour éviter le surentraînement."
       },
       {
-        "line_one": "{{count}} jour d'affilée sans pause. Même les héros en ont besoin.",
-        "line_other": "{{count}} jours d'affilée sans pause. Même les héros en ont besoin.",
-        "line_many": "{{count}} jours d'affilée sans pause. Même les héros en ont besoin."
+        "line_one": "{{count}} jour d'affilée sans pause. Même le Forgeron pose son marteau.",
+        "line_other": "{{count}} jours d'affilée sans pause. Même le Forgeron pose son marteau.",
+        "line_many": "{{count}} jours d'affilée sans pause. Même le Forgeron pose son marteau."
       },
       {
         "line_one": "{{count}} jour de suite à t'entraîner. Le repos fait partie du plan, il ne l'interrompt pas.",

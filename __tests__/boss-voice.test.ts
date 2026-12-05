@@ -1,4 +1,5 @@
-import { bossDisplayName } from "@/constants/bosses";
+import { BOSS_ASSETS } from "@/constants/assetMap";
+import { bossDisplayName, bossVictoryLine } from "@/constants/bosses";
 import { bossLinesJson, cleanBossLines, clip, MAX_BOSS_LINE, parseBossLines } from "@/db/bossVoice";
 import { reportError } from "@/src/reportError";
 
@@ -117,5 +118,26 @@ describe("bossDisplayName with the hero's name", () => {
     // Without it, unchanged.
     expect(bossDisplayName({ ...fight, bossName: null, tier: 1 }, "en")).toBe(painted1);
     expect(bossDisplayName({ ...fight, bossName: "" }, "en")).toBe(painted0);
+  });
+});
+
+describe("bossVictoryLine", () => {
+  test("each painted boss has its own line, and a boss the hero named or an unpainted one has none", () => {
+    const lines = Object.keys(BOSS_ASSETS).map((key) =>
+      bossVictoryLine({ imagePath: `assets/images/bosses/${key}.jpg` }, "fr"),
+    );
+    expect(lines).toHaveLength(6);
+    expect(new Set(lines).size).toBe(6);
+    expect(lines.every((l) => typeof l === "string" && l.length > 0 && !l.includes("!"))).toBe(
+      true,
+    );
+    expect(
+      bossVictoryLine({ imagePath: "assets/images/bosses/iron_golem.jpg", bossName: "Gus" }, "fr"),
+    ).toBeUndefined();
+    expect(bossVictoryLine({ imagePath: "assets/other.jpg" }, "fr")).toBeUndefined();
+    // A rematch is titled with the legendary name, which the base boss's line does not use.
+    expect(
+      bossVictoryLine({ imagePath: "assets/images/bosses/iron_golem.jpg", tier: 1 }, "fr"),
+    ).toBeUndefined();
   });
 });

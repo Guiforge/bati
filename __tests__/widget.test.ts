@@ -196,7 +196,7 @@ describe("src/widget", () => {
     });
   }
 
-  test("a sleeping flame shows its count with 'dormant' under it, not 'days'", async () => {
+  test("a sleeping flame shows its count with 'banked' under it, not 'days'", async () => {
     // The quota met 40 and 39 days ago, nothing since: out, with 12 lit days asleep.
     await addSession(40);
     await addSession(39);
@@ -208,8 +208,61 @@ describe("src/widget", () => {
 
     const texts = textsOf(renderWidget);
     expect(texts).toContain("🔥 12");
-    expect(texts).toContain("dormant");
+    expect(texts).toContain("banked");
     expect(texts).not.toContain("days");
+  });
+
+  describe("the three-state flame cell, never a verdict", () => {
+    const cell = (current: number, dormant: number, litDays: number) =>
+      widget().flameCell({ current, dormant }, litDays);
+
+    test("lit from the first tier: the live count, in days", () => {
+      expect(cell(3, 0, 40)).toMatchObject({ streak: 3, unit: "days", flameLevel: 1 });
+      expect(cell(23, 0, 40)).toMatchObject({ streak: 23, unit: "days", flameLevel: 3 });
+    });
+
+    test("banked: the sleeping count wins, under its own label", () => {
+      expect(cell(0, 45, 128)).toMatchObject({ streak: 45, unit: "dormant", flameLevel: 0 });
+    });
+
+    test("one or two days lit is below a tier: banked, on the live count", () => {
+      expect(cell(1, 0, 9)).toMatchObject({ streak: 1, unit: "dormant", flameLevel: 0 });
+      expect(cell(2, 0, 9)).toMatchObject({ streak: 2, unit: "dormant" });
+    });
+
+    test("a wiped count with lit days behind it says the total", () => {
+      expect(cell(0, 0, 128)).toMatchObject({ streak: 128, unit: "total" });
+    });
+
+    test("before the first lit day the fire is banked, with no figure and no dash", async () => {
+      expect(cell(0, 0, 0)).toMatchObject({ streak: null, unit: "dormant", flameLevel: 0 });
+      (require("../db/streaks") as typeof import("../db/streaks")).invalidateStreakInfo();
+      const { props, renderWidget } = taskProps("Flame");
+      await widget().widgetTaskHandler(props);
+      expect(textsOf(renderWidget)).toContain("🔥");
+      expect(textsOf(renderWidget)).toContain("banked");
+    });
+
+    test("the total's unit agrees with its number in each language", () => {
+      const { widgetUnit } = widget();
+      expect(widgetUnit("en", "total", 1)).toBe("day in all");
+      expect(widgetUnit("en", "total", 128)).toBe("days in all");
+      expect(widgetUnit("fr", "total", 128)).toBe("jours en tout");
+    });
+  });
+
+  test("a wiped count with lit days behind it reaches the widget as the total", async () => {
+    // Two sessions long past, the count wiped after 56 days: current 0, dormant 0, litDays > 0.
+    await addSession(200);
+    await addSession(199);
+    (require("../db/streaks") as typeof import("../db/streaks")).invalidateStreakInfo();
+    const { props, renderWidget } = taskProps("Flame");
+
+    await widget().widgetTaskHandler(props);
+
+    const texts = textsOf(renderWidget);
+    expect(texts.some((x) => /^🔥 \d+$/.test(x))).toBe(true);
+    expect(texts).toContain("days in all");
   });
 
   test("the unit under the number agrees with it, in each language's own plural rule", () => {

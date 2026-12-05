@@ -151,10 +151,13 @@ function Gestures({
   cam,
   area,
   tap,
+  tapsOff,
 }: {
   cam: CameraApi;
   area: Area;
   tap: (x: number, y: number) => void;
+  /** A bubble or panel is up: its backdrop closes on the tap, the map must not also act on it. */
+  tapsOff: boolean;
 }) {
   const { Gesture, GestureDetector } =
     require("react-native-gesture-handler") as typeof import("react-native-gesture-handler");
@@ -200,6 +203,7 @@ function Gestures({
   const doubleTap = Gesture.Tap()
     .withTestId("village-double-tap")
     .numberOfTaps(2)
+    .enabled(!tapsOff)
     .onEnd(() => {
       "worklet";
       scheduleOnRN(reframe);
@@ -208,6 +212,7 @@ function Gestures({
   const single = Gesture.Tap()
     .withTestId("village-tap")
     .numberOfTaps(1)
+    .enabled(!tapsOff)
     .onEnd((e) => {
       "worklet";
       scheduleOnRN(tap, e.x, e.y);
@@ -268,6 +273,7 @@ export function VillageMap({
   growth,
   claimable = [],
   onTap,
+  tapsOff = false,
   session,
   moment = false,
   ritual,
@@ -304,6 +310,12 @@ export function VillageMap({
   life?: ClockModes;
   growth?: GrowthProp;
   onTap?: PickArgs["onTap"];
+  /**
+   * A bubble or panel is up over the map: its backdrop is a JS Pressable, and RNGH's Tap on the
+   * map fires beside it anyway (two touch systems), so the tap that closes would also open what
+   * lies under the finger. Pan and pinch stay.
+   */
+  tapsOff?: boolean;
   /** The layers to mount, absent = all; the dev route's `?hide=` sets it and the bridge's `show()` overrides it, the same layers `engine profile --without` removes. */
   shown?: readonly LayerId[];
   /** Raised with the new level when the level asked for differs from the one the map opened with. */
@@ -777,7 +789,7 @@ export function VillageMap({
       <Waiting shown={slow}>{waiting}</Waiting>
       <Caption caption={lineOf(grown.caption, rite.caption)} />
       {/* shortcut: gestures mount once the map is measured (their focal needs the area), over the layers; a single tap picks through usePick. */}
-      {area.w > 0 && <Gestures cam={cam} area={area} tap={tap} />}
+      {area.w > 0 && <Gestures cam={cam} area={area} tap={tap} tapsOff={tapsOff} />}
     </View>
   );
 }

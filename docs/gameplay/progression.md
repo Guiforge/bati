@@ -330,8 +330,14 @@ their count as long as they come. The days of the gap are never counted: 100 day
 100 lit days, which is also why the Eternal flame can stretch over more than 100 calendar days.
 
 While it sleeps `current` stays 0 (so `isActive`, the village fire and `litUntil` do not move) and
-`dormant` carries the count. The Journal shows it as "45 dormant", the widget as "🔥 45" over
-"en veille". The relighting is measured at the hero's own quota, oath included; raising the quota
+`dormant` carries the count. Nothing says "dormant" to the hero: `flameChip` (`db/streaks.ts`) is the
+one reading the widget and the Journal share, and it is never empty and never a verdict. **Lit**
+from level 1 (the count, `current`); **banked** ("the fire is banked") while a count sleeps or
+`current` is 1 or 2, with that count; **total** (lit days in all) once the count is wiped; **banked
+without a number** before the first lit day. Two victory lines read the same facts: `weekKept`,
+once per calendar week of the oath (its frozen `weekStartsOn`, not the live language's), on the
+session that reaches the quota, and `flameRelit`, when a banked flame burns again at level 1 or
+more, so Tonight and the chip agree. A week count that cannot be read keeps nothing. The relighting is measured at the hero's own quota, oath included; raising the quota
 by an oath recounts the whole journal at it, and the oath screen says so before the tap. `best`
 bridges the same gaps, and there are still two of them: at the hero's quota (Journal,
 achievements, the `streak` oath) and at the baseline of 2 (the crest, which never loses a band).

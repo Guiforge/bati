@@ -13,10 +13,13 @@ const dayHides = (preset: EffectsContent, light: "day" | "night") =>
   light !== "night" &&
   PARTICLE_LOOKS[preset.particle as ParticleKind]?.night === true;
 
+/** The flame tier from which a flame-following light adds its `high` kind (the plan's "3 and more"). */
+export const HIGH_FLAME = 3;
+
 export function resolveEffects(
   entity: Entity,
   def: BuildingContent,
-  drawn: { rank: number; base: number },
+  drawn: { rank: number; base: number; flame?: number },
   presets: ReturnType<Content["effectsConfig"]>,
   light: "day" | "night" = "day",
 ): EffectCandidate[] {
@@ -33,6 +36,11 @@ export function resolveEffects(
     return [round3(at[0]), round3(at[1])];
   };
   const seen = new Map<string, number>();
+  // An effect is closed before its `from`, at its `until`, and below the flame tier it shows from (`fromFlame`).
+  const closed = (e: BuildingContent["effects"][number]) =>
+    (e.from && !reached(e.from)) ||
+    (e.until && reached(e.until)) ||
+    (e.fromFlame !== undefined && (drawn.flame ?? e.fromFlame) < e.fromFlame);
   // a turning part (a windmill's sails) is a slot part of the building (slots.ts turningOf), not a seated effect
   const effects = def.effects
     .filter((e) => presetOf(e.use)?.kind !== "rotate")
@@ -41,8 +49,7 @@ export function resolveEffects(
       const name = e.at.replace("hand:", "");
       const point = def.hand.points[name];
       // A missing point or preset gives nothing: validate reports both.
-      if ((e.from && !reached(e.from)) || (e.until && reached(e.until)) || !preset || !point)
-        return [];
+      if (closed(e) || !preset || !point) return [];
       if (dayHides(preset, light)) return [];
       const at = mapAt(point);
       const count = e.count ?? ("count" in preset ? preset.count : undefined) ?? 1;
@@ -80,9 +87,21 @@ export function resolveEffects(
       }));
     });
   // The lights a building has reached, by night (or byDay), grouped by kind: one host breathes them all.
-  const lit = def.lights.filter(
-    (l) => reached(l.from) && !(l.until && reached(l.until)) && (light === "night" || l.byDay),
-  );
+  // A light with `flame` follows the hero's flame tier: tier 0 draws its `low` kind (a still warm glow, embers, never dark),
+  // tiers 1 and 2 its own kind, tier 3 and more its own kind and `high` (the hearth's wide breathing light) over the same points.
+  const tier = drawn.flame;
+  // `warm` marks a kind that came from `low`: firelight too, so it lies under the painted flames like the fire's own.
+  const lit = def.lights
+    .filter(
+      (l) => reached(l.from) && !(l.until && reached(l.until)) && (light === "night" || l.byDay),
+    )
+    .flatMap((l) => {
+      if (!l.flame || tier === undefined) return [l];
+      if (tier < 1) return [{ ...l, kind: l.flame.low, warm: true }];
+      const { high } = l.flame;
+      return tier >= HIGH_FLAME && high ? [l, { ...l, kind: high }] : [l];
+    });
+  const warmKinds = new Set<string>(lit.flatMap((l) => ("warm" in l ? [l.kind] : [])));
   const lights = [...new Set(lit.map((l) => l.kind))].flatMap((kind): EffectCandidate[] => {
     const use = `light.${kind}`;
     const preset = presetOf(use);
@@ -107,6 +126,7 @@ export function resolveEffects(
   });
   // firelight (a fire's glow, its pool, a great fire's blaze) lies under the painted flames that cast it (A1: the level 1
   // campfire's glow drew over its flame, an orange disc by night)
-  const warm = (c: EffectCandidate) => /^light\.(fire|pool|blaze|hearth)$/.test(c.use);
+  const warm = (c: EffectCandidate) =>
+    /^light\.(fire|pool|blaze|hearth)$/.test(c.use) || warmKinds.has(c.use.replace("light.", ""));
   return [...lights.filter(warm), ...effects, ...lights.filter((c) => !warm(c))];
 }

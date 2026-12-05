@@ -431,7 +431,10 @@ export function BuildingFacts({
     router.push(href as never);
   };
 
-  const link = building.relatedMuscle || building.tier === 4 ? questLink(building) : null;
+  const link =
+    building.relatedMuscle || building.driver === "style" || building.tier === 4
+      ? questLink(building)
+      : null;
   // The arena counts rematches, not finishes: a boss beaten three times is two rematches.
   const listed =
     extra?.kind === "adventures"
@@ -605,6 +608,17 @@ export function BuildingFacts({
       {/* Before the long lists (a wall's stones, the deeds): the one action must not sit below a scroll of 24 stones. */}
       {reclameEnBas}
 
+      {/* Right under the bar: "what raises it" is the question the bar asks, and the lists below scroll. */}
+      {link ? (
+        <QuestLink
+          label={ctaLabel(building, t)}
+          onPress={() => {
+            onClose();
+            router.push(link as never);
+          }}
+        />
+      ) : null}
+
       {/* On the card the unit note is a footnote at the end, out of the middle of the figures. */}
       {/* G8L-81: only where a hold fed this building (one of its movements is held): under the chest it was noise */}
       {surCarte && built && extra?.kind === "sessions" && extra.holds ? (
@@ -661,16 +675,6 @@ export function BuildingFacts({
           ages={years.years.ages}
           names={years.names}
           language={language}
-        />
-      ) : null}
-
-      {link ? (
-        <QuestLink
-          label={ctaLabel(building, t)}
-          onPress={() => {
-            onClose();
-            router.push(link as never);
-          }}
         />
       ) : null}
 

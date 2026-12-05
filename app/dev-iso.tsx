@@ -48,6 +48,8 @@ import { bandAt, lightOf } from "@/src/village/light";
  *   (APP_BAND), as the village tab shows it; absent, the map fills the screen with no band.
  * - `bande`: `dawn`, `day`, `dusk` or `night` forces the time band (and its light), so the guardian's pose and spot of that
  *   band show; with `jour` (the day number) the opening is fully chosen.
+ * - `flamme`: `0` to `5`, the hero's flame tier, which the campfire's lights follow (0 a low warm glow, 1-2 the fire, 3+ the fire and the
+ *   hearth's light); absent, the lights stand as authored.
  * - `crest`: `<animal>.<stage>` (`bear.adult`, `salmon.legendary`): the hero's crest, so its guardian shows; absent or invalid, none.
  * - `probe`: comma list of measurement switches, off by default: `noshadow` (no soft shadow on map hosts),
  *   `nofilter` (no CSS filter on night figures), `nofar` (far set off, every host decodes at the level),
@@ -73,6 +75,7 @@ export type DevIsoParams = Partial<
     | "probe"
     | "crest"
     | "bande"
+    | "flamme"
     | "jour",
     string
   >
@@ -155,6 +158,7 @@ export function devSceneInput(
     layers: { paintedGround: on("sol"), paintedForest: on("foret"), paintedDecor: on("decor") },
     mode: single ? { single: single[0] } : "map",
     quality: QUALITIES.find((q) => q === params.quality) ?? "rich",
+    ...(/^[0-5]$/.test(params.flamme ?? "") && { flame: Number(params.flamme) }),
     // `jour`: the day number the inhabitants' daily draw is seeded by (which stories play), 1 unless given
     day: /^\d+$/.test(params.jour ?? "") ? Number(params.jour) : 1,
     partyGathering: false,

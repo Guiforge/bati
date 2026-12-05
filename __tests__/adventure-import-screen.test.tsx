@@ -226,7 +226,7 @@ test("the boss stays hidden until the hero asks: its name and picture one tap aw
   expect(screen.getByText("When the fight opens")).toBeTruthy();
   expect(screen.getByText("Who dares?")).toBeTruthy();
   expect(screen.getByText("Enough.")).toBeTruthy();
-  expect(screen.getByText("When it falls")).toBeTruthy();
+  expect(screen.getByText("When it cracks")).toBeTruthy();
   expect(screen.getByText("Not like this.")).toBeTruthy();
   expect(screen.queryByText("When you hit it")).toBeNull();
 });

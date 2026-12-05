@@ -9,7 +9,7 @@
       "anchor": [448, 1088],
       "effects": [
         { "at": "hand:flame_great", "use": "flame.great" },
-        { "at": "hand:hearth_mythic", "use": "light.hearth" },
+        { "at": "hand:hearth_mythic", "fromFlame": 1, "use": "light.hearth" },
         { "at": "hand:sign_smoke_small_mythic", "count": 3, "use": "smoke.small" },
         { "at": "hand:sign_sparks_mythic", "use": "embers.great" },
         { "at": "hand:g8l25_stoker_mythic", "use": "rig.stoker" },
@@ -20,15 +20,50 @@
       ],
       "from": 10,
       "lights": [
-        { "at": "hand:lit_mythic_3", "from": { "rank": 0 }, "kind": "fire" },
-        { "at": "hand:lit_mythic_4", "from": { "rank": 0 }, "kind": "fire" },
-        { "at": "hand:lit_mythic_5", "from": { "rank": 0 }, "kind": "fire" },
+        {
+          "at": "hand:lit_mythic_3",
+          "flame": { "high": "hearth", "low": "window" },
+          "from": { "rank": 0 },
+          "kind": "fire"
+        },
+        {
+          "at": "hand:lit_mythic_4",
+          "flame": { "low": "window" },
+          "from": { "rank": 0 },
+          "kind": "fire"
+        },
+        {
+          "at": "hand:lit_mythic_5",
+          "flame": { "low": "window" },
+          "from": { "rank": 0 },
+          "kind": "fire"
+        },
         { "at": "hand:pool_fire", "from": { "rank": 0 }, "kind": "pool" },
         { "at": "hand:g8l19c_fire_left_mythic", "from": { "rank": 0 }, "kind": "blaze" },
-        { "at": "hand:great_fire_cup_0", "from": { "rank": 0 }, "kind": "fire" },
-        { "at": "hand:great_fire_cup_1", "from": { "rank": 0 }, "kind": "fire" },
-        { "at": "hand:great_fire_cup_2", "from": { "rank": 0 }, "kind": "fire" },
-        { "at": "hand:great_fire_cup_3", "from": { "rank": 0 }, "kind": "fire" }
+        {
+          "at": "hand:great_fire_cup_0",
+          "flame": { "low": "window" },
+          "from": { "rank": 0 },
+          "kind": "fire"
+        },
+        {
+          "at": "hand:great_fire_cup_1",
+          "flame": { "low": "window" },
+          "from": { "rank": 0 },
+          "kind": "fire"
+        },
+        {
+          "at": "hand:great_fire_cup_2",
+          "flame": { "low": "window" },
+          "from": { "rank": 0 },
+          "kind": "fire"
+        },
+        {
+          "at": "hand:great_fire_cup_3",
+          "flame": { "low": "window" },
+          "from": { "rank": 0 },
+          "kind": "fire"
+        }
       ],
       "scale": 1.25,
       "visual": "great_fire_10"
@@ -37,7 +72,7 @@
       "anchor": [448, 1088],
       "effects": [
         { "at": "hand:flame_great", "use": "flame.great" },
-        { "at": "hand:hearth_mythic", "use": "light.hearth" },
+        { "at": "hand:hearth_mythic", "fromFlame": 1, "use": "light.hearth" },
         { "at": "hand:sign_smoke_small_mythic", "count": 3, "use": "smoke.small" },
         { "at": "hand:sign_sparks_mythic", "use": "embers.great" },
         { "at": "hand:g8l25_stoker_mythic", "use": "rig.stoker" },
@@ -48,15 +83,50 @@
       ],
       "from": 11,
       "lights": [
-        { "at": "hand:lit_mythic_3", "from": { "rank": 0 }, "kind": "fire" },
-        { "at": "hand:lit_mythic_4", "from": { "rank": 0 }, "kind": "fire" },
-        { "at": "hand:lit_mythic_5", "from": { "rank": 0 }, "kind": "fire" },
+        {
+          "at": "hand:lit_mythic_3",
+          "flame": { "high": "hearth", "low": "window" },
+          "from": { "rank": 0 },
+          "kind": "fire"
+        },
+        {
+          "at": "hand:lit_mythic_4",
+          "flame": { "low": "window" },
+          "from": { "rank": 0 },
+          "kind": "fire"
+        },
+        {
+          "at": "hand:lit_mythic_5",
+          "flame": { "low": "window" },
+          "from": { "rank": 0 },
+          "kind": "fire"
+        },
         { "at": "hand:pool_fire", "from": { "rank": 0 }, "kind": "pool" },
         { "at": "hand:g8l19c_fire_left_mythic", "from": { "rank": 0 }, "kind": "blaze" },
-        { "at": "hand:great_fire_cup_0", "from": { "rank": 0 }, "kind": "fire" },
-        { "at": "hand:great_fire_cup_1", "from": { "rank": 0 }, "kind": "fire" },
-        { "at": "hand:great_fire_cup_2", "from": { "rank": 0 }, "kind": "fire" },
-        { "at": "hand:great_fire_cup_3", "from": { "rank": 0 }, "kind": "fire" }
+        {
+          "at": "hand:great_fire_cup_0",
+          "flame": { "low": "window" },
+          "from": { "rank": 0 },
+          "kind": "fire"
+        },
+        {
+          "at": "hand:great_fire_cup_1",
+          "flame": { "low": "window" },
+          "from": { "rank": 0 },
+          "kind": "fire"
+        },
+        {
+          "at": "hand:great_fire_cup_2",
+          "flame": { "low": "window" },
+          "from": { "rank": 0 },
+          "kind": "fire"
+        },
+        {
+          "at": "hand:great_fire_cup_3",
+          "flame": { "low": "window" },
+          "from": { "rank": 0 },
+          "kind": "fire"
+        }
       ],
       "scale": 1.25,
       "visual": "great_fire_11"
@@ -65,7 +135,7 @@
       "anchor": [448, 1088],
       "effects": [
         { "at": "hand:flame_great", "use": "flame.great" },
-        { "at": "hand:hearth_mythic", "use": "light.hearth" },
+        { "at": "hand:hearth_mythic", "fromFlame": 1, "use": "light.hearth" },
         { "at": "hand:sign_smoke_small_mythic", "count": 3, "use": "smoke.small" },
         { "at": "hand:sign_sparks_mythic", "use": "embers.great" },
         { "at": "hand:g8l25_stoker_mythic", "use": "rig.stoker" },
@@ -76,15 +146,50 @@
       ],
       "from": 12,
       "lights": [
-        { "at": "hand:lit_mythic_3", "from": { "rank": 0 }, "kind": "fire" },
-        { "at": "hand:lit_mythic_4", "from": { "rank": 0 }, "kind": "fire" },
-        { "at": "hand:lit_mythic_5", "from": { "rank": 0 }, "kind": "fire" },
+        {
+          "at": "hand:lit_mythic_3",
+          "flame": { "high": "hearth", "low": "window" },
+          "from": { "rank": 0 },
+          "kind": "fire"
+        },
+        {
+          "at": "hand:lit_mythic_4",
+          "flame": { "low": "window" },
+          "from": { "rank": 0 },
+          "kind": "fire"
+        },
+        {
+          "at": "hand:lit_mythic_5",
+          "flame": { "low": "window" },
+          "from": { "rank": 0 },
+          "kind": "fire"
+        },
         { "at": "hand:pool_fire", "from": { "rank": 0 }, "kind": "pool" },
         { "at": "hand:g8l19c_fire_left_mythic", "from": { "rank": 0 }, "kind": "blaze" },
-        { "at": "hand:great_fire_cup_0", "from": { "rank": 0 }, "kind": "fire" },
-        { "at": "hand:great_fire_cup_1", "from": { "rank": 0 }, "kind": "fire" },
-        { "at": "hand:great_fire_cup_2", "from": { "rank": 0 }, "kind": "fire" },
-        { "at": "hand:great_fire_cup_3", "from": { "rank": 0 }, "kind": "fire" }
+        {
+          "at": "hand:great_fire_cup_0",
+          "flame": { "low": "window" },
+          "from": { "rank": 0 },
+          "kind": "fire"
+        },
+        {
+          "at": "hand:great_fire_cup_1",
+          "flame": { "low": "window" },
+          "from": { "rank": 0 },
+          "kind": "fire"
+        },
+        {
+          "at": "hand:great_fire_cup_2",
+          "flame": { "low": "window" },
+          "from": { "rank": 0 },
+          "kind": "fire"
+        },
+        {
+          "at": "hand:great_fire_cup_3",
+          "flame": { "low": "window" },
+          "from": { "rank": 0 },
+          "kind": "fire"
+        }
       ],
       "scale": 1.25,
       "visual": "great_fire_12"
@@ -94,28 +199,32 @@
     {
       "at": "hand:hearth_rough",
       "from": { "rank": 1 },
+      "fromFlame": 1,
       "use": "light.hearth",
       "until": { "rank": 3 }
     },
     {
       "at": "hand:hearth_solid",
       "from": { "rank": 3 },
+      "fromFlame": 1,
       "use": "light.hearth",
       "until": { "rank": 5 }
     },
     {
       "at": "hand:hearth_grand",
       "from": { "rank": 5 },
+      "fromFlame": 1,
       "use": "light.hearth",
       "until": { "rank": 7 }
     },
     {
       "at": "hand:hearth_legendary",
       "from": { "rank": 7 },
+      "fromFlame": 1,
       "use": "light.hearth",
       "until": { "rank": 9 }
     },
-    { "at": "hand:hearth_mythic", "from": { "rank": 9 }, "use": "light.hearth" },
+    { "at": "hand:hearth_mythic", "from": { "rank": 9 }, "fromFlame": 1, "use": "light.hearth" },
     {
       "at": "hand:sign_smoke_small_rough",
       "count": 3,
@@ -282,7 +391,7 @@
         "visual": "elements/gag_8"
       },
       {
-        "beat": "A dog asleep curled on a folded sack, round belly.",
+        "beat": "A dog asleep curled up on a folded sack, nose under its tail.",
         "from": { "rank": 9 },
         "visual": "elements/gag_9"
       },
@@ -296,24 +405,112 @@
   },
   "id": "campfire",
   "lights": [
-    { "at": "hand:lit_rough_0", "from": { "rank": 1 }, "kind": "fire", "until": { "rank": 3 } },
-    { "at": "hand:lit_rough_1", "from": { "rank": 1 }, "kind": "fire", "until": { "rank": 3 } },
-    { "at": "hand:lit_solid_0", "from": { "rank": 3 }, "kind": "fire", "until": { "rank": 5 } },
-    { "at": "hand:lit_solid_1", "from": { "rank": 3 }, "kind": "fire", "until": { "rank": 5 } },
-    { "at": "hand:lit_solid_2", "from": { "rank": 3 }, "kind": "fire", "until": { "rank": 5 } },
-    { "at": "hand:lit_grand_0", "from": { "rank": 5 }, "kind": "fire", "until": { "rank": 7 } },
-    { "at": "hand:lit_legendary_0", "from": { "rank": 7 }, "kind": "fire", "until": { "rank": 9 } },
-    { "at": "hand:lit_legendary_1", "from": { "rank": 7 }, "kind": "fire", "until": { "rank": 9 } },
-    { "at": "hand:lit_legendary_2", "from": { "rank": 7 }, "kind": "fire", "until": { "rank": 9 } },
-    { "at": "hand:lit_legendary_3", "from": { "rank": 7 }, "kind": "fire", "until": { "rank": 9 } },
-    { "at": "hand:lit_legendary_4", "from": { "rank": 7 }, "kind": "fire", "until": { "rank": 9 } },
-    { "at": "hand:lit_legendary_5", "from": { "rank": 7 }, "kind": "fire", "until": { "rank": 9 } },
-    { "at": "hand:lit_mythic_3", "from": { "rank": 9 }, "kind": "fire" },
-    { "at": "hand:lit_mythic_4", "from": { "rank": 9 }, "kind": "fire" },
-    { "at": "hand:lit_mythic_5", "from": { "rank": 9 }, "kind": "fire" },
+    {
+      "at": "hand:lit_rough_0",
+      "flame": { "high": "hearth", "low": "window" },
+      "from": { "rank": 1 },
+      "kind": "fire",
+      "until": { "rank": 3 }
+    },
+    {
+      "at": "hand:lit_rough_1",
+      "flame": { "low": "window" },
+      "from": { "rank": 1 },
+      "kind": "fire",
+      "until": { "rank": 3 }
+    },
+    {
+      "at": "hand:lit_solid_0",
+      "flame": { "high": "hearth", "low": "window" },
+      "from": { "rank": 3 },
+      "kind": "fire",
+      "until": { "rank": 5 }
+    },
+    {
+      "at": "hand:lit_solid_1",
+      "flame": { "low": "window" },
+      "from": { "rank": 3 },
+      "kind": "fire",
+      "until": { "rank": 5 }
+    },
+    {
+      "at": "hand:lit_solid_2",
+      "flame": { "low": "window" },
+      "from": { "rank": 3 },
+      "kind": "fire",
+      "until": { "rank": 5 }
+    },
+    {
+      "at": "hand:lit_grand_0",
+      "flame": { "high": "hearth", "low": "window" },
+      "from": { "rank": 5 },
+      "kind": "fire",
+      "until": { "rank": 7 }
+    },
+    {
+      "at": "hand:lit_legendary_0",
+      "flame": { "high": "hearth", "low": "window" },
+      "from": { "rank": 7 },
+      "kind": "fire",
+      "until": { "rank": 9 }
+    },
+    {
+      "at": "hand:lit_legendary_1",
+      "flame": { "low": "window" },
+      "from": { "rank": 7 },
+      "kind": "fire",
+      "until": { "rank": 9 }
+    },
+    {
+      "at": "hand:lit_legendary_2",
+      "flame": { "low": "window" },
+      "from": { "rank": 7 },
+      "kind": "fire",
+      "until": { "rank": 9 }
+    },
+    {
+      "at": "hand:lit_legendary_3",
+      "flame": { "low": "window" },
+      "from": { "rank": 7 },
+      "kind": "fire",
+      "until": { "rank": 9 }
+    },
+    {
+      "at": "hand:lit_legendary_4",
+      "flame": { "low": "window" },
+      "from": { "rank": 7 },
+      "kind": "fire",
+      "until": { "rank": 9 }
+    },
+    {
+      "at": "hand:lit_legendary_5",
+      "flame": { "low": "window" },
+      "from": { "rank": 7 },
+      "kind": "fire",
+      "until": { "rank": 9 }
+    },
+    {
+      "at": "hand:lit_mythic_3",
+      "flame": { "high": "hearth", "low": "window" },
+      "from": { "rank": 9 },
+      "kind": "fire"
+    },
+    {
+      "at": "hand:lit_mythic_4",
+      "flame": { "low": "window" },
+      "from": { "rank": 9 },
+      "kind": "fire"
+    },
+    {
+      "at": "hand:lit_mythic_5",
+      "flame": { "low": "window" },
+      "from": { "rank": 9 },
+      "kind": "fire"
+    },
     { "at": "hand:pool_fire", "from": { "rank": 1 }, "kind": "pool" },
     {
       "at": "hand:light0",
+      "flame": { "low": "window" },
       "byDay": true,
       "from": { "rank": 1 },
       "kind": "fire",
@@ -334,24 +531,28 @@
     { "at": "hand:g8l19c_fire_left_mythic", "from": { "rank": 9 }, "kind": "blaze" },
     {
       "at": "hand:g8l65_torch_left_grand",
+      "flame": { "low": "window" },
       "from": { "rank": 5 },
       "kind": "fire",
       "until": { "rank": 7 }
     },
     {
       "at": "hand:g8l65_torch_right_grand",
+      "flame": { "low": "window" },
       "from": { "rank": 5 },
       "kind": "fire",
       "until": { "rank": 7 }
     },
     {
       "at": "hand:g8l65_brazier_left_legendary",
+      "flame": { "low": "window" },
       "from": { "rank": 7 },
       "kind": "fire",
       "until": { "rank": 9 }
     },
     {
       "at": "hand:g8l65_brazier_right_legendary",
+      "flame": { "low": "window" },
       "from": { "rank": 7 },
       "kind": "fire",
       "until": { "rank": 9 }

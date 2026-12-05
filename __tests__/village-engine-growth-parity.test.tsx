@@ -401,6 +401,7 @@ describe.each([
       totalXp: 0,
       flame: 0,
       streakDays: 0,
+      flameChip: { kind: "banked", count: null },
       dominantSport: null,
       buildings: (Object.keys(buildingDefinitions) as BuildingCode[]).map((c) =>
         built(c, c === "watchtower" ? 3 : c === "archery_range" ? 7 : 0),

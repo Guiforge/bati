@@ -125,7 +125,7 @@ describe("Pourquoi l'Ours ?", () => {
   it("the animal of the sessions: title, bars and the shield's sentence", async () => {
     await sheet(crestOf(FIVE_OF_EIGHT), "why");
     expect(screen.getByTestId("sheet-title").props.children).toBe("Pourquoi l'Ours ?");
-    expect(screen.getByText(/L'animal vient de ce que tu fais le plus souvent/)).toBeTruthy();
+    expect(screen.getByText(/Ton gardien vient de ce que tu fais le plus souvent/)).toBeTruthy();
     expect(screen.getByText("Force")).toBeTruthy();
     expect(screen.getByText("Callisthénie")).toBeTruthy();
     expect(screen.getByText("Au centre, ton ours.")).toBeTruthy();
@@ -189,7 +189,7 @@ describe("Pourquoi l'Ours ?", () => {
       ),
     ).toBeTruthy();
     expect(screen.getByText("Le petit losange sur ton écu le rappelle.")).toBeTruthy();
-    await fireEvent.press(screen.getByText("Reprendre l'animal de tes séances"));
+    await fireEvent.press(screen.getByText("Reprendre le gardien de tes séances"));
     expect(write).toHaveBeenCalledWith("auto");
   });
 
@@ -269,7 +269,7 @@ describe("Pourquoi l'Ours ?", () => {
   });
 });
 
-describe("Ton animal", () => {
+describe("Ton gardien", () => {
   // 8 of strength, then 35 of yoga: the bear has 8 sessions of its own, the journal has 43.
   const LONG = crestOf([...seq(["strength", 8]), ...seq(["yoga", 35])]);
 
@@ -388,28 +388,28 @@ describe("Ton animal", () => {
 describe("the stage line under the options", () => {
   const SAID = {
     fr: [
-      "Quel que soit ton choix, ton animal est jeune.",
-      "Quel que soit ton choix, ton animal est adulte.",
-      "Quel que soit ton choix, ton animal est vénérable.",
-      "Quel que soit ton choix, ton animal est légendaire.",
+      "Quel que soit ton choix, ton gardien est jeune.",
+      "Quel que soit ton choix, ton gardien est adulte.",
+      "Quel que soit ton choix, ton gardien est vénérable.",
+      "Quel que soit ton choix, ton gardien est légendaire.",
     ],
     en: [
-      "Whichever you choose, your animal keeps its stage: young.",
-      "Whichever you choose, your animal keeps its stage: adult.",
-      "Whichever you choose, your animal keeps its stage: venerable.",
-      "Whichever you choose, your animal keeps its stage: legendary.",
+      "Whichever you choose, your guardian keeps its stage: young.",
+      "Whichever you choose, your guardian keeps its stage: adult.",
+      "Whichever you choose, your guardian keeps its stage: venerable.",
+      "Whichever you choose, your guardian keeps its stage: legendary.",
     ],
     de: [
-      "Welches du auch wählst, dein Tier ist jung.",
-      "Welches du auch wählst, dein Tier ist erwachsen.",
-      "Welches du auch wählst, dein Tier ist ehrwürdig.",
-      "Welches du auch wählst, dein Tier ist legendär.",
+      "Welches du auch wählst, dein Schutztier bleibt auf seiner Stufe: jung.",
+      "Welches du auch wählst, dein Schutztier bleibt auf seiner Stufe: erwachsen.",
+      "Welches du auch wählst, dein Schutztier bleibt auf seiner Stufe: ehrwürdig.",
+      "Welches du auch wählst, dein Schutztier bleibt auf seiner Stufe: legendär.",
     ],
     es: [
-      "Elijas el que elijas, tu animal es joven.",
-      "Elijas el que elijas, tu animal es adulto.",
-      "Elijas el que elijas, tu animal es venerable.",
-      "Elijas el que elijas, tu animal es legendario.",
+      "Elijas el que elijas, tu guardián es joven.",
+      "Elijas el que elijas, tu guardián es adulto.",
+      "Elijas el que elijas, tu guardián es venerable.",
+      "Elijas el que elijas, tu guardián es legendario.",
     ],
   } as const;
   // 8 sessions (young), then the thresholds of the sessions' animal: 40, 200, 500.
@@ -437,7 +437,7 @@ describe("the stage line under the options", () => {
   it("a hand-picked animal keeps the sessions' stage, and the line says it", async () => {
     await sheet(crestOf(seq(["strength", 200]), "salmon"), "pick");
     expect(screen.getByTestId("crest-pick-stage").props.children).toBe(
-      "Quel que soit ton choix, ton animal est vénérable.",
+      "Quel que soit ton choix, ton gardien est vénérable.",
     );
   });
 });
@@ -456,11 +456,11 @@ describe("the Settings row", () => {
 
   it("says the animal, never the village's, and opens the choice", async () => {
     await mountRow(crestOf(FIVE_OF_EIGHT));
-    await screen.findByText("Ton animal");
+    await screen.findByText("Ton gardien");
     expect(screen.getByText("l'ours")).toBeTruthy();
     expect(screen.queryByText(/ de /)).toBeNull();
     await fireEvent.press(screen.getByTestId("settings-crest-animal"));
-    expect(screen.getByTestId("sheet-title").props.children).toBe("Ton animal");
+    expect(screen.getByTestId("sheet-title").props.children).toBe("Ton gardien");
   });
 
   it("follows the choice", async () => {

@@ -23,7 +23,12 @@ export type FeastFacts = {
   > &
     // Optional only for the fixtures that predate them: `saveSession` always sets these (null or
     // empty when there is nothing to announce). `savedResult` is never persisted.
-    Partial<Pick<SaveResult, "rareCoat" | "crestLegendary" | "capOffers">>;
+    Partial<
+      Pick<
+        SaveResult,
+        "rareCoat" | "crestLegendary" | "capOffers" | "weekKept" | "flameRelit" | "sessionId"
+      >
+    >;
   /**
    * The campaign ended with this session: its epilogue is already full screen, so it holds the
    * place of the one big feast and says nothing in "Tonight" (its own screen says it).
@@ -32,7 +37,7 @@ export type FeastFacts = {
   /** The big feasts this phone has shown (`bigFeastsShown`); one in it is a card, not a screen. */
   shown?: string[];
   /** The boss this session felled, by name. */
-  boss?: { name: string; finalBlow?: boolean; own?: boolean } | null;
+  boss?: { name: string; line?: string; finalBlow?: boolean; own?: boolean } | null;
   /** The newest Age not shown yet (`result.age`): `tonight` fills it in. */
   age?: AgeNews | null;
   /** The village's anniversary not shown yet (`result.anniversary`). */
@@ -60,8 +65,10 @@ export type Feast =
   | Of<"coat", NonNullable<Result["rareCoat"]>>
   | Of<"secondJoins", NonNullable<Result["crestEvents"]["secondJoins"]>>
   | Of<"stageUp", Result["crestEvents"]["stageUp"][number]>
-  | Of<"boss", { name: string; finalBlow?: boolean; own?: boolean }>
-  | Of<"oath", { progress: NonNullable<Result["fulfilledOath"]>; bonusXp: number }>
+  | Of<"boss", { name: string; line?: string; finalBlow?: boolean; own?: boolean }>
+  | Of<"oath", { progress: NonNullable<Result["fulfilledOath"]>; bonusXp: number; seed: number }>
+  | Of<"weekKept", { seed: number }>
+  | Of<"flameRelit", { days: number; seed: number }>
   | Of<"level", { level: number }>
   | Of<"growth", { building: VillageGrowth }>
   | Of<"record", { record: Result["newRecords"][number] }>
@@ -139,6 +146,12 @@ function lineOnes(r: Result): Built<Feast>[] {
   for (const building of r.villageGrowth) lines.push({ kind: "growth", building });
   for (const record of r.newRecords) lines.push({ kind: "record", record });
   if (r.standing) lines.push({ kind: "standing", standing: r.standing });
+  // What the save did to the Flame, said once, after the records so "+N more" never hides one. A
+  // relit flame wins over the week kept: they almost always land together, and the two lines
+  // would contradict ("the fire catches again" beside "your flame is still burning"). `sessionId`
+  // picks the line of the pool, so a screen mounted again reads the same one.
+  if (r.flameRelit) lines.push({ kind: "flameRelit", days: r.flameRelit, seed: r.sessionId ?? 0 });
+  else if (r.weekKept) lines.push({ kind: "weekKept", seed: r.sessionId ?? 0 });
   return lines;
 }
 
@@ -146,7 +159,12 @@ function cardOnes({ result: r, boss }: FeastFacts): Built<Feast>[] {
   const cards: Built<Feast>[] = [];
   if (boss) cards.push({ kind: "boss", ...boss });
   if (r.fulfilledOath)
-    cards.push({ kind: "oath", progress: r.fulfilledOath, bonusXp: r.oathBonusXp });
+    cards.push({
+      kind: "oath",
+      progress: r.fulfilledOath,
+      bonusXp: r.oathBonusXp,
+      seed: r.sessionId ?? 0,
+    });
   if (r.crestEvents.secondJoins) cards.push({ kind: "secondJoins", ...r.crestEvents.secondJoins });
   if (r.rareCoat) cards.push({ kind: "coat", ...r.rareCoat });
   for (const up of r.crestEvents.stageUp) {

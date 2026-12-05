@@ -19,6 +19,7 @@ related: [../README.md]
 - [feature-overview.md](feature-overview.md) — Feature catalog with links to system docs
 - [writing.md](writing.md) — Sentence-level copy rules, measured rather than preferred
 - [glossary.md](glossary.md) — The game's terms, their meaning, and the word each language uses
+- [lore.md](lore.md), The lore v5: world, voices, protections (French source, validated 2026-12-04)
 
 ## Related
 

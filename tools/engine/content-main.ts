@@ -92,3 +92,7 @@ execFileSync(process.execPath, [...process.execArgv, join(__dirname, "bake-groun
   stdio: "inherit",
 });
 lap("bake child", t);
+// the loading previews draw the finished map, so they come after the bake, in a process of their own
+execFileSync(process.execPath, [...process.execArgv, join(__dirname, "bake-preview-main.ts")], {
+  stdio: "inherit",
+});

@@ -72,7 +72,6 @@ export { Shield } from "@tamagui/lucide-icons/icons/Shield";
 export { ShieldCheck } from "@tamagui/lucide-icons/icons/ShieldCheck";
 export { SkipBack } from "@tamagui/lucide-icons/icons/SkipBack";
 export { SkipForward } from "@tamagui/lucide-icons/icons/SkipForward";
-export { Skull } from "@tamagui/lucide-icons/icons/Skull";
 export { SlidersHorizontal } from "@tamagui/lucide-icons/icons/SlidersHorizontal";
 export { Sparkles } from "@tamagui/lucide-icons/icons/Sparkles";
 export { Sprout } from "@tamagui/lucide-icons/icons/Sprout";

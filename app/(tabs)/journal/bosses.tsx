@@ -2,7 +2,7 @@ import { useRouter } from "expo-router";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { XStack, YStack } from "tamagui";
-import { ChevronRight, Skull } from "@/components/icons";
+import { ChevronRight, Swords } from "@/components/icons";
 import { NBlock, NImage, NKicker, NMuted, NPage, NText } from "@/components/journal/nocturne";
 import { DuoSection } from "@/components/multiplayer/DuoSection";
 import { getBossAsset } from "@/constants/assetMap";
@@ -62,7 +62,7 @@ export default function BossesScreen() {
                   {kill.title[language] || kill.title.en}
                 </NText>
                 <XStack items="center" gap={5}>
-                  <Skull size={12} color="resourceGold" />
+                  <Swords size={12} color="resourceGold" />
                   <NMuted>{t("journal.felled_on", { date: date(kill.felledAt) })}</NMuted>
                 </XStack>
               </YStack>

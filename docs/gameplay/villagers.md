@@ -100,7 +100,7 @@ twenty-rest session that must still produce exactly one.
 | `village_visit` | the Village screen | farmer, minstrel, herbalist | ambient |
 | `menu_visit` | Quests, Adventures, Journal | smith, sage, watcher | ambient |
 | `boss_defeated` | `isBossDefeat` on the victory screen | watcher, champion | event |
-| `comeback` | Home, after 7+ days away | sage, minstrel | event |
+| `comeback` | the victory screen of the first session after 7+ days away (`SaveResult.returningAfter`), after the boss, the first outing and the High Road | sage, minstrel | event |
 | `guide_*` | first visit to each of the five tabs | one owner each | guide |
 
 Two of these carry a rule that is not obvious from the trigger:
@@ -113,7 +113,7 @@ screens does not keep producing the same faces; and its lines are about being ne
 deciding, never about the screen, because a villager commenting on "your journal" is describing
 the UI back at you.
 
-**`comeback` is keyed on the last workout date, not on when it was last shown.** Storing "when did
+**`comeback` is keyed on the last workout date, not on when it was last shown.** `saveSession` reads that date before the session row is written and keeps it from the first pass, so a retried save still knows the gap; the victory screen then marks it greeted (`comebackGreetedAfter`) so a remounted screen does not say it twice. The welcome is said at most once, and can be skipped for good: a rarer cue (boss, first outing, High Road) takes the victory screen, the session ends on a pain stop, or the app is killed before the victory screen mounts. Storing "when did
 we greet" would re-greet on every app open during a long absence, reminding someone daily that
 they have stopped — which is the exact shame loop the pool is written against. None of the lines
 mention the absence either.
@@ -215,8 +215,8 @@ a line that stays until you leave; on the Village it is the figure, and a touch 
 
 A guide is marked seen when it is **drawn** (`useGuideSeen`, called by both drawers), never when
 it is cued: a Village that failed to load mounts no figure, and the Home guide used to be replaced
-by the comeback greeting before it rendered. The comeback now waits for a guide on screen (and is
-not marked greeted), so the next visit owes it.
+by the comeback greeting before it rendered. The comeback now speaks on the victory screen, where
+no guide is ever cued.
 
 Settings → **Review the guides** clears the whole `guidesSeen` set at once. One key rather than
 five booleans, because forgetting one of five is exactly how a hero ends up with four guides back

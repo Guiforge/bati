@@ -202,3 +202,16 @@ describe("an upgrade building says when it appears once", () => {
     await sheet.unmount();
   });
 });
+
+it("a style building offers the exercises of its style", async () => {
+  const wizard = unbuilt({
+    code: "wizard_tower",
+    tier: 2,
+    level: 1,
+    relatedMuscle: null,
+    driver: "style",
+  });
+  expect(await lineOf(wizard, "en", /Find calisthenics exercises/)).toBe(
+    "Find calisthenics exercises",
+  );
+});

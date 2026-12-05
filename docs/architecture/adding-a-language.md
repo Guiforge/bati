@@ -27,7 +27,7 @@ branch the next language silently falls out of.
 | :--- | :--- | :--- |
 | The locale file | `LOCALES` in [`src/i18n/copy.ts`](../../src/i18n/copy.ts) | `locales/<code>.json`, a translation of `en.json`, then its import and its entry |
 | The plural rule | `RULES` in [`src/i18n/pluralRules.ts`](../../src/i18n/pluralRules.ts) | The CLDR rule for whole numbers. Hermes has no `Intl.PluralRules`, so this is the one the phone runs |
-| Facts about the language | `LANGUAGE_NAMES`, `MACHINE_TRANSLATED`, `WEEK_START`, `CAPITALISED_NOUNS`, the unit words in `db/targets.ts`, the widget's four words in `src/widget.tsx` | One entry each |
+| Facts about the language | `LANGUAGE_NAMES`, `MACHINE_TRANSLATED`, `WEEK_START`, `CAPITALISED_NOUNS`, the unit words in `db/targets.ts`, the widget's six keys (`flame`, `days`, `dormant`, `total`, `week`, `sessions`) in `src/widget.tsx` | One entry each |
 | Seeded content | every `Multilingual` row and every `{ en, fr, … }` built from one | Columns for the language: see step 4 |
 
 The last kind is the long list (about 110 errors for one cause). It disappears with the migration.

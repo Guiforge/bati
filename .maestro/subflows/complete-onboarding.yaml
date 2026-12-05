@@ -11,12 +11,17 @@ appId: com.guiforge.bati.dev
 
 - assertVisible:
     id: "onboarding-village-name"
-- tapOn:
-    id: "onboarding-village-name"
-# The field arrives with a drawn name.
-- eraseText: 20
-- inputText: "${typeof VILLAGE_NAME === 'undefined' ? 'Testville' : VILLAGE_NAME}"
-- hideKeyboard
+# The field arrives with a drawn name. An empty VILLAGE_NAME keeps it: Maestro cannot type
+# Chinese, and Latin text typed into the zh field is dropped.
+- runFlow:
+    when:
+      true: "${typeof VILLAGE_NAME === 'undefined' || VILLAGE_NAME !== ''}"
+    commands:
+      - tapOn:
+          id: "onboarding-village-name"
+      - eraseText: 20
+      - inputText: "${typeof VILLAGE_NAME === 'undefined' ? 'Testville' : VILLAGE_NAME}"
+      - hideKeyboard
 - tapOn:
     id: "onboarding-village-continue"
 

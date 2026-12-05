@@ -6,10 +6,10 @@ import { BossPanel } from "@/components/adventures/BossPanel";
 import type { BossFight } from "@/db/bossFights";
 import config from "@/tamagui.config";
 
-/** The panel says the hero's opening line where it said the generic one; a painted boss keeps the generic one. */
+/** The panel says the hero's opening line where it said the generic one; a painted boss says its own arrival and departure, an unpainted one keeps the generic ones. */
 jest.mock("@/db/client", () => ({ db: {}, schema: {}, runMigrations: jest.fn() }));
 
-const fight = (intro: string[]): BossFight => ({
+const fight = (intro: string[], over: Partial<BossFight> = {}): BossFight => ({
   id: 1,
   adventureId: 1,
   totalHp: 100,
@@ -29,6 +29,7 @@ const fight = (intro: string[]): BossFight => ({
   tier: 0,
   shiny: false,
   bossLines: { intro, idle: [], crit: [], enrage: [], defeat: [] },
+  ...over,
 });
 
 const mount = (f: BossFight) =>
@@ -51,7 +52,26 @@ test("the hero's opening line replaces the generic one", async () => {
   expect(screen.queryByText("A powerful foe blocks your path.")).toBeNull();
 });
 
-test("without one, the generic line stays", async () => {
+test("a painted boss says its own arrival", async () => {
   await mount(fight([]));
+  expect(
+    screen.getByText("The stones in your wall came from my quarry. I've come to take them back."),
+  ).toBeTruthy();
+});
+
+test("a felled painted boss says its departure", async () => {
+  await mount(fight([], { defeatedAt: new Date(), currentHp: 0 }));
+  expect(
+    screen.getByText("Keep them. They behave better at your place, the ungrateful lot."),
+  ).toBeTruthy();
+});
+
+test("a hero's boss keeps the generic lines", async () => {
+  await mount(fight([], { bossName: "Gus" }));
+  expect(screen.getByText("A powerful foe blocks your path.")).toBeTruthy();
+});
+
+test("an unpainted boss falls back to the generic line", async () => {
+  await mount(fight([], { imagePath: "assets/other.jpg" }));
   expect(screen.getByText("A powerful foe blocks your path.")).toBeTruthy();
 });

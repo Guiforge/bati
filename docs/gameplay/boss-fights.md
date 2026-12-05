@@ -211,7 +211,10 @@ damage numeral is struck over the middle of the art.
 There is no name column. `BossFight.enName` is the *campaign's* title, so the arena announced a fire
 dragon as "The Iron Lord's Conquest". `getBossKey()` reads the monster out of `bossImagePath` and
 [`constants/bosses.ts`](../../constants/bosses.ts) keys its name and its four taunt pools by that,
-reading the words out of the `bosses` block of `locales/*.json`.
+reading the words out of the `bosses` block of `locales/*.json`. Besides the pools it holds
+`victory_line`, `arrival` and `departure`, read through `bossVictoryLine`, `bossArrivalLine` and
+`bossDepartureLine`: a named boss, an unpainted one and a rematch (tier 1 and up) get none of the
+three, so the card and the arena fall back to what they say without a line.
 A typed `Record<BossAssetKey, BossVoice>` makes shipping a painting without its copy a compile
 error. The campaign title survives as the fallback for content with no painting.
 
@@ -257,7 +260,7 @@ why bigger can never mean unwinnable; a high-tier legendary just goes to the wir
 pool is re-derived from the adventure at reset, so it also picks up rebalances and the new run's
 difficulty.
 
-**Threat rank** (`threatRank`, 1–4 skulls on the adventure screen's boss panel) reads the pool the
+**Threat rank** (`threatRank`, 1–4 bolts on the adventure screen's boss panel) reads the pool the
 hero is actually facing — level scaling and tier included — so The Golem's 278 and a legendary
 Ranger's 2230 announce themselves as different fights before the hero walks in.
 

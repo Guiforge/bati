@@ -12,6 +12,7 @@ import type { VillageMap } from "@/components/village/engine/VillageMap";
 import { VillageScene } from "@/components/village/VillageScene";
 import { getVillageTierAsset } from "@/constants/assetMap";
 import { INTEGRATION } from "@/constants/isoPoc";
+import { previewAt } from "@/content/village/generated/preview";
 import * as crestDb from "@/db/crest";
 import type { RecentFeeds } from "@/db/milestone";
 import * as feedDb from "@/db/milestoneFeed";
@@ -197,6 +198,7 @@ function mockScene(buildings: village.VillageBuilding[], over: Partial<village.V
     totalXp: 3180,
     flame: 0,
     streakDays: 0,
+    flameChip: { kind: "banked", count: null },
     dominantSport: null,
     buildings,
     ...over,
@@ -412,6 +414,23 @@ describe.each([
       );
       // The forge stands at rank 4: it shows, and grows to, its solid stage (claimed at 2, rough).
       expect(ctx?.visualStages?.get("forge")).toBe("solid");
+    });
+
+    it("while the map decodes it waits on a blurred preview of that very map, not the flame", async () => {
+      mockScene([campfire, forgeUp]);
+      mockMapProps.length = 0;
+      const { findByTestId } = await renderScene(true);
+      await findByTestId("iso-village");
+      const { waiting, input } = last() ?? {};
+      const source = previewAt(
+        input?.village.villageLevel ?? 0,
+        input?.light === "night" ? "night" : "day",
+      );
+      expect(source).not.toBeNull();
+      const props = (waiting as { props?: { source?: unknown; blurRadius?: number } } | null)
+        ?.props;
+      expect(props?.source).toBe(source);
+      expect(props?.blurRadius).toBeGreaterThan(0);
     });
 
     it("the bubble's button asks the map to grow; the stage and base are written when the map says so", async () => {
@@ -1239,7 +1258,7 @@ describe.each([
     expect(getByTestId("village-family-rest")).toBeTruthy();
   });
 
-  it("says when the painting changes next, in hero levels and XP", async () => {
+  it("says when the painting changes next, in levels and XP", async () => {
     mockScene([campfire, forge, farm]);
 
     const { findByTestId } = await renderScene();
@@ -1247,7 +1266,7 @@ describe.each([
 
     expect(tier.getByText("tier 4 of 12")).toBeTruthy();
     expect(
-      tier.getByText("The village changes its look at hero level 10, 2 levels away."),
+      tier.getByText("The village changes its look at your level 10, 2 levels away."),
     ).toBeTruthy();
     // Before the middle of the span it says what is done, with the two ends (no break inside a
     // part; the test's font scale stacks each end over two lines).
@@ -1316,6 +1335,7 @@ describe.each([
       totalXp: 3180,
       flame: 0,
       streakDays: 0,
+      flameChip: { kind: "banked", count: null },
       dominantSport: null,
       buildings: [campfire],
     });
@@ -1364,6 +1384,7 @@ describe.each([
         totalXp: 3180,
         flame: 0,
         streakDays: 0,
+        flameChip: { kind: "banked", count: null },
         dominantSport: null,
         buildings: [campfire],
       }),
@@ -1496,7 +1517,11 @@ describe.each([
    * the pair on Home and in the Journal that were fixed with it.
    */
   it("writes the flame's days with the language's thousands separator", async () => {
-    mockScene([campfire, forge, farm], { flame: 3, streakDays: 1822 });
+    mockScene([campfire, forge, farm], {
+      flame: 3,
+      streakDays: 1822,
+      flameChip: { kind: "lit", count: 1822 },
+    });
 
     const { findByText } = await renderScene();
 
@@ -1504,6 +1529,18 @@ describe.each([
     // (`village.flame_${n}`), which a dead-code sweep once deleted as "referenced nowhere" while
     // this test, matching only the day count, stayed green over "village.flame_3 · 1,822 d".
     expect(await findByText("Blaze · 1,822 d")).toBeTruthy();
+  });
+
+  it.each([
+    [{ kind: "banked", count: 45 }, "Banked · 45 d"],
+    [{ kind: "total", count: 128 }, "128 flame days in all"],
+    [{ kind: "banked", count: null }, "Banked"],
+  ] as const)("the chip is never empty: %j reads %s", async (flameChip, text) => {
+    mockScene([campfire, forge, farm], { flame: 0, flameChip });
+
+    const { findByText } = await renderScene();
+
+    expect(await findByText(text)).toBeTruthy();
   });
 
   it("a plain visit plays nothing", async () => {

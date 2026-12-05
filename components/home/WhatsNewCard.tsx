@@ -8,9 +8,9 @@ import { Card } from "@/components/common/Card";
 import { ChevronRight, X } from "@/components/icons";
 import { useHaptics } from "@/hooks/useHaptics";
 import { reportError } from "@/src/reportError";
-import { appVersion } from "@/src/updateCheck";
 import { hasUnseenNotes, markNotesSeen, releaseNotes } from "@/src/whatsNew";
 import { useSettingsStore } from "@/stores/settings";
+import { useUserStore } from "@/stores/user";
 
 /**
  * After an update, once: the notes of the version just installed. Not a modal, for the reason
@@ -22,6 +22,7 @@ export function WhatsNewCard() {
   const { t } = useTranslation();
   const router = useRouter();
   const haptics = useHaptics();
+  const villageName = useUserStore((s) => s.villageName).trim();
   const hasNotes = useSettingsStore((s) => releaseNotes(s.language).length > 0);
   const [visible, setVisible] = useState(false);
 
@@ -62,7 +63,9 @@ export function WhatsNewCard() {
     >
       <XStack items="center" gap="2">
         <AppText flex={1} fontSize="4" fontWeight="700" color="text">
-          {t("whats_new.card_title", { version: appVersion })}
+          {villageName
+            ? t("whats_new.card_title", { village: villageName })
+            : t("whats_new.card_title_unnamed")}
         </AppText>
         <AppText fontSize="3" color="primaryText">
           {t("whats_new.card_open")}

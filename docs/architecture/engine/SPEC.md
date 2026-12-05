@@ -283,6 +283,8 @@ export type SceneInput = {
   layers: { paintedGround: boolean; paintedForest: boolean; paintedDecor: boolean };
   mode: "map" | "still" | { single: BuildingId }; // "still": rest pose, no life (share card, widget)
   quality: QualityLevel;
+  flame?: number;                               // the hero's flame tier, 0-5 (db/streaks.ts getFlameLevel); only a light with `flame` reads it
+                                                // (the campfire's), absent: lights as authored (LM)
   day: number;                                  // the day seed
   partyGathering: boolean;                      // reduced-motion party: everyone placed on the square
 };
@@ -461,6 +463,7 @@ The folder stays `content/village/map/` while there is one map. The day a second
 - No `tier` field: the building's category lives in `db/schema.ts`, the village level of its plot in `layout.json` (one source per value). No name field: the name is `village.buildings.<id>`.
 - Five visual stages, each with its painting, a `status` (`draft` or `judged`) and a `production` flag. `index.app.ts` keeps judged, production stages only; this replaces the `BLD_PEINTS` and `ALENTOURS` flags with data next to the art.
 - `from` and `until` gate an entry by `stage`, by `rank`, or by `base` (rule B, the upgrade's base rank).
+- **A light follows the hero's flame** with `flame: { low, high? }` (the campfire's fire lights, LM), fed by `SceneInput.flame` (tier 0-5). At tier 0 the light draws `low` instead of its `kind` (the campfire: `window`, a still warm glow, firelight so it lies under the painted flames), at tiers 1-2 its own `kind`, from `HIGH_FLAME` (3) its own `kind` plus `high` over the same point when given (the campfire: `hearth`, on one light per stage so it never stacks on the stage's authored `light.hearth` effect). An effect shows from a flame tier with `fromFlame` (the campfire's `light.hearth` effects: from tier 1, so a tier-0 fire has no wide light on the paving). With no `SceneInput.flame` both stand as authored. The baked consumers (night bake, the legacy painted map) read `kind` and never the flame. `baked` kinds (`pool`, `blaze`) cannot follow it, they are painted into the night ground.
 - The file absorbs `BuildingData` (`constants/buildingData.ts:169-200`) field for field: `addOns`, `gag`, `teasers`, `nightSprites`, `guardian`, `clanMark`, the per-stage `site`, `sails` per rank, `magic`, `anchors`. Each layer is a slot-part kind with a render-cost row; a new layer kind is one registry row.
 - `passable` lists footprint cells walkers may cross, relative to the footprint's corner; empty by default. The castle\_wall gate cell (`[17, 10]` on today's map) stays closed (`marcheurs.ts:159-171`).
 - `seasonDecor.roofMask` names the roof mask of each stage, where snow will land; `sounds` replaces the forge and mill hard-coded in `sonVillage.ts:8-9`.

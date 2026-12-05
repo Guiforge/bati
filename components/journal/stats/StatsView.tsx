@@ -35,6 +35,7 @@ import { MUSCLE_LABELS } from "@/db/labels";
 import { behindMuscles } from "@/db/muscleBalance";
 import { PATTERN_LABELS } from "@/db/patterns";
 import { STALE_RECORD_DAYS, toBeat } from "@/db/progress";
+import { flameChip } from "@/db/streaks";
 import { formatCount, formatTargetValue, perSideLabel } from "@/db/targets";
 import { inSentence, localizedName, localizedTitle } from "@/src/i18n/localized";
 import { type AppLanguage, useSettingsStore } from "@/stores/settings";
@@ -406,7 +407,6 @@ export function FlameBlock({ stats }: { stats: JournalStats }) {
           // and a formatted "1,822" is not one, so the figure has to arrive beside it.
           count: flame.best,
           days: number(language, flame.best),
-          date: shortDate(language, flame.bestEndedOn, now),
         })
       : "";
   // Short of the quota, the note says how many are missing: "2 keep it lit" beside "0 days lit"
@@ -428,23 +428,30 @@ export function FlameBlock({ stats }: { stats: JournalStats }) {
     .filter(Boolean)
     .join(" ");
 
+  const chip = flameChip(flame);
+  const chipLabel =
+    chip.kind === "banked"
+      ? t("journal.flame_dormant")
+      : chip.kind === "total"
+        ? t("journal.flame_total", { count: chip.count })
+        : t("journal.flame_lit", { count: flame.current });
+
   return (
     <NBlock testID="journal-flame" mx="5" mt={17}>
       <XStack items="center" gap={8}>
         <Flame size={18} color={flame.litUntil ? "resourceGold" : "muted"} strokeWidth={2.5} />
         {/* "0 days lit" beside today's gold dot told a hero with one session that nothing counted.
             Until the flame is lit, the dots and the note below say where she stands. */}
-        {/* Asleep comes before the guard below: the hero back once a week, with a session in
-            the window and the flame still out, is the one who most needs to see the count. */}
-        {flame.dormant > 0 ? (
+        {/* Three states and a silence, from one rule (`flameChip`) shared with the widget: lit,
+            banked (with no figure before the first lit day) and the total of lit days. The old
+            guard hid the figure of a hero with a session in the window and the flame still out,
+            who is the one who most needs to see a count. */}
+        {chip.count === null ? (
+          <NMuted fontSize={12}>{chipLabel}</NMuted>
+        ) : (
           <NNum fontSize={19} lineHeight="24px">
-            {number(language, flame.dormant)}
-            <NMuted fontSize={12}> {t("journal.flame_dormant")}</NMuted>
-          </NNum>
-        ) : flame.current === 0 && flame.inWindow > 0 ? null : (
-          <NNum fontSize={19} lineHeight="24px">
-            {number(language, flame.current)}
-            <NMuted fontSize={12}> {t("journal.flame_lit", { count: flame.current })}</NMuted>
+            {number(language, chip.count)}
+            <NMuted fontSize={12}> {chipLabel}</NMuted>
           </NNum>
         )}
         <XStack flex={1} gap={4} justify="flex-end" accessibilityElementsHidden>

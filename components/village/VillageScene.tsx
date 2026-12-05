@@ -85,6 +85,7 @@ import { rawColors } from "@/constants/rawColors";
 import { pickDailyVariant } from "@/constants/restMessages";
 import { VILLAGE_ANCHORS } from "@/constants/villageAnchors";
 import { VILLAGE_FLAVOUR } from "@/constants/villageFlavour";
+import { previewAt } from "@/content/village/generated/preview";
 import { getFirstSession } from "@/db/completed";
 import { type Crest as CrestData, getCrest } from "@/db/crest";
 import { dayKey } from "@/db/dates";
@@ -154,6 +155,8 @@ const REWARD_ZOOM = 1.85;
  */
 const REWARD_TIMING = { zoom: 250, card: 1300, done: 5200 } as const;
 const CREST_SIZE = 56;
+/** The loading preview is 62 px wide, upscaled about 6x: this much blur keeps it a painting, not a grid of pixels. */
+const PREVIEW_BLUR = 10;
 /** The name's line height: `TitleText` and the row that centres it share it. */
 const TITLE_LINE = 32;
 
@@ -879,10 +882,15 @@ export function VillageScene({ iso = INTEGRATION }: { iso?: boolean } = {}) {
   // The level line's parts, shown with the level in bold and spoken whole.
   const levelHead = `${villageName ? `${tierName} · ` : ""}${beforeLevel}`;
   const levelTail = `${afterLevel} · ${scene.title[lang]}`;
+  const chip = scene.flameChip;
   const flameLine =
-    scene.flame > 0
-      ? `${t(`village.flame_${scene.flame}`)} · ${t("village.flame_days", { days: formatCount(language, scene.streakDays) })}`
-      : null;
+    chip.kind === "lit"
+      ? `${t(`village.flame_${scene.flame}`)} · ${t("village.flame_days", { days: formatCount(language, chip.count) })}`
+      : chip.kind === "total"
+        ? `${formatCount(language, chip.count)} ${t("journal.flame_total", { count: chip.count })}`
+        : chip.count === null
+          ? t("village.flame_banked_bare")
+          : t("village.flame_banked", { days: formatCount(language, chip.count) });
   const focusLine = scene.dominantSport
     ? t("village.focus_line", { muscle: MUSCLE_LABELS[scene.dominantSport.muscle][lang] })
     : null;
@@ -923,23 +931,21 @@ export function VillageScene({ iso = INTEGRATION }: { iso?: boolean } = {}) {
           ) : (
             <TitleText>{villageTitle}</TitleText>
           )}
-          {scene.flame > 0 && (
-            <XStack
-              items="center"
-              gap={5}
-              px={9}
-              py={3}
-              rounded={999}
-              bg="glassBg"
-              borderWidth={1}
-              borderColor="glassBorder"
-            >
-              <FlameFlicker size={14} />
-              <Text fontSize={11.5} fontWeight="600" color="text" numberOfLines={1}>
-                {flameLine}
-              </Text>
-            </XStack>
-          )}
+          <XStack
+            items="center"
+            gap={5}
+            px={9}
+            py={3}
+            rounded={999}
+            bg="glassBg"
+            borderWidth={1}
+            borderColor="glassBorder"
+          >
+            <FlameFlicker size={14} />
+            <Text fontSize={11.5} fontWeight="600" color="text" numberOfLines={1}>
+              {flameLine}
+            </Text>
+          </XStack>
         </XStack>
       </XStack>
       <Text fontSize={13} lineHeight={`${TEXT_LINE}px`} fontWeight="500" color="textSecondary">
@@ -979,6 +985,8 @@ export function VillageScene({ iso = INTEGRATION }: { iso?: boolean } = {}) {
     training,
     light: lightOf(band),
     band,
+    // the campfire's lights follow the flame tier (resolveEffects); nothing else reads it
+    flame: scene.flame,
     season: null,
     event: null,
     biome: "default",
@@ -989,6 +997,8 @@ export function VillageScene({ iso = INTEGRATION }: { iso?: boolean } = {}) {
     // The map owns the party: it gathers on a new `session` key (reduced motion) and overwrites this.
     partyGathering: false,
   };
+  // the map itself, blurred, while its sprites decode (the flame read as the streak, alone on an empty field)
+  const preview = previewAt(input.village.villageLevel, input.light === "night" ? "night" : "day");
   const isoMap = () =>
     quality === null ? null : (
       <ReducedMotionContext.Provider value={reducedMotion}>
@@ -1014,10 +1024,20 @@ export function VillageScene({ iso = INTEGRATION }: { iso?: boolean } = {}) {
               },
             }}
             onTap={onTap}
+            tapsOff={bulle !== null || villager !== null}
             // the two scrims of heroLayers: the status bar's, and the title block's at the foot
             band={{ top: insets.top + 48, bottom: heroHeight - titleTop + 24, walk: WALK_SCRIM }}
             onWalk={setWalk}
-            waiting={<FlameFlicker />}
+            waiting={
+              preview === null ? null : (
+                <Image
+                  source={preview}
+                  style={StyleSheet.absoluteFill}
+                  contentFit="cover"
+                  blurRadius={PREVIEW_BLUR}
+                />
+              )
+            }
             selected={bulle}
             // G8L-53: the panel docks at the foot over the tab bar, at most hauteurMaxPanneau tall; the title gives way while it is open
             free={{

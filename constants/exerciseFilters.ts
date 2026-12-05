@@ -4,6 +4,7 @@ import {
   ADMIN_CREATOR,
   type DifficultyCode,
   type EquipmentCode,
+  type ExerciseStyle,
   type MovementPattern,
   type MuscleCode,
 } from "@/db/schema";
@@ -19,6 +20,7 @@ export type ExerciseFilters = {
   muscles: Set<MuscleCode>;
   equipment: Set<EquipmentCode>;
   patterns: Set<MovementPattern>;
+  styles: Set<ExerciseStyle>;
   /** Only movements that lead somewhere — the variation ladder, as a facet. */
   ladderOnly: boolean;
   /** Only what the hero wrote themselves. */
@@ -32,6 +34,7 @@ export const NO_EXERCISE_FILTERS: ExerciseFilters = {
   muscles: new Set(),
   equipment: new Set(),
   patterns: new Set(),
+  styles: new Set(),
   ladderOnly: false,
   mine: false,
   retired: false,
@@ -88,7 +91,8 @@ export function filterExercises(
       (!filters.ladderOnly || leadsTo.has(e.id)) &&
       matchesAny(filters.muscles, e.muscles) &&
       matchesOne(filters.equipment, e.equipment) &&
-      matchesOne(filters.patterns, e.pattern),
+      matchesOne(filters.patterns, e.pattern) &&
+      matchesOne(filters.styles, e.style),
   );
 }
 

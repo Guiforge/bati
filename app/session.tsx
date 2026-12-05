@@ -12,6 +12,7 @@ import { PausedOverlay } from "@/components/session/PausedOverlay";
 import { RestView } from "@/components/session/RestView";
 import { VictoryView } from "@/components/session/VictoryView";
 import { WarmupView } from "@/components/session/WarmupView";
+import { useBossHitHaptics } from "@/hooks/useBossHitHaptics";
 import { screenStaysOn } from "@/src/gps/liveFigures";
 import { useExpeditionStore } from "@/stores/expedition";
 import { useSessionStore } from "@/stores/session";
@@ -42,6 +43,7 @@ export default function SessionScreen() {
   const currentRoundIndex = useSessionStore((s) => s.currentRoundIndex);
   const currentExerciseIndex = useSessionStore((s) => s.currentExerciseIndex);
   const view = useExpeditionStore((s) => s.view);
+  useBossHitHaptics();
 
   // Handle Android Hardware Back Button
   useEffect(() => {

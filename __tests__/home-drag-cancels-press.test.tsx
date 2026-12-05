@@ -23,10 +23,7 @@ jest.mock("@/components/home/RhythmLine", () => ({ RhythmLine: () => null }));
 // Home reads what it may show from the journal; a drag over it is not about that read.
 jest.mock("@/db/disclosure", () => ({ disclosure: () => Promise.resolve() }));
 jest.mock("@/hooks/useReloadOnChange", () => ({ useReloadOnChange: () => {} }));
-jest.mock("@/components/chorus/screenCues", () => ({
-  useScreenGuide: () => {},
-  useComebackCue: () => {},
-}));
+jest.mock("@/components/chorus/screenCues", () => ({ useScreenGuide: () => {} }));
 jest.mock("@/components/chorus/VillagerLine", () => ({ VillagerLine: () => null }));
 jest.mock("@/components/home/HomeHeader", () => ({ HomeHeader: () => null }));
 jest.mock("@/components/home/HomeStage", () => ({ HomeStage: () => null }));

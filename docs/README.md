@@ -40,6 +40,7 @@ Single, up-to-date entry point for all Bati (fitness RPG) documentation.
 | [user-guide.md](product/user-guide.md) | Non-technical product guide + navigation map |
 | [feature-overview.md](product/feature-overview.md) | Features overview |
 | [writing.md](product/writing.md) | How a sentence is built: punctuation, register, and which rules a test holds |
+| [lore.md](product/lore.md) | The lore v5: world, voices, protections |
 
 ## 🗺️ Planning & Roadmap — [planning/](planning/README.md)
 

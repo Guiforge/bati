@@ -802,6 +802,15 @@ function runPng(argv: readonly string[], renderDir: string | undefined): Result 
   return { code: 0, stdout: line({ ok: true, out, ...dims }), stderr: "" };
 }
 
+/** The map of village level `level` as the app opens it (png's frame, `--scale` k), for the loading preview: one drawn Raster. */
+export function previewRaster(level: number, light: "day" | "night", scale: number): Raster {
+  const flag: Flag = (name) => (name === "--level" ? String(level) : null);
+  const drawn = pngScene(flag, { building: null, rank: null }, light, false, scale);
+  if ("code" in drawn) throw new Error(`preview: no scene for level ${level}`);
+  const input = pngInput(flag, drawn, light, scale);
+  return pngFrames(input, [input.t])[0] as Raster;
+}
+
 const FILM_FLAGS = [
   "--level",
   "--light",

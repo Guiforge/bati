@@ -7,10 +7,11 @@ const DIR = "content/village/effects";
 const FAMILIES = "families.json";
 
 type Preset = { kind: EffectKind; family: string };
+type Light = { kind: string; flame?: { low: string; high?: string } };
 type Building = {
   effects: { use: string }[];
-  lights: { kind: string }[];
-  crowns?: { effects: { use: string }[]; lights: { kind: string }[] }[];
+  lights: Light[];
+  crowns?: { effects: { use: string }[]; lights: Light[] }[];
 };
 
 /** A file that is missing, not JSON or off its schema is nothing here: its own validation reports it. */
@@ -78,9 +79,19 @@ export function checkBuildingEffects(
         : [err(`building.effects.${i}.use`, "a preset of effects", e.use)],
     ),
     ...building.lights.flatMap((l, i) =>
-      Object.hasOwn(presets, `light.${l.kind}`) && presets[`light.${l.kind}`]?.kind === "glow"
-        ? []
-        : [err(`building.lights.${i}.kind`, `a glow preset light.${l.kind}`, l.kind)],
+      // the light's own kind, and the two a flame rule swaps in (LM)
+      (
+        [
+          [`building.lights.${i}.kind`, l.kind],
+          [`building.lights.${i}.flame.low`, l.flame?.low],
+          [`building.lights.${i}.flame.high`, l.flame?.high],
+        ] as [string, string | undefined][]
+      ).flatMap(([path, kind]) =>
+        kind === undefined ||
+        (Object.hasOwn(presets, `light.${kind}`) && presets[`light.${kind}`]?.kind === "glow")
+          ? []
+          : [err(path, `a glow preset light.${kind}`, kind)],
+      ),
     ),
   ];
 }

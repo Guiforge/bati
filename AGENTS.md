@@ -81,6 +81,12 @@ const mockCreate = jest.fn(); jest.mock("@/db/x", () => ({ create: (...a: unknow
 router.push(`/quest-import?uri=${encodeURIComponent(uri)}`)
 // GOOD: hold the URI in a module, route a token (src/incomingFile.ts).
 router.push(`/quest-import?n=${holdIncomingFile(uri)}`)
+
+// BAD: a JS Pressable backdrop over a gesture-handler view does not stop the native Gesture.Tap
+// under it: the touch that closed the village bubble also opened the building beneath.
+<Pressable onPress={close} style={StyleSheet.absoluteFill} />
+// GOOD: switch the gesture off while the overlay is up (VillageMap `tapsOff`).
+Gesture.Tap().enabled(!overlayUp)
 ```
 
 ## Checks

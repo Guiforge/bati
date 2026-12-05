@@ -830,7 +830,9 @@ export const preferences = {
   },
 
   /**
-   * The last workout date the hero has already been welcomed back after.
+   * The last workout date the hero has already been welcomed back after. Since the welcome moved
+   * into the lore it only stops a second one when the victory screen mounts again for the same
+   * save; the gap itself is `returningAfter`, read before the save.
    *
    * Keyed on *that* date rather than on "when did we last greet", so the greeting fires exactly
    * once per absence. Storing a greeting timestamp instead would re-greet every day the app was

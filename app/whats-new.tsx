@@ -39,6 +39,10 @@ export default function WhatsNewScreen() {
       </XStack>
 
       <RNScrollView contentContainerStyle={{ padding: 16, paddingBottom: 24 }}>
+        {/* The Watcher's one fixed line, written once and never per version. */}
+        <Paragraph testID="whats-new-intro" color="textSecondary" mb="3">
+          {t("whats_new.intro")}
+        </Paragraph>
         <Card testID="whats-new-notes" gap="3">
           {notes.length > 0 ? (
             notes.map((line, index) => (

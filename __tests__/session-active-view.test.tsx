@@ -212,12 +212,12 @@ describe("the reps stepper", () => {
 });
 
 describe("a boss that is already down", () => {
-  test("drops the crit promise and the weak point, and says the rest is the hero's", async () => {
+  test("drops the crit promise and the weak point, and says the rest is yours", async () => {
     await mount(fight(0));
 
     expect(screen.queryByText(/Critical hit/)).toBeNull();
     expect(screen.queryByText(/weak point/)).toBeNull();
-    expect(screen.getByText(/is down\. The rest of this session is yours\./)).toBeTruthy();
+    expect(screen.getByText(/cracked. The rest of this session is yours\./)).toBeTruthy();
     expect(screen.getByText(/1-2 reps left in the tank/)).toBeTruthy();
   });
 

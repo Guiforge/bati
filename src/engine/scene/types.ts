@@ -105,6 +105,8 @@ export type SceneInput = {
   layers: { paintedGround: boolean; paintedForest: boolean; paintedDecor: boolean };
   mode: "map" | "still" | { single: BuildingId };
   quality: QualityLevel;
+  /** The hero's flame tier, 0 to 5 (db/streaks.ts getFlameLevel). Only the campfire's lights read it; absent: as authored. */
+  flame?: number;
   day: number;
   partyGathering: boolean;
   /**

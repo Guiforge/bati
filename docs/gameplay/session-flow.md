@@ -305,6 +305,7 @@ hand. `suggestDifficultyFromSessions` is the single writer of this rule
 | Tap "Done" | Heavy impact |
 | Timer tick (last 5s) | Light tick |
 | Quest Complete | Success pattern |
+| Boss hit that is critical, or a mid-session kill | `success` ([`hooks/useBossHitHaptics.ts`](../../hooks/useBossHitHaptics.ts)), once per hit: a correction of the last set does not repeat it. The last set's blow is left to the victory screen's own `success` |
 | Add/remove rep | Light tap |
 
 ### Audio

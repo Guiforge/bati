@@ -165,7 +165,13 @@ export function buildingEntities(
         ...(worn && { crown: worn.stage }),
       },
     };
-    const effects = resolveEffects(entity, def, { rank, base }, presets, side);
+    const effects = resolveEffects(
+      entity,
+      def,
+      { rank, base, ...(input.flame !== undefined && { flame: input.flame }) },
+      presets,
+      side,
+    );
     out.push({ ...entity, traits: { ...entity.traits, effects } });
   }
   return capBanners(out, content.mapAt(input.village.villageLevel).layout.steps);

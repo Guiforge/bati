@@ -39,5 +39,14 @@ appId: com.guiforge.bati.dev
 - tapOn: "+5"
 - tapOn: "+5"
 
+# Claim every building at its present stage, so the village shot carries no pending-upgrade pin.
+- scrollUntilVisible:
+    element:
+      text: "Claim village"
+    direction: DOWN
+- tapOn: "Claim village"
+- waitForAnimationToEnd:
+    timeout: 4000
+
 - back
 - back

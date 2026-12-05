@@ -1,5 +1,5 @@
 import { startOfDay } from "date-fns";
-import { desc, sql } from "drizzle-orm";
+import { and, desc, gte, sql } from "drizzle-orm";
 import { ETERNAL_FLAME_DAYS, FLAME_DORMANT_DAYS, FLAME_PIVOT } from "@/constants/flame";
 import { isPausedOn, PAUSE_KEY, type PausePeriod, parsePausePeriods } from "@/constants/pause";
 import { weeklyGoal } from "@/constants/weeklyTargets";
@@ -59,6 +59,33 @@ export function getFlameLevel(streakDays: number): FlameLevel {
   if (streakDays >= 7) return 2;
   if (streakDays >= 3) return 1;
   return 0;
+}
+
+/**
+ * What the flame chip says, on every surface that has one (widget, Journal): never empty, never a
+ * verdict. Lit from the first tier; banked ("the fire is banked") while a count sleeps or the live
+ * count is 1 to 2 days, with that count; the total of lit days once the count is wiped; and
+ * banked with no figure before the first lit day.
+ */
+export type FlameChip =
+  | { kind: "lit"; count: number }
+  | { kind: "banked"; count: number | null }
+  | { kind: "total"; count: number };
+
+export function flameChip({
+  current,
+  dormant,
+  litDays,
+}: {
+  current: number;
+  dormant: number;
+  litDays: number;
+}): FlameChip {
+  if (getFlameLevel(current) >= 1) return { kind: "lit", count: current };
+  if (dormant > 0) return { kind: "banked", count: dormant };
+  if (current > 0) return { kind: "banked", count: current };
+  if (litDays > 0) return { kind: "total", count: litDays };
+  return { kind: "banked", count: null };
 }
 
 function shiftDays(date: Date, days: number): Date {
@@ -625,4 +652,13 @@ async function readJournalFlameInputs(): Promise<[number, PausePeriod[], Date[]]
       .where(countsAsSession()),
   ]);
   return [quota, pauses, rows.map((r) => r.performedAt)];
+}
+
+/** Sessions done since `since` (the start of the calendar week): what "the week is kept" counts. */
+export async function countSessionsSince(since: Date): Promise<number> {
+  const [row] = await db
+    .select({ n: sql<number>`COUNT(*)` })
+    .from(completedQuest)
+    .where(and(gte(completedQuest.performedAt, since), countsAsSession()));
+  return row?.n ?? 0;
 }

@@ -17,6 +17,7 @@ import de from "@/locales/de.json";
 import en from "@/locales/en.json";
 import es from "@/locales/es.json";
 import fr from "@/locales/fr.json";
+import ru from "@/locales/ru.json";
 
 /**
  * The writing rules, enforced where a machine can enforce them.
@@ -36,13 +37,18 @@ const EN = en.villagers as unknown as Pools;
 const FR = fr.villagers as unknown as Pools;
 const DE = de.villagers as unknown as Pools;
 const ES = es.villagers as unknown as Pools;
+const RU = ru.villagers as unknown as Pools;
 
-/** Every language the lines ship in. The checks below that are not about French run on all of them. */
+/**
+ * Every language the lines ship in. zh stays out of the shape rule: its punctuation is not
+ * followed by a space, so the sentence split does not apply.
+ */
 const ALL = [
   ["en", EN],
   ["fr", FR],
   ["de", DE],
   ["es", ES],
+  ["ru", RU],
 ] as const;
 
 /** Every (villager, moment) pair the cast table says should exist. */

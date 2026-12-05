@@ -98,7 +98,9 @@ mid-sentence, so a label is never lowercased into a sentence (`inSentence()` in
 | XP | Experience, one rep is one | XP | XP |  | XP | XP | XP | 经验值 (too wide for a chip) |
 | level | The hero's level, from XP | level | niveau |  | Level | nivel | 等级 | 品阶 (a building's) |
 | starting point | The hero's answer to "where are you at", which sets where a quest never played starts | starting point | point de départ | niveau (the hero's, from XP) | Ausgangspunkt | punto de partida | 起点 | 等级 |
-| rank | The title a level carries | Apprentice … Divine | Apprenti … Divin | Entraîné (says "trained") | Lehrling … Göttlich | Aprendiz … Divino | 学徒 …… 神圣者 |  |
+| rank | The title a level carries, builder words | First Stone … Vault of Heaven | Première pierre … Voûte céleste | Entraîné (says "trained") | Lehrling … Göttlich | Aprendiz … Divino | 学徒 …… 神圣者 |  |
+
+The level titles are builder words, see [`lore.md`](lore.md) § 8.4. The old names sit beside the new ones there.
 
 ## Flame and oath
 

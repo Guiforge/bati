@@ -1,5 +1,7 @@
+import { differenceInCalendarDays, parseISO, startOfWeek } from "date-fns";
 import { create } from "zustand";
 import { subscribeWithSelector } from "zustand/middleware";
+import { getWeekStart } from "@/constants/dateFormatters";
 import { type BuzzEvery, defaultsOf, type OutingDisplay, viewOf } from "@/constants/outingDisplay";
 import {
   buildWarmup,
@@ -62,7 +64,13 @@ import {
   pricedLocomotion,
 } from "@/db/expeditions";
 import { deletePoints } from "@/db/gps";
-import { checkOathFulfilled, OATH_XP_BONUS, type OathProgress } from "@/db/oaths";
+import {
+  checkOathFulfilled,
+  getOath,
+  OATH_XP_BONUS,
+  type OathProgress,
+  oathWeekStart,
+} from "@/db/oaths";
 import {
   checkForNewRecords,
   getSessionStanding,
@@ -83,7 +91,13 @@ import type {
   QuestTargetType,
   StopReason,
 } from "@/db/schema";
-import { updateStreakAfterSession } from "@/db/streaks";
+import {
+  countSessionsSince,
+  getFlameLevel,
+  getStreakInfo,
+  type StreakInfo,
+  updateStreakAfterSession,
+} from "@/db/streaks";
 import type { Target } from "@/db/targets";
 import {
   isSuspiciousHold,
@@ -317,6 +331,17 @@ export type SaveResult = {
   heroXp: { before: number; after: number };
   tierUp: VillageTierUp | null;
   villageGrowth: VillageGrowth[];
+  /**
+   * Set when this is the first session after at least a week without one: the days since the last
+   * one, and its date (what `comebackGreetedAfter` is keyed on, so a remounted victory screen does
+   * not greet twice). Null for a hero who trained this week, for a first session, and when the
+   * flame could not be read. The victory screen says a line about the session, never the absence.
+   */
+  returningAfter: { days: number; since: string } | null;
+  /** The days the flame stands at now, when this session lit a flame that was banked; else null. */
+  flameRelit: number | null;
+  /** True when this session is the one that brought the week's sessions up to the quota. */
+  weekKept: boolean;
   /** What this session changed on the crest, read before and after the write; empty when unreadable. */
   crestEvents: CrestEvents;
   /** The crest's reveal when it exists now and this phone has not shown it; null when either read failed. */
@@ -490,6 +515,14 @@ interface SessionState {
    */
   crestSeenBefore: { crest: Crest | null | undefined } | null;
   /**
+   * The flame as the FIRST pass of `saveSession` read it, before the row existed, for the same
+   * reason as `crestSeenBefore`: a retry would read a day that already holds this session and
+   * find the hero never away. Wrapped like `crestSeenBefore`: `seen` is null when the first read
+   * failed (reported), and stays unknown on a retry, so the welcome is simply not said. Inside,
+   * `lastWorkoutDate` is null for a first session. Not persisted.
+   */
+  streakSeenBefore: { seen: FlameBefore | null } | null;
+  /**
    * What the last `saveSession` returned, for the screens that open over the victory screen (the
    * big feast reads its facts here, never from a link). Cleared with the session.
    */
@@ -582,6 +615,94 @@ async function crestSeenOnFirstPass(): Promise<Crest | null | undefined> {
   const crest = await readCrest();
   useSessionStore.setState({ crestSeenBefore: { crest } });
   return crest;
+}
+
+/** After this many days without a session, the first one back is welcomed on its victory screen. */
+const RETURN_AFTER_DAYS = 7;
+
+type FlameBefore = {
+  lastWorkoutDate: string | null;
+  dormant: number;
+  quota: number;
+  /** Sessions in the current calendar week, the week the lore says is kept once; null if unread. */
+  weekCount: number | null;
+  /** Start of that week (ms), fixed on the first pass so before and after count the same week. */
+  weekSince: number | null;
+};
+
+/** Where this calendar week starts: the oath's weeks when one is sworn, else the app's own. */
+async function weekStartNow(): Promise<number> {
+  const language = resolveAppLanguage(await preferences.getLanguage());
+  const oath = await getOath();
+  const weekStartsOn = oath ? oathWeekStart(oath, language) : getWeekStart(language);
+  return startOfWeek(new Date(), { weekStartsOn }).getTime();
+}
+
+/** Sessions since `since`; null when unreadable, which is not the same as none. */
+async function sessionsSince(since: number): Promise<number | null> {
+  try {
+    return await countSessionsSince(new Date(since));
+  } catch (error) {
+    reportError("session.weekCount", error);
+    return null;
+  }
+}
+
+/** The count in the week fixed on the first pass; null when that pass could not fix one. */
+async function weekCountAfter(before: FlameBefore | null): Promise<number | null> {
+  return before?.weekSince == null ? null : await sessionsSince(before.weekSince);
+}
+
+/** The week's start and the count in it, read together. Both null when unreadable. */
+async function weekReading(): Promise<Pick<FlameBefore, "weekCount" | "weekSince">> {
+  try {
+    const weekSince = await weekStartNow();
+    return { weekSince, weekCount: await sessionsSince(weekSince) };
+  } catch (error) {
+    reportError("session.weekStart", error);
+    return { weekSince: null, weekCount: null };
+  }
+}
+
+/** The flame before this save: read on the first pass, then kept for every retry. */
+async function streakSeenOnFirstPass(): Promise<FlameBefore | null> {
+  const kept = useSessionStore.getState().streakSeenBefore;
+  if (kept) return kept.seen;
+  let seen: FlameBefore | null = null;
+  try {
+    const { lastWorkoutDate, dormant, quota } = await getStreakInfo();
+    seen = { lastWorkoutDate, dormant, quota, ...(await weekReading()) };
+  } catch (error) {
+    reportError("session.streakBefore", error);
+  }
+  useSessionStore.setState({ streakSeenBefore: { seen } });
+  return seen;
+}
+
+/** What this save did to the flame, from the reading before it and the recount after. */
+function flameFacts(
+  before: FlameBefore | null,
+  after: StreakInfo,
+  weekCountAfter: number | null,
+): Pick<SaveResult, "returningAfter" | "flameRelit" | "weekKept"> {
+  if (!before) return { returningAfter: null, flameRelit: null, weekKept: false };
+  const days = before.lastWorkoutDate
+    ? differenceInCalendarDays(new Date(), parseISO(before.lastWorkoutDate))
+    : 0;
+  return {
+    returningAfter:
+      before.lastWorkoutDate && days >= RETURN_AFTER_DAYS
+        ? { days, since: before.lastWorkoutDate }
+        : null,
+    // The chip says "banked" below level 1, so the line waits for a flame that is lit.
+    flameRelit: before.dormant > 0 && getFlameLevel(after.current) >= 1 ? after.current : null,
+    weekKept:
+      before.weekCount !== null &&
+      weekCountAfter !== null &&
+      before.quota > 0 &&
+      before.weekCount < before.quota &&
+      weekCountAfter >= before.quota,
+  };
 }
 
 async function readBigFeastsShown() {
@@ -1520,6 +1641,7 @@ export const useSessionStore = create<SessionState>()(
     gps: true,
     savedSessionId: null,
     crestSeenBefore: null,
+    streakSeenBefore: null,
     savedResult: null,
     triumphBonusPaid: false,
     stopReason: null,
@@ -1591,6 +1713,7 @@ export const useSessionStore = create<SessionState>()(
         gps: options?.gps ?? true,
         savedSessionId: null,
         crestSeenBefore: null,
+        streakSeenBefore: null,
         savedResult: null,
         triumphBonusPaid: false,
         stopReason: null,
@@ -1801,6 +1924,7 @@ export const useSessionStore = create<SessionState>()(
         goal: null,
         savedSessionId: null,
         crestSeenBefore: null,
+        streakSeenBefore: null,
         savedResult: null,
         triumphBonusPaid: false,
         stopReason: null,
@@ -2333,6 +2457,8 @@ export const useSessionStore = create<SessionState>()(
       // the row is written, so the diff and the XP "before" lose what pass one wrote); fix them
       // the way crestSeenBefore is, if a retried save is ever seen with a wrong growth card.
       const crestBefore = await crestSeenOnFirstPass();
+      // Same rule for the flame: before the row is written and the streak recounted, kept on retry.
+      const flameBefore = await streakSeenOnFirstPass();
 
       // Calculate level before saving (current state)
       const oldTotalXp = await getTotalXp();
@@ -2421,7 +2547,7 @@ export const useSessionStore = create<SessionState>()(
       );
 
       // Update streak cache
-      await updateStreakAfterSession();
+      const streakAfter = await updateStreakAfterSession();
 
       // The widgets read straight from the DB, but only on an OS-driven tick or a poke —
       // a finished session is one of the moments their numbers can move.
@@ -2519,6 +2645,7 @@ export const useSessionStore = create<SessionState>()(
         heroXp: { before: oldTotalXp, after: newTotalXp },
         tierUp,
         villageGrowth,
+        ...flameFacts(flameBefore, streakAfter, await weekCountAfter(flameBefore)),
         crestEvents: diffCrest(crestBefore, crestAfter),
         crestReveal: crestReveal(crestAfter, shown),
         crestLegendary: legendaryNews(crestAfter, shown),

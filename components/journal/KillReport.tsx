@@ -1,7 +1,7 @@
 import { useRouter } from "expo-router";
 import { useTranslation } from "react-i18next";
 import { XStack, YStack } from "tamagui";
-import { Skull } from "@/components/icons";
+import { Swords } from "@/components/icons";
 import { formatShare } from "@/components/journal/journalFormat";
 import {
   NBar,
@@ -156,7 +156,7 @@ export function KillReport({
         sessionId={session.id}
       >
         <XStack items="center" gap={6}>
-          <Skull size={15} color="resourceGold" strokeWidth={2.5} />
+          <Swords size={15} color="resourceGold" strokeWidth={2.5} />
           <NKicker>{t("journal.felled_on", { date: felled })}</NKicker>
         </XStack>
         <NTitle fontSize={28} lineHeight="34px" mt={6}>

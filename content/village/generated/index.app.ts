@@ -32,7 +32,7 @@ export { staticOrder } from "./order";
 export { roadsAt } from "./roads";
 export { shadowsOf } from "./shadows";
 export { skirtsConfig } from "./skirts";
-export const imageFingerprint = "c1a8b5529393f674";
+export const imageFingerprint = "775cd9bf3c0a7df2";
 const actorSheets = {
   acolyte: {
     asleep: {
@@ -5491,8 +5491,1110 @@ const actorSheets = {
     },
   },
 } as const;
-const animalSheets = {} as const;
+const animalSheets = {
+  birds: {
+    anchor: [71, 106],
+    columns: 3,
+    day: {
+      h: 106,
+      src: require("../../../assets/images/village/iso/creatures/bird_bande.webp"),
+      w: 426,
+    },
+    fps: 8,
+    frame: [142, 106],
+    frames: 3,
+    night: {
+      h: 106,
+      src: require("../../../assets/images/village/iso/creatures/bird_bande.nuit.webp"),
+      w: 426,
+    },
+    rows: 1,
+  },
+  flock: {
+    anchor: [254, 214],
+    columns: 4,
+    day: {
+      h: 230,
+      src: require("../../../assets/images/village/iso/creatures/bird_flock.webp"),
+      w: 1840,
+    },
+    fps: 7,
+    frame: [460, 230],
+    frames: 4,
+    night: {
+      h: 230,
+      src: require("../../../assets/images/village/iso/creatures/bird_flock.nuit.webp"),
+      w: 1840,
+    },
+    rows: 1,
+  },
+  guardian_bear_adult: {
+    anchor: [165.975, 494.475],
+    columns: 14,
+    day: {
+      h: 537,
+      src: require("../../../assets/images/village/iso/creatures/guardian_bear_adult.webp"),
+      w: 5208,
+    },
+    fps: 6,
+    frame: [372, 537],
+    frames: 14,
+    night: {
+      h: 537,
+      src: require("../../../assets/images/village/iso/creatures/guardian_bear_adult.nuit.webp"),
+      w: 5208,
+    },
+    rows: 1,
+    scale: 1.3333333333333333,
+  },
+  guardian_bear_adult_early: {
+    anchor: [165.975, 494.475],
+    columns: 14,
+    day: {
+      h: 537,
+      src: require("../../../assets/images/village/iso/creatures/guardian_bear_adult.webp"),
+      w: 5208,
+    },
+    fps: 6,
+    frame: [372, 537],
+    frames: 14,
+    night: {
+      h: 537,
+      src: require("../../../assets/images/village/iso/creatures/guardian_bear_adult.nuit.webp"),
+      w: 5208,
+    },
+    rows: 1,
+    scale: 1.3333333333333333,
+  },
+  guardian_bear_legendary: {
+    anchor: [288.3, 789.675],
+    columns: 14,
+    day: {
+      h: 858,
+      src: require("../../../assets/images/village/iso/creatures/guardian_bear_legendary.webp"),
+      w: 9030,
+    },
+    fps: 6,
+    frame: [645, 858],
+    frames: 14,
+    night: {
+      h: 858,
+      src: require("../../../assets/images/village/iso/creatures/guardian_bear_legendary.nuit.webp"),
+      w: 9030,
+    },
+    rows: 1,
+    scale: 1.3333333333333333,
+  },
+  guardian_bear_legendary_early: {
+    anchor: [288.3, 789.675],
+    columns: 14,
+    day: {
+      h: 858,
+      src: require("../../../assets/images/village/iso/creatures/guardian_bear_legendary.webp"),
+      w: 9030,
+    },
+    fps: 6,
+    frame: [645, 858],
+    frames: 14,
+    night: {
+      h: 858,
+      src: require("../../../assets/images/village/iso/creatures/guardian_bear_legendary.nuit.webp"),
+      w: 9030,
+    },
+    rows: 1,
+    scale: 1.3333333333333333,
+  },
+  guardian_bear_venerable: {
+    anchor: [219.3, 618.45],
+    columns: 12,
+    day: {
+      h: 672,
+      src: require("../../../assets/images/village/iso/creatures/guardian_bear_venerable.webp"),
+      w: 5868,
+    },
+    fps: 6,
+    frame: [489, 672],
+    frames: 12,
+    night: {
+      h: 672,
+      src: require("../../../assets/images/village/iso/creatures/guardian_bear_venerable.nuit.webp"),
+      w: 5868,
+    },
+    rows: 1,
+    scale: 1.3333333333333333,
+  },
+  guardian_bear_venerable_early: {
+    anchor: [219.3, 618.45],
+    columns: 12,
+    day: {
+      h: 672,
+      src: require("../../../assets/images/village/iso/creatures/guardian_bear_venerable.webp"),
+      w: 5868,
+    },
+    fps: 6,
+    frame: [489, 672],
+    frames: 12,
+    night: {
+      h: 672,
+      src: require("../../../assets/images/village/iso/creatures/guardian_bear_venerable.nuit.webp"),
+      w: 5868,
+    },
+    rows: 1,
+    scale: 1.3333333333333333,
+  },
+  guardian_bear_young: {
+    anchor: [122.1, 413.85],
+    columns: 12,
+    day: {
+      h: 447,
+      src: require("../../../assets/images/village/iso/creatures/guardian_bear_young.webp"),
+      w: 3384,
+    },
+    fps: 6,
+    frame: [282, 447],
+    frames: 12,
+    night: {
+      h: 447,
+      src: require("../../../assets/images/village/iso/creatures/guardian_bear_young.nuit.webp"),
+      w: 3384,
+    },
+    rows: 1,
+    scale: 1.3333333333333333,
+  },
+  guardian_bear_young_early: {
+    anchor: [122.1, 413.85],
+    columns: 12,
+    day: {
+      h: 447,
+      src: require("../../../assets/images/village/iso/creatures/guardian_bear_young.webp"),
+      w: 3384,
+    },
+    fps: 6,
+    frame: [282, 447],
+    frames: 12,
+    night: {
+      h: 447,
+      src: require("../../../assets/images/village/iso/creatures/guardian_bear_young.nuit.webp"),
+      w: 3384,
+    },
+    rows: 1,
+    scale: 1.3333333333333333,
+  },
+  guardian_boar_adult: {
+    anchor: [170.325, 270.525],
+    columns: 12,
+    day: {
+      h: 312,
+      src: require("../../../assets/images/village/iso/creatures/guardian_boar_adult.webp"),
+      w: 4428,
+    },
+    fps: 6,
+    frame: [369, 312],
+    frames: 12,
+    night: {
+      h: 312,
+      src: require("../../../assets/images/village/iso/creatures/guardian_boar_adult.nuit.webp"),
+      w: 4428,
+    },
+    rows: 1,
+    scale: 1.3333333333333333,
+  },
+  guardian_boar_adult_early: {
+    anchor: [170.325, 270.525],
+    columns: 12,
+    day: {
+      h: 312,
+      src: require("../../../assets/images/village/iso/creatures/guardian_boar_adult.webp"),
+      w: 4428,
+    },
+    fps: 6,
+    frame: [369, 312],
+    frames: 12,
+    night: {
+      h: 312,
+      src: require("../../../assets/images/village/iso/creatures/guardian_boar_adult.nuit.webp"),
+      w: 4428,
+    },
+    rows: 1,
+    scale: 1.3333333333333333,
+  },
+  guardian_boar_legendary: {
+    anchor: [267.75, 433.35],
+    columns: 12,
+    day: {
+      h: 492,
+      src: require("../../../assets/images/village/iso/creatures/guardian_boar_legendary.webp"),
+      w: 6912,
+    },
+    fps: 6,
+    frame: [576, 492],
+    frames: 12,
+    night: {
+      h: 492,
+      src: require("../../../assets/images/village/iso/creatures/guardian_boar_legendary.nuit.webp"),
+      w: 6912,
+    },
+    rows: 1,
+    scale: 1.3333333333333333,
+  },
+  guardian_boar_legendary_early: {
+    anchor: [267.75, 433.35],
+    columns: 12,
+    day: {
+      h: 492,
+      src: require("../../../assets/images/village/iso/creatures/guardian_boar_legendary.webp"),
+      w: 6912,
+    },
+    fps: 6,
+    frame: [576, 492],
+    frames: 12,
+    night: {
+      h: 492,
+      src: require("../../../assets/images/village/iso/creatures/guardian_boar_legendary.nuit.webp"),
+      w: 6912,
+    },
+    rows: 1,
+    scale: 1.3333333333333333,
+  },
+  guardian_boar_venerable: {
+    anchor: [229.2, 386.1],
+    columns: 12,
+    day: {
+      h: 447,
+      src: require("../../../assets/images/village/iso/creatures/guardian_boar_venerable.webp"),
+      w: 5940,
+    },
+    fps: 6,
+    frame: [495, 447],
+    frames: 12,
+    night: {
+      h: 447,
+      src: require("../../../assets/images/village/iso/creatures/guardian_boar_venerable.nuit.webp"),
+      w: 5940,
+    },
+    rows: 1,
+    scale: 1.3333333333333333,
+  },
+  guardian_boar_venerable_early: {
+    anchor: [229.2, 386.1],
+    columns: 12,
+    day: {
+      h: 447,
+      src: require("../../../assets/images/village/iso/creatures/guardian_boar_venerable.webp"),
+      w: 5940,
+    },
+    fps: 6,
+    frame: [495, 447],
+    frames: 12,
+    night: {
+      h: 447,
+      src: require("../../../assets/images/village/iso/creatures/guardian_boar_venerable.nuit.webp"),
+      w: 5940,
+    },
+    rows: 1,
+    scale: 1.3333333333333333,
+  },
+  guardian_boar_young: {
+    anchor: [144.225, 197.925],
+    columns: 12,
+    day: {
+      h: 231,
+      src: require("../../../assets/images/village/iso/creatures/guardian_boar_young.webp"),
+      w: 3816,
+    },
+    fps: 6,
+    frame: [318, 231],
+    frames: 12,
+    night: {
+      h: 231,
+      src: require("../../../assets/images/village/iso/creatures/guardian_boar_young.nuit.webp"),
+      w: 3816,
+    },
+    rows: 1,
+    scale: 1.3333333333333333,
+  },
+  guardian_boar_young_early: {
+    anchor: [144.225, 197.925],
+    columns: 12,
+    day: {
+      h: 231,
+      src: require("../../../assets/images/village/iso/creatures/guardian_boar_young.webp"),
+      w: 3816,
+    },
+    fps: 6,
+    frame: [318, 231],
+    frames: 12,
+    night: {
+      h: 231,
+      src: require("../../../assets/images/village/iso/creatures/guardian_boar_young.nuit.webp"),
+      w: 3816,
+    },
+    rows: 1,
+    scale: 1.3333333333333333,
+  },
+  guardian_ermine_adult: {
+    anchor: [144.75, 403.65],
+    columns: 12,
+    day: {
+      h: 438,
+      src: require("../../../assets/images/village/iso/creatures/guardian_ermine_adult.webp"),
+      w: 3780,
+    },
+    fps: 6,
+    frame: [315, 438],
+    frames: 12,
+    night: {
+      h: 438,
+      src: require("../../../assets/images/village/iso/creatures/guardian_ermine_adult.nuit.webp"),
+      w: 3780,
+    },
+    rows: 1,
+    scale: 1.3333333333333333,
+  },
+  guardian_ermine_adult_ground: {
+    anchor: [144.75, 403.65],
+    columns: 12,
+    day: {
+      h: 438,
+      src: require("../../../assets/images/village/iso/creatures/guardian_ermine_adult.webp"),
+      w: 3780,
+    },
+    fps: 6,
+    frame: [315, 438],
+    frames: 12,
+    night: {
+      h: 438,
+      src: require("../../../assets/images/village/iso/creatures/guardian_ermine_adult.nuit.webp"),
+      w: 3780,
+    },
+    rows: 1,
+    scale: 1.3333333333333333,
+  },
+  guardian_ermine_legendary: {
+    anchor: [317.175, 751.95],
+    columns: 12,
+    day: {
+      h: 828,
+      src: require("../../../assets/images/village/iso/creatures/guardian_ermine_legendary.webp"),
+      w: 8100,
+    },
+    fps: 6,
+    frame: [675, 828],
+    frames: 12,
+    night: {
+      h: 828,
+      src: require("../../../assets/images/village/iso/creatures/guardian_ermine_legendary.nuit.webp"),
+      w: 8100,
+    },
+    rows: 1,
+    scale: 1.3333333333333333,
+  },
+  guardian_ermine_legendary_ground: {
+    anchor: [317.175, 751.95],
+    columns: 12,
+    day: {
+      h: 828,
+      src: require("../../../assets/images/village/iso/creatures/guardian_ermine_legendary.webp"),
+      w: 8100,
+    },
+    fps: 6,
+    frame: [675, 828],
+    frames: 12,
+    night: {
+      h: 828,
+      src: require("../../../assets/images/village/iso/creatures/guardian_ermine_legendary.nuit.webp"),
+      w: 8100,
+    },
+    rows: 1,
+    scale: 1.3333333333333333,
+  },
+  guardian_ermine_venerable: {
+    anchor: [190.725, 598.575],
+    columns: 12,
+    day: {
+      h: 645,
+      src: require("../../../assets/images/village/iso/creatures/guardian_ermine_venerable.webp"),
+      w: 4932,
+    },
+    fps: 6,
+    frame: [411, 645],
+    frames: 12,
+    night: {
+      h: 645,
+      src: require("../../../assets/images/village/iso/creatures/guardian_ermine_venerable.nuit.webp"),
+      w: 4932,
+    },
+    rows: 1,
+    scale: 1.3333333333333333,
+  },
+  guardian_ermine_venerable_ground: {
+    anchor: [190.725, 598.575],
+    columns: 12,
+    day: {
+      h: 645,
+      src: require("../../../assets/images/village/iso/creatures/guardian_ermine_venerable.webp"),
+      w: 4932,
+    },
+    fps: 6,
+    frame: [411, 645],
+    frames: 12,
+    night: {
+      h: 645,
+      src: require("../../../assets/images/village/iso/creatures/guardian_ermine_venerable.nuit.webp"),
+      w: 4932,
+    },
+    rows: 1,
+    scale: 1.3333333333333333,
+  },
+  guardian_ermine_young: {
+    anchor: [130.95, 357.225],
+    columns: 12,
+    day: {
+      h: 390,
+      src: require("../../../assets/images/village/iso/creatures/guardian_ermine_young.webp"),
+      w: 3420,
+    },
+    fps: 6,
+    frame: [285, 390],
+    frames: 12,
+    night: {
+      h: 390,
+      src: require("../../../assets/images/village/iso/creatures/guardian_ermine_young.nuit.webp"),
+      w: 3420,
+    },
+    rows: 1,
+    scale: 1.3333333333333333,
+  },
+  guardian_ermine_young_ground: {
+    anchor: [130.95, 357.225],
+    columns: 12,
+    day: {
+      h: 390,
+      src: require("../../../assets/images/village/iso/creatures/guardian_ermine_young.webp"),
+      w: 3420,
+    },
+    fps: 6,
+    frame: [285, 390],
+    frames: 12,
+    night: {
+      h: 390,
+      src: require("../../../assets/images/village/iso/creatures/guardian_ermine_young.nuit.webp"),
+      w: 3420,
+    },
+    rows: 1,
+    scale: 1.3333333333333333,
+  },
+  guardian_eyes: {
+    anchor: [207.75, 273.375],
+    columns: 3,
+    day: {
+      h: 330,
+      src: require("../../../assets/images/village/iso/creatures/guardian_eyes.webp"),
+      w: 1251,
+    },
+    fps: 6,
+    frame: [417, 330],
+    frames: 3,
+    night: {
+      h: 330,
+      src: require("../../../assets/images/village/iso/creatures/guardian_eyes.nuit.webp"),
+      w: 1251,
+    },
+    rows: 1,
+    scale: 1.3333333333333333,
+  },
+  guardian_horse_adult: {
+    anchor: [181.95, 438.975],
+    columns: 12,
+    day: {
+      h: 486,
+      src: require("../../../assets/images/village/iso/creatures/guardian_horse_adult.webp"),
+      w: 4860,
+    },
+    fps: 6,
+    frame: [405, 486],
+    frames: 12,
+    night: {
+      h: 486,
+      src: require("../../../assets/images/village/iso/creatures/guardian_horse_adult.nuit.webp"),
+      w: 4860,
+    },
+    rows: 1,
+    scale: 1.3333333333333333,
+  },
+  guardian_horse_adult_early: {
+    anchor: [181.95, 438.975],
+    columns: 12,
+    day: {
+      h: 486,
+      src: require("../../../assets/images/village/iso/creatures/guardian_horse_adult.webp"),
+      w: 4860,
+    },
+    fps: 6,
+    frame: [405, 486],
+    frames: 12,
+    night: {
+      h: 486,
+      src: require("../../../assets/images/village/iso/creatures/guardian_horse_adult.nuit.webp"),
+      w: 4860,
+    },
+    rows: 1,
+    scale: 1.3333333333333333,
+  },
+  guardian_horse_legendary: {
+    anchor: [305.025, 628.875],
+    columns: 12,
+    day: {
+      h: 702,
+      src: require("../../../assets/images/village/iso/creatures/guardian_horse_legendary.webp"),
+      w: 8172,
+    },
+    fps: 6,
+    frame: [681, 702],
+    frames: 12,
+    night: {
+      h: 702,
+      src: require("../../../assets/images/village/iso/creatures/guardian_horse_legendary.nuit.webp"),
+      w: 8172,
+    },
+    rows: 1,
+    scale: 1.3333333333333333,
+  },
+  guardian_horse_legendary_early: {
+    anchor: [305.025, 628.875],
+    columns: 12,
+    day: {
+      h: 702,
+      src: require("../../../assets/images/village/iso/creatures/guardian_horse_legendary.webp"),
+      w: 8172,
+    },
+    fps: 6,
+    frame: [681, 702],
+    frames: 12,
+    night: {
+      h: 702,
+      src: require("../../../assets/images/village/iso/creatures/guardian_horse_legendary.nuit.webp"),
+      w: 8172,
+    },
+    rows: 1,
+    scale: 1.3333333333333333,
+  },
+  guardian_horse_venerable: {
+    anchor: [223.05, 515.7],
+    columns: 12,
+    day: {
+      h: 573,
+      src: require("../../../assets/images/village/iso/creatures/guardian_horse_venerable.webp"),
+      w: 6012,
+    },
+    fps: 6,
+    frame: [501, 573],
+    frames: 12,
+    night: {
+      h: 573,
+      src: require("../../../assets/images/village/iso/creatures/guardian_horse_venerable.nuit.webp"),
+      w: 6012,
+    },
+    rows: 1,
+    scale: 1.3333333333333333,
+  },
+  guardian_horse_venerable_early: {
+    anchor: [223.05, 515.7],
+    columns: 12,
+    day: {
+      h: 573,
+      src: require("../../../assets/images/village/iso/creatures/guardian_horse_venerable.webp"),
+      w: 6012,
+    },
+    fps: 6,
+    frame: [501, 573],
+    frames: 12,
+    night: {
+      h: 573,
+      src: require("../../../assets/images/village/iso/creatures/guardian_horse_venerable.nuit.webp"),
+      w: 6012,
+    },
+    rows: 1,
+    scale: 1.3333333333333333,
+  },
+  guardian_horse_young: {
+    anchor: [143.475, 393.6],
+    columns: 12,
+    day: {
+      h: 435,
+      src: require("../../../assets/images/village/iso/creatures/guardian_horse_young.webp"),
+      w: 4068,
+    },
+    fps: 6,
+    frame: [339, 435],
+    frames: 12,
+    night: {
+      h: 435,
+      src: require("../../../assets/images/village/iso/creatures/guardian_horse_young.nuit.webp"),
+      w: 4068,
+    },
+    rows: 1,
+    scale: 1.3333333333333333,
+  },
+  guardian_horse_young_early: {
+    anchor: [143.475, 393.6],
+    columns: 12,
+    day: {
+      h: 435,
+      src: require("../../../assets/images/village/iso/creatures/guardian_horse_young.webp"),
+      w: 4068,
+    },
+    fps: 6,
+    frame: [339, 435],
+    frames: 12,
+    night: {
+      h: 435,
+      src: require("../../../assets/images/village/iso/creatures/guardian_horse_young.nuit.webp"),
+      w: 4068,
+    },
+    rows: 1,
+    scale: 1.3333333333333333,
+  },
+  guardian_salmon_adult: {
+    anchor: [276, 367.95],
+    columns: 7,
+    day: {
+      h: 588,
+      src: require("../../../assets/images/village/iso/creatures/guardian_salmon_adult.webp"),
+      w: 4326,
+    },
+    fps: 6,
+    frame: [618, 588],
+    frames: 7,
+    night: {
+      h: 588,
+      src: require("../../../assets/images/village/iso/creatures/guardian_salmon_adult.nuit.webp"),
+      w: 4326,
+    },
+    rows: 1,
+    scale: 1.3333333333333333,
+  },
+  guardian_salmon_adult_early: {
+    anchor: [276, 367.95],
+    columns: 7,
+    day: {
+      h: 588,
+      src: require("../../../assets/images/village/iso/creatures/guardian_salmon_adult.webp"),
+      w: 4326,
+    },
+    fps: 6,
+    frame: [618, 588],
+    frames: 7,
+    night: {
+      h: 588,
+      src: require("../../../assets/images/village/iso/creatures/guardian_salmon_adult.nuit.webp"),
+      w: 4326,
+    },
+    rows: 1,
+    scale: 1.3333333333333333,
+  },
+  guardian_salmon_legendary: {
+    anchor: [334.8, 529.125],
+    columns: 7,
+    day: {
+      h: 783,
+      src: require("../../../assets/images/village/iso/creatures/guardian_salmon_legendary.webp"),
+      w: 5208,
+    },
+    fps: 6,
+    frame: [744, 783],
+    frames: 7,
+    night: {
+      h: 783,
+      src: require("../../../assets/images/village/iso/creatures/guardian_salmon_legendary.nuit.webp"),
+      w: 5208,
+    },
+    rows: 1,
+    scale: 1.3333333333333333,
+  },
+  guardian_salmon_legendary_early: {
+    anchor: [334.8, 529.125],
+    columns: 7,
+    day: {
+      h: 783,
+      src: require("../../../assets/images/village/iso/creatures/guardian_salmon_legendary.webp"),
+      w: 5208,
+    },
+    fps: 6,
+    frame: [744, 783],
+    frames: 7,
+    night: {
+      h: 783,
+      src: require("../../../assets/images/village/iso/creatures/guardian_salmon_legendary.nuit.webp"),
+      w: 5208,
+    },
+    rows: 1,
+    scale: 1.3333333333333333,
+  },
+  guardian_salmon_venerable: {
+    anchor: [300, 391.725],
+    columns: 7,
+    day: {
+      h: 585,
+      src: require("../../../assets/images/village/iso/creatures/guardian_salmon_venerable.webp"),
+      w: 4683,
+    },
+    fps: 6,
+    frame: [669, 585],
+    frames: 7,
+    night: {
+      h: 585,
+      src: require("../../../assets/images/village/iso/creatures/guardian_salmon_venerable.nuit.webp"),
+      w: 4683,
+    },
+    rows: 1,
+    scale: 1.3333333333333333,
+  },
+  guardian_salmon_venerable_early: {
+    anchor: [300, 391.725],
+    columns: 7,
+    day: {
+      h: 585,
+      src: require("../../../assets/images/village/iso/creatures/guardian_salmon_venerable.webp"),
+      w: 4683,
+    },
+    fps: 6,
+    frame: [669, 585],
+    frames: 7,
+    night: {
+      h: 585,
+      src: require("../../../assets/images/village/iso/creatures/guardian_salmon_venerable.nuit.webp"),
+      w: 4683,
+    },
+    rows: 1,
+    scale: 1.3333333333333333,
+  },
+  guardian_salmon_young: {
+    anchor: [239.925, 349.95],
+    columns: 7,
+    day: {
+      h: 519,
+      src: require("../../../assets/images/village/iso/creatures/guardian_salmon_young.webp"),
+      w: 3759,
+    },
+    fps: 6,
+    frame: [537, 519],
+    frames: 7,
+    night: {
+      h: 519,
+      src: require("../../../assets/images/village/iso/creatures/guardian_salmon_young.nuit.webp"),
+      w: 3759,
+    },
+    rows: 1,
+    scale: 1.3333333333333333,
+  },
+  guardian_salmon_young_early: {
+    anchor: [239.925, 349.95],
+    columns: 7,
+    day: {
+      h: 519,
+      src: require("../../../assets/images/village/iso/creatures/guardian_salmon_young.webp"),
+      w: 3759,
+    },
+    fps: 6,
+    frame: [537, 519],
+    frames: 7,
+    night: {
+      h: 519,
+      src: require("../../../assets/images/village/iso/creatures/guardian_salmon_young.nuit.webp"),
+      w: 3759,
+    },
+    rows: 1,
+    scale: 1.3333333333333333,
+  },
+  guardian_stag_adult: {
+    anchor: [192.15, 456.15],
+    columns: 11,
+    day: {
+      h: 513,
+      src: require("../../../assets/images/village/iso/creatures/guardian_stag_adult.webp"),
+      w: 5676,
+    },
+    fps: 6,
+    frame: [516, 513],
+    frames: 11,
+    night: {
+      h: 513,
+      src: require("../../../assets/images/village/iso/creatures/guardian_stag_adult.nuit.webp"),
+      w: 5676,
+    },
+    rows: 1,
+    scale: 1.3333333333333333,
+  },
+  guardian_stag_adult_early: {
+    anchor: [192.15, 456.15],
+    columns: 11,
+    day: {
+      h: 513,
+      src: require("../../../assets/images/village/iso/creatures/guardian_stag_adult.webp"),
+      w: 5676,
+    },
+    fps: 6,
+    frame: [516, 513],
+    frames: 11,
+    night: {
+      h: 513,
+      src: require("../../../assets/images/village/iso/creatures/guardian_stag_adult.nuit.webp"),
+      w: 5676,
+    },
+    rows: 1,
+    scale: 1.3333333333333333,
+  },
+  guardian_stag_legendary: {
+    anchor: [321.3, 800.4],
+    columns: 11,
+    day: {
+      h: 897,
+      src: require("../../../assets/images/village/iso/creatures/guardian_stag_legendary.webp"),
+      w: 9999,
+    },
+    fps: 6,
+    frame: [909, 897],
+    frames: 11,
+    night: {
+      h: 897,
+      src: require("../../../assets/images/village/iso/creatures/guardian_stag_legendary.nuit.webp"),
+      w: 9999,
+    },
+    rows: 1,
+    scale: 1.3333333333333333,
+  },
+  guardian_stag_legendary_early: {
+    anchor: [321.3, 800.4],
+    columns: 11,
+    day: {
+      h: 897,
+      src: require("../../../assets/images/village/iso/creatures/guardian_stag_legendary.webp"),
+      w: 9999,
+    },
+    fps: 6,
+    frame: [909, 897],
+    frames: 11,
+    night: {
+      h: 897,
+      src: require("../../../assets/images/village/iso/creatures/guardian_stag_legendary.nuit.webp"),
+      w: 9999,
+    },
+    rows: 1,
+    scale: 1.3333333333333333,
+  },
+  guardian_stag_venerable: {
+    anchor: [227.175, 575.55],
+    columns: 11,
+    day: {
+      h: 645,
+      src: require("../../../assets/images/village/iso/creatures/guardian_stag_venerable.webp"),
+      w: 6798,
+    },
+    fps: 6,
+    frame: [618, 645],
+    frames: 11,
+    night: {
+      h: 645,
+      src: require("../../../assets/images/village/iso/creatures/guardian_stag_venerable.nuit.webp"),
+      w: 6798,
+    },
+    rows: 1,
+    scale: 1.3333333333333333,
+  },
+  guardian_stag_venerable_early: {
+    anchor: [227.175, 575.55],
+    columns: 11,
+    day: {
+      h: 645,
+      src: require("../../../assets/images/village/iso/creatures/guardian_stag_venerable.webp"),
+      w: 6798,
+    },
+    fps: 6,
+    frame: [618, 645],
+    frames: 11,
+    night: {
+      h: 645,
+      src: require("../../../assets/images/village/iso/creatures/guardian_stag_venerable.nuit.webp"),
+      w: 6798,
+    },
+    rows: 1,
+    scale: 1.3333333333333333,
+  },
+  guardian_stag_young: {
+    anchor: [182.55, 380.925],
+    columns: 11,
+    day: {
+      h: 432,
+      src: require("../../../assets/images/village/iso/creatures/guardian_stag_young.webp"),
+      w: 5577,
+    },
+    fps: 6,
+    frame: [507, 432],
+    frames: 11,
+    night: {
+      h: 432,
+      src: require("../../../assets/images/village/iso/creatures/guardian_stag_young.nuit.webp"),
+      w: 5577,
+    },
+    rows: 1,
+    scale: 1.3333333333333333,
+  },
+  guardian_stag_young_early: {
+    anchor: [182.55, 380.925],
+    columns: 11,
+    day: {
+      h: 432,
+      src: require("../../../assets/images/village/iso/creatures/guardian_stag_young.webp"),
+      w: 5577,
+    },
+    fps: 6,
+    frame: [507, 432],
+    frames: 11,
+    night: {
+      h: 432,
+      src: require("../../../assets/images/village/iso/creatures/guardian_stag_young.nuit.webp"),
+      w: 5577,
+    },
+    rows: 1,
+    scale: 1.3333333333333333,
+  },
+} as const;
 const buildingParts = {
+  archery_range: {
+    "elements/gag_10": {
+      day: { h: 112, src: require("../buildings/archery_range/elements/gag_10.jour.webp"), w: 150 },
+      night: {
+        h: 112,
+        src: require("../buildings/archery_range/elements/gag_10.nuit.webp"),
+        w: 150,
+      },
+    },
+    "elements/gag_2": {
+      day: { h: 116, src: require("../buildings/archery_range/elements/gag_2.jour.webp"), w: 150 },
+      night: {
+        h: 116,
+        src: require("../buildings/archery_range/elements/gag_2.nuit.webp"),
+        w: 150,
+      },
+    },
+    "elements/gag_4": {
+      day: { h: 145, src: require("../buildings/archery_range/elements/gag_4.jour.webp"), w: 150 },
+      night: {
+        h: 145,
+        src: require("../buildings/archery_range/elements/gag_4.nuit.webp"),
+        w: 150,
+      },
+    },
+    "elements/gag_6": {
+      day: { h: 150, src: require("../buildings/archery_range/elements/gag_6.jour.webp"), w: 148 },
+      night: {
+        h: 150,
+        src: require("../buildings/archery_range/elements/gag_6.nuit.webp"),
+        w: 148,
+      },
+    },
+    "elements/gag_8": {
+      day: { h: 144, src: require("../buildings/archery_range/elements/gag_8.jour.webp"), w: 150 },
+      night: {
+        h: 144,
+        src: require("../buildings/archery_range/elements/gag_8.nuit.webp"),
+        w: 150,
+      },
+    },
+    "elements/teaser_r2_second_target": {
+      day: {
+        h: 169,
+        src: require("../buildings/archery_range/elements/teaser_r2_second_target.jour.webp"),
+        w: 170,
+      },
+      night: {
+        h: 169,
+        src: require("../buildings/archery_range/elements/teaser_r2_second_target.nuit.webp"),
+        w: 170,
+      },
+    },
+    "elements/teaser_r4_roof_and_fence": {
+      day: {
+        h: 115,
+        src: require("../buildings/archery_range/elements/teaser_r4_roof_and_fence.jour.webp"),
+        w: 170,
+      },
+      night: {
+        h: 115,
+        src: require("../buildings/archery_range/elements/teaser_r4_roof_and_fence.nuit.webp"),
+        w: 170,
+      },
+    },
+    "elements/teaser_r6_gallery_corner": {
+      day: {
+        h: 170,
+        src: require("../buildings/archery_range/elements/teaser_r6_gallery_corner.jour.webp"),
+        w: 84,
+      },
+      night: {
+        h: 170,
+        src: require("../buildings/archery_range/elements/teaser_r6_gallery_corner.nuit.webp"),
+        w: 84,
+      },
+    },
+    "elements/teaser_r8_giant_ring": {
+      day: {
+        h: 103,
+        src: require("../buildings/archery_range/elements/teaser_r8_giant_ring.jour.webp"),
+        w: 170,
+      },
+      night: {
+        h: 103,
+        src: require("../buildings/archery_range/elements/teaser_r8_giant_ring.nuit.webp"),
+        w: 170,
+      },
+    },
+  },
+  armory: {
+    "elements/gag_1": {
+      day: { h: 150, src: require("../buildings/armory/elements/gag_1.jour.webp"), w: 81 },
+      night: { h: 150, src: require("../buildings/armory/elements/gag_1.nuit.webp"), w: 81 },
+    },
+    "elements/gag_10": {
+      day: { h: 150, src: require("../buildings/armory/elements/gag_10.jour.webp"), w: 131 },
+      night: { h: 150, src: require("../buildings/armory/elements/gag_10.nuit.webp"), w: 131 },
+    },
+    "elements/gag_2": {
+      day: { h: 98, src: require("../buildings/armory/elements/gag_2.jour.webp"), w: 150 },
+      night: { h: 98, src: require("../buildings/armory/elements/gag_2.nuit.webp"), w: 150 },
+    },
+    "elements/gag_3": {
+      day: { h: 95, src: require("../buildings/armory/elements/gag_3.jour.webp"), w: 150 },
+      night: { h: 95, src: require("../buildings/armory/elements/gag_3.nuit.webp"), w: 150 },
+    },
+    "elements/gag_7": {
+      day: { h: 150, src: require("../buildings/armory/elements/gag_7.jour.webp"), w: 109 },
+      night: { h: 150, src: require("../buildings/armory/elements/gag_7.nuit.webp"), w: 109 },
+    },
+  },
+  barn: {
+    "elements/gag_1": {
+      day: { h: 115, src: require("../buildings/barn/elements/gag_1.jour.webp"), w: 150 },
+      night: { h: 115, src: require("../buildings/barn/elements/gag_1.nuit.webp"), w: 150 },
+    },
+    "elements/gag_10": {
+      day: { h: 150, src: require("../buildings/barn/elements/gag_10.jour.webp"), w: 108 },
+      night: { h: 150, src: require("../buildings/barn/elements/gag_10.nuit.webp"), w: 108 },
+    },
+    "elements/gag_2": {
+      day: { h: 150, src: require("../buildings/barn/elements/gag_2.jour.webp"), w: 143 },
+      night: { h: 150, src: require("../buildings/barn/elements/gag_2.nuit.webp"), w: 143 },
+    },
+    "elements/gag_3": {
+      day: { h: 115, src: require("../buildings/barn/elements/gag_3.jour.webp"), w: 150 },
+      night: { h: 115, src: require("../buildings/barn/elements/gag_3.nuit.webp"), w: 150 },
+    },
+    "elements/gag_7": {
+      day: { h: 138, src: require("../buildings/barn/elements/gag_7.jour.webp"), w: 150 },
+      night: { h: 138, src: require("../buildings/barn/elements/gag_7.nuit.webp"), w: 150 },
+    },
+  },
   campfire: {
     "elements/gag_10": {
       day: { h: 81, src: require("../buildings/campfire/elements/gag_10.jour.webp"), w: 150 },
@@ -5531,9 +6633,996 @@ const buildingParts = {
       night: { h: 170, src: require("../buildings/campfire/elements/teaser_r8.nuit.webp"), w: 96 },
     },
   },
+  castle_wall: {
+    "elements/gag_1": {
+      day: { h: 150, src: require("../buildings/castle_wall/elements/gag_1.jour.webp"), w: 76 },
+      night: { h: 150, src: require("../buildings/castle_wall/elements/gag_1.nuit.webp"), w: 76 },
+    },
+    "elements/gag_10": {
+      day: { h: 150, src: require("../buildings/castle_wall/elements/gag_10.jour.webp"), w: 103 },
+      night: { h: 150, src: require("../buildings/castle_wall/elements/gag_10.nuit.webp"), w: 103 },
+    },
+    "elements/gag_2": {
+      day: { h: 150, src: require("../buildings/castle_wall/elements/gag_2.jour.webp"), w: 117 },
+      night: { h: 150, src: require("../buildings/castle_wall/elements/gag_2.nuit.webp"), w: 117 },
+    },
+    "elements/gag_3": {
+      day: { h: 118, src: require("../buildings/castle_wall/elements/gag_3.jour.webp"), w: 150 },
+      night: { h: 118, src: require("../buildings/castle_wall/elements/gag_3.nuit.webp"), w: 150 },
+    },
+    "elements/gag_7": {
+      day: { h: 150, src: require("../buildings/castle_wall/elements/gag_7.jour.webp"), w: 110 },
+      night: { h: 150, src: require("../buildings/castle_wall/elements/gag_7.nuit.webp"), w: 110 },
+    },
+  },
+  champion_arena: {
+    "elements/gag_2": {
+      day: { h: 141, src: require("../buildings/champion_arena/elements/gag_2.jour.webp"), w: 150 },
+      night: {
+        h: 141,
+        src: require("../buildings/champion_arena/elements/gag_2.nuit.webp"),
+        w: 150,
+      },
+    },
+    "elements/gag_3": {
+      day: { h: 150, src: require("../buildings/champion_arena/elements/gag_3.jour.webp"), w: 150 },
+      night: {
+        h: 150,
+        src: require("../buildings/champion_arena/elements/gag_3.nuit.webp"),
+        w: 150,
+      },
+    },
+    "elements/gag_4": {
+      day: { h: 114, src: require("../buildings/champion_arena/elements/gag_4.jour.webp"), w: 150 },
+      night: {
+        h: 114,
+        src: require("../buildings/champion_arena/elements/gag_4.nuit.webp"),
+        w: 150,
+      },
+    },
+    "elements/gag_5": {
+      day: { h: 150, src: require("../buildings/champion_arena/elements/gag_5.jour.webp"), w: 123 },
+      night: {
+        h: 150,
+        src: require("../buildings/champion_arena/elements/gag_5.nuit.webp"),
+        w: 123,
+      },
+    },
+    "elements/teaser_r2_post_stack": {
+      day: {
+        h: 130,
+        src: require("../buildings/champion_arena/elements/teaser_r2_post_stack.jour.webp"),
+        w: 170,
+      },
+      night: {
+        h: 130,
+        src: require("../buildings/champion_arena/elements/teaser_r2_post_stack.nuit.webp"),
+        w: 170,
+      },
+    },
+  },
+  dragon_lair: {
+    "elements/gag_2": {
+      day: { h: 135, src: require("../buildings/dragon_lair/elements/gag_2.jour.webp"), w: 150 },
+      night: { h: 135, src: require("../buildings/dragon_lair/elements/gag_2.nuit.webp"), w: 150 },
+    },
+    "elements/gag_3": {
+      day: { h: 150, src: require("../buildings/dragon_lair/elements/gag_3.jour.webp"), w: 119 },
+      night: { h: 150, src: require("../buildings/dragon_lair/elements/gag_3.nuit.webp"), w: 119 },
+    },
+    "elements/gag_4": {
+      day: { h: 135, src: require("../buildings/dragon_lair/elements/gag_4.jour.webp"), w: 150 },
+      night: { h: 135, src: require("../buildings/dragon_lair/elements/gag_4.nuit.webp"), w: 150 },
+    },
+    "elements/gag_5": {
+      day: { h: 107, src: require("../buildings/dragon_lair/elements/gag_5.jour.webp"), w: 150 },
+      night: { h: 107, src: require("../buildings/dragon_lair/elements/gag_5.nuit.webp"), w: 150 },
+    },
+    "elements/teaser_r2_stone_frame": {
+      day: {
+        h: 112,
+        src: require("../buildings/dragon_lair/elements/teaser_r2_stone_frame.jour.webp"),
+        w: 170,
+      },
+      night: {
+        h: 112,
+        src: require("../buildings/dragon_lair/elements/teaser_r2_stone_frame.nuit.webp"),
+        w: 170,
+      },
+    },
+  },
+  druid_grove: {
+    "elements/gag_10": {
+      day: { h: 150, src: require("../buildings/druid_grove/elements/gag_10.jour.webp"), w: 121 },
+      night: { h: 150, src: require("../buildings/druid_grove/elements/gag_10.nuit.webp"), w: 121 },
+    },
+    "elements/gag_2": {
+      day: { h: 96, src: require("../buildings/druid_grove/elements/gag_2.jour.webp"), w: 150 },
+      night: { h: 96, src: require("../buildings/druid_grove/elements/gag_2.nuit.webp"), w: 150 },
+    },
+    "elements/gag_4": {
+      day: { h: 131, src: require("../buildings/druid_grove/elements/gag_4.jour.webp"), w: 150 },
+      night: { h: 131, src: require("../buildings/druid_grove/elements/gag_4.nuit.webp"), w: 150 },
+    },
+    "elements/gag_6": {
+      day: { h: 100, src: require("../buildings/druid_grove/elements/gag_6.jour.webp"), w: 150 },
+      night: { h: 100, src: require("../buildings/druid_grove/elements/gag_6.nuit.webp"), w: 150 },
+    },
+    "elements/gag_8": {
+      day: { h: 74, src: require("../buildings/druid_grove/elements/gag_8.jour.webp"), w: 150 },
+      night: { h: 74, src: require("../buildings/druid_grove/elements/gag_8.nuit.webp"), w: 150 },
+    },
+    "elements/teaser_r2": {
+      day: {
+        h: 129,
+        src: require("../buildings/druid_grove/elements/teaser_r2.jour.webp"),
+        w: 170,
+      },
+      night: {
+        h: 129,
+        src: require("../buildings/druid_grove/elements/teaser_r2.nuit.webp"),
+        w: 170,
+      },
+    },
+    "elements/teaser_r4": {
+      day: {
+        h: 110,
+        src: require("../buildings/druid_grove/elements/teaser_r4.jour.webp"),
+        w: 170,
+      },
+      night: {
+        h: 110,
+        src: require("../buildings/druid_grove/elements/teaser_r4.nuit.webp"),
+        w: 170,
+      },
+    },
+    "elements/teaser_r6": {
+      day: {
+        h: 122,
+        src: require("../buildings/druid_grove/elements/teaser_r6.jour.webp"),
+        w: 170,
+      },
+      night: {
+        h: 122,
+        src: require("../buildings/druid_grove/elements/teaser_r6.nuit.webp"),
+        w: 170,
+      },
+    },
+    "elements/teaser_r8": {
+      day: {
+        h: 170,
+        src: require("../buildings/druid_grove/elements/teaser_r8.jour.webp"),
+        w: 150,
+      },
+      night: {
+        h: 170,
+        src: require("../buildings/druid_grove/elements/teaser_r8.nuit.webp"),
+        w: 150,
+      },
+    },
+  },
+  farm: {
+    "elements/gag_10": {
+      day: { h: 84, src: require("../buildings/farm/elements/gag_10.jour.webp"), w: 150 },
+      night: { h: 84, src: require("../buildings/farm/elements/gag_10.nuit.webp"), w: 150 },
+    },
+    "elements/gag_2": {
+      day: { h: 87, src: require("../buildings/farm/elements/gag_2.jour.webp"), w: 150 },
+      night: { h: 87, src: require("../buildings/farm/elements/gag_2.nuit.webp"), w: 150 },
+    },
+    "elements/gag_4": {
+      day: { h: 87, src: require("../buildings/farm/elements/gag_4.jour.webp"), w: 150 },
+      night: { h: 87, src: require("../buildings/farm/elements/gag_4.nuit.webp"), w: 150 },
+    },
+    "elements/gag_6": {
+      day: { h: 89, src: require("../buildings/farm/elements/gag_6.jour.webp"), w: 150 },
+      night: { h: 89, src: require("../buildings/farm/elements/gag_6.nuit.webp"), w: 150 },
+    },
+    "elements/gag_8": {
+      day: { h: 87, src: require("../buildings/farm/elements/gag_8.jour.webp"), w: 150 },
+      night: { h: 87, src: require("../buildings/farm/elements/gag_8.nuit.webp"), w: 150 },
+    },
+    "elements/teaser_r2_stake_and_posts": {
+      day: {
+        h: 170,
+        src: require("../buildings/farm/elements/teaser_r2_stake_and_posts.jour.webp"),
+        w: 93,
+      },
+      night: {
+        h: 170,
+        src: require("../buildings/farm/elements/teaser_r2_stake_and_posts.nuit.webp"),
+        w: 93,
+      },
+    },
+    "elements/teaser_r4_frame_and_thatch": {
+      day: {
+        h: 135,
+        src: require("../buildings/farm/elements/teaser_r4_frame_and_thatch.jour.webp"),
+        w: 170,
+      },
+      night: {
+        h: 135,
+        src: require("../buildings/farm/elements/teaser_r4_frame_and_thatch.nuit.webp"),
+        w: 170,
+      },
+    },
+    "elements/teaser_r6_collar_and_ladder": {
+      day: {
+        h: 127,
+        src: require("../buildings/farm/elements/teaser_r6_collar_and_ladder.jour.webp"),
+        w: 170,
+      },
+      night: {
+        h: 127,
+        src: require("../buildings/farm/elements/teaser_r6_collar_and_ladder.nuit.webp"),
+        w: 170,
+      },
+    },
+  },
+  forge: {
+    "elements/gag_10": {
+      day: { h: 116, src: require("../buildings/forge/elements/gag_10.jour.webp"), w: 150 },
+      night: { h: 116, src: require("../buildings/forge/elements/gag_10.nuit.webp"), w: 150 },
+    },
+    "elements/gag_2": {
+      day: { h: 115, src: require("../buildings/forge/elements/gag_2.jour.webp"), w: 150 },
+      night: { h: 115, src: require("../buildings/forge/elements/gag_2.nuit.webp"), w: 150 },
+    },
+    "elements/gag_4": {
+      day: { h: 96, src: require("../buildings/forge/elements/gag_4.jour.webp"), w: 150 },
+      night: { h: 96, src: require("../buildings/forge/elements/gag_4.nuit.webp"), w: 150 },
+    },
+    "elements/gag_6": {
+      day: { h: 146, src: require("../buildings/forge/elements/gag_6.jour.webp"), w: 150 },
+      night: { h: 146, src: require("../buildings/forge/elements/gag_6.nuit.webp"), w: 150 },
+    },
+    "elements/gag_8": {
+      day: { h: 115, src: require("../buildings/forge/elements/gag_8.jour.webp"), w: 150 },
+      night: { h: 115, src: require("../buildings/forge/elements/gag_8.nuit.webp"), w: 150 },
+    },
+    "elements/teaser_r2_hearth_stones": {
+      day: {
+        h: 120,
+        src: require("../buildings/forge/elements/teaser_r2_hearth_stones.jour.webp"),
+        w: 170,
+      },
+      night: {
+        h: 120,
+        src: require("../buildings/forge/elements/teaser_r2_hearth_stones.nuit.webp"),
+        w: 170,
+      },
+    },
+    "elements/teaser_r4_chimney_base": {
+      day: {
+        h: 126,
+        src: require("../buildings/forge/elements/teaser_r4_chimney_base.jour.webp"),
+        w: 170,
+      },
+      night: {
+        h: 126,
+        src: require("../buildings/forge/elements/teaser_r4_chimney_base.nuit.webp"),
+        w: 170,
+      },
+    },
+    "elements/teaser_r6_iron_and_dark_stone": {
+      day: {
+        h: 120,
+        src: require("../buildings/forge/elements/teaser_r6_iron_and_dark_stone.jour.webp"),
+        w: 170,
+      },
+      night: {
+        h: 120,
+        src: require("../buildings/forge/elements/teaser_r6_iron_and_dark_stone.nuit.webp"),
+        w: 170,
+      },
+    },
+    "elements/teaser_r8_crucible": {
+      day: {
+        h: 165,
+        src: require("../buildings/forge/elements/teaser_r8_crucible.jour.webp"),
+        w: 170,
+      },
+      night: {
+        h: 165,
+        src: require("../buildings/forge/elements/teaser_r8_crucible.nuit.webp"),
+        w: 170,
+      },
+    },
+  },
+  fountain: {
+    "elements/gag_1": {
+      day: { h: 122, src: require("../buildings/fountain/elements/gag_1.jour.webp"), w: 150 },
+      night: { h: 122, src: require("../buildings/fountain/elements/gag_1.nuit.webp"), w: 150 },
+    },
+    "elements/gag_10": {
+      day: { h: 130, src: require("../buildings/fountain/elements/gag_10.jour.webp"), w: 150 },
+      night: { h: 130, src: require("../buildings/fountain/elements/gag_10.nuit.webp"), w: 150 },
+    },
+    "elements/gag_2": {
+      day: { h: 135, src: require("../buildings/fountain/elements/gag_2.jour.webp"), w: 150 },
+      night: { h: 135, src: require("../buildings/fountain/elements/gag_2.nuit.webp"), w: 150 },
+    },
+    "elements/gag_3": {
+      day: { h: 109, src: require("../buildings/fountain/elements/gag_3.jour.webp"), w: 150 },
+      night: { h: 109, src: require("../buildings/fountain/elements/gag_3.nuit.webp"), w: 150 },
+    },
+    "elements/gag_7": {
+      day: { h: 150, src: require("../buildings/fountain/elements/gag_7.jour.webp"), w: 131 },
+      night: { h: 150, src: require("../buildings/fountain/elements/gag_7.nuit.webp"), w: 131 },
+    },
+    "elements/gag_8": {
+      day: { h: 98, src: require("../buildings/fountain/elements/gag_8.jour.webp"), w: 150 },
+      night: { h: 98, src: require("../buildings/fountain/elements/gag_8.nuit.webp"), w: 150 },
+    },
+    "elements/teaser_b8_curved_former": {
+      day: {
+        h: 170,
+        src: require("../buildings/fountain/elements/teaser_b8_curved_former.jour.webp"),
+        w: 142,
+      },
+      night: {
+        h: 170,
+        src: require("../buildings/fountain/elements/teaser_b8_curved_former.nuit.webp"),
+        w: 142,
+      },
+    },
+  },
+  heroes_hall: {
+    "elements/gag_2": {
+      day: { h: 150, src: require("../buildings/heroes_hall/elements/gag_2.jour.webp"), w: 58 },
+      night: { h: 150, src: require("../buildings/heroes_hall/elements/gag_2.nuit.webp"), w: 58 },
+    },
+    "elements/gag_3": {
+      day: { h: 104, src: require("../buildings/heroes_hall/elements/gag_3.jour.webp"), w: 150 },
+      night: { h: 104, src: require("../buildings/heroes_hall/elements/gag_3.nuit.webp"), w: 150 },
+    },
+    "elements/gag_4": {
+      day: { h: 111, src: require("../buildings/heroes_hall/elements/gag_4.jour.webp"), w: 150 },
+      night: { h: 111, src: require("../buildings/heroes_hall/elements/gag_4.nuit.webp"), w: 150 },
+    },
+    "elements/gag_5": {
+      day: { h: 103, src: require("../buildings/heroes_hall/elements/gag_5.jour.webp"), w: 150 },
+      night: { h: 103, src: require("../buildings/heroes_hall/elements/gag_5.nuit.webp"), w: 150 },
+    },
+    "elements/teaser_r2_gable_frame": {
+      day: {
+        h: 170,
+        src: require("../buildings/heroes_hall/elements/teaser_r2_gable_frame.jour.webp"),
+        w: 144,
+      },
+      night: {
+        h: 170,
+        src: require("../buildings/heroes_hall/elements/teaser_r2_gable_frame.nuit.webp"),
+        w: 144,
+      },
+    },
+  },
+  high_road: {
+    "elements/gag_10": {
+      day: { h: 150, src: require("../buildings/high_road/elements/gag_10.jour.webp"), w: 138 },
+      night: { h: 150, src: require("../buildings/high_road/elements/gag_10.nuit.webp"), w: 138 },
+    },
+    "elements/gag_2": {
+      day: { h: 118, src: require("../buildings/high_road/elements/gag_2.jour.webp"), w: 150 },
+      night: { h: 118, src: require("../buildings/high_road/elements/gag_2.nuit.webp"), w: 150 },
+    },
+    "elements/gag_4": {
+      day: { h: 101, src: require("../buildings/high_road/elements/gag_4.jour.webp"), w: 150 },
+      night: { h: 101, src: require("../buildings/high_road/elements/gag_4.nuit.webp"), w: 150 },
+    },
+    "elements/gag_6": {
+      day: { h: 112, src: require("../buildings/high_road/elements/gag_6.jour.webp"), w: 150 },
+      night: { h: 112, src: require("../buildings/high_road/elements/gag_6.nuit.webp"), w: 150 },
+    },
+    "elements/gag_8": {
+      day: { h: 97, src: require("../buildings/high_road/elements/gag_8.jour.webp"), w: 150 },
+      night: { h: 97, src: require("../buildings/high_road/elements/gag_8.nuit.webp"), w: 150 },
+    },
+    "elements/teaser_r2": {
+      day: { h: 136, src: require("../buildings/high_road/elements/teaser_r2.jour.webp"), w: 170 },
+      night: {
+        h: 136,
+        src: require("../buildings/high_road/elements/teaser_r2.nuit.webp"),
+        w: 170,
+      },
+    },
+    "elements/teaser_r4": {
+      day: { h: 158, src: require("../buildings/high_road/elements/teaser_r4.jour.webp"), w: 170 },
+      night: {
+        h: 158,
+        src: require("../buildings/high_road/elements/teaser_r4.nuit.webp"),
+        w: 170,
+      },
+    },
+    "elements/teaser_r6": {
+      day: { h: 121, src: require("../buildings/high_road/elements/teaser_r6.jour.webp"), w: 170 },
+      night: {
+        h: 121,
+        src: require("../buildings/high_road/elements/teaser_r6.nuit.webp"),
+        w: 170,
+      },
+    },
+    "elements/teaser_r8": {
+      day: { h: 170, src: require("../buildings/high_road/elements/teaser_r8.jour.webp"), w: 153 },
+      night: {
+        h: 170,
+        src: require("../buildings/high_road/elements/teaser_r8.nuit.webp"),
+        w: 153,
+      },
+    },
+  },
+  observatory: {
+    "elements/gag_10": {
+      day: { h: 150, src: require("../buildings/observatory/elements/gag_10.jour.webp"), w: 94 },
+      night: { h: 150, src: require("../buildings/observatory/elements/gag_10.nuit.webp"), w: 94 },
+    },
+    "elements/gag_2": {
+      day: { h: 150, src: require("../buildings/observatory/elements/gag_2.jour.webp"), w: 137 },
+      night: { h: 150, src: require("../buildings/observatory/elements/gag_2.nuit.webp"), w: 137 },
+    },
+    "elements/gag_3": {
+      day: { h: 150, src: require("../buildings/observatory/elements/gag_3.jour.webp"), w: 126 },
+      night: { h: 150, src: require("../buildings/observatory/elements/gag_3.nuit.webp"), w: 126 },
+    },
+    "elements/gag_8": {
+      day: { h: 131, src: require("../buildings/observatory/elements/gag_8.jour.webp"), w: 150 },
+      night: { h: 131, src: require("../buildings/observatory/elements/gag_8.nuit.webp"), w: 150 },
+    },
+    "elements/teaser_r8": {
+      day: {
+        h: 132,
+        src: require("../buildings/observatory/elements/teaser_r8.jour.webp"),
+        w: 170,
+      },
+      night: {
+        h: 132,
+        src: require("../buildings/observatory/elements/teaser_r8.nuit.webp"),
+        w: 170,
+      },
+    },
+  },
+  quarry: {
+    "elements/gag_10": {
+      day: { h: 108, src: require("../buildings/quarry/elements/gag_10.jour.webp"), w: 150 },
+      night: { h: 108, src: require("../buildings/quarry/elements/gag_10.nuit.webp"), w: 150 },
+    },
+    "elements/gag_2": {
+      day: { h: 106, src: require("../buildings/quarry/elements/gag_2.jour.webp"), w: 150 },
+      night: { h: 106, src: require("../buildings/quarry/elements/gag_2.nuit.webp"), w: 150 },
+    },
+    "elements/gag_4": {
+      day: { h: 96, src: require("../buildings/quarry/elements/gag_4.jour.webp"), w: 150 },
+      night: { h: 96, src: require("../buildings/quarry/elements/gag_4.nuit.webp"), w: 150 },
+    },
+    "elements/gag_6": {
+      day: { h: 114, src: require("../buildings/quarry/elements/gag_6.jour.webp"), w: 150 },
+      night: { h: 114, src: require("../buildings/quarry/elements/gag_6.nuit.webp"), w: 150 },
+    },
+    "elements/gag_8": {
+      day: { h: 128, src: require("../buildings/quarry/elements/gag_8.jour.webp"), w: 150 },
+      night: { h: 128, src: require("../buildings/quarry/elements/gag_8.nuit.webp"), w: 150 },
+    },
+    "elements/teaser_r2_hoist_legs": {
+      day: {
+        h: 170,
+        src: require("../buildings/quarry/elements/teaser_r2_hoist_legs.jour.webp"),
+        w: 138,
+      },
+      night: {
+        h: 170,
+        src: require("../buildings/quarry/elements/teaser_r2_hoist_legs.nuit.webp"),
+        w: 138,
+      },
+    },
+    "elements/teaser_r4_stack_and_rollers": {
+      day: {
+        h: 151,
+        src: require("../buildings/quarry/elements/teaser_r4_stack_and_rollers.jour.webp"),
+        w: 170,
+      },
+      night: {
+        h: 151,
+        src: require("../buildings/quarry/elements/teaser_r4_stack_and_rollers.nuit.webp"),
+        w: 170,
+      },
+    },
+    "elements/teaser_r6_wheel_rim": {
+      day: {
+        h: 162,
+        src: require("../buildings/quarry/elements/teaser_r6_wheel_rim.jour.webp"),
+        w: 170,
+      },
+      night: {
+        h: 162,
+        src: require("../buildings/quarry/elements/teaser_r6_wheel_rim.nuit.webp"),
+        w: 170,
+      },
+    },
+    "elements/teaser_r8_chains": {
+      day: {
+        h: 111,
+        src: require("../buildings/quarry/elements/teaser_r8_chains.jour.webp"),
+        w: 170,
+      },
+      night: {
+        h: 111,
+        src: require("../buildings/quarry/elements/teaser_r8_chains.nuit.webp"),
+        w: 170,
+      },
+    },
+  },
+  tent: {
+    "elements/gag_10": {
+      day: { h: 128, src: require("../buildings/tent/elements/gag_10.jour.webp"), w: 150 },
+      night: { h: 128, src: require("../buildings/tent/elements/gag_10.nuit.webp"), w: 150 },
+    },
+    "elements/gag_2": {
+      day: { h: 120, src: require("../buildings/tent/elements/gag_2.jour.webp"), w: 150 },
+      night: { h: 120, src: require("../buildings/tent/elements/gag_2.nuit.webp"), w: 150 },
+    },
+    "elements/gag_4": {
+      day: { h: 95, src: require("../buildings/tent/elements/gag_4.jour.webp"), w: 150 },
+      night: { h: 95, src: require("../buildings/tent/elements/gag_4.nuit.webp"), w: 150 },
+    },
+    "elements/gag_6": {
+      day: { h: 116, src: require("../buildings/tent/elements/gag_6.jour.webp"), w: 150 },
+      night: { h: 116, src: require("../buildings/tent/elements/gag_6.nuit.webp"), w: 150 },
+    },
+    "elements/gag_8": {
+      day: { h: 118, src: require("../buildings/tent/elements/gag_8.jour.webp"), w: 150 },
+      night: { h: 118, src: require("../buildings/tent/elements/gag_8.nuit.webp"), w: 150 },
+    },
+    "elements/teaser_r2": {
+      day: { h: 103, src: require("../buildings/tent/elements/teaser_r2.jour.webp"), w: 170 },
+      night: { h: 103, src: require("../buildings/tent/elements/teaser_r2.nuit.webp"), w: 170 },
+    },
+    "elements/teaser_r4": {
+      day: { h: 147, src: require("../buildings/tent/elements/teaser_r4.jour.webp"), w: 170 },
+      night: { h: 147, src: require("../buildings/tent/elements/teaser_r4.nuit.webp"), w: 170 },
+    },
+    "elements/teaser_r6": {
+      day: { h: 102, src: require("../buildings/tent/elements/teaser_r6.jour.webp"), w: 170 },
+      night: { h: 102, src: require("../buildings/tent/elements/teaser_r6.nuit.webp"), w: 170 },
+    },
+    "elements/teaser_r8": {
+      day: { h: 121, src: require("../buildings/tent/elements/teaser_r8.jour.webp"), w: 170 },
+      night: { h: 121, src: require("../buildings/tent/elements/teaser_r8.nuit.webp"), w: 170 },
+    },
+  },
+  training_dummy: {
+    "elements/gag_10": {
+      day: {
+        h: 143,
+        src: require("../buildings/training_dummy/elements/gag_10.jour.webp"),
+        w: 150,
+      },
+      night: {
+        h: 143,
+        src: require("../buildings/training_dummy/elements/gag_10.nuit.webp"),
+        w: 150,
+      },
+    },
+    "elements/gag_2": {
+      day: { h: 150, src: require("../buildings/training_dummy/elements/gag_2.jour.webp"), w: 72 },
+      night: {
+        h: 150,
+        src: require("../buildings/training_dummy/elements/gag_2.nuit.webp"),
+        w: 72,
+      },
+    },
+    "elements/gag_4": {
+      day: { h: 150, src: require("../buildings/training_dummy/elements/gag_4.jour.webp"), w: 69 },
+      night: {
+        h: 150,
+        src: require("../buildings/training_dummy/elements/gag_4.nuit.webp"),
+        w: 69,
+      },
+    },
+    "elements/gag_6": {
+      day: { h: 150, src: require("../buildings/training_dummy/elements/gag_6.jour.webp"), w: 123 },
+      night: {
+        h: 150,
+        src: require("../buildings/training_dummy/elements/gag_6.nuit.webp"),
+        w: 123,
+      },
+    },
+    "elements/gag_8": {
+      day: { h: 150, src: require("../buildings/training_dummy/elements/gag_8.jour.webp"), w: 99 },
+      night: {
+        h: 150,
+        src: require("../buildings/training_dummy/elements/gag_8.nuit.webp"),
+        w: 99,
+      },
+    },
+    "elements/teaser_r2": {
+      day: {
+        h: 124,
+        src: require("../buildings/training_dummy/elements/teaser_r2.jour.webp"),
+        w: 170,
+      },
+      night: {
+        h: 124,
+        src: require("../buildings/training_dummy/elements/teaser_r2.nuit.webp"),
+        w: 170,
+      },
+    },
+    "elements/teaser_r4": {
+      day: {
+        h: 170,
+        src: require("../buildings/training_dummy/elements/teaser_r4.jour.webp"),
+        w: 80,
+      },
+      night: {
+        h: 170,
+        src: require("../buildings/training_dummy/elements/teaser_r4.nuit.webp"),
+        w: 80,
+      },
+    },
+    "elements/teaser_r6": {
+      day: {
+        h: 117,
+        src: require("../buildings/training_dummy/elements/teaser_r6.jour.webp"),
+        w: 170,
+      },
+      night: {
+        h: 117,
+        src: require("../buildings/training_dummy/elements/teaser_r6.nuit.webp"),
+        w: 170,
+      },
+    },
+    "elements/teaser_r8": {
+      day: {
+        h: 136,
+        src: require("../buildings/training_dummy/elements/teaser_r8.jour.webp"),
+        w: 170,
+      },
+      night: {
+        h: 136,
+        src: require("../buildings/training_dummy/elements/teaser_r8.nuit.webp"),
+        w: 170,
+      },
+    },
+  },
+  watchtower: {
+    "elements/gag_1": {
+      day: { h: 150, src: require("../buildings/watchtower/elements/gag_1.jour.webp"), w: 88 },
+      night: { h: 150, src: require("../buildings/watchtower/elements/gag_1.nuit.webp"), w: 88 },
+    },
+    "elements/gag_10": {
+      day: { h: 150, src: require("../buildings/watchtower/elements/gag_10.jour.webp"), w: 109 },
+      night: { h: 150, src: require("../buildings/watchtower/elements/gag_10.nuit.webp"), w: 109 },
+    },
+    "elements/gag_2": {
+      day: { h: 150, src: require("../buildings/watchtower/elements/gag_2.jour.webp"), w: 77 },
+      night: { h: 150, src: require("../buildings/watchtower/elements/gag_2.nuit.webp"), w: 77 },
+    },
+    "elements/gag_3": {
+      day: { h: 150, src: require("../buildings/watchtower/elements/gag_3.jour.webp"), w: 80 },
+      night: { h: 150, src: require("../buildings/watchtower/elements/gag_3.nuit.webp"), w: 80 },
+    },
+    "elements/gag_7": {
+      day: { h: 150, src: require("../buildings/watchtower/elements/gag_7.jour.webp"), w: 96 },
+      night: { h: 150, src: require("../buildings/watchtower/elements/gag_7.nuit.webp"), w: 96 },
+    },
+  },
+  well: {
+    "elements/gag_1": {
+      day: { h: 88, src: require("../buildings/well/elements/gag_1.jour.webp"), w: 150 },
+      night: { h: 88, src: require("../buildings/well/elements/gag_1.nuit.webp"), w: 150 },
+    },
+    "elements/gag_10": {
+      day: { h: 98, src: require("../buildings/well/elements/gag_10.jour.webp"), w: 150 },
+      night: { h: 98, src: require("../buildings/well/elements/gag_10.nuit.webp"), w: 150 },
+    },
+    "elements/gag_6": {
+      day: { h: 139, src: require("../buildings/well/elements/gag_6.jour.webp"), w: 150 },
+      night: { h: 139, src: require("../buildings/well/elements/gag_6.nuit.webp"), w: 150 },
+    },
+    "elements/teaser_r2": {
+      day: { h: 123, src: require("../buildings/well/elements/teaser_r2.jour.webp"), w: 170 },
+      night: { h: 123, src: require("../buildings/well/elements/teaser_r2.nuit.webp"), w: 170 },
+    },
+    "elements/teaser_r4": {
+      day: { h: 105, src: require("../buildings/well/elements/teaser_r4.jour.webp"), w: 170 },
+      night: { h: 105, src: require("../buildings/well/elements/teaser_r4.nuit.webp"), w: 170 },
+    },
+    "elements/teaser_r6": {
+      day: { h: 112, src: require("../buildings/well/elements/teaser_r6.jour.webp"), w: 170 },
+      night: { h: 112, src: require("../buildings/well/elements/teaser_r6.nuit.webp"), w: 170 },
+    },
+    "elements/teaser_r8": {
+      day: { h: 133, src: require("../buildings/well/elements/teaser_r8.jour.webp"), w: 170 },
+      night: { h: 133, src: require("../buildings/well/elements/teaser_r8.nuit.webp"), w: 170 },
+    },
+  },
+  windmill: {
+    "elements/gag_10": {
+      day: { h: 150, src: require("../buildings/windmill/elements/gag_10.jour.webp"), w: 122 },
+      night: { h: 150, src: require("../buildings/windmill/elements/gag_10.nuit.webp"), w: 122 },
+    },
+    "elements/gag_2": {
+      day: { h: 150, src: require("../buildings/windmill/elements/gag_2.jour.webp"), w: 65 },
+      night: { h: 150, src: require("../buildings/windmill/elements/gag_2.nuit.webp"), w: 65 },
+    },
+    "elements/gag_6": {
+      day: { h: 114, src: require("../buildings/windmill/elements/gag_6.jour.webp"), w: 150 },
+      night: { h: 114, src: require("../buildings/windmill/elements/gag_6.nuit.webp"), w: 150 },
+    },
+    "elements/sails_grand": {
+      day: { h: 708, src: require("../buildings/windmill/elements/sails_grand.jour.webp"), w: 691 },
+      night: {
+        h: 708,
+        src: require("../buildings/windmill/elements/sails_grand.nuit.webp"),
+        w: 691,
+      },
+    },
+    "elements/sails_legendary": {
+      day: {
+        h: 843,
+        src: require("../buildings/windmill/elements/sails_legendary.jour.webp"),
+        w: 936,
+      },
+      night: {
+        h: 843,
+        src: require("../buildings/windmill/elements/sails_legendary.nuit.webp"),
+        w: 936,
+      },
+    },
+    "elements/sails_rough": {
+      day: { h: 389, src: require("../buildings/windmill/elements/sails_rough.jour.webp"), w: 379 },
+      night: {
+        h: 389,
+        src: require("../buildings/windmill/elements/sails_rough.nuit.webp"),
+        w: 379,
+      },
+    },
+    "elements/sails_solid": {
+      day: { h: 524, src: require("../buildings/windmill/elements/sails_solid.jour.webp"), w: 505 },
+      night: {
+        h: 524,
+        src: require("../buildings/windmill/elements/sails_solid.nuit.webp"),
+        w: 505,
+      },
+    },
+    "elements/teaser_r2": {
+      day: { h: 107, src: require("../buildings/windmill/elements/teaser_r2.jour.webp"), w: 170 },
+      night: { h: 107, src: require("../buildings/windmill/elements/teaser_r2.nuit.webp"), w: 170 },
+    },
+    "elements/teaser_r4": {
+      day: { h: 111, src: require("../buildings/windmill/elements/teaser_r4.jour.webp"), w: 170 },
+      night: { h: 111, src: require("../buildings/windmill/elements/teaser_r4.nuit.webp"), w: 170 },
+    },
+    "elements/teaser_r6": {
+      day: { h: 154, src: require("../buildings/windmill/elements/teaser_r6.jour.webp"), w: 170 },
+      night: { h: 154, src: require("../buildings/windmill/elements/teaser_r6.nuit.webp"), w: 170 },
+    },
+    "elements/teaser_r8": {
+      day: { h: 139, src: require("../buildings/windmill/elements/teaser_r8.jour.webp"), w: 170 },
+      night: { h: 139, src: require("../buildings/windmill/elements/teaser_r8.nuit.webp"), w: 170 },
+    },
+  },
+  wizard_tower: {
+    "elements/gag_10": {
+      day: { h: 150, src: require("../buildings/wizard_tower/elements/gag_10.jour.webp"), w: 111 },
+      night: {
+        h: 150,
+        src: require("../buildings/wizard_tower/elements/gag_10.nuit.webp"),
+        w: 111,
+      },
+    },
+    "elements/gag_2": {
+      day: { h: 150, src: require("../buildings/wizard_tower/elements/gag_2.jour.webp"), w: 99 },
+      night: { h: 150, src: require("../buildings/wizard_tower/elements/gag_2.nuit.webp"), w: 99 },
+    },
+    "elements/gag_4": {
+      day: { h: 135, src: require("../buildings/wizard_tower/elements/gag_4.jour.webp"), w: 150 },
+      night: { h: 135, src: require("../buildings/wizard_tower/elements/gag_4.nuit.webp"), w: 150 },
+    },
+    "elements/gag_6": {
+      day: { h: 135, src: require("../buildings/wizard_tower/elements/gag_6.jour.webp"), w: 150 },
+      night: { h: 135, src: require("../buildings/wizard_tower/elements/gag_6.nuit.webp"), w: 150 },
+    },
+    "elements/gag_8": {
+      day: { h: 150, src: require("../buildings/wizard_tower/elements/gag_8.jour.webp"), w: 146 },
+      night: { h: 150, src: require("../buildings/wizard_tower/elements/gag_8.nuit.webp"), w: 146 },
+    },
+    "elements/teaser_r2": {
+      day: {
+        h: 136,
+        src: require("../buildings/wizard_tower/elements/teaser_r2.jour.webp"),
+        w: 170,
+      },
+      night: {
+        h: 136,
+        src: require("../buildings/wizard_tower/elements/teaser_r2.nuit.webp"),
+        w: 170,
+      },
+    },
+    "elements/teaser_r4": {
+      day: {
+        h: 170,
+        src: require("../buildings/wizard_tower/elements/teaser_r4.jour.webp"),
+        w: 98,
+      },
+      night: {
+        h: 170,
+        src: require("../buildings/wizard_tower/elements/teaser_r4.nuit.webp"),
+        w: 98,
+      },
+    },
+    "elements/teaser_r6": {
+      day: {
+        h: 170,
+        src: require("../buildings/wizard_tower/elements/teaser_r6.jour.webp"),
+        w: 83,
+      },
+      night: {
+        h: 170,
+        src: require("../buildings/wizard_tower/elements/teaser_r6.nuit.webp"),
+        w: 83,
+      },
+    },
+    "elements/teaser_r8": {
+      day: {
+        h: 170,
+        src: require("../buildings/wizard_tower/elements/teaser_r8.jour.webp"),
+        w: 132,
+      },
+      night: {
+        h: 170,
+        src: require("../buildings/wizard_tower/elements/teaser_r8.nuit.webp"),
+        w: 132,
+      },
+    },
+  },
 } as const;
 const buildings = {
+  archery_range: {
+    grand: {
+      day: {
+        anchor: [448, 1086],
+        h: 1152,
+        src: require("./lit/archery_range/grand.jour.webp"),
+        w: 896,
+      },
+      night: {
+        anchor: [448, 1086],
+        h: 1152,
+        src: require("./lit/archery_range/grand.nuit.webp"),
+        w: 896,
+      },
+    },
+    legendary: {
+      day: {
+        anchor: [448, 1088],
+        h: 1152,
+        src: require("./lit/archery_range/legendary.jour.webp"),
+        w: 896,
+      },
+      night: {
+        anchor: [448, 1088],
+        h: 1152,
+        src: require("./lit/archery_range/legendary.nuit.webp"),
+        w: 896,
+      },
+    },
+    mythic: {
+      day: {
+        anchor: [448, 1088],
+        h: 1152,
+        src: require("./lit/archery_range/mythic.jour.webp"),
+        w: 896,
+      },
+      night: {
+        anchor: [448, 1088],
+        h: 1152,
+        src: require("./lit/archery_range/mythic.nuit.webp"),
+        w: 896,
+      },
+    },
+    rough: {
+      day: {
+        anchor: [448, 1089],
+        h: 1152,
+        src: require("./lit/archery_range/rough.jour.webp"),
+        w: 896,
+      },
+      night: {
+        anchor: [448, 1089],
+        h: 1152,
+        src: require("./lit/archery_range/rough.nuit.webp"),
+        w: 896,
+      },
+    },
+    solid: {
+      day: {
+        anchor: [448, 1087],
+        h: 1152,
+        src: require("./lit/archery_range/solid.jour.webp"),
+        w: 896,
+      },
+      night: {
+        anchor: [448, 1087],
+        h: 1152,
+        src: require("./lit/archery_range/solid.nuit.webp"),
+        w: 896,
+      },
+    },
+  },
+  armory: {
+    grand: {
+      day: { anchor: [448, 1066], h: 1152, src: require("./lit/armory/grand.jour.webp"), w: 896 },
+      night: { anchor: [448, 1066], h: 1152, src: require("./lit/armory/grand.nuit.webp"), w: 896 },
+    },
+    legendary: {
+      day: {
+        anchor: [448, 1067],
+        h: 1152,
+        src: require("./lit/armory/legendary.jour.webp"),
+        w: 896,
+      },
+      night: {
+        anchor: [448, 1067],
+        h: 1152,
+        src: require("./lit/armory/legendary.nuit.webp"),
+        w: 896,
+      },
+    },
+    mythic: {
+      day: { anchor: [448, 1066], h: 1152, src: require("./lit/armory/mythic.jour.webp"), w: 896 },
+      night: {
+        anchor: [448, 1066],
+        h: 1152,
+        src: require("./lit/armory/mythic.nuit.webp"),
+        w: 896,
+      },
+    },
+    rough: {
+      day: { anchor: [448, 1065], h: 1152, src: require("./lit/armory/rough.jour.webp"), w: 896 },
+      night: { anchor: [448, 1065], h: 1152, src: require("./lit/armory/rough.nuit.webp"), w: 896 },
+    },
+    solid: {
+      day: { anchor: [448, 1066], h: 1152, src: require("./lit/armory/solid.jour.webp"), w: 896 },
+      night: { anchor: [448, 1066], h: 1152, src: require("./lit/armory/solid.nuit.webp"), w: 896 },
+    },
+  },
+  barn: {
+    grand: {
+      day: { anchor: [448, 1071], h: 1152, src: require("./lit/barn/grand.jour.webp"), w: 896 },
+      night: { anchor: [448, 1071], h: 1152, src: require("./lit/barn/grand.nuit.webp"), w: 896 },
+    },
+    legendary: {
+      day: { anchor: [448, 1071], h: 1152, src: require("./lit/barn/legendary.jour.webp"), w: 896 },
+      night: {
+        anchor: [448, 1071],
+        h: 1152,
+        src: require("./lit/barn/legendary.nuit.webp"),
+        w: 896,
+      },
+    },
+    mythic: {
+      day: { anchor: [448, 1075], h: 1152, src: require("./lit/barn/mythic.jour.webp"), w: 896 },
+      night: { anchor: [448, 1075], h: 1152, src: require("./lit/barn/mythic.nuit.webp"), w: 896 },
+    },
+    rough: {
+      day: { anchor: [448, 1070], h: 1152, src: require("./lit/barn/rough.jour.webp"), w: 896 },
+      night: { anchor: [448, 1070], h: 1152, src: require("./lit/barn/rough.nuit.webp"), w: 896 },
+    },
+    solid: {
+      day: { anchor: [448, 1070], h: 1152, src: require("./lit/barn/solid.jour.webp"), w: 896 },
+      night: { anchor: [448, 1070], h: 1152, src: require("./lit/barn/solid.nuit.webp"), w: 896 },
+    },
+  },
   campfire: {
+    grand: {
+      day: { anchor: [448, 1088], h: 1152, src: require("./lit/campfire/grand.jour.webp"), w: 896 },
+      night: {
+        anchor: [448, 1088],
+        h: 1152,
+        src: require("./lit/campfire/grand.nuit.webp"),
+        w: 896,
+      },
+    },
     great_fire_10: {
       day: {
         anchor: [448, 1088],
@@ -5573,6 +7662,558 @@ const buildings = {
         anchor: [448, 1088],
         h: 1152,
         src: require("./lit/campfire/great_fire_12.nuit.webp"),
+        w: 896,
+      },
+    },
+    legendary: {
+      day: {
+        anchor: [448, 1087],
+        h: 1152,
+        src: require("./lit/campfire/legendary.jour.webp"),
+        w: 896,
+      },
+      night: {
+        anchor: [448, 1087],
+        h: 1152,
+        src: require("./lit/campfire/legendary.nuit.webp"),
+        w: 896,
+      },
+    },
+    mythic: {
+      day: {
+        anchor: [448, 1088],
+        h: 1152,
+        src: require("./lit/campfire/mythic.jour.webp"),
+        w: 896,
+      },
+      night: {
+        anchor: [448, 1088],
+        h: 1152,
+        src: require("./lit/campfire/mythic.nuit.webp"),
+        w: 896,
+      },
+    },
+    rough: {
+      day: { anchor: [448, 1086], h: 1152, src: require("./lit/campfire/rough.jour.webp"), w: 896 },
+      night: {
+        anchor: [448, 1086],
+        h: 1152,
+        src: require("./lit/campfire/rough.nuit.webp"),
+        w: 896,
+      },
+    },
+    solid: {
+      day: { anchor: [448, 1068], h: 1152, src: require("./lit/campfire/solid.jour.webp"), w: 896 },
+      night: {
+        anchor: [448, 1068],
+        h: 1152,
+        src: require("./lit/campfire/solid.nuit.webp"),
+        w: 896,
+      },
+    },
+  },
+  castle_wall: {
+    grand: {
+      day: {
+        anchor: [448, 1056],
+        h: 1152,
+        src: require("./lit/castle_wall/grand.jour.webp"),
+        w: 896,
+      },
+      night: {
+        anchor: [448, 1056],
+        h: 1152,
+        src: require("./lit/castle_wall/grand.nuit.webp"),
+        w: 896,
+      },
+    },
+    legendary: {
+      day: {
+        anchor: [448, 1066],
+        h: 1152,
+        src: require("./lit/castle_wall/legendary.jour.webp"),
+        w: 896,
+      },
+      night: {
+        anchor: [448, 1066],
+        h: 1152,
+        src: require("./lit/castle_wall/legendary.nuit.webp"),
+        w: 896,
+      },
+    },
+    mythic: {
+      day: {
+        anchor: [448, 1104],
+        h: 1152,
+        src: require("./lit/castle_wall/mythic.jour.webp"),
+        w: 896,
+      },
+      night: {
+        anchor: [448, 1104],
+        h: 1152,
+        src: require("./lit/castle_wall/mythic.nuit.webp"),
+        w: 896,
+      },
+    },
+    rough: {
+      day: {
+        anchor: [448, 1066],
+        h: 1152,
+        src: require("./lit/castle_wall/rough.jour.webp"),
+        w: 896,
+      },
+      night: {
+        anchor: [448, 1066],
+        h: 1152,
+        src: require("./lit/castle_wall/rough.nuit.webp"),
+        w: 896,
+      },
+    },
+    solid: {
+      day: {
+        anchor: [448, 1049],
+        h: 1152,
+        src: require("./lit/castle_wall/solid.jour.webp"),
+        w: 896,
+      },
+      night: {
+        anchor: [448, 1049],
+        h: 1152,
+        src: require("./lit/castle_wall/solid.nuit.webp"),
+        w: 896,
+      },
+    },
+  },
+  champion_arena: {
+    grand: {
+      day: {
+        anchor: [448, 1081],
+        h: 1152,
+        src: require("./lit/champion_arena/grand.jour.webp"),
+        w: 896,
+      },
+      night: {
+        anchor: [448, 1081],
+        h: 1152,
+        src: require("./lit/champion_arena/grand.nuit.webp"),
+        w: 896,
+      },
+    },
+    mythic: {
+      day: {
+        anchor: [448, 1070],
+        h: 1152,
+        src: require("./lit/champion_arena/mythic.jour.webp"),
+        w: 896,
+      },
+      night: {
+        anchor: [448, 1070],
+        h: 1152,
+        src: require("./lit/champion_arena/mythic.nuit.webp"),
+        w: 896,
+      },
+    },
+    rough: {
+      day: {
+        anchor: [448, 1075],
+        h: 1152,
+        src: require("./lit/champion_arena/rough.jour.webp"),
+        w: 896,
+      },
+      night: {
+        anchor: [448, 1075],
+        h: 1152,
+        src: require("./lit/champion_arena/rough.nuit.webp"),
+        w: 896,
+      },
+    },
+    solid: {
+      day: {
+        anchor: [448, 1069],
+        h: 1152,
+        src: require("./lit/champion_arena/solid.jour.webp"),
+        w: 896,
+      },
+      night: {
+        anchor: [448, 1069],
+        h: 1152,
+        src: require("./lit/champion_arena/solid.nuit.webp"),
+        w: 896,
+      },
+    },
+  },
+  dragon_lair: {
+    grand: {
+      day: {
+        anchor: [448, 1076],
+        h: 1152,
+        src: require("./lit/dragon_lair/grand.jour.webp"),
+        w: 896,
+      },
+      night: {
+        anchor: [448, 1076],
+        h: 1152,
+        src: require("./lit/dragon_lair/grand.nuit.webp"),
+        w: 896,
+      },
+    },
+    mythic: {
+      day: {
+        anchor: [448, 1084],
+        h: 1152,
+        src: require("./lit/dragon_lair/mythic.jour.webp"),
+        w: 896,
+      },
+      night: {
+        anchor: [448, 1084],
+        h: 1152,
+        src: require("./lit/dragon_lair/mythic.nuit.webp"),
+        w: 896,
+      },
+    },
+    rough: {
+      day: {
+        anchor: [448, 1072],
+        h: 1152,
+        src: require("./lit/dragon_lair/rough.jour.webp"),
+        w: 896,
+      },
+      night: {
+        anchor: [448, 1072],
+        h: 1152,
+        src: require("./lit/dragon_lair/rough.nuit.webp"),
+        w: 896,
+      },
+    },
+    solid: {
+      day: {
+        anchor: [448, 1070],
+        h: 1152,
+        src: require("./lit/dragon_lair/solid.jour.webp"),
+        w: 896,
+      },
+      night: {
+        anchor: [448, 1070],
+        h: 1152,
+        src: require("./lit/dragon_lair/solid.nuit.webp"),
+        w: 896,
+      },
+    },
+  },
+  druid_grove: {
+    grand: {
+      day: {
+        anchor: [448, 1093],
+        h: 1168,
+        src: require("./lit/druid_grove/grand.jour.webp"),
+        w: 896,
+      },
+      night: {
+        anchor: [448, 1093],
+        h: 1168,
+        src: require("./lit/druid_grove/grand.nuit.webp"),
+        w: 896,
+      },
+    },
+    legendary: {
+      day: {
+        anchor: [448, 1104],
+        h: 1168,
+        src: require("./lit/druid_grove/legendary.jour.webp"),
+        w: 896,
+      },
+      night: {
+        anchor: [448, 1104],
+        h: 1168,
+        src: require("./lit/druid_grove/legendary.nuit.webp"),
+        w: 896,
+      },
+    },
+    mythic: {
+      day: {
+        anchor: [448, 1094],
+        h: 1168,
+        src: require("./lit/druid_grove/mythic.jour.webp"),
+        w: 896,
+      },
+      night: {
+        anchor: [448, 1094],
+        h: 1168,
+        src: require("./lit/druid_grove/mythic.nuit.webp"),
+        w: 896,
+      },
+    },
+    rough: {
+      day: {
+        anchor: [448, 1102],
+        h: 1168,
+        src: require("./lit/druid_grove/rough.jour.webp"),
+        w: 896,
+      },
+      night: {
+        anchor: [448, 1102],
+        h: 1168,
+        src: require("./lit/druid_grove/rough.nuit.webp"),
+        w: 896,
+      },
+    },
+    solid: {
+      day: {
+        anchor: [448, 1101],
+        h: 1168,
+        src: require("./lit/druid_grove/solid.jour.webp"),
+        w: 896,
+      },
+      night: {
+        anchor: [448, 1101],
+        h: 1168,
+        src: require("./lit/druid_grove/solid.nuit.webp"),
+        w: 896,
+      },
+    },
+  },
+  farm: {
+    grand: {
+      day: { anchor: [448, 1094], h: 1186, src: require("./lit/farm/grand.jour.webp"), w: 896 },
+      night: { anchor: [448, 1094], h: 1186, src: require("./lit/farm/grand.nuit.webp"), w: 896 },
+    },
+    legendary: {
+      day: { anchor: [448, 1121], h: 1186, src: require("./lit/farm/legendary.jour.webp"), w: 896 },
+      night: {
+        anchor: [448, 1121],
+        h: 1186,
+        src: require("./lit/farm/legendary.nuit.webp"),
+        w: 896,
+      },
+    },
+    mythic: {
+      day: { anchor: [448, 1119], h: 1186, src: require("./lit/farm/mythic.jour.webp"), w: 896 },
+      night: { anchor: [448, 1119], h: 1186, src: require("./lit/farm/mythic.nuit.webp"), w: 896 },
+    },
+    rough: {
+      day: { anchor: [448, 1107], h: 1186, src: require("./lit/farm/rough.jour.webp"), w: 896 },
+      night: { anchor: [448, 1107], h: 1186, src: require("./lit/farm/rough.nuit.webp"), w: 896 },
+    },
+    solid: {
+      day: { anchor: [448, 1094], h: 1186, src: require("./lit/farm/solid.jour.webp"), w: 896 },
+      night: { anchor: [448, 1094], h: 1186, src: require("./lit/farm/solid.nuit.webp"), w: 896 },
+    },
+  },
+  forge: {
+    grand: {
+      day: { anchor: [448, 1080], h: 1152, src: require("./lit/forge/grand.jour.webp"), w: 896 },
+      night: { anchor: [448, 1080], h: 1152, src: require("./lit/forge/grand.nuit.webp"), w: 896 },
+    },
+    legendary: {
+      day: {
+        anchor: [448, 1085],
+        h: 1152,
+        src: require("./lit/forge/legendary.jour.webp"),
+        w: 896,
+      },
+      night: {
+        anchor: [448, 1085],
+        h: 1152,
+        src: require("./lit/forge/legendary.nuit.webp"),
+        w: 896,
+      },
+    },
+    mythic: {
+      day: { anchor: [448, 1078], h: 1152, src: require("./lit/forge/mythic.jour.webp"), w: 896 },
+      night: { anchor: [448, 1078], h: 1152, src: require("./lit/forge/mythic.nuit.webp"), w: 896 },
+    },
+    rough: {
+      day: { anchor: [448, 1079], h: 1152, src: require("./lit/forge/rough.jour.webp"), w: 896 },
+      night: { anchor: [448, 1079], h: 1152, src: require("./lit/forge/rough.nuit.webp"), w: 896 },
+    },
+    solid: {
+      day: { anchor: [448, 1089], h: 1152, src: require("./lit/forge/solid.jour.webp"), w: 896 },
+      night: { anchor: [448, 1089], h: 1152, src: require("./lit/forge/solid.nuit.webp"), w: 896 },
+    },
+  },
+  fountain: {
+    grand: {
+      day: { anchor: [448, 1076], h: 1163, src: require("./lit/fountain/grand.jour.webp"), w: 896 },
+      night: {
+        anchor: [448, 1076],
+        h: 1163,
+        src: require("./lit/fountain/grand.nuit.webp"),
+        w: 896,
+      },
+    },
+    legendary: {
+      day: {
+        anchor: [448, 1076],
+        h: 1163,
+        src: require("./lit/fountain/legendary.jour.webp"),
+        w: 896,
+      },
+      night: {
+        anchor: [448, 1076],
+        h: 1163,
+        src: require("./lit/fountain/legendary.nuit.webp"),
+        w: 896,
+      },
+    },
+    mythic: {
+      day: {
+        anchor: [448, 1074],
+        h: 1163,
+        src: require("./lit/fountain/mythic.jour.webp"),
+        w: 896,
+      },
+      night: {
+        anchor: [448, 1074],
+        h: 1163,
+        src: require("./lit/fountain/mythic.nuit.webp"),
+        w: 896,
+      },
+    },
+    rough: {
+      day: { anchor: [448, 1076], h: 1163, src: require("./lit/fountain/rough.jour.webp"), w: 896 },
+      night: {
+        anchor: [448, 1076],
+        h: 1163,
+        src: require("./lit/fountain/rough.nuit.webp"),
+        w: 896,
+      },
+    },
+    solid: {
+      day: { anchor: [448, 1076], h: 1163, src: require("./lit/fountain/solid.jour.webp"), w: 896 },
+      night: {
+        anchor: [448, 1076],
+        h: 1163,
+        src: require("./lit/fountain/solid.nuit.webp"),
+        w: 896,
+      },
+    },
+  },
+  heroes_hall: {
+    grand: {
+      day: {
+        anchor: [448, 1061],
+        h: 1152,
+        src: require("./lit/heroes_hall/grand.jour.webp"),
+        w: 896,
+      },
+      night: {
+        anchor: [448, 1061],
+        h: 1152,
+        src: require("./lit/heroes_hall/grand.nuit.webp"),
+        w: 896,
+      },
+    },
+    mythic: {
+      day: {
+        anchor: [448, 1076],
+        h: 1152,
+        src: require("./lit/heroes_hall/mythic.jour.webp"),
+        w: 896,
+      },
+      night: {
+        anchor: [448, 1076],
+        h: 1152,
+        src: require("./lit/heroes_hall/mythic.nuit.webp"),
+        w: 896,
+      },
+    },
+    rough: {
+      day: {
+        anchor: [448, 1069],
+        h: 1152,
+        src: require("./lit/heroes_hall/rough.jour.webp"),
+        w: 896,
+      },
+      night: {
+        anchor: [448, 1069],
+        h: 1152,
+        src: require("./lit/heroes_hall/rough.nuit.webp"),
+        w: 896,
+      },
+    },
+    solid: {
+      day: {
+        anchor: [448, 1062],
+        h: 1152,
+        src: require("./lit/heroes_hall/solid.jour.webp"),
+        w: 896,
+      },
+      night: {
+        anchor: [448, 1062],
+        h: 1152,
+        src: require("./lit/heroes_hall/solid.nuit.webp"),
+        w: 896,
+      },
+    },
+  },
+  high_road: {
+    grand: {
+      day: {
+        anchor: [356, 1030],
+        h: 1152,
+        src: require("../buildings/high_road/grand.jour.webp"),
+        w: 896,
+      },
+      night: {
+        anchor: [356, 1030],
+        h: 1152,
+        src: require("../buildings/high_road/grand.nuit.webp"),
+        w: 896,
+      },
+    },
+    legendary: {
+      day: {
+        anchor: [356, 1030],
+        h: 1152,
+        src: require("../buildings/high_road/legendary.jour.webp"),
+        w: 896,
+      },
+      night: {
+        anchor: [356, 1030],
+        h: 1152,
+        src: require("../buildings/high_road/legendary.nuit.webp"),
+        w: 896,
+      },
+    },
+    mythic: {
+      day: {
+        anchor: [356, 1030],
+        h: 1152,
+        src: require("../buildings/high_road/mythic.jour.webp"),
+        w: 896,
+      },
+      night: {
+        anchor: [356, 1030],
+        h: 1152,
+        src: require("../buildings/high_road/mythic.nuit.webp"),
+        w: 896,
+      },
+    },
+    rough: {
+      day: {
+        anchor: [356, 1030],
+        h: 1152,
+        src: require("../buildings/high_road/rough.jour.webp"),
+        w: 896,
+      },
+      night: {
+        anchor: [356, 1030],
+        h: 1152,
+        src: require("../buildings/high_road/rough.nuit.webp"),
+        w: 896,
+      },
+    },
+    solid: {
+      day: {
+        anchor: [356, 1030],
+        h: 1152,
+        src: require("../buildings/high_road/solid.jour.webp"),
+        w: 896,
+      },
+      night: {
+        anchor: [356, 1030],
+        h: 1152,
+        src: require("../buildings/high_road/solid.nuit.webp"),
         w: 896,
       },
     },
@@ -5665,6 +8306,442 @@ const buildings = {
         h: 1024,
         src: require("./lit/monument/monument_fondation.nuit.webp"),
         w: 576,
+      },
+    },
+  },
+  observatory: {
+    grand: {
+      day: {
+        anchor: [448, 1078],
+        h: 1152,
+        src: require("./lit/observatory/grand.jour.webp"),
+        w: 896,
+      },
+      night: {
+        anchor: [448, 1078],
+        h: 1152,
+        src: require("./lit/observatory/grand.nuit.webp"),
+        w: 896,
+      },
+    },
+    legendary: {
+      day: {
+        anchor: [448, 1087],
+        h: 1152,
+        src: require("./lit/observatory/legendary.jour.webp"),
+        w: 896,
+      },
+      night: {
+        anchor: [448, 1087],
+        h: 1152,
+        src: require("./lit/observatory/legendary.nuit.webp"),
+        w: 896,
+      },
+    },
+    mythic: {
+      day: {
+        anchor: [448, 1067],
+        h: 1152,
+        src: require("./lit/observatory/mythic.jour.webp"),
+        w: 896,
+      },
+      night: {
+        anchor: [448, 1067],
+        h: 1152,
+        src: require("./lit/observatory/mythic.nuit.webp"),
+        w: 896,
+      },
+    },
+    rough: {
+      day: {
+        anchor: [448, 1086],
+        h: 1152,
+        src: require("./lit/observatory/rough.jour.webp"),
+        w: 896,
+      },
+      night: {
+        anchor: [448, 1086],
+        h: 1152,
+        src: require("./lit/observatory/rough.nuit.webp"),
+        w: 896,
+      },
+    },
+    solid: {
+      day: {
+        anchor: [448, 1080],
+        h: 1152,
+        src: require("./lit/observatory/solid.jour.webp"),
+        w: 896,
+      },
+      night: {
+        anchor: [448, 1080],
+        h: 1152,
+        src: require("./lit/observatory/solid.nuit.webp"),
+        w: 896,
+      },
+    },
+  },
+  quarry: {
+    grand: {
+      day: { anchor: [448, 1089], h: 1152, src: require("./lit/quarry/grand.jour.webp"), w: 896 },
+      night: { anchor: [448, 1089], h: 1152, src: require("./lit/quarry/grand.nuit.webp"), w: 896 },
+    },
+    legendary: {
+      day: {
+        anchor: [448, 1089],
+        h: 1152,
+        src: require("./lit/quarry/legendary.jour.webp"),
+        w: 896,
+      },
+      night: {
+        anchor: [448, 1089],
+        h: 1152,
+        src: require("./lit/quarry/legendary.nuit.webp"),
+        w: 896,
+      },
+    },
+    mythic: {
+      day: { anchor: [448, 1089], h: 1152, src: require("./lit/quarry/mythic.jour.webp"), w: 896 },
+      night: {
+        anchor: [448, 1089],
+        h: 1152,
+        src: require("./lit/quarry/mythic.nuit.webp"),
+        w: 896,
+      },
+    },
+    rough: {
+      day: { anchor: [448, 1089], h: 1152, src: require("./lit/quarry/rough.jour.webp"), w: 896 },
+      night: { anchor: [448, 1089], h: 1152, src: require("./lit/quarry/rough.nuit.webp"), w: 896 },
+    },
+    solid: {
+      day: { anchor: [448, 1089], h: 1152, src: require("./lit/quarry/solid.jour.webp"), w: 896 },
+      night: { anchor: [448, 1089], h: 1152, src: require("./lit/quarry/solid.nuit.webp"), w: 896 },
+    },
+  },
+  tent: {
+    grand: {
+      day: { anchor: [448, 1093], h: 1156, src: require("./lit/tent/grand.jour.webp"), w: 896 },
+      night: { anchor: [448, 1093], h: 1156, src: require("./lit/tent/grand.nuit.webp"), w: 896 },
+    },
+    legendary: {
+      day: { anchor: [448, 1093], h: 1156, src: require("./lit/tent/legendary.jour.webp"), w: 896 },
+      night: {
+        anchor: [448, 1093],
+        h: 1156,
+        src: require("./lit/tent/legendary.nuit.webp"),
+        w: 896,
+      },
+    },
+    mythic: {
+      day: { anchor: [448, 1093], h: 1156, src: require("./lit/tent/mythic.jour.webp"), w: 896 },
+      night: { anchor: [448, 1093], h: 1156, src: require("./lit/tent/mythic.nuit.webp"), w: 896 },
+    },
+    rough: {
+      day: { anchor: [448, 1093], h: 1156, src: require("./lit/tent/rough.jour.webp"), w: 896 },
+      night: { anchor: [448, 1093], h: 1156, src: require("./lit/tent/rough.nuit.webp"), w: 896 },
+    },
+    solid: {
+      day: { anchor: [448, 1093], h: 1156, src: require("./lit/tent/solid.jour.webp"), w: 896 },
+      night: { anchor: [448, 1093], h: 1156, src: require("./lit/tent/solid.nuit.webp"), w: 896 },
+    },
+  },
+  training_dummy: {
+    grand: {
+      day: {
+        anchor: [356, 998],
+        h: 1152,
+        src: require("./lit/training_dummy/grand.jour.webp"),
+        w: 896,
+      },
+      night: {
+        anchor: [356, 998],
+        h: 1152,
+        src: require("./lit/training_dummy/grand.nuit.webp"),
+        w: 896,
+      },
+    },
+    legendary: {
+      day: {
+        anchor: [356, 997],
+        h: 1152,
+        src: require("./lit/training_dummy/legendary.jour.webp"),
+        w: 896,
+      },
+      night: {
+        anchor: [356, 997],
+        h: 1152,
+        src: require("./lit/training_dummy/legendary.nuit.webp"),
+        w: 896,
+      },
+    },
+    mythic: {
+      day: {
+        anchor: [356, 998],
+        h: 1152,
+        src: require("./lit/training_dummy/mythic.jour.webp"),
+        w: 896,
+      },
+      night: {
+        anchor: [356, 998],
+        h: 1152,
+        src: require("./lit/training_dummy/mythic.nuit.webp"),
+        w: 896,
+      },
+    },
+    rough: {
+      day: {
+        anchor: [448, 1051],
+        h: 1152,
+        src: require("./lit/training_dummy/rough.jour.webp"),
+        w: 896,
+      },
+      night: {
+        anchor: [448, 1051],
+        h: 1152,
+        src: require("./lit/training_dummy/rough.nuit.webp"),
+        w: 896,
+      },
+    },
+    solid: {
+      day: {
+        anchor: [356, 1007],
+        h: 1152,
+        src: require("./lit/training_dummy/solid.jour.webp"),
+        w: 896,
+      },
+      night: {
+        anchor: [356, 1007],
+        h: 1152,
+        src: require("./lit/training_dummy/solid.nuit.webp"),
+        w: 896,
+      },
+    },
+  },
+  watchtower: {
+    grand: {
+      day: {
+        anchor: [448, 1089],
+        h: 1152,
+        src: require("./lit/watchtower/grand.jour.webp"),
+        w: 896,
+      },
+      night: {
+        anchor: [448, 1089],
+        h: 1152,
+        src: require("./lit/watchtower/grand.nuit.webp"),
+        w: 896,
+      },
+    },
+    legendary: {
+      day: {
+        anchor: [448, 1089],
+        h: 1152,
+        src: require("./lit/watchtower/legendary.jour.webp"),
+        w: 896,
+      },
+      night: {
+        anchor: [448, 1089],
+        h: 1152,
+        src: require("./lit/watchtower/legendary.nuit.webp"),
+        w: 896,
+      },
+    },
+    mythic: {
+      day: {
+        anchor: [448, 1088],
+        h: 1152,
+        src: require("./lit/watchtower/mythic.jour.webp"),
+        w: 896,
+      },
+      night: {
+        anchor: [448, 1088],
+        h: 1152,
+        src: require("./lit/watchtower/mythic.nuit.webp"),
+        w: 896,
+      },
+    },
+    rough: {
+      day: {
+        anchor: [448, 1083],
+        h: 1152,
+        src: require("./lit/watchtower/rough.jour.webp"),
+        w: 896,
+      },
+      night: {
+        anchor: [448, 1083],
+        h: 1152,
+        src: require("./lit/watchtower/rough.nuit.webp"),
+        w: 896,
+      },
+    },
+    solid: {
+      day: {
+        anchor: [448, 1089],
+        h: 1152,
+        src: require("./lit/watchtower/solid.jour.webp"),
+        w: 896,
+      },
+      night: {
+        anchor: [448, 1089],
+        h: 1152,
+        src: require("./lit/watchtower/solid.nuit.webp"),
+        w: 896,
+      },
+    },
+  },
+  well: {
+    grand: {
+      day: { anchor: [448, 1084], h: 1165, src: require("./lit/well/grand.jour.webp"), w: 896 },
+      night: { anchor: [448, 1084], h: 1165, src: require("./lit/well/grand.nuit.webp"), w: 896 },
+    },
+    legendary: {
+      day: { anchor: [448, 1083], h: 1165, src: require("./lit/well/legendary.jour.webp"), w: 896 },
+      night: {
+        anchor: [448, 1083],
+        h: 1165,
+        src: require("./lit/well/legendary.nuit.webp"),
+        w: 896,
+      },
+    },
+    mythic: {
+      day: { anchor: [448, 1076], h: 1165, src: require("./lit/well/mythic.jour.webp"), w: 896 },
+      night: { anchor: [448, 1076], h: 1165, src: require("./lit/well/mythic.nuit.webp"), w: 896 },
+    },
+    rough: {
+      day: { anchor: [448, 1097], h: 1165, src: require("./lit/well/rough.jour.webp"), w: 896 },
+      night: { anchor: [448, 1097], h: 1165, src: require("./lit/well/rough.nuit.webp"), w: 896 },
+    },
+    solid: {
+      day: { anchor: [448, 1096], h: 1165, src: require("./lit/well/solid.jour.webp"), w: 896 },
+      night: { anchor: [448, 1096], h: 1165, src: require("./lit/well/solid.nuit.webp"), w: 896 },
+    },
+  },
+  windmill: {
+    grand: {
+      day: { anchor: [448, 1088], h: 1157, src: require("./lit/windmill/grand.jour.webp"), w: 896 },
+      night: {
+        anchor: [448, 1088],
+        h: 1157,
+        src: require("./lit/windmill/grand.nuit.webp"),
+        w: 896,
+      },
+    },
+    legendary: {
+      day: {
+        anchor: [448, 1093],
+        h: 1157,
+        src: require("./lit/windmill/legendary.jour.webp"),
+        w: 896,
+      },
+      night: {
+        anchor: [448, 1093],
+        h: 1157,
+        src: require("./lit/windmill/legendary.nuit.webp"),
+        w: 896,
+      },
+    },
+    mythic: {
+      day: {
+        anchor: [448, 1088],
+        h: 1157,
+        src: require("./lit/windmill/mythic.jour.webp"),
+        w: 896,
+      },
+      night: {
+        anchor: [448, 1088],
+        h: 1157,
+        src: require("./lit/windmill/mythic.nuit.webp"),
+        w: 896,
+      },
+    },
+    rough: {
+      day: { anchor: [448, 1085], h: 1157, src: require("./lit/windmill/rough.jour.webp"), w: 896 },
+      night: {
+        anchor: [448, 1085],
+        h: 1157,
+        src: require("./lit/windmill/rough.nuit.webp"),
+        w: 896,
+      },
+    },
+    solid: {
+      day: { anchor: [448, 1076], h: 1157, src: require("./lit/windmill/solid.jour.webp"), w: 896 },
+      night: {
+        anchor: [448, 1076],
+        h: 1157,
+        src: require("./lit/windmill/solid.nuit.webp"),
+        w: 896,
+      },
+    },
+  },
+  wizard_tower: {
+    grand: {
+      day: {
+        anchor: [448, 1078],
+        h: 1152,
+        src: require("./lit/wizard_tower/grand.jour.webp"),
+        w: 896,
+      },
+      night: {
+        anchor: [448, 1078],
+        h: 1152,
+        src: require("./lit/wizard_tower/grand.nuit.webp"),
+        w: 896,
+      },
+    },
+    legendary: {
+      day: {
+        anchor: [448, 1074],
+        h: 1152,
+        src: require("./lit/wizard_tower/legendary.jour.webp"),
+        w: 896,
+      },
+      night: {
+        anchor: [448, 1074],
+        h: 1152,
+        src: require("./lit/wizard_tower/legendary.nuit.webp"),
+        w: 896,
+      },
+    },
+    mythic: {
+      day: {
+        anchor: [448, 1070],
+        h: 1152,
+        src: require("./lit/wizard_tower/mythic.jour.webp"),
+        w: 896,
+      },
+      night: {
+        anchor: [448, 1070],
+        h: 1152,
+        src: require("./lit/wizard_tower/mythic.nuit.webp"),
+        w: 896,
+      },
+    },
+    rough: {
+      day: {
+        anchor: [448, 1089],
+        h: 1152,
+        src: require("./lit/wizard_tower/rough.jour.webp"),
+        w: 896,
+      },
+      night: {
+        anchor: [448, 1089],
+        h: 1152,
+        src: require("./lit/wizard_tower/rough.nuit.webp"),
+        w: 896,
+      },
+    },
+    solid: {
+      day: {
+        anchor: [448, 1082],
+        h: 1152,
+        src: require("./lit/wizard_tower/solid.jour.webp"),
+        w: 896,
+      },
+      night: {
+        anchor: [448, 1082],
+        h: 1152,
+        src: require("./lit/wizard_tower/solid.nuit.webp"),
+        w: 896,
       },
     },
   },

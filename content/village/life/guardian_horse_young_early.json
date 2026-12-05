@@ -19,7 +19,7 @@
     "scale": 1.3333333333333333,
     "day": "assets/images/village/iso/creatures/guardian_horse_young.webp",
     "night": "assets/images/village/iso/creatures/guardian_horse_young.nuit.webp",
-    "production": false
+    "production": true
   },
   "rest": [4],
   "rare": {

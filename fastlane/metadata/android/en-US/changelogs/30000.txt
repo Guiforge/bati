@@ -1,3 +1,4 @@
+- Your village becomes a living map: tap a building to see what makes it grow.
 - Your flame is banked instead of vanishing, and its count stays written, in the Journal and on the widget.
 - When a boss cracks and leaves, your victory says your session did it.
 - Two bosses have new names (Firescale, the Iron Baron), and every rematch has a new title.

@@ -1,5 +1,4 @@
-// INTEGRATION and ALENTOURS: all on in a local build (dev, .perf), all off in a published one
-// (application id exactly com.guiforge.bati) and under jest.
+// INTEGRATION and ALENTOURS: all on in every build (published ones included, 3.0.0), all off under jest.
 
 const flags = (opts: { dev: boolean; uri: string; env: string }) => {
   const g = globalThis as { __DEV__?: boolean };
@@ -23,12 +22,13 @@ const PUBLIE = "file:///data/user/0/com.guiforge.bati/files/";
 const tout = (m: NonNullable<ReturnType<typeof flags>>) => Object.values(m.ALENTOURS);
 
 describe("the iso flags by build", () => {
-  test("a published build keeps everything off", () => {
+  test("a published build turns everything on", () => {
     const m = flags({ dev: false, uri: PUBLIE, env: "production" });
-    expect(m?.INTEGRATION).toBe(false);
-    expect(m?.BATIMENT_MOTEUR).toBe(false);
-    expect(Object.values(m?.BLD_PEINTS ?? {}).every((v) => v === false)).toBe(true);
-    expect(m && tout(m)).toEqual([false, false, false]);
+    expect(m?.INTEGRATION).toBe(true);
+    expect(m?.BATIMENT_MOTEUR).toBe(true);
+    expect(m?.RITUEL).toBe(true);
+    expect(Object.values(m?.BLD_PEINTS ?? {}).every((v) => v === true)).toBe(true);
+    expect(m && tout(m)).toEqual([true, true, true]);
   });
 
   test("a .perf release turns everything on", () => {

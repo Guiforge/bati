@@ -119,30 +119,6 @@ export async function getPausePeriods(): Promise<PausePeriod[]> {
   return parsePausePeriods(rows[0]?.value);
 }
 
-/** Sessions per day, keyed by local midnight — the unit every window below counts in. */
-function groupByDay(performedAt: Date[]): Map<number, number> {
-  const byDay = new Map<number, number>();
-
-  for (const date of performedAt) {
-    const key = startOfDay(date).getTime();
-    byDay.set(key, (byDay.get(key) ?? 0) + 1);
-  }
-
-  return byDay;
-}
-
-function countInWindow(byDay: Map<number, number>, endDay: Date, lengthDays: number): number {
-  let total = 0;
-  let cursor = endDay;
-
-  for (let i = 0; i < lengthDays; i++) {
-    total += byDay.get(cursor.getTime()) ?? 0;
-    cursor = shiftDays(cursor, -1);
-  }
-
-  return total;
-}
-
 const DAY_MS = 24 * 60 * 60 * 1000;
 /** How far past today the flame is read, for "lit until". */
 const LIT_FORECAST_DAYS = WINDOW_DAYS * 2;
@@ -487,21 +463,31 @@ export function getStreakInfo(): Promise<StreakInfo> {
 }
 
 /**
- * Sessions in the flame's own trailing 7-day window, against the hero's quota — the weekly
- * widget's whole data source. Deliberately the same window `isLit` measures (not the calendar
- * week), so the two widgets can never disagree about what "this week" means.
+ * Sessions in the flame's own trailing 7-day window, against the hero's quota: the weekly
+ * widget's whole data source. The count is the flame's own `inWindow`, paused days (M-04) taken
+ * off the timeline exactly as the flame takes them, so the two can never disagree about what
+ * "this week" means.
  */
-export async function getWeeklyProgress(): Promise<{ done: number; quota: number }> {
-  const [quota, rows] = await Promise.all([
+export async function getWeeklyProgress(
+  now = new Date(),
+): Promise<{ done: number; quota: number }> {
+  const [quota, pauses, rows] = await Promise.all([
     getWeeklyQuota(),
+    getPausePeriods(),
     db
       .select({ performedAt: completedQuest.performedAt })
       .from(completedQuest)
       .where(countsAsSession()),
   ]);
 
-  const byDay = groupByDay(rows.map((r) => r.performedAt));
-  return { done: countInWindow(byDay, startOfDay(new Date()), WINDOW_DAYS), quota };
+  const { inWindow } = calculateStreakFromSessions(
+    rows.map((r) => r.performedAt),
+    quota,
+    now,
+    FLAME_PIVOT,
+    pauses,
+  );
+  return { done: inWindow, quota };
 }
 
 /**

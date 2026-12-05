@@ -1,4 +1,5 @@
 import type { WidgetTaskHandlerProps } from "react-native-android-widget";
+import { rawColors } from "../constants/rawColors";
 import * as schema from "../db/schema";
 import { clientMock, createTestDb } from "./helpers/testDb";
 
@@ -37,6 +38,7 @@ describe("src/widget", () => {
     jest.doMock("react-native-android-widget", () => ({
       FlexWidget: renderNothing,
       TextWidget: renderNothing,
+      SvgWidget: renderNothing,
       requestWidgetUpdate: jest.fn().mockResolvedValue(undefined),
     }));
     // The real `expo-localization`, so the widget resolves its language through the same
@@ -207,7 +209,7 @@ describe("src/widget", () => {
     await widget().widgetTaskHandler(props);
 
     const texts = textsOf(renderWidget);
-    expect(texts).toContain("🔥 12");
+    expect(texts).toContain("12");
     expect(texts).toContain("banked");
     expect(texts).not.toContain("days");
   });
@@ -239,7 +241,7 @@ describe("src/widget", () => {
       (require("../db/streaks") as typeof import("../db/streaks")).invalidateStreakInfo();
       const { props, renderWidget } = taskProps("Flame");
       await widget().widgetTaskHandler(props);
-      expect(textsOf(renderWidget)).toContain("🔥");
+      expect(textsOf(renderWidget).join("")).not.toMatch(/\d/);
       expect(textsOf(renderWidget)).toContain("banked");
     });
 
@@ -261,8 +263,150 @@ describe("src/widget", () => {
     await widget().widgetTaskHandler(props);
 
     const texts = textsOf(renderWidget);
-    expect(texts.some((x) => /^🔥 \d+$/.test(x))).toBe(true);
+    expect(texts.some((x) => /^\d+$/.test(x))).toBe(true);
     expect(texts).toContain("days in all");
+  });
+
+  /** Every node's props the element draws, by running its component the way the OS bridge would. */
+  function propsOf(renderWidget: jest.Mock, override: object = {}): Record<string, unknown>[] {
+    const element = renderWidget.mock.calls[0][0] as {
+      type: (p: object) => unknown;
+      props: object;
+    };
+    const all: Record<string, unknown>[] = [];
+    const walk = (node: unknown) => {
+      if (Array.isArray(node)) node.forEach(walk);
+      else if (node && typeof node === "object" && "props" in node) {
+        const p = (node as { props: Record<string, unknown> }).props;
+        all.push(p);
+        walk(p.children);
+      }
+    };
+    walk(element.type({ ...element.props, ...override }));
+    return all;
+  }
+
+  describe("glyphs, not emoji", () => {
+    const emoji = /\p{Extended_Pictographic}/u;
+
+    test.each(["Flame", "Weekly"] as const)("%s draws no emoji and an SVG glyph", async (name) => {
+      await addSession(1);
+      (require("../db/streaks") as typeof import("../db/streaks")).invalidateStreakInfo();
+      const { props, renderWidget } = taskProps(name);
+      await widget().widgetTaskHandler(props);
+
+      const nodes = propsOf(renderWidget, name === "Weekly" ? { done: 1, quota: 3 } : {});
+      expect(
+        nodes
+          .filter((n) => typeof n.text === "string")
+          .map((n) => n.text)
+          .join(" "),
+      ).not.toMatch(emoji);
+      expect(nodes.some((n) => typeof n.svg === "string" && n.svg.includes("<path"))).toBe(true);
+    });
+
+    test("the flame glyph is braise when lit, muted when banked, ember when unfed in the evening", () => {
+      const { flameCell } = widget();
+      const noon = new Date(2026, 11, 5, 12, 0);
+      const night = new Date(2026, 11, 5, 21, 0);
+      const fed = { current: 12, dormant: 0, lastWorkoutDate: "2026-12-05" };
+      const unfed = { current: 12, dormant: 0, lastWorkoutDate: "2026-12-04" };
+      expect(flameCell(unfed, 0, noon).glyph).toBe("lit");
+      expect(flameCell(unfed, 0, new Date(2026, 11, 5, 19, 59)).glyph).toBe("lit");
+      expect(flameCell(unfed, 0, night).glyph).toBe("ember");
+      expect(flameCell(fed, 0, night).glyph).toBe("lit");
+      // A pause is a promise of no pressure: no dimming on a paused day.
+      const pause = [{ from: "2026-12-04", until: "2026-12-10" }];
+      expect(flameCell(unfed, 0, night, pause).glyph).toBe("lit");
+      expect(flameCell(unfed, 0, night, [{ from: "2026-11-01", until: "2026-12-05" }]).glyph).toBe(
+        "ember",
+      );
+      // A banked flame is already out: nothing to dim.
+      expect(flameCell({ current: 0, dormant: 40 }, 0, night).glyph).toBe("out");
+    });
+
+    test("the glyph's fill follows its state", async () => {
+      const { props, renderWidget } = taskProps("Flame");
+      await widget().widgetTaskHandler(props);
+      const fill = (glyph: string) => {
+        const svg = propsOf(renderWidget, { glyph }).find((n) => typeof n.svg === "string")?.svg;
+        return String(svg);
+      };
+      expect(fill("lit")).toContain(`fill="${rawColors.primaryText}"`);
+      expect(fill("ember")).toContain(`fill="${rawColors.isoFlamme}"`);
+      expect(fill("out")).toContain(`fill="${rawColors.muted}"`);
+    });
+
+    test("level dots are ember, the last lit one at its heart", async () => {
+      const { props, renderWidget } = taskProps("Flame");
+      await widget().widgetTaskHandler(props);
+      const dots = propsOf(renderWidget, { flameLevel: 3 })
+        .map((n) => n.style as { backgroundColor?: string; width?: number } | undefined)
+        .filter((st) => st?.backgroundColor && st.width === 8)
+        .map((st) => st?.backgroundColor);
+      expect(dots).toEqual([
+        rawColors.isoFlamme,
+        rawColors.isoFlamme,
+        rawColors.isoFlammeCoeur,
+        rawColors.muted,
+        rawColors.muted,
+      ]);
+    });
+  });
+
+  describe("the weekly bar", () => {
+    async function weekly(done: number, quota: number) {
+      const { props, renderWidget } = taskProps("Weekly");
+      await widget().widgetTaskHandler(props);
+      return propsOf(renderWidget, { done, quota });
+    }
+
+    test("one segment per sworn session, the done ones gold, on a gold800 track", async () => {
+      const nodes = await weekly(1, 3);
+      const track = nodes.find(
+        (n) => (n.style as { backgroundColor?: string }).backgroundColor === rawColors.gold800,
+      );
+      const segments =
+        (track?.children as { props: { style: { backgroundColor?: string } } }[]) ?? [];
+      expect(segments.map((x) => x.props.style.backgroundColor)).toEqual([
+        rawColors.resourceGold,
+        undefined,
+        undefined,
+      ]);
+    });
+
+    test("the count turns gold only once the quota is met", async () => {
+      const color = (nodes: Record<string, unknown>[], text: string) =>
+        (nodes.find((n) => n.text === text)?.style as { color: string } | undefined)?.color;
+      expect(color(await weekly(2, 3), "2/3")).toBe(rawColors.text);
+      expect(color(await weekly(3, 3), "3/3")).toBe(rawColors.resourceGold);
+    });
+  });
+
+  describe("tap and screen reader", () => {
+    test("each widget opens its own screen, by deep link", async () => {
+      for (const [name, uri] of [
+        ["Flame", "bati:///journal"],
+        ["Weekly", "bati:///oath"],
+      ] as const) {
+        const { props, renderWidget } = taskProps(name);
+        await widget().widgetTaskHandler(props);
+        const root = propsOf(renderWidget)[0];
+        expect(root).toMatchObject({ clickAction: "OPEN_URI", clickActionData: { uri } });
+      }
+    });
+
+    test("the root reads aloud in the widget's own language", async () => {
+      const label = async (name: "Flame" | "Weekly", lang: string, extra: object) => {
+        const { props, renderWidget } = taskProps(name);
+        await widget().widgetTaskHandler(props);
+        return propsOf(renderWidget, { lang, ...extra })[0]?.accessibilityLabel;
+      };
+      expect(await label("Flame", "en", { streak: 12, unit: "days" })).toBe("Flame, 12 days");
+      expect(await label("Flame", "fr", { streak: 12, unit: "days" })).toBe("Flamme, 12 jours");
+      expect(await label("Flame", "ru", { streak: 2, unit: "days" })).toBe("Пламя, 2 дня");
+      expect(await label("Weekly", "es", { done: 2, quota: 3 })).toBe("Semana, 2/3 sesiones");
+    });
   });
 
   test("the unit under the number agrees with it, in each language's own plural rule", () => {

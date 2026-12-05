@@ -1375,7 +1375,7 @@
     "tonight_tier_9": "{{subject}} devient une Cité florissante.",
     "tonight_tier_10": "{{subject}} devient une {{tier}}.",
     "tonight_tier_11": "{{subject}} devient une {{tier}}.",
-    "tonight_tier_12": "{{subject}} devient une Capitale éternelle.",
+    "tonight_tier_12": "{{subject}} devient une Capitale.",
     "tonight_tier_body": "Niveau {{level}}. Le village change d'allure.",
     "tonight_tier_plain": "Le village change d'allure.",
     "feast_view_village": "Voir {{name}}",
@@ -1790,7 +1790,7 @@
     "flame_2": "Braise",
     "flame_3": "Brasier",
     "flame_4": "Fournaise",
-    "flame_5": "Éternelle",
+    "flame_5": "Soleil",
     "detail_tier_driver": "Grandit avec toi, niveau {{level}}",
     "detail_muscle_driver": "Muscle visé : {{muscle}}, {{volume}} reps",
     "detail_style_driver": "{{volume}} reps de {{style}}",
@@ -1984,7 +1984,7 @@
       "9": "Cité florissante",
       "10": "Citadelle",
       "11": "Métropole",
-      "12": "Capitale éternelle"
+      "12": "Capitale"
     },
     "buildings": {
       "campfire": "Feu de camp",

@@ -833,7 +833,7 @@
     "tonight_tier_9": "{{subject}} 成了繁荣之城。",
     "tonight_tier_10": "{{subject}} 成了{{tier}}。",
     "tonight_tier_11": "{{subject}} 成了{{tier}}。",
-    "tonight_tier_12": "{{subject}} 成了永恒王都。",
+    "tonight_tier_12": "{{subject}} 成了都城。",
     "tonight_tier_body": "等级 {{level}}，村庄换了新颜。",
     "tonight_tier_plain": "村庄换了新颜。",
     "feast_view_village": "看看{{name}}",
@@ -1484,7 +1484,7 @@
     "flame_2": "余烬",
     "flame_3": "烈焰",
     "flame_4": "燎原",
-    "flame_5": "永恒",
+    "flame_5": "烈日",
     "detail_tier_driver": "随你成长，等级 {{level}}",
     "detail_muscle_driver": "{{muscle}}训练 {{volume}} 次",
     "detail_style_driver": "{{style}} {{volume}} 次",
@@ -1630,7 +1630,7 @@
       "9": "繁荣之城",
       "10": "城堡",
       "11": "大都",
-      "12": "永恒王都"
+      "12": "都城"
     },
     "buildings": {
       "campfire": "篝火",

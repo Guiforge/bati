@@ -884,7 +884,7 @@
     "tonight_tier_9": "{{subject}} wird zur Blühenden Stadt.",
     "tonight_tier_10": "{{subject}} wird zur {{tier}}.",
     "tonight_tier_11": "{{subject}} wird zur {{tier}}.",
-    "tonight_tier_12": "{{subject}} wird zur Ewigen Hauptstadt.",
+    "tonight_tier_12": "{{subject}} wird zur Hauptstadt.",
     "tonight_tier_body": "Level {{level}}. Das Dorf bekommt ein neues Gesicht.",
     "tonight_tier_plain": "Das Dorf bekommt ein neues Gesicht.",
     "feast_view_village": "{{name}} ansehen",
@@ -1696,7 +1696,7 @@
     "flame_2": "Glut",
     "flame_3": "Lohe",
     "flame_4": "Feuersbrunst",
-    "flame_5": "Ewig",
+    "flame_5": "Sonne",
     "detail_tier_driver": "Wächst mit dir, Level {{level}}",
     "detail_muscle_driver": "{{volume}} Wdh. {{muscle}}",
     "detail_style_driver": "{{volume}} Wdh. {{style}}",
@@ -1871,7 +1871,7 @@
       "9": "Blühende Stadt",
       "10": "Zitadelle",
       "11": "Metropole",
-      "12": "Ewige Hauptstadt"
+      "12": "Hauptstadt"
     },
     "buildings": {
       "campfire": "Lagerfeuer",

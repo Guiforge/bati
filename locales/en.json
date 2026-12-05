@@ -884,7 +884,7 @@
     "tonight_tier_9": "{{subject}} becomes a Flourishing City.",
     "tonight_tier_10": "{{subject}} becomes a {{tier}}.",
     "tonight_tier_11": "{{subject}} becomes a {{tier}}.",
-    "tonight_tier_12": "{{subject}} becomes an Eternal Capital.",
+    "tonight_tier_12": "{{subject}} becomes a Capital.",
     "tonight_tier_body": "Level {{level}}. The village takes on a new look.",
     "tonight_tier_plain": "The village takes on a new look.",
     "feast_view_village": "See {{name}}",
@@ -1696,7 +1696,7 @@
     "flame_2": "Ember",
     "flame_3": "Blaze",
     "flame_4": "Inferno",
-    "flame_5": "Eternal",
+    "flame_5": "Sun",
     "detail_tier_driver": "Grows with you, level {{level}}",
     "detail_muscle_driver": "{{volume}} reps of {{muscle}} training",
     "detail_style_driver": "{{volume}} reps of {{style}}",
@@ -1871,7 +1871,7 @@
       "9": "Flourishing City",
       "10": "Citadel",
       "11": "Metropolis",
-      "12": "Eternal Capital"
+      "12": "Capital"
     },
     "buildings": {
       "campfire": "Campfire",

@@ -135,6 +135,18 @@ tags:
     visible:
       id: "village-screen"
     timeout: 30000
+# The iso map decodes every sprite before its first frame (village-waiting, VillageMap.tsx): about
+# 30 s cold on an x86 AVD, and the shot caught the waiting flame on an empty field. The flame
+# mounts only after 1 s, so wait for it to appear before waiting for it to go.
+- extendedWaitUntil:
+    visible:
+      id: "village-waiting"
+    timeout: 5000
+    optional: true
+- extendedWaitUntil:
+    notVisible:
+      id: "village-waiting"
+    timeout: 120000
 # The villager's bubble covers the citadel for a few seconds after the tab opens, in some locales
 # only. Wait it out (a tap would land on the pressable cameo) so every locale shows the same state.
 - extendedWaitUntil:

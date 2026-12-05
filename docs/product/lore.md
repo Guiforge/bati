@@ -154,7 +154,7 @@ Règle d'ordre : les premiers visiteurs qu'un joueur rencontre viennent du pays 
   - **Le choisir.** Dès qu'il est là, tu peux en prendre un autre parmi les six, dans les Réglages (« Ton gardien ») ou dans la feuille du blason. Un losange d'encre marque un choix fait à la main.
   - **Un second animal** rejoint le blason quand une autre pratique atteint 20 séances et 30 % du total. Ce n'est jamais le sanglier. Il se pose en bordure de l'écu et il y reste, sauf si tu choisis à la main le sanglier, qui prend alors tout l'écu.
   - **Il vieillit** avec les séances de la pratique qui l'a fait venir : adulte à 40, vénérable à 200, légendaire à 500. Pour le sanglier, toutes les séances comptent. L'animal que tu as choisi à la main porte le même âge. Tout est relu depuis ton journal : supprimer ou fusionner des séances peut le faire changer. Rien d'autre ne le fait reculer, ni une pause, ni une semaine vide, ni la Flamme.
-  - **Ses robes.** Une robe d'hiver selon le mois et l'hémisphère, à partir d'adulte et jamais pour l'hermine. Une robe rare à partir d'adulte, quand ta meilleure flamme a atteint Éternelle et que sa peinture existe ; tu peux la ranger. Elles se gagnent ou elles viennent avec la saison. Elles ne s'achètent pas.
+  - **Ses robes.** Une robe d'hiver selon le mois et l'hémisphère, à partir d'adulte et jamais pour l'hermine. Une robe rare à partir d'adulte, quand ta meilleure flamme a atteint Soleil et que sa peinture existe ; tu peux la ranger. Elles se gagnent ou elles viennent avec la saison. Elles ne s'achètent pas.
   - **Où on le voit.** Dans le titre du village, sur le blason, avec sa ligne : « {{animal}} veille sur {{place}}. » (`village.crest_line_one`, et ses formes `_pair`, `_boar`, `_t`, `components/village/crestLine.ts`). Dans la feuille du blason, à sa fête d'arrivée, dans « Ce soir » et dans les Réglages. Sur la carte, vivant (plus bas). Nulle part ailleurs : ni à l'accueil, ni pendant la séance, ni dans l'onboarding, ni dans une notification, ni sur le widget, ni sur les cartes de partage.
   - **Deux dessins, un cadre.** Le blason dessiné (`components/village/Crest.tsx`) et le portrait peint (53 images, `constants/animalPortraits.ts`). L'écu est ce que les six ont en commun : là où le portrait est montré, le blason l'est aussi.
 - *Dans l'app (v3.0), sur la carte* : le gardien vit sur la carte, peint pour les six espèces et leurs quatre âges (`content/village/life/guardian_*.json`), à une place à lui qui change avec le niveau du village. Il veille, regarde, fait quelques pas ; rien de ce qu'il fait ne lit la flamme. Avant son arrivée, aux niveaux 1 à 4 du village, deux yeux guettent depuis un couvert, avec un coup d'œil de temps en temps (`guardian_eyes.json`). Sa statue existe comme entité, mais elle n'est ni dessinée ni tapable (G8L-71, `src/engine/scene/square.ts`) : son libellé `village.iso.statue` existe dans les six fichiers et aucun toucher ne l'atteint. Aucun blason, aucun emblème de pratique, aucun animal du blason sur un bâtiment ou une bannière : le blason vit dans le titre du village.
@@ -737,7 +737,7 @@ Leur barre est leur obstination. Elles réclament quelque chose, finissent par l
 
 **Dans l'app (v3.0).** C'est le feu du village, celui du Feu de camp. Elle compte des **jours de constance**, pas des jours d'entraînement : un jour est allumé quand les sept derniers jours tiennent ton quota de séances, ou quand la semaine d'avant le tenait. Le repos ne coûte rien, et une semaine vide est pardonnée.
 
-- **Elle grandit par paliers** (`village.flame_*`) : Étincelle à 3 jours, Braise à 7, Brasier à 14, Fournaise à 30, Éternelle à 100. Le palier et le chiffre affichés sont ceux de la flamme du moment (`current`), jamais un total ni le record.
+- **Elle grandit par paliers** (`village.flame_*`) : Étincelle à 3 jours, Braise à 7, Brasier à 14, Fournaise à 30, Soleil à 100. Le palier et le chiffre affichés sont ceux de la flamme du moment (`current`), jamais un total ni le record.
 - **Elle dort plutôt que de s'éteindre.** Après deux semaines sous le quota, le feu baisse et le compte est gardé, sans retomber à zéro. Une séance qui compte relance tout : au quota, la flamme reprend au jour d'après, au même palier qu'avant. Le compte ne part qu'après 56 jours sans aucune séance, et les jours du trou ne sont jamais comptés.
 - **Une pause** (Réglages, « Pause et zone ménagée ») est un jour qui n'existe pas pour la Flamme : elle reprend exactement où elle était.
 - **Une zone ménagée** ne change rien à la Flamme : les autres séances la nourrissent.
@@ -794,8 +794,6 @@ Rallumage (famille de pluriel sur `{{count}}`, chiffre affiché par `{{days}}`, 
 Changement de palier (Plus tard, aucun emplacement) :
 
 9. « Braise. Le chien a choisi son côté du feu. »
-10. « Éternelle ? Le Ménestrel jure qu'il l'avait chantée. La tavernière en doute. »
-   en : "Eternal? The Minstrel swears he sang it first. The innkeeper has her doubts."
 
 ### 6.2 Le Serment
 

@@ -917,7 +917,7 @@
     "tonight_tier_9": "{{subject}} теперь — Цветущий город.",
     "tonight_tier_10": "{{subject}} теперь — {{tier}}.",
     "tonight_tier_11": "{{subject}} теперь — {{tier}}.",
-    "tonight_tier_12": "{{subject}} теперь — Вечная столица.",
+    "tonight_tier_12": "{{subject}} теперь — Столица.",
     "tonight_tier_body": "Уровень {{level}}. Деревня меняет вид.",
     "tonight_tier_plain": "Деревня меняет вид.",
     "feast_view_village": "Открыть: {{name}}",
@@ -1708,7 +1708,7 @@
     "flame_2": "Уголёк",
     "flame_3": "Зарево",
     "flame_4": "Пожар",
-    "flame_5": "Вечное",
+    "flame_5": "Солнце",
     "detail_tier_driver": "Растёт вместе с тобой, уровень {{level}}",
     "detail_muscle_driver": "{{volume}} повторов тренировки {{muscle}}",
     "detail_style_driver": "{{volume}} повторов {{style}}",
@@ -1860,7 +1860,7 @@
       "9": "Цветущий город",
       "10": "Цитадель",
       "11": "Великий город",
-      "12": "Вечная столица"
+      "12": "Столица"
     },
     "buildings": {
       "campfire": "Костёр",

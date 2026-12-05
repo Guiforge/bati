@@ -60,6 +60,7 @@ describe("android adaptive layout", () => {
     "android.hardware.screen.portrait",
     "android.hardware.location",
     "android.hardware.location.gps",
+    "android.hardware.wifi",
   ])("%s is declared optional", (name) => {
     const manifest = read("android", "app", "src", "main", "AndroidManifest.xml");
     expect(manifest).toMatch(
@@ -68,6 +69,25 @@ describe("android adaptive layout", () => {
       ),
     );
   });
+
+  test.each(["android.hardware.camera", "android.hardware.camera.autofocus"])(
+    "%s is declared optional by the scanner module",
+    (name) => {
+      const manifest = read(
+        "modules",
+        "bati-scanner",
+        "android",
+        "src",
+        "main",
+        "AndroidManifest.xml",
+      );
+      expect(manifest).toMatch(
+        new RegExp(
+          `<uses-feature android:name="${name.replaceAll(".", "\\.")}" android:required="false"/>`,
+        ),
+      );
+    },
+  );
 
   test("the activity accepts being resized", () => {
     const manifest = read("android", "app", "src", "main", "AndroidManifest.xml");

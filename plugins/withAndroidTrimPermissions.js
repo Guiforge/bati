@@ -74,7 +74,12 @@ module.exports = function withAndroidTrimPermissions(config) {
     manifest["uses-permission"] = [
       ...existing.filter((p) => !remove.includes(p.$?.["android:name"])),
       ...remove.map((name) => ({
-        $: { "android:name": name, "tools:node": "remove" },
+        $: {
+          "android:name": name,
+          "tools:node": "remove",
+          // Lint's ScopedStorage check reads the marker as a request for the permission it deletes.
+          ...(name.endsWith("_EXTERNAL_STORAGE") ? { "tools:ignore": "ScopedStorage" } : {}),
+        },
       })),
     ];
 

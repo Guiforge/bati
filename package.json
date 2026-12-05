@@ -148,7 +148,7 @@
     "jest-environment-jsdom": "30.4.1",
     "minimatch@>=7.0.0 <11.0.1": "^11.0.9"
   },
-  "version": "2.17.0",
+  "version": "3.0.0",
   "license": "MIT",
   "reanimated": {
     "staticFeatureFlags": {

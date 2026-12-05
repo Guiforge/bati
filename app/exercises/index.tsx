@@ -25,7 +25,13 @@ import {
 import { toggleInSet } from "@/constants/questFilters";
 import { ADMIN_CREATOR, type Exercise, heroFirst, listExercises } from "@/db/exercises";
 import { EQUIPMENT_LABELS, MUSCLE_LABELS } from "@/db/labels";
-import type { EquipmentCode, MovementPattern, MuscleCode } from "@/db/schema";
+import {
+  type EquipmentCode,
+  type ExerciseStyle,
+  exerciseStyles,
+  type MovementPattern,
+  type MuscleCode,
+} from "@/db/schema";
 import { localizedName } from "@/src/i18n/localized";
 import { reportError } from "@/src/reportError";
 import { useSettingsStore } from "@/stores/settings";
@@ -34,6 +40,9 @@ type LoadState =
   | { status: "loading"; exercises: Exercise[] }
   | { status: "ready"; exercises: Exercise[] }
   | { status: "error"; exercises: Exercise[] };
+
+// An outing is not a movement you pick from a library, so it is not a chip.
+const FILTERABLE_STYLES = exerciseStyles.filter((s) => s !== "expedition");
 
 const ANDROID_MIN_BOTTOM_INSET = 24;
 
@@ -150,10 +159,11 @@ export default function ExerciseCatalogue() {
 
   const [state, setState] = useState<LoadState>({ status: "loading", exercises: [] });
   // The Forge's "See all" arrives with the hero's own movements already chosen.
-  const { mine } = useLocalSearchParams<{ mine?: string }>();
+  const { mine, style } = useLocalSearchParams<{ mine?: string; style?: string }>();
   const [filters, setFilters] = useState<ExerciseFilters>({
     ...NO_EXERCISE_FILTERS,
     mine: mine === "1",
+    styles: new Set(FILTERABLE_STYLES.filter((s) => s === style)),
   });
 
   const load = useCallback(async () => {
@@ -189,6 +199,8 @@ export default function ExerciseCatalogue() {
     setFilters((f) => ({ ...f, equipment: toggleInSet(f.equipment, e) }));
   const togglePattern = (p: MovementPattern) =>
     setFilters((f) => ({ ...f, patterns: toggleInSet(f.patterns, p) }));
+  const toggleStyle = (s: ExerciseStyle) =>
+    setFilters((f) => ({ ...f, styles: toggleInSet(f.styles, s) }));
   const toggleLadder = () => setFilters((f) => ({ ...f, ladderOnly: !f.ladderOnly }));
   const toggleMine = () => setFilters((f) => ({ ...f, mine: !f.mine }));
   const toggleRetired = () => setFilters((f) => ({ ...f, retired: !f.retired }));
@@ -234,6 +246,8 @@ export default function ExerciseCatalogue() {
     return [...s];
   }, [exercises]);
 
+  const availableStyles = useMemo(() => new Set(exercises.map((e) => e.style)), [exercises]);
+
   const availablePatterns = useMemo(() => {
     const s = new Set<MovementPattern>();
     for (const e of exercises) if (e.pattern) s.add(e.pattern);
@@ -253,6 +267,16 @@ export default function ExerciseCatalogue() {
         label: t(`patterns.${p}`),
         active: filters.patterns.has(p),
         onPress: () => togglePattern(p),
+      })),
+    },
+    {
+      key: "style",
+      label: t("exercises.filter_group_style"),
+      chips: FILTERABLE_STYLES.filter((s) => availableStyles.has(s)).map((s) => ({
+        key: `s-${s}`,
+        label: t(`exercise_editor.style_${s}`),
+        active: filters.styles.has(s),
+        onPress: () => toggleStyle(s),
       })),
     },
     {

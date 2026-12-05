@@ -11,7 +11,7 @@ import config from "@/tamagui.config";
 // not on "the screen rendered" — because a list that shows the wrong rows still renders.
 
 const mockPush = jest.fn();
-let mockParams: { mine?: string } = {};
+let mockParams: { mine?: string; style?: string } = {};
 
 jest.mock("expo-router", () => ({
   useRouter: () => ({ push: mockPush, back: jest.fn() }),
@@ -134,6 +134,18 @@ describe("exercise catalogue", () => {
     await renderScreen();
 
     await waitFor(() => expect(screen.getByText("Porch Dip")).toBeTruthy());
+    expect(screen.queryByText("Table Row")).toBeNull();
+  });
+
+  it("opens on one style when the village asks (?style=yoga)", async () => {
+    mockParams = { style: "yoga" };
+    mockListExercises.mockResolvedValue([
+      TABLE_ROW,
+      makeExercise({ id: 9, enName: "Child Pose", style: "yoga" }),
+    ]);
+    await renderScreen();
+
+    await waitFor(() => expect(screen.getByText("Child Pose")).toBeTruthy());
     expect(screen.queryByText("Table Row")).toBeNull();
   });
 

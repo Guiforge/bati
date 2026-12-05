@@ -117,6 +117,16 @@ describe("buildLeadsTo", () => {
 });
 
 describe("filterExercises", () => {
+  it("narrows by style, any of the chosen ones", () => {
+    const yoga = makeExercise({ id: 20, style: "yoga" });
+    const cali = makeExercise({ id: 21, style: "calisthenics" });
+    const all = [yoga, cali];
+    const run = (styles: ExerciseFilters["styles"]) =>
+      filterExercises(all, { ...NO_EXERCISE_FILTERS, styles }, "en", new Map()).map((e) => e.id);
+    expect(run(new Set(["yoga"]))).toEqual([20]);
+    expect(run(new Set(["yoga", "calisthenics"]))).toEqual([20, 21]);
+  });
+
   it("returns everything when no facet is set", () => {
     expect(ids(filterExercises(ALL, NO_EXERCISE_FILTERS, "en", LEADS_TO))).toEqual([1, 2, 3, 4]);
   });

@@ -72,6 +72,10 @@ export function ctaLabel(b: VillageBuilding | null, t: TFunction): string {
       return t("village.cta_route");
     case "muscle":
       return t("village.cta_feeds");
+    case "style":
+      return t("village.cta_style", {
+        style: t(`village.style_${buildingDefinitions[b.code].relatedStyle ?? "strength"}`),
+      });
     default:
       return t("village.cta_quest");
   }
@@ -177,13 +181,15 @@ export function groupFamilies(buildings: VillageBuilding[], complete: boolean): 
 }
 
 /**
- * Where the link goes: the muscle's own quest filter, the outings, the adventures for a deed a
+ * Where the link goes: the muscle's own quest filter, the exercises of the style, the outings, the adventures for a deed a
  * campaign raises, or the whole quest list.
  */
 export function questLink(b: VillageBuilding | null): {
-  pathname: "/(tabs)/quests" | "/(tabs)/adventures";
+  pathname: "/(tabs)/quests" | "/(tabs)/adventures" | "/exercises";
   params: Record<string, string>;
 } {
+  const style = b ? buildingDefinitions[b.code].relatedStyle : null;
+  if (style) return { pathname: "/exercises", params: { style } };
   if (b?.relatedMuscle) return { pathname: "/(tabs)/quests", params: { muscle: b.relatedMuscle } };
   if (b?.driver === "leagues") return { pathname: "/(tabs)/quests", params: { outside: "1" } };
   if (b?.driver === "bosses" || b?.driver === "rematches" || b?.driver === "routes") {

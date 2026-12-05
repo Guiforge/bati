@@ -431,7 +431,10 @@ export function BuildingFacts({
     router.push(href as never);
   };
 
-  const link = building.relatedMuscle || building.tier === 4 ? questLink(building) : null;
+  const link =
+    building.relatedMuscle || building.driver === "style" || building.tier === 4
+      ? questLink(building)
+      : null;
   // The arena counts rematches, not finishes: a boss beaten three times is two rematches.
   const listed =
     extra?.kind === "adventures"

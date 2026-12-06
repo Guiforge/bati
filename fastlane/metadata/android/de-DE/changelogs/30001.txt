@@ -1,2 +1,5 @@
+- Gebäude und Wächter erscheinen endlich auf der Dorfkarte.
+- Die Widgets Flamme und Woche tragen jetzt den Stil von Bati; ein Tippen öffnet das Tagebuch oder deinen Schwur.
+- Die Benachrichtigung zum Ausflug zeigt eine laufende Zeit.
 - Die Kacheln der Schnellaktionen schneiden den Namen der Aktivität nicht mehr ab.
 - Auf Russisch stehen Strecken und Tempo jetzt in км und м.

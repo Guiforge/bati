@@ -1,2 +1,5 @@
+- Les bâtiments et les gardiens apparaissent enfin sur la carte du village.
+- Les widgets Flamme et Semaine prennent le style de Bati ; un toucher ouvre le Journal ou ton serment.
+- La notification de sortie affiche un chrono en direct.
 - Les tuiles des actions rapides ne coupent plus le nom de l'activité.
 - En russe, les distances et les allures s'écrivent en км et м.

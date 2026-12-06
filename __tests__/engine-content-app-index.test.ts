@@ -398,3 +398,18 @@ describe("art.buildingParts", () => {
     }
   });
 });
+
+// 3.0.0 shipped with every painted building but the campfire marked production: false, so the
+// published village drew empty plots; the dev and `.perf` builds read index.dev and never showed it.
+describe("published art", () => {
+  test("the app index requires every image the dev index does, but the mock-ups and the art without provenance", () => {
+    const requires = (text: string) =>
+      new Set([...text.matchAll(/require\("([^"]+)"\)/g)].map((m) => m[1]));
+    const app = requires(APP_TEXT);
+    const devOnly = [...requires(DEV_TEXT)].filter((r) => r !== undefined && !app.has(r));
+    // cat and mouse sheets: no provenance entry yet (`npm run engine -- assets`)
+    expect(
+      devOnly.filter((r) => !r?.includes("/blockout/") && !/(cat|mouse)_bande/.test(r ?? "")),
+    ).toEqual([]);
+  });
+});

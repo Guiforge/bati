@@ -1,2 +1,5 @@
+- Los edificios y los guardianes por fin aparecen en el mapa de la aldea.
+- Los widgets Llama y Semana adoptan el estilo de Bati; un toque abre el Diario o tu juramento.
+- La notificación de salida muestra un cronómetro en directo.
 - Las fichas de acciones rápidas ya no cortan el nombre de la actividad.
 - En ruso, distancias y ritmos se escriben en км y м.

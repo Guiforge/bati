@@ -20,7 +20,7 @@
     "scale": 1.3333333333333333,
     "day": "assets/images/village/iso/creatures/guardian_eyes.webp",
     "night": "assets/images/village/iso/creatures/guardian_eyes.nuit.webp",
-    "production": false
+    "production": true
   },
   "rest": [0],
   "rare": {

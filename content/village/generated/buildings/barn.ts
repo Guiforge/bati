@@ -132,11 +132,11 @@ export const building: BuildingContent = {
   site: {},
   sounds: [],
   stages: {
-    grand: { anchor: [448, 1071], production: false, status: "judged", visual: "grand" },
-    legendary: { anchor: [448, 1071], production: false, status: "judged", visual: "legendary" },
-    mythic: { anchor: [448, 1075], production: false, status: "judged", visual: "mythic" },
-    rough: { anchor: [448, 1070], production: false, status: "judged", visual: "rough" },
-    solid: { anchor: [448, 1070], production: false, status: "judged", visual: "solid" },
+    grand: { anchor: [448, 1071], production: true, status: "judged", visual: "grand" },
+    legendary: { anchor: [448, 1071], production: true, status: "judged", visual: "legendary" },
+    mythic: { anchor: [448, 1075], production: true, status: "judged", visual: "mythic" },
+    rough: { anchor: [448, 1070], production: true, status: "judged", visual: "rough" },
+    solid: { anchor: [448, 1070], production: true, status: "judged", visual: "solid" },
   },
   teasers: [],
 };

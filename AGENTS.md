@@ -87,6 +87,11 @@ router.push(`/quest-import?n=${holdIncomingFile(uri)}`)
 <Pressable onPress={close} style={StyleSheet.absoluteFill} />
 // GOOD: switch the gesture off while the overlay is up (VillageMap `tapsOff`).
 Gesture.Tap().enabled(!overlayUp)
+
+// BAD: judging the village on a dev or `.perf` build only. Metro gives them index.dev, which draws
+// every painting; a published build reads index.app, which drops `production: false` art (3.0.0
+// shipped empty plots in place of 20 buildings).
+// GOOD: judged art with a provenance entry is `production: true`; engine-content-app-index checks it.
 ```
 
 ## Checks

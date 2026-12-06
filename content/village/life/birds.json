@@ -17,7 +17,7 @@
     "anchor": [71, 106],
     "day": "assets/images/village/iso/creatures/bird_bande.webp",
     "night": "assets/images/village/iso/creatures/bird_bande.nuit.webp",
-    "production": false
+    "production": true
   },
   "rest": [2],
   "rare": {

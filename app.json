@@ -8,7 +8,7 @@
       },
       "predictiveBackGestureEnabled": true,
       "package": "com.guiforge.bati",
-      "versionCode": 30000,
+      "versionCode": 30001,
       "blockedPermissions": ["android.permission.ACCESS_WIFI_STATE"],
       "intentFilters": [
         {
@@ -145,7 +145,7 @@
     "scheme": "bati",
     "slug": "bati",
     "userInterfaceStyle": "dark",
-    "version": "3.0.0",
+    "version": "3.0.1",
     "web": {
       "favicon": "./assets/favicon.png",
       "output": "static"

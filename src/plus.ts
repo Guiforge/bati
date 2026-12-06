@@ -24,7 +24,7 @@ export const playModule = requireOptionalNativeModule<BatiPlayNativeModule>("Bat
 const PRODUCTS = { subscription: "bati_plus", lifetime: "bati_plus_lifetime" } as const;
 const PRODUCT_IDS: readonly string[] = Object.values(PRODUCTS);
 
-/** What the phone last knew, so an offline launch keeps what was bought. Device-local (db/backup.ts). */
+/** What the phone last knew and when, so an offline launch keeps what was bought. Device-local (db/backup.ts). */
 const CACHE_KEY = "plusEntitledCache";
 
 /**
@@ -38,27 +38,59 @@ type PlusAction = "night" | "forge";
 /** Free on fdroid and github, and on play until it is on sale: no read of the module or the cache. */
 const open = (): boolean => DISTRIBUTION !== "play" || !PLUS_ON_SALE;
 
-async function entitled(): Promise<boolean> {
+/** How long a cached "yes" outlives the last successful check while the store cannot be reached. */
+const OFFLINE_GRACE_DAYS = 30;
+
+/** The cache holds `<0|1>:<epoch ms of the last successful check>`; anything else reads as unknown. */
+async function cached(): Promise<boolean> {
+  const [flag, at] = ((await getPreference(CACHE_KEY)) ?? "").split(":");
+  const age = Date.now() - Number(at);
+  return flag === "1" && age >= 0 && age <= OFFLINE_GRACE_DAYS * 86_400_000;
+}
+
+async function readEntitlement(): Promise<boolean> {
   if (playModule) {
     try {
       const owned = (await playModule.queryPurchases()).filter((p) =>
         PRODUCT_IDS.includes(p.productId),
       );
-      for (const p of owned) if (!p.acknowledged) await playModule.acknowledge(p.token);
-      await setPreference(CACHE_KEY, owned.length > 0 ? "1" : "0");
-      return owned.length > 0;
+      const yes = owned.length > 0;
+      await setPreference(CACHE_KEY, `${yes ? "1" : "0"}:${Date.now()}`);
+      // Play refunds what is not acknowledged in three days; a failure here never revokes the answer.
+      for (const p of owned) {
+        if (p.acknowledged) continue;
+        try {
+          await playModule.acknowledge(p.token);
+        } catch (error) {
+          reportError("plus.acknowledge", error);
+        }
+      }
+      return yes;
     } catch (error) {
       reportError("plus.query", error);
     }
   }
-  return (await getPreference(CACHE_KEY)) === "1";
+  return cached();
+}
+
+let inflight: Promise<boolean> | null = null;
+
+/** Single flight: two mounts asking at once share one read, so a token is acknowledged once. */
+function entitled(): Promise<boolean> {
+  inflight ??= readEntitlement().finally(() => {
+    inflight = null;
+  });
+  return inflight;
 }
 
 async function can(_action: PlusAction): Promise<boolean> {
   return open() || (await entitled());
 }
 
-/** True at once when open, else once the entitlement is read (false until then). */
+/**
+ * True at once when open, else once the entitlement is read (false until then: the cache is an
+ * async read, so there is no first-frame value to start from).
+ */
 export function usePlus(): boolean {
   const [plus, setPlus] = useState(open);
   useEffect(() => {

@@ -13,7 +13,12 @@
     "tools/engine/bake-ground-worker.ts",
     "tools/engine/bake-preview-main.ts"
   ],
-  "project": ["**/*.{ts,tsx}", "!.design-sync/**", "!scripts/atelier/web/**"],
+  "project": [
+    "**/*.{ts,tsx}",
+    "!.design-sync/**",
+    "!scripts/atelier/web/**",
+    "!modules/bati-play/**"
+  ],
   "ignoreDependencies": [
     "expo-dev-client",
     "expo-updates",

@@ -13,7 +13,8 @@ function files(dir: string): string[] {
   });
 }
 
-// The F-Droid recipe removes modules/bati-play: a static import would break Metro there.
+// modules/bati-play is a clone of Guiforge/bati-play that only the play build makes (release.yml):
+// everywhere else the folder does not exist, so a static import would break Metro there.
 test("nothing outside modules/ imports the Play module's folder", () => {
   const self = path.basename(__filename);
   const offenders = files(ROOT)
@@ -27,4 +28,15 @@ test("the guard recognises both spellings", () => {
   expect(IMPORT.test('import x from "@/modules/bati-play"')).toBe(true);
   expect(IMPORT.test("require('modules/bati-play/index')")).toBe(true);
   expect(IMPORT.test('import x from "@/modules/bati-reminders"')).toBe(false);
+});
+
+test("only the play build fetches the module, and the foss build refuses it", () => {
+  const release = fs.readFileSync(path.join(ROOT, ".github", "workflows", "release.yml"), "utf8");
+  expect(release).toMatch(
+    /name: Fetch the Play module\n\s+if: matrix\.variant == 'play'\n\s+uses: actions\/checkout@/,
+  );
+  expect(release).toMatch(
+    /name: No Play module in the foss build\n\s+if: matrix\.variant == 'foss'/,
+  );
+  expect(release).toMatch(/PLAY_MODULE_REF: [0-9a-f]{40}$/m);
 });

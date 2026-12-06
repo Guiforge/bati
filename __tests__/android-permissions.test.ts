@@ -291,6 +291,20 @@ describe("Android permissions", () => {
     expect(expected).toEqual([...expected].sort());
   });
 
+  test("the play build's list is the foss list plus Play Billing's one permission", () => {
+    const read = (file: string) =>
+      fs
+        .readFileSync(path.join(ROOT, "fdroid", file), "utf8")
+        .split("\n")
+        .map((line) => line.trim())
+        .filter((line) => line.length > 0 && !line.startsWith("#"));
+    const foss = read("expected-permissions.txt");
+    const play = read("expected-permissions-play.txt");
+    expect(play.filter((name) => !foss.includes(name))).toEqual(["com.android.vending.BILLING"]);
+    expect(foss.filter((name) => !play.includes(name))).toEqual([]);
+    expect(foss).not.toContain("com.android.vending.BILLING");
+  });
+
   test("the network the app can reach is one host, and a lint rule is what says so", () => {
     // This test used to assert that INTERNET was blocked, and that single line was the whole
     // enforcement behind "nothing leaves your phone". The recap map needs tiles, so the line is

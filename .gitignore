@@ -13,6 +13,10 @@ web-build/
 # under modules/ builds into its own tree and nothing was watching that one — 97 files of R.jar
 # and merged manifests walked into the first commit that added one.
 modules/*/android/build/
+
+# Guiforge/bati-play, cloned by the Play build (and by hand for local work). Never part of this tree:
+# F-Droid builds it from source and must not meet a Google library. docs/play-module.md.
+modules/bati-play/
 coverage/
 expo-env.d.ts
 

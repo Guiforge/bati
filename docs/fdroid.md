@@ -47,11 +47,12 @@ AAB reaches Play. The `play` build also assembles an APK, which exists for the p
 
 The `play` build drops the version check because Play updates the app itself and a card leading
 to an APK outside the store is a risk against its policies. Nothing else differs today. The split
-is in place ahead of an optional Play subscription: when it comes, the billing code lives in one
-directory, `modules/bati-play-billing`, which the `foss` build deletes before prebuild and the
-f-droid.org recipe will delete with `rm:`. The `foss` build already fails if a
-`com/android/billingclient` class or the `BILLING` permission turns up in its APK.
-The recipe change that must land first: [the Play module merge request](fdroid-play-module-mr.md).
+is in place ahead of an optional Play subscription: the billing code is a separate public
+repository, [Guiforge/bati-play](https://github.com/Guiforge/bati-play), which only the `play`
+build clones (into `modules/bati-play`, at a pinned commit). The F-Droid source tree never holds
+it, so the f-droid.org recipe needs no change, and the `foss` build fails if the directory exists
+or if a `com/android/billingclient` class or the `BILLING` permission turns up in its APK.
+See [the Play module](play-module.md).
 
 **The Play listing is the shared one plus an overlay.** `fastlane/metadata/android` stays the
 base, read by F-Droid and by `app.config.js`. The `play` job copies it, lays

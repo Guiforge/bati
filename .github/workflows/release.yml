@@ -30,6 +30,13 @@ on:
     tags: ["v*"]
   workflow_dispatch:
 
+# The Play module is not in this repository: the play build fetches it from Guiforge/bati-play at
+# this one commit, into modules/bati-play. Bump it by hand, after reading the diff there
+# (docs/play-module.md). The foss build never fetches it, and fails if the directory exists.
+env:
+  # bati-play v0.1.2
+  PLAY_MODULE_REF: 369f593a07f3c4b6734b374ab1f59f0807232506
+
 # Nothing at the workflow level, so a job states what it needs: the signing key and the Play
 # credentials are in this workflow, and a write token should only sit beside the step that
 # publishes.
@@ -157,13 +164,45 @@ jobs:
       - name: Name the distribution
         run: echo "EXPO_PUBLIC_DISTRIBUTION=$DISTRIBUTION" > .env
 
-      # The module does not exist yet, so this deletes nothing today. It is here for the day
-      # Play Billing arrives: that code will live in this one directory, and the foss build drops
-      # it before prebuild autolinks it, the same way the F-Droid recipe will with `rm:`. The
-      # "No Google Play Billing" step below is what proves it worked.
-      - name: Drop the Play-only module from the foss build
+      # Play Billing and In-App Review live in their own repository, so the F-Droid source tree
+      # (this one) never holds a Google library. Only the play build clones them, before prebuild
+      # autolinks modules/. No token: the repository is public, and the checkout holds none.
+      - name: Fetch the Play module
+        if: matrix.variant == 'play'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: Guiforge/bati-play
+          ref: ${{ env.PLAY_MODULE_REF }}
+          path: modules/bati-play
+          persist-credentials: false
+
+      # A ref that resolved to something else (a tag moved, a branch name in place of the sha) is
+      # not the code that was read. And GitHub serves a fork's commits by sha from this repository
+      # too: the pin must be on bati-play's main, which only a merged pull request reaches. This
+      # code builds next to the signing key.
+      - name: The Play module is the pinned commit, on its main
+        if: matrix.variant == 'play'
+        run: |
+          got=$(git -C modules/bati-play rev-parse HEAD)
+          if [ "$got" != "$PLAY_MODULE_REF" ]; then
+            echo "::error::modules/bati-play is at $got, not the pinned $PLAY_MODULE_REF"
+            exit 1
+          fi
+          git -C modules/bati-play fetch --quiet --no-tags --unshallow origin main
+          if ! git -C modules/bati-play merge-base --is-ancestor "$PLAY_MODULE_REF" FETCH_HEAD; then
+            echo "::error::$PLAY_MODULE_REF is not on Guiforge/bati-play main"
+            exit 1
+          fi
+
+      # The foss build is the F-Droid promise: no Google code. Nothing clones the module there,
+      # so this fails if something ever puts it in the tree. The steps below prove the APK.
+      - name: No Play module in the foss build
         if: matrix.variant == 'foss'
-        run: rm -rf modules/bati-play-billing
+        run: |
+          if [ -e modules/bati-play ]; then
+            echo "::error::modules/bati-play exists in the foss build"
+            exit 1
+          fi
 
       # expo-dev-client is a devDependency, but `npm ci` installs devDependencies and autolinking
       # then compiles it into the release APK — 26 dev-launcher classes, a `exp+bati` deep-link
@@ -280,8 +319,8 @@ jobs:
       # in any list. This step reads the built artefact instead, so nothing arrives unannounced.
       # It runs on workflow_dispatch too, which is how a change gets weighed before it is tagged.
       #
-      # Both builds, one list: until Play Billing exists they must ask for exactly the same
-      # things. The day it does, the play build gets its own file with one line more.
+      # One list per build: the play build asks for what the foss one does plus what Play Billing
+      # and In-App Review add (fdroid/expected-permissions-play.txt).
       - name: Permission list
         env:
           APK_PATH: ${{ steps.artefacts.outputs.apk_path }}
@@ -295,17 +334,18 @@ jobs:
             echo "::error::could not read any permission out of $APK_PATH — the aapt2 output format changed"
             exit 1
           }
-          grep -v -e '^#' -e '^$' fdroid/expected-permissions.txt | sort -u > want.txt
+          list=fdroid/expected-permissions.txt
+          if [ "$VARIANT" = play ]; then list=fdroid/expected-permissions-play.txt; fi
+          grep -v -e '^#' -e '^$' "$list" | sort -u > want.txt
           if ! diff -u want.txt got.txt; then
-            echo "::error::the APK's permissions differ from fdroid/expected-permissions.txt — justify each new one in __tests__/android-permissions.test.ts and add it there, or remove whatever pulled it in"
+            echo "::error::the APK's permissions differ from $list: justify each new one in __tests__/android-permissions.test.ts and add it there, or remove whatever pulled it in"
             exit 1
           fi
           echo "Permissions: $(wc -l < got.txt), all declared" >> "$GITHUB_STEP_SUMMARY"
 
       # The foss build is the promise F-Droid and GitHub users are made: no Google code, nothing
-      # to pay for. It holds trivially today, since Play Billing is nowhere in the tree; this is
-      # what keeps it true once `modules/bati-play-billing` exists and one forgotten `rm` or one
-      # stray Gradle dependency would otherwise ship it to everyone.
+      # to pay for. Play Billing is nowhere in this tree (it is cloned by the play build only);
+      # this is what keeps that true if a stray Gradle dependency would otherwise ship it to everyone.
       #
       # Three places, because R8 may rename the classes: the dex strings, the manifest (the
       # library declares an activity and a version meta-data R8 cannot touch), and the

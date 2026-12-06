@@ -185,14 +185,14 @@ describe("art index", () => {
     expect(forgeApp(forgeRanks.solid)).toBe(bld("forge").stages.solid?.visual);
   });
 
-  // Only the crowns are judged production art today: the two crown-only buildings and, since e7d2cbf89, the campfire's
-  // great fire crown it wears at level 12.
-  test("app with today's content draws only the crowned keep, monument and campfire", () => {
-    expect(
-      only(maxed, content, { index: "app" })
+  // 3.0.1: every painted stage is judged production art, so the app draws what dev draws at the top
+  test("app with today's content draws every building dev draws", () => {
+    const ids = (index: "app" | "dev") =>
+      only(maxed, content, { index })
         .map((e) => e.id)
-        .sort(),
-    ).toEqual(["building:campfire", "building:keep", "building:monument"]);
+        .sort();
+    expect(ids("app")).toEqual(ids("dev"));
+    expect(ids("app")).toContain("building:forge");
   });
 });
 

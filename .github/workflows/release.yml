@@ -34,7 +34,7 @@ on:
 # this one commit, into modules/bati-play. Bump it by hand, after reading the diff there
 # (docs/play-module.md). The foss build never fetches it, and fails if the directory exists.
 env:
-  PLAY_MODULE_REF: f93c6e2955262bc08d181bbbf0b37307b68c9aa2
+  PLAY_MODULE_REF: 16ef3151e0f7421e7aff02f8c2187cffd0c6a814 # v0.1.1
 
 # Nothing at the workflow level, so a job states what it needs: the signing key and the Play
 # credentials are in this workflow, and a write token should only sit beside the step that

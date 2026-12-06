@@ -424,3 +424,85 @@ rather than rounding.
 - Competing primary CTAs on the same screen.
 - `$primary` as text colour.
 - Decorative motion that slows task completion.
+
+## Website: getbati.app
+
+The public site (`docs/legal/`, Jekyll on GitHub Pages) speaks the app's language, recorded here
+from the shipped files: [`_layouts/default.html`](docs/legal/_layouts/default.html), whose first
+`<body>` comment is the direction contract, [`index.html`](docs/legal/index.html) and
+[`assets/style.css`](docs/legal/assets/style.css). When they disagree with this section, the files win.
+
+### The planche
+
+- The opening is a page of BD, not a store hero: three real crops of the app (the squat, the boss,
+  the village), each in a 3px bone frame on ink with 12px ink gutters (8px on a phone). No tilted
+  phone beside a headline.
+- Desktop (1024px and up): copy left (5fr), planche right (7fr), the tall squat panel left, boss over
+  village right, read as a planche is read.
+- Phone (below 1024px): copy and the F-Droid badge stay above the fold, then the boss leads the
+  planche full width (4:3), squat and village side by side below it (3:4), their récitatifs dropped
+  to the foot of the frame. The game is what a stranger has never seen in a training app.
+- Each panel carries a récitatif: a parchment box, 2px ink border, 2px radius, Alegreya 800, set
+  at the top left of the frame.
+- The village panel is the only one framed in gold.
+
+### Motion: the ink-in
+
+- One authored moment. Under `prefers-reduced-motion: no-preference`, each panel opens top to
+  bottom (`clip-path`, 0.45s), its art arrives as bare ink (grayscale, high contrast) and takes its
+  colour (1.1s), then the récitatif lands (6px drop and fade, 0.35s). Panel after panel in reading
+  order: squat 0.15s, boss 0.6s, village 1.05s, each récitatif 0.7s after its panel.
+  Easing `cubic-bezier(0.2, 0.7, 0.3, 1)`.
+- The hidden state lives only in the keyframes (`animation-fill-mode: backwards`), so a browser that
+  never runs them, or a visitor with reduced motion, gets the finished page. Reduced motion also turns
+  smooth scrolling off. Nothing else on the page animates beyond 0.12 to 0.15s hover nudges.
+
+### Type
+
+- Alegreya (700, 800) for titles, récitatifs, tier names, the brand and button labels; Noto Sans
+  (400, 700) for everything else, digits included (the privacy zeros are Noto Sans 700).
+- Both are self-hosted woff2 in `assets/fonts/` with `font-display: swap`. The site loads no
+  third-party script, font or tracker: an app that makes no network requests does not get a
+  homepage that calls a font CDN.
+- Body 17px / 1.6 on ink. Hero headline `clamp(2.2rem, 4.6vw, 4.2rem)`, section titles
+  `clamp(1.8rem, 4.2vw, 2.9rem)`, both Alegreya 800 at line-height 1.08.
+
+### Colour roles on the site
+
+Values are the app's (`constants/rawColors.ts`), mirrored as CSS custom properties in `style.css`.
+
+- **Ink** `#0C0D11`: the ground, and the gutters between panels.
+- **Bone** `#ECE4D4`: panel and screen frames, body text and titles.
+- **Ash** `#A89C88`: secondary copy, captions, nav links.
+- **Parchment** `#D9CFBC`: récitatifs and section titles only (ink text on a parchment box).
+- **Braise** `#C2410C` with `#7A2905` bottom edge and `#FFF4E6` label: the primary action only.
+  Link text uses braise-text `#F08A4B`.
+- **Gold** `#E2B54A`: the village only (the village panel frame, the last tier's frame and name).
+- The boss band takes the app's boss phase 2 ink `#170F1D` as a vertical fade from and back to ink.
+
+### Whole screens
+
+Full app screenshots (`img.device`) are panels of the same planche: a square 3px bone frame on
+ink, no bezel, no radius, no shadow. Never a phone mockup.
+
+### The tier strip
+
+Four square village renders (tiers 1, 4, 8, 12) in bone frames, four across, two across below
+760px; the last (the capital) in gold. Each image is split on a diagonal, day above the line and
+night below, rendered by the app's own village engine, and says so in a note under the strip.
+
+### Six languages
+
+- Every language ships in the markup as sibling `<span lang="en|fr|de|es|ru|zh">`; CSS hides all but
+  the one on `html[data-lang]`. A script in `<head>` sets it before first paint from `localStorage`
+  (`bati-lang`), then the browser language, then English. No build step, no second URL.
+- With JS off, a `<noscript>` style shows every language rather than hide text behind a dead switch.
+- Screenshots carry `data-shot="<name>"`; switching language swaps their `src` to
+  `/assets/shots/<lang>/<name>.webp`, so every screen shows the app in the reader's language.
+- The active language button takes the braise fill.
+
+### The truth rule
+
+Every number the site shows comes from a real app capture or a code rule: the 15 squats, the boss's
+health, the 50% weak-point bonus, the tier and level pairs, the four privacy zeros. No figure is
+invented for the page, and no panel shows a number the app does not.

@@ -1,0 +1,9 @@
+---
+layout: null
+permalink: /sitemap.xml
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  {% for p in site.pages %}{% if p.url == "/" or p.url == "/privacy/" or p.url == "/mentions-legales/" %}<url><loc>{{ site.url }}{{ p.url }}</loc>{% if p.updated %}<lastmod>{{ p.updated | date: "%Y-%m-%d" }}</lastmod>{% endif %}</url>
+  {% endif %}{% endfor %}
+</urlset>

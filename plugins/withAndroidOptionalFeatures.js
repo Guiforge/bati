@@ -10,7 +10,7 @@ const { withAndroidManifest } = require("expo/config-plugins");
  * on them: the GPS outing is one feature among many, and training needs none of it.
  * `aapt2 dump badging` on a release APK lists them as `uses-implied-feature`.
  *
- * Camera, autofocus and wifi are already declared optional by the modules that use them.
+ * Camera and autofocus are already declared optional by modules/bati-scanner.
  * F-Droid does not filter on features, so this changes nothing there.
  *
  * `__tests__/android-adaptive.test.ts` asserts the committed manifest carries them.
@@ -19,6 +19,8 @@ const OPTIONAL = [
   "android.hardware.screen.portrait",
   "android.hardware.location",
   "android.hardware.location.gps",
+  // maplibre declares it optional today; stated here so a library bump cannot make it required.
+  "android.hardware.wifi",
 ];
 
 module.exports = function withAndroidOptionalFeatures(config) {

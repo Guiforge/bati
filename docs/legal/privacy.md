@@ -38,6 +38,13 @@ francés: **<contact@getbati.app>**
 
 </div>
 
+<div lang="zh" markdown="1">
+
+**这份隐私政策只有英文和法文版本。** 下面是英文版，以其为准。应用本身提供中文，由 AI 翻译，
+尚未经母语者审校。如有任何问题，欢迎用英文或法文联系我：**<contact@getbati.app>**
+
+</div>
+
 <div lang="en" markdown="1">
 
 # Privacy Policy for Bati

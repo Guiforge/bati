@@ -36,6 +36,7 @@
 }
 
 :root {
+  color-scheme: dark;
   --ink: #0c0d11;
   --surface: #15171c;
   --surface-2: #1d2027;
@@ -48,8 +49,7 @@
   --edge: #7a2905;
   --gold: #e2b54a;
   --parchment: #d9cfbc;
-  /* Internal rules between rows of the same list: quieter than a panel frame, or a table of
-     five systems reads as five separate objects. */
+  /* Internal rules between rows of the same list: quieter than a panel frame. */
   --hair: rgba(236, 228, 212, 0.1);
 
   --display: "Alegreya", Georgia, "Times New Roman", serif;
@@ -132,15 +132,17 @@ html:not([data-lang="en"]) [lang="en"],
 html:not([data-lang="fr"]) [lang="fr"],
 html:not([data-lang="de"]) [lang="de"],
 html:not([data-lang="es"]) [lang="es"],
-html:not([data-lang="ru"]) [lang="ru"] {
+html:not([data-lang="ru"]) [lang="ru"],
+html:not([data-lang="zh"]) [lang="zh"] {
   display: none;
 }
 
-/* The privacy policy exists in English and French only: German, Spanish and Russian read the
+/* The privacy policy exists in English and French only: German, Spanish, Russian and Chinese read the
    English one, under a note in their own language that says so. */
 html[data-lang="de"] .prose > [lang="en"],
 html[data-lang="es"] .prose > [lang="en"],
-html[data-lang="ru"] .prose > [lang="en"] {
+html[data-lang="ru"] .prose > [lang="en"],
+html[data-lang="zh"] .prose > [lang="en"] {
   display: revert;
 }
 
@@ -220,6 +222,19 @@ html[data-lang="ru"] .prose > [lang="en"] {
   }
 }
 
+/* Six languages do not fit beside the brand on a phone: GitHub is in the footer, and the
+   switch tightens instead of running off the edge. */
+@media (max-width: 520px) {
+  .head-link {
+    display: none;
+  }
+
+  .langs button {
+    padding: 0.5rem 0.45rem;
+    letter-spacing: 0.04em;
+  }
+}
+
 .langs {
   display: flex;
   border: 1px solid var(--border);
@@ -269,14 +284,14 @@ html[data-lang="ru"] .prose > [lang="en"] {
     ),
     radial-gradient(120% 80% at 50% 4%, transparent 0%, rgba(12, 13, 17, 0.5) 66%, var(--ink) 100%),
     linear-gradient(180deg, rgba(12, 13, 17, 0.1) 0%, rgba(12, 13, 17, 0.45) 52%, var(--ink) 93%),
-    url("img/hero.webp") center top / cover no-repeat;
+    url("img/hero-night.webp") right top / cover no-repeat;
   z-index: -1;
 }
 
 /* 5.6vw, not more: the copy column is only ~610px at 1024 and the headline carries a hard
    <br>, so a steeper ramp overflows the second line before the phone breakpoint lets go. */
 .hero h1 {
-  font-size: clamp(2.2rem, 6vw, 5rem);
+  font-size: clamp(2.2rem, 4.6vw, 4.2rem);
   max-width: 19ch;
   text-wrap: balance;
 }
@@ -339,146 +354,11 @@ html[data-lang="ru"] .prose > [lang="en"] {
   max-width: 54ch;
 }
 
-/* The phone only exists on a wide screen: at 1280px the copy stops at 52ch and the right half
-   of the hero was empty. Below 960px the copy takes the width and the phone would push the CTA
-   below the fold. */
-.hero__device {
-  display: none;
-}
-
-@media (min-width: 960px) {
-  .hero__grid {
-    display: grid;
-    grid-template-columns: 1fr 300px;
-    column-gap: 4.5rem;
-    align-items: center;
-  }
-
-  .hero__device {
-    display: block;
-    position: relative;
-    isolation: isolate;
-  }
-
-  /* The ember the forge throws behind the boss fight: braise, the one warm thing in the hero. */
-  .hero__device::before {
-    content: "";
-    position: absolute;
-    inset: -12% -22%;
-    background: radial-gradient(50% 42% at 50% 46%, rgba(194, 65, 12, 0.24), transparent 72%);
-    z-index: -1;
-  }
-
-  .hero__phone {
-    display: block;
-    width: 300px;
-    height: auto;
-    transform: rotate(3deg);
-  }
-}
-
-/* One frame, hero and gallery alike, as the store shots: 10 px of ink, then a 2 px bone
-   hairline, radius 14. A panel, so no shadow. */
+/* Whole screens are panels of the same planche as the opening: a square 3 px bone frame on ink,
+   no bezel, no radius, no shadow. Not a phone mockup. */
 .device {
-  border-radius: 14px;
-  border: 2px solid var(--bone);
-  padding: 10px;
+  border: 3px solid var(--bone);
   background: var(--ink);
-}
-
-/* --- The loop: reps in, village out -----------------------------------------------------
-   The one claim the whole product rests on, so it gets the one drawn structure on the page:
-   a rail that runs braise at the rep and gold at the village. */
-
-/* margin-top alone: the shorthand would overwrite `.wrap`'s margin-inline and un-centre the row. */
-.loop-rail {
-  margin-top: clamp(3rem, 6vw, 4.5rem);
-}
-
-.loop {
-  list-style: none;
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  position: relative;
-  margin: 0;
-  padding: 0;
-}
-
-/* Starts and ends on a node — the nodes sit at the left edge of their column, so the line stops
-   a quarter-width short of the right edge rather than running off into nothing. */
-.loop::before {
-  content: "";
-  position: absolute;
-  top: 6px;
-  left: 6px;
-  right: calc(25% - 6px);
-  height: 1px;
-  background: linear-gradient(
-    90deg,
-    var(--braise-text) 0%,
-    rgba(240, 138, 75, 0.6) 38%,
-    rgba(226, 181, 74, 0.5) 78%,
-    var(--gold) 100%
-  );
-  transform-origin: left center;
-}
-
-/* The padding is on the row, not on the list: the node hangs in it, level with the rail. */
-.loop li {
-  position: relative;
-  padding: 1.9rem 1.5rem 0 0;
-}
-
-.loop li::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 13px;
-  height: 13px;
-  border-radius: 3px;
-  background: var(--ink);
-  border: 1px solid var(--braise-text);
-  box-shadow: 0 0 0 4px var(--ink);
-}
-
-.loop li:last-child::before {
-  background: var(--gold);
-  border-color: var(--gold);
-  box-shadow:
-    0 0 0 4px var(--ink),
-    0 0 10px 0 rgba(226, 181, 74, 0.45);
-}
-
-.loop__k {
-  display: block;
-  font-family: var(--display);
-  font-size: 0.64rem;
-  font-weight: 700;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--ash);
-  margin-bottom: 0.35rem;
-}
-
-.loop__v {
-  display: block;
-  font-family: var(--body);
-  font-size: clamp(1rem, 1.5vw, 1.2rem);
-  font-weight: 700;
-  line-height: 1.25;
-  text-wrap: balance;
-}
-
-.loop li:last-child .loop__v {
-  color: var(--gold);
-}
-
-.loop-caption {
-  color: var(--ash);
-  font-size: 0.95rem;
-  margin: 1.5rem 0 0;
-  max-width: 54ch;
 }
 
 /* --- Bands ----------------------------------------------------------------------------- */
@@ -488,26 +368,18 @@ html[data-lang="ru"] .prose > [lang="en"] {
   border-top: 1px solid var(--hair);
 }
 
-/* Section titles are récitatifs: a rectangular ink cartouche, a 2 px frame, a short braise bar
-   above the line. Inline-block so the box hugs the title instead of spanning the column. */
+/* Section titles are récitatifs, the same parchment box as the planche captions, at title
+   scale. Inline-block so the box hugs the title instead of spanning the column. */
 .band h2 {
   display: inline-block;
   max-width: min(100%, 22ch);
-  background: var(--ink);
-  border: 2px solid var(--border);
-  border-radius: 4px;
-  padding: 1.35rem 1.4rem 0.85rem;
+  background: var(--parchment);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  border-radius: 2px;
+  padding: 0.7rem 1rem 0.55rem;
   font-size: clamp(1.8rem, 4.2vw, 2.9rem);
   text-wrap: balance;
-}
-
-.band h2::before {
-  content: "";
-  display: block;
-  width: 36px;
-  height: 4px;
-  background: var(--braise);
-  margin-bottom: 0.7rem;
 }
 
 .band__intro {
@@ -517,9 +389,7 @@ html[data-lang="ru"] .prose > [lang="en"] {
   margin: 1.25rem 0 0;
 }
 
-/* --- Screens ----------------------------------------------------------------------------
-   Four phones, staggered: a straight row of identical rectangles reads as a spec sheet, and
-   these are the product. */
+/* --- Screens ------------------------------------------------------------------------------ */
 
 .shots {
   display: grid;
@@ -549,146 +419,310 @@ html[data-lang="ru"] .prose > [lang="en"] {
   max-width: 30ch;
 }
 
+/* On a phone the second screen peeks in at the edge, so the row reads as one to swipe. */
+@media (max-width: 959px) {
+  .split .shots {
+    grid-auto-columns: 78%;
+  }
+}
+
 @media (min-width: 960px) {
   .shots {
     overflow: visible;
-    padding-bottom: 3.5rem;
+    padding-bottom: 1rem;
     align-items: start;
   }
-
-  .shots figure:nth-child(even) {
-    transform: translateY(3rem);
-  }
 }
 
-/* --- Systems ----------------------------------------------------------------------------
-   Five rows and one piece of evidence, not six identical cards: the village is the payoff and
-   the other five are the machinery, so they are not the same size. */
+/* --- The planche ----------------------------------------------------------------------
+   The opening is a page of BD: three real crops of the app in bone frames on ink gutters, read
+   as a planche is read, the tall panel first, then the right column top to bottom. Each panel
+   carries a récitatif, the parchment caption box of the genre. No number on it that the app
+   does not show. */
 
-.systems {
-  list-style: none;
-  margin: 2.75rem 0 0;
-  padding: 0;
-  border-top: 1px solid var(--hair);
-}
-
-.systems li {
+.planche {
   display: grid;
-  grid-template-columns: 26px 1fr;
-  gap: 0.35rem 1.25rem;
-  align-items: start;
-  padding: 1.35rem 0.75rem 1.35rem 0;
-  border-bottom: 1px solid var(--hair);
-  transition: background-color 0.15s ease;
+  grid-template-columns: 0.92fr 1.08fr;
+  grid-template-areas:
+    "squat boss"
+    "squat village";
+  gap: 12px;
+  margin-top: clamp(2.5rem, 6vw, 3.5rem);
 }
 
-.systems li:hover {
-  background-color: rgba(194, 65, 12, 0.08);
-}
-
-.systems svg {
-  width: 24px;
-  height: 24px;
-  margin-top: 0.15rem;
-  stroke: var(--braise-text);
-  stroke-width: 1.75;
-  fill: none;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.systems h3 {
-  font-size: 1.1rem;
-  letter-spacing: -0.01em;
-}
-
-.systems p {
-  grid-column: 2;
+.panel {
+  position: relative;
   margin: 0;
-  color: var(--ash);
-  font-size: 0.98rem;
+  border: 3px solid var(--bone);
+  background: var(--ink);
+  overflow: hidden;
+  min-height: 0;
 }
 
-@media (min-width: 860px) {
-  .systems li {
-    grid-template-columns: 26px minmax(190px, 15rem) 1fr;
-    align-items: baseline;
-    gap: 1.5rem;
+.panel img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.panel--squat {
+  grid-area: squat;
+}
+
+.panel--boss {
+  grid-area: boss;
+  aspect-ratio: 4 / 3;
+}
+
+.panel--village {
+  grid-area: village;
+  aspect-ratio: 4 / 3;
+  border-color: var(--gold);
+}
+
+.panel--village img {
+  object-position: 50% 30%;
+}
+
+.recit {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  max-width: calc(100% - 20px);
+  background: var(--parchment);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  border-radius: 2px;
+  padding: 0.4rem 0.65rem 0.35rem;
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: clamp(0.88rem, 1.15vw, 1.02rem);
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+@media (min-width: 1024px) {
+  .hero__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    column-gap: clamp(2.5rem, 4vw, 4rem);
+    align-items: center;
   }
 
-  .systems p {
-    grid-column: 3;
-    max-width: 52ch;
+  .planche {
+    margin-top: 0;
   }
 }
 
-/* The village, four tiers apart: the one place the site shows the app's own art, at a size
-   where the citadel is legible as a citadel. */
-.village {
-  margin: clamp(3rem, 6vw, 4.5rem) 0 0;
+/* A phone keeps the copy and the badge above the fold, and the boss leads the planche: the
+   game is what a stranger has never seen in a training app. */
+@media (max-width: 1023px) {
+  .planche {
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+      "boss boss"
+      "squat village";
+    gap: 8px;
+  }
+
+  .panel--squat,
+  .panel--village {
+    aspect-ratio: 3 / 4;
+  }
+
+  /* Half-width panels keep their art clear: the caption drops to the foot of the frame. */
+  .panel--squat .recit,
+  .panel--village .recit {
+    top: auto;
+    bottom: 8px;
+    left: 8px;
+    font-size: 0.8rem;
+  }
 }
 
-.village__strip {
+/* The secondary way in sits beside the badge as a plain link: one primary action per screen. */
+.lead,
+.band__intro,
+.note {
+  text-wrap: pretty;
+}
+
+/* 中文 is two glyphs that a tight phone header would otherwise stack. */
+.langs button {
+  white-space: nowrap;
+}
+
+.cta__alt {
+  color: var(--bone);
+  font-size: 0.95rem;
+  text-decoration-color: rgba(236, 228, 212, 0.4);
+}
+
+/* --- Sections in two columns ----------------------------------------------------------- */
+
+.split {
+  display: grid;
+  gap: clamp(2.5rem, 5vw, 4.5rem);
+  align-items: center;
+}
+
+@media (min-width: 900px) {
+  .split {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .split--flip .split__copy {
+    order: 2;
+  }
+}
+
+.split .shots {
+  margin-top: 0;
+  grid-auto-columns: minmax(190px, 1fr);
+}
+
+.split .shots--one {
+  grid-auto-columns: minmax(220px, 320px);
+  justify-content: center;
+}
+
+/* Rules of the game and of the training, each on its own line behind an ash diamond: the
+   reader takes them in one by one, never as a paragraph. */
+.rules {
+  list-style: none;
+  margin: 1.75rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.9rem;
+}
+
+.rules li {
+  position: relative;
+  padding-left: 1.6rem;
+  font-size: 1.04rem;
+  color: var(--bone);
+  max-width: 52ch;
+}
+
+.rules li::before {
+  content: "";
+  position: absolute;
+  left: 0.15rem;
+  top: 0.55em;
+  width: 8px;
+  height: 8px;
+  background: var(--ash);
+  transform: rotate(45deg);
+}
+
+.rules--big li {
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: clamp(1.25rem, 2.2vw, 1.6rem);
+  line-height: 1.2;
+}
+
+.rules--big li::before {
+  top: 0.45em;
+}
+
+/* The boss band takes the ink of a fight's second phase, the one colour the app keeps for it. */
+.band--boss {
+  background: linear-gradient(180deg, var(--ink) 0%, #170f1d 30%, #170f1d 70%, var(--ink) 100%);
+}
+
+/* --- The village, tier by tier ---------------------------------------------------------- */
+
+.tiers {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 1rem;
+  gap: 14px;
+  margin-top: 3rem;
 }
 
-.village__strip img {
-  width: 100%;
-  border-radius: 7px;
-  border: 1.5px solid var(--border);
-  display: block;
-}
-
-.village > figcaption {
-  margin-top: 1.5rem;
-  font-size: 1rem;
-  color: var(--ash);
-  max-width: 62ch;
-}
-
-.village > figcaption strong {
-  color: var(--bone);
-  font-weight: 700;
-}
-
-/* The last tier carries the same gold as the last node of the loop: same claim, two places. */
-.village__strip figure:last-child img {
-  border-color: rgba(226, 181, 74, 0.4);
-}
-
-.village__strip figure {
+.tiers figure {
   margin: 0;
 }
 
-.village__strip figcaption {
-  margin-top: 0.7rem;
-  font-family: var(--body);
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
+.tiers img {
+  display: block;
+  width: 100%;
+  border: 3px solid var(--bone);
+  background: var(--ink);
+}
+
+.tiers figure:last-child img {
+  border-color: var(--gold);
+}
+
+.tiers figcaption {
+  margin-top: 0.8rem;
+}
+
+.tier__name {
+  display: block;
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: clamp(1.1rem, 1.6vw, 1.35rem);
+}
+
+.tier__sub {
+  display: block;
+  margin-top: 0.2rem;
+  font-size: 0.8rem;
   color: var(--ash);
 }
 
-.village__strip figure:last-child figcaption {
+.tiers figure:last-child .tier__name {
   color: var(--gold);
 }
 
-/* Two muted paragraphs of the same measure read as one block otherwise. */
-.village + .note {
-  margin-top: 2.5rem;
+.tiers__note {
+  margin: 1.25rem 0 0;
+  font-size: 0.88rem;
+  color: var(--ash);
+}
+
+.split--village {
+  align-items: start;
+  margin-top: clamp(3rem, 6vw, 4.5rem);
+}
+
+@media (max-width: 760px) {
+  .tiers {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+}
+
+/* The full privacy text stays on the page, one tap away, under its own plain summary. */
+.fine {
+  margin-top: 2.25rem;
+  max-width: 70ch;
+}
+
+.fine summary {
+  cursor: pointer;
+  font-family: var(--display);
+  font-weight: 700;
+  color: var(--bone);
+}
+
+.fine p {
+  color: var(--ash);
+  font-size: 0.95rem;
+}
+
+.medical {
+  font-size: 0.82rem;
+  color: var(--ash);
+  margin: 0 0 1rem;
+  max-width: 70ch;
 }
 
 /* --- Privacy ----------------------------------------------------------------------------
    Four zeros are the section, not a chip row under it. */
-
-.privacy {
-  background: var(--surface);
-  border-top: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
-}
 
 .zeros {
   display: grid;
@@ -699,12 +733,10 @@ html[data-lang="ru"] .prose > [lang="en"] {
   border-top: 1px solid var(--hair);
 }
 
-/* biome-ignore lint/style/noDescendingSpecificity: the .zeros list never sits inside .systems, so the :hover rule cannot reach it */
 .zeros li {
   padding: 1.5rem 1.25rem 0 0;
 }
 
-/* biome-ignore lint/style/noDescendingSpecificity: the .zeros list never sits inside .systems, so the :hover rule cannot reach it */
 .zeros li + li {
   border-left: 1px solid var(--hair);
   padding-left: 1.5rem;
@@ -717,7 +749,7 @@ html[data-lang="ru"] .prose > [lang="en"] {
   font-weight: 700;
   line-height: 1;
   letter-spacing: -0.02em;
-  color: var(--gold);
+  color: var(--bone);
 }
 
 .zeros span {
@@ -954,55 +986,8 @@ html[data-lang="ru"] .prose > [lang="en"] {
     display: none;
   }
 
-  /* The rail turns vertical rather than disappearing: the sequence is the point. One segment
-     per step, node to node, so it ends on the village instead of trailing past it. */
-  .loop {
-    grid-template-columns: 1fr;
-    padding-left: 1.75rem;
-  }
-
-  .loop::before {
-    content: none;
-  }
-
-  .loop li {
-    padding: 0 0 1.5rem;
-  }
-
-  .loop li::before {
-    left: -1.75rem;
-    top: 2px;
-  }
-
-  .loop li:not(:last-child)::after {
-    content: "";
-    position: absolute;
-    left: calc(-1.75rem + 6px);
-    top: 15px;
-    bottom: 0;
-    width: 1px;
-    background: var(--seg, var(--braise-text));
-  }
-
-  .loop li:nth-child(2)::after {
-    --seg: rgba(240, 138, 75, 0.6);
-  }
-
-  .loop li:nth-child(3)::after {
-    --seg: rgba(226, 181, 74, 0.55);
-  }
-
-  .loop li:last-child {
-    padding-bottom: 0;
-  }
-
   .cta img {
     height: 48px;
-  }
-
-  .village__strip {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 0.75rem;
   }
 
   .zeros {
@@ -1021,46 +1006,68 @@ html[data-lang="ru"] .prose > [lang="en"] {
 }
 
 /* --- Motion ------------------------------------------------------------------------------
-   One authored moment, on the loop only: the rail draws from the rep to the village, and the
-   four steps arrive in the order the app produces them. Everything else is still. */
+   One authored moment: the planche inks itself. Each frame opens top to bottom, its art arrives
+   as bare ink and takes its colour, then the récitatif lands; panel after panel, in reading
+   order. The hidden state lives in the keyframes (`backwards`), so a browser that never runs
+   them shows a finished page. */
 
 @media (prefers-reduced-motion: no-preference) {
-  .loop::before {
-    animation: draw 0.9s cubic-bezier(0.2, 0.7, 0.3, 1) backwards;
+  .panel {
+    animation: frame 0.45s cubic-bezier(0.2, 0.7, 0.3, 1) backwards;
   }
 
-  /* `backwards`, not `forwards`: the hidden state lives in the keyframe, so a browser that
-     never runs the animation still shows four visible steps. */
-  .loop li {
-    animation: rise 0.5s cubic-bezier(0.2, 0.7, 0.3, 1) backwards;
+  .panel img {
+    animation: ink 1.1s cubic-bezier(0.2, 0.7, 0.3, 1) backwards;
   }
 
-  .loop li:nth-child(1) {
+  .panel .recit {
+    animation: land 0.35s cubic-bezier(0.2, 0.7, 0.3, 1) backwards;
+  }
+
+  .panel--squat,
+  .panel--squat img {
     animation-delay: 0.15s;
   }
-  .loop li:nth-child(2) {
-    animation-delay: 0.3s;
+  .panel--squat .recit {
+    animation-delay: 0.85s;
   }
-  .loop li:nth-child(3) {
-    animation-delay: 0.45s;
-  }
-  .loop li:nth-child(4) {
+  .panel--boss,
+  .panel--boss img {
     animation-delay: 0.6s;
   }
+  .panel--boss .recit {
+    animation-delay: 1.3s;
+  }
+  .panel--village,
+  .panel--village img {
+    animation-delay: 1.05s;
+  }
+  .panel--village .recit {
+    animation-delay: 1.75s;
+  }
 
-  @keyframes draw {
+  @keyframes frame {
     from {
-      transform: scaleX(0);
+      clip-path: inset(0 0 100% 0);
     }
     to {
-      transform: none;
+      clip-path: inset(0);
     }
   }
 
-  @keyframes rise {
+  @keyframes ink {
+    from {
+      filter: grayscale(1) contrast(2.4) brightness(0.75);
+    }
+    to {
+      filter: none;
+    }
+  }
+
+  @keyframes land {
     from {
       opacity: 0;
-      transform: translateY(10px);
+      transform: translateY(-6px);
     }
     to {
       opacity: 1;

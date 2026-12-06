@@ -15,7 +15,32 @@
     <meta property="og:description" content="{{ page.description | default: site.description }}" />
     <meta property="og:image" content="{{ site.url }}/assets/img/og.jpg" />
     <meta property="og:url" content="{{ site.url }}{{ page.url }}" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Every session builds your village: Bati, a dark-fantasy fitness RPG for Android" />
+    <meta property="og:site_name" content="Bati" />
     <meta name="twitter:card" content="summary_large_image" />
+    {% if page.url == "/" %}
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "MobileApplication",
+        "name": "Bati",
+        "description": {{ site.description | strip_newlines | jsonify }},
+        "operatingSystem": "Android",
+        "applicationCategory": "HealthApplication",
+        "applicationSubCategory": "Fitness RPG",
+        "inLanguage": ["en", "fr", "de", "es", "ru", "zh"],
+        "isAccessibleForFree": true,
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+        "license": "https://opensource.org/licenses/MIT",
+        "downloadUrl": "https://f-droid.org/packages/com.guiforge.bati/",
+        "codeRepository": "https://github.com/Guiforge/bati",
+        "image": "{{ site.url }}/assets/img/og.jpg",
+        "url": "{{ site.url }}/"
+      }
+    </script>
+    {% endif %}
 
     <!-- The switch is a button, so without JS there is nothing to switch with: show both
          languages instead of hiding half the privacy policy behind a dead control. -->
@@ -31,7 +56,7 @@
     <script>
       (function () {
         var l = localStorage.getItem("bati-lang");
-        var supported = ["en", "fr", "de", "es", "ru"];
+        var supported = ["en", "fr", "de", "es", "ru", "zh"];
         if (supported.indexOf(l) < 0) l = navigator.language.slice(0, 2);
         if (supported.indexOf(l) < 0) l = "en";
         document.documentElement.dataset.lang = l;
@@ -41,6 +66,14 @@
   </head>
 
   <body>
+    <!--
+      THESIS: the page is a planche of BD. One session told in three real panels (the squat, the boss, the village) proves the loop before any paragraph explains it; it refuses the store-page hero of a tilted phone beside a headline.
+      OWN-WORLD: the app's ink: #0C0D11 ground, bone #ECE4D4 panel frames on ink gutters, parchment récitatifs in Alegreya, braise #C2410C for the one action, gold #E2B54A for the village. Panels, not shadows.
+      STORY: a visitor sees a session hit a boss and raise a village, reads that it is real sport, sees the village grow tier by tier, learns nothing leaves the phone, installs from F-Droid.
+      FIRST VIEWPORT: left, the tagline at display scale, one sentence, the F-Droid badge and the APK link; right, the planche, tall squat panel left, boss over village right. Phone: copy, badge, then the boss panel full width.
+      FORM: planche BD, candidate 5 of 7, seed 2f170174.
+      FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, and DESIGN.md
+    -->
     <header class="site-head">
       <div class="wrap site-head__in">
         <a class="brand" href="/">
@@ -48,10 +81,11 @@
           Bati
         </a>
         <nav class="site-nav">
-          <a href="/#screens"><span lang="en">Screens</span><span lang="fr">Écrans</span><span lang="de">Bildschirme</span><span lang="es">Pantallas</span><span lang="ru">Экраны</span></a>
-          <a href="/#systems"><span lang="en">Systems</span><span lang="fr">Systèmes</span><span lang="de">Systeme</span><span lang="es">Sistemas</span><span lang="ru">Системы</span></a>
-          <a href="/#privacy"><span lang="en">Privacy</span><span lang="fr">Vie privée</span><span lang="de">Datenschutz</span><span lang="es">Privacidad</span><span lang="ru">Конфиденциальность</span></a>
-          <a href="/#install"><span lang="en">Install</span><span lang="fr">Installer</span><span lang="de">Installieren</span><span lang="es">Instalar</span><span lang="ru">Установка</span></a>
+          <a href="/#train"><span lang="en">Sessions</span><span lang="fr">Séances</span><span lang="de">Einheiten</span><span lang="es">Sesiones</span><span lang="ru">Тренировки</span><span lang="zh">训练</span></a>
+          <a href="/#boss"><span lang="en">Bosses</span><span lang="fr">Boss</span><span lang="de">Bosse</span><span lang="es">Jefes</span><span lang="ru">Боссы</span><span lang="zh">Boss</span></a>
+          <a href="/#village"><span lang="en">Village</span><span lang="fr">Village</span><span lang="de">Dorf</span><span lang="es">Aldea</span><span lang="ru">Деревня</span><span lang="zh">村庄</span></a>
+          <a href="/#privacy"><span lang="en">Privacy</span><span lang="fr">Vie privée</span><span lang="de">Datenschutz</span><span lang="es">Privacidad</span><span lang="ru">Конфиденциальность</span><span lang="zh">隐私</span></a>
+          <a href="/#install"><span lang="en">Install</span><span lang="fr">Installer</span><span lang="de">Installieren</span><span lang="es">Instalar</span><span lang="ru">Установка</span><span lang="zh">安装</span></a>
         </nav>
         <a class="head-link" href="https://github.com/Guiforge/bati">GitHub</a>
         <div class="langs" role="group" aria-label="Language">
@@ -60,6 +94,7 @@
           <button type="button" data-set-lang="de" aria-pressed="false">DE</button>
           <button type="button" data-set-lang="es" aria-pressed="false">ES</button>
           <button type="button" data-set-lang="ru" aria-pressed="false">RU</button>
+          <button type="button" data-set-lang="zh" aria-pressed="false" lang="zh-Hans">中文</button>
         </div>
       </div>
     </header>
@@ -75,16 +110,17 @@
         <nav>
           <a href="/privacy/"
             ><span lang="en">Privacy policy</span
-            ><span lang="fr">Politique de confidentialité</span><span lang="de">Datenschutzerklärung</span><span lang="es">Política de privacidad</span><span lang="ru">Политика конфиденциальности</span></a
+            ><span lang="fr">Politique de confidentialité</span><span lang="de">Datenschutzerklärung</span><span lang="es">Política de privacidad</span><span lang="ru">Политика конфиденциальности</span><span lang="zh">隐私政策</span></a
           >
           <a href="https://github.com/Guiforge/bati"
-            ><span lang="en">Source code</span><span lang="fr">Code source</span><span lang="de">Quellcode</span><span lang="es">Código fuente</span><span lang="ru">Исходный код</span></a
+            ><span lang="en">Source code</span><span lang="fr">Code source</span><span lang="de">Quellcode</span><span lang="es">Código fuente</span><span lang="ru">Исходный код</span><span lang="zh">源代码</span></a
           >
           <a href="https://github.com/Guiforge/bati/releases"
-            ><span lang="en">Releases</span><span lang="fr">Versions</span><span lang="de">Versionen</span><span lang="es">Versiones</span><span lang="ru">Релизы</span></a
+            ><span lang="en">Releases</span><span lang="fr">Versions</span><span lang="de">Versionen</span><span lang="es">Versiones</span><span lang="ru">Релизы</span><span lang="zh">版本发布</span></a
           >
           <a href="mailto:contact@getbati.app">contact@getbati.app</a>
         </nav>
+        <p class="medical"><span lang="en">Bati is a training app. It is not a medical device and does not diagnose, treat or prevent any condition. If you have an injury, a health condition or doubts about exercising, talk to a doctor before you start.</span><span lang="fr">Bati est une app d'entraînement. Elle n'est pas un dispositif médical et ne diagnostique, ne traite ni ne prévient aucune maladie. En cas de blessure, de problème de santé ou de doute sur l'effort, parles-en à un médecin avant de commencer.</span><span lang="de">Bati ist eine Trainings-App. Sie ist kein Medizinprodukt, stellt keine Diagnosen und behandelt oder verhindert keine Krankheiten. Wenn du verletzt bist, eine Erkrankung hast oder unsicher bist, ob Training das Richtige für dich ist, sprich vorher mit einer Ärztin oder einem Arzt.</span><span lang="es">Bati es una app de entrenamiento. No es un producto sanitario y no diagnostica, trata ni previene ninguna enfermedad. Si tienes una lesión, un problema de salud o dudas sobre hacer ejercicio, consulta a un médico antes de empezar.</span><span lang="ru">Bati: приложение для тренировок. Оно не является медицинским изделием и не диагностирует, не лечит и не предотвращает никакие заболевания. Если у тебя травма, проблемы со здоровьем или сомнения насчёт нагрузок, поговори с врачом, прежде чем начинать.</span><span lang="zh">Bati 是一个训练应用，它不是医疗器械，不诊断、不治疗、不预防任何状况。如果你有伤病、健康问题或对锻炼有疑问，开始前先咨询医生。</span></p>
         <p class="colophon">
           <span lang="en"
             >Bati is free software: MIT for the code, CC BY-SA 4.0 for the artwork. Icons by
@@ -95,7 +131,7 @@
             >Bati est un logiciel libre : MIT pour le code, CC BY-SA 4.0 pour les illustrations.
             Icônes <a href="https://lucide.dev">Lucide</a> (ISC). Polices : Alegreya et Noto Sans (SIL OFL 1.1). Ce site fait partie du dépôt : il
             ne charge ni script, ni police, ni traqueur tiers.</span
-          ><span lang="de">Bati ist freie Software: MIT für den Code, CC BY-SA 4.0 für die Illustrationen. Icons von <a href="https://lucide.dev">Lucide</a> (ISC). Schriften: Alegreya und Noto Sans (SIL OFL 1.1). Diese Website ist Teil des Repositorys: Sie lädt keine Skripte, Schriften oder Tracker von Dritten.</span><span lang="es">Bati es software libre: MIT para el código, CC BY-SA 4.0 para las ilustraciones. Iconos de <a href="https://lucide.dev">Lucide</a> (ISC). Tipografías: Alegreya y Noto Sans (SIL OFL 1.1). Este sitio forma parte del repositorio: no carga scripts, fuentes ni rastreadores de terceros.</span><span lang="ru">Bati является свободным ПО: MIT для кода, CC BY-SA 4.0 для иллюстраций. Иконки <a href="https://lucide.dev">Lucide</a> (ISC). Шрифты: Alegreya и Noto Sans (SIL OFL 1.1). Этот сайт входит в состав репозитория: он не загружает сторонние скрипты, шрифты и трекеры.</span>
+          ><span lang="de">Bati ist freie Software: MIT für den Code, CC BY-SA 4.0 für die Illustrationen. Icons von <a href="https://lucide.dev">Lucide</a> (ISC). Schriften: Alegreya und Noto Sans (SIL OFL 1.1). Diese Website ist Teil des Repositorys: Sie lädt keine Skripte, Schriften oder Tracker von Dritten.</span><span lang="es">Bati es software libre: MIT para el código, CC BY-SA 4.0 para las ilustraciones. Iconos de <a href="https://lucide.dev">Lucide</a> (ISC). Tipografías: Alegreya y Noto Sans (SIL OFL 1.1). Este sitio forma parte del repositorio: no carga scripts, fuentes ni rastreadores de terceros.</span><span lang="ru">Bati является свободным ПО: MIT для кода, CC BY-SA 4.0 для иллюстраций. Иконки <a href="https://lucide.dev">Lucide</a> (ISC). Шрифты: Alegreya и Noto Sans (SIL OFL 1.1). Этот сайт входит в состав репозитория: он не загружает сторонние скрипты, шрифты и трекеры.</span><span lang="zh">Bati 是自由软件：代码采用 MIT 许可，插画采用 CC BY-SA 4.0。图标来自 <a href="https://lucide.dev">Lucide</a>（ISC）。字体：Alegreya 和 Noto Sans（SIL OFL 1.1）。本网站是代码仓库的一部分：它不加载任何第三方脚本、字体或追踪器。</span>
         </p>
       </div>
     </footer>

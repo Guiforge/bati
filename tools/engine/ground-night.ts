@@ -171,8 +171,8 @@ export function nightGradeInput(level: number) {
 }
 
 const ISO = "assets/images/village/iso";
-/** The lossy quality the night files had (scripts/iso/nuit_alentours.py). */
-const QUALITY = "80";
+/** Was 80 (scripts/iso/nuit_alentours.py); 70 like the day's world tiles (decor-recede OFF_ISLAND_QUALITY). */
+const QUALITY = "70";
 const HOW =
   "the night: the day file graded by tools/engine/ground-night.ts regradeNightArt, run by npm run content, as wild ground (G8L-06: no veil over it in the app), no FLUX call; the painting is the day file's";
 

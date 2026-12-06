@@ -247,7 +247,7 @@ describe("baked pixels", () => {
     () => close(12, "day", "last"),
   );
   test("painted day levels are lossy at a fixed quality", () => {
-    expect(PAINTED_QUALITY).toBe(85);
+    expect(PAINTED_QUALITY).toBe(80);
   });
 
   withRender("two bakes of level 1 day give the same hashes and bytes, the committed ones", () => {

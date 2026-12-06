@@ -177,13 +177,20 @@ jobs:
           persist-credentials: false
 
       # A ref that resolved to something else (a tag moved, a branch name in place of the sha) is
-      # not the code that was read.
-      - name: The Play module is the pinned commit
+      # not the code that was read. And GitHub serves a fork's commits by sha from this repository
+      # too: the pin must be on bati-play's main, which only a merged pull request reaches. This
+      # code builds next to the signing key.
+      - name: The Play module is the pinned commit, on its main
         if: matrix.variant == 'play'
         run: |
           got=$(git -C modules/bati-play rev-parse HEAD)
           if [ "$got" != "$PLAY_MODULE_REF" ]; then
             echo "::error::modules/bati-play is at $got, not the pinned $PLAY_MODULE_REF"
+            exit 1
+          fi
+          git -C modules/bati-play fetch --quiet --no-tags --unshallow origin main
+          if ! git -C modules/bati-play merge-base --is-ancestor "$PLAY_MODULE_REF" FETCH_HEAD; then
+            echo "::error::$PLAY_MODULE_REF is not on Guiforge/bati-play main"
             exit 1
           fi
 

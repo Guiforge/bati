@@ -1,3 +1,4 @@
+import { execFileSync } from "node:child_process";
 import * as fs from "node:fs";
 import * as path from "node:path";
 
@@ -100,6 +101,14 @@ describe("the Play module's local clone", () => {
     expect(fs.readFileSync(path.join(ROOT, ".gitignore"), "utf8")).toMatch(
       /^modules\/bati-play\/$/m,
     );
+  });
+
+  // The skip above is by name: a clone forced into the index (`git add -f`) would pass it, and
+  // F-Droid would fail the tag. Nothing under that path is ever tracked.
+  test("nothing under modules/bati-play is tracked", () => {
+    expect(
+      execFileSync("git", ["ls-files", "--", "modules/bati-play"], { cwd: ROOT, encoding: "utf8" }),
+    ).toBe("");
   });
 
   test("a build.gradle like the one the clone holds is something the scanner objects to", () => {

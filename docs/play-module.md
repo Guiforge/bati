@@ -30,13 +30,17 @@ there, the F-Droid source tree holds no Google library at all and the recipe sta
 
 ## Bump the module
 
-1. Merge the change in `Guiforge/bati-play` (its CI compiles the module inside this app).
+1. Merge the change in `Guiforge/bati-play` (its CI compiles the module inside this app's `main`).
 2. Read the diff since the pinned commit, Gradle dependency bumps included: they are what the
-   Play build ships.
+   Play build ships, next to the signing key.
 3. Put the new full commit sha in `PLAY_MODULE_REF`, in a pull request here. The owner reviews it,
    because it changes what the release workflow builds.
+4. Before merging it, run the release workflow by hand on that branch (`gh workflow run
+   release.yml --ref <branch>`) and wait for the play build to pass. No pull request check here
+   compiles the module, and a dispatch on a branch publishes nothing.
 
-Never a branch or a tag name: the build checks that `HEAD` equals the value.
+Never a branch or a tag name: the build checks that `HEAD` equals the value, and that the commit is
+on bati-play's `main` (GitHub serves a fork's commits by sha too).
 
 ## Local development
 

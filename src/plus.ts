@@ -5,9 +5,9 @@ import { DISTRIBUTION, PLUS_ON_SALE } from "@/src/distribution";
 import { reportError } from "@/src/reportError";
 
 /**
- * The entitlement, in one place. Never import the native module's folder: it is removed from the
- * F-Droid build by the recipe, so it is reached by name and may be null (jest, F-Droid, GitHub,
- * and any build before the module ships). Every call below then answers from the cache.
+ * The entitlement, in one place. Never import the native module's folder: it lives in
+ * Guiforge/bati-play and only the play build clones it (docs/play-module.md), so it is reached by
+ * name and may be null (jest, F-Droid, GitHub, a play build without the clone). Every call below then answers from the cache.
  */
 type PlayPurchase = { productId: string; token: string; acknowledged: boolean };
 type BatiPlayNativeModule = {

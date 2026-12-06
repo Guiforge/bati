@@ -22,6 +22,13 @@ permalink: /
         <span lang="en">Bodyweight training as a dark-fantasy role-playing game: your reps hit a boss, and <strong>your village grows from what you actually lifted</strong>.</span><span lang="fr">Du sport au poids du corps, en jeu de rôle dark-fantasy : tes répétitions frappent un boss, et <strong>ton village pousse de ce que tu as vraiment soulevé</strong>.</span><span lang="de">Training mit dem eigenen Körpergewicht als Dark-Fantasy-Rollenspiel: Deine Wiederholungen treffen einen Boss, und <strong>dein Dorf wächst aus dem, was du wirklich gestemmt hast</strong>.</span><span lang="es">Entrenamiento con tu peso corporal convertido en un juego de rol de fantasía oscura: tus repeticiones golpean a un jefe y <strong>tu aldea crece con lo que de verdad has levantado</strong>.</span><span lang="ru">Тренировки с собственным весом в виде ролевой игры в тёмном фэнтези: твои повторы бьют босса, а <strong>деревня растёт из того, что ты действительно поднял</strong>.</span><span lang="zh">把自重训练变成一场暗黑奇幻角色扮演：你的每一次动作都打在 Boss 身上，<strong>你的村庄从你真正举起的东西里长出来</strong>。</span>
       </p>
 
+      <!-- The whole loop in three steps, so the image is never left to explain itself. -->
+      <ol class="steps">
+        <li class="step"><img data-shot="step-squat" src="/assets/shots/en/step-squat.webp" width="192" height="192" alt="" /><span><span lang="en">You train: 15 squats, guided.</span><span lang="fr">Tu t'entraînes : 15 squats, guidés.</span><span lang="de">Du trainierst: 15 Kniebeugen, angeleitet.</span><span lang="es">Entrenas: 15 sentadillas, guiadas.</span><span lang="ru">Ты тренируешься: 15 приседаний с подсказками.</span><span lang="zh">你训练：15 个深蹲，有引导。</span></span></li>
+        <li class="step"><img data-shot="step-boss" src="/assets/shots/en/step-boss.webp" width="192" height="192" alt="" /><span><span lang="en">Every rep lands on the boss.</span><span lang="fr">Chaque répétition frappe le boss.</span><span lang="de">Jede Wiederholung trifft den Boss.</span><span lang="es">Cada repetición golpea al jefe.</span><span lang="ru">Каждый повтор бьёт по боссу.</span><span lang="zh">每一次动作都打在 Boss 身上。</span></span></li>
+        <li class="step step--gold"><img data-shot="step-village" src="/assets/shots/en/step-village.webp" width="192" height="192" alt="" /><span><span lang="en">And your village rises.</span><span lang="fr">Et ton village monte.</span><span lang="de">Und dein Dorf wächst.</span><span lang="es">Y tu aldea crece.</span><span lang="ru">И твоя деревня растёт.</span><span lang="zh">你的村庄随之升起。</span></span></li>
+      </ol>
+
       <div class="cta">
         <a class="cta__main" href="https://f-droid.org/packages/com.guiforge.bati/">
           <img src="/assets/img/badge-fdroid.png" width="217" height="60" alt="Get it on F-Droid" />
@@ -34,21 +41,16 @@ permalink: /
       </p>
     </div>
 
-    <!-- The opening planche: three real crops of the app, read left column then right column,
-         as a page of BD is read. On a phone the boss leads, the other two follow side by side. -->
-    <div class="planche" role="group" aria-label="Bati in three panels">
-        <figure class="panel panel--squat">
-          <img data-shot="panel-squat" src="/assets/shots/en/panel-squat.webp" width="620" height="1005" alt="A guided squat: two drawn positions and the exercise name" />
-          <figcaption class="recit"><span lang="en">You train: 15 squats, guided.</span><span lang="fr">Tu t'entraînes : 15 squats, guidés.</span><span lang="de">Du trainierst: 15 Kniebeugen, angeleitet.</span><span lang="es">Entrenas: 15 sentadillas, guiadas.</span><span lang="ru">Ты тренируешься: 15 приседаний с подсказками.</span><span lang="zh">你训练：15 个深蹲，有引导。</span></figcaption>
-        </figure>
-        <figure class="panel panel--boss">
-          <img data-shot="panel-boss" src="/assets/shots/en/panel-boss.webp" width="960" height="720" fetchpriority="high" alt="The boss Nightcoil, a black serpent, above its health bar and its weak point" />
-          <figcaption class="recit"><span lang="en">Every rep lands on the boss.</span><span lang="fr">Chaque répétition frappe le boss.</span><span lang="de">Jede Wiederholung trifft den Boss.</span><span lang="es">Cada repetición golpea al jefe.</span><span lang="ru">Каждый повтор бьёт по боссу.</span><span lang="zh">每一次动作都打在 Boss 身上。</span></figcaption>
-        </figure>
-        <figure class="panel panel--village">
-          <img data-shot="panel-village" src="/assets/shots/en/panel-village.webp" width="720" height="900" alt="The isometric village, its buildings marked with their rank" />
-          <figcaption class="recit"><span lang="en">And your village rises.</span><span lang="fr">Et ton village monte.</span><span lang="de">Und dein Dorf wächst.</span><span lang="es">Y tu aldea crece.</span><span lang="ru">И твоя деревня растёт.</span><span lang="zh">你的村庄随之升起。</span></figcaption>
-        </figure>
+    <!-- One image leads: the real boss screen, hit three times on arrival (flash, shake, the
+         health bar drained a little). The drain is drawn over the bar of the capture; it never
+         writes a number the app did not show. -->
+    <div class="stage">
+      <figure class="phone">
+        <img data-shot="hero-boss" src="/assets/shots/en/hero-boss.webp" width="660" height="1467" fetchpriority="high" alt="A session against the boss Nightcoil: the boss above its health bar, the exercise and the rep counter" />
+        <span class="phone__flash" aria-hidden="true"></span>
+        <span class="phone__drain" aria-hidden="true"></span>
+      </figure>
+      <span class="paf" aria-hidden="true"><span lang="en">WHAM!</span><span lang="fr">PAF !</span><span lang="de">ZACK!</span><span lang="es">¡ZAS!</span><span lang="ru">БАЦ!</span><span lang="zh">砰！</span></span>
     </div>
   </div>
 
@@ -109,7 +111,7 @@ permalink: /
     </div>
     <div class="split__shots shots shots--one">
         <figure>
-          <img class="device" data-shot="5-boss" src="/assets/shots/en/5-boss.webp" width="440" height="978" loading="lazy" alt="Boss fight: the boss illustration above a health bar and the rep counter" />
+          <img class="art" data-shot="panel-boss" src="/assets/shots/en/panel-boss.webp" width="960" height="720" loading="lazy" alt="Boss fight: the boss illustration above its health bar and its weak point" />
           <figcaption><span lang="en">The boss, its health, your next set.</span><span lang="fr">Le boss, sa vie, ta prochaine série.</span><span lang="de">Der Boss, seine Lebenspunkte, dein nächster Satz.</span><span lang="es">El jefe, su vida, tu siguiente serie.</span><span lang="ru">Босс, его здоровье, твой следующий подход.</span><span lang="zh">Boss、它的生命值、你的下一组。</span></figcaption>
         </figure>
     </div>

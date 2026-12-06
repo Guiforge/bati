@@ -37,10 +37,45 @@ tags:
     visible:
       id: "home-start-session"
     timeout: 30000
-# The backup nudge is for a real phone, not a store page: it pushes the quest stage half off-frame.
+# Swear an oath first. Without one, Home offers the stalest quest, and a seeded hero who cycles
+# the whole catalogue read "Last done 72 days ago" on every store and site shot. An exercise oath
+# (index 4, 1000 push-ups, db/oaths.ts OATH_PRESETS) makes Home lead with the hero's own goal.
 - tapOn:
-    id: "home-protect-dismiss"
+    id: "home-oath-card"
+- extendedWaitUntil:
+    visible:
+      id: "oath-screen"
+    timeout: 15000
+- scrollUntilVisible:
+    element:
+      id: "oath-preset"
+      index: 4
+    direction: DOWN
+- tapOn:
+    id: "oath-preset"
+    index: 4
+- extendedWaitUntil:
+    visible:
+      id: "home-start-session"
+    timeout: 30000
+# The backup nudge is for a real phone, not a store page: it pushes the quest stage half off-frame.
+# It loads on focus, so after the oath screen it arrives a beat late, and a read started on the
+# way back can bring it back after a close: wait for it, then close it until it stays closed.
+- extendedWaitUntil:
+    visible:
+      id: "home-protect"
+    timeout: 5000
     optional: true
+- repeat:
+    times: 3
+    while:
+      visible:
+        id: "home-protect"
+    commands:
+      - tapOn:
+          id: "home-protect-dismiss"
+      - waitForAnimationToEnd:
+          timeout: 2000
 - takeScreenshot: 1-home
 
 # --- 2. The quest gallery ---------------------------------------------------

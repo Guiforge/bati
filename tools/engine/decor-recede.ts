@@ -66,6 +66,8 @@ const LUNE = ".lune.webp";
 const offIsland = (source: string) => /\/iso\/(sol|foret)\//.test(source);
 const LUEUR = ".lueur.webp";
 const QUALITY = "90";
+/** The world's ground and forest: ~70 % of the APK's images at 90, no visible loss at 70 (1:1 sheet, 06/12/2026). */
+const OFF_ISLAND_QUALITY = "70";
 const HOW_RECUL = `decor pushed back by tools/engine/decor-recede.ts (G8L-15, G8L-15b), run by npm run content: the source file with ${RECEDE.desat * 100} % of its saturation and ${RECEDE.contrast * 100} % of its contrast taken out (a stamped tile only where its stamp differs from its base, feathered), alpha kept, no model call; the painting is the source's`;
 const HOW_LUEUR =
   "the decor night with a small dim glow at each window, by tools/engine/decor-recede.ts (G8L-15b), run by npm run content, alpha kept, no model call; the painting is the source's";
@@ -385,7 +387,10 @@ export function recedeDecorArt(): void {
         fs.writeFileSync(file, Buffer.concat([img.head, Buffer.from(img.data)]));
         return file;
       });
-      codecInChildren(["webp-lossy", QUALITY, work], files);
+      const off = files.filter((_, i) => offIsland(jobs[i]?.source ?? ""));
+      const on = files.filter((_, i) => !offIsland(jobs[i]?.source ?? ""));
+      if (on.length) codecInChildren(["webp-lossy", QUALITY, work], on);
+      if (off.length) codecInChildren(["webp-lossy", OFF_ISLAND_QUALITY, work], off);
       return {
         meta: null,
         files: jobs.map((_, i) => fs.readFileSync(path.join(work, `${i}.webp`))),

@@ -514,8 +514,8 @@ export function bakeGroundCached(
   return b.meta.map((t, i) => ({ ...t, bytes: b.files[i] as Buffer }));
 }
 
-/** The lossy quality of a painted level's tiles: lossless, a painted tile weighs about 0.9 MB, and the world's 12 MB (paint-brief.md) holds none of it (G8L-02 report, risk 1). */
-export const PAINTED_QUALITY = 85;
+/** The lossy quality of a painted level's tiles: lossless, a painted tile weighs about 0.9 MB, and the world's 12 MB (paint-brief.md) holds none of it (G8L-02 report, risk 1). Was 85; 75 broke the tile-seam test (0.66 % of the shared strip off), 80 holds it (0.37 %). */
+export const PAINTED_QUALITY = 80;
 
 function execCodec(renderDir: string, out: string, files: string[], painted: boolean): void {
   // one child for the whole level: the wasm encoder starts once; a level with no painted layer stays lossless

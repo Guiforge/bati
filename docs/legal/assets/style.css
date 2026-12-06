@@ -279,8 +279,8 @@ html[data-lang="zh"] .prose > [lang="en"] {
       90deg,
       rgba(12, 13, 17, 0.94) 0%,
       rgba(12, 13, 17, 0.72) 42%,
-      rgba(12, 13, 17, 0.34) 76%,
-      rgba(12, 13, 17, 0.5) 100%
+      rgba(12, 13, 17, 0.18) 76%,
+      rgba(12, 13, 17, 0.32) 100%
     ),
     radial-gradient(120% 80% at 50% 4%, transparent 0%, rgba(12, 13, 17, 0.5) 66%, var(--ink) 100%),
     linear-gradient(180deg, rgba(12, 13, 17, 0.1) 0%, rgba(12, 13, 17, 0.45) 52%, var(--ink) 93%),
@@ -291,9 +291,14 @@ html[data-lang="zh"] .prose > [lang="en"] {
 /* 5.6vw, not more: the copy column is only ~610px at 1024 and the headline carries a hard
    <br>, so a steeper ramp overflows the second line before the phone breakpoint lets go. */
 .hero h1 {
-  font-size: clamp(2.2rem, 4.6vw, 4.2rem);
+  font-size: clamp(2.4rem, 5.2vw, 5rem);
   max-width: 19ch;
   text-wrap: balance;
+}
+
+/* Nine glyphs on the second line: at the Latin size the last one wraps alone. */
+.hero h1 [lang="zh"] {
+  font-size: 0.72em;
 }
 
 .lead {
@@ -434,111 +439,195 @@ html[data-lang="zh"] .prose > [lang="en"] {
   }
 }
 
-/* --- The planche ----------------------------------------------------------------------
-   The opening is a page of BD: three real crops of the app in bone frames on ink gutters, read
-   as a planche is read, the tall panel first, then the right column top to bottom. Each panel
-   carries a récitatif, the parchment caption box of the genre. No number on it that the app
-   does not show. */
+/* --- The stage ------------------------------------------------------------------------
+   One image leads the opening: the real boss screen in a bone frame, tilted like a panel pinned
+   to the page, over the night village. Below it, the loop in three steps with the récitatifs of
+   the genre, so the picture never has to explain itself. No number the app does not show. */
 
-.planche {
-  display: grid;
-  grid-template-columns: 0.92fr 1.08fr;
-  grid-template-areas:
-    "squat boss"
-    "squat village";
-  gap: 12px;
-  margin-top: clamp(2.5rem, 6vw, 3.5rem);
+.stage {
+  position: relative;
+  justify-self: center;
+  width: min(100%, 300px);
+  margin: clamp(2.5rem, 6vw, 3.5rem) auto 0;
 }
 
-.panel {
+.phone {
   position: relative;
   margin: 0;
   border: 3px solid var(--bone);
   background: var(--ink);
-  overflow: hidden;
-  min-height: 0;
+  transform: rotate(3deg);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
 }
 
-.panel img {
+.phone img {
   display: block;
   width: 100%;
-  height: 100%;
+  height: auto;
+}
+
+/* Over the boss art (the top 38 % of the capture): the white of an impact. */
+.phone__flash {
+  position: absolute;
+  inset: 0 0 62%;
+  background: var(--bone);
+  mix-blend-mode: overlay;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Over the right end of the capture's health bar (x 4-80 %, y 41-42 %): the part just lost. */
+.phone__drain {
+  position: absolute;
+  top: 40.8%;
+  right: 20.4%;
+  width: 0;
+  height: 1.25%;
+  background: var(--ink);
+  pointer-events: none;
+}
+
+/* The onomatopoeia of the genre, on the boss's head. */
+.paf {
+  position: absolute;
+  top: 9%;
+  left: -14%;
+  display: grid;
+  place-items: center;
+  width: 9.5rem;
+  aspect-ratio: 1;
+  background: var(--gold);
+  color: var(--ink);
+  clip-path: polygon(
+    50% 0,
+    61% 30%,
+    96% 18%,
+    74% 46%,
+    100% 62%,
+    66% 66%,
+    72% 100%,
+    50% 74%,
+    26% 98%,
+    31% 66%,
+    0 70%,
+    25% 47%,
+    4% 20%,
+    39% 30%
+  );
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 1.55rem;
+  letter-spacing: 0.02em;
+  transform: rotate(-12deg);
+  white-space: nowrap;
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(0.75rem, 2vw, 1.5rem);
+  margin: 1.75rem 0 2rem;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+.step {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  counter-increment: step;
+}
+
+.step img {
+  flex: none;
+  width: 60px;
+  aspect-ratio: 1;
   object-fit: cover;
+  border: 3px solid var(--bone);
+  background: var(--ink);
 }
 
-.panel--squat {
-  grid-area: squat;
-}
-
-.panel--boss {
-  grid-area: boss;
-  aspect-ratio: 4 / 3;
-}
-
-.panel--village {
-  grid-area: village;
-  aspect-ratio: 4 / 3;
+.step--gold img {
   border-color: var(--gold);
 }
 
-.panel--village img {
-  object-position: 50% 30%;
-}
-
-.recit {
-  position: absolute;
-  top: 10px;
-  left: 10px;
-  max-width: calc(100% - 20px);
-  background: var(--parchment);
-  color: var(--ink);
-  border: 2px solid var(--ink);
-  border-radius: 2px;
-  padding: 0.4rem 0.65rem 0.35rem;
+.step > span {
   font-family: var(--display);
   font-weight: 800;
-  font-size: clamp(0.88rem, 1.15vw, 1.02rem);
-  line-height: 1.2;
+  font-size: 0.98rem;
+  line-height: 1.25;
+  color: var(--bone);
   text-wrap: balance;
+}
+
+.step > span::before {
+  content: counter(step);
+  display: block;
+  font-family: var(--body);
+  font-size: 0.75rem;
+  letter-spacing: 0.18em;
+  color: var(--gold);
+}
+
+/* The arrow between two steps, in the gutter. */
+.step + .step::before {
+  content: "→";
+  position: absolute;
+  left: calc(-0.5 * clamp(0.75rem, 2vw, 1.5rem) - 0.5em);
+  color: var(--gold);
+  font-size: 1.2rem;
 }
 
 @media (min-width: 1024px) {
   .hero__grid {
     display: grid;
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
     column-gap: clamp(2.5rem, 4vw, 4rem);
     align-items: center;
   }
 
-  .planche {
+  .stage {
     margin-top: 0;
   }
 }
 
-/* A phone keeps the copy and the badge above the fold, and the boss leads the planche: the
-   game is what a stranger has never seen in a training app. */
 @media (max-width: 1023px) {
-  .planche {
-    grid-template-columns: 1fr 1fr;
-    grid-template-areas:
-      "boss boss"
-      "squat village";
-    gap: 8px;
+  .stage {
+    width: min(72%, 300px);
   }
 
-  .panel--squat,
-  .panel--village {
-    aspect-ratio: 3 / 4;
+  .paf {
+    width: 7rem;
+    font-size: 1.15rem;
+    left: -18%;
+  }
+}
+
+/* On a phone the steps stay one row, picture above text, so the boss still shows near the fold. */
+@media (max-width: 640px) {
+  .step {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.45rem;
   }
 
-  /* Half-width panels keep their art clear: the caption drops to the foot of the frame. */
-  .panel--squat .recit,
-  .panel--village .recit {
-    top: auto;
-    bottom: 8px;
-    left: 8px;
-    font-size: 0.8rem;
+  .step > span {
+    font-size: 0.86rem;
   }
+
+  .step + .step::before {
+    top: 18px;
+  }
+}
+
+/* Wide art crops in the bands sit in the same bone frame as the whole screens. */
+.art {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 3px solid var(--bone);
 }
 
 /* The secondary way in sits beside the badge as a plain link: one primary action per screen. */
@@ -1006,61 +1095,101 @@ html[data-lang="zh"] .prose > [lang="en"] {
 }
 
 /* --- Motion ------------------------------------------------------------------------------
-   One authored moment: the planche inks itself. Each frame opens top to bottom, its art arrives
-   as bare ink and takes its colour, then the récitatif lands; panel after panel, in reading
-   order. The hidden state lives in the keyframes (`backwards`), so a browser that never runs
-   them shows a finished page. */
+   One authored moment: the boss takes three reps. The frame lands, then three hits, each a flash
+   on the art, a jolt of the frame and a bite out of the health bar, the onomatopoeia on the
+   first. The steps follow. The hidden state lives in the keyframes (`backwards`), so a browser
+   that never runs them shows a finished page, and the drain stays at zero. */
 
 @media (prefers-reduced-motion: no-preference) {
-  .panel {
-    animation: frame 0.45s cubic-bezier(0.2, 0.7, 0.3, 1) backwards;
+  .phone {
+    animation:
+      settle 0.7s cubic-bezier(0.2, 0.7, 0.3, 1) backwards,
+      jolt 1.8s linear 0.9s;
   }
 
-  .panel img {
-    animation: ink 1.1s cubic-bezier(0.2, 0.7, 0.3, 1) backwards;
+  .phone__flash {
+    animation: flash 1.8s linear 0.9s;
   }
 
-  .panel .recit {
-    animation: land 0.35s cubic-bezier(0.2, 0.7, 0.3, 1) backwards;
+  .phone__drain {
+    animation: drain 1.8s steps(1, end) 0.9s forwards;
   }
 
-  .panel--squat,
-  .panel--squat img {
-    animation-delay: 0.15s;
-  }
-  .panel--squat .recit {
-    animation-delay: 0.85s;
-  }
-  .panel--boss,
-  .panel--boss img {
-    animation-delay: 0.6s;
-  }
-  .panel--boss .recit {
-    animation-delay: 1.3s;
-  }
-  .panel--village,
-  .panel--village img {
-    animation-delay: 1.05s;
-  }
-  .panel--village .recit {
-    animation-delay: 1.75s;
+  .paf {
+    animation: paf 0.5s cubic-bezier(0.3, 1.6, 0.5, 1) 0.95s backwards;
   }
 
-  @keyframes frame {
+  .step {
+    animation: land 0.45s cubic-bezier(0.2, 0.7, 0.3, 1) backwards;
+  }
+  .step:nth-child(1) {
+    animation-delay: 2.8s;
+  }
+  .step:nth-child(2) {
+    animation-delay: 3s;
+  }
+  .step:nth-child(3) {
+    animation-delay: 3.2s;
+  }
+
+  @keyframes settle {
     from {
-      clip-path: inset(0 0 100% 0);
-    }
-    to {
-      clip-path: inset(0);
+      opacity: 0;
+      transform: translateY(40px) rotate(9deg);
     }
   }
 
-  @keyframes ink {
-    from {
-      filter: grayscale(1) contrast(2.4) brightness(0.75);
+  /* Three hits at 0, 0.6 s and 1.2 s. */
+  @keyframes jolt {
+    0%,
+    33.3%,
+    66.6% {
+      transform: rotate(3deg) translate(-7px, 3px);
     }
-    to {
-      filter: none;
+    5%,
+    38.3%,
+    71.6% {
+      transform: rotate(2deg) translate(5px, -2px);
+    }
+    11%,
+    44%,
+    77%,
+    100% {
+      transform: rotate(3deg);
+    }
+  }
+
+  @keyframes flash {
+    0%,
+    33.3%,
+    66.6% {
+      opacity: 0.9;
+    }
+    12%,
+    45%,
+    78%,
+    100% {
+      opacity: 0;
+    }
+  }
+
+  @keyframes drain {
+    0% {
+      width: 3%;
+    }
+    33.3% {
+      width: 6%;
+    }
+    66.6%,
+    100% {
+      width: 9%;
+    }
+  }
+
+  @keyframes paf {
+    from {
+      opacity: 0;
+      transform: rotate(-12deg) scale(0.3);
     }
   }
 

@@ -59,9 +59,9 @@
   "devDependencies": {
     "@babel/parser": "^8.1.5",
     "@biomejs/biome": "^2.6.10",
-    "@j178/prek": "^0.5.12",
+    "@j178/prek": "^0.6.0",
     "@react-native/jest-preset": "^0.88.1",
-    "@tamagui/animations-css": "3.1.10",
+    "@tamagui/animations-css": "3.3.3",
     "@testing-library/react-native": "^14.1.1",
     "@types/better-sqlite3": "^9.6.0",
     "@types/jest": "30.0.0",

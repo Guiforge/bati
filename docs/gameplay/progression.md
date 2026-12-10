@@ -239,15 +239,19 @@ quest at Medium, whatever had been answered
 ## What a slot asks tonight
 
 The number a hero is asked for is derived on read from their own journal (`progressiveTarget`,
-`db/progress.ts`; nothing is stored, there is no migration). The coach's rules:
+`db/progress.ts`; the target itself is never stored). The coach's rules:
 
 | Rule | What Bati does |
 | :--- | :--- |
 | Double progression | Every non-neutral set met: +1 rep per set (+5 s for a hold). Otherwise the same target. A hold keeps its band (67 % of its record) and gains 5 s; it is never lowered. |
 | Plafond puis échelon | At 20 reps / 60 s the progression stops. The victory of the session that completes a series of 3 at the cap offers the rung above in one tap (not on the 4th or 5th, again on the 6th, a miss restarts the count) (a swap in the quest config), and the next session starts at the bottom of its band. A neutral session (light week, lowered target, movement left) neither counts nor breaks the series, and one at the head of it completes nothing. |
 | Reprise | More than 14 days without the movement: a level lower for 2 sessions, then back to the number from before the gap. |
+| Stall | Three sessions in a row missing the target: the ghost line under the counter says so and offers one step down from tonight's target, never below one step. A neutral session neither counts as a miss nor breaks the run. |
+| RPE | The victory screen asks how hard it was, 1 to 10, beside the easy / good / hard feeling. The feeling is never read back; the number is: the newest session's RPE moves tonight's target one step of the progression's own step — 9-10 lowers it, 1-6 raises it, 7-8 leaves it. No rating is no adjustment. A lowered target can sit under the band's floor on purpose; a raised one never passes the cap (unless the band already sits above it, which the progression stops rather than lowers). Stored on the session (`completed_sessions.rpe`, 0092), edited after the save on its own stamp like the feeling, so a rating tapped on one device reaches the other. |
+| Recovery | The morning check-in on Home asks how the hero slept and how sore they are, and tonight's targets move one step by it: sleep under 6 h lowers one, soreness 2 or more lowers one, sleep of 8 h or more with no soreness raises one, and the total is clamped to one step — a short night and sore legs are one bad night, not two. No answer is no adjustment. It shares the one step with the RPE above, so the two never stack to two and cancel when they disagree; and unlike the RPE it stands on its own, so a first-timer who slept four hours still gets an easier first target. Stored as one JSON preference (`recoveryCheckIn`, device-local, no migration), holding today's answers only. |
+| Deload | Every 4th week of training, or a movement stalled on its last three sessions, the target drops by about 40%: the number times 0.6, rounded to the step grid (whole reps, five seconds for a hold), never below one step. Weeks count seven days from the first workout, so week 4, 8, 12, ... are deload weeks; a stalled movement deloads on its own, outside a deload week. Applied last, after the RPE and recovery steps, so a deload week stays light whatever the other signals say. The next week resumes where the progression left off: the number the deload was cut from is carried as the slot's prescribed value, and the deloaded sets read as neutral, so meeting the light number asks the pre-deload number again instead of ratcheting down — and training through the deload, meeting the prescribed number, still earns the next step. Nothing is stored: the week is counted from the first workout and the stall is read from the movement's own recent window. This is not the light week: that one is opt-in and takes one round off; the deload is automatic and lightens the load itself. |
 
-Constants: `TARGET_STEP`, `TARGET_CAP`, `COMEBACK_GAP_DAYS`, `CAP_SESSIONS`.
+Constants: `TARGET_STEP`, `TARGET_CAP`, `COMEBACK_GAP_DAYS`, `CAP_SESSIONS`, `STALL_MISSES`, `RPE_HIGH`, `RPE_LOW`, `SLEEP_SHORT_HOURS`, `SLEEP_LONG_HOURS`, `SORENESS_HIGH`, `DELOAD_FACTOR`, `DELOAD_EVERY_WEEKS`.
 A level change still moves a learnt target by the ratio of the two levels, so the picker keeps
 meaning something after the first session. The hero's own number always wins: it is laid over the
 app's, which keeps climbing underneath it.
@@ -347,6 +351,19 @@ stays at 1).
 `FLAME_PIVOT` (`constants/flame.ts`) is the date of the release that shipped this: a gap is only
 bridged if the day that relights it is after it, and a hero out at the update reads `dormant` from
 the first launch. Gaps already closed before it stay breaks, so no past `current` or `best` moves.
+
+### A freeze repairs days already past
+
+A pause is declared in advance; a freeze (`constants/flame.ts`, `db/streaks.ts`) is the repair
+for when it could not be: ill, injured, life in the way. The hero repairs a stretch of days
+already past, at most 7 days, ending today at the latest, once every 30 days, never overlapping
+a pause or another freeze. The flame reads a freeze exactly the way it reads a pause: the frozen
+days leave the timeline, so the idle counter never sees them and a run that would have been wiped
+at 56 idle days sleeps instead. Frozen days are never counted, only skipped, so a freeze over
+days the hero trained in can only shrink the count, never grow it. The list is the preference
+`streak_freezes`, and the cached flame carries its signature beside the pause one, so a repair
+shows the moment it is applied. The pause screen (`app/pause.tsx`) is where it is applied: the
+repair is the third card there, beside the break and the spared zone.
 
 ### A pause is a day the flame does not live
 

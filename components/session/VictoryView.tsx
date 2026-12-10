@@ -35,6 +35,7 @@ import {
   UNTRACED_PAID_SECONDS_PER_DAY,
   updateSessionFeedback,
   updateSessionNotes,
+  updateSessionRpe,
 } from "@/db/completed";
 import { type Crest, getCrest } from "@/db/crest";
 import { COAT_RARE_KEY } from "@/db/crestEvents";
@@ -69,6 +70,7 @@ import { ProgressionChart } from "./ProgressionChart";
 import { TonightList } from "./TonightList";
 import { VillageMoment } from "./VictoryMoment";
 import { VictoryStanding } from "./VictoryStanding";
+import { WeeklyVolumeCard } from "./WeeklyVolumeCard";
 
 /** The big feasts that are a card when another one holds the screen, and are marked seen as such. */
 const RELEGATED_KINDS: Feast["kind"][] = ["legendary", "age", "anniversary"];
@@ -235,12 +237,15 @@ export function VictoryView() {
   /** Null until a short session is decided; the auto-save waits on it. */
   const [keepShort, setKeepShort] = useState<boolean | null>(null);
   const [feedback, setFeedback] = useState<FeedbackCode | null>(null);
+  /** The session's effort, 1-10, beside the feeling above: the number that moves the next session. */
+  const [rpe, setRpe] = useState<number | null>(null);
   const [outroNarrative, setOutroNarrative] = useState<string | null>(null);
   const [showOutroNarrative, setShowOutroNarrative] = useState(false);
   /** The outro lookup came back (with text or without): until then, "no outro" is not known. */
   const [outroSettled, setOutroSettled] = useState(false);
   const savedRef = useRef(false);
   const feedbackTouched = useRef(false);
+  const rpeTouched = useRef(false);
   // What the open note editor holds: Continue is the only way on, and it must not drop it.
   const noteDraft = useRef("");
   // Continue is not the only road off this screen: the system back pops it too, and the draft
@@ -438,6 +443,13 @@ export function VictoryView() {
   }, [result, feedback]);
 
   useEffect(() => {
+    if (!result || !rpeTouched.current) return;
+    updateSessionRpe(result.sessionId, rpe).catch(() => {
+      // Like the feeling: a rating that fails to save is not worth interrupting the victory for.
+    });
+  }, [result, rpe]);
+
+  useEffect(() => {
     if (!adventureRunStepId) {
       setOutroSettled(true);
       return;
@@ -487,6 +499,13 @@ export function VictoryView() {
     feedbackTouched.current = true;
     const next = feedback === value ? null : value;
     setFeedback(next);
+  };
+
+  const handleRpeSelect = (value: number) => {
+    selection();
+    rpeTouched.current = true;
+    const next = rpe === value ? null : value;
+    setRpe(next);
   };
 
   const handleViewVillage = () => {
@@ -941,6 +960,51 @@ export function VictoryView() {
                 </Button>
               ))}
             </XStack>
+            {/* RPE, 1-10, under the feeling: the number that moves the next session's target
+              (`rpeStep`: 9-10 lowers one step, 1-6 raises one step, 7-8 leaves it). Ten small
+              buttons, one row: tapping the lit one clears it, like the feeling above. */}
+            <AppText
+              fontFamily="body"
+              fontWeight="700"
+              fontSize={13}
+              color="textSecondary"
+              style={{ textAlign: "center" }}
+            >
+              {t("session.rpe_title")}
+            </AppText>
+            <XStack gap="1" justify="center">
+              {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((value) => (
+                <Button
+                  key={value}
+                  testID={`rpe-${value}`}
+                  flex={1}
+                  size="3"
+                  height="auto"
+                  py="1"
+                  px="0"
+                  bg={rpe === value || !result ? "surface2" : "surface"}
+                  borderWidth={1}
+                  borderColor={rpe === value ? "primaryText" : "glassBorder"}
+                  opacity={`${rpe === value ? 1 : 0.85} press:0.8`}
+                  scale="press:0.98"
+                  onPress={() => handleRpeSelect(value)}
+                  disabled={!result}
+                  aria-disabled={!result}
+                  rounded="3"
+                  accessibilityLabel={t("session.rpe_value", { count: value })}
+                  accessibilityRole="button"
+                >
+                  <AppText
+                    color={result ? "text" : "textSecondary"}
+                    fontSize={13}
+                    fontWeight="700"
+                    style={{ textAlign: "center" }}
+                  >
+                    {String(value)}
+                  </AppText>
+                </Button>
+              ))}
+            </XStack>
           </Card>
 
           {!!result && !tooShort && !saveError && <ReminderAfterWin />}
@@ -982,6 +1046,11 @@ export function VictoryView() {
               {/* Progression chart (lower priority; also available in the journal) */}
               <YStack width="100%" maxW={520}>
                 <ProgressionChart questId={quest.id} limit={10} title={t("chart.your_progress")} />
+              </YStack>
+
+              {/* Weekly volume, beside the chart: the week's work against the week before it. */}
+              <YStack width="100%" maxW={520}>
+                <WeeklyVolumeCard />
               </YStack>
 
               {/* Last thing on the page and far from the sticky Continue, so it is found by looking for

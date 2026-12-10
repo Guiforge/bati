@@ -14,6 +14,7 @@ import {
   isUserQuest,
   loadSlotJournal,
   movementRef,
+  prescribedSpread,
   QUEST_AS_WRITTEN,
   type QuestExercise,
   type QuestTemplate,
@@ -70,14 +71,15 @@ function resolveTemplateExercises(input: PreviewInput): QuestExercise[] {
     const written = input.exercisesById[qex.exerciseId];
     if (!written) return [];
 
-    const { exercise, target, ghost, asWritten, setAsideFrom, walkRun, targetWhy } = resolveSlot({
-      base: qex.baseTarget,
-      written,
-      userLevel: userLevelEnum,
-      journal: input.journal,
-      catalogue: input.exercisesById,
-      substitute,
-    });
+    const { exercise, target, ghost, asWritten, setAsideFrom, walkRun, targetWhy, prescribed } =
+      resolveSlot({
+        base: qex.baseTarget,
+        written,
+        userLevel: userLevelEnum,
+        journal: input.journal,
+        catalogue: input.exercisesById,
+        substitute,
+      });
 
     return [
       {
@@ -90,6 +92,9 @@ function resolveTemplateExercises(input: PreviewInput): QuestExercise[] {
         ...(substitute ? { band: qex.baseTarget } : {}),
         ...(targetWhy ? { targetWhy } : {}),
         ...(walkRun ? { walkRun: true as const } : {}),
+        // Same rule as `buildSlot`: a deloaded slot prices XP on what was prescribed, not
+        // on the light number, or the card would quote less than the session pays.
+        ...prescribedSpread(prescribed),
         // And the same account of a stepped-down slot as `buildSlot` gives, because the saved
         // config reads it: a hero who took the written movement back ("Do X instead") is
         // prescribed what the quest wrote for it. Without this the card priced that slot at the

@@ -25,11 +25,12 @@ export {
   startAdventureRun,
 } from "./adventures";
 export { db, schema } from "./client";
-export type { SessionSummary } from "./completed";
+export type { SessionSummary, WeeklyVolume } from "./completed";
 export {
   getCompletedSessionById,
   getQuestSessionHistory,
   getRecentSessionHistory,
+  getWeeklyVolume,
 } from "./completed";
 export { suggestDifficultyFromSessions } from "./difficultySuggestion";
 export {

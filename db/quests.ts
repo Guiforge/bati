@@ -1,8 +1,9 @@
 import { and, desc, eq, inArray, or } from "drizzle-orm";
 import { setAsideReplacement } from "@/constants/exerciseFilters";
 import { db, schema, type TransactionTx, transactionOrFallback } from "./client";
-import { workoutsBeforeToday } from "./completed";
+import { getFirstWorkoutAt, workoutsBeforeToday } from "./completed";
 import { writeContentTombstone } from "./contentTombstone";
+import { isDeloadWeek } from "./deload";
 import { canDo } from "./equipment";
 import {
   currentRungFor,
@@ -16,8 +17,9 @@ import { getOutingHabit } from "./outingHabit";
 import { type OutingHabit, proposedRunSeconds } from "./outingRule";
 import { type ExerciseGhost, getExerciseHistory, ghostKey } from "./personalRecords";
 import { isStartingOut, preferences, startsGently, type TrainingLevel } from "./preferences";
-import { progressiveTarget, type TargetWhy } from "./progress";
+import { missedStreak, progressiveTarget, STALL_MISSES, type TargetWhy } from "./progress";
 import { clearCached, setCached } from "./queryCache";
+import { getRecoveryStep, type RecoveryStep } from "./recovery";
 import {
   ADMIN_CREATOR,
   type ContentOwner,
@@ -129,9 +131,10 @@ export interface QuestExercise {
   targetWhy?: TargetWhy;
 
   /**
-   * What the app prescribed here before the hero set their own number (`0070`). Absent when the
-   * target is still the app's, which is nearly always; read it through `prescribedValue`.
-   * Optional so a session saved before it existed still loads.
+   * What the app prescribed here before the hero set their own number (`0070`), or before
+   * the deload cut it (`db/deload.ts`). Absent when the target is still the app's, which is
+   * nearly always; read it through `prescribedValue`. Optional so a session saved before
+   * it existed still loads.
    */
   prescribed?: number;
 
@@ -759,6 +762,17 @@ export type SlotJournal = {
    * own quest and for a caller with no run to resolve.
    */
   runHabit?: OutingHabit;
+  /**
+   * Today's morning check-in, as a step (-1, 0, 1): a bad night eases tonight's targets, a good
+   * one pushes them (`db/recovery.ts`). Absent means nobody answered: no adjustment.
+   */
+  recoveryStep?: RecoveryStep;
+  /**
+   * Tonight sits in a deload week: every 4th week of training, counted from the first workout
+   * (`db/deload.ts`). Present only when true; a slot also deloads on its own when its movement
+   * is stalled, which `progressiveSlot` reads from the movement's own recent window.
+   */
+  deloadWeek?: boolean;
 };
 
 /** No ladder and no records: what a slot resolves to before anything is known about the hero. */
@@ -795,6 +809,12 @@ export async function loadSlotJournal(exerciseIds: number[]): Promise<SlotJourna
   const ids = new Set(exerciseIds);
   const hasRun = (await listExercises()).some((e) => ids.has(e.id) && e.locomotion === "run");
   const runHabit = hasRun ? await getOutingHabit("run") : undefined;
+  // Today's morning check-in, when the hero answered: one read for every slot on screen.
+  const recoveryStep = await getRecoveryStep(new Date());
+  // Whether tonight sits in a deload week: the first workout on record, one read for every
+  // slot on screen.
+  const firstAt = await getFirstWorkoutAt();
+  const deloadWeek = isDeloadWeek(firstAt == null ? null : firstAt.getTime(), Date.now());
   return {
     served,
     replaced,
@@ -803,6 +823,8 @@ export async function loadSlotJournal(exerciseIds: number[]): Promise<SlotJourna
     readAt,
     ...(freezeAt == null ? {} : { freezeAt }),
     ...(runHabit ? { runHabit } : {}),
+    ...(recoveryStep === 0 ? {} : { recoveryStep }),
+    ...(deloadWeek ? { deloadWeek } : {}),
   };
 }
 
@@ -850,9 +872,15 @@ export function progressiveSlot(input: {
   fallback: Target;
   exercise: Pick<Exercise, "id" | "style">;
   level: UserLevel;
-  journal: Pick<SlotJournal, "history" | "readAt" | "freezeAt">;
+  journal: Pick<SlotJournal, "history" | "readAt" | "freezeAt" | "recoveryStep" | "deloadWeek">;
   start?: "band" | "floor";
-}): { target: Target; why: TargetWhy; ghost: ExerciseGhost | undefined } {
+}): {
+  target: Target;
+  why: TargetWhy;
+  ghost: ExerciseGhost | undefined;
+  /** The progression's number before the deload cut it, when it cut one. */
+  preDeload?: number;
+} {
   const { base, fallback, exercise, level, journal } = input;
   const range = targetRangeFor(fallback.type, exercise.style);
   const edge = (e: "min" | "max") =>
@@ -867,7 +895,7 @@ export function progressiveSlot(input: {
     journal.freezeAt == null || (ghost?.at ?? 0) < journal.freezeAt
       ? (ghost?.at ?? null)
       : (ghost?.atBeforeFreeze ?? recent[0]?.at ?? null);
-  const { value, why } = progressiveTarget({
+  const { value, why, preDeload } = progressiveTarget({
     type: fallback.type,
     band: fallback.value,
     start: input.start ?? "band",
@@ -875,12 +903,21 @@ export function progressiveSlot(input: {
     top: same ? edge("max") : range.max,
     level,
     recent,
+    // The newest session's RPE, when the hero gave one: it moves tonight's target one step
+    // (`rpeStep`). The freeze filters it the same way it filters the recent window — a
+    // session after the freeze is not this week's evidence.
+    lastRpe: recent[0]?.rpe ?? null,
+    // Today's morning check-in shares the one step with the RPE above (`progressiveTarget`).
+    recoveryStep: journal.recoveryStep ?? 0,
+    // A deload week, or this movement stalled on its own: three missed sessions in a row
+    // (`missedStreak`, the stall rule) deloads the slot even outside a deload week.
+    deload: journal.deloadWeek === true || missedStreak(recent) >= STALL_MISSES,
     lastAt,
     // The gap is measured from the freeze: a session since then is not a return.
     now: Math.min(journal.readAt ?? Date.now(), journal.freezeAt ?? Infinity),
     range,
   });
-  return { target: { type: fallback.type, value }, why, ghost };
+  return { target: { type: fallback.type, value }, why, ghost, preDeload };
 }
 
 function runProposal(
@@ -964,6 +1001,12 @@ export function resolveSlot(input: {
   asWritten: Target | undefined;
   /** Why `target` is what it is, when the progression decided it. */
   targetWhy: TargetWhy | undefined;
+  /**
+   * What the app prescribed before the deload cut it, when this slot is deloaded. The
+   * session stores it beside the deloaded target, so the next session anchors on it and
+   * the deload week does not ratchet the progression down (`db/deload.ts`).
+   */
+  prescribed?: number;
 } {
   const { base, written, userLevel, journal, catalogue, substitute } = input;
 
@@ -1031,6 +1074,9 @@ export function resolveSlot(input: {
     // record, so both get nothing rather than a number computed under the wrong rules.
     asWritten: progressed?.writtenSlot?.target,
     targetWhy: proposal ? undefined : progressed?.served.why,
+    // The deload cut the served target below what the progression asked: the pre-cut
+    // number rides as `prescribed`, so the save anchors the next session on it.
+    prescribed: progressed?.served.preDeload,
     walkRun: proposal?.walkRun === true,
     // In the target's own unit: a movement trained both ways has two records, and showing the
     // hold next to a rep target would be a number the hero cannot act on.
@@ -1038,6 +1084,16 @@ export function resolveSlot(input: {
     setAsideFrom: replacement ? rung : undefined,
     stillSetAside: journal.setAside.has(exercise.id),
   };
+}
+
+/**
+ * The deload's pre-cut number, as a spread onto a slot: present only when the slot was
+ * deloaded. A helper, not an inline spread, so the two builders that assemble a slot
+ * (`buildSlot` here, `resolveTemplateExercises` in `db/preview.ts`) do not each pay the
+ * branch against the complexity cap.
+ */
+export function prescribedSpread(prescribed: number | undefined) {
+  return prescribed === undefined ? {} : { prescribed };
 }
 
 /**
@@ -1089,15 +1145,24 @@ function buildSlot(
     muscles: [],
   };
 
-  const { exercise, target, ghost, setAsideFrom, stillSetAside, walkRun, asWritten, targetWhy } =
-    resolveSlot({
-      base: { type: r.targetType, min: r.targetMin, max: r.targetMax },
-      written,
-      userLevel: ctx.userLevel,
-      journal: ctx.journal,
-      catalogue: ctx.catalogue,
-      substitute: ctx.substitute,
-    });
+  const {
+    exercise,
+    target,
+    ghost,
+    setAsideFrom,
+    stillSetAside,
+    walkRun,
+    asWritten,
+    targetWhy,
+    prescribed,
+  } = resolveSlot({
+    base: { type: r.targetType, min: r.targetMin, max: r.targetMax },
+    written,
+    userLevel: ctx.userLevel,
+    journal: ctx.journal,
+    catalogue: ctx.catalogue,
+    substitute: ctx.substitute,
+  });
   const isSubstituted = exercise.id !== r.exId;
 
   return {
@@ -1116,6 +1181,9 @@ function buildSlot(
     ghost,
     ...(ctx.substitute ? { band: { type: r.targetType, min: r.targetMin, max: r.targetMax } } : {}),
     ...(targetWhy ? { targetWhy } : {}),
+    // Deloaded: the number the progression asked before the cut, so the save anchors
+    // the next session on it rather than on the light number (`db/deload.ts`).
+    ...prescribedSpread(prescribed),
     ...(walkRun ? { walkRun: true as const } : {}),
     // What the template asked for, when that is not what runs — the screens owe the hero an
     // explanation and a way back, and nothing else in the object can tell them. A set-aside slot

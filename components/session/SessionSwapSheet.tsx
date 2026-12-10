@@ -3,7 +3,12 @@ import { useTranslation } from "react-i18next";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { ExercisePickerSheet } from "@/components/quests/ExercisePickerSheet";
 import { SetAsideToggle } from "@/components/quests/SetAsideToggle";
-import { rankSwapCandidates, type SwapReason } from "@/constants/exerciseFilters";
+import {
+  rankSwapCandidates,
+  type SwapReason,
+  strictFirst,
+  strictSubstitutes,
+} from "@/constants/exerciseFilters";
 import { type Exercise, listExercises, pickableExercises } from "@/db/exercises";
 import { preferences } from "@/db/preferences";
 import { useSetAside } from "@/hooks/useSetAside";
@@ -64,8 +69,14 @@ export function SessionSwapSheet({
     };
   }, []);
 
+  // The strict substitutes lead: same pattern, same muscle, no equipment, difficulty within
+  // one step (`strictSubstitutes`). They are already inside the ranking, so this only
+  // reorders them to the front; the reasons stay the ones the sheet shows.
   const candidates = open
-    ? rankSwapCandidates(pickableExercises(catalogue), slot.exercise, owned as never).filter(
+    ? strictFirst(
+        rankSwapCandidates(pickableExercises(catalogue), slot.exercise, owned as never),
+        strictSubstitutes(pickableExercises(catalogue), slot.exercise),
+      ).filter(
         // After the ranking: a set-aside rung removed first would cut the ladder walk at the gap.
         (c) => !setAsideIds.has(c.exercise.id),
       )

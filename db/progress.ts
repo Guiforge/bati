@@ -1,7 +1,8 @@
 import { type SQL, sql } from "drizzle-orm";
+import { deloadCut } from "./deload";
 import type { ExerciseGhost } from "./personalRecords";
 import type { DifficultyCode, QuestTargetType } from "./schema";
-import { clampToRange, USER_LEVEL_MULTIPLIER } from "./targets";
+import { clampToRange, TARGET_STEP, USER_LEVEL_MULTIPLIER } from "./targets";
 
 /**
  * The one place a movement's progress is defined (roadmap M-01, "Brique A"). Nothing here is
@@ -144,8 +145,6 @@ export function ladderPosition(
 // Tonight's target (roadmap M-03)
 // ------------------------------------------------------------
 
-/** +1 rep per set, +5 s per hold. */
-export const TARGET_STEP = { reps: 1, time: 5 } as const;
 /** "Plafond": the progression stops here, and the victory offers the rung above. */
 export const TARGET_CAP = { reps: 20, time: 60 } as const;
 /** More than this many days without the movement is a comeback. */
@@ -165,11 +164,112 @@ export type SessionMark = {
   at: number;
   /** The level the session was played at. */
   level: DifficultyCode;
+  /** The session's RPE (1-10), when the hero gave one on the victory screen. Null: none. */
+  rpe?: number | null;
 };
 
 export type TargetWhy = "band" | "rung_start" | "progress" | "same" | "comeback";
 
 type TargetInput = Parameters<typeof progressiveTarget>[0];
+
+// ------------------------------------------------------------
+// RPE: what the last session felt like, in one step
+// ------------------------------------------------------------
+
+/** An RPE at or above this means the session was near-maximal: ease off one step. */
+export const RPE_HIGH = 9;
+/** An RPE at or below this means the session felt easy: push one step. */
+export const RPE_LOW = 6;
+
+/**
+ * What the last session's RPE (1-10, `completed_sessions.rpe`) does to tonight's target, in
+ * steps of the progression's own step: 9-10 lowers one step, 1-6 raises one step, 7-8 leaves
+ * it alone. No rating, or a number outside 1-10 that no writer can store, is no adjustment.
+ * The step is applied after the band clamp, so a lowered target can sit under the band's
+ * floor on purpose — easing off is the point — and a raised one never passes the cap.
+ */
+export function rpeStep(rpe: number | null | undefined): -1 | 0 | 1 {
+  if (rpe == null || !Number.isInteger(rpe) || rpe < 1 || rpe > 10) return 0;
+  if (rpe >= RPE_HIGH) return -1;
+  if (rpe <= RPE_LOW) return 1;
+  return 0;
+}
+
+/**
+ * The RPE and today's recovery share one step. A bad night and a brutal session are one bad
+ * night, and the two cancel when they disagree — so the sum is clamped to one step either way.
+ * No session in the window means no rating to read (a stale number from another movement
+ * must never move a band), but today's recovery is not a session's rating, so it stands on
+ * its own: a first-timer who slept four hours still gets an easier first target.
+ */
+export function combinedStep(
+  lastRpe: number | null | undefined,
+  recovery: -1 | 0 | 1 | undefined,
+  hasHistory: boolean,
+): -1 | 0 | 1 {
+  const rpe = hasHistory ? rpeStep(lastRpe) : 0;
+  const total = rpe + (recovery ?? 0);
+  if (total <= -1) return -1;
+  if (total >= 1) return 1;
+  return 0;
+}
+
+// ------------------------------------------------------------
+// Stalled: the target that keeps being missed
+// ------------------------------------------------------------
+
+/**
+ * Consecutive missed sessions that count as stalled: the whole recent window
+ * (`ExerciseGhost.recent` keeps three), so a stall means every session in memory
+ * missed. `progressiveTarget` only reads the most recent session, so without this a
+ * hero who misses three in a row is asked for the same number a fourth time with
+ * nothing said about it.
+ */
+export const STALL_MISSES = 3;
+
+/**
+ * How many of the most recent sessions in a row missed their target, newest first,
+ * capped at what a stall is: the copy says "three sessions", and a longer window
+ * must never make that a lie. A session whose every set was ladder-neutral carries
+ * no signal: it is skipped, neither a miss nor a break in the run.
+ */
+export function missedStreak(recent: readonly SessionMark[]): number {
+  let missed = 0;
+  for (const mark of recent) {
+    if (mark.met === null) continue;
+    if (mark.met) break;
+    missed++;
+  }
+  return Math.min(missed, STALL_MISSES);
+}
+
+export type StallAdvice = {
+  missedStreak: number;
+  stalled: boolean;
+  /** One step down from tonight's target, or null when there is no stall to ease. */
+  deloadValue: number | null;
+};
+
+/**
+ * What to say when the target keeps being missed: one step down from tonight's
+ * target, never below one step itself. A rep target of 1 stays 1, a 5 s hold stays
+ * 5 s: the advice is to ease off, not to ask for nothing.
+ */
+export function stallAdvice(input: {
+  recent: readonly SessionMark[];
+  type: QuestTargetType;
+  objective: number;
+}): StallAdvice {
+  const missed = missedStreak(input.recent);
+  const stalled = missed >= STALL_MISSES;
+  if (!stalled) return { missedStreak: missed, stalled: false, deloadValue: null };
+  const unit = input.type === "time" ? "time" : "reps";
+  return {
+    missedStreak: missed,
+    stalled: true,
+    deloadValue: Math.max(input.objective - TARGET_STEP[unit], TARGET_STEP[unit]),
+  };
+}
 
 /** Steps 2 to 4: the prescribed number moved by the last sessions, before any clamp. */
 function anchoredValue(
@@ -252,9 +352,24 @@ export function progressiveTarget(input: {
   level: DifficultyCode;
   /** Newest first, at most 3, this movement in this unit, hero-quest sessions left out. */
   recent: readonly SessionMark[];
+  /** The newest session's RPE (1-10), when the hero gave one. Absent: no adjustment. */
+  lastRpe?: number | null;
+  /**
+   * Today's recovery check-in, as a step (-1, 0, 1): a bad night eases tonight, a good one
+   * pushes it. Shares one step with the RPE below, so the two never stack to two.
+   */
+  recoveryStep?: -1 | 0 | 1;
+  /**
+   * A deload week (every 4th week of training) or a stalled movement: the target drops by
+   * about 40% (`deloadValue`). Applied last, after the step above, so a deload week stays
+   * light whatever the other signals say. `preDeload` is the value before the cut: the
+   * slot carries it as `prescribed`, so the next session anchors on it and the deload
+   * does not ratchet the progression down.
+   */
+  deload?: boolean;
   now: number;
   range: { min: number; max: number };
-}): { value: number; why: TargetWhy } {
+}): { value: number; why: TargetWhy; preDeload?: number } {
   const { type, band, floor, top, range } = input;
   const unit = type === "time" ? "time" : "reps";
   const s0 = input.recent[0];
@@ -275,6 +390,29 @@ export function progressiveTarget(input: {
   value = type === "time" ? Math.max(1, Math.round(value / 5) * 5) : Math.round(value);
   if (clamp) ({ value, why } = clampToBand(value, why, floor, Math.max(top, TARGET_CAP[unit])));
 
+  // The step after the band: one step of the progression's own step, never below one step
+  // itself and never past the cap the progression stops at. RPE and recovery share it
+  // (`combinedStep`).
+  const step = combinedStep(input.lastRpe, input.recoveryStep, input.recent.length > 0);
+  if (step !== 0) {
+    const before = value;
+    const moved = value + step * TARGET_STEP[unit];
+    value =
+      type === "time"
+        ? Math.max(TARGET_STEP.time, Math.round(moved / 5) * 5)
+        : Math.max(TARGET_STEP.reps, moved);
+    // Never past the cap — unless the band already sits above it, which the progression
+    // stops rather than lowers, so a raise there holds the band instead of cutting it.
+    value = Math.min(value, Math.max(TARGET_CAP[unit], before));
+  }
+
+  let preDeload: number | undefined;
+  if (input.deload === true) {
+    const cut = deloadCut(value, type);
+    value = cut.value;
+    preDeload = cut.preDeload;
+  }
+
   if (!Number.isFinite(value)) return { value: clampToRange(band, range), why: "band" };
-  return { value: clampToRange(value, range), why };
+  return { value: clampToRange(value, range), why, preDeload };
 }

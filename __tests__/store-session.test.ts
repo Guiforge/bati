@@ -363,6 +363,77 @@ describe("useSessionStore", () => {
   });
 
   /**
+   * A rest can turn into an interval block: the rest clock becomes the block's clock, and
+   * the block ending is what starts the next movement.
+   */
+  test("startIntervalMode turns a rest into a Tabata block", async () => {
+    await store.getState().startSession(mockQuest, "medium");
+    store.getState().finishCountdown();
+    await store.getState().completeExercise(10);
+
+    expect(store.getState().status).toBe("resting");
+    store.getState().startIntervalMode({ kind: "tabata" });
+
+    const state = store.getState();
+    expect(state.status).toBe("resting");
+    expect(state.intervalMode).toEqual({ kind: "tabata" });
+    expect(state.timerDuration).toBe(240);
+  });
+
+  test("startIntervalMode refuses a session that is not resting", async () => {
+    await store.getState().startSession(mockQuest, "medium");
+    store.getState().finishCountdown();
+
+    store.getState().startIntervalMode({ kind: "emom" });
+
+    expect(store.getState().status).toBe("running");
+    expect(store.getState().intervalMode).toBeNull();
+  });
+
+  test("startIntervalMode refuses the final rest: nothing comes after it", async () => {
+    await store.getState().startSession(mockQuest, "medium");
+    store.setState({
+      status: "running",
+      currentRoundIndex: 1,
+      currentExerciseIndex: 1,
+      totalPausedTime: 0,
+    });
+    store.getState().completeExercise(40);
+
+    expect(store.getState().status).toBe("resting");
+    expect(store.getState().timerDuration).toBe(FINAL_REST_SECONDS);
+    store.getState().startIntervalMode({ kind: "amrap" });
+
+    expect(store.getState().intervalMode).toBeNull();
+    expect(store.getState().timerDuration).toBe(FINAL_REST_SECONDS);
+  });
+
+  test("skipRest clears the interval on the way out", async () => {
+    await store.getState().startSession(mockQuest, "medium");
+    store.getState().finishCountdown();
+    await store.getState().completeExercise(10);
+    store.getState().startIntervalMode({ kind: "emom" });
+    expect(store.getState().intervalMode).toEqual({ kind: "emom" });
+
+    store.getState().skipRest();
+
+    const state = store.getState();
+    expect(state.status).toBe("running");
+    expect(state.intervalMode).toBeNull();
+  });
+
+  test("addRestTime does not stretch an interval block", async () => {
+    await store.getState().startSession(mockQuest, "medium");
+    store.getState().finishCountdown();
+    await store.getState().completeExercise(10);
+    store.getState().startIntervalMode({ kind: "tabata" });
+
+    store.getState().addRestTime(30);
+
+    expect(store.getState().timerDuration).toBe(240);
+  });
+
+  /**
    * The report: the last squat of a session went straight to the summary, which had already saved
    * the count, so the one set with no rest screen after it was the one set nobody could correct.
    */
@@ -3154,6 +3225,34 @@ describe("useSessionStore", () => {
     // mistake this whole rework exists to end.
     expect(call[0].outing).toEqual({ seconds: 300, locomotion: "walk" });
     jest.restoreAllMocks();
+  });
+});
+
+describe("focus mode", () => {
+  const store = useSessionStore;
+
+  beforeEach(() => {
+    store.setState({ focusMode: false, status: "idle", quest: null });
+  });
+
+  test("toggleFocusMode flips the flag and nothing else", () => {
+    expect(store.getState().focusMode).toBe(false);
+    store.getState().toggleFocusMode();
+    expect(store.getState().focusMode).toBe(true);
+    store.getState().toggleFocusMode();
+    expect(store.getState().focusMode).toBe(false);
+  });
+
+  test("a new session starts unfocused, and quitting clears it", async () => {
+    store.setState({ focusMode: true });
+    const quest = { id: 1, rounds: 1, restSeconds: 30, exercises: [] } as unknown as Quest;
+    await store.getState().startSession(quest, "medium");
+    expect(store.getState().focusMode).toBe(false);
+
+    store.getState().toggleFocusMode();
+    expect(store.getState().focusMode).toBe(true);
+    store.getState().quitSession();
+    expect(store.getState().focusMode).toBe(false);
   });
 });
 

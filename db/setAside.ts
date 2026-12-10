@@ -1,5 +1,5 @@
 import { listExercises } from "./exercises";
-import { preferences, type SetAsideExercise } from "./preferences";
+import { isPainfulEntry, preferences, type SetAsideExercise } from "./preferences";
 import { clearCached } from "./queryCache";
 import { getAllQuestConfigs, type QuestConfig, saveQuestConfig } from "./questConfig";
 import { listQuestTemplates } from "./quests";
@@ -90,8 +90,48 @@ function withExercise(
 }
 
 /**
+ * Mark a movement painful: it is set aside with `reason: "pain"`, so everything a set-aside
+ * movement gets — a near substitute in its quests, out of the warm-up, out of the Replace
+ * sheet, out of the progression's suggestions — follows, and the list can still say why it
+ * is there.
+ *
+ * Written through `setExerciseAside` so the saved swaps and target numbers that would hand
+ * it back are dropped the same way, then the reason is added: the set-aside is the act, the
+ * reason is the label on it. A write that fails between the two leaves the movement set
+ * aside without the label, which still hides it everywhere — the label is read back, never
+ * assumed. A zone entry becomes the hero's own by the same rule as a hand set-aside during
+ * a zone, so a painful movement does not come back when the zone ends.
+ */
+export async function markExercisePainful(exerciseId: number, now = Date.now()): Promise<void> {
+  await setExerciseAside(exerciseId, now);
+  const list = await preferences.getSetAsideExercises(now);
+  const entry = list.find((e) => e.id === exerciseId);
+  if (!entry || entry.reason === "pain") return;
+  await preferences.setSetAsideExercises(
+    list.map((e) => (e.id === exerciseId ? { id: e.id, at: e.at, reason: "pain" as const } : e)),
+  );
+  clearCached("quest:");
+}
+
+/**
+ * Unmark a painful movement: the entry goes, the way putting any movement back goes, so the
+ * movement is suggested again. The pain toggle owns the entry: a movement set aside by hand
+ * first and marked painful after comes back with the pain unmarked, and the hand set-aside
+ * with it — the card that said so is the one tap that puts it aside again.
+ */
+export async function unmarkExercisePainful(exerciseId: number): Promise<void> {
+  await putExerciseBack(exerciseId);
+}
+
+/** The movements the hero marked painful, by id: the one set the suggestion surfaces filter on. */
+export async function painfulExerciseIds(): Promise<Set<number>> {
+  const list = await preferences.getSetAsideExercises();
+  return new Set(list.filter(isPainfulEntry).map((e) => e.id));
+}
+
+/**
  * Every jump at once (`exercises.impact`, `0070`), for a hero who cannot or will not jump: a bad
- * knee, a downstairs neighbour. One movement at a time it took six sessions of meeting each one
+ * knee, a downstairs neighbour. One movement at a time it took seven sessions of meeting each one
  * mid-warm-up, clock running. Seed movements only, and through `setExerciseAside` so each one
  * gets the whole treatment; put back one by one from the same list. Returns how many it added.
  */

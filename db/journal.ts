@@ -33,12 +33,14 @@ import {
   frozenBefore,
   recentMetFlagsBatch,
   successorsOf,
+  suggestableSuccessors,
   type VariationStep,
 } from "./exercises";
 import { LIGHT_WEEK_RUNNING_KEYS } from "./lightWeek";
 import { getMovementRecords, previousBest } from "./personalRecords";
 import { PROGRESSION_SESSIONS_REQUIRED, streakOf } from "./progress";
 import { ADMIN_CREATOR, type MuscleCode, type QuestTargetType } from "./schema";
+import { painfulExerciseIds } from "./setAside";
 import { NON_REP_STYLE, repEquivalentSql, toRepEquivalent } from "./workUnits";
 
 /**
@@ -936,20 +938,28 @@ export async function getSessionRung(session: CompletedSession): Promise<Variati
   if (ids.length === 0) return null;
   // Frozen by a running light week, like the exercise page's cards.
   const before = await frozenBefore();
-  const [rows, flags] = await Promise.all([fetchLadderRows(), recentMetFlagsBatch(ids, before)]);
+  const [rows, flags, painful] = await Promise.all([
+    fetchLadderRows(),
+    recentMetFlagsBatch(ids, before),
+    painfulExerciseIds(),
+  ]);
   const ref = ({ prerequisiteExerciseId: _, ...movement }: (typeof rows)[number]) => movement;
   let best: VariationStep | null = null;
   for (const id of ids) {
     const from = rows.find((r) => r.id === id);
     const fork = successorsOf(rows, id);
     if (!from || !fork) continue;
+    // A painful rung is not what this session was climbing toward: the next one the hero can
+    // actually do takes its place, and a fork that hurts all the way through is skipped.
+    const shown = suggestableSuccessors(fork, painful);
+    if (shown === null) continue;
     // The run at the head, the way `getNextProgression` counts it: the two must not disagree.
     const metTarget = streakOf(flags.get(id) ?? []);
     if (best && metTarget <= best.metTarget) continue;
     best = {
       from: ref(from),
-      next: ref(fork.next),
-      alsoNext: fork.alsoNext,
+      next: shown.next,
+      alsoNext: shown.alsoNext,
       metTarget,
       required: PROGRESSION_SESSIONS_REQUIRED,
       isEarned: metTarget >= PROGRESSION_SESSIONS_REQUIRED,

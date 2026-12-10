@@ -150,6 +150,7 @@ export async function getExerciseHistory(
     seasonBest: number | null;
     prescribed: number | null;
     met: number | null;
+    rpe: number | null;
     userLevel: DifficultyCode;
     rn: number;
     rnOwn: number;
@@ -157,10 +158,10 @@ export async function getExerciseHistory(
     atBeforeFreeze: number | null;
   }>(sql`
     SELECT exerciseId, resultType, sessionBest, best, at, bestAt, seasonBest, prescribed, met,
-           userLevel, rn, rnOwn, heroQuest, atBeforeFreeze
+           rpe, userLevel, rn, rnOwn, heroQuest, atBeforeFreeze
     FROM (
       SELECT b.exerciseId, b.resultType, b.best AS sessionBest, b.at, b.prescribed, b.met,
-             s.userLevel, (q.author IS ${USER_EXERCISE_CREATOR}) AS heroQuest,
+             s.userLevel, s.rpe, (q.author IS ${USER_EXERCISE_CREATOR}) AS heroQuest,
              MAX(b.best) OVER w AS best,
              FIRST_VALUE(b.at) OVER (
                PARTITION BY b.exerciseId, b.resultType ORDER BY b.best DESC, b.at ASC
@@ -212,6 +213,7 @@ export async function getExerciseHistory(
         met: r.met === null ? null : r.met === 1,
         at: r.at * 1000,
         level: r.userLevel,
+        rpe: r.rpe,
       });
     }
   }

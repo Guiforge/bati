@@ -48,6 +48,7 @@ import { CountInput } from "./CountInput";
 import { ExerciseHero } from "./ExerciseHero";
 import { ExerciseInstructionsModal } from "./ExerciseInstructions";
 import { ExpeditionPanel } from "./ExpeditionPanel";
+import { FocusToggle } from "./FocusToggle";
 import { GhostLine } from "./GhostLine";
 import { LiveMap } from "./LiveMap";
 import { MapBigFigure } from "./MapBigFigure";
@@ -497,6 +498,7 @@ export function ActiveExerciseView() {
                 {formatShare(language, progressPercent)}
               </AppText>
             )}
+            <FocusToggle />
             <Button
               testID="session-pause"
               size="3"

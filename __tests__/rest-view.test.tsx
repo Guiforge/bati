@@ -67,7 +67,7 @@ jest.mock("@/db/preferences", () => ({
   },
 }));
 jest.mock("@/db", () => ({ preferences: {} }));
-jest.mock("expo-router", () => ({ useIsFocused: () => true }));
+jest.mock("expo-router", () => ({ useIsFocused: () => true, usePathname: () => "/" }));
 // `t` included because RestView cues a villager on mount and the chorus resolves its pools
 // through i18next. A mock that describes less than the real module is how the last two
 // suites went down — see the header of __tests__/store-settings.test.ts.
@@ -91,6 +91,8 @@ const mockQuest = {
         frName: "Pompes",
         muscles: [],
         imagePath: "assets/placeholder.jpg",
+        style: "strength",
+        retiredAt: null,
       },
       target: { type: "reps", value: 10 },
     },
@@ -101,6 +103,8 @@ const mockQuest = {
         frName: "Planche",
         muscles: [],
         imagePath: "assets/placeholder.jpg",
+        style: "strength",
+        retiredAt: null,
       },
       target: { type: "reps", value: 12 },
     },
@@ -139,6 +143,8 @@ describe("RestView", () => {
       results: [],
       timerStartTimestamp: Date.now(),
       timerDuration: REST_SECONDS,
+      intervalMode: null,
+      superset: null,
       lastPauseTimestamp: null,
       prePauseStatus: null,
       bossFight: null,
@@ -250,6 +256,32 @@ describe("RestView", () => {
       const state = useSessionStore.getState();
       expect(state.status).toBe("resting");
       expect(state.quest?.exercises[1]?.exercise.id).toBe(2);
+    });
+
+    it("opens the plate calculator from the rest, pausing the clock, and closing resumes", async () => {
+      // Closed by hardware back, not by the close label: the swap sheet's FormSheet
+      // keeps its own "common.close" in the tree while closed, so the label finds
+      // two once the plate sheet is open. Back is the path a hero actually takes
+      // on Android, and it is the sheet's own handler that answers it.
+      const handlers: (() => boolean)[] = [];
+      const add = jest.spyOn(BackHandler, "addEventListener").mockImplementation((_event, fn) => {
+        handlers.push(fn as () => boolean);
+        return { remove: () => handlers.splice(handlers.indexOf(fn as () => boolean), 1) } as never;
+      });
+      const view = await mountRest();
+      await fireEvent.press(view.getByTestId("rest-plates-open"));
+      expect(useSessionStore.getState().status).toBe("paused");
+      expect(view.getByTestId("plate-calculator-sheet")).toBeTruthy();
+      expect(view.getByTestId("plate-result")).toBeTruthy();
+
+      let handled = false;
+      await act(() => {
+        handled = handlers[handlers.length - 1]?.() ?? false;
+      });
+
+      expect(handled).toBe(true);
+      expect(useSessionStore.getState().status).toBe("resting");
+      add.mockRestore();
     });
 
     // Android back with the sheet open used to reach the session screen's own handler, which lets
@@ -639,5 +671,106 @@ describe("RestView", () => {
     // Translations are keys in this suite (see the `@/i18n` mock above).
     expect(skipped.getByText("session.pain_rule")).toBeTruthy();
     expect(skipped.getByTestId("session-pain-stop")).toBeTruthy();
+  });
+
+  describe("interval modes", () => {
+    it("offers EMOM, AMRAP and Tabata on a rest with a movement after it", async () => {
+      const view = await mountRest();
+      expect(view.getByTestId("rest-interval-emom")).toBeTruthy();
+      expect(view.getByTestId("rest-interval-amrap")).toBeTruthy();
+      expect(view.getByTestId("rest-interval-tabata")).toBeTruthy();
+      expect(view.queryByTestId("rest-interval-state")).toBeNull();
+    });
+
+    it("offers no mode on the final rest: nothing comes after it", async () => {
+      useSessionStore.setState({
+        currentRoundIndex: 1,
+        currentExerciseIndex: mockQuest.exercises.length,
+        timerDuration: FINAL_REST_SECONDS,
+      });
+      const view = await mountRest();
+      expect(view.queryByTestId("rest-interval-emom")).toBeNull();
+      expect(view.queryByTestId("rest-interval-superset")).toBeNull();
+      expect(view.queryByTestId("rest-interval-state")).toBeNull();
+    });
+
+    it("offers a Superset button pairing the last movement with the next one", async () => {
+      // Resting points at the upcoming Plank; the set just logged was Pushups.
+      useSessionStore.setState({
+        results: [
+          {
+            exerciseId: 1,
+            roundIndex: 0,
+            result: { type: "reps", value: 10 },
+            target: { type: "reps", value: 10 },
+          },
+        ] as never,
+      });
+      const view = await mountRest();
+      expect(view.getByTestId("rest-interval-superset")).toBeTruthy();
+    });
+
+    it("offers no Superset button with no set behind the rest", async () => {
+      const view = await mountRest();
+      expect(view.queryByTestId("rest-interval-superset")).toBeNull();
+    });
+
+    it("a Superset tap re-clocks the rest to the block and names the side", async () => {
+      useSessionStore.setState({
+        results: [
+          {
+            exerciseId: 1,
+            roundIndex: 0,
+            result: { type: "reps", value: 10 },
+            target: { type: "reps", value: 10 },
+          },
+        ] as never,
+      });
+      const view = await mountRest();
+      await act(() => fireEvent.press(view.getByTestId("rest-interval-superset")));
+      const superset = useSessionStore.getState().superset;
+      expect(superset?.a.id).toBe(1);
+      expect(superset?.b.id).toBe(2);
+      expect(superset?.rounds).toBe(3);
+      expect(useSessionStore.getState().timerDuration).toBe(270);
+      expect(view.getByTestId("rest-timer")).toHaveTextContent("4:30");
+      expect(view.getByTestId("rest-interval-state")).toHaveTextContent(
+        "session.interval_round:1/3 · Pushups · 0:30",
+      );
+      expect(view.queryByTestId("rest-interval-superset")).toBeNull();
+      expect(view.queryByText("+10s")).toBeNull();
+    });
+
+    it("a Tabata tap re-clocks the rest to the block and says the round", async () => {
+      const view = await mountRest();
+      await act(() => fireEvent.press(view.getByTestId("rest-interval-tabata")));
+      expect(useSessionStore.getState().intervalMode).toEqual({ kind: "tabata" });
+      expect(useSessionStore.getState().timerDuration).toBe(240);
+      expect(view.getByTestId("rest-timer")).toHaveTextContent("4:00");
+      expect(view.getByTestId("rest-interval-state")).toHaveTextContent(
+        "session.interval_round:1/8 · session.interval_work 0:20",
+      );
+      // The chips are gone once a block runs, and so are the +10s/+30s buttons: the
+      // block's total is its preset, not a rest to stretch.
+      expect(view.queryByTestId("rest-interval-tabata")).toBeNull();
+      expect(view.queryByText("+10s")).toBeNull();
+      expect(view.queryByText("+30s")).toBeNull();
+    });
+
+    it("an EMOM tap says the minute, an AMRAP tap says the one instruction", async () => {
+      const view = await mountRest();
+      await act(() => fireEvent.press(view.getByTestId("rest-interval-emom")));
+      expect(view.getByTestId("rest-interval-state")).toHaveTextContent(
+        "session.interval_round:1/5 · session.interval_minute_left:1:00",
+      );
+      await view.unmount();
+
+      useSessionStore.setState({ intervalMode: null, timerDuration: REST_SECONDS });
+      const again = await mountRest();
+      await act(() => fireEvent.press(again.getByTestId("rest-interval-amrap")));
+      expect(again.getByTestId("rest-interval-state")).toHaveTextContent(
+        "session.interval_amrap_hint",
+      );
+    });
   });
 });

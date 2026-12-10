@@ -7,6 +7,7 @@ import { HomeHeader } from "@/components/home/HomeHeader";
 import { HomeStage } from "@/components/home/HomeStage";
 import { NoticeSlot } from "@/components/home/NoticeSlot";
 import { QuickActions } from "@/components/home/QuickActions";
+import { RecoveryCheckInCard } from "@/components/home/RecoveryCheckInCard";
 import { type Disclosure, disclosure } from "@/db/disclosure";
 import { useReloadOnChange } from "@/hooks/useReloadOnChange";
 
@@ -79,6 +80,10 @@ export default function HomeScreen() {
             answer must re-read the slot, and the React Compiler drops a dependency the focus
             callback does not read, so a prop in its deps never re-ran it. */}
         <NoticeSlot key={`notice-${weekRev}`} onLightWeekAnswered={weekChanged} />
+
+        {/* The morning check-in, above the scene: it answers tonight's targets, so an answer
+            re-reads the stage below it through the same week bump as the light week. */}
+        <RecoveryCheckInCard key={`recovery-${weekRev}`} onAnswered={weekChanged} />
 
         {/* Tonight's scene, one action that starts it, the rest advice and the oath under it */}
         <HomeStage key={`stage-${weekRev}`} oathStrip={disclosed?.oathStrip ?? null} />

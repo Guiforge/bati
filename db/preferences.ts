@@ -101,10 +101,17 @@ function isWarmupTransition(value: string | null): value is WarmupTransition {
 /**
  * One set-aside exercise: which, and since when (epoch ms). A zone the hero spares (M-04) sets
  * aside what works it with `reason: "zone"` and an `until` (epoch ms): past it the entry is
- * not there any more, which is how the exercises come back with no gesture. No `until` is the
- * hero's own hand, and nothing but the hero's hand ends it.
+ * not there any more, which is how the exercises come back with no gesture. A movement the
+ * hero marked painful carries `reason: "pain"` and no `until`: only the hero's hand ends it,
+ * and it is the pain that put it there, not a choice to skip it. No `until` and no `reason`
+ * is the hero's own hand, and nothing but the hero's hand ends it.
  */
-export type SetAsideExercise = { id: number; at: number; until?: number; reason?: "zone" };
+export type SetAsideExercise = { id: number; at: number; until?: number; reason?: "zone" | "pain" };
+
+/** Whether a set-aside entry is a pain marking rather than a hand set-aside or a zone. */
+export function isPainfulEntry(entry: SetAsideExercise): boolean {
+  return entry.reason === "pain";
+}
 
 function isSetAsideExercise(value: unknown): value is SetAsideExercise {
   if (typeof value !== "object" || value === null) return false;
@@ -114,7 +121,7 @@ function isSetAsideExercise(value: unknown): value is SetAsideExercise {
     typeof at === "number" &&
     Number.isFinite(at) &&
     (until === undefined || (typeof until === "number" && Number.isFinite(until))) &&
-    (reason === undefined || reason === "zone")
+    (reason === undefined || reason === "zone" || reason === "pain")
   );
 }
 

@@ -247,6 +247,7 @@ async function mergeInto(
   );
   const moved = await takeEditedSets(conn);
   changes += await takeEditedFeedback(conn);
+  changes += await takeEditedRpe(conn);
   changes += await takeEditedNotes(conn);
   changes += await takeEditedHand(conn);
   changes += await takeLargerXp(conn);
@@ -394,6 +395,25 @@ async function takeEditedFeedback(conn: IsolatedConnection): Promise<number> {
   if (taken > 0) {
     await conn.execAsync(`UPDATE main.completed_sessions SET (feedback, feedbackEditedAt) =
       (SELECT p.feedback, p.feedbackEditedAt FROM ${PEER}.completed_sessions p
+        WHERE p.uuid = main.completed_sessions.uuid)
+      WHERE id IN (${later})`);
+  }
+  return taken;
+}
+
+/**
+ * Sessions both hold whose RPE the other device changed later (`rpeEditedAt`, 0092): the
+ * rating and its stamp, nothing else, so a number tapped there never carries that device's older
+ * sets over a correction made here. Same stamp rule as the feedback.
+ */
+async function takeEditedRpe(conn: IsolatedConnection): Promise<number> {
+  const later = `SELECT l.id FROM ${PEER}.completed_sessions p
+    JOIN main.completed_sessions l ON l.uuid = p.uuid
+    WHERE ${editedLater("rpeEditedAt", (_schema, alias) => `ifnull(${alias}.rpe, 0)`)}`;
+  const taken = await count(conn, later);
+  if (taken > 0) {
+    await conn.execAsync(`UPDATE main.completed_sessions SET (rpe, rpeEditedAt) =
+      (SELECT p.rpe, p.rpeEditedAt FROM ${PEER}.completed_sessions p
         WHERE p.uuid = main.completed_sessions.uuid)
       WHERE id IN (${later})`);
   }

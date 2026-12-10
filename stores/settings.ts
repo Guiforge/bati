@@ -398,6 +398,14 @@ export const useSettingsStore = create<SettingsState>((set, get) => ({
       // settings. If Bati ever wants its own toggle, it comes back with a Settings row, not
       // before.
 
+      // i18next first, the store second: the splash hides on `isLoaded`, and a frame
+      // that paints between the two speaks the device's language, not the hero's — the
+      // cold-start flash of #189. `changeLanguage` is local (no network), so awaiting
+      // it here costs the load nothing the splash was not already paying for.
+      await i18n.changeLanguage(normalizedLanguage).catch(() => {
+        // Ignore i18n errors
+      });
+
       set({
         language: normalizedLanguage,
         avatarId: normalizeAvatarId(avatarId),
@@ -439,10 +447,6 @@ export const useSettingsStore = create<SettingsState>((set, get) => ({
           if (get().customAvatarUri === legacy) set({ customAvatarUri: ported });
         })
         .catch((error: unknown) => reportError("settings.avatarPort", error));
-
-      i18n.changeLanguage(normalizedLanguage).catch(() => {
-        // Ignore i18n errors
-      });
     } catch {
       // Fallback to defaults but mark as loaded so app doesn't hang
       set({ isLoaded: true });

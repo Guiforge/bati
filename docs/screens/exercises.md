@@ -74,7 +74,9 @@ tappable. The catalogue never starts a session.
   `Exercise.prerequisiteExerciseId`, not one query per row.
 - Filtering is `filterExercises()` in [`constants/exerciseFilters.ts`](../../constants/exerciseFilters.ts),
   a pure function shared with the quest editor's picker sheet: OR inside a dimension, AND across
-  them, exactly like `matchesFilters` does for quests.
+  them, exactly like `matchesFilters` does for quests. The facets are muscle, equipment,
+  difficulty, pattern, style, ladder, mine/retired, and low impact only; a movement that never
+  declared impact (a hero row from before `0070`) counts as low impact.
 - The rail is [`components/common/FilterRail.tsx`](../../components/common/FilterRail.tsx), shared
   with the quests gallery — see [quests.md](quests.md) for the two-line rule.
 - The list is `LegendList` with `recycleItems`, per

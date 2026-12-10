@@ -117,6 +117,17 @@ the result: CI diffs it, and `android-manifest.test.ts` reads the generated `loc
 - **Release notes.** `fastlane/metadata/android/<locale>/changelogs/` is written per release, by
   the `release` skill.
 
+## 7. The cold start speaks the stored language
+
+The splash hides when the settings store flips `isLoaded` (`app/_layout.tsx`), so
+`loadFromDatabase` must switch i18next to the resolved language *before* that flip.
+It used to flip the flag and only then call `i18n.changeLanguage`, and the first
+frame the splash uncovered spoke the device's language for about a second before
+switching to the stored one (#189). `changeLanguage` is local, so awaiting it in
+the load costs nothing the splash was not already paying for. The order is held by
+`__tests__/store-settings.test.ts`: at the moment `isLoaded` first turns true,
+`changeLanguage` must already have been called with the resolved language.
+
 ## Check
 
 ```bash

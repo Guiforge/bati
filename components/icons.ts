@@ -26,6 +26,7 @@ export { ChevronUp } from "@tamagui/lucide-icons/icons/ChevronUp";
 export { Clock } from "@tamagui/lucide-icons/icons/Clock";
 export { CloudUpload } from "@tamagui/lucide-icons/icons/CloudUpload";
 export { Crosshair } from "@tamagui/lucide-icons/icons/Crosshair";
+export { Dices } from "@tamagui/lucide-icons/icons/Dices";
 export { Download } from "@tamagui/lucide-icons/icons/Download";
 export { Drama } from "@tamagui/lucide-icons/icons/Drama";
 export { Dumbbell } from "@tamagui/lucide-icons/icons/Dumbbell";

@@ -540,6 +540,14 @@ export const completedQuest = sqliteTable(
     // User feedback on the session difficulty: 'easy', 'good', or 'hard'.
     feedback: text().$type<FeedbackCode>(),
 
+    /**
+     * The session's effort, 1-10 (`0092`), given on the victory screen beside the feeling
+     * above. Null when the hero never rated it — the rating is a question, not a requirement —
+     * and on every row saved before this file. Read back by `progressiveTarget` (`rpeStep`):
+     * the one number that moves the next session's suggested load.
+     */
+    rpe: int(),
+
     // Whether this session achieved new personal records.
     hasNewRecords: int().notNull().default(0),
 
@@ -559,6 +567,10 @@ export const completedQuest = sqliteTable(
     // correction made on the other.
     setsEditedAt: int({ mode: "timestamp" }),
     feedbackEditedAt: int({ mode: "timestamp" }),
+    // When the hero last rated the session's effort after saving it (`0092`), on its own stamp
+    // for the same reason as the feedback's: device sync takes the rating from the side that
+    // wrote it later, apart from the sets and the feeling.
+    rpeEditedAt: int({ mode: "timestamp" }),
     // When the hero last wrote or cleared the note after saving (`0075`), on its own stamp for the
     // same reason. Null when nobody did.
     notesEditedAt: int({ mode: "timestamp" }),

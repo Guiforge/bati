@@ -622,9 +622,10 @@ function SetAsideCard({
   heroMade: boolean;
 }) {
   const { t } = useTranslation();
-  const { setAside, putBack } = useSetAside();
+  const { setAside, putBack, markPainful, unmarkPainful } = useSetAside();
   // `null` while the list is read: a button that flips label on arrival reads as a mis-tap.
   const [aside, setAsideState] = useState<boolean | null>(null);
+  const [painful, setPainfulState] = useState<boolean | null>(null);
   const [sworn, setSworn] = useState(false);
 
   useEffect(() => {
@@ -632,7 +633,9 @@ function SetAsideCard({
     Promise.all([preferences.getSetAsideExercises(), getOath()])
       .then(([list, oath]) => {
         if (!alive) return;
-        setAsideState(list.some((e) => e.id === exercise.id));
+        const entry = list.find((e) => e.id === exercise.id);
+        setAsideState(entry !== undefined);
+        setPainfulState(entry?.reason === "pain");
         setSworn(oath?.exerciseId === exercise.id);
       })
       .catch((error) => reportError("exercise.setAsideRead", error));
@@ -641,7 +644,7 @@ function SetAsideCard({
     };
   }, [exercise.id]);
 
-  if (aside === null) return null;
+  if (aside === null || painful === null) return null;
   // Not offered on a movement the hero wrote: they chose it, and "Don't suggest again" led the
   // page above Edit (audit 2026-10-03); retire is theirs to use. One set aside before that still
   // shows the card, or its "Put back" would be gone with it.
@@ -651,6 +654,7 @@ function SetAsideCard({
     <Card>
       <YStack gap="3">
         {aside ? <Tag self="flex-start" label={t("setAside.set_aside_tag")} /> : null}
+        {painful ? <Tag self="flex-start" label={t("pain.tag")} /> : null}
         <Text fontSize={14} color="textSecondary">
           {t("setAside.hint")}
         </Text>
@@ -667,25 +671,80 @@ function SetAsideCard({
             {t("setAside.oath_stalls")}
           </Text>
         ) : null}
-        <AppButton
-          testID={aside ? "exercise-put-back" : "exercise-set-aside"}
-          variant="outline"
-          onPress={() => {
-            setAsideState(!aside);
-            // Shown at once, taken back if the write failed: the card must not claim a state the
-            // list does not hold.
-            // No "Put back" on the toast here: this very button turns into it.
-            (aside ? putBack(exercise) : setAside(exercise, null))
-              .then((ok) => {
-                if (!ok) setAsideState(aside);
-              })
-              .catch(() => {
-                // Reported by `useSetAside`, which never rejects.
-              });
-          }}
-        >
-          {aside ? t("setAside.put_back") : t("setAside.set_aside")}
-        </AppButton>
+        {/* The pain marking rides on the set-aside: marking it painful sets it aside, and
+            unmarking it puts it back. One button either way, so the two can never disagree —
+            a painful movement has no separate "Put back" beside its "It stopped hurting". */}
+        {painful ? (
+          <AppButton
+            testID="exercise-unmark-painful"
+            variant="outline"
+            onPress={() => {
+              setPainfulState(false);
+              setAsideState(false);
+              // Shown at once, taken back if the write failed: the card must not claim a
+              // state the list does not hold.
+              unmarkPainful(exercise)
+                .then((ok) => {
+                  if (!ok) {
+                    setPainfulState(true);
+                    setAsideState(true);
+                  }
+                })
+                .catch(() => {
+                  // Reported by `useSetAside`, which never rejects.
+                });
+            }}
+          >
+            {t("pain.unmark_painful")}
+          </AppButton>
+        ) : (
+          <>
+            <AppButton
+              testID={aside ? "exercise-put-back" : "exercise-set-aside"}
+              variant="outline"
+              onPress={() => {
+                setAsideState(!aside);
+                // Shown at once, taken back if the write failed: the card must not claim a state the
+                // list does not hold.
+                // No "Put back" on the toast here: this very button turns into it.
+                (aside ? putBack(exercise) : setAside(exercise, null))
+                  .then((ok) => {
+                    if (!ok) setAsideState(aside);
+                  })
+                  .catch(() => {
+                    // Reported by `useSetAside`, which never rejects.
+                  });
+              }}
+            >
+              {aside ? t("setAside.put_back") : t("setAside.set_aside")}
+            </AppButton>
+            <Text fontSize={14} color="textSecondary">
+              {t("pain.hint")}
+            </Text>
+            <AppButton
+              testID="exercise-mark-painful"
+              variant="outline"
+              onPress={() => {
+                setPainfulState(true);
+                setAsideState(true);
+                // No "Put back" on the toast here: this very button turns into
+                // "It stopped hurting".
+                markPainful(exercise, null)
+                  .then((ok) => {
+                    if (!ok) {
+                      setPainfulState(false);
+                      setAsideState(aside);
+                    }
+                  })
+                  .catch(() => {
+                    // Reported by `useSetAside`, which never rejects.
+                  });
+              }}
+            >
+              {t("pain.mark_painful")}
+            </AppButton>
+          </>
+        )}
       </YStack>
     </Card>
   );

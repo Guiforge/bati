@@ -31,6 +31,7 @@ jest.mock("@/stores/settings", () => ({
 let mockActive: { from: string; until: string } | null = null;
 const mockStartPause = jest.fn();
 const mockEndPause = jest.fn();
+const mockApplyFreeze = jest.fn();
 jest.mock("@/db/pause", () => ({
   getActivePause: () => Promise.resolve(mockActive),
   getZone: () => Promise.resolve(null),
@@ -38,6 +39,12 @@ jest.mock("@/db/pause", () => ({
   endPause: (...a: unknown[]) => mockEndPause(...a),
   startZone: jest.fn(),
   endZone: jest.fn(),
+}));
+// The repair lives in the flame module, which opens the real database on import: the screen
+// test mocks the seam the way it mocks the pause one.
+jest.mock("@/db/streaks", () => ({
+  getStreakFreezes: () => Promise.resolve([]),
+  applyStreakFreeze: (...a: unknown[]) => mockApplyFreeze(...a),
 }));
 jest.mock("@/db/reminders", () => ({ dayOf: (k: string) => new Date(`${k}T12:00:00`) }));
 jest.mock("@/src/reminders", () => ({
@@ -62,6 +69,10 @@ describe("pause screen and the widgets", () => {
     mockWidgets.mockResolvedValue(undefined);
     mockStartPause.mockResolvedValue(undefined);
     mockEndPause.mockResolvedValue(undefined);
+    mockApplyFreeze.mockResolvedValue({
+      ok: true,
+      freeze: { from: "2026-12-06", until: "2026-12-09", appliedOn: "2026-12-09" },
+    });
   });
 
   test("starting a pause redraws the widgets", async () => {
@@ -79,6 +90,15 @@ describe("pause screen and the widgets", () => {
     await fireEvent.press(screen.getByTestId("pause-end"));
     await act(() => Promise.resolve());
     expect(mockEndPause).toHaveBeenCalledTimes(1);
+    expect(mockWidgets).toHaveBeenCalledTimes(1);
+  });
+
+  test("repairing a stretch redraws the widgets", async () => {
+    mockActive = null;
+    await mount();
+    await fireEvent.press(screen.getByTestId("freeze-start"));
+    await act(() => Promise.resolve());
+    expect(mockApplyFreeze).toHaveBeenCalledTimes(1);
     expect(mockWidgets).toHaveBeenCalledTimes(1);
   });
 });

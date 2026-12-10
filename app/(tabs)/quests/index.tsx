@@ -17,8 +17,9 @@ import { GameIcon } from "@/components/common/GameIcon";
 import { Paragraph } from "@/components/common/Paragraph";
 import { Recitatif } from "@/components/common/Recitatif";
 import { Skeleton, SkeletonCard } from "@/components/common/Skeleton";
+import { useToast } from "@/components/common/Toast";
 import { ForgeButton } from "@/components/forge/ForgeButton";
-import { Dumbbell, Map as MapIcon, Star } from "@/components/icons";
+import { Dices, Dumbbell, Map as MapIcon, Star } from "@/components/icons";
 import { type ArtSource, getQuestAsset } from "@/constants/assetMap";
 import {
   type ExerciseColorTokens,
@@ -35,13 +36,16 @@ import {
 } from "@/constants/questFilters";
 import { rawColors } from "@/constants/rawColors";
 import {
+  createQuestTemplate,
   formatDurationEstimate,
   isUserQuest,
   listExercises,
   listQuestTemplates,
+  preferences,
   previewQuests,
   type QuestPreview,
   trainingFocus,
+  USER_QUEST_AUTHOR,
 } from "@/db";
 import type { Exercise } from "@/db/exercises";
 import { hasOutdoorMovement, isOutingQuest } from "@/db/expeditions";
@@ -54,6 +58,8 @@ import type { EquipmentCode, MuscleCode, QuestArchetype } from "@/db/schema";
 import { formatCount } from "@/db/targets";
 import type { GameIconName } from "@/hooks/useGameIcon";
 import { localizedName, localizedText, localizedTitle } from "@/src/i18n/localized";
+import { canCreate } from "@/src/plus";
+import { generateRandomWorkout, RANDOM_WORKOUT_MINUTES } from "@/src/randomWorkout";
 import { reportError } from "@/src/reportError";
 import { keepIfSame } from "@/src/sameContent";
 import { type AppLanguage, useSettingsStore } from "@/stores/settings";
@@ -473,7 +479,12 @@ export default function QuestsGallery() {
   const router = useRouter();
   const insets = useSafeAreaInsets();
   const { t } = useTranslation();
+  const { showError } = useToast();
   const language = useSettingsStore((s) => s.language);
+
+  const [surpriseOpen, setSurpriseOpen] = useState(false);
+  const [surpriseMinutes, setSurpriseMinutes] = useState<number>(20);
+  const [surpriseBusy, setSurpriseBusy] = useState(false);
 
   const [state, setState] = useState<LoadState>({
     status: "loading",
@@ -686,6 +697,75 @@ export default function QuestsGallery() {
 
   const onPressQuest = (id: number) => router.push(`/quests/${id}` as never);
 
+  // "Surprise me": deal a workout from the catalogue for the time the hero has, save it as
+  // one of their quests, and open it — the quest screen is where rounds, rest and targets are
+  // still theirs to change before starting. The set-aside list is the exclusion: a painful
+  // movement rides in it with reason "pain", so one list covers both.
+  const generateSurprise = async () => {
+    if (surpriseBusy) return;
+    setSurpriseBusy(true);
+    try {
+      const [catalogue, owned, setAside] = await Promise.all([
+        listExercises(),
+        preferences.getOwnedEquipment(),
+        preferences.getSetAsideExercises(),
+      ]);
+      const plan = generateRandomWorkout(catalogue, {
+        minutesAvailable: surpriseMinutes,
+        owned: owned === null ? null : new Set(owned),
+        excludedIds: new Set(setAside.map((e) => e.id)),
+        seed: Math.floor(Math.random() * 2 ** 31),
+      });
+      if (plan === null) {
+        showError(t("quests.surprise_empty"));
+        return;
+      }
+      const allowed = await canCreate(
+        "quests",
+        async () => (await listQuestTemplates()).filter(isUserQuest).length,
+      );
+      // The editor's gate, on the same count: a surprise quest is a created quest, so it
+      // counts against the same limit. Nothing visible yet, the "full forge" screen opens
+      // here once a limit is set (LIMITS in src/plus.ts).
+      if (!allowed) return;
+      // A quest written in the app has one language: the hero's. Both columns get the same
+      // text rather than a machine translation nobody asked for (the quest editor).
+      const title = t("quests.surprise_title");
+      const id = await createQuestTemplate({
+        enTitle: title,
+        frTitle: title,
+        deTitle: title,
+        esTitle: title,
+        ruTitle: title,
+        zhTitle: title,
+        enDescription: "",
+        frDescription: "",
+        deDescription: "",
+        esDescription: "",
+        ruDescription: "",
+        zhDescription: "",
+        author: USER_QUEST_AUTHOR,
+        archetype: null,
+        rounds: plan.rounds,
+        restSeconds: plan.restSeconds,
+        roundRestSeconds: plan.roundRestSeconds,
+        imagePath: null,
+        exercises: plan.slots.map((s) => ({
+          exerciseId: s.exercise.id,
+          images: [],
+          baseTarget: { type: s.type, min: s.value, max: s.value },
+        })),
+      });
+      setSurpriseOpen(false);
+      router.push(`/quests/${id}` as never);
+    } catch (error) {
+      reportError("quests.surprise", error);
+      showError(t("quests.surprise_error"));
+    } finally {
+      setSurpriseBusy(false);
+    }
+  };
+
   // The card moves to the top as the star fills: `favourites` feeds `galleryOrder` through the
   // same memo, so pinning re-sorts at once rather than on the next visit.
   //
@@ -731,6 +811,18 @@ export default function QuestsGallery() {
             </Text>
           </XStack>
           <XStack items="center" gap="2">
+            {/* "Surprise me": a workout dealt from the catalogue for the time the hero has. */}
+            <AppIconButton
+              width={36}
+              height={36}
+              rounded={18}
+              testID="quests-surprise-me"
+              onPress={() => setSurpriseOpen((open) => !open)}
+              accessibilityRole="button"
+              accessibilityLabel={t("quests.surprise_me")}
+            >
+              <Dices size={18} color="text" strokeWidth={2.5} />
+            </AppIconButton>
             {/* The catalogue: the only way to ask "what does Bati know about rows?" without
                 first finding a quest that happens to contain one (roadmap 4.22). */}
             <AppIconButton
@@ -755,6 +847,36 @@ export default function QuestsGallery() {
         <Text color="textSecondary" fontSize={13}>
           {t("quests.gallery_subtitle")}
         </Text>
+        {surpriseOpen ? (
+          <YStack gap="2" pt="2">
+            <Text color="textSecondary" fontSize={13}>
+              {t("quests.surprise_time")}
+            </Text>
+            <XStack gap="2" flexWrap="wrap">
+              {RANDOM_WORKOUT_MINUTES.map((minutes) => (
+                <Chip
+                  key={minutes}
+                  label={t("quests.surprise_minutes", { count: minutes })}
+                  selected={surpriseMinutes === minutes}
+                  testID={`quests-surprise-minutes-${minutes}`}
+                  onPress={() => setSurpriseMinutes(minutes)}
+                />
+              ))}
+            </XStack>
+            <AppButton
+              fullWidth={false}
+              testID="quests-surprise-generate"
+              disabled={surpriseBusy}
+              onPress={() => {
+                generateSurprise().catch(() => {
+                  // Error already handled
+                });
+              }}
+            >
+              {t("quests.surprise_generate")}
+            </AppButton>
+          </YStack>
+        ) : null}
       </YStack>
 
       <VillagerLine owner="quests" />

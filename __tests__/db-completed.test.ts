@@ -37,6 +37,68 @@ describe("db/completed", () => {
     expect(full).toMatchObject({ byHand: "session", label: "salle", exercises: [] });
   });
 
+  test("an RPE rated after the save is stored, read back, and clearable", async () => {
+    const completed = require("../db/completed") as typeof import("../db/completed");
+    const exercises = require("../db/exercises") as typeof import("../db/exercises");
+
+    const all = await exercises.listExercises();
+    const squat = all.find((e) => e.enName === "Squat");
+    assert(squat);
+
+    const id = await completed.createCompletedSession({
+      userLevel: "medium",
+      durationSeconds: 120,
+      xpEarned: 42,
+      exercises: [
+        {
+          exerciseId: squat.id,
+          sortOrder: 0,
+          result: { type: "reps", value: 15 },
+          target: { type: "reps", value: 14 },
+        },
+      ],
+    });
+    expect((await completed.getCompletedSessionById(id))?.rpe).toBe(null);
+
+    await completed.updateSessionRpe(id, 9);
+    const rated = await completed.getCompletedSessionById(id);
+    expect(rated?.rpe).toBe(9);
+    // The stamp is what lets sync carry the rating: a tap that stored nothing is a tap lost.
+    const stamp = t.sqlite
+      .prepare("SELECT rpeEditedAt FROM completed_sessions WHERE id = ?")
+      .get(id) as { rpeEditedAt: number | null };
+    expect(stamp.rpeEditedAt).not.toBe(null);
+
+    await completed.updateSessionRpe(id, null);
+    expect((await completed.getCompletedSessionById(id))?.rpe).toBe(null);
+  });
+
+  test("an RPE outside 1-10 is refused, not stored", async () => {
+    const completed = require("../db/completed") as typeof import("../db/completed");
+    const exercises = require("../db/exercises") as typeof import("../db/exercises");
+
+    const all = await exercises.listExercises();
+    const squat = all.find((e) => e.enName === "Squat");
+    assert(squat);
+
+    const id = await completed.createCompletedSession({
+      userLevel: "medium",
+      durationSeconds: 120,
+      xpEarned: 42,
+      exercises: [
+        {
+          exerciseId: squat.id,
+          sortOrder: 0,
+          result: { type: "reps", value: 15 },
+          target: { type: "reps", value: 14 },
+        },
+      ],
+    });
+    await expect(completed.updateSessionRpe(id, 0)).rejects.toThrow("RPE must be 1-10");
+    await expect(completed.updateSessionRpe(id, 11)).rejects.toThrow("RPE must be 1-10");
+    expect((await completed.getCompletedSessionById(id))?.rpe).toBe(null);
+  });
+
   test("create/list/get completed session", async () => {
     const completed = require("../db/completed") as typeof import("../db/completed");
     const exercises = require("../db/exercises") as typeof import("../db/exercises");
@@ -373,6 +435,115 @@ describe("db/completed", () => {
       t.sqlite.exec("DELETE FROM completed_sessions");
       log(a, new Date(2026, 9, 4, 0, 5));
       expect(await hasSessionToday()).toBe(true);
+    });
+  });
+});
+
+/**
+ * Weekly volume: the week's work against the week before it, in rep-equivalents. The week is
+ * named by an explicit `now` and week start, so no result depends on the real clock: 7 January
+ * 2026 is a Wednesday, its Monday-start week begins the 5th, its Sunday-start week the 4th.
+ */
+describe("weekly volume", () => {
+  const t = createTestDb();
+
+  beforeAll(() => {
+    jest.resetModules();
+    jest.doMock("../db/client", () => clientMock(t));
+  });
+
+  beforeEach(() => {
+    t.sqlite.exec("DELETE FROM completed_exercises");
+    t.sqlite.exec("DELETE FROM completed_sessions");
+  });
+
+  afterAll(() => {
+    t.close();
+  });
+
+  const completed = () => require("../db/completed") as typeof import("../db/completed");
+  const exercises = () => require("../db/exercises") as typeof import("../db/exercises");
+
+  async function logSquat(
+    at: Date,
+    result: { type: "reps" | "time"; value: number },
+    byHand?: "session",
+  ): Promise<void> {
+    const all = await exercises().listExercises();
+    const squat = all.find((e) => e.enName === "Squat");
+    assert(squat);
+    await completed().createCompletedSession({
+      questId: null,
+      userLevel: "medium",
+      durationSeconds: 120,
+      xpEarned: 10,
+      performedAt: at,
+      ...(byHand ? { byHand } : {}),
+      exercises: [{ exerciseId: squat.id, sortOrder: 0, result, target: result }],
+    });
+  }
+
+  // Wednesday 7 January 2026, noon: the Monday-start week began the 5th, the last one the 29th.
+  const now = new Date(2026, 0, 7, 12, 0);
+
+  test("this week against last week, in rep-equivalents", async () => {
+    await logSquat(new Date(2026, 0, 6, 12, 0), { type: "reps", value: 10 });
+    // A 60 s hold counts as twenty reps: three seconds a rep, the work-unit rule.
+    await logSquat(new Date(2026, 0, 5, 12, 0), { type: "time", value: 60 });
+    await logSquat(new Date(2025, 11, 30, 12, 0), { type: "reps", value: 6 });
+    // The week before last: a hundred reps that belong to no week in the comparison.
+    await logSquat(new Date(2025, 11, 28, 12, 0), { type: "reps", value: 100 });
+
+    expect(await completed().getWeeklyVolume(now, 1)).toEqual({
+      thisWeek: 30,
+      lastWeek: 6,
+      beatsLastWeek: true,
+    });
+  });
+
+  test("a bigger last week is not beaten", async () => {
+    await logSquat(new Date(2026, 0, 6, 12, 0), { type: "reps", value: 5 });
+    await logSquat(new Date(2025, 11, 30, 12, 0), { type: "reps", value: 20 });
+
+    expect(await completed().getWeeklyVolume(now, 1)).toEqual({
+      thisWeek: 5,
+      lastWeek: 20,
+      beatsLastWeek: false,
+    });
+  });
+
+  test("a first week with no last week to beat is not a record", async () => {
+    await logSquat(new Date(2026, 0, 6, 12, 0), { type: "reps", value: 10 });
+
+    expect(await completed().getWeeklyVolume(now, 1)).toEqual({
+      thisWeek: 10,
+      lastWeek: 0,
+      beatsLastWeek: false,
+    });
+  });
+
+  test("a session written down by hand adds no volume", async () => {
+    await logSquat(new Date(2026, 0, 6, 12, 0), { type: "reps", value: 10 });
+    await logSquat(new Date(2026, 0, 6, 12, 0), { type: "reps", value: 50 }, "session");
+
+    expect((await completed().getWeeklyVolume(now, 1)).thisWeek).toBe(10);
+  });
+
+  test("the week starts where the hero's language starts it", async () => {
+    await logSquat(new Date(2026, 0, 4, 12, 0), { type: "reps", value: 7 });
+    await logSquat(new Date(2026, 0, 5, 12, 0), { type: "reps", value: 3 });
+
+    // Monday start: the Sunday session is last week's.
+    expect(await completed().getWeeklyVolume(now, 1)).toEqual({
+      thisWeek: 3,
+      lastWeek: 7,
+      beatsLastWeek: false,
+    });
+    // Sunday start: it is this week's.
+    expect(await completed().getWeeklyVolume(now, 0)).toEqual({
+      thisWeek: 10,
+      lastWeek: 0,
+      beatsLastWeek: false,
     });
   });
 });

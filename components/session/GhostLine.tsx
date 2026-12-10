@@ -4,7 +4,7 @@ import { XStack } from "tamagui";
 import { AppText } from "@/components/common/AppText";
 import { GameIcon } from "@/components/common/GameIcon";
 import type { ExerciseGhost } from "@/db/personalRecords";
-import { beatInputOf, isOldRecord, toBeat } from "@/db/progress";
+import { beatInputOf, isOldRecord, stallAdvice, toBeat } from "@/db/progress";
 import type { QuestTargetType } from "@/db/schema";
 import { formatTarget, perSideLabel } from "@/db/targets";
 import { useHaptics } from "@/hooks/useHaptics";
@@ -70,6 +70,10 @@ export function GhostLine({
   const beat = toBeat(beatInputOf(ghost), now);
   const beatsBest = live >= beat;
   const aged = isOldRecord(beatInputOf(ghost), now);
+  // A stall is read off history, not off this set: it is there from the mount, so it
+  // never changes the column's height mid-set, the one thing this node must not do.
+  // Hidden once the set is past its best: the advice is moot the moment it is beaten.
+  const stall = stallAdvice({ recent: ghost.recent, type, objective });
 
   // The phone is on the floor under a plank, so the crossing gets a buzz as well as a stamp.
   //
@@ -85,70 +89,84 @@ export function GhostLine({
   }, [beatsBest, success]);
 
   return (
-    // A floor rather than a height: the stamp is a pill and the plain line is bare text, so
-    // without this the column jumps the instant the record falls, mid-set, on the screen whose
-    // one rule is that nothing may move under the hero's thumb. `flexWrap` still lets a narrow
-    // screen grow past it.
-    <XStack items="baseline" justify="center" gap="2" flexWrap="wrap" minH={30}>
-      {/* The labels stay quiet; the numbers step up a size and take the full text colour. */}
-      <AppText fontSize={12} color="textSecondary">
-        {t("session.ghost_last_label")}
-      </AppText>
-      <AppText fontSize={15} fontWeight="700" color="text">
-        {perSideLabel(
-          formatTarget({ type, value: ghost.last }, language),
-          perSide && !beatsBest && beat >= objective,
-          language,
-        )}
-      </AppText>
-      {beatsBest ? (
-        // The same register as `DamageBurst`: a bordered pill over the screen's own ground,
-        // entering once, silent under reduced motion. It replaces the "to beat" half and nothing
-        // else, so nothing covers the counter or the button and "last time" stays where the
-        // hero reads their target against it.
-        //
-        // Gold is never the only signal here: the trophy and the word carry it for a reader who
-        // cannot see the colour.
-        <XStack
-          items="center"
-          // The row above aligns on the baseline, which is what keeps the plain line's 12px labels
-          // sitting with its 15px figures. A pill has no business on that baseline.
-          self="center"
-          gap="2"
-          px="3"
-          py="1"
-          rounded="10"
-          bg="bgOverlay"
-          borderWidth={1}
-          borderColor="resourceGold"
-          transition={reducedMotion ? undefined : "bouncy"}
-          opacity={reducedMotion ? undefined : "enter:0"}
-          scale={reducedMotion ? undefined : "enter:0.6"}
-        >
-          <GameIcon name="trophy" size={14} color="resourceGold" />
-          {/* "Past your best", not "New record". The number here is the one the set *would* log,
+    <>
+      {/* A floor rather than a height: the stamp is a pill and the plain line is bare text, so
+          without this the column jumps the instant the record falls, mid-set, on the screen whose
+          one rule is that nothing may move under the hero's thumb. `flexWrap` still lets a narrow
+          screen grow past it. */}
+      <XStack items="baseline" justify="center" gap="2" flexWrap="wrap" minH={30}>
+        {/* The labels stay quiet; the numbers step up a size and take the full text colour. */}
+        <AppText fontSize={12} color="textSecondary">
+          {t("session.ghost_last_label")}
+        </AppText>
+        <AppText fontSize={15} fontWeight="700" color="text">
+          {perSideLabel(
+            formatTarget({ type, value: ghost.last }, language),
+            perSide && !beatsBest && beat >= objective,
+            language,
+          )}
+        </AppText>
+        {beatsBest ? (
+          // The same register as `DamageBurst`: a bordered pill over the screen's own ground,
+          // entering once, silent under reduced motion. It replaces the "to beat" half and nothing
+          // else, so nothing covers the counter or the button and "last time" stays where the
+          // hero reads their target against it.
+          //
+          // Gold is never the only signal here: the trophy and the word carry it for a reader who
+          // cannot see the colour.
+          <XStack
+            items="center"
+            // The row above aligns on the baseline, which is what keeps the plain line's 12px labels
+            // sitting with its 15px figures. A pill has no business on that baseline.
+            self="center"
+            gap="2"
+            px="3"
+            py="1"
+            rounded="10"
+            bg="bgOverlay"
+            borderWidth={1}
+            borderColor="resourceGold"
+            transition={reducedMotion ? undefined : "bouncy"}
+            opacity={reducedMotion ? undefined : "enter:0"}
+            scale={reducedMotion ? undefined : "enter:0.6"}
+          >
+            <GameIcon name="trophy" size={14} color="resourceGold" />
+            {/* "Past your best", not "New record". The number here is the one the set *would* log,
               and a hero who taps the reps back down has set nothing. Past an aged record it is
               the season's best that was passed, and the word says so. */}
-          <AppText fontSize={12} fontWeight="700" color="resourceGold">
-            {t(aged ? "session.ghost_season_label" : "session.ghost_record_label")}
-          </AppText>
-          <AppText fontSize={15} fontWeight="700" color="text">
-            {perSideLabel(formatTarget({ type, value: live }, language), perSide, language)}
-          </AppText>
-        </XStack>
-      ) : beat < objective ? (
-        <>
-          <AppText fontSize={12} color="textSecondary" opacity={0.5}>
-            ·
-          </AppText>
-          <AppText fontSize={12} color="textSecondary">
-            {t("session.ghost_to_beat_label")}
-          </AppText>
-          <AppText fontSize={15} fontWeight="700" color="resourceGold">
-            {perSideLabel(formatTarget({ type, value: beat }, language), perSide, language)}
-          </AppText>
-        </>
+            <AppText fontSize={12} fontWeight="700" color="resourceGold">
+              {t(aged ? "session.ghost_season_label" : "session.ghost_record_label")}
+            </AppText>
+            <AppText fontSize={15} fontWeight="700" color="text">
+              {perSideLabel(formatTarget({ type, value: live }, language), perSide, language)}
+            </AppText>
+          </XStack>
+        ) : beat < objective ? (
+          <>
+            <AppText fontSize={12} color="textSecondary" opacity={0.5}>
+              ·
+            </AppText>
+            <AppText fontSize={12} color="textSecondary">
+              {t("session.ghost_to_beat_label")}
+            </AppText>
+            <AppText fontSize={15} fontWeight="700" color="resourceGold">
+              {perSideLabel(formatTarget({ type, value: beat }, language), perSide, language)}
+            </AppText>
+          </>
+        ) : null}
+      </XStack>
+      {stall.stalled && !beatsBest && stall.deloadValue != null ? (
+        <AppText
+          testID="ghost-stall"
+          fontSize={12}
+          color="textSecondary"
+          style={{ textAlign: "center" }}
+        >
+          {t("session.stall_line", {
+            target: formatTarget({ type, value: stall.deloadValue }, language),
+          })}
+        </AppText>
       ) : null}
-    </XStack>
+    </>
   );
 }

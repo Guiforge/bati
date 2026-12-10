@@ -19,8 +19,11 @@ import type { AppLanguage } from "@/stores/settings";
 export type ExerciseFilters = {
   muscles: Set<MuscleCode>;
   equipment: Set<EquipmentCode>;
+  difficulties: Set<DifficultyCode>;
   patterns: Set<MovementPattern>;
   styles: Set<ExerciseStyle>;
+  /** Only movements that keep both feet on the ground. */
+  lowImpactOnly: boolean;
   /** Only movements that lead somewhere — the variation ladder, as a facet. */
   ladderOnly: boolean;
   /** Only what the hero wrote themselves. */
@@ -33,8 +36,10 @@ export type ExerciseFilters = {
 export const NO_EXERCISE_FILTERS: ExerciseFilters = {
   muscles: new Set(),
   equipment: new Set(),
+  difficulties: new Set(),
   patterns: new Set(),
   styles: new Set(),
+  lowImpactOnly: false,
   ladderOnly: false,
   mine: false,
   retired: false,
@@ -91,6 +96,10 @@ export function filterExercises(
       (!filters.ladderOnly || leadsTo.has(e.id)) &&
       matchesAny(filters.muscles, e.muscles) &&
       matchesOne(filters.equipment, e.equipment) &&
+      matchesOne(filters.difficulties, e.difficulty) &&
+      // A movement that never declared impact predates `0070`, when every movement was low
+      // impact; only an explicit `true` is a jump.
+      (!filters.lowImpactOnly || e.impact !== true) &&
       matchesOne(filters.patterns, e.pattern) &&
       matchesOne(filters.styles, e.style),
   );
@@ -226,6 +235,56 @@ export function rankSwapCandidates(
 
 /** Movement families a spared zone's slot never falls back to: a stretch is not a strength slot. */
 const NOT_A_STAND_IN: readonly MovementPattern[] = ["mobility", "locomotion"];
+
+/**
+ * The closest substitutes, by the strict rule: the same movement pattern, at least one muscle
+ * in common, no equipment, and a difficulty within one step of the movement being replaced.
+ *
+ * `rankSwapCandidates` is built for a hero choosing, so it offers the whole ladder both ways
+ * and everything else after it — a hero without a bar still gets offered one, sunk to the
+ * bottom of its tier. This is the opposite question: what can stand in tonight, in this room,
+ * for this muscle, at this difficulty. The session's Replace sheet leads with these, and the
+ * rest of the ranking follows behind them.
+ *
+ * A movement with no pattern has no strict substitute: there is nothing to match it against.
+ * Same-difficulty first, then one step either way, then id, so the order is stable.
+ */
+export function strictSubstitutes(exercises: Exercise[], current: Exercise): Exercise[] {
+  if (current.pattern === null) return [];
+  return (
+    exercises
+      .filter((e) => e.id !== current.id)
+      .filter((e) => e.pattern === current.pattern)
+      .filter((e) => e.muscles.some((m) => current.muscles.includes(m)))
+      .filter((e) => e.equipment === "none")
+      .filter(
+        (e) => Math.abs(DIFFICULTY_RANK[e.difficulty] - DIFFICULTY_RANK[current.difficulty]) <= 1,
+      )
+      .filter((e) => e.retiredAt === null)
+      // An outing and a set of push-ups are never substitutes for each other, in either direction.
+      .filter((e) => (e.style === NON_REP_STYLE) === (current.style === NON_REP_STYLE))
+      .sort((a, b) => {
+        const closeness =
+          Math.abs(DIFFICULTY_RANK[a.difficulty] - DIFFICULTY_RANK[current.difficulty]) -
+          Math.abs(DIFFICULTY_RANK[b.difficulty] - DIFFICULTY_RANK[current.difficulty]);
+        if (closeness !== 0) return closeness;
+        return a.id - b.id;
+      })
+  );
+}
+
+/**
+ * The ranked list with the strict substitutes first, the rest in their ranked order. The strict
+ * ones are already inside the ranking (same pattern, tier one), so this only reorders — the
+ * reasons stay the ones the sheet shows.
+ */
+export function strictFirst(ranked: SwapCandidate[], strict: Exercise[]): SwapCandidate[] {
+  const strictIds = new Set(strict.map((e) => e.id));
+  return [
+    ...ranked.filter((c) => strictIds.has(c.exercise.id)),
+    ...ranked.filter((c) => !strictIds.has(c.exercise.id)),
+  ];
+}
 
 /**
  * What a quest serves in place of an exercise the hero set aside, or `null` to keep it as written.

@@ -301,6 +301,34 @@ describe("useSettingsStore", () => {
     expect(prefs.setLanguage).toHaveBeenCalledWith("fr", "fr");
   });
 
+  // Issue #189: the first frame after the splash spoke the device's language, then
+  // switched to the stored one about a second later. The splash hides on `isLoaded`,
+  // and `loadFromDatabase` used to flip that flag and only then ask i18next to switch,
+  // so the frame the splash uncovered was still in the device's language. The switch
+  // has to land before the flag does, and this test watches the order, not the outcome:
+  // at the moment `isLoaded` first turns true, i18next must already have been told.
+  test("i18next speaks the stored language before the splash gate opens", async () => {
+    storedSettings();
+    prefs.getLanguage.mockResolvedValue("de");
+    prefs.getLanguageChosenOn.mockResolvedValue("fr");
+    const { i18n } = require("@/i18n") as {
+      i18n: { changeLanguage: jest.Mock };
+    };
+    let callsAtLoad = -1;
+    const unsubscribe = settingsStore().subscribe((state) => {
+      if (state.isLoaded && callsAtLoad === -1) {
+        callsAtLoad = i18n.changeLanguage.mock.calls.length;
+      }
+    });
+
+    await settingsStore().getState().loadFromDatabase();
+    unsubscribe();
+
+    expect(settingsStore().getState().language).toBe("de");
+    expect(i18n.changeLanguage).toHaveBeenCalledWith("de");
+    expect(callsAtLoad).toBe(1);
+  });
+
   test("a language picked in Android's settings applies while the app is open", async () => {
     storedSettings();
     prefs.getLanguage.mockResolvedValue("de");

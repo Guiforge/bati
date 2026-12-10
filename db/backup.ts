@@ -609,6 +609,7 @@ export const photosWon = (
 const STAMP_COLUMNS = [
   "setsEditedAt",
   "feedbackEditedAt",
+  "rpeEditedAt",
   "notesEditedAt",
   "byHandEditedAt",
 ] as const;
@@ -668,6 +669,7 @@ function editedLaterIn(
   const content: Record<StampColumn, (schema: string, alias: string) => string> = {
     setsEditedAt: (schema, alias) => (tie ? setsCanon(schema, alias, tie.sets) : ""),
     feedbackEditedAt: (_schema, alias) => `ifnull(${alias}.feedback, '')`,
+    rpeEditedAt: (_schema, alias) => `ifnull(${alias}.rpe, 0)`,
     notesEditedAt: (_schema, alias) => `ifnull(${alias}.notes, '')`,
     // The same text `takeEditedHand` (db/merge.ts) settles a tie on. Never the XP.
     byHandEditedAt: (_schema, alias) => handCanon(alias),
@@ -979,6 +981,8 @@ export const DEVICE_LOCAL_PREFERENCES = [
   "lightWeekRefusedAt",
   "lightWeekAcceptedAt",
   "lightWeekEndedAt",
+  // Home's morning check-in (db/recovery.ts): last night's sleep is this phone's morning.
+  "recoveryCheckIn",
   // Whether this phone sends its sessions to Health Connect, and since when (src/healthExport/sync.ts):
   // the permission lives in this phone's Android, so the switch does too. Its route option, whether
   // past sessions were asked about (once, ever, on this phone) and a history run in progress too.

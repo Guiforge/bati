@@ -2,6 +2,7 @@ import { render, screen } from "@testing-library/react-native";
 import { TamaguiProvider } from "tamagui";
 
 import { GhostLine } from "@/components/session/GhostLine";
+import type { SessionMark } from "@/db/progress";
 import type { QuestTargetType } from "@/db/schema";
 import config from "@/tamagui.config";
 
@@ -41,11 +42,20 @@ type Case = {
   objective?: number;
   recordAt?: number;
   seasonBest?: number | null;
+  recent?: SessionMark[];
 };
 
 const NOW = new Date("2026-10-16T12:00:00Z");
 
-function line({ type, last, best, live, perSide, objective, recordAt, seasonBest }: Case) {
+/** A session `daysAgo` days before tonight, missing its target unless `met`. */
+const mark = (met: boolean | null, daysAgo: number): SessionMark => ({
+  prescribed: 12,
+  met,
+  at: NOW.getTime() - daysAgo * 24 * 60 * 60 * 1000,
+  level: "medium",
+});
+
+function line({ type, last, best, live, perSide, objective, recordAt, seasonBest, recent }: Case) {
   return (
     <TamaguiProvider config={config} defaultTheme="dark">
       <GhostLine
@@ -55,7 +65,7 @@ function line({ type, last, best, live, perSide, objective, recordAt, seasonBest
           at: 0,
           bestAt: recordAt ?? NOW.getTime(),
           seasonBest: seasonBest === undefined ? best : seasonBest,
-          recent: [],
+          recent: recent ?? [],
         }}
         type={type}
         live={live}
@@ -207,5 +217,43 @@ describe("the ghost line under a progressive objective", () => {
     await render(line({ ...aged, live: 15 }));
     expect(screen.getByText("Past your season best")).toBeTruthy();
     expect(screen.queryByText("Past your best")).toBeNull();
+  });
+});
+
+describe("the ghost line, when the target keeps being missed", () => {
+  const stalled = [mark(false, 1), mark(false, 4), mark(false, 8)];
+
+  test("three misses in a row say so and offer one step down", async () => {
+    await render(
+      line({ type: "reps", last: 10, best: 12, live: 8, objective: 12, recent: stalled }),
+    );
+
+    expect(
+      screen.getByText("Three sessions short of the target. Try 11 reps instead."),
+    ).toBeTruthy();
+  });
+
+  test("two misses say nothing", async () => {
+    await render(
+      line({
+        type: "reps",
+        last: 10,
+        best: 12,
+        live: 8,
+        objective: 12,
+        recent: [mark(false, 1), mark(false, 4)],
+      }),
+    );
+
+    expect(screen.queryByTestId("ghost-stall")).toBeNull();
+  });
+
+  test("a stall is moot the moment the set passes its best", async () => {
+    await render(
+      line({ type: "reps", last: 10, best: 12, live: 13, objective: 12, recent: stalled }),
+    );
+
+    expect(screen.getByText("Past your best")).toBeTruthy();
+    expect(screen.queryByTestId("ghost-stall")).toBeNull();
   });
 });

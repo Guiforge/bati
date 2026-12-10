@@ -185,6 +185,31 @@ describe("db/exercises — variation ladder", () => {
       expect(chain?.position).toBe(1);
     });
 
+    test("the push-up chain ends on the one-arm push-up", async () => {
+      const chain = await exercisesApi().getChainTo(idOf("One-Arm Push-Up"));
+
+      // The ladder the feature is taught with — push-up -> diamond -> archer -> one-arm —
+      // was missing its last rung: the chain ended at Archer Push-Up (0093).
+      expect(chain?.rungs.map((r) => r.exercise.enName)).toEqual([
+        "Wall Push-Up",
+        "Knee Push-Up",
+        "Push-ups",
+        "Diamond Push-Up",
+        "Archer Push-Up",
+        "One-Arm Push-Up",
+      ]);
+      expect(chain?.position).toBe(1);
+      expect(chain?.climbed).toBe(false);
+    });
+
+    test("the archer's next step is the one-arm push-up, and the one-arm has none", async () => {
+      const step = await exercisesApi().getNextProgression(idOf("Archer Push-Up"));
+      expect(step?.next.enName).toBe("One-Arm Push-Up");
+      expect(step?.isEarned).toBe(false);
+
+      expect(await exercisesApi().getNextProgression(idOf("One-Arm Push-Up"))).toBeNull();
+    });
+
     test("a movement off the ladder has no chain to show", async () => {
       expect(await exercisesApi().getChainTo(idOf("Burpee"))).toBeNull();
     });

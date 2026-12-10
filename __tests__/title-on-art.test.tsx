@@ -3,6 +3,7 @@ import { TamaguiProvider } from "tamagui";
 
 import AdventuresGallery from "@/app/(tabs)/adventures/index";
 import QuestsGallery from "@/app/(tabs)/quests/index";
+import { ToastProvider } from "@/components/common/Toast";
 import "@/i18n";
 import config from "@/tamagui.config";
 
@@ -107,7 +108,7 @@ const adventure = (id: number, title: string, imagePath: string | null) => ({
 async function mount(ui: React.ReactElement) {
   await render(
     <TamaguiProvider config={config} defaultTheme="dark">
-      {ui}
+      <ToastProvider>{ui}</ToastProvider>
     </TamaguiProvider>,
   );
 }

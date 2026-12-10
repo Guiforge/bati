@@ -133,9 +133,11 @@ import type { OutingGoal } from "@/src/gps/track";
 import { credited } from "@/src/gps/track";
 import { resolveAppLanguage } from "@/src/i18n/deviceLanguage";
 import { localizedTitle } from "@/src/i18n/localized";
+import { type IntervalMode, intervalTotalSeconds } from "@/src/intervalTimer";
 import { keepAwakeSet } from "@/src/outingKeepAwake";
 import { perSideClockSeconds, SIDE_SWITCH_SECONDS } from "@/src/perSide";
 import { reportError } from "@/src/reportError";
+import { type SupersetPlan, supersetTotalSeconds } from "@/src/supersets";
 import { requestWidgetsUpdate } from "@/src/widget";
 import { bindSession, isExpedition, useExpeditionStore } from "@/stores/expedition";
 import { useSettingsStore } from "@/stores/settings";
@@ -457,6 +459,31 @@ interface SessionState {
   // Active Timer (for Time-based exercises or Rest)
   timerStartTimestamp: number | null; // Date.now() when current timer started
   timerDuration: number; // Target duration in seconds
+  /**
+   * The interval block this rest turned into (EMOM, AMRAP, Tabata), or null for a plain rest.
+   *
+   * A rest-screen choice, not session state worth recovering: it is deliberately outside
+   * `SavedSessionState`, so a session resumed after the OS killed the app comes back as a
+   * plain rest with the clock the block had left. Set by `startIntervalMode`, cleared by
+   * `skipRest`, the single exit from a rest.
+   */
+  intervalMode: IntervalMode | null;
+  /**
+   * The superset block this rest turned into (`src/supersets.ts`), or null for a plain rest
+   * or an interval block. A rest-screen choice, not session state worth recovering: it is
+   * deliberately outside `SavedSessionState` like `intervalMode`, so a session resumed
+   * after the OS killed the app comes back as a plain rest. Set by `startSuperset`,
+   * cleared by `skipRest`, the single exit from a rest.
+   */
+  superset: SupersetPlan | null;
+  /**
+   * Whether the session screen strips to timer, current set and next exercise.
+   *
+   * A view choice, not session state worth recovering: deliberately outside
+   * `SavedSessionState` like `intervalMode`, so a resumed session comes back with the
+   * whole screen. One writer (`toggleFocusMode`), read only by `app/session.tsx`.
+   */
+  focusMode: boolean;
 
   // Results Accumulator
   results: CompletedExerciseInput[];
@@ -586,6 +613,21 @@ interface SessionState {
   swapCurrentExercise: (exercise: Exercise) => void;
   updateLastResult: (resultValue: number) => void;
   skipRest: () => void;
+  /**
+   * Turns this rest into an interval block (EMOM, AMRAP, Tabata): the rest clock becomes the
+   * block's clock, and the block ending is what starts the next movement. Only on a rest
+   * with a movement after it; a no-op anywhere else.
+   */
+  startIntervalMode: (mode: IntervalMode) => void;
+  /**
+   * Turns this rest into a superset block of two movements: the rest clock alternates
+   * them for the block's rounds, and the block ending is what starts the next movement.
+   * Only on a rest with a movement after it; a no-op anywhere else. Clears an interval
+   * block, as starting one clears this.
+   */
+  startSuperset: (plan: SupersetPlan) => void;
+  /** Flips `focusMode`: the session screen strips, or shows everything again. */
+  toggleFocusMode: () => void;
   /** The hero answered "keep it" to the rest screen's question about a very long hold. */
   keepLongHold: () => void;
   /**
@@ -1640,6 +1682,9 @@ export const useSessionStore = create<SessionState>()(
     lastPauseTimestamp: null,
     timerStartTimestamp: null,
     timerDuration: 0,
+    intervalMode: null,
+    superset: null,
+    focusMode: false,
     results: [],
     lastSetSkipped: false,
     goal: null,
@@ -1712,6 +1757,12 @@ export const useSessionStore = create<SessionState>()(
         totalPausedTime: 0,
         restTakenSeconds: 0,
         lastPauseTimestamp: null,
+        // A new session starts as a plain rest: the last session's interval block does not
+        // carry over, or the first rest would already be a Tabata nobody asked for.
+        intervalMode: null,
+        superset: null,
+        // And unfocused: the last session's stripped screen does not carry over either.
+        focusMode: false,
         results: [],
         lastSetSkipped: false,
         goal: options?.goal ?? null,
@@ -1923,6 +1974,9 @@ export const useSessionStore = create<SessionState>()(
         lastPauseTimestamp: null,
         timerStartTimestamp: null,
         timerDuration: 0,
+        intervalMode: null,
+        superset: null,
+        focusMode: false,
         results: [],
         lastSetSkipped: false,
         sessionUuid: null,
@@ -2293,6 +2347,8 @@ export const useSessionStore = create<SessionState>()(
           totalPausedTime: get().totalPausedTime + restTaken * 1000,
           timerStartTimestamp: null,
           timerDuration: 0,
+          intervalMode: null,
+          superset: null,
         });
         return;
       }
@@ -2300,13 +2356,54 @@ export const useSessionStore = create<SessionState>()(
       set({
         status: "running",
         restTakenSeconds: restTakenSeconds + restTaken,
+        intervalMode: null,
+        superset: null,
         ...setTimer(nextExDef),
       });
     },
 
+    startIntervalMode: (mode) => {
+      const { status, quest, currentExerciseIndex } = get();
+      if (status !== "resting" || !quest) return;
+      // The final rest has nothing after it: a block there would end on the summary
+      // instead of the next movement, so there is nothing to start.
+      if (!quest.exercises[currentExerciseIndex]) return;
+      // The rest clock becomes the block's clock, from now: the block's total is its
+      // preset (300 s, 300 s, 240 s), and it fits the rest ceiling by construction.
+      set({
+        intervalMode: mode,
+        superset: null,
+        timerStartTimestamp: Date.now(),
+        timerDuration: intervalTotalSeconds(mode),
+      });
+    },
+
+    startSuperset: (plan) => {
+      const { status, quest, currentExerciseIndex } = get();
+      if (status !== "resting" || !quest) return;
+      // The final rest has nothing after it, as for an interval block.
+      if (!quest.exercises[currentExerciseIndex]) return;
+      // The rest clock becomes the block's clock, from now: the block's total is its
+      // preset (270 s), and it fits the rest ceiling by construction.
+      set({
+        superset: plan,
+        intervalMode: null,
+        timerStartTimestamp: Date.now(),
+        timerDuration: supersetTotalSeconds(plan),
+      });
+    },
+
+    toggleFocusMode: () => {
+      set((s) => ({ focusMode: !s.focusMode }));
+    },
+
     addRestTime: (seconds) => {
-      const { status, timerDuration } = get();
+      const { status, timerDuration, intervalMode } = get();
       if (status !== "resting") return;
+      // An interval block runs its preset total: stretching it would end the block on a
+      // clock the mode never named. The rest screen hides the +10s/+30s buttons while a
+      // block runs; this is the guard behind that hiding.
+      if (intervalMode) return;
       // Same ceiling the quest editor and the config card enforce. Without it "+30s" stacked
       // forever and the rest screen had no way out but the skip button.
       set({ timerDuration: Math.min(REST_RANGE.max, timerDuration + seconds) });

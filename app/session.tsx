@@ -7,6 +7,7 @@ import { ActiveExerciseView } from "@/components/session/ActiveExerciseView";
 import { BossTauntOverlay } from "@/components/session/BossTauntOverlay";
 import { CancelStartBanner } from "@/components/session/CancelStartBanner";
 import { CountdownView } from "@/components/session/CountdownView";
+import { FocusView } from "@/components/session/FocusView";
 import { PainStopView } from "@/components/session/PainStopView";
 import { PausedOverlay } from "@/components/session/PausedOverlay";
 import { RestView } from "@/components/session/RestView";
@@ -42,6 +43,7 @@ export default function SessionScreen() {
   const resumeSession = useSessionStore((s) => s.resumeSession);
   const currentRoundIndex = useSessionStore((s) => s.currentRoundIndex);
   const currentExerciseIndex = useSessionStore((s) => s.currentExerciseIndex);
+  const focusMode = useSessionStore((s) => s.focusMode);
   const view = useExpeditionStore((s) => s.view);
   useBossHitHaptics();
 
@@ -90,10 +92,13 @@ export default function SessionScreen() {
       {/* Keyed on the step: with restSeconds 0 the store goes running -> running without a rest
           screen in between, so the view stayed mounted and its rep counter kept the previous
           exercise's value instead of the new target. */}
-      {displayStatus === "running" && (
-        <ActiveExerciseView key={`${currentRoundIndex}:${currentExerciseIndex}`} />
-      )}
-      {displayStatus === "resting" && <RestView />}
+      {displayStatus === "running" &&
+        (focusMode ? (
+          <FocusView key={`${currentRoundIndex}:${currentExerciseIndex}`} />
+        ) : (
+          <ActiveExerciseView key={`${currentRoundIndex}:${currentExerciseIndex}`} />
+        ))}
+      {displayStatus === "resting" && (focusMode ? <FocusView /> : <RestView />)}
       {status === "finished" && (painStop ? <PainStopView /> : <VictoryView />)}
 
       {/* Overlay sits on top of the active view when paused */}

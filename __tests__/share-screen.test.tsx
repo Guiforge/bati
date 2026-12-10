@@ -82,6 +82,7 @@ function log(over: Partial<QuestLogData["session"]> = {}, trace = [line]): Quest
       xpEarned: 120,
       notes: "",
       feedback: null,
+      rpe: null,
       performedAt: new Date(2026, 8, 20),
       leaguesM: 1200,
       movingSeconds: 1700,

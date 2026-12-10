@@ -26,6 +26,8 @@ import { toggleInSet } from "@/constants/questFilters";
 import { ADMIN_CREATOR, type Exercise, heroFirst, listExercises } from "@/db/exercises";
 import { EQUIPMENT_LABELS, MUSCLE_LABELS } from "@/db/labels";
 import {
+  type DifficultyCode,
+  difficultyCodes,
   type EquipmentCode,
   type ExerciseStyle,
   exerciseStyles,
@@ -197,6 +199,9 @@ export default function ExerciseCatalogue() {
     setFilters((f) => ({ ...f, muscles: toggleInSet(f.muscles, m) }));
   const toggleEquipment = (e: EquipmentCode) =>
     setFilters((f) => ({ ...f, equipment: toggleInSet(f.equipment, e) }));
+  const toggleDifficulty = (d: DifficultyCode) =>
+    setFilters((f) => ({ ...f, difficulties: toggleInSet(f.difficulties, d) }));
+  const toggleLowImpact = () => setFilters((f) => ({ ...f, lowImpactOnly: !f.lowImpactOnly }));
   const togglePattern = (p: MovementPattern) =>
     setFilters((f) => ({ ...f, patterns: toggleInSet(f.patterns, p) }));
   const toggleStyle = (s: ExerciseStyle) =>
@@ -245,6 +250,14 @@ export default function ExerciseCatalogue() {
     for (const e of exercises) s.add(e.equipment);
     return [...s];
   }, [exercises]);
+
+  const availableDifficulties = useMemo(() => {
+    const s = new Set<DifficultyCode>();
+    for (const e of exercises) s.add(e.difficulty);
+    return [...s];
+  }, [exercises]);
+
+  const hasImpact = useMemo(() => exercises.some((e) => e.impact === true), [exercises]);
 
   const availableStyles = useMemo(() => new Set(exercises.map((e) => e.style)), [exercises]);
 
@@ -298,6 +311,32 @@ export default function ExerciseCatalogue() {
         active: filters.equipment.has(e),
         onPress: () => toggleEquipment(e),
       })),
+    },
+    {
+      key: "difficulty",
+      label: t("exercises.filter_group_difficulty"),
+      chips: difficultyCodes
+        .filter((d) => availableDifficulties.includes(d))
+        .map((d) => ({
+          key: `d-${d}`,
+          label: t(`exercise_editor.difficulty_${d}`),
+          active: filters.difficulties.has(d),
+          onPress: () => toggleDifficulty(d),
+        })),
+    },
+    {
+      key: "impact",
+      label: t("exercises.filter_group_impact"),
+      chips: hasImpact
+        ? [
+            {
+              key: "low-impact-only",
+              label: t("exercises.filter_low_impact"),
+              active: filters.lowImpactOnly,
+              onPress: toggleLowImpact,
+            },
+          ]
+        : [],
     },
     {
       key: "mine",

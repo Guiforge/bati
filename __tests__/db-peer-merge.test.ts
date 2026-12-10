@@ -1678,6 +1678,25 @@ test("two edits of a movement differing only in muscles converge on the larger m
   await converged(file);
 });
 
+test("an RPE rated later on the other device is taken, like a feedback tapped there", async () => {
+  const uuid = addSession(t.sqlite, 1_000);
+  const file = await peer("tablet.db", (sqlite) => {
+    sqlite
+      .prepare("UPDATE completed_sessions SET rpe = 9, rpeEditedAt = 500 WHERE uuid = ?")
+      .run(uuid);
+  });
+  t.sqlite
+    .prepare("UPDATE completed_sessions SET rpe = 4, rpeEditedAt = 400 WHERE uuid = ?")
+    .run(uuid);
+
+  await merge().mergePeer(file);
+
+  expect(t.sqlite.prepare("SELECT rpe FROM completed_sessions WHERE uuid = ?").get(uuid)).toEqual({
+    rpe: 9,
+  });
+  await converged(file);
+});
+
 test("two set corrections and two feedbacks stamped in the same second converge on the larger text", async () => {
   const pushUp = adminExercise();
   const uuid = addSession(t.sqlite, 1_000, pushUp);

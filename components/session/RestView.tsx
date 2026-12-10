@@ -24,14 +24,19 @@ import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { useSessionInstructions } from "@/hooks/useSessionInstructions";
 import { formatTime, useSessionTimer } from "@/hooks/useSessionTimer";
 import { localizedName } from "@/src/i18n/localized";
+import { type IntervalKind, intervalStateAt, supersetStateAt } from "@/src/intervalTimer";
+import { canPairSuperset, makeSupersetPlan } from "@/src/supersets";
 import { useChorusStore } from "@/stores/chorus";
 import { holdNeedingAnswer, useSessionStore } from "@/stores/session";
 import { useSettingsStore } from "@/stores/settings";
 import { BossRestStrip } from "./BossRestStrip";
 import { CountInput } from "./CountInput";
 import { ExerciseInstructionsModal } from "./ExerciseInstructions";
+import { FocusToggle } from "./FocusToggle";
+import { PlateCalculatorSheet } from "./PlateCalculatorSheet";
 import { SessionSwapSheet } from "./SessionSwapSheet";
 import { TimerBar } from "./TimerBar";
+import { WarmupCalculatorSheet } from "./WarmupCalculatorSheet";
 
 // One campfire per avatar archetype (scripts/generate-rest.py); a rest draws one at random.
 const REST_ART = [
@@ -58,6 +63,10 @@ export function RestView() {
   const currentExerciseIndex = useSessionStore((s) => s.currentExerciseIndex);
   const currentRoundIndex = useSessionStore((s) => s.currentRoundIndex);
   const skipRest = useSessionStore((s) => s.skipRest);
+  const startIntervalMode = useSessionStore((s) => s.startIntervalMode);
+  const intervalMode = useSessionStore((s) => s.intervalMode);
+  const startSuperset = useSessionStore((s) => s.startSuperset);
+  const superset = useSessionStore((s) => s.superset);
   const addRestTime = useSessionStore((s) => s.addRestTime);
   const results = useSessionStore((s) => s.results);
   const lastSetSkipped = useSessionStore((s) => s.lastSetSkipped);
@@ -65,7 +74,13 @@ export function RestView() {
   const pauseSession = useSessionStore((s) => s.pauseSession);
   const resumeSession = useSessionStore((s) => s.resumeSession);
   const swapCurrentExercise = useSessionStore((s) => s.swapCurrentExercise);
-  const { remainingSeconds, progress } = useSessionTimer();
+  const { remainingSeconds, elapsedSeconds, progress } = useSessionTimer();
+  // The block's round and phase, read off the same elapsed seconds the clock shows:
+  // nothing here ticks on its own. A superset block reads off the same clock through its
+  // own state, which also says which side of the pair the slice belongs to.
+  const supersetState = superset ? supersetStateAt(superset, elapsedSeconds) : null;
+  const interval =
+    supersetState ?? (intervalMode ? intervalStateAt(intervalMode, elapsedSeconds) : null);
   // The rest behind the last set: the index points past the last movement, and nothing starts
   // when the clock runs out, only the summary. Also what a snapshot restored against a quest
   // edited shorter looks like, and ending there is right too.
@@ -73,12 +88,16 @@ export function RestView() {
   // Declared above the auto-advance effect below on purpose: on the render where the rest hits
   // zero, this one runs first, so the "go" starts before skipRest() unmounts the screen. No "go"
   // before a summary.
-  useCountdownCues(isFinal ? null : remainingSeconds);
+  // The cues follow the slice, not the block: Tabata beeps 3-2-1 before each switch, EMOM
+  // before each minute turns over, and the block's end still sounds "go" like a rest does.
+  useCountdownCues(isFinal ? null : interval ? interval.phaseRemainingSeconds : remainingSeconds);
   const cue = useChorusStore((s) => s.cue);
   // During a rest this is the movement *about to start* — `completeExercise` advances the index
   // before handing over — which is exactly the one the "up next" card names.
   const instruction = useSessionInstructions();
   const [showHowTo, setShowHowTo] = useState(false);
+  const [showPlates, setShowPlates] = useState(false);
+  const [showWarmup, setShowWarmup] = useState(false);
   const [swapOpen, setSwapOpen] = useState(false);
   // Drawn once per rest: this view is mounted and unmounted by `displayStatus`, so the mount is
   // the rest, and the pick must not re-roll on every timer tick's render.
@@ -135,6 +154,43 @@ export function RestView() {
   const copy = restCopy(isFinal, isRoundRest);
   const onlyBeforeAMovement = isFinal ? "none" : "flex";
 
+  // What the block says while it runs: the round and the slice left in it for EMOM and
+  // Tabata, the one instruction for AMRAP. The clock above still shows the whole block.
+  // A superset block names the movement the slice belongs to, so the hero never has to
+  // remember which half of the pair they are on.
+  let intervalLine: string | null = null;
+  if (
+    superset &&
+    supersetState &&
+    supersetState.round !== null &&
+    supersetState.totalRounds !== null
+  ) {
+    const roundText = t("session.interval_round", {
+      current: supersetState.round,
+      total: supersetState.totalRounds,
+    });
+    const side =
+      supersetState.side === "a" ? superset.a : supersetState.side === "b" ? superset.b : null;
+    intervalLine = side
+      ? `${roundText} · ${localizedName(side, language)} · ${formatTime(supersetState.phaseRemainingSeconds)}`
+      : `${roundText} · ${t("session.interval_rest")} ${formatTime(supersetState.phaseRemainingSeconds)}`;
+  } else if (interval && interval.round !== null && interval.totalRounds !== null) {
+    const roundText = t("session.interval_round", {
+      current: interval.round,
+      total: interval.totalRounds,
+    });
+    intervalLine =
+      intervalMode?.kind === "emom"
+        ? `${roundText} · ${t("session.interval_minute_left", {
+            time: formatTime(interval.phaseRemainingSeconds),
+          })}`
+        : `${roundText} · ${t(
+            interval.phase === "work" ? "session.interval_work" : "session.interval_rest",
+          )} ${formatTime(interval.phaseRemainingSeconds)}`;
+  } else if (interval) {
+    intervalLine = t("session.interval_amrap_hint");
+  }
+
   // Reading the movement stops the clock, and closing starts it again. Same pairing as the
   // running screen, and the same reason: the rest is the one moment reading was already free, so
   // a modal that let the countdown run through it took that back. See ActiveExerciseView for the
@@ -148,6 +204,32 @@ export function RestView() {
   const handleCloseHowTo = () => {
     resumeSession();
     setShowHowTo(false);
+  };
+
+  // Same pairing as the how-to: the rest is the one moment the plates are worth working
+  // out, and the clock must not run out under an open sheet and start the next movement.
+  const handleOpenPlates = () => {
+    selection();
+    pauseSession();
+    setShowPlates(true);
+  };
+
+  const handleClosePlates = () => {
+    resumeSession();
+    setShowPlates(false);
+  };
+
+  // Same pairing as the plates: the rest is the one moment the ramp is worth working
+  // out, and the clock must not run out under an open sheet and start the next movement.
+  const handleOpenWarmup = () => {
+    selection();
+    pauseSession();
+    setShowWarmup(true);
+  };
+
+  const handleCloseWarmup = () => {
+    resumeSession();
+    setShowWarmup(false);
   };
 
   // The clock must not run out under an open sheet and start the movement being replaced, so the
@@ -181,6 +263,25 @@ export function RestView() {
     addRestTime(seconds);
   };
 
+  // A mode starts from the rest it replaces: the store re-clocks the rest to the block.
+  const handleStartInterval = (kind: IntervalKind) => {
+    selection();
+    startIntervalMode({ kind });
+  };
+
+  // The pair a superset block runs on: the movement just finished and the one coming up.
+  // Only when the two can be paired; an outing or a retired row never offers the button.
+  const pair =
+    lastExercise && nextEx && canPairSuperset(lastExercise, nextEx.exercise)
+      ? makeSupersetPlan(lastExercise, nextEx.exercise)
+      : null;
+
+  const handleStartSuperset = () => {
+    if (!pair) return;
+    selection();
+    startSuperset(pair);
+  };
+
   return (
     // The root bleeds and an inner column carries the padding, the same shape the running screen
     // uses: the arena is full-bleed and starts at the screen's own top edge, so it cannot sit
@@ -204,7 +305,8 @@ export function RestView() {
       {/* The one view of the flow that had no pause: on iOS there is no hardware back, so
           mid-rest the session could not be paused at all. Same floating control as the
           running screen. */}
-      <XStack position="absolute" t={insets.top + 8} r="4" z={10}>
+      <XStack position="absolute" t={insets.top + 8} r="4" z={10} gap="2">
+        <FocusToggle />
         <Button
           testID="session-pause"
           size="3"
@@ -299,32 +401,144 @@ export function RestView() {
                 borderColor="borderStrong"
                 style={{ maxWidth: 360 }}
               />
-              <XStack gap="3">
+              {/* Four buttons now: the row wraps on a narrow phone instead of pushing the
+                  warm-up sheet's button off the edge. The +10s/+30s pair hides while a
+                  block runs: the block's total is its preset, not a rest to stretch. */}
+              <XStack gap="3" flexWrap="wrap" justify="center">
+                {interval ? null : (
+                  <>
+                    <Button
+                      size="3"
+                      bg="surface"
+                      borderWidth={1}
+                      borderColor="borderStrong"
+                      hitSlop={8}
+                      onPress={() => handleAddRestTime(10)}
+                    >
+                      <AppText variant="label" fontWeight="700" color="text">
+                        +10s
+                      </AppText>
+                    </Button>
+                    <Button
+                      size="3"
+                      bg="surface"
+                      borderWidth={1}
+                      borderColor="borderStrong"
+                      hitSlop={8}
+                      onPress={() => handleAddRestTime(30)}
+                    >
+                      <AppText variant="label" fontWeight="700" color="text">
+                        +30s
+                      </AppText>
+                    </Button>
+                  </>
+                )}
                 <Button
+                  testID="rest-plates-open"
                   size="3"
                   bg="surface"
                   borderWidth={1}
                   borderColor="borderStrong"
                   hitSlop={8}
-                  onPress={() => handleAddRestTime(10)}
+                  onPress={handleOpenPlates}
+                  accessibilityLabel={t("session.plate_calculator_open")}
+                  accessibilityRole="button"
                 >
                   <AppText variant="label" fontWeight="700" color="text">
-                    +10s
+                    {t("session.plate_calculator_open")}
                   </AppText>
                 </Button>
                 <Button
+                  testID="rest-warmup-open"
                   size="3"
                   bg="surface"
                   borderWidth={1}
                   borderColor="borderStrong"
                   hitSlop={8}
-                  onPress={() => handleAddRestTime(30)}
+                  onPress={handleOpenWarmup}
+                  accessibilityLabel={t("session.warmup_calculator_open")}
+                  accessibilityRole="button"
                 >
                   <AppText variant="label" fontWeight="700" color="text">
-                    +30s
+                    {t("session.warmup_calculator_open")}
                   </AppText>
                 </Button>
               </XStack>
+
+              {/* The modes, under the clock: a rest can turn into a block, and a block says
+                  where in it the hero is. */}
+              {interval && intervalLine ? (
+                <AppText testID="rest-interval-state" fontSize={16} fontWeight="700" color="text">
+                  {intervalLine}
+                </AppText>
+              ) : (
+                <XStack gap="3" flexWrap="wrap" justify="center">
+                  <Button
+                    testID="rest-interval-emom"
+                    size="3"
+                    bg="surface"
+                    borderWidth={1}
+                    borderColor="borderStrong"
+                    hitSlop={8}
+                    onPress={() => handleStartInterval("emom")}
+                    accessibilityLabel={t("session.interval_emom")}
+                    accessibilityRole="button"
+                  >
+                    <AppText variant="label" fontWeight="700" color="text">
+                      {t("session.interval_emom")}
+                    </AppText>
+                  </Button>
+                  <Button
+                    testID="rest-interval-amrap"
+                    size="3"
+                    bg="surface"
+                    borderWidth={1}
+                    borderColor="borderStrong"
+                    hitSlop={8}
+                    onPress={() => handleStartInterval("amrap")}
+                    accessibilityLabel={t("session.interval_amrap")}
+                    accessibilityRole="button"
+                  >
+                    <AppText variant="label" fontWeight="700" color="text">
+                      {t("session.interval_amrap")}
+                    </AppText>
+                  </Button>
+                  <Button
+                    testID="rest-interval-tabata"
+                    size="3"
+                    bg="surface"
+                    borderWidth={1}
+                    borderColor="borderStrong"
+                    hitSlop={8}
+                    onPress={() => handleStartInterval("tabata")}
+                    accessibilityLabel={t("session.interval_tabata")}
+                    accessibilityRole="button"
+                  >
+                    <AppText variant="label" fontWeight="700" color="text">
+                      {t("session.interval_tabata")}
+                    </AppText>
+                  </Button>
+                  {/* The pair is the movement just finished and the one coming up: a rest
+                      with no last set, or a pair the rule refuses, offers no button. */}
+                  {pair ? (
+                    <Button
+                      testID="rest-interval-superset"
+                      size="3"
+                      bg="surface"
+                      borderWidth={1}
+                      borderColor="borderStrong"
+                      hitSlop={8}
+                      onPress={handleStartSuperset}
+                      accessibilityLabel={t("session.interval_superset")}
+                      accessibilityRole="button"
+                    >
+                      <AppText variant="label" fontWeight="700" color="text">
+                        {t("session.interval_superset")}
+                      </AppText>
+                    </Button>
+                  ) : null}
+                </XStack>
+              )}
             </YStack>
           )}
 
@@ -477,6 +691,15 @@ export function RestView() {
         visible={showHowTo}
         onClose={handleCloseHowTo}
       />
+
+      {/* Mounted only while open: FormSheet keeps its close button in the tree when
+          closed, and a second "common.close" beside the swap sheet's breaks the label
+          the tests close a sheet by. A calculator keeps no state worth preserving. */}
+      {showPlates ? <PlateCalculatorSheet open={showPlates} onClose={handleClosePlates} /> : null}
+
+      {/* Mounted only while open, for the same reason as the plate sheet: a calculator
+          keeps no state worth preserving. */}
+      {showWarmup ? <WarmupCalculatorSheet open={showWarmup} onClose={handleCloseWarmup} /> : null}
 
       {nextEx ? (
         <SessionSwapSheet

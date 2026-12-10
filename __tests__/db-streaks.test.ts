@@ -35,14 +35,14 @@ describe("db/streaks", () => {
     );
   });
 
-  afterAll(() => {
-    t.close();
-  });
-
   beforeEach(() => {
     pivot = new Date(2100, 0, 1);
     t.db.delete(completedQuest).run();
     t.db.delete(userPreferences).run();
+  });
+
+  afterAll(() => {
+    t.close();
   });
 
   function streaks() {
@@ -261,6 +261,85 @@ describe("db/streaks", () => {
     t.db.delete(userPreferences).where(sql`${userPreferences.key} = 'streak_dormant'`).run();
     expect(await streaks().getCachedStreak()).toBeNull();
   });
+  test("a freeze repairs a wiped flame, and the cache knows it", async () => {
+    pivot = new Date(2000, 0, 1);
+    // Two good weeks, then nothing: the flame holds fourteen days past the last session,
+    // then sleeps, then at 56 idle days it is wiped.
+    for (const daysAgo of [80, 79, 74, 73]) await addSessionOnDate(daysAgo);
+    const wiped = await streaks().calculateAndCacheStreak();
+    expect(wiped).toMatchObject({ current: 0, dormant: 0 });
+    expect(wiped.best).toBeGreaterThan(0);
+
+    // Seven idle days, fifty to forty-three days ago, repaired.
+    const day = (daysAgo: number) => {
+      const d = new Date();
+      d.setDate(d.getDate() - daysAgo);
+      return dayKey(d);
+    };
+    const applied = await streaks().applyStreakFreeze(day(50), day(43));
+    expect(applied.ok).toBe(true);
+
+    // The persisted cache was written under no freeze: it is a miss, not the wiped flame.
+    expect(await streaks().getCachedStreak()).toBeNull();
+
+    const repaired = await streaks().calculateAndCacheStreak();
+    expect(repaired.dormant).toBe(wiped.best);
+    expect(repaired.best).toBe(wiped.best);
+    expect(await streaks().getCachedStreak()).toEqual(repaired);
+
+    // And the repair is on the record.
+    expect(await streaks().getStreakFreezes()).toHaveLength(1);
+  });
+
+  test("a freeze cannot repair a flame that never lit", async () => {
+    const day = (daysAgo: number) => {
+      const d = new Date();
+      d.setDate(d.getDate() - daysAgo);
+      return dayKey(d);
+    };
+    expect(await streaks().applyStreakFreeze(day(10), day(5))).toEqual({
+      ok: false,
+      reason: "nothing-to-repair",
+    });
+    expect(await streaks().getStreakFreezes()).toHaveLength(0);
+  });
+
+  test("the repair refuses a stretch already excused, one too long, and a second inside thirty days", async () => {
+    for (const daysAgo of [40, 39]) await addSessionOnDate(daysAgo);
+    const day = (daysAgo: number) => {
+      const d = new Date();
+      d.setDate(d.getDate() - daysAgo);
+      return dayKey(d);
+    };
+    // A pause already excuses twenty to fifteen days ago.
+    t.db
+      .insert(userPreferences)
+      .values({
+        key: PAUSE_KEY,
+        value: JSON.stringify([{ from: day(20), until: day(15) }]),
+      })
+      .run();
+
+    expect(await streaks().applyStreakFreeze(day(18), day(12))).toEqual({
+      ok: false,
+      reason: "overlap",
+    });
+    expect(await streaks().applyStreakFreeze(day(30), day(22))).toEqual({
+      ok: false,
+      reason: "too-long",
+    });
+    expect(await streaks().applyStreakFreeze(day(30), day(25))).toMatchObject({
+      ok: true,
+      freeze: { from: day(30), until: day(25) },
+    });
+    // The cooldown: the next repair waits thirty days.
+    expect(await streaks().applyStreakFreeze(day(10), day(5))).toEqual({
+      ok: false,
+      reason: "too-soon",
+    });
+    expect(await streaks().getStreakFreezes()).toHaveLength(1);
+  });
+
   test("the figure a hero reads can be checked: its first day, its last lit day", async () => {
     // Sessions twice a week for 40 days, then 10 days of nothing. The count is lit days, so it
     // runs past the last session (the flame holds up to two weeks): 41 days from the first
@@ -321,8 +400,18 @@ describe("the dormant flame", () => {
 
   const day = (n: number) => new Date(2026, 0, 1 + n, 12);
   const streaks = () => require("../db/streaks") as typeof import("../db/streaks");
-  const read = (sessions: number[], now: number, pivot: Date, quota = 2) =>
-    streaks().describeFlame(sessions.map(day), quota, day(now), pivot);
+  const read = (
+    sessions: number[],
+    now: number,
+    pivot: Date,
+    quota = 2,
+    freezes: { from: string; until: string; appliedOn: string }[] = [],
+  ) => streaks().describeFlame(sessions.map(day), quota, day(now), pivot, [], freezes);
+  const freeze = (from: number, until: number, appliedOn: number) => ({
+    from: dayKey(day(from)),
+    until: dayKey(day(until)),
+    appliedOn: dayKey(day(appliedOn)),
+  });
 
   // These four sessions light the flame without a break from day 1 to day 19: 19 lit days, then out.
   const first = [0, 1, 6, 7];
@@ -386,5 +475,112 @@ describe("the dormant flame", () => {
     const sessions = [...first, 40, 46].map(day);
     expect(streaks().longestFlameSince(sessions, 2, day(0), day(46), early)).toBe(k + 1);
     expect(streaks().longestFlameSince(sessions, 2, day(0), day(46), late)).toBe(k);
+  });
+});
+
+/**
+ * The freeze: a repair for days already past, when no pause was declared in advance. It
+ * removes its days from the timeline, so the idle counter never sees them and a run that
+ * would have been wiped sleeps instead. Same harness as the dormant flame: every call names
+ * its own `now` and pivot.
+ */
+describe("the streak freeze", () => {
+  const t = createTestDb();
+  const early = new Date(2025, 11, 1);
+
+  beforeAll(() => {
+    jest.resetModules();
+    jest.doMock("../db/client", () => clientMock(t));
+  });
+  afterAll(() => t.close());
+
+  const day = (n: number) => new Date(2026, 0, 1 + n, 12);
+  const streaks = () => require("../db/streaks") as typeof import("../db/streaks");
+  const freeze = (from: number, until: number, appliedOn: number) => ({
+    from: dayKey(day(from)),
+    until: dayKey(day(until)),
+    appliedOn: dayKey(day(appliedOn)),
+  });
+  const read = (
+    sessions: number[],
+    now: number,
+    freezes: { from: string; until: string; appliedOn: string }[] = [],
+  ) => streaks().describeFlame(sessions.map(day), 2, day(now), early, [], freezes);
+
+  // These four sessions light the flame without a break from day 1 to day 19: 19 lit days, then out.
+  const first = [0, 1, 6, 7];
+  const k = 19;
+
+  test("seven frozen idle days keep a run asleep past the wipe", () => {
+    // Out since day 20: at day 75 the idle counter reaches 56 and the run is wiped.
+    expect(read(first, 75)).toMatchObject({ current: 0, dormant: 0, best: k });
+    // Seven of those idle days frozen: 49 idle days at day 75, still asleep.
+    expect(read(first, 75, [freeze(40, 47, 50)])).toMatchObject({
+      current: 0,
+      dormant: k,
+      best: k,
+    });
+  });
+
+  test("the rescue has a boundary: seven days buy seven days, no more", () => {
+    expect(read(first, 81, [freeze(40, 47, 50)])).toMatchObject({ dormant: k });
+    expect(read(first, 82, [freeze(40, 47, 50)])).toMatchObject({ current: 0, dormant: 0 });
+  });
+
+  test("a freeze never counts its own days: the relight carries on from the same count", () => {
+    const relit = [...first, 40, 46];
+    expect(read(relit, 46)).toMatchObject({ current: k + 1 });
+    expect(read(relit, 46, [freeze(20, 27, 30)])).toMatchObject({ current: k + 1 });
+  });
+
+  test("a freeze over lit days never inflates the count", () => {
+    // Seven lit days frozen are seven lit days never counted: the count can only shrink,
+    // never grow, and nothing sleeps that was lit.
+    const plain = read(first, 19);
+    const frozen = read(first, 19, [freeze(0, 7, 10)]);
+    expect(frozen.current).toBeLessThanOrEqual(plain.current);
+    expect(frozen.dormant).toBe(0);
+    expect(frozen.best).toBe(frozen.current);
+  });
+
+  test("the rule: past only, at most seven days, no overlap, one per thirty days", () => {
+    const validate = streaks().validateFreeze;
+    const now = day(50);
+    // A plain repair: seven days ending three days ago.
+    expect(validate([], [], dayKey(day(40)), dayKey(day(47)), now)).toBeNull();
+    // Eight days is one too many.
+    expect(validate([], [], dayKey(day(40)), dayKey(day(48)), now)).toBe("too-long");
+    // Ending tomorrow is not all past yet.
+    expect(validate([], [], dayKey(day(44)), dayKey(day(51)), now)).toBe("not-past");
+    // Ending today is past: the stretch covers through yesterday.
+    expect(validate([], [], dayKey(day(43)), dayKey(day(50)), now)).toBeNull();
+    // Overlapping a freeze already on the timeline.
+    expect(validate([freeze(40, 44, 10)], [], dayKey(day(42)), dayKey(day(46)), now)).toBe(
+      "overlap",
+    );
+    // Touching at the edge is not overlapping: [40, 44) and [44, 47) share no day.
+    expect(validate([freeze(40, 44, 10)], [], dayKey(day(44)), dayKey(day(47)), now)).toBeNull();
+    // Overlapping a pause is the same excuse twice.
+    expect(
+      validate(
+        [],
+        [{ from: dayKey(day(42)), until: dayKey(day(44)) }],
+        dayKey(day(40)),
+        dayKey(day(47)),
+        now,
+      ),
+    ).toBe("overlap");
+    // A freeze ten days ago is inside the thirty-day cooldown; one thirty-one days ago is not.
+    expect(validate([freeze(20, 25, 40)], [], dayKey(day(30)), dayKey(day(35)), now)).toBe(
+      "too-soon",
+    );
+    expect(validate([freeze(20, 25, 19)], [], dayKey(day(30)), dayKey(day(35)), now)).toBeNull();
+  });
+
+  test("the rule throws on a stretch that is not a stretch", () => {
+    const validate = streaks().validateFreeze;
+    expect(() => validate([], [], "2026-02-17", "2026-02-17")).toThrow();
+    expect(() => validate([], [], "2026-02-17", "2026-02-10")).toThrow();
+    expect(() => validate([], [], "not-a-day", "2026-02-17")).toThrow();
   });
 });

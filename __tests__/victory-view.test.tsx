@@ -23,6 +23,7 @@ import config from "@/tamagui.config";
  */
 
 const mockUpdateSessionFeedback = jest.fn().mockResolvedValue(undefined);
+const mockUpdateSessionRpe = jest.fn().mockResolvedValue(undefined);
 const mockUpdateSessionNotes = jest.fn().mockResolvedValue(undefined);
 const mockPush = jest.fn();
 const mockDismissTo = jest.fn();
@@ -41,6 +42,7 @@ jest.mock("@/db/journal", () => ({ getQuestStanding: (...a: unknown[]) => mockGe
 jest.mock("@/db/completed", () => ({
   getCompletedSessionById: jest.fn().mockResolvedValue({ id: 42 }),
   updateSessionFeedback: (...args: unknown[]) => mockUpdateSessionFeedback(...args),
+  updateSessionRpe: (...args: unknown[]) => mockUpdateSessionRpe(...args),
   updateSessionNotes: (...args: unknown[]) => mockUpdateSessionNotes(...args),
 }));
 // The editor's own rules are session-notebook.test; here only what the screen does with its draft.
@@ -88,7 +90,11 @@ jest.mock("@/db/preferences", () => ({
     setComebackGreetedAfter: (...args: unknown[]) => mockSetGreeted(...args),
   },
 }));
-jest.mock("@/db", () => ({ preferences: {} }));
+jest.mock("@/db", () => ({
+  preferences: {},
+  // The weekly volume card reads this; empty weeks render nothing.
+  getWeeklyVolume: jest.fn().mockResolvedValue({ thisWeek: 0, lastWeek: 0, beatsLastWeek: false }),
+}));
 jest.mock("@/i18n", () => ({ i18n: { changeLanguage: jest.fn() } }));
 jest.mock("@/src/i18n/deviceLanguage", () => ({ getDevicePreferredAppLanguage: () => "en" }));
 jest.mock("@/hooks/useHaptics", () => ({
@@ -392,6 +398,58 @@ describe("VictoryView feedback", () => {
     await fireEvent.press(view.getByLabelText("session.feedback_good"));
 
     expect(mockUpdateSessionFeedback).toHaveBeenLastCalledWith(SESSION_ID, null);
+  });
+});
+
+describe("VictoryView RPE", () => {
+  beforeEach(() => {
+    mockUpdateSessionRpe.mockClear();
+  });
+
+  it("asks how hard it was, 1 to 10, as ten numbered buttons", async () => {
+    const { view } = await mountWithPendingSave();
+    expect(view.getByText("session.rpe_title")).toBeTruthy();
+    for (let n = 1; n <= 10; n += 1) {
+      expect(view.getByTestId(`rpe-${n}`)).toBeTruthy();
+    }
+    expect(view.getAllByLabelText("session.rpe_value")).toHaveLength(10);
+  });
+
+  it("leaves the RPE buttons inactive while the save is in flight", async () => {
+    const { view, release } = await mountWithPendingSave();
+    const nine = view.getByTestId("rpe-9");
+    expect(nine).toBeDisabled();
+    await fireEvent.press(nine);
+    await release();
+
+    expect(mockUpdateSessionRpe).not.toHaveBeenCalled();
+    expect(view.getByTestId("rpe-9")).toBeEnabled();
+  });
+
+  it("persists a rating tapped after the save landed", async () => {
+    const { view, release } = await mountWithPendingSave();
+    await release();
+
+    await fireEvent.press(view.getByTestId("rpe-9"));
+
+    expect(mockUpdateSessionRpe).toHaveBeenCalledWith(SESSION_ID, 9);
+  });
+
+  it("writes nothing when the hero never picks a number", async () => {
+    const { release } = await mountWithPendingSave();
+    await release();
+
+    expect(mockUpdateSessionRpe).not.toHaveBeenCalled();
+  });
+
+  it("clears the rating when the same number is tapped twice", async () => {
+    const { view, release } = await mountWithPendingSave();
+    await release();
+
+    await fireEvent.press(view.getByTestId("rpe-6"));
+    await fireEvent.press(view.getByTestId("rpe-6"));
+
+    expect(mockUpdateSessionRpe).toHaveBeenLastCalledWith(SESSION_ID, null);
   });
 });
 

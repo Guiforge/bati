@@ -3,12 +3,17 @@ title: Session (Active Workout)
 type: screen
 route: /session
 status: active
-updated: 2026-10-11
+updated: 2026-12-08
 related: [quest-details.md, session-details.md, journal.md, ../SESSION.md]
 sources:
   [
     app/session.tsx,
     components/session/ActiveExerciseView.tsx,
+    components/session/RestView.tsx,
+    components/session/PlateCalculatorSheet.tsx,
+    components/session/WarmupCalculatorSheet.tsx,
+    src/plates.ts,
+    src/warmupSets.ts,
     components/session/ExerciseHero.tsx,
     components/session/BossArena.tsx,
     components/session/sessionArt.ts,
@@ -32,6 +37,10 @@ It guides you exercise-by-exercise, tracks your results, and ends with a clear c
 - **Exercise guidance loop**: move through the quest step-by-step.
 - **Reps or timer completion**: different exercise types, same simple flow—do it, confirm it.
 - **Rest moments**: recover between exercises/rounds when the quest includes rest.
+- **Plate calculator**: during a rest, a sheet works out what goes on the bar for a target load (kg or lb, standard plates, closest load the plates can make). Type the reps as well and it estimates the one-rep max (Epley, `src/oneRepMax.ts`): a single rep is the max itself. Calculator only: Bati records reps and seconds, never a load, so nothing it shows is saved, and there is no progression graph of the max over past sessions to draw, because a series would need a load per session.
+- **Warm-up calculator**: beside the plates, a sheet ramps to the working weight at 40% x 8, 60% x 5, 80% x 3, each share rounded to the nearest load the plates can make. Calculator only, like the plates.
+- **Interval modes**: a rest can turn into a block — EMOM (5 rounds of a minute), AMRAP (5 minutes, rounds counted by the hero), Tabata (8 rounds of 20 s work and 10 s rest) — by re-clocking the rest to the block's total (`src/intervalTimer.ts`, `startIntervalMode` in `stores/session.ts`). The block ending is what starts the next movement; the +10s/+30s buttons hide while one runs, and the cues follow the slice (3-2-1 before each switch) rather than the block. An interval is a rest-screen choice, not session state: it is not saved, and a resumed session comes back as a plain rest.
+- **Focus mode**: the eye beside the pause button strips the running and rest screens to the timer, the current set and the next exercise (`components/session/FocusView.tsx`, `focusMode` in `stores/session.ts`). Done still finishes the set — a hold at the clock, a counted set at its target — and skipping and pausing still work, so the mode never traps the hero in it. Like the interval mode it is a view choice, not session state: a resumed session comes back with the whole screen, and a new session starts unfocused.
 - **Pause**: take a break without losing the session.
 - **Finish + rewards**: after completion, you earn XP and loot and the session is saved.
 
@@ -76,7 +85,11 @@ you (from empty when you crossed a level; instant under reduced motion). "Discar
 button with a red edge. A session under two minutes is held: the "That was a short one" block
 (Keep it, Discard) takes the level card's slot above the fold and the whole stat row and the level
 card are hidden until you keep it. The chart of past sessions fits its card, centres each date under
-its bar and carries an easy / medium / hard legend. The pause dialog's title is "Session paused" in
+its bar and carries an easy / medium / hard legend. Beside the chart, the weekly volume card
+(`WeeklyVolumeCard`, `getWeeklyVolume` in `db/completed.ts`) shows this week's work against last
+week's, in rep-equivalents (a hold counts 3 s as 1 rep), with a line when this week beats last
+week; it shows nothing when neither week has work, and never counts a session written down by
+hand. The pause dialog's title is "Session paused" in
 the title font and its actions are sentence case, "Quit quest" an outline with the red edge. Under the level bar come the feeling buttons ("Comment c'était ?", before Tonight, which arrives with the save and has no reserved height), then **Tonight** (`TonightList`, "Ce soir"): what this session
 changed, as lines (small feasts, three shown then "et N autres" opens the rest), cards (medium: second animal, stage, the rare coat (`coat`), tier, boss, oath, new rung,
 achievement) and, when the village grew, a "View your village" link (`handleViewVillage`, 44 dp

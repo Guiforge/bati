@@ -1,4 +1,4 @@
-import { differenceInCalendarDays } from "date-fns";
+import { differenceInCalendarDays, startOfWeek, subWeeks } from "date-fns";
 import { and, asc, count, countDistinct, desc, eq, gt, gte, lt, ne, sql, sum } from "drizzle-orm";
 import type { SQLiteColumn } from "drizzle-orm/sqlite-core";
 import { TRIVIAL_SESSION_SECONDS } from "@/constants/sessionFloor";
@@ -113,6 +113,8 @@ export type CompletedSessionInput = {
   xpEarned?: number;
   notes?: string;
   feedback?: FeedbackCode | null;
+  /** The session's effort, 1-10 (`0092`), when the hero rated it at save time. */
+  rpe?: number | null;
   performedAt?: Date;
   /** The quest's round count, so a final round skipped whole is seen as one (`ladderNeutralSets`). */
   rounds?: number;
@@ -151,6 +153,8 @@ export type CompletedSession = {
   xpEarned: number;
   notes: string;
   feedback: FeedbackCode | null;
+  /** The session's effort, 1-10 (`0092`). Null when the hero never rated it. */
+  rpe: number | null;
   performedAt: Date;
   /**
    * The three an outing is made of, on the same row as everything above and left out of this
@@ -302,6 +306,7 @@ export async function createCompletedSession(input: CompletedSessionInput): Prom
         xpEarned: Math.max(0, Math.round(input.xpEarned ?? 0)),
         notes: input.notes ?? "",
         feedback: input.feedback ?? null,
+        rpe: input.rpe,
         performedAt,
         uuid: input.uuid ?? uuidv7(performedAt.getTime()),
         leaguesM: input.leaguesM ?? null,
@@ -468,6 +473,21 @@ export async function updateSessionFeedback(
   await db
     .update(completedQuest)
     .set({ feedback, feedbackEditedAt: nextEditStamp(completedQuest.feedbackEditedAt) })
+    .where(eq(completedQuest.id, sessionId));
+}
+
+/**
+ * Write or clear the session's RPE (`0092`), 1-10. Anything outside that is not a rating:
+ * the writer refuses it rather than storing a number the rule (`rpeStep`) would read as one.
+ * Tapped after the save like the feeling above, on its own stamp for the same reason.
+ */
+export async function updateSessionRpe(sessionId: number, rpe: number | null): Promise<void> {
+  if (rpe !== null && (!Number.isInteger(rpe) || rpe < 1 || rpe > 10)) {
+    throw new Error("RPE must be 1-10");
+  }
+  await db
+    .update(completedQuest)
+    .set({ rpe, rpeEditedAt: nextEditStamp(completedQuest.rpeEditedAt) })
     .where(eq(completedQuest.id, sessionId));
 }
 
@@ -701,6 +721,7 @@ export async function listCompletedSessions(
       xpEarned: completedQuest.xpEarned,
       notes: completedQuest.notes,
       feedback: completedQuest.feedback,
+      rpe: completedQuest.rpe,
       performedAt: completedQuest.performedAt,
       hasNewRecords: completedQuest.hasNewRecords,
       recordsJson: completedQuest.recordsJson,
@@ -726,6 +747,7 @@ export async function listCompletedSessions(
     xpEarned: r.xpEarned,
     notes: r.notes,
     feedback: (r.feedback as FeedbackCode | null) ?? null,
+    rpe: r.rpe ?? null,
     performedAt: r.performedAt,
     hasNewRecords: r.hasNewRecords === 1,
     records: parseRecords(r.recordsJson),
@@ -776,6 +798,21 @@ export async function workoutsBeforeToday(): Promise<number> {
     .from(completedQuest)
     .where(and(isWorkout(), lt(completedQuest.performedAt, startOfLocalDay())));
   return Number(row?.n ?? 0);
+}
+
+/**
+ * The hero's first workout, or null when they have not banked one. Outings do not count, and
+ * neither does a session written down by hand: the deload weeks count from real training.
+ * `db/deload.ts` counts the weeks from this date.
+ */
+export async function getFirstWorkoutAt(): Promise<Date | null> {
+  const [row] = await db
+    .select({ at: sql<number | null>`MIN(${completedQuest.performedAt})` })
+    .from(completedQuest)
+    .where(isWorkout());
+  // `performedAt` is stored in seconds, and a raw read does not go through the column's
+  // mapper (`getExerciseHistory` says so too): the MIN is seconds, not milliseconds.
+  return row?.at == null ? null : new Date(row.at * 1000);
 }
 
 /**
@@ -1149,6 +1186,7 @@ export async function getCompletedSessionById(id: number): Promise<CompletedSess
       xpEarned: completedQuest.xpEarned,
       sessionNotes: completedQuest.notes,
       sessionFeedback: completedQuest.feedback,
+      sessionRpe: completedQuest.rpe,
       sessionPerformedAt: completedQuest.performedAt,
       leaguesM: completedQuest.leaguesM,
       movingSeconds: completedQuest.movingSeconds,
@@ -1174,6 +1212,7 @@ export async function getCompletedSessionById(id: number): Promise<CompletedSess
     xpEarned: head.xpEarned,
     notes: head.sessionNotes,
     feedback: (head.sessionFeedback as FeedbackCode | null) ?? null,
+    rpe: head.sessionRpe,
     performedAt: head.sessionPerformedAt,
     leaguesM: head.leaguesM,
     movingSeconds: head.movingSeconds,
@@ -1368,6 +1407,59 @@ export async function getRecentSessionHistory(limit = 30): Promise<SessionSummar
     performedAt: r.performedAt,
     feedback: r.feedback,
   }));
+}
+
+export type WeeklyVolume = {
+  /** Work in the calendar week `now` sits in, in rep-equivalents: reps as logged, holds at three seconds a rep. */
+  thisWeek: number;
+  /** Work in the calendar week before it. */
+  lastWeek: number;
+  /**
+   * True when this week is ahead of last week, and last week was not empty: a first week
+   * with no last week to beat is not a record, it is a beginning.
+   */
+  beatsLastWeek: boolean;
+};
+
+/**
+ * The week's work, against the week before it, from the sessions that count as training.
+ *
+ * The unit is the rep-equivalent (`db/workUnits.ts`): what the muscle balance, the village
+ * and the boss damage already sum. A load in kilograms is not among it: Bati records reps
+ * and seconds, never a load, so tonnage would be invented. The week is the hero's own
+ * calendar week (`getWeekStart`): Sunday in English, Monday elsewhere. Only training counts
+ * (`isWorkout`): a walk is showing up, not work, and a session written down by hand is
+ * neither measured nor work.
+ */
+export async function getWeeklyVolume(
+  now: Date = new Date(),
+  weekStartsOn: 0 | 1 = 1,
+): Promise<WeeklyVolume> {
+  const thisWeekStart = startOfWeek(now, { weekStartsOn });
+  const lastWeekStart = subWeeks(thisWeekStart, 1);
+  const [thisWeek, lastWeek] = await Promise.all([
+    sumVolumeBetween(thisWeekStart),
+    sumVolumeBetween(lastWeekStart, thisWeekStart),
+  ]);
+  return {
+    thisWeek,
+    lastWeek,
+    beatsLastWeek: lastWeek > 0 && thisWeek > lastWeek,
+  };
+}
+
+/** Rep-equivalents logged by training sessions in `[since, until)`, or from `since` with no end. */
+async function sumVolumeBetween(since: Date, until?: Date): Promise<number> {
+  const volume = sql<number>`coalesce(sum(${repEquivalentSql(completedExercises.resultValue, completedExercises.resultType, exercises.style, completedExercises.sides)}), 0)`;
+  const conditions = [isWorkout(), gte(completedQuest.performedAt, since)];
+  if (until !== undefined) conditions.push(lt(completedQuest.performedAt, until));
+  const [row] = await db
+    .select({ volume })
+    .from(completedQuest)
+    .innerJoin(completedExercises, eq(completedExercises.sessionId, completedQuest.id))
+    .innerJoin(exercises, eq(exercises.id, completedExercises.exerciseId))
+    .where(and(...conditions));
+  return Number(row?.volume ?? 0);
 }
 
 export type ContributingSession = {

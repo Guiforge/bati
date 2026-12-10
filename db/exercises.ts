@@ -4,7 +4,7 @@ import { workoutsBeforeToday } from "./completed";
 import { writeContentTombstone } from "./contentTombstone";
 import { canDo, isEquipmentCode } from "./equipment";
 import { isMuscleCode } from "./muscles";
-import { getAllPreferences, preferences, startsGently } from "./preferences";
+import { getAllPreferences, isPainfulEntry, preferences, startsGently } from "./preferences";
 import { ladderPosition, PROGRESSION_SESSIONS_REQUIRED, setMetSql, streakOf } from "./progress";
 import {
   ADMIN_CREATOR,
@@ -532,6 +532,33 @@ export function successorsOf(
   return next ? { next, alsoNext: also.map(stripPrerequisite) } : null;
 }
 
+/**
+ * The successors of a fork a suggestion may name: a painful movement is never the thing a
+ * card points at. The first non-painful successor leads, the rest follow in table order;
+ * null when every branch hurts, so the caller stays silent rather than naming one anyway.
+ * The fork itself is untouched: whether the hero stands above it is read off the whole
+ * fork, only the naming skips the painful rung.
+ */
+export function suggestableSuccessors(
+  fork: { next: LadderRow; alsoNext: MovementRef[] },
+  painful: ReadonlySet<number>,
+): { next: MovementRef; alsoNext: MovementRef[] } | null {
+  const shown = [stripPrerequisite(fork.next), ...fork.alsoNext].filter((m) => !painful.has(m.id));
+  const [next, ...alsoNext] = shown;
+  if (next === undefined) return null;
+  return { next, alsoNext };
+}
+
+/**
+ * The painful movements, by id — read here rather than through `db/setAside`, which imports
+ * `listExercises` from this module and would close a cycle. The same set the rest of the
+ * app reads as `painfulExerciseIds`.
+ */
+async function painfulIds(): Promise<Set<number>> {
+  const list = await preferences.getSetAsideExercises();
+  return new Set(list.filter(isPainfulEntry).map((e) => e.id));
+}
+
 async function buildStep(
   from: LadderRow,
   fork: { next: LadderRow; alsoNext: MovementRef[] },
@@ -569,9 +596,16 @@ export async function getNextProgression(exerciseId: number): Promise<NextProgre
 
   // A running light week freezes the standing, as in `getChainTo`: the card must not promise a
   // variant the quest does not serve.
-  const before = await frozenBefore();
+  const [painful, before] = await Promise.all([painfulIds(), frozenBefore()]);
+  // A painful successor is never the suggestion: the card names the next rung the hero can
+  // actually do, and stays silent when every branch hurts. The standing above it is read off
+  // the whole fork below, painful branches included — a hero training above a painful rung
+  // still stands above it, the card only stops pointing at it.
+  const shown = suggestableSuccessors(fork, painful);
+  if (shown === null) return null;
   const step = await buildStep(from, fork, before);
-  if (step.isEarned) return step;
+  const shownStep = { ...step, next: shown.next, alsoNext: shown.alsoNext };
+  if (step.isEarned) return shownStep;
 
   // The hero already stands on `next` or above it: the Wall Sit screen told a hero who trains Squat
   // that Squat still needed three more Wall Sit sessions, while the Squat screen said "You are
@@ -590,7 +624,9 @@ export async function getNextProgression(exerciseId: number): Promise<NextProgre
     everEarnedMovements(before),
   ]);
   const standsAbove = above.some((id) => everEarned.has(id) || flags.get(id)?.some(Boolean));
-  return standsAbove ? { ...step, metTarget: PROGRESSION_SESSIONS_REQUIRED, isEarned: true } : step;
+  return standsAbove
+    ? { ...shownStep, metTarget: PROGRESSION_SESSIONS_REQUIRED, isEarned: true }
+    : shownStep;
 }
 
 /** A rung on the chain leading to a movement, and whether the hero has mastered it *lately*. */
@@ -880,12 +916,13 @@ export async function checkForNewRungs(sessionId: number): Promise<VariationStep
   // The rung is frozen for the week (`currentRungFor`): announcing it now would promise a variant
   // the next quest does not serve.
   if ((await lightWeekFreeze()) != null) return [];
-  const [rows, sessionRows] = await Promise.all([
+  const [rows, sessionRows, painful] = await Promise.all([
     fetchLadderRows(),
     db
       .selectDistinct({ exerciseId: schema.completedExercises.exerciseId })
       .from(schema.completedExercises)
       .where(eq(schema.completedExercises.sessionId, sessionId)),
+    painfulIds(),
   ]);
 
   const byId = new Map(rows.map((r) => [r.id, r]));
@@ -895,6 +932,10 @@ export async function checkForNewRungs(sessionId: number): Promise<VariationStep
     const from = byId.get(exerciseId);
     const fork = successorsOf(rows, exerciseId);
     if (!from || !fork) continue;
+    // A painful rung is no victory to announce: the next one the hero can actually do
+    // takes its place, and a fork that hurts all the way through stays silent.
+    const shown = suggestableSuccessors(fork, painful);
+    if (shown === null) continue;
 
     // One row deeper than the threshold: the extra row is what the streak looked like *before*
     // tonight's set joined it.
@@ -906,8 +947,8 @@ export async function checkForNewRungs(sessionId: number): Promise<VariationStep
     if (met(0) && !met(1)) {
       unlocked.push({
         from: stripPrerequisite(from),
-        next: stripPrerequisite(fork.next),
-        alsoNext: fork.alsoNext,
+        next: shown.next,
+        alsoNext: shown.alsoNext,
         metTarget: PROGRESSION_SESSIONS_REQUIRED,
         required: PROGRESSION_SESSIONS_REQUIRED,
         isEarned: true,

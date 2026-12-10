@@ -8,6 +8,7 @@ import { AppButton } from "@/components/common/AppButton";
 import { Card } from "@/components/common/Card";
 import { Paragraph } from "@/components/common/Paragraph";
 import { ScreenBackButton } from "@/components/common/ScreenBackButton";
+import { Tag } from "@/components/common/Tag";
 import { ExerciseRow } from "@/components/exercises/ExerciseRow";
 import { EyeOff } from "@/components/icons";
 import { shortDate } from "@/components/journal/journalFormat";
@@ -33,9 +34,9 @@ export default function SetAsideScreen() {
   const router = useRouter();
   const language = useSettingsStore((s) => s.language);
   const { putBack } = useSetAside();
-  const [rows, setRows] = useState<{ exercise: Exercise; at: number; until?: number }[] | null>(
-    null,
-  );
+  const [rows, setRows] = useState<
+    { exercise: Exercise; at: number; until?: number; reason?: "zone" | "pain" }[] | null
+  >(null);
 
   // Whether a seeded jump is still being served: what the one group action below is for.
   const [jumpsLeft, setJumpsLeft] = useState(false);
@@ -55,10 +56,10 @@ export default function SetAsideScreen() {
             catalogue.some((e) => e.impact && e.creator === ADMIN_CREATOR && !aside.has(e.id)),
           );
           setRows(
-            list.flatMap(({ id, at, until }) => {
+            list.flatMap(({ id, at, until, reason }) => {
               const exercise = byId.get(id);
               // An exercise deleted since it was set aside has nothing left to put back.
-              return exercise ? [{ exercise, at, until }] : [];
+              return exercise ? [{ exercise, at, until, reason }] : [];
             }),
           );
         })
@@ -144,7 +145,7 @@ export default function SetAsideScreen() {
           </Card>
         ) : (
           <>
-            {rows.map(({ exercise, at, until }) => (
+            {rows.map(({ exercise, at, until, reason }) => (
               <ExerciseRow
                 key={exercise.id}
                 exercise={exercise}
@@ -152,11 +153,16 @@ export default function SetAsideScreen() {
                 thumb={getExerciseThumb(exercise.imagePath)}
                 accessibilityLabel={localizedName(exercise, language)}
                 caption={
-                  <Text fontSize={12} color="textSecondary" numberOfLines={1}>
-                    {until === undefined
-                      ? t("setAside.since", { date: shortDate(language, new Date(at)) })
-                      : t("setAside.until", { date: shortDate(language, new Date(until)) })}
-                  </Text>
+                  <YStack gap="1" items="flex-start">
+                    <Text fontSize={12} color="textSecondary" numberOfLines={1}>
+                      {until === undefined
+                        ? t("setAside.since", { date: shortDate(language, new Date(at)) })
+                        : t("setAside.until", { date: shortDate(language, new Date(until)) })}
+                    </Text>
+                    {/* Why it is here: a painful movement is not a skipped one, and the list
+                        is where the hero reads that back. */}
+                    {reason === "pain" ? <Tag label={t("pain.tag")} /> : null}
+                  </YStack>
                 }
                 onPress={() => router.push(`/exercises/${exercise.id}` as never)}
                 trailing={

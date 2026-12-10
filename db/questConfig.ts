@@ -19,6 +19,7 @@ import {
   isUserQuest,
   listQuestTemplates,
   movementRef,
+  prescribedSpread,
   progressiveSlot,
   type Quest,
   type QuestExercise,
@@ -443,9 +444,31 @@ export async function loadSwapJournal(
 function ownTarget(
   base: QuestExercise["target"],
   value: number | undefined,
+  /**
+   * What the app prescribed before the target was cut — the deload's pre-cut number for
+   * the movement standing in the slot. The hero's number replaces the target, not the
+   * anchor: without it an override set during a deload week would lock the light number
+   * in as the next session's anchor.
+   */
+  prescribed?: number,
 ): Pick<QuestExercise, "target" | "prescribed"> {
-  if (value === undefined || value === base.value) return { target: base };
-  return { target: { ...base, value }, prescribed: base.value };
+  if (value === undefined || value === base.value) {
+    return { target: base, ...prescribedSpread(prescribed) };
+  }
+  return { target: { ...base, value }, prescribed: prescribed ?? base.value };
+}
+
+/**
+ * The anchor for the movement standing in the slot: what the app prescribed before the
+ * target was cut. The served slot's own deload number when nothing was swapped, the
+ * substitute's when something was — the replaced movement's number must not ride along.
+ */
+function slotAnchor(
+  qex: QuestExercise,
+  substitute: Exercise | undefined,
+  swapped: { preDeload?: number } | undefined,
+): number | undefined {
+  return substitute === undefined ? qex.prescribed : swapped?.preDeload;
 }
 
 /**
@@ -552,7 +575,7 @@ export function applyConfigToSlots(
 
     if (substitute === undefined && value === undefined) return qex;
 
-    const own = ownTarget(base, value);
+    const own = ownTarget(base, value, slotAnchor(qex, substitute, swapped));
     // The swap's own "why", or the slot's when nothing was swapped; the hero's number has none.
     const why = substitute === undefined ? qex.targetWhy : swapped?.why;
     return {

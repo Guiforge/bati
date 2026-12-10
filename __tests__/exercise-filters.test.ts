@@ -5,6 +5,8 @@ import {
   NO_EXERCISE_FILTERS,
   rankSwapCandidates,
   type SwapCandidate,
+  strictFirst,
+  strictSubstitutes,
 } from "@/constants/exerciseFilters";
 import type { Exercise } from "@/db/exercises";
 
@@ -205,6 +207,51 @@ describe("filterExercises", () => {
     );
     expect(ids(out)).toEqual([2]);
   });
+
+  // Muscle and equipment filtering already existed; difficulty and impact did not, so a hero
+  // could not ask for "an easy movement" or "nothing that jumps". Both are facets of the table
+  // already in the row (`difficulty`, `impact`), so nothing new is stored.
+  it("narrows by difficulty, any of the chosen ones", () => {
+    const easy = makeExercise({ id: 20, difficulty: "easy" });
+    const hard = makeExercise({ id: 21, difficulty: "hard" });
+    const all = [easy, tableRow, hard];
+    const run = (difficulties: ExerciseFilters["difficulties"]) =>
+      filterExercises(all, { ...NO_EXERCISE_FILTERS, difficulties }, "en", new Map()).map(
+        (e) => e.id,
+      );
+    expect(run(new Set(["easy"]))).toEqual([20]);
+    expect(run(new Set(["easy", "hard"]))).toEqual([20, 21]);
+    expect(run(new Set(["medium"]))).toEqual([1]);
+  });
+
+  it("intersects difficulty with muscle", () => {
+    const out = filterExercises(
+      ALL,
+      withFilters({ difficulties: new Set(["medium"]), muscles: new Set(["chest"]) }),
+      "en",
+      LEADS_TO,
+    );
+    expect(ids(out)).toEqual([4]);
+  });
+
+  it("keeps only low-impact movements when lowImpactOnly is on", () => {
+    const jump = makeExercise({ id: 5, enName: "Jump", difficulty: "hard", impact: true });
+    const soft = makeExercise({ id: 6, enName: "Soft", difficulty: "hard", impact: false });
+    const out = filterExercises(
+      [...ALL, jump, soft],
+      withFilters({ lowImpactOnly: true }),
+      "en",
+      LEADS_TO,
+    );
+    expect(ids(out)).toEqual([1, 2, 3, 4, 6]);
+  });
+
+  it("treats a movement that never declared impact as low impact", () => {
+    // Hero rows from before `0070` carry no impact value; every movement then was low impact.
+    const undeclared = makeExercise({ id: 7, enName: "Old", impact: undefined });
+    const out = filterExercises([undeclared], withFilters({ lowImpactOnly: true }), "en", LEADS_TO);
+    expect(ids(out)).toEqual([7]);
+  });
 });
 
 describe("rankSwapCandidates", () => {
@@ -315,6 +362,122 @@ describe("rankSwapCandidates", () => {
 
     const out = rankSwapCandidates([a, b], a, null);
     expect(out.map((c) => c.exercise.id)).toEqual([21]);
+  });
+});
+
+describe("strictSubstitutes", () => {
+  // Around Push-ups (push_horizontal, chest, medium, no equipment): one of each way to fail
+  // the strict rule, and two that pass it.
+  const diamond = makeExercise({
+    id: 5,
+    enName: "Diamond Push-Up",
+    muscles: ["chest", "arms"],
+    difficulty: "hard",
+    pattern: "push_horizontal",
+  });
+  const kneePushUp = makeExercise({
+    id: 6,
+    enName: "Knee Push-Up",
+    muscles: ["chest"],
+    difficulty: "easy",
+    pattern: "push_horizontal",
+  });
+  const widePushUp = makeExercise({
+    id: 12,
+    enName: "Wide Push-Up",
+    muscles: ["chest"],
+    difficulty: "medium",
+    pattern: "push_horizontal",
+  });
+  const pike = makeExercise({
+    id: 7,
+    enName: "Pike Push-Up",
+    muscles: ["shoulder"],
+    pattern: "push_horizontal",
+  });
+  const barDip = makeExercise({
+    id: 8,
+    enName: "Bar Dip",
+    muscles: ["chest"],
+    equipment: "dip_bar",
+    pattern: "push_horizontal",
+  });
+  const walk = makeExercise({
+    id: 9,
+    enName: "Warden's Walk",
+    muscles: ["chest"],
+    style: "expedition",
+    pattern: "push_horizontal",
+  });
+  const oldDip = makeExercise({
+    id: 10,
+    enName: "Old Dip",
+    muscles: ["chest"],
+    pattern: "push_horizontal",
+    retiredAt: new Date(),
+  });
+  const pool = [pushUp, diamond, kneePushUp, widePushUp, pike, barDip, walk, oldDip];
+
+  it("keeps same pattern, same muscle, no equipment, difficulty within one step", () => {
+    expect(strictSubstitutes(pool, pushUp).map((e) => e.enName)).toEqual([
+      "Wide Push-Up",
+      "Diamond Push-Up",
+      "Knee Push-Up",
+    ]);
+  });
+
+  it("excludes a different muscle, kit, an outing, and a retired row", () => {
+    const names = strictSubstitutes(pool, pushUp).map((e) => e.enName);
+    expect(names).not.toContain("Pike Push-Up");
+    expect(names).not.toContain("Bar Dip");
+    expect(names).not.toContain("Warden's Walk");
+    expect(names).not.toContain("Old Dip");
+  });
+
+  it("never offers the movement it is replacing", () => {
+    expect(strictSubstitutes(pool, pushUp).some((e) => e.id === pushUp.id)).toBe(false);
+  });
+
+  it("orders same difficulty first, then one step either way", () => {
+    // Wide is medium like Push-ups; Diamond and Knee are one step off, in id order.
+    expect(strictSubstitutes(pool, pushUp).map((e) => e.id)).toEqual([12, 5, 6]);
+  });
+
+  it("two difficulty steps is too far", () => {
+    const wallPushUp = makeExercise({
+      id: 13,
+      enName: "Wall Push-Up",
+      muscles: ["chest"],
+      difficulty: "easy",
+      pattern: "push_horizontal",
+    });
+    expect(strictSubstitutes([wallPushUp, diamond], wallPushUp)).toEqual([]);
+  });
+
+  it("a movement with no pattern has no strict substitute", () => {
+    const unclassified = makeExercise({ id: 14, enName: "Nap", muscles: ["chest"] });
+    expect(strictSubstitutes(pool, unclassified)).toEqual([]);
+  });
+});
+
+describe("strictFirst", () => {
+  it("leads with the strict substitutes and keeps the rest in order", () => {
+    const ranked: SwapCandidate[] = [
+      { exercise: tableRow, reason: "easier" },
+      { exercise: invertedRow, reason: "harder" },
+      { exercise: pushUp, reason: null },
+    ];
+    expect(strictFirst(ranked, [pushUp]).map((c) => c.exercise.id)).toEqual([
+      pushUp.id,
+      tableRow.id,
+      invertedRow.id,
+    ]);
+    // A strict exercise the ranking never offered is not invented into the list.
+    expect(strictFirst(ranked, [pullUp]).map((c) => c.exercise.id)).toEqual([
+      tableRow.id,
+      invertedRow.id,
+      pushUp.id,
+    ]);
   });
 });
 

@@ -44,6 +44,14 @@ export const DEFAULT_TARGET_VALUE: Record<QuestTargetType, number> = { reps: 10,
 /** What a rep target may be. Seconds have their own ceiling below. */
 export const TARGET_RANGE = { min: 1, max: 999 };
 
+/**
+ * One step of the progression: one rep, five seconds for a hold (`db/progress.ts` moves the
+ * target by this, `db/deload.ts` rounds its 40% cut to it). Here rather than in `progress`,
+ * because `deload` needs it and `progress` needs `deload`: the two would close a loop, and
+ * this file is the one that imports nothing that could close one.
+ */
+export const TARGET_STEP = { reps: 1, time: 5 } as const;
+
 export const ROUNDS_RANGE = { min: 1, max: 10 };
 export const REST_RANGE = { min: 0, max: 300 };
 

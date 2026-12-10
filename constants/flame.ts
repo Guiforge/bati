@@ -23,3 +23,64 @@ export const FLAME_DORMANT_DAYS = 56;
  * back into breaks.
  */
 export const FLAME_PIVOT = new Date(2026, 9, 21);
+
+/**
+ * The freeze: a repair for a stretch of days already past, when a hero could not declare a
+ * pause in advance (ill, injured, life in the way). A pause is prospective and removes days
+ * from the timeline before they happen; a freeze is retroactive and removes days that already
+ * happened, so the idle counter in `db/streaks.ts` never sees them and a run that would have
+ * been wiped at `FLAME_DORMANT_DAYS` sleeps instead. The flame reads freezes exactly the way
+ * it reads pauses: a frozen day is not on the timeline at all, so a session logged on one
+ * lands on the day before it, and the days either side touch.
+ *
+ * The limits are the whole rule: at most seven days per freeze, only days already past, no
+ * overlap with another freeze or a pause, and one freeze per thirty days. A freeze cannot
+ * repair a run that was never lit, and it cannot make a lit day out of a frozen one: the
+ * frozen days are never counted, only skipped.
+ *
+ * Like a pause, a freeze lives on this device only, and is not in `MERGED_PREFERENCES`: two
+ * devices keep two repairs, and the flame differs between them until that is merged.
+ */
+
+/** The preference holding every freeze, oldest first. Never trimmed: the flame needs the past. */
+export const STREAK_FREEZE_KEY = "streak_freezes";
+
+/** The longest stretch one freeze repairs, in days. */
+export const FREEZE_MAX_DAYS = 7;
+
+/** Days between one freeze and the next, counted from the day the last one was applied. */
+export const FREEZE_COOLDOWN_DAYS = 30;
+
+/** Local days `yyyy-MM-dd`. The freeze covers `from` up to, not including, `until`. */
+export type FreezePeriod = {
+  from: string;
+  until: string;
+  /** The day the hero applied it, for the cooldown. */
+  appliedOn: string;
+};
+
+const DAY = /^\d{4}-\d{2}-\d{2}$/;
+
+function isFreezePeriod(value: unknown): value is FreezePeriod {
+  if (typeof value !== "object" || value === null) return false;
+  const { from, until, appliedOn } = value as Record<string, unknown>;
+  return (
+    typeof from === "string" &&
+    typeof until === "string" &&
+    typeof appliedOn === "string" &&
+    DAY.test(from) &&
+    DAY.test(until) &&
+    DAY.test(appliedOn)
+  );
+}
+
+/** A missing or corrupt value is no freeze. */
+export function parseFreezePeriods(raw: string | null | undefined): FreezePeriod[] {
+  if (!raw) return [];
+  try {
+    const parsed: unknown = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed.filter(isFreezePeriod) : [];
+  } catch {
+    return [];
+  }
+}

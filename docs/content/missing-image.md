@@ -2,7 +2,7 @@
 title: Missing Images — inventory
 type: content
 status: active
-updated: 2026-10-15
+updated: 2026-12-08
 related: [missing-covers.md, ../planning/roadmap.md]
 sources: [constants/assetMap.ts, drizzle, assets/images, db/muscles.ts, db/schema.ts, db/village.ts, components/village/VillageScene.tsx, components/session/BossPhaseImage.tsx, components/session/BossHpBar.tsx]
 ---
@@ -36,6 +36,12 @@ sources: [constants/assetMap.ts, drizzle, assets/images, db/muscles.ts, db/schem
   arch and the lifted legs, and kept the near arm straight until a8. a8_c2 shipped untouched: a
   hero of about 45, salt-and-pepper, which varies the cast. Its background, (21, 25, 37), sits in
   the darker half of the catalogue, which itself runs from near black to (57, 61, 69).
+- **§12 OPEN (2026-12-08)**: the primal druid batch (`0091`, issue #250) shipped 4 movements
+  and 1 adventure cover with no art. The movements render the placeholder until
+  `crab_walk`, `frog_jump`, `ape_walk` and `inchworm` are drawn and keyed in
+  `EXERCISE_ASSETS` / `EXERCISE_THUMB_ASSETS`; the adventure renders the placeholder until
+  `druid_hunt` is painted and keyed in `ADVENTURE_ASSETS`. The three quest covers reuse the
+  existing `druid_path.webp`, so they are not missing.
 - **§10 OPEN (2026-09-13)**: `table_row` still shows a straight-legged row flat under the table.
   Since `0053` (issue #94) Table Row is the *bent-knee* row, the easy rung below Inverted Row, so
   the pose now draws the harder version of the movement it names. Repaint it: knees bent, feet
@@ -762,3 +768,31 @@ Minor, not worth a re-roll alone: `downward_dog` wears shoes, `knee_pushup` cros
 leads, `muscle_up` changes character between the two phases, `handstand_pushup` has odd
 shoulders. Found by the same pass and not by the coach: `wall_handstand` shows no wall, and
 `standing_calf_raise` is cropped at the waist. `bulgarian_split_squat` still has no art (§8).
+
+## 12. OPEN — the primal druid batch has no art yet (2026-12-08)
+
+Migration `0091` (issue #250) seeds four animal movements and one adventure, and none of
+the five pictures exists yet. The rows point at the conventional paths
+(`assets/images/exercises/<slug>.webp`, `assets/images/adventures/druid_hunt.webp`), so
+the render path falls back to `assets/placeholder.webp` — `getExerciseThumb` for the
+movements, `getAdventureCover` for the adventure — until the art is generated, reviewed
+and keyed in `assetMap` (`EXERCISE_ASSETS` / `EXERCISE_THUMB_ASSETS` for the movements,
+`ADVENTURE_ASSETS` for the cover). The three quest covers are not missing: they reuse the
+existing `assets/images/quests/druid_path.webp`, the same forest path under the same
+druid theme.
+
+| Slug | What it is | Pose to draw |
+| --- | --- | --- |
+| `crab_walk` | Crab Walk, locomotion, medium | on all fours, belly up, hips lifted high, chest open, one hand and the opposite foot forward |
+| `frog_jump` | Frog Jump, squat, hard, impact | deep squat, fingertips touching the floor, about to explode up and forward |
+| `ape_walk` | Ape Walk, locomotion, hard | low crouch, hands on the floor, knees bent, chest up, shuffling forward |
+| `inchworm` | Inchworm, hinge, medium | folded forward, hands walking out toward a plank, feet planted, back flat |
+| `druid_hunt` | The Druid's Hunt, adventure cover | forest trail at dusk, no characters, environment only, like `druid_path` |
+
+**Check by looking** (see §8): a crab walk reads belly-up, not as a bear crawl seen from
+behind; a frog jump must show both feet about to leave the floor, not a squat held still;
+an ape walk is a crouch, not a squat; an inchworm is hands walking out, not a plank held.
+Generate through `scripts/generate-exercises.py` (movements) and the cover pipeline in
+`missing-covers.md` (adventure), then verify by the checklist in §8 and the wiring steps
+in "Verify before committing" above: the key must exist in `assetMap` or the row keeps
+rendering the placeholder with a perfectly good `imagePath`.

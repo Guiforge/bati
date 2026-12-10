@@ -1,10 +1,19 @@
-import { startOfDay } from "date-fns";
+import { differenceInCalendarDays, startOfDay } from "date-fns";
 import { and, desc, gte, sql } from "drizzle-orm";
-import { ETERNAL_FLAME_DAYS, FLAME_DORMANT_DAYS, FLAME_PIVOT } from "@/constants/flame";
+import {
+  ETERNAL_FLAME_DAYS,
+  FLAME_DORMANT_DAYS,
+  FLAME_PIVOT,
+  FREEZE_COOLDOWN_DAYS,
+  FREEZE_MAX_DAYS,
+  type FreezePeriod,
+  parseFreezePeriods,
+  STREAK_FREEZE_KEY,
+} from "@/constants/flame";
 import { isPausedOn, PAUSE_KEY, type PausePeriod, parsePausePeriods } from "@/constants/pause";
 import { weeklyGoal } from "@/constants/weeklyTargets";
 import { db, schema } from "./client";
-import { countsAsSession } from "./completed";
+import { countsAsSession, getFirstSession } from "./completed";
 import { dayKey } from "./dates";
 
 const { completedQuest, userPreferences } = schema;
@@ -21,6 +30,8 @@ const STREAK_WINDOW_KEY = "streak_window";
 const STREAK_DORMANT_KEY = "streak_dormant";
 /** The pauses the cached flame was walked under: a pause started today changes today's answer. */
 const STREAK_PAUSE_KEY = "streak_pause";
+/** The freezes the cached flame was walked under, same reason: a freeze applied now must show now. */
+const STREAK_FREEZE_SIG_KEY = "streak_freeze_sig";
 
 const WINDOW_DAYS = 7;
 
@@ -117,6 +128,117 @@ export async function getPausePeriods(): Promise<PausePeriod[]> {
     .where(sql`${userPreferences.key} = ${PAUSE_KEY}`)
     .limit(1);
   return parsePausePeriods(rows[0]?.value);
+}
+
+/** Every freeze the hero applied (M-04's repair: a pause for days already past). */
+export async function getStreakFreezes(): Promise<FreezePeriod[]> {
+  const rows = await db
+    .select({ value: userPreferences.value })
+    .from(userPreferences)
+    .where(sql`${userPreferences.key} = ${STREAK_FREEZE_KEY}`)
+    .limit(1);
+  return parseFreezePeriods(rows[0]?.value);
+}
+
+const DAY_KEY = /^\d{4}-\d{2}-\d{2}$/;
+
+/** A day key as a local midnight, so calendar-day maths never crosses a clock change. */
+function parseDayKey(day: string): Date {
+  const [y, m, d] = day.split("-").map(Number);
+  return new Date(y ?? 0, (m ?? 1) - 1, d ?? 1);
+}
+
+/** Why a freeze cannot be applied, in the words the screen shows for it. */
+export type FreezeRejection =
+  | "too-long"
+  | "not-past"
+  | "overlap"
+  | "too-soon"
+  | "nothing-to-repair";
+
+export type FreezeResult =
+  | { ok: true; freeze: FreezePeriod }
+  | { ok: false; reason: FreezeRejection };
+
+/**
+ * Whether `[from, until)` can be frozen, against the freezes and pauses already on the
+ * timeline. Pure: the caller owns the reads, so the rule is testable without a database.
+ *
+ * The order is the order the hero hears about: a stretch that is not all past yet is told
+ * so before its length is judged, and a stretch already excused is told so before the
+ * cooldown is counted. `from` and `until` are well-formed day keys with `from` before
+ * `until`; anything else is a caller bug, and it throws rather than inventing a reason.
+ */
+export function validateFreeze(
+  freezes: readonly FreezePeriod[],
+  pauses: readonly PausePeriod[],
+  from: string,
+  until: string,
+  now: Date = new Date(),
+): FreezeRejection | null {
+  if (!DAY_KEY.test(from) || !DAY_KEY.test(until) || from >= until) {
+    throw new Error("A freeze covers past days, from before until");
+  }
+  const today = dayKey(now);
+  if (until > today) return "not-past";
+  if (differenceInCalendarDays(parseDayKey(until), parseDayKey(from)) > FREEZE_MAX_DAYS) {
+    return "too-long";
+  }
+  const overlaps = (p: { from: string; until: string }) => from < p.until && p.from < until;
+  if (freezes.some(overlaps) || pauses.some(overlaps)) return "overlap";
+  // The list is oldest first, so the last one is the most recent: a freeze inside its
+  // thirty days waits.
+  const lastApplied =
+    freezes.length === 0 ? null : (freezes[freezes.length - 1]?.appliedOn ?? null);
+  if (
+    lastApplied !== null &&
+    differenceInCalendarDays(parseDayKey(today), parseDayKey(lastApplied)) < FREEZE_COOLDOWN_DAYS
+  ) {
+    return "too-soon";
+  }
+  return null;
+}
+
+/**
+ * Repair a stretch of days already past: the flame never sees them, so the idle counter
+ * stops where it would have wiped the run.
+ *
+ * Returns the reason instead of throwing when the rule says no, so the screen can say which
+ * part of it failed; a database failure still throws, and the caller reports it. A freeze
+ * that ends before the hero's first session repairs nothing: those days were never on the
+ * timeline, and the cooldown must not be spent on them.
+ */
+export async function applyStreakFreeze(
+  from: string,
+  until: string,
+  now: Date = new Date(),
+): Promise<FreezeResult> {
+  if (!DAY_KEY.test(from) || !DAY_KEY.test(until) || from >= until) {
+    throw new Error("A freeze covers past days, from before until");
+  }
+  const [freezes, pauses, first] = await Promise.all([
+    getStreakFreezes(),
+    getPausePeriods(),
+    getFirstSession(),
+  ]);
+  if (!first || until <= dayKey(first.performedAt)) {
+    return { ok: false, reason: "nothing-to-repair" };
+  }
+  const rejected = validateFreeze(freezes, pauses, from, until, now);
+  if (rejected !== null) return { ok: false, reason: rejected };
+
+  const freeze: FreezePeriod = { from, until, appliedOn: dayKey(now) };
+  const next = [...freezes, freeze];
+  await db
+    .insert(userPreferences)
+    .values({ key: STREAK_FREEZE_KEY, value: JSON.stringify(next) })
+    .onConflictDoUpdate({
+      target: userPreferences.key,
+      set: { value: sql`excluded.value` },
+    });
+  // The flame is memoised for the day: a freeze applied now must show now.
+  invalidateStreakInfo();
+  return { ok: true, freeze };
 }
 
 const DAY_MS = 24 * 60 * 60 * 1000;
@@ -283,12 +405,15 @@ export function calculateStreakFromSessions(
   now: Date = new Date(),
   pivot: Date = FLAME_PIVOT,
   pauses: readonly PausePeriod[] = [],
+  freezes: readonly FreezePeriod[] = [],
 ): { current: number; best: number; isActive: boolean; inWindow: number; dormant: number } {
   if (performedAt.length === 0) {
     return { current: 0, best: 0, isActive: false, inWindow: 0, dormant: 0 };
   }
 
-  const flame = flameTimeline(performedAt, quota, now, pauses);
+  // A freeze is a pause the hero applied after the fact: the timeline skips its days exactly
+  // the way it skips a pause's, so the two lists merge here and nowhere else.
+  const flame = flameTimeline(performedAt, quota, now, [...pauses, ...freezes]);
   const { current, best, dormant } = walkFlame(flame, pivot);
 
   // What today's flame is standing on, and what tomorrow's will be judged by. `isLit` reads the
@@ -308,9 +433,10 @@ export function longestFlameSince(
   now: Date,
   pivot: Date = FLAME_PIVOT,
   pauses: readonly PausePeriod[] = [],
+  freezes: readonly FreezePeriod[] = [],
 ): number {
   if (performedAt.length === 0) return 0;
-  const flame = flameTimeline(performedAt, quota, now, pauses);
+  const flame = flameTimeline(performedAt, quota, now, [...pauses, ...freezes]);
   return walkFlame(flame, pivot, flame.indexOf(since)).best;
 }
 
@@ -346,6 +472,9 @@ export async function getCachedStreak(): Promise<StreakInfo | null> {
   if ((cache[STREAK_PAUSE_KEY] ?? "") !== pauseSignature(parsePausePeriods(cache[PAUSE_KEY]))) {
     return null;
   }
+  // Same for freezes, and a cache from before freezes existed is a miss, not a partial hit:
+  // serving it after a repair would keep showing the wiped flame.
+  if (!freezeSignatureMatches(cache)) return null;
 
   const current = Number.parseInt(cache[STREAK_CURRENT_KEY], 10) || 0;
 
@@ -364,6 +493,23 @@ export async function getCachedStreak(): Promise<StreakInfo | null> {
 const pauseSignature = (periods: readonly PausePeriod[]) =>
   periods.length === 0 ? "" : JSON.stringify(periods);
 
+/** The freezes the cached flame was walked under, as the stored list reads them. */
+const freezeSignature = (periods: readonly FreezePeriod[]) =>
+  periods.length === 0 ? "" : JSON.stringify(periods);
+
+/**
+ * Whether the cache was written under the freezes on file now: a repair since then is a
+ * miss, and a cache from before freezes existed has no signature to match. Kept out of
+ * `getCachedStreak` so its reading stays under the complexity the linter allows.
+ */
+function freezeSignatureMatches(cache: Record<string, string>): boolean {
+  if (cache[STREAK_FREEZE_SIG_KEY] === undefined) return false;
+  return (
+    (cache[STREAK_FREEZE_SIG_KEY] ?? "") ===
+    freezeSignature(parseFreezePeriods(cache[STREAK_FREEZE_KEY]))
+  );
+}
+
 async function saveStreakCache(
   current: number,
   best: number,
@@ -372,6 +518,7 @@ async function saveStreakCache(
   inWindow: number,
   dormant: number,
   pauses: readonly PausePeriod[],
+  freezes: readonly FreezePeriod[],
 ): Promise<void> {
   await db
     .insert(userPreferences)
@@ -384,6 +531,7 @@ async function saveStreakCache(
       { key: STREAK_WINDOW_KEY, value: String(inWindow) },
       { key: STREAK_DORMANT_KEY, value: String(dormant) },
       { key: STREAK_PAUSE_KEY, value: pauseSignature(pauses) },
+      { key: STREAK_FREEZE_SIG_KEY, value: freezeSignature(freezes) },
     ])
     .onConflictDoUpdate({
       target: userPreferences.key,
@@ -395,9 +543,10 @@ async function saveStreakCache(
  * Calculate streak from database and update cache
  */
 export async function calculateAndCacheStreak(): Promise<StreakInfo> {
-  const [quota, pauses, rows] = await Promise.all([
+  const [quota, pauses, freezes, rows] = await Promise.all([
     getWeeklyQuota(),
     getPausePeriods(),
+    getStreakFreezes(),
     db
       .select({ performedAt: completedQuest.performedAt })
       .from(completedQuest)
@@ -420,7 +569,14 @@ export async function calculateAndCacheStreak(): Promise<StreakInfo> {
   }
 
   const performedAt = rows.map((r) => r.performedAt);
-  const result = calculateStreakFromSessions(performedAt, quota, new Date(), FLAME_PIVOT, pauses);
+  const result = calculateStreakFromSessions(
+    performedAt,
+    quota,
+    new Date(),
+    FLAME_PIVOT,
+    pauses,
+    freezes,
+  );
   const lastDate = dayKey(new Date(Math.max(...performedAt.map((d) => d.getTime()))));
 
   await saveStreakCache(
@@ -431,6 +587,7 @@ export async function calculateAndCacheStreak(): Promise<StreakInfo> {
     result.inWindow,
     result.dormant,
     pauses,
+    freezes,
   );
 
   return { ...result, lastWorkoutDate: lastDate, quota };
@@ -471,9 +628,10 @@ export function getStreakInfo(): Promise<StreakInfo> {
 export async function getWeeklyProgress(
   now = new Date(),
 ): Promise<{ done: number; quota: number }> {
-  const [quota, pauses, rows] = await Promise.all([
+  const [quota, pauses, freezes, rows] = await Promise.all([
     getWeeklyQuota(),
     getPausePeriods(),
+    getStreakFreezes(),
     db
       .select({ performedAt: completedQuest.performedAt })
       .from(completedQuest)
@@ -486,6 +644,7 @@ export async function getWeeklyProgress(
     now,
     FLAME_PIVOT,
     pauses,
+    freezes,
   );
   return { done: inWindow, quota };
 }
@@ -541,8 +700,9 @@ export function describeFlame(
   now = new Date(),
   pivot: Date = FLAME_PIVOT,
   pauses: readonly PausePeriod[] = [],
+  freezes: readonly FreezePeriod[] = [],
 ): FlameDetail {
-  return readFlame(performedAt, quota, now, pivot, pauses).detail;
+  return readFlame(performedAt, quota, now, pivot, pauses, freezes).detail;
 }
 
 /**
@@ -559,6 +719,7 @@ function readFlame(
   now: Date,
   pivot: Date,
   pauses: readonly PausePeriod[],
+  freezes: readonly FreezePeriod[] = [],
 ): { detail: FlameDetail; span: FlameSpan | null } {
   if (performedAt.length === 0) {
     const detail: FlameDetail = {
@@ -576,7 +737,7 @@ function readFlame(
     return { detail, span: null };
   }
 
-  const flame = flameTimeline(performedAt, quota, now, pauses);
+  const flame = flameTimeline(performedAt, quota, now, [...pauses, ...freezes]);
   const { current, dormant, best, bestEnd, lastLit, runStart, litDays, litDaysLast30 } = walkFlame(
     flame,
     pivot,
@@ -616,28 +777,29 @@ function readFlame(
  * purpose, and the cache only knows three of the numbers it needs.
  */
 export async function getFlameDetail(now = new Date()): Promise<FlameDetail> {
-  const [quota, pauses, performedAt] = await readJournalFlameInputs();
-  return describeFlame(performedAt, quota, now, FLAME_PIVOT, pauses);
+  const [quota, pauses, performedAt, freezes] = await readJournalFlameInputs();
+  return describeFlame(performedAt, quota, now, FLAME_PIVOT, pauses, freezes);
 }
 
 /** `getFlameDetail` and the dates of the count it holds, from the one read of the journal. */
 export async function getFlameWithSpan(
   now = new Date(),
 ): Promise<{ detail: FlameDetail; span: FlameSpan | null }> {
-  const [quota, pauses, performedAt] = await readJournalFlameInputs();
-  return readFlame(performedAt, quota, now, FLAME_PIVOT, pauses);
+  const [quota, pauses, performedAt, freezes] = await readJournalFlameInputs();
+  return readFlame(performedAt, quota, now, FLAME_PIVOT, pauses, freezes);
 }
 
-async function readJournalFlameInputs(): Promise<[number, PausePeriod[], Date[]]> {
-  const [quota, pauses, rows] = await Promise.all([
+async function readJournalFlameInputs(): Promise<[number, PausePeriod[], Date[], FreezePeriod[]]> {
+  const [quota, pauses, freezes, rows] = await Promise.all([
     getWeeklyQuota(),
     getPausePeriods(),
+    getStreakFreezes(),
     db
       .select({ performedAt: completedQuest.performedAt })
       .from(completedQuest)
       .where(countsAsSession()),
   ]);
-  return [quota, pauses, rows.map((r) => r.performedAt)];
+  return [quota, pauses, rows.map((r) => r.performedAt), freezes];
 }
 
 /** Sessions done since `since` (the start of the calendar week): what "the week is kept" counts. */

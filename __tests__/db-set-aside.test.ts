@@ -300,17 +300,24 @@ describe("set-aside exercises", () => {
     expect(unavailable.has("High Knees")).toBe(false);
   });
 
-  // For a hero who cannot jump: one tap, instead of meeting each of the six mid-warm-up.
+  // For a hero who cannot jump: one tap, instead of meeting each of the seven mid-warm-up.
   test("every jump can be set aside at once, and each is put back like any other", async () => {
     pastTheStart();
     await setAsideApi().setExerciseAside(idOf("Star Jump"));
 
-    // Five, not six: the one already aside is not written twice.
-    expect(await setAsideApi().setImpactAside()).toBe(5);
+    // Six, not seven: the one already aside is not written twice.
+    expect(await setAsideApi().setImpactAside()).toBe(6);
 
     const exercises = require("../db/exercises") as typeof import("../db/exercises");
     const unavailable = await exercises.unavailableMovements();
-    for (const jump of ["Jumping Jack", "Star Jump", "Skater Hop", "High Knees", "Burpee"]) {
+    for (const jump of [
+      "Jumping Jack",
+      "Star Jump",
+      "Skater Hop",
+      "High Knees",
+      "Burpee",
+      "Frog Jump",
+    ]) {
       expect(unavailable.has(jump)).toBe(true);
     }
     // Mountain Climber keeps a foot down, and is the raise movement that is left.

@@ -211,6 +211,28 @@ describe("hero movement actions", () => {
     await waitFor(() => expect(screen.getByTestId("exercise-set-aside")).toBeTruthy());
   });
 
+  it("offers 'This hurts' beside it on seed content", async () => {
+    mockGetExerciseById.mockResolvedValue({ ...heroMovement, creator: "Admin" });
+    mockGetExerciseUsage.mockResolvedValue({ completedRows: 0, questRows: 0, preferenceRows: 0 });
+
+    const screen = await mountDetails();
+
+    await waitFor(() => expect(screen.getByTestId("exercise-mark-painful")).toBeTruthy());
+  });
+
+  it("offers 'It stopped hurting' once marked painful, and no separate put-back", async () => {
+    const { preferences } = jest.requireMock("@/db");
+    preferences.getSetAsideExercises.mockResolvedValue([{ id: 77, at: 1, reason: "pain" }]);
+    mockGetExerciseUsage.mockResolvedValue({ completedRows: 0, questRows: 0, preferenceRows: 0 });
+
+    const screen = await mountDetails();
+
+    // Unmarking puts it back: the two buttons would do the same thing, so there is one.
+    await waitFor(() => expect(screen.getByTestId("exercise-unmark-painful")).toBeTruthy());
+    expect(screen.queryByTestId("exercise-put-back")).toBeNull();
+    expect(screen.queryByTestId("exercise-mark-painful")).toBeNull();
+  });
+
   it("confirms in the app's own dialog, not the native alert", async () => {
     const alert = jest.spyOn(Alert, "alert");
     const { retireUserExercise } = jest.requireMock("@/db");

@@ -213,7 +213,7 @@ describe("quest eligibility", () => {
     expect(await disagreements()).toEqual([]);
 
     const setAside = require("../db/setAside") as typeof import("../db/setAside");
-    expect(await setAside.setImpactAside()).toBe(6);
+    expect(await setAside.setImpactAside()).toBe(7);
     quests().invalidateQuestTemplates();
 
     expect(await disagreements()).toEqual([]);

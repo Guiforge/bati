@@ -766,7 +766,7 @@
     "expedition_cancel_start": "取消开始",
     "expedition_cancel_start_hint": "你才刚出发，还可以回头。",
     "expedition_pocket_hint": "手机可以收起来，户外训练会继续。",
-    "summary_too_short_body_outing": "这次户外训练持续了 {{duration}}。保留，它就算入你的火焰和誓言；放弃，就当什么都没发生。",
+    "summary_too_short_body_outing": "这次户外训练持续了 {{duration}}。保留，路程和 XP 照算，但要满 10 分钟才算一次训练，计入你的火焰和誓言；放弃，就当什么都没发生。",
     "expedition_notification_finish": "结束",
     "expedition_notification_channel": "进行中的户外训练",
     "expedition_make_quest": "把它变成任务",

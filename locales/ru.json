@@ -861,7 +861,7 @@
     "expedition_cancel_start": "Отменить начало",
     "expedition_cancel_start_hint": "Вылазка только началась. Ещё можно повернуть назад.",
     "expedition_pocket_hint": "Можешь убрать телефон, вылазка продолжится.",
-    "summary_too_short_body_outing": "Твоя вылазка длилась {{duration}}. Сохрани её, и она зачтётся в пламя и клятву, или отбрось, и ничего не было.",
+    "summary_too_short_body_outing": "Твоя вылазка длилась {{duration}}. Сохрани её, и путь с XP зачтутся, но как тренировка для пламени и клятвы она считается от 10 минут. Или отбрось, и ничего не было.",
     "expedition_notification_finish": "Закончить",
     "expedition_notification_channel": "Текущие вылазки",
     "expedition_finish_confirm_title": "Закончить вылазку?",

@@ -835,7 +835,7 @@
     "expedition_cancel_start": "Cancelar la salida",
     "expedition_cancel_start_hint": "Acabas de salir. Aún puedes dar la vuelta.",
     "expedition_pocket_hint": "Puedes guardar el móvil, la salida sigue.",
-    "summary_too_short_body_outing": "Tu salida ha durado {{duration}}. Guárdala y cuenta para tu llama y tu juramento, o descártala y aquí no ha pasado nada.",
+    "summary_too_short_body_outing": "Tu salida ha durado {{duration}}. Guárdala y su recorrido y su XP cuentan, pero hacen falta 10 minutos para que cuente como sesión para tu llama o tu juramento. O descártala y aquí no ha pasado nada.",
     "expedition_notification_finish": "Terminar",
     "expedition_notification_channel": "Salidas en curso",
     "expedition_finish_confirm_title": "¿Terminar la salida?",

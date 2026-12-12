@@ -808,7 +808,7 @@
     "expedition_cancel_start": "Start abbrechen",
     "expedition_cancel_start_hint": "Du bist gerade erst los. Du kannst noch umkehren.",
     "expedition_pocket_hint": "Du kannst das Handy wegstecken, die Tour läuft weiter.",
-    "summary_too_short_body_outing": "Deine Tour dauerte {{duration}}. Behalte sie, und sie zählt für deine Flamme und deinen Schwur, oder verwirf sie, und es ist nichts passiert.",
+    "summary_too_short_body_outing": "Deine Tour dauerte {{duration}}. Behalte sie, und Strecke und XP zählen, doch erst ab 10 Minuten gilt sie als Einheit für deine Flamme und deinen Schwur. Oder verwirf sie, und es ist nichts passiert.",
     "expedition_notification_finish": "Beenden",
     "expedition_notification_channel": "Laufende Touren",
     "expedition_finish_confirm_title": "Die Tour beenden?",

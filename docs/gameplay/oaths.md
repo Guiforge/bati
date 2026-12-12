@@ -94,6 +94,11 @@ the old oath through `checkOathFulfilled`, the bonus going to the latest session
 limit and ceiling. An oath not yet kept, or an empty journal, pays nothing. The hero is not told:
 the XP shows in the journal row, and the oath screen has no string for it yet.
 
+An outing kept under two minutes (the victory screen asks first, `TRIVIAL_SESSION_SECONDS`) is
+saved with its ground (leagues, so the road and a `leagues` oath) and its XP, but it does not
+count as a session for the flame or the `sessions` and `weekly_sessions` oaths: that takes ten
+credited minutes (`countsAsSession`). `session.summary_too_short_body_outing` says so.
+
 ## Swearing: presets first
 
 The default path is a deck of ready-made oaths (`OATH_PRESETS` in [db/oaths.ts](../../db/oaths.ts))

@@ -1,0 +1,5 @@
+- La XP que muestra una misión es la que recibes al cumplir sus objetivos. Ir rápido o descansar más ya no te la quita.
+- Los números bajan: contaban un 25 % de más. Las misiones con burpees o peso muerto a una pierna dan menos.
+- ¿Sesiones pasadas mal pagadas? Tiggy, la gata de la aldea, te devuelve XP olvidada. También pasea por la muralla.
+- Las misiones se filtran por estilo.
+- Corregir una serie ya no levanta a un jefe vencido.

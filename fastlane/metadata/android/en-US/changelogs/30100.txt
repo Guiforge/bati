@@ -1,0 +1,5 @@
+- The XP shown on a quest is the XP you get for reaching its targets. Going fast or resting longer no longer costs you any.
+- The numbers shown are lower: they counted 25% extra. Quests with burpees or single-leg deadlifts pay less.
+- Past sessions underpaid? Tiggy, the village cat, gives missed XP back. You may also meet her on the rampart.
+- Quests can be filtered by style.
+- Correcting a set no longer puts a beaten boss back on its feet.

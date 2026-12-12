@@ -1,0 +1,5 @@
+- L'XP affiché sur une quête est celui que tu reçois en atteignant ses objectifs. Aller vite ou te reposer longtemps n'en retire plus.
+- Les nombres affichés baissent : ils comptaient 25 % de trop. Les quêtes avec burpees ou soulevé de terre à une jambe paient moins.
+- Des séances passées mal payées ? Tiggy, la minette du village, te rend de l'XP oublié. On la croise aussi sur le rempart.
+- Les quêtes se filtrent par style.
+- Corriger une série ne relève plus un boss vaincu.

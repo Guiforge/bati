@@ -47,6 +47,14 @@ export const questArchetypes = [
 ] as const;
 export type QuestArchetype = (typeof questArchetypes)[number];
 
+/**
+ * The type a hero reads. Hypertrophy is strength with 30 s less rest, and its label ("Muscle") sat
+ * next to the Muscles filter, the same word in Russian and Chinese. The stored value stays: it is
+ * what the content tests hold the rest times to. Map before showing, counting or filtering.
+ */
+export type QuestType = Exclude<QuestArchetype, "hypertrophy">;
+export const questType = (a: QuestArchetype): QuestType => (a === "hypertrophy" ? "strength" : a);
+
 export const equipmentCodes = [
   "none",
   "pullup_bar",

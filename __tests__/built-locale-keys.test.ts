@@ -1,6 +1,6 @@
 import * as fs from "node:fs";
 import * as path from "node:path";
-import { buildingCodes, muscleCodes } from "@/db/schema";
+import { buildingCodes, muscleCodes, questArchetypes, questType } from "@/db/schema";
 
 /**
  * Keys the code builds from a value instead of naming them, so no grep for the literal finds a
@@ -14,6 +14,8 @@ const BUILT: Record<string, readonly string[]> = {
   "village.flame_": ["1", "2", "3", "4", "5"],
   // components/village/VillageDetailSheet.tsx, from the MuscleCode of an unbuilt muscle building.
   "village.detail_unlock_muscle_": muscleCodes,
+  // Quest cards, filters, Home and adventures, from `questType`.
+  "quests.archetype_": [...new Set(questArchetypes.map(questType))],
   // components/village/Banners.tsx, from the `kind` of a banner (db/villageYearsRules.ts).
   "village.season_": ["winter", "spring", "summer", "autumn"],
   // components/village/iso/Revelation.tsx, the story line of a stage: one per building and stage.
@@ -22,7 +24,7 @@ const BUILT: Record<string, readonly string[]> = {
   ),
 };
 
-const LOCALES = ["en", "fr", "de", "es", "zh"] as const;
+const LOCALES = ["en", "fr", "de", "es", "ru", "zh"] as const;
 
 function lookup(tree: unknown, key: string): unknown {
   return key.split(".").reduce<unknown>((node, part) => {

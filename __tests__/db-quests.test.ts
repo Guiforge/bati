@@ -62,6 +62,12 @@ describe("db/quests", () => {
     expect(focus.muscles).toEqual(["arms", "back"]);
     expect(focus.archetype).toBe("strength");
 
+    // Hypertrophy reads as strength, and is counted as such: two against one circuit, not a tie
+    // that the circuit, first in line, would win.
+    const of = (archetype: string) => ({ ...quest, archetype }) as typeof quest;
+    const mixed = [of("circuit"), of("hypertrophy"), of("strength")];
+    expect(quests.trainingFocus(mixed, exercisesById).archetype).toBe("strength");
+
     // User-authored quests declare no archetype — the label starts on the muscles instead.
     const authored = { ...quest, archetype: null } as typeof quest;
     expect(quests.trainingFocus([authored], exercisesById).archetype).toBeNull();

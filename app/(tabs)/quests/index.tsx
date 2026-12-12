@@ -24,13 +24,13 @@ import {
   type ExerciseColorTokens,
   getQuestColorTokensFromTemplateWithExercises,
 } from "@/constants/exerciseColors";
-import { FILTERABLE_STYLES } from "@/constants/exerciseFilters";
 import {
   DURATION_BUCKETS,
   type DurationBucket,
   galleryOrder,
   matchesFilters,
   NO_FILTERS,
+  QUEST_STYLES,
   type QuestFilters,
   rankByStyle,
   toggleInSet,
@@ -532,7 +532,7 @@ export default function QuestsGallery() {
     style?: string;
   }>();
   useEffect(() => {
-    const styles = FILTERABLE_STYLES.filter((s) => s === style);
+    const styles = QUEST_STYLES.filter((s) => s === style);
     if (!(isMuscleCode(muscle) || outside === "1" || styles.length > 0)) return;
     setFilters({
       ...NO_FILTERS,
@@ -705,7 +705,7 @@ export default function QuestsGallery() {
     {
       key: "style",
       label: t("exercises.filter_group_style"),
-      chips: FILTERABLE_STYLES.filter((s) => availableStyles.has(s)).map((s) => ({
+      chips: QUEST_STYLES.filter((s) => availableStyles.has(s)).map((s) => ({
         key: `s-${s}`,
         label: t(`exercise_editor.style_${s}`),
         active: filters.styles.has(s),

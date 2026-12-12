@@ -2,7 +2,12 @@ import assert from "node:assert/strict";
 import { eq } from "drizzle-orm";
 
 import { WARMUP_MOVEMENTS } from "../constants/warmup";
-import { type DifficultyCode, movementPatterns, type QuestArchetype } from "../db/schema";
+import {
+  type DifficultyCode,
+  type ExerciseStyle,
+  movementPatterns,
+  type QuestArchetype,
+} from "../db/schema";
 import { clientMock, createTestDb, ownEveryRung } from "./helpers/testDb";
 
 /**
@@ -38,6 +43,22 @@ const REST_RANGE: Record<Archetype, [number, number]> = {
   metabolic: [30, 45],
   core: [40, 60],
   mobility: [25, 35],
+};
+
+/**
+ * What a quest of each type is made of: the styles that carry it, and the least share of its
+ * exercises they hold. A style describes one exercise, a type the whole session; this is the one
+ * place the two meet. A `Record`, so a new type does not compile until it says so too.
+ * docs/gameplay/quests.md § Style and type.
+ */
+const STYLES_OF: Record<Archetype, { styles: ExerciseStyle[]; share: number }> = {
+  strength: { styles: ["strength", "calisthenics"], share: 1 },
+  hypertrophy: { styles: ["strength", "calisthenics"], share: 1 },
+  skill: { styles: ["calisthenics"], share: 1 },
+  core: { styles: ["strength", "calisthenics"], share: 0.75 },
+  circuit: { styles: ["strength", "calisthenics"], share: 0.5 },
+  metabolic: { styles: ["cardio", "expedition"], share: 0.5 },
+  mobility: { styles: ["yoga"], share: 0.5 },
 };
 
 const DIFFICULTY_RANK = { hard: 0, medium: 1, easy: 2 } as const;
@@ -158,6 +179,34 @@ describe("content invariants", () => {
       .map((q) => `${q.enTitle}: ${q.exercises.map((e) => e.exercise.difficulty).join(" → ")}`);
 
     expect(misordered).toEqual([]);
+  });
+
+  test("a quest's exercises carry the styles of its type", async () => {
+    const off = (await loadQuests()).flatMap((q) => {
+      if (q.archetype === null) return [];
+      const { styles, share } = STYLES_OF[q.archetype];
+      const fitting = q.exercises.filter((qex) => styles.includes(qex.exercise.style)).length;
+      return fitting / q.exercises.length >= share ? [] : [`${q.enTitle} (${q.archetype})`];
+    });
+
+    expect(off).toEqual([]);
+  });
+
+  // `style` defaults to "strength" in the schema, so a seed that forgets it says nothing. These
+  // are the styles the movement itself settles; strength against calisthenics stays a judgement.
+  test("a seeded exercise's style agrees with its movement", async () => {
+    const { listExercises } = require("../db/exercises") as typeof import("../db/exercises");
+    const seeded = (await listExercises()).filter((e) => e.creator === "Admin");
+    expect(seeded.length).toBeGreaterThan(0);
+
+    const off = seeded.filter((e) => {
+      if ((e.style === "yoga") !== (e.pattern === "mobility")) return true;
+      if ((e.style === "expedition") !== (e.locomotion !== null)) return true;
+      const breathless = e.impact || e.pattern === "locomotion";
+      return e.style !== "expedition" && (e.style === "cardio") !== breathless;
+    });
+
+    expect(off.map((e) => `${e.enName} (${e.style})`)).toEqual([]);
   });
 
   test("every exercise declares a movement pattern", async () => {

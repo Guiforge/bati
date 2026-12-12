@@ -2,11 +2,18 @@ import {
   galleryOrder,
   matchesFilters,
   NO_FILTERS,
+  QUEST_STYLES,
   type QuestFilters,
   rankByStyle,
   toggleInSet,
 } from "@/constants/questFilters";
-import type { EquipmentCode, ExerciseStyle, MuscleCode, QuestArchetype } from "@/db/schema";
+import {
+  type EquipmentCode,
+  type ExerciseStyle,
+  type MuscleCode,
+  type QuestArchetype,
+  questArchetypes,
+} from "@/db/schema";
 
 // The gallery rail is JSX; this predicate is the only real logic behind it. What matters:
 // OR inside a dimension, AND across dimensions, and that "≤ 30 min" swallows the short ones.
@@ -133,6 +140,18 @@ describe("the style dimension", () => {
     expect(matchesFilters(yoga, { ...asking("yoga"), ...chest })).toBe(false);
   });
 });
+
+test.each(["en", "fr", "de", "es", "ru", "zh"])(
+  "no style chip carries the name of a type in %s",
+  (language) => {
+    const copy = require(`../locales/${language}.json`);
+    const types = questArchetypes.map((a) => copy.quests[`archetype_${a}`]);
+    for (const style of QUEST_STYLES) {
+      expect(copy.exercise_editor[`style_${style}`]).toEqual(expect.any(String));
+      expect(types).not.toContain(copy.exercise_editor[`style_${style}`]);
+    }
+  },
+);
 
 describe("rankByStyle", () => {
   const q = (id: number, styles: ExerciseStyle[], favourite = false) => ({ id, styles, favourite });

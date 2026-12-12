@@ -43,7 +43,9 @@ A **Quest** is a workout template (one quest = one session when you run it).
 - **Style matches on one exercise.** A quest comes out for every style among its exercises, so a
   mixed quest answers to each. With a style on, the quests with the most exercises of it come first,
   under the pinned ones, and the quests the app would not suggest to this hero (`getEligibleQuestIds`:
-  too hard, gear they lack) after the others (`rankByStyle`). Expedition is not offered: the "Outside" chip already asks for it.
+  too hard, gear they lack) after the others (`rankByStyle`). Only Calisthenics and Yoga are offered
+  (`QUEST_STYLES`), the two that raise a building: Strength and Cardio are also names of a type,
+  and "Outside" asks for the outings. See [Style and type](../gameplay/quests.md#style-and-type).
 - **The village opens this screen already filtered**: `?muscle=`, `?style=` or `?outside=1`, from
   `questLink` in `components/village/rows.ts`. A link replaces whatever filters were on, an unknown
   value is ignored, and the screen clears the params once applied so the same link works twice. The list

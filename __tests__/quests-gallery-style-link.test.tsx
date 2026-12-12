@@ -110,7 +110,7 @@ test("opens on the quests of one style (?style=yoga)", async () => {
   expect(screen.queryByText("Iron Dawn")).toBeNull();
 });
 
-test.each(["juggling", "expedition"])("ignores ?style=%s", async (style) => {
+test.each(["juggling", "strength"])("ignores ?style=%s", async (style) => {
   await mount({ style });
 
   expect(await screen.findByText("Still Grove")).toBeTruthy();

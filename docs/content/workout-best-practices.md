@@ -178,11 +178,14 @@ Final Damage = Base × Critical × Muscle Modifier
 
 BATI has **4 exercise styles** that affect resource generation:
 
-### 1. **Strength** (Traditional Weighted)
+How to choose one, and what it means for a quest's type:
+[Style and type](../gameplay/quests.md#style-and-type).
 
-- **Equipment**: Dumbbells, Barbells, Kettlebells
+### 1. **Strength** (The Basics)
+
+- **Equipment**: None (or Pull-up Bar)
 - **Resource**: Muscle-specific materials (Wood, Stone, Fire, etc.)
-- **Examples**: Weighted Squats, Dumbbell Press, Barbell Rows
+- **Examples**: Squats, Push-ups, Pull-ups, Planks
 - **Village Effect**: Builds Tier 2 muscle buildings
 
 ### 2. **Calisthenics** (Bodyweight Mastery)
@@ -418,7 +421,7 @@ When creating new content, ensure:
 - [ ] **Muscle Tag**: At least 1 primary muscle
 - [ ] **Difficulty**: Easy/Medium/Hard based on skill floor
 - [ ] **Equipment**: "none" preferred for accessibility
-- [ ] **Style**: Strength/Calisthenics/Yoga/Cardio
+- [ ] **Style**: the first line that fits in [Style and type](../gameplay/quests.md#style-and-type). Say it in the migration: the column defaults to `strength`
 - [ ] **Seconds Per Rep**: Realistic timing (3s average for reps, N/A for time-based)
 - [ ] **Image Path**: `assets/images/exercises/[snake_case_id].png`
 - [ ] **Bilingual**: EN + FR descriptions

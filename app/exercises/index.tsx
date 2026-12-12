@@ -19,14 +19,19 @@ import { getExerciseThumb } from "@/constants/assetMap";
 import {
   buildLeadsTo,
   type ExerciseFilters,
-  FILTERABLE_STYLES,
   filterExercises,
   NO_EXERCISE_FILTERS,
 } from "@/constants/exerciseFilters";
 import { toggleInSet } from "@/constants/questFilters";
 import { ADMIN_CREATOR, type Exercise, heroFirst, listExercises } from "@/db/exercises";
 import { EQUIPMENT_LABELS, MUSCLE_LABELS } from "@/db/labels";
-import type { EquipmentCode, ExerciseStyle, MovementPattern, MuscleCode } from "@/db/schema";
+import {
+  type EquipmentCode,
+  type ExerciseStyle,
+  exerciseStyles,
+  type MovementPattern,
+  type MuscleCode,
+} from "@/db/schema";
 import { localizedName } from "@/src/i18n/localized";
 import { reportError } from "@/src/reportError";
 import { useSettingsStore } from "@/stores/settings";
@@ -35,6 +40,9 @@ type LoadState =
   | { status: "loading"; exercises: Exercise[] }
   | { status: "ready"; exercises: Exercise[] }
   | { status: "error"; exercises: Exercise[] };
+
+// An outing is not a movement you pick from a library, so it is not a chip.
+const FILTERABLE_STYLES = exerciseStyles.filter((s) => s !== "expedition");
 
 const ANDROID_MIN_BOTTOM_INSET = 24;
 

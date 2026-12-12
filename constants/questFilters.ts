@@ -8,6 +8,13 @@ export type DurationBucket = "short" | "medium" | "long";
 
 export const DURATION_BUCKETS: DurationBucket[] = ["short", "medium", "long"];
 
+/**
+ * The styles a quest can be asked for: the two that raise a building. A style describes an exercise
+ * and a type the whole session, and Strength and Cardio name both: here they would match any quest
+ * with one such exercise (strength: 26 of the 37), two chips with one name and two answers.
+ */
+export const QUEST_STYLES = ["calisthenics", "yoga"] as const satisfies readonly ExerciseStyle[];
+
 export type QuestFilters = {
   muscles: Set<MuscleCode>;
   equipment: Set<EquipmentCode>;

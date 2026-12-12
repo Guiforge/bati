@@ -60,6 +60,41 @@ Each quest contains an ordered list of exercises:
 | **Legs** | Squats, lunges, calves | Orange |
 | **Full Body** | Mixed muscles | Purple (mixed) |
 
+### Style and type
+
+Two words that describe two different things. They are never read one for the other.
+
+- **Style describes an exercise** (`exercises.style`). An exercise has no type.
+- **Type describes a whole quest** (`quests.archetype`). A quest has no style: it has those of its
+  exercises.
+
+Pick an exercise's style with the first line that fits:
+
+| Style | The exercise | Checked |
+| ----- | ------------ | ------- |
+| **expedition** | covers ground outside: walk, run, ride | it has a `locomotion` |
+| **yoga** | opens a joint or holds a stretch | pattern `mobility`, both ways |
+| **cardio** | leaves you breathless: it jumps or travels | `impact`, or pattern `locomotion` |
+| **calisthenics** | is a skill of your own body (handstand, L-sit, pistol, muscle-up), a step of the ladder to one, or abs work that moves | by whoever writes it |
+| **strength** | is everything else: the basic push, pull, squat, hinge and plank, and their easier versions | by whoever writes it |
+
+A quest's type then says which styles it is made of:
+
+| Type | Made of |
+| ---- | ------- |
+| **strength**, **hypertrophy** | strength and calisthenics only |
+| **skill** | calisthenics only |
+| **core** | at least three quarters strength and calisthenics |
+| **circuit** | at least half strength and calisthenics |
+| **metabolic** | at least half cardio or expedition |
+| **mobility** | at least half yoga |
+
+`__tests__/content-invariants.test.ts` holds both tables on every seeded row. A quest the hero
+writes has no type, and the style of an exercise they write is theirs to choose.
+
+**Do not move a shipped exercise to another style to tidy the list.** The Wizard Tower and the Druid
+Grove count lifetime reps by the style an exercise has today, so a hero's building could lose ranks.
+
 ### By Difficulty
 
 | Difficulty | Target Adjustment | XP Multiplier |

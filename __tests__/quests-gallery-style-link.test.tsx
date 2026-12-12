@@ -85,6 +85,7 @@ jest.mock("@/db", () => ({
   listExercises: () =>
     Promise.resolve([mockExercise(1, "yoga", "back"), mockExercise(2, "strength", "chest")]),
   previewQuests: () => Promise.resolve(new Map()),
+  getEligibleQuestIds: () => Promise.resolve(new Set()),
 }));
 jest.mock("@/db/questConfig", () => ({ getAllQuestConfigs: () => Promise.resolve(new Map()) }));
 jest.mock("@/db/favourites", () => ({

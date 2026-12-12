@@ -38,6 +38,7 @@ import {
 import { rawColors } from "@/constants/rawColors";
 import {
   formatDurationEstimate,
+  getEligibleQuestIds,
   isUserQuest,
   listExercises,
   listQuestTemplates,
@@ -488,7 +489,10 @@ export default function QuestsGallery() {
 
   const [filters, setFilters] = useState<QuestFilters>(NO_FILTERS);
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
+  // Keys the list: a link opens it at the top, wherever the hero had scrolled the last one.
+  const [arrivals, setArrivals] = useState(0);
   const [favourites, setFavourites] = useState<ReadonlySet<number>>(new Set<number>());
+  const [eligible, setEligible] = useState<ReadonlySet<number>>(new Set<number>());
 
   // Handlers below are plain closures on purpose: the React Compiler
   // (app.json experiments.reactCompiler) stabilizes them automatically.
@@ -537,6 +541,7 @@ export default function QuestsGallery() {
       outside: outside === "1",
     });
     setVisibleCount(PAGE_SIZE);
+    setArrivals((n) => n + 1);
     router.setParams({ muscle: undefined, outside: undefined, style: undefined });
   }, [muscle, outside, style, router]);
 
@@ -545,11 +550,12 @@ export default function QuestsGallery() {
     // and flipping status would re-render the whole gallery for nothing.
     setState((s) => (s.quests.length > 0 ? s : { ...s, status: "loading" }));
     try {
-      const [quests, exercises, questConfigs, pinned] = await Promise.all([
+      const [quests, exercises, questConfigs, pinned, suited] = await Promise.all([
         listQuestTemplates(),
         listExercises(),
         getAllQuestConfigs(),
         getFavouriteQuestIds(),
+        getEligibleQuestIds(),
       ]);
       const exercisesById = Object.fromEntries(exercises.map((e) => [e.id, e] as const));
       // Two queries for all 37 cards rather than one quest load each: see `previewQuests`. It is
@@ -557,6 +563,7 @@ export default function QuestsGallery() {
       // and a card priced at a level the screen behind it will not use is the bug this replaced.
       const previews = await previewQuests(quests, exercisesById, questConfigs);
       setFavourites((previous) => keepIfSame(previous, pinned));
+      setEligible((previous) => keepIfSame(previous, suited));
       setState((s) => {
         // listQuestTemplates/listExercises are promise-cached: a warm cache returns the same
         // array identity. The previews are built fresh every time, so they are compared by
@@ -631,12 +638,14 @@ export default function QuestsGallery() {
       rankByStyle(
         questMeta.filter((m) => matchesFilters(m, filters)),
         filters.styles,
+        (m) => eligible.has(m.quest.id),
       ),
-    [questMeta, filters],
+    [questMeta, filters, eligible],
   );
 
-  // Duration first (the "how long have I got" question), then the kind of training, then style,
-  // muscles and equipment — one pill per dimension; the rail owns how they open and summarise.
+  // Duration first (the "how long have I got" question), then the kind of training, then muscles
+  // and equipment. Style last: a fifth pill leaves the screen at 130 %, and the gear a hero owns
+  // narrows more lists than a style does. One pill per dimension; the rail owns how they open and summarise.
   const railGroups: RailGroup[] = [
     {
       key: "duration",
@@ -674,16 +683,6 @@ export default function QuestsGallery() {
       ],
     },
     {
-      key: "style",
-      label: t("exercises.filter_group_style"),
-      chips: FILTERABLE_STYLES.filter((s) => availableStyles.has(s)).map((s) => ({
-        key: `s-${s}`,
-        label: t(`exercise_editor.style_${s}`),
-        active: filters.styles.has(s),
-        onPress: () => toggleStyle(s),
-      })),
-    },
-    {
       key: "muscle",
       label: t("quests.filter_group_muscle"),
       chips: availableMuscles.map((m) => ({
@@ -701,6 +700,16 @@ export default function QuestsGallery() {
         label: EQUIPMENT_LABELS[e]?.[language] ?? e,
         active: filters.equipment.has(e),
         onPress: () => toggleEquipment(e),
+      })),
+    },
+    {
+      key: "style",
+      label: t("exercises.filter_group_style"),
+      chips: FILTERABLE_STYLES.filter((s) => availableStyles.has(s)).map((s) => ({
+        key: `s-${s}`,
+        label: t(`exercise_editor.style_${s}`),
+        active: filters.styles.has(s),
+        onPress: () => toggleStyle(s),
       })),
     },
   ].filter((g) => g.chips.length > 0);
@@ -810,6 +819,7 @@ export default function QuestsGallery() {
       {/* Scrollable Quest List */}
       {filtered.length > 0 && (
         <LegendList
+          key={arrivals}
           data={visible}
           renderItem={renderItem}
           keyExtractor={questKey}

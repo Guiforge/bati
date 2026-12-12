@@ -143,12 +143,21 @@ describe("rankByStyle", () => {
   const seed = [one, pinned, three, alsoOne];
 
   test("most exercises of the style first, under the pins, ties in gallery order", () => {
-    const ranked = rankByStyle(seed, new Set<ExerciseStyle>(["calisthenics"]));
+    const ranked = rankByStyle(seed, new Set<ExerciseStyle>(["calisthenics"]), () => true);
     expect(ranked.map((x) => x.id)).toEqual([2, 3, 1, 4]);
   });
 
   test("leaves the gallery's order alone when no style is asked for", () => {
-    expect(rankByStyle(seed, new Set())).toEqual(seed);
+    expect(rankByStyle(seed, new Set(), () => false)).toEqual(seed);
+  });
+
+  test("a quest the app would not suggest comes after the ones it would", () => {
+    const ranked = rankByStyle(
+      seed,
+      new Set<ExerciseStyle>(["calisthenics"]),
+      (x) => x.id !== three.id,
+    );
+    expect(ranked.map((x) => x.id)).toEqual([2, 1, 4, 3]);
   });
 });
 

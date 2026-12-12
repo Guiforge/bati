@@ -82,16 +82,22 @@ export function matchesFilters(quest: Filterable, filters: QuestFilters): boolea
 
 /**
  * With a style asked for, the quests with the most exercises of it come first: in seed order the
- * calisthenics list opened on quests with one such exercise out of four. Pins stay on top.
+ * calisthenics list opened on quests with one such exercise out of four. Pins stay on top, and a
+ * quest the app would not suggest to this hero (too hard, gear they lack) comes after the others:
+ * ranked by the count alone, a beginner's list opened on three all-advanced quests.
  */
 export function rankByStyle<T extends { styles: ExerciseStyle[]; favourite: boolean }>(
   quests: T[],
   asked: ReadonlySet<ExerciseStyle>,
+  isEligible: (quest: T) => boolean,
 ): T[] {
   if (asked.size === 0) return quests;
   const count = (q: T) => q.styles.filter((s) => asked.has(s)).length;
   return [...quests].sort(
-    (a, b) => Number(b.favourite) - Number(a.favourite) || count(b) - count(a),
+    (a, b) =>
+      Number(b.favourite) - Number(a.favourite) ||
+      Number(isEligible(b)) - Number(isEligible(a)) ||
+      count(b) - count(a),
   );
 }
 

@@ -2791,6 +2791,11 @@
     "version_label": "Version {{version}}, nouveautés",
     "all_releases": "Les notes de toutes les versions"
   },
+  "xp_repair": {
+    "title": "Le chat dormait sur le registre",
+    "body": "Il y avait de l'XP dessous. Des séances passées ne t'avaient pas tout payé, voici ce qu'il manquait.",
+    "rules": "Voir le calcul de l'XP"
+  },
   "widgetCard": {
     "line": "Ta flamme sur l'écran d'accueil ?",
     "action": "L'ajouter"

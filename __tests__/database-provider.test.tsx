@@ -14,6 +14,8 @@ const mockReportError = jest.fn();
 const mockBackupIfStaleToday = jest.fn();
 
 jest.mock("@/db/migrate", () => ({ ensureMigrations: () => mockEnsureMigrations() }));
+const mockRepair = jest.fn();
+jest.mock("@/db/xpRepair", () => ({ repairUnderpaidSessions: () => mockRepair() }));
 jest.mock("@/db/backup", () => ({ stampDatabaseIdentity: () => mockStampDatabaseIdentity() }));
 jest.mock("@/src/backupFiles", () => ({
   commitRestore: () => mockCommitRestore(),
@@ -57,6 +59,7 @@ beforeEach(() => {
   mockStampDatabaseIdentity.mockResolvedValue(undefined);
   mockCommitRestore.mockResolvedValue(undefined);
   mockBackupIfStaleToday.mockResolvedValue(undefined);
+  mockRepair.mockResolvedValue(undefined);
 });
 
 async function mount(onReady?: () => void) {
@@ -68,6 +71,27 @@ async function mount(onReady?: () => void) {
 }
 
 describe("DatabaseProvider", () => {
+  it("gives XP back after the backup and before sync, and opens the app even when that fails", async () => {
+    const order: string[] = [];
+    mockBackupIfStaleToday.mockImplementation(() => {
+      order.push("backup");
+      return Promise.resolve();
+    });
+    mockRepair.mockImplementation(() => {
+      order.push("repair");
+      return Promise.reject(new Error("locked"));
+    });
+    mockPrepareSync.mockImplementation(() => {
+      order.push("sync");
+      return Promise.resolve();
+    });
+    await mount();
+
+    expect(await screen.findByText("the app")).toBeTruthy();
+    expect(order).toEqual(["backup", "repair", "sync"]);
+    expect(mockReportError).toHaveBeenCalledWith("xp.repair", expect.any(Error));
+  });
+
   it("migrates, stamps the database, then shows the app", async () => {
     const onReady = jest.fn();
     await mount(onReady);

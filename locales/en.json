@@ -2687,6 +2687,11 @@
     "version_label": "Version {{version}}, what's new",
     "all_releases": "Every version's notes"
   },
+  "xp_repair": {
+    "title": "The cat was asleep on the register",
+    "body": "There was XP underneath. Some of your past sessions had not been paid in full, so here is what was missing.",
+    "rules": "See how XP is counted"
+  },
   "widgetCard": {
     "line": "Put your flame on the home screen?",
     "action": "Add it"

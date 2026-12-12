@@ -2791,6 +2791,11 @@
     "version_label": "Versión {{version}}, novedades",
     "all_releases": "Las notas de todas las versiones"
   },
+  "xp_repair": {
+    "title": "El gato dormía sobre el registro",
+    "body": "Debajo había XP. Algunas de tus sesiones pasadas no se pagaron enteras: aquí tienes lo que faltaba.",
+    "rules": "Ver cómo se calcula la XP"
+  },
   "widgetCard": {
     "line": "¿Tu llama en la pantalla de inicio?",
     "action": "Añadir"

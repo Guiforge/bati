@@ -2557,6 +2557,11 @@
     "version_label": "版本 {{version}}，有什么新",
     "all_releases": "所有版本的说明"
   },
+  "xp_repair": {
+    "title": "猫在记录册上睡着了",
+    "body": "底下压着 XP。你过去有些训练没有算足，这是补上的部分。",
+    "rules": "查看 XP 的计算方式"
+  },
   "widgetCard": {
     "line": "把火焰放到主屏幕上？",
     "action": "添加"

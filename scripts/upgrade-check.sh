@@ -172,6 +172,9 @@ node --input-type=module -e '
   console.log(sessions + ";\n" + exercises + ";");
 ' >"$work/seed.sql"
 sqlite3 "$work/old.db" <"$work/seed.sql"
+# This hero's XP is invented, not priced from its sets, so the one-time give-back (db/xpRepair.ts)
+# would move it and read as a loss here. Marked as done: its own tests hold what it does.
+sqlite3 "$work/old.db" "INSERT OR REPLACE INTO user_preferences (key, value) VALUES ('xpRepairGift', '0');"
 sqlite3 "$work/old.db" "INSERT OR REPLACE INTO user_preferences (key, value) VALUES ('hasFinishedOnboarding', 'true');"
 uid="$(a shell stat -c %u "/data/data/${package}" | tr -d '\r')"
 a push "$work/old.db" /data/local/tmp/upgrade-check.db >/dev/null

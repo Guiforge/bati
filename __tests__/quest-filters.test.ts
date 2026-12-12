@@ -5,7 +5,7 @@ import {
   type QuestFilters,
   toggleInSet,
 } from "@/constants/questFilters";
-import type { EquipmentCode, MuscleCode, QuestArchetype } from "@/db/schema";
+import type { EquipmentCode, ExerciseStyle, MuscleCode, QuestArchetype } from "@/db/schema";
 
 // The gallery rail is JSX; this predicate is the only real logic behind it. What matters:
 // OR inside a dimension, AND across dimensions, and that "≤ 30 min" swallows the short ones.
@@ -16,12 +16,14 @@ const quest = (
   durationSeconds: number,
   archetype: QuestArchetype | null = null,
   outside = false,
+  styles: ExerciseStyle[] = [],
 ) => ({
   muscles,
   equipment,
   durationSeconds,
   archetype,
   outside,
+  styles,
 });
 
 // The three seeded outings, as `matchesFilters` sees them: no muscles at all (an expedition
@@ -104,6 +106,31 @@ test("archetype filter — a quest with no archetype is not 'strength'", () => {
   expect(matchesFilters(quest(["chest"], ["none"], 600, "circuit"), f)).toBe(false);
   // User-authored quests declare none, and must not slip into a filter they never claimed.
   expect(matchesFilters(chestDumbbell10min, f)).toBe(false);
+});
+
+describe("the style dimension", () => {
+  const mixed = quest(["chest"], ["none"], 600, null, false, ["strength", "calisthenics"]);
+  const yoga = quest(["back"], ["none"], 600, null, false, ["yoga"]);
+  const asking = (...styles: ExerciseStyle[]) => filters({ styles: new Set(styles) });
+
+  test("a mixed quest comes out for each of its styles, and for no other", () => {
+    expect(matchesFilters(mixed, asking("strength"))).toBe(true);
+    expect(matchesFilters(mixed, asking("calisthenics"))).toBe(true);
+    expect(matchesFilters(mixed, asking("yoga"))).toBe(false);
+  });
+
+  test("two styles are a union", () => {
+    expect([mixed, yoga].filter((q) => matchesFilters(q, asking("calisthenics", "yoga")))).toEqual([
+      mixed,
+      yoga,
+    ]);
+  });
+
+  test("intersects the other dimensions", () => {
+    const chest = { muscles: new Set<MuscleCode>(["chest"]) };
+    expect(matchesFilters(mixed, { ...asking("calisthenics"), ...chest })).toBe(true);
+    expect(matchesFilters(yoga, { ...asking("yoga"), ...chest })).toBe(false);
+  });
 });
 
 test("toggleInSet adds then removes, without mutating the original", () => {

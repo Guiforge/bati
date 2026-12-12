@@ -331,8 +331,12 @@ it("sends a deed a campaign raises to the adventures, and the road to the outing
     params: { outside: "1" },
   });
   expect(questLink(b("wizard_tower", 1, { driver: "style" }))).toEqual({
-    pathname: "/exercises",
+    pathname: "/(tabs)/quests",
     params: { style: "calisthenics" },
+  });
+  expect(questLink(b("druid_grove", 1, { driver: "style" }))).toEqual({
+    pathname: "/(tabs)/quests",
+    params: { style: "yoga" },
   });
   expect(questLink(b("forge", 1)).params).toEqual({ muscle: "chest" });
 });

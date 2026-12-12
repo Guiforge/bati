@@ -227,12 +227,12 @@ const ALLOWED_COUNTS: Record<string, Allowed> = {
     de: "{{count}} Einheit",
     es: "{{count}} sesión",
   },
-  // The button that opens the exercise library filtered by the building's style: it asks for nothing.
+  // The button that opens the quests filtered by the building's style: it asks for nothing.
   "village.cta_style": {
     why: "fait",
-    fr: "Trouver des exercices de {{style}}",
-    en: "Find {{style}} exercises",
-    es: "Buscar ejercicios de {{style}}",
+    fr: "Trouver une quête de {{style}}",
+    en: "Find a {{style}} quest",
+    es: "Buscar una misión de {{style}}",
   },
   // The crest says why the animal came: the mix the hero's past sessions already show.
   "village.crest_line_boar": {

@@ -24,6 +24,7 @@ import {
   type ExerciseColorTokens,
   getQuestColorTokensFromTemplateWithExercises,
 } from "@/constants/exerciseColors";
+import { FILTERABLE_STYLES } from "@/constants/exerciseFilters";
 import {
   DURATION_BUCKETS,
   type DurationBucket,
@@ -50,7 +51,7 @@ import { EQUIPMENT_LABELS, MUSCLE_LABELS } from "@/db/labels";
 import { isMuscleCode } from "@/db/muscles";
 import { getAllQuestConfigs } from "@/db/questConfig";
 import { type QuestTemplate, questTrainingLevel } from "@/db/quests";
-import type { EquipmentCode, MuscleCode, QuestArchetype } from "@/db/schema";
+import type { EquipmentCode, ExerciseStyle, MuscleCode, QuestArchetype } from "@/db/schema";
 import { formatCount } from "@/db/targets";
 import type { GameIconName } from "@/hooks/useGameIcon";
 import { localizedName, localizedText, localizedTitle } from "@/src/i18n/localized";
@@ -113,6 +114,7 @@ type QuestMeta = {
   muscles: MuscleCode[];
   equipment: EquipmentCode[];
   archetype: QuestArchetype | null;
+  styles: ExerciseStyle[];
   /** Any movement in this quest happens outdoors — what `matchesFilters` reads for the chip. */
   outside: boolean;
   // Precomputed once per data load — recomputing these in renderItem made every
@@ -154,9 +156,12 @@ function buildQuestMeta(
   favourite: boolean,
 ): QuestMeta {
   const equipment = new Set<EquipmentCode>();
+  const styles = new Set<ExerciseStyle>();
   for (const qex of q.exercises) {
     const ex = exercisesById[qex.exerciseId];
-    if (ex) equipment.add(ex.equipment);
+    if (!ex) continue;
+    equipment.add(ex.equipment);
+    styles.add(ex.style);
   }
   // The generous half of `db/expeditions.ts`: the chip asks for anything that happens out
   // there, where Home's band asks for quests that are nothing else.
@@ -189,6 +194,7 @@ function buildQuestMeta(
     muscles: focus.muscles,
     equipment: [...equipment],
     archetype: q.archetype,
+    styles: [...styles],
     outside,
     tokens: getQuestColorTokensFromTemplateWithExercises({ quest: q, exercisesById }),
     durationSeconds,
@@ -503,6 +509,9 @@ export default function QuestsGallery() {
   const toggleArchetype = (a: QuestArchetype) =>
     applyFilters((f) => ({ ...f, archetypes: toggleInSet(f.archetypes, a) }));
 
+  const toggleStyle = (s: ExerciseStyle) =>
+    applyFilters((f) => ({ ...f, styles: toggleInSet(f.styles, s) }));
+
   const toggleOutside = () => applyFilters((f) => ({ ...f, outside: !f.outside }));
 
   // Single-select: you only ever have one amount of time. Tapping the active one clears it.
@@ -511,19 +520,27 @@ export default function QuestsGallery() {
 
   const clearFilters = () => applyFilters(() => NO_FILTERS);
 
-  // The village's "find a quest" links arrive with the filter already chosen: the muscle of the
-  // building one session away, or the outings for the High Road. The tab stays mounted, so this
-  // follows the params instead of seeding the state once.
-  const { muscle, outside } = useLocalSearchParams<{ muscle?: string; outside?: string }>();
+  // The village's "find a quest" links arrive with the filter already chosen: the muscle or the
+  // style of the building, or the outings for the High Road. The tab stays mounted, so this
+  // follows the params instead of seeding the state once, then clears them: the same link tapped
+  // again after the hero changed the filters must apply again.
+  const { muscle, outside, style } = useLocalSearchParams<{
+    muscle?: string;
+    outside?: string;
+    style?: string;
+  }>();
   useEffect(() => {
-    if (!(isMuscleCode(muscle) || outside === "1")) return;
+    const styles = FILTERABLE_STYLES.filter((s) => s === style);
+    if (!(isMuscleCode(muscle) || outside === "1" || styles.length > 0)) return;
     setFilters({
       ...NO_FILTERS,
       muscles: isMuscleCode(muscle) ? new Set([muscle]) : new Set(),
+      styles: new Set(styles),
       outside: outside === "1",
     });
     setVisibleCount(PAGE_SIZE);
-  }, [muscle, outside]);
+    router.setParams({ muscle: undefined, outside: undefined, style: undefined });
+  }, [muscle, outside, style, router]);
 
   const load = useCallback(async () => {
     // Only show the loading state on first load — on focus refetches we already have data
@@ -606,6 +623,8 @@ export default function QuestsGallery() {
     return [...s];
   }, [questMeta]);
 
+  const availableStyles = useMemo(() => new Set(questMeta.flatMap((m) => m.styles)), [questMeta]);
+
   // Same rule as the archetypes above: never offer a chip that can only empty the list.
   const hasOutside = useMemo(() => questMeta.some((m) => m.outside), [questMeta]);
 
@@ -614,8 +633,8 @@ export default function QuestsGallery() {
     [questMeta, filters],
   );
 
-  // Duration first (the "how long have I got" question), then the kind of training, then muscles,
-  // then equipment — one pill per dimension; the rail owns how they open and summarise.
+  // Duration first (the "how long have I got" question), then the kind of training, then style,
+  // muscles and equipment — one pill per dimension; the rail owns how they open and summarise.
   const railGroups: RailGroup[] = [
     {
       key: "duration",
@@ -651,6 +670,16 @@ export default function QuestsGallery() {
             ]
           : []),
       ],
+    },
+    {
+      key: "style",
+      label: t("exercises.filter_group_style"),
+      chips: FILTERABLE_STYLES.filter((s) => availableStyles.has(s)).map((s) => ({
+        key: `s-${s}`,
+        label: t(`exercise_editor.style_${s}`),
+        active: filters.styles.has(s),
+        onPress: () => toggleStyle(s),
+      })),
     },
     {
       key: "muscle",

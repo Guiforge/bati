@@ -808,7 +808,7 @@
     "expedition_cancel_start": "Start abbrechen",
     "expedition_cancel_start_hint": "Du bist gerade erst los. Du kannst noch umkehren.",
     "expedition_pocket_hint": "Du kannst das Handy wegstecken, die Tour läuft weiter.",
-    "summary_too_short_body_outing": "Deine Tour dauerte {{duration}}. Behalte sie, und Strecke und XP zählen, doch erst ab 10 Minuten gilt sie als Einheit für deine Flamme und deinen Schwur. Oder verwirf sie, und es ist nichts passiert.",
+    "summary_too_short_body_outing": "Deine Tour dauerte {{duration}}. Behältst du sie, zählen Strecke und XP, aber für deine Flamme braucht es 10 Minuten. Verwirfst du sie, ist nichts passiert.",
     "expedition_notification_finish": "Beenden",
     "expedition_notification_channel": "Laufende Touren",
     "expedition_finish_confirm_title": "Die Tour beenden?",
@@ -965,13 +965,13 @@
   },
   "xp": {
     "title": "So werden XP gezählt",
-    "summary": "XP misst die Anstrengung, die dein Körper erbracht hat. Jede Regel, die die Zahl bewegt, steht auf dieser Seite.",
+    "summary": "Du bekommst die Zahl, die auf einer Quest steht, und was du verdienst, bleibt deins. Alle Regeln stehen darunter.",
     "unit_title": "Die Anstrengung bestimmt die XP",
     "unit_body": "Drei Sätze mit 12 Liegestützen sind 36 XP wert, eine pro Wiederholung. Eine Wiederholung einer mittleren Übung zählt als drei Sekunden Anstrengung, und eine Minute Anstrengung ist 20 XP wert. Wegstunden laufen getrennt: Sie zählen die Strecke im Freien, eine pro Kilometer.",
     "promise_title": "Du bekommst die Zahl, die du siehst",
     "promise_body": "Erreiche alle Ziele eines Trainings und du bekommst die XP, die auf der Quest stehen. Mehr zu machen bringt mehr: voll bezahlt bis 25 % über dem Ziel, danach ein Viertel pro weiterer Wiederholung. Bei gehaltenen Übungen ist bei 25 % Schluss.",
     "speed_title": "Schnell oder langsam, eine Wiederholung ist gleich viel wert",
-    "speed_body": "Tempo kostet dich nichts. Nur ein Training, das viel schneller abgehakt wird, als man es machen kann, wird nach der Zeit bezahlt, die du dafür gebraucht hast.",
+    "speed_body": "Tempo kostet dich nichts. Nur ein Training, das viel schneller abgehakt wird, als man es machen kann, wird gedeckelt: auf das Dreifache der Zeit, die du dafür gebraucht hast.",
     "rest_title": "Pausen bringen nichts und kosten nichts",
     "rest_body": "Nimm dir so viel Pause, wie du brauchst. Bei einer Übung mit Wiederholungen zu warten bringt auch nichts. Draußen zählen nur die Sekunden, in denen das GPS dich in Bewegung gesehen hat, eine rote Ampel bringt also nichts. Ohne Signal springt die Uhr ein, bis zu 2 Stunden am Tag.",
     "movement_title": "Jede Übung hat ihren eigenen Preis",
@@ -987,7 +987,7 @@
     "ceiling_title": "Eine Einheit, höchstens 2000 XP",
     "ceiling_body": "Eine Obergrenze, die keine eingetippte Zahl anheben kann. Sie ist für unmögliche Fälle da, und keine Einheit kommt ihr auch nur nahe. Am anderen Ende ist ein Training nie weniger als 10 XP wert.",
     "kept_title": "Was du verdient hast, bleibt verdient",
-    "kept_body": "Keine XP werden je zurückgenommen und kein Level sinkt je, auch wenn sich eine Regel ändert."
+    "kept_body": "Keine XP werden je zurückgenommen und kein Level sinkt je. Ändert sich eine Regel, gilt sie für deine nächsten Einheiten."
   },
   "journal": {
     "records_when": "{{when}} · zuletzt {{last}}",
@@ -2696,8 +2696,8 @@
     "all_releases": "Notizen aller Versionen"
   },
   "xp_repair": {
-    "title": "Die Katze schlief auf dem Register",
-    "body": "Darunter lag XP. Einige deiner früheren Einheiten wurden nicht voll bezahlt. Hier ist, was gefehlt hat.",
+    "title": "Die Katze schlief auf deinen XP",
+    "body": "Sie ist aufgestanden. Einige deiner früheren Einheiten waren etwas mehr wert, als wir gezählt hatten. Der Unterschied steckt schon in deiner Summe.",
     "rules": "So wird XP berechnet"
   },
   "widgetCard": {

@@ -2833,6 +2833,18 @@
       "licence": "restyle of the render above — same licence, no new source introduced"
     }
   },
+  "assets/images/notices/cat_on_the_register.webp": {
+    "model": "flux-3-image-klein",
+    "provider": "Black Forest Labs (direct API)",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
+    "prompt": "a stocky village cat with a black coat and cream-white patches on the muzzle, chest and all four paws, two pointed ears, one long tail, asleep and curled on an open old ledger, the cat's body a compact dark rounded mound with a cream muzzle and a cream paw hanging over the page. Big bright golden sparks like small glowing embers and four-point stars pour out from under it and float upward in a warm glow. Blank parchment pages, no writing. Subject fills most of a square frame, small margin, centred. One unbroken flat field of very dark blue-black (#15171C) fills the whole frame, no vignette, no texture. Dark-fantasy Franco-Belgian graphic-novel illustration: thick confident black ink outlines, flat cel-shaded colour fills with hard-edged shadows, no soft airbrushing, a crisp warm rim light. Bold simple silhouette, very few details, readable at thumbnail size. No text, no letters, no digits, no symbols, no people, no logo.",
+    "seed": 2,
+    "width": 1024,
+    "height": 1024,
+    "generated": "2026-12-12",
+    "references": [],
+    "derived": "1024 px render, corner flood-fill (fuzz 4%) of the background to #15171C, resized to 432x432, webp q82, trimmed to its subject with a 4 px margin, webp q84"
+  },
   "assets/images/quests/arcane_gauntlet.webp": {
     "model": "flux-2-pro-preview",
     "provider": "Black Forest Labs (direct API)",

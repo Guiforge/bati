@@ -1,7 +1,8 @@
+import { Image } from "expo-image";
 import { useRouter } from "expo-router";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { XStack } from "tamagui";
+import { XStack, YStack } from "tamagui";
 import { AppText } from "@/components/common/AppText";
 import { Button } from "@/components/common/Button";
 import { Card } from "@/components/common/Card";
@@ -49,9 +50,20 @@ export function XpRepairCard({ xp }: { xp: number }) {
           accessibilityLabel={t("common.close")}
         />
       </XStack>
-      <AppText fontSize="3" color="textSecondary">
-        {t("xp_repair.body")}
-      </AppText>
+      <XStack items="center" gap="3">
+        {/* Decorative: the title beside it already says where the cat is. */}
+        <Image
+          source={require("@/assets/images/notices/cat_on_the_register.webp")}
+          style={{ width: 96, height: 72 }}
+          contentFit="contain"
+          accessible={false}
+        />
+        <YStack flex={1}>
+          <AppText fontSize="3" color="textSecondary">
+            {t("xp_repair.body")}
+          </AppText>
+        </YStack>
+      </XStack>
       <XStack items="center" justify="space-between" gap="2">
         <AppText fontSize="5" fontWeight="700" color="resourceGold">
           {t("quests.reward_xp", { count: formatCount(language, xp) })}

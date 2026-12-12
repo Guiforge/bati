@@ -577,13 +577,13 @@
   },
   "xp": {
     "title": "Le calcul de l'XP",
-    "summary": "L'XP mesure l'effort que ton corps a fourni. Toutes les règles qui font bouger le chiffre sont sur cette page.",
+    "summary": "Le chiffre affiché sur une quête est celui que tu reçois, et ce que tu gagnes reste à toi. Toutes les règles sont en dessous.",
     "unit_title": "C'est l'effort qui fait l'XP",
     "unit_body": "Trois séries de 12 pompes valent 36 XP, un par répétition. Une répétition d'un exercice moyen compte pour trois secondes d'effort, et une minute d'effort vaut 20 XP. Les lieues sont à part : elles comptent le terrain parcouru dehors, une par kilomètre.",
     "promise_title": "Le chiffre affiché est celui que tu reçois",
     "promise_body": "Atteins toutes les cibles d'un entraînement et tu reçois l'XP affiché sur la quête. En faire plus en ajoute : payé en entier jusqu'à 25 % au-dessus de la cible, puis un quart par répétition en plus. Une position tenue n'ajoute plus rien après 25 %.",
     "speed_title": "Vite ou lentement, une répétition vaut pareil",
-    "speed_body": "Aller vite ne te coûte rien. Seul un entraînement validé bien plus vite qu'on ne peut le faire est payé au temps que tu y as passé.",
+    "speed_body": "Aller vite ne te coûte rien. Seul un entraînement validé bien plus vite qu'on ne peut le faire est plafonné, à trois fois le temps que tu y as passé.",
     "rest_title": "Le repos ne rapporte rien et ne coûte rien",
     "rest_body": "Prends tout le repos qu'il te faut. Attendre sur un exercice à répétitions ne rapporte rien non plus. Dehors, seules comptent les secondes où le GPS détecte un mouvement : un feu rouge ne vaut rien. Sans signal, c'est la montre qui fait foi, jusqu'à 2 heures par jour.",
     "movement_title": "Chaque exercice porte son propre prix",
@@ -599,7 +599,7 @@
     "ceiling_title": "Une séance, 2 000 XP au maximum",
     "ceiling_body": "Un plafond qu'aucun chiffre que tu saisis ne peut lever. Il existe pour les cas impossibles : aucune séance ne s'en approche. À l'autre bout, une séance d'exercices ne vaut jamais moins de 10 XP.",
     "kept_title": "Ce qui est acquis reste acquis",
-    "kept_body": "Aucun XP n'est jamais repris et aucun niveau ne redescend, même quand une règle change."
+    "kept_body": "Aucun XP n'est jamais repris et aucun niveau ne redescend. Quand une règle change, elle vaut pour tes prochaines séances."
   },
   "journal": {
     "records_when": "{{when}} · dernier {{last}}",
@@ -1305,7 +1305,7 @@
     "expedition_cancel_start": "Annuler le départ",
     "expedition_cancel_start_hint": "Tu viens de partir. Tu peux revenir en arrière.",
     "expedition_pocket_hint": "Tu peux ranger le téléphone, la sortie continue.",
-    "summary_too_short_body_outing": "Ta sortie a duré {{duration}}. Garde-la et son trajet et son XP comptent, mais il faut 10 minutes pour qu'elle compte comme séance pour ta flamme ou ton serment. Ou jette-la, et il ne s'est rien passé.",
+    "summary_too_short_body_outing": "Ta sortie a duré {{duration}}. Si tu la gardes, le trajet et l'XP comptent, mais il faut 10 minutes pour ta flamme. Si tu la jettes, il ne s'est rien passé.",
     "expedition_notification_finish": "Terminer",
     "expedition_notification_channel": "Sorties en cours",
     "expedition_finish_confirm_title": "Terminer la sortie ?",
@@ -2798,8 +2798,8 @@
     "all_releases": "Les notes de toutes les versions"
   },
   "xp_repair": {
-    "title": "Le chat dormait sur le registre",
-    "body": "Il y avait de l'XP dessous. Des séances passées ne t'avaient pas tout payé, voici ce qu'il manquait.",
+    "title": "Le chat dormait sur ton XP",
+    "body": "Il s'est levé. Certaines de tes séances passées valaient un peu plus que ce qu'on avait compté. La différence est déjà dans ton total.",
     "rules": "Voir le calcul de l'XP"
   },
   "widgetCard": {

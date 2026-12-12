@@ -808,7 +808,7 @@
     "expedition_cancel_start": "Cancel the start",
     "expedition_cancel_start_hint": "You have just set off. You can still turn back.",
     "expedition_pocket_hint": "You can put the phone away, the outing carries on.",
-    "summary_too_short_body_outing": "Your outing lasted {{duration}}. Keep it and its ground and XP count, but it takes 10 minutes to count as a session for your flame or your oath. Or discard it and nothing happened.",
+    "summary_too_short_body_outing": "Your outing lasted {{duration}}. Keep it and the distance and XP count, but your flame needs 10 minutes. Discard it and nothing happened.",
     "expedition_notification_finish": "Finish",
     "expedition_notification_channel": "Outings in progress",
     "expedition_finish_confirm_title": "Finish the outing?",
@@ -965,13 +965,13 @@
   },
   "xp": {
     "title": "How XP is counted",
-    "summary": "XP measures the effort your body put in. Every rule that moves it is on this page.",
+    "summary": "The number shown on a quest is the number you get, and what you earn stays yours. Every rule is below.",
     "unit_title": "The effort sets the XP",
     "unit_body": "Three sets of 12 push-ups are worth 36 XP, one per rep. A rep of a medium exercise counts as three seconds of effort, and a minute of effort is worth 20 XP. Leagues are apart: they count the distance you cover outside, one per kilometre.",
     "promise_title": "The number you see is the number you get",
     "promise_body": "Reach every target of a workout and you get the XP shown on the quest. Doing more adds to it: paid in full up to 25% over the target, then a quarter for each extra rep. A hold stops adding at 25%.",
     "speed_title": "Fast or slow, a rep is worth the same",
-    "speed_body": "Going fast costs you nothing. Only a workout ticked off much faster than anyone could do it is paid for the time you spent on it.",
+    "speed_body": "Going fast costs you nothing. Only a workout ticked off much faster than anyone could do it is capped, at three times the time you spent on it.",
     "rest_title": "Rest earns nothing and costs nothing",
     "rest_body": "Take all the rest you need. Waiting on a reps exercise earns nothing either. Outside, only the seconds the GPS saw you moving count, so a red light is worth nothing. With no signal the clock stands in, for up to 2 hours a day.",
     "movement_title": "Every exercise carries its own price",
@@ -987,7 +987,7 @@
     "ceiling_title": "One session, 2000 XP at most",
     "ceiling_body": "A ceiling no number you type can raise. It exists for the impossible cases, and no session of training comes near it. At the other end, a workout is never worth less than 10 XP.",
     "kept_title": "What you have earned stays earned",
-    "kept_body": "No XP is ever taken back and no level ever drops, even when a rule changes."
+    "kept_body": "No XP is ever taken back and no level ever drops. When a rule changes, it applies to your next sessions."
   },
   "journal": {
     "records_when": "{{when}} · last {{last}}",
@@ -2694,8 +2694,8 @@
     "all_releases": "Every version's notes"
   },
   "xp_repair": {
-    "title": "The cat was asleep on the register",
-    "body": "There was XP underneath. Some of your past sessions had not been paid in full, so here is what was missing.",
+    "title": "The cat was asleep on your XP",
+    "body": "It got up. Some of your past sessions were worth a bit more than we had counted. The difference is already in your total.",
     "rules": "See how XP is counted"
   },
   "widgetCard": {

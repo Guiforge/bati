@@ -835,7 +835,7 @@
     "expedition_cancel_start": "Cancelar la salida",
     "expedition_cancel_start_hint": "Acabas de salir. Aún puedes dar la vuelta.",
     "expedition_pocket_hint": "Puedes guardar el móvil, la salida sigue.",
-    "summary_too_short_body_outing": "Tu salida ha durado {{duration}}. Guárdala y su recorrido y su XP cuentan, pero hacen falta 10 minutos para que cuente como sesión para tu llama o tu juramento. O descártala y aquí no ha pasado nada.",
+    "summary_too_short_body_outing": "Tu salida ha durado {{duration}}. Si la guardas, el recorrido y la XP cuentan, pero tu llama pide 10 minutos. Si la descartas, aquí no ha pasado nada.",
     "expedition_notification_finish": "Terminar",
     "expedition_notification_channel": "Salidas en curso",
     "expedition_finish_confirm_title": "¿Terminar la salida?",
@@ -995,13 +995,13 @@
   },
   "xp": {
     "title": "Cómo se cuenta la XP",
-    "summary": "La XP mide el esfuerzo que ha hecho tu cuerpo. Todas las reglas que mueven la cifra están en esta página.",
+    "summary": "La cifra que muestra una misión es la que recibes, y lo que ganas es tuyo. Todas las reglas están debajo.",
     "unit_title": "El esfuerzo marca la XP",
     "unit_body": "Tres series de 12 flexiones valen 36 XP, una por repetición. Una repetición de un ejercicio medio cuenta como tres segundos de esfuerzo, y un minuto de esfuerzo vale 20 XP. Las leguas van aparte: cuentan la distancia que recorres fuera, una por kilómetro.",
     "promise_title": "La cifra que ves es la que recibes",
     "promise_body": "Alcanza todos los objetivos de un entrenamiento y recibes la XP que muestra la misión. Hacer más suma: se paga entero hasta un 25 % por encima del objetivo, y después un cuarto por cada repetición de más. Un ejercicio estático deja de sumar en ese 25 %.",
     "speed_title": "Rápida o lenta, una repetición vale lo mismo",
-    "speed_body": "Ir rápido no te cuesta nada. Solo un entrenamiento marcado mucho más rápido de lo que se puede hacer se paga por el tiempo que le has dedicado.",
+    "speed_body": "Ir rápido no te cuesta nada. Solo un entrenamiento marcado mucho más rápido de lo que se puede hacer tiene un tope: tres veces el tiempo que le has dedicado.",
     "rest_title": "El descanso no da nada ni quita nada",
     "rest_body": "Descansa todo lo que necesites. Esperar en un ejercicio de repeticiones tampoco da nada. Fuera, solo cuentan los segundos en que el GPS te ha visto moverte: un semáforo en rojo no vale nada. Sin señal, manda el reloj, hasta 2 horas al día.",
     "movement_title": "Cada ejercicio tiene su propio precio",
@@ -1017,7 +1017,7 @@
     "ceiling_title": "Una sesión, 2000 XP como máximo",
     "ceiling_body": "Un tope que ningún número que escribas puede subir. Existe para los casos imposibles, y ninguna sesión se le acerca. En el otro extremo, una sesión de ejercicios nunca vale menos de 10 XP.",
     "kept_title": "Lo ganado, ganado está",
-    "kept_body": "Nunca se quita XP ni se baja de nivel, aunque cambie una regla."
+    "kept_body": "Nunca se quita XP ni se baja de nivel. Cuando cambia una regla, se aplica a tus próximas sesiones."
   },
   "journal": {
     "records_when": "{{when}} · último {{last}}",
@@ -2798,8 +2798,8 @@
     "all_releases": "Las notas de todas las versiones"
   },
   "xp_repair": {
-    "title": "El gato dormía sobre el registro",
-    "body": "Debajo había XP. Algunas de tus sesiones pasadas no se pagaron enteras: aquí tienes lo que faltaba.",
+    "title": "El gato dormía sobre tu XP",
+    "body": "Se ha levantado. Algunas de tus sesiones pasadas valían un poco más de lo que habíamos contado. La diferencia ya está en tu total.",
     "rules": "Ver cómo se calcula la XP"
   },
   "widgetCard": {

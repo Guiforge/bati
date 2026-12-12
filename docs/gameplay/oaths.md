@@ -87,6 +87,13 @@ freeze" item, because neither punishes rest in the first place.
 `swearOath()` replaces any existing oath. A list of simultaneous targets is a todo list, not
 an oath — the weight of the commitment is the point.
 
+An oath can tip over where nobody checks (a flame reaching its day on a rest day, a set corrected
+in the journal): `isFulfilled` is derived, but `fulfilledAt` and the bonus are written only by
+`checkOathFulfilled`. So `swearOath()` (after validating its input) and `breakOath()` first settle
+the old oath through `checkOathFulfilled`, the bonus going to the latest session by the same weekly
+limit and ceiling. An oath not yet kept, or an empty journal, pays nothing. The hero is not told:
+the XP shows in the journal row, and the oath screen has no string for it yet.
+
 ## Swearing: presets first
 
 The default path is a deck of ready-made oaths (`OATH_PRESETS` in [db/oaths.ts](../../db/oaths.ts))

@@ -619,7 +619,7 @@
     "pattern": "Familia de movimiento",
     "pattern_none": "Sin definir",
     "seconds_per_rep": "Segundos por repetición",
-    "seconds_per_rep_hint": "Sirve para estimar cuánto dura una misión.",
+    "seconds_per_rep_hint": "Sirve para estimar cuánto dura una misión y contar su XP.",
     "name_required": "Ponle un nombre al ejercicio.",
     "save_failed": "No se ha podido guardar el ejercicio."
   },

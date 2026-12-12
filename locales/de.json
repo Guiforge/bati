@@ -598,7 +598,7 @@
     "pattern": "Bewegungsfamilie",
     "pattern_none": "Nicht festgelegt",
     "seconds_per_rep": "Sekunden pro Wiederholung",
-    "seconds_per_rep_hint": "Damit wird geschätzt, wie lange eine Quest dauert.",
+    "seconds_per_rep_hint": "Damit werden Dauer und XP einer Quest berechnet.",
     "name_required": "Gib der Übung einen Namen.",
     "save_failed": "Die Übung konnte nicht gespeichert werden."
   },

@@ -468,7 +468,7 @@
     "pattern": "Famille de mouvement",
     "pattern_none": "Non défini",
     "seconds_per_rep": "Secondes par répétition",
-    "seconds_per_rep_hint": "Sert à estimer la durée d'une quête.",
+    "seconds_per_rep_hint": "Sert à estimer la durée d'une quête et à compter son XP.",
     "name_required": "Donne un nom à cet exercice.",
     "save_failed": "Impossible d'enregistrer l'exercice."
   },

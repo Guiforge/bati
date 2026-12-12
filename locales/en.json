@@ -598,7 +598,7 @@
     "pattern": "Movement family",
     "pattern_none": "Unset",
     "seconds_per_rep": "Seconds per rep",
-    "seconds_per_rep_hint": "Used to estimate how long a quest takes.",
+    "seconds_per_rep_hint": "Used to estimate how long a quest takes, and to count its XP.",
     "name_required": "Give the exercise a name.",
     "save_failed": "Could not save the exercise."
   },

@@ -577,7 +577,7 @@
     "pattern": "动作模式",
     "pattern_none": "未设置",
     "seconds_per_rep": "每次秒数",
-    "seconds_per_rep_hint": "用于估算一个任务要花多长时间。",
+    "seconds_per_rep_hint": "用于估算任务时长，并计算经验值。",
     "name_required": "给动作起个名字。",
     "save_failed": "动作保存失败。"
   },

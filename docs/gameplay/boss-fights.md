@@ -83,7 +83,11 @@ says "hold to the beep: the blow lands whole".
 
 Hits are held in memory (`pendingDamage`) and committed by `saveSession`, never before. Damage
 written mid-session survived quitting and was double-counted when a round restarted.
-`restartRound()` refunds exactly the hits of the round being redone, by `roundIndex`.
+`restartRound()` refunds exactly the hits of the round being redone, by `roundIndex`. A refund
+(there and in `updateLastResult`) is the HP the hit really removed (`PendingHit.removed`, read through
+`hpTaken`), not its `damage`: a killing blow of 12 on 5 HP removes 5, and giving back 12 would
+revive a boss the database already has dead. The log keeps the full `damage`. A snapshot saved
+before `removed` existed refunds `damage`, as it did.
 
 `persistSessionDamage` returns a `boolean`. It drops hits without throwing in two cases — the fight
 row is missing, or the boss is already dead — and the store only clears `pendingDamage` when the

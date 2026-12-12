@@ -23,10 +23,12 @@ const SINCE = new Date("2026-09-16T00:00:00Z");
 const SMALLEST_GIFT = 10;
 
 /**
- * What `0091` changed, as it was when these sessions were paid. Read at today's price, a full
- * session of jump squats would look underpaid, and burpees that lost XP would not.
+ * Every price changed since 3.0.1, as it was when these sessions were paid. Read at today's price, a
+ * full session of jump squats would look underpaid, and burpees that lost XP would not. A hero can
+ * skip versions, so a later migration that moves a price adds the old one here:
+ * `db-xp-repair.test.ts` turns red until it does.
  */
-const PRICE_BEFORE_0091: Record<string, Partial<XpSet["exercise"]>> = {
+const PRICE_THEN: Record<string, Partial<XpSet["exercise"]>> = {
   Burpee: { secondsPerRep: 5 },
   "Jump Squat": { secondsPerRep: 2 },
   "Scapular Pull-Up": { secondsPerRep: 2 },
@@ -89,7 +91,7 @@ function worth(sets: SavedSet[]): number | null {
         difficulty: s.difficulty,
         style: s.style,
         perSide: s.sides === 2,
-        ...PRICE_BEFORE_0091[s.enName],
+        ...PRICE_THEN[s.enName],
       },
       target: { type: s.resultType, value: s.prescribedValue ?? s.targetValue ?? s.resultValue },
       result: { type: s.resultType, value: s.resultValue },

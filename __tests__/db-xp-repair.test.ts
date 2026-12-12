@@ -2,6 +2,8 @@
  * The one-time give-back (`db/xpRepair.ts`). What matters most here is who is left alone: a hero
  * who lost nothing must never be told they did.
  */
+
+import worthThen from "./golden/xp-repair-3.0.1.json";
 import { clientMock, createTestDb } from "./helpers/testDb";
 
 let t: ReturnType<typeof createTestDb>;
@@ -154,7 +156,7 @@ test("what cannot be computed for sure is left alone", async () => {
 });
 
 test("the movements repriced in 0091 are read at the price they were paid", async () => {
-  // 36 jump squats at 2 s: 24 XP then, 36 today. 36 burpees at 5 s, hard: 150 then, 90 today.
+  // 36 jump squats at 2 s: 24 XP then, 36 today. 36 burpees at 5 s, hard: 150 then, 120 today.
   const jumps = session({ paid: 24, movement: "Jump Squat" });
   const burpees = session({ paid: 100, movement: "Burpee" });
 
@@ -166,6 +168,23 @@ test("the movements repriced in 0091 are read at the price they were paid", asyn
 
   expect(await gift()).toBe(50 + 20);
   expect([jumps, burpees, scapular, deadlifts, hangs].map(xpOf)).toEqual([24, 150, 24, 120, 48]);
+});
+
+/**
+ * A hero can update from 3.0.1 to any later version, and the repair then reads the prices, the names
+ * and the formula of that day. The figures are what three sets of 40 reps paid in 3.0.1, for each of
+ * its movements. They are history and never change, so there is no way to regenerate them: when this
+ * goes red, teach `db/xpRepair.ts` the old price, or retire the repair.
+ */
+test("every movement of 3.0.1 is still read at what it paid then", async () => {
+  const ids = Object.keys(worthThen).map((movement) => ({
+    movement,
+    id: session({ paid: 0, seconds: 10_000, movement, reps: 40 }),
+  }));
+  await repair().repairUnderpaidSessions();
+  expect(Object.fromEntries(ids.map(({ movement, id }) => [movement, xpOf(id)]))).toEqual(
+    worthThen,
+  );
 });
 
 test("a session tapped through is still bounded by its own clock", async () => {

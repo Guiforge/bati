@@ -181,15 +181,15 @@ export function groupFamilies(buildings: VillageBuilding[], complete: boolean): 
 }
 
 /**
- * Where the link goes: the muscle's own quest filter, the exercises of the style, the outings, the adventures for a deed a
- * campaign raises, or the whole quest list.
+ * Where the link goes: the quests filtered by the building's muscle or style, the outings, the
+ * adventures for a deed a campaign raises, or the whole quest list.
  */
 export function questLink(b: VillageBuilding | null): {
-  pathname: "/(tabs)/quests" | "/(tabs)/adventures" | "/exercises";
+  pathname: "/(tabs)/quests" | "/(tabs)/adventures";
   params: Record<string, string>;
 } {
   const style = b ? buildingDefinitions[b.code].relatedStyle : null;
-  if (style) return { pathname: "/exercises", params: { style } };
+  if (style) return { pathname: "/(tabs)/quests", params: { style } };
   if (b?.relatedMuscle) return { pathname: "/(tabs)/quests", params: { muscle: b.relatedMuscle } };
   if (b?.driver === "leagues") return { pathname: "/(tabs)/quests", params: { outside: "1" } };
   if (b?.driver === "bosses" || b?.driver === "rematches" || b?.driver === "routes") {

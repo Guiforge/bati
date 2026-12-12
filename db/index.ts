@@ -69,6 +69,7 @@ export {
   createQuestTemplate,
   Difficulty,
   deleteQuest,
+  getEligibleQuestIds,
   getQuestById,
   getQuestTemplateById,
   isUserQuest,

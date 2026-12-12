@@ -56,7 +56,7 @@ row can be read without a tap.
      count and never shows a left end larger than "done"; `deedProgress`), the same figure the
      deed fallback of "Next to rise" ranks by; and a sentence under it, "Rank 4 in about 3 outings." (`milestoneLine`).
      Never a number of reps still to do. A link named after what raises it: quests filtered on that
-     muscle, the outings for the High Road, the adventures for the other deeds. When that building
+     muscle or style, the outings for the High Road, the adventures for the other deeds. When that building
      is unbuilt the title reads **Next to build** and there is no bar. On **day one** (`isDayOne`:
      nothing earned beyond the three starters; a walk counts) it states the rule instead, and links
      to the first quest.

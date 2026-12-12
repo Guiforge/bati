@@ -242,10 +242,23 @@ describe("db/xp", () => {
    * worth full price — closing "wait five hours" by opening something nine hundred times cheaper.
    * Effort cannot exceed the window it happened in.
    */
-  test("a session tapped through in twenty seconds is worth twenty seconds", () => {
+  test("a session tapped through in twenty seconds is worth one minute, not nine", () => {
     expect(
       computeSessionXp({ sets: HONEST_SETS, effortCeilingSeconds: 20, userLevel: "medium" }),
-    ).toBe(10);
+    ).toBe(20);
+  });
+
+  // The price of any bound, kept on purpose: a movement its author declared at ten seconds a rep
+  // and done in one is the bound's own case. No seeded quest reaches it (`xp-honest-pay`).
+  test("a movement done more than three times faster than its declared tempo is clipped", () => {
+    const paid = (effortCeilingSeconds: number) =>
+      computeSessionXp({
+        sets: [reps(12, 12, movement("medium", 10))],
+        effortCeilingSeconds,
+        userLevel: "medium",
+      });
+    expect(paid(40)).toBe(40);
+    expect(paid(12)).toBe(12);
   });
 
   /**
@@ -327,7 +340,7 @@ describe("db/xp", () => {
 
     // Halve the window below what the work needed and the credit halves with it — it neither
     // collapses to the clock nor survives untouched.
-    expect(computeSessionXp({ sets, effortCeilingSeconds: 150, userLevel: "medium" })).toBe(150);
+    expect(computeSessionXp({ sets, effortCeilingSeconds: 60, userLevel: "medium" })).toBe(150);
   });
 
   test("the hero's chosen level still scales the reward", () => {

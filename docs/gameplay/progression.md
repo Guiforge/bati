@@ -82,10 +82,15 @@ Three bounds, each answering a different question (`db/xp.ts`):
 | Bound | Value | What it answers |
 | --- | --- | --- |
 | Overshoot allowance | +25%, then 25% of the surplus | Beating a target pays, and keeps paying — it resists rather than stopping. Holds get no tail: a hold's result is a clock, so its overtime is not a claim anyone made. |
-| Effort ceiling | elapsed − pauses − **rest taken**, ×1.2 | Nobody exercised for more seconds than the window allowed. A ceiling, never a source. |
+| Effort ceiling | (elapsed − pauses − **rest taken**), at most twice the estimate, ×3 | A session tapped through is not training. A ceiling, never a source, and never one an honest pace meets. |
 | `MAX_SESSION_XP` | 2000 | The only bound no hero input can raise. Rounds, targets, tempo and results are all typed in, so a cap derived from them caps nothing. |
 
 Rest is not effort, and does not appear on either side: not in the payout, and not in the ceiling.
+
+Both halves of that ceiling took XP from honest heroes until 3.0.1. At ×1.2, one rep a second lost XP
+on 72 of the 102 seeded quest and level pairs. And the rest came out of a duration already cut at
+twice the estimate, so five minutes between sets paid 10 XP for a whole session. Only the cheater's
+side had tests; `__tests__/xp-honest-pay.test.ts` now plays every seeded workout from both.
 
 ### Ground is priced by the way out, not by the movement
 

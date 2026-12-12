@@ -1007,9 +1007,14 @@ function sessionClock({
     return { durationSeconds, effortCeilingSeconds: moving };
   }
 
+  const awakeSeconds = Math.max(0, measuredSeconds - restTakenSeconds);
   return {
     durationSeconds,
-    effortCeilingSeconds: Math.max(0, durationSeconds - restTakenSeconds),
+    // Rest comes out of the clock, never out of `durationSeconds`: that one is already cut at twice
+    // the estimate, and taking the rest from it paid 10 XP for a whole session with long rests.
+    effortCeilingSeconds: isOutingSession(quest)
+      ? Math.min(awakeSeconds, durationSeconds)
+      : Math.min(awakeSeconds, estimateQuestSeconds(quest) * 2),
   };
 }
 

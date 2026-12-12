@@ -44,12 +44,13 @@ export const OVERSHOOT_DECAY = 0.25;
  * How much faster than the catalogue's tempo a hero is allowed to be before the clock stops
  * believing them.
  *
- * Nobody can have exercised for more seconds than the session's effort window lasted, so this
- * bound is physical rather than tuned — 1.2 is the slack for a hero who genuinely moves faster
- * than `secondsPerRep` says. It is what makes tapping fifty sets through in twenty seconds worth
- * twenty seconds, and it is a *ceiling* on effort, never a floor: waiting still earns nothing.
+ * It exists against sessions tapped through, not against speed: at 1.2 a hero doing one rep a
+ * second lost XP on 72 of the 102 seeded quest and level pairs, with nothing on screen to say why.
+ * 3 is the smallest round figure that clips none of them (`xp-honest-pay.test.ts` plays them all).
+ * Tapping fifty sets through in twenty seconds is still worth one minute, and it is a *ceiling* on
+ * effort, never a floor: waiting still earns nothing.
  */
-export const SPEED_ALLOWANCE = 1.2;
+export const SPEED_ALLOWANCE = 3;
 
 /**
  * The one bound no hero input can raise.

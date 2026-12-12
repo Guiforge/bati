@@ -32,7 +32,7 @@ export { staticOrder } from "./order";
 export { roadsAt } from "./roads";
 export { shadowsOf } from "./shadows";
 export { skirtsConfig } from "./skirts";
-export const imageFingerprint = "3f47e8e5bd4add55";
+export const imageFingerprint = "32773f25d858db3e";
 const actorSheets = {
   acolyte: {
     asleep: {
@@ -5507,6 +5507,42 @@ const animalSheets = {
       h: 106,
       src: require("../../../assets/images/village/iso/creatures/bird_bande.nuit.webp"),
       w: 426,
+    },
+    rows: 1,
+  },
+  cat: {
+    anchor: [78.5, 128],
+    columns: 3,
+    day: {
+      h: 128,
+      src: require("../../../assets/images/village/iso/creatures/cat_bande.webp"),
+      w: 471,
+    },
+    fps: 8,
+    frame: [157, 128],
+    frames: 3,
+    night: {
+      h: 128,
+      src: require("../../../assets/images/village/iso/creatures/cat_bande.nuit.webp"),
+      w: 471,
+    },
+    rows: 1,
+  },
+  cat_hall: {
+    anchor: [78.5, 128],
+    columns: 3,
+    day: {
+      h: 128,
+      src: require("../../../assets/images/village/iso/creatures/cat_bande.webp"),
+      w: 471,
+    },
+    fps: 8,
+    frame: [157, 128],
+    frames: 3,
+    night: {
+      h: 128,
+      src: require("../../../assets/images/village/iso/creatures/cat_bande.nuit.webp"),
+      w: 471,
     },
     rows: 1,
   },

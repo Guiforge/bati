@@ -20,7 +20,7 @@ export const config = {
     frame: [157, 128],
     frames: 3,
     night: { h: 128, key: "assets/images/village/iso/creatures/cat_bande.nuit.webp", w: 471 },
-    production: false,
+    production: true,
     rows: 1,
   },
   cat_hall: {
@@ -31,7 +31,7 @@ export const config = {
     frame: [157, 128],
     frames: 3,
     night: { h: 128, key: "assets/images/village/iso/creatures/cat_bande.nuit.webp", w: 471 },
-    production: false,
+    production: true,
     rows: 1,
   },
   dragon: {

@@ -17,7 +17,7 @@
     "anchor": [78.5, 128],
     "day": "assets/images/village/iso/creatures/cat_bande.webp",
     "night": "assets/images/village/iso/creatures/cat_bande.nuit.webp",
-    "production": false
+    "production": true
   },
   "rest": [2],
   "rare": {

@@ -407,9 +407,9 @@ describe("published art", () => {
       new Set([...text.matchAll(/require\("([^"]+)"\)/g)].map((m) => m[1]));
     const app = requires(APP_TEXT);
     const devOnly = [...requires(DEV_TEXT)].filter((r) => r !== undefined && !app.has(r));
-    // cat and mouse sheets: no provenance entry yet (`npm run engine -- assets`)
+    // mouse sheet: no provenance entry yet (`npm run engine -- assets`)
     expect(
-      devOnly.filter((r) => !r?.includes("/blockout/") && !/(cat|mouse)_bande/.test(r ?? "")),
+      devOnly.filter((r) => !r?.includes("/blockout/") && !/mouse_bande/.test(r ?? "")),
     ).toEqual([]);
   });
 });

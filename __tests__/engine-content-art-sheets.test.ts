@@ -45,8 +45,8 @@ const strip = (n: number, fw: number, fh: number, anchor: [number, number], file
   fps: 8,
   day: img(`${I}/creatures/${file}.webp`, n * fw, fh),
   night: img(`${I}/creatures/${file}.nuit.webp`, n * fw, fh),
-  // the cat and the mouse have no provenance entry yet, so the app leaves them out
-  production: !["cat_bande", "mouse_bande"].includes(file),
+  // the mouse has no provenance entry yet, so the app leaves it out
+  production: file !== "mouse_bande",
 });
 const face = (id: string, anchor: [number, number], back: boolean) => {
   const key = `${I}/${back ? "blockout/" : ""}pieces/villageois_${id}_${back ? "dos" : "face"}.webp`;
@@ -372,9 +372,7 @@ describe("sheets in the app and dev indexes", () => {
     );
     expect(Object.keys(exported(app, "animalSheets") as object).sort()).toEqual(
       Object.keys(sh.animalSheets)
-        .filter(
-          (k) => !["cat", "cat_hall", "mice", "dragon", "fireflies", "hen", "hen_barn"].includes(k),
-        )
+        .filter((k) => !["mice", "dragon", "fireflies", "hen", "hen_barn"].includes(k))
         .sort(),
     );
     // G8L-19c, G8L-25, G8L-25b: the painted smoke and flame sheets and the rig parts are production art

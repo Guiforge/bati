@@ -190,7 +190,7 @@ Tiggy est la minette du village : une écaille de tortue, noire fondue de brun, 
 - **Elle ne parle pas.** Les autres parlent d'elle. Si le joueur la rencontre pour la première fois, la phrase dit qui elle est : « Tiggy, la minette du village ».
 - **Elle n'excuse pas une erreur.** Quand Bati s'est trompé, la phrase le dit aussi (« de l'XP oublié », la carte du rattrapage, `xp_repair`).
 
-Dans l'app : la carte du rattrapage d'XP et une ligne de semaine tenue (`tonight_week_kept_4`). Le chat peint sur la carte du village est encore noir et blanc : à repeindre en écaille de tortue.
+Dans l'app : la carte du rattrapage d'XP et une ligne de semaine tenue (`tonight_week_kept_4`). Sur la carte, c'est elle qui marche sur le rempart et qu'on voit près de la Salle des héros (`cat_bande.webp`).
 
 ### Le visage de Bati
 
@@ -375,7 +375,7 @@ Sur la carte : au palier `mythic`, un dragon dort dans la grotte sur le tas, et 
 **La Salle des héros**
 Fiche : « On y grave le nom de chaque route menée jusqu'au bout, et le chat y fait ses griffes. »
 Dans l'app (v3.0) : elle compte les **routes** finies, les aventures sans boss, rejouées comprises (« La route du bûcheron », « Le Chemin de l'Écuyer »), rangs à 1, 2, 4, 7 et 10. Les routes sont deux aujourd'hui, et le village les refait volontiers.
-Sur la carte : un chat s'est installé dedans, deux statues de guerriers de pierre gardent la porte au `mythic`. Le héros de bronze du monument, sur la place, est un héros si ancien que son socle est illisible. Il serait vexé de le savoir.
+Sur la carte : Tiggy s'est installée dedans, deux statues de guerriers de pierre gardent la porte au `mythic`. Le héros de bronze du monument, sur la place, est un héros si ancien que son socle est illisible. Il serait vexé de le savoir.
 
 **L'Arène des champions**
 Fiche : « Les vantards y reviennent pour leur revanche. La Championne compte les points. »

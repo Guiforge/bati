@@ -41,6 +41,7 @@ const mockReads = {
   rhythm: false,
   breakOffer: false,
   widget: false,
+  xpGift: 0,
 };
 jest.mock("@/src/deviceSync", () => ({
   lostSync: async () => mockReads.lost,
@@ -60,6 +61,7 @@ jest.mock("@/db/lightWeek", () => ({
   lightWeekUntil: async () => (mockReads.rhythm ? new Date() : null),
 }));
 jest.mock("@/db/pause", () => ({ getActivePause: async () => null, getZone: async () => null }));
+jest.mock("@/db/xpRepair", () => ({ getXpRepairGift: async () => mockReads.xpGift }));
 jest.mock("@/src/breakOffer", () => ({ breakOfferDue: async () => mockReads.breakOffer }));
 jest.mock("@/src/widgetOffer", () => ({ widgetOfferDue: async () => mockReads.widget }));
 jest.mock("@/src/passwordReminders", () => ({ passwordCheckDue: async () => mockReads.password }));
@@ -77,6 +79,7 @@ jest.mock("@/components/home/BreakOfferCard", () => ({ BreakOfferCard: stub("hom
 jest.mock("@/components/home/RhythmLine", () => ({ RhythmLine: stub("home-rhythm") }));
 jest.mock("@/components/home/SyncCard", () => ({ SyncCard: stub("home-sync-lost") }));
 jest.mock("@/components/home/WhatsNewCard", () => ({ WhatsNewCard: stub("home-whats-new-open") }));
+jest.mock("@/components/home/XpRepairCard", () => ({ XpRepairCard: stub("home-xp-repair") }));
 jest.mock("@/components/home/UpdateCard", () => ({ UpdateCard: stub("home-update-dismiss") }));
 jest.mock("@/components/home/ProtectCard", () => ({ ProtectCard: stub("home-protect") }));
 jest.mock("@/components/home/ReminderCard", () => ({ ReminderCard: stub("home-reminder-offer") }));
@@ -94,6 +97,7 @@ const ALL = [
   "home-light-week",
   "home-rhythm",
   "home-break-offer",
+  "home-xp-repair",
   "home-whats-new-open",
   "home-update-dismiss",
   "home-protect",
@@ -103,7 +107,7 @@ const ALL = [
 ];
 
 async function mount() {
-  await render(
+  return await render(
     <TamaguiProvider config={config} defaultTheme="dark">
       <NoticeSlot />
     </TamaguiProvider>,
@@ -124,6 +128,7 @@ beforeEach(() => {
     rhythm: false,
     breakOffer: false,
     widget: true,
+    xpGift: 0,
   });
   useSettingsStore.setState({ updateCheckEnabled: true });
 });
@@ -132,6 +137,18 @@ describe("NoticeSlot", () => {
   test("with every notice due, only the interrupted session shows", async () => {
     await mount();
     await waitFor(() => expect(shown()).toEqual(["home-recovery"]));
+  });
+
+  test("XP given back speaks before the release notes, and only to a hero who got some", async () => {
+    mockRecovery.recoverableSession = null;
+    Object.assign(mockReads, { lost: null, lightWeek: null, xpGift: 240 });
+    const view = await mount();
+    await waitFor(() => expect(shown()).toEqual(["home-xp-repair"]));
+    await view.unmount();
+
+    mockReads.xpGift = 0;
+    await mount();
+    await waitFor(() => expect(shown()).toEqual(["home-whats-new-open"]));
   });
 
   test("without a session to resume, only the sync notice shows", async () => {

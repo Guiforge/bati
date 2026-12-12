@@ -169,8 +169,8 @@ phone size; the accent is chosen in the session (§13 rows 5 and 13), not here.
 | `villageois_watcher_dos` | missing: blockout, day and night | 768 x 768 | 5 480 B |
 | `hen` (`content/village/life/hen.json`) | missing: blockout strip, night is the day file | 450 x 95, 3 frames | 16 064 B |
 
-The cat, birds and mice already have their own night strips; they are `production: false` for judging, not for paint, and
-are not briefed. The dragon and the fireflies have no image (`day` and `night` are `null`): they are drawn by code and
+The cat, birds and mice already have their own night strips and are not briefed. The mice are still `production: false`;
+the cat was repainted as Tiggy on 2026-12-12 (`docs/product/lore.md`) and ships. The dragon and the fireflies have no image (`day` and `night` are `null`): they are drawn by code and
 are not briefed either.
 
 ### Plinths at contact edges

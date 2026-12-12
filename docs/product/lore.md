@@ -179,7 +179,18 @@ Les six gardiens, une phrase chacun, pour la Chronique et pour le pinceau :
 - **L'hermine.** On la voit quand elle le décide.
 - **Le sanglier.** Il fonce tout droit et passe à travers les haies.
 
-Le chien de la Tente reste un chien. La chèvre, le chat, la poule, la cigogne restent des animaux du décor. Aucun n'est le gardien.
+Le chien de la Tente reste un chien. La chèvre, la poule, la cigogne restent des animaux du décor. Aucun n'est le gardien, et Tiggy non plus.
+
+### Tiggy
+
+Tiggy est la minette du village : une écaille de tortue, noire fondue de brun, une tache crème au-dessus d'un œil, le menton clair. C'est elle, le chat de la Grange, celui de l'escalier de la Tour et celui de la Salle des héros. On la voit dormir aux trois endroits le même soir, et personne n'a réussi à compter les chats.
+
+- **Farceuse.** Elle cache tout ce qui brille, puis elle dort dessus. On retrouve toujours ce qu'elle a pris, elle ne casse rien et ne fait perdre rien à personne.
+- **Un peu magique, sans preuve.** On s'étonne, on n'explique pas. Elle n'a aucun pouvoir sur le jeu : pas d'XP en cadeau, pas de bonus, pas de rang.
+- **Elle ne parle pas.** Les autres parlent d'elle. Si le joueur la rencontre pour la première fois, la phrase dit qui elle est : « Tiggy, la minette du village ».
+- **Elle n'excuse pas une erreur.** Quand Bati s'est trompé, la phrase le dit aussi (« de l'XP oublié », la carte du rattrapage, `xp_repair`).
+
+Dans l'app : la carte du rattrapage d'XP et une ligne de semaine tenue (`tonight_week_kept_4`). Sur la carte, c'est elle qui marche sur le rempart et qu'on voit près de la Salle des héros (`cat_bande.webp`).
 
 ### Le visage de Bati
 
@@ -364,7 +375,7 @@ Sur la carte : au palier `mythic`, un dragon dort dans la grotte sur le tas, et 
 **La Salle des héros**
 Fiche : « On y grave le nom de chaque route menée jusqu'au bout, et le chat y fait ses griffes. »
 Dans l'app (v3.0) : elle compte les **routes** finies, les aventures sans boss, rejouées comprises (« La route du bûcheron », « Le Chemin de l'Écuyer »), rangs à 1, 2, 4, 7 et 10. Les routes sont deux aujourd'hui, et le village les refait volontiers.
-Sur la carte : un chat s'est installé dedans, deux statues de guerriers de pierre gardent la porte au `mythic`. Le héros de bronze du monument, sur la place, est un héros si ancien que son socle est illisible. Il serait vexé de le savoir.
+Sur la carte : Tiggy s'est installée dedans, deux statues de guerriers de pierre gardent la porte au `mythic`. Le héros de bronze du monument, sur la place, est un héros si ancien que son socle est illisible. Il serait vexé de le savoir.
 
 **L'Arène des champions**
 Fiche : « Les vantards y reviennent pour leur revanche. La Championne compte les points. »
@@ -779,7 +790,7 @@ Quota de la semaine tenu (six lignes, la rotation d'un événement hebdomadaire 
    en : "The mayor watched the Flame hold all week and calls it a personal tribute."
 4. « Semaine tenue. Le Forgeron a hoché la tête, ce qui compte double chez lui. »
    en : "Week kept. The Smith nodded, which from him counts twice."
-5. « Le feu de camp tient bon, et le chat est descendu de la Grange pour s'y chauffer. »
+5. « Le feu de camp tient bon, et Tiggy, la minette du village, est descendue de la Grange pour s'y chauffer. »
    en : "The square smells of dry wood, and the cat has come down from the barn."
 6. « Quota de la semaine tenu. La Guetteuse l'a souligné deux fois dans son registre. »
    en : "The count is right this week. The Watcher underlined it in the road register."
@@ -1427,7 +1438,7 @@ Une phrase par nom, celle qui s'ouvrira au tap. Seulement ce qui existe.
 - **Armurerie :** la salle où le Forgeron range les armures.
 - **Fontaine :** la fontaine où le pêcheur tente sa chance.
 - **Observatoire :** la coupole d'où le Sage regarde le ciel, et la taverne.
-- **Grange :** la réserve de foin, et le domaine du chat.
+- **Grange :** la réserve de foin, et le domaine de Tiggy.
 - **Antre du dragon :** une grotte en forme de mâchoire, où le village range ce que les visiteurs oublient.
 - **Salle des héros :** la salle où l'on grave les routes finies.
 - **Arène des champions :** les gradins des revanches, où la Championne compte les points.

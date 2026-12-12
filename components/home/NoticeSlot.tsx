@@ -13,9 +13,11 @@ import { syncNoticeKind } from "@/components/home/syncNoticeKind";
 import { UpdateCard } from "@/components/home/UpdateCard";
 import { WhatsNewCard } from "@/components/home/WhatsNewCard";
 import { WidgetCard } from "@/components/home/WidgetCard";
+import { XpRepairCard } from "@/components/home/XpRepairCard";
 import { SessionRecoveryCard } from "@/components/session/SessionRecoveryCard";
 import { lightWeekReason, lightWeekUntil } from "@/db/lightWeek";
 import { getActivePause, getZone, type Zone } from "@/db/pause";
+import { getXpRepairGift } from "@/db/xpRepair";
 import { useSessionRecovery } from "@/hooks/useSessionRecovery";
 import { breakOfferDue } from "@/src/breakOffer";
 import { lastMerge, lostSync, p2pApart, syncHealth } from "@/src/deviceSync";
@@ -59,6 +61,7 @@ function Slot({ onLightWeekAnswered }: { onLightWeekAnswered?: () => void }) {
   // Null until the first read lands: a loading slot asserts nothing.
   const [present, setPresent] = useState<ReadonlySet<NoticeKind> | null>(null);
   const [zone, setZone] = useState<Zone | null>(null);
+  const [gift, setGift] = useState(0);
 
   useFocusEffect(
     useCallback(() => {
@@ -67,6 +70,7 @@ function Slot({ onLightWeekAnswered }: { onLightWeekAnswered?: () => void }) {
         lostSync(),
         syncHealth(),
         lastMerge(),
+        getXpRepairGift(),
         hasUnseenNotes(),
         updateEnabled ? checkForUpdate() : null,
         protectCardVisible(),
@@ -85,6 +89,7 @@ function Slot({ onLightWeekAnswered }: { onLightWeekAnswered?: () => void }) {
             lost,
             health,
             merge,
+            xpGift,
             notes,
             update,
             protect,
@@ -113,6 +118,7 @@ function Slot({ onLightWeekAnswered }: { onLightWeekAnswered?: () => void }) {
               ["lightWeek", lightWeek !== null],
               ["rhythm", pause !== null || weekUntil !== null],
               ["breakOffer", breakOffer],
+              ["xpRepair", xpGift > 0],
               ["whatsNew", notes && releaseNotes(language).length > 0],
               ["update", update !== null],
               ["protect", protect],
@@ -122,6 +128,7 @@ function Slot({ onLightWeekAnswered }: { onLightWeekAnswered?: () => void }) {
               ["passwordCheck", password],
             ];
             setZone(sparedZone);
+            setGift(xpGift);
             setPresent(new Set(due.filter(([, on]) => on).map(([kind]) => kind)));
           },
         )
@@ -156,6 +163,8 @@ function Slot({ onLightWeekAnswered }: { onLightWeekAnswered?: () => void }) {
       return (
         <RhythmLine {...(onLightWeekAnswered ? { onLightWeekEnded: onLightWeekAnswered } : {})} />
       );
+    case "xpRepair":
+      return <XpRepairCard xp={gift} />;
     case "whatsNew":
       return <WhatsNewCard />;
     case "update":

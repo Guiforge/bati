@@ -2833,6 +2833,18 @@
       "licence": "restyle of the render above — same licence, no new source introduced"
     }
   },
+  "assets/images/notices/tiggy_on_the_register.webp": {
+    "model": "flux-3-image-klein",
+    "provider": "Black Forest Labs (direct API)",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
+    "prompt": "a dark tortoiseshell cat, about four fifths black and smoky charcoal-brown, with only faint brindled wisps of muted tawny brown and dusty beige blended into the dark fur, never bright orange, no spots, no stripes, no white; the face is black, with one single tawny-and-cream patch above the eye on the right side of the picture, a tiny tawny fleck on the forehead and a small cream chin; tall pointed black ears, black nose, plain solid black tail, black paws except one front paw with beige toes. Seen from above, the cat is fast asleep flat on its back on an open old ledger, belly up, smoky grey-brown belly, completely relaxed, two front paws folded in the air over its chest, hind legs flopped open, two-tone face toward the viewer with eyes shut, black tail hanging over the edge of the book. Funny and tender. Five or six big bright golden sparks and four-point stars slip out from under the cat and float up in a warm glow. The whole open book and the whole cat fit inside the square frame with a clear margin on all four sides. Blank parchment pages with faint ruled lines, no writing.  One unbroken flat field of very dark blue-black (#15171C) fills the whole frame, no vignette, no texture. Dark-fantasy Franco-Belgian graphic-novel illustration: thick confident black ink outlines, flat cel-shaded colour fills with hard-edged shadows, no soft airbrushing, a crisp warm rim light. Bold simple silhouette, very few details, readable at thumbnail size. No text, no letters, no digits, no symbols, no people, no logo.",
+    "seed": 2,
+    "width": 1024,
+    "height": 1024,
+    "generated": "2026-12-12",
+    "references": [],
+    "derived": "1024 px render, corner flood-fill (fuzz 6%) of the background to #15171C, trimmed to its subject with an 8 px margin, resized to 440 px wide, webp q84"
+  },
   "assets/images/quests/arcane_gauntlet.webp": {
     "model": "flux-2-pro-preview",
     "provider": "Black Forest Labs (direct API)",
@@ -4984,6 +4996,30 @@
     "model": "none (composed from bird_bande.webp by script)",
     "derived_from": ["assets/images/village/iso/creatures/bird_bande.webp"],
     "how": "The flock of a living-village lot (fix5): seven birds of bird_bande.webp (its wings-up and wings-down frames, scaled 0.5 to 0.72) in a loose V. fix7: a 4-frame flap strip (4 x 460x230), each bird cycling up, up, down, down from its own phase and lifting 2 art px on the downstroke, by ~/.cache/bati-art-loop/iso/gardien/flock/flock7.py, no paid call. Air draws it painted, its sheet sliding to the wing beat. WebP q88 with alpha."
+  },
+  "assets/images/village/iso/creatures/cat_bande.nuit.webp": {
+    "model": "flux-3-image-klein",
+    "provider": "Black Forest Labs (direct API)",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
+    "prompt": "Game sprite sheet: exactly three drawings of the very same cat in one horizontal row, evenly spaced, same size, same ground line, wide empty gaps between them. The cat is a small dark tortoiseshell cat, about three quarters black and smoky charcoal, with four or five large irregular cloud-shaped blotches of tawny brown and dusty beige with ragged soft edges, like spilled paint: one on the shoulder, one on the flank, one on the hip, one on the back. Never parallel bands, never a tabby, the rest of the coat is solid black, a black face with one single bold cream-and-tawny patch above one eye, small cream chin, green eyes, tall pointed black ears, plain black tail, three black paws and one cream front paw, no white chest, no stripes. Left drawing: the cat walks to the right, seen in three-quarter view from slightly above, tail raised in a curve, near front leg lifted and reaching forward, knee bent. Middle drawing: the same walk to the right one step later, all four paws on the ground, legs closer together, tail raised the same way. Right drawing: the same cat sits upright facing right in three-quarter view, tail wrapped round its feet, a mischievous half-smile. Franco-Belgian comic style, clean dark ink outline, flat cel-shaded colours with one soft shadow tone, light from the upper left, a thin lighter edge along the back so the dark coat reads on a dark ground. Plain flat uniform bright green (#00C000) background everywhere, no ground, no cast shadow, no text, no frame, no props.",
+    "seed": 16,
+    "width": 1536,
+    "height": 512,
+    "generated": "2026-12-12",
+    "references": [],
+    "derived": "the day sheet below, recoloured by one linear map per channel fitted on the previous cat's day and night pixels, webp q88"
+  },
+  "assets/images/village/iso/creatures/cat_bande.webp": {
+    "model": "flux-3-image-klein",
+    "provider": "Black Forest Labs (direct API)",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
+    "prompt": "Game sprite sheet: exactly three drawings of the very same cat in one horizontal row, evenly spaced, same size, same ground line, wide empty gaps between them. The cat is a small dark tortoiseshell cat, about three quarters black and smoky charcoal, with four or five large irregular cloud-shaped blotches of tawny brown and dusty beige with ragged soft edges, like spilled paint: one on the shoulder, one on the flank, one on the hip, one on the back. Never parallel bands, never a tabby, the rest of the coat is solid black, a black face with one single bold cream-and-tawny patch above one eye, small cream chin, green eyes, tall pointed black ears, plain black tail, three black paws and one cream front paw, no white chest, no stripes. Left drawing: the cat walks to the right, seen in three-quarter view from slightly above, tail raised in a curve, near front leg lifted and reaching forward, knee bent. Middle drawing: the same walk to the right one step later, all four paws on the ground, legs closer together, tail raised the same way. Right drawing: the same cat sits upright facing right in three-quarter view, tail wrapped round its feet, a mischievous half-smile. Franco-Belgian comic style, clean dark ink outline, flat cel-shaded colours with one soft shadow tone, light from the upper left, a thin lighter edge along the back so the dark coat reads on a dark ground. Plain flat uniform bright green (#00C000) background everywhere, no ground, no cast shadow, no text, no frame, no props.",
+    "seed": 16,
+    "width": 1536,
+    "height": 512,
+    "generated": "2026-12-12",
+    "references": [],
+    "derived": "green background keyed out, the three poses cut apart, scaled together to 37 % and set on the previous sheet's frames (3 of 157x128, feet on the same line), webp q88"
   },
   "assets/images/village/iso/creatures/guardian_bear_adult.nuit.webp": {
     "model": "gpt-image-2.6-sunburst (OpenAI Images API), quality high, complexity medium",

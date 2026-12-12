@@ -242,10 +242,23 @@ describe("db/xp", () => {
    * worth full price — closing "wait five hours" by opening something nine hundred times cheaper.
    * Effort cannot exceed the window it happened in.
    */
-  test("a session tapped through in twenty seconds is worth twenty seconds", () => {
+  test("a session tapped through in twenty seconds is worth one minute, not nine", () => {
     expect(
       computeSessionXp({ sets: HONEST_SETS, effortCeilingSeconds: 20, userLevel: "medium" }),
-    ).toBe(10);
+    ).toBe(20);
+  });
+
+  // The price of any bound, kept on purpose: a movement its author declared at ten seconds a rep
+  // and done in one is the bound's own case. No seeded quest reaches it (`xp-honest-pay`).
+  test("a movement done more than three times faster than its declared tempo is clipped", () => {
+    const paid = (effortCeilingSeconds: number) =>
+      computeSessionXp({
+        sets: [reps(12, 12, movement("medium", 10))],
+        effortCeilingSeconds,
+        userLevel: "medium",
+      });
+    expect(paid(40)).toBe(40);
+    expect(paid(12)).toBe(12);
   });
 
   /**
@@ -327,7 +340,7 @@ describe("db/xp", () => {
 
     // Halve the window below what the work needed and the credit halves with it — it neither
     // collapses to the clock nor survives untouched.
-    expect(computeSessionXp({ sets, effortCeilingSeconds: 150, userLevel: "medium" })).toBe(150);
+    expect(computeSessionXp({ sets, effortCeilingSeconds: 60, userLevel: "medium" })).toBe(150);
   });
 
   test("the hero's chosen level still scales the reward", () => {
@@ -358,11 +371,10 @@ describe("db/xp", () => {
     });
     const asWritten = estimateQuestXp(quest(12), "medium");
 
-    // Raised to 100, a quarter over: 15 paid in full, the 110 past the allowance at the
-    // decaying rate. Exactly what the session pays for those reps on a prescribed twelve.
+    // Raised to 100: 15 paid in full, the 85 past the allowance at the decaying rate. Exactly what the session pays for those reps on a prescribed twelve.
     expect(estimateQuestXp(quest(100, 12), "medium")).toBe(
       computeSessionXp({
-        sets: [reps(12, 125)],
+        sets: [reps(12, 100)],
         effortCeilingSeconds: Number.POSITIVE_INFINITY,
         userLevel: "medium",
       }),
@@ -442,7 +454,7 @@ describe("db/xp", () => {
     expect(preview("yoga")).toBeLessThan(preview("strength"));
   });
 
-  test("estimateQuestXp advertises the allowance, and reads no rest column", () => {
+  test("estimateQuestXp promises what the targets pay, and reads no rest column", () => {
     const quest = {
       rounds: 3,
       exercises: Array.from({ length: 4 }, () => ({
@@ -451,8 +463,9 @@ describe("db/xp", () => {
       })),
     };
 
-    // 3 × 4 × 12 reps = 144 XP met exactly, 180 with the full +25% the chip advertises.
-    expect(estimateQuestXp(quest, "medium")).toBe(180);
+    // 3 × 4 × 12 reps. It said 180, the same work beaten by a quarter, and a hero who did the
+    // whole quest was paid 144 with nothing to say why.
+    expect(estimateQuestXp(quest, "medium")).toBe(144);
     expect(
       computeSessionXp({
         sets: Array.from({ length: 12 }, () => reps(12)),

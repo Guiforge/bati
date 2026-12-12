@@ -131,6 +131,8 @@ Every rule is a bug that shipped past a green `tsc` + Biome + jest. The bug behi
 - **The platform tells you what it deprecated once, in a console, after you shipped.** Generated
   XML is fixed by config plugins; `__tests__/android-adaptive.test.ts` reads the prebuild output.
 - **Never write game state before the thing that earned it exists.** Bank it in memory, commit it in `saveSession`.
+- **A number shown before the effort has a test that plays and compares** (`xp-honest-pay.test.ts`).
+- **A limit that cuts a reward is tested from the honest side too**, not only from the cheat's.
 - **A silent `catch` is a bug you find weeks late.** Use `reportError(context, error)`, or write
   down why the silence is deliberate. A Drizzle error message carries its parameters into the
   feedback mail: never bind a secret as one.

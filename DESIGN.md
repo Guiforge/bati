@@ -189,7 +189,7 @@ bare (`bg="primary"`, `p="4"`); a `$` renders nothing, and a lint plugin rejects
   glyph (XP gained, trophies, achievement titles and glyphs, new-record badges, the Victory
   figures, the oath strip's `$goldHairline`). Oath progress bars sit on a `$gold800` track and the
   village tier bar is gold. XP is gold everywhere: the Home header's figure and bar (on a
-  `$gold800` track), session details, the "up to +N XP" chips on quest and adventure details,
+  `$gold800` track), session details, the "+N XP" chips on quest and adventure details,
   Victory's level gauge, the Journal's level card (figure and gauge) and the "+N XP" segment of a
   history row. The Journal's XP caption is gold Inter, never ash. Braise is *done*: it marks the action, never the prize. Only gold and
   fire are drawn as colours; the other resources are white game-icons glyphs.

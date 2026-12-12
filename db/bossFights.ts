@@ -248,7 +248,17 @@ export type PendingHit = {
    * two computations disagree about whether this exercise can damage a boss at all.
    */
   style: ExerciseStyle;
+  /**
+   * The HP this hit really took off: `damage` capped by what the boss had left. A killing blow
+   * of 12 on 5 HP removes 5, and a refund of 12 would revive the boss. Optional because a
+   * snapshot saved before it existed has none; `hpTaken` falls back to `damage`. The log keeps
+   * `damage`, the full blow.
+   */
+  removed?: number;
 };
+
+/** What to give back when this hit is undone. */
+export const hpTaken = (hit: PendingHit): number => hit.removed ?? hit.damage;
 
 /** The fight fields the damage maths reads. Keeps `computeDamage` callable on an in-memory fight. */
 type DamageableFight = Pick<

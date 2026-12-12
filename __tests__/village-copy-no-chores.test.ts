@@ -646,9 +646,9 @@ const ALLOWED_COUNTS: Record<string, Allowed> = {
   // A fact about the outing just ended; {{duration}} is how long it lasted.
   "session.summary_too_short_body_outing": {
     why: "fait",
-    fr: "Ta sortie a duré {{duration}}. Garde-la et elle compte pour ta flamme et ton serment, ou jette-la, et il ne s'est rien passé.",
-    en: "Your outing lasted {{duration}}. Keep it and it counts toward your flame and your oath, or discard it and nothing happened.",
-    es: "Tu salida ha durado {{duration}}. Guárdala y cuenta para tu llama y tu juramento, o descártala y aquí no ha pasado nada.",
+    fr: "Ta sortie a duré {{duration}}. Si tu la gardes, le trajet et l'XP comptent, mais il faut 10 minutes pour ta flamme. Si tu la jettes, il ne s'est rien passé.",
+    en: "Your outing lasted {{duration}}. Keep it and the distance and XP count, but your flame needs 10 minutes. Discard it and nothing happened.",
+    es: "Tu salida ha durado {{duration}}. Si la guardas, el recorrido y la XP cuentan, pero tu llama pide 10 minutos. Si la descartas, aquí no ha pasado nada.",
   },
   "village.foot": {
     why: "règle",

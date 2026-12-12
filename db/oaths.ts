@@ -1,10 +1,10 @@
-import { differenceInCalendarWeeks, isSameWeek, startOfWeek } from "date-fns";
-import { and, eq, gte, sql } from "drizzle-orm";
+import { differenceInCalendarWeeks, getUnixTime, isSameWeek, startOfWeek } from "date-fns";
+import { and, desc, eq, gte, sql } from "drizzle-orm";
 import { getWeekStart } from "@/constants/dateFormatters";
 import { DEFAULT_WEEKLY_TARGET } from "@/constants/weeklyTargets";
 import { type AppLanguage, type Localized, resolveAppLanguage } from "@/src/i18n/deviceLanguage";
 import { db, schema, type TransactionTx, transactionOrFallback } from "./client";
-import { countsAsSession } from "./completed";
+import { addBonusXpToSession, countsAsSession } from "./completed";
 import { METRES_PER_LEAGUE, totalLeaguesM } from "./gps";
 import { isFrozenFor } from "./pause";
 import { getPreference, preferences, setPreference } from "./preferences";
@@ -231,6 +231,8 @@ export async function swearOath(input: {
     throw new Error(`Oath metric "${input.metric}" requires an exerciseId`);
   }
 
+  await settleOath();
+
   const oath: Oath = {
     metric: input.metric,
     exerciseId,
@@ -254,6 +256,7 @@ export async function swearOath(input: {
  * row lost to the other device's older oath at the next merge, and the broken oath came back.
  */
 export async function breakOath(): Promise<void> {
+  await settleOath();
   await setPreference(OATH_KEY, "");
   invalidateStreakInfo();
 }
@@ -508,4 +511,29 @@ export async function checkOathFulfilled(
     await setPreference(OATH_KEY, JSON.stringify(fulfilled), tx);
   });
   return await toProgress(fulfilled);
+}
+
+/**
+ * Pay an oath that is kept but was never settled, before it is replaced or abandoned.
+ *
+ * `isFulfilled` is derived, while `fulfilledAt` and the bonus are written only when something
+ * calls `checkOathFulfilled` (saveSession, hand entries). An oath that tips over elsewhere (a
+ * flame reaching its day on a rest day, a set corrected in the journal) reads "fulfilled" and was
+ * then overwritten or erased unpaid. The bonus goes to the latest session, through the same
+ * transaction, weekly limit and 2000 ceiling as any other.
+ *
+ * Only when a session was done under the oath. The form accepts a target already met, so without
+ * this, swearing one and dropping it paid 250 XP every week to a hero who never trained.
+ */
+async function settleOath(): Promise<void> {
+  const oath = await getOath();
+  if (!oath) return;
+  const [latest] = await db
+    .select({ id: completedQuest.id, performedAt: completedQuest.performedAt })
+    .from(completedQuest)
+    .orderBy(desc(completedQuest.performedAt), desc(completedQuest.id))
+    .limit(1);
+  // The journal keeps whole seconds, the oath milliseconds.
+  if (!latest || getUnixTime(latest.performedAt) < getUnixTime(new Date(oath.swornAt))) return;
+  await checkOathFulfilled((tx) => addBonusXpToSession(latest.id, OATH_XP_BONUS, tx));
 }

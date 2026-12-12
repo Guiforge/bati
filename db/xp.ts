@@ -44,12 +44,13 @@ export const OVERSHOOT_DECAY = 0.25;
  * How much faster than the catalogue's tempo a hero is allowed to be before the clock stops
  * believing them.
  *
- * Nobody can have exercised for more seconds than the session's effort window lasted, so this
- * bound is physical rather than tuned — 1.2 is the slack for a hero who genuinely moves faster
- * than `secondsPerRep` says. It is what makes tapping fifty sets through in twenty seconds worth
- * twenty seconds, and it is a *ceiling* on effort, never a floor: waiting still earns nothing.
+ * It exists against sessions tapped through, not against speed: at 1.2 a hero doing one rep a
+ * second lost XP on 72 of the 102 seeded quest and level pairs, with nothing on screen to say why.
+ * 3 is the smallest round figure that clips none of them (`xp-honest-pay.test.ts` plays them all).
+ * Tapping fifty sets through in twenty seconds is still worth one minute, and it is a *ceiling* on
+ * effort, never a floor: waiting still earns nothing.
  */
-export const SPEED_ALLOWANCE = 1.2;
+export const SPEED_ALLOWANCE = 3;
 
 /**
  * The one bound no hero input can raise.
@@ -352,57 +353,45 @@ export type EstimateQuestXpInput = {
 };
 
 /**
- * What a quest is worth before it is run — the number the gallery and the quest screen advertise.
+ * What a quest pays for its targets: the number the gallery and the quest screen promise.
  *
- * Two sentences, because a quest is two kinds of thing. For sets it is "up to": a hero who beats
- * every target by the full allowance, which is the ceiling the tag quotes. For ground there is
- * no ceiling to quote, so it is what the suggested duration pays and walking further pays more,
- * which is why the outing tag says `+N XP` and not `up to +N XP`.
+ * It is the session's own formula, run on a session that does exactly what is asked, so the
+ * promise and the pay cannot part ways. It used to price every target beaten by the full
+ * allowance and say "up to": a hero who did the whole quest got a fifth less than the number they
+ * had read, with nothing to say why. Beating a target is now what it always was on the victory
+ * screen, a bonus on top.
  *
- * It reads targets only, so it no longer moves when the rest slider does. That tag was how the
- * rest exploit was found in the first place: dragging rest to 300s advertised +2940 XP, and the
- * screen was telling the truth about a formula that should never have paid for waiting.
- *
- * No effort ceiling and no prior day — an estimate has no clock yet and no history, so it quotes
- * the first hour's rate. A hero who has already walked today earns less than the tag says, which
- * is the one direction an estimate is allowed to be wrong in.
+ * It reads targets only, so it does not move when the rest slider does, and no clock: an estimate
+ * has none yet. No prior day either, so it quotes the first hour's rate outdoors. A hero who has
+ * already walked today earns less than the tag says.
  */
 export function estimateQuestXp(quest: EstimateQuestXpInput, userLevel: DifficultyCode): number {
   const rounds = Math.max(1, Math.round(quest.rounds));
-  const sets = quest.exercises.filter((qex) => qex.exercise.style !== NON_REP_STYLE);
   const ground = quest.exercises.filter((qex) => qex.exercise.style === NON_REP_STYLE);
-
-  const perRound = sets.reduce(
-    (sum, qex) =>
-      sum +
-      setWeightedSeconds({
-        exercise: qex.exercise,
-        // Priced the way the session prices it (`pricedSets`): against what the app prescribed,
-        // not the hero's own number. Read off the target alone, a stepper raised to 100 quoted
-        // "up to" eight times what the set would pay.
-        target: { ...qex.target, value: prescribedValue(qex) },
-        // The allowance is what "up to" means: a hero who beats the target by a quarter is paid
-        // in full, and that is the ceiling this number quotes. It is still the hero's own target
-        // that says how much they mean to do, so a lowered one lowers the tag.
-        result: { type: qex.target.type, value: qex.target.value * OVERSHOOT_ALLOWANCE },
-      }),
-    0,
-  );
+  // Priced the way the session prices it (`pricedSets`): against what the app prescribed, not the
+  // hero's own number. A stepper raised to 100 must not quote eight times what the set would pay.
+  const round: XpSet[] = quest.exercises
+    .filter((qex) => qex.exercise.style !== NON_REP_STYLE)
+    .map((qex) => ({
+      exercise: qex.exercise,
+      target: { ...qex.target, value: prescribedValue(qex) },
+      result: qex.target,
+    }));
 
   const locomotion = cheapestLocomotion(ground.map((qex) => qex.exercise));
-  const outing: OutingLeg | null =
-    locomotion === null
-      ? null
-      : {
-          seconds: rounds * ground.reduce((sum, qex) => sum + estimateSlotSeconds(qex), 0),
-          locomotion,
-        };
-
-  return boundXp(
-    repXp(rounds * perRound, userLevel) +
-      (outing === null ? 0 : outingEffortSeconds(outing, 0) / SECONDS_PER_REP_EQUIVALENT),
-    true,
-  );
+  return computeSessionXp({
+    // Round by round, as a session logs them.
+    sets: Array.from({ length: rounds }, () => round).flat(),
+    effortCeilingSeconds: Number.POSITIVE_INFINITY,
+    outing:
+      locomotion === null
+        ? null
+        : {
+            seconds: rounds * ground.reduce((sum, qex) => sum + estimateSlotSeconds(qex), 0),
+            locomotion,
+          },
+    userLevel,
+  });
 }
 
 /**
@@ -416,9 +405,9 @@ function estimateSlotSeconds(qex: { exercise: XpSet["exercise"]; target: Target 
 
 /**
  * What a minute of this way out is worth, in XP, before the day's decay — the tariff an outing
- * shows where a quest shows "up to +N XP".
+ * shows beside the "+N XP" of its suggested duration.
  *
- * A quest can quote a maximum because its targets bound it. An outing has none: it is paid for
+ * A quest can promise one number because its targets set it. An outing cannot: it is paid for
  * the ground actually covered, so what there is to advertise is a price per minute, and walking
  * further is worth more. The first hour's price, which is the one a hero who has not been out
  * today will get.

@@ -19,6 +19,7 @@ import {
   type DamageResult,
   finishBossFight,
   getOrCreateBossFight,
+  hpTaken,
   type PendingHit,
   persistSessionDamage,
   TRIUMPH_XP_BONUS,
@@ -1007,9 +1008,14 @@ function sessionClock({
     return { durationSeconds, effortCeilingSeconds: moving };
   }
 
+  const awakeSeconds = Math.max(0, measuredSeconds - restTakenSeconds);
   return {
     durationSeconds,
-    effortCeilingSeconds: Math.max(0, durationSeconds - restTakenSeconds),
+    // Rest comes out of the clock, never out of `durationSeconds`: that one is already cut at twice
+    // the estimate, and taking the rest from it paid 10 XP for a whole session with long rests.
+    effortCeilingSeconds: isOutingSession(quest)
+      ? Math.min(awakeSeconds, durationSeconds)
+      : Math.min(awakeSeconds, estimateQuestSeconds(quest) * 2),
   };
 }
 
@@ -1865,7 +1871,7 @@ export const useSessionStore = create<SessionState>()(
       const keptDamage = pendingDamage.filter((hit) => hit.roundIndex < currentRoundIndex);
       const refunded = pendingDamage
         .filter((hit) => hit.roundIndex >= currentRoundIndex)
-        .reduce((sum, hit) => sum + hit.damage, 0);
+        .reduce((sum, hit) => sum + hpTaken(hit), 0);
 
       // `refunded > 0` also keeps a boss that was already dead when the session opened dead:
       // no hit was ever computed against it, so there is nothing to undo.
@@ -1995,6 +2001,7 @@ export const useSessionStore = create<SessionState>()(
               isCritical: damageResult.isCritical,
               muscle: primaryMuscle ?? null,
               style: currentEx.exercise.style,
+              removed: bossFight.currentHp - damageResult.newHp,
             },
           ],
         });
@@ -2342,7 +2349,7 @@ export const useSessionStore = create<SessionState>()(
       ) {
         const rewound = {
           ...bossFight,
-          currentHp: Math.min(bossFight.totalHp, bossFight.currentHp + lastHit.damage),
+          currentHp: Math.min(bossFight.totalHp, bossFight.currentHp + hpTaken(lastHit)),
           defeatedAt: null,
         };
         const damageResult = computeDamage(rewound, {
@@ -2364,7 +2371,12 @@ export const useSessionStore = create<SessionState>()(
           lastDamageResult: damageResult,
           pendingDamage: [
             ...pendingDamage.slice(0, -1),
-            { ...lastHit, damage: damageResult.damage, isCritical: damageResult.isCritical },
+            {
+              ...lastHit,
+              damage: damageResult.damage,
+              isCritical: damageResult.isCritical,
+              removed: rewound.currentHp - damageResult.newHp,
+            },
           ],
         });
       }

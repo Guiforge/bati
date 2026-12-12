@@ -32,6 +32,7 @@ import {
   matchesFilters,
   NO_FILTERS,
   type QuestFilters,
+  rankByStyle,
   toggleInSet,
 } from "@/constants/questFilters";
 import { rawColors } from "@/constants/rawColors";
@@ -156,12 +157,9 @@ function buildQuestMeta(
   favourite: boolean,
 ): QuestMeta {
   const equipment = new Set<EquipmentCode>();
-  const styles = new Set<ExerciseStyle>();
   for (const qex of q.exercises) {
     const ex = exercisesById[qex.exerciseId];
-    if (!ex) continue;
-    equipment.add(ex.equipment);
-    styles.add(ex.style);
+    if (ex) equipment.add(ex.equipment);
   }
   // The generous half of `db/expeditions.ts`: the chip asks for anything that happens out
   // there, where Home's band asks for quests that are nothing else.
@@ -194,7 +192,7 @@ function buildQuestMeta(
     muscles: focus.muscles,
     equipment: [...equipment],
     archetype: q.archetype,
-    styles: [...styles],
+    styles: q.exercises.flatMap((qex) => exercisesById[qex.exerciseId]?.style ?? []),
     outside,
     tokens: getQuestColorTokensFromTemplateWithExercises({ quest: q, exercisesById }),
     durationSeconds,
@@ -629,7 +627,11 @@ export default function QuestsGallery() {
   const hasOutside = useMemo(() => questMeta.some((m) => m.outside), [questMeta]);
 
   const filtered = useMemo(
-    () => questMeta.filter((m) => matchesFilters(m, filters)),
+    () =>
+      rankByStyle(
+        questMeta.filter((m) => matchesFilters(m, filters)),
+        filters.styles,
+      ),
     [questMeta, filters],
   );
 

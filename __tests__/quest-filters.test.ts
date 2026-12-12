@@ -3,6 +3,7 @@ import {
   matchesFilters,
   NO_FILTERS,
   type QuestFilters,
+  rankByStyle,
   toggleInSet,
 } from "@/constants/questFilters";
 import type { EquipmentCode, ExerciseStyle, MuscleCode, QuestArchetype } from "@/db/schema";
@@ -130,6 +131,24 @@ describe("the style dimension", () => {
     const chest = { muscles: new Set<MuscleCode>(["chest"]) };
     expect(matchesFilters(mixed, { ...asking("calisthenics"), ...chest })).toBe(true);
     expect(matchesFilters(yoga, { ...asking("yoga"), ...chest })).toBe(false);
+  });
+});
+
+describe("rankByStyle", () => {
+  const q = (id: number, styles: ExerciseStyle[], favourite = false) => ({ id, styles, favourite });
+  const one = q(1, ["calisthenics", "strength", "strength", "strength"]);
+  const pinned = q(2, ["calisthenics"], true);
+  const three = q(3, ["calisthenics", "calisthenics", "calisthenics"]);
+  const alsoOne = q(4, ["calisthenics"]);
+  const seed = [one, pinned, three, alsoOne];
+
+  test("most exercises of the style first, under the pins, ties in gallery order", () => {
+    const ranked = rankByStyle(seed, new Set<ExerciseStyle>(["calisthenics"]));
+    expect(ranked.map((x) => x.id)).toEqual([2, 3, 1, 4]);
+  });
+
+  test("leaves the gallery's order alone when no style is asked for", () => {
+    expect(rankByStyle(seed, new Set())).toEqual(seed);
   });
 });
 

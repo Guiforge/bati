@@ -37,7 +37,7 @@ type Filterable = {
   equipment: EquipmentCode[];
   /** Null on user-authored quests, which declare no archetype. */
   archetype: QuestArchetype | null;
-  /** Every style among the quest's exercises: one is enough to match. */
+  /** One entry per exercise: one is enough to match, and the count ranks the quest. */
   styles: ExerciseStyle[];
   /** True when any of the quest's movements is an expedition — `NON_REP_STYLE`. */
   outside: boolean;
@@ -78,6 +78,21 @@ export function matchesFilters(quest: Filterable, filters: QuestFilters): boolea
   // either files it under Cardio or drops it — three quests out of 41 with no way to ask for them.
   if (filters.outside && !quest.outside) return false;
   return matchesDuration(quest.durationSeconds, filters.duration);
+}
+
+/**
+ * With a style asked for, the quests with the most exercises of it come first: in seed order the
+ * calisthenics list opened on quests with one such exercise out of four. Pins stay on top.
+ */
+export function rankByStyle<T extends { styles: ExerciseStyle[]; favourite: boolean }>(
+  quests: T[],
+  asked: ReadonlySet<ExerciseStyle>,
+): T[] {
+  if (asked.size === 0) return quests;
+  const count = (q: T) => q.styles.filter((s) => asked.has(s)).length;
+  return [...quests].sort(
+    (a, b) => Number(b.favourite) - Number(a.favourite) || count(b) - count(a),
+  );
 }
 
 export function toggleInSet<T>(set: Set<T>, value: T): Set<T> {

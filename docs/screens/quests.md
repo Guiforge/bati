@@ -41,7 +41,8 @@ A **Quest** is a workout template (one quest = one session when you run it).
   selection, bodyweight always is, so "No equipment" is the 27 pure-bodyweight quests, not the
   33 that contain one bodyweight move.
 - **Style matches on one exercise.** A quest comes out for every style among its exercises, so a
-  mixed quest answers to each. Expedition is not offered: the "Outside" chip already asks for it.
+  mixed quest answers to each. With a style on, the quests with the most exercises of it come first,
+  under the pinned ones (`rankByStyle`). Expedition is not offered: the "Outside" chip already asks for it.
 - **The village opens this screen already filtered**: `?muscle=`, `?style=` or `?outside=1`, from
   `questLink` in `components/village/rows.ts`. A link replaces whatever filters were on, an unknown
   value is ignored, and the screen clears the params once applied so the same link works twice.

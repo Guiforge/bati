@@ -1,4 +1,4 @@
-import type { EquipmentCode, ExerciseStyle, MuscleCode, QuestArchetype } from "@/db/schema";
+import type { EquipmentCode, ExerciseStyle, MuscleCode, QuestType } from "@/db/schema";
 
 /**
  * How much time the hero has right now. Single-select on purpose: you only ever have one
@@ -18,7 +18,7 @@ export const QUEST_STYLES = ["calisthenics", "yoga"] as const satisfies readonly
 export type QuestFilters = {
   muscles: Set<MuscleCode>;
   equipment: Set<EquipmentCode>;
-  archetypes: Set<QuestArchetype>;
+  archetypes: Set<QuestType>;
   styles: Set<ExerciseStyle>;
   /**
    * "Show me the ones that happen outdoors." A boolean rather than a set: there is one word to
@@ -43,7 +43,7 @@ type Filterable = {
   muscles: MuscleCode[];
   equipment: EquipmentCode[];
   /** Null on user-authored quests, which declare no archetype. */
-  archetype: QuestArchetype | null;
+  archetype: QuestType | null;
   /** One entry per exercise: one is enough to match, and the count ranks the quest. */
   styles: ExerciseStyle[];
   /** True when any of the quest's movements is an expedition — `NON_REP_STYLE`. */
@@ -88,18 +88,18 @@ export function matchesFilters(quest: Filterable, filters: QuestFilters): boolea
 }
 
 /**
- * With a style asked for, the quests with the most exercises of it come first: in seed order the
- * calisthenics list opened on quests with one such exercise out of four. Pins stay on top, and a
- * quest the app would not suggest to this hero (too hard, gear they lack) comes after the others:
- * ranked by the count alone, a beginner's list opened on three all-advanced quests.
+ * With a type or a style asked for, the quests that suit this hero come first. Pins stay on top, and
+ * a quest the app would not suggest (too hard, gear they lack) comes after the others: in seed order
+ * a beginner's Strength list opens on pull-ups. Then the most exercises of the style asked for: in
+ * seed order the calisthenics list opened on quests with one such exercise out of four.
  */
-export function rankByStyle<T extends { styles: ExerciseStyle[]; favourite: boolean }>(
+export function rankQuests<T extends { styles: ExerciseStyle[]; favourite: boolean }>(
   quests: T[],
-  asked: ReadonlySet<ExerciseStyle>,
+  { archetypes, styles }: Pick<QuestFilters, "archetypes" | "styles">,
   isEligible: (quest: T) => boolean,
 ): T[] {
-  if (asked.size === 0) return quests;
-  const count = (q: T) => q.styles.filter((s) => asked.has(s)).length;
+  if (archetypes.size === 0 && styles.size === 0) return quests;
+  const count = (q: T) => q.styles.filter((s) => styles.has(s)).length;
   return [...quests].sort(
     (a, b) =>
       Number(b.favourite) - Number(a.favourite) ||

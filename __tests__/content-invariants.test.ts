@@ -46,17 +46,14 @@ const REST_RANGE: Record<Archetype, [number, number]> = {
 };
 
 /**
- * What a quest of each type is made of: the styles that carry it, and the least share of its
- * exercises they hold. A style describes one exercise, a type the whole session; this is the one
- * place the two meet. A `Record`, so a new type does not compile until it says so too.
+ * What a quest of a type is made of: the styles that carry it, and the least share of its exercises
+ * they hold. Circuit and core take any style, so they have no line.
  * docs/gameplay/quests.md § Style and type.
  */
-const STYLES_OF: Record<Archetype, { styles: ExerciseStyle[]; share: number }> = {
+const STYLES_OF: Partial<Record<Archetype, { styles: ExerciseStyle[]; share: number }>> = {
   strength: { styles: ["strength", "calisthenics"], share: 1 },
   hypertrophy: { styles: ["strength", "calisthenics"], share: 1 },
   skill: { styles: ["calisthenics"], share: 1 },
-  core: { styles: ["strength", "calisthenics"], share: 0.75 },
-  circuit: { styles: ["strength", "calisthenics"], share: 0.5 },
   metabolic: { styles: ["cardio", "expedition"], share: 0.5 },
   mobility: { styles: ["yoga"], share: 0.5 },
 };
@@ -183,8 +180,9 @@ describe("content invariants", () => {
 
   test("a quest's exercises carry the styles of its type", async () => {
     const off = (await loadQuests()).flatMap((q) => {
-      if (q.archetype === null) return [];
-      const { styles, share } = STYLES_OF[q.archetype];
+      const rule = q.archetype && STYLES_OF[q.archetype];
+      if (!rule) return [];
+      const { styles, share } = rule;
       const fitting = q.exercises.filter((qex) => styles.includes(qex.exercise.style)).length;
       return fitting / q.exercises.length >= share ? [] : [`${q.enTitle} (${q.archetype})`];
     });

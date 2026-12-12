@@ -3,9 +3,9 @@ title: Quests Gallery
 type: screen
 route: /quests
 status: active
-updated: 2026-10-21
+updated: 2026-12-12
 related: [quest-details.md, ../gameplay/quests.md]
-sources: [app/(tabs)/quests/index.tsx, components/common/FilterRail.tsx]
+sources: [app/(tabs)/quests/index.tsx, components/common/FilterRail.tsx, constants/questFilters.ts]
 ---
 
 # Quests Gallery (`/quests`)
@@ -29,7 +29,7 @@ A **Quest** is a workout template (one quest = one session when you run it).
 - Thumbnail strips are support content, not the main story.
 - The header count/filter area should stay lightweight so the quest cards remain the focus.
 - **Filters are two lines, never three, and never shift sideways.** Line one is a pill per
-  dimension (Duration · Type · Muscles · Equipment) whose label never changes. Line two has one
+  dimension (Duration · Type · Muscles · Equipment · Style) whose label never changes. Line two has one
   job at a time: the open dimension's options in a wrap, or — nothing open — the applied filters
   as removable chips plus "Clear". No filters, no second line. Duration is single-select and
   folds on pick. This replaced one horizontal strip of ~22 chips, where the hero saw three and
@@ -40,6 +40,14 @@ A **Quest** is a workout template (one quest = one session when you run it).
   for "back". An equipment chip means "I have this": every exercise must be doable with the
   selection, bodyweight always is, so "No equipment" is the 27 pure-bodyweight quests, not the
   33 that contain one bodyweight move.
+- **Style matches on one exercise.** A quest comes out for every style among its exercises, so a
+  mixed quest answers to each. With a style on, the quests with the most exercises of it come first,
+  under the pinned ones, and the quests the app would not suggest to this hero (`getEligibleQuestIds`:
+  too hard, gear they lack) after the others (`rankByStyle`). Expedition is not offered: the "Outside" chip already asks for it.
+- **The village opens this screen already filtered**: `?muscle=`, `?style=` or `?outside=1`, from
+  `questLink` in `components/village/rows.ts`. A link replaces whatever filters were on, an unknown
+  value is ignored, and the screen clears the params once applied so the same link works twice. The list
+  reopens at its top.
 
 ## Typical user actions
 

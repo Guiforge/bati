@@ -5,12 +5,16 @@ import {
   type DifficultyCode,
   type EquipmentCode,
   type ExerciseStyle,
+  exerciseStyles,
   type MovementPattern,
   type MuscleCode,
 } from "@/db/schema";
 import { NON_REP_STYLE } from "@/db/workUnits";
 import { localizedName } from "@/src/i18n/localized";
 import type { AppLanguage } from "@/stores/settings";
+
+/** The style chips of the catalogue and the quests: "Outside" already asks for an expedition. */
+export const FILTERABLE_STYLES = exerciseStyles.filter((s) => s !== "expedition");
 
 /**
  * What the catalogue can narrow by. Same shape of rules as `questFilters`, different facets —

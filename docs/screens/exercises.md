@@ -36,6 +36,7 @@ place you live.
 - **Filter rail**, the same one the quests gallery uses: one pill per dimension, tap to unfold
   its options underneath, applied filters summarised as removable chips.
   - **Movement** — the pattern (`push_vertical`, `hinge`, …).
+  - **Style** (strength, calisthenics, yoga, cardio), also set by `?style=`.
   - **Muscles**, **Equipment**.
   - **Ladder** — a toggle, not a pill: only movements that lead to a harder variation. Where a
     movement sits on a named **path**, and how close its next rung is, belongs to the detail

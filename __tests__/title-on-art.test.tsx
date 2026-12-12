@@ -59,6 +59,7 @@ jest.mock("@/db", () => ({
   listQuestTemplates: () => mockQuests(),
   listExercises: () => Promise.resolve([]),
   previewQuests: () => Promise.resolve(new Map()),
+  getEligibleQuestIds: () => Promise.resolve(new Set()),
   listAdventures: () => mockAdventures(),
   activeRunProgress: () => Promise.resolve([]),
   activeRunAdventureIds: () => Promise.resolve(new Set()),

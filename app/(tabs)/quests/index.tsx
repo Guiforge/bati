@@ -24,6 +24,7 @@ import {
   type ExerciseColorTokens,
   getQuestColorTokensFromTemplateWithExercises,
 } from "@/constants/exerciseColors";
+import { FILTERABLE_STYLES } from "@/constants/exerciseFilters";
 import {
   DURATION_BUCKETS,
   type DurationBucket,
@@ -31,11 +32,13 @@ import {
   matchesFilters,
   NO_FILTERS,
   type QuestFilters,
+  rankByStyle,
   toggleInSet,
 } from "@/constants/questFilters";
 import { rawColors } from "@/constants/rawColors";
 import {
   formatDurationEstimate,
+  getEligibleQuestIds,
   isUserQuest,
   listExercises,
   listQuestTemplates,
@@ -50,7 +53,7 @@ import { EQUIPMENT_LABELS, MUSCLE_LABELS } from "@/db/labels";
 import { isMuscleCode } from "@/db/muscles";
 import { getAllQuestConfigs } from "@/db/questConfig";
 import { type QuestTemplate, questTrainingLevel } from "@/db/quests";
-import type { EquipmentCode, MuscleCode, QuestArchetype } from "@/db/schema";
+import type { EquipmentCode, ExerciseStyle, MuscleCode, QuestArchetype } from "@/db/schema";
 import { formatCount } from "@/db/targets";
 import type { GameIconName } from "@/hooks/useGameIcon";
 import { localizedName, localizedText, localizedTitle } from "@/src/i18n/localized";
@@ -113,6 +116,7 @@ type QuestMeta = {
   muscles: MuscleCode[];
   equipment: EquipmentCode[];
   archetype: QuestArchetype | null;
+  styles: ExerciseStyle[];
   /** Any movement in this quest happens outdoors — what `matchesFilters` reads for the chip. */
   outside: boolean;
   // Precomputed once per data load — recomputing these in renderItem made every
@@ -189,6 +193,7 @@ function buildQuestMeta(
     muscles: focus.muscles,
     equipment: [...equipment],
     archetype: q.archetype,
+    styles: q.exercises.flatMap((qex) => exercisesById[qex.exerciseId]?.style ?? []),
     outside,
     tokens: getQuestColorTokensFromTemplateWithExercises({ quest: q, exercisesById }),
     durationSeconds,
@@ -480,7 +485,10 @@ export default function QuestsGallery() {
 
   const [filters, setFilters] = useState<QuestFilters>(NO_FILTERS);
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
+  // Keys the list: a link opens it at the top, wherever the hero had scrolled the last one.
+  const [arrivals, setArrivals] = useState(0);
   const [favourites, setFavourites] = useState<ReadonlySet<number>>(new Set<number>());
+  const [eligible, setEligible] = useState<ReadonlySet<number>>(new Set<number>());
 
   // Handlers below are plain closures on purpose: the React Compiler
   // (app.json experiments.reactCompiler) stabilizes them automatically.
@@ -499,6 +507,9 @@ export default function QuestsGallery() {
   const toggleArchetype = (a: QuestArchetype) =>
     applyFilters((f) => ({ ...f, archetypes: toggleInSet(f.archetypes, a) }));
 
+  const toggleStyle = (s: ExerciseStyle) =>
+    applyFilters((f) => ({ ...f, styles: toggleInSet(f.styles, s) }));
+
   const toggleOutside = () => applyFilters((f) => ({ ...f, outside: !f.outside }));
 
   // Single-select: you only ever have one amount of time. Tapping the active one clears it.
@@ -507,30 +518,40 @@ export default function QuestsGallery() {
 
   const clearFilters = () => applyFilters(() => NO_FILTERS);
 
-  // The village's "find a quest" links arrive with the filter already chosen: the muscle of the
-  // building one session away, or the outings for the High Road. The tab stays mounted, so this
-  // follows the params instead of seeding the state once.
-  const { muscle, outside } = useLocalSearchParams<{ muscle?: string; outside?: string }>();
+  // The village's "find a quest" links arrive with the filter already chosen: the muscle or the
+  // style of the building, or the outings for the High Road. The tab stays mounted, so this
+  // follows the params instead of seeding the state once, then clears them: the same link tapped
+  // again after the hero changed the filters must apply again.
+  const { muscle, outside, style } = useLocalSearchParams<{
+    muscle?: string;
+    outside?: string;
+    style?: string;
+  }>();
   useEffect(() => {
-    if (!(isMuscleCode(muscle) || outside === "1")) return;
+    const styles = FILTERABLE_STYLES.filter((s) => s === style);
+    if (!(isMuscleCode(muscle) || outside === "1" || styles.length > 0)) return;
     setFilters({
       ...NO_FILTERS,
       muscles: isMuscleCode(muscle) ? new Set([muscle]) : new Set(),
+      styles: new Set(styles),
       outside: outside === "1",
     });
     setVisibleCount(PAGE_SIZE);
-  }, [muscle, outside]);
+    setArrivals((n) => n + 1);
+    router.setParams({ muscle: undefined, outside: undefined, style: undefined });
+  }, [muscle, outside, style, router]);
 
   const load = useCallback(async () => {
     // Only show the loading state on first load — on focus refetches we already have data
     // and flipping status would re-render the whole gallery for nothing.
     setState((s) => (s.quests.length > 0 ? s : { ...s, status: "loading" }));
     try {
-      const [quests, exercises, questConfigs, pinned] = await Promise.all([
+      const [quests, exercises, questConfigs, pinned, suited] = await Promise.all([
         listQuestTemplates(),
         listExercises(),
         getAllQuestConfigs(),
         getFavouriteQuestIds(),
+        getEligibleQuestIds(),
       ]);
       const exercisesById = Object.fromEntries(exercises.map((e) => [e.id, e] as const));
       // Two queries for all 37 cards rather than one quest load each: see `previewQuests`. It is
@@ -538,6 +559,7 @@ export default function QuestsGallery() {
       // and a card priced at a level the screen behind it will not use is the bug this replaced.
       const previews = await previewQuests(quests, exercisesById, questConfigs);
       setFavourites((previous) => keepIfSame(previous, pinned));
+      setEligible((previous) => keepIfSame(previous, suited));
       setState((s) => {
         // listQuestTemplates/listExercises are promise-cached: a warm cache returns the same
         // array identity. The previews are built fresh every time, so they are compared by
@@ -602,16 +624,24 @@ export default function QuestsGallery() {
     return [...s];
   }, [questMeta]);
 
+  const availableStyles = useMemo(() => new Set(questMeta.flatMap((m) => m.styles)), [questMeta]);
+
   // Same rule as the archetypes above: never offer a chip that can only empty the list.
   const hasOutside = useMemo(() => questMeta.some((m) => m.outside), [questMeta]);
 
   const filtered = useMemo(
-    () => questMeta.filter((m) => matchesFilters(m, filters)),
-    [questMeta, filters],
+    () =>
+      rankByStyle(
+        questMeta.filter((m) => matchesFilters(m, filters)),
+        filters.styles,
+        (m) => eligible.has(m.quest.id),
+      ),
+    [questMeta, filters, eligible],
   );
 
-  // Duration first (the "how long have I got" question), then the kind of training, then muscles,
-  // then equipment — one pill per dimension; the rail owns how they open and summarise.
+  // Duration first (the "how long have I got" question), then the kind of training, then muscles
+  // and equipment. Style last: a fifth pill leaves the screen at 130 %, and the gear a hero owns
+  // narrows more lists than a style does. One pill per dimension; the rail owns how they open and summarise.
   const railGroups: RailGroup[] = [
     {
       key: "duration",
@@ -666,6 +696,16 @@ export default function QuestsGallery() {
         label: EQUIPMENT_LABELS[e]?.[language] ?? e,
         active: filters.equipment.has(e),
         onPress: () => toggleEquipment(e),
+      })),
+    },
+    {
+      key: "style",
+      label: t("exercises.filter_group_style"),
+      chips: FILTERABLE_STYLES.filter((s) => availableStyles.has(s)).map((s) => ({
+        key: `s-${s}`,
+        label: t(`exercise_editor.style_${s}`),
+        active: filters.styles.has(s),
+        onPress: () => toggleStyle(s),
       })),
     },
   ].filter((g) => g.chips.length > 0);
@@ -775,6 +815,7 @@ export default function QuestsGallery() {
       {/* Scrollable Quest List */}
       {filtered.length > 0 && (
         <LegendList
+          key={arrivals}
           data={visible}
           renderItem={renderItem}
           keyExtractor={questKey}

@@ -1,4 +1,4 @@
-import type { EquipmentCode, MuscleCode, QuestArchetype } from "@/db/schema";
+import type { EquipmentCode, ExerciseStyle, MuscleCode, QuestArchetype } from "@/db/schema";
 
 /**
  * How much time the hero has right now. Single-select on purpose: you only ever have one
@@ -12,6 +12,7 @@ export type QuestFilters = {
   muscles: Set<MuscleCode>;
   equipment: Set<EquipmentCode>;
   archetypes: Set<QuestArchetype>;
+  styles: Set<ExerciseStyle>;
   /**
    * "Show me the ones that happen outdoors." A boolean rather than a set: there is one word to
    * say here, so there is one chip, and an off chip has to mean "not asked" and never "indoors
@@ -25,6 +26,7 @@ export const NO_FILTERS: QuestFilters = {
   muscles: new Set(),
   equipment: new Set(),
   archetypes: new Set(),
+  styles: new Set(),
   outside: false,
   duration: null,
 };
@@ -35,6 +37,8 @@ type Filterable = {
   equipment: EquipmentCode[];
   /** Null on user-authored quests, which declare no archetype. */
   archetype: QuestArchetype | null;
+  /** One entry per exercise: one is enough to match, and the count ranks the quest. */
+  styles: ExerciseStyle[];
   /** True when any of the quest's movements is an expedition — `NON_REP_STYLE`. */
   outside: boolean;
   durationSeconds: number;
@@ -68,11 +72,33 @@ export function matchesFilters(quest: Filterable, filters: QuestFilters): boolea
   if (filters.archetypes.size > 0) {
     if (quest.archetype === null || !filters.archetypes.has(quest.archetype)) return false;
   }
+  if (filters.styles.size > 0 && !quest.styles.some((s) => filters.styles.has(s))) return false;
   // The only chip that says "leave the house". An expedition declares `metabolic` like every
   // other continuous-effort session and carries no muscles at all, so every other dimension
   // either files it under Cardio or drops it — three quests out of 41 with no way to ask for them.
   if (filters.outside && !quest.outside) return false;
   return matchesDuration(quest.durationSeconds, filters.duration);
+}
+
+/**
+ * With a style asked for, the quests with the most exercises of it come first: in seed order the
+ * calisthenics list opened on quests with one such exercise out of four. Pins stay on top, and a
+ * quest the app would not suggest to this hero (too hard, gear they lack) comes after the others:
+ * ranked by the count alone, a beginner's list opened on three all-advanced quests.
+ */
+export function rankByStyle<T extends { styles: ExerciseStyle[]; favourite: boolean }>(
+  quests: T[],
+  asked: ReadonlySet<ExerciseStyle>,
+  isEligible: (quest: T) => boolean,
+): T[] {
+  if (asked.size === 0) return quests;
+  const count = (q: T) => q.styles.filter((s) => asked.has(s)).length;
+  return [...quests].sort(
+    (a, b) =>
+      Number(b.favourite) - Number(a.favourite) ||
+      Number(isEligible(b)) - Number(isEligible(a)) ||
+      count(b) - count(a),
+  );
 }
 
 export function toggleInSet<T>(set: Set<T>, value: T): Set<T> {

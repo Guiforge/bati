@@ -1,0 +1,5 @@
+- Die XP an einer Quest sind die XP, die du für ihre Ziele bekommst. Tempo oder lange Pausen kosten keine mehr.
+- Die Zahlen sind niedriger: Sie enthielten 25 % zu viel. Quests mit Burpees oder einbeinigem Kreuzheben bringen weniger.
+- Frühere Einheiten zu schlecht bezahlt? Tiggy, die Dorfkatze, gibt dir fehlende XP zurück. Du triffst sie auch auf der Mauer.
+- Quests lassen sich nach Stil filtern.
+- Einen Satz zu korrigieren bringt keinen besiegten Boss mehr auf die Beine.

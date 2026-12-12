@@ -42,6 +42,7 @@ type Session = {
   movement?: string;
   sets?: number;
   reps?: number;
+  unit?: "reps" | "time";
   /** Other columns of the row, as SQL literals. */
   row?: Record<string, string>;
 };
@@ -54,6 +55,7 @@ function session({
   movement = "Push-ups",
   sets = 3,
   reps = 12,
+  unit = "reps",
   row = {},
 }: Session): number {
   const columns = { durationSeconds: String(seconds), performedAt: String(at), ...row };
@@ -67,9 +69,10 @@ function session({
   const add = t.sqlite.prepare(
     `INSERT INTO completed_exercises
        (sessionId, exerciseId, roundIndex, sortOrder, resultType, resultValue, targetType, targetValue, performedAt)
-     SELECT ?, id, ?, 0, 'reps', ?, 'reps', ?, ? FROM exercises WHERE enName = ?`,
+     SELECT ?, id, ?, 0, ?, ?, ?, ?, ? FROM exercises WHERE enName = ?`,
   );
-  for (let round = 0; round < sets; round++) add.run(id, round, reps, reps, at, movement);
+  for (let round = 0; round < sets; round++)
+    add.run(id, round, unit, reps, unit, reps, at, movement);
   return id;
 }
 
@@ -155,9 +158,14 @@ test("the movements repriced in 0091 are read at the price they were paid", asyn
   const jumps = session({ paid: 24, movement: "Jump Squat" });
   const burpees = session({ paid: 100, movement: "Burpee" });
 
-  expect(await gift()).toBe(50);
-  expect(xpOf(jumps)).toBe(24);
-  expect(xpOf(burpees)).toBe(150);
+  // 36 scapular pull-ups at 2 s: 24 then. 36 single-leg deadlifts at 4 s, hard: 120 then, 48 today.
+  const scapular = session({ paid: 24, movement: "Scapular Pull-Up" });
+  const deadlifts = session({ paid: 100, movement: "Single-Leg Deadlift" });
+  // Three hangs of 60 s: 48 when they were easy, 60 today.
+  const hangs = session({ paid: 48, movement: "Dead Hang", reps: 60, unit: "time" });
+
+  expect(await gift()).toBe(50 + 20);
+  expect([jumps, burpees, scapular, deadlifts, hangs].map(xpOf)).toEqual([24, 150, 24, 120, 48]);
 });
 
 test("a session tapped through is still bounded by its own clock", async () => {

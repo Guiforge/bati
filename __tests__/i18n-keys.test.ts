@@ -164,8 +164,6 @@ describe("i18n locale parity", () => {
       "oath.weekly_chip",
       "quests.editor_added_count",
       "quests.reward_xp",
-      "quests.reward_xp_estimate",
-      "quests.reward_xp_open",
       "quests.reward_xp_per_minute",
       "quests.seconds_per_rep",
       "session.exercise_label",

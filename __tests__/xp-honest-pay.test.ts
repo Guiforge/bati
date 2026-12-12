@@ -7,7 +7,8 @@ import { clientMock, createTestDb } from "./helpers/testDb";
 jest.mock("@/src/widget", () => ({ requestWidgetsUpdate: jest.fn().mockResolvedValue(undefined) }));
 
 /**
- * Waiting earns nothing, rest costs nothing, and the work done is paid.
+ * The XP a quest promises is the XP it pays: waiting earns nothing, rest costs nothing, and the
+ * work done is paid.
  *
  * The clock bounds XP so that a session tapped through is not paid as training. That bound was
  * only ever tested from the cheater's side, with the formula stubbed in the store's own suite, and
@@ -73,25 +74,17 @@ async function play({ quest, level }: Played, pace: Pace) {
   return { victory: saved.xpEarned, journal: row?.xpEarned };
 }
 
-/** What the sets of a quest are worth when no clock has a say. */
-function worth({ quest, level }: Played): number {
-  return xp().computeSessionXp({
-    sets: Array.from({ length: quest.rounds }, () =>
-      quest.exercises.map(({ exercise, target }) => ({ exercise, target, result: target })),
-    ).flat(),
-    effortCeilingSeconds: Number.POSITIVE_INFINITY,
-    userLevel: level,
-  });
-}
+/** What the quest screen promises before the first set. */
+const promised = ({ quest, level }: Played): number => xp().estimateQuestXp(quest, level);
 
 async function underpaid(pace: Pace): Promise<string[]> {
   const out: string[] = [];
   for (const p of played) {
     const { victory, journal } = await play(p, pace);
-    const expected = worth(p);
+    const expected = promised(p);
     if (victory !== expected || journal !== expected) {
       out.push(
-        `${p.quest.enTitle} (${p.level}): ${expected} due, ${victory} paid, ${journal} kept`,
+        `${p.quest.enTitle} (${p.level}): ${expected} promised, ${victory} paid, ${journal} kept`,
       );
     }
   }
@@ -135,10 +128,10 @@ test("every seeded workout pays its targets in full at the catalogue's tempo", a
 }, 60_000);
 
 test("waiting pays nothing more, and tapping through pays next to nothing", async () => {
-  const quest = played.reduce((best, p) => (worth(p) > worth(best) ? p : best));
+  const quest = played.reduce((best, p) => (promised(p) > promised(best) ? p : best));
   const hours = await play(quest, { ...AS_WRITTEN, rest: () => 3 * 60 * 60 });
-  expect(hours.victory).toBe(worth(quest));
+  expect(hours.victory).toBe(promised(quest));
 
   const tapped = await play(quest, { secondsPerRep: () => 1, rest: () => 1, hold: 0.02 });
-  expect(tapped.victory).toBeLessThan(worth(quest) / 5);
+  expect(tapped.victory).toBeLessThan(promised(quest) / 5);
 });

@@ -85,6 +85,11 @@ Three bounds, each answering a different question (`db/xp.ts`):
 | Effort ceiling | (elapsed − pauses − **rest taken**), at most twice the estimate, ×3 | A session tapped through is not training. A ceiling, never a source, and never one an honest pace meets. |
 | `MAX_SESSION_XP` | 2000 | The only bound no hero input can raise. Rounds, targets, tempo and results are all typed in, so a cap derived from them caps nothing. |
 
+The quest's tag is the same formula run on a session that does exactly what is asked
+(`estimateQuestXp`), so the number promised is the number paid. Beating a target, an oath and a Triumph
+come on top. Until 3.0.1 it priced every target beaten by 25% and said "up to", a fifth more than a hero
+who did the whole quest received.
+
 Rest is not effort, and does not appear on either side: not in the payout, and not in the ceiling.
 
 Both halves of that ceiling took XP from honest heroes until 3.0.1. At ×1.2, one rep a second lost XP

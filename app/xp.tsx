@@ -18,13 +18,26 @@ import { Zap } from "@/components/icons";
  *
  * The rules on this page are the ones the code enforces, in the order the code applies them. When
  * one changes here it changes there, and `docs/gameplay/progression.md` is the third copy that
- * has to move with them.
+ * has to move with them. `__tests__/xp-page.test.ts` holds the figures in the copy to the
+ * constants and to the formula, in every language.
  *
  * Sections are listed rather than hand-written so adding one is a locale change, not a JSX one —
  * the same shape `app/privacy.tsx` uses. Unlike that page and `app/safety.tsx`, this one speaks to
  * the hero, so it says `tu` (`__tests__/locale-style.test.ts` holds it to that).
  */
-const RULES = ["unit", "rest", "movement", "outside", "decay", "bonus", "ceiling", "kept"] as const;
+const RULES = [
+  "unit",
+  "promise",
+  "speed",
+  "rest",
+  "movement",
+  "outside",
+  "decay",
+  "hand",
+  "bonus",
+  "ceiling",
+  "kept",
+] as const;
 
 export default function XpScreen() {
   const { t } = useTranslation();

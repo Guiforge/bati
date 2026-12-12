@@ -240,6 +240,114 @@ describe("db/oaths", () => {
       expect(await keepOneMore()).toMatchObject({ fulfilled: true, paid: false });
     });
 
+    /**
+     * `isFulfilled` is derived, but the bonus is written only when something calls
+     * `checkOathFulfilled`. An oath that tips over elsewhere (a flame reaching its day on a rest
+     * day, a set corrected in the journal) reads "fulfilled" and was then overwritten, or erased,
+     * without its XP. Replacing or abandoning an oath settles the old one first.
+     */
+    describe("an oath that tipped over unseen is paid before it is replaced or abandoned", () => {
+      /** Swear "one more session", then log it the way nobody checks: no `checkOathFulfilled`. */
+      async function tipOverUnseen(): Promise<number> {
+        const done = (
+          t.sqlite.prepare("SELECT count(*) AS n FROM completed_sessions").get() as { n: number }
+        ).n;
+        await oaths().swearOath({ metric: "sessions", target: done + 1 });
+        return Number(
+          t.sqlite
+            .prepare(
+              "INSERT INTO completed_sessions (userLevel, xpEarned, performedAt, uuid) VALUES ('medium', 10, ?, ?)",
+            )
+            .run(Math.floor(Date.now() / 1000), `session-${++minted}`).lastInsertRowid,
+        );
+      }
+
+      const bonusStamp = () =>
+        t.sqlite.prepare("SELECT value FROM user_preferences WHERE key = 'oathBonusAt'").get();
+
+      test("swearing over it pays the latest session, once", async () => {
+        const id = await tipOverUnseen();
+        expect((await oaths().getOathProgress())?.isFulfilled).toBe(true);
+        expect(xpOf(id)).toBe(10);
+
+        await oaths().swearOath({ metric: "sessions", target: 500 });
+
+        expect(xpOf(id)).toBe(10 + oaths().OATH_XP_BONUS);
+        expect((await oaths().getOath())?.target).toBe(500);
+        expect(bonusStamp()).toBeDefined();
+      });
+
+      test("abandoning it pays it too", async () => {
+        const id = await tipOverUnseen();
+        await oaths().breakOath();
+        expect(xpOf(id)).toBe(10 + oaths().OATH_XP_BONUS);
+        expect(await oaths().getOath()).toBeNull();
+      });
+
+      test("the bonus goes to the latest session, not the first", async () => {
+        const first = await tipOverUnseen();
+        t.sqlite.prepare("UPDATE completed_sessions SET performedAt = performedAt - 86400").run();
+        const latest = Number(
+          t.sqlite
+            .prepare(
+              "INSERT INTO completed_sessions (userLevel, xpEarned, performedAt, uuid) VALUES ('medium', 10, ?, 'later')",
+            )
+            .run(Math.floor(Date.now() / 1000)).lastInsertRowid,
+        );
+        await oaths().breakOath();
+        expect(xpOf(latest)).toBe(10 + oaths().OATH_XP_BONUS);
+        expect(xpOf(first)).toBe(10);
+      });
+
+      test("an oath not yet kept pays nothing", async () => {
+        await oaths().swearOath({ metric: "sessions", target: 100 });
+        logSessionAt(0);
+        await oaths().swearOath({ metric: "sessions", target: 200 });
+        await oaths().breakOath();
+        expect(totalXp()).toBe(10);
+        expect(bonusStamp()).toBeUndefined();
+      });
+
+      test("an oath already paid is not paid again", async () => {
+        const { id } = await keepOneMore();
+        await oaths().swearOath({ metric: "sessions", target: 900 });
+        await oaths().breakOath();
+        expect(xpOf(id)).toBe(10 + oaths().OATH_XP_BONUS);
+      });
+
+      test("a week already paid settles the oath without a second bonus", async () => {
+        await keepOneMore();
+        const id = await tipOverUnseen();
+        await oaths().breakOath();
+        expect(xpOf(id)).toBe(10);
+      });
+
+      test("invalid input to swearOath writes nothing, the old oath stays unpaid", async () => {
+        const id = await tipOverUnseen();
+        await expect(oaths().swearOath({ metric: "sessions", target: 0 })).rejects.toThrow();
+        await expect(oaths().swearOath({ metric: "exercise_pr", target: 5 })).rejects.toThrow();
+        expect(xpOf(id)).toBe(10);
+        expect(bonusStamp()).toBeUndefined();
+      });
+
+      test("an oath already met when sworn pays nothing without a session since", async () => {
+        logSessionAt(30);
+        const before = totalXp();
+        await oaths().swearOath({ metric: "sessions", target: 1 });
+        await oaths().breakOath();
+        await oaths().swearOath({ metric: "sessions", target: 1 });
+        await oaths().swearOath({ metric: "sessions", target: 2 });
+        expect(totalXp()).toBe(before);
+        expect(bonusStamp()).toBeUndefined();
+      });
+
+      test("with an empty journal there is nothing to pay and nothing throws", async () => {
+        await oaths().swearOath({ metric: "leagues", target: 1 });
+        await oaths().breakOath();
+        expect(await oaths().getOath()).toBeNull();
+      });
+    });
+
     // Its 250 XP left with the row, so the week is open again: "don't keep it" on a short
     // session would otherwise spend the week for nothing.
     test("discarding the session that carried the bonus gives the week back", async () => {

@@ -10,6 +10,9 @@
  * "breakOffer" (a flame a week idle, `src/breakOffer.ts`) is time-sensitive, so it sits above the
  * housekeeping cards; "zone" (the zone being spared) is information only and the quietest but one.
  *
+ * "xpRepair" (XP given back, `db/xpRepair.ts`) is shown once in a hero's life and explains a number
+ * that just moved, so it speaks before the notes of the version that moved it.
+ *
  * A-01 "recul" inserts between "sync" and "lightWeek" ("semaine légère", E-03, is in).
  */
 export const NOTICE_ORDER = [
@@ -18,6 +21,7 @@ export const NOTICE_ORDER = [
   "lightWeek",
   "rhythm",
   "breakOffer",
+  "xpRepair",
   "whatsNew",
   "update",
   "protect",

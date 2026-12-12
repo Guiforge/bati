@@ -89,6 +89,14 @@ outlived it.
 - **Never write game state before the thing that earned it exists.** Boss damage written during
   a session survived quitting and was double-counted when a round restarted. Bank it in memory,
   commit it in `saveSession`.
+- **A number shown before the effort has a test that plays and compares.** The quest tag priced every
+  target beaten by 25% and said "up to", so a hero who did the whole quest got a fifth less than they
+  had read. `__tests__/xp-honest-pay.test.ts` plays every seeded workout through the real store and
+  holds what is paid to what was quoted.
+- **A limit that cuts a reward is tested from the honest side too.** The clock that stopped XP earned by
+  waiting (1.13.0) also cut fast reps and long rests for three months: 235 XP became 10 after three
+  minutes of rest between sets. Its tests only played the cheat, and `store-session.test.ts` stubs the
+  XP maths. The same file now plays both sides, so one cannot be fixed by breaking the other.
 - **A silent `catch` is a bug you find weeks late.** Use `reportError(context, error)`. If the
   silence is deliberate — a dismissed share sheet is not a failure — write down why; an empty
   block is a lint error.

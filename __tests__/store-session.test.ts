@@ -1287,6 +1287,112 @@ describe("useSessionStore", () => {
       expect(state.pendingDamage.every((hit) => hit.roundIndex === 0)).toBe(true);
     });
 
+    // `computeDamage` banks the full blow while the HP stop at 0. A correction or a restart must
+    // give back what the hit really removed, or a boss felled by an overkill comes back to life
+    // in memory (no Triumph, a live boss on the victory screen) while the database has it dead.
+    describe("a refund is what the hit really removed", () => {
+      const pushups = {
+        id: 1,
+        rounds: 3,
+        restSeconds: 30,
+        roundRestSeconds: 90,
+        exercises: [
+          {
+            exercise: { id: 1, enName: "Pushups", muscles: [] },
+            target: { type: "reps", value: 10 },
+          },
+        ],
+      } as unknown as Quest;
+      let rand: jest.SpyInstance;
+
+      const fight = (hp: number) => ({ ...boss, totalHp: hp, currentHp: hp });
+      const hp = () => store.getState().bossFight?.currentHp;
+      const dead = () => store.getState().bossFight?.defeatedAt;
+      const fightAndHit = (bossHp: number, reps: number[]) => {
+        store.setState({ quest: pushups, bossFight: fight(bossHp) as never, bossStartHp: bossHp });
+        for (const r of reps) store.getState().completeExercise(r);
+      };
+
+      beforeEach(() => {
+        rand = jest.spyOn(Math, "random").mockReturnValue(0.99); // never a crit
+      });
+      afterEach(() => rand.mockRestore());
+
+      test("an overkill corrected down but still lethal keeps the boss dead", () => {
+        fightAndHit(25, [10, 10, 12]); // 5 HP left, the killing set of 12 removes 5
+        expect(hp()).toBe(0);
+        expect(dead()).toBeTruthy();
+
+        store.getState().updateLastResult(11);
+
+        expect(hp()).toBe(0);
+        expect(dead()).toBeTruthy();
+      });
+
+      test("a correction low enough to spare the boss leaves its real HP", () => {
+        fightAndHit(25, [10, 10, 10]); // 25 -> 15 -> 5 -> 0, the last removes 5 only
+        expect(hp()).toBe(0);
+
+        store.getState().updateLastResult(3);
+        expect(hp()).toBe(2);
+        expect(dead()).toBeNull();
+
+        store.getState().updateLastResult(12); // and up again: dead, the log says 12
+        expect(hp()).toBe(0);
+        expect(dead()).toBeTruthy();
+        expect(store.getState().pendingDamage.at(-1)?.damage).toBe(12);
+      });
+
+      test("the logged damage stays the full blow", () => {
+        fightAndHit(25, [10, 10, 12]);
+        store.getState().updateLastResult(11);
+        expect(store.getState().pendingDamage.map((h) => h.damage)).toEqual([10, 10, 11]);
+      });
+
+      test("restarting the round that felled the boss gives back only what it took", () => {
+        fightAndHit(25, [10, 10, 12]); // round 2 removes 5 of the 12
+        expect(hp()).toBe(0);
+        expect(store.getState().currentRoundIndex).toBe(2);
+
+        store.getState().restartRound();
+
+        expect(hp()).toBe(5);
+        expect(dead()).toBeNull();
+      });
+
+      test("a hit saved before `removed` existed refunds its damage, as it always did", () => {
+        store.setState({
+          quest: pushups,
+          bossFight: { ...fight(100), currentHp: 92 } as never,
+          currentRoundIndex: 0,
+          results: [
+            {
+              exerciseId: 1,
+              roundIndex: 0,
+              sortOrder: 0,
+              result: { type: "reps", value: 8 },
+              target: { type: "reps", value: 10 },
+              prescribed: 10,
+            },
+          ] as never,
+          pendingDamage: [
+            {
+              roundIndex: 0,
+              exerciseId: 1,
+              damage: 8,
+              isCritical: false,
+              muscle: null,
+              style: "rep",
+            },
+          ] as never,
+        });
+
+        store.getState().updateLastResult(10);
+
+        expect(hp()).toBe(90);
+      });
+    });
+
     test("quitting takes the damage with it", async () => {
       await store.getState().completeExercise(10);
       expect(store.getState().pendingDamage).toHaveLength(1);

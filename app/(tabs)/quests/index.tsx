@@ -228,11 +228,7 @@ function buildQuestMeta(
             count: q.exercises.length,
           })
         : "",
-    // "Up to" is a claim about a maximum, and an outing has none: its XP follows the ground
-    // covered with no target overhead it. See the outing branch in `setEffortSeconds`.
-    xpLabel: isOutingQuest(q, exercisesById)
-      ? t("quests.reward_xp_open", { count: formatCount(language, xp) })
-      : t("quests.reward_xp_estimate", { count: formatCount(language, xp) }),
+    xpLabel: t("quests.reward_xp", { count: formatCount(language, xp) }),
     heroLabel: isUserQuest(q) ? t("common.hero_badge") : null,
     // The archetype line above reads "Metabolic" on all three outings, which is true of their
     // shape and says nothing about where they happen. This is the word that does.

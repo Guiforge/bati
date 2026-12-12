@@ -91,6 +91,7 @@ import m0087 from "./0087_health_export.sql";
 import m0088 from "./0088_health_export_route_failed.sql";
 import m0089 from "./0089_outing_untraced_seconds.sql";
 import m0090 from "./0090_iron_golem_ru_name.sql";
+import m0091 from "./0091_the_price_of_five_movements.sql";
 import journal from "./meta/_journal.json";
 
 export default {
@@ -187,5 +188,6 @@ export default {
     m0088,
     m0089,
     m0090,
+    m0091,
   },
 };

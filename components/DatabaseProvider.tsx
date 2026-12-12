@@ -6,6 +6,7 @@ import { Text, View } from "react-native";
 import { rawColors } from "@/constants/rawColors";
 import { stampDatabaseIdentity } from "@/db/backup";
 import { ensureMigrations } from "@/db/migrate";
+import { repairUnderpaidSessions } from "@/db/xpRepair";
 import { backupIfStaleToday } from "@/src/autoBackup";
 import {
   clearPeerScratch,
@@ -112,6 +113,8 @@ export function DatabaseProvider({ children, onReady }: DatabaseProviderProps) {
         // see src/autoBackup.ts. It never throws, so it cannot turn a backup into the
         // database-error screen, and it returns immediately on every launch but the day's first.
         await backupIfStaleToday();
+        // Before sync and the first screen, which both read XP. Worth a retry at the next launch, never worth a closed door.
+        await repairUnderpaidSessions().catch((e: unknown) => reportError("xp.repair", e));
         // Same quiet moment, same reason: device sync seals this device's snapshot here, and only
         // sends it once the app is up (below). Never throws, and returns at once without sync on.
         await prepareSyncAtLaunch();

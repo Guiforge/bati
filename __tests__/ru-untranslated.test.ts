@@ -34,7 +34,6 @@ const EXCEPTIONS: Record<string, string> = {
   "share.xp": "unit",
   "oath.fulfilled_xp_bonus": "'+N XP', unit only",
   "quests.reward_xp": "'+N XP', unit only",
-  "quests.reward_xp_open": "'+N XP', unit only",
   "journal.xp_progress": "'a / b XP', unit only",
   "journal.level_meta": "'a / b XP', unit only",
   "journal.moved_xp": "'+N XP', unit only",

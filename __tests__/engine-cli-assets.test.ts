@@ -216,16 +216,14 @@ describe("assets on the real repo", () => {
     // 2026-12-03: 168, by kind below. The 110 buildings, decor and effect gaps did not move; every life sheet is still
     // unproduced (no provenance yet), and the life folder grew from 8 to 58: the guardians (49, with their early and
     // ground spots) and the flock (0726a34d1)
-    // 3.0.1: 15. Every building stage and every life sheet with a provenance entry is production; left are the seven
-    // blockout decor pieces, the blockout reveal burst, the four sheets with no image and the cat and mouse (no provenance)
+    // 3.0.1: 13 (15 before Tiggy replaced the unsourced cat). Every building stage and every life sheet with a provenance entry is production; left are the seven
+    // blockout decor pieces, the blockout reveal burst, the four sheets with no image and the mouse (no provenance)
     const byKind = (k: string) => paths.filter((p) => p.startsWith(`${k}.`)).length;
     expect([byKind("buildings"), byKind("decor"), byKind("effectSheets")]).toEqual([0, 7, 1]);
     expect(paths.filter((p) => p.startsWith("animalSheets."))).toEqual(
-      ["cat", "cat_hall", "dragon", "fireflies", "hen", "hen_barn", "mice"].map(
-        (k) => `animalSheets.${k}`,
-      ),
+      ["dragon", "fireflies", "hen", "hen_barn", "mice"].map((k) => `animalSheets.${k}`),
     );
-    expect(paths.length).toBe(15);
+    expect(paths.length).toBe(13);
   });
 
   test("assets takes no path: an argument is bad input, not a clean check of it", () => {

@@ -893,15 +893,11 @@ export default function QuestDetails() {
                   ) : null}
                   {xpReward != null ? (
                     <Tag
-                      // "Up to" is a ceiling, and an outing has none: it is paid for the ground
-                      // it covers, with no target over it. See `outingEffortSeconds` in db/xp.ts.
-                      label={t(isOuting ? "quests.reward_xp_open" : "quests.reward_xp_estimate", {
-                        count: formatCount(language, xpReward),
-                      })}
+                      label={t("quests.reward_xp", { count: formatCount(language, xpReward) })}
                       textColor="resourceGold"
                     />
                   ) : null}
-                  {/* What an outing has instead of a maximum. The number above is what the
+                  {/* What an outing adds to its number. The one above is what the
                       suggested duration pays; this is what a minute pays, so a hero who goes
                       further can see that further is worth more. */}
                   {outingRate === null ? null : (

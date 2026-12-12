@@ -15,6 +15,7 @@ describe("pickNotice", () => {
       "lightWeek",
       "rhythm",
       "breakOffer",
+      "xpRepair",
       "whatsNew",
       "update",
       "protect",

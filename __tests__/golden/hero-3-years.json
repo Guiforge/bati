@@ -157,7 +157,7 @@
       "medium/hard/2x45s": 38
     },
     "sessionXpBounds": {
-      "clockCapsTheClaim": 72,
+      "clockCapsTheClaim": 108,
       "overshootingTheTarget": 51,
       "floor": 10,
       "ceiling": 2000

@@ -60,6 +60,43 @@ Each quest contains an ordered list of exercises:
 | **Legs** | Squats, lunges, calves | Orange |
 | **Full Body** | Mixed muscles | Purple (mixed) |
 
+### Style and type
+
+**Type = quest, style = exercise.** Two words for two things, never read one for the other.
+
+- **Style describes an exercise** (`exercises.style`). An exercise has no type.
+- **Type describes a whole quest** (`quests.archetype`, shown through `questType()`). A quest has no style: it has those of its
+  exercises.
+
+Pick an exercise's style with the first line that fits:
+
+| Style | The exercise | Checked |
+| ----- | ------------ | ------- |
+| **expedition** | covers ground outside: walk, run, ride | it has a `locomotion` |
+| **yoga** | opens a joint or holds a stretch | pattern `mobility`, both ways |
+| **cardio** | leaves you breathless: it jumps or travels | `impact`, or pattern `locomotion` |
+| **calisthenics** | is a skill of your own body (handstand, L-sit, pistol, muscle-up), a step that only exists to reach one (dead hang, negative, tuck, pike), or abs work past the basic plank and crunch | by whoever writes it |
+| **strength** | is everything else: the basics a hero trains for themselves (push-up, pull-up, dip, squat, hinge, plank, crunch) and their variations, even when a skill comes after them | by whoever writes it |
+
+Some types say which styles the quest is made of. Circuit and core take any:
+
+| Type | Made of |
+| ---- | ------- |
+| **strength**, **hypertrophy** | strength and calisthenics only |
+| **skill** | calisthenics only |
+| **metabolic** | at least half cardio or expedition |
+| **mobility** | at least half yoga |
+
+`__tests__/content-invariants.test.ts` holds both tables on every seeded row. A quest the hero
+writes has no type, and the style of an exercise they write is theirs to choose.
+
+**Hypertrophy is read as Strength.** The two differ by 30 s of rest, and "Muscle" sat next to the
+Muscles filter, one word for both in Russian and Chinese. The stored value stays, for the rest times
+the tests hold; `questType()` (`db/schema.ts`) maps it wherever a type is shown, counted or filtered.
+
+**Do not move a shipped exercise to another style to tidy the list.** The Wizard Tower and the Druid
+Grove count lifetime reps by the style an exercise has today, so a hero's building could lose ranks.
+
 ### By Difficulty
 
 | Difficulty | Target Adjustment | XP Multiplier |

@@ -2,11 +2,19 @@ import {
   galleryOrder,
   matchesFilters,
   NO_FILTERS,
+  QUEST_STYLES,
   type QuestFilters,
-  rankByStyle,
+  rankQuests,
   toggleInSet,
 } from "@/constants/questFilters";
-import type { EquipmentCode, ExerciseStyle, MuscleCode, QuestArchetype } from "@/db/schema";
+import {
+  type EquipmentCode,
+  type ExerciseStyle,
+  type MuscleCode,
+  type QuestType,
+  questArchetypes,
+  questType,
+} from "@/db/schema";
 
 // The gallery rail is JSX; this predicate is the only real logic behind it. What matters:
 // OR inside a dimension, AND across dimensions, and that "≤ 30 min" swallows the short ones.
@@ -15,7 +23,7 @@ const quest = (
   muscles: MuscleCode[],
   equipment: EquipmentCode[],
   durationSeconds: number,
-  archetype: QuestArchetype | null = null,
+  archetype: QuestType | null = null,
   outside = false,
   styles: ExerciseStyle[] = [],
 ) => ({
@@ -101,7 +109,7 @@ test("duration buckets — 30 min or less includes the short quests", () => {
 });
 
 test("archetype filter — a quest with no archetype is not 'strength'", () => {
-  const f = filters({ archetypes: new Set<QuestArchetype>(["strength"]) });
+  const f = filters({ archetypes: new Set<QuestType>(["strength"]) });
 
   expect(matchesFilters(quest(["chest"], ["none"], 600, "strength"), f)).toBe(true);
   expect(matchesFilters(quest(["chest"], ["none"], 600, "circuit"), f)).toBe(false);
@@ -134,7 +142,19 @@ describe("the style dimension", () => {
   });
 });
 
-describe("rankByStyle", () => {
+test.each(["en", "fr", "de", "es", "ru", "zh"])(
+  "no style chip carries the name of a type in %s",
+  (language) => {
+    const copy = require(`../locales/${language}.json`);
+    const types = questArchetypes.map((a) => copy.quests[`archetype_${questType(a)}`]);
+    for (const style of QUEST_STYLES) {
+      expect(copy.exercise_editor[`style_${style}`]).toEqual(expect.any(String));
+      expect(types).not.toContain(copy.exercise_editor[`style_${style}`]);
+    }
+  },
+);
+
+describe("rankQuests", () => {
   const q = (id: number, styles: ExerciseStyle[], favourite = false) => ({ id, styles, favourite });
   const one = q(1, ["calisthenics", "strength", "strength", "strength"]);
   const pinned = q(2, ["calisthenics"], true);
@@ -143,21 +163,27 @@ describe("rankByStyle", () => {
   const seed = [one, pinned, three, alsoOne];
 
   test("most exercises of the style first, under the pins, ties in gallery order", () => {
-    const ranked = rankByStyle(seed, new Set<ExerciseStyle>(["calisthenics"]), () => true);
+    const ranked = rankQuests(seed, filters({ styles: new Set(["calisthenics"]) }), () => true);
     expect(ranked.map((x) => x.id)).toEqual([2, 3, 1, 4]);
   });
 
-  test("leaves the gallery's order alone when no style is asked for", () => {
-    expect(rankByStyle(seed, new Set(), () => false)).toEqual(seed);
+  test("leaves the gallery's order alone when neither a type nor a style is asked for", () => {
+    expect(rankQuests(seed, NO_FILTERS, (x) => x.id === alsoOne.id)).toEqual(seed);
   });
 
   test("a quest the app would not suggest comes after the ones it would", () => {
-    const ranked = rankByStyle(
+    const ranked = rankQuests(
       seed,
-      new Set<ExerciseStyle>(["calisthenics"]),
+      filters({ styles: new Set(["calisthenics"]) }),
       (x) => x.id !== three.id,
     );
     expect(ranked.map((x) => x.id)).toEqual([2, 1, 4, 3]);
+  });
+
+  test("a type asked for puts the quests that suit the hero first too", () => {
+    const strength = filters({ archetypes: new Set(["strength"]) });
+    const ranked = rankQuests(seed, strength, (x) => x.id === alsoOne.id);
+    expect(ranked.map((x) => x.id)).toEqual([2, 4, 1, 3]);
   });
 });
 
@@ -198,7 +224,7 @@ describe("the Outside dimension", () => {
     expect(
       matchesFilters(
         quest(["legs"], ["none"], 600, "metabolic"),
-        filters({ outside: true, archetypes: new Set<QuestArchetype>(["metabolic"]) }),
+        filters({ outside: true, archetypes: new Set<QuestType>(["metabolic"]) }),
       ),
     ).toBe(false);
   });

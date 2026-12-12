@@ -29,6 +29,8 @@ import {
   type MuscleCode,
   type QuestArchetype,
   type QuestTargetType,
+  type QuestType,
+  questType,
 } from "./schema";
 import {
   clampToRange,
@@ -239,8 +241,8 @@ export type Quest = QuestHead & {
 
 /** What a session trains — the answer to "is this arms or legs?" without reading its exercises. */
 export type TrainingFocus = {
-  /** The archetype the quests declare, `null` when none of them do. */
-  archetype: QuestArchetype | null;
+  /** The type most of the quests declare, `null` when none of them do. */
+  archetype: QuestType | null;
   /** The muscles carrying the volume, heaviest first, at most three. */
   muscles: MuscleCode[];
 };
@@ -253,11 +255,14 @@ export function trainingFocus(
   quests: QuestTemplate[],
   exercisesById: Record<number, Exercise>,
 ): TrainingFocus {
-  const archetypes = new Map<QuestArchetype, number>();
+  const archetypes = new Map<QuestType, number>();
   const muscles = new Map<MuscleCode, number>();
 
   for (const q of quests) {
-    if (q.archetype) archetypes.set(q.archetype, (archetypes.get(q.archetype) ?? 0) + 1);
+    if (q.archetype) {
+      const type = questType(q.archetype);
+      archetypes.set(type, (archetypes.get(type) ?? 0) + 1);
+    }
     for (const qex of q.exercises) {
       for (const m of exercisesById[qex.exerciseId]?.muscles ?? []) {
         muscles.set(m, (muscles.get(m) ?? 0) + 1);

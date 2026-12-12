@@ -218,6 +218,19 @@ describe("useSmartAction", () => {
     expect(result.current.config?.label).toBe("See the quest");
   });
 
+  it("names a hypertrophy quest Strength, the type the gallery files it under", async () => {
+    const loaded = questNamed(12, "Tower Climb");
+    loadConfiguredQuest.mockResolvedValue({
+      ...loaded,
+      quest: { ...loaded.quest, archetype: "hypertrophy" },
+    });
+
+    const { result } = await renderHook(() => useSmartAction());
+    await waitFor(() => expect(result.current.config).not.toBeNull());
+
+    expect(result.current.config?.scene?.meta).toContain("Strength");
+  });
+
   describe("the Tonight line", () => {
     const slot = (over: Record<string, unknown>) => ({
       id: 1,

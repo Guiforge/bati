@@ -24,15 +24,15 @@ import {
   type ExerciseColorTokens,
   getQuestColorTokensFromTemplateWithExercises,
 } from "@/constants/exerciseColors";
-import { FILTERABLE_STYLES } from "@/constants/exerciseFilters";
 import {
   DURATION_BUCKETS,
   type DurationBucket,
   galleryOrder,
   matchesFilters,
   NO_FILTERS,
+  QUEST_STYLES,
   type QuestFilters,
-  rankByStyle,
+  rankQuests,
   toggleInSet,
 } from "@/constants/questFilters";
 import { rawColors } from "@/constants/rawColors";
@@ -53,7 +53,13 @@ import { EQUIPMENT_LABELS, MUSCLE_LABELS } from "@/db/labels";
 import { isMuscleCode } from "@/db/muscles";
 import { getAllQuestConfigs } from "@/db/questConfig";
 import { type QuestTemplate, questTrainingLevel } from "@/db/quests";
-import type { EquipmentCode, ExerciseStyle, MuscleCode, QuestArchetype } from "@/db/schema";
+import {
+  type EquipmentCode,
+  type ExerciseStyle,
+  type MuscleCode,
+  type QuestType,
+  questType,
+} from "@/db/schema";
 import { formatCount } from "@/db/targets";
 import type { GameIconName } from "@/hooks/useGameIcon";
 import { localizedName, localizedText, localizedTitle } from "@/src/i18n/localized";
@@ -115,7 +121,7 @@ type QuestMeta = {
   /** The quest's ranked focus muscles — what the card shows, the rail offers, `matchesFilters` reads. */
   muscles: MuscleCode[];
   equipment: EquipmentCode[];
-  archetype: QuestArchetype | null;
+  archetype: QuestType | null;
   styles: ExerciseStyle[];
   /** Any movement in this quest happens outdoors — what `matchesFilters` reads for the chip. */
   outside: boolean;
@@ -192,7 +198,7 @@ function buildQuestMeta(
     quest: q,
     muscles: focus.muscles,
     equipment: [...equipment],
-    archetype: q.archetype,
+    archetype: q.archetype && questType(q.archetype),
     styles: q.exercises.flatMap((qex) => exercisesById[qex.exerciseId]?.style ?? []),
     outside,
     tokens: getQuestColorTokensFromTemplateWithExercises({ quest: q, exercisesById }),
@@ -504,7 +510,7 @@ export default function QuestsGallery() {
   const toggleEquipment = (e: EquipmentCode) =>
     applyFilters((f) => ({ ...f, equipment: toggleInSet(f.equipment, e) }));
 
-  const toggleArchetype = (a: QuestArchetype) =>
+  const toggleArchetype = (a: QuestType) =>
     applyFilters((f) => ({ ...f, archetypes: toggleInSet(f.archetypes, a) }));
 
   const toggleStyle = (s: ExerciseStyle) =>
@@ -528,7 +534,7 @@ export default function QuestsGallery() {
     style?: string;
   }>();
   useEffect(() => {
-    const styles = FILTERABLE_STYLES.filter((s) => s === style);
+    const styles = QUEST_STYLES.filter((s) => s === style);
     if (!(isMuscleCode(muscle) || outside === "1" || styles.length > 0)) return;
     setFilters({
       ...NO_FILTERS,
@@ -619,7 +625,7 @@ export default function QuestsGallery() {
   }, [questMeta]);
 
   const availableArchetypes = useMemo(() => {
-    const s = new Set<QuestArchetype>();
+    const s = new Set<QuestType>();
     for (const m of questMeta) if (m.archetype) s.add(m.archetype);
     return [...s];
   }, [questMeta]);
@@ -631,9 +637,9 @@ export default function QuestsGallery() {
 
   const filtered = useMemo(
     () =>
-      rankByStyle(
+      rankQuests(
         questMeta.filter((m) => matchesFilters(m, filters)),
-        filters.styles,
+        filters,
         (m) => eligible.has(m.quest.id),
       ),
     [questMeta, filters, eligible],
@@ -701,7 +707,7 @@ export default function QuestsGallery() {
     {
       key: "style",
       label: t("exercises.filter_group_style"),
-      chips: FILTERABLE_STYLES.filter((s) => availableStyles.has(s)).map((s) => ({
+      chips: QUEST_STYLES.filter((s) => availableStyles.has(s)).map((s) => ({
         key: `s-${s}`,
         label: t(`exercise_editor.style_${s}`),
         active: filters.styles.has(s),

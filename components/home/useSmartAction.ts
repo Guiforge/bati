@@ -6,6 +6,7 @@ import { formatDurationEstimate } from "@/db/estimate";
 import { decideHomeOffer, type HomeOffer } from "@/db/homeOffer";
 import { getActivePause } from "@/db/pause";
 import { getReminderDays, WEEKDAYS, type Weekday } from "@/db/reminders";
+import { questType } from "@/db/schema";
 import { useReloadOnChange } from "@/hooks/useReloadOnChange";
 import { adventureHref } from "@/src/adventureOrigin";
 import type { AppLanguage } from "@/src/i18n/deviceLanguage";
@@ -180,7 +181,7 @@ function stageFor(
         t("quests.exercises", {
           count: quest.exercises.length,
         }),
-        quest.archetype ? t(`quests.archetype_${quest.archetype}`) : null,
+        quest.archetype ? t(`quests.archetype_${questType(quest.archetype)}`) : null,
         t("quests.estimate", {
           duration: formatDurationEstimate(seconds, language),
         }),

@@ -934,7 +934,7 @@
     "tonight_week_kept_1": "Wochenziel erreicht: Der Minnesänger macht schon ein Lied daraus.",
     "tonight_week_kept_2": "Alle Einheiten, die du für diese Woche geplant hast, sind erledigt. Deine Flamme hält stand.",
     "tonight_week_kept_3": "Woche gehalten. Der Schmied hat genickt, was bei ihm doppelt zählt.",
-    "tonight_week_kept_4": "Das Lagerfeuer hält, und die Katze ist aus der Scheune gekommen, um sich zu wärmen.",
+    "tonight_week_kept_4": "Das Lagerfeuer hält, und Tiggy, die Dorfkatze, ist aus der Scheune gekommen, um sich zu wärmen.",
     "tonight_week_kept_5": "Wochenziel erreicht. Die Wächterin hat es zweimal in ihrem Register unterstrichen.",
     "tonight_flame_relit_0": "Das Feuer springt wieder an, und deine Flamme steht wieder bei {{days}} Tagen.",
     "tonight_flame_relit_1": "Bei {{days}} Tagen springt das Feuer so heftig wieder an, dass der Minnesänger seinen Hocker zurückzieht.",
@@ -965,9 +965,9 @@
   },
   "xp": {
     "title": "So werden XP gezählt",
-    "summary": "Du bekommst die Zahl, die auf einer Quest steht, und was du verdienst, bleibt deins. Alle Regeln stehen darunter.",
+    "summary": "Was du verdienst, bleibt deins. Alle Regeln stehen darunter.",
     "unit_title": "Die Anstrengung bestimmt die XP",
-    "unit_body": "Drei Sätze mit 12 Liegestützen sind 36 XP wert, eine pro Wiederholung. Eine Wiederholung einer mittleren Übung zählt als drei Sekunden Anstrengung, und eine Minute Anstrengung ist 20 XP wert. Wegstunden laufen getrennt: Sie zählen die Strecke im Freien, eine pro Kilometer.",
+    "unit_body": "Drei Sätze mit 12 Liegestützen sind 36 XP wert, eine pro Wiederholung. Eine Wiederholung einer mittleren Übung zählt als drei Sekunden Anstrengung, und eine Minute Anstrengung ist 20 XP wert.",
     "promise_title": "Du bekommst die Zahl, die du siehst",
     "promise_body": "Erreiche alle Ziele eines Trainings und du bekommst die XP, die auf der Quest stehen. Mehr zu machen bringt mehr: voll bezahlt bis 25 % über dem Ziel, danach ein Viertel pro weiterer Wiederholung. Bei gehaltenen Übungen ist bei 25 % Schluss.",
     "speed_title": "Schnell oder langsam, eine Wiederholung ist gleich viel wert",
@@ -2696,8 +2696,8 @@
     "all_releases": "Notizen aller Versionen"
   },
   "xp_repair": {
-    "title": "Die Katze schlief auf deinen XP",
-    "body": "Sie ist aufgestanden. Einige deiner früheren Einheiten waren etwas mehr wert, als wir gezählt hatten. Der Unterschied steckt schon in deiner Summe.",
+    "title": "Tiggy schlief auf deinen XP",
+    "body": "Tiggy, die Dorfkatze, versteckt alles, was glänzt. Unter ihr lagen XP, die wir bei einigen deiner früheren Einheiten übersehen hatten. Sie stecken schon in deiner Summe.",
     "rules": "So wird XP berechnet"
   },
   "widgetCard": {

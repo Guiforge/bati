@@ -51,10 +51,10 @@ export function XpRepairCard({ xp }: { xp: number }) {
         />
       </XStack>
       <XStack items="center" gap="3">
-        {/* Decorative: the title beside it already says where the cat is. */}
+        {/* Decorative: the title beside it already says where Tiggy is. */}
         <Image
-          source={require("@/assets/images/notices/cat_on_the_register.webp")}
-          style={{ width: 96, height: 72 }}
+          source={require("@/assets/images/notices/tiggy_on_the_register.webp")}
+          style={{ width: 96, height: 86 }}
           contentFit="contain"
           accessible={false}
         />

@@ -934,7 +934,7 @@
     "tonight_week_kept_1": "Weekly quota met: the Minstrel is already making a song of it.",
     "tonight_week_kept_2": "Every session you planned this week is done. Your flame holds strong.",
     "tonight_week_kept_3": "Week kept. The Smith nodded, which from him counts twice.",
-    "tonight_week_kept_4": "The campfire is holding up, and the cat has come down from the barn to get warm.",
+    "tonight_week_kept_4": "The campfire is holding up, and Tiggy, the village cat, has come down from the barn to get warm.",
     "tonight_week_kept_5": "This week's quota kept. The Watcher underlined it twice in her log.",
     "tonight_flame_relit_0": "The fire catches again, and your flame is back to {{days}} days.",
     "tonight_flame_relit_1": "At {{days}} days the fire roars back so hard the Minstrel pulls his stool back.",
@@ -965,9 +965,9 @@
   },
   "xp": {
     "title": "How XP is counted",
-    "summary": "The number shown on a quest is the number you get, and what you earn stays yours. Every rule is below.",
+    "summary": "What you earn stays yours. Every rule is below.",
     "unit_title": "The effort sets the XP",
-    "unit_body": "Three sets of 12 push-ups are worth 36 XP, one per rep. A rep of a medium exercise counts as three seconds of effort, and a minute of effort is worth 20 XP. Leagues are apart: they count the distance you cover outside, one per kilometre.",
+    "unit_body": "Three sets of 12 push-ups are worth 36 XP, one per rep. A rep of a medium exercise counts as three seconds of effort, and a minute of effort is worth 20 XP.",
     "promise_title": "The number you see is the number you get",
     "promise_body": "Reach every target of a workout and you get the XP shown on the quest. Doing more adds to it: paid in full up to 25% over the target, then a quarter for each extra rep. A hold stops adding at 25%.",
     "speed_title": "Fast or slow, a rep is worth the same",
@@ -2694,8 +2694,8 @@
     "all_releases": "Every version's notes"
   },
   "xp_repair": {
-    "title": "The cat was asleep on your XP",
-    "body": "It got up. Some of your past sessions were worth a bit more than we had counted. The difference is already in your total.",
+    "title": "Tiggy was asleep on your XP",
+    "body": "Tiggy, the village cat, hides anything that shines. Under her we found XP we had missed in some of your past sessions. It is already in your total.",
     "rules": "See how XP is counted"
   },
   "widgetCard": {

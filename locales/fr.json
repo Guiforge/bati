@@ -577,9 +577,9 @@
   },
   "xp": {
     "title": "Le calcul de l'XP",
-    "summary": "Le chiffre affiché sur une quête est celui que tu reçois, et ce que tu gagnes reste à toi. Toutes les règles sont en dessous.",
+    "summary": "Ce que tu gagnes reste à toi. Toutes les règles sont en dessous.",
     "unit_title": "C'est l'effort qui fait l'XP",
-    "unit_body": "Trois séries de 12 pompes valent 36 XP, un par répétition. Une répétition d'un exercice moyen compte pour trois secondes d'effort, et une minute d'effort vaut 20 XP. Les lieues sont à part : elles comptent le terrain parcouru dehors, une par kilomètre.",
+    "unit_body": "Trois séries de 12 pompes valent 36 XP, un par répétition. Une répétition d'un exercice moyen compte pour trois secondes d'effort, et une minute d'effort vaut 20 XP.",
     "promise_title": "Le chiffre affiché est celui que tu reçois",
     "promise_body": "Atteins tous les objectifs d'un entraînement et tu reçois l'XP affiché sur la quête. En faire plus en ajoute : payé en entier jusqu'à 25 % au-dessus de l'objectif, puis un quart par répétition en plus. Une position tenue n'ajoute plus rien après 25 %.",
     "speed_title": "Vite ou lentement, une répétition vaut pareil",
@@ -1433,7 +1433,7 @@
     "tonight_week_kept_1": "Quota de la semaine tenu : le Ménestrel en fait déjà une chanson.",
     "tonight_week_kept_2": "Toutes tes séances prévues cette semaine sont faites. Ta flamme tient bon.",
     "tonight_week_kept_3": "Semaine tenue. Le Forgeron a hoché la tête, ce qui compte double chez lui.",
-    "tonight_week_kept_4": "Le feu de camp tient bon, et le chat est descendu de la Grange pour s'y chauffer.",
+    "tonight_week_kept_4": "Le feu de camp tient bon, et Tiggy, la minette du village, est descendue de la Grange pour s'y chauffer.",
     "tonight_week_kept_5": "Quota de la semaine tenu. La Guetteuse l'a souligné deux fois dans son registre.",
     "tonight_flame_relit_0": "Le feu repart, et ta flamme retrouve ses {{days}} jours.",
     "tonight_flame_relit_1": "À {{days}} jours, le feu repart si fort que le Ménestrel a reculé son tabouret.",
@@ -2798,8 +2798,8 @@
     "all_releases": "Les notes de toutes les versions"
   },
   "xp_repair": {
-    "title": "Le chat dormait sur ton XP",
-    "body": "Il s'est levé. Certaines de tes séances passées valaient un peu plus que ce qu'on avait compté. La différence est déjà dans ton total.",
+    "title": "Tiggy dormait sur ton XP",
+    "body": "Tiggy, la minette du village, cache tout ce qui brille. Sous elle, on a retrouvé de l'XP oublié dans certaines de tes séances passées. Il est déjà dans ton total.",
     "rules": "Voir le calcul de l'XP"
   },
   "widgetCard": {

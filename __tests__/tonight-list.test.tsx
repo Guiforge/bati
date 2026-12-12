@@ -958,7 +958,7 @@ describe("TonightList reinforcement lines", () => {
     "Quota de la semaine tenu : le Ménestrel en fait déjà une chanson.",
     "Toutes tes séances prévues cette semaine sont faites. Ta flamme tient bon.",
     "Semaine tenue. Le Forgeron a hoché la tête, ce qui compte double chez lui.",
-    "Le feu de camp tient bon, et le chat est descendu de la Grange pour s'y chauffer.",
+    "Le feu de camp tient bon, et Tiggy, la minette du village, est descendue de la Grange pour s'y chauffer.",
     "Quota de la semaine tenu. La Guetteuse l'a souligné deux fois dans son registre.",
   ];
 

@@ -2833,17 +2833,17 @@
       "licence": "restyle of the render above — same licence, no new source introduced"
     }
   },
-  "assets/images/notices/cat_on_the_register.webp": {
+  "assets/images/notices/tiggy_on_the_register.webp": {
     "model": "flux-3-image-klein",
     "provider": "Black Forest Labs (direct API)",
     "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
-    "prompt": "a stocky village cat with a black coat and cream-white patches on the muzzle, chest and all four paws, two pointed ears, one long tail, asleep and curled on an open old ledger, the cat's body a compact dark rounded mound with a cream muzzle and a cream paw hanging over the page. Big bright golden sparks like small glowing embers and four-point stars pour out from under it and float upward in a warm glow. Blank parchment pages, no writing. Subject fills most of a square frame, small margin, centred. One unbroken flat field of very dark blue-black (#15171C) fills the whole frame, no vignette, no texture. Dark-fantasy Franco-Belgian graphic-novel illustration: thick confident black ink outlines, flat cel-shaded colour fills with hard-edged shadows, no soft airbrushing, a crisp warm rim light. Bold simple silhouette, very few details, readable at thumbnail size. No text, no letters, no digits, no symbols, no people, no logo.",
+    "prompt": "a dark tortoiseshell cat, about four fifths black and smoky charcoal-brown, with only faint brindled wisps of muted tawny brown and dusty beige blended into the dark fur, never bright orange, no spots, no stripes, no white; the face is black, with one single tawny-and-cream patch above the eye on the right side of the picture, a tiny tawny fleck on the forehead and a small cream chin; tall pointed black ears, black nose, plain solid black tail, black paws except one front paw with beige toes. Seen from above, the cat is fast asleep flat on its back on an open old ledger, belly up, smoky grey-brown belly, completely relaxed, two front paws folded in the air over its chest, hind legs flopped open, two-tone face toward the viewer with eyes shut, black tail hanging over the edge of the book. Funny and tender. Five or six big bright golden sparks and four-point stars slip out from under the cat and float up in a warm glow. The whole open book and the whole cat fit inside the square frame with a clear margin on all four sides. Blank parchment pages with faint ruled lines, no writing.  One unbroken flat field of very dark blue-black (#15171C) fills the whole frame, no vignette, no texture. Dark-fantasy Franco-Belgian graphic-novel illustration: thick confident black ink outlines, flat cel-shaded colour fills with hard-edged shadows, no soft airbrushing, a crisp warm rim light. Bold simple silhouette, very few details, readable at thumbnail size. No text, no letters, no digits, no symbols, no people, no logo.",
     "seed": 2,
     "width": 1024,
     "height": 1024,
     "generated": "2026-12-12",
     "references": [],
-    "derived": "1024 px render, corner flood-fill (fuzz 4%) of the background to #15171C, resized to 432x432, webp q82, trimmed to its subject with a 4 px margin, webp q84"
+    "derived": "1024 px render, corner flood-fill (fuzz 6%) of the background to #15171C, trimmed to its subject with an 8 px margin, resized to 440 px wide, webp q84"
   },
   "assets/images/quests/arcane_gauntlet.webp": {
     "model": "flux-2-pro-preview",

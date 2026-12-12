@@ -1,4 +1,4 @@
-import { differenceInCalendarWeeks, isSameWeek, startOfWeek } from "date-fns";
+import { differenceInCalendarWeeks, getUnixTime, isSameWeek, startOfWeek } from "date-fns";
 import { and, desc, eq, gte, sql } from "drizzle-orm";
 import { getWeekStart } from "@/constants/dateFormatters";
 import { DEFAULT_WEEKLY_TARGET } from "@/constants/weeklyTargets";
@@ -520,15 +520,20 @@ export async function checkOathFulfilled(
  * calls `checkOathFulfilled` (saveSession, hand entries). An oath that tips over elsewhere (a
  * flame reaching its day on a rest day, a set corrected in the journal) reads "fulfilled" and was
  * then overwritten or erased unpaid. The bonus goes to the latest session, through the same
- * transaction, weekly limit and 2000 ceiling as any other. An empty journal has no row to carry
- * it: nothing is paid, and the oath goes as it would have.
+ * transaction, weekly limit and 2000 ceiling as any other.
+ *
+ * Only when a session was done under the oath. The form accepts a target already met, so without
+ * this, swearing one and dropping it paid 250 XP every week to a hero who never trained.
  */
 async function settleOath(): Promise<void> {
+  const oath = await getOath();
+  if (!oath) return;
   const [latest] = await db
-    .select({ id: completedQuest.id })
+    .select({ id: completedQuest.id, performedAt: completedQuest.performedAt })
     .from(completedQuest)
     .orderBy(desc(completedQuest.performedAt), desc(completedQuest.id))
     .limit(1);
-  if (!latest) return;
+  // The journal keeps whole seconds, the oath milliseconds.
+  if (!latest || getUnixTime(latest.performedAt) < getUnixTime(new Date(oath.swornAt))) return;
   await checkOathFulfilled((tx) => addBonusXpToSession(latest.id, OATH_XP_BONUS, tx));
 }

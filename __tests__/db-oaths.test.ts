@@ -330,6 +330,17 @@ describe("db/oaths", () => {
         expect(bonusStamp()).toBeUndefined();
       });
 
+      test("an oath already met when sworn pays nothing without a session since", async () => {
+        logSessionAt(30);
+        const before = totalXp();
+        await oaths().swearOath({ metric: "sessions", target: 1 });
+        await oaths().breakOath();
+        await oaths().swearOath({ metric: "sessions", target: 1 });
+        await oaths().swearOath({ metric: "sessions", target: 2 });
+        expect(totalXp()).toBe(before);
+        expect(bonusStamp()).toBeUndefined();
+      });
+
       test("with an empty journal there is nothing to pay and nothing throws", async () => {
         await oaths().swearOath({ metric: "leagues", target: 1 });
         await oaths().breakOath();

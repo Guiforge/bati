@@ -5,7 +5,13 @@ import { UNTRACED_PAID_SECONDS_PER_DAY } from "../db/completed";
 import { HAND_PAID_MAX } from "../db/handEntryRules";
 import { OATH_XP_BONUS } from "../db/oaths";
 import type { DifficultyCode, ExerciseStyle } from "../db/schema";
-import { computeSessionXp, HAND_ENTRY_XP, MAX_SESSION_XP, OVERSHOOT_ALLOWANCE } from "../db/xp";
+import {
+  computeSessionXp,
+  HAND_ENTRY_XP,
+  MAX_SESSION_XP,
+  OVERSHOOT_ALLOWANCE,
+  SPEED_ALLOWANCE,
+} from "../db/xp";
 import de from "../locales/de.json";
 import en from "../locales/en.json";
 import es from "../locales/es.json";
@@ -37,6 +43,7 @@ function rate(
 const FIGURES: [keyof typeof en.xp, () => number[]][] = [
   ["unit_body", () => [3 * 12 * rate(), 20 * rate()]],
   ["promise_body", () => [Math.round((OVERSHOOT_ALLOWANCE - 1) * 100)]],
+  ["speed_body", () => [SPEED_ALLOWANCE]],
   ["rest_body", () => [UNTRACED_PAID_SECONDS_PER_DAY / 3600]],
   [
     "movement_body",

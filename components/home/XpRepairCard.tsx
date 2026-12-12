@@ -78,7 +78,9 @@ export function XpRepairCard({ xp }: { xp: number }) {
           }}
           accessibilityRole="button"
         >
-          {t("xp_repair.rules")}
+          <AppText fontSize="3" color="primaryText">
+            {t("xp_repair.rules")}
+          </AppText>
         </Button>
       </XStack>
     </Card>

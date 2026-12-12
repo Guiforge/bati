@@ -91,7 +91,8 @@ An oath can tip over where nobody checks (a flame reaching its day on a rest day
 in the journal): `isFulfilled` is derived, but `fulfilledAt` and the bonus are written only by
 `checkOathFulfilled`. So `swearOath()` (after validating its input) and `breakOath()` first settle
 the old oath through `checkOathFulfilled`, the bonus going to the latest session by the same weekly
-limit and ceiling. An oath not yet kept, or an empty journal, pays nothing. The hero is not told:
+limit and ceiling. An oath not yet kept pays nothing, nor one with no session
+since it was sworn: the form accepts a target already met. The hero is not told:
 the XP shows in the journal row, and the oath screen has no string for it yet.
 
 An outing kept under two minutes (the victory screen asks first, `TRIVIAL_SESSION_SECONDS`) is

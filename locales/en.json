@@ -971,7 +971,7 @@
     "promise_title": "The number you see is the number you get",
     "promise_body": "Reach every target of a workout and you get the XP shown on the quest. Doing more adds to it: paid in full up to 25% over the target, then a quarter for each extra rep. A hold stops adding at 25%.",
     "speed_title": "Fast or slow, a rep is worth the same",
-    "speed_body": "Going fast costs you nothing. Only a workout ticked off much faster than anyone could do it is capped, at three times the time you spent on it.",
+    "speed_body": "Going fast costs you nothing. Only a workout ticked off much faster than anyone could do it is capped, at 3 times the time you spent on it.",
     "rest_title": "Rest earns nothing and costs nothing",
     "rest_body": "Take all the rest you need. Waiting on a reps exercise earns nothing either. Outside, only the seconds the GPS saw you moving count, so a red light is worth nothing. With no signal the clock stands in, for up to 2 hours a day.",
     "movement_title": "Every exercise carries its own price",

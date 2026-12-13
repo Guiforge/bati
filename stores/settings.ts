@@ -100,7 +100,10 @@ interface SettingsState {
   setOutingKeepAwake: (locomotion: Locomotion, on: boolean) => Promise<void>;
 
   loadFromDatabase: () => Promise<void>;
-  /** Re-reads the language when the device's changes; see `components/LanguageWatch.tsx`. */
+  /**
+   * Re-reads the language: at launch before the first screen mounts (`components/DatabaseProvider.tsx`),
+   * then when the device's changes (`components/LanguageWatch.tsx`).
+   */
   refreshLanguage: () => Promise<void>;
 }
 

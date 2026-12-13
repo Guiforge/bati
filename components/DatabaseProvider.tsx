@@ -18,6 +18,7 @@ import { prepareSyncAtLaunch } from "@/src/deviceSync";
 import { reportError } from "@/src/reportError";
 import { rememberRestoreNotice } from "@/src/restoreNotice";
 import { useRestoreStore } from "@/stores/restore";
+import { useSettingsStore } from "@/stores/settings";
 import { useSyncStore } from "@/stores/sync";
 
 type MigrationState = { success: false; error?: Error } | { success: true; error?: undefined };
@@ -118,6 +119,11 @@ export function DatabaseProvider({ children, onReady }: DatabaseProviderProps) {
         // Same quiet moment, same reason: device sync seals this device's snapshot here, and only
         // sends it once the app is up (below). Never throws, and returns at once without sync on.
         await prepareSyncAtLaunch();
+        // Before any screen mounts, or the first one is drawn in the device's language (#189).
+        await useSettingsStore
+          .getState()
+          .refreshLanguage()
+          .catch((e: unknown) => reportError("settings.launchLanguage", e));
         if (!cancelled) setMigrationState({ success: true });
       } catch (e) {
         if (cancelled) return;

@@ -43,6 +43,10 @@ jest.mock("@/src/reportError", () => ({
 }));
 const mockRememberRestore = jest.fn(() => Promise.resolve());
 jest.mock("@/src/restoreNotice", () => ({ rememberRestoreNotice: () => mockRememberRestore() }));
+const mockRefreshLanguage = jest.fn();
+jest.mock("@/stores/settings", () => ({
+  useSettingsStore: { getState: () => ({ refreshLanguage: () => mockRefreshLanguage() }) },
+}));
 jest.mock("expo-splash-screen", () => ({ hideAsync: () => mockHideAsync() }));
 jest.mock("react-i18next", () => ({ useTranslation: () => ({ t: (k: string) => k }) }));
 
@@ -60,6 +64,7 @@ beforeEach(() => {
   mockCommitRestore.mockResolvedValue(undefined);
   mockBackupIfStaleToday.mockResolvedValue(undefined);
   mockRepair.mockResolvedValue(undefined);
+  mockRefreshLanguage.mockResolvedValue(undefined);
 });
 
 async function mount(onReady?: () => void) {
@@ -101,6 +106,34 @@ describe("DatabaseProvider", () => {
     // The stamp is what makes an exported snapshot recognisable as Bati's on the way back in.
     expect(mockStampDatabaseIdentity).toHaveBeenCalled();
     await waitFor(() => expect(onReady).toHaveBeenCalledTimes(1));
+  });
+
+  // Issue #189: Home mounted in the device's language, then switched to the stored one.
+  it("mounts no screen until the stored language is applied", async () => {
+    let applyLanguage = () => {};
+    mockRefreshLanguage.mockReturnValue(
+      new Promise<void>((resolve) => {
+        applyLanguage = resolve;
+      }),
+    );
+    const onReady = jest.fn();
+    await mount(onReady);
+
+    // Waited for first: before this, the app is absent only because the chain is still running.
+    await waitFor(() => expect(mockRefreshLanguage).toHaveBeenCalledTimes(1));
+    expect(screen.queryByText("the app")).toBeNull();
+    expect(onReady).not.toHaveBeenCalled();
+
+    await act(async () => applyLanguage());
+    expect(await screen.findByText("the app")).toBeTruthy();
+  });
+
+  it("opens the app even when the language cannot be read", async () => {
+    mockRefreshLanguage.mockRejectedValue(new Error("locked"));
+    await mount();
+
+    expect(await screen.findByText("the app")).toBeTruthy();
+    expect(mockReportError).toHaveBeenCalledWith("settings.launchLanguage", expect.any(Error));
   });
 
   it("takes the day's backup before the app is allowed to query anything", async () => {

@@ -29,6 +29,7 @@ function osChangesReduceMotionTo(value: boolean) {
 }
 
 const requestWidgetsUpdate = jest.fn<Promise<void>, []>();
+const changeLanguage = jest.fn().mockResolvedValue(undefined);
 const reportError = jest.fn();
 const portLegacyAvatar = jest.fn<Promise<string | null>, [string]>();
 
@@ -79,7 +80,7 @@ beforeAll(() => {
   jest.resetModules();
   jest.doMock("@/db", () => ({ preferences: prefs }));
   jest.doMock("@/i18n", () => ({
-    i18n: { changeLanguage: jest.fn().mockResolvedValue(undefined) },
+    i18n: { changeLanguage },
   }));
   jest.doMock("@/src/widget", () => ({ requestWidgetsUpdate }));
   jest.doMock("@/src/customAvatar", () => ({ portLegacyAvatar }));
@@ -310,6 +311,8 @@ describe("useSettingsStore", () => {
     await settingsStore().getState().refreshLanguage();
 
     expect(settingsStore().getState().language).toBe("fr");
+    // The launch mounts the first screen on this promise: the texts must have switched by then.
+    expect(changeLanguage).toHaveBeenCalledWith("fr");
     expect(requestWidgetsUpdate).toHaveBeenCalled();
   });
 

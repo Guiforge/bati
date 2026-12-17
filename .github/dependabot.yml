@@ -55,6 +55,10 @@ updates:
       - dependency-name: "react-native-worklets"
       - dependency-name: "react-native-*"
         update-types: ["version-update:semver-major", "version-update:semver-minor"]
+      # Versioned in lockstep with react-native: 0.89 peers on react-native 0.89 and
+      # fails `npm ci` (#302). They move with the SDK too.
+      - dependency-name: "@react-native/*"
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
       # Babel 8 is ESM-only and jest cannot `require` it from __tests__/fill-labels.test.ts
       # (#172). It moves with babel-preset-expo, when the SDK's own Babel goes to 8.
       - dependency-name: "@babel/parser"

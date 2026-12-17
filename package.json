@@ -57,11 +57,11 @@
     "zustand": "^5.0.16"
   },
   "devDependencies": {
-    "@babel/parser": "^8.1.5",
+    "@babel/parser": "^8.1.6",
     "@biomejs/biome": "^2.6.10",
-    "@j178/prek": "^0.5.12",
-    "@react-native/jest-preset": "^0.88.1",
-    "@tamagui/animations-css": "3.1.10",
+    "@j178/prek": "^0.6.1",
+    "@react-native/jest-preset": "^0.89.0",
+    "@tamagui/animations-css": "3.3.3",
     "@testing-library/react-native": "^14.1.1",
     "@types/better-sqlite3": "^9.6.0",
     "@types/jest": "30.0.0",
@@ -77,7 +77,7 @@
     "istanbul-lib-coverage": "3.2.2",
     "jest": "30.5.2",
     "jest-expo": "~58.0.16",
-    "knip": "^6.51.0",
+    "knip": "^6.55.0",
     "tsx": "4.23.15",
     "typescript": "~7.0.2",
     "zod": "4.6.7"

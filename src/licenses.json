@@ -1981,7 +1981,7 @@
     },
     {
       "name": "@legendapp/list",
-      "version": "3.9.2",
+      "version": "3.9.4",
       "license": "MIT",
       "notices": [{ "copyright": ["Copyright (c) 2022 Moo.do LLC"], "text": 4 }]
     },

@@ -44,6 +44,7 @@ jest.mock("@/db", () => ({ preferences: {} }));
 jest.mock("@/src/i18n/deviceLanguage", () => ({ getDevicePreferredAppLanguage: () => "en" }));
 jest.mock("expo-router", () => ({
   useRouter: () => ({ back: jest.fn(), replace: jest.fn(), canGoBack: () => true }),
+  usePathname: () => "/session",
 }));
 
 // The panel's store, without its database half: @/db/gps would pull SQLite into a renderer that
@@ -293,6 +294,70 @@ describe("a walk begun without GPS", () => {
     expect(screen.queryByTestId("live-map-big")).toBeNull();
     expect(screen.getByTestId("expedition-big")).toBeTruthy();
     expect(screen.getByText("No GPS")).toBeTruthy();
+  });
+
+  const MINUTE = 60_000;
+  const hold = () => fireEvent(screen.getByTestId("session-complete-exercise"), "longPress");
+  const finish = () => fireEvent.press(screen.getByTestId("outing-duration-finish"));
+
+  /** Twenty minutes and forty seconds on the clock: seconds the sheet does not show. */
+  async function mountWithoutGps() {
+    useSessionStore.setState({
+      gps: false,
+      startTime: NOW - (20 * MINUTE + 40_000),
+      endTime: null,
+      totalPausedTime: 0,
+    });
+    await mountRunning(questWith(mockWalk));
+  }
+
+  test("the hold asks for the length and ends nothing; left alone, the clock is kept", async () => {
+    await mountWithoutGps();
+    await act(hold);
+    expect(screen.getByText("20 min")).toBeTruthy();
+    expect(useSessionStore.getState().status).toBe("running");
+
+    // The last one: the swap sheet, mounted before this one, has its own.
+    await act(() => fireEvent.press(screen.getAllByLabelText("Close").at(-1) as never));
+    expect(useSessionStore.getState().status).toBe("running");
+    expect(useSessionStore.getState().results).toHaveLength(0);
+
+    await act(hold);
+    await act(finish);
+    expect(useSessionStore.getState().status).toBe("finished");
+    expect(useSessionStore.getState().results[0]?.result.value).toBe(20 * 60 + 40);
+  });
+
+  test("takes minutes off a clock that keeps running under the sheet", async () => {
+    jest.useFakeTimers({ doNotFake: ["Date"] });
+    try {
+      await mountWithoutGps();
+      await act(hold);
+      await act(() => fireEvent.press(screen.getByLabelText("Decrease Duration")));
+      await act(() => fireEvent.press(screen.getByLabelText("Decrease Duration")));
+      expect(screen.getByText("18 min")).toBeTruthy();
+
+      (Date.now as jest.Mock).mockReturnValue(NOW + MINUTE);
+      await act(() => jest.advanceTimersByTime(1100));
+      expect(screen.getByText("19 min")).toBeTruthy();
+      await act(finish);
+      expect(useSessionStore.getState().results[0]?.result.value).toBe(19 * 60);
+    } finally {
+      jest.useRealTimers();
+    }
+  });
+});
+
+describe("an outing in two legs", () => {
+  afterEach(() => useSessionStore.setState({ gps: true }));
+
+  test("the hold ends the leg under way, with no length to ask for", async () => {
+    useSessionStore.setState({ gps: false, startTime: NOW - 900_000, endTime: null });
+    const legs = questWith(mockWalk);
+    await mountRunning({ ...legs, exercises: [...legs.exercises, ...legs.exercises] });
+    await act(() => fireEvent(screen.getByTestId("session-complete-exercise"), "longPress"));
+    expect(screen.queryByTestId("outing-duration-finish")).toBeNull();
+    expect(useSessionStore.getState().results).toHaveLength(1);
   });
 });
 

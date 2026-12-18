@@ -3415,6 +3415,69 @@ describe("an outing without GPS", () => {
     (untracedSecondsToday as jest.Mock).mockResolvedValue(9000);
     expect((await finish(3600)).outing.seconds).toBe(0);
   });
+
+  /**
+   * The timer left running at home, or started before the bike was out: the hero takes the extra
+   * minutes off as the outing ends, and every reader of the session sees the corrected length.
+   */
+  describe("ended at the length the hero says", () => {
+    const MINUTES_25 = 25 * 60;
+
+    async function endAt(
+      lastedSeconds: number,
+      {
+        clockSeconds,
+        gps = false,
+        paused = false,
+      }: { clockSeconds: number; gps?: boolean; paused?: boolean },
+    ) {
+      const { createCompletedSession } = require("@/db/completed") as {
+        createCompletedSession: jest.Mock;
+      };
+      createCompletedSession.mockClear();
+      const now = Date.now();
+      jest.spyOn(Date, "now").mockReturnValue(now);
+      jest.spyOn(useExpeditionStore.getState(), "begin").mockResolvedValue(true);
+      await useSessionStore.getState().startSession(walk, "medium", { gps });
+      useSessionStore.setState({
+        startTime: now - clockSeconds * 1000,
+        totalPausedTime: 0,
+        status: paused ? "paused" : "running",
+        lastPauseTimestamp: paused ? now - 600_000 : null,
+      });
+      useSessionStore.getState().completeOuting(lastedSeconds);
+      const logged = useSessionStore.getState().results[0]?.result.value;
+      await useSessionStore.getState().saveSession(null);
+      return {
+        logged,
+        saved: createCompletedSession.mock.calls[0]?.[0].durationSeconds,
+        paid: (computeSessionXp as jest.Mock).mock.calls[0]?.[0].outing.seconds,
+      };
+    }
+
+    const all = (seconds: number) => ({ logged: seconds, saved: seconds, paid: seconds });
+
+    test("the set, the journal and the pay all take the shorter length", async () => {
+      expect(await endAt(MINUTES_25, { clockSeconds: 3 * 3600 })).toEqual(all(MINUTES_25));
+    });
+
+    test("past the four hours an unwitnessed outing may claim too", async () => {
+      expect(await endAt(MINUTES_25, { clockSeconds: 9 * 3600 })).toEqual(all(MINUTES_25));
+    });
+
+    test("from a pause, whose own time is not taken off twice", async () => {
+      expect(await endAt(MINUTES_25, { clockSeconds: 3 * 3600, paused: true })).toEqual(
+        all(MINUTES_25),
+      );
+    });
+
+    test("never longer than the clock, and never against a GPS", async () => {
+      expect(await endAt(3600, { clockSeconds: 1800 })).toEqual(all(1800));
+      (computeSessionXp as jest.Mock).mockClear();
+      useSessionStore.setState({ status: "idle" });
+      expect((await endAt(MINUTES_25, { clockSeconds: 3600, gps: true })).saved).toBe(3600);
+    });
+  });
 });
 
 /**

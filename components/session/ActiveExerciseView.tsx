@@ -15,6 +15,7 @@ import { Paragraph } from "@/components/common/Paragraph";
 import { Crosshair, Minus, Pause, Plus } from "@/components/icons";
 import { formatShare } from "@/components/journal/journalFormat";
 import { slotCaption } from "@/components/quests/substitutionCaption";
+import { OutingDurationSheet } from "@/components/session/OutingDurationSheet";
 import { PainStopLink } from "@/components/session/PainStopLink";
 import { getExerciseAsset, getExerciseThumb } from "@/constants/assetMap";
 import { bossDisplayName } from "@/constants/bosses";
@@ -41,9 +42,8 @@ import {
   sidePhase,
 } from "@/src/perSide";
 import { useExpeditionStore } from "@/stores/expedition";
-import { useSessionStore } from "@/stores/session";
+import { isTheWholeWalk, recordedDurationSeconds, useSessionStore } from "@/stores/session";
 import { useSettingsStore } from "@/stores/settings";
-
 import { BossArena } from "./BossArena";
 import { getHpPercent, getPhaseFromHp, getPhaseLook } from "./bossPhase";
 import { CountInput } from "./CountInput";
@@ -135,6 +135,7 @@ export function ActiveExerciseView() {
   const view = useExpeditionStore((state) => state.view);
   // Out without GPS (`outing_gps`): no map, no picture to wait on the sky for, a clock and nothing else.
   const noGps = useSessionStore((s) => !s.gps);
+  const [askingDuration, setAskingDuration] = useState(false);
   const bigNumbers = isOuting && (view.layout === "bigFigures" || noGps);
   /** The big figure floats on the map; in a boss fight the arena owns the slot, so not then. */
   const bigOnMap = !bossFight && isOuting && !noGps && view.layout === "bigMap";
@@ -263,10 +264,12 @@ export function ActiveExerciseView() {
     //
     // Asked of the *session*, where the button below asks it of the slot. `completeOuting` is
     // deaf to anything but a walk under way, because a broadcast can outlive the session that
-    // started it, so a walk slot inside a mixed quest keeps the ordinary path: the store has no
+    // started it, so a walk slot inside a longer quest keeps the ordinary path: the store has no
     // per-slot span to read off the trace, which is the shortcut `recordOf` already marks.
-    if (isOutingSession(quest)) {
-      completeOuting();
+    if (isTheWholeWalk(quest)) {
+      // Nothing but a clock timed it, and a clock runs on at home: the sheet asks, then ends it.
+      if (noGps && recordedDurationSeconds() >= 60) setAskingDuration(true);
+      else completeOuting();
       return;
     }
 
@@ -1140,6 +1143,10 @@ export function ActiveExerciseView() {
         language={language}
         onPick={swapCurrentExercise}
       />
+
+      {noGps && quest !== null && isTheWholeWalk(quest) ? (
+        <OutingDurationSheet open={askingDuration} onClose={() => setAskingDuration(false)} />
+      ) : null}
 
       {/* Last, so it lies over everything, and touches nothing. */}
       <SwitchGlow visible={switchSoon} reducedMotion={reducedMotion} />

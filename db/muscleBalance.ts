@@ -11,9 +11,16 @@ import {
   PUSH_PATTERNS,
   WEAK_SHARE_OF_IDEAL,
 } from "./patterns";
+import { preferences } from "./preferences";
 import { shortLivedQuery } from "./queryCache";
-import { getEligibleQuestIds } from "./quests";
-import { type MovementPattern, type MuscleCode, movementPatterns, muscleCodes } from "./schema";
+import { getEligibleQuestIds, questTrainingLevel } from "./quests";
+import {
+  type DifficultyCode,
+  type MovementPattern,
+  type MuscleCode,
+  movementPatterns,
+  muscleCodes,
+} from "./schema";
 import { toRepEquivalent } from "./workUnits";
 
 const { completedQuest, completedExercises, exercises, exerciseMuscles, quests, questExercises } =
@@ -317,10 +324,6 @@ export type SuggestedQuest = {
   matchScore: number; // Higher = better match for weak areas
 };
 
-/**
- * Get quests that focus on weak muscle areas.
- * Ranks quests by how many weak-area muscles they target.
- */
 /** Muscles worked during yesterday's sessions — used to demote, never to exclude. */
 async function getMusclesTrainedYesterday(): Promise<Set<MuscleCode>> {
   const start = new Date();
@@ -338,6 +341,40 @@ async function getMusclesTrainedYesterday(): Promise<Set<MuscleCode>> {
   return new Set(rows.map((r) => r.muscle as MuscleCode));
 }
 
+/** When the hero last trained on each quest they have done, in epoch seconds. */
+async function getLastWorkoutByQuest(): Promise<Map<number | null, number>> {
+  const rows = await db
+    .select({
+      questId: completedQuest.questId,
+      lastAt: sql<number>`max(${completedQuest.performedAt})`,
+    })
+    .from(completedQuest)
+    .where(isWorkout())
+    .groupBy(completedQuest.questId);
+  return new Map(rows.map((r) => [r.questId, Number(r.lastAt)]));
+}
+
+/** Quests written for an advanced hero, read on every slot and not only the weak-area ones. */
+async function getAdvancedQuestIds(): Promise<Set<number>> {
+  const rows = await db
+    .select({ questId: questExercises.questId, difficulty: exercises.difficulty })
+    .from(questExercises)
+    .innerJoin(exercises, eq(exercises.id, questExercises.exerciseId));
+  const byQuest = new Map<number, DifficultyCode[]>();
+  for (const row of rows) {
+    byQuest.set(row.questId, [...(byQuest.get(row.questId) ?? []), row.difficulty]);
+  }
+  return new Set(
+    [...byQuest].filter(([, d]) => questTrainingLevel(d) === "advanced").map(([id]) => id),
+  );
+}
+
+/**
+ * Get quests that focus on weak muscle areas.
+ *
+ * Ranked by how many weak-area muscles they target, then by rotation: 8 to 21 seeded quests tie on
+ * that score, and breaking the tie by id put the same quest on Home night after night.
+ */
 export async function getSuggestedQuestsForWeakAreas(limit = 3): Promise<SuggestedQuest[]> {
   const focusAreas = await getSuggestedFocusAreas(3);
 
@@ -423,7 +460,23 @@ export async function getSuggestedQuestsForWeakAreas(limit = 3): Promise<Suggest
   const score = (r: SuggestedQuest) =>
     r.matchScore - r.matchingMuscles.filter((m) => restingMuscles.has(m)).length;
 
-  pool.sort((a, b) => score(b) - score(a) || a.id - b.id);
+  const [lastWorkout, advanced, trainingLevel] = await Promise.all([
+    getLastWorkoutByQuest(),
+    getAdvancedQuestIds(),
+    preferences.getTrainingLevel(),
+  ]);
+  // On a tie, an advanced quest the hero has never done waits behind the others, unless they said
+  // they are advanced: "never done first" alone would walk everyone into the skill trials.
+  const isLeap = (id: number) =>
+    trainingLevel !== "advanced" && advanced.has(id) && !lastWorkout.has(id);
+  pool.sort(
+    (a, b) =>
+      score(b) - score(a) ||
+      Number(isLeap(a.id)) - Number(isLeap(b.id)) ||
+      // Never done first, then the one left longest.
+      (lastWorkout.get(a.id) ?? 0) - (lastWorkout.get(b.id) ?? 0) ||
+      a.id - b.id,
+  );
 
   return pool.slice(0, limit);
 }

@@ -1462,8 +1462,8 @@ export function questTrainingLevel(difficulties: DifficultyCode[]): TrainingLeve
  * Three things are excluded, because they leave the user stuck or hurt rather than challenged:
  * equipment they do not have, advanced quests for someone who said they are a beginner, and
  * quests with a jump in them for a hero who is starting out (`startsGently`).
- * A "regular" hero still gets offered advanced work — that is a stretch, not a wall — and a
- * hero who skipped the onboarding question (`null`) is only kept off jumps for three sessions.
+ * A "regular" hero still gets offered advanced work — that is a stretch, not a wall — though one
+ * they have never done comes last among equals (`getSuggestedQuestsForWeakAreas`), and a hero who skipped the onboarding question (`null`) is only kept off jumps for three sessions.
  */
 /**
  * ponytail: eligibility reads the template, so a quest the hero has swapped the barbell movement

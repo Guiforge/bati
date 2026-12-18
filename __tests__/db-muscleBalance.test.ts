@@ -340,6 +340,113 @@ describe("db/muscleBalance", () => {
       expect(s.matchingMuscles).not.toContain("chest");
     }
   });
+  describe("quests that tie on the weak areas rotate", () => {
+    const DAY = 86_400;
+    const NOON = new Date(2026, 9, 14, 12, 0);
+    const now = Math.floor(NOON.getTime() / 1000);
+    type Suggested = Awaited<
+      ReturnType<typeof import("../db/muscleBalance").getSuggestedQuestsForWeakAreas>
+    >;
+
+    const suggest = (): Promise<Suggested> => {
+      const { clearShortLivedQueries } =
+        require("../db/queryCache") as typeof import("../db/queryCache");
+      clearShortLivedQueries();
+      const { getSuggestedQuestsForWeakAreas } =
+        require("../db/muscleBalance") as typeof import("../db/muscleBalance");
+      return getSuggestedQuestsForWeakAreas(100);
+    };
+    /** The best score's quests: the only ones the tie-break decides between. */
+    const tied = (list: Suggested) => list.filter((q) => q.matchScore === list[0]?.matchScore);
+    // No sets: which quest was done is all the rotation reads, and the balance must not move.
+    const logQuest = (questId: number, daysAgo: number) =>
+      t.sqlite.exec(
+        `INSERT INTO completed_sessions (performedAt, questId) VALUES (${now - daysAgo * DAY}, ${questId})`,
+      );
+    const sayLevel = async (level: "regular" | "advanced") => {
+      const { preferences } = require("../db/preferences") as typeof import("../db/preferences");
+      await preferences.setTrainingLevel(level);
+    };
+    const advancedIds = () => {
+      const { questTrainingLevel } = require("../db/quests") as typeof import("../db/quests");
+      const rows = t.sqlite
+        .prepare(
+          `SELECT x.questId, e.difficulty FROM quest_exercises x JOIN exercises e ON e.id = x.exerciseId`,
+        )
+        .all() as { questId: number; difficulty: "easy" | "medium" | "hard" }[];
+      return new Set(
+        rows
+          .map((r) => r.questId)
+          .filter(
+            (id) =>
+              questTrainingLevel(rows.filter((r) => r.questId === id).map((r) => r.difficulty)) ===
+              "advanced",
+          ),
+      );
+    };
+
+    beforeEach(() => {
+      jest.useFakeTimers({
+        now: NOON,
+        doNotFake: ["nextTick", "setImmediate", "queueMicrotask"],
+      });
+      for (let i = 1; i <= 4; i++) {
+        t.sqlite.exec(`
+          INSERT INTO completed_sessions (id, performedAt) VALUES (${i}, ${now - (i + 2) * DAY});
+          INSERT INTO completed_exercises (sessionId, exerciseId, resultType, resultValue, performedAt, sortOrder)
+          VALUES (${i}, ${pushupId()}, 'reps', 50, ${now - (i + 2) * DAY}, 0);
+        `);
+      }
+    });
+    afterEach(() => jest.useRealTimers());
+
+    test("a quest just done gives way to another that serves as many weak muscles", async () => {
+      await sayLevel("regular");
+      const [first] = await suggest();
+      assert(first);
+      logQuest(first.id, 0);
+
+      const after = await suggest();
+      expect(after[0]?.id).not.toBe(first.id);
+      expect(after[0]?.matchScore).toBe(first.matchScore);
+    });
+
+    test("once every one of them is done, the one left longest comes back", async () => {
+      await sayLevel("regular");
+      const ids = tied(await suggest()).map((q) => q.id);
+      expect(ids.length).toBeGreaterThan(2);
+      // Low ids done last, so the old order by id and this one disagree on every place.
+      const byId = [...ids].sort((a, b) => a - b);
+      byId.forEach((id, i) => {
+        logQuest(id, i + 1);
+      });
+      expect(tied(await suggest()).map((q) => q.id)).toEqual(byId.reverse());
+    });
+
+    test("an advanced quest never done waits, unless the hero said advanced", async () => {
+      const advanced = advancedIds();
+      await sayLevel("regular");
+      const regular = tied(await suggest()).map((q) => advanced.has(q.id));
+      expect(regular).toContain(true);
+      expect(regular).toEqual([...regular].sort((a, b) => Number(a) - Number(b)));
+
+      // Done once, it is no leap any more and takes its turn: ahead of one done since.
+      const ids = tied(await suggest()).map((q) => q.id);
+      const hard = ids.find((id) => advanced.has(id));
+      assert(hard);
+      ids.forEach((id) => {
+        logQuest(id, id === hard ? 20 : 5);
+      });
+      expect((await suggest())[0]?.id).toBe(hard);
+
+      t.sqlite.exec(`DELETE FROM completed_sessions WHERE questId IS NOT NULL`);
+      await sayLevel("advanced");
+      const ranked = tied(await suggest()).map((q) => q.id);
+      expect(ranked).toEqual([...ranked].sort((a, b) => a - b));
+      expect(ranked).toContain(hard);
+    });
+  });
+
   // ----------------------------------------------------------
   // Movement-pattern balance
   // ----------------------------------------------------------

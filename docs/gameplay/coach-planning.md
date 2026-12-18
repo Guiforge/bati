@@ -51,6 +51,15 @@ suggests (`suggestDifficultyFromSessions`).
 | 5 | No session at all | - | Onboarding's first quest, "Day one" |
 | 6 | None of those | - | "Pick a quest" → the quest gallery, titled "Choose your next quest" for a hero with sessions and "Start your journey" for one with none |
 
+Rule 3 ranks quests by the behind muscles they work, minus those trained yesterday. Many quests tie
+(8 to 21 of the seeded ones, whichever three muscles are behind), so the tie rotates: never done
+first, then the one left longest. A quest of advanced level the hero has never done waits behind the
+others, unless they said they are advanced. The quest changes but the basic movements come back
+(Squat and Plank are in 7 of the 24 that need no bar and are not advanced), and targets follow the
+movement, not the quest. Too much rotation costs some gains
+([research](../raw/bodyweight-app-research.md), Baz-Valle 2019); a hero who wants to repeat one
+movement swears an oath, which outranks this rule. The Journal's suggested quests read the same list.
+
 Rule 4 exists because rule 3 is silent for a hero the Journal calls balanced: before it, a level-44
 hero fell through to the gallery and its beginner title. "Has trained" is `getSessionAggregates()`'s
 `totalSessions`, the same answer rule 5 asks. The reminders say it without the day count

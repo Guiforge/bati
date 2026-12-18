@@ -296,6 +296,18 @@ describe("a walk begun without GPS", () => {
   });
 });
 
+describe("an outing in two legs", () => {
+  afterEach(() => useSessionStore.setState({ gps: true }));
+
+  test("the hold ends the leg under way", async () => {
+    useSessionStore.setState({ gps: false, startTime: NOW - 900_000, endTime: null });
+    const legs = questWith(mockWalk);
+    await mountRunning({ ...legs, exercises: [...legs.exercises, ...legs.exercises] });
+    await act(() => fireEvent(screen.getByTestId("session-complete-exercise"), "longPress"));
+    expect(useSessionStore.getState().results).toHaveLength(1);
+  });
+});
+
 describe("a walk in the hero's big-map layout", () => {
   const FIX = {
     t: NOW,

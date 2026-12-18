@@ -41,7 +41,7 @@ import {
   sidePhase,
 } from "@/src/perSide";
 import { useExpeditionStore } from "@/stores/expedition";
-import { useSessionStore } from "@/stores/session";
+import { isTheWholeWalk, useSessionStore } from "@/stores/session";
 import { useSettingsStore } from "@/stores/settings";
 
 import { BossArena } from "./BossArena";
@@ -263,9 +263,9 @@ export function ActiveExerciseView() {
     //
     // Asked of the *session*, where the button below asks it of the slot. `completeOuting` is
     // deaf to anything but a walk under way, because a broadcast can outlive the session that
-    // started it, so a walk slot inside a mixed quest keeps the ordinary path: the store has no
+    // started it, so a walk slot inside a longer quest keeps the ordinary path: the store has no
     // per-slot span to read off the trace, which is the shortcut `recordOf` already marks.
-    if (isOutingSession(quest)) {
+    if (isTheWholeWalk(quest)) {
       completeOuting();
       return;
     }

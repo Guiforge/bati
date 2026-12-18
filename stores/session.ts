@@ -1472,7 +1472,7 @@ export async function loadWarmup(
  * a walk over three rounds; both are outings by style, and neither can have its legs told apart
  * by a single line drawn on a map.
  */
-function isTheWholeWalk(quest: Quest): boolean {
+export function isTheWholeWalk(quest: Quest): boolean {
   return isOutingSession(quest) && quest.exercises.length === 1 && Math.round(quest.rounds) === 1;
 }
 

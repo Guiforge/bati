@@ -11,7 +11,7 @@
  */
 
 import fs from "node:fs";
-import fc from "fast-check";
+import * as fc from "fast-check";
 
 import { type Device, newDevice, reports } from "../harness/device";
 import { deviceFiles, net, PASSWORD, SERVERS, USER, wipe } from "../harness/servers";
@@ -318,7 +318,7 @@ describe(`three devices on ${server.name}, random days`, () => {
     "every device ends up with every session, and nothing else goes wrong",
     async () => {
       await expect(
-        fc.assert(fc.asyncProperty(fc.array(event, { minLength: 3, maxLength: length }), oneDay), {
+        fc.assert(fc.property(fc.array(event, { minLength: 3, maxLength: length }), oneDay), {
           numRuns: runs,
           seed,
           endOnFailure: true,

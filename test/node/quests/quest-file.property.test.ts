@@ -6,7 +6,7 @@
  * Random edits of a valid file, 300 per run by default (QUEST_RUNS=5000 for a long one, the seed is printed
  * by fast-check on a failure and replays it with QUEST_SEED).
  */
-import fc from "fast-check";
+import * as fc from "fast-check";
 
 import { type Device, newDevice } from "../harness/device";
 
@@ -163,8 +163,8 @@ describe("a quest file with random damage", () => {
     expect(attempt(SEED).error).toBeUndefined();
   });
 
-  test("is refused with a reason the app can say, or accepted inside the rules", () => {
-    fc.assert(
+  test("is refused with a reason the app can say, or accepted inside the rules", async () => {
+    await fc.assert(
       fc.property(edited, (file) => {
         const { quest, error } = attempt(file);
         // Refused with a reason the app can say, or not refused at all.
@@ -181,8 +181,8 @@ describe("a quest file with random damage", () => {
     );
   });
 
-  test("what was accepted reads the same once written out again", () => {
-    fc.assert(
+  test("what was accepted reads the same once written out again", async () => {
+    await fc.assert(
       fc.property(edited, (file) => {
         const { quest } = attempt(file);
         if (!quest) return;

@@ -19,14 +19,7 @@ export type DiscLook = {
 };
 
 export type LightKind =
-  | "window"
-  | "fire"
-  | "crystal"
-  | "beam"
-  | "glyph"
-  | "pool"
-  | "blaze"
-  | "hearth";
+  "window" | "fire" | "crystal" | "beam" | "glyph" | "pool" | "blaze" | "hearth";
 /** All warm (G8L-19 judge, A10: cool dots read as UI beacons) but the glyph. A pool is firelight cast on the ground before a
  * hearth, wide and flat. Tokens name constants/rawColors.ts. */
 export const LIGHT_LOOKS: Record<LightKind, DiscLook> = {

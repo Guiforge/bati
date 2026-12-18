@@ -1,7 +1,6 @@
 // Pure half of scripts/audit-prod.mjs (the other half runs `npm audit`), so jest can test it.
 type Via =
-  | string
-  | { source?: number; name: string; severity: string; url?: string; title?: string };
+  string | { source?: number; name: string; severity: string; url?: string; title?: string };
 export type AuditReport = { vulnerabilities: Record<string, { via: Via[] }> };
 export type Allowed = { id: string; reason: string };
 

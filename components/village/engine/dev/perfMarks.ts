@@ -1,13 +1,7 @@
 import { ISO_POC } from "@/constants/isoPoc";
 
 export type MarkName =
-  | "mount"
-  | "content"
-  | "compose"
-  | "plan"
-  | "first commit"
-  | "ground loaded"
-  | "ready";
+  "mount" | "content" | "compose" | "plan" | "first commit" | "ground loaded" | "ready";
 export type Mark = { name: MarkName; t: number };
 
 type Bridge = { marks: Mark[] };

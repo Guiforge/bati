@@ -9,12 +9,7 @@ import { decodeLinkInvite, KIND_PAIRING_REPLY, type LinkInvite, readReply } from
 
 /** Why a code was turned away: the screen says it in the hero's language (`duo.refused.*`). */
 export type Refusal =
-  | "notBati"
-  | "faceToFaceOnly"
-  | "alreadyCompanion"
-  | "noInvite"
-  | "newer"
-  | "unknownPair";
+  "notBati" | "faceToFaceOnly" | "alreadyCompanion" | "noInvite" | "newer" | "unknownPair";
 
 export type Received =
   | { kind: "invite"; invite: Invite }

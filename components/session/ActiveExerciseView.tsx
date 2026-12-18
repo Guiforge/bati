@@ -32,10 +32,12 @@ import { useSideSwitch } from "@/hooks/useSideSwitch";
 import { pocketGuarded } from "@/src/gps/liveFigures";
 import { localizedName, localizedTitle } from "@/src/i18n/localized";
 import {
+  canExtendSide,
   perSideSet,
   SECOND_SIDE_GRACE_SECONDS,
   SIDE_SWITCH_SECONDS,
   type SidePhase,
+  sideLength,
   sidePhase,
 } from "@/src/perSide";
 import { useExpeditionStore } from "@/stores/expedition";
@@ -73,11 +75,11 @@ const DONE_GUARD_MS = 700;
 function heldSeconds(
   elapsedSeconds: number,
   perSide: boolean,
-  targetSeconds: number,
+  sideSeconds: number,
   firstSideSeconds: number | null,
 ): number {
   return perSide
-    ? perSideSet(elapsedSeconds, targetSeconds, firstSideSeconds).seconds
+    ? perSideSet(elapsedSeconds, sideSeconds, firstSideSeconds).seconds
     : elapsedSeconds;
 }
 
@@ -118,6 +120,8 @@ export function ActiveExerciseView() {
   const pauseSession = useSessionStore((s) => s.pauseSession);
   const resumeSession = useSessionStore((s) => s.resumeSession);
   const nextSide = useSessionStore((s) => s.nextSide);
+  const extendSide = useSessionStore((s) => s.extendSide);
+  const timerDuration = useSessionStore((s) => s.timerDuration);
   const firstSideSeconds = useSessionStore((s) => s.firstSideSeconds);
   const bossFight = useSessionStore((s) => s.bossFight);
   const bossArt = useBossArt(bossFight);
@@ -153,9 +157,12 @@ export function ActiveExerciseView() {
   const perSideHold = !isOuting && currentEx?.target.type === "time" && currentEx.exercise.perSide;
   // No clock yet reads as zero left, which is the second side: nothing to turn before it starts.
   const clockStarted = useSessionStore((s) => s.timerStartTimestamp !== null);
-  // The second side matches the first: its target, or what the first side lasted when "Next side"
+  // What a side lasts on this clock: the target, plus what "+10s" added (`extendSide`).
+  const sideSeconds =
+    perSideHold && clockStarted ? sideLength(timerDuration, firstSideSeconds) : targetValue;
+  // The second side matches the first: its full length, or what the first side lasted when "Next side"
   // cut it short (`nextSide`), since past that the weaker side is all that counts.
-  const secondSideSeconds = firstSideSeconds ?? targetValue;
+  const secondSideSeconds = firstSideSeconds ?? sideSeconds;
   const side = perSideHold && clockStarted ? sidePhase(remainingSeconds, secondSideSeconds) : null;
   /** What the numeral counts down: the side in progress, not the whole clock. */
   const sideRemainingSeconds = side ? side.seconds : remainingSeconds;
@@ -164,6 +171,7 @@ export function ActiveExerciseView() {
   // which side he was on. So it is announced before it comes, says what it is while it lasts, and
   // the second side is greeted when it starts (audit of 2026-10-07, option B).
   const inSwitch = side?.phase === "switch";
+  const canExtend = canExtendSide(sideSeconds, targetValue);
   const switchSoon = side?.phase === "first" && side.seconds <= SIDE_SWITCH_WARNING_SECONDS;
   const secondSideStarting =
     side?.phase === "second" && secondSideSeconds - side.seconds < SECOND_SIDE_GRACE_SECONDS;
@@ -201,7 +209,7 @@ export function ActiveExerciseView() {
   const liveValue = Math.max(
     1,
     isTimeBased
-      ? heldSeconds(elapsedSeconds, perSideHold, targetValue, firstSideSeconds)
+      ? heldSeconds(elapsedSeconds, perSideHold, sideSeconds, firstSideSeconds)
       : adjustedReps,
   );
 
@@ -267,7 +275,7 @@ export function ActiveExerciseView() {
     // A per-side hold says how many sides were worked: tapping Done in the switch is one.
     completeExercise(
       liveValue,
-      perSideHold ? perSideSet(elapsedSeconds, targetValue, firstSideSeconds).sides : undefined,
+      perSideHold ? perSideSet(elapsedSeconds, sideSeconds, firstSideSeconds).sides : undefined,
     );
   };
 
@@ -576,7 +584,7 @@ export function ActiveExerciseView() {
                   // The phase in progress, like the numeral: each side fills from empty, and the switch
                   // drains its own eight seconds. On the whole clock the switch barely moved, and the
                   // second side opened at two thirds full.
-                  value={sideBarValue(side, progress, targetValue, secondSideSeconds)}
+                  value={sideBarValue(side, progress, sideSeconds, secondSideSeconds)}
                   fill={isOvertime ? "success" : inSwitch ? "warning" : "primary"}
                   fillOpacity={isOvertime ? 0.9 : 1}
                   bg="surface2"
@@ -748,7 +756,7 @@ export function ActiveExerciseView() {
                 {isOuting ? null : (
                   <YStack width="100%" items="center" justify="center">
                     {isTimeBased ? (
-                      <YStack items="center" gap="2">
+                      <YStack width="100%" items="center" gap="2">
                         {isOvertime ? (
                           <>
                             {/* Overtime display - counting UP */}
@@ -794,17 +802,50 @@ export function ActiveExerciseView() {
                               </H1>
                             ) : (
                               // Normal countdown
-                              <H1
-                                maxFontSizeMultiplier={FONT_CAPS.display}
-                                fontSize={72}
-                                lineHeight="80px"
-                                fontWeight="700"
-                                fontFamily="body"
-                                fontVariant={["tabular-nums"]}
-                                color="text"
-                              >
-                                {formatTime(sideRemainingSeconds)}
-                              </H1>
+                              <XStack width="100%" items="center" justify="center">
+                                <H1
+                                  maxFontSizeMultiplier={FONT_CAPS.display}
+                                  fontSize={72}
+                                  lineHeight="80px"
+                                  fontWeight="700"
+                                  fontFamily="body"
+                                  fontVariant={["tabular-nums"]}
+                                  color="text"
+                                >
+                                  {formatTime(sideRemainingSeconds)}
+                                </H1>
+                                {/* Where a counted set has its "+", and a button of its size: it is
+                                reached for from a plank. Out of the flow, so the figure stays
+                                centred and nothing moves when the first side ends. */}
+                                {side?.phase === "first" ? (
+                                  <YStack position="absolute" r={0} t={0} b={0} justify="center">
+                                    <Button
+                                      testID="session-extend-side"
+                                      // Not `circular`: it forces the size back to 44.
+                                      width={56}
+                                      height={56}
+                                      rounded={28}
+                                      p={0}
+                                      bg="surface2"
+                                      borderWidth={0}
+                                      opacity={`${canExtend ? 1 : 0.4} press:0.8`}
+                                      scale="press:0.95"
+                                      disabled={!canExtend}
+                                      aria-disabled={!canExtend}
+                                      onPress={() => {
+                                        selection();
+                                        extendSide();
+                                      }}
+                                      accessibilityLabel={t("session.extend_side_accessibility")}
+                                      accessibilityRole="button"
+                                    >
+                                      <AppText variant="label" fontWeight="700" color="text">
+                                        +10s
+                                      </AppText>
+                                    </Button>
+                                  </YStack>
+                                ) : null}
+                              </XStack>
                             )}
                             {/* Not "Seconds". The number counts *down* to the target, and the hint
                             below it talks about carrying on past that target, so a caption that

@@ -135,7 +135,13 @@ import { credited } from "@/src/gps/track";
 import { resolveAppLanguage } from "@/src/i18n/deviceLanguage";
 import { localizedTitle } from "@/src/i18n/localized";
 import { keepAwakeSet } from "@/src/outingKeepAwake";
-import { perSideClockSeconds, SIDE_SWITCH_SECONDS } from "@/src/perSide";
+import {
+  canExtendSide,
+  perSideClockSeconds,
+  SIDE_EXTENSION_SECONDS,
+  SIDE_SWITCH_SECONDS,
+  sideLength,
+} from "@/src/perSide";
 import { reportError } from "@/src/reportError";
 import { requestWidgetsUpdate } from "@/src/widget";
 import { bindSession, isExpedition, useExpeditionStore } from "@/stores/expedition";
@@ -588,6 +594,8 @@ interface SessionState {
    * go straight to the switch, as if its clock had run out.
    */
   nextSide: () => void;
+  /** "+10s" on the first side of a per-side hold: both sides get longer (`src/perSide.ts`). */
+  extendSide: () => void;
   addRestTime: (seconds: number) => void;
 
   // DB
@@ -872,6 +880,28 @@ function setTimer(slot: { target: Target; exercise: Pick<Exercise, "perSide"> } 
       ? perSideClockSeconds(slot.target.value)
       : slot.target.value,
   };
+}
+
+/** The per-side hold whose first side is being held now, or null: what its two buttons act on. */
+function firstSideRunning(
+  state: Pick<
+    SessionState,
+    | "quest"
+    | "currentExerciseIndex"
+    | "status"
+    | "timerStartTimestamp"
+    | "timerDuration"
+    | "firstSideSeconds"
+  >,
+): { side: number; held: number; target: number } | null {
+  const slot = state.quest?.exercises[state.currentExerciseIndex];
+  if (state.status !== "running" || state.timerStartTimestamp === null) return null;
+  if (!slot?.exercise.perSide || slot.target.type !== "time") return null;
+
+  const side = sideLength(state.timerDuration, state.firstSideSeconds);
+  const held = Math.floor((Date.now() - state.timerStartTimestamp) / 1000);
+  // Past it, the switch is already here.
+  return held < side ? { side, held, target: slot.target.value } : null;
 }
 
 /**
@@ -2243,14 +2273,9 @@ export const useSessionStore = create<SessionState>()(
     keepLongHold: () => set({ longHoldKept: true }),
 
     nextSide: () => {
-      const { quest, currentExerciseIndex, status, timerStartTimestamp } = get();
-      const slot = quest?.exercises[currentExerciseIndex];
-      if (status !== "running" || timerStartTimestamp === null) return;
-      if (!slot?.exercise.perSide || slot.target.type !== "time") return;
-
-      const side = slot.target.value;
-      const held = Math.floor((Date.now() - timerStartTimestamp) / 1000);
-      if (held >= side) return; // The switch is already here.
+      const running = firstSideRunning(get());
+      if (!running) return;
+      const { side, held } = running;
 
       // Moving the start back puts the clock exactly at the end of the first side, so the switch,
       // its cues and the second side all run as they do when the side is held to the end. The
@@ -2262,6 +2287,13 @@ export const useSessionStore = create<SessionState>()(
         timerStartTimestamp: Date.now() - side * 1000,
         timerDuration: side + SIDE_SWITCH_SECONDS + first,
       });
+    },
+
+    extendSide: () => {
+      const running = firstSideRunning(get());
+      if (!running || !canExtendSide(running.side, running.target)) return;
+      // The clock alone: the slot's target stays what the next rounds, the fight and the XP read.
+      set({ timerDuration: get().timerDuration + 2 * SIDE_EXTENSION_SECONDS });
     },
 
     skipRest: () => {
@@ -2711,6 +2743,17 @@ function justStarted(curr: SessionStatus, prev: SessionStatus): boolean {
   return curr === "running" && (prev === "idle" || prev === "finished" || prev === "countdown");
 }
 
+/**
+ * "+10s" on a side or on a rest, which moves the clock and nothing else. Within one status: a clock
+ * that changes with it is the next step starting.
+ */
+function clockExtended(
+  curr: Pick<SessionState, "status" | "timerDuration">,
+  prev: Pick<SessionState, "status" | "timerDuration">,
+): boolean {
+  return curr.status === prev.status && curr.timerDuration !== prev.timerDuration;
+}
+
 /** "Not for me" took steps out of a running warm-up, which moves no index the save watches. */
 function warmupShortened(
   curr: { status: SessionStatus; warmupLength: number },
@@ -2737,6 +2780,8 @@ useSessionStore.subscribe(
     // "Next side" moves nothing above either, and a recovery that missed it would credit a
     // first side the hero cut short.
     firstSideSeconds: state.firstSideSeconds,
+    // Nor does "+10s" on a side or on a rest: only the clock gets longer.
+    timerDuration: state.timerDuration,
   }),
   async (curr, prev) => {
     const state = useSessionStore.getState();
@@ -2784,6 +2829,7 @@ useSessionStore.subscribe(
       warmupShortened(curr, prev) ||
       curr.longHoldKept !== prev.longHoldKept ||
       curr.firstSideSeconds !== prev.firstSideSeconds ||
+      clockExtended(curr, prev) ||
       curr.status === "paused" ||
       // Leaving the pause too: a recovery reads a paused snapshot as a session still paused.
       prev.status === "paused";

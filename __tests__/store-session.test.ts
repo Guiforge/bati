@@ -3722,3 +3722,143 @@ test("a per-side second side left running is asked about, not halved past the ch
   expect(holdNeedingAnswer(set(true))).not.toBeNull();
   expect(holdNeedingAnswer(set(false))).toBeNull();
 });
+
+describe("+10s on the first side of a per-side hold", () => {
+  const sidePlank = {
+    id: 1,
+    rounds: 2,
+    restSeconds: 30,
+    roundRestSeconds: 30,
+    exercises: [
+      {
+        exercise: {
+          id: 3,
+          style: "strength",
+          difficulty: "medium",
+          secondsPerRep: 3,
+          muscles: ["abs"],
+          perSide: true,
+        },
+        target: { type: "time", value: 30 },
+      },
+    ],
+  } as unknown as Quest;
+  const state = () => useSessionStore.getState();
+  const wait = (seconds: number) => jest.advanceTimersByTime(seconds * 1000);
+
+  beforeEach(() => {
+    jest.useFakeTimers({ now: new Date(2026, 11, 18, 12, 0), doNotFake: ["nextTick"] });
+    useSessionStore.setState({
+      quest: sidePlank,
+      status: "running",
+      startTime: Date.now(),
+      currentRoundIndex: 0,
+      currentExerciseIndex: 0,
+      results: [],
+      pendingDamage: [],
+      bossFight: null,
+      firstSideSeconds: null,
+      lastSetSkipped: false,
+      longHoldKept: false,
+      timerStartTimestamp: Date.now(),
+      timerDuration: 68,
+    });
+  });
+  afterEach(() => {
+    useSessionStore.setState({ status: "idle", quest: null, results: [] });
+    jest.useRealTimers();
+  });
+
+  test("makes both sides longer, five times at most, and leaves the target alone", () => {
+    state().extendSide();
+    expect(state().timerDuration).toBe(40 + 8 + 40);
+    for (let i = 0; i < 6; i++) state().extendSide();
+    expect(state().timerDuration).toBe(80 + 8 + 80);
+    expect(state().quest?.exercises[0]?.target.value).toBe(30);
+  });
+
+  test("does nothing once the first side is over", () => {
+    wait(30);
+    state().extendSide();
+    expect(state().timerDuration).toBe(68);
+    wait(10);
+    state().extendSide();
+    expect(state().timerDuration).toBe(68);
+  });
+
+  test("Next side still goes to the switch after it", () => {
+    state().extendSide();
+    wait(35);
+    state().nextSide();
+    expect(state().firstSideSeconds).toBe(35);
+    // At the end of a 40 s first side, with the switch and a 35 s second side left.
+    expect(Date.now() - (state().timerStartTimestamp ?? 0)).toBe(40_000);
+    expect(state().timerDuration).toBe(40 + 8 + 35);
+    // Nothing left to make longer.
+    state().extendSide();
+    expect(state().timerDuration).toBe(40 + 8 + 35);
+  });
+
+  test("is in the recovery snapshot", async () => {
+    (preferences.setSavedSession as jest.Mock).mockClear();
+    state().extendSide();
+    await Promise.resolve();
+    const saved = JSON.parse(
+      (preferences.setSavedSession as jest.Mock).mock.calls.at(-1)?.[0] ?? "{}",
+    );
+    expect(saved.timerDuration).toBe(88);
+  });
+
+  test("a hold made as long as it goes keeps its time, with no question asked", () => {
+    state().completeExercise(80, 2);
+    expect(holdNeedingAnswer(state())).toBeNull();
+    state().skipRest();
+    expect(state().results[0]?.result.value).toBe(80);
+    // And the next round starts on the quest's own target.
+    expect(state().timerDuration).toBe(68);
+  });
+
+  test("a second side left running is still asked about", () => {
+    state().completeExercise((80 + 300) / 2, 2);
+    expect(holdNeedingAnswer(state())).not.toBeNull();
+  });
+
+  test("it lands no harder on the boss, and XP stops a quarter past the target", () => {
+    const real = jest.requireActual("@/db/xp") as typeof import("@/db/xp");
+    const hold = (seconds: number) => {
+      useSessionStore.setState({
+        status: "running",
+        results: [],
+        pendingDamage: [],
+        bossFight: {
+          id: 7,
+          totalHp: 1000,
+          currentHp: 1000,
+          weaknessMuscle: null,
+          resistanceMuscle: null,
+          defeatedAt: null,
+        } as never,
+      });
+      state().completeExercise(seconds, 2);
+      const set = state().results[0];
+      assert(set?.target && set.pricing);
+      const xp = real.computeSessionXp({
+        // Twenty rounds, so the session floor hides nothing.
+        sets: Array.from({ length: 20 }, () => ({
+          exercise: set.pricing as import("@/db/xp").XpSet["exercise"],
+          target: set.target as import("@/db/targets").Target,
+          result: set.result,
+        })),
+        effortCeilingSeconds: 100_000,
+        userLevel: "medium",
+      });
+      return { damage: state().pendingDamage[0]?.damage, xp };
+    };
+    const rand = jest.spyOn(Math, "random").mockReturnValue(0.99);
+    const met = hold(30);
+    const extended = hold(80);
+    rand.mockRestore();
+    expect(extended.damage).toBe(met.damage);
+    expect(extended.xp).toBeLessThanOrEqual(Math.ceil(met.xp * 1.25));
+  });
+});

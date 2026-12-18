@@ -1224,6 +1224,7 @@
     "side_of": "Côté {{side}} sur 2",
     "per_side_weaker": "C'est ton côté le plus faible qui compte.",
     "next_side": "Côté suivant",
+    "extend_side_accessibility": "10 secondes de plus de chaque côté",
     "side_switch_ahead": "À la fin de ce côté, {{seconds}} s pour changer.",
     "side_switch_soon": "Prépare-toi à changer de côté",
     "side_two_next": "Côté 1 fait, côté 2 ensuite",

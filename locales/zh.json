@@ -700,6 +700,7 @@
     "side_of": "第 {{side}} 侧 / 共 2 侧",
     "per_side_weaker": "以你较弱的一侧为准。",
     "next_side": "下一侧",
+    "extend_side_accessibility": "每侧增加 10 秒",
     "side_switch_ahead": "这一侧结束后，{{seconds}} 秒后换边。",
     "side_switch_soon": "准备换边",
     "side_two_next": "第 1 侧完成，接下来第 2 侧",

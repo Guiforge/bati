@@ -20,6 +20,30 @@ export function perSideClockSeconds(sideSeconds: number): number {
   return sideSeconds * 2 + SIDE_SWITCH_SECONDS;
 }
 
+/**
+ * How long a side is on a clock already set: the target, plus what "+10s" added to it (`extendSide`).
+ * Read off the clock, which is saved and restored, so the extension has no state of its own.
+ * `firstSideSeconds` as in `perSideSet`: "Next side" made the second side that long.
+ */
+export function sideLength(clockSeconds: number, firstSideSeconds: number | null): number {
+  const sides = clockSeconds - SIDE_SWITCH_SECONDS;
+  return firstSideSeconds === null ? sides / 2 : sides - firstSideSeconds;
+}
+
+/** What one tap on "+10s" adds to each side. */
+export const SIDE_EXTENSION_SECONDS = 10;
+
+/**
+ * The most it adds over the target. It stays clear of `isSuspiciousHold` (the target plus two
+ * minutes, asked of twice the overshoot), whose unanswered question logs the target instead of a
+ * hold the hero made longer on purpose. Past it, the target is raised on the quest's page.
+ */
+const MAX_SIDE_EXTENSION_SECONDS = 50;
+
+export function canExtendSide(sideSeconds: number, targetSeconds: number): boolean {
+  return sideSeconds + SIDE_EXTENSION_SECONDS <= targetSeconds + MAX_SIDE_EXTENSION_SECONDS;
+}
+
 export type SidePhase = {
   phase: "first" | "switch" | "second";
   /** What the numeral counts down in this phase. Negative in the second side's overtime. */

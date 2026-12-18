@@ -579,8 +579,11 @@ interface SessionState {
    * (`perSideSet`). Omitted, a per-side set is paid for both: a counted one has no clock to tell.
    */
   completeExercise: (resultValue: number, sidesWorked?: 1 | 2) => void;
-  /** Ends an outing from outside any view. See the implementation for why it exists. */
-  completeOuting: () => void;
+  /**
+   * Ends an outing from outside any view. See the implementation for why it exists.
+   * `lastedSeconds`: the length the hero gives an outing without GPS; only a shorter one is taken.
+   */
+  completeOuting: (lastedSeconds?: number) => void;
   skipExercise: () => void;
   /** Ends the session here, on the hero's word, with the sets done so far (`0083`). */
   stopForPain: () => void;
@@ -2085,7 +2088,7 @@ export const useSessionStore = create<SessionState>()(
      * concludes a killed walk from exactly that state. Only `idle`, `finished` and the two
      * pre-start statuses are refused, which is the whole of what the guard was written for.
      */
-    completeOuting: () => {
+    completeOuting: (lastedSeconds) => {
       const { quest, status } = get();
       const underWay = status === "running" || status === "paused";
       // The same shape `recordOf` reads a trace for. On a two-leg outing this would advance to
@@ -2102,6 +2105,13 @@ export const useSessionStore = create<SessionState>()(
           lastPauseTimestamp: null,
         });
       }
+      // The time the hero takes off is a pause nobody pressed, so every reader of the clock follows.
+      // Off the raw clock and not the recorded length, which is already cut at four hours. No
+      // number makes this NaN, which is not above zero.
+      const { startTime, totalPausedTime: banked, gps } = get();
+      const extraMs = Date.now() - (startTime ?? 0) - banked - Number(lastedSeconds) * 1000;
+      if (!gps && startTime && extraMs > 0) set({ totalPausedTime: banked + extraMs });
+
       get().completeExercise(Math.max(1, recordedDurationSeconds()));
     },
 

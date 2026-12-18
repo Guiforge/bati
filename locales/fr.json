@@ -1310,6 +1310,7 @@
     "expedition_notification_channel": "Sorties en cours",
     "expedition_finish_confirm_title": "Terminer la sortie ?",
     "expedition_finish_confirm_body": "L'écran est resté allumé : confirme que tu veux t'arrêter.",
+    "outing_duration_hint": "Retire les minutes en trop, au départ ou à l'arrivée.",
     "expedition_finish_confirm_keep": "Continuer",
     "expedition_leg_confirm_title": "Terminer cette étape ?",
     "expedition_leg_confirm_body_walk": "L'écran est resté allumé : confirme que tu as fini de marcher avant l'exercice suivant.",

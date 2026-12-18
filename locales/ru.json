@@ -866,6 +866,7 @@
     "expedition_notification_channel": "Текущие вылазки",
     "expedition_finish_confirm_title": "Закончить вылазку?",
     "expedition_finish_confirm_body": "Экран остался включённым, поэтому подтверди, что хочешь остановиться.",
+    "outing_duration_hint": "Убери лишние минуты, в начале или в конце.",
     "expedition_finish_confirm_keep": "Продолжить",
     "expedition_leg_confirm_title": "Закончить этот отрезок?",
     "expedition_leg_confirm_body_walk": "Экран остался включённым, поэтому подтверди, что ходьба закончена, прежде чем перейти к следующему упражнению.",

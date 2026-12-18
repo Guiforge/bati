@@ -907,6 +907,7 @@
     "expedition_remaining": "还剩",
     "expedition_finish_confirm_title": "结束户外训练？",
     "expedition_finish_confirm_body": "屏幕一直亮着，请确认你真的要停下。",
+    "outing_duration_hint": "减去开头或结尾多计的分钟。",
     "expedition_finish_confirm_keep": "继续",
     "expedition_leg_confirm_title": "结束这一段？",
     "expedition_leg_confirm_body_walk": "屏幕一直亮着，请确认你已走完，再做下一个动作。",

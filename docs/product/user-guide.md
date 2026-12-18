@@ -115,7 +115,10 @@ After workouts, Bati rewards you with:
   4 hours, overlapping a session Bati measured, or a distance too fast for the type.
 - **"GPS : oui / non"** on an outing's goal sheet. With it off Bati asks for no position, times the
   outing by the clock and shows a "Sans GPS" badge; the recap offers "Ajouter la distance". The time
-  counts (flame, XP, up to two hours a day), the leagues only once you type the distance.
+  counts (flame, XP, up to two hours a day), the leagues only once you type the distance. Holding
+  the finish button opens "Terminer la sortie ?", where you can take off the minutes the timer ran
+  too long, never add any. That length is the one the journal, the XP and Health Connect read, and
+  it is settled once the outing is finished.
 
 ### 8) Be reminded on your days (Reminder)
 

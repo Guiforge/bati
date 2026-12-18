@@ -177,6 +177,8 @@ export function Stepper({
           }}
         />
         <Text
+          // The focus stays on the button, so a screen reader hears the new value from here.
+          accessibilityLiveRegion="polite"
           fontWeight="700"
           fontSize={18}
           color="text"

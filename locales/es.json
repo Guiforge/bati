@@ -840,6 +840,7 @@
     "expedition_notification_channel": "Salidas en curso",
     "expedition_finish_confirm_title": "¿Terminar la salida?",
     "expedition_finish_confirm_body": "La pantalla se quedó encendida, así que confirma que quieres parar.",
+    "outing_duration_hint": "Quita los minutos de más, al principio o al final.",
     "expedition_finish_confirm_keep": "Seguir",
     "expedition_leg_confirm_title": "¿Terminar este tramo?",
     "expedition_leg_confirm_body_walk": "La pantalla se quedó encendida, así que confirma que has terminado de caminar antes del siguiente ejercicio.",

@@ -813,6 +813,7 @@
     "expedition_notification_channel": "Laufende Touren",
     "expedition_finish_confirm_title": "Die Tour beenden?",
     "expedition_finish_confirm_body": "Der Bildschirm war an, bestätige also, dass du aufhören willst.",
+    "outing_duration_hint": "Zieh die überzähligen Minuten ab, am Anfang oder am Ende.",
     "expedition_finish_confirm_keep": "Weitermachen",
     "expedition_leg_confirm_title": "Diesen Abschnitt beenden?",
     "expedition_leg_confirm_body_walk": "Der Bildschirm war an, bestätige also, dass du mit dem Gehen fertig bist, bevor die nächste Übung kommt.",

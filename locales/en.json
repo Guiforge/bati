@@ -813,6 +813,7 @@
     "expedition_notification_channel": "Outings in progress",
     "expedition_finish_confirm_title": "Finish the outing?",
     "expedition_finish_confirm_body": "The screen stayed on, so confirm you mean to stop.",
+    "outing_duration_hint": "Take off the extra minutes, at the start or at the end.",
     "expedition_finish_confirm_keep": "Keep going",
     "expedition_leg_confirm_title": "Finish this stretch?",
     "expedition_leg_confirm_body_walk": "The screen stayed on, so confirm you are done walking before the next exercise.",

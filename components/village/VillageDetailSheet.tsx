@@ -54,8 +54,7 @@ import type { AppLanguage } from "@/stores/settings";
  * the back-button handling below was hard-won, and a second sheet would have to win it again.
  */
 export type VillageSelection =
-  | { kind: "building"; building: VillageBuilding }
-  | { kind: "boss"; boss: BossBanner };
+  { kind: "building"; building: VillageBuilding } | { kind: "boss"; boss: BossBanner };
 
 type Props = {
   selected: VillageSelection | null;

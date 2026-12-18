@@ -33,10 +33,7 @@ import { useSyncStore } from "@/stores/sync";
  * - `failed`: said already, in a toast.
  */
 export type ConnectNext =
-  | { next: "join"; peer: string }
-  | { next: "encrypt" }
-  | { next: "done" }
-  | { next: "failed" };
+  { next: "join"; peer: string } | { next: "encrypt" } | { next: "done" } | { next: "failed" };
 
 /**
  * Settings' half of device sync: which account, and the things to do with it. Like the other

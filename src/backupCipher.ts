@@ -256,8 +256,7 @@ export function normaliseRecoveryKey(input: string): string | null {
  * rest of a v3 header (salt, nonce prefix, counter) is made fresh at every sealing.
  */
 type StoredVault =
-  | { key: string; header: string }
-  | { key: string; format: 3; slots: StoredSlot[] };
+  { key: string; header: string } | { key: string; format: 3; slots: StoredSlot[] };
 
 /**
  * A slot as this phone keeps it: what the module gave, and the install that wrote it. Two devices
@@ -309,8 +308,7 @@ async function keyring(): Promise<string[]> {
 export type EncryptionStatus = "off" | "on" | "locked";
 
 type Own =
-  | { format: 2; key: string; header: Header }
-  | { format: 3; key: string; slots: StoredSlot[] };
+  { format: 2; key: string; header: Header } | { format: 3; key: string; slots: StoredSlot[] };
 
 async function ownKey(): Promise<Own | null> {
   const vault = await storedVault();

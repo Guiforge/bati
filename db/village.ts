@@ -222,14 +222,7 @@ export const BUILDING_LABELS: Record<BuildingCode, Localized> = localizedTable(
 
 /** What raises a building, so the detail sheet can answer "why is it at this level". */
 export type BuildingDriver =
-  | "tier"
-  | "muscle"
-  | "style"
-  | "prereq"
-  | "bosses"
-  | "rematches"
-  | "routes"
-  | "leagues";
+  "tier" | "muscle" | "style" | "prereq" | "bosses" | "rematches" | "routes" | "leagues";
 
 export type VillageBuilding = {
   code: BuildingCode;

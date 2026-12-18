@@ -71,13 +71,7 @@ const RECENT_MEMORY = 12;
  * raised under a session and tab A's line on tab B were all one cue drawn by the wrong screen.
  */
 export type CueOwner =
-  | "home"
-  | "quests"
-  | "adventures"
-  | "journal"
-  | "village"
-  | "rest"
-  | "victory";
+  "home" | "quests" | "adventures" | "journal" | "village" | "rest" | "victory";
 
 /** Who owns each moment. `menu_visit` is shared by three screens, so its caller names the owner. */
 const MOMENT_OWNER: Record<Exclude<CueMoment, "menu_visit">, CueOwner> = {

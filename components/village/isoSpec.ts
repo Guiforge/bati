@@ -21,13 +21,7 @@ export type Ambiance = "nuit" | "jour";
 export type Biome = "defaut" | "defautNuit";
 export type Stade = "rough" | "solid" | "grand";
 export type CoucheBatiment =
-  | "sol"
-  | "ombre"
-  | "flaques"
-  | "sprite"
-  | "decorSaison"
-  | "effets"
-  | "ui";
+  "sol" | "ombre" | "flaques" | "sprite" | "decorSaison" | "effets" | "ui";
 export type Effet = "flamme" | "fumee" | "ailes" | "banniere";
 export type ExportStade =
   | "volumes"
@@ -124,13 +118,7 @@ export type AmbianceSpec = {
 
 export type VarianteSol = { couleur: TokenCouleur; poids: number };
 export type GenreDecal =
-  | "touffe"
-  | "fleur"
-  | "caillou"
-  | "feuille"
-  | "buisson"
-  | "herbeHaute"
-  | "rocaille";
+  "touffe" | "fleur" | "caillou" | "feuille" | "buisson" | "herbeHaute" | "rocaille";
 export type VariantesSpec = {
   graine: number;
   /** Size in cells of the lawn's soft patches (a value noise on a grid of this period). */

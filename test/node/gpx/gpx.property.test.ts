@@ -8,7 +8,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 
-import fc from "fast-check";
+import * as fc from "fast-check";
 
 import { toGpx } from "../../../src/gps/gpx";
 
@@ -76,8 +76,8 @@ describe("toGpx", () => {
     expect(complaint(toGpx([], { name: "Nothing recorded" }))).toBeNull();
   });
 
-  test("any track is valid: coordinates at the edges, near zero, with and without altitude and speed", () => {
-    fc.assert(
+  test("any track is valid: coordinates at the edges, near zero, with and without altitude and speed", async () => {
+    await fc.assert(
       fc.property(fc.array(fix, { maxLength: 30 }), (fixes) => {
         expect(complaint(toGpx(fixes, { name: "Track", totalDistanceM: 1234.5 }))).toBeNull();
       }),
@@ -85,8 +85,8 @@ describe("toGpx", () => {
     );
   });
 
-  test("any name is valid: markup, quotes, emoji, control characters, very long", () => {
-    fc.assert(
+  test("any name is valid: markup, quotes, emoji, control characters, very long", async () => {
+    await fc.assert(
       fc.property(
         fc.oneof(fc.string({ unit: "binary", maxLength: 300 }), fc.string({ maxLength: 5000 })),
         (name) => {

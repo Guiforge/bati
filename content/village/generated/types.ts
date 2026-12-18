@@ -57,13 +57,7 @@ export type SquareEntry = {
 };
 type SquareSchema = z.output<(typeof SCHEMAS)["square"]>;
 export type RampartPiece =
-  | "corner"
-  | "end"
-  | "end_mgx"
-  | "end_mgy"
-  | "end_pgy"
-  | "run_gx"
-  | "run_gy";
+  "corner" | "end" | "end_mgx" | "end_mgy" | "end_pgy" | "run_gx" | "run_gy";
 type WaterSchema = z.output<(typeof SCHEMAS)["water"]>;
 export type SquareArt = {
   rampart: {

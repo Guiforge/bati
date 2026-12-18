@@ -43,9 +43,7 @@ export const BYE = {
 } as const;
 
 export type ReadFrame =
-  | { kind: "frame"; frame: Frame; used: number }
-  | { kind: "more" }
-  | { kind: "bad" };
+  { kind: "frame"; frame: Frame; used: number } | { kind: "more" } | { kind: "bad" };
 
 const TYPES = [
   "hello",

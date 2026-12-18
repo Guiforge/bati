@@ -4,10 +4,10 @@
     "@expo-google-fonts/inter": "^0.4.3",
     "@expo-google-fonts/noto-sans": "^0.4.2",
     "@expo/metro-runtime": "~58.0.15",
-    "@legendapp/list": "^3.9.4",
+    "@legendapp/list": "^3.10.0",
     "@maplibre/maplibre-react-native": "^11.5.2",
-    "@noble/curves": "2.5.0",
-    "@noble/hashes": "2.5.0",
+    "@noble/curves": "2.5.1",
+    "@noble/hashes": "2.5.1",
     "@scure/bip39": "^2.5.0",
     "@tamagui/animations-react-native": "3.3.3",
     "@tamagui/config": "3.3.3",
@@ -37,7 +37,7 @@
     "expo-sqlite": "~58.0.19",
     "expo-status-bar": "~58.0.6",
     "expo-system-ui": "~58.0.7",
-    "i18next": "^27.2.11",
+    "i18next": "^27.2.15",
     "react": "19.3.0",
     "react-dom": "19.3.0",
     "react-i18next": "^18.0.3",
@@ -57,15 +57,15 @@
     "zustand": "^5.0.16"
   },
   "devDependencies": {
-    "@babel/parser": "^8.1.6",
-    "@biomejs/biome": "^2.6.10",
+    "@babel/parser": "^8.1.8",
+    "@biomejs/biome": "^2.6.11",
     "@j178/prek": "^0.6.1",
     "@react-native/jest-preset": "^0.88.1",
     "@tamagui/animations-css": "3.3.3",
     "@testing-library/react-native": "^14.1.1",
     "@types/better-sqlite3": "^9.6.0",
     "@types/jest": "30.0.0",
-    "@types/react": "~19.3.3",
+    "@types/react": "~19.3.4",
     "babel-jest": "^30.5.2",
     "babel-plugin-inline-import": "^3.0.0",
     "babel-plugin-transform-remove-console": "^6.9.4",
@@ -73,13 +73,13 @@
     "better-sqlite3": "^13.0.3",
     "drizzle-kit": "^0.31.11",
     "expo-dev-client": "~58.0.23",
-    "fast-check": "^4.11.0",
+    "fast-check": "^5.0.1",
     "istanbul-lib-coverage": "3.2.2",
     "jest": "30.5.2",
     "jest-expo": "~58.0.17",
-    "knip": "^6.55.0",
-    "tsx": "4.23.15",
-    "typescript": "~7.0.2",
+    "knip": "^6.56.2",
+    "tsx": "4.23.16",
+    "typescript": "~7.1.2",
     "zod": "4.6.7"
   },
   "main": "index.ts",
@@ -147,7 +147,17 @@
     "jest-environment-node": "30.4.1",
     "jest-environment-jsdom": "30.4.1",
     "minimatch@>=7.0.0 <11.0.10": "^11.0.10",
-    "glob@>=13.0.5 <14.0.6": "^14.0.6"
+    "glob@>=13.0.5 <14.0.6": "^14.0.6",
+    "@scure/bip39": {
+      "@noble/hashes": "$@noble/hashes"
+    },
+    "css-what": "^8.1.0",
+    "@react-native/jest-preset": {
+      "babel-jest": "$babel-jest"
+    },
+    "test-exclude": {
+      "glob": "^14.0.7"
+    }
   },
   "version": "3.1.0",
   "license": "MIT",

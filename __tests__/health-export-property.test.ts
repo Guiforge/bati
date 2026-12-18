@@ -1,4 +1,4 @@
-import fc from "fast-check";
+import * as fc from "fast-check";
 import type { HealthRecord } from "../src/healthExport/port";
 import { type FakeHealthConnect, fakeHealthConnect } from "./helpers/fakeHealthConnect";
 import { brokenInvariants, healthJournal } from "./helpers/healthExportJournal";
@@ -172,7 +172,7 @@ describe("Health Connect export: properties", () => {
     // What the generated lives actually did, so a property that never writes cannot pass as proof.
     const seen = { writes: 0, routes: 0, syncedIn: 0, removed: 0 };
     await fc.assert(
-      fc.asyncProperty(
+      fc.property(
         fc.array(action, { minLength: 8, maxLength: 30, size: "max" }),
         async (actions) => {
           reset();

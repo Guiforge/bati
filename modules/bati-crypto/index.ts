@@ -74,9 +74,7 @@ export type HeaderInfo = {
 };
 
 export type ReadHeaderResult =
-  | { kind: "ok"; header: HeaderInfo }
-  | { kind: "newerVersion" }
-  | { kind: "notThis" };
+  { kind: "ok"; header: HeaderInfo } | { kind: "newerVersion" } | { kind: "notThis" };
 
 const native = requireOptionalNativeModule<BatiCrypto>("BatiCrypto");
 

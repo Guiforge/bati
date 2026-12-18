@@ -1178,8 +1178,7 @@ export function dismissMergeCard(): Promise<void> {
  * build cannot read is there: starting a vault now would be a second one, in an older format).
  */
 export type ServerState =
-  | { kind: "empty" | "ready" | "newerVersion" }
-  | { kind: "needsSecret"; peer: string };
+  { kind: "empty" | "ready" | "newerVersion" } | { kind: "needsSecret"; peer: string };
 
 /** A peer's file as a vault: one a key this phone holds opens, or one that wants a secret, in its format. */
 type Looked = { file: RemoteFile; kind: "opens" | "locked"; format: 2 | 3 };

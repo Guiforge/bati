@@ -145,13 +145,7 @@ import { useSettingsStore } from "@/stores/settings";
 export const isSessionLive = (status: SessionStatus) => status !== "idle" && status !== "finished";
 
 export type SessionStatus =
-  | "idle"
-  | "warmup"
-  | "countdown"
-  | "running"
-  | "resting"
-  | "paused"
-  | "finished";
+  "idle" | "warmup" | "countdown" | "running" | "resting" | "paused" | "finished";
 
 /**
  * Onto a warm-up movement that follows another one: through the gap the hero chose in Settings

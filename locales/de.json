@@ -727,6 +727,7 @@
     "side_of": "Seite {{side}} von 2",
     "per_side_weaker": "Deine schwächere Seite zählt.",
     "next_side": "Nächste Seite",
+    "extend_side_accessibility": "10 Sekunden mehr pro Seite",
     "side_switch_ahead": "Nach dieser Seite {{seconds}} s zum Wechseln.",
     "side_switch_soon": "Mach dich bereit zum Seitenwechsel",
     "side_two_next": "Seite 1 geschafft, dann Seite 2",

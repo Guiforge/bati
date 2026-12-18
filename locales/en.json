@@ -727,6 +727,7 @@
     "side_of": "Side {{side}} of 2",
     "per_side_weaker": "Your weaker side is what counts.",
     "next_side": "Next side",
+    "extend_side_accessibility": "10 more seconds on each side",
     "side_switch_ahead": "When this side ends, {{seconds}} s to switch.",
     "side_switch_soon": "Get ready to switch sides",
     "side_two_next": "Side 1 done, side 2 next",

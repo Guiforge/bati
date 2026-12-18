@@ -450,6 +450,91 @@ describe("a per-side hold", () => {
     expect(playCue.mock.calls.slice(before).map(([cue]) => cue)).toEqual(["switch"]);
   });
 
+  describe("+10s", () => {
+    const tick = async (seconds: number) => {
+      for (let second = 0; second < seconds; second++) {
+        await act(() => {
+          jest.advanceTimersByTime(1_000);
+        });
+      }
+    };
+    const start = async () => {
+      jest.useFakeTimers();
+      await mount(null, sidePlank);
+      await act(() => {
+        useSessionStore.setState({
+          timerStartTimestamp: Date.now(),
+          timerDuration: 68,
+          firstSideSeconds: null,
+        });
+      });
+    };
+    const extend = () => act(() => fireEvent.press(screen.getByTestId("session-extend-side")));
+    const done = () => act(() => fireEvent.press(screen.getByTestId("session-complete-exercise")));
+    const logged = () => useSessionStore.getState().results[0];
+
+    test("gives ten more seconds to each side, and logs them", async () => {
+      await start();
+      await tick(10);
+      await extend();
+      expect(screen.getByText("0:30")).toBeTruthy();
+      expect(screen.getByText("left of 40s per side")).toBeTruthy();
+
+      await tick(30);
+      expect(screen.getByTestId("session-switch-title")).toBeTruthy();
+      expect(screen.queryByTestId("session-extend-side")).toBeNull();
+
+      await tick(8);
+      expect(screen.getByText("0:40")).toBeTruthy();
+      expect(screen.queryByTestId("session-extend-side")).toBeNull();
+      await tick(40);
+      await done();
+      expect(logged()?.result.value).toBe(40);
+      expect(logged()?.pricing?.perSide).toBe(true);
+    });
+
+    test("is named for a screen reader, and goes dead after five taps", async () => {
+      await start();
+      const button = () => screen.getByLabelText("10 more seconds on each side");
+      expect(button()).not.toBeDisabled();
+      for (let i = 0; i < 5; i++) await extend();
+      expect(screen.getByText("left of 1:20 per side")).toBeTruthy();
+      expect(button()).toBeDisabled();
+    });
+
+    test("the weaker side still counts", async () => {
+      await start();
+      await extend();
+      await tick(40 + 8 + 35);
+      await done();
+      expect(logged()?.result.value).toBe(35);
+    });
+
+    test("stopped on a first side made longer, it is one side of work", async () => {
+      await start();
+      await extend();
+      await tick(35);
+      await done();
+      expect(logged()?.result.value).toBe(35);
+      expect(logged()?.pricing?.perSide).toBe(false);
+    });
+
+    test("tapped during the 3-2-1, the countdown starts over and no switch sounds", async () => {
+      const { playCue } = jest.requireMock("@/src/sounds") as { playCue: jest.Mock };
+      await start();
+      await act(() => {
+        useSettingsStore.setState({ soundEnabled: true });
+      });
+      await tick(28);
+      playCue.mockClear();
+      await extend();
+      await tick(8);
+      expect(playCue).not.toHaveBeenCalled();
+      await tick(4);
+      expect(playCue.mock.calls.map(([cue]) => cue)).toEqual(["tick", "tick", "tick", "switch"]);
+    });
+  });
+
   // The hero who stops on the first side because it hurts held what they held. Halving it would
   // write a false record at the worst moment.
   test("a set stopped on the first side logs the time held", async () => {

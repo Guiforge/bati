@@ -1,8 +1,10 @@
 import {
+  canExtendSide,
   perSideClockSeconds,
   perSideSet,
   SECOND_SIDE_GRACE_SECONDS,
   SIDE_SWITCH_SECONDS,
+  sideLength,
   sidePhase,
 } from "@/src/perSide";
 
@@ -48,5 +50,19 @@ describe("a per-side hold of 30 s a side", () => {
     expect(perSideSet(30 + S + 5, side, 10)).toEqual({ seconds: 5, sides: 2 }); // 10 then 5
     expect(perSideSet(30 + S + 20, side, 10)).toEqual({ seconds: 10, sides: 2 }); // 10 then 20
     expect(perSideSet(30 + S + 40, side, 10)).toEqual({ seconds: 10, sides: 2 }); // 10 then 40
+  });
+});
+
+describe("a side made longer", () => {
+  test("its length is read off the clock, before and after Next side", () => {
+    expect(sideLength(perSideClockSeconds(30), null)).toBe(30);
+    expect(sideLength(perSideClockSeconds(30) + 20, null)).toBe(40);
+    // Next side after 12 s of a 40 s side: the clock is side, switch, then the 12 s of the second.
+    expect(sideLength(40 + SIDE_SWITCH_SECONDS + 12, 12)).toBe(40);
+  });
+
+  test("stops fifty seconds over the target", () => {
+    expect(canExtendSide(70, 30)).toBe(true);
+    expect(canExtendSide(80, 30)).toBe(false);
   });
 });

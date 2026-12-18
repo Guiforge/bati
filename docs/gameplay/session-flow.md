@@ -153,6 +153,11 @@ was there for it.
 - **One sentence** under it when the objective is under what the hero did last time: after a
   comeback or at the start of a new step. A number the hero
   set has none.
+- **+10s**, on the first side of a hold done one side at a time: a round button beside the figure
+  that makes *both* sides ten seconds longer, five times at most. The slot's target does not move,
+  so the next rounds, the boss and the XP allowance read the quest's own; the longer time goes to
+  the journal and the records like any hold past its target, and the weaker side is what counts.
+  The length is read off the clock (`sideLength` in `src/perSide.ts`), so a recovered session keeps it.
 - **Done Button**: Large, in thumb zone, satisfying to tap
 
 ---

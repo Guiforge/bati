@@ -18,12 +18,12 @@ const mount = (text: string) =>
 describe("SectionLabel", () => {
   afterEach(() => useSettingsStore.setState({ language: "en" }));
 
-  it("is 12 / 700, tracked 1.5, ash, and upper case", async () => {
+  it("is 12 / bold, tracked 1.5, ash, and upper case", async () => {
     const view = await mount("Your numbers");
     const style = StyleSheet.flatten(view.getByText("YOUR NUMBERS").props.style);
     expect(style.fontSize).toBe(12);
     expect(style.letterSpacing).toBe(1.5);
-    expect(String(style.fontWeight)).toBe("700");
+    expect(style.fontFamily).toBe("NotoSans_700Bold");
     const dark = config.themes.dark as unknown as Record<string, { val: string }>;
     expect(style.color).toBe(dark.textSecondary?.val);
   });

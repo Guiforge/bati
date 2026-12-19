@@ -40,6 +40,9 @@ import { run } from "@/tools/engine/run";
 import { maxBases, sceneOf, villageInput } from "@/tools/engine/scene-cmd";
 import { allProduction } from "./fixtures/engine/production";
 
+// `app/dev-iso` is read for its scene alone, and under node tamagui has no `styled`.
+jest.mock("@/components/common/Text", () => ({ Text: () => null }));
+
 // app/dev-iso is a screen: only its pure `devSceneInput` is read here, so the UI it imports is stubbed.
 for (const m of [
   "expo-router",

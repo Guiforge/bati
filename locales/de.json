@@ -582,6 +582,7 @@
     "threat": "Stärke {{rank}} von 4",
     "final_blow": "Dein letzter Schlag saß. Er hat nachgegeben.",
     "triumph_subtitle": "Triumph. Er hat unter deinen eigenen Schlägen nachgegeben. +{{xp}} XP",
+    "damage_dealt": "Du hast ihm schon {{hp}} LP abgenommen.",
     "matchup_hint": "Auf seine Schwäche: Schaden ×1,5. Auf seine Resistenz: nur die Hälfte.",
     "triumph_own": "Triumph. Er hat unter deinen eigenen Schlägen nachgegeben.",
     "own_pays_sessions": "Ein selbst geschriebenes Abenteuer bringt nur die XP seiner Einheiten."

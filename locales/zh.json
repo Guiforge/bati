@@ -560,6 +560,7 @@
     "threat": "强度 {{rank}} / 4",
     "final_blow": "你的最后一击落在了它身上，它撑不住了。",
     "triumph_subtitle": "胜利。它在你的攻势下撑不住了。+{{xp}} XP",
+    "damage_dealt": "你已经打掉它 {{hp}} 生命值。",
     "matchup_hint": "攻击它的弱点可造成 1.5× 伤害；它的抗性会让你的伤害减半。",
     "triumph_own": "胜利。它在你的攻势下撑不住了。",
     "own_pays_sessions": "你自己写的冒险，只按训练本身给 XP。"

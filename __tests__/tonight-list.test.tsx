@@ -815,8 +815,9 @@ describe("TonightList style", () => {
     await act(() => i18n.changeLanguage("en"));
   });
   const dark = config.themes.dark as unknown as Record<string, { val: string }>;
-  const weight = (node: { props: { style?: unknown } }) =>
-    String((StyleSheet.flatten(node.props.style as never) as { fontWeight?: unknown }).fontWeight);
+  // Bold is a face of the body font, not a weight on top of it (`components/common/Text.tsx`).
+  const face = (node: { props: { style?: unknown } }) =>
+    (StyleSheet.flatten(node.props.style as never) as { fontFamily?: unknown }).fontFamily;
   const record = (over: Record<string, unknown>) =>
     rank({
       newRecords: [
@@ -834,7 +835,7 @@ describe("TonightList style", () => {
 
   test("the record's name and figure are bold, what it was is not", async () => {
     const { getByText } = await show(record({}));
-    expect(weight(getByText("Pompes 14"))).toBe("700");
+    expect(face(getByText("Pompes 14"))).toBe("NotoSans_700Bold");
     expect(getByText("Pompes 14, était 12")).toBeTruthy();
   });
 
@@ -857,7 +858,7 @@ describe("TonightList style", () => {
         ],
       }),
     );
-    expect(weight(getByText("rang 6"))).toBe("700");
+    expect(face(getByText("rang 6"))).toBe("NotoSans_700Bold");
   });
 
   test("the reveal wears its animal, the badges are ash and not gold", async () => {

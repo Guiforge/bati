@@ -3,12 +3,12 @@ import { useRouter } from "expo-router";
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { BackHandler, type ScrollViewInstance, useWindowDimensions } from "react-native";
-import { Sheet, Text, XStack, YStack } from "tamagui";
-
+import { Sheet, XStack, YStack } from "tamagui";
 import { AppButton } from "@/components/common/AppButton";
 import { ImageViewer } from "@/components/common/ImageViewer";
 import { ProgressBar } from "@/components/common/ProgressBar";
 import { SectionLabel } from "@/components/common/SectionLabel";
+import { Text } from "@/components/common/Text";
 import { tamaguiRef } from "@/components/common/tamaguiRef";
 import { ChevronRight } from "@/components/icons";
 import { bubbleModel } from "@/components/village/bubbleModel";

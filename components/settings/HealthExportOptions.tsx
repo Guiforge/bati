@@ -1,6 +1,6 @@
 import type { TFunction } from "i18next";
 import { useTranslation } from "react-i18next";
-import { Text } from "tamagui";
+import { Text } from "@/components/common/Text";
 import { Clock, Map as MapIcon } from "@/components/icons";
 import { SettingRow } from "@/components/settings/SettingRow";
 import type { HealthExportState } from "@/src/healthExport/sync";

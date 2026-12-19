@@ -1,8 +1,9 @@
 import { Modal } from "react-native";
-import { Text, YStack } from "tamagui";
+import { YStack } from "tamagui";
 import { AppButton } from "@/components/common/AppButton";
 import { Card } from "@/components/common/Card";
 import { Paragraph } from "@/components/common/Paragraph";
+import { Text } from "@/components/common/Text";
 
 type Props = {
   open: boolean;

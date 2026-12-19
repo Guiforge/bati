@@ -1,9 +1,9 @@
 import * as Clipboard from "expo-clipboard";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Text, YStack } from "tamagui";
-
+import { YStack } from "tamagui";
 import { AppButton } from "@/components/common/AppButton";
+import { Text } from "@/components/common/Text";
 import type { DiagnosticStep } from "@/src/cloudSync";
 import { reportError } from "@/src/reportError";
 import { diagnosticLine, diagnosticText, diagnosticWhy } from "@/src/syncWords";

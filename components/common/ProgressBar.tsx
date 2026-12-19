@@ -1,6 +1,7 @@
 import { useWindowDimensions } from "react-native";
 import type { ColorTokens } from "tamagui";
-import { Text, XStack, YStack } from "tamagui";
+import { XStack, YStack } from "tamagui";
+import { Text } from "@/components/common/Text";
 
 /** One end of the scale: "level 5 · 1,000 XP" is a `lead` and a `value`; "3,000 reps" is a value. */
 export type BarEnd = { lead?: string; value: string };

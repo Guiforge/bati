@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
-import { type ColorTokens, Text, XStack, YStack } from "tamagui";
+import { type ColorTokens, XStack, YStack } from "tamagui";
+import { Text } from "@/components/common/Text";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 
 const GAUGE_HEIGHT = 10;

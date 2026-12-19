@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { Text } from "tamagui";
+import { Text } from "@/components/common/Text";
 import { Map as MapIcon } from "@/components/icons";
 import { SettingRow } from "@/components/settings/SettingRow";
 import { MAP_STYLE_IDS, type MapStyleId } from "@/constants/mapStyle";

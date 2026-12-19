@@ -1,6 +1,7 @@
 import { type ReactNode, useState } from "react";
 import { Pressable } from "react-native";
-import { Text, XStack, YStack } from "tamagui";
+import { XStack, YStack } from "tamagui";
+import { Text } from "@/components/common/Text";
 import { ChevronDown, ChevronUp } from "@/components/icons";
 
 /**

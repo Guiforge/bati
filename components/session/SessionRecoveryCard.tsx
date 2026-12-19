@@ -88,7 +88,7 @@ export function SessionRecoveryCard({
         <XStack gap="2" items="center">
           <AlertTriangle size={20} color="primaryText" />
           {/* flex: a title beside the icon that cannot wrap runs off the card at a large font. */}
-          <AppText flex={1} fontSize={18} fontWeight="bold" color="text">
+          <AppText flex={1} fontSize={18} fontWeight="700" color="text">
             {t(witnessed ? "recovery.finish_outing_title" : "recovery.title")}
           </AppText>
         </XStack>

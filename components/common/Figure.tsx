@@ -1,4 +1,5 @@
-import { Text, YStack } from "tamagui";
+import { YStack } from "tamagui";
+import { Text } from "@/components/common/Text";
 
 /**
  * One measured number under its label, a third of a row wide.

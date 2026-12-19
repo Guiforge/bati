@@ -13,7 +13,13 @@ export function TabLabel({ color, label }: { color: ColorValue; label: string })
       numberOfLines={1}
       adjustsFontSizeToFit
       minimumFontScale={0.7}
-      style={{ color, fontWeight: "700", fontSize: 12, textAlign: "center", alignSelf: "stretch" }}
+      style={{
+        color,
+        fontFamily: "NotoSans_700Bold",
+        fontSize: 12,
+        textAlign: "center",
+        alignSelf: "stretch",
+      }}
     >
       {label}
     </Text>

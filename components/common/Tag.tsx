@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
-import { type ColorTokens, Text, XStack, YStack, type YStackProps } from "tamagui";
+import { type ColorTokens, XStack, YStack, type YStackProps } from "tamagui";
+import { Text } from "@/components/common/Text";
 export type TagProps = Omit<YStackProps, "children"> & {
   label: string;
   icon?: ReactNode;

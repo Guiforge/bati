@@ -1,7 +1,8 @@
 import { Image } from "expo-image";
 import { useTranslation } from "react-i18next";
-import { Text, XStack, YStack } from "tamagui";
+import { XStack, YStack } from "tamagui";
 import { SectionLabel } from "@/components/common/SectionLabel";
+import { Text } from "@/components/common/Text";
 import { feedsLine, nameOf } from "@/components/village/rows";
 import { getBuildingIconAsset } from "@/constants/assetMap";
 import type { GrownBuilding, VillageBuilding } from "@/db/village";

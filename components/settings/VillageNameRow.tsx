@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { TextInput } from "react-native";
-import { Text, useTheme, XStack, YStack } from "tamagui";
+import { useTheme, XStack, YStack } from "tamagui";
+import { Text } from "@/components/common/Text";
 import { useToast } from "@/components/common/Toast";
 import { Castle } from "@/components/icons";
 import { reportError } from "@/src/reportError";
@@ -41,7 +42,7 @@ export function VillageNameRow() {
     >
       <Castle size={22} color="text" />
       <YStack flex={1}>
-        <Text fontSize="4" fontWeight="bold" color="text">
+        <Text fontSize="4" fontWeight="700" color="text">
           {t("settings.village_name")}
         </Text>
         {draft === null ? (
@@ -58,7 +59,12 @@ export function VillageNameRow() {
             onBlur={commit}
             onSubmitEditing={commit}
             returnKeyType="done"
-            style={{ color: theme.text?.val as string, fontSize: 16, padding: 0 }}
+            style={{
+              color: theme.text?.val as string,
+              fontFamily: "NotoSans_400Regular",
+              fontSize: 16,
+              padding: 0,
+            }}
           />
         )}
       </YStack>

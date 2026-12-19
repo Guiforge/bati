@@ -1,4 +1,5 @@
-import { Text, type TextProps } from "tamagui";
+import type { TextProps } from "tamagui";
+import { Text } from "@/components/common/Text";
 import { useSettingsStore } from "@/stores/settings";
 
 /**

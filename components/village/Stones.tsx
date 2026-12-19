@@ -3,8 +3,9 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import type { LayoutChangeEvent } from "react-native";
 import Svg, { G, Path, Text as SvgText } from "react-native-svg";
-import { Text, YStack } from "tamagui";
+import { YStack } from "tamagui";
 import { SectionLabel } from "@/components/common/SectionLabel";
+import { Text } from "@/components/common/Text";
 import { ageTitle } from "@/components/session/bigFeastText";
 import { factText } from "@/components/village/yearsText";
 import { rawColors } from "@/constants/rawColors";
@@ -76,7 +77,7 @@ function StoneRow({
               x={22}
               y={21}
               fontSize={s.level > 99 ? 12 : 14}
-              fontWeight="700"
+              fontFamily="NotoSans_700Bold"
               fill={rawColors.resourceGold}
               textAnchor="middle"
             >

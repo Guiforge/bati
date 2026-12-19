@@ -32,9 +32,9 @@ import Animated, {
   withTiming,
 } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { getTokens, Sheet, Text, Theme, XStack, YStack } from "tamagui";
-
+import { getTokens, Sheet, Theme, XStack, YStack } from "tamagui";
 import { Skeleton } from "@/components/common/Skeleton";
+import { Text } from "@/components/common/Text";
 import {
   cleCible,
   coteDuPanneau,

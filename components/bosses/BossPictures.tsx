@@ -1,7 +1,8 @@
 import { useTranslation } from "react-i18next";
-import { Text, YStack } from "tamagui";
+import { YStack } from "tamagui";
 import { Fold } from "@/components/bosses/Fold";
 import { ImageChoiceField } from "@/components/common/ImageChoiceField";
+import { Text } from "@/components/common/Text";
 import { carriedPhoto, getBossAsset } from "@/constants/assetMap";
 import { BOSS_ART_STATES, type BossArt, type BossArtState } from "@/db/bossVoice";
 

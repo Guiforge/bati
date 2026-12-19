@@ -1,7 +1,8 @@
 import { Image } from "expo-image";
 import { Modal, Pressable } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { Text, YStack } from "tamagui";
+import { YStack } from "tamagui";
+import { Text } from "@/components/common/Text";
 import { rawColors } from "@/constants/rawColors";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 

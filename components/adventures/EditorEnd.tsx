@@ -1,9 +1,10 @@
 import { Image } from "expo-image";
 import { useTranslation } from "react-i18next";
-import { Text, XStack, YStack } from "tamagui";
+import { XStack, YStack } from "tamagui";
 import { monsterName } from "@/components/adventures/monsterName";
 import { AppButton } from "@/components/common/AppButton";
 import { Chip } from "@/components/common/Chip";
+import { Text } from "@/components/common/Text";
 import { getBossAsset } from "@/constants/assetMap";
 import type { HeroAdventureDraft, Monster } from "@/db/heroAdventures";
 import type { HeroBoss } from "@/db/heroBosses";

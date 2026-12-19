@@ -1,8 +1,9 @@
 import { render } from "@testing-library/react-native";
-import { TamaguiProvider, Text } from "tamagui";
+import { TamaguiProvider } from "tamagui";
 import { AppButton } from "@/components/common/AppButton";
 import { Button } from "@/components/common/Button";
 import { Card } from "@/components/common/Card";
+import { Text } from "@/components/common/Text";
 import config from "@/tamagui.config";
 
 // The Maestro flows address every element by testID (see .maestro/README.md).

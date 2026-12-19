@@ -131,7 +131,18 @@
             "syntax": "shorthand"
           }
         },
-        "noReactNativeLiteralColors": "error"
+        "noReactNativeLiteralColors": "error",
+        "noRestrictedImports": {
+          "level": "error",
+          "options": {
+            "paths": {
+              "tamagui": {
+                "importNames": ["Text"],
+                "message": "Import Text from @/components/common/Text: Tamagui's own sets no font family on native, so it draws Roboto instead of Noto Sans."
+              }
+            }
+          }
+        }
       },
       "suspicious": {
         "noConsole": {
@@ -158,6 +169,10 @@
     }
   },
   "overrides": [
+    {
+      "includes": ["components/common/Text.tsx", "components/journal/nocturne.tsx"],
+      "linter": { "rules": { "style": { "noRestrictedImports": "off" } } }
+    },
     {
       "includes": ["**/src/engine/**", "**/components/village/engine/**"],
       "plugins": ["./.biome/plugins/noWorkletAllocation.grit"]

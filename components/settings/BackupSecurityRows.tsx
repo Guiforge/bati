@@ -1,7 +1,8 @@
 import { type ReactNode, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Pressable } from "react-native";
-import { Text, YStack } from "tamagui";
+import { YStack } from "tamagui";
+import { Text } from "@/components/common/Text";
 import { useConfirmDialog } from "@/components/common/useConfirmDialog";
 import { CloudUpload, Lock } from "@/components/icons";
 import { BackupSecretSheet } from "@/components/settings/BackupSecretSheet";

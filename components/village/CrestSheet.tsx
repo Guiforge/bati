@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { BackHandler, Pressable } from "react-native";
-import { Text, XStack, YStack } from "tamagui";
+import { XStack, YStack } from "tamagui";
 import { FormSheet } from "@/components/common/FormSheet";
+import { Text } from "@/components/common/Text";
 import { Check, ChevronRight } from "@/components/icons";
 import { PortraitImage } from "@/components/village/AnimalPortrait";
 import { Crest, type CrestShape } from "@/components/village/Crest";

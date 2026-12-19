@@ -1,10 +1,10 @@
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Pressable } from "react-native";
-import { Text, YStack } from "tamagui";
-
+import { YStack } from "tamagui";
 import { AppButton } from "@/components/common/AppButton";
 import { FormSheet } from "@/components/common/FormSheet";
+import { Text } from "@/components/common/Text";
 import { useConfirmDialog } from "@/components/common/useConfirmDialog";
 import { Wifi } from "@/components/icons";
 import { SettingRow } from "@/components/settings/SettingRow";

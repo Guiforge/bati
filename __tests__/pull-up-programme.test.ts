@@ -97,6 +97,23 @@ describe("The Highest Branch", () => {
     return played;
   }
 
+  // An empty column falls back to English on screen, and nothing else would say so.
+  test("is written in every language", () => {
+    const languages = ["en", "fr", "de", "es", "ru", "zh"];
+    const empty = (table: string, field: string, where: string) =>
+      languages.flatMap((l) =>
+        t.sqlite.prepare(`SELECT id FROM ${table} WHERE ${l}${field} = '' AND ${where}`).all(),
+      );
+    const ours =
+      "enTitle IN ('The Highest Branch','The High Branch','The Well Rope','The Barn Beam')";
+    for (const field of ["Title", "Description"]) {
+      expect(empty("quests", field, ours)).toEqual([]);
+      expect(empty("adventures", field, ours)).toEqual([]);
+    }
+    const steps = "adventureId = (SELECT id FROM adventures WHERE enTitle = 'The Highest Branch')";
+    expect(empty("adventure_steps", "Narrative", steps)).toEqual([]);
+  });
+
   const titleOfPull = (p: { movements: string[] }) =>
     p.movements.find((m) => PULL_LADDER.includes(m));
 

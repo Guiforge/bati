@@ -7,6 +7,7 @@ import { BackHandler, KeyboardAvoidingView, Platform, Pressable, ScrollView } fr
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { XStack, YStack } from "tamagui";
 import { NarrativeModal } from "@/components/adventures/NarrativeModal";
+import { RunGains } from "@/components/adventures/RunGains";
 import { VillagerLine } from "@/components/chorus/VillagerLine";
 import { AppButton } from "@/components/common/AppButton";
 import { AppText } from "@/components/common/AppText";
@@ -963,6 +964,10 @@ export function VictoryView() {
               epilogue={result.campaign?.isFinished === true && outroSettled && !outroNarrative}
             />
           )}
+
+          {result?.campaign?.isFinished ? (
+            <RunGains adventureId={result.campaign.adventureId} />
+          ) : null}
 
           {/* A failed save: the only thing that replaces "Tonight". */}
           {!!saveError && (

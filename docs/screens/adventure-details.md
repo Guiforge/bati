@@ -27,6 +27,10 @@ Adventure Details is the campaign hub. It shows:
 - **Kit**: one chip per piece of equipment the steps ask for, as written (`kitOf`). When the hero said
   they do not own one, **Start** first asks, and lets them go on: a hint, never a gate. A hero who never
   answered the equipment question is not asked.
+- **What the last run changed** (`RunGains`, finished adventures with no run under way, and the final
+  victory): the number of sessions, then up to three lines. The rung climbed comes first; a figure only
+  compares two sessions of the same quest at the same level, outside a light week. A drop is never
+  shown. Read back from the sessions of the run (`db/runGains.ts`), nothing is stored.
 - **Suggested difficulty** (conceptually): help choose an appropriate challenge based on recent training.
 
 ## Visual rules

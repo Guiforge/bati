@@ -15,6 +15,7 @@ const mockPush = jest.fn();
 const mockBack = jest.fn();
 const mockNavigate = jest.fn();
 const mockDismissTo = jest.fn();
+const mockGains = jest.fn().mockResolvedValue(null);
 let mockOwned: string[] | null = null;
 let mockParams: Record<string, string> = { id: "1" };
 
@@ -26,6 +27,7 @@ jest.mock("@/db/preferences", () => ({
     getOwnedEquipment: async () => mockOwned,
   },
 }));
+jest.mock("@/db/runGains", () => ({ getLastRunGains: () => mockGains() }));
 jest.mock("@/db/questConfig", () => ({ startingDifficulty: () => "medium" }));
 jest.mock("expo-router", () => ({
   useRouter: () => ({
@@ -737,4 +739,41 @@ describe("an adventure that needs kit", () => {
 
     expect(db().startAdventureRun).toHaveBeenCalled();
   });
+});
+
+test("a finished adventure says what its last run changed, and stays quiet during a rematch", async () => {
+  const db = require("@/db") as Record<string, jest.Mock>;
+  mockParams = { id: "1" };
+  const name = (enName: string) => ({ id: enName.length, enName });
+  mockGains.mockResolvedValue({
+    sessions: 12,
+    gains: [
+      { kind: "rung", from: name("Table Row"), to: name("Dead Hang") },
+      {
+        kind: "figure",
+        exercise: name("Push-ups"),
+        from: { type: "reps", value: 8 },
+        to: { type: "reps", value: 11 },
+      },
+    ],
+  });
+  db.getFinishedRunCountsByAdventure?.mockResolvedValue(new Map([[1, 1]]));
+  db.getActiveAdventureRun?.mockResolvedValue(null);
+  const page = () =>
+    render(
+      <TamaguiProvider config={config} defaultTheme="dark">
+        <AdventureDetailsScreen />
+      </TamaguiProvider>,
+    );
+
+  const screen = await page();
+  expect(await screen.findByText("12 sessions done")).toBeVisible();
+  expect(screen.getByText("At the start: Table Row. At the end: Dead Hang.")).toBeVisible();
+  expect(screen.getByText("Push-ups: 8 reps at the start, 11 reps at the end.")).toBeVisible();
+  await screen.unmount();
+
+  db.getActiveAdventureRun?.mockResolvedValue({ run: { id: 2 }, steps: [], activeStep: null });
+  const again = await page();
+  await again.findByTestId("adventure-leave");
+  expect(again.queryByTestId("run-gains")).toBeNull();
 });

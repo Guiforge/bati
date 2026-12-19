@@ -131,6 +131,8 @@ about four weeks at three a week. There are three: **The Highest Branch** (pull-
 - **Never promise a result in weeks.** A hero who meets every target climbs three rungs in a chapter,
   so a beginner ends it hanging from the bar, not doing pull-ups.
 - **No session past 25 minutes**, even for a hero who meets every target at `hard`.
+- **The monster lives past the eighth step** for a hero who meets every target. Targets grow at each
+  session, so pick a weakness the programme does not lead with everywhere.
 - **A yoga quest opens on Cat-Cow**: the back moves before a stretch is held. It is the one exception
   to "the hardest movement first" (`content-invariants`).
 - **A first Dead Hang is 20 s** at `medium`, not the 30 s of the other holds served in a rep slot

@@ -12,8 +12,10 @@
 -- is held.
 --
 -- Both monsters are already painted, and both adventures come after the others (sortOrder): the
--- Forge reads a monster's weakness off its first adventure. The resistances are muscles no quest of
--- the programme leads with.
+-- Forge reads a monster's weakness off its first adventure. The Golem resists a
+-- muscle no quest of its programme leads with. The serpent is weak to Cat-Cow, which opens every
+-- session, and resists the back: holds grow so much here that, weak to the back, it fell at the
+-- eighth step of twelve.
 --
 -- Last, the pull-up programme of 0092: it stops calling itself a first chapter, since no second one
 -- is planned, and The Well Rope gains a push, so that the chest works twice a week and not once.
@@ -133,7 +135,7 @@ SELECT qu.`id`,
     '每个姿势多保持一会儿。训练很短，不需要器材。',
     'Admin', 10, 'boss', 1,
     'assets/images/adventures/evening_lanterns.jpg', 'assets/images/bosses/shadow_serpent.jpg',
-    1265, 'back', 'arms', strftime('%s', 'now') * 1000, strftime('%s', 'now') * 1000
+    1265, 'abs', 'back', strftime('%s', 'now') * 1000, strftime('%s', 'now') * 1000
 FROM `quests` qu
 WHERE qu.`enTitle` = 'The Wick' AND qu.`author` = 'Admin';
 --> statement-breakpoint

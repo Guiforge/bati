@@ -71,18 +71,41 @@ describe("the programmes", () => {
           WHERE a.enTitle = ? ORDER BY s.stepIndex`,
       )
       .all(programme) as { questId: number }[];
+    const { computeDamage, scaleBossHp } =
+      require("../db/bossFights") as typeof import("../db/bossFights");
+    const boss = t.sqlite
+      .prepare(
+        `SELECT bossTotalHp hp, bossWeaknessMuscle weaknessMuscle,
+          bossResistanceMuscle resistanceMuscle FROM adventures WHERE enTitle = ?`,
+      )
+      .get(programme) as { hp: number; weaknessMuscle: null; resistanceMuscle: null };
+    const fight = { ...boss, currentHp: scaleBossHp(boss.hp, level), defeatedAt: null };
     const played: {
       title: string;
       movements: string[];
       kit: string[];
       targets: number[];
       minutes: number;
+      bossHp: number;
     }[] = [];
     for (const [i, { questId }] of steps.entries()) {
       jest.setSystemTime(Date.now() + (i % 3 === 0 ? 3 : 2) * DAY);
       const quest = await getQuestById(questId, level as never);
       assert(quest);
+      for (const { target, exercise } of quest.exercises) {
+        for (let round = 0; round < quest.rounds; round++) {
+          fight.currentHp = computeDamage(fight, {
+            resultValue: target.value,
+            targetValue: target.value,
+            targetType: target.type,
+            muscle: exercise.muscles[0],
+            style: exercise.style,
+            perSide: exercise.perSide,
+          }).newHp;
+        }
+      }
       played.push({
+        bossHp: fight.currentHp,
         title: quest.enTitle,
         movements: quest.exercises.map((q) => q.exercise.enName),
         kit: quest.exercises.map((q) => q.exercise.equipment).filter((e) => e !== "none"),
@@ -127,6 +150,11 @@ describe("the programmes", () => {
     expect(empty("adventure_steps", "Narrative", `adventureId = ${id}`)).toEqual([]);
   });
 
+  // Targets grow from session to session, which the nominal window of `content-invariants` cannot see:
+  // the yoga monster fell at the eighth step while the story kept it talking to the twelfth.
+  const expectBossToLast = (played: { bossHp: number }[]) =>
+    expect(played[7]?.bossHp).toBeGreaterThan(0);
+
   const LEVELS = ["easy", "medium", "hard"] as const;
   const on = (ladder: string[]) => (p: { movements: string[] } | undefined) =>
     p?.movements.find((m) => ladder.includes(m));
@@ -168,6 +196,7 @@ describe("the programmes", () => {
       const played = await play(programme, level);
 
       expect(played).toHaveLength(12);
+      expectBossToLast(played);
       for (const p of played) {
         expect([p.title, new Set(p.movements).size]).toEqual([p.title, p.movements.length]);
         // Shorter allowed than the content window (8 to 25): these heroes meet every target for a month.
@@ -186,6 +215,7 @@ describe("the programmes", () => {
     const played = await play("The Evening Lanterns", level);
 
     expect(played).toHaveLength(12);
+    expectBossToLast(played);
     for (const p of played) {
       expect([p.title, p.kit]).toEqual([p.title, []]);
       expect(p.minutes).toBeGreaterThanOrEqual(5);

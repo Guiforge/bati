@@ -151,10 +151,10 @@
     "provider": "Black Forest Labs (direct API)",
     "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
     "signed_original": {
-      "file": "c326bb0a55093134.png",
-      "sha256": "c326bb0a550931342b923b97032693f08195168582a8bc3d1791abf00fd86130"
+      "file": "56f95b1105982366.png",
+      "sha256": "56f95b110598236655da57235d4e95b75642b672d45dc5317f74dcb42890435d"
     },
-    "prompt": "A wide shot of a village forge seen from the cobbled lane at night: a heavy oak double door bound in iron stands ajar in the middle of the frame, hot orange light pouring through the gap, one hinge hanging loose, and a single long iron nail lying on the wet stones in the foreground, glowing at its tip. The lane is deserted, no people. Rendered as a dark-fantasy Franco-Belgian graphic-novel illustration with thick, confident black ink outlines and flat cel-shaded color fills with hard-edged shadows. The palette is anchored in deep obsidian blue (#0B0F19) with electric-blue rim light and high-contrast volumetric lighting; the edges of the frame fall off into darkness like a soft vignette so the art blends into a dark app background. A full-bleed widescreen 4:3 landscape composition that fills the entire frame edge to edge, cinematic and immersive.",
+    "prompt": "A wide shot of a village forge seen from the cobbled lane at night. The forge stands small in the left half of the picture, its heavy oak door ajar and hot orange light pouring out. In the right half, at the middle height of the frame and well above the bottom edge, one long iron nail stands driven upright into the top of an old oak stump, large and close, its head catching blue rim light and its shaft still glowing orange. The bottom of the frame is plain dark wet cobblestones. The lane is deserted, no people. Rendered as a dark-fantasy Franco-Belgian graphic-novel illustration with thick, confident black ink outlines and flat cel-shaded color fills with hard-edged shadows. The palette is anchored in deep obsidian blue (#0B0F19) with electric-blue rim light and high-contrast volumetric lighting; the edges of the frame fall off into darkness like a soft vignette so the art blends into a dark app background. A full-bleed widescreen 4:3 landscape composition that fills the entire frame edge to edge, cinematic and immersive.",
     "seed": null,
     "width": 1024,
     "height": 768,

@@ -255,10 +255,12 @@ COVERS = [
      "cutting between the planks of the wall. The barn is deserted, no people, no animals."),
     # The upper-body programme (0094): a forge by night, its door, its bellows, its anvil.
     ("last_nail", "adventures",
-     "A wide shot of a village forge seen from the cobbled lane at night: a heavy oak double door "
-     "bound in iron stands ajar in the middle of the frame, hot orange light pouring through the "
-     "gap, one hinge hanging loose, and a single long iron nail lying on the wet stones in the "
-     "foreground, glowing at its tip. The lane is deserted, no people."),
+     "A wide shot of a village forge seen from the cobbled lane at night. The forge stands small in "
+     "the left half of the picture, its heavy oak door ajar and hot orange light pouring out. In the "
+     "right half, at the middle height of the frame and well above the bottom edge, one long iron "
+     "nail stands driven upright into the top of an old oak stump, large and close, its head catching "
+     "blue rim light and its shaft still glowing orange. The bottom of the frame is plain dark wet "
+     "cobblestones. The lane is deserted, no people."),
     ("forge_door", "quests",
      "A close wide shot of a massive oak forge door bound with black iron straps and rows of square "
      "nail heads, a few nails missing from their holes, a heap of coal and a shovel beside it on the "

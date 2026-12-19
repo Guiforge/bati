@@ -3101,10 +3101,10 @@
     "provider": "Black Forest Labs (direct API)",
     "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
     "signed_original": {
-      "file": "d9eb868b381df7bf.png",
-      "sha256": "d9eb868b381df7bf000f8676cc5d5128b9ed23bf7a03d7c1f92b1967c70f459d"
+      "file": "cf02bd69ba496387.png",
+      "sha256": "cf02bd69ba496387f2d1c7dd01a45df1118630e13d74859c0b09c1d58a13f554"
     },
-    "prompt": "A wide shot inside a stone forge of an enormous leather and timber bellows beside a brick hearth, its long wooden lever raised, embers flying up the chimney and orange light on the stitched leather. The forge is deserted, no people. Rendered as a dark-fantasy Franco-Belgian graphic-novel illustration with thick, confident black ink outlines and flat cel-shaded color fills with hard-edged shadows. The palette is anchored in deep obsidian blue (#0B0F19) with electric-blue rim light and high-contrast volumetric lighting; the edges of the frame fall off into darkness like a soft vignette so the art blends into a dark app background. A full-bleed widescreen 4:3 landscape composition that fills the entire frame edge to edge, cinematic and immersive.",
+    "prompt": "A wide shot inside a stone forge at night of one huge blacksmith's bellows lying flat on a low timber frame, seen from the side: a pear-shaped wooden top board and a matching bottom board joined all around by deep folds of brown pleated leather like an accordion, wide open and full of air, a rope tied to the long horizontal handle at its broad left end, its narrow iron nozzle at the right end pointing straight into a brick hearth full of bright embers, sparks rising up the chimney. The forge is deserted, no people. Rendered as a dark-fantasy Franco-Belgian graphic-novel illustration with thick, confident black ink outlines and flat cel-shaded color fills with hard-edged shadows. The palette is anchored in deep obsidian blue (#0B0F19) with electric-blue rim light and high-contrast volumetric lighting; the edges of the frame fall off into darkness like a soft vignette so the art blends into a dark app background. A full-bleed widescreen 4:3 landscape composition that fills the entire frame edge to edge, cinematic and immersive.",
     "seed": null,
     "width": 1024,
     "height": 768,

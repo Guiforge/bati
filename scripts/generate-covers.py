@@ -266,9 +266,12 @@ COVERS = [
      "nail heads, a few nails missing from their holes, a heap of coal and a shovel beside it on the "
      "cobblestones, a line of warm light under the door. The yard is deserted, no people."),
     ("great_bellows", "quests",
-     "A wide shot inside a stone forge of an enormous leather and timber bellows beside a brick "
-     "hearth, its long wooden lever raised, embers flying up the chimney and orange light on the "
-     "stitched leather. The forge is deserted, no people."),
+     "A wide shot inside a stone forge at night of one huge blacksmith's bellows lying flat on a low "
+     "timber frame, seen from the side: a pear-shaped wooden top board and a matching bottom board "
+     "joined all around by deep folds of brown pleated leather like an accordion, wide open and full "
+     "of air, a rope tied to the long horizontal handle at its broad left end, its narrow iron nozzle "
+     "at the right end pointing straight into a brick hearth full of bright embers, sparks rising up "
+     "the chimney. The forge is deserted, no people."),
     ("smiths_anvil", "quests",
      "A low-angle wide shot of a black iron anvil on an oak stump in a dark forge, a heavy hammer "
      "resting across it, a neat row of freshly made glowing nails cooling beside it, a few sparks in "

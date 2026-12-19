@@ -7,6 +7,7 @@ import { BackHandler, ScrollView, useWindowDimensions } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { type ColorTokens, H2, Text, XStack, YStack } from "tamagui";
 import { BossPanel } from "@/components/adventures/BossPanel";
+import { RunGains } from "@/components/adventures/RunGains";
 import { starsFor } from "@/components/adventures/replayStars";
 import { ShareAdventureButton } from "@/components/adventures/ShareAdventureButton";
 import { AppButton, AppIconButton } from "@/components/common/AppButton";
@@ -788,6 +789,11 @@ export default function AdventureDetailsScreen() {
                 </XStack>
               </YStack>
             </Card>
+          ) : null}
+
+          {/* The key re-reads them when another run finishes while this screen waits underneath. */}
+          {adventureId !== null && !run && finishedCount > 0 ? (
+            <RunGains key={finishedCount} adventureId={adventureId} />
           ) : null}
 
           {effectiveSteps.length > 0 ? (

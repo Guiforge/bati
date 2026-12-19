@@ -36,6 +36,8 @@ jest.mock("expo-router", () => ({
   useIsFocused: () => true,
 }));
 jest.mock("@/db/client", () => ({ db: {}, schema: {}, runMigrations: jest.fn() }));
+const mockGains = jest.fn().mockResolvedValue(null);
+jest.mock("@/db/runGains", () => ({ getLastRunGains: (...a: unknown[]) => mockGains(...a) }));
 const mockGetStanding = jest.fn().mockResolvedValue(null);
 jest.mock("@/db/journal", () => ({ getQuestStanding: (...a: unknown[]) => mockGetStanding(...a) }));
 jest.mock("@/db/completed", () => ({
@@ -1443,6 +1445,14 @@ describe("VictoryView tonight", () => {
         await act(async () => useSessionStore.setState({ adventureRunStepId: 5 }));
         await mounted.release();
         expect(mounted.view.getByText(line)).toBeTruthy();
+      });
+
+      it("says what the run changed on its last night, and only then", async () => {
+        mockGains.mockResolvedValue({ sessions: 12, gains: [] });
+        expect((await night(campaign, null)).queryByTestId("run-gains")).toBeNull();
+        const view = await night(finished, null);
+        expect(view.getByTestId("run-gains")).toBeTruthy();
+        expect(mockGains).toHaveBeenCalledWith(3);
       });
 
       it("is absent on a night that does not end a campaign", async () => {

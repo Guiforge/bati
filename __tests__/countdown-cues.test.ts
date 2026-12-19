@@ -27,8 +27,9 @@ const mockedWarm = warm as jest.MockedFunction<typeof warm>;
 const mockedStore = useSettingsStore as unknown as jest.Mock;
 
 function withSound(enabled: boolean) {
-  mockedStore.mockImplementation((selector: (s: { soundEnabled: boolean }) => unknown) =>
-    selector({ soundEnabled: enabled }),
+  mockedStore.mockImplementation(
+    (selector: (s: { soundEnabled: boolean; soundPack: string }) => unknown) =>
+      selector({ soundEnabled: enabled, soundPack: "soft" }),
   );
 }
 
@@ -62,6 +63,8 @@ beforeEach(() => {
 describe("useCountdownCues", () => {
   test("beeps the last three seconds and once on zero", async () => {
     expect(await countDown([5, 4, 3, 2, 1, 0])).toEqual(["tick", "tick", "tick", "go"]);
+    // All of them in the hero's pack.
+    expect(mockedPlayCue.mock.calls.map(([, pack]) => pack)).toEqual(Array(4).fill("soft"));
   });
 
   // A timed exercise is not stopped by its own timer: the hero decides when the hold is over,

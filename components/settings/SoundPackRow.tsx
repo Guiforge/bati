@@ -43,9 +43,8 @@ export function SoundPackRow() {
       value={t(PACK_LABEL[pack])}
       onPress={() => {
         haptics.selection();
-        // The store changes at once, only the write is awaited: the cue is the new pack's.
         setPack(next).catch((error) => reportError("settings.soundPackWrite", error));
-        playCue("go");
+        playCue("go", next);
       }}
     />
   );

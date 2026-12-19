@@ -20,8 +20,6 @@ const mockReportError = jest.fn();
 jest.mock("@/modules/bati-beeps", () => ({
   batiBeeps: () => (mockState.present ? { load: mockLoad, play: mockPlay } : null),
 }));
-const mockStore = { soundPack: "wood" };
-jest.mock("@/stores/settings", () => ({ useSettingsStore: { getState: () => mockStore } }));
 jest.mock("@/src/reportError", () => ({
   reportError: (context: string, error: unknown) => mockReportError(context, error),
 }));
@@ -39,7 +37,6 @@ beforeEach(() => {
   mockPlay.mockReset();
   mockReportError.mockReset();
   mockState.present = true;
-  mockStore.soundPack = "wood";
 });
 
 describe("warm", () => {
@@ -70,11 +67,11 @@ describe("warm", () => {
     const { warm, playCue } = sounds();
 
     warm();
-    playCue("tick");
+    playCue("tick", "wood");
     expect(mockPlay).not.toHaveBeenCalled();
 
     warm();
-    playCue("tick");
+    playCue("tick", "wood");
     expect(mockLoad).toHaveBeenCalledTimes(2);
     expect(mockPlay).toHaveBeenCalledWith("wood_tick");
   });
@@ -85,7 +82,7 @@ describe("warm", () => {
 
     expect(() => {
       warm();
-      playCue("tick");
+      playCue("tick", "wood");
     }).not.toThrow();
     expect(mockReportError).not.toHaveBeenCalled();
   });
@@ -96,20 +93,19 @@ describe("playCue", () => {
     const { warm, playCue } = sounds();
     warm();
 
-    playCue("tick");
-    playCue("tick");
-    playCue("go");
+    playCue("tick", "wood");
+    playCue("tick", "wood");
+    playCue("go", "wood");
 
     expect(mockPlay.mock.calls).toEqual([["wood_tick"], ["wood_tick"], ["wood_go"]]);
   });
 
-  test("plays the hero's pack, as chosen now", () => {
+  test("plays the pack it is given", () => {
     const { warm, playCue } = sounds();
     warm();
 
-    playCue("done");
-    mockStore.soundPack = "beeps";
-    playCue("done");
+    playCue("done", "wood");
+    playCue("done", "beeps");
 
     expect(mockPlay.mock.calls).toEqual([["wood_done"], ["beeps_done"]]);
   });
@@ -117,7 +113,7 @@ describe("playCue", () => {
   test("says nothing when warm never ran", () => {
     const { playCue } = sounds();
 
-    playCue("tick");
+    playCue("tick", "wood");
 
     expect(mockPlay).not.toHaveBeenCalled();
   });
@@ -129,7 +125,7 @@ describe("playCue", () => {
       throw new Error("pool released");
     });
 
-    expect(() => playCue("go")).not.toThrow();
+    expect(() => playCue("go", "wood")).not.toThrow();
     expect(mockReportError).toHaveBeenCalledWith("sound.play", expect.any(Error));
   });
 });

@@ -325,7 +325,8 @@ export function VictoryView() {
   const runSave = useCallback(async () => {
     setSaveError(false);
     // An outing recovered after a kill lands here with no countdown before it to load the sounds.
-    if (useSettingsStore.getState().soundEnabled) warm();
+    const { soundEnabled, soundPack } = useSettingsStore.getState();
+    if (soundEnabled) warm();
     try {
       const r = await saveSession(null);
       // The journal's own ranking (`getQuestStanding`), not a second one. A failed read is a
@@ -339,7 +340,7 @@ export function VictoryView() {
       setStanding(place);
       setResult(r);
       success();
-      if (useSettingsStore.getState().soundEnabled) playCue("end");
+      if (soundEnabled) playCue("end", soundPack);
     } catch {
       setSaveError(true);
       showError(t("errors.save_session_failed"));

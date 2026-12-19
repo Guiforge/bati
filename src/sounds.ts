@@ -1,7 +1,7 @@
 import type { Niveaux } from "@/components/village/engine/runtime/villageSound";
+import type { SoundPackId } from "@/constants/soundPacks";
 import { batiBeeps } from "@/modules/bati-beeps";
 import { reportError } from "@/src/reportError";
-import { useSettingsStore } from "@/stores/settings";
 
 /**
  * The session sounds, and the only place in the app that touches audio.
@@ -41,12 +41,17 @@ export function warm(): void {
   }
 }
 
-/** Play one cue in the hero's pack. Never throws: a beep that will not play must not take a workout down. */
-export function playCue(cue: Cue): void {
+/**
+ * Play one cue. Never throws: a beep that will not play must not take a workout down.
+ *
+ * The pack is handed in, not read from the settings store: the village engine imports this module,
+ * and the store would bring the database into it.
+ */
+export function playCue(cue: Cue, pack: SoundPackId): void {
   // Cold means the sounds are off, or the load failed and was reported.
   if (!warmed) return;
   try {
-    batiBeeps()?.play(`${useSettingsStore.getState().soundPack}_${cue}`);
+    batiBeeps()?.play(`${pack}_${cue}`);
   } catch (error) {
     reportError("sound.play", error);
   }

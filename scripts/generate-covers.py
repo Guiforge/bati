@@ -137,9 +137,11 @@ COVERS = [
      "set down beside a thick rug, firelight pooling across worn flagstones and a cloak drying on "
      "a hook. The march is over -- the room is empty, no one in frame."),
     ("handlers_vigil", "quests",
-     "A quiet night shot of a workbench under a shuttered window, a pair of chalk-dusted hand "
-     "wraps unrolled beside a guttering candle, a bowl of water and a whetstone within reach, "
-     "moonlight edging the sill. Careful preparation -- the room is unoccupied, no people."),
+     "A quiet night shot of a workbench under a shuttered window. On the bench, left of a "
+     "guttering candle, two flat coils of white linen bandage, empty strips of cloth rolled like "
+     "ribbon, their frayed ends trailing in a little chalk dust; on the right a bowl of water and a "
+     "whetstone, moonlight edging the sill. Careful preparation, only objects on the bench, the room "
+     "is unoccupied."),
     # The two quests that hold the 0032 rungs. Both are about patience rather than triumph, and
     # the scenes say so: the work below the wall, and the bar nobody is on yet.
     ("patient_ascent", "quests",

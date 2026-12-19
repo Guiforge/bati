@@ -203,7 +203,8 @@
     "width": 1024,
     "height": 768,
     "generated": "2026-08-02",
-    "reencoded": "cwebp -q 85, from scout_trial.jpg"
+    "reencoded": "cwebp -q 85, from scout_trial.jpg",
+    "cropped": "black bars cut off: 836x627+94+71, back to 1024x768"
   },
   "assets/images/adventures/squire_path.webp": {
     "model": "flux-2-pro-preview",
@@ -2936,7 +2937,8 @@
     "width": 1024,
     "height": 768,
     "generated": "2026-08-02",
-    "reencoded": "cwebp -q 85, from build_stronghold.jpg"
+    "reencoded": "cwebp -q 85, from build_stronghold.jpg",
+    "cropped": "black bars cut off: 741x556+138+106, back to 1024x768"
   },
   "assets/images/quests/cellar_hauler.webp": {
     "model": "flux-2-pro-preview",
@@ -2980,7 +2982,8 @@
     "width": 1024,
     "height": 768,
     "generated": "2026-08-02",
-    "reencoded": "cwebp -q 85, from colossus_trial.jpg"
+    "reencoded": "cwebp -q 85, from colossus_trial.jpg",
+    "cropped": "black bars cut off: 852x639+86+64, back to 1024x768"
   },
   "assets/images/quests/core_forge.webp": {
     "model": "flux-2-pro-preview",
@@ -3002,7 +3005,8 @@
     "width": 1024,
     "height": 768,
     "generated": "2026-08-02",
-    "reencoded": "cwebp -q 85, from crows_ascent.jpg"
+    "reencoded": "cwebp -q 85, from crows_ascent.jpg",
+    "cropped": "black bars cut off: 833x625+95+72, back to 1024x768"
   },
   "assets/images/quests/dawn_ritual.webp": {
     "model": "flux-2-pro-preview",
@@ -3013,7 +3017,8 @@
     "width": 1024,
     "height": 768,
     "generated": "2026-08-02",
-    "reencoded": "cwebp -q 85, from dawn_ritual.jpg"
+    "reencoded": "cwebp -q 85, from dawn_ritual.jpg",
+    "cropped": "black bars cut off: 795x596+114+86, back to 1024x768"
   },
   "assets/images/quests/druid_path.webp": {
     "model": "flux-2-pro-preview",
@@ -3035,7 +3040,8 @@
     "width": 1024,
     "height": 768,
     "generated": "2026-08-02",
-    "reencoded": "cwebp -q 85, from escape_collapsing_mine.jpg"
+    "reencoded": "cwebp -q 85, from escape_collapsing_mine.jpg",
+    "cropped": "black bars cut off: 692x519+164+125, back to 1024x768"
   },
   "assets/images/quests/forge_door.webp": {
     "model": "flux-3-image",
@@ -3083,7 +3089,8 @@
     "width": 1024,
     "height": 768,
     "generated": "2026-08-02",
-    "reencoded": "cwebp -q 85, from golem_core.jpg"
+    "reencoded": "cwebp -q 85, from golem_core.jpg",
+    "cropped": "black bars cut off: 815x611+104+79, back to 1024x768"
   },
   "assets/images/quests/golem_strike.webp": {
     "model": "flux-2-pro-preview",
@@ -3123,14 +3130,18 @@
     "reencoded": "cwebp -q 85, from guard_fortress_gate.jpg"
   },
   "assets/images/quests/handlers_vigil.webp": {
-    "model": "flux-2-pro-preview",
+    "model": "flux-3-image",
     "provider": "Black Forest Labs (direct API)",
     "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
-    "prompt": "A quiet night shot of a workbench under a shuttered window, a pair of chalk-dusted hand wraps unrolled beside a guttering candle, a bowl of water and a whetstone within reach, moonlight edging the sill. Careful preparation -- the room is unoccupied, no people. Rendered as a dark-fantasy Franco-Belgian graphic-novel illustration with thick, confident black ink outlines and flat cel-shaded color fills with hard-edged shadows. The palette is anchored in deep obsidian blue (#0B0F19) with electric-blue rim light and high-contrast volumetric lighting; the edges of the frame fall off into darkness like a soft vignette so the art blends into a dark app background. A full-bleed widescreen 4:3 landscape composition that fills the entire frame edge to edge, cinematic and immersive.",
-    "seed": 2323544533,
+    "signed_original": {
+      "file": "c77656ca0ddcc85c.png",
+      "sha256": "c77656ca0ddcc85ca1e3e21ccdb2d019c6195ce8299c18adcc6bf8b72a9fed02"
+    },
+    "prompt": "A quiet night shot of a workbench under a shuttered window. On the bench, left of a guttering candle, two flat coils of white linen bandage, empty strips of cloth rolled like ribbon, their frayed ends trailing in a little chalk dust; on the right a bowl of water and a whetstone, moonlight edging the sill. Careful preparation, only objects on the bench, the room is unoccupied. Rendered as a dark-fantasy Franco-Belgian graphic-novel illustration with thick, confident black ink outlines and flat cel-shaded color fills with hard-edged shadows. The palette is anchored in deep obsidian blue (#0B0F19) with electric-blue rim light and high-contrast volumetric lighting; the edges of the frame fall off into darkness like a soft vignette so the art blends into a dark app background. A full-bleed widescreen 4:3 landscape composition that fills the entire frame edge to edge, cinematic and immersive.",
+    "seed": null,
     "width": 1024,
     "height": 768,
-    "generated": "2026-08-02",
+    "generated": "2026-12-19",
     "reencoded": "cwebp -q 85, from handlers_vigil.jpg"
   },
   "assets/images/quests/hearthside_unbinding.webp": {
@@ -3194,7 +3205,8 @@
     "width": 1024,
     "height": 768,
     "generated": "2026-08-02",
-    "reencoded": "cwebp -q 85, from knight_push.jpg"
+    "reencoded": "cwebp -q 85, from knight_push.jpg",
+    "cropped": "black bars cut off: 752x564+136+102, back to 1024x768"
   },
   "assets/images/quests/long_reach.webp": {
     "model": "flux-2-pro-preview",
@@ -3216,7 +3228,8 @@
     "width": 1024,
     "height": 768,
     "generated": "2026-08-17",
-    "reencoded": "cwebp -q 85, from masons_footing.jpg"
+    "reencoded": "cwebp -q 85, from masons_footing.jpg",
+    "cropped": "black bars cut off: 777x583+118+104, back to 1024x768"
   },
   "assets/images/quests/morning_champion.webp": {
     "model": "flux-2-pro-preview",
@@ -3227,7 +3240,8 @@
     "width": 1024,
     "height": 768,
     "generated": "2026-08-02",
-    "reencoded": "cwebp -q 85, from morning_champion.jpg"
+    "reencoded": "cwebp -q 85, from morning_champion.jpg",
+    "cropped": "black bars cut off: 760x570+132+99, back to 1024x768"
   },
   "assets/images/quests/patient_ascent.webp": {
     "model": "flux-2-pro-preview",
@@ -3282,7 +3296,8 @@
     "width": 1024,
     "height": 768,
     "generated": "2026-08-02",
-    "reencoded": "cwebp -q 85, from shield_wall.jpg"
+    "reencoded": "cwebp -q 85, from shield_wall.jpg",
+    "cropped": "black bars cut off: 708x531+158+119, back to 1024x768"
   },
   "assets/images/quests/smiths_anvil.webp": {
     "model": "flux-3-image",
@@ -3308,7 +3323,8 @@
     "width": 1024,
     "height": 768,
     "generated": "2026-08-02",
-    "reencoded": "cwebp -q 85, from sprint_shadowlands.jpg"
+    "reencoded": "cwebp -q 85, from sprint_shadowlands.jpg",
+    "cropped": "black bars cut off: 791x593+116+89, back to 1024x768"
   },
   "assets/images/quests/squire_awakening.webp": {
     "model": "flux-2-pro-preview",
@@ -3319,7 +3335,8 @@
     "width": 1024,
     "height": 768,
     "generated": "2026-08-02",
-    "reencoded": "cwebp -q 85, from squire_awakening.jpg"
+    "reencoded": "cwebp -q 85, from squire_awakening.jpg",
+    "cropped": "black bars cut off: 953x715+34+26, back to 1024x768"
   },
   "assets/images/quests/storm_of_blades.webp": {
     "model": "flux-2-pro-preview",
@@ -3330,7 +3347,8 @@
     "width": 1024,
     "height": 768,
     "generated": "2026-08-02",
-    "reencoded": "cwebp -q 85, from storm_of_blades.jpg"
+    "reencoded": "cwebp -q 85, from storm_of_blades.jpg",
+    "cropped": "black bars cut off: 612x459+206+131, back to 1024x768"
   },
   "assets/images/quests/straight_arm_vigil.webp": {
     "model": "flux-2-pro-preview",
@@ -3341,7 +3359,8 @@
     "width": 1024,
     "height": 768,
     "generated": "2026-08-17",
-    "reencoded": "cwebp -q 85, from straight_arm_vigil.jpg"
+    "reencoded": "cwebp -q 85, from straight_arm_vigil.jpg",
+    "cropped": "black bars cut off: 823x617+100+76, back to 1024x768"
   },
   "assets/images/quests/summit_trial.webp": {
     "model": "flux-2-pro-preview",

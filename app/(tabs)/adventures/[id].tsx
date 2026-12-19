@@ -578,6 +578,8 @@ export default function AdventureDetailsScreen() {
   const finished = !run && finishedCount > 0;
   // The hero's own keeps its title beside the two buttons, off the art.
   const titleOnArt = heroImage !== null && !isOwn;
+  // Finished without a fight on record, an event for one: the painting has said it all.
+  const bareCard = finished && titleOnArt && !bossFight;
 
   const activeTemplateStep = useMemo(() => {
     if (!details) return null;
@@ -609,7 +611,6 @@ export default function AdventureDetailsScreen() {
   // What it asks, in the order a hero decides by: how long, then with what. Same line as the poster.
   const metaLabel = [
     run ? null : weeksLabel,
-    t("adventures.steps", { count: effectiveSteps.length }),
     preview && preview.seconds > 0
       ? t("adventures.per_session", { duration: formatDurationEstimate(preview.seconds, language) })
       : null,
@@ -847,53 +848,56 @@ export default function AdventureDetailsScreen() {
                 </YStack>
               ) : null}
 
-              <YStack gap="2" p="4">
-                <XStack items="center" gap="3">
+              {bareCard ? null : (
+                <YStack gap="2" p="4">
                   {titleOnArt ? null : (
-                    <H2 flex={1} color="text" fontWeight="700" fontSize={26}>
-                      {title}
-                    </H2>
-                  )}
-                  {titleOnArt ? null : <Stars count={finishedCount} />}
-                  {/* Beside the adventure's own title, which wraps: in the header they squeezed
+                    <XStack items="center" gap="3">
+                      <H2 flex={1} color="text" fontWeight="700" fontSize={26}>
+                        {title}
+                      </H2>
+                      <Stars count={finishedCount} />
+                      {/* Beside the adventure's own title, which wraps: in the header they squeezed
                       its label to "Ave…" at 130%. */}
-                  {isOwn && adventureId !== null ? (
-                    <>
-                      <ShareAdventureButton adventureId={adventureId} ask={ask} />
-                      <AppIconButton
-                        testID="adventure-edit"
-                        onPress={() => router.push(`/adventures/edit?id=${adventureId}` as never)}
-                        accessibilityRole="button"
-                        accessibilityLabel={t("adventures.edit")}
-                      >
-                        <Pencil size={20} color="text" />
-                      </AppIconButton>
-                    </>
+                      {isOwn && adventureId !== null ? (
+                        <>
+                          <ShareAdventureButton adventureId={adventureId} ask={ask} />
+                          <AppIconButton
+                            testID="adventure-edit"
+                            onPress={() =>
+                              router.push(`/adventures/edit?id=${adventureId}` as never)
+                            }
+                            accessibilityRole="button"
+                            accessibilityLabel={t("adventures.edit")}
+                          >
+                            <Pencil size={20} color="text" />
+                          </AppIconButton>
+                        </>
+                      ) : null}
+                    </XStack>
+                  )}
+
+                  {description && !finished ? (
+                    <Paragraph color="text" size="4" lineHeight="22px">
+                      {description}
+                    </Paragraph>
                   ) : null}
-                </XStack>
 
-                {description ? (
-                  <Paragraph color="text" size="4" lineHeight="22px">
-                    {description}
-                  </Paragraph>
-                ) : null}
+                  {focusText && !finished ? (
+                    <Text fontSize={13} color="textSecondary">
+                      {focusText}
+                    </Text>
+                  ) : null}
 
-                {focusText && !finished ? (
-                  <Text fontSize={13} color="textSecondary">
-                    {focusText}
-                  </Text>
-                ) : null}
+                  {/* Who waits at the end, how far through it you are, and what it is weak to. */}
+                  {bossFight ? (
+                    <YStack pt="2">
+                      <BossPanel fight={bossFight} language={language} />
+                    </YStack>
+                  ) : null}
 
-                {/* Who is actually at the end of this. The `BOSS` tag above says a fight exists;
-                    this says which monster, how far through it you are, and what it is weak to. */}
-                {bossFight ? (
-                  <YStack pt="2">
-                    <BossPanel fight={bossFight} language={language} />
-                  </YStack>
-                ) : null}
-
-                {finished ? null : <AdventureFooter meta={metaLabel} xp={xpLabel} />}
-              </YStack>
+                  {finished ? null : <AdventureFooter meta={metaLabel} xp={xpLabel} />}
+                </YStack>
+              )}
             </Card>
           ) : null}
 

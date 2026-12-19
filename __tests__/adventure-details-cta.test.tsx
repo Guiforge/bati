@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { fireEvent, render, waitFor, within } from "@testing-library/react-native";
+import { fireEvent, render, waitFor } from "@testing-library/react-native";
 import { BackHandler, Dimensions, StyleSheet } from "react-native";
 import { TamaguiProvider } from "tamagui";
 
@@ -118,8 +118,10 @@ jest.mock("@/db", () => ({
 // The screen reads the hero's ladder and records once for every step, so the head card prices a
 // step the way the quest screen behind the CTA will. Neither is what these tests are about.
 jest.mock("@/db/quests", () => ({
-  QUEST_AS_WRITTEN: { served: new Map(), history: new Map() },
-  loadSlotJournal: jest.fn().mockResolvedValue({ served: new Map(), history: new Map() }),
+  QUEST_AS_WRITTEN: { served: new Map(), replaced: new Map(), history: new Map() },
+  loadSlotJournal: jest
+    .fn()
+    .mockResolvedValue({ served: new Map(), replaced: new Map(), history: new Map() }),
 }));
 
 test("boss adventure CTA reads Start Adventure on step 1, not Fight Boss", async () => {
@@ -167,25 +169,19 @@ test("the active step's row starts the run and pushes its run step, like the CTA
   );
 });
 
-test("a locked step wears its tag, and no row repeats the sentence the road now says", async () => {
-  const { getByText, queryByText } = await render(
+test("a locked step says so to a screen reader alone, and none is in progress before a start", async () => {
+  const { getByLabelText, findByText, queryByText } = await render(
     <TamaguiProvider config={config} defaultTheme="dark">
       <AdventureDetailsScreen />
     </TamaguiProvider>,
   );
 
-  const activeTitle = await waitFor(() => getByText("Step 1: Step 0"));
-  const lockedTitle = getByText("Step 2: Step 1");
+  await findByText("Step 1: Step 0");
 
-  // The title and its row's tag are both children of the same XStack (see the JSX in
-  // AdventureStepRow) — so scoping to a title's own `.parent` lands exactly on that row, not on
-  // whichever row happens to render the tag. A bare `getByText` passed even when the production
-  // condition was flipped (the mark on the wrong row, still exactly one match on screen) — this
-  // scoping is what actually pins a status to its step.
-  assert(lockedTitle.parent);
-  assert(activeTitle.parent);
-  expect(within(lockedTitle.parent).getByText("Locked")).toBeTruthy();
-  expect(within(activeTitle.parent).queryByText("Locked")).toBeNull();
+  expect(getByLabelText("Step 2: Step 1, Locked").props.testID).toBe("adventure-step-1-locked");
+  expect(queryByText("Locked")).toBeNull();
+  // "In progress" on an adventure nobody had started, and on one finished with a star.
+  expect(queryByText("Active")).toBeNull();
 
   // "Finish the previous step to unlock it" stood under every locked row, verbatim. Position on
   // the road says it once, for all of them (UX audit 2026-09-10).
@@ -269,10 +265,12 @@ describe("the caption under the tag", () => {
 // first row done, the second one active, and the preview that of the second.
 test("with the first session offered, the list and the preview show step 2 as the one to play", async () => {
   const db = require("@/db") as {
+    getFinishedRunCountsByAdventure: jest.Mock;
     offeredFirstStep: jest.Mock;
     previewQuest: jest.Mock;
     startAdventureRun: jest.Mock;
   };
+  db.getFinishedRunCountsByAdventure.mockResolvedValue(new Map());
   db.offeredFirstStep.mockResolvedValueOnce({ performedAt: new Date(1_000) });
   db.previewQuest.mockClear();
   mockPush.mockClear();
@@ -696,7 +694,7 @@ describe("an adventure that needs kit", () => {
   beforeEach(() => {
     mockParams = { id: "1" };
     const step = mockStep(0);
-    db().listExercises?.mockResolvedValue([{ id: 7, equipment: "pullup_bar" }]);
+    db().listExercises?.mockResolvedValue([{ id: 7, equipment: "pullup_bar", enName: "Pull-ups" }]);
     db().getActiveAdventureRun?.mockResolvedValue(null);
     db().getAdventureDetails?.mockResolvedValue({
       adventure: {
@@ -730,6 +728,17 @@ describe("an adventure that needs kit", () => {
     expect(db().startAdventureRun).not.toHaveBeenCalled();
     await fireEvent.press(await screen.findByText("Start anyway"));
     expect(db().startAdventureRun).toHaveBeenCalledWith({ adventureId: 1 });
+  });
+
+  // The row is the button by another door: it skipped the question.
+  test("the first step's row asks the same, and says what the session is made of", async () => {
+    mockOwned = [];
+    const screen = await open();
+    expect(await screen.findByText("Pull-ups")).toBeTruthy();
+    await fireEvent.press(screen.getByTestId("adventure-step-0-active"));
+
+    expect(db().startAdventureRun).not.toHaveBeenCalled();
+    expect(await screen.findByText("Start anyway")).toBeTruthy();
   });
 
   test.each([[null], [["pullup_bar"]]])("owning %p, nothing is asked", async (owned) => {
@@ -768,8 +777,11 @@ test("a finished adventure says what its last run changed, and stays quiet durin
 
   const screen = await page();
   expect(await screen.findByText("12 sessions done")).toBeVisible();
-  expect(screen.getByText("At the start: Table Row. At the end: Dead Hang.")).toBeVisible();
-  expect(screen.getByText("Push-ups: 8 reps at the start, 11 reps at the end.")).toBeVisible();
+  expect(screen.getByLabelText("At the start: Table Row. At the end: Dead Hang.")).toBeVisible();
+  expect(screen.getByLabelText("Push-ups: 8 reps at the start, 11 reps at the end.")).toBeVisible();
+  // Walked to the end: no step is waiting, and none is locked again.
+  expect(screen.getByTestId("adventure-step-0-completed")).toBeTruthy();
+  expect(screen.getByTestId("adventure-step-1-completed")).toBeTruthy();
   await fireEvent.press(screen.getByTestId("adventure-choose-next"));
   expect(mockDismissTo).toHaveBeenLastCalledWith("/adventures");
   await screen.unmount();

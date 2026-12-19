@@ -191,6 +191,19 @@ describe("db/village", () => {
   /** Before it, so the old count sees the run too. */
   const preRecut = (day: number) => new Date(Date.UTC(2026, 0, day));
 
+  test("a monster beaten in two adventures raises the lair once", async () => {
+    const { getVillageBuildings } = village();
+    const sharing = t.sqlite
+      .prepare("SELECT id FROM adventures WHERE bossImagePath LIKE '%forest_titan%'")
+      .all() as { id: number }[];
+    expect(sharing).toHaveLength(2);
+
+    for (const { id } of sharing) defeatBoss(id, postRecut(2));
+
+    const lair = (await getVillageBuildings()).find((b) => b.code === "dragon_lair");
+    expect(lair?.level).toBe(1);
+  });
+
   test("one finished campaign feeds one deed building", async () => {
     const { getVillageBuildings } = village();
     const route = adventureIdOfKind("route");
@@ -229,7 +242,9 @@ describe("db/village", () => {
   test("the sixth boss raises the lair to its ceiling", async () => {
     const { getVillageBuildings } = village();
     const bosses = t.sqlite
-      .prepare("SELECT id FROM adventures WHERE kind = 'boss' ORDER BY id")
+      .prepare(
+        "SELECT MIN(id) AS id FROM adventures WHERE kind = 'boss' GROUP BY bossImagePath ORDER BY id",
+      )
       .all() as { id: number }[];
     expect(bosses).toHaveLength(6);
 

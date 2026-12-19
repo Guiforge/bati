@@ -15,7 +15,7 @@ const mockPush = jest.fn();
 // The hero's reminder days set the weeks chip's pace (adventure-weeks-label.test.ts); none here.
 jest.mock("@/db/reminders", () => ({ getReminderDays: async () => ({}) }));
 jest.mock("@/db/preferences", () => ({
-  preferences: { getTrainingLevel: async () => "regular" },
+  preferences: { getTrainingLevel: async () => "regular", getOwnedEquipment: async () => null },
 }));
 jest.mock("@/db/questConfig", () => ({ startingDifficulty: () => "medium" }));
 // The share button of a hero adventure reads the file module, which opens the database.

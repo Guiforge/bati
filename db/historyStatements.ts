@@ -9,6 +9,13 @@ export const DEV_HISTORY_NOTE = "__dev_history";
 /** ~3.5 sessions/week — the cadence DEFAULT_WEEKLY_QUOTA is built around. */
 export const SESSIONS_PER_YEAR = 182;
 
+/**
+ * The quests the history cycles through: the ones that existed when the golden hero was frozen.
+ * A quest added since is not part of that hero's past, and letting it in would reshuffle every
+ * session, so the golden tests could no longer tell new content from a broken figure.
+ */
+const HISTORY_QUESTS = 37;
+
 /** Rounds per quest are single digits; the join below truncates to each quest's own `rounds`. */
 const MAX_ROUNDS = 20;
 
@@ -35,7 +42,7 @@ export function historyStatements(years: number, nowSeconds: number): [string, s
           n(i) AS (SELECT 0 UNION ALL SELECT i + 1 FROM n WHERE i + 1 < ${sessions}),
           q AS (
             SELECT id, ROW_NUMBER() OVER (ORDER BY id) - 1 AS rn, COUNT(*) OVER () AS total
-            FROM quests
+            FROM (SELECT id FROM quests ORDER BY id LIMIT ${HISTORY_QUESTS})
           )
         SELECT
           q.id,

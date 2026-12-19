@@ -15,12 +15,16 @@ const mockPush = jest.fn();
 const mockBack = jest.fn();
 const mockNavigate = jest.fn();
 const mockDismissTo = jest.fn();
+let mockOwned: string[] | null = null;
 let mockParams: Record<string, string> = { id: "1" };
 
 // The hero's reminder days set the weeks chip's pace (adventure-weeks-label.test.ts); none here.
 jest.mock("@/db/reminders", () => ({ getReminderDays: async () => ({}) }));
 jest.mock("@/db/preferences", () => ({
-  preferences: { getTrainingLevel: async () => "regular" },
+  preferences: {
+    getTrainingLevel: async () => "regular",
+    getOwnedEquipment: async () => mockOwned,
+  },
 }));
 jest.mock("@/db/questConfig", () => ({ startingDifficulty: () => "medium" }));
 jest.mock("expo-router", () => ({
@@ -681,5 +685,56 @@ describe("a step row at a large font", () => {
 
   test("keeps it beside the text at 100 %", async () => {
     expect(await rowDirection(1)).toBe("row");
+  });
+});
+
+describe("an adventure that needs kit", () => {
+  const db = () => require("@/db") as Record<string, jest.Mock>;
+
+  beforeEach(() => {
+    mockParams = { id: "1" };
+    const step = mockStep(0);
+    db().listExercises?.mockResolvedValue([{ id: 7, equipment: "pullup_bar" }]);
+    db().getActiveAdventureRun?.mockResolvedValue(null);
+    db().getAdventureDetails?.mockResolvedValue({
+      adventure: {
+        kind: "boss",
+        author: "Admin",
+        enTitle: "The Highest Branch",
+        enDescription: "",
+      },
+      steps: [{ ...step, quest: { ...step.quest, exercises: [{ exerciseId: 7 }] } }, mockStep(1)],
+    });
+    db().startAdventureRun?.mockClear();
+    db().startAdventureRun?.mockResolvedValue({ run: {}, activeStep: null, steps: [] });
+  });
+
+  afterEach(() => {
+    mockOwned = null;
+  });
+
+  const open = () =>
+    render(
+      <TamaguiProvider config={config} defaultTheme="dark">
+        <AdventureDetailsScreen />
+      </TamaguiProvider>,
+    );
+
+  test("a hero without it is told, and may start anyway", async () => {
+    mockOwned = [];
+    const screen = await open();
+    await fireEvent.press(await screen.findByTestId("adventure-start"));
+
+    expect(db().startAdventureRun).not.toHaveBeenCalled();
+    await fireEvent.press(await screen.findByText("Start anyway"));
+    expect(db().startAdventureRun).toHaveBeenCalledWith({ adventureId: 1 });
+  });
+
+  test.each([[null], [["pullup_bar"]]])("owning %p, nothing is asked", async (owned) => {
+    mockOwned = owned;
+    const screen = await open();
+    await fireEvent.press(await screen.findByTestId("adventure-start"));
+
+    expect(db().startAdventureRun).toHaveBeenCalled();
   });
 });

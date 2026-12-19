@@ -3,7 +3,7 @@ title: Adventure Details
 type: screen
 route: /adventures/[id]
 status: active
-updated: 2026-10-21
+updated: 2026-12-19
 related: [adventures.md, quest-details.md, ../gameplay/adventures.md, ../gameplay/boss-fights.md]
 sources: ["app/(tabs)/adventures/[id].tsx", "components/adventures/ShareAdventureButton.tsx"]
 ---
@@ -24,6 +24,9 @@ Adventure Details is the campaign hub. It shows:
 - **Steps list**: see the journey broken into parts. A step draws its own art when it has some; else its quest's cover (`getStepArt`), so a hero's adventure shows the pictures of its quests, a photo included, and nothing is stored per step. A quest with no cover of its own draws nothing.
 - **Progress tracking**: completed vs current vs locked steps.
 - **Start / Continue**: resume exactly where you left off.
+- **Kit**: one chip per piece of equipment the steps ask for, as written (`kitOf`). When the hero said
+  they do not own one, **Start** first asks, and lets them go on: a hint, never a gate. A hero who never
+  answered the equipment question is not asked.
 - **Suggested difficulty** (conceptually): help choose an appropriate challenge based on recent training.
 
 ## Visual rules

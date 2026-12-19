@@ -429,6 +429,9 @@
     "editor_moved": "{{name}}, posición {{n}} de {{total}}"
   },
   "adventures": {
+    "kit_title": "Material para esta aventura",
+    "kit_body": "Esta aventura necesita: {{kit}}. Puedes empezar igualmente y cambiar el movimiento en cada misión.",
+    "kit_confirm": "Empezar igualmente",
     "editor_saved": "Aventura guardada",
     "gallery_title": "Aventuras",
     "gallery_subtitle": "Programas de varias sesiones, con historia y combate contra un jefe",

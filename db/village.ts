@@ -711,7 +711,8 @@ export async function getVillageBuildings(): Promise<VillageBuilding[]> {
       code,
       deriveLevel(code, {
         heroLevel: levelInfo.level,
-        bossesDefeated: banners.length,
+        // By monster, not by adventure: two adventures may end on the same painted boss (0092).
+        bossesDefeated: new Set(banners.map((b) => b.imagePath)).size,
         rematches: tally.rematches,
         routes: tally.routes,
         legacy,

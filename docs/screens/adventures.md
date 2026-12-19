@@ -3,9 +3,9 @@ title: Adventures Gallery
 type: screen
 route: /adventures
 status: active
-updated: 2026-10-21
+updated: 2026-12-19
 related: [adventure-details.md, ../gameplay/adventures.md]
-sources: [app/(tabs)/adventures/index.tsx, app/(tabs)/adventures/edit.tsx]
+sources: [constants/adventureShelves.ts, app/(tabs)/adventures/index.tsx, app/(tabs)/adventures/edit.tsx]
 ---
 
 # Adventures Gallery (`/adventures`)
@@ -18,7 +18,12 @@ The Adventures gallery is where you browse and choose a campaign to follow over 
 
 ## Main features on this page
 
-- **Browse campaigns**: see available adventures.
+- **Choose a goal first**: under way on top, then the **programmes** (twelve sessions for one goal) as
+  posters, then one quiet line naming the goals to come, then the **short adventures** as rows, then the
+  hero's own, then **Past adventures** as rows, with their stars and their rematch. Nothing is folded or
+  hidden: an adventure of the game that is not listed as a programme is a short one. The programmes and the
+  goals to come are in `constants/adventureShelves.ts`; a goal leaves that line when its programme ships.
+- **Kit**: the card's last line ends with the equipment the steps ask for, nothing when the body is enough.
 - **Recognize the type**:
   - standard adventure (route)
   - boss adventure (finale vibe)

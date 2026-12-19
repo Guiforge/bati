@@ -101,6 +101,7 @@ const adventure = (id: number, title: string, imagePath: string | null) => ({
   kind: "route",
   stepsCount: 3,
   focus: { archetype: null, muscles: [] },
+  kit: [],
   bossTotalHp: null,
   coverQuest: quest(id, title, imagePath),
 });

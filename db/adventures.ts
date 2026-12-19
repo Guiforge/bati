@@ -4,6 +4,7 @@ import { getBossFightByAdventure, resetBossFight } from "./bossFights";
 import { db, schema } from "./client";
 import { nextRunStep } from "./completed";
 import { countsAsDeed, DEED_ADVENTURE } from "./deed";
+import { kitOf } from "./equipment";
 import { listExercises } from "./exercises";
 import {
   listQuestTemplates,
@@ -12,7 +13,12 @@ import {
   trainingFocus,
   USER_QUEST_AUTHOR,
 } from "./quests";
-import { ADMIN_CREATOR, type AdventureRunStatus, type DifficultyCode } from "./schema";
+import {
+  ADMIN_CREATOR,
+  type AdventureRunStatus,
+  type DifficultyCode,
+  type EquipmentCode,
+} from "./schema";
 
 const {
   adventureRuns,
@@ -108,6 +114,8 @@ export type Adventure = {
    * campaign is worth the trip *before* the hero starts one.
    */
   bossTotalHp: number | null;
+  /** The equipment its steps ask for, as written. */
+  kit: EquipmentCode[];
 };
 
 export type AdventureDetails = {
@@ -338,6 +346,12 @@ async function fetchAdventures(): Promise<Adventure[]> {
         bossTotalHp: r.bossTotalHp,
         updatedAt: normalizeDate(r.advUpdatedAt),
         coverMissing: r.questAuthor === null,
+        kit: kitOf(
+          stepQuestIds.flatMap(
+            (id) => templatesById.get(id)?.exercises.map((qex) => qex.exerciseId) ?? [],
+          ),
+          exercisesById,
+        ),
         focus: trainingFocus(
           stepQuestIds.flatMap((id) => templatesById.get(id) ?? []),
           exercisesById,

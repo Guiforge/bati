@@ -53,6 +53,7 @@ jest.mock("@legendapp/list/react-native", () => ({
 type Progress = { adventureId: number; completedCount: number; currentIndex: number };
 
 const mockAdventures = jest.fn();
+let mockFinished = new Map<number, number>();
 /** What the gallery reads for the runs under way: every run, newest first. */
 const mockProgress = jest.fn<Promise<Progress[]>, []>();
 
@@ -80,7 +81,7 @@ jest.mock("@/db", () => ({
   getAnyActiveAdventureRun: () => mockNewestOnly(),
   activeRunProgress: () => mockProgress(),
   activeRunAdventureIds: async () => new Set((await mockProgress()).map((p) => p.adventureId)),
-  getFinishedRunCountsByAdventure: () => Promise.resolve(new Map()),
+  getFinishedRunCountsByAdventure: () => Promise.resolve(mockFinished),
   getRecentSessionHistory: () => Promise.resolve([]),
 }));
 jest.mock("@/db/questConfig", () => ({
@@ -114,6 +115,7 @@ const adventure = (id: number, title: string) => ({
   kind: "route",
   stepsCount: 3,
   focus: { archetype: null, muscles: [] },
+  kit: [],
   bossTotalHp: null,
   coverQuest: quest(id, title),
 });
@@ -169,5 +171,66 @@ describe("the step track of an adventure under way", () => {
     await screen.findByText("The Long Road");
 
     expect(progressByTitle()).toEqual({ "The Long Road": undefined, "Bare Road": undefined });
+  });
+});
+
+describe("the shelves", () => {
+  /** Headers and posters, top to bottom. */
+  const shown = () =>
+    screen
+      .getAllByTestId(/^adventures-(adventure-card|[a-z]+-header)$/)
+      .map((node) =>
+        node.props.testID === "adventures-adventure-card"
+          ? within(node).getAllByText(/^#/)[0]?.props.children
+          : node.props.testID,
+      );
+
+  const gallery = [
+    { ...adventure(1, "#squire"), enTitle: "The Squire's Path" },
+    { ...adventure(2, "#golem"), enTitle: "The Golem" },
+    { ...adventure(3, "#scout"), enTitle: "The Scout's Trial" },
+    { ...adventure(4, "#mine"), author: "hero", isActive: 1 },
+  ].map((a) => ({ ...a, enDescription: a.coverQuest.enTitle }));
+
+  afterEach(() => {
+    mockFinished = new Map();
+  });
+
+  test("a new hero finds every adventure under a goal", async () => {
+    mockAdventures.mockResolvedValue(gallery);
+    mockProgress.mockResolvedValue([]);
+    await mount();
+    await screen.findByText("#squire");
+
+    expect(shown()).toEqual([
+      "adventures-start-header",
+      "#squire",
+      "#golem",
+      "adventures-cardio-header",
+      "#scout",
+      "adventures-yours-header",
+      "#mine",
+    ]);
+  });
+
+  test("under way leads, a finished one moves to the past, a rematch comes back up", async () => {
+    mockAdventures.mockResolvedValue(gallery);
+    mockFinished = new Map([
+      [1, 1],
+      [3, 2],
+    ]);
+    mockProgress.mockResolvedValue([{ adventureId: 3, completedCount: 1, currentIndex: 1 }]);
+    await mount();
+    await screen.findByText("#squire");
+
+    expect(shown()).toEqual([
+      "#scout",
+      "adventures-start-header",
+      "#golem",
+      "adventures-yours-header",
+      "#mine",
+      "adventures-past-header",
+      "#squire",
+    ]);
   });
 });

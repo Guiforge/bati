@@ -3,9 +3,9 @@ title: Adventures Gallery
 type: screen
 route: /adventures
 status: active
-updated: 2026-10-21
+updated: 2026-12-19
 related: [adventure-details.md, ../gameplay/adventures.md]
-sources: [app/(tabs)/adventures/index.tsx, app/(tabs)/adventures/edit.tsx]
+sources: [constants/adventureShelves.ts, app/(tabs)/adventures/index.tsx, app/(tabs)/adventures/edit.tsx]
 ---
 
 # Adventures Gallery (`/adventures`)
@@ -18,7 +18,12 @@ The Adventures gallery is where you browse and choose a campaign to follow over 
 
 ## Main features on this page
 
-- **Browse campaigns**: see available adventures.
+- **Browse campaigns by goal**: under way on top, then the game's adventures left to do under five
+  shelves (getting started, learn a movement, build muscle, work up a sweat, core and mobility), then the
+  hero's own, then **Past adventures**: finished ones, with their stars and their rematch, never folded or
+  hidden. A shelf with nothing left to do is not drawn. The shelf of each adventure is in
+  `constants/adventureShelves.ts`, by English title; a seeded adventure without one fails a test.
+- **Kit**: the card's last line ends with the equipment the steps ask for, nothing when the body is enough.
 - **Recognize the type**:
   - standard adventure (route)
   - boss adventure (finale vibe)

@@ -21,6 +21,7 @@ import { Recitatif } from "@/components/common/Recitatif";
 import { Skeleton, SkeletonCard } from "@/components/common/Skeleton";
 import { ForgeButton } from "@/components/forge/ForgeButton";
 import { Sparkles, Zap } from "@/components/icons";
+import { ADVENTURE_SHELVES, SHELF_OF } from "@/constants/adventureShelves";
 import { type ArtSource, getAdventureAsset } from "@/constants/assetMap";
 import {
   type ActiveRunProgress,
@@ -83,6 +84,8 @@ type AdventureRow = {
   /** Null while the hero's days are still being read. */
   weeksLabel: string | null;
   stepsLabel: string;
+  /** "Barre de traction", null when the body is enough. */
+  kitLabel: string | null;
   xpLabel: string;
   finishedCount: number;
   /** "★", "★★", "★★★", then "★ ×n" — how many times this campaign was completed. */
@@ -125,6 +128,7 @@ function buildAdventureRow(
     stepsLabel: t("adventures.steps", {
       count: a.stepsCount,
     }),
+    kitLabel: a.kit.map((code) => t(`equipment.${code}`)).join(" · ") || null,
     xpLabel: t("adventures.reward_xp_per_step", {
       count: formatCount(language, xp),
     }),
@@ -169,6 +173,7 @@ function AdventureCard({
   const metaLabel = [
     stepProgressLabel ?? row.weeksLabel,
     stepProgressLabel ? row.weeksLabel : row.stepsLabel,
+    row.kitLabel,
   ]
     .filter(Boolean)
     .join(" · ");
@@ -316,20 +321,19 @@ function AdventureCard({
 }
 
 // Hoisted so the list doesn't get a fresh function identity on every parent render.
-/** "Tes aventures", above the hero's own posters. */
-type YoursHeaderRow = { yoursHeader: true };
-type GalleryItem = AdventureRow | YoursHeaderRow;
+/** A shelf's title, "Tes aventures" or "Aventures passées", above its posters. */
+type HeaderRow = { header: string; title: string };
+type GalleryItem = AdventureRow | HeaderRow;
 
 const adventureKey = (item: GalleryItem) =>
-  "yoursHeader" in item ? "yours-header" : String(item.adventure.id);
-const itemType = (item: GalleryItem) => ("yoursHeader" in item ? "header" : "poster");
+  "header" in item ? `header-${item.header}` : String(item.adventure.id);
+const itemType = (item: GalleryItem) => ("header" in item ? "header" : "poster");
 
-function YoursHeader() {
-  const { t } = useTranslation();
+function SectionHeader({ row }: { row: HeaderRow }) {
   return (
-    <YStack testID="adventures-yours-header" px="5" pt="3">
+    <YStack testID={`adventures-${row.header}-header`} px="5" pt="3">
       <Text fontFamily="heading" fontWeight="700" fontSize={18} color="text">
-        {t("adventures.yours_section")}
+        {row.title}
       </Text>
     </YStack>
   );
@@ -517,8 +521,23 @@ export default function AdventuresGallery() {
       .filter((a) => a.author === USER_QUEST_AUTHOR && (a.isActive === 1 || runningIds.has(a.id)))
       .sort((a, b) => (b.updatedAt?.getTime() ?? 0) - (a.updatedAt?.getTime() ?? 0));
     // Writing one is the header's "Create" (the Forge), so the posters lead.
-    const rows: GalleryItem[] = order(game).map(build);
-    if (own.length > 0) rows.push({ yoursHeader: true }, ...order(own).map(build));
+    // The game's: under way on top, then what is left to do by shelf, then the finished ones, which
+    // stay in sight with their stars and their rematch.
+    const waiting = game.filter((a) => !runningIds.has(a.id));
+    const isPast = (a: Adventure) => (finishedCounts.get(a.id) ?? 0) > 0;
+    const rows: GalleryItem[] = order(game.filter((a) => runningIds.has(a.id))).map(build);
+    const section = (header: string, title: string, list: Adventure[]) => {
+      if (list.length > 0) rows.push({ header, title }, ...list.map(build));
+    };
+    for (const shelf of ADVENTURE_SHELVES) {
+      section(
+        shelf,
+        t(`adventures.shelf_${shelf}`),
+        waiting.filter((a) => !isPast(a) && (SHELF_OF[a.enTitle] ?? "start") === shelf),
+      );
+    }
+    section("yours", t("adventures.yours_section"), order(own));
+    section("past", t("adventures.past_section"), waiting.filter(isPast));
     return rows;
   }, [adventures, finishedCounts, runningIds, language, t, previews, runProgress, pace]);
 
@@ -528,8 +547,8 @@ export default function AdventuresGallery() {
   const onWrite = () => router.push("/adventures/edit" as never);
 
   const renderItem = ({ item }: { item: GalleryItem }) =>
-    "yoursHeader" in item ? (
-      <YoursHeader />
+    "header" in item ? (
+      <SectionHeader row={item} />
     ) : (
       <AdventureCard
         row={item}

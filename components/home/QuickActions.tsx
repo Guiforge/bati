@@ -8,12 +8,21 @@ import { getTokens, XStack, YStack } from "tamagui";
 import { AppButton } from "@/components/common/AppButton";
 import { AppText } from "@/components/common/AppText";
 import { SectionLabel } from "@/components/common/SectionLabel";
-import { Bike, Footprints, Play, RotateCcw, SlidersHorizontal, Zap } from "@/components/icons";
+import {
+  Bike,
+  Footprints,
+  Play,
+  RotateCcw,
+  SlidersHorizontal,
+  Sparkles,
+  Zap,
+} from "@/components/icons";
 import { OutingGoalSheet } from "@/components/quests/OutingGoalSheet";
 import { getQuestThumb } from "@/constants/assetMap";
 import { formatDistance } from "@/constants/distanceFormat";
 import { CONTENT_MAX_WIDTH } from "@/constants/layout";
 import { fade, rawColors } from "@/constants/rawColors";
+import { getAnyActiveAdventureRun } from "@/db/adventures";
 import { getRecentSessionHistory } from "@/db/completed";
 import { formatDurationEstimate } from "@/db/estimate";
 import { listExercises } from "@/db/exercises";
@@ -170,6 +179,8 @@ export function QuickActions() {
   const [walkRuns, setWalkRuns] = useState<Record<number, boolean>>({});
   /** The last workout, when there is one and it can start from here. */
   const [replay, setReplay] = useState<{ questId: number; title: string } | null>(null);
+  /** No adventure under way, and day one behind the hero: the row offers to choose one. */
+  const [offersAdventure, setOffersAdventure] = useState(false);
   /** Double-tap guard, the same one the quest screen keeps for the same reason. */
   const [isStarting, setIsStarting] = useState(false);
   /**
@@ -210,6 +221,7 @@ export function QuickActions() {
     setOutings(list);
 
     const last = (await getRecentSessionHistory(1))[0];
+    setOffersAdventure(last !== undefined && (await getAnyActiveAdventureRun()) === null);
     const lastQuest = last?.questId == null ? null : await loadConfiguredQuest(last.questId);
     // A quest that reads the position has a preamble to say first, which this tile has no room for.
     setReplay(
@@ -339,7 +351,7 @@ export function QuickActions() {
     return <YStack height={tileHeight + 44} />;
   }
 
-  if (outings.length === 0 && replay === null) return null;
+  if (outings.length === 0 && replay === null && !offersAdventure) return null;
 
   const goalLabel = (goal: OutingGoal | null) =>
     goal === null
@@ -506,6 +518,33 @@ export function QuickActions() {
             </YStack>
           );
         })}
+
+        {/* The stage offers tonight's quest first for nearly every hero, so it never gets to offer
+            an adventure: this is Home's way to one, gone while one is under way. */}
+        {offersAdventure ? (
+          <YStack
+            testID="home-choose-adventure"
+            width={REPLAY_WIDTH}
+            height={tileHeight}
+            p="2"
+            gap={3}
+            justify="flex-end"
+            bg="surface"
+            borderWidth={1}
+            borderColor="borderStrong"
+            rounded="3"
+            opacity="press:0.85"
+            scale="press:0.98"
+            onPress={() => router.push("/(tabs)/adventures" as never)}
+            accessibilityRole="button"
+            accessibilityLabel={t("home.pick_adventure_label")}
+          >
+            <Sparkles size={16} color="primaryText" />
+            <AppText variant="label" fontSize={11} fontWeight="700" color="text" numberOfLines={2}>
+              {t("home.pick_adventure_label")}
+            </AppText>
+          </YStack>
+        ) : null}
 
         {replay ? (
           <YStack

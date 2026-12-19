@@ -170,9 +170,9 @@ describe("the programmes", () => {
       expect(played).toHaveLength(12);
       for (const p of played) {
         expect([p.title, new Set(p.movements).size]).toEqual([p.title, p.movements.length]);
-        // Wider than the content window (8 to 25): these heroes meet every target for a month.
+        // Shorter allowed than the content window (8 to 25): these heroes meet every target for a month.
         expect(p.minutes).toBeGreaterThanOrEqual(5);
-        expect(p.minutes).toBeLessThanOrEqual(30);
+        expect(p.minutes).toBeLessThanOrEqual(25);
       }
       // The pull-up one hangs from a bar, and the bar is all it asks.
       const kit = new Set(played.flatMap((p) => p.kit));

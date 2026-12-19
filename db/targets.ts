@@ -32,6 +32,12 @@ export function prescribedValue(slot: { target: Target; prescribed?: number }): 
 export const DEFAULT_TARGET_VALUE: Record<QuestTargetType, number> = { reps: 10, time: 30 };
 
 /**
+ * Where a first Dead Hang starts. It is served in the place of a pull-up, so its length comes from
+ * here and not from a quest, and 30 s at full bodyweight stops a beginner on that rung.
+ */
+const FIRST_DEAD_HANG_SECONDS = 20;
+
+/**
  * What a target, a round count and a rest may be, and the clamp every writer runs them through.
  *
  * Here rather than in `questConfig`, which is where they used to live, because `db/quests` needs
@@ -146,18 +152,21 @@ export function targetRangeFor(
  * call (issue #163). The rule lived in one caller and #107 lost it while merging two of them; a
  * parameter cannot be forgotten that way.
  *
- * ponytail: a flipped unit gets the level-scaled default, not the movement's seeded band — add
- * baseMin/baseMax on `exercises` if 30 s of Wall Sit for a Squat slot turns out to be wrong.
+ * ponytail: a flipped unit gets the level-scaled default, not the movement's seeded band, and Dead
+ * Hang is the one exception, by name. Add baseMin/baseMax on `exercises` at the second one.
  */
 export function retargetForMovement(
   target: Target,
   replaced: { id: number },
-  movement: { id: number; measure: QuestTargetType | null },
+  movement: { id: number; measure: QuestTargetType | null; enName: string },
   userLevel: UserLevel,
 ): Target {
   if (movement.id === replaced.id) return target;
   if (movement.measure === null || movement.measure === target.type) return target;
-  const value = DEFAULT_TARGET_VALUE[movement.measure];
+  const value =
+    movement.enName === "Dead Hang" && movement.measure === "time"
+      ? FIRST_DEAD_HANG_SECONDS
+      : DEFAULT_TARGET_VALUE[movement.measure];
   return generateTarget({ type: movement.measure, min: value, max: value }, userLevel);
 }
 

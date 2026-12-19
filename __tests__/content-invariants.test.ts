@@ -165,12 +165,17 @@ describe("content invariants", () => {
     expect(outOfWindow).toEqual([]);
   });
 
+  // Except the Cat-Cow that opens a mobility quest: stretches are held on a back that has moved.
   test("the hardest exercise comes first", async () => {
     const all = await loadQuests();
 
     const misordered = all
       .filter((q) => {
-        const ranks = q.exercises.map((qex) => DIFFICULTY_RANK[qex.exercise.difficulty]);
+        const opens =
+          archetypeOf(q) === "mobility" && q.exercises[0]?.exercise.enName === "Cat-Cow";
+        const ranks = q.exercises
+          .slice(opens ? 1 : 0)
+          .map((qex) => DIFFICULTY_RANK[qex.exercise.difficulty]);
         return ranks.some((rank, i) => {
           const prev = ranks[i - 1];
           return prev !== undefined && prev > rank;

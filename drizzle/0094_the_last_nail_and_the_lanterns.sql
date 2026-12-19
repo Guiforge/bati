@@ -8,15 +8,18 @@
 --
 -- The Evening Lanterns (yoga). No ladder there: a hold met gains five seconds up to sixty
 -- (`progressiveTarget`). The mobility quests already seeded open at 40 to 50 seconds and leave
--- nothing to gain, so these three open at 20.
+-- nothing to gain, so these three open at 20. Cat-Cow opens each of them: the back moves before it
+-- is held.
 --
 -- Both monsters are already painted, and both adventures come after the others (sortOrder): the
 -- Forge reads a monster's weakness off its first adventure. The resistances are muscles no quest of
 -- the programme leads with.
 --
 -- Last, the pull-up programme of 0092: it stops calling itself a first chapter, since no second one
--- is planned, and The Well Rope gains a push, so that the chest works twice a week and not once,
--- with the health of its monster moved along.
+-- is planned, and The Well Rope gains a push, so that the chest works twice a week and not once.
+-- The High Branch gives a round back and The Barn Beam fifteen seconds of rest (the type of
+-- The Well Rope, which rests the same), so that no session runs past 25 minutes. The health of its
+-- monster follows.
 --
 -- multi-migration-ok: 0092 and 0093 ship in the same version, and none of the three reads another's rows
 -- except the description and the quest below, which 0092 wrote.
@@ -85,18 +88,18 @@ WITH slots(quest, movement, position, unit, low, high) AS (VALUES
     ('The Smith''s Anvil', 'Diamond Push-Up', 0, 'reps', 6, 10),
     ('The Smith''s Anvil', 'Superman W', 1, 'reps', 8, 12),
     ('The Smith''s Anvil', 'Dead Bug', 2, 'reps', 8, 12),
-    ('The Wick', 'Warrior Pose', 0, 'time', 20, 35),
-    ('The Wick', 'Standing Forward Fold', 1, 'time', 20, 35),
-    ('The Wick', 'Cat-Cow', 2, 'time', 20, 35),
+    ('The Wick', 'Cat-Cow', 0, 'time', 20, 35),
+    ('The Wick', 'Warrior Pose', 1, 'time', 20, 35),
+    ('The Wick', 'Standing Forward Fold', 2, 'time', 20, 35),
     ('The Wick', 'Cobra Stretch', 3, 'time', 20, 35),
-    ('The High Lantern', 'World''s Greatest Stretch', 0, 'time', 20, 35),
-    ('The High Lantern', 'Downward Dog', 1, 'time', 20, 35),
-    ('The High Lantern', 'Thread the Needle', 2, 'time', 20, 35),
-    ('The High Lantern', 'Cat-Cow', 3, 'time', 20, 35),
-    ('The Threshold Lantern', 'Warrior Pose', 0, 'time', 20, 35),
-    ('The Threshold Lantern', 'Pigeon Pose', 1, 'time', 20, 35),
-    ('The Threshold Lantern', 'Standing Forward Fold', 2, 'time', 20, 35),
-    ('The Threshold Lantern', 'Cat-Cow', 3, 'time', 20, 35)
+    ('The High Lantern', 'Cat-Cow', 0, 'time', 20, 35),
+    ('The High Lantern', 'World''s Greatest Stretch', 1, 'time', 20, 35),
+    ('The High Lantern', 'Downward Dog', 2, 'time', 20, 35),
+    ('The High Lantern', 'Thread the Needle', 3, 'time', 20, 35),
+    ('The Threshold Lantern', 'Cat-Cow', 0, 'time', 20, 35),
+    ('The Threshold Lantern', 'Warrior Pose', 1, 'time', 20, 35),
+    ('The Threshold Lantern', 'Pigeon Pose', 2, 'time', 20, 35),
+    ('The Threshold Lantern', 'Standing Forward Fold', 3, 'time', 20, 35)
 )
 INSERT INTO `quest_exercises` (`questId`, `exerciseId`, `sortOrder`, `targetType`, `targetMin`, `targetMax`)
 SELECT qu.`id`, ex.`id`, s.position, s.unit, s.low, s.high
@@ -311,7 +314,7 @@ FROM steps s
     JOIN `quests` qu ON qu.`enTitle` = s.quest AND qu.`author` = 'Admin';
 --> statement-breakpoint
 UPDATE `adventures` SET
-    `bossTotalHp` = 1345,
+    `bossTotalHp` = 1260,
     `enDescription` = 'Towards your first pull-up. A sturdy table to begin with, then the bar, and your legs work too.',
     `frDescription` = 'Vers ta première traction. Une table solide pour commencer, puis la barre, et les jambes travaillent aussi.',
     `deDescription` = 'Auf dem Weg zu deinem ersten Klimmzug. Zuerst ein stabiler Tisch, dann die Stange, und deine Beine arbeiten mit.',
@@ -332,3 +335,7 @@ SELECT qu.`id`, ex.`id`, 1, 'reps', 8, 12
 FROM `quests` qu
     JOIN `exercises` ex ON ex.`enName` = 'Push-ups' AND ex.`creator` = 'Admin'
 WHERE qu.`enTitle` = 'The Well Rope' AND qu.`author` = 'Admin';
+--> statement-breakpoint
+UPDATE `quests` SET `rounds` = 3 WHERE `enTitle` = 'The High Branch' AND `author` = 'Admin';
+--> statement-breakpoint
+UPDATE `quests` SET `restSeconds` = 75, `archetype` = 'hypertrophy' WHERE `enTitle` = 'The Barn Beam' AND `author` = 'Admin';

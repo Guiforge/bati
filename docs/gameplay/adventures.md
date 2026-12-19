@@ -130,6 +130,11 @@ about four weeks at three a week. There are three: **The Highest Branch** (pull-
 - **The same band for the main movement everywhere**, or the target would jump between quests.
 - **Never promise a result in weeks.** A hero who meets every target climbs three rungs in a chapter,
   so a beginner ends it hanging from the bar, not doing pull-ups.
+- **No session past 25 minutes**, even for a hero who meets every target at `hard`.
+- **A yoga quest opens on Cat-Cow**: the back moves before a stretch is held. It is the one exception
+  to "the hardest movement first" (`content-invariants`).
+- **A first Dead Hang is 20 s** at `medium`, not the 30 s of the other holds served in a rep slot
+  (`retargetForMovement`, `db/targets.ts`): it carries the whole body.
 
 `__tests__/programmes.test.ts` plays the twelve sessions for three heroes at three levels.
 

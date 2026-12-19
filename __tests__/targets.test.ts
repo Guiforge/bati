@@ -119,19 +119,34 @@ describe("retargetForMovement", () => {
   const squat = { id: 1 };
 
   test("keeps the slot's target when the movement is measured the same way, or never said", () => {
-    expect(retargetForMovement(repSlot, squat, { id: 2, measure: "reps" }, Difficulty.Medium)).toBe(
-      repSlot,
-    );
-    expect(retargetForMovement(repSlot, squat, { id: 2, measure: null }, Difficulty.Medium)).toBe(
-      repSlot,
-    );
+    expect(
+      retargetForMovement(
+        repSlot,
+        squat,
+        { id: 2, measure: "reps", enName: "Superman" },
+        Difficulty.Medium,
+      ),
+    ).toBe(repSlot);
+    expect(
+      retargetForMovement(
+        repSlot,
+        squat,
+        { id: 2, measure: null, enName: "Superman" },
+        Difficulty.Medium,
+      ),
+    ).toBe(repSlot);
   });
 
   // The bug: Squat (22 reps) swapped for Superman, a hold everywhere in the seeds, ran as
   // "22 reps of Superman" — and that row then poisoned records, volume, XP and the ladder.
   test("a hold landing in a rep slot runs in seconds, at the hero's level", () => {
     expect(
-      retargetForMovement(repSlot, squat, { id: 2, measure: "time" }, Difficulty.Medium),
+      retargetForMovement(
+        repSlot,
+        squat,
+        { id: 2, measure: "time", enName: "Superman" },
+        Difficulty.Medium,
+      ),
     ).toEqual({
       type: "time",
       value: 30,
@@ -139,15 +154,32 @@ describe("retargetForMovement", () => {
     // 25 rather than 23: time targets land on the five-second grid the stepper moves in, so a
     // prescription is always a value the hero could have dialled themselves.
     expect(
-      retargetForMovement(repSlot, squat, { id: 2, measure: "time" }, Difficulty.Easy).value,
+      retargetForMovement(
+        repSlot,
+        squat,
+        { id: 2, measure: "time", enName: "Superman" },
+        Difficulty.Easy,
+      ).value,
     ).toBe(25);
+  });
+
+  // Full bodyweight on two hands: 30 s stopped a beginner on that rung of the pull ladder.
+  test("a first Dead Hang is shorter than the other holds", () => {
+    const hang = { id: 2, measure: "time" as const, enName: "Dead Hang" };
+    const at = (level: Difficulty) => retargetForMovement(repSlot, squat, hang, level).value;
+    expect([Difficulty.Easy, Difficulty.Medium, Difficulty.Hard].map(at)).toEqual([15, 20, 25]);
   });
 
   // Issue #163: the movement the slot was written for is not a stand-in, whatever its measure.
   test("the slot's own movement keeps the unit it was written in", () => {
-    expect(retargetForMovement(repSlot, squat, { id: 1, measure: "time" }, Difficulty.Medium)).toBe(
-      repSlot,
-    );
+    expect(
+      retargetForMovement(
+        repSlot,
+        squat,
+        { id: 1, measure: "time", enName: "Superman" },
+        Difficulty.Medium,
+      ),
+    ).toBe(repSlot);
   });
 });
 

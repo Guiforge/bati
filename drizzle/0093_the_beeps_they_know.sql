@@ -1,5 +1,7 @@
 -- A hero who already trains with Bati keeps the beeps they know.
 --
+-- multi-migration-ok: one INSERT OR IGNORE of a preference, independent of the content 0092 seeds.
+--
 -- This release brings three sound packs, and a new install starts on `wood` (constants/soundPacks.ts).
 -- A hero who finished the welcome before it learned the old beeps by ear, so their app starts on
 -- `beeps`: the same notes, with a sound of its own for the end of an effort.

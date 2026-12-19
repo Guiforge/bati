@@ -30,6 +30,9 @@ const EQUIPMENT_QUESTS = new Set([
   "The Crow's Ascent",
   "The Patient Ascent",
   "The Summit Trial",
+  "The High Branch",
+  "The Well Rope",
+  "The Barn Beam",
 ]);
 
 /** Archetypes whose identity IS repeating one pattern: a push day is a push day, core is core. */

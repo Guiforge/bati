@@ -400,7 +400,7 @@ User settings persistence.
 | `ownedEquipment` | JSON array \| `null` | `null` | `null` means never answered, which is not `[]` |
 | `hapticsEnabled` | `boolean` | `true` | Haptic feedback |
 | `soundEnabled` | `boolean` | `true` | The session sounds and the village's |
-| `soundPack` | `"wood" \| "soft" \| "beeps"` | `"wood"` | Which voice the session sounds have (`constants/soundPacks.ts`). Carried by the backup, never merged. Migration 0092 wrote `"beeps"` for every hero already onboarded |
+| `soundPack` | `"wood" \| "soft" \| "beeps"` | `"wood"` | Which voice the session sounds have (`constants/soundPacks.ts`). Carried by the backup, never merged. Migration 0093 wrote `"beeps"` for every hero already onboarded |
 | `villagersEnabled` | `boolean` | `true` | Villager cameos, which carry the first-visit guides |
 | `warmupEnabled` | `boolean` | `true` | Warm-up steps before the first exercise |
 | `guidesSeen` | JSON array | `[]` | Which first-visit guides have been shown |

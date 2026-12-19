@@ -2,7 +2,7 @@
 title: Adventures
 type: system
 status: active
-updated: 2026-10-17
+updated: 2026-12-19
 related: [boss-fights.md, quests.md, session-flow.md, progression.md]
 sources: [db/adventures.ts, db/heroAdventures.ts, db/adventures-narrative.ts, "app/(tabs)/adventures/index.tsx", "app/(tabs)/adventures/[id].tsx"]
 ---
@@ -115,6 +115,26 @@ Campaigns that end with a boss fight:
 - Final step is boss encounter
 - Special loot on completion
 - See [BOSS.md](boss-fights.md) for details
+
+### Programmes (one goal)
+
+A programme is a boss adventure with one training goal, said in its description. The first is
+**The Highest Branch** (migration `0092`, "Towards your first pull-up, chapter I"): twelve sessions,
+about four weeks at three a week.
+
+- **Three quests that come back**, not twelve different ones. The first and the last step are the same
+  quest, so what changed between them is the hero.
+- **One movement per ladder in each quest.** The slot says "Pull-ups" and `currentRungFor` serves each
+  hero their own rung: a table row for a beginner, a pull-up for a hero who owns it. Two slots of one
+  ladder in a quest would serve a beginner the same movement twice a round.
+- **The same band for the main movement everywhere**, or the target would jump between quests.
+- **Never promise a result in weeks.** A hero who meets every target climbs three rungs in a chapter,
+  so a beginner ends it hanging from the bar, not doing pull-ups.
+
+`__tests__/pull-up-programme.test.ts` plays the twelve sessions for three heroes at three levels.
+
+A seeded adventure or quest is never renamed or deleted: hero adventures and shared files find the
+game's quests by title.
 
 ### Event Adventures (Seasonal)
 

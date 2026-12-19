@@ -24884,6 +24884,66 @@
     "how": "cover-crop + left ink fade + cartouche tagline",
     "licence": "same as the source render; see that entry"
   },
+  "assets/images/adventures/highest_branch.webp": {
+    "model": "flux-3-image",
+    "provider": "Black Forest Labs (direct API)",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
+    "signed_original": {
+      "file": "060a7da013a5d286.png",
+      "sha256": "060a7da013a5d286539f405d49a1e1040c7056291c22fd1f46283b9f3425cb83"
+    },
+    "prompt": "A low-angle wide shot looking up at a huge old apple tree at the edge of a village at dusk, one thick straight branch reaching out level high above the ground, the last red apples glowing at its tip in warm light; great roots push up through the cobblestones below and a faint green light runs in the cracks of the bark. The square is deserted, no people. Rendered as a dark-fantasy Franco-Belgian graphic-novel illustration with thick, confident black ink outlines and flat cel-shaded color fills with hard-edged shadows. The palette is anchored in deep obsidian blue (#0B0F19) with electric-blue rim light and high-contrast volumetric lighting; the edges of the frame fall off into darkness like a soft vignette so the art blends into a dark app background. A full-bleed widescreen 4:3 landscape composition that fills the entire frame edge to edge, cinematic and immersive.",
+    "seed": null,
+    "width": 1024,
+    "height": 768,
+    "generated": "2026-12-19",
+    "reencoded": "cwebp -q 85, from highest_branch.jpg"
+  },
+  "assets/images/quests/high_branch.webp": {
+    "model": "flux-3-image",
+    "provider": "Black Forest Labs (direct API)",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
+    "signed_original": {
+      "file": "5a8f8578c83d3d90.png",
+      "sha256": "5a8f8578c83d3d908b62b7da007b632c2d4a362b4491d55075ccb879e95171fe"
+    },
+    "prompt": "A close wide shot of one thick level apple branch crossing the whole frame at dawn, its bark polished smooth where hands have held it, a few ripe red apples hanging just above it, an empty wicker basket on the grass far below. The orchard is deserted, no people. Rendered as a dark-fantasy Franco-Belgian graphic-novel illustration with thick, confident black ink outlines and flat cel-shaded color fills with hard-edged shadows. The palette is anchored in deep obsidian blue (#0B0F19) with electric-blue rim light and high-contrast volumetric lighting; the edges of the frame fall off into darkness like a soft vignette so the art blends into a dark app background. A full-bleed widescreen 4:3 landscape composition that fills the entire frame edge to edge, cinematic and immersive.",
+    "seed": null,
+    "width": 1024,
+    "height": 768,
+    "generated": "2026-12-19",
+    "reencoded": "cwebp -q 85, from high_branch.jpg"
+  },
+  "assets/images/quests/well_rope.webp": {
+    "model": "flux-3-image",
+    "provider": "Black Forest Labs (direct API)",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
+    "signed_original": {
+      "file": "0e06209b115b57a9.png",
+      "sha256": "0e06209b115b57a9fba52f47b09e4f49b098dffce7e4c6b4fe1853037970c9ca"
+    },
+    "prompt": "A wide shot of a round stone village well at first light, a thick wet rope running up over a wooden pulley and down into the dark, a brimming wooden bucket hanging at the rim, one gnarled root wrapped around the base stones. The yard is deserted, no people. Rendered as a dark-fantasy Franco-Belgian graphic-novel illustration with thick, confident black ink outlines and flat cel-shaded color fills with hard-edged shadows. The palette is anchored in deep obsidian blue (#0B0F19) with electric-blue rim light and high-contrast volumetric lighting; the edges of the frame fall off into darkness like a soft vignette so the art blends into a dark app background. A full-bleed widescreen 4:3 landscape composition that fills the entire frame edge to edge, cinematic and immersive.",
+    "seed": null,
+    "width": 1024,
+    "height": 768,
+    "generated": "2026-12-19",
+    "reencoded": "cwebp -q 85, from well_rope.jpg"
+  },
+  "assets/images/quests/barn_beam.webp": {
+    "model": "flux-3-image",
+    "provider": "Black Forest Labs (direct API)",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
+    "signed_original": {
+      "file": "49f1fcab67b9fd7a.png",
+      "sha256": "49f1fcab67b9fd7a8a0c1fd6611a32420b98e7b0d5bc6e426dc98ef85f083a27"
+    },
+    "prompt": "A low-angle wide shot inside an old timber barn at night, one massive level roof beam crossing the frame overhead, lit by a hanging lantern, hay piled below it and moonlight cutting between the planks of the wall. The barn is deserted, no people, no animals. Rendered as a dark-fantasy Franco-Belgian graphic-novel illustration with thick, confident black ink outlines and flat cel-shaded color fills with hard-edged shadows. The palette is anchored in deep obsidian blue (#0B0F19) with electric-blue rim light and high-contrast volumetric lighting; the edges of the frame fall off into darkness like a soft vignette so the art blends into a dark app background. A full-bleed widescreen 4:3 landscape composition that fills the entire frame edge to edge, cinematic and immersive.",
+    "seed": null,
+    "width": 1024,
+    "height": 768,
+    "generated": "2026-12-19",
+    "reencoded": "cwebp -q 85, from barn_beam.jpg"
+  },
   "modules/bati-beeps/android/src/main/res/raw/beep_beeps_done.ogg": {
     "generated_by": "scripts/generate-sounds.py",
     "how": "Plain sine notes with rounded edges, written as a formula in the script: no sample pack, no recording. Encoded as Ogg Vorbis q6.",

@@ -2,13 +2,13 @@ import fs from "node:fs";
 import path from "node:path";
 import { createTestDb } from "./helpers/testDb";
 
-/** `0092`: a hero from before the sound packs keeps the beeps, a new install reads the default. */
-describe("0092: the beeps they know", () => {
+/** `0093`: a hero from before the sound packs keeps the beeps, a new install reads the default. */
+describe("0093: the beeps they know", () => {
   const t = createTestDb();
   afterAll(() => t.close());
 
   const migration = fs.readFileSync(
-    path.join(process.cwd(), "drizzle", "0092_the_beeps_they_know.sql"),
+    path.join(process.cwd(), "drizzle", "0093_the_beeps_they_know.sql"),
     "utf8",
   );
   const set = (key: string, value: string) =>

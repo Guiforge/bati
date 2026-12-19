@@ -2,7 +2,7 @@
 title: Boss Fights
 type: system
 status: active
-updated: 2026-10-21
+updated: 2026-12-19
 related: [adventures.md, session-flow.md, progression.md, ../screens/session.md]
 sources:
   [
@@ -249,6 +249,9 @@ its HP, and a felled one stays felled until a run is finished.
 **Tier** = how many times the boss has fallen, derived from the adventure's finished runs — never
 stored, so it cannot disagree with the village's own count of the same victories. It is on
 `BossFight.tier`.
+
+The Lair counts monsters, not adventures: Rootfather ends both The Ranger's Journey and The Highest
+Branch, and beating him in both raises it once.
 
 In the village a first victory raises the Dragon Lair and every rematch after it raises the
 Champion Arena, never both ([village.md](../screens/village.md) § Deeds).

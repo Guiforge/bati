@@ -20,6 +20,9 @@ const HUD_HEIGHT = 52;
 /** Every tap target in the strip: the 44 dp floor, and the cell the crest sits in. */
 const CELL = 44;
 
+/** Air between the divider and the village's name for its tier, which fills the cell. */
+const DIVIDER_GAP = 8;
+
 /**
  * The whole of Home's chrome: who the hero is, how far to the next level, the village.
  *
@@ -146,12 +149,13 @@ export function HomeHeader({ showLevel }: { showLevel: boolean | null }) {
       {/* The village as a crest and its tier. Reads level only, like the band it replaces:
           getVillageScene() is five queries for a number. */}
       {tier === null ? (
-        <YStack width={CELL} height={CELL} />
+        <YStack width={CELL + DIVIDER_GAP} height={CELL} />
       ) : (
         <YStack
           testID="home-village"
-          width={CELL}
+          width={CELL + DIVIDER_GAP}
           height={CELL}
+          pl={DIVIDER_GAP}
           items="center"
           justify="center"
           borderLeftWidth={1}

@@ -403,7 +403,7 @@
     "editor_moved": "{{name}}，第 {{n}} 位，共 {{total}} 个"
   },
   "adventures": {
-    "kit_title": "缺少器材",
+    "kit_title": "这个冒险用到的器材",
     "kit_body": "这个冒险需要：{{kit}}。你也可以直接开始，在每个任务里更换动作。",
     "kit_confirm": "仍然开始",
     "gallery_title": "冒险",

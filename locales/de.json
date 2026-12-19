@@ -416,7 +416,7 @@
     "editor_moved": "{{name}}, Position {{n}} von {{total}}"
   },
   "adventures": {
-    "kit_title": "Dir fehlt Ausrüstung",
+    "kit_title": "Ausrüstung für dieses Abenteuer",
     "kit_body": "Dieses Abenteuer braucht: {{kit}}. Du kannst trotzdem anfangen und die Übung in jeder Quest tauschen.",
     "kit_confirm": "Trotzdem anfangen",
     "editor_saved": "Abenteuer gespeichert",

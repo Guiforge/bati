@@ -52,14 +52,14 @@ VALUES
 WITH slots(quest, movement, position, unit, low, high) AS (VALUES
     ('The High Branch', 'Pull-ups', 0, 'reps', 4, 6),
     ('The High Branch', 'Push-ups', 1, 'reps', 8, 12),
-    ('The High Branch', 'Superman W', 2, 'reps', 10, 12),
+    ('The High Branch', 'Superman', 2, 'time', 20, 30),
     ('The Well Rope', 'Pull-ups', 0, 'reps', 4, 6),
     ('The Well Rope', 'Squat', 1, 'reps', 12, 15),
     ('The Well Rope', 'Glute Bridge', 2, 'reps', 15, 20),
     ('The Barn Beam', 'Pull-ups', 0, 'reps', 4, 6),
     ('The Barn Beam', 'Hollow Body Hold', 1, 'time', 20, 30),
     ('The Barn Beam', 'Lunge', 2, 'reps', 10, 12),
-    ('The Barn Beam', 'Superman', 3, 'time', 20, 30)
+    ('The Barn Beam', 'Superman W', 3, 'reps', 10, 12)
 )
 INSERT INTO `quest_exercises` (`questId`, `exerciseId`, `sortOrder`, `targetType`, `targetMin`, `targetMax`)
 SELECT qu.`id`, ex.`id`, s.position, s.unit, s.low, s.high

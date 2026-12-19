@@ -480,9 +480,13 @@ export default function AdventureDetailsScreen() {
 
   const effectiveSteps = details?.steps ?? [];
   const weeksLabel = adventureWeeksLabel(effectiveSteps.length, pace, t);
-  const kit = kitOf(
-    effectiveSteps.flatMap((s) => s.quest.exercises.map((qex) => qex.exerciseId)),
-    state.exercisesById,
+  const kit = useMemo(
+    () =>
+      kitOf(
+        (details?.steps ?? []).flatMap((s) => s.quest.exercises.map((qex) => qex.exerciseId)),
+        state.exercisesById,
+      ),
+    [details, state.exercisesById],
   );
   const missingKit = kit.filter((code) => !canDo(code, state.owned));
   const activeStep = run?.activeStep ?? null;

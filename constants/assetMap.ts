@@ -274,6 +274,9 @@ export const ADVENTURE_ASSETS = {
   squire_path: require("@/assets/images/adventures/squire_path.webp"),
   // The pull-up programme (0092)
   highest_branch: require("@/assets/images/adventures/highest_branch.webp"),
+  // The upper-body and yoga programmes (0094)
+  last_nail: require("@/assets/images/adventures/last_nail.webp"),
+  evening_lanterns: require("@/assets/images/adventures/evening_lanterns.webp"),
 } as const;
 
 export type AdventureAssetKey = keyof typeof ADVENTURE_ASSETS;

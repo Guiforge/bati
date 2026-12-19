@@ -126,7 +126,7 @@ The four tier-4 buildings answer to deeds, and **no finished campaign feeds two 
 | Building | Counts | Floors |
 |---|---|---|
 | Dragon Lair | bosses beaten at least once (`getBossBanners`) | 1, 2, 3, 4, 6 |
-| Champion Arena | rematches: boss campaigns finished again after the first victory | 1, 3, 6, 10, 15 |
+| Champion Arena | rematches: victories over a monster already beaten, in the same adventure or another that ends on it | 1, 3, 6, 10, 15 |
 | Hall of Heroes | finished campaigns that are not a boss (routes), replays included | 1, 2, 4, 7, 10 |
 | High Road | leagues covered outside | 1, 15, 40, 90, 200, 500, 1 000, 2 000, 3 500, 5 500 |
 

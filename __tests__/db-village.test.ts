@@ -11,24 +11,9 @@ const RECUT_AT = new Date("2026-06-01T00:00:00Z");
 describe("db/village", () => {
   const t = createTestDb();
 
-  test("migration 0060 marks when this install started counting deeds the new way", () => {
-    // Read before any beforeEach replaces it: a fresh database carries the marker on its own.
-    const fresh = createTestDb();
-    const row = fresh.sqlite
-      .prepare("SELECT value FROM user_preferences WHERE key = 'deedsRecutAt'")
-      .get() as { value: string } | undefined;
-    fresh.close();
-    assert(row);
-    expect(Math.abs(Number(row.value) * 1000 - Date.now())).toBeLessThan(60_000);
-  });
-
   beforeAll(() => {
     jest.resetModules();
     jest.doMock("../db/client", () => clientMock(t));
-  });
-
-  afterAll(() => {
-    t.close();
   });
 
   beforeEach(() => {
@@ -42,6 +27,21 @@ describe("db/village", () => {
     t.sqlite
       .prepare("INSERT INTO user_preferences (key, value) VALUES ('deedsRecutAt', ?)")
       .run(String(Math.floor(RECUT_AT.getTime() / 1000)));
+  });
+
+  afterAll(() => {
+    t.close();
+  });
+
+  test("migration 0060 marks when this install started counting deeds the new way", () => {
+    // A fresh database carries the marker on its own.
+    const fresh = createTestDb();
+    const row = fresh.sqlite
+      .prepare("SELECT value FROM user_preferences WHERE key = 'deedsRecutAt'")
+      .get() as { value: string } | undefined;
+    fresh.close();
+    assert(row);
+    expect(Math.abs(Number(row.value) * 1000 - Date.now())).toBeLessThan(60_000);
   });
 
   function village() {
@@ -191,17 +191,21 @@ describe("db/village", () => {
   /** Before it, so the old count sees the run too. */
   const preRecut = (day: number) => new Date(Date.UTC(2026, 0, day));
 
-  test("a monster beaten in two adventures raises the lair once", async () => {
+  test("a monster beaten in two adventures raises the lair once, then counts as a rematch", async () => {
     const { getVillageBuildings } = village();
     const sharing = t.sqlite
       .prepare("SELECT id FROM adventures WHERE bossImagePath LIKE '%forest_titan%'")
       .all() as { id: number }[];
     expect(sharing).toHaveLength(2);
 
-    for (const { id } of sharing) defeatBoss(id, postRecut(2));
+    for (const { id } of sharing) {
+      finishRun(id, postRecut(2));
+      defeatBoss(id, postRecut(2));
+    }
 
-    const lair = (await getVillageBuildings()).find((b) => b.code === "dragon_lair");
-    expect(lair?.level).toBe(1);
+    const buildings = await getVillageBuildings();
+    expect(buildings.find((b) => b.code === "dragon_lair")?.level).toBe(1);
+    expect(buildings.find((b) => b.code === "champion_arena")?.metricValue).toBe(1);
   });
 
   test("one finished campaign feeds one deed building", async () => {

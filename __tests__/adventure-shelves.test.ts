@@ -1,4 +1,4 @@
-import { PROGRAMMES, SOON } from "@/constants/adventureShelves";
+import { ADVENTURE_GOALS, PROGRAMMES, SOON } from "@/constants/adventureShelves";
 import { createTestDb } from "./helpers/testDb";
 
 test("every programme is a seeded adventure of twelve steps", () => {
@@ -11,6 +11,16 @@ test("every programme is a seeded adventure of twelve steps", () => {
   t.close();
 
   expect(counts).toEqual(Object.keys(PROGRAMMES).map((title) => [title, { n: 12 }]));
+});
+
+test("every adventure of the game says what it is for", () => {
+  const t = createTestDb();
+  const titles = t.sqlite
+    .prepare("SELECT enTitle FROM adventures WHERE author = 'Admin' AND isActive = 1")
+    .all() as { enTitle: string }[];
+  t.close();
+
+  expect(titles.map((a) => a.enTitle).sort()).toEqual(Object.keys(ADVENTURE_GOALS).sort());
 });
 
 test("nothing announced as coming is already there", () => {

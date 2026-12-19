@@ -77,8 +77,6 @@ since 2.9.0: the Journal and the village carry it.
 - **The goal chip, or a long press**, opens `OutingGoalSheet` and saves the pick through
   `withOutingGoal`: the same writer the quest screen's card uses, so the two doors cannot disagree
   about what a goal is.
-- **Choose an adventure** opens the Adventures tab. Shown after the first session while no adventure is
-  under way: the stage offers tonight's quest first, so Home never proposed one.
 - **Replay** starts the last workout (`getRecentSessionHistory`) through the same `useStartQuest`
   as the stage. A quest that reads the position is never offered there.
 

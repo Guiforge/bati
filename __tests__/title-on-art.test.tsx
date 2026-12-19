@@ -133,6 +133,20 @@ describe("quest cards", () => {
 });
 
 describe("adventure cards", () => {
+  test("an adventure of the game wears its goal on the art, its name once below", async () => {
+    mockAdventures.mockResolvedValue([
+      {
+        ...adventure(1, "The Highest Branch", "assets/images/adventures/unknown.webp"),
+        author: "Admin",
+      },
+    ]);
+    await mount(<AdventuresGallery />);
+
+    const box = await screen.findByTestId("adventure-card-title");
+    expect(within(box).getByText("Work towards your first pull-up")).toBeTruthy();
+    expect(screen.getAllByText("The Highest Branch")).toHaveLength(1);
+  });
+
   test("with a cover, the title is a récitatif on the art and not in the body", async () => {
     mockAdventures.mockResolvedValue([
       adventure(1, "The Highest Branch", "assets/images/adventures/unknown.webp"),

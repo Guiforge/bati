@@ -23,6 +23,11 @@ The Adventures gallery is where you browse and choose a campaign to follow over 
   hero's own, then **Past adventures** as rows, with their stars and their rematch. Nothing is folded or
   hidden: an adventure of the game that is not listed as a programme is a short one. The programmes and the
   goals to come are in `constants/adventureShelves.ts`; a goal leaves that line when its programme ships.
+- **The goal leads, the story follows**: every adventure of the game names what it is for
+  ("Vise ta première traction") on the art, with the story's name under it. The lines and the filter
+  each one answers are `ADVENTURE_GOALS`. A line says what the hero works towards, never a result.
+- **Filter by goal** (strength, full body, cardio, mobility), one at a time. What is under way always
+  stays; a hero's own adventures show only under "All", since the app cannot tell their goal.
 - **Kit**: the card's last line ends with the equipment the steps ask for, nothing when the body is enough.
 - **Recognize the type**:
   - standard adventure (route)

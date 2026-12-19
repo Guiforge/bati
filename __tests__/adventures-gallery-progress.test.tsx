@@ -1,4 +1,4 @@
-import { render, screen, within } from "@testing-library/react-native";
+import { render, screen, userEvent, within } from "@testing-library/react-native";
 import { TamaguiProvider } from "tamagui";
 
 import AdventuresGallery from "@/app/(tabs)/adventures/index";
@@ -39,14 +39,19 @@ jest.mock("@legendapp/list/react-native", () => ({
   LegendList: ({
     data,
     renderItem,
+    ListHeaderComponent,
   }: {
     data: unknown[];
     renderItem: (a: { item: unknown; index: number }) => React.ReactNode;
+    ListHeaderComponent: React.ReactNode;
   }) => {
     const { Fragment, createElement } = require("react");
-    return data.map((item, index) =>
-      createElement(Fragment, { key: index }, renderItem({ item, index })),
-    );
+    return [
+      createElement(Fragment, { key: "header" }, ListHeaderComponent),
+      ...data.map((item, index) =>
+        createElement(Fragment, { key: index }, renderItem({ item, index })),
+      ),
+    ];
   },
 }));
 
@@ -111,6 +116,7 @@ const adventure = (id: number, title: string) => ({
   frTitle: title,
   enDescription: "d",
   frDescription: "d",
+  author: "Admin",
   imagePath: null,
   kind: "route",
   stepsCount: 3,
@@ -180,10 +186,10 @@ describe("the sections", () => {
     screen.getAllByTestId(/^adventures-(adventure-(card|line)|[a-z]+-header|soon)$/).map((node) => {
       const id = node.props.testID as string;
       if (id === "adventures-adventure-card") {
-        return `#${within(node).getAllByText(/^d\d$/)[0]?.props.children}`;
+        return `#${within(node).getAllByText(/^(The .*)$/)[0]?.props.children}`;
       }
       if (id === "adventures-adventure-line") {
-        return `-${(node.props.accessibilityLabel as string).split(",")[0]}`;
+        return `-${(node.props.accessibilityLabel as string).split(", ")[1]}`;
       }
       return id.replace("adventures-", "");
     });
@@ -207,15 +213,31 @@ describe("the sections", () => {
 
     expect(shown()).toEqual([
       "programmes-header",
-      "#d3",
+      "#The Highest Branch",
       "soon",
       "short-header",
       "-The Squire's Path",
       "-The Golem",
       "yours-header",
-      "#d4",
+      "#The Mine",
     ]);
     expect(screen.getByText("Coming soon: cardio and calisthenics")).toBeTruthy();
+  });
+
+  test("a goal keeps its adventures and what is under way, and All brings the rest back", async () => {
+    mockAdventures.mockResolvedValue(gallery);
+    mockProgress.mockResolvedValue([{ adventureId: 1, completedCount: 1, currentIndex: 1 }]);
+    await mount();
+    await screen.findByText("Work towards your first pull-up");
+
+    await userEvent.press(screen.getByTestId("adventures-filter-strength"));
+    expect(shown()).toEqual(["#The Squire's Path", "programmes-header", "#The Highest Branch"]);
+
+    await userEvent.press(screen.getByTestId("adventures-filter-full_body"));
+    expect(shown()).toEqual(["#The Squire's Path", "short-header", "-The Golem"]);
+
+    await userEvent.press(screen.getByTestId("adventures-filter-all"));
+    expect(shown()).toContain("#The Mine");
   });
 
   test("under way leads once, and a finished one moves to the past", async () => {
@@ -229,12 +251,12 @@ describe("the sections", () => {
     await screen.findByText("The Golem");
 
     expect(shown()).toEqual([
-      "#d2",
+      "#The Golem",
       "programmes-header",
-      "#d3",
+      "#The Highest Branch",
       "soon",
       "yours-header",
-      "#d4",
+      "#The Mine",
       "past-header",
       "-The Squire's Path",
     ]);

@@ -110,11 +110,6 @@ jest.mock("@/db/outingHabit", () => ({
 }));
 
 const mockRecentSessions = jest.fn();
-const mockActiveRun = jest.fn();
-
-jest.mock("@/db/adventures", () => ({
-  getAnyActiveAdventureRun: () => mockActiveRun(),
-}));
 
 jest.mock("@/db/completed", () => ({
   getRecentSessionHistory: () => mockRecentSessions(),
@@ -363,27 +358,6 @@ it("writes the goal on the tile, and changes it from the tile without leaving", 
   );
   // Setting the goal is not leaving: the chip sits inside a tile that starts a GPS.
   expect(mockStartSession).not.toHaveBeenCalled();
-});
-
-it("offers an adventure past day one, and only while none is under way", async () => {
-  mockRecentSessions.mockResolvedValue([{ questId: null }]);
-  mockActiveRun.mockResolvedValue(null);
-  const first = await renderRow();
-  await userEvent.press(await screen.findByTestId("home-choose-adventure"));
-  expect(mockPush).toHaveBeenCalledWith("/(tabs)/adventures");
-  await first.unmount();
-
-  mockActiveRun.mockResolvedValue({ adventureId: 1 });
-  const running = await renderRow();
-  await screen.findAllByTestId(/^home-outing-\d+$/);
-  expect(screen.queryByTestId("home-choose-adventure")).toBeNull();
-  await running.unmount();
-
-  mockActiveRun.mockResolvedValue(null);
-  mockRecentSessions.mockResolvedValue([]);
-  await renderRow();
-  await screen.findAllByTestId(/^home-outing-\d+$/);
-  expect(screen.queryByTestId("home-choose-adventure")).toBeNull();
 });
 
 it("replays the last workout in one tap, at the level it was saved at", async () => {

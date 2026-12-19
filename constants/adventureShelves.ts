@@ -1,3 +1,5 @@
+import { ADMIN_CREATOR } from "@/db/schema";
+
 /**
  * The game's programmes: an adventure built for one training goal, twelve sessions long.
  *
@@ -11,6 +13,37 @@ export const PROGRAMMES: Readonly<Record<string, string>> = {
   "The Last Nail": "upper_body",
   "The Evening Lanterns": "yoga",
 };
+
+/** What a hero may train for, in the order the gallery's filter shows. Keys of `adventures.filter_*`. */
+export const GOAL_FILTERS = ["strength", "full_body", "cardio", "mobility"] as const;
+export type GoalFilter = (typeof GOAL_FILTERS)[number];
+
+/**
+ * What each adventure of the game is for: its line (`adventures.goal_*`) and the filter it answers.
+ * The goal leads on the card and the story's name comes second. A line says what the hero works
+ * towards, never a result they will have.
+ */
+export const ADVENTURE_GOALS = {
+  "The Highest Branch": { goal: "pull_up", filter: "strength" },
+  "The Last Nail": { goal: "push_up", filter: "strength" },
+  "The Evening Lanterns": { goal: "mobility", filter: "mobility" },
+  "The Squire's Path": { goal: "start", filter: "full_body" },
+  "The Lumber Route": { goal: "full_body", filter: "full_body" },
+  "The Monk's Enlightenment": { goal: "calm", filter: "mobility" },
+  "The Scout's Trial": { goal: "breath", filter: "cardio" },
+  "The Golem": { goal: "quick_test", filter: "full_body" },
+  "The Ranger's Journey": { goal: "endurance", filter: "cardio" },
+  "The Guardian's Oath": { goal: "core_back", filter: "strength" },
+  "The Iron Lord's Conquest": { goal: "hard_strength", filter: "strength" },
+} as const satisfies Record<string, { goal: string; filter: GoalFilter }>;
+
+/** Null for an adventure the hero wrote: it has no goal the app could name. */
+export function goalOf(adventure: { author: string | null; enTitle: string }) {
+  if (adventure.author !== ADMIN_CREATOR) return null;
+  const goals: Partial<Record<string, (typeof ADVENTURE_GOALS)[keyof typeof ADVENTURE_GOALS]>> =
+    ADVENTURE_GOALS;
+  return goals[adventure.enTitle] ?? null;
+}
 
 /**
  * The goals announced as coming, by their `adventures.soon_*` key. Only what the next versions are

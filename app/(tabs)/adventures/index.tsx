@@ -23,7 +23,13 @@ import { Skeleton, SkeletonCard } from "@/components/common/Skeleton";
 import { Text } from "@/components/common/Text";
 import { ForgeButton } from "@/components/forge/ForgeButton";
 import { ChevronRight, Sparkles, Zap } from "@/components/icons";
-import { PROGRAMMES, SOON } from "@/constants/adventureShelves";
+import {
+  GOAL_FILTERS,
+  type GoalFilter,
+  goalOf,
+  PROGRAMMES,
+  SOON,
+} from "@/constants/adventureShelves";
 import { type ArtSource, getAdventureAsset } from "@/constants/assetMap";
 import {
   type ActiveRunProgress,
@@ -81,6 +87,8 @@ type AdventureRow = {
   programme: boolean;
   cover: ArtSource | null;
   title: string;
+  /** "Vise ta première traction": what it is for. Null on one the hero wrote. */
+  goalLabel: string | null;
   description: string;
   kindLabel: string;
   /** "Force · Bras · Dos" — what the campaign trains, so the poster answers it before the tap. */
@@ -114,12 +122,14 @@ function buildAdventureRow(
   // Same numbers as the quest detail and the quest gallery, off the same saved config, served
   // rung and records — priced off the cover quest, the one step the poster's XP chip advertises.
   const { seconds, xp } = preview;
+  const goal = goalOf(a);
 
   return {
     adventure: a,
     programme: a.author !== USER_QUEST_AUTHOR && a.enTitle in PROGRAMMES,
     cover: resolveCoverImage(a.imagePath),
     title: localizedTitle(a, language) || localizedTitle(q, language),
+    goalLabel: goal && t(`adventures.goal_${goal.goal}`),
     description:
       localizedText(a, "description", language) || localizedText(q, "description", language),
     kindLabel:
@@ -128,7 +138,7 @@ function buildAdventureRow(
         : a.kind === "event"
           ? t("adventures.kind_event")
           : t("adventures.kind_route"),
-    focusLabel: focusLabel(a.focus, language, t),
+    focusLabel: focusLabel(a.focus, language, t, goal),
     weeksLabel: adventureWeeksLabel(a.stepsCount, pace, t),
     stepsLabel: t("adventures.steps", {
       count: a.stepsCount,
@@ -210,6 +220,18 @@ function KindTags({ row }: { row: AdventureRow }) {
   );
 }
 
+/** The goal on the art, the loudest words of the poster. Astride its edge, the hero's feet show. */
+function PosterTitle({ row, astride }: { row: AdventureRow; astride: boolean }) {
+  if (!row.cover) return null;
+  return (
+    <YStack position="absolute" b={astride ? -TITLE_OVERHANG : "3"} l="3" r="3" z={1}>
+      <Recitatif numberOfLines={2} testID="adventure-card-title">
+        {row.goalLabel ?? row.title}
+      </Recitatif>
+    </YStack>
+  );
+}
+
 /**
  * A campaign poster: taller banner than a quest ticket, what it is for in plain words, then what it
  * asks. The step track shows up with the run: empty, it was the same twelve dashes on every card.
@@ -233,6 +255,8 @@ function AdventureCard({
       })
     : null;
   const metaLabel = posterMeta(row, stepProgressLabel);
+  // The step track needs the art's bottom edge.
+  const astride = Boolean(row.cover) && progress === null;
 
   return (
     <YStack px="5">
@@ -242,13 +266,14 @@ function AdventureCard({
         overflow="hidden"
         onPress={() => onPressAdventure(item.id)}
       >
-        <YStack height={180}>
+        <YStack height={220}>
           {row.cover ? (
             <Image
               source={row.cover}
               recyclingKey={String(item.id)}
               style={COVER_IMAGE_STYLE}
               contentFit="cover"
+              contentPosition={POSTER_POSITION}
               accessible={false}
             />
           ) : (
@@ -259,14 +284,7 @@ function AdventureCard({
           {/* Not on a programme: each ends on a monster of the top rank, so the tag told none of
               them apart, and four red bolts over a yoga programme read as its difficulty. */}
           {row.programme ? null : <KindTags row={row} />}
-          {/* The title on the art, like Home and the session: a poster names itself. */}
-          {row.cover ? (
-            <YStack position="absolute" b="3" l="3" r="3">
-              <Recitatif numberOfLines={2} testID="adventure-card-title">
-                {row.title}
-              </Recitatif>
-            </YStack>
-          ) : null}
+          <PosterTitle row={row} astride={astride} />
           {row.starsLabel ? (
             <XStack
               position="absolute"
@@ -295,17 +313,17 @@ function AdventureCard({
           />
         ) : null}
 
-        <YStack gap="2" p="4">
-          {/* Without a cover there is no art to carry it: the title stays in the body. */}
+        <YStack gap="2" p="4" pt={astride ? TITLE_OVERHANG + 12 : "4"}>
+          {/* Without a cover there is no art to carry it: the lead stays in the body. */}
           {row.cover ? null : (
             <Text
               fontFamily="heading"
               fontWeight="700"
               fontSize={18}
               color="text"
-              numberOfLines={1}
+              numberOfLines={2}
             >
-              {row.title}
+              {row.goalLabel ?? row.title}
             </Text>
           )}
 
@@ -315,10 +333,16 @@ function AdventureCard({
             </Text>
           ) : null}
 
-          {/* Whole on a programme: the gear and the length of a session are in its last words. */}
-          <Paragraph color="text" size="3" numberOfLines={row.programme ? undefined : 2}>
-            {row.description}
-          </Paragraph>
+          {/* The story's name in place of the pitch, which waits on the adventure's page. */}
+          {row.goalLabel ? (
+            <Text fontWeight="700" fontSize={15} color="text">
+              {row.title}
+            </Text>
+          ) : (
+            <Paragraph color="text" size="3" numberOfLines={2}>
+              {row.description}
+            </Paragraph>
+          )}
 
           {row.focusLabel ? (
             <Text fontSize={12} color="textSecondary">
@@ -353,6 +377,8 @@ function AdventureLine({
 }) {
   const { t } = useTranslation();
   const meta = [row.stepsLabel, row.kitLabel].filter(Boolean).join(" · ");
+  // The goal leads and the story's name follows. One the hero wrote has a name only.
+  const [lead, second] = row.goalLabel ? [row.goalLabel, row.title] : [row.title, row.focusLabel];
   return (
     <XStack
       testID="adventures-adventure-line"
@@ -368,8 +394,8 @@ function AdventureLine({
       opacity="press:0.92"
       accessibilityRole="button"
       accessibilityLabel={[
-        row.title,
-        row.focusLabel,
+        lead,
+        second,
         meta,
         row.finishedCount > 0
           ? t("adventures.completed_times", { count: row.finishedCount })
@@ -402,11 +428,11 @@ function AdventureLine({
       </YStack>
       <YStack flex={1} gap="1">
         <Text fontWeight="700" fontSize={15} color="text" numberOfLines={2}>
-          {row.title}
+          {lead}
         </Text>
-        {row.focusLabel ? (
+        {second ? (
           <Text fontSize={12} color="textSecondary" numberOfLines={1}>
-            {row.focusLabel}
+            {second}
           </Text>
         ) : null}
         <Text fontSize={12} color="textSecondary" numberOfLines={1}>
@@ -459,7 +485,38 @@ function SectionHeader({ row }: { row: HeaderRow }) {
   );
 }
 
+/** One goal at a time: a hero picks an adventure for one. "All" is the way back. */
+function GoalFilters({
+  picked,
+  onPick,
+}: {
+  picked: GoalFilter | null;
+  onPick: (goal: GoalFilter | null) => void;
+}) {
+  const { t } = useTranslation();
+  return (
+    // Wrapped, not scrolled: the last goal sat off the screen, where nobody looks for it.
+    <XStack flexWrap="wrap" gap="2" px="5" py="1">
+      {([null, ...GOAL_FILTERS] as const).map((goal) => (
+        <Chip
+          key={goal ?? "all"}
+          testID={`adventures-filter-${goal ?? "all"}`}
+          label={t(`adventures.filter_${goal ?? "all"}`)}
+          tone={picked === goal ? "primary" : "default"}
+          selected={picked === goal}
+          onPress={() => onPick(goal)}
+        />
+      ))}
+    </XStack>
+  );
+}
+
 // Hoisted so the list doesn't get a fresh function identity on every parent render.
+/** How far a poster's title hangs under its art. */
+const TITLE_OVERHANG = 20;
+/** The programmes' heroes stand in the upper two thirds of their picture, above the ground. */
+const POSTER_POSITION = { top: "30%", left: "50%" } as const;
+
 const ListGap = () => <YStack height={12} />;
 
 function StatusMessage({
@@ -551,6 +608,7 @@ export default function AdventuresGallery() {
   });
   // Every run under way, newest first: each poster reads its own.
   const [runProgress, setRunProgress] = useState<ActiveRunProgress[]>([]);
+  const [goalFilter, setGoalFilter] = useState<GoalFilter | null>(null);
   const [finishedCounts, setFinishedCounts] = useState<Map<number, number>>(new Map());
   const [runningIds, setRunningIds] = useState<ReadonlySet<number>>(new Set());
 
@@ -644,33 +702,38 @@ export default function AdventuresGallery() {
     // Writing one is the header's "Create" (the Forge), so the posters lead.
     // The game's: under way on top, then the programmes left to do, then the short adventures, and
     // the finished ones last, in sight with their stars and their rematch.
-    const waiting = game.filter((a) => !runningIds.has(a.id));
+    // A filter never hides what is under way.
+    const waiting = game.filter(
+      (a) => !runningIds.has(a.id) && (goalFilter === null || goalOf(a)?.filter === goalFilter),
+    );
     const isPast = (a: Adventure) => (finishedCounts.get(a.id) ?? 0) > 0;
     const rows: GalleryItem[] = order(game.filter((a) => runningIds.has(a.id))).map(build);
     const line = (a: Adventure) => ({ line: build(a) });
     const left = waiting.filter((a) => !isPast(a));
     const short = left.filter((a) => !(a.enTitle in PROGRAMMES));
     const past = waiting.filter(isPast);
-    rows.push(
-      {
+    const programmes = left.filter((a) => a.enTitle in PROGRAMMES);
+    if (programmes.length > 0 || goalFilter === null) {
+      rows.push({
         header: "programmes",
         title: t("adventures.programmes_section"),
         hint: t("adventures.programmes_hint"),
-      },
+      });
+    }
+    rows.push(
       // Nothing to buy first: the one that needs a bar was the first a new hero met.
-      ...left
-        .filter((a) => a.enTitle in PROGRAMMES)
-        .sort((a, b) => Number(a.kit.length > 0) - Number(b.kit.length > 0))
-        .map(build),
-      {
+      ...programmes.sort((a, b) => Number(a.kit.length > 0) - Number(b.kit.length > 0)).map(build),
+    );
+    if (goalFilter === null) {
+      rows.push({
         soon: t("adventures.soon", {
           goals: formatList(
             SOON.map((goal) => t(`adventures.soon_${goal}`)),
             language,
           ),
         }),
-      },
-    );
+      });
+    }
     if (short.length > 0) {
       rows.push(
         {
@@ -681,17 +744,29 @@ export default function AdventuresGallery() {
         ...short.map(line),
       );
     }
-    if (own.length > 0) {
+    // The app cannot say what a hero's own adventure is for, so it only shows unfiltered.
+    const ownShown = goalFilter === null ? own : own.filter((a) => runningIds.has(a.id));
+    if (ownShown.length > 0) {
       rows.push(
         { header: "yours", title: t("adventures.yours_section") },
-        ...order(own).map(build),
+        ...order(ownShown).map(build),
       );
     }
     if (past.length > 0) {
       rows.push({ header: "past", title: t("adventures.past_section") }, ...past.map(line));
     }
     return rows;
-  }, [adventures, finishedCounts, runningIds, language, t, previews, runProgress, pace]);
+  }, [
+    adventures,
+    finishedCounts,
+    runningIds,
+    language,
+    t,
+    previews,
+    runProgress,
+    pace,
+    goalFilter,
+  ]);
 
   const title = t("adventures.gallery_title");
 
@@ -738,6 +813,9 @@ export default function AdventuresGallery() {
           </XStack>
           <ForgeButton section="adventures" />
         </XStack>
+        <Text color="textSecondary" fontSize={13}>
+          {t("adventures.gallery_subtitle")}
+        </Text>
       </YStack>
 
       <StatusMessage
@@ -755,7 +833,12 @@ export default function AdventuresGallery() {
         <LegendList
           data={rows}
           // In the list, so it scrolls away: pinned, it held half of a 360x640 screen at 130 %.
-          ListHeaderComponent={<VillagerLine owner="adventures" />}
+          ListHeaderComponent={
+            <>
+              <VillagerLine owner="adventures" />
+              <GoalFilters picked={goalFilter} onPick={setGoalFilter} />
+            </>
+          }
           renderItem={renderItem}
           keyExtractor={adventureKey}
           getItemType={itemType}

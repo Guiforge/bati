@@ -99,15 +99,57 @@
     "provider": "Black Forest Labs (direct API)",
     "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
     "signed_original": {
-      "file": "cd219e1f3997d0bd.png",
-      "sha256": "cd219e1f3997d0bde1196337f557a62db44978e9036d55ceda2fb5e497284c57"
+      "file": "a774504bebbc42de.png",
+      "sha256": "a774504bebbc42de90ec5524f25b0dbb5034228c371300267d29dbbcecb78851"
     },
-    "prompt": "A wide shot of a quiet village lane at nightfall, a line of warm paper and iron lanterns hung from the timber porches on both sides and leading the eye to the far end, where one long dark coiling shadow lies across the cobblestones. The lane is deserted, no people, no animals. Rendered as a dark-fantasy Franco-Belgian graphic-novel illustration with thick, confident black ink outlines and flat cel-shaded color fills with hard-edged shadows. The palette is anchored in deep obsidian blue (#0B0F19) with electric-blue rim light and high-contrast volumetric lighting; the edges of the frame fall off into darkness like a soft vignette so the art blends into a dark app background. A full-bleed widescreen 4:3 landscape composition that fills the entire frame edge to edge, cinematic and immersive.",
+    "prompt": "Edit this picture. Their clothes become a village adventurer's: a sleeveless oatmeal linen tunic with a brown leather belt, dark grey-blue trousers rolled at the calf, and bare feet. Keep the body position, hands, face, proportions, place, light and inked flat-colour comic style exactly as they are. The hero is a little smaller, so the feet end well above the bottom quarter. The long dark coiling shadow of a serpent lies on the cobblestones far behind them. The whole picture is framed a little wider and higher, so that the bottom quarter is empty dark cobblestones and nothing of the hero is in it.",
     "seed": null,
     "width": 1024,
     "height": 768,
-    "generated": "2026-12-19",
-    "reencoded": "cwebp -q 85, from evening_lanterns.jpg"
+    "generated": "2026-12-20",
+    "extra": {
+      "aspect_ratio": "4:3"
+    },
+    "references": [
+      {
+        "path": "evening_lanterns-k1.png",
+        "sha256": "3689c0d9cb4b41e8f9f593002045925affb5dd3fb2fcbf40513986e1c278d13b",
+        "entry": {
+          "model": "flux-3-image-klein",
+          "provider": "Black Forest Labs (direct API)",
+          "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
+          "signed_original": {
+            "file": "4a298781b3ca6280.png",
+            "sha256": "4a298781b3ca6280529e6109fd16e9b56a7685dd9d2938356cc3a8462665c475"
+          },
+          "prompt": "In the middle of the village lane at nightfall, between the warm lanterns, a hero holds the yoga warrior two pose: front knee bent, back leg straight, both arms stretched out level to the sides, calm face looking over the front hand. The long dark coiling shadow lies on the cobblestones far behind. The hero is in the centre, large. The first image is the scene: keep its place, night light, colours, thick black ink outlines and flat cel-shaded Franco-Belgian comic style. The second image shows only the body position to copy exactly; ignore its clothes and background. The hero is drawn in the same inked comic style as the scene, dressed as a village adventurer in a sleeveless linen tunic, leather belt and dark trousers, lit by the warm light of the scene with a cool blue rim light, so they stand out clearly from the dark background. The whole body is visible, large, anatomically correct with two arms and two legs, and sits in the upper two thirds of the picture; the bottom quarter is only dark ground. One person only. No text, no numbers, no panels, no frame.",
+          "seed": 2737921973,
+          "width": 1024,
+          "height": 768,
+          "generated": "2026-12-20",
+          "references": [
+            {
+              "path": "evening_lanterns.webp as first shipped (the entry below)",
+              "sha256": "01ecd22d30434611c7f40e7fab4e97a1c02dfbec2fbcdad326ccfd658d11b280",
+              "entry": {
+                "model": "flux-3-image",
+                "signed_original": {
+                  "file": "cd219e1f3997d0bd.png",
+                  "sha256": "cd219e1f3997d0bde1196337f557a62db44978e9036d55ceda2fb5e497284c57"
+                },
+                "prompt": "A wide shot of a quiet village lane at nightfall, a line of warm paper and iron lanterns hung from the timber porches on both sides and leading the eye to the far end, where one long dark coiling shadow lies across the cobblestones. The lane is deserted, no people, no animals. Rendered as a dark-fantasy Franco-Belgian graphic-novel illustration with thick, confident black ink outlines and flat cel-shaded color fills with hard-edged shadows. The palette is anchored in deep obsidian blue (#0B0F19) with electric-blue rim light and high-contrast volumetric lighting; the edges of the frame fall off into darkness like a soft vignette so the art blends into a dark app background. A full-bleed widescreen 4:3 landscape composition that fills the entire frame edge to edge, cinematic and immersive.",
+                "generated": "2026-12-19"
+              }
+            },
+            {
+              "path": "a panel of an exercise picture of this repo, for the pose",
+              "sha256": "dde3f26b33d93faaa7f03ce4079b2ecedcb7ffcd452600b01d3367cb374a1750"
+            }
+          ]
+        }
+      }
+    ],
+    "reencoded": "cwebp -q 85, from evening_lanterns-g1.png"
   },
   "assets/images/adventures/guardian_oath.webp": {
     "model": "flux-2-pro-preview",
@@ -125,15 +167,57 @@
     "provider": "Black Forest Labs (direct API)",
     "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
     "signed_original": {
-      "file": "060a7da013a5d286.png",
-      "sha256": "060a7da013a5d286539f405d49a1e1040c7056291c22fd1f46283b9f3425cb83"
+      "file": "a77cccd3ade90d27.png",
+      "sha256": "a77cccd3ade90d2787f99d70f7e9c4099c7b7ff35ca9ce67c7d64ccdae83b03e"
     },
-    "prompt": "A low-angle wide shot looking up at a huge old apple tree at the edge of a village at dusk, one thick straight branch reaching out level high above the ground, the last red apples glowing at its tip in warm light; great roots push up through the cobblestones below and a faint green light runs in the cracks of the bark. The square is deserted, no people. Rendered as a dark-fantasy Franco-Belgian graphic-novel illustration with thick, confident black ink outlines and flat cel-shaded color fills with hard-edged shadows. The palette is anchored in deep obsidian blue (#0B0F19) with electric-blue rim light and high-contrast volumetric lighting; the edges of the frame fall off into darkness like a soft vignette so the art blends into a dark app background. A full-bleed widescreen 4:3 landscape composition that fills the entire frame edge to edge, cinematic and immersive.",
+    "prompt": "Edit this picture. Their clothes become a village adventurer's: a sleeveless oatmeal linen tunic with a brown leather belt, dark grey-blue trousers rolled at the calf, and soft brown leather boots. Keep the body position, hands, face, proportions, place, light and inked flat-colour comic style exactly as they are. The thin bar they hold becomes a thick natural apple branch with bark, continuous with the branch on the left. The hero is a little smaller, so the boots end well above the bottom quarter. The whole picture is framed a little wider and higher, so that the bottom quarter is empty dark cobblestones and nothing of the hero is in it.",
     "seed": null,
     "width": 1024,
     "height": 768,
-    "generated": "2026-12-19",
-    "reencoded": "cwebp -q 85, from highest_branch.jpg"
+    "generated": "2026-12-20",
+    "extra": {
+      "aspect_ratio": "4:3"
+    },
+    "references": [
+      {
+        "path": "highest_branch-k1.png",
+        "sha256": "3d7516157e01fef16075e66e72a75a44815ea3df785d9ce2eadee59ee3eff977",
+        "entry": {
+          "model": "flux-3-image-klein",
+          "provider": "Black Forest Labs (direct API)",
+          "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
+          "signed_original": {
+            "file": "b115a47736db108a.png",
+            "sha256": "b115a47736db108ae5465f85464ce8bdc6972c232e4a155b7a4c6d2b353158ed"
+          },
+          "prompt": "The hero does a pull-up on the thick level branch of the huge old apple tree: both hands grip the branch, elbows bent, chin above the branch, knees bent and feet off the ground, seen from the front three quarters. Red apples glow around them, the village square lies below. The branch crosses the upper part of the picture and the hero is in the centre, large. The first image is the scene: keep its place, night light, colours, thick black ink outlines and flat cel-shaded Franco-Belgian comic style. The second image shows only the body position to copy exactly; ignore its clothes and background. The hero is drawn in the same inked comic style as the scene, dressed as a village adventurer in a sleeveless linen tunic, leather belt and dark trousers, lit by the warm light of the scene with a cool blue rim light, so they stand out clearly from the dark background. The whole body is visible, large, anatomically correct with two arms and two legs, and sits in the upper two thirds of the picture; the bottom quarter is only dark ground. One person only. No text, no numbers, no panels, no frame.",
+          "seed": 1487357652,
+          "width": 1024,
+          "height": 768,
+          "generated": "2026-12-20",
+          "references": [
+            {
+              "path": "highest_branch.webp as first shipped (the entry below)",
+              "sha256": "9b43b695d743eb31feb0fddcd5582933b974b10dad1940a2426a3f5d0ba9c323",
+              "entry": {
+                "model": "flux-3-image",
+                "signed_original": {
+                  "file": "060a7da013a5d286.png",
+                  "sha256": "060a7da013a5d286539f405d49a1e1040c7056291c22fd1f46283b9f3425cb83"
+                },
+                "prompt": "A low-angle wide shot looking up at a huge old apple tree at the edge of a village at dusk, one thick straight branch reaching out level high above the ground, the last red apples glowing at its tip in warm light; great roots push up through the cobblestones below and a faint green light runs in the cracks of the bark. The square is deserted, no people. Rendered as a dark-fantasy Franco-Belgian graphic-novel illustration with thick, confident black ink outlines and flat cel-shaded color fills with hard-edged shadows. The palette is anchored in deep obsidian blue (#0B0F19) with electric-blue rim light and high-contrast volumetric lighting; the edges of the frame fall off into darkness like a soft vignette so the art blends into a dark app background. A full-bleed widescreen 4:3 landscape composition that fills the entire frame edge to edge, cinematic and immersive.",
+                "generated": "2026-12-19"
+              }
+            },
+            {
+              "path": "a panel of an exercise picture of this repo, for the pose",
+              "sha256": "39f007d5554c897c878d59cb282bf4d35c183c3e84ac06d6933c2ae1748583ba"
+            }
+          ]
+        }
+      }
+    ],
+    "reencoded": "cwebp -q 85, from highest_branch-g2.png"
   },
   "assets/images/adventures/iron_lord_conquest.webp": {
     "model": "flux-2-pro-preview",
@@ -151,15 +235,60 @@
     "provider": "Black Forest Labs (direct API)",
     "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
     "signed_original": {
-      "file": "56f95b1105982366.png",
-      "sha256": "56f95b110598236655da57235d4e95b75642b672d45dc5317f74dcb42890435d"
+      "file": "6ca1f49537a9c3b2.png",
+      "sha256": "6ca1f49537a9c3b2ec9eb292e040e14b0c61c71fc41dd60c7cc7eaabf804f1c4"
     },
-    "prompt": "A wide shot of a village forge seen from the cobbled lane at night. The forge stands small in the left half of the picture, its heavy oak door ajar and hot orange light pouring out. In the right half, at the middle height of the frame and well above the bottom edge, one long iron nail stands driven upright into the top of an old oak stump, large and close, its head catching blue rim light and its shaft still glowing orange. The bottom of the frame is plain dark wet cobblestones. The lane is deserted, no people. Rendered as a dark-fantasy Franco-Belgian graphic-novel illustration with thick, confident black ink outlines and flat cel-shaded color fills with hard-edged shadows. The palette is anchored in deep obsidian blue (#0B0F19) with electric-blue rim light and high-contrast volumetric lighting; the edges of the frame fall off into darkness like a soft vignette so the art blends into a dark app background. A full-bleed widescreen 4:3 landscape composition that fills the entire frame edge to edge, cinematic and immersive.",
+    "prompt": "Edit this picture. Their clothes become a village adventurer's: a sleeveless oatmeal linen tunic with a brown leather belt, dark grey-blue trousers rolled at the calf, and soft brown leather boots. Keep the body position, hands, face, proportions, place, light and inked flat-colour comic style exactly as they are. The whole picture is framed a little wider and higher, so that the bottom quarter is empty dark cobblestones and nothing of the hero is in it.",
     "seed": null,
     "width": 1024,
     "height": 768,
-    "generated": "2026-12-19",
-    "reencoded": "cwebp -q 85, from last_nail.jpg"
+    "generated": "2026-12-20",
+    "extra": {
+      "aspect_ratio": "4:3"
+    },
+    "references": [
+      {
+        "path": "last_nail-f1.png",
+        "sha256": "36f59335419991898e2c14a3b151fb4798cce7b90bf027f07404e9bccad08435",
+        "entry": {
+          "model": "flux-3-image",
+          "provider": "Black Forest Labs (direct API)",
+          "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
+          "signed_original": {
+            "file": "7c78560f3b90689a.png",
+            "sha256": "7c78560f3b90689adf0618083cfe28de3024c62ef777f96963b5291880746ce6"
+          },
+          "prompt": "In front of the village forge at night, a muscular hero holds the top of a push-up on the cobblestones, seen from the side, body in one straight line from head to heels, both hands flat on the ground, beside the old oak stump with its glowing iron nail. The hero fills most of the width of the picture. The first image is the scene: keep its place, night light, colours, thick black ink outlines and flat cel-shaded Franco-Belgian comic style. The second image shows only the body position to copy exactly; ignore its clothes and background. The hero is drawn in the same inked comic style as the scene, dressed as a village adventurer in a sleeveless linen tunic, leather belt and dark trousers, lit by the warm light of the scene with a cool blue rim light, so they stand out clearly from the dark background. The whole body is visible, large, anatomically correct with two arms and two legs, and sits in the upper two thirds of the picture; the bottom quarter is only dark ground. One person only. No text, no numbers, no panels, no frame.",
+          "seed": null,
+          "width": 1024,
+          "height": 768,
+          "generated": "2026-12-20",
+          "extra": {
+            "aspect_ratio": "4:3"
+          },
+          "references": [
+            {
+              "path": "last_nail.webp as first shipped (the entry below)",
+              "sha256": "02da945177ce14a82807bbbe6d3c7fa43de3276d52effe692aac295d6c54cbd4",
+              "entry": {
+                "model": "flux-3-image",
+                "signed_original": {
+                  "file": "56f95b1105982366.png",
+                  "sha256": "56f95b110598236655da57235d4e95b75642b672d45dc5317f74dcb42890435d"
+                },
+                "prompt": "A wide shot of a village forge seen from the cobbled lane at night. The forge stands small in the left half of the picture, its heavy oak door ajar and hot orange light pouring out. In the right half, at the middle height of the frame and well above the bottom edge, one long iron nail stands driven upright into the top of an old oak stump, large and close, its head catching blue rim light and its shaft still glowing orange. The bottom of the frame is plain dark wet cobblestones. The lane is deserted, no people. Rendered as a dark-fantasy Franco-Belgian graphic-novel illustration with thick, confident black ink outlines and flat cel-shaded color fills with hard-edged shadows. The palette is anchored in deep obsidian blue (#0B0F19) with electric-blue rim light and high-contrast volumetric lighting; the edges of the frame fall off into darkness like a soft vignette so the art blends into a dark app background. A full-bleed widescreen 4:3 landscape composition that fills the entire frame edge to edge, cinematic and immersive.",
+                "generated": "2026-12-19"
+              }
+            },
+            {
+              "path": "a panel of an exercise picture of this repo, for the pose",
+              "sha256": "87448490d8dfeb9abf81b63d7351a4a72846d36af5c64a2053c5cb1ee1dcd4b0"
+            }
+          ]
+        }
+      }
+    ],
+    "reencoded": "cwebp -q 85, from last_nail-g1.png"
   },
   "assets/images/adventures/lumber_route.webp": {
     "model": "flux-2-pro-preview",

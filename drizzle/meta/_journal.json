@@ -666,6 +666,13 @@
       "when": 1797724800000,
       "tag": "0094_the_last_nail_and_the_lanterns",
       "breakpoints": true
+    },
+    {
+      "idx": 95,
+      "version": "6",
+      "when": 1797811200000,
+      "tag": "0095_hands_on_a_wall",
+      "breakpoints": true
     }
   ]
 }

@@ -24,6 +24,7 @@ import { Text } from "@/components/common/Text";
 import { useToast } from "@/components/common/Toast";
 import { useConfirmDialog } from "@/components/common/useConfirmDialog";
 import { ChevronLeft, Pencil, Sparkles } from "@/components/icons";
+import { goalOf } from "@/constants/adventureShelves";
 import { type ArtSource, getAdventureAsset, getStepArt } from "@/constants/assetMap";
 import { DIFFICULTY_TEXT_TOKENS } from "@/constants/rawColors";
 import type {
@@ -644,6 +645,7 @@ export default function AdventureDetailsScreen() {
     ? localizedTitle(details.adventure, langKey) || t("adventures.details_title")
     : "";
 
+  const goal = details ? goalOf(details.adventure) : null;
   const description = details ? localizedText(details.adventure, "description", langKey) : "";
 
   const effectiveSteps = details?.steps ?? [];
@@ -671,7 +673,7 @@ export default function AdventureDetailsScreen() {
   }, [run]);
   const isBoss = details?.adventure.kind === "boss";
   const bossFight = state.bossFight;
-  const focusText = focusLabel(details?.adventure.focus ?? EMPTY_FOCUS, language, t);
+  const focusText = focusLabel(details?.adventure.focus ?? EMPTY_FOCUS, language, t, goal);
   const heroImage = resolveImage(details?.adventure.imagePath, getAdventureAsset);
   // Done, and nobody walking it again: the page says what it brought and leads on to the next one.
   const finished = !run && finishedCount > 0;
@@ -1003,6 +1005,12 @@ export default function AdventureDetailsScreen() {
                       ) : null}
                     </XStack>
                   )}
+
+                  {goal && details && !finished && !run ? (
+                    <Text fontFamily="heading" fontWeight="700" fontSize={20} color="text">
+                      {t(`adventures.goal_${goal.goal}`)}
+                    </Text>
+                  ) : null}
 
                   {description && !finished && !run ? (
                     <Paragraph color="text" size="4" lineHeight="22px">

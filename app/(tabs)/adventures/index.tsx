@@ -332,7 +332,13 @@ const itemType = (item: GalleryItem) => ("header" in item ? "header" : "poster")
 function SectionHeader({ row }: { row: HeaderRow }) {
   return (
     <YStack testID={`adventures-${row.header}-header`} px="5" pt="3">
-      <Text fontFamily="heading" fontWeight="700" fontSize={18} color="text">
+      <Text
+        accessibilityRole="header"
+        fontFamily="heading"
+        fontWeight="700"
+        fontSize={18}
+        color="text"
+      >
         {row.title}
       </Text>
     </YStack>

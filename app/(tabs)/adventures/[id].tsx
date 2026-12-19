@@ -44,12 +44,13 @@ import {
   worksSparedZone,
 } from "@/db";
 import { type BossFight, getBossFightByAdventure } from "@/db/bossFights";
+import { canDo, kitOf } from "@/db/equipment";
 import type { Exercise } from "@/db/exercises";
 import { MUSCLE_LABELS } from "@/db/labels";
 import { preferences } from "@/db/preferences";
 import { startingDifficulty } from "@/db/questConfig";
 import { loadSlotJournal, QUEST_AS_WRITTEN, type SlotJournal } from "@/db/quests";
-import { ADMIN_CREATOR } from "@/db/schema";
+import { ADMIN_CREATOR, type EquipmentCode } from "@/db/schema";
 import { formatCount } from "@/db/targets";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { adventureWeeksLabel, useReminderPace } from "@/hooks/useReminderPace";
@@ -59,6 +60,7 @@ import {
   parseAdventureOrigin,
   questOriginQuery,
 } from "@/src/adventureOrigin";
+import { formatList } from "@/src/i18n/list";
 import { localizedText, localizedTitle } from "@/src/i18n/localized";
 import { reportError } from "@/src/reportError";
 import { useSettingsStore } from "@/stores/settings";
@@ -94,6 +96,8 @@ type LoadedData = {
   missing: number[];
   /** The exercises a zone is sparing now, for the line under a hero step that would work it. */
   spared: ReadonlySet<number>;
+  /** What the hero said they own. Null: never asked, so nothing is missing. */
+  owned: ReadonlySet<EquipmentCode> | null;
 };
 
 type LoadState =
@@ -334,6 +338,7 @@ export default function AdventureDetailsScreen() {
     journal: QUEST_AS_WRITTEN,
     missing: [],
     spared: new Set(),
+    owned: null,
   });
 
   const load = useCallback(
@@ -355,6 +360,7 @@ export default function AdventureDetailsScreen() {
         preferences.getTrainingLevel(),
         missingStepQuests(id),
         sparedExerciseIds(),
+        preferences.getOwnedEquipment(),
       ])
         .then(
           ([
@@ -368,6 +374,7 @@ export default function AdventureDetailsScreen() {
             answer,
             missing,
             spared,
+            owned,
           ]) => {
             if (isStale()) return;
             setFinishedCount(finishedCounts.get(id) ?? 0);
@@ -385,6 +392,7 @@ export default function AdventureDetailsScreen() {
                 journal: QUEST_AS_WRITTEN,
                 missing: [],
                 spared: new Set(),
+                owned: null,
                 message: t("adventures.not_found"),
               });
               return;
@@ -415,6 +423,7 @@ export default function AdventureDetailsScreen() {
                 journal,
                 missing,
                 spared,
+                owned: owned && new Set(owned),
               });
             });
           },
@@ -471,6 +480,11 @@ export default function AdventureDetailsScreen() {
 
   const effectiveSteps = details?.steps ?? [];
   const weeksLabel = adventureWeeksLabel(effectiveSteps.length, pace, t);
+  const kit = kitOf(
+    effectiveSteps.flatMap((s) => s.quest.exercises.map((qex) => qex.exerciseId)),
+    state.exercisesById,
+  );
+  const missingKit = kit.filter((code) => !canDo(code, state.owned));
   const activeStep = run?.activeStep ?? null;
   // With no run yet, the first session may already count as step 1: the list and the preview show
   // the step "Commencer" will really open, which is the second.
@@ -545,6 +559,28 @@ export default function AdventureDetailsScreen() {
         showError(t("adventures.start_error"));
       });
   }, [adventureId, details, isStarting, origin, router, run, showError, suggestedDifficulty, t]);
+
+  const onStart = () => {
+    const start = () => {
+      handleStartOrContinue().catch(() => {
+        // Error already handled via showError above
+      });
+    };
+    // A hint, never a gate, and only before the adventure begins.
+    if (run || missingKit.length === 0) return start();
+    ask({
+      title: t("adventures.kit_title"),
+      body: t("adventures.kit_body", {
+        kit: formatList(
+          missingKit.map((code) => t(`equipment.${code}`)),
+          language,
+        ),
+      }),
+      cancelLabel: t("common.cancel"),
+      confirmLabel: t("adventures.kit_confirm"),
+      onConfirm: start,
+    });
+  };
 
   if (!adventureId) {
     return (
@@ -733,6 +769,10 @@ export default function AdventureDetailsScreen() {
 
                   {weeksLabel ? <Chip label={weeksLabel} /> : null}
 
+                  {kit.map((code) => (
+                    <Chip key={code} label={t(`equipment.${code}`)} />
+                  ))}
+
                   {preview ? (
                     <Chip
                       label={t("adventures.reward_xp_per_step", {
@@ -803,11 +843,7 @@ export default function AdventureDetailsScreen() {
           ) : (
             <AppButton
               testID="adventure-start"
-              onPress={() => {
-                handleStartOrContinue().catch(() => {
-                  // Error already handled via showError above
-                });
-              }}
+              onPress={onStart}
               disabled={isStarting}
               opacity={isStarting ? 0.6 : 1}
               variant="primary"

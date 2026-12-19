@@ -19,3 +19,12 @@ export function isEquipmentCode(value: unknown): value is EquipmentCode {
 export function canDo(equipment: EquipmentCode, owned: ReadonlySet<EquipmentCode> | null): boolean {
   return equipment === "none" || owned === null || owned.has(equipment);
 }
+
+/** The kit a set of movements asks for, each piece once, in `equipmentCodes` order. */
+export function kitOf(
+  exerciseIds: readonly number[],
+  byId: Readonly<Record<number, { equipment: EquipmentCode }>>,
+): EquipmentCode[] {
+  const used = new Set(exerciseIds.map((id) => byId[id]?.equipment));
+  return equipmentCodes.filter((code) => code !== "none" && used.has(code));
+}

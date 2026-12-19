@@ -645,6 +645,13 @@
       "when": 1797033600000,
       "tag": "0091_the_price_of_five_movements",
       "breakpoints": true
+    },
+    {
+      "idx": 92,
+      "version": "6",
+      "when": 1797120000000,
+      "tag": "0092_the_highest_branch",
+      "breakpoints": true
     }
   ]
 }

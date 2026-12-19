@@ -147,6 +147,9 @@ export const QUEST_ASSETS = {
   wardens_round: require("@/assets/images/quests/wardens_round.webp"),
   word_must_travel: require("@/assets/images/quests/word_must_travel.webp"),
   long_reach: require("@/assets/images/quests/long_reach.webp"),
+  high_branch: require("@/assets/images/quests/high_branch.webp"),
+  well_rope: require("@/assets/images/quests/well_rope.webp"),
+  barn_beam: require("@/assets/images/quests/barn_beam.webp"),
 } as const;
 
 /**
@@ -194,6 +197,9 @@ export const QUEST_THUMB_ASSETS = {
   wardens_round: require("@/assets/images/quests/thumbs/wardens_round.webp"),
   word_must_travel: require("@/assets/images/quests/thumbs/word_must_travel.webp"),
   long_reach: require("@/assets/images/quests/thumbs/long_reach.webp"),
+  high_branch: require("@/assets/images/quests/thumbs/high_branch.webp"),
+  well_rope: require("@/assets/images/quests/thumbs/well_rope.webp"),
+  barn_beam: require("@/assets/images/quests/thumbs/barn_beam.webp"),
 } as const;
 
 // ============================================================
@@ -266,6 +272,8 @@ export const ADVENTURE_ASSETS = {
   the_golem: require("@/assets/images/adventures/the_golem.webp"),
   // The beginner on-ramp route the 8 covers above belong to
   squire_path: require("@/assets/images/adventures/squire_path.webp"),
+  // The pull-up programme (0092)
+  highest_branch: require("@/assets/images/adventures/highest_branch.webp"),
 } as const;
 
 export type AdventureAssetKey = keyof typeof ADVENTURE_ASSETS;

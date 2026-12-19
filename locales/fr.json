@@ -126,6 +126,9 @@
     }
   },
   "adventures": {
+    "kit_title": "Il te manque du matériel",
+    "kit_body": "Cette aventure demande : {{kit}}. Tu peux la commencer quand même et changer le mouvement sur chaque quête.",
+    "kit_confirm": "Commencer quand même",
     "editor_saved": "Aventure enregistrée",
     "completed_times_one": "Terminée une fois",
     "completed_times_other": "Terminée {{count}} fois",

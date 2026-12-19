@@ -234,6 +234,25 @@ COVERS = [
      "reins looped over a post, its breath steaming in the cold, and beyond the gate a track "
      "running out across rolling grassland toward ridge after ridge of unmapped blue country. The "
      "saddle is empty and the yard is deserted — no rider, no people."),
+    # The pull-up programme (0092): the apple tree whose best fruit hangs out of reach, and the two
+    # other places in the village where a hero hangs. Nobody is in frame, the bar waits.
+    ("highest_branch", "adventures",
+     "A low-angle wide shot looking up at a huge old apple tree at the edge of a village at dusk, "
+     "one thick straight branch reaching out level high above the ground, the last red apples "
+     "glowing at its tip in warm light; great roots push up through the cobblestones below and a "
+     "faint green light runs in the cracks of the bark. The square is deserted, no people."),
+    ("high_branch", "quests",
+     "A close wide shot of one thick level apple branch crossing the whole frame at dawn, its bark "
+     "polished smooth where hands have held it, a few ripe red apples hanging just above it, an "
+     "empty wicker basket on the grass far below. The orchard is deserted, no people."),
+    ("well_rope", "quests",
+     "A wide shot of a round stone village well at first light, a thick wet rope running up over a "
+     "wooden pulley and down into the dark, a brimming wooden bucket hanging at the rim, one gnarled "
+     "root wrapped around the base stones. The yard is deserted, no people."),
+    ("barn_beam", "quests",
+     "A low-angle wide shot inside an old timber barn at night, one massive level roof beam "
+     "crossing the frame overhead, lit by a hanging lantern, hay piled below it and moonlight "
+     "cutting between the planks of the wall. The barn is deserted, no people, no animals."),
     ("guardian_oath", "adventures",
      "A wide shot of a solemn oath-hall at night: a great stone shield mounted on the far wall "
      "beneath a shaft of moonlight, a kneeling-stone worn smooth on the floor before it, candles "

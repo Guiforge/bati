@@ -362,6 +362,56 @@ describe("useSessionStore", () => {
     expect(state.currentExerciseIndex).toBe(0);
   });
 
+  describe("restsCutShort: what makes the victory screen offer the rest setting", () => {
+    /** Into the rest after `index - 1`, `taken` seconds ago, and out of it. */
+    const leaveRest = (index: number, taken: number) => {
+      store.setState({
+        status: "resting",
+        currentExerciseIndex: index,
+        timerStartTimestamp: Date.now() - taken * 1000,
+        timerDuration: 30,
+      });
+      store.getState().skipRest();
+      return store.getState().restsCutShort;
+    };
+    beforeEach(async () => {
+      await store.getState().startSession(mockQuest, "medium");
+      store.getState().finishCountdown();
+    });
+
+    test("counts a rest left 5 s early or more, not one that ran out", () => {
+      expect(leaveRest(1, 10)).toBe(1);
+      expect(leaveRest(1, 24)).toBe(2);
+      expect(leaveRest(1, 27)).toBe(2);
+      expect(leaveRest(1, 30)).toBe(2);
+    });
+
+    test("a rest made longer and left after the quest's own number is a full rest", () => {
+      store.setState({
+        status: "resting",
+        currentExerciseIndex: 1,
+        timerStartTimestamp: Date.now() - 40_000,
+        timerDuration: 30,
+      });
+      store.getState().addRestTime(30);
+      store.getState().skipRest();
+      expect(store.getState().restsCutShort).toBe(0);
+    });
+
+    test("neither the rest between rounds nor the one behind the last set counts", () => {
+      expect(leaveRest(0, 1)).toBe(0);
+      expect(leaveRest(mockQuest.exercises.length, 1)).toBe(0);
+    });
+
+    test("a new session starts from zero", async () => {
+      expect(leaveRest(1, 1)).toBe(1);
+      // A live session refuses a second start, so the first one ends before it.
+      store.setState({ status: "finished" });
+      await store.getState().startSession(mockQuest, "medium");
+      expect(store.getState().restsCutShort).toBe(0);
+    });
+  });
+
   /**
    * The report: the last squat of a session went straight to the summary, which had already saved
    * the count, so the one set with no rest screen after it was the one set nobody could correct.

@@ -91,6 +91,14 @@ is not an event of tonight and is marked "late": the Tonight line says "is legen
 "is now legendary", and the body says "and counting" instead of naming 500. Every sentence is whole in four languages and held by
 `village-copy-forbidden-words`, `village-copy-no-chores` and `feast-copy-words`.
 
+**The rest setting, offered where it is missed** (`RestAfterWin`, `src/restOffer.ts`, issue #199). A
+hero who left three rests or more at least 5 s before the quest's own number finds "Rest between
+exercises" (`RestDefaultRow`, the one from Settings) under the feeling, so one tap settles it.
+Nothing is said during the session and no length is advised. It shows from the fifth session on
+(the 2nd and 4th offer the reminder there), twice at most, and only where the setting would change
+something: never chosen, and a quest the hero neither wrote nor gave its own rest. The rest between
+rounds and the one behind the last set do not count.
+
 Your progress becomes visible in:
 
 - **[Journal](journal.md)** (history + stats)

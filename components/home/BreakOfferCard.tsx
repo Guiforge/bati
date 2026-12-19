@@ -31,8 +31,8 @@ export function BreakOfferCard() {
       }}
     >
       <XStack items="center" gap="2">
-        <Pause size={16} color="primaryText" />
-        <AppText flex={1} fontSize="3" color="primaryText">
+        <Pause size={16} color="textSecondary" />
+        <AppText flex={1} fontSize={14} color="text">
           {t("home.break_offer")}
         </AppText>
         <ChevronRight size={16} color="primaryText" />

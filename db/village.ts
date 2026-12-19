@@ -186,13 +186,19 @@ type RunTally = {
  * Until 2026-09 a single boss run raised all three, and no sentence could tell them apart.
  */
 function tallyFinishedRuns(summaries: readonly FinishedAdventureSummary[]): RunTally {
-  let rematches = 0;
+  let victories = 0;
+  // Only from finished runs: a boss that fell before its campaign's last step is a banner already,
+  // and counting it here took a rematch back until that campaign ended.
+  const monsters = new Set<string | null>();
   let routes = 0;
   for (const s of summaries) {
-    if (s.kind === "boss") rematches += Math.max(0, s.timesFinished - 1);
-    else routes += s.timesFinished;
+    if (s.kind === "boss") {
+      victories += s.timesFinished;
+      monsters.add(s.bossImagePath ?? s.imagePath);
+    } else routes += s.timesFinished;
   }
-  return { rematches, routes };
+  // By monster: beating one again counts, in its own adventure or in another that ends on it (0092).
+  return { rematches: victories - monsters.size, routes };
 }
 
 export type DominantSportOverlay = {
@@ -702,6 +708,8 @@ export async function getVillageBuildings(): Promise<VillageBuilding[]> {
     ],
   );
   const legacy = await getLegacyDeedLevels(banners);
+  // By monster, not by adventure: two adventures may end on the same painted boss (0092).
+  const bossesDefeated = new Set(banners.map((b) => b.imagePath)).size;
   const tally = tallyFinishedRuns(summaries);
 
   const derivedOf = new Map<BuildingCode, DerivedLevel>();
@@ -711,8 +719,7 @@ export async function getVillageBuildings(): Promise<VillageBuilding[]> {
       code,
       deriveLevel(code, {
         heroLevel: levelInfo.level,
-        // By monster, not by adventure: two adventures may end on the same painted boss (0092).
-        bossesDefeated: new Set(banners.map((b) => b.imagePath)).size,
+        bossesDefeated,
         rematches: tally.rematches,
         routes: tally.routes,
         legacy,

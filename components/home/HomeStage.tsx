@@ -63,10 +63,13 @@ function fallbackSubtitle(done: boolean, t: ReturnType<typeof useTranslation>["t
 /** The stage's one action: the filled button, or a text link once the day is done. */
 function StageAction({
   done,
+  starts,
   label,
   onPress,
 }: {
   done: boolean;
+  /** The button starts a session at once, like the tiles below that wear the same triangle. */
+  starts: boolean;
   label: string;
   onPress: () => void;
 }) {
@@ -93,7 +96,7 @@ function StageAction({
       fullWidth={false}
       flex={1}
       height={56}
-      icon={<Play size={16} color="onPrimary" />}
+      icon={starts ? <Play size={16} color="onPrimary" /> : undefined}
       onPress={onPress}
     >
       {label}
@@ -201,7 +204,7 @@ export function HomeStage({ oathStrip }: { oathStrip: boolean | null }) {
           <YStack px="4" gap="1-5">
             {/* What the session is made of, then why it is the one being offered. */}
             {scene?.meta ? (
-              <AppText fontSize={12} color="textSecondary">
+              <AppText fontSize={12} color="text">
                 {scene.meta}
               </AppText>
             ) : null}
@@ -211,7 +214,7 @@ export function HomeStage({ oathStrip }: { oathStrip: boolean | null }) {
               // the bar shows how much of it is behind them. Gold, because a step walked is
               // progression.
               <YStack gap="2">
-                <AppText fontSize={12} fontWeight="700" color="textSecondary">
+                <AppText fontSize={12} fontWeight="700" color="text">
                   {subtitle}
                 </AppText>
                 <ProgressBar progress={stepProgress} height={4} color="resourceGold" />
@@ -223,7 +226,7 @@ export function HomeStage({ oathStrip }: { oathStrip: boolean | null }) {
                 <YStack pt={2}>
                   <Target size={13} color="primaryText" />
                 </YStack>
-                <AppText flex={1} fontSize={12} lineHeight="17px" color="textSecondary">
+                <AppText flex={1} fontSize={12} lineHeight="17px" color="text">
                   {subtitle}
                 </AppText>
               </XStack>
@@ -236,7 +239,12 @@ export function HomeStage({ oathStrip }: { oathStrip: boolean | null }) {
         </YStack>
 
         <XStack px="4" pt="4" gap="2-5" items="center">
-          <StageAction done={done} label={label} onPress={handlePress} />
+          <StageAction
+            done={done}
+            starts={startQuestId !== null}
+            label={label}
+            onPress={handlePress}
+          />
           {startQuestId === null ? null : (
             <YStack
               testID="home-quest-details"

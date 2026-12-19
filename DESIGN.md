@@ -175,8 +175,9 @@ bare (`bg="primary"`, `p="4"`); a `$` renders nothing, and a lint plugin rejects
   value that is itself an editable control keeps its colour; the quest config card's goal value is
   bone (`$text`), no longer braise.
   Braise marks actions and the few states named in this section, and these: the boss's weakness
-  line and glyphs, the Home advice and kicker icons (`$primaryText`), the completed segments of an
-  adventure's progress bar (`$primary`) and the avatar's fallback fill (`$primary`).
+  line and glyphs, the Home advice and kicker icons (`$primaryText`) and the avatar's fallback fill
+  (`$primary`). The completed segments of an adventure's progress bar are gold (`$resourceGold`), like
+  Home's: a step walked is progression.
 - **No violet.** `pastelPurple` is deleted. No card is violet: adventure cards, the adventure
   hero card and the quest detail's info card are `$surface` with the 1px `$borderStrong` frame;
   shoulder and mixed quests use `$bgLight`; the rest screen's campfire art sits at 0.3 opacity over `$bgDark`.

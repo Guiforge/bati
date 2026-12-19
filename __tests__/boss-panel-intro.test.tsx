@@ -75,3 +75,9 @@ test("an unpainted boss falls back to the generic line", async () => {
   await mount(fight([], { imagePath: "assets/other.jpg" }));
   expect(screen.getByText("A powerful foe blocks your path.")).toBeTruthy();
 });
+
+test("a boss already hit says what the hero took from it, not how it boasts", async () => {
+  await mount(fight(["Who dares?"], { currentHp: 60 }));
+  expect(screen.getByText("You have already taken 40 HP from it.")).toBeTruthy();
+  expect(screen.queryByText("Who dares?")).toBeNull();
+});

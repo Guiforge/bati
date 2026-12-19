@@ -10,6 +10,7 @@ import { Text, XStack, YStack } from "tamagui";
 import { AdventureFooter } from "@/components/adventures/AdventureFooter";
 import { focusLabel } from "@/components/adventures/focusLabel";
 import { starsFor } from "@/components/adventures/replayStars";
+import { StepTrack } from "@/components/adventures/StepTrack";
 import { useAmbientVisit, useScreenGuide } from "@/components/chorus/screenCues";
 import { VillagerLine } from "@/components/chorus/VillagerLine";
 import { AppButton } from "@/components/common/AppButton";
@@ -38,6 +39,7 @@ import {
   suggestDifficultyFromSessions,
 } from "@/db";
 import { threatRank } from "@/db/bossFights";
+import { formatDurationEstimate } from "@/db/estimate";
 import { preferences } from "@/db/preferences";
 import { getAllQuestConfigs, startingDifficulty } from "@/db/questConfig";
 import { USER_QUEST_AUTHOR } from "@/db/quests";
@@ -74,8 +76,8 @@ const ANDROID_MIN_BOTTOM_INSET = 24;
 // row rebuild color maps and re-run the duration estimator while scrolling.
 type AdventureRow = {
   adventure: Adventure;
-  durationSeconds: number;
-  xp: number;
+  /** One of the game's twelve-session programmes, see `constants/adventureShelves.ts`. */
+  programme: boolean;
   cover: ArtSource | null;
   title: string;
   description: string;
@@ -85,6 +87,8 @@ type AdventureRow = {
   /** Null while the hero's days are still being read. */
   weeksLabel: string | null;
   stepsLabel: string;
+  /** "≈ 15 min par séance", null when the cover quest could not be priced. */
+  durationLabel: string | null;
   /** "Barre de traction", null when the body is enough. */
   kitLabel: string | null;
   xpLabel: string;
@@ -108,12 +112,11 @@ function buildAdventureRow(
   const q = a.coverQuest;
   // Same numbers as the quest detail and the quest gallery, off the same saved config, served
   // rung and records — priced off the cover quest, the one step the poster's XP chip advertises.
-  const { seconds: durationSeconds, xp } = preview;
+  const { seconds, xp } = preview;
 
   return {
     adventure: a,
-    durationSeconds,
-    xp,
+    programme: a.author !== USER_QUEST_AUTHOR && a.enTitle in PROGRAMMES,
     cover: resolveCoverImage(a.imagePath),
     title: localizedTitle(a, language) || localizedTitle(q, language),
     description:
@@ -129,6 +132,10 @@ function buildAdventureRow(
     stepsLabel: t("adventures.steps", {
       count: a.stepsCount,
     }),
+    durationLabel:
+      seconds > 0
+        ? t("adventures.per_session", { duration: formatDurationEstimate(seconds, language) })
+        : null,
     kitLabel: a.kit.map((code) => t(`equipment.${code}`)).join(" · ") || null,
     xpLabel: t("adventures.reward_xp_per_step", {
       count: formatCount(language, xp),
@@ -148,9 +155,63 @@ const COVER_IMAGE_STYLE = { width: "100%", height: "100%" } as const;
 /** threatRank is 1-4; identical glyphs still need stable keys. Same list as BossPanel's. */
 const THREAT_KEYS = ["threat-1", "threat-2", "threat-3", "threat-4"] as const;
 
+function posterMeta(row: AdventureRow, stepProgressLabel: string | null) {
+  // The weeks join once the hero's days are read, never a guess in the meantime. They leave when a
+  // run starts: "Étape 4/4 · ≈ 2 semaines" read as two weeks left.
+  return [
+    stepProgressLabel ?? row.weeksLabel,
+    stepProgressLabel || row.programme ? null : row.stepsLabel,
+    // Under way, the page prices the step to do next: another figure here was the cover quest's.
+    stepProgressLabel ? null : row.durationLabel,
+    row.kitLabel,
+  ]
+    .filter(Boolean)
+    .join(" · ");
+}
+
+function KindTags({ row }: { row: AdventureRow }) {
+  const { t } = useTranslation();
+  return (
+    <XStack position="absolute" t="3" l="3" items="center" gap="2">
+      <Chip
+        label={row.kindLabel}
+        tone={row.adventure.kind === "boss" ? "primary" : undefined}
+        icon={
+          row.adventure.kind === "boss" ? (
+            // The same `white` the chip writes its own label in. `bgDark` here was
+            // 2.71:1 on the `primary` fill, under the 3:1 a meaningful icon needs, next
+            // to a label sitting at 7.06:1.
+            <GameIcon name="sword" size={14} color="white" accessible={false} />
+          ) : undefined
+        }
+      />
+      {/* The same bolts the boss panel draws inside the campaign, read the same way. The
+    `BOSS` tag says a monster exists; this says whether it is the Golem's 278 or the
+    Ranger's 1115, which is the question a browsing screen was not answering. */}
+      {row.threat ? (
+        <XStack
+          items="center"
+          gap={2}
+          bg="bgLight"
+          rounded="4"
+          px="2"
+          py="1"
+          borderWidth={1}
+          borderColor="borderStrong"
+          accessibilityLabel={t("boss.threat", { rank: row.threat })}
+        >
+          {THREAT_KEYS.slice(0, row.threat).map((k) => (
+            <Zap key={k} size={14} color="error" />
+          ))}
+        </XStack>
+      ) : null}
+    </XStack>
+  );
+}
+
 /**
- * A campaign poster: taller banner than a quest ticket, world-tinted card, and the step
- * track — the visual signature of a journey, which quest cards never wear.
+ * A campaign poster: taller banner than a quest ticket, what it is for in plain words, then what it
+ * asks. The step track shows up with the run: empty, it was the same twelve dashes on every card.
  */
 function AdventureCard({
   row,
@@ -170,14 +231,7 @@ function AdventureCard({
         total: item.stepsCount,
       })
     : null;
-  // The weeks join once the hero's days are read, never a guess in the meantime.
-  const metaLabel = [
-    stepProgressLabel ?? row.weeksLabel,
-    stepProgressLabel ? row.weeksLabel : row.stepsLabel,
-    row.kitLabel,
-  ]
-    .filter(Boolean)
-    .join(" · ");
+  const metaLabel = posterMeta(row, stepProgressLabel);
 
   return (
     <YStack px="5">
@@ -201,40 +255,9 @@ function AdventureCard({
               <GameIcon name="scroll" size={44} color="textSecondary" />
             </YStack>
           )}
-          <XStack position="absolute" t="3" l="3" items="center" gap="2">
-            <Chip
-              label={row.kindLabel}
-              tone={item.kind === "boss" ? "primary" : undefined}
-              icon={
-                item.kind === "boss" ? (
-                  // The same `white` the chip writes its own label in. `bgDark` here was
-                  // 2.71:1 on the `primary` fill, under the 3:1 a meaningful icon needs, next
-                  // to a label sitting at 7.06:1.
-                  <GameIcon name="sword" size={14} color="white" accessible={false} />
-                ) : undefined
-              }
-            />
-            {/* The same bolts the boss panel draws inside the campaign, read the same way. The
-                `BOSS` tag says a monster exists; this says whether it is the Golem's 278 or the
-                Ranger's 1115, which is the question a browsing screen was not answering. */}
-            {row.threat ? (
-              <XStack
-                items="center"
-                gap={2}
-                bg="bgLight"
-                rounded="4"
-                px="2"
-                py="1"
-                borderWidth={1}
-                borderColor="borderStrong"
-                accessibilityLabel={t("boss.threat", { rank: row.threat })}
-              >
-                {THREAT_KEYS.slice(0, row.threat).map((k) => (
-                  <Zap key={k} size={14} color="error" />
-                ))}
-              </XStack>
-            ) : null}
-          </XStack>
+          {/* Not on a programme: each ends on a monster of the top rank, so the tag told none of
+              them apart, and four red bolts over a yoga programme read as its difficulty. */}
+          {row.programme ? null : <KindTags row={row} />}
           {/* The title on the art, like Home and the session: a poster names itself. */}
           {row.cover ? (
             <YStack position="absolute" b="3" l="3" r="3">
@@ -263,19 +286,13 @@ function AdventureCard({
           ) : null}
         </YStack>
 
-        {/* Step track — the campaign's signature. Filled for every run under way. */}
-        <XStack px="4" pt="3" gap={3} accessibilityLabel={stepProgressLabel ?? row.stepsLabel}>
-          {Array.from({ length: item.stepsCount }, (_, i) => (
-            <YStack
-              // biome-ignore lint/suspicious/noArrayIndexKey: fixed-length ordinal segments
-              key={i}
-              flex={1}
-              height={4}
-              rounded={2}
-              bg={`${progress && i < progress.completedCount ? "primary" : "borderStrong"}`}
-            />
-          ))}
-        </XStack>
+        {progress ? (
+          <StepTrack
+            done={progress.completedCount}
+            total={item.stepsCount}
+            label={stepProgressLabel}
+          />
+        ) : null}
 
         <YStack gap="2" p="4">
           {/* Without a cover there is no art to carry it: the title stays in the body. */}
@@ -297,15 +314,16 @@ function AdventureCard({
             </Text>
           ) : null}
 
+          {/* Whole on a programme: the gear and the length of a session are in its last words. */}
+          <Paragraph color="text" size="3" numberOfLines={row.programme ? undefined : 2}>
+            {row.description}
+          </Paragraph>
+
           {row.focusLabel ? (
-            <Text fontSize={12} fontWeight="700" color="textSecondary" numberOfLines={1}>
+            <Text fontSize={12} color="textSecondary">
               {row.focusLabel}
             </Text>
           ) : null}
-
-          <Paragraph color="textSecondary" size="3" numberOfLines={2}>
-            {row.description}
-          </Paragraph>
 
           {item.coverMissing ? (
             // Its preview is of an empty quest: no duration, no XP, and the way to the repair.
@@ -313,7 +331,7 @@ function AdventureCard({
               {t("adventures.missing_quest_own")}
             </Text>
           ) : (
-            <AdventureFooter meta={metaLabel} xp={row.xpLabel} />
+            <AdventureFooter meta={metaLabel} xp={row.programme ? null : row.xpLabel} />
           )}
         </YStack>
       </Card>
@@ -342,7 +360,7 @@ function AdventureLine({
       items="center"
       gap="3"
       p="2"
-      rounded="6"
+      rounded="3"
       bg="surface"
       borderWidth={1}
       borderColor="borderStrong"
@@ -363,7 +381,7 @@ function AdventureLine({
       <YStack
         width={56}
         height={56}
-        rounded="4"
+        rounded="2"
         overflow="hidden"
         bg="background"
         items="center"
@@ -638,7 +656,11 @@ export default function AdventuresGallery() {
         title: t("adventures.programmes_section"),
         hint: t("adventures.programmes_hint"),
       },
-      ...left.filter((a) => a.enTitle in PROGRAMMES).map(build),
+      // Nothing to buy first: the one that needs a bar was the first a new hero met.
+      ...left
+        .filter((a) => a.enTitle in PROGRAMMES)
+        .sort((a, b) => Number(a.kit.length > 0) - Number(b.kit.length > 0))
+        .map(build),
       {
         soon: t("adventures.soon", {
           goals: formatList(
@@ -715,9 +737,6 @@ export default function AdventuresGallery() {
           </XStack>
           <ForgeButton section="adventures" />
         </XStack>
-        <Text color="textSecondary" fontSize={13}>
-          {t("adventures.gallery_subtitle")}
-        </Text>
       </YStack>
 
       <StatusMessage

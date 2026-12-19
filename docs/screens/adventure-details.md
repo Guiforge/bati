@@ -24,7 +24,7 @@ Adventure Details is the campaign hub. It shows:
 - **Steps list**: see the journey broken into parts. A step draws its own art when it has some; else its quest's cover (`getStepArt`), so a hero's adventure shows the pictures of its quests, a photo included, and nothing is stored per step. A quest with no cover of its own draws nothing.
 - **Progress tracking**: completed vs current vs locked steps.
 - **Start / Continue**: resume exactly where you left off.
-- **Kit**: one chip per piece of equipment the steps ask for, as written (`kitOf`). When the hero said
+- **Kit**: on the meta line, each piece of equipment the steps ask for, as written (`kitOf`). When the hero said
   they do not own one, **Start** first asks, and lets them go on: a hint, never a gate. A hero who never
   answered the equipment question is not asked.
 - **What the last run changed** (`RunGains`, finished adventures with no run under way, and the final
@@ -35,11 +35,20 @@ Adventure Details is the campaign hub. It shows:
 
 ## Visual rules
 
-- The campaign title should sit above the utility chips.
+- The campaign title sits on the art (a Récitatif), with its stars. A hero's own adventure, or one
+  without a cover, keeps its title in the card.
+- Before a start, the first step names its movements. During a run the page opens on the gallery's
+  gold segments and the next session: its name, its movements at the hero's own rung (swaps
+  included), its length and XP. The pitch and the kit leave, and the walked steps fold.
+- The boss panel boasts until it is hit, then says what the hero has taken from it. Each painting is
+  framed on its face (`focusOf`).
+- The last step of a boss adventure wears the BOSS tag.
+- Finished, the page leads with the fallen monster, the gains, then "Restart"; the pinned button is
+  "Choose an adventure" (`adventure-choose-next`).
 - The step list should read like progression, not a second dashboard.
 - The primary continue/start action should remain visually dominant.
 - The difficulty text takes its colour from `DIFFICULTY_TEXT_TOKENS` (the chip stays neutral) and
-  the "+N XP" chip is gold.
+  the "+N XP" figure is gold.
 - A `StatusBand` (ink, status-bar height, never touchable) keeps scrolled steps from showing
   through under the clock.
 - The step's narrative opens as a full-page panel: art on top, its title in a Récitatif, the story on
@@ -50,8 +59,8 @@ Adventure Details is the campaign hub. It shows:
 - Start a new adventure.
 - Continue the next step of an existing run.
 - Review what’s coming next in the campaign.
-- Leave the playthrough under way ("Laisser la partie"): a small outline button (`adventure-leave`)
-  under the main one, shown only with an active run, behind a confirmation dialog that is not
+- Leave the playthrough under way ("Laisser la partie"): an outline button (`adventure-leave`)
+  after the last step, shown only with an active run, behind a confirmation dialog that is not
   destructive. Nothing is shown as failed; the page goes back to its no-run state and the hero can
   start again from step 1.
 

@@ -133,7 +133,7 @@ const progressByTitle = () =>
   Object.fromEntries(
     ["The Long Road", "Bare Road"].map((title) => {
       const card = screen
-        .getAllByTestId("adventures-adventure-card")
+        .queryAllByTestId("adventures-adventure-card")
         .find((c) => within(c).queryByText(title));
       const track = card ? within(card).queryAllByLabelText(/^Step \d\/\d$/)[0] : undefined;
       return [title, track?.props.accessibilityLabel];
@@ -174,63 +174,90 @@ describe("the step track of an adventure under way", () => {
   });
 });
 
-describe("the shelves", () => {
-  /** Headers and posters, top to bottom. */
+describe("the sections", () => {
+  /** Headers, posters (#title), rows (-title) and the coming line, top to bottom. */
   const shown = () =>
-    screen
-      .getAllByTestId(/^adventures-(adventure-card|[a-z]+-header)$/)
-      .map((node) =>
-        node.props.testID === "adventures-adventure-card"
-          ? within(node).getAllByText(/^#/)[0]?.props.children
-          : node.props.testID,
-      );
+    screen.getAllByTestId(/^adventures-(adventure-(card|line)|[a-z]+-header|soon)$/).map((node) => {
+      const id = node.props.testID as string;
+      if (id === "adventures-adventure-card") {
+        return `#${within(node).getAllByText(/^d\d$/)[0]?.props.children}`;
+      }
+      if (id === "adventures-adventure-line") {
+        return `-${(node.props.accessibilityLabel as string).split(",")[0]}`;
+      }
+      return id.replace("adventures-", "");
+    });
 
   const gallery = [
-    { ...adventure(1, "#squire"), enTitle: "The Squire's Path" },
-    { ...adventure(2, "#golem"), enTitle: "The Golem" },
-    { ...adventure(3, "#scout"), enTitle: "The Scout's Trial" },
-    { ...adventure(4, "#mine"), author: "hero", isActive: 1 },
-  ].map((a) => ({ ...a, enDescription: a.coverQuest.enTitle }));
+    { ...adventure(1, "The Squire's Path"), enDescription: "d1" },
+    { ...adventure(2, "The Golem"), enDescription: "d2" },
+    { ...adventure(3, "The Highest Branch"), enDescription: "d3" },
+    { ...adventure(4, "The Mine"), enDescription: "d4", author: "hero", isActive: 1 },
+  ];
 
   afterEach(() => {
     mockFinished = new Map();
   });
 
-  test("a new hero finds every adventure under a goal", async () => {
+  test("a new hero meets the programmes first, then the short adventures as rows", async () => {
     mockAdventures.mockResolvedValue(gallery);
     mockProgress.mockResolvedValue([]);
     await mount();
-    await screen.findByText("#squire");
+    await screen.findByText("The Golem");
 
     expect(shown()).toEqual([
-      "adventures-start-header",
-      "#squire",
-      "#golem",
-      "adventures-cardio-header",
-      "#scout",
-      "adventures-yours-header",
-      "#mine",
+      "programmes-header",
+      "#d3",
+      "soon",
+      "short-header",
+      "-The Squire's Path",
+      "-The Golem",
+      "yours-header",
+      "#d4",
     ]);
+    expect(screen.getByText("Coming soon: cardio and calisthenics")).toBeTruthy();
   });
 
-  test("under way leads, a finished one moves to the past, a rematch comes back up", async () => {
+  test("under way leads once, and a finished one moves to the past", async () => {
     mockAdventures.mockResolvedValue(gallery);
     mockFinished = new Map([
       [1, 1],
-      [3, 2],
+      [2, 2],
     ]);
-    mockProgress.mockResolvedValue([{ adventureId: 3, completedCount: 1, currentIndex: 1 }]);
+    mockProgress.mockResolvedValue([{ adventureId: 2, completedCount: 1, currentIndex: 1 }]);
     await mount();
-    await screen.findByText("#squire");
+    await screen.findByText("The Golem");
 
     expect(shown()).toEqual([
-      "#scout",
-      "adventures-start-header",
-      "#golem",
-      "adventures-yours-header",
-      "#mine",
-      "adventures-past-header",
-      "#squire",
+      "#d2",
+      "programmes-header",
+      "#d3",
+      "soon",
+      "yours-header",
+      "#d4",
+      "past-header",
+      "-The Squire's Path",
+    ]);
+  });
+
+  test("everything finished: every adventure is still there, as a row", async () => {
+    mockAdventures.mockResolvedValue(gallery.slice(0, 3));
+    mockFinished = new Map([
+      [1, 1],
+      [2, 1],
+      [3, 1],
+    ]);
+    mockProgress.mockResolvedValue([]);
+    await mount();
+    await screen.findByText("The Golem");
+
+    expect(shown()).toEqual([
+      "programmes-header",
+      "soon",
+      "past-header",
+      "-The Squire's Path",
+      "-The Golem",
+      "-The Highest Branch",
     ]);
   });
 });

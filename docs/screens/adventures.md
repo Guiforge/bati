@@ -18,11 +18,11 @@ The Adventures gallery is where you browse and choose a campaign to follow over 
 
 ## Main features on this page
 
-- **Browse campaigns by goal**: under way on top, then the game's adventures left to do under five
-  shelves (getting started, learn a movement, build muscle, work up a sweat, core and mobility), then the
-  hero's own, then **Past adventures**: finished ones, with their stars and their rematch, never folded or
-  hidden. A shelf with nothing left to do is not drawn. The shelf of each adventure is in
-  `constants/adventureShelves.ts`, by English title; a seeded adventure without one fails a test.
+- **Choose a goal first**: under way on top, then the **programmes** (twelve sessions for one goal) as
+  posters, then one quiet line naming the goals to come, then the **short adventures** as rows, then the
+  hero's own, then **Past adventures** as rows, with their stars and their rematch. Nothing is folded or
+  hidden: an adventure of the game that is not listed as a programme is a short one. The programmes and the
+  goals to come are in `constants/adventureShelves.ts`; a goal leaves that line when its programme ships.
 - **Kit**: the card's last line ends with the equipment the steps ask for, nothing when the body is enough.
 - **Recognize the type**:
   - standard adventure (route)

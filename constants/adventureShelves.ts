@@ -1,21 +1,18 @@
 /**
- * Where each of the game's adventures sits in the gallery: by what the hero comes for.
+ * The game's programmes: an adventure built for one training goal, twelve sessions long.
  *
- * Keyed by `enTitle`, like `PATH_NAMES` (db/paths.ts): ids are seeding order. Display only, so it
- * touches neither the sync nor the shared files. `__tests__/adventure-shelves.test.ts` refuses a
- * seeded adventure with no shelf.
+ * Keyed by `enTitle`, like `PATH_NAMES` (db/paths.ts): ids are seeding order. The gallery gives a
+ * programme its poster and draws every other adventure of the game as a short one, so a title
+ * missing here is a smaller row, never an adventure that disappears. Display only: it touches
+ * neither the sync nor the shared files.
  */
-export const ADVENTURE_SHELVES = ["start", "movement", "muscle", "cardio", "core"] as const;
-export type AdventureShelf = (typeof ADVENTURE_SHELVES)[number];
-
-export const SHELF_OF: Readonly<Record<string, AdventureShelf>> = {
-  "The Squire's Path": "start",
-  "The Lumber Route": "start",
-  "The Golem": "start",
-  "The Highest Branch": "movement",
-  "The Guardian's Oath": "muscle",
-  "The Iron Lord's Conquest": "muscle",
-  "The Scout's Trial": "cardio",
-  "The Ranger's Journey": "cardio",
-  "The Monk's Enlightenment": "core",
+export const PROGRAMMES: Readonly<Record<string, string>> = {
+  "The Highest Branch": "pull_up",
 };
+
+/**
+ * The goals announced as coming, by their `adventures.soon_*` key. Only what the next versions are
+ * really meant to bring: the app is offline and an old install keeps showing the line. Remove a
+ * goal when its programme ships (`__tests__/adventure-shelves.test.ts`).
+ */
+export const SOON = ["cardio", "calisthenics"] as const;

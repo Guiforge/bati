@@ -20,8 +20,8 @@ import { Paragraph } from "@/components/common/Paragraph";
 import { Recitatif } from "@/components/common/Recitatif";
 import { Skeleton, SkeletonCard } from "@/components/common/Skeleton";
 import { ForgeButton } from "@/components/forge/ForgeButton";
-import { Sparkles, Zap } from "@/components/icons";
-import { ADVENTURE_SHELVES, SHELF_OF } from "@/constants/adventureShelves";
+import { ChevronRight, Sparkles, Zap } from "@/components/icons";
+import { PROGRAMMES, SOON } from "@/constants/adventureShelves";
 import { type ArtSource, getAdventureAsset } from "@/constants/assetMap";
 import {
   type ActiveRunProgress,
@@ -43,6 +43,7 @@ import { getAllQuestConfigs, startingDifficulty } from "@/db/questConfig";
 import { USER_QUEST_AUTHOR } from "@/db/quests";
 import { formatCount } from "@/db/targets";
 import { adventureWeeksLabel, useReminderPace } from "@/hooks/useReminderPace";
+import { formatList } from "@/src/i18n/list";
 import { localizedText, localizedTitle } from "@/src/i18n/localized";
 import { reportError } from "@/src/reportError";
 import { keepIfSame } from "@/src/sameContent";
@@ -320,14 +321,103 @@ function AdventureCard({
   );
 }
 
-// Hoisted so the list doesn't get a fresh function identity on every parent render.
-/** A shelf's title, "Tes aventures" or "Aventures passées", above its posters. */
-type HeaderRow = { header: string; title: string };
-type GalleryItem = AdventureRow | HeaderRow;
+/**
+ * A short or a finished adventure, as one row: the programmes keep the posters, so thirteen
+ * adventures are not thirteen screens. Same shape as `ExerciseRow`.
+ */
+function AdventureLine({
+  row,
+  onPressAdventure,
+}: {
+  row: AdventureRow;
+  onPressAdventure: (id: number) => void;
+}) {
+  const { t } = useTranslation();
+  const meta = [row.stepsLabel, row.kitLabel].filter(Boolean).join(" · ");
+  return (
+    <XStack
+      testID="adventures-adventure-line"
+      mx="5"
+      minH={72}
+      items="center"
+      gap="3"
+      p="2"
+      rounded="6"
+      bg="surface"
+      borderWidth={1}
+      borderColor="borderStrong"
+      opacity="press:0.92"
+      accessibilityRole="button"
+      accessibilityLabel={[
+        row.title,
+        row.focusLabel,
+        meta,
+        row.finishedCount > 0
+          ? t("adventures.completed_times", { count: row.finishedCount })
+          : null,
+      ]
+        .filter(Boolean)
+        .join(", ")}
+      onPress={() => onPressAdventure(row.adventure.id)}
+    >
+      <YStack
+        width={56}
+        height={56}
+        rounded="4"
+        overflow="hidden"
+        bg="background"
+        items="center"
+        justify="center"
+      >
+        {row.cover ? (
+          <Image
+            source={row.cover}
+            recyclingKey={String(row.adventure.id)}
+            style={COVER_IMAGE_STYLE}
+            contentFit="cover"
+            accessible={false}
+          />
+        ) : (
+          <GameIcon name="scroll" size={24} color="textSecondary" />
+        )}
+      </YStack>
+      <YStack flex={1} gap="1">
+        <Text fontWeight="700" fontSize={15} color="text" numberOfLines={2}>
+          {row.title}
+        </Text>
+        {row.focusLabel ? (
+          <Text fontSize={12} color="textSecondary" numberOfLines={1}>
+            {row.focusLabel}
+          </Text>
+        ) : null}
+        <Text fontSize={12} color="textSecondary" numberOfLines={1}>
+          {meta}
+        </Text>
+      </YStack>
+      {row.starsLabel ? (
+        <Text fontSize={12} fontWeight="700" color="resourceGold">
+          {row.starsLabel}
+        </Text>
+      ) : null}
+      <ChevronRight size={16} color="textSecondary" />
+    </XStack>
+  );
+}
 
-const adventureKey = (item: GalleryItem) =>
-  "header" in item ? `header-${item.header}` : String(item.adventure.id);
-const itemType = (item: GalleryItem) => ("header" in item ? "header" : "poster");
+/** A section's title and what it holds, above its adventures. */
+type HeaderRow = { header: string; title: string; hint?: string };
+type GalleryItem = AdventureRow | { line: AdventureRow } | HeaderRow | { soon: string };
+
+const adventureKey = (item: GalleryItem) => {
+  if ("header" in item) return `header-${item.header}`;
+  if ("soon" in item) return "soon";
+  return String(("line" in item ? item.line : item).adventure.id);
+};
+const itemType = (item: GalleryItem) => {
+  if ("header" in item) return "header";
+  if ("soon" in item) return "soon";
+  return "line" in item ? "line" : "poster";
+};
 
 function SectionHeader({ row }: { row: HeaderRow }) {
   return (
@@ -341,10 +431,16 @@ function SectionHeader({ row }: { row: HeaderRow }) {
       >
         {row.title}
       </Text>
+      {row.hint ? (
+        <Text fontSize={13} color="textSecondary">
+          {row.hint}
+        </Text>
+      ) : null}
     </YStack>
   );
 }
 
+// Hoisted so the list doesn't get a fresh function identity on every parent render.
 const ListGap = () => <YStack height={12} />;
 
 function StatusMessage({
@@ -527,23 +623,50 @@ export default function AdventuresGallery() {
       .filter((a) => a.author === USER_QUEST_AUTHOR && (a.isActive === 1 || runningIds.has(a.id)))
       .sort((a, b) => (b.updatedAt?.getTime() ?? 0) - (a.updatedAt?.getTime() ?? 0));
     // Writing one is the header's "Create" (the Forge), so the posters lead.
-    // The game's: under way on top, then what is left to do by shelf, then the finished ones, which
-    // stay in sight with their stars and their rematch.
+    // The game's: under way on top, then the programmes left to do, then the short adventures, and
+    // the finished ones last, in sight with their stars and their rematch.
     const waiting = game.filter((a) => !runningIds.has(a.id));
     const isPast = (a: Adventure) => (finishedCounts.get(a.id) ?? 0) > 0;
     const rows: GalleryItem[] = order(game.filter((a) => runningIds.has(a.id))).map(build);
-    const section = (header: string, title: string, list: Adventure[]) => {
-      if (list.length > 0) rows.push({ header, title }, ...list.map(build));
-    };
-    for (const shelf of ADVENTURE_SHELVES) {
-      section(
-        shelf,
-        t(`adventures.shelf_${shelf}`),
-        waiting.filter((a) => !isPast(a) && (SHELF_OF[a.enTitle] ?? "start") === shelf),
+    const line = (a: Adventure) => ({ line: build(a) });
+    const left = waiting.filter((a) => !isPast(a));
+    const short = left.filter((a) => !(a.enTitle in PROGRAMMES));
+    const past = waiting.filter(isPast);
+    rows.push(
+      {
+        header: "programmes",
+        title: t("adventures.programmes_section"),
+        hint: t("adventures.programmes_hint"),
+      },
+      ...left.filter((a) => a.enTitle in PROGRAMMES).map(build),
+      {
+        soon: t("adventures.soon", {
+          goals: formatList(
+            SOON.map((goal) => t(`adventures.soon_${goal}`)),
+            language,
+          ),
+        }),
+      },
+    );
+    if (short.length > 0) {
+      rows.push(
+        {
+          header: "short",
+          title: t("adventures.short_section"),
+          hint: t("adventures.short_hint"),
+        },
+        ...short.map(line),
       );
     }
-    section("yours", t("adventures.yours_section"), order(own));
-    section("past", t("adventures.past_section"), waiting.filter(isPast));
+    if (own.length > 0) {
+      rows.push(
+        { header: "yours", title: t("adventures.yours_section") },
+        ...order(own).map(build),
+      );
+    }
+    if (past.length > 0) {
+      rows.push({ header: "past", title: t("adventures.past_section") }, ...past.map(line));
+    }
     return rows;
   }, [adventures, finishedCounts, runningIds, language, t, previews, runProgress, pace]);
 
@@ -552,16 +675,25 @@ export default function AdventuresGallery() {
   const onPressAdventure = (id: number) => router.push(`/adventures/${id}` as never);
   const onWrite = () => router.push("/adventures/edit" as never);
 
-  const renderItem = ({ item }: { item: GalleryItem }) =>
-    "header" in item ? (
-      <SectionHeader row={item} />
-    ) : (
+  const renderItem = ({ item }: { item: GalleryItem }) => {
+    if ("header" in item) return <SectionHeader row={item} />;
+    if ("line" in item)
+      return <AdventureLine row={item.line} onPressAdventure={onPressAdventure} />;
+    if ("soon" in item) {
+      return (
+        <Text testID="adventures-soon" px="5" fontSize={13} color="textSecondary">
+          {item.soon}
+        </Text>
+      );
+    }
+    return (
       <AdventureCard
         row={item}
         progress={runProgress.find((p) => p.adventureId === item.adventure.id) ?? null}
         onPressAdventure={onPressAdventure}
       />
     );
+  };
 
   return (
     <YStack testID="adventures-screen" flex={1} bg="background">

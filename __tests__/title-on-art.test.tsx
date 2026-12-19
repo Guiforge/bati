@@ -147,6 +147,21 @@ describe("adventure cards", () => {
     expect(screen.getAllByText("The Highest Branch")).toHaveLength(1);
   });
 
+  test("the yoga programme says Yoga on its line, like its filter", async () => {
+    mockAdventures.mockResolvedValue([
+      {
+        ...adventure(1, "The Evening Lanterns", null),
+        author: "Admin",
+        focus: { archetype: "mobility", muscles: [] },
+      },
+    ]);
+    await mount(<AdventuresGallery />);
+
+    await screen.findByText("The Evening Lanterns");
+    expect(screen.getByText("Yoga")).toBeTruthy();
+    expect(screen.queryByText("Mobility")).toBeNull();
+  });
+
   test("with a cover, the title is a récitatif on the art and not in the body", async () => {
     mockAdventures.mockResolvedValue([
       adventure(1, "The Highest Branch", "assets/images/adventures/unknown.webp"),

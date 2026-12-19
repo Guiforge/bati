@@ -138,7 +138,7 @@ function buildAdventureRow(
         : a.kind === "event"
           ? t("adventures.kind_event")
           : t("adventures.kind_route"),
-    focusLabel: focusLabel(a.focus, language, t),
+    focusLabel: focusLabel(a.focus, language, t, goal),
     weeksLabel: adventureWeeksLabel(a.stepsCount, pace, t),
     stepsLabel: t("adventures.steps", {
       count: a.stepsCount,

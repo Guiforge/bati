@@ -673,7 +673,7 @@ export default function AdventureDetailsScreen() {
   }, [run]);
   const isBoss = details?.adventure.kind === "boss";
   const bossFight = state.bossFight;
-  const focusText = focusLabel(details?.adventure.focus ?? EMPTY_FOCUS, language, t);
+  const focusText = focusLabel(details?.adventure.focus ?? EMPTY_FOCUS, language, t, goal);
   const heroImage = resolveImage(details?.adventure.imagePath, getAdventureAsset);
   // Done, and nobody walking it again: the page says what it brought and leads on to the next one.
   const finished = !run && finishedCount > 0;

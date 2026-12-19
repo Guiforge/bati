@@ -95,6 +95,7 @@ import m0091 from "./0091_the_price_of_five_movements.sql";
 import m0092 from "./0092_the_highest_branch.sql";
 import m0093 from "./0093_the_beeps_they_know.sql";
 import m0094 from "./0094_the_last_nail_and_the_lanterns.sql";
+import m0095 from "./0095_hands_on_a_wall.sql";
 import journal from "./meta/_journal.json";
 
 export default {
@@ -195,5 +196,6 @@ export default {
     m0092,
     m0093,
     m0094,
+    m0095,
   },
 };

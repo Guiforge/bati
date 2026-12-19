@@ -85,7 +85,7 @@ test("a stale quest is a concrete card: its title, its reason, Start", async () 
 test("the gallery of a trained hero is not a first step", async () => {
   mockOffer = { kind: "gallery", trained: true };
   await stage();
-  expect(await screen.findByLabelText("Choose your next quest")).toBeTruthy();
+  expect(await screen.findByLabelText("Choose your next adventure")).toBeTruthy();
   expect(screen.queryByLabelText("Start your journey")).toBeNull();
 });
 
@@ -102,7 +102,7 @@ test("a day already done has no filled button, and keeps the gallery as a text l
   expect(await screen.findByLabelText("Done for today.")).toBeTruthy();
   expect(screen.getByText("Your next session: Chop Wood, 20 min")).toBeTruthy();
   expect(screen.queryByTestId("home-start-session")).toBeNull();
-  expect(screen.getByTestId("home-pick-quest")).toHaveTextContent("Pick a quest");
+  expect(screen.getByTestId("home-pick-quest")).toHaveTextContent("Choose an adventure");
 });
 
 test("with no quest to name, the first sentence stands alone", async () => {

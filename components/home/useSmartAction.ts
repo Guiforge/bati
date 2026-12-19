@@ -123,21 +123,21 @@ function stageFor(
 
   if (offer.kind === "gallery") {
     return {
-      label: t("home.pick_quest_label"),
-      subtext: t("home.quick_workout"),
+      label: t("home.pick_adventure_label"),
+      subtext: t("adventures.programmes_hint"),
       variant: "gallery",
       // A hero with sessions is not at the start of a journey, which is what the stage's own
       // fallback title says; a scene with no picture takes the stage's stand-in art.
       scene: offer.trained ? { title: t("home.pick_next"), imagePath: null } : null,
       startQuestId: null,
-      onPress: () => router.push("/(tabs)/quests" as never),
+      onPress: () => router.push("/(tabs)/adventures" as never),
     };
   }
 
   if (offer.kind === "done_today") {
     return {
       // A text link on this stage, not its button: the hero who wants more can still pick.
-      label: t("home.pick_quest_label"),
+      label: t("home.pick_adventure_label"),
       // No quest to name (a hero who only goes out): the first sentence stands alone.
       subtext: offer.next
         ? t("home.next_session", {
@@ -148,7 +148,7 @@ function stageFor(
       variant: "done",
       scene: { title: t("home.done_today"), imagePath: null },
       startQuestId: null,
-      onPress: () => router.push("/(tabs)/quests" as never),
+      onPress: () => router.push("/(tabs)/adventures" as never),
     };
   }
 

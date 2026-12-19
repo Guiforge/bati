@@ -139,7 +139,7 @@ breaks the day someone runs the emulator in French — a `testID` never does.
 |---------|-------|
 | `onboarding-hero-continue` | onboarding hero-setup screen |
 | `home-start-session` | home screen CTA, opens the offered session directly. Absent the evening of a session |
-| `home-pick-quest` | home screen link to the gallery, in place of the CTA once a session was done today |
+| `home-pick-quest` | home screen link to the adventures, in place of the CTA once a session was done today |
 | `session-complete-exercise` | active exercise footer |
 | `session-victory-continue` | victory screen |
 | `tab-adventures` | bottom tab bar |

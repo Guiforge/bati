@@ -49,7 +49,7 @@ suggests (`suggestDifficultyFromSessions`).
 | 3 | A muscle is behind in the 30-day balance, the Journal's verdict (`behindMuscles`: below half its share, after 3 sessions) | `getSuggestedQuestsForWeakAreas(1)` | "Start Quest" + the muscles it targets → **starts the session** |
 | 4 | The hero has trained (any session) and no weak muscle: a balanced veteran | `getStalestQuest()` | "Start" on the workout quest left longest (outings and deleted quests excluded, last done before today, counted in calendar days) + "Last done N days ago" → **starts the session** |
 | 5 | No session at all | - | Onboarding's first quest, "Day one" |
-| 6 | None of those | - | "Pick a quest" → the quest gallery, titled "Choose your next quest" for a hero with sessions and "Start your journey" for one with none |
+| 6 | None of those | - | "Choose an adventure" → the Adventures tab, titled "Choose your next adventure" for a hero with sessions and "Start your journey" for one with none |
 
 Rule 3 ranks quests by the behind muscles they work, minus those trained yesterday. Many quests tie
 (8 to 21 of the seeded ones, whichever three muscles are behind), so the tie rotates: never done

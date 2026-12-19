@@ -60,7 +60,8 @@ One scene, and the button does what it says.
 - **A quest that reads the position** (any outdoor slot) → "See the quest", which only opens its
   screen: the location notice lives there, and a system dialog over a countdown with no warning is
   what that notice exists to prevent.
-- **Nothing to go on** → the on-ramp art and "Pick a quest" → the gallery.
+- **Nothing to go on** → the on-ramp art and "Choose an adventure" → the Adventures tab. The same
+  link closes a day already done: that is where Home offers a goal, after the session and never before it.
 
 A kicker chip names the unusual cases: "Day one", "Adventure". Which branch fires is decided by
 [the waterfall](../gameplay/coach-planning.md).
@@ -76,6 +77,8 @@ since 2.9.0: the Journal and the village carry it.
 - **The goal chip, or a long press**, opens `OutingGoalSheet` and saves the pick through
   `withOutingGoal`: the same writer the quest screen's card uses, so the two doors cannot disagree
   about what a goal is.
+- **Choose an adventure** opens the Adventures tab. Shown after the first session while no adventure is
+  under way: the stage offers tonight's quest first, so Home never proposed one.
 - **Replay** starts the last workout (`getRecentSessionHistory`) through the same `useStartQuest`
   as the stage. A quest that reads the position is never offered there.
 

@@ -465,9 +465,9 @@ describe("useSmartAction", () => {
     await waitFor(() => expect(result.current.config).not.toBeNull());
 
     expect(result.current.config?.variant).toBe("gallery");
-    expect(result.current.config?.label).toBe("Pick a quest");
+    expect(result.current.config?.label).toBe("Choose an adventure");
     result.current.config?.onPress();
-    expect(mockPush).toHaveBeenCalledWith("/(tabs)/quests");
+    expect(mockPush).toHaveBeenCalledWith("/(tabs)/adventures");
   });
 
   describe("a hero who has trained, with nothing else to say", () => {
@@ -531,7 +531,7 @@ describe("useSmartAction", () => {
       await waitFor(() => expect(result.current.config).not.toBeNull());
 
       expect(result.current.config?.variant).toBe("gallery");
-      expect(result.current.config?.scene?.title).toBe("Choose your next quest");
+      expect(result.current.config?.scene?.title).toBe("Choose your next adventure");
     });
 
     // Audit 2026-10-11, F5: the evening of the first victory, the stage sent the hero shopping.
@@ -548,7 +548,7 @@ describe("useSmartAction", () => {
       expect(result.current.config?.subtext).toBe("Your next session: Chop Wood, 20 min");
       expect(result.current.config?.startQuestId).toBeNull();
       result.current.config?.onPress();
-      expect(mockPush).toHaveBeenCalledWith("/(tabs)/quests");
+      expect(mockPush).toHaveBeenCalledWith("/(tabs)/adventures");
     });
   });
 });

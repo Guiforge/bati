@@ -150,6 +150,12 @@ export const QUEST_ASSETS = {
   high_branch: require("@/assets/images/quests/high_branch.webp"),
   well_rope: require("@/assets/images/quests/well_rope.webp"),
   barn_beam: require("@/assets/images/quests/barn_beam.webp"),
+  forge_door: require("@/assets/images/quests/forge_door.webp"),
+  great_bellows: require("@/assets/images/quests/great_bellows.webp"),
+  smiths_anvil: require("@/assets/images/quests/smiths_anvil.webp"),
+  the_wick: require("@/assets/images/quests/the_wick.webp"),
+  high_lantern: require("@/assets/images/quests/high_lantern.webp"),
+  threshold_lantern: require("@/assets/images/quests/threshold_lantern.webp"),
 } as const;
 
 /**
@@ -200,6 +206,12 @@ export const QUEST_THUMB_ASSETS = {
   high_branch: require("@/assets/images/quests/thumbs/high_branch.webp"),
   well_rope: require("@/assets/images/quests/thumbs/well_rope.webp"),
   barn_beam: require("@/assets/images/quests/thumbs/barn_beam.webp"),
+  forge_door: require("@/assets/images/quests/thumbs/forge_door.webp"),
+  great_bellows: require("@/assets/images/quests/thumbs/great_bellows.webp"),
+  smiths_anvil: require("@/assets/images/quests/thumbs/smiths_anvil.webp"),
+  the_wick: require("@/assets/images/quests/thumbs/the_wick.webp"),
+  high_lantern: require("@/assets/images/quests/thumbs/high_lantern.webp"),
+  threshold_lantern: require("@/assets/images/quests/thumbs/threshold_lantern.webp"),
 } as const;
 
 // ============================================================

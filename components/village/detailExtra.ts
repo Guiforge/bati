@@ -50,7 +50,7 @@ export async function loadExtra(
       adventures:
         building.driver === "routes"
           ? summaries.filter((s) => s.kind !== "boss")
-          : summaries.filter((s) => s.kind === "boss" && s.timesFinished > 1),
+          : rematchedMonsters(summaries),
     };
   }
 
@@ -66,6 +66,25 @@ export async function loadExtra(
   }
 
   return null;
+}
+
+/** One line per monster beaten again, whichever adventures it fell in, like `tallyFinishedRuns`. */
+export function rematchedMonsters(
+  summaries: readonly FinishedAdventureSummary[],
+): FinishedAdventureSummary[] {
+  const byMonster = new Map<string | null, FinishedAdventureSummary>();
+  for (const s of summaries) {
+    if (s.kind !== "boss") continue;
+    const monster = s.bossImagePath ?? s.imagePath;
+    const seen = byMonster.get(monster);
+    if (!seen) {
+      byMonster.set(monster, s);
+      continue;
+    }
+    const latest = (s.lastFinishedAt ?? 0) > (seen.lastFinishedAt ?? 0) ? s : seen;
+    byMonster.set(monster, { ...latest, timesFinished: seen.timesFinished + s.timesFinished });
+  }
+  return [...byMonster.values()].filter((s) => s.timesFinished > 1);
 }
 
 async function sessionsExtra(

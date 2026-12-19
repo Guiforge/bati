@@ -118,9 +118,9 @@ Campaigns that end with a boss fight:
 
 ### Programmes (one goal)
 
-A programme is a boss adventure with one training goal, said in its description. The first is
-**The Highest Branch** (migration `0092`, "Towards your first pull-up, chapter I"): twelve sessions,
-about four weeks at three a week.
+A programme is a boss adventure with one training goal, said in its description: twelve sessions,
+about four weeks at three a week. There are three: **The Highest Branch** (pull-up, migration
+`0092`), **The Last Nail** (upper body) and **The Evening Lanterns** (yoga), both in `0094`.
 
 - **Three quests that come back**, not twelve different ones. The first and the last step are the same
   quest, so what changed between them is the hero.
@@ -131,7 +131,7 @@ about four weeks at three a week.
 - **Never promise a result in weeks.** A hero who meets every target climbs three rungs in a chapter,
   so a beginner ends it hanging from the bar, not doing pull-ups.
 
-`__tests__/pull-up-programme.test.ts` plays the twelve sessions for three heroes at three levels.
+`__tests__/programmes.test.ts` plays the twelve sessions for three heroes at three levels.
 
 A seeded adventure or quest is never renamed or deleted: hero adventures and shared files find the
 game's quests by title.

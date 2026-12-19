@@ -40,7 +40,7 @@ export function BossPanel({ fight, language }: { fight: BossFight; language: App
 
   return (
     <YStack
-      rounded="8"
+      rounded="3"
       overflow="hidden"
       borderWidth={1}
       borderColor={`${isEnraged ? "error" : "borderStrong"}`}
@@ -57,13 +57,15 @@ export function BossPanel({ fight, language }: { fight: BossFight; language: App
           )}
           style={{ width: "100%", height: "100%" }}
           contentFit="cover"
+          // The paintings are square with the head at the top: centred, the crop beheaded it.
+          contentPosition={isDefeated ? "center" : "top"}
           transition={150}
         />
 
         <LinearGradient
           colors={["transparent", rawColors.surface]}
           locations={[0, 0.9]}
-          style={{ position: "absolute", left: 0, right: 0, bottom: 0, height: ART_HEIGHT * 0.7 }}
+          style={{ position: "absolute", left: 0, right: 0, bottom: -1, height: ART_HEIGHT * 0.7 }}
           pointerEvents="none"
         />
 
@@ -107,18 +109,21 @@ export function BossPanel({ fight, language }: { fight: BossFight; language: App
           {/* Threat, as bolts, from the pool the hero is actually facing — level scaling and
               rematch tier included. The Golem's 278 and a legendary Ranger's 2230 are different
               fights, and this is where the hero decides to walk in. */}
-          <XStack
-            items="center"
-            gap={2}
-            accessibilityLabel={t("boss.threat", { rank: threatRank(fight.totalHp) })}
-          >
-            {THREAT_KEYS.slice(0, threatRank(fight.totalHp)).map((k) => (
-              <Zap key={k} size={12} color={`${isDefeated ? "textSecondary" : "error"}`} />
-            ))}
-          </XStack>
+          {isDefeated ? null : (
+            <XStack
+              items="center"
+              gap={2}
+              accessibilityLabel={t("boss.threat", { rank: threatRank(fight.totalHp) })}
+            >
+              {THREAT_KEYS.slice(0, threatRank(fight.totalHp)).map((k) => (
+                <Zap key={k} size={12} color="error" />
+              ))}
+            </XStack>
+          )}
         </XStack>
 
-        <Traits fight={fight} isEnraged={isEnraged} />
+        {/* How to beat it, until it is beaten. */}
+        {isDefeated ? null : <Traits fight={fight} isEnraged={isEnraged} />}
       </YStack>
     </YStack>
   );

@@ -63,10 +63,13 @@ function fallbackSubtitle(done: boolean, t: ReturnType<typeof useTranslation>["t
 /** The stage's one action: the filled button, or a text link once the day is done. */
 function StageAction({
   done,
+  starts,
   label,
   onPress,
 }: {
   done: boolean;
+  /** The button starts a session at once, like the tiles below that wear the same triangle. */
+  starts: boolean;
   label: string;
   onPress: () => void;
 }) {
@@ -93,7 +96,7 @@ function StageAction({
       fullWidth={false}
       flex={1}
       height={56}
-      icon={<Play size={16} color="onPrimary" />}
+      icon={starts ? <Play size={16} color="onPrimary" /> : undefined}
       onPress={onPress}
     >
       {label}
@@ -236,7 +239,12 @@ export function HomeStage({ oathStrip }: { oathStrip: boolean | null }) {
         </YStack>
 
         <XStack px="4" pt="4" gap="2-5" items="center">
-          <StageAction done={done} label={label} onPress={handlePress} />
+          <StageAction
+            done={done}
+            starts={startQuestId !== null}
+            label={label}
+            onPress={handlePress}
+          />
           {startQuestId === null ? null : (
             <YStack
               testID="home-quest-details"

@@ -28,7 +28,10 @@ jest.mock("@/db/preferences", () => ({
   },
 }));
 jest.mock("@/db/runGains", () => ({ getLastRunGains: () => mockGains() }));
-jest.mock("@/db/questConfig", () => ({ startingDifficulty: () => "medium" }));
+jest.mock("@/db/questConfig", () => ({
+  startingDifficulty: () => "medium",
+  getQuestConfig: async () => null,
+}));
 jest.mock("expo-router", () => ({
   useRouter: () => ({
     push: mockPush,
@@ -178,8 +181,12 @@ test("a locked step says so to a screen reader alone, and none is in progress be
 
   await findByText("Step 1: Step 0");
 
-  expect(getByLabelText("Step 2: Step 1, Locked").props.testID).toBe("adventure-step-1-locked");
+  expect(getByLabelText("Step 2: Step 1, BOSS, Locked").props.testID).toBe(
+    "adventure-step-1-locked",
+  );
   expect(queryByText("Locked")).toBeNull();
+  // The monster at the end is the reason to walk the road: its step says so, before any start.
+  expect(queryByText("BOSS")).toBeTruthy();
   // "In progress" on an adventure nobody had started, and on one finished with a star.
   expect(queryByText("Active")).toBeNull();
 
@@ -209,6 +216,9 @@ test("a completed adventure offers a replay and wears its stars", async () => {
   await waitFor(() => expect(getByText("★★")).toBeVisible());
 
   expect(queryByText("Start Adventure")).toBeNull();
+  // The next session is elsewhere: no level on a road already walked.
+  expect(queryByText("Medium")).toBeNull();
+  db.getFinishedRunCountsByAdventure.mockResolvedValue(new Map());
 });
 
 // The difficulty tag is the suggestion made visible: `Difficulty` is now the same type as the
@@ -436,6 +446,16 @@ describe("an adventure the hero wrote", () => {
     const game = await renderScreen();
     expect(await game.findByText("A step has lost its quest.")).toBeTruthy();
     expect(game.queryByTestId("adventure-start")).toBeNull();
+    await game.unmount();
+
+    // Finished, then broken: the rematch goes, the way to another adventure stays.
+    const counts = (require("@/db") as { getFinishedRunCountsByAdventure: jest.Mock })
+      .getFinishedRunCountsByAdventure;
+    counts.mockResolvedValueOnce(new Map([[1, 1]]));
+    db().getAdventureDetails.mockResolvedValueOnce(details("Admin"));
+    const past = await renderScreen();
+    expect(await past.findByText("A step has lost its quest.")).toBeTruthy();
+    expect(past.getByTestId("adventure-choose-next")).toBeTruthy();
   });
 
   test("a step that works the spared zone wears its line", async () => {

@@ -160,7 +160,8 @@ function posterMeta(row: AdventureRow, stepProgressLabel: string | null) {
   return [
     stepProgressLabel ?? row.weeksLabel,
     stepProgressLabel || row.programme ? null : row.stepsLabel,
-    row.durationLabel,
+    // Under way, the page prices the step to do next: another figure here was the cover quest's.
+    stepProgressLabel ? null : row.durationLabel,
     row.kitLabel,
   ]
     .filter(Boolean)
@@ -226,7 +227,7 @@ function StepTrack({
           flex={1}
           height={4}
           rounded={2}
-          bg={`${i < progress.completedCount ? "primary" : "borderStrong"}`}
+          bg={`${i < progress.completedCount ? "resourceGold" : "borderStrong"}`}
         />
       ))}
     </XStack>

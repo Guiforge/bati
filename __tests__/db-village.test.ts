@@ -206,6 +206,21 @@ describe("db/village", () => {
     const buildings = await getVillageBuildings();
     expect(buildings.find((b) => b.code === "dragon_lair")?.level).toBe(1);
     expect(buildings.find((b) => b.code === "champion_arena")?.metricValue).toBe(1);
+
+    // Another boss falls before its campaign's last step: a banner, and no rematch taken back.
+    const other = t.sqlite
+      .prepare("SELECT id FROM adventures WHERE bossImagePath LIKE '%wind_wraith%'")
+      .get() as { id: number };
+    defeatBoss(other.id, postRecut(3));
+    const later = await getVillageBuildings();
+    expect(later.find((b) => b.code === "dragon_lair")?.metricValue).toBe(2);
+    expect(later.find((b) => b.code === "champion_arena")?.metricValue).toBe(1);
+
+    // The sheet names what the level counts: one line for the monster, beaten twice.
+    const { rematchedMonsters } = require("../components/village/detailExtra");
+    const { listFinishedRunSummaries } = require("../db/adventures");
+    const lines = rematchedMonsters(await listFinishedRunSummaries());
+    expect(lines.map((l: { timesFinished: number }) => l.timesFinished)).toEqual([2]);
   });
 
   test("one finished campaign feeds one deed building", async () => {

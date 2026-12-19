@@ -171,6 +171,7 @@ export function HomeHeader({ showLevel }: { showLevel: boolean | null }) {
           {showLevel ? (
             <AppText
               variant="label"
+              px="1"
               testID="home-village-tier"
               fontSize={10}
               fontWeight="700"

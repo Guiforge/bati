@@ -144,11 +144,11 @@ export function ActiveExerciseView() {
     quest !== null && currentEx !== undefined && pocketGuarded(quest, currentEx, view);
 
   const { remainingSeconds, elapsedSeconds, isOvertime, progress } = useSessionTimer();
-  // An outing has nothing to announce. Left on the real count, this fired three ticks and a "go"
+  // An outing has nothing to announce. Left on the real count, this fired three ticks and a zero
   // from a phone in a pocket at the target mark, while the hero was a third of the way round the
   // lake. A counted set has no countdown either, and says so with null rather than the 0 its idle
   // clock reads: swapping a hold for a counted movement mid-set made that 0 sound like the hold's.
-  useCountdownCues(isOuting || currentEx?.target.type !== "time" ? null : remainingSeconds);
+  useCountdownCues(isOuting || currentEx?.target.type !== "time" ? null : remainingSeconds, "done");
   const targetValue = currentEx?.target.value ?? 0;
   // What the app asked for, when the hero set their own number over it: the fight reads this one.
   const prescribed = currentEx ? prescribedValue(currentEx) : 0;

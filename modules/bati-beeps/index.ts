@@ -1,6 +1,6 @@
 import { requireOptionalNativeModule } from "expo";
 
-/** The countdown beeps (see BatiBeepsModule.kt): a SoundPool, no MediaSession, no audio focus. */
+/** The session sounds (see BatiBeepsModule.kt): a SoundPool, no MediaSession, no audio focus. */
 export type BatiBeeps = {
   /** Decodes the cues. Idempotent. */
   load(): void;

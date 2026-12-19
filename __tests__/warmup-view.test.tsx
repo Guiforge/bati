@@ -216,14 +216,14 @@ describe("WarmupView", () => {
   /**
    * The report: no beep on any warm-up movement, only on the last one. This screen was the one
    * timed view that never called `useCountdownCues`. The wait counts down the same way, so the
-   * sounds of a warm-up are the sounds of the rest of a session: 3-2-1, then go, at every end,
-   * the transition's included.
+   * sounds of a warm-up are the sounds of the rest of a session: 3-2-1, then "done" when a
+   * movement ends and "go" when a transition does.
    */
-  it("counts down the end of every movement and transition the same way", async () => {
+  it("counts down every movement to done and every transition to go", async () => {
     await mountWarmup();
 
     await tickSeconds(WARMUP_SEQUENCE[0].seconds);
-    expect(cues()).toEqual(["tick", "tick", "tick", "go"]);
+    expect(cues()).toEqual(["tick", "tick", "tick", "done"]);
     expect(useSessionStore.getState().warmupIndex).toBe(1);
     expect(useSessionStore.getState().warmupPrep).toBe(true);
 
@@ -235,8 +235,23 @@ describe("WarmupView", () => {
     (playCue as jest.Mock).mockClear();
     await tickSeconds(WARMUP_SEQUENCE[1]?.seconds ?? 0);
 
-    expect(cues()).toEqual(["tick", "tick", "tick", "go"]);
+    expect(cues()).toEqual(["tick", "tick", "tick", "done"]);
     expect(useSessionStore.getState().warmupIndex).toBe(2);
+  });
+
+  // With the gap off there is no wait to say "go": a "done" there would tell the hero to stop.
+  it("with no gap, each movement's end starts the next, and only the last is done", async () => {
+    useSettingsStore.setState({ warmupTransition: "off" });
+    useSessionStore.setState({ warmupSequence: WARMUP_SEQUENCE.slice(0, 2) });
+    await mountWarmup();
+
+    await tickSeconds(WARMUP_SEQUENCE[0].seconds);
+    expect(cues()).toEqual(["tick", "tick", "tick", "go"]);
+    expect(useSessionStore.getState().warmupIndex).toBe(1);
+
+    (playCue as jest.Mock).mockClear();
+    await tickSeconds(WARMUP_SEQUENCE[1]?.seconds ?? 0);
+    expect(cues()).toEqual(["tick", "tick", "tick", "done"]);
   });
 
   // "Slide one arm under the other", and nothing about the other arm: thirty seconds of one side.
@@ -257,12 +272,12 @@ describe("WarmupView", () => {
 
     expect(getByTestId("warmup-sides").props.children).toBe("session.switch_sides");
 
-    // The step's end is its "go", alone. When the next step is not per side the switch countdown
+    // The step's end is its "done", alone. When the next step is not per side the switch countdown
     // stops, and it used to stop on the 0 that meant "no countdown": a switch cue 40 ms after the
-    // go, seen on the emulator, drowning it.
+    // zero, seen on the emulator, drowning it.
     (playCue as jest.Mock).mockClear();
     await tickSeconds(15);
-    expect(cues()).toEqual(["tick", "tick", "tick", "go"]);
+    expect(cues()).toEqual(["tick", "tick", "tick", "done"]);
   });
 
   it("shows the movement's description on the wait, before its clock runs", async () => {

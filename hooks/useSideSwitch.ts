@@ -7,8 +7,8 @@ import { useHaptics } from "@/hooks/useHaptics";
  *
  * Felt and heard. The phone is on the floor, and a line of text changing colour is not something
  * anyone sees from a side plank, so it vibrates whether or not the beeps are on. With them on, the
- * end of the first side counts down like the end of a set, 3-2-1, then two short beeps instead of
- * the long one: the same countdown, a different zero, so the hero does not stand up at halfway.
+ * end of the first side counts down like the end of a set, 3-2-1, then the double "switch" instead
+ * of the falling "done": the same countdown, a different zero, so the hero does not stand up at halfway.
  *
  * With a switch (`switchSeconds > 0`, a quest's hold: see `src/perSide.ts`), its end is announced
  * too, 3-2-1 and the "go" a rest ends on, and a second vibration: the second side starts now. The

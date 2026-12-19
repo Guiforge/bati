@@ -315,13 +315,15 @@ hand. `suggestDifficultyFromSessions` is the single writer of this rule
 
 ### Audio
 
-| Event | Sound |
-|-------|-------|
-| Session Start | Battle horn |
-| Exercise Complete | Sword swing |
-| Rest Start | Campfire crackle |
-| Timer Warning (5s) | Tick-tock |
-| Quest Complete | Victory fanfare |
+| Event | Cue |
+|-------|-----|
+| Last 3 seconds of a countdown | `tick`, one per second |
+| An effort starts | `go` |
+| A timed effort ends | `done` |
+| Change sides | `switch` |
+| The session is saved | `end`, except after a stop for pain |
+
+The three packs and the rules around them: the `Audio` paragraph at the end of the save section below.
 
 ### Animations
 
@@ -423,9 +425,14 @@ On "Finish", the session is committed to SQLite:
 
 - One row per exercise performed: `exerciseId`, `roundIndex`, `resultValue` (reps or seconds held)
 
-Audio: three generated beeps (`tick`, `go`, `switch`) through `modules/bati-beeps`, a SoundPool
-on the media stream: they mix under the hero's music without taking audio focus or the headset
-buttons, and a phone on vibrate still plays them. Switched off by `soundEnabled`.
+Audio: five cues through `modules/bati-beeps`: `tick` for 3-2-1, `go` when an effort starts (end of a
+rest, of a wait, of a side switch), `done` when a timed one ends, `switch` to change sides, `end` once
+the session is saved, but not after a stop for pain. A warm-up with no gap between movements says `go` at each end and `done` on the
+last. The hero picks one of three packs in Settings (`soundPack`, `constants/soundPacks.ts`): `wood` on a
+new install, `beeps` (the old sounds, with an end of their own) for a hero from before the packs, and `soft`. The
+files come from `scripts/generate-sounds.py`. It is a SoundPool on the media stream: the cues mix under
+the hero's music without taking audio focus or the headset buttons, and a phone on vibrate still plays
+them. Switched off by `soundEnabled`.
 
 ---
 

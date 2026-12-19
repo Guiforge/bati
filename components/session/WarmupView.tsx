@@ -60,9 +60,12 @@ export function WarmupView() {
   const pauseSession = useSessionStore((s) => s.pauseSession);
   const { remainingSeconds, progress } = useSessionTimer();
   // Declared above the auto-advance effect below, the same way `RestView` does it: on the render
-  // where a clock hits zero, this one runs first, so the "go" starts before the store resets the
-  // timer under it. The same cue as a rest or a timed set, for the wait and the movement alike.
-  useCountdownCues(remainingSeconds);
+  // where a clock hits zero, this one runs first, so the cue starts before the store resets the
+  // timer under it. A wait ends like a rest, on "go", and a movement like a timed set, on "done".
+  // With the gap off, the end of a movement is the start of the next: only the last one is "done".
+  const startsNext =
+    warmupPrep || (transition === "off" && warmupIndex < warmupSequence.length - 1);
+  useCountdownCues(remainingSeconds, startsNext ? "go" : "done");
 
   const [catalogue, setCatalogue] = useState<Exercise[]>([]);
 

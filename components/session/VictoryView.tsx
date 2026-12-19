@@ -56,6 +56,7 @@ import type { AppLanguage } from "@/src/i18n/deviceLanguage";
 import { localizedTitle } from "@/src/i18n/localized";
 import { reportError } from "@/src/reportError";
 import { maybeAskForReview } from "@/src/review";
+import { playCue, warm } from "@/src/sounds";
 import { useChorusStore } from "@/stores/chorus";
 import { isExpedition } from "@/stores/expedition";
 import { recordedDurationSeconds, type SaveResult, useSessionStore } from "@/stores/session";
@@ -323,6 +324,8 @@ export function VictoryView() {
   // is safe: `ensureSessionRow` makes `saveSession` idempotent.
   const runSave = useCallback(async () => {
     setSaveError(false);
+    // An outing recovered after a kill lands here with no countdown before it to load the sounds.
+    if (useSettingsStore.getState().soundEnabled) warm();
     try {
       const r = await saveSession(null);
       // The journal's own ranking (`getQuestStanding`), not a second one. A failed read is a
@@ -336,6 +339,7 @@ export function VictoryView() {
       setStanding(place);
       setResult(r);
       success();
+      if (useSettingsStore.getState().soundEnabled) playCue("end");
     } catch {
       setSaveError(true);
       showError(t("errors.save_session_failed"));

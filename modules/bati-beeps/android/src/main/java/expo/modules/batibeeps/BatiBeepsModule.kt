@@ -10,7 +10,7 @@ import expo.modules.kotlin.modules.ModuleDefinition
 import java.util.concurrent.ConcurrentHashMap
 
 /**
- * The session countdown beeps, through a SoundPool and nothing else.
+ * The session sounds, through a SoundPool and nothing else.
  *
  * They used to go through expo-audio, and every `AudioPlayer` there builds a media3 MediaSession
  * with no option to opt out. Three beep players meant three active sessions, and Android hands the
@@ -41,7 +41,7 @@ class BatiBeepsModule : Module() {
       Name("BatiBeeps")
 
       /**
-       * Decodes the three cues once. Repeat calls do nothing: the pool lives as long as the module.
+       * Decodes the cues once. Repeat calls do nothing: the pool lives as long as the module.
        * Throws rather than going quiet, so `src/sounds.ts` reports a hero whose beeps cannot load.
        */
       Function("load") {
@@ -100,13 +100,24 @@ class BatiBeepsModule : Module() {
   }
 
   private companion object {
-    // Names match `Cue` in src/sounds.ts. `beep_` because `switch` alone is a Java keyword,
-    // which aapt refuses as a resource name.
+    // `<pack>_<cue>`: the packs of constants/soundPacks.ts, the cues of src/sounds.ts.
     val CUES =
       mapOf(
-        "tick" to R.raw.beep_tick,
-        "go" to R.raw.beep_go,
-        "switch" to R.raw.beep_switch,
+        "wood_tick" to R.raw.beep_wood_tick,
+        "wood_go" to R.raw.beep_wood_go,
+        "wood_switch" to R.raw.beep_wood_switch,
+        "wood_done" to R.raw.beep_wood_done,
+        "wood_end" to R.raw.beep_wood_end,
+        "soft_tick" to R.raw.beep_soft_tick,
+        "soft_go" to R.raw.beep_soft_go,
+        "soft_switch" to R.raw.beep_soft_switch,
+        "soft_done" to R.raw.beep_soft_done,
+        "soft_end" to R.raw.beep_soft_end,
+        "beeps_tick" to R.raw.beep_beeps_tick,
+        "beeps_go" to R.raw.beep_beeps_go,
+        "beeps_switch" to R.raw.beep_beeps_switch,
+        "beeps_done" to R.raw.beep_beeps_done,
+        "beeps_end" to R.raw.beep_beeps_end,
       )
   }
 }

@@ -189,7 +189,12 @@
     "map_style_dark": "夜色",
     "map_style_fiord": "峡湾",
     "map_style_note": "夜色和峡湾是 OpenFreeMap 的样式，各自从 tiles.openfreemap.org 获取瓦片。",
-    "sound_hint": "训练提示音和村庄的环境音。"
+    "sound_hint": "训练提示音和村庄的环境音。",
+    "sound_pack": "训练提示音",
+    "sound_pack_hint": "点一下，试听下一种。",
+    "sound_pack_wood": "木头",
+    "sound_pack_soft": "柔和",
+    "sound_pack_beeps": "哔声"
   },
   "credits": {
     "title": "致谢",
@@ -229,7 +234,8 @@
     "openfreemap_styles_subtitle": "MIT 许可证",
     "openmaptiles_styles": "OpenMapTiles Dark Matter and Fiord Color",
     "openmaptiles_styles_subtitle": "代码 BSD 3-Clause，设计 CC BY 4.0，基于 Stamen 和 Paul Norman 的 CartoDB Basemaps",
-    "sounds_title": "村庄的声音",
+    "sounds_title": "声音",
+    "session_sounds_subtitle": "训练提示音，公有领域（CC0）",
     "sounds_note": "村庄的环境音来自 BigSoundBank，已进入公有领域（CC0）。无需署名，但我们还是署上了。",
     "sound_subtitle": "{{author}}，BigSoundBank，公有领域（CC0）"
   },

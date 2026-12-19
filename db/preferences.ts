@@ -2,6 +2,7 @@ import { and, eq, sql } from "drizzle-orm";
 import { getLocales } from "expo-localization";
 import { MAP_STYLE_IDS, type MapStyleId } from "@/constants/mapStyle";
 import { type OutingDisplay, parseOutingDisplay } from "@/constants/outingDisplay";
+import { SOUND_PACK_IDS, type SoundPackId } from "@/constants/soundPacks";
 import type { QualityLevel } from "@/src/engine/scene/types";
 import { reportError } from "../src/reportError";
 import { db, schema, type TransactionTx, transactionOrFallback } from "./client";
@@ -740,8 +741,8 @@ export const preferences = {
     await setPreference("hapticsEnabled", String(enabled));
   },
 
-  // The 3-2-1 countdown beeps: before the first exercise, at the end of a rest, and at the target
-  // of a timed exercise. On by default: a hero holding a plank is looking anywhere but at the
+  // The session sounds (src/sounds.ts): the 3-2-1 and what its zero means, and the end of the
+  // session. On by default: a hero holding a plank is looking anywhere but at the
   // screen, which is the whole reason the cue exists. The key predates 1.8.1 on purpose —
   // someone who switched the old (silent) Sound Effects row off had a preference, and it counts.
   async getSoundEnabled(): Promise<boolean> {
@@ -750,6 +751,16 @@ export const preferences = {
 
   async setSoundEnabled(enabled: boolean): Promise<void> {
     await setPreference("soundEnabled", String(enabled));
+  },
+
+  /** Which voice the session sounds have, per device like `soundEnabled`. Unknown reads as the default. */
+  async getSoundPack(): Promise<SoundPackId> {
+    const stored = await getPreference("soundPack");
+    return SOUND_PACK_IDS.find((id) => id === stored) ?? "wood";
+  },
+
+  async setSoundPack(pack: SoundPackId): Promise<void> {
+    await setPreference("soundPack", pack);
   },
 
   /**

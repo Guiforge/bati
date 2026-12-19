@@ -3,6 +3,7 @@ import { create } from "zustand";
 import { type AvatarId, avatarIds, isAvatarId } from "@/constants/avatars";
 import type { MapStyleId } from "@/constants/mapStyle";
 import type { OutingDisplay } from "@/constants/outingDisplay";
+import type { SoundPackId } from "@/constants/soundPacks";
 import { preferences } from "@/db";
 import type {
   DistanceUnit,
@@ -54,6 +55,8 @@ interface SettingsState {
   hapticsEnabled: boolean;
   reducedMotion: boolean;
   soundEnabled: boolean;
+  /** Which voice the session sounds have; per device. */
+  soundPack: SoundPackId;
   villagersEnabled: boolean;
   /** How distances are drawn. Storage is metres either way — constants/distanceFormat.ts. */
   distanceUnit: DistanceUnit;
@@ -87,6 +90,7 @@ interface SettingsState {
   setCustomAvatarUri: (uri: string | null) => Promise<void>;
   setHapticsEnabled: (enabled: boolean) => Promise<void>;
   setSoundEnabled: (enabled: boolean) => Promise<void>;
+  setSoundPack: (pack: SoundPackId) => Promise<void>;
   setVillagersEnabled: (enabled: boolean) => Promise<void>;
   setDistanceUnit: (unit: DistanceUnit) => Promise<void>;
   setMapTilesEnabled: (enabled: boolean) => Promise<void>;
@@ -218,6 +222,7 @@ export const useSettingsStore = create<SettingsState>((set, get) => ({
   hapticsEnabled: true,
   reducedMotion: false,
   soundEnabled: true,
+  soundPack: "wood",
   villagersEnabled: true,
   distanceUnit: "metric",
   // Off, and the same default the DB read returns for a key nobody has written: these two are
@@ -265,6 +270,11 @@ export const useSettingsStore = create<SettingsState>((set, get) => ({
   setSoundEnabled: async (enabled) => {
     set({ soundEnabled: enabled });
     await preferences.setSoundEnabled(enabled);
+  },
+
+  setSoundPack: async (pack) => {
+    set({ soundPack: pack });
+    await preferences.setSoundPack(pack);
   },
 
   setVillagersEnabled: async (enabled) => {
@@ -368,6 +378,7 @@ export const useSettingsStore = create<SettingsState>((set, get) => ({
         reducedMotion,
         villagersEnabled,
         soundEnabled,
+        soundPack,
         distanceUnit,
         mapTilesEnabled,
         mapStyle,
@@ -384,6 +395,7 @@ export const useSettingsStore = create<SettingsState>((set, get) => ({
         motion.first,
         preferences.getVillagersEnabled(),
         preferences.getSoundEnabled(),
+        preferences.getSoundPack(),
         preferences.getDistanceUnit(),
         preferences.getMapTilesEnabled(),
         preferences.getMapStyle(),
@@ -411,6 +423,7 @@ export const useSettingsStore = create<SettingsState>((set, get) => ({
         reducedMotion: osReducedMotion ?? reducedMotion,
         villagersEnabled,
         soundEnabled,
+        soundPack,
         distanceUnit,
         mapTilesEnabled,
         mapStyle,

@@ -220,6 +220,18 @@ function KindTags({ row }: { row: AdventureRow }) {
   );
 }
 
+/** The goal on the art, the loudest words of the poster. Astride its edge, the hero's feet show. */
+function PosterTitle({ row, astride }: { row: AdventureRow; astride: boolean }) {
+  if (!row.cover) return null;
+  return (
+    <YStack position="absolute" b={astride ? -TITLE_OVERHANG : "3"} l="3" r="3" z={1}>
+      <Recitatif numberOfLines={2} testID="adventure-card-title">
+        {row.goalLabel ?? row.title}
+      </Recitatif>
+    </YStack>
+  );
+}
+
 /**
  * A campaign poster: taller banner than a quest ticket, what it is for in plain words, then what it
  * asks. The step track shows up with the run: empty, it was the same twelve dashes on every card.
@@ -243,6 +255,8 @@ function AdventureCard({
       })
     : null;
   const metaLabel = posterMeta(row, stepProgressLabel);
+  // The step track needs the art's bottom edge.
+  const astride = Boolean(row.cover) && progress === null;
 
   return (
     <YStack px="5">
@@ -252,13 +266,14 @@ function AdventureCard({
         overflow="hidden"
         onPress={() => onPressAdventure(item.id)}
       >
-        <YStack height={180}>
+        <YStack height={220}>
           {row.cover ? (
             <Image
               source={row.cover}
               recyclingKey={String(item.id)}
               style={COVER_IMAGE_STYLE}
               contentFit="cover"
+              contentPosition={POSTER_POSITION}
               accessible={false}
             />
           ) : (
@@ -269,14 +284,7 @@ function AdventureCard({
           {/* Not on a programme: each ends on a monster of the top rank, so the tag told none of
               them apart, and four red bolts over a yoga programme read as its difficulty. */}
           {row.programme ? null : <KindTags row={row} />}
-          {/* The goal on the art, the loudest words of the poster; the story's name is under it. */}
-          {row.cover ? (
-            <YStack position="absolute" b="3" l="3" r="3">
-              <Recitatif numberOfLines={2} testID="adventure-card-title">
-                {row.goalLabel ?? row.title}
-              </Recitatif>
-            </YStack>
-          ) : null}
+          <PosterTitle row={row} astride={astride} />
           {row.starsLabel ? (
             <XStack
               position="absolute"
@@ -305,7 +313,7 @@ function AdventureCard({
           />
         ) : null}
 
-        <YStack gap="2" p="4">
+        <YStack gap="2" p="4" pt={astride ? TITLE_OVERHANG + 12 : "4"}>
           {/* Without a cover there is no art to carry it: the lead stays in the body. */}
           {row.cover ? null : (
             <Text
@@ -504,6 +512,11 @@ function GoalFilters({
 }
 
 // Hoisted so the list doesn't get a fresh function identity on every parent render.
+/** How far a poster's title hangs under its art. */
+const TITLE_OVERHANG = 20;
+/** The programmes' heroes stand in the upper two thirds of their picture, above the ground. */
+const POSTER_POSITION = { top: "30%", left: "50%" } as const;
+
 const ListGap = () => <YStack height={12} />;
 
 function StatusMessage({

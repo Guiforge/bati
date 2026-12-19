@@ -24,7 +24,7 @@ import { Text } from "@/components/common/Text";
 import { useToast } from "@/components/common/Toast";
 import { useConfirmDialog } from "@/components/common/useConfirmDialog";
 import { ChevronLeft, Pencil, Sparkles } from "@/components/icons";
-import { goalOf, PROGRAMMES } from "@/constants/adventureShelves";
+import { goalOf } from "@/constants/adventureShelves";
 import { type ArtSource, getAdventureAsset, getStepArt } from "@/constants/assetMap";
 import { DIFFICULTY_TEXT_TOKENS } from "@/constants/rawColors";
 import type {
@@ -1006,12 +1006,7 @@ export default function AdventureDetailsScreen() {
                     </XStack>
                   )}
 
-                  {/* Not on a programme, whose pitch opens on its goal. */}
-                  {goal &&
-                  details &&
-                  !(details.adventure.enTitle in PROGRAMMES) &&
-                  !finished &&
-                  !run ? (
+                  {goal && details && !finished && !run ? (
                     <Text fontFamily="heading" fontWeight="700" fontSize={20} color="text">
                       {t(`adventures.goal_${goal.goal}`)}
                     </Text>

@@ -4,6 +4,11 @@
   python3 scripts/generate-covers.py                    # every cover
   python3 scripts/generate-covers.py chop_wood the_golem
 
+The three programmes (highest_branch, last_nail, evening_lanterns) ship a second picture made from
+the scene below: a hero doing the programme's exercise in it, because an empty scene told nobody
+what the adventure trains. Running this script on them brings the empty scene back; the prompts of
+the shipped ones are in provenance.json.
+
 Covers are landscape scenes, not figures: they sit behind a title on the quest and adventure
 cards, so they are 4:3, empty of people, and fall off into darkness at the edges to meet the app
 background. The emptiness is stated positively in each scene ("the clearing is deserted") rather

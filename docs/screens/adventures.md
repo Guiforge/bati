@@ -26,6 +26,9 @@ The Adventures gallery is where you browse and choose a campaign to follow over 
 - **The goal leads, the story follows**: every adventure of the game names what it is for
   ("Vise ta première traction") on the art, with the story's name under it. The lines and the filter
   each one answers are `ADVENTURE_GOALS`. A line says what the hero works towards, never a result.
+- **The art shows the exercise**: on a programme's poster a hero does it inside the story's scene (a
+  push-up in front of the forge, a pull-up on the apple branch, a yoga pose between the lanterns). An
+  empty scene told nobody what the adventure trains.
 - **Filter by goal** (strength, full body, cardio, yoga), one at a time. What is under way always
   stays; a hero's own adventures show only under "All", since the app cannot tell their goal.
 - **Kit**: the card's last line ends with the equipment the steps ask for, nothing when the body is enough.

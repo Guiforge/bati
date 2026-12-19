@@ -18,7 +18,7 @@ import {
   Zap,
 } from "@/components/icons";
 import { OutingGoalSheet } from "@/components/quests/OutingGoalSheet";
-import { getQuestThumb } from "@/constants/assetMap";
+import { getAdventureAsset, getQuestThumb } from "@/constants/assetMap";
 import { formatDistance } from "@/constants/distanceFormat";
 import { CONTENT_MAX_WIDTH } from "@/constants/layout";
 import { fade, rawColors } from "@/constants/rawColors";
@@ -362,19 +362,9 @@ export function QuickActions() {
 
   return (
     <YStack pt="2-5" pb="2" gap="2">
-      <XStack px="4" items="baseline" justify="space-between" gap="3">
+      <YStack px="4">
         <SectionLabel>{t("home.quick_actions")}</SectionLabel>
-        <AppText
-          variant="label"
-          flex={1}
-          text="right"
-          fontSize={10}
-          color="textSecondary"
-          numberOfLines={1}
-        >
-          {t("home.quick_hint")}
-        </AppText>
-      </XStack>
+      </YStack>
 
       {/* One slot, one occupant: the why is a question still open, so it holds the strip until it
           is answered, and the dead end only speaks once there is one. */}
@@ -420,6 +410,50 @@ export function QuickActions() {
           ...(windowWidth > CONTENT_MAX_WIDTH ? { justifyContent: "center" } : null),
         }}
       >
+        {/* First, where a phone shows it without a swipe: the stage offers tonight's quest to nearly
+            every hero, so this is Home's way to an adventure. Gone while one is under way. */}
+        {offersAdventure ? (
+          <YStack
+            testID="home-choose-adventure"
+            flex={1}
+            minW={TILE_WIDTH}
+            maxW={CONTENT_MAX_WIDTH / 3}
+            height={tileHeight}
+            bg="surface"
+            borderWidth={1}
+            borderColor="borderStrong"
+            rounded="3"
+            overflow="hidden"
+            opacity="press:0.85"
+            scale="press:0.98"
+            onPress={() => router.push("/(tabs)/adventures" as never)}
+            accessibilityRole="button"
+            accessibilityLabel={t("home.pick_adventure_label")}
+          >
+            <Image
+              source={getAdventureAsset("highest_branch")}
+              style={[StyleSheet.absoluteFill, { opacity: 0.5 }]}
+              contentFit="cover"
+            />
+            <LinearGradient
+              colors={[fade(rawColors.bgDark, 0.1), fade(rawColors.bgDark, 0.92)]}
+              style={StyleSheet.absoluteFill}
+            />
+            <YStack flex={1} justify="flex-end" p="2" gap={4}>
+              <Sparkles size={16} color="primaryText" />
+              <AppText
+                variant="label"
+                fontSize={13}
+                fontWeight="700"
+                color="text"
+                numberOfLines={2}
+              >
+                {t("home.pick_adventure_label")}
+              </AppText>
+            </YStack>
+          </YStack>
+        ) : null}
+
         {outings.map(({ quest, exercise }) => {
           const name = localizedName(exercise, language);
           const goal = goals[quest.id] ?? null;
@@ -518,33 +552,6 @@ export function QuickActions() {
             </YStack>
           );
         })}
-
-        {/* The stage offers tonight's quest first for nearly every hero, so it never gets to offer
-            an adventure: this is Home's way to one, gone while one is under way. */}
-        {offersAdventure ? (
-          <YStack
-            testID="home-choose-adventure"
-            width={REPLAY_WIDTH}
-            height={tileHeight}
-            p="2"
-            gap={3}
-            justify="flex-end"
-            bg="surface"
-            borderWidth={1}
-            borderColor="borderStrong"
-            rounded="3"
-            opacity="press:0.85"
-            scale="press:0.98"
-            onPress={() => router.push("/(tabs)/adventures" as never)}
-            accessibilityRole="button"
-            accessibilityLabel={t("home.pick_adventure_label")}
-          >
-            <Sparkles size={16} color="primaryText" />
-            <AppText variant="label" fontSize={11} fontWeight="700" color="text" numberOfLines={2}>
-              {t("home.pick_adventure_label")}
-            </AppText>
-          </YStack>
-        ) : null}
 
         {replay ? (
           <YStack

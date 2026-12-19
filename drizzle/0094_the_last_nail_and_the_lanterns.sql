@@ -312,12 +312,12 @@ FROM steps s
 --> statement-breakpoint
 UPDATE `adventures` SET
     `bossTotalHp` = 1345,
-    `enDescription` = 'Towards your first pull-up. Get a grip on the bar and climb one rung after another.',
-    `frDescription` = 'Vers ta première traction. Accroche-toi à la barre et monte un palier après l''autre.',
-    `deDescription` = 'Auf dem Weg zu deinem ersten Klimmzug. Häng dich an die Stange und steig Stufe um Stufe höher.',
-    `esDescription` = 'Hacia tu primera dominada. Agárrate a la barra y sube un peldaño tras otro.',
-    `ruDescription` = 'К твоему первому подтягиванию. Возьмись за перекладину и поднимайся ступень за ступенью.',
-    `zhDescription` = '迈向你的第一个引体向上。抓住单杠，一级一级往上爬。'
+    `enDescription` = 'Towards your first pull-up. A sturdy table to begin with, then the bar, and your legs work too.',
+    `frDescription` = 'Vers ta première traction. Une table solide pour commencer, puis la barre, et les jambes travaillent aussi.',
+    `deDescription` = 'Auf dem Weg zu deinem ersten Klimmzug. Zuerst ein stabiler Tisch, dann die Stange, und deine Beine arbeiten mit.',
+    `esDescription` = 'Hacia tu primera dominada. Una mesa firme para empezar, luego la barra, y las piernas también trabajan.',
+    `ruDescription` = 'К твоему первому подтягиванию. Сначала крепкий стол, потом перекладина, и ноги тоже работают.',
+    `zhDescription` = '迈向你的第一个引体向上。先用一张结实的桌子，再上单杠，腿也会练到。'
 WHERE `enTitle` = 'The Highest Branch' AND `author` = 'Admin';
 --> statement-breakpoint
 -- In two moves: (questId, sortOrder) is unique, and a single + 1 meets the next row.

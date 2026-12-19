@@ -6,14 +6,16 @@ import { useTranslation } from "react-i18next";
 import { BackHandler, ScrollView, useWindowDimensions } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { type ColorTokens, H2, Text, XStack, YStack } from "tamagui";
+import { AdventureFooter } from "@/components/adventures/AdventureFooter";
 import { BossPanel } from "@/components/adventures/BossPanel";
+import { focusLabel } from "@/components/adventures/focusLabel";
 import { RunGains } from "@/components/adventures/RunGains";
 import { starsFor } from "@/components/adventures/replayStars";
 import { ShareAdventureButton } from "@/components/adventures/ShareAdventureButton";
 import { AppButton, AppIconButton } from "@/components/common/AppButton";
 import { Card } from "@/components/common/Card";
-import { Chip } from "@/components/common/Chip";
 import { Paragraph } from "@/components/common/Paragraph";
+import { Recitatif } from "@/components/common/Recitatif";
 import { Skeleton, SkeletonCard } from "@/components/common/Skeleton";
 import { StatusBand } from "@/components/common/StatusBand";
 import { Tag } from "@/components/common/Tag";
@@ -46,8 +48,8 @@ import {
 } from "@/db";
 import { type BossFight, getBossFightByAdventure } from "@/db/bossFights";
 import { canDo, kitOf } from "@/db/equipment";
+import { formatDurationEstimate } from "@/db/estimate";
 import type { Exercise } from "@/db/exercises";
-import { MUSCLE_LABELS } from "@/db/labels";
 import { preferences } from "@/db/preferences";
 import { startingDifficulty } from "@/db/questConfig";
 import { loadSlotJournal, QUEST_AS_WRITTEN, type SlotJournal } from "@/db/quests";
@@ -62,7 +64,7 @@ import {
   questOriginQuery,
 } from "@/src/adventureOrigin";
 import { formatList } from "@/src/i18n/list";
-import { localizedText, localizedTitle } from "@/src/i18n/localized";
+import { localizedName, localizedText, localizedTitle } from "@/src/i18n/localized";
 import { reportError } from "@/src/reportError";
 import { useSettingsStore } from "@/stores/settings";
 
@@ -114,20 +116,6 @@ function levelLabel(level: Difficulty, t: TFunction) {
   return t("quests.level_medium");
 }
 
-function StepStatusTag({ status }: { status: "locked" | "active" | "completed" }) {
-  const { t } = useTranslation();
-  const label =
-    status === "completed"
-      ? t("adventures.step_completed")
-      : status === "active"
-        ? t("adventures.step_active")
-        : t("adventures.step_locked");
-
-  const tone = status === "completed" || status === "active" ? "primary" : "default";
-
-  return <Tag label={label} tone={tone} />;
-}
-
 /** From this font scale (120 %) up a step's painting sits above its text. */
 const STACK_STEP_FROM_SCALE = 1.2;
 
@@ -139,13 +127,103 @@ const RAIL = 20;
 
 const STEP_ART_STYLE = { width: STEP_ART, height: STEP_ART, borderRadius: 12 } as const;
 /** A step still to come is a place the hero has not been: the art reads, dimmed rather than hidden. */
-const LOCKED_ART_STYLE = { ...STEP_ART_STYLE, opacity: 0.55 } as const;
+const LOCKED_ART_STYLE = { width: 56, height: 56, borderRadius: 8, opacity: 0.55 } as const;
 
 const STATUS_COLOR: Record<"locked" | "active" | "completed", ColorTokens> = {
   completed: "resourceGold",
   active: "primaryText",
   locked: "borderStrong",
 };
+
+/** How many times it was finished, readable on the art and off it. */
+function Stars({ count }: { count: number }) {
+  const { t } = useTranslation();
+  const stars = starsFor(count);
+  if (!stars) return null;
+  return (
+    <XStack bg="bgLight" rounded="4" px="2" py="1" borderWidth={1} borderColor="borderStrong">
+      <Text
+        fontSize={16}
+        fontWeight="700"
+        color="resourceGold"
+        accessibilityLabel={t("adventures.completed_times", { count })}
+      >
+        {stars}
+      </Text>
+    </XStack>
+  );
+}
+
+function stepTag(status: "locked" | "active" | "completed", started: boolean) {
+  // Finished from end to end, the whole road is gold: twelve "Done" tags would say it again.
+  if (status === "completed") return started ? "adventures.step_completed" : null;
+  return status === "active" && started ? "adventures.step_active" : null;
+}
+
+/**
+ * The road. Drawn as three pieces rather than one line behind the rows, because a
+ * background line has to know the row heights and these vary with the narrative.
+ */
+function RoadNode({
+  status,
+  isFirst,
+  isLast,
+}: {
+  status: "locked" | "active" | "completed";
+  isFirst: boolean;
+  isLast: boolean;
+}) {
+  const color = STATUS_COLOR[status];
+  return (
+    <YStack width={RAIL} items="center" accessible={false} pointerEvents="none">
+      <YStack width={2} height={10} bg={`${isFirst ? "transparent" : "borderStrong"}`} />
+      <YStack
+        width={NODE}
+        height={NODE}
+        rounded={NODE / 2}
+        borderWidth={2}
+        borderColor={color}
+        bg={status === "locked" ? "transparent" : color}
+      />
+      <YStack flex={1} width={2} bg={`${isLast ? "transparent" : "borderStrong"}`} />
+    </YStack>
+  );
+}
+
+/** Under a step's title: its story once open, what it is made of, and what the hero is sparing. */
+function StepDetails({
+  index,
+  narrative,
+  movements,
+  zone,
+}: {
+  index: number;
+  narrative: string;
+  movements: string | null;
+  zone: boolean;
+}) {
+  const { t } = useTranslation();
+  return (
+    <>
+      {/* The story of a step is told when it opens, never eleven steps early. */}
+      {narrative ? (
+        <Paragraph color="textSecondary" size="3">
+          {narrative}
+        </Paragraph>
+      ) : null}
+      {movements ? (
+        <Text testID="adventure-first-movements" fontSize={13} fontWeight="700" color="text">
+          {movements}
+        </Text>
+      ) : null}
+      {zone ? (
+        <Text testID={`adventure-step-${index}-zone`} fontSize={12} color="textSecondary">
+          {t("adventures.zone_step")}
+        </Text>
+      ) : null}
+    </>
+  );
+}
 
 /**
  * One station on the campaign's road.
@@ -154,7 +232,8 @@ const STATUS_COLOR: Record<"locked" | "active" | "completed", ColorTokens> = {
  * the previous step to unlock it" repeated verbatim under every locked step, while the cover above
  * took 450 px of the same screen (UX audit 2026-09-10). The sentence is gone because the road says
  * it: a step sits below the ones that unlock it, on a line the eye follows, and its node is hollow
- * until it is walked. The word in the tag keeps the meaning off colour alone.
+ * until it is walked. A locked step says the word to a screen reader only: the hollow node and the
+ * small dimmed art already show it, and eleven "Locked" tags broke the titles over three lines.
  */
 const AdventureStepRow = memo(function AdventureStepRow({
   step,
@@ -163,6 +242,8 @@ const AdventureStepRow = memo(function AdventureStepRow({
   origin,
   isFirst,
   isLast,
+  started,
+  movements,
   onContinue,
   zone,
 }: {
@@ -172,6 +253,10 @@ const AdventureStepRow = memo(function AdventureStepRow({
   origin: AdventureOrigin | null;
   isFirst: boolean;
   isLast: boolean;
+  /** A run is under way: without one, the first step is not "in progress", it is only next. */
+  started: boolean;
+  /** What the first session is made of, for a hero who has not started: at their own rung. */
+  movements: string | null;
   onContinue: () => void;
   /** The hero's own quest here would work the zone they are sparing. */
   zone: boolean;
@@ -207,24 +292,16 @@ const AdventureStepRow = memo(function AdventureStepRow({
   const narrative = localizedText(step, "narrative", langKey);
 
   const stepImage = getStepArt(step.imagePath, step.quest.imagePath);
-  const color = STATUS_COLOR[status];
+  const locked = status === "locked";
+  const heading = t("adventures.step_title", {
+    step: t("adventures.step_label", { count: step.stepIndex + 1 }),
+    title: stepTitle,
+  });
+  const tag = stepTag(status, started);
 
   return (
     <XStack gap="3">
-      {/* The road. Drawn as three pieces rather than one line behind the rows, because a
-          background line has to know the row heights and these vary with the narrative. */}
-      <YStack width={RAIL} items="center" accessible={false} pointerEvents="none">
-        <YStack width={2} height={10} bg={`${isFirst ? "transparent" : "borderStrong"}`} />
-        <YStack
-          width={NODE}
-          height={NODE}
-          rounded={NODE / 2}
-          borderWidth={2}
-          borderColor={color}
-          bg={status === "locked" ? "transparent" : color}
-        />
-        <YStack flex={1} width={2} bg={`${isLast ? "transparent" : "borderStrong"}`} />
-      </YStack>
+      <RoadNode status={status} isFirst={isFirst} isLast={isLast} />
 
       <XStack
         // The status in the id, so an end-to-end flow can assert where the campaign stands
@@ -238,6 +315,8 @@ const AdventureStepRow = memo(function AdventureStepRow({
         opacity={openQuest ? "press:0.6" : undefined}
         onPress={openQuest}
         accessibilityRole={openQuest ? "button" : undefined}
+        accessible={locked || undefined}
+        accessibilityLabel={locked ? `${heading}, ${t("adventures.step_locked")}` : undefined}
       >
         {stepImage ? (
           <Image
@@ -256,27 +335,16 @@ const AdventureStepRow = memo(function AdventureStepRow({
             gap="2"
           >
             <Text {...(stacked ? {} : { flex: 1 })} fontWeight="700" color="text">
-              {t("adventures.step_title", {
-                step: t("adventures.step_label", { count: step.stepIndex + 1 }),
-                title: stepTitle,
-              })}
+              {heading}
             </Text>
-            <StepStatusTag status={status} />
+            {tag ? <Tag label={t(tag)} tone="primary" /> : null}
           </XStack>
-          {narrative ? (
-            <Paragraph color="textSecondary" size="3" numberOfLines={3}>
-              {narrative}
-            </Paragraph>
-          ) : null}
-          {zone ? (
-            <Text
-              testID={`adventure-step-${step.stepIndex}-zone`}
-              fontSize={12}
-              color="textSecondary"
-            >
-              {t("adventures.zone_step")}
-            </Text>
-          ) : null}
+          <StepDetails
+            index={step.stepIndex}
+            narrative={locked ? "" : narrative}
+            movements={movements}
+            zone={zone}
+          />
         </YStack>
       </XStack>
     </XStack>
@@ -504,8 +572,12 @@ export default function AdventureDetailsScreen() {
   }, [run]);
   const isBoss = details?.adventure.kind === "boss";
   const bossFight = state.bossFight;
-  const focus = details?.adventure.focus ?? EMPTY_FOCUS;
+  const focusText = focusLabel(details?.adventure.focus ?? EMPTY_FOCUS, language, t);
   const heroImage = resolveImage(details?.adventure.imagePath, getAdventureAsset);
+  // Done, and nobody walking it again: the page says what it brought and leads on to the next one.
+  const finished = !run && finishedCount > 0;
+  // The hero's own keeps its title beside the two buttons, off the art.
+  const titleOnArt = heroImage !== null && !isOwn;
 
   const activeTemplateStep = useMemo(() => {
     if (!details) return null;
@@ -533,6 +605,35 @@ export default function AdventureDetailsScreen() {
       effectiveDifficulty,
     );
   }, [activeTemplateStep, state.exercisesById, state.journal, effectiveDifficulty]);
+
+  // What it asks, in the order a hero decides by: how long, then with what. Same line as the poster.
+  const metaLabel = [
+    run ? null : weeksLabel,
+    t("adventures.steps", { count: effectiveSteps.length }),
+    preview && preview.seconds > 0
+      ? t("adventures.per_session", { duration: formatDurationEstimate(preview.seconds, language) })
+      : null,
+    ...kit.map((code) => t(`equipment.${code}`)),
+  ]
+    .filter(Boolean)
+    .join(" · ");
+  const xpLabel = preview
+    ? t("adventures.reward_xp_per_step", { count: formatCount(language, preview.xp) })
+    : null;
+
+  const firstMovements =
+    run || finished || isOwn || !activeTemplateStep
+      ? null
+      : formatList(
+          activeTemplateStep.quest.exercises
+            .map(({ exerciseId: id }) => {
+              const { replaced, served } = state.journal;
+              return state.exercisesById[replaced.get(id) ?? served.get(id) ?? id];
+            })
+            .filter((exercise) => exercise !== undefined)
+            .map((exercise) => localizedName(exercise, language)),
+          language,
+        );
 
   const handleStartOrContinue = useCallback(async () => {
     if (!details || adventureId == null || isStarting) return;
@@ -587,6 +688,31 @@ export default function AdventureDetailsScreen() {
     });
   };
 
+  const startButton = (
+    <AppButton
+      testID="adventure-start"
+      onPress={onStart}
+      disabled={isStarting}
+      opacity={isStarting ? 0.6 : 1}
+      variant={finished ? "outline" : "primary"}
+      fullWidth
+      height={finished ? 48 : 60}
+      {...(finished ? {} : { borderWidth: 0 })}
+    >
+      {isStarting
+        ? t("quests.starting")
+        : isNextStepBossFight
+          ? t("adventures.fight_boss")
+          : run?.activeStep
+            ? t("adventures.continue")
+            : finishedCount > 0
+              ? t("adventures.cta_replay")
+              : t("adventures.start")}
+    </AppButton>
+  );
+
+  const rematch = unplayable ? null : startButton;
+
   if (!adventureId) {
     return (
       <YStack flex={1} bg="background" justify="center" items="center" p="6" gap="3">
@@ -639,13 +765,15 @@ export default function AdventureDetailsScreen() {
                 label={levelLabel(effectiveDifficulty, t)}
                 textColor={DIFFICULTY_TEXT_TOKENS[effectiveDifficulty]}
               />
-              {/* Only when the shown level *is* the suggestion: a pinned run displays its own
-                  starting level, and the caption would be describing something else. */}
-              {feedbackAdjusted && !run?.run.difficultyOverride ? (
-                <Paragraph color="textSecondary" size="2" numberOfLines={1}>
-                  {t("adventures.level_from_feedback")}
-                </Paragraph>
-              ) : null}
+              {/* Whose level it is: bare, a red "Difficile" read as the adventure's own. Only when it
+               *is* the suggestion: a pinned run displays the level it started at. */}
+              {run?.run.difficultyOverride ? null : (
+                <Text color="textSecondary" fontSize={11} numberOfLines={1}>
+                  {t(
+                    feedbackAdjusted ? "adventures.level_from_feedback" : "adventures.level_yours",
+                  )}
+                </Text>
+              )}
             </YStack>
           </XStack>
 
@@ -698,30 +826,35 @@ export default function AdventureDetailsScreen() {
               y={reducedMotion ? undefined : "enter:10px"}
             >
               {heroImage ? (
-                <Image
-                  source={heroImage}
-                  style={{ width: "100%", height: 180 }}
-                  contentFit="cover"
-                  transition={200}
-                  accessible={false}
-                />
+                <YStack height={180}>
+                  <Image
+                    source={heroImage}
+                    style={{ width: "100%", height: "100%" }}
+                    contentFit="cover"
+                    transition={200}
+                    accessible={false}
+                  />
+                  {titleOnArt ? (
+                    <YStack position="absolute" b="3" l="3" r="3">
+                      <Recitatif numberOfLines={2}>{title}</Recitatif>
+                    </YStack>
+                  ) : null}
+                  {titleOnArt ? (
+                    <YStack position="absolute" t="3" r="3">
+                      <Stars count={finishedCount} />
+                    </YStack>
+                  ) : null}
+                </YStack>
               ) : null}
 
               <YStack gap="2" p="4">
                 <XStack items="center" gap="3">
-                  <H2 flex={1} color="text" fontWeight="700" fontSize={26}>
-                    {title}
-                  </H2>
-                  {starsFor(finishedCount) ? (
-                    <Text
-                      fontSize={16}
-                      fontWeight="700"
-                      color="resourceGold"
-                      accessibilityLabel={t("adventures.completed_times", { count: finishedCount })}
-                    >
-                      {starsFor(finishedCount)}
-                    </Text>
-                  ) : null}
+                  {titleOnArt ? null : (
+                    <H2 flex={1} color="text" fontWeight="700" fontSize={26}>
+                      {title}
+                    </H2>
+                  )}
+                  {titleOnArt ? null : <Stars count={finishedCount} />}
                   {/* Beside the adventure's own title, which wraps: in the header they squeezed
                       its label to "Ave…" at 130%. */}
                   {isOwn && adventureId !== null ? (
@@ -739,22 +872,16 @@ export default function AdventureDetailsScreen() {
                   ) : null}
                 </XStack>
 
-                {isBoss || focus.archetype || focus.muscles.length > 0 ? (
-                  <XStack gap="2" flexWrap="wrap">
-                    {isBoss ? <Tag label={t("adventures.kind_boss")} tone="primary" /> : null}
-                    {focus.archetype ? (
-                      <Tag label={t(`quests.archetype_${focus.archetype}`)} />
-                    ) : null}
-                    {focus.muscles.map((m) => (
-                      <Tag key={m} label={MUSCLE_LABELS[m]?.[language] ?? m} />
-                    ))}
-                  </XStack>
-                ) : null}
-
                 {description ? (
-                  <Paragraph color="textSecondary" size="4" lineHeight="22px">
+                  <Paragraph color="text" size="4" lineHeight="22px">
                     {description}
                   </Paragraph>
+                ) : null}
+
+                {focusText && !finished ? (
+                  <Text fontSize={13} color="textSecondary">
+                    {focusText}
+                  </Text>
                 ) : null}
 
                 {/* Who is actually at the end of this. The `BOSS` tag above says a fight exists;
@@ -765,44 +892,16 @@ export default function AdventureDetailsScreen() {
                   </YStack>
                 ) : null}
 
-                <XStack gap="2" flexWrap="wrap" pt="2">
-                  <Chip
-                    label={t("adventures.steps", {
-                      count: effectiveSteps.length,
-                    })}
-                  />
-
-                  {weeksLabel ? <Chip label={weeksLabel} /> : null}
-
-                  {kit.map((code) => (
-                    <Chip key={code} label={t(`equipment.${code}`)} />
-                  ))}
-
-                  {preview ? (
-                    <Chip
-                      label={t("adventures.reward_xp_per_step", {
-                        count: formatCount(language, preview.xp),
-                      })}
-                      textColor="resourceGold"
-                    />
-                  ) : null}
-                </XStack>
+                {finished ? null : <AdventureFooter meta={metaLabel} xp={xpLabel} />}
               </YStack>
             </Card>
           ) : null}
 
           {/* The key re-reads them when another run finishes while this screen waits underneath. */}
-          {adventureId !== null && !run && finishedCount > 0 ? (
+          {finished ? (
             <>
               <RunGains key={finishedCount} adventureId={adventureId} />
-              {/* The last victory's "Continue" ends here: the way to the next goal, not only a rematch. */}
-              <AppButton
-                testID="adventure-choose-next"
-                variant="outline"
-                onPress={() => router.dismissTo("/adventures")}
-              >
-                {t("home.pick_adventure_label")}
-              </AppButton>
+              {rematch}
             </>
           ) : null}
 
@@ -820,7 +919,7 @@ export default function AdventureDetailsScreen() {
                       step={s}
                       status={
                         stepStatusByIndex.get(s.stepIndex) ??
-                        (offered && s.stepIndex === 0
+                        (finished || (offered && s.stepIndex === 0)
                           ? "completed"
                           : s.stepIndex === firstOpenIndex
                             ? "active"
@@ -831,11 +930,10 @@ export default function AdventureDetailsScreen() {
                       zone={worksSparedZone(s.quest, state.spared)}
                       isFirst={i === 0}
                       isLast={i === effectiveSteps.length - 1}
-                      onContinue={() => {
-                        handleStartOrContinue().catch(() => {
-                          // Error already handled via showError in handleStartOrContinue
-                        });
-                      }}
+                      started={!finished && (run !== null || offered !== null)}
+                      movements={s.stepIndex === firstOpenIndex ? firstMovements : null}
+                      // The button's own door, so it asks about the missing bar too.
+                      onContinue={onStart}
                     />
                   ))}
                 </YStack>
@@ -860,27 +958,20 @@ export default function AdventureDetailsScreen() {
             <Text testID="adventure-missing-quest" fontSize={13} color="textSecondary">
               {t(isOwn ? "adventures.missing_quest_own" : "adventures.missing_quest")}
             </Text>
-          ) : (
+          ) : finished ? (
+            // The last victory's "Continue" ends here: the next goal leads, the rematch waits above.
             <AppButton
-              testID="adventure-start"
-              onPress={onStart}
-              disabled={isStarting}
-              opacity={isStarting ? 0.6 : 1}
+              testID="adventure-choose-next"
               variant="primary"
               fullWidth
               height={60}
               borderWidth={0}
+              onPress={() => router.dismissTo("/adventures")}
             >
-              {isStarting
-                ? t("quests.starting")
-                : isNextStepBossFight
-                  ? t("adventures.fight_boss")
-                  : run?.activeStep
-                    ? t("adventures.continue")
-                    : finishedCount > 0
-                      ? t("adventures.cta_replay")
-                      : t("adventures.start")}
+              {t("home.pick_adventure_label")}
             </AppButton>
+          ) : (
+            startButton
           )}
           {run && adventureId != null && !isStarting ? (
             <AppButton

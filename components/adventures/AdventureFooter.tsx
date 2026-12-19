@@ -6,7 +6,7 @@ import { Text, XStack } from "tamagui";
  * It wraps rather than truncates. Length and steps are what a hero picks a route by, and at a
  * large font the old single row kept the XP at full width while "2 weeks" lost its ending.
  */
-export function AdventureFooter({ meta, xp }: { meta: string; xp: string }) {
+export function AdventureFooter({ meta, xp }: { meta: string; xp: string | null }) {
   return (
     <XStack
       testID="adventure-card-footer"
@@ -26,9 +26,11 @@ export function AdventureFooter({ meta, xp }: { meta: string; xp: string }) {
         {meta}
       </Text>
       {/* The reward reads in gold, the same resource colour as the quest gallery. */}
-      <Text fontSize={14} fontWeight="700" color="resourceGold">
-        {xp}
-      </Text>
+      {xp ? (
+        <Text fontSize={12} fontWeight="700" color="resourceGold">
+          {xp}
+        </Text>
+      ) : null}
     </XStack>
   );
 }

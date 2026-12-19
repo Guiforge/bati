@@ -60,7 +60,8 @@ One scene, and the button does what it says.
 - **A quest that reads the position** (any outdoor slot) → "See the quest", which only opens its
   screen: the location notice lives there, and a system dialog over a countdown with no warning is
   what that notice exists to prevent.
-- **Nothing to go on** → the on-ramp art and "Pick a quest" → the gallery.
+- **Nothing to go on** → the on-ramp art and "Choose an adventure" → the Adventures tab. The same
+  link closes a day already done: that is where Home offers a goal, after the session and never before it.
 
 A kicker chip names the unusual cases: "Day one", "Adventure". Which branch fires is decided by
 [the waterfall](../gameplay/coach-planning.md).

@@ -793,7 +793,17 @@ export default function AdventureDetailsScreen() {
 
           {/* The key re-reads them when another run finishes while this screen waits underneath. */}
           {adventureId !== null && !run && finishedCount > 0 ? (
-            <RunGains key={finishedCount} adventureId={adventureId} />
+            <>
+              <RunGains key={finishedCount} adventureId={adventureId} />
+              {/* The last victory's "Continue" ends here: the way to the next goal, not only a rematch. */}
+              <AppButton
+                testID="adventure-choose-next"
+                variant="outline"
+                onPress={() => router.dismissTo("/adventures")}
+              >
+                {t("home.pick_adventure_label")}
+              </AppButton>
+            </>
           ) : null}
 
           {effectiveSteps.length > 0 ? (

@@ -770,10 +770,13 @@ test("a finished adventure says what its last run changed, and stays quiet durin
   expect(await screen.findByText("12 sessions done")).toBeVisible();
   expect(screen.getByText("At the start: Table Row. At the end: Dead Hang.")).toBeVisible();
   expect(screen.getByText("Push-ups: 8 reps at the start, 11 reps at the end.")).toBeVisible();
+  await fireEvent.press(screen.getByTestId("adventure-choose-next"));
+  expect(mockDismissTo).toHaveBeenLastCalledWith("/adventures");
   await screen.unmount();
 
   db.getActiveAdventureRun?.mockResolvedValue({ run: { id: 2 }, steps: [], activeStep: null });
   const again = await page();
   await again.findByTestId("adventure-leave");
   expect(again.queryByTestId("run-gains")).toBeNull();
+  expect(again.queryByTestId("adventure-choose-next")).toBeNull();
 });

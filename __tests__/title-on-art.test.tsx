@@ -135,15 +135,15 @@ describe("quest cards", () => {
 describe("adventure cards", () => {
   test("with a cover, the title is a récitatif on the art and not in the body", async () => {
     mockAdventures.mockResolvedValue([
-      adventure(1, "The Long Road", "assets/images/adventures/unknown.webp"),
+      adventure(1, "The Highest Branch", "assets/images/adventures/unknown.webp"),
       adventure(2, "Bare Road", null),
     ]);
     await mount(<AdventuresGallery />);
 
     const box = await screen.findByTestId("adventure-card-title");
     expect(within(box).getByRole("header")).toBeTruthy();
-    expect(within(box).getByText("The Long Road")).toBeTruthy();
-    expect(screen.getAllByText("The Long Road")).toHaveLength(1);
+    expect(within(box).getByText("The Highest Branch")).toBeTruthy();
+    expect(screen.getAllByText("The Highest Branch")).toHaveLength(1);
     expect(screen.getAllByTestId("adventure-card-title")).toHaveLength(1);
     expect(screen.getByText("Bare Road")).toBeTruthy();
   });

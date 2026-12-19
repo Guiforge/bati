@@ -51,7 +51,7 @@ import { canDo, kitOf } from "@/db/equipment";
 import { formatDurationEstimate } from "@/db/estimate";
 import type { Exercise } from "@/db/exercises";
 import { preferences } from "@/db/preferences";
-import { startingDifficulty } from "@/db/questConfig";
+import { getQuestConfig, type QuestConfig, startingDifficulty } from "@/db/questConfig";
 import { loadSlotJournal, QUEST_AS_WRITTEN, type SlotJournal } from "@/db/quests";
 import { ADMIN_CREATOR, type EquipmentCode } from "@/db/schema";
 import { formatCount } from "@/db/targets";
@@ -95,6 +95,8 @@ type LoadedData = {
    * hero moves the difficulty, which no journal read answers.
    */
   journal: SlotJournal;
+  /** What the hero swapped in the first session's quest, so the page names what it will run. */
+  swaps: QuestConfig["swaps"];
   /** Step indexes whose quest is gone: a run cannot start on them, and the page says why. */
   missing: number[];
   /** The exercises a zone is sparing now, for the line under a hero step that would work it. */
@@ -127,7 +129,13 @@ const RAIL = 20;
 
 const STEP_ART_STYLE = { width: STEP_ART, height: STEP_ART, borderRadius: 12 } as const;
 /** A step still to come is a place the hero has not been: the art reads, dimmed rather than hidden. */
-const LOCKED_ART_STYLE = { width: 56, height: 56, borderRadius: 8, opacity: 0.55 } as const;
+const FOLDED_ART_STYLE = { width: 56, height: 56, borderRadius: 8 } as const;
+const LOCKED_ART_STYLE = { ...FOLDED_ART_STYLE, opacity: 0.55 } as const;
+
+function artStyle(locked: boolean, folded: boolean) {
+  if (locked) return LOCKED_ART_STYLE;
+  return folded ? FOLDED_ART_STYLE : STEP_ART_STYLE;
+}
 
 const STATUS_COLOR: Record<"locked" | "active" | "completed", ColorTokens> = {
   completed: "resourceGold",
@@ -154,10 +162,52 @@ function Stars({ count }: { count: number }) {
   );
 }
 
-function stepTag(status: "locked" | "active" | "completed", started: boolean) {
+function stepTag(status: "locked" | "active" | "completed", started: boolean, boss: boolean) {
+  // The monster outranks the status: without it the last step read like any other one.
+  if (boss && status !== "completed") return "adventures.kind_boss";
   // Finished from end to end, the whole road is gold: twelve "Done" tags would say it again.
   if (status === "completed") return started ? "adventures.step_completed" : null;
   return status === "active" && started ? "adventures.step_active" : null;
+}
+
+function StepHeading({
+  heading,
+  tag,
+  stacked,
+}: {
+  heading: string;
+  tag: string | null;
+  stacked: boolean;
+}) {
+  return (
+    <XStack
+      flexDirection={stacked ? "column" : "row"}
+      items="flex-start"
+      justify="space-between"
+      gap="2"
+    >
+      <Text {...(stacked ? {} : { flex: 1 })} fontWeight="700" color="text">
+        {heading}
+      </Text>
+      {tag ? <Tag label={tag} tone="primary" /> : null}
+    </XStack>
+  );
+}
+
+/** A locked row is read as one sentence, so everything it shows has to be in it. */
+function lockedStepLabel(
+  heading: string,
+  { boss, zone }: { boss: boolean; zone: boolean },
+  t: TFunction,
+) {
+  return [
+    heading,
+    boss ? t("adventures.kind_boss") : null,
+    t("adventures.step_locked"),
+    zone ? t("adventures.zone_step") : null,
+  ]
+    .filter(Boolean)
+    .join(", ");
 }
 
 /**
@@ -243,6 +293,7 @@ const AdventureStepRow = memo(function AdventureStepRow({
   isFirst,
   isLast,
   started,
+  boss,
   movements,
   onContinue,
   zone,
@@ -255,6 +306,8 @@ const AdventureStepRow = memo(function AdventureStepRow({
   isLast: boolean;
   /** A run is under way: without one, the first step is not "in progress", it is only next. */
   started: boolean;
+  /** The last step of a campaign that ends on a monster. */
+  boss: boolean;
   /** What the first session is made of, for a hero who has not started: at their own rung. */
   movements: string | null;
   onContinue: () => void;
@@ -297,7 +350,9 @@ const AdventureStepRow = memo(function AdventureStepRow({
     step: t("adventures.step_label", { count: step.stepIndex + 1 }),
     title: stepTitle,
   });
-  const tag = stepTag(status, started);
+  const tag = stepTag(status, started, boss);
+  // Walked steps fold during a run, so the one to do next is not a screen below the first.
+  const folded = locked || (started && status === "completed");
 
   return (
     <XStack gap="3">
@@ -316,32 +371,22 @@ const AdventureStepRow = memo(function AdventureStepRow({
         onPress={openQuest}
         accessibilityRole={openQuest ? "button" : undefined}
         accessible={locked || undefined}
-        accessibilityLabel={locked ? `${heading}, ${t("adventures.step_locked")}` : undefined}
+        accessibilityLabel={locked ? lockedStepLabel(heading, { boss, zone }, t) : undefined}
       >
         {stepImage ? (
           <Image
             source={stepImage}
-            style={status === "locked" ? LOCKED_ART_STYLE : STEP_ART_STYLE}
+            style={artStyle(locked, folded)}
             contentFit="cover"
             accessible={false}
           />
         ) : null}
 
         <YStack {...(stacked ? { self: "stretch" } : { flex: 1 })} gap="1">
-          <XStack
-            flexDirection={stacked ? "column" : "row"}
-            items="flex-start"
-            justify="space-between"
-            gap="2"
-          >
-            <Text {...(stacked ? {} : { flex: 1 })} fontWeight="700" color="text">
-              {heading}
-            </Text>
-            {tag ? <Tag label={t(tag)} tone="primary" /> : null}
-          </XStack>
+          <StepHeading heading={heading} tag={tag && t(tag)} stacked={stacked} />
           <StepDetails
             index={step.stepIndex}
-            narrative={locked ? "" : narrative}
+            narrative={folded ? "" : narrative}
             movements={movements}
             zone={zone}
           />
@@ -405,6 +450,7 @@ export default function AdventureDetailsScreen() {
     feedbackAdjusted: false,
     bossFight: null,
     journal: QUEST_AS_WRITTEN,
+    swaps: undefined,
     missing: [],
     spared: new Set(),
     owned: null,
@@ -459,6 +505,7 @@ export default function AdventureDetailsScreen() {
                 feedbackAdjusted: false,
                 bossFight: null,
                 journal: QUEST_AS_WRITTEN,
+                swaps: undefined,
                 missing: [],
                 spared: new Set(),
                 owned: null,
@@ -476,9 +523,13 @@ export default function AdventureDetailsScreen() {
 
             // One read for every movement of every step, so the head card can price the step at the
             // rung the hero actually works. A promise chain, like the load above it.
-            return loadSlotJournal(
-              details.steps.flatMap((s) => s.quest.exercises.map((qex) => qex.exerciseId)),
-            ).then((journal) => {
+            const firstQuestId = details.steps[offeredFirst ? 1 : 0]?.questId;
+            return Promise.all([
+              loadSlotJournal(
+                details.steps.flatMap((s) => s.quest.exercises.map((qex) => qex.exerciseId)),
+              ),
+              firstQuestId === undefined ? undefined : getQuestConfig(firstQuestId),
+            ]).then(([journal, config]) => {
               if (isStale()) return;
               setState({
                 status: "ready",
@@ -490,6 +541,7 @@ export default function AdventureDetailsScreen() {
                 feedbackAdjusted: suggestion.adjusted,
                 bossFight,
                 journal,
+                swaps: config?.swaps,
                 missing,
                 spared,
                 owned: owned && new Set(owned),
@@ -610,7 +662,12 @@ export default function AdventureDetailsScreen() {
 
   // What it asks, in the order a hero decides by: how long, then with what. Same line as the poster.
   const metaLabel = [
-    run ? null : weeksLabel,
+    run
+      ? t("adventures.step_progress", {
+          current: (run.activeStep?.stepIndex ?? 0) + 1,
+          total: effectiveSteps.length,
+        })
+      : weeksLabel,
     preview && preview.seconds > 0
       ? t("adventures.per_session", { duration: formatDurationEstimate(preview.seconds, language) })
       : null,
@@ -627,9 +684,10 @@ export default function AdventureDetailsScreen() {
       ? null
       : formatList(
           activeTemplateStep.quest.exercises
-            .map(({ exerciseId: id }) => {
+            .map(({ id: slot, exerciseId: id }) => {
               const { replaced, served } = state.journal;
-              return state.exercisesById[replaced.get(id) ?? served.get(id) ?? id];
+              const swapped = state.swaps?.[slot];
+              return state.exercisesById[swapped ?? replaced.get(id) ?? served.get(id) ?? id];
             })
             .filter((exercise) => exercise !== undefined)
             .map((exercise) => localizedName(exercise, language)),
@@ -712,7 +770,19 @@ export default function AdventureDetailsScreen() {
     </AppButton>
   );
 
-  const rematch = unplayable ? null : startButton;
+  const statusOf = (index: number) =>
+    stepStatusByIndex.get(index) ??
+    (finished || (offered && index === 0)
+      ? "completed"
+      : index === firstOpenIndex
+        ? "active"
+        : "locked");
+  const missingLine = (
+    <Text testID="adventure-missing-quest" fontSize={13} color="textSecondary">
+      {t(isOwn ? "adventures.missing_quest_own" : "adventures.missing_quest")}
+    </Text>
+  );
+  const rematch = unplayable ? missingLine : startButton;
 
   if (!adventureId) {
     return (
@@ -729,7 +799,7 @@ export default function AdventureDetailsScreen() {
 
   return (
     <YStack flex={1} bg="background">
-      <ScrollView contentContainerStyle={{ paddingBottom: run ? 160 : 100 }}>
+      <ScrollView contentContainerStyle={{ paddingBottom: 100 }}>
         <YStack p="5" pt={insets.top + 12} gap="4">
           <XStack items="center" justify="space-between" gap="2">
             {/* Same rule as the exercises header: only the title gives way. Yoga's flexShrink
@@ -760,22 +830,27 @@ export default function AdventureDetailsScreen() {
               </XStack>
             </XStack>
 
-            <YStack items="flex-end" gap="1">
-              <Tag
-                testID="adventure-level-tag"
-                label={levelLabel(effectiveDifficulty, t)}
-                textColor={DIFFICULTY_TEXT_TOKENS[effectiveDifficulty]}
-              />
-              {/* Whose level it is: bare, a red "Difficile" read as the adventure's own. Only when it
-               *is* the suggestion: a pinned run displays the level it started at. */}
-              {run?.run.difficultyOverride ? null : (
-                <Text color="textSecondary" fontSize={11} numberOfLines={1}>
-                  {t(
-                    feedbackAdjusted ? "adventures.level_from_feedback" : "adventures.level_yours",
-                  )}
-                </Text>
-              )}
-            </YStack>
+            {/* The level the next session starts at: a finished page leads elsewhere. */}
+            {finished ? null : (
+              <YStack items="flex-end" gap="1">
+                <Tag
+                  testID="adventure-level-tag"
+                  label={levelLabel(effectiveDifficulty, t)}
+                  textColor={DIFFICULTY_TEXT_TOKENS[effectiveDifficulty]}
+                />
+                {/* Whose level it is: bare, a red "Difficile" read as the adventure's own. Only when it
+                 *is* the suggestion: a pinned run displays the level it started at. */}
+                {run?.run.difficultyOverride ? null : (
+                  <Text color="textSecondary" fontSize={11} numberOfLines={1}>
+                    {t(
+                      feedbackAdjusted
+                        ? "adventures.level_from_feedback"
+                        : "adventures.level_yours",
+                    )}
+                  </Text>
+                )}
+              </YStack>
+            )}
           </XStack>
 
           {state.status === "error" ? (
@@ -921,19 +996,13 @@ export default function AdventureDetailsScreen() {
                     <AdventureStepRow
                       key={s.stepIndex}
                       step={s}
-                      status={
-                        stepStatusByIndex.get(s.stepIndex) ??
-                        (finished || (offered && s.stepIndex === 0)
-                          ? "completed"
-                          : s.stepIndex === firstOpenIndex
-                            ? "active"
-                            : "locked")
-                      }
+                      status={statusOf(s.stepIndex)}
                       adventureId={adventureId}
                       origin={origin}
                       zone={worksSparedZone(s.quest, state.spared)}
                       isFirst={i === 0}
                       isLast={i === effectiveSteps.length - 1}
+                      boss={isBoss && i === effectiveSteps.length - 1}
                       started={!finished && (run !== null || offered !== null)}
                       movements={s.stepIndex === firstOpenIndex ? firstMovements : null}
                       // The button's own door, so it asks about the missing bar too.
@@ -944,46 +1013,14 @@ export default function AdventureDetailsScreen() {
               </YStack>
             </Card>
           ) : null}
-        </YStack>
-      </ScrollView>
 
-      {/* Content scrolls edge-to-edge; this keeps the status bar readable over it. */}
-      <StatusBand />
-
-      {details ? (
-        <YStack
-          p="4"
-          bg="bgDark"
-          borderTopWidth={1}
-          borderColor="borderStrong"
-          style={{ position: "absolute", bottom: 0, left: 0, right: 0 }}
-        >
-          {unplayable ? (
-            <Text testID="adventure-missing-quest" fontSize={13} color="textSecondary">
-              {t(isOwn ? "adventures.missing_quest_own" : "adventures.missing_quest")}
-            </Text>
-          ) : finished ? (
-            // The last victory's "Continue" ends here: the next goal leads, the rematch waits above.
-            <AppButton
-              testID="adventure-choose-next"
-              variant="primary"
-              fullWidth
-              height={60}
-              borderWidth={0}
-              onPress={() => router.dismissTo("/adventures")}
-            >
-              {t("home.pick_adventure_label")}
-            </AppButton>
-          ) : (
-            startButton
-          )}
+          {/* A rare way out: at the end of the road, not under the thumb that continues. */}
           {run && adventureId != null && !isStarting ? (
             <AppButton
               testID="adventure-leave"
               variant="outline"
               fullWidth
               height={48}
-              mt="2"
               onPress={() =>
                 ask({
                   title: t("adventures.leave_title"),
@@ -1004,6 +1041,37 @@ export default function AdventureDetailsScreen() {
               {t("adventures.leave")}
             </AppButton>
           ) : null}
+        </YStack>
+      </ScrollView>
+
+      {/* Content scrolls edge-to-edge; this keeps the status bar readable over it. */}
+      <StatusBand />
+
+      {details ? (
+        <YStack
+          p="4"
+          bg="bgDark"
+          borderTopWidth={1}
+          borderColor="borderStrong"
+          style={{ position: "absolute", bottom: 0, left: 0, right: 0 }}
+        >
+          {finished ? (
+            // The last victory's "Continue" ends here: the next goal leads, the rematch waits above.
+            <AppButton
+              testID="adventure-choose-next"
+              variant="primary"
+              fullWidth
+              height={60}
+              borderWidth={0}
+              onPress={() => router.dismissTo("/adventures")}
+            >
+              {t("home.pick_adventure_label")}
+            </AppButton>
+          ) : unplayable ? (
+            missingLine
+          ) : (
+            startButton
+          )}
         </YStack>
       ) : null}
       {dialog}

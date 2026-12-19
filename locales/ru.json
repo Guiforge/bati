@@ -615,7 +615,7 @@
     "editor_new_quest": "Новое задание",
     "goal_pull_up": "Иди к первому подтягиванию",
     "goal_push_up": "Иди к настоящему отжиманию",
-    "goal_mobility": "Стань гибче",
+    "goal_mobility": "Стань гибче с йогой",
     "goal_start": "Начни спокойно",
     "goal_full_body": "Поработай всем телом",
     "goal_calm": "Тянись и укрепляй корпус",
@@ -628,7 +628,7 @@
     "filter_strength": "Сила",
     "filter_full_body": "Всё тело",
     "filter_cardio": "Кардио",
-    "filter_mobility": "Гибкость",
+    "filter_mobility": "Йога",
     "gallery_subtitle": "Выбери цель. История приложится."
   },
   "boss": {

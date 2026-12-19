@@ -549,7 +549,7 @@
     "share_too_few": "能随文件传送的章节不足 2 个。请先检查它们的任务。",
     "goal_pull_up": "向第一个引体向上努力",
     "goal_push_up": "向标准俯卧撑努力",
-    "goal_mobility": "变得更柔韧",
+    "goal_mobility": "用瑜伽变得更柔韧",
     "goal_start": "轻松入门",
     "goal_full_body": "锻炼全身",
     "goal_calm": "拉伸并稳住核心",
@@ -562,7 +562,7 @@
     "filter_strength": "力量",
     "filter_full_body": "全身",
     "filter_cardio": "有氧",
-    "filter_mobility": "柔韧",
+    "filter_mobility": "瑜伽",
     "gallery_subtitle": "选一个目标，故事随之展开。"
   },
   "boss": {

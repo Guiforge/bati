@@ -593,7 +593,7 @@
     "editor_new_quest": "Nueva misión",
     "goal_pull_up": "Ve a por tu primera dominada",
     "goal_push_up": "Ve a por una flexión completa",
-    "goal_mobility": "Gana flexibilidad",
+    "goal_mobility": "Gana flexibilidad con yoga",
     "goal_start": "Empieza con calma",
     "goal_full_body": "Trabaja todo el cuerpo",
     "goal_calm": "Estírate y refuerza el core",
@@ -606,7 +606,7 @@
     "filter_strength": "Fuerza",
     "filter_full_body": "Cuerpo entero",
     "filter_cardio": "Cardio",
-    "filter_mobility": "Flexibilidad",
+    "filter_mobility": "Yoga",
     "gallery_subtitle": "Elige un objetivo. La historia viene con él."
   },
   "boss": {

@@ -571,7 +571,7 @@
     "editor_new_quest": "New quest",
     "goal_pull_up": "Work towards your first pull-up",
     "goal_push_up": "Work towards a real push-up",
-    "goal_mobility": "Loosen up, pose by pose",
+    "goal_mobility": "Loosen up with yoga",
     "goal_start": "Ease into training",
     "goal_full_body": "Work your whole body",
     "goal_calm": "Stretch and brace your core",
@@ -584,7 +584,7 @@
     "filter_strength": "Strength",
     "filter_full_body": "Full body",
     "filter_cardio": "Cardio",
-    "filter_mobility": "Mobility",
+    "filter_mobility": "Yoga",
     "gallery_subtitle": "Choose a goal. The story comes with it."
   },
   "boss": {

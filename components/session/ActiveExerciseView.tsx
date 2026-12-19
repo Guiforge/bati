@@ -627,8 +627,10 @@ export function ActiveExerciseView() {
                   between two sets: a mis-tap there swapped the exercise or wrote a failure. They
                   belong with "How to do it", which is the other thing a hero asks about the
                   movement rather than about the set, and the counter now stands between all
-                  three and the button. */}
-                  <XStack items="center" justify="center" gap="4" opacity={0.7} flexWrap="wrap">
+                  three and the button.
+                  Regular weight: in bold the three wrap at 130 percent on a 360 dp screen, and the
+                  second line pushes the counter under Done. */}
+                  <XStack items="center" justify="center" gap="3" opacity={0.7} flexWrap="wrap">
                     {instruction?.description ? (
                       <Pressable
                         testID="session-how-to"
@@ -637,7 +639,7 @@ export function ActiveExerciseView() {
                         accessibilityRole="button"
                         accessibilityLabel={t("session.how_to_do_it")}
                       >
-                        <AppText py="2" fontSize={12} fontWeight="700" color="textSecondary">
+                        <AppText py="2" fontSize={12} fontWeight="400" color="textSecondary">
                           {t("session.how_to_do_it")}
                         </AppText>
                       </Pressable>
@@ -662,7 +664,7 @@ export function ActiveExerciseView() {
                             <AppText
                               py="2"
                               fontSize={12}
-                              fontWeight="700"
+                              fontWeight="400"
                               color="textSecondary"
                               numberOfLines={1}
                             >
@@ -682,7 +684,7 @@ export function ActiveExerciseView() {
                             <AppText
                               py="2"
                               fontSize={12}
-                              fontWeight="700"
+                              fontWeight="400"
                               color="textSecondary"
                               numberOfLines={1}
                             >
@@ -722,7 +724,7 @@ export function ActiveExerciseView() {
                               <AppText
                                 py="2"
                                 fontSize={12}
-                                fontWeight="700"
+                                fontWeight="400"
                                 color="textSecondary"
                                 numberOfLines={1}
                               >

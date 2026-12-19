@@ -307,7 +307,9 @@ opts into `fontFamily="nocturne"` (Inter), since a font is not a theme value.
   `$body` 700, tabular, `$text`. The one state colour is overtime, `$success`, also carried by the
   flame and the "target reached" label. Session progress bars stay braise: they are the session's
   action line.
-- Body and utility reading: `NotoSans` (`$body`).
+- Body and utility reading: `NotoSans` (`$body`). Every `Text` is `components/common/Text.tsx`,
+  which sets the family (Tamagui's native `Text` sets none and drew Roboto). Only 400 and 700
+  have a face: 500 is Regular, 600 is Bold.
 - The Journal: `Inter` (`$nocturne`).
 - The **label** recipe: short, uppercase, `$body` 14/700, 2px tracking. Wide tracking belongs
   to short labels only, never body text.

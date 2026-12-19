@@ -59,7 +59,7 @@ export function ProtectCard() {
       <XStack items="center" gap="2">
         <Shield size={16} color="textSecondary" />
         <YStack flex={1}>
-          <AppText fontSize="3" fontWeight="bold" color="text">
+          <AppText fontSize="3" fontWeight="700" color="text">
             {t(TEXT[kind][0])}
           </AppText>
           <AppText fontSize="2" color="textSecondary">

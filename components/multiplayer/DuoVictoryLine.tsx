@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Text, XStack, YStack } from "tamagui";
+import { XStack, YStack } from "tamagui";
 import { AppButton } from "@/components/common/AppButton";
+import { Text } from "@/components/common/Text";
 import { fallenTogether, myWeekDays, readDuoWeek, sessionCounts } from "@/db/duo";
 import { listPairs, type Pair } from "@/db/pairs";
 import { isoWeekOf, mostAdvancedFirst } from "@/src/multiplayer/duoWeek";

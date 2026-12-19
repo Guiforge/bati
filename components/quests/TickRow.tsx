@@ -1,9 +1,10 @@
 import { Image, type ImageProps } from "expo-image";
 import type { ReactNode } from "react";
 import { Pressable } from "react-native";
-import { Text, XStack, YStack } from "tamagui";
+import { XStack, YStack } from "tamagui";
 import { Chip } from "@/components/common/Chip";
 import { SectionLabel } from "@/components/common/SectionLabel";
+import { Text } from "@/components/common/Text";
 import { Check } from "@/components/icons";
 
 /**

@@ -2,7 +2,7 @@ import type { TFunction } from "i18next";
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Keyboard } from "react-native";
-import { Text, XStack, YStack } from "tamagui";
+import { XStack, YStack } from "tamagui";
 import { AppButton } from "@/components/common/AppButton";
 import { Chip } from "@/components/common/Chip";
 import { FormSheet } from "@/components/common/FormSheet";
@@ -10,6 +10,7 @@ import { Input } from "@/components/common/Input";
 import { RuleDisclosure } from "@/components/common/RuleDisclosure";
 import { useRevealInSheet } from "@/components/common/revealInSheet";
 import { SectionLabel } from "@/components/common/SectionLabel";
+import { Text } from "@/components/common/Text";
 import { useToast } from "@/components/common/Toast";
 import { Info } from "@/components/icons";
 import {

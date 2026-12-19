@@ -2,8 +2,9 @@ import { Image } from "expo-image";
 import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { Pressable, useWindowDimensions } from "react-native";
-import { Text, View, XStack, YStack } from "tamagui";
+import { View, XStack, YStack } from "tamagui";
 import { Paragraph } from "@/components/common/Paragraph";
+import { Text } from "@/components/common/Text";
 
 import { getVillagerAsset } from "@/constants/assetMap";
 import { CONTENT_MAX_WIDTH } from "@/constants/layout";

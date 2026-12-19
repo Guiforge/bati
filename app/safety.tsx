@@ -1,10 +1,11 @@
 import { useTranslation } from "react-i18next";
 import { ScrollView as RNScrollView } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { Text, XStack, YStack } from "tamagui";
+import { XStack, YStack } from "tamagui";
 import { Card } from "@/components/common/Card";
 import { Paragraph } from "@/components/common/Paragraph";
 import { ScreenBackButton } from "@/components/common/ScreenBackButton";
+import { Text } from "@/components/common/Text";
 import { HeartPulse } from "@/components/icons";
 
 /**

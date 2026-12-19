@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
-import { Text, XStack, YStack } from "tamagui";
+import { XStack, YStack } from "tamagui";
 import { Button } from "@/components/common/Button";
+import { Text } from "@/components/common/Text";
 import { ChevronRight } from "@/components/icons";
 
 type SettingRowProps = {
@@ -57,7 +58,7 @@ export function SettingRow({
       <XStack flex={1} items="center" gap="3">
         {icon}
         <YStack flex={1}>
-          <Text fontSize="4" fontWeight="bold" color="text">
+          <Text fontSize="4" fontWeight="700" color="text">
             {label}
           </Text>
           {hint ? (

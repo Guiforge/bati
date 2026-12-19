@@ -1,10 +1,11 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Keyboard, Pressable } from "react-native";
-import { Text, XStack } from "tamagui";
+import { XStack } from "tamagui";
 import { AppButton } from "@/components/common/AppButton";
 import { FormSheet } from "@/components/common/FormSheet";
 import { Input } from "@/components/common/Input";
+import { Text } from "@/components/common/Text";
 import { Eye, EyeOff } from "@/components/icons";
 import type { SecretRequest } from "@/hooks/useBackup";
 import { reportError } from "@/src/reportError";

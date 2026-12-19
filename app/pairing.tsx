@@ -4,10 +4,11 @@ import { useTranslation } from "react-i18next";
 // biome-ignore lint/correctness/useReactNativePlatformComponents: the scanner module is Android only (expo-module.config.json), and so is the one screen that opens it.
 import { PermissionsAndroid, ScrollView, Share } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { Text, XStack, YStack } from "tamagui";
+import { XStack, YStack } from "tamagui";
 import { AppButton } from "@/components/common/AppButton";
 import { Input } from "@/components/common/Input";
 import { ScreenBackButton } from "@/components/common/ScreenBackButton";
+import { Text } from "@/components/common/Text";
 import { QrCode } from "@/components/multiplayer/QrCode";
 import { getDateTimeFormat } from "@/constants/dateFormatters";
 import { setDuel } from "@/db/duo";

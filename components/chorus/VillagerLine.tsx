@@ -1,7 +1,8 @@
 import { Image } from "expo-image";
 import { useTranslation } from "react-i18next";
-import { Text, View, XStack, YStack } from "tamagui";
+import { View, XStack, YStack } from "tamagui";
 import { Paragraph } from "@/components/common/Paragraph";
+import { Text } from "@/components/common/Text";
 
 import { getVillagerAsset } from "@/constants/assetMap";
 import { type FaceFrame, VILLAGER_FACES } from "@/constants/villagerFaces";

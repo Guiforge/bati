@@ -16,7 +16,7 @@ import {
   type TextInputInstance,
 } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { Text, XStack, YStack } from "tamagui";
+import { XStack, YStack } from "tamagui";
 import { balanceFacts, balanceSentence } from "@/components/adventures/balanceFacts";
 import { type EditorEnd, EditorEndSection } from "@/components/adventures/EditorEnd";
 import { type EditorStep, EditorStepCard } from "@/components/adventures/EditorStepCard";
@@ -29,6 +29,7 @@ import { ConfirmDialog } from "@/components/common/ConfirmDialog";
 import { ImageChoiceField } from "@/components/common/ImageChoiceField";
 import { Input } from "@/components/common/Input";
 import { StatusBand } from "@/components/common/StatusBand";
+import { Text } from "@/components/common/Text";
 import { useToast } from "@/components/common/Toast";
 import { leavesWithoutAsking, useTabLeaveGuard } from "@/components/common/useTabLeaveGuard";
 import { ChevronLeft, Plus } from "@/components/icons";

@@ -1,6 +1,7 @@
 import { useTranslation } from "react-i18next";
-import { Text, XStack, YStack } from "tamagui";
+import { XStack, YStack } from "tamagui";
 import { Card } from "@/components/common/Card";
+import { Text } from "@/components/common/Text";
 import { Info } from "@/components/icons";
 import type { Arrivals } from "@/src/questFile";
 

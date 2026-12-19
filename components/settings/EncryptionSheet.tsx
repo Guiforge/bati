@@ -3,10 +3,11 @@ import type { TFunction } from "i18next";
 import { type ReactNode, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Keyboard, Pressable } from "react-native";
-import { Text, XStack, YStack } from "tamagui";
+import { XStack, YStack } from "tamagui";
 import { AppButton } from "@/components/common/AppButton";
 import { FormSheet } from "@/components/common/FormSheet";
 import { Input } from "@/components/common/Input";
+import { Text } from "@/components/common/Text";
 import { useToast } from "@/components/common/Toast";
 import { Eye, EyeOff } from "@/components/icons";
 import { type UnlockSources, VaultUnlockFlow } from "@/components/settings/VaultUnlockFlow";
@@ -678,7 +679,7 @@ function DoneView({
         </Text>
       ) : null}
       <YStack testID="vault-warning" gap="1" bg="background" p="3" rounded="3">
-        <Text fontWeight="bold" color="text">
+        <Text fontWeight="700" color="text">
           {t("vault.doneWarnTitle")}
         </Text>
         <Text color="textSecondary">{t("vault.doneWarnBody")}</Text>

@@ -18,7 +18,7 @@ import {
   type TextInputInstance,
 } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { Separator, Text, XStack, YStack } from "tamagui";
+import { Separator, XStack, YStack } from "tamagui";
 import { AppButton, AppIconButton } from "@/components/common/AppButton";
 import { Card } from "@/components/common/Card";
 import { Chip } from "@/components/common/Chip";
@@ -27,6 +27,7 @@ import { ImageChoiceField } from "@/components/common/ImageChoiceField";
 import { Input } from "@/components/common/Input";
 import { StatusBand } from "@/components/common/StatusBand";
 import { Stepper } from "@/components/common/Stepper";
+import { Text } from "@/components/common/Text";
 import { useToast } from "@/components/common/Toast";
 import { leavesWithoutAsking, useTabLeaveGuard } from "@/components/common/useTabLeaveGuard";
 import { ChevronDown, ChevronLeft, ChevronUp, Plus, X } from "@/components/icons";

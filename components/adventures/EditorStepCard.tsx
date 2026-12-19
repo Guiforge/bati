@@ -1,9 +1,10 @@
 import { Image } from "expo-image";
 import { useTranslation } from "react-i18next";
-import { Text, XStack, YStack } from "tamagui";
+import { XStack, YStack } from "tamagui";
 import { AppIconButton } from "@/components/common/AppButton";
 import { Card } from "@/components/common/Card";
 import { Input } from "@/components/common/Input";
+import { Text } from "@/components/common/Text";
 import { ChevronDown, ChevronUp, X } from "@/components/icons";
 import { getQuestAsset } from "@/constants/assetMap";
 import { formatDurationEstimate } from "@/db/estimate";

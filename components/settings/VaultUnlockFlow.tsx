@@ -1,9 +1,10 @@
 import { useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Keyboard, Pressable } from "react-native";
-import { Text, XStack } from "tamagui";
+import { XStack } from "tamagui";
 import { AppButton } from "@/components/common/AppButton";
 import { Input } from "@/components/common/Input";
+import { Text } from "@/components/common/Text";
 import { Eye, EyeOff } from "@/components/icons";
 import { reportError } from "@/src/reportError";
 import type { UnlockResult, UnlockSource } from "@/src/vaultUnlock";

@@ -1,9 +1,10 @@
 import { Component, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { H1, Text, YStack } from "tamagui";
+import { H1, YStack } from "tamagui";
 import { Button } from "@/components/common/Button";
 import { Paragraph } from "@/components/common/Paragraph";
+import { Text } from "@/components/common/Text";
 
 interface ErrorBoundaryProps {
   children: ReactNode;

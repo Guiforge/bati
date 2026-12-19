@@ -1,6 +1,7 @@
 import { useTranslation } from "react-i18next";
-import { Text, YStack } from "tamagui";
+import { YStack } from "tamagui";
 import { Input } from "@/components/common/Input";
+import { Text } from "@/components/common/Text";
 import {
   BOSS_LINE_MOMENTS,
   clip,

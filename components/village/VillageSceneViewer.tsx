@@ -2,7 +2,8 @@ import { Image } from "expo-image";
 import { useTranslation } from "react-i18next";
 import { useWindowDimensions } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { Text, YStack } from "tamagui";
+import { YStack } from "tamagui";
+import { Text } from "@/components/common/Text";
 
 import { VillageEmbers } from "@/components/village/VillageEmbers";
 import { getVillageTierAsset } from "@/constants/assetMap";

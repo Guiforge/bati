@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { Text } from "tamagui";
+import { Text } from "@/components/common/Text";
 
 /**
  * "À toi" — the one thing a row has to say about a movement the hero wrote.

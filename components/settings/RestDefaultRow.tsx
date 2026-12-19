@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Text, XStack, YStack } from "tamagui";
+import { XStack, YStack } from "tamagui";
 import { Chip } from "@/components/common/Chip";
+import { Text } from "@/components/common/Text";
 import { Timer } from "@/components/icons";
 import { preferences } from "@/db";
 import { setRestDefault } from "@/db/quests";
@@ -47,7 +48,7 @@ export function RestDefaultRow() {
     >
       <XStack items="center" gap="3">
         <Timer size={22} color="text" />
-        <Text flex={1} fontSize="4" fontWeight="bold" color="text">
+        <Text flex={1} fontSize="4" fontWeight="700" color="text">
           {t("settings.rest_default")}
         </Text>
       </XStack>

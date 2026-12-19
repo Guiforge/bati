@@ -11,7 +11,7 @@ import {
   type TextInputInstance,
 } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { Text, XStack, YStack } from "tamagui";
+import { XStack, YStack } from "tamagui";
 import { monsterName } from "@/components/adventures/monsterName";
 import { BossLines } from "@/components/bosses/BossLines";
 import { BossPictures } from "@/components/bosses/BossPictures";
@@ -22,6 +22,7 @@ import { Chip } from "@/components/common/Chip";
 import { ConfirmDialog } from "@/components/common/ConfirmDialog";
 import { Input } from "@/components/common/Input";
 import { StatusBand } from "@/components/common/StatusBand";
+import { Text } from "@/components/common/Text";
 import { useToast } from "@/components/common/Toast";
 import { leavesWithoutAsking } from "@/components/common/useTabLeaveGuard";
 import { ChevronLeft } from "@/components/icons";

@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
-import { type ColorTokens, Text, XStack, YStack, type YStackProps } from "tamagui";
+import { type ColorTokens, XStack, YStack, type YStackProps } from "tamagui";
+import { Text } from "@/components/common/Text";
 import { Check } from "@/components/icons";
 
 export type ChipProps = Omit<YStackProps, "children"> & {

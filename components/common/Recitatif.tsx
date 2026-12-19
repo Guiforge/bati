@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
-import { Text, YStack } from "tamagui";
+import { YStack } from "tamagui";
+import { Text } from "@/components/common/Text";
 
 /**
  * The BD caption box: a title over a painting sits in an ink cartouche pinned to an edge of the

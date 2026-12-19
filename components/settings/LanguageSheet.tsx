@@ -1,7 +1,8 @@
 import { useTranslation } from "react-i18next";
-import { Text, XStack, YStack } from "tamagui";
+import { XStack, YStack } from "tamagui";
 import { Button } from "@/components/common/Button";
 import { FormSheet } from "@/components/common/FormSheet";
+import { Text } from "@/components/common/Text";
 import { Check } from "@/components/icons";
 import { APP_LANGUAGES, type AppLanguage, LANGUAGE_NAMES } from "@/src/i18n/deviceLanguage";
 
@@ -43,7 +44,7 @@ export function LanguageSheet({
             onPress={() => onPick(language)}
           >
             <XStack flex={1} items="center" gap="3">
-              <Text flex={1} fontSize="4" fontWeight="bold" color="text">
+              <Text flex={1} fontSize="4" fontWeight="700" color="text">
                 {LANGUAGE_NAMES[language]}
               </Text>
               {language === current ? <Check size={20} color="primaryText" /> : null}

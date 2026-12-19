@@ -1,5 +1,6 @@
 import { act, fireEvent, render, screen } from "@testing-library/react-native";
-import { TamaguiProvider, Text } from "tamagui";
+import { TamaguiProvider } from "tamagui";
+import { Text } from "@/components/common/Text";
 import { LiveMap } from "@/components/session/LiveMap";
 import { rawColors } from "@/constants/rawColors";
 import type { LocationFix } from "@/modules/bati-location";

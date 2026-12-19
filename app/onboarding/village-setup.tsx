@@ -3,9 +3,10 @@ import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Keyboard, KeyboardAvoidingView, Platform, StyleSheet, TextInput } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { getTokens, H2, Text, useTheme, XStack, YStack } from "tamagui";
+import { getTokens, H2, useTheme, XStack, YStack } from "tamagui";
 import { AppButton } from "@/components/common/AppButton";
 import { ScreenBackButton } from "@/components/common/ScreenBackButton";
+import { Text } from "@/components/common/Text";
 import { useToast } from "@/components/common/Toast";
 import { FirstFire } from "@/components/onboarding/FirstFire";
 import { ProgressDots } from "@/components/ProgressDots";
@@ -166,6 +167,7 @@ export default function VillageSetup() {
 const styles = StyleSheet.create({
   input: {
     height: 60,
+    fontFamily: "NotoSans_400Regular",
     textAlign: "center",
     fontSize: 22,
     borderWidth: 2,

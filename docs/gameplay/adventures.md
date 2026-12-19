@@ -118,9 +118,9 @@ Campaigns that end with a boss fight:
 
 ### Programmes (one goal)
 
-A programme is a boss adventure with one training goal, said in its description. The first is
-**The Highest Branch** (migration `0092`, "Towards your first pull-up, chapter I"): twelve sessions,
-about four weeks at three a week.
+A programme is a boss adventure with one training goal, said in its description: twelve sessions,
+about four weeks at three a week. There are three: **The Highest Branch** (pull-up, migration
+`0092`), **The Last Nail** (upper body) and **The Evening Lanterns** (yoga), both in `0094`.
 
 - **Three quests that come back**, not twelve different ones. The first and the last step are the same
   quest, so what changed between them is the hero.
@@ -130,8 +130,15 @@ about four weeks at three a week.
 - **The same band for the main movement everywhere**, or the target would jump between quests.
 - **Never promise a result in weeks.** A hero who meets every target climbs three rungs in a chapter,
   so a beginner ends it hanging from the bar, not doing pull-ups.
+- **No session past 25 minutes**, even for a hero who meets every target at `hard`.
+- **The monster lives past the eighth step** for a hero who meets every target. Targets grow at each
+  session, so pick a weakness the programme does not lead with everywhere.
+- **A yoga quest opens on Cat-Cow**: the back moves before a stretch is held. It is the one exception
+  to "the hardest movement first" (`content-invariants`).
+- **A first Dead Hang is 20 s** at `medium`, not the 30 s of the other holds served in a rep slot
+  (`retargetForMovement`, `db/targets.ts`): it carries the whole body.
 
-`__tests__/pull-up-programme.test.ts` plays the twelve sessions for three heroes at three levels.
+`__tests__/programmes.test.ts` plays the twelve sessions for three heroes at three levels.
 
 A seeded adventure or quest is never renamed or deleted: hero adventures and shared files find the
 game's quests by title.

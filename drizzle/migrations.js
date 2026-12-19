@@ -94,6 +94,7 @@ import m0090 from "./0090_iron_golem_ru_name.sql";
 import m0091 from "./0091_the_price_of_five_movements.sql";
 import m0092 from "./0092_the_highest_branch.sql";
 import m0093 from "./0093_the_beeps_they_know.sql";
+import m0094 from "./0094_the_last_nail_and_the_lanterns.sql";
 import journal from "./meta/_journal.json";
 
 export default {
@@ -193,5 +194,6 @@ export default {
     m0091,
     m0092,
     m0093,
+    m0094,
   },
 };

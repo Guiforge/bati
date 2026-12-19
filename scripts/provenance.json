@@ -94,6 +94,21 @@
     "generated": "2026-08-13",
     "post": "flat FLUX background (#1D2940) soft-mask-blended onto a radial gradient #1A2440->#0B0F19 so the edges land exactly on the app's bgDark; the emblem's stone fills are chromatically identical to the background, so a transparency cutout is impossible by design"
   },
+  "assets/images/adventures/evening_lanterns.webp": {
+    "model": "flux-3-image",
+    "provider": "Black Forest Labs (direct API)",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
+    "signed_original": {
+      "file": "cd219e1f3997d0bd.png",
+      "sha256": "cd219e1f3997d0bde1196337f557a62db44978e9036d55ceda2fb5e497284c57"
+    },
+    "prompt": "A wide shot of a quiet village lane at nightfall, a line of warm paper and iron lanterns hung from the timber porches on both sides and leading the eye to the far end, where one long dark coiling shadow lies across the cobblestones. The lane is deserted, no people, no animals. Rendered as a dark-fantasy Franco-Belgian graphic-novel illustration with thick, confident black ink outlines and flat cel-shaded color fills with hard-edged shadows. The palette is anchored in deep obsidian blue (#0B0F19) with electric-blue rim light and high-contrast volumetric lighting; the edges of the frame fall off into darkness like a soft vignette so the art blends into a dark app background. A full-bleed widescreen 4:3 landscape composition that fills the entire frame edge to edge, cinematic and immersive.",
+    "seed": null,
+    "width": 1024,
+    "height": 768,
+    "generated": "2026-12-19",
+    "reencoded": "cwebp -q 85, from evening_lanterns.jpg"
+  },
   "assets/images/adventures/guardian_oath.webp": {
     "model": "flux-2-pro-preview",
     "provider": "Black Forest Labs (direct API)",
@@ -130,6 +145,21 @@
     "height": 768,
     "generated": "2026-08-02",
     "reencoded": "cwebp -q 85, from iron_lord_conquest.jpg"
+  },
+  "assets/images/adventures/last_nail.webp": {
+    "model": "flux-3-image",
+    "provider": "Black Forest Labs (direct API)",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
+    "signed_original": {
+      "file": "56f95b1105982366.png",
+      "sha256": "56f95b110598236655da57235d4e95b75642b672d45dc5317f74dcb42890435d"
+    },
+    "prompt": "A wide shot of a village forge seen from the cobbled lane at night. The forge stands small in the left half of the picture, its heavy oak door ajar and hot orange light pouring out. In the right half, at the middle height of the frame and well above the bottom edge, one long iron nail stands driven upright into the top of an old oak stump, large and close, its head catching blue rim light and its shaft still glowing orange. The bottom of the frame is plain dark wet cobblestones. The lane is deserted, no people. Rendered as a dark-fantasy Franco-Belgian graphic-novel illustration with thick, confident black ink outlines and flat cel-shaded color fills with hard-edged shadows. The palette is anchored in deep obsidian blue (#0B0F19) with electric-blue rim light and high-contrast volumetric lighting; the edges of the frame fall off into darkness like a soft vignette so the art blends into a dark app background. A full-bleed widescreen 4:3 landscape composition that fills the entire frame edge to edge, cinematic and immersive.",
+    "seed": null,
+    "width": 1024,
+    "height": 768,
+    "generated": "2026-12-19",
+    "reencoded": "cwebp -q 85, from last_nail.jpg"
   },
   "assets/images/adventures/lumber_route.webp": {
     "model": "flux-2-pro-preview",
@@ -3013,6 +3043,21 @@
     "reencoded": "cwebp -q 85, from escape_collapsing_mine.jpg",
     "cropped": "black bars cut off: 692x519+164+125, back to 1024x768"
   },
+  "assets/images/quests/forge_door.webp": {
+    "model": "flux-3-image",
+    "provider": "Black Forest Labs (direct API)",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
+    "signed_original": {
+      "file": "c1cea0a7918666b8.png",
+      "sha256": "c1cea0a7918666b8e341bcf8ca6db23ba810c83c21c1dac33e59fcecdc7b8f4f"
+    },
+    "prompt": "A close wide shot of a massive oak forge door bound with black iron straps and rows of square nail heads, a few nails missing from their holes, a heap of coal and a shovel beside it on the cobblestones, a line of warm light under the door. The yard is deserted, no people. Rendered as a dark-fantasy Franco-Belgian graphic-novel illustration with thick, confident black ink outlines and flat cel-shaded color fills with hard-edged shadows. The palette is anchored in deep obsidian blue (#0B0F19) with electric-blue rim light and high-contrast volumetric lighting; the edges of the frame fall off into darkness like a soft vignette so the art blends into a dark app background. A full-bleed widescreen 4:3 landscape composition that fills the entire frame edge to edge, cinematic and immersive.",
+    "seed": null,
+    "width": 1024,
+    "height": 768,
+    "generated": "2026-12-19",
+    "reencoded": "cwebp -q 85, from forge_door.jpg"
+  },
   "assets/images/quests/forge_dragon_blade.webp": {
     "model": "flux-2-pro-preview",
     "provider": "Black Forest Labs (direct API)",
@@ -3057,6 +3102,21 @@
     "height": 768,
     "generated": "2026-08-02",
     "reencoded": "cwebp -q 85, from golem_strike.jpg"
+  },
+  "assets/images/quests/great_bellows.webp": {
+    "model": "flux-3-image",
+    "provider": "Black Forest Labs (direct API)",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
+    "signed_original": {
+      "file": "cf02bd69ba496387.png",
+      "sha256": "cf02bd69ba496387f2d1c7dd01a45df1118630e13d74859c0b09c1d58a13f554"
+    },
+    "prompt": "A wide shot inside a stone forge at night of one huge blacksmith's bellows lying flat on a low timber frame, seen from the side: a pear-shaped wooden top board and a matching bottom board joined all around by deep folds of brown pleated leather like an accordion, wide open and full of air, a rope tied to the long horizontal handle at its broad left end, its narrow iron nozzle at the right end pointing straight into a brick hearth full of bright embers, sparks rising up the chimney. The forge is deserted, no people. Rendered as a dark-fantasy Franco-Belgian graphic-novel illustration with thick, confident black ink outlines and flat cel-shaded color fills with hard-edged shadows. The palette is anchored in deep obsidian blue (#0B0F19) with electric-blue rim light and high-contrast volumetric lighting; the edges of the frame fall off into darkness like a soft vignette so the art blends into a dark app background. A full-bleed widescreen 4:3 landscape composition that fills the entire frame edge to edge, cinematic and immersive.",
+    "seed": null,
+    "width": 1024,
+    "height": 768,
+    "generated": "2026-12-19",
+    "reencoded": "cwebp -q 85, from great_bellows.jpg"
   },
   "assets/images/quests/guard_fortress_gate.webp": {
     "model": "flux-2-pro-preview",
@@ -3109,6 +3169,21 @@
     "height": 768,
     "generated": "2026-12-19",
     "reencoded": "cwebp -q 85, from high_branch.jpg"
+  },
+  "assets/images/quests/high_lantern.webp": {
+    "model": "flux-3-image",
+    "provider": "Black Forest Labs (direct API)",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
+    "signed_original": {
+      "file": "3871ecf9f9895059.png",
+      "sha256": "3871ecf9f9895059fed063eb781bf33660a5c8c40ec91af7aec930e7ef444ea4"
+    },
+    "prompt": "A low-angle wide shot looking up at a single iron lantern hanging from the highest beam of a timber porch at night, a warm amber flame inside it lighting the old timber golden, its chain catching the light, stars behind the roof edge. The porch is deserted, no people. Rendered as a dark-fantasy Franco-Belgian graphic-novel illustration with thick, confident black ink outlines and flat cel-shaded color fills with hard-edged shadows. The palette is anchored in deep obsidian blue (#0B0F19) with electric-blue rim light and high-contrast volumetric lighting; the edges of the frame fall off into darkness like a soft vignette so the art blends into a dark app background. A full-bleed widescreen 4:3 landscape composition that fills the entire frame edge to edge, cinematic and immersive.",
+    "seed": null,
+    "width": 1024,
+    "height": 768,
+    "generated": "2026-12-19",
+    "reencoded": "cwebp -q 85, from high_lantern.jpg"
   },
   "assets/images/quests/iron_gauntlet_challenge.webp": {
     "model": "flux-2-pro-preview",
@@ -3224,6 +3299,21 @@
     "reencoded": "cwebp -q 85, from shield_wall.jpg",
     "cropped": "black bars cut off: 708x531+158+119, back to 1024x768"
   },
+  "assets/images/quests/smiths_anvil.webp": {
+    "model": "flux-3-image",
+    "provider": "Black Forest Labs (direct API)",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
+    "signed_original": {
+      "file": "60cefc18ece32cfe.png",
+      "sha256": "60cefc18ece32cfe027adaf6b6572cbaac23714bed4bed2de23e39fe108ca0b6"
+    },
+    "prompt": "A low-angle wide shot of a black iron anvil on an oak stump in a dark forge, a heavy hammer resting across it, a neat row of freshly made glowing nails cooling beside it, a few sparks in the air. The forge is deserted, no people. Rendered as a dark-fantasy Franco-Belgian graphic-novel illustration with thick, confident black ink outlines and flat cel-shaded color fills with hard-edged shadows. The palette is anchored in deep obsidian blue (#0B0F19) with electric-blue rim light and high-contrast volumetric lighting; the edges of the frame fall off into darkness like a soft vignette so the art blends into a dark app background. A full-bleed widescreen 4:3 landscape composition that fills the entire frame edge to edge, cinematic and immersive.",
+    "seed": null,
+    "width": 1024,
+    "height": 768,
+    "generated": "2026-12-19",
+    "reencoded": "cwebp -q 85, from smiths_anvil.jpg"
+  },
   "assets/images/quests/sprint_shadowlands.webp": {
     "model": "flux-2-pro-preview",
     "provider": "Black Forest Labs (direct API)",
@@ -3282,6 +3372,36 @@
     "height": 768,
     "generated": "2026-08-17",
     "reencoded": "cwebp -q 85, from summit_trial.jpg"
+  },
+  "assets/images/quests/the_wick.webp": {
+    "model": "flux-3-image",
+    "provider": "Black Forest Labs (direct API)",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
+    "signed_original": {
+      "file": "889233b545243e2c.png",
+      "sha256": "889233b545243e2cfa1c8bd46ec3dc58d73d5b1cfdaf00dcb6330a5b608c5656"
+    },
+    "prompt": "A close wide shot of one open iron lantern standing on a wooden sill at dusk, its straight wick carrying a tall calm flame, a soft halo on the old timber around it and blue night in the window behind. The room is deserted, no people. Rendered as a dark-fantasy Franco-Belgian graphic-novel illustration with thick, confident black ink outlines and flat cel-shaded color fills with hard-edged shadows. The palette is anchored in deep obsidian blue (#0B0F19) with electric-blue rim light and high-contrast volumetric lighting; the edges of the frame fall off into darkness like a soft vignette so the art blends into a dark app background. A full-bleed widescreen 4:3 landscape composition that fills the entire frame edge to edge, cinematic and immersive.",
+    "seed": null,
+    "width": 1024,
+    "height": 768,
+    "generated": "2026-12-19",
+    "reencoded": "cwebp -q 85, from the_wick.jpg"
+  },
+  "assets/images/quests/threshold_lantern.webp": {
+    "model": "flux-3-image",
+    "provider": "Black Forest Labs (direct API)",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
+    "signed_original": {
+      "file": "f02f29226ab2a50b.png",
+      "sha256": "f02f29226ab2a50bf84f6da95ce5189dfd69a9a65cef59e1c0633483c71656a0"
+    },
+    "prompt": "A ground-level wide shot of a worn stone doorstep at night with one small lantern set on it, warm light spreading low over the cobblestones and a long dark shadow stretching away from the door. The doorstep is deserted, no people. Rendered as a dark-fantasy Franco-Belgian graphic-novel illustration with thick, confident black ink outlines and flat cel-shaded color fills with hard-edged shadows. The palette is anchored in deep obsidian blue (#0B0F19) with electric-blue rim light and high-contrast volumetric lighting; the edges of the frame fall off into darkness like a soft vignette so the art blends into a dark app background. A full-bleed widescreen 4:3 landscape composition that fills the entire frame edge to edge, cinematic and immersive.",
+    "seed": null,
+    "width": 1024,
+    "height": 768,
+    "generated": "2026-12-19",
+    "reencoded": "cwebp -q 85, from threshold_lantern.jpg"
   },
   "assets/images/quests/tower_climb.webp": {
     "model": "flux-2-pro-preview",

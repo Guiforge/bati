@@ -255,6 +255,46 @@ COVERS = [
      "A low-angle wide shot inside an old timber barn at night, one massive level roof beam "
      "crossing the frame overhead, lit by a hanging lantern, hay piled below it and moonlight "
      "cutting between the planks of the wall. The barn is deserted, no people, no animals."),
+    # The upper-body programme (0094): a forge by night, its door, its bellows, its anvil.
+    ("last_nail", "adventures",
+     "A wide shot of a village forge seen from the cobbled lane at night. The forge stands small in "
+     "the left half of the picture, its heavy oak door ajar and hot orange light pouring out. In the "
+     "right half, at the middle height of the frame and well above the bottom edge, one long iron "
+     "nail stands driven upright into the top of an old oak stump, large and close, its head catching "
+     "blue rim light and its shaft still glowing orange. The bottom of the frame is plain dark wet "
+     "cobblestones. The lane is deserted, no people."),
+    ("forge_door", "quests",
+     "A close wide shot of a massive oak forge door bound with black iron straps and rows of square "
+     "nail heads, a few nails missing from their holes, a heap of coal and a shovel beside it on the "
+     "cobblestones, a line of warm light under the door. The yard is deserted, no people."),
+    ("great_bellows", "quests",
+     "A wide shot inside a stone forge at night of one huge blacksmith's bellows lying flat on a low "
+     "timber frame, seen from the side: a pear-shaped wooden top board and a matching bottom board "
+     "joined all around by deep folds of brown pleated leather like an accordion, wide open and full "
+     "of air, a rope tied to the long horizontal handle at its broad left end, its narrow iron nozzle "
+     "at the right end pointing straight into a brick hearth full of bright embers, sparks rising up "
+     "the chimney. The forge is deserted, no people."),
+    ("smiths_anvil", "quests",
+     "A low-angle wide shot of a black iron anvil on an oak stump in a dark forge, a heavy hammer "
+     "resting across it, a neat row of freshly made glowing nails cooling beside it, a few sparks in "
+     "the air. The forge is deserted, no people."),
+    # The yoga programme (0094): three lanterns of one village, at nightfall.
+    ("evening_lanterns", "adventures",
+     "A wide shot of a quiet village lane at nightfall, a line of warm paper and iron lanterns hung "
+     "from the timber porches on both sides and leading the eye to the far end, where one long dark "
+     "coiling shadow lies across the cobblestones. The lane is deserted, no people, no animals."),
+    ("the_wick", "quests",
+     "A close wide shot of one open iron lantern standing on a wooden sill at dusk, its straight "
+     "wick carrying a tall calm flame, a soft halo on the old timber around it and blue night in the "
+     "window behind. The room is deserted, no people."),
+    ("high_lantern", "quests",
+     "A low-angle wide shot looking up at a single iron lantern hanging from the highest beam of a "
+     "timber porch at night, a warm amber flame inside it lighting the old timber golden, its chain "
+     "catching the light, stars behind the roof edge. The porch is deserted, no people."),
+    ("threshold_lantern", "quests",
+     "A ground-level wide shot of a worn stone doorstep at night with one small lantern set on it, "
+     "warm light spreading low over the cobblestones and a long dark shadow stretching away from the "
+     "door. The doorstep is deserted, no people."),
     ("guardian_oath", "adventures",
      "A wide shot of a solemn oath-hall at night: a great stone shield mounted on the far wall "
      "beneath a shaft of moonlight, a kneeling-stone worn smooth on the floor before it, candles "

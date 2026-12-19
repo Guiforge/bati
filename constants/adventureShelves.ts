@@ -8,6 +8,8 @@
  */
 export const PROGRAMMES: Readonly<Record<string, string>> = {
   "The Highest Branch": "pull_up",
+  "The Last Nail": "upper_body",
+  "The Evening Lanterns": "yoga",
 };
 
 /**

@@ -55,6 +55,7 @@ import { ReminderSection } from "@/components/settings/ReminderSection";
 import { RestDefaultRow } from "@/components/settings/RestDefaultRow";
 import { SetAsideRow } from "@/components/settings/SetAsideRow";
 import { SettingRow } from "@/components/settings/SettingRow";
+import { SoundPackRow } from "@/components/settings/SoundPackRow";
 import { StartingPointRow } from "@/components/settings/StartingPointRow";
 import { VillageNameRow } from "@/components/settings/VillageNameRow";
 import { AVATARS, type AvatarId, getAvatarSource } from "@/constants/avatars";
@@ -620,6 +621,8 @@ export default function SettingsScreen() {
               });
             }}
           />
+
+          <SoundPackRow />
 
           <SettingRow
             testID="settings-villagers"

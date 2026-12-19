@@ -13,7 +13,7 @@ import { useSettingsStore } from "@/stores/settings";
  * its own for the cases that look like they need one:
  *
  * - **Overtime.** A timed exercise keeps counting past its target, so `remainingSeconds` goes
- *   negative. `-1` and below match neither branch: "go" fires once at zero and the set stays
+ *   negative. `-1` and below match neither branch: the cue fires once at zero and the set stays
  *   silent for as long as the hero holds it.
  * - **Rep-based exercises.** No timer runs, so `remainingSeconds` is a constant `0`. That is the
  *   one value the mount must stay quiet on (see below), which is why this takes no `isTimeBased`
@@ -28,7 +28,8 @@ import { useSettingsStore } from "@/stores/settings";
  * The two crossings that *do* repeat are meant to: `addRestTime(+30)` during a rest, and the
  * remount `ActiveExerciseView` does per exercise.
  *
- * `zeroCue` is what the zero sounds like. A per-side hold counts down to its halfway mark with
+ * `zeroCue` is what the zero sounds like, so a hero who is not looking knows what just changed:
+ * `"go"` starts an effort, `"done"` ends one. A per-side hold counts down to its halfway mark with
  * `"switch"`, through this same hook, so the guards above hold for the switch too.
  *
  * `null` means "no countdown here", and is not the same as a countdown at zero. The two used to
@@ -39,6 +40,7 @@ import { useSettingsStore } from "@/stores/settings";
  */
 export function useCountdownCues(remainingSeconds: number | null, zeroCue: Cue = "go"): void {
   const soundEnabled = useSettingsStore((s) => s.soundEnabled);
+  const soundPack = useSettingsStore((s) => s.soundPack);
   // `null` until the first run, which is what tells a mount apart from a tick.
   const previousRef = useRef<number | null>(null);
 
@@ -64,7 +66,7 @@ export function useCountdownCues(remainingSeconds: number | null, zeroCue: Cue =
     // (no clock), and neither must ever sound like a set that just ended.
     if (previous === null && remainingSeconds === 0) return;
 
-    if (remainingSeconds >= 1 && remainingSeconds <= 3) playCue("tick");
-    else if (remainingSeconds === 0) playCue(zeroCue);
-  }, [remainingSeconds, soundEnabled, zeroCue]);
+    if (remainingSeconds >= 1 && remainingSeconds <= 3) playCue("tick", soundPack);
+    else if (remainingSeconds === 0) playCue(zeroCue, soundPack);
+  }, [remainingSeconds, soundEnabled, soundPack, zeroCue]);
 }

@@ -300,6 +300,19 @@ describe("db/preferences", () => {
     expect(await preferences.getMapStyle()).toBe("ember");
   });
 
+  test("the sound pack: wood by default, a round trip, an unknown id reads wood", async () => {
+    const prefs = require("../db/preferences") as typeof import("../db/preferences");
+    const { preferences } = prefs;
+
+    expect(await preferences.getSoundPack()).toBe("wood");
+    await preferences.setSoundPack("soft");
+    expect(await preferences.getSoundPack()).toBe("soft");
+
+    // A pack a newer build wrote, unknown here.
+    await prefs.setPreference("soundPack", "horns");
+    expect(await preferences.getSoundPack()).toBe("wood");
+  });
+
   test("the custom avatar: legacy path read, ported with its own date, preset as an empty row", async () => {
     const prefs = require("../db/preferences") as typeof import("../db/preferences");
     const { preferences } = prefs;

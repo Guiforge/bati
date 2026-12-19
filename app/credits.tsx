@@ -144,6 +144,18 @@ export default function CreditsScreen() {
 
           <Separator />
 
+          <CreditLink
+            title="SFX Kit, Wyzowl"
+            subtitle={t("credits.session_sounds_subtitle")}
+            url="https://github.com/wyzowl/sfx-kit"
+            onPress={openUrl}
+          />
+          <CreditLink
+            title="VCSL, Versilian Studios"
+            subtitle={t("credits.session_sounds_subtitle")}
+            url="https://github.com/sgossner/VCSL"
+            onPress={openUrl}
+          />
           {VILLAGE_SOUNDS.map((s) => (
             <CreditLink
               key={s.id}

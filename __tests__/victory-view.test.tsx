@@ -94,6 +94,15 @@ jest.mock("@/src/i18n/deviceLanguage", () => ({ getDevicePreferredAppLanguage: (
 jest.mock("@/hooks/useHaptics", () => ({
   useHaptics: () => ({ success: jest.fn(), selection: jest.fn() }),
 }));
+const mockPlayCue = jest.fn();
+// Cold until loaded, as the real one: a screen that forgets `warm` is silent here too.
+let mockWarm = false;
+jest.mock("@/src/sounds", () => ({
+  warm: () => {
+    mockWarm = true;
+  },
+  playCue: (cue: string, pack: string) => mockWarm && mockPlayCue(cue, pack),
+}));
 jest.mock("@/components/common/Toast", () => ({
   useToast: () => ({ showError: jest.fn(), showSuccess: jest.fn() }),
 }));
@@ -295,6 +304,39 @@ describe("VictoryView order and fold", () => {
     expect(view.getByTestId("progression-chart")).toBeTruthy();
     // One way: the link has done its job and goes.
     expect(view.queryByTestId("victory-see-all")).toBeNull();
+  });
+
+  // The reward is for a session that is in the journal, so a failed save must stay silent.
+  it("plays the end once the session is saved, never on a failure nor with the sounds off", async () => {
+    mockPlayCue.mockClear();
+    mockWarm = false;
+    useSettingsStore.setState({ soundEnabled: true, soundPack: "soft" });
+    const saved = await mountWithPendingSave();
+    expect(mockPlayCue).not.toHaveBeenCalled();
+    await saved.release();
+    await waitFor(() => expect(mockPlayCue.mock.calls).toEqual([["end", "soft"]]));
+    await saved.view.unmount();
+
+    mockPlayCue.mockClear();
+    const failed = await mountWithPendingSave();
+    await failed.fail();
+    await waitFor(() => expect(failed.view.getByText("common.retry")).toBeTruthy());
+    expect(mockPlayCue).not.toHaveBeenCalled();
+    await act(() => {
+      useSessionStore.setState({ saveSession: jest.fn().mockResolvedValue(saveResult) });
+    });
+    await fireEvent.press(failed.view.getByText("common.retry"));
+    await waitFor(() => expect(mockPlayCue.mock.calls).toEqual([["end", "soft"]]));
+    await failed.view.unmount();
+
+    mockPlayCue.mockClear();
+
+    useSettingsStore.setState({ soundEnabled: false });
+    const muted = await mountWithPendingSave();
+    await muted.release();
+    await waitFor(() => expect(muted.view.getByLabelText("session.feedback_hard")).toBeEnabled());
+    expect(mockPlayCue).not.toHaveBeenCalled();
+    useSettingsStore.setState({ soundEnabled: true });
   });
 
   it("shows the retry of a failed save without expanding", async () => {

@@ -51,6 +51,7 @@ const prefs = {
   getHapticsEnabled: jest.fn<Promise<boolean>, []>(),
   getVillagersEnabled: jest.fn<Promise<boolean>, []>(),
   getSoundEnabled: jest.fn<Promise<boolean>, []>(),
+  getSoundPack: jest.fn<Promise<"wood" | "soft" | "beeps">, []>(),
   getDistanceUnit: jest.fn<Promise<"metric" | "imperial">, []>(),
   getMapTilesEnabled: jest.fn<Promise<boolean>, []>(),
   getMapStyle: jest.fn<Promise<"ember" | "dark" | "fiord">, []>(),
@@ -68,6 +69,7 @@ const prefs = {
   setHapticsEnabled: jest.fn().mockResolvedValue(undefined),
   setVillagersEnabled: jest.fn().mockResolvedValue(undefined),
   setSoundEnabled: jest.fn().mockResolvedValue(undefined),
+  setSoundPack: jest.fn().mockResolvedValue(undefined),
   setDistanceUnit: jest.fn().mockResolvedValue(undefined),
   setMapTilesEnabled: jest.fn().mockResolvedValue(undefined),
   setMapStyle: jest.fn().mockResolvedValue(undefined),
@@ -126,6 +128,7 @@ function storedSettings() {
   prefs.getHapticsEnabled.mockResolvedValue(false);
   prefs.getVillagersEnabled.mockResolvedValue(false);
   prefs.getSoundEnabled.mockResolvedValue(false);
+  prefs.getSoundPack.mockResolvedValue("soft");
   prefs.getDistanceUnit.mockResolvedValue("imperial");
   prefs.getMapTilesEnabled.mockResolvedValue(true);
   prefs.getMapStyle.mockResolvedValue("fiord");
@@ -145,6 +148,7 @@ const DEFAULTS = {
   reducedMotion: false,
   villagersEnabled: true,
   soundEnabled: true,
+  soundPack: "wood" as const,
   distanceUnit: "metric" as const,
   // The two booleans here whose default is a refusal: between them they decide whether the app
   // makes a network request at all.
@@ -177,6 +181,7 @@ describe("useSettingsStore", () => {
       hapticsEnabled: false,
       villagersEnabled: false,
       soundEnabled: false,
+      soundPack: "soft",
       distanceUnit: "imperial",
       mapTilesEnabled: true,
       mapStyle: "fiord",
@@ -524,6 +529,7 @@ describe("useSettingsStore", () => {
     await s().setCustomAvatarUri("file:///picked.jpg");
     await s().setVillagersEnabled(false);
     await s().setSoundEnabled(false);
+    await s().setSoundPack("beeps");
     await s().setDistanceUnit("imperial");
     await s().setMapTilesEnabled(true);
     await s().setMapStyle("dark");
@@ -538,6 +544,7 @@ describe("useSettingsStore", () => {
       customAvatarUri: "file:///picked.jpg",
       villagersEnabled: false,
       soundEnabled: false,
+      soundPack: "beeps",
       distanceUnit: "imperial",
       mapTilesEnabled: true,
       mapStyle: "dark",
@@ -552,6 +559,7 @@ describe("useSettingsStore", () => {
     expect(prefs.setCustomAvatarUri).toHaveBeenCalledWith("file:///picked.jpg");
     expect(prefs.setVillagersEnabled).toHaveBeenCalledWith(false);
     expect(prefs.setSoundEnabled).toHaveBeenCalledWith(false);
+    expect(prefs.setSoundPack).toHaveBeenCalledWith("beeps");
     expect(prefs.setDistanceUnit).toHaveBeenCalledWith("imperial");
     expect(prefs.setMapTilesEnabled).toHaveBeenCalledWith(true);
     expect(prefs.setMapStyle).toHaveBeenCalledWith("dark");

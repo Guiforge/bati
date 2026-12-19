@@ -1,5 +1,6 @@
 import * as fs from "node:fs";
 import * as path from "node:path";
+import { SOUND_PACK_IDS } from "@/constants/soundPacks";
 import type { Cue } from "@/src/sounds";
 
 /**
@@ -66,13 +67,13 @@ describe("warm", () => {
     const { warm, playCue } = sounds();
 
     warm();
-    playCue("tick");
+    playCue("tick", "wood");
     expect(mockPlay).not.toHaveBeenCalled();
 
     warm();
-    playCue("tick");
+    playCue("tick", "wood");
     expect(mockLoad).toHaveBeenCalledTimes(2);
-    expect(mockPlay).toHaveBeenCalledWith("tick");
+    expect(mockPlay).toHaveBeenCalledWith("wood_tick");
   });
 
   test("a build without the module stays silent", () => {
@@ -81,7 +82,7 @@ describe("warm", () => {
 
     expect(() => {
       warm();
-      playCue("tick");
+      playCue("tick", "wood");
     }).not.toThrow();
     expect(mockReportError).not.toHaveBeenCalled();
   });
@@ -92,17 +93,27 @@ describe("playCue", () => {
     const { warm, playCue } = sounds();
     warm();
 
-    playCue("tick");
-    playCue("tick");
-    playCue("go");
+    playCue("tick", "wood");
+    playCue("tick", "wood");
+    playCue("go", "wood");
 
-    expect(mockPlay.mock.calls).toEqual([["tick"], ["tick"], ["go"]]);
+    expect(mockPlay.mock.calls).toEqual([["wood_tick"], ["wood_tick"], ["wood_go"]]);
+  });
+
+  test("plays the pack it is given", () => {
+    const { warm, playCue } = sounds();
+    warm();
+
+    playCue("done", "wood");
+    playCue("done", "beeps");
+
+    expect(mockPlay.mock.calls).toEqual([["wood_done"], ["beeps_done"]]);
   });
 
   test("says nothing when warm never ran", () => {
     const { playCue } = sounds();
 
-    playCue("tick");
+    playCue("tick", "wood");
 
     expect(mockPlay).not.toHaveBeenCalled();
   });
@@ -114,7 +125,7 @@ describe("playCue", () => {
       throw new Error("pool released");
     });
 
-    expect(() => playCue("go")).not.toThrow();
+    expect(() => playCue("go", "wood")).not.toThrow();
     expect(mockReportError).toHaveBeenCalledWith("sound.play", expect.any(Error));
   });
 });
@@ -146,21 +157,29 @@ test("autolinking finds the module class it ships", () => {
   expect(js).toContain('requireOptionalNativeModule<BatiBeeps>("BatiBeeps")');
 });
 
-test("every cue maps to its own raw file, and the file exists", () => {
+test("every cue of every pack maps to its own raw file, and the file exists", () => {
   const kotlin = fs.readFileSync(
     path.join(MODULE, "java", "expo", "modules", "batibeeps", "BatiBeepsModule.kt"),
     "utf8",
   );
-  const pairs = [...kotlin.matchAll(/"([a-z]+)" to R\.raw\.(\w+)/g)].map(([, cue, res]) => ({
+  const pairs = [...kotlin.matchAll(/"([a-z_]+)" to R\.raw\.(\w+)/g)].map(([, cue, res]) => ({
     cue,
     res,
   }));
-  const cues: Cue[] = ["tick", "go", "switch"];
+  // A Record, so a cue added to the type and forgotten here does not compile.
+  const cues = Object.keys({
+    tick: 1,
+    go: 1,
+    switch: 1,
+    done: 1,
+    end: 1,
+  } satisfies Record<Cue, 1>);
+  const wanted = SOUND_PACK_IDS.flatMap((pack) => cues.map((cue) => `${pack}_${cue}`));
 
-  expect(pairs.map((p) => p.cue).sort()).toEqual([...cues].sort());
+  expect(pairs.map((p) => p.cue).sort()).toEqual(wanted.sort());
   for (const { cue, res } of pairs) {
     // Named after its cue, so a swap or a copy-paste between two cues fails here.
     expect(res).toBe(`beep_${cue}`);
-    expect(fs.existsSync(path.join(MODULE, "res", "raw", `${res}.wav`))).toBe(true);
+    expect(fs.existsSync(path.join(MODULE, "res", "raw", `${res}.ogg`))).toBe(true);
   }
 });

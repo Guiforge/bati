@@ -299,7 +299,7 @@ describe("a per-side hold", () => {
   } as unknown as Quest;
 
   // The store runs side, switch, side (`setTimer`, `src/perSide.ts`); the view counts each phase
-  // down, beeps the switch rather than the end-of-set "go", starts the second side on a "go", and
+  // down, beeps the switch rather than the end-of-set "done", starts the second side on a "go", and
   // logs one side's worth.
   test("counts each side, gives a switch between them, and logs per side", async () => {
     const { playCue } = jest.requireMock("@/src/sounds") as { playCue: jest.Mock };
@@ -353,7 +353,7 @@ describe("a per-side hold", () => {
     // The bar drains the switch's own eight seconds.
     expect(screen.getByTestId("timer-bar").props.accessibilityValue.now).toBe(100);
     expect(screen.queryByText("left of 30s per side")).toBeNull();
-    expect(screen.queryByText("Let go at the beep. That is the target.")).toBeNull();
+    expect(screen.queryByText("Let go at the signal. That is the target.")).toBeNull();
     // The figure turns at the switch, so the hero sees the second side while getting into it.
     expect(scaleX()).toBe(-1);
     expect(playCue.mock.calls.map(([cue]) => cue)).toEqual(["tick", "tick", "tick", "switch"]);
@@ -368,7 +368,7 @@ describe("a per-side hold", () => {
     // The second side fills from empty, not from where the whole clock stood.
     expect(screen.getByTestId("timer-bar").props.accessibilityValue.now).toBe(0);
     // And nothing below the figure grows while the hero gets into it.
-    expect(screen.queryByText("Let go at the beep. That is the target.")).toBeNull();
+    expect(screen.queryByText("Let go at the signal. That is the target.")).toBeNull();
     expect(playCue.mock.calls.map(([cue]) => cue).slice(4)).toEqual(["tick", "tick", "tick", "go"]);
 
     await tick(3);
@@ -382,6 +382,30 @@ describe("a per-side hold", () => {
     expect(useSessionStore.getState().results[0]?.result.value).toBe(11);
     // Both sides were worked, so both are paid.
     expect(useSessionStore.getState().results[0]?.pricing?.perSide).toBe(true);
+  });
+
+  // The hero who trains without looking: the end of a set must not sound like the end of a rest.
+  test("the end of a timed set sounds done, not go", async () => {
+    const { playCue } = jest.requireMock("@/src/sounds") as { playCue: jest.Mock };
+    jest.useFakeTimers();
+    await mount(null, sidePlank);
+    await act(() => {
+      useSettingsStore.setState({ soundEnabled: true });
+      useSessionStore.setState({ timerStartTimestamp: Date.now(), timerDuration: 68 });
+    });
+    for (let second = 0; second < 70; second++) {
+      await act(() => {
+        jest.advanceTimersByTime(1_000);
+      });
+    }
+
+    // The last side's countdown, and silence in the overtime after it.
+    expect(playCue.mock.calls.map(([cue]) => cue).slice(-4)).toEqual([
+      "tick",
+      "tick",
+      "tick",
+      "done",
+    ]);
   });
 
   // 10 s on the first side, 5 on the second, with no time spent waiting on a clock for a side that

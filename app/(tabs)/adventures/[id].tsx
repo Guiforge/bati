@@ -163,10 +163,10 @@ function Stars({ count }: { count: number }) {
 }
 
 function stepTag(status: "locked" | "active" | "completed", started: boolean, boss: boolean) {
+  // The gold node says it; the word goes to a screen reader (`stepLabel`), not across the title.
+  if (status === "completed") return null;
   // The monster outranks the status: without it the last step read like any other one.
-  if (boss && status !== "completed") return "adventures.kind_boss";
-  // Finished from end to end, the whole road is gold: twelve "Done" tags would say it again.
-  if (status === "completed") return started ? "adventures.step_completed" : null;
+  if (boss) return "adventures.kind_boss";
   return status === "active" && started ? "adventures.step_active" : null;
 }
 
@@ -194,16 +194,20 @@ function StepHeading({
   );
 }
 
-/** A locked row is read as one sentence, so everything it shows has to be in it. */
-function lockedStepLabel(
+/**
+ * A folded row is read as one sentence, so everything it shows has to be in it. An open one is read
+ * through its children, story included.
+ */
+function stepLabel(
   heading: string,
+  locked: boolean,
   { boss, zone }: { boss: boolean; zone: boolean },
   t: TFunction,
 ) {
   return [
     heading,
     boss ? t("adventures.kind_boss") : null,
-    t("adventures.step_locked"),
+    t(locked ? "adventures.step_locked" : "adventures.step_completed"),
     zone ? t("adventures.zone_step") : null,
   ]
     .filter(Boolean)
@@ -371,7 +375,7 @@ const AdventureStepRow = memo(function AdventureStepRow({
         onPress={openQuest}
         accessibilityRole={openQuest ? "button" : undefined}
         accessible={locked || undefined}
-        accessibilityLabel={locked ? lockedStepLabel(heading, { boss, zone }, t) : undefined}
+        accessibilityLabel={folded ? stepLabel(heading, locked, { boss, zone }, t) : undefined}
       >
         {stepImage ? (
           <Image
@@ -951,17 +955,20 @@ export default function AdventureDetailsScreen() {
                     </XStack>
                   )}
 
-                  {description && !finished ? (
+                  {description && !finished && !run ? (
                     <Paragraph color="text" size="4" lineHeight="22px">
                       {description}
                     </Paragraph>
                   ) : null}
 
-                  {focusText && !finished ? (
+                  {focusText && !finished && !run ? (
                     <Text fontSize={13} color="textSecondary">
                       {focusText}
                     </Text>
                   ) : null}
+
+                  {/* The pitch sold the road; once on it, where you stand comes first. */}
+                  {finished ? null : <AdventureFooter meta={metaLabel} xp={xpLabel} />}
 
                   {/* Who waits at the end, how far through it you are, and what it is weak to. */}
                   {bossFight ? (
@@ -969,8 +976,6 @@ export default function AdventureDetailsScreen() {
                       <BossPanel fight={bossFight} language={language} />
                     </YStack>
                   ) : null}
-
-                  {finished ? null : <AdventureFooter meta={metaLabel} xp={xpLabel} />}
                 </YStack>
               )}
             </Card>

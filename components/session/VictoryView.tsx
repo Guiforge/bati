@@ -141,8 +141,9 @@ function FilledLevelBar({
       gap="2"
       py="2"
     >
-      <XStack items="center" justify="space-between">
-        <AppText fontFamily="body" fontWeight="700" fontSize={14} color="text">
+      <XStack items="center" gap="2">
+        {/* Takes a second line when it must: at 130 % a long title pushed the XP off the card. */}
+        <AppText flex={1} fontFamily="body" fontWeight="700" fontSize={14} color="text">
           {t("home.level_line", {
             level,
             title,
@@ -897,7 +898,7 @@ export function VictoryView() {
             >
               {t("session.feedback_title")}
             </AppText>
-            <XStack gap="3" justify="center">
+            <XStack gap="2" justify="center">
               {(
                 [
                   { value: "easy", glyph: "wind", accent: "success" },
@@ -912,6 +913,8 @@ export function VictoryView() {
                   // Fixed height clipped the glyph onto the top edge once a label wrapped at 130 %.
                   height="auto"
                   py="2"
+                  // The size's own side padding left 52 dp, and at 130 % "schwer" broke in two.
+                  px="1"
                   bg={feedback === value || !result ? "surface2" : "surface"}
                   borderWidth={1}
                   borderColor={feedback === value ? accent : "glassBorder"}
@@ -1105,6 +1108,8 @@ export function VictoryView() {
             height={48}
             fullWidth={false}
             flex={1}
+            // Beside Share at 130 %, the size's own padding cut the Russian "Продолжить" short.
+            px="2"
           >
             {t("session.continue")}
           </AppButton>

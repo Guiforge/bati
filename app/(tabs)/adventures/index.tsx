@@ -720,8 +720,6 @@ export default function AdventuresGallery() {
         </Text>
       </YStack>
 
-      <VillagerLine owner="adventures" />
-
       <StatusMessage
         state={state}
         onRetry={() => {
@@ -736,6 +734,8 @@ export default function AdventuresGallery() {
       {adventures.length > 0 && (
         <LegendList
           data={rows}
+          // In the list, so it scrolls away: pinned, it held half of a 360x640 screen at 130 %.
+          ListHeaderComponent={<VillagerLine owner="adventures" />}
           renderItem={renderItem}
           keyExtractor={adventureKey}
           getItemType={itemType}

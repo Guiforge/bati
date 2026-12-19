@@ -305,6 +305,7 @@
     "threat": "Force {{rank}} sur 4",
     "final_blow": "Ton dernier coup a porté. Il a craqué.",
     "triumph_subtitle": "Triomphe. Il a craqué sous tes coups. +{{xp}} XP",
+    "damage_dealt": "Tu lui as déjà pris {{hp}} PV.",
     "matchup_hint": "Sur sa faiblesse, tes dégâts ×1,5. Sur sa résistance, moitié moins.",
     "triumph_own": "Triomphe. Il a craqué sous tes coups.",
     "own_pays_sessions": "Une aventure écrite par toi ne rapporte que l'XP de ses séances."
@@ -1247,6 +1248,9 @@
     "side_two_go": "C'est parti, côté 2",
     "skip_rest": "On y va",
     "skip_rest_accessibility": "Passer le repos et commencer le prochain exercice",
+    "rest_offer_one": "Tu as passé {{count}} repos avant la fin. Choisis leur durée pour tes quêtes.",
+    "rest_offer_many": "Tu as passé {{count}} repos avant la fin. Choisis leur durée pour tes quêtes.",
+    "rest_offer_other": "Tu as passé {{count}} repos avant la fin. Choisis leur durée pour tes quêtes.",
     "sound_off": "Sons : coupés",
     "sound_on": "Sons : activés",
     "summary_too_short_title": "C'était court",

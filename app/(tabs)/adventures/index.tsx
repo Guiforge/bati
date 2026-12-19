@@ -10,6 +10,7 @@ import { Text, XStack, YStack } from "tamagui";
 import { AdventureFooter } from "@/components/adventures/AdventureFooter";
 import { focusLabel } from "@/components/adventures/focusLabel";
 import { starsFor } from "@/components/adventures/replayStars";
+import { StepTrack } from "@/components/adventures/StepTrack";
 import { useAmbientVisit, useScreenGuide } from "@/components/chorus/screenCues";
 import { VillagerLine } from "@/components/chorus/VillagerLine";
 import { AppButton } from "@/components/common/AppButton";
@@ -208,32 +209,6 @@ function KindTags({ row }: { row: AdventureRow }) {
   );
 }
 
-/** The road so far, on every run under way. */
-function StepTrack({
-  progress,
-  total,
-  label,
-}: {
-  progress: ActiveRunProgress;
-  total: number;
-  label: string | null;
-}) {
-  return (
-    <XStack px="4" pt="3" gap={3} accessibilityLabel={label ?? undefined}>
-      {Array.from({ length: total }, (_, i) => (
-        <YStack
-          // biome-ignore lint/suspicious/noArrayIndexKey: fixed-length ordinal segments
-          key={i}
-          flex={1}
-          height={4}
-          rounded={2}
-          bg={`${i < progress.completedCount ? "resourceGold" : "borderStrong"}`}
-        />
-      ))}
-    </XStack>
-  );
-}
-
 /**
  * A campaign poster: taller banner than a quest ticket, what it is for in plain words, then what it
  * asks. The step track shows up with the run: empty, it was the same twelve dashes on every card.
@@ -312,7 +287,11 @@ function AdventureCard({
         </YStack>
 
         {progress ? (
-          <StepTrack progress={progress} total={item.stepsCount} label={stepProgressLabel} />
+          <StepTrack
+            done={progress.completedCount}
+            total={item.stepsCount}
+            label={stepProgressLabel}
+          />
         ) : null}
 
         <YStack gap="2" p="4">

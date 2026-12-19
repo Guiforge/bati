@@ -12,6 +12,7 @@ import { focusLabel } from "@/components/adventures/focusLabel";
 import { RunGains } from "@/components/adventures/RunGains";
 import { starsFor } from "@/components/adventures/replayStars";
 import { ShareAdventureButton } from "@/components/adventures/ShareAdventureButton";
+import { StepTrack } from "@/components/adventures/StepTrack";
 import { AppButton, AppIconButton } from "@/components/common/AppButton";
 import { Card } from "@/components/common/Card";
 import { Paragraph } from "@/components/common/Paragraph";
@@ -41,6 +42,7 @@ import {
   missingStepQuests,
   offeredFirstStep,
   previewQuest,
+  type QuestPreview,
   sparedExerciseIds,
   startAdventureRun,
   suggestDifficultyFromSessions,
@@ -95,7 +97,7 @@ type LoadedData = {
    * hero moves the difficulty, which no journal read answers.
    */
   journal: SlotJournal;
-  /** What the hero swapped in the first session's quest, so the page names what it will run. */
+  /** What the hero swapped in the next session's quest, so the page names what it will run. */
   swaps: QuestConfig["swaps"];
   /** Step indexes whose quest is gone: a run cannot start on them, and the page says why. */
   missing: number[];
@@ -400,6 +402,45 @@ const AdventureStepRow = memo(function AdventureStepRow({
   );
 });
 
+/**
+ * What "Continue" opens, on the first screen: the hero had to scroll past the monster to read the
+ * name of the session, and its movements stood nowhere. No kit here: it is the whole road's, as
+ * written, and a hero served a table row does not need the bar tonight.
+ */
+function NextSession({
+  step,
+  movements,
+  preview,
+}: {
+  step: AdventureStepTemplate;
+  movements: string | null;
+  preview: QuestPreview | null;
+}) {
+  const { t } = useTranslation();
+  const language = useSettingsStore((s) => s.language);
+  return (
+    <YStack testID="adventure-next-session" gap="1">
+      <Text fontFamily="heading" fontWeight="700" fontSize={20} color="text">
+        {t("adventures.step_title", {
+          step: t("adventures.step_label", { count: step.stepIndex + 1 }),
+          title: localizedTitle(step.quest, language),
+        })}
+      </Text>
+      {movements ? (
+        <Text testID="adventure-next-movements" fontSize={14} color="text">
+          {movements}
+        </Text>
+      ) : null}
+      {preview ? (
+        <AdventureFooter
+          meta={preview.seconds > 0 ? `≈ ${formatDurationEstimate(preview.seconds, language)}` : ""}
+          xp={t("quests.reward_xp", { count: formatCount(language, preview.xp) })}
+        />
+      ) : null}
+    </YStack>
+  );
+}
+
 // ponytail: 540-line screen — run state, step list, boss panel and narrative in one place.
 //           Ceiling: same as the quest screen. Lift the step list out when it needs its own state.
 // biome-ignore lint/complexity/noExcessiveCognitiveComplexity: see the ponytail note above
@@ -527,12 +568,13 @@ export default function AdventureDetailsScreen() {
 
             // One read for every movement of every step, so the head card can price the step at the
             // rung the hero actually works. A promise chain, like the load above it.
-            const firstQuestId = details.steps[offeredFirst ? 1 : 0]?.questId;
+            const nextQuestId =
+              activeRun?.activeStep?.questId ?? details.steps[offeredFirst ? 1 : 0]?.questId;
             return Promise.all([
               loadSlotJournal(
                 details.steps.flatMap((s) => s.quest.exercises.map((qex) => qex.exerciseId)),
               ),
-              firstQuestId === undefined ? undefined : getQuestConfig(firstQuestId),
+              nextQuestId === undefined ? undefined : getQuestConfig(nextQuestId),
             ]).then(([journal, config]) => {
               if (isStale()) return;
               setState({
@@ -666,12 +708,7 @@ export default function AdventureDetailsScreen() {
 
   // What it asks, in the order a hero decides by: how long, then with what. Same line as the poster.
   const metaLabel = [
-    run
-      ? t("adventures.step_progress", {
-          current: (run.activeStep?.stepIndex ?? 0) + 1,
-          total: effectiveSteps.length,
-        })
-      : weeksLabel,
+    weeksLabel,
     preview && preview.seconds > 0
       ? t("adventures.per_session", { duration: formatDurationEstimate(preview.seconds, language) })
       : null,
@@ -683,8 +720,8 @@ export default function AdventureDetailsScreen() {
     ? t("adventures.reward_xp_per_step", { count: formatCount(language, preview.xp) })
     : null;
 
-  const firstMovements =
-    run || finished || isOwn || !activeTemplateStep
+  const nextMovements =
+    finished || isOwn || !activeTemplateStep
       ? null
       : formatList(
           activeTemplateStep.quest.exercises
@@ -927,6 +964,17 @@ export default function AdventureDetailsScreen() {
                 </YStack>
               ) : null}
 
+              {run ? (
+                <StepTrack
+                  done={run.steps.filter((s) => s.status === "completed").length}
+                  total={effectiveSteps.length}
+                  label={t("adventures.step_progress", {
+                    current: (run.activeStep?.stepIndex ?? 0) + 1,
+                    total: effectiveSteps.length,
+                  })}
+                />
+              ) : null}
+
               {bareCard ? null : (
                 <YStack gap="2" p="4">
                   {titleOnArt ? null : (
@@ -967,8 +1015,16 @@ export default function AdventureDetailsScreen() {
                     </Text>
                   ) : null}
 
-                  {/* The pitch sold the road; once on it, where you stand comes first. */}
-                  {finished ? null : <AdventureFooter meta={metaLabel} xp={xpLabel} />}
+                  {/* The pitch sold the road; once on it, the next session comes first. */}
+                  {run && activeTemplateStep ? (
+                    <NextSession
+                      step={activeTemplateStep}
+                      movements={nextMovements}
+                      preview={preview}
+                    />
+                  ) : finished ? null : (
+                    <AdventureFooter meta={metaLabel} xp={xpLabel} />
+                  )}
 
                   {/* Who waits at the end, how far through it you are, and what it is weak to. */}
                   {bossFight ? (
@@ -1009,7 +1065,7 @@ export default function AdventureDetailsScreen() {
                       isLast={i === effectiveSteps.length - 1}
                       boss={isBoss && i === effectiveSteps.length - 1}
                       started={!finished && (run !== null || offered !== null)}
-                      movements={s.stepIndex === firstOpenIndex ? firstMovements : null}
+                      movements={!run && s.stepIndex === firstOpenIndex ? nextMovements : null}
                       // The button's own door, so it asks about the missing bar too.
                       onContinue={onStart}
                     />

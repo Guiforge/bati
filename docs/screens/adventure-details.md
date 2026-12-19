@@ -37,8 +37,12 @@ Adventure Details is the campaign hub. It shows:
 
 - The campaign title sits on the art (a Récitatif), with its stars. A hero's own adventure, or one
   without a cover, keeps its title in the card.
-- Before a start, the first step names its movements. During a run the meta line says "Step 5 of 12"
-  and the walked steps fold. The last step of a boss adventure wears the BOSS tag.
+- Before a start, the first step names its movements. During a run the page opens on the gallery's
+  gold segments and the next session: its name, its movements at the hero's own rung (swaps
+  included), its length and XP. The pitch and the kit leave, and the walked steps fold.
+- The boss panel boasts until it is hit, then says what the hero has taken from it. Each painting is
+  framed on its face (`focusOf`).
+- The last step of a boss adventure wears the BOSS tag.
 - Finished, the page leads with the fallen monster, the gains, then "Restart"; the pinned button is
   "Choose an adventure" (`adventure-choose-next`).
 - The step list should read like progression, not a second dashboard.

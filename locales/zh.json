@@ -560,6 +560,7 @@
     "threat": "强度 {{rank}} / 4",
     "final_blow": "你的最后一击落在了它身上，它撑不住了。",
     "triumph_subtitle": "胜利。它在你的攻势下撑不住了。+{{xp}} XP",
+    "damage_dealt": "你已经打掉它 {{hp}} 生命值。",
     "matchup_hint": "攻击它的弱点可造成 1.5× 伤害；它的抗性会让你的伤害减半。",
     "triumph_own": "胜利。它在你的攻势下撑不住了。",
     "own_pays_sessions": "你自己写的冒险，只按训练本身给 XP。"
@@ -726,6 +727,7 @@
     "side_two_go": "开始第 2 侧",
     "skip_rest": "我准备好了",
     "skip_rest_accessibility": "跳过休息，开始下一个动作",
+    "rest_offer_other": "你提前结束了{{count}}次休息。为你的任务选择休息时长。",
     "sound_off": "声音：关",
     "sound_on": "声音：开",
     "summary_too_short_title": "这次有点短",

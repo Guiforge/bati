@@ -64,7 +64,8 @@ export function XpRepairCard({ xp }: { xp: number }) {
           </AppText>
         </YStack>
       </XStack>
-      <XStack items="center" justify="space-between" gap="2">
+      {/* Wraps: at 130 % the link is wider than what the figure leaves it, and ran off the card. */}
+      <XStack items="center" justify="space-between" gap="2" flexWrap="wrap">
         <AppText fontSize="5" fontWeight="700" color="resourceGold">
           {t("quests.reward_xp", { count: formatCount(language, xp) })}
         </AppText>

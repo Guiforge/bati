@@ -1,5 +1,6 @@
-import { Image } from "expo-image";
+import { Image, type ImageContentPosition } from "expo-image";
 import { LinearGradient } from "expo-linear-gradient";
+import type { TFunction } from "i18next";
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { type ColorTokens, Text, XStack, YStack } from "tamagui";
@@ -7,14 +8,36 @@ import { GameIcon } from "@/components/common/GameIcon";
 import { Shield, Target, Zap } from "@/components/icons";
 import { BossHpGauge } from "@/components/session/BossHpGauge";
 import { getHpPercent, getPhaseFromHp } from "@/components/session/bossPhase";
-import { getBossAsset } from "@/constants/assetMap";
+import { type BossAssetKey, getBossAsset, getBossKey } from "@/constants/assetMap";
 import { bossArrivalLine, bossDepartureLine, bossDisplayName } from "@/constants/bosses";
 import { rawColors } from "@/constants/rawColors";
 import { type BossFight, threatRank } from "@/db/bossFights";
+import type { BossArt } from "@/db/bossVoice";
+import { formatCount } from "@/db/targets";
 import { useBossArt } from "@/hooks/useBossArt";
 import type { AppLanguage } from "@/src/i18n/deviceLanguage";
 
 const ART_HEIGHT = 140;
+/**
+ * Where the face is, in a square painting cut to a band. Standing, the head is at the top and a
+ * centred crop beheaded it; fallen, it lies lower, at a height of its own (looked at one by one,
+ * 2026-12-19).
+ */
+const FALLEN_FOCUS: Partial<Record<BossAssetKey, ImageContentPosition>> = {
+  shadow_serpent: { top: "75%" },
+  fire_dragon: { top: "70%" },
+  iron_golem: { top: "40%" },
+  wind_wraith: { top: "40%" },
+};
+
+function focusOf(fight: BossFight, isDefeated: boolean, art: BossArt): ImageContentPosition {
+  // A hero's own photo: nobody knows where its face is.
+  if (Object.values(art).some(Boolean)) return "center";
+  const key = getBossKey(fight.imagePath);
+  if (isDefeated) return (key && FALLEN_FOCUS[key]) ?? "center";
+  return key === "shadow_serpent" && fight.tier === 0 ? { top: "16%" } : "top";
+}
+
 /** threatRank is 1-4; identical glyphs still need stable keys. */
 const THREAT_KEYS = ["threat-1", "threat-2", "threat-3", "threat-4"] as const;
 
@@ -36,6 +59,8 @@ export function BossPanel({ fight, language }: { fight: BossFight; language: App
 
   const hpPercent = getHpPercent(fight.currentHp, fight.totalHp);
   const isDefeated = fight.defeatedAt != null || fight.currentHp <= 0;
+  // Once hit, the panel says what the hero has done to it rather than how it boasts.
+  const dealt = isDefeated ? 0 : fight.totalHp - fight.currentHp;
   const isEnraged = getPhaseFromHp(hpPercent) === 4 && !isDefeated;
 
   return (
@@ -57,8 +82,7 @@ export function BossPanel({ fight, language }: { fight: BossFight; language: App
           )}
           style={{ width: "100%", height: "100%" }}
           contentFit="cover"
-          // The paintings are square with the head at the top: centred, the crop beheaded it.
-          contentPosition={isDefeated ? "center" : "top"}
+          contentPosition={focusOf(fight, isDefeated, art)}
           transition={150}
         />
 
@@ -99,17 +123,17 @@ export function BossPanel({ fight, language }: { fight: BossFight; language: App
         />
 
         <XStack items="center" gap="2">
-          <Text flex={1} fontSize={12} color="textSecondary">
-            {isDefeated
-              ? (bossDepartureLine(fight, language) ?? t("boss.victory_subtitle"))
-              : (fight.bossLines?.intro[0] ??
-                bossArrivalLine(fight, language) ??
-                t("boss.fight_intro"))}
+          <Text
+            flex={1}
+            fontSize={dealt > 0 ? 14 : 12}
+            color={`${dealt > 0 ? "text" : "textSecondary"}`}
+          >
+            {bossLine(fight, dealt, language, t)}
           </Text>
           {/* Threat, as bolts, from the pool the hero is actually facing — level scaling and
               rematch tier included. The Golem's 278 and a legendary Ranger's 2230 are different
               fights, and this is where the hero decides to walk in. */}
-          {isDefeated ? null : (
+          {isDefeated || dealt > 0 ? null : (
             <XStack
               items="center"
               gap={2}
@@ -123,10 +147,19 @@ export function BossPanel({ fight, language }: { fight: BossFight; language: App
         </XStack>
 
         {/* How to beat it, until it is beaten. */}
-        {isDefeated ? null : <Traits fight={fight} isEnraged={isEnraged} />}
+        {isDefeated ? null : <Traits fight={fight} isEnraged={isEnraged} hint={dealt === 0} />}
       </YStack>
     </YStack>
   );
+}
+
+/** Proof once it has been hit, its own words before and after. */
+function bossLine(fight: BossFight, dealt: number, language: AppLanguage, t: TFunction) {
+  if (dealt > 0) return t("boss.damage_dealt", { hp: formatCount(language, dealt) });
+  if (fight.defeatedAt != null || fight.currentHp <= 0) {
+    return bossDepartureLine(fight, language) ?? t("boss.victory_subtitle");
+  }
+  return fight.bossLines?.intro[0] ?? bossArrivalLine(fight, language) ?? t("boss.fight_intro");
 }
 
 /**
@@ -134,7 +167,15 @@ export function BossPanel({ fight, language }: { fight: BossFight; language: App
  * own status line. Naming them here is what makes them a plan rather than a surprise halfway
  * through a set.
  */
-function Traits({ fight, isEnraged }: { fight: BossFight; isEnraged: boolean }) {
+function Traits({
+  fight,
+  isEnraged,
+  hint,
+}: {
+  fight: BossFight;
+  isEnraged: boolean;
+  hint: boolean;
+}) {
   const { t } = useTranslation();
 
   if (!(fight.weaknessMuscle || fight.resistanceMuscle || isEnraged)) return null;
@@ -160,7 +201,7 @@ function Traits({ fight, isEnraged }: { fight: BossFight; isEnraged: boolean }) 
       </XStack>
       {/* The causal rule the labels never stated: muscle choice drives damage. Said here,
           on the pre-fight panel, where the hero still has time to pick accordingly. */}
-      {fight.weaknessMuscle || fight.resistanceMuscle ? (
+      {hint && (fight.weaknessMuscle || fight.resistanceMuscle) ? (
         <Text fontSize={11} color="textSecondary" opacity={0.8}>
           {t("boss.matchup_hint")}
         </Text>

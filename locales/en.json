@@ -582,6 +582,7 @@
     "threat": "Strength {{rank}} of 4",
     "final_blow": "Your last blow landed. It cracked.",
     "triumph_subtitle": "Triumph. It cracked under your own blows. +{{xp}} XP",
+    "damage_dealt": "You have already taken {{hp}} HP from it.",
     "matchup_hint": "Strike its weakness for 1.5× damage; its resistance halves yours.",
     "triumph_own": "Triumph. It cracked under your own blows.",
     "own_pays_sessions": "An adventure you wrote only pays the XP of its sessions."
@@ -754,6 +755,8 @@
     "side_two_go": "Go, side 2",
     "skip_rest": "I'm ready",
     "skip_rest_accessibility": "Skip rest and start next exercise",
+    "rest_offer_one": "You cut {{count}} rest short. Choose how long they last in your quests.",
+    "rest_offer_other": "You cut {{count}} rests short. Choose how long they last in your quests.",
     "sound_off": "Sounds: off",
     "sound_on": "Sounds: on",
     "summary_too_short_title": "That was a short one",

@@ -604,6 +604,7 @@
     "threat": "Fuerza {{rank}} de 4",
     "final_blow": "Tu último golpe dio en el blanco. Cedió.",
     "triumph_subtitle": "Triunfo. Cedió bajo tus golpes. +{{xp}} XP",
+    "damage_dealt": "Ya le has quitado {{hp}} PV.",
     "matchup_hint": "Contra su debilidad, tu daño ×1,5. Contra su resistencia, la mitad.",
     "triumph_own": "Triunfo. Cedió bajo tus golpes.",
     "own_pays_sessions": "Una aventura escrita por ti solo da la XP de sus sesiones."
@@ -782,6 +783,9 @@
     "side_two_go": "Vamos, lado 2",
     "skip_rest": "Seguimos",
     "skip_rest_accessibility": "Saltar el descanso y empezar el siguiente ejercicio",
+    "rest_offer_one": "Has acortado {{count}} descanso. Elige cuánto duran en tus misiones.",
+    "rest_offer_many": "Has acortado {{count}} descansos. Elige cuánto duran en tus misiones.",
+    "rest_offer_other": "Has acortado {{count}} descansos. Elige cuánto duran en tus misiones.",
     "sound_off": "Sonidos: desactivados",
     "sound_on": "Sonidos: activados",
     "summary_too_short_title": "Ha sido corta",

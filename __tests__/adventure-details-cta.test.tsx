@@ -28,9 +28,10 @@ jest.mock("@/db/preferences", () => ({
   },
 }));
 jest.mock("@/db/runGains", () => ({ getLastRunGains: () => mockGains() }));
+const mockQuestConfig = jest.fn<Promise<unknown>, [number]>(async () => null);
 jest.mock("@/db/questConfig", () => ({
   startingDifficulty: () => "medium",
-  getQuestConfig: async () => null,
+  getQuestConfig: (id: number) => mockQuestConfig(id),
 }));
 jest.mock("expo-router", () => ({
   useRouter: () => ({
@@ -759,6 +760,42 @@ describe("an adventure that needs kit", () => {
 
     expect(db().startAdventureRun).not.toHaveBeenCalled();
     expect(await screen.findByText("Start anyway")).toBeTruthy();
+  });
+
+  test("under way, the page opens on the next session, with the movement the hero swapped in", async () => {
+    const step = { ...mockStep(1), stepIndex: 1 };
+    db().listExercises?.mockResolvedValue([
+      { id: 7, equipment: "pullup_bar", enName: "Pull-ups" },
+      { id: 8, equipment: null, enName: "Table Row" },
+    ]);
+    db().getAdventureDetails?.mockResolvedValue({
+      adventure: {
+        kind: "boss",
+        author: "Admin",
+        enTitle: "The Highest Branch",
+        enDescription: "",
+      },
+      steps: [
+        mockStep(0),
+        { ...step, questId: 200, quest: { ...step.quest, exercises: [{ id: 70, exerciseId: 7 }] } },
+      ],
+    });
+    db().getActiveAdventureRun?.mockResolvedValue({
+      run: { id: 1 },
+      steps: [
+        { id: 1, stepIndex: 0, status: "completed" },
+        { id: 2, stepIndex: 1, questId: 200, status: "active" },
+      ],
+      activeStep: { id: 2, stepIndex: 1, questId: 200, status: "active" },
+    });
+    mockQuestConfig.mockImplementation(async (id) => (id === 200 ? { swaps: { 70: 8 } } : null));
+
+    const screen = await open();
+    expect((await screen.findByTestId("adventure-next-movements")).props.children).toBe(
+      "Table Row",
+    );
+    expect(screen.getByLabelText("Step 2/2")).toBeTruthy();
+    mockQuestConfig.mockImplementation(async () => null);
   });
 
   test.each([[null], [["pullup_bar"]]])("owning %p, nothing is asked", async (owned) => {

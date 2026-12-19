@@ -1,8 +1,9 @@
 import { type ReactNode, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { ScrollView } from "react-native";
-import { Text, XStack, YStack } from "tamagui";
+import { XStack, YStack } from "tamagui";
 import { Chip } from "@/components/common/Chip";
+import { Text } from "@/components/common/Text";
 import { X } from "@/components/icons";
 
 export type RailChip = {

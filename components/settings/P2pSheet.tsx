@@ -5,10 +5,11 @@ import { type ReactNode, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 // biome-ignore lint/correctness/useReactNativePlatformComponents: the scanner module is Android only (expo-module.config.json), and so is the camera permission it needs.
 import { PermissionsAndroid, Pressable, useWindowDimensions } from "react-native";
-import { Text, YStack } from "tamagui";
+import { YStack } from "tamagui";
 import { AppButton } from "@/components/common/AppButton";
 import { FormSheet } from "@/components/common/FormSheet";
 import { Input } from "@/components/common/Input";
+import { Text } from "@/components/common/Text";
 import { QrCode } from "@/components/multiplayer/QrCode";
 import { useP2pSession } from "@/hooks/useP2pSession";
 import { ScannerView } from "@/modules/bati-scanner";

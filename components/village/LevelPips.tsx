@@ -1,4 +1,5 @@
-import { Text, XStack, YStack } from "tamagui";
+import { XStack, YStack } from "tamagui";
+import { Text } from "@/components/common/Text";
 
 import { BUILDING_STAGE_LEVEL, MAX_BUILDING_LEVEL } from "@/constants/buildingLevels";
 

@@ -1,8 +1,9 @@
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { Pressable } from "react-native";
-import { Text, XStack, YStack } from "tamagui";
+import { XStack, YStack } from "tamagui";
 import { FormSheet } from "@/components/common/FormSheet";
+import { Text } from "@/components/common/Text";
 import { ChevronUp } from "@/components/icons";
 import { HAUTEUR_BANDEAU } from "@/src/village/tabLayout";
 

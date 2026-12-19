@@ -10,11 +10,12 @@ import {
   type ScrollViewInstance,
 } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { Text, useTheme, XStack, YStack } from "tamagui";
+import { useTheme, XStack, YStack } from "tamagui";
 import { Button } from "@/components/common/Button";
 import { Card } from "@/components/common/Card";
 import { ScreenBackButton } from "@/components/common/ScreenBackButton";
 import { SectionLabel } from "@/components/common/SectionLabel";
+import { Text } from "@/components/common/Text";
 import { useToast } from "@/components/common/Toast";
 import { useConfirmDialog } from "@/components/common/useConfirmDialog";
 import {
@@ -158,7 +159,7 @@ function AvatarSection({
               }}
             />
             <YStack>
-              <Text fontSize="4" fontWeight="bold" color="text">
+              <Text fontSize="4" fontWeight="700" color="text">
                 {currentAvatarLabel}
               </Text>
               <Text fontSize="2" color="textSecondary">

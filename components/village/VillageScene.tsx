@@ -32,12 +32,13 @@ import Animated, {
   withTiming,
 } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { Text, XStack, YStack } from "tamagui";
+import { XStack, YStack } from "tamagui";
 import { VillagerCameo } from "@/components/chorus/VillagerCameo";
 import { AppButton } from "@/components/common/AppButton";
 import { FlameFlicker } from "@/components/common/FlameFlicker";
 import { Recitatif } from "@/components/common/Recitatif";
 import { Skeleton } from "@/components/common/Skeleton";
+import { Text } from "@/components/common/Text";
 import { Banners } from "@/components/village/Banners";
 import { hauteurMaxPanneau, mesurerFenetre } from "@/components/village/bubbleLayout";
 import { Crest } from "@/components/village/Crest";

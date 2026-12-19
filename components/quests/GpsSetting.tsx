@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Linking, Pressable } from "react-native";
-import { Text, YStack } from "tamagui";
+import { YStack } from "tamagui";
 import { RuleDisclosure } from "@/components/common/RuleDisclosure";
+import { Text } from "@/components/common/Text";
 import { GpsChip } from "@/components/quests/GpsChip";
 import { preferences } from "@/db/preferences";
 import { getPermissionStatus } from "@/modules/bati-location";

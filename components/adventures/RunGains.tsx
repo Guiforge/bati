@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Text, XStack } from "tamagui";
+import { XStack } from "tamagui";
 import { Card } from "@/components/common/Card";
+import { Text } from "@/components/common/Text";
 import { type RunGains as Gains, getLastRunGains, type RunGain } from "@/db/runGains";
 import { formatTarget } from "@/db/targets";
 import { localizedName } from "@/src/i18n/localized";
@@ -69,7 +70,10 @@ function GainRow({ gain, language }: { gain: RunGain; language: AppLanguage }) {
         </Text>
       )}
       <Text fontSize={15} fontWeight="700" color="textSecondary">
-        {from} → <Text color="resourceGold">{to}</Text>
+        {from} →{" "}
+        <Text fontWeight="700" color="resourceGold">
+          {to}
+        </Text>
       </Text>
     </XStack>
   );

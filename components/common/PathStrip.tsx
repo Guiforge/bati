@@ -1,5 +1,6 @@
 import { useTranslation } from "react-i18next";
-import { Text, XStack, YStack } from "tamagui";
+import { XStack, YStack } from "tamagui";
+import { Text } from "@/components/common/Text";
 
 import type { Chain } from "@/db/exercises";
 import { pathCaption } from "@/db/paths";

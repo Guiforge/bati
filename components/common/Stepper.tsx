@@ -1,7 +1,8 @@
 import { useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
-import { Text, XStack, YStack } from "tamagui";
+import { XStack, YStack } from "tamagui";
 import { Button } from "@/components/common/Button";
+import { Text } from "@/components/common/Text";
 import { Minus, Plus } from "@/components/icons";
 
 /**

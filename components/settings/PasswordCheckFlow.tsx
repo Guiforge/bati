@@ -1,10 +1,10 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Keyboard } from "react-native";
-import { Text } from "tamagui";
 import { AppButton } from "@/components/common/AppButton";
 import { FormSheet } from "@/components/common/FormSheet";
 import { Input } from "@/components/common/Input";
+import { Text } from "@/components/common/Text";
 import { type EncryptionActions, EncryptionSheet } from "@/components/settings/EncryptionSheet";
 import { useBackupEncryption } from "@/hooks/useBackupEncryption";
 import { i18n } from "@/i18n";

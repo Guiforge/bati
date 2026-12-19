@@ -1,11 +1,12 @@
 import { Image } from "expo-image";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Text, XStack, YStack } from "tamagui";
+import { XStack, YStack } from "tamagui";
 import { AppButton } from "@/components/common/AppButton";
 import { Card } from "@/components/common/Card";
 import { Paragraph } from "@/components/common/Paragraph";
 import { Tag } from "@/components/common/Tag";
+import { Text } from "@/components/common/Text";
 import { ChevronDown, ChevronUp, Dumbbell, Footprints } from "@/components/icons";
 import { slotCaption } from "@/components/quests/substitutionCaption";
 import { type ArtSource, getExerciseThumb } from "@/constants/assetMap";

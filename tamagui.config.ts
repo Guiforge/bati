@@ -84,6 +84,8 @@ const bodyFont = createFont({
   },
   face: {
     400: { normal: "NotoSans_400Regular" },
+    // No SemiBold face is bundled: 600 would fall back to Regular, so it takes the Bold one.
+    600: { normal: "NotoSans_700Bold" },
     700: { normal: "NotoSans_700Bold" },
   },
 });

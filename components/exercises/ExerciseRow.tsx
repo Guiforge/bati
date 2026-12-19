@@ -1,6 +1,7 @@
 import { Image } from "expo-image";
 import type { ReactNode } from "react";
-import { Text, XStack, type XStackProps, YStack } from "tamagui";
+import { XStack, type XStackProps, YStack } from "tamagui";
+import { Text } from "@/components/common/Text";
 
 import type { getExerciseThumb } from "@/constants/assetMap";
 import type { Exercise } from "@/db/exercises";

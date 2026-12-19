@@ -214,7 +214,13 @@ export function SessionNotebook({
             placeholder={t("journal.note_placeholder")}
             placeholderTextColor={rawColors.textSecondary}
             accessibilityLabel={t("journal.note_placeholder")}
-            style={{ color: rawColors.text, fontSize: 14, minHeight: 88, textAlignVertical: "top" }}
+            style={{
+              color: rawColors.text,
+              fontFamily: "NotoSans_400Regular",
+              fontSize: 14,
+              minHeight: 88,
+              textAlignVertical: "top",
+            }}
           />
           <NMuted mt={4}>{`${draft.length}/${MAX_NOTE_CHARS}`}</NMuted>
         </NBlock>

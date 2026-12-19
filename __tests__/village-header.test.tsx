@@ -414,7 +414,8 @@ describe.each([
       await mount(crestOf());
       await screen.findByTestId("village-crest-line");
       const num = within(screen.getByTestId("village-title")).getByText("8");
-      expect(String(StyleSheet.flatten(num.props.style).fontWeight)).toBe("700");
+      // Tamagui resolves weight 700 to the Bold face and leaves no fontWeight on native.
+      expect(StyleSheet.flatten(num.props.style).fontFamily).toBe("NotoSans_700Bold");
       expect(screen.getByText(/Level .*8.* · Champion/)).toBeTruthy();
     });
 

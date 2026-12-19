@@ -1,6 +1,7 @@
 import { useTranslation } from "react-i18next";
-import { Text, XStack, YStack } from "tamagui";
+import { XStack, YStack } from "tamagui";
 import { SectionLabel } from "@/components/common/SectionLabel";
+import { Text } from "@/components/common/Text";
 import { factText } from "@/components/village/yearsText";
 import { ANIMAL_TOKEN } from "@/constants/animalColors";
 import type { MovementNamesById } from "@/db/villageYears";

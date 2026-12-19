@@ -1,10 +1,11 @@
 import { LegendList, useRecyclingState } from "@legendapp/list/react-native";
 import { useTranslation } from "react-i18next";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { Separator, Text, XStack, YStack } from "tamagui";
+import { Separator, XStack, YStack } from "tamagui";
 import { Card } from "@/components/common/Card";
 import { Paragraph } from "@/components/common/Paragraph";
 import { ScreenBackButton } from "@/components/common/ScreenBackButton";
+import { Text } from "@/components/common/Text";
 import { ScrollText } from "@/components/icons";
 import notices from "@/src/licenses.json";
 

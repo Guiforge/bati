@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Text } from "tamagui";
+import { Text } from "@/components/common/Text";
 import { photosBytes } from "@/db/sessionPhotos";
 import { databaseBytes } from "@/src/databaseSize";
 import { reportError } from "@/src/reportError";

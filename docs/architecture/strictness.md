@@ -36,6 +36,9 @@ override of `biome.json`: a ratchet, so shrink that list and never add to it. `d
 keeps a dev dependency out of app code; only the tests and `drizzle.config.ts` may import one.
 dependency-cruiser is not an alternative while TypeScript is at 7: it needs `typescript` below 7,
 and without it reads 0 modules and exits 0.
+`Text` imported from `tamagui` is an error (`noRestrictedImports`) outside `components/common/Text.tsx`
+and the Journal's `nocturne.tsx`: Tamagui's native `Text` sets no family and drew Roboto, so the app's
+`Text` is `styled(Text, { fontFamily: "body", fontWeight: "400" })` (`__tests__/body-font.test.tsx`).
 Tests run the `test` domain whole, except `useConsistentTestIt`: the suites mix `test` and `it`,
 and its autofix rewrote every one in a staged file. Biome leaves Markdown alone: rumdl formats it (see `ci-gates.md` § Git hooks). `noReactNativeRawText` only
 trusts `<Text>`; every project component that renders its children inside one is on its `skip`

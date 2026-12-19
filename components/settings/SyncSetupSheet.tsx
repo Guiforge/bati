@@ -1,10 +1,11 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Keyboard, Pressable } from "react-native";
-import { Text, YStack } from "tamagui";
+import { YStack } from "tamagui";
 import { AppButton } from "@/components/common/AppButton";
 import { FormSheet } from "@/components/common/FormSheet";
 import { Input } from "@/components/common/Input";
+import { Text } from "@/components/common/Text";
 import { ConnectionTest } from "@/components/settings/ConnectionTest";
 import type { DiagnosticStep } from "@/src/cloudSync";
 import { P2P_SYNC_ENABLED } from "@/src/p2p/flag";

@@ -9,10 +9,11 @@ import {
   useWindowDimensions,
 } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { Sheet, Text, XStack, YStack } from "tamagui";
+import { Sheet, XStack, YStack } from "tamagui";
 import { AppButton } from "@/components/common/AppButton";
 import { Chip } from "@/components/common/Chip";
 import { Input } from "@/components/common/Input";
+import { Text } from "@/components/common/Text";
 import { tamaguiRef } from "@/components/common/tamaguiRef";
 import { useKeyboardHeight } from "@/components/common/useKeyboardHeight";
 import { X } from "@/components/icons";

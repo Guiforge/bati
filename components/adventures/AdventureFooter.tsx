@@ -1,4 +1,5 @@
-import { Text, XStack } from "tamagui";
+import { XStack } from "tamagui";
+import { Text } from "@/components/common/Text";
 
 /**
  * The poster's last line: how long and how many steps on the left, the reward on the right.

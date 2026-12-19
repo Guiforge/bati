@@ -5,10 +5,11 @@
 import { Redirect, useIsFocused, useLocalSearchParams } from "expo-router";
 import { useEffect, useState } from "react";
 import { ScrollView, StatusBar } from "react-native";
-import { Text, XStack, YStack } from "tamagui";
+import { XStack, YStack } from "tamagui";
 import { AppButton } from "@/components/common/AppButton";
 import { FlameFlicker } from "@/components/common/FlameFlicker";
 import { ScreenBackButton } from "@/components/common/ScreenBackButton";
+import { Text } from "@/components/common/Text";
 import * as content from "@/components/village/engine/content";
 import { writeDump } from "@/components/village/engine/dev/logDump";
 import { ClaimedBasesContext } from "@/components/village/engine/runtime/useScene";

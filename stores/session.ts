@@ -454,6 +454,12 @@ interface SessionState {
    * skips their rests below their own effort and floor them for training harder.
    */
   restTakenSeconds: number;
+  /**
+   * Rests between exercises the hero left well before the quest's own number: what makes the
+   * victory screen offer the rest setting (`src/restOffer.ts`). In memory only: a session resumed
+   * after a kill counts again from zero, and at worst the offer waits for another night.
+   */
+  restsCutShort: number;
 
   // Active Timer (for Time-based exercises or Rest)
   timerStartTimestamp: number | null; // Date.now() when current timer started
@@ -794,6 +800,9 @@ export type SavedSessionState = Pick<
  * leave the session's duration like a pause (`skipRest`).
  */
 export const FINAL_REST_SECONDS = 300;
+
+/** How much of a rest has to be left for leaving it to count as cutting it short. */
+const REST_CUT_SHORT_SECONDS = 5;
 
 function advanceAfterSet(
   quest: Quest,
@@ -1670,6 +1679,7 @@ export const useSessionStore = create<SessionState>()(
     endTime: null,
     totalPausedTime: 0,
     restTakenSeconds: 0,
+    restsCutShort: 0,
     lastPauseTimestamp: null,
     timerStartTimestamp: null,
     timerDuration: 0,
@@ -1744,6 +1754,7 @@ export const useSessionStore = create<SessionState>()(
         sessionUuid: uuidv7(),
         totalPausedTime: 0,
         restTakenSeconds: 0,
+        restsCutShort: 0,
         lastPauseTimestamp: null,
         results: [],
         lastSetSkipped: false,
@@ -1953,6 +1964,7 @@ export const useSessionStore = create<SessionState>()(
         endTime: null,
         totalPausedTime: 0,
         restTakenSeconds: 0,
+        restsCutShort: 0,
         lastPauseTimestamp: null,
         timerStartTimestamp: null,
         timerDuration: 0,
@@ -2340,9 +2352,15 @@ export const useSessionStore = create<SessionState>()(
         return;
       }
 
+      // Against the quest's number, not the clock's: "+30 s" then leaving early can still be a full
+      // rest. Index 0 is the rest between rounds, which the setting does not move.
+      const cutShort =
+        currentExerciseIndex > 0 && quest.restSeconds - restTaken >= REST_CUT_SHORT_SECONDS;
+
       set({
         status: "running",
         restTakenSeconds: restTakenSeconds + restTaken,
+        restsCutShort: get().restsCutShort + (cutShort ? 1 : 0),
         ...setTimer(nextExDef),
       });
     },

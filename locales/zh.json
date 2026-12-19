@@ -716,6 +716,7 @@
     "side_two_go": "开始第 2 侧",
     "skip_rest": "我准备好了",
     "skip_rest_accessibility": "跳过休息，开始下一个动作",
+    "rest_offer_other": "你提前结束了{{count}}次休息。为你的任务选择休息时长。",
     "sound_off": "声音：关",
     "sound_on": "声音：开",
     "summary_too_short_title": "这次有点短",

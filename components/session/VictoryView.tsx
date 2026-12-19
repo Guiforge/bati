@@ -22,6 +22,7 @@ import { SessionNotebook } from "@/components/journal/SessionNotebook";
 import { useConfirmForget } from "@/components/journal/useConfirmForget";
 import { DuoVictoryLine } from "@/components/multiplayer/DuoVictoryLine";
 import { ReminderAfterWin } from "@/components/session/ReminderAfterWin";
+import { RestAfterWin } from "@/components/session/RestAfterWin";
 import { ShareButton } from "@/components/share/ShareButton";
 import { getBossAsset, getQuestAsset } from "@/constants/assetMap";
 import { bossDisplayName, bossVictoryLine } from "@/constants/bosses";
@@ -949,6 +950,7 @@ export function VictoryView() {
           </Card>
 
           {!!result && !tooShort && !saveError && <ReminderAfterWin />}
+          {!!result && !tooShort && !saveError && <RestAfterWin quest={quest} />}
 
           {/* "Tonight": what the save changed. It arrives with the save and says nothing before it,
             nothing at all on a night where nothing rose. "See your village" only when it grew. */}

@@ -743,6 +743,8 @@
     "side_two_go": "Los, Seite 2",
     "skip_rest": "Ich bin bereit",
     "skip_rest_accessibility": "Pause überspringen und nächste Übung starten",
+    "rest_offer_one": "Du hast {{count}} Pause vorzeitig beendet. Wähle ihre Dauer für deine Quests.",
+    "rest_offer_other": "Du hast {{count}} Pausen vorzeitig beendet. Wähle ihre Dauer für deine Quests.",
     "sound_off": "Töne: aus",
     "sound_on": "Töne: an",
     "summary_too_short_title": "Das war kurz",

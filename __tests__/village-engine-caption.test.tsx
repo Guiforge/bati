@@ -124,7 +124,7 @@ describe("growth caption", () => {
   );
 
   // PR3: the ritual's line says why under the building and its rank.
-  test.failing("a caption with a why shows it as a second line", async () => {
+  test("a caption with a why shows it as a second line", async () => {
     await i18n.changeLanguage("en");
     await render(
       <Caption

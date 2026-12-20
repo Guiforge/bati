@@ -393,6 +393,33 @@ describe.each([
       expect(await scene.findByTestId("iso-bulle-nom")).toBeTruthy();
     });
 
+    // PR3: a first construction plays on opening; the panel waits for it through `armed`, never through the claim's flags.
+    test("a first construction waiting holds it; once its growth is over it opens, 3 s later", async () => {
+      arm(`forge:2:3:${label}-arrival`);
+      seen("village-level:4");
+      jest.spyOn(village, "getVillageScene").mockResolvedValue({
+        ...(await village.getVillageScene()),
+        buildings: [building("campfire", 4), building("forge", 4), building("farm", 1)],
+      });
+      jest.spyOn(village, "getNewBuilt").mockResolvedValue(["farm"]);
+      jest.spyOn(village, "forgetNewBuilt").mockResolvedValue(undefined);
+      jest.spyOn(village, "claimStage").mockResolvedValue({ campfire: 4, forge: 2, farm: 1 });
+      const scene = await renderVillage();
+      await act(async () => last()?.onReady?.());
+      await advance(15_000);
+      expect(last()?.growth?.request).toEqual(
+        expect.objectContaining({ ids: ["farm"], via: "arrival" }),
+      );
+      expect(open(scene)).toBeNull();
+      await act(async () => last()?.growth?.onClaim([{ id: "farm", moment: "stage" }]));
+      await advance(2999);
+      expect(open(scene)).toBeNull();
+      await advance(1);
+      expect((await scene.findByTestId("iso-bulle-nom")).props.accessibilityLabel).toBe(
+        "Forge ready to evolve, Rank 4 of 10",
+      );
+    });
+
     test("a level change due holds it; once the ritual is over it still opens, 3 s later", async () => {
       arm(`forge:2:3:${label}-level`);
       seen("village-level:3");

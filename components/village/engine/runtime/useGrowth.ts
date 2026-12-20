@@ -8,6 +8,7 @@ import {
   useSharedValue,
   withTiming,
 } from "react-native-reanimated";
+import { type BuildingCode, buildingDefinitions } from "@/db/schema";
 import { i18n } from "@/i18n";
 import { RANK } from "@/src/engine/behaviour/ritual";
 import { cycleMs, restPose } from "@/src/engine/core/time";
@@ -264,12 +265,20 @@ function viewOf(
     : { masked: ids, sites: union(waiting, ids), phase: "site", ready };
 }
 
-/** A building's caption at the ritual's peak: "The forge, rank 5", in the existing reward copy. */
+/**
+ * A building's caption at the ritual's peak: "The forge, rank 5", in the existing reward copy, and why: the building's
+ * own muscle or practice (PR3, the building's and not the session's). A building with neither, or no building, says none.
+ */
 export function peakCaption(id: string, rank: number, durationMs: number): GrowthCaption {
+  const def = buildingDefinitions[id as BuildingCode] as
+    | (typeof buildingDefinitions)[BuildingCode]
+    | undefined;
+  const effort = def?.relatedMuscle ?? def?.relatedStyle;
   return {
     key: "village.reward_title",
     durationMs,
     params: { building: i18n.t(`village.buildings.${id}`), level: rank },
+    ...(effort && { why: `village.ritual_why_${effort}` }),
   };
 }
 

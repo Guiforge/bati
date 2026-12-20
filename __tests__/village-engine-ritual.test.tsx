@@ -89,13 +89,13 @@ describe("a building's ritual", () => {
   });
 
   // PR3: the ritual says why, from the building's own muscle or practice (decided: the building's, not the session's).
-  test.failing("its hold line names the effort that raised it: the forge, the chest", async () => {
+  test("its hold line names the effort that raised it: the forge, the chest", async () => {
     const h = await play({});
     await advance(RANK.hold + 100);
     expect(h.result.current.caption?.why).toBe("village.ritual_why_chest");
   });
 
-  test.failing("a practice building names its practice; a building with neither says no why", () => {
+  test("a practice building names its practice; a building with neither says no why", () => {
     expect(peakCaption("druid_grove", 3, 1000).why).toBe("village.ritual_why_yoga");
     expect(peakCaption("wizard_tower", 3, 1000).why).toBe("village.ritual_why_calisthenics");
     expect(peakCaption("campfire", 3, 1000).why).toBeUndefined();

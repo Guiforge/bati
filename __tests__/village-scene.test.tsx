@@ -114,9 +114,12 @@ jest.mock("@/components/village/engine/VillageMap", () => {
 // The flag and the channel are read live, so a test can turn them on. Babel's object spread would
 // evaluate a getter once, so the getters are defined on a copy.
 let mockIntegration = false;
+// RITUEL is off under jest (constants/isoPoc.ts): the arrival's level-celebration case turns it on.
+let mockRituel = false;
 jest.mock("@/constants/isoPoc", () => {
   const live = { ...jest.requireActual("@/constants/isoPoc") };
   Object.defineProperty(live, "INTEGRATION", { get: () => mockIntegration, enumerable: true });
+  Object.defineProperty(live, "RITUEL", { get: () => mockRituel, enumerable: true });
   return live;
 });
 let mockJourSeul = false;
@@ -273,6 +276,7 @@ describe.each([
     jest.spyOn(village, "getNewBuilt").mockResolvedValue([]);
     jest.spyOn(village, "forgetNewBuilt").mockResolvedValue(undefined);
     mockReducedMotion = true;
+    mockRituel = false;
     mockFeeds();
   });
   // The window a rotation test turned is put back upright.
@@ -873,9 +877,11 @@ describe.each([
     describe("a first construction arrives without a tap", () => {
       const built = (code: BuildingCode) =>
         building(code, 1, { driver: "muscle", metricValue: 1, nextTarget: 100 });
-      const arrive = async (codes: BuildingCode[], claimed: village.ClaimedStages = {}) => {
+      const arrive = async (codes: BuildingCode[]) => {
+        // jest-expo's announce is a bare jest.fn: restoreAllMocks keeps its calls from the tests before.
+        jest.mocked(AccessibilityInfo.announceForAccessibility).mockClear();
         jest.spyOn(village, "getNewBuilt").mockResolvedValue(codes);
-        jest.spyOn(village, "getClaimedStages").mockResolvedValue({ campfire: 4, ...claimed });
+        jest.spyOn(village, "getClaimedStages").mockResolvedValue({ campfire: 4 });
         mockMapProps.length = 0;
         const scene = await renderScene(true);
         await scene.findByTestId("iso-village");
@@ -883,7 +889,7 @@ describe.each([
         return scene;
       };
 
-      it.failing("holds the building at rank 0, plays it through the claim's door, then writes it and forgets the key", async () => {
+      it("holds the building at rank 0, plays it through the claim's door, then writes it and forgets the key", async () => {
         mockReducedMotion = false;
         mockScene([campfire, built("forge")]);
         const write = jest
@@ -910,7 +916,7 @@ describe.each([
         expect(request()).toBeUndefined();
       });
 
-      it.failing("two play at most, the others are said aloud and forgotten at once", async () => {
+      it("two play at most, the others are said aloud and forgotten at once", async () => {
         mockReducedMotion = false;
         mockScene([campfire, built("forge"), built("farm"), built("quarry")]);
         jest.spyOn(village, "claimStage").mockResolvedValue({});
@@ -926,9 +932,11 @@ describe.each([
         expect(forget.mock.calls).toEqual([[["quarry"]]]);
       });
 
-      it.failing("a level celebration due shows it: no second celebration, the key is forgotten", async () => {
+      it("a level celebration due shows it: no second celebration, the key is forgotten", async () => {
         mockReducedMotion = false;
+        mockRituel = true;
         jest.spyOn(preferences, "getBigFeastsShown").mockResolvedValue(["village-level:3"]);
+        jest.spyOn(preferences, "markBigFeastShown").mockResolvedValue(undefined);
         mockScene([campfire, built("forge")]);
         const write = jest.spyOn(village, "claimStage").mockResolvedValue({});
         const forget = jest.spyOn(village, "forgetNewBuilt");
@@ -941,7 +949,7 @@ describe.each([
         expect(AccessibilityInfo.announceForAccessibility).not.toHaveBeenCalled();
       });
 
-      it.failing("reduced motion: an announcement, no animation, the key forgotten", async () => {
+      it("reduced motion: an announcement, no animation, the key forgotten", async () => {
         mockScene([campfire, built("forge")]);
         const forget = jest.spyOn(village, "forgetNewBuilt");
         await arrive(["forge"]);
@@ -953,7 +961,7 @@ describe.each([
         expect(last()?.input.drawn.forge).toBe(1);
       });
 
-      it.failing("a tab left mid-play keeps the code: it is forgotten only once the map has shown it (guard)", async () => {
+      it("a tab left mid-play keeps the code: it is forgotten only once the map has shown it (guard)", async () => {
         mockReducedMotion = false;
         mockScene([campfire, built("forge")]);
         jest.spyOn(village, "claimStage").mockResolvedValue({});

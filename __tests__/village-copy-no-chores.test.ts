@@ -1291,6 +1291,16 @@ const BUILDING_KEYS = [
   "detail_prereq_locked",
   "kept_level",
   "building_rank",
+  // PR3: the first construction's announcement and the ritual's why speak of a building too
+  "arrival_built",
+  "ritual_why_arms",
+  "ritual_why_back",
+  "ritual_why_chest",
+  "ritual_why_abs",
+  "ritual_why_shoulder",
+  "ritual_why_legs",
+  "ritual_why_calisthenics",
+  "ritual_why_yoga",
 ];
 
 const REP: Record<string, RegExp> = {

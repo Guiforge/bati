@@ -13,6 +13,7 @@ import {
 } from "react";
 import { useTranslation } from "react-i18next";
 import {
+  AccessibilityInfo,
   type LayoutChangeEvent,
   PixelRatio,
   Platform,
@@ -110,8 +111,10 @@ import {
   type ClaimedStages,
   claimBases,
   claimStage,
+  forgetNewBuilt,
   getClaimedBases,
   getClaimedStages,
+  getNewBuilt,
   getTierProgress,
   getVillageScene,
   isDayOne,
@@ -132,6 +135,7 @@ import { initialLevel } from "@/src/engine/quality/levels";
 import { entityId, parseEntityId } from "@/src/engine/scene/ids";
 import type { BuildingId, QualityLevel, SceneInput } from "@/src/engine/scene/types";
 import { LOCALES } from "@/src/i18n/copy";
+import { formatList } from "@/src/i18n/list";
 import { usePlus } from "@/src/plus";
 import { reportError } from "@/src/reportError";
 import { appVersion } from "@/src/updateCheck";
@@ -140,6 +144,7 @@ import { claimableIds, drawnLevels } from "@/src/village/drawn";
 import type { VillageEvent } from "@/src/village/events";
 import type { GrowthItem } from "@/src/village/growth";
 import { bandAt, lightOf } from "@/src/village/light";
+import { planArrivals } from "@/src/village/newBuilt";
 import { villageState } from "@/src/village/state";
 import { aireDepuisFenetre, dispositionIso, HAUTEUR_BARRE } from "@/src/village/tabLayout";
 import { useSettingsStore } from "@/stores/settings";
@@ -339,6 +344,8 @@ export function VillageScene({ iso = INTEGRATION }: { iso?: boolean } = {}) {
   const [pending, setPending] = useState<ClaimedStages | null>(null);
   // Whether the stages were read this visit: the automatic evolution waits for them.
   const [claimedRead, setClaimedRead] = useState(false);
+  // The codes a saved session built for the first time (villageNewBuilt), each kept until the map has shown it.
+  const [newBuilt, setNewBuilt] = useState<readonly BuildingId[]>([]);
   // The level the map opens at: unknown until the stored one is read (the map waits, so it never opens at another level first).
   const [quality, setQuality] = useState<{
     level: QualityLevel;
@@ -490,6 +497,11 @@ export function VillageScene({ iso = INTEGRATION }: { iso?: boolean } = {}) {
           setClaimedRead(true);
         })
         .catch((error) => reportError("village.claimed", error));
+      getNewBuilt()
+        .then((codes) => {
+          if (mine === loadId.current) setNewBuilt(codes);
+        })
+        .catch((error) => reportError("village.newBuilt", error));
     }
     Promise.all([getVillageScene(), readCrest, readFeeds, readFirst])
       .then(([data, crestData, feedsData, first]) => {
@@ -596,11 +608,28 @@ export function VillageScene({ iso = INTEGRATION }: { iso?: boolean } = {}) {
     };
   }, [iso, ready, grown, reducedMotion, zoom]);
 
-  const shownStages = { ...claimed, ...pending };
   // The engine's content, required on render with the map: the flag off never evaluates it.
   const content = iso
     ? (require("@/components/village/engine/content") as typeof import("@/components/village/engine/content"))
     : null;
+  const ritual = useChangeRitual({
+    on: RITUEL && iso,
+    focused,
+    level: scene?.tier ?? null,
+  });
+  // A first construction (0 -> 1) plays on opening without a tap, VI-29's one exception (docs/screens/village.md).
+  // Reduced motion has no plot to play on: everything is said aloud. A level celebration due shows the buildings itself.
+  const arrivals =
+    content && scene
+      ? planArrivals(
+          newBuilt,
+          (id) => !reducedMotion && id in content.mapAt(scene.tier).layout.plots,
+          ritual.levelChange !== null,
+        )
+      : null;
+  // The played ones stand at rank 0 until their claim, so the map raises them as a tapped claim does.
+  const arriving = Object.fromEntries((arrivals?.play ?? []).map((id) => [id, 0]));
+  const shownStages = { ...claimed, ...arriving, ...pending };
   const levels = Object.fromEntries(
     (scene?.buildings ?? []).map((b) => [b.code, b.level]),
   ) as Record<BuildingId, number>;
@@ -668,20 +697,17 @@ export function VillageScene({ iso = INTEGRATION }: { iso?: boolean } = {}) {
   // through onGrown, which is the only writer.
   const claimRequested = (ids: readonly BuildingId[], via: ClaimRequest["via"]) => {
     if (!scene || inFlight || ids.length === 0) return;
-    haptics.selection();
+    if (via !== "arrival") haptics.selection();
     setDrawerOpen(false);
     setBulle(null);
     setInFlight(true);
     setRequest({ type: "claimRequested", ids, via, stages: stagesOf(ids) });
   };
-  const ritual = useChangeRitual({
-    on: RITUEL && iso,
-    focused,
-    level: scene?.tier ?? null,
-  });
   const onGrown = (items: readonly GrowthItem[]) => {
     setInFlight(false);
     setRequest(undefined);
+    // An arrival is shown once its growth is over, however it ended: only then is its code forgotten.
+    forgetArrivals(items.map((i) => i.id).filter((id) => newBuilt.includes(id)));
     if (!scene || items.length === 0) return;
     const rows = items.map(({ id }) => ({ code: id, level: levels[id] ?? 0 }));
     setPending(Object.fromEntries(rows.map((r) => [r.code, r.level])));
@@ -693,6 +719,26 @@ export function VillageScene({ iso = INTEGRATION }: { iso?: boolean } = {}) {
       .catch((error) => reportError("village.claim", error))
       .finally(() => setPending(null));
   };
+
+  const forgetArrivals = (ids: readonly BuildingId[]) => {
+    if (ids.length === 0) return;
+    setNewBuilt((now) => now.filter((c) => !ids.includes(c)));
+    forgetNewBuilt(ids).catch((error) => reportError("village.forgetNewBuilt", error));
+  };
+  // The arrival, once the map is revealed and this visit's stages are written: the said ones are forgotten at once,
+  // the played ones go through the claim's own door, and are forgotten when the map reports them.
+  useEffect(() => {
+    if (!arrivals || arrivals.forget.length === 0 || !focused || !mapReady || !ritual.read) return;
+    if (!claimedRead || amorceePour !== (grown ?? "") || inFlight || request) return;
+    if (arrivals.announce.length > 0) {
+      const names = arrivals.announce.map((id) => t(`village.buildings.${id}`));
+      AccessibilityInfo.announceForAccessibility(
+        t("village.arrival_built", { names: formatList(names, language) }),
+      );
+    }
+    forgetArrivals(arrivals.forget.filter((id) => !arrivals.play.includes(id)));
+    claimRequested(arrivals.play, "arrival");
+  });
 
   // Keeps the claimed stages true to what was on screen (VI-29), in one write. Nothing evolves by
   // itself: a building that was ready stays ready until the player taps it. A building the key does not know yet is
@@ -808,7 +854,9 @@ export function VillageScene({ iso = INTEGRATION }: { iso?: boolean } = {}) {
       amorceePour === (grown ?? "") &&
       mapReady &&
       ritual.read &&
-      !ritual.levelChange,
+      !ritual.levelChange &&
+      // a first construction waiting for its arrival plays first
+      newBuilt.length === 0,
     sessionKey: grown,
     reducedMotion,
     ready: upgradable,

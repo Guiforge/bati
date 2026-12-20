@@ -126,8 +126,8 @@ describe("bossVictoryLine", () => {
     const lines = Object.keys(BOSS_ASSETS).map((key) =>
       bossVictoryLine({ imagePath: `assets/images/bosses/${key}.jpg` }, "fr"),
     );
-    expect(lines).toHaveLength(6);
-    expect(new Set(lines).size).toBe(6);
+    expect(lines).toHaveLength(8);
+    expect(new Set(lines).size).toBe(8);
     expect(lines.every((l) => typeof l === "string" && l.length > 0 && !l.includes("!"))).toBe(
       true,
     );

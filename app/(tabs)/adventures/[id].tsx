@@ -52,6 +52,7 @@ import {
   worksSparedZone,
 } from "@/db";
 import { type BossFight, getBossFightByAdventure } from "@/db/bossFights";
+import { type Chapter, listChapters } from "@/db/chapters";
 import { stepDoneToday } from "@/db/dates";
 import { canDo, kitOf } from "@/db/equipment";
 import { formatDurationEstimate, SESSIONS_PER_WEEK } from "@/db/estimate";
@@ -109,6 +110,8 @@ type LoadedData = {
   spared: ReadonlySet<number>;
   /** What the hero said they own. Null: never asked, so nothing is missing. */
   owned: ReadonlySet<EquipmentCode> | null;
+  /** The later chapters of the game, and whether each one's turn has come. */
+  chapters: Chapter[];
 };
 
 type LoadState =
@@ -516,6 +519,7 @@ export default function AdventureDetailsScreen() {
     missing: [],
     spared: new Set(),
     owned: null,
+    chapters: [],
   });
 
   const load = useCallback(
@@ -538,6 +542,7 @@ export default function AdventureDetailsScreen() {
         missingStepQuests(id),
         sparedExerciseIds(),
         preferences.getOwnedEquipment(),
+        listChapters(),
       ])
         .then(
           ([
@@ -552,6 +557,7 @@ export default function AdventureDetailsScreen() {
             missing,
             spared,
             owned,
+            chapters,
           ]) => {
             if (isStale()) return;
             setFinishedCount(finishedCounts.get(id) ?? 0);
@@ -571,6 +577,7 @@ export default function AdventureDetailsScreen() {
                 missing: [],
                 spared: new Set(),
                 owned: null,
+                chapters: [],
                 message: t("adventures.not_found"),
               });
               return;
@@ -608,6 +615,7 @@ export default function AdventureDetailsScreen() {
                 missing,
                 spared,
                 owned: owned && new Set(owned),
+                chapters,
               });
             });
           },
@@ -656,9 +664,14 @@ export default function AdventureDetailsScreen() {
 
   const langKey = language;
 
-  const title = details
+  const ownTitle = details
     ? localizedTitle(details.adventure, langKey) || t("adventures.details_title")
     : "";
+  const chapter = state.chapters.find((c) => c.adventure.id === adventureId);
+  const nextChapter = state.chapters.find((c) => c.after.id === adventureId && !c.begun);
+  const title = chapter
+    ? t("adventures.chapter_title", { number: chapter.number, title: ownTitle })
+    : ownTitle;
 
   const goal = details ? goalOf(details.adventure) : null;
   const description = details ? localizedText(details.adventure, "description", langKey) : "";
@@ -817,10 +830,10 @@ export default function AdventureDetailsScreen() {
       onPress={onStart}
       disabled={isStarting}
       opacity={isStarting ? 0.6 : 1}
-      variant={finished || doneToday ? "outline" : "primary"}
+      variant={finished || doneToday || chapter?.waiting ? "outline" : "primary"}
       fullWidth
-      height={finished ? 48 : 60}
-      {...(finished || doneToday ? {} : { borderWidth: 0 })}
+      height={finished || chapter?.waiting ? 48 : 60}
+      {...(finished || doneToday || chapter?.waiting ? {} : { borderWidth: 0 })}
     >
       {isStarting
         ? t("quests.starting")
@@ -830,7 +843,9 @@ export default function AdventureDetailsScreen() {
             ? t("adventures.continue")
             : finishedCount > 0
               ? t("adventures.cta_replay")
-              : t("adventures.start")}
+              : chapter?.waiting
+                ? t("adventures.kit_confirm")
+                : t("adventures.start")}
     </AppButton>
   );
 
@@ -1038,6 +1053,16 @@ export default function AdventureDetailsScreen() {
                     </Text>
                   ) : null}
 
+                  {chapter?.waiting || chapter?.byJournal ? (
+                    <Text testID="adventure-chapter" fontSize={15} color="text">
+                      {chapter.waiting
+                        ? t("adventures.chapter_advice", {
+                            title: localizedTitle(chapter.after, langKey),
+                          })
+                        : t("adventures.chapter_by_journal")}
+                    </Text>
+                  ) : null}
+
                   {description && !finished && !run ? (
                     <Paragraph color="text" size="4" lineHeight="22px">
                       {description}
@@ -1076,6 +1101,13 @@ export default function AdventureDetailsScreen() {
           {finished ? (
             <>
               <RunGains key={finishedCount} adventureId={adventureId} />
+              {nextChapter ? (
+                <Text testID="adventure-next-chapter" fontSize={15} color="text">
+                  {t("adventures.chapter_next", {
+                    title: localizedTitle(nextChapter.adventure, langKey),
+                  })}
+                </Text>
+              ) : null}
               {rematch}
             </>
           ) : null}
@@ -1184,6 +1216,17 @@ export default function AdventureDetailsScreen() {
           ) : (
             <YStack gap="3">
               {doneToday ? <DoneToday /> : null}
+              {chapter?.waiting ? (
+                <AppButton
+                  testID="adventure-previous-chapter"
+                  fullWidth
+                  height={60}
+                  borderWidth={0}
+                  onPress={() => router.push(`/adventures/${chapter.after.id}` as never)}
+                >
+                  {t("adventures.chapter_previous", { number: chapter.number - 1 })}
+                </AppButton>
+              ) : null}
               {startButton}
             </YStack>
           )}

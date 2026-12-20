@@ -290,9 +290,8 @@ export function repsRungStart(level: number): number {
 }
 
 // The legendary three answer to deeds, and no finished campaign feeds two of them
-// (tallyFinishedRuns). Six bosses exist in the content since the Golem (drizzle/0027), so the
-// lair tops out on the full set; the floors used to stop at five, and the sixth boss raised
-// nothing. The hall's floors are low because two routes exist, and reaching its top already
+// (tallyFinishedRuns). Eight bosses exist in the content since the second chapters (drizzle/0097)
+// and the lair tops out on any six: two of the eight ask for a pull-up bar. The hall's floors are low because two routes exist, and reaching its top already
 // means replaying them.
 const BOSS_FLOORS: readonly number[] = [1, 2, 3, 4, 6];
 const REMATCH_FLOORS: readonly number[] = [1, 3, 6, 10, 15];

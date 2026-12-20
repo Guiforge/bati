@@ -300,6 +300,35 @@ COVERS = [
      "A ground-level wide shot of a worn stone doorstep at night with one small lantern set on it, "
      "warm light spreading low over the cobblestones and a long dark shadow stretching away from the "
      "door. The doorstep is deserted, no people."),
+    # The second chapters (0097). Their two posters are edits, prompts in provenance.json.
+    ("treetop", "quests",
+     "A wide shot from the very top of an ancient giant tree at dawn: the last thick bare branches "
+     "cross the frame like bars, a few leaves hold on, and the tiny roofs of a village lie far "
+     "below in the mist under a pale pink horizon. One long russet owl feather is caught in the "
+     "bark. The treetop is deserted, no people, no animals."),
+    ("deep_well", "quests",
+     "A shot from the bottom of a deep stone well looking straight up: wet mossy stones circle all "
+     "around, a thick rope hangs down the middle from a wooden pulley, and the round opening far "
+     "above shows a blue night sky with stars and moonlight falling on the water. The well is "
+     "deserted, no people."),
+    ("roof_frame", "quests",
+     "A low-angle wide shot inside the bare timber frame of a large roof under construction at "
+     "night: rafters, posts and one thick level crossbeam cross the whole picture, a hanging "
+     "lantern gives warm light, a coil of rope and a wooden mallet rest on a beam, stars show "
+     "between the rafters. The worksite is deserted, no people."),
+    ("iron_gate", "quests",
+     "A wide shot of a tall wrought iron gate closing a village road at night between two stone "
+     "pillars, its thick bars bent inwards in the middle as if something huge had pushed them, two "
+     "deep furrows in the mud in front of it, one lantern on a pillar giving warm light. The road "
+     "is deserted, no people, no animals."),
+    ("chimney_stack", "quests",
+     "A low-angle wide shot looking up at a huge old stone chimney rising above the slate roof of "
+     "a village forge at night, iron rungs climbing its side, orange sparks and a thin smoke going "
+     "up into a starry blue sky. The roof is deserted, no people."),
+    ("trip_hammer", "quests",
+     "A wide shot inside a stone watermill forge at night of one enormous trip hammer: a long oak "
+     "beam with a massive iron head raised above a glowing bar on an anvil block, a big wooden "
+     "water wheel behind it, bright sparks in the air. The forge is deserted, no people."),
     ("guardian_oath", "adventures",
      "A wide shot of a solemn oath-hall at night: a great stone shield mounted on the far wall "
      "beneath a shaft of moonlight, a kneeling-stone worn smooth on the floor before it, candles "

@@ -294,6 +294,8 @@
     "goal_endurance": "Enchaîne force et souffle",
     "goal_core_back": "Renforce ton dos et tes abdos",
     "goal_hard_strength": "Pousse ta force plus loin",
+    "goal_pull_up_sets": "Enchaîne les tractions",
+    "goal_diamond": "Vise 3 × 12 pompes diamant",
     "filter_all": "Tout",
     "filter_strength": "Force",
     "filter_full_body": "Tout le corps",
@@ -308,7 +310,13 @@
     "pace_many": "{{count}} séances par semaine",
     "programme_loop": "Les mêmes séances reviennent. Ce qui change, c'est toi.",
     "done_today": "Fait pour aujourd'hui. La suite t'attend demain.",
-    "choose_next": "Choisir mon prochain but"
+    "choose_next": "Choisir mon prochain but",
+    "chapter_title": "Chapitre {{number}} · {{title}}",
+    "chapter_after": "Vient après : {{title}}",
+    "chapter_advice": "Ce chapitre vient après {{title}}.",
+    "chapter_by_journal": "Ouvert : d'après ton journal, tu as déjà le niveau.",
+    "chapter_previous": "Voir le chapitre {{number}}",
+    "chapter_next": "La suite est ouverte : {{title}}. Tu peux y aller, ou souffler une semaine d'abord."
   },
   "avatars": {
     "archer": "Archer",
@@ -3417,6 +3425,56 @@
         "Je chauffe au rouge ! Rends-moi ce fer !",
         "Un baron ne recule devant personne ! Surtout pas devant un village !",
         "Tout ce fer est à moi ! Jusqu'au dernier clou !"
+      ]
+    },
+    "high_duchess": {
+      "name": "La Grande-Duchesse",
+      "legendaryName": "L'Archiduchesse",
+      "victory_line": "Après ta séance, la Grande-Duchesse a rendu ta barre et s'est trouvé un vrai arbre.",
+      "arrival": "Cette barre ferait un perchoir convenable. Je la prends.",
+      "departure": "Garde ta barre. Elle n'a même pas de feuilles.",
+      "idle": [
+        "Tu as fini avec cette barre ? J'aimerais m'asseoir.",
+        "J'ai refusé onze arbres ce matin. Ta barre, elle, est bien droite.",
+        "Tout le village lève la tête pour me parler. C'est bien ainsi.",
+        "Les souris de ton grenier me disent bonjour. Je les trouve très polies.",
+        "Une duchesse ne se perche pas n'importe où. Ici, la vue me plaît."
+      ],
+      "crit": [
+        "J'ai perdu une plume. Une belle.",
+        "Ma branche a bougé. C'était donc toi.",
+        "Me voilà décoiffée. Personne n'avait jamais osé."
+      ],
+      "resist": ["J'ai à peine tourné la tête.", "Mes plumes ont tout amorti."],
+      "enrage": [
+        "Cette barre est à moi ! Je l'ai vue la première !",
+        "On ne déloge pas une duchesse !",
+        "Je ne bouge plus d'ici ! Pas d'une plume !"
+      ]
+    },
+    "steel_ram": {
+      "name": "Tête-d'Acier",
+      "legendaryName": "Tête-d'Or",
+      "victory_line": "Pendant ta séance, tu as poussé plus longtemps que lui. Tête-d'Acier a fait demi-tour.",
+      "arrival": "Cette route est à moi. Pousse-toi, ou pousse-moi.",
+      "departure": "Je n'ai pas reculé. J'ai fait demi-tour, c'est différent.",
+      "idle": [
+        "Je pousse, tu pousses. On verra qui se lasse.",
+        "Un jour, j'ai poussé une colline. Elle a fini par bouger.",
+        "Ton Forgeron regarde mes cornes. Elles ne sont pas à vendre.",
+        "Prends ta pause. Je garde la route.",
+        "Je ne suis pas têtu. J'ai raison, c'est tout."
+      ],
+      "crit": [
+        "J'ai glissé d'un pas. Ça ne compte pas.",
+        "Mes cornes en sonnent encore.",
+        "Tiens. Tu sais pousser."
+      ],
+      "resist": ["J'ai la tête dure, tu sais.", "Tu as poussé ? Je n'ai rien remarqué."],
+      "enrage": [
+        "Je ne recule pas ! Je prends de l'élan !",
+        "Cette route est à moi, d'un bout à l'autre !",
+        "C'est moi qui pousse, ici !"
       ]
     }
   },

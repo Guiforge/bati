@@ -612,6 +612,14 @@ export function VillageMap({
   });
   // The host's `waiting` node: mounted from SLOW_MS to the end of the fade, under the map, so no frame shows the bare floor between the two and the steady view count holds nothing of it.
   const [slow, setSlow] = useState(false);
+  // Read when the fade ends: a map that never showed the node pays no render for dropping it.
+  const slowNow = useRef(false);
+  useEffect(() => {
+    slowNow.current = slow;
+  });
+  const drop = () => {
+    if (slowNow.current) setSlow(false);
+  };
   const show = () => {
     if (revealed.current) return;
     revealed.current = true;
@@ -622,7 +630,7 @@ export function VillageMap({
         { duration: quick.get() ? 0 : FADE_MS, easing: Easing.out(Easing.quad) },
         () => {
           "worklet";
-          scheduleOnRN(setSlow, false);
+          scheduleOnRN(drop);
         },
       ),
     );

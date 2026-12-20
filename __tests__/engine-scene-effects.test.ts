@@ -2,6 +2,7 @@
 import assert from "node:assert/strict";
 import * as content from "@/content/village/generated/index.node";
 import { composeScene } from "@/src/engine/scene/compose";
+import type { SceneInput } from "@/src/engine/scene/types";
 import { villageInput } from "@/tools/engine/scene-cmd";
 
 const forgeAt = (light: "night" | "day") => {
@@ -66,5 +67,37 @@ describe("building effects in the scene", () => {
     const lit = at("lights")?.traits.effects ?? [];
     expect(lit.length).toBeGreaterThan(0);
     expect(new Set(lit.map((c) => c.use.split(".")[0]))).toEqual(new Set(["light"]));
+  });
+});
+
+// A building lit at night keeps a light at every later rank: rank to rank no building loses all its night lights
+// (a light is a `light.*` effect candidate; the village at level 9, before the crowns, which carry their own).
+describe("night lights across the ranks", () => {
+  const UPGRADES = ["armory", "barn", "castle_wall", "fountain", "observatory", "watchtower"];
+  // not in the plan: the rough stage's windows end at rank 2 and the grand stage's start at 3, for both upgrades
+  const EXEMPT = ["armory@2", "watchtower@2"];
+  const lights = (id: string, step: number) => {
+    const rank = UPGRADES.includes(id) ? Math.min(step, 3) : step;
+    const input = {
+      ...villageInput(9, "night", null, "standard", 1),
+      drawn: { [id]: rank },
+    } as SceneInput;
+    return composeScene(input, content, { bases: { [id]: step } })
+      .layers.objects.find((e) => e.id === `building:${id}`)
+      ?.traits.effects?.filter((c) => c.use.startsWith("light.")).length;
+  };
+
+  test.failing("no building goes dark after it was lit, at any rank or base", () => {
+    const dark = content.buildingIds.flatMap((id) => {
+      let lit = false;
+      return [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].flatMap((step) => {
+        const n = lights(id, step);
+        if (n === undefined) return [];
+        const out = lit && n === 0 && !EXEMPT.includes(`${id}@${step}`) ? [`${id}@${step}`] : [];
+        lit ||= n > 0;
+        return out;
+      });
+    });
+    expect(dark).toEqual([]);
   });
 });

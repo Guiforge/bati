@@ -3532,6 +3532,24 @@ describe("useSessionStore", () => {
         expect(markNewBuilt()).not.toHaveBeenCalled();
       });
 
+      test("a building at level 1 before and after, absent from the claimed key, is not a signal", async () => {
+        world([b("forge", 1)], [b("forge", 1)], { well: 2 });
+        await prepare();
+        await store.getState().saveSession(null);
+        expect(markNewBuilt()).not.toHaveBeenCalled();
+      });
+
+      test("a retry past the session row writes nothing: before already holds the session", async () => {
+        world([b("forge", 0)], [b("forge", 1)], { well: 2 });
+        await prepare();
+        records.checkForNewRecords.mockRejectedValueOnce(new Error("db went away"));
+        await expect(store.getState().saveSession(null)).rejects.toThrow("db went away");
+        expect(markNewBuilt()).not.toHaveBeenCalled();
+        village.getVillageBuildings.mockReset().mockResolvedValue([b("forge", 1)]);
+        await store.getState().saveSession(null);
+        expect(markNewBuilt()).not.toHaveBeenCalled();
+      });
+
       test("a failed write is reported and never fails the save", async () => {
         world([b("forge", 0)], [b("forge", 1)], { well: 2 });
         const boom = new Error("preference write failed");

@@ -2,6 +2,7 @@
 import type { Ambiances } from "../../../content/village/generated/index.node";
 import type { AmbianceId, BiomeId, DayBand } from "../scene/types";
 
+// shortcut: the twilight colours are a TS literal, not content; move them to the dawn and dusk blocks of ambiances.json when the schema next moves (a block per light, see the throw below).
 /** The day's wash at the two hours the light turns: another colour and opacity, nothing else changes (rawColors). */
 const TWILIGHT = {
   dawn: { colour: "isoAubeLavis", opacity: 0.12 },

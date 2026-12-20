@@ -972,6 +972,19 @@ describe.each([
         expect(forget).not.toHaveBeenCalled();
       });
 
+      it("an unreadable claimed key: the building is drawn at its level, nothing waits for a play that never comes", async () => {
+        mockReducedMotion = false;
+        mockScene([campfire, built("forge")]);
+        jest.spyOn(village, "getNewBuilt").mockResolvedValue(["forge"]);
+        jest.spyOn(village, "getClaimedStages").mockRejectedValue(new Error("key unreadable"));
+        mockMapProps.length = 0;
+        const scene = await renderScene(true);
+        await scene.findByTestId("iso-village");
+        await act(async () => last()?.onReady?.());
+        expect(request()).toBeUndefined();
+        expect(last()?.input.drawn.forge).toBe(1);
+      });
+
       it("nothing new built, nothing plays (guard)", async () => {
         mockReducedMotion = false;
         mockScene([campfire, built("forge")]);

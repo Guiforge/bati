@@ -628,7 +628,14 @@ export function VillageScene({ iso = INTEGRATION }: { iso?: boolean } = {}) {
         )
       : null;
   // The played ones stand at rank 0 until their claim, so the map raises them as a tapped claim does.
-  const arriving = Object.fromEntries((arrivals?.play ?? []).map((id) => [id, 0]));
+  // Only once this visit's stages are written, the gate of the effect below: a key that failed to read or write
+  // would otherwise draw the building absent for the whole visit, with no play to raise it.
+  const arriving = Object.fromEntries(
+    (claimedRead && amorceePour === (grown ?? "") ? (arrivals?.play ?? []) : []).map((id) => [
+      id,
+      0,
+    ]),
+  );
   const shownStages = { ...claimed, ...arriving, ...pending };
   const levels = Object.fromEntries(
     (scene?.buildings ?? []).map((b) => [b.code, b.level]),

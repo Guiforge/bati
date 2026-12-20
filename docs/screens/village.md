@@ -316,5 +316,5 @@ What the iso map does with time, a tap and the end of a session. Each line is ch
   village was opened with is read again at the same moment.
 - **Sound.** The Settings toggle switches the workout cues only; the village is silent for now, and its hint says so.
 - **Opening.** The map stays clear until its first view is painted, then fades in over 220 ms. Past 1 s a blurred
-  preview of the level shows in the meantime, and it goes at the reveal while the map is still fading in, so a gap over
-  the plain floor of up to 220 ms remains between the two. It is known and not fixed.
+  preview of the level shows in the meantime; it stays under the map until the fade is over (at once under reduced
+  motion), then unmounts, so the bare floor never shows between the two.

@@ -301,7 +301,7 @@ export function VillageMap({
 }: {
   /** Fired once per mount, when the map is revealed: the end-of-session panel waits for it. */
   onReady?: () => void;
-  /** Shown centred over the clear floor while the opening waits past 1 s, unmounted once the map reveals (the tab's flame). */
+  /** Shown centred over the clear floor while the opening waits past 1 s, unmounted once the map has faded in over it (the tab's flame). */
   waiting?: ReactNode;
   /** G8L-81: called when the camera comes a pinch closer than the opening (true) and back (false): the title folds. */
   onWalk?: (walking: boolean) => void;
@@ -610,15 +610,21 @@ export function VillageMap({
   useEffect(() => {
     readyCb.current = onReady;
   });
-  // The host's `waiting` node: mounted only between SLOW_MS and the reveal, so the steady view count holds nothing of it.
+  // The host's `waiting` node: mounted from SLOW_MS to the end of the fade, under the map, so no frame shows the bare floor between the two and the steady view count holds nothing of it.
   const [slow, setSlow] = useState(false);
   const show = () => {
     if (revealed.current) return;
     revealed.current = true;
-    setSlow(false);
     readyCb.current?.();
     fade.set(
-      withTiming(1, { duration: quick.get() ? 0 : FADE_MS, easing: Easing.out(Easing.quad) }),
+      withTiming(
+        1,
+        { duration: quick.get() ? 0 : FADE_MS, easing: Easing.out(Easing.quad) },
+        () => {
+          "worklet";
+          scheduleOnRN(setSlow, false);
+        },
+      ),
     );
   };
   // Painted shows the map; until then the deadline, armed at mount, does. Painted clears it.
@@ -760,7 +766,6 @@ export function VillageMap({
       onLayout={(e) => setArea({ w: e.nativeEvent.layout.width, h: e.nativeEvent.layout.height })}
       onTouchStart={() => {
         // Any touch skips a growth, deliberately: a pan or pinch start too. Nothing playing, nothing to skip: no commit.
-        // The level ritual is skipped by a single tap only (see `tapOrSkip`).
         if (grown.playing) grown.touch();
         // The level ritual is skipped by a single tap only (`tap`).
         onRitual.current = rite.playing;
@@ -795,6 +800,7 @@ export function VillageMap({
         pointerEvents="none"
         style={[StyleSheet.absoluteFill, { backgroundColor: colourOf(view.vignette.edge) }]}
       />
+      <Waiting shown={slow}>{waiting}</Waiting>
       <Animated.View
         testID="village-camera"
         style={[StyleSheet.absoluteFill, WEB && styles.topLeft, fadeStyle, style]}
@@ -824,7 +830,6 @@ export function VillageMap({
           </RestLevelContext.Provider>
         </LoadReportContext.Provider>
       </Animated.View>
-      <Waiting shown={slow}>{waiting}</Waiting>
       <Caption caption={lineOf(grown.caption, rite.caption)} />
       {/* shortcut: gestures mount once the map is measured (their focal needs the area), over the layers; a single tap picks through usePick. */}
       {area.w > 0 && <Gestures cam={cam} area={area} tap={tap} tapsOff={tapsOff} />}
@@ -832,7 +837,7 @@ export function VillageMap({
   );
 }
 
-/** Outside the fading camera, or the fade would hide it too. */
+/** Under the fading camera and outside it, or the fade would hide it too. */
 function Waiting({ shown, children }: { shown: boolean; children?: ReactNode }) {
   if (!shown || !children) return null;
   return (

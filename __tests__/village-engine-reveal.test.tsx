@@ -132,15 +132,33 @@ describe("VillageMap opening reveal", () => {
     expect(opacity()).toBe(1);
   });
 
-  test("a slow opening shows the host's waiting node from 1 s, and drops it at the reveal", async () => {
+  test("a slow opening shows the host's waiting node from 1 s, under the map until it has faded in, then drops it", async () => {
     await render(map());
     await advance(SLOW_MS - 1);
     expect(flame()).toBeNull();
     await advance(1);
     expect(flame()).not.toBeNull();
     await load(hosts());
+    // PR1 R8: no frame of bare floor between the two
+    await advance(FADE_MS - 1);
+    expect(opacity() ?? 1).toBeLessThan(1);
+    expect(flame()).not.toBeNull();
+    const order = screen.root
+      ?.queryAll((n) => ["village-waiting", "village-camera"].includes(String(n.props.testID)))
+      .map((n) => n.props.testID);
+    expect([...new Set(order)]).toEqual(["village-waiting", "village-camera"]);
+    await advance(20);
+    expect(opacity()).toBe(1);
     expect(flame()).toBeNull();
-    await advance(WAIT_MS);
+  });
+
+  test("with reduced motion the waiting node goes the moment the map shows", async () => {
+    await render(map(6, true));
+    await advance(SLOW_MS);
+    expect(flame()).not.toBeNull();
+    await load(hosts());
+    await advance(0);
+    expect(opacity()).toBe(1);
     expect(flame()).toBeNull();
   });
 
@@ -148,7 +166,7 @@ describe("VillageMap opening reveal", () => {
     await render(map());
     await advance(WAIT_MS - 1);
     expect(flame()).not.toBeNull();
-    await advance(1);
+    await advance(1 + FADE_MS);
     expect(flame()).toBeNull();
   });
 

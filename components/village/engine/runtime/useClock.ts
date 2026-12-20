@@ -9,7 +9,7 @@ import {
   withTiming,
 } from "react-native-reanimated";
 import { scheduleOnRN } from "react-native-worklets";
-import { LIFE_EASE_MS, lifeTarget, realWait, restPose } from "@/src/engine/core/time";
+import { LIFE_EASE_MS, lifeTarget, restPose } from "@/src/engine/core/time";
 import type { QualityLevel } from "@/src/engine/scene/types";
 import * as content from "../content";
 import { bridgeClock, installedBridge } from "../dev/bridge";
@@ -23,6 +23,17 @@ export type ClockModes = {
   /** A drawer over the map with nothing playing on it: stops the clock like a mode. Read by useClock only, never mixed with `focused`. */
   paused: boolean;
 };
+
+/**
+ * Real ms until a clock at `now`, whose life ends at `end`, reads `due`: the clock's own ms, stretched over its last
+ * LIFE_EASE_MS. The only place clock ms become real ms (runtime, not simulation: it reads the inexact Math.sqrt the core may not). Never negative, and never past `end`, where the clock stops.
+ */
+export function realWait(now: number, due: number, end: number): number {
+  const from = end - LIFE_EASE_MS;
+  const real = (x: number) =>
+    x <= from ? x : from + 2 * (LIFE_EASE_MS - Math.sqrt(LIFE_EASE_MS * Math.max(0, end - x)));
+  return Math.max(0, real(due) - real(now));
+}
 
 /** Two frames: the JS timer and the clock's shared value are never closer than that. */
 const FRAME_SLACK_MS = 34;

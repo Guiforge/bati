@@ -1,7 +1,7 @@
 import { act, fireEvent, render, renderHook, screen } from "@testing-library/react-native";
 import { AccessibilityInfo, AppState } from "react-native";
 import * as Reanimated from "react-native-reanimated";
-import { type ClockModes, useClock } from "@/components/village/engine/runtime/useClock";
+import { type ClockModes, realWait, useClock } from "@/components/village/engine/runtime/useClock";
 import { villageRuntime } from "@/components/village/engine/runtime/villageRuntime";
 import { VillageMap } from "@/components/village/engine/VillageMap";
 import * as content from "@/content/village/generated/index.node";
@@ -377,5 +377,23 @@ describe("the clouds follow the clock", () => {
     await fireEvent(screen.getByTestId("village-map", { hidden: true }), "touchStart");
     await advance(lifeTarget(20000, LIFE) - 20000 + 10000);
     expect(villageRuntime.t).toBe(lifeTarget(20000, LIFE));
+  });
+});
+
+// PR1 R1: the one conversion from clock ms to real ms, the inverse of useClock's ease over the last second of a life
+describe("realWait", () => {
+  test("is the clock's own ms before the last second, and with no end", () => {
+    expect(realWait(45000, 59000, 60000)).toBe(14000);
+    expect(realWait(1000, 16000, Number.POSITIVE_INFINITY)).toBe(15000);
+  });
+  test("the last second takes two, three quarters of it in the first", () => {
+    expect(realWait(45000, 60000, 60000)).toBe(16000);
+    expect(realWait(59000, 59750, 60000)).toBe(1000);
+    expect(realWait(59750, 60000, 60000)).toBe(1000);
+  });
+  test("is never negative, and never waits past the end", () => {
+    expect(realWait(60000, 60000, 60000)).toBe(0);
+    expect(realWait(50000, 49000, 60000)).toBe(0);
+    expect(realWait(59750, 75000, 60000)).toBe(1000);
   });
 });

@@ -1,5 +1,5 @@
 import { differenceInYears } from "date-fns";
-import { desc, eq, sql } from "drizzle-orm";
+import { eq, sql } from "drizzle-orm";
 import { getLocales } from "expo-localization";
 import { DEFAULT_WEEKLY_QUOTA } from "@/constants/weeklyTargets";
 import { db, schema } from "./client";
@@ -55,8 +55,15 @@ const sessionRows = () =>
  * query over the sessions `countsAsSession()` accepts (a short outing is not one), the rule itself
  * in `db/crestRules.ts`. Null before the 8th session that has a practice.
  */
-export async function getCrest(now: Date = new Date()): Promise<Crest | null> {
+export async function getCrest(
+  now: Date = new Date(),
+  onLast?: (last: CrestSession | null) => void,
+): Promise<Crest | null> {
   const rows = await sessionRows().orderBy(completedQuest.performedAt, completedQuest.uuid);
+  // The latest session that counts, for the practice the village's trade favours: null before any, and read from
+  // these rows, so the journal is aggregated once. Handed out even when the crest is not revealed yet.
+  const latest = rows.at(-1);
+  onLast?.(latest ? { ...latest, uuid: latest.uuid ?? "" } : null);
 
   const sessions: CrestSession[] = rows.map((r) => ({ ...r, uuid: r.uuid ?? "" }));
   const animals = crestAnimals(sessions, await preferences.getCrestAnimal());
@@ -96,12 +103,4 @@ export async function portraitOf(
     getLocales()[0]?.regionCode,
     delivered,
   );
-}
-
-/** The latest session that counts, for the practice the village's trade favours; null before any. */
-export async function getLastCrestSession(): Promise<CrestSession | null> {
-  const [row] = await sessionRows()
-    .orderBy(desc(completedQuest.performedAt), desc(completedQuest.uuid))
-    .limit(1);
-  return row ? { ...row, uuid: row.uuid ?? "" } : null;
 }

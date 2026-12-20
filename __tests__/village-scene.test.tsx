@@ -30,6 +30,7 @@ const getAnimatedStyle = Reanimated.getAnimatedStyle as unknown as (component: {
   props: Record<string, unknown>;
 }) => { opacity?: unknown };
 
+import type { CrestSession } from "@/db/crestRules";
 import { i18n } from "@/i18n";
 import en from "@/locales/en.json";
 import * as reporting from "@/src/reportError";
@@ -272,7 +273,6 @@ describe.each([
       ],
     });
     jest.spyOn(crestDb, "getCrest").mockResolvedValue(null);
-    jest.spyOn(crestDb, "getLastCrestSession").mockResolvedValue(null);
     jest.spyOn(village, "getNewBuilt").mockResolvedValue([]);
     jest.spyOn(village, "forgetNewBuilt").mockResolvedValue(undefined);
     mockReducedMotion = true;
@@ -1854,9 +1854,7 @@ describe.each([
     const last = () => mockMapProps.at(-1);
 
     describe("the last session's practice", () => {
-      const session = (
-        over: Partial<NonNullable<Awaited<ReturnType<typeof crestDb.getLastCrestSession>>>>,
-      ) => ({
+      const session = (over: Partial<CrestSession>) => ({
         uuid: "u",
         outing: null,
         strength: 0,
@@ -1868,7 +1866,10 @@ describe.each([
 
       it("reaches the map as `practice`, by the crest's rule", async () => {
         mockScene([campfire, forge, farm]);
-        jest.spyOn(crestDb, "getLastCrestSession").mockResolvedValue(session({ yoga: 2 }));
+        jest.spyOn(crestDb, "getCrest").mockImplementation((_now, onLast) => {
+          onLast?.(session({ yoga: 2 }));
+          return Promise.resolve(null);
+        });
         mockMapProps.length = 0;
         const scene = await renderScene(true);
         await scene.findByTestId("iso-village");

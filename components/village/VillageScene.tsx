@@ -92,7 +92,7 @@ import { VILLAGE_ANCHORS } from "@/constants/villageAnchors";
 import { VILLAGE_FLAVOUR } from "@/constants/villageFlavour";
 import { previewAt } from "@/content/village/generated/preview";
 import { getFirstSession } from "@/db/completed";
-import { type Crest as CrestData, getCrest, getLastCrestSession } from "@/db/crest";
+import { type Crest as CrestData, getCrest } from "@/db/crest";
 import { practiceOf } from "@/db/crestRules";
 import { dayKey } from "@/db/dates";
 import { MUSCLE_LABELS } from "@/db/labels";
@@ -457,7 +457,16 @@ export function VillageScene({ iso = INTEGRATION }: { iso?: boolean } = {}) {
     const mine = ++loadId.current;
     // The crest never fails the screen: only the scene does. An unreadable crest leaves its slot
     // empty (no eyes, no sentence: nothing asserted) and the next visit tries again.
-    const readCrest = getCrest().catch((error) => {
+    // The last session's practice rides on the crest's read (one pass over the journal) and only the map's trade
+    // wants it; unread, the trades keep their plain order.
+    const readCrest = getCrest(
+      undefined,
+      iso
+        ? (last) => {
+            if (mine === loadId.current) setPractice(last && practiceOf(last));
+          }
+        : undefined,
+    ).catch((error) => {
       reportError("village.crest", error);
       return undefined;
     });
@@ -469,12 +478,6 @@ export function VillageScene({ iso = INTEGRATION }: { iso?: boolean } = {}) {
           return null;
         })
       : Promise.resolve(null);
-    // Like the crest, it never fails the screen: unread, the trades keep their plain order.
-    getLastCrestSession()
-      .then((last) => {
-        if (mine === loadId.current) setPractice(last && practiceOf(last));
-      })
-      .catch((error) => reportError("village.lastPractice", error));
     const readFeeds = getRecentFeeds().catch((error) => {
       reportError("village.feeds", error);
       return null;

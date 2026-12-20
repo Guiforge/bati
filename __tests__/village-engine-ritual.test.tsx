@@ -218,9 +218,9 @@ describe("a level's ritual", () => {
 describe("a level's ritual and the tab's focus", () => {
   const change = { from: 6, to: 7 };
   const input = villageInput(7, "day", null, "standard", 1);
-  const mount = (onSeen: jest.Mock, focused: boolean) =>
+  const mount = (onSeen: jest.Mock, focused: boolean, area?: { w: number; h: number }) =>
     renderHook(
-      (p: { focused: boolean }) =>
+      (p: { focused: boolean; area?: { w: number; h: number } }) =>
         useLevelRitual({
           change,
           input,
@@ -229,11 +229,11 @@ describe("a level's ritual and the tab's focus", () => {
           reducedMotion: false,
           focused: p.focused,
           opening: { zoom: 0.6, x: 300, y: 300 },
-          area: { w: 412, h: 775 },
+          area: p.area ?? { w: 412, h: 775 },
           shoot,
           onSeen,
         }),
-      { initialProps: { focused } },
+      { initialProps: { focused, area } },
     );
 
   test("not focused: nothing plays and nothing is seen, then it plays once focus comes", async () => {
@@ -272,6 +272,26 @@ describe("a level's ritual and the tab's focus", () => {
     await advance(30000);
     expect(onSeen.mock.calls).toEqual([[7]]);
     expect(h.result.current.ritual).toBeNull();
+  });
+
+  // PR1 R7
+  test("stopped by a focus loss, it plays again framed for the area the map has by then", async () => {
+    const turned = { w: 775, h: 412 };
+    const fresh = await mount(jest.fn(), true, turned);
+    await advance(10);
+    const want = shoot.mock.calls[0];
+    expect(want).toBeDefined();
+    await fresh.unmount();
+    shoot.mockClear();
+    const h = await mount(jest.fn(), true);
+    await advance(2000);
+    expect(shoot.mock.calls[0]).not.toEqual(want);
+    await h.rerender({ focused: false });
+    await h.rerender({ focused: false, area: turned });
+    shoot.mockClear();
+    await h.rerender({ focused: true, area: turned });
+    await advance(10);
+    expect(shoot.mock.calls[0]).toEqual(want);
   });
 
   test("focused all along, it is seen once at its end (guard)", async () => {

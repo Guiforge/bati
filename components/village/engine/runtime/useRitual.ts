@@ -196,6 +196,8 @@ export function useLevelRitual(a: {
       // Off focus (or done): no timer ends it, and a refocus plays it again from the start.
       cancelAnimation(t);
       setCaption(null);
+      // not playing any more: a map resized meanwhile has its plan made again
+      setPlaying(null);
     };
   }, [started, end, t, shots, key, line]);
   return {
@@ -207,7 +209,6 @@ export function useLevelRitual(a: {
     /** Every piece shown, the change seen; nothing when it is not playing. */
     skip: () => {
       if (started) live.current();
-      return started;
     },
   };
 }

@@ -3513,7 +3513,7 @@ describe("useSessionStore", () => {
         (require("@/db/village") as { markNewBuilt: jest.Mock }).markNewBuilt;
       beforeEach(() => markNewBuilt().mockClear());
 
-      test.failing("the codes that went 0 to 1 are written, and only those", async () => {
+      test("the codes that went 0 to 1 are written, and only those", async () => {
         world(
           [b("forge", 0), b("farm", 0), b("well", 2), b("quarry", 0)],
           [b("forge", 1), b("farm", 0), b("well", 3), b("quarry", 2)],
@@ -3532,7 +3532,7 @@ describe("useSessionStore", () => {
         expect(markNewBuilt()).not.toHaveBeenCalled();
       });
 
-      test.failing("a failed write is reported and never fails the save", async () => {
+      test("a failed write is reported and never fails the save", async () => {
         world([b("forge", 0)], [b("forge", 1)], { well: 2 });
         const boom = new Error("preference write failed");
         markNewBuilt().mockRejectedValueOnce(boom);

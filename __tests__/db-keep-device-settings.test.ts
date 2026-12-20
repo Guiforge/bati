@@ -140,7 +140,7 @@ test("a session interrupted on either device does not survive the swap", async (
   expect(prefs(staged)).not.toHaveProperty("savedSession");
 });
 
-test.failing("the codes this phone has just built are not the backup's: a restore drops them (PR3 item 2)", async () => {
+test("the codes this phone has just built are not the backup's: a restore drops them (PR3 item 2)", async () => {
   const staged = path.join(dir, "new-built.db");
   await backup().snapshotDatabaseTo(staged);
   const old = new Database(staged);

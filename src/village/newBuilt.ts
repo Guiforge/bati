@@ -9,11 +9,19 @@ export type Arrivals = {
   forget: readonly BuildingId[];
 };
 
-/** Stub: filled in by the fix commit. */
+const PLAYED = 2;
+
+/**
+ * What a first construction does on the map's opening. A level celebration due shows the building itself, so the
+ * codes are only forgotten; otherwise the first two with a plot at the drawn level play and the rest are announced.
+ */
 export function planArrivals(
-  _codes: readonly BuildingId[],
-  _hasPlot: (id: BuildingId) => boolean,
-  _levelDue: boolean,
+  codes: readonly BuildingId[],
+  hasPlot: (id: BuildingId) => boolean,
+  levelDue: boolean,
 ): Arrivals {
-  return { play: [], announce: [], forget: [] };
+  const forget = [...new Set(codes)];
+  if (levelDue) return { play: [], announce: [], forget };
+  const play = forget.filter(hasPlot).slice(0, PLAYED);
+  return { play, announce: forget.filter((id) => !play.includes(id)), forget };
 }

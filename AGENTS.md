@@ -110,7 +110,8 @@ Each gate, why it exists and how to run it by hand: [`docs/architecture/ci-gates
 - Android lint (`./gradlew :app:lintRelease`) and Kotlin ktlint/detekt: their baselines are
   ratchets. Shrink them, never widen them to make a build pass.
 - **Strictness**: `strict` + `noUncheckedIndexedAccess`, one tsconfig for app and tests. `!` is
-  banned: narrow with `assert(row)` from `node:assert/strict`, or `?.` inside `expect()`. Six GritQL
+  banned: narrow with `assert(row)` from `node:assert/strict` in tests (Metro cannot resolve
+  `node:`, so app code narrows with an `if`), or `?.` inside `expect()`. Six GritQL
   plugins in `.biome/plugins/` reject raw hex, identical ternary arms, dynamic `process.env`,
   network calls outside `src/updateCheck.ts`/`src/cloudSync.ts`, a `Sheet.ScrollView` without
   `onMoveShouldSetResponder`, and Tamagui 2 token sigils. Full list and reasons:

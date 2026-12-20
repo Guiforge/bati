@@ -2,7 +2,7 @@
 title: Paths (the variation ladder)
 type: system
 status: active
-updated: 2026-10-11
+updated: 2026-12-21
 related:
   [
     progression.md,
@@ -177,6 +177,24 @@ The way back is the same spot: a pinned slot reads "Your choice, instead of Dead
 button says **"Back to Dead Bug"**. And a pin does not outlive a bad evening. Skipping the
 movement or swapping away from it mid-session drops the pin (`dropSlotSwap`), and tonight's rows
 for it are neutral (above), so the quest serves the hero's own rung again next time.
+
+### "Too easy?"
+
+A pin asks the hero to know they are strong before the session starts, and it jumps to the
+movement the quest wrote, which for someone at five pull-ups is a set they cannot finish. So the
+session also asks by itself, at the one moment the answer is known: the rest after the slot's
+first set. When that set met what the app asked with reps to spare (three reps, ten seconds), or
+met it at the top of the band, a button offers **the rung just above** the one served, on the
+path to the written movement (`QuestExercise.climb`, set by `resolveSlot`; `offersClimb` in
+`stores/session.ts`). The count the hero corrects on the rest screen decides, as they type it.
+
+It is offered once per slot and session, never automatic, and never a max: the research frames
+intensity in reps in reserve (research §4), and "about five in reserve" is its own sign that a
+variation is too easy. Taking it is a mid-session swap (`climbSlot`, through the same code as the
+swap sheet): due from the next round, neutral for the ladder if it goes badly, and nothing is
+stored. One clean session on the new rung puts it behind the hero everywhere (`ladderPosition`),
+so a strong newcomer climbs a rung a session on every path, by doing the sessions. It replaced a
+placement trial for the second chapters ([adventure-chapters.md](../designs/adventure-chapters.md)).
 
 The training level asked in onboarding moves no rung. It is editable in Settings since the same
 change ("Point de départ"), and it also sets the difficulty a quest never played starts at

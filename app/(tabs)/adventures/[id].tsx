@@ -1067,6 +1067,14 @@ export default function AdventureDetailsScreen() {
                     </Text>
                   ) : null}
 
+                  {/* A strong hero is not held back by the order: the sessions move them up
+                      (`offersClimb`), so there is no test to pass first. */}
+                  {chapter?.waiting ? (
+                    <Text testID="adventure-chapter-strong" fontSize={14} color="textSecondary">
+                      {t("adventures.chapter_strong")}
+                    </Text>
+                  ) : null}
+
                   {description && !finished && !run ? (
                     <Paragraph color="text" size="4" lineHeight="22px">
                       {description}

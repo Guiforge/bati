@@ -2,7 +2,7 @@
 title: Les chapitres d'aventure (Traction 2 et Pompes 2)
 type: design
 status: active
-updated: 2026-12-20
+updated: 2026-12-21
 related: [../gameplay/adventures.md, ../gameplay/paths.md, ../gameplay/progression.md, ../content/workout-best-practices.md, ../raw/bodyweight-app-research.md]
 ---
 
@@ -19,7 +19,9 @@ le chapitre 1. Il s'ouvre de trois façons, une seule suffit :
 
 1. **Déjà acquis** : le journal montre une fois le seuil. Ouvert sans rien faire.
 2. **Le chapitre d'avant est fini** sur ce téléphone.
-3. **L'épreuve** est réussie (second lot, voir plus bas).
+3. **Il a déjà une partie**, même laissée.
+
+L'épreuve prévue d'abord est abandonnée (voir plus bas).
 
 Un lien discret, « Commencer quand même », reste toujours là, comme pour le matériel manquant
 (`adventures.kit_confirm`). L'ordre est donc un conseil, pas un verrou : chaque quête sert déjà au héros
@@ -57,7 +59,7 @@ Un seul seuil par série, vu une fois au journal : **3 × 20 s de suspension à 
 L'épreuve demande le même seuil, en 3 séries, sans maximum, avec « Arrête-toi avant de lâcher ». Pas
 réussie, elle ne coûte rien : « Séance enregistrée. Repose-toi un jour, l'épreuve t'attend. »
 
-Le moteur ne sait pas encore la jouer. Quatre exceptions à coder :
+**Abandonnée le 21/12/2026.** Le moteur ne savait pas la jouer, et il aurait fallu quatre exceptions :
 
 1. servir le mouvement et le nombre écrits (`getQuestById` sert l'échelon du héros, au nombre du niveau) ;
 2. la rendre neutre si elle est ratée (`ladderNeutralSets` ne neutralise qu'un objectif baissé ou un
@@ -65,7 +67,14 @@ Le moteur ne sait pas encore la jouer. Quatre exceptions à coder :
 3. garder ses 3 séries pendant une semaine légère (`lightenRounds` en enlève une) ;
 4. la cacher de la galerie, de la forge et du partage (`listQuestTemplates` n'a pas de drapeau).
 
-Son vrai apport : placer d'un coup un sportif déjà fort dont le journal est vide.
+Son seul apport était de placer d'un coup un sportif déjà fort dont le journal est vide. Deux audits
+(coach, personas) ont préféré **« Trop facile ? »** en séance ([paths.md](../gameplay/paths.md)
+§ « Too easy? ») : après une première série avec des répétitions en trop, la séance propose l'échelon
+juste au-dessus. Cela marche pour toutes les voies, pas seulement pour deux, sans quête cachée ni
+exception. Et une séance propre un échelon plus haut ouvre déjà le chapitre 2.
+
+Un test de max a aussi été écarté : la recherche dose en répétitions en réserve, jamais à l'échec
+(`bodyweight-app-research.md` §4), et un max le premier jour se paie en courbatures et en tendons.
 
 ## Les séances
 
@@ -121,8 +130,9 @@ sans bouton : la semaine légère gèle les échelons pendant 7 jours. Rien ne d
   > Ce chapitre vient après Le Dernier Clou.
 
   Bouton « Voir le chapitre 1 », et « Commencer quand même » dessous. Si
-  la barre manque aussi, une seule question pour les deux. Ni cadenas ni « Verrouillé ». Avec l'épreuve,
-  la page gagne : « Tu sais déjà faire 3 × 8 pompes ? Passe l'épreuve. »
+  la barre manque aussi, une seule question pour les deux. Ni cadenas ni « Verrouillé ». Dessous :
+  « Déjà à l'aise ? Commence quand même : si une série est trop facile, la séance te propose de monter
+  d'un cran. »
 
 - **Ouvert par le journal** : « Ouvert : d'après ton journal, tu as déjà le niveau. » (une séance sur un
   échelon plus haut suffit, donc la phrase ne cite pas de nombre)
@@ -190,9 +200,9 @@ séance, pas une promesse. Aucune séance ne dépasse 25 min, même en difficile
 4. Une fonction de lecture « ouvert ? », rien de stocké.
 5. Galerie, page et fin du chapitre 1.
 6. 2 affiches et 6 couvertures.
-7. Second lot : l'épreuve.
+7. ~~Second lot : l'épreuve.~~ Remplacée par « Trop facile ? ».
 
 ## Tranché le 20/12/2026
 
 1. Conseil avec « Commencer quand même », pas de verrou.
-2. L'épreuve vient dans un second lot.
+2. L'épreuve vient dans un second lot. Puis, le 21/12/2026 : pas d'épreuve, « Trop facile ? » à la place.

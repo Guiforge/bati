@@ -50,7 +50,7 @@ describe("who works where", () => {
   });
 
   // The fountain's water carrier is a rig.water.left entry per stage; the mythic stage (base 9 and 10) has none.
-  test.failing("the fountain's water carrier stays at every base, mythic included", () => {
+  test("the fountain's water carrier stays at every base, mythic included", () => {
     const carried = (base: number) =>
       sceneOf({
         n: 12,

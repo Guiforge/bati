@@ -262,6 +262,7 @@ describe.each([
         reducedMotion: false,
         fige: true,
         e2e: false,
+        paused: false,
       });
       mockMapProps.length = 0;
       await open({});
@@ -385,6 +386,7 @@ describe.each([
         reducedMotion: true,
         fige: false,
         e2e: false,
+        paused: false,
       });
     });
 

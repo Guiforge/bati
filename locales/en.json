@@ -174,7 +174,7 @@
     "report_bug_count_other": "{{count}} crashes",
     "no_mail_client": "No email app found on this device",
     "sound": "Sounds",
-    "sound_hint": "Workout sounds and the village's ambient sound.",
+    "sound_hint": "Workout sounds.",
     "sound_pack": "Workout sound",
     "sound_pack_hint": "Tap to hear the next one.",
     "sound_pack_wood": "Wood",

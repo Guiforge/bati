@@ -1,20 +1,66 @@
 import { useEffect, useState } from "react";
-import { AccessibilityInfo } from "react-native";
+import { AccessibilityInfo, AppState } from "react-native";
 import {
   cancelAnimation,
   Easing,
   type SharedValue,
   useSharedValue,
+  withSequence,
   withTiming,
 } from "react-native-reanimated";
 import { scheduleOnRN } from "react-native-worklets";
-import { lifeTarget, restPose } from "@/src/engine/core/time";
+import { LIFE_EASE_MS, lifeTarget, restPose } from "@/src/engine/core/time";
 import type { QualityLevel } from "@/src/engine/scene/types";
 import * as content from "../content";
 import { bridgeClock, installedBridge } from "../dev/bridge";
 import { villageRuntime } from "./villageRuntime";
 
-export type ClockModes = { focused: boolean; reducedMotion: boolean; fige: boolean; e2e: boolean };
+export type ClockModes = {
+  focused: boolean;
+  reducedMotion: boolean;
+  fige: boolean;
+  e2e: boolean;
+  /** A drawer over the map with nothing playing on it: stops the clock like a mode. Read by useClock only, never mixed with `focused`. */
+  paused: boolean;
+};
+
+/**
+ * Real ms until a clock at `now`, whose life ends at `end`, reads `due`: the clock's own ms, stretched over its last
+ * LIFE_EASE_MS. The only place clock ms become real ms (runtime, not simulation: it reads the inexact Math.sqrt the core may not). Never negative, and never past `end`, where the clock stops.
+ */
+export function realWait(now: number, due: number, end: number): number {
+  const from = end - LIFE_EASE_MS;
+  const real = (x: number) =>
+    x <= from ? x : from + 2 * (LIFE_EASE_MS - Math.sqrt(LIFE_EASE_MS * Math.max(0, end - x)));
+  return Math.max(0, real(due) - real(now));
+}
+
+/** Two frames: the JS timer and the clock's shared value are never closer than that. */
+const FRAME_SLACK_MS = 34;
+
+/**
+ * Runs `run` when the clock `t` reads `due`, and returns its cancel. The first wait is the shortest one (a clock
+ * never outruns real time); it looks again then, since only by then is it known whether a touch moved the life's
+ * ease (realWait) away from `due`.
+ * shortcut: a touch inside the ease itself leaves the look up to a second late; a caller that cares re-arms on the touch (useHeldInput's poll).
+ */
+export function atClock(
+  t: SharedValue<number>,
+  end: SharedValue<number>,
+  due: number,
+  run: () => void,
+): () => void {
+  let id: ReturnType<typeof setTimeout>;
+  const wait = (ms: number) => {
+    id = setTimeout(() => {
+      const left = realWait(t.get(), due, end.get());
+      if (left > FRAME_SLACK_MS) wait(left);
+      else run();
+    }, ms);
+  };
+  wait(due - t.get());
+  return () => clearTimeout(id);
+}
 
 // Max: a second map that never ran (or ran less) cannot roll the shared clock back.
 const store = (t: number) => {
@@ -40,8 +86,11 @@ export function useClock(
   const first = useSharedValue(-1);
   const end = useSharedValue(-1);
   const [reader, setReader] = useState<boolean | null>(null);
+  const [front, setFront] = useState(AppState.currentState !== "background");
   const active =
     installedBridge() === undefined &&
+    front &&
+    !modes.paused &&
     modes.focused &&
     !modes.reducedMotion &&
     !modes.fige &&
@@ -66,6 +115,12 @@ export function useClock(
     return () => sub.remove();
   }, []);
 
+  // Only "background" stops (Android has no "inactive"; an unknown state under jest runs). The app in the background stops the clock like a focus loss; its return starts a new life.
+  useEffect(() => {
+    const sub = AppState.addEventListener("change", (s) => setFront(s !== "background"));
+    return () => sub.remove();
+  }, []);
+
   // The atelier moves time by hand: exactly ms, nothing else.
   useEffect(() => {
     if (!installedBridge()) return;
@@ -83,11 +138,18 @@ export function useClock(
     // A stopped clock (life over, or a mode ended the wave) starts a new chain; a touch mid-life only extends it.
     if (from >= end.get()) first.set(from);
     end.set(target);
+    // Linear at the clock's own speed, then the last LIFE_EASE_MS (or all of a shorter life) out-quad over twice the time.
+    // Out-quad opens at slope 1 over its double duration: no kink where the two meet. The callback is on the
+    // second part only, so it fires when the whole life is done; a cancel stops both.
+    const ease = Math.min(LIFE_EASE_MS, target - from);
     t.set(
-      withTiming(target, { duration: target - from, easing: Easing.linear }, (done) => {
-        "worklet";
-        if (done) scheduleOnRN(store, target);
-      }),
+      withSequence(
+        withTiming(target - ease, { duration: target - ease - from, easing: Easing.linear }),
+        withTiming(target, { duration: 2 * ease, easing: Easing.out(Easing.quad) }, (done) => {
+          "worklet";
+          if (done) scheduleOnRN(store, target);
+        }),
+      ),
     );
   };
 

@@ -41,7 +41,7 @@ async function mountLive(n: number, light: "day" | "night"): Promise<Live> {
     <GestureHandlerRootView>
       <VillageMap
         input={villageInput(n, light, null, "rich", 1)}
-        life={{ focused: true, reducedMotion: false, fige: false, e2e: false }}
+        life={{ focused: true, reducedMotion: false, fige: false, e2e: false, paused: false }}
       />
     </GestureHandlerRootView>,
   );

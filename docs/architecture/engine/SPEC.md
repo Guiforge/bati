@@ -209,7 +209,7 @@ There is no event bus: one typed union, dispatched into the growth reducer or th
 | --- | --- | --- |
 | `claimRequested { ids, via: "map" \| "sheet" \| "list" }` | the map bubble's Evolve, the building sheet, the TalkBack list, claim all | `growth.ts` `step` |
 | `tick { now }`, `skip`, `unmounted`, `motionReduced` | runtime, a tap during a growth, unmount, settings | `growth.ts` `step` |
-| `sessionCompleted { key }` (route param `grown`) | the session screen | runtime store: the next wave is a party; the bubble opens after 10 s |
+| route param `grown` (no event: a prop, `session`) | the session screen | `useHeldInput`/`useWave`: the next wave is a party; `useSessionPanel`: the panel opens 3 s after the map, the session's scene and the level ritual are done |
 | `tap { point }` | gesture | `pick`, then the screen (bubble, sheet, crest) |
 | `levelUp`, `lightChanged`, `focus`, `touch`, `screenReaderChanged` | app | `composeScene` input, clock |
 
@@ -691,7 +691,7 @@ The rows below are what the village needs, taken from `feat/village-iso` at `47c
 | Tap by pixel mask, front first | `masque.ts`, `tapBatiment.ts` | 100 % correct on 2 000 random points outside an 8 px band (criterion 4) |
 | Ready to evolve by rank under `BATIMENT_MOTEUR`: a fixed hammer on every ready building, up to 4 glowing during a wave; an upgrade's own marker from its base rank (rule B, `claimBases`); tap opens the bubble, "Evolve" claims; "claim all" | `montee.ts`, `reclame.ts`, `VillageScene.tsx` | nothing evolves without the player's tap |
 | Growth: at most 2 played; heap of stones, scaffold after 120 ms, camera glide 700 ms, shake, a stage moment (1 000 ms pulse) or a rank beat (450 ms), quiet village, caption by visual stage, haptic and hammer sound; a tap skips. The moment is off in every build but jest today (`MOMENT_CONTRE_JOUR`, three open bugs) | `IsoVillage.tsx`, `IsoCroissance.tsx`, `Chantier.tsx`, `revelation.ts`, `moment.ts` | when no moment plays (reduced motion, a screen reader, `fige`, the flag off, beyond 2): a clean swap and one spoken announcement |
-| End of session: the panel opens on the first ready building after 10 s, once per session key | `bulle.ts` |  |
+| End of session: the panel opens on the first ready building 3 s after the map shows and any level ritual ends, once per session key | `bubble.ts`, `useSessionPanel.ts` |  |
 | Pride: banners on the last stage (≤ 3 swaying), warm windows, legendary glint (≤ 2 twinkling) | `fierte.ts`, `Fierte.tsx` |  |
 | Per-building layers: add-ons (behind, under the sails, front), gag beats, teasers, night sprites, guardian, clan mark in four forms, per-stage site, sails per rank, magic, anchors, each gated by rank, stage or base | `constants/buildingData.ts:169-200`, `constants/buildings/<code>.ts` (hand block), `BatimentMoteur.tsx`, behind `BATIMENT_MOTEUR` | kept field for field in `building.json` |
 | Effects: glow, particles, wind, shimmer, flame; magic rings, beam, constellations; drawn fire and smoke; windmill sails half a turn per 5 s gust | `motion/`, `MouvementBld.tsx` (≤ 8 nodes), `MagieBld.tsx`, `FeuxDessines.tsx`, `AilesVivantes` | trade effects ≤ 2 per wave |

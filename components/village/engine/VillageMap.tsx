@@ -23,6 +23,7 @@ import {
   openingBox,
 } from "@/src/engine/core/camera";
 import { intersects, grown as padded, viewRect, visibleSet } from "@/src/engine/core/reach";
+import { waveTarget } from "@/src/engine/core/time";
 import { ambiance } from "@/src/engine/lighting/ambiance";
 import { GROUND_RASTER } from "@/src/engine/scene/ground";
 import { parseEntityId } from "@/src/engine/scene/ids";
@@ -93,7 +94,13 @@ import {
 } from "./runtime/villageRuntime";
 
 // Omitted `life` means not focused: the clock never starts.
-const OFF: ClockModes = { focused: false, reducedMotion: false, fige: false, e2e: false };
+const OFF: ClockModes = {
+  focused: false,
+  reducedMotion: false,
+  fige: false,
+  e2e: false,
+  paused: false,
+};
 // Opening reveal: the map stays clear until its first view painted, then fades in once, short.
 const FADE_MS = 220;
 // The cap from mount: past it a slow phone shows the map half painted rather than an empty floor.
@@ -241,6 +248,10 @@ const lineOf = <T,>(growth: T | null, level: T | null) => growth ?? level;
 const crossFades = (ritual: boolean | undefined, modes: ClockModes) =>
   ritual === true && modes.reducedMotion;
 
+/** The camera is left to a growth, and to the level ritual (its shots lead it): a double tap does not reframe. */
+const cameraHeld = (growing: boolean, levelRitual: object | null) =>
+  growing || levelRitual !== null;
+
 /** The ritual the objects draw: a claim's on its buildings, else the level's pieces. */
 function ritualOf(
   claim: { ids: readonly BuildingId[]; t: SharedValue<number> } | null,
@@ -286,8 +297,11 @@ export function VillageMap({
   free,
   onWalk,
   waiting,
+  onReady,
 }: {
-  /** Shown centred over the clear floor while the opening waits past 1 s, unmounted once the map reveals (the tab's flame). */
+  /** Fired once per mount, when the map is revealed: the end-of-session panel waits for it. */
+  onReady?: () => void;
+  /** Shown centred over the clear floor while the opening waits past 1 s, unmounted once the map has faded in over it (the tab's flame). */
   waiting?: ReactNode;
   /** G8L-81: called when the camera comes a pinch closer than the opening (true) and back (false): the title folds. */
   onWalk?: (walking: boolean) => void;
@@ -468,6 +482,7 @@ export function VillageMap({
   }, [gate]);
   // The world and ambiance cover the whole mount, so the capture never shows flat page colour past the scene bounds.
   const cover = coverOf(frame, area, scene.bounds);
+  const ledAt = useRef(0);
   const rite = useLevelRitual({
     change: levelChange,
     input: liveInput,
@@ -476,8 +491,15 @@ export function VillageMap({
     reducedMotion: modes.reducedMotion,
     opening: frame,
     area,
-    shoot: (s) => live.current?.cam.focus({ x: s.to.x, y: s.to.y, w: 0, h: 0 }, s.to.zoom, s.ms),
+    // A drag since the first shot took the camera: the later shots leave it in the hand (as cam.giveBack does).
+    shoot: (s, first) => {
+      const c = live.current?.cam;
+      if (first) ledAt.current = c?.drag.get() ?? 0;
+      if (c?.drag.get() === ledAt.current)
+        c.focus({ x: s.to.x, y: s.to.y, w: 0, h: 0 }, s.to.zoom, s.ms);
+    },
     onSeen: onLevelSeen,
+    focused: modes.focused,
   });
   const pre = openingOn(area, opened, screen, band);
   const cam = useCamera({
@@ -485,7 +507,8 @@ export function VillageMap({
     island: ground.area,
     world: innerWorld(content, drawing.village.villageLevel),
     frame,
-    growing: grown.playing,
+    // a double tap leaves the camera to the growth, and to the level ritual, whose shots lead it
+    growing: cameraHeld(grown.playing, rite.ritual),
     reducedMotion: modes.reducedMotion,
     // the window stands in for the unmeasured area, so the first decode is already at the level the layout will pick
     opening: pre,
@@ -504,7 +527,7 @@ export function VillageMap({
     focused: modes.focused,
     fige: modes.fige,
   });
-  const { tap } = usePick({
+  const { tap: pick } = usePick({
     scene,
     camera: cam.camera,
     shakeY: cam.shakeY,
@@ -512,6 +535,13 @@ export function VillageMap({
     ready: loaded,
     onTap,
   });
+  // A tap belongs to what played when its finger came down: the level ritual's skips it and opens nothing, even if it
+  // ended before the tap did (a single tap waits for the second one of a double tap).
+  const onRitual = useRef(false);
+  const tap = (x: number, y: number) => {
+    if (onRitual.current) rite.skip();
+    else pick(x, y);
+  };
   useEffect(() => {
     live.current = { cam, scene, area, frame };
   });
@@ -575,14 +605,34 @@ export function VillageMap({
   }, [reduced, quick]);
   // Once per mount: a later scene, level or quality never hides the map again.
   const revealed = useRef(false);
-  // The host's `waiting` node: mounted only between SLOW_MS and the reveal, so the steady view count holds nothing of it.
+  // The deadline's timer outlives the render that armed it: it calls the latest onReady.
+  const readyCb = useRef(onReady);
+  useEffect(() => {
+    readyCb.current = onReady;
+  });
+  // The host's `waiting` node: mounted from SLOW_MS to the end of the fade, under the map, so no frame shows the bare floor between the two and the steady view count holds nothing of it.
   const [slow, setSlow] = useState(false);
+  // Read when the fade ends: a map that never showed the node pays no render for dropping it.
+  const slowNow = useRef(false);
+  useEffect(() => {
+    slowNow.current = slow;
+  });
+  const drop = () => {
+    if (slowNow.current) setSlow(false);
+  };
   const show = () => {
     if (revealed.current) return;
     revealed.current = true;
-    setSlow(false);
+    readyCb.current?.();
     fade.set(
-      withTiming(1, { duration: quick.get() ? 0 : FADE_MS, easing: Easing.out(Easing.quad) }),
+      withTiming(
+        1,
+        { duration: quick.get() ? 0 : FADE_MS, easing: Easing.out(Easing.quad) },
+        () => {
+          "worklet";
+          scheduleOnRN(drop);
+        },
+      ),
     );
   };
   // Painted shows the map; until then the deadline, armed at mount, does. Painted clears it.
@@ -725,11 +775,12 @@ export function VillageMap({
       onTouchStart={() => {
         // Any touch skips a growth, deliberately: a pan or pinch start too. Nothing playing, nothing to skip: no commit.
         if (grown.playing) grown.touch();
-        rite.skip();
-        // Only a touch that restarts a stopped chain needs a render to see its new wave.
+        // The level ritual is skipped by a single tap only (`tap`).
+        onRitual.current = rite.playing;
+        // A touch that moves the end the running wave waits for needs a render: its boundary is re-armed, or a stopped chain's new wave seen.
         const was = waves.end.get();
         touch();
-        if (was <= t.get() && waves.end.get() !== was) held.poll();
+        if (waves.end.get() !== was && waveTarget(held.at) >= was) held.poll();
       }}
       onTouchEnd={grown.release}
       onTouchCancel={grown.release}
@@ -757,6 +808,7 @@ export function VillageMap({
         pointerEvents="none"
         style={[StyleSheet.absoluteFill, { backgroundColor: colourOf(view.vignette.edge) }]}
       />
+      <Waiting shown={slow}>{waiting}</Waiting>
       <Animated.View
         testID="village-camera"
         style={[StyleSheet.absoluteFill, WEB && styles.topLeft, fadeStyle, style]}
@@ -786,7 +838,6 @@ export function VillageMap({
           </RestLevelContext.Provider>
         </LoadReportContext.Provider>
       </Animated.View>
-      <Waiting shown={slow}>{waiting}</Waiting>
       <Caption caption={lineOf(grown.caption, rite.caption)} />
       {/* shortcut: gestures mount once the map is measured (their focal needs the area), over the layers; a single tap picks through usePick. */}
       {area.w > 0 && <Gestures cam={cam} area={area} tap={tap} tapsOff={tapsOff} />}
@@ -794,7 +845,7 @@ export function VillageMap({
   );
 }
 
-/** Outside the fading camera, or the fade would hide it too. */
+/** Under the fading camera and outside it, or the fade would hide it too. */
 function Waiting({ shown, children }: { shown: boolean; children?: ReactNode }) {
   if (!shown || !children) return null;
   return (

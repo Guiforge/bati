@@ -1,7 +1,7 @@
 import { act, fireEvent, render, renderHook, screen } from "@testing-library/react-native";
-import { AccessibilityInfo } from "react-native";
+import { AccessibilityInfo, AppState } from "react-native";
 import * as Reanimated from "react-native-reanimated";
-import { type ClockModes, useClock } from "@/components/village/engine/runtime/useClock";
+import { type ClockModes, realWait, useClock } from "@/components/village/engine/runtime/useClock";
 import { villageRuntime } from "@/components/village/engine/runtime/villageRuntime";
 import { VillageMap } from "@/components/village/engine/VillageMap";
 import * as content from "@/content/village/generated/index.node";
@@ -11,7 +11,13 @@ import { villageInput } from "@/tools/engine/scene-cmd";
 // rich's life after a touch, pinned in the first test: 60000 again since the perf plan's 1.6
 // (DECISIONS.md row 1), after G8L-19 round 2 had made it 180000
 const LIFE = 60000;
-const on: ClockModes = { focused: true, reducedMotion: false, fige: false, e2e: false };
+const on: ClockModes = {
+  focused: true,
+  reducedMotion: false,
+  fige: false,
+  e2e: false,
+  paused: false,
+};
 const getAnimatedStyle = Reanimated.getAnimatedStyle as unknown as (component: {
   props: Record<string, unknown>;
 }) => { transform?: Record<string, number>[] };
@@ -40,7 +46,8 @@ describe("the village clock", () => {
     await advance(LIFE - 1000);
     expect(result.current.t.get()).toBeLessThan(lifeTarget(0, LIFE));
     expect(result.current.t.get()).toBeGreaterThan(0);
-    await advance(1000);
+    // PR1 item 3: the last second of the clock takes 2 s of real time, so it ends 1 s later than the life
+    await advance(2000);
     expect(result.current.t.get()).toBe(LIFE);
     expect(result.current.t.get() % 5000).toBe(0);
     await advance(30000);
@@ -132,6 +139,174 @@ describe("the village clock and the quality level", () => {
   });
 });
 
+// PR1 item 3: the last 1000 ms of a life play in 2000 ms with Easing.out(Easing.quad), and end exactly on lifeTarget
+describe("the village clock's ease-out", () => {
+  const EASE_FROM = LIFE - 1000;
+  test("the last second of the clock takes 2 s, slowing down, and ends exactly on lifeTarget", async () => {
+    const { result } = await renderHook(() => useClock("rich", on));
+    await flush();
+    await advance(EASE_FROM);
+    // the linear part runs at the clock's own speed up to 1000 ms before the target
+    expect(result.current.t.get()).toBeCloseTo(EASE_FROM, -2);
+    // half the ease's real time: out-quad is at 1 - 0.5^2 = 0.75 of the last 1000 ms
+    await advance(1000);
+    expect(Math.abs(result.current.t.get() - (EASE_FROM + 750))).toBeLessThan(40);
+    // at the old end of the life it has not arrived
+    expect(result.current.t.get()).toBeLessThan(LIFE);
+    await advance(1000);
+    expect(result.current.t.get()).toBe(LIFE);
+    expect(villageRuntime.t).toBe(LIFE);
+    await advance(30000);
+    expect(result.current.t.get()).toBe(LIFE);
+    expect(jest.getTimerCount()).toBe(0);
+  });
+
+  test("the ease slows the clock: 187 ms of it in real 1.0 to 1.5 s, 62 ms in 1.5 to 2.0 s", async () => {
+    const { result } = await renderHook(() => useClock("rich", on));
+    await flush();
+    await advance(EASE_FROM + 1000);
+    const p = result.current.t.get();
+    await advance(500);
+    const q = result.current.t.get();
+    await advance(500);
+    const r = result.current.t.get();
+    // out-quad: f(.75) - f(.5) = .1875 of the last 1000 ms, then 1 - f(.75) = .0625
+    expect(Math.abs(q - p - 187)).toBeLessThan(40);
+    expect(Math.abs(r - q - 62)).toBeLessThan(40);
+    expect(r).toBe(LIFE);
+  });
+
+  test("a touch during the ease extends the life as today, and the waves keep the chain's first and end", async () => {
+    const { result } = await renderHook(() => useClock("rich", on));
+    await flush();
+    const { first, end } = result.current.waves;
+    expect([first.get(), end.get()]).toEqual([0, LIFE]);
+    await advance(EASE_FROM + 1500);
+    // the ease is in flight and the chain's end is still the life's target, not the ease's
+    expect(end.get()).toBe(LIFE);
+    const at = result.current.t.get();
+    expect(at).toBeGreaterThan(EASE_FROM + 750);
+    expect(at).toBeLessThan(LIFE);
+    await act(() => result.current.touch());
+    // the wave chain goes on: same first, a later end
+    expect(first.get()).toBe(0);
+    expect(end.get()).toBe(lifeTarget(at, LIFE));
+    await advance(lifeTarget(at, LIFE) - at + 30000);
+    expect(result.current.t.get()).toBe(lifeTarget(at, LIFE));
+    expect(jest.getTimerCount()).toBe(0);
+  });
+
+  test("a stopped clock starts a new chain: first moves to where it rested, end to its life (guard)", async () => {
+    const { result } = await renderHook(() => useClock("rich", on));
+    await flush();
+    await advance(LIFE + 5000);
+    const { first, end } = result.current.waves;
+    expect([first.get(), end.get()]).toEqual([0, LIFE]);
+    await act(() => result.current.touch());
+    expect([first.get(), end.get()]).toEqual([LIFE, lifeTarget(LIFE, LIFE)]);
+  });
+
+  test("lifeAfterTouchMs is unchanged: 60000 for rich (guard)", () => {
+    expect(content.mapMeta.quality.rich.lifeAfterTouchMs).toBe(60000);
+  });
+});
+
+// PR1 item 2: the app going to the background stops the clock like a focus loss, coming back starts a new life
+describe("the village clock and the app's state", () => {
+  let appListener: (s: string) => void = () => {};
+  let appState = "active";
+  beforeEach(() => {
+    appState = "active";
+    Object.defineProperty(AppState, "currentState", { get: () => appState, configurable: true });
+    jest.spyOn(AppState, "addEventListener").mockImplementation(((_t: string, l: never) => {
+      appListener = l;
+      return { remove: jest.fn() };
+    }) as never);
+  });
+
+  test("the app going to the background rests the clock at once on the next rest pose", async () => {
+    const { result } = await renderHook(() => useClock("rich", on));
+    await flush();
+    await advance(7300);
+    await act(() => appListener("background"));
+    expect(result.current.t.get()).toBe(restPose(result.current.t.get()));
+    await advance(30000);
+    expect(result.current.t.get()).toBe(10000);
+    expect(jest.getTimerCount()).toBe(0);
+  });
+
+  test("coming back to active starts a new life without a touch", async () => {
+    const { result } = await renderHook(() => useClock("rich", on));
+    await flush();
+    await advance(7300);
+    await act(() => appListener("background"));
+    await advance(70000);
+    expect(result.current.t.get()).toBe(10000);
+    await act(() => appListener("active"));
+    await advance(5000);
+    expect(result.current.t.get()).toBeGreaterThan(10000);
+    // a whole life from the rest pose it stopped on, then it rests again
+    await advance(LIFE + 5000);
+    expect(result.current.t.get()).toBe(lifeTarget(10000, LIFE));
+    expect(jest.getTimerCount()).toBe(0);
+  });
+
+  test("a map mounted while the app is in the background does not start", async () => {
+    appState = "background";
+    const { result } = await renderHook(() => useClock("rich", on));
+    await flush();
+    await advance(20000);
+    expect(result.current.t.get()).toBe(0);
+    expect(jest.getTimerCount()).toBe(0);
+  });
+
+  test("an app that stays active keeps the life it started (guard: no restart by itself)", async () => {
+    const { result } = await renderHook(() => useClock("rich", on));
+    await flush();
+    await advance(20000);
+    await act(() => appListener("active"));
+    await advance(LIFE + 5000);
+    expect(result.current.t.get()).toBe(LIFE);
+  });
+});
+
+// PR1 item 7: `paused` (the drawer is open over a map nothing plays on) stops the clock like a mode and is read by useClock only
+describe("the village clock under `paused`", () => {
+  test("paused rests the clock on the next rest pose, and a touch does not wake it", async () => {
+    const { result, rerender } = await renderHook((modes: ClockModes) => useClock("rich", modes), {
+      initialProps: on,
+    });
+    await flush();
+    await advance(7300);
+    await rerender({ ...on, paused: true });
+    expect(result.current.t.get()).toBe(restPose(result.current.t.get()));
+    await act(() => result.current.touch());
+    await advance(30000);
+    expect(result.current.t.get()).toBe(10000);
+    expect(jest.getTimerCount()).toBe(0);
+  });
+
+  test("a map mounted paused does not start; unpaused it starts a new life without a touch", async () => {
+    const { result, rerender } = await renderHook((modes: ClockModes) => useClock("rich", modes), {
+      initialProps: { ...on, paused: true },
+    });
+    await flush();
+    await advance(20000);
+    expect(result.current.t.get()).toBe(0);
+    await rerender({ ...on, paused: false });
+    await advance(LIFE + 5000);
+    expect(result.current.t.get()).toBe(lifeTarget(0, LIFE));
+    expect(jest.getTimerCount()).toBe(0);
+  });
+
+  test("not paused is not a mode: an explicit false runs like an absent field (guard)", async () => {
+    const { result } = await renderHook(() => useClock("rich", { ...on, paused: false }));
+    await flush();
+    await advance(LIFE + 5000);
+    expect(result.current.t.get()).toBe(LIFE);
+  });
+});
+
 describe("the village clock under a screen reader switched on mid-wave", () => {
   test("the clock rests at once on the next rest pose", async () => {
     let changed: ((on: boolean) => void) | undefined;
@@ -202,5 +377,23 @@ describe("the clouds follow the clock", () => {
     await fireEvent(screen.getByTestId("village-map", { hidden: true }), "touchStart");
     await advance(lifeTarget(20000, LIFE) - 20000 + 10000);
     expect(villageRuntime.t).toBe(lifeTarget(20000, LIFE));
+  });
+});
+
+// PR1 R1: the one conversion from clock ms to real ms, the inverse of useClock's ease over the last second of a life
+describe("realWait", () => {
+  test("is the clock's own ms before the last second, and with no end", () => {
+    expect(realWait(45000, 59000, 60000)).toBe(14000);
+    expect(realWait(1000, 16000, Number.POSITIVE_INFINITY)).toBe(15000);
+  });
+  test("the last second takes two, three quarters of it in the first", () => {
+    expect(realWait(45000, 60000, 60000)).toBe(16000);
+    expect(realWait(59000, 59750, 60000)).toBe(1000);
+    expect(realWait(59750, 60000, 60000)).toBe(1000);
+  });
+  test("is never negative, and never waits past the end", () => {
+    expect(realWait(60000, 60000, 60000)).toBe(0);
+    expect(realWait(50000, 49000, 60000)).toBe(0);
+    expect(realWait(59750, 75000, 60000)).toBe(1000);
   });
 });

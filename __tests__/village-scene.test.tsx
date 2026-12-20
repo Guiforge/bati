@@ -566,6 +566,7 @@ describe.each([
           .mockResolvedValue({ forge: 2, farm: 2, campfire: 4 });
         const write = jest.spyOn(village, "claimStage").mockResolvedValue({});
         const scene = await renderScene(true);
+        await act(async () => last()?.onReady?.());
         const nom = await scene.findByTestId("iso-bulle-nom");
         expect(nom.props.accessibilityLabel).toBe("Farm ready to evolve, Rank 4 of 10");
         // Only the player's tap upgrades.
@@ -588,6 +589,7 @@ describe.each([
           .mockResolvedValue({ forge: 2, farm: 2, campfire: 4 });
         jest.spyOn(village, "claimStage").mockResolvedValue({});
         const scene = await renderScene(true);
+        await act(async () => last()?.onReady?.());
         expect((await scene.findByTestId("iso-bulle-nom")).props.accessibilityLabel).toBe(
           "Forge ready to evolve, Rank 4 of 10",
         );
@@ -627,6 +629,7 @@ describe.each([
           return Promise.resolve({ ...mem });
         });
         const scene = await renderScene(true);
+        await act(async () => last()?.onReady?.());
         expect((await scene.findByTestId("iso-bulle-nom")).props.accessibilityLabel).toBe(
           "Farm ready to evolve, Rank 4 of 10",
         );
@@ -775,6 +778,7 @@ describe.each([
       ]);
       mockMapProps.length = 0;
       const { findByTestId } = await renderScene(true);
+      await act(async () => last()?.onReady?.());
       // Seeded at the level it stood at before the session: nothing was ready, now the forge is.
       await waitFor(() => expect(last()?.claimable).toEqual(["forge"]));
       expect(mem).toEqual({ forge: 2, campfire: 4 });
@@ -1661,7 +1665,12 @@ describe.each([
       mockScene([campfire, forge]);
       mockMapProps.length = 0;
       await (await renderScene(true)).findByTestId("iso-village");
-      expect(last()?.life).toMatchObject({ focused: true, reducedMotion: true, e2e: false });
+      expect(last()?.life).toMatchObject({
+        focused: true,
+        reducedMotion: true,
+        e2e: false,
+        paused: false,
+      });
       expect(last()?.growth?.ctx).toMatchObject({
         hapticsEnabled: expect.any(Boolean),
         soundEnabled: expect.any(Boolean),

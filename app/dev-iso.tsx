@@ -394,7 +394,7 @@ function DevIso({ params }: { params: DevIsoParams }) {
             input={input}
             {...(params.cadre === "app" ? { band: APP_BAND } : {})}
             shown={LAYERS.filter((l) => !hidden.includes(l))}
-            life={{ focused, reducedMotion, fige: params.fige === "1", e2e: false }}
+            life={{ focused, reducedMotion, fige: params.fige === "1", e2e: false, paused: false }}
             waiting={<FlameFlicker />}
           />
         </ClaimedBasesContext.Provider>

@@ -27,8 +27,7 @@ export type GrowthEffect =
       copyKey: "village.evolve_done" | "village.evolve_done_all";
       ids: readonly BuildingId[];
     }
-  | { type: "caption"; copyKey: string; ms: number }
-  | { type: "prime"; key: string; items: readonly { id: BuildingId; level: number }[] };
+  | { type: "caption"; copyKey: string; ms: number };
 
 export type VisualStage = "rough" | "solid" | "grand" | "legendary" | "mythic";
 /** Every field optional: omitted is every mode off, moment on, haptics and sound on, scale 1. */
@@ -46,11 +45,6 @@ export type GrowthContext = {
   visualStages?: ReadonlyMap<BuildingId, VisualStage>;
   /** Existing caption key -> its length in characters. */
   captions?: ReadonlyMap<string, number>;
-  prime?: {
-    buildings: readonly { id: BuildingId; level: number }[];
-    grown: readonly { id: BuildingId; oldLevel: number }[];
-    claimed: Partial<Record<BuildingId, number>>;
-  };
 };
 
 export function captionMs(characters: number, fontScale: number): number {
@@ -173,19 +167,6 @@ function start(
   };
 }
 
-function prime(key: string, ctx?: GrowthContext): GrowthEffect[] {
-  const p = ctx?.prime;
-  if (!p) return [];
-  const all = Object.keys(p.claimed).length === 0;
-  // The pre-session level decides "built", as montee.ts amorce did.
-  const items = p.buildings
-    .map((b) => ({ b, old: p.grown.find((x) => x.id === b.id) }))
-    .filter((x) => (all || x.old) && p.claimed[x.b.id] === undefined)
-    .map((x) => ({ id: x.b.id, level: x.old?.oldLevel ?? x.b.level }))
-    .filter((x) => x.level > 0);
-  return items.length ? [{ type: "prime", key, items }] : [];
-}
-
 function claim(
   g: Growth,
   e: Extract<VillageEvent, { type: "claimRequested" }>,
@@ -201,11 +182,6 @@ function claim(
 export function step(g: Growth, e: VillageEvent, nowMs: number, ctx?: GrowthContext): Result {
   if (e.type === "claimRequested") {
     return claim(g, e, nowMs, ctx);
-  }
-  if (e.type === "sessionCompleted") {
-    return g.phase === "playing"
-      ? { next: g, effects: [] }
-      : { next: g, effects: prime(e.key, ctx) };
   }
   if (g.phase !== "playing") return { next: g, effects: [] };
   // A mode that takes the moment away before the hold announces the played ones too; a skip or an

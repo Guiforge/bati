@@ -290,6 +290,92 @@ describe("masks load when the scene is composed (the inhabitants' cover rule rea
   });
 });
 
+// PR1 item 5: the level ritual is skipped by a single tap only, and that tap opens nothing
+describe("the level ritual on the real map", () => {
+  const change = { from: 6, to: 7 };
+  const lvl7 = villageInput(7, "day", null, "standard", 1);
+  const focusedOn = { focused: true, reducedMotion: false, fige: false, e2e: false };
+  const pan = () =>
+    act(() =>
+      fireGestureHandler(getByGestureTestId("village-pan"), [
+        { state: State.BEGAN },
+        { state: State.ACTIVE },
+        { state: State.ACTIVE, translationX: -100, translationY: 60 },
+        { state: State.END },
+      ]),
+    );
+  const pinch = () =>
+    act(() =>
+      fireGestureHandler(getByGestureTestId("village-pinch"), [
+        { state: State.BEGAN, scale: 1 },
+        { state: State.ACTIVE, scale: 1 },
+        { state: State.ACTIVE, scale: 1.4, focalX: 200, focalY: 400 },
+        { state: State.END },
+      ]),
+    );
+  const playing = async (over: MapProps = {}) => {
+    const onLevelSeen = jest.fn();
+    const onTap = jest.fn();
+    await opened(lvl7, { levelChange: change, onLevelSeen, onTap, life: focusedOn, ...over });
+    await settle();
+    await advance(1000);
+    // under way: nothing has marked the change seen yet
+    expect(onLevelSeen).not.toHaveBeenCalled();
+    return { onLevelSeen, onTap };
+  };
+
+  test.failing("a touch start does not skip it", async () => {
+    const { onLevelSeen } = await playing();
+    await act(() => fireEvent(byId("village-map"), "touchStart"));
+    await advance(100);
+    expect(onLevelSeen).not.toHaveBeenCalled();
+  });
+
+  test("a pan does not skip it (guard)", async () => {
+    const { onLevelSeen } = await playing();
+    await pan();
+    await advance(100);
+    expect(onLevelSeen).not.toHaveBeenCalled();
+  });
+
+  test("a pinch does not skip it (guard)", async () => {
+    const { onLevelSeen } = await playing();
+    await pinch();
+    await advance(100);
+    expect(onLevelSeen).not.toHaveBeenCalled();
+  });
+
+  test.failing("a single tap skips it, marks the change seen once, and opens nothing", async () => {
+    const { onLevelSeen, onTap } = await playing();
+    await tapAt(portrait.w / 2, portrait.h / 2);
+    await advance(100);
+    expect(onLevelSeen.mock.calls).toEqual([[7]]);
+    expect(onTap).not.toHaveBeenCalled();
+    // the ritual is over: the next tap is an ordinary one
+    await tapAt(portrait.w / 2, portrait.h / 2);
+    expect(onTap).toHaveBeenCalledTimes(1);
+    expect(onLevelSeen).toHaveBeenCalledTimes(1);
+  });
+
+  test.failing("it does not start on a map the tab has not focused", async () => {
+    const onLevelSeen = jest.fn();
+    await opened(lvl7, {
+      levelChange: change,
+      onLevelSeen,
+      life: { ...focusedOn, focused: false },
+    });
+    await settle();
+    await advance(30000);
+    expect(onLevelSeen).not.toHaveBeenCalled();
+  });
+
+  test("left to itself, it plays to its end and is marked seen once (guard)", async () => {
+    const { onLevelSeen } = await playing();
+    await advance(12000);
+    expect(onLevelSeen.mock.calls).toEqual([[7]]);
+  });
+});
+
 describe("a double tap on the real map", () => {
   const A = Object.keys(villageInput(12, "day", null, "standard", 1).drawn)[0] as BuildingId;
   const base = villageInput(12, "day", null, "standard", 1);

@@ -421,3 +421,53 @@ describe("the session key", () => {
     expect(gathering(spy)).toBe(false);
   });
 });
+
+// PR1 R1: the last second of a life takes two real ones (useClock's ease), so a boundary at the life's end comes a second later than its clock ms
+describe("the boundary at the end of a life, under the clock's ease", () => {
+  // one wave, not the rich minute: and the smallest village: every simulated second of frames costs
+  const LIFE = 15000;
+  beforeEach(() => {
+    jest.replaceProperty(content.mapMeta.quality.rich, "lifeAfterTouchMs", LIFE);
+  });
+  // small steps near the end: one big advance fires every timer on one clock tick and hides an early boundary
+  const walk = async (ms: number) => {
+    for (let left = ms; left > 0; left -= 50) await advance(Math.min(50, left));
+  };
+  const touch = () => fireEvent(screen.getByTestId("village-map", { hidden: true }), "touchStart");
+
+  test.each([300, 700, 1100])(
+    "a touch on bare ground %i ms after the old end gets the next wave",
+    async (late) => {
+      await render(<Village input={input(1)} life={on} />);
+      await settle();
+      await advance(LIFE - 500);
+      await walk(500 + late);
+      expect(villageRuntime.plan?.startMs).toBe(0);
+      await touch();
+      await walk(1200);
+      expect(villageRuntime.plan?.startMs).toBe(LIFE);
+    },
+  );
+
+  test("a held light swaps at the rest pose, not while the clock still eases to it", async () => {
+    const view = await render(<Village input={input(1, "day")} life={on} />);
+    await settle();
+    await advance(LIFE - 5000);
+    await view.rerender(<Village input={input(1, "night")} life={on} />);
+    await advance(4500);
+    await walk(1300);
+    expect(drawn().light).toBe("day");
+    await walk(300);
+    expect(drawn().light).toBe("night");
+  });
+
+  test("a touch before the ease leaves the boundary on time: no ease is waited for", async () => {
+    await render(<Village input={input(1)} life={on} />);
+    await settle();
+    await advance(LIFE - 5000);
+    await touch();
+    await advance(4500);
+    await walk(700);
+    expect(villageRuntime.plan?.startMs).toBe(LIFE);
+  });
+});

@@ -9,7 +9,7 @@ import {
   withTiming,
 } from "react-native-reanimated";
 import { scheduleOnRN } from "react-native-worklets";
-import { lifeTarget, restPose } from "@/src/engine/core/time";
+import { LIFE_EASE_MS, lifeTarget, realWait, restPose } from "@/src/engine/core/time";
 import type { QualityLevel } from "@/src/engine/scene/types";
 import * as content from "../content";
 import { bridgeClock, installedBridge } from "../dev/bridge";
@@ -24,8 +24,32 @@ export type ClockModes = {
   paused: boolean;
 };
 
-/** The last stretch of a life: it plays in twice its length, slowing to a stop on the rest pose. */
-const EASE_MS = 1000;
+/** Two frames: the JS timer and the clock's shared value are never closer than that. */
+const FRAME_SLACK_MS = 34;
+
+/**
+ * Runs `run` when the clock `t` reads `due`, and returns its cancel. The first wait is the shortest one (a clock
+ * never outruns real time); it looks again then, since only by then is it known whether a touch moved the life's
+ * ease (realWait) away from `due`.
+ * shortcut: a touch inside the ease itself leaves the look up to a second late; a caller that cares re-arms on the touch (useHeldInput's poll).
+ */
+export function atClock(
+  t: SharedValue<number>,
+  end: SharedValue<number>,
+  due: number,
+  run: () => void,
+): () => void {
+  let id: ReturnType<typeof setTimeout>;
+  const wait = (ms: number) => {
+    id = setTimeout(() => {
+      const left = realWait(t.get(), due, end.get());
+      if (left > FRAME_SLACK_MS) wait(left);
+      else run();
+    }, ms);
+  };
+  wait(due - t.get());
+  return () => clearTimeout(id);
+}
 
 // Max: a second map that never ran (or ran less) cannot roll the shared clock back.
 const store = (t: number) => {
@@ -103,10 +127,10 @@ export function useClock(
     // A stopped clock (life over, or a mode ended the wave) starts a new chain; a touch mid-life only extends it.
     if (from >= end.get()) first.set(from);
     end.set(target);
-    // Linear at the clock's own speed, then the last EASE_MS (or all of a shorter life) out-quad over twice the time.
+    // Linear at the clock's own speed, then the last LIFE_EASE_MS (or all of a shorter life) out-quad over twice the time.
     // Out-quad opens at slope 1 over its double duration: no kink where the two meet. The callback is on the
     // second part only, so it fires when the whole life is done; a cancel stops both.
-    const ease = Math.min(EASE_MS, target - from);
+    const ease = Math.min(LIFE_EASE_MS, target - from);
     t.set(
       withSequence(
         withTiming(target - ease, { duration: target - ease - from, easing: Easing.linear }),

@@ -1,7 +1,7 @@
 /**
  * @jest-environment node
  */
-import { cycleMs, lifeTarget, waveStartAt, waveTarget } from "@/src/engine/core/time";
+import { cycleMs, lifeTarget, realWait, waveStartAt, waveTarget } from "@/src/engine/core/time";
 
 function mulberry32(seed: number) {
   let a = seed;
@@ -153,3 +153,21 @@ function chainOffenders(first: number, end: number): unknown[] {
     bad.push({ first, end, seen });
   return bad;
 }
+
+// PR1 R1: the one conversion from clock ms to real ms, the inverse of useClock's ease over the last second of a life
+describe("realWait", () => {
+  test("is the clock's own ms before the last second, and with no end", () => {
+    expect(realWait(45000, 59000, 60000)).toBe(14000);
+    expect(realWait(1000, 16000, Number.POSITIVE_INFINITY)).toBe(15000);
+  });
+  test("the last second takes two, three quarters of it in the first", () => {
+    expect(realWait(45000, 60000, 60000)).toBe(16000);
+    expect(realWait(59000, 59750, 60000)).toBe(1000);
+    expect(realWait(59750, 60000, 60000)).toBe(1000);
+  });
+  test("is never negative, and never waits past the end", () => {
+    expect(realWait(60000, 60000, 60000)).toBe(0);
+    expect(realWait(50000, 49000, 60000)).toBe(0);
+    expect(realWait(59750, 75000, 60000)).toBe(1000);
+  });
+});

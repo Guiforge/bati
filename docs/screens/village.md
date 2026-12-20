@@ -295,7 +295,8 @@ What the iso map does with time, a tap and the end of a session. Each line is ch
   reported and never stops the save; a retry writes nothing more. A claim never goes down, so a wrong write here is
   permanent.
 - **The clock** runs for a life after a touch or a focus (60 s on a rich phone), then rests on a pose. The last second
-  of a life plays in two seconds with an ease-out and ends exactly on the rest pose. It stops, like a focus loss, when
+  of a life plays in two seconds with an ease-out and ends exactly on the rest pose; a timer that waits for a clock
+  time goes through `atClock` (`useClock.ts`), which counts that extra second. It stops, like a focus loss, when
   the app goes to the background and starts a new life when it comes back; it also stops under an open drawer
   (`paused`, read by the clock alone, never mixed with `focused`), except while a growth is in flight or a level ritual
   is due: opening the drawer in the middle of a ritual stops nothing.

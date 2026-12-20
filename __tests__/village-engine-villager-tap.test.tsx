@@ -374,6 +374,32 @@ describe.each([
     });
   });
 
+  // PR1 R1: a step in the last second of a life waits the ease's extra real time, not its clock ms
+  test("a segment change under the clock's ease is drawn when the clock is there, not at its clock ms", async () => {
+    const END = START + 4000;
+    const t = makeMutable(END - 1000);
+    await render(
+      <Objects
+        scene={compose()}
+        light="day"
+        plan={planOf(RESTS_THEN_WALKS)}
+        t={t}
+        running
+        end={makeMutable(END)}
+      />,
+    );
+    // the segment change releases the facing: what the layer drew is read off it
+    await act(() => faceActor(TRADER, -1, END - 1000, END));
+    // out-quad over 2 s: half way through, the clock is three quarters there
+    await advance(990);
+    t.set(END - 250);
+    await advance(910);
+    expect(TRADER in villageRuntime.facing).toBe(true);
+    t.set(END);
+    await advance(200);
+    expect(TRADER in villageRuntime.facing).toBe(false);
+  });
+
   describe("PlanActor turns by view override", () => {
     // The mirror wrapper inside the host, mounted with the first facing: the still scene keeps its nodes.
     const TURN = `${TRADER}/turn`;

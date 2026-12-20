@@ -23,6 +23,7 @@ import {
   openingBox,
 } from "@/src/engine/core/camera";
 import { intersects, grown as padded, viewRect, visibleSet } from "@/src/engine/core/reach";
+import { waveTarget } from "@/src/engine/core/time";
 import { ambiance } from "@/src/engine/lighting/ambiance";
 import { GROUND_RASTER } from "@/src/engine/scene/ground";
 import { parseEntityId } from "@/src/engine/scene/ids";
@@ -759,10 +760,10 @@ export function VillageMap({
         // Any touch skips a growth, deliberately: a pan or pinch start too. Nothing playing, nothing to skip: no commit.
         // The level ritual is skipped by a single tap only (see `tapOrSkip`).
         if (grown.playing) grown.touch();
-        // Only a touch that restarts a stopped chain needs a render to see its new wave.
+        // A touch that moves the end the running wave waits for needs a render: its boundary is re-armed, or a stopped chain's new wave seen.
         const was = waves.end.get();
         touch();
-        if (was <= t.get() && waves.end.get() !== was) held.poll();
+        if (waves.end.get() !== was && waveTarget(held.at) >= was) held.poll();
       }}
       onTouchEnd={grown.release}
       onTouchCancel={grown.release}

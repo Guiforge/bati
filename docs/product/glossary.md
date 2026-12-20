@@ -65,6 +65,7 @@ mid-sentence, so a label is never lowercased into a sentence (`inSentence()` in
 
 | Term | Means | en | fr | fr never | de | es | zh | zh never |
 |---|---|---|---|---|---|---|---|---|
+| tree (path group) | One of the six starting movements and everything it opens, shown as a painted place. Names: Pousser, Tirer, Jambes, Hanches, Gainage, Abdos | Push, Pull, Legs, Hips, Core, Abs | Pousser, Tirer, Jambes, Hanches, Gainage, Abdos | arbre, branche (those are the drawing, not the name) | Drücken, Ziehen, Beine, Hüfte, Rumpf, Bauch | Empujar, Tirar, Piernas, Caderas, Core, Abdominales | 推, 拉, 腿, 髋, 核心, 腹肌 | |
 | quest | A workout template in the gallery, and the moment one is won | quest | quête | séance (a quest is picked, a séance is logged) | Quest | misión | 任务 | 训练 (a quest is picked, a 训练 is logged) |
 | session | One logged thing, a workout or an outing | session | séance | session, entraînement | Einheit | sesión | 训练 | 锻炼, 户外训练 |
 | programme | An adventure of the game built for one training goal, twelve sessions long; the others are short adventures | programme | programme | plan, entraînement | Programm | programa | 训练计划 | 战役 (the story word) |

@@ -13,6 +13,7 @@ import { type ArtSource, getExerciseThumb } from "@/constants/assetMap";
 import { formatDuration } from "@/db/estimate";
 import type { Exercise } from "@/db/exercises";
 import { EQUIPMENT_LABELS, MUSCLE_LABELS } from "@/db/labels";
+import { PROGRESSION_SESSIONS_REQUIRED, PROGRESSION_SESSIONS_WINDOW } from "@/db/progress";
 import type { QuestExercise } from "@/db/quests";
 import { formatSlotTarget, type Target } from "@/db/targets";
 import { NON_REP_STYLE } from "@/db/workUnits";
@@ -131,6 +132,17 @@ function ExerciseDetail({
       >
         {t("quests.open_exercise")}
       </AppButton>
+
+      {/* Why the slot stands where it does, in the rule's own numbers (`rungProgress`). Not for a
+          set-aside movement: no rung is being worked up to there. */}
+      {qex.substitutedFor && !qex.substitutedFor.setAside ? (
+        <Paragraph color="textSecondary" size="3">
+          {t("quests.rung_rule", {
+            required: PROGRESSION_SESSIONS_REQUIRED,
+            window: PROGRESSION_SESSIONS_WINDOW,
+          })}
+        </Paragraph>
+      ) : null}
 
       {/* The way back from a set-aside, where the hero sees what it cost: in the panel and not on
           the caption, which sits inside the header's own press. */}

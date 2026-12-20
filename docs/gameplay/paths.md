@@ -236,6 +236,26 @@ retroactively after their next session.
 > hero back from a summer off stands where they left, and the recency window only decides whether
 > the rung above is open yet.
 
+## The trees ("Tes voies")
+
+The thirteen paths share their lower rungs, so they form **six trees**, one per starting movement
+(Wall Push-Up, Table Row, Wall Sit, Glute Bridge, Dead Bug, Crunch). The screen `app/paths.tsx`
+paints one tree at a time on its own place (mountain, tower, ruined hill, bridge, tree, cave), the
+start at the foot and the summit at the top. Journal > Stats opens it.
+
+- **Edges and states come from the database.** `getPathTrees()` (`db/exercises.ts`) reads each
+  path of a tree with the same functions as `getChainTo`. A movement is *acquired* when it is behind
+  the hero on a path through it, *in progress* when it is the rung the hero stands on for some
+  path, *ahead* otherwise. Nothing is locked: ahead is a sketch, still tappable.
+- **Positions are presentation.** `constants/pathMap.ts` holds one point per movement, keyed by
+  `enName`, and `constants/pathAssets.ts` its two pictures. `__tests__/path-trees.test.ts` fails
+  when a ladder movement lacks either, so adding an exercise means adding one point and two
+  pictures; the screen still draws a movement without a point, stacked on the centre line.
+- **No counter that scolds.** Pips show only at one or two sessions done, never in a light week or
+  on a set-aside movement.
+- Paintings are drawn without a trail on purpose; the app draws the way (a trail on mountain,
+  tower, hill and cave; only the light on the tree and the bridge).
+
 ## Related
 
 - [progression.md](progression.md) — XP, village, flame: the other three derived systems

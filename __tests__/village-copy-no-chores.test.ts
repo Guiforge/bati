@@ -1310,6 +1310,17 @@ const REP: Record<string, RegExp> = {
   es: /repetici|\brep/i,
 };
 
+// The ritual's why says it of a building and of the village alike: in Russian no verb takes a gender.
+it("words the ritual's why in Russian without a gendered verb", () => {
+  const ru = JSON.parse(fs.readFileSync(path.join(LOCALES, "ru.json"), "utf8")).village as Record<
+    string,
+    string
+  >;
+  const why = Object.keys(ru).filter((k) => k.startsWith("ritual_why_"));
+  expect(why).toHaveLength(8);
+  for (const k of why) expect(ru[k]).toMatch(/^Это результат /);
+});
+
 // A building's rank is "grado" in Spanish: "rango" already names the village's tier.
 it("says grado for a building in Spanish, rango only for the village", () => {
   const es = JSON.parse(fs.readFileSync(path.join(LOCALES, "es.json"), "utf8")).village as Record<

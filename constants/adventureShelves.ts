@@ -1,4 +1,4 @@
-import { ADMIN_CREATOR } from "@/db/schema";
+import { ADMIN_CREATOR, type QuestTargetType } from "@/db/schema";
 
 /**
  * The game's programmes: an adventure built for one training goal, twelve sessions long.
@@ -12,7 +12,35 @@ export const PROGRAMMES: Readonly<Record<string, string>> = {
   "The Highest Branch": "pull_up",
   "The Last Nail": "upper_body",
   "The Evening Lanterns": "yoga",
+  "Above the Branch": "pull_up",
+  "More Stubborn Than Steel": "upper_body",
 };
+
+/**
+ * The chapters after the first: which adventure comes before, and the one thing in the journal that
+ * opens it without having played that one (three sets of `movement` at `value` in a session, or a
+ * clean session on a rung above, see `listChapters`). A chapter is advice about the order, not a
+ * lock: every quest already serves the hero their own rung.
+ */
+export const SERIES = {
+  "Above the Branch": {
+    chapter: 2,
+    after: "The Highest Branch",
+    opens: { movement: "Dead Hang", type: "time", value: 20 },
+  },
+  "More Stubborn Than Steel": {
+    chapter: 2,
+    after: "The Last Nail",
+    opens: { movement: "Push-ups", type: "reps", value: 8 },
+  },
+} as const satisfies Record<
+  string,
+  {
+    chapter: number;
+    after: string;
+    opens: { movement: string; type: QuestTargetType; value: number };
+  }
+>;
 
 /** What a hero may train for, in the order the gallery's filter shows. Keys of `adventures.filter_*`. */
 export const GOAL_FILTERS = ["strength", "full_body", "cardio", "mobility"] as const;
@@ -27,6 +55,8 @@ export const ADVENTURE_GOALS = {
   "The Highest Branch": { goal: "pull_up", filter: "strength" },
   "The Last Nail": { goal: "push_up", filter: "strength" },
   "The Evening Lanterns": { goal: "mobility", filter: "mobility" },
+  "Above the Branch": { goal: "pull_up_sets", filter: "strength" },
+  "More Stubborn Than Steel": { goal: "diamond", filter: "strength" },
   "The Squire's Path": { goal: "start", filter: "full_body" },
   "The Lumber Route": { goal: "full_body", filter: "full_body" },
   "The Monk's Enlightenment": { goal: "calm", filter: "strength" },

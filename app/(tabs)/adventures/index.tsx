@@ -46,6 +46,7 @@ import {
   suggestDifficultyFromSessions,
 } from "@/db";
 import { threatRank } from "@/db/bossFights";
+import { type Chapter, listChapters } from "@/db/chapters";
 import { formatDurationEstimate } from "@/db/estimate";
 import { preferences } from "@/db/preferences";
 import { getAllQuestConfigs, startingDifficulty } from "@/db/questConfig";
@@ -75,7 +76,7 @@ type LoadState =
   | ({ status: "error" } & GalleryData);
 
 /** A poster whose cover quest was not in the last pricing draws its chips off zero, not a guess. */
-const EMPTY_PREVIEW: QuestPreview = { seconds: 0, xp: 0 };
+const EMPTY_PREVIEW: QuestPreview = { seconds: 0, xp: 0, movements: [] };
 
 const ANDROID_MIN_BOTTOM_INSET = 24;
 
@@ -108,6 +109,8 @@ type AdventureRow = {
   threat: 1 | 2 | 3 | 4 | null;
   /** Written by the hero: the card says so, quietly. */
   byHero: boolean;
+  /** "Vient après : Le Dernier Clou", on a chapter whose turn has not come. Null on every other. */
+  afterLabel: string | null;
 };
 
 function buildAdventureRow(
@@ -117,18 +120,20 @@ function buildAdventureRow(
   t: TFunction,
   preview: QuestPreview,
   pace: number | null | undefined,
+  chapter: Chapter | undefined,
 ): AdventureRow {
   const q = a.coverQuest;
   // Same numbers as the quest detail and the quest gallery, off the same saved config, served
   // rung and records — priced off the cover quest, the one step the poster's XP chip advertises.
   const { seconds, xp } = preview;
   const goal = goalOf(a);
+  const title = localizedTitle(a, language) || localizedTitle(q, language);
 
   return {
     adventure: a,
     programme: a.author !== USER_QUEST_AUTHOR && a.enTitle in PROGRAMMES,
     cover: resolveCoverImage(a.imagePath),
-    title: localizedTitle(a, language) || localizedTitle(q, language),
+    title: chapter ? t("adventures.chapter_title", { number: chapter.number, title }) : title,
     goalLabel: goal && t(`adventures.goal_${goal.goal}`),
     description:
       localizedText(a, "description", language) || localizedText(q, "description", language),
@@ -158,6 +163,9 @@ function buildAdventureRow(
     // on two heroes' screens for a reason neither of them chose.
     threat: a.bossTotalHp == null ? null : threatRank(a.bossTotalHp),
     byHero: a.author === USER_QUEST_AUTHOR,
+    afterLabel: chapter?.waiting
+      ? t("adventures.chapter_after", { title: localizedTitle(chapter.after, language) })
+      : null,
   };
 }
 
@@ -376,7 +384,7 @@ function AdventureLine({
   onPressAdventure: (id: number) => void;
 }) {
   const { t } = useTranslation();
-  const meta = [row.stepsLabel, row.kitLabel].filter(Boolean).join(" · ");
+  const meta = row.afterLabel ?? [row.stepsLabel, row.kitLabel].filter(Boolean).join(" · ");
   // The goal leads and the story's name follows. One the hero wrote has a name only.
   const [lead, second] = row.goalLabel ? [row.goalLabel, row.title] : [row.title, row.focusLabel];
   return (
@@ -611,6 +619,7 @@ export default function AdventuresGallery() {
   const [goalFilter, setGoalFilter] = useState<GoalFilter | null>(null);
   const [finishedCounts, setFinishedCounts] = useState<Map<number, number>>(new Map());
   const [runningIds, setRunningIds] = useState<ReadonlySet<number>>(new Set());
+  const [chapters, setChapters] = useState<Chapter[]>([]);
 
   const load = useCallback(async () => {
     // Only show the loading state on first load — on focus refetches we already have data.
@@ -627,13 +636,25 @@ export default function AdventuresGallery() {
       getRecentSessionHistory(10),
       preferences.getTrainingLevel(),
       activeRunAdventureIds(),
+      listChapters(),
     ])
       .then(
-        ([adventures, exercises, progress, finished, questConfigs, history, answer, running]) => {
+        ([
+          adventures,
+          exercises,
+          progress,
+          finished,
+          questConfigs,
+          history,
+          answer,
+          running,
+          chapters,
+        ]) => {
           // Same content, same identity: a focus with nothing new re-renders no poster.
           setRunProgress((previous) => keepIfSame(previous, progress));
           setFinishedCounts((previous) => keepIfSame(previous, finished));
           setRunningIds((previous) => keepIfSame(previous, running));
+          setChapters((previous) => keepIfSame(previous, chapters));
           const exercisesById = Object.fromEntries(exercises.map((e) => [e.id, e] as const));
           // The cover quests, priced the way each one's own detail screen will price it, in one
           // read for the whole gallery: see `previewQuests`. At the level a campaign would run at,
@@ -685,6 +706,7 @@ export default function AdventuresGallery() {
         t,
         previews.get(a.coverQuestId) ?? EMPTY_PREVIEW,
         pace,
+        chapters.find((c) => c.adventure.id === a.id),
       );
     // Ordered before the rows are built, so the sort reads the adventures themselves rather
     // than the display strings derived from them.
@@ -693,7 +715,9 @@ export default function AdventuresGallery() {
       adventureOrder(list, runProgress[0]?.adventureId ?? null, finishedCounts).sort(
         (a, b) => Number(runningIds.has(b.id)) - Number(runningIds.has(a.id)),
       );
-    const game = adventures.filter((a) => a.author !== USER_QUEST_AUTHOR);
+    const all = adventures.filter((a) => a.author !== USER_QUEST_AUTHOR);
+    const isWaiting = (a: Adventure) => chapters.some((c) => c.adventure.id === a.id && c.waiting);
+    const game = all.filter((a) => !isWaiting(a));
     // A hero adventure retired on another device stays while a run of it is active here, so that run
     // and its "Laisser la partie" are reachable from somewhere; it leaves when the run ends or is left.
     const own = adventures
@@ -703,12 +727,26 @@ export default function AdventuresGallery() {
     // The game's: under way on top, then the programmes left to do, then the short adventures, and
     // the finished ones last, in sight with their stars and their rematch.
     // A filter never hides what is under way.
-    const waiting = game.filter(
-      (a) => !runningIds.has(a.id) && (goalFilter === null || goalOf(a)?.filter === goalFilter),
-    );
+    const wanted = (a: Adventure) => goalFilter === null || goalOf(a)?.filter === goalFilter;
+    const waiting = game.filter((a) => !runningIds.has(a.id) && wanted(a));
     const isPast = (a: Adventure) => (finishedCounts.get(a.id) ?? 0) > 0;
-    const rows: GalleryItem[] = order(game.filter((a) => runningIds.has(a.id))).map(build);
     const line = (a: Adventure) => ({ line: build(a) });
+    // A chapter whose turn has not come is one quiet line under the chapter before it.
+    const withNext = (a: Adventure): GalleryItem[] => [
+      build(a),
+      ...all
+        .filter((b) => isWaiting(b) && wanted(b))
+        .filter((b) => chapters.some((c) => c.adventure.id === b.id && c.after.id === a.id))
+        .map(line),
+    ];
+    const rows: GalleryItem[] = order(game.filter((a) => runningIds.has(a.id))).flatMap(withNext);
+    if (rows.length > 0) {
+      rows.unshift({
+        header: "active",
+        title: t("adventures.active_section"),
+        hint: t("adventures.active_hint"),
+      });
+    }
     const left = waiting.filter((a) => !isPast(a));
     const short = left.filter((a) => !(a.enTitle in PROGRAMMES));
     const past = waiting.filter(isPast);
@@ -722,7 +760,9 @@ export default function AdventuresGallery() {
     }
     rows.push(
       // Nothing to buy first: the one that needs a bar was the first a new hero met.
-      ...programmes.sort((a, b) => Number(a.kit.length > 0) - Number(b.kit.length > 0)).map(build),
+      ...programmes
+        .sort((a, b) => Number(a.kit.length > 0) - Number(b.kit.length > 0))
+        .flatMap(withNext),
     );
     if (goalFilter === null) {
       rows.push({
@@ -766,6 +806,7 @@ export default function AdventuresGallery() {
     runProgress,
     pace,
     goalFilter,
+    chapters,
   ]);
 
   const title = t("adventures.gallery_title");

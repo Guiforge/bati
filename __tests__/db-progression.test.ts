@@ -137,34 +137,41 @@ describe("db/exercises — variation ladder", () => {
     expect(progression?.isEarned).toBe(false);
   });
 
-  test("falling short of the target does not count towards it", async () => {
+  test("falling short of the target neither counts nor wipes the sessions before it", async () => {
     const wallPushUp = idOf("Wall Push-Up");
     logSet(wallPushUp, 12, 12, 2);
     logSet(wallPushUp, 12, 12, 1);
     logSet(wallPushUp, 8, 12);
 
     const progression = await exercisesApi().getNextProgression(wallPushUp);
-    expect(progression?.metTarget).toBe(0);
+    expect(progression?.metTarget).toBe(2);
     expect(progression?.isEarned).toBe(false);
   });
 
-  // The squat report: `[hit, miss, hit]`, most recent first, read "Hit your target 1 more time",
-  // and one more clean session made `[hit, hit, miss]`, still not earned. The count is the run.
-  test("what is left to hit counts the run of clean sessions, not the clean ones out of three", async () => {
+  // The squat report: the count said "1 more time", and one more clean session did not earn it.
+  test("what is left to hit is true, and a hero who misses one in three climbs", async () => {
     const wallPushUp = idOf("Wall Push-Up");
+    logSet(wallPushUp, 12, 12, 4);
+    logSet(wallPushUp, 8, 12, 3);
     logSet(wallPushUp, 12, 12, 2);
-    logSet(wallPushUp, 8, 12, 1);
-    logSet(wallPushUp, 12, 12);
 
     const api = exercisesApi();
-    expect((await api.getNextProgression(wallPushUp))?.metTarget).toBe(1);
-    expect((await api.getChainTo(idOf("Push-ups")))?.rungs[0]?.metTarget).toBe(1);
+    const pushUps = idOf("Push-ups");
+    expect((await api.getNextProgression(wallPushUp))?.metTarget).toBe(2);
+    expect((await api.getChainTo(pushUps))?.rungs[0]?.metTarget).toBe(2);
+    expect((await api.currentRungFor([pushUps])).get(pushUps)).toBe(wallPushUp);
 
-    logSet(wallPushUp, 12, 12);
-    logSet(wallPushUp, 12, 12);
-    const earned = await api.getNextProgression(wallPushUp);
-    expect(earned?.metTarget).toBe(3);
-    expect(earned?.isEarned).toBe(true);
+    logSet(wallPushUp, 12, 12, 1);
+    expect((await api.getNextProgression(wallPushUp))?.isEarned).toBe(true);
+    expect((await api.currentRungFor([pushUps])).get(pushUps)).toBe(idOf("Knee Push-Up"));
+  });
+
+  test("a hero who misses two in three stays on the rung", async () => {
+    const wallPushUp = idOf("Wall Push-Up");
+    for (let i = 0; i < 9; i++) logSet(wallPushUp, i % 3 === 0 ? 12 : 8, 12, 20 - i);
+
+    const pushUps = idOf("Push-ups");
+    expect((await exercisesApi().currentRungFor([pushUps])).get(pushUps)).toBe(wallPushUp);
   });
 
   describe("the chain up to a movement", () => {
@@ -290,6 +297,16 @@ describe("db/exercises — variation ladder", () => {
       const sessionId = logSet(wallPushUp, 12, 12);
 
       expect(await exercisesApi().checkForNewRungs(sessionId)).toEqual([]);
+    });
+
+    test("hits and misses in turn announce the rung once", async () => {
+      const wallPushUp = idOf("Wall Push-Up");
+      const announced: number[] = [];
+      for (let i = 0; i < 9; i++) {
+        const sessionId = logSet(wallPushUp, i % 2 === 0 ? 12 : 8, 12, 20 - i);
+        announced.push((await exercisesApi().checkForNewRungs(sessionId)).length);
+      }
+      expect(announced).toEqual([0, 0, 0, 0, 1, 0, 0, 0, 0]);
     });
 
     test("two out of three unlocks nothing", async () => {

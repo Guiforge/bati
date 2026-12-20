@@ -37,7 +37,7 @@ import {
 } from "./exercises";
 import { LIGHT_WEEK_RUNNING_KEYS } from "./lightWeek";
 import { getMovementRecords, previousBest } from "./personalRecords";
-import { PROGRESSION_SESSIONS_REQUIRED, streakOf } from "./progress";
+import { PROGRESSION_SESSIONS_REQUIRED, rungProgress } from "./progress";
 import { ADMIN_CREATOR, type MuscleCode, type QuestTargetType } from "./schema";
 import { NON_REP_STYLE, repEquivalentSql, toRepEquivalent } from "./workUnits";
 
@@ -929,7 +929,7 @@ export async function isLatestSession(session: CompletedSession): Promise<boolea
  *
  * The ladder once and the flags of every movement in one query, where a `getNextProgression` per
  * movement re-read both for each. Same step as `getNextProgression` builds, down to the fork a
- * rung opens (`successorsOf`), and the last `PROGRESSION_SESSIONS_REQUIRED` sessions in the window.
+ * rung opens (`successorsOf`), and the same `rungProgress` over the window.
  */
 export async function getSessionRung(session: CompletedSession): Promise<VariationStep | null> {
   const ids = [...new Set(session.exercises.map((ex) => ex.exercise.id))];
@@ -943,8 +943,8 @@ export async function getSessionRung(session: CompletedSession): Promise<Variati
     const from = rows.find((r) => r.id === id);
     const fork = successorsOf(rows, id);
     if (!from || !fork) continue;
-    // The run at the head, the way `getNextProgression` counts it: the two must not disagree.
-    const metTarget = streakOf(flags.get(id) ?? []);
+    // Counted the way `getNextProgression` counts it: the two must not disagree.
+    const metTarget = rungProgress(flags.get(id) ?? []);
     if (best && metTarget <= best.metTarget) continue;
     best = {
       from: ref(from),

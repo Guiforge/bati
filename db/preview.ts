@@ -106,8 +106,11 @@ function resolveTemplateExercises(input: PreviewInput): QuestExercise[] {
   return applyConfigToSlots(slots, input.config ?? null, input.exercisesById, input.journal);
 }
 
-/** What a card advertises: the duration chip and the XP chip, for one quest. */
-export type QuestPreview = { seconds: number; xp: number };
+/**
+ * What a card advertises: the duration chip, the XP chip and the movements this hero will run
+ * (their own rung, their swaps), in order and once each.
+ */
+export type QuestPreview = { seconds: number; xp: number; movements: number[] };
 
 /**
  * One quest's two chips, off the hero's saved config unless the caller names a level.
@@ -130,7 +133,11 @@ export function previewQuest(
     config,
     journal,
   };
-  return { seconds: estimateQuestTemplateSeconds(input), xp: estimateQuestTemplateXp(input) };
+  return {
+    seconds: estimateQuestTemplateSeconds(input),
+    xp: estimateQuestTemplateXp(input),
+    movements: [...new Set(resolveTemplateExercises(input).map((slot) => slot.exercise.id))],
+  };
 }
 
 /**

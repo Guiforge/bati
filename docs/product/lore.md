@@ -418,7 +418,7 @@ Plus tard : **la Maison du Mécène**, une belle maison pour le plaisir des yeux
 
 ### Dans l'app (v3.0)
 
-Six boss, tous du pays même (`bosses.*`, `assets/images/bosses/`, `docs/gameplay/boss-fights.md`). Chacun a un nom, un nom de revanche, quatre peintures (normal, blessé, vaincu, légendaire) et quatre réserves de provocations dites pendant la séance (`idle`, `crit`, `resist`, `enrage`). En v3.0, chacun gagne une réplique d'arrivée et une réplique de départ (V2 b5), et une ligne de boss sous le résultat (V2 b3), avec le titre « {{boss}} a craqué » : elle dit que c'est ta séance qui l'a fait craquer.
+Six boss en v3.0, tous du pays même, et deux de plus avec les chapitres 2 (`bosses.*`, `assets/images/bosses/`, `docs/gameplay/boss-fights.md`). Chacun a un nom, un nom de revanche, quatre peintures (normal, blessé, vaincu, légendaire) et quatre réserves de provocations dites pendant la séance (`idle`, `crit`, `resist`, `enrage`). En v3.0, chacun gagne une réplique d'arrivée et une réplique de départ (V2 b5), et une ligne de boss sous le résultat (V2 b3), avec le titre « {{boss}} a craqué » : elle dit que c'est ta séance qui l'a fait craquer.
 
 ### Plus tard
 
@@ -579,6 +579,28 @@ Dans l'app (v3.0) : `bosses.forest_titan`, revanche « Le Grand-Père des Racine
 - Revanche : « J'ai grandi d'une branche ou deux. Pousse-toi encore un peu. »
   en : "I've grown a branch or two. Shift over a bit more."
 - Plus tard, ce qu'il laisse : une souche noueuse au Bosquet druidique. Elle fait une feuille par an.
+
+### Les 2 visiteurs des chapitres 2 (Dans l'app, migration `0097`)
+
+Deux grosses bêtes du pays, choisies sur croquis par Guillaume le 20/12/2026. Chacune suit le visiteur du
+chapitre 1 : l'arbre pour les tractions, le fer et les têtus pour les pompes. Les répliques sont dans
+`locales/*.json`.
+
+#### La Grande-Duchesse
+
+`bosses.high_duchess`, revanche « L'Archiduchesse » (The Archduchess). Le nom joue sur le hibou grand-duc.
+
+- **Ce que c'est :** une chouette géante, rousse et crème, vexée d'avance. On dit « elle ».
+- **Ce qu'elle réclame :** ta barre de traction, comme perchoir.
+- **Comment elle craque :** elle essaie tout ce qui est plus haut ou plus large, revient toujours à ta barre, et finit par se pousser. Vaincue, elle tourne la tête.
+
+#### Tête-d'Acier
+
+`bosses.steel_ram`, revanche « Tête-d'Or » (Goldhorn). Steelhorn en anglais, Stahlschädel en allemand (un *Dickschädel* est un têtu).
+
+- **Ce que c'est :** un bélier géant aux cornes d'acier rivetées, un sourcil levé. On dit « il ».
+- **Ce qu'il réclame :** la route, toute droite, sans faire le tour de rien.
+- **Comment il craque :** il pousse, tu pousses, il s'ennuie le premier. Il fait demi-tour, et il tient à la différence avec reculer.
 
 ### La revanche (Dans l'app (v3.0))
 

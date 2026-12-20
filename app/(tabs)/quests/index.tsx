@@ -20,7 +20,7 @@ import { Skeleton, SkeletonCard } from "@/components/common/Skeleton";
 import { Text } from "@/components/common/Text";
 import { ForgeButton } from "@/components/forge/ForgeButton";
 import { Dumbbell, Map as MapIcon, Star } from "@/components/icons";
-import { type ArtSource, getQuestAsset } from "@/constants/assetMap";
+import { type ArtSource, getExerciseThumb, getQuestAsset } from "@/constants/assetMap";
 import {
   type ExerciseColorTokens,
   getQuestColorTokensFromTemplateWithExercises,
@@ -31,6 +31,7 @@ import {
   galleryOrder,
   matchesFilters,
   NO_FILTERS,
+  QUEST_LEVELS,
   QUEST_STYLES,
   type QuestFilters,
   rankQuests,
@@ -52,6 +53,7 @@ import { hasOutdoorMovement, isOutingQuest } from "@/db/expeditions";
 import { getFavouriteQuestIds, toggleFavouriteQuest } from "@/db/favourites";
 import { EQUIPMENT_LABELS, MUSCLE_LABELS } from "@/db/labels";
 import { isMuscleCode } from "@/db/muscles";
+import type { TrainingLevel } from "@/db/preferences";
 import { getAllQuestConfigs } from "@/db/questConfig";
 import { type QuestTemplate, questTrainingLevel } from "@/db/quests";
 import {
@@ -80,7 +82,7 @@ type GalleryData = {
 };
 
 /** A card whose quest was not in the last pricing: it draws its chips off zero rather than lying. */
-const EMPTY_PREVIEW: QuestPreview = { seconds: 0, xp: 0 };
+const EMPTY_PREVIEW: QuestPreview = { seconds: 0, xp: 0, movements: [] };
 
 type LoadState =
   | ({ status: "loading" } & GalleryData)
@@ -92,6 +94,10 @@ function questGlyph(rounds: number, exerciseCount: number): GameIconName {
   if (exerciseCount >= 4) return "sword";
   return "wood";
 }
+
+/** Five of them and their gaps fit the card on a 360 dp screen; the count below says the rest. */
+const MAX_THUMBS = 5;
+const THUMB_SIZE = 48;
 
 const COVER_IMAGE_STYLE = { width: "100%", height: "100%" } as const;
 /**
@@ -121,7 +127,9 @@ type QuestMeta = {
   quest: QuestTemplate;
   /** The quest's ranked focus muscles — what the card shows, the rail offers, `matchesFilters` reads. */
   muscles: MuscleCode[];
+  /** What the movements this hero will run ask for: a bar quest served as table rows needs none. */
   equipment: EquipmentCode[];
+  level: TrainingLevel;
   archetype: QuestType | null;
   styles: ExerciseStyle[];
   /** Any movement in this quest happens outdoors — what `matchesFilters` reads for the chip. */
@@ -141,7 +149,11 @@ type QuestMeta = {
   durationLabel: string;
   /** Which level the quest is written for: the word onboarding asked the hero for. */
   levelLabel: string;
-  /** "4 exercises" — one Text instead of bordered Chips. Empty when there is only one. */
+  /** The movements this hero will run, drawn in place of the story. Empty when there is only one. */
+  movements: { id: number; thumb: ReturnType<typeof getExerciseThumb> }[];
+  /** Their names, for a screen reader: the pictures say nothing to it. */
+  movementsLabel: string;
+  /** "Pull-up bar · 4 exercises": the gear first, so a narrow card cuts the count, not the bar. */
   metaLabel: string;
   /** "+45 XP" — the reward, in gold. */
   xpLabel: string;
@@ -164,11 +176,14 @@ function buildQuestMeta(
   preview: QuestPreview,
   favourite: boolean,
 ): QuestMeta {
-  const equipment = new Set<EquipmentCode>();
-  for (const qex of q.exercises) {
-    const ex = exercisesById[qex.exerciseId];
-    if (ex) equipment.add(ex.equipment);
-  }
+  // Served rather than written, like the two chips: a card showing pull-ups over a session of table
+  // rows would mislead the beginner it is trying to help.
+  const ids =
+    preview.movements.length > 0
+      ? preview.movements
+      : [...new Set(q.exercises.map((qex) => qex.exerciseId))];
+  const served = ids.flatMap((id) => exercisesById[id] ?? []);
+  const equipment = [...new Set(served.map((ex) => ex.equipment))];
   // The generous half of `db/expeditions.ts`: the chip asks for anything that happens out
   // there, where Home's band asks for quests that are nothing else.
   const outside = hasOutdoorMovement(q, exercisesById);
@@ -198,7 +213,8 @@ function buildQuestMeta(
   return {
     quest: q,
     muscles: focus.muscles,
-    equipment: [...equipment],
+    equipment,
+    level: writtenFor,
     archetype: q.archetype && questType(q.archetype),
     styles: q.exercises.flatMap((qex) => exercisesById[qex.exerciseId]?.style ?? []),
     outside,
@@ -229,12 +245,19 @@ function buildQuestMeta(
     // Empty on a one-movement quest, the same silence the detail screen keeps: "1 exercice"
     // under a card whose focus line has just named that one movement is a count doing no work.
     // The `flex={1}` on its Text keeps the reward on the right when the string is empty.
-    metaLabel:
-      q.exercises.length > 1
-        ? t("quests.exercises", {
-            count: q.exercises.length,
-          })
-        : "",
+    metaLabel: [
+      ...equipment
+        .filter((code) => code !== "none")
+        .map((code) => EQUIPMENT_LABELS[code]?.[language] ?? code),
+      ...(q.exercises.length > 1 ? [t("quests.exercises", { count: q.exercises.length })] : []),
+    ].join(" · "),
+    movements:
+      served.length > 1
+        ? served
+            .slice(0, MAX_THUMBS)
+            .map((ex) => ({ id: ex.id, thumb: getExerciseThumb(ex.imagePath) }))
+        : [],
+    movementsLabel: served.map((ex) => localizedName(ex, language)).join(", "),
     xpLabel: t("quests.reward_xp", { count: formatCount(language, xp) }),
     heroLabel: isUserQuest(q) ? t("common.hero_badge") : null,
     // The archetype line above reads "Metabolic" on all three outings, which is true of their
@@ -347,9 +370,34 @@ function QuestRow({
             </Text>
           ) : null}
 
-          <Paragraph color="textSecondary" size="3" numberOfLines={2}>
-            {meta.description}
-          </Paragraph>
+          {meta.movements.length > 0 ? (
+            <XStack gap="2" testID="quest-card-movements" accessibilityLabel={meta.movementsLabel}>
+              {meta.movements.map((m) => (
+                <YStack
+                  key={m.id}
+                  width={THUMB_SIZE}
+                  height={THUMB_SIZE}
+                  rounded="4"
+                  overflow="hidden"
+                  bg="bgLight"
+                >
+                  <Image
+                    source={m.thumb}
+                    recyclingKey={String(m.id)}
+                    style={COVER_IMAGE_STYLE}
+                    contentFit="cover"
+                    transition={0}
+                    accessible={false}
+                  />
+                </YStack>
+              ))}
+            </XStack>
+          ) : (
+            // One movement, already named on the line above: the story says more than its picture.
+            <Paragraph color="textSecondary" size="3" numberOfLines={2}>
+              {meta.description}
+            </Paragraph>
+          )}
 
           <XStack items="center" justify="space-between" gap="2">
             <Text flex={1} fontSize={12} fontWeight="700" color="textSecondary" numberOfLines={1}>
@@ -514,6 +562,9 @@ export default function QuestsGallery() {
   const toggleArchetype = (a: QuestType) =>
     applyFilters((f) => ({ ...f, archetypes: toggleInSet(f.archetypes, a) }));
 
+  const toggleLevel = (l: TrainingLevel) =>
+    applyFilters((f) => ({ ...f, levels: toggleInSet(f.levels, l) }));
+
   const toggleStyle = (s: ExerciseStyle) =>
     applyFilters((f) => ({ ...f, styles: toggleInSet(f.styles, s) }));
 
@@ -631,6 +682,8 @@ export default function QuestsGallery() {
     return [...s];
   }, [questMeta]);
 
+  const availableLevels = useMemo(() => new Set(questMeta.map((m) => m.level)), [questMeta]);
+
   const availableStyles = useMemo(() => new Set(questMeta.flatMap((m) => m.styles)), [questMeta]);
 
   // Same rule as the archetypes above: never offer a chip that can only empty the list.
@@ -646,9 +699,9 @@ export default function QuestsGallery() {
     [questMeta, filters, eligible],
   );
 
-  // Duration first (the "how long have I got" question), then the kind of training, then muscles
-  // and equipment. Style last: a fifth pill leaves the screen at 130 %, and the gear a hero owns
-  // narrows more lists than a style does. One pill per dimension; the rail owns how they open and summarise.
+  // Duration first (the "how long have I got" question), then the level, then the kind of training,
+  // muscles and equipment. The styles share the Type pill: a sixth one would sit off the screen.
+  // One pill per dimension; the rail owns how they open and summarise.
   const railGroups: RailGroup[] = [
     {
       key: "duration",
@@ -662,6 +715,16 @@ export default function QuestsGallery() {
       })),
     },
     {
+      key: "level",
+      label: t("quests.filter_group_level"),
+      chips: QUEST_LEVELS.filter((l) => availableLevels.has(l)).map((l) => ({
+        key: `l-${l}`,
+        label: t(`quests.written_for_${l}`),
+        active: filters.levels.has(l),
+        onPress: () => toggleLevel(l),
+      })),
+    },
+    {
       key: "type",
       label: t("quests.filter_group_type"),
       chips: [
@@ -670,6 +733,12 @@ export default function QuestsGallery() {
           label: t(`quests.archetype_${a}`),
           active: filters.archetypes.has(a),
           onPress: () => toggleArchetype(a),
+        })),
+        ...QUEST_STYLES.filter((s) => availableStyles.has(s)).map((s) => ({
+          key: `s-${s}`,
+          label: t(`exercise_editor.style_${s}`),
+          active: filters.styles.has(s),
+          onPress: () => toggleStyle(s),
         })),
         // Last in the same rail rather than a rail of its own: "outside" is a kind of session,
         // and it is the only kind no archetype names — all three outings declare `metabolic`.
@@ -703,16 +772,6 @@ export default function QuestsGallery() {
         label: EQUIPMENT_LABELS[e]?.[language] ?? e,
         active: filters.equipment.has(e),
         onPress: () => toggleEquipment(e),
-      })),
-    },
-    {
-      key: "style",
-      label: t("exercises.filter_group_style"),
-      chips: QUEST_STYLES.filter((s) => availableStyles.has(s)).map((s) => ({
-        key: `s-${s}`,
-        label: t(`exercise_editor.style_${s}`),
-        active: filters.styles.has(s),
-        onPress: () => toggleStyle(s),
       })),
     },
   ].filter((g) => g.chips.length > 0);

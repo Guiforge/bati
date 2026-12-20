@@ -445,7 +445,7 @@ boss victories now live directly as village banners instead of a spendable token
 
 XP, the village and the flame all measure **how much** and **how often**. [paths.md](paths.md) is
 the fourth thing derived from the same journal, and the only one that measures **what the hero can
-now do**: a named route up the variation ladder, its rungs owned three clean sessions at a time.
+now do**: a named route up the variation ladder, its rungs owned by three clean sessions out of five.
 Climbing a whole one puts a trophy on the village shelf beside the defeated bosses — until it
 existed, the village recorded volume and never skill.
 

@@ -142,14 +142,16 @@ describe("db/heroAdventures", () => {
     expect(loaded?.steps).toHaveLength(8);
   });
 
-  test("six monsters are selectable, whatever the account", async () => {
+  test("every painted monster is selectable, whatever the account", async () => {
     const { hero } = mod();
     const monsters = await hero.listMonsters();
     expect(monsters.map((m) => m.key).sort()).toEqual([
       "fire_dragon",
       "forest_titan",
+      "high_duchess",
       "iron_golem",
       "shadow_serpent",
+      "steel_ram",
       "stone_golem",
       "wind_wraith",
     ]);

@@ -226,7 +226,7 @@ error. The campaign title survives as the fallback for content with no painting.
 
 `BossTauntOverlay` subscribes to `lastDamageResult` and picks the pool from what just happened:
 phase 4 → `enrage`, crit → `crit`, resisted → `resist`, else `idle`. It used to fire on a random
-15–45 s timer from one ten-line pool shared by all six bosses, which meant it talked over your set
+15–45 s timer from one ten-line pool shared by every boss, which meant it talked over your set
 about nothing.
 
 ### After

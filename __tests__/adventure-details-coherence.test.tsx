@@ -17,6 +17,7 @@ jest.mock("@/db/reminders", () => ({ getReminderDays: async () => ({}) }));
 jest.mock("@/db/preferences", () => ({
   preferences: { getTrainingLevel: async () => "regular", getOwnedEquipment: async () => null },
 }));
+jest.mock("@/db/chapters", () => ({ listChapters: async () => [] }));
 jest.mock("@/db/runGains", () => ({ getLastRunGains: async () => null }));
 jest.mock("@/db/questConfig", () => ({
   startingDifficulty: () => "medium",

@@ -31,6 +31,9 @@ const EQUIPMENT_QUESTS = new Set([
   "The Patient Ascent",
   "The Summit Trial",
   "The High Branch",
+  "The Treetop",
+  "The Deep Well",
+  "The Roof Frame",
   "The Well Rope",
   "The Barn Beam",
 ]);

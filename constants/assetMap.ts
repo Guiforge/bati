@@ -156,6 +156,13 @@ export const QUEST_ASSETS = {
   the_wick: require("@/assets/images/quests/the_wick.webp"),
   high_lantern: require("@/assets/images/quests/high_lantern.webp"),
   threshold_lantern: require("@/assets/images/quests/threshold_lantern.webp"),
+  // The second chapters of pull-ups and push-ups (0097)
+  treetop: require("@/assets/images/quests/treetop.webp"),
+  deep_well: require("@/assets/images/quests/deep_well.webp"),
+  roof_frame: require("@/assets/images/quests/roof_frame.webp"),
+  iron_gate: require("@/assets/images/quests/iron_gate.webp"),
+  chimney_stack: require("@/assets/images/quests/chimney_stack.webp"),
+  trip_hammer: require("@/assets/images/quests/trip_hammer.webp"),
 } as const;
 
 /**
@@ -212,10 +219,16 @@ export const QUEST_THUMB_ASSETS = {
   the_wick: require("@/assets/images/quests/thumbs/the_wick.webp"),
   high_lantern: require("@/assets/images/quests/thumbs/high_lantern.webp"),
   threshold_lantern: require("@/assets/images/quests/thumbs/threshold_lantern.webp"),
+  treetop: require("@/assets/images/quests/thumbs/treetop.webp"),
+  deep_well: require("@/assets/images/quests/thumbs/deep_well.webp"),
+  roof_frame: require("@/assets/images/quests/thumbs/roof_frame.webp"),
+  iron_gate: require("@/assets/images/quests/thumbs/iron_gate.webp"),
+  chimney_stack: require("@/assets/images/quests/thumbs/chimney_stack.webp"),
+  trip_hammer: require("@/assets/images/quests/thumbs/trip_hammer.webp"),
 } as const;
 
 // ============================================================
-// BOSS ASSETS (5 bosses)
+// BOSS ASSETS
 // ============================================================
 
 export const BOSS_ASSETS = {
@@ -225,12 +238,14 @@ export const BOSS_ASSETS = {
   forest_titan: require("@/assets/images/bosses/forest_titan.webp"),
   fire_dragon: require("@/assets/images/bosses/fire_dragon.webp"),
   iron_golem: require("@/assets/images/bosses/iron_golem.webp"),
+  high_duchess: require("@/assets/images/bosses/high_duchess.webp"),
+  steel_ram: require("@/assets/images/bosses/steel_ram.webp"),
 } as const;
 
 /**
  * The legendary forms — the same monster, returned stronger for the rematch (BossFight.tier ≥ 1).
  * Keyed by the *base* key on purpose: `getBossKey` and the voices in constants/bosses.ts stay on
- * one identity per monster, and the legendary is a form of it, not a seventh boss.
+ * one identity per monster, and the legendary is a form of it, not another boss.
  */
 export const BOSS_LEGENDARY_ASSETS: Record<keyof typeof BOSS_ASSETS, number> = {
   wind_wraith: require("@/assets/images/bosses/wind_wraith_legendary.webp"),
@@ -239,6 +254,8 @@ export const BOSS_LEGENDARY_ASSETS: Record<keyof typeof BOSS_ASSETS, number> = {
   forest_titan: require("@/assets/images/bosses/forest_titan_legendary.webp"),
   fire_dragon: require("@/assets/images/bosses/fire_dragon_legendary.webp"),
   iron_golem: require("@/assets/images/bosses/iron_golem_legendary.webp"),
+  high_duchess: require("@/assets/images/bosses/high_duchess_legendary.webp"),
+  steel_ram: require("@/assets/images/bosses/steel_ram_legendary.webp"),
 };
 
 /**
@@ -253,6 +270,8 @@ export const BOSS_WOUNDED_ASSETS: Record<keyof typeof BOSS_ASSETS, number> = {
   forest_titan: require("@/assets/images/bosses/forest_titan_wounded.webp"),
   fire_dragon: require("@/assets/images/bosses/fire_dragon_wounded.webp"),
   iron_golem: require("@/assets/images/bosses/iron_golem_wounded.webp"),
+  high_duchess: require("@/assets/images/bosses/high_duchess_wounded.webp"),
+  steel_ram: require("@/assets/images/bosses/steel_ram_wounded.webp"),
 };
 
 /**
@@ -267,6 +286,8 @@ export const BOSS_DEFEATED_ASSETS: Record<keyof typeof BOSS_ASSETS, number> = {
   forest_titan: require("@/assets/images/bosses/forest_titan_defeated.webp"),
   fire_dragon: require("@/assets/images/bosses/fire_dragon_defeated.webp"),
   iron_golem: require("@/assets/images/bosses/iron_golem_defeated.webp"),
+  high_duchess: require("@/assets/images/bosses/high_duchess_defeated.webp"),
+  steel_ram: require("@/assets/images/bosses/steel_ram_defeated.webp"),
 };
 
 // ============================================================
@@ -289,6 +310,9 @@ export const ADVENTURE_ASSETS = {
   // The upper-body and yoga programmes (0094)
   last_nail: require("@/assets/images/adventures/last_nail.webp"),
   evening_lanterns: require("@/assets/images/adventures/evening_lanterns.webp"),
+  // The second chapters (0097)
+  above_the_branch: require("@/assets/images/adventures/above_the_branch.webp"),
+  more_stubborn: require("@/assets/images/adventures/more_stubborn.webp"),
 } as const;
 
 export type AdventureAssetKey = keyof typeof ADVENTURE_ASSETS;

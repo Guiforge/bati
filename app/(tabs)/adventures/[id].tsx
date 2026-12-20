@@ -52,6 +52,7 @@ import {
   worksSparedZone,
 } from "@/db";
 import { type BossFight, getBossFightByAdventure } from "@/db/bossFights";
+import { type Chapter, listChapters } from "@/db/chapters";
 import { stepDoneToday } from "@/db/dates";
 import { canDo, kitOf } from "@/db/equipment";
 import { formatDurationEstimate, SESSIONS_PER_WEEK } from "@/db/estimate";
@@ -109,6 +110,8 @@ type LoadedData = {
   spared: ReadonlySet<number>;
   /** What the hero said they own. Null: never asked, so nothing is missing. */
   owned: ReadonlySet<EquipmentCode> | null;
+  /** The later chapters of the game, and whether each one's turn has come. */
+  chapters: Chapter[];
 };
 
 type LoadState =
@@ -516,6 +519,7 @@ export default function AdventureDetailsScreen() {
     missing: [],
     spared: new Set(),
     owned: null,
+    chapters: [],
   });
 
   const load = useCallback(
@@ -538,6 +542,7 @@ export default function AdventureDetailsScreen() {
         missingStepQuests(id),
         sparedExerciseIds(),
         preferences.getOwnedEquipment(),
+        listChapters(),
       ])
         .then(
           ([
@@ -552,6 +557,7 @@ export default function AdventureDetailsScreen() {
             missing,
             spared,
             owned,
+            chapters,
           ]) => {
             if (isStale()) return;
             setFinishedCount(finishedCounts.get(id) ?? 0);
@@ -571,6 +577,7 @@ export default function AdventureDetailsScreen() {
                 missing: [],
                 spared: new Set(),
                 owned: null,
+                chapters: [],
                 message: t("adventures.not_found"),
               });
               return;
@@ -608,6 +615,7 @@ export default function AdventureDetailsScreen() {
                 missing,
                 spared,
                 owned: owned && new Set(owned),
+                chapters,
               });
             });
           },
@@ -659,6 +667,8 @@ export default function AdventureDetailsScreen() {
   const title = details
     ? localizedTitle(details.adventure, langKey) || t("adventures.details_title")
     : "";
+  const chapter = state.chapters.find((c) => c.adventure.id === adventureId);
+  const nextChapter = state.chapters.find((c) => c.after.id === adventureId && !c.begun);
 
   const goal = details ? goalOf(details.adventure) : null;
   const description = details ? localizedText(details.adventure, "description", langKey) : "";
@@ -817,10 +827,10 @@ export default function AdventureDetailsScreen() {
       onPress={onStart}
       disabled={isStarting}
       opacity={isStarting ? 0.6 : 1}
-      variant={finished || doneToday ? "outline" : "primary"}
+      variant={finished || doneToday || chapter?.waiting ? "outline" : "primary"}
       fullWidth
-      height={finished ? 48 : 60}
-      {...(finished || doneToday ? {} : { borderWidth: 0 })}
+      height={finished || chapter?.waiting ? 48 : 60}
+      {...(finished || doneToday || chapter?.waiting ? {} : { borderWidth: 0 })}
     >
       {isStarting
         ? t("quests.starting")
@@ -830,7 +840,9 @@ export default function AdventureDetailsScreen() {
             ? t("adventures.continue")
             : finishedCount > 0
               ? t("adventures.cta_replay")
-              : t("adventures.start")}
+              : chapter?.waiting
+                ? t("adventures.kit_confirm")
+                : t("adventures.start")}
     </AppButton>
   );
 
@@ -863,7 +875,8 @@ export default function AdventureDetailsScreen() {
 
   return (
     <YStack flex={1} bg="background">
-      <ScrollView contentContainerStyle={{ paddingBottom: 100 }}>
+      {/* A second button in the bar below (48 and its gap) must not cover the end of the page. */}
+      <ScrollView contentContainerStyle={{ paddingBottom: run || chapter?.waiting ? 160 : 100 }}>
         <YStack p="5" pt={insets.top + 12} gap="4">
           <XStack items="center" justify="space-between" gap="2">
             {/* Same rule as the exercises header: only the title gives way. Yoga's flexShrink
@@ -1026,6 +1039,12 @@ export default function AdventureDetailsScreen() {
                     </XStack>
                   )}
 
+                  {chapter && !finished ? (
+                    <Text fontSize={13} fontWeight="700" color="textSecondary">
+                      {t("adventures.chapter_number", { number: chapter.number })}
+                    </Text>
+                  ) : null}
+
                   {goal && !finished ? (
                     <Text
                       testID="adventure-goal"
@@ -1035,6 +1054,16 @@ export default function AdventureDetailsScreen() {
                       color="text"
                     >
                       {t(`adventures.goal_${goal.goal}`)}
+                    </Text>
+                  ) : null}
+
+                  {chapter?.waiting || chapter?.byJournal ? (
+                    <Text testID="adventure-chapter" fontSize={15} color="text">
+                      {chapter.waiting
+                        ? t("adventures.chapter_advice", {
+                            title: localizedTitle(chapter.after, langKey),
+                          })
+                        : t("adventures.chapter_by_journal")}
                     </Text>
                   ) : null}
 
@@ -1076,6 +1105,13 @@ export default function AdventureDetailsScreen() {
           {finished ? (
             <>
               <RunGains key={finishedCount} adventureId={adventureId} />
+              {nextChapter ? (
+                <Text testID="adventure-next-chapter" fontSize={15} color="text">
+                  {t("adventures.chapter_next", {
+                    title: localizedTitle(nextChapter.adventure, langKey),
+                  })}
+                </Text>
+              ) : null}
               {rematch}
             </>
           ) : null}
@@ -1184,7 +1220,30 @@ export default function AdventureDetailsScreen() {
           ) : (
             <YStack gap="3">
               {doneToday ? <DoneToday /> : null}
+              {chapter?.waiting ? (
+                <AppButton
+                  testID="adventure-previous-chapter"
+                  fullWidth
+                  height={60}
+                  borderWidth={0}
+                  onPress={() => router.push(`/adventures/${chapter.after.id}` as never)}
+                >
+                  {t("adventures.chapter_previous", { number: chapter.number - 1 })}
+                </AppButton>
+              ) : null}
               {startButton}
+              {/* Opened from Home, the back arrow goes Home: this is the way to the other adventures. */}
+              {run ? (
+                <AppButton
+                  testID="adventure-see-all"
+                  variant="outline"
+                  fullWidth
+                  height={48}
+                  onPress={() => router.dismissTo("/adventures")}
+                >
+                  {t("adventures.see_all")}
+                </AppButton>
+              ) : null}
             </YStack>
           )}
         </YStack>

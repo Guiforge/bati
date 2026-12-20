@@ -94,6 +94,125 @@
     "generated": "2026-08-13",
     "post": "flat FLUX background (#1D2940) soft-mask-blended onto a radial gradient #1A2440->#0B0F19 so the edges land exactly on the app's bgDark; the emblem's stone fills are chromatically identical to the background, so a transparency cutout is impossible by design"
   },
+  "assets/images/adventures/above_the_branch.webp": {
+    "model": "flux-3-image-klein",
+    "provider": "Black Forest Labs (direct API)",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
+    "signed_original": {
+      "file": "9a6ac6bc6eee1207.jpg",
+      "sha256": "9a6ac6bc6eee1207b433b32033e63e10f00d2c6e650b35303b75692e17671c46"
+    },
+    "prompt": "Edit this picture. The camera tilts up: there is much more empty night sky above the owl, the whole branch, the woman and the owl move down, so that the branch crosses the picture a little below its middle and the top of the owl's ear tufts is at one quarter of the height. The woman's legs leave the picture at the bottom, the village roofs are out of frame. Same woman, same owl, same faces, same pose, same colours, same size. The moon stays beside the owl. Same flat inked comic style. No lettering.",
+    "seed": 103,
+    "width": 1024,
+    "height": 768,
+    "generated": "2026-12-20",
+    "references": [
+      {
+        "path": "above_the_branch_95.jpg",
+        "sha256": "a36388028a217a7488ce685934d2f7ce45ec928dcf1424f9bbc5540058b22a98",
+        "entry": {
+          "model": "flux-3-image-klein",
+          "provider": "Black Forest Labs (direct API)",
+          "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
+          "signed_original": {
+            "file": "e405f82983f019a1.jpg",
+            "sha256": "e405f82983f019a1932cdb3b0f324e409adf876f286e21889cd2f47816118f0f"
+          },
+          "prompt": "Edit this picture. The camera moves closer, so the woman and the giant owl fill most of the frame. She is in the hard top part of a pull-up: hands grip over the branch, elbows bent and pulled down, shoulders and arms strong and tense, chin just above the branch, knees bent and ankles crossed behind her. She looks up sideways at the owl with a stubborn half smile. The owl keeps its face and colours and looks down at her, offended. Bare tree, moon and the small lit village roofs far below stay. Clothes of a village adventurer: a sleeveless oatmeal linen tunic, a brown leather belt, dark grey-blue trousers, soft brown boots. Same flat inked comic style, night blue palette and warm lights as the reference image, but a different person and a different place. Correct anatomy, two arms, two legs, five fingers on each hand. No lettering. A full-bleed 4:3 landscape picture. The bottom fifth of the frame is dark and empty.",
+          "seed": 95,
+          "width": 1024,
+          "height": 768,
+          "generated": "2026-12-20",
+          "references": [
+            {
+              "path": "above_the_branch_91.jpg",
+              "sha256": "9224c1977fbe28f879f398379672041e0fea0cf35d4aa5fad4d9cdfde29583b6",
+              "entry": {
+                "model": "flux-3-image-klein",
+                "provider": "Black Forest Labs (direct API)",
+                "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
+                "signed_original": {
+                  "file": "3eda80f940fa8a1f.jpg",
+                  "sha256": "3eda80f940fa8a1f421037598e5081f8a172e5745dbba812637742d994d582dd"
+                },
+                "prompt": "A strong woman with dark brown skin and short braided hair does a full pull-up at the very top of a gigantic bare ancient tree at night: both hands grip one thick level branch, her chin is above it, arms bent, body straight, feet hanging free. At the right end of the same branch sits the giant russet and cream eagle owl of the second image, much bigger than her, looking down at her sideways, offended. Far below them, the tiny roofs and lit windows of a village. A small pale moon in a deep blue sky. No leaves, no fruit. Clothes of a village adventurer: a sleeveless oatmeal linen tunic, a brown leather belt, dark grey-blue trousers, soft brown boots. Same flat inked comic style, night blue palette and warm lights as the reference image, but a different person and a different place. Correct anatomy, two arms, two legs, five fingers on each hand. No lettering. A full-bleed 4:3 landscape picture. The bottom fifth of the frame is dark and empty.",
+                "seed": 91,
+                "width": 1024,
+                "height": 768,
+                "generated": "2026-12-20",
+                "references": [
+                  {
+                    "path": "assets/images/adventures/evening_lanterns.webp",
+                    "sha256": "9ed35a2be48008061ac412271163fb34ec4e371e522d57a24f891348733f9e14"
+                  },
+                  {
+                    "path": "high_duchess_82.jpg",
+                    "sha256": "7abcc3baac466ab8497641df1d4e88686c18251744e411416ea107aa28d02e3e",
+                    "entry": {
+                      "model": "flux-3-image-klein",
+                      "provider": "Black Forest Labs (direct API)",
+                      "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
+                      "signed_original": {
+                        "file": "e25db7a456c7e90d.jpg",
+                        "sha256": "e25db7a456c7e90d55aa9cbceb0111532bfce4fe5587d253a61d50b4306dd7db"
+                      },
+                      "prompt": "Keep this owl, its face, pose, branch and moon exactly as they are. Only remove the thin white outline around its whole body, like the edge of a sticker: the feathers now meet the deep blue night sky directly, with a soft cold blue moonlight on the side facing the moon. The lower third of the picture falls into darkness. Same flat comic ink style. No lettering.",
+                      "seed": 82,
+                      "width": 1024,
+                      "height": 1024,
+                      "generated": "2026-12-20",
+                      "references": [
+                        {
+                          "path": "owl3_52.jpg",
+                          "sha256": "cd604fbd4e04a0b8910e8621d0bcdea50f63aedf9310286f6dc9b0c810958fbe",
+                          "entry": {
+                            "model": "flux-3-image-klein",
+                            "provider": "Black Forest Labs (direct API)",
+                            "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
+                            "signed_original": {
+                              "file": "e7c125c34590865c.jpg",
+                              "sha256": "e7c125c34590865c67931d4ab3c68a6e8ae4c5b645e231df29db17178f1d21b6"
+                            },
+                            "prompt": "Redraw only the eyes of this owl. Both eyes are the same size, level with each other, perfectly round orange irises with a round black pupil in the centre, and both upper eyelids lowered to the same height across the top third of the eye, calm, haughty and unimpressed, looking down at the viewer. Clean, symmetrical, well drawn eyes. Keep everything else exactly as in the reference image: the same owl, pose, plumage, branch, moon, sky, camera and flat comic ink style. No lettering.",
+                            "seed": 52,
+                            "width": 1024,
+                            "height": 1024,
+                            "generated": "2026-12-20",
+                            "references": [
+                              {
+                                "path": "owl2_33.jpg",
+                                "sha256": "ed80593c53e6c0f3ece7ff2d3f1b558a09b20dfecce174b4cee3ddc759f16b7f",
+                                "entry": {
+                                  "model": "flux-3-image-klein",
+                                  "provider": "Black Forest Labs (direct API)",
+                                  "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
+                                  "signed_original": {
+                                    "file": "99a52ae59b901dfe.jpg",
+                                    "sha256": "99a52ae59b901dfec93469b12ec177c4e6837a2cba043357e0d951e0a7bbc0f0"
+                                  },
+                                  "prompt": "A gigantic tawny eagle owl, as big as a barn, perched on one thick bare branch at the very top of an ancient tree, seen from below. Wings folded, her whole body one huge smooth egg shape, warm russet and cream plumage in broad flat shapes, two crisp feathery ear tufts growing naturally from her brow. Head tilted to one side, one round orange eye wide open and the other half closed, looking down her beak at the viewer like an offended duchess who owns the place. Feathered bird feet with black talons curled over the branch. A small, simply drawn pale moon off to one side, deep blue night sky, dark treetops far below. Large flat areas of colour with very little hatching, simple bold shapes, one strong main colour, a silhouette that reads at thumbnail size. Head in the upper third of the frame, with clear sky above it. Rendered as a dark-fantasy Franco-Belgian graphic-novel illustration: confident black ink outlines and flat cel-shaded colour with hard-edged shadows and high-contrast volumetric light. The palette is anchored in deep obsidian blue (#0B0F19); the creature is lit from below and rimmed in its own energy colour so it separates cleanly from the dark. A square composition filling the frame edge to edge, the creature large in the middle and upper half, the lower third kept dark and quiet, the edges falling off into darkness. No human figures anywhere in frame, no lettering, no watermark.",
+                                  "seed": 33,
+                                  "width": 1024,
+                                  "height": 1024,
+                                  "generated": "2026-12-20"
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "reencoded": "cwebp -q 85, from above_the_branch_103.jpg"
+  },
   "assets/images/adventures/evening_lanterns.webp": {
     "model": "flux-3-image",
     "provider": "Black Forest Labs (direct API)",
@@ -311,6 +430,65 @@
     "height": 768,
     "generated": "2026-08-02",
     "reencoded": "cwebp -q 85, from monk_enlightenment.jpg"
+  },
+  "assets/images/adventures/more_stubborn.webp": {
+    "model": "flux-3-image-klein",
+    "provider": "Black Forest Labs (direct API)",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
+    "signed_original": {
+      "file": "e2f4faa079cb99e8.jpg",
+      "sha256": "e2f4faa079cb99e88675a2b41a4de082b9562ba8583098d6d7af13e32af70fe5"
+    },
+    "prompt": "A broad bearded man with red hair doing a push-up on a village dirt road at night, hands placed close together under his chest, body in one straight line from head to heels, seen from the side in the left two thirds. Facing him at the right edge, only the lowered forehead and two huge curled horns of riveted steel of a giant ram enter the picture, forehead against forehead, neither of them giving way. Clothes of a village adventurer: a sleeveless oatmeal linen tunic, a brown leather belt, dark grey-blue trousers, soft brown boots. Same flat inked comic style, night blue palette and warm lights as the reference image, but a different person and a different place. Correct anatomy, two arms, two legs, five fingers on each hand. No lettering. A full-bleed 4:3 landscape picture. The bottom fifth of the frame is dark and empty.",
+    "seed": 82,
+    "width": 1024,
+    "height": 768,
+    "generated": "2026-12-20",
+    "references": [
+      {
+        "path": "assets/images/adventures/last_nail.webp",
+        "sha256": "02a2def7f00e37d8b6ed653a619ad8e4e3601938d2d6cb36c0c5862f1dba05b2"
+      },
+      {
+        "path": "ramf_71.jpg",
+        "sha256": "66c0fc8533b90babff9236ec1328b6f0dc769152594a873d704a65b0a4e18fa5",
+        "entry": {
+          "model": "flux-3-image-klein",
+          "provider": "Black Forest Labs (direct API)",
+          "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
+          "signed_original": {
+            "file": "61dfcef1794ee454.jpg",
+            "sha256": "61dfcef1794ee4544772692156ee1ab81d983d06fde7da457d5b4a6264cd6abe"
+          },
+          "prompt": "Redraw only the feet of this ram: each foot is a natural cloven sheep hoof made of exactly two smooth dark toes, no claws. Keep everything else exactly as in the reference image: head, raised eyebrow, steel horns, wool, collar, village road at night. Same creature, camera and flat comic ink style as the reference image. No lettering, no blood.",
+          "seed": 71,
+          "width": 1024,
+          "height": 1024,
+          "generated": "2026-12-20",
+          "references": [
+            {
+              "path": "ram_63.jpg",
+              "sha256": "cb9600273ce87100455be37e2672402352561e81c3d47c0420e33b854cafeb66",
+              "entry": {
+                "model": "flux-3-image-klein",
+                "provider": "Black Forest Labs (direct API)",
+                "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
+                "signed_original": {
+                  "file": "97309469f0a545cb.jpg",
+                  "sha256": "97309469f0a545cbe06b632ea0946265ad5061bdb3408dc8f79cff5cb53227b8"
+                },
+                "prompt": "A gigantic mountain ram, as big as a barn, seen from low and three quarters, planted on four solid legs in the middle of a village road at blue dusk, leaning forward and pushing with all its weight, hooves digging two furrows into the earth. Two enormous curled horns of riveted polished steel, far bigger than its head, thick cream wool in broad simple curls, dark face, long stubborn muzzle, flared nostrils blowing steam, small amber eyes looking at the viewer with total obstinacy and a raised eyebrow. A heavy steel collar engraved with a simple crest around its neck. Proud, stubborn, slightly comical, an animal and not a humanoid. Large flat areas of colour with very little hatching, simple bold shapes, one strong main colour, a silhouette that reads at thumbnail size. Head in the upper third of the frame, with clear sky above it. Rendered as a dark-fantasy Franco-Belgian graphic-novel illustration: confident black ink outlines and flat cel-shaded colour with hard-edged shadows and high-contrast volumetric light. The palette is anchored in deep obsidian blue (#0B0F19); the creature is lit from below and rimmed in its own energy colour so it separates cleanly from the dark. A square composition filling the frame edge to edge, the creature large in the middle and upper half, the lower third kept dark and quiet, the edges falling off into darkness. No human figures anywhere in frame, no lettering, no watermark.",
+                "seed": 63,
+                "width": 1024,
+                "height": 1024,
+                "generated": "2026-12-20"
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "reencoded": "cwebp -q 85, from more_stubborn_82.jpg"
   },
   "assets/images/adventures/ranger_journey.webp": {
     "model": "flux-2-pro-preview",
@@ -1365,6 +1543,246 @@
     "generated": "2026-08-04",
     "reencoded": "cwebp -q 85, from forest_titan_wounded.jpg"
   },
+  "assets/images/bosses/high_duchess.webp": {
+    "model": "flux-3-image-klein",
+    "provider": "Black Forest Labs (direct API)",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
+    "signed_original": {
+      "file": "e25db7a456c7e90d.jpg",
+      "sha256": "e25db7a456c7e90d55aa9cbceb0111532bfce4fe5587d253a61d50b4306dd7db"
+    },
+    "prompt": "Keep this owl, its face, pose, branch and moon exactly as they are. Only remove the thin white outline around its whole body, like the edge of a sticker: the feathers now meet the deep blue night sky directly, with a soft cold blue moonlight on the side facing the moon. The lower third of the picture falls into darkness. Same flat comic ink style. No lettering.",
+    "seed": 82,
+    "width": 1024,
+    "height": 1024,
+    "generated": "2026-12-20",
+    "references": [
+      {
+        "path": "owl3_52.jpg",
+        "sha256": "cd604fbd4e04a0b8910e8621d0bcdea50f63aedf9310286f6dc9b0c810958fbe",
+        "entry": {
+          "model": "flux-3-image-klein",
+          "provider": "Black Forest Labs (direct API)",
+          "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
+          "signed_original": {
+            "file": "e7c125c34590865c.jpg",
+            "sha256": "e7c125c34590865c67931d4ab3c68a6e8ae4c5b645e231df29db17178f1d21b6"
+          },
+          "prompt": "Redraw only the eyes of this owl. Both eyes are the same size, level with each other, perfectly round orange irises with a round black pupil in the centre, and both upper eyelids lowered to the same height across the top third of the eye, calm, haughty and unimpressed, looking down at the viewer. Clean, symmetrical, well drawn eyes. Keep everything else exactly as in the reference image: the same owl, pose, plumage, branch, moon, sky, camera and flat comic ink style. No lettering.",
+          "seed": 52,
+          "width": 1024,
+          "height": 1024,
+          "generated": "2026-12-20",
+          "references": [
+            {
+              "path": "owl2_33.jpg",
+              "sha256": "ed80593c53e6c0f3ece7ff2d3f1b558a09b20dfecce174b4cee3ddc759f16b7f",
+              "entry": {
+                "model": "flux-3-image-klein",
+                "provider": "Black Forest Labs (direct API)",
+                "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
+                "signed_original": {
+                  "file": "99a52ae59b901dfe.jpg",
+                  "sha256": "99a52ae59b901dfec93469b12ec177c4e6837a2cba043357e0d951e0a7bbc0f0"
+                },
+                "prompt": "A gigantic tawny eagle owl, as big as a barn, perched on one thick bare branch at the very top of an ancient tree, seen from below. Wings folded, her whole body one huge smooth egg shape, warm russet and cream plumage in broad flat shapes, two crisp feathery ear tufts growing naturally from her brow. Head tilted to one side, one round orange eye wide open and the other half closed, looking down her beak at the viewer like an offended duchess who owns the place. Feathered bird feet with black talons curled over the branch. A small, simply drawn pale moon off to one side, deep blue night sky, dark treetops far below. Large flat areas of colour with very little hatching, simple bold shapes, one strong main colour, a silhouette that reads at thumbnail size. Head in the upper third of the frame, with clear sky above it. Rendered as a dark-fantasy Franco-Belgian graphic-novel illustration: confident black ink outlines and flat cel-shaded colour with hard-edged shadows and high-contrast volumetric light. The palette is anchored in deep obsidian blue (#0B0F19); the creature is lit from below and rimmed in its own energy colour so it separates cleanly from the dark. A square composition filling the frame edge to edge, the creature large in the middle and upper half, the lower third kept dark and quiet, the edges falling off into darkness. No human figures anywhere in frame, no lettering, no watermark.",
+                "seed": 33,
+                "width": 1024,
+                "height": 1024,
+                "generated": "2026-12-20"
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "reencoded": "cwebp -q 85, from high_duchess_82.jpg"
+  },
+  "assets/images/bosses/high_duchess_defeated.webp": {
+    "model": "flux-3-image-klein",
+    "provider": "Black Forest Labs (direct API)",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
+    "signed_original": {
+      "file": "3122aa47969e4d1b.jpg",
+      "sha256": "3122aa47969e4d1b398309dad73a1a7010c227eed4ab9fad311b0968faead74e"
+    },
+    "prompt": "Keep this picture exactly as it is. Only recolour the pale blue patches on the owl's side: they become cream and russet feathers like the rest of her plumage. Same flat comic ink style. No lettering.",
+    "seed": 91,
+    "width": 1024,
+    "height": 1024,
+    "generated": "2026-12-20",
+    "references": [
+      {
+        "path": "high_duchess_defeated_82.jpg",
+        "sha256": "2e67d9ec025635cbea37c83633d38d0c12262f1a5a85859c5560151d612cdf72",
+        "entry": {
+          "model": "flux-3-image-klein",
+          "provider": "Black Forest Labs (direct API)",
+          "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
+          "signed_original": {
+            "file": "410d1f196107a8cc.jpg",
+            "sha256": "410d1f196107a8cceb76d8c757edaa04e2f38ff61e575d068ccb2ab4ea8ef028"
+          },
+          "prompt": "Keep this owl, its face, pose, branch and moon exactly as they are. Only remove the thin white outline around its whole body, like the edge of a sticker: the feathers now meet the deep blue night sky directly, with a soft cold blue moonlight on the side facing the moon. The lower third of the picture falls into darkness. Same flat comic ink style. No lettering.",
+          "seed": 82,
+          "width": 1024,
+          "height": 1024,
+          "generated": "2026-12-20",
+          "references": [
+            {
+              "path": "owl2_defeated.jpg",
+              "sha256": "f42757a386e70b5cf0c1f592fe7a432004c7d914fd9e3658bd83f9d34a15bfc4",
+              "entry": {
+                "model": "flux-3-image-klein",
+                "provider": "Black Forest Labs (direct API)",
+                "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
+                "signed_original": {
+                  "file": "a3bd8e85af25357c.jpg",
+                  "sha256": "a3bd8e85af25357c4a36291a7db5aa8235f7063ef47c893ea7a51062efeda15d"
+                },
+                "prompt": "The same gigantic owl, beaten and sulking: she has turned her back to the viewer on the branch, a round ball of ruffled feathers, her head swivelled just enough to show one half closed offended orange eye, a few feathers floating down. Alive, quiet. Keep the exact same creature, design, colours, camera and flat comic ink style as the reference image. No lettering, no blood.",
+                "seed": 41,
+                "width": 1024,
+                "height": 1024,
+                "generated": "2026-12-20",
+                "references": [
+                  {
+                    "path": "owl2_33.jpg",
+                    "sha256": "ed80593c53e6c0f3ece7ff2d3f1b558a09b20dfecce174b4cee3ddc759f16b7f",
+                    "entry": {
+                      "model": "flux-3-image-klein",
+                      "provider": "Black Forest Labs (direct API)",
+                      "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
+                      "signed_original": {
+                        "file": "99a52ae59b901dfe.jpg",
+                        "sha256": "99a52ae59b901dfec93469b12ec177c4e6837a2cba043357e0d951e0a7bbc0f0"
+                      },
+                      "prompt": "A gigantic tawny eagle owl, as big as a barn, perched on one thick bare branch at the very top of an ancient tree, seen from below. Wings folded, her whole body one huge smooth egg shape, warm russet and cream plumage in broad flat shapes, two crisp feathery ear tufts growing naturally from her brow. Head tilted to one side, one round orange eye wide open and the other half closed, looking down her beak at the viewer like an offended duchess who owns the place. Feathered bird feet with black talons curled over the branch. A small, simply drawn pale moon off to one side, deep blue night sky, dark treetops far below. Large flat areas of colour with very little hatching, simple bold shapes, one strong main colour, a silhouette that reads at thumbnail size. Head in the upper third of the frame, with clear sky above it. Rendered as a dark-fantasy Franco-Belgian graphic-novel illustration: confident black ink outlines and flat cel-shaded colour with hard-edged shadows and high-contrast volumetric light. The palette is anchored in deep obsidian blue (#0B0F19); the creature is lit from below and rimmed in its own energy colour so it separates cleanly from the dark. A square composition filling the frame edge to edge, the creature large in the middle and upper half, the lower third kept dark and quiet, the edges falling off into darkness. No human figures anywhere in frame, no lettering, no watermark.",
+                      "seed": 33,
+                      "width": 1024,
+                      "height": 1024,
+                      "generated": "2026-12-20"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "reencoded": "cwebp -q 85, from high_duchess_defeated_91.jpg"
+  },
+  "assets/images/bosses/high_duchess_legendary.webp": {
+    "model": "flux-3-image-klein",
+    "provider": "Black Forest Labs (direct API)",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
+    "signed_original": {
+      "file": "4661e1c63fcb263d.jpg",
+      "sha256": "4661e1c63fcb263d48a8046e06b4710af505a1c75213173ebb8a343895850147"
+    },
+    "prompt": "The legendary form of this same owl, returned more majestic and magical: same pose, body and haughty half-lidded look, eyes glowing bright white-gold. A slim golden royal crown with five simple points, like a real duchess's coronet, floats just above her head between the ear tufts. Wide ribbons of golden light curl behind her shoulders, the edges of her feathers shine gold, golden sparks rise all around, the branch glows with gold veins, the moon is large and golden behind her. No leaves on the crown. Same creature, camera and flat comic ink style as the reference image. No lettering, no blood.",
+    "seed": 72,
+    "width": 1024,
+    "height": 1024,
+    "generated": "2026-12-20",
+    "references": [
+      {
+        "path": "owl3_52.jpg",
+        "sha256": "cd604fbd4e04a0b8910e8621d0bcdea50f63aedf9310286f6dc9b0c810958fbe",
+        "entry": {
+          "model": "flux-3-image-klein",
+          "provider": "Black Forest Labs (direct API)",
+          "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
+          "signed_original": {
+            "file": "e7c125c34590865c.jpg",
+            "sha256": "e7c125c34590865c67931d4ab3c68a6e8ae4c5b645e231df29db17178f1d21b6"
+          },
+          "prompt": "Redraw only the eyes of this owl. Both eyes are the same size, level with each other, perfectly round orange irises with a round black pupil in the centre, and both upper eyelids lowered to the same height across the top third of the eye, calm, haughty and unimpressed, looking down at the viewer. Clean, symmetrical, well drawn eyes. Keep everything else exactly as in the reference image: the same owl, pose, plumage, branch, moon, sky, camera and flat comic ink style. No lettering.",
+          "seed": 52,
+          "width": 1024,
+          "height": 1024,
+          "generated": "2026-12-20",
+          "references": [
+            {
+              "path": "owl2_33.jpg",
+              "sha256": "ed80593c53e6c0f3ece7ff2d3f1b558a09b20dfecce174b4cee3ddc759f16b7f",
+              "entry": {
+                "model": "flux-3-image-klein",
+                "provider": "Black Forest Labs (direct API)",
+                "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
+                "signed_original": {
+                  "file": "99a52ae59b901dfe.jpg",
+                  "sha256": "99a52ae59b901dfec93469b12ec177c4e6837a2cba043357e0d951e0a7bbc0f0"
+                },
+                "prompt": "A gigantic tawny eagle owl, as big as a barn, perched on one thick bare branch at the very top of an ancient tree, seen from below. Wings folded, her whole body one huge smooth egg shape, warm russet and cream plumage in broad flat shapes, two crisp feathery ear tufts growing naturally from her brow. Head tilted to one side, one round orange eye wide open and the other half closed, looking down her beak at the viewer like an offended duchess who owns the place. Feathered bird feet with black talons curled over the branch. A small, simply drawn pale moon off to one side, deep blue night sky, dark treetops far below. Large flat areas of colour with very little hatching, simple bold shapes, one strong main colour, a silhouette that reads at thumbnail size. Head in the upper third of the frame, with clear sky above it. Rendered as a dark-fantasy Franco-Belgian graphic-novel illustration: confident black ink outlines and flat cel-shaded colour with hard-edged shadows and high-contrast volumetric light. The palette is anchored in deep obsidian blue (#0B0F19); the creature is lit from below and rimmed in its own energy colour so it separates cleanly from the dark. A square composition filling the frame edge to edge, the creature large in the middle and upper half, the lower third kept dark and quiet, the edges falling off into darkness. No human figures anywhere in frame, no lettering, no watermark.",
+                "seed": 33,
+                "width": 1024,
+                "height": 1024,
+                "generated": "2026-12-20"
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "reencoded": "cwebp -q 85, from owll_72.jpg"
+  },
+  "assets/images/bosses/high_duchess_wounded.webp": {
+    "model": "flux-3-image-klein",
+    "provider": "Black Forest Labs (direct API)",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
+    "signed_original": {
+      "file": "c84bbba86f6c7a3a.jpg",
+      "sha256": "c84bbba86f6c7a3a92a4b49e9e9ee0fcc7d5458094e1a4b0221c931f02cde085"
+    },
+    "prompt": "Keep this owl, its face, pose, branch and moon exactly as they are. Only remove the thin white outline around its whole body, like the edge of a sticker: the feathers now meet the deep blue night sky directly, with a soft cold blue moonlight on the side facing the moon. The lower third of the picture falls into darkness. Same flat comic ink style. No lettering.",
+    "seed": 82,
+    "width": 1024,
+    "height": 1024,
+    "generated": "2026-12-20",
+    "references": [
+      {
+        "path": "owl2_wounded.jpg",
+        "sha256": "e9f44e90d3e45be43c015d4772fc005061567690613d9c4b747b66ac80eff00b",
+        "entry": {
+          "model": "flux-3-image-klein",
+          "provider": "Black Forest Labs (direct API)",
+          "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
+          "signed_original": {
+            "file": "170d48d10f314839.jpg",
+            "sha256": "170d48d10f3148395f9a81f91fa20410ae53e9d8d8ef98708ea21341b5cb75f0"
+          },
+          "prompt": "The same gigantic owl late in the fight: outraged, both eyes wide open, beak open, plumage ruffled and puffed up, both wings half spread to keep her balance, one foot slipping off the branch, several russet feathers drifting down. Keep the exact same creature, design, colours, camera and flat comic ink style as the reference image. No lettering, no blood.",
+          "seed": 41,
+          "width": 1024,
+          "height": 1024,
+          "generated": "2026-12-20",
+          "references": [
+            {
+              "path": "owl2_33.jpg",
+              "sha256": "ed80593c53e6c0f3ece7ff2d3f1b558a09b20dfecce174b4cee3ddc759f16b7f",
+              "entry": {
+                "model": "flux-3-image-klein",
+                "provider": "Black Forest Labs (direct API)",
+                "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
+                "signed_original": {
+                  "file": "99a52ae59b901dfe.jpg",
+                  "sha256": "99a52ae59b901dfec93469b12ec177c4e6837a2cba043357e0d951e0a7bbc0f0"
+                },
+                "prompt": "A gigantic tawny eagle owl, as big as a barn, perched on one thick bare branch at the very top of an ancient tree, seen from below. Wings folded, her whole body one huge smooth egg shape, warm russet and cream plumage in broad flat shapes, two crisp feathery ear tufts growing naturally from her brow. Head tilted to one side, one round orange eye wide open and the other half closed, looking down her beak at the viewer like an offended duchess who owns the place. Feathered bird feet with black talons curled over the branch. A small, simply drawn pale moon off to one side, deep blue night sky, dark treetops far below. Large flat areas of colour with very little hatching, simple bold shapes, one strong main colour, a silhouette that reads at thumbnail size. Head in the upper third of the frame, with clear sky above it. Rendered as a dark-fantasy Franco-Belgian graphic-novel illustration: confident black ink outlines and flat cel-shaded colour with hard-edged shadows and high-contrast volumetric light. The palette is anchored in deep obsidian blue (#0B0F19); the creature is lit from below and rimmed in its own energy colour so it separates cleanly from the dark. A square composition filling the frame edge to edge, the creature large in the middle and upper half, the lower third kept dark and quiet, the edges falling off into darkness. No human figures anywhere in frame, no lettering, no watermark.",
+                "seed": 33,
+                "width": 1024,
+                "height": 1024,
+                "generated": "2026-12-20"
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "reencoded": "cwebp -q 85, from high_duchess_wounded_82.jpg"
+  },
   "assets/images/bosses/iron_golem.webp": {
     "model": "flux-2-pro-preview",
     "provider": "Black Forest Labs (direct API)",
@@ -1453,6 +1871,306 @@
     "height": 1024,
     "generated": "2026-08-04",
     "reencoded": "cwebp -q 85, from shadow_serpent_wounded.jpg"
+  },
+  "assets/images/bosses/steel_ram.webp": {
+    "model": "flux-3-image-klein",
+    "provider": "Black Forest Labs (direct API)",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
+    "signed_original": {
+      "file": "722a1748112de292.jpg",
+      "sha256": "722a1748112de292eb11f3286ef607512f2cc4001a4c6c2beacde41e543c0996"
+    },
+    "prompt": "Keep this ram, its face, pose, horns and hooves exactly as they are. Replace the houses behind it with small medieval village cottages: crooked half-timbered walls, steep slate roofs, tiny leaded windows with one warm light, no balcony, no railing. The night is darker and bluer, the wool takes a cooler shadow on its lower half, and the edges of the picture fall into darkness. Same flat comic ink style. No lettering.",
+    "seed": 81,
+    "width": 1024,
+    "height": 1024,
+    "generated": "2026-12-20",
+    "references": [
+      {
+        "path": "ramf_71.jpg",
+        "sha256": "66c0fc8533b90babff9236ec1328b6f0dc769152594a873d704a65b0a4e18fa5",
+        "entry": {
+          "model": "flux-3-image-klein",
+          "provider": "Black Forest Labs (direct API)",
+          "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
+          "signed_original": {
+            "file": "61dfcef1794ee454.jpg",
+            "sha256": "61dfcef1794ee4544772692156ee1ab81d983d06fde7da457d5b4a6264cd6abe"
+          },
+          "prompt": "Redraw only the feet of this ram: each foot is a natural cloven sheep hoof made of exactly two smooth dark toes, no claws. Keep everything else exactly as in the reference image: head, raised eyebrow, steel horns, wool, collar, village road at night. Same creature, camera and flat comic ink style as the reference image. No lettering, no blood.",
+          "seed": 71,
+          "width": 1024,
+          "height": 1024,
+          "generated": "2026-12-20",
+          "references": [
+            {
+              "path": "ram_63.jpg",
+              "sha256": "cb9600273ce87100455be37e2672402352561e81c3d47c0420e33b854cafeb66",
+              "entry": {
+                "model": "flux-3-image-klein",
+                "provider": "Black Forest Labs (direct API)",
+                "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
+                "signed_original": {
+                  "file": "97309469f0a545cb.jpg",
+                  "sha256": "97309469f0a545cbe06b632ea0946265ad5061bdb3408dc8f79cff5cb53227b8"
+                },
+                "prompt": "A gigantic mountain ram, as big as a barn, seen from low and three quarters, planted on four solid legs in the middle of a village road at blue dusk, leaning forward and pushing with all its weight, hooves digging two furrows into the earth. Two enormous curled horns of riveted polished steel, far bigger than its head, thick cream wool in broad simple curls, dark face, long stubborn muzzle, flared nostrils blowing steam, small amber eyes looking at the viewer with total obstinacy and a raised eyebrow. A heavy steel collar engraved with a simple crest around its neck. Proud, stubborn, slightly comical, an animal and not a humanoid. Large flat areas of colour with very little hatching, simple bold shapes, one strong main colour, a silhouette that reads at thumbnail size. Head in the upper third of the frame, with clear sky above it. Rendered as a dark-fantasy Franco-Belgian graphic-novel illustration: confident black ink outlines and flat cel-shaded colour with hard-edged shadows and high-contrast volumetric light. The palette is anchored in deep obsidian blue (#0B0F19); the creature is lit from below and rimmed in its own energy colour so it separates cleanly from the dark. A square composition filling the frame edge to edge, the creature large in the middle and upper half, the lower third kept dark and quiet, the edges falling off into darkness. No human figures anywhere in frame, no lettering, no watermark.",
+                "seed": 63,
+                "width": 1024,
+                "height": 1024,
+                "generated": "2026-12-20"
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "reencoded": "cwebp -q 85, from steel_ram_81.jpg"
+  },
+  "assets/images/bosses/steel_ram_defeated.webp": {
+    "model": "flux-3-image-klein",
+    "provider": "Black Forest Labs (direct API)",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
+    "signed_original": {
+      "file": "231abbe9ca4bb581.jpg",
+      "sha256": "231abbe9ca4bb581270706cc6120b8ba20b0245ce78354406ed6ab5d79d9582d"
+    },
+    "prompt": "Redraw only the muzzle of this sitting ram: a normal sheep muzzle with a black nose and a small closed mouth whose corners turn down, sulking. Keep everything else exactly as it is: closed eyelids, head turned aside, horns, wool, pose, village, night. Same flat comic ink style. No lettering.",
+    "seed": 91,
+    "width": 1024,
+    "height": 1024,
+    "generated": "2026-12-20",
+    "references": [
+      {
+        "path": "steel_ram_defeated_82.jpg",
+        "sha256": "c739719cf69b904fd698ddf905e582622b50731c3b64b47e5e3d471ea392a0d7",
+        "entry": {
+          "model": "flux-3-image-klein",
+          "provider": "Black Forest Labs (direct API)",
+          "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
+          "signed_original": {
+            "file": "fbb553ba601b2058.jpg",
+            "sha256": "fbb553ba601b205815e65cabe128ae16c1017d11e9e60fac5f668351372607a7"
+          },
+          "prompt": "Keep this ram, its face, pose, horns and hooves exactly as they are. Replace the houses behind it with small medieval village cottages: crooked half-timbered walls, steep slate roofs, tiny leaded windows with one warm light, no balcony, no railing. The night is darker and bluer, the wool takes a cooler shadow on its lower half, and the edges of the picture fall into darkness. Same flat comic ink style. No lettering. Its lips are closed in a plain pout, with nothing in its mouth.",
+          "seed": 82,
+          "width": 1024,
+          "height": 1024,
+          "generated": "2026-12-20",
+          "references": [
+            {
+              "path": "ram_defeated.jpg",
+              "sha256": "a6615eb7a260eb2728882fcd5aace8d0c6c79dfc34a11bdfc4d5ab100fe5f479",
+              "entry": {
+                "model": "flux-3-image-klein",
+                "provider": "Black Forest Labs (direct API)",
+                "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
+                "signed_original": {
+                  "file": "8ed75be050c4f75e.jpg",
+                  "sha256": "8ed75be050c4f75eb735e576631ef1feb99436b802380c817cfe9be1db1b17d5"
+                },
+                "prompt": "The same ram, beaten and sulking: it sits heavily on its rump in the middle of the road, front legs stretched out, head turned aside, chin up, lips pursed, eyes half closed, refusing to look at the viewer, dust settling around it. Alive, comical, dignified. Same creature, camera and flat comic ink style as the reference image. No lettering, no blood.",
+                "seed": 73,
+                "width": 1024,
+                "height": 1024,
+                "generated": "2026-12-20",
+                "references": [
+                  {
+                    "path": "ramf_71.jpg",
+                    "sha256": "66c0fc8533b90babff9236ec1328b6f0dc769152594a873d704a65b0a4e18fa5",
+                    "entry": {
+                      "model": "flux-3-image-klein",
+                      "provider": "Black Forest Labs (direct API)",
+                      "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
+                      "signed_original": {
+                        "file": "61dfcef1794ee454.jpg",
+                        "sha256": "61dfcef1794ee4544772692156ee1ab81d983d06fde7da457d5b4a6264cd6abe"
+                      },
+                      "prompt": "Redraw only the feet of this ram: each foot is a natural cloven sheep hoof made of exactly two smooth dark toes, no claws. Keep everything else exactly as in the reference image: head, raised eyebrow, steel horns, wool, collar, village road at night. Same creature, camera and flat comic ink style as the reference image. No lettering, no blood.",
+                      "seed": 71,
+                      "width": 1024,
+                      "height": 1024,
+                      "generated": "2026-12-20",
+                      "references": [
+                        {
+                          "path": "ram_63.jpg",
+                          "sha256": "cb9600273ce87100455be37e2672402352561e81c3d47c0420e33b854cafeb66",
+                          "entry": {
+                            "model": "flux-3-image-klein",
+                            "provider": "Black Forest Labs (direct API)",
+                            "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
+                            "signed_original": {
+                              "file": "97309469f0a545cb.jpg",
+                              "sha256": "97309469f0a545cbe06b632ea0946265ad5061bdb3408dc8f79cff5cb53227b8"
+                            },
+                            "prompt": "A gigantic mountain ram, as big as a barn, seen from low and three quarters, planted on four solid legs in the middle of a village road at blue dusk, leaning forward and pushing with all its weight, hooves digging two furrows into the earth. Two enormous curled horns of riveted polished steel, far bigger than its head, thick cream wool in broad simple curls, dark face, long stubborn muzzle, flared nostrils blowing steam, small amber eyes looking at the viewer with total obstinacy and a raised eyebrow. A heavy steel collar engraved with a simple crest around its neck. Proud, stubborn, slightly comical, an animal and not a humanoid. Large flat areas of colour with very little hatching, simple bold shapes, one strong main colour, a silhouette that reads at thumbnail size. Head in the upper third of the frame, with clear sky above it. Rendered as a dark-fantasy Franco-Belgian graphic-novel illustration: confident black ink outlines and flat cel-shaded colour with hard-edged shadows and high-contrast volumetric light. The palette is anchored in deep obsidian blue (#0B0F19); the creature is lit from below and rimmed in its own energy colour so it separates cleanly from the dark. A square composition filling the frame edge to edge, the creature large in the middle and upper half, the lower third kept dark and quiet, the edges falling off into darkness. No human figures anywhere in frame, no lettering, no watermark.",
+                            "seed": 63,
+                            "width": 1024,
+                            "height": 1024,
+                            "generated": "2026-12-20"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "reencoded": "cwebp -q 85, from steel_ram_defeated_91.jpg"
+  },
+  "assets/images/bosses/steel_ram_legendary.webp": {
+    "model": "flux-3-image-klein",
+    "provider": "Black Forest Labs (direct API)",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
+    "signed_original": {
+      "file": "9c0b83937966e224.jpg",
+      "sha256": "9c0b83937966e224141643001f8a477235a623af0d6a70dbd39aedb733b2890f"
+    },
+    "prompt": "Keep this ram, its face, pose, horns and hooves exactly as they are. Replace the houses behind it with small medieval village cottages: crooked half-timbered walls, steep slate roofs, tiny leaded windows with one warm light, no balcony, no railing. The night is darker and bluer, the wool takes a cooler shadow on its lower half, and the edges of the picture fall into darkness. Same flat comic ink style. No lettering.",
+    "seed": 81,
+    "width": 1024,
+    "height": 1024,
+    "generated": "2026-12-20",
+    "references": [
+      {
+        "path": "ram_legend.jpg",
+        "sha256": "d932e25897e06fb5a7259f30aec1adade15e9b40686a69bb5659105e9661dc42",
+        "entry": {
+          "model": "flux-3-image-klein",
+          "provider": "Black Forest Labs (direct API)",
+          "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
+          "signed_original": {
+            "file": "a1b327be470283de.jpg",
+            "sha256": "a1b327be470283de5d0ea7a840e1448c360330125e6a768eb76bb6246723efc7"
+          },
+          "prompt": "The legendary form of this same ram, returned more majestic: same pose and stubborn look, horns now of burnished gold with light running along their rivets, eyes glowing white-gold, a slim golden crown floating above the wool between the horns, wool edged with golden light, golden sparks flying from its hooves. Same creature, camera and flat comic ink style as the reference image. No lettering, no blood.",
+          "seed": 73,
+          "width": 1024,
+          "height": 1024,
+          "generated": "2026-12-20",
+          "references": [
+            {
+              "path": "ramf_71.jpg",
+              "sha256": "66c0fc8533b90babff9236ec1328b6f0dc769152594a873d704a65b0a4e18fa5",
+              "entry": {
+                "model": "flux-3-image-klein",
+                "provider": "Black Forest Labs (direct API)",
+                "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
+                "signed_original": {
+                  "file": "61dfcef1794ee454.jpg",
+                  "sha256": "61dfcef1794ee4544772692156ee1ab81d983d06fde7da457d5b4a6264cd6abe"
+                },
+                "prompt": "Redraw only the feet of this ram: each foot is a natural cloven sheep hoof made of exactly two smooth dark toes, no claws. Keep everything else exactly as in the reference image: head, raised eyebrow, steel horns, wool, collar, village road at night. Same creature, camera and flat comic ink style as the reference image. No lettering, no blood.",
+                "seed": 71,
+                "width": 1024,
+                "height": 1024,
+                "generated": "2026-12-20",
+                "references": [
+                  {
+                    "path": "ram_63.jpg",
+                    "sha256": "cb9600273ce87100455be37e2672402352561e81c3d47c0420e33b854cafeb66",
+                    "entry": {
+                      "model": "flux-3-image-klein",
+                      "provider": "Black Forest Labs (direct API)",
+                      "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
+                      "signed_original": {
+                        "file": "97309469f0a545cb.jpg",
+                        "sha256": "97309469f0a545cbe06b632ea0946265ad5061bdb3408dc8f79cff5cb53227b8"
+                      },
+                      "prompt": "A gigantic mountain ram, as big as a barn, seen from low and three quarters, planted on four solid legs in the middle of a village road at blue dusk, leaning forward and pushing with all its weight, hooves digging two furrows into the earth. Two enormous curled horns of riveted polished steel, far bigger than its head, thick cream wool in broad simple curls, dark face, long stubborn muzzle, flared nostrils blowing steam, small amber eyes looking at the viewer with total obstinacy and a raised eyebrow. A heavy steel collar engraved with a simple crest around its neck. Proud, stubborn, slightly comical, an animal and not a humanoid. Large flat areas of colour with very little hatching, simple bold shapes, one strong main colour, a silhouette that reads at thumbnail size. Head in the upper third of the frame, with clear sky above it. Rendered as a dark-fantasy Franco-Belgian graphic-novel illustration: confident black ink outlines and flat cel-shaded colour with hard-edged shadows and high-contrast volumetric light. The palette is anchored in deep obsidian blue (#0B0F19); the creature is lit from below and rimmed in its own energy colour so it separates cleanly from the dark. A square composition filling the frame edge to edge, the creature large in the middle and upper half, the lower third kept dark and quiet, the edges falling off into darkness. No human figures anywhere in frame, no lettering, no watermark.",
+                      "seed": 63,
+                      "width": 1024,
+                      "height": 1024,
+                      "generated": "2026-12-20"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "reencoded": "cwebp -q 85, from steel_ram_legendary_81.jpg"
+  },
+  "assets/images/bosses/steel_ram_wounded.webp": {
+    "model": "flux-3-image-klein",
+    "provider": "Black Forest Labs (direct API)",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
+    "signed_original": {
+      "file": "6857a62c3cfa131f.jpg",
+      "sha256": "6857a62c3cfa131fc8b33439778b6d0cc9133a9b0f046b13a8b6a68a82447141"
+    },
+    "prompt": "Keep this ram, its face, pose, horns and hooves exactly as they are. Replace the houses behind it with small medieval village cottages: crooked half-timbered walls, steep slate roofs, tiny leaded windows with one warm light, no balcony, no railing. The night is darker and bluer, the wool takes a cooler shadow on its lower half, and the edges of the picture fall into darkness. Same flat comic ink style. No lettering.",
+    "seed": 81,
+    "width": 1024,
+    "height": 1024,
+    "generated": "2026-12-20",
+    "references": [
+      {
+        "path": "ram_wounded.jpg",
+        "sha256": "c123810087be47e7b3aaa3783ec6d298a8b808611aec2705fc1e7a5335ad97cf",
+        "entry": {
+          "model": "flux-3-image-klein",
+          "provider": "Black Forest Labs (direct API)",
+          "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
+          "signed_original": {
+            "file": "3840931aa5306990.jpg",
+            "sha256": "3840931aa530699040ba90f73855811338827c7dfe64eac13dde146914bdc2ea"
+          },
+          "prompt": "The same ram late in the fight: exhausted but still pushing, wool ruffled and standing on end, one steel horn cracked and bent with warm light showing in the crack, collar hanging sideways, eyes wide with disbelief, its hooves sliding backwards and leaving long furrows in front of them. Same creature, camera and flat comic ink style as the reference image. No lettering, no blood.",
+          "seed": 73,
+          "width": 1024,
+          "height": 1024,
+          "generated": "2026-12-20",
+          "references": [
+            {
+              "path": "ramf_71.jpg",
+              "sha256": "66c0fc8533b90babff9236ec1328b6f0dc769152594a873d704a65b0a4e18fa5",
+              "entry": {
+                "model": "flux-3-image-klein",
+                "provider": "Black Forest Labs (direct API)",
+                "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
+                "signed_original": {
+                  "file": "61dfcef1794ee454.jpg",
+                  "sha256": "61dfcef1794ee4544772692156ee1ab81d983d06fde7da457d5b4a6264cd6abe"
+                },
+                "prompt": "Redraw only the feet of this ram: each foot is a natural cloven sheep hoof made of exactly two smooth dark toes, no claws. Keep everything else exactly as in the reference image: head, raised eyebrow, steel horns, wool, collar, village road at night. Same creature, camera and flat comic ink style as the reference image. No lettering, no blood.",
+                "seed": 71,
+                "width": 1024,
+                "height": 1024,
+                "generated": "2026-12-20",
+                "references": [
+                  {
+                    "path": "ram_63.jpg",
+                    "sha256": "cb9600273ce87100455be37e2672402352561e81c3d47c0420e33b854cafeb66",
+                    "entry": {
+                      "model": "flux-3-image-klein",
+                      "provider": "Black Forest Labs (direct API)",
+                      "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
+                      "signed_original": {
+                        "file": "97309469f0a545cb.jpg",
+                        "sha256": "97309469f0a545cbe06b632ea0946265ad5061bdb3408dc8f79cff5cb53227b8"
+                      },
+                      "prompt": "A gigantic mountain ram, as big as a barn, seen from low and three quarters, planted on four solid legs in the middle of a village road at blue dusk, leaning forward and pushing with all its weight, hooves digging two furrows into the earth. Two enormous curled horns of riveted polished steel, far bigger than its head, thick cream wool in broad simple curls, dark face, long stubborn muzzle, flared nostrils blowing steam, small amber eyes looking at the viewer with total obstinacy and a raised eyebrow. A heavy steel collar engraved with a simple crest around its neck. Proud, stubborn, slightly comical, an animal and not a humanoid. Large flat areas of colour with very little hatching, simple bold shapes, one strong main colour, a silhouette that reads at thumbnail size. Head in the upper third of the frame, with clear sky above it. Rendered as a dark-fantasy Franco-Belgian graphic-novel illustration: confident black ink outlines and flat cel-shaded colour with hard-edged shadows and high-contrast volumetric light. The palette is anchored in deep obsidian blue (#0B0F19); the creature is lit from below and rimmed in its own energy colour so it separates cleanly from the dark. A square composition filling the frame edge to edge, the creature large in the middle and upper half, the lower third kept dark and quiet, the edges falling off into darkness. No human figures anywhere in frame, no lettering, no watermark.",
+                      "seed": 63,
+                      "width": 1024,
+                      "height": 1024,
+                      "generated": "2026-12-20"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "reencoded": "cwebp -q 85, from steel_ram_wounded_81.jpg"
   },
   "assets/images/bosses/stone_golem.webp": {
     "model": "flux-2-pro-preview",
@@ -3080,6 +3798,21 @@
     "generated": "2026-08-02",
     "reencoded": "cwebp -q 85, from cellar_hauler.jpg"
   },
+  "assets/images/quests/chimney_stack.webp": {
+    "model": "flux-3-image-klein",
+    "provider": "Black Forest Labs (direct API)",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
+    "signed_original": {
+      "file": "d7ddc05f5786eb03.jpg",
+      "sha256": "d7ddc05f5786eb0312da856a93edd53a2696f3b6af5a3b5c657dd2a77070ec4f"
+    },
+    "prompt": "A low-angle wide shot looking up at a huge old stone chimney rising above the slate roof of a village forge at night, iron rungs climbing its side, orange sparks and a thin smoke going up into a starry blue sky. The roof is deserted, no people. Rendered as a dark-fantasy Franco-Belgian graphic-novel illustration with thick, confident black ink outlines and flat cel-shaded color fills with hard-edged shadows. The palette is anchored in deep obsidian blue (#0B0F19) with electric-blue rim light and high-contrast volumetric lighting; the edges of the frame fall off into darkness like a soft vignette so the art blends into a dark app background. A full-bleed widescreen 4:3 landscape composition that fills the entire frame edge to edge, cinematic and immersive.",
+    "seed": 81,
+    "width": 1024,
+    "height": 768,
+    "generated": "2026-12-20",
+    "reencoded": "cwebp -q 85, from chimney_stack_81.jpg"
+  },
   "assets/images/quests/chop_wood.webp": {
     "model": "flux-2-pro-preview",
     "provider": "Black Forest Labs (direct API)",
@@ -3148,6 +3881,21 @@
     "generated": "2026-08-02",
     "reencoded": "cwebp -q 85, from dawn_ritual.jpg",
     "cropped": "black bars cut off: 795x596+114+86, back to 1024x768"
+  },
+  "assets/images/quests/deep_well.webp": {
+    "model": "flux-3-image-klein",
+    "provider": "Black Forest Labs (direct API)",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
+    "signed_original": {
+      "file": "3a118915ba7deead.jpg",
+      "sha256": "3a118915ba7deeadce2d08bcd544c1cca006295d1cf92cb5d4676dca67177dd4"
+    },
+    "prompt": "A wide shot of an old round stone well in a small medieval village square at night, seen from the side at standing height: a low circular wall of mossy stones, two wooden posts holding a small shingled roof and a wooden winch with a thick rope wound around it, a full wooden bucket hanging from the rope above the opening, four more full buckets lined up on the wet cobbles. A lantern on one post gives warm light, dark stone cottages behind, a blue night sky with a moon. The square is deserted, no people, no animals. Rendered as a dark-fantasy Franco-Belgian graphic-novel illustration with thick, confident black ink outlines and flat cel-shaded color fills with hard-edged shadows. The palette is anchored in deep obsidian blue (#0B0F19) with electric-blue rim light and high-contrast volumetric lighting; the edges of the frame fall off into darkness like a soft vignette so the art blends into a dark app background. A full-bleed widescreen 4:3 landscape composition that fills the entire frame edge to edge, cinematic and immersive.",
+    "seed": 111,
+    "width": 1024,
+    "height": 768,
+    "generated": "2026-12-20",
+    "reencoded": "cwebp -q 85, from deep_well_111.jpg"
   },
   "assets/images/quests/druid_path.webp": {
     "model": "flux-2-pro-preview",
@@ -3314,6 +4062,21 @@
     "generated": "2026-12-19",
     "reencoded": "cwebp -q 85, from high_lantern.jpg"
   },
+  "assets/images/quests/iron_gate.webp": {
+    "model": "flux-3-image-klein",
+    "provider": "Black Forest Labs (direct API)",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
+    "signed_original": {
+      "file": "9a432b3abd368821.jpg",
+      "sha256": "9a432b3abd36882183c66dddcf4e4074577cdd99cc78cec45791f56fd796aba5"
+    },
+    "prompt": "A wide shot of a tall wrought iron gate closing a village road at night between two stone pillars, its thick bars bent inwards in the middle as if something huge had pushed them, two deep furrows in the mud in front of it, one lantern on a pillar giving warm light. The road is deserted, no people, no animals. Rendered as a dark-fantasy Franco-Belgian graphic-novel illustration with thick, confident black ink outlines and flat cel-shaded color fills with hard-edged shadows. The palette is anchored in deep obsidian blue (#0B0F19) with electric-blue rim light and high-contrast volumetric lighting; the edges of the frame fall off into darkness like a soft vignette so the art blends into a dark app background. A full-bleed widescreen 4:3 landscape composition that fills the entire frame edge to edge, cinematic and immersive.",
+    "seed": 81,
+    "width": 1024,
+    "height": 768,
+    "generated": "2026-12-20",
+    "reencoded": "cwebp -q 85, from iron_gate_81.jpg"
+  },
   "assets/images/quests/iron_gauntlet_challenge.webp": {
     "model": "flux-2-pro-preview",
     "provider": "Black Forest Labs (direct API)",
@@ -3404,6 +4167,21 @@
     "height": 768,
     "generated": "2026-08-02",
     "reencoded": "cwebp -q 85, from raise_the_shelter.jpg"
+  },
+  "assets/images/quests/roof_frame.webp": {
+    "model": "flux-3-image-klein",
+    "provider": "Black Forest Labs (direct API)",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
+    "signed_original": {
+      "file": "77271e7e5cd03057.jpg",
+      "sha256": "77271e7e5cd03057b0a3c3e480bd97d28258a468186dc52ffd33aa4a4854f3d6"
+    },
+    "prompt": "A low-angle wide shot inside the bare timber frame of a large roof under construction at night: rafters, posts and one thick level crossbeam cross the whole picture, a hanging lantern gives warm light, a coil of rope and a wooden mallet rest on a beam, stars show between the rafters. The worksite is deserted, no people. Rendered as a dark-fantasy Franco-Belgian graphic-novel illustration with thick, confident black ink outlines and flat cel-shaded color fills with hard-edged shadows. The palette is anchored in deep obsidian blue (#0B0F19) with electric-blue rim light and high-contrast volumetric lighting; the edges of the frame fall off into darkness like a soft vignette so the art blends into a dark app background. A full-bleed widescreen 4:3 landscape composition that fills the entire frame edge to edge, cinematic and immersive.",
+    "seed": 81,
+    "width": 1024,
+    "height": 768,
+    "generated": "2026-12-20",
+    "reencoded": "cwebp -q 85, from roof_frame_81.jpg"
   },
   "assets/images/quests/serpents_coil.webp": {
     "model": "flux-2-pro-preview",
@@ -3542,6 +4320,36 @@
     "height": 768,
     "generated": "2026-08-02",
     "reencoded": "cwebp -q 85, from tower_climb.jpg"
+  },
+  "assets/images/quests/treetop.webp": {
+    "model": "flux-3-image-klein",
+    "provider": "Black Forest Labs (direct API)",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
+    "signed_original": {
+      "file": "1bb14da865302718.jpg",
+      "sha256": "1bb14da865302718d6d00df8cf966b9c8151165e72e9c1dfbcbda5ac7416d47a"
+    },
+    "prompt": "A wide shot from the very top of an ancient giant tree at dawn: the last thick bare branches cross the frame like bars, a few leaves hold on, and the tiny roofs of a village lie far below in the mist under a pale pink horizon. One long russet owl feather is caught in the bark. The treetop is deserted, no people, no animals. Rendered as a dark-fantasy Franco-Belgian graphic-novel illustration with thick, confident black ink outlines and flat cel-shaded color fills with hard-edged shadows. The palette is anchored in deep obsidian blue (#0B0F19) with electric-blue rim light and high-contrast volumetric lighting; the edges of the frame fall off into darkness like a soft vignette so the art blends into a dark app background. A full-bleed widescreen 4:3 landscape composition that fills the entire frame edge to edge, cinematic and immersive.",
+    "seed": 81,
+    "width": 1024,
+    "height": 768,
+    "generated": "2026-12-20",
+    "reencoded": "cwebp -q 85, from treetop_81.jpg"
+  },
+  "assets/images/quests/trip_hammer.webp": {
+    "model": "flux-3-image-klein",
+    "provider": "Black Forest Labs (direct API)",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
+    "signed_original": {
+      "file": "b78c79f47811afed.jpg",
+      "sha256": "b78c79f47811afed9494ece05afd0f5e3c057191b3676f91cdfa25d3c52fa31c"
+    },
+    "prompt": "A wide shot inside a stone watermill forge at night of one enormous trip hammer: a long oak beam with a massive iron head raised above a glowing bar on an anvil block, a big wooden water wheel behind it, bright sparks in the air. The forge is deserted, no people. Rendered as a dark-fantasy Franco-Belgian graphic-novel illustration with thick, confident black ink outlines and flat cel-shaded color fills with hard-edged shadows. The palette is anchored in deep obsidian blue (#0B0F19) with electric-blue rim light and high-contrast volumetric lighting; the edges of the frame fall off into darkness like a soft vignette so the art blends into a dark app background. A full-bleed widescreen 4:3 landscape composition that fills the entire frame edge to edge, cinematic and immersive.",
+    "seed": 81,
+    "width": 1024,
+    "height": 768,
+    "generated": "2026-12-20",
+    "reencoded": "cwebp -q 85, from trip_hammer_81.jpg"
   },
   "assets/images/quests/wardens_round.webp": {
     "model": "flux-2-pro-preview",

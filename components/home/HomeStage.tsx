@@ -63,11 +63,14 @@ function fallbackSubtitle(done: boolean, t: ReturnType<typeof useTranslation>["t
 /** The stage's one action: the filled button, or a text link once the day is done. */
 function StageAction({
   done,
+  quiet,
   starts,
   label,
   onPress,
 }: {
   done: boolean;
+  /** Today's session is behind the hero: the button stays, without asking. */
+  quiet: boolean;
   /** The button starts a session at once, like the tiles below that wear the same triangle. */
   starts: boolean;
   label: string;
@@ -96,6 +99,7 @@ function StageAction({
       fullWidth={false}
       flex={1}
       height={56}
+      variant={quiet ? "outline" : "primary"}
       icon={starts ? <Play size={16} color="onPrimary" /> : undefined}
       onPress={onPress}
     >
@@ -241,6 +245,7 @@ export function HomeStage({ oathStrip }: { oathStrip: boolean | null }) {
         <XStack px="4" pt="4" gap="2-5" items="center">
           <StageAction
             done={done}
+            quiet={effectiveConfig.rest !== undefined}
             starts={startQuestId !== null}
             label={label}
             onPress={handlePress}
@@ -271,7 +276,7 @@ export function HomeStage({ oathStrip }: { oathStrip: boolean | null }) {
         </XStack>
 
         {/* Advice, never a gate: the button above still offers a session */}
-        <RestNote />
+        <RestNote today={effectiveConfig.rest} />
 
         <YStack mt="3">
           <StageOath oathStrip={oathStrip} />
@@ -309,6 +314,8 @@ export function HomeStage({ oathStrip }: { oathStrip: boolean | null }) {
               fontWeight="700"
               letterSpacing={1.2}
               color="text"
+              numberOfLines={1}
+              shrink={1}
             >
               {scene.kicker.toUpperCase()}
             </AppText>

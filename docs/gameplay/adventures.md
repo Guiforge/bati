@@ -39,7 +39,7 @@ Everything is free: no quota, no Bati+ lock, no offer (`db/heroAdventures.ts` is
   cannot be deleted; the quest editor says which adventure.
 - **Home.** The oath comes before a hero adventure under way; a game adventure under way keeps its
   place before the oath, even when a newer run of the hero's own is active.
-- **The gallery.** Every adventure with a run under way shows its own step track and "Step x/y", not
+- **The gallery.** Every adventure with a run under way shows its own step track and "Session x of y", not
   only the newest run: a game adventure and one of the hero's own can both be going.
 - **The zone.** A hero quest used as a step that would work the zone being spared wears a line on the
   detail screen. The game's quests substitute their slots and are never flagged.
@@ -137,6 +137,8 @@ about four weeks at three a week. There are three: **The Highest Branch** (pull-
   to "the hardest movement first" (`content-invariants`).
 - **A first Dead Hang is 20 s** at `medium`, not the 30 s of the other holds served in a rep slot
   (`retargetForMovement`, `db/targets.ts`): it carries the whole body.
+- **It ends with a word**: the outro of its last step, in every language (`0096`). The victory screen
+  shows it full screen, under the last quest's name, before the gains.
 
 `__tests__/programmes.test.ts` plays the twelve sessions for three heroes at three levels.
 

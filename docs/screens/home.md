@@ -50,8 +50,10 @@ column only scrolls when a notice pushes it.
 
 One scene, and the button does what it says.
 
-- **Adventure running** → the adventure's cover, step progress, "Continue Adventure" → the
-  adventure map. Its step screen has a narrative to tell before the session, so this only navigates.
+- **Adventure running** → the adventure's cover, its goal as the title and its name in the kicker (a
+  hero's own adventure has no goal: its title leads), "Session 5 of 12", "Continue Adventure" → the
+  adventure map. With one of its sessions done today the button is an outline, and one line says the
+  next one waits for tomorrow, in the place of the rest note. Its step screen has a narrative to tell before the session, so this only navigates.
 - **A quest is offered** (oath rule, then weak-area rule, then the day-one on-ramp) → **that
   quest's** cover, title and `4 exercises · Strength · ≈ 20 min`, the reason in grey beside a
   target. **Start** starts the session (`useStartQuest`): one tap from Home to training. The

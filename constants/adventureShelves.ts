@@ -29,13 +29,15 @@ export const ADVENTURE_GOALS = {
   "The Evening Lanterns": { goal: "mobility", filter: "mobility" },
   "The Squire's Path": { goal: "start", filter: "full_body" },
   "The Lumber Route": { goal: "full_body", filter: "full_body" },
-  "The Monk's Enlightenment": { goal: "calm", filter: "mobility" },
+  "The Monk's Enlightenment": { goal: "calm", filter: "strength" },
   "The Scout's Trial": { goal: "breath", filter: "cardio" },
   "The Golem": { goal: "quick_test", filter: "full_body" },
-  "The Ranger's Journey": { goal: "endurance", filter: "cardio" },
+  "The Ranger's Journey": { goal: "endurance", filter: "full_body" },
   "The Guardian's Oath": { goal: "core_back", filter: "strength" },
   "The Iron Lord's Conquest": { goal: "hard_strength", filter: "strength" },
 } as const satisfies Record<string, { goal: string; filter: GoalFilter }>;
+
+export type AdventureGoal = (typeof ADVENTURE_GOALS)[keyof typeof ADVENTURE_GOALS]["goal"];
 
 /** Null for an adventure the hero wrote: it has no goal the app could name. */
 export function goalOf(adventure: { author: string | null; enTitle: string }) {

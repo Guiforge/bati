@@ -496,7 +496,7 @@ function GoalFilters({
   const { t } = useTranslation();
   return (
     // Wrapped, not scrolled: the last goal sat off the screen, where nobody looks for it.
-    <XStack flexWrap="wrap" gap="2" px="5" py="1">
+    <XStack flexWrap="wrap" gap="2" px="5" pt="1" pb="4">
       {([null, ...GOAL_FILTERS] as const).map((goal) => (
         <Chip
           key={goal ?? "all"}
@@ -713,7 +713,7 @@ export default function AdventuresGallery() {
     const short = left.filter((a) => !(a.enTitle in PROGRAMMES));
     const past = waiting.filter(isPast);
     const programmes = left.filter((a) => a.enTitle in PROGRAMMES);
-    if (programmes.length > 0 || goalFilter === null) {
+    if (programmes.length > 0) {
       rows.push({
         header: "programmes",
         title: t("adventures.programmes_section"),

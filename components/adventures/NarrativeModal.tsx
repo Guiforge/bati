@@ -90,7 +90,7 @@ export function NarrativeModal({
             </ScrollView>
 
             <AppButton testID="narrative-confirm" onPress={onClose}>
-              {type === "intro" ? t("common.begin_adventure") : t("common.continue")}
+              {type === "intro" ? t("quests.start_session") : t("common.continue")}
             </AppButton>
 
             {type === "intro" && onDismiss ? (

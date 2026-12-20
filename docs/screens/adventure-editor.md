@@ -40,6 +40,9 @@ Write an adventure out of quests the hero already has or has written. One scroll
   The draft carries only `end.heroBoss` (the boss's uuid), no voice.
 - **Import**: not here any more. The **[Forge](forge.md)** has the one door, to the same preview a
   file tapped in a chat opens (`/quest-import`), which reads the kind from the file.
+- **No goal to pick**: the title plays that part on every screen, and the session's rank, what it
+  trains and "done for today" are computed. The last step's **On the way back** is the adventure's end
+  word. Nothing new travels in the file.
 - **Summary**: steps, weeks, the boss (the hero's name for it once there is one), what it trains.
 - **Balance sentences**, under the summary, at most two, derived from the steps and never typed. A push
   streak: 3 or more steps in a row that push (a push pattern slot) and do not pull. Else a pull deficit:

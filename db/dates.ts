@@ -15,3 +15,13 @@ import { format } from "date-fns";
 export function dayKey(date: Date): string {
   return format(date, "yyyy-MM-dd");
 }
+
+/**
+ * A session of this playthrough was finished today, by the hero's own day: the next one can wait for
+ * tomorrow. Not `hasSessionToday`, which a walk answers too. `completedAt` is when it was saved, so
+ * one that ends after midnight counts for the new day.
+ */
+export function stepDoneToday(steps: readonly { completedAt: Date | null }[]): boolean {
+  const today = dayKey(new Date());
+  return steps.some((s) => s.completedAt && dayKey(s.completedAt) === today);
+}

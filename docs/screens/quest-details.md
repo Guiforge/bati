@@ -20,6 +20,9 @@ Quest Details helps you **understand the workout before you start**.
 - **Workout contents**: what exercises are included and how the session is structured.
 - **Difficulty choice**: pick how challenging you want the targets to be today.
 - **Start the quest**: begin the active workout session.
+- **Opened as a session of an adventure** (`runStepId`): the header reads "Session 5 of 12" instead of
+  "Quest", the adventure's goal (or the title of a hero's own) stands under it, and the button says
+  "Start the session". With one done today it turns to an outline under "Done for today" (`getRunStepPlace`).
 
 ## Visual rules
 

@@ -209,7 +209,7 @@ describe("a new adventure", () => {
     await pick(editor, 1);
     await fireEvent.press(editor.getByTestId("adventure-save"));
     expect(editor.getByTestId("adventure-steps-error")).toHaveTextContent(
-      "It needs at least two steps.",
+      "It needs at least two sessions.",
     );
     expect(hero().createHeroAdventure).not.toHaveBeenCalled();
   });

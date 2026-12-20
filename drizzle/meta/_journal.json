@@ -673,6 +673,13 @@
       "when": 1797811200000,
       "tag": "0095_hands_on_a_wall",
       "breakpoints": true
+    },
+    {
+      "idx": 96,
+      "version": "6",
+      "when": 1797897600000,
+      "tag": "0096_the_last_word",
+      "breakpoints": true
     }
   ]
 }

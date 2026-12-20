@@ -99,8 +99,12 @@ jest.mock("@/db", () => ({
 
 // The screen reads the hero's ladder and records once for every step, so the head card prices a
 // step the way the quest screen behind the CTA will. Neither is what these tests are about.
+// The real trainingFocus lives in a module that opens the database at import.
+jest.mock("@/db/client", () => ({ db: {}, schema: jest.requireActual("@/db/schema") }));
+
 jest.mock("@/db/quests", () => ({
   QUEST_AS_WRITTEN: { served: new Map(), history: new Map() },
+  trainingFocus: jest.requireActual("@/db/quests").trainingFocus,
   loadSlotJournal: jest.fn().mockResolvedValue({ served: new Map(), history: new Map() }),
 }));
 

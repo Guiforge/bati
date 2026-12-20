@@ -223,7 +223,7 @@ describe.each([
       expect(last()?.growth?.request).toEqual({ ...EVOLVE, via: "map" });
     });
 
-    test("the session panel opens on the ready building after 10 s, once per key", async () => {
+    test("the session panel opens on the ready building 3 s after the map is revealed, once per key", async () => {
       mockReduced = false;
       // The key is spent once per process: a fourth part, which parseGrown ignores, keeps it fresh for each hour.
       mockParams = { grown: `forge:2:3:${label}` };
@@ -232,6 +232,7 @@ describe.each([
         doNotFake: ["nextTick", "queueMicrotask", "setImmediate"],
       });
       const scene = await renderVillage();
+      await act(async () => last()?.onReady?.());
       await act(() => jest.advanceTimersByTime(SESSION_PANEL_MS - 1));
       expect(scene.queryByTestId("iso-bulle-nom")).toBeNull();
       await act(() => jest.advanceTimersByTime(1));
@@ -255,6 +256,7 @@ describe.each([
         doNotFake: ["nextTick", "queueMicrotask", "setImmediate"],
       });
       const scene = await renderVillage();
+      await act(async () => last()?.onReady?.());
       await fireEvent.press(await scene.findByTestId("village-drawer-open"));
       await act(() => jest.advanceTimersByTime(SESSION_PANEL_MS));
       expect(scene.queryByTestId("iso-bulle-nom", { includeHiddenElements: true })).toBeNull();
@@ -338,7 +340,7 @@ describe.each([
     const open = (scene: Awaited<ReturnType<typeof renderVillage>>) =>
       scene.queryByTestId("iso-bulle-nom");
 
-    test.failing("it stays shut until the map says it is revealed, then opens 3 s later", async () => {
+    test("it stays shut until the map says it is revealed, then opens 3 s later", async () => {
       arm(`forge:2:3:${label}-ready`);
       seen("village-level:4");
       const scene = await renderVillage();
@@ -353,7 +355,7 @@ describe.each([
       );
     });
 
-    test.failing("it stays shut until the ritual's read is done, then opens 3 s later", async () => {
+    test("it stays shut until the ritual's read is done, then opens 3 s later", async () => {
       arm(`forge:2:3:${label}-read`);
       mockRituel = true;
       let done: (ids: string[]) => void = () => {};
@@ -374,7 +376,7 @@ describe.each([
       expect(await scene.findByTestId("iso-bulle-nom")).toBeTruthy();
     });
 
-    test.failing("a level change due holds it; once the ritual is over it still opens, 3 s later", async () => {
+    test("a level change due holds it; once the ritual is over it still opens, 3 s later", async () => {
       arm(`forge:2:3:${label}-level`);
       seen("village-level:3");
       const scene = await renderVillage();
@@ -582,7 +584,7 @@ describe("the session panel's timer", () => {
 
 describe("the bubble's rules", () => {
   // PR1 item 6: the brief fixes the delay at 3 s (it was 10 s)
-  test.failing("the session panel waits 3 s after it is armed", () => {
+  test("the session panel waits 3 s after it is armed", () => {
     expect(SESSION_PANEL_MS).toBe(3000);
   });
 

@@ -306,8 +306,9 @@ export function VillageMap({
   free,
   onWalk,
   waiting,
+  onReady,
 }: {
-  /** Stub (PR1 item 6): fired once, when the map is revealed. */
+  /** Fired once per mount, when the map is revealed: the end-of-session panel waits for it. */
   onReady?: () => void;
   /** Shown centred over the clear floor while the opening waits past 1 s, unmounted once the map reveals (the tab's flame). */
   waiting?: ReactNode;
@@ -601,12 +602,18 @@ export function VillageMap({
   }, [reduced, quick]);
   // Once per mount: a later scene, level or quality never hides the map again.
   const revealed = useRef(false);
+  // The deadline's timer outlives the render that armed it: it calls the latest onReady.
+  const readyCb = useRef(onReady);
+  useEffect(() => {
+    readyCb.current = onReady;
+  });
   // The host's `waiting` node: mounted only between SLOW_MS and the reveal, so the steady view count holds nothing of it.
   const [slow, setSlow] = useState(false);
   const show = () => {
     if (revealed.current) return;
     revealed.current = true;
     setSlow(false);
+    readyCb.current?.();
     fade.set(
       withTiming(1, { duration: quick.get() ? 0 : FADE_MS, easing: Easing.out(Easing.quad) }),
     );

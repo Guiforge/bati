@@ -26,6 +26,8 @@ export function useChangeRitual(a: {
 }) {
   // undefined: not read yet
   const [seen, setSeen] = useState<number | null | undefined>(undefined);
+  // The read has answered, or failed: a failed read is reported and counts as done, else the session panel waits for good.
+  const [answered, setAnswered] = useState(false);
   const known = a.level !== null;
   useEffect(() => {
     if (!a.on || !a.focused || !known) return;
@@ -33,9 +35,14 @@ export function useChangeRitual(a: {
     preferences
       .getBigFeastsShown()
       .then((ids) => {
-        if (live) setSeen(seenLevel(ids));
+        if (!live) return;
+        setSeen(seenLevel(ids));
+        setAnswered(true);
       })
-      .catch((error) => reportError("village.ritualSeen", error));
+      .catch((error) => {
+        reportError("village.ritualSeen", error);
+        if (live) setAnswered(true);
+      });
     return () => {
       live = false;
     };
@@ -61,6 +68,6 @@ export function useChangeRitual(a: {
       .finally(() => setSeen(to));
   };
 
-  // Stub (PR1 item 6): true once the seen-levels read is done.
-  return { levelChange, onLevelSeen, read: true };
+  // `read`: nothing more will come from the seen-levels read (off, answered or failed): the panel may stop waiting on it.
+  return { levelChange, onLevelSeen, read: !a.on || answered };
 }

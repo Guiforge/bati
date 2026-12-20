@@ -13,6 +13,7 @@ import { seenLevel, useChangeRitual } from "@/components/village/useChangeRitual
 import { preferences } from "@/db/preferences";
 import { FADE_MS, RANK } from "@/src/engine/behaviour/ritual";
 import type { BuildingId, Entity } from "@/src/engine/scene/types";
+import { reportError } from "@/src/reportError";
 import { playHit } from "@/src/sounds";
 import type { VillageEvent } from "@/src/village/events";
 import type { GrowthContext } from "@/src/village/growth";
@@ -332,7 +333,7 @@ describe("the Village tab's door", () => {
   });
 
   // PR1 item 6: the session panel's `armed` waits for this read, or it would open before a level change is known
-  test.failing("`read` is false until the seen-levels read has answered, then true with the change in the same render", async () => {
+  test("`read` is false until the seen-levels read has answered, then true with the change in the same render", async () => {
     let answer: (ids: string[]) => void = () => {};
     get.mockReturnValue(
       new Promise<string[]>((resolve) => {
@@ -346,6 +347,16 @@ describe("the Village tab's door", () => {
     await act(async () => answer(["village-level:5"]));
     expect(h.result.current.read).toBe(true);
     expect(h.result.current.levelChange).toEqual({ from: 5, to: 6 });
+  });
+
+  test("a failed read is reported and counts as done: the panel must not wait for good", async () => {
+    const boom = new Error("preferences gone");
+    get.mockRejectedValue(boom);
+    mark.mockResolvedValue(undefined);
+    const h = await renderHook(() => useChangeRitual(args()));
+    await waitFor(() => expect(h.result.current.read).toBe(true));
+    expect(reportError).toHaveBeenCalledWith("village.ritualSeen", boom);
+    expect(h.result.current.levelChange).toBeNull();
   });
 
   test("off, there is nothing to read and `read` is true (guard: the panel must not wait on a ritual that is off)", async () => {

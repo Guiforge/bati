@@ -57,6 +57,17 @@ afterEach(() => {
 });
 
 describe("VillageMap opening reveal", () => {
+  test("onReady fires once, when the map is revealed, and never again", async () => {
+    const onReady = jest.fn();
+    await render(<VillageMap input={input()} onReady={onReady} />);
+    await advance(WAIT_MS - 1);
+    expect(onReady).not.toHaveBeenCalled();
+    await advance(1);
+    expect(onReady).toHaveBeenCalledTimes(1);
+    await advance(20000);
+    expect(onReady).toHaveBeenCalledTimes(1);
+  });
+
   test("the ground laid alone keeps the map clear; the gate's hosts loading fade it in over 220 ms", async () => {
     await render(map());
     const tiles = hosts().filter(isTile);

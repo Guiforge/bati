@@ -389,6 +389,8 @@ export function VillageScene({ iso = INTEGRATION }: { iso?: boolean } = {}) {
   // The claim the map was asked to play, until it reports it through onClaim: one at a time.
   const [request, setRequest] = useState<ClaimRequest | undefined>(undefined);
   const [inFlight, setInFlight] = useState(false);
+  // The map has revealed (onReady, once per mount): the end-of-session panel opens on a map the hero sees.
+  const [mapReady, setMapReady] = useState(false);
   const forceDev = useAmbianceDev((s) => s.force);
   // The sheet (portal, overlay, frame) is dead weight behind the scene until the first tap,
   // and has to outlive the selection afterwards or it would vanish instead of sliding shut.
@@ -765,7 +767,15 @@ export function VillageScene({ iso = INTEGRATION }: { iso?: boolean } = {}) {
   // player's tap on Evolve remains the only thing that upgrades.
   useSessionPanel({
     // The write of this session's stages is done: only then is "ready" true (see the autoFor effect).
-    armed: iso && growth.length > 0 && !!scene && amorceePour === (grown ?? ""),
+    // ...and the map is revealed, the ritual's read is done and no level change is due (its ritual comes first; the 3 s start over).
+    armed:
+      iso &&
+      growth.length > 0 &&
+      !!scene &&
+      amorceePour === (grown ?? "") &&
+      mapReady &&
+      ritual.read &&
+      !ritual.levelChange,
     sessionKey: grown,
     reducedMotion,
     ready: upgradable,
@@ -1036,6 +1046,7 @@ export function VillageScene({ iso = INTEGRATION }: { iso?: boolean } = {}) {
             // the two scrims of heroLayers: the status bar's, and the title block's at the foot
             band={{ top: insets.top + 48, bottom: heroHeight - titleTop + 24, walk: WALK_SCRIM }}
             onWalk={setWalk}
+            onReady={() => setMapReady(true)}
             waiting={
               preview === null ? null : (
                 <Image

@@ -22,6 +22,11 @@ Adventure Details is the campaign hub. It shows:
 ## Main features on this page
 
 - **Steps list**: see the journey broken into parts. A step draws its own art when it has some; else its quest's cover (`getStepArt`), so a hero's adventure shows the pictures of its quests, a photo included, and nothing is stored per step. A quest with no cover of its own draws nothing.
+- **One word, "session"**: the hero never reads "step". The list is headed "Your 12 sessions" with the
+  rhythm under it, theirs when they chose reminder days, else three a week (`SESSIONS_PER_WEEK`).
+- **What each session trains**: a folded row names its muscles (`trainingFocus` of its one quest), and
+  its screen-reader label says it too. Only the next session names its movements: further on, the rung
+  may have moved.
 - **Progress tracking**: completed vs current vs locked steps.
 - **Start / Continue**: resume exactly where you left off.
 - **Kit**: on the meta line, each piece of equipment the steps ask for, as written (`kitOf`). When the hero said
@@ -39,12 +44,16 @@ Adventure Details is the campaign hub. It shows:
   without a cover, keeps its title in the card.
 - Before a start, the first step names its movements. During a run the page opens on the gallery's
   gold segments and the next session: its name, its movements at the hero's own rung (swaps
-  included), its length and XP. The pitch and the kit leave, and the walked steps fold.
+  included), its length and XP. The goal stays, the pitch and the kit leave, and the walked steps fold.
+- A session of this playthrough done today (`stepDoneToday`): "Done for today. The next one waits for
+  you tomorrow." stands above the button, which turns to an outline. Nothing is blocked. The session's
+  own quest screen, where the victory's "Continue" lands, says the same.
+- A programme says under its heading that the same sessions come back and the hero is what changes.
 - The boss panel boasts until it is hit, then says what the hero has taken from it. Each painting is
   framed on its face (`focusOf`).
 - The last step of a boss adventure wears the BOSS tag.
 - Finished, the page leads with the fallen monster, the gains, then "Restart"; the pinned button is
-  "Choose an adventure" (`adventure-choose-next`).
+  "Choose my next goal" (`adventure-choose-next`).
 - The step list should read like progression, not a second dashboard.
 - The primary continue/start action should remain visually dominant.
 - The difficulty text takes its colour from `DIFFICULTY_TEXT_TOKENS` (the chip stays neutral) and
@@ -62,7 +71,7 @@ Adventure Details is the campaign hub. It shows:
 - Leave the playthrough under way ("Laisser la partie"): an outline button (`adventure-leave`)
   after the last step, shown only with an active run, behind a confirmation dialog that is not
   destructive. Nothing is shown as failed; the page goes back to its no-run state and the hero can
-  start again from step 1.
+  start again from the first session.
 
 ## What happens next
 

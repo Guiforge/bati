@@ -6,6 +6,7 @@ import { useTranslation } from "react-i18next";
 import { BackHandler, ScrollView, useWindowDimensions } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { type ColorTokens, H2, XStack, YStack } from "tamagui";
+import { DoneToday } from "@/components/adventures/DoneToday";
 import { NarrativeModal } from "@/components/adventures/NarrativeModal";
 import { AppButton, AppIconButton } from "@/components/common/AppButton";
 import { Card } from "@/components/common/Card";
@@ -24,6 +25,7 @@ import { ShareQuestButton } from "@/components/quests/QuestFileButtons";
 import { restsBetweenExercises } from "@/components/quests/questShape";
 import { SetAsideToggle } from "@/components/quests/SetAsideToggle";
 import { WarmupPreview } from "@/components/quests/WarmupPreview";
+import { goalOf } from "@/constants/adventureShelves";
 import { type ArtSource, getQuestAsset } from "@/constants/assetMap";
 import { rankSwapCandidates, type SwapReason } from "@/constants/exerciseFilters";
 import { questHeaderHeight } from "@/constants/layout";
@@ -42,7 +44,7 @@ import {
   saveQuestConfig,
   withoutSlotSwap,
 } from "@/db";
-import { getAdventureStepNarrative } from "@/db/adventures-narrative";
+import { getAdventureStepNarrative, getRunStepPlace } from "@/db/adventures-narrative";
 import { type Exercise, listExercises, pickableExercises } from "@/db/exercises";
 import {
   estimateDistanceSeconds,
@@ -209,6 +211,23 @@ export default function QuestDetails() {
     const n = Number(raw);
     return Number.isFinite(n) ? n : null;
   }, [params.runStepId]);
+
+  // Opened as a session of an adventure: which one it is, and what the adventure is for.
+  const [place, setPlace] = useState<Awaited<ReturnType<typeof getRunStepPlace>>>(null);
+  useFocusEffect(
+    useCallback(() => {
+      let stale = false;
+      (runStepId ? getRunStepPlace(runStepId) : Promise.resolve(null))
+        .then((next) => {
+          if (!stale) setPlace(next);
+        })
+        .catch((error: unknown) => reportError("quest.adventurePlace", error));
+      return () => {
+        stale = true;
+      };
+    }, [runStepId]),
+  );
+  const placeGoal = place ? goalOf(place.adventure) : null;
 
   const initialLevel = useMemo((): Difficulty => {
     if (params.level === "easy") return Difficulty.Easy;
@@ -744,7 +763,9 @@ export default function QuestDetails() {
               <XStack items="center" gap="2">
                 <Sparkles size={18} color="text" />
                 <Text fontFamily="heading" fontWeight="700" fontSize={20} color="text">
-                  {t("quests.details_title")}
+                  {place
+                    ? t("adventures.step_progress", { current: place.current, total: place.total })
+                    : t("quests.details_title")}
                 </Text>
               </XStack>
             </XStack>
@@ -776,6 +797,14 @@ export default function QuestDetails() {
               ) : null}
             </XStack>
           </XStack>
+
+          {place ? (
+            <Text testID="quest-adventure-goal" fontSize={15} fontWeight="700" color="text">
+              {placeGoal
+                ? t(`adventures.goal_${placeGoal.goal}`)
+                : localizedTitle(place.adventure, language)}
+            </Text>
+          ) : null}
 
           {headerImage ? (
             <YStack
@@ -1036,10 +1065,12 @@ export default function QuestDetails() {
             </Text>
           ) : null}
 
+          {place?.doneToday ? <DoneToday /> : null}
+
           <AppButton
             testID="quest-start"
             height={60}
-            variant="primary"
+            variant={place?.doneToday ? "outline" : "primary"}
             onPress={() => {
               handleStart().catch(() => {
                 // Errors already surfaced via showError inside proceedToSession
@@ -1048,7 +1079,9 @@ export default function QuestDetails() {
             disabled={isStarting}
             opacity={isStarting ? 0.6 : 1}
           >
-            {isStarting ? t("quests.starting") : t("quests.start_button")}
+            {isStarting
+              ? t("quests.starting")
+              : t(place ? "quests.start_session" : "quests.start_button")}
           </AppButton>
         </YStack>
       ) : null}

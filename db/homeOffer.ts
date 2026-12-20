@@ -1,3 +1,4 @@
+import { type AdventureGoal, goalOf } from "@/constants/adventureShelves";
 import { FIRST_QUEST_TITLE } from "@/constants/onboarding";
 import type { AppLanguage } from "@/src/i18n/deviceLanguage";
 import { formatList } from "@/src/i18n/list";
@@ -5,6 +6,7 @@ import { localizedName, localizedTitle } from "@/src/i18n/localized";
 import { getAdventureDetails, getAnyActiveAdventureRun } from "./adventures";
 import { getBossFightByAdventure } from "./bossFights";
 import { getSessionAggregates, getStalestQuest, hasSessionToday } from "./completed";
+import { stepDoneToday } from "./dates";
 import { estimateQuestSeconds } from "./estimate";
 import { getChainTo } from "./exercises";
 import { hasOutdoorSlot } from "./expeditions";
@@ -39,11 +41,15 @@ export type HomeOffer =
       adventureId: number;
       /** Null when the adventure's details would not load: the stage says "Resume your journey". */
       title: string | null;
+      /** What it trains for, null for one the hero wrote: its title says it. */
+      goal: AdventureGoal | null;
       imagePath: string | null;
       done: number;
       total: number;
       /** The step the hero stands on, 1-based. */
       step: number;
+      /** One of its sessions was done today: the next one waits for tomorrow. */
+      doneToday: boolean;
       /** A fight already swung at and not yet won: the reminder names it. */
       boss: { name: string; hp: number } | null;
     }
@@ -89,10 +95,12 @@ async function adventureOffer(
     kind: "adventure",
     adventureId: active.adventureId,
     title: details ? localizedTitle(details.adventure, language) : null,
+    goal: details ? (goalOf(details.adventure)?.goal ?? null) : null,
     imagePath: details?.adventure.imagePath ?? null,
     done,
     total: steps.length,
     step: Math.min(done + 1, steps.length),
+    doneToday: stepDoneToday(steps),
     boss: touched ? { name: localizedName(fight, language), hp: fight.currentHp } : null,
   };
 }

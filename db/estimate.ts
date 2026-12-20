@@ -57,11 +57,14 @@ export function estimateQuestSeconds(quest: EstimateQuestInput) {
   return rounds * workPerRound + restCount * restSeconds + roundRestCount * roundRest;
 }
 
+/** The rhythm an adventure is written for, until the hero says theirs. */
+export const SESSIONS_PER_WEEK = 3;
+
 /**
  * An adventure is a multi-session campaign — "≈ 32 min" describes one step, not the journey.
  * Weeks read like a training plan: steps spread over the hero's weekly rhythm.
  */
-export function adventureWeeks(stepsCount: number, sessionsPerWeek = 3) {
+export function adventureWeeks(stepsCount: number, sessionsPerWeek = SESSIONS_PER_WEEK) {
   return Math.max(1, Math.ceil(Math.max(0, stepsCount) / Math.max(1, sessionsPerWeek)));
 }
 

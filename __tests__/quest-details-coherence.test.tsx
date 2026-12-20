@@ -21,6 +21,7 @@ jest.mock("@/db/lightWeek", () => ({
   lightenRounds: (quest: unknown) => quest,
 }));
 
+let mockParams: Record<string, string> = { id: "5", level: "hard" };
 jest.mock("expo-router", () => ({
   useRouter: () => ({
     push: jest.fn(),
@@ -28,7 +29,7 @@ jest.mock("expo-router", () => ({
     navigate: jest.fn(),
     dismissTo: jest.fn(),
   }),
-  useLocalSearchParams: () => ({ id: "5", level: "hard" }),
+  useLocalSearchParams: () => mockParams,
   useFocusEffect: (effect: () => undefined | (() => void)) => {
     const { useEffect } = require("react");
     useEffect(effect, [effect]);
@@ -116,6 +117,12 @@ jest.mock("@/db/preferences", () => ({
 
 jest.mock("@/db/adventures-narrative", () => ({
   getAdventureStepNarrative: jest.fn().mockResolvedValue(null),
+  getRunStepPlace: async () => ({
+    adventure: { author: "Admin", enTitle: "The Highest Branch" },
+    current: 5,
+    total: 12,
+    doneToday: true,
+  }),
 }));
 
 async function renderQuestDetails() {
@@ -139,5 +146,28 @@ describe("quests/[id] colour roles", () => {
     const view = await renderQuestDetails();
     const tag = within(view.getByTestId("quest-level-tag")).getByText("Hard");
     expect(StyleSheet.flatten(tag.props.style).color).toBe(rawColors.error);
+  });
+});
+
+describe("quests/[id] opened as a session of an adventure", () => {
+  afterEach(() => {
+    mockParams = { id: "5", level: "hard" };
+  });
+
+  test("says which session it is, what for, and that today's is done", async () => {
+    mockParams = { id: "5", level: "hard", runStepId: "9" };
+    const view = await renderQuestDetails();
+    expect(await view.findByText("Session 5 of 12")).toBeTruthy();
+    expect(view.getByTestId("quest-adventure-goal")).toHaveTextContent(
+      "Work towards your first pull-up",
+    );
+    expect(view.getByTestId("adventure-done-today")).toBeTruthy();
+    expect(view.getByTestId("quest-start")).toHaveTextContent("Start the session");
+  });
+
+  test("a lone quest keeps its own words", async () => {
+    const view = await renderQuestDetails();
+    expect(view.queryByTestId("quest-adventure-goal")).toBeNull();
+    expect(view.getByTestId("quest-start")).toHaveTextContent("Start Quest");
   });
 });

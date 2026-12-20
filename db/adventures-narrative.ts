@@ -2,8 +2,9 @@ import { and, eq } from "drizzle-orm";
 import type { AppLanguage } from "@/src/i18n/deviceLanguage";
 import { localizedText } from "@/src/i18n/localized";
 import { db, schema } from "./client";
+import { stepDoneToday } from "./dates";
 
-const { adventureRunSteps, adventureRuns, adventureSteps } = schema;
+const { adventureRunSteps, adventureRuns, adventures, adventureSteps } = schema;
 
 /**
  * Get the narrative for a specific adventure run step.
@@ -77,4 +78,42 @@ export async function getAdventureStepOutroNarrative(
 
   const text = localizedText(row, "outroNarrative", language);
   return text || null;
+}
+
+/**
+ * Where a run step stands in its adventure: what the quest screen it opens says above the quest, so
+ * the hero still reads what they are training for. Null when the step or its adventure is gone.
+ */
+export async function getRunStepPlace(runStepId: number) {
+  const rows = await db
+    .select({
+      runId: adventureRunSteps.runId,
+      stepIndex: adventureRunSteps.stepIndex,
+      author: adventures.author,
+      enTitle: adventures.enTitle,
+      frTitle: adventures.frTitle,
+      deTitle: adventures.deTitle,
+      esTitle: adventures.esTitle,
+      ruTitle: adventures.ruTitle,
+      zhTitle: adventures.zhTitle,
+    })
+    .from(adventureRunSteps)
+    .innerJoin(adventureRuns, eq(adventureRuns.id, adventureRunSteps.runId))
+    .innerJoin(adventures, eq(adventures.id, adventureRuns.adventureId))
+    .where(eq(adventureRunSteps.id, runStepId))
+    .limit(1);
+  const row = rows[0];
+  if (!row) return null;
+
+  const steps = await db
+    .select({ completedAt: adventureRunSteps.completedAt })
+    .from(adventureRunSteps)
+    .where(eq(adventureRunSteps.runId, row.runId));
+  const { stepIndex, runId: _runId, ...adventure } = row;
+  return {
+    adventure,
+    current: stepIndex + 1,
+    total: steps.length,
+    doneToday: stepDoneToday(steps),
+  };
 }

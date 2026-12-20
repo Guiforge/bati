@@ -8,6 +8,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { type ColorTokens, H2, XStack, YStack } from "tamagui";
 import { AdventureFooter } from "@/components/adventures/AdventureFooter";
 import { BossPanel } from "@/components/adventures/BossPanel";
+import { DoneToday } from "@/components/adventures/DoneToday";
 import { focusLabel } from "@/components/adventures/focusLabel";
 import { RunGains } from "@/components/adventures/RunGains";
 import { starsFor } from "@/components/adventures/replayStars";
@@ -24,7 +25,7 @@ import { Text } from "@/components/common/Text";
 import { useToast } from "@/components/common/Toast";
 import { useConfirmDialog } from "@/components/common/useConfirmDialog";
 import { ChevronLeft, Pencil, Sparkles } from "@/components/icons";
-import { goalOf } from "@/constants/adventureShelves";
+import { goalOf, PROGRAMMES } from "@/constants/adventureShelves";
 import { type ArtSource, getAdventureAsset, getStepArt } from "@/constants/assetMap";
 import { DIFFICULTY_TEXT_TOKENS } from "@/constants/rawColors";
 import type {
@@ -51,12 +52,13 @@ import {
   worksSparedZone,
 } from "@/db";
 import { type BossFight, getBossFightByAdventure } from "@/db/bossFights";
+import { stepDoneToday } from "@/db/dates";
 import { canDo, kitOf } from "@/db/equipment";
-import { formatDurationEstimate } from "@/db/estimate";
+import { formatDurationEstimate, SESSIONS_PER_WEEK } from "@/db/estimate";
 import type { Exercise } from "@/db/exercises";
 import { preferences } from "@/db/preferences";
 import { getQuestConfig, type QuestConfig, startingDifficulty } from "@/db/questConfig";
-import { loadSlotJournal, QUEST_AS_WRITTEN, type SlotJournal } from "@/db/quests";
+import { loadSlotJournal, QUEST_AS_WRITTEN, type SlotJournal, trainingFocus } from "@/db/quests";
 import { ADMIN_CREATOR, type EquipmentCode } from "@/db/schema";
 import { formatCount } from "@/db/targets";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
@@ -205,11 +207,12 @@ function StepHeading({
 function stepLabel(
   heading: string,
   locked: boolean,
-  { boss, zone }: { boss: boolean; zone: boolean },
+  { boss, zone, works }: { boss: boolean; zone: boolean; works: string },
   t: TFunction,
 ) {
   return [
     heading,
+    works,
     boss ? t("adventures.kind_boss") : null,
     t(locked ? "adventures.step_locked" : "adventures.step_completed"),
     zone ? t("adventures.zone_step") : null,
@@ -253,11 +256,13 @@ function StepDetails({
   index,
   narrative,
   movements,
+  works,
   zone,
 }: {
   index: number;
   narrative: string;
   movements: string | null;
+  works: string;
   zone: boolean;
 }) {
   const { t } = useTranslation();
@@ -272,6 +277,10 @@ function StepDetails({
       {movements ? (
         <Text testID="adventure-first-movements" fontSize={13} fontWeight="700" color="text">
           {movements}
+        </Text>
+      ) : works ? (
+        <Text testID={`adventure-step-${index}-works`} fontSize={13} color="textSecondary">
+          {works}
         </Text>
       ) : null}
       {zone ? (
@@ -303,6 +312,7 @@ const AdventureStepRow = memo(function AdventureStepRow({
   started,
   boss,
   movements,
+  works,
   onContinue,
   zone,
 }: {
@@ -318,6 +328,8 @@ const AdventureStepRow = memo(function AdventureStepRow({
   boss: boolean;
   /** What the first session is made of, for a hero who has not started: at their own rung. */
   movements: string | null;
+  /** What a session trains, "Back · Arms": by then its movements may have moved up a rung. */
+  works: string;
   onContinue: () => void;
   /** The hero's own quest here would work the zone they are sparing. */
   zone: boolean;
@@ -379,7 +391,9 @@ const AdventureStepRow = memo(function AdventureStepRow({
         onPress={openQuest}
         accessibilityRole={openQuest ? "button" : undefined}
         accessible={locked || undefined}
-        accessibilityLabel={folded ? stepLabel(heading, locked, { boss, zone }, t) : undefined}
+        accessibilityLabel={
+          folded ? stepLabel(heading, locked, { boss, zone, works }, t) : undefined
+        }
       >
         {stepImage ? (
           <Image
@@ -396,6 +410,7 @@ const AdventureStepRow = memo(function AdventureStepRow({
             index={step.stepIndex}
             narrative={folded ? "" : narrative}
             movements={movements}
+            works={works}
             zone={zone}
           />
         </YStack>
@@ -677,6 +692,11 @@ export default function AdventureDetailsScreen() {
   const heroImage = resolveImage(details?.adventure.imagePath, getAdventureAsset);
   // Done, and nobody walking it again: the page says what it brought and leads on to the next one.
   const finished = !run && finishedCount > 0;
+  const doneToday = run !== null && stepDoneToday(run.steps);
+  const isProgramme = details != null && !isOwn && details.adventure.enTitle in PROGRAMMES;
+  // Undefined while the hero's days are read; no pace for a road shorter than its first week.
+  const perWeek = pace === undefined ? 0 : (pace ?? SESSIONS_PER_WEEK);
+  const showPace = !finished && perWeek > 0 && effectiveSteps.length > perWeek;
   // The hero's own keeps its title beside the two buttons, off the art.
   const titleOnArt = heroImage !== null && !isOwn;
   // Finished without a fight on record, an event for one: the painting has said it all.
@@ -797,10 +817,10 @@ export default function AdventureDetailsScreen() {
       onPress={onStart}
       disabled={isStarting}
       opacity={isStarting ? 0.6 : 1}
-      variant={finished ? "outline" : "primary"}
+      variant={finished || doneToday ? "outline" : "primary"}
       fullWidth
       height={finished ? 48 : 60}
-      {...(finished ? {} : { borderWidth: 0 })}
+      {...(finished || doneToday ? {} : { borderWidth: 0 })}
     >
       {isStarting
         ? t("quests.starting")
@@ -1006,8 +1026,14 @@ export default function AdventureDetailsScreen() {
                     </XStack>
                   )}
 
-                  {goal && details && !finished && !run ? (
-                    <Text fontFamily="heading" fontWeight="700" fontSize={20} color="text">
+                  {goal && !finished ? (
+                    <Text
+                      testID="adventure-goal"
+                      fontFamily="heading"
+                      fontWeight="700"
+                      fontSize={20}
+                      color="text"
+                    >
                       {t(`adventures.goal_${goal.goal}`)}
                     </Text>
                   ) : null}
@@ -1058,8 +1084,18 @@ export default function AdventureDetailsScreen() {
             <Card bg="surface">
               <YStack gap="3">
                 <Text fontWeight="700" fontSize={16} color="text">
-                  {t("adventures.steps_title")}
+                  {t("adventures.steps_title", { count: effectiveSteps.length })}
                 </Text>
+                {showPace ? (
+                  <Text testID="adventure-pace" fontSize={14} color="text">
+                    {t("adventures.pace", { count: perWeek })}
+                  </Text>
+                ) : null}
+                {isProgramme && !finished ? (
+                  <Text fontSize={13} color="textSecondary">
+                    {t("adventures.programme_loop")}
+                  </Text>
+                ) : null}
 
                 <YStack>
                   {effectiveSteps.map((s, i) => (
@@ -1075,6 +1111,12 @@ export default function AdventureDetailsScreen() {
                       boss={isBoss && i === effectiveSteps.length - 1}
                       started={!finished && (run !== null || offered !== null)}
                       movements={!run && s.stepIndex === firstOpenIndex ? nextMovements : null}
+                      works={focusLabel(
+                        trainingFocus([s.quest], state.exercisesById),
+                        language,
+                        t,
+                        goal,
+                      )}
                       // The button's own door, so it asks about the missing bar too.
                       onContinue={onStart}
                     />
@@ -1135,12 +1177,15 @@ export default function AdventureDetailsScreen() {
               borderWidth={0}
               onPress={() => router.dismissTo("/adventures")}
             >
-              {t("home.pick_adventure_label")}
+              {t("adventures.choose_next")}
             </AppButton>
           ) : unplayable ? (
             missingLine
           ) : (
-            startButton
+            <YStack gap="3">
+              {doneToday ? <DoneToday /> : null}
+              {startButton}
+            </YStack>
           )}
         </YStack>
       ) : null}

@@ -134,7 +134,7 @@ test("an adventure shows its text and each step with where it comes from", async
   expect(mockRead).toHaveBeenCalledWith("content://chat/adventure.bati-adventure.json");
   expect(screen.getByText("The long road")).toBeTruthy();
   expect(screen.getByText("Three days to the pass.")).toBeTruthy();
-  expect(screen.getByText("Steps")).toBeTruthy();
+  expect(screen.getByText("Sessions")).toBeTruthy();
   expect(screen.getByText("Already on your phone")).toBeTruthy();
   expect(screen.getByText("Arrives with the adventure")).toBeTruthy();
   expect(screen.getByText("Unknown to your Bati, left out")).toBeTruthy();
@@ -326,7 +326,7 @@ test("fewer than two steps this version has is refused as unknown_quest", async 
 
   expect(
     await screen.findByText(
-      "Fewer than 2 of its steps exist in your Bati yet. Update the app to open it.",
+      "Fewer than 2 of its sessions exist in your Bati yet. Update the app to open it.",
     ),
   ).toBeTruthy();
 });
@@ -376,7 +376,7 @@ test("a refusal at write time is a sentence, and the hero stays on the preview",
   await fireEvent.press(confirm());
 
   expect(mockShowError).toHaveBeenCalledWith(
-    "Fewer than 2 of its steps exist in your Bati yet. Update the app to open it.",
+    "Fewer than 2 of its sessions exist in your Bati yet. Update the app to open it.",
   );
   expect(mockRouter.dismissTo).not.toHaveBeenCalled();
   expect(reportError).not.toHaveBeenCalled();

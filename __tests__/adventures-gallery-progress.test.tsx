@@ -141,7 +141,7 @@ const progressByTitle = () =>
       const card = screen
         .queryAllByTestId("adventures-adventure-card")
         .find((c) => within(c).queryByText(title));
-      const track = card ? within(card).queryAllByLabelText(/^Step \d\/\d$/)[0] : undefined;
+      const track = card ? within(card).queryAllByLabelText(/^Session \d of \d$/)[0] : undefined;
       return [title, track?.props.accessibilityLabel];
     }),
   );
@@ -160,7 +160,10 @@ describe("the step track of an adventure under way", () => {
     await mount();
     await screen.findByText("The Long Road");
 
-    expect(progressByTitle()).toEqual({ "The Long Road": "Step 3/3", "Bare Road": "Step 2/3" });
+    expect(progressByTitle()).toEqual({
+      "The Long Road": "Session 3 of 3",
+      "Bare Road": "Session 2 of 3",
+    });
   });
 
   test("one run under way: only its poster carries a progress", async () => {
@@ -168,7 +171,10 @@ describe("the step track of an adventure under way", () => {
     await mount();
     await screen.findByText("The Long Road");
 
-    expect(progressByTitle()).toEqual({ "The Long Road": "Step 2/3", "Bare Road": undefined });
+    expect(progressByTitle()).toEqual({
+      "The Long Road": "Session 2 of 3",
+      "Bare Road": undefined,
+    });
   });
 
   test("no run under way: no poster carries a progress", async () => {
@@ -274,7 +280,6 @@ describe("the sections", () => {
     await screen.findByText("The Golem");
 
     expect(shown()).toEqual([
-      "programmes-header",
       "soon",
       "past-header",
       "-The Squire's Path",

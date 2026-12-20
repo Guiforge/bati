@@ -278,6 +278,49 @@ describe("useSmartAction", () => {
       expect(result.current.config?.scene?.tonight).toBe("Tonight: Push-ups, at least 13");
     });
 
+    it("leads with the goal of a game adventure, and goes quiet once today's session is done", async () => {
+      const { getAnyActiveAdventureRun, getAdventureDetails } = require("@/db/adventures");
+      const yesterday = new Date(Date.now() - 24 * 60 * 60 * 1000);
+      const open = async (author: string, completedAt: Date) => {
+        getAnyActiveAdventureRun.mockResolvedValueOnce({
+          adventureId: 4,
+          activeRun: {
+            steps: [
+              { status: "completed", completedAt },
+              { status: "active", completedAt: null },
+            ],
+          },
+        });
+        getAdventureDetails.mockResolvedValueOnce({
+          adventure: { author, enTitle: "The Highest Branch", imagePath: null },
+        });
+        const { result, unmount } = await renderHook(() => useSmartAction());
+        await waitFor(() => expect(result.current.config).not.toBeNull());
+        const { scene, subtext, rest } = result.current.config ?? {};
+        await unmount();
+        return { title: scene?.title, kicker: scene?.kicker, subtext, rest };
+      };
+
+      expect(await open("Admin", yesterday)).toEqual({
+        title: "Work towards your first pull-up",
+        kicker: "The Highest Branch",
+        subtext: "Session 2 of 2",
+        rest: undefined,
+      });
+      // A walk today is not a session of the adventure: only its own steps count.
+      hasSessionToday.mockResolvedValue(true);
+      expect((await open("Admin", yesterday)).rest).toBeUndefined();
+      hasSessionToday.mockResolvedValue(false);
+      expect((await open("Admin", new Date())).rest).toBe(
+        "Done for today. The next one waits for you tomorrow.",
+      );
+      // One the hero wrote has no goal of the game's, even under the same name.
+      expect(await open("hero", yesterday)).toMatchObject({
+        title: "The Highest Branch",
+        kicker: "Adventure",
+      });
+    });
+
     it("says nothing on the adventure stage", async () => {
       withSlots(slot({}));
       const { getAnyActiveAdventureRun, getAdventureDetails } = require("@/db/adventures");

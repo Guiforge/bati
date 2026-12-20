@@ -949,6 +949,28 @@ describe("importing an adventure file", () => {
     expect(count(`quests WHERE uuid = '${q1}'`)).toBe(1);
   });
 
+  test("a file written before sessions had ranks plays with them, its last word included", async () => {
+    const { file } = brought();
+    const { id } = await load().adv.importAdventure(file, { asCopy: false });
+    const run = await load().adventures.startAdventureRun({ adventureId: id });
+    assert(run.activeStep);
+    const narrative =
+      require("../db/adventures-narrative") as typeof import("../db/adventures-narrative");
+    const { goalOf } =
+      require("../constants/adventureShelves") as typeof import("../constants/adventureShelves");
+
+    const place = await narrative.getRunStepPlace(run.activeStep.id);
+    assert(place);
+    expect(place).toMatchObject({
+      current: 1,
+      total: 3,
+      doneToday: false,
+      adventure: { enTitle: "The long road" },
+    });
+    expect(goalOf(place.adventure)).toBeNull();
+    expect(await narrative.getAdventureStepOutroNarrative(run.activeStep.id)).toBe("after");
+  });
+
   test("a hero quest already here is not rewritten", async () => {
     const mine = await heroQuest({ title: "Mine" });
     t.sqlite.prepare("UPDATE quests SET updatedAt = 1700000000 WHERE id = ?").run(mine.id);

@@ -31,6 +31,8 @@ export type SmartScene = {
 export type SmartActionConfig = {
   label: string;
   subtext: string;
+  /** Today's session of the adventure is done: the line that says so, beside a quieter button. */
+  rest?: string;
   /** Where the scene leads: the adventure, the gallery, or the quest screen (Details). */
   onPress: () => void;
   /** `done`: the day's session is behind the hero, so the stage has no filled button. */
@@ -83,6 +85,38 @@ function questSubtext(offer: QuestHomeOffer, t: TFunction): string {
   }
 }
 
+/** The adventure under way: its goal, the session it is at, and whether today's is done. */
+function adventureStage(
+  offer: Extract<HomeOffer, { kind: "adventure" }>,
+  t: TFunction,
+  router: Router,
+): SmartActionConfig {
+  return {
+    label: t("home.continue_adventure_label"),
+    subtext: t("adventures.step_progress", {
+      current: offer.step,
+      total: offer.total,
+    }),
+    ...(offer.doneToday ? { rest: t("adventures.done_today") } : {}),
+    variant: "adventure",
+    // The step's own screen starts it: it has a narrative to tell first.
+    startQuestId: null,
+    // withAnchor: if the tab was never opened, the stack must hold [index, id], or the tab
+    // reopens on this page for good and the list is unreachable.
+    onPress: () =>
+      router.push(adventureHref(offer.adventureId, "home") as never, { withAnchor: true }),
+    scene: {
+      // The goal leads here as on its poster, and the story steps back to the kicker.
+      title: offer.goal
+        ? t(`adventures.goal_${offer.goal}`)
+        : (offer.title ?? t("home.resume_journey")),
+      imagePath: offer.imagePath,
+      progress: { done: offer.done, total: offer.total },
+      kicker: offer.goal && offer.title ? offer.title : t("home.kicker_adventure"),
+    },
+  };
+}
+
 /**
  * The stage for an offer: a quest turned into the one thing on Home, the scene announcing it and
  * the button starting it, or an adventure to walk back into.
@@ -98,28 +132,7 @@ function stageFor(
   router: Router,
   yourDay: boolean,
 ): SmartActionConfig {
-  if (offer.kind === "adventure") {
-    return {
-      label: t("home.continue_adventure_label"),
-      subtext: t("home.step_progress", {
-        current: offer.step,
-        total: offer.total,
-      }),
-      variant: "adventure",
-      // The step's own screen starts it: it has a narrative to tell first.
-      startQuestId: null,
-      // withAnchor: if the tab was never opened, the stack must hold [index, id], or the tab
-      // reopens on this page for good and the list is unreachable.
-      onPress: () =>
-        router.push(adventureHref(offer.adventureId, "home") as never, { withAnchor: true }),
-      scene: {
-        title: offer.title ?? t("home.resume_journey"),
-        imagePath: offer.imagePath,
-        progress: { done: offer.done, total: offer.total },
-        kicker: t("home.kicker_adventure"),
-      },
-    };
-  }
+  if (offer.kind === "adventure") return adventureStage(offer, t, router);
 
   if (offer.kind === "gallery") {
     return {

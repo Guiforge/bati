@@ -121,8 +121,12 @@ jest.mock("@/db", () => ({
 
 // The screen reads the hero's ladder and records once for every step, so the head card prices a
 // step the way the quest screen behind the CTA will. Neither is what these tests are about.
+// The real trainingFocus lives in a module that opens the database at import.
+jest.mock("@/db/client", () => ({ db: {}, schema: jest.requireActual("@/db/schema") }));
+
 jest.mock("@/db/quests", () => ({
   QUEST_AS_WRITTEN: { served: new Map(), replaced: new Map(), history: new Map() },
+  trainingFocus: jest.requireActual("@/db/quests").trainingFocus,
   loadSlotJournal: jest
     .fn()
     .mockResolvedValue({ served: new Map(), replaced: new Map(), history: new Map() }),
@@ -160,7 +164,7 @@ test("the active step's row starts the run and pushes its run step, like the CTA
     </TamaguiProvider>,
   );
 
-  const row = await waitFor(() => getByText("Step 1: Step 0"));
+  const row = await waitFor(() => getByText("Session 1: Step 0"));
   await fireEvent.press(row);
 
   // adventureId rides along so the quest screen's chevron can return to this adventure;
@@ -180,9 +184,9 @@ test("a locked step says so to a screen reader alone, and none is in progress be
     </TamaguiProvider>,
   );
 
-  await findByText("Step 1: Step 0");
+  await findByText("Session 1: Step 0");
 
-  expect(getByLabelText("Step 2: Step 1, BOSS, Locked").props.testID).toBe(
+  expect(getByLabelText("Session 2: Step 1, BOSS, Locked").props.testID).toBe(
     "adventure-step-1-locked",
   );
   expect(queryByText("Locked")).toBeNull();
@@ -438,14 +442,14 @@ describe("an adventure the hero wrote", () => {
     db().getAdventureDetails.mockResolvedValueOnce(details("hero"));
     const own = await renderScreen();
     expect(
-      await own.findByText("A step has lost its quest. Edit the adventure to play it again."),
+      await own.findByText("A session has lost its quest. Edit the adventure to play it again."),
     ).toBeTruthy();
     expect(own.queryByTestId("adventure-start")).toBeNull();
     await own.unmount();
 
     db().getAdventureDetails.mockResolvedValueOnce(details("Admin"));
     const game = await renderScreen();
-    expect(await game.findByText("A step has lost its quest.")).toBeTruthy();
+    expect(await game.findByText("A session has lost its quest.")).toBeTruthy();
     expect(game.queryByTestId("adventure-start")).toBeNull();
     await game.unmount();
 
@@ -455,7 +459,7 @@ describe("an adventure the hero wrote", () => {
     counts.mockResolvedValueOnce(new Map([[1, 1]]));
     db().getAdventureDetails.mockResolvedValueOnce(details("Admin"));
     const past = await renderScreen();
-    expect(await past.findByText("A step has lost its quest.")).toBeTruthy();
+    expect(await past.findByText("A session has lost its quest.")).toBeTruthy();
     expect(past.getByTestId("adventure-choose-next")).toBeTruthy();
   });
 
@@ -519,7 +523,7 @@ describe("sharing an adventure the hero wrote", () => {
     expect(await screen.findByText("Share this adventure")).toBeTruthy();
     expect(
       screen.getByText(
-        "The file holds 2 photos. 1 step stays out of the file: its quest is gone, or one of its texts is too long. 1 photo cannot travel in the file and stays on your phone.",
+        "The file holds 2 photos. 1 session stays out of the file: its quest is gone, or one of its texts is too long. 1 photo cannot travel in the file and stays on your phone.",
       ),
     ).toBeTruthy();
     expect(file().shareAdventure).not.toHaveBeenCalled();
@@ -551,7 +555,7 @@ describe("sharing an adventure the hero wrote", () => {
     await fireEvent.press(screen.getByTestId("adventure-share"));
     await waitFor(() =>
       expect(mockShowError).toHaveBeenCalledWith(
-        "Fewer than 2 steps can travel in a file. Check their quests first.",
+        "Fewer than 2 sessions can travel in a file. Check their quests first.",
       ),
     );
     expect(screen.queryByText("Share this adventure")).toBeNull();
@@ -794,8 +798,46 @@ describe("an adventure that needs kit", () => {
     expect((await screen.findByTestId("adventure-next-movements")).props.children).toBe(
       "Table Row",
     );
-    expect(screen.getByLabelText("Step 2/2")).toBeTruthy();
+    expect(screen.getByLabelText("Session 2 of 2")).toBeTruthy();
     mockQuestConfig.mockImplementation(async () => null);
+
+    // What it is for stays on the page once the road is under way.
+    expect(screen.getByTestId("adventure-goal")).toHaveTextContent(
+      "Work towards your first pull-up",
+    );
+    expect(screen.queryByTestId("adventure-done-today")).toBeNull();
+  });
+
+  test("a session done today: the page says so, and the next one stays open", async () => {
+    db().getActiveAdventureRun?.mockResolvedValue({
+      run: { id: 1 },
+      steps: [
+        { id: 1, stepIndex: 0, status: "completed", completedAt: new Date() },
+        { id: 2, stepIndex: 1, questId: 101, status: "active", completedAt: null },
+      ],
+      activeStep: { id: 2, stepIndex: 1, questId: 101, status: "active" },
+    });
+    const screen = await open();
+    expect(await screen.findByTestId("adventure-done-today")).toHaveTextContent(
+      "Done for today. The next one waits for you tomorrow.",
+    );
+    expect(screen.getByTestId("adventure-start")).toBeEnabled();
+  });
+
+  test("a folded session says what it trains, to a screen reader too", async () => {
+    db().listExercises?.mockResolvedValue([
+      { id: 7, equipment: null, enName: "Pull-ups", muscles: ["back"] },
+    ]);
+    const step = mockStep(1);
+    db().getAdventureDetails?.mockResolvedValue({
+      adventure: { kind: "route", author: "hero", enTitle: "Tale", enDescription: "" },
+      steps: [mockStep(0), { ...step, quest: { ...step.quest, exercises: [{ exerciseId: 7 }] } }],
+    });
+    const screen = await open();
+    expect(await screen.findByTestId("adventure-step-1-works")).toHaveTextContent("Back");
+    expect(screen.getByLabelText(/^Session 2: Step 1, Back/)).toBeTruthy();
+    // No goal of the game's on an adventure the hero wrote: its title says it.
+    expect(screen.queryByTestId("adventure-goal")).toBeNull();
   });
 
   test.each([[null], [["pullup_bar"]]])("owning %p, nothing is asked", async (owned) => {

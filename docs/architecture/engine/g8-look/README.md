@@ -338,6 +338,9 @@ full suite through `heavy.sh` on the current LTS, and read `Test Suites:` throug
   `iso-montee-base` ("8 to 9: legendary both times", base 10), `village-silhouette` (no caller left: delete with
   `components/village/stadeSuivant.ts` and `village.silhouette_a11y`), `engine-scene-rampart` ([3, 10, mythic]),
   `engine-building-rules` (forge mythic at 10), `iso-mouvement`.
+- Village repair (PR2): only the gag gates moved: `gag_10` is rank 10 for the ranked buildings and base 10
+  (rank 3) for the six upgrades; the ladders above stay as G8L-77b set them (mythic at rank 9, base 9).
+  A hero who had the rank-9 gag keeps it through `villageGagKept` (`docs/architecture/data-safety.md`).
 - [ ] Tests for `heroRanks` (full history gives back `hero.village.levels`), `drawnRank`, `stageMapOf`; a CLI test for
   `png --state hero` and `--stage-map`; `check --state hero` untested.
 - [ ] Legacy, not the engine path: `components/village/iso/motion/*.json` gate mythic at `fromRank: 10` (29 entries);

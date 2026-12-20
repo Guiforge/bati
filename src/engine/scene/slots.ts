@@ -3,7 +3,15 @@
 import { round3 } from "./round";
 import type { BuildingContent, Entity, Gate, Gated, SlotPart } from "./types";
 
-type Ctx = { rank: number; base: number; night: boolean; season: string | null; site: boolean };
+type Ctx = {
+  rank: number;
+  base: number;
+  night: boolean;
+  season: string | null;
+  site: boolean;
+  /** `SceneInput.gagFloor` of this building: the gag reads rank and base at least this, from one step below it. */
+  gagFloor?: number;
+};
 
 // Form follows the stage; rough has none.
 const FORM: Record<string, string> = {
@@ -39,8 +47,20 @@ export function slotParts(
   ctx: Ctx,
   presets: Parameters<typeof turningOf>[1],
 ): SlotPart[] {
-  const reached = (g: Gate) => ctx.rank >= g.rank && ctx.base >= (g.base ?? 0);
+  const reachedAt = (rank: number, base: number, g: Gate) =>
+    rank >= g.rank && base >= (g.base ?? 0);
+  const reached = (g: Gate) => reachedAt(ctx.rank, ctx.base, g);
   const live = (e: Gated) => reached(e.from) && !(e.until && reached(e.until));
+  // the gag alone reads the rank and the base at least `gagFloor`, each only from one step below it (a gag kept at
+  // rank 9 never lifts a rank 1 forge; an upgrade's rank, at most 3, is never lifted)
+  const lift = (n: number) => {
+    const floor = ctx.gagFloor ?? 0;
+    return n >= floor - 1 ? Math.max(n, floor) : n;
+  };
+  const gagLive = (e: Gated) => {
+    const [rank, base] = [lift(ctx.rank), lift(ctx.base)];
+    return reachedAt(rank, base, e.from) && !(e.until && reachedAt(rank, base, e.until));
+  };
   // A teaser leaves on either half of its until (legacy untilRank / untilBase): upgrades stop at rank 3.
   const teaserLive = (e: Gated) =>
     reached(e.from) &&
@@ -78,7 +98,7 @@ export function slotParts(
     ...one("effects", def.magic && reached(def.magic.from) && "magic"),
     ...addOns("front", "front"),
     ...one("front", (def.teasers ?? []).find(teaserLive)?.visual),
-    ...one("front", lastOf(def.gag?.beats)?.visual),
+    ...one("front", def.gag?.beats.filter(gagLive).pop()?.visual),
     ...one("front", ctx.night && lastOf(def.nightSprites)?.visual),
     ...one("front", guard && (guard.visuals?.[key] ?? guard.visual)),
     ...one("front", def.clanMark?.forms[FORM[stage] ?? ""]),

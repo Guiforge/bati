@@ -111,6 +111,8 @@ export type SceneInput = {
   gagFloor?: Readonly<Partial<Record<BuildingId, number>>>;
   day: number;
   partyGathering: boolean;
+  /** The practice of the hero's last session ("strength", "yoga"...): the trade that matches it walks first. Absent: the plain order. */
+  practice?: string | null;
   /**
    * G8L-70: what the hero trains, read by the overlay's marks: `muscle`, the muscle each muscle building (and its
    * upgrade) stands for; `best`, the hero's best trained muscle buildings, best first (src/village/training.ts).

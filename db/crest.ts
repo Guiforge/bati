@@ -94,3 +94,8 @@ export async function portraitOf(
     delivered,
   );
 }
+
+/** Stub: filled in by the fix commit. */
+export function getLastCrestSession(): Promise<CrestSession | null> {
+  return Promise.resolve(null);
+}

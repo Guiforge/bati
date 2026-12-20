@@ -266,6 +266,7 @@ describe.each([
       ],
     });
     jest.spyOn(crestDb, "getCrest").mockResolvedValue(null);
+    jest.spyOn(crestDb, "getLastCrestSession").mockResolvedValue(null);
     mockFeeds();
   });
   // The window a rotation test turned is put back upright.
@@ -1672,6 +1673,37 @@ describe.each([
       jest.mocked(jest.requireMock("@/db/completed").getFirstSession).mockResolvedValue(null);
     });
     const last = () => mockMapProps.at(-1);
+
+    describe("the last session's practice", () => {
+      const session = (
+        over: Partial<NonNullable<Awaited<ReturnType<typeof crestDb.getLastCrestSession>>>>,
+      ) => ({
+        uuid: "u",
+        outing: null,
+        strength: 0,
+        calisthenics: 0,
+        yoga: 0,
+        cardio: 0,
+        ...over,
+      });
+
+      it.failing("reaches the map as `practice`, by the crest's rule", async () => {
+        mockScene([campfire, forge, farm]);
+        jest.spyOn(crestDb, "getLastCrestSession").mockResolvedValue(session({ yoga: 2 }));
+        mockMapProps.length = 0;
+        const scene = await renderScene(true);
+        await scene.findByTestId("iso-village");
+        await waitFor(() => expect(last()?.input.practice).toBe("yoga"));
+      });
+
+      it("an unread or empty last session leaves the map without one (guard)", async () => {
+        mockScene([campfire, forge, farm]);
+        mockMapProps.length = 0;
+        const scene = await renderScene(true);
+        await scene.findByTestId("iso-village");
+        expect(last()?.input.practice ?? null).toBeNull();
+      });
+    });
 
     it("the village state is villageState of the scene, the crest and the first session", async () => {
       const scene = mockScene([campfire, forge]);

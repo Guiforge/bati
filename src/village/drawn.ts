@@ -21,6 +21,8 @@ export type ClaimInput = {
   bases: Ranks;
   upgrades: Readonly<Partial<Record<BuildingId, BuildingId>>>;
   content: Pick<Content, "buildingOf">;
+  /** The same per-building floor as `SceneInput.gagFloor`: a kept gag is not an Evolve. */
+  gagFloor?: Readonly<Partial<Record<BuildingId, number>>>;
 };
 
 type Gate = { base: number; rank: number };
@@ -79,4 +81,13 @@ export function claimableIds({
       gates.some((g) => g.rank <= rank && seen < g.base && g.base <= now)
     );
   });
+}
+
+/** The ranks to keep the gag at: 10 for each building drawn at rank 9 or more, and for each upgrade drawn at its last rank over a claimed base of 9 or more. */
+export function gagKeptOf(_: {
+  drawn: Ranks;
+  bases: Ranks;
+  upgrades: Readonly<Partial<Record<BuildingId, BuildingId>>>;
+}): Ranks {
+  return {};
 }

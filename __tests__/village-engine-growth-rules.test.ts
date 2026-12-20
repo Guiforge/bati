@@ -1,7 +1,6 @@
 /**
  * @jest-environment node
  */
-import { readFileSync } from "node:fs";
 import type { BuildingId } from "@/src/engine/scene/types";
 import type { VillageEvent } from "@/src/village/events";
 import {
@@ -213,105 +212,4 @@ describe("village growth rules", () => {
     expect(noSound.effects).toEqual([{ type: "haptic" }]);
     expect(noSound.next).toMatchObject({ step: "moment" });
   });
-
-  describe("priming", () => {
-    const sess = (key: string, prime?: GrowthContext["prime"]) =>
-      step(idle, { type: "sessionCompleted", key }, T, prime ? { prime } : undefined);
-
-    test("primes only the grown, built, unclaimed buildings at their pre-session level", () => {
-      const r = sess("s1", {
-        buildings: [
-          { id: a, level: 3 },
-          { id: b, level: 2 },
-          { id: c, level: 0 },
-        ],
-        grown: [
-          { id: a, oldLevel: 2 },
-          { id: c, oldLevel: 0 },
-        ],
-        claimed: { [b]: 2 },
-      });
-      expect(r.effects).toEqual([{ type: "prime", key: "s1", items: [{ id: a, level: 2 }] }]);
-      expect(r.next).toEqual(idle);
-    });
-
-    test("a building the session built from 0 is not primed, the key empty or not", () => {
-      for (const claimed of [{ [b]: 2 }, {}]) {
-        const r = sess("s1", {
-          buildings: [{ id: c, level: 1 }],
-          grown: [{ id: c, oldLevel: 0 }],
-          claimed,
-        });
-        expect(r.effects).toEqual([]);
-      }
-    });
-
-    test("an unclaimed building is not primed when the claim key knows another", () => {
-      const r = sess("s1", {
-        buildings: [
-          { id: a, level: 3 },
-          { id: b, level: 2 },
-        ],
-        grown: [{ id: a, oldLevel: 1 }],
-        claimed: { [c]: 1 },
-      });
-      expect(r.effects).toEqual([{ type: "prime", key: "s1", items: [{ id: a, level: 1 }] }]);
-    });
-
-    test("an empty claim key primes every built building at its level", () => {
-      const r = sess("", {
-        buildings: [
-          { id: a, level: 3 },
-          { id: b, level: 2 },
-          { id: c, level: 0 },
-        ],
-        grown: [{ id: a, oldLevel: 2 }],
-        claimed: {},
-      });
-      expect(r.effects).toEqual([
-        {
-          type: "prime",
-          key: "",
-          items: [
-            { id: a, level: 2 },
-            { id: b, level: 2 },
-          ],
-        },
-      ]);
-      expect(r.next).toEqual(idle);
-    });
-
-    test("nothing to prime gives no effect, and no context gives none either", () => {
-      const nothing = sess("s1", {
-        buildings: [{ id: a, level: 3 }],
-        grown: [{ id: a, oldLevel: 2 }],
-        claimed: { [a]: 2 },
-      });
-      expect(nothing).toEqual({ next: idle, effects: [] });
-      expect(
-        sess("s1", { buildings: [{ id: a, level: 3 }], grown: [], claimed: {} }).effects,
-      ).toEqual([{ type: "prime", key: "s1", items: [{ id: a, level: 3 }] }]);
-      expect(sess("s1")).toEqual({ next: idle, effects: [] });
-    });
-
-    test("a growth in progress ignores sessionCompleted", () => {
-      const g = step(idle, claim([a, b], [a]), T).next;
-      const r = step(g, { type: "sessionCompleted", key: "s1" }, T + 10, {
-        prime: { buildings: [{ id: a, level: 3 }], grown: [{ id: a, oldLevel: 2 }], claimed: {} },
-      });
-      expect(r).toEqual({ next: g, effects: [] });
-      const after = step(done, { type: "sessionCompleted", key: "s1" }, T + 9000, {
-        prime: { buildings: [{ id: a, level: 3 }], grown: [{ id: a, oldLevel: 2 }], claimed: {} },
-      });
-      expect(after.effects).toEqual([{ type: "prime", key: "s1", items: [{ id: a, level: 2 }] }]);
-    });
-  });
-});
-
-// PR1 item 4: the second priming (`prime`, `sessionCompleted`) is called from nowhere in components, app, src, tools or
-// scripts; saveSession's claims are the one door now and `amorce` stays as the net. Its describe("priming") goes with it.
-test.failing("the dead priming is gone: no `prime` effect, no `sessionCompleted` event", () => {
-  for (const file of ["src/village/growth.ts", "src/village/events.ts"]) {
-    expect(readFileSync(file, "utf8")).not.toMatch(/\bprime\b|sessionCompleted/);
-  }
 });

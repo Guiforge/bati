@@ -281,6 +281,7 @@
     "filters_clear": "Quitar filtros",
     "filter_clear_all": "Quitar",
     "filter_group_duration": "Duración",
+    "filter_group_level": "Nivel",
     "filter_group_type": "Tipo",
     "filter_group_muscle": "Músculos",
     "filter_group_equipment": "Material",
@@ -481,6 +482,9 @@
     "empty_title": "Aún no hay aventuras",
     "empty_subtitle": "Vuelve pronto. La aldea está preparando aventuras.",
     "yours_section": "Tus aventuras",
+    "active_section": "En curso",
+    "active_hint": "Tu sitio se guarda, aunque abras otra",
+    "see_all": "Ver todas las aventuras",
     "programmes_section": "Programas",
     "programmes_hint": "12 sesiones para un objetivo, con un jefe al final",
     "short_section": "Programas cortos",
@@ -601,6 +605,8 @@
     "goal_endurance": "Combina fuerza y resistencia",
     "goal_core_back": "Refuerza la espalda y el core",
     "goal_hard_strength": "Lleva tu fuerza más lejos",
+    "goal_pull_up_sets": "Encadena dominadas",
+    "goal_diamond": "Apunta a 3 × 12 flexiones diamante",
     "filter_all": "Todo",
     "filter_strength": "Fuerza",
     "filter_full_body": "Cuerpo entero",
@@ -615,7 +621,14 @@
     "pace_many": "{{count}} sesiones por semana",
     "programme_loop": "Las mismas sesiones vuelven. Lo que cambia eres tú.",
     "done_today": "Hecho por hoy. La siguiente te espera mañana.",
-    "choose_next": "Elegir mi próximo objetivo"
+    "choose_next": "Elegir mi próximo objetivo",
+    "chapter_number": "Capítulo {{number}}",
+    "chapter_title": "Capítulo {{number}} · {{title}}",
+    "chapter_after": "Viene después de: {{title}}",
+    "chapter_advice": "Este capítulo viene después de «{{title}}».",
+    "chapter_by_journal": "Abierto: según tu diario, ya tienes el nivel.",
+    "chapter_previous": "Ver el capítulo {{number}}",
+    "chapter_next": "El siguiente capítulo está abierto: {{title}}. Puedes empezarlo, o tomarte antes una semana suave."
   },
   "boss": {
     "hp": "PV",
@@ -698,9 +711,9 @@
     "seconds_per_rep": "cadencia {{count}} s/rep.",
     "next_step": "Siguiente etapa",
     "next_step_earned": "Te la has ganado. Pruébala.",
-    "next_step_progress_one": "Te falta {{count}} sesión seguida en el objetivo para desbloquearla.",
-    "next_step_progress_other": "Te faltan {{count}} sesiones seguidas en el objetivo para desbloquearla.",
-    "next_step_progress_many": "Te faltan {{count}} sesiones seguidas en el objetivo para desbloquearla.",
+    "next_step_progress_one": "Te falta {{count}} sesión en el objetivo para desbloquearla.",
+    "next_step_progress_other": "Te faltan {{count}} sesiones en el objetivo para desbloquearla.",
+    "next_step_progress_many": "Te faltan {{count}} sesiones en el objetivo para desbloquearla.",
     "record_label": "Récord",
     "catalogue_title": "Ejercicios",
     "count_one": "{{count}} ejercicio",
@@ -1287,9 +1300,9 @@
     "moved_ground": "{{distance}} para el camino que sale de la aldea",
     "moved_outing_note": "Una salida hace crecer el camino. Los jefes y los edificios se pagan en repeticiones.",
     "moved_muscle": "{{muscle}} {{before}} → {{after}} en los últimos 30 días",
-    "moved_rung_left_one": "{{movement}}: {{met}} sesiones seguidas en el objetivo, falta {{count}} para la siguiente etapa",
-    "moved_rung_left_many": "{{movement}}: faltan {{count}} sesiones seguidas en el objetivo para la siguiente etapa",
-    "moved_rung_left_other": "{{movement}}: faltan {{count}} sesiones seguidas en el objetivo para la siguiente etapa",
+    "moved_rung_left_one": "{{movement}}: {{met}} sesiones en el objetivo, falta {{count}} para la siguiente etapa",
+    "moved_rung_left_many": "{{movement}}: faltan {{count}} sesiones en el objetivo para la siguiente etapa",
+    "moved_rung_left_other": "{{movement}}: faltan {{count}} sesiones en el objetivo para la siguiente etapa",
     "moved_rung_earned": "Ejercicio superado: {{movement}}. A continuación: {{next}}",
     "rounds_title_one": "La ronda",
     "rounds_title_many": "Las {{count}} rondas",
@@ -3413,6 +3426,56 @@
         "¡Me pongo al rojo! ¡Devuélveme ese hierro!",
         "¡Un barón no retrocede ante nadie! ¡Y menos ante una aldea!",
         "¡Todo este hierro es mío! ¡Hasta el último clavo!"
+      ]
+    },
+    "high_duchess": {
+      "name": "La Gran Duquesa",
+      "legendaryName": "La Archiduquesa",
+      "victory_line": "Tras tu sesión, la Gran Duquesa devolvió tu barra y se buscó un árbol de verdad.",
+      "arrival": "Esta barra sería una percha aceptable. Me la quedo.",
+      "departure": "Quédate con tu barra. Ni siquiera tiene hojas.",
+      "idle": [
+        "¿Has acabado con esa barra? Me gustaría sentarme.",
+        "Esta mañana he rechazado once árboles. Tu barra, en cambio, está bien recta.",
+        "Toda la aldea levanta la cabeza para hablarme. Así debe ser.",
+        "Los ratones de tu desván me saludan. Me parecen muy educados.",
+        "Una duquesa no se posa en cualquier sitio. Aquí me gustan las vistas."
+      ],
+      "crit": [
+        "He perdido una pluma. De las buenas.",
+        "Mi rama se ha movido. Así que has sido tú.",
+        "Me has despeinado. Nadie se había atrevido."
+      ],
+      "resist": ["Apenas he girado la cabeza.", "Mis plumas lo han amortiguado todo."],
+      "enrage": [
+        "¡Esta barra es mía! ¡Yo la vi primero!",
+        "¡A una duquesa no se la echa!",
+        "¡No me muevo de aquí! ¡Ni una pluma!"
+      ]
+    },
+    "steel_ram": {
+      "name": "Testa de Acero",
+      "legendaryName": "Testa de Oro",
+      "victory_line": "En tu sesión has empujado más tiempo que él. Testa de Acero ha dado media vuelta.",
+      "arrival": "Este camino es mío. Apártate, o apártame tú a mí.",
+      "departure": "No he retrocedido. He dado media vuelta, que es distinto.",
+      "idle": [
+        "Yo empujo, tú empujas. Veremos quién se aburre antes.",
+        "Una vez empujé una colina. Al final se movió.",
+        "Tu Herrero mira mis cuernos. No están en venta.",
+        "Descansa tranquilamente. Yo vigilo el camino.",
+        "No soy terco. Tengo razón, eso es todo."
+      ],
+      "crit": [
+        "He resbalado un paso. No cuenta.",
+        "Mis cuernos todavía resuenan.",
+        "Vaya. Sabes empujar."
+      ],
+      "resist": ["Tengo la cabeza dura, ya sabes.", "¿Has empujado? No me he dado cuenta."],
+      "enrage": [
+        "¡No retrocedo! ¡Cojo carrerilla!",
+        "¡Este camino es mío, de punta a punta!",
+        "¡Aquí el que empuja soy yo!"
       ]
     }
   },

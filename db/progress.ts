@@ -102,16 +102,29 @@ export function toBeat(entry: BeatInput, now: Date): number {
 
 /** Sessions meeting the target before the next variation is considered earned. */
 export const PROGRESSION_SESSIONS_REQUIRED = 3;
+/**
+ * Among how many of the latest sessions on the movement. It used to be three in a row, and a hero
+ * who missed one session in three stayed on wall push-ups for good (simulated over 24 sessions).
+ */
+export const PROGRESSION_SESSIONS_WINDOW = 5;
 
 /**
- * How many of the most recent sessions in a row met their target, capped at what a rung asks for.
+ * How far the latest sessions (most recent first) carry a rung: 3 once three of the last five met
+ * their target, else 3 minus the clean sessions still needed.
  *
- * The run at the head, not a count: `[hit, miss, hit]` used to read as 2, and "1 more time" was
- * then a lie, because one more clean session makes `[hit, hit, miss]`, still not earned.
+ * Counted from what is left, not from the hits: in `[miss, miss, miss, hit, hit]` one more clean
+ * session pushes the oldest hit out of the window, so "1 more" would be a lie.
  */
-export function streakOf(flags: readonly boolean[]): number {
-  const miss = flags.indexOf(false);
-  return Math.min(miss === -1 ? flags.length : miss, PROGRESSION_SESSIONS_REQUIRED);
+export function rungProgress(flags: readonly boolean[]): number {
+  let left = 0;
+  while (
+    left < PROGRESSION_SESSIONS_REQUIRED &&
+    left + flags.slice(0, PROGRESSION_SESSIONS_WINDOW - left).filter(Boolean).length <
+      PROGRESSION_SESSIONS_REQUIRED
+  ) {
+    left++;
+  }
+  return PROGRESSION_SESSIONS_REQUIRED - left;
 }
 
 /**

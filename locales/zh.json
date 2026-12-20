@@ -265,6 +265,7 @@
     "filters_clear": "清除筛选",
     "filter_clear_all": "清除",
     "filter_group_duration": "时长",
+    "filter_group_level": "水平",
     "filter_group_type": "类型",
     "filter_group_muscle": "肌肉",
     "filter_group_equipment": "器械",
@@ -447,6 +448,9 @@
     "leave_confirm": "退出这次冒险",
     "leave_error": "没能退出这次冒险，请重试。",
     "yours_section": "你的冒险",
+    "active_section": "进行中",
+    "active_hint": "打开别的冒险，这里的进度也会保留",
+    "see_all": "查看全部冒险",
     "programmes_section": "训练计划",
     "programmes_hint": "12 次训练，一个目标，最后还有 Boss",
     "short_section": "短期计划",
@@ -557,6 +561,8 @@
     "goal_endurance": "力量与耐力结合",
     "goal_core_back": "强化背部和核心",
     "goal_hard_strength": "让力量更进一步",
+    "goal_pull_up_sets": "连续做引体向上",
+    "goal_diamond": "目标：钻石俯卧撑 3 × 12",
     "filter_all": "全部",
     "filter_strength": "力量",
     "filter_full_body": "全身",
@@ -567,7 +573,14 @@
     "pace_other": "每周 {{count}} 次训练",
     "programme_loop": "同样的训练会再来，变的是你。",
     "done_today": "今天已完成。明天继续。",
-    "choose_next": "选择下一个目标"
+    "choose_next": "选择下一个目标",
+    "chapter_number": "第 {{number}} 章",
+    "chapter_title": "第 {{number}} 章 · {{title}}",
+    "chapter_after": "排在《{{title}}》之后",
+    "chapter_advice": "这一章排在《{{title}}》之后。",
+    "chapter_by_journal": "已开启：从你的日志看，你已经有这个水平了。",
+    "chapter_previous": "查看第 {{number}} 章",
+    "chapter_next": "下一章已开启：{{title}}。现在就去，或者先轻松一周。"
   },
   "boss": {
     "hp": "生命值",
@@ -650,7 +663,7 @@
     "seconds_per_rep": "节奏 {{count}} 秒/次",
     "next_step": "下一阶",
     "next_step_earned": "你已经赢得了它，试试看。",
-    "next_step_progress_other": "连续 {{count}} 次训练达标即可赢得它。",
+    "next_step_progress_other": "再有 {{count}} 次训练达标即可赢得它。",
     "record_label": "纪录",
     "catalogue_title": "动作库",
     "count_other": "{{count}} 个动作",
@@ -1152,7 +1165,7 @@
     "moved_ground": "为出村的大道铺了 {{distance}}",
     "moved_outing_note": "大道靠户外训练垫高，Boss 和建筑用次数支付。",
     "moved_muscle": "最近 30 天{{muscle}} {{before}} → {{after}}",
-    "moved_rung_left_other": "{{movement}}：再连续 {{count}} 次训练达标即可到下一阶",
+    "moved_rung_left_other": "{{movement}}：再有 {{count}} 次训练达标即可到下一阶",
     "moved_rung_earned": "已掌握：{{movement}}。下一个试试：{{next}}",
     "rounds_title_other": "{{count}} 轮",
     "rounds_meta": "每组，再是目标",
@@ -3061,6 +3074,48 @@
         "男爵不对任何人让步！更别说对一个村子！",
         "这些铁全是我的！连最后一颗钉子也是！"
       ]
+    },
+    "high_duchess": {
+      "name": "鸮女公爵",
+      "legendaryName": "鸮女大公",
+      "victory_line": "你练完之后，鸮女公爵把单杠还给了你，自己去找了一棵真正的树。",
+      "arrival": "这根单杠当栖木还算体面。归我了。",
+      "departure": "单杠你留着吧。上面连片叶子都没有。",
+      "idle": [
+        "这根单杠你用完了吗？我想坐一会儿。",
+        "今天早上我拒绝了十一棵树。你这根单杠倒是很直。",
+        "全村人都得仰着头和我说话。理应如此。",
+        "你家阁楼的老鼠会向我问好。它们很有礼貌。",
+        "女公爵可不会随便落脚。这里的风景我喜欢。"
+      ],
+      "crit": [
+        "我掉了一根羽毛。很漂亮的一根。",
+        "我的树枝晃了一下。原来是你。",
+        "我的羽毛都乱了。从来没人敢这样。"
+      ],
+      "resist": ["我只是稍微转了转头。", "全被我的羽毛挡下了。"],
+      "enrage": [
+        "这根单杠是我的！是我先看见的！",
+        "谁也别想赶走女公爵！",
+        "我不走！一根羽毛都不挪！"
+      ]
+    },
+    "steel_ram": {
+      "name": "钢头羊",
+      "legendaryName": "金头羊",
+      "victory_line": "这次训练，你推得比它更久。钢头羊掉头走了。",
+      "arrival": "这条路是我的。你让开，不然就把我推开。",
+      "departure": "我没有后退。我只是掉头，这不一样。",
+      "idle": [
+        "我推，你也推。看谁先觉得没意思。",
+        "有一回我推过一座小山。最后它真的动了。",
+        "你们铁匠老盯着我的角。这可不卖。",
+        "你歇着吧。路我看着。",
+        "我不倔。我只是没说错。"
+      ],
+      "crit": ["我滑了一步。这不算。", "我的角到现在还嗡嗡响。", "哟。你还挺会推。"],
+      "resist": ["你知道的，我头很硬。", "你推了吗？我没注意。"],
+      "enrage": ["我没有后退！我这是助跑！", "这条路从头到尾都是我的！", "在这儿，推的是我！"]
     }
   },
   "rest_messages": {

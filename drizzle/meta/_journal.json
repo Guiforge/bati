@@ -680,6 +680,13 @@
       "when": 1797897600000,
       "tag": "0096_the_last_word",
       "breakpoints": true
+    },
+    {
+      "idx": 97,
+      "version": "6",
+      "when": 1797984000000,
+      "tag": "0097_the_second_chapters",
+      "breakpoints": true
     }
   ]
 }

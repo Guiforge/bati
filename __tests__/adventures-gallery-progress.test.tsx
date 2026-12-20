@@ -89,6 +89,8 @@ jest.mock("@/db", () => ({
   getFinishedRunCountsByAdventure: () => Promise.resolve(mockFinished),
   getRecentSessionHistory: () => Promise.resolve([]),
 }));
+const mockChapters = jest.fn(async (): Promise<unknown[]> => []);
+jest.mock("@/db/chapters", () => ({ listChapters: () => mockChapters() }));
 jest.mock("@/db/questConfig", () => ({
   getAllQuestConfigs: () => Promise.resolve(new Map()),
   startingDifficulty: () => "medium",
@@ -237,10 +239,15 @@ describe("the sections", () => {
     await screen.findByText("Work towards your first pull-up");
 
     await userEvent.press(screen.getByTestId("adventures-filter-strength"));
-    expect(shown()).toEqual(["#The Squire's Path", "programmes-header", "#The Highest Branch"]);
+    expect(shown()).toEqual([
+      "active-header",
+      "#The Squire's Path",
+      "programmes-header",
+      "#The Highest Branch",
+    ]);
 
     await userEvent.press(screen.getByTestId("adventures-filter-full_body"));
-    expect(shown()).toEqual(["#The Squire's Path", "short-header", "-The Golem"]);
+    expect(shown()).toEqual(["active-header", "#The Squire's Path", "short-header", "-The Golem"]);
 
     await userEvent.press(screen.getByTestId("adventures-filter-all"));
     expect(shown()).toContain("#The Mine");
@@ -257,6 +264,7 @@ describe("the sections", () => {
     await screen.findByText("The Golem");
 
     expect(shown()).toEqual([
+      "active-header",
       "#The Golem",
       "programmes-header",
       "#The Highest Branch",
@@ -286,5 +294,55 @@ describe("the sections", () => {
       "-The Golem",
       "-The Highest Branch",
     ]);
+  });
+
+  describe("with a second chapter", () => {
+    const second = { ...adventure(9, "The Second"), enDescription: "d9" };
+    const chapter = (waiting: boolean) => ({
+      adventure: second,
+      number: 2,
+      after: gallery[2],
+      begun: false,
+      waiting,
+      byJournal: false,
+    });
+    afterEach(() => mockChapters.mockResolvedValue([]));
+
+    test("its turn not come, it is a line under the chapter before, under way or not", async () => {
+      mockAdventures.mockResolvedValue([...gallery, second]);
+      mockChapters.mockResolvedValue([chapter(true)]);
+      mockProgress.mockResolvedValue([]);
+      await mount();
+      await screen.findByText("The Golem");
+      expect(shown().slice(0, 3)).toEqual([
+        "programmes-header",
+        "#The Highest Branch",
+        "-Comes after: The Highest Branch",
+      ]);
+      expect(screen.getByText("Chapter 2 · The Second")).toBeTruthy();
+    });
+
+    test("under way, the chapter before still carries it at the top", async () => {
+      mockAdventures.mockResolvedValue([...gallery, second]);
+      mockChapters.mockResolvedValue([chapter(true)]);
+      mockProgress.mockResolvedValue([{ adventureId: 3, completedCount: 7, currentIndex: 7 }]);
+      await mount();
+      await screen.findByText("The Golem");
+      expect(shown().slice(0, 3)).toEqual([
+        "active-header",
+        "#The Highest Branch",
+        "-Comes after: The Highest Branch",
+      ]);
+    });
+
+    test("open, it stands among the others", async () => {
+      mockAdventures.mockResolvedValue([...gallery, second]);
+      mockChapters.mockResolvedValue([chapter(false)]);
+      mockProgress.mockResolvedValue([]);
+      await mount();
+      await screen.findByText("The Golem");
+      expect(screen.queryByText("Comes after: The Highest Branch")).toBeNull();
+      expect(screen.getByText("Chapter 2 · The Second")).toBeTruthy();
+    });
   });
 });

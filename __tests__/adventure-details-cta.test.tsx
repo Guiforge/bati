@@ -27,6 +27,8 @@ jest.mock("@/db/preferences", () => ({
     getOwnedEquipment: async () => mockOwned,
   },
 }));
+const mockChapters = jest.fn(async (): Promise<unknown[]> => []);
+jest.mock("@/db/chapters", () => ({ listChapters: () => mockChapters() }));
 jest.mock("@/db/runGains", () => ({ getLastRunGains: () => mockGains() }));
 const mockQuestConfig = jest.fn<Promise<unknown>, [number]>(async () => null);
 jest.mock("@/db/questConfig", () => ({
@@ -198,6 +200,73 @@ test("a locked step says so to a screen reader alone, and none is in progress be
   // "Finish the previous step to unlock it" stood under every locked row, verbatim. Position on
   // the road says it once, for all of them (UX audit 2026-09-10).
   expect(queryByText("Finish the previous step to unlock it")).toBeNull();
+});
+
+describe("a chapter of a series", () => {
+  const before = { id: 5, enTitle: "The First Part", frTitle: "La première partie" };
+  const chapter = {
+    adventure: { id: 1, enTitle: "The Golem", frTitle: "Le Golem" },
+    number: 2,
+    after: before,
+    begun: false,
+    waiting: true,
+    byJournal: false,
+  };
+  const open = () =>
+    render(
+      <TamaguiProvider config={config} defaultTheme="dark">
+        <AdventureDetailsScreen />
+      </TamaguiProvider>,
+    );
+  beforeEach(() => {
+    mockPush.mockClear();
+    (require("@/db") as { startAdventureRun: jest.Mock }).startAdventureRun.mockClear();
+  });
+  afterEach(() => mockChapters.mockResolvedValue([]));
+
+  test("its turn not come, the page leads to the one before and still starts this one", async () => {
+    mockChapters.mockResolvedValue([chapter]);
+    const db = require("@/db") as { startAdventureRun: jest.Mock };
+    const { findByText, getByTestId } = await open();
+
+    expect(await findByText("This chapter comes after The First Part.")).toBeTruthy();
+    await fireEvent.press(getByTestId("adventure-previous-chapter"));
+    expect(mockPush).toHaveBeenCalledWith("/adventures/5");
+
+    expect(await findByText("Start anyway")).toBeTruthy();
+    await fireEvent.press(getByTestId("adventure-start"));
+    await waitFor(() => expect(db.startAdventureRun).toHaveBeenCalledWith({ adventureId: 1 }));
+  });
+
+  test("open on the journal, it says why and starts like any other", async () => {
+    mockChapters.mockResolvedValue([{ ...chapter, waiting: false, byJournal: true }]);
+    const { findByText, queryByTestId } = await open();
+
+    expect(await findByText("Open: your journal says you are at this level already.")).toBeTruthy();
+    expect(queryByTestId("adventure-previous-chapter")).toBeNull();
+    expect(await findByText("Start Adventure")).toBeTruthy();
+  });
+
+  test("a finished chapter names the next one until it is begun", async () => {
+    const db = require("@/db") as { getFinishedRunCountsByAdventure: jest.Mock };
+    db.getFinishedRunCountsByAdventure.mockResolvedValue(new Map([[1, 1]]));
+    const next = {
+      ...chapter,
+      adventure: { id: 6, enTitle: "The Sequel", frTitle: "La suite" },
+      after: { id: 1, enTitle: "The Golem", frTitle: "Le Golem" },
+      waiting: false,
+    };
+    mockChapters.mockResolvedValue([next]);
+    const first = await open();
+    expect(await first.findByTestId("adventure-next-chapter")).toHaveTextContent(/The Sequel/);
+    await first.unmount();
+
+    mockChapters.mockResolvedValue([{ ...next, begun: true }]);
+    const second = await open();
+    await second.findByTestId("adventure-choose-next");
+    expect(second.queryByTestId("adventure-next-chapter")).toBeNull();
+    db.getFinishedRunCountsByAdventure.mockResolvedValue(new Map());
+  });
 });
 
 test("a completed adventure offers a replay and wears its stars", async () => {
@@ -372,6 +441,16 @@ describe("leaving the playthrough", () => {
     await waitFor(() => expect(queryByTestId("adventure-leave")).toBeNull());
   });
 
+  test("under way, the page still leads to the other adventures and leaves nothing", async () => {
+    db().getActiveAdventureRun.mockResolvedValue(underWay);
+    const { findByTestId } = await renderScreen();
+
+    await fireEvent.press(await findByTestId("adventure-see-all"));
+
+    expect(mockDismissTo).toHaveBeenCalledWith("/adventures");
+    expect(db().leaveAdventureRun).not.toHaveBeenCalled();
+  });
+
   test("cancelling leaves nothing", async () => {
     db().getActiveAdventureRun.mockResolvedValue(underWay);
     const { findByTestId, getByTestId } = await renderScreen();
@@ -386,6 +465,7 @@ describe("leaving the playthrough", () => {
     const first = await renderScreen();
     await first.findByTestId("adventure-start");
     expect(first.queryByTestId("adventure-leave")).toBeNull();
+    expect(first.queryByTestId("adventure-see-all")).toBeNull();
   });
 });
 

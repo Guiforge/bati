@@ -2,9 +2,9 @@
 title: Adventures
 type: system
 status: active
-updated: 2026-12-19
+updated: 2026-12-20
 related: [boss-fights.md, quests.md, session-flow.md, progression.md]
-sources: [db/adventures.ts, db/heroAdventures.ts, db/adventures-narrative.ts, "app/(tabs)/adventures/index.tsx", "app/(tabs)/adventures/[id].tsx"]
+sources: [db/adventures.ts, db/chapters.ts, db/heroAdventures.ts, db/adventures-narrative.ts, "app/(tabs)/adventures/index.tsx", "app/(tabs)/adventures/[id].tsx"]
 ---
 
 # Adventures (Campaigns)
@@ -119,8 +119,9 @@ Campaigns that end with a boss fight:
 ### Programmes (one goal)
 
 A programme is a boss adventure with one training goal, said in its description: twelve sessions,
-about four weeks at three a week. There are three: **The Highest Branch** (pull-up, migration
-`0092`), **The Last Nail** (upper body) and **The Evening Lanterns** (yoga), both in `0094`.
+about four weeks at three a week. There are five: **The Highest Branch** (pull-up, migration
+`0092`), **The Last Nail** (upper body) and **The Evening Lanterns** (yoga), both in `0094`, and two
+second chapters (`0097`, see *Chapters* below).
 
 - **Three quests that come back**, not twelve different ones. The first and the last step are the same
   quest, so what changed between them is the hero.
@@ -141,6 +142,42 @@ about four weeks at three a week. There are three: **The Highest Branch** (pull-
   shows it full screen, under the last quest's name, before the gains.
 
 `__tests__/programmes.test.ts` plays the twelve sessions for three heroes at three levels.
+
+### Under way, and the others
+
+An adventure under way never hides the rest. It leads the tab under "Under way", every other adventure
+stays below it and can be started too, and its page carries "See all adventures" beside "Continue": from
+Home the back arrow returns Home, so the page needs its own way to the list.
+
+### Chapters (a series)
+
+A programme can be followed by a **chapter 2** on the same goal, in the same corner of the story, with
+a monster of its own: the hero hits the same one at every session of a chapter, so a monster that
+came back would last eight weeks.
+
+| Series | Chapter 1 | Chapter 2 | Opened by the journal |
+| --- | --- | --- | --- |
+| Pull-ups | The Highest Branch, Rootfather | **Above the Branch**, the Grand Duchess | 3 × 20 s of Dead Hang |
+| Push-ups | The Last Nail, the Iron Baron | **More Stubborn Than Steel**, Steelhorn | 3 × 8 Push-ups |
+
+`SERIES` ([`constants/adventureShelves.ts`](../../constants/adventureShelves.ts)) holds the order and
+the threshold, `listChapters()` ([`db/chapters.ts`](../../db/chapters.ts)) reads where each one
+stands. Nothing is stored. A chapter stops waiting as soon as one of these is true:
+
+- the chapter before is finished on this phone;
+- it has a run of its own, even one left;
+- the journal shows the threshold in one session, or one clean session on a rung above, and the
+  chapter before is not under way. The threshold falls around its seventh session of twelve, and a
+  hero finishes what they started.
+
+**The order is advice, never a lock.** A waiting chapter is one line under the chapter before it, its
+page leads there, and "Start anyway" starts it. Every quest serves the hero their own rung, so a
+chapter started early is never harder than written. Runs stay on their phone, so a second one opens
+a chapter by the journal or by that button.
+
+Two more rules on top of a programme's: no Table Row in a later chapter (Superman W pulls instead,
+decided 2026-12-20), and three rounds everywhere a pull-up is written, since negatives are new to the
+elbows. A trial that places a strong hero with an empty journal is planned and not built.
 
 A seeded adventure or quest is never renamed or deleted: hero adventures and shared files find the
 game's quests by title.

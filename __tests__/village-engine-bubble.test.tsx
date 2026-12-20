@@ -1,5 +1,5 @@
 import "./helpers/gestureRuntime";
-import { act, fireEvent, render, within } from "@testing-library/react-native";
+import { act, fireEvent, render, renderHook, within } from "@testing-library/react-native";
 import type { ComponentProps } from "react";
 import { AccessibilityInfo, BackHandler, Dimensions } from "react-native";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
@@ -11,10 +11,12 @@ import {
   sessionPanelTarget,
   takeSessionPanel,
 } from "@/components/village/engine/bubble/bubble";
+import { useSessionPanel } from "@/components/village/engine/bubble/useSessionPanel";
 import type { VillageMap } from "@/components/village/engine/VillageMap";
 import { VillageScene } from "@/components/village/VillageScene";
 import * as crestDb from "@/db/crest";
 import * as feedDb from "@/db/milestoneFeed";
+import { preferences } from "@/db/preferences";
 import { type BuildingCode, buildingDefinitions } from "@/db/schema";
 import * as village from "@/db/village";
 import type { PickTarget } from "@/src/engine/pick/pick";
@@ -48,6 +50,14 @@ jest.mock("expo-router", () => ({
 }));
 jest.mock("@/components/common/FlameFlicker", () => ({ FlameFlicker: () => null }));
 let mockReduced = true;
+// RITUEL is off under jest (constants/isoPoc.ts): the cases of the level ritual turn it on, the others keep the app's flag as jest sees it.
+let mockRituel = false;
+jest.mock("@/constants/isoPoc", () =>
+  Object.defineProperty({ ...jest.requireActual("@/constants/isoPoc") }, "RITUEL", {
+    get: () => mockRituel,
+    enumerable: true,
+  }),
+);
 jest.mock("@/hooks/useReducedMotion", () => ({
   ...jest.requireActual("@/hooks/useReducedMotion"),
   useReducedMotion: () => mockReduced,
@@ -120,6 +130,7 @@ describe.each([
     jest.useFakeTimers({ now: new Date(2026, 5, 21, h, m), advanceTimers: true });
     mockParams = {};
     mockReduced = true;
+    mockRituel = false;
     mockMapProps.length = 0;
     jest.spyOn(crestDb, "getCrest").mockResolvedValue(BEAR);
     jest.spyOn(feedDb, "getRecentFeeds").mockResolvedValue({ muscle: {}, style: {}, outing: [] });
@@ -305,11 +316,144 @@ describe.each([
       expect(scene.queryByTestId("iso-bulle-nom", { includeHiddenElements: true })).toBeNull();
     });
   });
+
+  // PR1 item 6: the panel opens 3 s after the map is revealed, the ritual's read is done and no level change is due
+  describe("the end-of-session panel waits for the map, the ritual's read and the level change", () => {
+    const seen = (...ids: string[]) => {
+      mockRituel = true;
+      jest.spyOn(preferences, "getBigFeastsShown").mockResolvedValue(ids);
+      jest.spyOn(preferences, "markBigFeastShown").mockResolvedValue(undefined);
+    };
+    const arm = (key: string) => {
+      mockReduced = false;
+      mockParams = { grown: key };
+      jest.useFakeTimers({
+        now: new Date(2026, 5, 21, h, m),
+        doNotFake: ["nextTick", "queueMicrotask", "setImmediate"],
+      });
+    };
+    const advance = (ms: number) => act(() => jest.advanceTimersByTime(ms));
+    const open = (scene: Awaited<ReturnType<typeof renderVillage>>) =>
+      scene.queryByTestId("iso-bulle-nom");
+
+    test.failing("it stays shut until the map says it is revealed, then opens 3 s later", async () => {
+      arm(`forge:2:3:${label}-ready`);
+      seen("village-level:4");
+      const scene = await renderVillage();
+      await advance(15_000);
+      expect(open(scene)).toBeNull();
+      await act(async () => last()?.onReady?.());
+      await advance(2999);
+      expect(open(scene)).toBeNull();
+      await advance(1);
+      expect((await scene.findByTestId("iso-bulle-nom")).props.accessibilityLabel).toBe(
+        "Forge ready to evolve, Rank 4 of 10",
+      );
+    });
+
+    test.failing("it stays shut until the ritual's read is done, then opens 3 s later", async () => {
+      arm(`forge:2:3:${label}-read`);
+      mockRituel = true;
+      let done: (ids: string[]) => void = () => {};
+      jest.spyOn(preferences, "getBigFeastsShown").mockReturnValue(
+        new Promise<string[]>((resolve) => {
+          done = resolve;
+        }),
+      );
+      jest.spyOn(preferences, "markBigFeastShown").mockResolvedValue(undefined);
+      const scene = await renderVillage();
+      await act(async () => last()?.onReady?.());
+      await advance(15_000);
+      expect(open(scene)).toBeNull();
+      await act(async () => done(["village-level:4"]));
+      await advance(2999);
+      expect(open(scene)).toBeNull();
+      await advance(1);
+      expect(await scene.findByTestId("iso-bulle-nom")).toBeTruthy();
+    });
+
+    test.failing("a level change due holds it; once the ritual is over it still opens, 3 s later", async () => {
+      arm(`forge:2:3:${label}-level`);
+      seen("village-level:3");
+      const scene = await renderVillage();
+      await act(async () => last()?.onReady?.());
+      await advance(15_000);
+      expect(last()?.levelChange).toEqual({ from: 3, to: 4 });
+      expect(open(scene)).toBeNull();
+      await act(async () => last()?.onLevelSeen?.(4));
+      expect(last()?.levelChange).toBeNull();
+      await advance(2999);
+      expect(open(scene)).toBeNull();
+      await advance(1);
+      expect(await scene.findByTestId("iso-bulle-nom")).toBeTruthy();
+    });
+
+    test("reduced motion keeps its 0 ms once the map is revealed and the read is done (guard)", async () => {
+      mockReduced = true;
+      mockParams = { grown: `forge:2:3:${label}-reduced` };
+      jest.useFakeTimers({
+        now: new Date(2026, 5, 21, h, m),
+        doNotFake: ["nextTick", "queueMicrotask", "setImmediate"],
+      });
+      seen("village-level:4");
+      const scene = await renderVillage();
+      await act(async () => last()?.onReady?.());
+      await advance(0);
+      expect(await scene.findByTestId("iso-bulle-nom")).toBeTruthy();
+    });
+  });
+});
+
+describe("the session panel's timer", () => {
+  const open = jest.fn();
+  const props = (over: Partial<Parameters<typeof useSessionPanel>[0]> = {}) => ({
+    armed: true,
+    sessionKey: "timer-rearm",
+    reducedMotion: false,
+    ready: ["forge"] as BuildingCode[],
+    risen: new Set<BuildingCode>(),
+    free: true,
+    open,
+    ...over,
+  });
+  beforeEach(() => {
+    jest.useFakeTimers();
+    open.mockClear();
+  });
+  afterEach(() => jest.useRealTimers());
+
+  test("armed again after being lost, the whole delay starts over (guard)", async () => {
+    const h = await renderHook((p: ReturnType<typeof props>) => useSessionPanel(p), {
+      initialProps: props(),
+    });
+    await act(() => jest.advanceTimersByTime(SESSION_PANEL_MS - 1000));
+    await h.rerender(props({ armed: false }));
+    await act(() => jest.advanceTimersByTime(SESSION_PANEL_MS * 2));
+    expect(open).not.toHaveBeenCalled();
+    await h.rerender(props({ armed: true }));
+    await act(() => jest.advanceTimersByTime(SESSION_PANEL_MS - 1));
+    expect(open).not.toHaveBeenCalled();
+    await act(() => jest.advanceTimersByTime(1));
+    expect(open).toHaveBeenCalledWith("forge");
+    expect(open).toHaveBeenCalledTimes(1);
+  });
+
+  test("reduced motion opens with no delay (guard)", async () => {
+    await renderHook(() =>
+      useSessionPanel(props({ sessionKey: "timer-reduced", reducedMotion: true })),
+    );
+    await act(() => jest.advanceTimersByTime(0));
+    expect(open).toHaveBeenCalledWith("forge");
+  });
 });
 
 describe("the bubble's rules", () => {
+  // PR1 item 6: the brief fixes the delay at 3 s (it was 10 s)
+  test.failing("the session panel waits 3 s after it is armed", () => {
+    expect(SESSION_PANEL_MS).toBe(3000);
+  });
+
   test("a session key opens the panel once, whatever the order of keys", () => {
-    expect(SESSION_PANEL_MS).toBe(10_000);
     expect([
       takeSessionPanel("a"),
       takeSessionPanel("b"),

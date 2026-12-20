@@ -287,6 +287,8 @@ export function VillageMap({
   onWalk,
   waiting,
 }: {
+  /** Stub (PR1 item 6): fired once, when the map is revealed. */
+  onReady?: () => void;
   /** Shown centred over the clear floor while the opening waits past 1 s, unmounted once the map reveals (the tab's flame). */
   waiting?: ReactNode;
   /** G8L-81: called when the camera comes a pinch closer than the opening (true) and back (false): the title folds. */

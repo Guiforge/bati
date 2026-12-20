@@ -61,5 +61,6 @@ export function useChangeRitual(a: {
       .finally(() => setSeen(to));
   };
 
-  return { levelChange, onLevelSeen };
+  // Stub (PR1 item 6): true once the seen-levels read is done.
+  return { levelChange, onLevelSeen, read: true };
 }

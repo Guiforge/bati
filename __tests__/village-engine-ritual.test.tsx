@@ -148,6 +148,7 @@ describe("a level's ritual", () => {
           input,
           drawnLevel: p.drawnLevel,
           ready: true,
+          focused: true,
           reducedMotion: o.reducedMotion ?? false,
           opening: { zoom: 0.6, x: 300, y: 300 },
           area: { w: 412, h: 775 },
@@ -234,7 +235,7 @@ describe("a level's ritual and the tab's focus", () => {
       { initialProps: { focused } },
     );
 
-  test.failing("not focused: nothing plays and nothing is seen, then it plays once focus comes", async () => {
+  test("not focused: nothing plays and nothing is seen, then it plays once focus comes", async () => {
     const onSeen = jest.fn();
     const h = await mount(onSeen, false);
     await advance(30000);
@@ -249,7 +250,7 @@ describe("a level's ritual and the tab's focus", () => {
     expect(onSeen.mock.calls).toEqual([[7]]);
   });
 
-  test.failing("losing focus mid-ritual stops it without marking it seen; refocused, it plays again from the start", async () => {
+  test("losing focus mid-ritual stops it without marking it seen; refocused, it plays again from the start", async () => {
     const onSeen = jest.fn();
     const h = await mount(onSeen, true);
     await advance(10);

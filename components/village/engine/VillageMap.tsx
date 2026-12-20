@@ -247,6 +247,20 @@ const lineOf = <T,>(growth: T | null, level: T | null) => growth ?? level;
 const crossFades = (ritual: boolean | undefined, modes: ClockModes) =>
   ritual === true && modes.reducedMotion;
 
+/** The camera is left to a growth, and to the level ritual (its shots lead it): a double tap does not reframe. */
+const cameraHeld = (growing: boolean, levelRitual: object | null) =>
+  growing || levelRitual !== null;
+
+/** The tap that skipped the level ritual opens nothing. */
+const pickUnlessSkipped = (
+  skipped: boolean,
+  pick: (x: number, y: number) => void,
+  x: number,
+  y: number,
+) => {
+  if (!skipped) pick(x, y);
+};
+
 /** The ritual the objects draw: a claim's on its buildings, else the level's pieces. */
 function ritualOf(
   claim: { ids: readonly BuildingId[]; t: SharedValue<number> } | null,
@@ -486,6 +500,7 @@ export function VillageMap({
     area,
     shoot: (s) => live.current?.cam.focus({ x: s.to.x, y: s.to.y, w: 0, h: 0 }, s.to.zoom, s.ms),
     onSeen: onLevelSeen,
+    focused: modes.focused,
   });
   const pre = openingOn(area, opened, screen, band);
   const cam = useCamera({
@@ -493,7 +508,8 @@ export function VillageMap({
     island: ground.area,
     world: innerWorld(content, drawing.village.villageLevel),
     frame,
-    growing: grown.playing,
+    // a double tap leaves the camera to the growth, and to the level ritual, whose shots lead it
+    growing: cameraHeld(grown.playing, rite.ritual),
     reducedMotion: modes.reducedMotion,
     // the window stands in for the unmeasured area, so the first decode is already at the level the layout will pick
     opening: pre,
@@ -512,7 +528,7 @@ export function VillageMap({
     focused: modes.focused,
     fige: modes.fige,
   });
-  const { tap } = usePick({
+  const { tap: pick } = usePick({
     scene,
     camera: cam.camera,
     shakeY: cam.shakeY,
@@ -520,6 +536,8 @@ export function VillageMap({
     ready: loaded,
     onTap,
   });
+  // The tap that skips the level ritual opens nothing.
+  const tap = (x: number, y: number) => pickUnlessSkipped(rite.skip(), pick, x, y);
   useEffect(() => {
     live.current = { cam, scene, area, frame };
   });
@@ -732,8 +750,8 @@ export function VillageMap({
       onLayout={(e) => setArea({ w: e.nativeEvent.layout.width, h: e.nativeEvent.layout.height })}
       onTouchStart={() => {
         // Any touch skips a growth, deliberately: a pan or pinch start too. Nothing playing, nothing to skip: no commit.
+        // The level ritual is skipped by a single tap only (see `tapOrSkip`).
         if (grown.playing) grown.touch();
-        rite.skip();
         // Only a touch that restarts a stopped chain needs a render to see its new wave.
         const was = waves.end.get();
         touch();

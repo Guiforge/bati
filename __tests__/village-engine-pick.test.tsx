@@ -324,7 +324,7 @@ describe("the level ritual on the real map", () => {
     return { onLevelSeen, onTap };
   };
 
-  test.failing("a touch start does not skip it", async () => {
+  test("a touch start does not skip it", async () => {
     const { onLevelSeen } = await playing();
     await act(() => fireEvent(byId("village-map"), "touchStart"));
     await advance(100);
@@ -345,7 +345,7 @@ describe("the level ritual on the real map", () => {
     expect(onLevelSeen).not.toHaveBeenCalled();
   });
 
-  test.failing("a single tap skips it, marks the change seen once, and opens nothing", async () => {
+  test("a single tap skips it, marks the change seen once, and opens nothing", async () => {
     const { onLevelSeen, onTap } = await playing();
     await tapAt(portrait.w / 2, portrait.h / 2);
     await advance(100);
@@ -357,7 +357,7 @@ describe("the level ritual on the real map", () => {
     expect(onLevelSeen).toHaveBeenCalledTimes(1);
   });
 
-  test.failing("it does not start on a map the tab has not focused", async () => {
+  test("it does not start on a map the tab has not focused", async () => {
     const onLevelSeen = jest.fn();
     await opened(lvl7, {
       levelChange: change,
@@ -367,6 +367,18 @@ describe("the level ritual on the real map", () => {
     await settle();
     await advance(30000);
     expect(onLevelSeen).not.toHaveBeenCalled();
+  });
+
+  test("a double tap neither skips it nor reframes the camera under it", async () => {
+    const { onLevelSeen } = await playing();
+    await pan();
+    await advance(400);
+    const before = villageRuntime.camera;
+    assert(before);
+    await doubleTap();
+    await advance(400);
+    expect(onLevelSeen).not.toHaveBeenCalled();
+    expect(villageRuntime.camera).toEqual(before);
   });
 
   test("left to itself, it plays to its end and is marked seen once (guard)", async () => {

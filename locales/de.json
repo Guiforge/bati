@@ -289,6 +289,7 @@
     "served_easier_rung": "Auf dem Weg zu {{name}}",
     "pin_written": "Stattdessen {{name}} machen",
     "unpin_written": "Zurück zu {{name}}",
+    "rung_rule": "Erreiche dein Ziel in {{required}} deiner letzten {{window}} Einheiten und du gehst zur nächsten Stufe über.",
     "pinned_over": "Deine Wahl, statt {{name}}",
     "swap_exercise": "Diese Übung ersetzen",
     "swap_reason_easier": "Eine leichtere Stufe",

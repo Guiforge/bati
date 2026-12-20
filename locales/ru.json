@@ -305,6 +305,7 @@
     "served_easier_rung": "Цель: {{name}}",
     "pin_written": "Заменить на {{name}}",
     "unpin_written": "Вернуть {{name}}",
+    "rung_rule": "Выполни цель в {{required}} из последних {{window}} занятий, и ты переходишь на следующую ступень.",
     "pinned_over": "Твой выбор, вместо {{name}}",
     "swap_exercise": "Заменить это упражнение",
     "swap_reason_easier": "Более простая ступень",

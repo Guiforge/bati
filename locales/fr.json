@@ -1080,6 +1080,7 @@
     "served_easier_rung": "En route vers {{name}}",
     "pin_written": "Faire {{name}} à la place",
     "unpin_written": "Revenir à {{name}}",
+    "rung_rule": "Atteins ton objectif lors de {{required}} de tes {{window}} dernières séances et tu passes à l'étape suivante.",
     "pinned_over": "Ton choix, à la place de {{name}}",
     "swap_exercise": "Remplacer cet exercice",
     "swap_reason_easier": "Une étape plus facile",

@@ -289,6 +289,7 @@
     "served_easier_rung": "Working up to {{name}}",
     "pin_written": "Do {{name}} instead",
     "unpin_written": "Back to {{name}}",
+    "rung_rule": "Hit your target in {{required}} of your last {{window}} sessions and you move on to the next rung.",
     "pinned_over": "Your choice, instead of {{name}}",
     "swap_exercise": "Replace this exercise",
     "swap_reason_easier": "An easier rung",

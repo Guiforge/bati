@@ -15,7 +15,7 @@ import { Text } from "@/components/common/Text";
 import { ExerciseRow } from "@/components/exercises/ExerciseRow";
 import { MineCaption } from "@/components/exercises/MineCaption";
 import { ForgeButton } from "@/components/forge/ForgeButton";
-import { ChevronLeft, ChevronRight, Link2, Search } from "@/components/icons";
+import { ChevronLeft, ChevronRight, Link2, Map as MapIcon, Search } from "@/components/icons";
 import { getExerciseThumb } from "@/constants/assetMap";
 import {
   buildLeadsTo,
@@ -332,6 +332,22 @@ export default function ExerciseCatalogue() {
               icon: <Link2 size={14} color={`${filters.ladderOnly ? "bgDark" : "primaryText"}`} />,
               active: filters.ladderOnly,
               onPress: toggleLadder,
+            },
+          ]
+        : [],
+    },
+    {
+      // The ladders are easier to read drawn: one entry, its own chip, where the ladder filter is on.
+      key: "paths",
+      label: t("pathTrees.door"),
+      chips: filters.ladderOnly
+        ? [
+            {
+              key: "paths",
+              label: t("pathTrees.door"),
+              icon: <MapIcon size={14} color="primaryText" />,
+              active: false,
+              onPress: () => router.push("/paths" as never),
             },
           ]
         : [],

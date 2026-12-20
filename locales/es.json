@@ -297,6 +297,7 @@
     "served_easier_rung": "De camino a {{name}}",
     "pin_written": "Hacer {{name}} en su lugar",
     "unpin_written": "Volver a {{name}}",
+    "rung_rule": "Cumple tu objetivo en {{required}} de tus últimas {{window}} sesiones y pasas al siguiente peldaño.",
     "pinned_over": "Tu elección, en lugar de {{name}}",
     "swap_exercise": "Sustituir este ejercicio",
     "swap_reason_easier": "Una etapa más fácil",

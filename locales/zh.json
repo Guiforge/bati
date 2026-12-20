@@ -281,6 +281,7 @@
     "served_easier_rung": "正在迈向 {{name}}",
     "pin_written": "改做 {{name}}",
     "unpin_written": "回到 {{name}}",
+    "rung_rule": "最近{{window}}次训练中有{{required}}次达成目标，你就进入下一级。",
     "pinned_over": "你的选择，代替 {{name}}",
     "swap_exercise": "更换这个动作",
     "swap_reason_easier": "更容易的一阶",

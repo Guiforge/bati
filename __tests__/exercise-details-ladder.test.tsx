@@ -152,6 +152,18 @@ describe("the path on the exercise screen", () => {
     await waitFor(() => expect(mockPush).toHaveBeenCalledWith("/exercises/10"));
   });
 
+  it("offers the trees as a separate action, on the tree the movement belongs to", async () => {
+    await mountSummit(1, [false, false, false]);
+
+    await act(async () => {
+      await fireEvent.press(screen.getByText("Paths"));
+    });
+
+    expect(mockPush).toHaveBeenCalledWith("/paths?tree=core");
+    // The card's own press still opens the rung the hero stands on.
+    expect(mockPush).not.toHaveBeenCalledWith("/exercises/10");
+  });
+
   it("declares the path climbed only once the hero has reached its top", async () => {
     await mountSummit(3, [true, true, true], true);
 

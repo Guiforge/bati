@@ -55,7 +55,7 @@ describe("claimableIds, a kept gag", () => {
     expect(claimableIds(kept(gagEntry, { range: 10 }))).toEqual(["watch"]); // another building's floor
   });
 
-  test.failing("a floor of 10 on the upgrade: nothing to evolve", () => {
+  test("a floor of 10 on the upgrade: nothing to evolve", () => {
     expect(claimableIds(kept(gagEntry, { watch: 10 }))).toEqual([]);
   });
 
@@ -71,11 +71,11 @@ describe("gagKeptOf", () => {
   const kept = (drawn: object, bases: object = {}) =>
     gagKeptOf({ drawn, bases, upgrades } as Parameters<typeof gagKeptOf>[0]);
 
-  test.failing("10 for each building drawn at rank 9 or more, nothing under", () => {
+  test("10 for each building drawn at rank 9 or more, nothing under", () => {
     expect(kept({ forge: 9, farm: 10, well: 8, barn: 1 })).toEqual({ forge: 10, farm: 10 });
   });
 
-  test.failing("an upgrade drawn at rank 3 whose claimed base is 9 or more", () => {
+  test("an upgrade drawn at rank 3 whose claimed base is 9 or more", () => {
     expect(kept({ watchtower: 3 }, { watchtower: 9 })).toEqual({ watchtower: 10 });
     expect(kept({ watchtower: 3 }, { watchtower: 10 })).toEqual({ watchtower: 10 });
   });

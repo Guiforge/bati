@@ -527,7 +527,7 @@ describe("gag_10 waits for rank 10 (real content)", () => {
         : slotOf(id, top, { input, bases: { [id]: top } }),
     )?.find((p) => /gag_\d+$/.test(p.visual))?.visual;
 
-  test.failing("gag_10 starts at rank 10, an upgrade's at rank 3 over base 10", () => {
+  test("gag_10 starts at rank 10, an upgrade's at rank 3 over base 10", () => {
     const wrong = [
       ...RANKED.filter((id) => JSON.stringify(beat(id, "gag_10")?.from) !== '{"rank":10}'),
       ...UPGRADES.filter(
@@ -537,13 +537,13 @@ describe("gag_10 waits for rank 10 (real content)", () => {
     expect(wrong).toEqual([]);
   });
 
-  test.failing("at rank 9 the eight buildings with a gag_9 show it", () => {
+  test("at rank 9 the eight buildings with a gag_9 show it", () => {
     expect(Object.fromEntries(WITH_GAG_9.map((id) => [id, gagAt(id, 9)]))).toEqual(
       Object.fromEntries(WITH_GAG_9.map((id) => [id, "elements/gag_9"])),
     );
   });
 
-  test.failing("no building shows its gag_10 before rank 10", () => {
+  test("no building shows its gag_10 before rank 10", () => {
     expect([...RANKED, ...UPGRADES].filter((id) => gagAt(id, 9) === "elements/gag_10")).toEqual([]);
   });
 
@@ -576,14 +576,14 @@ describe("gagFloor keeps the gag", () => {
   const gagOf = (slot: Part[] | undefined) =>
     frontOf(slot)?.find((p) => /^g\d+$/.test(p.visual))?.visual;
 
-  test.failing("rank 9 with a floor of 10 shows the rank-10 gag", () => {
+  test("rank 9 with a floor of 10 shows the rank-10 gag", () => {
     expect(gagOf(slotOf("forge", 9, { patch: gagIn }))).toBe("g2");
     expect(gagOf(slotOf("forge", 9, { patch: gagIn, input: { gagFloor: { forge: 10 } } }))).toBe(
       "g10",
     );
   });
 
-  test.failing("an upgrade's gag reads the floor on its base (rank 3 over base 9)", () => {
+  test("an upgrade's gag reads the floor on its base (rank 3 over base 9)", () => {
     const patch = (b: Building) => {
       b.gag.beats = [
         { from: at(1), visual: "g1" },
@@ -602,7 +602,7 @@ describe("gagFloor keeps the gag", () => {
     expect(run(10)).toBe("g10");
   });
 
-  test.failing("the floor moves the gag only: body, teasers, add-ons, night sprites and banner stay", () => {
+  test("the floor moves the gag only: body, teasers, add-ons, night sprites and banner stay", () => {
     const patch = (b: Building) => {
       gagIn(b);
       b.addOns = [{ layer: "front", from: at(10), visual: "ao_front" }];
@@ -635,7 +635,7 @@ describe("the windmill's sails turn about the hub", () => {
       (p) => p.part === "parts" && p.pivot,
     )?.pivot;
 
-  test.failing("ranks 1 to 4: the sails' pivot is the stage's hub", () => {
+  test("ranks 1 to 4: the sails' pivot is the stage's hub", () => {
     expect([1, 2, 3, 4].map(pivotAt)).toEqual(
       [1, 2, 3, 4].map((r) => points[`hub_${STAGE[r - 1]}`]),
     );

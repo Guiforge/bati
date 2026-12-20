@@ -10,7 +10,7 @@ import { villageInput } from "@/tools/engine/scene-cmd";
 // The map draws the band it HELD, not the live input's: a clock that turns dusk while the map is open changes nothing
 // under the player's eyes until the next rest pose (the guardian's day and band follow the same rule, useWave `opened`).
 const colours = rawColors as Record<string, string>;
-const on = { focused: true, reducedMotion: false, fige: false, e2e: false };
+const on = { focused: true, reducedMotion: false, fige: false, e2e: false, paused: false };
 const input = (band: "day" | "dusk") => villageInput(6, "day", null, "standard", 1, band);
 const wash = () =>
   ["ambiance-wash", "beyond-wash"].map((id) => {

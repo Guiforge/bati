@@ -690,6 +690,20 @@ export function claimBases(
   return run;
 }
 
+const GAG_KEPT_KEY = "villageGagKept";
+
+/** The rank each building's gag stays at (`SceneInput.gagFloor`), same shape and parser as the claimed stages; null while the key is absent. */
+export async function getGagKept(): Promise<ClaimedStages | null> {
+  const raw = await getPreference(GAG_KEPT_KEY);
+  return raw === null ? null : parseClaimed(raw);
+}
+
+/** Writes `kept` only when the key is absent; an empty object counts as written. Resolves true when it wrote. */
+// red stub: the green commit writes it
+export function writeGagKeptOnce(_: ClaimedStages): Promise<boolean> {
+  return Promise.resolve(false);
+}
+
 /**
  * Buildings are a pure function of training history — no unlock button, no resource
  * spending, nothing to migrate. The `village_buildings` / `village_stats` tables stay

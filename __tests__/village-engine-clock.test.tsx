@@ -136,7 +136,7 @@ describe("the village clock and the quality level", () => {
 // PR1 item 3: the last 1000 ms of a life play in 2000 ms with Easing.out(Easing.quad), and end exactly on lifeTarget
 describe("the village clock's ease-out", () => {
   const EASE_FROM = LIFE - 1000;
-  test.failing("the last second of the clock takes 2 s, slowing down, and ends exactly on lifeTarget", async () => {
+  test("the last second of the clock takes 2 s, slowing down, and ends exactly on lifeTarget", async () => {
     const { result } = await renderHook(() => useClock("rich", on));
     await flush();
     await advance(EASE_FROM);
@@ -155,7 +155,7 @@ describe("the village clock's ease-out", () => {
     expect(jest.getTimerCount()).toBe(0);
   });
 
-  test.failing("the ease slows the clock: 187 ms of it in real 1.0 to 1.5 s, 62 ms in 1.5 to 2.0 s", async () => {
+  test("the ease slows the clock: 187 ms of it in real 1.0 to 1.5 s, 62 ms in 1.5 to 2.0 s", async () => {
     const { result } = await renderHook(() => useClock("rich", on));
     await flush();
     await advance(EASE_FROM + 1000);
@@ -170,7 +170,7 @@ describe("the village clock's ease-out", () => {
     expect(r).toBe(LIFE);
   });
 
-  test.failing("a touch during the ease extends the life as today, and the waves keep the chain's first and end", async () => {
+  test("a touch during the ease extends the life as today, and the waves keep the chain's first and end", async () => {
     const { result } = await renderHook(() => useClock("rich", on));
     await flush();
     const { first, end } = result.current.waves;

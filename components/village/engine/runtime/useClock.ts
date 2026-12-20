@@ -5,6 +5,7 @@ import {
   Easing,
   type SharedValue,
   useSharedValue,
+  withSequence,
   withTiming,
 } from "react-native-reanimated";
 import { scheduleOnRN } from "react-native-worklets";
@@ -22,6 +23,9 @@ export type ClockModes = {
   /** A drawer over the map with nothing playing on it: stops the clock like a mode. Read by useClock only, never mixed with `focused`. */
   paused?: boolean;
 };
+
+/** The last stretch of a life: it plays in twice its length, slowing to a stop on the rest pose. */
+const EASE_MS = 1000;
 
 // Max: a second map that never ran (or ran less) cannot roll the shared clock back.
 const store = (t: number) => {
@@ -98,11 +102,18 @@ export function useClock(
     // A stopped clock (life over, or a mode ended the wave) starts a new chain; a touch mid-life only extends it.
     if (from >= end.get()) first.set(from);
     end.set(target);
+    // Linear at the clock's own speed, then the last EASE_MS (or all of a shorter life) out-quad over twice the time.
+    // Out-quad opens at slope 1 over its double duration: no kink where the two meet. The callback is on the
+    // second part only, so it fires when the whole life is done; a cancel stops both.
+    const ease = Math.min(EASE_MS, target - from);
     t.set(
-      withTiming(target, { duration: target - from, easing: Easing.linear }, (done) => {
-        "worklet";
-        if (done) scheduleOnRN(store, target);
-      }),
+      withSequence(
+        withTiming(target - ease, { duration: target - ease - from, easing: Easing.linear }),
+        withTiming(target, { duration: 2 * ease, easing: Easing.out(Easing.quad) }, (done) => {
+          "worklet";
+          if (done) scheduleOnRN(store, target);
+        }),
+      ),
     );
   };
 

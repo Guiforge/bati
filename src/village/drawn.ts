@@ -78,6 +78,7 @@ export function claimableIds({
       gates = collect(entry, [], new Set(entry.gag?.beats.map((b) => b.from)));
       gatesOf.set(entry, gates);
     }
+    const floor = gagFloor?.[id] ?? 0;
     return (
       stageAt(now) !== stageAt(seen) ||
       gates.some(
@@ -86,7 +87,7 @@ export function claimableIds({
           seen < g.base &&
           g.base <= now &&
           // a kept gag is not an Evolve, from one step below its floor (as slots.ts lifts it)
-          !(g.gag && g.base <= (gagFloor?.[id] ?? 0) && seen >= (gagFloor?.[id] ?? 0) - 1),
+          !(g.gag && g.base <= floor && seen >= floor - 1),
       )
     );
   });
@@ -103,12 +104,12 @@ export function gagKeptOf({
   upgrades: Readonly<Partial<Record<BuildingId, BuildingId>>>;
 }): Ranks {
   return Object.fromEntries(
-    (Object.keys(drawn) as BuildingId[])
-      .filter((id) =>
-        upgrades[id] === undefined
-          ? (drawn[id] ?? 0) >= 9
-          : (drawn[id] ?? 0) >= 3 && (bases[id] ?? 0) >= 9,
+    Object.entries(drawn)
+      .filter(([id, rank]) =>
+        upgrades[id as BuildingId] === undefined
+          ? rank >= 9
+          : rank >= 3 && (bases[id as BuildingId] ?? 0) >= 9,
       )
-      .map((id) => [id, 10]),
+      .map(([id]) => [id, 10]),
   );
 }

@@ -484,7 +484,7 @@ describe.each([
         expect(edges.length).toBeGreaterThanOrEqual(2);
       });
 
-      test.failing.each(edges)(
+      test.each(edges)(
         "the map's band changes at the edge of %i:00 with nobody touching it",
         async (hr) => {
           const start = new Date(at(hr).getTime() - 30_000);
@@ -499,7 +499,7 @@ describe.each([
         },
       );
 
-      test.failing("coming back to the app re-reads the band, with no timer firing", async () => {
+      test("coming back to the app re-reads the band, with no timer firing", async () => {
         fake(at(12));
         const far = hours.find((hr) => band(at(hr)) !== band(at(12))) ?? 12;
         await renderVillage();
@@ -511,7 +511,7 @@ describe.each([
         expect(last()?.input.band).toBe(band(at(far)));
       });
 
-      test.failing("the day the map was opened with is re-read at the same moment", async () => {
+      test("the day the map was opened with is re-read at the same moment", async () => {
         fake(at(22));
         await renderVillage();
         const opened = last()?.input.day;
@@ -522,7 +522,7 @@ describe.each([
         expect(last()?.input.day).not.toBe(opened);
       });
 
-      test.failing("the timer to the next edge is armed, and cleared when the screen unmounts", async () => {
+      test("the timer to the next edge is armed, and cleared when the screen unmounts", async () => {
         fake(at(12));
         const set = jest.spyOn(globalThis, "setTimeout");
         const clear = jest.spyOn(globalThis, "clearTimeout");

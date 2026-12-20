@@ -61,6 +61,7 @@ import { amorce } from "@/components/village/rankRise";
 import { groupFamilies } from "@/components/village/rows";
 import { BEST_MAX, rememberShownBest, shownBest, trainingOf } from "@/components/village/training";
 import { useChangeRitual } from "@/components/village/useChangeRitual";
+import { useDayTurn } from "@/components/village/useDayTurn";
 import { VillageDetailSheet, type VillageSelection } from "@/components/village/VillageDetailSheet";
 import { VillageBandeau, VillageDrawer } from "@/components/village/VillageDrawer";
 import { VillageEmbers } from "@/components/village/VillageEmbers";
@@ -299,9 +300,6 @@ export function VillageScene({ iso = INTEGRATION }: { iso?: boolean } = {}) {
   const risen = new Set(growth.map((g) => g.code));
 
   const [scene, setScene] = useState<VillageSceneData | null>(null);
-  // The day the village opened with: its inhabitants and gags are drawn from it and do not re-roll at midnight while
-  // the screen stays on (the guardian's own pin is useWave's `opened`).
-  const [openedDay] = useState(() => jourDe(Date.now(), new Date().getTimezoneOffset()));
   const [feeds, setFeeds] = useState<RecentFeeds | null>(null);
   // Read with the scene, in the same focus: one answer for the whole header, so the glow is never
   // drawn for a hero whose crest has simply not arrived yet.
@@ -385,6 +383,10 @@ export function VillageScene({ iso = INTEGRATION }: { iso?: boolean } = {}) {
     useState<Awaited<ReturnType<typeof getFirstSession>>>(null);
   const focused = useIsFocused();
   const plus = usePlus();
+  // The day the village was opened with, re-read at each band edge and on the return to the app: its inhabitants and
+  // gags are drawn from it and do not re-roll at midnight while the screen stays on (the guardian's own pin is
+  // useWave's `opened`). The same clock re-renders the screen so the band below follows the hour.
+  const openedDay = useDayTurn(JOUR_SEUL && !plus);
   const fige = useContext(FigeContext);
   // The claim the map was asked to play, until it reports it through onClaim: one at a time.
   const [request, setRequest] = useState<ClaimRequest | undefined>(undefined);

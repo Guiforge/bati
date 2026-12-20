@@ -85,10 +85,10 @@ gag, and an upgrade's rank is never lifted, only a claimed base of 9.
 - Written once, by `writeGagKeptOnce` (`db/village.ts`, in the claims' queue), only when the key is absent
   and the scene, the stages and the bases were all read without error, after the visit's amorce
   (`components/village/useGagKept.ts`). `{}` counts as written. A failed read or write rejects, is reported
-  with `reportError`, and the next visit tries again. A failed read of the bases reaches the hook as `null`,
-  never as `{}`.
-- Until the write lands, the map reads the floor the first complete read decided, so the gag does not blink
-  off on the first visit after the update.
+  with `reportError`, and the next app start tries again (the hook does not retry on focus). A failed read of
+  the bases reaches the hook as `null`, never as `{}`.
+- Until the write lands, the map reads the floor the first complete read decided. Before that read is complete
+  (scene, stages, bases, amorce), the first visit after the update may draw a few frames without the gag.
 - Restore: in `MAX_MERGED_ON_RESTORE` (`db/backup.ts`), max per building across the phone and the backup, like
   the claims; never in `DEVICE_LOCAL_PREFERENCES`. A backup without the key restores without it, whatever the
   phone holds: the next visit decides again from the restored village.

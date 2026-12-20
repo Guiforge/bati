@@ -18,8 +18,9 @@ export type GagKeptInput = {
 
 /**
  * Writes `villageGagKept` once, when the key is absent and everything it reads was read. A failure is reported and the
- * next visit retries. Returns the floor the map reads (`SceneInput.gagFloor`): the stored key, or, while it is absent,
- * what the first complete read decided and is about to write, so the gag does not blink off on the visit that updates.
+ * next mount of the village screen (in practice the next app start) retries: a failed write is not retried on focus. Returns the floor the map reads (`SceneInput.gagFloor`): the stored key, or, while it is absent,
+ * what the first complete read decided and is about to write. Before both, null: the first visit after the update may
+ * draw a few frames without the gag.
  */
 export function useGagKept({
   levels,
@@ -38,7 +39,10 @@ export function useGagKept({
   useEffect(() => {
     getGagKept()
       .then(setStored)
-      .catch((error) => reportError("village.gagKept", error));
+      .catch((error) => {
+        reportError("village.gagKept", error);
+        setStored(null); // as absent: writeGagKeptOnce reads the key again before it writes
+      });
   }, []);
   useEffect(() => {
     if (decided === null) return;

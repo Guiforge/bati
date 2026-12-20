@@ -6,6 +6,9 @@ import type { BuildingId } from "@/src/engine/scene/types";
 // `villageGagKept` (rank-9 gags a hero keeps): a preference of the shape of the claimed stages, written once.
 let mockStore: Record<string, string> = {};
 let mockGetFails = false;
+let mockGetFailsOnce = false;
+const mockReport = jest.fn();
+jest.mock("@/src/reportError", () => ({ reportError: (...a: unknown[]) => mockReport(...a) }));
 let mockSetFails = false;
 const mockSet = jest.fn((key: string, value: string) => {
   if (mockSetFails) return Promise.reject(new Error("write failed"));
@@ -14,10 +17,13 @@ const mockSet = jest.fn((key: string, value: string) => {
 });
 jest.mock("@/db/client", () => ({ db: {}, schema: {}, runMigrations: jest.fn() }));
 jest.mock("@/db/preferences", () => ({
-  getPreference: (key: string) =>
-    mockGetFails
-      ? Promise.reject(new Error("read failed"))
-      : Promise.resolve(mockStore[key] ?? null),
+  getPreference: (key: string) => {
+    if (mockGetFails || mockGetFailsOnce) {
+      mockGetFailsOnce = false;
+      return Promise.reject(new Error("read failed"));
+    }
+    return Promise.resolve(mockStore[key] ?? null);
+  },
   setPreference: (key: string, value: string) => mockSet(key, value),
 }));
 
@@ -26,8 +32,10 @@ const KEY = "villageGagKept";
 beforeEach(() => {
   mockStore = {};
   mockGetFails = false;
+  mockGetFailsOnce = false;
   mockSetFails = false;
   mockSet.mockClear();
+  mockReport.mockClear();
 });
 
 describe("getGagKept and writeGagKeptOnce", () => {
@@ -139,6 +147,18 @@ describe("useGagKept", () => {
     await renderHook(() => useGagKept({ ...ready, ...patch }));
     await settle();
     expect(mockSet).not.toHaveBeenCalled();
+  });
+
+  test("a failed read of the key is reported, and the floor follows the write that lands", async () => {
+    mockGetFailsOnce = true;
+    const { result } = await renderHook(() => useGagKept(ready));
+    await waitFor(() =>
+      expect(written()).toEqual({ forge: 10, archery_range: 10, watchtower: 10 }),
+    );
+    expect(mockReport).toHaveBeenCalledWith("village.gagKept", expect.any(Error));
+    await waitFor(() =>
+      expect(result.current).toEqual({ forge: 10, archery_range: 10, watchtower: 10 }),
+    );
   });
 
   test("a failed bases read writes nothing, and the next visit tries again", async () => {

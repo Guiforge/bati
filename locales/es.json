@@ -281,6 +281,7 @@
     "filters_clear": "Quitar filtros",
     "filter_clear_all": "Quitar",
     "filter_group_duration": "Duración",
+    "filter_group_level": "Nivel",
     "filter_group_type": "Tipo",
     "filter_group_muscle": "Músculos",
     "filter_group_equipment": "Material",

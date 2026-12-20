@@ -7,6 +7,7 @@ import {
   rankQuests,
   toggleInSet,
 } from "@/constants/questFilters";
+import type { TrainingLevel } from "@/db/preferences";
 import {
   type EquipmentCode,
   type ExerciseStyle,
@@ -26,7 +27,9 @@ const quest = (
   archetype: QuestType | null = null,
   outside = false,
   styles: ExerciseStyle[] = [],
+  level: TrainingLevel = "regular",
 ) => ({
+  level,
   muscles,
   equipment,
   durationSeconds,
@@ -140,6 +143,27 @@ describe("the style dimension", () => {
     expect(matchesFilters(mixed, { ...asking("calisthenics"), ...chest })).toBe(true);
     expect(matchesFilters(yoga, { ...asking("yoga"), ...chest })).toBe(false);
   });
+});
+
+test("type and style share a pill, so together they are a union", () => {
+  const strength = quest(["chest"], ["none"], 600, "strength", false, ["strength"]);
+  const yoga = quest(["back"], ["none"], 600, "mobility", false, ["yoga"]);
+  const cardio = quest(["legs"], ["none"], 600, "metabolic", false, ["cardio"]);
+  const f = filters({ archetypes: new Set(["strength"]), styles: new Set(["yoga"]) });
+
+  expect([strength, yoga, cardio].filter((q) => matchesFilters(q, f))).toEqual([strength, yoga]);
+});
+
+test("levels are a union, and intersect the other dimensions", () => {
+  const at = (level: TrainingLevel) =>
+    quest(["chest"], ["none"], 600, null, false, ["strength"], level);
+  const all = [at("beginner"), at("regular"), at("advanced")];
+  const keep = (over: Partial<QuestFilters>) =>
+    all.filter((q) => matchesFilters(q, filters(over))).map((q) => q.level);
+
+  expect(keep({ levels: new Set(["beginner"]) })).toEqual(["beginner"]);
+  expect(keep({ levels: new Set(["beginner", "advanced"]) })).toEqual(["beginner", "advanced"]);
+  expect(keep({ levels: new Set(["beginner"]), muscles: new Set(["legs"]) })).toEqual([]);
 });
 
 test.each(["en", "fr", "de", "es", "ru", "zh"])(

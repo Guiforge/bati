@@ -1,3 +1,4 @@
+import assert from "node:assert/strict";
 import { act, fireEvent, render, screen } from "@testing-library/react-native";
 import { TamaguiProvider } from "tamagui";
 
@@ -56,12 +57,19 @@ jest.mock("@legendapp/list/react-native", () => ({
   },
 }));
 
-const mockExercise = (id: number, style: string, muscle: string) => ({
+const mockExercise = (
+  id: number,
+  style: string,
+  muscle: string,
+  difficulty = "medium",
+  equipment = "none",
+) => ({
   id,
   enName: `Move ${id}`,
   style,
-  equipment: "none",
-  difficulty: "medium",
+  imagePath: `move-${id}`,
+  equipment,
+  difficulty,
   muscles: [muscle],
   pattern: null,
   secondsPerRep: 3,
@@ -79,12 +87,18 @@ const mockQuest = (id: number, title: string, exerciseId: number) => ({
 });
 const mockQuests = [mockQuest(1, "Still Grove", 1), mockQuest(2, "Iron Dawn", 2)];
 
+const mockPreviews = new Map<number, { seconds: number; xp: number; movements: number[] }>();
+
 jest.mock("@/db", () => ({
   ...jest.requireActual("@/db"),
   listQuestTemplates: () => Promise.resolve(mockQuests),
   listExercises: () =>
-    Promise.resolve([mockExercise(1, "yoga", "back"), mockExercise(2, "strength", "chest")]),
-  previewQuests: () => Promise.resolve(new Map()),
+    Promise.resolve([
+      mockExercise(1, "yoga", "back", "easy"),
+      mockExercise(2, "strength", "chest"),
+      mockExercise(3, "strength", "back", "hard", "pullup_bar"),
+    ]),
+  previewQuests: () => Promise.resolve(mockPreviews),
   getEligibleQuestIds: () => Promise.resolve(new Set()),
 }));
 jest.mock("@/db/questConfig", () => ({ getAllQuestConfigs: () => Promise.resolve(new Map()) }));
@@ -136,4 +150,30 @@ test("the same link applies again after the filters were cleared", async () => {
   await follow({ style: "yoga" });
 
   expect(screen.queryByText("Iron Dawn")).toBeNull();
+});
+
+test("the level pill keeps the quests written for that level", async () => {
+  await mount({});
+  await screen.findByText("Still Grove");
+
+  await fireEvent.press(screen.getByLabelText("Level"));
+  // The rail's chip comes before the same word on the cards.
+  const [beginner] = screen.getAllByText("Beginner");
+  assert(beginner);
+  await fireEvent.press(beginner);
+
+  expect(screen.getByText("Still Grove")).toBeTruthy();
+  expect(screen.queryByText("Iron Dawn")).toBeNull();
+});
+
+test("a card draws the movements this hero will run, and names the gear they need", async () => {
+  // Written with one movement, served as two: what is served is what the card shows.
+  mockPreviews.set(1, { seconds: 600, xp: 10, movements: [2, 3] });
+  await mount({});
+  await screen.findByText("Still Grove");
+
+  expect(screen.getAllByTestId("quest-card-movements")).toHaveLength(1);
+  expect(screen.getByLabelText("Move 2, Move 3")).toBeTruthy();
+  expect(screen.getByText("Pull-up bar")).toBeTruthy();
+  mockPreviews.clear();
 });

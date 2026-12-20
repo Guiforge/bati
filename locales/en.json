@@ -273,6 +273,7 @@
     "filters_clear": "Clear filters",
     "filter_clear_all": "Clear",
     "filter_group_duration": "Duration",
+    "filter_group_level": "Level",
     "filter_group_type": "Type",
     "filter_group_muscle": "Muscles",
     "filter_group_equipment": "Equipment",

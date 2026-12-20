@@ -1,3 +1,4 @@
+import type { TrainingLevel } from "@/db/preferences";
 import type { EquipmentCode, ExerciseStyle, MuscleCode, QuestType } from "@/db/schema";
 
 /**
@@ -15,7 +16,11 @@ export const DURATION_BUCKETS: DurationBucket[] = ["short", "medium", "long"];
  */
 export const QUEST_STYLES = ["calisthenics", "yoga"] as const satisfies readonly ExerciseStyle[];
 
+/** The words the cards wear (`quests.written_for_*`), easiest first. */
+export const QUEST_LEVELS: readonly TrainingLevel[] = ["beginner", "regular", "advanced"];
+
 export type QuestFilters = {
+  levels: Set<TrainingLevel>;
   muscles: Set<MuscleCode>;
   equipment: Set<EquipmentCode>;
   archetypes: Set<QuestType>;
@@ -30,6 +35,7 @@ export type QuestFilters = {
 };
 
 export const NO_FILTERS: QuestFilters = {
+  levels: new Set(),
   muscles: new Set(),
   equipment: new Set(),
   archetypes: new Set(),
@@ -40,6 +46,8 @@ export const NO_FILTERS: QuestFilters = {
 
 /** Only what filtering reads — QuestMeta satisfies it structurally. */
 type Filterable = {
+  /** Who the quest is written for, as its card says. */
+  level: TrainingLevel;
   muscles: MuscleCode[];
   equipment: EquipmentCode[];
   /** Null on user-authored quests, which declare no archetype. */
@@ -74,12 +82,13 @@ export function matchesFilters(quest: Filterable, filters: QuestFilters): boolea
   ) {
     return false;
   }
-  // A hero training for strength can now say so. Quests with no archetype drop out of an
-  // archetype filter rather than matching everything — "Strength" must mean strength.
-  if (filters.archetypes.size > 0) {
-    if (quest.archetype === null || !filters.archetypes.has(quest.archetype)) return false;
+  if (filters.levels.size > 0 && !filters.levels.has(quest.level)) return false;
+  // Types and styles share one pill, so they are one dimension: "Strength" and "Yoga" together ask
+  // for either. A quest with no archetype still drops out of a type: "Strength" must mean strength.
+  if (filters.archetypes.size > 0 || filters.styles.size > 0) {
+    const ofType = quest.archetype !== null && filters.archetypes.has(quest.archetype);
+    if (!ofType && !quest.styles.some((s) => filters.styles.has(s))) return false;
   }
-  if (filters.styles.size > 0 && !quest.styles.some((s) => filters.styles.has(s))) return false;
   // The only chip that says "leave the house". An expedition declares `metabolic` like every
   // other continuous-effort session and carries no muscles at all, so every other dimension
   // either files it under Cardio or drops it — three quests out of 41 with no way to ask for them.

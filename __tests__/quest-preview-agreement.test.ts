@@ -65,6 +65,11 @@ describe("a quest card and its screen quote the same numbers", () => {
       .run(Number(info.lastInsertRowid), exerciseId, unit, value, unit, value, at);
   }
 
+  /** The movements a screen lists, once each: what the card draws. */
+  const movementsOf = (quest: { exercises: { exercise: { id: number } }[] }) => [
+    ...new Set(quest.exercises.map((slot) => slot.exercise.id)),
+  ];
+
   /**
    * Every seeded quest, priced both ways. Returns the quests whose two answers differ, named, so
    * a failure says which quest and by how much rather than "expected 27 to be 0".
@@ -102,11 +107,9 @@ describe("a quest card and its screen quote the same numbers", () => {
       const seconds = estimate.estimateQuestSeconds(screen);
       const reward = xp.estimateQuestXp(screen, level);
 
-      if (card?.xp !== reward || card.seconds !== seconds) {
-        out.push(
-          `${template.enTitle}: card ${card?.seconds}s/+${card?.xp}XP, screen ${seconds}s/+${reward}XP`,
-        );
-      }
+      const drawn = JSON.stringify(card);
+      const listed = JSON.stringify({ seconds, xp: reward, movements: movementsOf(screen) });
+      if (drawn !== listed) out.push(`${template.enTitle}: card ${drawn}, screen ${listed}`);
     }
     return out;
   }
@@ -183,6 +186,7 @@ describe("a quest card and its screen quote the same numbers", () => {
         expect(cards.get(template.id)).toEqual({
           seconds: estimate.estimateQuestSeconds(loaded.quest),
           xp: xp.estimateQuestXp(loaded.quest, loaded.level),
+          movements: movementsOf(loaded.quest),
         });
         if ((cards.get(template.id)?.seconds ?? 0) < (before.get(template.id)?.seconds ?? 0)) {
           lightened++;

@@ -465,6 +465,9 @@
     "empty_title": "Noch keine Abenteuer",
     "empty_subtitle": "Schau bald wieder vorbei. Das Dorf bereitet Abenteuer vor.",
     "yours_section": "Deine Abenteuer",
+    "active_section": "Läuft gerade",
+    "active_hint": "Dein Platz bleibt dir, auch wenn du ein anderes öffnest",
+    "see_all": "Alle Abenteuer ansehen",
     "programmes_section": "Programme",
     "programmes_hint": "12 Einheiten für ein Ziel, mit einem Boss am Ende",
     "short_section": "Kurze Programme",
@@ -580,6 +583,8 @@
     "goal_endurance": "Verbinde Kraft und Ausdauer",
     "goal_core_back": "Stärke Rücken und Rumpf",
     "goal_hard_strength": "Bring deine Kraft weiter",
+    "goal_pull_up_sets": "Mach mehrere Klimmzüge am Stück",
+    "goal_diamond": "Peil 3 × 12 Diamant-Liegestütze an",
     "filter_all": "Alle",
     "filter_strength": "Kraft",
     "filter_full_body": "Ganzkörper",
@@ -592,7 +597,14 @@
     "pace_other": "{{count}} Einheiten pro Woche",
     "programme_loop": "Dieselben Einheiten kommen wieder. Was sich ändert, bist du.",
     "done_today": "Für heute geschafft. Morgen geht es weiter.",
-    "choose_next": "Mein nächstes Ziel wählen"
+    "choose_next": "Mein nächstes Ziel wählen",
+    "chapter_number": "Kapitel {{number}}",
+    "chapter_title": "Kapitel {{number}} · {{title}}",
+    "chapter_after": "Kommt nach: {{title}}",
+    "chapter_advice": "Dieses Kapitel kommt nach „{{title}}“.",
+    "chapter_by_journal": "Offen: Laut deinem Tagebuch hast du das Niveau schon.",
+    "chapter_previous": "Kapitel {{number}} ansehen",
+    "chapter_next": "Das nächste Kapitel ist offen: {{title}}. Leg los, oder gönn dir erst eine ruhige Woche."
   },
   "boss": {
     "hp": "LP",
@@ -3306,6 +3318,59 @@
         "Ich glühe! Gib mir das Eisen!",
         "Ein Baron weicht vor niemandem! Schon gar nicht vor einem Dorf!",
         "Das ganze Eisen gehört mir! Bis zum letzten Nagel!"
+      ]
+    },
+    "high_duchess": {
+      "name": "Die Großherzogin",
+      "legendaryName": "Die Erzherzogin",
+      "victory_line": "Nach deiner Einheit gab die Großherzogin die Stange zurück und suchte sich einen Baum.",
+      "arrival": "Diese Stange wäre ein brauchbarer Sitzplatz. Ich nehme sie.",
+      "departure": "Behalt deine Stange. Sie hat ja nicht einmal Blätter.",
+      "idle": [
+        "Brauchst du die Stange noch? Ich würde mich gern setzen.",
+        "Elf Bäume habe ich heute Morgen abgelehnt. Deine Stange ist schön gerade.",
+        "Das ganze Dorf schaut zu mir hoch. So gehört sich das.",
+        "Die Mäuse auf deinem Dachboden grüßen mich. Sehr höflich, finde ich.",
+        "Eine Herzogin setzt sich nicht irgendwohin. Hier gefällt mir die Aussicht."
+      ],
+      "crit": [
+        "Ich habe eine Feder verloren. Eine schöne.",
+        "Mein Ast hat gewackelt. Das warst also du.",
+        "Meine Federn sind zerzaust. Das hat noch niemand gewagt."
+      ],
+      "resist": ["Ich habe kaum den Kopf gedreht.", "Meine Federn haben alles abgefangen."],
+      "enrage": [
+        "Diese Stange gehört mir! Ich habe sie zuerst gesehen!",
+        "Eine Herzogin vertreibt man nicht!",
+        "Ich rühre mich nicht! Nicht um eine Feder!"
+      ]
+    },
+    "steel_ram": {
+      "name": "Stahlschädel",
+      "legendaryName": "Goldschädel",
+      "victory_line": "In deiner Einheit hast du länger gedrückt als er. Stahlschädel ist umgekehrt.",
+      "arrival": "Diese Straße gehört mir. Geh zur Seite, oder schieb mich weg.",
+      "departure": "Ich bin nicht zurückgewichen. Ich bin umgekehrt, das ist etwas anderes.",
+      "idle": [
+        "Ich drücke, du drückst. Mal sehen, wem zuerst langweilig wird.",
+        "Ich habe mal einen Hügel geschoben. Am Ende hat er sich bewegt.",
+        "Dein Schmied schaut auf meine Hörner. Sie sind nicht zu verkaufen.",
+        "Mach ruhig Pause. Ich passe auf die Straße auf.",
+        "Ich bin nicht stur. Ich habe einfach recht."
+      ],
+      "crit": [
+        "Ich bin einen Schritt gerutscht. Das zählt nicht.",
+        "Meine Hörner klingen noch nach.",
+        "Sieh an. Drücken kannst du."
+      ],
+      "resist": [
+        "Ich habe einen harten Schädel, weißt du.",
+        "Hast du gedrückt? Ist mir nicht aufgefallen."
+      ],
+      "enrage": [
+        "Ich weiche nicht zurück! Ich nehme Anlauf!",
+        "Diese Straße gehört mir, von vorn bis hinten!",
+        "Hier drücke ich!"
       ]
     }
   },

@@ -265,9 +265,10 @@ describe("db/village", () => {
         "SELECT MIN(id) AS id FROM adventures WHERE kind = 'boss' GROUP BY bossImagePath ORDER BY id",
       )
       .all() as { id: number }[];
-    expect(bosses).toHaveLength(6);
+    expect(bosses).toHaveLength(8);
 
-    for (const [i, boss] of bosses.entries()) defeatBoss(boss.id, postRecut(i + 2));
+    // Six of the eight: the last rung stays where a hero who skips the bar can reach it.
+    for (const [i, boss] of bosses.slice(0, 6).entries()) defeatBoss(boss.id, postRecut(i + 2));
 
     const lair = (await getVillageBuildings()).find((b) => b.code === "dragon_lair");
     expect(lair?.level).toBe(5);

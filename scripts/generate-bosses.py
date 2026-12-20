@@ -19,6 +19,9 @@ Legendary forms are the same creature after the hero has beaten it once — the 
 anatomy and silhouette so it reads as *that* monster, but ascended: burning gold, crowned in its
 own element, visibly more than it was. The shared modifier keeps the transformation identical
 across all six, the way generate-village.py's stage prompts do for buildings.
+
+The Grand Duchess and Steelhorn (high_duchess, steel_ram) are not here: each was drawn then edited
+from its own sketches, and their prompts are in provenance.json.
 """
 
 import pathlib

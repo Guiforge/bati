@@ -188,6 +188,38 @@ describe("the programmes", () => {
       "Push-ups",
     ],
     ["The Last Nail", PUSH_LADDER, "a hero with the push-up", ["Push-ups"], "Push-ups", "Push-ups"],
+    [
+      "Above the Branch",
+      PULL_LADDER,
+      "a hero who hangs",
+      ["Dead Hang"],
+      "Scapular Pull-Up",
+      "Pull-ups",
+    ],
+    [
+      "Above the Branch",
+      PULL_LADDER,
+      "a hero with the pull-up",
+      ["Pull-ups"],
+      "Pull-ups",
+      "Pull-ups",
+    ],
+    [
+      "More Stubborn Than Steel",
+      PUSH_LADDER,
+      "a hero with the push-up",
+      ["Push-ups"],
+      "Diamond Push-Up",
+      "Diamond Push-Up",
+    ],
+    [
+      "More Stubborn Than Steel",
+      PUSH_LADDER,
+      "a hero with the diamond",
+      ["Diamond Push-Up"],
+      "Diamond Push-Up",
+      "Diamond Push-Up",
+    ],
   ];
 
   describe.each(climbs)("%s", (programme, ladder, who, owned, first, last) => {
@@ -203,9 +235,9 @@ describe("the programmes", () => {
         expect(p.minutes).toBeGreaterThanOrEqual(5);
         expect(p.minutes).toBeLessThanOrEqual(25);
       }
-      // The pull-up one hangs from a bar, and the bar is all it asks.
+      // The pull-up ones hang from a bar, and the bar is all they ask.
       const kit = new Set(played.flatMap((p) => p.kit));
-      expect([...kit]).toEqual(programme === "The Last Nail" ? [] : ["pullup_bar"]);
+      expect([...kit]).toEqual(ladder === PUSH_LADDER ? [] : ["pullup_bar"]);
       // One rung further every three sessions that met their target, and never the light day.
       expect([played[0], played[11]].map(on(ladder))).toEqual([first, last]);
     });

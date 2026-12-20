@@ -465,6 +465,9 @@
     "empty_title": "No adventures yet",
     "empty_subtitle": "Come back soon. The village is preparing adventures.",
     "yours_section": "Your adventures",
+    "active_section": "Under way",
+    "active_hint": "Your place is kept, even if you open another one",
+    "see_all": "See all adventures",
     "programmes_section": "Programmes",
     "programmes_hint": "12 sessions for one goal, and a boss at the end",
     "short_section": "Short programmes",
@@ -580,6 +583,8 @@
     "goal_endurance": "Mix strength and cardio",
     "goal_core_back": "Strengthen your back and core",
     "goal_hard_strength": "Push your strength further",
+    "goal_pull_up_sets": "String pull-ups together",
+    "goal_diamond": "Aim for 3 × 12 diamond push-ups",
     "filter_all": "All",
     "filter_strength": "Strength",
     "filter_full_body": "Full body",
@@ -592,7 +597,14 @@
     "pace_other": "{{count}} sessions a week",
     "programme_loop": "The same sessions come back. What changes is you.",
     "done_today": "Done for today. The next one waits for you tomorrow.",
-    "choose_next": "Choose my next goal"
+    "choose_next": "Choose my next goal",
+    "chapter_number": "Chapter {{number}}",
+    "chapter_title": "Chapter {{number}} · {{title}}",
+    "chapter_after": "Comes after: {{title}}",
+    "chapter_advice": "This chapter comes after {{title}}.",
+    "chapter_by_journal": "Open: your journal says you are at this level already.",
+    "chapter_previous": "See chapter {{number}}",
+    "chapter_next": "The next chapter is open: {{title}}. Go for it, or take an easy week first."
   },
   "boss": {
     "hp": "HP",
@@ -3291,6 +3303,56 @@
         "I'm red-hot! Give me that iron!",
         "A baron backs down for nobody! Least of all a village!",
         "All this iron is mine! Down to the last nail!"
+      ]
+    },
+    "high_duchess": {
+      "name": "The Grand Duchess",
+      "legendaryName": "The Archduchess",
+      "victory_line": "After your session, the Grand Duchess gave your bar back and found herself a real tree.",
+      "arrival": "This bar would make a decent perch. I'll take it.",
+      "departure": "Keep your bar. It doesn't even have leaves.",
+      "idle": [
+        "Are you done with that bar? I would like to sit down.",
+        "I turned down eleven trees this morning. Your bar is nice and straight.",
+        "The whole village looks up to talk to me. Quite right.",
+        "The mice in your attic say good morning. I find them very polite.",
+        "A duchess doesn't perch just anywhere. I like the view here."
+      ],
+      "crit": [
+        "I lost a feather. A good one.",
+        "My branch moved. So that was you.",
+        "You ruffled my feathers. Nobody has ever dared."
+      ],
+      "resist": ["I barely turned my head.", "My feathers took all of it."],
+      "enrage": [
+        "This bar is mine! I saw it first!",
+        "Nobody moves a duchess!",
+        "I'm not budging! Not by a feather!"
+      ]
+    },
+    "steel_ram": {
+      "name": "Steelhorn",
+      "legendaryName": "Goldhorn",
+      "victory_line": "During your session, you pushed for longer than he did. Steelhorn turned around.",
+      "arrival": "This road is mine. Move over, or move me.",
+      "departure": "I didn't back down. I turned around. It's different.",
+      "idle": [
+        "I push, you push. We'll see who gets bored first.",
+        "I once pushed a hill. It moved in the end.",
+        "Your Smith keeps looking at my horns. They are not for sale.",
+        "Take your break. I'll mind the road.",
+        "I'm not stubborn. I'm right, that's all."
+      ],
+      "crit": [
+        "I slipped one step. That doesn't count.",
+        "My horns are still ringing.",
+        "Well. You can push."
+      ],
+      "resist": ["I have a hard head, you know.", "Did you push? I didn't notice."],
+      "enrage": [
+        "I'm not backing up! I'm taking a run-up!",
+        "This road is mine, from end to end!",
+        "I do the pushing around here!"
       ]
     }
   },

@@ -408,6 +408,14 @@
       {
         "adventureId": 11,
         "totalHp": 1581
+      },
+      {
+        "adventureId": 12,
+        "totalHp": 1294
+      },
+      {
+        "adventureId": 13,
+        "totalHp": 1655
       }
     ],
     "crest": {

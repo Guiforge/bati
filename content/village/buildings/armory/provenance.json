@@ -175,7 +175,7 @@
   },
   "content/village/buildings/armory/solid.nuit.webp": {
     "derived_from": "~/.cache/bati-art-loop/iso/g8l-58/armory_c0.png (image 1: the shipped rough and solid side by side on magenta, image 2: the shipped grand)",
-    "how": "its night, rebuilt offline from the shipped day sprite by scripts/bld/relight.py: famille_jour.nuit, the day painting's own lights (fires, lit panes, lanterns) kept by an emissive key with a small warm halo, and a warm rim from the ground pool at the stage anchor; alpha identical, no FLUX. G8L-58: rebuilt from the new day. G8L-85: relit from the new day inside the repainted boxes only, the shipped night kept outside them.",
+    "how": "its night, rebuilt offline from the shipped day sprite by scripts/bld/relight.py: famille_jour.nuit, the day painting's own lights (fires, lit panes, lanterns) kept by an emissive key with a small warm halo, and a warm rim from the ground pool at the stage anchor; alpha identical, no FLUX. G8L-58: rebuilt from the new day. G8L-85: relit from the new day inside the repainted boxes only, the shipped night kept outside them. 2026-12-20 local retouch (pixel edit, no repaint, no model call): the one small window of the left wall painted lit, in the family's lamplight (LUEUR to COEUR), with a small halo on the boards around.",
     "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0",
     "model": "gpt-image-2.6-sunburst (OpenAI Images API)"
   }

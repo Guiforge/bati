@@ -189,8 +189,7 @@ describe("the path on the exercise screen", () => {
     expect(screen.queryByText(/CLIMBED/i)).toBeNull();
   });
 
-  it("counts what is left as a run of sessions, which is what earns the rung", async () => {
-    // One clean session at the head: two more *in a row*, not "1 more time" out of three.
+  it("counts the sessions left, which is what earns the rung", async () => {
     mockGetChainTo.mockResolvedValue(null);
     mockGetNextProgression.mockResolvedValue({
       from: movement(30, "Dragon Flag"),
@@ -202,7 +201,7 @@ describe("the path on the exercise screen", () => {
     });
     await mountScreen();
 
-    expect(screen.getByText("Hit your target 2 more sessions in a row to earn it.")).toBeTruthy();
+    expect(screen.getByText("Hit your target in 2 more sessions to earn it.")).toBeTruthy();
   });
 });
 

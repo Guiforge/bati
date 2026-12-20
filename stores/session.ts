@@ -111,9 +111,12 @@ import {
 import { calculateLevelFromXp, getTotalXp } from "@/db/userLevel";
 import { uuidv7 } from "@/db/uuid";
 import {
+  claimStage,
   diffVillageGrowth,
   diffVillageTier,
+  getClaimedStages,
   getVillageBuildings,
+  type VillageBuilding,
   type VillageGrowth,
   type VillageTierUp,
 } from "@/db/village";
@@ -618,6 +621,27 @@ async function readCrest() {
   } catch (error) {
     reportError("session.crest", error);
     return undefined;
+  }
+}
+
+/**
+ * A rise the session earns is played by the map from the claimed key: the drawn level is held back to it. A building
+ * built before the key knew it has no entry, so it would jump to its new level unplayed. Claim every such building at
+ * its level BEFORE the session, so its rise is left to play.
+ * A claim never goes down (claimStage keeps the max): a wrong write here is permanent, so this writes only what the
+ * key lacks, at a level read before the session row exists, and nothing at all on an empty key (a first visit keeps
+ * its full seeding by `amorce`, which stays as the net). A failure is reported and never fails the save.
+ */
+async function claimLostRises(before: readonly VillageBuilding[], savedSessionId: number | null) {
+  // First pass only: past the row, `before` already holds this session.
+  if (savedSessionId !== null) return;
+  try {
+    const claimed = await getClaimedStages();
+    if (Object.keys(claimed).length === 0) return;
+    const missing = before.filter((b) => b.level > 0 && claimed[b.code] === undefined);
+    if (missing.length > 0) await claimStage(missing);
+  } catch (error) {
+    reportError("session.claimLostRises", error);
   }
 }
 
@@ -2522,6 +2546,7 @@ export const useSessionStore = create<SessionState>()(
       // Snapshot before this session's exercises land, so the village-growth diff at the
       // end reflects exactly what this save changed.
       const beforeBuildings = await getVillageBuildings();
+      await claimLostRises(beforeBuildings, get().savedSessionId);
       // Read-only, and never allowed to block the save: no crest read, no crest event. Kept from
       // the first pass: a retry would read a crest that already holds this session.
       // ponytail: beforeBuildings and oldTotalXp have the same defect on a retry (read again after

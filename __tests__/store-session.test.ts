@@ -3380,7 +3380,7 @@ describe("useSessionStore", () => {
       village.claimStage.mockReset().mockResolvedValue({});
     });
 
-    test.failing("first pass: every built building the key lacks is claimed at its level BEFORE the session", async () => {
+    test("first pass: every built building the key lacks is claimed at its level BEFORE the session", async () => {
       // the session raises forge 2 to 3 and builds the farm; campfire is claimed (at 3, below its derived 4), quarry unbuilt
       world(
         [b("forge", 2), b("campfire", 4), b("quarry", 0), b("well", 5)],
@@ -3399,7 +3399,7 @@ describe("useSessionStore", () => {
       expect(key).toEqual({ campfire: 3, forge: 2, well: 5 });
     });
 
-    test.failing("the rise is then there to play: forge drawn at 2 after the session, not 3", async () => {
+    test("the rise is then there to play: forge drawn at 2 after the session, not 3", async () => {
       world([b("forge", 2)], [b("forge", 3)], { campfire: 3 });
       await prepare();
       await store.getState().saveSession(null);
@@ -3407,7 +3407,7 @@ describe("useSessionStore", () => {
       expect(drawnLevel({ code: "forge", level: 3 }, key)).toBe(2);
     });
 
-    test.failing("the claims are written, and awaited, before the session row exists", async () => {
+    test("the claims are written, and awaited, before the session row exists", async () => {
       world([b("forge", 2)], [b("forge", 3)], { campfire: 3 });
       let release: () => void = () => {};
       village.claimStage.mockImplementation(
@@ -3450,7 +3450,7 @@ describe("useSessionStore", () => {
       expect(village.claimStage).not.toHaveBeenCalled();
     });
 
-    test.failing("a retry after a failure past the session row writes nothing more, whatever the levels read on it", async () => {
+    test("a retry after a failure past the session row writes nothing more, whatever the levels read on it", async () => {
       world([b("forge", 2)], [b("forge", 3)], { campfire: 3 });
       await prepare();
       records.checkForNewRecords.mockRejectedValueOnce(new Error("db went away"));
@@ -3464,7 +3464,7 @@ describe("useSessionStore", () => {
       expect(completed.createCompletedSession).toHaveBeenCalledTimes(1);
     });
 
-    test.failing("a failure before the session row, retried, claims once: the key already holds the first pass", async () => {
+    test("a failure before the session row, retried, claims once: the key already holds the first pass", async () => {
       world([b("forge", 2)], [b("forge", 3)], { campfire: 3 });
       await prepare();
       const { getTotalXp } = require("@/db/userLevel") as { getTotalXp: jest.Mock };
@@ -3484,7 +3484,7 @@ describe("useSessionStore", () => {
       expect(key.forge).toBe(2);
     });
 
-    test.failing("claimStage rejecting is reported and the save goes through", async () => {
+    test("claimStage rejecting is reported and the save goes through", async () => {
       world([b("forge", 2)], [b("forge", 3)], { campfire: 3 });
       const boom = new Error("preference write failed");
       village.claimStage.mockRejectedValue(boom);
@@ -3495,7 +3495,7 @@ describe("useSessionStore", () => {
       expect(completed.createCompletedSession).toHaveBeenCalledTimes(1);
     });
 
-    test.failing("an unreadable key is reported and the save goes through, with nothing written", async () => {
+    test("an unreadable key is reported and the save goes through, with nothing written", async () => {
       world([b("forge", 2)], [b("forge", 3)], { campfire: 3 });
       const boom = new Error("preference read failed");
       village.getClaimedStages.mockRejectedValue(boom);

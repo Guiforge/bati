@@ -192,7 +192,7 @@ describe("round 2: work, animals, sails", () => {
   });
 
   // the sails turned clockwise on screen with a rising angle: they must turn the other way, with no jump
-  test.failing("the windmill's sails turn the other way, still 0 at every multiple of 5 s and with no jump", () => {
+  test("the windmill's sails turn the other way, still 0 at every multiple of 5 s and with no jump", () => {
     const mod90 = (x: number) => ((x % 90) + 90) % 90;
     // the signed step from a to b on a circle of 90 degrees, in (-45, 45]
     const step = (a: number, b: number) => {

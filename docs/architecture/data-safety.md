@@ -88,7 +88,8 @@ and for each upgrade drawn at rank 3 over a claimed base of 9 or more (`gagKeptO
 - Until the write lands, the map reads the floor the first complete read decided, so the gag does not blink
   off on the first visit after the update.
 - Restore: in `MAX_MERGED_ON_RESTORE` (`db/backup.ts`), max per building across the phone and the backup, like
-  the claims; never in `DEVICE_LOCAL_PREFERENCES`.
+  the claims; never in `DEVICE_LOCAL_PREFERENCES`. A backup without the key restores without it, whatever the
+  phone holds: the next visit decides again from the restored village.
 
 ## `scripts/upgrade-check.sh`
 

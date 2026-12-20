@@ -213,11 +213,17 @@ test.each([GAG_KEPT])("%s keeps the highest value per building across both sides
   expect(mockReport).not.toHaveBeenCalled();
 });
 
-test.each([GAG_KEPT])("%s set only on this phone survives the restore", async (key) => {
-  const after = await stagedWith(`phone-only-${key}.db`, {}, { [key]: '{"forge":10}' });
+// A backup from before the key restores a village the next visit decides again: this phone's value, even `{}`,
+// would mark it decided and lose the rank-9 gags of the restored buildings for good.
+test.each(["{}", '{"forge":10}'])(
+  "villageGagKept absent from the backup stays absent, whatever this phone holds (%s)",
+  async (phone) => {
+    const after = await stagedWith(`phone-only-gag-${phone.length}.db`, {}, { [GAG_KEPT]: phone });
 
-  expect(JSON.parse(after[key] ?? "null")).toEqual({ forge: 10 });
-});
+    expect(after).not.toHaveProperty(GAG_KEPT);
+    expect(mockReport).not.toHaveBeenCalled();
+  },
+);
 
 test.each([GAG_KEPT])("%s set only in the backup arrives", async (key) => {
   const after = await stagedWith(`backup-only-${key}.db`, { [key]: '{"forge":10}' }, {});

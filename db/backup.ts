@@ -1024,10 +1024,13 @@ function foldClaim(out: Record<string, number>, key: string, raw: string): void 
 async function mergeClaim(conn: IsolatedConnection, key: string): Promise<void> {
   const out: Record<string, number> = {};
   let found = false;
-  for (const schema of ["main", CANDIDATE]) {
+  for (const schema of [CANDIDATE, "main"]) {
     const row = await conn.getFirstAsync<{ value: string }>(
       `SELECT value FROM ${schema}.user_preferences WHERE key = ${sqlString(key)}`,
     );
+    // A backup without villageGagKept is decided again on the next visit, from the restored village: this phone's
+    // value (even `{}`) would mark it decided and lose its rank-9 gags for good.
+    if (!row && schema === CANDIDATE && key === "villageGagKept") return;
     if (!row) continue;
     try {
       foldClaim(out, key, row.value);

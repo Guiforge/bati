@@ -239,10 +239,15 @@ describe("the sections", () => {
     await screen.findByText("Work towards your first pull-up");
 
     await userEvent.press(screen.getByTestId("adventures-filter-strength"));
-    expect(shown()).toEqual(["#The Squire's Path", "programmes-header", "#The Highest Branch"]);
+    expect(shown()).toEqual([
+      "active-header",
+      "#The Squire's Path",
+      "programmes-header",
+      "#The Highest Branch",
+    ]);
 
     await userEvent.press(screen.getByTestId("adventures-filter-full_body"));
-    expect(shown()).toEqual(["#The Squire's Path", "short-header", "-The Golem"]);
+    expect(shown()).toEqual(["active-header", "#The Squire's Path", "short-header", "-The Golem"]);
 
     await userEvent.press(screen.getByTestId("adventures-filter-all"));
     expect(shown()).toContain("#The Mine");
@@ -259,6 +264,7 @@ describe("the sections", () => {
     await screen.findByText("The Golem");
 
     expect(shown()).toEqual([
+      "active-header",
       "#The Golem",
       "programmes-header",
       "#The Highest Branch",
@@ -322,7 +328,8 @@ describe("the sections", () => {
       mockProgress.mockResolvedValue([{ adventureId: 3, completedCount: 7, currentIndex: 7 }]);
       await mount();
       await screen.findByText("The Golem");
-      expect(shown().slice(0, 2)).toEqual([
+      expect(shown().slice(0, 3)).toEqual([
+        "active-header",
         "#The Highest Branch",
         "-Comes after: The Highest Branch",
       ]);

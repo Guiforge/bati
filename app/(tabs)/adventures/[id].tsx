@@ -664,14 +664,11 @@ export default function AdventureDetailsScreen() {
 
   const langKey = language;
 
-  const ownTitle = details
+  const title = details
     ? localizedTitle(details.adventure, langKey) || t("adventures.details_title")
     : "";
   const chapter = state.chapters.find((c) => c.adventure.id === adventureId);
   const nextChapter = state.chapters.find((c) => c.after.id === adventureId && !c.begun);
-  const title = chapter
-    ? t("adventures.chapter_title", { number: chapter.number, title: ownTitle })
-    : ownTitle;
 
   const goal = details ? goalOf(details.adventure) : null;
   const description = details ? localizedText(details.adventure, "description", langKey) : "";
@@ -878,7 +875,8 @@ export default function AdventureDetailsScreen() {
 
   return (
     <YStack flex={1} bg="background">
-      <ScrollView contentContainerStyle={{ paddingBottom: 100 }}>
+      {/* A second button in the bar below (48 and its gap) must not cover the end of the page. */}
+      <ScrollView contentContainerStyle={{ paddingBottom: run || chapter?.waiting ? 160 : 100 }}>
         <YStack p="5" pt={insets.top + 12} gap="4">
           <XStack items="center" justify="space-between" gap="2">
             {/* Same rule as the exercises header: only the title gives way. Yoga's flexShrink
@@ -1040,6 +1038,12 @@ export default function AdventureDetailsScreen() {
                       ) : null}
                     </XStack>
                   )}
+
+                  {chapter && !finished ? (
+                    <Text fontSize={13} fontWeight="700" color="textSecondary">
+                      {t("adventures.chapter_number", { number: chapter.number })}
+                    </Text>
+                  ) : null}
 
                   {goal && !finished ? (
                     <Text
@@ -1228,6 +1232,18 @@ export default function AdventureDetailsScreen() {
                 </AppButton>
               ) : null}
               {startButton}
+              {/* Opened from Home, the back arrow goes Home: this is the way to the other adventures. */}
+              {run ? (
+                <AppButton
+                  testID="adventure-see-all"
+                  variant="outline"
+                  fullWidth
+                  height={48}
+                  onPress={() => router.dismissTo("/adventures")}
+                >
+                  {t("adventures.see_all")}
+                </AppButton>
+              ) : null}
             </YStack>
           )}
         </YStack>

@@ -740,6 +740,13 @@ export default function AdventuresGallery() {
         .map(line),
     ];
     const rows: GalleryItem[] = order(game.filter((a) => runningIds.has(a.id))).flatMap(withNext);
+    if (rows.length > 0) {
+      rows.unshift({
+        header: "active",
+        title: t("adventures.active_section"),
+        hint: t("adventures.active_hint"),
+      });
+    }
     const left = waiting.filter((a) => !isPast(a));
     const short = left.filter((a) => !(a.enTitle in PROGRAMMES));
     const past = waiting.filter(isPast);

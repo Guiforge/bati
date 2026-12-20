@@ -307,10 +307,12 @@ COVERS = [
      "below in the mist under a pale pink horizon. One long russet owl feather is caught in the "
      "bark. The treetop is deserted, no people, no animals."),
     ("deep_well", "quests",
-     "A shot from the bottom of a deep stone well looking straight up: wet mossy stones circle all "
-     "around, a thick rope hangs down the middle from a wooden pulley, and the round opening far "
-     "above shows a blue night sky with stars and moonlight falling on the water. The well is "
-     "deserted, no people."),
+     "A wide shot of an old round stone well in a small medieval village square at night, seen "
+     "from the side at standing height: a low circular wall of mossy stones, two wooden posts "
+     "holding a small shingled roof and a wooden winch with a thick rope wound around it, a full "
+     "wooden bucket hanging from the rope above the opening, four more full buckets lined up on "
+     "the wet cobbles. A lantern on one post gives warm light, dark stone cottages behind, a blue "
+     "night sky with a moon. The square is deserted, no people, no animals."),
     ("roof_frame", "quests",
      "A low-angle wide shot inside the bare timber frame of a large roof under construction at "
      "night: rafters, posts and one thick level crossbeam cross the whole picture, a hanging "

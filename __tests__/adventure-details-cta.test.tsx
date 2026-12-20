@@ -441,6 +441,16 @@ describe("leaving the playthrough", () => {
     await waitFor(() => expect(queryByTestId("adventure-leave")).toBeNull());
   });
 
+  test("under way, the page still leads to the other adventures and leaves nothing", async () => {
+    db().getActiveAdventureRun.mockResolvedValue(underWay);
+    const { findByTestId } = await renderScreen();
+
+    await fireEvent.press(await findByTestId("adventure-see-all"));
+
+    expect(mockDismissTo).toHaveBeenCalledWith("/adventures");
+    expect(db().leaveAdventureRun).not.toHaveBeenCalled();
+  });
+
   test("cancelling leaves nothing", async () => {
     db().getActiveAdventureRun.mockResolvedValue(underWay);
     const { findByTestId, getByTestId } = await renderScreen();
@@ -455,6 +465,7 @@ describe("leaving the playthrough", () => {
     const first = await renderScreen();
     await first.findByTestId("adventure-start");
     expect(first.queryByTestId("adventure-leave")).toBeNull();
+    expect(first.queryByTestId("adventure-see-all")).toBeNull();
   });
 });
 

@@ -99,86 +99,106 @@
     "provider": "Black Forest Labs (direct API)",
     "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
     "signed_original": {
-      "file": "e405f82983f019a1.jpg",
-      "sha256": "e405f82983f019a1932cdb3b0f324e409adf876f286e21889cd2f47816118f0f"
+      "file": "9a6ac6bc6eee1207.jpg",
+      "sha256": "9a6ac6bc6eee1207b433b32033e63e10f00d2c6e650b35303b75692e17671c46"
     },
-    "prompt": "Edit this picture. The camera moves closer, so the woman and the giant owl fill most of the frame. She is in the hard top part of a pull-up: hands grip over the branch, elbows bent and pulled down, shoulders and arms strong and tense, chin just above the branch, knees bent and ankles crossed behind her. She looks up sideways at the owl with a stubborn half smile. The owl keeps its face and colours and looks down at her, offended. Bare tree, moon and the small lit village roofs far below stay. Clothes of a village adventurer: a sleeveless oatmeal linen tunic, a brown leather belt, dark grey-blue trousers, soft brown boots. Same flat inked comic style, night blue palette and warm lights as the reference image, but a different person and a different place. Correct anatomy, two arms, two legs, five fingers on each hand. No lettering. A full-bleed 4:3 landscape picture. The bottom fifth of the frame is dark and empty.",
-    "seed": 95,
+    "prompt": "Edit this picture. The camera tilts up: there is much more empty night sky above the owl, the whole branch, the woman and the owl move down, so that the branch crosses the picture a little below its middle and the top of the owl's ear tufts is at one quarter of the height. The woman's legs leave the picture at the bottom, the village roofs are out of frame. Same woman, same owl, same faces, same pose, same colours, same size. The moon stays beside the owl. Same flat inked comic style. No lettering.",
+    "seed": 103,
     "width": 1024,
     "height": 768,
     "generated": "2026-12-20",
     "references": [
       {
-        "path": "above_the_branch_91.jpg",
-        "sha256": "9224c1977fbe28f879f398379672041e0fea0cf35d4aa5fad4d9cdfde29583b6",
+        "path": "above_the_branch_95.jpg",
+        "sha256": "a36388028a217a7488ce685934d2f7ce45ec928dcf1424f9bbc5540058b22a98",
         "entry": {
           "model": "flux-3-image-klein",
           "provider": "Black Forest Labs (direct API)",
           "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
           "signed_original": {
-            "file": "3eda80f940fa8a1f.jpg",
-            "sha256": "3eda80f940fa8a1f421037598e5081f8a172e5745dbba812637742d994d582dd"
+            "file": "e405f82983f019a1.jpg",
+            "sha256": "e405f82983f019a1932cdb3b0f324e409adf876f286e21889cd2f47816118f0f"
           },
-          "prompt": "A strong woman with dark brown skin and short braided hair does a full pull-up at the very top of a gigantic bare ancient tree at night: both hands grip one thick level branch, her chin is above it, arms bent, body straight, feet hanging free. At the right end of the same branch sits the giant russet and cream eagle owl of the second image, much bigger than her, looking down at her sideways, offended. Far below them, the tiny roofs and lit windows of a village. A small pale moon in a deep blue sky. No leaves, no fruit. Clothes of a village adventurer: a sleeveless oatmeal linen tunic, a brown leather belt, dark grey-blue trousers, soft brown boots. Same flat inked comic style, night blue palette and warm lights as the reference image, but a different person and a different place. Correct anatomy, two arms, two legs, five fingers on each hand. No lettering. A full-bleed 4:3 landscape picture. The bottom fifth of the frame is dark and empty.",
-          "seed": 91,
+          "prompt": "Edit this picture. The camera moves closer, so the woman and the giant owl fill most of the frame. She is in the hard top part of a pull-up: hands grip over the branch, elbows bent and pulled down, shoulders and arms strong and tense, chin just above the branch, knees bent and ankles crossed behind her. She looks up sideways at the owl with a stubborn half smile. The owl keeps its face and colours and looks down at her, offended. Bare tree, moon and the small lit village roofs far below stay. Clothes of a village adventurer: a sleeveless oatmeal linen tunic, a brown leather belt, dark grey-blue trousers, soft brown boots. Same flat inked comic style, night blue palette and warm lights as the reference image, but a different person and a different place. Correct anatomy, two arms, two legs, five fingers on each hand. No lettering. A full-bleed 4:3 landscape picture. The bottom fifth of the frame is dark and empty.",
+          "seed": 95,
           "width": 1024,
           "height": 768,
           "generated": "2026-12-20",
           "references": [
             {
-              "path": "assets/images/adventures/evening_lanterns.webp",
-              "sha256": "9ed35a2be48008061ac412271163fb34ec4e371e522d57a24f891348733f9e14"
-            },
-            {
-              "path": "high_duchess_82.jpg",
-              "sha256": "7abcc3baac466ab8497641df1d4e88686c18251744e411416ea107aa28d02e3e",
+              "path": "above_the_branch_91.jpg",
+              "sha256": "9224c1977fbe28f879f398379672041e0fea0cf35d4aa5fad4d9cdfde29583b6",
               "entry": {
                 "model": "flux-3-image-klein",
                 "provider": "Black Forest Labs (direct API)",
                 "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
                 "signed_original": {
-                  "file": "e25db7a456c7e90d.jpg",
-                  "sha256": "e25db7a456c7e90d55aa9cbceb0111532bfce4fe5587d253a61d50b4306dd7db"
+                  "file": "3eda80f940fa8a1f.jpg",
+                  "sha256": "3eda80f940fa8a1f421037598e5081f8a172e5745dbba812637742d994d582dd"
                 },
-                "prompt": "Keep this owl, its face, pose, branch and moon exactly as they are. Only remove the thin white outline around its whole body, like the edge of a sticker: the feathers now meet the deep blue night sky directly, with a soft cold blue moonlight on the side facing the moon. The lower third of the picture falls into darkness. Same flat comic ink style. No lettering.",
-                "seed": 82,
+                "prompt": "A strong woman with dark brown skin and short braided hair does a full pull-up at the very top of a gigantic bare ancient tree at night: both hands grip one thick level branch, her chin is above it, arms bent, body straight, feet hanging free. At the right end of the same branch sits the giant russet and cream eagle owl of the second image, much bigger than her, looking down at her sideways, offended. Far below them, the tiny roofs and lit windows of a village. A small pale moon in a deep blue sky. No leaves, no fruit. Clothes of a village adventurer: a sleeveless oatmeal linen tunic, a brown leather belt, dark grey-blue trousers, soft brown boots. Same flat inked comic style, night blue palette and warm lights as the reference image, but a different person and a different place. Correct anatomy, two arms, two legs, five fingers on each hand. No lettering. A full-bleed 4:3 landscape picture. The bottom fifth of the frame is dark and empty.",
+                "seed": 91,
                 "width": 1024,
-                "height": 1024,
+                "height": 768,
                 "generated": "2026-12-20",
                 "references": [
                   {
-                    "path": "owl3_52.jpg",
-                    "sha256": "cd604fbd4e04a0b8910e8621d0bcdea50f63aedf9310286f6dc9b0c810958fbe",
+                    "path": "assets/images/adventures/evening_lanterns.webp",
+                    "sha256": "9ed35a2be48008061ac412271163fb34ec4e371e522d57a24f891348733f9e14"
+                  },
+                  {
+                    "path": "high_duchess_82.jpg",
+                    "sha256": "7abcc3baac466ab8497641df1d4e88686c18251744e411416ea107aa28d02e3e",
                     "entry": {
                       "model": "flux-3-image-klein",
                       "provider": "Black Forest Labs (direct API)",
                       "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
                       "signed_original": {
-                        "file": "e7c125c34590865c.jpg",
-                        "sha256": "e7c125c34590865c67931d4ab3c68a6e8ae4c5b645e231df29db17178f1d21b6"
+                        "file": "e25db7a456c7e90d.jpg",
+                        "sha256": "e25db7a456c7e90d55aa9cbceb0111532bfce4fe5587d253a61d50b4306dd7db"
                       },
-                      "prompt": "Redraw only the eyes of this owl. Both eyes are the same size, level with each other, perfectly round orange irises with a round black pupil in the centre, and both upper eyelids lowered to the same height across the top third of the eye, calm, haughty and unimpressed, looking down at the viewer. Clean, symmetrical, well drawn eyes. Keep everything else exactly as in the reference image: the same owl, pose, plumage, branch, moon, sky, camera and flat comic ink style. No lettering.",
-                      "seed": 52,
+                      "prompt": "Keep this owl, its face, pose, branch and moon exactly as they are. Only remove the thin white outline around its whole body, like the edge of a sticker: the feathers now meet the deep blue night sky directly, with a soft cold blue moonlight on the side facing the moon. The lower third of the picture falls into darkness. Same flat comic ink style. No lettering.",
+                      "seed": 82,
                       "width": 1024,
                       "height": 1024,
                       "generated": "2026-12-20",
                       "references": [
                         {
-                          "path": "owl2_33.jpg",
-                          "sha256": "ed80593c53e6c0f3ece7ff2d3f1b558a09b20dfecce174b4cee3ddc759f16b7f",
+                          "path": "owl3_52.jpg",
+                          "sha256": "cd604fbd4e04a0b8910e8621d0bcdea50f63aedf9310286f6dc9b0c810958fbe",
                           "entry": {
                             "model": "flux-3-image-klein",
                             "provider": "Black Forest Labs (direct API)",
                             "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
                             "signed_original": {
-                              "file": "99a52ae59b901dfe.jpg",
-                              "sha256": "99a52ae59b901dfec93469b12ec177c4e6837a2cba043357e0d951e0a7bbc0f0"
+                              "file": "e7c125c34590865c.jpg",
+                              "sha256": "e7c125c34590865c67931d4ab3c68a6e8ae4c5b645e231df29db17178f1d21b6"
                             },
-                            "prompt": "A gigantic tawny eagle owl, as big as a barn, perched on one thick bare branch at the very top of an ancient tree, seen from below. Wings folded, her whole body one huge smooth egg shape, warm russet and cream plumage in broad flat shapes, two crisp feathery ear tufts growing naturally from her brow. Head tilted to one side, one round orange eye wide open and the other half closed, looking down her beak at the viewer like an offended duchess who owns the place. Feathered bird feet with black talons curled over the branch. A small, simply drawn pale moon off to one side, deep blue night sky, dark treetops far below. Large flat areas of colour with very little hatching, simple bold shapes, one strong main colour, a silhouette that reads at thumbnail size. Head in the upper third of the frame, with clear sky above it. Rendered as a dark-fantasy Franco-Belgian graphic-novel illustration: confident black ink outlines and flat cel-shaded colour with hard-edged shadows and high-contrast volumetric light. The palette is anchored in deep obsidian blue (#0B0F19); the creature is lit from below and rimmed in its own energy colour so it separates cleanly from the dark. A square composition filling the frame edge to edge, the creature large in the middle and upper half, the lower third kept dark and quiet, the edges falling off into darkness. No human figures anywhere in frame, no lettering, no watermark.",
-                            "seed": 33,
+                            "prompt": "Redraw only the eyes of this owl. Both eyes are the same size, level with each other, perfectly round orange irises with a round black pupil in the centre, and both upper eyelids lowered to the same height across the top third of the eye, calm, haughty and unimpressed, looking down at the viewer. Clean, symmetrical, well drawn eyes. Keep everything else exactly as in the reference image: the same owl, pose, plumage, branch, moon, sky, camera and flat comic ink style. No lettering.",
+                            "seed": 52,
                             "width": 1024,
                             "height": 1024,
-                            "generated": "2026-12-20"
+                            "generated": "2026-12-20",
+                            "references": [
+                              {
+                                "path": "owl2_33.jpg",
+                                "sha256": "ed80593c53e6c0f3ece7ff2d3f1b558a09b20dfecce174b4cee3ddc759f16b7f",
+                                "entry": {
+                                  "model": "flux-3-image-klein",
+                                  "provider": "Black Forest Labs (direct API)",
+                                  "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
+                                  "signed_original": {
+                                    "file": "99a52ae59b901dfe.jpg",
+                                    "sha256": "99a52ae59b901dfec93469b12ec177c4e6837a2cba043357e0d951e0a7bbc0f0"
+                                  },
+                                  "prompt": "A gigantic tawny eagle owl, as big as a barn, perched on one thick bare branch at the very top of an ancient tree, seen from below. Wings folded, her whole body one huge smooth egg shape, warm russet and cream plumage in broad flat shapes, two crisp feathery ear tufts growing naturally from her brow. Head tilted to one side, one round orange eye wide open and the other half closed, looking down her beak at the viewer like an offended duchess who owns the place. Feathered bird feet with black talons curled over the branch. A small, simply drawn pale moon off to one side, deep blue night sky, dark treetops far below. Large flat areas of colour with very little hatching, simple bold shapes, one strong main colour, a silhouette that reads at thumbnail size. Head in the upper third of the frame, with clear sky above it. Rendered as a dark-fantasy Franco-Belgian graphic-novel illustration: confident black ink outlines and flat cel-shaded colour with hard-edged shadows and high-contrast volumetric light. The palette is anchored in deep obsidian blue (#0B0F19); the creature is lit from below and rimmed in its own energy colour so it separates cleanly from the dark. A square composition filling the frame edge to edge, the creature large in the middle and upper half, the lower third kept dark and quiet, the edges falling off into darkness. No human figures anywhere in frame, no lettering, no watermark.",
+                                  "seed": 33,
+                                  "width": 1024,
+                                  "height": 1024,
+                                  "generated": "2026-12-20"
+                                }
+                              }
+                            ]
                           }
                         }
                       ]
@@ -191,7 +211,7 @@
         }
       }
     ],
-    "reencoded": "cwebp -q 85, from above_the_branch_95.jpg"
+    "reencoded": "cwebp -q 85, from above_the_branch_103.jpg"
   },
   "assets/images/adventures/evening_lanterns.webp": {
     "model": "flux-3-image",
@@ -3867,15 +3887,15 @@
     "provider": "Black Forest Labs (direct API)",
     "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
     "signed_original": {
-      "file": "d037b6a134f87271.jpg",
-      "sha256": "d037b6a134f8727149e273ddab6f01ea8217964ae823f127980b28e0912ba1af"
+      "file": "3a118915ba7deead.jpg",
+      "sha256": "3a118915ba7deeadce2d08bcd544c1cca006295d1cf92cb5d4676dca67177dd4"
     },
-    "prompt": "A shot from the bottom of a deep stone well looking straight up: wet mossy stones circle all around, a thick rope hangs down the middle from a wooden pulley, and the round opening far above shows a blue night sky with stars and moonlight falling on the water. The well is deserted, no people. Rendered as a dark-fantasy Franco-Belgian graphic-novel illustration with thick, confident black ink outlines and flat cel-shaded color fills with hard-edged shadows. The palette is anchored in deep obsidian blue (#0B0F19) with electric-blue rim light and high-contrast volumetric lighting; the edges of the frame fall off into darkness like a soft vignette so the art blends into a dark app background. A full-bleed widescreen 4:3 landscape composition that fills the entire frame edge to edge, cinematic and immersive.",
-    "seed": 81,
+    "prompt": "A wide shot of an old round stone well in a small medieval village square at night, seen from the side at standing height: a low circular wall of mossy stones, two wooden posts holding a small shingled roof and a wooden winch with a thick rope wound around it, a full wooden bucket hanging from the rope above the opening, four more full buckets lined up on the wet cobbles. A lantern on one post gives warm light, dark stone cottages behind, a blue night sky with a moon. The square is deserted, no people, no animals. Rendered as a dark-fantasy Franco-Belgian graphic-novel illustration with thick, confident black ink outlines and flat cel-shaded color fills with hard-edged shadows. The palette is anchored in deep obsidian blue (#0B0F19) with electric-blue rim light and high-contrast volumetric lighting; the edges of the frame fall off into darkness like a soft vignette so the art blends into a dark app background. A full-bleed widescreen 4:3 landscape composition that fills the entire frame edge to edge, cinematic and immersive.",
+    "seed": 111,
     "width": 1024,
     "height": 768,
     "generated": "2026-12-20",
-    "reencoded": "cwebp -q 85, from deep_well_81.jpg"
+    "reencoded": "cwebp -q 85, from deep_well_111.jpg"
   },
   "assets/images/quests/druid_path.webp": {
     "model": "flux-2-pro-preview",

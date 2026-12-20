@@ -143,6 +143,12 @@ second chapters (`0097`, see *Chapters* below).
 
 `__tests__/programmes.test.ts` plays the twelve sessions for three heroes at three levels.
 
+### Under way, and the others
+
+An adventure under way never hides the rest. It leads the tab under "Under way", every other adventure
+stays below it and can be started too, and its page carries "See all adventures" beside "Continue": from
+Home the back arrow returns Home, so the page needs its own way to the list.
+
 ### Chapters (a series)
 
 A programme can be followed by a **chapter 2** on the same goal, in the same corner of the story, with

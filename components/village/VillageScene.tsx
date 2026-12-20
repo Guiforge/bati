@@ -40,6 +40,7 @@ import { FlameFlicker } from "@/components/common/FlameFlicker";
 import { Recitatif } from "@/components/common/Recitatif";
 import { Skeleton } from "@/components/common/Skeleton";
 import { Text } from "@/components/common/Text";
+import { useOptionalToast } from "@/components/common/Toast";
 import { Banners } from "@/components/village/Banners";
 import { hauteurMaxPanneau, mesurerFenetre } from "@/components/village/bubbleLayout";
 import { Crest } from "@/components/village/Crest";
@@ -346,6 +347,7 @@ export function VillageScene({ iso = INTEGRATION }: { iso?: boolean } = {}) {
   const [claimedRead, setClaimedRead] = useState(false);
   // The codes a saved session built for the first time (villageNewBuilt), each kept until the map has shown it.
   const [newBuilt, setNewBuilt] = useState<readonly BuildingId[]>([]);
+  const toast = useOptionalToast();
   // The level the map opens at: unknown until the stored one is read (the map waits, so it never opens at another level first).
   const [quality, setQuality] = useState<{
     level: QualityLevel;
@@ -745,9 +747,10 @@ export function VillageScene({ iso = INTEGRATION }: { iso?: boolean } = {}) {
     if (bulle || villager || drawerOpen || crestView) return;
     if (arrivals.announce.length > 0) {
       const names = arrivals.announce.map((id) => t(`village.buildings.${id}`));
-      AccessibilityInfo.announceForAccessibility(
-        t("village.arrival_built", { names: formatList(names, language) }),
-      );
+      const line = t("village.arrival_built", { names: formatList(names, language) });
+      AccessibilityInfo.announceForAccessibility(line);
+      // Without TalkBack the announcement is silent: the sighted hero reads the same line.
+      toast?.showInfo(line);
     }
     forgetArrivals(arrivals.forget.filter((id) => !arrivals.play.includes(id)));
     claimRequested(arrivals.play, "arrival");

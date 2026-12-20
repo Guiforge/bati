@@ -88,6 +88,13 @@ jest.mock("@/hooks/useReducedMotion", () => ({
   useReducedMotion: () => mockReducedMotion,
 }));
 
+// The root's toast, which this screen does not mount: a test reads what the screen asks it to say.
+let mockToast: { showInfo: jest.Mock } | null = null;
+jest.mock("@/components/common/Toast", () => ({
+  ...jest.requireActual("@/components/common/Toast"),
+  useOptionalToast: () => mockToast,
+}));
+
 // Flag off, the new map is never required (it drags in the engine's content): every read of the
 // export is counted, so a test compares before and after and does not depend on earlier tests.
 let mockMapAccess = 0;
@@ -277,6 +284,7 @@ describe.each([
     jest.spyOn(village, "forgetNewBuilt").mockResolvedValue(undefined);
     mockReducedMotion = true;
     mockRituel = false;
+    mockToast = { showInfo: jest.fn() };
     mockFeeds();
   });
   // The window a rotation test turned is put back upright.
@@ -929,6 +937,7 @@ describe.each([
         expect(AccessibilityInfo.announceForAccessibility).toHaveBeenCalledWith(
           "Newly built: Quarry.",
         );
+        expect(mockToast?.showInfo).toHaveBeenCalledWith("Newly built: Quarry.");
         expect(forget.mock.calls).toEqual([[["quarry"]]]);
       });
 
@@ -957,6 +966,8 @@ describe.each([
         expect(AccessibilityInfo.announceForAccessibility).toHaveBeenCalledWith(
           "Newly built: Forge.",
         );
+        // The same line for the sighted hero: nothing is drawn, so nothing else says it.
+        expect(mockToast?.showInfo).toHaveBeenCalledWith("Newly built: Forge.");
         expect(request()).toBeUndefined();
         expect(last()?.input.drawn.forge).toBe(1);
       });

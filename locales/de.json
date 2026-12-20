@@ -174,7 +174,7 @@
     "report_bug_count_other": "{{count}} Abstürze",
     "no_mail_client": "Keine E-Mail-App auf diesem Gerät gefunden",
     "sound": "Töne",
-    "sound_hint": "Töne im Training und die Klänge des Dorfes.",
+    "sound_hint": "Töne im Training.",
     "sound_pack": "Trainingston",
     "sound_pack_hint": "Tippe, um den nächsten zu hören.",
     "sound_pack_wood": "Holz",

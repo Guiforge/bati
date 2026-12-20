@@ -180,7 +180,7 @@
     "report_bug_count_many": "{{count}} cierres inesperados",
     "no_mail_client": "No se ha encontrado ninguna app de correo en este dispositivo",
     "sound": "Sonidos",
-    "sound_hint": "Los sonidos de la sesión y el ambiente del pueblo.",
+    "sound_hint": "Los sonidos de la sesión.",
     "sound_pack": "Sonido de la sesión",
     "sound_pack_hint": "Toca para oír el siguiente.",
     "sound_pack_wood": "Madera",

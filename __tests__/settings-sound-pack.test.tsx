@@ -63,7 +63,7 @@ describe("the sounds hint in Settings", () => {
     zh: /村|环境/,
   } as const;
 
-  test.failing.each(Object.keys(VILLAGE) as (keyof typeof VILLAGE)[])(
+  test.each(Object.keys(VILLAGE) as (keyof typeof VILLAGE)[])(
     "%s: the hint names the workout sounds and not the village's",
     (lang) => {
       const { settings } = require(`@/locales/${lang}.json`) as {

@@ -1532,7 +1532,7 @@
     "rest_default_own": "Selon la quête",
     "rest_default_value": "{{seconds}} s",
     "sound": "Sons",
-    "sound_hint": "Les sons de séance et l'ambiance du village.",
+    "sound_hint": "Les sons de séance.",
     "sound_pack": "Son de la séance",
     "sound_pack_hint": "Touche pour écouter le suivant.",
     "sound_pack_wood": "Bois",

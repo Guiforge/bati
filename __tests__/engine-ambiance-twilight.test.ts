@@ -18,8 +18,8 @@ describe("ambiance at dawn and dusk", () => {
     const day = ambiance(amb, "day", "default", "day");
     const dawn = ambiance(amb, "day", "default", "dawn");
     const dusk = ambiance(amb, "day", "default", "dusk");
-    expect(dawn).toEqual({ ...day, wash: { colour: "isoAubeLavis", opacity: 0.09 } });
-    expect(dusk).toEqual({ ...day, wash: { colour: "isoSoirLavis", opacity: 0.13 } });
+    expect(dawn).toEqual({ ...day, wash: { colour: "isoAubeLavis", opacity: 0.12 } });
+    expect(dusk).toEqual({ ...day, wash: { colour: "isoSoirLavis", opacity: 0.2 } });
   });
 
   test("the day band and the night keep the washes they had", () => {
@@ -29,6 +29,13 @@ describe("ambiance at dawn and dusk", () => {
     });
     expect(ambiance(amb, "day", "default").wash?.colour).toBe("isoJourLavis");
     expect(ambiance(amb, "night", "default", "night").wash).toBeNull();
+  });
+
+  test("dawn is a salmon rose haze, dusk a dark burnt amber, both under the 0.22 cap (fire stays warmest)", () => {
+    expect(colours.isoAubeLavis).toBe("#E8A18C");
+    expect(colours.isoSoirLavis).toBe("#8A4A2A");
+    for (const b of ["dawn", "dusk"] as const)
+      expect(ambiance(amb, "day", "default", b).wash?.opacity).toBeLessThanOrEqual(0.22);
   });
 
   test("both washes are rawColors tokens, hex, and none is the day's", () => {
@@ -66,8 +73,8 @@ const over = (token: string, k: number) => {
 
 describe("png draws the twilight wash", () => {
   test("the canvas centre is the base under the band's wash", () => {
-    expect(wash("dusk")).toEqual(over("isoSoirLavis", 0.13));
-    expect(wash("dawn")).toEqual(over("isoAubeLavis", 0.09));
+    expect(wash("dusk")).toEqual(over("isoSoirLavis", 0.2));
+    expect(wash("dawn")).toEqual(over("isoAubeLavis", 0.12));
     expect(wash("day")).toEqual(over("isoJourLavis", 0.04));
   });
 });

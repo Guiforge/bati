@@ -4,8 +4,8 @@ import type { AmbianceId, BiomeId, DayBand } from "../scene/types";
 
 /** The day's wash at the two hours the light turns: another colour and opacity, nothing else changes (rawColors). */
 const TWILIGHT = {
-  dawn: { colour: "isoAubeLavis", opacity: 0.09 },
-  dusk: { colour: "isoSoirLavis", opacity: 0.13 },
+  dawn: { colour: "isoAubeLavis", opacity: 0.12 },
+  dusk: { colour: "isoSoirLavis", opacity: 0.2 },
 } as const;
 
 export type AmbianceView = {

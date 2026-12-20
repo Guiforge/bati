@@ -593,13 +593,13 @@ describe("frameAt", () => {
 describe("Tiggy walks", () => {
   const TIGGY = ["cat", "cat_hall"];
 
-  test.failing("the prowl pose plays the walking frames [0, 1]", () => {
+  test("the prowl pose plays the walking frames [0, 1]", () => {
     expect(TIGGY.map((id) => [id, cfg(id).poses.find((p) => p.id === "prowl")?.frames])).toEqual(
       TIGGY.map((id) => [id, [0, 1]]),
     );
   });
 
-  test.failing("every walking pose uses a walking frame, never the resting one", () => {
+  test("every walking pose uses a walking frame, never the resting one", () => {
     const seated = (id: string) =>
       cfg(id).poses.filter(
         (p) => p.walk && p.frames.some((f) => (cfg(id).rest as readonly number[]).includes(f)),

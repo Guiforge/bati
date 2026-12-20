@@ -624,3 +624,28 @@ describe("gagFloor keeps the gag", () => {
       expect(slotOf("forge", 9, { patch: gagIn, input: { gagFloor } })).toEqual(plain);
   });
 });
+
+// The sails turn about the hub drawn on the roof. hand.json carries a `hub_<stage>` point (checked on the paintings:
+// at the axle stub on the roof) and the `sails_<stage>` point the rotate effect uses; they must be one point.
+describe("the windmill's sails turn about the hub", () => {
+  const points = (
+    content.buildingOf("windmill") as unknown as { hand: { points: Record<string, number[]> } }
+  ).hand.points;
+  const STAGE = ["rough", "rough", "solid", "solid", "grand", "grand", "legendary", "legendary"];
+  const pivotAt = (rank: number) =>
+    slotOf("windmill", rank, { input: { village: { ...maxed.village, villageLevel: 9 } } })?.find(
+      (p) => p.part === "parts" && p.pivot,
+    )?.pivot;
+
+  test.failing("ranks 1 to 4: the sails' pivot is the stage's hub", () => {
+    expect([1, 2, 3, 4].map(pivotAt)).toEqual(
+      [1, 2, 3, 4].map((r) => points[`hub_${STAGE[r - 1]}`]),
+    );
+  });
+
+  test("ranks 5 to 8: already so", () => {
+    expect([5, 6, 7, 8].map(pivotAt)).toEqual(
+      [5, 6, 7, 8].map((r) => points[`hub_${STAGE[r - 1]}`]),
+    );
+  });
+});

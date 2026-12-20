@@ -3,9 +3,9 @@ title: Village
 type: screen
 route: /village
 status: active
-updated: 2026-10-21
+updated: 2026-12-20
 related: [../gameplay/progression.md, ../gameplay/boss-fights.md, ../gameplay/villagers.md]
-sources: [app/(tabs)/village.tsx, components/village/, constants/villageAnchors.ts, db/village.ts, db/crest.ts, db/crestRules.ts, db/milestone.ts]
+sources: [app/(tabs)/village.tsx, components/village/, src/village/, stores/session.ts, constants/villageAnchors.ts, db/village.ts, db/crest.ts, db/crestRules.ts, db/milestone.ts]
 ---
 
 # Village (`/village`)
@@ -280,3 +280,36 @@ The Forge (chest, tier 2) is the one building whose sheet carries a second link,
 nothing of the building, and the building exists in the village from the first day as an anchor
 (`constants/villageAnchors.ts`) even though it is only built by a first chest session. The link is
 secondary, nobody needs it to create.
+
+## The map's time and its rewards (rules)
+
+What the iso map does with time, a tap and the end of a session. Each line is checked by a test in `__tests__/`.
+
+- **VI-29: nothing evolves without a tap.** A building rises on the hero's Evolve tap only. What a visit writes by
+  itself keeps the claimed stages true to what is on screen and never raises one; the same goes for what a saved
+  session writes (below), and for the level ritual, which has no door to a claim.
+- **The lost rise.** The map draws a building at the level it was claimed, never above it. When a session is saved
+  for the first time (`saveSession`, first pass only), every building that was already built and that the claimed key
+  does not know is claimed at its level **before** the session, so the rise the session earns is left to play instead
+  of jumping on screen. An empty key writes nothing (a first visit seeds everything itself, `amorce`); a failure is
+  reported and never stops the save; a retry writes nothing more. A claim never goes down, so a wrong write here is
+  permanent.
+- **The clock** runs for a life after a touch or a focus (60 s on a rich phone), then rests on a pose. The last second
+  of a life plays in two seconds with an ease-out and ends exactly on the rest pose. It stops, like a focus loss, when
+  the app goes to the background and starts a new life when it comes back; it also stops under an open drawer
+  (`paused`, read by the clock alone, never mixed with `focused`), except while a growth is in flight or a level ritual
+  is due: opening the drawer in the middle of a ritual stops nothing.
+- **The windmill's sails** turn counter-clockwise and stand as painted at every rest pose.
+- **The level ritual** plays only while the tab is focused. Leaving the tab stops it without marking it seen, so it
+  plays again next time. A single tap skips it (a pan, a pinch or a touch start do not) and that tap opens nothing. A
+  double tap neither skips it nor moves the camera. A building's own growth is skipped by any touch, as before.
+- **The end-of-session panel** opens 3 s after the map is revealed, the change ritual's read of the seen levels is done
+  (a failed read counts as done) and no level change is due; when it waits for a ritual to end, the 3 s start over.
+  Reduced motion opens it at once.
+- **Day and night.** The band (dawn 7:00, day 9:00, dusk 18:00, night 20:00, local time, bounds in
+  `src/village/light.ts`) turns at the next edge while the screen stays on, and on the return to the app; the day the
+  village was opened with is read again at the same moment.
+- **Sound.** The Settings toggle switches the workout cues only; the village is silent for now, and its hint says so.
+- **Opening.** The map stays clear until its first view is painted, then fades in over 220 ms. Past 1 s a blurred
+  preview of the level shows in the meantime, and it goes at the reveal while the map is still fading in, so a gap over
+  the plain floor of up to 220 ms remains between the two. It is known and not fixed.

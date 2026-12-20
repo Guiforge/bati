@@ -3,7 +3,7 @@ title: Quests Gallery
 type: screen
 route: /quests
 status: active
-updated: 2026-12-12
+updated: 2026-12-20
 related: [quest-details.md, ../gameplay/quests.md]
 sources: [app/(tabs)/quests/index.tsx, components/common/FilterRail.tsx, constants/questFilters.ts]
 ---
@@ -26,10 +26,13 @@ A **Quest** is a workout template (one quest = one session when you run it).
 ## Visual rules
 
 - Quest cards should feel dense but calm: subtle borders, readable metadata, no thick outline frames.
-- Thumbnail strips are support content, not the main story.
+- **A card draws its movements** in place of the story: one thumbnail each, five at most, in order.
+  They are the ones this hero will run (their rung, their swaps: `previewQuests`), so a beginner sees
+  table rows and not the pull-ups the quest is written with. The gear under them, and the Equipment
+  filter, read the same movements. A quest of one movement keeps its story.
 - The header count/filter area should stay lightweight so the quest cards remain the focus.
 - **Filters are two lines, never three, and never shift sideways.** Line one is a pill per
-  dimension (Duration · Type · Muscles · Equipment · Style) whose label never changes. Line two has one
+  dimension (Duration · Level · Type · Muscles · Equipment) whose label never changes. Line two has one
   job at a time: the open dimension's options in a wrap, or — nothing open — the applied filters
   as removable chips plus "Clear". No filters, no second line. Duration is single-select and
   folds on pick. This replaced one horizontal strip of ~22 chips, where the hero saw three and
@@ -41,6 +44,10 @@ A **Quest** is a workout template (one quest = one session when you run it).
   selection, bodyweight always is, so "No equipment" is the 27 pure-bodyweight quests, not the
   33 that contain one bodyweight move.
 - **Type is one per quest**, and hypertrophy is shown and filtered as Strength (`questType`).
+- **Level is the word on the card** (`questTrainingLevel`): who the quest is written for, not the
+  difficulty the hero sets on the quest screen.
+- **Styles sit in the Type pill**, after the types, and the two are one dimension: Strength and Yoga
+  together show both.
 - **Style matches on one exercise.** A quest comes out for every style among its exercises, so a
   mixed quest answers to each. With a style on, the quests with the most exercises of it come first,
   under the pinned ones, and the quests the app would not suggest to this hero (`getEligibleQuestIds`:

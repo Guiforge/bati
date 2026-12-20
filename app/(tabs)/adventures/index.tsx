@@ -75,7 +75,7 @@ type LoadState =
   | ({ status: "error" } & GalleryData);
 
 /** A poster whose cover quest was not in the last pricing draws its chips off zero, not a guess. */
-const EMPTY_PREVIEW: QuestPreview = { seconds: 0, xp: 0 };
+const EMPTY_PREVIEW: QuestPreview = { seconds: 0, xp: 0, movements: [] };
 
 const ANDROID_MIN_BOTTOM_INSET = 24;
 

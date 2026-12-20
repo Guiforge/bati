@@ -1052,6 +1052,7 @@
     "filter_group_duration": "Durée",
     "filter_group_equipment": "Matériel",
     "filter_group_muscle": "Muscles",
+    "filter_group_level": "Niveau",
     "filter_group_type": "Type",
     "filter_duration_long": "30 min+",
     "filter_duration_medium": "≤ 30 min",

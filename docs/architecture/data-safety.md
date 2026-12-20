@@ -72,6 +72,24 @@ carry an index of its own that a later migration would collide with. The price i
 edit a shipped index or table statement: honest backups that ran the old text would be refused.
 Covered by `test/node/restore/hostile.test.ts`.
 
+## `villageGagKept`: the rank-9 gags a hero keeps
+
+The last gag (`gag_10`) of 12 buildings moved from rank 9 to rank 10, and of the 6 upgrades from base 9
+to base 10. A hero who already saw it at rank 9 keeps it: the preference `villageGagKept` has the shape of
+`villageScenesPlayed` (`{ "forge": 10 }`) and feeds `SceneInput.gagFloor`, which only `gag.beats` and
+`claimableIds` read (a kept gag is not an Evolve). The value is 10 for each building drawn at rank 9 or more
+and for each upgrade drawn at rank 3 over a claimed base of 9 or more (`gagKeptOf`).
+
+- Written once, by `writeGagKeptOnce` (`db/village.ts`, in the claims' queue), only when the key is absent
+  and the scene, the stages and the bases were all read without error, after the visit's amorce
+  (`components/village/useGagKept.ts`). `{}` counts as written. A failed read or write rejects, is reported
+  with `reportError`, and the next visit tries again. A failed read of the bases reaches the hook as `null`,
+  never as `{}`.
+- Until the write lands, the map reads the floor the first complete read decided, so the gag does not blink
+  off on the first visit after the update.
+- Restore: in `MAX_MERGED_ON_RESTORE` (`db/backup.ts`), max per building across the phone and the backup, like
+  the claims; never in `DEVICE_LOCAL_PREFERENCES`.
+
 ## `scripts/upgrade-check.sh`
 
 Run it before every tag, on an emulator (it refuses anything else: it uninstalls the app and

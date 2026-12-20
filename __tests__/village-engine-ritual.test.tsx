@@ -262,6 +262,28 @@ describe("the Village tab's door", () => {
     await waitFor(() => expect(again.result.current.levelChange).toEqual({ from: 5, to: 6 }));
   });
 
+  // PR1 item 6: the session panel's `armed` waits for this read, or it would open before a level change is known
+  test.failing("`read` is false until the seen-levels read has answered, then true with the change in the same render", async () => {
+    let answer: (ids: string[]) => void = () => {};
+    get.mockReturnValue(
+      new Promise<string[]>((resolve) => {
+        answer = resolve;
+      }),
+    );
+    mark.mockResolvedValue(undefined);
+    const h = await renderHook(() => useChangeRitual(args()));
+    expect(h.result.current.read).toBe(false);
+    expect(h.result.current.levelChange).toBeNull();
+    await act(async () => answer(["village-level:5"]));
+    expect(h.result.current.read).toBe(true);
+    expect(h.result.current.levelChange).toEqual({ from: 5, to: 6 });
+  });
+
+  test("off, there is nothing to read and `read` is true (guard: the panel must not wait on a ritual that is off)", async () => {
+    const h = await renderHook(() => useChangeRitual(args({ on: false })));
+    expect(h.result.current.read).toBe(true);
+  });
+
   test("off, it reads nothing", async () => {
     await renderHook(() => useChangeRitual(args({ on: false })));
     expect(get).not.toHaveBeenCalled();

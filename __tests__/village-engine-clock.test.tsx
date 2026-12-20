@@ -1,5 +1,5 @@
 import { act, fireEvent, render, renderHook, screen } from "@testing-library/react-native";
-import { AccessibilityInfo } from "react-native";
+import { AccessibilityInfo, AppState } from "react-native";
 import * as Reanimated from "react-native-reanimated";
 import { type ClockModes, useClock } from "@/components/village/engine/runtime/useClock";
 import { villageRuntime } from "@/components/village/engine/runtime/villageRuntime";
@@ -129,6 +129,65 @@ describe("the village clock and the quality level", () => {
     await advance(30000);
     expect(result.current.t.get()).toBe(LIFE);
     expect(jest.getTimerCount()).toBe(0);
+  });
+});
+
+// PR1 item 2: the app going to the background stops the clock like a focus loss, coming back starts a new life
+describe("the village clock and the app's state", () => {
+  let appListener: (s: string) => void = () => {};
+  let appState = "active";
+  beforeEach(() => {
+    appState = "active";
+    Object.defineProperty(AppState, "currentState", { get: () => appState, configurable: true });
+    jest.spyOn(AppState, "addEventListener").mockImplementation(((_t: string, l: never) => {
+      appListener = l;
+      return { remove: jest.fn() };
+    }) as never);
+  });
+
+  test.failing("the app going to the background rests the clock at once on the next rest pose", async () => {
+    const { result } = await renderHook(() => useClock("rich", on));
+    await flush();
+    await advance(7300);
+    await act(() => appListener("background"));
+    expect(result.current.t.get()).toBe(restPose(result.current.t.get()));
+    await advance(30000);
+    expect(result.current.t.get()).toBe(10000);
+    expect(jest.getTimerCount()).toBe(0);
+  });
+
+  test.failing("coming back to active starts a new life without a touch", async () => {
+    const { result } = await renderHook(() => useClock("rich", on));
+    await flush();
+    await advance(7300);
+    await act(() => appListener("background"));
+    await advance(70000);
+    expect(result.current.t.get()).toBe(10000);
+    await act(() => appListener("active"));
+    await advance(5000);
+    expect(result.current.t.get()).toBeGreaterThan(10000);
+    // a whole life from the rest pose it stopped on, then it rests again
+    await advance(LIFE + 5000);
+    expect(result.current.t.get()).toBe(lifeTarget(10000, LIFE));
+    expect(jest.getTimerCount()).toBe(0);
+  });
+
+  test.failing("a map mounted while the app is in the background does not start", async () => {
+    appState = "background";
+    const { result } = await renderHook(() => useClock("rich", on));
+    await flush();
+    await advance(20000);
+    expect(result.current.t.get()).toBe(0);
+    expect(jest.getTimerCount()).toBe(0);
+  });
+
+  test("an app that stays active keeps the life it started (guard: no restart by itself)", async () => {
+    const { result } = await renderHook(() => useClock("rich", on));
+    await flush();
+    await advance(20000);
+    await act(() => appListener("active"));
+    await advance(LIFE + 5000);
+    expect(result.current.t.get()).toBe(LIFE);
   });
 });
 

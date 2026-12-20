@@ -30,6 +30,7 @@ const getAnimatedStyle = Reanimated.getAnimatedStyle as unknown as (component: {
   props: Record<string, unknown>;
 }) => { opacity?: unknown };
 
+import { FONT_CAPS } from "@/components/common/fontCaps";
 import type { CrestSession } from "@/db/crestRules";
 import { i18n } from "@/i18n";
 import en from "@/locales/en.json";
@@ -1906,6 +1907,19 @@ describe.each([
         // the testID is on the line itself, so `within(line)` would look beneath it
         expect(line.props.children).toBe("The Forge, rank 2 in about 2 chest sessions.");
         expect(line.props.numberOfLines).toBe(1);
+      });
+
+      it("both lines stay inside the fixed strip at a large system font", async () => {
+        mockIntegration = true;
+        mockScene([campfire, forge, farm]);
+        mockFeeds({ muscle: { chest: [20, 20] } });
+        const scene = await renderScene(true);
+        const line = await scene.findByTestId("village-bandeau-next");
+        const title = within(await scene.findByTestId("village-drawer-open")).getByText(
+          /^Your village, tier \d+$/,
+        );
+        expect(line.props.maxFontSizeMultiplier).toBe(FONT_CAPS.label);
+        expect(title.props.maxFontSizeMultiplier).toBe(FONT_CAPS.label);
       });
 
       it("says nothing where there is nothing honest to say (guard)", async () => {

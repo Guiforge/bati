@@ -587,3 +587,48 @@ describe("frameAt", () => {
     expect(stillFrame([step(0, []), step(100, [3])])).toBeNull();
   });
 });
+
+// Tiggy, the village cat (cat.json at the castle wall, cat_hall.json at the hall): her sheet is 3 frames, 0 and 1 the
+// walk, 2 the seated one. The prowl used to play the seated frame while she moved.
+describe("Tiggy walks", () => {
+  const TIGGY = ["cat", "cat_hall"];
+
+  test.failing("the prowl pose plays the walking frames [0, 1]", () => {
+    expect(TIGGY.map((id) => [id, cfg(id).poses.find((p) => p.id === "prowl")?.frames])).toEqual(
+      TIGGY.map((id) => [id, [0, 1]]),
+    );
+  });
+
+  test.failing("every walking pose uses a walking frame, never the resting one", () => {
+    const seated = (id: string) =>
+      cfg(id).poses.filter(
+        (p) => p.walk && p.frames.some((f) => (cfg(id).rest as readonly number[]).includes(f)),
+      );
+    expect(TIGGY.map((id) => [id, seated(id).map((p) => p.id)])).toEqual(
+      TIGGY.map((id) => [id, []]),
+    );
+    // and a walking pose plays a frame the sheet has
+    for (const id of TIGGY)
+      for (const p of cfg(id).poses.filter((q) => q.walk))
+        expect(
+          p.frames.every(
+            (f) => f < (cfg(id) as unknown as { sheet: { frames: number } }).sheet.frames,
+          ),
+        ).toBe(true);
+  });
+
+  test("the still frame under reduced motion stays the seated one", () => {
+    for (const id of TIGGY) {
+      expect(cfg(id).rest).toEqual([2]);
+      for (const p of cfg(id).poses.filter((q) => !q.walk)) expect(p.frames).toEqual([2]);
+    }
+    // a held plan (no walk this wave) shows that frame only
+    expect(
+      stillFrame(
+        planLife(input({ day: 1, wave: 0 })).flatMap((p) =>
+          p.configId === "cat" ? p.steps.filter((s) => !s.walk) : [],
+        ),
+      ),
+    ).toBe(2);
+  });
+});

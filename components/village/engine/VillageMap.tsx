@@ -252,16 +252,6 @@ const crossFades = (ritual: boolean | undefined, modes: ClockModes) =>
 const cameraHeld = (growing: boolean, levelRitual: object | null) =>
   growing || levelRitual !== null;
 
-/** The tap that skipped the level ritual opens nothing. */
-const pickUnlessSkipped = (
-  skipped: boolean,
-  pick: (x: number, y: number) => void,
-  x: number,
-  y: number,
-) => {
-  if (!skipped) pick(x, y);
-};
-
 /** The ritual the objects draw: a claim's on its buildings, else the level's pieces. */
 function ritualOf(
   claim: { ids: readonly BuildingId[]; t: SharedValue<number> } | null,
@@ -492,6 +482,7 @@ export function VillageMap({
   }, [gate]);
   // The world and ambiance cover the whole mount, so the capture never shows flat page colour past the scene bounds.
   const cover = coverOf(frame, area, scene.bounds);
+  const ledAt = useRef(0);
   const rite = useLevelRitual({
     change: levelChange,
     input: liveInput,
@@ -500,7 +491,13 @@ export function VillageMap({
     reducedMotion: modes.reducedMotion,
     opening: frame,
     area,
-    shoot: (s) => live.current?.cam.focus({ x: s.to.x, y: s.to.y, w: 0, h: 0 }, s.to.zoom, s.ms),
+    // A drag since the first shot took the camera: the later shots leave it in the hand (as cam.giveBack does).
+    shoot: (s, first) => {
+      const c = live.current?.cam;
+      if (first) ledAt.current = c?.drag.get() ?? 0;
+      if (c?.drag.get() === ledAt.current)
+        c.focus({ x: s.to.x, y: s.to.y, w: 0, h: 0 }, s.to.zoom, s.ms);
+    },
     onSeen: onLevelSeen,
     focused: modes.focused,
   });
@@ -538,8 +535,13 @@ export function VillageMap({
     ready: loaded,
     onTap,
   });
-  // The tap that skips the level ritual opens nothing.
-  const tap = (x: number, y: number) => pickUnlessSkipped(rite.skip(), pick, x, y);
+  // A tap belongs to what played when its finger came down: the level ritual's skips it and opens nothing, even if it
+  // ended before the tap did (a single tap waits for the second one of a double tap).
+  const onRitual = useRef(false);
+  const tap = (x: number, y: number) => {
+    if (onRitual.current) rite.skip();
+    else pick(x, y);
+  };
   useEffect(() => {
     live.current = { cam, scene, area, frame };
   });
@@ -760,6 +762,8 @@ export function VillageMap({
         // Any touch skips a growth, deliberately: a pan or pinch start too. Nothing playing, nothing to skip: no commit.
         // The level ritual is skipped by a single tap only (see `tapOrSkip`).
         if (grown.playing) grown.touch();
+        // The level ritual is skipped by a single tap only (`tap`).
+        onRitual.current = rite.playing;
         // A touch that moves the end the running wave waits for needs a render: its boundary is re-armed, or a stopped chain's new wave seen.
         const was = waves.end.get();
         touch();

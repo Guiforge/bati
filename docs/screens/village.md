@@ -303,7 +303,9 @@ What the iso map does with time, a tap and the end of a session. Each line is ch
 - **The windmill's sails** turn counter-clockwise and stand as painted at every rest pose.
 - **The level ritual** plays only while the tab is focused. Leaving the tab stops it without marking it seen, so it
   plays again next time. A single tap skips it (a pan, a pinch or a touch start do not) and that tap opens nothing. A
-  double tap neither skips it nor moves the camera. A building's own growth is skipped by any touch, as before.
+  double tap neither skips it nor moves the camera, nor does it freeze the shot in flight. The finger's coming down
+  decides: a tap that began on a playing ritual opens nothing even if the ritual ended before the tap did. A pan or a
+  pinch takes the camera: the later shots are ignored, and the pieces still play to the end. A building's own growth is skipped by any touch, as before.
 - **The end-of-session panel** opens 3 s after the map is revealed, the change ritual's read of the seen levels is done
   (a failed read counts as done), no level change is due, and the scene read holds the session (each building it raised
   is at its new level: a tab still mounted has the last visit's scene until its own lands; a deleted session opens

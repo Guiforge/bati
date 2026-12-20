@@ -132,8 +132,8 @@ export function useLevelRitual(a: {
   /** The opening frame and the map box: the camera's shots are framed in them and end on the opening frame. */
   opening: Camera;
   area: Area;
-  /** Plays one camera move. */
-  shoot: (shot: Shot) => void;
+  /** Plays one camera move; `first` opens a play of the ritual. */
+  shoot: (shot: Shot, first: boolean) => void;
   onSeen?: (to: number) => void;
 }) {
   const bases = useContext(ClaimedBasesContext);
@@ -182,7 +182,7 @@ export function useLevelRitual(a: {
     t.set(withTiming(end, { duration: end, easing: Easing.linear }));
     // the camera's moves and the caption: a few timers, the glides themselves on the UI thread
     const ids = [
-      ...shots.map((s) => setTimeout(() => shoot.current(s), s.at)),
+      ...shots.map((s, i) => setTimeout(() => shoot.current(s, i === 0), s.at)),
       ...(line
         ? [
             setTimeout(() => setCaption(line.line), line.at),
@@ -203,7 +203,8 @@ export function useLevelRitual(a: {
     ritual: holding && plan ? { t, starts: plan.starts } : null,
     /** The main piece's caption at its peak, while it shows. */
     caption: holding ? caption : null,
-    /** A single tap skips the ritual (every piece shown, the change seen) and says so: that tap opens nothing. */
+    playing: started,
+    /** Every piece shown, the change seen; nothing when it is not playing. */
     skip: () => {
       if (started) live.current();
       return started;

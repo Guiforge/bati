@@ -75,7 +75,8 @@ const settle = async () => {
     await fireEvent(h, "load", { nativeEvent: { source: {} } });
   await flush();
 };
-const tapAt = (x: number, y: number) =>
+const touchDown = () => act(() => fireEvent(byId("village-map"), "touchStart"));
+const tapEnds = (x: number, y: number) =>
   act(() =>
     fireGestureHandler(getByGestureTestId("village-tap"), [
       { state: State.BEGAN, x, y },
@@ -83,6 +84,11 @@ const tapAt = (x: number, y: number) =>
       { state: State.END, x, y },
     ]),
   );
+// as the phone sends it: the map's own touch start, then the gesture's end
+const tapAt = async (x: number, y: number) => {
+  await touchDown();
+  await tapEnds(x, y);
+};
 const doubleTap = () =>
   act(() =>
     fireGestureHandler(getByGestureTestId("village-double-tap"), [
@@ -379,6 +385,44 @@ describe("the level ritual on the real map", () => {
     await advance(400);
     expect(onLevelSeen).not.toHaveBeenCalled();
     expect(villageRuntime.camera).toEqual(before);
+  });
+
+  // PR1 R5: a single tap ends up to a double tap's wait after its touch, so the ritual can end in between
+  test("a tap whose touch came while it played opens nothing, even if it ended meanwhile", async () => {
+    const { onLevelSeen, onTap } = await playing();
+    await touchDown();
+    await advance(12000);
+    expect(onLevelSeen.mock.calls).toEqual([[7]]);
+    await tapEnds(portrait.w / 2, portrait.h / 2);
+    expect(onTap).not.toHaveBeenCalled();
+    await tapAt(portrait.w / 2, portrait.h / 2);
+    expect(onTap).toHaveBeenCalledTimes(1);
+    expect(onLevelSeen).toHaveBeenCalledTimes(1);
+  });
+
+  // PR1 R3
+  test.each([
+    ["pan", pan],
+    ["pinch", pinch],
+  ])(
+    "a %s keeps the camera: the later shots are ignored, the pieces still play to the end",
+    async (_name, gesture) => {
+      const { onLevelSeen } = await playing();
+      await gesture();
+      await advance(400);
+      const mine = villageRuntime.camera;
+      assert(mine);
+      await advance(12000);
+      expect(villageRuntime.camera).toEqual(mine);
+      expect(onLevelSeen.mock.calls).toEqual([[7]]);
+    },
+  );
+
+  test("with no gesture, its last shot moves the camera (guard)", async () => {
+    await playing();
+    const led = villageRuntime.camera;
+    await advance(12000);
+    expect(villageRuntime.camera).not.toEqual(led);
   });
 
   test("left to itself, it plays to its end and is marked seen once (guard)", async () => {

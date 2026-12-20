@@ -414,13 +414,15 @@ describe.each([
       jest.spyOn(preferences, "markBigFeastShown").mockResolvedValue(undefined);
     };
 
-    test.failing("an open drawer pauses the clock and closing it resumes it", async () => {
+    test("an open drawer pauses the clock and closing it resumes it", async () => {
       seen("village-level:4");
+      // the spy comes before the drawer opens: its back handler registers at the opening
+      const back = jest.spyOn(BackHandler, "addEventListener");
       const scene = await renderVillage();
       expect(life()?.paused).toBe(false);
       await fireEvent.press(await scene.findByTestId("village-drawer-open"));
       expect(life()?.paused).toBe(true);
-      await pressBack(jest.spyOn(BackHandler, "addEventListener"));
+      await pressBack(back);
       expect(life()?.paused).toBe(false);
     });
 
@@ -432,12 +434,13 @@ describe.each([
       expect(life()?.focused).toBe(true);
     });
 
-    test.failing("a growth in flight keeps it running under the drawer", async () => {
+    test("a growth in flight keeps it running under the drawer", async () => {
       seen("village-level:4");
+      const back = jest.spyOn(BackHandler, "addEventListener");
       const scene = await renderVillage();
       await fireEvent.press(await scene.findByTestId("village-drawer-open"));
       expect(life()?.paused).toBe(true);
-      await pressBack(jest.spyOn(BackHandler, "addEventListener"));
+      await pressBack(back);
       await act(async () => last()?.onTap?.(tapOn("forge")));
       await fireEvent.press(await scene.findByTestId("village-claim"));
       expect(last()?.growth?.request).toEqual({ ...EVOLVE, via: "map" });
@@ -445,7 +448,7 @@ describe.each([
       expect(life()?.paused).toBe(false);
     });
 
-    test.failing("a level ritual due keeps it running under the drawer; once played, it pauses", async () => {
+    test("a level ritual due keeps it running under the drawer; once played, it pauses", async () => {
       seen("village-level:3");
       const scene = await renderVillage();
       expect(last()?.levelChange).toEqual({ from: 3, to: 4 });

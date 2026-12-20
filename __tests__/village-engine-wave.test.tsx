@@ -26,7 +26,7 @@ const IMAGE = "ViewManagerAdapter_ExpoImage";
 const SVG = "RNSVGSvgView";
 const LAYOUT = { nativeEvent: { layout: { x: 0, y: 0, width: 100, height: 100 } } };
 const loaded = () => ({ nativeEvent: { source: {} } });
-const on = { focused: true, reducedMotion: false, fige: false, e2e: false };
+const on = { focused: true, reducedMotion: false, fige: false, e2e: false, paused: false };
 const input = (
   level = 6,
   light: "day" | "night" = "day",

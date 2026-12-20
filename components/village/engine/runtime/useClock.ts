@@ -21,7 +21,7 @@ export type ClockModes = {
   fige: boolean;
   e2e: boolean;
   /** A drawer over the map with nothing playing on it: stops the clock like a mode. Read by useClock only, never mixed with `focused`. */
-  paused?: boolean;
+  paused: boolean;
 };
 
 /** The last stretch of a life: it plays in twice its length, slowing to a stop on the rest pose. */
@@ -55,6 +55,7 @@ export function useClock(
   const active =
     installedBridge() === undefined &&
     front &&
+    !modes.paused &&
     modes.focused &&
     !modes.reducedMotion &&
     !modes.fige &&

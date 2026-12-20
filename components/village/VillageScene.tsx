@@ -1012,7 +1012,14 @@ export function VillageScene({ iso = INTEGRATION }: { iso?: boolean } = {}) {
             levelChange={ritual.levelChange}
             onLevelSeen={ritual.onLevelSeen}
             claimable={claimable}
-            life={{ focused, reducedMotion, fige, e2e: false }}
+            // paused: the drawer hides the map; a growth in flight and a level ritual due play on under it
+            life={{
+              focused,
+              reducedMotion,
+              fige,
+              e2e: false,
+              paused: drawerOpen && !inFlight && !ritual.levelChange,
+            }}
             growth={{
               request,
               onClaim: onGrown,

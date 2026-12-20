@@ -11,7 +11,13 @@ import { villageInput } from "@/tools/engine/scene-cmd";
 // rich's life after a touch, pinned in the first test: 60000 again since the perf plan's 1.6
 // (DECISIONS.md row 1), after G8L-19 round 2 had made it 180000
 const LIFE = 60000;
-const on: ClockModes = { focused: true, reducedMotion: false, fige: false, e2e: false };
+const on: ClockModes = {
+  focused: true,
+  reducedMotion: false,
+  fige: false,
+  e2e: false,
+  paused: false,
+};
 const getAnimatedStyle = Reanimated.getAnimatedStyle as unknown as (component: {
   props: Record<string, unknown>;
 }) => { transform?: Record<string, number>[] };
@@ -266,7 +272,7 @@ describe("the village clock and the app's state", () => {
 
 // PR1 item 7: `paused` (the drawer is open over a map nothing plays on) stops the clock like a mode and is read by useClock only
 describe("the village clock under `paused`", () => {
-  test.failing("paused rests the clock on the next rest pose, and a touch does not wake it", async () => {
+  test("paused rests the clock on the next rest pose, and a touch does not wake it", async () => {
     const { result, rerender } = await renderHook((modes: ClockModes) => useClock("rich", modes), {
       initialProps: on,
     });
@@ -280,7 +286,7 @@ describe("the village clock under `paused`", () => {
     expect(jest.getTimerCount()).toBe(0);
   });
 
-  test.failing("a map mounted paused does not start; unpaused it starts a new life without a touch", async () => {
+  test("a map mounted paused does not start; unpaused it starts a new life without a touch", async () => {
     const { result, rerender } = await renderHook((modes: ClockModes) => useClock("rich", modes), {
       initialProps: { ...on, paused: true },
     });

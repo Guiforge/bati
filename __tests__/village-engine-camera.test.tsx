@@ -258,7 +258,7 @@ const mount = (n = 6, life?: { reducedMotion: boolean }) =>
     <GestureHandlerRootView>
       <VillageMap
         input={input(n)}
-        life={life && { focused: false, fige: false, e2e: false, ...life }}
+        life={life && { focused: false, fige: false, e2e: false, paused: false, ...life }}
       />
     </GestureHandlerRootView>,
   );
@@ -680,6 +680,7 @@ describe("VillageMap opening with reduced motion toggled", () => {
       focused: false,
       fige: false,
       e2e: false,
+      paused: false,
       reducedMotion,
     });
     const el = (reduced: boolean) => (

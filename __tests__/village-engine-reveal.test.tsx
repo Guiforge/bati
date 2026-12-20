@@ -14,7 +14,7 @@ const TILE = "ground:ground.raster@";
 const FADE_MS = 220;
 const WAIT_MS = 4500;
 const SLOW_MS = 1000;
-const LIFE = { focused: false, fige: false, e2e: false };
+const LIFE = { focused: false, fige: false, e2e: false, paused: false };
 const input = (n = 6) => villageInput(n, "day", null, "standard", 1);
 const advance = (ms: number) => act(() => jest.advanceTimersByTime(ms));
 const opacity = () =>

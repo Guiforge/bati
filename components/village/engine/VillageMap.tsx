@@ -93,7 +93,13 @@ import {
 } from "./runtime/villageRuntime";
 
 // Omitted `life` means not focused: the clock never starts.
-const OFF: ClockModes = { focused: false, reducedMotion: false, fige: false, e2e: false };
+const OFF: ClockModes = {
+  focused: false,
+  reducedMotion: false,
+  fige: false,
+  e2e: false,
+  paused: false,
+};
 // Opening reveal: the map stays clear until its first view painted, then fades in once, short.
 const FADE_MS = 220;
 // The cap from mount: past it a slow phone shows the map half painted rather than an empty floor.

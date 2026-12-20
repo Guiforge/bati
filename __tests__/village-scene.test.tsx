@@ -1661,7 +1661,12 @@ describe.each([
       mockScene([campfire, forge]);
       mockMapProps.length = 0;
       await (await renderScene(true)).findByTestId("iso-village");
-      expect(last()?.life).toMatchObject({ focused: true, reducedMotion: true, e2e: false });
+      expect(last()?.life).toMatchObject({
+        focused: true,
+        reducedMotion: true,
+        e2e: false,
+        paused: false,
+      });
       expect(last()?.growth?.ctx).toMatchObject({
         hapticsEnabled: expect.any(Boolean),
         soundEnabled: expect.any(Boolean),

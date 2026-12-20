@@ -530,7 +530,7 @@ describe("the quiet", () => {
     await advance(300);
     expect(present(GLOW)).toBe(false);
     await control.unmount();
-    const life = { focused: false, reducedMotion: true, fige: false, e2e: false };
+    const life = { focused: false, reducedMotion: true, fige: false, e2e: false, paused: false };
     const r = await render(
       <GestureHandlerRootView>
         <VillageMap moment life={life} input={OLD} claimable={["armory"]} />

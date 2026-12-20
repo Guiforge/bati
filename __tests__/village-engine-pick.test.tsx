@@ -294,7 +294,7 @@ describe("masks load when the scene is composed (the inhabitants' cover rule rea
 describe("the level ritual on the real map", () => {
   const change = { from: 6, to: 7 };
   const lvl7 = villageInput(7, "day", null, "standard", 1);
-  const focusedOn = { focused: true, reducedMotion: false, fige: false, e2e: false };
+  const focusedOn = { focused: true, reducedMotion: false, fige: false, e2e: false, paused: false };
   const pan = () =>
     act(() =>
       fireGestureHandler(getByGestureTestId("village-pan"), [

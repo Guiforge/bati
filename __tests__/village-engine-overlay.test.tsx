@@ -181,7 +181,7 @@ describe("VillageMap site through the swap", () => {
 });
 
 describe("VillageMap swap with a running clock", () => {
-  const live = { focused: true, reducedMotion: false, fige: false, e2e: false };
+  const live = { focused: true, reducedMotion: false, fige: false, e2e: false, paused: false };
   const advance = (ms: number) => act(() => jest.advanceTimersByTime(ms));
   const rank0 = { ...input, drawn: { ...input.drawn, [A]: 0 } } as typeof input;
   const risen = { ...input, drawn: { ...input.drawn, [A]: 1 } } as typeof input;

@@ -104,6 +104,8 @@ jest.mock("@/db/village", () => ({
   // The lost-rises step (PR1 item 4) reads the claimed key and writes the pre-session levels into it.
   getClaimedStages: jest.fn().mockResolvedValue({}),
   claimStage: jest.fn().mockResolvedValue({}),
+  // PR3 item 2: the codes a session took from 0 to 1, kept for the map's arrival.
+  markNewBuilt: jest.fn().mockResolvedValue(undefined),
   diffVillageGrowth: jest.fn().mockReturnValue([]),
   diffVillageTier: jest.fn().mockReturnValue(null),
 }));
@@ -3504,6 +3506,42 @@ describe("useSessionStore", () => {
       expect(reportError).toHaveBeenCalledWith(expect.any(String), boom);
       expect(village.claimStage).not.toHaveBeenCalled();
       expect(result.sessionId).toBe(1);
+    });
+
+    describe("first construction (villageNewBuilt)", () => {
+      const markNewBuilt = () =>
+        (require("@/db/village") as { markNewBuilt: jest.Mock }).markNewBuilt;
+      beforeEach(() => markNewBuilt().mockClear());
+
+      test.failing("the codes that went 0 to 1 are written, and only those", async () => {
+        world(
+          [b("forge", 0), b("farm", 0), b("well", 2), b("quarry", 0)],
+          [b("forge", 1), b("farm", 0), b("well", 3), b("quarry", 2)],
+          { well: 2 },
+        );
+        await prepare();
+        await store.getState().saveSession(null);
+        expect(markNewBuilt()).toHaveBeenCalledTimes(1);
+        expect([...markNewBuilt().mock.calls[0][0]].sort()).toEqual(["forge", "quarry"]);
+      });
+
+      test("a session that builds nothing writes nothing (guard: an old building is never a signal)", async () => {
+        world([b("forge", 2), b("farm", 0)], [b("forge", 3), b("farm", 0)], { forge: 2 });
+        await prepare();
+        await store.getState().saveSession(null);
+        expect(markNewBuilt()).not.toHaveBeenCalled();
+      });
+
+      test.failing("a failed write is reported and never fails the save", async () => {
+        world([b("forge", 0)], [b("forge", 1)], { well: 2 });
+        const boom = new Error("preference write failed");
+        markNewBuilt().mockRejectedValueOnce(boom);
+        await prepare();
+        const result = await store.getState().saveSession(null);
+        expect(markNewBuilt()).toHaveBeenCalledTimes(1);
+        expect(reportError).toHaveBeenCalledWith(expect.any(String), boom);
+        expect(result.sessionId).toBe(1);
+      });
     });
 
     test("no engine flag lives in the store (guard)", () => {

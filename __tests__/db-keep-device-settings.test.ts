@@ -140,6 +140,20 @@ test("a session interrupted on either device does not survive the swap", async (
   expect(prefs(staged)).not.toHaveProperty("savedSession");
 });
 
+test.failing("the codes this phone has just built are not the backup's: a restore drops them (PR3 item 2)", async () => {
+  const staged = path.join(dir, "new-built.db");
+  await backup().snapshotDatabaseTo(staged);
+  const old = new Database(staged);
+  setPref(old, "villageNewBuilt", '["forge"]');
+  old.close();
+  setPref(t.sqlite, "villageNewBuilt", '["well"]');
+
+  await backup().keepDeviceSettings(staged);
+
+  // The other phone's arrival was shown there; this phone's rows are the restored village's: nothing to replay.
+  expect(prefs(staged)).not.toHaveProperty("villageNewBuilt");
+});
+
 test("the hero's animal follows the backup, like the village name", async () => {
   const staged = path.join(dir, "animal.db");
   await backup().snapshotDatabaseTo(staged);

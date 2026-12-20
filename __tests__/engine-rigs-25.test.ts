@@ -18,7 +18,7 @@ type Part = { at: number[]; motion: string; parent?: number };
 const pose = (parts: Part[], k: number, t: number, seed: number) =>
   ([0, 1, 2] as const).map((f) => rigPose(parts, k, t, seed, f));
 
-import { sceneOf } from "@/tools/engine/scene-cmd";
+import { maxBases, sceneOf } from "@/tools/engine/scene-cmd";
 
 const presets = content.effectsConfig() as Parameters<typeof discsAt>[2];
 const rigPresets = Object.entries(
@@ -47,6 +47,22 @@ describe("who works where", () => {
       ]),
     );
     expect(at(12)).toEqual(expect.arrayContaining(["forge rig.smith.left", "campfire rig.stoker"]));
+  });
+
+  // The fountain's water carrier is a rig.water.left entry per stage; the mythic stage (base 9 and 10) has none.
+  test.failing("the fountain's water carrier stays at every base, mythic included", () => {
+    const carried = (base: number) =>
+      sceneOf({
+        n: 12,
+        light: "day",
+        quality: "standard",
+        day: 1,
+        bases: { ...maxBases(12), fountain: base },
+      })
+        .layers.objects.find((e) => e.id === "building:fountain")
+        ?.traits.effects?.some((c) => c.use.startsWith("rig.water"));
+    const without = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].filter((base) => !carried(base));
+    expect(without).toEqual([]);
   });
 
   test("the workers switched off in pass 2 do not draw (their presets stay for a repaint)", () => {

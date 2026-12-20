@@ -21,6 +21,7 @@ import {
   FINAL_REST_SECONDS,
   holdNeedingAnswer,
   loadWarmup,
+  offersClimb,
   recordedDurationSeconds,
   useSessionStore,
 } from "../stores/session";
@@ -2221,6 +2222,95 @@ describe("useSessionStore", () => {
 
       expect(store.getState().status).toBe("running");
       expect(store.getState().results).toHaveLength(0);
+    });
+  });
+
+  // "Too easy?": a strong hero with an empty journal is served the bottom of every path. The rest
+  // after a first set with reps to spare offers the rung above, never a max.
+  describe("too easy? moving up a rung", () => {
+    const climbing = {
+      ...mockQuest,
+      exercises: [
+        {
+          id: 11,
+          exercise: { id: 1, enName: "Knee Push-Up", muscles: [] },
+          target: { type: "reps", value: 10 },
+          images: [],
+          substitutedFor: { id: 3, enName: "Push-ups", target: { type: "reps", value: 10 } },
+          climb: {
+            exercise: { id: 5, enName: "Incline Push-Up", muscles: [] },
+            target: { type: "reps", value: 8 },
+            top: 14,
+          },
+        },
+        mockQuest.exercises[1],
+      ],
+    } as unknown as Quest;
+    const slot = climbing.exercises[0];
+    const set = (value: number, sortOrder = 0) =>
+      ({
+        exerciseId: 1,
+        roundIndex: 0,
+        sortOrder,
+        result: { type: "reps", value },
+        target: { type: "reps", value: 10 },
+      }) as never;
+
+    test("offered after a first set with reps to spare, not after one that only met it", () => {
+      const easy = set(13);
+      expect(offersClimb(slot, easy, [easy])).toBe(true);
+      const met = set(12);
+      expect(offersClimb(slot, met, [met])).toBe(false);
+      const missed = set(8);
+      expect(offersClimb(slot, missed, [missed])).toBe(false);
+    });
+
+    test("met at the top of the band is easy enough too", () => {
+      assert(slot);
+      const atTop = { ...slot, target: { type: "reps", value: 14 } } as typeof slot;
+      const met = set(14);
+      expect(offersClimb(atTop, met, [met])).toBe(true);
+    });
+
+    test("only after the slot's first set, and never on a pinned or written movement", () => {
+      assert(slot);
+      const first = set(10);
+      const second = set(15);
+      expect(offersClimb(slot, second, [first, second])).toBe(false);
+      const easy = set(15);
+      expect(offersClimb({ ...slot, pinnedOver: { id: 1 } } as never, easy, [easy])).toBe(false);
+      expect(offersClimb({ ...slot, climb: undefined }, easy, [easy])).toBe(false);
+    });
+
+    test("taken at the rest, the slot runs the rung above from the next round, offered no more", async () => {
+      store.setState({
+        quest: climbing,
+        status: "running",
+        currentRoundIndex: 0,
+        currentExerciseIndex: 0,
+        results: [],
+        startTime: Date.now(),
+      });
+      await store.getState().completeExercise(13);
+      expect(store.getState().status).toBe("resting");
+
+      store.getState().climbSlot(0);
+
+      const climbed = store.getState().quest?.exercises[0];
+      expect(climbed?.exercise.enName).toBe("Incline Push-Up");
+      expect(climbed?.target).toEqual({ type: "reps", value: 8 });
+      expect(climbed?.prescribed).toBeUndefined();
+      expect(climbed?.climb).toBeUndefined();
+      // Due from round two, where it first runs (`ladderNeutralSets`).
+      expect(climbed?.swaps?.arrivals[5]).toBe(1);
+      // The set already done keeps its own movement.
+      expect(store.getState().results[0]?.exerciseId).toBe(1);
+    });
+
+    test("never mid-set", () => {
+      store.setState({ quest: climbing, status: "running", currentExerciseIndex: 0 });
+      store.getState().climbSlot(0);
+      expect(store.getState().quest?.exercises[0]?.exercise.id).toBe(1);
     });
   });
 

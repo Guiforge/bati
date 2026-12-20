@@ -2,7 +2,7 @@
 title: Adventures
 type: system
 status: active
-updated: 2026-12-20
+updated: 2026-12-21
 related: [boss-fights.md, quests.md, session-flow.md, progression.md]
 sources: [db/adventures.ts, db/chapters.ts, db/heroAdventures.ts, db/adventures-narrative.ts, "app/(tabs)/adventures/index.tsx", "app/(tabs)/adventures/[id].tsx"]
 ---
@@ -177,7 +177,8 @@ a chapter by the journal or by that button.
 
 Two more rules on top of a programme's: no Table Row in a later chapter (Superman W pulls instead,
 decided 2026-12-20), and three rounds everywhere a pull-up is written, since negatives are new to the
-elbows. A trial that places a strong hero with an empty journal is planned and not built.
+elbows. A strong hero with an empty journal is placed by the sessions themselves ("Too easy?", [paths.md](paths.md)):
+the trial once planned was dropped.
 
 A seeded adventure or quest is never renamed or deleted: hero adventures and shared files find the
 game's quests by title.

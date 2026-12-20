@@ -594,6 +594,8 @@ interface SessionState {
   /** Ends the session here, on the hero's word, with the sets done so far (`0083`). */
   stopForPain: () => void;
   swapCurrentExercise: (exercise: Exercise) => void;
+  /** "Too easy?": the slot at `index` moves up to its rung above (`QuestExercise.climb`). */
+  climbSlot: (index: number) => void;
   updateLastResult: (resultValue: number) => void;
   skipRest: () => void;
   /** The hero answered "keep it" to the rest screen's question about a very long hold. */
@@ -1559,6 +1561,114 @@ function arrivalOf(slot: QuestExercise): number | undefined {
  * Not awaited: a pin that failed to drop costs one tap on the quest screen, and a set in
  * progress must not wait on a preference write.
  */
+/** Reps or seconds over what was asked that say a first set was too easy: about five in reserve. */
+const CLIMB_SPARE = { reps: 3, time: 10 } as const;
+
+/**
+ * "Too easy?": whether the rest after this set offers the slot's rung above. Only after the slot's
+ * first set tonight (so it is offered once and never comes back), only on a rung the ladder served
+ * in the written movement's place, and only when the set met what the app asked with reps to
+ * spare, or met it at the top of the band. The hero's corrected count decides, as they type it.
+ * Never a max: the research frames intensity in reps in reserve (bodyweight-app-research.md §4).
+ */
+export function offersClimb(
+  slot: QuestExercise | undefined,
+  result: CompletedExerciseInput | undefined,
+  results: readonly CompletedExerciseInput[],
+): boolean {
+  if (!slot?.climb || !result || slot.pinnedOver || result.exerciseId !== slot.exercise.id) {
+    return false;
+  }
+  if (result.result.type !== slot.target.type) return false;
+  const first = results.find((r) => r.sortOrder === result.sortOrder);
+  if (first !== result) return false;
+  const asked = prescribedValue(slot);
+  const done = result.result.value;
+  if (done < asked) return false;
+  const top = slot.climb.top;
+  return done >= asked + CLIMB_SPARE[slot.target.type] || (top !== undefined && asked >= top);
+}
+
+/**
+ * The quest's slots with the one at `index` running `exercise` from round `round` on: the swap
+ * sheet on the current slot, or "Too easy?" on the slot just done. `preset` is the app's own
+ * target for a movement the slot has not run yet tonight (`QuestExercise.climb`).
+ */
+function swappedSlots(
+  quest: Quest,
+  index: number,
+  slot: QuestExercise,
+  exercise: Exercise,
+  round: number,
+  userLevel: SessionState["userLevel"],
+  preset?: Target,
+): { exercises: QuestExercise[]; target: Target } {
+  const handedOver = slot.swaps?.handedOver ?? slot.exercise.id;
+  const arrivals = {
+    ...slot.swaps?.arrivals,
+    [exercise.id]: slot.swaps?.arrivals[exercise.id] ?? round,
+  };
+  const written = slot.substitutedFor;
+  const targets: NonNullable<QuestExercise["swaps"]>["targets"] = {
+    // The movement the quest wrote, when the ladder served a rung in its place: what the
+    // quest wrote for it. Remembered at the first swap, which is where the slot stops
+    // saying it. Through the retarget it was the unit's default, nothing prescribed beside.
+    ...(written?.target && !written.setAside ? { [written.id]: { target: written.target } } : {}),
+    ...slot.swaps?.targets,
+    // And the movement being left: its target and what the app prescribed under it.
+    [slot.exercise.id]: { target: slot.target, prescribed: slot.prescribed },
+  };
+  // Coming back to a movement gives it back its own target, the same answer "Do X instead"
+  // gives on the quest screen for the written one, however many swaps came between.
+  const known = targets[exercise.id] ?? (preset ? { target: preset } : undefined);
+
+  // The slot's target, unless the movement is measured the other way — same call
+  // `applyQuestConfig` makes. Results already logged keep their own `exerciseId` and
+  // `pricing`: they are true.
+  //
+  // ponytail: no progression here (`progressiveTarget`), and no ghost: nothing is queried
+  // mid-session, by design. Ceiling: a hero who swaps mid-session every time gets the
+  // slot's number and no "last time" on the new movement. Fix: load the catalogue's ghosts
+  // with the quest.
+  const target =
+    known?.target ?? retargetForMovement(slot.target, slot.exercise, exercise, userLevel);
+  const exercises = quest.exercises.map((qex, i) =>
+    i === index
+      ? {
+          ...qex,
+          exercise,
+          target,
+          // The quest's art is of the movement that used to be here, and the caption named a
+          // rung the hero has just overruled.
+          images: [],
+          ghost: undefined,
+          // The old movement's reason for its number does not explain the new one's.
+          targetWhy: undefined,
+          substitutedFor: undefined,
+          setAsideServed: undefined,
+          // The hero's own number travels with the target when the swap kept it (same unit),
+          // and so must what the app had prescribed under it: dropped, a target lowered to 1
+          // became "what was asked" on the new movement, and one rep earned its rung. A swap
+          // that changed the unit generated a fresh target, which is the app's own again.
+          // Carried onto a movement it was not written for, on purpose: nothing says what
+          // the app would have asked of the new one in this slot. A lowered number then
+          // makes the new movement's sets neutral for its ladder unless they reach the old
+          // prescription, which is the cautious side of the two this could err on.
+          prescribed: known
+            ? known.prescribed
+            : target.type === slot.target.type
+              ? slot.prescribed
+              : undefined,
+          // The pin was on the old movement.
+          pinnedOver: undefined,
+          climb: undefined,
+          swaps: { handedOver, arrivals, targets },
+        }
+      : qex,
+  );
+  return { exercises, target };
+}
+
 function giveUpPin(quest: Quest, slot: QuestExercise): void {
   if (!slot.pinnedOver) return;
   dropSlotSwap(quest.id, slot.id).catch((e) => reportError("session.giveUpPin", e));
@@ -2139,6 +2249,26 @@ export const useSessionStore = create<SessionState>()(
      * pauses the clock while its sheet is open, resumes before it swaps. `skipRest` reads the quest
      * when the rest ends, so a swap made at rest is the movement that starts next.
      */
+    climbSlot: (index) => {
+      const { quest, currentExerciseIndex, currentRoundIndex, status, userLevel } = get();
+      const slot = quest?.exercises[index];
+      if (!quest || !slot?.climb || status !== "resting") return;
+      // At a rest the index already points at the movement about to start. A slot behind it in
+      // this round comes back next round; one at or past it (the round just rolled over) comes
+      // back in the round already counted. Its sets are due from there (`ladderNeutralSets`).
+      const round = index < currentExerciseIndex ? currentRoundIndex + 1 : currentRoundIndex;
+      const { exercises } = swappedSlots(
+        quest,
+        index,
+        slot,
+        slot.climb.exercise,
+        round,
+        userLevel,
+        slot.climb.target,
+      );
+      set({ quest: { ...quest, exercises } });
+    },
+
     swapCurrentExercise: (exercise) => {
       const { quest, currentExerciseIndex, currentRoundIndex, status } = get();
       if (!quest || (status !== "running" && status !== "resting")) return;
@@ -2147,69 +2277,13 @@ export const useSessionStore = create<SessionState>()(
       if (!slot || slot.exercise.id === exercise.id) return;
       // What the session remembers of this slot (`QuestExercise.swaps`): which movement the
       // quest handed over, the round each other one first came in, and what each was asked.
-      const handedOver = slot.swaps?.handedOver ?? slot.exercise.id;
-      const arrivals = {
-        ...slot.swaps?.arrivals,
-        [exercise.id]: slot.swaps?.arrivals[exercise.id] ?? currentRoundIndex,
-      };
-      const written = slot.substitutedFor;
-      const targets: NonNullable<QuestExercise["swaps"]>["targets"] = {
-        // The movement the quest wrote, when the ladder served a rung in its place: what the
-        // quest wrote for it. Remembered at the first swap, which is where the slot stops
-        // saying it. Through the retarget it was the unit's default, nothing prescribed beside.
-        ...(written?.target && !written.setAside
-          ? { [written.id]: { target: written.target } }
-          : {}),
-        ...slot.swaps?.targets,
-        // And the movement being left: its target and what the app prescribed under it.
-        [slot.exercise.id]: { target: slot.target, prescribed: slot.prescribed },
-      };
-      // Coming back to a movement gives it back its own target, the same answer "Do X instead"
-      // gives on the quest screen for the written one, however many swaps came between.
-      const known = targets[exercise.id];
-
-      // The slot's target, unless the movement is measured the other way — same call
-      // `applyQuestConfig` makes. Results already logged keep their own `exerciseId` and
-      // `pricing`: they are true.
-      //
-      // ponytail: no progression here (`progressiveTarget`), and no ghost: nothing is queried
-      // mid-session, by design. Ceiling: a hero who swaps mid-session every time gets the
-      // slot's number and no "last time" on the new movement. Fix: load the catalogue's ghosts
-      // with the quest.
-      const target =
-        known?.target ?? retargetForMovement(slot.target, slot.exercise, exercise, get().userLevel);
-      const exercises = quest.exercises.map((qex, i) =>
-        i === currentExerciseIndex
-          ? {
-              ...qex,
-              exercise,
-              target,
-              // The quest's art is of the movement that used to be here, and the caption named a
-              // rung the hero has just overruled.
-              images: [],
-              ghost: undefined,
-              // The old movement's reason for its number does not explain the new one's.
-              targetWhy: undefined,
-              substitutedFor: undefined,
-              setAsideServed: undefined,
-              // The hero's own number travels with the target when the swap kept it (same unit),
-              // and so must what the app had prescribed under it: dropped, a target lowered to 1
-              // became "what was asked" on the new movement, and one rep earned its rung. A swap
-              // that changed the unit generated a fresh target, which is the app's own again.
-              // Carried onto a movement it was not written for, on purpose: nothing says what
-              // the app would have asked of the new one in this slot. A lowered number then
-              // makes the new movement's sets neutral for its ladder unless they reach the old
-              // prescription, which is the cautious side of the two this could err on.
-              prescribed: known
-                ? known.prescribed
-                : target.type === slot.target.type
-                  ? slot.prescribed
-                  : undefined,
-              // The pin was on the old movement.
-              pinnedOver: undefined,
-              swaps: { handedOver, arrivals, targets },
-            }
-          : qex,
+      const { exercises, target } = swappedSlots(
+        quest,
+        currentExerciseIndex,
+        slot,
+        exercise,
+        currentRoundIndex,
+        get().userLevel,
       );
       giveUpPin(quest, slot);
 

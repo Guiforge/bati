@@ -1002,9 +1002,13 @@ export const DEVICE_LOCAL_PREFERENCES = [
  */
 const DROPPED_ON_RESTORE = ["savedSession"] as const;
 
-// Written by db/village.ts claimStage/claimBases, only grow, never synced on purpose so a second
+// Written by db/village.ts claimStage/claimBases/writeGagKeptOnce, only grow, never synced on purpose so a second
 // device replays the growth.
-const MAX_MERGED_ON_RESTORE = ["villageScenesPlayed", "villageUpgradeBases"] as const;
+const MAX_MERGED_ON_RESTORE = [
+  "villageScenesPlayed",
+  "villageUpgradeBases",
+  "villageGagKept",
+] as const;
 
 function foldClaim(out: Record<string, number>, key: string, raw: string): void {
   const v: unknown = JSON.parse(raw);

@@ -37,32 +37,32 @@ describe("getGagKept and writeGagKeptOnce", () => {
     expect(await getGagKept()).toEqual({ forge: 10 });
   });
 
-  test.failing("writes when the key is absent, in one write, and says so", async () => {
+  test("writes when the key is absent, in one write, and says so", async () => {
     expect(await writeGagKeptOnce({ forge: 10, farm: 10 })).toBe(true);
     expect(mockSet).toHaveBeenCalledTimes(1);
     expect(JSON.parse(mockStore[KEY] ?? "null")).toEqual({ forge: 10, farm: 10 });
   });
 
-  test.failing("a second call never overwrites, and says so", async () => {
+  test("a second call never overwrites, and says so", async () => {
     await writeGagKeptOnce({ forge: 10 });
     expect(await writeGagKeptOnce({ forge: 10, farm: 10 })).toBe(false);
     expect(JSON.parse(mockStore[KEY] ?? "null")).toEqual({ forge: 10 });
   });
 
-  test.failing("an empty result is written as {} and counts as written", async () => {
+  test("an empty result is written as {} and counts as written", async () => {
     expect(await writeGagKeptOnce({})).toBe(true);
     expect(mockStore[KEY]).toBe("{}");
     expect(await writeGagKeptOnce({ forge: 10 })).toBe(false);
     expect(mockStore[KEY]).toBe("{}");
   });
 
-  test.failing("a failed read writes nothing and the failure reaches the caller", async () => {
+  test("a failed read writes nothing and the failure reaches the caller", async () => {
     mockGetFails = true;
     await expect(writeGagKeptOnce({ forge: 10 })).rejects.toThrow("read failed");
     expect(mockSet).not.toHaveBeenCalled();
   });
 
-  test.failing("a failed write leaves the key absent: the next call writes", async () => {
+  test("a failed write leaves the key absent: the next call writes", async () => {
     mockSetFails = true;
     await expect(writeGagKeptOnce({ forge: 10 })).rejects.toThrow("write failed");
     mockSetFails = false;
@@ -89,7 +89,7 @@ describe("useGagKept", () => {
   // let the hook's reads settle before saying nothing was written
   const settle = () => new Promise((r) => setTimeout(r, 20));
 
-  test.failing("everything read and the amorce done: writes the kept gags once", async () => {
+  test("everything read and the amorce done: writes the kept gags once", async () => {
     const { rerender } = await renderHook((p: GagKeptInput) => useGagKept(p), {
       initialProps: ready,
     });
@@ -101,12 +101,12 @@ describe("useGagKept", () => {
     expect(mockSet).toHaveBeenCalledTimes(1);
   });
 
-  test.failing("only the drawn rank counts: a claimed stage under the level holds a gag back", async () => {
+  test("only the drawn rank counts: a claimed stage under the level holds a gag back", async () => {
     await renderHook(() => useGagKept({ ...ready, claimed: { forge: 8, archery_range: 9 } }));
     await waitFor(() => expect(written()).toEqual({ archery_range: 10, watchtower: 10 }));
   });
 
-  test.failing("nothing to keep: {} is written, and counts as written", async () => {
+  test("nothing to keep: {} is written, and counts as written", async () => {
     await renderHook(() => useGagKept({ ...ready, levels: { forge: 2 } as never, bases: {} }));
     await waitFor(() => expect(mockStore[KEY]).toBe("{}"));
   });
@@ -119,7 +119,7 @@ describe("useGagKept", () => {
     expect(mockStore[KEY]).toBe("{}");
   });
 
-  test.failing("the amorce not done: nothing yet, then it is written when it is", async () => {
+  test("the amorce not done: nothing yet, then it is written when it is", async () => {
     const { rerender } = await renderHook((p: GagKeptInput) => useGagKept(p), {
       initialProps: { ...ready, amorceDone: false },
     });
@@ -141,7 +141,7 @@ describe("useGagKept", () => {
     expect(mockSet).not.toHaveBeenCalled();
   });
 
-  test.failing("a failed bases read writes nothing, and the next visit tries again", async () => {
+  test("a failed bases read writes nothing, and the next visit tries again", async () => {
     const failed = await renderHook(() => useGagKept({ ...ready, bases: null }));
     await settle();
     expect(mockSet).not.toHaveBeenCalled();

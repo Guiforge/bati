@@ -202,21 +202,18 @@ test.each(CLAIMS)("%s set only in the backup arrives", async (key) => {
   expect(mockReport).not.toHaveBeenCalled();
 });
 
-test.failing.each([GAG_KEPT])(
-  "%s keeps the highest value per building across both sides",
-  async (key) => {
-    const after = await stagedWith(
-      `max-${key}.db`,
-      { [key]: '{"forge":10,"windmill":10}' },
-      { [key]: '{"forge":10,"tavern":10}' },
-    );
+test.each([GAG_KEPT])("%s keeps the highest value per building across both sides", async (key) => {
+  const after = await stagedWith(
+    `max-${key}.db`,
+    { [key]: '{"forge":10,"windmill":10}' },
+    { [key]: '{"forge":10,"tavern":10}' },
+  );
 
-    expect(JSON.parse(after[key] ?? "null")).toEqual({ forge: 10, windmill: 10, tavern: 10 });
-    expect(mockReport).not.toHaveBeenCalled();
-  },
-);
+  expect(JSON.parse(after[key] ?? "null")).toEqual({ forge: 10, windmill: 10, tavern: 10 });
+  expect(mockReport).not.toHaveBeenCalled();
+});
 
-test.failing.each([GAG_KEPT])("%s set only on this phone survives the restore", async (key) => {
+test.each([GAG_KEPT])("%s set only on this phone survives the restore", async (key) => {
   const after = await stagedWith(`phone-only-${key}.db`, {}, { [key]: '{"forge":10}' });
 
   expect(JSON.parse(after[key] ?? "null")).toEqual({ forge: 10 });

@@ -698,10 +698,18 @@ export async function getGagKept(): Promise<ClaimedStages | null> {
   return raw === null ? null : parseClaimed(raw);
 }
 
-/** Writes `kept` only when the key is absent; an empty object counts as written. Resolves true when it wrote. */
-// red stub: the green commit writes it
-export function writeGagKeptOnce(_: ClaimedStages): Promise<boolean> {
-  return Promise.resolve(false);
+/**
+ * Writes `kept` only when the key is absent; an empty object counts as written. Resolves true when it wrote.
+ * A failed read or write rejects (nothing is written, the next visit tries again). In the claims' own queue.
+ */
+export function writeGagKeptOnce(kept: ClaimedStages): Promise<boolean> {
+  const run = claimWrites.then(async () => {
+    if ((await getPreference(GAG_KEPT_KEY)) !== null) return false;
+    await setPreference(GAG_KEPT_KEY, JSON.stringify(kept));
+    return true;
+  });
+  claimWrites = run.catch(() => undefined);
+  return run;
 }
 
 /**

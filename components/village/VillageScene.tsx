@@ -61,6 +61,7 @@ import { amorce } from "@/components/village/rankRise";
 import { groupFamilies } from "@/components/village/rows";
 import { BEST_MAX, rememberShownBest, shownBest, trainingOf } from "@/components/village/training";
 import { useChangeRitual } from "@/components/village/useChangeRitual";
+import { useGagKept } from "@/components/village/useGagKept";
 import { VillageDetailSheet, type VillageSelection } from "@/components/village/VillageDetailSheet";
 import { VillageBandeau, VillageDrawer } from "@/components/village/VillageDrawer";
 import { VillageEmbers } from "@/components/village/VillageEmbers";
@@ -333,6 +334,8 @@ export function VillageScene({ iso = INTEGRATION }: { iso?: boolean } = {}) {
   const [claimed, setClaimed] = useState<ClaimedStages>({});
   // Rule B: the base rank each upgrade was last claimed at (iso map on; empty otherwise).
   const [bases, setBases] = useState<ClaimedBases>({});
+  // False when the bases read failed (`bases` is then `{}` as before): the kept gags are not decided from it.
+  const [basesRead, setBasesRead] = useState(false);
   const [pending, setPending] = useState<ClaimedStages | null>(null);
   // Whether the stages were read this visit: the automatic evolution waits for them.
   const [claimedRead, setClaimedRead] = useState(false);
@@ -462,13 +465,14 @@ export function VillageScene({ iso = INTEGRATION }: { iso?: boolean } = {}) {
         getClaimedStages(),
         getClaimedBases().catch((error) => {
           reportError("village.claimedBases", error);
-          return {};
+          return null;
         }),
       ])
         .then(([stages, seen]) => {
           if (mine !== loadId.current) return;
           setClaimed(stages);
-          setBases(seen);
+          setBases(seen ?? {});
+          setBasesRead(seen !== null);
           setClaimedRead(true);
         })
         .catch((error) => reportError("village.claimed", error));
@@ -596,9 +600,24 @@ export function VillageScene({ iso = INTEGRATION }: { iso?: boolean } = {}) {
     const base = baseOf(b.code);
     if (base) upgrades[b.code] = base;
   }
+  // The rank-9 gags the hero keeps (db/village.ts villageGagKept), read by the scene and by claimableIds.
+  const gagFloor = useGagKept({
+    levels: scene ? levels : null,
+    claimed: claimedRead ? claimed : null,
+    bases: basesRead ? bases : null,
+    upgrades,
+    amorceDone: amorceePour === (grown ?? ""),
+  });
   const claimable: readonly BuildingId[] =
     content && scene
-      ? claimableIds({ levels, claimed: shownStages, bases, upgrades, content }).filter(
+      ? claimableIds({
+          levels,
+          claimed: shownStages,
+          bases,
+          upgrades,
+          content,
+          ...(gagFloor && { gagFloor }),
+        }).filter(
           // A building whose claim is in flight waits for nothing: no Evolve on its row or bubble.
           (id) => !(inFlight && request?.ids.includes(id)),
         )
@@ -988,6 +1007,7 @@ export function VillageScene({ iso = INTEGRATION }: { iso?: boolean } = {}) {
     band,
     // the campfire's lights follow the flame tier (resolveEffects); nothing else reads it
     flame: scene.flame,
+    ...(gagFloor && { gagFloor }),
     season: null,
     event: null,
     biome: "default",

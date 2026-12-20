@@ -273,7 +273,10 @@ export function useCamera({
     release: settle,
     // shortcut: a 350 ms glide to the decay's rest point replaces the 0.985 decay (questions item 6); split the camera into scalars for withDecay if the phone feels wrong.
     fling,
-    doubleTap: () => glide(clampCamera(reframeTarget(camera.get(), frame, growing), limits)),
+    // Growing, the camera is led: a glide to where it stands would freeze the shot in flight.
+    doubleTap: () => {
+      if (!growing) glide(clampCamera(reframeTarget(camera.get(), frame, growing), limits));
+    },
     focus: (pose, z, ms) => glide(focusOn(camera.get(), pose, limits, z), ms),
     reveal: (box, band) => {
       const to = revealIn(camera.get(), box, area, band, limits);

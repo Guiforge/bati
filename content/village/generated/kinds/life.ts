@@ -104,7 +104,7 @@ export const config = {
       },
       {
         duration: [9000, 11000],
-        frames: [2],
+        frames: [0, 1],
         id: "prowl",
         next: ["sit", "wash"],
         opens: false,
@@ -179,7 +179,7 @@ export const config = {
       },
       {
         duration: [9000, 11000],
-        frames: [2],
+        frames: [0, 1],
         id: "prowl",
         next: ["sit", "wash"],
         opens: false,

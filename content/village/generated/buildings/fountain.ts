@@ -47,6 +47,7 @@ export const building: BuildingContent = {
       until: { base: 9, rank: 3 },
       use: "rig.water.left",
     },
+    { at: "hand:g8l25_water_mythic", from: { base: 9, rank: 3 }, use: "rig.water.left" },
     {
       at: "hand:fall_rough_0",
       count: 3,
@@ -164,7 +165,7 @@ export const building: BuildingContent = {
       { from: { base: 7, rank: 3 }, visual: "elements/gag_7" },
       { from: { base: 8, rank: 3 }, visual: "elements/gag_8" },
       { from: { base: 9, rank: 3 }, visual: "elements/gag_9" },
-      { from: { base: 9, rank: 3 }, visual: "elements/gag_10" },
+      { from: { base: 10, rank: 3 }, visual: "elements/gag_10" },
     ],
     slot: "hand:gagSlot",
   },

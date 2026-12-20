@@ -44,7 +44,7 @@ export const building: BuildingContent = {
       { from: { rank: 3 }, visual: "elements/gag_3" },
       { from: { base: 8, rank: 3 }, visual: "elements/gag_8" },
       { from: { base: 9, rank: 3 }, visual: "elements/gag_9" },
-      { from: { base: 9, rank: 3 }, visual: "elements/gag_10" },
+      { from: { base: 10, rank: 3 }, visual: "elements/gag_10" },
     ],
     slot: "hand:gagSlot",
   },

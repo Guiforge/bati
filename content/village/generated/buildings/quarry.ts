@@ -33,7 +33,7 @@ export const building: BuildingContent = {
       { from: { rank: 4 }, visual: "elements/gag_4" },
       { from: { rank: 6 }, visual: "elements/gag_6" },
       { from: { rank: 8 }, visual: "elements/gag_8" },
-      { from: { rank: 9 }, visual: "elements/gag_10" },
+      { from: { rank: 10 }, visual: "elements/gag_10" },
     ],
     slot: "hand:gagSlot",
   },

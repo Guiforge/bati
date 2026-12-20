@@ -85,7 +85,8 @@ export function claimableIds({
           g.rank <= rank &&
           seen < g.base &&
           g.base <= now &&
-          !(g.gag && g.base <= (gagFloor?.[id] ?? 0)), // a kept gag is not an Evolve
+          // a kept gag is not an Evolve, from one step below its floor (as slots.ts lifts it)
+          !(g.gag && g.base <= (gagFloor?.[id] ?? 0) && seen >= (gagFloor?.[id] ?? 0) - 1),
       )
     );
   });

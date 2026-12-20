@@ -9,7 +9,7 @@ type Ctx = {
   night: boolean;
   season: string | null;
   site: boolean;
-  /** `SceneInput.gagFloor` of this building: the gag reads rank and base at least this. */
+  /** `SceneInput.gagFloor` of this building: the gag reads rank and base at least this, from one step below it. */
   gagFloor?: number;
 };
 
@@ -51,12 +51,14 @@ export function slotParts(
     rank >= g.rank && base >= (g.base ?? 0);
   const reached = (g: Gate) => reachedAt(ctx.rank, ctx.base, g);
   const live = (e: Gated) => reached(e.from) && !(e.until && reached(e.until));
-  // the gag alone reads the rank and the base at least `gagFloor`
+  // the gag alone reads the rank and the base at least `gagFloor`, each only from one step below it (a gag kept at
+  // rank 9 never lifts a rank 1 forge; an upgrade's rank, at most 3, is never lifted)
+  const lift = (n: number) => {
+    const floor = ctx.gagFloor ?? 0;
+    return n >= floor - 1 ? Math.max(n, floor) : n;
+  };
   const gagLive = (e: Gated) => {
-    const [rank, base] = [
-      Math.max(ctx.rank, ctx.gagFloor ?? 0),
-      Math.max(ctx.base, ctx.gagFloor ?? 0),
-    ];
+    const [rank, base] = [lift(ctx.rank), lift(ctx.base)];
     return reachedAt(rank, base, e.from) && !(e.until && reachedAt(rank, base, e.until));
   };
   // A teaser leaves on either half of its until (legacy untilRank / untilBase): upgrades stop at rank 3.

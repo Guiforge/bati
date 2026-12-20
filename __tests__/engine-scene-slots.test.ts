@@ -616,6 +616,35 @@ describe("gagFloor keeps the gag", () => {
     expect(notGag(run(10))).toEqual(notGag(run(0)));
   });
 
+  // The floor is a gag the hero saw at rank 9: it lifts only from one step below it, never a rank 1 forge whose
+  // sessions were deleted, or one restored from an older backup.
+  test("a floor of 10 lifts nothing at ranks 1, 3 and 8", () => {
+    for (const rank of [1, 3, 8])
+      expect(slotOf("forge", rank, { patch: gagIn, input: { gagFloor: { forge: 10 } } })).toEqual(
+        slotOf("forge", rank, { patch: gagIn }),
+      );
+  });
+
+  test("an upgrade's rank is never lifted, nor a base under 9", () => {
+    const patch = (b: Building) => {
+      b.gag.beats = [
+        { from: at(1), visual: "g1" },
+        { from: at(3, 10), visual: "g10" },
+      ];
+    };
+    const run = (rank: number, base: number) =>
+      gagOf(
+        slotOf("watchtower", rank, {
+          patch,
+          bases: { watchtower: base },
+          input: { gagFloor: { watchtower: 10 } },
+        }),
+      );
+    expect(run(2, 9)).toBe("g1");
+    expect(run(3, 5)).toBe("g1");
+    expect(run(3, 9)).toBe("g10");
+  });
+
   test("a floor under the rank, another building's floor, or no floor: nothing moves", () => {
     const plain = slotOf("forge", 9, { patch: gagIn });
     for (const gagFloor of [{ forge: 5 }, { tent: 10 }, {}])

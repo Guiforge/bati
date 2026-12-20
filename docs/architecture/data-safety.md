@@ -78,7 +78,9 @@ The last gag (`gag_10`) of 12 buildings moved from rank 9 to rank 10, and of the
 to base 10. A hero who already saw it at rank 9 keeps it: the preference `villageGagKept` has the shape of
 `villageScenesPlayed` (`{ "forge": 10 }`) and feeds `SceneInput.gagFloor`, which only `gag.beats` and
 `claimableIds` read (a kept gag is not an Evolve). The value is 10 for each building drawn at rank 9 or more
-and for each upgrade drawn at rank 3 over a claimed base of 9 or more (`gagKeptOf`).
+and for each upgrade drawn at rank 3 over a claimed base of 9 or more (`gagKeptOf`). The floor lifts only
+from one step below it: a building back at rank 8 or under (sessions deleted, an older backup) shows its own
+gag, and an upgrade's rank is never lifted, only a claimed base of 9.
 
 - Written once, by `writeGagKeptOnce` (`db/village.ts`, in the claims' queue), only when the key is absent
   and the scene, the stages and the bases were all read without error, after the visit's amorce

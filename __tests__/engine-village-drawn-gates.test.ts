@@ -40,11 +40,11 @@ describe("claimableIds, a kept gag", () => {
     ladder: [{ from: { rank: 1 }, stage: "rough" }],
     gag: { beats: [{ from: { rank: 3, base: 10 }, visual: "gag_10" }] },
   };
-  const kept = (entry: object, gagFloor?: Record<string, number>): ClaimInput =>
+  const kept = (entry: object, gagFloor?: Record<string, number>, seen = 9): ClaimInput =>
     ({
       levels: { watch: 3, range: 10 },
       claimed: { watch: 3, range: 10 },
-      bases: { watch: 9 },
+      bases: { watch: seen },
       upgrades: { watch: "range" },
       content: { buildingOf: () => entry },
       ...(gagFloor && { gagFloor }),
@@ -57,6 +57,10 @@ describe("claimableIds, a kept gag", () => {
 
   test("a floor of 10 on the upgrade: nothing to evolve", () => {
     expect(claimableIds(kept(gagEntry, { watch: 10 }))).toEqual([]);
+  });
+
+  test("a floor keeps only the gag seen from base 9: a jump from base 5 to 10 still waits", () => {
+    expect(claimableIds(kept(gagEntry, { watch: 10 }, 5))).toEqual(["watch"]);
   });
 
   test("a floor does not hide a change that is not the gag's: a teaser gated at base 10 still waits", () => {

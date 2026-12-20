@@ -5,7 +5,13 @@ import { writeContentTombstone } from "./contentTombstone";
 import { canDo, isEquipmentCode } from "./equipment";
 import { isMuscleCode } from "./muscles";
 import { getAllPreferences, preferences, startsGently } from "./preferences";
-import { ladderPosition, PROGRESSION_SESSIONS_REQUIRED, setMetSql, streakOf } from "./progress";
+import {
+  behindOnAnyBranch,
+  ladderPosition,
+  PROGRESSION_SESSIONS_REQUIRED,
+  setMetSql,
+  streakOf,
+} from "./progress";
 import {
   ADMIN_CREATOR,
   type DifficultyCode,
@@ -639,10 +645,14 @@ export async function getChainTo(exerciseId: number): Promise<Chain | null> {
 
   const ids = chain.map((row) => row.id);
   // A running light week freezes the standing here too, as in `currentRungFor`: the oath strip and
-  // the exercise page must name the rung the quest serves.
+  // the exercise page must name the rung the quest serves. The flags cover the whole ladder: what
+  // is owned on another branch puts this chain's lower rungs behind the hero (`behindOnAnyBranch`).
   const before = await frozenBefore();
   const [flags, everEarned] = await Promise.all([
-    recentMetFlagsBatch(ids, before),
+    recentMetFlagsBatch(
+      rows.map((r) => r.id),
+      before,
+    ),
     everEarnedMovements(before),
   ]);
 
@@ -656,7 +666,7 @@ export async function getChainTo(exerciseId: number): Promise<Chain | null> {
     };
   });
 
-  const behind = ladderPosition(ids, everEarned, flags);
+  const behind = ladderPosition(ids, everEarned, flags, behindOnAnyBranch(rows, everEarned, flags));
   return { rungs, position: Math.min(behind + 1, rungs.length), climbed: behind === rungs.length };
 }
 
@@ -699,6 +709,7 @@ type TreeReads = {
   kids: Map<number, LadderRow[]>;
   everEarned: ReadonlySet<number>;
   flags: ReadonlyMap<number, boolean[]>;
+  behindAnywhere: ReadonlySet<number>;
   asideIds: ReadonlySet<number>;
   workedAt: ReadonlyMap<number, number>;
 };
@@ -739,7 +750,7 @@ function buildTree(root: LadderRow, reads: TreeReads): PathTree {
   const summits = new Map<number, MovementRef[]>();
   for (const leaf of order.filter((r) => !reads.kids.has(r.id))) {
     const chain = chainOf(leaf, reads.byId);
-    const behind = ladderPosition(chain, reads.everEarned, reads.flags);
+    const behind = ladderPosition(chain, reads.everEarned, reads.flags, reads.behindAnywhere);
     chain.forEach((id, index) => {
       if (index < behind) acquired.add(id);
       else if (index === behind) current.add(id);
@@ -775,11 +786,6 @@ function buildTree(root: LadderRow, reads: TreeReads): PathTree {
  * Built from the same readers as `getChainTo`, on each path of a tree (root to a summit), so the two
  * cannot disagree on a branch. A movement is `acquired` when it is behind the hero on any path
  * through it, `current` when it is the rung a hero stands on for some path, `ahead` otherwise.
- *
- * ponytail: "Plank does not put Dead Bug behind on every path" is `ladderPosition` reading one
- * chain at a time, so a clean Plank shows Dead Bug acquired here while a quest may still serve it
- * on the Hollow Body paths. The owner decides it; the change would go in `ladderPosition`'s callers
- * (`getChainTo`, `currentRungFor`, here), see docs/gameplay/paths.md.
  */
 export async function getPathTrees(): Promise<PathTrees> {
   const rows = await fetchLadderRows();
@@ -809,6 +815,7 @@ export async function getPathTrees(): Promise<PathTrees> {
     kids,
     everEarned,
     flags,
+    behindAnywhere: behindOnAnyBranch(rows, everEarned, flags),
     asideIds: new Set(aside.map((e) => e.id)),
     workedAt: new Map(worked.map((w) => [w.exerciseId, w.at])),
   };
@@ -995,16 +1002,21 @@ export async function currentRungFor(
   }
 
   const [flags, everEarned] = await Promise.all([
-    recentMetFlagsBatch([...new Set([...chains.values()].flat())], before),
+    // The whole ladder: owned on another branch is behind the hero here too (`behindOnAnyBranch`).
+    recentMetFlagsBatch(
+      rows.map((r) => r.id),
+      before,
+    ),
     everEarnedMovements(before),
   ]);
+  const elsewhere = behindOnAnyBranch(rows, everEarned, flags);
 
   const result = new Map<number, number>();
   for (const id of wanted) {
     const chain = chains.get(id) ?? [];
     // `chain[behind]` is the rung the hero stands on; past the top it is undefined, which means
     // everything is behind them and the movement as written is the right one.
-    result.set(id, chain[ladderPosition(chain, everEarned, flags)] ?? id);
+    result.set(id, chain[ladderPosition(chain, everEarned, flags, elsewhere)] ?? id);
   }
   return result;
 }

@@ -131,12 +131,39 @@ export function ladderPosition(
   chain: readonly number[],
   everEarned: ReadonlySet<number>,
   recentFlags: ReadonlyMap<number, boolean[]>,
+  /** Behind the hero through another branch (`behindOnAnyBranch`): a rung of this chain too. */
+  behindElsewhere: ReadonlySet<number> = new Set(),
 ): number {
   let behind = 0;
   chain.forEach((id, index) => {
-    if (everEarned.has(id)) behind = index + 1;
+    if (everEarned.has(id) || behindElsewhere.has(id)) behind = index + 1;
     else if (recentFlags.get(id)?.some(Boolean)) behind = Math.max(behind, index);
   });
+  return behind;
+}
+
+/**
+ * Every movement behind the hero on *some* branch: the ancestors of what was owned, and of what
+ * has one clean windowed session (those, without the movement itself). A clean Plank puts Dead Bug
+ * behind on the Hollow Body paths too, as the paths doc promises; Plank's siblings stay ahead.
+ * Rows are `{ id, prerequisiteExerciseId }` of the whole ladder.
+ */
+export function behindOnAnyBranch(
+  rows: readonly { id: number; prerequisiteExerciseId: number | null }[],
+  everEarned: ReadonlySet<number>,
+  recentFlags: ReadonlyMap<number, boolean[]>,
+): Set<number> {
+  const parent = new Map(rows.map((r) => [r.id, r.prerequisiteExerciseId]));
+  const behind = new Set<number>();
+  for (const { id } of rows) {
+    const owned = everEarned.has(id);
+    if (!owned && !recentFlags.get(id)?.some(Boolean)) continue;
+    if (owned) behind.add(id);
+    // `behind.has` also stops a cycle in the seed data.
+    for (let up = parent.get(id); up != null && !behind.has(up); up = parent.get(up)) {
+      behind.add(up);
+    }
+  }
   return behind;
 }
 

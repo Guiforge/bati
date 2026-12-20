@@ -430,4 +430,43 @@ describe("db/exercises — variation ladder", () => {
     expect(unavailable).not.toContain("Wall Sit");
     expect(unavailable).not.toContain("Jumping Jack");
   });
+
+  describe("a rung owned on one branch is behind the hero on every branch", () => {
+    // Three clean sessions of `name`, the way `logSet` writes them.
+    const own = (name: string) => {
+      for (let day = 0; day < 3; day++) logSet(idOf(name), 12, 12, day);
+    };
+    const rungFor = async (name: string) =>
+      (await exercisesApi().currentRungFor([idOf(name)])).get(idOf(name));
+
+    test("a clean Plank puts Dead Bug behind on the Hollow Body and Flutter Kicks paths", async () => {
+      own("Plank");
+      // Dead Bug sits under Dragon Flag via Hollow Body Hold: the hero stands on Hollow Body Hold.
+      expect(await rungFor("Dragon Flag")).toBe(idOf("Hollow Body Hold"));
+      expect(await rungFor("Flutter Kicks")).toBe(idOf("Flutter Kicks"));
+      const chain = await exercisesApi().getChainTo(idOf("Dragon Flag"));
+      expect(chain?.position).toBe(2);
+    });
+
+    test("it does not leak to a sibling", async () => {
+      own("Plank");
+      // Hollow Body Hold is not under Plank: owning Plank leaves it ahead.
+      expect(await rungFor("Tuck L-Sit")).toBe(idOf("Hollow Body Hold"));
+      const chain = await exercisesApi().getChainTo(idOf("Tuck L-Sit"));
+      expect(chain?.rungs[1]?.exercise.enName).toBe("Hollow Body Hold");
+      expect(chain?.position).toBe(2);
+      expect(await rungFor("Side Plank")).toBe(idOf("Side Plank"));
+    });
+
+    test("the tree and the quest agree", async () => {
+      own("Plank");
+      const { trees } = await exercisesApi().getPathTrees();
+      const states = new Map(
+        trees.flatMap((tr) => tr.nodes).map((n) => [n.exercise.enName, n.state]),
+      );
+      expect(states.get("Dead Bug")).toBe("acquired");
+      expect(states.get("Hollow Body Hold")).toBe("current");
+      expect(states.get("Flutter Kicks")).toBe("current");
+    });
+  });
 });

@@ -218,7 +218,7 @@ describe("the village clock and the app's state", () => {
     }) as never);
   });
 
-  test.failing("the app going to the background rests the clock at once on the next rest pose", async () => {
+  test("the app going to the background rests the clock at once on the next rest pose", async () => {
     const { result } = await renderHook(() => useClock("rich", on));
     await flush();
     await advance(7300);
@@ -229,7 +229,7 @@ describe("the village clock and the app's state", () => {
     expect(jest.getTimerCount()).toBe(0);
   });
 
-  test.failing("coming back to active starts a new life without a touch", async () => {
+  test("coming back to active starts a new life without a touch", async () => {
     const { result } = await renderHook(() => useClock("rich", on));
     await flush();
     await advance(7300);
@@ -245,7 +245,7 @@ describe("the village clock and the app's state", () => {
     expect(jest.getTimerCount()).toBe(0);
   });
 
-  test.failing("a map mounted while the app is in the background does not start", async () => {
+  test("a map mounted while the app is in the background does not start", async () => {
     appState = "background";
     const { result } = await renderHook(() => useClock("rich", on));
     await flush();

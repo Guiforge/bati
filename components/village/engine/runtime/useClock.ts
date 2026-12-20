@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { AccessibilityInfo } from "react-native";
+import { AccessibilityInfo, AppState } from "react-native";
 import {
   cancelAnimation,
   Easing,
@@ -19,7 +19,7 @@ export type ClockModes = {
   reducedMotion: boolean;
   fige: boolean;
   e2e: boolean;
-  /** Stub (PR1 item 7): read by useClock only, never mixed with `focused`. */
+  /** A drawer over the map with nothing playing on it: stops the clock like a mode. Read by useClock only, never mixed with `focused`. */
   paused?: boolean;
 };
 
@@ -47,8 +47,10 @@ export function useClock(
   const first = useSharedValue(-1);
   const end = useSharedValue(-1);
   const [reader, setReader] = useState<boolean | null>(null);
+  const [front, setFront] = useState(AppState.currentState !== "background");
   const active =
     installedBridge() === undefined &&
+    front &&
     modes.focused &&
     !modes.reducedMotion &&
     !modes.fige &&
@@ -70,6 +72,12 @@ export function useClock(
       heard = true;
       setReader(on);
     });
+    return () => sub.remove();
+  }, []);
+
+  // Only "background" stops (Android has no "inactive"; an unknown state under jest runs). The app in the background stops the clock like a focus loss; its return starts a new life.
+  useEffect(() => {
+    const sub = AppState.addEventListener("change", (s) => setFront(s !== "background"));
     return () => sub.remove();
   }, []);
 

@@ -1,6 +1,7 @@
 /**
  * @jest-environment node
  */
+import { readFileSync } from "node:fs";
 import type { BuildingId } from "@/src/engine/scene/types";
 import type { VillageEvent } from "@/src/village/events";
 import {
@@ -305,4 +306,12 @@ describe("village growth rules", () => {
       expect(after.effects).toEqual([{ type: "prime", key: "s1", items: [{ id: a, level: 2 }] }]);
     });
   });
+});
+
+// PR1 item 4: the second priming (`prime`, `sessionCompleted`) is called from nowhere in components, app, src, tools or
+// scripts; saveSession's claims are the one door now and `amorce` stays as the net. Its describe("priming") goes with it.
+test.failing("the dead priming is gone: no `prime` effect, no `sessionCompleted` event", () => {
+  for (const file of ["src/village/growth.ts", "src/village/events.ts"]) {
+    expect(readFileSync(file, "utf8")).not.toMatch(/\bprime\b|sessionCompleted/);
+  }
 });

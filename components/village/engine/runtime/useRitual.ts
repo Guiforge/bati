@@ -127,6 +127,8 @@ export function useLevelRitual(a: {
   /** The map is drawn and its art settled: the ritual starts then, never under the loading veil. */
   ready: boolean;
   reducedMotion: boolean;
+  /** Stub (PR1 item 5): the tab is focused; the ritual plays only while it is. */
+  focused?: boolean;
   /** The opening frame and the map box: the camera's shots are framed in them and end on the opening frame. */
   opening: Camera;
   area: Area;

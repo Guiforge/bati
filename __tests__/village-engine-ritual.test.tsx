@@ -212,6 +212,74 @@ describe("a level's ritual", () => {
   });
 });
 
+// PR1 item 5: the level ritual starts only while the tab is focused; losing focus stops it WITHOUT onSeen, so it plays again
+describe("a level's ritual and the tab's focus", () => {
+  const change = { from: 6, to: 7 };
+  const input = villageInput(7, "day", null, "standard", 1);
+  const mount = (onSeen: jest.Mock, focused: boolean) =>
+    renderHook(
+      (p: { focused: boolean }) =>
+        useLevelRitual({
+          change,
+          input,
+          drawnLevel: 7,
+          ready: true,
+          reducedMotion: false,
+          focused: p.focused,
+          opening: { zoom: 0.6, x: 300, y: 300 },
+          area: { w: 412, h: 775 },
+          shoot,
+          onSeen,
+        }),
+      { initialProps: { focused } },
+    );
+
+  test.failing("not focused: nothing plays and nothing is seen, then it plays once focus comes", async () => {
+    const onSeen = jest.fn();
+    const h = await mount(onSeen, false);
+    await advance(30000);
+    expect(shoot).not.toHaveBeenCalled();
+    expect(onSeen).not.toHaveBeenCalled();
+    // the new pieces stay held hidden while it waits
+    expect(h.result.current.ritual?.t.get()).toBe(0);
+    await h.rerender({ focused: true });
+    await advance(10);
+    expect(shoot).toHaveBeenCalled();
+    await advance(30000);
+    expect(onSeen.mock.calls).toEqual([[7]]);
+  });
+
+  test.failing("losing focus mid-ritual stops it without marking it seen; refocused, it plays again from the start", async () => {
+    const onSeen = jest.fn();
+    const h = await mount(onSeen, true);
+    await advance(10);
+    expect(shoot).toHaveBeenCalled();
+    await advance(2000);
+    const moves = shoot.mock.calls.length;
+    await h.rerender({ focused: false });
+    await advance(30000);
+    // no more camera moves, and never seen: the preference would not be written
+    expect(shoot).toHaveBeenCalledTimes(moves);
+    expect(onSeen).not.toHaveBeenCalled();
+    expect(h.result.current.ritual).not.toBeNull();
+    shoot.mockClear();
+    await h.rerender({ focused: true });
+    await advance(10);
+    // the first shot again, and the whole ritual to its end
+    expect(shoot).toHaveBeenCalled();
+    await advance(30000);
+    expect(onSeen.mock.calls).toEqual([[7]]);
+    expect(h.result.current.ritual).toBeNull();
+  });
+
+  test("focused all along, it is seen once at its end (guard)", async () => {
+    const onSeen = jest.fn();
+    await mount(onSeen, true);
+    await advance(30000);
+    expect(onSeen.mock.calls).toEqual([[7]]);
+  });
+});
+
 describe("the Village tab's door", () => {
   const get = preferences.getBigFeastsShown as jest.Mock;
   const mark = preferences.markBigFeastShown as jest.Mock;

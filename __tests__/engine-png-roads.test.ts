@@ -186,6 +186,7 @@ describe("png draws the scene's road entities", () => {
     expect(sha(png(input, { cacheDir }))).toBe(sha(first));
     // G8L-26: hashes.json 3250cf57... -> 5f4dd7c9..., three road entities left the cut
     // 2026-12-04: 4f316e2f... -> 1ecf7d33..., the bake 9ce5055db (skirt canvases on the 8 dp grid, edges move by under 0.2 dp)
+    // 2026-12-20: 1ecf7d33... -> 9a0c0bdd..., the teasers relit for the night; every lit copy moves by at most 7/255 with the family's measure
     expect(sha(first)).toBe(HASHES[NAME]);
     // the roads are in it: drawn without them it is another image
     expect(sha(png({ ...input, roads: [] }, { cacheDir }))).not.toBe(sha(first));

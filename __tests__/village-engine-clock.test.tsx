@@ -40,7 +40,8 @@ describe("the village clock", () => {
     await advance(LIFE - 1000);
     expect(result.current.t.get()).toBeLessThan(lifeTarget(0, LIFE));
     expect(result.current.t.get()).toBeGreaterThan(0);
-    await advance(1000);
+    // PR1 item 3: the last second of the clock takes 2 s of real time, so it ends 1 s later than the life
+    await advance(2000);
     expect(result.current.t.get()).toBe(LIFE);
     expect(result.current.t.get() % 5000).toBe(0);
     await advance(30000);
@@ -129,6 +130,78 @@ describe("the village clock and the quality level", () => {
     await advance(30000);
     expect(result.current.t.get()).toBe(LIFE);
     expect(jest.getTimerCount()).toBe(0);
+  });
+});
+
+// PR1 item 3: the last 1000 ms of a life play in 2000 ms with Easing.out(Easing.quad), and end exactly on lifeTarget
+describe("the village clock's ease-out", () => {
+  const EASE_FROM = LIFE - 1000;
+  test.failing("the last second of the clock takes 2 s, slowing down, and ends exactly on lifeTarget", async () => {
+    const { result } = await renderHook(() => useClock("rich", on));
+    await flush();
+    await advance(EASE_FROM);
+    // the linear part runs at the clock's own speed up to 1000 ms before the target
+    expect(result.current.t.get()).toBeCloseTo(EASE_FROM, -2);
+    // half the ease's real time: out-quad is at 1 - 0.5^2 = 0.75 of the last 1000 ms
+    await advance(1000);
+    expect(Math.abs(result.current.t.get() - (EASE_FROM + 750))).toBeLessThan(40);
+    // at the old end of the life it has not arrived
+    expect(result.current.t.get()).toBeLessThan(LIFE);
+    await advance(1000);
+    expect(result.current.t.get()).toBe(LIFE);
+    expect(villageRuntime.t).toBe(LIFE);
+    await advance(30000);
+    expect(result.current.t.get()).toBe(LIFE);
+    expect(jest.getTimerCount()).toBe(0);
+  });
+
+  test.failing("the ease slows the clock: 187 ms of it in real 1.0 to 1.5 s, 62 ms in 1.5 to 2.0 s", async () => {
+    const { result } = await renderHook(() => useClock("rich", on));
+    await flush();
+    await advance(EASE_FROM + 1000);
+    const p = result.current.t.get();
+    await advance(500);
+    const q = result.current.t.get();
+    await advance(500);
+    const r = result.current.t.get();
+    // out-quad: f(.75) - f(.5) = .1875 of the last 1000 ms, then 1 - f(.75) = .0625
+    expect(Math.abs(q - p - 187)).toBeLessThan(40);
+    expect(Math.abs(r - q - 62)).toBeLessThan(40);
+    expect(r).toBe(LIFE);
+  });
+
+  test.failing("a touch during the ease extends the life as today, and the waves keep the chain's first and end", async () => {
+    const { result } = await renderHook(() => useClock("rich", on));
+    await flush();
+    const { first, end } = result.current.waves;
+    expect([first.get(), end.get()]).toEqual([0, LIFE]);
+    await advance(EASE_FROM + 1500);
+    // the ease is in flight and the chain's end is still the life's target, not the ease's
+    expect(end.get()).toBe(LIFE);
+    const at = result.current.t.get();
+    expect(at).toBeGreaterThan(EASE_FROM + 750);
+    expect(at).toBeLessThan(LIFE);
+    await act(() => result.current.touch());
+    // the wave chain goes on: same first, a later end
+    expect(first.get()).toBe(0);
+    expect(end.get()).toBe(lifeTarget(at, LIFE));
+    await advance(lifeTarget(at, LIFE) - at + 30000);
+    expect(result.current.t.get()).toBe(lifeTarget(at, LIFE));
+    expect(jest.getTimerCount()).toBe(0);
+  });
+
+  test("a stopped clock starts a new chain: first moves to where it rested, end to its life (guard)", async () => {
+    const { result } = await renderHook(() => useClock("rich", on));
+    await flush();
+    await advance(LIFE + 5000);
+    const { first, end } = result.current.waves;
+    expect([first.get(), end.get()]).toEqual([0, LIFE]);
+    await act(() => result.current.touch());
+    expect([first.get(), end.get()]).toEqual([LIFE, lifeTarget(LIFE, LIFE)]);
+  });
+
+  test("lifeAfterTouchMs is unchanged: 60000 for rich (guard)", () => {
+    expect(content.mapMeta.quality.rich.lifeAfterTouchMs).toBe(60000);
   });
 });
 

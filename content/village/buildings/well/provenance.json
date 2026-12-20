@@ -44,7 +44,7 @@
   "content/village/buildings/well/elements/gag_1.nuit.webp": {
     "model": "flux-3-image (Black Forest Labs (direct API))",
     "derived_from": "docs/designs/village-buildings/well/final/elements/gag_1.raw.png",
-    "how": "its night, graded offline by scripts/bld/integrate.py (famille_jour.nuit, no FLUX). The key magenta left in the cut-out was removed by mask (scripts/bld/sans_losange.py cle), without FLUX.",
+    "how": "its night, rebuilt offline from the shipped day element as its building's night is (2026-12-20, no FLUX): scripts/bld/relight.py rallumer with the element at its gag slot on the canvas of the stage it first shows on, so the ground pool at the stage's anchor lights it too, then the tone tools/engine/trophy-light.ts gives the rough night (family gain, side, fire spill, own colour, moon rim), which the bake does not run on elements; alpha identical. Then pulled 40 % toward the fire's amber and to 0.90 of its value: it stands in the well's torch and the campfire's spill.",
     "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
   },
   "content/village/buildings/well/elements/gag_10.jour.webp": {
@@ -56,7 +56,7 @@
   "content/village/buildings/well/elements/gag_10.nuit.webp": {
     "model": "flux-3-image (Black Forest Labs (direct API))",
     "derived_from": "docs/designs/village-buildings/well/final/elements/gag_10.raw.png",
-    "how": "its night, graded offline by scripts/bld/integrate.py (famille_jour.nuit, no FLUX)",
+    "how": "its night, rebuilt offline from the shipped day element as its building's night is (2026-12-20, no FLUX): scripts/bld/relight.py rallumer with the element at its gag slot on the canvas of the stage it first shows on, so the ground pool at the stage's anchor lights it too, then the tone tools/engine/trophy-light.ts gives the mythic night (family gain, side, fire spill, own colour, moon rim), which the bake does not run on elements; alpha identical. Then pulled 40 % toward the fire's amber and to 0.90 of its value: it stands in the well's torch and the campfire's spill.",
     "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
   },
   "content/village/buildings/well/elements/gag_6.jour.webp": {
@@ -68,7 +68,7 @@
   "content/village/buildings/well/elements/gag_6.nuit.webp": {
     "model": "flux-3-image (Black Forest Labs (direct API))",
     "derived_from": "docs/designs/village-buildings/well/final/elements/gag_6.raw.png",
-    "how": "its night, graded offline by scripts/bld/integrate.py (famille_jour.nuit, no FLUX)",
+    "how": "its night, rebuilt offline from the shipped day element as its building's night is (2026-12-20, no FLUX): scripts/bld/relight.py rallumer with the element at its gag slot on the canvas of the stage it first shows on, so the ground pool at the stage's anchor lights it too, then the tone tools/engine/trophy-light.ts gives the grand night (family gain, side, fire spill, own colour, moon rim), which the bake does not run on elements; alpha identical. Then pulled 40 % toward the fire's amber and to 0.90 of its value: it stands in the well's torch and the campfire's spill.",
     "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
   },
   "content/village/buildings/well/elements/teaser_r2.jour.webp": {
@@ -80,7 +80,7 @@
   "content/village/buildings/well/elements/teaser_r2.nuit.webp": {
     "model": "flux-3-image (Black Forest Labs (direct API))",
     "derived_from": "docs/designs/village-buildings/well/final/elements/teaser_r2.raw.png",
-    "how": "its night, graded offline by scripts/bld/integrate.py (famille_jour.nuit, no FLUX)",
+    "how": "its night, rebuilt offline from the shipped day element as its building's night is (2026-12-20, no FLUX): scripts/bld/relight.py rallumer with the element at its place on the stage's canvas, so the ground pool at the stage's anchor lights it too, then the tone tools/engine/trophy-light.ts gives the rough night (family gain, side, fire spill, own colour, moon rim), which the bake does not run on elements; alpha identical. Then pulled 40 % toward the fire's amber and to 0.90 of its value: it stands in the well's torch and the campfire's spill.",
     "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
   },
   "content/village/buildings/well/elements/teaser_r4.jour.webp": {
@@ -92,7 +92,7 @@
   "content/village/buildings/well/elements/teaser_r4.nuit.webp": {
     "model": "flux-3-image (Black Forest Labs (direct API))",
     "derived_from": "docs/designs/village-buildings/well/final/elements/teaser_r4.raw.png",
-    "how": "its night, graded offline by scripts/bld/integrate.py (famille_jour.nuit, no FLUX)",
+    "how": "its night, rebuilt offline from the shipped day element as its building's night is (2026-12-20, no FLUX): scripts/bld/relight.py rallumer with the element at its place on the stage's canvas, so the ground pool at the stage's anchor lights it too, then the tone tools/engine/trophy-light.ts gives the solid night (family gain, side, fire spill, own colour, moon rim), which the bake does not run on elements; alpha identical. Then pulled 40 % toward the fire's amber and to 0.90 of its value: it stands in the well's torch and the campfire's spill.",
     "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
   },
   "content/village/buildings/well/elements/teaser_r6.jour.webp": {
@@ -104,7 +104,7 @@
   "content/village/buildings/well/elements/teaser_r6.nuit.webp": {
     "model": "flux-3-image (Black Forest Labs (direct API))",
     "derived_from": "docs/designs/village-buildings/well/final/elements/teaser_r6.raw.png",
-    "how": "its night, graded offline by scripts/bld/integrate.py (famille_jour.nuit, no FLUX)",
+    "how": "its night, rebuilt offline from the shipped day element as its building's night is (2026-12-20, no FLUX): scripts/bld/relight.py rallumer with the element at its place on the stage's canvas, so the ground pool at the stage's anchor lights it too, then the tone tools/engine/trophy-light.ts gives the grand night (family gain, side, fire spill, own colour, moon rim), which the bake does not run on elements; alpha identical. Then pulled 40 % toward the fire's amber and to 0.90 of its value: it stands in the well's torch and the campfire's spill.",
     "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
   },
   "content/village/buildings/well/elements/teaser_r8.jour.webp": {
@@ -116,7 +116,7 @@
   "content/village/buildings/well/elements/teaser_r8.nuit.webp": {
     "model": "flux-3-image (Black Forest Labs (direct API))",
     "derived_from": "docs/designs/village-buildings/well/final/elements/teaser_r8.raw.png",
-    "how": "its night, graded offline by scripts/bld/integrate.py (famille_jour.nuit, no FLUX) G8L-85: relit from the new day inside the repainted boxes only, the shipped night kept outside them.",
+    "how": "its night, rebuilt offline from the shipped day element as its building's night is (2026-12-20, no FLUX): scripts/bld/relight.py rallumer with the element at its place on the stage's canvas, so the ground pool at the stage's anchor lights it too, then the tone tools/engine/trophy-light.ts gives the legendary night (family gain, side, fire spill, own colour, moon rim), which the bake does not run on elements; alpha identical. Then pulled 40 % toward the fire's amber and to 0.90 of its value: it stands in the well's torch and the campfire's spill.",
     "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
   },
   "content/village/buildings/well/grand.jour.webp": {

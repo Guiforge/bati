@@ -1,7 +1,10 @@
 /** @jest-environment node */
 import assert from "node:assert/strict";
 import * as content from "@/content/village/generated/index.node";
+import places from "@/content/village/map/places.json";
+import { project } from "@/src/engine/core/projection";
 import { composeScene } from "@/src/engine/scene/compose";
+import type { SceneInput } from "@/src/engine/scene/types";
 import { villageInput } from "@/tools/engine/scene-cmd";
 
 const forgeAt = (light: "night" | "day") => {
@@ -67,4 +70,68 @@ describe("building effects in the scene", () => {
     expect(lit.length).toBeGreaterThan(0);
     expect(new Set(lit.map((c) => c.use.split(".")[0]))).toEqual(new Set(["light"]));
   });
+});
+
+// A building lit at night keeps a light at every later rank: rank to rank no building loses all its night lights
+// (a light is a `light.*` effect candidate; the village at level 9, before the crowns, which carry their own).
+describe("night lights across the ranks", () => {
+  const UPGRADES = ["armory", "barn", "castle_wall", "fountain", "observatory", "watchtower"];
+  // Nothing is painted there that could burn, and a light is never placed where the painting has none (checked on the
+  // night images, village repair PR2): dragon_lair's grand stage (bones and a cave, no torch, flame or window) and
+  // watchtower's solid stage (an open frame with one unlit lantern, no flame, no window). training_dummy's legendary
+  // stage has one ember over a dummy's belt: it is painted lit, and too small to throw a light on the ground.
+  const EXEMPT = ["dragon_lair@4", "watchtower@2", "training_dummy@7", "training_dummy@8"];
+  const lights = (id: string, step: number) => {
+    const rank = UPGRADES.includes(id) ? Math.min(step, 3) : step;
+    const input = {
+      ...villageInput(9, "night", null, "standard", 1),
+      drawn: { [id]: rank },
+    } as SceneInput;
+    return composeScene(input, content, { bases: { [id]: step } })
+      .layers.objects.find((e) => e.id === `building:${id}`)
+      ?.traits.effects?.filter((c) => c.use.startsWith("light.")).length;
+  };
+
+  test("no building goes dark after it was lit, at any rank or base", () => {
+    const dark = content.buildingIds.flatMap((id) => {
+      let lit = false;
+      return [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].flatMap((step) => {
+        const n = lights(id, step);
+        if (n === undefined) return [];
+        const out = lit && n === 0 && !EXEMPT.includes(`${id}@${step}`) ? [`${id}@${step}`] : [];
+        lit ||= n > 0;
+        return out;
+      });
+    });
+    expect(dark).toEqual([]);
+  });
+});
+
+// A figure standing on one of the hall's own cells hid the yard torch behind its head at ranks 1 and 2: it read as on fire.
+test("no standing cell of the heroes' hall has a torch's flame behind the figure", () => {
+  const HALF = 6; // half a standing figure's width, map dp, and its height below
+  const TALL = 27;
+  const FLAME = 8;
+  const hidden = [1, 2, 3, 4, 5].flatMap((rank) => {
+    const input = {
+      ...villageInput(9, "day", null, "standard", 1),
+      drawn: { heroes_hall: rank },
+    } as SceneInput;
+    const hall = composeScene(input, content, {}).layers.objects.find(
+      (e) => e.id === "building:heroes_hall",
+    );
+    const torches = (hall?.traits.effects ?? []).filter((c) => c.use.startsWith("torch"));
+    expect(torches.length).toBeGreaterThan(0);
+    return torches.flatMap(({ at: [x, y], use }) =>
+      places.cells.heroes_hall.cells
+        .filter(([gx = 0, gy = 0]) => {
+          // a figure in front of the hall is past its footprint's south corner
+          if (gx < 10 && gy < 7) return false;
+          const [fx, fy] = project([gx + 0.5, gy + 0.5]);
+          return Math.abs(fx - x) < HALF + FLAME / 2 && y > fy - TALL && y - FLAME < fy;
+        })
+        .map((cell) => `${use}@${rank} behind ${cell}`),
+    );
+  });
+  expect(hidden).toEqual([]);
 });

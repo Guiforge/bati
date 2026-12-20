@@ -48,7 +48,7 @@ export const building: BuildingContent = {
     beats: [
       { from: { rank: 1 }, visual: "elements/gag_1" },
       { from: { rank: 6 }, visual: "elements/gag_6" },
-      { from: { rank: 9 }, visual: "elements/gag_10" },
+      { from: { rank: 10 }, visual: "elements/gag_10" },
     ],
     slot: "hand:gagSlot",
   },

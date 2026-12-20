@@ -18,7 +18,12 @@ type Part = { at: number[]; motion: string; parent?: number };
 const pose = (parts: Part[], k: number, t: number, seed: number) =>
   ([0, 1, 2] as const).map((f) => rigPose(parts, k, t, seed, f));
 
-import { sceneOf } from "@/tools/engine/scene-cmd";
+import { maskOf } from "@/content/village/generated/masks";
+import water from "@/content/village/map/water.json";
+import { unproject } from "@/src/engine/core/projection";
+import { composeScene } from "@/src/engine/scene/compose";
+import type { SceneInput } from "@/src/engine/scene/types";
+import { maxBases, sceneOf, villageInput } from "@/tools/engine/scene-cmd";
 
 const presets = content.effectsConfig() as Parameters<typeof discsAt>[2];
 const rigPresets = Object.entries(
@@ -47,6 +52,54 @@ describe("who works where", () => {
       ]),
     );
     expect(at(12)).toEqual(expect.arrayContaining(["forge rig.smith.left", "campfire rig.stoker"]));
+  });
+
+  // The fountain's water carrier is a rig.water.left entry per stage; the mythic stage (base 9 and 10) has none.
+  test("the fountain's water carrier stays at every base, mythic included", () => {
+    const carried = (base: number) =>
+      sceneOf({
+        n: 12,
+        light: "day",
+        quality: "standard",
+        day: 1,
+        bases: { ...maxBases(12), fountain: base },
+      })
+        .layers.objects.find((e) => e.id === "building:fountain")
+        ?.traits.effects?.some((c) => c.use.startsWith("rig.water"));
+    const without = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].filter((base) => !carried(base));
+    expect(without).toEqual([]);
+  });
+
+  // The painted bank runs about half a cell past the river's cells: the soldier at his dummy stood in the water at ranks
+  // 1 and 2. A worker on his building's own painted ground is dry.
+  test("no worker stands in the river, at any rank", () => {
+    const river = [...water.water, ...water.bridges];
+    const wet = ([gx, gy]: readonly [number, number]) =>
+      river.some(
+        ([cx = 0, cy = 0]) => Math.abs(gx - (cx + 0.5)) < 1 && Math.abs(gy - (cy + 0.5)) < 1,
+      );
+    const inRiver = content.buildingIds.flatMap((id) =>
+      [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].flatMap((rank) => {
+        const input = {
+          ...villageInput(9, "day", null, "standard", 1),
+          drawn: { [id]: rank },
+        } as SceneInput;
+        const entity = composeScene(input, content, { bases: { [id]: rank } }).layers.objects.find(
+          (e) => e.id === `building:${id}`,
+        );
+        const mask = maskOf(id)[entity?.slot.find((p) => p.part === "body")?.visual ?? ""];
+        const onPaint = ([x, y]: readonly [number, number]) => {
+          if (!entity || !mask) return false;
+          const c = Math.floor(((x - entity.pose.x) / entity.pose.w) * mask.w);
+          const r = Math.floor(((y - entity.pose.y) / entity.pose.h) * mask.h);
+          return (mask.bits[r * mask.w + c] ?? 0) === 1;
+        };
+        return (entity?.traits.effects ?? [])
+          .filter((c) => c.kind === "rig" && wet(unproject(c.at)) && !onPaint(c.at))
+          .map((c) => `${id}@${rank} ${c.use}`);
+      }),
+    );
+    expect(inRiver).toEqual([]);
   });
 
   test("the workers switched off in pass 2 do not draw (their presets stay for a repaint)", () => {

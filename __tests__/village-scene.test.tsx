@@ -685,6 +685,41 @@ describe.each([
       expect(bases.mock.calls).toEqual([[[{ code: "armory", base: 7 }]]]);
     });
 
+    // villageGagKept (components/village/useGagKept.ts): the forge drawn at 9 keeps its gag, and so does the armory
+    // drawn at rank 3 over a claimed base of 9, whose only gate at base 10 is its gag: not an Evolve.
+    describe("the kept gags", () => {
+      const gagScene = () => {
+        mockScene([campfire, building("forge", 10), building("armory", 3)]);
+        jest.spyOn(village, "getClaimedStages").mockResolvedValue({ forge: 9, armory: 3 });
+        jest.spyOn(village, "claimStage").mockResolvedValue({ forge: 9, armory: 3 });
+        jest.spyOn(village, "getGagKept").mockResolvedValue(null);
+        return jest.spyOn(village, "writeGagKeptOnce").mockResolvedValue(true);
+      };
+
+      it("with the key absent: the map and the claimable list read the floor, and it is written", async () => {
+        const write = gagScene();
+        jest.spyOn(village, "getClaimedBases").mockResolvedValue({ armory: 9 });
+        mockMapProps.length = 0;
+        const scene = await renderScene(true);
+        await scene.findByTestId("iso-village");
+        await waitFor(() => expect(last()?.input.gagFloor).toEqual({ forge: 10, armory: 10 }));
+        expect(last()?.claimable).toEqual(["forge"]);
+        expect(write.mock.calls).toEqual([[{ forge: 10, armory: 10 }]]);
+      });
+
+      it("with the bases unread: nothing is written and no floor reaches the map", async () => {
+        const write = gagScene();
+        jest.spyOn(village, "getClaimedBases").mockRejectedValue(new Error("busy"));
+        jest.spyOn(reporting, "reportError").mockImplementation(() => {});
+        mockMapProps.length = 0;
+        const scene = await renderScene(true);
+        await scene.findByTestId("iso-village");
+        await act(async () => new Promise((r) => setTimeout(r, 20)));
+        expect(write).not.toHaveBeenCalled();
+        expect(last()?.input.gagFloor).toBeUndefined();
+      });
+    });
+
     it("upgrade all from two ready buildings: one request, one write for both", async () => {
       mockScene([campfire, forgeUp, farmUp]);
       jest.spyOn(village, "getClaimedStages").mockResolvedValue({ forge: 2, farm: 2 });

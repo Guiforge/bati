@@ -154,18 +154,22 @@ test("the hero's animal follows the backup, like the village name", async () => 
 });
 
 const CLAIMS = ["villageScenesPlayed", "villageUpgradeBases"];
+// The rank-9 gags a hero keeps (db/village.ts getGagKept): the shape of the claims, merged the same way.
+const GAG_KEPT = "villageGagKept";
+const CLAIM_KEYS = [...CLAIMS, GAG_KEPT];
 
 async function stagedWith(
   name: string,
   backupPrefs: Record<string, string>,
   phone: Record<string, string>,
 ) {
-  t.sqlite.prepare("DELETE FROM user_preferences WHERE key IN (?, ?)").run(...CLAIMS);
+  const marks = CLAIM_KEYS.map(() => "?").join(", ");
+  t.sqlite.prepare(`DELETE FROM user_preferences WHERE key IN (${marks})`).run(...CLAIM_KEYS);
   mockReport.mockClear();
   const staged = path.join(dir, name);
   await backup().snapshotDatabaseTo(staged);
   const old = new Database(staged);
-  old.prepare("DELETE FROM user_preferences WHERE key IN (?, ?)").run(...CLAIMS);
+  old.prepare(`DELETE FROM user_preferences WHERE key IN (${marks})`).run(...CLAIM_KEYS);
   for (const [k, v] of Object.entries(backupPrefs)) setPref(old, k, v);
   old.close();
   for (const [k, v] of Object.entries(phone)) setPref(t.sqlite, k, v);
@@ -196,6 +200,40 @@ test.each(CLAIMS)("%s set only in the backup arrives", async (key) => {
 
   expect(JSON.parse(after[key] ?? "null")).toEqual({ forge: 3 });
   expect(mockReport).not.toHaveBeenCalled();
+});
+
+test.each([GAG_KEPT])("%s keeps the highest value per building across both sides", async (key) => {
+  const after = await stagedWith(
+    `max-${key}.db`,
+    { [key]: '{"forge":10,"windmill":10}' },
+    { [key]: '{"forge":10,"tavern":10}' },
+  );
+
+  expect(JSON.parse(after[key] ?? "null")).toEqual({ forge: 10, windmill: 10, tavern: 10 });
+  expect(mockReport).not.toHaveBeenCalled();
+});
+
+// A backup from before the key restores a village the next visit decides again: this phone's value, even `{}`,
+// would mark it decided and lose the rank-9 gags of the restored buildings for good.
+test.each(["{}", '{"forge":10}'])(
+  "villageGagKept absent from the backup stays absent, whatever this phone holds (%s)",
+  async (phone) => {
+    const after = await stagedWith(`phone-only-gag-${phone.length}.db`, {}, { [GAG_KEPT]: phone });
+
+    expect(after).not.toHaveProperty(GAG_KEPT);
+    expect(mockReport).not.toHaveBeenCalled();
+  },
+);
+
+test.each([GAG_KEPT])("%s set only in the backup arrives", async (key) => {
+  const after = await stagedWith(`backup-only-${key}.db`, { [key]: '{"forge":10}' }, {});
+
+  expect(JSON.parse(after[key] ?? "null")).toEqual({ forge: 10 });
+});
+
+test.each([GAG_KEPT])("%s is merged, not device-local nor overwritten by the phone", () => {
+  expect(backup().MERGED_PREFERENCES).not.toContain(GAG_KEPT);
+  expect(backup().DEVICE_LOCAL_PREFERENCES).not.toContain(GAG_KEPT);
 });
 
 test("the village claims are merged, not in the list of preferences the phone overwrites", () => {

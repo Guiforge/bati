@@ -11,6 +11,9 @@ const CLOUD_SPAN_PX = 600;
 /** How far ahead a wave plans, in ms: three gusts. */
 const WAVE_WINDOW_MS = 15000;
 
+/** The last stretch of a life in clock ms: the clock plays it out-quad in twice its length, slowing to a stop on the rest pose. */
+export const LIFE_EASE_MS = 1000;
+
 /** One gust of the sails in ms; a wave is a whole number of them, and a multiple of it is every element's rest pose. */
 export function cycleMs(): number {
   "worklet";

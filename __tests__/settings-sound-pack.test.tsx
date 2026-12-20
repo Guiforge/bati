@@ -50,3 +50,27 @@ test("a tap takes the next pack, writes it, and plays the new one, not the old",
     expect(mockPlay).toHaveBeenLastCalledWith(`${written}_go`);
   }
 });
+
+// PR1 item 9: the village is silent (src/sounds.ts setVillage and playHit are no-ops), so the Settings toggle, which
+// only switches the workout cues, must not promise the village's ambience. The credits copy (sounds_note) is left alone.
+describe("the sounds hint in Settings", () => {
+  const VILLAGE = {
+    en: /village|ambien/i,
+    fr: /village|ambiance/i,
+    de: /dorf|umgebung/i,
+    es: /pueblo|ambiente/i,
+    ru: /деревн|окружен|атмосфер/i,
+    zh: /村|环境/,
+  } as const;
+
+  test.each(Object.keys(VILLAGE) as (keyof typeof VILLAGE)[])(
+    "%s: the hint names the workout sounds and not the village's",
+    (lang) => {
+      const { settings } = require(`@/locales/${lang}.json`) as {
+        settings: { sound_hint: string };
+      };
+      expect(settings.sound_hint).not.toMatch(VILLAGE[lang]);
+      expect(settings.sound_hint.length).toBeGreaterThan(0);
+    },
+  );
+});

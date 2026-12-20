@@ -72,7 +72,7 @@ const lastProps = () => {
 
 const IMAGE = "ViewManagerAdapter_ExpoImage";
 const SVG = "RNSVGSvgView";
-const on = { focused: true, reducedMotion: false, fige: false, e2e: false };
+const on = { focused: true, reducedMotion: false, fige: false, e2e: false, paused: false };
 const LEVEL = 12;
 const input = () => villageInput(LEVEL, "day", null, "rich", 1);
 const flush = () => act(async () => {});

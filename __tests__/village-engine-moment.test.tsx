@@ -73,7 +73,13 @@ const MOMENT_AT = 700;
 const FRAME = 34;
 
 const onClaim = jest.fn();
-const OFF: ClockModes = { focused: false, reducedMotion: false, fige: false, e2e: false };
+const OFF: ClockModes = {
+  focused: false,
+  reducedMotion: false,
+  fige: false,
+  e2e: false,
+  paused: false,
+};
 const tree = (
   input: SceneInput,
   request: Claim | undefined,
@@ -594,7 +600,7 @@ describe("VillageMap without a moment", () => {
   });
   // Reduced motion already skips the moment in the reducer: a regression guard, green today.
   test(`reduced motion: ${NAME}`, async () => {
-    const life = { focused: true, reducedMotion: true, fige: false, e2e: false };
+    const life = { focused: true, reducedMotion: true, fige: false, e2e: false, paused: false };
     expect(await cleanSwap({ moment: true, life })).toEqual(CLEAN);
   });
 

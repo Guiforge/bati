@@ -13,6 +13,7 @@ import { seenLevel, useChangeRitual } from "@/components/village/useChangeRitual
 import { preferences } from "@/db/preferences";
 import { FADE_MS, RANK } from "@/src/engine/behaviour/ritual";
 import type { BuildingId, Entity } from "@/src/engine/scene/types";
+import { reportError } from "@/src/reportError";
 import { playHit } from "@/src/sounds";
 import type { VillageEvent } from "@/src/village/events";
 import type { GrowthContext } from "@/src/village/growth";
@@ -148,6 +149,7 @@ describe("a level's ritual", () => {
           input,
           drawnLevel: p.drawnLevel,
           ready: true,
+          focused: true,
           reducedMotion: o.reducedMotion ?? false,
           opening: { zoom: 0.6, x: 300, y: 300 },
           area: { w: 412, h: 775 },
@@ -212,6 +214,94 @@ describe("a level's ritual", () => {
   });
 });
 
+// PR1 item 5: the level ritual starts only while the tab is focused; losing focus stops it WITHOUT onSeen, so it plays again
+describe("a level's ritual and the tab's focus", () => {
+  const change = { from: 6, to: 7 };
+  const input = villageInput(7, "day", null, "standard", 1);
+  const mount = (onSeen: jest.Mock, focused: boolean, area?: { w: number; h: number }) =>
+    renderHook(
+      (p: { focused: boolean; area?: { w: number; h: number } }) =>
+        useLevelRitual({
+          change,
+          input,
+          drawnLevel: 7,
+          ready: true,
+          reducedMotion: false,
+          focused: p.focused,
+          opening: { zoom: 0.6, x: 300, y: 300 },
+          area: p.area ?? { w: 412, h: 775 },
+          shoot,
+          onSeen,
+        }),
+      { initialProps: { focused, area } },
+    );
+
+  test("not focused: nothing plays and nothing is seen, then it plays once focus comes", async () => {
+    const onSeen = jest.fn();
+    const h = await mount(onSeen, false);
+    await advance(30000);
+    expect(shoot).not.toHaveBeenCalled();
+    expect(onSeen).not.toHaveBeenCalled();
+    // the new pieces stay held hidden while it waits
+    expect(h.result.current.ritual?.t.get()).toBe(0);
+    await h.rerender({ focused: true });
+    await advance(10);
+    expect(shoot).toHaveBeenCalled();
+    await advance(30000);
+    expect(onSeen.mock.calls).toEqual([[7]]);
+  });
+
+  test("losing focus mid-ritual stops it without marking it seen; refocused, it plays again from the start", async () => {
+    const onSeen = jest.fn();
+    const h = await mount(onSeen, true);
+    await advance(10);
+    expect(shoot).toHaveBeenCalled();
+    await advance(2000);
+    const moves = shoot.mock.calls.length;
+    await h.rerender({ focused: false });
+    await advance(30000);
+    // no more camera moves, and never seen: the preference would not be written
+    expect(shoot).toHaveBeenCalledTimes(moves);
+    expect(onSeen).not.toHaveBeenCalled();
+    expect(h.result.current.ritual).not.toBeNull();
+    shoot.mockClear();
+    await h.rerender({ focused: true });
+    await advance(10);
+    // the first shot again, and the whole ritual to its end
+    expect(shoot).toHaveBeenCalled();
+    await advance(30000);
+    expect(onSeen.mock.calls).toEqual([[7]]);
+    expect(h.result.current.ritual).toBeNull();
+  });
+
+  // PR1 R7
+  test("stopped by a focus loss, it plays again framed for the area the map has by then", async () => {
+    const turned = { w: 775, h: 412 };
+    const fresh = await mount(jest.fn(), true, turned);
+    await advance(10);
+    const want = shoot.mock.calls[0];
+    expect(want).toBeDefined();
+    await fresh.unmount();
+    shoot.mockClear();
+    const h = await mount(jest.fn(), true);
+    await advance(2000);
+    expect(shoot.mock.calls[0]).not.toEqual(want);
+    await h.rerender({ focused: false });
+    await h.rerender({ focused: false, area: turned });
+    shoot.mockClear();
+    await h.rerender({ focused: true, area: turned });
+    await advance(10);
+    expect(shoot.mock.calls[0]).toEqual(want);
+  });
+
+  test("focused all along, it is seen once at its end (guard)", async () => {
+    const onSeen = jest.fn();
+    await mount(onSeen, true);
+    await advance(30000);
+    expect(onSeen.mock.calls).toEqual([[7]]);
+  });
+});
+
 describe("the Village tab's door", () => {
   const get = preferences.getBigFeastsShown as jest.Mock;
   const mark = preferences.markBigFeastShown as jest.Mock;
@@ -260,6 +350,38 @@ describe("the Village tab's door", () => {
     expect(mark).not.toHaveBeenCalled();
     const again = await renderHook(() => useChangeRitual(args()));
     await waitFor(() => expect(again.result.current.levelChange).toEqual({ from: 5, to: 6 }));
+  });
+
+  // PR1 item 6: the session panel's `armed` waits for this read, or it would open before a level change is known
+  test("`read` is false until the seen-levels read has answered, then true with the change in the same render", async () => {
+    let answer: (ids: string[]) => void = () => {};
+    get.mockReturnValue(
+      new Promise<string[]>((resolve) => {
+        answer = resolve;
+      }),
+    );
+    mark.mockResolvedValue(undefined);
+    const h = await renderHook(() => useChangeRitual(args()));
+    expect(h.result.current.read).toBe(false);
+    expect(h.result.current.levelChange).toBeNull();
+    await act(async () => answer(["village-level:5"]));
+    expect(h.result.current.read).toBe(true);
+    expect(h.result.current.levelChange).toEqual({ from: 5, to: 6 });
+  });
+
+  test("a failed read is reported and counts as done: the panel must not wait for good", async () => {
+    const boom = new Error("preferences gone");
+    get.mockRejectedValue(boom);
+    mark.mockResolvedValue(undefined);
+    const h = await renderHook(() => useChangeRitual(args()));
+    await waitFor(() => expect(h.result.current.read).toBe(true));
+    expect(reportError).toHaveBeenCalledWith("village.ritualSeen", boom);
+    expect(h.result.current.levelChange).toBeNull();
+  });
+
+  test("off, there is nothing to read and `read` is true (guard: the panel must not wait on a ritual that is off)", async () => {
+    const h = await renderHook(() => useChangeRitual(args({ on: false })));
+    expect(h.result.current.read).toBe(true);
   });
 
   test("off, it reads nothing", async () => {

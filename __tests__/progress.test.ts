@@ -1,4 +1,5 @@
 import {
+  behindOnAnyBranch,
   isOldRecord,
   ladderPosition,
   PROGRESSION_SESSIONS_REQUIRED,
@@ -68,5 +69,29 @@ describe("ladderPosition", () => {
   });
   test("nothing means the first rung", () => {
     expect(ladderPosition(chain, new Set(), new Map())).toBe(0);
+  });
+});
+
+describe("behindOnAnyBranch", () => {
+  // 1 -> 2 -> 3 and 1 -> 4: a fork under 1.
+  const rows = [
+    { id: 1, prerequisiteExerciseId: null },
+    { id: 2, prerequisiteExerciseId: 1 },
+    { id: 3, prerequisiteExerciseId: 2 },
+    { id: 4, prerequisiteExerciseId: 1 },
+  ];
+  test("an owned rung puts its ancestors behind on every branch, not its siblings", () => {
+    expect([...behindOnAnyBranch(rows, new Set([4]), new Map())].sort()).toEqual([1, 4]);
+    expect(
+      ladderPosition(
+        [1, 2, 3],
+        new Set(),
+        new Map(),
+        behindOnAnyBranch(rows, new Set([4]), new Map()),
+      ),
+    ).toBe(1);
+  });
+  test("a clean session puts the ancestors behind, not the movement", () => {
+    expect([...behindOnAnyBranch(rows, new Set(), new Map([[3, [true]]]))].sort()).toEqual([1, 2]);
   });
 });

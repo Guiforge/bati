@@ -22,6 +22,7 @@ import { ChevronLeft, ChevronRight, Dumbbell, Timer } from "@/components/icons";
 import { shortDate } from "@/components/journal/journalFormat";
 import { recordWhen } from "@/components/journal/stats/wall";
 import { type ArtSource, getExerciseAsset, getExerciseThumb } from "@/constants/assetMap";
+import { PATH_PLACES } from "@/constants/pathMap";
 import {
   deleteUserExercise,
   getExerciseById,
@@ -185,6 +186,7 @@ function PathCard({ chain }: { chain: Chain }) {
   // Standing on this page's own movement: tapping would reload the page the hero is reading.
   const target = chain.position < chain.rungs.length ? here.id : null;
   const hereName = localizedName(here, language);
+  const tree = PATH_PLACES[chain.rungs[0]?.exercise.enName ?? ""]?.key;
 
   return (
     <Card
@@ -213,6 +215,20 @@ function PathCard({ chain }: { chain: Chain }) {
                   name: hereName,
                 })}
           </Paragraph>
+        )}
+
+        {/* A separate action: the card's own press opens the rung the hero stands on. */}
+        {tree === undefined ? null : (
+          <AppButton
+            testID="path-open-trees"
+            fullWidth={false}
+            variant="outline"
+            size="3"
+            fontSize={14}
+            onPress={() => router.push(`/paths?tree=${tree}` as never)}
+          >
+            {t("pathTrees.title")}
+          </AppButton>
         )}
       </YStack>
     </Card>

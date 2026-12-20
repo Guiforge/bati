@@ -1,6 +1,6 @@
 import type { BuildingCode } from "@/db/schema";
 
-export const SESSION_PANEL_MS = 10_000;
+export const SESSION_PANEL_MS = 3000;
 
 // Module state survives a remount of the screen, which a ref does not.
 const taken = new Set<string>();

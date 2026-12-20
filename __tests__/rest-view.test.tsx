@@ -478,6 +478,53 @@ describe("RestView", () => {
   // The rest behind the last set: the count is still correctable, nothing is up next, there is
   // no clock to wait out (it was a dead 28 s countdown, audit 2026-10-03), and the way out is the
   // summary.
+  // "Too easy?": a first set with reps to spare on a rung served below the written movement.
+  describe("too easy", () => {
+    const climbing = {
+      ...mockQuest,
+      exercises: [
+        {
+          ...mockQuest.exercises[0],
+          substitutedFor: { id: 3, enName: "Push-ups" },
+          climb: {
+            exercise: { id: 5, enName: "Incline Push-Up", frName: "Pompe inclinée", muscles: [] },
+            target: { type: "reps", value: 8 },
+          },
+        },
+        mockQuest.exercises[1],
+      ],
+    } as unknown as Quest;
+    const firstSet = (value: number) => [
+      {
+        exerciseId: 1,
+        roundIndex: 0,
+        sortOrder: 0,
+        result: { type: "reps" as const, value },
+        target: { type: "reps" as const, value: 10 },
+      },
+    ];
+
+    it("offers the rung above, and takes it for the next round", async () => {
+      useSessionStore.setState({ quest: climbing, results: firstSet(13) });
+      const view = await mountRest();
+
+      await fireEvent.press(view.getByTestId("rest-climb"));
+
+      expect(useSessionStore.getState().quest?.exercises[0]?.exercise.id).toBe(5);
+      expect(view.getByTestId("rest-climbed")).toBeTruthy();
+      // The set just done still says what it was, though its slot now holds the rung above.
+      expect(view.getByText("Pushups")).toBeTruthy();
+      expect(view.queryByTestId("rest-climb")).toBeNull();
+    });
+
+    it("stays quiet after a set that only met its target", async () => {
+      useSessionStore.setState({ quest: climbing, results: firstSet(10) });
+      const view = await mountRest();
+
+      expect(view.queryByTestId("rest-climb")).toBeNull();
+    });
+  });
+
   describe("after the last set", () => {
     const finalRest = (value = 12, target = 12) =>
       useSessionStore.setState({

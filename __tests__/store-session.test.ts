@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { act, renderHook, waitFor } from "@testing-library/react-native";
 import { PREP_SECONDS, WARMUP_SEQUENCE } from "@/constants/warmup";
 import { outingSecondsToday, untracedSecondsToday } from "@/db/completed";
@@ -21,6 +22,7 @@ import {
   FINAL_REST_SECONDS,
   holdNeedingAnswer,
   loadWarmup,
+  offersClimb,
   recordedDurationSeconds,
   useSessionStore,
 } from "../stores/session";
@@ -100,6 +102,9 @@ jest.mock("@/db/userLevel", () => ({
 }));
 jest.mock("@/db/village", () => ({
   getVillageBuildings: jest.fn().mockResolvedValue([]),
+  // The lost-rises step (PR1 item 4) reads the claimed key and writes the pre-session levels into it.
+  getClaimedStages: jest.fn().mockResolvedValue({}),
+  claimStage: jest.fn().mockResolvedValue({}),
   diffVillageGrowth: jest.fn().mockReturnValue([]),
   diffVillageTier: jest.fn().mockReturnValue(null),
 }));
@@ -2224,6 +2229,95 @@ describe("useSessionStore", () => {
     });
   });
 
+  // "Too easy?": a strong hero with an empty journal is served the bottom of every path. The rest
+  // after a first set with reps to spare offers the rung above, never a max.
+  describe("too easy? moving up a rung", () => {
+    const climbing = {
+      ...mockQuest,
+      exercises: [
+        {
+          id: 11,
+          exercise: { id: 1, enName: "Knee Push-Up", muscles: [] },
+          target: { type: "reps", value: 10 },
+          images: [],
+          substitutedFor: { id: 3, enName: "Push-ups", target: { type: "reps", value: 10 } },
+          climb: {
+            exercise: { id: 5, enName: "Incline Push-Up", muscles: [] },
+            target: { type: "reps", value: 8 },
+            top: 14,
+          },
+        },
+        mockQuest.exercises[1],
+      ],
+    } as unknown as Quest;
+    const slot = climbing.exercises[0];
+    const set = (value: number, sortOrder = 0) =>
+      ({
+        exerciseId: 1,
+        roundIndex: 0,
+        sortOrder,
+        result: { type: "reps", value },
+        target: { type: "reps", value: 10 },
+      }) as never;
+
+    test("offered after a first set with reps to spare, not after one that only met it", () => {
+      const easy = set(13);
+      expect(offersClimb(slot, easy, [easy])).toBe(true);
+      const met = set(12);
+      expect(offersClimb(slot, met, [met])).toBe(false);
+      const missed = set(8);
+      expect(offersClimb(slot, missed, [missed])).toBe(false);
+    });
+
+    test("met at the top of the band is easy enough too", () => {
+      assert(slot);
+      const atTop = { ...slot, target: { type: "reps", value: 14 } } as typeof slot;
+      const met = set(14);
+      expect(offersClimb(atTop, met, [met])).toBe(true);
+    });
+
+    test("only after the slot's first set, and never on a pinned or written movement", () => {
+      assert(slot);
+      const first = set(10);
+      const second = set(15);
+      expect(offersClimb(slot, second, [first, second])).toBe(false);
+      const easy = set(15);
+      expect(offersClimb({ ...slot, pinnedOver: { id: 1 } } as never, easy, [easy])).toBe(false);
+      expect(offersClimb({ ...slot, climb: undefined }, easy, [easy])).toBe(false);
+    });
+
+    test("taken at the rest, the slot runs the rung above from the next round, offered no more", async () => {
+      store.setState({
+        quest: climbing,
+        status: "running",
+        currentRoundIndex: 0,
+        currentExerciseIndex: 0,
+        results: [],
+        startTime: Date.now(),
+      });
+      await store.getState().completeExercise(13);
+      expect(store.getState().status).toBe("resting");
+
+      store.getState().climbSlot(0);
+
+      const climbed = store.getState().quest?.exercises[0];
+      expect(climbed?.exercise.enName).toBe("Incline Push-Up");
+      expect(climbed?.target).toEqual({ type: "reps", value: 8 });
+      expect(climbed?.prescribed).toBeUndefined();
+      expect(climbed?.climb).toBeUndefined();
+      // Due from round two, where it first runs (`ladderNeutralSets`).
+      expect(climbed?.swaps?.arrivals[5]).toBe(1);
+      // The set already done keeps its own movement.
+      expect(store.getState().results[0]?.exerciseId).toBe(1);
+    });
+
+    test("never mid-set", () => {
+      store.setState({ quest: climbing, status: "running", currentExerciseIndex: 0 });
+      store.getState().climbSlot(0);
+      expect(store.getState().quest?.exercises[0]?.exercise.id).toBe(1);
+    });
+  });
+
   describe("changing the movement mid-session", () => {
     const easier = {
       id: 99,
@@ -3310,6 +3404,202 @@ describe("useSessionStore", () => {
     // mistake this whole rework exists to end.
     expect(call[0].outing).toEqual({ seconds: 300, locomotion: "walk" });
     jest.restoreAllMocks();
+  });
+
+  /**
+   * PR1 item 4 (LOST-RISES). A building that rises in a session while the claimed key does not know it is drawn at
+   * its new level at once, so the rise is never played. On the first pass of a save, every built building the key
+   * lacks is claimed at its level BEFORE the session, so the rise is there to be celebrated. A claim never goes down:
+   * a wrong write cannot be repaired, so the cases below are exact about what is written, and when.
+   */
+  describe("the village's lost rises: the claims written before a save", () => {
+    const village = require("@/db/village") as {
+      getVillageBuildings: jest.Mock;
+      getClaimedStages: jest.Mock;
+      claimStage: jest.Mock;
+    };
+    const completed = require("@/db/completed") as { createCompletedSession: jest.Mock };
+    const records = require("@/db/personalRecords") as { checkForNewRecords: jest.Mock };
+    const { reportError } = require("@/src/reportError") as { reportError: jest.Mock };
+    type Built = { code: string; level: number };
+    const b = (code: string, level: number): Built => ({ code, level });
+    /** The claimed key as the preference holds it: what claimStage merges into, never down. */
+    let key: Record<string, number> = {};
+    /** What each claimStage call was given, as [code, level] pairs, in order. */
+    const written = () =>
+      village.claimStage.mock.calls.map(([items]: [Built[]]) =>
+        items.map((i) => [i.code, i.level] as const).sort(),
+      );
+    const world = (before: Built[], after: Built[], claimed: Record<string, number>) => {
+      key = { ...claimed };
+      village.getVillageBuildings
+        .mockReset()
+        .mockResolvedValueOnce(before)
+        .mockResolvedValue(after);
+      village.getClaimedStages.mockReset().mockImplementation(() => Promise.resolve({ ...key }));
+      village.claimStage.mockReset().mockImplementation((items: Built[]) => {
+        for (const { code, level } of items) key[code] = Math.max(key[code] ?? 0, level);
+        return Promise.resolve({ ...key });
+      });
+    };
+    const prepare = async () => {
+      store.setState({
+        quest: mockQuest,
+        status: "running",
+        startTime: 1000,
+        bossFight: null,
+        pendingDamage: [],
+        currentRoundIndex: 0,
+        currentExerciseIndex: 0,
+        results: [],
+        savedSessionId: null,
+        crestSeenBefore: null,
+      });
+      await store.getState().completeExercise(10);
+      await store.getState().completeExercise(60);
+    };
+
+    beforeEach(() => {
+      reportError.mockClear();
+      completed.createCompletedSession.mockClear();
+      records.checkForNewRecords.mockClear();
+    });
+    afterEach(() => {
+      village.getVillageBuildings.mockReset().mockResolvedValue([]);
+      village.getClaimedStages.mockReset().mockResolvedValue({});
+      village.claimStage.mockReset().mockResolvedValue({});
+    });
+
+    test("first pass: every built building the key lacks is claimed at its level BEFORE the session", async () => {
+      // the session raises forge 2 to 3 and builds the farm; campfire is claimed (at 3, below its derived 4), quarry unbuilt
+      world(
+        [b("forge", 2), b("campfire", 4), b("quarry", 0), b("well", 5)],
+        [b("forge", 3), b("campfire", 4), b("quarry", 0), b("well", 6), b("farm", 1)],
+        { campfire: 3 },
+      );
+      await prepare();
+      await store.getState().saveSession(null);
+      // forge at 2 and well at 5, not their after levels; campfire is already claimed, quarry has no level, farm did not exist
+      expect(written()).toEqual([
+        [
+          ["forge", 2],
+          ["well", 5],
+        ],
+      ]);
+      expect(key).toEqual({ campfire: 3, forge: 2, well: 5 });
+    });
+
+    test("the rise is then there to play: forge drawn at 2 after the session, not 3", async () => {
+      world([b("forge", 2)], [b("forge", 3)], { campfire: 3 });
+      await prepare();
+      await store.getState().saveSession(null);
+      const { drawnLevel } = jest.requireActual("@/db/village") as typeof import("@/db/village");
+      expect(drawnLevel({ code: "forge", level: 3 }, key)).toBe(2);
+    });
+
+    test("the claims are written, and awaited, before the session row exists", async () => {
+      world([b("forge", 2)], [b("forge", 3)], { campfire: 3 });
+      let release: () => void = () => {};
+      village.claimStage.mockImplementation(
+        () =>
+          new Promise((resolve) => {
+            release = () => resolve({});
+          }),
+      );
+      await prepare();
+      const saving = store.getState().saveSession(null);
+      await act(async () => {
+        await new Promise((r) => setImmediate(r));
+      });
+      expect(village.claimStage).toHaveBeenCalledTimes(1);
+      expect(completed.createCompletedSession).not.toHaveBeenCalled();
+      release();
+      await saving;
+      expect(completed.createCompletedSession).toHaveBeenCalledTimes(1);
+    });
+
+    test("an empty key writes nothing: the first visit keeps its full priming (guard)", async () => {
+      world([b("forge", 2), b("well", 5)], [b("forge", 3), b("well", 5)], {});
+      await prepare();
+      await store.getState().saveSession(null);
+      expect(village.claimStage).not.toHaveBeenCalled();
+    });
+
+    test("a code already claimed is left alone, whatever its derived level (guard)", async () => {
+      world([b("forge", 4), b("well", 5)], [b("forge", 5), b("well", 5)], { forge: 1, well: 5 });
+      await prepare();
+      await store.getState().saveSession(null);
+      expect(village.claimStage).not.toHaveBeenCalled();
+      expect(key).toEqual({ forge: 1, well: 5 });
+    });
+
+    test("nothing built, nothing to claim (guard)", async () => {
+      world([b("forge", 0)], [b("forge", 1)], { campfire: 3 });
+      await prepare();
+      await store.getState().saveSession(null);
+      expect(village.claimStage).not.toHaveBeenCalled();
+    });
+
+    test("a retry after a failure past the session row writes nothing more, whatever the levels read on it", async () => {
+      world([b("forge", 2)], [b("forge", 3)], { campfire: 3 });
+      await prepare();
+      records.checkForNewRecords.mockRejectedValueOnce(new Error("db went away"));
+      await expect(store.getState().saveSession(null)).rejects.toThrow("db went away");
+      expect(village.claimStage).toHaveBeenCalledTimes(1);
+      // the retry reads the village again, after the row is written: forge reads 3 now, and the key lost nothing
+      village.getVillageBuildings.mockReset().mockResolvedValue([b("forge", 3), b("well", 4)]);
+      await store.getState().saveSession(null);
+      expect(village.claimStage).toHaveBeenCalledTimes(1);
+      expect(key).toEqual({ campfire: 3, forge: 2 });
+      expect(completed.createCompletedSession).toHaveBeenCalledTimes(1);
+    });
+
+    test("a failure before the session row, retried, claims once: the key already holds the first pass", async () => {
+      world([b("forge", 2)], [b("forge", 3)], { campfire: 3 });
+      await prepare();
+      const { getTotalXp } = require("@/db/userLevel") as { getTotalXp: jest.Mock };
+      // dies after the claims, before the row: savedSessionId is still null on the retry
+      getTotalXp.mockRejectedValueOnce(new Error("db went away"));
+      await expect(store.getState().saveSession(null)).rejects.toThrow("db went away");
+      expect(completed.createCompletedSession).not.toHaveBeenCalled();
+      expect(key).toEqual({ campfire: 3, forge: 2 });
+      village.getVillageBuildings.mockReset().mockResolvedValue([b("forge", 2), b("well", 4)]);
+      await store.getState().saveSession(null);
+      // forge is in the key now and is not written again; the well, built meanwhile and unknown to the key, is
+      expect(
+        written()
+          .flat()
+          .filter(([code]) => code === "forge"),
+      ).toHaveLength(1);
+      expect(key.forge).toBe(2);
+    });
+
+    test("claimStage rejecting is reported and the save goes through", async () => {
+      world([b("forge", 2)], [b("forge", 3)], { campfire: 3 });
+      const boom = new Error("preference write failed");
+      village.claimStage.mockRejectedValue(boom);
+      await prepare();
+      const result = await store.getState().saveSession(null);
+      expect(reportError).toHaveBeenCalledWith(expect.any(String), boom);
+      expect(result.sessionId).toBe(1);
+      expect(completed.createCompletedSession).toHaveBeenCalledTimes(1);
+    });
+
+    test("an unreadable key is reported and the save goes through, with nothing written", async () => {
+      world([b("forge", 2)], [b("forge", 3)], { campfire: 3 });
+      const boom = new Error("preference read failed");
+      village.getClaimedStages.mockRejectedValue(boom);
+      await prepare();
+      const result = await store.getState().saveSession(null);
+      expect(reportError).toHaveBeenCalledWith(expect.any(String), boom);
+      expect(village.claimStage).not.toHaveBeenCalled();
+      expect(result.sessionId).toBe(1);
+    });
+
+    test("no engine flag lives in the store (guard)", () => {
+      const source = readFileSync("stores/session.ts", "utf8");
+      expect(source).not.toMatch(/isoPoc|RITUEL|INTEGRATION|BATIMENT_MOTEUR/);
+    });
   });
 });
 

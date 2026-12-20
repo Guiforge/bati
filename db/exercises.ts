@@ -6,6 +6,7 @@ import { canDo, isEquipmentCode } from "./equipment";
 import { isMuscleCode } from "./muscles";
 import { getAllPreferences, preferences, startsGently } from "./preferences";
 import {
+  behindOnAnyBranch,
   ladderPosition,
   PROGRESSION_SESSIONS_REQUIRED,
   PROGRESSION_SESSIONS_WINDOW,
@@ -617,10 +618,14 @@ export async function getChainTo(exerciseId: number): Promise<Chain | null> {
 
   const ids = chain.map((row) => row.id);
   // A running light week freezes the standing here too, as in `currentRungFor`: the oath strip and
-  // the exercise page must name the rung the quest serves.
+  // the exercise page must name the rung the quest serves. The flags cover the whole ladder: what
+  // is owned on another branch puts this chain's lower rungs behind the hero (`behindOnAnyBranch`).
   const before = await frozenBefore();
   const [flags, everEarned] = await Promise.all([
-    recentMetFlagsBatch(ids, before),
+    recentMetFlagsBatch(
+      rows.map((r) => r.id),
+      before,
+    ),
     everEarnedMovements(before),
   ]);
 
@@ -634,8 +639,163 @@ export async function getChainTo(exerciseId: number): Promise<Chain | null> {
     };
   });
 
-  const behind = ladderPosition(ids, everEarned, flags);
+  const behind = ladderPosition(ids, everEarned, flags, behindOnAnyBranch(rows, everEarned, flags));
   return { rungs, position: Math.min(behind + 1, rungs.length), climbed: behind === rungs.length };
+}
+
+/** Where the hero stands on one movement of a tree. */
+export type PathNodeState = "acquired" | "current" | "ahead";
+
+export type PathTreeNode = {
+  exercise: MovementRef;
+  state: PathNodeState;
+  /** How far the latest sessions carry a `current` node (`rungProgress`): the clean ones that count, out of `required`. */
+  metTarget: number;
+  required: number;
+  parentId: number | null;
+  /** Steps from the tree's root: 0 for the root. */
+  depth: number;
+  /** The summits this movement leads to, one per path through it: they name the path. */
+  summits: MovementRef[];
+  /** The successors, as `successorsOf` names them. */
+  next: MovementRef[];
+  /** The hero set it aside (`getSetAsideExercises`): the tree says so and counts nothing. */
+  setAside: boolean;
+};
+
+export type PathTree = {
+  root: MovementRef;
+  /** Root first, then each step further up: the order a hero climbs them. */
+  nodes: PathTreeNode[];
+  /** The last time any movement of the tree was logged, epoch seconds; null when never. */
+  lastWorkedAt: number | null;
+};
+
+export type PathTrees = {
+  trees: PathTree[];
+  /** A light week is running: the standing is frozen, so no counter is honest (`frozenBefore`). */
+  lightened: boolean;
+};
+
+type TreeReads = {
+  byId: Map<number, LadderRow>;
+  kids: Map<number, LadderRow[]>;
+  everEarned: ReadonlySet<number>;
+  flags: ReadonlyMap<number, boolean[]>;
+  behindAnywhere: ReadonlySet<number>;
+  asideIds: ReadonlySet<number>;
+  workedAt: ReadonlyMap<number, number>;
+};
+
+/** The root and what hangs from it, breadth first: each movement after the one it follows. */
+function walkTree(root: LadderRow, kids: Map<number, LadderRow[]>) {
+  const order: LadderRow[] = [];
+  const depth = new Map<number, number>([[root.id, 0]]);
+  const queue = [root];
+  // `depth.has` guards a cycle in the seed data, as `getChainTo`'s `seen` does.
+  for (let i = 0; i < queue.length; i++) {
+    const row = queue[i] as LadderRow;
+    order.push(row);
+    for (const child of kids.get(row.id) ?? []) {
+      if (depth.has(child.id)) continue;
+      depth.set(child.id, (depth.get(row.id) ?? 0) + 1);
+      queue.push(child);
+    }
+  }
+  return { order, depth };
+}
+
+/** The ids from the root down to `leaf`: the same chain `getChainTo` walks for it. */
+function chainOf(leaf: LadderRow, byId: Map<number, LadderRow>): number[] {
+  const chain: number[] = [];
+  let cursor: LadderRow | undefined = leaf;
+  while (cursor && !chain.includes(cursor.id)) {
+    chain.unshift(cursor.id);
+    cursor = cursor.prerequisiteExerciseId ? byId.get(cursor.prerequisiteExerciseId) : undefined;
+  }
+  return chain;
+}
+
+function buildTree(root: LadderRow, reads: TreeReads): PathTree {
+  const { order, depth } = walkTree(root, reads.kids);
+  const acquired = new Set<number>();
+  const current = new Set<number>();
+  const summits = new Map<number, MovementRef[]>();
+  for (const leaf of order.filter((r) => !reads.kids.has(r.id))) {
+    const chain = chainOf(leaf, reads.byId);
+    const behind = ladderPosition(chain, reads.everEarned, reads.flags, reads.behindAnywhere);
+    chain.forEach((id, index) => {
+      if (index < behind) acquired.add(id);
+      else if (index === behind) current.add(id);
+      summits.set(id, [...(summits.get(id) ?? []), stripPrerequisite(leaf)]);
+    });
+  }
+
+  const nodes = order.map((row): PathTreeNode => {
+    const state = acquired.has(row.id) ? "acquired" : current.has(row.id) ? "current" : "ahead";
+    return {
+      exercise: stripPrerequisite(row),
+      state,
+      metTarget: state === "current" ? rungProgress(reads.flags.get(row.id) ?? []) : 0,
+      required: PROGRESSION_SESSIONS_REQUIRED,
+      parentId: row.prerequisiteExerciseId,
+      depth: depth.get(row.id) ?? 0,
+      summits: summits.get(row.id) ?? [],
+      next: (reads.kids.get(row.id) ?? []).map(stripPrerequisite),
+      setAside: reads.asideIds.has(row.id),
+    };
+  });
+  const times = order.flatMap((r) => reads.workedAt.get(r.id) ?? []);
+  return {
+    root: stripPrerequisite(root),
+    nodes,
+    lastWorkedAt: times.length > 0 ? Math.max(...times) : null,
+  };
+}
+
+/**
+ * Every tree of the ladder, one per starting movement, with where the hero stands on each node.
+ *
+ * Built from the same readers as `getChainTo`, on each path of a tree (root to a summit), so the two
+ * cannot disagree on a branch. A movement is `acquired` when it is behind the hero on any path
+ * through it, `current` when it is the rung a hero stands on for some path, `ahead` otherwise.
+ */
+export async function getPathTrees(): Promise<PathTrees> {
+  const rows = await fetchLadderRows();
+  const before = await frozenBefore();
+  const [flags, everEarned, aside, worked] = await Promise.all([
+    recentMetFlagsBatch(
+      rows.map((r) => r.id),
+      before,
+    ),
+    everEarnedMovements(before),
+    preferences.getSetAsideExercises(),
+    db
+      .select({
+        exerciseId: schema.completedExercises.exerciseId,
+        at: sql<number>`max(${schema.completedExercises.performedAt})`,
+      })
+      .from(schema.completedExercises)
+      .groupBy(schema.completedExercises.exerciseId),
+  ]);
+  const kids = new Map<number, LadderRow[]>();
+  for (const row of rows) {
+    if (row.prerequisiteExerciseId === null) continue;
+    kids.set(row.prerequisiteExerciseId, [...(kids.get(row.prerequisiteExerciseId) ?? []), row]);
+  }
+  const reads: TreeReads = {
+    byId: new Map(rows.map((r) => [r.id, r])),
+    kids,
+    everEarned,
+    flags,
+    behindAnywhere: behindOnAnyBranch(rows, everEarned, flags),
+    asideIds: new Set(aside.map((e) => e.id)),
+    workedAt: new Map(worked.map((w) => [w.exerciseId, w.at])),
+  };
+  const trees = rows
+    .filter((r) => r.prerequisiteExerciseId === null && kids.has(r.id))
+    .map((root) => buildTree(root, reads));
+  return { trees, lightened: before !== undefined };
 }
 
 /**
@@ -813,16 +973,21 @@ export async function currentRungFor(
   }
 
   const [flags, everEarned] = await Promise.all([
-    recentMetFlagsBatch([...new Set([...chains.values()].flat())], before),
+    // The whole ladder: owned on another branch is behind the hero here too (`behindOnAnyBranch`).
+    recentMetFlagsBatch(
+      rows.map((r) => r.id),
+      before,
+    ),
     everEarnedMovements(before),
   ]);
+  const elsewhere = behindOnAnyBranch(rows, everEarned, flags);
 
   const result = new Map<number, number>();
   for (const id of wanted) {
     const chain = chains.get(id) ?? [];
     // `chain[behind]` is the rung the hero stands on; past the top it is undefined, which means
     // everything is behind them and the movement as written is the right one.
-    result.set(id, chain[ladderPosition(chain, everEarned, flags)] ?? id);
+    result.set(id, chain[ladderPosition(chain, everEarned, flags, elsewhere)] ?? id);
   }
   return result;
 }

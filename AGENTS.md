@@ -77,6 +77,11 @@ const mockCreate = jest.fn(); jest.mock("@/db/x", () => ({ create: (...a: unknow
 <XStack><Text flex={1}>{label}</Text><AppButton>{cta}</AppButton></XStack>
 // GOOD: components/settings/SettingRow, or stack them.
 
+// BAD: Tamagui 3 reads a unitless lineHeight as a multiplier: 15 times the font size, a label 180 dp tall.
+<Text fontSize={12} lineHeight={15}>{name}</Text>
+// GOOD: the unit, as everywhere else in the app.
+<Text fontSize={12} lineHeight="15px">{name}</Text>
+
 // BAD: Expo Router decodes params twice; Android grants only the exact content:// URI it sent.
 router.push(`/quest-import?uri=${encodeURIComponent(uri)}`)
 // GOOD: hold the URI in a module, route a token (src/incomingFile.ts).
@@ -105,7 +110,8 @@ Each gate, why it exists and how to run it by hand: [`docs/architecture/ci-gates
 - Android lint (`./gradlew :app:lintRelease`) and Kotlin ktlint/detekt: their baselines are
   ratchets. Shrink them, never widen them to make a build pass.
 - **Strictness**: `strict` + `noUncheckedIndexedAccess`, one tsconfig for app and tests. `!` is
-  banned: narrow with `assert(row)` from `node:assert/strict`, or `?.` inside `expect()`. Six GritQL
+  banned: narrow with `assert(row)` from `node:assert/strict` in tests (Metro cannot resolve
+  `node:`, so app code narrows with an `if`), or `?.` inside `expect()`. Six GritQL
   plugins in `.biome/plugins/` reject raw hex, identical ternary arms, dynamic `process.env`,
   network calls outside `src/updateCheck.ts`/`src/cloudSync.ts`, a `Sheet.ScrollView` without
   `onMoveShouldSetResponder`, and Tamagui 2 token sigils. Full list and reasons:

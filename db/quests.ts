@@ -169,6 +169,19 @@ export interface QuestExercise {
    * second field to keep in sync, and the quest screen gets the same numbers from the same read.
    */
   ghost?: ExerciseGhost;
+
+  /**
+   * The rung just above the one served, on the way to the movement the quest wrote, and what this
+   * slot asks of it. "Too easy?" offers it at the rest after a first set that had reps to spare
+   * (`offersClimb`). Only on a rung served in the written movement's place; a swap clears it.
+   * Optional so a session saved before it existed still loads.
+   */
+  climb?: {
+    exercise: Exercise;
+    target: Target;
+    /** The top of the band in the served movement's unit: a first set there is easy enough too. */
+    top?: number;
+  };
 }
 
 export type QuestTemplateExercise = {
@@ -969,6 +982,8 @@ export function resolveSlot(input: {
   asWritten: Target | undefined;
   /** Why `target` is what it is, when the progression decided it. */
   targetWhy: TargetWhy | undefined;
+  /** The rung above the served one, on a stepped-down slot (`QuestExercise.climb`). */
+  climb: QuestExercise["climb"];
 } {
   const { base, written, userLevel, journal, catalogue, substitute } = input;
 
@@ -1026,6 +1041,17 @@ export function resolveSlot(input: {
   return {
     exercise,
     target,
+    climb: climbFrom({
+      base,
+      written,
+      rung,
+      replacement,
+      target,
+      writtenTarget: progressed?.writtenSlot?.target,
+      level,
+      journal,
+      catalogue,
+    }),
     // What the slot would ask of the movement the quest wrote, when something else is served:
     // the band the template gives it, and its own record for a hold. It is what "Do X instead"
     // prescribes. Derived from the served rung's target it was the unit's default (10 reps, 30 s)
@@ -1043,6 +1069,53 @@ export function resolveSlot(input: {
     setAsideFrom: replacement ? rung : undefined,
     stillSetAside: journal.setAside.has(exercise.id),
   };
+}
+
+/**
+ * The rung just above `rung` on the written movement's path, and what the slot would ask of it.
+ * Walked down from the written movement, the way `prerequisiteExerciseId` links a path, skipping a
+ * retired rung as the ladder does. The written movement takes its own target ("Do X instead"), a
+ * rung between gets the band at the hero's level in its unit, from its own record for a hold.
+ */
+function climbFrom(input: {
+  base: { type: QuestTargetType; min: number; max: number };
+  written: Exercise;
+  rung: Exercise;
+  replacement: Exercise | undefined;
+  target: Target;
+  writtenTarget: Target | undefined;
+  level: UserLevel;
+  journal: SlotJournal;
+  catalogue: Readonly<Record<number, Exercise>>;
+}): QuestExercise["climb"] {
+  const { base, written, rung, replacement, target, writtenTarget, level, journal, catalogue } =
+    input;
+  if (replacement || rung.id === written.id) return undefined;
+  const path: Exercise[] = [];
+  const seen = new Set<number>();
+  for (
+    let x: Exercise | undefined = written;
+    x && !seen.has(x.id);
+    x = x.prerequisiteExerciseId == null ? undefined : catalogue[x.prerequisiteExerciseId]
+  ) {
+    seen.add(x.id);
+    if (x.retiredAt == null || x.id === written.id) path.push(x);
+  }
+  const at = path.findIndex((x) => x.id === rung.id);
+  const next = at > 0 ? path[at - 1] : undefined;
+  if (!next) return undefined;
+  const top =
+    base.type === target.type ? generateTarget({ ...base, min: base.max }, level).value : undefined;
+  const climbTarget =
+    next.id === written.id && writtenTarget
+      ? writtenTarget
+      : retargetForMovement(
+          generateTarget(base, level, journal.history.get(ghostKey(next.id, "time"))?.best),
+          written,
+          next,
+          level,
+        );
+  return { exercise: next, target: climbTarget, ...(top === undefined ? {} : { top }) };
 }
 
 /**
@@ -1094,15 +1167,24 @@ function buildSlot(
     muscles: [],
   };
 
-  const { exercise, target, ghost, setAsideFrom, stillSetAside, walkRun, asWritten, targetWhy } =
-    resolveSlot({
-      base: { type: r.targetType, min: r.targetMin, max: r.targetMax },
-      written,
-      userLevel: ctx.userLevel,
-      journal: ctx.journal,
-      catalogue: ctx.catalogue,
-      substitute: ctx.substitute,
-    });
+  const {
+    exercise,
+    target,
+    ghost,
+    setAsideFrom,
+    stillSetAside,
+    walkRun,
+    asWritten,
+    targetWhy,
+    climb,
+  } = resolveSlot({
+    base: { type: r.targetType, min: r.targetMin, max: r.targetMax },
+    written,
+    userLevel: ctx.userLevel,
+    journal: ctx.journal,
+    catalogue: ctx.catalogue,
+    substitute: ctx.substitute,
+  });
   const isSubstituted = exercise.id !== r.exId;
 
   return {
@@ -1122,6 +1204,7 @@ function buildSlot(
     ...(ctx.substitute ? { band: { type: r.targetType, min: r.targetMin, max: r.targetMax } } : {}),
     ...(targetWhy ? { targetWhy } : {}),
     ...(walkRun ? { walkRun: true as const } : {}),
+    climb,
     // What the template asked for, when that is not what runs — the screens owe the hero an
     // explanation and a way back, and nothing else in the object can tell them. A set-aside slot
     // names what was set aside rather than what was written: that is the one the hero can put back.

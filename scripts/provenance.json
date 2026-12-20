@@ -3738,6 +3738,523 @@
     "references": [],
     "derived": "1024 px render, corner flood-fill (fuzz 6%) of the background to #15171C, trimmed to its subject with an 8 px margin, resized to 440 px wide, webp q84"
   },
+  "assets/images/paths/abs.webp": {
+    "model": "flux-3-image-klein",
+    "provider": "Black Forest Labs (direct API)",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
+    "prompt": "Image 1 shows a crystal cave with a pale path in two galleries and round stone landings. Repaint the same picture, same crystals along the edges, same opening with stars, same wooden gate with lanterns at the bottom, as an untouched cave: where the path and the landings were there is only continuous dark blue rocky ground, open and calm. Dark fantasy Franco-Belgian comic book illustration, confident black ink outlines, flat cel shading with painterly color, rich deep night palette of indigo blue, teal and violet with small warm amber lights, magical and inviting, like a beloved role-playing game skill screen. No people, no lettering, no frames.",
+    "seed": 7,
+    "width": 832,
+    "height": 1856,
+    "generated": "2026-12-20",
+    "pipeline": "Each painting was made in two image-to-image passes through the BFL API (https://api.bfl.ai/v1/flux-3-image-klein), 832 x 1856. Pass 1 (paint.py / paint2.py, in the author's art-loop folder): a flat-colour SVG layout guide of the route is painted with `earlier_steps[0]`. Pass 2 (paint4.py) repaints pass 1's output with the route and landings removed, with `prompt`, so the app can draw the way itself; `seed` is pass 2's. Pass 1's seed was the script's command-line argument and was not written down",
+    "earlier_steps": [
+      {
+        "prompt": "Image 1 is a layout guide, filling the whole tall picture. Keep the pale route exactly where it is in image 1: same route, same turns, same forks and same round landings. Paint it as a vast enchanted crystal cave. The pale route becomes a pale rock path splitting into two separate galleries that never meet again: the left one stops at its last landing against a wall of crystals, the right one climbs higher and stops at its last landing, each round landing a small flat stone. Clusters of glowing turquoise and magenta crystals along the edges, still dark blue pools, hanging stalactites, a round opening at the very top showing stars. At the bottom a small wooden mine gate with amber lanterns. The surfaces around the route stay dark, calm and uncluttered. Dark fantasy Franco-Belgian comic book illustration, confident black ink outlines, flat cel shading with painterly color, rich deep night palette of indigo blue, teal and violet with small warm amber lights, magical and inviting, like a beloved role-playing game skill screen. No people, no lettering, no frames."
+      }
+    ],
+    "reencoded": "PIL WebP q68 method 6 from the 832 x 1856 PNG, no resize"
+  },
+  "assets/images/paths/core.webp": {
+    "model": "flux-3-image-klein",
+    "provider": "Black Forest Labs (direct API)",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
+    "prompt": "Image 1 is a layout guide. Paint it as a majestic ancient enchanted tree at night, filling the whole tall picture. Keep every branch exactly where it is in image 1: same trunk, same curves, same forks and same ends. The bark is gnarled and dark violet brown, rim lit by moonlight, with moss, thin twigs and small clusters of teal and plum leaves along the outer edges. Great roots spread at the bottom over a grassy hill, with the tiny lit windows of a medieval village far behind on the horizon. Starry indigo sky with soft teal mist, a few drifting fireflies. The space between branches stays dark, calm and uncluttered. Dark fantasy Franco-Belgian comic book illustration, confident black ink outlines, flat cel shading with painterly color, rich deep night palette of indigo blue, teal and violet with small warm amber lights, magical and inviting, like a beloved role-playing game skill screen. No people, no lettering, no frames.",
+    "seed": 7,
+    "width": 832,
+    "height": 1856,
+    "generated": "2026-12-20",
+    "pipeline": "One image-to-image pass through the BFL API (https://api.bfl.ai/v1/flux-3-image-klein) from a flat-colour SVG layout guide of the branches (paint.py kind `tree`, seed 7). The painting carries the branches itself: the app draws no trail on it",
+    "reencoded": "PIL WebP q68 method 6 from the 832 x 1856 PNG, no resize"
+  },
+  "assets/images/paths/hips.webp": {
+    "model": "flux-3-image-klein",
+    "provider": "Black Forest Labs (direct API)",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
+    "prompt": "Image 1 shows an ancient stone bridge across a gorge, with round platforms on it. Repaint the same picture, same gorge, same waterfall, same river, same watchtower, with a plain bridge: the deck is one continuous even paved road of constant width from the lower left to the upper right, with straight parapets and small lanterns. Dark fantasy Franco-Belgian comic book illustration, confident black ink outlines, flat cel shading with painterly color, rich deep night palette of indigo blue, teal and violet with small warm amber lights, magical and inviting, like a beloved role-playing game skill screen. No people, no lettering, no frames.",
+    "seed": 21,
+    "width": 832,
+    "height": 1856,
+    "generated": "2026-12-20",
+    "pipeline": "Each painting was made in two image-to-image passes through the BFL API (https://api.bfl.ai/v1/flux-3-image-klein), 832 x 1856. Pass 1 (paint.py / paint2.py, in the author's art-loop folder): a flat-colour SVG layout guide of the route is painted with `earlier_steps[0]`. Pass 2 (paint4.py) repaints pass 1's output with the route and landings removed, with `prompt`, so the app can draw the way itself; `seed` is pass 2's. Pass 1's seed was the script's command-line argument and was not written down",
+    "earlier_steps": [
+      {
+        "prompt": "Image 1 is a layout guide, filling the whole tall picture. Keep the pale route exactly where it is in image 1: same route, same turns, same forks and same round landings. Paint it as a single ancient stone bridge at night, crossing a deep misty gorge from the lower left foreground to a small lit watchtower on the far cliff at the upper right. The pale route is the paved deck of the bridge, each round landing a wider round paved platform on a pillar. Waterfall and glowing teal river far below, mossy parapets, small amber lanterns. Tiny lit medieval village on the far bank. Starry indigo sky. The surfaces around the route stay dark, calm and uncluttered. Dark fantasy Franco-Belgian comic book illustration, confident black ink outlines, flat cel shading with painterly color, rich deep night palette of indigo blue, teal and violet with small warm amber lights, magical and inviting, like a beloved role-playing game skill screen. No people, no lettering, no frames."
+      }
+    ],
+    "reencoded": "PIL WebP q68 method 6 from the 832 x 1856 PNG, no resize"
+  },
+  "assets/images/paths/legs.webp": {
+    "model": "flux-3-image-klein",
+    "provider": "Black Forest Labs (direct API)",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
+    "prompt": "Image 1 shows a ruined stairway climbing a hillside with paved terraces. Repaint the same picture, same hill, same broken columns, same fallen mossy statues, same violet flowers, same plum sky, same village at the foot, as a wild hillside: where the steps and the terraces were there is only continuous dark grass with a few half buried old stones. Dark fantasy Franco-Belgian comic book illustration, confident black ink outlines, flat cel shading with painterly color, rich deep night palette of indigo blue, teal and violet with small warm amber lights, magical and inviting, like a beloved role-playing game skill screen. No people, no lettering, no frames.",
+    "seed": 21,
+    "width": 832,
+    "height": 1856,
+    "generated": "2026-12-20",
+    "pipeline": "Each painting was made in two image-to-image passes through the BFL API (https://api.bfl.ai/v1/flux-3-image-klein), 832 x 1856. Pass 1 (paint.py / paint2.py, in the author's art-loop folder): a flat-colour SVG layout guide of the route is painted with `earlier_steps[0]`. Pass 2 (paint4.py) repaints pass 1's output with the route and landings removed, with `prompt`, so the app can draw the way itself; `seed` is pass 2's. Pass 1's seed was the script's command-line argument and was not written down",
+    "earlier_steps": [
+      {
+        "prompt": "Image 1 is a layout guide, filling the whole tall picture. Keep the pale route exactly where it is in image 1: same route, same turns, same forks and same round landings. Paint it as the colossal ruined staircase of a forgotten giant city climbing a hillside at night. The pale route becomes broad broken stone steps, each round landing a flat round paved terrace. Beside it broken columns, huge fallen statues covered with moss, violet wild flowers, small amber braziers. Tiny lit medieval village at the foot. Indigo sky turning warm plum at the horizon, thin teal mist. The surfaces around the route stay dark, calm and uncluttered. Dark fantasy Franco-Belgian comic book illustration, confident black ink outlines, flat cel shading with painterly color, rich deep night palette of indigo blue, teal and violet with small warm amber lights, magical and inviting, like a beloved role-playing game skill screen. No people, no lettering, no frames."
+      }
+    ],
+    "reencoded": "PIL WebP q68 method 6 from the 832 x 1856 PNG, no resize"
+  },
+  "assets/images/paths/nodes/archer_pushup.webp": {
+    "derived_from": "assets/images/exercises/archer_pushup.webp",
+    "how": "colour thumbnail for the Paths screen: the exercise picture, reframed and resized to 192 px, WebP q76 method 6 (PIL); no new generation",
+    "licence": "same as the source picture; see that entry"
+  },
+  "assets/images/paths/nodes/bulgarian_split_squat.webp": {
+    "derived_from": "assets/images/exercises/bulgarian_split_squat.webp",
+    "how": "colour thumbnail for the Paths screen: the exercise picture, reframed and resized to 192 px, WebP q76 method 6 (PIL); no new generation",
+    "licence": "same as the source picture; see that entry"
+  },
+  "assets/images/paths/nodes/chin_up.webp": {
+    "derived_from": "assets/images/exercises/chin_up.webp",
+    "how": "colour thumbnail for the Paths screen: the exercise picture, reframed and resized to 192 px, WebP q76 method 6 (PIL); no new generation",
+    "licence": "same as the source picture; see that entry"
+  },
+  "assets/images/paths/nodes/crunch.webp": {
+    "derived_from": "assets/images/exercises/crunch.webp",
+    "how": "colour thumbnail for the Paths screen: the exercise picture, reframed and resized to 192 px, WebP q76 method 6 (PIL); no new generation",
+    "licence": "same as the source picture; see that entry"
+  },
+  "assets/images/paths/nodes/curtsy_squat.webp": {
+    "derived_from": "assets/images/exercises/curtsy_squat.webp",
+    "how": "colour thumbnail for the Paths screen: the exercise picture, reframed and resized to 192 px, WebP q76 method 6 (PIL); no new generation",
+    "licence": "same as the source picture; see that entry"
+  },
+  "assets/images/paths/nodes/dead_bug.webp": {
+    "derived_from": "assets/images/exercises/dead_bug.webp",
+    "how": "colour thumbnail for the Paths screen: the exercise picture, reframed and resized to 192 px, WebP q76 method 6 (PIL); no new generation",
+    "licence": "same as the source picture; see that entry"
+  },
+  "assets/images/paths/nodes/dead_hang.webp": {
+    "derived_from": "assets/images/exercises/dead_hang.webp",
+    "how": "colour thumbnail for the Paths screen: the exercise picture, reframed and resized to 192 px, WebP q76 method 6 (PIL); no new generation",
+    "licence": "same as the source picture; see that entry"
+  },
+  "assets/images/paths/nodes/diamond_pushup.webp": {
+    "derived_from": "assets/images/exercises/diamond_pushup.webp",
+    "how": "colour thumbnail for the Paths screen: the exercise picture, reframed and resized to 192 px, WebP q76 method 6 (PIL); no new generation",
+    "licence": "same as the source picture; see that entry"
+  },
+  "assets/images/paths/nodes/dip.webp": {
+    "derived_from": "assets/images/exercises/dip.webp",
+    "how": "colour thumbnail for the Paths screen: the exercise picture, reframed and resized to 192 px, WebP q76 method 6 (PIL); no new generation",
+    "licence": "same as the source picture; see that entry"
+  },
+  "assets/images/paths/nodes/dragon_flag.webp": {
+    "derived_from": "assets/images/exercises/dragon_flag.webp",
+    "how": "colour thumbnail for the Paths screen: the exercise picture, reframed and resized to 192 px, WebP q76 method 6 (PIL); no new generation",
+    "licence": "same as the source picture; see that entry"
+  },
+  "assets/images/paths/nodes/flutter_kicks.webp": {
+    "derived_from": "assets/images/exercises/flutter_kicks.webp",
+    "how": "colour thumbnail for the Paths screen: the exercise picture, reframed and resized to 192 px, WebP q76 method 6 (PIL); no new generation",
+    "licence": "same as the source picture; see that entry"
+  },
+  "assets/images/paths/nodes/glute_bridge.webp": {
+    "derived_from": "assets/images/exercises/glute_bridge.webp",
+    "how": "colour thumbnail for the Paths screen: the exercise picture, reframed and resized to 192 px, WebP q76 method 6 (PIL); no new generation",
+    "licence": "same as the source picture; see that entry"
+  },
+  "assets/images/paths/nodes/handstand_pushup.webp": {
+    "derived_from": "assets/images/exercises/handstand_pushup.webp",
+    "how": "colour thumbnail for the Paths screen: the exercise picture, reframed and resized to 192 px, WebP q76 method 6 (PIL); no new generation",
+    "licence": "same as the source picture; see that entry"
+  },
+  "assets/images/paths/nodes/hanging_leg_raise.webp": {
+    "derived_from": "assets/images/exercises/hanging_leg_raise.webp",
+    "how": "colour thumbnail for the Paths screen: the exercise picture, reframed and resized to 192 px, WebP q76 method 6 (PIL); no new generation",
+    "licence": "same as the source picture; see that entry"
+  },
+  "assets/images/paths/nodes/hollow_body_hold.webp": {
+    "derived_from": "assets/images/exercises/hollow_body_hold.webp",
+    "how": "colour thumbnail for the Paths screen: the exercise picture, reframed and resized to 192 px, WebP q76 method 6 (PIL); no new generation",
+    "licence": "same as the source picture; see that entry"
+  },
+  "assets/images/paths/nodes/inverted_row.webp": {
+    "derived_from": "assets/images/exercises/inverted_row.webp",
+    "how": "colour thumbnail for the Paths screen: the exercise picture, reframed and resized to 192 px, WebP q76 method 6 (PIL); no new generation",
+    "licence": "same as the source picture; see that entry"
+  },
+  "assets/images/paths/nodes/jump_squat.webp": {
+    "derived_from": "assets/images/exercises/jump_squat.webp",
+    "how": "colour thumbnail for the Paths screen: the exercise picture, reframed and resized to 192 px, WebP q76 method 6 (PIL); no new generation",
+    "licence": "same as the source picture; see that entry"
+  },
+  "assets/images/paths/nodes/knee_pushup.webp": {
+    "derived_from": "assets/images/exercises/knee_pushup.webp",
+    "how": "colour thumbnail for the Paths screen: the exercise picture, reframed and resized to 192 px, WebP q76 method 6 (PIL); no new generation",
+    "licence": "same as the source picture; see that entry"
+  },
+  "assets/images/paths/nodes/l_sit.webp": {
+    "derived_from": "assets/images/exercises/l_sit.webp",
+    "how": "colour thumbnail for the Paths screen: the exercise picture, reframed and resized to 192 px, WebP q76 method 6 (PIL); no new generation",
+    "licence": "same as the source picture; see that entry"
+  },
+  "assets/images/paths/nodes/lunge.webp": {
+    "derived_from": "assets/images/exercises/lunge.webp",
+    "how": "colour thumbnail for the Paths screen: the exercise picture, reframed and resized to 192 px, WebP q76 method 6 (PIL); no new generation",
+    "licence": "same as the source picture; see that entry"
+  },
+  "assets/images/paths/nodes/muscle_up.webp": {
+    "derived_from": "assets/images/exercises/muscle_up.webp",
+    "how": "colour thumbnail for the Paths screen: the exercise picture, reframed and resized to 192 px, WebP q76 method 6 (PIL); no new generation",
+    "licence": "same as the source picture; see that entry"
+  },
+  "assets/images/paths/nodes/negative_pullup.webp": {
+    "derived_from": "assets/images/exercises/negative_pullup.webp",
+    "how": "colour thumbnail for the Paths screen: the exercise picture, reframed and resized to 192 px, WebP q76 method 6 (PIL); no new generation",
+    "licence": "same as the source picture; see that entry"
+  },
+  "assets/images/paths/nodes/pike_pushup.webp": {
+    "derived_from": "assets/images/exercises/pike_pushup.webp",
+    "how": "colour thumbnail for the Paths screen: the exercise picture, reframed and resized to 192 px, WebP q76 method 6 (PIL); no new generation",
+    "licence": "same as the source picture; see that entry"
+  },
+  "assets/images/paths/nodes/pistol_squat.webp": {
+    "derived_from": "assets/images/exercises/pistol_squat.webp",
+    "how": "colour thumbnail for the Paths screen: the exercise picture, reframed and resized to 192 px, WebP q76 method 6 (PIL); no new generation",
+    "licence": "same as the source picture; see that entry"
+  },
+  "assets/images/paths/nodes/plank.webp": {
+    "derived_from": "assets/images/exercises/plank.webp",
+    "how": "colour thumbnail for the Paths screen: the exercise picture, reframed and resized to 192 px, WebP q76 method 6 (PIL); no new generation",
+    "licence": "same as the source picture; see that entry"
+  },
+  "assets/images/paths/nodes/pullups.webp": {
+    "derived_from": "assets/images/exercises/pullups.webp",
+    "how": "colour thumbnail for the Paths screen: the exercise picture, reframed and resized to 192 px, WebP q76 method 6 (PIL); no new generation",
+    "licence": "same as the source picture; see that entry"
+  },
+  "assets/images/paths/nodes/pushups.webp": {
+    "derived_from": "assets/images/exercises/pushups.webp",
+    "how": "colour thumbnail for the Paths screen: the exercise picture, reframed and resized to 192 px, WebP q76 method 6 (PIL); no new generation",
+    "licence": "same as the source picture; see that entry"
+  },
+  "assets/images/paths/nodes/reverse_crunch.webp": {
+    "derived_from": "assets/images/exercises/reverse_crunch.webp",
+    "how": "colour thumbnail for the Paths screen: the exercise picture, reframed and resized to 192 px, WebP q76 method 6 (PIL); no new generation",
+    "licence": "same as the source picture; see that entry"
+  },
+  "assets/images/paths/nodes/russian_twist.webp": {
+    "derived_from": "assets/images/exercises/russian_twist.webp",
+    "how": "colour thumbnail for the Paths screen: the exercise picture, reframed and resized to 192 px, WebP q76 method 6 (PIL); no new generation",
+    "licence": "same as the source picture; see that entry"
+  },
+  "assets/images/paths/nodes/scapular_pullup.webp": {
+    "derived_from": "assets/images/exercises/scapular_pullup.webp",
+    "how": "colour thumbnail for the Paths screen: the exercise picture, reframed and resized to 192 px, WebP q76 method 6 (PIL); no new generation",
+    "licence": "same as the source picture; see that entry"
+  },
+  "assets/images/paths/nodes/side_plank.webp": {
+    "derived_from": "assets/images/exercises/side_plank.webp",
+    "how": "colour thumbnail for the Paths screen: the exercise picture, reframed and resized to 192 px, WebP q76 method 6 (PIL); no new generation",
+    "licence": "same as the source picture; see that entry"
+  },
+  "assets/images/paths/nodes/single_leg_deadlift.webp": {
+    "derived_from": "assets/images/exercises/single_leg_deadlift.webp",
+    "how": "colour thumbnail for the Paths screen: the exercise picture, reframed and resized to 192 px, WebP q76 method 6 (PIL); no new generation",
+    "licence": "same as the source picture; see that entry"
+  },
+  "assets/images/paths/nodes/single_leg_glute_bridge.webp": {
+    "derived_from": "assets/images/exercises/single_leg_glute_bridge.webp",
+    "how": "colour thumbnail for the Paths screen: the exercise picture, reframed and resized to 192 px, WebP q76 method 6 (PIL); no new generation",
+    "licence": "same as the source picture; see that entry"
+  },
+  "assets/images/paths/nodes/squat.webp": {
+    "derived_from": "assets/images/exercises/squat.webp",
+    "how": "colour thumbnail for the Paths screen: the exercise picture, reframed and resized to 192 px, WebP q76 method 6 (PIL); no new generation",
+    "licence": "same as the source picture; see that entry"
+  },
+  "assets/images/paths/nodes/table_row.webp": {
+    "derived_from": "assets/images/exercises/table_row.webp",
+    "how": "colour thumbnail for the Paths screen: the exercise picture, reframed and resized to 192 px, WebP q76 method 6 (PIL); no new generation",
+    "licence": "same as the source picture; see that entry"
+  },
+  "assets/images/paths/nodes/toes_to_bar.webp": {
+    "derived_from": "assets/images/exercises/toes_to_bar.webp",
+    "how": "colour thumbnail for the Paths screen: the exercise picture, reframed and resized to 192 px, WebP q76 method 6 (PIL); no new generation",
+    "licence": "same as the source picture; see that entry"
+  },
+  "assets/images/paths/nodes/tuck_l_sit.webp": {
+    "derived_from": "assets/images/exercises/tuck_l_sit.webp",
+    "how": "colour thumbnail for the Paths screen: the exercise picture, reframed and resized to 192 px, WebP q76 method 6 (PIL); no new generation",
+    "licence": "same as the source picture; see that entry"
+  },
+  "assets/images/paths/nodes/tuck_planche.webp": {
+    "derived_from": "assets/images/exercises/tuck_planche.webp",
+    "how": "colour thumbnail for the Paths screen: the exercise picture, reframed and resized to 192 px, WebP q76 method 6 (PIL); no new generation",
+    "licence": "same as the source picture; see that entry"
+  },
+  "assets/images/paths/nodes/wall_handstand.webp": {
+    "derived_from": "assets/images/exercises/wall_handstand.webp",
+    "how": "colour thumbnail for the Paths screen: the exercise picture, reframed and resized to 192 px, WebP q76 method 6 (PIL); no new generation",
+    "licence": "same as the source picture; see that entry"
+  },
+  "assets/images/paths/nodes/wall_pushup.webp": {
+    "derived_from": "assets/images/exercises/wall_pushup.webp",
+    "how": "colour thumbnail for the Paths screen: the exercise picture, reframed and resized to 192 px, WebP q76 method 6 (PIL); no new generation",
+    "licence": "same as the source picture; see that entry"
+  },
+  "assets/images/paths/nodes/wall_sit.webp": {
+    "derived_from": "assets/images/exercises/wall_sit.webp",
+    "how": "colour thumbnail for the Paths screen: the exercise picture, reframed and resized to 192 px, WebP q76 method 6 (PIL); no new generation",
+    "licence": "same as the source picture; see that entry"
+  },
+  "assets/images/paths/nodes/windshield_wipers.webp": {
+    "derived_from": "assets/images/exercises/windshield_wipers.webp",
+    "how": "colour thumbnail for the Paths screen: the exercise picture, reframed and resized to 192 px, WebP q76 method 6 (PIL); no new generation",
+    "licence": "same as the source picture; see that entry"
+  },
+  "assets/images/paths/pull.webp": {
+    "model": "flux-3-image-klein",
+    "provider": "Black Forest Labs (direct API)",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
+    "prompt": "Image 1 shows an immense round stone tower with a zigzag stair and balconies on its outside. Repaint the same picture, same tower, same moon, same banners, same village at the foot, with a bare wall: where the stair and the balconies were there is only continuous old stone masonry with patches of ivy and a few small glowing arrow slits near the edges. Dark fantasy Franco-Belgian comic book illustration, confident black ink outlines, flat cel shading with painterly color, rich deep night palette of indigo blue, teal and violet with small warm amber lights, magical and inviting, like a beloved role-playing game skill screen. No people, no lettering, no frames.",
+    "seed": 21,
+    "width": 832,
+    "height": 1856,
+    "generated": "2026-12-20",
+    "pipeline": "Each painting was made in two image-to-image passes through the BFL API (https://api.bfl.ai/v1/flux-3-image-klein), 832 x 1856. Pass 1 (paint.py / paint2.py, in the author's art-loop folder): a flat-colour SVG layout guide of the route is painted with `earlier_steps[0]`. Pass 2 (paint4.py) repaints pass 1's output with the route and landings removed, with `prompt`, so the app can draw the way itself; `seed` is pass 2's. Pass 1's seed was the script's command-line argument and was not written down",
+    "earlier_steps": [
+      {
+        "prompt": "Image 1 is a layout guide, filling the whole tall picture. Keep the pale route exactly where it is in image 1: same route, same turns, same forks and same round landings. Paint it as one immense ancient round stone tower at night, seen from its foot and rising to the top of the picture. The pale route becomes a worn stone stair zigzagging up the outside of the tower, each round landing a small flat balcony. Ivy, small arrow slits glowing amber, faded blue banners, ropes, a lit crown and beacon at the very top. Tiny lit medieval village at the foot. Deep indigo sky, big pale moon, teal mist. The surfaces around the route stay dark, calm and uncluttered. Dark fantasy Franco-Belgian comic book illustration, confident black ink outlines, flat cel shading with painterly color, rich deep night palette of indigo blue, teal and violet with small warm amber lights, magical and inviting, like a beloved role-playing game skill screen. No people, no lettering, no frames."
+      }
+    ],
+    "reencoded": "PIL WebP q68 method 6 from the 832 x 1856 PNG, no resize"
+  },
+  "assets/images/paths/push.webp": {
+    "model": "flux-3-image-klein",
+    "provider": "Black Forest Labs (direct API)",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
+    "prompt": "Image 1 shows fantasy mountains with a pale trail and round stone landings. Repaint the same picture, same three peaks, same forest, same village at the bottom, same aurora, as untouched wild nature: where the trail and the landings were there are only continuous dark grassy and rocky slopes. Dark fantasy Franco-Belgian comic book illustration, confident black ink outlines, flat cel shading with painterly color, rich deep night palette of indigo blue, teal and violet with small warm amber lights, magical and inviting, like a beloved role-playing game skill screen. No people, no lettering, no frames.",
+    "seed": 21,
+    "width": 832,
+    "height": 1856,
+    "generated": "2026-12-20",
+    "pipeline": "Each painting was made in two image-to-image passes through the BFL API (https://api.bfl.ai/v1/flux-3-image-klein), 832 x 1856. Pass 1 (paint.py / paint2.py, in the author's art-loop folder): a flat-colour SVG layout guide of the route is painted with `earlier_steps[0]`. Pass 2 (paint4.py) repaints pass 1's output with the route and landings removed, with `prompt`, so the app can draw the way itself; `seed` is pass 2's. Pass 1's seed was the script's command-line argument and was not written down (paint.py kind `mont`, default seed 7)",
+    "earlier_steps": [
+      {
+        "prompt": "Image 1 is a layout guide. Paint it as a majestic fantasy mountain range at night seen from its foot, filling the whole tall picture. Keep the winding trail exactly where it is in image 1: same route, same forks, same round clearings, same summits. The trail is pale packed earth climbing rocky slopes; each round clearing is a small flat stone ledge. Lower slopes have dark pine forest and teal meadows, upper slopes blue rock, the highest peaks are snowy and moonlit with violet shadows. At the bottom the tiny lit windows of a medieval village. Starry indigo sky with a soft green aurora and thin mist between the ridges. The slopes stay dark, calm and uncluttered. Dark fantasy Franco-Belgian comic book illustration, confident black ink outlines, flat cel shading with painterly color, rich deep night palette of indigo blue, teal and violet with small warm amber lights, magical and inviting, like a beloved role-playing game skill screen. No people, no lettering, no frames."
+      }
+    ],
+    "reencoded": "PIL WebP q68 method 6 from the 832 x 1856 PNG, no resize"
+  },
+  "assets/images/paths/sketches/archer_pushup.webp": {
+    "derived_from": "assets/images/exercises/archer_pushup.webp",
+    "how": "ink sketch of the exercise picture for movements not reached yet, resized to 192 px, WebP q76 method 6 (PIL); no new generation",
+    "licence": "same as the source picture; see that entry"
+  },
+  "assets/images/paths/sketches/bulgarian_split_squat.webp": {
+    "derived_from": "assets/images/exercises/bulgarian_split_squat.webp",
+    "how": "ink sketch of the exercise picture for movements not reached yet, resized to 192 px, WebP q76 method 6 (PIL); no new generation",
+    "licence": "same as the source picture; see that entry"
+  },
+  "assets/images/paths/sketches/chin_up.webp": {
+    "derived_from": "assets/images/exercises/chin_up.webp",
+    "how": "ink sketch of the exercise picture for movements not reached yet, resized to 192 px, WebP q76 method 6 (PIL); no new generation",
+    "licence": "same as the source picture; see that entry"
+  },
+  "assets/images/paths/sketches/crunch.webp": {
+    "derived_from": "assets/images/exercises/crunch.webp",
+    "how": "ink sketch of the exercise picture for movements not reached yet, resized to 192 px, WebP q76 method 6 (PIL); no new generation",
+    "licence": "same as the source picture; see that entry"
+  },
+  "assets/images/paths/sketches/curtsy_squat.webp": {
+    "derived_from": "assets/images/exercises/curtsy_squat.webp",
+    "how": "ink sketch of the exercise picture for movements not reached yet, resized to 192 px, WebP q76 method 6 (PIL); no new generation",
+    "licence": "same as the source picture; see that entry"
+  },
+  "assets/images/paths/sketches/dead_bug.webp": {
+    "derived_from": "assets/images/exercises/dead_bug.webp",
+    "how": "ink sketch of the exercise picture for movements not reached yet, resized to 192 px, WebP q76 method 6 (PIL); no new generation",
+    "licence": "same as the source picture; see that entry"
+  },
+  "assets/images/paths/sketches/dead_hang.webp": {
+    "derived_from": "assets/images/exercises/dead_hang.webp",
+    "how": "ink sketch of the exercise picture for movements not reached yet, resized to 192 px, WebP q76 method 6 (PIL); no new generation",
+    "licence": "same as the source picture; see that entry"
+  },
+  "assets/images/paths/sketches/diamond_pushup.webp": {
+    "derived_from": "assets/images/exercises/diamond_pushup.webp",
+    "how": "ink sketch of the exercise picture for movements not reached yet, resized to 192 px, WebP q76 method 6 (PIL); no new generation",
+    "licence": "same as the source picture; see that entry"
+  },
+  "assets/images/paths/sketches/dip.webp": {
+    "derived_from": "assets/images/exercises/dip.webp",
+    "how": "ink sketch of the exercise picture for movements not reached yet, resized to 192 px, WebP q76 method 6 (PIL); no new generation",
+    "licence": "same as the source picture; see that entry"
+  },
+  "assets/images/paths/sketches/dragon_flag.webp": {
+    "derived_from": "assets/images/exercises/dragon_flag.webp",
+    "how": "ink sketch of the exercise picture for movements not reached yet, resized to 192 px, WebP q76 method 6 (PIL); no new generation",
+    "licence": "same as the source picture; see that entry"
+  },
+  "assets/images/paths/sketches/flutter_kicks.webp": {
+    "derived_from": "assets/images/exercises/flutter_kicks.webp",
+    "how": "ink sketch of the exercise picture for movements not reached yet, resized to 192 px, WebP q76 method 6 (PIL); no new generation",
+    "licence": "same as the source picture; see that entry"
+  },
+  "assets/images/paths/sketches/glute_bridge.webp": {
+    "derived_from": "assets/images/exercises/glute_bridge.webp",
+    "how": "ink sketch of the exercise picture for movements not reached yet, resized to 192 px, WebP q76 method 6 (PIL); no new generation",
+    "licence": "same as the source picture; see that entry"
+  },
+  "assets/images/paths/sketches/handstand_pushup.webp": {
+    "derived_from": "assets/images/exercises/handstand_pushup.webp",
+    "how": "ink sketch of the exercise picture for movements not reached yet, resized to 192 px, WebP q76 method 6 (PIL); no new generation",
+    "licence": "same as the source picture; see that entry"
+  },
+  "assets/images/paths/sketches/hanging_leg_raise.webp": {
+    "derived_from": "assets/images/exercises/hanging_leg_raise.webp",
+    "how": "ink sketch of the exercise picture for movements not reached yet, resized to 192 px, WebP q76 method 6 (PIL); no new generation",
+    "licence": "same as the source picture; see that entry"
+  },
+  "assets/images/paths/sketches/hollow_body_hold.webp": {
+    "derived_from": "assets/images/exercises/hollow_body_hold.webp",
+    "how": "ink sketch of the exercise picture for movements not reached yet, resized to 192 px, WebP q76 method 6 (PIL); no new generation",
+    "licence": "same as the source picture; see that entry"
+  },
+  "assets/images/paths/sketches/inverted_row.webp": {
+    "derived_from": "assets/images/exercises/inverted_row.webp",
+    "how": "ink sketch of the exercise picture for movements not reached yet, resized to 192 px, WebP q76 method 6 (PIL); no new generation",
+    "licence": "same as the source picture; see that entry"
+  },
+  "assets/images/paths/sketches/jump_squat.webp": {
+    "derived_from": "assets/images/exercises/jump_squat.webp",
+    "how": "ink sketch of the exercise picture for movements not reached yet, resized to 192 px, WebP q76 method 6 (PIL); no new generation",
+    "licence": "same as the source picture; see that entry"
+  },
+  "assets/images/paths/sketches/knee_pushup.webp": {
+    "derived_from": "assets/images/exercises/knee_pushup.webp",
+    "how": "ink sketch of the exercise picture for movements not reached yet, resized to 192 px, WebP q76 method 6 (PIL); no new generation",
+    "licence": "same as the source picture; see that entry"
+  },
+  "assets/images/paths/sketches/l_sit.webp": {
+    "derived_from": "assets/images/exercises/l_sit.webp",
+    "how": "ink sketch of the exercise picture for movements not reached yet, resized to 192 px, WebP q76 method 6 (PIL); no new generation",
+    "licence": "same as the source picture; see that entry"
+  },
+  "assets/images/paths/sketches/lunge.webp": {
+    "derived_from": "assets/images/exercises/lunge.webp",
+    "how": "ink sketch of the exercise picture for movements not reached yet, resized to 192 px, WebP q76 method 6 (PIL); no new generation",
+    "licence": "same as the source picture; see that entry"
+  },
+  "assets/images/paths/sketches/muscle_up.webp": {
+    "derived_from": "assets/images/exercises/muscle_up.webp",
+    "how": "ink sketch of the exercise picture for movements not reached yet, resized to 192 px, WebP q76 method 6 (PIL); no new generation",
+    "licence": "same as the source picture; see that entry"
+  },
+  "assets/images/paths/sketches/negative_pullup.webp": {
+    "derived_from": "assets/images/exercises/negative_pullup.webp",
+    "how": "ink sketch of the exercise picture for movements not reached yet, resized to 192 px, WebP q76 method 6 (PIL); no new generation",
+    "licence": "same as the source picture; see that entry"
+  },
+  "assets/images/paths/sketches/pike_pushup.webp": {
+    "derived_from": "assets/images/exercises/pike_pushup.webp",
+    "how": "ink sketch of the exercise picture for movements not reached yet, resized to 192 px, WebP q76 method 6 (PIL); no new generation",
+    "licence": "same as the source picture; see that entry"
+  },
+  "assets/images/paths/sketches/pistol_squat.webp": {
+    "derived_from": "assets/images/exercises/pistol_squat.webp",
+    "how": "ink sketch of the exercise picture for movements not reached yet, resized to 192 px, WebP q76 method 6 (PIL); no new generation",
+    "licence": "same as the source picture; see that entry"
+  },
+  "assets/images/paths/sketches/plank.webp": {
+    "derived_from": "assets/images/exercises/plank.webp",
+    "how": "ink sketch of the exercise picture for movements not reached yet, resized to 192 px, WebP q76 method 6 (PIL); no new generation",
+    "licence": "same as the source picture; see that entry"
+  },
+  "assets/images/paths/sketches/pullups.webp": {
+    "derived_from": "assets/images/exercises/pullups.webp",
+    "how": "ink sketch of the exercise picture for movements not reached yet, resized to 192 px, WebP q76 method 6 (PIL); no new generation",
+    "licence": "same as the source picture; see that entry"
+  },
+  "assets/images/paths/sketches/pushups.webp": {
+    "derived_from": "assets/images/exercises/pushups.webp",
+    "how": "ink sketch of the exercise picture for movements not reached yet, resized to 192 px, WebP q76 method 6 (PIL); no new generation",
+    "licence": "same as the source picture; see that entry"
+  },
+  "assets/images/paths/sketches/reverse_crunch.webp": {
+    "derived_from": "assets/images/exercises/reverse_crunch.webp",
+    "how": "ink sketch of the exercise picture for movements not reached yet, resized to 192 px, WebP q76 method 6 (PIL); no new generation",
+    "licence": "same as the source picture; see that entry"
+  },
+  "assets/images/paths/sketches/russian_twist.webp": {
+    "derived_from": "assets/images/exercises/russian_twist.webp",
+    "how": "ink sketch of the exercise picture for movements not reached yet, resized to 192 px, WebP q76 method 6 (PIL); no new generation",
+    "licence": "same as the source picture; see that entry"
+  },
+  "assets/images/paths/sketches/scapular_pullup.webp": {
+    "derived_from": "assets/images/exercises/scapular_pullup.webp",
+    "how": "ink sketch of the exercise picture for movements not reached yet, resized to 192 px, WebP q76 method 6 (PIL); no new generation",
+    "licence": "same as the source picture; see that entry"
+  },
+  "assets/images/paths/sketches/side_plank.webp": {
+    "derived_from": "assets/images/exercises/side_plank.webp",
+    "how": "ink sketch of the exercise picture for movements not reached yet, resized to 192 px, WebP q76 method 6 (PIL); no new generation",
+    "licence": "same as the source picture; see that entry"
+  },
+  "assets/images/paths/sketches/single_leg_deadlift.webp": {
+    "derived_from": "assets/images/exercises/single_leg_deadlift.webp",
+    "how": "ink sketch of the exercise picture for movements not reached yet, resized to 192 px, WebP q76 method 6 (PIL); no new generation",
+    "licence": "same as the source picture; see that entry"
+  },
+  "assets/images/paths/sketches/single_leg_glute_bridge.webp": {
+    "derived_from": "assets/images/exercises/single_leg_glute_bridge.webp",
+    "how": "ink sketch of the exercise picture for movements not reached yet, resized to 192 px, WebP q76 method 6 (PIL); no new generation",
+    "licence": "same as the source picture; see that entry"
+  },
+  "assets/images/paths/sketches/squat.webp": {
+    "derived_from": "assets/images/exercises/squat.webp",
+    "how": "ink sketch of the exercise picture for movements not reached yet, resized to 192 px, WebP q76 method 6 (PIL); no new generation",
+    "licence": "same as the source picture; see that entry"
+  },
+  "assets/images/paths/sketches/table_row.webp": {
+    "derived_from": "assets/images/exercises/table_row.webp",
+    "how": "ink sketch of the exercise picture for movements not reached yet, resized to 192 px, WebP q76 method 6 (PIL); no new generation",
+    "licence": "same as the source picture; see that entry"
+  },
+  "assets/images/paths/sketches/toes_to_bar.webp": {
+    "derived_from": "assets/images/exercises/toes_to_bar.webp",
+    "how": "ink sketch of the exercise picture for movements not reached yet, resized to 192 px, WebP q76 method 6 (PIL); no new generation",
+    "licence": "same as the source picture; see that entry"
+  },
+  "assets/images/paths/sketches/tuck_l_sit.webp": {
+    "derived_from": "assets/images/exercises/tuck_l_sit.webp",
+    "how": "ink sketch of the exercise picture for movements not reached yet, resized to 192 px, WebP q76 method 6 (PIL); no new generation",
+    "licence": "same as the source picture; see that entry"
+  },
+  "assets/images/paths/sketches/tuck_planche.webp": {
+    "derived_from": "assets/images/exercises/tuck_planche.webp",
+    "how": "ink sketch of the exercise picture for movements not reached yet, resized to 192 px, WebP q76 method 6 (PIL); no new generation",
+    "licence": "same as the source picture; see that entry"
+  },
+  "assets/images/paths/sketches/wall_handstand.webp": {
+    "derived_from": "assets/images/exercises/wall_handstand.webp",
+    "how": "ink sketch of the exercise picture for movements not reached yet, resized to 192 px, WebP q76 method 6 (PIL); no new generation",
+    "licence": "same as the source picture; see that entry"
+  },
+  "assets/images/paths/sketches/wall_pushup.webp": {
+    "derived_from": "assets/images/exercises/wall_pushup.webp",
+    "how": "ink sketch of the exercise picture for movements not reached yet, resized to 192 px, WebP q76 method 6 (PIL); no new generation",
+    "licence": "same as the source picture; see that entry"
+  },
+  "assets/images/paths/sketches/wall_sit.webp": {
+    "derived_from": "assets/images/exercises/wall_sit.webp",
+    "how": "ink sketch of the exercise picture for movements not reached yet, resized to 192 px, WebP q76 method 6 (PIL); no new generation",
+    "licence": "same as the source picture; see that entry"
+  },
+  "assets/images/paths/sketches/windshield_wipers.webp": {
+    "derived_from": "assets/images/exercises/windshield_wipers.webp",
+    "how": "ink sketch of the exercise picture for movements not reached yet, resized to 192 px, WebP q76 method 6 (PIL); no new generation",
+    "licence": "same as the source picture; see that entry"
+  },
   "assets/images/quests/arcane_gauntlet.webp": {
     "model": "flux-2-pro-preview",
     "provider": "Black Forest Labs (direct API)",

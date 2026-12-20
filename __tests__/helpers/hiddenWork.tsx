@@ -14,7 +14,13 @@ import { villageInput } from "@/tools/engine/scene-cmd";
 
 export const PROFILER = "map";
 export const IMAGE = "ViewManagerAdapter_ExpoImage";
-export const on: ClockModes = { focused: true, reducedMotion: false, fige: false, e2e: false };
+export const on: ClockModes = {
+  focused: true,
+  reducedMotion: false,
+  fige: false,
+  e2e: false,
+  paused: false,
+};
 export const advance = (ms: number) => act(() => jest.advanceTimersByTime(ms));
 export const flush = () => act(async () => {});
 

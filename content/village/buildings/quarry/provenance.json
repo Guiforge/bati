@@ -104,7 +104,7 @@
   "content/village/buildings/quarry/elements/teaser_r2_hoist_legs.nuit.webp": {
     "model": "flux-3-image (Black Forest Labs (direct API))",
     "derived_from": "docs/designs/village-buildings/quarry/final/elements/teaser_r2_hoist_legs.raw.png",
-    "how": "its night, graded offline by scripts/bld/integrate.py (famille_jour.nuit, no FLUX)",
+    "how": "its night, rebuilt offline from the shipped day element as its building's night is (2026-12-20, no FLUX): scripts/bld/relight.py rallumer with the element at its place on the stage's canvas, so the ground pool at the stage's anchor lights it too, then the tone tools/engine/trophy-light.ts gives the rough night (family gain, side, fire spill, own colour, moon rim), which the bake does not run on elements; alpha identical.",
     "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
   },
   "content/village/buildings/quarry/elements/teaser_r4_stack_and_rollers.jour.webp": {
@@ -116,7 +116,7 @@
   "content/village/buildings/quarry/elements/teaser_r4_stack_and_rollers.nuit.webp": {
     "model": "flux-3-image (Black Forest Labs (direct API))",
     "derived_from": "docs/designs/village-buildings/quarry/final/elements/teaser_r4_stack_and_rollers.raw.png",
-    "how": "its night, graded offline by scripts/bld/integrate.py (famille_jour.nuit, no FLUX)",
+    "how": "its night, rebuilt offline from the shipped day element as its building's night is (2026-12-20, no FLUX): scripts/bld/relight.py rallumer with the element at its place on the stage's canvas, so the ground pool at the stage's anchor lights it too, then the tone tools/engine/trophy-light.ts gives the solid night (family gain, side, fire spill, own colour, moon rim), which the bake does not run on elements; alpha identical.",
     "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
   },
   "content/village/buildings/quarry/elements/teaser_r6_wheel_rim.jour.webp": {
@@ -128,7 +128,7 @@
   "content/village/buildings/quarry/elements/teaser_r6_wheel_rim.nuit.webp": {
     "model": "flux-3-image (Black Forest Labs (direct API))",
     "derived_from": "docs/designs/village-buildings/quarry/final/elements/teaser_r6_wheel_rim.raw.png",
-    "how": "its night, graded offline by scripts/bld/integrate.py (famille_jour.nuit, no FLUX)",
+    "how": "its night, rebuilt offline from the shipped day element as its building's night is (2026-12-20, no FLUX): scripts/bld/relight.py rallumer with the element at its place on the stage's canvas, so the ground pool at the stage's anchor lights it too, then the tone tools/engine/trophy-light.ts gives the grand night (family gain, side, fire spill, own colour, moon rim), which the bake does not run on elements; alpha identical.",
     "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
   },
   "content/village/buildings/quarry/elements/teaser_r8_chains.jour.webp": {
@@ -140,7 +140,7 @@
   "content/village/buildings/quarry/elements/teaser_r8_chains.nuit.webp": {
     "model": "flux-3-image (Black Forest Labs (direct API))",
     "derived_from": "docs/designs/village-buildings/quarry/final/elements/teaser_r8_chains.raw.png",
-    "how": "its night, graded offline by scripts/bld/integrate.py (famille_jour.nuit, no FLUX)",
+    "how": "its night, rebuilt offline from the shipped day element as its building's night is (2026-12-20, no FLUX): scripts/bld/relight.py rallumer with the element at its place on the stage's canvas, so the ground pool at the stage's anchor lights it too, then the tone tools/engine/trophy-light.ts gives the legendary night (family gain, side, fire spill, own colour, moon rim), which the bake does not run on elements; alpha identical.",
     "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
   },
   "content/village/buildings/quarry/elements/teaser_r9_stepped_scaffold.jour.webp": {

@@ -11,13 +11,13 @@ export function previewAt(level: number, light: "day" | "night"): number | null 
     case "2-night":
       return require("./5f24b40715e35f6d.webp");
     case "3-day":
-      return require("./e8a1bd4a9bba267f.webp");
+      return require("./73407b014cb20c25.webp");
     case "3-night":
-      return require("./41e9ec98c5b7d5e0.webp");
+      return require("./478ea06d9d8c7862.webp");
     case "4-day":
-      return require("./4f898957fef2c312.webp");
+      return require("./d4f1a65bc83439f0.webp");
     case "4-night":
-      return require("./575ed6a09b1d8a8e.webp");
+      return require("./0754bc1c7ed2bf54.webp");
     case "5-day":
       return require("./b91009b397b46d30.webp");
     case "5-night":

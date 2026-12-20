@@ -61,7 +61,7 @@ export const building: BuildingContent = {
       g8l25_spar_legendary: [230, 870],
       g8l25_spar_mythic: [230, 880],
       g8l25_spar_rough: [640, 1075],
-      g8l25_spar_solid: [700, 1050],
+      g8l25_spar_solid: [670, 1020],
       gagSlot: [250, 948],
       light0: [500, 230],
       light1: [520, 745],

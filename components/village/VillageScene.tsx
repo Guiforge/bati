@@ -769,11 +769,13 @@ export function VillageScene({ iso = INTEGRATION }: { iso?: boolean } = {}) {
   // player's tap on Evolve remains the only thing that upgrades.
   useSessionPanel({
     // The write of this session's stages is done: only then is "ready" true (see the autoFor effect).
+    // ...and the scene read is the one that holds this session: a tab still mounted has the last visit's until its own lands.
     // ...and the map is revealed, the ritual's read is done and no level change is due (its ritual comes first; the 3 s start over).
     armed:
       iso &&
       growth.length > 0 &&
       !!scene &&
+      growth.every((g) => (levels[g.code] ?? 0) >= g.newLevel) &&
       amorceePour === (grown ?? "") &&
       mapReady &&
       ritual.read &&
@@ -782,7 +784,7 @@ export function VillageScene({ iso = INTEGRATION }: { iso?: boolean } = {}) {
     reducedMotion,
     ready: upgradable,
     risen,
-    free: focused && !bulle && !villager && !drawerOpen && !inFlight && !pending,
+    free: focused && !bulle && !villager && !drawerOpen && !crestView && !inFlight && !pending,
     open: (code) => onTap({ kind: "building", ownerId: entityId("building", code) }),
   });
 

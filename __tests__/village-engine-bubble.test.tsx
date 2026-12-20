@@ -32,6 +32,8 @@ import config from "@/tamagui.config";
  */
 
 let mockParams: { grown?: string } = {};
+// Bumped with a rerender: the tab, still mounted, is focused again.
+let mockVisit = 0;
 jest.mock("@/db/client", () => ({ db: {}, schema: {}, runMigrations: jest.fn() }));
 jest.mock("@/db/adventures", () => ({ listFinishedRunSummaries: jest.fn().mockResolvedValue([]) }));
 jest.mock("@/db/completed", () => ({
@@ -44,7 +46,7 @@ jest.mock("expo-screen-orientation", () => ({
   OrientationLock: { PORTRAIT_UP: 1 },
 }));
 jest.mock("expo-router", () => ({
-  useFocusEffect: (cb: () => void) => require("react").useEffect(cb, [cb]),
+  useFocusEffect: (cb: () => void) => require("react").useEffect(cb, [cb, mockVisit]),
   useIsFocused: () => true,
   usePathname: () => "/village",
   useLocalSearchParams: () => mockParams,
@@ -174,7 +176,7 @@ describe.each([
     kind: "building",
     ownerId: entityId("building", code),
   });
-  const tree = (
+  const tree = () => (
     <SafeAreaProvider initialMetrics={METRICS}>
       <TamaguiProvider config={config} defaultTheme="dark">
         <GestureHandlerRootView>
@@ -184,7 +186,7 @@ describe.each([
     </SafeAreaProvider>
   );
   async function renderVillage() {
-    const scene = await render(tree);
+    const scene = await render(tree());
     await act(async () => {});
     await scene.findByTestId("iso-village");
     return scene;
@@ -261,6 +263,21 @@ describe.each([
       await act(() => jest.advanceTimersByTime(SESSION_PANEL_MS));
       expect(scene.queryByTestId("iso-bulle-nom", { includeHiddenElements: true })).toBeNull();
       expect(takeSessionPanel(`forge:1:2:${label}`)).toBe(false);
+    });
+
+    // PR1 R4
+    test("the session panel stays shut over the crest sheet", async () => {
+      mockReduced = false;
+      mockParams = { grown: `forge:1:3:${label}` };
+      jest.useFakeTimers({
+        now: new Date(2026, 5, 21, h, m),
+        doNotFake: ["nextTick", "queueMicrotask", "setImmediate"],
+      });
+      const scene = await renderVillage();
+      await act(async () => last()?.onReady?.());
+      await fireEvent.press(await scene.findByTestId("village-crest"));
+      await act(() => jest.advanceTimersByTime(SESSION_PANEL_MS));
+      expect(scene.queryByTestId("iso-bulle-nom", { includeHiddenElements: true })).toBeNull();
     });
 
     // The sheet form is the bubble's own bottom sheet, same content, same claim door
@@ -403,6 +420,59 @@ describe.each([
       const scene = await renderVillage();
       await act(async () => last()?.onReady?.());
       await advance(0);
+      expect(await scene.findByTestId("iso-bulle-nom")).toBeTruthy();
+    });
+  });
+
+  // PR1 R2: the tab stays mounted, so a session comes back to the last visit's scene, map and reads until the new scene lands
+  describe("the end-of-session panel on a tab already mounted", () => {
+    /** A first visit with no session, then the return from one that raised the forge to 5, its scene not read yet. */
+    const back = async (key: string, reduced: boolean) => {
+      mockReduced = reduced;
+      mockRituel = true;
+      jest.spyOn(preferences, "getBigFeastsShown").mockResolvedValue(["village-level:4"]);
+      jest.spyOn(preferences, "markBigFeastShown").mockResolvedValue(undefined);
+      jest.useFakeTimers({
+        now: new Date(2026, 5, 21, h, m),
+        doNotFake: ["nextTick", "queueMicrotask", "setImmediate"],
+      });
+      const base = await village.getVillageScene();
+      const scene = await renderVillage();
+      await act(async () => last()?.onReady?.());
+      let land: (level: number) => void = () => {};
+      jest.spyOn(village, "getVillageScene").mockReturnValue(
+        new Promise((resolve) => {
+          land = (level) => resolve({ ...base, buildings: [building("forge", level)] });
+        }),
+      );
+      mockParams = { grown: key };
+      mockVisit += 1;
+      await act(async () => scene.rerender(tree()));
+      return { scene, land: (level: number) => act(async () => land(level)) };
+    };
+    const open = (scene: Awaited<ReturnType<typeof renderVillage>>) =>
+      scene.queryByTestId("iso-bulle-nom");
+
+    test.each([
+      ["a load slower than the 3 s", false],
+      ["reduced motion's 0 ms", true],
+    ])("%s: it waits for the scene that holds the session", async (name, reduced) => {
+      const { scene, land } = await back(`forge:4:5:${label}-${name}`, reduced);
+      await act(() => jest.advanceTimersByTime(SESSION_PANEL_MS * 2));
+      expect(open(scene)).toBeNull();
+      await land(5);
+      await act(() => jest.advanceTimersByTime(reduced ? 0 : SESSION_PANEL_MS));
+      expect((await scene.findByTestId("iso-bulle-nom")).props.accessibilityLabel).toBe(
+        "Forge ready to evolve, Rank 5 of 10",
+      );
+    });
+
+    test("a scene that legitimately reads lower (the session deleted) opens nothing, and a tap still does", async () => {
+      const { scene, land } = await back(`forge:4:5:${label}-deleted`, false);
+      await land(4);
+      await act(() => jest.advanceTimersByTime(SESSION_PANEL_MS * 5));
+      expect(open(scene)).toBeNull();
+      await act(async () => last()?.onTap?.(tapOn("forge")));
       expect(await scene.findByTestId("iso-bulle-nom")).toBeTruthy();
     });
   });

@@ -305,7 +305,9 @@ What the iso map does with time, a tap and the end of a session. Each line is ch
   plays again next time. A single tap skips it (a pan, a pinch or a touch start do not) and that tap opens nothing. A
   double tap neither skips it nor moves the camera. A building's own growth is skipped by any touch, as before.
 - **The end-of-session panel** opens 3 s after the map is revealed, the change ritual's read of the seen levels is done
-  (a failed read counts as done) and no level change is due; when it waits for a ritual to end, the 3 s start over.
+  (a failed read counts as done), no level change is due, and the scene read holds the session (each building it raised
+  is at its new level: a tab still mounted has the last visit's scene until its own lands; a deleted session opens
+  nothing). It stays shut if a bubble, the drawer or the crest sheet is up; when it waits for a ritual to end, the 3 s start over.
   Reduced motion opens it at once.
 - **Day and night.** The band (dawn 7:00, day 9:00, dusk 18:00, night 20:00, local time, bounds in
   `src/village/light.ts`) turns at the next edge while the screen stays on, and on the return to the app; the day the

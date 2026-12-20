@@ -14,7 +14,7 @@ import { discsAt } from "@/src/engine/effects/motion";
 import { DOOR_GLOW, FIREFLY_DOT, isFirefly } from "@/src/engine/lighting/lights";
 import type { GroundTile } from "@/src/engine/scene/ground";
 import { maxLevel } from "@/src/engine/scene/square";
-import type { Scene } from "@/src/engine/scene/types";
+import type { DayBand, Scene } from "@/src/engine/scene/types";
 import { maxBases, sceneOf, villageInput } from "../scene-cmd";
 
 /** x, y the centre in map dp; id is `${building entity id}/door`, the actor id, or a building effect's disc id (G8L-19). */
@@ -46,16 +46,22 @@ export type NightLight = {
 const waves = new Map<string, WavePlan>();
 
 /** The wave `wave` of day `day` the app plans at `level`: wave 0 is its mount's, each next one chained as useWave plans a boundary (startMs waveTarget(prev.startMs), start prev.ends, last prev.wave). */
-export function appWave(level: number, light: "day" | "night", day = 1, wave = 0): WavePlan {
-  const key = `${level}/${light}/${day}/${wave}`;
+export function appWave(
+  level: number,
+  light: "day" | "night",
+  day = 1,
+  wave = 0,
+  band: DayBand = light === "night" ? "night" : "day",
+): WavePlan {
+  const key = `${level}/${light}/${day}/${wave}/${band}`;
   const held = waves.get(key);
   if (held) return held;
-  const prev = wave > 0 ? appWave(level, light, day, wave - 1) : null;
+  const prev = wave > 0 ? appWave(level, light, day, wave - 1, band) : null;
   const plan = planWave(
     waveInputFor({
       content,
-      input: villageInput(level, light, null, "standard", day),
-      scene: sceneOf({ n: level, light, quality: "standard", day, bases: maxBases(level) }),
+      input: villageInput(level, light, null, "standard", day, band),
+      scene: sceneOf({ n: level, light, quality: "standard", day, band, bases: maxBases(level) }),
       startMs: prev ? waveTarget(prev.startMs) : 0,
       waveSinceMount: wave,
       start: prev?.ends ?? {},

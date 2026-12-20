@@ -81,6 +81,7 @@ import { runRoads } from "./roads-cmd";
 import { scaffold, scaffoldVillager, stubErrors } from "./scaffold";
 import {
   bad,
+  bandOf,
   type FixtureState,
   flagError,
   flagsOf,
@@ -567,6 +568,9 @@ function claimedBases(
   return maxBases(n);
 }
 
+/** `--band`, checked by bandError before: the app's band for the scene and the plan, absent the light's own. */
+const bandFlag = (flag: Flag) => bandOf(flag("--band")) ?? undefined;
+
 /** The scene to draw and its ground: the building alone with no ground, or the level's map; cut to the `--crop` entity (or the building) when there is one. */
 function pngScene(
   flag: Flag,
@@ -589,6 +593,7 @@ function pngScene(
       light,
       quality: "standard",
       day,
+      band: bandFlag(flag),
       state,
       ranks: over.ranks,
       growth: readyGrowth(Number(flag("--ready") ?? 0), { ...ranksAt(n, state), ...over.ranks }),
@@ -677,7 +682,13 @@ function readyGrowth(n: number, ranks: Readonly<Record<string, number>>): SceneI
 /** The map's plan for --day and --wave (none for a building alone) and the clock drawn: its start plus --t. */
 function waveOf(flag: Flag, map: boolean, level: number, light: "day" | "night") {
   if (!map) return { input: {}, t: Number(flag("--t") ?? 0) };
-  const plan = appWave(level, light, Number(flag("--day") ?? 1), Number(flag("--wave") ?? 0));
+  const plan = appWave(
+    level,
+    light,
+    Number(flag("--day") ?? 1),
+    Number(flag("--wave") ?? 0),
+    bandFlag(flag),
+  );
   return { input: { level, plan }, t: plan.startMs + Number(flag("--t") ?? 0) };
 }
 

@@ -2648,6 +2648,7 @@
     "webdavAddresses": "Usual addresses:\nkDrive: https://<your kDrive id>.connect.kdrive.infomaniak.com\nKoofr: https://app.koofr.net/dav/Koofr\nRound Sync, on this phone: http://127.0.0.1:8080"
   },
   "p2p": {
+    "door": "My other device",
     "doorNote": "Sync with your other phone or tablet, on the same Wi-Fi. One device at a time: linking a new one replaces the old link.",
     "title": "My other device",
     "replaceServer": "This replaces sync with {{server}}. Your history stays on this device. From now on, sync happens when Bati is open on both devices.",
@@ -3150,7 +3151,6 @@
     "summit": "The summit of this path",
     "trunk": "The shared trunk",
     "open": "See the exercise",
-    "door": "Paths",
     "load_error": "Could not read your paths."
   },
   "paths": {

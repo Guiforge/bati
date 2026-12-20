@@ -2756,6 +2756,7 @@
     "webdavAddresses": "Direcciones habituales:\nkDrive: https://<tu id de kDrive>.connect.kdrive.infomaniak.com\nKoofr: https://app.koofr.net/dav/Koofr\nRound Sync, en este teléfono: http://127.0.0.1:8080"
   },
   "p2p": {
+    "door": "Mi otro dispositivo",
     "doorNote": "Sincroniza con tu otro móvil o tableta, en la misma red Wi-Fi. Solo un dispositivo a la vez: vincular uno nuevo sustituye el vínculo anterior.",
     "title": "Mi otro dispositivo",
     "replaceServer": "Esto sustituye la sincronización con {{server}}. Tu historial se queda en este dispositivo. A partir de ahora, se sincroniza cuando Bati está abierto en los dos dispositivos.",
@@ -3270,7 +3271,6 @@
     "summit": "La cima de esta senda",
     "trunk": "El tronco común",
     "open": "Ver el ejercicio",
-    "door": "Sendas",
     "load_error": "No se pudieron leer tus sendas."
   },
   "paths": {

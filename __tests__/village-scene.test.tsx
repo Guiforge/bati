@@ -1706,14 +1706,15 @@ describe.each([
     });
 
     describe("the strip names the next building to rise", () => {
-      it.failing("one line, the building and when, never a count of reps", async () => {
+      it("one line, the building and when, never a count of reps", async () => {
         mockIntegration = true;
         mockScene([campfire, forge, farm]);
         mockFeeds({ muscle: { chest: [20, 20] } });
         const scene = await renderScene(true);
         const line = await scene.findByTestId("village-bandeau-next");
-        expect(within(line).getByText("The Forge, rank 2 in about 2 chest sessions.")).toBeTruthy();
-        expect(line.props.numberOfLines ?? 1).toBe(1);
+        // the testID is on the line itself, so `within(line)` would look beneath it
+        expect(line.props.children).toBe("The Forge, rank 2 in about 2 chest sessions.");
+        expect(line.props.numberOfLines).toBe(1);
       });
 
       it("says nothing where there is nothing honest to say (guard)", async () => {

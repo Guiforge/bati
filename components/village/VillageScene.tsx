@@ -57,6 +57,7 @@ import { FigeContext } from "@/components/village/engine/runtime/freeze";
 import { ClaimedBasesContext } from "@/components/village/engine/runtime/useScene";
 import { ReducedMotionContext } from "@/components/village/engine/runtime/villageRuntime";
 import type { VillageMap } from "@/components/village/engine/VillageMap";
+import { quietMilestoneLine } from "@/components/village/milestoneLine";
 import { amorce } from "@/components/village/rankRise";
 import { groupFamilies } from "@/components/village/rows";
 import { BEST_MAX, rememberShownBest, shownBest, trainingOf } from "@/components/village/training";
@@ -1305,7 +1306,11 @@ export function VillageScene({ iso = INTEGRATION }: { iso?: boolean } = {}) {
               flexDirection: "column-reverse",
             }}
           >
-            <VillageBandeau tier={scene.tier} onPress={openDrawer} />
+            <VillageBandeau
+              tier={scene.tier}
+              line={next ? quietMilestoneLine(next, feeds, t, language, true) : null}
+              onPress={openDrawer}
+            />
           </View>
           <View
             ref={mapBox}

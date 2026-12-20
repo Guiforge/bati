@@ -1035,6 +1035,19 @@ describe.each([
       expect(request()?.ids).toEqual(["farm"]);
     });
 
+    it("a claim forgets its codes from the key even when this visit never read them (idempotent)", async () => {
+      mockScene([campfire, forgeUp]);
+      jest.spyOn(village, "getClaimedStages").mockResolvedValue({ forge: 2 });
+      jest.spyOn(village, "getNewBuilt").mockRejectedValue(new Error("key unreadable"));
+      jest.spyOn(village, "claimStage").mockResolvedValue({ forge: 4 });
+      const forget = jest.spyOn(village, "forgetNewBuilt");
+      const scene = await renderIsoDrawer();
+      await fireEvent.press(await scene.findByLabelText("Forge ready to evolve, rank 4"));
+      await fireEvent.press(await scene.findByTestId("village-claim"));
+      await act(async () => last()?.growth?.onClaim(growthOf("forge")));
+      expect(forget.mock.calls).toEqual([[["forge"]]]);
+    });
+
     it("a single ready building has no upgrade-all button", async () => {
       mockScene([campfire, forgeUp]);
       jest.spyOn(village, "getClaimedStages").mockResolvedValue({ forge: 2 });

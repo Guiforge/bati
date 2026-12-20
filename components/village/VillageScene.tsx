@@ -713,8 +713,9 @@ export function VillageScene({ iso = INTEGRATION }: { iso?: boolean } = {}) {
   const onGrown = (items: readonly GrowthItem[]) => {
     setInFlight(false);
     setRequest(undefined);
-    // An arrival is shown once its growth is over, however it ended: only then is its code forgotten.
-    forgetArrivals(items.map((i) => i.id).filter((id) => newBuilt.includes(id)));
+    // An arrival is shown once its growth is over, however it ended: only then is its code forgotten. Any claim
+    // forgets its codes from the key, read or not by this visit (idempotent): a building shown never replays.
+    forgetArrivals(items.map((i) => i.id));
     if (!scene || items.length === 0) return;
     const rows = items.map(({ id }) => ({ code: id, level: levels[id] ?? 0 }));
     setPending(Object.fromEntries(rows.map((r) => [r.code, r.level])));

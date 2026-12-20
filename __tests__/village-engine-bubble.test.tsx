@@ -569,6 +569,38 @@ describe.each([
         },
       );
 
+      test("the timer re-arms after it fires: two edges passed, the band turns twice", async () => {
+        const [first = 0, second = 0] = edges;
+        fake(new Date(at(first).getTime() - 30_000));
+        await renderVillage();
+        const seen = [last()?.input.band];
+        await act(() => jest.advanceTimersByTime(31_000));
+        seen.push(last()?.input.band);
+        await act(() => jest.advanceTimersByTime((second - first) * 3_600_000));
+        seen.push(last()?.input.band);
+        expect(seen).toEqual([band(at(first - 1)), band(at(first)), band(at(second))]);
+        expect(seen[1]).not.toBe(seen[0]);
+        expect(seen[2]).not.toBe(seen[1]);
+      });
+
+      test("coming back to the app re-arms the timer: the next edge still turns the light", async () => {
+        const edge = edges.find((hr) => hr > 12) ?? 0;
+        fake(at(12));
+        await renderVillage();
+        await act(() => {
+          for (const l of listeners) l("background");
+        });
+        // the phone slept: the wall clock moved on, the timer armed at noon did not
+        jest.setSystemTime(new Date(at(edge).getTime() - 600_000));
+        await act(() => {
+          for (const l of listeners) l("active");
+        });
+        expect(last()?.input.band).toBe(band(at(edge - 1)));
+        await act(() => jest.advanceTimersByTime(601_000));
+        expect(last()?.input.band).toBe(band(at(edge)));
+        expect(band(at(edge))).not.toBe(band(at(edge - 1)));
+      });
+
       test("coming back to the app re-reads the band, with no timer firing", async () => {
         fake(at(12));
         const far = hours.find((hr) => band(at(hr)) !== band(at(12))) ?? 12;

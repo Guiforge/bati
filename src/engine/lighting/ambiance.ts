@@ -35,7 +35,7 @@ export function ambiance(
   ambiances: Ambiances,
   light: AmbianceId,
   biome: BiomeId,
-  band: DayBand = "day",
+  band: DayBand,
 ): AmbianceView {
   // Until the schema has a block per light, only day and night have tokens.
   if (

@@ -287,6 +287,7 @@ function declared(m: Measured): Declared {
     content.mapAt(m.input.village.villageLevel).ambiances,
     m.input.light,
     m.input.biome,
+    m.input.band,
   ).wash;
   if (wash) {
     mapRow(AMBIANCE_VIEW_COSTS.wash);

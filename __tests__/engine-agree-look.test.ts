@@ -12,7 +12,7 @@ import { sceneOf } from "@/tools/engine/scene-cmd";
 const SIZE = 200;
 const BASE: Rgb = [128, 128, 128];
 type Rgb = [number, number, number];
-const view = ambiance(content.mapAt(6).ambiances, "day", "default");
+const view = ambiance(content.mapAt(6).ambiances, "day", "default", "day");
 
 const rgba = (name: string): { c: Rgb; a: number } => {
   const raw = (rawColors as Record<string, string>)[name];
@@ -106,7 +106,7 @@ describe("png's look: wash and vignette over the ground, as the app's ambiance l
 
   // G8L-06: the night has its own look, a near-black vignette and no wash, as the app's Ambiance draws it
   test("night draws its own vignette and no wash; a stray rays entity draws nothing", () => {
-    const night = ambiance(content.mapAt(6).ambiances, "night", "default");
+    const night = ambiance(content.mapAt(6).ambiances, "night", "default", "night");
     expect(night.wash).toBeNull();
     const at0 = (x: number, y: number) =>
       at(

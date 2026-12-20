@@ -152,7 +152,12 @@ export function pngFrames(input: PngInput, ts: readonly number[], options: Optio
         // shortcut: PngInput has no level or biome, so the day tokens are the first level's in the default biome (the same at every level today); upgrade when a biome or level changes them
         ambiance:
           input.ambiance === undefined
-            ? ambiance(content.mapAt(1).ambiances, input.light, "default", input.band)
+            ? ambiance(
+                content.mapAt(1).ambiances,
+                input.light,
+                "default",
+                input.band ?? (input.light === "night" ? "night" : "day"),
+              )
             : input.ambiance,
         roads:
           input.roads ??

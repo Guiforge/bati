@@ -27,7 +27,7 @@ describe("ambiance at dawn and dusk", () => {
       colour: "isoJourLavis",
       opacity: 0.04,
     });
-    expect(ambiance(amb, "day", "default").wash?.colour).toBe("isoJourLavis");
+    expect(ambiance(amb, "day", "default", "day").wash?.colour).toBe("isoJourLavis");
     expect(ambiance(amb, "night", "default", "night").wash).toBeNull();
   });
 

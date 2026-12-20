@@ -6,7 +6,7 @@ import type { Scene, SceneInput } from "@/src/engine/scene/types";
 import * as content from "../content";
 import { installedBridge, onBridgeAdvance } from "../dev/bridge";
 import { mark, markOpening } from "../dev/perfMarks";
-import type { ClockModes } from "./useClock";
+import { atClock, type ClockModes } from "./useClock";
 import { villageRuntime } from "./villageRuntime";
 
 type Waves = { first: SharedValue<number>; end: SharedValue<number> };
@@ -99,15 +99,14 @@ export function useHeldInput(a: {
     if (cur < 0 || installedBridge() || now >= end.get()) return;
     const due = Math.min(waveTarget(cur), end.get());
     // The boundary sets the new start itself: one commit, never a tick that then reads the start.
-    const id = setTimeout(() => {
+    return atClock(t, end, due, () => {
       reached.current = due;
       const next = waveStartAt(first.get(), end.get(), due);
       setAt(next);
       setIdle(due >= end.get());
       // A boundary on a rest pose swaps a held input (the render below does): plan from it, so the swap is no second commit.
       boundaryRef.current?.(next, swapsAt(next) && !same(held, pending));
-    }, due - now);
-    return () => clearTimeout(id);
+    });
   });
   // Nothing walks before the first plan (a restored mount keeps its stored input until the next boundary), and nothing is swapped under anyone while the clock is stopped.
   const stopped =

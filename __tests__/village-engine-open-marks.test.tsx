@@ -74,7 +74,7 @@ describe("the open marks", () => {
   test("a second wave plans again and writes no second plan mark", async () => {
     const bridge = installBridge();
     // Life on: a stopped clock never reaches a second boundary.
-    const life = { focused: true, reducedMotion: false, fige: false, e2e: false };
+    const life = { focused: true, reducedMotion: false, fige: false, e2e: false, paused: false };
     await render(<VillageMap input={input()} life={life} />);
     await settleAndPlan(bridge);
     expect(bridge.state().wave?.startMs).toBe(0);

@@ -356,6 +356,21 @@ export const rawColors = {
   resourceGold: "#E2B54A", // patinated gold: progression, XP, rewards
   resourceFire: BRAISE_LIGHT,
 
+  // --- The path trees (components/paths/PathMap.tsx) ---
+  // The trail drawn over a painting that has none: an ink edge, a body and a dashed grain, per
+  // place. Set by eye on the paintings (stone, grey tower wall, sand, cave rock).
+  pathTrailInk: "#17151A",
+  pathStone: "#8E7E66",
+  pathStoneGrain: "#4B4239",
+  pathGrey: "#8B8794",
+  pathGreyGrain: "#45424E",
+  pathSand: "#A08F74",
+  pathSandGrain: "#54483A",
+  pathMauve: "#8A7F86",
+  pathMauveGrain: "#3F3A48",
+  /** The warm core of the light on a trail the hero is walking. */
+  pathLight: "#FFF1CF",
+
   // --- The animals of the crest ---
   // Fills for a shape, never for text; the animal is drawn over them in `bgDark` ink. Contrast of
   // that ink on the fill, then of the fill against bgDark / surface / surface2. The bear is ocre

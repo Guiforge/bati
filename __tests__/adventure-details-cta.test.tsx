@@ -230,6 +230,7 @@ describe("a chapter of a series", () => {
     const { findByText, getByTestId } = await open();
 
     expect(await findByText("This chapter comes after The First Part.")).toBeTruthy();
+    expect(getByTestId("adventure-chapter-strong")).toBeTruthy();
     await fireEvent.press(getByTestId("adventure-previous-chapter"));
     expect(mockPush).toHaveBeenCalledWith("/adventures/5");
 
@@ -244,6 +245,7 @@ describe("a chapter of a series", () => {
 
     expect(await findByText("Open: your journal says you are at this level already.")).toBeTruthy();
     expect(queryByTestId("adventure-previous-chapter")).toBeNull();
+    expect(queryByTestId("adventure-chapter-strong")).toBeNull();
     expect(await findByText("Start Adventure")).toBeTruthy();
   });
 

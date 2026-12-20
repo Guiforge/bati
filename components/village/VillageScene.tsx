@@ -61,6 +61,7 @@ import { amorce } from "@/components/village/rankRise";
 import { groupFamilies } from "@/components/village/rows";
 import { BEST_MAX, rememberShownBest, shownBest, trainingOf } from "@/components/village/training";
 import { useChangeRitual } from "@/components/village/useChangeRitual";
+import { useDayTurn } from "@/components/village/useDayTurn";
 import { VillageDetailSheet, type VillageSelection } from "@/components/village/VillageDetailSheet";
 import { VillageBandeau, VillageDrawer } from "@/components/village/VillageDrawer";
 import { VillageEmbers } from "@/components/village/VillageEmbers";
@@ -299,9 +300,6 @@ export function VillageScene({ iso = INTEGRATION }: { iso?: boolean } = {}) {
   const risen = new Set(growth.map((g) => g.code));
 
   const [scene, setScene] = useState<VillageSceneData | null>(null);
-  // The day the village opened with: its inhabitants and gags are drawn from it and do not re-roll at midnight while
-  // the screen stays on (the guardian's own pin is useWave's `opened`).
-  const [openedDay] = useState(() => jourDe(Date.now(), new Date().getTimezoneOffset()));
   const [feeds, setFeeds] = useState<RecentFeeds | null>(null);
   // Read with the scene, in the same focus: one answer for the whole header, so the glow is never
   // drawn for a hero whose crest has simply not arrived yet.
@@ -385,10 +383,16 @@ export function VillageScene({ iso = INTEGRATION }: { iso?: boolean } = {}) {
     useState<Awaited<ReturnType<typeof getFirstSession>>>(null);
   const focused = useIsFocused();
   const plus = usePlus();
+  // The day the village was opened with, re-read at each band edge and on the return to the app: its inhabitants and
+  // gags are drawn from it and do not re-roll at midnight while the screen stays on (the guardian's own pin is
+  // useWave's `opened`). The same clock re-renders the screen so the band below follows the hour.
+  const openedDay = useDayTurn(JOUR_SEUL && !plus);
   const fige = useContext(FigeContext);
   // The claim the map was asked to play, until it reports it through onClaim: one at a time.
   const [request, setRequest] = useState<ClaimRequest | undefined>(undefined);
   const [inFlight, setInFlight] = useState(false);
+  // The map has revealed (onReady, once per mount): the end-of-session panel opens on a map the hero sees.
+  const [mapReady, setMapReady] = useState(false);
   const forceDev = useAmbianceDev((s) => s.force);
   // The sheet (portal, overlay, frame) is dead weight behind the scene until the first tap,
   // and has to outlive the selection afterwards or it would vanish instead of sliding shut.
@@ -765,12 +769,22 @@ export function VillageScene({ iso = INTEGRATION }: { iso?: boolean } = {}) {
   // player's tap on Evolve remains the only thing that upgrades.
   useSessionPanel({
     // The write of this session's stages is done: only then is "ready" true (see the autoFor effect).
-    armed: iso && growth.length > 0 && !!scene && amorceePour === (grown ?? ""),
+    // ...and the scene read is the one that holds this session: a tab still mounted has the last visit's until its own lands.
+    // ...and the map is revealed, the ritual's read is done and no level change is due (its ritual comes first; the 3 s start over).
+    armed:
+      iso &&
+      growth.length > 0 &&
+      !!scene &&
+      growth.every((g) => (levels[g.code] ?? 0) >= g.newLevel) &&
+      amorceePour === (grown ?? "") &&
+      mapReady &&
+      ritual.read &&
+      !ritual.levelChange,
     sessionKey: grown,
     reducedMotion,
     ready: upgradable,
     risen,
-    free: focused && !bulle && !villager && !drawerOpen && !inFlight && !pending,
+    free: focused && !bulle && !villager && !drawerOpen && !crestView && !inFlight && !pending,
     open: (code) => onTap({ kind: "building", ownerId: entityId("building", code) }),
   });
 
@@ -1012,7 +1026,14 @@ export function VillageScene({ iso = INTEGRATION }: { iso?: boolean } = {}) {
             levelChange={ritual.levelChange}
             onLevelSeen={ritual.onLevelSeen}
             claimable={claimable}
-            life={{ focused, reducedMotion, fige, e2e: false }}
+            // paused: the drawer hides the map; a growth in flight and a level ritual due play on under it
+            life={{
+              focused,
+              reducedMotion,
+              fige,
+              e2e: false,
+              paused: drawerOpen && !inFlight && !ritual.levelChange,
+            }}
             growth={{
               request,
               onClaim: onGrown,
@@ -1029,6 +1050,7 @@ export function VillageScene({ iso = INTEGRATION }: { iso?: boolean } = {}) {
             // the two scrims of heroLayers: the status bar's, and the title block's at the foot
             band={{ top: insets.top + 48, bottom: heroHeight - titleTop + 24, walk: WALK_SCRIM }}
             onWalk={setWalk}
+            onReady={() => setMapReady(true)}
             waiting={
               preview === null ? null : (
                 <Image

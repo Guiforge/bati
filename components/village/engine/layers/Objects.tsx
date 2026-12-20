@@ -9,6 +9,7 @@ import { PlanActor } from "../kinds/Actor";
 import { segmentAt, sheetOf } from "../kinds/art";
 import { CrossFadeContext, RitualContext } from "../kinds/momentContext";
 import { CrossFade, RitualPiece } from "../kinds/Ritual";
+import { atClock } from "../runtime/useClock";
 import { useHeldEntities } from "../runtime/useHeldEntities";
 
 // shortcut: the plan's rank per segment, ties by screen y read at a trader's commit only (an animal or a y-only reorder waits for the next one); mergeRanks needs footprints the layer would have to project, ceiling is two walkers crossing boxes at the same rank.
@@ -110,8 +111,7 @@ export function Objects({
       return;
     }
     if (!running || t.get() >= end.get() || plan.startMs + step[0] > end.get()) return;
-    const id = setTimeout(draw, step[0] - now);
-    return () => clearTimeout(id);
+    return atClock(t, end, plan.startMs + step[0], draw);
   });
   const placed = placementAt(drawn, local);
   const done = new Set<string>();

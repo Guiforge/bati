@@ -291,11 +291,11 @@ export const SAIL_SQUASH = 0.62;
 /** ...and that plane is a wall of the iso grid, its level line climbing one in two on screen (G8L-19c: the judge's
  * "flat in the screen"): the turned disc is sheared down to the right by this skew, degrees, so it lies in the wall. */
 export const SAIL_SKEW_DEG = (Math.atan(0.5) * 180) / Math.PI;
-/** The sails' angle at clock `t`, in degrees, clockwise. */
+/** The sails' angle at clock `t`, in degrees: it falls from 90 to 0 each quarter (counter-clockwise on screen); 0 at every rest pose. */
 export function sailTurn(t: number): number {
   "worklet";
   const q = (t / SAIL_QUARTER_MS) % 1;
-  return 90 * (q < 0 ? q + 1 : q);
+  return 90 * ((1 - (q < 0 ? q + 1 : q)) % 1);
 }
 
 /** A stable 0 to 1 per effect id: its phase, so two buildings never breathe or puff in step. */

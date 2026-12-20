@@ -154,7 +154,7 @@ describe("the bridge clock", () => {
     jest.useFakeTimers({ doNotFake: ["nextTick", "queueMicrotask"] });
     villageRuntime.t = 0;
     const bridge = installBridge();
-    const life = { focused: true, reducedMotion: false, fige: false, e2e: false };
+    const life = { focused: true, reducedMotion: false, fige: false, e2e: false, paused: false };
     await render(<VillageMap input={villageInput(6, "day", null, "rich", 1)} life={life} />);
     await flush();
     await act(() => jest.advanceTimersByTime(10000));
@@ -449,7 +449,7 @@ describe("the atelier bridge, audit round 1", () => {
 });
 
 describe("the bridge wave", () => {
-  const life = { focused: true, reducedMotion: false, fige: false, e2e: false };
+  const life = { focused: true, reducedMotion: false, fige: false, e2e: false, paused: false };
   const base = villageInput(6, "day", null, "rich", 1);
   const step = (bridge: ReturnType<typeof installBridge>, ms: number) =>
     act(async () => {

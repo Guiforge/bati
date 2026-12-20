@@ -424,6 +424,14 @@ export default function ExerciseCatalogue() {
       {/* Above the status message on purpose: when a filter empties the list, the way out
           stays right under the sentence that says it is empty. */}
       {exercises.length > 0 ? <FilterRail groups={railGroups} onClearAll={clearFilters} /> : null}
+      {/* The ladders read better drawn: a chip at the end of the rail stayed off screen. */}
+      {filters.ladderOnly ? (
+        <YStack px="5" pb="2">
+          <AppButton variant="outline" onPress={() => router.push("/paths" as never)}>
+            {t("pathTrees.title")}
+          </AppButton>
+        </YStack>
+      ) : null}
 
       <StatusMessage
         state={state}

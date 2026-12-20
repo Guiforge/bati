@@ -364,7 +364,13 @@ export function LivePage() {
                   key={key}
                   input={input}
                   shown={LAYERS.filter((l) => !hidden.includes(l))}
-                  life={{ focused: true, reducedMotion: reduced, fige: false, e2e: false }}
+                  life={{
+                    focused: true,
+                    reducedMotion: reduced,
+                    fige: false,
+                    e2e: false,
+                    paused: false,
+                  }}
                   band={BAND}
                   moment
                   ritual

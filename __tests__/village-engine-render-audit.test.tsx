@@ -118,7 +118,11 @@ async function measure(
       <GestureHandlerRootView>
         <VillageMap
           input={i}
-          life={live ? { focused: true, reducedMotion: false, fige: false, e2e: false } : undefined}
+          life={
+            live
+              ? { focused: true, reducedMotion: false, fige: false, e2e: false, paused: false }
+              : undefined
+          }
         />
       </GestureHandlerRootView>,
     );

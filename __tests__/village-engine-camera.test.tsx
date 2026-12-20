@@ -150,6 +150,18 @@ describe("useCamera gestures", () => {
     expect(result.current.camera.get()).toEqual(moved);
   });
 
+  // PR1 R6
+  test("a double tap while the village is growing does not freeze the shot in flight", async () => {
+    const { result } = await hook(portrait, true);
+    const pose: Rect = { x: 900, y: 400, w: 80, h: 60 };
+    const c0 = result.current.camera.get();
+    await act(() => result.current.focus(pose, undefined, 800));
+    await advance(200);
+    await act(() => result.current.doubleTap());
+    await advance(2000);
+    expect(result.current.camera.get()).toEqual(focusOn(c0, pose, limitsFor(portrait)));
+  });
+
   test("focus on a pose is focusOn, with or without a zoom", async () => {
     const { result } = await hook();
     const pose: Rect = { x: 900, y: 400, w: 80, h: 60 };
@@ -258,7 +270,7 @@ const mount = (n = 6, life?: { reducedMotion: boolean }) =>
     <GestureHandlerRootView>
       <VillageMap
         input={input(n)}
-        life={life && { focused: false, fige: false, e2e: false, ...life }}
+        life={life && { focused: false, fige: false, e2e: false, paused: false, ...life }}
       />
     </GestureHandlerRootView>,
   );
@@ -680,6 +692,7 @@ describe("VillageMap opening with reduced motion toggled", () => {
       focused: false,
       fige: false,
       e2e: false,
+      paused: false,
       reducedMotion,
     });
     const el = (reduced: boolean) => (

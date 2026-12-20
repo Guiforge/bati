@@ -90,6 +90,47 @@ describe("db/quests — a slot serves the rung the hero stands on", () => {
    * fresh install was handed "12 reps of Wall Sit" on nine seeded slots, with a caption calling
    * it deliberate. The same seam as a hero swap, without the hero.
    */
+  // "Too easy?" (offersClimb): the rung offered is the next one up the written movement's path,
+  // never a jump to the top.
+  test("a stepped-down slot carries the rung just above it, on the way to the written one", async () => {
+    const slot = await pushUpSlot();
+
+    expect(slot?.exercise.enName).toBe("Wall Push-Up");
+    expect(slot?.climb?.exercise.prerequisiteExerciseId).toBe(idOf("Wall Push-Up"));
+    expect(slot?.climb?.exercise.enName).not.toBe("Push-ups");
+  });
+
+  test("every seeded stepped-down slot offers a rung one step up, in its own unit", async () => {
+    const quests = questsApi();
+    const templates = await quests.listQuestTemplates();
+    const loaded = await Promise.all(
+      templates.map((tpl) => quests.getQuestById(tpl.id, quests.Difficulty.Medium)),
+    );
+    const stepped = loaded
+      .flatMap((q) => q?.exercises ?? [])
+      .filter((qex) => qex.substitutedFor && !qex.substitutedFor.setAside);
+    expect(stepped.length).toBeGreaterThan(0);
+
+    const wrong = stepped
+      .filter(
+        (qex) =>
+          qex.climb?.exercise.prerequisiteExerciseId !== qex.exercise.id ||
+          (qex.climb.exercise.measure !== null &&
+            qex.climb.target.type !== qex.climb.exercise.measure),
+      )
+      .map((qex) => `${qex.exercise.enName} -> ${qex.climb?.exercise.enName}`);
+    expect(wrong).toEqual([]);
+  });
+
+  test("once the written movement is served, nothing is offered above it", async () => {
+    for (let i = 0; i < 3; i++) logOnTarget(idOf("Push-ups"), i);
+
+    const slot = await pushUpSlot();
+
+    expect(slot?.exercise.enName).toBe("Push-ups");
+    expect(slot?.climb).toBeUndefined();
+  });
+
   test("a served rung measured the other way runs in its own unit", async () => {
     const quest = await questsApi().getQuestById(questIdOf("Knight Push"), "medium");
     const slot = quest?.exercises.find((qex) => qex.substitutedFor?.enName === "Squat");

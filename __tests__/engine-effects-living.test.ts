@@ -191,6 +191,26 @@ describe("round 2: work, animals, sails", () => {
     expect(mill?.slot.some((p) => p.pivot)).toBe(true);
   });
 
+  // the sails turned clockwise on screen with a rising angle: they must turn the other way, with no jump
+  test("the windmill's sails turn the other way, still 0 at every multiple of 5 s and with no jump", () => {
+    const mod90 = (x: number) => ((x % 90) + 90) % 90;
+    // the signed step from a to b on a circle of 90 degrees, in (-45, 45]
+    const step = (a: number, b: number) => {
+      const d = mod90(b - a);
+      return d > 45 ? d - 90 : d;
+    };
+    for (const k of [0, 1, 2, 7, 1000]) expect(sailTurn(k * 5000)).toBe(0);
+    // a quarter of the way through a quarter turn: 22.5 before, a step back of 22.5 now
+    expect(mod90(sailTurn(625))).toBeCloseTo(67.5, 6);
+    // every step forward in time moves the angle backward, whatever the seam
+    for (const t of [0, 100, 2400, 2450, 4900, 7400, 12450]) {
+      expect(step(sailTurn(t), sailTurn(t + 50))).toBeCloseTo(-90 * (50 / 2500), 6);
+    }
+    // continuous over the seam of the modulo
+    expect(Math.abs(step(sailTurn(2499.9), sailTurn(2500.1)))).toBeLessThan(0.2);
+    expect(Math.abs(step(sailTurn(4999.9), sailTurn(5000.1)))).toBeLessThan(0.2);
+  });
+
   // G8L-19c: its sparks went (rule 2), two torches burn by its doors
   test("the mythic hall is not the quietest: smoke from its roof fire, torches by its doors, its great doors breathe", () => {
     const day = usesOf(at(buildingsOf(12, "day"), "heroes_hall"));

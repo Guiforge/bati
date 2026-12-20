@@ -4,7 +4,7 @@ import type { BuildingCode } from "@/db/schema";
 import { SESSION_PANEL_MS, sessionPanelTarget, takeSessionPanel } from "./bubble";
 
 type Props = {
-  /** The session's write is done and the map is calm: the timer may start. */
+  /** The session's write is done, the map revealed, no level ritual due: the timer may start (and starts over each time this turns true). */
   armed: boolean;
   sessionKey: string | undefined;
   reducedMotion: boolean;

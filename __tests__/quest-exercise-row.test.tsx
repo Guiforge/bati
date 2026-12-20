@@ -149,6 +149,22 @@ test("a rung substitution offers the written movement in one tap", async () => {
   expect(onPin).toHaveBeenCalledWith(1, 7);
 });
 
+test("a rung substitution says the rule, in its numbers, and a set-aside slot does not", async () => {
+  await renderRow({ substitutedFor: squat });
+  await fireEvent.press(screen.getByText("1. Wall Sit"));
+  expect(
+    screen.getByText(
+      "Hit your target in 3 of your last 5 sessions and you move on to the next rung.",
+    ),
+  ).toBeTruthy();
+});
+
+test("a set-aside slot states no rule", async () => {
+  await renderRow({ substitutedFor: { ...squat, setAside: true } });
+  await fireEvent.press(screen.getByText("1. Wall Sit"));
+  expect(screen.queryByText(/of your last 5 sessions/)).toBeNull();
+});
+
 test("a set-aside slot never offers the movement the hero asked not to be handed", async () => {
   await renderRow({ substitutedFor: { ...squat, setAside: true } });
 

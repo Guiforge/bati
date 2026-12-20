@@ -12,7 +12,6 @@ export type VillageEvent =
   | { type: "skip" }
   | { type: "unmounted" }
   | { type: "motionReduced" }
-  | { type: "sessionCompleted"; key: string }
   | { type: "tap"; point: Point }
   | { type: "levelUp" }
   | { type: "lightChanged"; light: "day" | "night" }

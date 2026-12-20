@@ -887,6 +887,13 @@ seconds of interaction buying minutes of training, never the reverse.
 
 ## 5. Open questions — decided once, reopened by new evidence
 
+### A tree of the paths (reversed 2026-12-20)
+
+Refused twice for the "wall of unlit movements". It shipped as one painted tree at a time (six
+places, never the thirteen paths together), with nothing locked and no score: ahead is a sketch.
+The refusal was about showing everything at once and gating; neither happens. See
+[paths.md](../gameplay/paths.md) § The trees.
+
 ### Gating a skill branch (reopened 2026-07-30)
 
 This was closed as "a skill-tree screen": the variation ladder is data

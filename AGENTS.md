@@ -77,6 +77,11 @@ const mockCreate = jest.fn(); jest.mock("@/db/x", () => ({ create: (...a: unknow
 <XStack><Text flex={1}>{label}</Text><AppButton>{cta}</AppButton></XStack>
 // GOOD: components/settings/SettingRow, or stack them.
 
+// BAD: Tamagui 3 reads a unitless lineHeight as a multiplier: 15 times the font size, a label 180 dp tall.
+<Text fontSize={12} lineHeight={15}>{name}</Text>
+// GOOD: the unit, as everywhere else in the app.
+<Text fontSize={12} lineHeight="15px">{name}</Text>
+
 // BAD: Expo Router decodes params twice; Android grants only the exact content:// URI it sent.
 router.push(`/quest-import?uri=${encodeURIComponent(uri)}`)
 // GOOD: hold the URI in a module, route a token (src/incomingFile.ts).

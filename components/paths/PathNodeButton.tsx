@@ -1,6 +1,6 @@
 import { Image } from "expo-image";
 import { useTranslation } from "react-i18next";
-import { Pressable, View } from "react-native";
+import { Pressable, useWindowDimensions, View } from "react-native";
 import { YStack } from "tamagui";
 import { Text } from "@/components/common/Text";
 import { Check } from "@/components/icons";
@@ -11,7 +11,15 @@ import { localizedName } from "@/src/i18n/localized";
 import type { AppLanguage } from "@/stores/settings";
 
 import { Pips } from "./Pips";
-import { NODE_SIZE, nodeLabel, pipsOf, RING } from "./pathGeometry";
+import {
+  breakable,
+  LABEL_WIDTH,
+  labelFont,
+  NODE_SIZE,
+  nodeLabel,
+  pipsOf,
+  RING,
+} from "./pathGeometry";
 
 type Props = {
   node: PathTreeNode;
@@ -29,8 +37,10 @@ type Props = {
 export function PathNodeButton({ node, x, y, width, lightened, language, onPress }: Props) {
   const { t } = useTranslation();
   const size = NODE_SIZE[node.state];
-  const w = Math.min(104, 2 * Math.min(x, width - x) - 4);
+  const w = Math.min(LABEL_WIDTH, 2 * Math.min(x, width - x) - 4);
+  const { fontScale } = useWindowDimensions();
   const name = localizedName(node.exercise, language);
+  const font = labelFont(name, w, fontScale);
   const pips = pipsOf(node, lightened);
   const picture = PATH_PICTURES[node.exercise.enName];
   const ahead = node.state === "ahead";
@@ -77,20 +87,20 @@ export function PathNodeButton({ node, x, y, width, lightened, language, onPress
             items="center"
             justify="center"
           >
-            <Check size={11} color="background" />
+            <Check size={11} color="bgDark" />
           </YStack>
         ) : null}
       </View>
       <YStack bg="bgOverlay" rounded="2" px={6} pt={2} pb={3} items="center" maxW={w}>
         <Text
-          fontSize={12}
-          lineHeight={15}
-          maxFontSizeMultiplier={1.3}
+          fontSize={font}
+          lineHeight={`${font * 1.25}px`}
+          allowFontScaling={false}
           fontWeight={ahead ? "400" : "700"}
           color={ahead ? "textSecondary" : "text"}
           text="center"
         >
-          {name}
+          {breakable(name)}
         </Text>
         {node.setAside ? (
           <Text fontSize={11} maxFontSizeMultiplier={1.3} color="textSecondary">

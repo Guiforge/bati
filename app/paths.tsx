@@ -68,10 +68,15 @@ export default function PathsScreen() {
     .sort((a, b) => (b.lastWorkedAt ?? 0) - (a.lastWorkedAt ?? 0))[0];
   const tree = trees.find((tr) => tr.root.id === picked) ?? byParam ?? lastWorked ?? trees[0];
 
+  const treeId = tree?.root.id;
+  const showTab = (x: number) =>
+    requestAnimationFrame(() =>
+      tabs.current?.scrollTo({ x: Math.max(0, x - 16), animated: false }),
+    );
   useEffect(() => {
-    const x = tree ? tabX.current.get(tree.root.id) : undefined;
-    if (x !== undefined) tabs.current?.scrollTo({ x: Math.max(0, x - 16), animated: false });
-  }, [tree]);
+    const x = treeId === undefined ? undefined : tabX.current.get(treeId);
+    if (x !== undefined) tabs.current?.scrollTo({ x: Math.max(0, x - 16), animated: true });
+  }, [treeId]);
 
   const width = Math.min(windowWidth, MAP_MAX_WIDTH);
   // Open on the step in progress, not at the summit: the hero came to see what is next.
@@ -123,7 +128,11 @@ export default function PathsScreen() {
                   key={tr.root.id}
                   accessibilityRole="tab"
                   accessibilityState={{ selected: on }}
-                  onLayout={(e) => tabX.current.set(tr.root.id, e.nativeEvent.layout.x)}
+                  onLayout={(e) => {
+                    tabX.current.set(tr.root.id, e.nativeEvent.layout.x);
+                    // On the first render the effect above runs before any tab has a position.
+                    if (on) showTab(e.nativeEvent.layout.x);
+                  }}
                   onPress={() => setPicked(tr.root.id)}
                 >
                   <YStack

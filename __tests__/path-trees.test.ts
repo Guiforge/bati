@@ -1,3 +1,4 @@
+import { breakable, labelFont } from "../components/paths/pathGeometry";
 import { PATH_PICTURES } from "../constants/pathAssets";
 import { PATH_PLACES, PATH_POINTS } from "../constants/pathMap";
 import { clientMock, createTestDb } from "./helpers/testDb";
@@ -87,5 +88,19 @@ describe("db/exercises — getPathTrees", () => {
     expect(names.filter((n) => !(n in PATH_POINTS))).toEqual([]);
     expect(names.filter((n) => !(n in PATH_PICTURES))).toEqual([]);
     expect(trees.filter((tr) => !(tr.root.enName in PATH_PLACES))).toEqual([]);
+  });
+});
+
+describe("labelFont", () => {
+  it("follows the font setting, capped, while the longest word fits", () => {
+    expect(labelFont("Dips", 112, 1)).toBe(12);
+    expect(labelFont("Dips", 112, 2)).toBeCloseTo(15.6);
+  });
+  it("shrinks for a word that would be cut in two, and counts a hyphen as a break", () => {
+    expect(labelFont("Hohlkörperhaltung", 112, 1.3)).toBeLessThan(10);
+    expect(labelFont("Schulterblatt-Klimmzug", 112, 1)).toBeGreaterThan(10);
+    expect(labelFont("Приседания с прыжком", 112, 1.3)).toBeLessThan(14);
+    expect(breakable("Essuie-glaces")).toBe("Essuie-\u200Bglaces");
+    expect(breakable("L-Sit")).toBe("L-Sit");
   });
 });

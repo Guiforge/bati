@@ -227,7 +227,7 @@ function PathCard({ chain }: { chain: Chain }) {
             fontSize={14}
             onPress={() => router.push(`/paths?tree=${tree}` as never)}
           >
-            {t("pathTrees.door")}
+            {t("pathTrees.title")}
           </AppButton>
         )}
       </YStack>

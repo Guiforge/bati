@@ -2648,7 +2648,6 @@
     "webdavAddresses": "Usual addresses:\nkDrive: https://<your kDrive id>.connect.kdrive.infomaniak.com\nKoofr: https://app.koofr.net/dav/Koofr\nRound Sync, on this phone: http://127.0.0.1:8080"
   },
   "p2p": {
-    "door": "My other device",
     "doorNote": "Sync with your other phone or tablet, on the same Wi-Fi. One device at a time: linking a new one replaces the old link.",
     "title": "My other device",
     "replaceServer": "This replaces sync with {{server}}. Your history stays on this device. From now on, sync happens when Bati is open on both devices.",
@@ -3140,6 +3139,8 @@
     "state_acquired": "acquired",
     "state_current": "in progress",
     "state_ahead": "ahead",
+    "left_one": "Hit your target in {{count}} more session to acquire it.",
+    "left_other": "Hit your target in {{count}} more sessions to acquire it.",
     "acquired_text": "Rung acquired.",
     "ahead_text": "Comes after {{name}}. Nothing stops you from trying it tonight.",
     "aside": "Set aside",

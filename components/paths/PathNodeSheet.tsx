@@ -25,13 +25,13 @@ type Props = {
   onClose: () => void;
 };
 
-/** What is left to do on this movement, in the words the exercise page already uses for the rule. */
+/** What is left to do on this movement. */
 function standing(node: PathTreeNode, parentName: string | null, lightened: boolean, t: TFunction) {
   if (node.setAside) return t("pathTrees.aside_text");
   if (node.state === "acquired") return t("pathTrees.acquired_text");
   if (node.state === "ahead") return t("pathTrees.ahead_text", { name: parentName ?? "" });
   if (lightened) return t("pathTrees.lightened_text");
-  return t("exercises.next_step_progress", { count: node.required - node.metTarget });
+  return t("pathTrees.left", { count: node.required - node.metTarget });
 }
 
 /** The path the movement sits on: named when only one passes through it, else the shared trunk. */
@@ -76,7 +76,7 @@ function SheetBody({
           <Text fontSize={12} fontWeight="700" color="textSecondary">
             {voieOf(node, language, t)}
           </Text>
-          <Text fontSize={14} lineHeight={19} color="text">
+          <Text fontSize={14} lineHeight="19px" color="text">
             {standing(node, parentName, lightened, t)}
           </Text>
           {pips !== null ? (

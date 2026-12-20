@@ -2650,7 +2650,6 @@
     "webdavAddresses": "Übliche Adressen:\nkDrive: https://<deine kDrive-ID>.connect.kdrive.infomaniak.com\nKoofr: https://app.koofr.net/dav/Koofr\nRound Sync, auf diesem Telefon: http://127.0.0.1:8080"
   },
   "p2p": {
-    "door": "Mein anderes Gerät",
     "doorNote": "Synchronisiere mit deinem anderen Handy oder Tablet, im selben WLAN. Immer nur ein Gerät: Ein neues zu verknüpfen ersetzt die alte Verknüpfung.",
     "title": "Mein anderes Gerät",
     "replaceServer": "Das ersetzt die Synchronisierung mit {{server}}. Dein Verlauf bleibt auf diesem Gerät. Ab jetzt wird synchronisiert, wenn Bati auf beiden Geräten geöffnet ist.",
@@ -3142,6 +3141,8 @@
     "state_acquired": "erreicht",
     "state_current": "aktuell",
     "state_ahead": "kommt noch",
+    "left_one": "Noch {{count}} Einheit im Ziel, dann ist die Stufe erreicht.",
+    "left_other": "Noch {{count}} Einheiten im Ziel, dann ist die Stufe erreicht.",
     "acquired_text": "Stufe erreicht.",
     "ahead_text": "Kommt nach {{name}}. Nichts hält dich davon ab, sie heute Abend zu probieren.",
     "aside": "Beiseitegelegt",

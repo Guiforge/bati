@@ -88,7 +88,7 @@ describe("Paths screen", () => {
     expect(screen.getByLabelText("Inverted Row, ahead")).toBeTruthy();
     expect(
       screen.queryByLabelText(
-        "Knee Push-Up, in progress, Hit your target in 1 more session to earn it.",
+        "Knee Push-Up, in progress, Hit your target in 1 more session to acquire it.",
       ),
     ).toBeNull();
   });
@@ -99,7 +99,7 @@ describe("Paths screen", () => {
     await fireEvent.press(screen.getByRole("tab", { name: "Push" }));
     expect(
       await screen.findByLabelText(
-        "Knee Push-Up, in progress, Hit your target in 1 more session to earn it.",
+        "Knee Push-Up, in progress, Hit your target in 1 more session to acquire it.",
       ),
     ).toBeTruthy();
     expect(screen.getByLabelText("Wall Push-Up, acquired")).toBeTruthy();

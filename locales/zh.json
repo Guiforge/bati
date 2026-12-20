@@ -2514,7 +2514,6 @@
     "webdavAddresses": "常用地址：\nkDrive: https://<your kDrive id>.connect.kdrive.infomaniak.com\nKoofr: https://app.koofr.net/dav/Koofr\nRound Sync，在本机：http://127.0.0.1:8080"
   },
   "p2p": {
-    "door": "我的另一台设备",
     "doorNote": "与你的另一部手机或平板同步，需在同一个 Wi-Fi 下。一次只能连接一台设备：连接新设备会替换原来的连接。",
     "title": "我的另一台设备",
     "replaceServer": "这会取代与 {{server}} 的同步。你的历史记录会留在这台设备上。今后，只有两台设备都打开 Bati 时才会同步。",
@@ -2921,6 +2920,7 @@
     "state_acquired": "已掌握",
     "state_current": "进行中",
     "state_ahead": "接下来",
+    "left_other": "再有 {{count}} 次训练达标即可掌握。",
     "acquired_text": "这一级已掌握。",
     "ahead_text": "排在{{name}}之后。今晚想试试也完全可以。",
     "aside": "已搁置",

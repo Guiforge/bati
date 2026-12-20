@@ -156,7 +156,7 @@ describe("the path on the exercise screen", () => {
     await mountSummit(1, [false, false, false]);
 
     await act(async () => {
-      await fireEvent.press(screen.getByText("Paths"));
+      await fireEvent.press(screen.getByText("Your paths"));
     });
 
     expect(mockPush).toHaveBeenCalledWith("/paths?tree=core");

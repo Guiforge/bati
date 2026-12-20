@@ -919,7 +919,7 @@ export function StatsView({ stats }: { stats: JournalStats }) {
           })}
         </NButton>
         <NButton testID="journal-chip-paths" onPress={() => router.push("/paths" as never)}>
-          {t("pathTrees.door")}
+          {t("pathTrees.title")}
         </NButton>
         {stats.bosses > 0 ? (
           <NButton

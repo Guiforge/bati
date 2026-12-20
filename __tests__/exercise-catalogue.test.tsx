@@ -180,10 +180,10 @@ describe("exercise catalogue", () => {
   it("offers the trees only where the ladder filter is on", async () => {
     await renderScreen();
     await waitFor(() => expect(screen.getByText("Push-up")).toBeTruthy());
-    expect(screen.queryByText("Paths")).toBeNull();
+    expect(screen.queryByText("Your paths")).toBeNull();
 
     await act(async () => fireEvent.press(screen.getByText("Ladder")));
-    await act(async () => fireEvent.press(screen.getByText("Paths")));
+    await act(async () => fireEvent.press(screen.getByText("Your paths")));
 
     expect(mockPush).toHaveBeenCalledWith("/paths");
   });

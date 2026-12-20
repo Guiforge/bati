@@ -288,6 +288,17 @@ What the iso map does with time, a tap and the end of a session. Each line is ch
 - **VI-29: nothing evolves without a tap.** A building rises on the hero's Evolve tap only. What a visit writes by
   itself keeps the claimed stages true to what is on screen and never raises one; the same goes for what a saved
   session writes (below), and for the level ritual, which has no door to a claim.
+- **Exception to VI-29: a first construction (0 to 1) is celebrated on arrival, without a tap.** There is no
+  Evolve to wait for, nothing was on screen to hold back. `saveSession` keeps the codes that went from 0 to 1 in
+  `villageNewBuilt` (`docs/architecture/data-safety.md`); a building built and not claimed is never a signal. On
+  opening: scaffold and dust for each code with a plot at the drawn level, two at most, the others announced; a
+  level celebration due shows the building itself, with no second one. Reduced motion or a screen reader: an
+  announcement, no animation. (Status: the data side and `planArrivals` are in; the map's playing of it is not.)
+- **The last session's trade.** `SceneInput.practice` is `practiceOf` of the last session that counts; the trader
+  whose practice matches walks first (`favouredTrade`). None, or a practice no trade has: the plain order.
+- **The strip** at the foot of the iso map says the next building to rise, once, in the existing milestone line
+  (`pickNextToRise`, `quietMilestoneLine`): when, in sessions or outings, never a count of reps; silent where there
+  is nothing honest to say.
 - **The lost rise.** The map draws a building at the level it was claimed, never above it. When a session is saved
   for the first time (`saveSession`, first pass only), every building that was already built and that the claimed key
   does not know is claimed at its level **before** the session, so the rise the session earns is left to play instead

@@ -379,7 +379,7 @@ describe("getLastCrestSession, the practice the village's trade favours", () => 
     expect(await crest().getLastCrestSession()).toBeNull();
   });
 
-  test.failing("the latest session that counts, with its styles", async () => {
+  test("the latest session that counts, with its styles", async () => {
     strength(5);
     add(atDay(2), { sets: [{ style: "yoga" }, { style: "yoga", variant: 1 }] });
     expect(await crest().getLastCrestSession()).toMatchObject({
@@ -389,13 +389,13 @@ describe("getLastCrestSession, the practice the village's trade favours", () => 
     });
   });
 
-  test.failing("a short outing is no session: the one before it is read", async () => {
+  test("a short outing is no session: the one before it is read", async () => {
     strength(5);
     add(atDay(1), { outing: "run", moving: 9 * 60 });
     expect(await crest().getLastCrestSession()).toMatchObject({ strength: 1, outing: null });
   });
 
-  test.failing("an outing carries its locomotion", async () => {
+  test("an outing carries its locomotion", async () => {
     strength(5);
     add(atDay(1), { outing: "ride", moving: 900 });
     expect(await crest().getLastCrestSession()).toMatchObject({ outing: "ride" });

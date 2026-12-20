@@ -154,7 +154,7 @@ describe("the last session's trade", () => {
     return planCalls(spy)[0]?.favoured;
   };
 
-  test.failing("a practice with a trade favours it", async () => {
+  test("a practice with a trade favours it", async () => {
     expect(await favouredOf("strength")).toBe("trader:smith");
   });
 

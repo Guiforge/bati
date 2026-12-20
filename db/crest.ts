@@ -1,5 +1,5 @@
 import { differenceInYears } from "date-fns";
-import { eq, sql } from "drizzle-orm";
+import { desc, eq, sql } from "drizzle-orm";
 import { getLocales } from "expo-localization";
 import { DEFAULT_WEEKLY_QUOTA } from "@/constants/weeklyTargets";
 import { db, schema } from "./client";
@@ -31,13 +31,9 @@ export type Crest = CrestAnimals & {
 export const doneIn = (style: ExerciseStyle) =>
   sql<number>`COUNT(DISTINCT CASE WHEN ${exercises.style} = ${style} THEN ${completedExercises.exerciseId} END)`;
 
-/**
- * The animal, the second one, the stages and the boar's quarters, from the journal alone: one
- * query over the sessions `countsAsSession()` accepts (a short outing is not one), the rule itself
- * in `db/crestRules.ts`. Null before the 8th session that has a practice.
- */
-export async function getCrest(now: Date = new Date()): Promise<Crest | null> {
-  const rows = await db
+/** The sessions that count, one row each, with the movements done per style; the caller orders. */
+const sessionRows = () =>
+  db
     .select({
       uuid: completedQuest.uuid,
       performedAt: completedQuest.performedAt,
@@ -52,8 +48,15 @@ export async function getCrest(now: Date = new Date()): Promise<Crest | null> {
     .leftJoin(completedExercises, eq(completedExercises.sessionId, completedQuest.id))
     .leftJoin(exercises, eq(exercises.id, completedExercises.exerciseId))
     .where(countsAsSession())
-    .groupBy(completedQuest.id)
-    .orderBy(completedQuest.performedAt, completedQuest.uuid);
+    .groupBy(completedQuest.id);
+
+/**
+ * The animal, the second one, the stages and the boar's quarters, from the journal alone: one
+ * query over the sessions `countsAsSession()` accepts (a short outing is not one), the rule itself
+ * in `db/crestRules.ts`. Null before the 8th session that has a practice.
+ */
+export async function getCrest(now: Date = new Date()): Promise<Crest | null> {
+  const rows = await sessionRows().orderBy(completedQuest.performedAt, completedQuest.uuid);
 
   const sessions: CrestSession[] = rows.map((r) => ({ ...r, uuid: r.uuid ?? "" }));
   const animals = crestAnimals(sessions, await preferences.getCrestAnimal());
@@ -95,7 +98,10 @@ export async function portraitOf(
   );
 }
 
-/** Stub: filled in by the fix commit. */
-export function getLastCrestSession(): Promise<CrestSession | null> {
-  return Promise.resolve(null);
+/** The latest session that counts, for the practice the village's trade favours; null before any. */
+export async function getLastCrestSession(): Promise<CrestSession | null> {
+  const [row] = await sessionRows()
+    .orderBy(desc(completedQuest.performedAt), desc(completedQuest.uuid))
+    .limit(1);
+  return row ? { ...row, uuid: row.uuid ?? "" } : null;
 }

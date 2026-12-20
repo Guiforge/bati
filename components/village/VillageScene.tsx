@@ -90,7 +90,8 @@ import { VILLAGE_ANCHORS } from "@/constants/villageAnchors";
 import { VILLAGE_FLAVOUR } from "@/constants/villageFlavour";
 import { previewAt } from "@/content/village/generated/preview";
 import { getFirstSession } from "@/db/completed";
-import { type Crest as CrestData, getCrest } from "@/db/crest";
+import { type Crest as CrestData, getCrest, getLastCrestSession } from "@/db/crest";
+import { practiceOf } from "@/db/crestRules";
 import { dayKey } from "@/db/dates";
 import { MUSCLE_LABELS } from "@/db/labels";
 import type { RecentFeeds } from "@/db/milestone";
@@ -382,6 +383,8 @@ export function VillageScene({ iso = INTEGRATION }: { iso?: boolean } = {}) {
   // The session key whose automatic write is done (the end-of-session panel waits for it).
   const [amorceePour, setAmorceePour] = useState<string | undefined>(undefined);
   // The journal's first session seeds the map's layout; read with the scene.
+  // The practice of the last session, for the trade that walks first; null unread or none.
+  const [practice, setPractice] = useState<string | null>(null);
   const [firstSession, setFirstSession] =
     useState<Awaited<ReturnType<typeof getFirstSession>>>(null);
   const focused = useIsFocused();
@@ -458,6 +461,12 @@ export function VillageScene({ iso = INTEGRATION }: { iso?: boolean } = {}) {
           return null;
         })
       : Promise.resolve(null);
+    // Like the crest, it never fails the screen: unread, the trades keep their plain order.
+    getLastCrestSession()
+      .then((last) => {
+        if (mine === loadId.current) setPractice(last && practiceOf(last));
+      })
+      .catch((error) => reportError("village.lastPractice", error));
     const readFeeds = getRecentFeeds().catch((error) => {
       reportError("village.feeds", error);
       return null;
@@ -1028,6 +1037,7 @@ export function VillageScene({ iso = INTEGRATION }: { iso?: boolean } = {}) {
     // the new map's painted layers are on (G8-04); constants/isoPoc.ts ALENTOURS stays the legacy map's until G9
     layers: { paintedGround: true, paintedForest: true, paintedDecor: true },
     mode: "map",
+    ...(practice && { practice }),
     day: openedDay,
     // The map owns the party: it gathers on a new `session` key (reduced motion) and overwrites this.
     partyGathering: false,

@@ -1687,7 +1687,7 @@ describe.each([
         ...over,
       });
 
-      it.failing("reaches the map as `practice`, by the crest's rule", async () => {
+      it("reaches the map as `practice`, by the crest's rule", async () => {
         mockScene([campfire, forge, farm]);
         jest.spyOn(crestDb, "getLastCrestSession").mockResolvedValue(session({ yoga: 2 }));
         mockMapProps.length = 0;

@@ -985,6 +985,23 @@ describe.each([
         expect(last()?.input.drawn.forge).toBe(1);
       });
 
+      it("an open drawer is not under a finger's feet: the arrival waits for a free screen", async () => {
+        mockReducedMotion = false;
+        mockScene([campfire, built("forge")]);
+        jest.spyOn(village, "getNewBuilt").mockResolvedValue(["forge"]);
+        jest.spyOn(village, "getClaimedStages").mockResolvedValue({ campfire: 4 });
+        jest.spyOn(village, "claimStage").mockResolvedValue({});
+        const forget = jest.spyOn(village, "forgetNewBuilt");
+        mockMapProps.length = 0;
+        const scene = await renderScene(true);
+        await scene.findByTestId("iso-village");
+        await fireEvent.press(await scene.findByTestId("village-drawer-open"));
+        await act(async () => last()?.onReady?.());
+        expect(request()).toBeUndefined();
+        expect(forget).not.toHaveBeenCalled();
+        expect(scene.queryByTestId("village-drawer")).toBeTruthy();
+      });
+
       it("nothing new built, nothing plays (guard)", async () => {
         mockReducedMotion = false;
         mockScene([campfire, built("forge")]);

@@ -737,6 +737,8 @@ export function VillageScene({ iso = INTEGRATION }: { iso?: boolean } = {}) {
   useEffect(() => {
     if (!arrivals || arrivals.forget.length === 0 || !focused || !mapReady || !ritual.read) return;
     if (!claimedRead || amorceePour !== (grown ?? "") || inFlight || request) return;
+    // A claim closes the drawer and the bubble: not under the finger that opened them (the panel's `free`).
+    if (bulle || villager || drawerOpen || crestView) return;
     if (arrivals.announce.length > 0) {
       const names = arrivals.announce.map((id) => t(`village.buildings.${id}`));
       AccessibilityInfo.announceForAccessibility(

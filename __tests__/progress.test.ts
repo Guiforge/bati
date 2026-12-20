@@ -2,8 +2,9 @@ import {
   behindOnAnyBranch,
   isOldRecord,
   ladderPosition,
+  PROGRESSION_SESSIONS_REQUIRED,
+  rungProgress,
   STALE_RECORD_DAYS,
-  streakOf,
   targetToBeat,
   toBeat,
 } from "../db/progress";
@@ -37,10 +38,25 @@ test("a record is old only past STALE_RECORD_DAYS", () => {
   expect(isOldRecord(at(STALE_RECORD_DAYS + 1), now)).toBe(true);
 });
 
-test("streakOf is the run at the head, capped", () => {
-  expect(streakOf([true, true, false, true])).toBe(2);
-  expect(streakOf([true, true, true, true])).toBe(3);
-  expect(streakOf([])).toBe(0);
+test("rungProgress: three of the last five sessions earn the rung", () => {
+  const [o, x] = [true, false];
+  expect(rungProgress([])).toBe(0);
+  expect(rungProgress([o, o, o])).toBe(3);
+  expect(rungProgress([o, x, o, x, o])).toBe(3);
+  // The third hit is the sixth session back: too old.
+  expect(rungProgress([o, x, o, x, x, o])).toBe(2);
+  expect(rungProgress([x, o, o])).toBe(2);
+});
+
+test("rungProgress never promises a rung that the sessions left would not earn", () => {
+  for (let bits = 0; bits < 2 ** 7; bits++) {
+    const flags = Array.from({ length: 7 }, (_, i) => Boolean(bits & (1 << i)));
+    const left = PROGRESSION_SESSIONS_REQUIRED - rungProgress(flags);
+    const after = (n: number) => rungProgress([...Array<boolean>(n).fill(true), ...flags]);
+    expect(after(left)).toBe(PROGRESSION_SESSIONS_REQUIRED);
+    // One fewer is not enough. Earned already: there is no "one fewer" to check.
+    expect(left === 0 || after(left - 1) < PROGRESSION_SESSIONS_REQUIRED).toBe(true);
+  }
 });
 
 describe("ladderPosition", () => {

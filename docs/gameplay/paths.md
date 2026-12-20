@@ -55,18 +55,25 @@ above a summit is therefore never only a content change: it renames the route un
 
 ## Owning a rung
 
-A rung is owned after **three sessions on target** (`PROGRESSION_SESSIONS_REQUIRED`), where a
+A rung is owned after **three sessions on target out of the last five** on that movement
+(`PROGRESSION_SESSIONS_REQUIRED`, `PROGRESSION_SESSIONS_WINDOW`), where a
 session counts only if *every* set logged for that movement met its target — the research's
 "3×12 clean reps", not one good set out of three.
+
+It was three *in a row* until 2026-12-20. A simulation of two twelve-session programmes showed what
+that did to a hero who misses one session in three: still on wall push-ups and table rows after 24
+sessions, with no new movement ever. Three out of five lets that hero climb, moves nothing for the one
+who hits every target, and still holds back the one who misses two in three. A miss does not cheapen
+the count: the next session asks for the same number again ([progression.md](progression.md)).
 
 Three rules make that measure honest:
 
 - **Sessions, not rows.** A three-round quest writes three rows in one evening. Counting rows
   handed the next variation over after a single workout, which is the *program hopping before
   progressing* the research names as beginner mistake number one.
-- **Recent opens the next rung.** The three sessions must fall inside an eight-week window, and
-  in a row: "Hit your target 2 more sessions in a row" counts the run at the head of the journal,
-  not the clean sessions out of the last three. Ability to take the *next* step is current; three
+- **Recent opens the next rung.** The three sessions must fall inside an eight-week window.
+  "Hit your target in 2 more sessions" counts what is really left (`rungProgress`): an old clean
+  session about to leave the last five is not promised as still counting. Ability to take the *next* step is current; three
   clean sets from last spring say nothing about today. The window is wide enough that a rest week
   or a deload costs nothing. This is what "Next rung", the victory screen and the quest log read.
   One exception keeps the two cards on a page honest: when the hero already stands on the next
@@ -199,7 +206,7 @@ own. And an oath sworn on a jump still finds its quest: that is the hero's choic
 
 Four of the seven oath presets swear a movement that sits on one. `exercise_pr` measures a rep
 record, so a beginner swearing "Pull-ups × 15" reads **0/15 for months** — while the climb beneath
-moves every three sessions. The card therefore leads with the climb and demotes the counter: the
+moves every three to five sessions. The card therefore leads with the climb and demotes the counter: the
 strip measures the distance to the *movement*, the counter the distance to fifteen reps of it. The
 day the hero pulls their first rep, the strip fills and the counter starts moving.
 
@@ -216,7 +223,7 @@ path is a victory of competence — until now the village recorded volume and ne
 intrinsic kind and must stay secondary to real progress, while endorsing badges that *materialize*
 mastery. The trophy has to **be** the progress, never a currency laid on top.
 
-It therefore uses the measure the floor uses: *did three consecutive on-target sessions ever
+It therefore uses the measure the floor uses: *did three on-target sessions out of five ever
 happen*, anywhere in the journal — monotonic, and so irreversible. Since 2026-09-15 it is the same
 reading as "climbed" on the path card: the summit owned once is enough, whatever was logged below
 it. A hero who owned a summit without logging the rungs below will see the trophy unlock

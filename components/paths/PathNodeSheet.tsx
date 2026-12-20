@@ -1,6 +1,7 @@
 import { Image } from "expo-image";
 import { useRouter } from "expo-router";
 import type { TFunction } from "i18next";
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { XStack, YStack } from "tamagui";
 import { AppButton } from "@/components/common/AppButton";
@@ -45,7 +46,8 @@ function SheetBody({
   parentName,
   lightened,
   language,
-}: Omit<Props, "node" | "onClose"> & { node: PathTreeNode }) {
+  onClose,
+}: Omit<Props, "node"> & { node: PathTreeNode }) {
   const { t } = useTranslation();
   const router = useRouter();
   const picture = PATH_PICTURES[node.exercise.enName];
@@ -88,7 +90,11 @@ function SheetBody({
         {after}
       </Text>
       <AppButton
-        onPress={() => router.push(`/exercises/${node.exercise.id}` as never)}
+        onPress={() => {
+          // Close first: a modal left open would sit above the next screen.
+          onClose();
+          router.push(`/exercises/${node.exercise.id}` as never);
+        }}
         marginTop={8}
       >
         {t("pathTrees.open")}
@@ -99,13 +105,20 @@ function SheetBody({
 
 /** What a tap on a movement opens: its path, what is left to do, what comes next, the way to its page. */
 export function PathNodeSheet({ node, onClose, ...rest }: Props) {
+  // The last node stays while the sheet slides away: the caller's null would empty it mid-animation.
+  const [kept, setKept] = useState<{ node: PathTreeNode; parentName: string | null } | null>(null);
+  if (node && (kept?.node !== node || kept.parentName !== rest.parentName)) {
+    setKept({ node, parentName: rest.parentName });
+  }
+  const shown = node ? { node, parentName: rest.parentName } : kept;
+
   return (
     <FormSheet
       open={node !== null}
-      title={node ? localizedName(node.exercise, rest.language) : ""}
+      title={shown ? localizedName(shown.node.exercise, rest.language) : ""}
       onClose={onClose}
     >
-      {node ? <SheetBody node={node} {...rest} /> : null}
+      {shown ? <SheetBody {...rest} {...shown} onClose={onClose} /> : null}
     </FormSheet>
   );
 }

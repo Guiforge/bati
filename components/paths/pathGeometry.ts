@@ -5,7 +5,7 @@ import type { PathNodeState, PathTreeNode } from "@/db/exercises";
 
 /**
  * Where a node is drawn, in the 360 x 803 box. A movement `PATH_POINTS` does not know yet stacks on
- * the centre line, one step per depth: ugly but visible, and `__tests__/path-map.test.ts` is what
+ * the centre line, one step per depth: ugly but visible, and `__tests__/path-trees.test.ts` is what
  * makes a content change add its point.
  */
 export function pointOf(node: PathTreeNode): readonly [number, number] {

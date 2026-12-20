@@ -1,6 +1,6 @@
 import { XStack, YStack } from "tamagui";
 
-/** Three rings, the first `done` filled: the sessions on target in a row. */
+/** Three rings, the first `done` filled: the clean sessions that count towards the rung (`rungProgress`). */
 export function Pips({ done, size, gap }: { done: number; size: number; gap: number }) {
   return (
     <XStack gap={gap}>

@@ -6,10 +6,11 @@ import "@/i18n";
 import config from "@/tamagui.config";
 
 const mockGetPathTrees = jest.fn();
+const mockPush = jest.fn();
 let mockParams: { tree?: string } = {};
 
 jest.mock("expo-router", () => ({
-  useRouter: () => ({ push: jest.fn(), back: jest.fn() }),
+  useRouter: () => ({ push: mockPush, back: jest.fn() }),
   useLocalSearchParams: () => mockParams,
   usePathname: () => "/paths",
 }));
@@ -87,7 +88,7 @@ describe("Paths screen", () => {
     expect(screen.getByLabelText("Inverted Row, ahead")).toBeTruthy();
     expect(
       screen.queryByLabelText(
-        "Knee Push-Up, in progress, Hit your target 1 more session in a row to earn it.",
+        "Knee Push-Up, in progress, Hit your target in 1 more session to earn it.",
       ),
     ).toBeNull();
   });
@@ -98,7 +99,7 @@ describe("Paths screen", () => {
     await fireEvent.press(screen.getByRole("tab", { name: "Push" }));
     expect(
       await screen.findByLabelText(
-        "Knee Push-Up, in progress, Hit your target 1 more session in a row to earn it.",
+        "Knee Push-Up, in progress, Hit your target in 1 more session to earn it.",
       ),
     ).toBeTruthy();
     expect(screen.getByLabelText("Wall Push-Up, acquired")).toBeTruthy();
@@ -115,5 +116,13 @@ describe("Paths screen", () => {
     await renderScreen();
     await waitFor(() => expect(screen.getByText("Could not read your paths.")).toBeTruthy());
     expect(screen.queryByRole("tab")).toBeNull();
+  });
+
+  test("a tap opens the sheet, and its button opens the movement's page", async () => {
+    mockParams = { tree: "push" };
+    await renderScreen();
+    await fireEvent.press(await screen.findByLabelText("Wall Push-Up, acquired"));
+    await fireEvent.press(await screen.findByText("See the exercise"));
+    expect(mockPush).toHaveBeenCalledWith("/exercises/1");
   });
 });

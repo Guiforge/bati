@@ -4,7 +4,7 @@
  * Edges and states come from the database (`getPathTrees`); this file only says where to draw a
  * node. Keyed by the movement's `enName`, like `PATH_NAMES` (`db/paths.ts`): ids are seeding order.
  * Adding a movement to the ladder means adding one point here and its two pictures in
- * `constants/pathAssets.ts`; `__tests__/path-map.test.ts` fails until both exist, and a movement
+ * `constants/pathAssets.ts`; `__tests__/path-trees.test.ts` fails until both exist, and a movement
  * missing here is still drawn by the screen, stacked on its tree's centre line.
  *
  * Coordinates are in the 360 x 803 box the paintings were composed on (832 x 1856 px, same ratio).

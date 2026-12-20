@@ -9,8 +9,9 @@ import {
   behindOnAnyBranch,
   ladderPosition,
   PROGRESSION_SESSIONS_REQUIRED,
+  PROGRESSION_SESSIONS_WINDOW,
+  rungProgress,
   setMetSql,
-  streakOf,
 } from "./progress";
 import {
   ADMIN_CREATOR,
@@ -475,34 +476,6 @@ const PROGRESSION_WINDOW_DAYS = 56;
  */
 const sessionMetSql = () => sql<number>`min(${setMetSql})`;
 
-async function recentMetFlags(
-  exerciseId: number,
-  limit: number,
-  before?: Date,
-): Promise<boolean[]> {
-  const since = new Date(Date.now() - PROGRESSION_WINDOW_DAYS * 24 * 60 * 60 * 1000);
-
-  const met = sessionMetSql();
-  const at = sql<number>`max(${schema.completedExercises.performedAt})`;
-
-  const rows = await db
-    .select({ met })
-    .from(schema.completedExercises)
-    .where(
-      and(
-        eq(schema.completedExercises.exerciseId, exerciseId),
-        gte(schema.completedExercises.performedAt, since),
-        ...(before ? [lt(schema.completedExercises.performedAt, before)] : []),
-        eq(schema.completedExercises.ladderNeutral, false),
-      ),
-    )
-    .groupBy(schema.completedExercises.sessionId)
-    .orderBy(desc(at), desc(schema.completedExercises.sessionId))
-    .limit(limit);
-
-  return rows.map((r) => r.met === 1);
-}
-
 const stripPrerequisite = ({
   id,
   enName,
@@ -543,8 +516,8 @@ async function buildStep(
   fork: { next: LadderRow; alsoNext: MovementRef[] },
   before?: Date,
 ): Promise<VariationStep> {
-  const flags = await recentMetFlags(from.id, PROGRESSION_SESSIONS_REQUIRED, before);
-  const metTarget = streakOf(flags);
+  const flags = await recentMetFlagsBatch([from.id], before);
+  const metTarget = rungProgress(flags.get(from.id) ?? []);
 
   return {
     from: stripPrerequisite(from),
@@ -561,8 +534,8 @@ async function buildStep(
  *
  * Progressive overload without weights is a harder variation, not a bigger multiplier. This is a
  * hint and nothing else: no quest is hidden, no exercise is locked, and a hero who wants to try
- * the next step tonight can. The threshold is something the app can actually observe — the last
- * three logged sets met their target — rather than "3×12 clean reps", which would require seeing
+ * the next step tonight can. The threshold is something the app can actually observe — three
+ * of the last five sessions met their target — rather than "3×12 clean reps", which would require seeing
  * technique the app cannot see.
  */
 export async function getNextProgression(exerciseId: number): Promise<NextProgression | null> {
@@ -602,7 +575,7 @@ export async function getNextProgression(exerciseId: number): Promise<NextProgre
 /** A rung on the chain leading to a movement, and whether the hero has mastered it *lately*. */
 export type ChainRung = {
   exercise: MovementRef;
-  /** The run of on-target sessions at the head of the recency window (`streakOf`). */
+  /** How far the latest sessions carry this rung (`rungProgress`). */
   metTarget: number;
   required: number;
   /** Current, windowed: what opens the next rung today. Where the hero stands is `Chain`'s. */
@@ -657,7 +630,7 @@ export async function getChainTo(exerciseId: number): Promise<Chain | null> {
   ]);
 
   const rungs = chain.map((row): ChainRung => {
-    const metTarget = streakOf(flags.get(row.id) ?? []);
+    const metTarget = rungProgress(flags.get(row.id) ?? []);
     return {
       exercise: stripPrerequisite(row),
       metTarget,
@@ -676,7 +649,7 @@ export type PathNodeState = "acquired" | "current" | "ahead";
 export type PathTreeNode = {
   exercise: MovementRef;
   state: PathNodeState;
-  /** The run of on-target sessions at the head of the window, for a `current` node (`streakOf`). */
+  /** How far the latest sessions carry a `current` node (`rungProgress`): the clean ones that count, out of `required`. */
   metTarget: number;
   required: number;
   parentId: number | null;
@@ -763,7 +736,7 @@ function buildTree(root: LadderRow, reads: TreeReads): PathTree {
     return {
       exercise: stripPrerequisite(row),
       state,
-      metTarget: state === "current" ? streakOf(reads.flags.get(row.id) ?? []) : 0,
+      metTarget: state === "current" ? rungProgress(reads.flags.get(row.id) ?? []) : 0,
       required: PROGRESSION_SESSIONS_REQUIRED,
       parentId: row.prerequisiteExerciseId,
       depth: depth.get(row.id) ?? 0,
@@ -826,19 +799,18 @@ export async function getPathTrees(): Promise<PathTrees> {
 }
 
 /**
- * Every movement that ever had its run of on-target sessions, in one pass over the journal.
+ * Every movement that ever had three on-target sessions out of five, in one pass over the journal.
  *
  * The per-movement read above is deliberately windowed — `isEarned` is a *current* state, and a
  * conversation about what to train tonight should forget last spring. A trophy cannot work that
  * way: one that unlocks and then vanishes because the hero took a summer off is a bug, and the
  * research is blunt that punishing an absence pushes people to abandon rather than restart.
  *
- * So mastery-for-keeps asks a different question — "did three consecutive on-target sessions
+ * So mastery-for-keeps asks a different question — "did three on-target sessions out of five
  * *ever* happen?" — which is monotonic, and therefore irreversible. The current state may fall;
  * the shelf never gives anything back.
  *
- * The runs are found in SQL: a running count of misses numbers each unbroken stretch of hits, and
- * a stretch long enough is a movement earned. It used to return a flag per movement per session
+ * The count is done in SQL, over a window sliding along each movement's sessions. It used to return a flag per movement per session
  * and fold them in JS, 3 200 rows at five years of journal, on every Journal open (perf audit,
  * 2026-09-15).
  *
@@ -878,10 +850,11 @@ async function readEverEarnedMovements(before?: Date): Promise<Set<number>> {
   const upTo = before ? sql`AND performedAt < ${Math.floor(before.getTime() / 1000)}` : sql``;
   const rows = await db.all<{ exerciseId: number }>(sql`
     SELECT DISTINCT exerciseId FROM (
-      SELECT exerciseId, met,
-             SUM(1 - met) OVER (
-               PARTITION BY exerciseId ORDER BY at, sessionId ROWS UNBOUNDED PRECEDING
-             ) AS misses
+      SELECT exerciseId,
+             SUM(met) OVER (
+               PARTITION BY exerciseId ORDER BY at, sessionId
+               ROWS ${sql.raw(String(PROGRESSION_SESSIONS_WINDOW - 1))} PRECEDING
+             ) AS hits
       FROM (
         SELECT exerciseId, sessionId, MIN(performedAt) AS at,
                MIN(${setMetSql}) AS met
@@ -890,21 +863,19 @@ async function readEverEarnedMovements(before?: Date): Promise<Set<number>> {
         GROUP BY exerciseId, sessionId
       )
     )
-    WHERE met = 1
-    GROUP BY exerciseId, misses
-    HAVING COUNT(*) >= ${PROGRESSION_SESSIONS_REQUIRED}
+    WHERE hits >= ${PROGRESSION_SESSIONS_REQUIRED}
   `);
   return new Set(rows.map((row) => row.exerciseId));
 }
 
 /**
- * `recentMetFlags` for many movements at once — the *current* state, windowed, most recent first.
+ * Whether each recent session met its target, per movement: the *current* state, windowed, most
+ * recent first.
  *
- * Every session inside the window, not only the last three: `ladderPosition` asks whether *any* of
- * them was clean, `streakOf` stops at the first miss anyway, and the window bounds the length.
- * `everEarnedMovements` above answers the other question (did a run *ever* happen, unwindowed).
- * This is the same seek `recentMetFlags` does, hoisted out of the per-movement loop because
- * `currentRungFor` needs it for every rung of every slot of a quest.
+ * Every session inside the window, not only the last five: `ladderPosition` asks whether *any* of
+ * them was clean, `rungProgress` reads the head alone, and the window bounds the length.
+ * `everEarnedMovements` above answers the other question (was it *ever* earned, unwindowed). One
+ * query for many movements: `currentRungFor` needs it for every rung of every slot of a quest.
  */
 export async function recentMetFlagsBatch(
   exerciseIds: number[],
@@ -1059,6 +1030,8 @@ export async function checkForNewRungs(sessionId: number): Promise<VariationStep
   ]);
 
   const byId = new Map(rows.map((r) => [r.id, r]));
+  const flags = await recentMetFlagsBatch(sessionRows.map((r) => r.exerciseId));
+  const isEarnedBy = (f: boolean[]) => rungProgress(f) >= PROGRESSION_SESSIONS_REQUIRED;
   const unlocked: VariationStep[] = [];
 
   for (const { exerciseId } of sessionRows) {
@@ -1066,14 +1039,12 @@ export async function checkForNewRungs(sessionId: number): Promise<VariationStep
     const fork = successorsOf(rows, exerciseId);
     if (!from || !fork) continue;
 
-    // One row deeper than the threshold: the extra row is what the streak looked like *before*
-    // tonight's set joined it.
-    const flags = await recentMetFlags(from.id, PROGRESSION_SESSIONS_REQUIRED + 1);
-    const met = (offset: number) =>
-      flags.length >= offset + PROGRESSION_SESSIONS_REQUIRED &&
-      flags.slice(offset, offset + PROGRESSION_SESSIONS_REQUIRED).every(Boolean);
+    // Earned tonight, and not at any earlier session of the recency window: a hero who alternates
+    // hits and misses crosses three out of five again and again, and it is news only once.
+    const recent = flags.get(from.id) ?? [];
+    const earnedBefore = recent.some((_, i) => i > 0 && isEarnedBy(recent.slice(i)));
 
-    if (met(0) && !met(1)) {
+    if (isEarnedBy(recent) && !earnedBefore) {
       unlocked.push({
         from: stripPrerequisite(from),
         next: stripPrerequisite(fork.next),

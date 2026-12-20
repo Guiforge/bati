@@ -74,8 +74,10 @@ describe("building effects in the scene", () => {
 // (a light is a `light.*` effect candidate; the village at level 9, before the crowns, which carry their own).
 describe("night lights across the ranks", () => {
   const UPGRADES = ["armory", "barn", "castle_wall", "fountain", "observatory", "watchtower"];
-  // not in the plan: the rough stage's windows end at rank 2 and the grand stage's start at 3, for both upgrades
-  const EXEMPT = ["armory@2", "watchtower@2"];
+  // Nothing is painted there that could burn, and a light is never placed where the painting has none (checked on the
+  // night images, village repair PR2): dragon_lair's grand stage (bones and a cave, no torch, flame or window) and
+  // watchtower's solid stage (an open frame with one unlit lantern, no flame, no window).
+  const EXEMPT = ["dragon_lair@4", "watchtower@2"];
   const lights = (id: string, step: number) => {
     const rank = UPGRADES.includes(id) ? Math.min(step, 3) : step;
     const input = {
@@ -87,7 +89,7 @@ describe("night lights across the ranks", () => {
       ?.traits.effects?.filter((c) => c.use.startsWith("light.")).length;
   };
 
-  test.failing("no building goes dark after it was lit, at any rank or base", () => {
+  test("no building goes dark after it was lit, at any rank or base", () => {
     const dark = content.buildingIds.flatMap((id) => {
       let lit = false;
       return [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].flatMap((step) => {

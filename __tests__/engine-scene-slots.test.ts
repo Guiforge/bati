@@ -177,11 +177,9 @@ describe("gag and teaser (real forge content)", () => {
     ]);
     // rank 5 reaches the teaser's until: gone.
     expect(frontOf(slotOf("forge", 5))?.map((p) => p.visual)).toEqual(["elements/gag_4"]);
-    // G8L-77b: rank 9 is the mythic stage now; the r9 teaser is gone, the straight sword (gag_10) and the banner stand
-    expect(frontOf(slotOf("forge", 9))?.map((p) => p.visual)).toEqual([
-      "elements/gag_10",
-      "banner",
-    ]);
+    // G8L-77b: rank 9 is the mythic stage now; the r9 teaser is gone. The straight sword (gag_10) waits for rank 10
+    // (gag_10 gates moved 9 -> 10 in the village repair): rank 9 keeps gag_8 and the banner stand.
+    expect(frontOf(slotOf("forge", 9))?.map((p) => p.visual)).toEqual(["elements/gag_8", "banner"]);
   });
 
   test("two overlapping teasers show only the first", () => {

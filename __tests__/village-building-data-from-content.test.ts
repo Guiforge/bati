@@ -68,7 +68,7 @@ const CAMPFIRE = {
         sprite: "elements/gag_9",
       },
       {
-        rank: 9,
+        rank: 10,
         beat: "A low wooden table with two full bowls, a dog asleep under it.",
         sprite: "elements/gag_10",
       },
@@ -156,7 +156,7 @@ const WATCHTOWER = {
       },
       {
         rank: 3,
-        fromBase: 9,
+        fromBase: 10,
         beat: "A plain wooden post topped by a very wide stork nest, a stork and two grown chicks at rest in it, a stool and an empty bucket at the foot of the post. Sober and quiet, nobody, no letters, matte, ink outlines, iso angle..",
         sprite: "elements/gag_10",
       },

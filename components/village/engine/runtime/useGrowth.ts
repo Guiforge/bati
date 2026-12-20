@@ -53,6 +53,8 @@ export type GrowthCaption = {
   durationMs: number;
   /** The copy's interpolation (the ritual's "The forge, rank 6"). */
   params?: Record<string, string | number>;
+  /** The ritual's second line: the copy key of the effort that raised the building (PR3). */
+  why?: string;
 };
 export type GrowthApi = {
   view: GrowthView | null;

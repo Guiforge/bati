@@ -6,7 +6,7 @@ import { act, render, renderHook, screen, waitFor } from "@testing-library/react
 import { AccessibilityInfo, Text } from "react-native";
 import type { EntityViewProps } from "@/components/village/engine/kinds";
 import { CrossFade } from "@/components/village/engine/kinds/Ritual";
-import { useGrowth } from "@/components/village/engine/runtime/useGrowth";
+import { peakCaption, useGrowth } from "@/components/village/engine/runtime/useGrowth";
 import { useLevelRitual, useRankStarts } from "@/components/village/engine/runtime/useRitual";
 import { compose } from "@/components/village/engine/runtime/useScene";
 import { seenLevel, useChangeRitual } from "@/components/village/useChangeRitual";
@@ -86,6 +86,20 @@ describe("a building's ritual", () => {
     expect(h.result.current.ritual).toBeNull();
     await advance(10000);
     expect(onClaim).toHaveBeenCalledTimes(1);
+  });
+
+  // PR3: the ritual says why, from the building's own muscle or practice (decided: the building's, not the session's).
+  test.failing("its hold line names the effort that raised it: the forge, the chest", async () => {
+    const h = await play({});
+    await advance(RANK.hold + 100);
+    expect(h.result.current.caption?.why).toBe("village.ritual_why_chest");
+  });
+
+  test.failing("a practice building names its practice; a building with neither says no why", () => {
+    expect(peakCaption("druid_grove", 3, 1000).why).toBe("village.ritual_why_yoga");
+    expect(peakCaption("wizard_tower", 3, 1000).why).toBe("village.ritual_why_calisthenics");
+    expect(peakCaption("campfire", 3, 1000).why).toBeUndefined();
+    expect(peakCaption("monument", 3, 1000).why).toBeUndefined();
   });
 
   test("a touch skips it: claimed at once, nothing left playing", async () => {

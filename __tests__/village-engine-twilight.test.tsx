@@ -15,11 +15,11 @@ const washes = async (band: "day" | "dawn" | "dusk") => {
 };
 
 describe("VillageMap washes by band", () => {
-  test.failing("dusk and dawn paint their own wash, in bounds and beyond", async () => {
+  test("dusk and dawn paint their own wash, in bounds and beyond", async () => {
     expect(await washes("dusk")).toEqual(Array(2).fill([colours.isoSoirLavis, 0.13]));
   });
 
-  test.failing("dawn", async () => {
+  test("dawn", async () => {
     expect(await washes("dawn")).toEqual(Array(2).fill([colours.isoAubeLavis, 0.09]));
   });
 

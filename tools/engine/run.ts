@@ -33,7 +33,14 @@ import { entityId } from "@/src/engine/scene/ids";
 import { paintedBox, selectionOf, walking } from "@/src/engine/scene/overlay";
 import { skirtGround } from "@/src/engine/scene/skirt";
 import { maxLevel } from "@/src/engine/scene/square";
-import type { BuildingId, Crest, Opening, Scene, SceneInput } from "@/src/engine/scene/types";
+import type {
+  BuildingId,
+  Crest,
+  DayBand,
+  Opening,
+  Scene,
+  SceneInput,
+} from "@/src/engine/scene/types";
 import { HAUTEUR_BANDEAU } from "@/src/village/tabLayout";
 import { checkActor } from "./actors-check";
 import { type AgreeDeps, runAgree } from "./agree";
@@ -366,6 +373,7 @@ const PNG_FLAGS = [
   "--selected",
   "--crest",
   "--stage-map",
+  "--band",
 ];
 const PNG_FLAG_LIST = ["--json", ...PNG_FLAGS].join(" | ");
 /** The village level of a `--building` render: the CLI's map default, the building alone changes nothing else. */
@@ -410,6 +418,12 @@ function pngTarget(flag: Flag, asJson: boolean): Result | Target {
   const crop = flag("--crop");
   if (crop !== null) return bad("crop", "absent with --building", crop, asJson);
   return { building: String(building), rank: entry.from.rank, base: entry.from.base ?? 0 };
+}
+
+/** --band names the wash of a day light: dawn, day or dusk (the night has none). */
+function bandError(band: string | null, light: string | null, asJson: boolean): Result | null {
+  const ok = band === null || (light === "day" && ["dawn", "day", "dusk"].includes(band));
+  return ok ? null : bad("band", "dawn | day | dusk, with --light day", band, asJson);
 }
 
 /** The checks of --light, --t, --day, --wave, --scale, --overlay and --out, in that order: the error, or null. */
@@ -682,6 +696,7 @@ function pngInput(
   const floor = map ? floorOf(level, scene.bounds) : undefined;
   return {
     light,
+    ...(flag("--band") !== null && { band: flag("--band") as DayBand }),
     ground: [],
     stream: [],
     roads: [],
@@ -742,7 +757,7 @@ function runPng(argv: readonly string[], renderDir: string | undefined): Result 
   if (out === null) return bad("out", "a file path", null, asJson);
   const target = pngTarget(flag, asJson);
   if ("code" in target) return target;
-  const failed = pngOptions(flag, asJson);
+  const failed = pngOptions(flag, asJson) ?? bandError(flag("--band"), flag("--light"), asJson);
   if (failed) return failed;
   const light = flag("--light") === "day" ? "day" : "night"; // pngOptions accepted it
   const scale = Number(flag("--scale") ?? 1);

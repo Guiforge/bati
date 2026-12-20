@@ -2,6 +2,12 @@
 import type { Ambiances } from "../../../content/village/generated/index.node";
 import type { AmbianceId, BiomeId, DayBand } from "../scene/types";
 
+/** The day's wash at the two hours the light turns: another colour and opacity, nothing else changes (rawColors). */
+const TWILIGHT = {
+  dawn: { colour: "isoAubeLavis", opacity: 0.09 },
+  dusk: { colour: "isoSoirLavis", opacity: 0.13 },
+} as const;
+
 export type AmbianceView = {
   light: "day" | "night";
   ground: Readonly<Record<string, string>>;
@@ -23,11 +29,13 @@ function resolve(biome: unknown, ref: string): string {
   return found;
 }
 
+const twilight = (band: DayBand) => (band === "dawn" || band === "dusk" ? TWILIGHT[band] : null);
+
 export function ambiance(
   ambiances: Ambiances,
   light: AmbianceId,
   biome: BiomeId,
-  _band?: DayBand,
+  band: DayBand = "day",
 ): AmbianceView {
   // Until the schema has a block per light, only day and night have tokens.
   if (
@@ -47,7 +55,9 @@ export function ambiance(
     vignette: day
       ? { edge: ambiances.day.vignette, none: ambiances.day.vignetteNone }
       : { edge: world.veil, none: world.veilNone },
-    wash: day ? { colour: ambiances.day.wash, opacity: ambiances.day.washOpacity } : null,
+    wash: day
+      ? (twilight(band) ?? { colour: ambiances.day.wash, opacity: ambiances.day.washOpacity })
+      : null,
     lightsBurn: ambiances.life[day ? "day" : "night"].fireGlow,
     cloudShadows: day,
   };

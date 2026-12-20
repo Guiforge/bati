@@ -192,6 +192,9 @@ figure is drawn (see [villagers](../gameplay/villagers.md)).
 
 ## Implementation notes
 
+**Light.** Day is 9:00 to 17:59 and night 20:00 to 6:59. Dawn (7:00 to 8:59) and dusk (18:00 to 19:59) draw the day's
+map under a faint wash of their own: a dusty rose in the morning, a burnt amber in the evening, never stronger than 13 %.
+
 Buildings are **derived, never stored**: `getVillageBuildings()` computes every level from existing
 signals (lifetime muscle volume, exercise-style volume, deeds, hero level). The
 `village_buildings` and `village_stats` tables are seeded but unused.

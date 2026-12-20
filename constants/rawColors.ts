@@ -225,6 +225,9 @@ export const rawColors = {
   isoFlaqueFoyerCoeur: "rgba(255, 166, 56, 0.35)",
   /** The day wash over the land, the water and the forest (lumiere.ts): lighter, less saturated, warm. */
   isoJourLavis: "#F2E2B4",
+  /** The dawn and dusk washes over the same layers (ambiance.ts, by band): between the day's pale straw and the night's cold edge, kept muted so the countryside does not turn orange. Dawn is a dusty rose, dusk a burnt amber. */
+  isoAubeLavis: "#CDA9A4",
+  isoSoirLavis: "#C8844A",
   /** An unlit window painted over the night sprite's lit one by day (VeillesDessinees.tsx, T38): dark glass, no warm light. */
   isoFenetreEteinte: "#2A2420",
   /** Lawn under the moon, dark to light (solVarie.ts): a living green, no longer a blue-grey. */

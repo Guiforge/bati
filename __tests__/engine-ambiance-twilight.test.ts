@@ -14,7 +14,7 @@ const SIZE = 200;
 const BASE = 128;
 
 describe("ambiance at dawn and dusk", () => {
-  test.failing("dawn and dusk keep the day's light and veil but wash with their own token", () => {
+  test("dawn and dusk keep the day's light and veil but wash with their own token", () => {
     const day = ambiance(amb, "day", "default", "day");
     const dawn = ambiance(amb, "day", "default", "dawn");
     const dusk = ambiance(amb, "day", "default", "dusk");
@@ -31,7 +31,7 @@ describe("ambiance at dawn and dusk", () => {
     expect(ambiance(amb, "night", "default", "night").wash).toBeNull();
   });
 
-  test.failing("both washes are rawColors tokens, hex, and none is the day's", () => {
+  test("both washes are rawColors tokens, hex, and none is the day's", () => {
     const names = ["isoAubeLavis", "isoSoirLavis", "isoJourLavis"];
     for (const n of names) expect(colours[n]).toMatch(/^#[0-9A-F]{6}$/);
     expect(new Set(names.map((n) => colours[n])).size).toBe(3);
@@ -65,7 +65,7 @@ const over = (token: string, k: number) => {
 };
 
 describe("png draws the twilight wash", () => {
-  test.failing("the canvas centre is the base under the band's wash", () => {
+  test("the canvas centre is the base under the band's wash", () => {
     expect(wash("dusk")).toEqual(over("isoSoirLavis", 0.13));
     expect(wash("dawn")).toEqual(over("isoAubeLavis", 0.09));
     expect(wash("day")).toEqual(over("isoJourLavis", 0.04));

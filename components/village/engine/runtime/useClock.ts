@@ -14,7 +14,14 @@ import * as content from "../content";
 import { bridgeClock, installedBridge } from "../dev/bridge";
 import { villageRuntime } from "./villageRuntime";
 
-export type ClockModes = { focused: boolean; reducedMotion: boolean; fige: boolean; e2e: boolean };
+export type ClockModes = {
+  focused: boolean;
+  reducedMotion: boolean;
+  fige: boolean;
+  e2e: boolean;
+  /** Stub (PR1 item 7): read by useClock only, never mixed with `focused`. */
+  paused?: boolean;
+};
 
 // Max: a second map that never ran (or ran less) cannot roll the shared clock back.
 const store = (t: number) => {

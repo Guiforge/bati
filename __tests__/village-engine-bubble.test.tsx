@@ -402,6 +402,57 @@ describe.each([
       expect(await scene.findByTestId("iso-bulle-nom")).toBeTruthy();
     });
   });
+
+  // PR1 item 7: `paused` is true when the drawer is open and nothing plays; `focused` is the tab's alone
+  describe("the clock under the drawer", () => {
+    const life = () => last()?.life;
+    const seen = (...ids: string[]) => {
+      mockRituel = true;
+      jest.spyOn(preferences, "getBigFeastsShown").mockResolvedValue(ids);
+      jest.spyOn(preferences, "markBigFeastShown").mockResolvedValue(undefined);
+    };
+
+    test.failing("an open drawer pauses the clock and closing it resumes it", async () => {
+      seen("village-level:4");
+      const scene = await renderVillage();
+      expect(life()?.paused).toBe(false);
+      await fireEvent.press(await scene.findByTestId("village-drawer-open"));
+      expect(life()?.paused).toBe(true);
+      await pressBack(jest.spyOn(BackHandler, "addEventListener"));
+      expect(life()?.paused).toBe(false);
+    });
+
+    test("an open drawer never touches `focused`: the tab's focus alone drives it (guard)", async () => {
+      seen("village-level:4");
+      const scene = await renderVillage();
+      expect(life()?.focused).toBe(true);
+      await fireEvent.press(await scene.findByTestId("village-drawer-open"));
+      expect(life()?.focused).toBe(true);
+    });
+
+    test.failing("a growth in flight keeps it running under the drawer", async () => {
+      seen("village-level:4");
+      const scene = await renderVillage();
+      await fireEvent.press(await scene.findByTestId("village-drawer-open"));
+      expect(life()?.paused).toBe(true);
+      await pressBack(jest.spyOn(BackHandler, "addEventListener"));
+      await act(async () => last()?.onTap?.(tapOn("forge")));
+      await fireEvent.press(await scene.findByTestId("village-claim"));
+      expect(last()?.growth?.request).toEqual({ ...EVOLVE, via: "map" });
+      await fireEvent.press(await scene.findByTestId("village-drawer-open"));
+      expect(life()?.paused).toBe(false);
+    });
+
+    test.failing("a level ritual due keeps it running under the drawer; once played, it pauses", async () => {
+      seen("village-level:3");
+      const scene = await renderVillage();
+      expect(last()?.levelChange).toEqual({ from: 3, to: 4 });
+      await fireEvent.press(await scene.findByTestId("village-drawer-open"));
+      expect(life()?.paused).toBe(false);
+      await act(async () => last()?.onLevelSeen?.(4));
+      expect(life()?.paused).toBe(true);
+    });
+  });
 });
 
 describe("the session panel's timer", () => {

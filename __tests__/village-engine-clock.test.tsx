@@ -264,6 +264,43 @@ describe("the village clock and the app's state", () => {
   });
 });
 
+// PR1 item 7: `paused` (the drawer is open over a map nothing plays on) stops the clock like a mode and is read by useClock only
+describe("the village clock under `paused`", () => {
+  test.failing("paused rests the clock on the next rest pose, and a touch does not wake it", async () => {
+    const { result, rerender } = await renderHook((modes: ClockModes) => useClock("rich", modes), {
+      initialProps: on,
+    });
+    await flush();
+    await advance(7300);
+    await rerender({ ...on, paused: true });
+    expect(result.current.t.get()).toBe(restPose(result.current.t.get()));
+    await act(() => result.current.touch());
+    await advance(30000);
+    expect(result.current.t.get()).toBe(10000);
+    expect(jest.getTimerCount()).toBe(0);
+  });
+
+  test.failing("a map mounted paused does not start; unpaused it starts a new life without a touch", async () => {
+    const { result, rerender } = await renderHook((modes: ClockModes) => useClock("rich", modes), {
+      initialProps: { ...on, paused: true },
+    });
+    await flush();
+    await advance(20000);
+    expect(result.current.t.get()).toBe(0);
+    await rerender({ ...on, paused: false });
+    await advance(LIFE + 5000);
+    expect(result.current.t.get()).toBe(lifeTarget(0, LIFE));
+    expect(jest.getTimerCount()).toBe(0);
+  });
+
+  test("not paused is not a mode: an explicit false runs like an absent field (guard)", async () => {
+    const { result } = await renderHook(() => useClock("rich", { ...on, paused: false }));
+    await flush();
+    await advance(LIFE + 5000);
+    expect(result.current.t.get()).toBe(LIFE);
+  });
+});
+
 describe("the village clock under a screen reader switched on mid-wave", () => {
   test("the clock rests at once on the next rest pose", async () => {
     let changed: ((on: boolean) => void) | undefined;

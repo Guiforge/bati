@@ -1002,6 +1002,22 @@ describe.each([
         expect(scene.queryByTestId("village-drawer")).toBeTruthy();
       });
 
+      it("a claim failing after an arrival: the code is forgotten once and the failure reported, nothing replays", async () => {
+        mockReducedMotion = false;
+        mockScene([campfire, built("forge")]);
+        jest.spyOn(village, "claimStage").mockRejectedValue(new Error("write failed"));
+        const reported = jest.spyOn(reporting, "reportError").mockImplementation(() => {});
+        const forget = jest.spyOn(village, "forgetNewBuilt");
+        await arrive(["forge"]);
+        await waitFor(() => expect(request()?.ids).toEqual(["forge"]));
+        await act(async () => last()?.growth?.onClaim(growthOf("forge")));
+        expect(forget.mock.calls).toEqual([[["forge"]]]);
+        await waitFor(() => expect(request()).toBeUndefined());
+        // Said once, never replayed: no second request, the key never learned the building and draws it as built.
+        expect(last()?.input.drawn.forge).toBe(1);
+        expect(reported).toHaveBeenCalledWith("village.claim", expect.any(Error));
+      });
+
       it("nothing new built, nothing plays (guard)", async () => {
         mockReducedMotion = false;
         mockScene([campfire, built("forge")]);

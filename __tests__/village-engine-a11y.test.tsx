@@ -186,6 +186,9 @@ describe.each([
       jest.spyOn(village, "getClaimedBases").mockResolvedValue({});
       jest.spyOn(village, "claimBases").mockResolvedValue({});
       jest.spyOn(village, "claimStage").mockResolvedValue({});
+      // the tab reads and writes the kept gags too (useGagKept): db/client is a stub here, like for the claims
+      jest.spyOn(village, "getGagKept").mockResolvedValue(null);
+      jest.spyOn(village, "writeGagKeptOnce").mockResolvedValue(true);
       jest
         .spyOn(years, "loadVillageYears")
         .mockResolvedValue({ years: { stones: [], banners: [], ages: [] }, names: new Map() });

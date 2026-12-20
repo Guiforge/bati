@@ -177,6 +177,17 @@ describe("exercise catalogue", () => {
     expect(screen.queryByText("Push-up")).toBeNull();
   });
 
+  it("offers the trees only where the ladder filter is on", async () => {
+    await renderScreen();
+    await waitFor(() => expect(screen.getByText("Push-up")).toBeTruthy());
+    expect(screen.queryByText("Your paths")).toBeNull();
+
+    await act(async () => fireEvent.press(screen.getByText("Ladder")));
+    await act(async () => fireEvent.press(screen.getByText("Your paths")));
+
+    expect(mockPush).toHaveBeenCalledWith("/paths");
+  });
+
   it("narrows to the searched movement", async () => {
     await renderScreen();
     await waitFor(() => expect(screen.getByText("Push-up")).toBeTruthy());

@@ -2,7 +2,7 @@
 title: Paths (the variation ladder)
 type: system
 status: active
-updated: 2026-10-11
+updated: 2026-12-21
 related:
   [
     progression.md,
@@ -178,6 +178,24 @@ button says **"Back to Dead Bug"**. And a pin does not outlive a bad evening. Sk
 movement or swapping away from it mid-session drops the pin (`dropSlotSwap`), and tonight's rows
 for it are neutral (above), so the quest serves the hero's own rung again next time.
 
+### "Too easy?"
+
+A pin asks the hero to know they are strong before the session starts, and it jumps to the
+movement the quest wrote, which for someone at five pull-ups is a set they cannot finish. So the
+session also asks by itself, at the one moment the answer is known: the rest after the slot's
+first set. When that set met what the app asked with reps to spare (three reps, ten seconds), or
+met it at the top of the band, a button offers **the rung just above** the one served, on the
+path to the written movement (`QuestExercise.climb`, set by `resolveSlot`; `offersClimb` in
+`stores/session.ts`). The count the hero corrects on the rest screen decides, as they type it.
+
+It is offered once per slot and session, never automatic, and never a max: the research frames
+intensity in reps in reserve (research §4), and "about five in reserve" is its own sign that a
+variation is too easy. Taking it is a mid-session swap (`climbSlot`, through the same code as the
+swap sheet): due from the next round, neutral for the ladder if it goes badly, and nothing is
+stored. One clean session on the new rung puts it behind the hero everywhere (`ladderPosition`),
+so a strong newcomer climbs a rung a session on every path, by doing the sessions. It replaced a
+placement trial for the second chapters ([adventure-chapters.md](../designs/adventure-chapters.md)).
+
 The training level asked in onboarding moves no rung. It is editable in Settings since the same
 change ("Point de départ"), and it also sets the difficulty a quest never played starts at
 ([progression.md](progression.md#where-a-quest-starts)). Beyond that, what it decides is what
@@ -235,6 +253,26 @@ retroactively after their next session.
 > the trophy, is blunt that punishing an absence pushes people to abandon rather than restart: a
 > hero back from a summer off stands where they left, and the recency window only decides whether
 > the rung above is open yet.
+
+## The trees ("Tes voies")
+
+The thirteen paths share their lower rungs, so they form **six trees**, one per starting movement
+(Wall Push-Up, Table Row, Wall Sit, Glute Bridge, Dead Bug, Crunch). The screen `app/paths.tsx`
+paints one tree at a time on its own place (mountain, tower, ruined hill, bridge, tree, cave), the
+start at the foot and the summit at the top. Journal > Stats opens it.
+
+- **Edges and states come from the database.** `getPathTrees()` (`db/exercises.ts`) reads each
+  path of a tree with the same functions as `getChainTo`. A movement is *acquired* when it is behind
+  the hero on a path through it, *in progress* when it is the rung the hero stands on for some
+  path, *ahead* otherwise. Nothing is locked: ahead is a sketch, still tappable.
+- **Positions are presentation.** `constants/pathMap.ts` holds one point per movement, keyed by
+  `enName`, and `constants/pathAssets.ts` its two pictures. `__tests__/path-trees.test.ts` fails
+  when a ladder movement lacks either, so adding an exercise means adding one point and two
+  pictures; the screen still draws a movement without a point, stacked on the centre line.
+- **No counter that scolds.** Pips show only at one or two sessions done, never in a light week or
+  on a set-aside movement.
+- Paintings are drawn without a trail on purpose; the app draws the way (a trail on mountain,
+  tower, hill and cave; only the light on the tree and the bridge).
 
 ## Related
 

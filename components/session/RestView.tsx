@@ -25,7 +25,7 @@ import { useSessionInstructions } from "@/hooks/useSessionInstructions";
 import { formatTime, useSessionTimer } from "@/hooks/useSessionTimer";
 import { localizedName } from "@/src/i18n/localized";
 import { useChorusStore } from "@/stores/chorus";
-import { holdNeedingAnswer, useSessionStore } from "@/stores/session";
+import { holdNeedingAnswer, offersClimb, useSessionStore } from "@/stores/session";
 import { useSettingsStore } from "@/stores/settings";
 import { BossRestStrip } from "./BossRestStrip";
 import { CountInput } from "./CountInput";
@@ -65,6 +65,10 @@ export function RestView() {
   const pauseSession = useSessionStore((s) => s.pauseSession);
   const resumeSession = useSessionStore((s) => s.resumeSession);
   const swapCurrentExercise = useSessionStore((s) => s.swapCurrentExercise);
+  const climbSlot = useSessionStore((s) => s.climbSlot);
+  // What "Too easy?" moved up from and to during this rest: the line that replaces the button, and
+  // the name of the set just done, whose slot no longer holds its movement.
+  const [climbed, setClimbed] = useState<{ from: Exercise; to: string } | null>(null);
   const { remainingSeconds, progress } = useSessionTimer();
   // The rest behind the last set: the index points past the last movement, and nothing starts
   // when the clock runs out, only the summary. Also what a snapshot restored against a quest
@@ -129,9 +133,13 @@ export function RestView() {
 
   const lastResult = results[results.length - 1];
   // The set being corrected is the one just finished, not the up-next card's movement.
-  const lastExercise = quest.exercises.find(
-    (e) => e.exercise.id === lastResult?.exerciseId,
-  )?.exercise;
+  const lastExercise =
+    quest.exercises.find((e) => e.exercise.id === lastResult?.exerciseId)?.exercise ??
+    climbed?.from;
+  // The slot the last set was on, by the index `completeExercise` recorded.
+  const lastSlot = lastResult ? quest.exercises[lastResult.sortOrder] : undefined;
+  const climb =
+    !lastSetSkipped && offersClimb(lastSlot, lastResult, results) ? lastSlot?.climb : undefined;
   const copy = restCopy(isFinal, isRoundRest);
   const onlyBeforeAMovement = isFinal ? "none" : "flex";
 
@@ -347,6 +355,34 @@ export function RestView() {
                 }
               />
             )}
+
+            {/* "Too easy?": after a first set with reps to spare on a rung the ladder served below
+                what the quest wrote, the rung above for the next sets. Offered, never automatic,
+                and once: it rests on this set, not on a max (`offersClimb`). */}
+            {climbed ? (
+              <AppText testID="rest-climbed" fontSize={14} color="textSecondary">
+                {t("session.climb_done", { name: climbed.to })}
+              </AppText>
+            ) : climb && lastResult && lastSlot ? (
+              <AppButton
+                testID="rest-climb"
+                variant="outline"
+                fullWidth
+                // A floor, not a height: a long rung ("Pompe sur les genoux") wraps instead of
+                // being cut.
+                minH={48}
+                onPress={() => {
+                  selection();
+                  setClimbed({
+                    from: lastSlot.exercise,
+                    to: localizedName(climb.exercise, language),
+                  });
+                  climbSlot(lastResult.sortOrder);
+                }}
+              >
+                {t("session.climb_offer", { name: localizedName(climb.exercise, language) })}
+              </AppButton>
+            ) : null}
 
             {/* The pain rule, where a hero stalls: it lived on a page behind Settings, and "I
                 couldn't" is the tap that says something may be wrong. In the review card's place,

@@ -1,6 +1,6 @@
 // The ambiance of a light in a biome: token names only, read from the content (G4-09).
 import type { Ambiances } from "../../../content/village/generated/index.node";
-import type { AmbianceId, BiomeId } from "../scene/types";
+import type { AmbianceId, BiomeId, DayBand } from "../scene/types";
 
 export type AmbianceView = {
   light: "day" | "night";
@@ -23,7 +23,12 @@ function resolve(biome: unknown, ref: string): string {
   return found;
 }
 
-export function ambiance(ambiances: Ambiances, light: AmbianceId, biome: BiomeId): AmbianceView {
+export function ambiance(
+  ambiances: Ambiances,
+  light: AmbianceId,
+  biome: BiomeId,
+  _band?: DayBand,
+): AmbianceView {
   // Until the schema has a block per light, only day and night have tokens.
   if (
     !(ambiances.allowed as readonly string[]).includes(light) ||

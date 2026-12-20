@@ -1,7 +1,7 @@
 import "./helpers/gestureRuntime";
 import { act, fireEvent, render, renderHook, within } from "@testing-library/react-native";
 import type { ComponentProps } from "react";
-import { AccessibilityInfo, BackHandler, Dimensions } from "react-native";
+import { AccessibilityInfo, AppState, BackHandler, Dimensions } from "react-native";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 import { TamaguiProvider } from "tamagui";
@@ -14,6 +14,7 @@ import {
 import { useSessionPanel } from "@/components/village/engine/bubble/useSessionPanel";
 import type { VillageMap } from "@/components/village/engine/VillageMap";
 import { VillageScene } from "@/components/village/VillageScene";
+import { jourDe } from "@/components/village/walkers";
 import * as crestDb from "@/db/crest";
 import * as feedDb from "@/db/milestoneFeed";
 import { preferences } from "@/db/preferences";
@@ -21,6 +22,7 @@ import { type BuildingCode, buildingDefinitions } from "@/db/schema";
 import * as village from "@/db/village";
 import type { PickTarget } from "@/src/engine/pick/pick";
 import { entityId } from "@/src/engine/scene/ids";
+import { bandAt } from "@/src/village/light";
 import config from "@/tamagui.config";
 
 /**
@@ -453,6 +455,83 @@ describe.each([
       expect(life()?.paused).toBe(true);
     });
   });
+
+  // PR1 item 8: the village re-renders at the next band edge and on the return to the app, and re-reads the opened day.
+  // The edges are read off bandAt, not copied: the tests find them by probing the hours.
+  if (label === "noon") {
+    describe("the light follows the clock while the screen stays on", () => {
+      const at = (hour: number, minute = 0, day = 21) => new Date(2026, 5, day, hour, minute);
+      const band = (d: Date) => bandAt(d, { dayOnly: false });
+      const hours = Array.from({ length: 24 }, (_, i) => i);
+      const edges = hours.filter((hr) => band(at(hr)) !== band(new Date(at(hr).getTime() - 1000)));
+      const fake = (now: Date) =>
+        jest.useFakeTimers({ now, doNotFake: ["nextTick", "queueMicrotask", "setImmediate"] });
+      const listeners: ((s: string) => void)[] = [];
+      beforeEach(() => {
+        listeners.length = 0;
+        jest.spyOn(AppState, "addEventListener").mockImplementation(((_t: string, l: never) => {
+          listeners.push(l);
+          return { remove: jest.fn() };
+        }) as never);
+      });
+
+      test("there are band edges to find in the day (guard on the probe)", () => {
+        expect(edges.length).toBeGreaterThanOrEqual(2);
+      });
+
+      test.failing.each(edges)(
+        "the map's band changes at the edge of %i:00 with nobody touching it",
+        async (hr) => {
+          const start = new Date(at(hr).getTime() - 30_000);
+          fake(start);
+          const scene = await renderVillage();
+          expect(last()?.input.band).toBe(band(start));
+          await act(() => jest.advanceTimersByTime(31_000));
+          expect(band(at(hr))).not.toBe(band(start));
+          expect(last()?.input.band).toBe(band(at(hr)));
+          expect(last()?.input.light).toBe(band(at(hr)) === "night" ? "night" : "day");
+          await scene.unmount();
+        },
+      );
+
+      test.failing("coming back to the app re-reads the band, with no timer firing", async () => {
+        fake(at(12));
+        const far = hours.find((hr) => band(at(hr)) !== band(at(12))) ?? 12;
+        await renderVillage();
+        expect(last()?.input.band).toBe(band(at(12)));
+        jest.setSystemTime(at(far));
+        await act(() => {
+          for (const l of listeners) l("active");
+        });
+        expect(last()?.input.band).toBe(band(at(far)));
+      });
+
+      test.failing("the day the map was opened with is re-read at the same moment", async () => {
+        fake(at(22));
+        await renderVillage();
+        const opened = last()?.input.day;
+        expect(opened).toBe(jourDe(Date.now(), new Date().getTimezoneOffset()));
+        // the next band edge after 22:00 is the next morning's: the day has turned by then
+        await act(() => jest.advanceTimersByTime(10 * 3_600_000));
+        expect(last()?.input.day).toBe(jourDe(Date.now(), new Date().getTimezoneOffset()));
+        expect(last()?.input.day).not.toBe(opened);
+      });
+
+      test.failing("the timer to the next edge is armed, and cleared when the screen unmounts", async () => {
+        fake(at(12));
+        const set = jest.spyOn(globalThis, "setTimeout");
+        const clear = jest.spyOn(globalThis, "clearTimeout");
+        const scene = await renderVillage();
+        // a minute or more away: the nearest edge is hours off, nothing else here waits that long
+        const armed = set.mock.results.flatMap((r, i) =>
+          (set.mock.calls[i]?.[1] ?? 0) >= 60_000 ? [r.value] : [],
+        );
+        expect(armed.length).toBeGreaterThan(0);
+        await scene.unmount();
+        for (const id of armed) expect(clear).toHaveBeenCalledWith(id);
+      });
+    });
+  }
 });
 
 describe("the session panel's timer", () => {

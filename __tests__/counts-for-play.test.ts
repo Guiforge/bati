@@ -282,8 +282,6 @@ describe("countsForPlay, the pain stop", () => {
   });
 });
 
-test.todo("TODO(r1-imported-outing): an imported outing counts only with a trace, after dedup");
-
 describe("weeklyGoal", () => {
   test("the baseline with no oath, or one that is not weekly", () => {
     expect(weeklyGoal(null)).toBe(DEFAULT_WEEKLY_QUOTA);

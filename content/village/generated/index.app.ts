@@ -32,7 +32,7 @@ export { staticOrder } from "./order";
 export { roadsAt } from "./roads";
 export { shadowsOf } from "./shadows";
 export { skirtsConfig } from "./skirts";
-export const imageFingerprint = "b12dc7c3e8e06361";
+export const imageFingerprint = "cd6542673a96e3ad";
 const actorSheets = {
   acolyte: {
     asleep: {
@@ -10236,8 +10236,8 @@ const skirts = {
     night: { h: 304, src: require("./skirts/890559d38691b05c.webp"), w: 800 },
   },
   "skirt:archery_range@4,3#legendary": {
-    day: { h: 304, src: require("./skirts/42285de23e7ac5d0.webp"), w: 800 },
-    night: { h: 304, src: require("./skirts/6087796586433349.webp"), w: 800 },
+    day: { h: 304, src: require("./skirts/773161700f301dc9.webp"), w: 800 },
+    night: { h: 304, src: require("./skirts/389d80cb16fa9fa8.webp"), w: 800 },
   },
   "skirt:archery_range@4,3#mythic": {
     day: { h: 304, src: require("./skirts/696aa8764d45d82e.webp"), w: 800 },

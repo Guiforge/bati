@@ -913,6 +913,8 @@ export const config: {
     family: "mill",
     kind: "rotate",
     restShare: 0,
+    skewDeg: -1.25,
+    squash: 1.155,
     turnsPerCycle: 0.5,
   },
   "sails.rough": {

@@ -493,7 +493,7 @@ describe("TonightList", () => {
     const { getByText, getAllByText } = await show(feasts);
     expect(getByText("Forge, rang 6")).toBeTruthy();
     expect(getByText("Golem a craqué")).toBeTruthy();
-    expect(getByText("Il a repris la route.")).toBeTruthy();
+    expect(getByText("Le boss a repris la route.")).toBeTruthy();
     expect(getByText("Triomphe. Il a craqué sous tes coups. +100 XP")).toBeTruthy();
     expect(getAllByText("SERMENT ACCOMPLI")).toHaveLength(1);
     // The card keeps what the old reward card said: the oath itself and its bonus.

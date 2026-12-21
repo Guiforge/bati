@@ -17,6 +17,7 @@ export { Award } from "@tamagui/lucide-icons/icons/Award";
 export { Bell } from "@tamagui/lucide-icons/icons/Bell";
 export { Bike } from "@tamagui/lucide-icons/icons/Bike";
 export { Bug } from "@tamagui/lucide-icons/icons/Bug";
+export { CalendarDays } from "@tamagui/lucide-icons/icons/CalendarDays";
 export { Castle } from "@tamagui/lucide-icons/icons/Castle";
 export { Check } from "@tamagui/lucide-icons/icons/Check";
 export { ChevronDown } from "@tamagui/lucide-icons/icons/ChevronDown";

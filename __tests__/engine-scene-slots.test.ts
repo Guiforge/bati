@@ -287,7 +287,7 @@ describe("other parts", () => {
     expect(parts(1)).toEqual([{ part: "parts", visual: "elements/sails_rough", pivot: [1, 1] }]);
   });
 
-  test("the windmill turns its sails from rough to legendary, its building.json has no sails", () => {
+  test("the windmill turns its sails from rough to mythic, its building.json has no sails", () => {
     const mill = content.buildingOf("windmill") as unknown as Building;
     expect(mill.sails).toEqual([]);
     const sail = (rank: number) =>
@@ -297,7 +297,7 @@ describe("other parts", () => {
       "elements/sails_solid",
       "elements/sails_grand",
       "elements/sails_legendary",
-      undefined,
+      "elements/sails_mythic",
     ]);
   });
 

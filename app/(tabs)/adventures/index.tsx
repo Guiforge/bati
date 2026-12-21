@@ -8,8 +8,8 @@ import { Platform } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { XStack, YStack } from "tamagui";
 import { AdventureFooter } from "@/components/adventures/AdventureFooter";
-import { BossLine } from "@/components/adventures/BossLine";
-import { type Boss, bossOf } from "@/components/adventures/bossOf";
+import { BossMedallion } from "@/components/adventures/BossMedallion";
+import { bossArt } from "@/components/adventures/bossOf";
 import { focusLabel } from "@/components/adventures/focusLabel";
 import { starsFor } from "@/components/adventures/replayStars";
 import { StepTrack } from "@/components/adventures/StepTrack";
@@ -25,7 +25,7 @@ import { Recitatif } from "@/components/common/Recitatif";
 import { Skeleton, SkeletonCard } from "@/components/common/Skeleton";
 import { Text } from "@/components/common/Text";
 import { ForgeButton } from "@/components/forge/ForgeButton";
-import { ChevronRight, Sparkles, Zap } from "@/components/icons";
+import { CalendarDays, ChevronRight, Clock, Dumbbell, Sparkles, Zap } from "@/components/icons";
 import {
   GOAL_FILTERS,
   type GoalFilter,
@@ -112,8 +112,10 @@ type AdventureRow = {
   threat: 1 | 2 | 3 | 4 | null;
   /** Written by the hero: the card says so, quietly. */
   byHero: boolean;
-  /** A programme's monster, by its painting's name, and the painting. Null on a route. */
-  boss: Boss | null;
+  /** A programme's monster, by its painting only: its name waits for the fight. Null on a route. */
+  boss: ArtSource | null;
+  /** "≈ 15 min", beside a clock: one session, without the words. Null when unpriced. */
+  durationShort: string | null;
   /** "Après le chapitre 1", on a chapter whose turn has not come. Null on every other. */
   afterLabel: string | null;
 };
@@ -169,7 +171,8 @@ function buildAdventureRow(
     threat: a.bossTotalHp == null ? null : threatRank(a.bossTotalHp),
     byHero: a.author === USER_QUEST_AUTHOR,
     // A short adventure keeps its BOSS tag and bolts on the art instead.
-    boss: a.enTitle in PROGRAMMES && a.author !== USER_QUEST_AUTHOR ? bossOf(a, language) : null,
+    boss: a.enTitle in PROGRAMMES && a.author !== USER_QUEST_AUTHOR ? bossArt(a) : null,
+    durationShort: seconds > 0 ? formatDurationEstimate(seconds, language) : null,
     afterLabel: chapter?.waiting
       ? t("adventures.chapter_after_number", { number: chapter.number - 1 })
       : null,
@@ -244,6 +247,66 @@ function PosterTitle({ row, astride }: { row: AdventureRow; astride: boolean }) 
         {row.goalLabel ?? row.title}
       </Recitatif>
     </YStack>
+  );
+}
+
+/** One fact of a programme's poster: an icon and a few words. */
+function Fact({ icon, label }: { icon?: ReactNode; label: string }) {
+  return (
+    <XStack items="center" gap="1">
+      {icon}
+      <Text fontSize={12} color="textSecondary">
+        {label}
+      </Text>
+    </XStack>
+  );
+}
+
+/**
+ * Under a programme's title, before it is begun: how long, how long a session, what to own, each
+ * behind an icon. Its kind is the filter's, its muscles wait for its page. Anything
+ * else, or a programme under way, keeps the sentence and its XP.
+ */
+function PosterFacts({
+  row,
+  meta,
+  underWay,
+}: {
+  row: AdventureRow;
+  meta: string;
+  underWay: boolean;
+}) {
+  if (!row.programme || underWay) {
+    return (
+      <>
+        {row.focusLabel ? (
+          <Text fontSize={12} color="textSecondary">
+            {row.focusLabel}
+          </Text>
+        ) : null}
+        <AdventureFooter meta={meta} xp={row.programme ? null : row.xpLabel} />
+      </>
+    );
+  }
+  return (
+    <XStack
+      testID="adventure-card-facts"
+      flexWrap="wrap"
+      columnGap="4"
+      rowGap="1"
+      accessible
+      accessibilityLabel={meta}
+    >
+      {row.weeksLabel ? (
+        <Fact icon={<CalendarDays size={13} color="textSecondary" />} label={row.weeksLabel} />
+      ) : null}
+      {row.durationShort ? (
+        <Fact icon={<Clock size={13} color="textSecondary" />} label={row.durationShort} />
+      ) : null}
+      {row.kitLabel ? (
+        <Fact icon={<Dumbbell size={13} color="textSecondary" />} label={row.kitLabel} />
+      ) : null}
+    </XStack>
   );
 }
 
@@ -325,6 +388,7 @@ function AdventureCard({
           )}
           <PosterTags row={row} chapter={chapter} />
           <PosterTitle row={row} astride={astride} />
+          {row.boss && !row.starsLabel ? <BossMedallion art={row.boss} /> : null}
           {row.starsLabel ? (
             <XStack
               position="absolute"
@@ -374,8 +438,9 @@ function AdventureCard({
           ) : null}
 
           {/* The story's name in place of the pitch, which waits on the adventure's page. */}
+          {/* Quiet: the goal on the art is the lead, the story only its colour. */}
           {row.goalLabel ? (
-            <Text fontWeight="700" fontSize={15} color="text">
+            <Text fontSize={14} color="textSecondary">
               {row.title}
             </Text>
           ) : (
@@ -384,22 +449,14 @@ function AdventureCard({
             </Paragraph>
           )}
 
-          {row.focusLabel ? (
-            <Text fontSize={12} color="textSecondary">
-              {row.focusLabel}
-            </Text>
-          ) : null}
-
           {item.coverMissing ? (
             // Its preview is of an empty quest: no duration, no XP, and the way to the repair.
             <Text fontSize={13} color="textSecondary">
               {t("adventures.missing_quest_own")}
             </Text>
           ) : (
-            <AdventureFooter meta={metaLabel} xp={row.programme ? null : row.xpLabel} />
+            <PosterFacts row={row} meta={metaLabel} underWay={progress !== null} />
           )}
-
-          {row.boss ? <BossLine boss={row.boss} /> : null}
         </YStack>
         {footer}
       </Card>
@@ -555,13 +612,9 @@ function ChapterRow({
 }) {
   const { t } = useTranslation();
   const { row } = chapter;
-  const label = t("adventures.chapter_of", { number: chapter.number, total: chapter.total });
-  const status =
-    chapter.state === "done"
-      ? row.starsLabel
-      : chapter.state === "after"
-        ? row.afterLabel
-        : row.stepsLabel;
+  // Its place says the order: above the poster it came before, under it it comes after.
+  const label = t("adventures.chapter_number", { number: chapter.number });
+  const status = chapter.state === "after" ? row.afterLabel : null;
   return (
     <XStack
       testID="adventures-chapter-row"
@@ -574,7 +627,14 @@ function ChapterRow({
       borderColor="borderStrong"
       opacity="press:0.92"
       accessibilityRole="button"
-      accessibilityLabel={[label, row.goalLabel ?? row.title, status].filter(Boolean).join(", ")}
+      accessibilityLabel={[
+        label,
+        row.goalLabel ?? row.title,
+        status,
+        chapter.state === "done" ? row.starsLabel : null,
+      ]
+        .filter(Boolean)
+        .join(", ")}
       onPress={() => onPressAdventure(row.adventure.id)}
     >
       <YStack width={48} height={48} rounded="2" overflow="hidden" bg="background">
@@ -590,12 +650,17 @@ function ChapterRow({
       </YStack>
       <YStack flex={1} gap="1">
         <Text fontSize={12} fontWeight="700" color="textSecondary" numberOfLines={1}>
-          {[label, status].filter(Boolean).join(" · ")}
+          {label}
         </Text>
-        <Text fontWeight="700" fontSize={15} color="text" numberOfLines={2}>
+        <Text fontSize={14} color="text" numberOfLines={2}>
           {row.goalLabel ?? row.title}
         </Text>
       </YStack>
+      {chapter.state === "done" && row.starsLabel ? (
+        <Text fontSize={12} fontWeight="700" color="resourceGold">
+          {row.starsLabel}
+        </Text>
+      ) : null}
       <ChevronRight size={16} color="textSecondary" />
     </XStack>
   );

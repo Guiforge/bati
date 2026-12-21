@@ -7,9 +7,9 @@ import { BackHandler, ScrollView, useWindowDimensions } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { type ColorTokens, H2, XStack, YStack } from "tamagui";
 import { AdventureFooter } from "@/components/adventures/AdventureFooter";
-import { BossLine } from "@/components/adventures/BossLine";
+import { BossMedallion } from "@/components/adventures/BossMedallion";
 import { BossPanel } from "@/components/adventures/BossPanel";
-import { bossOf } from "@/components/adventures/bossOf";
+import { bossArt } from "@/components/adventures/bossOf";
 import { DoneToday } from "@/components/adventures/DoneToday";
 import { focusLabel } from "@/components/adventures/focusLabel";
 import { RunGains } from "@/components/adventures/RunGains";
@@ -30,12 +30,7 @@ import { ChevronLeft, Pencil, Sparkles } from "@/components/icons";
 import { goalOf, PROGRAMMES } from "@/constants/adventureShelves";
 import { type ArtSource, getAdventureAsset, getStepArt } from "@/constants/assetMap";
 import { DIFFICULTY_TEXT_TOKENS } from "@/constants/rawColors";
-import type {
-  ActiveAdventureRun,
-  AdventureDetails,
-  AdventureStepTemplate,
-  TrainingFocus,
-} from "@/db";
+import type { ActiveAdventureRun, AdventureDetails, AdventureStepTemplate } from "@/db";
 import {
   Difficulty,
   getActiveAdventureRun,
@@ -120,8 +115,6 @@ type LoadState =
   | ({ status: "loading"; details: AdventureDetails | null } & LoadedData)
   | ({ status: "ready"; details: AdventureDetails } & LoadedData)
   | ({ status: "error"; details: AdventureDetails | null; message: string } & LoadedData);
-
-const EMPTY_FOCUS: TrainingFocus = { archetype: null, muscles: [] };
 
 function levelLabel(level: Difficulty, t: TFunction) {
   if (level === Difficulty.Easy) return t("quests.level_easy");
@@ -715,13 +708,12 @@ export default function AdventureDetailsScreen() {
   }, [run]);
   const isBoss = details?.adventure.kind === "boss";
   const bossFight = state.bossFight;
-  const focusText = focusLabel(details?.adventure.focus ?? EMPTY_FOCUS, language, t, goal);
   const heroImage = resolveImage(details?.adventure.imagePath, getAdventureAsset);
   // Done, and nobody walking it again: the page says what it brought and leads on to the next one.
   const finished = !run && finishedCount > 0;
   const doneToday = run !== null && stepDoneToday(run.steps);
   const isProgramme = details != null && !isOwn && details.adventure.enTitle in PROGRAMMES;
-  const bossAhead = details && isProgramme ? bossOf(details.adventure, langKey) : null;
+  const bossAhead = details && isProgramme ? bossArt(details.adventure) : null;
   // Undefined while the hero's days are read; no pace for a road shorter than its first week.
   const perWeek = pace === undefined ? 0 : (pace ?? SESSIONS_PER_WEEK);
   const showPace = !finished && perWeek > 0 && effectiveSteps.length > perWeek;
@@ -1022,6 +1014,9 @@ export default function AdventureDetailsScreen() {
                       <Stars count={finishedCount} />
                     </YStack>
                   ) : null}
+                  {/* Before the first swing there is no fight to show: its face, the programme's
+                      promise, as on the poster. */}
+                  {bossFight || finished || !bossAhead ? null : <BossMedallion art={bossAhead} />}
                 </YStack>
               ) : null}
 
@@ -1129,15 +1124,9 @@ export default function AdventureDetailsScreen() {
                   ) : null}
 
                   {description && !finished && !run ? (
-                    <Paragraph color="text" size="4" lineHeight="22px">
+                    <Paragraph color="textSecondary" size="3">
                       {description}
                     </Paragraph>
-                  ) : null}
-
-                  {focusText && !finished && !run ? (
-                    <Text fontSize={13} color="textSecondary">
-                      {focusText}
-                    </Text>
                   ) : null}
 
                   {/* The pitch sold the road; once on it, the next session comes first. */}
@@ -1150,10 +1139,6 @@ export default function AdventureDetailsScreen() {
                   ) : finished ? null : (
                     <AdventureFooter meta={metaLabel} xp={xpLabel} />
                   )}
-
-                  {/* Before the first swing there is no fight to show: its face and name, the
-                      programme's promise. */}
-                  {bossFight || finished || !bossAhead ? null : <BossLine boss={bossAhead} />}
 
                   {/* Who waits at the end, how far through it you are, and what it is weak to. */}
                   {bossFight ? (

@@ -180,9 +180,11 @@ poster is the chapter under way, else the first not played, tagged "Chapter 1 of
 chapters are rows inside the same card, a chapter before above the poster and a later one under it,
 each its own door. Chapter 1 stays on the poster when the journal opens chapter 2 early, so every
 series reads the same way. The carousel lost: its peek was unreadable, and a second scroll axis over
-full-width posters is how a swipe opens one. A programme's poster and page name the monster at the
-end by its painting ("Boss at the end: The Iron Baron", `components/adventures/bossOf.ts`), and the
-page puts the goal on the art and the story's name under it, as the poster does.
+full-width posters is how a swipe opens one. A programme's poster and page show the monster at the
+end as its painting's face in a ring, top right of the art, unnamed until the fight
+(`components/adventures/BossMedallion.tsx`). Under the art, little text and quiet: the story's name
+in grey, then weeks, minutes and kit behind icons; the kind is the filter's, the muscles are on each
+session. The page puts the goal on the art and the story's name under it, as the poster does.
 
 Two more rules on top of a programme's: no Table Row in a later chapter (Superman W pulls instead,
 decided 2026-12-20), and three rounds everywhere a pull-up is written, since negatives are new to the

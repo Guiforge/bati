@@ -325,7 +325,10 @@ describe("the sections", () => {
         ">The Second",
       ]);
       expect(screen.getByText("Chapter 1 of 2")).toBeTruthy();
-      expect(screen.getByText("Chapter 2 of 2 · After chapter 1")).toBeTruthy();
+      // Its place under the poster says the order; the words are for a screen reader.
+      expect(screen.getByTestId("adventures-chapter-row").props.accessibilityLabel).toBe(
+        "Chapter 2, The Second, After chapter 1",
+      );
       // One card for the series: the second chapter is not a poster of its own.
       expect(screen.getAllByText("The Second")).toHaveLength(1);
     });
@@ -361,21 +364,20 @@ describe("the sections", () => {
       await mount();
       await screen.findByText("The Golem");
       const row = screen.getByTestId("adventures-chapter-row");
-      expect(row.props.accessibilityLabel).toBe(
-        "Chapter 1 of 2, Work towards your first pull-up, ★",
-      );
+      expect(row.props.accessibilityLabel).toBe("Chapter 1, Work towards your first pull-up, ★");
       expect(screen.queryByTestId("adventures-past-header")).toBeNull();
     });
   });
 
   describe("the boss", () => {
-    test("a programme names the painted monster at its end", async () => {
+    test("a programme shows the painted monster at its end, without its name", async () => {
       mockAdventures.mockResolvedValue([
         { ...gallery[2], kind: "boss", bossImagePath: "assets/images/bosses/stone_golem.webp" },
       ]);
       mockProgress.mockResolvedValue([]);
       await mount();
-      expect(await screen.findByText(/^Boss at the end: \S/)).toBeTruthy();
+      const medallion = await screen.findByTestId("adventure-boss-medallion");
+      expect(medallion.props.accessibilityLabel).toBe("A boss at the end");
     });
 
     test("a route promises no one", async () => {
@@ -383,7 +385,7 @@ describe("the sections", () => {
       mockProgress.mockResolvedValue([]);
       await mount();
       await screen.findByText("The Highest Branch");
-      expect(screen.queryByTestId("adventure-boss-line")).toBeNull();
+      expect(screen.queryByTestId("adventure-boss-medallion")).toBeNull();
     });
   });
 });

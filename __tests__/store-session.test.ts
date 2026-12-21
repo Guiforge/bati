@@ -2264,28 +2264,33 @@ describe("useSessionStore", () => {
 
     test("offered after a first set with reps to spare, not after one that only met it", () => {
       const easy = set(13);
-      expect(offersClimb(slot, easy, [easy])).toBe(true);
+      expect(offersClimb(slot, easy, [easy], 3)).toBe(true);
       const met = set(12);
-      expect(offersClimb(slot, met, [met])).toBe(false);
+      expect(offersClimb(slot, met, [met], 3)).toBe(false);
       const missed = set(8);
-      expect(offersClimb(slot, missed, [missed])).toBe(false);
+      expect(offersClimb(slot, missed, [missed], 3)).toBe(false);
     });
 
     test("met at the top of the band is easy enough too", () => {
       assert(slot);
       const atTop = { ...slot, target: { type: "reps", value: 14 } } as typeof slot;
       const met = set(14);
-      expect(offersClimb(atTop, met, [met])).toBe(true);
+      expect(offersClimb(atTop, met, [met], 3)).toBe(true);
+    });
+
+    test("a quest of one round never offers it: the slot does not come back", () => {
+      const easy = set(15);
+      expect(offersClimb(slot, easy, [easy], 1)).toBe(false);
     });
 
     test("only after the slot's first set, and never on a pinned or written movement", () => {
       assert(slot);
       const first = set(10);
       const second = set(15);
-      expect(offersClimb(slot, second, [first, second])).toBe(false);
+      expect(offersClimb(slot, second, [first, second], 3)).toBe(false);
       const easy = set(15);
-      expect(offersClimb({ ...slot, pinnedOver: { id: 1 } } as never, easy, [easy])).toBe(false);
-      expect(offersClimb({ ...slot, climb: undefined }, easy, [easy])).toBe(false);
+      expect(offersClimb({ ...slot, pinnedOver: { id: 1 } } as never, easy, [easy], 3)).toBe(false);
+      expect(offersClimb({ ...slot, climb: undefined }, easy, [easy], 3)).toBe(false);
     });
 
     test("taken at the rest, the slot runs the rung above from the next round, offered no more", async () => {

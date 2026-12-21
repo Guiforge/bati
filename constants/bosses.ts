@@ -94,6 +94,21 @@ export function bossLocalizedName(
   return tier >= 1 ? BOSSES[key].legendaryName : BOSSES[key].name;
 }
 
+/** Painted bosses whose name is feminine where words agree (fr, es, ru): "La Grande-Duchesse". */
+const FEMININE: ReadonlySet<BossAssetKey> = new Set(["high_duchess", "shadow_serpent"]);
+
+/**
+ * The i18next `context` for a word that agrees with the boss ("VAINCUE"), or nothing for the
+ * masculine default. A boss the hero named is not the painting's: its name may be anything.
+ */
+export function bossGender(
+  imagePath: string | null | undefined,
+  heroName?: string | null,
+): "female" | undefined {
+  const key = getBossKey(imagePath);
+  return key && !heroName && FEMININE.has(key) ? "female" : undefined;
+}
+
 /** The boss's own voice, or the golem's as a stand-in for unpainted content. */
 export function bossVoice(imagePath: string): BossVoice {
   return BOSSES[getBossKey(imagePath) ?? "stone_golem"];

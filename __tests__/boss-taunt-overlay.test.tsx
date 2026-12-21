@@ -2,7 +2,7 @@ import { act, render } from "@testing-library/react-native";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 import { TamaguiProvider } from "tamagui";
 import { BossTauntOverlay } from "@/components/session/BossTauntOverlay";
-import { REST_BOSS_STRIP_HEIGHT, REST_HEADER_HEIGHT } from "@/components/session/sessionArt";
+import { REST_HEADER_HEIGHT } from "@/components/session/sessionArt";
 import { BOSSES } from "@/constants/bosses";
 import type { BossFight, DamageResult } from "@/db/bossFights";
 import { useSessionStore } from "@/stores/session";
@@ -115,7 +115,7 @@ describe("BossTauntOverlay", () => {
     expect(getByText(GOLEM.idle.en[0])).toBeTruthy();
   });
 
-  it("on a rest the bubble starts under the boss strip, so the health bar stays whole", async () => {
+  it("on a rest the bubble sits over the header, clear of the boss strip and the clock", async () => {
     const { getByText } = await renderOverlay();
     await act(() => {
       useSessionStore.setState({ status: "resting", lastDamageResult: makeHit() });
@@ -128,7 +128,20 @@ describe("BossTauntOverlay", () => {
       top = style.find((st) => st && typeof st.top === "number")?.top;
       node = node.parent as typeof node;
     }
-    expect(top).toBeGreaterThanOrEqual(REST_HEADER_HEIGHT + REST_BOSS_STRIP_HEIGHT);
+    expect(top).toBeLessThan(REST_HEADER_HEIGHT);
+  });
+
+  it("the blow that fells it gets its leaving line, never a taunt", async () => {
+    const { getByText, queryByText } = await renderOverlay();
+    await act(() => {
+      useSessionStore.setState({
+        status: "resting",
+        bossFight: makeBossFight(0),
+        lastDamageResult: makeHit({ newHp: 0, defeated: true }),
+      });
+    });
+    expect(getByText(GOLEM.departure.en)).toBeTruthy();
+    expect(queryByText(GOLEM.enrage.en[0])).toBeNull();
   });
 
   it("picks the pool from what the hit actually was", async () => {

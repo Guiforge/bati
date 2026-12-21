@@ -281,7 +281,7 @@
     "filter_duration_medium": "≤ 30 Min.",
     "filter_duration_long": "30 Min.+",
     "rest": "Pause {{duration}}",
-    "more_movements": "+{{count}}",
+    "more_movements": "+{{n}}",
     "estimate": "≈ {{duration}}",
     "reward_xp": "+{{count}} XP",
     "reward_xp_per_minute": "{{count}} XP pro Minute",

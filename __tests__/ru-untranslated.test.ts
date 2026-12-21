@@ -38,6 +38,7 @@ const EXCEPTIONS: Record<string, string> = {
   "journal.level_meta": "'a / b XP', unit only",
   "journal.moved_xp": "'+N XP', unit only",
   "village.bar_end_xp": "'N XP', unit only",
+  "quests.more_movements": "'+N', a number only",
   // Placeholders and punctuation, no word to translate.
   "oath.card_progress": "'a / b'",
   "quests.estimate": "'≈ duration'",

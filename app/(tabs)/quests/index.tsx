@@ -265,7 +265,7 @@ function buildQuestMeta(
     // The metaLabel's count can be cut off by the kit before it: the row says what it hides.
     moreLabel:
       served.length > MAX_THUMBS
-        ? t("quests.more_movements", { count: served.length - MAX_THUMBS })
+        ? t("quests.more_movements", { n: served.length - MAX_THUMBS })
         : null,
     movementsLabel: served.map((ex) => localizedName(ex, language)).join(", "),
     xpLabel: t("quests.reward_xp", { count: formatCount(language, xp) }),

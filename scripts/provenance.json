@@ -18570,13 +18570,13 @@
   "content/village/buildings/armory/legendary.jour.webp": {
     "model": "flux-3-image (Black Forest Labs (direct API))",
     "derived_from": "docs/designs/village-buildings/armory/final/legendary_t2_v2.png",
-    "how": "the final painting of the stage placed on the family canvas, re-encoded WebP q90. The edge of the ground was cleaned by mask (grey footprint plate, straight diamond edge, key magenta fringe; scripts/bld/sans_losange.py), without FLUX. PR4 (Dec 2026): the open walls got a roof by collage, no paint call: the mythic stage's two plank roofs and the tower wall between them, moved down one storey (115 px) and pasted over (docs/architecture/engine/g8-look/tracks/pr4-paint/roofs.py); its night from the mythic night the same way.",
+    "how": "the final painting of the stage placed on the family canvas, re-encoded WebP q90. The edge of the ground was cleaned by mask (grey footprint plate, straight diamond edge, key magenta fringe; scripts/bld/sans_losange.py), without FLUX. PR4 (Dec 2026): the open walls got a roof by collage, no paint call: the mythic stage's two plank roofs and the tower wall between them, moved down one storey (115 px) and pasted over (docs/architecture/engine/g8-look/tracks/pr4-paint/roofs.py); the four empty lantern brackets they carry and the frayed straw past the eave beams' ends left out or covered by the eave further along it; its night from the mythic night the same way.",
     "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
   },
   "content/village/buildings/armory/legendary.nuit.webp": {
     "model": "flux-3-image (Black Forest Labs (direct API))",
     "derived_from": "docs/designs/village-buildings/armory/final/legendary_t2_v2.png",
-    "how": "its night, rebuilt offline from the shipped day sprite by scripts/bld/relight.py: famille_jour.nuit, the day painting's own lights (fires, lit panes, lanterns) kept by an emissive key with a small warm halo, and a warm rim from the ground pool at the stage anchor; alpha identical, no FLUX. The edge of the ground was cleaned by mask (grey footprint plate, straight diamond edge, key magenta fringe; scripts/bld/sans_losange.py), without FLUX. Its lit windows and doorways are a flux-3-image-klein night repaint pasted only under soft discs around the hand.json pane_/doorway_ points of the stage (G8L-05b, docs/architecture/engine/g8-look/tracks/g8l-05b), candidate 2 of attempt 1, prompt in paint.py; alpha identical. G8L-16: its lit openings lifted toward the warm light and bloomed on the wall around (relight.fenetres), and pale floors darkened and warmed where listed (relight.creme), by docs/architecture/engine/g8-look/tracks/g8l-16/windows.py; alpha identical, no FLUX. PR4 (Dec 2026): the open walls got a roof by collage, no paint call: the mythic stage's two plank roofs and the tower wall between them, moved down one storey (115 px) and pasted over (docs/architecture/engine/g8-look/tracks/pr4-paint/roofs.py); its night from the mythic night the same way.",
+    "how": "its night, rebuilt offline from the shipped day sprite by scripts/bld/relight.py: famille_jour.nuit, the day painting's own lights (fires, lit panes, lanterns) kept by an emissive key with a small warm halo, and a warm rim from the ground pool at the stage anchor; alpha identical, no FLUX. The edge of the ground was cleaned by mask (grey footprint plate, straight diamond edge, key magenta fringe; scripts/bld/sans_losange.py), without FLUX. Its lit windows and doorways are a flux-3-image-klein night repaint pasted only under soft discs around the hand.json pane_/doorway_ points of the stage (G8L-05b, docs/architecture/engine/g8-look/tracks/g8l-05b), candidate 2 of attempt 1, prompt in paint.py; alpha identical. G8L-16: its lit openings lifted toward the warm light and bloomed on the wall around (relight.fenetres), and pale floors darkened and warmed where listed (relight.creme), by docs/architecture/engine/g8-look/tracks/g8l-16/windows.py; alpha identical, no FLUX. PR4 (Dec 2026): the open walls got a roof by collage, no paint call: the mythic stage's two plank roofs and the tower wall between them, moved down one storey (115 px) and pasted over (docs/architecture/engine/g8-look/tracks/pr4-paint/roofs.py); the four empty lantern brackets they carry and the frayed straw past the eave beams' ends left out or covered by the eave further along it; its night from the mythic night the same way.",
     "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
   },
   "content/village/buildings/armory/mythic.jour.webp": {
@@ -21470,13 +21470,13 @@
   "content/village/buildings/windmill/elements/sails_mythic.jour.webp": {
     "model": "gpt-image-2.6-sunburst (OpenAI Images API), the mythic body's painting",
     "derived_from": "content/village/buildings/windmill/mythic.jour.webp (as shipped before PR4, git 840732a1e)",
-    "how": "PR4 (Dec 2026): the sails painted into the mythic body as a turning sprite: its upper right arm straightened, set four times at right angles about the painted gold hub, turned back to the painted pose, square 770 px centred on the pivot (docs/architecture/engine/g8-look/tracks/pr4-paint/mythic_sails.py), no paint call.",
+    "how": "PR4 (Dec 2026): the sails painted into the mythic body as a turning sprite: its upper right arm straightened, set four times at right angles about the painted gold hub, the arms grown 1.22 times (the engine squashes turning sails to 0.62 across: at the painting's size the cross read a third smaller than the painted one), turned back to the painted pose, square 939 px centred on the pivot (docs/architecture/engine/g8-look/tracks/pr4-paint/mythic_sails.py), no paint call.",
     "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0"
   },
   "content/village/buildings/windmill/elements/sails_mythic.nuit.webp": {
     "model": "gpt-image-2.6-sunburst (OpenAI Images API), the mythic body's painting",
     "derived_from": "content/village/buildings/windmill/mythic.jour.webp (as shipped before PR4, git 840732a1e)",
-    "how": "PR4 (Dec 2026): the sails painted into the mythic body as a turning sprite: its upper right arm straightened, set four times at right angles about the painted gold hub, turned back to the painted pose, square 770 px centred on the pivot (docs/architecture/engine/g8-look/tracks/pr4-paint/mythic_sails.py), no paint call. Its night: the day sprite times the painted sails' own night-to-day ratio per channel (median over the arm it is cut from).",
+    "how": "PR4 (Dec 2026): the sails painted into the mythic body as a turning sprite: its upper right arm straightened, set four times at right angles about the painted gold hub, the arms grown 1.22 times (the engine squashes turning sails to 0.62 across: at the painting's size the cross read a third smaller than the painted one), turned back to the painted pose, square 939 px centred on the pivot (docs/architecture/engine/g8-look/tracks/pr4-paint/mythic_sails.py), no paint call. Its night: the day sprite times the painted sails' own night-to-day ratio per channel (median over the arm it is cut from).",
     "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0"
   },
   "content/village/buildings/windmill/elements/sails_rough.jour.webp": {
@@ -23511,11 +23511,6 @@
     "model": "generate-skirts",
     "derived_from": ["content/village/map/dressing.json", "content/village/buildings/castle_wall"]
   },
-  "content/village/generated/skirts/2476c7e69277a60d.webp": {
-    "provider": "engine",
-    "model": "generate-skirts",
-    "derived_from": ["content/village/map/dressing.json", "content/village/buildings/armory"]
-  },
   "content/village/generated/skirts/250099f595f5ce3b.webp": {
     "provider": "engine",
     "model": "generate-skirts",
@@ -24026,6 +24021,11 @@
     "model": "generate-skirts",
     "derived_from": ["content/village/map/dressing.json", "content/village/buildings/observatory"]
   },
+  "content/village/generated/skirts/8704d92d7d468545.webp": {
+    "provider": "engine",
+    "model": "generate-skirts",
+    "derived_from": ["content/village/map/dressing.json", "content/village/buildings/armory"]
+  },
   "content/village/generated/skirts/872ecba62fd2df2f.webp": {
     "provider": "engine",
     "model": "generate-skirts",
@@ -24213,6 +24213,11 @@
       "content/village/buildings/training_dummy"
     ]
   },
+  "content/village/generated/skirts/b75f9013a484f6e6.webp": {
+    "provider": "engine",
+    "model": "generate-skirts",
+    "derived_from": ["content/village/map/dressing.json", "content/village/buildings/armory"]
+  },
   "content/village/generated/skirts/b862bf61576ae609.webp": {
     "provider": "engine",
     "model": "generate-skirts",
@@ -24373,11 +24378,6 @@
     "derived_from": ["content/village/map/dressing.json", "content/village/buildings/fountain"]
   },
   "content/village/generated/skirts/d7b535cf7626d41f.webp": {
-    "provider": "engine",
-    "model": "generate-skirts",
-    "derived_from": ["content/village/map/dressing.json", "content/village/buildings/armory"]
-  },
-  "content/village/generated/skirts/d7bb78a053541122.webp": {
     "provider": "engine",
     "model": "generate-skirts",
     "derived_from": ["content/village/map/dressing.json", "content/village/buildings/armory"]

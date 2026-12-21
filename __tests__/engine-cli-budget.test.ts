@@ -359,6 +359,8 @@ describe("budget command output", () => {
   // and standard, so the ceilings come down to the margin rule: 125 to 124 active, 126 to 125 mounted
   // 2026-12-04: pathViews 165 to 160, the measure 145 x 1.10 (a shrink, lead's call)
   // 2026-12-04, owner: standard mountedAnimatedHosts 123 to 124, twelve villagers at level 12 (phone measure M15)
+  // PR4 (2026-12-21, pending the owner's yes): standard mountedAnimatedHosts 124 to 125, the golden mill's sails
+  // turn at ranks 9 and 10 (one rotate host at levels 9 to 12; rich measures 125 too). Not measured on a phone.
   const TODAY = {
     lite: {
       activeAnimatedHosts: 79,
@@ -394,7 +396,7 @@ describe("budget command output", () => {
       dimmedImageHosts: 55,
       distinctDecodePairs: 52,
       largestSvgScreens: 1,
-      mountedAnimatedHosts: 124,
+      mountedAnimatedHosts: 125,
       pathViews: 160,
       svgCount: 100,
       svgDrawnScreens: 1.4,

@@ -139,7 +139,9 @@ export function RestView() {
   // The slot the last set was on, by the index `completeExercise` recorded.
   const lastSlot = lastResult ? quest.exercises[lastResult.sortOrder] : undefined;
   const climb =
-    !lastSetSkipped && offersClimb(lastSlot, lastResult, results) ? lastSlot?.climb : undefined;
+    !lastSetSkipped && offersClimb(lastSlot, lastResult, results, quest.rounds)
+      ? lastSlot?.climb
+      : undefined;
   const copy = restCopy(isFinal, isRoundRest);
   const onlyBeforeAMovement = isFinal ? "none" : "flex";
 

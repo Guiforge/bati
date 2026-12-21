@@ -78,7 +78,7 @@ describe("session art geometry", () => {
    * ponytail: text scan, the same trade `android-permissions.test.ts` makes. A rendered assertion
    * would need a layout pass jest does not run.
    */
-  it("the rest header is built from the constant the bubble anchors to", () => {
+  it("the rest header is built from its constant, and the bubble sits inside it", () => {
     const rest = fs.readFileSync(
       path.resolve(__dirname, "..", "components", "session", "RestView.tsx"),
       "utf8",
@@ -89,7 +89,8 @@ describe("session art geometry", () => {
     );
 
     expect(rest).toContain("height={insets.top + REST_HEADER_HEIGHT}");
-    expect(overlay).toContain("REST_HEADER_HEIGHT");
+    // Over the header, not under the strip: there it covered the clock (audit 2026-12-21).
+    expect(overlay).toContain("top: insets.top + 8");
     // And the arena stays off the rest screen, which is what makes the two headers comparable.
     expect(rest).not.toContain("BossArena");
     expect(REST_HEADER_HEIGHT).toBeGreaterThan(0);

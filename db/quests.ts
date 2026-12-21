@@ -1239,6 +1239,15 @@ export function movementRef(e: Exercise): MovementRef {
   };
 }
 
+async function dropClimbsWithoutKit(slots: QuestExercise[]): Promise<void> {
+  if (!slots.some((slot) => slot.climb)) return;
+  const saved = await preferences.getOwnedEquipment();
+  const owned = saved === null ? null : new Set<EquipmentCode>(saved);
+  for (const slot of slots) {
+    if (slot.climb && !canDo(slot.climb.exercise.equipment, owned)) slot.climb = undefined;
+  }
+}
+
 export async function getQuestById(id: number, userLevel: UserLevel): Promise<Quest | null> {
   // Join quests -> quest_exercises -> exercises -> exercise_muscles and aggregate.
   const rows = await db
@@ -1346,6 +1355,12 @@ export async function getQuestById(id: number, userLevel: UserLevel): Promise<Qu
       qex.exercise.muscles.push(r.muscle);
     }
   }
+
+  // "Too easy?" offers one rung up or nothing: never a movement the hero said they have no kit
+  // for (a hero with no bar on Table Row was offered Inverted Row). Not two rungs either.
+  // shortcut: the ladder itself (`journal.served`) still ignores kit, so an earned Table Row
+  // serves Inverted Row without a bar; fix it there if heroes without a bar report it.
+  await dropClimbsWithoutKit(quest.exercises);
 
   setCached(`quest:${id}:${userLevel}`, quest);
   return quest;

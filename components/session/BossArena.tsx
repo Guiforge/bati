@@ -11,6 +11,7 @@ import { GameIcon } from "@/components/common/GameIcon";
 import { ImageViewer } from "@/components/common/ImageViewer";
 import { Shield, Swords, Target, Zap } from "@/components/icons";
 import { getBossAsset } from "@/constants/assetMap";
+import { bossGender } from "@/constants/bosses";
 import { rawColors } from "@/constants/rawColors";
 import type { BossArt } from "@/db/bossVoice";
 import type { MuscleCode } from "@/db/schema";
@@ -332,6 +333,7 @@ export function BossArena({
         />
 
         <StatusLine
+          gender={bossGender(bossImagePath)}
           isEnraged={isEnraged}
           isDown={isDown}
           weaknessMuscle={weaknessMuscle}
@@ -378,7 +380,8 @@ export function BossArena({
 /**
  * One status line that swaps content instead of adding a row: the arena must not change height
  * when the boss enrages, or the CTA below it starts moving mid-workout. Every branch is pinned to
- * the same height for that reason, including the empty one.
+ * the same height for that reason, including the empty one. A floor, not a height: at 130 %
+ * a fixed 16 cut the top of the "J" of "Jambes".
  *
  * Resistance shows here alongside weakness. It has always halved damage on the resisted muscle and
  * has never once said so — `resistancePenalty` rode in `DamageResult` and `boss.resistance` sat
@@ -389,11 +392,13 @@ export function BossArena({
  * screen reader.
  */
 function StatusLine({
+  gender,
   isEnraged,
   isDown,
   weaknessMuscle,
   resistanceMuscle,
 }: {
+  gender: "female" | undefined;
   isEnraged: boolean;
   isDown?: boolean;
   weaknessMuscle?: MuscleCode | null;
@@ -403,10 +408,10 @@ function StatusLine({
 
   if (isDown) {
     return (
-      <XStack items="center" gap="1" height={16}>
+      <XStack items="center" gap="1" minH={16}>
         <Swords size={13} color="resourceGold" />
         <AppText fontSize={11} fontWeight="700" color="resourceGold" textTransform="uppercase">
-          {t("boss.defeated")}
+          {t("boss.defeated", { context: gender })}
         </AppText>
       </XStack>
     );
@@ -414,10 +419,10 @@ function StatusLine({
 
   if (isEnraged) {
     return (
-      <XStack items="center" gap="1" height={16}>
+      <XStack items="center" gap="1" minH={16}>
         <GameIcon name="flame" size={13} color="error" />
         <AppText fontSize={11} fontWeight="700" color="error" textTransform="uppercase">
-          {t("boss.enraged")}
+          {t("boss.enraged", { context: gender })}
         </AppText>
       </XStack>
     );
@@ -432,7 +437,7 @@ function StatusLine({
       .join(", ");
 
     return (
-      <XStack items="center" gap="3" height={16} accessibilityLabel={label}>
+      <XStack items="center" gap="3" minH={16} accessibilityLabel={label}>
         {!!weaknessMuscle && (
           <XStack items="center" gap="1">
             <Target size={12} color="primaryText" />
@@ -454,7 +459,14 @@ function StatusLine({
   }
 
   // Held even when empty: the block must not resize once a weakness or an enrage appears.
-  return <YStack height={16} />;
+  // An invisible line of the same text, so the empty row grows with the font like the others.
+  return (
+    <XStack minH={16} accessible={false}>
+      <AppText fontSize={11} fontWeight="700" opacity={0}>
+        {" "}
+      </AppText>
+    </XStack>
+  );
 }
 
 /**

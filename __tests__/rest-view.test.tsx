@@ -181,6 +181,17 @@ describe("RestView", () => {
       const strip = view.getByTestId("rest-boss");
       expect(within(strip).getByText("Ember Drake")).toBeTruthy();
       expect(within(strip).getByTestId("boss-hp-fill")).toBeTruthy();
+      expect(within(strip).queryByTestId("rest-boss-down")).toBeNull();
+
+      // Felled by the last set: the empty gauge alone read as a boss still standing.
+      await act(() => {
+        const fight = useSessionStore.getState().bossFight;
+        assert(fight);
+        useSessionStore.setState({ bossFight: { ...fight, currentHp: 0 } });
+      });
+      expect(within(view.getByTestId("rest-boss")).getByTestId("rest-boss-down")).toHaveTextContent(
+        /^boss\.defeated/,
+      );
     });
   });
 

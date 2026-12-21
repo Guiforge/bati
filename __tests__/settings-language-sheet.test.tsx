@@ -49,6 +49,7 @@ test("one tap picks the language wanted, whichever it is, and the current one is
 
 test("a switch row shows a switch, not the words On or Off", async () => {
   await wrap(
+    // @ts-expect-error value is refused on a switch row; the runtime guard is what this test proves
     <SettingRow testID="row" icon={null} label="Sound" value="On" checked onPress={() => {}} />,
   );
   expect(screen.queryByText("On")).toBeNull();

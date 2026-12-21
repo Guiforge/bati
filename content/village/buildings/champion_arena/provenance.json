@@ -80,7 +80,7 @@
   "content/village/buildings/champion_arena/elements/gag_2.nuit.webp": {
     "model": "flux-3-image (Black Forest Labs (direct API))",
     "derived_from": "docs/designs/village-buildings/champion_arena/final/elements/gag_2.raw.png",
-    "how": "its night, graded offline by scripts/bld/integrate.py (famille_jour.nuit, no FLUX). The key magenta left in the cut-out was removed by mask (scripts/bld/sans_losange.py cle), without FLUX.",
+    "how": "its night, rebuilt offline from the shipped day element as its building's night is (2026-12-20, no FLUX): scripts/bld/relight.py rallumer with the element at its gag slot on the canvas of the stage it first shows on, so the ground pool at the stage's anchor lights it too, then the tone tools/engine/trophy-light.ts gives the rough night (family gain, side, fire spill, own colour, moon rim), which the bake does not run on elements; alpha identical.",
     "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
   },
   "content/village/buildings/champion_arena/elements/gag_3.jour.webp": {
@@ -92,7 +92,7 @@
   "content/village/buildings/champion_arena/elements/gag_3.nuit.webp": {
     "model": "flux-3-image (Black Forest Labs (direct API))",
     "derived_from": "docs/designs/village-buildings/champion_arena/final/elements/gag_3.raw.png",
-    "how": "its night, graded offline by scripts/bld/integrate.py (famille_jour.nuit, no FLUX)",
+    "how": "its night, rebuilt offline from the shipped day element as its building's night is (2026-12-20, no FLUX): scripts/bld/relight.py rallumer with the element at its gag slot on the canvas of the stage it first shows on, so the ground pool at the stage's anchor lights it too, then the tone tools/engine/trophy-light.ts gives the solid night (family gain, side, fire spill, own colour, moon rim), which the bake does not run on elements; alpha identical.",
     "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
   },
   "content/village/buildings/champion_arena/elements/gag_4.jour.webp": {
@@ -104,7 +104,7 @@
   "content/village/buildings/champion_arena/elements/gag_4.nuit.webp": {
     "model": "flux-3-image (Black Forest Labs (direct API))",
     "derived_from": "docs/designs/village-buildings/champion_arena/final/elements/gag_4.raw.png",
-    "how": "its night, graded offline by scripts/bld/integrate.py (famille_jour.nuit, no FLUX). The key magenta left in the cut-out was removed by mask (scripts/bld/sans_losange.py cle), without FLUX.",
+    "how": "its night, rebuilt offline from the shipped day element as its building's night is (2026-12-20, no FLUX): scripts/bld/relight.py rallumer with the element at its gag slot on the canvas of the stage it first shows on, so the ground pool at the stage's anchor lights it too, then the tone tools/engine/trophy-light.ts gives the grand night (family gain, side, fire spill, own colour, moon rim), which the bake does not run on elements; alpha identical.",
     "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
   },
   "content/village/buildings/champion_arena/elements/gag_5.jour.webp": {
@@ -116,7 +116,7 @@
   "content/village/buildings/champion_arena/elements/gag_5.nuit.webp": {
     "model": "flux-3-image (Black Forest Labs (direct API))",
     "derived_from": "docs/designs/village-buildings/champion_arena/final/elements/gag_5.raw.png",
-    "how": "its night, graded offline by scripts/bld/integrate.py (famille_jour.nuit, no FLUX)",
+    "how": "its night, rebuilt offline from the shipped day element as its building's night is (2026-12-20, no FLUX): scripts/bld/relight.py rallumer with the element at its gag slot on the canvas of the stage it first shows on, so the ground pool at the stage's anchor lights it too, then the tone tools/engine/trophy-light.ts gives the mythic night (family gain, side, fire spill, own colour, moon rim), which the bake does not run on elements; alpha identical.",
     "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
   },
   "content/village/buildings/champion_arena/elements/teaser_r2_post_stack.jour.webp": {
@@ -128,7 +128,7 @@
   "content/village/buildings/champion_arena/elements/teaser_r2_post_stack.nuit.webp": {
     "model": "flux-3-image (Black Forest Labs (direct API))",
     "derived_from": "docs/designs/village-buildings/champion_arena/final/elements/teaser_r2_post_stack.raw.png",
-    "how": "its night, graded offline by scripts/bld/integrate.py (famille_jour.nuit, no FLUX)",
+    "how": "its night, rebuilt offline from the shipped day element as its building's night is (2026-12-20, no FLUX): scripts/bld/relight.py rallumer with the element at its place on the stage's canvas, so the ground pool at the stage's anchor lights it too, then the tone tools/engine/trophy-light.ts gives the rough night (family gain, side, fire spill, own colour, moon rim), which the bake does not run on elements; alpha identical.",
     "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
   },
   "content/village/buildings/champion_arena/grand.jour.webp": {
@@ -146,13 +146,13 @@
   "content/village/buildings/champion_arena/mythic.jour.webp": {
     "model": "flux-3-image (Black Forest Labs (direct API))",
     "derived_from": "docs/designs/village-buildings/champion_arena/final/mythic_t5_v2.png",
-    "how": "the final painting of the stage placed on the family canvas, re-encoded WebP q90. The edge of the ground was cleaned by mask (grey footprint plate, straight diamond edge, key magenta fringe; scripts/bld/sans_losange.py), without FLUX. 2026-11-30 local retouch (pixel edit, no repaint): the painted orange light needle rising from the barrel removed, to transparency above the roofline (y under 456) and by per-row interpolation between the pixels either side of it (7 to 11 px half-width) over the building; the barrel and its engine flame untouched.",
+    "how": "the final painting of the stage placed on the family canvas, re-encoded WebP q90. The edge of the ground was cleaned by mask (grey footprint plate, straight diamond edge, key magenta fringe; scripts/bld/sans_losange.py), without FLUX. 2026-11-30 local retouch (pixel edit, no repaint): the painted orange light needle rising from the barrel removed, to transparency above the roofline (y under 456) and by per-row interpolation between the pixels either side of it (7 to 11 px half-width) over the building; the barrel and its engine flame untouched. 2026-12-20 local retouch (pixel edit, no repaint, no model call): the stretched column left by the 2026-11-30 interpolation rebuilt from the painting itself: tiers, lower arch and floor from the bay to its left (34 px over, moved down along the tiers' curve), the pier's own face and outlines with the beam's light divided out (from the painting before that retouch, f0be40279), its cornice from the frieze beside it, its turret from the one two bays to the right at 0.89 (a 10 px finial back over the dome); untouched outside x 425 to 470, y 440 to 796.",
     "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
   },
   "content/village/buildings/champion_arena/mythic.nuit.webp": {
     "model": "flux-3-image (Black Forest Labs (direct API))",
     "derived_from": "docs/designs/village-buildings/champion_arena/final/mythic_t5_v2.png",
-    "how": "its night, rebuilt offline from the shipped day sprite by scripts/bld/relight.py: famille_jour.nuit, the day painting's own lights (fires, lit panes, lanterns) kept by an emissive key with a small warm halo, and a warm rim from the ground pool at the stage anchor; alpha identical, no FLUX. The edge of the ground was cleaned by mask (grey footprint plate, straight diamond edge, key magenta fringe; scripts/bld/sans_losange.py), without FLUX. G8L-16: its lit openings lifted toward the warm light and bloomed on the wall around (relight.fenetres), and pale floors darkened and warmed where listed (relight.creme), by docs/architecture/engine/g8-look/tracks/g8l-16/windows.py; alpha identical, no FLUX. 2026-11-30 local retouch (pixel edit, no repaint): the painted orange light needle rising from the barrel removed, to transparency above the roofline (y under 456) and by per-row interpolation between the pixels either side of it (7 to 11 px half-width) over the building; the barrel and its engine flame untouched.",
+    "how": "its night, rebuilt offline from the shipped day sprite by scripts/bld/relight.py: famille_jour.nuit, the day painting's own lights (fires, lit panes, lanterns) kept by an emissive key with a small warm halo, and a warm rim from the ground pool at the stage anchor; alpha identical, no FLUX. The edge of the ground was cleaned by mask (grey footprint plate, straight diamond edge, key magenta fringe; scripts/bld/sans_losange.py), without FLUX. G8L-16: its lit openings lifted toward the warm light and bloomed on the wall around (relight.fenetres), and pale floors darkened and warmed where listed (relight.creme), by docs/architecture/engine/g8-look/tracks/g8l-16/windows.py; alpha identical, no FLUX. 2026-11-30 local retouch (pixel edit, no repaint): the painted orange light needle rising from the barrel removed, to transparency above the roofline (y under 456) and by per-row interpolation between the pixels either side of it (7 to 11 px half-width) over the building; the barrel and its engine flame untouched. 2026-12-20 local retouch (pixel edit, no repaint, no model call): the stretched column left by the 2026-11-30 interpolation relit (scripts/bld/relight.py) from the rebuilt day inside its box only, the shipped night kept outside it.",
     "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
   },
   "content/village/buildings/champion_arena/rough.jour.webp": {

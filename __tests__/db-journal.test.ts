@@ -384,6 +384,29 @@ describe("db/journal", () => {
     expect(report.lastBlow).toMatchObject({ value: 21, roundIndex: 2, healthBefore: 18 });
     expect(report.hurt.map((h) => h.damage)).toEqual([82, 18]);
 
+    // Each blow carries its own movement's names, read from the catalogue row, not retyped here.
+    const names = (id: number) =>
+      t.sqlite
+        .prepare(
+          "SELECT enName AS en, frName AS fr, deName AS de, esName AS es, zhName AS zh FROM exercises WHERE id = ?",
+        )
+        .get(id) as Record<"en" | "fr" | "de" | "es" | "zh", string>;
+    expect(names(pushups).fr).not.toBe("");
+    expect(report.lastBlow?.name).toMatchObject(names(pushups));
+    expect(report.hurt[0]?.name).toMatchObject(names(squat));
+    expect(report.hurt[1]?.name).toMatchObject(names(pushups));
+
+    // In Russian the report reads the catalogue's ruName, not the English name.
+    const ru = (id: number) =>
+      t.sqlite.prepare("SELECT ruName, enName FROM exercises WHERE id = ?").get(id) as {
+        ruName: string;
+        enName: string;
+      };
+    expect(ru(pushups).ruName).not.toBe("");
+    expect(ru(pushups).ruName).not.toBe(ru(pushups).enName);
+    expect(report.lastBlow?.name?.ru).toBe(ru(pushups).ruName);
+    expect(report.hurt[0]?.name?.ru).toBe(ru(squat).ruName);
+
     const earlier = await getCompletedSessionById(10);
     assert(earlier);
     expect(await journal().getKillReport(earlier)).toBeNull();
@@ -391,6 +414,64 @@ describe("db/journal", () => {
     const kills = await journal().getBossKills();
     expect(kills).toHaveLength(1);
     expect(kills[0]?.sessionId).toBe(11);
+  });
+
+  /** One boss killed in one session by the given blows, in log order. */
+  function killWith(blows: string): void {
+    const quest = t.sqlite.prepare("SELECT id FROM quests LIMIT 1").get() as { id: number };
+    t.sqlite.exec(`
+      DELETE FROM adventures WHERE id IN (900, 901, 902);
+      INSERT INTO adventures (id, questId, kind, enTitle, frTitle, sortOrder) VALUES (901, ${quest.id}, 'boss', 'Name Golem', 'Le Golem', 0);
+      INSERT INTO adventure_runs (id, adventureId, status, startedAt, finishedAt) VALUES (1, 901, 'finished', ${seconds(daysAgo(9))}, ${seconds(daysAgo(1))});
+      INSERT INTO boss_fights (id, adventureId, totalHp, currentHp, defeatedAt) VALUES (1, 901, 100, 0, ${seconds(daysAgo(1))});
+    `);
+    session(10, daysAgo(1));
+    t.sqlite.exec(`
+      INSERT INTO adventure_run_steps (runId, stepIndex, questId, status, completedSessionId) VALUES (1, 0, ${quest.id}, 'completed', 10);
+      INSERT INTO boss_damage_log (bossFightId, completedSessionId, exerciseId, damageDealt, roundIndex) VALUES ${blows};
+    `);
+  }
+
+  async function reportOfSession10() {
+    const { getCompletedSessionById } =
+      require("../db/completed") as typeof import("../db/completed");
+    const killing = await getCompletedSessionById(10);
+    assert(killing);
+    const report = await journal().getKillReport(killing);
+    assert(report);
+    return report;
+  }
+
+  test("a blow with no movement behind it has no name", async () => {
+    killWith("(1, 10, NULL, 100, 0)");
+    const report = await reportOfSession10();
+    expect(report.lastBlow?.name).toBeNull();
+    expect(report.hurt.map((h) => h.name)).toEqual([null]);
+  });
+
+  test("a hero's movement keeps the names it was written with", async () => {
+    const id = Number(
+      t.sqlite
+        .prepare(
+          `INSERT INTO exercises (enName, frName, deName, esName, zhName, enDescription, frDescription, creator, createdAt, updatedAt)
+           VALUES ('Hero Burpee', 'Burpee du héros', 'Held-Burpee', 'Burpee heroico', '英雄波比', '', '', 'hero', 1, 1)`,
+        )
+        .run().lastInsertRowid,
+    );
+    killWith(`(1, 10, ${id}, 100, 0)`);
+    const report = await reportOfSession10();
+    const kept = {
+      en: "Hero Burpee",
+      fr: "Burpee du héros",
+      de: "Held-Burpee",
+      es: "Burpee heroico",
+      zh: "英雄波比",
+    };
+    expect(report.lastBlow?.name).toMatchObject(kept);
+    expect(report.hurt[0]?.name).toMatchObject(kept);
+    // No Russian name written: ru stays empty so the screen falls back to English through pick.
+    expect(report.lastBlow?.name?.ru).toBe("");
+    expect(report.hurt[0]?.name?.ru).toBe("");
   });
 
   test("a hero boss with a name is reported under that name, in every language", async () => {

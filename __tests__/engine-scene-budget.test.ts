@@ -218,15 +218,22 @@ describe("budget, the five fixture levels stay inside every quality", () => {
 });
 
 describe("budget, exact values", () => {
-  test("level 12 day rich at rest: two cloud shadows, only the overlay's coins mounted animated, nothing active", () => {
+  // a turning sail (a slot part with a pivot) is one mounted animated host: the golden mill's since PR4
+  const sailHosts = (s: Scene) =>
+    all(s)
+      .filter((e) => e.kind === "building")
+      .flatMap((e) => e.slot)
+      .filter((p) => p.pivot).length;
+  test("level 12 day rich at rest: two cloud shadows, only the overlay's coins and the mill's sails mounted animated, nothing active", () => {
     const scene = compose(12, "day", "rich");
     const r = run(scene, "rich");
     expect(r.quality).toBe("rich");
     expect(r.lines.cloudShadows.value).toBe(2);
     expect(overlayByHand(scene, "day").animated).toBeGreaterThan(0);
     expect(r.lines.mountedAnimatedHosts.value).toBe(
-      overlayByHand(scene, "day").animated + streamHosts(scene),
+      overlayByHand(scene, "day").animated + streamHosts(scene) + sailHosts(scene),
     );
+    expect(sailHosts(scene)).toBe(1);
     expect(r.lines.activeAnimatedHosts.value).toBe(0);
     expect(r.lines.walkersPerWave.value).toBe(0);
     expect(r.perKind.cloudShadow).toEqual({

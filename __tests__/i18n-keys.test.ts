@@ -3,6 +3,7 @@ import { buildingCodes, equipmentCodes, movementPatterns, muscleCodes } from "@/
 import en from "@/locales/en.json";
 import { LOCALES } from "@/src/i18n/copy";
 import { APP_LANGUAGES } from "@/src/i18n/deviceLanguage";
+import { sourceFiles } from "./helpers/sourceFiles";
 
 // The app's own list of files, which `tsc` holds to one per language: a language added to
 // `APP_LANGUAGES` is in every test below with no edit here.
@@ -273,15 +274,9 @@ describe("i18n locale parity", () => {
  * template is `screen-keys.test.ts`'s job.
  */
 describe("keys named in the source", () => {
-  const { readdirSync, readFileSync } = require("node:fs") as typeof import("node:fs");
-  const { join } = require("node:path") as typeof import("node:path");
+  const { readFileSync } = require("node:fs") as typeof import("node:fs");
 
-  const sources = (dir: string): string[] =>
-    readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
-      const path = join(dir, entry.name);
-      if (entry.isDirectory()) return sources(path);
-      return /\.tsx?$/.test(entry.name) ? [path] : [];
-    });
+  const sources = (dir: string) => sourceFiles(dir, /\.tsx?$/);
 
   test("every literal t() key has an English string", () => {
     const enKeys = collectLeafKeys(en as unknown as JsonObject);

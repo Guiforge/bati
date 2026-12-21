@@ -98,7 +98,7 @@ const joinedName = (r: {
         fr: r.frName ?? "",
         de: r.deName ?? "",
         es: r.esName ?? "",
-        ru: r.enName,
+        ru: r.ruName ?? "",
         zh: r.zhName ?? "",
       };
 

@@ -20,7 +20,13 @@ type Building = {
   teasers: unknown[];
   [field: string]: unknown;
 };
-type Part = { part: string; visual: string; pivot?: readonly [number, number] };
+type Part = {
+  part: string;
+  visual: string;
+  pivot?: readonly [number, number];
+  squash?: number;
+  skewDeg?: number;
+};
 
 const bare = (b: Building) => {
   b.gag.beats = [];
@@ -32,6 +38,8 @@ type Run = {
   patch?: (b: Building) => void;
   input?: Partial<SceneInput>;
   bases?: Partial<Record<BuildingId, number>>;
+  /** Effect presets laid over the content's. */
+  presets?: Record<string, unknown>;
 };
 // The slot of one building as composeScene (the path the app calls) emits it.
 const slotOf = (id: string, rank: number, run: Run = {}): Part[] | undefined => {
@@ -40,6 +48,7 @@ const slotOf = (id: string, rank: number, run: Run = {}): Part[] | undefined => 
   const c = {
     ...content,
     buildingOf: (other: string) => (other === id ? b : content.buildingOf(other)),
+    effectsConfig: () => ({ ...content.effectsConfig(), ...run.presets }),
   } as unknown as Content;
   const input = { ...maxed, ...run.input, drawn: { [id]: rank } } as SceneInput;
   const scene = composeScene(input, c, { index: "dev", bases: run.bases ?? {} });
@@ -177,11 +186,9 @@ describe("gag and teaser (real forge content)", () => {
     ]);
     // rank 5 reaches the teaser's until: gone.
     expect(frontOf(slotOf("forge", 5))?.map((p) => p.visual)).toEqual(["elements/gag_4"]);
-    // G8L-77b: rank 9 is the mythic stage now; the r9 teaser is gone, the straight sword (gag_10) and the banner stand
-    expect(frontOf(slotOf("forge", 9))?.map((p) => p.visual)).toEqual([
-      "elements/gag_10",
-      "banner",
-    ]);
+    // G8L-77b: rank 9 is the mythic stage now; the r9 teaser is gone. The straight sword (gag_10) waits for rank 10
+    // (gag_10 gates moved 9 -> 10 in the village repair): rank 9 keeps gag_8 and the banner stand.
+    expect(frontOf(slotOf("forge", 9))?.map((p) => p.visual)).toEqual(["elements/gag_8", "banner"]);
   });
 
   test("two overlapping teasers show only the first", () => {
@@ -289,7 +296,35 @@ describe("other parts", () => {
     expect(parts(1)).toEqual([{ part: "parts", visual: "elements/sails_rough", pivot: [1, 1] }]);
   });
 
-  test("the windmill turns its sails from rough to legendary, its building.json has no sails", () => {
+  // PR4: sails painted facing the viewer turn in their own plane, not the wall's
+  test("a rotate preset's own disc plane rides on its part, each half alone; without one the part has none", () => {
+    const rotate = { kind: "rotate", turnsPerCycle: 0.5, restShare: 0, family: "mill" };
+    const presets = {
+      "sails.flat": { ...rotate, art: "elements/sails_rough", squash: 1.2 },
+      "sails.tilted": { ...rotate, art: "elements/sails_solid", skewDeg: -3 },
+    };
+    const patch = (b: Building) => {
+      bare(b);
+      turning(b, [
+        { from: at(1), use: "sails.rough", pivot: [1, 1] },
+        { from: at(3), use: "sails.flat", pivot: [2, 2] },
+        { from: at(5), use: "sails.tilted", pivot: [3, 3] },
+      ]);
+    };
+    const parts = (rank: number) =>
+      slotOf("forge", rank, { patch, presets })?.filter((p) => p.part === "parts");
+    expect(parts(1)).toStrictEqual([
+      { part: "parts", visual: "elements/sails_rough", pivot: [1, 1] },
+    ]);
+    expect(parts(3)).toStrictEqual([
+      { part: "parts", visual: "elements/sails_rough", pivot: [2, 2], squash: 1.2 },
+    ]);
+    expect(parts(5)).toStrictEqual([
+      { part: "parts", visual: "elements/sails_solid", pivot: [3, 3], skewDeg: -3 },
+    ]);
+  });
+
+  test("the windmill turns its sails from rough to mythic, its building.json has no sails", () => {
     const mill = content.buildingOf("windmill") as unknown as Building;
     expect(mill.sails).toEqual([]);
     const sail = (rank: number) =>
@@ -299,7 +334,7 @@ describe("other parts", () => {
       "elements/sails_solid",
       "elements/sails_grand",
       "elements/sails_legendary",
-      undefined,
+      "elements/sails_mythic",
     ]);
   });
 
@@ -483,6 +518,198 @@ describe("slot part boxes", () => {
     expect(all.filter((x) => x.s.box).length).toBeGreaterThan(20);
     expect(all.map((x) => [x.e.id, x.s.visual, x.s.box])).toEqual(
       all.map((x) => [x.e.id, x.s.visual, expectedBox(x.e, x.s, x.light)]),
+    );
+  });
+});
+
+// The rank-10 surprises: `gag_10` waits for the top rank (an upgrade's base 10), so the gag_9 under it shows at rank 9.
+// The stage ladders do not move: mythic stays at rank 9 (base 9 for an upgrade).
+describe("gag_10 waits for rank 10 (real content)", () => {
+  const RANKED = [
+    "archery_range",
+    "campfire",
+    "druid_grove",
+    "farm",
+    "forge",
+    "high_road",
+    "quarry",
+    "tent",
+    "training_dummy",
+    "well",
+    "windmill",
+    "wizard_tower",
+  ];
+  const UPGRADES = ["armory", "barn", "castle_wall", "fountain", "observatory", "watchtower"];
+  const WITH_GAG_9 = [
+    "campfire",
+    "druid_grove",
+    "fountain",
+    "high_road",
+    "observatory",
+    "tent",
+    "training_dummy",
+    "wizard_tower",
+  ];
+  // Village level 9: from 10 the campfire wears its crown, which carries no gag (buildings.ts crowned).
+  const input = { village: { ...maxed.village, villageLevel: 9 } };
+  const beat = (id: string, name: string) =>
+    (content.buildingOf(id) as unknown as Building).gag.beats.find(
+      (b) => (b as { visual: string }).visual === `elements/${name}`,
+    ) as { from: Gate } | undefined;
+  /** The gag visual shown at `top`: the building's top rank, an upgrade at rank 3 over base `top`. */
+  const gagAt = (id: string, top: number) =>
+    frontOf(
+      UPGRADES.includes(id)
+        ? slotOf(id, 3, { input, bases: { [id]: top } })
+        : slotOf(id, top, { input, bases: { [id]: top } }),
+    )?.find((p) => /gag_\d+$/.test(p.visual))?.visual;
+
+  test("gag_10 starts at rank 10, an upgrade's at rank 3 over base 10", () => {
+    const wrong = [
+      ...RANKED.filter((id) => JSON.stringify(beat(id, "gag_10")?.from) !== '{"rank":10}'),
+      ...UPGRADES.filter(
+        (id) => JSON.stringify(beat(id, "gag_10")?.from) !== '{"base":10,"rank":3}',
+      ),
+    ];
+    expect(wrong).toEqual([]);
+  });
+
+  test("at rank 9 the eight buildings with a gag_9 show it", () => {
+    expect(Object.fromEntries(WITH_GAG_9.map((id) => [id, gagAt(id, 9)]))).toEqual(
+      Object.fromEntries(WITH_GAG_9.map((id) => [id, "elements/gag_9"])),
+    );
+  });
+
+  test("no building shows its gag_10 before rank 10", () => {
+    expect([...RANKED, ...UPGRADES].filter((id) => gagAt(id, 9) === "elements/gag_10")).toEqual([]);
+  });
+
+  test("at rank 10 (an upgrade: base 10) every one of them shows gag_10", () => {
+    expect([...RANKED, ...UPGRADES].filter((id) => gagAt(id, 10) !== "elements/gag_10")).toEqual(
+      [],
+    );
+  });
+
+  test("the stage ladders do not move: mythic stays at rank 9 (an upgrade: rank 3 over base 9)", () => {
+    const mythic = (id: string) =>
+      JSON.stringify(
+        (content.buildingOf(id) as unknown as Building).ladder.find((l) => l.stage === "mythic")
+          ?.from,
+      );
+    expect(RANKED.filter((id) => mythic(id) !== '{"rank":9}')).toEqual([]);
+    expect(UPGRADES.filter((id) => mythic(id) !== '{"base":9,"rank":3}')).toEqual([]);
+  });
+});
+
+// `SceneInput.gagFloor`: a hero who already had a gag keeps it. Only `gag.beats` reads the floor. The gag is patched
+// here (gag_10 at rank 10), so these do not depend on where the content puts it.
+describe("gagFloor keeps the gag", () => {
+  const gagIn = (b: Building) => {
+    b.gag.beats = [
+      { from: at(2), visual: "g2" },
+      { from: at(10), visual: "g10" },
+    ];
+  };
+  const gagOf = (slot: Part[] | undefined) =>
+    frontOf(slot)?.find((p) => /^g\d+$/.test(p.visual))?.visual;
+
+  test("rank 9 with a floor of 10 shows the rank-10 gag", () => {
+    expect(gagOf(slotOf("forge", 9, { patch: gagIn }))).toBe("g2");
+    expect(gagOf(slotOf("forge", 9, { patch: gagIn, input: { gagFloor: { forge: 10 } } }))).toBe(
+      "g10",
+    );
+  });
+
+  test("an upgrade's gag reads the floor on its base (rank 3 over base 9)", () => {
+    const patch = (b: Building) => {
+      b.gag.beats = [
+        { from: at(1), visual: "g1" },
+        { from: at(3, 10), visual: "g10" },
+      ];
+    };
+    const run = (floor: number) =>
+      gagOf(
+        slotOf("watchtower", 3, {
+          patch,
+          bases: { watchtower: 9 },
+          input: { gagFloor: { watchtower: floor } },
+        }),
+      );
+    expect(run(0)).toBe("g1");
+    expect(run(10)).toBe("g10");
+  });
+
+  test("the floor moves the gag only: body, teasers, add-ons, night sprites and banner stay", () => {
+    const patch = (b: Building) => {
+      gagIn(b);
+      b.addOns = [{ layer: "front", from: at(10), visual: "ao_front" }];
+      b.nightSprites = [{ from: at(10), visual: "n10" }];
+      b.teasers = [{ from: at(10), visual: "t10" }];
+    };
+    const notGag = (slot: Part[] | undefined) => slot?.filter((p) => !/^g\d+$/.test(p.visual));
+    const run = (floor: number) =>
+      slotOf("forge", 9, { patch, input: { light: "night", gagFloor: { forge: floor } } });
+    expect(gagOf(run(10))).toBe("g10"); // the gag did move, so the equality below compares something
+    expect(notGag(run(10))).toEqual(notGag(run(0)));
+  });
+
+  // The floor is a gag the hero saw at rank 9: it lifts only from one step below it, never a rank 1 forge whose
+  // sessions were deleted, or one restored from an older backup.
+  test("a floor of 10 lifts nothing at ranks 1, 3 and 8", () => {
+    for (const rank of [1, 3, 8])
+      expect(slotOf("forge", rank, { patch: gagIn, input: { gagFloor: { forge: 10 } } })).toEqual(
+        slotOf("forge", rank, { patch: gagIn }),
+      );
+  });
+
+  test("an upgrade's rank is never lifted, nor a base under 9", () => {
+    const patch = (b: Building) => {
+      b.gag.beats = [
+        { from: at(1), visual: "g1" },
+        { from: at(3, 10), visual: "g10" },
+      ];
+    };
+    const run = (rank: number, base: number) =>
+      gagOf(
+        slotOf("watchtower", rank, {
+          patch,
+          bases: { watchtower: base },
+          input: { gagFloor: { watchtower: 10 } },
+        }),
+      );
+    expect(run(2, 9)).toBe("g1");
+    expect(run(3, 5)).toBe("g1");
+    expect(run(3, 9)).toBe("g10");
+  });
+
+  test("a floor under the rank, another building's floor, or no floor: nothing moves", () => {
+    const plain = slotOf("forge", 9, { patch: gagIn });
+    for (const gagFloor of [{ forge: 5 }, { tent: 10 }, {}])
+      expect(slotOf("forge", 9, { patch: gagIn, input: { gagFloor } })).toEqual(plain);
+  });
+});
+
+// The sails turn about the hub drawn on the roof. hand.json carries a `hub_<stage>` point (checked on the paintings:
+// at the axle stub on the roof) and the `sails_<stage>` point the rotate effect uses; they must be one point.
+describe("the windmill's sails turn about the hub", () => {
+  const points = (
+    content.buildingOf("windmill") as unknown as { hand: { points: Record<string, number[]> } }
+  ).hand.points;
+  const STAGE = ["rough", "rough", "solid", "solid", "grand", "grand", "legendary", "legendary"];
+  const pivotAt = (rank: number) =>
+    slotOf("windmill", rank, { input: { village: { ...maxed.village, villageLevel: 9 } } })?.find(
+      (p) => p.part === "parts" && p.pivot,
+    )?.pivot;
+
+  test("ranks 1 to 4: the sails' pivot is the stage's hub", () => {
+    expect([1, 2, 3, 4].map(pivotAt)).toEqual(
+      [1, 2, 3, 4].map((r) => points[`hub_${STAGE[r - 1]}`]),
+    );
+  });
+
+  test("ranks 5 to 8: already so", () => {
+    expect([5, 6, 7, 8].map(pivotAt)).toEqual(
+      [5, 6, 7, 8].map((r) => points[`hub_${STAGE[r - 1]}`]),
     );
   });
 });

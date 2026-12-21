@@ -75,6 +75,9 @@ export type SlotPart = {
   part: (typeof SLOT_PARTS)[number];
   visual: VisualKey;
   pivot?: readonly [number, number];
+  /** A turning part's own disc plane (its rotate preset's), when not the wall's: SAIL_SQUASH and SAIL_SKEW_DEG otherwise. */
+  squash?: number;
+  skewDeg?: number;
   /** The part's box in map dp, set on a non-body part of a building that resolves (image and point); the body has none. */
   box?: { x: number; y: number; w: number; h: number };
 };
@@ -107,8 +110,12 @@ export type SceneInput = {
   quality: QualityLevel;
   /** The hero's flame tier, 0 to 5 (db/streaks.ts getFlameLevel). Only the campfire's lights read it; absent: as authored. */
   flame?: number;
+  /** The rank a building's gag reads at least (db/village.ts `villageGagKept`), from one step below it: a hero who already had the gag keeps it. Absent: none. */
+  gagFloor?: Readonly<Partial<Record<BuildingId, number>>>;
   day: number;
   partyGathering: boolean;
+  /** The practice of the hero's last session ("strength", "yoga"...): the trade that matches it walks first. Absent: the plain order. */
+  practice?: string | null;
   /**
    * G8L-70: what the hero trains, read by the overlay's marks: `muscle`, the muscle each muscle building (and its
    * upgrade) stands for; `best`, the hero's best trained muscle buildings, best first (src/village/training.ts).

@@ -5,6 +5,7 @@ import { TamaguiProvider } from "tamagui";
 
 import { TimerBar } from "@/components/session/TimerBar";
 import config from "@/tamagui.config";
+import { sourceFiles } from "./helpers/sourceFiles";
 
 /**
  * Tamagui's `Progress` held the JS thread at 33-42 % of a core for every second a rest, a timed
@@ -17,13 +18,7 @@ import config from "@/tamagui.config";
 
 const ROOT = path.resolve(__dirname, "..");
 
-function sources(dir: string): string[] {
-  return fs.readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
-    const full = path.join(dir, entry.name);
-    if (entry.isDirectory()) return sources(full);
-    return /\.tsx?$/.test(entry.name) ? [full] : [];
-  });
-}
+const sources = (dir: string) => sourceFiles(dir, /\.tsx?$/);
 
 const withoutComments = (code: string) => code.replace(/\/\*[\s\S]*?\*\/|\/\/.*$/gm, "");
 

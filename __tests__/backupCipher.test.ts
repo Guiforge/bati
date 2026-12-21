@@ -27,38 +27,16 @@ const mockOptions = new Map<string, { requireAuthentication?: boolean }>();
 jest.mock("@/modules/bati-crypto", () => ({
   batiCrypto: () => require("./helpers/nodeBatiCrypto").nodeBatiCrypto,
 }));
-jest.mock("expo-secure-store", () => ({
-  getItemAsync: (key: string, options?: { requireAuthentication?: boolean }) =>
-    Promise.resolve(
-      mockOptions.get(key)?.requireAuthentication && !options?.requireAuthentication
-        ? null
-        : (mockSecure.get(key) ?? null),
-    ),
-  setItemAsync: (key: string, value: string, options?: { requireAuthentication?: boolean }) =>
-    Promise.resolve().then(() => {
-      if (key === mockRejectSet) throw new Error("prompt cancelled");
-      mockSecure.set(key, value);
-      if (options) mockOptions.set(key, options);
-      else mockOptions.delete(key);
-    }),
-  deleteItemAsync: (key: string) =>
-    Promise.resolve().then(() => {
-      mockSecure.delete(key);
-      mockOptions.delete(key);
-    }),
-  canUseBiometricAuthentication: () => mockBiometrics,
-}));
-jest.mock("@/db/preferences", () => ({
-  getPreference: (key: string) => Promise.resolve(mockPrefs.get(key) ?? null),
-  setPreference: (key: string, value: string) =>
-    Promise.resolve().then(() => {
-      mockPrefs.set(key, value);
-    }),
-  deletePreference: (key: string) =>
-    Promise.resolve().then(() => {
-      mockPrefs.delete(key);
-    }),
-}));
+jest.mock("expo-secure-store", () =>
+  require("./helpers/keystoreDoubles").secureStoreOver(() => mockSecure, {
+    options: () => mockOptions,
+    rejectSet: () => mockRejectSet,
+    biometrics: () => mockBiometrics,
+  }),
+);
+jest.mock("@/db/preferences", () =>
+  require("./helpers/keystoreDoubles").preferencesOver(() => mockPrefs),
+);
 
 type Cipher = typeof import("@/src/backupCipher");
 type Words = typeof import("@/src/backupWords");

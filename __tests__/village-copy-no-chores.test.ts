@@ -1291,6 +1291,16 @@ const BUILDING_KEYS = [
   "detail_prereq_locked",
   "kept_level",
   "building_rank",
+  // PR3: the first construction's announcement and the ritual's why speak of a building too
+  "arrival_built",
+  "ritual_why_arms",
+  "ritual_why_back",
+  "ritual_why_chest",
+  "ritual_why_abs",
+  "ritual_why_shoulder",
+  "ritual_why_legs",
+  "ritual_why_calisthenics",
+  "ritual_why_yoga",
 ];
 
 const REP: Record<string, RegExp> = {
@@ -1299,6 +1309,17 @@ const REP: Record<string, RegExp> = {
   de: /wiederholung|\brep/i,
   es: /repetici|\brep/i,
 };
+
+// The ritual's why says it of a building and of the village alike: in Russian no verb takes a gender.
+it("words the ritual's why in Russian without a gendered verb", () => {
+  const ru = JSON.parse(fs.readFileSync(path.join(LOCALES, "ru.json"), "utf8")).village as Record<
+    string,
+    string
+  >;
+  const why = Object.keys(ru).filter((k) => k.startsWith("ritual_why_"));
+  expect(why).toHaveLength(8);
+  for (const k of why) expect(ru[k]).toMatch(/^Это результат /);
+});
 
 // A building's rank is "grado" in Spanish: "rango" already names the village's tier.
 it("says grado for a building in Spanish, rango only for the village", () => {

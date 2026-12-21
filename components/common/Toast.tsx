@@ -192,6 +192,12 @@ export function ToastProvider({ children }: { children: ReactNode }) {
   );
 }
 
+/** The toast when a provider is mounted above, null otherwise: for a screen whose line is a courtesy, never a requirement. */
+// biome-ignore lint/style/useComponentExportOnlyModules: provider + its hook colocated, idiomatic React
+export function useOptionalToast() {
+  return useContext(ToastContext);
+}
+
 // biome-ignore lint/style/useComponentExportOnlyModules: provider + its hook colocated, idiomatic React
 export function useToast() {
   const context = useContext(ToastContext);

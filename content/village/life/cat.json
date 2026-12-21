@@ -63,7 +63,7 @@
       "id": "prowl",
       "weight": 25,
       "duration": [9000, 11000],
-      "frames": [2],
+      "frames": [0, 1],
       "next": ["sit", "wash"],
       "opens": false,
       "rare": false,

@@ -147,7 +147,6 @@ export default function HealthDataScreen({ port = nativeHealth }: { port?: Healt
             testID="health-export-switch"
             icon={<Activity size={22} color="text" />}
             label={t("healthExport.switch")}
-            value={on ? t("common.on") : t("common.off")}
             checked={on}
             disabled={busy}
             onPress={toggle}

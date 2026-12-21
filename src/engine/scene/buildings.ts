@@ -143,6 +143,7 @@ export function buildingEntities(
         night: side === "night",
         season: input.season,
         site: input.growth?.sites.includes(id as BuildingId) ?? false,
+        gagFloor: input.gagFloor?.[id as BuildingId],
       },
       presets,
     );

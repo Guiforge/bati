@@ -91,7 +91,8 @@ describe("the map's hidden root reaches Android", () => {
     // G8L-33 and wave 18: the props, skirt pieces and districts are parked and the forest starts at 13: 247 -> 179
     // 2026-12-04: 179 -> 181, measured after the Dec 1 to 3 lots (not bisected); every host still under the root
     // 2026-12-04: 181 -> 185, the four villagers placements now relocates instead of dropping (twelve at level 12)
-    expect(rest.filter(isImage).length).toBe(185); // G8L-14: + 3 skirt pieces of the moved buildings (the static order went 173 to 176 for the same reason); G8-04: the painted ground, forest and decor are on (was 109, G7-15: + 21 skirt patch images); + 10 growth pieces
+    // 2026-12-21: 185 -> 186, the golden mill's turning sails image, PR #346
+    expect(rest.filter(isImage).length).toBe(186); // G8L-14: + 3 skirt pieces of the moved buildings (the static order went 173 to 176 for the same reason); G8-04: the painted ground, forest and decor are on (was 109, G7-15: + 21 skirt patch images); + 10 growth pieces
     // G8L-06: 7 night pools of 5 svg hosts each (Svg, Defs, RadialGradient, 2 Stops) went into the skirts: 118 -> 83
     // wave 5: 83 to 77, G8L-18b's portrait layout (pathViews 56 to 53 at level 12 night, one shaded tile fewer)
     // G8L-26: 77 -> 81 on the final layout (more shaded ground tiles)
@@ -186,6 +187,9 @@ describe.each([
       jest.spyOn(village, "getClaimedBases").mockResolvedValue({});
       jest.spyOn(village, "claimBases").mockResolvedValue({});
       jest.spyOn(village, "claimStage").mockResolvedValue({});
+      // the tab reads and writes the kept gags too (useGagKept): db/client is a stub here, like for the claims
+      jest.spyOn(village, "getGagKept").mockResolvedValue(null);
+      jest.spyOn(village, "writeGagKeptOnce").mockResolvedValue(true);
       jest
         .spyOn(years, "loadVillageYears")
         .mockResolvedValue({ years: { stones: [], banners: [], ages: [] }, names: new Map() });

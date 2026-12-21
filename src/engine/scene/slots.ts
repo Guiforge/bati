@@ -3,7 +3,15 @@
 import { round3 } from "./round";
 import type { BuildingContent, Entity, Gate, Gated, SlotPart } from "./types";
 
-type Ctx = { rank: number; base: number; night: boolean; season: string | null; site: boolean };
+type Ctx = {
+  rank: number;
+  base: number;
+  night: boolean;
+  season: string | null;
+  site: boolean;
+  /** `SceneInput.gagFloor` of this building: the gag reads rank and base at least this, from one step below it. */
+  gagFloor?: number;
+};
 
 // Form follows the stage; rough has none.
 const FORM: Record<string, string> = {
@@ -18,16 +26,26 @@ const FORM: Record<string, string> = {
  * (donneesContenu.ts) refuses those at import, and the Village tab with them (G8L-27). */
 export function turningOf(
   def: Pick<BuildingContent, "effects"> & { hand: { points: Record<string, readonly number[]> } },
-  presets: Readonly<Record<string, { kind: string; art?: string } | undefined>>,
-): (Gated & { pivot: readonly [number, number] })[] {
+  presets: Readonly<
+    Record<string, { kind: string; art?: string; squash?: number; skewDeg?: number } | undefined>
+  >,
+): (Gated & Pick<SlotPart, "squash" | "skewDeg"> & { pivot: readonly [number, number] })[] {
   return def.effects.flatMap((e) => {
-    const art = presets[e.use]?.kind === "rotate" ? presets[e.use]?.art : undefined;
+    const preset = presets[e.use];
+    const art = preset?.kind === "rotate" ? preset.art : undefined;
     const p = def.hand.points[e.at.slice("hand:".length)];
     // an unknown preset or point is validate's to report (checkBuildingEffects, maskRule)
     if (!art || p?.[0] === undefined || p[1] === undefined) return [];
     const from: Gate = e.from ?? { rank: 0 };
     return [
-      { from, ...(e.until && { until: e.until }), visual: art, pivot: [p[0], p[1]] as const },
+      {
+        from,
+        ...(e.until && { until: e.until }),
+        visual: art,
+        pivot: [p[0], p[1]] as const,
+        ...(preset?.squash !== undefined && { squash: preset.squash }),
+        ...(preset?.skewDeg !== undefined && { skewDeg: preset.skewDeg }),
+      },
     ];
   });
 }
@@ -39,8 +57,20 @@ export function slotParts(
   ctx: Ctx,
   presets: Parameters<typeof turningOf>[1],
 ): SlotPart[] {
-  const reached = (g: Gate) => ctx.rank >= g.rank && ctx.base >= (g.base ?? 0);
+  const reachedAt = (rank: number, base: number, g: Gate) =>
+    rank >= g.rank && base >= (g.base ?? 0);
+  const reached = (g: Gate) => reachedAt(ctx.rank, ctx.base, g);
   const live = (e: Gated) => reached(e.from) && !(e.until && reached(e.until));
+  // the gag alone reads the rank and the base at least `gagFloor`, each only from one step below it (a gag kept at
+  // rank 9 never lifts a rank 1 forge; an upgrade's rank, at most 3, is never lifted)
+  const lift = (n: number) => {
+    const floor = ctx.gagFloor ?? 0;
+    return n >= floor - 1 ? Math.max(n, floor) : n;
+  };
+  const gagLive = (e: Gated) => {
+    const [rank, base] = [lift(ctx.rank), lift(ctx.base)];
+    return reachedAt(rank, base, e.from) && !(e.until && reachedAt(rank, base, e.until));
+  };
   // A teaser leaves on either half of its until (legacy untilRank / untilBase): upgrades stop at rank 3.
   const teaserLive = (e: Gated) =>
     reached(e.from) &&
@@ -71,6 +101,8 @@ export function slotParts(
             part: "parts" as const,
             visual: sail.visual,
             pivot: [round3(sail.pivot[0]), round3(sail.pivot[1])] as const,
+            ...(sail.squash !== undefined && { squash: sail.squash }),
+            ...(sail.skewDeg !== undefined && { skewDeg: sail.skewDeg }),
           },
         ]
       : []),
@@ -78,7 +110,7 @@ export function slotParts(
     ...one("effects", def.magic && reached(def.magic.from) && "magic"),
     ...addOns("front", "front"),
     ...one("front", (def.teasers ?? []).find(teaserLive)?.visual),
-    ...one("front", lastOf(def.gag?.beats)?.visual),
+    ...one("front", def.gag?.beats.filter(gagLive).pop()?.visual),
     ...one("front", ctx.night && lastOf(def.nightSprites)?.visual),
     ...one("front", guard && (guard.visuals?.[key] ?? guard.visual)),
     ...one("front", def.clanMark?.forms[FORM[stage] ?? ""]),

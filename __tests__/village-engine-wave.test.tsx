@@ -146,6 +146,25 @@ describe("planning", () => {
   });
 });
 
+describe("the last session's trade", () => {
+  const favouredOf = async (practice: SceneInput["practice"]) => {
+    const spy = jest.spyOn(plan, "planWave");
+    await render(<Village input={{ ...input(), practice }} life={on} />);
+    await settle();
+    return planCalls(spy)[0]?.favoured;
+  };
+
+  test("a practice with a trade favours it", async () => {
+    expect(await favouredOf("strength")).toBe("trader:smith");
+  });
+
+  test("no practice, or one no trade has, keeps the plain order", async () => {
+    expect(await favouredOf(null)).toBeNull();
+    jest.restoreAllMocks();
+    expect(await favouredOf("no-such-practice")).toBeNull();
+  });
+});
+
 describe("waveInputFor", () => {
   test("carries the input's day, level, light and quality and the wave number from the clock", () => {
     const i = input(6, "night", "lite");

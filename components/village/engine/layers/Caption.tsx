@@ -26,6 +26,11 @@ export function Caption({ caption }: { caption: GrowthCaption | null }) {
           <Text testID="village-caption" style={styles.line}>
             {t(caption.key, caption.params ?? {})}
           </Text>
+          {caption.why ? (
+            <Text testID="village-caption-why" style={styles.why}>
+              {t(caption.why)}
+            </Text>
+          ) : null}
         </View>
       </View>
     </Animated.View>
@@ -48,6 +53,13 @@ const styles = StyleSheet.create({
     fontFamily: "Alegreya_700Bold",
     fontSize: 16,
     lineHeight: 21,
+    textAlign: "center",
+  },
+  why: {
+    color: rawColors.isoInk,
+    fontFamily: "Alegreya_400Regular",
+    fontSize: 14,
+    lineHeight: 19,
     textAlign: "center",
   },
 });

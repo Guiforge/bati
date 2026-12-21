@@ -68,7 +68,7 @@ const CAMPFIRE = {
         sprite: "elements/gag_9",
       },
       {
-        rank: 9,
+        rank: 10,
         beat: "A low wooden table with two full bowls, a dog asleep under it.",
         sprite: "elements/gag_10",
       },
@@ -156,7 +156,7 @@ const WATCHTOWER = {
       },
       {
         rank: 3,
-        fromBase: 9,
+        fromBase: 10,
         beat: "A plain wooden post topped by a very wide stork nest, a stork and two grown chicks at rest in it, a stool and an empty bucket at the foot of the post. Sober and quiet, nobody, no letters, matte, ink outlines, iso angle..",
         sprite: "elements/gag_10",
       },
@@ -167,6 +167,10 @@ const WATCHTOWER = {
     { kind: "fenetre", at: [433, 802], fromRank: 1 },
     { kind: "fenetre", at: [372, 708], fromRank: 3 },
     { kind: "fenetre", at: [517, 713], fromRank: 3 },
+    // PR #346: the painted windows lit at legendary (lit_legendary_0) and mythic (lit_mythic_0, lit_mythic_1)
+    { kind: "fenetre", at: [385, 540], fromRank: 3, fromBase: 7 },
+    { kind: "fenetre", at: [388, 512], fromRank: 3, fromBase: 9 },
+    { kind: "fenetre", at: [510, 640], fromRank: 3, fromBase: 9 },
   ],
   clanMark: null,
   teasers: [],

@@ -72,6 +72,40 @@ carry an index of its own that a later migration would collide with. The price i
 edit a shipped index or table statement: honest backups that ran the old text would be refused.
 Covered by `test/node/restore/hostile.test.ts`.
 
+## `villageGagKept`: the rank-9 gags a hero keeps
+
+The last gag (`gag_10`) of 12 buildings moved from rank 9 to rank 10, and of the 6 upgrades from base 9
+to base 10. A hero who already saw it at rank 9 keeps it: the preference `villageGagKept` has the shape of
+`villageScenesPlayed` (`{ "forge": 10 }`) and feeds `SceneInput.gagFloor`, which only `gag.beats` and
+`claimableIds` read (a kept gag is not an Evolve). The value is 10 for each building drawn at rank 9 or more
+and for each upgrade drawn at rank 3 over a claimed base of 9 or more (`gagKeptOf`). The floor lifts only
+from one step below it: a building back at rank 8 or under (sessions deleted, an older backup) shows its own
+gag, and an upgrade's rank is never lifted, only a claimed base of 9.
+
+- Written once, by `writeGagKeptOnce` (`db/village.ts`, in the claims' queue), only when the key is absent
+  and the scene, the stages and the bases were all read without error, after the visit's amorce
+  (`components/village/useGagKept.ts`). `{}` counts as written. A failed read or write rejects, is reported
+  with `reportError`, and the next app start tries again (the hook does not retry on focus). A failed read of
+  the bases reaches the hook as `null`, never as `{}`.
+- Until the write lands, the map reads the floor the first complete read decided. Before that read is complete
+  (scene, stages, bases, amorce), the first visit after the update may draw a few frames without the gag.
+- Restore: in `MAX_MERGED_ON_RESTORE` (`db/backup.ts`), max per building across the phone and the backup, like
+  the claims; never in `DEVICE_LOCAL_PREFERENCES`. A backup without the key restores without it, whatever the
+  phone holds: the next visit decides again from the restored village.
+
+## `villageNewBuilt`: the first constructions waiting for their arrival
+
+A JSON list of building codes, written by `saveSession` (`markNewBuilt`, `db/village.ts`, in the claims' queue)
+from its before/after diff: only a code that went from level 0 to 1 in that save. A building built and never
+claimed is never a signal, or every old building would replay on the first visit after the update. A failed write
+is reported (`session.markNewBuilt`) and never fails the save; a retried save reads a village that already holds the
+session, so it may miss the arrival and nothing else is lost.
+
+- Restore: in `DROPPED_ON_RESTORE` (`db/backup.ts`), dropped from the backup and not kept from the phone: the
+  restored village is not one this phone saw rise, and a list from the other phone names its own arrivals.
+- Read by `planArrivals` (`src/village/newBuilt.ts`): two codes at most play, the rest are announced, each code is
+  removed once shown.
+
 ## `scripts/upgrade-check.sh`
 
 Run it before every tag, on an emulator (it refuses anything else: it uninstalls the app and

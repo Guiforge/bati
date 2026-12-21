@@ -615,9 +615,10 @@ describe("engine camera opening box", () => {
     expect(zooms.map((z) => Math.round(z * 1e3) / 1e3)).toEqual([
       // 2026-12-01: the high road on the stream (option A) leaves the south edge: 9 to 12 open at 0.635, not 0.63
       // 61af3e4f7 (a085f6efc, five buildings drawn smaller): 1.485, 1.32, 0.885, 0.77, 0.76 -> 1.51, 1.33, 0.9, 0.775,
-      // 0.77; c4652de00 (the windmill's sails recentred on their hub): 0.77, 0.715 -> 0.775, 0.72 at 5 and 6
+      // 0.77; c4652de00 (the windmill's sails recentred on their hub): 0.77, 0.715 -> 0.775, 0.72 at 5 and 6;
+      // 69b3fef61 (the rough and solid sails on their hub too, ranks 1 to 4): 0.775 -> 0.805 at 4
       1.51,
-      1.33, 0.9, 0.775, 0.775, 0.72, 0.69, 0.635, 0.635, 0.635, 0.635, 0.635,
+      1.33, 0.9, 0.805, 0.775, 0.72, 0.69, 0.635, 0.635, 0.635, 0.635, 0.635,
     ]);
     expect(zooms.every((z, i) => z >= floorAt(i + 1) - 1e-9 && z <= (steps[2] ?? 1))).toBe(true);
     const ratios = levels.slice(1).map((n) => ({

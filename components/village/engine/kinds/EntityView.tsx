@@ -114,16 +114,21 @@ export function ContactShadow({
 function Sails({
   t,
   box,
+  squash = SAIL_SQUASH,
+  skewDeg = SAIL_SKEW_DEG,
   children,
 }: {
   t: SharedValue<number>;
   box: ImageStyle;
+  /** The disc's own plane (SlotPart squash, skewDeg); the wall's when absent. */
+  squash?: number;
+  skewDeg?: number;
   children: ReactNode;
 }) {
   const turn = useAnimatedStyle(() => ({
     transform: [
-      { skewY: `${SAIL_SKEW_DEG}deg` },
-      { scaleX: SAIL_SQUASH },
+      { skewY: `${skewDeg}deg` },
+      { scaleX: squash },
       { rotate: `${sailTurn(t.get())}deg` },
     ],
   }));
@@ -226,7 +231,13 @@ export function EntityView({
             const painted = s.pivot ? paintedPart(entity, s, light, decode) : undefined;
             if (!painted?.box) return null;
             return (
-              <Sails key={`sails:${s.visual}`} t={doors.t} box={painted.box}>
+              <Sails
+                key={`sails:${s.visual}`}
+                t={doors.t}
+                box={painted.box}
+                squash={s.squash}
+                skewDeg={s.skewDeg}
+              >
                 <PartImage
                   testID={`${entity.id}/${s.part}`}
                   loadKey={`${entity.id}/${s.part}`}

@@ -1000,11 +1000,19 @@ export const DEVICE_LOCAL_PREFERENCES = [
  * it would count, and damage the boss, twice. And one interrupted here names this database's
  * row ids, which the restored database does not share.
  */
-const DROPPED_ON_RESTORE = ["savedSession"] as const;
+const DROPPED_ON_RESTORE = [
+  "savedSession",
+  // The arrival of a building this phone has just built: the restored village is not one it saw rise.
+  "villageNewBuilt",
+] as const;
 
-// Written by db/village.ts claimStage/claimBases, only grow, never synced on purpose so a second
+// Written by db/village.ts claimStage/claimBases/writeGagKeptOnce, only grow, never synced on purpose so a second
 // device replays the growth.
-const MAX_MERGED_ON_RESTORE = ["villageScenesPlayed", "villageUpgradeBases"] as const;
+const MAX_MERGED_ON_RESTORE = [
+  "villageScenesPlayed",
+  "villageUpgradeBases",
+  "villageGagKept",
+] as const;
 
 function foldClaim(out: Record<string, number>, key: string, raw: string): void {
   const v: unknown = JSON.parse(raw);
@@ -1020,10 +1028,13 @@ function foldClaim(out: Record<string, number>, key: string, raw: string): void 
 async function mergeClaim(conn: IsolatedConnection, key: string): Promise<void> {
   const out: Record<string, number> = {};
   let found = false;
-  for (const schema of ["main", CANDIDATE]) {
+  for (const schema of [CANDIDATE, "main"]) {
     const row = await conn.getFirstAsync<{ value: string }>(
       `SELECT value FROM ${schema}.user_preferences WHERE key = ${sqlString(key)}`,
     );
+    // A backup without villageGagKept is decided again on the next visit, from the restored village: this phone's
+    // value (even `{}`) would mark it decided and lose its rank-9 gags for good.
+    if (!row && schema === CANDIDATE && key === "villageGagKept") return;
     if (!row) continue;
     try {
       foldClaim(out, key, row.value);

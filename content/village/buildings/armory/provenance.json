@@ -68,7 +68,7 @@
   "content/village/buildings/armory/elements/gag_1.nuit.webp": {
     "model": "flux-3-image (Black Forest Labs (direct API))",
     "derived_from": "docs/designs/village-buildings/armory/final/elements/gag_1.raw.png",
-    "how": "its night, graded offline by scripts/bld/integrate.py (famille_jour.nuit, no FLUX)",
+    "how": "its night, rebuilt offline from the shipped day element as its building's night is (2026-12-20, no FLUX): scripts/bld/relight.py rallumer with the element at its gag slot on the canvas of the stage it first shows on, so the ground pool at the stage's anchor lights it too, then the tone tools/engine/trophy-light.ts gives the rough night (family gain, side, fire spill, own colour, moon rim), which the bake does not run on elements; alpha identical.",
     "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
   },
   "content/village/buildings/armory/elements/gag_10.jour.webp": {
@@ -80,7 +80,7 @@
   "content/village/buildings/armory/elements/gag_10.nuit.webp": {
     "model": "flux-3-image (Black Forest Labs (direct API))",
     "derived_from": "docs/designs/village-buildings/armory/final/elements/gag_10.raw.png",
-    "how": "its night, graded offline by scripts/bld/integrate.py (famille_jour.nuit, no FLUX). The key magenta left in the cut-out was removed by mask (scripts/bld/sans_losange.py cle), without FLUX.",
+    "how": "its night, rebuilt offline from the shipped day element as its building's night is (2026-12-20, no FLUX): scripts/bld/relight.py rallumer with the element at its gag slot on the canvas of the stage it first shows on, so the ground pool at the stage's anchor lights it too, then the tone tools/engine/trophy-light.ts gives the mythic night (family gain, side, fire spill, own colour, moon rim), which the bake does not run on elements; alpha identical.",
     "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
   },
   "content/village/buildings/armory/elements/gag_2.jour.webp": {
@@ -92,7 +92,7 @@
   "content/village/buildings/armory/elements/gag_2.nuit.webp": {
     "model": "flux-3-image (Black Forest Labs (direct API))",
     "derived_from": "docs/designs/village-buildings/armory/final/elements/gag_2.raw.png",
-    "how": "its night, graded offline by scripts/bld/integrate.py (famille_jour.nuit, no FLUX).",
+    "how": "its night, rebuilt offline from the shipped day element as its building's night is (2026-12-20, no FLUX): scripts/bld/relight.py rallumer with the element at its gag slot on the canvas of the stage it first shows on, so the ground pool at the stage's anchor lights it too, then the tone tools/engine/trophy-light.ts gives the solid night (family gain, side, fire spill, own colour, moon rim), which the bake does not run on elements; alpha identical.",
     "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
   },
   "content/village/buildings/armory/elements/gag_3.jour.webp": {
@@ -104,7 +104,7 @@
   "content/village/buildings/armory/elements/gag_3.nuit.webp": {
     "model": "flux-3-image (Black Forest Labs (direct API))",
     "derived_from": "docs/designs/village-buildings/armory/final/elements/gag_3.raw.png",
-    "how": "its night, graded offline by scripts/bld/integrate.py (famille_jour.nuit, no FLUX)",
+    "how": "its night, rebuilt offline from the shipped day element as its building's night is (2026-12-20, no FLUX): scripts/bld/relight.py rallumer with the element at its gag slot on the canvas of the stage it first shows on, so the ground pool at the stage's anchor lights it too, then the tone tools/engine/trophy-light.ts gives the grand night (family gain, side, fire spill, own colour, moon rim), which the bake does not run on elements; alpha identical.",
     "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
   },
   "content/village/buildings/armory/elements/gag_7.jour.webp": {
@@ -116,7 +116,7 @@
   "content/village/buildings/armory/elements/gag_7.nuit.webp": {
     "model": "flux-3-image (Black Forest Labs (direct API))",
     "derived_from": "docs/designs/village-buildings/armory/final/elements/gag_7.raw.png",
-    "how": "its night, graded offline by scripts/bld/integrate.py (famille_jour.nuit, no FLUX)",
+    "how": "its night, rebuilt offline from the shipped day element as its building's night is (2026-12-20, no FLUX): scripts/bld/relight.py rallumer with the element at its gag slot on the canvas of the stage it first shows on, so the ground pool at the stage's anchor lights it too, then the tone tools/engine/trophy-light.ts gives the legendary night (family gain, side, fire spill, own colour, moon rim), which the bake does not run on elements; alpha identical.",
     "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
   },
   "content/village/buildings/armory/grand.jour.webp": {
@@ -132,15 +132,15 @@
     "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
   },
   "content/village/buildings/armory/legendary.jour.webp": {
-    "model": "flux-3-image (Black Forest Labs (direct API))",
+    "model": "flux-3-image (Black Forest Labs (direct API)); its roofs and tower flux-3-image-klein (Black Forest Labs (direct API))",
     "derived_from": "docs/designs/village-buildings/armory/final/legendary_t2_v2.png",
-    "how": "the final painting of the stage placed on the family canvas, re-encoded WebP q90. The edge of the ground was cleaned by mask (grey footprint plate, straight diamond edge, key magenta fringe; scripts/bld/sans_losange.py), without FLUX.",
+    "how": "the final painting of the stage placed on the family canvas, re-encoded WebP q90. The edge of the ground was cleaned by mask (grey footprint plate, straight diamond edge, key magenta fringe; scripts/bld/sans_losange.py), without FLUX. PR4 (Dec 2026), round 3: painted anew on the round 2 roof collage (owner: keep the idea, paint it). One FLUX 3 Image Klein edit (flux-3-image-klein, seed 3200, attempt 2 candidate 0 of 6, signed original d0fab2cdc706b45b.png; image 1 the collage on magenta, images 2 and 3 the grand and mythic stages; prompt in docs/architecture/engine/g8-look/tracks/pr4-paint/armory_paint.py): whole plank roofs and a short stone tower under a low plank roof. Laid above row 720 (40 px ramp), keyed on its own magenta, its colour drift taken out; below, the shipped painting kept to the byte (armory_merge.py).",
     "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
   },
   "content/village/buildings/armory/legendary.nuit.webp": {
-    "model": "flux-3-image (Black Forest Labs (direct API))",
+    "model": "flux-3-image (Black Forest Labs (direct API)); its roofs and tower flux-3-image-klein (Black Forest Labs (direct API))",
     "derived_from": "docs/designs/village-buildings/armory/final/legendary_t2_v2.png",
-    "how": "its night, rebuilt offline from the shipped day sprite by scripts/bld/relight.py: famille_jour.nuit, the day painting's own lights (fires, lit panes, lanterns) kept by an emissive key with a small warm halo, and a warm rim from the ground pool at the stage anchor; alpha identical, no FLUX. The edge of the ground was cleaned by mask (grey footprint plate, straight diamond edge, key magenta fringe; scripts/bld/sans_losange.py), without FLUX. Its lit windows and doorways are a flux-3-image-klein night repaint pasted only under soft discs around the hand.json pane_/doorway_ points of the stage (G8L-05b, docs/architecture/engine/g8-look/tracks/g8l-05b), candidate 2 of attempt 1, prompt in paint.py; alpha identical. G8L-16: its lit openings lifted toward the warm light and bloomed on the wall around (relight.fenetres), and pale floors darkened and warmed where listed (relight.creme), by docs/architecture/engine/g8-look/tracks/g8l-16/windows.py; alpha identical, no FLUX.",
+    "how": "its night, rebuilt offline from the shipped day sprite by scripts/bld/relight.py: famille_jour.nuit, the day painting's own lights (fires, lit panes, lanterns) kept by an emissive key with a small warm halo, and a warm rim from the ground pool at the stage anchor; alpha identical, no FLUX. The edge of the ground was cleaned by mask (grey footprint plate, straight diamond edge, key magenta fringe; scripts/bld/sans_losange.py), without FLUX. Its lit windows and doorways are a flux-3-image-klein night repaint pasted only under soft discs around the hand.json pane_/doorway_ points of the stage (G8L-05b, docs/architecture/engine/g8-look/tracks/g8l-05b), candidate 2 of attempt 1, prompt in paint.py; alpha identical. G8L-16: its lit openings lifted toward the warm light and bloomed on the wall around (relight.fenetres), and pale floors darkened and warmed where listed (relight.creme), by docs/architecture/engine/g8-look/tracks/g8l-16/windows.py; alpha identical, no FLUX. PR4 (Dec 2026), round 3: painted anew on the round 2 roof collage (owner: keep the idea, paint it). One FLUX 3 Image Klein edit (flux-3-image-klein, seed 3200, attempt 2 candidate 0 of 6, signed original d0fab2cdc706b45b.png; image 1 the collage on magenta, images 2 and 3 the grand and mythic stages; prompt in docs/architecture/engine/g8-look/tracks/pr4-paint/armory_paint.py): whole plank roofs and a short stone tower under a low plank roof. Laid above row 720 (40 px ramp), keyed on its own magenta, its colour drift taken out; below, the shipped painting kept to the byte (armory_merge.py). Its night above the cut: scripts/bld/relight.py's night of the new day (comme_avant=False, the tools from e9a1ee7f6^); below it the shipped night.",
     "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
   },
   "content/village/buildings/armory/mythic.jour.webp": {
@@ -175,7 +175,7 @@
   },
   "content/village/buildings/armory/solid.nuit.webp": {
     "derived_from": "~/.cache/bati-art-loop/iso/g8l-58/armory_c0.png (image 1: the shipped rough and solid side by side on magenta, image 2: the shipped grand)",
-    "how": "its night, rebuilt offline from the shipped day sprite by scripts/bld/relight.py: famille_jour.nuit, the day painting's own lights (fires, lit panes, lanterns) kept by an emissive key with a small warm halo, and a warm rim from the ground pool at the stage anchor; alpha identical, no FLUX. G8L-58: rebuilt from the new day. G8L-85: relit from the new day inside the repainted boxes only, the shipped night kept outside them.",
+    "how": "its night, rebuilt offline from the shipped day sprite by scripts/bld/relight.py: famille_jour.nuit, the day painting's own lights (fires, lit panes, lanterns) kept by an emissive key with a small warm halo, and a warm rim from the ground pool at the stage anchor; alpha identical, no FLUX. G8L-58: rebuilt from the new day. G8L-85: relit from the new day inside the repainted boxes only, the shipped night kept outside them. 2026-12-20 local retouch (pixel edit, no repaint, no model call): the one small window of the left wall painted lit, in the family's lamplight (LUEUR to COEUR), with a small halo on the boards around.",
     "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0",
     "model": "gpt-image-2.6-sunburst (OpenAI Images API)"
   }

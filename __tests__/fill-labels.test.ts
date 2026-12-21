@@ -2,6 +2,7 @@ import * as fs from "node:fs";
 import * as path from "node:path";
 import { parse } from "@babel/parser";
 import config from "@/tamagui.config";
+import { sourceFiles as walk } from "./helpers/sourceFiles";
 
 /**
  * Rule 1 of the 2026-10 refresh: the states and the gold are light fills, so what is written on
@@ -102,16 +103,9 @@ function magentaIn(source: string, jsx = true): boolean {
 }
 
 function sourceFiles(): string[] {
-  const out: string[] = [];
-  const walk = (dir: string) => {
-    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-      const full = path.join(dir, entry.name);
-      if (entry.isDirectory()) walk(full);
-      else if (/\.tsx?$/.test(entry.name)) out.push(full);
-    }
-  };
-  for (const d of ["app", "components", "src", "constants"]) walk(path.resolve(__dirname, "..", d));
-  return out;
+  return ["app", "components", "src", "constants"].flatMap((d) =>
+    walk(path.resolve(__dirname, "..", d), /\.tsx?$/),
+  );
 }
 
 describe("labels on light fills", () => {

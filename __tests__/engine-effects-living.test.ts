@@ -186,9 +186,11 @@ describe("round 2: work, animals, sails", () => {
 
   test("the windmill's sails turn a quarter in 2.5 s and stand as painted at a rest pose", () => {
     expect([sailTurn(0), sailTurn(5000), sailTurn(1250)]).toEqual([0, 0, 45]);
-    // the mythic mill wears horns, not sails: the turning sails are rough to legendary
     const mill = at(buildingsOf(6, "day"), "windmill");
     expect(mill?.slot.some((p) => p.pivot)).toBe(true);
+    // PR4: the golden mill's (mythic, ranks 9 and 10) sails were painted into its body and stood still
+    const golden = at(buildingsOf(9, "day"), "windmill");
+    expect(golden?.slot.some((p) => p.pivot)).toBe(true);
   });
 
   // the sails turned clockwise on screen with a rising angle: they must turn the other way, with no jump

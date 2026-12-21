@@ -33,7 +33,7 @@ export const building: BuildingContent = {
       { from: { rank: 4 }, visual: "elements/gag_4" },
       { from: { rank: 6 }, visual: "elements/gag_6" },
       { from: { rank: 8 }, visual: "elements/gag_8" },
-      { from: { rank: 9 }, visual: "elements/gag_10" },
+      { from: { rank: 10 }, visual: "elements/gag_10" },
     ],
     slot: "hand:gagSlot",
   },
@@ -68,7 +68,7 @@ export const building: BuildingContent = {
   nightSprites: [],
   opaque: {
     grand: [10, 49, 104, 137, 112],
-    legendary: [11, 37, 102, 137, 112],
+    legendary: [7, 25, 104, 137, 112],
     mythic: [3, 3, 111, 136, 112],
     rough: [31, 87, 82, 137, 112],
     solid: [25, 75, 84, 136, 112],

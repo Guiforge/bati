@@ -283,6 +283,35 @@ describe("db/preferences", () => {
     expect(await preferences.getMapTilesEnabled()).toBe(false);
   });
 
+  /**
+   * The update check is the other thing that reaches a network (src/updateCheck.ts), and its
+   * suites mock this module, so the `=== "true"` rule is read here, on a real database.
+   */
+  test("the update check is off on a fresh database, and off on one that never saw the key", async () => {
+    const prefs = require("../db/preferences") as typeof import("../db/preferences");
+    const { preferences } = prefs;
+
+    expect(await prefs.getPreference("updateCheck")).toBeNull();
+    expect(await preferences.getUpdateCheckEnabled()).toBe(false);
+
+    await preferences.setUpdateCheckEnabled(true);
+    expect(await preferences.getUpdateCheckEnabled()).toBe(true);
+
+    await preferences.setUpdateCheckEnabled(false);
+    expect(await preferences.getUpdateCheckEnabled()).toBe(false);
+
+    // The upgrade case: a populated database, this key absent.
+    await prefs.deletePreference("updateCheck");
+    expect(await preferences.getVillageName()).toBe("Konoha");
+    expect(await preferences.getUpdateCheckEnabled()).toBe(false);
+
+    // Nothing but a written "true" counts as consent.
+    await prefs.setPreference("updateCheck", "1");
+    expect(await preferences.getUpdateCheckEnabled()).toBe(false);
+
+    await prefs.deletePreference("updateCheck");
+  });
+
   test("the map style is a per-device look: ember by default, a round trip, an unknown id reads ember", async () => {
     const prefs = require("../db/preferences") as typeof import("../db/preferences");
     const { preferences } = prefs;

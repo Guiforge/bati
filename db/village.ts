@@ -689,6 +689,62 @@ export function claimBases(
   return run;
 }
 
+// The codes a saved session took from level 0 to 1, for the map's arrival (PR3). Written only by `saveSession`
+// from its before/after diff: a building built and not yet claimed is never a signal, or every old one would replay.
+// Device-local (db/backup.ts DROPPED_ON_RESTORE): a restore replays nothing.
+const NEW_BUILT_KEY = "villageNewBuilt";
+
+/** The codes waiting for their arrival; anything that is no building code is dropped. */
+export async function getNewBuilt(): Promise<BuildingCode[]> {
+  try {
+    const json: unknown = JSON.parse((await getPreference(NEW_BUILT_KEY)) ?? "[]");
+    return Array.isArray(json)
+      ? json.filter((c): c is BuildingCode => (buildingCodes as readonly unknown[]).includes(c))
+      : [];
+  } catch {
+    // Not JSON: nothing waits.
+    return [];
+  }
+}
+
+function editNewBuilt(change: (now: BuildingCode[]) => BuildingCode[]): Promise<void> {
+  const run = claimWrites.then(async () => {
+    await setPreference(NEW_BUILT_KEY, JSON.stringify(change(await getNewBuilt())));
+  });
+  claimWrites = run.catch(() => undefined);
+  return run;
+}
+
+/** Adds codes to the arrivals waiting, in the claims' queue. */
+export const markNewBuilt = (codes: readonly BuildingCode[]) =>
+  editNewBuilt((now) => [...new Set([...now, ...codes])]);
+
+/** Removes codes once shown. */
+export const forgetNewBuilt = (codes: readonly BuildingCode[]) =>
+  editNewBuilt((now) => now.filter((c) => !codes.includes(c)));
+
+const GAG_KEPT_KEY = "villageGagKept";
+
+/** The rank each building's gag stays at (`SceneInput.gagFloor`), same shape and parser as the claimed stages; null while the key is absent. */
+export async function getGagKept(): Promise<ClaimedStages | null> {
+  const raw = await getPreference(GAG_KEPT_KEY);
+  return raw === null ? null : parseClaimed(raw);
+}
+
+/**
+ * Writes `kept` only when the key is absent; an empty object counts as written. Resolves true when it wrote.
+ * A failed read or write rejects (nothing is written, the next visit tries again). In the claims' own queue.
+ */
+export function writeGagKeptOnce(kept: ClaimedStages): Promise<boolean> {
+  const run = claimWrites.then(async () => {
+    if ((await getPreference(GAG_KEPT_KEY)) !== null) return false;
+    await setPreference(GAG_KEPT_KEY, JSON.stringify(kept));
+    return true;
+  });
+  claimWrites = run.catch(() => undefined);
+  return run;
+}
+
 /**
  * Buildings are a pure function of training history — no unlock button, no resource
  * spending, nothing to migrate. The `village_buildings` / `village_stats` tables stay

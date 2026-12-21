@@ -96,17 +96,6 @@ export type BossFight = {
   shiny: boolean;
 };
 
-export type BossDamageEntry = {
-  id: number;
-  bossFightId: number;
-  completedSessionId: number | null;
-  exerciseId: number | null;
-  damageDealt: number;
-  isCritical: boolean;
-  muscle: MuscleCode | null;
-  createdAt: Date;
-};
-
 /**
  * Damage is the result value in rep-equivalents: at face value a 60 s plank hit five times
  * harder than a 12-rep squat, so the app's hardest content (low-rep strength work) dealt the
@@ -298,8 +287,8 @@ export type DamageParams = {
  * The damage maths, with no database in it.
  *
  * Split out so a live session can show a hit land without committing it: the session store runs
- * this against the fight it holds in memory and banks the result, and `dealDamage` runs the same
- * function inside its transaction. One set of rules, two moments.
+ * this against the fight it holds in memory and banks the result, and `persistSessionDamage`
+ * commits the banked hits later.
  */
 export function computeDamage(fight: DamageableFight, params: DamageParams): DamageResult {
   if (fight.defeatedAt || fight.currentHp <= 0) {
@@ -621,7 +610,7 @@ async function finishedRunCount(adventureId: number): Promise<number> {
  * boss sets one, so this only catches new content.
  *
  * It mirrors how the seeded values are tuned: a step deals `rounds × Σ target`, seconds count as
- * rep-equivalents like `dealDamage` treats them, and the campaign total is taken at
+ * rep-equivalents like `computeDamage` treats them, and the campaign total is taken at
  * `CAMPAIGN_HP_FRACTION` then scaled by the hero's difficulty. Weakness and resistance are ignored
  * — they roughly cancel across a campaign, and this is a fallback, not a balance pass.
  *
@@ -694,68 +683,6 @@ export async function bossHpForQuests(
 // ------------------------------------------------------------
 // Damage System
 // ------------------------------------------------------------
-
-/**
- * Deal damage to a boss after completing an exercise.
- */
-/** @legacy Primitive un-coup. La production passe par computeDamage + persistSessionDamage
- *  depuis 2026-07-31 ; garde la couverture d'intégration du chemin d'écriture. Sortie : replier
- *  ses tests sur ces deux-là, puis supprimer. */
-export function dealDamage(
-  bossFightId: number,
-  params: {
-    exerciseId: number;
-    completedSessionId?: number;
-    resultValue: number;
-    targetValue: number;
-    muscle?: MuscleCode;
-    /** Omitted means reps. Time results are normalised before they become damage. */
-    targetType?: QuestTargetType;
-    style: ExerciseStyle;
-  },
-): Promise<DamageResult> {
-  // Read-modify-write on currentHp, so the whole thing runs in one transaction: two
-  // concurrent hits reading the same HP before either writes would otherwise silently
-  // drop one of the two damage updates.
-  return transactionOrFallback(async (tx) => {
-    // Get current boss fight state
-    const fightRows = await tx
-      .select()
-      .from(bossFights)
-      .where(eq(bossFights.id, bossFightId))
-      .limit(1);
-
-    const currentFight = fightRows[0];
-    if (!currentFight) {
-      throw new Error(`Boss fight ${bossFightId} not found`);
-    }
-
-    const result = computeDamage(currentFight, params);
-
-    // Already defeated: computeDamage reports zero damage and there is nothing to write.
-    if (result.damage === 0) return result;
-
-    await tx
-      .update(bossFights)
-      .set({
-        currentHp: result.newHp,
-        defeatedAt: result.defeated ? new Date() : null,
-        updatedAt: new Date(),
-      })
-      .where(eq(bossFights.id, bossFightId));
-
-    await tx.insert(bossDamageLog).values({
-      bossFightId,
-      completedSessionId: params.completedSessionId ?? null,
-      exerciseId: params.exerciseId,
-      damageDealt: result.damage,
-      isCritical: result.isCritical ? 1 : 0,
-      muscle: params.muscle ?? null,
-    });
-
-    return result;
-  });
-}
 
 /**
  * Commit a session's worth of hits in one transaction, tagged with the session that earned them.
@@ -909,27 +836,4 @@ export async function resetBossFight(
       updatedAt: new Date(),
     })
     .where(eq(bossFights.id, bossFightId));
-}
-
-/**
- * Get damage history for a boss fight.
- */
-/** @legacy L'historique des coups, maintenant qu'il porte enfin l'id de séance. Attend un
- *  écran qui l'affiche. */
-export async function getBossDamageHistory(bossFightId: number): Promise<BossDamageEntry[]> {
-  const rows = await db
-    .select()
-    .from(bossDamageLog)
-    .where(eq(bossDamageLog.bossFightId, bossFightId));
-
-  return rows.map((row) => ({
-    id: row.id,
-    bossFightId: row.bossFightId,
-    completedSessionId: row.completedSessionId,
-    exerciseId: row.exerciseId,
-    damageDealt: row.damageDealt,
-    isCritical: row.isCritical === 1,
-    muscle: row.muscle as MuscleCode | null,
-    createdAt: row.createdAt ?? new Date(),
-  }));
 }

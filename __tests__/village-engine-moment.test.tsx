@@ -535,7 +535,8 @@ describe("VillageMap rank beat", () => {
   });
 
   test("a rank inks only the parts it adds or changes: the gag that stays keeps its colour", async () => {
-    // rank 8 -> 9: the teaser changes, gag_8 stays
+    // rank 8 -> 9: the r8 teaser leaves, gag_8 stays (gag_10 waits for rank 10 since the village repair moved its
+    // gate 9 -> 10; before, gag_10 replaced gag_8 here and was the one part inked). What changes is inked: the 3 -> 4 test.
     await mountMap(inputAt({ forge: 8 }, { forge: 9 }), RANK_CLAIM);
     await atMoment(100);
     const copies = imagesIn(el(`moment/${ENTITY}/ink`));
@@ -545,9 +546,11 @@ describe("VillageMap rank beat", () => {
         !String(i.props.testID).endsWith(":old") &&
         !String(i.props.testID).endsWith("/body"),
     );
-    // the stage changes at rank 9 (G8L-77b): one part stays painted, the gag, and the teaser that changes is inked
-    expect(painted.length).toBe(1);
-    expect(copies.length).toBe(1);
+    // the stage changes at rank 9 (G8L-77b): one part stays painted, gag_8, and nothing is added, so nothing is inked
+    expect(painted.map((i) => JSON.stringify(i.props.source))).toEqual([
+      expect.stringContaining("elements/gag_8."),
+    ]);
+    expect(copies.length).toBe(0);
   });
 
   test("the beat is over after 450 ms: no moment host, no scaffold", async () => {

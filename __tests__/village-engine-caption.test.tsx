@@ -123,6 +123,31 @@ describe("growth caption", () => {
     },
   );
 
+  // PR3: the ritual's line says why under the building and its rank.
+  test("a caption with a why shows it as a second line", async () => {
+    await i18n.changeLanguage("en");
+    await render(
+      <Caption
+        caption={{
+          key: "village.reward_title",
+          durationMs: 1000,
+          params: { building: "The Forge", level: 5 },
+          why: "village.ritual_why_chest",
+        }}
+      />,
+    );
+    expect(shown()).toBe("The Forge, rank 5");
+    expect(screen.getByTestId("village-caption-why").props.children).toBe(
+      "Your chest training raised it.",
+    );
+  });
+
+  test("a caption without a why has one line (guard)", async () => {
+    await i18n.changeLanguage("en");
+    await render(<Caption caption={{ key: "village.reward_title", durationMs: 1000 }} />);
+    expect(screen.queryByTestId("village-caption-why")).toBeNull();
+  });
+
   test("a larger font scale keeps the same line up longer", async () => {
     await i18n.changeLanguage("fr");
     await play(long.id as BuildingId, long.stage as VisualStage, 1.3);

@@ -1,14 +1,7 @@
-import {
-  useFocusEffect,
-  useLocalSearchParams,
-  useNavigation,
-  usePreventRemove,
-  useRouter,
-} from "expo-router";
+import { useFocusEffect, useLocalSearchParams, useNavigation, useRouter } from "expo-router";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import {
-  Keyboard,
   KeyboardAvoidingView,
   Platform,
   ScrollView,
@@ -25,13 +18,14 @@ import { monsterName } from "@/components/adventures/monsterName";
 import { QuestPickerSheet } from "@/components/adventures/QuestPickerSheet";
 import { AppButton, AppIconButton } from "@/components/common/AppButton";
 import { Card } from "@/components/common/Card";
-import { ConfirmDialog } from "@/components/common/ConfirmDialog";
 import { ImageChoiceField } from "@/components/common/ImageChoiceField";
 import { Input } from "@/components/common/Input";
+import { numericParam } from "@/components/common/numericParam";
 import { StatusBand } from "@/components/common/StatusBand";
 import { Text } from "@/components/common/Text";
+import { TextField } from "@/components/common/TextField";
 import { useToast } from "@/components/common/Toast";
-import { leavesWithoutAsking, useTabLeaveGuard } from "@/components/common/useTabLeaveGuard";
+import { useDiscardGuard } from "@/components/common/useDiscardGuard";
 import { ChevronLeft, Plus } from "@/components/icons";
 import { ADVENTURE_ASSETS, type AdventureAssetKey, getAdventureAsset } from "@/constants/assetMap";
 import {
@@ -67,16 +61,6 @@ import { useKeyboardShown } from "@/hooks/useKeyboardShown";
 import { adventureWeeksLabel, useReminderPace } from "@/hooks/useReminderPace";
 import { reportError } from "@/src/reportError";
 import { useSettingsStore } from "@/stores/settings";
-
-/** What the in-app dialog says; `onConfirm` and `cancelLabel` left out make it a plain message. */
-type DialogState = {
-  title: string;
-  body: string;
-  confirmLabel: string;
-  cancelLabel?: string;
-  destructive?: boolean;
-  onConfirm?: () => void;
-};
 
 const COVER_CHOICES = Object.keys(ADVENTURE_ASSETS) as AdventureAssetKey[];
 const FIRST_COVER = COVER_CHOICES[0] ?? "squire_path";
@@ -181,11 +165,7 @@ export default function AdventureEditor() {
   const { showSuccess } = useToast();
 
   const params = useLocalSearchParams<{ id?: string | string[] }>();
-  const adventureId = useMemo(() => {
-    const raw = Array.isArray(params.id) ? params.id[0] : params.id;
-    const n = Number(raw);
-    return raw != null && Number.isFinite(n) ? n : null;
-  }, [params.id]);
+  const adventureId = numericParam(params.id);
 
   const [catalogue, setCatalogue] = useState<Catalogue>(EMPTY_CATALOGUE);
   const [fields, setFields] = useState<Fields>(NEW_FIELDS);
@@ -194,7 +174,6 @@ export default function AdventureEditor() {
   const [hp, setHp] = useState<number | null>(null);
   const [pickerOpen, setPickerOpen] = useState(false);
   const [busy, setBusy] = useState(false);
-  const [dialog, setDialog] = useState<DialogState | null>(null);
   const [nameMissing, setNameMissing] = useState(false);
   const [stepsMissing, setStepsMissing] = useState(false);
   const typing = useKeyboardShown();
@@ -203,48 +182,22 @@ export default function AdventureEditor() {
   const scrollRef = useRef<ScrollViewInstance>(null);
   const nameCardY = useRef(0);
   const addStepY = useRef(0);
-  const skipGuardRef = useRef(false);
 
   const { title, description, cover, steps, end } = fields;
   const patch = useCallback((next: Partial<Fields>) => setFields((f) => ({ ...f, ...next })), []);
   const showMessage = (heading: string, body: string) =>
-    setDialog({ title: heading, body, confirmLabel: t("common.close") });
+    ask({ title: heading, body, confirmLabel: t("common.close") });
 
   const isDirty = snapshot(fields) !== baseline;
 
   // The ref is read when the hero leaves, never during render (the React Compiler skips a screen
   // that reads one in its body). Same guard as the quest editor: one tap on back lost the draft.
   const navigation = useNavigation();
-  usePreventRemove(isDirty, ({ repeat }) => {
-    if (leavesWithoutAsking(navigation, isDirty, skipGuardRef)) {
-      repeat();
-      return;
-    }
-    setDialog({
-      title: t("quests.editor_discard_title"),
-      body: t("quests.editor_discard_body"),
-      confirmLabel: t("quests.editor_discard"),
-      cancelLabel: t("common.cancel"),
-      destructive: true,
-      onConfirm: () => {
-        // The field that was being typed in is about to unmount; without this the keyboard
-        // outlives it and sits over the screen the hero lands on.
-        Keyboard.dismiss();
-        repeat();
-      },
-    });
+  const { ask, dialog, skipGuardRef } = useDiscardGuard(isDirty, {
+    focused: navigation,
+    tabs: { dirty: isDirty },
+    dismissKeyboard: true,
   });
-
-  useTabLeaveGuard(isDirty, skipGuardRef, (go) =>
-    setDialog({
-      title: t("quests.editor_discard_title"),
-      body: t("quests.editor_discard_body"),
-      confirmLabel: t("quests.editor_discard"),
-      cancelLabel: t("common.cancel"),
-      destructive: true,
-      onConfirm: go,
-    }),
-  );
 
   useEffect(() => {
     let cancelled = false;
@@ -277,7 +230,7 @@ export default function AdventureEditor() {
       .catch((error: unknown) => {
         if (cancelled) return;
         reportError("adventure.editorLoad", error);
-        setDialog({
+        ask({
           title: t("common.error"),
           body: t("errors.generic"),
           confirmLabel: t("common.close"),
@@ -286,7 +239,7 @@ export default function AdventureEditor() {
     return () => {
       cancelled = true;
     };
-  }, [adventureId, t]);
+  }, [adventureId, t, ask]);
 
   // Back from the boss editor with a new boss: it shows in the list, and it is the one chosen,
   // since the hero made it for this adventure (the uuids known when they left tell it apart).
@@ -458,7 +411,7 @@ export default function AdventureEditor() {
 
   const confirmRetire = () => {
     if (adventureId == null) return;
-    setDialog({
+    ask({
       title: t("adventures.retire_title", { title: title.trim() }),
       body: t("adventures.retire_body"),
       confirmLabel: t("adventures.retire_confirm"),
@@ -543,34 +496,19 @@ export default function AdventureEditor() {
               }}
             >
               <YStack gap="3">
-                <YStack gap="2">
-                  <Text fontWeight="700" fontSize={14} color="textSecondary">
-                    {t("adventures.editor_name")}
-                  </Text>
-                  <Input
-                    ref={nameRef}
-                    testID="adventure-name"
-                    value={title}
-                    onChangeText={(next) => {
-                      patch({ title: next });
-                      setNameMissing(false);
-                    }}
-                    maxLength={MAX_TITLE}
-                    bg="background"
-                    borderColor={`${nameMissing ? "error" : "borderStrong"}`}
-                    color="text"
-                  />
-                  {nameMissing ? (
-                    <Text
-                      testID="adventure-name-error"
-                      accessibilityLiveRegion="polite"
-                      fontSize={13}
-                      color="error"
-                    >
-                      {t("adventures.editor_name_missing")}
-                    </Text>
-                  ) : null}
-                </YStack>
+                <TextField
+                  label={t("adventures.editor_name")}
+                  error={nameMissing ? t("adventures.editor_name_missing") : null}
+                  errorTestID="adventure-name-error"
+                  ref={nameRef}
+                  testID="adventure-name"
+                  value={title}
+                  onChangeText={(next) => {
+                    patch({ title: next });
+                    setNameMissing(false);
+                  }}
+                  maxLength={MAX_TITLE}
+                />
 
                 <YStack gap="2">
                   <Text fontWeight="700" fontSize={14} color="textSecondary">
@@ -736,20 +674,7 @@ export default function AdventureEditor() {
           </AppButton>
         </YStack>
       </KeyboardAvoidingView>
-      <ConfirmDialog
-        open={dialog !== null}
-        title={dialog?.title ?? ""}
-        body={dialog?.body ?? ""}
-        confirmLabel={dialog?.confirmLabel ?? ""}
-        cancelLabel={dialog?.cancelLabel}
-        destructive={dialog?.destructive}
-        onCancel={() => setDialog(null)}
-        onConfirm={() => {
-          const confirm = dialog?.onConfirm;
-          setDialog(null);
-          confirm?.();
-        }}
-      />
+      {dialog}
     </YStack>
   );
 }

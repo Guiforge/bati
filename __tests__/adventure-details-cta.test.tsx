@@ -321,6 +321,7 @@ test("a completed adventure offers a replay and wears its stars", async () => {
 // stored code, so nothing converts between the two — the label has to come straight from it.
 test.each([
   ["easy", "Easy"],
+  ["medium", "Medium"],
   ["hard", "Hard"],
 ])("the tag wears the suggested difficulty (%s)", async (suggested, label) => {
   const db = require("@/db") as { suggestDifficultyFromSessions: jest.Mock };

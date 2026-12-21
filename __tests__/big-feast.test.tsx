@@ -97,12 +97,12 @@ jest.mock("expo-router", () => ({
   },
 }));
 
-const mockTierAsset = jest.fn();
-jest.mock("@/constants/assetMap", () => ({
-  ...jest.requireActual("@/constants/assetMap"),
-  getVillageTierAsset: (tier: number) => {
-    mockTierAsset(tier);
-    return 0;
+// The village drawn for a level (baked by the engine, one image per level): the test asks which level it was asked for.
+const mockFeastAt = jest.fn();
+jest.mock("@/content/village/generated/preview/feast", () => ({
+  feastAt: (level: number) => {
+    mockFeastAt(level);
+    return 7000 + level;
   },
 }));
 
@@ -517,6 +517,13 @@ describe("BigFeastView", () => {
     },
   );
 
+  test("the painting is the large image baked for that level", async () => {
+    await view(tier);
+    // the image mock wraps a number as an asset, so what is checked is the level asked for and that it is drawn
+    expect(mockFeastAt).toHaveBeenCalledWith(9);
+    expect(screen.getByTestId("big-feast-painting").props.source).toBeTruthy();
+  });
+
   test("under reduced motion a tier is the same image, still", async () => {
     mockReduced = true;
     const v = await view(tier);
@@ -674,8 +681,8 @@ describe("the big-feast route", () => {
   test("paints the tier the hero's XP is in, not the first", async () => {
     finish({ crestReveal: revealFacts, heroXp: { before: 0, after: getXpForLevel(20) } });
     await mount();
-    expect(mockTierAsset).toHaveBeenCalledWith(9);
-    expect(mockTierAsset).not.toHaveBeenCalledWith(1);
+    expect(mockFeastAt).toHaveBeenCalledWith(9);
+    expect(mockFeastAt).not.toHaveBeenCalledWith(1);
   });
 
   test("draws the crest the hero has now, flame included", async () => {

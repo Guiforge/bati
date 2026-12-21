@@ -27,12 +27,12 @@ import { Text } from "@/components/common/Text";
 import { useToast } from "@/components/common/Toast";
 import { useConfirmDialog } from "@/components/common/useConfirmDialog";
 import { ChevronLeft, Pencil, Sparkles } from "@/components/icons";
+import { levelLabel } from "@/components/quests/levelLabel";
 import { goalOf, PROGRAMMES } from "@/constants/adventureShelves";
 import { type ArtSource, getAdventureAsset, getStepArt } from "@/constants/assetMap";
 import { DIFFICULTY_TEXT_TOKENS } from "@/constants/rawColors";
 import type { ActiveAdventureRun, AdventureDetails, AdventureStepTemplate } from "@/db";
 import {
-  Difficulty,
   getActiveAdventureRun,
   getAdventureDetails,
   getFinishedRunCountsByAdventure,
@@ -115,12 +115,6 @@ type LoadState =
   | ({ status: "loading"; details: AdventureDetails | null } & LoadedData)
   | ({ status: "ready"; details: AdventureDetails } & LoadedData)
   | ({ status: "error"; details: AdventureDetails | null; message: string } & LoadedData);
-
-function levelLabel(level: Difficulty, t: TFunction) {
-  if (level === Difficulty.Easy) return t("quests.level_easy");
-  if (level === Difficulty.Hard) return t("quests.level_hard");
-  return t("quests.level_medium");
-}
 
 /** From this font scale (120 %) up a step's painting sits above its text. */
 const STACK_STEP_FROM_SCALE = 1.2;

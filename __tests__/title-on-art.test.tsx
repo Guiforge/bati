@@ -148,7 +148,7 @@ describe("adventure cards", () => {
     expect(screen.getAllByText("The Highest Branch")).toHaveLength(1);
   });
 
-  test("the yoga programme says Yoga on its line, like its filter", async () => {
+  test("the yoga programme leaves its kind to the filter, and never says Mobility", async () => {
     mockAdventures.mockResolvedValue([
       {
         ...adventure(1, "The Evening Lanterns", null),
@@ -159,7 +159,8 @@ describe("adventure cards", () => {
     await mount(<AdventuresGallery />);
 
     await screen.findByText("The Evening Lanterns");
-    expect(screen.getByText("Yoga")).toBeTruthy();
+    // Its poster shows weeks, minutes and kit behind icons; "Yoga" is the chip above it.
+    expect(within(screen.getByTestId("adventures-adventure-card")).queryByText("Yoga")).toBeNull();
     expect(screen.queryByText("Mobility")).toBeNull();
   });
 

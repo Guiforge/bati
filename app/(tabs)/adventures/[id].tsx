@@ -7,7 +7,9 @@ import { BackHandler, ScrollView, useWindowDimensions } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { type ColorTokens, H2, XStack, YStack } from "tamagui";
 import { AdventureFooter } from "@/components/adventures/AdventureFooter";
+import { BossMedallion } from "@/components/adventures/BossMedallion";
 import { BossPanel } from "@/components/adventures/BossPanel";
+import { bossArt } from "@/components/adventures/bossOf";
 import { DoneToday } from "@/components/adventures/DoneToday";
 import { focusLabel } from "@/components/adventures/focusLabel";
 import { RunGains } from "@/components/adventures/RunGains";
@@ -29,12 +31,7 @@ import { levelLabel } from "@/components/quests/levelLabel";
 import { goalOf, PROGRAMMES } from "@/constants/adventureShelves";
 import { type ArtSource, getAdventureAsset, getStepArt } from "@/constants/assetMap";
 import { DIFFICULTY_TEXT_TOKENS } from "@/constants/rawColors";
-import type {
-  ActiveAdventureRun,
-  AdventureDetails,
-  AdventureStepTemplate,
-  TrainingFocus,
-} from "@/db";
+import type { ActiveAdventureRun, AdventureDetails, AdventureStepTemplate } from "@/db";
 import {
   getActiveAdventureRun,
   getAdventureDetails,
@@ -118,8 +115,6 @@ type LoadState =
   | ({ status: "loading"; details: AdventureDetails | null } & LoadedData)
   | ({ status: "ready"; details: AdventureDetails } & LoadedData)
   | ({ status: "error"; details: AdventureDetails | null; message: string } & LoadedData);
-
-const EMPTY_FOCUS: TrainingFocus = { archetype: null, muscles: [] };
 
 /** From this font scale (120 %) up a step's painting sits above its text. */
 const STACK_STEP_FROM_SCALE = 1.2;
@@ -663,8 +658,23 @@ export default function AdventureDetailsScreen() {
     : "";
   const chapter = state.chapters.find((c) => c.adventure.id === adventureId);
   const nextChapter = state.chapters.find((c) => c.after.id === adventureId && !c.begun);
+  const following = state.chapters.find((c) => c.after.id === adventureId);
+  // "Chapitre 1 sur 2": the series' length, counted from this chapter to the last.
+  let seriesTotal = chapter?.number ?? 1;
+  for (let c = following; c; ) {
+    seriesTotal = c.number;
+    const id = c.adventure.id;
+    c = state.chapters.find((n) => n.after.id === id);
+  }
 
   const goal = details ? goalOf(details.adventure) : null;
+  // A chapter is named by its goal, as on the gallery's poster, not by its story.
+  const goalTitle = (
+    a: { author: string; enTitle: string } & Parameters<typeof localizedTitle>[0],
+  ) => {
+    const g = goalOf(a);
+    return g ? t(`adventures.goal_${g.goal}`) : localizedTitle(a, langKey);
+  };
   const description = details ? localizedText(details.adventure, "description", langKey) : "";
 
   const effectiveSteps = details?.steps ?? [];
@@ -692,17 +702,22 @@ export default function AdventureDetailsScreen() {
   }, [run]);
   const isBoss = details?.adventure.kind === "boss";
   const bossFight = state.bossFight;
-  const focusText = focusLabel(details?.adventure.focus ?? EMPTY_FOCUS, language, t, goal);
   const heroImage = resolveImage(details?.adventure.imagePath, getAdventureAsset);
   // Done, and nobody walking it again: the page says what it brought and leads on to the next one.
   const finished = !run && finishedCount > 0;
   const doneToday = run !== null && stepDoneToday(run.steps);
   const isProgramme = details != null && !isOwn && details.adventure.enTitle in PROGRAMMES;
+  const bossAhead = details && isProgramme ? bossArt(details.adventure) : null;
   // Undefined while the hero's days are read; no pace for a road shorter than its first week.
   const perWeek = pace === undefined ? 0 : (pace ?? SESSIONS_PER_WEEK);
   const showPace = !finished && perWeek > 0 && effectiveSteps.length > perWeek;
   // The hero's own keeps its title beside the two buttons, off the art.
   const titleOnArt = heroImage !== null && !isOwn;
+  // The goal on the art, the story under it: the gallery's poster reads the same way.
+  const goalOnArt = titleOnArt && goal !== null && !finished;
+  const goalText = goal ? t(`adventures.goal_${goal.goal}`) : "";
+  const bannerText = goalOnArt ? goalText : title;
+  const goalLine = goalOnArt ? title : goalText;
   // Finished without a fight on record, an event for one: the painting has said it all.
   const bareCard = finished && titleOnArt && !bossFight;
 
@@ -985,7 +1000,7 @@ export default function AdventureDetailsScreen() {
                   />
                   {titleOnArt ? (
                     <YStack position="absolute" b="3" l="3" r="3">
-                      <Recitatif numberOfLines={2}>{title}</Recitatif>
+                      <Recitatif numberOfLines={2}>{bannerText}</Recitatif>
                     </YStack>
                   ) : null}
                   {titleOnArt ? (
@@ -993,6 +1008,9 @@ export default function AdventureDetailsScreen() {
                       <Stars count={finishedCount} />
                     </YStack>
                   ) : null}
+                  {/* Before the first swing there is no fight to show: its face, the programme's
+                      promise, as on the poster. */}
+                  {bossFight || finished || !bossAhead ? null : <BossMedallion art={bossAhead} />}
                 </YStack>
               ) : null}
 
@@ -1035,9 +1053,17 @@ export default function AdventureDetailsScreen() {
                     </XStack>
                   )}
 
-                  {chapter && !finished ? (
-                    <Text fontSize={13} fontWeight="700" color="textSecondary">
-                      {t("adventures.chapter_number", { number: chapter.number })}
+                  {(chapter || following) && !finished ? (
+                    <Text
+                      testID="adventure-chapter-number"
+                      fontSize={13}
+                      fontWeight="700"
+                      color="textSecondary"
+                    >
+                      {t("adventures.chapter_of", {
+                        number: chapter?.number ?? 1,
+                        total: seriesTotal,
+                      })}
                     </Text>
                   ) : null}
 
@@ -1049,7 +1075,16 @@ export default function AdventureDetailsScreen() {
                       fontSize={20}
                       color="text"
                     >
-                      {t(`adventures.goal_${goal.goal}`)}
+                      {goalLine}
+                    </Text>
+                  ) : null}
+
+                  {following && !finished ? (
+                    <Text testID="adventure-chapter-then" fontSize={14} color="textSecondary">
+                      {t("adventures.chapter_then", {
+                        number: following.number,
+                        goal: goalTitle(following.adventure),
+                      })}
                     </Text>
                   ) : null}
 
@@ -1057,7 +1092,8 @@ export default function AdventureDetailsScreen() {
                     <Text testID="adventure-chapter" fontSize={15} color="text">
                       {chapter.waiting
                         ? t("adventures.chapter_advice", {
-                            title: localizedTitle(chapter.after, langKey),
+                            number: chapter.number - 1,
+                            title: goalTitle(chapter.after),
                           })
                         : t("adventures.chapter_by_journal")}
                     </Text>
@@ -1082,15 +1118,9 @@ export default function AdventureDetailsScreen() {
                   ) : null}
 
                   {description && !finished && !run ? (
-                    <Paragraph color="text" size="4" lineHeight="22px">
+                    <Paragraph color="textSecondary" size="3">
                       {description}
                     </Paragraph>
-                  ) : null}
-
-                  {focusText && !finished && !run ? (
-                    <Text fontSize={13} color="textSecondary">
-                      {focusText}
-                    </Text>
                   ) : null}
 
                   {/* The pitch sold the road; once on it, the next session comes first. */}
@@ -1122,7 +1152,7 @@ export default function AdventureDetailsScreen() {
               {nextChapter ? (
                 <Text testID="adventure-next-chapter" fontSize={15} color="text">
                   {t("adventures.chapter_next", {
-                    title: localizedTitle(nextChapter.adventure, langKey),
+                    title: goalTitle(nextChapter.adventure),
                   })}
                 </Text>
               ) : null}

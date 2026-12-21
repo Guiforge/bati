@@ -2,12 +2,14 @@ import { LegendList } from "@legendapp/list/react-native";
 import { Image } from "expo-image";
 import { useFocusEffect, useRouter } from "expo-router";
 import type { TFunction } from "i18next";
-import { useCallback, useMemo, useState } from "react";
+import { type ReactNode, useCallback, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Platform } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { XStack, YStack } from "tamagui";
 import { AdventureFooter } from "@/components/adventures/AdventureFooter";
+import { BossMedallion } from "@/components/adventures/BossMedallion";
+import { bossArt } from "@/components/adventures/bossOf";
 import { focusLabel } from "@/components/adventures/focusLabel";
 import { starsFor } from "@/components/adventures/replayStars";
 import { StepTrack } from "@/components/adventures/StepTrack";
@@ -16,13 +18,14 @@ import { VillagerLine } from "@/components/chorus/VillagerLine";
 import { AppButton } from "@/components/common/AppButton";
 import { Card } from "@/components/common/Card";
 import { Chip } from "@/components/common/Chip";
+import { dragCancelsPress } from "@/components/common/dragCancelsPress";
 import { GameIcon } from "@/components/common/GameIcon";
 import { Paragraph } from "@/components/common/Paragraph";
 import { Recitatif } from "@/components/common/Recitatif";
 import { Skeleton, SkeletonCard } from "@/components/common/Skeleton";
 import { Text } from "@/components/common/Text";
 import { ForgeButton } from "@/components/forge/ForgeButton";
-import { ChevronRight, Sparkles, Zap } from "@/components/icons";
+import { CalendarDays, ChevronRight, Clock, Dumbbell, Sparkles, Zap } from "@/components/icons";
 import {
   GOAL_FILTERS,
   type GoalFilter,
@@ -109,7 +112,11 @@ type AdventureRow = {
   threat: 1 | 2 | 3 | 4 | null;
   /** Written by the hero: the card says so, quietly. */
   byHero: boolean;
-  /** "Vient après : Le Dernier Clou", on a chapter whose turn has not come. Null on every other. */
+  /** A programme's monster, by its painting only: its name waits for the fight. Null on a route. */
+  boss: ArtSource | null;
+  /** "≈ 15 min", beside a clock: one session, without the words. Null when unpriced. */
+  durationShort: string | null;
+  /** "Après le chapitre 1", on a chapter whose turn has not come. Null on every other. */
   afterLabel: string | null;
 };
 
@@ -133,7 +140,7 @@ function buildAdventureRow(
     adventure: a,
     programme: a.author !== USER_QUEST_AUTHOR && a.enTitle in PROGRAMMES,
     cover: resolveCoverImage(a.imagePath),
-    title: chapter ? t("adventures.chapter_title", { number: chapter.number, title }) : title,
+    title,
     goalLabel: goal && t(`adventures.goal_${goal.goal}`),
     description:
       localizedText(a, "description", language) || localizedText(q, "description", language),
@@ -163,8 +170,11 @@ function buildAdventureRow(
     // on two heroes' screens for a reason neither of them chose.
     threat: a.bossTotalHp == null ? null : threatRank(a.bossTotalHp),
     byHero: a.author === USER_QUEST_AUTHOR,
+    // A short adventure keeps its BOSS tag and bolts on the art instead.
+    boss: a.enTitle in PROGRAMMES && a.author !== USER_QUEST_AUTHOR ? bossArt(a) : null,
+    durationShort: seconds > 0 ? formatDurationEstimate(seconds, language) : null,
     afterLabel: chapter?.waiting
-      ? t("adventures.chapter_after", { title: localizedTitle(chapter.after, language) })
+      ? t("adventures.chapter_after_number", { number: chapter.number - 1 })
       : null,
   };
 }
@@ -240,6 +250,84 @@ function PosterTitle({ row, astride }: { row: AdventureRow; astride: boolean }) 
   );
 }
 
+/** One fact of a programme's poster: an icon and a few words. */
+function Fact({ icon, label }: { icon?: ReactNode; label: string }) {
+  return (
+    <XStack items="center" gap="1">
+      {icon}
+      <Text fontSize={12} color="textSecondary">
+        {label}
+      </Text>
+    </XStack>
+  );
+}
+
+/**
+ * Under a programme's title, before it is begun: how long, how long a session, what to own, each
+ * behind an icon. Its kind is the filter's, its muscles wait for its page. Anything
+ * else, or a programme under way, keeps the sentence and its XP.
+ */
+function PosterFacts({
+  row,
+  meta,
+  underWay,
+}: {
+  row: AdventureRow;
+  meta: string;
+  underWay: boolean;
+}) {
+  if (!row.programme || underWay) {
+    return (
+      <>
+        {row.focusLabel ? (
+          <Text fontSize={12} color="textSecondary">
+            {row.focusLabel}
+          </Text>
+        ) : null}
+        <AdventureFooter meta={meta} xp={row.programme ? null : row.xpLabel} />
+      </>
+    );
+  }
+  return (
+    <XStack
+      testID="adventure-card-facts"
+      flexWrap="wrap"
+      columnGap="4"
+      rowGap="1"
+      accessible
+      accessibilityLabel={meta}
+    >
+      {row.weeksLabel ? (
+        <Fact icon={<CalendarDays size={13} color="textSecondary" />} label={row.weeksLabel} />
+      ) : null}
+      {row.durationShort ? (
+        <Fact icon={<Clock size={13} color="textSecondary" />} label={row.durationShort} />
+      ) : null}
+      {row.kitLabel ? (
+        <Fact icon={<Dumbbell size={13} color="textSecondary" />} label={row.kitLabel} />
+      ) : null}
+    </XStack>
+  );
+}
+
+/** Top left of the art: where a series stands, or what kind of adventure this is. */
+function PosterTags({ row, chapter }: { row: AdventureRow; chapter: SeriesChapter | undefined }) {
+  const { t } = useTranslation();
+  if (chapter) {
+    return (
+      <XStack position="absolute" t="3" l="3">
+        <Chip
+          testID="adventure-chapter-tag"
+          label={t("adventures.chapter_of", { number: chapter.number, total: chapter.total })}
+        />
+      </XStack>
+    );
+  }
+  // Not on a programme: each ends on a monster of the top rank, so the tag told none of them
+  // apart, and four red bolts over a yoga programme read as its difficulty.
+  return row.programme ? null : <KindTags row={row} />;
+}
+
 /**
  * A campaign poster: taller banner than a quest ticket, what it is for in plain words, then what it
  * asks. The step track shows up with the run: empty, it was the same twelve dashes on every card.
@@ -248,10 +336,18 @@ function AdventureCard({
   row,
   progress,
   onPressAdventure,
+  chapter,
+  header,
+  footer,
 }: {
   row: AdventureRow;
   progress: ActiveRunProgress | null;
   onPressAdventure: (id: number) => void;
+  /** "Chapitre 1 sur 2", on the art where a series' poster says where it stands. */
+  chapter?: SeriesChapter;
+  /** The series' chapters before and after this one, inside the same card. */
+  header?: ReactNode;
+  footer?: ReactNode;
 }) {
   const { t } = useTranslation();
   const item = row.adventure;
@@ -274,6 +370,7 @@ function AdventureCard({
         overflow="hidden"
         onPress={() => onPressAdventure(item.id)}
       >
+        {header}
         <YStack height={220}>
           {row.cover ? (
             <Image
@@ -289,10 +386,9 @@ function AdventureCard({
               <GameIcon name="scroll" size={44} color="textSecondary" />
             </YStack>
           )}
-          {/* Not on a programme: each ends on a monster of the top rank, so the tag told none of
-              them apart, and four red bolts over a yoga programme read as its difficulty. */}
-          {row.programme ? null : <KindTags row={row} />}
+          <PosterTags row={row} chapter={chapter} />
           <PosterTitle row={row} astride={astride} />
+          {row.boss && !row.starsLabel ? <BossMedallion art={row.boss} /> : null}
           {row.starsLabel ? (
             <XStack
               position="absolute"
@@ -342,8 +438,9 @@ function AdventureCard({
           ) : null}
 
           {/* The story's name in place of the pitch, which waits on the adventure's page. */}
+          {/* Quiet: the goal on the art is the lead, the story only its colour. */}
           {row.goalLabel ? (
-            <Text fontWeight="700" fontSize={15} color="text">
+            <Text fontSize={14} color="textSecondary">
               {row.title}
             </Text>
           ) : (
@@ -352,21 +449,16 @@ function AdventureCard({
             </Paragraph>
           )}
 
-          {row.focusLabel ? (
-            <Text fontSize={12} color="textSecondary">
-              {row.focusLabel}
-            </Text>
-          ) : null}
-
           {item.coverMissing ? (
             // Its preview is of an empty quest: no duration, no XP, and the way to the repair.
             <Text fontSize={13} color="textSecondary">
               {t("adventures.missing_quest_own")}
             </Text>
           ) : (
-            <AdventureFooter meta={metaLabel} xp={row.programme ? null : row.xpLabel} />
+            <PosterFacts row={row} meta={metaLabel} underWay={progress !== null} />
           )}
         </YStack>
+        {footer}
       </Card>
     </YStack>
   );
@@ -457,18 +549,150 @@ function AdventureLine({
   );
 }
 
+/**
+ * The chapter on the poster: the one under way, else the first not played. Always the same shape,
+ * chapter 1 first, even when the journal already opened chapter 2: that one says so in its row.
+ */
+function leadIndex(chapters: SeriesChapter[], running: (id: number) => boolean) {
+  const now = chapters.findIndex((c) => running(c.row.adventure.id));
+  if (now >= 0) return now;
+  const left = chapters.findIndex((c) => c.state !== "done");
+  return left >= 0 ? left : chapters.length - 1;
+}
+
+/**
+ * A programme in chapters, as one card: the chapter to play now on the poster, the others inside
+ * the same frame under it. Not a sideways row (judged 21/12): its peek was unreadable, and a second
+ * scroll axis over full-width posters is how a swipe opens one.
+ */
+function ChapterSeries({
+  chapters,
+  progressFor,
+  onPressAdventure,
+}: {
+  chapters: SeriesChapter[];
+  progressFor: (id: number) => ActiveRunProgress | null;
+  onPressAdventure: (id: number) => void;
+}) {
+  const lead = leadIndex(chapters, (id) => progressFor(id) !== null);
+  const leading = chapters[lead];
+  if (!leading) return null;
+  // In reading order: a chapter before the one to play sits above its poster, a later one under it.
+  const rows = (list: SeriesChapter[], edge: "top" | "bottom") =>
+    list.map((c) => (
+      <ChapterRow
+        key={c.row.adventure.id}
+        chapter={c}
+        edge={edge}
+        onPressAdventure={onPressAdventure}
+      />
+    ));
+  return (
+    <AdventureCard
+      row={leading.row}
+      progress={progressFor(leading.row.adventure.id)}
+      onPressAdventure={onPressAdventure}
+      chapter={leading}
+      header={rows(chapters.slice(0, lead), "bottom")}
+      footer={rows(chapters.slice(lead + 1), "top")}
+    />
+  );
+}
+
+/** Another chapter of the series, past a hairline: muted, never locked, its own door. */
+function ChapterRow({
+  chapter,
+  edge,
+  onPressAdventure,
+}: {
+  chapter: SeriesChapter;
+  /** Which side the hairline is on: the one facing the poster. */
+  edge: "top" | "bottom";
+  onPressAdventure: (id: number) => void;
+}) {
+  const { t } = useTranslation();
+  const { row } = chapter;
+  // Its place says the order: above the poster it came before, under it it comes after.
+  const label = t("adventures.chapter_number", { number: chapter.number });
+  const status = chapter.state === "after" ? row.afterLabel : null;
+  return (
+    <XStack
+      testID="adventures-chapter-row"
+      items="center"
+      gap="3"
+      px="4"
+      py="3"
+      borderTopWidth={edge === "top" ? 1 : 0}
+      borderBottomWidth={edge === "bottom" ? 1 : 0}
+      borderColor="borderStrong"
+      opacity="press:0.92"
+      accessibilityRole="button"
+      accessibilityLabel={[
+        label,
+        row.goalLabel ?? row.title,
+        status,
+        chapter.state === "done" ? row.starsLabel : null,
+      ]
+        .filter(Boolean)
+        .join(", ")}
+      onPress={() => onPressAdventure(row.adventure.id)}
+    >
+      <YStack width={48} height={48} rounded="2" overflow="hidden" bg="background">
+        {row.cover ? (
+          <Image
+            source={row.cover}
+            recyclingKey={String(row.adventure.id)}
+            style={COVER_IMAGE_STYLE}
+            contentFit="cover"
+            accessible={false}
+          />
+        ) : null}
+      </YStack>
+      <YStack flex={1} gap="1">
+        <Text fontSize={12} fontWeight="700" color="textSecondary" numberOfLines={1}>
+          {label}
+        </Text>
+        <Text fontSize={14} color="text" numberOfLines={2}>
+          {row.goalLabel ?? row.title}
+        </Text>
+      </YStack>
+      {chapter.state === "done" && row.starsLabel ? (
+        <Text fontSize={12} fontWeight="700" color="resourceGold">
+          {row.starsLabel}
+        </Text>
+      ) : null}
+      <ChevronRight size={16} color="textSecondary" />
+    </XStack>
+  );
+}
+
 /** A section's title and what it holds, above its adventures. */
 type HeaderRow = { header: string; title: string; hint?: string };
-type GalleryItem = AdventureRow | { line: AdventureRow } | HeaderRow | { soon: string };
+/** One chapter of a series, in the series' order, and where the hero stands on it. */
+type SeriesChapter = {
+  row: AdventureRow;
+  number: number;
+  total: number;
+  /** Played to the end, open to play, or better after the chapter before. */
+  state: "done" | "open" | "after";
+};
+type GalleryItem =
+  | AdventureRow
+  | { line: AdventureRow }
+  | HeaderRow
+  | { soon: string }
+  | { series: SeriesChapter[] };
 
 const adventureKey = (item: GalleryItem) => {
   if ("header" in item) return `header-${item.header}`;
   if ("soon" in item) return "soon";
+  if ("series" in item) return `series-${item.series[0]?.row.adventure.id}`;
   return String(("line" in item ? item.line : item).adventure.id);
 };
 const itemType = (item: GalleryItem) => {
   if ("header" in item) return "header";
   if ("soon" in item) return "soon";
+  if ("series" in item) return "series";
   return "line" in item ? "line" : "poster";
 };
 
@@ -716,8 +940,25 @@ export default function AdventuresGallery() {
         (a, b) => Number(runningIds.has(b.id)) - Number(runningIds.has(a.id)),
       );
     const all = adventures.filter((a) => a.author !== USER_QUEST_AUTHOR);
-    const isWaiting = (a: Adventure) => chapters.some((c) => c.adventure.id === a.id && c.waiting);
-    const game = all.filter((a) => !isWaiting(a));
+    const chapterOf = (a: Adventure) => chapters.find((c) => c.adventure.id === a.id);
+    const nextOf = (a: Adventure) => {
+      const next = chapters.find((c) => c.after.id === a.id);
+      return next ? all.find((b) => b.id === next.adventure.id) : undefined;
+    };
+    // Each series from its first chapter (the one that follows no other) to its last.
+    const chains = all
+      .filter((a) => !chapterOf(a) && nextOf(a))
+      .map((first) => {
+        const chain = [first];
+        let next = nextOf(first);
+        while (next && !chain.includes(next)) {
+          chain.push(next);
+          next = nextOf(next);
+        }
+        return chain;
+      });
+    const inSeries = new Set(chains.flat().map((a) => a.id));
+    const game = all.filter((a) => !inSeries.has(a.id));
     // A hero adventure retired on another device stays while a run of it is active here, so that run
     // and its "Laisser la partie" are reachable from somewhere; it leaves when the run ends or is left.
     const own = adventures
@@ -731,15 +972,21 @@ export default function AdventuresGallery() {
     const waiting = game.filter((a) => !runningIds.has(a.id) && wanted(a));
     const isPast = (a: Adventure) => (finishedCounts.get(a.id) ?? 0) > 0;
     const line = (a: Adventure) => ({ line: build(a) });
-    // A chapter whose turn has not come is one quiet line under the chapter before it.
-    const withNext = (a: Adventure): GalleryItem[] => [
-      build(a),
-      ...all
-        .filter((b) => isWaiting(b) && wanted(b))
-        .filter((b) => chapters.some((c) => c.adventure.id === b.id && c.after.id === a.id))
-        .map(line),
+    // A series stays one block wherever it sits: under way, to do, or done to its last chapter.
+    const seriesItem = (chain: Adventure[]): GalleryItem => ({
+      series: chain.map((a, i) => ({
+        row: build(a),
+        number: i + 1,
+        total: chain.length,
+        state: isPast(a) ? "done" : chapterOf(a)?.waiting ? "after" : "open",
+      })),
+    });
+    const running = (chain: Adventure[]) => chain.some((a) => runningIds.has(a.id));
+    const restingChains = chains.filter((c) => !running(c) && c.some(wanted));
+    const rows: GalleryItem[] = [
+      ...order(game.filter((a) => runningIds.has(a.id))).map(build),
+      ...chains.filter(running).map(seriesItem),
     ];
-    const rows: GalleryItem[] = order(game.filter((a) => runningIds.has(a.id))).flatMap(withNext);
     if (rows.length > 0) {
       rows.unshift({
         header: "active",
@@ -750,7 +997,15 @@ export default function AdventuresGallery() {
     const left = waiting.filter((a) => !isPast(a));
     const short = left.filter((a) => !(a.enTitle in PROGRAMMES));
     const past = waiting.filter(isPast);
-    const programmes = left.filter((a) => a.enTitle in PROGRAMMES);
+    const pastChains = restingChains.filter((c) => c.every(isPast));
+    // A series takes its first chapter's place in the gallery's usual order.
+    const rank = new Map(order(all).map((a, i) => [a.id, i]));
+    const programmes = [
+      ...left.filter((a) => a.enTitle in PROGRAMMES).map((a) => ({ a, item: build(a) })),
+      ...restingChains
+        .filter((c) => !c.every(isPast))
+        .flatMap((c) => (c[0] ? [{ a: c[0], item: seriesItem(c) }] : [])),
+    ];
     if (programmes.length > 0) {
       rows.push({
         header: "programmes",
@@ -761,8 +1016,12 @@ export default function AdventuresGallery() {
     rows.push(
       // Nothing to buy first: the one that needs a bar was the first a new hero met.
       ...programmes
-        .sort((a, b) => Number(a.kit.length > 0) - Number(b.kit.length > 0))
-        .flatMap(withNext),
+        .sort(
+          (x, y) =>
+            Number(x.a.kit.length > 0) - Number(y.a.kit.length > 0) ||
+            (rank.get(x.a.id) ?? 0) - (rank.get(y.a.id) ?? 0),
+        )
+        .map((p) => p.item),
     );
     if (goalFilter === null) {
       rows.push({
@@ -792,8 +1051,12 @@ export default function AdventuresGallery() {
         ...order(ownShown).map(build),
       );
     }
-    if (past.length > 0) {
-      rows.push({ header: "past", title: t("adventures.past_section") }, ...past.map(line));
+    if (past.length + pastChains.length > 0) {
+      rows.push(
+        { header: "past", title: t("adventures.past_section") },
+        ...past.map(line),
+        ...pastChains.map(seriesItem),
+      );
     }
     return rows;
   }, [
@@ -818,6 +1081,15 @@ export default function AdventuresGallery() {
     if ("header" in item) return <SectionHeader row={item} />;
     if ("line" in item)
       return <AdventureLine row={item.line} onPressAdventure={onPressAdventure} />;
+    if ("series" in item) {
+      return (
+        <ChapterSeries
+          chapters={item.series}
+          progressFor={(id) => runProgress.find((p) => p.adventureId === id) ?? null}
+          onPressAdventure={onPressAdventure}
+        />
+      );
+    }
     if ("soon" in item) {
       return (
         <Text testID="adventures-soon" px="5" fontSize={13} color="textSecondary">
@@ -835,7 +1107,7 @@ export default function AdventuresGallery() {
   };
 
   return (
-    <YStack testID="adventures-screen" flex={1} bg="background">
+    <YStack testID="adventures-screen" flex={1} bg="background" {...dragCancelsPress}>
       <YStack bg="background" pt={insets.top + 12} px="5" pb="3" gap="1">
         {/* The title gives way, never the button: it wraps, since one line cut it to "Galerie des avent…" at 130 %. */}
         <XStack items="center" justify="space-between" gap="2">

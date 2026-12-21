@@ -189,18 +189,23 @@ describe("the step track of an adventure under way", () => {
 });
 
 describe("the sections", () => {
-  /** Headers, posters (#title), rows (-title) and the coming line, top to bottom. */
+  /** Headers, posters (#title), rows (-title), chapter rows (>title), the coming line, in order. */
   const shown = () =>
-    screen.getAllByTestId(/^adventures-(adventure-(card|line)|[a-z]+-header|soon)$/).map((node) => {
-      const id = node.props.testID as string;
-      if (id === "adventures-adventure-card") {
-        return `#${within(node).getAllByText(/^(The .*)$/)[0]?.props.children}`;
-      }
-      if (id === "adventures-adventure-line") {
-        return `-${(node.props.accessibilityLabel as string).split(", ")[1]}`;
-      }
-      return id.replace("adventures-", "");
-    });
+    screen
+      .getAllByTestId(/^adventures-(adventure-(card|line)|chapter-row|[a-z]+-header|soon)$/)
+      .map((node) => {
+        const id = node.props.testID as string;
+        if (id === "adventures-adventure-card") {
+          return `#${within(node).getAllByText(/^(The .*)$/)[0]?.props.children}`;
+        }
+        if (id === "adventures-adventure-line") {
+          return `-${(node.props.accessibilityLabel as string).split(", ")[1]}`;
+        }
+        if (id === "adventures-chapter-row") {
+          return `>${(node.props.accessibilityLabel as string).split(", ")[1]}`;
+        }
+        return id.replace("adventures-", "");
+      });
 
   const gallery = [
     { ...adventure(1, "The Squire's Path"), enDescription: "d1" },
@@ -308,7 +313,7 @@ describe("the sections", () => {
     });
     afterEach(() => mockChapters.mockResolvedValue([]));
 
-    test("its turn not come, it is a line under the chapter before, under way or not", async () => {
+    test("its turn not come, it hangs inside the chapter before's card, numbered", async () => {
       mockAdventures.mockResolvedValue([...gallery, second]);
       mockChapters.mockResolvedValue([chapter(true)]);
       mockProgress.mockResolvedValue([]);
@@ -317,32 +322,70 @@ describe("the sections", () => {
       expect(shown().slice(0, 3)).toEqual([
         "programmes-header",
         "#The Highest Branch",
-        "-Comes after: The Highest Branch",
+        ">The Second",
       ]);
-      expect(screen.getByText("Chapter 2 · The Second")).toBeTruthy();
+      expect(screen.getByText("Chapter 1 of 2")).toBeTruthy();
+      // Its place under the poster says the order; the words are for a screen reader.
+      expect(screen.getByTestId("adventures-chapter-row").props.accessibilityLabel).toBe(
+        "Chapter 2, The Second, After chapter 1",
+      );
+      // One card for the series: the second chapter is not a poster of its own.
+      expect(screen.getAllByText("The Second")).toHaveLength(1);
     });
 
-    test("under way, the chapter before still carries it at the top", async () => {
+    test("under way, the series still travels as one card at the top", async () => {
       mockAdventures.mockResolvedValue([...gallery, second]);
       mockChapters.mockResolvedValue([chapter(true)]);
       mockProgress.mockResolvedValue([{ adventureId: 3, completedCount: 7, currentIndex: 7 }]);
       await mount();
       await screen.findByText("The Golem");
-      expect(shown().slice(0, 3)).toEqual([
-        "active-header",
-        "#The Highest Branch",
-        "-Comes after: The Highest Branch",
-      ]);
+      expect(shown().slice(0, 3)).toEqual(["active-header", "#The Highest Branch", ">The Second"]);
     });
 
-    test("open, it stands among the others", async () => {
+    test("open by the journal, chapter 1 still leads, the same shape as every series", async () => {
       mockAdventures.mockResolvedValue([...gallery, second]);
       mockChapters.mockResolvedValue([chapter(false)]);
       mockProgress.mockResolvedValue([]);
       await mount();
       await screen.findByText("The Golem");
-      expect(screen.queryByText("Comes after: The Highest Branch")).toBeNull();
-      expect(screen.getByText("Chapter 2 · The Second")).toBeTruthy();
+      expect(shown().slice(0, 3)).toEqual([
+        "programmes-header",
+        "#The Highest Branch",
+        ">The Second",
+      ]);
+      expect(screen.queryByText(/After chapter 1/)).toBeNull();
+    });
+
+    test("chapter 1 played, the series stays one card and the row says so", async () => {
+      mockAdventures.mockResolvedValue([...gallery, second]);
+      mockChapters.mockResolvedValue([chapter(false)]);
+      mockFinished = new Map([[3, 1]]);
+      mockProgress.mockResolvedValue([]);
+      await mount();
+      await screen.findByText("The Golem");
+      const row = screen.getByTestId("adventures-chapter-row");
+      expect(row.props.accessibilityLabel).toBe("Chapter 1, Work towards your first pull-up, ★");
+      expect(screen.queryByTestId("adventures-past-header")).toBeNull();
+    });
+  });
+
+  describe("the boss", () => {
+    test("a programme shows the painted monster at its end, without its name", async () => {
+      mockAdventures.mockResolvedValue([
+        { ...gallery[2], kind: "boss", bossImagePath: "assets/images/bosses/stone_golem.webp" },
+      ]);
+      mockProgress.mockResolvedValue([]);
+      await mount();
+      const medallion = await screen.findByTestId("adventure-boss-medallion");
+      expect(medallion.props.accessibilityLabel).toBe("A boss at the end");
+    });
+
+    test("a route promises no one", async () => {
+      mockAdventures.mockResolvedValue([gallery[2]]);
+      mockProgress.mockResolvedValue([]);
+      await mount();
+      await screen.findByText("The Highest Branch");
+      expect(screen.queryByTestId("adventure-boss-medallion")).toBeNull();
     });
   });
 });

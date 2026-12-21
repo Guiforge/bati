@@ -170,10 +170,21 @@ stands. Nothing is stored. A chapter stops waiting as soon as one of these is tr
   chapter before is not under way. The threshold falls around its seventh session of twelve, and a
   hero finishes what they started.
 
-**The order is advice, never a lock.** A waiting chapter is one line under the chapter before it, its
-page leads there, and "Start anyway" starts it. Every quest serves the hero their own rung, so a
+**The order is advice, never a lock.** A waiting chapter says "After chapter 1", never shows a
+padlock, its page leads there, and "Start anyway" starts it. Every quest serves the hero their own rung, so a
 chapter started early is never harder than written. Runs stay on their phone, so a second one opens
 a chapter by the journal or by that button.
+
+**A series is one card in the gallery** (judged 2026-12-21, chain against a sideways carousel). The
+poster is the chapter under way, else the first not played, tagged "Chapter 1 of 2"; the other
+chapters are rows inside the same card, a chapter before above the poster and a later one under it,
+each its own door. Chapter 1 stays on the poster when the journal opens chapter 2 early, so every
+series reads the same way. The carousel lost: its peek was unreadable, and a second scroll axis over
+full-width posters is how a swipe opens one. A programme's poster and page show the monster at the
+end as its painting's face in a ring, top right of the art, unnamed until the fight
+(`components/adventures/BossMedallion.tsx`). Under the art, little text and quiet: the story's name
+in grey, then weeks, minutes and kit behind icons; the kind is the filter's, the muscles are on each
+session. The page puts the goal on the art and the story's name under it, as the poster does.
 
 Two more rules on top of a programme's: no Table Row in a later chapter (Superman W pulls instead,
 decided 2026-12-20), and three rounds everywhere a pull-up is written, since negatives are new to the

@@ -797,9 +797,11 @@ const frozenAt = () =>
 /** Every read at once, for every movement a set of quests can put on screen. */
 export async function loadSlotJournal(exerciseIds: number[]): Promise<SlotJournal> {
   const freezeAt = await frozenAt();
-  const served = await currentRungFor(
+  const served = withinKit(
+    await currentRungFor(exerciseIds, freezeAt == null ? undefined : new Date(freezeAt)),
     exerciseIds,
-    freezeAt == null ? undefined : new Date(freezeAt),
+    await listExercises(),
+    await preferences.getOwnedEquipment(),
   );
   const setAside = await loadSetAsideIds();
   const replaced = await loadReplacements(exerciseIds, served, setAside);
@@ -822,6 +824,34 @@ export async function loadSlotJournal(exerciseIds: number[]): Promise<SlotJourna
     ...(freezeAt == null ? {} : { freezeAt }),
     ...(runHabit ? { runHabit } : {}),
   };
+}
+
+/**
+ * The rung each slot serves, stepped down to the highest one the hero has the kit for. Earning
+ * Table Row put Inverted Row in front of a hero who said they have no bar: the ladder reads the
+ * journal, not the cupboard. Nothing below fits, or nobody asked (`owned` null): unchanged, and
+ * the adventure's kit question already said so.
+ */
+function withinKit(
+  served: Map<number, number>,
+  exerciseIds: number[],
+  catalogue: readonly Exercise[],
+  saved: EquipmentCode[] | null,
+): Map<number, number> {
+  if (saved === null) return served;
+  const owned = new Set(saved);
+  const byId = new Map(catalogue.map((e) => [e.id, e] as const));
+  for (const id of new Set(exerciseIds)) {
+    const rung = byId.get(served.get(id) ?? id);
+    const seen = new Set<number>();
+    let x = rung;
+    while (x && !seen.has(x.id) && (x.retiredAt != null || !canDo(x.equipment, owned))) {
+      seen.add(x.id);
+      x = x.prerequisiteExerciseId == null ? undefined : byId.get(x.prerequisiteExerciseId);
+    }
+    if (rung && x && x.id !== rung.id) served.set(id, x.id);
+  }
+  return served;
 }
 
 async function loadSetAsideIds(): Promise<Set<number>> {
@@ -1358,8 +1388,6 @@ export async function getQuestById(id: number, userLevel: UserLevel): Promise<Qu
 
   // "Too easy?" offers one rung up or nothing: never a movement the hero said they have no kit
   // for (a hero with no bar on Table Row was offered Inverted Row). Not two rungs either.
-  // shortcut: the ladder itself (`journal.served`) still ignores kit, so an earned Table Row
-  // serves Inverted Row without a bar; fix it there if heroes without a bar report it.
   await dropClimbsWithoutKit(quest.exercises);
 
   setCached(`quest:${id}:${userLevel}`, quest);

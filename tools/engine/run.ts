@@ -802,11 +802,30 @@ function runPng(argv: readonly string[], renderDir: string | undefined): Result 
   return { code: 0, stdout: line({ ok: true, out, ...dims }), stderr: "" };
 }
 
-/** The map of village level `level` as the app opens it (png's frame, `--scale` k), for the loading preview: one drawn Raster. */
-export function previewRaster(level: number, light: "day" | "night", scale: number): Raster {
+/** The scene a preview or feast image draws; `overlays: false` drops the rank plaques and badges, UI markers a painting must not carry. */
+export function previewScene(
+  level: number,
+  light: "day" | "night",
+  scale: number,
+  overlays = true,
+) {
   const flag: Flag = (name) => (name === "--level" ? String(level) : null);
   const drawn = pngScene(flag, { building: null, rank: null }, light, false, scale);
   if ("code" in drawn) throw new Error(`preview: no scene for level ${level}`);
+  if (overlays) return { flag, drawn };
+  // overlay entities live in the overlay layer (plaques, ready badges)
+  const layers = { ...drawn.scene.layers, overlay: [] };
+  return { flag, drawn: { ...drawn, scene: { ...drawn.scene, layers } } };
+}
+
+/** The map of village level `level` as the app opens it (png's frame, `--scale` k), for the loading preview: one drawn Raster. */
+export function previewRaster(
+  level: number,
+  light: "day" | "night",
+  scale: number,
+  overlays = true,
+): Raster {
+  const { flag, drawn } = previewScene(level, light, scale, overlays);
   const input = pngInput(flag, drawn, light, scale);
   return pngFrames(input, [input.t])[0] as Raster;
 }

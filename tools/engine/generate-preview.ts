@@ -22,11 +22,12 @@ export type Preview = { name: string; hash: string; bytes: Buffer };
 function bakeRasters(
   jobs: readonly { name: string; level: number; light: "day" | "night"; scale: number }[],
   quality: number,
+  overlays = true,
 ): Preview[] {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "bati-preview-"));
   try {
     for (const { name, level, light, scale } of jobs) {
-      const r = previewRaster(level, light, scale);
+      const r = previewRaster(level, light, scale, overlays);
       const head = Buffer.alloc(8);
       head.writeUInt32BE(r.w, 0);
       head.writeUInt32BE(r.h, 4);
@@ -88,6 +89,7 @@ export function bakeFeastImages(levels: readonly number[]): Preview[] {
       scale: FEAST_SCALE,
     })),
     FEAST_QUALITY,
+    false,
   );
 }
 

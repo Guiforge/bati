@@ -6,11 +6,13 @@ import {
   bakeFeastImages,
   bakePreviews,
   FEAST_BUDGET,
+  FEAST_SCALE,
   generateFeastModule,
   generatePreviewModule,
   PREVIEW_DIR,
 } from "@/tools/engine/generate-preview";
 import { renderInstalled } from "@/tools/engine/png/index";
+import { previewScene } from "@/tools/engine/run";
 
 // Draws and encodes, which CI runs once the render libraries are installed.
 const withRender = renderInstalled() ? it : it.skip;
@@ -73,3 +75,12 @@ withRender(
   },
   120_000,
 );
+
+it("a feast scene carries no overlay entity (rank plaques, badges), the map's does", () => {
+  const kinds = (overlays: boolean) =>
+    Object.values(previewScene(6, "day", FEAST_SCALE, overlays).drawn.scene.layers)
+      .flat()
+      .filter((e) => e.kind === "overlay");
+  expect(kinds(true).length).toBeGreaterThan(0);
+  expect(kinds(false)).toEqual([]);
+});

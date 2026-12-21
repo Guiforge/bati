@@ -95,7 +95,10 @@ function questGlyph(rounds: number, exerciseCount: number): GameIconName {
   return "wood";
 }
 
-/** Five of them and their gaps fit the card on a 360 dp screen; the count below says the rest. */
+/**
+ * Five of them and their gaps fit the card on a 360 dp screen; the count below says the rest. On
+ * a narrower one (320 dp, or a larger display size) the row wraps rather than cutting the fifth.
+ */
 const MAX_THUMBS = 5;
 const THUMB_SIZE = 48;
 
@@ -373,6 +376,7 @@ function QuestRow({
           {meta.movements.length > 0 ? (
             <XStack
               gap="2"
+              flexWrap="wrap"
               testID="quest-card-movements"
               accessible
               accessibilityLabel={meta.movementsLabel}

@@ -808,3 +808,102 @@ describe("finishing an interrupted outing", () => {
     expect(result.current.recoverableSession).toBeNull();
   });
 });
+
+describe("the snapshot's fields, writer to reader", () => {
+  // The keys of the 28, in the order the writer lists them: one value away from rest in each.
+  const FIELDS = {
+    quest: { id: 7, enTitle: "Ash Ridge", rounds: 3, exercises: [{ id: 1, exercise: { id: 1 } }] },
+    userLevel: "hard",
+    sessionUuid: "0192-fixture",
+    adventureRunStepId: 4,
+    bossFight: { id: 1, currentHp: 5 },
+    bossStartHp: 9,
+    pendingDamage: [{ damage: 3 }],
+    lastDamageResult: { damage: 3 },
+    status: "running",
+    prePauseStatus: null,
+    warmupSequence: [{ name: "Jacks", seconds: 30 }],
+    warmupIndex: 1,
+    warmupPrep: true,
+    warmupSessionsBefore: 7,
+    currentRoundIndex: 1,
+    currentExerciseIndex: 0,
+    startTime: NOW - 600_000,
+    endTime: null,
+    totalPausedTime: 5000,
+    restTakenSeconds: 44,
+    timerStartTimestamp: NOW - 30_000,
+    timerDuration: 77,
+    results: [],
+    lastSetSkipped: true,
+    longHoldKept: true,
+    firstSideSeconds: 12,
+    goal: { type: "distance", metres: 3000 },
+    gps: false,
+  };
+  const KEYS = Object.keys(FIELDS);
+
+  /** Back from the dead after a minute, with the app asked to resume. */
+  async function resume() {
+    jest.spyOn(Date, "now").mockReturnValue(NOW + 60_000);
+    const { result } = await renderHook(() => useSessionRecovery());
+    await waitFor(() => expect(result.current.recoverableSession).not.toBeNull());
+    await act(async () => {
+      await result.current.recoverSession();
+    });
+    return useSessionStore.getState() as unknown as Record<string, unknown>;
+  }
+
+  it("restores a snapshot written by the earlier code, every field as it was saved", async () => {
+    // Captured as the writer builds it: these 28 keys in this order, then savedAt.
+    mockSavedSlot = JSON.stringify({ ...FIELDS, savedAt: NOW });
+
+    const state = await resume();
+
+    // Always back paused, with the downtime banked and the clock pushed forward by it.
+    expect(state.status).toBe("paused");
+    expect(state.prePauseStatus).toBe("running");
+    expect(state.totalPausedTime).toBe(5000 + 60_000);
+    expect(state.timerStartTimestamp).toBe(NOW - 30_000 + 60_000);
+    const asSaved = KEYS.filter(
+      (k) => !["status", "prePauseStatus", "totalPausedTime", "timerStartTimestamp"].includes(k),
+    );
+    for (const k of asSaved) expect([k, state[k]]).toEqual([k, FIELDS[k as keyof typeof FIELDS]]);
+  });
+
+  it("the writer's own snapshot comes back the same way: nothing it carries is lost", async () => {
+    useSessionStore.setState(FIELDS as never);
+    await waitFor(() => expect(mockSavedSlot).not.toBeNull());
+    expect(Object.keys(JSON.parse(mockSavedSlot as string))).toEqual([...KEYS, "savedAt"]);
+
+    // The process dies: the store is emptied, only the slot is left.
+    const slot = mockSavedSlot;
+    useSessionStore.setState({
+      quest: null,
+      status: "idle",
+      sessionUuid: null,
+      warmupSequence: [],
+      goal: null,
+      gps: true,
+      longHoldKept: false,
+      firstSideSeconds: null,
+      warmupSessionsBefore: 0,
+      pendingDamage: [],
+      bossFight: null,
+    });
+    await new Promise((r) => setTimeout(r, 20));
+    mockSavedSlot = slot;
+
+    const state = await resume();
+    for (const k of ["quest", "userLevel", "sessionUuid", "bossFight", "warmupSequence", "goal"])
+      expect([k, state[k]]).toEqual([k, FIELDS[k as keyof typeof FIELDS]]);
+    for (const k of [
+      "gps",
+      "longHoldKept",
+      "firstSideSeconds",
+      "warmupSessionsBefore",
+      "pendingDamage",
+    ])
+      expect([k, state[k]]).toEqual([k, FIELDS[k as keyof typeof FIELDS]]);
+  });
+});

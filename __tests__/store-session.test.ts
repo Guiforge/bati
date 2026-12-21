@@ -4326,3 +4326,280 @@ describe("+10s on the first side of a per-side hold", () => {
     expect(extended.xp).toBeLessThanOrEqual(Math.ceil(met.xp * 1.25));
   });
 });
+
+/**
+ * The lists the store keeps by hand: the run fields `startSession` and `quitSession` both reset,
+ * and the 28 the crash snapshot carries. Written before the lists are shared, so that the
+ * refactor is held to what the two copies did, key for key.
+ */
+describe("field lists", () => {
+  const store = useSessionStore;
+
+  const quest = {
+    id: 1,
+    rounds: 2,
+    restSeconds: 30,
+    roundRestSeconds: 90,
+    exercises: [
+      {
+        exercise: { id: 1, enName: "Pushups", muscles: [] },
+        target: { type: "reps", value: 10 },
+      },
+      {
+        exercise: { id: 2, enName: "Plank", muscles: [] },
+        target: { type: "time", value: 60 },
+      },
+    ],
+  } as unknown as Quest;
+
+  const outingQuest = {
+    id: 9,
+    rounds: 1,
+    restSeconds: 0,
+    roundRestSeconds: null,
+    enTitle: "The Long Walk",
+    frTitle: "La longue marche",
+    exercises: [
+      {
+        exercise: { id: 30, enName: "Warden's Walk", muscles: [], style: "expedition" },
+        target: { type: "time", value: 900 },
+      },
+    ],
+  } as unknown as Quest;
+
+  /** The run fields at rest: what a store holds before a session and after `quitSession`. */
+  const RUN_AT_REST = {
+    quest: null,
+    sessionUuid: null,
+    adventureRunStepId: null,
+    bossFight: null,
+    bossStartHp: null,
+    felledByFinalBlow: false,
+    pendingDamage: [],
+    lastDamageResult: null,
+    status: "idle",
+    prePauseStatus: null,
+    warmupSequence: [],
+    warmupIndex: 0,
+    warmupPrep: false,
+    currentRoundIndex: 0,
+    currentExerciseIndex: 0,
+    startTime: null,
+    endTime: null,
+    totalPausedTime: 0,
+    restTakenSeconds: 0,
+    restsCutShort: 0,
+    lastPauseTimestamp: null,
+    timerStartTimestamp: null,
+    timerDuration: 0,
+    results: [],
+    lastSetSkipped: false,
+    goal: null,
+    savedSessionId: null,
+    crestSeenBefore: null,
+    streakSeenBefore: null,
+    savedResult: null,
+    triumphBonusPaid: false,
+    stopReason: null,
+  };
+
+  /** What a session `quitSession` leaves alone: the hero's choices, not the run. */
+  const KEPT_AT_REST = {
+    userLevel: "medium",
+    longHoldKept: false,
+    firstSideSeconds: null,
+    warmupSessionsBefore: 0,
+    gps: true,
+  };
+
+  /** Every run field away from its value at rest. */
+  const RUN_DIRTY = {
+    quest,
+    sessionUuid: "dirty-uuid",
+    adventureRunStepId: 4,
+    bossFight: { id: 1, currentHp: 5 },
+    bossStartHp: 9,
+    felledByFinalBlow: true,
+    pendingDamage: [{ damage: 3 }],
+    lastDamageResult: { damage: 3 },
+    status: "finished",
+    prePauseStatus: "running",
+    warmupSequence: [{ name: "Jacks", seconds: 30 }],
+    warmupIndex: 2,
+    warmupPrep: true,
+    currentRoundIndex: 1,
+    currentExerciseIndex: 1,
+    startTime: 111,
+    endTime: 222,
+    totalPausedTime: 333,
+    restTakenSeconds: 44,
+    restsCutShort: 5,
+    lastPauseTimestamp: 555,
+    timerStartTimestamp: 666,
+    timerDuration: 77,
+    results: [{ exerciseId: 1 }],
+    lastSetSkipped: true,
+    goal: { type: "distance", metres: 3000 },
+    savedSessionId: 88,
+    crestSeenBefore: { crest: null },
+    streakSeenBefore: { current: 2 },
+    savedResult: { sessionId: 88 },
+    triumphBonusPaid: true,
+    stopReason: "pain",
+  };
+
+  /** Every choice the hero made, away from its value at rest. */
+  const KEPT_DIRTY = {
+    userLevel: "hard",
+    longHoldKept: true,
+    firstSideSeconds: 12,
+    warmupSessionsBefore: 7,
+    gps: false,
+  };
+
+  const dirty = () => store.setState({ ...RUN_DIRTY, ...KEPT_DIRTY } as never);
+
+  /** Only the data of the store: the actions are not state. */
+  const data = (keys: readonly string[]) =>
+    Object.fromEntries(
+      keys.map((k) => [k, (store.getState() as unknown as Record<string, unknown>)[k]]),
+    );
+
+  beforeEach(() => {
+    useExpeditionStore.setState({ begin: realBegin, view: DEFAULT_LIVE_VIEW });
+    store.setState(store.getInitialState(), true);
+    (preferences.setSavedSession as jest.Mock).mockClear();
+  });
+
+  afterEach(() => {
+    jest.restoreAllMocks();
+  });
+
+  test("the store opens on the values it has always opened on", () => {
+    const initial = store.getInitialState();
+    const fields = Object.fromEntries(
+      Object.entries(initial).filter(([, v]) => typeof v !== "function"),
+    );
+    expect(fields).toStrictEqual({ ...RUN_AT_REST, ...KEPT_AT_REST });
+  });
+
+  test("quitSession puts every run field back to its value at rest", () => {
+    dirty();
+    store.getState().quitSession();
+    expect(data(Object.keys(RUN_AT_REST))).toStrictEqual(RUN_AT_REST);
+  });
+
+  test("quitSession leaves the hero's choices alone", () => {
+    dirty();
+    store.getState().quitSession();
+    expect(data(Object.keys(KEPT_DIRTY))).toStrictEqual(KEPT_DIRTY);
+  });
+
+  test("quitSession hands out fresh arrays each time, never one shared between resets", () => {
+    store.getState().quitSession();
+    const { results, pendingDamage, warmupSequence } = store.getState();
+    store.getState().quitSession();
+    expect(store.getState().results).not.toBe(results);
+    expect(store.getState().pendingDamage).not.toBe(pendingDamage);
+    expect(store.getState().warmupSequence).not.toBe(warmupSequence);
+  });
+
+  test("startSession wipes what the last run left behind, and nothing else it did not set", async () => {
+    dirty();
+    await store.getState().startSession(quest, "medium");
+
+    // What the start itself decides (quest, uuid, clock, opening) is checked elsewhere; every
+    // other run field is back at rest.
+    const decided = [
+      "quest",
+      "sessionUuid",
+      "startTime",
+      "status",
+      "timerStartTimestamp",
+      "timerDuration",
+    ];
+    const left = Object.keys(RUN_AT_REST).filter((k) => !decided.includes(k));
+    expect(data(left)).toStrictEqual(
+      Object.fromEntries(left.map((k) => [k, RUN_AT_REST[k as keyof typeof RUN_AT_REST]])),
+    );
+  });
+
+  test("startSession's opening wins over the reset: a countdown with its wait", async () => {
+    dirty();
+    await store.getState().startSession(quest, "medium");
+    expect(store.getState().status).toBe("countdown");
+    expect(store.getState().timerDuration).toBe(PREP_SECONDS);
+    expect(store.getState().timerStartTimestamp).not.toBeNull();
+  });
+
+  test("startSession sets what it was given", async () => {
+    dirty();
+    await store.getState().startSession(quest, "hard", { gps: false });
+    const state = store.getState();
+    expect(state.quest).toEqual(quest);
+    expect(state.userLevel).toBe("hard");
+    expect(state.gps).toBe(false);
+    expect(state.sessionUuid).not.toBeNull();
+    expect(state.sessionUuid).not.toBe("dirty-uuid");
+    expect(state.startTime).not.toBe(111);
+  });
+
+  test("startSession keeps a held long hold and a cut first side on a workout", async () => {
+    dirty();
+    await store.getState().startSession(quest, "medium");
+    expect(store.getState().longHoldKept).toBe(true);
+    expect(store.getState().firstSideSeconds).toBe(12);
+  });
+
+  test("startSession on an outing forgets the first side", async () => {
+    jest.spyOn(useExpeditionStore.getState(), "begin").mockResolvedValue(true);
+    dirty();
+    await store.getState().startSession(outingQuest, "medium", { goal: null });
+    expect(store.getState().status).toBe("running");
+    expect(store.getState().firstSideSeconds).toBeNull();
+    expect(store.getState().longHoldKept).toBe(true);
+  });
+
+  test("the crash snapshot holds these 28 keys then savedAt, in this order, as the state has them", async () => {
+    const keys = [
+      "quest",
+      "userLevel",
+      "sessionUuid",
+      "adventureRunStepId",
+      "bossFight",
+      "bossStartHp",
+      "pendingDamage",
+      "lastDamageResult",
+      "status",
+      "prePauseStatus",
+      "warmupSequence",
+      "warmupIndex",
+      "warmupPrep",
+      "warmupSessionsBefore",
+      "currentRoundIndex",
+      "currentExerciseIndex",
+      "startTime",
+      "endTime",
+      "totalPausedTime",
+      "restTakenSeconds",
+      "timerStartTimestamp",
+      "timerDuration",
+      "results",
+      "lastSetSkipped",
+      "longHoldKept",
+      "firstSideSeconds",
+      "goal",
+      "gps",
+    ];
+    // A live run with every field of the snapshot away from rest, and the fields the snapshot
+    // must NOT carry (saved id, pause stamp, crest...) away from rest too.
+    store.setState({ ...RUN_DIRTY, ...KEPT_DIRTY, status: "running" } as never);
+
+    await waitFor(() => expect(preferences.setSavedSession).toHaveBeenCalled());
+    const calls = (preferences.setSavedSession as jest.Mock).mock.calls;
+    const saved = JSON.parse(calls[calls.length - 1][0]);
+
+    expect(Object.keys(saved)).toEqual([...keys, "savedAt"]);
+    expect(saved).toMatchObject(JSON.parse(JSON.stringify(data(keys))));
+  });
+});

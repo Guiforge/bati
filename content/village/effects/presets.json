@@ -1308,5 +1308,12 @@
     "restShare": 0,
     "art": "elements/sails_legendary",
     "family": "mill"
+  },
+  "sails.mythic": {
+    "kind": "rotate",
+    "turnsPerCycle": 0.5,
+    "restShare": 0,
+    "art": "elements/sails_mythic",
+    "family": "mill"
   }
 }

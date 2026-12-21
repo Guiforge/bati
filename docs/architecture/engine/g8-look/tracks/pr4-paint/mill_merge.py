@@ -3,7 +3,8 @@ only where the sails were: where it differs from the shipped day by more than DI
 sails sprite (sails_mythic, dilated) or, for the tips, anywhere near the hub where the candidate is background, opened and closed to drop specks, feathered. Its alpha there is the magenta key
 measured on the candidate's own background; elsewhere the shipped pixels and alpha are kept. The night is the
 shipped night outside that mask and, inside it, the new day times the mill's night-to-day ratio per channel (the
-same median as the sails). No paint call. Usage: python3 mill_merge.py <candidate.png> [out_dir]."""
+same median as the sails). No paint call. Usage: python3 mill_merge.py <candidate.png> [out_dir].
+The shipped body was laid with round 1's sails sprite (git 52c1744a1); round 3 reshaped it, so a rerun reads that one."""
 import io
 import subprocess
 import sys

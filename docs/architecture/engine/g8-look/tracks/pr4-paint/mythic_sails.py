@@ -1,8 +1,16 @@
-"""PR4 item 1, part 1: the golden windmill's (mythic, ranks 9 and 10) sails as a turning sprite, like ranks 1 to 8.
-One arm of the sails painted into the mythic body (the upper right one, the only one whole), straightened, its spar
-moved onto the hub's centre, set four times at right angles, the painted gold hub on top, turned back to the painted
-pose so the first frame matches the old painting. Its night is the day sprite times the painted sails' own night-to-day
-ratio per channel (median over the arm it is cut from). No paint call. Reads the mythic body at BASE. Run from the repo root."""
+"""PR4 item 1, part 1 (round 3): the golden windmill's (mythic, ranks 9 and 10) sails as a turning sprite, like ranks 1
+to 8: a FRONTAL cross, four equal arms at right angles, which the engine squashes and skews into the wall's plane
+(motion.ts SAIL_SQUASH, SAIL_SKEW_DEG). Round 2 copied an arm that still carried the painting's perspective and grew it
+1.22 times: squashed a second time, one arm shot up and the blades differed (owner: "la roue semble deformee").
+
+The arm is the upper right one of the sails painted into the mythic body (the only one whole), laid flat: its spar,
+blade and tip cut by a polygon that leaves out the dome behind, its blade's sloping lower rail (the painting's
+perspective) straightened column by column so the blade is a rectangle, its spar moved onto the hub's centre line.
+Kept at the painting's own length (tip ~374 px from the hub; the old painted cross's longest arm was ~379 px).
+Set four times at right angles, the painted gold hub on top, then turned to REST: at that pose the engine draws the
+four arms at equal length on screen (a balanced cross at the rest pose and in stills). Its night is the day sprite
+times the painted sails' own night-to-day ratio per channel (median over the arm it is cut from). No paint call.
+Reads the mythic body at BASE. Run from the repo root."""
 import io
 import subprocess
 import numpy as np
@@ -12,11 +20,23 @@ BASE = "840732a1e"
 DIR = "content/village/buildings/windmill"
 HUB = (455, 471)  # the gold rosette's centre in the mythic body (hand.json hub_mythic is [455, 473])
 ANGLE = -39.5  # PIL turn (counter-clockwise, degrees) that lays the upper right arm flat to the right
-SPAR = 16  # the arm's spar axis, px below the hub centre once laid flat (the painting's perspective)
-ARM = [(25, 13), (170, 12), (330, 7), (345, 0), (368, 2), (372, 22), (366, 98), (340, 93), (200, 77), (66, 66), (63, 24), (25, 24)]
-R = 385  # arm canvas half side
-SCALE = 1.22  # round 2: the engine squashes turning sails to 0.62 across, so the cross read ~30 % smaller than the painted one
-S = round(2 * R * SCALE)  # sprite side
+SPAR = 21  # the spar's centre line, px below the hub centre once laid flat
+TOP, B = 13, 78  # the arm's upper edge (spar; knobs above it cut near the dome) and the straightened blade's lower rail
+TIP = 374  # the arm's end, px from the hub
+H = 120  # rows read below the hub
+
+
+def rail(x):
+    """The blade's painted lower rail once laid flat (outer edge), px below the hub: it slopes with the perspective."""
+    return 60 + 0.121 * (x - 60)
+
+
+# the spar alone from the rosette to the blade's inner end bar (x 59), then spar, blade and tip; over the dome (x < 168)
+# the cut runs along the spar's own upper edge (y 17), its knobs there left out
+ARM = [(25, 17), (168, 17), (168, 6), (TIP, 6), (TIP, 104), (340, rail(340) + 3), (59, rail(59) + 3), (59, 27), (25, 27)]
+REST = -20  # PIL turn of the cross: at turn 0 the engine's squash and skew draw its four arms equally long (tan 2phi = -0.62/0.5195)
+R = TIP + 6  # canvas half side
+S = 2 * R
 
 
 def at_base(path):
@@ -27,31 +47,43 @@ day = at_base(f"{DIR}/mythic.jour.webp")
 night = at_base(f"{DIR}/mythic.nuit.webp")
 hx, hy = HUB
 flat = day.rotate(ANGLE, center=HUB, resample=Image.BICUBIC)
-# the arm, in a sprite-sized canvas centred on the hub, its spar on the centre line
-arm = Image.new("RGBA", (2 * R, 2 * R), (0, 0, 0, 0))
-piece = flat.crop((hx, hy - R, hx + R, hy + R))  # x 0..R from the hub, y -R..R
-m = Image.new("L", piece.size, 0)
-ImageDraw.Draw(m).polygon([(x, y + R) for x, y in ARM], fill=255)
-piece.putalpha(Image.fromarray(np.minimum(np.array(m), np.array(piece.split()[3]))))
-arm.alpha_composite(piece, (R, -SPAR))
-sails = Image.new("RGBA", (2 * R, 2 * R), (0, 0, 0, 0))
+src = np.array(flat.crop((hx, hy, hx + R, hy + H))).astype(float)  # x 0..R from the hub, y 0..H below it
+m = Image.new("L", (R, H), 0)
+ImageDraw.Draw(m).polygon(ARM, fill=255)
+mask = np.array(m) > 0
+src[..., 3] = np.where(mask, src[..., 3], 0)
+src[..., :3] *= src[..., 3:] / 255  # premultiplied, so resampled edges stay clean
+# straighten: below TOP, each column's rows TOP..rail(x) laid onto TOP..B (the tip keeps the scale of the blade's end)
+out = np.zeros_like(src)
+ys = np.arange(H)
+for x in range(R):
+    k = (rail(min(x, 340)) + 3 - TOP) / (B + 3 - TOP)
+    sy = np.where(ys <= TOP, ys, TOP + (ys - TOP) * k)
+    ok = sy < H - 1
+    y0 = sy[ok].astype(int)
+    f = (sy[ok] - y0)[:, None]
+    out[ok, x] = src[y0, x] * (1 - f) + src[y0 + 1, x] * f
+a = out[..., 3:]
+out[..., :3] = np.where(a > 0, out[..., :3] * 255 / np.maximum(a, 1e-6), 0)
+arm = Image.new("RGBA", (S, S), (0, 0, 0, 0))
+arm.alpha_composite(Image.fromarray(np.clip(out, 0, 255).astype(np.uint8), "RGBA"), (R, R - SPAR))
+sails = Image.new("RGBA", (S, S), (0, 0, 0, 0))
 for k in range(4):
     sails.alpha_composite(arm.rotate(90 * k, resample=Image.BICUBIC))
-sails = sails.resize((S, S), Image.LANCZOS)  # the arms grow, the painted hub on top keeps its size
 rad = 36
-hub = flat.crop((hx - rad, hy - rad, hx + rad, hy + rad))
+hub = day.crop((hx - rad, hy - rad, hx + rad, hy + rad))
 disc = Image.new("L", hub.size, 0)
 ImageDraw.Draw(disc).ellipse((1, 1, 2 * rad - 1, 2 * rad - 1), fill=255)
 hub.putalpha(Image.fromarray(np.minimum(np.array(disc), np.array(hub.split()[3]))))
-sails.alpha_composite(hub, (S // 2 - rad, S // 2 - rad))
-sails = sails.rotate(-ANGLE, resample=Image.BICUBIC)
+sails.alpha_composite(hub, (R - rad, R - rad))
+sails = sails.rotate(REST, resample=Image.BICUBIC)
 # kept square and uncropped: the slot centres the image on the pivot
 sails.save(f"{DIR}/elements/sails_mythic.jour.webp", quality=90, method=6)
 
 # the night: the painted sails' own night-to-day ratio, over the arm the sprite is cut from
-nflat = np.array(night.rotate(ANGLE, center=HUB, resample=Image.BICUBIC).crop((hx, hy - R, hx + R, hy + R))).astype(float)
-dflat = np.array(flat.crop((hx, hy - R, hx + R, hy + R))).astype(float)
-on = np.array(m) > 0
+nflat = np.array(night.rotate(ANGLE, center=HUB, resample=Image.BICUBIC).crop((hx, hy, hx + R, hy + H))).astype(float)
+dflat = np.array(flat.crop((hx, hy, hx + R, hy + H))).astype(float)
+on = mask & (dflat[..., 3] > 200)
 ratio = [float(np.median(nflat[on, c] / np.maximum(dflat[on, c], 1))) for c in range(3)]
 s = np.array(sails).astype(float)
 s[..., :3] *= ratio

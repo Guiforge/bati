@@ -21,29 +21,12 @@ const mockPrefs = new Map<string, string>();
 jest.mock("@/modules/bati-crypto", () => ({
   batiCrypto: () => require("./helpers/nodeBatiCrypto").nodeBatiCrypto,
 }));
-jest.mock("expo-secure-store", () => ({
-  getItemAsync: (key: string) => Promise.resolve(mockSecure.get(key) ?? null),
-  setItemAsync: (key: string, value: string) =>
-    Promise.resolve().then(() => {
-      mockSecure.set(key, value);
-    }),
-  deleteItemAsync: (key: string) =>
-    Promise.resolve().then(() => {
-      mockSecure.delete(key);
-    }),
-  canUseBiometricAuthentication: () => false,
-}));
-jest.mock("@/db/preferences", () => ({
-  getPreference: (key: string) => Promise.resolve(mockPrefs.get(key) ?? null),
-  setPreference: (key: string, value: string) =>
-    Promise.resolve().then(() => {
-      mockPrefs.set(key, value);
-    }),
-  deletePreference: (key: string) =>
-    Promise.resolve().then(() => {
-      mockPrefs.delete(key);
-    }),
-}));
+jest.mock("expo-secure-store", () =>
+  require("./helpers/keystoreDoubles").secureStoreOver(() => mockSecure),
+);
+jest.mock("@/db/preferences", () =>
+  require("./helpers/keystoreDoubles").preferencesOver(() => mockPrefs),
+);
 
 import {
   argon,

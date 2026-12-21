@@ -274,15 +274,6 @@ function WarmupTransitionRow({ warmupEnabled }: { warmupEnabled: boolean }) {
   );
 }
 
-/**
- * The two network switches read the same way, and their ternaries live out here rather than in
- * the screen: `SettingsScreen` sits one point under Biome's complexity ceiling, and one more row
- * is not what should be allowed to push it over.
- */
-function onOffLabel(enabled: boolean, t: ReturnType<typeof useTranslation>["t"]): string {
-  return enabled ? t("common.on") : t("common.off");
-}
-
 export function VillageQualityRow(): React.JSX.Element | null {
   const { t } = useTranslation();
   const haptics = useHaptics();
@@ -593,7 +584,6 @@ export default function SettingsScreen() {
             icon={<Vibrate size={22} color="text" />}
             label={t("settings.haptics")}
             checked={hapticsEnabled}
-            value={hapticsEnabled ? t("common.on") : t("common.off")}
             onPress={() => {
               const next = !hapticsEnabled;
               setHapticsEnabled(next);
@@ -614,7 +604,6 @@ export default function SettingsScreen() {
             label={t("settings.sound")}
             hint={t("settings.sound_hint")}
             checked={soundEnabled}
-            value={soundEnabled ? t("common.on") : t("common.off")}
             onPress={() => {
               haptics.selection();
               setSoundEnabled(!soundEnabled).catch((error) => {
@@ -630,7 +619,6 @@ export default function SettingsScreen() {
             icon={<MessagesSquare size={22} color="text" />}
             label={t("settings.villagers")}
             checked={villagersEnabled}
-            value={villagersEnabled ? t("common.on") : t("common.off")}
             onPress={() => {
               haptics.selection();
               setVillagersEnabled(!villagersEnabled).catch((error) => {
@@ -658,7 +646,6 @@ export default function SettingsScreen() {
             icon={<Flame size={22} color="text" />}
             label={t("settings.warmup")}
             checked={warmupEnabled}
-            value={warmupEnabled ? t("common.on") : t("common.off")}
             onPress={() => {
               haptics.selection();
               const next = !warmupEnabled;
@@ -703,7 +690,6 @@ export default function SettingsScreen() {
             icon={<MapIcon size={22} color="text" />}
             label={t("settings.map_tiles")}
             checked={mapTilesEnabled}
-            value={onOffLabel(mapTilesEnabled, t)}
             onPress={() => {
               haptics.selection();
               setMapTilesEnabled(!mapTilesEnabled).catch((error) => {
@@ -857,7 +843,6 @@ export default function SettingsScreen() {
                 icon={<Download size={22} color="text" />}
                 label={t("settings.update_check")}
                 checked={updateCheckEnabled}
-                value={onOffLabel(updateCheckEnabled, t)}
                 onPress={() => {
                   haptics.selection();
                   setUpdateCheckEnabled(!updateCheckEnabled).catch((error) => {

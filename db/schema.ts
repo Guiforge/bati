@@ -804,81 +804,6 @@ export const bossDamageLog = sqliteTable(
 );
 
 // ------------------------------------------------------------
-// Resources (Phase 2 - Village Economy)
-// ------------------------------------------------------------
-
-// Resource codes: Gold + Muscle Resources + Style Resources + Boss Token
-export const resourceCodes = [
-  "gold", // Universal currency (from all workouts)
-  "wood", // Arms
-  "stone", // Back
-  "fire", // Chest
-  "water", // Abs
-  "wind", // Shoulders
-  "grain", // Legs
-  "mana", // Calisthenics
-  "leaf", // Yoga
-  "boss_token", // From defeating bosses
-] as const;
-export type ResourceCode = (typeof resourceCodes)[number];
-
-// Muscle to resource mapping
-export const muscleToResource: Record<MuscleCode, ResourceCode> = {
-  arms: "wood",
-  back: "stone",
-  chest: "fire",
-  abs: "water",
-  shoulder: "wind",
-  legs: "grain",
-} as const;
-
-// User's current resource inventory
-export const resourceInventory = sqliteTable(
-  "resource_inventory",
-  {
-    id: int().primaryKey({ autoIncrement: true }),
-    // Resource type
-    resource: text().notNull().$type<ResourceCode>(),
-    // Current amount (always >= 0)
-    amount: int().notNull().default(0),
-    updatedAt: int({ mode: "timestamp" }).$defaultFn(() => new Date()),
-  },
-  (table) => ({
-    resourceUnique: uniqueIndex("resource_inventory_resource_unique").on(table.resource),
-  }),
-);
-
-// Transaction types for analytics
-export const resourceTransactionTypes = ["earned", "spent", "bonus"] as const;
-export type ResourceTransactionType = (typeof resourceTransactionTypes)[number];
-
-// Resource transaction log (for analytics and debugging)
-export const resourceTransactions = sqliteTable(
-  "resource_transactions",
-  {
-    id: int().primaryKey({ autoIncrement: true }),
-    // Resource type
-    resource: text().notNull().$type<ResourceCode>(),
-    // Amount changed (positive for earn/bonus, could be negative for spend)
-    amount: int().notNull(),
-    // Transaction type
-    transactionType: text().notNull().default("earned").$type<ResourceTransactionType>(),
-    // Optional: link to the session that earned this resource
-    completedSessionId: int().references(() => completedQuest.id, {
-      onDelete: "set null",
-    }),
-    // Optional: description/reason for the transaction
-    reason: text().notNull().default(""),
-    createdAt: int({ mode: "timestamp" }).$defaultFn(() => new Date()),
-  },
-  (table) => ({
-    resourceIdx: index("resource_transactions_resource_idx").on(table.resource),
-    sessionIdx: index("resource_transactions_session_idx").on(table.completedSessionId),
-    createdAtIdx: index("resource_transactions_created_at_idx").on(table.createdAt),
-  }),
-);
-
-// ------------------------------------------------------------
 // Village Buildings
 // ------------------------------------------------------------
 
@@ -925,20 +850,6 @@ export const muscleToBuilding: Record<MuscleCode, BuildingCode> = {
   abs: "well",
   shoulder: "windmill",
   legs: "farm",
-};
-
-// Mapping resources to their related buildings
-export const resourceToBuilding: Record<ResourceCode, BuildingCode | null> = {
-  wood: "archery_range",
-  stone: "quarry",
-  fire: "forge",
-  water: "well",
-  wind: "windmill",
-  grain: "farm",
-  mana: "wizard_tower",
-  leaf: "druid_grove",
-  gold: null,
-  boss_token: null,
 };
 
 // Building definitions (static metadata)
@@ -1160,32 +1071,6 @@ export const buildingLevelThresholds: Record<number, number> = {
   9: 20000,
   10: 40000,
 };
-
-// Village buildings table (player's building state)
-export const villageBuildings = sqliteTable(
-  "village_buildings",
-  {
-    id: int().primaryKey({ autoIncrement: true }),
-    buildingType: text().notNull().$type<BuildingCode>(),
-    level: int().notNull().default(1),
-    xp: int().notNull().default(0), // Progress toward next level
-    isUnlocked: int({ mode: "boolean" }).notNull().default(false),
-    unlockedAt: int({ mode: "timestamp" }),
-    updatedAt: int({ mode: "timestamp" }).$defaultFn(() => new Date()),
-  },
-  (table) => ({
-    buildingTypeUnique: uniqueIndex("village_buildings_type_unique").on(table.buildingType),
-  }),
-);
-
-// Village stats table (aggregate stats for the village)
-export const villageStats = sqliteTable("village_stats", {
-  id: int().primaryKey({ autoIncrement: true }),
-  prestigeScore: int().notNull().default(0),
-  totalBuildingsUnlocked: int().notNull().default(0),
-  highestBuildingLevel: int().notNull().default(1),
-  updatedAt: int({ mode: "timestamp" }).$defaultFn(() => new Date()),
-});
 
 // ------------------------------------------------------------
 // Expeditions: the ground covered

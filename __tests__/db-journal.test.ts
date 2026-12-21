@@ -396,6 +396,17 @@ describe("db/journal", () => {
     expect(report.hurt[0]?.name).toMatchObject(names(squat));
     expect(report.hurt[1]?.name).toMatchObject(names(pushups));
 
+    // In Russian the report reads the catalogue's ruName, not the English name.
+    const ru = (id: number) =>
+      t.sqlite.prepare("SELECT ruName, enName FROM exercises WHERE id = ?").get(id) as {
+        ruName: string;
+        enName: string;
+      };
+    expect(ru(pushups).ruName).not.toBe("");
+    expect(ru(pushups).ruName).not.toBe(ru(pushups).enName);
+    expect(report.lastBlow?.name?.ru).toBe(ru(pushups).ruName);
+    expect(report.hurt[0]?.name?.ru).toBe(ru(squat).ruName);
+
     const earlier = await getCompletedSessionById(10);
     assert(earlier);
     expect(await journal().getKillReport(earlier)).toBeNull();
@@ -458,6 +469,9 @@ describe("db/journal", () => {
     };
     expect(report.lastBlow?.name).toMatchObject(kept);
     expect(report.hurt[0]?.name).toMatchObject(kept);
+    // No Russian name written: ru stays empty so the screen falls back to English through pick.
+    expect(report.lastBlow?.name?.ru).toBe("");
+    expect(report.hurt[0]?.name?.ru).toBe("");
   });
 
   test("a hero boss with a name is reported under that name, in every language", async () => {

@@ -20,8 +20,8 @@ import { headingFont } from "@/components/common/headingFont";
 import { ChevronRight } from "@/components/icons";
 import { AnimalPortrait } from "@/components/village/AnimalPortrait";
 import { Crest, type CrestShape } from "@/components/village/Crest";
-import { getVillageTierAsset } from "@/constants/assetMap";
 import { fade, rawColors } from "@/constants/rawColors";
+import { feastAt } from "@/content/village/generated/preview/feast";
 import type { Animal, CrestStage } from "@/db/crestRules";
 import type { FlameLevel } from "@/db/streaks";
 import type { VillageTier } from "@/db/village";
@@ -350,7 +350,8 @@ function Frame({
   return (
     <YStack flex={1} bg="bgDark" testID="big-feast">
       <Image
-        source={getVillageTierAsset(tier)}
+        testID="big-feast-painting"
+        source={feastAt(tier)}
         contentFit="cover"
         style={FILL}
         accessible={false}

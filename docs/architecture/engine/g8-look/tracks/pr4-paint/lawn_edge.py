@@ -3,9 +3,20 @@ outline: the north lobe read as a pond. The rim paint (land-lNN.webp) is melted 
 inside its outline: its low-frequency tone moved to the countryside's (the day terrain tiles that level draws), and
 its texture cross-faded toward them right at the edge. Written as melt-lNN.webp; land-lNN.webp stays the stream's
 source, so the water is untouched. No paint call. Run from the repo root."""
+# Round 2: the band read as a light, saturated, airbrushed halo: the countryside it melted into was the tiles' day
+# files, already calmed and graded as countryside, and the ground raster calms and grades the paint again, as island
+# where its share is high. The band now takes the tiles' sources' texture, and its tone is laid as the inverse of the
+# ground raster's grade at its share (grade.py), so it renders at the countryside's own tone. The roads' tracks
+# (tracks.py, run first) go on over the band from each level's road ends. At level 3, the straight seam between the
+# rim and the interior paint west of the fountain (an enclosed hole, so no outline) is feathered too.
+import sys
 import json
 import numpy as np
 from PIL import Image, ImageDraw
+
+sys.path.insert(0, __file__.rsplit("/", 1)[0])
+import tracks  # noqa: E402
+from grade import box, island_share, land as graded, unland  # noqa: E402
 
 G = "content/village/paint/ground/"
 BOX_X, BOX_Y, BOX_W = -638, -230, 1156
@@ -24,7 +35,7 @@ def countryside(level, w, h, k):
         for v in t.get("variants", []):
             if v["fromLevel"] <= level:
                 a = v["art"]
-        img = np.array(Image.open(art[a]["day"]).convert("RGB")).astype(float)
+        img = np.array(Image.open(art[a]["day"].replace(".recul.webp", ".webp")).convert("RGB")).astype(float)
         r = t["rect"]
         th, tw = img.shape[:2]
         inside = (dx >= r["x"]) & (dx < r["x"] + r["w"]) & (dy >= r["y"]) & (dy < r["y"] + r["h"])
@@ -33,19 +44,6 @@ def countryside(level, w, h, k):
         out[inside] = img[v[inside], u[inside]]
     return out
 
-
-def box(x, rad):
-    """Two passes of a (2 rad + 1) box blur, edges clamped."""
-    n = 2 * rad + 1
-    for _ in range(2):
-        for ax in (0, 1):
-            pad = [(0, 0), (0, 0)]
-            pad[ax] = (rad + 1, rad)
-            cs = np.cumsum(np.pad(x, pad, mode="edge"), axis=ax)
-            hi = np.take(cs, range(n, cs.shape[ax]), axis=ax)
-            lo = np.take(cs, range(0, cs.shape[ax] - n), axis=ax)
-            x = (hi - lo) / n
-    return x
 
 
 def low(rgb, alpha, rad):
@@ -71,8 +69,24 @@ for level in (1, 2, 3):
     depth = np.clip((b - 0.5) / 0.5, 0, 1)
     wt = (1 - depth * depth * (3 - 2 * depth))  # 1 at the edge, 0 deep inside
     c = countryside(level, w, h, k)
-    tone = low(c, np.ones_like(a), int(12 * k)) - low(rgb, a, int(12 * k))
-    out = rgb + wt[..., None] * tone
-    out = out + (wt**2)[..., None] * 0.6 * (c - out)  # the countryside's own grass at the very edge
-    res = np.dstack([np.clip(out, 0, 255), land[..., 3]]).astype(np.uint8)
+    share = island_share(level, BOX_X, BOX_Y, w, h, k)
+    r = int(12 * k)
+    out = rgb + (wt**1.5 * 0.85)[..., None] * (c - rgb)  # the countryside's own grass toward the edge
+    want = unland(graded(low(c, np.ones_like(a), r), np.zeros_like(a)), share)  # renders as the countryside's tone
+    out = out + wt[..., None] * (want - low(out, a, r))
+    ys, xs = np.mgrid[0:h, 0:w]
+    tx, ty = BOX_X + (xs + 0.5) / k, BOX_Y + (ys + 0.5) / k
+    st = tracks.strength(tx, ty, (level,), past=level)[..., None]
+    dirt = unland(graded(np.broadcast_to(tracks.DIRT, out.shape), np.zeros_like(a)), share)
+    out = out + st * (dirt - box(out, 6))
+    alpha = land[..., 3]
+    if level == 3:
+        # the seam: an enclosed hole's straight edge, x -192 dp, y 96 to 300 dp (west of the fountain)
+        hole = (np.array(inside) == 0).astype(float)
+        fade = np.clip(1 - box(hole, int(14 * k)) / 0.5, 0, 1)
+        fade = np.clip(fade + 0.25 * tracks.noise(tx, ty, 71), 0, 1)
+        win = (np.clip((tx + 235) / 15, 0, 1) * np.clip((-140 - tx) / 15, 0, 1)
+               * np.clip((ty - 80) / 15, 0, 1) * np.clip((320 - ty) / 15, 0, 1))
+        alpha = alpha * (1 - win * (1 - fade * fade * (3 - 2 * fade)))
+    res = np.dstack([np.clip(out, 0, 255), alpha]).astype(np.uint8)
     Image.fromarray(res, "RGBA").save(f"{G}melt-l{level:02d}.webp", quality=90, method=6)

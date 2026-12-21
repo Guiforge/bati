@@ -85,10 +85,10 @@ export const building: BuildingContent = {
   lights: [
     { at: "hand:lit_rough_0", from: { rank: 1 }, kind: "window", until: { rank: 2 } },
     { at: "hand:lit_solid_0", from: { rank: 2 }, kind: "window", until: { rank: 3 } },
-    { at: "hand:lit_grand_0", from: { rank: 3 }, kind: "window" },
+    { at: "hand:lit_grand_0", from: { rank: 3 }, kind: "window", until: { base: 7, rank: 3 } },
     { at: "hand:lit_grand_1", from: { rank: 3 }, kind: "window" },
-    { at: "hand:lit_grand_2", from: { rank: 3 }, kind: "window" },
-    { at: "hand:lit_grand_3", from: { rank: 3 }, kind: "window" },
+    { at: "hand:lit_grand_2", from: { rank: 3 }, kind: "window", until: { base: 7, rank: 3 } },
+    { at: "hand:lit_grand_3", from: { rank: 3 }, kind: "window", until: { base: 7, rank: 3 } },
   ],
   magic: null,
   nightSprites: [],

@@ -229,7 +229,7 @@ describe("a chapter of a series", () => {
     const db = require("@/db") as { startAdventureRun: jest.Mock };
     const { findByText, getByTestId } = await open();
 
-    expect(await findByText("This chapter comes after The First Part.")).toBeTruthy();
+    expect(await findByText("It comes after chapter 1: The First Part.")).toBeTruthy();
     expect(getByTestId("adventure-chapter-strong")).toBeTruthy();
     await fireEvent.press(getByTestId("adventure-previous-chapter"));
     expect(mockPush).toHaveBeenCalledWith("/adventures/5");
@@ -237,6 +237,26 @@ describe("a chapter of a series", () => {
     expect(await findByText("Start anyway")).toBeTruthy();
     await fireEvent.press(getByTestId("adventure-start"));
     await waitFor(() => expect(db.startAdventureRun).toHaveBeenCalledWith({ adventureId: 1 }));
+  });
+
+  test("chapter 1 says it is one, of how many, and what comes next", async () => {
+    mockChapters.mockResolvedValue([
+      {
+        ...chapter,
+        adventure: { id: 6, enTitle: "The Sequel", frTitle: "La suite" },
+        after: { id: 1, enTitle: "The Golem", frTitle: "Le Golem" },
+      },
+    ]);
+    const { findByTestId, getByText } = await open();
+
+    expect((await findByTestId("adventure-chapter-number")).props.children).toBe("Chapter 1 of 2");
+    expect(getByText("Then, chapter 2: The Sequel")).toBeTruthy();
+  });
+
+  test("a later chapter counts itself in the series", async () => {
+    mockChapters.mockResolvedValue([chapter]);
+    const { findByTestId } = await open();
+    expect((await findByTestId("adventure-chapter-number")).props.children).toBe("Chapter 2 of 2");
   });
 
   test("open on the journal, it says why and starts like any other", async () => {

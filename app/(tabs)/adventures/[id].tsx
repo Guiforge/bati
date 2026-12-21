@@ -7,7 +7,9 @@ import { BackHandler, ScrollView, useWindowDimensions } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { type ColorTokens, H2, XStack, YStack } from "tamagui";
 import { AdventureFooter } from "@/components/adventures/AdventureFooter";
+import { BossLine } from "@/components/adventures/BossLine";
 import { BossPanel } from "@/components/adventures/BossPanel";
+import { bossOf } from "@/components/adventures/bossOf";
 import { DoneToday } from "@/components/adventures/DoneToday";
 import { focusLabel } from "@/components/adventures/focusLabel";
 import { RunGains } from "@/components/adventures/RunGains";
@@ -669,8 +671,23 @@ export default function AdventureDetailsScreen() {
     : "";
   const chapter = state.chapters.find((c) => c.adventure.id === adventureId);
   const nextChapter = state.chapters.find((c) => c.after.id === adventureId && !c.begun);
+  const following = state.chapters.find((c) => c.after.id === adventureId);
+  // "Chapitre 1 sur 2": the series' length, counted from this chapter to the last.
+  let seriesTotal = chapter?.number ?? 1;
+  for (let c = following; c; ) {
+    seriesTotal = c.number;
+    const id = c.adventure.id;
+    c = state.chapters.find((n) => n.after.id === id);
+  }
 
   const goal = details ? goalOf(details.adventure) : null;
+  // A chapter is named by its goal, as on the gallery's poster, not by its story.
+  const goalTitle = (
+    a: { author: string; enTitle: string } & Parameters<typeof localizedTitle>[0],
+  ) => {
+    const g = goalOf(a);
+    return g ? t(`adventures.goal_${g.goal}`) : localizedTitle(a, langKey);
+  };
   const description = details ? localizedText(details.adventure, "description", langKey) : "";
 
   const effectiveSteps = details?.steps ?? [];
@@ -704,11 +721,17 @@ export default function AdventureDetailsScreen() {
   const finished = !run && finishedCount > 0;
   const doneToday = run !== null && stepDoneToday(run.steps);
   const isProgramme = details != null && !isOwn && details.adventure.enTitle in PROGRAMMES;
+  const bossAhead = details && isProgramme ? bossOf(details.adventure, langKey) : null;
   // Undefined while the hero's days are read; no pace for a road shorter than its first week.
   const perWeek = pace === undefined ? 0 : (pace ?? SESSIONS_PER_WEEK);
   const showPace = !finished && perWeek > 0 && effectiveSteps.length > perWeek;
   // The hero's own keeps its title beside the two buttons, off the art.
   const titleOnArt = heroImage !== null && !isOwn;
+  // The goal on the art, the story under it: the gallery's poster reads the same way.
+  const goalOnArt = titleOnArt && goal !== null && !finished;
+  const goalText = goal ? t(`adventures.goal_${goal.goal}`) : "";
+  const bannerText = goalOnArt ? goalText : title;
+  const goalLine = goalOnArt ? title : goalText;
   // Finished without a fight on record, an event for one: the painting has said it all.
   const bareCard = finished && titleOnArt && !bossFight;
 
@@ -991,7 +1014,7 @@ export default function AdventureDetailsScreen() {
                   />
                   {titleOnArt ? (
                     <YStack position="absolute" b="3" l="3" r="3">
-                      <Recitatif numberOfLines={2}>{title}</Recitatif>
+                      <Recitatif numberOfLines={2}>{bannerText}</Recitatif>
                     </YStack>
                   ) : null}
                   {titleOnArt ? (
@@ -1041,9 +1064,17 @@ export default function AdventureDetailsScreen() {
                     </XStack>
                   )}
 
-                  {chapter && !finished ? (
-                    <Text fontSize={13} fontWeight="700" color="textSecondary">
-                      {t("adventures.chapter_number", { number: chapter.number })}
+                  {(chapter || following) && !finished ? (
+                    <Text
+                      testID="adventure-chapter-number"
+                      fontSize={13}
+                      fontWeight="700"
+                      color="textSecondary"
+                    >
+                      {t("adventures.chapter_of", {
+                        number: chapter?.number ?? 1,
+                        total: seriesTotal,
+                      })}
                     </Text>
                   ) : null}
 
@@ -1055,7 +1086,16 @@ export default function AdventureDetailsScreen() {
                       fontSize={20}
                       color="text"
                     >
-                      {t(`adventures.goal_${goal.goal}`)}
+                      {goalLine}
+                    </Text>
+                  ) : null}
+
+                  {following && !finished ? (
+                    <Text testID="adventure-chapter-then" fontSize={14} color="textSecondary">
+                      {t("adventures.chapter_then", {
+                        number: following.number,
+                        goal: goalTitle(following.adventure),
+                      })}
                     </Text>
                   ) : null}
 
@@ -1063,7 +1103,8 @@ export default function AdventureDetailsScreen() {
                     <Text testID="adventure-chapter" fontSize={15} color="text">
                       {chapter.waiting
                         ? t("adventures.chapter_advice", {
-                            title: localizedTitle(chapter.after, langKey),
+                            number: chapter.number - 1,
+                            title: goalTitle(chapter.after),
                           })
                         : t("adventures.chapter_by_journal")}
                     </Text>
@@ -1110,6 +1151,10 @@ export default function AdventureDetailsScreen() {
                     <AdventureFooter meta={metaLabel} xp={xpLabel} />
                   )}
 
+                  {/* Before the first swing there is no fight to show: its face and name, the
+                      programme's promise. */}
+                  {bossFight || finished || !bossAhead ? null : <BossLine boss={bossAhead} />}
+
                   {/* Who waits at the end, how far through it you are, and what it is weak to. */}
                   {bossFight ? (
                     <YStack pt="2">
@@ -1128,7 +1173,7 @@ export default function AdventureDetailsScreen() {
               {nextChapter ? (
                 <Text testID="adventure-next-chapter" fontSize={15} color="text">
                   {t("adventures.chapter_next", {
-                    title: localizedTitle(nextChapter.adventure, langKey),
+                    title: goalTitle(nextChapter.adventure),
                   })}
                 </Text>
               ) : null}

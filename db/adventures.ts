@@ -114,6 +114,8 @@ export type Adventure = {
    * campaign is worth the trip *before* the hero starts one.
    */
   bossTotalHp: number | null;
+  /** The monster's painting, which also names it (`bossLocalizedName`). Null on a route. */
+  bossImagePath: string | null;
   /** The equipment its steps ask for, as written. */
   kit: EquipmentCode[];
 };
@@ -140,6 +142,7 @@ export type AdventureDetails = {
     | "zhDescription"
     | "coverQuestId"
     | "imagePath"
+    | "bossImagePath"
     | "focus"
   >;
   steps: AdventureStepTemplate[];
@@ -258,6 +261,7 @@ async function fetchAdventures(): Promise<Adventure[]> {
       advRuDescription: adventures.ruDescription,
       advZhDescription: adventures.zhDescription,
       advImagePath: adventures.imagePath,
+      advBossImagePath: adventures.bossImagePath,
       advUpdatedAt: adventures.updatedAt,
 
       enTitle: quests.enTitle,
@@ -343,6 +347,7 @@ async function fetchAdventures(): Promise<Adventure[]> {
         coverQuest: quest,
         stepsCount: stepQuestIds.length,
         imagePath: r.advImagePath,
+        bossImagePath: r.advBossImagePath,
         bossTotalHp: r.bossTotalHp,
         updatedAt: normalizeDate(r.advUpdatedAt),
         coverMissing: r.questAuthor === null,
@@ -471,6 +476,7 @@ async function fetchAdventureDetails(adventureId: number): Promise<AdventureDeta
       ruDescription: adventures.ruDescription,
       zhDescription: adventures.zhDescription,
       imagePath: adventures.imagePath,
+      bossImagePath: adventures.bossImagePath,
     })
     .from(adventures)
     .where(eq(adventures.id, adventureId))
@@ -562,6 +568,7 @@ async function fetchAdventureDetails(adventureId: number): Promise<AdventureDeta
       ruDescription: first.ruDescription,
       zhDescription: first.zhDescription,
       imagePath: first.imagePath,
+      bossImagePath: first.bossImagePath,
       focus: trainingFocus(
         resolved.map((s) => s.quest),
         Object.fromEntries(exercises.map((e) => [e.id, e] as const)),

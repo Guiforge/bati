@@ -2278,6 +2278,18 @@ describe("useSessionStore", () => {
       expect(offersClimb(atTop, met, [met], 3)).toBe(true);
     });
 
+    // A 30 s plank logged at 200 s: the rest asks "keep it?", not "Too easy?".
+    test("a hold left running is never offered it", () => {
+      assert(slot);
+      const plank = { ...slot, target: { type: "time", value: 30 } } as typeof slot;
+      const hold = (value: number) =>
+        ({ ...(set(0) as object), result: { type: "time", value } }) as never;
+      const left = hold(200);
+      expect(offersClimb(plank, left, [left], 3)).toBe(false);
+      const easy = hold(42);
+      expect(offersClimb(plank, easy, [easy], 3)).toBe(true);
+    });
+
     // Skipped twice, done in round 3: the climb would land after the last round, never run.
     test("a slot's first set in the last round never offers it", () => {
       const late = { ...(set(15) as object), roundIndex: 2 } as never;

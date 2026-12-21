@@ -1,3 +1,4 @@
+import assert from "node:assert/strict";
 import { clientMock, createTestDb } from "./helpers/testDb";
 
 /**
@@ -98,6 +99,19 @@ describe("db/quests — a slot serves the rung the hero stands on", () => {
     expect(slot?.exercise.enName).toBe("Wall Push-Up");
     expect(slot?.climb?.exercise.prerequisiteExerciseId).toBe(idOf("Wall Push-Up"));
     expect(slot?.climb?.exercise.enName).not.toBe("Push-ups");
+  });
+
+  // "Don't suggest again" on the rung above: the path stops there, so "Too easy?" never offers it.
+  test("a rung set aside is never offered as the climb", async () => {
+    const prefs = (require("../db/preferences") as typeof import("../db/preferences")).preferences;
+    const above = (await pushUpSlot())?.climb?.exercise;
+    assert(above);
+    try {
+      await prefs.setSetAsideExercises([{ id: above.id, at: Date.now() }]);
+      expect((await pushUpSlot())?.climb).toBeUndefined();
+    } finally {
+      await prefs.setSetAsideExercises([]);
+    }
   });
 
   test("every seeded stepped-down slot offers a rung one step up, in its own unit", async () => {

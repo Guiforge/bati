@@ -8,19 +8,23 @@ type SettingRowProps = {
   testID?: string;
   icon: ReactNode;
   label: string;
-  value?: string;
   hint?: string;
   onPress: () => void;
   disabled?: boolean;
-  /** Set for a row that is an on/off switch: TalkBack then reads it as one, with its state, and the
-   * row draws a switch instead of the words "On" / "Off". */
-  checked?: boolean;
   /** Set for a row that opens a screen or a sheet: it draws a chevron. A row that changes a value in
    * place draws none, so a hero can tell the two apart before tapping (audit 2026-11-20, F5). */
   opens?: boolean;
   /** What TalkBack says instead of the label and value, when the value is shortened to fit. */
   "aria-label"?: string;
-};
+} & (
+  | {
+      /** Set for a row that is an on/off switch: TalkBack then reads it as one, with its state, and the
+       * row draws a switch instead of the words "On" / "Off", so it takes no `value`. */
+      checked: boolean;
+      value?: never;
+    }
+  | { checked?: undefined; value?: string }
+);
 
 /** One row of Settings: an icon, a label, and on the right what a tap does: the value it changes,
  * a switch, or a chevron to what it opens. */

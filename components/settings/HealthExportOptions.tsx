@@ -40,7 +40,6 @@ export function HealthExportOptions({ details, busy, routeRefused, onRoute, onHi
             testID="health-export-route"
             icon={<MapIcon size={22} color="text" />}
             label={t("healthExport.route")}
-            value={route ? t("common.on") : t("common.off")}
             checked={route}
             disabled={busy}
             onPress={onRoute}

@@ -1637,7 +1637,7 @@ export function offersClimb(
   return easyEnough(slot.target.type, prescribedValue(slot), result.result.value, slot.climb.top);
 }
 
-/** Met with reps to spare, or at the top of the band; never a hold the rest is asking about. */
+/** Met with reps to spare, or at the top of the band. */
 function easyEnough(
   type: "reps" | "time",
   asked: number,
@@ -1645,8 +1645,6 @@ function easyEnough(
   top: number | undefined,
 ): boolean {
   if (done < asked) return false;
-  // A hold left running: the rest asks "keep it?" first, and the answer may rewrite it to the target.
-  if (type === "time" && isSuspiciousHold(done, asked)) return false;
   return done >= asked + CLIMB_SPARE[type] || (top !== undefined && asked >= top);
 }
 

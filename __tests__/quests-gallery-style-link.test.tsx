@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { act, fireEvent, render, screen } from "@testing-library/react-native";
+import { act, fireEvent, render, screen, within } from "@testing-library/react-native";
 import { TamaguiProvider } from "tamagui";
 
 import QuestsGallery from "@/app/(tabs)/quests/index";
@@ -97,6 +97,7 @@ jest.mock("@/db", () => ({
       mockExercise(1, "yoga", "back", "easy"),
       mockExercise(2, "strength", "chest"),
       mockExercise(3, "strength", "back", "hard", "pullup_bar"),
+      ...[4, 5, 6, 7, 8].map((id) => mockExercise(id, "strength", "chest")),
     ]),
   previewQuests: () => Promise.resolve(mockPreviews),
   getEligibleQuestIds: () => Promise.resolve(new Set()),
@@ -175,5 +176,15 @@ test("a card draws the movements this hero will run, and names the gear they nee
   expect(screen.getAllByTestId("quest-card-movements")).toHaveLength(1);
   expect(screen.getByLabelText("Move 2, Move 3")).toBeTruthy();
   expect(screen.getByText("Pull-up bar")).toBeTruthy();
+  mockPreviews.clear();
+});
+
+// Seven served, five drawn: the gear can cut "7 exercises" off the meta line, so the row says it.
+test("past five movements the row ends on what it does not draw", async () => {
+  mockPreviews.set(1, { seconds: 600, xp: 10, movements: [2, 3, 4, 5, 6, 7, 8] });
+  await mount({});
+  await screen.findByText("Still Grove");
+
+  expect(within(screen.getByTestId("quest-card-movements")).getByText("+2")).toBeTruthy();
   mockPreviews.clear();
 });

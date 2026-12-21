@@ -528,6 +528,42 @@ describe("RestView", () => {
       expect(view.queryByTestId("rest-climb")).toBeNull();
     });
 
+    // A 30 s hold logged at 200 s: "keep it?" first, then, kept, the hero who found it easy.
+    it("waits for the answer on a hold left running, and offers it once kept", async () => {
+      const first = climbing.exercises[0];
+      assert(first);
+      const holding = {
+        ...climbing,
+        exercises: [
+          {
+            ...first,
+            target: { type: "time", value: 30 },
+            climb: { ...first.climb, target: { type: "time", value: 20 } },
+          },
+          ...climbing.exercises.slice(1),
+        ],
+      } as unknown as Quest;
+      const held = [
+        {
+          exerciseId: 1,
+          roundIndex: 0,
+          sortOrder: 0,
+          result: { type: "time" as const, value: 200 },
+          target: { type: "time" as const, value: 30 },
+        },
+      ];
+      useSessionStore.setState({ quest: holding, results: held, longHoldKept: false });
+      const view = await mountRest();
+      expect(view.queryByTestId("rest-climb")).toBeNull();
+
+      try {
+        await act(() => useSessionStore.getState().keepLongHold());
+        expect(view.getByTestId("rest-climb")).toBeTruthy();
+      } finally {
+        useSessionStore.setState({ longHoldKept: false });
+      }
+    });
+
     it("stays quiet after a set that only met its target", async () => {
       useSessionStore.setState({ quest: climbing, results: firstSet(10) });
       const view = await mountRest();

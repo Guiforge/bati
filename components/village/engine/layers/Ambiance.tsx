@@ -33,6 +33,7 @@ export function Ambiance({
     content.mapAt(input.village.villageLevel).ambiances,
     input.light,
     input.biome,
+    input.band,
   );
   const over = {
     position: "absolute" as const,

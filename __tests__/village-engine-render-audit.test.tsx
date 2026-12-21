@@ -291,6 +291,7 @@ function declared(m: Measured): Declared {
     content.mapAt(m.input.village.villageLevel).ambiances,
     m.input.light,
     m.input.biome,
+    m.input.band,
   ).wash;
   if (wash) {
     mapRow(AMBIANCE_VIEW_COSTS.wash);
@@ -727,6 +728,8 @@ describe.each(CASES)("render audit, level %i %s", (n, light) => {
       // measure M13 (1.94 % of deadlines missed); the tree grew with the rank coins and the stream glints
       // 2026-12-04, owner: 733 -> 745, the four villagers placements now relocates instead of dropping (twelve at
       // level 12), accepted after the phone measure M15 (0.97 % of deadlines missed, M14 with eight: 0.86 %)
+      // 2026-12-21, owner: 745 -> 747 (+2), the golden mill's turning sails (PR #346): one Animated.View host and its one
+      // Image, the only new hosts (the a11y suite counts +1 image, the profile's level 12 views 231 -> 232)
       expect(m.all).toBeLessThanOrEqual(r.engineViews);
       expect(r.engineViews).toBeLessThan(r.views);
     });

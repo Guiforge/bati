@@ -14,8 +14,7 @@ jest.mock("@/db/streaks", () => ({ getStreakInfo: () => mockGetStreakInfo() }));
 
 // expo-router's real useFocusEffect only reruns its callback when a screen regains focus, which
 // jest never does. This captures the latest callback so a test can invoke it again to simulate a
-// second focus, without requireActual (db/streaks/expo-router don't import cleanly in jest — see
-// __tests__/db-client-smoke.test.ts).
+// second focus, without requireActual (db/streaks/expo-router don't import cleanly in jest: the real Expo SQLite client needs a native runtime).
 let focusCallback: (() => undefined | (() => void)) | null = null;
 jest.mock("expo-router", () => ({
   useFocusEffect: (cb: () => undefined | (() => void)) => {

@@ -20,7 +20,7 @@ const ground = amb.biomes.default.ground;
 describe("ambiance", () => {
   // DECISIONS 2026-11-17, the style bible's §13 ruling 3: the light rays go, the view has no rays flag
   test("day reads the day tokens, lights out, cloud shadows on", () => {
-    expect(ambiance(amb, "day", "default")).toEqual({
+    expect(ambiance(amb, "day", "default", "day")).toEqual({
       light: "day",
       ground,
       veil: amb.day.veil,
@@ -29,13 +29,13 @@ describe("ambiance", () => {
       lightsBurn: amb.life.day.fireGlow,
       cloudShadows: true,
     });
-    expect(ambiance(amb, "day", "default").veil).toBe("isoJourVoile");
-    expect(ambiance(amb, "day", "default").lightsBurn).toBe(false);
+    expect(ambiance(amb, "day", "default", "day").veil).toBe("isoJourVoile");
+    expect(ambiance(amb, "day", "default", "day").lightsBurn).toBe(false);
   });
 
   test("night resolves the biome veil path and lights burn: its pools are baked, the view names none", () => {
     const world = amb.biomes.default.world.colours;
-    expect(ambiance(amb, "night", "default")).toEqual({
+    expect(ambiance(amb, "night", "default", "night")).toEqual({
       light: "night",
       ground,
       veil: world.veil,
@@ -44,42 +44,42 @@ describe("ambiance", () => {
       lightsBurn: amb.life.night.fireGlow,
       cloudShadows: false,
     });
-    expect(ambiance(amb, "night", "default").veil).toBe("isoNuitVignette");
-    expect(ambiance(amb, "night", "default").lightsBurn).toBe(true);
+    expect(ambiance(amb, "night", "default", "night").veil).toBe("isoNuitVignette");
+    expect(ambiance(amb, "night", "default", "night").lightsBurn).toBe(true);
   });
 
   test("the day vignette, wash and night vignette are the literal tokens", () => {
-    const day = ambiance(amb, "day", "default");
+    const day = ambiance(amb, "day", "default", "day");
     expect(day.vignette).toEqual({ edge: "isoJourVignette", none: "isoJourVignetteNul" });
     // the day wash is 0.04 since the golden look (LIGHT-KNOBS.md "day wash"), 0.14 before it
     expect(day.wash).toEqual({ colour: "isoJourLavis", opacity: 0.04 });
-    const night = ambiance(amb, "night", "default");
+    const night = ambiance(amb, "night", "default", "night");
     // G8L-06: no veil over the night map, only a near-black edge
     expect(night.vignette).toEqual({ edge: "isoNuitVignette", none: "isoNuitVignetteNul" });
     expect(night.wash).toBeNull();
   });
 
   test("a light outside the allowed list throws", () => {
-    expect(() => ambiance(amb, "dusk", "default")).toThrow("unknown light: dusk");
+    expect(() => ambiance(amb, "dusk", "default", "day")).toThrow("unknown light: dusk");
   });
 
   test("a light that is allowed but is neither day nor night throws too", () => {
     const withDusk = { ...amb, allowed: ["night", "day", "dusk"] } as unknown as typeof amb;
-    expect(() => ambiance(withDusk, "dusk", "default")).toThrow("unknown light: dusk");
+    expect(() => ambiance(withDusk, "dusk", "default", "day")).toThrow("unknown light: dusk");
   });
 
   test("a night veil path that resolves to nothing throws and names the path", () => {
     const bad = { ...amb, night: { ...amb.night, veil: "biome:world.colours.nope" } };
-    expect(() => ambiance(bad, "night", "default")).toThrow("biome:world.colours.nope");
+    expect(() => ambiance(bad, "night", "default", "night")).toThrow("biome:world.colours.nope");
   });
 
   test("a plain token as the night veil passes through as is", () => {
     const plain = { ...amb, night: { ...amb.night, veil: "isoSomeVeil" } };
-    expect(ambiance(plain, "night", "default").veil).toBe("isoSomeVeil");
+    expect(ambiance(plain, "night", "default", "night").veil).toBe("isoSomeVeil");
   });
 
   test("a missing biome throws", () => {
-    expect(() => ambiance(amb, "day", "swamp")).toThrow("unknown biome: swamp");
+    expect(() => ambiance(amb, "day", "swamp", "day")).toThrow("unknown biome: swamp");
   });
 });
 
@@ -126,7 +126,7 @@ describe("ambiance costs", () => {
 
 test("a light the content no longer allows throws", () => {
   const dayOnly = { ...amb, allowed: ["day"] } as unknown as typeof amb;
-  expect(() => ambiance(dayOnly, "night", "default")).toThrow("unknown light: night");
+  expect(() => ambiance(dayOnly, "night", "default", "night")).toThrow("unknown light: night");
 });
 
 describe("night light constants and the firefly rule (R-31)", () => {

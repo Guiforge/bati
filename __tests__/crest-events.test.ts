@@ -136,9 +136,8 @@ describe("crestEvents", () => {
     const h = [...seq(["strength", 8], ["run", 11], ["strength", 20])];
     let hist = h;
     let joins = 0;
-    let last = step(hist, "run");
     for (let i = 0; i < 30 && joins === 0; i++) {
-      last = step(hist, "run");
+      const last = step(hist, "run");
       hist = [...hist, session("run")];
       if (last.secondJoins) joins += 1;
     }

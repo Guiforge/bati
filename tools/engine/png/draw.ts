@@ -57,7 +57,7 @@ import {
   ticksShown,
   underTitle,
 } from "@/src/engine/scene/overlay";
-import type { Entity, Scene } from "@/src/engine/scene/types";
+import type { DayBand, Entity, Scene } from "@/src/engine/scene/types";
 import { type ActorDraw, actorsAt } from "./actors";
 import { lightsAt, type NightLight } from "./lights";
 
@@ -75,6 +75,8 @@ export type SheetInfo = {
 export type Raster = { w: number; h: number; data: Uint8Array; sheet?: SheetInfo };
 export type PngInput = {
   light: "day" | "night";
+  /** The day band, for the wash: absent, the light's own (day or night). */
+  band?: DayBand;
   ground: readonly GroundTile[];
   /** The village level, for the plan; when absent `levelOfGround(ground)` names it. */
   level?: number;
@@ -121,6 +123,9 @@ export type PartImage = {
   under?: true;
   /** Turned about its box's centre by sailTurn(t) (a windmill's sails). */
   turns?: true;
+  /** The turning disc's plane; SAIL_SQUASH and SAIL_SKEW_DEG when absent. */
+  squash?: number;
+  skewDeg?: number;
 };
 
 export type Pt = [number, number];
@@ -566,7 +571,8 @@ function drawParts(
       const small: Raster = { w, h, data: new Uint8Array(w * h * 4) };
       const [ox, oy] = [Math.floor(box.x) - 1, Math.floor(box.y) - 1];
       drawArt(small, p.raster, { ...box, x: box.x - ox, y: box.y - oy }, t);
-      drawTurned(r, small, { x: ox, y: oy, w, h }, sailTurn(t));
+      const skew = ((p.skewDeg ?? SAIL_SKEW_DEG) * Math.PI) / 180;
+      drawTurned(r, small, { x: ox, y: oy, w, h }, sailTurn(t), p.squash, skew);
     } else drawArt(r, p.raster, local(p.box), t);
   }
 }
@@ -596,7 +602,8 @@ function drawTurned(
   // turned in their own plane, then squashed across into the ellipse the app draws
   const sx = squash;
   const [cos, sin] = [Math.cos((deg * Math.PI) / 180), Math.sin((deg * Math.PI) / 180)];
-  const reach = Math.hypot(b.w, b.h) / 2;
+  // a disc wider than tall (squash over 1, sails facing the viewer) reaches past the box's half diagonal across
+  const reach = (Math.hypot(b.w, b.h) / 2) * Math.max(1, squash);
   const tall = reach * (1 + Math.abs(Math.tan(skew)));
   for (let y = Math.max(0, Math.floor(cy - tall)); y <= Math.min(r.h - 1, cy + tall); y++)
     for (let x = Math.max(0, Math.floor(cx - reach)); x <= Math.min(r.w - 1, cx + reach); x++) {

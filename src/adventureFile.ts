@@ -813,7 +813,7 @@ export async function previewAdventure(
       ...arrives,
       photos:
         arrives.photos +
-        (here ? 0 : file.adventure.photo ? 1 : 0) +
+        (!here && file.adventure.photo ? 1 : 0) +
         (carried && !boss ? Object.keys(carried.draft.art).length : 0),
     },
     steps: file.steps.map(({ quest }, i) => ({

@@ -550,6 +550,44 @@ describe("db/journal", () => {
     ]);
   });
 
+  test("a kill of a campaign with no boss painting is named by the campaign's title in each language", async () => {
+    const quest = t.sqlite.prepare("SELECT id FROM quests LIMIT 1").get() as { id: number };
+    t.sqlite.exec(`
+      DELETE FROM adventures WHERE id IN (900, 901, 902);
+      INSERT INTO adventures (id, questId, kind, enTitle, frTitle, deTitle, esTitle, ruTitle, zhTitle, sortOrder) VALUES
+        (901, ${quest.id}, 'boss', 'Name Golem', 'Le Golem', 'Der Golem', 'El Golem', 'Голем', '魔像', 0);
+      INSERT INTO adventure_runs (id, adventureId, status, startedAt, finishedAt) VALUES (1, 901, 'finished', ${seconds(daysAgo(9))}, ${seconds(daysAgo(1))});
+    `);
+    const row = t.sqlite
+      .prepare(
+        "SELECT enTitle AS en, frTitle AS fr, deTitle AS de, esTitle AS es, ruTitle AS ru, zhTitle AS zh FROM adventures WHERE id = 901",
+      )
+      .get() as Record<"en" | "fr" | "de" | "es" | "ru" | "zh", string>;
+    expect(row.ru).not.toBe(row.en);
+    const [kill] = await journal().getBossKills();
+    expect(kill?.title).toEqual(row);
+  });
+
+  test("a finished route campaign is not a boss kill", async () => {
+    const quest = t.sqlite.prepare("SELECT id FROM quests LIMIT 1").get() as { id: number };
+    t.sqlite.exec(`
+      DELETE FROM adventures WHERE id IN (900, 901, 902);
+      INSERT INTO adventures (id, questId, kind, enTitle, frTitle, sortOrder) VALUES (901, ${quest.id}, 'route', 'A Road', 'Une route', 0);
+      INSERT INTO adventure_runs (id, adventureId, status, startedAt, finishedAt) VALUES (1, 901, 'finished', ${seconds(daysAgo(9))}, ${seconds(daysAgo(1))});
+    `);
+    expect(await journal().getBossKills()).toEqual([]);
+  });
+
+  test("a boss campaign left with a finish date is not a boss kill", async () => {
+    const quest = t.sqlite.prepare("SELECT id FROM quests LIMIT 1").get() as { id: number };
+    t.sqlite.exec(`
+      DELETE FROM adventures WHERE id IN (900, 901, 902);
+      INSERT INTO adventures (id, questId, kind, enTitle, frTitle, sortOrder) VALUES (901, ${quest.id}, 'boss', 'Name Golem', 'Le Golem', 0);
+      INSERT INTO adventure_runs (id, adventureId, status, startedAt, finishedAt) VALUES (1, 901, 'left', ${seconds(daysAgo(9))}, ${seconds(daysAgo(1))});
+    `);
+    expect(await journal().getBossKills()).toEqual([]);
+  });
+
   test("the standing bosses are the boss campaigns never won, in gallery order", async () => {
     const quest = t.sqlite.prepare("SELECT id FROM quests LIMIT 1").get() as { id: number };
     t.sqlite.exec(`

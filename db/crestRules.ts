@@ -127,7 +127,7 @@ function secondOf(list: Practice[], first: Practice, firstEight: Tally) {
     n[p]++;
     if (p !== first && n[p] >= SECOND_MIN && n[p] * 100 >= SECOND_SHARE * (i + 1)) return p;
   }
-  return undefined;
+  return;
 }
 
 /** The practices done, the most often first, a tie going to the most recent: one order for every line that lists them. */

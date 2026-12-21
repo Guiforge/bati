@@ -326,13 +326,11 @@ function Wall({ stats, mode }: { stats: JournalStats; mode: Mode }) {
   const title =
     mode === "firstDay"
       ? t("journal.wall_empty")
-      : stats.lightWeek
+      : stats.lightWeek || mode === "rest"
         ? t("journal.wall_standing")
         : mode === "veteran"
           ? t("journal.wall_old")
-          : mode === "rest"
-            ? t("journal.wall_standing")
-            : t("journal.wall_tonight");
+          : t("journal.wall_tonight");
 
   return (
     <YStack testID="journal-wall">

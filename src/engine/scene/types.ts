@@ -75,6 +75,9 @@ export type SlotPart = {
   part: (typeof SLOT_PARTS)[number];
   visual: VisualKey;
   pivot?: readonly [number, number];
+  /** A turning part's own disc plane (its rotate preset's), when not the wall's: SAIL_SQUASH and SAIL_SKEW_DEG otherwise. */
+  squash?: number;
+  skewDeg?: number;
   /** The part's box in map dp, set on a non-body part of a building that resolves (image and point); the body has none. */
   box?: { x: number; y: number; w: number; h: number };
 };

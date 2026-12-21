@@ -7,8 +7,8 @@ export function skirtsConfig() {
       night: { h: 304, key: "content/village/generated/skirts/890559d38691b05c.webp", w: 800 },
     },
     "skirt:archery_range@4,3#legendary": {
-      day: { h: 304, key: "content/village/generated/skirts/39ac8e0633b06a26.webp", w: 800 },
-      night: { h: 304, key: "content/village/generated/skirts/ea1504f92f2f243f.webp", w: 800 },
+      day: { h: 304, key: "content/village/generated/skirts/773161700f301dc9.webp", w: 800 },
+      night: { h: 304, key: "content/village/generated/skirts/389d80cb16fa9fa8.webp", w: 800 },
     },
     "skirt:archery_range@4,3#mythic": {
       day: { h: 304, key: "content/village/generated/skirts/696aa8764d45d82e.webp", w: 800 },
@@ -27,8 +27,8 @@ export function skirtsConfig() {
       night: { h: 288, key: "content/village/generated/skirts/1854bf67f96e876b.webp", w: 736 },
     },
     "skirt:armory@15,6#legendary": {
-      day: { h: 288, key: "content/village/generated/skirts/329f6442d5a90608.webp", w: 736 },
-      night: { h: 288, key: "content/village/generated/skirts/aa5a825a2da7af3e.webp", w: 736 },
+      day: { h: 288, key: "content/village/generated/skirts/8d1cfac3e70eb704.webp", w: 736 },
+      night: { h: 288, key: "content/village/generated/skirts/7ba5cf23ffde0e10.webp", w: 736 },
     },
     "skirt:armory@15,6#mythic": {
       day: { h: 288, key: "content/village/generated/skirts/295e420a8a9553bd.webp", w: 736 },
@@ -423,8 +423,8 @@ export function skirtsConfig() {
       night: { h: 304, key: "content/village/generated/skirts/43257ed1bcb46b63.webp", w: 800 },
     },
     "skirt:windmill@-8,-1#mythic": {
-      day: { h: 304, key: "content/village/generated/skirts/ad52ce6ffec3daa7.webp", w: 800 },
-      night: { h: 304, key: "content/village/generated/skirts/59295764249ef67e.webp", w: 800 },
+      day: { h: 304, key: "content/village/generated/skirts/5b4eafcb132b338e.webp", w: 800 },
+      night: { h: 304, key: "content/village/generated/skirts/50d98c2223f658c8.webp", w: 800 },
     },
     "skirt:windmill@-8,-1#rough": {
       day: { h: 304, key: "content/village/generated/skirts/e0a7c8d91a69ca91.webp", w: 800 },

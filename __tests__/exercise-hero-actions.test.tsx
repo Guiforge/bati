@@ -154,6 +154,17 @@ describe("hero movement actions", () => {
     expect(screen.queryByTestId("exercise-delete")).toBeNull();
   });
 
+  it("offers neither button while the usage count is still being read", async () => {
+    // A count in flight is neither "unused" (delete) nor "used" (retire): say nothing yet.
+    mockGetExerciseUsage.mockReturnValue(new Promise(() => {}));
+
+    const screen = await mountDetails();
+
+    await waitFor(() => expect(screen.getByText("Archer Squat")).toBeTruthy());
+    expect(screen.queryByTestId("exercise-delete")).toBeNull();
+    expect(screen.queryByTestId("exercise-retire")).toBeNull();
+  });
+
   it("offers nothing on seed content", async () => {
     mockGetExerciseById.mockResolvedValue({ ...heroMovement, creator: "Admin" });
     mockGetExerciseUsage.mockResolvedValue({ completedRows: 0, questRows: 0, preferenceRows: 0 });

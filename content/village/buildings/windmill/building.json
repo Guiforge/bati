@@ -30,7 +30,8 @@
       "from": { "rank": 7 },
       "until": { "rank": 9 },
       "use": "sails.legendary"
-    }
+    },
+    { "at": "hand:sails_mythic", "from": { "rank": 9 }, "use": "sails.mythic" }
   ],
   "footprint": [2, 2],
   "gag": {

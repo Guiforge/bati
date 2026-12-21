@@ -205,7 +205,7 @@ jest.mock("@/src/folderSync", () => ({
       Promise.resolve().then(() => {
         mockUploads.push(name);
         mockServer.set(name, `etag-${mockUploads.length}`);
-        return undefined;
+        return;
       }),
   }),
 }));

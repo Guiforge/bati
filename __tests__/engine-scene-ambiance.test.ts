@@ -5,6 +5,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import * as content from "@/content/village/generated/index.node";
 import { project } from "@/src/engine/core/projection";
+import * as ambianceModule from "@/src/engine/lighting/ambiance";
 import { poolOf } from "@/src/engine/lighting/lights";
 import { composeScene } from "@/src/engine/scene/compose";
 import type { BuildingId, SceneInput } from "@/src/engine/scene/types";
@@ -21,6 +22,13 @@ const clean = (r: Record<string, number>) =>
   Object.values(r).every((v) => Math.round(v * 1e3) / 1e3 === v && !Object.is(v, -0));
 
 describe("the ambiance layer", () => {
+  test("the scene asks the ambiance for the input's band, never the day's by default", () => {
+    const view = jest.spyOn(ambianceModule, "ambiance");
+    at({ light: "day", band: "dusk" });
+    expect(view.mock.calls.map((c) => c[3])).toEqual(["dusk"]);
+    view.mockRestore();
+  });
+
   test("by day it is the veil over the bounds, and nothing else: no rays, no pool", () => {
     const scene = at({ light: "day" });
     expect(scene.layers.ambiance.map((e) => e.id)).toEqual(["ambiance:veil"]);

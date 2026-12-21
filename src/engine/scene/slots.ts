@@ -26,16 +26,26 @@ const FORM: Record<string, string> = {
  * (donneesContenu.ts) refuses those at import, and the Village tab with them (G8L-27). */
 export function turningOf(
   def: Pick<BuildingContent, "effects"> & { hand: { points: Record<string, readonly number[]> } },
-  presets: Readonly<Record<string, { kind: string; art?: string } | undefined>>,
-): (Gated & { pivot: readonly [number, number] })[] {
+  presets: Readonly<
+    Record<string, { kind: string; art?: string; squash?: number; skewDeg?: number } | undefined>
+  >,
+): (Gated & Pick<SlotPart, "squash" | "skewDeg"> & { pivot: readonly [number, number] })[] {
   return def.effects.flatMap((e) => {
-    const art = presets[e.use]?.kind === "rotate" ? presets[e.use]?.art : undefined;
+    const preset = presets[e.use];
+    const art = preset?.kind === "rotate" ? preset.art : undefined;
     const p = def.hand.points[e.at.slice("hand:".length)];
     // an unknown preset or point is validate's to report (checkBuildingEffects, maskRule)
     if (!art || p?.[0] === undefined || p[1] === undefined) return [];
     const from: Gate = e.from ?? { rank: 0 };
     return [
-      { from, ...(e.until && { until: e.until }), visual: art, pivot: [p[0], p[1]] as const },
+      {
+        from,
+        ...(e.until && { until: e.until }),
+        visual: art,
+        pivot: [p[0], p[1]] as const,
+        ...(preset?.squash !== undefined && { squash: preset.squash }),
+        ...(preset?.skewDeg !== undefined && { skewDeg: preset.skewDeg }),
+      },
     ];
   });
 }
@@ -91,6 +101,8 @@ export function slotParts(
             part: "parts" as const,
             visual: sail.visual,
             pivot: [round3(sail.pivot[0]), round3(sail.pivot[1])] as const,
+            ...(sail.squash !== undefined && { squash: sail.squash }),
+            ...(sail.skewDeg !== undefined && { skewDeg: sail.skewDeg }),
           },
         ]
       : []),

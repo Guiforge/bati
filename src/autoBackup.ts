@@ -163,7 +163,7 @@ function reachable(folder: Directory): boolean {
  * for a hero who never turned this on — costs one indexed read and returns.
  */
 export async function backupBeforeMigrations(): Promise<void> {
-  let folder: Directory | null = null;
+  let folder: Directory | null;
   try {
     folder = await rememberedFolder();
   } catch (error) {

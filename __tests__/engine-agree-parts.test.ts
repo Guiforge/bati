@@ -183,7 +183,7 @@ describe("partBoxes: png's body, parts and effect sheets, each the art contained
     expect(counts).toEqual([10, 20, 44, 56, 78]);
   });
 
-  test("the non-body part keys at levels 1, 3, 6, 9, 12 are 1, 11, 29, 21, 20 (slot parts and effect rest sheets png draws)", () => {
+  test("the non-body part keys at levels 1, 3, 6, 9, 12 are 1, 11, 29, 22, 21 (slot parts and effect rest sheets png draws)", () => {
     const counts = AGREE_LEVELS.map(
       (n) =>
         Object.keys(partBoxes(dayScene(n), "day", content)).filter((id) => !id.endsWith("/body"))
@@ -192,7 +192,8 @@ describe("partBoxes: png's body, parts and effect sheets, each the art contained
     // wave 6: + the windmill's turning sails at 6 and 9, rotate effects since G8L-27 (28, 31 before)
     // 2026-11-29: 21 at level 9 (32 before), as measured; the other levels are as they were
     // 2026-12-04: 20 at level 12 (21 before), measured with the body keys above
-    expect(counts).toEqual([1, 11, 29, 21, 20]);
+    // 2026-12-21: 22 at level 9 and 21 at level 12 (+1 each): the golden mill's turning sails, PR #346
+    expect(counts).toEqual([1, 11, 29, 22, 21]);
   });
 });
 

@@ -287,8 +287,8 @@ export type DamageParams = {
  * The damage maths, with no database in it.
  *
  * Split out so a live session can show a hit land without committing it: the session store runs
- * this against the fight it holds in memory and banks the result, and `dealDamage` runs the same
- * function inside its transaction. One set of rules, two moments.
+ * this against the fight it holds in memory and banks the result, and `persistSessionDamage`
+ * commits the banked hits later.
  */
 export function computeDamage(fight: DamageableFight, params: DamageParams): DamageResult {
   if (fight.defeatedAt || fight.currentHp <= 0) {
@@ -610,7 +610,7 @@ async function finishedRunCount(adventureId: number): Promise<number> {
  * boss sets one, so this only catches new content.
  *
  * It mirrors how the seeded values are tuned: a step deals `rounds × Σ target`, seconds count as
- * rep-equivalents like `dealDamage` treats them, and the campaign total is taken at
+ * rep-equivalents like `computeDamage` treats them, and the campaign total is taken at
  * `CAMPAIGN_HP_FRACTION` then scaled by the hero's difficulty. Weakness and resistance are ignored
  * — they roughly cancel across a campaign, and this is a fallback, not a balance pass.
  *

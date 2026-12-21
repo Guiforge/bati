@@ -4,6 +4,7 @@
 import * as fs from "node:fs";
 import { createRequire } from "node:module";
 import * as path from "node:path";
+import { sourceFiles as walk } from "./helpers/sourceFiles";
 
 // The React Compiler gives up on a component in silence. A release build runs it with
 // `panicThreshold: "NONE"` (babel-preset-expo), so a construct it cannot lower (a `try ...
@@ -39,11 +40,12 @@ type LoggerEvent = {
 const DIRS = ["app", "components", "hooks"];
 
 function sourceFiles(dir: string): string[] {
-  return fs.readdirSync(path.join(ROOT, dir), { withFileTypes: true }).flatMap((entry) => {
-    const rel = path.join(dir, entry.name);
-    if (entry.isDirectory()) return entry.name === "__tests__" ? [] : sourceFiles(rel);
-    return /\.tsx?$/.test(entry.name) && !entry.name.endsWith(".d.ts") ? [rel] : [];
-  });
+  return walk(
+    path.join(ROOT, dir),
+    /\.tsx?$/,
+    (entry) =>
+      !(entry.isDirectory() && entry.name === "__tests__") && !entry.name.endsWith(".d.ts"),
+  ).map((file) => path.relative(ROOT, file));
 }
 
 function compileErrors(file: string): string[] {

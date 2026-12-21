@@ -1,5 +1,6 @@
 import * as fs from "node:fs";
 import * as path from "node:path";
+import { sourceFiles } from "./helpers/sourceFiles";
 
 // scripts/expo-image-hardware-bitmaps.mjs runs at postinstall and adds a `hardwareBitmaps` prop
 // to expo-image's Android view. If it stops applying, the map goes back to software bitmaps and
@@ -43,13 +44,9 @@ describe("expo-image hardware bitmaps (postinstall)", () => {
 
   test("only the map sets it: no other file passes hardwareBitmaps", () => {
     const hits = (dir: string): string[] =>
-      fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
-        const p = path.join(dir, e.name);
-        if (e.isDirectory()) return hits(p);
-        return /\.tsx?$/.test(e.name) && fs.readFileSync(p, "utf8").includes("hardwareBitmaps")
-          ? [path.relative(path.resolve(__dirname, ".."), p)]
-          : [];
-      });
+      sourceFiles(dir, /\.tsx?$/)
+        .filter((p) => fs.readFileSync(p, "utf8").includes("hardwareBitmaps"))
+        .map((p) => path.relative(path.resolve(__dirname, ".."), p));
     expect([
       ...hits(path.resolve(__dirname, "..", "components")),
       ...hits(path.resolve(__dirname, "..", "app")),

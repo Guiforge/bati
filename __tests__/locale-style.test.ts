@@ -1,6 +1,7 @@
 import { createHash } from "node:crypto";
 import * as fs from "node:fs";
 import * as path from "node:path";
+import { sourceFiles as walk } from "./helpers/sourceFiles";
 import { TOKEN } from "./helpers/villageCopy";
 
 // Four rules the locale files drifted on, kept from drifting again.
@@ -50,16 +51,7 @@ const LOCALES = path.join(ROOT, "locales");
  * what proves the committed resources still match them.
  */
 function sourceFiles(...roots: string[]): string[] {
-  const out: string[] = [];
-  const walk = (dir: string) => {
-    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-      const full = path.join(dir, entry.name);
-      if (entry.isDirectory()) walk(full);
-      else if (full.endsWith(".tsx") || full.endsWith(".ts")) out.push(full);
-    }
-  };
-  for (const root of roots) walk(root);
-  return out;
+  return roots.flatMap((root) => walk(root, /\.tsx?$/));
 }
 
 function readerFacingFiles(): string[] {

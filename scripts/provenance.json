@@ -1603,25 +1603,26 @@
     "provider": "Black Forest Labs (direct API)",
     "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
     "signed_original": {
-      "file": "3122aa47969e4d1b.jpg",
-      "sha256": "3122aa47969e4d1b398309dad73a1a7010c227eed4ab9fad311b0968faead74e"
+      "file": "0076f9717a4dc454.jpg",
+      "sha256": "0076f9717a4dc454e38f991c66fe16d5b54852cfc096d487a2d7a134903135c1"
     },
-    "prompt": "Keep this picture exactly as it is. Only recolour the pale blue patches on the owl's side: they become cream and russet feathers like the rest of her plumage. Same flat comic ink style. No lettering.",
-    "seed": 91,
+    "prompt": "The same owl beaten and sulking: she slumps sideways on the branch like a ruffled ball of feathers, ear tufts flattened back, back turned to the viewer, head tucked down, one eye peeking back with wounded pride, several feathers missing and drifting down. Same owl, same russet and cream plumage, same ear tufts, same branch, moon and night sky, same camera and flat comic ink style as the reference image. Clearly beaten, comical and dignified, alive. No blood, no lettering.",
+    "seed": 14,
     "width": 1024,
     "height": 1024,
-    "generated": "2026-12-20",
+    "generated": "2026-12-21",
     "references": [
       {
-        "path": "high_duchess_defeated_82.jpg",
-        "sha256": "2e67d9ec025635cbea37c83633d38d0c12262f1a5a85859c5560151d612cdf72",
+        "path": "high_duchess.jpg",
+        "sha256": "5dce0677725c255607de5c7b04a5fd3ff5f6558c7d45f1e29fa92a84f97d803a",
+        "note": "assets/images/bosses/high_duchess.webp re-encoded to JPEG q92 as the edit reference",
         "entry": {
           "model": "flux-3-image-klein",
           "provider": "Black Forest Labs (direct API)",
           "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
           "signed_original": {
-            "file": "410d1f196107a8cc.jpg",
-            "sha256": "410d1f196107a8cceb76d8c757edaa04e2f38ff61e575d068ccb2ab4ea8ef028"
+            "file": "e25db7a456c7e90d.jpg",
+            "sha256": "e25db7a456c7e90d55aa9cbceb0111532bfce4fe5587d253a61d50b4306dd7db"
           },
           "prompt": "Keep this owl, its face, pose, branch and moon exactly as they are. Only remove the thin white outline around its whole body, like the edge of a sticker: the feathers now meet the deep blue night sky directly, with a soft cold blue moonlight on the side facing the moon. The lower third of the picture falls into darkness. Same flat comic ink style. No lettering.",
           "seed": 82,
@@ -1630,18 +1631,18 @@
           "generated": "2026-12-20",
           "references": [
             {
-              "path": "owl2_defeated.jpg",
-              "sha256": "f42757a386e70b5cf0c1f592fe7a432004c7d914fd9e3658bd83f9d34a15bfc4",
+              "path": "owl3_52.jpg",
+              "sha256": "cd604fbd4e04a0b8910e8621d0bcdea50f63aedf9310286f6dc9b0c810958fbe",
               "entry": {
                 "model": "flux-3-image-klein",
                 "provider": "Black Forest Labs (direct API)",
                 "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
                 "signed_original": {
-                  "file": "a3bd8e85af25357c.jpg",
-                  "sha256": "a3bd8e85af25357c4a36291a7db5aa8235f7063ef47c893ea7a51062efeda15d"
+                  "file": "e7c125c34590865c.jpg",
+                  "sha256": "e7c125c34590865c67931d4ab3c68a6e8ae4c5b645e231df29db17178f1d21b6"
                 },
-                "prompt": "The same gigantic owl, beaten and sulking: she has turned her back to the viewer on the branch, a round ball of ruffled feathers, her head swivelled just enough to show one half closed offended orange eye, a few feathers floating down. Alive, quiet. Keep the exact same creature, design, colours, camera and flat comic ink style as the reference image. No lettering, no blood.",
-                "seed": 41,
+                "prompt": "Redraw only the eyes of this owl. Both eyes are the same size, level with each other, perfectly round orange irises with a round black pupil in the centre, and both upper eyelids lowered to the same height across the top third of the eye, calm, haughty and unimpressed, looking down at the viewer. Clean, symmetrical, well drawn eyes. Keep everything else exactly as in the reference image: the same owl, pose, plumage, branch, moon, sky, camera and flat comic ink style. No lettering.",
+                "seed": 52,
                 "width": 1024,
                 "height": 1024,
                 "generated": "2026-12-20",
@@ -1667,11 +1668,12 @@
                 ]
               }
             }
-          ]
+          ],
+          "reencoded": "cwebp -q 85, from high_duchess_82.jpg"
         }
       }
     ],
-    "reencoded": "cwebp -q 85, from high_duchess_defeated_91.jpg"
+    "reencoded": "cwebp -q 85, from high_duchess_defeated.jpg"
   },
   "assets/images/bosses/high_duchess_legendary.webp": {
     "model": "flux-3-image-klein",

@@ -264,7 +264,10 @@ start at the foot and the summit at the top. Journal > Stats opens it.
 - **Edges and states come from the database.** `getPathTrees()` (`db/exercises.ts`) reads each
   path of a tree with the same functions as `getChainTo`. A movement is *acquired* when it is behind
   the hero on a path through it, *in progress* when it is the rung the hero stands on for some
-  path, *ahead* otherwise. Nothing is locked: ahead is a sketch, still tappable.
+  path, *ahead* otherwise. Nothing is locked: ahead is a sketch, still tappable. The rung in
+  progress is the one the quest serves: a hero who earned Table Row and saved no pull-up bar is
+  served Table Row (`withinKit`), so the tree and the exercise page show Table Row in progress and
+  Inverted Row ahead (decided 2026-12-21).
 - **Positions are presentation.** `constants/pathMap.ts` holds one point per movement, keyed by
   `enName`, and `constants/pathAssets.ts` its two pictures. `__tests__/path-trees.test.ts` fails
   when a ladder movement lacks either, so adding an exercise means adding one point and two

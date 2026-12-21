@@ -621,12 +621,13 @@ export async function getChainTo(exerciseId: number): Promise<Chain | null> {
   // the exercise page must name the rung the quest serves. The flags cover the whole ladder: what
   // is owned on another branch puts this chain's lower rungs behind the hero (`behindOnAnyBranch`).
   const before = await frozenBefore();
-  const [flags, everEarned] = await Promise.all([
+  const [flags, everEarned, hasKit] = await Promise.all([
     recentMetFlagsBatch(
       rows.map((r) => r.id),
       before,
     ),
     everEarnedMovements(before),
+    kitReader(),
   ]);
 
   const rungs = chain.map((row): ChainRung => {
@@ -640,7 +641,8 @@ export async function getChainTo(exerciseId: number): Promise<Chain | null> {
   });
 
   const behind = ladderPosition(ids, everEarned, flags, behindOnAnyBranch(rows, everEarned, flags));
-  return { rungs, position: Math.min(behind + 1, rungs.length), climbed: behind === rungs.length };
+  const served = servedIndex(ids, behind, hasKit);
+  return { rungs, position: Math.min(served + 1, rungs.length), climbed: behind === rungs.length };
 }
 
 /** Where the hero stands on one movement of a tree. */
@@ -677,6 +679,30 @@ export type PathTrees = {
   lightened: boolean;
 };
 
+/**
+ * Whether the hero has the kit for a movement, from what they saved; anything goes when they never
+ * said. The quest steps a rung down past what this refuses (`withinKit` in db/quests.ts), so the
+ * pages that say where the hero stands step down with it.
+ */
+async function kitReader(): Promise<(id: number | undefined) => boolean> {
+  const saved = await preferences.getOwnedEquipment();
+  if (saved === null) return () => true;
+  const owned = new Set(saved);
+  const equipment = new Map((await listExercises()).map((e) => [e.id, e.equipment] as const));
+  return (id) => id === undefined || canDo(equipment.get(id) ?? "none", owned);
+}
+
+/**
+ * The rung the quest serves on a chain: the next one to earn, `behind`, stepped down past rungs
+ * the hero has no kit for. A climbed chain (`behind` at its end) has nothing to serve above.
+ */
+function servedIndex(chain: number[], behind: number, hasKit: (id: number | undefined) => boolean) {
+  if (behind >= chain.length) return behind;
+  let at = behind;
+  while (at > 0 && !hasKit(chain[at])) at--;
+  return at;
+}
+
 type TreeReads = {
   byId: Map<number, LadderRow>;
   kids: Map<number, LadderRow[]>;
@@ -685,6 +711,7 @@ type TreeReads = {
   behindAnywhere: ReadonlySet<number>;
   asideIds: ReadonlySet<number>;
   workedAt: ReadonlyMap<number, number>;
+  hasKit: (id: number | undefined) => boolean;
 };
 
 /** The root and what hangs from it, breadth first: each movement after the one it follows. */
@@ -724,15 +751,17 @@ function buildTree(root: LadderRow, reads: TreeReads): PathTree {
   for (const leaf of order.filter((r) => !reads.kids.has(r.id))) {
     const chain = chainOf(leaf, reads.byId);
     const behind = ladderPosition(chain, reads.everEarned, reads.flags, reads.behindAnywhere);
+    // Earned with no bar to do the next one: the quest serves the rung below, so it is current.
+    const served = servedIndex(chain, behind, reads.hasKit);
     chain.forEach((id, index) => {
-      if (index < behind) acquired.add(id);
-      else if (index === behind) current.add(id);
+      if (index === served) current.add(id);
+      else if (index < behind) acquired.add(id);
       summits.set(id, [...(summits.get(id) ?? []), stripPrerequisite(leaf)]);
     });
   }
 
   const nodes = order.map((row): PathTreeNode => {
-    const state = acquired.has(row.id) ? "acquired" : current.has(row.id) ? "current" : "ahead";
+    const state = current.has(row.id) ? "current" : acquired.has(row.id) ? "acquired" : "ahead";
     return {
       exercise: stripPrerequisite(row),
       state,
@@ -763,7 +792,7 @@ function buildTree(root: LadderRow, reads: TreeReads): PathTree {
 export async function getPathTrees(): Promise<PathTrees> {
   const rows = await fetchLadderRows();
   const before = await frozenBefore();
-  const [flags, everEarned, aside, worked] = await Promise.all([
+  const [flags, everEarned, aside, worked, hasKit] = await Promise.all([
     recentMetFlagsBatch(
       rows.map((r) => r.id),
       before,
@@ -777,6 +806,7 @@ export async function getPathTrees(): Promise<PathTrees> {
       })
       .from(schema.completedExercises)
       .groupBy(schema.completedExercises.exerciseId),
+    kitReader(),
   ]);
   const kids = new Map<number, LadderRow[]>();
   for (const row of rows) {
@@ -791,6 +821,7 @@ export async function getPathTrees(): Promise<PathTrees> {
     behindAnywhere: behindOnAnyBranch(rows, everEarned, flags),
     asideIds: new Set(aside.map((e) => e.id)),
     workedAt: new Map(worked.map((w) => [w.exerciseId, w.at])),
+    hasKit,
   };
   const trees = rows
     .filter((r) => r.prerequisiteExerciseId === null && kids.has(r.id))

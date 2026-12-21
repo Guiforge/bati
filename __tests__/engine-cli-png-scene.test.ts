@@ -4,7 +4,9 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import * as content from "@/content/village/generated/index.node";
+import * as planModule from "@/src/engine/behaviour/plan";
 import { coverOf, frameScene, openingBox } from "@/src/engine/core/camera";
+import * as composeModule from "@/src/engine/scene/compose";
 import * as pngModule from "@/tools/engine/png";
 import { cropTo } from "@/tools/engine/png/crop";
 import { APP_BAND, PHONE_AREA } from "@/tools/engine/png/resolve";
@@ -102,5 +104,16 @@ describe("png --t", () => {
 
   test("without --t png() gets t: 0", () => {
     expect(drawn("--level", "6", "--light", "night").t).toBe(0);
+  });
+});
+
+describe("png --band", () => {
+  // day 9 is nobody else's: appWave caches its plans by key
+  test("the scene is composed and the wave planned for the band, as the app does, not for the day's", () => {
+    const composed = jest.spyOn(composeModule, "composeScene");
+    const planned = jest.spyOn(planModule, "planWave");
+    drawn("--level", "6", "--light", "day", "--day", "9", "--band", "dusk");
+    expect(new Set(composed.mock.calls.map(([input]) => input.band))).toEqual(new Set(["dusk"]));
+    expect(new Set(planned.mock.calls.map(([input]) => input.band))).toEqual(new Set(["dusk"]));
   });
 });

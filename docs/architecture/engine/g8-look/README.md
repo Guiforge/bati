@@ -416,6 +416,10 @@ full suite through `heavy.sh` on the current LTS, and read `Test Suites:` throug
   `DAY_LOOK.scenery.wall`, `YARD_LAY`, `YARD_PAVED`.
 - [ ] Day look tokens: `ambiances.json`/`rawColors` veil, wash and vignette (`engine-agree-look`, `engine-lighting`,
   `engine-scene-ambiance`, png layer fixtures).
+- [ ] Dawn (7:00 to 8:59) and dusk (18:00 to 19:59) are the day light with another wash, `ambiance(..., band)`: dawn
+  `isoAubeLavis` (salmon rose haze `#E8A18C`) at 0.12, dusk `isoSoirLavis` (dark burnt amber `#8A4A2A`, it lowers the light first) at 0.20, never above 0.22, against the day's
+  `isoJourLavis` at 0.04. Veil, vignette, baked art and lights are the day's; the night has no wash. Both renderers read
+  the one view (`engine-ambiance-twilight`, `village-engine-twilight`); `png --light day --band dawn|dusk` draws it.
 - [ ] `plate-light.ts` (`lightPlates`, `PLATE` fade/back/feather, `backLine`, `edgeFade`, `bodyOf`, `frontEdgeY`
   exported; its cache: a plate equals the uncached one under a temp `ENGINE_CACHE`), `yardLights` (replaces
   `neighbourLights`; `ownLightsOfSkirt` gone).

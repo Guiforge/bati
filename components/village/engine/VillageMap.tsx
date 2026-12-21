@@ -452,6 +452,7 @@ export function VillageMap({
     mapAt(drawing.village.villageLevel).ambiances,
     drawing.light,
     drawing.biome,
+    drawing.band,
   );
   const light = drawing.light === "night" ? "night" : "day";
   const ground = groundAt(drawing.village.villageLevel);

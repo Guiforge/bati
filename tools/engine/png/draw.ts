@@ -57,7 +57,7 @@ import {
   ticksShown,
   underTitle,
 } from "@/src/engine/scene/overlay";
-import type { Entity, Scene } from "@/src/engine/scene/types";
+import type { DayBand, Entity, Scene } from "@/src/engine/scene/types";
 import { type ActorDraw, actorsAt } from "./actors";
 import { lightsAt, type NightLight } from "./lights";
 
@@ -75,6 +75,8 @@ export type SheetInfo = {
 export type Raster = { w: number; h: number; data: Uint8Array; sheet?: SheetInfo };
 export type PngInput = {
   light: "day" | "night";
+  /** The day band, for the wash: absent, the light's own (day or night). */
+  band?: DayBand;
   ground: readonly GroundTile[];
   /** The village level, for the plan; when absent `levelOfGround(ground)` names it. */
   level?: number;

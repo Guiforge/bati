@@ -113,7 +113,7 @@ describe("VillageMap covers its mount", () => {
     "level %i %s: the map root is forest floor and draws veil, wash and vignette edge past the bounds before the camera",
     async (n, light) => {
       const i = input(n, light);
-      const view = ambiance(content.mapAt(n).ambiances, light, i.biome);
+      const view = ambiance(content.mapAt(n).ambiances, light, i.biome, i.band);
       await render(<VillageMap input={i} />);
       const root = byId("village-map");
       expect(styleOf(root)?.backgroundColor).toBe(

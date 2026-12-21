@@ -144,6 +144,8 @@ export function pngFrames(input: PngInput, ts: readonly number[], options: Optio
                       box: r.box,
                       under: r.under,
                       turns: r.turns,
+                      squash: r.squash,
+                      skewDeg: r.skewDeg,
                     },
                   ]
                 : [];
@@ -181,6 +183,8 @@ export function pngFrames(input: PngInput, ts: readonly number[], options: Optio
                   box: r.box,
                   under: r.under,
                   turns: r.turns,
+                  squash: r.squash,
+                  skewDeg: r.skewDeg,
                 },
               ]
             : [];

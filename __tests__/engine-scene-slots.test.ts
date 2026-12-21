@@ -20,7 +20,13 @@ type Building = {
   teasers: unknown[];
   [field: string]: unknown;
 };
-type Part = { part: string; visual: string; pivot?: readonly [number, number] };
+type Part = {
+  part: string;
+  visual: string;
+  pivot?: readonly [number, number];
+  squash?: number;
+  skewDeg?: number;
+};
 
 const bare = (b: Building) => {
   b.gag.beats = [];
@@ -32,6 +38,8 @@ type Run = {
   patch?: (b: Building) => void;
   input?: Partial<SceneInput>;
   bases?: Partial<Record<BuildingId, number>>;
+  /** Effect presets laid over the content's. */
+  presets?: Record<string, unknown>;
 };
 // The slot of one building as composeScene (the path the app calls) emits it.
 const slotOf = (id: string, rank: number, run: Run = {}): Part[] | undefined => {
@@ -40,6 +48,7 @@ const slotOf = (id: string, rank: number, run: Run = {}): Part[] | undefined => 
   const c = {
     ...content,
     buildingOf: (other: string) => (other === id ? b : content.buildingOf(other)),
+    effectsConfig: () => ({ ...content.effectsConfig(), ...run.presets }),
   } as unknown as Content;
   const input = { ...maxed, ...run.input, drawn: { [id]: rank } } as SceneInput;
   const scene = composeScene(input, c, { index: "dev", bases: run.bases ?? {} });
@@ -285,6 +294,34 @@ describe("other parts", () => {
       { part: "parts", visual: "elements/sails_solid", pivot: [10.123, 3] },
     ]);
     expect(parts(1)).toEqual([{ part: "parts", visual: "elements/sails_rough", pivot: [1, 1] }]);
+  });
+
+  // PR4: sails painted facing the viewer turn in their own plane, not the wall's
+  test("a rotate preset's own disc plane rides on its part, each half alone; without one the part has none", () => {
+    const rotate = { kind: "rotate", turnsPerCycle: 0.5, restShare: 0, family: "mill" };
+    const presets = {
+      "sails.flat": { ...rotate, art: "elements/sails_rough", squash: 1.2 },
+      "sails.tilted": { ...rotate, art: "elements/sails_solid", skewDeg: -3 },
+    };
+    const patch = (b: Building) => {
+      bare(b);
+      turning(b, [
+        { from: at(1), use: "sails.rough", pivot: [1, 1] },
+        { from: at(3), use: "sails.flat", pivot: [2, 2] },
+        { from: at(5), use: "sails.tilted", pivot: [3, 3] },
+      ]);
+    };
+    const parts = (rank: number) =>
+      slotOf("forge", rank, { patch, presets })?.filter((p) => p.part === "parts");
+    expect(parts(1)).toStrictEqual([
+      { part: "parts", visual: "elements/sails_rough", pivot: [1, 1] },
+    ]);
+    expect(parts(3)).toStrictEqual([
+      { part: "parts", visual: "elements/sails_rough", pivot: [2, 2], squash: 1.2 },
+    ]);
+    expect(parts(5)).toStrictEqual([
+      { part: "parts", visual: "elements/sails_solid", pivot: [3, 3], skewDeg: -3 },
+    ]);
   });
 
   test("the windmill turns its sails from rough to mythic, its building.json has no sails", () => {

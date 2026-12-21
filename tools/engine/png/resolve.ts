@@ -130,6 +130,9 @@ export type PartRef = {
   under?: true;
   /** A windmill's sails: turned about the box's centre on the clock (G8L-19). */
   turns?: true;
+  /** The turning disc's own plane (SlotPart squash, skewDeg). */
+  squash?: number;
+  skewDeg?: number;
 };
 
 /** A part ref with what `partBoxes` names it by: the slot part name or the effect's `use`, and the image's size (a sheet's whole raster). */
@@ -156,6 +159,8 @@ function slotRefs(entity: Entity, def: Def, light: "day" | "night"): { refs: Nam
       h: img.h,
       box: s.box,
       ...(s.pivot ? { turns: true as const } : {}),
+      ...(s.squash !== undefined && { squash: s.squash }),
+      ...(s.skewDeg !== undefined && { skewDeg: s.skewDeg }),
     };
     refs.push(under ? { ...ref, under } : ref);
   }

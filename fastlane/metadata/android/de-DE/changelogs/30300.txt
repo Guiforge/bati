@@ -1,0 +1,6 @@
+- Die Klimmzug- und Liegestütz-Programme bekommen ein Kapitel 2. Beide Kapitel stehen auf einer Karte, und der Boss zeigt sich vor dem Start.
+- Deine Pfade: dein Fortschritt als gemalte Bäume.
+- Eine Stufe verdienst du mit 3 guten Einheiten von 5.
+- Erster Satz zu leicht? Bati bietet dir die Stufe darüber an.
+- Quests lassen sich nach Niveau filtern und zeigen ihre Übungen.
+- Das Dorf hat eine Morgen- und eine Abenddämmerung. Es feiert deine ersten Bauten und sagt, was ein Gebäude wachsen ließ.

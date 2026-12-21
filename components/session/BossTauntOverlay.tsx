@@ -3,12 +3,8 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { YStack } from "tamagui";
 import { Card } from "@/components/common/Card";
 import { Paragraph } from "@/components/common/Paragraph";
-import {
-  HUD_HEIGHT,
-  REST_BOSS_STRIP_HEIGHT,
-  REST_HEADER_HEIGHT,
-} from "@/components/session/sessionArt";
-import { bossVoice } from "@/constants/bosses";
+import { HUD_HEIGHT } from "@/components/session/sessionArt";
+import { bossDepartureLine, bossVoice } from "@/constants/bosses";
 import type { DamageResult } from "@/db/bossFights";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { useSessionStore } from "@/stores/session";
@@ -48,6 +44,14 @@ export function BossTauntOverlay() {
   useEffect(() => {
     if (!bossFight || !isActive || !lastDamage || lastDamage.damage <= 0) return;
 
+    // The blow that fells it: a boss at 0 HP taunting "this bar is mine!" read as a bug. It says
+    // its leaving line, or nothing for a boss without one.
+    if (lastDamage.defeated) {
+      setTaunt(bossDepartureLine(bossFight, language) ?? null);
+      const id = setTimeout(() => setTaunt(null), TAUNT_MS);
+      return () => clearTimeout(id);
+    }
+
     const voice = bossVoice(bossFight.imagePath);
     const phase = getPhaseFromHp(getHpPercent(lastDamage.newHp, bossFight.totalHp));
 
@@ -77,6 +81,7 @@ export function BossTauntOverlay() {
   }, [intro, status]);
 
   if (!taunt || !isActive) return null;
+  const resting = status === "resting";
 
   return (
     // Anchored to the arena's TOP, under the HUD, as if the boss spoke from near its head. It
@@ -95,13 +100,12 @@ export function BossTauntOverlay() {
         // Under whatever the screen puts above it, which is not the same thing on the two
         // screens the boss speaks on: the arena while the set runs, the flame header once it is
         // over, because a rest looks the same whether or not a boss is being fought. Neither is
-        // measured; both are fixed by construction in `sessionArt.ts`. On a rest the boss strip
-        // fills the row under the header, so the bubble starts below it: over it, it hid the bar.
-        top:
-          status === "resting"
-            ? insets.top + REST_HEADER_HEIGHT + REST_BOSS_STRIP_HEIGHT + 8
-            : insets.top + HUD_HEIGHT + 16,
-        right: 20,
+        // measured; both are fixed by construction in `sessionArt.ts`. On a rest the bubble sits
+        // over the decorative header, wide and short: under the boss strip it covered the clock
+        // the hero is reading, and over the strip it hid the bar.
+        ...(resting
+          ? { top: insets.top + 8, left: 20, right: 64 }
+          : { top: insets.top + HUD_HEIGHT + 16, right: 20 }),
         zIndex: 1000,
       }}
     >
@@ -113,8 +117,9 @@ export function BossTauntOverlay() {
         rounded="4"
         borderWidth={1}
         borderColor="borderStrong"
-        maxW={180}
-        style={{ borderTopRightRadius: 0 }}
+        maxW={resting ? undefined : 180}
+        // The tail points at the portrait: up-right in the arena, down-left at the rest strip.
+        style={resting ? { borderBottomLeftRadius: 0 } : { borderTopRightRadius: 0 }}
       >
         <Paragraph color="text" fontWeight="700" fontSize={14}>
           {taunt}

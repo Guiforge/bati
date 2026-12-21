@@ -10,7 +10,12 @@ import { Shield, Target, Zap } from "@/components/icons";
 import { BossHpGauge } from "@/components/session/BossHpGauge";
 import { getHpPercent, getPhaseFromHp } from "@/components/session/bossPhase";
 import { type BossAssetKey, getBossAsset, getBossKey } from "@/constants/assetMap";
-import { bossArrivalLine, bossDepartureLine, bossDisplayName } from "@/constants/bosses";
+import {
+  bossArrivalLine,
+  bossDepartureLine,
+  bossDisplayName,
+  bossGender,
+} from "@/constants/bosses";
 import { rawColors } from "@/constants/rawColors";
 import { type BossFight, threatRank } from "@/db/bossFights";
 import type { BossArt } from "@/db/bossVoice";
@@ -110,7 +115,7 @@ export function BossPanel({ fight, language }: { fight: BossFight; language: App
           </Text>
           {isDefeated ? (
             <Text fontSize={12} fontWeight="700" color="resourceGold" textTransform="uppercase">
-              {t("boss.defeated")}
+              {t("boss.defeated", { context: bossGender(fight.imagePath, fight.bossName) })}
             </Text>
           ) : null}
         </XStack>
@@ -188,7 +193,7 @@ function Traits({
       <XStack items="center" gap="3" flexWrap="wrap">
         {isEnraged ? (
           <Trait icon={<GameIcon name="flame" size={13} color="error" />} color="error">
-            {t("boss.enraged")}
+            {t("boss.enraged", { context: bossGender(fight.imagePath, fight.bossName) })}
           </Trait>
         ) : null}
         {fight.weaknessMuscle ? (

@@ -1619,7 +1619,10 @@ export function offersClimb(
   slot: QuestExercise | undefined,
   result: CompletedExerciseInput | undefined,
   results: readonly CompletedExerciseInput[],
+  rounds: number,
 ): boolean {
+  // One round: the slot never comes back, so there is nothing to move up to.
+  if (rounds <= 1) return false;
   if (!slot?.climb || !result || slot.pinnedOver || result.exerciseId !== slot.exercise.id) {
     return false;
   }

@@ -19,6 +19,7 @@ import {
 } from "@/components/journal/nocturne";
 import { ReportHero } from "@/components/journal/QuestLog";
 import { getBossAsset, getExerciseThumb } from "@/constants/assetMap";
+import { bossGender } from "@/constants/bosses";
 import { getDateTimeFormat } from "@/constants/dateFormatters";
 import type { CompletedSession } from "@/db/completed";
 import type { KillReport as KillReportData } from "@/db/journal";
@@ -157,7 +158,9 @@ export function KillReport({
       >
         <XStack items="center" gap={6}>
           <Swords size={15} color="resourceGold" strokeWidth={2.5} />
-          <NKicker>{t("journal.felled_on", { date: felled })}</NKicker>
+          <NKicker>
+            {t("journal.felled_on", { date: felled, context: bossGender(report.bossImagePath) })}
+          </NKicker>
         </XStack>
         <NTitle fontSize={28} lineHeight="34px" mt={6}>
           {pick(report.title, language)}

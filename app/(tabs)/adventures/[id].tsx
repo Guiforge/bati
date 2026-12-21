@@ -806,7 +806,9 @@ export default function AdventureDetailsScreen() {
       });
     };
     // A hint, never a gate, and only before the adventure begins.
-    if (run || missingKit.length === 0) return start();
+    // A waiting chapter already asked "start anyway?" on its button, and says the kit on the page:
+    // one question, not two in a row.
+    if (run || missingKit.length === 0 || chapter?.waiting) return start();
     ask({
       title: t("adventures.kit_title"),
       body: t("adventures.kit_body", {
@@ -1072,6 +1074,16 @@ export default function AdventureDetailsScreen() {
                   {chapter?.waiting ? (
                     <Text testID="adventure-chapter-strong" fontSize={14} color="textSecondary">
                       {t("adventures.chapter_strong")}
+                    </Text>
+                  ) : null}
+                  {chapter?.waiting && missingKit.length > 0 ? (
+                    <Text testID="adventure-chapter-kit" fontSize={14} color="textSecondary">
+                      {t("adventures.chapter_kit", {
+                        kit: formatList(
+                          missingKit.map((code) => t(`equipment.${code}`)),
+                          language,
+                        ),
+                      })}
                     </Text>
                   ) : null}
 

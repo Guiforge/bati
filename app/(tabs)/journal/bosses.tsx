@@ -6,6 +6,7 @@ import { ChevronRight, Swords } from "@/components/icons";
 import { NBlock, NImage, NKicker, NMuted, NPage, NText } from "@/components/journal/nocturne";
 import { DuoSection } from "@/components/multiplayer/DuoSection";
 import { getBossAsset } from "@/constants/assetMap";
+import { bossGender } from "@/constants/bosses";
 import { getDateTimeFormat } from "@/constants/dateFormatters";
 import { type BossKill, getBossKills, getStandingBosses, type StandingBoss } from "@/db/journal";
 import { adventureHref } from "@/src/adventureOrigin";
@@ -63,7 +64,12 @@ export default function BossesScreen() {
                 </NText>
                 <XStack items="center" gap={5}>
                   <Swords size={12} color="resourceGold" />
-                  <NMuted>{t("journal.felled_on", { date: date(kill.felledAt) })}</NMuted>
+                  <NMuted>
+                    {t("journal.felled_on", {
+                      date: date(kill.felledAt),
+                      context: bossGender(kill.imagePath),
+                    })}
+                  </NMuted>
                 </XStack>
               </YStack>
               {/* A kill logged before its session was linked has no report to open. */}

@@ -28,6 +28,7 @@ import { Stones } from "@/components/village/Stones";
 import { QuestLink } from "@/components/village/VillageLists";
 import { withStones } from "@/components/village/yearsText";
 import { getAdventureAsset, getBossAsset, getBuildingIconAsset } from "@/constants/assetMap";
+import { bossGender } from "@/constants/bosses";
 import { getDateTimeFormat } from "@/constants/dateFormatters";
 import { CONTENT_MAX_WIDTH } from "@/constants/layout";
 import { rawColors } from "@/constants/rawColors";
@@ -733,7 +734,10 @@ function BossDetail({ boss, extra, language, formatDate }: DetailProps & { boss:
       {/* The date is the trophy's story, when you did the thing, so it carries real weight
           instead of trailing off as a muted footnote. */}
       <Text fontSize={16} fontWeight="600" color="textSecondary">
-        {t("village.trophy_defeated", { date: formatDate(boss.defeatedAt) })}
+        {t("village.trophy_defeated", {
+          date: formatDate(boss.defeatedAt),
+          context: bossGender(boss.imagePath),
+        })}
       </Text>
 
       {!!victories && victories > 1 && (

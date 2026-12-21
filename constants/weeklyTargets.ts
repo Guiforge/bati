@@ -39,7 +39,7 @@ export const WEEKLY_TARGETS = [2, 3, 4] as const;
  * How many sessions make a week count, when an oath of the `weekly_sessions` metric names no
  * target. It must be one of `WEEKLY_TARGETS`, or the oath screen opens with no chip selected.
  */
-export const DEFAULT_WEEKLY_TARGET = 3;
+export const DEFAULT_WEEKLY_TARGET = 3 satisfies (typeof WEEKLY_TARGETS)[number];
 
 /**
  * The hero's flame quota, from the stored oath (the `oath` preference, or nothing): the bar the

@@ -1107,6 +1107,26 @@ export function resolveSlot(input: {
  * retired rung as the ladder does. The written movement takes its own target ("Do X instead"), a
  * rung between gets the band at the hero's level in its unit, from its own record for a hold.
  */
+/** The rung just above `rung` on the path down from `written`, retired rungs skipped. */
+function rungAbove(
+  written: Exercise,
+  rung: Exercise,
+  catalogue: Readonly<Record<number, Exercise>>,
+): Exercise | undefined {
+  const path: Exercise[] = [];
+  const seen = new Set<number>();
+  for (
+    let x: Exercise | undefined = written;
+    x && !seen.has(x.id);
+    x = x.prerequisiteExerciseId == null ? undefined : catalogue[x.prerequisiteExerciseId]
+  ) {
+    seen.add(x.id);
+    if (x.retiredAt == null || x.id === written.id) path.push(x);
+  }
+  const at = path.findIndex((x) => x.id === rung.id);
+  return at > 0 ? path[at - 1] : undefined;
+}
+
 function climbFrom(input: {
   base: { type: QuestTargetType; min: number; max: number };
   written: Exercise;
@@ -1121,19 +1141,9 @@ function climbFrom(input: {
   const { base, written, rung, replacement, target, writtenTarget, level, journal, catalogue } =
     input;
   if (replacement || rung.id === written.id) return undefined;
-  const path: Exercise[] = [];
-  const seen = new Set<number>();
-  for (
-    let x: Exercise | undefined = written;
-    x && !seen.has(x.id);
-    x = x.prerequisiteExerciseId == null ? undefined : catalogue[x.prerequisiteExerciseId]
-  ) {
-    seen.add(x.id);
-    if (x.retiredAt == null || x.id === written.id) path.push(x);
-  }
-  const at = path.findIndex((x) => x.id === rung.id);
-  const next = at > 0 ? path[at - 1] : undefined;
-  if (!next) return undefined;
+  const next = rungAbove(written, rung, catalogue);
+  // "Don't suggest again" stops the path at this rung: the swap sheet hides it, so does the climb.
+  if (!next || journal.setAside.has(next.id)) return undefined;
   const top =
     base.type === target.type ? generateTarget({ ...base, min: base.max }, level).value : undefined;
   const climbTarget =

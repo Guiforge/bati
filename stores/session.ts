@@ -1630,13 +1630,24 @@ export function offersClimb(
     return false;
   }
   if (result.result.type !== slot.target.type) return false;
+  // A slot skipped in the first rounds has its first set in the last: no round left to climb into.
+  if ((result.roundIndex ?? 0) >= rounds - 1) return false;
   const first = results.find((r) => r.sortOrder === result.sortOrder);
   if (first !== result) return false;
-  const asked = prescribedValue(slot);
-  const done = result.result.value;
+  return easyEnough(slot.target.type, prescribedValue(slot), result.result.value, slot.climb.top);
+}
+
+/** Met with reps to spare, or at the top of the band; never a hold the rest is asking about. */
+function easyEnough(
+  type: "reps" | "time",
+  asked: number,
+  done: number,
+  top: number | undefined,
+): boolean {
   if (done < asked) return false;
-  const top = slot.climb.top;
-  return done >= asked + CLIMB_SPARE[slot.target.type] || (top !== undefined && asked >= top);
+  // A hold left running: the rest asks "keep it?" first, and the answer may rewrite it to the target.
+  if (type === "time" && isSuspiciousHold(done, asked)) return false;
+  return done >= asked + CLIMB_SPARE[type] || (top !== undefined && asked >= top);
 }
 
 /**

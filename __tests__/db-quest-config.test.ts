@@ -242,6 +242,24 @@ describe("db/questConfig", () => {
     expect(quest.exercises[0]?.images).toEqual(["assets/squat_a.webp"]);
   });
 
+  // The rung above was the old movement's: kept, "Too easy?" offered a push-up rung after a dip.
+  test("a saved swap drops the slot's rung above", () => {
+    const quest = makeQuest();
+    const first = quest.exercises[0];
+    assert(first);
+    const climbing = {
+      ...quest,
+      exercises: [{ ...first, climb: { exercise: dip } } as never, ...quest.exercises.slice(1)],
+    };
+    const configured = applyQuestConfig(
+      climbing,
+      { level: Difficulty.Medium, swaps: { 11: dip.id } },
+      CATALOGUE,
+      NO_SWAPS,
+    );
+    expect(configured.exercises[0]?.climb).toBeUndefined();
+  });
+
   /**
    * The report: Squat (22 reps) swapped for Superman, a hold in every seed, said "22 reps of
    * Superman". The unit was never in the config — only the value — so nothing on the swap path

@@ -46,15 +46,17 @@ afterEach(() => {
   jest.restoreAllMocks();
 });
 
+// The first plan of a mount is no boundary: the held band stays until the first wave boundary, a rest pose 15 s later. The rest
+// poses before it (every 5 s) swap nothing. Walking that 15 s is the whole cost of the suite, so it is walked once, in two steps.
 test("a band that turns while the clock runs is drawn at the next rest pose, not at once", async () => {
   const view = await render(<VillageMap input={input("day")} life={on} />);
   await settle();
-  await act(() => jest.advanceTimersByTime(16000));
-  expect(wash()).toEqual(Array(2).fill([colours.isoJourLavis, 0.04]));
   await view.rerender(<VillageMap input={input("dusk")} life={on} />);
   await flush();
   expect(wash()).toEqual(Array(2).fill([colours.isoJourLavis, 0.04]));
-  await act(() => jest.advanceTimersByTime(16000));
+  await act(() => jest.advanceTimersByTime(14000));
+  expect(wash()).toEqual(Array(2).fill([colours.isoJourLavis, 0.04]));
+  await act(() => jest.advanceTimersByTime(2000));
   await flush();
   expect(wash()).toEqual(Array(2).fill([colours.isoSoirLavis, 0.2]));
-});
+}, 60000); // 15 s of clock is ~900 frames: ~9 s here, ~2x on a loaded CI shard, close to the 30 s default

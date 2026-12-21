@@ -1,5 +1,6 @@
 import * as fs from "node:fs";
 import * as path from "node:path";
+import { sourceFiles as walk } from "./helpers/sourceFiles";
 
 /**
  * Anything that moves asks first.
@@ -47,18 +48,9 @@ function withoutComments(source: string): string {
 }
 
 function sourceFiles(): string[] {
-  const found: string[] = [];
-  const walk = (dir: string) => {
-    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-      const full = path.join(dir, entry.name);
-      if (entry.isDirectory()) walk(full);
-      else if (/\.tsx?$/.test(entry.name)) found.push(full);
-    }
-  };
-  for (const root of ["app", "components", "src", "hooks"]) {
-    walk(path.resolve(__dirname, "..", root));
-  }
-  return found;
+  return ["app", "components", "src", "hooks"].flatMap((root) =>
+    walk(path.resolve(__dirname, "..", root), /\.tsx?$/),
+  );
 }
 
 describe("reduced motion", () => {

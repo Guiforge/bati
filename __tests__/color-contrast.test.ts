@@ -2,6 +2,7 @@ import * as fs from "node:fs";
 import * as path from "node:path";
 import { rawColors } from "@/constants/rawColors";
 import config from "@/tamagui.config";
+import { sourceFiles } from "./helpers/sourceFiles";
 
 /**
  * What a colour token is allowed to be written on, in contrast ratios.
@@ -239,15 +240,7 @@ describe("colour contrast", () => {
    */
   it("every token written as a colour has a floor", () => {
     const roots = ["app", "components", "src"].map((d) => path.resolve(__dirname, "..", d));
-    const files: string[] = [];
-    const walk = (dir: string) => {
-      for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-        const full = path.join(dir, entry.name);
-        if (entry.isDirectory()) walk(full);
-        else if (/\.tsx?$/.test(entry.name)) files.push(full);
-      }
-    };
-    for (const root of roots) walk(root);
+    const files = roots.flatMap((root) => sourceFiles(root, /\.tsx?$/));
 
     const declared = new Set<string>([
       ...TEXT_TOKENS,

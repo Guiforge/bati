@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import * as fs from "node:fs";
 import * as path from "node:path";
+import { sourceFiles as walk } from "./helpers/sourceFiles";
 
 /**
  * A scrolling surface that also holds a text field must say `keyboardShouldPersistTaps`.
@@ -61,16 +62,7 @@ function localImports(file: string, source: string): string[] {
 }
 
 function sourceFiles(): string[] {
-  const found: string[] = [];
-  const walk = (dir: string) => {
-    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-      const full = path.join(dir, entry.name);
-      if (entry.isDirectory()) walk(full);
-      else if (entry.name.endsWith(".tsx")) found.push(full);
-    }
-  };
-  for (const dir of SEARCHED) walk(path.join(ROOT, dir));
-  return found;
+  return SEARCHED.flatMap((dir) => walk(path.join(ROOT, dir), /\.tsx$/));
 }
 
 /** Whether this one file scrolls over a keyboard without saying what to do about it. */

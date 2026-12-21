@@ -36,7 +36,7 @@ export function ShareAdventureButton({
     working.current = true;
     const out = await adventureToFile(adventureId).catch((error: unknown) => {
       fail(error);
-      return undefined;
+      return;
     });
     working.current = false;
     if (out === undefined) return;

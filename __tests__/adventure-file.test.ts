@@ -801,6 +801,16 @@ describe("previewing an adventure file", () => {
     expect((await load().adv.previewAdventure(file, "en")).arrives.photos).toBe(0);
   });
 
+  test("an adventure with no photo of its own adds none to the photos that arrive", async () => {
+    const file = fileOf(
+      adventureLiteral(nextUuid(), [
+        { official: seedQuests()[0]?.enTitle },
+        { official: seedQuests()[1]?.enTitle },
+      ]),
+    );
+    expect((await load().adv.previewAdventure(file, "en")).arrives.photos).toBe(0);
+  });
+
   test("an exercise of the file that matches only a seed name is no clash: seed rows are not the hero's", async () => {
     const file = fileOf(
       adventureLiteral(nextUuid(), [

@@ -224,6 +224,24 @@ describe("a session written down", () => {
       expect(row(res.id).xpEarned).toBe(325);
     });
 
+    test("with no oath sworn the entry keeps the oath unkept and pays no bonus: 75", async () => {
+      const res = await hand().createHandEntry(entry());
+      if (!res.ok) throw new Error("refused");
+      expect(res.oathKept).toBe(false);
+      expect(res.xp).toBe(75);
+      expect(row(res.id).xpEarned).toBe(75);
+    });
+
+    test("an oath that the entry does not reach is not kept and pays nothing", async () => {
+      const oaths = require("../db/oaths") as typeof import("../db/oaths");
+      await oaths.swearOath({ metric: "sessions", target: 5 });
+      const res = await hand().createHandEntry(entry());
+      if (!res.ok) throw new Error("refused");
+      expect(res.oathKept).toBe(false);
+      expect(res.xp).toBe(75);
+      expect(row(res.id).xpEarned).toBe(75);
+    });
+
     test("the toast tells whether the flame is lit after the write", async () => {
       const res = await hand().createHandEntry(entry());
       if (!res.ok) throw new Error("refused");

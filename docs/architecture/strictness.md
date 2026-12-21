@@ -30,9 +30,13 @@ function; `expect(row).toBeDefined()` is not, and `!` is banned everywhere. Insi
 
 Biome runs `react`, `reactNative` and `types` domains. Its React Native rules left `nursery` in
 2.6 (`noReactNativeRawText` is `correctness` now); the type-aware ones are still there, and a
-domain does not switch nursery rules on, so each is named in `biome.json` (`noFloatingPromises`).
-`noImportCycles` is an error everywhere except the 13 files already in a cycle, listed in the last
-override of `biome.json`: a ratchet, so shrink that list and never add to it. `devDependencies: false`
+domain does not switch nursery rules on, so each is named in `biome.json` (`noFloatingPromises`,
+`noUselessAssignment`, `noUselessNestedTernary`). `complexity/noUselessUndefined` is outside the
+preset and named too. The last three are off on `src/engine`, `src/village`, `tools`,
+`components/village` and the engine tests, out of reach of the refactor that turned them on. Biome
+is pinned to an exact version: a nursery rule can change behaviour from one patch to the next.
+`noImportCycles` is an error everywhere except the 13 files already in a cycle, listed in the
+override of `biome.json` that turns it off: a ratchet, so shrink that list and never add to it. `devDependencies: false`
 keeps a dev dependency out of app code; only the tests and `drizzle.config.ts` may import one.
 dependency-cruiser is not an alternative while TypeScript is at 7: it needs `typescript` below 7,
 and without it reads 0 modules and exits 0.

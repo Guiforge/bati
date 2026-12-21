@@ -102,7 +102,7 @@ describe("Health Connect export: properties", () => {
       }
       const routeAllowed = first ? pref("healthExportRoute") === "1" : ledgerRow(uuid)?.route === 1;
       if (record.route !== null && !routeAllowed) broken.push(`route sent while off: ${record.id}`);
-      return undefined;
+      return;
     };
   }
 

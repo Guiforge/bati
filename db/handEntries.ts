@@ -141,13 +141,12 @@ export async function refusalFor(
 async function afterHandWrite(sessionId: number, performedAt?: Date) {
   invalidateStreakInfo();
   const streak = await calculateAndCacheStreak();
-  let oathKept = false;
   let bonusXp = 0;
   const fulfilled = await checkOathFulfilled((tx) => {
     bonusXp = OATH_XP_BONUS;
     return addBonusXpToSession(sessionId, OATH_XP_BONUS, tx);
   });
-  oathKept = fulfilled !== null;
+  const oathKept = fulfilled !== null;
 
   // The badges of XP and flame follow on their own; the ones of count, hour and length read the
   // session handed in, so it is handed in as a lunchtime nothing (a hand entry unlocks none).

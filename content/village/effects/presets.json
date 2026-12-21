@@ -1314,6 +1314,8 @@
     "turnsPerCycle": 0.5,
     "restShare": 0,
     "art": "elements/sails_mythic",
-    "family": "mill"
+    "family": "mill",
+    "squash": 1.155,
+    "skewDeg": -1.25
   }
 }

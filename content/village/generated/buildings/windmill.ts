@@ -36,6 +36,7 @@ export const building: BuildingContent = {
     { at: "hand:sails_solid", from: { rank: 3 }, until: { rank: 5 }, use: "sails.solid" },
     { at: "hand:sails_grand", from: { rank: 5 }, until: { rank: 7 }, use: "sails.grand" },
     { at: "hand:sails_legendary", from: { rank: 7 }, until: { rank: 9 }, use: "sails.legendary" },
+    { at: "hand:sails_mythic", from: { rank: 9 }, use: "sails.mythic" },
   ],
   footprint: [2, 2],
   gag: {
@@ -113,6 +114,7 @@ export const building: BuildingContent = {
       pane_solid_1: [431, 898],
       sails_grand: [367, 600],
       sails_legendary: [361, 481],
+      sails_mythic: [455, 471],
       sails_rough: [407, 739],
       sails_solid: [399, 606],
     },

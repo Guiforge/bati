@@ -74,7 +74,7 @@
     },
     {
       "kind": "rim",
-      "source": "land-l01.webp",
+      "source": "melt-l01.webp",
       "box": {
         "x": -638,
         "y": -230,
@@ -98,7 +98,7 @@
     },
     {
       "kind": "rim",
-      "source": "land-l02.webp",
+      "source": "melt-l02.webp",
       "box": {
         "x": -638,
         "y": -230,
@@ -122,7 +122,7 @@
     },
     {
       "kind": "rim",
-      "source": "land-l03.webp",
+      "source": "melt-l03.webp",
       "box": {
         "x": -638,
         "y": -230,

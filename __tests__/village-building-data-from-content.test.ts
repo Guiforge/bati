@@ -167,6 +167,10 @@ const WATCHTOWER = {
     { kind: "fenetre", at: [433, 802], fromRank: 1 },
     { kind: "fenetre", at: [372, 708], fromRank: 3 },
     { kind: "fenetre", at: [517, 713], fromRank: 3 },
+    // PR #346: the painted windows lit at legendary (lit_legendary_0) and mythic (lit_mythic_0, lit_mythic_1)
+    { kind: "fenetre", at: [385, 540], fromRank: 3, fromBase: 7 },
+    { kind: "fenetre", at: [388, 512], fromRank: 3, fromBase: 9 },
+    { kind: "fenetre", at: [510, 640], fromRank: 3, fromBase: 9 },
   ],
   clanMark: null,
   teasers: [],

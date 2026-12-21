@@ -374,10 +374,11 @@ describe("art.buildingParts", () => {
     const parts = partsOf(DEV_TEXT);
     const sails = (o: object) => Object.keys(o).filter((k) => k.startsWith("elements/sails_"));
     expect(sails(node("windmill").images)).not.toEqual([]);
-    // the mythic mill has no sails: its image stays out
+    // the mythic mill's sails turn too since PR4
     expect(sails(parts.windmill ?? {}).sort()).toEqual([
       "elements/sails_grand",
       "elements/sails_legendary",
+      "elements/sails_mythic",
       "elements/sails_rough",
       "elements/sails_solid",
     ]);

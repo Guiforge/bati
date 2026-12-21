@@ -25,7 +25,15 @@ const SHAPES = {
   // `art`: the image a building turns about the entry's hand point, a key of its images (a windmill's sails, G8L-27);
   // shortcut: the turn itself is motion.ts sailTurn, turnsPerCycle and restShare state it and nothing reads them; read
   // them there when a second turning thing needs another speed
-  rotate: { turnsPerCycle: num, restShare: num, art: text.optional() },
+  // `squash`, `skewDeg`: the plane the disc turns in when it is not the wall's (motion.ts SAIL_SQUASH, SAIL_SKEW_DEG),
+  // for sails painted facing the viewer
+  rotate: {
+    turnsPerCycle: num,
+    restShare: num,
+    art: text.optional(),
+    squash: pos.optional(),
+    skewDeg: num.optional(),
+  },
   sway: {},
   shimmer: { count, radius: pos },
   magic: { params: text },

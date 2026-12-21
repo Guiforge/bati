@@ -180,6 +180,28 @@ describe("db/quests — a slot serves the rung the hero stands on", () => {
     }
   });
 
+  // The quest served Table Row while the path and the exercise page said Inverted Row: they agree now.
+  test("the path and the exercise page name the rung the quest serves without a bar", async () => {
+    const exercises = require("../db/exercises") as typeof import("../db/exercises");
+    const prefs = (require("../db/preferences") as typeof import("../db/preferences")).preferences;
+    for (let i = 0; i < 3; i++) logOnTarget(idOf("Table Row"), i);
+    const where = async () => {
+      const chain = await exercises.getChainTo(idOf("Pull-ups"));
+      const current = chain?.rungs[(chain?.position ?? 0) - 1]?.exercise.enName;
+      const nodes = (await exercises.getPathTrees()).trees.flatMap((tree) => tree.nodes);
+      const state = (name: string) => nodes.find((n) => n.exercise.enName === name)?.state;
+      return [current, state("Table Row"), state("Inverted Row")];
+    };
+    try {
+      await prefs.setOwnedEquipment(["pullup_bar"]);
+      expect(await where()).toEqual(["Inverted Row", "acquired", "current"]);
+      await prefs.setOwnedEquipment([]);
+      expect(await where()).toEqual(["Table Row", "current", "ahead"]);
+    } finally {
+      await prefs.setOwnedEquipment(null);
+    }
+  });
+
   test("once the written movement is served, nothing is offered above it", async () => {
     for (let i = 0; i < 3; i++) logOnTarget(idOf("Push-ups"), i);
 

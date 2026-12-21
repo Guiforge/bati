@@ -935,7 +935,8 @@ describe.each([
         expect(last()?.input.drawn).toEqual(
           expect.objectContaining({ forge: 0, farm: 0, quarry: 1 }),
         );
-        expect(AccessibilityInfo.announceForAccessibility).toHaveBeenCalledWith(
+        // Once: the toast is a polite live region, TalkBack reads it, so no announce on top.
+        expect(AccessibilityInfo.announceForAccessibility).not.toHaveBeenCalledWith(
           "Newly built: Quarry.",
         );
         expect(mockToast?.showInfo).toHaveBeenCalledWith("Newly built: Quarry.");
@@ -964,7 +965,8 @@ describe.each([
         const forget = jest.spyOn(village, "forgetNewBuilt");
         await arrive(["forge"]);
         await waitFor(() => expect(forget.mock.calls).toEqual([[["forge"]]]));
-        expect(AccessibilityInfo.announceForAccessibility).toHaveBeenCalledWith(
+        // Once: the toast is a polite live region, TalkBack reads it, so no announce on top.
+        expect(AccessibilityInfo.announceForAccessibility).not.toHaveBeenCalledWith(
           "Newly built: Forge.",
         );
         // The same line for the sighted hero: nothing is drawn, so nothing else says it.

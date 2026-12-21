@@ -24,6 +24,8 @@ type BossArenaProps = {
   currentHp: number;
   totalHp: number;
   bossName: string;
+  /** The name the hero gave this boss, if any: words then agree with it, not with the painting. */
+  heroBossName?: string | null;
   /** The monster's own painting (BossFight.imagePath), resolved through getBossAsset. */
   bossImagePath: string;
   /** The hero's own pictures of this boss, when it is theirs. */
@@ -167,6 +169,7 @@ export function BossArena({
   currentHp,
   totalHp,
   bossName,
+  heroBossName,
   bossImagePath,
   art,
   tier = 0,
@@ -333,7 +336,7 @@ export function BossArena({
         />
 
         <StatusLine
-          gender={bossGender(bossImagePath)}
+          gender={bossGender(bossImagePath, heroBossName)}
           isEnraged={isEnraged}
           isDown={isDown}
           weaknessMuscle={weaknessMuscle}

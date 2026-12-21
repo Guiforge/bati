@@ -968,6 +968,8 @@ export type KillReport = {
   adventureId: number;
   title: Localized;
   bossImagePath: string | null;
+  /** The name the hero gave the boss, when it is theirs: words agree with it, not the painting. */
+  bossName: string | null;
   /** The hero's own pictures of the boss, when it is theirs. */
   bossArt: BossArt;
   felledAt: Date;
@@ -1263,6 +1265,7 @@ export async function getKillReport(session: CompletedSession): Promise<KillRepo
           zh: step.zhTitle,
         }),
     bossImagePath,
+    bossName,
     bossArt: parseBossArt(hero?.artJson),
     felledAt,
     steps: runSteps.length,

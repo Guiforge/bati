@@ -66,7 +66,15 @@
       "from": { "rank": 3 },
       "kind": "window",
       "until": { "base": 7, "rank": 3 }
-    }
+    },
+    {
+      "at": "hand:lit_legendary_0",
+      "from": { "base": 7, "rank": 3 },
+      "kind": "window",
+      "until": { "base": 9, "rank": 3 }
+    },
+    { "at": "hand:lit_mythic_0", "from": { "base": 9, "rank": 3 }, "kind": "window" },
+    { "at": "hand:lit_mythic_1", "from": { "base": 9, "rank": 3 }, "kind": "window" }
   ],
   "scale": 1.25,
   "stages": {

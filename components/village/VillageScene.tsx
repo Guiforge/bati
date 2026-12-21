@@ -748,9 +748,9 @@ export function VillageScene({ iso = INTEGRATION }: { iso?: boolean } = {}) {
     if (arrivals.announce.length > 0) {
       const names = arrivals.announce.map((id) => t(`village.buildings.${id}`));
       const line = t("village.arrival_built", { names: formatList(names, language) });
-      AccessibilityInfo.announceForAccessibility(line);
-      // Without TalkBack the announcement is silent: the sighted hero reads the same line.
-      toast?.showInfo(line);
+      // The toast is a polite live region, so TalkBack reads it: announcing too said it twice.
+      if (toast) toast.showInfo(line);
+      else AccessibilityInfo.announceForAccessibility(line);
     }
     forgetArrivals(arrivals.forget.filter((id) => !arrivals.play.includes(id)));
     claimRequested(arrivals.play, "arrival");

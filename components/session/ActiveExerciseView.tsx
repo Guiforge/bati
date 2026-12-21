@@ -395,6 +395,7 @@ export function ActiveExerciseView() {
           bossImagePath={bossFight.imagePath}
           art={bossArt}
           bossName={bossDisplayName(bossFight, language)}
+          heroBossName={bossFight.bossName}
           tier={bossFight.tier}
           shiny={bossFight.shiny}
           weaknessMuscle={bossFight.weaknessMuscle}

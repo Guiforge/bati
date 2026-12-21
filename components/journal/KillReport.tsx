@@ -159,7 +159,10 @@ export function KillReport({
         <XStack items="center" gap={6}>
           <Swords size={15} color="resourceGold" strokeWidth={2.5} />
           <NKicker>
-            {t("journal.felled_on", { date: felled, context: bossGender(report.bossImagePath) })}
+            {t("journal.felled_on", {
+              date: felled,
+              context: bossGender(report.bossImagePath, report.bossName),
+            })}
           </NKicker>
         </XStack>
         <NTitle fontSize={28} lineHeight="34px" mt={6}>

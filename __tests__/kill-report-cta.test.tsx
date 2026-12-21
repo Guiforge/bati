@@ -6,7 +6,12 @@ import config from "@/tamagui.config";
 
 /** The report's CTA opens the campaign with the gallery anchored beneath it, so back has a page to pop to. */
 
-jest.mock("react-i18next", () => ({ useTranslation: () => ({ t: (k: string) => k }) }));
+// The key, with its gender context when one is passed: "journal.felled_on_female".
+jest.mock("react-i18next", () => ({
+  useTranslation: () => ({
+    t: (k: string, o?: { context?: string }) => (o?.context ? `${k}_${o.context}` : k),
+  }),
+}));
 jest.mock("@/db/client", () => ({ db: {}, schema: {}, runMigrations: jest.fn() }));
 jest.mock(
   "react-native-safe-area-context",
@@ -62,4 +67,27 @@ test.each([
     </TamaguiProvider>,
   );
   expect(screen.getByText(new RegExp(`${line}$`))).toBeTruthy();
+});
+
+// The Grande-Duchesse's painting under a name the hero gave it: "Bob" is vaincu, not vaincue.
+test.each([
+  [null, "journal.felled_on_female"],
+  ["Bob", "journal.felled_on"],
+])("the duchess painting named %j is felled with %s", async (bossName, key) => {
+  await render(
+    <TamaguiProvider config={config} defaultTheme="dark">
+      <KillReport
+        report={
+          {
+            ...baseReport,
+            bossImagePath: "assets/images/bosses/high_duchess.webp",
+            bossName,
+          } as never
+        }
+        session={{ id: 1 } as never}
+        onOpenLog={jest.fn()}
+      />
+    </TamaguiProvider>,
+  );
+  expect(screen.getByText(key)).toBeTruthy();
 });

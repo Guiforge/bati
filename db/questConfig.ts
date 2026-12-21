@@ -585,6 +585,8 @@ function swapFields(
     substitutedFor: undefined,
     // Same for "set aside, served anyway": the swap runs something else.
     setAsideServed: undefined,
+    // The rung above the old movement: "Too easy?" would offer it in place of the one chosen.
+    climb: undefined,
   };
 }
 

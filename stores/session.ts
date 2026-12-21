@@ -1630,6 +1630,8 @@ export function offersClimb(
     return false;
   }
   if (result.result.type !== slot.target.type) return false;
+  // A slot skipped in the first rounds has its first set in the last: no round left to climb into.
+  if ((result.roundIndex ?? 0) >= rounds - 1) return false;
   const first = results.find((r) => r.sortOrder === result.sortOrder);
   if (first !== result) return false;
   const asked = prescribedValue(slot);

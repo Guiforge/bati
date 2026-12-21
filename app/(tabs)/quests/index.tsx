@@ -371,7 +371,12 @@ function QuestRow({
           ) : null}
 
           {meta.movements.length > 0 ? (
-            <XStack gap="2" testID="quest-card-movements" accessibilityLabel={meta.movementsLabel}>
+            <XStack
+              gap="2"
+              testID="quest-card-movements"
+              accessible
+              accessibilityLabel={meta.movementsLabel}
+            >
               {meta.movements.map((m) => (
                 <YStack
                   key={m.id}

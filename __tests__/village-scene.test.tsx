@@ -975,6 +975,24 @@ describe.each([
         expect(last()?.input.drawn.forge).toBe(1);
       });
 
+      // TalkBack plays nothing: a played arrival was told "Forge has evolved", never "Newly built".
+      it("TalkBack on: said as built, not played, the key forgotten", async () => {
+        mockReducedMotion = false;
+        const reader = jest
+          .spyOn(AccessibilityInfo, "isScreenReaderEnabled")
+          .mockResolvedValue(true);
+        try {
+          mockScene([campfire, built("forge")]);
+          const forget = jest.spyOn(village, "forgetNewBuilt");
+          await arrive(["forge"]);
+          await waitFor(() => expect(forget.mock.calls).toEqual([[["forge"]]]));
+          expect(mockToast?.showInfo).toHaveBeenCalledWith("Newly built: Forge.");
+          expect(request()).toBeUndefined();
+        } finally {
+          reader.mockResolvedValue(false);
+        }
+      });
+
       it("a tab left mid-play keeps the code: it is forgotten only once the map has shown it (guard)", async () => {
         mockReducedMotion = false;
         mockScene([campfire, built("forge")]);

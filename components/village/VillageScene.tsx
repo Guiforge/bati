@@ -285,6 +285,25 @@ export function VillageScene({ iso = INTEGRATION }: { iso?: boolean } = {}) {
   const hapticsEnabled = useSettingsStore((s) => s.hapticsEnabled);
   const soundEnabled = useSettingsStore((s) => s.soundEnabled);
   const reducedMotion = useReducedMotion();
+  // TalkBack plays nothing either (useGrowth's `noMoment`): a played arrival would be told as an
+  // evolution. Null until read, so the arrival waits for the answer.
+  const [screenReader, setScreenReader] = useState<boolean | null>(null);
+  useEffect(() => {
+    let heard = false;
+    AccessibilityInfo.isScreenReaderEnabled().then(
+      (on) => {
+        if (!heard) setScreenReader(on);
+      },
+      () => {
+        if (!heard) setScreenReader(true); // as useGrowth: unknown reads as a reader on
+      },
+    );
+    const sub = AccessibilityInfo.addEventListener("screenReaderChanged", (on) => {
+      heard = true;
+      setScreenReader(on);
+    });
+    return () => sub.remove();
+  }, []);
 
   // The painting lags the page as it scrolls away. Written and read entirely on the UI thread:
   // `scrollY` is never touched from JS (docs/architecture/performance.md).
@@ -623,12 +642,12 @@ export function VillageScene({ iso = INTEGRATION }: { iso?: boolean } = {}) {
     level: scene?.tier ?? null,
   });
   // A first construction (0 -> 1) plays on opening without a tap, VI-29's one exception (docs/screens/village.md).
-  // Reduced motion has no plot to play on: everything is said aloud. A level celebration due shows the buildings itself.
+  // Reduced motion and TalkBack have no plot to play on: everything is said aloud. A level celebration due shows the buildings itself.
   const arrivals =
     content && scene
       ? planArrivals(
           newBuilt,
-          (id) => !reducedMotion && id in content.mapAt(scene.tier).layout.plots,
+          (id) => !reducedMotion && !screenReader && id in content.mapAt(scene.tier).layout.plots,
           ritual.levelChange !== null,
         )
       : null;
@@ -742,6 +761,7 @@ export function VillageScene({ iso = INTEGRATION }: { iso?: boolean } = {}) {
   // the played ones go through the claim's own door, and are forgotten when the map reports them.
   useEffect(() => {
     if (!arrivals || arrivals.forget.length === 0 || !focused || !mapReady || !ritual.read) return;
+    if (screenReader === null) return;
     if (!claimedRead || amorceePour !== (grown ?? "") || inFlight || request) return;
     // A claim closes the drawer and the bubble: not under the finger that opened them (the panel's `free`).
     if (bulle || villager || drawerOpen || crestView) return;

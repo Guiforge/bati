@@ -2278,6 +2278,14 @@ describe("useSessionStore", () => {
       expect(offersClimb(atTop, met, [met], 3)).toBe(true);
     });
 
+    // Skipped twice, done in round 3: the climb would land after the last round, never run.
+    test("a slot's first set in the last round never offers it", () => {
+      const late = { ...(set(15) as object), roundIndex: 2 } as never;
+      expect(offersClimb(slot, late, [late], 3)).toBe(false);
+      const middle = { ...(set(15) as object), roundIndex: 1 } as never;
+      expect(offersClimb(slot, middle, [middle], 3)).toBe(true);
+    });
+
     test("a quest of one round never offers it: the slot does not come back", () => {
       const easy = set(15);
       expect(offersClimb(slot, easy, [easy], 1)).toBe(false);

@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
+import { sourceFiles } from "./helpers/sourceFiles";
 
 /**
  * W-04's promise about where it shows: in Settings > Devices and health data, and one line in a
@@ -25,13 +26,7 @@ const UI_DIRS = ["app", "components", "stores", "hooks"];
 const TOUCHES_EXPORT =
   /src\/healthExport|modules\/bati-health|db\/healthExport|["'`]healthExport\.|HealthExport/;
 
-function files(dir: string): string[] {
-  return fs.readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
-    const full = path.join(dir, entry.name);
-    if (entry.isDirectory()) return files(full);
-    return /\.(ts|tsx)$/.test(entry.name) ? [full] : [];
-  });
-}
+const files = (dir: string) => sourceFiles(dir, /\.(ts|tsx)$/);
 
 test("only the settings screen, the session detail and the root layout know about the export", () => {
   const root = path.join(__dirname, "..");

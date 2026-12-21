@@ -1,17 +1,13 @@
 import fs from "node:fs";
 import path from "node:path";
+import { sourceFiles } from "./helpers/sourceFiles";
 
 const ROOT = path.resolve(__dirname, "..");
 const SKIP = new Set(["node_modules", "android", "modules", ".git", ".claude", "coverage"]);
 const EXT = /\.(tsx?|jsx?|mjs|cjs)$/;
 const IMPORT = /(?:from|import|require)\s*\(?\s*["'](?:@\/)?modules\/bati-play(?:\/[^"']*)?["']/;
 
-function files(dir: string): string[] {
-  return fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
-    if (e.isDirectory()) return SKIP.has(e.name) ? [] : files(path.join(dir, e.name));
-    return EXT.test(e.name) ? [path.join(dir, e.name)] : [];
-  });
-}
+const files = (dir: string) => sourceFiles(dir, EXT, (e) => !(e.isDirectory() && SKIP.has(e.name)));
 
 // modules/bati-play is a clone of Guiforge/bati-play that only the play build makes (release.yml):
 // everywhere else the folder does not exist, so a static import would break Metro there.

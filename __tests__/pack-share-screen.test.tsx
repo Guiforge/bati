@@ -187,6 +187,7 @@ test("a file that cannot be prepared is said, and no dialog opens", async () => 
     expect(mockShowError).toHaveBeenCalledWith("The file could not be prepared. Try again."),
   );
   expect(mockShare).not.toHaveBeenCalled();
+  expect(screen.queryByText(/into the file/)).toBeNull();
 });
 
 test("a hero who has made nothing is told so, with no list and no button", async () => {

@@ -236,6 +236,49 @@ describe("db/completed", () => {
     expect(row.movingSeconds).toBeNull();
   });
 
+  /**
+   * The CHECK on the table wants a target that is null or above zero. What is written is what the
+   * row keeps: an absent or non-finite target is null, anything else is a whole number of at least 1.
+   */
+  test("a target is stored as a whole number of at least one, or null when there is none", async () => {
+    const completed = require("../db/completed") as typeof import("../db/completed");
+    const exercises = require("../db/exercises") as typeof import("../db/exercises");
+    const squat = (await exercises.listExercises()).find((e) => e.enName === "Squat");
+    if (!squat) throw new Error("Seeded exercise 'Squat' not found");
+
+    const target = (value: number | undefined) =>
+      value === undefined ? undefined : { type: "reps" as const, value };
+    const stored = async (value: number | undefined) => {
+      const id = await completed.createCompletedSession({
+        userLevel: "medium",
+        durationSeconds: 60,
+        xpEarned: 1,
+        exercises: [
+          {
+            exerciseId: squat.id,
+            sortOrder: 0,
+            result: { type: "reps", value: 10 },
+            target: target(value),
+          },
+        ],
+      });
+      const row = t.sqlite
+        .prepare("SELECT targetValue FROM completed_exercises WHERE sessionId = ?")
+        .get(id) as { targetValue: number | null };
+      return row.targetValue;
+    };
+
+    expect(await stored(undefined)).toBeNull();
+    // A figure that is not a number becomes a null value next to a type, which the table refuses
+    // (targetType needs a targetValue): it is never turned into a made-up target.
+    await expect(stored(Number.NaN)).rejects.toThrow("CHECK constraint failed");
+    await expect(stored(Number.POSITIVE_INFINITY)).rejects.toThrow("CHECK constraint failed");
+    expect(await stored(0)).toBe(1);
+    expect(await stored(-5)).toBe(1);
+    expect(await stored(3.7)).toBe(3);
+    expect(await stored(12)).toBe(12);
+  });
+
   test("getCompletedSessionById returns null for missing", async () => {
     const completed = require("../db/completed") as typeof import("../db/completed");
     expect(await completed.getCompletedSessionById(999999)).toBeNull();

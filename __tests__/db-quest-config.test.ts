@@ -325,6 +325,77 @@ describe("db/questConfig", () => {
     expect(stepped({ ...written, setAside: true })?.pinnedOver).toBeUndefined();
   });
 
+  /**
+   * A swapped-in movement is progressed on its own history, from the bottom of the band when it
+   * has none: the slot says why ("rung_start"). Nothing is progressed for a hero's own quest (no
+   * band), for a pin (it carries the written movement's target) or for a movement that is not
+   * counted in reps; those slots say nothing.
+   */
+  describe("progressing a swapped-in movement", () => {
+    const swapped = (
+      prepare: (slot: Quest["exercises"][number]) => void,
+      substitute: Quest["exercises"][number]["exercise"] = dip,
+    ) => {
+      const quest = makeQuest();
+      const slot = quest.exercises[0];
+      assert(slot);
+      prepare(slot);
+      return applyQuestConfig(
+        quest,
+        { level: Difficulty.Medium, swaps: { 11: substitute.id } },
+        indexExercises([substitute]),
+        NO_SWAPS,
+      ).exercises[0];
+    };
+    const band = { type: "reps" as const, min: 8, max: 14 };
+
+    test("a banded slot starts the new movement at the bottom of its band", () => {
+      const slot = swapped((s) => {
+        s.band = band;
+      });
+      expect(slot?.exercise.enName).toBe("Dip");
+      expect(slot?.targetWhy).toBe("rung_start");
+      expect(slot?.target.type).toBe("reps");
+      expect(slot?.target.value).toBeLessThanOrEqual(band.min + 2);
+    });
+
+    test("a slot with no band is not progressed", () => {
+      expect(swapped(() => {})?.targetWhy).toBeUndefined();
+    });
+
+    test("a pin is not progressed: it carries the written movement's own target", () => {
+      const slot = swapped((s) => {
+        s.band = band;
+        s.substitutedFor = {
+          id: dip.id,
+          enName: dip.enName,
+          frName: dip.frName,
+          deName: dip.deName,
+          esName: dip.esName,
+          ruName: dip.ruName,
+          zhName: dip.zhName,
+          imagePath: dip.imagePath,
+          target: { type: "reps", value: 6 },
+        };
+      });
+      expect(slot?.pinnedOver?.enName).toBe("Squat");
+      expect(slot?.targetWhy).toBeUndefined();
+      expect(slot?.target).toEqual({ type: "reps", value: 6 });
+    });
+
+    test("a movement that is not counted in reps is not progressed", () => {
+      const { NON_REP_STYLE } = require("../db/workUnits") as typeof import("../db/workUnits");
+      const slot = swapped(
+        (s) => {
+          s.band = band;
+        },
+        { ...dip, style: NON_REP_STYLE },
+      );
+      expect(slot?.exercise.enName).toBe("Dip");
+      expect(slot?.targetWhy).toBeUndefined();
+    });
+  });
+
   test("giving a pin up drops that slot's swap and target, and nothing else", async () => {
     await saveQuestConfig(7, {
       level: Difficulty.Hard,

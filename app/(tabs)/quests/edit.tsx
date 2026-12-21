@@ -1,16 +1,9 @@
 import { Image } from "expo-image";
-import {
-  useFocusEffect,
-  useLocalSearchParams,
-  useNavigation,
-  usePreventRemove,
-  useRouter,
-} from "expo-router";
+import { useFocusEffect, useLocalSearchParams, useNavigation, useRouter } from "expo-router";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import {
   AccessibilityInfo,
-  Keyboard,
   KeyboardAvoidingView,
   Platform,
   ScrollView,
@@ -22,14 +15,15 @@ import { Separator, XStack, YStack } from "tamagui";
 import { AppButton, AppIconButton } from "@/components/common/AppButton";
 import { Card } from "@/components/common/Card";
 import { Chip } from "@/components/common/Chip";
-import { ConfirmDialog } from "@/components/common/ConfirmDialog";
 import { ImageChoiceField } from "@/components/common/ImageChoiceField";
 import { Input } from "@/components/common/Input";
+import { numericParam } from "@/components/common/numericParam";
 import { StatusBand } from "@/components/common/StatusBand";
 import { Stepper } from "@/components/common/Stepper";
 import { Text } from "@/components/common/Text";
+import { TextField } from "@/components/common/TextField";
 import { useToast } from "@/components/common/Toast";
-import { leavesWithoutAsking, useTabLeaveGuard } from "@/components/common/useTabLeaveGuard";
+import { useDiscardGuard } from "@/components/common/useDiscardGuard";
 import { ChevronDown, ChevronLeft, ChevronUp, Plus, X } from "@/components/icons";
 import { ExercisePickerSheet } from "@/components/quests/ExercisePickerSheet";
 import { getExerciseThumb, getQuestAsset, QUEST_ASSETS } from "@/constants/assetMap";
@@ -67,16 +61,6 @@ import { localizedName, localizedText, localizedTitle } from "@/src/i18n/localiz
 import { canCreate } from "@/src/plus";
 import { reportError } from "@/src/reportError";
 import { useSettingsStore } from "@/stores/settings";
-
-/** What the in-app dialog says; `onConfirm` and `cancelLabel` left out make it a plain message. */
-type DialogState = {
-  title: string;
-  body: string;
-  confirmLabel: string;
-  cancelLabel?: string;
-  destructive?: boolean;
-  onConfirm?: () => void;
-};
 
 /** An exercise as picked in the editor: one target value, not the min/max range seed content uses. */
 type PickedExercise = {
@@ -130,12 +114,7 @@ export function QuestEditor({ returnOnSave = false }: { returnOnSave?: boolean }
   const language = useSettingsStore((s) => s.language);
 
   const params = useLocalSearchParams<{ id?: string | string[] }>();
-  const questId = useMemo(() => {
-    if (returnOnSave) return null;
-    const raw = Array.isArray(params.id) ? params.id[0] : params.id;
-    const n = Number(raw);
-    return raw != null && Number.isFinite(n) ? n : null;
-  }, [params.id, returnOnSave]);
+  const questId = returnOnSave ? null : numericParam(params.id);
 
   const [exercises, setExercises] = useState<Exercise[]>([]);
   const [title, setTitle] = useState("");
@@ -154,7 +133,6 @@ export function QuestEditor({ returnOnSave = false }: { returnOnSave?: boolean }
   const [reorderMode, setReorderMode] = useState(false);
   const reordering = reorderMode && picked.length >= 2;
   const [busy, setBusy] = useState(false);
-  const [dialog, setDialog] = useState<DialogState | null>(null);
   // Set by a save that found the name empty: the field goes red until the hero types.
   const [nameMissing, setNameMissing] = useState(false);
   // Same for a quest with no exercise: the line under "Add an exercise" stays until one is added.
@@ -163,7 +141,7 @@ export function QuestEditor({ returnOnSave = false }: { returnOnSave?: boolean }
   const scrollRef = useRef<ScrollViewInstance>(null);
   const nameCardY = useRef(0);
   const showMessage = (title: string, body: string) =>
-    setDialog({ title, body, confirmLabel: t("common.close") });
+    ask({ title, body, confirmLabel: t("common.close") });
   const nextUid = useRef(0);
   const typing = useKeyboardShown();
   const { showSuccess } = useToast();
@@ -183,43 +161,17 @@ export function QuestEditor({ returnOnSave = false }: { returnOnSave?: boolean }
       picked: [] as PickedExercise[],
     }),
   );
-  const skipGuardRef = useRef(false);
   const isDirty =
     JSON.stringify({ title, description, rounds, rest, roundRest, imagePath, picked }) !== baseline;
 
   // The ref is read when the hero leaves, never during render: a ref read in the render body is
   // one of the things that makes the React Compiler skip the whole editor.
   const navigation = useNavigation();
-  usePreventRemove(isDirty, ({ repeat }) => {
-    if (leavesWithoutAsking(navigation, isDirty, skipGuardRef)) {
-      repeat();
-      return;
-    }
-    setDialog({
-      title: t("quests.editor_discard_title"),
-      body: t("quests.editor_discard_body"),
-      confirmLabel: t("quests.editor_discard"),
-      cancelLabel: t("common.cancel"),
-      destructive: true,
-      onConfirm: () => {
-        // The field that was being typed in is about to unmount; without this the keyboard
-        // outlives it and sits over the screen the hero lands on.
-        Keyboard.dismiss();
-        repeat();
-      },
-    });
+  const { ask, dialog, skipGuardRef } = useDiscardGuard(isDirty, {
+    focused: navigation,
+    tabs: { dirty: isDirty && !returnOnSave },
+    dismissKeyboard: true,
   });
-
-  useTabLeaveGuard(isDirty && !returnOnSave, skipGuardRef, (go) =>
-    setDialog({
-      title: t("quests.editor_discard_title"),
-      body: t("quests.editor_discard_body"),
-      confirmLabel: t("quests.editor_discard"),
-      cancelLabel: t("common.cancel"),
-      destructive: true,
-      onConfirm: go,
-    }),
-  );
 
   // A new quest opens on the rest the hero chose in Settings, not on a rest they never chose.
   useEffect(() => {
@@ -296,7 +248,7 @@ export function QuestEditor({ returnOnSave = false }: { returnOnSave?: boolean }
 
     load().catch((error) => {
       reportError("quest.editorLoad", error);
-      setDialog({
+      ask({
         title: t("common.error"),
         body: t("quests.load_error"),
         confirmLabel: t("common.close"),
@@ -306,7 +258,7 @@ export function QuestEditor({ returnOnSave = false }: { returnOnSave?: boolean }
     return () => {
       cancelled = true;
     };
-  }, [questId, language, t]);
+  }, [questId, language, t, ask]);
 
   // Retired movements leave every list you pick from — but not a quest that already holds one.
   // Filtering them out of `exercises` filtered them out of `exercisesById` too, so an existing
@@ -504,7 +456,7 @@ export function QuestEditor({ returnOnSave = false }: { returnOnSave?: boolean }
       .then((using) => {
         if (using.length === 0) return askDelete(questId);
         const titles = using.map((a) => quoted(localizedTitle(a, language), language));
-        setDialog({
+        ask({
           title: t("quests.editor_delete_title"),
           body: t("quests.editor_delete_in_use", { titles: formatList(titles, language) }),
           confirmLabel: t("common.close"),
@@ -517,7 +469,7 @@ export function QuestEditor({ returnOnSave = false }: { returnOnSave?: boolean }
   };
 
   const askDelete = (questId: number) => {
-    setDialog({
+    ask({
       title: t("quests.editor_delete_title"),
       body: t("quests.editor_delete_body"),
       confirmLabel: t("quests.editor_delete"),
@@ -593,34 +545,19 @@ export function QuestEditor({ returnOnSave = false }: { returnOnSave?: boolean }
               }}
             >
               <YStack gap="3">
-                <YStack gap="2">
-                  <Text fontWeight="700" fontSize={14} color="textSecondary">
-                    {t("quests.editor_name")}
-                  </Text>
-                  <Input
-                    value={title}
-                    onChangeText={(next) => {
-                      setTitle(next);
-                      setNameMissing(false);
-                    }}
-                    ref={nameRef}
-                    testID="quest-name"
-                    placeholder={t("quests.editor_name_placeholder")}
-                    bg="background"
-                    borderColor={`${nameMissing ? "error" : "borderStrong"}`}
-                    color="text"
-                  />
-                  {nameMissing ? (
-                    <Text
-                      testID="quest-name-error"
-                      accessibilityLiveRegion="polite"
-                      fontSize={13}
-                      color="error"
-                    >
-                      {t("quests.editor_incomplete_name")}
-                    </Text>
-                  ) : null}
-                </YStack>
+                <TextField
+                  label={t("quests.editor_name")}
+                  error={nameMissing ? t("quests.editor_incomplete_name") : null}
+                  errorTestID="quest-name-error"
+                  value={title}
+                  onChangeText={(next) => {
+                    setTitle(next);
+                    setNameMissing(false);
+                  }}
+                  ref={nameRef}
+                  testID="quest-name"
+                  placeholder={t("quests.editor_name_placeholder")}
+                />
 
                 <YStack gap="2">
                   <Text fontWeight="700" fontSize={14} color="textSecondary">
@@ -842,20 +779,7 @@ export function QuestEditor({ returnOnSave = false }: { returnOnSave?: boolean }
           </AppButton>
         </YStack>
       </KeyboardAvoidingView>
-      <ConfirmDialog
-        open={dialog !== null}
-        title={dialog?.title ?? ""}
-        body={dialog?.body ?? ""}
-        confirmLabel={dialog?.confirmLabel ?? ""}
-        cancelLabel={dialog?.cancelLabel}
-        destructive={dialog?.destructive}
-        onCancel={() => setDialog(null)}
-        onConfirm={() => {
-          const confirm = dialog?.onConfirm;
-          setDialog(null);
-          confirm?.();
-        }}
-      />
+      {dialog}
     </YStack>
   );
 }

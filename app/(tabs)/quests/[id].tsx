@@ -19,6 +19,7 @@ import { useToast } from "@/components/common/Toast";
 import { LightWeekNote } from "@/components/home/LightWeekNote";
 import { ChevronLeft, Pencil, Repeat, Sparkles } from "@/components/icons";
 import { ExercisePickerSheet } from "@/components/quests/ExercisePickerSheet";
+import { levelLabel } from "@/components/quests/levelLabel";
 import { QuestConfigCard } from "@/components/quests/QuestConfigCard";
 import { QuestExerciseRow } from "@/components/quests/QuestExerciseRow";
 import { ShareQuestButton } from "@/components/quests/QuestFileButtons";
@@ -124,12 +125,6 @@ function swapReasonLabel(reason: SwapReason | null | undefined, t: TFunction): s
   if (reason === "same_pattern") return t("quests.swap_reason_pattern");
   if (reason === "same_family") return t("quests.swap_reason_family");
   return null;
-}
-
-function levelLabel(level: Difficulty, t: TFunction) {
-  if (level === Difficulty.Easy) return t("quests.level_easy");
-  if (level === Difficulty.Hard) return t("quests.level_hard");
-  return t("quests.level_medium");
 }
 
 // The Journal's difficulty breakdown (components/journal/JournalStats.tsx) reads as "this colour

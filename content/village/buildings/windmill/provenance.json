@@ -98,13 +98,13 @@
   "content/village/buildings/windmill/elements/sails_mythic.jour.webp": {
     "model": "gpt-image-2.6-sunburst (OpenAI Images API), the mythic body's painting",
     "derived_from": "content/village/buildings/windmill/mythic.jour.webp (as shipped before PR4, git 840732a1e)",
-    "how": "PR4 (Dec 2026): the sails painted into the mythic body as a turning sprite: its upper right arm straightened, set four times at right angles about the painted gold hub, turned back to the painted pose, square 770 px centred on the pivot (docs/architecture/engine/g8-look/tracks/pr4-paint/mythic_sails.py), no paint call.",
+    "how": "PR4 (Dec 2026): the sails painted into the mythic body as a turning sprite: its upper right arm straightened, set four times at right angles about the painted gold hub, the arms grown 1.22 times (the engine squashes turning sails to 0.62 across: at the painting's size the cross read a third smaller than the painted one), turned back to the painted pose, square 939 px centred on the pivot (docs/architecture/engine/g8-look/tracks/pr4-paint/mythic_sails.py), no paint call.",
     "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0"
   },
   "content/village/buildings/windmill/elements/sails_mythic.nuit.webp": {
     "model": "gpt-image-2.6-sunburst (OpenAI Images API), the mythic body's painting",
     "derived_from": "content/village/buildings/windmill/mythic.jour.webp (as shipped before PR4, git 840732a1e)",
-    "how": "PR4 (Dec 2026): the sails painted into the mythic body as a turning sprite: its upper right arm straightened, set four times at right angles about the painted gold hub, turned back to the painted pose, square 770 px centred on the pivot (docs/architecture/engine/g8-look/tracks/pr4-paint/mythic_sails.py), no paint call. Its night: the day sprite times the painted sails' own night-to-day ratio per channel (median over the arm it is cut from).",
+    "how": "PR4 (Dec 2026): the sails painted into the mythic body as a turning sprite: its upper right arm straightened, set four times at right angles about the painted gold hub, the arms grown 1.22 times (the engine squashes turning sails to 0.62 across: at the painting's size the cross read a third smaller than the painted one), turned back to the painted pose, square 939 px centred on the pivot (docs/architecture/engine/g8-look/tracks/pr4-paint/mythic_sails.py), no paint call. Its night: the day sprite times the painted sails' own night-to-day ratio per channel (median over the arm it is cut from).",
     "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0"
   },
   "content/village/buildings/windmill/elements/sails_rough.jour.webp": {

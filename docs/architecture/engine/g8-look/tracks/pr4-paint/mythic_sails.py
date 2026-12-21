@@ -14,7 +14,9 @@ HUB = (455, 471)  # the gold rosette's centre in the mythic body (hand.json hub_
 ANGLE = -39.5  # PIL turn (counter-clockwise, degrees) that lays the upper right arm flat to the right
 SPAR = 16  # the arm's spar axis, px below the hub centre once laid flat (the painting's perspective)
 ARM = [(25, 13), (170, 12), (330, 7), (345, 0), (368, 2), (372, 22), (366, 98), (340, 93), (200, 77), (66, 66), (63, 24), (25, 24)]
-R = 385  # sprite half side
+R = 385  # arm canvas half side
+SCALE = 1.22  # round 2: the engine squashes turning sails to 0.62 across, so the cross read ~30 % smaller than the painted one
+S = round(2 * R * SCALE)  # sprite side
 
 
 def at_base(path):
@@ -35,12 +37,13 @@ arm.alpha_composite(piece, (R, -SPAR))
 sails = Image.new("RGBA", (2 * R, 2 * R), (0, 0, 0, 0))
 for k in range(4):
     sails.alpha_composite(arm.rotate(90 * k, resample=Image.BICUBIC))
+sails = sails.resize((S, S), Image.LANCZOS)  # the arms grow, the painted hub on top keeps its size
 rad = 36
 hub = flat.crop((hx - rad, hy - rad, hx + rad, hy + rad))
 disc = Image.new("L", hub.size, 0)
 ImageDraw.Draw(disc).ellipse((1, 1, 2 * rad - 1, 2 * rad - 1), fill=255)
 hub.putalpha(Image.fromarray(np.minimum(np.array(disc), np.array(hub.split()[3]))))
-sails.alpha_composite(hub, (R - rad, R - rad))
+sails.alpha_composite(hub, (S // 2 - rad, S // 2 - rad))
 sails = sails.rotate(-ANGLE, resample=Image.BICUBIC)
 # kept square and uncropped: the slot centres the image on the pivot
 sails.save(f"{DIR}/elements/sails_mythic.jour.webp", quality=90, method=6)

@@ -2,8 +2,7 @@ import { type RefObject, useEffect } from "react";
 
 /**
  * The tab bar's half of a dirty-form guard. `popToTopOnBlur` unmounts the editor only after the
- * other tab is already showing, so the `usePreventRemove` question (useDiscardGuard and the editors'
- * own) landed on top of the wrong screen and Cancel left the hero there. Asking on `tabPress`
+ * other tab is already showing, so the `usePreventRemove` question (`useDiscardGuard`) landed on top of the wrong screen and Cancel left the hero there. Asking on `tabPress`
  * keeps the hero on the editor until they answer.
  *
  * A `tabPress` listener on the editor's own route only hears presses on its own tab, so the

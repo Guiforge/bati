@@ -623,7 +623,7 @@ async function readCrest() {
     return await getCrest();
   } catch (error) {
     reportError("session.crest", error);
-    return undefined;
+    return;
   }
 }
 
@@ -769,7 +769,7 @@ async function readBigFeastsShown() {
     return await preferences.getBigFeastsShown();
   } catch (error) {
     reportError("session.bigFeastsShown", error);
-    return undefined;
+    return;
   }
 }
 

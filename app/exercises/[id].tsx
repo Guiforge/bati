@@ -406,7 +406,7 @@ function HeroActions({ exercise, onGone }: { exercise: Exercise; onGone: () => v
 
         {/* One button, never both: a movement with history cannot be deleted, and one that has
             none has nothing to keep. `null` means the count is still in flight. */}
-        {exercise.retiredAt !== null ? null : deletable === null ? null : deletable ? (
+        {exercise.retiredAt !== null || deletable === null ? null : deletable ? (
           <AppButton
             testID="exercise-delete"
             variant="outline"

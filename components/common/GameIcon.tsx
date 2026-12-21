@@ -38,7 +38,7 @@ export function GameIcon({
   // colour) passes through. Without the lookup expo-image was handed the literal "text":
   // nineteen call sites all tinted with the fallback, and one warning per icon.
   const resolveColor = (c?: string | ColorTokens) => {
-    if (!c) return undefined;
+    if (!c) return;
     return (theme[c]?.val as string | undefined) ?? c;
   };
 

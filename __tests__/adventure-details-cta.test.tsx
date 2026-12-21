@@ -653,6 +653,7 @@ describe("sharing an adventure the hero wrote", () => {
     );
     const { reportError } = require("@/src/reportError") as { reportError: jest.Mock };
     expect(reportError).toHaveBeenCalledWith("adventures.share", boom);
+    expect(screen.queryByText("Share this adventure")).toBeNull();
   });
 
   test("the game's adventures have no share button", async () => {

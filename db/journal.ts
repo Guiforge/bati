@@ -643,7 +643,7 @@ export async function getBossKills(): Promise<BossKill[]> {
             fr: run.frTitle,
             de: run.deTitle,
             es: run.esTitle,
-            ru: run.enTitle,
+            ru: run.ruTitle,
             zh: run.zhTitle,
           },
         ),

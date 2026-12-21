@@ -36,7 +36,7 @@ export function ShareQuestButton({ questId }: { questId: number }) {
     setBusy(true);
     const out = await questToShare(questId).catch((error: unknown) => {
       fail(error);
-      return undefined;
+      return;
     });
     working.current = false;
     setBusy(false);

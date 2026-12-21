@@ -38,8 +38,9 @@ const LISTS: { keys: readonly string[]; source: string }[] = [
 
 const lookup = (bundle: unknown, path: string): unknown =>
   path.split(".").reduce<unknown>((node, part) => {
-    if (typeof node !== "object" || node === null) return undefined;
-    return (node as Record<string, unknown>)[part];
+    return typeof node !== "object" || node === null
+      ? undefined
+      : (node as Record<string, unknown>)[part];
   }, bundle);
 
 describe("keys a screen builds rather than writes", () => {

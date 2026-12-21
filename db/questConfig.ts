@@ -478,7 +478,7 @@ function swappedProgress(input: {
 }) {
   const { qex, substitute, pin, retargeted, config, journal } = input;
   if (!substitute || pin.pinnedOver || !qex.band || substitute.style === NON_REP_STYLE) {
-    return undefined;
+    return;
   }
   return progressiveSlot({
     base: qex.band,

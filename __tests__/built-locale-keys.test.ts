@@ -28,10 +28,9 @@ const LOCALES = ["en", "fr", "de", "es", "ru", "zh"] as const;
 
 function lookup(tree: unknown, key: string): unknown {
   return key.split(".").reduce<unknown>((node, part) => {
-    if (node && typeof node === "object" && part in node) {
-      return (node as Record<string, unknown>)[part];
-    }
-    return undefined;
+    return node && typeof node === "object" && part in node
+      ? (node as Record<string, unknown>)[part]
+      : undefined;
   }, tree);
 }
 

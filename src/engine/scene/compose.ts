@@ -154,7 +154,7 @@ export function composeScene(
   const t = options.timer ?? direct;
   const map = t("ground", () => content.mapAt(input.village.villageLevel));
   const { ambiances } = map;
-  const view = t("shadows", () => ambiance(ambiances, input.light, input.biome));
+  const view = t("shadows", () => ambiance(ambiances, input.light, input.biome, input.band));
   const p = parts(input, content, options, t);
   const { origin, size } = map.layout;
   const layers = Object.fromEntries(LAYERS.map((l) => [l, [] as Entity[]])) as Record<

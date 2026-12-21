@@ -142,7 +142,7 @@ export default function PackShareScreen(): ReactNode {
       movements: [...ticks.movements],
     }).catch((error: unknown) => {
       fail(error);
-      return undefined;
+      return;
     });
     working.current = false;
     setBusy(false);

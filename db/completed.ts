@@ -354,11 +354,9 @@ export async function createCompletedSession(input: CompletedSessionInput): Prom
           ? Math.max(1, Math.floor(resultValueRaw))
           : 1;
       const targetValue =
-        targetValueRaw == null
-          ? null
-          : typeof targetValueRaw === "number" && Number.isFinite(targetValueRaw)
-            ? Math.max(1, Math.floor(targetValueRaw))
-            : null;
+        typeof targetValueRaw === "number" && Number.isFinite(targetValueRaw)
+          ? Math.max(1, Math.floor(targetValueRaw))
+          : null;
 
       return {
         sessionId,

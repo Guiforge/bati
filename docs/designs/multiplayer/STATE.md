@@ -164,7 +164,7 @@ ne compte pas.
 **Sortie importée : n'existe pas.** Bati n'importe aucune sortie (`src/gps/gpx.ts` ne fait qu'exporter) et
 aucune colonne n'en marque une. Aucune ne peut arriver jusqu'à `countsForPlay`.
 
-Seule la sortie importée reste en `TODO(r1-imported-outing)` dans `db/completed.ts`, avec son `test.todo`. La colonne
+Seule la sortie importée reste en `TODO(r1-imported-outing)` dans `db/completed.ts`. La colonne
 attendra la fonctionnalité.
 
 ### Limites assumées de R1

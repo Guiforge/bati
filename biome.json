@@ -59,6 +59,7 @@
     "rules": {
       "preset": "recommended",
       "complexity": {
+        "noUselessUndefined": "error",
         "noExcessiveCognitiveComplexity": "warn",
         "noVoid": "error",
         "noUselessFragments": "error",
@@ -164,7 +165,9 @@
         "noImportCycles": "error"
       },
       "nursery": {
-        "noFloatingPromises": "error"
+        "noFloatingPromises": "error",
+        "noUselessAssignment": "error",
+        "noUselessNestedTernary": "error"
       }
     }
   },
@@ -338,6 +341,21 @@
           "suspicious": {
             "noImportCycles": "off"
           }
+        }
+      }
+    },
+    {
+      "includes": [
+        "src/engine/**",
+        "src/village/**",
+        "tools/**",
+        "components/village/**",
+        "__tests__/{engine,village-engine}-*"
+      ],
+      "linter": {
+        "rules": {
+          "complexity": { "noUselessUndefined": "off" },
+          "nursery": { "noUselessAssignment": "off", "noUselessNestedTernary": "off" }
         }
       }
     }

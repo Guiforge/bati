@@ -623,7 +623,7 @@ async function readCrest() {
     return await getCrest();
   } catch (error) {
     reportError("session.crest", error);
-    return undefined;
+    return;
   }
 }
 
@@ -769,7 +769,7 @@ async function readBigFeastsShown() {
     return await preferences.getBigFeastsShown();
   } catch (error) {
     reportError("session.bigFeastsShown", error);
-    return undefined;
+    return;
   }
 }
 
@@ -796,39 +796,42 @@ const diffCrest = (before: Crest | null | undefined, after: Crest | null | undef
  * a second time and the two copies drifted — the writer forgot `warmupIndex`, the reader's type
  * demanded it, and neither ever carried `warmupSequence`, which left a recovered warm-up
  * rendering an empty screen. Adding a field to `SessionState` and persisting it is now one list:
- * name it here and both sides fail to compile until they agree.
+ * name it in `SAVED_KEYS`, which the writer reads too, and both sides follow.
  */
-export type SavedSessionState = Pick<
-  SessionState,
-  | "quest"
-  | "userLevel"
-  | "adventureRunStepId"
-  | "bossFight"
-  | "bossStartHp"
-  | "pendingDamage"
-  | "lastDamageResult"
-  | "status"
-  | "prePauseStatus"
-  | "warmupSequence"
-  | "warmupIndex"
-  | "warmupPrep"
-  | "warmupSessionsBefore"
-  | "currentRoundIndex"
-  | "currentExerciseIndex"
-  | "startTime"
-  | "endTime"
-  | "totalPausedTime"
-  | "restTakenSeconds"
-  | "timerStartTimestamp"
-  | "timerDuration"
-  | "results"
-  | "lastSetSkipped"
-  | "longHoldKept"
-  | "firstSideSeconds"
-  | "sessionUuid"
-  | "goal"
-  | "gps"
-> & { savedAt: number };
+const SAVED_KEYS = [
+  "quest",
+  "userLevel",
+  "sessionUuid",
+  "adventureRunStepId",
+  "bossFight",
+  "bossStartHp",
+  "pendingDamage",
+  "lastDamageResult",
+  "status",
+  "prePauseStatus",
+  "warmupSequence",
+  "warmupIndex",
+  "warmupPrep",
+  "warmupSessionsBefore",
+  "currentRoundIndex",
+  "currentExerciseIndex",
+  "startTime",
+  "endTime",
+  "totalPausedTime",
+  "restTakenSeconds",
+  "timerStartTimestamp",
+  "timerDuration",
+  "results",
+  "lastSetSkipped",
+  "longHoldKept",
+  "firstSideSeconds",
+  "goal",
+  "gps",
+] as const;
+
+export type SavedSessionState = Pick<SessionState, (typeof SAVED_KEYS)[number]> & {
+  savedAt: number;
+};
 
 /**
  * Where a session goes once a set is behind it: finished, resting, or straight into the next
@@ -1811,10 +1814,10 @@ export function beginTrackingIfOuting(
     .catch((error: unknown) => reportError("session.beginTracking", error));
 }
 
-export const useSessionStore = create<SessionState>()(
-  subscribeWithSelector((set, get) => ({
+/** A session's run fields at rest. A function, so each reset gets arrays of its own. */
+const freshRun = () =>
+  ({
     quest: null,
-    userLevel: "medium",
     sessionUuid: null,
     adventureRunStepId: null,
     bossFight: null,
@@ -1822,14 +1825,11 @@ export const useSessionStore = create<SessionState>()(
     felledByFinalBlow: false,
     pendingDamage: [],
     lastDamageResult: null,
-    longHoldKept: false,
-    firstSideSeconds: null,
     status: "idle",
     prePauseStatus: null,
     warmupSequence: [],
     warmupIndex: 0,
     warmupPrep: false,
-    warmupSessionsBefore: 0,
     currentRoundIndex: 0,
     currentExerciseIndex: 0,
     startTime: null,
@@ -1843,13 +1843,22 @@ export const useSessionStore = create<SessionState>()(
     results: [],
     lastSetSkipped: false,
     goal: null,
-    gps: true,
     savedSessionId: null,
     crestSeenBefore: null,
     streakSeenBefore: null,
     savedResult: null,
     triumphBonusPaid: false,
     stopReason: null,
+  }) satisfies Partial<SessionState>;
+
+export const useSessionStore = create<SessionState>()(
+  subscribeWithSelector((set, get) => ({
+    ...freshRun(),
+    userLevel: "medium",
+    longHoldKept: false,
+    firstSideSeconds: null,
+    warmupSessionsBefore: 0,
+    gps: true,
 
     startSession: async (quest, userLevel, options) => {
       /**
@@ -1888,41 +1897,22 @@ export const useSessionStore = create<SessionState>()(
       const opening = openingState(quest, warmupFirst, totalSessions === 0);
 
       set({
+        ...freshRun(),
         quest,
         userLevel,
         adventureRunStepId: options?.adventureRunStepId ?? null,
         bossFight,
         bossStartHp: bossFight?.currentHp ?? null,
-        felledByFinalBlow: false,
-        pendingDamage: [],
-        lastDamageResult: null,
         ...opening,
-        prePauseStatus: null,
         warmupSequence,
-        warmupIndex: 0,
         warmupPrep: warmupFirst,
         warmupSessionsBefore: totalSessions,
-        currentRoundIndex: 0,
-        currentExerciseIndex: 0,
         startTime: Date.now(),
-        endTime: null,
         // Minted here, not at save time: an expedition files a GPS point every second and needs
         // a name for them long before there is a row to point at.
         sessionUuid: uuidv7(),
-        totalPausedTime: 0,
-        restTakenSeconds: 0,
-        restsCutShort: 0,
-        lastPauseTimestamp: null,
-        results: [],
-        lastSetSkipped: false,
         goal: options?.goal ?? null,
         gps: options?.gps ?? true,
-        savedSessionId: null,
-        crestSeenBefore: null,
-        streakSeenBefore: null,
-        savedResult: null,
-        triumphBonusPaid: false,
-        stopReason: null,
       });
 
       // An outing measures ground; a workout in a room does not. Called after the state is set
@@ -2101,41 +2091,8 @@ export const useSessionStore = create<SessionState>()(
       const { sessionUuid, savedSessionId } = get();
       const discardedUuid = sessionUuid !== null && savedSessionId === null ? sessionUuid : null;
 
-      set({
-        quest: null,
-        status: "idle",
-        adventureRunStepId: null,
-        bossFight: null,
-        bossStartHp: null,
-        felledByFinalBlow: false,
-        // Abandoning a session takes its damage with it — none of it was ever written.
-        pendingDamage: [],
-        lastDamageResult: null,
-        prePauseStatus: null,
-        warmupSequence: [],
-        warmupIndex: 0,
-        warmupPrep: false,
-        currentRoundIndex: 0,
-        currentExerciseIndex: 0,
-        startTime: null,
-        endTime: null,
-        totalPausedTime: 0,
-        restTakenSeconds: 0,
-        restsCutShort: 0,
-        lastPauseTimestamp: null,
-        timerStartTimestamp: null,
-        timerDuration: 0,
-        results: [],
-        lastSetSkipped: false,
-        sessionUuid: null,
-        goal: null,
-        savedSessionId: null,
-        crestSeenBefore: null,
-        streakSeenBefore: null,
-        savedResult: null,
-        triumphBonusPaid: false,
-        stopReason: null,
-      });
+      // Abandoning a session takes its damage with it: none of it was ever written.
+      set(freshRun());
       // Whether the hero quit or the session ended, the service must let go: it holds a wake
       // lock and a permanent notification, and nothing else will stop it.
       // The delete waits for end(): it flushes the buffered fixes, and a delete that ran first
@@ -2987,36 +2944,9 @@ useSessionStore.subscribe(
 
     if (hasProgressed) {
       try {
-        // Typed, so a field added to SavedSessionState fails to compile until it is written here.
-        const savedState: SavedSessionState = {
-          quest: state.quest,
-          userLevel: state.userLevel,
-          sessionUuid: state.sessionUuid,
-          adventureRunStepId: state.adventureRunStepId,
-          bossFight: state.bossFight,
-          bossStartHp: state.bossStartHp,
-          pendingDamage: state.pendingDamage,
-          lastDamageResult: state.lastDamageResult,
-          status: state.status,
-          prePauseStatus: state.prePauseStatus,
-          warmupSequence: state.warmupSequence,
-          warmupIndex: state.warmupIndex,
-          warmupPrep: state.warmupPrep,
-          warmupSessionsBefore: state.warmupSessionsBefore,
-          currentRoundIndex: state.currentRoundIndex,
-          currentExerciseIndex: state.currentExerciseIndex,
-          startTime: state.startTime,
-          endTime: state.endTime,
-          totalPausedTime: state.totalPausedTime,
-          restTakenSeconds: state.restTakenSeconds,
-          timerStartTimestamp: state.timerStartTimestamp,
-          timerDuration: state.timerDuration,
-          results: state.results,
-          lastSetSkipped: state.lastSetSkipped,
-          longHoldKept: state.longHoldKept,
-          firstSideSeconds: state.firstSideSeconds,
-          goal: state.goal,
-          gps: state.gps,
+        // Built from SAVED_KEYS, the list the type reads, so the two cannot drift.
+        const savedState = {
+          ...Object.fromEntries(SAVED_KEYS.map((k) => [k, state[k]])),
           savedAt: Date.now(),
         };
         await preferences.setSavedSession(JSON.stringify(savedState));

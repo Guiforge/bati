@@ -113,7 +113,8 @@ describe("backupBeforeMigrations", () => {
   test("writes nothing when the hero never chose a folder", async () => {
     await backupBeforeMigrations();
 
-    expect(mockSavedInto).toEqual([]);
+    // `toEqual` reads [undefined] as [], so the count is asserted on its own.
+    expect(mockSavedInto).toHaveLength(0);
     expect(mockReported).toEqual([]);
   });
 

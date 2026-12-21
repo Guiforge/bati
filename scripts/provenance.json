@@ -14910,7 +14910,7 @@
   },
   "assets/images/village/iso/rempart/high_end.webp": {
     "derived_from": "~/.cache/bati-art-loop/iso/r1-gli-01/caps_high_a2.png (image 1: the shipped high ends, end_mgx mirrored for end_mgy, on one magenta sheet; image 2: the shipped high corner on magenta)",
-    "how": "R1-GLI-01: the rampart's free ends repainted as finished gate posts at the road openings (loop/fix/R1-GLI-01/caps.py, prompt in its PROMPTS), keyed on magenta, registered on the shipped end, WebP q90",
+    "how": "R1-GLI-01: the rampart's free ends repainted as finished gate posts at the road openings (prompt below), keyed on magenta, registered on the shipped end, WebP q90",
     "model": "flux-3-image",
     "provider": "Black Forest Labs (direct API)",
     "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
@@ -14930,7 +14930,7 @@
   },
   "assets/images/village/iso/rempart/high_end_mgx.webp": {
     "derived_from": "~/.cache/bati-art-loop/iso/r1-gli-01/caps_high_a2.png (image 1: the shipped high ends, end_mgx mirrored for end_mgy, on one magenta sheet; image 2: the shipped high corner on magenta)",
-    "how": "R1-GLI-01: the rampart's free ends repainted as finished gate posts at the road openings (loop/fix/R1-GLI-01/caps.py, prompt in its PROMPTS), keyed on magenta, registered on the shipped end, WebP q90",
+    "how": "R1-GLI-01: the rampart's free ends repainted as finished gate posts at the road openings (prompt below), keyed on magenta, registered on the shipped end, WebP q90",
     "model": "flux-3-image",
     "provider": "Black Forest Labs (direct API)",
     "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
@@ -14950,7 +14950,7 @@
   },
   "assets/images/village/iso/rempart/high_end_mgy.webp": {
     "derived_from": "~/.cache/bati-art-loop/iso/r1-gli-01/caps_high_a2.png (image 1: the shipped high ends, end_mgx mirrored for end_mgy, on one magenta sheet; image 2: the shipped high corner on magenta)",
-    "how": "R1-GLI-01: the rampart's free ends repainted as finished gate posts at the road openings (loop/fix/R1-GLI-01/caps.py, prompt in its PROMPTS), keyed on magenta, registered on the shipped end, WebP q90",
+    "how": "R1-GLI-01: the rampart's free ends repainted as finished gate posts at the road openings (prompt below), keyed on magenta, registered on the shipped end, WebP q90",
     "model": "flux-3-image",
     "provider": "Black Forest Labs (direct API)",
     "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
@@ -14970,7 +14970,7 @@
   },
   "assets/images/village/iso/rempart/high_end_pgy.webp": {
     "derived_from": "~/.cache/bati-art-loop/iso/r1-gli-01/caps_high_a2.png (image 1: the shipped high ends, end_mgx mirrored for end_mgy, on one magenta sheet; image 2: the shipped high corner on magenta)",
-    "how": "R1-GLI-01: the rampart's free ends repainted as finished gate posts at the road openings (loop/fix/R1-GLI-01/caps.py, prompt in its PROMPTS), keyed on magenta, registered on the shipped end, WebP q90",
+    "how": "R1-GLI-01: the rampart's free ends repainted as finished gate posts at the road openings (prompt below), keyed on magenta, registered on the shipped end, WebP q90",
     "model": "flux-3-image",
     "provider": "Black Forest Labs (direct API)",
     "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
@@ -15048,13 +15048,13 @@
   "assets/images/village/iso/rempart/rough_end_mgy.nuit.webp": {
     "model": "FLUX (Black Forest Labs API), P4 painting of wall_rough_run_gy",
     "derived_from": "assets/images/village/iso/rempart/rough_run_gy.nuit.webp",
-    "how": "R1-GLI-01: a byte copy of rough_run_gy, what the rough wall drew on that cell before end_mgy existed (loop/fix/R1-GLI-01/caps.py rough)",
+    "how": "R1-GLI-01: a byte copy of rough_run_gy, what the rough wall drew on that cell before end_mgy existed",
     "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
   },
   "assets/images/village/iso/rempart/rough_end_mgy.webp": {
     "model": "FLUX (Black Forest Labs API), P4 painting of wall_rough_run_gy",
     "derived_from": "assets/images/village/iso/rempart/rough_run_gy.webp",
-    "how": "R1-GLI-01: a byte copy of rough_run_gy, what the rough wall drew on that cell before end_mgy existed (loop/fix/R1-GLI-01/caps.py rough)",
+    "how": "R1-GLI-01: a byte copy of rough_run_gy, what the rough wall drew on that cell before end_mgy existed",
     "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
   },
   "assets/images/village/iso/rempart/rough_end_pgy.nuit.webp": {
@@ -15116,7 +15116,7 @@
   },
   "assets/images/village/iso/rempart/solid_end.webp": {
     "derived_from": "~/.cache/bati-art-loop/iso/r1-gli-01/caps_solid_a1.png (image 1: the shipped solid ends, end_mgx mirrored for end_mgy, on one magenta sheet; image 2: the shipped solid corner on magenta)",
-    "how": "R1-GLI-01: the rampart's free ends repainted as finished gate posts at the road openings (loop/fix/R1-GLI-01/caps.py, prompt in its PROMPTS), keyed on magenta, registered on the shipped end, WebP q90",
+    "how": "R1-GLI-01: the rampart's free ends repainted as finished gate posts at the road openings (prompt below), keyed on magenta, registered on the shipped end, WebP q90",
     "model": "flux-3-image",
     "provider": "Black Forest Labs (direct API)",
     "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
@@ -15136,7 +15136,7 @@
   },
   "assets/images/village/iso/rempart/solid_end_mgx.webp": {
     "derived_from": "~/.cache/bati-art-loop/iso/r1-gli-01/caps_solid_a1.png (image 1: the shipped solid ends, end_mgx mirrored for end_mgy, on one magenta sheet; image 2: the shipped solid corner on magenta)",
-    "how": "R1-GLI-01: the rampart's free ends repainted as finished gate posts at the road openings (loop/fix/R1-GLI-01/caps.py, prompt in its PROMPTS), keyed on magenta, registered on the shipped end, WebP q90",
+    "how": "R1-GLI-01: the rampart's free ends repainted as finished gate posts at the road openings (prompt below), keyed on magenta, registered on the shipped end, WebP q90",
     "model": "flux-3-image",
     "provider": "Black Forest Labs (direct API)",
     "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
@@ -15156,7 +15156,7 @@
   },
   "assets/images/village/iso/rempart/solid_end_mgy.webp": {
     "derived_from": "~/.cache/bati-art-loop/iso/r1-gli-01/caps_solid_a1.png (image 1: the shipped solid ends, end_mgx mirrored for end_mgy, on one magenta sheet; image 2: the shipped solid corner on magenta)",
-    "how": "R1-GLI-01: the rampart's free ends repainted as finished gate posts at the road openings (loop/fix/R1-GLI-01/caps.py, prompt in its PROMPTS), keyed on magenta, registered on the shipped end, WebP q90",
+    "how": "R1-GLI-01: the rampart's free ends repainted as finished gate posts at the road openings (prompt below), keyed on magenta, registered on the shipped end, WebP q90",
     "model": "flux-3-image",
     "provider": "Black Forest Labs (direct API)",
     "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
@@ -15176,7 +15176,7 @@
   },
   "assets/images/village/iso/rempart/solid_end_pgy.webp": {
     "derived_from": "~/.cache/bati-art-loop/iso/r1-gli-01/caps_solid_a1.png (image 1: the shipped solid ends, end_mgx mirrored for end_mgy, on one magenta sheet; image 2: the shipped solid corner on magenta)",
-    "how": "R1-GLI-01: the rampart's free ends repainted as finished gate posts at the road openings (loop/fix/R1-GLI-01/caps.py, prompt in its PROMPTS), keyed on magenta, registered on the shipped end, WebP q90",
+    "how": "R1-GLI-01: the rampart's free ends repainted as finished gate posts at the road openings (prompt below), keyed on magenta, registered on the shipped end, WebP q90",
     "model": "flux-3-image",
     "provider": "Black Forest Labs (direct API)",
     "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",

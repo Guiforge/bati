@@ -568,6 +568,8 @@ describe("engine png command", () => {
       runWith(args(out, { "--level": "0" })),
       runWith(args(out, { "--level": "6.5" })),
       runWith(args(out, { "--light": "dusk" })),
+      runWith(args(out, { "--band": "noon" })),
+      runWith(args(out, { "--light": "night", "--band": "dusk" })),
       runWith(args(out, { "--t": "-1" })),
       runWith(args(out, { "--t": "soon" })),
       runWith(args(out, { "--t": "Infinity" })),
@@ -589,6 +591,8 @@ describe("engine png command", () => {
         stderr: "",
       },
       { code: 2, stdout: bad("light", "day | night", "dusk"), stderr: "" },
+      { code: 2, stdout: bad("band", "dawn | day | dusk, with --light day", "noon"), stderr: "" },
+      { code: 2, stdout: bad("band", "dawn | day | dusk, with --light day", "dusk"), stderr: "" },
       { code: 2, stdout: bad("t", "a finite non-negative number", "-1"), stderr: "" },
       { code: 2, stdout: bad("t", "a finite non-negative number", "soon"), stderr: "" },
       { code: 2, stdout: bad("t", "a finite non-negative number", "Infinity"), stderr: "" },
@@ -600,7 +604,7 @@ describe("engine png command", () => {
   test("flags: an unknown flag, a flag whose value is a flag, --json in any position", () => {
     const out = path.join(tmp(), "x.png");
     const FLAGS =
-      "--json | --level | --light | --out | --t | --building | --stage | --scale | --crop | --overlay | --day | --wave | --view | --ui | --state | --open-zoom | --zoom | --focus | --ready | --title | --selected | --crest | --stage-map";
+      "--json | --level | --light | --out | --t | --building | --stage | --scale | --crop | --overlay | --day | --wave | --view | --ui | --state | --open-zoom | --zoom | --focus | --ready | --title | --selected | --crest | --stage-map | --band";
     expect([
       runWith([...args(out), "--bogus", "ids"]),
       runWith(["png", "--out", "--level", "6", "--light", "night", "--json"]),
@@ -637,7 +641,7 @@ describe("engine png command", () => {
         code: 2,
         stdout: bad(
           "flag",
-          "--json | --level | --light | --out | --t | --building | --stage | --scale | --crop | --overlay | --day | --wave | --view | --ui | --state | --open-zoom | --zoom | --focus | --ready | --title | --selected | --crest | --stage-map",
+          "--json | --level | --light | --out | --t | --building | --stage | --scale | --crop | --overlay | --day | --wave | --view | --ui | --state | --open-zoom | --zoom | --focus | --ready | --title | --selected | --crest | --stage-map | --band",
           "-o",
         ),
         stderr: "",

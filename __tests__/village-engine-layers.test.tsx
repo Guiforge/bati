@@ -109,7 +109,7 @@ describe("VillageMap layers", () => {
       expect(h.type).toBe("View");
       expect(svgsIn(h)).toEqual([]);
     }
-    const view = ambiance(content.mapAt(12).ambiances, "day", input(6).biome);
+    const view = ambiance(content.mapAt(12).ambiances, "day", input(6).biome, "day");
     assert(view.wash);
     const colours = rawColors as Record<string, string>;
     const style = StyleSheet.flatten(wash.props.style);
@@ -119,7 +119,7 @@ describe("VillageMap layers", () => {
 
   test("the in-bounds vignette reaches its edge colour on every side, so it meets beyond-vignette", async () => {
     await render(<VillageMap input={input(6)} />);
-    const view = ambiance(content.mapAt(12).ambiances, "day", input(6).biome);
+    const view = ambiance(content.mapAt(12).ambiances, "day", input(6).biome, "day");
     const image = StyleSheet.flatten(byId("ambiance-vignette").props.style)?.backgroundImage;
     expect(image).toMatch(/^radial-gradient\(closest-side, /);
     expect(image).toContain(colourOf(view.vignette.edge));

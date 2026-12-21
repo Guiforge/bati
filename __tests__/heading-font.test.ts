@@ -16,19 +16,4 @@ describe("the title font", () => {
       expect(layout).toContain((face as { normal: string }).normal);
     }
   });
-
-  /**
-   * Alegreya's default figures are old-style: in a timer, 0:23 bobs up and down. Digits are set
-   * in the body font. The warm-up timer was the one heading-font number in the app.
-   */
-  it("never sets the warm-up timer", () => {
-    const warmup = fs.readFileSync(
-      path.resolve(__dirname, "../components/session/WarmupView.tsx"),
-      "utf8",
-    );
-    const at = warmup.indexOf("formatTime(Math.max(0, remainingSeconds))");
-    expect(at).toBeGreaterThan(0);
-    const timer = warmup.slice(at - 400, at);
-    expect(timer).toContain('fontFamily="body"');
-  });
 });

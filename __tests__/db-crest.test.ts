@@ -373,3 +373,43 @@ describe("the portrait follows the crestCoat choice", () => {
     }
   });
 });
+
+describe("the last session, read with the crest for the practice the village's trade favours", () => {
+  const lastOf = async () => {
+    let last: unknown = "never called";
+    await crest().getCrest(NOW, (session) => {
+      last = session;
+    });
+    return last;
+  };
+
+  test("none yet: null", async () => {
+    expect(await lastOf()).toBeNull();
+  });
+
+  test("the latest session that counts, with its styles, before the crest exists", async () => {
+    strength(5);
+    add(atDay(2), { sets: [{ style: "yoga" }, { style: "yoga", variant: 1 }] });
+    expect(await lastOf()).toMatchObject({ outing: null, strength: 0, yoga: 2 });
+  });
+
+  test("a short outing is no session: the one before it is read", async () => {
+    strength(5);
+    add(atDay(1), { outing: "run", moving: 9 * 60 });
+    expect(await lastOf()).toMatchObject({ strength: 1, outing: null });
+  });
+
+  test("an outing carries its locomotion", async () => {
+    strength(5);
+    add(atDay(1), { outing: "ride", moving: 900 });
+    expect(await lastOf()).toMatchObject({ outing: "ride" });
+  });
+
+  test("one read of the journal, not two", async () => {
+    strength(5);
+    const prepare = jest.spyOn(t.sqlite, "prepare");
+    expect(await lastOf()).toMatchObject({ strength: 1 });
+    const journalReads = prepare.mock.calls.filter(([sql]) => /group by/i.test(String(sql)));
+    expect(journalReads).toHaveLength(1);
+  });
+});

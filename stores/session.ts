@@ -116,6 +116,7 @@ import {
   diffVillageTier,
   getClaimedStages,
   getVillageBuildings,
+  markNewBuilt,
   type VillageBuilding,
   type VillageGrowth,
   type VillageTierUp,
@@ -644,6 +645,25 @@ async function claimLostRises(before: readonly VillageBuilding[], savedSessionId
     if (missing.length > 0) await claimStage(missing);
   } catch (error) {
     reportError("session.claimLostRises", error);
+  }
+}
+
+/**
+ * The codes this session took from 0 to 1 are kept for the map's arrival (PR3). Only a built-by-this-session
+ * building is a signal: one built and never claimed is not. Reported, never fatal: a missed arrival loses nothing else.
+ */
+async function markFirstBuilds(
+  before: readonly VillageBuilding[],
+  after: readonly VillageBuilding[],
+) {
+  const built = after.filter(
+    (a) => a.level > 0 && before.find((b) => b.code === a.code)?.level === 0,
+  );
+  if (built.length === 0) return;
+  try {
+    await markNewBuilt(built.map((b) => b.code));
+  } catch (error) {
+    reportError("session.markNewBuilt", error);
   }
 }
 
@@ -2796,6 +2816,7 @@ export const useSessionStore = create<SessionState>()(
 
       const afterBuildings = await getVillageBuildings();
       const villageGrowth = diffVillageGrowth(beforeBuildings, afterBuildings);
+      await markFirstBuilds(beforeBuildings, afterBuildings);
       const crestAfter = await readCrest();
       const shown = await readBigFeastsShown();
       const saved: SaveResult = {

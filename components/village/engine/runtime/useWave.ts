@@ -1,6 +1,7 @@
 import { type RefObject, useEffect, useRef, useState } from "react";
 import type { SharedValue } from "react-native-reanimated";
 import { planWave, replanWave, type WavePlan, waveInputFor } from "@/src/engine/behaviour/plan";
+import { favouredTrade } from "@/src/engine/behaviour/trade";
 import { cycleMs, waveStartAt, waveTarget } from "@/src/engine/core/time";
 import type { Scene, SceneInput } from "@/src/engine/scene/types";
 import * as content from "../content";
@@ -157,6 +158,12 @@ export function useHeldInput(a: {
   return { drawn, at, poll, base: now.drawn, next, boundaryRef };
 }
 
+/** The trade the last session's practice favours, as the planner names an entity; none keeps the plain order. */
+const favouredOf = (practice: string | null | undefined) => {
+  const trade = favouredTrade(content, practice ?? null);
+  return trade === null ? null : `trader:${trade}`;
+};
+
 /** The wave planner: plans once per wave boundary `at`, only after `ready`; the plan is chained from the last one's ends. */
 export function useWave(a: {
   input: SceneInput;
@@ -188,8 +195,7 @@ export function useWave(a: {
       waveSinceMount: villageRuntime.waveSinceMount,
       start: villageRuntime.ends,
       party,
-      // shortcut: no crest animal -> practice mapping in the content yet, so no trade is favoured; wire favouredTrade when content gives one.
-      favoured: null,
+      favoured: favouredOf(input.practice),
       last: villageRuntime.plan?.wave,
       opened,
     });

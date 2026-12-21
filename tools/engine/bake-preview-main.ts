@@ -5,18 +5,34 @@ import { basename, join } from "node:path";
 import * as content from "../../content/village/generated/index.node";
 import { maxLevel } from "../../src/engine/scene/square";
 import { lap } from "./bake-cache";
-import { bakePreviews, generatePreviewModule, PREVIEW_DIR } from "./generate-preview";
+import {
+  bakeFeastImages,
+  bakePreviews,
+  FEAST_BUDGET,
+  generateFeastModule,
+  generatePreviewModule,
+  PREVIEW_DIR,
+} from "./generate-preview";
 
 const t = performance.now();
 const dir = join(__dirname, "../..", PREVIEW_DIR);
 mkdirSync(dir, { recursive: true });
-const previews = bakePreviews(maxLevel(content));
+const levels = maxLevel(content);
+const previews = bakePreviews(levels);
+const feasts = bakeFeastImages(Array.from({ length: levels }, (_, i) => i + 1));
+const feastBytes = feasts.reduce((n, v) => n + v.bytes.length, 0);
+if (feastBytes > FEAST_BUDGET)
+  throw new Error(`feast images weigh ${feastBytes} bytes, over ${FEAST_BUDGET}`);
 const kept = new Set<string>();
-for (const v of previews) {
+for (const v of [...previews, ...feasts]) {
   writeFileSync(join(dir, `${v.hash}.webp`), v.bytes);
   kept.add(`${v.hash}.webp`);
 }
-for (const [path, text] of Object.entries(generatePreviewModule(previews))) {
+const modules = {
+  ...generatePreviewModule(previews),
+  ...generateFeastModule(feasts),
+};
+for (const [path, text] of Object.entries(modules)) {
   writeFileSync(join(__dirname, "../..", path), text);
   kept.add(basename(path));
 }

@@ -1,4 +1,5 @@
 import { act, fireEvent, render, waitFor } from "@testing-library/react-native";
+import { Keyboard } from "react-native";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 import { TamaguiProvider } from "tamagui";
 
@@ -139,6 +140,18 @@ describe("exercise editor", () => {
     await act(async () => fireEvent.changeText(editor.getByTestId("exercise-name"), "Archer"));
     expect(await leave()).toBe(false);
     expect(editor.getByText("quests.editor_discard_title")).toBeTruthy();
+  });
+
+  it("leaves on discard without touching the keyboard", async () => {
+    const editor = await mountEditor();
+    const dismiss = jest.spyOn(Keyboard, "dismiss").mockImplementation(() => undefined);
+    await act(async () => fireEvent.changeText(editor.getByTestId("exercise-name"), "Archer"));
+    expect(await leave()).toBe(false);
+    await act(async () => fireEvent.press(editor.getByText("quests.editor_discard")));
+
+    expect(mockNavigation.dispatch).toHaveBeenCalledWith({ type: "GO_BACK" });
+    expect(dismiss).not.toHaveBeenCalled();
+    dismiss.mockRestore();
   });
 
   it("says when the catalogue already has the name, whatever the case, and still saves", async () => {

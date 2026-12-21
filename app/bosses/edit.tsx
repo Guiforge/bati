@@ -1,9 +1,8 @@
 import { Image } from "expo-image";
-import { useLocalSearchParams, useNavigation, usePreventRemove, useRouter } from "expo-router";
+import { useLocalSearchParams, useNavigation, useRouter } from "expo-router";
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import {
-  Keyboard,
   KeyboardAvoidingView,
   Platform,
   ScrollView,
@@ -19,12 +18,12 @@ import { Fold } from "@/components/bosses/Fold";
 import { AppButton, AppIconButton } from "@/components/common/AppButton";
 import { Card } from "@/components/common/Card";
 import { Chip } from "@/components/common/Chip";
-import { ConfirmDialog } from "@/components/common/ConfirmDialog";
-import { Input } from "@/components/common/Input";
+import { numericParam } from "@/components/common/numericParam";
 import { StatusBand } from "@/components/common/StatusBand";
 import { Text } from "@/components/common/Text";
+import { TextField } from "@/components/common/TextField";
 import { useToast } from "@/components/common/Toast";
-import { leavesWithoutAsking } from "@/components/common/useTabLeaveGuard";
+import { useDiscardGuard } from "@/components/common/useDiscardGuard";
 import { ChevronLeft } from "@/components/icons";
 import { getBossAsset } from "@/constants/assetMap";
 import { cleanBossLines, MAX_BOSS_NAME } from "@/db/bossVoice";
@@ -47,15 +46,6 @@ import { formatList, quoted } from "@/src/i18n/list";
 import { localizedTitle } from "@/src/i18n/localized";
 import { reportError } from "@/src/reportError";
 import { useSettingsStore } from "@/stores/settings";
-
-type DialogState = {
-  title: string;
-  body: string;
-  confirmLabel: string;
-  cancelLabel?: string;
-  destructive?: boolean;
-  onConfirm?: () => void;
-};
 
 /** One muscle or none, for the weakness and the resistance. */
 function MusclePick({
@@ -108,7 +98,6 @@ function MusclePick({
  */
 // ponytail: one long form, as the adventure editor is. Ceiling: it grows a section per new field; split the
 // load and the two dialogs out when a third screen needs them.
-// biome-ignore lint/complexity/noExcessiveCognitiveComplexity: see the ponytail note above
 export default function BossEditor() {
   const router = useRouter();
   const insets = useSafeAreaInsets();
@@ -117,8 +106,7 @@ export default function BossEditor() {
   const { success } = useHaptics();
   const { showSuccess } = useToast();
   const params = useLocalSearchParams<{ id?: string | string[] }>();
-  const raw = Array.isArray(params.id) ? params.id[0] : params.id;
-  const bossId = raw != null && Number.isFinite(Number(raw)) ? Number(raw) : null;
+  const bossId = numericParam(params.id);
 
   const [monsters, setMonsters] = useState<readonly Monster[]>([]);
   const [offered, setOffered] = useState<ReadonlySet<string>>(new Set());
@@ -126,31 +114,16 @@ export default function BossEditor() {
   const [baseline, setBaseline] = useState("");
   const [busy, setBusy] = useState(false);
   const [nameMissing, setNameMissing] = useState(false);
-  const [dialog, setDialog] = useState<DialogState | null>(null);
   const typing = useKeyboardShown();
-  const skipGuardRef = useRef(false);
   const scrollRef = useRef<ScrollViewInstance>(null);
   const nameRef = useRef<TextInputInstance>(null);
   const nameCardY = useRef(0);
 
   const isDirty = draft !== null && JSON.stringify(draft) !== baseline;
   const navigation = useNavigation();
-  usePreventRemove(isDirty, ({ repeat }) => {
-    if (leavesWithoutAsking(navigation, isDirty, skipGuardRef)) {
-      repeat();
-      return;
-    }
-    setDialog({
-      title: t("quests.editor_discard_title"),
-      body: t("quests.editor_discard_body"),
-      confirmLabel: t("quests.editor_discard"),
-      cancelLabel: t("common.cancel"),
-      destructive: true,
-      onConfirm: () => {
-        Keyboard.dismiss();
-        repeat();
-      },
-    });
+  const { ask, dialog, skipGuardRef } = useDiscardGuard(isDirty, {
+    focused: navigation,
+    dismissKeyboard: true,
   });
 
   useEffect(() => {
@@ -181,7 +154,7 @@ export default function BossEditor() {
       .catch((error: unknown) => {
         if (cancelled) return;
         reportError("boss.editorLoad", error);
-        setDialog({
+        ask({
           title: t("common.error"),
           body: t("errors.generic"),
           confirmLabel: t("common.close"),
@@ -190,7 +163,7 @@ export default function BossEditor() {
     return () => {
       cancelled = true;
     };
-  }, [bossId, t]);
+  }, [bossId, t, ask]);
 
   const monster = monsters.find((m) => m.key === draft?.monster);
   const patch = (next: Partial<HeroBossDraft>) => setDraft((d) => (d ? { ...d, ...next } : d));
@@ -217,7 +190,7 @@ export default function BossEditor() {
       .catch((error: unknown) => {
         skipGuardRef.current = false;
         reportError("boss.editorSave", error);
-        setDialog({
+        ask({
           title: t("common.error"),
           body: t("boss_editor.save_failed"),
           confirmLabel: t("common.close"),
@@ -227,7 +200,7 @@ export default function BossEditor() {
   };
 
   const inUse = (using: readonly Parameters<typeof localizedTitle>[0][]) =>
-    setDialog({
+    ask({
       title: t("boss_editor.in_use_title"),
       body: t("boss_editor.in_use_body", {
         count: using.length,
@@ -248,7 +221,7 @@ export default function BossEditor() {
       .then((using) => (using.length > 0 ? inUse(using) : askDelete(bossId)))
       .catch((error: unknown) => {
         reportError("boss.deleteCheck", error);
-        setDialog({
+        ask({
           title: t("common.error"),
           body: t("errors.generic"),
           confirmLabel: t("common.close"),
@@ -257,7 +230,7 @@ export default function BossEditor() {
   };
 
   const askDelete = (bossId: number) => {
-    setDialog({
+    ask({
       title: t("boss_editor.delete_title", { name: draft?.name.trim() ?? "" }),
       body: t("boss_editor.delete_body"),
       confirmLabel: t("boss_editor.delete_confirm"),
@@ -276,7 +249,7 @@ export default function BossEditor() {
               return;
             }
             reportError("boss.delete", error);
-            setDialog({
+            ask({
               title: t("common.error"),
               body: t("errors.generic"),
               confirmLabel: t("common.close"),
@@ -326,36 +299,21 @@ export default function BossEditor() {
                     nameCardY.current = e.nativeEvent.layout.y;
                   }}
                 >
-                  <YStack gap="2">
-                    <Text fontWeight="700" fontSize={14} color="textSecondary">
-                      {t("adventures.editor_boss_name")}
-                    </Text>
-                    <Input
-                      ref={nameRef}
-                      testID="boss-name"
-                      height="auto"
-                      minH={44}
-                      bg="background"
-                      borderColor={`${nameMissing ? "error" : "borderStrong"}`}
-                      color="text"
-                      value={draft.name}
-                      onChangeText={(name) => {
-                        patch({ name });
-                        setNameMissing(false);
-                      }}
-                      maxLength={MAX_BOSS_NAME}
-                    />
-                    {nameMissing ? (
-                      <Text
-                        testID="boss-name-error"
-                        accessibilityLiveRegion="polite"
-                        fontSize={13}
-                        color="error"
-                      >
-                        {t("boss_editor.name_missing")}
-                      </Text>
-                    ) : null}
-                  </YStack>
+                  <TextField
+                    label={t("adventures.editor_boss_name")}
+                    error={nameMissing ? t("boss_editor.name_missing") : null}
+                    errorTestID="boss-name-error"
+                    ref={nameRef}
+                    testID="boss-name"
+                    height="auto"
+                    minH={44}
+                    value={draft.name}
+                    onChangeText={(name) => {
+                      patch({ name });
+                      setNameMissing(false);
+                    }}
+                    maxLength={MAX_BOSS_NAME}
+                  />
                 </Card>
 
                 <YStack gap="2" testID="boss-monsters">
@@ -475,20 +433,7 @@ export default function BossEditor() {
           </AppButton>
         </YStack>
       </KeyboardAvoidingView>
-      <ConfirmDialog
-        open={dialog !== null}
-        title={dialog?.title ?? ""}
-        body={dialog?.body ?? ""}
-        confirmLabel={dialog?.confirmLabel ?? ""}
-        cancelLabel={dialog?.cancelLabel}
-        destructive={dialog?.destructive}
-        onCancel={() => setDialog(null)}
-        onConfirm={() => {
-          const confirm = dialog?.onConfirm;
-          setDialog(null);
-          confirm?.();
-        }}
-      />
+      {dialog}
     </YStack>
   );
 }

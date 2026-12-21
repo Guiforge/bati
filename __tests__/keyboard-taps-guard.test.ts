@@ -32,7 +32,7 @@ const SEARCHED = ["app", "components"];
 /** Anything that scrolls and can therefore steal the tap. LegendList is a ScrollView underneath. */
 const SCROLLER = /<(RN)?ScrollView|<TamaguiScrollView|<LegendList|<FlatList/;
 /** Anything that raises the keyboard. */
-const TEXT_FIELD = /<TextInput|<Input\b/;
+const TEXT_FIELD = /<TextInput|<Input\b|<TextField\b/;
 
 /**
  * Files that hold both but are not one tree. Each line is a claim someone has to defend.

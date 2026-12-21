@@ -147,6 +147,19 @@ describe("quests/[id] colour roles", () => {
     const tag = within(view.getByTestId("quest-level-tag")).getByText("Hard");
     expect(StyleSheet.flatten(tag.props.style).color).toBe(rawColors.error);
   });
+
+  test.each([
+    ["easy", "Easy"],
+    ["medium", "Medium"],
+  ])("the difficulty tag and the chip name the level (%s)", async (level, label) => {
+    mockParams = { id: "5", level };
+    try {
+      const view = await renderQuestDetails();
+      expect(within(view.getByTestId("quest-level-tag")).getByText(label)).toBeTruthy();
+    } finally {
+      mockParams = { id: "5", level: "hard" };
+    }
+  });
 });
 
 describe("quests/[id] opened as a session of an adventure", () => {

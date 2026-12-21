@@ -16759,7 +16759,7 @@
   },
   "assets/images/village/iso/sol/terrain_21.t3.webp": {
     "derived_from": "~/.cache/bati-art-loop/iso/g8l-11/band1-*.png (whole a5c1, top a6c0, bottom a6c1; sidecars beside them), inputs from docs/architecture/engine/g8-look/tracks/g8l-11/land.py",
-    "how": "G8L-11, the land around the village for levels 1-3: one tile of the band's painting, docs/architecture/engine/g8-look/tracks/g8l-11/land.py (plan, capture in context, inputs) and finish.py (picks in PICK, crops toned to the whole painting at 80 dp and feathered, graded quieter away from the village), WebP q86; G8L-47 (docs/architecture/engine/g8-look/tracks/g8l-47/world47.py): the land around the island at level 1 repainted in context by OpenAI gpt-image-2.6-sunburst (candidate 1, quality high, complexity low, prompt PROMPT there), registered back, fitted to the tile's colours, quieter, blended outside the island under a mask feathered 48 dp at the box and 16 dp off the island, WebP q86; G8L-50 (docs/architecture/engine/g8-look/tracks/g8l-50/world50.py): the ring any island of levels 1 to 3 can leave visible repainted in context by OpenAI gpt-image-2.6-sunburst (candidate 0, quality high, complexity low, prompt in world50.py), registered back, fitted to the tiles' colours, blended inside the ring feathered 16 dp, WebP q86; G8L-62 (docs/architecture/engine/g8-look/tracks/g8l-62/world62.py): level 3: the era's heath with a third fallow plot, one crop edit (prompt plot3 there) pasted under its mask feathered 10 dp, WebP q86; G8L-80 (docs/architecture/engine/g8-look/tracks/g8l-80/world80.py): G8L-62's fenced plots worked (crops, stakes, a scarecrow), one crop edit on level 3's land (prompt plots there) laid where it differs, feathered 3 dp G8L-92 (docs/architecture/engine/g8-look/tracks/g8l-92/world92.py, no model call): the south forest counter-graded against the bake's day haze and its push-back, faded in over the forest's corner, WebP q90.",
+    "how": "G8L-11, the land around the village for levels 1-3: one tile of the band's painting, docs/architecture/engine/g8-look/tracks/g8l-11/land.py (plan, capture in context, inputs) and finish.py (picks in PICK, crops toned to the whole painting at 80 dp and feathered, graded quieter away from the village), WebP q86; G8L-47 (docs/architecture/engine/g8-look/tracks/g8l-47/world47.py): the land around the island at level 1 repainted in context by OpenAI gpt-image-2.6-sunburst (candidate 1, quality high, complexity low, prompt PROMPT there), registered back, fitted to the tile's colours, quieter, blended outside the island under a mask feathered 48 dp at the box and 16 dp off the island, WebP q86; G8L-50 (docs/architecture/engine/g8-look/tracks/g8l-50/world50.py): the ring any island of levels 1 to 3 can leave visible repainted in context by OpenAI gpt-image-2.6-sunburst (candidate 0, quality high, complexity low, prompt in world50.py), registered back, fitted to the tiles' colours, blended inside the ring feathered 16 dp, WebP q86; G8L-62 (docs/architecture/engine/g8-look/tracks/g8l-62/world62.py): level 3: the era's heath with a third fallow plot, one crop edit (prompt plot3 there) pasted under its mask feathered 10 dp, WebP q86; G8L-80 (docs/architecture/engine/g8-look/tracks/g8l-80/world80.py): G8L-62's fenced plots worked (crops, stakes, a scarecrow), one crop edit on level 3's land (prompt plots there) laid where it differs, feathered 3 dp G8L-92 (docs/architecture/engine/g8-look/tracks/g8l-92/world92.py, no model call): the south forest counter-graded against the bake's day haze and its push-back, faded in over the forest's corner, WebP q90. PR4 (Dec 2026): the two roads that leave the island at levels 1 to 3 (east along gy 10.5, south along gx 12.5) go on over it as trodden tracks fading out a few cells past the level 3 island: the tile's own grass moved toward beaten earth under a soft wandering band, its texture kept, no paint call (docs/architecture/engine/g8-look/tracks/pr4-paint/tracks.py).",
     "model": "FLUX Klein (flux-3-image-klein, Black Forest Labs API) + OpenAI gpt-image-2.6-sunburst (G8L-47) + OpenAI gpt-image-2.6-sunburst (G8L-50) + OpenAI gpt-image-2.6-sunburst (G8L-62) + OpenAI gpt-image-2.6-sunburst (G8L-80)",
     "provider": "Black Forest Labs (direct API)",
     "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
@@ -16913,7 +16913,7 @@
   },
   "assets/images/village/iso/sol/terrain_21.webp": {
     "derived_from": "~/.cache/bati-art-loop/iso/g8l-11/band1-*.png (whole a5c1, top a6c0, bottom a6c1; sidecars beside them), inputs from docs/architecture/engine/g8-look/tracks/g8l-11/land.py",
-    "how": "G8L-11, the land around the village for levels 1-3: one tile of the band's painting, docs/architecture/engine/g8-look/tracks/g8l-11/land.py (plan, capture in context, inputs) and finish.py (picks in PICK, crops toned to the whole painting at 80 dp and feathered, graded quieter away from the village), WebP q86; G8L-47 (docs/architecture/engine/g8-look/tracks/g8l-47/world47.py): the land around the island at level 1 repainted in context by OpenAI gpt-image-2.6-sunburst (candidate 1, quality high, complexity low, prompt PROMPT there), registered back, fitted to the tile's colours, quieter, blended outside the island under a mask feathered 48 dp at the box and 16 dp off the island, WebP q86; G8L-50 (docs/architecture/engine/g8-look/tracks/g8l-50/world50.py): the ring any island of levels 1 to 3 can leave visible repainted in context by OpenAI gpt-image-2.6-sunburst (candidate 0, quality high, complexity low, prompt in world50.py), registered back, fitted to the tiles' colours, blended inside the ring feathered 16 dp, WebP q86; G8L-62 (docs/architecture/engine/g8-look/tracks/g8l-62/world62.py): rows 1 and 2 repainted at about 1.7 px per dp in two overlapping halves (OpenAI gpt-image-2.6-sunburst, prompt HEATH there) from G8L-50's tiles as the layout: a varied heath with mixed woods and two fallow plots behind wattle fences, registered, mean colour fitted, cross-faded, faded into rows 0 and 3 over 60 dp; two more plots in the opening frame, one crop edit each (prompt plot there) pasted under its mask feathered 10 dp, WebP q86 G8L-92 (docs/architecture/engine/g8-look/tracks/g8l-92/world92.py, no model call): the south forest counter-graded against the bake's day haze and its push-back, faded in over the forest's corner, WebP q90.",
+    "how": "G8L-11, the land around the village for levels 1-3: one tile of the band's painting, docs/architecture/engine/g8-look/tracks/g8l-11/land.py (plan, capture in context, inputs) and finish.py (picks in PICK, crops toned to the whole painting at 80 dp and feathered, graded quieter away from the village), WebP q86; G8L-47 (docs/architecture/engine/g8-look/tracks/g8l-47/world47.py): the land around the island at level 1 repainted in context by OpenAI gpt-image-2.6-sunburst (candidate 1, quality high, complexity low, prompt PROMPT there), registered back, fitted to the tile's colours, quieter, blended outside the island under a mask feathered 48 dp at the box and 16 dp off the island, WebP q86; G8L-50 (docs/architecture/engine/g8-look/tracks/g8l-50/world50.py): the ring any island of levels 1 to 3 can leave visible repainted in context by OpenAI gpt-image-2.6-sunburst (candidate 0, quality high, complexity low, prompt in world50.py), registered back, fitted to the tiles' colours, blended inside the ring feathered 16 dp, WebP q86; G8L-62 (docs/architecture/engine/g8-look/tracks/g8l-62/world62.py): rows 1 and 2 repainted at about 1.7 px per dp in two overlapping halves (OpenAI gpt-image-2.6-sunburst, prompt HEATH there) from G8L-50's tiles as the layout: a varied heath with mixed woods and two fallow plots behind wattle fences, registered, mean colour fitted, cross-faded, faded into rows 0 and 3 over 60 dp; two more plots in the opening frame, one crop edit each (prompt plot there) pasted under its mask feathered 10 dp, WebP q86 G8L-92 (docs/architecture/engine/g8-look/tracks/g8l-92/world92.py, no model call): the south forest counter-graded against the bake's day haze and its push-back, faded in over the forest's corner, WebP q90. PR4 (Dec 2026): the two roads that leave the island at levels 1 to 3 (east along gy 10.5, south along gx 12.5) go on over it as trodden tracks fading out a few cells past the level 3 island: the tile's own grass moved toward beaten earth under a soft wandering band, its texture kept, no paint call (docs/architecture/engine/g8-look/tracks/pr4-paint/tracks.py).",
     "model": "FLUX Klein (flux-3-image-klein, Black Forest Labs API) + OpenAI gpt-image-2.6-sunburst (G8L-47) + OpenAI gpt-image-2.6-sunburst (G8L-50) + OpenAI gpt-image-2.6-sunburst (G8L-62)",
     "provider": "Black Forest Labs (direct API)",
     "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
@@ -17039,7 +17039,7 @@
   },
   "assets/images/village/iso/sol/terrain_22.webp": {
     "derived_from": "~/.cache/bati-art-loop/iso/g8l-11/band1-*.png (whole a5c1, top a6c0, bottom a6c1; sidecars beside them), inputs from docs/architecture/engine/g8-look/tracks/g8l-11/land.py",
-    "how": "G8L-11, the land around the village for levels 1-3: one tile of the band's painting, docs/architecture/engine/g8-look/tracks/g8l-11/land.py (plan, capture in context, inputs) and finish.py (picks in PICK, crops toned to the whole painting at 80 dp and feathered, graded quieter away from the village), WebP q86; G8L-47 (docs/architecture/engine/g8-look/tracks/g8l-47/world47.py): the land around the island at level 1 repainted in context by OpenAI gpt-image-2.6-sunburst (candidate 1, quality high, complexity low, prompt PROMPT there), registered back, fitted to the tile's colours, quieter, blended outside the island under a mask feathered 48 dp at the box and 16 dp off the island, WebP q86; G8L-50 (docs/architecture/engine/g8-look/tracks/g8l-50/world50.py): the ring any island of levels 1 to 3 can leave visible repainted in context by OpenAI gpt-image-2.6-sunburst (candidate 0, quality high, complexity low, prompt in world50.py), registered back, fitted to the tiles' colours, blended inside the ring feathered 16 dp, WebP q86; G8L-62 (docs/architecture/engine/g8-look/tracks/g8l-62/world62.py): rows 1 and 2 repainted at about 1.7 px per dp in two overlapping halves (OpenAI gpt-image-2.6-sunburst, prompt HEATH there) from G8L-50's tiles as the layout: a varied heath with mixed woods and two fallow plots behind wattle fences, registered, mean colour fitted, cross-faded, faded into rows 0 and 3 over 60 dp; two more plots in the opening frame, one crop edit each (prompt plot there) pasted under its mask feathered 10 dp, WebP q86",
+    "how": "G8L-11, the land around the village for levels 1-3: one tile of the band's painting, docs/architecture/engine/g8-look/tracks/g8l-11/land.py (plan, capture in context, inputs) and finish.py (picks in PICK, crops toned to the whole painting at 80 dp and feathered, graded quieter away from the village), WebP q86; G8L-47 (docs/architecture/engine/g8-look/tracks/g8l-47/world47.py): the land around the island at level 1 repainted in context by OpenAI gpt-image-2.6-sunburst (candidate 1, quality high, complexity low, prompt PROMPT there), registered back, fitted to the tile's colours, quieter, blended outside the island under a mask feathered 48 dp at the box and 16 dp off the island, WebP q86; G8L-50 (docs/architecture/engine/g8-look/tracks/g8l-50/world50.py): the ring any island of levels 1 to 3 can leave visible repainted in context by OpenAI gpt-image-2.6-sunburst (candidate 0, quality high, complexity low, prompt in world50.py), registered back, fitted to the tiles' colours, blended inside the ring feathered 16 dp, WebP q86; G8L-62 (docs/architecture/engine/g8-look/tracks/g8l-62/world62.py): rows 1 and 2 repainted at about 1.7 px per dp in two overlapping halves (OpenAI gpt-image-2.6-sunburst, prompt HEATH there) from G8L-50's tiles as the layout: a varied heath with mixed woods and two fallow plots behind wattle fences, registered, mean colour fitted, cross-faded, faded into rows 0 and 3 over 60 dp; two more plots in the opening frame, one crop edit each (prompt plot there) pasted under its mask feathered 10 dp, WebP q86 PR4 (Dec 2026): the two roads that leave the island at levels 1 to 3 (east along gy 10.5, south along gx 12.5) go on over it as trodden tracks fading out a few cells past the level 3 island: the tile's own grass moved toward beaten earth under a soft wandering band, its texture kept, no paint call (docs/architecture/engine/g8-look/tracks/pr4-paint/tracks.py).",
     "model": "FLUX Klein (flux-3-image-klein, Black Forest Labs API) + OpenAI gpt-image-2.6-sunburst (G8L-47) + OpenAI gpt-image-2.6-sunburst (G8L-50) + OpenAI gpt-image-2.6-sunburst (G8L-62)",
     "provider": "Black Forest Labs (direct API)",
     "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
@@ -18449,13 +18449,13 @@
   "content/village/buildings/archery_range/legendary.jour.webp": {
     "model": "flux-3-image (Black Forest Labs (direct API))",
     "derived_from": "docs/designs/village-buildings/archery_range/final/legendary_t1_v1.png",
-    "how": "the final painting of the stage placed on the family canvas, re-encoded WebP q90. The edge of the ground was cleaned by mask (grey footprint plate, straight diamond edge, key magenta fringe; scripts/bld/sans_losange.py), without FLUX.",
+    "how": "the final painting of the stage placed on the family canvas, re-encoded WebP q90. The edge of the ground was cleaned by mask (grey footprint plate, straight diamond edge, key magenta fringe; scripts/bld/sans_losange.py), without FLUX. PR4 (Dec 2026): the broken gable got a roof by collage, no paint call: the grand stage's shingle slope, affine-warped onto it (docs/architecture/engine/g8-look/tracks/pr4-paint/roofs.py); its night from the grand night the same way.",
     "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
   },
   "content/village/buildings/archery_range/legendary.nuit.webp": {
     "model": "flux-3-image (Black Forest Labs (direct API))",
     "derived_from": "docs/designs/village-buildings/archery_range/final/legendary_t1_v1.png",
-    "how": "its night, rebuilt offline from the shipped day sprite by scripts/bld/relight.py: famille_jour.nuit, the day painting's own lights (fires, lit panes, lanterns) kept by an emissive key with a small warm halo, and a warm rim from the ground pool at the stage anchor; alpha identical, no FLUX. The edge of the ground was cleaned by mask (grey footprint plate, straight diamond edge, key magenta fringe; scripts/bld/sans_losange.py), without FLUX.",
+    "how": "its night, rebuilt offline from the shipped day sprite by scripts/bld/relight.py: famille_jour.nuit, the day painting's own lights (fires, lit panes, lanterns) kept by an emissive key with a small warm halo, and a warm rim from the ground pool at the stage anchor; alpha identical, no FLUX. The edge of the ground was cleaned by mask (grey footprint plate, straight diamond edge, key magenta fringe; scripts/bld/sans_losange.py), without FLUX. PR4 (Dec 2026): the broken gable got a roof by collage, no paint call: the grand stage's shingle slope, affine-warped onto it (docs/architecture/engine/g8-look/tracks/pr4-paint/roofs.py); its night from the grand night the same way.",
     "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
   },
   "content/village/buildings/archery_range/mythic.jour.webp": {
@@ -18570,13 +18570,13 @@
   "content/village/buildings/armory/legendary.jour.webp": {
     "model": "flux-3-image (Black Forest Labs (direct API))",
     "derived_from": "docs/designs/village-buildings/armory/final/legendary_t2_v2.png",
-    "how": "the final painting of the stage placed on the family canvas, re-encoded WebP q90. The edge of the ground was cleaned by mask (grey footprint plate, straight diamond edge, key magenta fringe; scripts/bld/sans_losange.py), without FLUX.",
+    "how": "the final painting of the stage placed on the family canvas, re-encoded WebP q90. The edge of the ground was cleaned by mask (grey footprint plate, straight diamond edge, key magenta fringe; scripts/bld/sans_losange.py), without FLUX. PR4 (Dec 2026): the open walls got a roof by collage, no paint call: the mythic stage's two plank roofs and the tower wall between them, moved down one storey (115 px) and pasted over (docs/architecture/engine/g8-look/tracks/pr4-paint/roofs.py); its night from the mythic night the same way.",
     "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
   },
   "content/village/buildings/armory/legendary.nuit.webp": {
     "model": "flux-3-image (Black Forest Labs (direct API))",
     "derived_from": "docs/designs/village-buildings/armory/final/legendary_t2_v2.png",
-    "how": "its night, rebuilt offline from the shipped day sprite by scripts/bld/relight.py: famille_jour.nuit, the day painting's own lights (fires, lit panes, lanterns) kept by an emissive key with a small warm halo, and a warm rim from the ground pool at the stage anchor; alpha identical, no FLUX. The edge of the ground was cleaned by mask (grey footprint plate, straight diamond edge, key magenta fringe; scripts/bld/sans_losange.py), without FLUX. Its lit windows and doorways are a flux-3-image-klein night repaint pasted only under soft discs around the hand.json pane_/doorway_ points of the stage (G8L-05b, docs/architecture/engine/g8-look/tracks/g8l-05b), candidate 2 of attempt 1, prompt in paint.py; alpha identical. G8L-16: its lit openings lifted toward the warm light and bloomed on the wall around (relight.fenetres), and pale floors darkened and warmed where listed (relight.creme), by docs/architecture/engine/g8-look/tracks/g8l-16/windows.py; alpha identical, no FLUX.",
+    "how": "its night, rebuilt offline from the shipped day sprite by scripts/bld/relight.py: famille_jour.nuit, the day painting's own lights (fires, lit panes, lanterns) kept by an emissive key with a small warm halo, and a warm rim from the ground pool at the stage anchor; alpha identical, no FLUX. The edge of the ground was cleaned by mask (grey footprint plate, straight diamond edge, key magenta fringe; scripts/bld/sans_losange.py), without FLUX. Its lit windows and doorways are a flux-3-image-klein night repaint pasted only under soft discs around the hand.json pane_/doorway_ points of the stage (G8L-05b, docs/architecture/engine/g8-look/tracks/g8l-05b), candidate 2 of attempt 1, prompt in paint.py; alpha identical. G8L-16: its lit openings lifted toward the warm light and bloomed on the wall around (relight.fenetres), and pale floors darkened and warmed where listed (relight.creme), by docs/architecture/engine/g8-look/tracks/g8l-16/windows.py; alpha identical, no FLUX. PR4 (Dec 2026): the open walls got a roof by collage, no paint call: the mythic stage's two plank roofs and the tower wall between them, moved down one storey (115 px) and pasted over (docs/architecture/engine/g8-look/tracks/pr4-paint/roofs.py); its night from the mythic night the same way.",
     "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
   },
   "content/village/buildings/armory/mythic.jour.webp": {
@@ -21468,16 +21468,16 @@
     "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
   },
   "content/village/buildings/windmill/elements/sails_mythic.jour.webp": {
-    "model": "flux-3-image (Black Forest Labs (direct API))",
-    "derived_from": "docs/designs/village-buildings/windmill/final/elements/teaser_sails_mythic.raw.png",
-    "how": "the sail sheet keyed from magenta, scaled to its placed width, WebP q90",
-    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
+    "model": "gpt-image-2.6-sunburst (OpenAI Images API), the mythic body's painting",
+    "derived_from": "content/village/buildings/windmill/mythic.jour.webp (as shipped before PR4, git 840732a1e)",
+    "how": "PR4 (Dec 2026): the sails painted into the mythic body as a turning sprite: its upper right arm straightened, set four times at right angles about the painted gold hub, turned back to the painted pose, square 770 px centred on the pivot (docs/architecture/engine/g8-look/tracks/pr4-paint/mythic_sails.py), no paint call.",
+    "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0"
   },
   "content/village/buildings/windmill/elements/sails_mythic.nuit.webp": {
-    "model": "flux-3-image (Black Forest Labs (direct API))",
-    "derived_from": "docs/designs/village-buildings/windmill/final/elements/teaser_sails_mythic.raw.png",
-    "how": "its day sails times the mill's own night-to-day ratio per channel (0.34, 0.37, 0.57), by docs/architecture/engine/g8-look/tracks/g8l-19c/sails.py (2026-11-25), no FLUX",
-    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
+    "model": "gpt-image-2.6-sunburst (OpenAI Images API), the mythic body's painting",
+    "derived_from": "content/village/buildings/windmill/mythic.jour.webp (as shipped before PR4, git 840732a1e)",
+    "how": "PR4 (Dec 2026): the sails painted into the mythic body as a turning sprite: its upper right arm straightened, set four times at right angles about the painted gold hub, turned back to the painted pose, square 770 px centred on the pivot (docs/architecture/engine/g8-look/tracks/pr4-paint/mythic_sails.py), no paint call. Its night: the day sprite times the painted sails' own night-to-day ratio per channel (median over the arm it is cut from).",
+    "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0"
   },
   "content/village/buildings/windmill/elements/sails_rough.jour.webp": {
     "model": "flux-3-image (Black Forest Labs (direct API))",
@@ -21577,15 +21577,15 @@
   },
   "content/village/buildings/windmill/mythic.jour.webp": {
     "derived_from": "~/.cache/bati-art-loop/iso/g8l-67/windmill_c0.png (image 1: the shipped mythic on magenta, image 2 the shipped legendary)",
-    "how": "G8L-67: repainted lower and wider so the observatory and the champion arena keep the height in the north-west quarter, richer instead of taller (docs/architecture/engine/g8-look/tracks/g8l-67/nw.py, prompt in COMMON + BRIEF + TAIL), keyed, scaled to at most MAX_W and MAX_H, its front corner on the stage anchor, WebP q90. G8L-85: gilding (sail spars, finials, ornaments) pulled toward aged brass (docs/architecture/engine/g8-look/tracks/g8l-85/degild85.py, a local grade, no model call).",
-    "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0",
-    "model": "gpt-image-2.6-sunburst (OpenAI Images API)"
+    "how": "G8L-67: repainted lower and wider so the observatory and the champion arena keep the height in the north-west quarter, richer instead of taller (docs/architecture/engine/g8-look/tracks/g8l-67/nw.py, prompt in COMMON + BRIEF + TAIL), keyed, scaled to at most MAX_W and MAX_H, its front corner on the stage anchor, WebP q90. G8L-85: gilding (sail spars, finials, ornaments) pulled toward aged brass (docs/architecture/engine/g8-look/tracks/g8l-85/degild85.py, a local grade, no model call). PR4 (Dec 2026): its painted sails taken out so they turn as a sprite (ranks 9 and 10): one FLUX 3 Image Klein edit of this day on magenta (flux-3-image-klein, seed 1001, candidate 1 of 3, signed original 1da829b38780ed55.png, prompt in docs/architecture/engine/g8-look/tracks/pr4-paint/mill_body.py), laid only where the sails were, keyed and feathered, the rest of the painting kept to the pixel (mill_merge.py).",
+    "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0; BFL Developer Terms §3.b (EU §4.b) for the PR4 Klein edit",
+    "model": "gpt-image-2.6-sunburst (OpenAI Images API) + flux-3-image-klein (Black Forest Labs (direct API), PR4)"
   },
   "content/village/buildings/windmill/mythic.nuit.webp": {
     "derived_from": "~/.cache/bati-art-loop/iso/g8l-67/windmill_c0.png (image 1: the shipped mythic on magenta, image 2 the shipped legendary)",
-    "how": "its night, rebuilt offline from the shipped day sprite by scripts/bld/relight.py: famille_jour.nuit, the day painting's own lights (fires, lit panes, lanterns) kept by an emissive key with a small warm halo, and a warm rim from the ground pool at the stage anchor; alpha identical, no FLUX. G8L-67: rebuilt from the new day. G8L-85: relit by relight.py from the re-graded day where the day changed and was not lit, the shipped night elsewhere.",
-    "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0",
-    "model": "gpt-image-2.6-sunburst (OpenAI Images API)"
+    "how": "its night, rebuilt offline from the shipped day sprite by scripts/bld/relight.py: famille_jour.nuit, the day painting's own lights (fires, lit panes, lanterns) kept by an emissive key with a small warm halo, and a warm rim from the ground pool at the stage anchor; alpha identical, no FLUX. G8L-67: rebuilt from the new day. G8L-85: relit by relight.py from the re-graded day where the day changed and was not lit, the shipped night elsewhere. PR4 (Dec 2026): its painted sails taken out so they turn as a sprite (ranks 9 and 10): one FLUX 3 Image Klein edit of this day on magenta (flux-3-image-klein, seed 1001, candidate 1 of 3, signed original 1da829b38780ed55.png, prompt in docs/architecture/engine/g8-look/tracks/pr4-paint/mill_body.py), laid only where the sails were, keyed and feathered, the rest of the painting kept to the pixel (mill_merge.py). Its night there: the new day times the mill's night-to-day ratio per channel.",
+    "licence": "OpenAI terms: the API customer owns the output. Shipped with the rest of assets/ under CC BY-SA 4.0; BFL Developer Terms §3.b (EU §4.b) for the PR4 Klein edit",
+    "model": "gpt-image-2.6-sunburst (OpenAI Images API) + flux-3-image-klein (Black Forest Labs (direct API), PR4)"
   },
   "content/village/buildings/windmill/rough.jour.webp": {
     "model": "flux-3-image (Black Forest Labs (direct API))",
@@ -23511,6 +23511,11 @@
     "model": "generate-skirts",
     "derived_from": ["content/village/map/dressing.json", "content/village/buildings/castle_wall"]
   },
+  "content/village/generated/skirts/2476c7e69277a60d.webp": {
+    "provider": "engine",
+    "model": "generate-skirts",
+    "derived_from": ["content/village/map/dressing.json", "content/village/buildings/armory"]
+  },
   "content/village/generated/skirts/250099f595f5ce3b.webp": {
     "provider": "engine",
     "model": "generate-skirts",
@@ -23620,11 +23625,6 @@
       "content/village/buildings/champion_arena"
     ]
   },
-  "content/village/generated/skirts/329f6442d5a90608.webp": {
-    "provider": "engine",
-    "model": "generate-skirts",
-    "derived_from": ["content/village/map/dressing.json", "content/village/buildings/armory"]
-  },
   "content/village/generated/skirts/33cb0df43a48675f.webp": {
     "provider": "engine",
     "model": "generate-skirts",
@@ -23676,11 +23676,6 @@
     "model": "generate-skirts",
     "derived_from": ["content/village/map/dressing.json", "content/village/buildings/watchtower"]
   },
-  "content/village/generated/skirts/39ac8e0633b06a26.webp": {
-    "provider": "engine",
-    "model": "generate-skirts",
-    "derived_from": ["content/village/map/dressing.json", "content/village/buildings/archery_range"]
-  },
   "content/village/generated/skirts/3a1a70522496ff50.webp": {
     "provider": "engine",
     "model": "generate-skirts",
@@ -23720,6 +23715,11 @@
     "provider": "engine",
     "model": "generate-skirts",
     "derived_from": ["content/village/map/dressing.json", "content/village/buildings/quarry"]
+  },
+  "content/village/generated/skirts/42285de23e7ac5d0.webp": {
+    "provider": "engine",
+    "model": "generate-skirts",
+    "derived_from": ["content/village/map/dressing.json", "content/village/buildings/archery_range"]
   },
   "content/village/generated/skirts/43257ed1bcb46b63.webp": {
     "provider": "engine",
@@ -23789,6 +23789,11 @@
     "model": "generate-skirts",
     "derived_from": ["content/village/map/dressing.json", "content/village/buildings/wizard_tower"]
   },
+  "content/village/generated/skirts/50d98c2223f658c8.webp": {
+    "provider": "engine",
+    "model": "generate-skirts",
+    "derived_from": ["content/village/map/dressing.json", "content/village/buildings/windmill"]
+  },
   "content/village/generated/skirts/528772b770cb88e5.webp": {
     "provider": "engine",
     "model": "generate-skirts",
@@ -23804,7 +23809,7 @@
     "model": "generate-skirts",
     "derived_from": ["content/village/map/dressing.json", "content/village/buildings/quarry"]
   },
-  "content/village/generated/skirts/59295764249ef67e.webp": {
+  "content/village/generated/skirts/5b4eafcb132b338e.webp": {
     "provider": "engine",
     "model": "generate-skirts",
     "derived_from": ["content/village/map/dressing.json", "content/village/buildings/windmill"]
@@ -23823,6 +23828,11 @@
     "provider": "engine",
     "model": "generate-skirts",
     "derived_from": ["content/village/map/dressing.json", "content/village/buildings/forge"]
+  },
+  "content/village/generated/skirts/6087796586433349.webp": {
+    "provider": "engine",
+    "model": "generate-skirts",
+    "derived_from": ["content/village/map/dressing.json", "content/village/buildings/archery_range"]
   },
   "content/village/generated/skirts/6112034c52858021.webp": {
     "provider": "engine",
@@ -24137,11 +24147,6 @@
     "model": "generate-skirts",
     "derived_from": ["content/village/map/dressing.json", "content/village/buildings/windmill"]
   },
-  "content/village/generated/skirts/aa5a825a2da7af3e.webp": {
-    "provider": "engine",
-    "model": "generate-skirts",
-    "derived_from": ["content/village/map/dressing.json", "content/village/buildings/armory"]
-  },
   "content/village/generated/skirts/aade5f7ca8669ef4.webp": {
     "provider": "engine",
     "model": "generate-skirts",
@@ -24156,11 +24161,6 @@
     "provider": "engine",
     "model": "generate-skirts",
     "derived_from": ["content/village/map/dressing.json", "content/village/buildings/watchtower"]
-  },
-  "content/village/generated/skirts/ad52ce6ffec3daa7.webp": {
-    "provider": "engine",
-    "model": "generate-skirts",
-    "derived_from": ["content/village/map/dressing.json", "content/village/buildings/windmill"]
   },
   "content/village/generated/skirts/ad86ea36b4334334.webp": {
     "provider": "engine",
@@ -24377,6 +24377,11 @@
     "model": "generate-skirts",
     "derived_from": ["content/village/map/dressing.json", "content/village/buildings/armory"]
   },
+  "content/village/generated/skirts/d7bb78a053541122.webp": {
+    "provider": "engine",
+    "model": "generate-skirts",
+    "derived_from": ["content/village/map/dressing.json", "content/village/buildings/armory"]
+  },
   "content/village/generated/skirts/d91a7cc0cf830285.webp": {
     "provider": "engine",
     "model": "generate-skirts",
@@ -24451,11 +24456,6 @@
     "provider": "engine",
     "model": "generate-skirts",
     "derived_from": ["content/village/map/dressing.json", "content/village/buildings/barn"]
-  },
-  "content/village/generated/skirts/ea1504f92f2f243f.webp": {
-    "provider": "engine",
-    "model": "generate-skirts",
-    "derived_from": ["content/village/map/dressing.json", "content/village/buildings/archery_range"]
   },
   "content/village/generated/skirts/eb01e67fcea76d6a.webp": {
     "provider": "engine",

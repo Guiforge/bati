@@ -189,6 +189,7 @@ describe("png draws the scene's road entities", () => {
     // 2026-12-20: 1ecf7d33... -> 9a0c0bdd..., the teasers relit for the night; the other lit copies move a little too (p99 8 to 11/255, max 24), as trophy-light.ts measures the family over every painting
     // 2026-12-20: 9a0c0bdd... -> 24443cfb..., the gags relit for the night and the quarry's and forge's teasers calmed
     // 2026-12-20: 24443cfb... -> e3f7ac3b..., the well's night teasers and gags take the fire's amber
+    // PR4: e3f7ac3b... -> 64bee2aa..., the night family's median moved with the repainted mill, armory and archery nights
     expect(sha(first)).toBe(HASHES[NAME]);
     // the roads are in it: drawn without them it is another image
     expect(sha(png({ ...input, roads: [] }, { cacheDir }))).not.toBe(sha(first));

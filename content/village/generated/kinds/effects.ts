@@ -88,6 +88,7 @@ export const config: {
   runes: EffectOf<"particles">;
   "sails.grand": EffectOf<"rotate">;
   "sails.legendary": EffectOf<"rotate">;
+  "sails.mythic": EffectOf<"rotate">;
   "sails.rough": EffectOf<"rotate">;
   "sails.solid": EffectOf<"rotate">;
   "shimmer.basin": EffectOf<"shimmer">;
@@ -902,6 +903,13 @@ export const config: {
   },
   "sails.legendary": {
     art: "elements/sails_legendary",
+    family: "mill",
+    kind: "rotate",
+    restShare: 0,
+    turnsPerCycle: 0.5,
+  },
+  "sails.mythic": {
+    art: "elements/sails_mythic",
     family: "mill",
     kind: "rotate",
     restShare: 0,

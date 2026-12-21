@@ -166,7 +166,7 @@ export const mapMeta: {
       growthCommitProps: 2,
       largestSvgScreens: 0.18,
       lifeAfterTouchMs: 30000,
-      mountedAnimatedHosts: 124,
+      mountedAnimatedHosts: 125,
       pathViews: 160,
       reactionsPerFrame: 3,
       sheetFps: 4,
@@ -2491,14 +2491,14 @@ export const buildings: Record<BuildingKey, Pick<BuildingContent, "images">> = {
       },
       "elements/sails_mythic": {
         day: {
-          h: 1101,
+          h: 770,
           key: "content/village/buildings/windmill/elements/sails_mythic.jour.webp",
-          w: 1135,
+          w: 770,
         },
         night: {
-          h: 1101,
+          h: 770,
           key: "content/village/buildings/windmill/elements/sails_mythic.nuit.webp",
-          w: 1135,
+          w: 770,
         },
       },
       "elements/sails_rough": {

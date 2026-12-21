@@ -565,9 +565,7 @@ describe("db/journal", () => {
       .get() as Record<"en" | "fr" | "de" | "es" | "ru" | "zh", string>;
     expect(row.ru).not.toBe(row.en);
     const [kill] = await journal().getBossKills();
-    // The `ru` assertion arrives with the fix (A2): it is red on the original.
-    const { ru: _ru, ...others } = row;
-    expect(kill?.title).toMatchObject(others);
+    expect(kill?.title).toEqual(row);
   });
 
   test("a finished route campaign is not a boss kill", async () => {

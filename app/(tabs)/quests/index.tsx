@@ -156,6 +156,8 @@ type QuestMeta = {
   movements: { id: number; thumb: ReturnType<typeof getExerciseThumb> }[];
   /** Their names, for a screen reader: the pictures say nothing to it. */
   movementsLabel: string;
+  /** "+2" after the fifth thumbnail: the count on the meta line may be cut off by the kit. */
+  moreLabel: string | null;
   /** "Pull-up bar · 4 exercises": the gear first, so a narrow card cuts the count, not the bar. */
   metaLabel: string;
   /** "+45 XP" — the reward, in gold. */
@@ -260,6 +262,11 @@ function buildQuestMeta(
             .slice(0, MAX_THUMBS)
             .map((ex) => ({ id: ex.id, thumb: getExerciseThumb(ex.imagePath) }))
         : [],
+    // The metaLabel's count can be cut off by the kit before it: the row says what it hides.
+    moreLabel:
+      served.length > MAX_THUMBS
+        ? t("quests.more_movements", { n: served.length - MAX_THUMBS })
+        : null,
     movementsLabel: served.map((ex) => localizedName(ex, language)).join(", "),
     xpLabel: t("quests.reward_xp", { count: formatCount(language, xp) }),
     heroLabel: isUserQuest(q) ? t("common.hero_badge") : null,
@@ -400,6 +407,20 @@ function QuestRow({
                   />
                 </YStack>
               ))}
+              {meta.moreLabel ? (
+                <YStack
+                  width={THUMB_SIZE}
+                  height={THUMB_SIZE}
+                  rounded="4"
+                  bg="bgLight"
+                  items="center"
+                  justify="center"
+                >
+                  <Text fontSize={14} fontWeight="700" color="textSecondary">
+                    {meta.moreLabel}
+                  </Text>
+                </YStack>
+              ) : null}
             </XStack>
           ) : (
             // One movement, already named on the line above: the story says more than its picture.

@@ -273,6 +273,7 @@
     "filter_duration_medium": "≤ 30 分钟",
     "filter_duration_long": "30 分钟以上",
     "rest": "休息 {{duration}}",
+    "more_movements": "+{{n}}",
     "estimate": "约 {{duration}}",
     "reward_xp": "+{{count}} XP",
     "reward_xp_per_minute": "每分钟 {{count}} XP",

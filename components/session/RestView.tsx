@@ -61,6 +61,8 @@ export function RestView() {
   const addRestTime = useSessionStore((s) => s.addRestTime);
   const results = useSessionStore((s) => s.results);
   const lastSetSkipped = useSessionStore((s) => s.lastSetSkipped);
+  // A hold left running is asked about first ("keep it?"): its answer may rewrite the value.
+  const holdAsked = useSessionStore(holdNeedingAnswer) !== null;
   const status = useSessionStore((s) => s.status);
   const pauseSession = useSessionStore((s) => s.pauseSession);
   const resumeSession = useSessionStore((s) => s.resumeSession);
@@ -139,7 +141,7 @@ export function RestView() {
   // The slot the last set was on, by the index `completeExercise` recorded.
   const lastSlot = lastResult ? quest.exercises[lastResult.sortOrder] : undefined;
   const climb =
-    !lastSetSkipped && offersClimb(lastSlot, lastResult, results, quest.rounds)
+    !lastSetSkipped && !holdAsked && offersClimb(lastSlot, lastResult, results, quest.rounds)
       ? lastSlot?.climb
       : undefined;
   const copy = restCopy(isFinal, isRoundRest);

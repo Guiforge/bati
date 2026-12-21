@@ -1061,6 +1061,7 @@
     "empty_filters_title": "Aucune quête ne correspond",
     "empty_subtitle": "Reviens bientôt. De nouvelles quêtes se forgent.",
     "empty_title": "Aucune quête pour l'instant",
+    "more_movements": "+{{n}}",
     "estimate": "≈ {{duration}}",
     "exercises_list": "Exercices",
     "open_exercise": "Voir l'exercice",

@@ -297,6 +297,7 @@
     "filter_duration_medium": "≤ 30 мин",
     "filter_duration_long": "30 мин+",
     "rest": "Отдых {{duration}}",
+    "more_movements": "+{{n}}",
     "estimate": "≈ {{duration}}",
     "reward_xp": "+{{count}} XP",
     "reward_xp_per_minute": "{{count}} XP в минуту",

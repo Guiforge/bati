@@ -2478,20 +2478,26 @@
     }
   },
   "assets/images/exercises/superman.webp": {
-    "model": "flux-2-pro",
-    "provider": "Black Forest Labs (direct API)",
-    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
-    "reference": "none — text-only prompt",
-    "pipeline": "exospipeline regen/neuf.py — the style, background and framing blocks are fixed in regen/gen.py and shared by every illustration",
-    "note": "seed not recorded — image carried over from an earlier campaign",
-    "restyle": {
-      "model": "flux-2-pro",
-      "provider": "Black Forest Labs (direct API)",
-      "pipeline": "exospipeline regen/ambiance.py (batch `ambiance`) — dark-fantasy restyle, image-to-image from the neutral render described above; pose, camera, framing and equipment locked by prompt",
-      "background": "brume",
-      "seed": 1234,
-      "licence": "restyle of the render above — same licence, no new source introduced"
-    }
+    "model": "gpt-image-2.5-sunburst",
+    "provider": "OpenAI (Images API, edits endpoint)",
+    "licence": "OpenAI Terms of Use: the user owns the output, personal or commercial use",
+    "prompt": "Image 1 is a panel from the same comic: keep exactly this hero (a fit man of about 45, short salt-and-pepper hair and beard, plain black t-shirt, knee-length black shorts, bare feet), this drawing style (clean Franco-Belgian graphic-novel ink, flat cel shading) and this near-black navy background (#0B0F19). Draw a NEW single square illustration, no panels, no numbers, no border: the hero lying face down holding a superman hold, seen exactly from the side, filling the frame with clear margin on all sides. Only the belly and the front of the hips rest on the floor. Both arms are fully straight, stretched forward beyond the head and lifted off the floor, hands open, palms down, a clear gap under both hands. Both straight legs are lifted behind, feet together, a clear gap under the feet. The chest is lifted, the back arched in a shallow bowl, the neck long, eyes looking at the floor a little ahead. No armour, no wristbands, no shoes, no glow, no mist, no magic effects, no text, no watermark. Anatomically correct, textbook form, an instructional picture first.",
+    "quality": "high",
+    "width": 1024,
+    "height": 1024,
+    "generated": "2026-12-21",
+    "signed_original": {
+      "file": "876321b390ccf6c8.png",
+      "sha256": "876321b390ccf6c8227f2b101253c2d10c190d6bc7e6949164948e952556cc45"
+    },
+    "references": [
+      {
+        "path": "superman_w.panel1.png",
+        "sha256": "7abb06a5538b6919cbd35b4cf36baf8d6924383a919526e572f6a5f9285e81f7",
+        "note": "top 1280x660 crop of assets/images/exercises/superman_w.webp (panel 1), for the hero, style and pose"
+      }
+    ],
+    "reencoded": "resized to 1280, cwebp -q 85"
   },
   "assets/images/exercises/superman_w.webp": {
     "derived_from": "the key poses of the movement, drawn as edits of the previous still (see `previous`): FLUX 3 image or gpt-image-2.5/2.6 on a jointed mannequin, by scripts/anim-pilot-v3.py",

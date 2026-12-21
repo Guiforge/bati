@@ -80,9 +80,16 @@ export const FEAST_QUALITY = 50;
 /** All twelve together, in bytes: they ship in the APK. */
 export const FEAST_BUDGET = 1_500_000;
 
-export function bakeFeastImages(levels: readonly number[]): Preview[] {
+/** Throws when the images weigh more than FEAST_BUDGET together. */
+export function checkFeastBudget(images: readonly Preview[]): void {
+  const bytes = images.reduce((n, v) => n + v.bytes.length, 0);
+  if (bytes > FEAST_BUDGET)
+    throw new Error(`feast images weigh ${bytes} bytes, over ${FEAST_BUDGET}`);
+}
+
+export function bakeFeastImages(levels: number): Preview[] {
   return bakeRasters(
-    levels.map((level) => ({
+    levelsUpTo(levels).map((level) => ({
       name: `${String(level).padStart(2, "0")}-feast`,
       level,
       light: "day" as const,

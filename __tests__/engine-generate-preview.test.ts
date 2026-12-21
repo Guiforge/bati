@@ -5,6 +5,7 @@ import path from "node:path";
 import {
   bakeFeastImages,
   bakePreviews,
+  checkFeastBudget,
   FEAST_BUDGET,
   FEAST_SCALE,
   generateFeastModule,
@@ -68,7 +69,7 @@ it("the committed feast images cover levels 1 to 12 and weigh at most the budget
 withRender(
   "draws a level's feast image in day light, wider than a preview and inside its share of the budget",
   () => {
-    const [feast] = bakeFeastImages([1]);
+    const [feast] = bakeFeastImages(1);
     expect(feast?.name).toBe("01-feast");
     expect(feast?.bytes.subarray(8, 12).toString("ascii")).toBe("WEBP");
     expect(feast?.bytes.length).toBeLessThan(FEAST_BUDGET / 12);
@@ -83,4 +84,10 @@ it("a feast scene carries no overlay entity (rank plaques, badges), the map's do
       .filter((e) => e.kind === "overlay");
   expect(kinds(true).length).toBeGreaterThan(0);
   expect(kinds(false)).toEqual([]);
+});
+
+it("refuses feast images that weigh more than the budget together", () => {
+  const image = (n: number) => ({ name: "01-feast", hash: "x", bytes: Buffer.alloc(n) });
+  expect(() => checkFeastBudget([image(FEAST_BUDGET), image(0)])).not.toThrow();
+  expect(() => checkFeastBudget([image(FEAST_BUDGET), image(1)])).toThrow(/over/);
 });

@@ -8,7 +8,7 @@ import { lap } from "./bake-cache";
 import {
   bakeFeastImages,
   bakePreviews,
-  FEAST_BUDGET,
+  checkFeastBudget,
   generateFeastModule,
   generatePreviewModule,
   PREVIEW_DIR,
@@ -19,10 +19,8 @@ const dir = join(__dirname, "../..", PREVIEW_DIR);
 mkdirSync(dir, { recursive: true });
 const levels = maxLevel(content);
 const previews = bakePreviews(levels);
-const feasts = bakeFeastImages(Array.from({ length: levels }, (_, i) => i + 1));
-const feastBytes = feasts.reduce((n, v) => n + v.bytes.length, 0);
-if (feastBytes > FEAST_BUDGET)
-  throw new Error(`feast images weigh ${feastBytes} bytes, over ${FEAST_BUDGET}`);
+const feasts = bakeFeastImages(levels);
+checkFeastBudget(feasts);
 const kept = new Set<string>();
 for (const v of [...previews, ...feasts]) {
   writeFileSync(join(dir, `${v.hash}.webp`), v.bytes);

@@ -209,8 +209,8 @@ knows the scale. The reasoning is in the comment there: the seeded quests target
 is roughly 1.4 m/s, so one outing on foot is about a league, and the table is `VOLUME_FLOORS`'
 shape divided by ten read as outings. Re-tune both constants against a first real total.
 
-What it did **not** cost, against the price below: no `resourceToBuilding` entry (leagues are not a
-`ResourceCode`) and no `constants/assetMap.ts` entry — `getBuildingIconAsset` falls through to
+What it did **not** cost, against the price below: no resource-to-building entry (leagues are not a
+resource) and no `constants/assetMap.ts` entry — `getBuildingIconAsset` falls through to
 the placeholder, and the art is logged in `docs/content/missing-image.md` §9b. What it did cost
 that the list missed: the two `toHaveLength(20)` assertions, `docs/screens/village.md`, and one
 locale key in each of `locales/en.json` and `locales/fr.json`.

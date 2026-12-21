@@ -163,7 +163,7 @@ describe("BossArena status line", () => {
     jest.useRealTimers();
   });
 
-  it("shows weakness and resistance together on one fixed-height row", async () => {
+  it("shows weakness and resistance together on one row of a fixed floor", async () => {
     const root = await render(
       arena(TOTAL_HP, { weaknessMuscle: "legs", resistanceMuscle: "chest" }),
     );
@@ -181,7 +181,9 @@ describe("BossArena status line", () => {
     const flat: Record<string, unknown> = Array.isArray(style)
       ? Object.assign({}, ...style.filter(Boolean))
       : ((style ?? {}) as Record<string, unknown>);
-    expect(flat.height).toBe(16);
+    // A floor, not a height: a fixed 16 cut the "J" of "Jambes" at 130 %.
+    expect(flat.minHeight).toBe(16);
+    expect(flat.height).toBeUndefined();
   });
 });
 

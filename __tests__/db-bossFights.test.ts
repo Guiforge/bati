@@ -68,7 +68,7 @@ describe("db/bossFights", () => {
 
   /**
    * One step's worth of the fallback HP pool, in the same unit as calculateBossHp: seconds
-   * count as rep-equivalents (3 s = 1 rep, as dealDamage treats them) and every round counts.
+   * count as rep-equivalents (3 s = 1 rep, as computeDamage treats them) and every round counts.
    */
   function questStepDamage(questId: number): number {
     const row = t.sqlite
@@ -91,6 +91,40 @@ describe("db/bossFights", () => {
   function noCrits() {
     jest.spyOn(Math, "random").mockReturnValue(0.99);
   }
+
+  const hit = (damage: number, exerciseId = 1) => ({
+    roundIndex: 0,
+    exerciseId,
+    damage,
+    isCritical: false,
+    muscle: null,
+    style: "strength" as const,
+  });
+
+  /**
+   * `bossDamageLog.completedSessionId` is a real foreign key, so the attribution can only be
+   * written against a session that exists. In the app that is guaranteed: the hits are
+   * committed just after `createCompletedSession` returns its id, so the fixture mirrors it.
+   */
+  const seedSession = (id: number) => {
+    t.sqlite
+      .prepare("INSERT OR IGNORE INTO completed_sessions (id, performedAt) VALUES (?, ?)")
+      .run(id, Math.floor(Date.now() / 1000));
+    return id;
+  };
+
+  /** The journal, read straight from the table. */
+  const log = (bossFightId: number) =>
+    t.sqlite
+      .prepare(
+        "SELECT damageDealt, isCritical, completedSessionId, muscle FROM boss_damage_log WHERE bossFightId = ? ORDER BY id",
+      )
+      .all(bossFightId) as {
+      damageDealt: number;
+      isCritical: number;
+      completedSessionId: number | null;
+      muscle: string | null;
+    }[];
 
   test("creating a fight twice returns the same one, not a second", async () => {
     noCrits();
@@ -170,12 +204,7 @@ describe("db/bossFights", () => {
 
     const fight = await b.getOrCreateBossFight(BOSS_WITH_HP, "medium");
     if (!fight) throw new Error("Expected a boss fight");
-    await b.dealDamage(fight.id, {
-      exerciseId: 1,
-      resultValue: 30,
-      targetValue: 100,
-      style: "strength",
-    });
+    await b.persistSessionDamage(fight.id, [hit(30)], seedSession(60));
 
     // Both read paths must agree — getOrCreate is the one the session uses on resume.
     expect((await b.getOrCreateBossFight(BOSS_WITH_HP, "medium"))?.currentHp).toBe(70);
@@ -233,24 +262,19 @@ describe("db/bossFights", () => {
     const fight = await b.getOrCreateBossFight(BOSS_WITH_HP, "medium");
     if (!fight) throw new Error("Expected a boss fight");
 
-    const first = await b.dealDamage(fight.id, {
-      exerciseId: 1,
+    const first = b.computeDamage(fight, {
       resultValue: 20,
       targetValue: 25,
       style: "strength",
     });
     expect(first).toMatchObject({ damage: 20, newHp: 80, defeated: false, isCritical: false });
 
-    await b.dealDamage(fight.id, {
-      exerciseId: 1,
-      resultValue: 5,
-      targetValue: 25,
-      style: "strength",
-    });
+    await b.persistSessionDamage(fight.id, [hit(20), hit(5)], seedSession(61));
 
-    const history = await b.getBossDamageHistory(fight.id);
+    expect((await b.getBossFightByAdventure(BOSS_WITH_HP))?.currentHp).toBe(75);
+    const history = log(fight.id);
     expect(history.map((h) => h.damageDealt)).toEqual([20, 5]);
-    expect(history.every((h) => h.isCritical === false)).toBe(true);
+    expect(history.every((h) => h.isCritical === 0)).toBe(true);
   });
 
   test("weakness multiplies damage, resistance halves it, and a hit is never free", async () => {
@@ -260,33 +284,27 @@ describe("db/bossFights", () => {
     const fight = await b.getOrCreateBossFight(BOSS_WITH_HP, "medium");
     if (!fight) throw new Error("Expected a boss fight");
 
-    const weak = await b.dealDamage(fight.id, {
-      exerciseId: 1,
-      style: "strength",
-      resultValue: 10,
-      targetValue: 25,
-      muscle: "chest",
-    });
-    expect(weak).toMatchObject({ damage: 15, weaknessBonus: true, resistancePenalty: false });
+    const strike = (resultValue: number, muscle: "chest" | "back") =>
+      b.computeDamage(fight, {
+        style: "strength",
+        resultValue,
+        targetValue: 25,
+        muscle,
+      });
 
-    const resisted = await b.dealDamage(fight.id, {
-      exerciseId: 1,
-      style: "strength",
-      resultValue: 10,
-      targetValue: 25,
-      muscle: "back",
+    expect(strike(10, "chest")).toMatchObject({
+      damage: 15,
+      weaknessBonus: true,
+      resistancePenalty: false,
     });
-    expect(resisted).toMatchObject({ damage: 5, weaknessBonus: false, resistancePenalty: true });
+    expect(strike(10, "back")).toMatchObject({
+      damage: 5,
+      weaknessBonus: false,
+      resistancePenalty: true,
+    });
 
     // 1 rep into a resistance rounds to 0 — the floor keeps the hit meaningful.
-    const chip = await b.dealDamage(fight.id, {
-      exerciseId: 1,
-      style: "strength",
-      resultValue: 1,
-      targetValue: 25,
-      muscle: "back",
-    });
-    expect(chip.damage).toBe(1);
+    expect(strike(1, "back").damage).toBe(1);
   });
 
   /**
@@ -420,43 +438,33 @@ describe("db/bossFights", () => {
     const fight = await b.getOrCreateBossFight(BOSS_WITH_HP, "medium");
     if (!fight) throw new Error("Expected a boss fight");
 
-    const crit = await b.dealDamage(fight.id, {
-      exerciseId: 1,
+    const crit = b.computeDamage(fight, {
       resultValue: 13,
       targetValue: 12,
       style: "strength",
     });
     expect(crit).toMatchObject({ isCritical: true, damage: 26 });
-    expect((await b.getBossDamageHistory(fight.id)).at(-1)?.isCritical).toBe(true);
+
+    await b.persistSessionDamage(
+      fight.id,
+      [{ ...hit(crit.damage), isCritical: crit.isCritical }],
+      seedSession(62),
+    );
+    expect(log(fight.id).at(-1)?.isCritical).toBe(1);
   });
 
-  test("overkill clamps to zero, marks the boss defeated, and later hits do nothing", async () => {
+  test("a boss already dead takes no damage from a computed hit", async () => {
     noCrits();
     const b = boss();
 
     const fight = await b.getOrCreateBossFight(BOSS_WITH_HP, "medium");
     if (!fight) throw new Error("Expected a boss fight");
 
-    // A set whose own target is past the pool: a hit is capped two reps over its target now, so
-    // "500 on a target of 25" no longer overkills anything.
-    const killing = await b.dealDamage(fight.id, {
-      exerciseId: 1,
-      style: "strength",
-      resultValue: 500,
-      targetValue: 500,
-    });
-    expect(killing).toMatchObject({ newHp: 0, defeated: true });
-    expect((await b.getBossFightByAdventure(BOSS_WITH_HP))?.defeatedAt).toBeInstanceOf(Date);
-
-    const afterDeath = await b.dealDamage(fight.id, {
-      exerciseId: 1,
-      style: "strength",
-      resultValue: 50,
-      targetValue: 25,
-    });
-    expect(afterDeath).toMatchObject({ damage: 0, defeated: true });
-    // A no-op hit must not pollute the log.
-    expect(await b.getBossDamageHistory(fight.id)).toHaveLength(1);
+    const afterDeath = b.computeDamage(
+      { ...fight, currentHp: 0, defeatedAt: new Date() },
+      { resultValue: 50, targetValue: 25, style: "strength" },
+    );
+    expect(afterDeath).toMatchObject({ damage: 0, defeated: true, newHp: 0 });
   });
 
   test("resetting revives the boss at the tier the rematch has earned", async () => {
@@ -465,12 +473,7 @@ describe("db/bossFights", () => {
 
     const fight = await b.getOrCreateBossFight(BOSS_WITH_HP, "medium");
     if (!fight) throw new Error("Expected a boss fight");
-    await b.dealDamage(fight.id, {
-      exerciseId: 1,
-      resultValue: 500,
-      targetValue: 25,
-      style: "strength",
-    });
+    await b.persistSessionDamage(fight.id, [hit(500)], seedSession(63));
 
     // First rematch: the pool is re-derived from the adventure and grows by the tier multiplier.
     await b.resetBossFight(fight.id, { userLevel: "medium", tier: 1 });
@@ -480,7 +483,7 @@ describe("db/bossFights", () => {
     expect(revived?.currentHp).toBe(revived?.totalHp);
     expect(revived?.defeatedAt).toBeNull();
     // The log is the fight's history, not its state — a reset keeps it.
-    expect(await b.getBossDamageHistory(fight.id)).toHaveLength(1);
+    expect(log(fight.id)).toHaveLength(1);
   });
 
   test("the tier multiplier grows by a quarter per defeat and stops at double", () => {
@@ -503,16 +506,9 @@ describe("db/bossFights", () => {
 
     const fight = await b.getOrCreateBossFight(BOSS_WITH_HP, "medium");
     if (!fight) throw new Error("Expected a boss fight");
-    await b.dealDamage(fight.id, {
-      exerciseId: 1,
-      resultValue: 30,
-      targetValue: 100,
-      style: "strength",
-    });
+    await b.persistSessionDamage(fight.id, [hit(30)], seedSession(89));
 
-    t.sqlite
-      .prepare("INSERT OR IGNORE INTO completed_sessions (id, performedAt) VALUES (?, ?)")
-      .run(90, Math.floor(Date.now() / 1000));
+    seedSession(90);
     await expect(b.finishBossFight(fight.id, 90)).resolves.toBe(true);
 
     const dead = await b.getBossFightByAdventure(BOSS_WITH_HP);
@@ -520,13 +516,13 @@ describe("db/bossFights", () => {
     expect(dead?.defeatedAt).toBeInstanceOf(Date);
 
     // The log's sum still equals the pool: 30 dealt, 70 as the blow that ended it.
-    const history = await b.getBossDamageHistory(fight.id);
+    const history = log(fight.id);
     expect(history.reduce((sum, e) => sum + e.damageDealt, 0)).toBe(100);
     expect(history.at(-1)).toMatchObject({ damageDealt: 70, completedSessionId: 90 });
 
     // The pacing already did the job → nothing to fell, and the caller is told so.
     await expect(b.finishBossFight(fight.id, 90)).resolves.toBe(false);
-    expect(await b.getBossDamageHistory(fight.id)).toHaveLength(2);
+    expect(log(fight.id)).toHaveLength(2);
   });
 
   test("the tier is the adventure's finished-run count, and shiny never rolls on the read path", async () => {
@@ -566,16 +562,12 @@ describe("db/bossFights", () => {
     expect((await b.getBossFightByAdventure(BOSS_WITH_HP))?.tier).toBe(1);
   });
 
-  test("damaging a fight that does not exist throws instead of silently missing", async () => {
+  test("resetting a fight that does not exist is a no-op, not an error", async () => {
     const b = boss();
-    await expect(
-      b.dealDamage(999_999, { exerciseId: 1, resultValue: 10, targetValue: 10, style: "strength" }),
-    ).rejects.toThrow();
-    // Resetting a missing fight is a no-op, not an error.
     await expect(
       b.resetBossFight(999_999, { userLevel: "medium", tier: 1 }),
     ).resolves.toBeUndefined();
-    expect(await b.getBossDamageHistory(999_999)).toEqual([]);
+    expect(log(999_999)).toEqual([]);
   });
 
   /**
@@ -584,27 +576,6 @@ describe("db/bossFights", () => {
    * per-hit one has.
    */
   describe("persistSessionDamage", () => {
-    const hit = (damage: number, exerciseId = 1) => ({
-      roundIndex: 0,
-      exerciseId,
-      damage,
-      isCritical: false,
-      muscle: null,
-      style: "strength" as const,
-    });
-
-    /**
-     * `bossDamageLog.completedSessionId` is a real foreign key, so the attribution can only be
-     * written against a session that exists. In the app that is guaranteed — the hits are
-     * committed just after `createCompletedSession` returns its id — so the fixture mirrors it.
-     */
-    const seedSession = (id: number) => {
-      t.sqlite
-        .prepare("INSERT OR IGNORE INTO completed_sessions (id, performedAt) VALUES (?, ?)")
-        .run(id, Math.floor(Date.now() / 1000));
-      return id;
-    };
-
     test("commits every banked hit and takes their total off the boss", async () => {
       const b = boss();
       const fight = await b.getOrCreateBossFight(BOSS_WITH_HP, "medium");
@@ -614,7 +585,7 @@ describe("db/bossFights", () => {
 
       expect((await b.getBossFightByAdventure(BOSS_WITH_HP))?.currentHp).toBe(50);
 
-      const history = await b.getBossDamageHistory(fight.id);
+      const history = log(fight.id);
       expect(history).toHaveLength(2);
       // The attribution the per-hit path could never record: the session that earned them.
       expect(history.every((e) => e.completedSessionId === 77)).toBe(true);
@@ -628,7 +599,7 @@ describe("db/bossFights", () => {
       await b.persistSessionDamage(fight.id, [], seedSession(78));
 
       expect((await b.getBossFightByAdventure(BOSS_WITH_HP))?.currentHp).toBe(100);
-      expect(await b.getBossDamageHistory(fight.id)).toEqual([]);
+      expect(log(fight.id)).toEqual([]);
     });
 
     test("overkill clamps to zero and marks the boss defeated", async () => {
@@ -654,7 +625,7 @@ describe("db/bossFights", () => {
       // The second commit found the fight already over and wrote nothing — and says so, or the
       // caller drops its banked hits and the work vanishes with no log row.
       expect(written).toBe(false);
-      expect(await b.getBossDamageHistory(fight.id)).toHaveLength(1);
+      expect(log(fight.id)).toHaveLength(1);
     });
 
     test("committing against a missing fight is a reported refusal, not a throw", async () => {

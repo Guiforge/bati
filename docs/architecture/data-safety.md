@@ -93,6 +93,19 @@ gag, and an upgrade's rank is never lifted, only a claimed base of 9.
   the claims; never in `DEVICE_LOCAL_PREFERENCES`. A backup without the key restores without it, whatever the
   phone holds: the next visit decides again from the restored village.
 
+## `villageNewBuilt`: the first constructions waiting for their arrival
+
+A JSON list of building codes, written by `saveSession` (`markNewBuilt`, `db/village.ts`, in the claims' queue)
+from its before/after diff: only a code that went from level 0 to 1 in that save. A building built and never
+claimed is never a signal, or every old building would replay on the first visit after the update. A failed write
+is reported (`session.markNewBuilt`) and never fails the save; a retried save reads a village that already holds the
+session, so it may miss the arrival and nothing else is lost.
+
+- Restore: in `DROPPED_ON_RESTORE` (`db/backup.ts`), dropped from the backup and not kept from the phone: the
+  restored village is not one this phone saw rise, and a list from the other phone names its own arrivals.
+- Read by `planArrivals` (`src/village/newBuilt.ts`): two codes at most play, the rest are announced, each code is
+  removed once shown.
+
 ## `scripts/upgrade-check.sh`
 
 Run it before every tag, on an emulator (it refuses anything else: it uninstalls the app and

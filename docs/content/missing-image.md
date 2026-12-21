@@ -125,7 +125,7 @@ Prompts follow Google's Nano Banana guidance: natural-language creative-director
 deserted, no people") rather than a bare "no characters". Full art direction lives in
 [image-style-prompt.md](image-style-prompt.md); the palette anchor is `#0B0F19` with the glow
 color carrying the asset's meaning (per-muscle for exercises/sprites, per-resource for
-buildings — see `muscleToResource` in `db/schema.ts`).
+buildings: wood, stone, fire, water, wind, grain for arms, back, chest, abs, shoulders, legs).
 
 ### Model choice
 
@@ -263,7 +263,7 @@ All resolve to real art via `assetMap` (verified basename-key match):
   (`assets/images/village/tier_1.png` … `tier_5.png`, hamlet → flourishing city), rendered
   full-bleed in `VillageScene.tsx` via `getVillageTierAsset(tier)` (`4356ee4`). §3 layer 1 done.
 - **Sport sprites — 6/6 (generated + wired 2026-07-20).** One glowing emblem per muscle group
-  (`sport_arms/back/chest/abs/shoulder/calf.png`, color-matched to `muscleToResource` — wood,
+  (`sport_arms/back/chest/abs/shoulder/calf.png`, color-matched to the muscle's resource: wood,
   stone, fire, water, wind, grain), rendered as a corner overlay via `getSportSpriteAsset(muscle)`
   when a dominant sport exists. §3 layer 2 done. Set grows if running/cycling ship later.
 - **Building icons — 20/20 (14 generated, 6 reused — 2026-07-21).** See §0 above; content-side

@@ -837,6 +837,29 @@ describe("an adventure that needs kit", () => {
     expect(db().startAdventureRun).toHaveBeenCalledWith({ adventureId: 1 });
   });
 
+  // Its button already says "Start anyway" for the order: one question, the kit on the page.
+  test("a waiting chapter without the kit starts in one tap, and says the kit on the page", async () => {
+    mockOwned = [];
+    mockChapters.mockResolvedValue([
+      {
+        adventure: { id: 1, enTitle: "The Highest Branch", frTitle: "" },
+        number: 2,
+        after: { id: 5, enTitle: "The First Part", frTitle: "" },
+        begun: false,
+        waiting: true,
+        byJournal: false,
+      },
+    ]);
+    try {
+      const screen = await open();
+      expect(await screen.findByTestId("adventure-chapter-kit")).toBeTruthy();
+      await fireEvent.press(screen.getByTestId("adventure-start"));
+      await waitFor(() => expect(db().startAdventureRun).toHaveBeenCalledWith({ adventureId: 1 }));
+    } finally {
+      mockChapters.mockResolvedValue([]);
+    }
+  });
+
   // The row is the button by another door: it skipped the question.
   test("the first step's row asks the same, and says what the session is made of", async () => {
     mockOwned = [];

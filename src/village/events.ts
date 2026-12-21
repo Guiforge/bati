@@ -5,7 +5,7 @@ export type VillageEvent =
   | {
       type: "claimRequested";
       ids: readonly BuildingId[];
-      via: "map" | "sheet" | "list";
+      via: "map" | "sheet" | "list" | "arrival";
       stages: readonly BuildingId[];
     }
   | { type: "tick"; now: number }

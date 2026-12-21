@@ -161,7 +161,6 @@ interface DamageResult {
 |----------|-------------|
 | `createBossFight(adventureRunId, quest)` | Create boss fight from quest |
 | `getBossFight(adventureRunId)` | Get boss fight state |
-| `dealDamage(adventureRunId, exercise, reps)` | Deal damage to boss |
 | `checkEnrageState(adventureRunId)` | Check if boss should enrage |
 
 ---
@@ -194,7 +193,7 @@ interface VillageBuilding {
 > **None of the write API this section used to list exists.** `addBuildingXp()`,
 > `unlockBuilding()`, `processSessionBuildings()` and `getVillageStats()` were removed with the
 > economy (roadmap §7, "decided — do not re-open"). The `village_buildings` and `village_stats`
-> tables survive in the schema but nothing reads them, which is why the dev screen's "max out
+> tables survive in the SQLite database, no longer in `db/schema.ts`, and nothing reads them, which is why the dev screen's "max out
 > village" button was deleted: it wrote to both and changed nothing on screen.
 
 The village is derived, so it is all reads. See [db/village.ts](../../db/village.ts):
@@ -468,7 +467,7 @@ interface Quest {
 This section documented `getResourceInventory`, `addResources`, `spendResources`,
 `calculateSessionResources` and `getDifficultyMultiplier`. **None of those functions exist**, and
 none ever shipped: `grep getDifficultyMultiplier` returns nothing. The `resource_inventory` and
-`resource_transactions` tables are still in `db/schema.ts` and are read by no code at all.
+`resource_transactions` tables are still in the SQLite database, no longer in `db/schema.ts`, and are read by no code at all.
 
 Resources, Gold and boss tokens are a closed decision — see
 [roadmap.md](../planning/roadmap.md) §7 and

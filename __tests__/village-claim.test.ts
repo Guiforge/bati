@@ -1,4 +1,13 @@
-import { claimable, claimStage, drawnLevel, getClaimedStages, parseClaimed } from "@/db/village";
+import {
+  claimable,
+  claimStage,
+  drawnLevel,
+  forgetNewBuilt,
+  getClaimedStages,
+  getNewBuilt,
+  markNewBuilt,
+  parseClaimed,
+} from "@/db/village";
 
 // The claimed stages (L6-T13): a preference, JSON code -> level, one writer.
 let mockStore: Record<string, string> = {};
@@ -79,5 +88,35 @@ describe("parseClaimed", () => {
     expect(parseClaimed("{oops")).toEqual({});
     expect(parseClaimed("[1]")).toEqual({});
     expect(parseClaimed(null)).toEqual({});
+  });
+});
+
+describe("villageNewBuilt (the first constructions waiting for their arrival)", () => {
+  const NEW = "villageNewBuilt";
+
+  test("absent, unreadable or not a list: nothing waits", async () => {
+    expect(await getNewBuilt()).toEqual([]);
+    mockStore[NEW] = "not json";
+    expect(await getNewBuilt()).toEqual([]);
+    mockStore[NEW] = '{"forge":1}';
+    expect(await getNewBuilt()).toEqual([]);
+  });
+
+  test("a code that is no building is dropped", async () => {
+    mockStore[NEW] = '["forge","dragon",3]';
+    expect(await getNewBuilt()).toEqual(["forge"]);
+  });
+
+  test("marking adds without duplicates, forgetting removes only what is named", async () => {
+    await markNewBuilt(["forge"]);
+    await markNewBuilt(["forge", "farm"]);
+    expect(await getNewBuilt()).toEqual(["forge", "farm"]);
+    await forgetNewBuilt(["forge"]);
+    expect(await getNewBuilt()).toEqual(["farm"]);
+  });
+
+  test("it shares the claims' queue: two writes in flight both land", async () => {
+    await Promise.all([markNewBuilt(["forge"]), markNewBuilt(["farm"]), forgetNewBuilt(["forge"])]);
+    expect(await getNewBuilt()).toEqual(["farm"]);
   });
 });

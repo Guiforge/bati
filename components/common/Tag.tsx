@@ -15,12 +15,6 @@ function toneToBg(tone: TagProps["tone"]): ColorTokens {
   return "bgLight";
 }
 
-function toneToText(tone: TagProps["tone"]): ColorTokens {
-  if (tone === "primary") return "text";
-  if (tone === "success") return "text";
-  return "text";
-}
-
 /**
  * Non-interactive metadata label.
  * Use this for info that is NOT clickable (so it shouldn't look like a button/pill).
@@ -42,7 +36,7 @@ export function Tag({ label, icon, tone = "default", textColor, ...props }: TagP
         <Text
           fontWeight="700"
           fontSize={12}
-          color={textColor ?? toneToText(tone)}
+          color={textColor ?? "text"}
           // A role colour keeps the container's 0.92 only: at 0.82 more, `error` falls to 3.6:1
           // on the tag (4.75:1 without), under AA for 12 px text.
           opacity={textColor ? 1 : 0.82}

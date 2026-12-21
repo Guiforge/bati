@@ -122,6 +122,50 @@ describe("db/quests — a slot serves the rung the hero stands on", () => {
     expect(wrong).toEqual([]);
   });
 
+  test("the rung above is offered only with the kit it needs", async () => {
+    const quests = questsApi();
+    const prefs = (require("../db/preferences") as typeof import("../db/preferences")).preferences;
+    const tableRowSlots = async () => {
+      const templates = await quests.listQuestTemplates();
+      const loaded = await Promise.all(
+        templates.map((tpl) => quests.getQuestById(tpl.id, quests.Difficulty.Medium)),
+      );
+      return loaded
+        .flatMap((q) => q?.exercises ?? [])
+        .filter((qex) => qex.exercise.enName === "Table Row" && qex.substitutedFor);
+    };
+    try {
+      await prefs.setOwnedEquipment(["pullup_bar"]);
+      const withBar = await tableRowSlots();
+      expect(withBar.length).toBeGreaterThan(0);
+      expect(withBar.every((qex) => qex.climb?.exercise.equipment === "pullup_bar")).toBe(true);
+
+      await prefs.setOwnedEquipment([]);
+      expect((await tableRowSlots()).map((qex) => qex.climb)).toEqual(withBar.map(() => undefined));
+    } finally {
+      await prefs.setOwnedEquipment(null);
+    }
+  });
+
+  // Earning Table Row put Inverted Row, a bar movement, in front of a hero who has no bar.
+  test("an earned rung does not lead past the kit the hero has", async () => {
+    const quests = questsApi();
+    const prefs = (require("../db/preferences") as typeof import("../db/preferences")).preferences;
+    for (let i = 0; i < 3; i++) logOnTarget(idOf("Table Row"), i);
+    const pullsServed = async () => {
+      const journal = await quests.loadSlotJournal([idOf("Pull-ups")]);
+      return journal.served.get(idOf("Pull-ups"));
+    };
+    try {
+      await prefs.setOwnedEquipment(["pullup_bar"]);
+      expect(await pullsServed()).toBe(idOf("Inverted Row"));
+      await prefs.setOwnedEquipment([]);
+      expect(await pullsServed()).toBe(idOf("Table Row"));
+    } finally {
+      await prefs.setOwnedEquipment(null);
+    }
+  });
+
   test("once the written movement is served, nothing is offered above it", async () => {
     for (let i = 0; i < 3; i++) logOnTarget(idOf("Push-ups"), i);
 

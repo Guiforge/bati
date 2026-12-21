@@ -1000,7 +1000,11 @@ export const DEVICE_LOCAL_PREFERENCES = [
  * it would count, and damage the boss, twice. And one interrupted here names this database's
  * row ids, which the restored database does not share.
  */
-const DROPPED_ON_RESTORE = ["savedSession"] as const;
+const DROPPED_ON_RESTORE = [
+  "savedSession",
+  // The arrival of a building this phone has just built: the restored village is not one it saw rise.
+  "villageNewBuilt",
+] as const;
 
 // Written by db/village.ts claimStage/claimBases/writeGagKeptOnce, only grow, never synced on purpose so a second
 // device replays the growth.

@@ -264,7 +264,6 @@ export function ReminderSection({ onLayout }: { onLayout?: (event: LayoutChangeE
         icon={<Bell size={22} color="text" />}
         label={t("reminders.switch")}
         checked={view.enabled}
-        value={view.enabled ? t("common.on") : t("common.off")}
         onPress={() => {
           haptics.selection();
           run("reminders.switch", view.enabled ? turnOff : turnOn);

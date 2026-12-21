@@ -27,8 +27,8 @@ export function skirtsConfig() {
       night: { h: 288, key: "content/village/generated/skirts/1854bf67f96e876b.webp", w: 736 },
     },
     "skirt:armory@15,6#legendary": {
-      day: { h: 288, key: "content/village/generated/skirts/b75f9013a484f6e6.webp", w: 736 },
-      night: { h: 288, key: "content/village/generated/skirts/8704d92d7d468545.webp", w: 736 },
+      day: { h: 288, key: "content/village/generated/skirts/8d1cfac3e70eb704.webp", w: 736 },
+      night: { h: 288, key: "content/village/generated/skirts/7ba5cf23ffde0e10.webp", w: 736 },
     },
     "skirt:armory@15,6#mythic": {
       day: { h: 288, key: "content/village/generated/skirts/295e420a8a9553bd.webp", w: 736 },

@@ -2491,14 +2491,14 @@ export const buildings: Record<BuildingKey, Pick<BuildingContent, "images">> = {
       },
       "elements/sails_mythic": {
         day: {
-          h: 939,
+          h: 760,
           key: "content/village/buildings/windmill/elements/sails_mythic.jour.webp",
-          w: 939,
+          w: 760,
         },
         night: {
-          h: 939,
+          h: 760,
           key: "content/village/buildings/windmill/elements/sails_mythic.nuit.webp",
-          w: 939,
+          w: 760,
         },
       },
       "elements/sails_rough": {

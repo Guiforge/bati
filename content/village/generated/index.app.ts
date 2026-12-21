@@ -32,7 +32,7 @@ export { staticOrder } from "./order";
 export { roadsAt } from "./roads";
 export { shadowsOf } from "./shadows";
 export { skirtsConfig } from "./skirts";
-export const imageFingerprint = "05d09c8ce7a19018";
+export const imageFingerprint = "b12dc7c3e8e06361";
 const actorSheets = {
   acolyte: {
     asleep: {
@@ -7438,14 +7438,14 @@ const buildingParts = {
     },
     "elements/sails_mythic": {
       day: {
-        h: 939,
+        h: 760,
         src: require("../buildings/windmill/elements/sails_mythic.jour.webp"),
-        w: 939,
+        w: 760,
       },
       night: {
-        h: 939,
+        h: 760,
         src: require("../buildings/windmill/elements/sails_mythic.nuit.webp"),
-        w: 939,
+        w: 760,
       },
     },
     "elements/sails_rough": {
@@ -10256,8 +10256,8 @@ const skirts = {
     night: { h: 288, src: require("./skirts/1854bf67f96e876b.webp"), w: 736 },
   },
   "skirt:armory@15,6#legendary": {
-    day: { h: 288, src: require("./skirts/b75f9013a484f6e6.webp"), w: 736 },
-    night: { h: 288, src: require("./skirts/8704d92d7d468545.webp"), w: 736 },
+    day: { h: 288, src: require("./skirts/8d1cfac3e70eb704.webp"), w: 736 },
+    night: { h: 288, src: require("./skirts/7ba5cf23ffde0e10.webp"), w: 736 },
   },
   "skirt:armory@15,6#mythic": {
     day: { h: 288, src: require("./skirts/295e420a8a9553bd.webp"), w: 736 },

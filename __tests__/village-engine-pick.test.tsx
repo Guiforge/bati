@@ -319,6 +319,14 @@ describe("the level ritual on the real map", () => {
         { state: State.END },
       ]),
     );
+  // Each simulated second of the ritual redraws the whole map, frame by frame (~0.75 s of real time locally, two to
+  // three times that on a loaded CI runner), so these tests step to the ritual's own end (near 4.4 s for 6 to 7) and a
+  // little past it instead of a fixed 12 s, and carry a longer limit than the suite's 30 s.
+  const RITUAL_MS = 90_000;
+  const untilSeen = async (seen: jest.Mock) => {
+    for (let t = 0; t < 12000 && seen.mock.calls.length === 0; t += 250) await advance(250);
+    await advance(500);
+  };
   const playing = async (over: MapProps = {}) => {
     const onLevelSeen = jest.fn();
     const onTap = jest.fn();
@@ -330,75 +338,103 @@ describe("the level ritual on the real map", () => {
     return { onLevelSeen, onTap };
   };
 
-  test("a touch start does not skip it", async () => {
-    const { onLevelSeen } = await playing();
-    await act(() => fireEvent(byId("village-map"), "touchStart"));
-    await advance(100);
-    expect(onLevelSeen).not.toHaveBeenCalled();
-  });
+  test(
+    "a touch start does not skip it",
+    async () => {
+      const { onLevelSeen } = await playing();
+      await act(() => fireEvent(byId("village-map"), "touchStart"));
+      await advance(100);
+      expect(onLevelSeen).not.toHaveBeenCalled();
+    },
+    RITUAL_MS,
+  );
 
-  test("a pan does not skip it (guard)", async () => {
-    const { onLevelSeen } = await playing();
-    await pan();
-    await advance(100);
-    expect(onLevelSeen).not.toHaveBeenCalled();
-  });
+  test(
+    "a pan does not skip it (guard)",
+    async () => {
+      const { onLevelSeen } = await playing();
+      await pan();
+      await advance(100);
+      expect(onLevelSeen).not.toHaveBeenCalled();
+    },
+    RITUAL_MS,
+  );
 
-  test("a pinch does not skip it (guard)", async () => {
-    const { onLevelSeen } = await playing();
-    await pinch();
-    await advance(100);
-    expect(onLevelSeen).not.toHaveBeenCalled();
-  });
+  test(
+    "a pinch does not skip it (guard)",
+    async () => {
+      const { onLevelSeen } = await playing();
+      await pinch();
+      await advance(100);
+      expect(onLevelSeen).not.toHaveBeenCalled();
+    },
+    RITUAL_MS,
+  );
 
-  test("a single tap skips it, marks the change seen once, and opens nothing", async () => {
-    const { onLevelSeen, onTap } = await playing();
-    await tapAt(portrait.w / 2, portrait.h / 2);
-    await advance(100);
-    expect(onLevelSeen.mock.calls).toEqual([[7]]);
-    expect(onTap).not.toHaveBeenCalled();
-    // the ritual is over: the next tap is an ordinary one
-    await tapAt(portrait.w / 2, portrait.h / 2);
-    expect(onTap).toHaveBeenCalledTimes(1);
-    expect(onLevelSeen).toHaveBeenCalledTimes(1);
-  });
+  test(
+    "a single tap skips it, marks the change seen once, and opens nothing",
+    async () => {
+      const { onLevelSeen, onTap } = await playing();
+      await tapAt(portrait.w / 2, portrait.h / 2);
+      await advance(100);
+      expect(onLevelSeen.mock.calls).toEqual([[7]]);
+      expect(onTap).not.toHaveBeenCalled();
+      // the ritual is over: the next tap is an ordinary one
+      await tapAt(portrait.w / 2, portrait.h / 2);
+      expect(onTap).toHaveBeenCalledTimes(1);
+      expect(onLevelSeen).toHaveBeenCalledTimes(1);
+    },
+    RITUAL_MS,
+  );
 
-  test("it does not start on a map the tab has not focused", async () => {
-    const onLevelSeen = jest.fn();
-    await opened(lvl7, {
-      levelChange: change,
-      onLevelSeen,
-      life: { ...focusedOn, focused: false },
-    });
-    await settle();
-    await advance(30000);
-    expect(onLevelSeen).not.toHaveBeenCalled();
-  });
+  test(
+    "it does not start on a map the tab has not focused",
+    async () => {
+      const onLevelSeen = jest.fn();
+      await opened(lvl7, {
+        levelChange: change,
+        onLevelSeen,
+        life: { ...focusedOn, focused: false },
+      });
+      await settle();
+      await advance(30000);
+      expect(onLevelSeen).not.toHaveBeenCalled();
+    },
+    RITUAL_MS,
+  );
 
-  test("a double tap neither skips it nor reframes the camera under it", async () => {
-    const { onLevelSeen } = await playing();
-    await pan();
-    await advance(400);
-    const before = villageRuntime.camera;
-    assert(before);
-    await doubleTap();
-    await advance(400);
-    expect(onLevelSeen).not.toHaveBeenCalled();
-    expect(villageRuntime.camera).toEqual(before);
-  });
+  test(
+    "a double tap neither skips it nor reframes the camera under it",
+    async () => {
+      const { onLevelSeen } = await playing();
+      await pan();
+      await advance(400);
+      const before = villageRuntime.camera;
+      assert(before);
+      await doubleTap();
+      await advance(400);
+      expect(onLevelSeen).not.toHaveBeenCalled();
+      expect(villageRuntime.camera).toEqual(before);
+    },
+    RITUAL_MS,
+  );
 
   // PR1 R5: a single tap ends up to a double tap's wait after its touch, so the ritual can end in between
-  test("a tap whose touch came while it played opens nothing, even if it ended meanwhile", async () => {
-    const { onLevelSeen, onTap } = await playing();
-    await touchDown();
-    await advance(12000);
-    expect(onLevelSeen.mock.calls).toEqual([[7]]);
-    await tapEnds(portrait.w / 2, portrait.h / 2);
-    expect(onTap).not.toHaveBeenCalled();
-    await tapAt(portrait.w / 2, portrait.h / 2);
-    expect(onTap).toHaveBeenCalledTimes(1);
-    expect(onLevelSeen).toHaveBeenCalledTimes(1);
-  });
+  test(
+    "a tap whose touch came while it played opens nothing, even if it ended meanwhile",
+    async () => {
+      const { onLevelSeen, onTap } = await playing();
+      await touchDown();
+      await untilSeen(onLevelSeen);
+      expect(onLevelSeen.mock.calls).toEqual([[7]]);
+      await tapEnds(portrait.w / 2, portrait.h / 2);
+      expect(onTap).not.toHaveBeenCalled();
+      await tapAt(portrait.w / 2, portrait.h / 2);
+      expect(onTap).toHaveBeenCalledTimes(1);
+      expect(onLevelSeen).toHaveBeenCalledTimes(1);
+    },
+    RITUAL_MS,
+  );
 
   // PR1 R3
   test.each([
@@ -412,24 +448,33 @@ describe("the level ritual on the real map", () => {
       await advance(400);
       const mine = villageRuntime.camera;
       assert(mine);
-      await advance(12000);
+      await untilSeen(onLevelSeen);
       expect(villageRuntime.camera).toEqual(mine);
       expect(onLevelSeen.mock.calls).toEqual([[7]]);
     },
+    RITUAL_MS,
   );
 
-  test("with no gesture, its last shot moves the camera (guard)", async () => {
-    await playing();
-    const led = villageRuntime.camera;
-    await advance(12000);
-    expect(villageRuntime.camera).not.toEqual(led);
-  });
+  test(
+    "with no gesture, its last shot moves the camera (guard)",
+    async () => {
+      const { onLevelSeen } = await playing();
+      const led = villageRuntime.camera;
+      await untilSeen(onLevelSeen);
+      expect(villageRuntime.camera).not.toEqual(led);
+    },
+    RITUAL_MS,
+  );
 
-  test("left to itself, it plays to its end and is marked seen once (guard)", async () => {
-    const { onLevelSeen } = await playing();
-    await advance(12000);
-    expect(onLevelSeen.mock.calls).toEqual([[7]]);
-  });
+  test(
+    "left to itself, it plays to its end and is marked seen once (guard)",
+    async () => {
+      const { onLevelSeen } = await playing();
+      await untilSeen(onLevelSeen);
+      expect(onLevelSeen.mock.calls).toEqual([[7]]);
+    },
+    RITUAL_MS,
+  );
 });
 
 describe("a double tap on the real map", () => {

@@ -3206,21 +3206,27 @@
     }
   },
   "assets/images/exercises/side_plank.webp": {
-    "model": "flux-2-pro",
+    "model": "flux-3-image-klein",
     "provider": "Black Forest Labs (direct API)",
-    "licence": "derived work: redrawn by FLUX from line art by Bryl Lim (bryllim/workout-guide, CC BY-SA 4.0, which builds on Everkinetic, CC BY-SA 4.0), redistributed under CC BY-SA 4.0. Share-alike applies to the image, not to the app code",
-    "reference": "prepared reference `_side_plank_clean.png`",
-    "pipeline": "exospipeline regen/neuf.py — the style, background and framing blocks are fixed in regen/gen.py and shared by every illustration",
-    "prompt": "The athlete holds a forearm side plank: the body is turned onto one side and stacked in one straight diagonal line from the head down to the feet, the hips lifted well off the ground, no sag. The reference is missing its lower arm: draw that arm lying along the ground. The whole forearm from elbow to open hand rests flat on the ground and points away in front of the chest; the elbow is bent square and sits directly under the lower shoulder, so that shoulder is above the elbow and never above the hand. The free upper arm is raised straight up toward the top edge of the frame, vertical, elbow locked, fingers open. She wears a short-sleeved dark t-shirt and dark shorts ending above the knee, shins and calves bare skin, no tights. Both legs are straight, the upper leg slid a little forward of the lower one so that two separate dark low shoes are drawn, one just in front of the other",
-    "seed": 421,
-    "restyle": {
-      "model": "flux-2-pro",
-      "provider": "Black Forest Labs (direct API)",
-      "pipeline": "exospipeline regen/ambiance.py (batch `ambiance`) — dark-fantasy restyle, image-to-image from the neutral render described above; pose, camera, framing and equipment locked by prompt",
-      "background": "voile",
-      "seed": 1234,
-      "licence": "restyle of the render above — same licence, no new source introduced"
-    }
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
+    "signed_original": {
+      "file": "2c49d523f9358880.png",
+      "sha256": "2c49d523f935888007eb8628e83341b2792e52a6074cdee601e7a176886c6fe0"
+    },
+    "prompt": "Edit image 1. Keep the man, the drawing style, the camera and the body as they are, and redraw only his lower supporting arm. The upper arm goes straight down, vertical, from the shoulder to the elbow on the floor. From the elbow the forearm lies flat along the floor pointing to the LEFT edge of the picture, seen in full side profile at its full length, palm down. The forearm and hand together are as long as the upper arm and head together: do not foreshorten or shorten them. Elbow, whole underside of the forearm and flat palm all touch the floor, with a thin contact shadow under their full length. The elbow sits directly under the lower shoulder, bent at a clean right angle. Hips lifted clear off the floor, head, hips and ankles in one straight line, legs straight and stacked, top hand on the hip, calm relaxed face. Same hero, same plain black t-shirt, knee-length black shorts, bare feet, same clean Franco-Belgian ink and flat cel shading, same plain near-black navy background (#0B0F19). Whole body in the frame with margin. Exactly two arms and two legs, five fingers per hand, no text, no border, no glow, no armour.",
+    "seed": 5202,
+    "width": 1024,
+    "height": 1024,
+    "generated": "2026-12-22",
+    "references": [
+      {
+        "path": "a1_klein2.png",
+        "sha256": "2ba7789e7b83ec3ef9edcae14646c80774ede2542ed6f2e7f03d2f294a5de4d2",
+        "note": "our own first-round render: flux-3-image-klein, seed 4102, signed original 2703b80eb926c560.png, drawn from assets/images/exercises/superman.webp as the hero and style reference (see that entry)",
+        "prompt": "Image 1 is from the same comic: keep exactly this hero (a fit man of about 45, short salt-and-pepper hair and beard, plain black t-shirt, knee-length black shorts, bare feet), this drawing style (clean Franco-Belgian graphic-novel ink, flat cel shading) and this plain near-black navy background (#0B0F19). Do not keep his pose. Draw a new single square illustration: the hero holding a FOREARM SIDE PLANK (low side plank, on the elbow). His body is turned sideways so that his chest, belly and face look toward the viewer. Head on the left, feet on the right. His lower arm is bent to a right angle: the elbow rests on the floor directly under the lower shoulder, and the whole forearm, from elbow to open palm, lies flat on the floor, reaching forward toward the viewer. The upper arm is short and vertical, so the shoulder is low, only one upper-arm length above the floor. No straight supporting arm. The hips are lifted clear off the floor, and head, shoulders, hips, knees and ankles make one straight line sloping gently down to the feet. Both legs are straight and stacked one on top of the other, only the outer edge of the lower foot touches the floor. The free top arm rests along his top side, hand on the hip. The camera is at floor height, slightly raised so the forearm lying on the floor is clearly visible. The whole body fits in the frame with margin on every side. No armour, no wristbands, no shoes, no glow, no mist, no text, no border. Exactly two arms and two legs, five fingers on each hand, textbook form, an instructional picture first."
+      }
+    ],
+    "reencoded": "scaled to 92 % for margin, background levels darkened to match superman.webp, resized to 1280, cwebp -q 85"
   },
   "assets/images/exercises/single_leg_deadlift.webp": {
     "derived_from": "the key poses of the movement, drawn as edits of the previous still (see `previous`): FLUX 3 image or gpt-image-2.5/2.6 on a jointed mannequin, by scripts/anim-pilot-v3.py",

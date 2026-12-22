@@ -33,6 +33,7 @@ export const COPY_FILES = [
   "components/village/VillageLists.tsx",
   "components/village/VillageReward.tsx",
   "components/village/Banners.tsx",
+  "components/village/RoadPlaces.tsx",
   "components/village/Stones.tsx",
   "components/village/yearsText.ts",
   "components/village/VillageScene.tsx",

@@ -257,6 +257,7 @@ cost as much thought as the takes, and by the third pass they outnumbered the fe
 | 4.14 | Two exercise poses left to paint | Low | S | P2 | |
 | 4.17 | Micro-animations, incl. resource gain | Low | S each | P3 | |
 | 4.25 | A result card that can be shared as an image | Low | S–M | P3 | Streak |
+| 4.31 | Outings: places on the road (built), then guided intervals | Med-high | M | P2 | |
 | 4.28 | Today's step count | Low | S after 4.12 | P3 | |
 | 4.29 | Sleep, read from Health Connect | Low | S after 4.12 | P3 | |
 | 4.18 | Multi-device sync, encrypted, phases 0 to 3 | High | L | P1 | |
@@ -741,6 +742,19 @@ pass seen twice: do them together, under this row, rather than as two features b
 nobody revisits. The north star sets the ceiling: **a village that animates better does not make
 anyone train more**, so every change here has to be derived from the journal, and the test is
 whether it gives the hero something to look at the morning *after* training.
+
+### 4.31 Outings: places on the road, then guided intervals
+
+Built: ten painted places along the High Road ([expeditions.md](../gameplay/expeditions.md#what-it-pays)).
+
+Next: intervals told by vibration and sound, phone in the pocket. **A proof on a real phone comes
+first** (45 minutes, screen off, music on, battery saver, signal lost, app killed and resumed); if
+the cues do not get through, the lot stops there. Walk 3/3 brisk and easy; run 1/2, 2/2 or 4/2 run
+and walk for a beginner, 1/2 brisk and easy after three recent runs. Outings with GPS only.
+
+Later, on real traces from the intervals: holding a pace the hero chose, runs only, where the pocket
+says "too fast" and nothing else. Refused: "10 km in an hour", a "too slow" alert, a ranking, a
+chase, a voice.
 
 ### Decisions the shipped rows left behind
 

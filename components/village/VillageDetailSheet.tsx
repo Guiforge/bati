@@ -15,6 +15,7 @@ import { bubbleModel } from "@/components/village/bubbleModel";
 import { DATE_OPTIONS, type Extra, loadExtra } from "@/components/village/detailExtra";
 import { LevelPips } from "@/components/village/LevelPips";
 import { buildingMilestoneLine } from "@/components/village/milestoneLine";
+import { RoadPlaces } from "@/components/village/RoadPlaces";
 import {
   buildingScale,
   ctaLabel,
@@ -667,6 +668,8 @@ export function BuildingFacts({
           ))}
         </YStack>
       )}
+
+      {building.code === "high_road" ? <RoadPlaces leagues={building.metricValue} /> : null}
 
       {/* Whatever the wall's rank: the stones are the years, not a reward for a level. */}
       {building.code === "castle_wall" && years ? (

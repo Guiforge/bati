@@ -4998,6 +4998,156 @@
     "generated": "2026-08-30",
     "reencoded": "cwebp -q 85, from rest_campfire_shadow.jpg"
   },
+  "assets/images/road/bare_hills.webp": {
+    "model": "flux-3-image-klein",
+    "provider": "Black Forest Labs (direct API)",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
+    "signed_original": {
+      "file": "e8930683d6cb5a2a.jpg",
+      "sha256": "e8930683d6cb5a2aa835fbbb536f1270e7cbafdb7638cfe8e0833fd38504dd46"
+    },
+    "prompt": "A wide shot from the top of smooth grassy treeless hills at blue hour, a pale dirt track running down towards a small medieval village far below, thin columns of smoke rising from its many chimneys and its windows lit amber. The hills are deserted. Rendered as a dark-fantasy Franco-Belgian graphic-novel illustration with thick, confident black ink outlines and flat cel-shaded color fills with hard-edged shadows. The palette is anchored in deep obsidian blue (#0B0F19) with electric-blue rim light and high-contrast volumetric lighting; the edges of the frame fall off into darkness like a soft vignette so the art blends into a dark app background. A full-bleed widescreen 4:3 landscape composition that fills the entire frame edge to edge, cinematic and immersive.",
+    "seed": 3034169587,
+    "width": 1024,
+    "height": 768,
+    "generated": "2026-12-22",
+    "reencoded": "cwebp -q 85"
+  },
+  "assets/images/road/blackbird_hedge.webp": {
+    "model": "flux-3-image-klein",
+    "provider": "Black Forest Labs (direct API)",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
+    "signed_original": {
+      "file": "fb98477cc3fb5f1a.jpg",
+      "sha256": "fb98477cc3fb5f1a960b5f2985594056e981d97514e342f11e2b9f12d54c95eb"
+    },
+    "prompt": "A wide shot of a tall wild hedgerow beside a country dirt track at first light, just outside a small medieval village whose thatched roofs show behind it; four small natural blackbirds are scattered unevenly in the hedge among red hawthorn berries, one singing on a top twig, one pecking a berry, one half hidden in the leaves, one landing with open wings. Each is a small slender songbird with matt black feathers, a slim bright orange-yellow beak clearly visible in profile and a thin yellow ring around the eye. A thin flat layer of calm mist lies over the far meadow, warm pale gold light on the horizon. The track is deserted. Rendered as a dark-fantasy Franco-Belgian graphic-novel illustration with thick, confident black ink outlines and flat cel-shaded color fills with hard-edged shadows. The palette is anchored in deep obsidian blue (#0B0F19) with electric-blue rim light and high-contrast volumetric lighting; the edges of the frame fall off into darkness like a soft vignette so the art blends into a dark app background. A full-bleed widescreen 4:3 landscape composition that fills the entire frame edge to edge, cinematic and immersive.",
+    "seed": 3022092712,
+    "width": 1024,
+    "height": 768,
+    "generated": "2026-12-22",
+    "reencoded": "cwebp -q 85"
+  },
+  "assets/images/road/boat_beach.webp": {
+    "model": "flux-3-image-klein",
+    "provider": "Black Forest Labs (direct API)",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
+    "signed_original": {
+      "file": "512801f0716befa0.jpg",
+      "sha256": "512801f0716befa0dd3044f60c5b92b1d963fc1fbde152b85528a72174318e62"
+    },
+    "prompt": "A wide shot of a quiet sandy beach at last light where a dirt track ends in the sand, small wooden fishing boats pulled ashore, nets drying on posts, one lit lantern on a boat's bow, calm dark sea and a thin orange horizon. The beach is deserted. Rendered as a dark-fantasy Franco-Belgian graphic-novel illustration with thick, confident black ink outlines and flat cel-shaded color fills with hard-edged shadows. The palette is anchored in deep obsidian blue (#0B0F19) with electric-blue rim light and high-contrast volumetric lighting; the edges of the frame fall off into darkness like a soft vignette so the art blends into a dark app background. A full-bleed widescreen 4:3 landscape composition that fills the entire frame edge to edge, cinematic and immersive.",
+    "seed": 1254448058,
+    "width": 1024,
+    "height": 768,
+    "generated": "2026-12-22",
+    "reencoded": "cwebp -q 85"
+  },
+  "assets/images/road/cold_foundry.webp": {
+    "model": "flux-3-image-klein",
+    "provider": "Black Forest Labs (direct API)",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
+    "signed_original": {
+      "file": "43a0aea9d9e61ddd.jpg",
+      "sha256": "43a0aea9d9e61ddd8489b7af32c85580d55ab4e4ec4534cd4e888c1ed95fa6bb"
+    },
+    "prompt": "A wide interior shot of a huge abandoned medieval foundry at night, a row of cold black brick furnaces with dead hearths, cobwebbed bellows and rusted ladles, moonlight falling through the broken roof; in the open mouth of the largest furnace one white barn owl sits on a nest of straw, softly lit. The foundry is deserted. Rendered as a dark-fantasy Franco-Belgian graphic-novel illustration with thick, confident black ink outlines and flat cel-shaded color fills with hard-edged shadows. The palette is anchored in deep obsidian blue (#0B0F19) with electric-blue rim light and high-contrast volumetric lighting; the edges of the frame fall off into darkness like a soft vignette so the art blends into a dark app background. A full-bleed widescreen 4:3 landscape composition that fills the entire frame edge to edge, cinematic and immersive.",
+    "seed": 1858459320,
+    "width": 1024,
+    "height": 768,
+    "generated": "2026-12-22",
+    "reencoded": "cwebp -q 85"
+  },
+  "assets/images/road/drowned_quarries.webp": {
+    "model": "flux-3-image-klein",
+    "provider": "Black Forest Labs (direct API)",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
+    "signed_original": {
+      "file": "163ecbb8f38514f3.jpg",
+      "sha256": "163ecbb8f38514f3c46b17c9bd8316088f3981d20b8ddbf8fcf4b2fb8cefa98c"
+    },
+    "prompt": "A wide shot of an abandoned stone quarry filled with still dark blue water at twilight, cut stone steps going down under the surface, an old wooden crane leaning over it, a simple fishing rod propped on a rock beside the water, the moon reflected. The quarry is deserted. Rendered as a dark-fantasy Franco-Belgian graphic-novel illustration with thick, confident black ink outlines and flat cel-shaded color fills with hard-edged shadows. The palette is anchored in deep obsidian blue (#0B0F19) with electric-blue rim light and high-contrast volumetric lighting; the edges of the frame fall off into darkness like a soft vignette so the art blends into a dark app background. A full-bleed widescreen 4:3 landscape composition that fills the entire frame edge to edge, cinematic and immersive.",
+    "seed": 1686067427,
+    "width": 1024,
+    "height": 768,
+    "generated": "2026-12-22",
+    "reencoded": "cwebp -q 85"
+  },
+  "assets/images/road/fern_clearing.webp": {
+    "model": "flux-3-image-klein",
+    "provider": "Black Forest Labs (direct API)",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
+    "signed_original": {
+      "file": "de4740bc64bbaf84.jpg",
+      "sha256": "de4740bc64bbaf84e29a6c3a990365b0887d2093fc66b9b256f351d4056bdf12"
+    },
+    "prompt": "A wide shot of a forest clearing filled with very tall green ferns that reach over the track, a shaft of cold light falling through the canopy. In the centre stands an old wooden direction sign: a post with one wide arrow-shaped plank nailed across its top, the plank bare weathered wood, the post freshly set upright with new earth and a few stones packed at its foot, ferns covering its lower half. The clearing is deserted. Rendered as a dark-fantasy Franco-Belgian graphic-novel illustration with thick, confident black ink outlines and flat cel-shaded color fills with hard-edged shadows. The palette is anchored in deep obsidian blue (#0B0F19) with electric-blue rim light and high-contrast volumetric lighting; the edges of the frame fall off into darkness like a soft vignette so the art blends into a dark app background. A full-bleed widescreen 4:3 landscape composition that fills the entire frame edge to edge, cinematic and immersive.",
+    "seed": 1085702303,
+    "width": 1024,
+    "height": 768,
+    "generated": "2026-12-22",
+    "reencoded": "cwebp -q 85"
+  },
+  "assets/images/road/forgotten_orchard.webp": {
+    "model": "flux-3-image-klein",
+    "provider": "Black Forest Labs (direct API)",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
+    "signed_original": {
+      "file": "b66a4b95c085aa05.jpg",
+      "sha256": "b66a4b95c085aa0524077f3a901f6d19dafcc57facdf8d943534cb7ea323024c"
+    },
+    "prompt": "A wide shot of an old overgrown apple orchard at dusk, gnarled untrimmed trees heavy with glowing red apples, windfalls in the tall grass, a broken wooden ladder leaning on one trunk and a low dry-stone wall along the track. The orchard is deserted. Rendered as a dark-fantasy Franco-Belgian graphic-novel illustration with thick, confident black ink outlines and flat cel-shaded color fills with hard-edged shadows. The palette is anchored in deep obsidian blue (#0B0F19) with electric-blue rim light and high-contrast volumetric lighting; the edges of the frame fall off into darkness like a soft vignette so the art blends into a dark app background. A full-bleed widescreen 4:3 landscape composition that fills the entire frame edge to edge, cinematic and immersive.",
+    "seed": 1877466620,
+    "width": 1024,
+    "height": 768,
+    "generated": "2026-12-22",
+    "reencoded": "cwebp -q 85"
+  },
+  "assets/images/road/grey_cliffs.webp": {
+    "model": "flux-3-image-klein",
+    "provider": "Black Forest Labs (direct API)",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
+    "signed_original": {
+      "file": "dfdc36ba4163ebd7.jpg",
+      "sha256": "dfdc36ba4163ebd78aecb03efcd18f13bcb6189575cf2643ef4bbb6f353ac9b8"
+    },
+    "prompt": "A wide shot along tall grey sea cliffs at dawn, white gulls on ledges and nests in the rock, a dirt track following the cliff top, sea mist hiding the water below. The cliff top is deserted. Rendered as a dark-fantasy Franco-Belgian graphic-novel illustration with thick, confident black ink outlines and flat cel-shaded color fills with hard-edged shadows. The palette is anchored in deep obsidian blue (#0B0F19) with electric-blue rim light and high-contrast volumetric lighting; the edges of the frame fall off into darkness like a soft vignette so the art blends into a dark app background. A full-bleed widescreen 4:3 landscape composition that fills the entire frame edge to edge, cinematic and immersive.",
+    "seed": 3467560027,
+    "width": 1024,
+    "height": 768,
+    "generated": "2026-12-22",
+    "reencoded": "cwebp -q 85"
+  },
+  "assets/images/road/old_forest_edge.webp": {
+    "model": "flux-3-image-klein",
+    "provider": "Black Forest Labs (direct API)",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
+    "signed_original": {
+      "file": "5da4d63503909c32.jpg",
+      "sha256": "5da4d63503909c322e76ce3e995804998d4f9e804a7932ada7cbc1b5ac88721f"
+    },
+    "prompt": "A wide shot of the place where open meadow ends and an immense ancient forest begins at dusk, trunks as wide as houses standing like a wall, a dirt track slipping between two giant roots into blue darkness with a few fireflies. One majestic powerful adult stag with a deep chest, a thick dark neck mane, muted dark brown fur in shadow and great branching pale antlers stands calmly on the track between the two roots, head raised, looking towards the viewer, his antlers clearly outlined against pale blue mist. The meadow is otherwise deserted. Rendered as a dark-fantasy Franco-Belgian graphic-novel illustration with thick, confident black ink outlines and flat cel-shaded color fills with hard-edged shadows. The palette is anchored in deep obsidian blue (#0B0F19) with electric-blue rim light and high-contrast volumetric lighting; the edges of the frame fall off into darkness like a soft vignette so the art blends into a dark app background. A full-bleed widescreen 4:3 landscape composition that fills the entire frame edge to edge, cinematic and immersive.",
+    "seed": 4273066552,
+    "width": 1024,
+    "height": 768,
+    "generated": "2026-12-22",
+    "reencoded": "cwebp -q 85"
+  },
+  "assets/images/road/wind_pass.webp": {
+    "model": "flux-3-image-klein",
+    "provider": "Black Forest Labs (direct API)",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
+    "signed_original": {
+      "file": "96cf83102cb8ec44.jpg",
+      "sha256": "96cf83102cb8ec447b9c0b194903d501d7d86a5bd50ac1baadbce82444df8d0d"
+    },
+    "prompt": "A wide shot of a narrow rocky mountain pass at dusk, grass and a few bent pines all blown the same way, streaming clouds rushing between two dark cliffs, a small cairn beside the track, a valley far below. The pass is deserted. Rendered as a dark-fantasy Franco-Belgian graphic-novel illustration with thick, confident black ink outlines and flat cel-shaded color fills with hard-edged shadows. The palette is anchored in deep obsidian blue (#0B0F19) with electric-blue rim light and high-contrast volumetric lighting; the edges of the frame fall off into darkness like a soft vignette so the art blends into a dark app background. A full-bleed widescreen 4:3 landscape composition that fills the entire frame edge to edge, cinematic and immersive.",
+    "seed": 1483251870,
+    "width": 1024,
+    "height": 768,
+    "generated": "2026-12-22",
+    "reencoded": "cwebp -q 85"
+  },
   "assets/images/village/buildings/armory.webp": {
     "model": "flux-2-pro-preview",
     "provider": "Black Forest Labs (direct API)",

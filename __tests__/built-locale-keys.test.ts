@@ -1,5 +1,6 @@
 import * as fs from "node:fs";
 import * as path from "node:path";
+import { ROAD_PLACES } from "@/constants/roadPlaces";
 import { buildingCodes, muscleCodes, questArchetypes, questType } from "@/db/schema";
 
 /**
@@ -22,6 +23,8 @@ const BUILT: Record<string, readonly string[]> = {
   "village.iso.legende.": buildingCodes.flatMap((c) =>
     ["rough", "solid", "grand"].map((s) => `${c}.${s}`),
   ),
+  // components/session/RoadPlaceLine.tsx and components/village/RoadPlaces.tsx.
+  "road.places.": ROAD_PLACES.flatMap((p) => [`${p.slug}.name`, `${p.slug}.line`]),
 };
 
 const LOCALES = ["en", "fr", "de", "es", "ru", "zh"] as const;

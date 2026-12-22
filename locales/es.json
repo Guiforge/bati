@@ -3892,5 +3892,53 @@
     "status": "{{sent}}, {{waiting}}",
     "sends_label": "Qué envía Bati",
     "sends": "El nombre de cada sesión, su inicio y su fin, y las repeticiones o los segundos de cada movimiento. En caminatas, carreras y salidas en bici, la distancia, y la ruta si lo permites. Una sesión anotada después se queda en Bati. Ni calorías ni frecuencia cardiaca: Bati no conoce tu peso ni tu pulso."
+  },
+  "road": {
+    "arrived": "Nuevo lugar",
+    "next": "Próximo lugar: {{place}}, faltan {{distance}}",
+    "places_title": "Los lugares del camino",
+    "unreached_a11y": "Lugar por descubrir, {{leagues}}",
+    "places": {
+      "blackbird_hedge": {
+        "name": "El Seto de los mirlos",
+        "line": "Los mirlos callan cuando pasas y luego cantan todavía más fuerte."
+      },
+      "forgotten_orchard": {
+        "name": "El Huerto olvidado",
+        "line": "Ya nadie poda estos manzanos. Dan manzanas igualmente."
+      },
+      "bare_hills": {
+        "name": "Las Colinas peladas",
+        "line": "Desde aquí arriba se ven humear todas las chimeneas del pueblo."
+      },
+      "drowned_quarries": {
+        "name": "Las Canteras inundadas",
+        "line": "La lluvia llenó los viejos hoyos. Dicen que allí se pesca."
+      },
+      "cold_foundry": {
+        "name": "La Fundición fría",
+        "line": "Los hornos se apagaron hace mucho. Una lechuza se quedó con el más grande."
+      },
+      "old_forest_edge": {
+        "name": "La Linde del viejo bosque",
+        "line": "Los mapas acaban aquí. El bosque estaba antes que ellos."
+      },
+      "fern_clearing": {
+        "name": "El Claro de los helechos",
+        "line": "Los helechos tapaban el cartel. Alguien lo ha enderezado para ti."
+      },
+      "wind_pass": {
+        "name": "El Paso del viento",
+        "line": "El viento pasa por aquí antes de ir a sacudir el molino."
+      },
+      "grey_cliffs": {
+        "name": "Los Acantilados grises",
+        "line": "Las gaviotas anidan en la roca. El mar se oye antes de verse."
+      },
+      "boat_beach": {
+        "name": "La Playa de las barcas",
+        "line": "El camino llega a la arena. Un pescador ya conoce tu pueblo."
+      }
+    }
   }
 }

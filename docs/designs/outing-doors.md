@@ -44,7 +44,8 @@ et c'est le parcours qui manque totalement.
 - Pas de carte pendant la sortie (batterie). La carte du récap, ses couleurs d'allure et ses
   pastilles de lieue ne bougent pas. *Levée le 11/09 : une carte suit maintenant le héros pendant
   la sortie (`components/session/LiveMap.tsx`), l'écran n'est toujours pas maintenu allumé.*
-- Les lieues, le Grand Chemin et le serment en lieues restent la récompense.
+- Les lieues, le Grand Chemin et le serment en lieues restent la récompense. *Depuis le 22/12 le
+  chemin a dix lieux, montrés au récap et au village, jamais pendant la sortie.*
 - Copie : pas de tiret cadratin, `tu` partout, `__tests__/locale-style.test.ts` fait foi.
 - Le service Kotlin (`BatiLocationService.kt`) est hors de portée des tests jest : tout ce qui y
   entre se vérifie sur un appareil.

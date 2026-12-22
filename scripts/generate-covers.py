@@ -351,6 +351,58 @@ COVERS = [
      "A wide shot of a windswept upland trail at dawn: a thin track running along a ridge line "
      "between heather and bare rock, a wooden signal tower on the next hill, cold clear air and "
      "long shadows. The ridge is deserted, no people."),
+    # The ten places of the High Road, in the order an outing reaches them (docs/product/lore.md § 2).
+    ("blackbird_hedge", "road",
+     "A wide shot of a tall wild hedgerow beside a country dirt track at first light, just outside "
+     "a small medieval village whose thatched roofs show behind it; four small natural blackbirds "
+     "are scattered unevenly in the hedge among red hawthorn berries, one singing on a top twig, "
+     "one pecking a berry, one half hidden in the leaves, one landing with open wings. Each is a small "
+     "slender songbird with matt black feathers, a slim bright orange-yellow beak clearly visible "
+     "in profile and a thin yellow ring around the eye. A thin flat layer of calm mist lies over the far meadow, warm pale gold "
+     "light on the horizon. The track is deserted."),
+    ("forgotten_orchard", "road",
+     "A wide shot of an old overgrown apple orchard at dusk, gnarled untrimmed trees heavy with "
+     "glowing red apples, windfalls in the tall grass, a broken wooden ladder leaning on one trunk "
+     "and a low dry-stone wall along the track. The orchard is deserted."),
+    ("bare_hills", "road",
+     "A wide shot from the top of smooth grassy treeless hills at blue hour, a pale dirt track "
+     "running down towards a small medieval village far below, thin columns of smoke rising from "
+     "its many chimneys and its windows lit amber. The hills are deserted."),
+    ("drowned_quarries", "road",
+     "A wide shot of an abandoned stone quarry filled with still dark blue water at twilight, cut "
+     "stone steps going down under the surface, an old wooden crane leaning over it, a simple "
+     "fishing rod propped on a rock beside the water, the moon reflected. The quarry is deserted."),
+    ("cold_foundry", "road",
+     "A wide interior shot of a huge abandoned medieval foundry at night, a row of cold black "
+     "brick furnaces with dead hearths, cobwebbed bellows and rusted ladles, moonlight falling "
+     "through the broken roof; in the open mouth of the largest furnace one white barn owl sits on "
+     "a nest of straw, softly lit. The foundry is deserted."),
+    ("old_forest_edge", "road",
+     "A wide shot of the place where open meadow ends and an immense ancient forest begins at "
+     "dusk, trunks as wide as houses standing like a wall, a dirt track slipping between two giant "
+     "roots into blue darkness with a few fireflies. One majestic powerful adult stag with a deep "
+     "chest, a thick dark neck mane, muted dark brown fur in shadow and great branching pale "
+     "antlers stands calmly on the track between the two roots, head raised, looking towards the "
+     "viewer, his antlers clearly outlined against pale blue mist. The meadow is otherwise "
+     "deserted."),
+    ("fern_clearing", "road",
+     "A wide shot of a forest clearing filled with very tall green ferns that reach over the "
+     "track, a shaft of cold light falling through the canopy. In the centre stands an old wooden "
+     "direction sign: a post with one wide arrow-shaped plank nailed across its top, the plank "
+     "bare weathered wood, the post freshly set upright with new earth and a few stones packed at "
+     "its foot, ferns covering its lower half. The clearing is deserted."),
+    ("wind_pass", "road",
+     "A wide shot of a narrow rocky mountain pass at dusk, grass and a few bent pines all blown "
+     "the same way, streaming clouds rushing between two dark cliffs, a small cairn beside the "
+     "track, a valley far below. The pass is deserted."),
+    ("grey_cliffs", "road",
+     "A wide shot along tall grey sea cliffs at dawn, white gulls on ledges and nests in the rock, "
+     "a dirt track following the cliff top, sea mist hiding the water below. The cliff top is "
+     "deserted."),
+    ("boat_beach", "road",
+     "A wide shot of a quiet sandy beach at last light where a dirt track ends in the sand, small "
+     "wooden fishing boats pulled ashore, nets drying on posts, one lit lantern on a boat's bow, "
+     "calm dark sea and a thin orange horizon. The beach is deserted."),
 ]
 
 

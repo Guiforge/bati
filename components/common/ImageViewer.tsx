@@ -1,7 +1,7 @@
 import { Image } from "expo-image";
 import { Modal, Pressable } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { YStack } from "tamagui";
+import { Theme, YStack } from "tamagui";
 import { Text } from "@/components/common/Text";
 import { rawColors } from "@/constants/rawColors";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
@@ -16,11 +16,14 @@ import { useReducedMotion } from "@/hooks/useReducedMotion";
 export function ImageViewer({
   source,
   name,
+  caption,
   visible,
   onClose,
 }: {
   source: number;
   name: string;
+  /** One line under the name. */
+  caption?: string;
   visible: boolean;
   onClose: () => void;
 }) {
@@ -38,7 +41,7 @@ export function ImageViewer({
         style={{ flex: 1, backgroundColor: rawColors.bgDark }}
         onPress={onClose}
         accessibilityRole="button"
-        accessibilityLabel={name}
+        accessibilityLabel={caption ? `${name}. ${caption}` : name}
       >
         <Image
           source={source}
@@ -46,11 +49,19 @@ export function ImageViewer({
           contentFit="contain"
           transition={reducedMotion ? 0 : 150}
         />
-        <YStack position="absolute" b={insets.bottom + 24} l="4" r="4" items="center">
-          <Text fontFamily="heading" fontWeight="700" fontSize={24} color="text">
-            {name}
-          </Text>
-        </YStack>
+        {/* The backdrop is always dark, even opened from the parchment card. */}
+        <Theme name="dark">
+          <YStack position="absolute" b={insets.bottom + 24} l="4" r="4" items="center">
+            <Text fontFamily="heading" fontWeight="700" fontSize={24} color="text">
+              {name}
+            </Text>
+            {caption ? (
+              <Text fontSize={15} color="textSecondary" style={{ textAlign: "center" }}>
+                {caption}
+              </Text>
+            ) : null}
+          </YStack>
+        </Theme>
       </Pressable>
     </Modal>
   );

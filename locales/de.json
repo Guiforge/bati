@@ -3764,5 +3764,53 @@
     "status": "{{sent}}, {{waiting}}",
     "sends_label": "Was Bati sendet",
     "sends": "Name, Beginn und Ende jeder Einheit und die Wiederholungen oder Sekunden jeder Übung. Bei Spaziergängen, Läufen und Radtouren die Strecke und, wenn du es erlaubst, die Route. Eine nachträglich eingetragene Einheit bleibt in Bati. Keine Kalorien und keine Herzfrequenz: Bati kennt weder dein Gewicht noch deinen Puls."
+  },
+  "road": {
+    "arrived": "Neuer Ort",
+    "next": "Nächster Ort: {{place}}, noch {{distance}}",
+    "places_title": "Orte an der Straße",
+    "unreached_a11y": "Unentdeckter Ort, {{leagues}}",
+    "places": {
+      "blackbird_hedge": {
+        "name": "Die Amselhecke",
+        "line": "Die Amseln verstummen, wenn du vorbeigehst, und legen dann erst richtig los."
+      },
+      "forgotten_orchard": {
+        "name": "Der vergessene Obstgarten",
+        "line": "Niemand schneidet diese Apfelbäume mehr. Sie tragen trotzdem."
+      },
+      "bare_hills": {
+        "name": "Die kahlen Hügel",
+        "line": "Von hier oben siehst du jeden Schornstein im Dorf rauchen."
+      },
+      "drowned_quarries": {
+        "name": "Die gefluteten Steinbrüche",
+        "line": "Der Regen hat die alten Gruben gefüllt. Angeblich angelt hier jemand."
+      },
+      "cold_foundry": {
+        "name": "Die kalte Gießerei",
+        "line": "Die Öfen sind längst erloschen. Eine Eule ist in den größten eingezogen."
+      },
+      "old_forest_edge": {
+        "name": "Der Rand des alten Waldes",
+        "line": "Hier enden die Karten. Der Wald war vor ihnen da."
+      },
+      "fern_clearing": {
+        "name": "Die Farnlichtung",
+        "line": "Der Farn hatte das Schild verdeckt. Jemand hat es für dich aufgerichtet."
+      },
+      "wind_pass": {
+        "name": "Der Windpass",
+        "line": "Der Wind kommt hier durch, bevor er an der Mühle rüttelt."
+      },
+      "grey_cliffs": {
+        "name": "Die grauen Klippen",
+        "line": "Möwen nisten im Fels. Du hörst das Meer, bevor du es siehst."
+      },
+      "boat_beach": {
+        "name": "Der Bootsstrand",
+        "line": "Der Weg endet im Sand. Ein Fischer kennt dein Dorf schon."
+      }
+    }
   }
 }

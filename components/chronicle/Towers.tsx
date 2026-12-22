@@ -6,6 +6,7 @@ import { getDateTimeFormat } from "@/constants/dateFormatters";
 import { rawColors } from "@/constants/rawColors";
 import { bestMonth, type ChronicleMonth } from "@/db/chroniclePanels";
 import { useSettingsStore } from "@/stores/settings";
+import { monthName } from "./monthWords";
 
 const LETTERS = 26;
 /** The sprite's third pose, sitting: 115 of its 471 px across, from 350. */
@@ -27,12 +28,17 @@ export function Towers({
   const language = useSettingsStore((s) => s.language);
   const ground = height - LETTERS;
   const slot = (width - 20) / months.length;
-  const tower = Math.min(24, slot - 4);
+  // A month told alone: one tower, wide enough to hold the picture.
+  const alone = months.length === 1 && !small;
+  const tower = alone ? 72 : Math.min(24, slot - 4);
   const most = Math.max(...months.map((m) => m.sessions));
-  const crown = small ? 14 : 28;
-  const cat = small ? 0 : 30;
+  const crown = small ? 14 : alone ? 44 : 28;
+  const cat = small ? 0 : alone ? 48 : 30;
   // Two stones a course. A very full month sets the course's height, or it would leave the picture.
-  const course = Math.min(small ? 7 : 20, (ground - crown - cat - 8) / Math.ceil(most / 2));
+  const course = Math.min(
+    small ? 7 : alone ? 26 : 20,
+    (ground - crown - cat - 8) / Math.ceil(most / 2),
+  );
   const best = bestMonth(months);
   const built = months.map((month, i) => {
     const x = 10 + slot * (i + 0.5) - tower / 2;
@@ -107,7 +113,9 @@ export function Towers({
           maxFontSizeMultiplier={1.2}
           style={{ textAlign: "center" }}
         >
-          {getDateTimeFormat(language, { month: "narrow" }).format(month.start)}
+          {alone
+            ? monthName(language, month.start)
+            : getDateTimeFormat(language, { month: "narrow" }).format(month.start)}
         </NMuted>
       ))}
       {top && !small ? <Cat x={top.x + tower / 2} y={top.y} size={cat} /> : null}

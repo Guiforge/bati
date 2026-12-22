@@ -2762,6 +2762,23 @@
     "records_other": "条纪录",
     "bosses_other": "个 Boss 被击败",
     "flame_days_other": "天，最长火焰",
+    "month": {
+      "open": "一张图看你的这个月",
+      "closed": "每月的图片在下个月的前七天开放。",
+      "sub": "{{month}}：{{sessions}}",
+      "before": "之前",
+      "bosses_window": "我从窗口全看见了。我只开了一扇窗板。",
+      "bosses_door": "有人敲门，是你去开的。",
+      "path_steps": "整条路线，一直到顶。我在下面数着台阶。",
+      "path_far": "你在上面，老远就能看见。从我的窗口也能看见。",
+      "exercise_twice": "我记了两遍，以防写错。",
+      "exercise_page": "我只好重写这一页。数字又涨了。",
+      "village_drawing": "月初我画下了村子。现在我的画已经不对了。",
+      "village_noise": "我窗下很吵。村子在变大。",
+      "tower_plain": "每次训练，砌上一块石头。Tiggy 在检查最后一块。",
+      "tower_watch": "每次训练，砌上一块石头。Tiggy 在上面看着工地。",
+      "tower_seat": "每次训练，砌上一块石头。Tiggy 占了最好的位置。"
+    },
     "panels": {
       "previous": "上一张",
       "next": "下一张",

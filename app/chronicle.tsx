@@ -1,9 +1,10 @@
+import { useLocalSearchParams } from "expo-router";
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useWindowDimensions, View, type ViewInstance } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { YStack } from "tamagui";
-import { panelsOf } from "@/components/chronicle/panels";
+import { monthPanelOf, panelsOf } from "@/components/chronicle/panels";
 import { Turner } from "@/components/chronicle/Turner";
 import {
   type VillagePicture,
@@ -18,7 +19,7 @@ import { Share2 } from "@/components/icons";
 import { NMuted, NPage, NText } from "@/components/journal/nocturne";
 import { ChronicleCard } from "@/components/share/ChronicleCard";
 import { MAX_CARD, sendCard } from "@/components/share/sendCard";
-import { type Chronicle, chronicleWindow, getChronicle } from "@/db/chronicle";
+import { type Chronicle, chronicleWindow, getChronicle, monthToOpen } from "@/db/chronicle";
 import { reportError } from "@/src/reportError";
 
 /**
@@ -40,25 +41,31 @@ const AROUND_PANEL = 58 + 6 + 56 + 8 + 8 + 48;
  * The year's chronicle, one panel at a time, each a picture to send, down to the final one that
  * holds the whole year. Opened from the Journal in December and January only (`chronicleToOpen`);
  * read on the phone from the journal, and sent as the panel on screen.
+ *
+ * With `?span=month`, the month just finished in a single panel, for its first days (`monthToOpen`).
  */
 export default function ChronicleScreen() {
   const { t } = useTranslation();
   const { width } = useWindowDimensions();
   const cardWidth = Math.min(width - 22, MAX_CARD);
+  const { span } = useLocalSearchParams<{ span?: string }>();
+  const month = span === "month";
+  const closed = month ? "chronicle.month.closed" : "chronicle.closed";
   const [loaded, setLoaded] = useState<Loaded>({ status: "loading" });
   useEffect(() => {
-    const window = chronicleWindow(new Date());
-    if (!window) {
-      setLoaded({ status: "closed" });
-      return;
-    }
-    getChronicle(window)
-      .then((chronicle) => setLoaded({ status: "ready", year: window.year, chronicle }))
+    const read = async (): Promise<Loaded> => {
+      const now = new Date();
+      const window = month ? await monthToOpen(now) : chronicleWindow(now);
+      if (!window) return { status: "closed" };
+      return { status: "ready", year: window.year, chronicle: await getChronicle(window) };
+    };
+    read()
+      .then(setLoaded)
       .catch((error: unknown) => {
         reportError("chronicle.load", error);
         setLoaded({ status: "failed" });
       });
-  }, []);
+  }, [month]);
 
   if (loaded.status !== "ready" || !loaded.chronicle) {
     return (
@@ -73,18 +80,18 @@ export default function ChronicleScreen() {
           </NMuted>
         ) : (
           <NMuted testID={`chronicle-${loaded.status}`} mt={11}>
-            {t(loaded.status === "closed" ? "chronicle.closed" : "common.error")}
+            {t(loaded.status === "closed" ? closed : "common.error")}
           </NMuted>
         )}
       </NPage>
     );
   }
 
-  return <Year chronicle={loaded.chronicle} />;
+  return <Pictures chronicle={loaded.chronicle} month={month} />;
 }
 
 /** The panels, and the one on screen to send. */
-function Year({ chronicle }: { chronicle: Chronicle }) {
+function Pictures({ chronicle, month }: { chronicle: Chronicle; month: boolean }) {
   const { t } = useTranslation();
   const { showError } = useToast();
   const { width, height } = useWindowDimensions();
@@ -113,10 +120,12 @@ function Year({ chronicle }: { chronicle: Chronicle }) {
     setBusy(false);
   };
 
-  const panels = panelsOf(chronicle);
+  const panels = month ? [monthPanelOf(chronicle)] : panelsOf(chronicle);
   const kind = panels[index] ?? "final";
   const last = panels.length - 1;
-  const shots: VillageShot[] = [{ at: chronicle.to, tier: chronicle.villageTier }];
+  // The year's final picture always shows the village; a month draws it only to tell it.
+  const shots: VillageShot[] =
+    month && kind !== "village" ? [] : [{ at: chronicle.to, tier: chronicle.villageTier }];
   if (panels.includes("village") && chronicle.startTier !== chronicle.villageTier) {
     shots.push({ at: new Date(chronicle.since.getTime() - 1), tier: chronicle.startTier });
   }
@@ -187,6 +196,7 @@ function Year({ chronicle }: { chronicle: Chronicle }) {
               key={kind}
               kind={kind}
               chronicle={chronicle}
+              month={month}
               width={cardWidth}
               height={panelHeight}
               village={village}

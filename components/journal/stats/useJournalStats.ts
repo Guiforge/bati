@@ -1,7 +1,7 @@
 import { useFocusEffect } from "expo-router";
 import { useCallback, useRef, useState } from "react";
 import { type AchievementProgress, getAllAchievementsWithProgress } from "@/db/achievements";
-import { type ChronicleWindow, chronicleToOpen } from "@/db/chronicle";
+import { type ChronicleWindow, chronicleToOpen, monthToOpen } from "@/db/chronicle";
 import { dayKey } from "@/db/dates";
 import { countHandEntriesSince } from "@/db/handEntries";
 import {
@@ -68,6 +68,8 @@ export type JournalStats = {
   bosses: number;
   /** The year the Journal's door offers, in December and January, when it holds a session. */
   chronicle: ChronicleWindow | null;
+  /** The month just finished, for its first days after, when it holds enough to make a picture. */
+  monthPicture: ChronicleWindow | null;
 };
 
 async function loadJournalStats(): Promise<JournalStats> {
@@ -93,6 +95,7 @@ async function loadJournalStats(): Promise<JournalStats> {
     achievements,
     kills,
     chronicle,
+    monthPicture,
     hardSets,
     handInWindow,
     lightWeek,
@@ -112,6 +115,7 @@ async function loadJournalStats(): Promise<JournalStats> {
     getAllAchievementsWithProgress(),
     getBossKills(),
     chronicleToOpen(now),
+    monthToOpen(now),
     hardSetsByPattern(weekFrom),
     countHandEntriesSince(weekFrom),
     isLightWeekRunning(now),
@@ -167,6 +171,7 @@ async function loadJournalStats(): Promise<JournalStats> {
     },
     bosses: kills.length,
     chronicle,
+    monthPicture,
   };
 }
 

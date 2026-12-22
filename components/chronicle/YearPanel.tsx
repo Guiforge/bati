@@ -20,6 +20,7 @@ import type { AppLanguage } from "@/src/i18n/deviceLanguage";
 import { localizedName } from "@/src/i18n/localized";
 import { useSettingsStore } from "@/stores/settings";
 import { pictureOf, reached } from "./exerciseWords";
+import { monthName, monthWords, type Said } from "./monthWords";
 import { Panel, PanelImage, type PanelSize } from "./Panel";
 import type { PanelKind } from "./panels";
 import { Towers } from "./Towers";
@@ -35,6 +36,8 @@ type Props = PanelSize & {
   onPainted: () => void;
   /** The village at the close of the year, then at its start. */
   village: readonly VillagePicture[];
+  /** The month's own words, when the panel stands for one and not for the year. */
+  said?: Said;
 };
 
 /** The line a chronicle opens a span with: the year's start, or the hero's when they came during it. */
@@ -43,12 +46,11 @@ const arrivedInYear = ({ since }: Chronicle) => since.getMonth() > 0 || since.ge
 /** The village as the year found it, small in the corner of the one it became. */
 function Before({
   chronicle,
-  t,
-  arrived,
+  label,
   picture,
   onSettled,
-}: Pick<Props, "chronicle" | "t"> & {
-  arrived: boolean;
+}: Pick<Props, "chronicle"> & {
+  label: string;
   picture: VillagePicture;
   onSettled: () => void;
 }) {
@@ -71,13 +73,13 @@ function Before({
         />
       </View>
       <NMuted color="text" px={4} pt={2} maxFontSizeMultiplier={1.2}>
-        {t(arrived ? "chronicle.panels.arrival" : "chronicle.panels.january")}
+        {label}
       </NMuted>
     </YStack>
   );
 }
 
-function VillagePanel({ chronicle, t, language, onPainted, village, ...size }: Props) {
+function VillagePanel({ chronicle, t, language, onPainted, village, said, ...size }: Props) {
   const { startTier, villageTier, year } = chronicle;
   const grew = startTier !== villageTier;
   const settled = useSettled(grew ? 2 : 1, onPainted);
@@ -99,6 +101,7 @@ function VillagePanel({ chronicle, t, language, onPainted, village, ...size }: P
             )
           : undefined
       }
+      {...said}
     >
       <VillageImage
         testID="chronicle-village"
@@ -106,17 +109,34 @@ function VillagePanel({ chronicle, t, language, onPainted, village, ...size }: P
         tier={villageTier}
         onSettled={settled}
       />
-      {grew ? <Before {...{ chronicle, t, arrived }} picture={before} onSettled={settled} /> : null}
+      {grew ? (
+        <Before
+          chronicle={chronicle}
+          label={
+            said?.before ?? t(arrived ? "chronicle.panels.arrival" : "chronicle.panels.january")
+          }
+          picture={before}
+          onSettled={settled}
+        />
+      ) : null}
     </Panel>
   );
 }
 
-function MonthsPanel({ chronicle, t, language, unit, onPainted, village: _, ...size }: Props) {
+function MonthsPanel({
+  chronicle,
+  t,
+  language,
+  unit,
+  onPainted,
+  village: _,
+  said,
+  ...size
+}: Props) {
   useSettled(0, onPainted);
   const [art, setArt] = useState(0);
   const best = bestMonth(chronicle.months);
   const [sessions] = chronicleStats(chronicle, t, language, unit);
-  const month = best && formatDay(language, best.start, { month: "long" });
   return (
     <Panel
       {...size}
@@ -124,13 +144,14 @@ function MonthsPanel({ chronicle, t, language, unit, onPainted, village: _, ...s
       caption={t(best ? "chronicle.panels.months_caption_cat" : "chronicle.panels.months_caption")}
       title={`${sessions?.value} ${sessions?.label}`}
       sub={
-        best && month
+        best
           ? t("chronicle.panels.months_best", {
-              month: month.charAt(0).toLocaleUpperCase(language) + month.slice(1),
+              month: monthName(language, best.start),
               sessions: best.sessions,
             })
           : undefined
       }
+      {...said}
     >
       <View style={StyleSheet.absoluteFill} onLayout={(e) => setArt(e.nativeEvent.layout.height)}>
         {art > 0 ? <Towers months={chronicle.months} width={size.width} height={art} /> : null}
@@ -140,7 +161,7 @@ function MonthsPanel({ chronicle, t, language, unit, onPainted, village: _, ...s
 }
 
 function ExercisePanel(props: Props & { exercise: ChronicleExercise }) {
-  const { chronicle, exercise, t, language, onPainted, width, height } = props;
+  const { chronicle, exercise, t, language, onPainted, width, height, said } = props;
   const picture = pictureOf(exercise);
   const settled = useSettled(picture ? 1 : 0, onPainted);
   const figure = reached(exercise, language);
@@ -153,6 +174,7 @@ function ExercisePanel(props: Props & { exercise: ChronicleExercise }) {
       title={localizedName(exercise.exercise, language)}
       figure={picture ? figure : undefined}
       sub={t("chronicle.panels.exercise_sub")}
+      {...said}
     >
       {picture ? (
         <PanelImage source={picture} contentFit="contain" onSettled={settled} />
@@ -206,7 +228,7 @@ function Tag({ label }: { label: string }) {
   );
 }
 
-function BossesPanel({ chronicle, t, language, onPainted, ...size }: Props) {
+function BossesPanel({ chronicle, t, language, onPainted, said, ...size }: Props) {
   const { bosses, kills, year } = chronicle;
   const shown = kills.slice(0, PORTRAITS);
   const more = kills.length - shown.length;
@@ -223,6 +245,7 @@ function BossesPanel({ chronicle, t, language, onPainted, ...size }: Props) {
           ? "chronicle.panels.bosses_sub_one_boss"
           : "chronicle.panels.bosses_sub_several",
       )}
+      {...said}
     >
       <YStack flex={1} gap={4}>
         {rowsOf(shown).map((row) => (
@@ -278,27 +301,31 @@ function featWords(feat: ChronicleFeat, { t, language, unit }: Props) {
 }
 
 function FeatPanel(props: Props & { feat: ChronicleFeat }) {
-  const { chronicle, feat, onPainted, width, height } = props;
+  const { chronicle, feat, onPainted, width, height, said } = props;
   const settled = useSettled(1, onPainted);
   const { picture, ...words } = featWords(feat, props);
   return (
-    <Panel width={width} height={height} year={chronicle.year} {...words}>
+    <Panel width={width} height={height} year={chronicle.year} {...words} {...said}>
       <PanelImage source={picture} contentPosition="top" onSettled={settled} />
     </Panel>
   );
 }
 
-/** One of the year's panels. The final picture is `ChronicleCard`, and its own screen's business. */
+/** One of the year's panels, or the month's only one. The final picture is `ChronicleCard`, and its own screen's business. */
 export function YearPanel({
   kind,
+  month = false,
   ...props
-}: Omit<Props, "t" | "language" | "unit"> & {
+}: Omit<Props, "t" | "language" | "unit" | "said"> & {
   kind: Exclude<PanelKind, "final">;
+  /** The chronicle is a month's: the panel says it. */
+  month?: boolean;
 }): ReactElement | null {
   const { t } = useTranslation();
   const language = useSettingsStore((s) => s.language);
   const unit = useSettingsStore((s) => s.distanceUnit);
-  const all = { ...props, t, language, unit };
+  const said = month ? monthWords(props.chronicle, kind, { t, language, unit }) : undefined;
+  const all = { ...props, t, language, unit, said };
   const { exercise, feat } = props.chronicle;
   if (kind === "village") return <VillagePanel {...all} />;
   if (kind === "months") return <MonthsPanel {...all} />;

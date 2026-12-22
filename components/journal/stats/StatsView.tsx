@@ -39,6 +39,7 @@ import { flameChip } from "@/db/streaks";
 import { formatCount, formatTargetValue, perSideLabel } from "@/db/targets";
 import { inSentence, localizedName, localizedTitle } from "@/src/i18n/localized";
 import { type AppLanguage, useSettingsStore } from "@/stores/settings";
+import { MonthCard } from "./MonthCard";
 import { PathCard } from "./PathCard";
 import type { JournalStats } from "./useJournalStats";
 import { wallSub } from "./wall";
@@ -895,6 +896,7 @@ export function StatsView({ stats }: { stats: JournalStats }) {
   return (
     <YStack testID="journal-stats" pb={17}>
       <Lead stats={stats} mode={mode} />
+      {stats.monthPicture ? <MonthCard window={stats.monthPicture} /> : null}
       <PathCard />
       <Wall stats={stats} mode={mode} />
       <FlameBlock stats={stats} />

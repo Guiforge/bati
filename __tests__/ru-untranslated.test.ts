@@ -59,6 +59,7 @@ const EXCEPTIONS: Record<string, string> = {
   "village.feeds_done": "'feeds: done', two placeholders",
   "duo.fold_line": "'name · state'",
   "healthExport.status": "'sent, waiting'",
+  "chronicle.month.sub": "'month: sessions'",
   // Developer-facing example values in a text field.
   "sync.serverPlaceholder": "example host name",
   "sync.webdavUrlPlaceholder": "example URL",

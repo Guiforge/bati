@@ -2981,6 +2981,23 @@
     "bosses_other": "Bosse besiegt",
     "flame_days_one": "Tag, längste Flamme",
     "flame_days_other": "Tage, längste Flamme",
+    "month": {
+      "open": "Dein Monat in einem Bild",
+      "closed": "Das Monatsbild öffnet sich in den ersten sieben Tagen des nächsten Monats.",
+      "sub": "{{month}}: {{sessions}}",
+      "before": "Vorher",
+      "bosses_window": "Ich habe alles von meinem Fenster aus gesehen. Ein Fensterladen war offen.",
+      "bosses_door": "Es hat am Tor geklopft. Du hast aufgemacht.",
+      "path_steps": "Der ganze Pfad, bis nach oben. Ich habe die Stufen von unten gezählt.",
+      "path_far": "Man sieht dich da oben von weitem. Sogar von meinem Fenster aus.",
+      "exercise_twice": "Ich habe es zweimal notiert, um sicherzugehen.",
+      "exercise_page": "Ich musste meine Seite neu schreiben. Die Zahl war schon wieder gestiegen.",
+      "village_drawing": "Am Monatsanfang habe ich das Dorf gezeichnet. Meine Zeichnung stimmt schon nicht mehr.",
+      "village_noise": "Unter meinem Fenster ist es laut. Das Dorf wächst.",
+      "tower_plain": "Ein Stein für jede Einheit. Tiggy prüft den letzten.",
+      "tower_watch": "Ein Stein für jede Einheit. Tiggy überwacht die Baustelle von oben.",
+      "tower_seat": "Ein Stein für jede Einheit. Tiggy hat sich den besten Platz genommen."
+    },
     "panels": {
       "previous": "Zurück",
       "next": "Weiter",

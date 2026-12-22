@@ -1,10 +1,12 @@
 import { act, fireEvent, render, screen } from "@testing-library/react-native";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 import { TamaguiProvider } from "tamagui";
-import "@/i18n";
 import ChronicleScreen from "@/app/chronicle";
+import { monthWords } from "@/components/chronicle/monthWords";
+import { monthPanelOf } from "@/components/chronicle/panels";
 import { getVillageTierAsset } from "@/constants/assetMap";
 import type { Chronicle } from "@/db/chronicle";
+import { i18n } from "@/i18n";
 import config from "@/tamagui.config";
 
 /**
@@ -16,10 +18,15 @@ const mockGet = jest.fn();
 const mockCapture = jest.fn();
 const mockShare = jest.fn();
 const mockShowError = jest.fn();
+let mockParams: { span?: string } = {};
+const mockMonthToOpen = jest.fn();
 const mockSettings = { language: "en", distanceUnit: "metric" };
 
 jest.mock("@/db/client", () => ({ db: {}, schema: {}, runMigrations: jest.fn() }));
-jest.mock("expo-router", () => ({ useRouter: () => ({ push: jest.fn(), back: jest.fn() }) }));
+jest.mock("expo-router", () => ({
+  useRouter: () => ({ push: jest.fn(), back: jest.fn() }),
+  useLocalSearchParams: () => mockParams,
+}));
 jest.mock("expo-localization", () => ({
   getLocales: () => [{ languageCode: "en", languageTag: "en-US" }],
 }));
@@ -29,6 +36,7 @@ jest.mock("@/stores/settings", () => ({
 jest.mock("@/db/chronicle", () => ({
   ...jest.requireActual("@/db/chronicle"),
   getChronicle: (...args: unknown[]) => mockGet(...args),
+  monthToOpen: (...args: unknown[]) => mockMonthToOpen(...args),
 }));
 jest.mock("expo-sharing", () => ({
   isAvailableAsync: () => Promise.resolve(true),
@@ -131,6 +139,7 @@ async function mount() {
 
 beforeEach(() => {
   jest.clearAllMocks();
+  mockParams = {};
   jest.useFakeTimers({ now: new Date(2026, 11, 15, 10), doNotFake: ["nextTick", "setImmediate"] });
   mockCapture.mockResolvedValue("file:///card.png");
   mockShare.mockResolvedValue(undefined);
@@ -330,5 +339,72 @@ describe("the panels", () => {
     expect(screen.getByTestId("chronicle-caption").props.accessibilityLabel).toBe(
       "I meant to train with you. I kept count from my window.",
     );
+  });
+});
+
+describe("the month's picture", () => {
+  const window = {
+    year: 2027,
+    from: new Date(2027, 0, 1),
+    to: new Date(+new Date(2027, 1, 1) - 1),
+  };
+  const january: Chronicle = {
+    ...full,
+    year: 2027,
+    since: window.from,
+    to: window.to,
+    months: [{ start: window.from, sessions: 9 }],
+  };
+  const openOn = async (chronicle: Chronicle) => {
+    mockParams = { span: "month" };
+    mockMonthToOpen.mockResolvedValue(window);
+    mockGet.mockResolvedValue(chronicle);
+    await mount();
+    await screen.findByTestId("chronicle-panel");
+    return [screen.getByTestId("chronicle-title").props.children].flat()[0];
+  };
+
+  test("tells its finest fact, and says the month and its sessions", async () => {
+    expect(await openOn(january)).toBe("3 bosses felled");
+    expect(mockGet).toHaveBeenCalledWith(window);
+    expect(screen.getByTestId("chronicle-sub").props.children).toBe("January: 9 sessions");
+    expect(screen.queryByTestId("chronicle-next")).toBeNull();
+    expect(screen.queryByTestId("chronicle-last")).toBeNull();
+    await load("chronicle-boss");
+    await press("chronicle-send");
+    expect(mockCapture).toHaveBeenCalledTimes(1);
+  });
+
+  // An outing is no feat of a month's: the exercise goes first.
+  test("no boss: the exercise, then the village that grew, then the tower alone", async () => {
+    expect(monthPanelOf({ ...january, kills: [] })).toBe("exercise");
+    expect(monthPanelOf({ ...january, kills: [], exercise: null })).toBe("village");
+    expect(
+      await openOn({ ...year, ...{ since: window.from, to: window.to }, months: january.months }),
+    ).toBe("9 sessions");
+    expect(screen.queryByTestId("chronicle-sub")).toBeNull();
+  });
+
+  test("the village that grew says before, not the first of January", async () => {
+    await openOn({ ...january, kills: [], exercise: null, feat: null });
+    expect(screen.getByText("Before")).toBeTruthy();
+    expect(screen.queryByText("Your arrival")).toBeNull();
+  });
+
+  test("the chronicler's line changes from a month to the next", () => {
+    const words = { t: i18n.t, language: "en", unit: "metric" } as const;
+    const lines = [1, 2, 3].map(
+      (m) => monthWords({ ...january, to: new Date(2027, m, 0) }, "months", words).caption,
+    );
+    expect(new Set(lines).size).toBe(3);
+  });
+
+  test("past its week, it says when it opens and not that nothing was done", async () => {
+    mockParams = { span: "month" };
+    mockMonthToOpen.mockResolvedValue(null);
+    await mount();
+    await screen.findByTestId("chronicle-closed");
+    expect(screen.getByText(/first seven days/)).toBeTruthy();
+    expect(mockGet).not.toHaveBeenCalled();
   });
 });

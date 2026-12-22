@@ -56,23 +56,28 @@ function Facts({
   facts: string;
   raises: string | null;
 }) {
+  // Enlarged, the two no longer fit side by side: the building's name was cut to its first letter.
+  const large = useWindowDimensions().fontScale > 1.15;
+  const stacked = large && raises !== null;
   return (
-    <XStack gap={5}>
-      <YStack pt={2}>
-        <Clock size={12} color="textSecondary" />
-      </YStack>
-      {/* Two lines: the reason a session is put forward is the part a cut would take. */}
-      <AppText
-        {...(raises ? {} : { flex: 1 })}
-        fontSize={12}
-        lineHeight="16px"
-        color="textSecondary"
-        numberOfLines={2}
-      >
-        {facts}
-      </AppText>
+    <XStack gap={stacked ? 2 : 8} flexDirection={stacked ? "column" : "row"}>
+      <XStack gap={5} {...(raises ? {} : { flex: 1 })}>
+        <YStack pt={2}>
+          <Clock size={12} color="textSecondary" />
+        </YStack>
+        {/* Two lines: the reason a session is put forward is the part a cut would take. */}
+        <AppText
+          {...(raises ? {} : { flex: 1 })}
+          fontSize={12}
+          lineHeight="16px"
+          color="textSecondary"
+          numberOfLines={2}
+        >
+          {facts}
+        </AppText>
+      </XStack>
       {raises ? (
-        <XStack testID={`${testID}-raises`} flex={1} minW={0} pl="2" gap={4}>
+        <XStack testID={`${testID}-raises`} {...(stacked ? {} : { flex: 1 })} minW={0} gap={4}>
           <YStack pt={1}>
             <Castle size={13} color="resourceGold" />
           </YStack>

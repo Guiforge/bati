@@ -3226,7 +3226,20 @@
         "prompt": "Image 1 is from the same comic: keep exactly this hero (a fit man of about 45, short salt-and-pepper hair and beard, plain black t-shirt, knee-length black shorts, bare feet), this drawing style (clean Franco-Belgian graphic-novel ink, flat cel shading) and this plain near-black navy background (#0B0F19). Do not keep his pose. Draw a new single square illustration: the hero holding a FOREARM SIDE PLANK (low side plank, on the elbow). His body is turned sideways so that his chest, belly and face look toward the viewer. Head on the left, feet on the right. His lower arm is bent to a right angle: the elbow rests on the floor directly under the lower shoulder, and the whole forearm, from elbow to open palm, lies flat on the floor, reaching forward toward the viewer. The upper arm is short and vertical, so the shoulder is low, only one upper-arm length above the floor. No straight supporting arm. The hips are lifted clear off the floor, and head, shoulders, hips, knees and ankles make one straight line sloping gently down to the feet. Both legs are straight and stacked one on top of the other, only the outer edge of the lower foot touches the floor. The free top arm rests along his top side, hand on the hip. The camera is at floor height, slightly raised so the forearm lying on the floor is clearly visible. The whole body fits in the frame with margin on every side. No armour, no wristbands, no shoes, no glow, no mist, no text, no border. Exactly two arms and two legs, five fingers on each hand, textbook form, an instructional picture first."
       }
     ],
-    "reencoded": "scaled to 92 % for margin, background levels darkened to match superman.webp, resized to 1280, cwebp -q 85"
+    "reencoded": "scaled to 92 % for margin, background levels darkened to match superman.webp, resized to 1280, cwebp -q 85",
+    "face": {
+      "model": "flux-3-image",
+      "provider": "Black Forest Labs (direct API)",
+      "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
+      "signed_original": {
+        "file": "75233b8a788e34f3.png",
+        "sha256": "75233b8a788e34f3592995a39b1222b04b45f12d447e1fb4eea6e42f46886ba0"
+      },
+      "prompt": "Edit image 1. Change only the man's facial expression: he now has a slight, warm, confident smile, mouth closed, corners of the lips clearly turned up, cheeks a little raised, relaxed smooth forehead, relaxed level eyebrows, calm friendly eyes looking at the viewer. He feels strong and at ease, not worried, not in pain. Keep the same man, same age, same salt-and-pepper hair and beard, same head position and size, and keep everything else exactly as it is: body, arms, forearm on the floor, hands, legs, clothes, shadow, background, framing and the same ink and flat cel shading style.",
+      "seed": null,
+      "generated": "2026-12-22",
+      "note": "light smile: drawn as an edit of the render above; only the face is pasted back, through a feathered mask"
+    }
   },
   "assets/images/exercises/single_leg_deadlift.webp": {
     "derived_from": "the key poses of the movement, drawn as edits of the previous still (see `previous`): FLUX 3 image or gpt-image-2.5/2.6 on a jointed mannequin, by scripts/anim-pilot-v3.py",

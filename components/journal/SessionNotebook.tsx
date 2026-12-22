@@ -1,8 +1,8 @@
 import { Image } from "expo-image";
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { ScrollView, TextInput, View } from "react-native";
-import { YStack } from "tamagui";
+import { ScrollView, type ScrollViewInstance, TextInput, View } from "react-native";
+import { XStack, YStack } from "tamagui";
 import { useConfirmDialog } from "@/components/common/useConfirmDialog";
 import { useDiscardGuard } from "@/components/common/useDiscardGuard";
 import { NBlock, NButton, NKickerQuiet, NMuted, NText } from "@/components/journal/nocturne";
@@ -27,6 +27,83 @@ type Photo = { uuid: string; image: string };
 function UnsavedNoteGuard() {
   const { dialog } = useDiscardGuard(true);
   return dialog;
+}
+
+/**
+ * One photo per page. The dots say there is more than the page on screen, and a photo just added
+ * is brought into view: it lands after the others, so without both the hero saw nothing happen.
+ */
+function PhotoCarousel({
+  photos,
+  onRemove,
+}: {
+  photos: Photo[];
+  onRemove: (photo: Photo) => void;
+}) {
+  const { t } = useTranslation();
+  const [width, setWidth] = useState(0);
+  const [page, setPage] = useState(0);
+  const strip = useRef<ScrollViewInstance>(null);
+  const laidOut = useRef(photos.length);
+  // The last photo may have just been removed from under the page.
+  const current = Math.min(page, photos.length - 1);
+
+  const onContentSizeChange = () => {
+    if (photos.length > laidOut.current) {
+      strip.current?.scrollToEnd({ animated: true });
+      setPage(photos.length - 1);
+    }
+    laidOut.current = photos.length;
+  };
+
+  return (
+    <View testID="notebook-photos" onLayout={(e) => setWidth(e.nativeEvent.layout.width)}>
+      {width > 0 && (
+        <ScrollView
+          ref={strip}
+          testID="notebook-photo-strip"
+          horizontal
+          pagingEnabled
+          showsHorizontalScrollIndicator={false}
+          keyboardShouldPersistTaps="handled"
+          onContentSizeChange={onContentSizeChange}
+          onMomentumScrollEnd={(e) => setPage(Math.round(e.nativeEvent.contentOffset.x / width))}
+        >
+          {photos.map((photo, index) => (
+            <YStack key={photo.uuid} width={width} gap={4}>
+              <Image
+                source={{ uri: photo.image }}
+                contentFit="contain"
+                style={{ width, height: 280, backgroundColor: rawColors.black }}
+                accessibilityLabel={t("journal.photo_label", {
+                  index: index + 1,
+                  total: photos.length,
+                })}
+              />
+              <NButton testID={`notebook-photo-remove-${index}`} onPress={() => onRemove(photo)}>
+                {t("journal.photo_remove")}
+              </NButton>
+            </YStack>
+          ))}
+        </ScrollView>
+      )}
+      {photos.length > 1 && (
+        <XStack justify="center" gap={8} pt={10} pb={2}>
+          {photos.map((photo, index) => (
+            <YStack
+              key={photo.uuid}
+              testID={`notebook-photo-dot-${index}${index === current ? "-current" : ""}`}
+              width={8}
+              height={8}
+              rounded={4}
+              bg="text"
+              opacity={index === current ? 1 : 0.3}
+            />
+          ))}
+        </XStack>
+      )}
+    </View>
+  );
 }
 
 /**
@@ -66,7 +143,6 @@ export function SessionNotebook({
   const [editing, setEditing] = useState(startEditing);
   const [draft, setDraft] = useState("");
   const [message, setMessage] = useState<string | null>(null);
-  const [width, setWidth] = useState(0);
 
   const withPhotos = mode === "full";
 
@@ -146,38 +222,7 @@ export function SessionNotebook({
 
   return (
     <YStack testID="session-notebook" gap={8}>
-      {withPhotos && photos.length > 0 && (
-        <View testID="notebook-photos" onLayout={(e) => setWidth(e.nativeEvent.layout.width)}>
-          {width > 0 && (
-            <ScrollView
-              horizontal
-              pagingEnabled
-              showsHorizontalScrollIndicator={false}
-              keyboardShouldPersistTaps="handled"
-            >
-              {photos.map((photo, index) => (
-                <YStack key={photo.uuid} width={width} gap={4}>
-                  <Image
-                    source={{ uri: photo.image }}
-                    contentFit="contain"
-                    style={{ width, height: 280, backgroundColor: rawColors.black }}
-                    accessibilityLabel={t("journal.photo_label", {
-                      index: index + 1,
-                      total: photos.length,
-                    })}
-                  />
-                  <NButton
-                    testID={`notebook-photo-remove-${index}`}
-                    onPress={() => removePhoto(photo)}
-                  >
-                    {t("journal.photo_remove")}
-                  </NButton>
-                </YStack>
-              ))}
-            </ScrollView>
-          )}
-        </View>
-      )}
+      {withPhotos && photos.length > 0 && <PhotoCarousel photos={photos} onRemove={removePhoto} />}
       {withPhotos && uuid !== null && photos.length < MAX_SESSION_PHOTOS && (
         <NButton testID="notebook-photo-add" onPress={addPhotos} busy={addingShown}>
           {t("journal.photo_add")}

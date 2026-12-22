@@ -138,6 +138,37 @@ test("at three photos there is nothing left to add", async () => {
   expect(screen.queryByTestId("notebook-photo-add")).toBeNull();
 });
 
+test("a photo just added becomes the page on screen, and the dots follow a swipe", async () => {
+  mockPhotos = [photo(1)];
+  await mount();
+  const layOut = () =>
+    act(async () => {
+      await fireEvent(screen.getByTestId("notebook-photo-strip"), "contentSizeChange", 0, 0);
+    });
+  await act(async () => {
+    await fireEvent(screen.getByTestId("notebook-photos"), "layout", {
+      nativeEvent: { layout: { width: 300 } },
+    });
+  });
+  await layOut();
+  // One photo needs no dots.
+  expect(screen.queryByTestId("notebook-photo-dot-0-current")).toBeNull();
+
+  mockPhotos = [photo(1), photo(2)];
+  await act(async () => {
+    await fireEvent.press(screen.getByTestId("notebook-photo-add"));
+  });
+  await layOut();
+  expect(screen.getByTestId("notebook-photo-dot-1-current")).toBeTruthy();
+
+  await act(async () => {
+    await fireEvent(screen.getByTestId("notebook-photo-strip"), "momentumScrollEnd", {
+      nativeEvent: { contentOffset: { x: 0 } },
+    });
+  });
+  expect(screen.getByTestId("notebook-photo-dot-0-current")).toBeTruthy();
+});
+
 test("note mode opens on the editor and shows no photo controls", async () => {
   mockPhotos = [photo(1)];
   await mount({ mode: "note", startEditing: true });

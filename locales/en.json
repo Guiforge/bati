@@ -2979,6 +2979,23 @@
     "bosses_other": "bosses felled",
     "flame_days_one": "day, longest flame",
     "flame_days_other": "days, longest flame",
+    "month": {
+      "open": "Your month in one picture",
+      "closed": "The month's picture opens for the first seven days of the next month.",
+      "sub": "{{month}}: {{sessions}}",
+      "before": "Before",
+      "bosses_window": "I saw it all from my window. I had opened one shutter.",
+      "bosses_door": "Someone knocked at the gate. You answered.",
+      "path_steps": "The whole path, right to the top. I counted the steps from below.",
+      "path_far": "You can be seen from far away up there. Even from my window.",
+      "exercise_twice": "I wrote it down twice, to be sure.",
+      "exercise_page": "I had to redo my page. The number had gone up again.",
+      "village_drawing": "I drew the village when the month began. My drawing is already wrong.",
+      "village_noise": "It is noisy under my window. The village is growing.",
+      "tower_plain": "One stone laid for each session. Tiggy is checking the last one.",
+      "tower_watch": "One stone laid for each session. Tiggy is watching the work from the top.",
+      "tower_seat": "One stone laid for each session. Tiggy took the best seat."
+    },
     "panels": {
       "previous": "Back",
       "next": "Next",

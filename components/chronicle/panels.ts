@@ -17,3 +17,12 @@ export function panelsOf(chronicle: Chronicle): PanelKind[] {
   if (feat) told.push("feat");
   return told.length >= WORTH_TURNING ? [...told, "final"] : ["final"];
 }
+
+/** The month's only panel: its finest fact, or its tower when it has none. */
+export function monthPanelOf(chronicle: Chronicle): Exclude<PanelKind, "final"> {
+  const { exercise, kills, feat, startTier, villageTier } = chronicle;
+  if (kills.length > 0) return "bosses";
+  if (feat?.kind === "path") return "feat";
+  if (exercise) return "exercise";
+  return startTier === villageTier ? "months" : "village";
+}

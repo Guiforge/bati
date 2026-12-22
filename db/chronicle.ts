@@ -1,4 +1,4 @@
-import { inArray, sql } from "drizzle-orm";
+import { and, inArray, sql } from "drizzle-orm";
 import { FLAME_PIVOT } from "@/constants/flame";
 import {
   type ChronicleExercise,
@@ -52,6 +52,19 @@ export function chronicleWindow(now: Date): ChronicleWindow | null {
   return null;
 }
 
+/** How long the finished month is offered, from the first of the next one. */
+const MONTH_OPEN_DAYS = 7;
+/** Under this many sessions a month is not offered, and nothing says so. */
+const MONTH_MIN_SESSIONS = 3;
+
+/** The month just finished, for its first days after. The year's own chronicle takes its place. */
+function monthWindow(now: Date): ChronicleWindow | null {
+  if (chronicleWindow(now) || now.getDate() > MONTH_OPEN_DAYS) return null;
+  const from = new Date(now.getFullYear(), now.getMonth() - 1, 1);
+  const to = new Date(new Date(now.getFullYear(), now.getMonth(), 1).getTime() - 1);
+  return { year: from.getFullYear(), from, to };
+}
+
 export type Chronicle = {
   year: number;
   /** The first of January, or the hero's first session when they arrived during the year. */
@@ -103,7 +116,23 @@ export async function chronicleToOpen(now: Date): Promise<ChronicleWindow | null
   return row ? window : null;
 }
 
-/** The year's figures, every one of them over the same window. Null for a year with no session. */
+/** What the figures call a session: a workout written down by hand is in neither. */
+const told = () =>
+  sql<number>`(${completedQuest.outing} IS NOT NULL OR ${completedQuest.byHand} IS NULL)`;
+
+/** The month the Journal offers today, when it holds enough sessions to make a picture. */
+export async function monthToOpen(now: Date): Promise<ChronicleWindow | null> {
+  const window = monthWindow(now);
+  if (!window) return null;
+  const rows = await db
+    .select({ id: completedQuest.id })
+    .from(completedQuest)
+    .where(and(periodWindow(window.from, window.to), told()))
+    .limit(MONTH_MIN_SESSIONS);
+  return rows.length === MONTH_MIN_SESSIONS ? window : null;
+}
+
+/** The figures of a year, or of a month, every one of them over the same window. Null with no session in it. */
 export async function getChronicle({ year, from, to }: ChronicleWindow): Promise<Chronicle | null> {
   // From two weeks before the year: a day's flame looks that far back, so the 1st of January is
   // lit or not as the hero saw it, though December's days are not counted.
@@ -111,8 +140,7 @@ export async function getChronicle({ year, from, to }: ChronicleWindow): Promise
     .select({
       at: completedQuest.performedAt,
       counts: sql<number>`${countsAsSession()}`,
-      // What the figures call a session: a workout written down by hand is in neither.
-      told: sql<number>`(${completedQuest.outing} IS NOT NULL OR ${completedQuest.byHand} IS NULL)`,
+      told: told(),
     })
     .from(completedQuest)
     .where(periodWindow(new Date(from.getTime() - FLAME_LOOKBACK_MS), to))
@@ -152,7 +180,7 @@ export async function getChronicle({ year, from, to }: ChronicleWindow): Promise
     return at >= from && at <= to;
   });
   const since = oldest && oldest < from ? from : first;
-  const told = rows.filter((r) => r.at >= from && Number(r.told) === 1).map((r) => r.at);
+  const sessions = rows.filter((r) => r.at >= from && Number(r.told) === 1).map((r) => r.at);
 
   return {
     year,
@@ -163,7 +191,7 @@ export async function getChronicle({ year, from, to }: ChronicleWindow): Promise
     longestFlame: longestFlameSince(dates, quota, from, to, FLAME_PIVOT, pauses),
     villageTier: getVillageTier(calculateLevelFromXp(xp)),
     startTier: getVillageTier(calculateLevelFromXp(startXp)),
-    months: monthsBetween(told, since, to),
+    months: monthsBetween(sessions, since, to),
     exercise,
     kills: killsByBoss(felled),
     feat: await featOf(from, to, figures.outings),

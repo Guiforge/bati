@@ -60,6 +60,7 @@ const base = {
   shelf: { unlocked: 0, total: 1, next: null },
   bosses: 0,
   chronicle: null,
+  monthPicture: null,
   month: {
     current: {},
     previous: {},

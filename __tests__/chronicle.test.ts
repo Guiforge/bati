@@ -433,4 +433,54 @@ describe("getChronicle", () => {
       expect(result.current.stats?.chronicle).toEqual(window2026());
     });
   });
+
+  /** The finished month's door: a week long, and never beside the year's. */
+  describe("monthToOpen", () => {
+    const february = {
+      year: 2026,
+      from: new Date(2026, 1, 1),
+      to: new Date(+new Date(2026, 2, 1) - 1),
+    };
+    const three = () => {
+      for (const day of [1, 14, 28]) session(day, new Date(2026, 1, day, 12));
+    };
+
+    test("the first seven days of the next month, then no more", async () => {
+      three();
+      expect(await chronicle().monthToOpen(new Date(2026, 2, 1, 0, 1))).toEqual(february);
+      expect(await chronicle().monthToOpen(new Date(2026, 2, 7, 23, 59))).toEqual(february);
+      expect(await chronicle().monthToOpen(new Date(2026, 2, 8))).toBeNull();
+    });
+
+    test("under three sessions it is not offered, its neighbours' and hand-written ones aside", async () => {
+      session(1, new Date(2026, 0, 31, 23));
+      session(2, new Date(2026, 1, 3, 12));
+      session(3, new Date(2026, 1, 4, 12));
+      session(4, new Date(2026, 1, 5, 12));
+      session(5, new Date(2026, 2, 1, 0, 30));
+      t.sqlite.exec("UPDATE completed_sessions SET byHand = 1 WHERE id = 4");
+      expect(await chronicle().monthToOpen(new Date(2026, 2, 2))).toBeNull();
+    });
+
+    test("while the year's is open, there is none", async () => {
+      for (const day of [1, 2, 3]) {
+        session(day, new Date(2026, 10, day, 12));
+        session(10 + day, new Date(2026, 11, day, 12));
+      }
+      expect(await chronicle().monthToOpen(new Date(2026, 11, 4))).toBeNull();
+      expect(await chronicle().monthToOpen(new Date(2027, 0, 4))).toBeNull();
+    });
+
+    test("January is told in February, its figures its own", async () => {
+      session(1, new Date(2026, 11, 31, 12));
+      for (const day of [4, 5, 31]) session(10 + day, new Date(2027, 0, day, 23, 30));
+      session(50, new Date(2027, 1, 1, 0, 30));
+      const window = await chronicle().monthToOpen(new Date(2027, 1, 2));
+      assert(window);
+      const month = await chronicle().getChronicle(window);
+      expect(month?.figures.quests).toBe(3);
+      expect(month?.months).toEqual([{ start: new Date(2027, 0, 1), sessions: 3 }]);
+      expect(month?.since).toEqual(new Date(2027, 0, 1));
+    });
+  });
 });

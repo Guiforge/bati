@@ -163,8 +163,19 @@ panels `components/chronicle/`.
   bosses and the flame are left out at zero, as on a session card. A hero who arrived during the
   year sees "from" their first session instead of the first of January.
 
-Deliberately not built: a monthly chronicle. The month already has its own view on the stats page,
-and a recap offered every month stops being an event.
+### The month's picture
+
+A single panel for the month just finished, on the same screen (`/chronicle?span=month`). It was
+first turned down, since a recap offered every month stops being an event; it came back smaller
+than the year on purpose: one picture, a quiet card in Stats (`MonthCard`), no notification.
+
+- **When**: the first seven days of the next month (`monthToOpen`), from three sessions up. Below
+  that nothing is offered and nothing says so. While the year's chronicle is open, in December and
+  January, there is none, so November and December have no picture and January's comes in February.
+- **What**: the first of these the month has (`monthPanelOf`): a boss felled, a path climbed, the
+  exercise that gained the most, the village that changed tier, else a tower with a stone per
+  session. Same rules as the year's panels. The village is drawn only when it is the fact told.
+- **The line** turns between three per fact, by month (`monthWords`).
 
 ## What was removed, and why
 

@@ -1078,6 +1078,8 @@ Le moment `comeback` change de déclencheur : il ne part plus à l'ouverture de 
 
 Elle se tourne case par case (`components/chronicle/`, clés `chronicle.panels.*`). Le chroniqueur dit une phrase par case, au « je », et n'a au plus qu'une rature : `~~mot barré~~` dans la copie, que TalkBack ne lit pas. Tiggy ne parle pas : elle s'assoit sur la plus haute tour et dort sur la planche finale.
 
+Le mois fini tient en une seule case (clés `chronicle.month.*`), les sept premiers jours du mois suivant, hors décembre et janvier. Le chroniqueur a trois phrases par fait, qui tournent de mois en mois.
+
 Elle est ouverte en ce moment : ses clés ne bougent qu'en février (`chronicle.village` en « ton village » ; la plus longue flamme **reste**, c'est un record), et son titre le jour où le livre existe.
 
 ### Plus tard : le livre

@@ -3096,6 +3096,23 @@
     "flame_days_one": "jour, plus longue flamme",
     "flame_days_many": "jours, plus longue flamme",
     "flame_days_other": "jours, plus longue flamme",
+    "month": {
+      "open": "Ton mois en une image",
+      "closed": "L'image du mois s'ouvre les sept premiers jours du mois suivant.",
+      "sub": "{{month}} : {{sessions}}",
+      "before": "Avant",
+      "bosses_window": "J'ai tout vu de ma fenêtre. J'avais ouvert un seul volet.",
+      "bosses_door": "On a frappé à la porte. C'est toi qui as ouvert.",
+      "path_steps": "Toute la voie, jusqu'en haut. J'ai compté les marches d'en bas.",
+      "path_far": "On te voit de loin, là-haut. Même de ma fenêtre.",
+      "exercise_twice": "Je l'ai noté deux fois, pour être sûr.",
+      "exercise_page": "J'ai dû refaire ma page. Le chiffre avait encore monté.",
+      "village_drawing": "J'ai dessiné le village au début du mois. Mon dessin est déjà faux.",
+      "village_noise": "Il y a du bruit sous ma fenêtre. Le village s'agrandit.",
+      "tower_plain": "Une pierre posée par séance. Tiggy vérifie la dernière.",
+      "tower_watch": "Une pierre posée par séance. Tiggy surveille le chantier d'en haut.",
+      "tower_seat": "Une pierre posée par séance. Tiggy a pris la meilleure place."
+    },
     "panels": {
       "previous": "Précédent",
       "next": "Suivant",

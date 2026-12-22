@@ -190,7 +190,8 @@ photo to honour the cap of three, so two devices that each add two leave four (e
 all of them, and the add button is hidden from three). `db/merge.ts` (`mergePhotos`,
 `photosWon` in `db/backup.ts`, which `compareWithPeer` shares so a converged pair reads level).
 Invariant: after convergence both devices hold the same `session_photos` rows. A stored photo has no
-APP1 Exif segment (`addSessionPhoto` refuses one).
+APP1 Exif segment (`addSessionPhoto` refuses one; `encodePhoto` strips the one Android 15 adds to an
+Ultra HDR photo, with its HDR layer).
 
 **R16. A merged session's children are copied under new local ids.** Sets (`completed_exercises`)
 are remapped through `sess_map` and `ex_map`; `gps_points` (keyed by session uuid and `t`) are

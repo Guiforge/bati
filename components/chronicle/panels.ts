@@ -1,0 +1,19 @@
+import type { Chronicle } from "@/db/chronicle";
+
+export type PanelKind = "village" | "months" | "exercise" | "bosses" | "feat" | "final";
+
+/** Under this many panels before the last one, the last one says it all by itself. */
+const WORTH_TURNING = 3;
+/** Fewer months than this hold no shape. */
+const MONTHS_WITH_SESSIONS = 3;
+
+/** The panels this year has something to say in, the final picture always last. */
+export function panelsOf(chronicle: Chronicle): PanelKind[] {
+  const { months, exercise, kills, feat } = chronicle;
+  const told: PanelKind[] = ["village"];
+  if (months.filter((m) => m.sessions > 0).length >= MONTHS_WITH_SESSIONS) told.push("months");
+  if (exercise) told.push("exercise");
+  if (kills.length > 0) told.push("bosses");
+  if (feat) told.push("feat");
+  return told.length >= WORTH_TURNING ? [...told, "final"] : ["final"];
+}

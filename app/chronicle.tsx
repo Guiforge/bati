@@ -1,12 +1,21 @@
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useWindowDimensions, View, type ViewInstance } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { YStack } from "tamagui";
+import { panelsOf } from "@/components/chronicle/panels";
+import { Turner } from "@/components/chronicle/Turner";
+import {
+  type VillagePicture,
+  VillagePictures,
+  type VillageShot,
+} from "@/components/chronicle/VillagePictures";
+import { YearPanel } from "@/components/chronicle/YearPanel";
 import { AppButton } from "@/components/common/AppButton";
 import { Skeleton } from "@/components/common/Skeleton";
 import { useToast } from "@/components/common/Toast";
 import { Share2 } from "@/components/icons";
-import { NMuted, NPage } from "@/components/journal/nocturne";
+import { NMuted, NPage, NText } from "@/components/journal/nocturne";
 import { ChronicleCard } from "@/components/share/ChronicleCard";
 import { MAX_CARD, sendCard } from "@/components/share/sendCard";
 import { type Chronicle, chronicleWindow, getChronicle } from "@/db/chronicle";
@@ -22,23 +31,21 @@ type Loaded =
   | { status: "failed" }
   | { status: "ready"; year: number; chronicle: Chronicle | null };
 
+/** A panel's shape, and what the header, the button and the turner leave it on a small phone. */
+const PANEL_RATIO = 392 / 338;
+const PANEL_MIN = 330;
+const AROUND_PANEL = 58 + 6 + 56 + 8 + 8 + 48;
+
 /**
- * The year's chronicle, as a picture to send. Opened from the Journal in December and January
- * only (`chronicleToOpen`); read on the phone from the journal, and sent as the card on screen.
+ * The year's chronicle, one panel at a time, each a picture to send, down to the final one that
+ * holds the whole year. Opened from the Journal in December and January only (`chronicleToOpen`);
+ * read on the phone from the journal, and sent as the panel on screen.
  */
 export default function ChronicleScreen() {
   const { t } = useTranslation();
-  const { showError } = useToast();
   const { width } = useWindowDimensions();
   const cardWidth = Math.min(width - 22, MAX_CARD);
   const [loaded, setLoaded] = useState<Loaded>({ status: "loading" });
-  const [busy, setBusy] = useState(false);
-  const [painted, setPainted] = useState(false);
-  const holding = busy || !painted;
-  // Read synchronously, as on the share screen: two taps in one frame must not send two pictures.
-  const working = useRef(false);
-  const card = useRef<ViewInstance>(null);
-
   useEffect(() => {
     const window = chronicleWindow(new Date());
     if (!window) {
@@ -52,19 +59,6 @@ export default function ChronicleScreen() {
         setLoaded({ status: "failed" });
       });
   }, []);
-
-  // Promise chain, no `try ... finally`: the React Compiler cannot lower one.
-  const send = async () => {
-    if (working.current) return;
-    working.current = true;
-    setBusy(true);
-    await sendCard(card).catch((error: unknown) => {
-      reportError("chronicle.image", error);
-      showError(t("share.failed"));
-    });
-    working.current = false;
-    setBusy(false);
-  };
 
   if (loaded.status !== "ready" || !loaded.chronicle) {
     return (
@@ -86,9 +80,82 @@ export default function ChronicleScreen() {
     );
   }
 
+  return <Year chronicle={loaded.chronicle} />;
+}
+
+/** The panels, and the one on screen to send. */
+function Year({ chronicle }: { chronicle: Chronicle }) {
+  const { t } = useTranslation();
+  const { showError } = useToast();
+  const { width, height } = useWindowDimensions();
+  const insets = useSafeAreaInsets();
+  const cardWidth = Math.min(width - 22, MAX_CARD);
+  const [busy, setBusy] = useState(false);
+  const [index, setIndex] = useState(0);
+  const [painted, setPainted] = useState<number | null>(null);
+  const holding = busy || painted !== index;
+  // The village at the close of the year, then at its start (`VillagePictures`).
+  const [village, setVillage] = useState<readonly VillagePicture[]>([]);
+  // Read synchronously, as on the share screen: two taps in one frame must not send two pictures.
+  const working = useRef(false);
+  const card = useRef<ViewInstance>(null);
+
+  // Promise chain, no `try ... finally`: the React Compiler cannot lower one.
+  const send = async () => {
+    if (working.current) return;
+    working.current = true;
+    setBusy(true);
+    await sendCard(card).catch((error: unknown) => {
+      reportError("chronicle.image", error);
+      showError(t("share.failed"));
+    });
+    working.current = false;
+    setBusy(false);
+  };
+
+  const panels = panelsOf(chronicle);
+  const kind = panels[index] ?? "final";
+  const last = panels.length - 1;
+  const shots: VillageShot[] = [{ at: chronicle.to, tier: chronicle.villageTier }];
+  if (panels.includes("village") && chronicle.startTier !== chronicle.villageTier) {
+    shots.push({ at: new Date(chronicle.since.getTime() - 1), tier: chronicle.startTier });
+  }
+  const panelHeight = Math.max(
+    PANEL_MIN,
+    Math.min(cardWidth * PANEL_RATIO, height - insets.top - insets.bottom - AROUND_PANEL),
+  );
+  const onPainted = () => setPainted(index);
+
   return (
-    <NPage title={t("chronicle.title")} testID="chronicle-screen">
-      <YStack items="center" gap={17} mt={6}>
+    <NPage
+      title={t("chronicle.title")}
+      testID="chronicle-screen"
+      right={
+        index < last ? (
+          <YStack
+            testID="chronicle-last"
+            onPress={() => setIndex(last)}
+            minH={48}
+            my={-6}
+            px={6}
+            justify="center"
+            opacity="press:0.7"
+            accessibilityRole="button"
+          >
+            <NText fontSize={14} color="primaryText">
+              {t("chronicle.panels.last")}
+            </NText>
+          </YStack>
+        ) : null
+      }
+    >
+      <VillagePictures
+        shots={shots}
+        onPicture={(i, picture) =>
+          setVillage((all) => shots.map((_, k) => (k === i ? picture : all[k])))
+        }
+      />
+      <YStack items="center" gap={8} mt={6}>
         {/* Above the card, which runs past a small phone's fold with a square painting on top:
             the one thing this screen is for stays on screen. */}
         <YStack width={cardWidth}>
@@ -108,12 +175,30 @@ export default function ChronicleScreen() {
         </YStack>
         {/* `collapsable={false}`: a flattened view has no native node for the capture to find. */}
         <View ref={card} collapsable={false}>
-          <ChronicleCard
-            chronicle={loaded.chronicle}
-            width={cardWidth}
-            onPainted={() => setPainted(true)}
-          />
+          {kind === "final" ? (
+            <ChronicleCard
+              chronicle={chronicle}
+              width={cardWidth}
+              village={village[0]}
+              onPainted={onPainted}
+            />
+          ) : (
+            <YearPanel
+              key={kind}
+              kind={kind}
+              chronicle={chronicle}
+              width={cardWidth}
+              height={panelHeight}
+              village={village}
+              onPainted={onPainted}
+            />
+          )}
         </View>
+        {last > 0 ? (
+          <YStack width={cardWidth}>
+            <Turner index={index} count={panels.length} onTurn={setIndex} />
+          </YStack>
+        ) : null}
       </YStack>
     </NPage>
   );

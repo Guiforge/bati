@@ -1,4 +1,4 @@
-import { and, asc, count, desc, eq, inArray, or, sql } from "drizzle-orm";
+import { and, asc, count, desc, eq, inArray, lte, or, sql } from "drizzle-orm";
 import { FIRST_QUEST_TITLE } from "@/constants/onboarding";
 import { getBossFightByAdventure, resetBossFight } from "./bossFights";
 import { db, schema } from "./client";
@@ -782,7 +782,7 @@ export type FinishedAdventureSummary = {
  * log behind the Hall of Heroes. `getFinishedRunCountsByAdventure()` answers the same question
  * for the gallery's replay stars but throws the dates away.
  */
-export async function listFinishedRunSummaries(): Promise<FinishedAdventureSummary[]> {
+export async function listFinishedRunSummaries(upTo?: Date): Promise<FinishedAdventureSummary[]> {
   // Raw min/max instead of drizzle's aggregates: those re-apply the column's timestamp
   // decoder, these return the stored unix seconds, so the conversion stays visible here.
   const rows = await db
@@ -804,7 +804,13 @@ export async function listFinishedRunSummaries(): Promise<FinishedAdventureSumma
     .from(adventureRuns)
     .innerJoin(adventures, eq(adventures.id, adventureRuns.adventureId))
     // Deeds count the game's adventures only (R2): the hero's own pay their sessions and nothing else.
-    .where(and(eq(adventureRuns.status, "finished"), DEED_ADVENTURE))
+    .where(
+      and(
+        eq(adventureRuns.status, "finished"),
+        DEED_ADVENTURE,
+        upTo ? lte(adventureRuns.finishedAt, upTo) : undefined,
+      ),
+    )
     .groupBy(adventureRuns.adventureId);
 
   const toDate = (seconds: number | null) => (seconds == null ? null : new Date(seconds * 1000));

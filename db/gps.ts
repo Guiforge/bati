@@ -1,4 +1,4 @@
-import { and, desc, eq, gt, isNotNull, lt, ne, type SQL, sql } from "drizzle-orm";
+import { and, desc, eq, gt, isNotNull, lt, lte, ne, type SQL, sql } from "drizzle-orm";
 import type { LocationFix } from "@/modules/bati-location";
 import { ROUTE, type RoutePoint, type RouteShape, startsTogether } from "@/src/gps/route";
 import type { LngLat } from "@/src/gps/trace";
@@ -224,10 +224,11 @@ export { METRES_PER_LEAGUE } from "@/src/gps/track";
  * `completed_sessions.leaguesM` is what the reducer decided, written once at save. Metres and
  * never seconds; see docs/designs/expeditions.md.
  */
-export async function totalLeaguesM(): Promise<number> {
+export async function totalLeaguesM(upTo?: Date): Promise<number> {
   const rows = await db
     .select({ m: sql<number>`coalesce(sum(${completedQuest.leaguesM}), 0)` })
-    .from(completedQuest);
+    .from(completedQuest)
+    .where(upTo ? lte(completedQuest.performedAt, upTo) : undefined);
   return rows[0]?.m ?? 0;
 }
 

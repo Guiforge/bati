@@ -71,7 +71,8 @@ A finished session as a picture, an outing as a GPX, a quest the hero wrote as a
   off every shared picture, since a run from the front door says where the door is. The same screen exports the GPX (`exportTrack` in `src/gps/trackFile.ts`).
 - **The year's chronicle**: `app/chronicle.tsx`, opened from the Journal's Stats segment in
   December (the year so far) and January (the year just finished), and only when that year holds a
-  session. One picture, the village painting it ended on and the year's figures, sent through the
+  session. Up to six panels (the hero's own village then and now, the months, the exercise that
+  gained the most, the bosses, the year's feat, and a final picture with the figures), each sent through the
   same capture as a session (`components/share/sendCard.ts`). Read on the phone, sent from it,
   nothing over the network. The rules behind each figure:
   [statistics-progress.md](../gameplay/statistics-progress.md#the-years-chronicle).

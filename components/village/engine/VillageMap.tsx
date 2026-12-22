@@ -298,7 +298,10 @@ export function VillageMap({
   onWalk,
   waiting,
   onReady,
+  onPainted,
 }: {
+  /** Fired once everything the opening view shows is loaded, however long it takes: `onReady` also fires on the deadline, with images missing. */
+  onPainted?: () => void;
   /** Fired once per mount, when the map is revealed: the end-of-session panel waits for it. */
   onReady?: () => void;
   /** Shown centred over the clear floor while the opening waits past 1 s, unmounted once the map has faded in over it (the tab's flame). */
@@ -647,6 +650,10 @@ export function VillageMap({
     }
     const id = setTimeout(show, WAIT_MS);
     return () => clearTimeout(id);
+  }, [painted]);
+  // biome-ignore lint/correctness/useExhaustiveDependencies: only the painting itself calls back
+  useEffect(() => {
+    if (painted) onPainted?.();
   }, [painted]);
   // From mount, like the deadline. No node to show, no timer: a host with nothing to show pays no commit at 1 s.
   const hasWaiting = waiting != null;

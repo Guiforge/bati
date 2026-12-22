@@ -1,4 +1,4 @@
-import { and, count, eq, gte, isNotNull, lt, sql, sum } from "drizzle-orm";
+import { and, count, eq, gte, inArray, isNotNull, lt, lte, sql, sum } from "drizzle-orm";
 import { buildingCeiling, buildingStage, T3_MAX_LEVEL } from "@/constants/buildingLevels";
 import { baseOf, buildingStageFor } from "@/constants/buildingStages";
 
@@ -31,7 +31,13 @@ import {
   getStreakInfo,
 } from "./streaks";
 import { percent } from "./targets";
-import { getLevelTitle, getUserLevelInfo, getXpForLevel } from "./userLevel";
+import {
+  calculateLevelFromXp,
+  getLevelTitle,
+  getTotalXp,
+  getUserLevelInfo,
+  getXpForLevel,
+} from "./userLevel";
 import { repEquivalentSql } from "./workUnits";
 
 const {
@@ -115,7 +121,7 @@ export type BossBanner = {
  * buildings that count it — for as long as the rematch lasts. A finished boss campaign in
  * `adventure_runs` is never deleted, so it carries the victory across the replay.
  */
-export async function getBossBanners(): Promise<BossBanner[]> {
+export async function getBossBanners(upTo?: Date): Promise<BossBanner[]> {
   const [rows, summaries] = await Promise.all([
     db
       .select({
@@ -133,8 +139,14 @@ export async function getBossBanners(): Promise<BossBanner[]> {
       .from(bossFights)
       .innerJoin(adventures, eq(bossFights.adventureId, adventures.id))
       // Deeds count the game's adventures only (R2).
-      .where(and(isNotNull(bossFights.defeatedAt), DEED_ADVENTURE)),
-    listFinishedRunSummaries(),
+      .where(
+        and(
+          isNotNull(bossFights.defeatedAt),
+          DEED_ADVENTURE,
+          upTo ? lte(bossFights.defeatedAt, upTo) : undefined,
+        ),
+      ),
+    listFinishedRunSummaries(upTo),
   ]);
 
   const banners = new Map<number, BossBanner>();
@@ -314,7 +326,10 @@ const LEGACY_VICTORY_FLOORS: readonly number[] = [3, 5, 8, 12, 20];
 type LegacyDeedLevels = Partial<Record<BuildingCode, number>>;
 
 /** The three deed levels as the old rules gave them, over what was finished before the recut. */
-async function getLegacyDeedLevels(banners: readonly BossBanner[]): Promise<LegacyDeedLevels> {
+async function getLegacyDeedLevels(
+  banners: readonly BossBanner[],
+  upTo?: Date,
+): Promise<LegacyDeedLevels> {
   const marker = await getPreference(DEEDS_RECUT_AT_KEY);
   // Only a database that never ran 0060 has none, and it has no history from before the recut.
   if (marker === null) return {};
@@ -332,6 +347,7 @@ async function getLegacyDeedLevels(banners: readonly BossBanner[]): Promise<Lega
       and(
         eq(adventureRuns.status, "finished"),
         lt(adventureRuns.finishedAt, recutAt),
+        upTo ? lte(adventureRuns.finishedAt, upTo) : undefined,
         DEED_ADVENTURE,
       ),
     )
@@ -442,7 +458,18 @@ function nextFloor(level: number, floors: readonly number[]): number | null {
   return floors[level] ?? null;
 }
 
-/** Lifetime work units per exercise style, for the two style-gated buildings. */
+/** The sets of the sessions begun by `upTo`, all of them without it: a session at 23:40 on the 31st is whole. */
+const doneBy = (upTo?: Date) =>
+  upTo
+    ? inArray(
+        completedExercises.sessionId,
+        db
+          .select({ id: completedQuest.id })
+          .from(completedQuest)
+          .where(lte(completedQuest.performedAt, upTo)),
+      )
+    : undefined;
+
 /**
  * Lifetime work units per muscle, summed in SQLite. The village used to read
  * `getMuscleBalance("all")` for this, which returns one row per set per muscle tag across the
@@ -450,7 +477,7 @@ function nextFloor(level: number, floors: readonly number[]): number | null {
  * calls in `saveSession` paid for it. Same joins, same `repEquivalentSql`, so the numbers cannot
  * drift from the balance card's (`__tests__/db-village-buildings.test.ts` compares them).
  */
-async function getLifetimeVolumeByMuscle(): Promise<Map<MuscleCode, number>> {
+async function getLifetimeVolumeByMuscle(upTo?: Date): Promise<Map<MuscleCode, number>> {
   const rows = await db
     .select({
       muscle: exerciseMuscles.muscle,
@@ -459,12 +486,14 @@ async function getLifetimeVolumeByMuscle(): Promise<Map<MuscleCode, number>> {
     .from(completedExercises)
     .innerJoin(exercises, eq(exercises.id, completedExercises.exerciseId))
     .innerJoin(exerciseMuscles, eq(exerciseMuscles.exerciseId, exercises.id))
+    .where(doneBy(upTo))
     .groupBy(exerciseMuscles.muscle);
 
   return new Map(rows.map((r) => [r.muscle, r.volume]));
 }
 
-async function getStyleVolumes(): Promise<Partial<Record<ExerciseStyle, number>>> {
+/** Lifetime work units per exercise style, for the two style-gated buildings. */
+async function getStyleVolumes(upTo?: Date): Promise<Partial<Record<ExerciseStyle, number>>> {
   const rows = await db
     .select({
       style: exercises.style,
@@ -472,6 +501,7 @@ async function getStyleVolumes(): Promise<Partial<Record<ExerciseStyle, number>>
     })
     .from(completedExercises)
     .innerJoin(exercises, eq(exercises.id, completedExercises.exerciseId))
+    .where(doneBy(upTo))
     .groupBy(exercises.style);
 
   return Object.fromEntries(rows.map((r) => [r.style, r.volume]));
@@ -750,19 +780,23 @@ export function writeGagKeptOnce(kept: ClaimedStages): Promise<boolean> {
  * spending, nothing to migrate. The `village_buildings` / `village_stats` tables stay
  * unused; this keeps the "nothing is managed" rule from docs/screens/village.md while
  * still showing a village that grows building by building.
+ *
+ * `upTo` rebuilds the village as it stood at that instant (the chronicle's January).
  */
-export async function getVillageBuildings(): Promise<VillageBuilding[]> {
-  const [volumeByMuscle, styleVolumes, banners, levelInfo, summaries, leaguesM] = await Promise.all(
+export async function getVillageBuildings(upTo?: Date): Promise<VillageBuilding[]> {
+  const [volumeByMuscle, styleVolumes, banners, heroLevel, summaries, leaguesM] = await Promise.all(
     [
-      getLifetimeVolumeByMuscle(),
-      getStyleVolumes(),
-      getBossBanners(),
-      getUserLevelInfo(),
-      listFinishedRunSummaries(),
-      totalLeaguesM(),
+      getLifetimeVolumeByMuscle(upTo),
+      getStyleVolumes(upTo),
+      getBossBanners(upTo),
+      upTo
+        ? getTotalXp(upTo).then(calculateLevelFromXp)
+        : getUserLevelInfo().then((info) => info.level),
+      listFinishedRunSummaries(upTo),
+      totalLeaguesM(upTo),
     ],
   );
-  const legacy = await getLegacyDeedLevels(banners);
+  const legacy = await getLegacyDeedLevels(banners, upTo);
   // By monster, not by adventure: two adventures may end on the same painted boss (0092).
   const bossesDefeated = new Set(banners.map((b) => b.imagePath)).size;
   const tally = tallyFinishedRuns(summaries);
@@ -773,7 +807,7 @@ export async function getVillageBuildings(): Promise<VillageBuilding[]> {
     derivedOf.set(
       code,
       deriveLevel(code, {
-        heroLevel: levelInfo.level,
+        heroLevel,
         bossesDefeated,
         rematches: tally.rematches,
         routes: tally.routes,

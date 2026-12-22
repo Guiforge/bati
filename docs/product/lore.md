@@ -1076,6 +1076,8 @@ Le moment `comeback` change de déclencheur : il ne part plus à l'ouverture de 
 
 `app/chronicle.tsx`, `db/chronicle.ts`, clés `chronicle.*`. On l'ouvre soi-même, en décembre et en janvier. Elle garde ses compteurs : séances, records, boss vaincus, plus longue flamme. Ce sont des faits, recopiés par le chroniqueur, qui pour une fois n'exagère pas. Le ton ne culpabilise pas et ne compare jamais une année à une autre.
 
+Elle se tourne case par case (`components/chronicle/`, clés `chronicle.panels.*`). Le chroniqueur dit une phrase par case, au « je », et n'a au plus qu'une rature : `~~mot barré~~` dans la copie, que TalkBack ne lit pas. Tiggy ne parle pas : elle s'assoit sur la plus haute tour et dort sur la planche finale.
+
 Elle est ouverte en ce moment : ses clés ne bougent qu'en février (`chronicle.village` en « ton village » ; la plus longue flamme **reste**, c'est un record), et son titre le jour où le livre existe.
 
 ### Plus tard : le livre

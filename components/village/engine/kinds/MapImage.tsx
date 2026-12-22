@@ -1,4 +1,6 @@
 import { Image, type ImageProps } from "expo-image";
+import { useContext } from "react";
+import { CapturedContext } from "../runtime/captured";
 
 /**
  * Every image of the map: Glide decodes it as a hardware bitmap, so the frame never uploads it again
@@ -7,5 +9,5 @@ import { Image, type ImageProps } from "expo-image";
  * cards draw on a software Canvas, which refuses hardware bitmaps.
  */
 export function MapImage(props: ImageProps) {
-  return <Image hardwareBitmaps {...props} />;
+  return <Image hardwareBitmaps={!useContext(CapturedContext)} {...props} />;
 }

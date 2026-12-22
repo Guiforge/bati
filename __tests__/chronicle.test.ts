@@ -252,6 +252,158 @@ describe("getChronicle", () => {
     expect(year?.bosses).toBe(1);
   });
 
+  /** The one fact each panel tells. */
+  describe("the panels", () => {
+    const idOf = (enName: string) => {
+      const row = t.sqlite.prepare("SELECT id FROM exercises WHERE enName = ?").get(enName) as
+        | { id: number }
+        | undefined;
+      assert(row, enName);
+      return row.id;
+    };
+    let row = 0;
+    /** One set of a session; `target` far below the result unless told, so no rung is refused by it. */
+    function set(sessionId: number, at: Date, enName: string, value: number, type = "reps"): void {
+      t.sqlite.exec(
+        `INSERT INTO completed_exercises
+           (id, sessionId, exerciseId, sortOrder, performedAt, targetType, targetValue, resultType, resultValue)
+         VALUES (${++row}, ${sessionId}, ${idOf(enName)}, 0, ${seconds(at)}, '${type}', 1, '${type}', ${value})`,
+      );
+    }
+    /** One session a week from a day of the year, with one set of the movement in each. */
+    function practice(firstId: number, enName: string, values: number[], type = "reps"): void {
+      values.forEach((value, i) => {
+        const at = new Date(2026, 1, 1 + 7 * i, 12, firstId % 60);
+        session(firstId + i, at);
+        set(firstId + i, at, enName, value, type);
+      });
+    }
+    const year = async () => {
+      const chronicled = await chronicle().getChronicle(window2026());
+      assert(chronicled);
+      return chronicled;
+    };
+    const told = async () => {
+      const { exercise } = await year();
+      return exercise && [exercise.exercise.enName, exercise.from, exercise.to];
+    };
+
+    test("the months add up to the year's sessions, the 31st at 23:40 included", async () => {
+      session(1, new Date(2025, 4, 1, 12));
+      session(2, new Date(2026, 0, 1, 0, 0));
+      session(3, new Date(2026, 6, 14, 12), 50, "walk", 4200);
+      session(4, new Date(2026, 11, 31, 23, 40));
+      session(5, new Date(2027, 0, 1, 0, 10));
+      // Written down by hand: the figures leave it out of the quests, so the months do too.
+      session(6, new Date(2026, 3, 2, 12));
+      t.sqlite.exec("UPDATE completed_sessions SET byHand = 1 WHERE id = 6");
+      const { months, figures } = await year();
+      expect(months.map((m) => m.sessions)).toEqual([1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]);
+      expect(months.reduce((n, m) => n + m.sessions, 0)).toBe(figures.quests + figures.outings);
+    });
+
+    test("the months start with the hero, not with a January they were not there for", async () => {
+      session(1, new Date(2026, 9, 8, 18));
+      const { months, startTier } = await year();
+      expect(months.map((m) => m.start.getMonth())).toEqual([9, 10, 11]);
+      expect(startTier).toBe(1);
+    });
+
+    test("one portrait per boss, and the rematches add up to the bosses", async () => {
+      session(1, new Date(2026, 5, 1, 12));
+      bossKill(1, new Date(2025, 11, 20, 12));
+      bossKill(2, new Date(2026, 5, 1, 12));
+      bossKill(3, new Date(2026, 8, 1, 12));
+      const { kills, bosses } = await year();
+      expect(kills.map((k) => k.times)).toEqual([2]);
+      expect(bosses).toBe(2);
+    });
+
+    test("the exercise goes from the best of its first sessions to a height reached twice", async () => {
+      // The first target was lowered to 1, and one evening the count ran away.
+      practice(1, "Push-ups", [1, 8, 7, 10, 12, 15, 15, 60]);
+      expect(await told()).toEqual(["Push-ups", 8, 15]);
+    });
+
+    test("a light week in December takes nothing back", async () => {
+      practice(1, "Push-ups", [8, 8, 8, 12, 14, 14, 5, 5]);
+      expect(await told()).toEqual(["Push-ups", 8, 14]);
+    });
+
+    test("seconds are counted in steps of five, so a long hold does not win by its unit", async () => {
+      practice(1, "Plank", [30, 30, 30, 40, 45, 45], "time");
+      practice(101, "Push-ups", [5, 5, 5, 9, 11, 11]);
+      expect(await told()).toEqual(["Push-ups", 5, 11]);
+    });
+
+    test("the rare movement that climbed beats the daily one that did not", async () => {
+      practice(1, "Squat", [20, 20, 20, 20, 20, 20, 21, 21, 21, 21, 21, 21]);
+      practice(101, "Push-ups", [4, 4, 4, 8, 9, 9]);
+      expect((await told())?.[0]).toBe("Push-ups");
+    });
+
+    test("no exercise when nothing gained, when five sessions are all there is, or for a walker", async () => {
+      practice(1, "Push-ups", [10, 10, 10, 10, 10, 10]);
+      practice(101, "Squat", [5, 5, 5, 20, 20]);
+      for (let i = 0; i < 8; i++) session(201 + i, new Date(2026, 7, 1 + i, 12), 50, "walk", 3000);
+      expect(await told()).toBeNull();
+    });
+
+    test("the feat is the longest outing out of several, never the only one", async () => {
+      session(1, new Date(2026, 2, 1, 12), 50, "walk", 3000);
+      expect((await year()).feat).toBeNull();
+      const at = new Date(2026, 8, 12, 12);
+      session(2, at, 50, "walk", 18_400);
+      session(3, new Date(2026, 9, 12, 12), 50, "walk", 90_000);
+      t.sqlite.exec("UPDATE completed_sessions SET byHand = 1 WHERE id = 3");
+      expect((await year()).feat).toEqual({ kind: "outing", metres: 18_400, at, outing: "walk" });
+    });
+
+    /** Enough clean sessions on a summit of three rungs or more to earn it, one a day from `start`. */
+    const climb = (start: Date) => {
+      const { summit } = t.sqlite
+        .prepare(
+          `SELECT s.enName AS summit FROM exercises s
+             JOIN exercises p ON p.id = s.prerequisiteExerciseId
+            WHERE p.prerequisiteExerciseId IS NOT NULL
+              AND s.id NOT IN (SELECT prerequisiteExerciseId FROM exercises WHERE prerequisiteExerciseId IS NOT NULL)
+            ORDER BY s.id LIMIT 1`,
+        )
+        .get() as { summit: string };
+      for (let i = 0; i < 5; i++) {
+        const at = new Date(start.getTime() + i * 86_400_000);
+        session(500 + i, at);
+        set(500 + i, at, summit, 100);
+      }
+      return summit;
+    };
+
+    test("a path climbed in the year is its feat, ahead of any outing", async () => {
+      session(1, new Date(2026, 2, 1, 12), 50, "walk", 3000);
+      session(2, new Date(2026, 2, 2, 12), 50, "walk", 9000);
+      const summit = climb(new Date(2026, 4, 1, 12));
+      const { feat } = await year();
+      expect(feat?.kind === "path" && feat.summit.enName).toBe(summit);
+    });
+
+    test("a path climbed the year before is not this one's", async () => {
+      climb(new Date(2025, 4, 1, 12));
+      session(1, new Date(2026, 2, 1, 12));
+      expect((await year()).feat).toBeNull();
+    });
+
+    test("the village is rebuilt as it stood at a date", async () => {
+      const { getVillageBuildings } = require("../db/village") as typeof import("../db/village");
+      practice(1, "Push-ups", [400, 400, 400, 400]);
+      const total = (upTo?: Date) =>
+        getVillageBuildings(upTo).then((all) => all.reduce((n, b) => n + b.level, 0));
+      const january = await total(new Date(2025, 11, 31));
+      const whole = await total();
+      expect(january).toBeLessThan(whole);
+      expect(await total(new Date(2026, 11, 31))).toBe(whole);
+    });
+  });
+
   /** The Journal's door: open only on a year that holds a session, so it never opens on nothing. */
   describe("chronicleToOpen", () => {
     test("January opens last year's when it holds a session", async () => {

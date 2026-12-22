@@ -56,6 +56,19 @@ export const resetVillageRuntime = () => {
   for (const l of listeners) l();
 };
 
+/**
+ * For a second map, mounted over the tab's own (the chronicle's picture): it starts on a fresh
+ * runtime, and the function returned puts the tab's back, camera and held village included.
+ */
+export const borrowVillageRuntime = (): (() => void) => {
+  const kept = { ...villageRuntime };
+  Object.assign(villageRuntime, fresh());
+  return () => {
+    Object.assign(villageRuntime, kept);
+    for (const l of listeners) l();
+  };
+};
+
 const listeners = new Set<() => void>();
 const subscribe = (l: () => void) => {
   listeners.add(l);

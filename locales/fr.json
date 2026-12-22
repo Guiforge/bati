@@ -3124,7 +3124,7 @@
       "village_since_arrival": "{{from}} à ton arrivée, {{to}} en décembre",
       "january": "Janvier",
       "arrival": "Ton arrivée",
-      "months_caption": "Une pierre posée par séance.",
+      "months_caption_tie": "Une pierre posée par séance. Égalité en haut : Tiggy a pris la tour la plus récente.",
       "months_caption_cat": "Une pierre posée par séance. Tiggy, la minette du village, a choisi la plus haute tour.",
       "months_best": "{{month}} : {{sessions}}, ta plus haute tour",
       "exercise_caption": "J'ai voulu t'accompagner. J'ai ~~tenu bon~~ compté depuis ma fenêtre.",

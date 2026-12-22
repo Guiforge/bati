@@ -4,7 +4,7 @@ import Svg, { Circle, G, Path, Rect } from "react-native-svg";
 import { NMuted } from "@/components/journal/nocturne";
 import { getDateTimeFormat } from "@/constants/dateFormatters";
 import { rawColors } from "@/constants/rawColors";
-import { bestMonth, type ChronicleMonth } from "@/db/chroniclePanels";
+import { bestMonth, type ChronicleMonth, catMonth } from "@/db/chroniclePanels";
 import { useSettingsStore } from "@/stores/settings";
 import { monthName } from "./monthWords";
 
@@ -69,7 +69,8 @@ export function Towers({
       lit: `M${x + tower / 2 - w / 2} ${sill}v${-crown * 0.28}a${w / 2} ${w / 2} 0 0 1 ${w} 0v${crown * 0.28}z`,
     };
   });
-  const top = built.find((b) => b.gold);
+  const seat = catMonth(months);
+  const top = built.find((b) => b.month === seat);
 
   return (
     <View style={{ width, height, backgroundColor: rawColors.isoWaterShadow }}>
@@ -130,6 +131,7 @@ function Cat({ x, y, size }: { x: number; y: number; size: number }) {
   const scale = size / CAT.height;
   return (
     <View
+      testID="chronicle-cat"
       style={{
         position: "absolute",
         left: x - (CAT.width * scale) / 2,

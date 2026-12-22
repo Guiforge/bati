@@ -151,8 +151,8 @@ panels `components/chronicle/`.
     It is always the second panel: drawing it took five to six seconds on a Fairphone 6, and the
     first one is read meanwhile. Reached sooner, it is blurred under "Building your village…".
   - *The months*: a tower per month and a stone per session, from the hero's first month. An empty
-    month keeps its place and says nothing. Gold, and Tiggy, only on a single best month. Their sum
-    is the sessions figure. Under three months with a session there is no panel.
+    month keeps its place and says nothing. Gold only on a single best month; Tiggy sits on the
+    latest of the highest. Their sum is the sessions figure. Under three months with a session there is no panel.
   - *The exercise*: the one that gained the most steps of progression (a rep, or five seconds),
     from at least six measured workouts. It starts at the best of its first three sessions, so a
     target lowered to 1 is not a start, and ends at a height reached twice, so a stopwatch left

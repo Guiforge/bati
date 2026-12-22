@@ -76,16 +76,28 @@ export function ChronicleCard({
       </View>
 
       <YStack p={17} gap={6}>
-        <NKicker>{t("chronicle.title")}</NKicker>
-        <NText fontWeight="500" fontSize={22} lineHeight="28px">
-          {t("chronicle.heading", { year: chronicle.year })}
-        </NText>
-        <NMuted testID="chronicle-span">
-          {/* A year that is one day so far is that day, not "December 15 to December 15". */}
-          {day(chronicle.since) === day(chronicle.to)
-            ? day(chronicle.to)
-            : t("chronicle.span", { from: day(chronicle.since), to: day(chronicle.to) })}
-        </NMuted>
+        {/* Tiggy in the room the title leaves, where she costs the picture no line of its own. */}
+        <XStack gap={12} items="center">
+          <YStack flex={1} gap={6}>
+            <NKicker>{t("chronicle.title")}</NKicker>
+            <NText fontWeight="500" fontSize={22} lineHeight="28px">
+              {t("chronicle.heading", { year: chronicle.year })}
+            </NText>
+            <NMuted testID="chronicle-span">
+              {/* A year that is one day so far is that day, not "December 15 to December 15". */}
+              {day(chronicle.since) === day(chronicle.to)
+                ? day(chronicle.to)
+                : t("chronicle.span", { from: day(chronicle.since), to: day(chronicle.to) })}
+            </NMuted>
+          </YStack>
+          <View style={styles.tiggy}>
+            <PanelImage
+              testID="chronicle-tiggy"
+              source={require("@/assets/images/notices/tiggy_on_the_register.webp")}
+              onSettled={settled}
+            />
+          </View>
+        </XStack>
 
         <CardStats stats={stats} />
 
@@ -108,16 +120,7 @@ export function ChronicleCard({
           </XStack>
         ) : null}
 
-        <XStack mt={11} items="flex-end" justify="space-between">
-          <NKickerQuiet>Bati</NKickerQuiet>
-          <View style={styles.tiggy}>
-            <PanelImage
-              testID="chronicle-tiggy"
-              source={require("@/assets/images/notices/tiggy_on_the_register.webp")}
-              onSettled={settled}
-            />
-          </View>
-        </XStack>
+        <NKickerQuiet mt={11}>Bati</NKickerQuiet>
       </YStack>
     </CardFrame>
   );

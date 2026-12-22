@@ -30,6 +30,12 @@ export function bestMonth(months: readonly ChronicleMonth[]): ChronicleMonth | n
   return top.length === 1 ? (top[0] ?? null) : null;
 }
 
+/** The tower Tiggy sits on: the highest, and the latest of them when several are. */
+export function catMonth(months: readonly ChronicleMonth[]): ChronicleMonth | undefined {
+  const most = Math.max(...months.map((m) => m.sessions));
+  return months.findLast((m) => m.sessions === most);
+}
+
 export type ChronicleKill = Pick<BossKill, "adventureId" | "title" | "imagePath"> & {
   /** Rematches included. */
   times: number;

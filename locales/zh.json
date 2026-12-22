@@ -2790,7 +2790,7 @@
       "village_since_arrival": "你刚来时：{{from}}，十二月：{{to}}",
       "january": "一月",
       "arrival": "你刚来时",
-      "months_caption": "每次训练，砌上一块石头。",
+      "months_caption_tie": "每次训练，砌上一块石头。最高的塔打成平手，Tiggy 选了最新的那座。",
       "months_caption_cat": "每次训练，砌上一块石头。村里的猫 Tiggy 选了最高的那座塔。",
       "months_best": "{{month}}：{{sessions}} 次，你最高的塔",
       "exercise_caption": "我本想陪你一起练。我~~坚持住了~~在窗边帮你数数。",

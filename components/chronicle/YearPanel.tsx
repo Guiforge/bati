@@ -142,7 +142,9 @@ function MonthsPanel({
     <Panel
       {...size}
       year={chronicle.year}
-      caption={t(best ? "chronicle.panels.months_caption_cat" : "chronicle.panels.months_caption")}
+      caption={t(
+        best ? "chronicle.panels.months_caption_cat" : "chronicle.panels.months_caption_tie",
+      )}
       title={`${sessions?.value} ${sessions?.label}`}
       sub={
         best

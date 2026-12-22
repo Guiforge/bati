@@ -179,12 +179,11 @@ export async function backupBeforeMigrations(): Promise<void> {
     await saveBackupToFolder(folder);
   } catch (error) {
     reportError("backup.auto", error);
-    // ponytail: one failure turns the feature off, rather than a retry counter. The ceiling is
-    //           that a transient failure — a full disk, an unmounted card — costs the hero a
-    //           trip to Settings. The Settings row falling back to "Off" is the visible half of
-    //           the report; since `reportError` also lands in the local error log, the cause
-    //           rides along in the next bug-report mail. Add a counter when a real device
-    //           produces a failure that recovers on its own.
+    // A failed write is not a lost folder: a device in the field failed one and wrote again later,
+    // and turning the feature off for it said nothing. The daily run retries; `lastAutoBackupDay`
+    // going stale is what warns the hero. Only a folder that cannot be reached is forgotten, so
+    // Settings stops claiming it is on.
+    if (reachable(folder)) return;
     await disableAutoBackup().catch((e) => reportError("backup.auto.forget", e));
   }
 }
@@ -225,10 +224,10 @@ export async function copyBeforeMigrations(): Promise<void> {
  *
  * Never throws — it is awaited on the launch path, and a folder that cannot be written must not
  * become a database-error screen. Unlike `backupBeforeMigrations` it never turns the feature off
- * either: that one is the last chance before something irreversible, this is a spare copy of
- * history the device still holds, so a card pulled out for the evening must not cost the hero
- * their folder. The day is stamped only after the write lands, so a failure is retried by the
- * next launch rather than swallowed until tomorrow.
+ * either, even for a folder it cannot reach: that one is the last chance before something
+ * irreversible, this is a spare copy of history the device still holds, so a card pulled out for
+ * the evening must not cost the hero their folder. The day is stamped only after the write lands,
+ * so a failure is retried by the next launch rather than swallowed until tomorrow.
  */
 export async function backupIfStaleToday(): Promise<void> {
   try {

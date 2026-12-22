@@ -69,8 +69,8 @@ export async function installId(): Promise<string> {
 
 /**
  * The first eight hex digits, for a file name that tells two devices apart in one folder. `null`
- * when the keystore is down, never a throw: `backupBeforeMigrations` forgets the folder on one, so
- * a keystore that fails at launch must cost a backup its device tag and never the feature.
+ * when the keystore is down, never a throw: a keystore that fails at launch must cost a
+ * backup its device tag, never the backup itself.
  */
 export async function shortInstallId(): Promise<string | null> {
   try {

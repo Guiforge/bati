@@ -128,9 +128,24 @@ describe("backupBeforeMigrations", () => {
     expect(mockSavedInto).toEqual([TREE]);
   });
 
-  test("a folder that cannot be written is forgotten, so Settings stops claiming it is on", async () => {
+  test("a failed write keeps a folder that is still there, and the daily run retries it", async () => {
     mockStored.set("backupFolderUri", TREE);
-    mockPicked.saveThrows = new Error("card removed");
+    mockPicked.saveThrows = new Error("Failed to create file");
+
+    await backupBeforeMigrations();
+
+    expect(mockStored.get("backupFolderUri")).toBe(TREE);
+    expect(mockReported).toContain("backup.auto");
+
+    mockPicked.saveThrows = null;
+    await backupIfStaleToday();
+    expect(mockSavedInto).toEqual([TREE]);
+  });
+
+  test("a folder that cannot be reached any more is forgotten, so Settings stops claiming it is on", async () => {
+    mockStored.set("backupFolderUri", TREE);
+    mockPicked.saveThrows = new Error("permission denied");
+    (globalThis as { mockTreeGone?: boolean }).mockTreeGone = true;
 
     await backupBeforeMigrations();
 
@@ -202,8 +217,7 @@ describe("backupBeforeRestore", () => {
     mockPicked.saveThrows = new Error("no space left on device");
 
     await expect(backupBeforeRestore()).rejects.toThrow("no space left on device");
-    // Forgetting the folder is `backupBeforeMigrations`' policy for an unattended write. Here the
-    // hero is watching and gets told; switching the feature off behind their back is not asked.
+    // The hero is watching and gets told; the folder is still there, so it is kept.
     expect(mockStored.get("backupFolderUri")).toBe(TREE);
   });
 

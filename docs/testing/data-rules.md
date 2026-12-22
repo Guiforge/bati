@@ -547,7 +547,8 @@ survives a failed seal.
 **R60. Auto backup (folder).** Daily: once per day at launch iff `lastAutoBackupDay != today`;
 the day is stamped only after the write; failure is reported, retried next launch, never disables
 the feature. Before migrations: when a migration is pending and a folder is remembered, writes a
-copy; any failure there turns auto backup OFF. Enable: the folder is remembered only after its
+copy; a failure there keeps the folder while it can still be reached, and turns auto backup OFF
+only when it cannot. Enable: the folder is remembered only after its
 first write succeeded. `src/autoBackup.ts:94-104, 137-162, 205-218`.
 Invariant: lastAutoBackupDay never names a day with no successful write.
 

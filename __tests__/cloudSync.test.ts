@@ -150,5 +150,8 @@ test("a failure says which layer failed, not 'could not reach' for everything", 
   ).toEqual({ kind: "certificate" });
   expect(failureOf(new TypeError("Network request failed"))).toEqual({ kind: "offline" });
   expect(failureOf(new Error('Unable to resolve host "cloud.test"'))).toEqual({ kind: "offline" });
+  expect(failureOf(new Error("fetch failed: Fetch request has been canceled"))).toEqual({
+    kind: "offline",
+  });
   expect(failureOf(new Error("something else"))).toEqual({ kind: "unknown" });
 });

@@ -44,10 +44,11 @@ const journalKey = (entry: JournalEntry) => String(entry.id);
 const HISTORY_PAGE = 100;
 const ListGap = () => <YStack height={8} />;
 
-/** Reserves the wall's first screen, so the swap to real content does not shuffle. */
+/** Reserves the path card and the wall's first screen, so the swap to real content does not shuffle. */
 const StatsSkeleton = () => (
   <YStack px="5" gap={6}>
     <Skeleton height={44} bg="surface2" />
+    <Skeleton height={76} bg="surface2" />
     {[0, 1, 2, 3].map((i) => (
       <Skeleton key={i} height={60} bg="surface2" />
     ))}

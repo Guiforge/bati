@@ -12,6 +12,8 @@ import config from "@/tamagui.config";
 
 jest.mock("@/db/client", () => ({ db: {}, schema: {}, runMigrations: jest.fn() }));
 jest.mock("expo-router", () => ({ useRouter: () => ({ push: jest.fn() }) }));
+// The card reads the database on focus; `journal-path-card.test.tsx` covers it.
+jest.mock("@/components/journal/stats/PathCard", () => ({ PathCard: () => null }));
 jest.mock("expo-localization", () => ({
   getLocales: () => [{ languageCode: "en", languageTag: "en-US" }],
 }));

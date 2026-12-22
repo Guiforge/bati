@@ -8,8 +8,8 @@ import { ScreenBackButton } from "@/components/common/ScreenBackButton";
 import { Text } from "@/components/common/Text";
 import { PathMap } from "@/components/paths/PathMap";
 import { PathNodeSheet } from "@/components/paths/PathNodeSheet";
-import { pointOf } from "@/components/paths/pathGeometry";
-import { PATH_BOX, PATH_PLACES } from "@/constants/pathMap";
+import { focusOf, openingOf, pointOf, treeLabel } from "@/components/paths/pathGeometry";
+import { PATH_BOX } from "@/constants/pathMap";
 import { getPathTrees, type PathTreeNode, type PathTrees } from "@/db/exercises";
 import { useReloadOnChange } from "@/hooks/useReloadOnChange";
 import { localizedName } from "@/src/i18n/localized";
@@ -18,7 +18,6 @@ import { useSettingsStore } from "@/stores/settings";
 
 /** The painting's widest side: past it the picture would grow and the nodes would not. */
 const MAP_MAX_WIDTH = 420;
-const PLACE_ORDER = Object.keys(PATH_PLACES);
 
 /**
  * "Tes voies": the variation ladder as one painted place per tree, start at the foot, summit at the
@@ -54,19 +53,8 @@ export default function PathsScreen() {
     }
   });
 
-  const trees = [...(data?.trees ?? [])].sort((a, b) => {
-    const rank = (root: string) => {
-      const i = PLACE_ORDER.indexOf(root);
-      return i === -1 ? PLACE_ORDER.length : i;
-    };
-    return rank(a.root.enName) - rank(b.root.enName);
-  });
-  // The tree asked for, else the one worked last, else the first.
-  const byParam = trees.find((tr) => PATH_PLACES[tr.root.enName]?.key === wanted);
-  const lastWorked = trees
-    .filter((tr) => tr.lastWorkedAt !== null)
-    .sort((a, b) => (b.lastWorkedAt ?? 0) - (a.lastWorkedAt ?? 0))[0];
-  const tree = trees.find((tr) => tr.root.id === picked) ?? byParam ?? lastWorked ?? trees[0];
+  const { trees, tree: opening } = openingOf(data?.trees ?? [], wanted);
+  const tree = trees.find((tr) => tr.root.id === picked) ?? opening;
 
   const treeId = tree?.root.id;
   const showTab = (x: number) =>
@@ -80,8 +68,7 @@ export default function PathsScreen() {
 
   const width = Math.min(windowWidth, MAP_MAX_WIDTH);
   // Open on the step in progress, not at the summit: the hero came to see what is next.
-  const focus =
-    tree?.nodes.find((n) => n.state === "current") ?? tree?.nodes[tree.nodes.length - 1];
+  const focus = tree ? focusOf(tree) : undefined;
   const focusY = focus ? (pointOf(focus)[1] * width) / PATH_BOX.width : 0;
   const parent = selected?.parentId
     ? tree?.nodes.find((n) => n.exercise.id === selected.parentId)
@@ -118,10 +105,7 @@ export default function PathsScreen() {
             contentContainerStyle={{ paddingHorizontal: 16, paddingBottom: 8, gap: 8 }}
           >
             {trees.map((tr) => {
-              const place = PATH_PLACES[tr.root.enName];
-              const label = place
-                ? t(`pathTrees.group_${place.key}`)
-                : localizedName(tr.root, language);
+              const label = treeLabel(tr, language, t);
               const on = tr.root.id === tree.root.id;
               return (
                 <Pressable

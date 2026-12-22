@@ -257,6 +257,7 @@ export function NImage({
   height,
   radius = 4,
   round,
+  position = "center",
 }: {
   source: ImageSource | number | null;
   size?: number;
@@ -264,6 +265,8 @@ export function NImage({
   height?: number;
   radius?: number;
   round?: boolean;
+  /** What a crop keeps: "top" for a tall painting whose subject is its summit. */
+  position?: "center" | "top";
 }) {
   const w = size ?? width ?? "100%";
   const h = size ?? height ?? 44;
@@ -275,7 +278,12 @@ export function NImage({
       ]}
     >
       {source != null && (
-        <Image source={source} style={StyleSheet.absoluteFill} contentFit="cover" />
+        <Image
+          source={source}
+          style={StyleSheet.absoluteFill}
+          contentFit="cover"
+          contentPosition={position}
+        />
       )}
     </View>
   );

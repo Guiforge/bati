@@ -39,6 +39,7 @@ import { flameChip } from "@/db/streaks";
 import { formatCount, formatTargetValue, perSideLabel } from "@/db/targets";
 import { inSentence, localizedName, localizedTitle } from "@/src/i18n/localized";
 import { type AppLanguage, useSettingsStore } from "@/stores/settings";
+import { PathCard } from "./PathCard";
 import type { JournalStats } from "./useJournalStats";
 import { wallSub } from "./wall";
 import { workVerdict } from "./workVerdict";
@@ -894,6 +895,7 @@ export function StatsView({ stats }: { stats: JournalStats }) {
   return (
     <YStack testID="journal-stats" pb={17}>
       <Lead stats={stats} mode={mode} />
+      <PathCard />
       <Wall stats={stats} mode={mode} />
       <FlameBlock stats={stats} />
       {stats.isFirstDay ? null : <MonthBlock stats={stats} />}
@@ -915,9 +917,6 @@ export function StatsView({ stats }: { stats: JournalStats }) {
             unlocked: stats.shelf.unlocked,
             total: stats.shelf.total,
           })}
-        </NButton>
-        <NButton testID="journal-chip-paths" onPress={() => router.push("/paths" as never)}>
-          {t("pathTrees.title")}
         </NButton>
         {stats.bosses > 0 ? (
           <NButton

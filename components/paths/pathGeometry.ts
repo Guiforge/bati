@@ -1,7 +1,43 @@
 import type { TFunction } from "i18next";
-import { PATH_BOX, PATH_POINTS } from "@/constants/pathMap";
+import { PATH_BOX, PATH_PLACES, PATH_POINTS } from "@/constants/pathMap";
 import { rawColors } from "@/constants/rawColors";
-import type { PathNodeState, PathTreeNode } from "@/db/exercises";
+import type { PathNodeState, PathTree, PathTreeNode } from "@/db/exercises";
+import { localizedName } from "@/src/i18n/localized";
+import type { AppLanguage } from "@/stores/settings";
+
+const PLACE_ORDER = Object.keys(PATH_PLACES);
+
+/**
+ * The trees in the order the screen shows them, and the one to open: the one `wanted` names (a
+ * `PATH_PLACES` key), else the one worked last, else the first. The Journal's card and the screen
+ * both read it here, so the card names the tree its tap opens.
+ */
+export function openingOf(
+  all: readonly PathTree[],
+  wanted?: string,
+): { trees: PathTree[]; tree: PathTree | undefined } {
+  const rank = (tree: PathTree) => {
+    const i = PLACE_ORDER.indexOf(tree.root.enName);
+    return i === -1 ? PLACE_ORDER.length : i;
+  };
+  const trees = [...all].sort((a, b) => rank(a) - rank(b));
+  const byKey = trees.find((tr) => wanted && PATH_PLACES[tr.root.enName]?.key === wanted);
+  const lastWorked = trees
+    .filter((tr) => tr.lastWorkedAt !== null)
+    .sort((a, b) => (b.lastWorkedAt ?? 0) - (a.lastWorkedAt ?? 0))[0];
+  return { trees, tree: byKey ?? lastWorked ?? trees[0] };
+}
+
+/** Where the hero stands on a tree: the first step in progress, else its last movement. */
+export function focusOf(tree: PathTree): PathTreeNode | undefined {
+  return tree.nodes.find((n) => n.state === "current") ?? tree.nodes[tree.nodes.length - 1];
+}
+
+/** "Pousser", or the root's own name for a tree `PATH_PLACES` does not know yet. */
+export function treeLabel(tree: PathTree, language: AppLanguage, t: TFunction): string {
+  const place = PATH_PLACES[tree.root.enName];
+  return place ? t(`pathTrees.group_${place.key}`) : localizedName(tree.root, language);
+}
 
 /**
  * Where a node is drawn, in the 360 x 803 box. A movement `PATH_POINTS` does not know yet stacks on

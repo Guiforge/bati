@@ -31,14 +31,14 @@ export function Towers({
   const alone = months.length === 1 && !small;
   // Fewer months, wider towers, up to a month told alone: a short year must hold the picture too.
   const narrow = Math.min(24, slot - 4);
-  const tower = small ? narrow : Math.max(narrow, Math.min(72, slot * 0.6));
+  const tower = Math.max(narrow, Math.min(72, slot * 0.6));
   const wider = tower - narrow;
   const most = Math.max(...months.map((m) => m.sessions));
-  const crown = small ? 14 : 28 + wider / 3;
+  const crown = (small ? 14 : 28) + wider / 3;
   const cat = small ? 0 : 30 + wider * 0.375;
   // Two stones a course. A very full month sets the course's height, or it would leave the picture.
   const course = Math.min(
-    small ? 7 : Math.min(26, 20 + wider / 3),
+    small ? 14 : Math.min(26, 20 + wider / 3),
     (ground - crown - cat - 8) / Math.ceil(most / 2),
   );
   const best = bestMonth(months);

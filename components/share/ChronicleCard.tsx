@@ -8,7 +8,7 @@ import { Towers } from "@/components/chronicle/Towers";
 import { useSettled } from "@/components/chronicle/useSettled";
 import { VillageImage } from "@/components/chronicle/VillageImage";
 import type { VillagePicture } from "@/components/chronicle/VillagePictures";
-import { NKicker, NKickerQuiet, NMuted, NNum, NText, NTitle } from "@/components/journal/nocturne";
+import { NKicker, NMuted, NNum, NText, NTitle } from "@/components/journal/nocturne";
 import { getVillageTierAsset } from "@/constants/assetMap";
 import { formatDay } from "@/constants/dateFormatters";
 import type { Chronicle } from "@/db/chronicle";
@@ -24,7 +24,7 @@ const MAP_RATIO = 480 / 620;
  * The year as a picture to send: the village it ended on, then what built it.
  *
  * Drawn like `ShareCard`, for a stranger's chat: dates are dates, nothing is tappable and the
- * name of the app is a signature at the foot. One shape for every hero: the figures that measured
+ * name of the app signs it, over the title. One shape for every hero: the figures that measured
  * nothing are left out of the list, never out of the layout.
  */
 export function ChronicleCard({
@@ -79,7 +79,7 @@ export function ChronicleCard({
         {/* Tiggy in the room the title leaves, where she costs the picture no line of its own. */}
         <XStack gap={12} items="center">
           <YStack flex={1} gap={6}>
-            <NKicker>{t("chronicle.title")}</NKicker>
+            <NKicker>{`Bati · ${t("chronicle.title")}`}</NKicker>
             <NText fontWeight="500" fontSize={22} lineHeight="28px">
               {t("chronicle.heading", { year: chronicle.year })}
             </NText>
@@ -119,8 +119,6 @@ export function ChronicleCard({
             </YStack>
           </XStack>
         ) : null}
-
-        <NKickerQuiet mt={11}>Bati</NKickerQuiet>
       </YStack>
     </CardFrame>
   );

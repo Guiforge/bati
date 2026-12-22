@@ -62,7 +62,57 @@ const year: Chronicle = {
   bosses: 0,
   longestFlame: 12,
   villageTier: 2,
+  startTier: 2,
+  months: [],
+  exercise: null,
+  kills: [],
+  feat: null,
 };
+
+/** A year with something to say in every panel. */
+const full: Chronicle = {
+  ...year,
+  startTier: 1,
+  bosses: 3,
+  months: [4, 0, 9, 6].map((sessions, i) => ({ start: new Date(2026, 8 + i, 1), sessions })),
+  exercise: {
+    exercise: {
+      id: 1,
+      enName: "Pull-ups",
+      frName: "Tractions",
+      deName: "Klimmzüge",
+      esName: "Dominadas",
+      ruName: "Подтягивания",
+      zhName: "引体向上",
+      imagePath: "pullups",
+    },
+    unit: "reps",
+    from: 2,
+    to: 8,
+    perSide: false,
+  },
+  kills: [
+    { adventureId: 1, title: { en: "Emberscale" } as never, imagePath: "fire_dragon", times: 2 },
+    { adventureId: 2, title: { en: "Rootfather" } as never, imagePath: "stone_golem", times: 1 },
+  ],
+  feat: { kind: "outing", metres: 18_400, at: new Date(2026, 8, 12), outing: "walk" },
+};
+
+// A new event each time: expo-image writes on the one it is given.
+const loaded = () => ({
+  nativeEvent: {
+    cacheType: "none",
+    source: { url: "", width: 1024, height: 1024, mediaType: null },
+  },
+});
+const load = (testID: string) =>
+  act(async () => {
+    for (const image of screen.getAllByTestId(testID)) await fireEvent(image, "load", loaded());
+  });
+const press = (testID: string) =>
+  act(async () => {
+    await fireEvent.press(screen.getByTestId(testID));
+  });
 
 async function mount() {
   await render(
@@ -131,14 +181,8 @@ test("sends the card as drawn, as a picture", async () => {
   mockGet.mockResolvedValue(year);
   await mount();
   await screen.findByTestId("chronicle-card");
-  await act(async () => {
-    await fireEvent(screen.getByTestId("chronicle-painting"), "load", {
-      nativeEvent: {
-        cacheType: "none",
-        source: { url: "", width: 1024, height: 1024, mediaType: null },
-      },
-    });
-  });
+  await load("chronicle-painting");
+  await load("chronicle-tiggy");
   await act(async () => {
     await fireEvent.press(screen.getByTestId("chronicle-send"));
   });
@@ -151,14 +195,8 @@ test("a capture that fails tells the hero, and the button can be pressed again",
   mockGet.mockResolvedValue(year);
   await mount();
   await screen.findByTestId("chronicle-card");
-  await act(async () => {
-    await fireEvent(screen.getByTestId("chronicle-painting"), "load", {
-      nativeEvent: {
-        cacheType: "none",
-        source: { url: "", width: 1024, height: 1024, mediaType: null },
-      },
-    });
-  });
+  await load("chronicle-painting");
+  await load("chronicle-tiggy");
   await act(async () => {
     await fireEvent.press(screen.getByTestId("chronicle-send"));
   });
@@ -181,6 +219,7 @@ test("a painting that fails to load is reported and does not lock the send", asy
     });
   });
   expect(reportError).toHaveBeenCalledWith("chronicle.painting", expect.anything());
+  await load("chronicle-tiggy");
   await act(async () => {
     await fireEvent.press(screen.getByTestId("chronicle-send"));
   });
@@ -230,4 +269,66 @@ test("French writes the first of the month as an ordinal", async () => {
   expect(screen.getByTestId("chronicle-span").props.children).toContain("1er janvier");
   expect(screen.getByTestId("chronicle-span").props.children).toContain("15 décembre");
   mockSettings.language = "en";
+});
+
+describe("the panels", () => {
+  test("a short year goes straight to the final picture, with no panel to turn", async () => {
+    mockGet.mockResolvedValue(year);
+    await mount();
+    await screen.findByTestId("chronicle-card");
+    expect(screen.queryByTestId("chronicle-next")).toBeNull();
+    expect(screen.queryByTestId("chronicle-last")).toBeNull();
+  });
+
+  test("each fact has its panel, in order, down to the final picture", async () => {
+    mockGet.mockResolvedValue(full);
+    await mount();
+    await screen.findByTestId("chronicle-panel");
+    const titles: string[] = [];
+    for (let i = 0; i < 5; i++) {
+      titles.push([screen.getByTestId("chronicle-title").props.children].flat()[0]);
+      await press("chronicle-next");
+    }
+    expect(titles).toEqual(["Clearing", "9 sessions", "Pull-ups", "3 bosses felled", "18.40 km"]);
+    expect(screen.getByTestId("chronicle-card")).toBeTruthy();
+    expect(screen.queryByTestId("chronicle-next")).toBeNull();
+  });
+
+  test("the final picture is one tap away", async () => {
+    mockGet.mockResolvedValue(full);
+    await mount();
+    await screen.findByTestId("chronicle-panel");
+    await press("chronicle-last");
+    expect(screen.getByTestId("chronicle-card")).toBeTruthy();
+  });
+
+  test("a panel is sent once every one of its pictures is drawn, and the next one waits for its own", async () => {
+    mockGet.mockResolvedValue(full);
+    await mount();
+    await screen.findByTestId("chronicle-panel");
+    await load("chronicle-village");
+    await press("chronicle-send");
+    expect(mockCapture).not.toHaveBeenCalled();
+    await load("chronicle-village-before");
+    await press("chronicle-send");
+    expect(mockCapture).toHaveBeenCalledTimes(1);
+
+    await press("chronicle-dot-3");
+    await press("chronicle-send");
+    expect(mockCapture).toHaveBeenCalledTimes(1);
+    await load("chronicle-boss");
+    await press("chronicle-send");
+    expect(mockCapture).toHaveBeenCalledTimes(2);
+  });
+
+  test("a struck word is seen and never read aloud", async () => {
+    mockGet.mockResolvedValue(full);
+    await mount();
+    await screen.findByTestId("chronicle-panel");
+    await press("chronicle-dot-2");
+    expect(screen.getByText("held on")).toBeTruthy();
+    expect(screen.getByTestId("chronicle-caption").props.accessibilityLabel).toBe(
+      "I meant to train with you. I kept count from my window.",
+    );
+  });
 });

@@ -1,4 +1,4 @@
-import { and, count, desc, eq, gte, inArray, lt, sql } from "drizzle-orm";
+import { and, count, desc, eq, gte, inArray, lt, type SQL, sql } from "drizzle-orm";
 import { db, schema, type TransactionTx, transactionOrFallback } from "./client";
 import { workoutsBeforeToday } from "./completed";
 import { writeContentTombstone } from "./contentTombstone";
@@ -860,7 +860,10 @@ export function forgetEverEarned(): void {
 
 async function everEarnedMovements(before?: Date): Promise<Set<number>> {
   // A frozen standing (light week) is read from the journal as it was; it is not the cached one.
-  if (before) return readEverEarnedMovements(before);
+  // `performedAt` is in seconds, and a raw read does not go through the column's mapper.
+  if (before) {
+    return readEverEarnedMovements(sql`AND performedAt < ${Math.floor(before.getTime() / 1000)}`);
+  }
   const [journal] = await db.all<{ rows: number; lastId: number | null }>(
     sql`SELECT COUNT(*) AS rows, MAX(id) AS lastId FROM completed_exercises`,
   );
@@ -876,9 +879,7 @@ async function everEarnedMovements(before?: Date): Promise<Set<number>> {
   return everEarnedCache.earned;
 }
 
-async function readEverEarnedMovements(before?: Date): Promise<Set<number>> {
-  // `performedAt` is in seconds, and a raw read does not go through the column's mapper.
-  const upTo = before ? sql`AND performedAt < ${Math.floor(before.getTime() / 1000)}` : sql``;
+async function readEverEarnedMovements(upTo: SQL = sql``): Promise<Set<number>> {
   const rows = await db.all<{ exerciseId: number }>(sql`
     SELECT DISTINCT exerciseId FROM (
       SELECT exerciseId,
@@ -1039,6 +1040,38 @@ export async function countClimbedPaths(): Promise<number> {
   return rows.filter(
     (r) => r.prerequisiteExerciseId !== null && !isPrerequisite.has(r.id) && earned.has(r.id),
   ).length;
+}
+
+/** The fewest rungs that make a path worth telling: two is one exercise and the next. */
+const PATH_WORTH_TELLING = 3;
+
+/**
+ * The longest path whose summit was earned by the sessions begun between two instants, or null.
+ * Dated by the session and not by the set, as everything else in the chronicle is.
+ */
+export async function longestPathClimbedBetween(
+  from: Date,
+  to: Date,
+): Promise<{ root: MovementRef; summit: MovementRef } | null> {
+  const seconds = (d: Date) => Math.floor(d.getTime() / 1000);
+  const [rows, had, has] = await Promise.all([
+    fetchLadderRows(),
+    readEverEarnedMovements(
+      sql`AND sessionId IN (SELECT id FROM completed_sessions WHERE performedAt < ${seconds(from)})`,
+    ),
+    readEverEarnedMovements(
+      sql`AND sessionId IN (SELECT id FROM completed_sessions WHERE performedAt <= ${seconds(to)})`,
+    ),
+  ]);
+  const byId = new Map(rows.map((r) => [r.id, r]));
+  const isPrerequisite = new Set(rows.map((r) => r.prerequisiteExerciseId));
+  const [best] = rows
+    .filter((r) => !isPrerequisite.has(r.id) && has.has(r.id) && !had.has(r.id))
+    .map((summit) => ({ summit, chain: chainOf(summit, byId) }))
+    .filter(({ chain }) => chain.length >= PATH_WORTH_TELLING)
+    .sort((a, b) => b.chain.length - a.chain.length);
+  const root = best && byId.get(best.chain[0] ?? best.summit.id);
+  return best && root ? { root, summit: best.summit } : null;
 }
 
 /**

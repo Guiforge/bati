@@ -182,6 +182,11 @@ const year = (figures: Partial<PeriodFigures>, over: Partial<Chronicle> = {}): C
   bosses: 0,
   longestFlame: 0,
   villageTier: 1,
+  startTier: 1,
+  months: [],
+  exercise: null,
+  kills: [],
+  feat: null,
   ...over,
 });
 

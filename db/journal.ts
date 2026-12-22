@@ -11,6 +11,7 @@ import {
   lte,
   ne,
   or,
+  type SQL,
   sql,
 } from "drizzle-orm";
 import { bossLocalizedName } from "@/constants/bosses";
@@ -38,7 +39,7 @@ import {
 import { LIGHT_WEEK_RUNNING_KEYS } from "./lightWeek";
 import { getMovementRecords, previousBest } from "./personalRecords";
 import { PROGRESSION_SESSIONS_REQUIRED, rungProgress } from "./progress";
-import { ADMIN_CREATOR, type MuscleCode, type QuestTargetType } from "./schema";
+import { ADMIN_CREATOR, type Locomotion, type MuscleCode, type QuestTargetType } from "./schema";
 import { NON_REP_STYLE, repEquivalentSql, toRepEquivalent } from "./workUnits";
 
 /**
@@ -486,9 +487,14 @@ export type SessionBest = {
   value: number;
   at: Date;
   questTitle: Localized | null;
+  /** How the ground was crossed, on the longest outing. */
+  outing?: Locomotion | null;
 };
 
-async function bestSessionBy(metric: "duration" | "xp" | "ground"): Promise<SessionBest | null> {
+async function bestSessionBy(
+  metric: "duration" | "xp" | "ground",
+  window?: SQL,
+): Promise<SessionBest | null> {
   const column =
     metric === "duration"
       ? completedQuest.durationSeconds
@@ -500,6 +506,7 @@ async function bestSessionBy(metric: "duration" | "xp" | "ground"): Promise<Sess
       sessionId: completedQuest.id,
       value: column,
       at: completedQuest.performedAt,
+      outing: completedQuest.outing,
       enTitle: quests.enTitle,
       frTitle: quests.frTitle,
       deTitle: quests.deTitle,
@@ -514,12 +521,19 @@ async function bestSessionBy(metric: "duration" | "xp" | "ground"): Promise<Sess
       and(
         metric === "ground" ? and(isNotNull(completedQuest.outing), isMeasured()) : isWorkout(),
         gt(column, 0),
+        window,
       ),
     )
     .orderBy(desc(column), desc(completedQuest.performedAt))
     .limit(1);
   if (!row || row.value == null) return null;
-  return { sessionId: row.sessionId, value: row.value, at: row.at, questTitle: titleOf(row) };
+  return {
+    sessionId: row.sessionId,
+    value: row.value,
+    at: row.at,
+    questTitle: titleOf(row),
+    outing: row.outing,
+  };
 }
 
 async function mostRepsSession(): Promise<SessionBest | null> {
@@ -568,6 +582,10 @@ export async function getSessionBests(): Promise<{
   ]);
   return { longest, mostXp, mostReps, longestOuting };
 }
+
+/** The longest outing Bati measured between two instants. */
+export const longestOutingBetween = (from: Date, to: Date) =>
+  bestSessionBy("ground", periodWindow(from, to));
 
 export type BossKill = {
   adventureId: number;

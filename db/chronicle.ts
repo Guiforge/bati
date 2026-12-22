@@ -1,14 +1,25 @@
 import { inArray, sql } from "drizzle-orm";
 import { FLAME_PIVOT } from "@/constants/flame";
+import {
+  type ChronicleExercise,
+  type ChronicleKill,
+  type ChronicleMonth,
+  exerciseOfTheYear,
+  killsByBoss,
+  monthsBetween,
+} from "./chroniclePanels";
 import { db, schema } from "./client";
 import { countsAsSession } from "./completed";
+import { longestPathClimbedBetween, type MovementRef } from "./exercises";
 import {
   getBossKills,
   getOldestSessionAt,
   getPeriodFigures,
+  longestOutingBetween,
   type PeriodFigures,
   periodWindow,
 } from "./journal";
+import type { Locomotion } from "./schema";
 import { getPausePeriods, getWeeklyQuota, longestFlameSince } from "./streaks";
 import { calculateLevelFromXp, getTotalXp } from "./userLevel";
 import { getVillageTier, type VillageTier } from "./village";
@@ -52,7 +63,30 @@ export type Chronicle = {
   longestFlame: number;
   /** The tier the village stood at when the window closed, not today's. */
   villageTier: VillageTier;
+  /** The tier it stood at when the window opened: the first one for a hero who arrived during it. */
+  startTier: VillageTier;
+  /** From `since`'s month to the last: their sum is the figures' quests and outings. */
+  months: ChronicleMonth[];
+  exercise: ChronicleExercise | null;
+  /** One per boss; their `times` add up to `bosses`. */
+  kills: ChronicleKill[];
+  feat: ChronicleFeat | null;
 };
+
+/** The year's one big thing: a whole path climbed, else the longest outing out of several. */
+export type ChronicleFeat =
+  | { kind: "path"; root: MovementRef; summit: MovementRef }
+  | { kind: "outing"; metres: number; at: Date; outing: Locomotion };
+
+async function featOf(from: Date, to: Date, outings: number): Promise<ChronicleFeat | null> {
+  const path = await longestPathClimbedBetween(from, to);
+  if (path) return { kind: "path", ...path };
+  // Out of a single one, "the longest" says nothing.
+  const outing = outings >= 2 ? await longestOutingBetween(from, to) : null;
+  return outing?.outing
+    ? { kind: "outing", metres: outing.value, at: outing.at, outing: outing.outing }
+    : null;
+}
 
 /**
  * The chronicle the Journal offers today: this month's window, when it holds a session. The door
@@ -74,7 +108,12 @@ export async function getChronicle({ year, from, to }: ChronicleWindow): Promise
   // From two weeks before the year: a day's flame looks that far back, so the 1st of January is
   // lit or not as the hero saw it, though December's days are not counted.
   const rows = await db
-    .select({ at: completedQuest.performedAt, counts: sql<number>`${countsAsSession()}` })
+    .select({
+      at: completedQuest.performedAt,
+      counts: sql<number>`${countsAsSession()}`,
+      // What the figures call a session: a workout written down by hand is in neither.
+      told: sql<number>`(${completedQuest.outing} IS NOT NULL OR ${completedQuest.byHand} IS NULL)`,
+    })
     .from(completedQuest)
     .where(periodWindow(new Date(from.getTime() - FLAME_LOOKBACK_MS), to))
     .orderBy(completedQuest.performedAt);
@@ -84,13 +123,15 @@ export async function getChronicle({ year, from, to }: ChronicleWindow): Promise
   // letterbox is in the year's sessions and not in its flame.
   const dates = rows.filter((r) => Number(r.counts) === 1).map((r) => r.at);
 
-  const [figures, kills, quota, pauses, xp, oldest] = await Promise.all([
+  const [figures, kills, quota, pauses, xp, startXp, oldest, exercise] = await Promise.all([
     getPeriodFigures(from, to),
     getBossKills(),
     getWeeklyQuota(),
     getPausePeriods(),
     getTotalXp(to),
+    getTotalXp(new Date(from.getTime() - 1)),
     getOldestSessionAt(),
+    exerciseOfTheYear(from, to),
   ]);
 
   // A kill is dated by the session that finished it, as every other figure is: a run is stamped
@@ -106,16 +147,25 @@ export async function getChronicle({ year, from, to }: ChronicleWindow): Promise
     ).map((r) => [r.id, r.at]),
   );
 
+  const felled = kills.filter((k) => {
+    const at = (k.sessionId != null && startedAt.get(k.sessionId)) || k.felledAt;
+    return at >= from && at <= to;
+  });
+  const since = oldest && oldest < from ? from : first;
+  const told = rows.filter((r) => r.at >= from && Number(r.told) === 1).map((r) => r.at);
+
   return {
     year,
-    since: oldest && oldest < from ? from : first,
+    since,
     to,
     figures,
-    bosses: kills.filter((k) => {
-      const at = (k.sessionId != null && startedAt.get(k.sessionId)) || k.felledAt;
-      return at >= from && at <= to;
-    }).length,
+    bosses: felled.length,
     longestFlame: longestFlameSince(dates, quota, from, to, FLAME_PIVOT, pauses),
     villageTier: getVillageTier(calculateLevelFromXp(xp)),
+    startTier: getVillageTier(calculateLevelFromXp(startXp)),
+    months: monthsBetween(told, since, to),
+    exercise,
+    kills: killsByBoss(felled),
+    feat: await featOf(from, to, figures.outings),
   };
 }

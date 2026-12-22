@@ -122,8 +122,10 @@ rhythm" one.
 
 ## The year's chronicle
 
-Roadmap C-01, shipped for December 2026: the year as one picture to send, free and offline. The
-figures are `db/chronicle.ts`, their list `chronicleStats` in `components/share/shareStats.ts`.
+Roadmap C-01, shipped for December 2026: the year told one panel at a time, each a picture to send,
+down to a final one that holds the whole year. Free and offline. The figures are `db/chronicle.ts`
+and `db/chroniclePanels.ts`, their list `chronicleStats` in `components/share/shareStats.ts`, the
+panels `components/chronicle/`.
 
 - **The window** is the calendar year. December shows the year so far and prints the day it stops
   at; January shows the year just finished, whole. Any other month has none (`chronicleWindow`).
@@ -140,7 +142,24 @@ figures are `db/chronicle.ts`, their list `chronicleStats` in `components/share/
   reads only what `countsAsSession` keeps and the hero's own weekly quota.
 - **The village** is the tier reached by all the XP earned up to the end of the window, not today's:
   January's sessions belong to next year's chronicle.
-- **One layout for everyone.** Sessions, time and the village always stand; ground, records,
+- **The panels** each tell one fact, under one line of the village's chronicler, and a panel with
+  nothing to say is not there (`panelsOf`). Under three of them, the final picture opens alone.
+  - *The village*: the hero's own, drawn by the map's engine from the journal as it stood when the
+    window closed, with the one it opened on in a corner when the tier changed
+    (`getVillageBuildings(upTo)`, `VillagePictures`). The map is mounted out of sight, captured and
+    let go. A phone Android calls low on memory, or a map that fails, gets the tier's painting.
+  - *The months*: a tower per month and a stone per session, from the hero's first month. An empty
+    month keeps its place and says nothing. Gold, and Tiggy, only on a single best month. Their sum
+    is the sessions figure. Under three months with a session there is no panel.
+  - *The exercise*: the one that gained the most steps of progression (a rep, or five seconds),
+    from at least six measured workouts. It starts at the best of its first three sessions, so a
+    target lowered to 1 is not a start, and ends at a height reached twice, so a stopwatch left
+    running is not an end. Both ends are written, never a percentage. An exercise done often has
+    more chances to win, which is accepted.
+  - *The bosses*: a portrait each, rematches counted on it, six at most and then "+N".
+  - *The feat*: a path of three rungs or more whose summit was earned in the window, else the
+    longest measured outing when there are at least two. Distance and date, never the trace.
+- **One final picture for everyone.** Sessions, time and the village always stand; ground, records,
   bosses and the flame are left out at zero, as on a session card. A hero who arrived during the
   year sees "from" their first session instead of the first of January.
 

@@ -321,16 +321,19 @@ export function NPageHeader({
   title,
   onBack,
   backLabel,
+  right,
 }: {
   title: string;
   onBack: () => void;
   backLabel: string;
+  right?: ReactNode;
 }) {
   return (
     <XStack items="center" gap={11} py={11}>
       <NBackButton onPress={onBack} label={backLabel} />
       {/* flex: without it "The shelf" was measured short and its second word wrapped out of sight. */}
       <NTitle flex={1}>{title}</NTitle>
+      {right}
     </XStack>
   );
 }
@@ -339,10 +342,13 @@ export function NPageHeader({
 export function NPage({
   title,
   testID,
+  right,
   children,
 }: {
   title: string;
   testID?: string;
+  /** Beside the title: one quiet link at most. */
+  right?: ReactNode;
   children: ReactNode;
 }) {
   const router = useRouter();
@@ -355,7 +361,12 @@ export function NPage({
         showsVerticalScrollIndicator={false}
       >
         <YStack px={11}>
-          <NPageHeader title={title} onBack={() => router.back()} backLabel={t("common.go_back")} />
+          <NPageHeader
+            title={title}
+            onBack={() => router.back()}
+            backLabel={t("common.go_back")}
+            right={right}
+          />
           {children}
         </YStack>
       </ScrollView>

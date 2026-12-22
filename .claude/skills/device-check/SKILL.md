@@ -199,8 +199,9 @@ Database and migrations on the dev app:
 - Deep links for capture: `am start -a VIEW -d "bati://<route>" com.guiforge.bati.dev` with
   `xp`, `privacy`, `safety`, `oath`, `settings` (does not navigate: tap the avatar gear
   ~140,203), `journal`, `journal/lifetime|bosses|achievements|balance|<sessionId>`, `quests/<id>`,
-  `adventures/<id>`, `exercises/<id>`, `encryption`, `whats-new`, `onboarding/first-session`,
-  `village?grown=forge:4:5`. Onboarding village-setup and training-level redirect home once done.
+  `adventures/<id>`, `exercises/<id>`, `encryption`, `whats-new`,
+  `village?grown=forge:4:5` (opens `/`, the village is the home). The first-launch tour is state, not a
+  route: `user_preferences.villageTour` = `true` brings it back.
 - Boss fight: `bati://dev`, swipe up twice, "Jump to boss fight (1 HP)" (kills the boss on the
   first hit, the session continues), start the quest, skip the warm-up. A fight left open is
   resumed by the next jump. "Seed an outing" sits at (555,1673) after the two swipes and clears

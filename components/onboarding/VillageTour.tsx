@@ -36,7 +36,14 @@ const FIGURE_MIN_HEIGHT = 600;
  * Every step is saved as it is answered, and the tour starts over if the app is killed in the
  * middle: nothing it asks is lost or asked wrong twice, the name comes back as it was typed.
  */
-export function VillageTour({ bottomInset }: { bottomInset: number }) {
+export function VillageTour({
+  bottomInset,
+  hidden,
+}: {
+  bottomInset: number;
+  /** A building's panel is up: the Sage steps aside, and is where he was when it closes. */
+  hidden: boolean;
+}) {
   const { t } = useTranslation();
   const router = useRouter();
   const theme = useTheme();
@@ -89,7 +96,10 @@ export function VillageTour({ bottomInset }: { bottomInset: number }) {
       r={0}
       b={Math.max(0, keyboard - bottomInset)}
       items="center"
-      pointerEvents="box-none"
+      opacity={hidden ? 0 : 1}
+      pointerEvents={hidden ? "none" : "box-none"}
+      accessibilityElementsHidden={hidden}
+      importantForAccessibility={hidden ? "no-hide-descendants" : "auto"}
     >
       <YStack width="100%" maxW={CONTENT_MAX_WIDTH} px="3" pb="3" pointerEvents="box-none">
         {height >= FIGURE_MIN_HEIGHT && keyboard === 0 ? (

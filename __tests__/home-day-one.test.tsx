@@ -21,9 +21,12 @@ const mockDb = createTestDb();
 jest.mock("@/db/client", () => mockClient(mockDb));
 // One router object: a new one per render would re-run every loader keyed on it.
 const mockRouter = { push: jest.fn() };
+let mockParams: { grown?: string } = {};
+const mockNavigation = { addListener: jest.fn(() => () => undefined) };
 jest.mock("expo-router", () => ({
   useRouter: () => mockRouter,
-  useLocalSearchParams: () => ({}),
+  useLocalSearchParams: () => mockParams,
+  useNavigation: () => mockNavigation,
   usePathname: () => "/",
   useIsFocused: () => true,
   useFocusEffect: (effect: () => undefined | (() => void)) => {
@@ -94,7 +97,10 @@ const setTour = (tour: boolean) => {
   useUserStore.setState({ tour, villageName: "Rochebrune", hasFinishedOnboarding: true });
 };
 
-beforeEach(() => setTour(false));
+beforeEach(() => {
+  mockParams = {};
+  setTour(false);
+});
 afterAll(() => mockDb.close());
 
 test("during the tour the Sage is alone on the village: no session, no strip", async () => {
@@ -146,4 +152,24 @@ test("behind the splash of a first launch, nothing is drawn and no guide is spen
   });
   expect(screen.queryByTestId("village-screen")).toBeNull();
   expect(useChorusStore.getState().current).toBeNull();
+});
+
+test("over the victory screen the dock is put away, and nowhere else once a session is finished", async () => {
+  const { useSessionStore } = require("@/stores/session") as typeof import("@/stores/session");
+  logSessions(1);
+  useSessionStore.setState({ status: "finished" });
+  const dock = () => screen.getByTestId("home-dock", { includeHiddenElements: true });
+
+  // Back from the victory screen leaves "finished" behind it: the home itself keeps its sessions.
+  await mountHome();
+  await mapUp();
+  expect(dock()).toHaveStyle({ pointerEvents: "box-none" });
+
+  // "See your village": a session started from here took the victory's place, and its note.
+  mockParams = { grown: "forge:1:2" };
+  await screen.unmount();
+  await mountHome();
+  await mapUp();
+  expect(dock()).toHaveStyle({ pointerEvents: "none" });
+  useSessionStore.setState({ status: "idle" });
 });

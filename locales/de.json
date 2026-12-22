@@ -36,7 +36,8 @@
     "shelf_favourite": "Angeheftet",
     "all_sessions": "Alle Einheiten",
     "follow_programme": "Einem Programm folgen",
-    "open_a11y": "{{title}} ansehen"
+    "open_a11y": "{{title}} ansehen",
+    "raises_a11y": "Lässt wachsen: {{building}}"
   },
   "language": "Sprache",
   "light": "Hell",
@@ -62,7 +63,7 @@
     "skip": "Überspringen",
     "village_name_placeholder": "Name deines Dorfs",
     "tour_name": "Willkommen! Das ist dein Dorf. Wie soll es heißen?",
-    "tour_rule": "Jede Einheit baut dein Dorf aus. Liegestütze zum Beispiel lassen die Schmiede wachsen.",
+    "tour_rule": "Jede Einheit baut dein Dorf aus. Liegestütze zum Beispiel bauen die Schmiede.",
     "tour_rule_cta": "Verstanden",
     "tour_level": "Und du, trainierst du schon?"
   },
@@ -1801,10 +1802,10 @@
     "day_one_title": "Noch ist nichts gewachsen",
     "day_one_body": "Deine erste Quest errichtet ein Gebäude, und der trainierte Muskel entscheidet, welches.",
     "cta_first": "Erste Quest starten",
-    "cta_feeds": "Eine Quest für diesen Muskel finden",
-    "cta_style": "Eine {{style}}-Quest finden",
+    "cta_feeds": "Eine Einheit für diesen Muskel finden",
+    "cta_style": "Eine {{style}}-Einheit finden",
     "cta_outing": "Eine Tour finden",
-    "cta_quest": "Eine Quest finden",
+    "cta_quest": "Eine Einheit finden",
     "cta_boss": "Einen unbesiegten Boss finden",
     "cta_rematch": "Einen Boss für die Revanche wählen",
     "cta_route": "Eine Route finden",
@@ -2241,9 +2242,7 @@
         "Große Dinge geschehen angeblich langsam, was mir bei meinem Tempo gut passt.",
         "Die Mauer hat einen Stein mehr. Ich habe es notiert, zwischen zwei Sternen."
       ],
-      "guide_home": [
-        "Such dir hier unten deine erste Einheit aus. Wische, um die anderen zu sehen."
-      ],
+      "guide_home": ["Das Dreieck startet deine erste Einheit. Wische, um andere zu sehen."],
       "menu_visit": [
         "Schauen, bevor man wählt, ist schon ein bisschen Wählen.",
         "Die richtige Reihenfolge ist die, der du wirklich folgst.",

@@ -6,12 +6,13 @@ import { ScrollView, useWindowDimensions } from "react-native";
 import { getTokens, XStack, YStack } from "tamagui";
 import { AppText } from "@/components/common/AppText";
 import { ProgressBar } from "@/components/common/ProgressBar";
-import { Check, ChevronRight, Clock, Dumbbell, Play, Sparkles } from "@/components/icons";
+import { Castle, Check, ChevronRight, Clock, Dumbbell, Play, Sparkles } from "@/components/icons";
 import { type ArtSource, getAdventureAsset, getQuestThumb } from "@/constants/assetMap";
 import { CONTENT_MAX_WIDTH } from "@/constants/layout";
 import { formatDurationEstimate } from "@/db/estimate";
 import { homeShelf, type ShelfQuest } from "@/db/homeShelf";
-import { questType } from "@/db/schema";
+import { type BuildingCode, questType } from "@/db/schema";
+import { BUILDING_LABELS } from "@/db/village";
 import { useFontScaled } from "@/hooks/useFontScaled";
 import { useReloadOnChange } from "@/hooks/useReloadOnChange";
 import { localizedTitle } from "@/src/i18n/localized";
@@ -33,6 +34,8 @@ type CardProps = {
   title: string;
   /** How long, then its type or why it is put forward. */
   facts: string;
+  /** The building it raises: the rule of the game, on the card that applies it. */
+  building?: BuildingCode | null;
   /** Steps done, 0 to 100: a programme under way. */
   progress?: number;
   /** The one filled button of the screen: the recommended session's. */
@@ -43,6 +46,82 @@ type CardProps = {
   width: number;
 };
 
+/** How long, then why it is put forward, or the building it raises. */
+function Facts({
+  testID,
+  facts,
+  raises,
+}: {
+  testID: string;
+  facts: string;
+  raises: string | null;
+}) {
+  return (
+    <XStack gap={5}>
+      <YStack pt={2}>
+        <Clock size={12} color="textSecondary" />
+      </YStack>
+      {/* Two lines: the reason a session is put forward is the part a cut would take. */}
+      <AppText
+        {...(raises ? {} : { flex: 1 })}
+        fontSize={12}
+        lineHeight="16px"
+        color="textSecondary"
+        numberOfLines={2}
+      >
+        {facts}
+      </AppText>
+      {raises ? (
+        <XStack testID={`${testID}-raises`} flex={1} minW={0} pl="2" gap={4}>
+          <YStack pt={1}>
+            <Castle size={13} color="resourceGold" />
+          </YStack>
+          <AppText flex={1} fontSize={12} lineHeight="16px" color="textSecondary" numberOfLines={1}>
+            {raises}
+          </AppText>
+        </XStack>
+      ) : null}
+    </XStack>
+  );
+}
+
+/** The card's round button: starts the session, or opens it when it cannot start from here. */
+function GoButton({
+  testID,
+  main,
+  title,
+  onStart,
+  onOpen,
+}: { main: boolean } & Pick<CardProps, "testID" | "title" | "onStart" | "onOpen">) {
+  const { t } = useTranslation();
+  return (
+    <YStack
+      testID={testID}
+      width={48}
+      height={48}
+      mr="2-5"
+      rounded={24}
+      items="center"
+      justify="center"
+      bg={`${main ? "primary" : "surface2"}`}
+      borderWidth={1}
+      borderColor={`${main ? "primary" : "borderStrong"}`}
+      scale="press:0.94"
+      onPress={onStart ?? onOpen}
+      accessibilityRole="button"
+      accessibilityLabel={
+        onStart ? t("home.outside_start_a11y", { quest: title }) : t("home.open_a11y", { title })
+      }
+    >
+      {onStart ? (
+        <Play size={20} color={`${main ? "onPrimary" : "text"}`} />
+      ) : (
+        <ChevronRight size={22} color={`${main ? "onPrimary" : "text"}`} />
+      )}
+    </YStack>
+  );
+}
+
 /** One session: its picture, its name, how long. The card opens it, the round button starts it. */
 function SessionCard({
   testID,
@@ -50,6 +129,7 @@ function SessionCard({
   kicker,
   title,
   facts,
+  building = null,
   progress,
   main = false,
   onStart,
@@ -57,7 +137,9 @@ function SessionCard({
   width,
 }: CardProps) {
   const { t } = useTranslation();
+  const language = useSettingsStore((s) => s.language);
   const height = useFontScaled(CARD_HEIGHT);
+  const raises = building ? BUILDING_LABELS[building][language] : null;
   return (
     <XStack
       testID={testID}
@@ -72,7 +154,14 @@ function SessionCard({
       opacity="press:0.9"
       onPress={onOpen}
       accessibilityRole="button"
-      accessibilityLabel={[kicker, title, facts].filter(Boolean).join(". ")}
+      accessibilityLabel={[
+        kicker,
+        title,
+        facts,
+        raises ? t("home.raises_a11y", { building: raises }) : null,
+      ]
+        .filter(Boolean)
+        .join(". ")}
     >
       <Image source={art} style={{ width: 84, height: "100%" }} contentFit="cover" />
       <YStack flex={1} minW={0} px="2-5" gap={3} justify="center">
@@ -98,21 +187,7 @@ function SessionCard({
           {title}
         </AppText>
         {progress === undefined ? (
-          <XStack gap={5}>
-            <YStack pt={2}>
-              <Clock size={12} color="textSecondary" />
-            </YStack>
-            {/* Two lines: the reason a session is put forward is the part a cut would take. */}
-            <AppText
-              flex={1}
-              fontSize={12}
-              lineHeight="16px"
-              color="textSecondary"
-              numberOfLines={2}
-            >
-              {facts}
-            </AppText>
-          </XStack>
+          <Facts testID={testID} facts={facts} raises={raises} />
         ) : (
           <YStack gap={5}>
             <AppText fontSize={12} color="textSecondary" numberOfLines={1}>
@@ -122,30 +197,13 @@ function SessionCard({
           </YStack>
         )}
       </YStack>
-      <YStack
+      <GoButton
         testID={`${testID}-start`}
-        width={48}
-        height={48}
-        mr="2-5"
-        rounded={24}
-        items="center"
-        justify="center"
-        bg={`${main ? "primary" : "surface2"}`}
-        borderWidth={1}
-        borderColor={`${main ? "primary" : "borderStrong"}`}
-        scale="press:0.94"
-        onPress={onStart ?? onOpen}
-        accessibilityRole="button"
-        accessibilityLabel={
-          onStart ? t("home.outside_start_a11y", { quest: title }) : t("home.open_a11y", { title })
-        }
-      >
-        {onStart ? (
-          <Play size={20} color={`${main ? "onPrimary" : "text"}`} />
-        ) : (
-          <ChevronRight size={22} color={`${main ? "onPrimary" : "text"}`} />
-        )}
-      </YStack>
+        main={main}
+        title={title}
+        {...(onStart ? { onStart } : {})}
+        onOpen={onOpen}
+      />
     </XStack>
   );
 }
@@ -248,6 +306,7 @@ function RecommendedCard({
       kicker={rest ?? (steps ? (scene.kicker ?? "") : t("home.recommended"))}
       title={scene.title}
       facts={steps ? subtext : (scene.meta ?? subtext)}
+      building={scene.building ?? null}
       {...(steps && steps.total > 0 ? { progress: (steps.done / steps.total) * 100 } : {})}
       {...(startQuestId === null ? {} : { onStart: start(startQuestId) })}
       onOpen={config.onPress}
@@ -309,7 +368,7 @@ export function SessionShelf({ programmes }: { programmes: boolean }) {
     >
       {config?.variant === "done" ? <DoneCard config={config} width={width} /> : null}
       {config ? <RecommendedCard config={config} width={width} start={start} /> : null}
-      {shelf.map(({ quest, seconds, why }) => (
+      {shelf.map(({ quest, seconds, why, building }) => (
         <SessionCard
           key={quest.id}
           testID={`home-shelf-${quest.id}`}
@@ -319,10 +378,13 @@ export function SessionShelf({ programmes }: { programmes: boolean }) {
           title={localizedTitle(quest, language)}
           facts={[
             formatDurationEstimate(seconds, language),
-            quest.archetype ? t(`quests.archetype_${questType(quest.archetype)}`) : null,
+            building || !quest.archetype
+              ? null
+              : t(`quests.archetype_${questType(quest.archetype)}`),
           ]
             .filter(Boolean)
             .join(" · ")}
+          building={building}
           onStart={start(quest.id)}
           onOpen={() => router.push(`/quests/${quest.id}` as never, { withAnchor: true })}
         />

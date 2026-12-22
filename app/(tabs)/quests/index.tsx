@@ -20,7 +20,7 @@ import { Skeleton, SkeletonCard } from "@/components/common/Skeleton";
 import { Text } from "@/components/common/Text";
 import { TrainSwitch } from "@/components/common/TrainSwitch";
 import { ForgeButton } from "@/components/forge/ForgeButton";
-import { Dumbbell, Star } from "@/components/icons";
+import { BookOpen, Star } from "@/components/icons";
 import { type ArtSource, getExerciseThumb, getQuestAsset } from "@/constants/assetMap";
 import {
   type ExerciseColorTokens,
@@ -858,7 +858,8 @@ export default function QuestsGallery() {
               accessibilityRole="button"
               accessibilityLabel={t("exercises.catalogue_title")}
             >
-              <Dumbbell size={18} color="text" strokeWidth={2.5} />
+              {/* Not the dumbbell: that is the tab this page is on. */}
+              <BookOpen size={18} color="text" strokeWidth={2.5} />
             </AppIconButton>
             <ForgeButton section="quests" />
           </XStack>

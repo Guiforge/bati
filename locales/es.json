@@ -37,7 +37,8 @@
     "shelf_favourite": "Fijada",
     "all_sessions": "Todas las sesiones",
     "follow_programme": "Seguir un programa",
-    "open_a11y": "Ver {{title}}"
+    "open_a11y": "Ver {{title}}",
+    "raises_a11y": "Hace crecer: {{building}}"
   },
   "language": "Idioma",
   "light": "Claro",
@@ -63,7 +64,7 @@
     "skip": "Omitir",
     "village_name_placeholder": "Nombre de tu aldea",
     "tour_name": "¡Hola! Esta es tu aldea. ¿Cómo quieres llamarla?",
-    "tour_rule": "Cada sesión construye tu aldea. Las flexiones, por ejemplo, levantan la Forja.",
+    "tour_rule": "Cada sesión construye tu aldea. Las flexiones, por ejemplo, construyen la Forja.",
     "tour_rule_cta": "Entendido",
     "tour_level": "Y tú, ¿ya entrenas?"
   },
@@ -1883,10 +1884,10 @@
     "day_one_title": "Todavía no ha subido nada",
     "day_one_body": "Tu primera misión levanta un edificio, y el músculo que entrenas decide cuál.",
     "cta_first": "Empezar tu primera misión",
-    "cta_feeds": "Buscar una misión para este músculo",
-    "cta_style": "Buscar una misión de {{style}}",
+    "cta_feeds": "Buscar una sesión para este músculo",
+    "cta_style": "Buscar una sesión de {{style}}",
     "cta_outing": "Buscar una salida",
-    "cta_quest": "Buscar una misión",
+    "cta_quest": "Buscar una sesión",
     "cta_boss": "Buscar un jefe que no hayas vencido",
     "cta_rematch": "Elegir un jefe para la revancha",
     "cta_route": "Buscar una ruta",
@@ -2337,7 +2338,7 @@
         "Dicen que las grandes cosas se hacen despacio, y eso me viene bien, con lo lento que voy.",
         "El muro ha recibido una piedra más. La anoté, entre dos estrellas."
       ],
-      "guide_home": ["Elige aquí abajo tu primera sesión. Desliza para ver las demás."],
+      "guide_home": ["El triángulo inicia tu primera sesión. Desliza para ver otras."],
       "menu_visit": [
         "Mirar antes de elegir ya es elegir un poco.",
         "El orden correcto es el que de verdad seguirás.",

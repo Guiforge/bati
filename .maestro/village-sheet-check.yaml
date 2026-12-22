@@ -32,7 +32,7 @@ appId: com.guiforge.bati.dev
 - runFlow: subflows/complete-onboarding.yaml
 
 - tapOn:
-    id: "tab-village"
+    id: "tab-home"
     waitToSettleTimeoutMs: 500
 - assertVisible:
     id: "village-screen"
@@ -64,7 +64,7 @@ appId: com.guiforge.bati.dev
 
 # --- 2. the sheet's own Close button -----------------------------------------------
 - tapOn:
-    id: "tab-village"
+    id: "tab-home"
     waitToSettleTimeoutMs: 500
 # Flag on (T45): the list is in the drawer, behind the strip at the foot of the map. Flag off: no strip.
 - runFlow:
@@ -93,7 +93,7 @@ appId: com.guiforge.bati.dev
 
 # --- 3. a tap on the dimmed backdrop ------------------------------------------------
 - tapOn:
-    id: "tab-village"
+    id: "tab-home"
     waitToSettleTimeoutMs: 500
 # Flag on (T45): the list is in the drawer, behind the strip at the foot of the map. Flag off: no strip.
 - runFlow:

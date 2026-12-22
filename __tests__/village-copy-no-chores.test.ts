@@ -227,12 +227,24 @@ const ALLOWED_COUNTS: Record<string, Allowed> = {
     de: "{{count}} Einheit",
     es: "{{count}} sesión",
   },
-  // The button that opens the quests filtered by the building's style: it asks for nothing.
+  // The buttons that open the sessions a building grows from: they ask for nothing.
   "village.cta_style": {
     why: "fait",
-    fr: "Trouver une quête de {{style}}",
-    en: "Find a {{style}} quest",
-    es: "Buscar una misión de {{style}}",
+    fr: "Trouver une séance de {{style}}",
+    en: "Find a {{style}} session",
+    es: "Buscar una sesión de {{style}}",
+  },
+  "village.cta_feeds": {
+    why: "fait",
+    fr: "Trouver une séance pour ce muscle",
+    de: "Eine Einheit für diesen Muskel finden",
+    es: "Buscar una sesión para este músculo",
+  },
+  "village.cta_quest": {
+    why: "fait",
+    fr: "Trouver une séance",
+    de: "Eine Einheit finden",
+    es: "Buscar una sesión",
   },
   // The crest says why the animal came: the mix the hero's past sessions already show.
   "village.crest_line_boar": {

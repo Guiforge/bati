@@ -45,20 +45,20 @@ export function HomeDock({ hidden, programmes }: { hidden: boolean; programmes: 
       importantForAccessibility={hidden ? "no-hide-descendants" : "auto"}
       {...dragCancelsPress}
     >
-      {/* Ground under the cards, clear at the top so the map runs into it. */}
+      {/* Ground under the cards, clear at the top so the map runs into it. It takes the touches that
+          miss a card: a swipe between two rows moved the map instead, and left the village. */}
       <LinearGradient
-        pointerEvents="none"
         colors={[fade(rawColors.bgDark, 0), fade(rawColors.bgDark, 0.82), rawColors.bgDark]}
         locations={[0, 0.35, 1]}
         style={StyleSheet.absoluteFill}
       />
       <YStack width="100%" maxW={CONTENT_MAX_WIDTH} self="center" gap="2" pointerEvents="box-none">
-        {sideways ? null : (
-          <>
-            <NoticeSlot key={`notice-${weekRev}`} onLightWeekAnswered={weekChanged} />
-            <RestNote />
-          </>
-        )}
+        <NoticeSlot
+          key={`notice-${weekRev}`}
+          onLightWeekAnswered={weekChanged}
+          recoveryOnly={sideways}
+        />
+        {sideways ? null : <RestNote />}
         <SessionShelf key={`shelf-${weekRev}`} programmes={programmes} />
         {sideways ? <YStack height={8} /> : <QuickActions key={`actions-${weekRev}`} />}
       </YStack>

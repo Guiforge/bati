@@ -11,6 +11,6 @@ appId: com.guiforge.bati.dev
 - assertVisible:
     id: "iso-bulle-nom"
 - assertNotVisible:
-    id: "village-title"
+    id: "village-hud-name"
 - assertVisible: ${maestro.copiedText}
 - takeScreenshot: village-panel-4-back-with-panel

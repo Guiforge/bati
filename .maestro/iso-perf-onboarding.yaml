@@ -28,12 +28,12 @@ appId: com.guiforge.bati.perf
       - tapOn:
           id: "onboarding-village-continue"
       - assertVisible:
-          id: "onboarding-level-skip"
+          id: "onboarding-rule-continue"
       - tapOn:
-          id: "onboarding-level-skip"
+          id: "onboarding-rule-continue"
       - assertVisible:
-          id: "onboarding-first-session-skip"
+          id: "onboarding-level-skip"
       - tapOn:
-          id: "onboarding-first-session-skip"
+          id: "onboarding-level-skip"
 - assertVisible:
     id: "tab-home"

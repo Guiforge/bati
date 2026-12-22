@@ -297,6 +297,8 @@ export type VillageHome = {
   tour: boolean;
   /** What the journal lets the screen show; null while it is read. */
   disclosed: Disclosure | null;
+  /** Bumped to bring the map back to the village (`VillageMap`). */
+  recentre: number;
   /** True while a building's panel or a growth is the subject: the page takes its dock away. */
   onBusy: (busy: boolean) => void;
 };
@@ -1231,6 +1233,7 @@ export function VillageScene({
               )
             }
             selected={bulle}
+            recentre={home?.recentre ?? 0}
             // G8L-53: the panel docks at the foot over the tab bar, at most hauteurMaxPanneau tall; the title gives way while it is open
             free={{
               top: insets.top + 12,
@@ -1351,7 +1354,14 @@ export function VillageScene({
               </Pressable>
             ) : null
           }
-          villageLabel={`${villageTitle}. ${t("village.drawer_open", { tier: scene.tier })}`}
+          // The plate is one button: what it shows is only heard if its label says it.
+          villageLabel={[
+            villageTitle,
+            home.disclosed?.level ? t("village.level_line", { level: scene.level }) : null,
+            t("village.drawer_open", { tier: scene.tier }),
+          ]
+            .filter(Boolean)
+            .join(". ")}
           onOpenVillage={openDrawer}
         />
       )}

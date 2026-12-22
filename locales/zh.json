@@ -35,7 +35,8 @@
     "shelf_favourite": "置顶",
     "all_sessions": "全部训练",
     "follow_programme": "跟随训练计划",
-    "open_a11y": "查看{{title}}"
+    "open_a11y": "查看{{title}}",
+    "raises_a11y": "会升起：{{building}}"
   },
   "language": "语言",
   "light": "亮色",
@@ -61,7 +62,7 @@
     "skip": "跳过",
     "village_name_placeholder": "你的村庄名字",
     "tour_name": "欢迎！这是你的村庄。你想叫它什么？",
-    "tour_rule": "每次训练都在建设你的村庄。比如，俯卧撑会让锻炉升起来。",
+    "tour_rule": "每次训练都在建设你的村庄。比如，俯卧撑会建起锻炉。",
     "tour_rule_cta": "明白了",
     "tour_level": "你平时已经在训练了吗？"
   },
@@ -1581,10 +1582,10 @@
     "day_one_title": "还没有建筑升级",
     "day_one_body": "你的第一个任务会垫高一座建筑，练哪块肌肉就建哪一座。",
     "cta_first": "开始你的第一个任务",
-    "cta_feeds": "找一块练这块肌肉的任务",
-    "cta_style": "找一个{{style}}任务",
+    "cta_feeds": "找一次练这块肌肉的训练",
+    "cta_style": "找一次{{style}}训练",
     "cta_outing": "找一次户外训练",
-    "cta_quest": "找一个任务",
+    "cta_quest": "找一次训练",
     "cta_boss": "找一个没击败过的 Boss",
     "cta_rematch": "选一个想再击败一次的 Boss",
     "cta_route": "找一条征途",
@@ -2121,7 +2122,7 @@
         "听说大事都是慢慢发生的，这对我正合适，看我这速度。",
         "墙又多了一块石头。我记下了，夹在两颗星星之间。"
       ],
-      "guide_home": ["在下面选你的第一次训练，左右滑动看看其他的。"],
+      "guide_home": ["点三角形，开始你的第一次训练。左右滑动看看其他的。"],
       "menu_visit": [
         "看好了再选，本身已经选了一点。",
         "对的顺序是你真会照做的顺序。",

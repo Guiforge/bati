@@ -36,7 +36,8 @@
     "shelf_favourite": "Pinned",
     "all_sessions": "All sessions",
     "follow_programme": "Follow a program",
-    "open_a11y": "See {{title}}"
+    "open_a11y": "See {{title}}",
+    "raises_a11y": "Raises: {{building}}"
   },
   "language": "Language",
   "light": "Light",
@@ -62,7 +63,7 @@
     "skip": "Skip",
     "village_name_placeholder": "Your village name",
     "tour_name": "Welcome! This is your village. What will you call it?",
-    "tour_rule": "Every session builds your village. Push-ups, for example, raise the Forge.",
+    "tour_rule": "Every session builds your village. Push-ups, for example, build the Forge.",
     "tour_rule_cta": "Got it",
     "tour_level": "And you, do you already train?"
   },
@@ -1801,10 +1802,10 @@
     "day_one_title": "Nothing has risen yet",
     "day_one_body": "Your first quest raises a building, and the muscle you train picks which one.",
     "cta_first": "Start your first quest",
-    "cta_feeds": "Find a quest for this muscle",
-    "cta_style": "Find a {{style}} quest",
+    "cta_feeds": "Find a session for this muscle",
+    "cta_style": "Find a {{style}} session",
     "cta_outing": "Find an outing",
-    "cta_quest": "Find a quest",
+    "cta_quest": "Find a session",
     "cta_boss": "Find a boss you have not beaten",
     "cta_rematch": "Pick a boss to beat again",
     "cta_route": "Find a route",
@@ -2239,7 +2240,7 @@
         "Great things are said to happen slowly, which suits me, given my pace.",
         "The wall took one more stone. I noted it, between two stars."
       ],
-      "guide_home": ["Pick your first session here, at the bottom. Swipe to see the others."],
+      "guide_home": ["The triangle starts your first session. Swipe to see others."],
       "menu_visit": [
         "Looking before choosing is already choosing, a little.",
         "The right order is the one you'll actually follow.",

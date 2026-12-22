@@ -22,7 +22,10 @@ appId: com.guiforge.bati.dev
 # --- Open the editor from the gallery ----------------------------------------
 
 - tapOn:
-    id: "tab-adventures"
+    id: "tab-quests"
+    waitToSettleTimeoutMs: 500
+- tapOn:
+    id: "train-adventures"
     waitToSettleTimeoutMs: 500
 - assertVisible:
     id: "adventures-screen"
@@ -130,7 +133,10 @@ appId: com.guiforge.bati.dev
 # --- The adventure moved: asserted on the step statuses, not on the next screen ----
 
 - tapOn:
-    id: "tab-adventures"
+    id: "tab-quests"
+    waitToSettleTimeoutMs: 500
+- tapOn:
+    id: "train-adventures"
     waitToSettleTimeoutMs: 500
 - scrollUntilVisible:
     element:

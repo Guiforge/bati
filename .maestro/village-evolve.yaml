@@ -18,7 +18,7 @@ appId: com.guiforge.bati.dev
 - runFlow: subflows/seed-hero.yaml
 
 - tapOn:
-    id: "tab-village"
+    id: "tab-home"
     waitToSettleTimeoutMs: 500
 - assertVisible:
     id: "village-screen"
@@ -57,7 +57,7 @@ appId: com.guiforge.bati.dev
 # The growth plays (title hidden), then the title comes back.
 - extendedWaitUntil:
     visible:
-      id: "village-title"
+      id: "village-hud-name"
     timeout: 30000
 - takeScreenshot: village-evolve-3-after
 

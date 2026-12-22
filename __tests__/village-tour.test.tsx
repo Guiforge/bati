@@ -38,7 +38,7 @@ jest.mock("@/components/common/Toast", () => ({ useToast: () => ({ showError: mo
 const mockPush = jest.fn();
 jest.mock("expo-router", () => ({ useRouter: () => ({ push: mockPush }) }));
 
-function mount() {
+function mount(hidden = false) {
   return render(
     <SafeAreaProvider
       initialMetrics={{
@@ -47,7 +47,7 @@ function mount() {
       }}
     >
       <TamaguiProvider config={config} defaultTheme="dark">
-        <VillageTour bottomInset={94} />
+        <VillageTour bottomInset={94} hidden={hidden} />
       </TamaguiProvider>
     </SafeAreaProvider>,
   );
@@ -97,4 +97,11 @@ test("a failed write keeps the hero on the question and says so", async () => {
   await fireEvent.press(screen.getByTestId("onboarding-village-continue"));
   await waitFor(() => expect(mockShowError).toHaveBeenCalledTimes(1));
   expect(screen.getByTestId("onboarding-village-name")).toBeTruthy();
+});
+
+test("a building's panel over the map: the Sage lets every touch through", async () => {
+  await mount(true);
+  const tour = screen.getByTestId("village-tour", { includeHiddenElements: true });
+  expect(tour).toHaveStyle({ pointerEvents: "none" });
+  expect(tour).toHaveProp("importantForAccessibility", "no-hide-descendants");
 });

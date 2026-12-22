@@ -619,7 +619,8 @@
     "shelf_favourite": "Épinglée",
     "all_sessions": "Toutes les séances",
     "follow_programme": "Suivre un programme",
-    "open_a11y": "Voir {{title}}"
+    "open_a11y": "Voir {{title}}",
+    "raises_a11y": "Fait monter : {{building}}"
   },
   "xp": {
     "title": "Le calcul de l'XP",
@@ -984,7 +985,7 @@
     "skip": "Passer",
     "village_name_placeholder": "Ton nom de village",
     "tour_name": "Bienvenue ! Voici ton village. Comment veux-tu l'appeler ?",
-    "tour_rule": "Chaque séance construit ton village. Des pompes, par exemple, font monter la Forge.",
+    "tour_rule": "Chaque séance construit ton village. Des pompes, par exemple, bâtissent la Forge.",
     "tour_rule_cta": "Compris",
     "tour_level": "Et toi, tu fais déjà du sport ?"
   },
@@ -1903,10 +1904,10 @@
     "day_one_title": "Rien n'est encore monté",
     "day_one_body": "Ta première quête élève un bâtiment, et le muscle entraîné choisit lequel.",
     "cta_first": "Commencer ta première quête",
-    "cta_feeds": "Trouver une quête pour ce muscle",
-    "cta_style": "Trouver une quête de {{style}}",
+    "cta_feeds": "Trouver une séance pour ce muscle",
+    "cta_style": "Trouver une séance de {{style}}",
     "cta_outing": "Trouver une sortie",
-    "cta_quest": "Trouver une quête",
+    "cta_quest": "Trouver une séance",
     "cta_boss": "Trouver un boss jamais vaincu",
     "cta_rematch": "Choisir un boss à vaincre de nouveau",
     "cta_route": "Trouver une route",
@@ -2337,7 +2338,7 @@
         "Il paraît que les grandes choses se font lentement, ce qui m'arrange, vu ma vitesse.",
         "Le mur a pris une pierre de plus. Je l'ai notée, entre deux étoiles."
       ],
-      "guide_home": ["Choisis ta première séance ici, en bas. Fais glisser pour voir les autres."],
+      "guide_home": ["Le triangle lance ta première séance. Fais glisser pour en voir d'autres."],
       "menu_visit": [
         "Regarder avant de choisir, c'est déjà choisir un peu.",
         "Le bon ordre est celui que tu suivras vraiment.",

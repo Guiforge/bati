@@ -35,7 +35,12 @@ let mockSceneLoading = false;
 const mockUnderneath = jest.fn();
 // The real hero is itself pressable (it opens the whole painting), and the zone is its child.
 const mockPainting = jest.fn();
-jest.mock("expo-router", () => ({ useIsFocused: () => mockFocused }));
+const mockNavigation = { addListener: jest.fn(() => () => undefined) };
+jest.mock("expo-router", () => ({
+  useIsFocused: () => mockFocused,
+  useLocalSearchParams: () => ({}),
+  useNavigation: () => mockNavigation,
+}));
 jest.mock("@/components/chorus/screenCues", () => ({
   useScreenGuide: jest.fn(),
   useAmbientVisit: jest.fn(),

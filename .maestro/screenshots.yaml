@@ -40,6 +40,9 @@ tags:
 # Swear an oath first. Without one, Home offers the stalest quest, and a seeded hero who cycles
 # the whole catalogue read "Last done 72 days ago" on every store and site shot. An exercise oath
 # (index 4, 1000 push-ups, db/oaths.ts OATH_PRESETS) makes Home lead with the hero's own goal.
+# The Journal always carries the oath strip.
+- tapOn:
+    id: "tab-journal"
 - tapOn:
     id: "home-oath-card"
 - extendedWaitUntil:
@@ -54,6 +57,8 @@ tags:
 - tapOn:
     id: "oath-preset"
     index: 4
+- tapOn:
+    id: "tab-home"
 - extendedWaitUntil:
     visible:
       id: "home-start-session"
@@ -165,7 +170,7 @@ tags:
 
 # --- 7. The village, maxed --------------------------------------------------
 - tapOn:
-    id: "tab-village"
+    id: "tab-home"
 - extendedWaitUntil:
     visible:
       id: "village-screen"

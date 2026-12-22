@@ -34,19 +34,19 @@ tags:
 
 - extendedWaitUntil:
     visible:
+      id: "onboarding-rule-continue"
+    timeout: 15000
+- takeScreenshot: 44-onboarding-rule
+- tapOn:
+    id: "onboarding-rule-continue"
+
+- extendedWaitUntil:
+    visible:
       id: "onboarding-level-skip"
     timeout: 15000
 - takeScreenshot: 43-onboarding-level
 - tapOn:
     id: "onboarding-level-skip"
-
-- extendedWaitUntil:
-    visible:
-      id: "onboarding-first-session-skip"
-    timeout: 15000
-- takeScreenshot: 44-onboarding-first-session
-- tapOn:
-    id: "onboarding-first-session-skip"
 
 # --- Day one ----------------------------------------------------------------
 - extendedWaitUntil:
@@ -57,15 +57,17 @@ tags:
     timeout: 5000
 - takeScreenshot: 45-home-day-one
 - swipe:
-    start: 50%, 75%
-    end: 50%, 10%
-    duration: 600
+    from:
+      id: "home-shelf"
+    direction: LEFT
 - waitForAnimationToEnd:
     timeout: 2000
-- takeScreenshot: 46-home-day-one-scrolled
+- takeScreenshot: 46-home-day-one-swiped
 
 - tapOn:
-    id: "tab-adventures"
+    id: "tab-quests"
+- tapOn:
+    id: "train-adventures"
 - waitForAnimationToEnd:
     timeout: 6000
 - takeScreenshot: 47-adventures-day-one
@@ -75,12 +77,6 @@ tags:
 - waitForAnimationToEnd:
     timeout: 6000
 - takeScreenshot: 48-quests-day-one
-
-- tapOn:
-    id: "tab-village"
-- waitForAnimationToEnd:
-    timeout: 8000
-- takeScreenshot: 49-village-day-one
 
 - tapOn:
     id: "tab-journal"

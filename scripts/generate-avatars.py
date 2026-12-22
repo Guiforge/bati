@@ -7,7 +7,7 @@
 Two things change from the art these replace, beyond the licence (see scripts/lib/flux.py):
 
 **Square, not 4:3.** Both places an avatar appears render it as a circle — `Avatar circular
-size="$6"` in HomeHeader, a 48x48 `borderRadius: 24` Image in the settings picker. The old files
+size="$6"` in VillageHud, a 48x48 `borderRadius: 24` Image in the settings picker. The old files
 were 1024x768, so the round mask ate the sides of every one of them.
 
 **A portrait, not a scene.** At 48 pixels a full-body hero on a landscape is a smudge. These are

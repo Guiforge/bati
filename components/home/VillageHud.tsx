@@ -6,7 +6,7 @@ import { Avatar, XStack, YStack } from "tamagui";
 import { AppText } from "@/components/common/AppText";
 import { FlameFlicker } from "@/components/common/FlameFlicker";
 import { ProgressBar } from "@/components/common/ProgressBar";
-import { Settings } from "@/components/icons";
+import { ChevronRight, Settings } from "@/components/icons";
 import { getAvatarSource } from "@/constants/avatars";
 import { HUD_HEIGHT } from "@/src/village/tabLayout";
 import { useSettingsStore } from "@/stores/settings";
@@ -108,19 +108,25 @@ export function VillageHud({
         accessibilityRole="button"
         accessibilityLabel={villageLabel}
       >
-        <AppText
-          testID="village-hud-name"
-          fontFamily="heading"
-          fontSize={18}
-          lineHeight="22px"
-          fontWeight="700"
-          color="text"
-          numberOfLines={1}
-          adjustsFontSizeToFit
-          minimumFontScale={0.7}
-        >
-          {name}
-        </AppText>
+        <XStack items="center" gap="2">
+          <AppText
+            testID="village-hud-name"
+            grow={1}
+            shrink={1}
+            fontFamily="heading"
+            fontSize={18}
+            lineHeight="22px"
+            fontWeight="700"
+            color="text"
+            numberOfLines={1}
+            adjustsFontSizeToFit
+            minimumFontScale={0.7}
+          >
+            {name}
+          </AppText>
+          {/* The cue that the plate opens: without it, it read as a title. */}
+          <ChevronRight size={16} color="textSecondary" />
+        </XStack>
         {level ? (
           <XStack testID="village-hud-level" items="center" gap="2">
             <AppText variant="label" fontSize={11} fontWeight="700" color="resourceGold">

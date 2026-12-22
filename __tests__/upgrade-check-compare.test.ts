@@ -68,6 +68,30 @@ describe("upgrade-check.sh compare", () => {
   });
 });
 
+describe("upgrade-check.sh figures", () => {
+  const read = (dump: string) => {
+    fs.writeFileSync(path.join(dir, "dump.xml"), dump);
+    const run = spawnSync(
+      "bash",
+      [
+        "-c",
+        `UPGRADE_CHECK_SOURCE_ONLY=1 source "${SCRIPT}"; sqlite3() { :; }; figures db dump.xml`,
+      ],
+      { cwd: dir, encoding: "utf8" },
+    );
+    return run.stdout;
+  };
+
+  test("reads the same village and level on both sides of the release that made it the home", () => {
+    const before = read(
+      '<node text="Level 34"/><node content-desc="Rochebrune. Open the village"/>',
+    );
+    const after = read('<node content-desc="Rochebrune. Level 34. Your village, tier 11"/>');
+    expect(before).toBe("level=Level 34\nvillage=Rochebrune\n");
+    expect(after).toBe(before);
+  });
+});
+
 describe("upgrade-check.sh guards", () => {
   const run = (...args: string[]) =>
     spawnSync("bash", [SCRIPT, ...args], { cwd: dir, encoding: "utf8" });

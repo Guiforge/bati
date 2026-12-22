@@ -4,7 +4,8 @@ import { useCallback, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { formatDurationEstimate } from "@/db/estimate";
 import { decideHomeOffer, type HomeOffer } from "@/db/homeOffer";
-import { questType } from "@/db/schema";
+import { type BuildingCode, questType } from "@/db/schema";
+import { mainBuilding } from "@/db/village";
 import { useReloadOnChange } from "@/hooks/useReloadOnChange";
 import { adventureHref } from "@/src/adventureOrigin";
 import type { AppLanguage } from "@/src/i18n/deviceLanguage";
@@ -19,6 +20,8 @@ export type SmartScene = {
   progress?: { done: number; total: number };
   /** Quests only: "20 min · To balance: Legs". */
   meta?: string;
+  /** Day one's quest only, which has no reason to give: the building it raises most. */
+  building?: BuildingCode;
   /** Adventures only: the story's name, over its goal. */
   kicker?: string;
 };
@@ -158,6 +161,7 @@ function stageFor(
 
   const { quest, startable, seconds } = offer;
   const subtext = questSubtext(offer, t);
+  const building = subtext ? null : mainBuilding(quest.exercises.map((e) => e.exercise));
 
   return {
     subtext,
@@ -169,11 +173,15 @@ function stageFor(
       imagePath: quest.imagePath,
       meta: [
         formatDurationEstimate(seconds, language),
-        // Why this one says more than its type; the type stands in on day one.
-        subtext || (quest.archetype ? t(`quests.archetype_${questType(quest.archetype)}`) : null),
+        // Why this one, else the building it raises, else its type.
+        subtext ||
+          (building || !quest.archetype
+            ? null
+            : t(`quests.archetype_${questType(quest.archetype)}`)),
       ]
         .filter(Boolean)
         .join(" · "),
+      ...(building ? { building } : {}),
     },
     onPress: () => router.push(`/quests/${quest.id}` as never, { withAnchor: true }),
   };

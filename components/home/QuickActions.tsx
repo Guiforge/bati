@@ -5,7 +5,7 @@ import { ScrollView, useWindowDimensions } from "react-native";
 import { getTokens, XStack, YStack } from "tamagui";
 import { AppButton } from "@/components/common/AppButton";
 import { AppText } from "@/components/common/AppText";
-import { Bike, Footprints, SlidersHorizontal, Zap } from "@/components/icons";
+import { Bike, Footprints, Play, SlidersHorizontal, Zap } from "@/components/icons";
 import { OutingGoalSheet } from "@/components/quests/OutingGoalSheet";
 import { formatDistance } from "@/constants/distanceFormat";
 import { CONTENT_MAX_WIDTH } from "@/constants/layout";
@@ -401,6 +401,8 @@ export function QuickActions() {
                   >
                     {t(`home.kind_${kind}`)}
                   </AppText>
+                  {/* The tile starts; without the mark only its goal looked like a button. */}
+                  <Play size={11} color="textSecondary" />
                 </XStack>
                 {/* The goal, and the way to change it: 24 dp tall, 44 with its slop. Always there,
                     day one included: the tap runs it, so the hero must be able to read it. */}

@@ -47,7 +47,7 @@ const quest = (id: number, enTitle: string) => ({
   frTitle: enTitle,
   imagePath: null,
   archetype: "strength",
-  exercises: [{ id: 1 }],
+  exercises: [{ id: 1, exercise: { muscles: ["chest"] } }],
 });
 const CHOP = quest(5, "Chop Wood");
 
@@ -63,8 +63,8 @@ async function mount(programmes = true) {
 beforeEach(() => {
   jest.clearAllMocks();
   mockShelf = [
-    { quest: quest(7, "Bear Walk"), seconds: 600, why: "last" },
-    { quest: quest(8, "Long Bridge"), seconds: 900, why: null },
+    { quest: quest(7, "Bear Walk"), seconds: 600, why: "last", building: "farm" },
+    { quest: quest(8, "Long Bridge"), seconds: 900, why: null, building: null },
   ];
 });
 
@@ -128,4 +128,18 @@ test("the doors: all sessions always, programmes once the hero has trained", asy
   await mount(true);
   await fireEvent.press(screen.getByTestId("home-programmes"));
   expect(mockPush).toHaveBeenLastCalledWith("/adventures");
+});
+
+test("a session says which building it raises; a reason to train it speaks first", async () => {
+  mockOffer = { kind: "first_day", quest: CHOP, startable: true, seconds: 1200 };
+  await mount();
+  await screen.findByText("Bear Walk");
+  expect(screen.getByTestId("home-start-session-raises")).toHaveTextContent("Forge");
+  expect(screen.getByTestId("home-start-session").props.accessibilityLabel).toMatch(
+    /Raises: Forge/,
+  );
+  expect(screen.getByTestId("home-shelf-7-raises")).toHaveTextContent("Farm");
+  // No muscle to name: the type stands in.
+  expect(screen.queryByTestId("home-shelf-8-raises")).toBeNull();
+  expect(screen.getByTestId("home-shelf-8")).toHaveTextContent(/20 min · Strength/);
 });

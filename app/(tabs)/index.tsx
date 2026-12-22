@@ -1,4 +1,5 @@
-import { useCallback, useState } from "react";
+import { useLocalSearchParams, useNavigation } from "expo-router";
+import { useCallback, useEffect, useState } from "react";
 import { useWindowDimensions, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { YStack } from "tamagui";
@@ -12,6 +13,7 @@ import { villageCameoBand } from "@/components/village/villageArt";
 import { type Disclosure, disclosure } from "@/db/disclosure";
 import { useReloadOnChange } from "@/hooks/useReloadOnChange";
 import { HAUTEUR_BARRE } from "@/src/village/tabLayout";
+import { useSessionStore } from "@/stores/session";
 import { useUserStore } from "@/stores/user";
 
 export default function HomeScreen() {
@@ -38,6 +40,18 @@ function VillageHome() {
   );
   // A building's panel or a growth is playing: the dock gives the map its foot back.
   const [mapBusy, setMapBusy] = useState(false);
+  // The Village button always shows the village: a drag can leave the map on the woods around it,
+  // and coming back from another tab found them there still.
+  const [recentre, setRecentre] = useState(0);
+  const navigation = useNavigation();
+  useEffect(
+    () => navigation.addListener("tabPress" as never, () => setRecentre((n) => n + 1)),
+    [navigation],
+  );
+  // "See your village" lays this page over the victory screen (`grown`), which waits for its way
+  // back: a session started from here would take its place, and the note typed on it with it.
+  const { grown } = useLocalSearchParams<{ grown?: string }>();
+  const overVictory = useSessionStore((s) => s.status === "finished") && !!grown;
 
   // No cue on a window with no room for the figure: a guide marked seen and never drawn is a
   // tutorial burnt unread. None during the tour either, the Sage is already speaking.
@@ -58,11 +72,11 @@ function VillageHome() {
       onStartShouldSetResponderCapture={dismissVillagerOnTouch}
     >
       <YStack testID="home-screen" flex={1}>
-        <VillageScene home={{ tour, disclosed, onBusy: setMapBusy }} />
+        <VillageScene home={{ tour, disclosed, recentre, onBusy: setMapBusy }} />
         {tour ? (
-          <VillageTour bottomInset={HAUTEUR_BARRE + insets.bottom} />
+          <VillageTour bottomInset={HAUTEUR_BARRE + insets.bottom} hidden={mapBusy} />
         ) : (
-          <HomeDock hidden={mapBusy} programmes={disclosed?.level ?? false} />
+          <HomeDock hidden={mapBusy || overVictory} programmes={disclosed?.level ?? false} />
         )}
       </YStack>
     </View>

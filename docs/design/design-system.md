@@ -152,7 +152,7 @@ complexity, dark-only visual world, one-screen-one-priority hierarchy.
 - **Dark-only.** No light theme, no per-OS reskinning, no white flash.
 - **One primary CTA per screen.** No competing equal-weight actions.
 - **Panels, not shadows.** Cards are a 1px `$borderStrong` frame (`$glassBorder` on glass) and
-  carry no drop shadow; the one hero card of a screen (Home's quest stage, the Victory card)
+  carry no drop shadow; the one hero card of a screen (Home's recommended session, the Victory card)
   takes 1.5px. No thick white/off-white accent borders — that's a bug, not a style choice.
   Elevation comes from contrast and spacing; there is no glow token. Toasts and overlays keep
   their soft shadow.
@@ -173,8 +173,9 @@ complexity, dark-only visual world, one-screen-one-priority hierarchy.
   adventure in progress and its completed progress segments, the Home advice and kicker icons,
   and the avatar's fallback fill. The Home "Protect your hero" banner is quiet: bone title, ash body
   and shield, braise only on the chevron.
-- **Every primary is the seal.** Home's Start (56 px), the session's Done and the rest screen's
-  "I'm ready" (both 64 px, 24 px label) are `AppButton` primaries, never a screen-local button.
+- **Every primary is the seal.** the session's Done and the rest screen's
+  "I'm ready" (both 64 px, 24 px label) are `AppButton` primaries, never a screen-local button. The one exception is
+  Home's recommended session, started by the round braise button on its card.
 - **Fills and their text.** `$primary` fills take `$onPrimary`; `$success`, `$error`, `$warning`
   and `$resourceGold` fills take `$bgDark`. Light text on those is banned (1.5 to 3.1:1).
 - **One source per value.** No rgba literal outside `constants/rawColors.ts`; a gradient or text
@@ -333,15 +334,9 @@ the P-05 device checks (130 % on 360x640, 200 %) confirm or move.
 - **The narrative** ([`NarrativeModal`](../../components/adventures/NarrativeModal.tsx)) is a page
   of its own: opaque `$bgDark`, art full-bleed at the top (4:3, foot melted into the ground), the
   title in a Récitatif on its bottom-left edge, the story below, the confirm the seal.
-- **The naming screen** ([`FirstFire`](../../components/onboarding/FirstFire.tsx)) is the first
-  panel of the album: the title on ink, the hamlet whole in a band of its own, the field under it.
-  While the name is valid an ink veil lifts off the painting (it darkens the art, it never
-  repaints it; the painted window is the one warm light), a few embers leave the chimney once,
-  and the name is set in a Récitatif astride the foot of the plate, on one line that shrinks to
-  fit (`numberOfLines` + `adjustsFontSizeToFit`, font scaling capped by `maxFontSizeMultiplier`
-  because the field shows the same name at full scale). A welcome, not a reward: no gold on text,
-  no figure, and it never gates the button. A short band follows the window and lets the chimney
-  go.
+- **The first minutes** ([`VillageTour`](../../components/onboarding/VillageTour.tsx)) are told on
+  the living map, never on a page over it: the Sage stands at its foot, behind a parchment panel
+  that says one thing and asks for one answer. Two answers of equal weight are both outlined.
 - **Session details** open on a plate: the quest's art at 4:3 of `min(width, 520)` (150 dp tall
   without art), a gold date kicker in `$body`, the title in a Récitatif.
 - **A loading reward asserts nothing.** Victory's XP card reserves its height with an empty value,

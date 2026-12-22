@@ -26,7 +26,9 @@ jest.mock("@/db/adventures", () => ({ listFinishedRunSummaries: jest.fn().mockRe
 jest.mock("@/db/completed", () => ({
   getRecentContributingSessions: jest.fn().mockResolvedValue([]),
 }));
+const mockNavigation = { addListener: jest.fn(() => () => undefined) };
 jest.mock("expo-router", () => ({
+  useNavigation: () => mockNavigation,
   useFocusEffect: (cb: () => void) => require("react").useEffect(cb, [cb]),
   useIsFocused: () => true,
   useLocalSearchParams: () => ({}),

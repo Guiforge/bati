@@ -11,6 +11,7 @@ const mockDb = createTestDb();
 jest.mock("@/db/client", () => mockClient(mockDb));
 // Required, not imported: the import would open the database before `mockDb` exists.
 const { homeShelf, pickShelf } = require("@/db/homeShelf") as typeof import("@/db/homeShelf");
+const { mainBuilding } = require("@/db/village") as typeof import("@/db/village");
 const { listOutings } = require("@/db/outings") as typeof import("@/db/outings");
 afterAll(() => mockDb.close());
 
@@ -73,4 +74,11 @@ test("on the seeded catalogue, a new hero gets several sessions of different typ
   expect(new Set(shelf.map((s) => s.quest.archetype)).size).toBe(shelf.length);
   expect(shelf.some((s) => outings.has(s.quest.id))).toBe(false);
   for (const s of shelf) expect(s.seconds).toBeGreaterThan(0);
+});
+
+test("a card names the building most of its movements feed, the first on a tie, none without a muscle", () => {
+  const m = (...muscles: ("chest" | "legs" | "abs")[]) => ({ muscles });
+  expect(mainBuilding([m("legs"), m("chest", "abs"), m("chest")])).toBe("forge");
+  expect(mainBuilding([m("legs"), m("chest")])).toBe("farm");
+  expect(mainBuilding([m()])).toBeNull();
 });

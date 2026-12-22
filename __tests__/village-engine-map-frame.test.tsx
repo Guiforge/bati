@@ -4,6 +4,7 @@ import { fireEvent, render, screen } from "@testing-library/react-native";
 import { Dimensions, StyleSheet } from "react-native";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import * as content from "@/components/village/engine/content";
+import type { CameraApi } from "@/components/village/engine/runtime/useCamera";
 import { villageRuntime } from "@/components/village/engine/runtime/villageRuntime";
 import { VillageMap } from "@/components/village/engine/VillageMap";
 import { frameScene, openingBox, viewStart, zoomLevelOf } from "@/src/engine/core/camera";
@@ -19,6 +20,18 @@ jest.mock("@/components/village/engine/dev/perfMarks", () => ({
     mockLevels.push(level);
   },
 }));
+
+let mockCam: CameraApi | null = null;
+jest.mock("@/components/village/engine/runtime/useCamera", () => {
+  const actual = jest.requireActual("@/components/village/engine/runtime/useCamera");
+  return {
+    ...actual,
+    useCamera: (args: unknown) => {
+      mockCam = actual.useCamera(args);
+      return mockCam;
+    },
+  };
+});
 
 const AREA = { w: 1080 / 2.625, h: 2400 / 2.625 };
 const MOUNTS = [
@@ -192,4 +205,31 @@ describe("VillageMap's open", () => {
       zoomLevelOf(frameScene(openingBox(scene), AREA, zoom).zoom, -1, zoom),
     ]);
   });
+});
+
+test("a new `recentre` brings a wandered camera back to the opening view, a plain render does not", async () => {
+  const input = villageInput(3, "night", null, "standard", 1);
+  const map = (recentre: number) => (
+    <GestureHandlerRootView>
+      <VillageMap
+        input={input}
+        recentre={recentre}
+        life={{ focused: true, reducedMotion: true, fige: false, e2e: false, paused: false }}
+      />
+    </GestureHandlerRootView>
+  );
+  await render(map(0));
+  await fireEvent(byId("village-map"), "layout", {
+    nativeEvent: { layout: { x: 0, y: 0, width: AREA.w, height: AREA.h } },
+  });
+  assert(mockCam);
+  const { camera } = mockCam;
+  const home = { ...camera.get() };
+  const woods = { ...home, x: home.x + 300 };
+  camera.set(woods);
+  await screen.rerender(map(0));
+  expect(camera.get()).toEqual(woods);
+  await screen.rerender(map(1));
+  expect(camera.get().x).toBeCloseTo(home.x, 3);
+  expect(camera.get().zoom).toBeCloseTo(home.zoom, 5);
 });

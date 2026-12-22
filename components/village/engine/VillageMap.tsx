@@ -295,6 +295,7 @@ export function VillageMap({
   band,
   selected = null,
   free,
+  recentre = 0,
   onWalk,
   waiting,
   onReady,
@@ -312,6 +313,8 @@ export function VillageMap({
   selected?: BuildingId | null;
   /** What the open panel and the screen's top cover of the map box: a selected building outside the rest is glided into it. */
   free?: Band;
+  /** Each new number brings the camera back to the opening view: a hand can leave the village for the woods. */
+  recentre?: number;
   /** The route's `grown` key: a key not celebrated yet makes the next wave a party. */
   session?: string;
   /** The growth plays its moment only when true. */
@@ -570,6 +573,12 @@ export function VillageMap({
     pop.set(withSequence(withTiming(POP_SCALE, POP_UP), withSpring(1, POP_BACK)));
     if (free) l.cam.reveal(paintedBox(e, content), free);
   }, [selected]);
+  // biome-ignore lint/correctness/useExhaustiveDependencies: only a new number glides back; the rest is read as it runs
+  useEffect(() => {
+    const l = live.current;
+    if (!recentre || !l || cameraHeld(grown.playing, rite.ritual)) return;
+    l.cam.focus({ x: l.frame.x, y: l.frame.y, w: 0, h: 0 }, l.frame.zoom);
+  }, [recentre]);
   // the atelier's live page zooms and reframes through the bridge; no bridge, nothing is kept
   useEffect(() => {
     if (!installedBridge()) return;

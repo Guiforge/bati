@@ -6,7 +6,8 @@ import { getLastWorkoutByQuest } from "./muscleBalance";
 import { previewQuests } from "./preview";
 import { getAllQuestConfigs, indexExercises } from "./questConfig";
 import { getEligibleQuestIds, listQuestTemplates, type QuestTemplate } from "./quests";
-import { type QuestType, questType } from "./schema";
+import { type BuildingCode, type QuestType, questType } from "./schema";
+import { mainBuilding } from "./village";
 
 /** How many sessions stand beside the recommended one: past that it is the gallery's job. */
 const SHELF_SIZE = 4;
@@ -52,7 +53,12 @@ export function pickShelf(
     .map(({ id, why }) => ({ id, why }));
 }
 
-export type ShelfQuest = { quest: QuestTemplate; seconds: number; why: ShelfReason };
+export type ShelfQuest = {
+  quest: QuestTemplate;
+  seconds: number;
+  why: ShelfReason;
+  building: BuildingCode | null;
+};
 
 /** The shelf as Home draws it. Outings are left out: they have their own row, with a goal to set. */
 export async function homeShelf(exclude: number | null): Promise<ShelfQuest[]> {
@@ -90,6 +96,8 @@ export async function homeShelf(exclude: number | null): Promise<ShelfQuest[]> {
   );
   return picked.flatMap(({ id, why }) => {
     const quest = open.find((q) => q.id === id);
-    return quest ? [{ quest, seconds: seconds(id), why }] : [];
+    if (!quest) return [];
+    const movements = quest.exercises.flatMap((e) => byId[e.exerciseId] ?? []);
+    return [{ quest, seconds: seconds(id), why, building: mainBuilding(movements) }];
   });
 }

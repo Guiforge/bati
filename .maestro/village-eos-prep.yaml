@@ -8,7 +8,7 @@ appId: com.guiforge.bati.dev
 - runFlow: subflows/complete-onboarding.yaml
 - runFlow: subflows/start-a-quest-session.yaml
 - tapOn:
-    id: "tab-village"
+    id: "tab-home"
     waitToSettleTimeoutMs: 500
 - extendedWaitUntil:
     visible:

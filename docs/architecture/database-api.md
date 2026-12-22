@@ -391,6 +391,7 @@ User settings persistence.
 |-----|------|---------|-------------|
 | `villageName` | `string` | `""` | Onboarding village/profile name |
 | `hasFinishedOnboarding` | `boolean` | `false` | Onboarding completion flag |
+| `villageTour` | `boolean` | `false` | The Sage's tour of the village is under way; a kill resumes it |
 | `language` | `"en" \| "fr"` | device language, fallback `"en"` | UI language |
 | `avatarId` | `string` | first configured avatar (`guardian`) | Selected avatar |
 | `customAvatar` | data URI \| `""` | absent | Photo the hero picked instead of an avatar, 256 px JPEG (`src/customAvatar.ts`); `""` once a preset replaced it, so the preset wins a merge. Synced and backed up |

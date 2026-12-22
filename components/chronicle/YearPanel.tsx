@@ -67,6 +67,7 @@ function Before({
       <View style={styles.before}>
         <VillageImage
           testID="chronicle-village-before"
+          small
           picture={picture}
           tier={chronicle.startTier}
           onSettled={onSettled}

@@ -3,7 +3,7 @@ import { SafeAreaProvider } from "react-native-safe-area-context";
 import { TamaguiProvider } from "tamagui";
 import ChronicleScreen from "@/app/chronicle";
 import { monthWords } from "@/components/chronicle/monthWords";
-import { monthPanelOf } from "@/components/chronicle/panels";
+import { monthPanelOf, panelsOf } from "@/components/chronicle/panels";
 import { getVillageTierAsset } from "@/constants/assetMap";
 import type { Chronicle } from "@/db/chronicle";
 import { i18n } from "@/i18n";
@@ -298,9 +298,19 @@ describe("the panels", () => {
       titles.push([screen.getByTestId("chronicle-title").props.children].flat()[0]);
       await press("chronicle-next");
     }
-    expect(titles).toEqual(["Clearing", "9 sessions", "Pull-ups", "3 bosses felled", "18.40 km"]);
+    expect(titles).toEqual(["9 sessions", "Clearing", "Pull-ups", "3 bosses felled", "18.40 km"]);
     expect(screen.getByTestId("chronicle-card")).toBeTruthy();
     expect(screen.queryByTestId("chronicle-next")).toBeNull();
+  });
+
+  test("with no months to show, the village still leaves the first place to another", () => {
+    expect(panelsOf({ ...full, months: [] })).toEqual([
+      "exercise",
+      "village",
+      "bosses",
+      "feat",
+      "final",
+    ]);
   });
 
   test("the final picture is one tap away", async () => {
@@ -315,6 +325,8 @@ describe("the panels", () => {
     mockGet.mockResolvedValue(full);
     await mount();
     await screen.findByTestId("chronicle-panel");
+    // The first panel is drawn at once; the village is the second.
+    await press("chronicle-next");
     await load("chronicle-village");
     await press("chronicle-send");
     expect(mockCapture).not.toHaveBeenCalled();

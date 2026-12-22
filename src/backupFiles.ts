@@ -439,8 +439,7 @@ export async function saveBackupToFolder(folder?: Directory, stem?: string): Pro
   // After the copy, and deliberately not allowed to undo it. The file is written; pruning is
   // housekeeping, and a folder that refuses a delete — a provider that only grants create, a
   // file another app has open — must not turn a backup that succeeded into "the backup could
-  // not be created". Unattended, it would be worse than a wrong toast: `backupBeforeMigrations`
-  // forgets the folder on a throw, so a failed prune would switch the feature off for good.
+  // not be created". Unattended, the day would go unstamped, and every launch would write it again.
   try {
     pruneSnapshotsIn(target, await shortInstallId());
   } catch (error) {

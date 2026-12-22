@@ -420,8 +420,9 @@ export const preferences = {
    * The URI is persistable — expo-file-system takes the permission for us when the picker
    * resolves — so it is expected to survive a reboot. It is *not* guaranteed to survive a
    * deleted folder or a permission cleared from Android's settings, which is why the one writer
-   * of this key (`src/autoBackup.ts`) clears it the moment a write fails: a folder the hero can
-   * see in Settings is the only honest report that backups have stopped.
+   * of this key (`src/autoBackup.ts`) clears it when a write before an update or a restore fails
+   * and the folder cannot be reached any more. A failed write into a folder that is still there
+   * keeps it: the next daily run tries again.
    */
   async getBackupFolderUri(): Promise<string | null> {
     return await getPreference("backupFolderUri");

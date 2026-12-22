@@ -251,11 +251,12 @@ export function failureOf(error: unknown): SyncFailure {
   }
   const message = error instanceof Error ? error.message : String(error);
   // OkHttp and fetch say these in their own words; the words are all that crosses the bridge.
+  // "canceled" is expo/fetch's word for our own timeout in `request()`.
   if (/certif|CertPath|SSLHandshake|SSLPeerUnverified|trust anchor/i.test(message)) {
     return { kind: "certificate" };
   }
   if (
-    /network request failed|unable to resolve host|unknownhost|timeout|timed out|failed to connect|connection refused|econnrefused|aborted/i.test(
+    /network request failed|unable to resolve host|unknownhost|timeout|timed out|failed to connect|connection refused|econnrefused|aborted|canceled/i.test(
       message,
     )
   ) {

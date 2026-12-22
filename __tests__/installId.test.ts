@@ -107,8 +107,7 @@ describe("shortInstallId", () => {
   });
 
   test("is null, not a throw, when the keystore is down", async () => {
-    // `backupBeforeMigrations` forgets the folder on a throw: a keystore that is down at launch
-    // must cost a backup its device tag, never the feature.
+    // A keystore that is down at launch must cost a backup its device tag, never the backup.
     mockFailing = true;
     await expect(fresh().shortInstallId()).resolves.toBeNull();
   });

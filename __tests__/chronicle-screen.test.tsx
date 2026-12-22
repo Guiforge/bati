@@ -3,9 +3,11 @@ import { SafeAreaProvider } from "react-native-safe-area-context";
 import { TamaguiProvider } from "tamagui";
 import ChronicleScreen from "@/app/chronicle";
 import { monthWords } from "@/components/chronicle/monthWords";
-import { monthPanelOf } from "@/components/chronicle/panels";
+import { monthPanelOf, panelsOf } from "@/components/chronicle/panels";
+import { Towers } from "@/components/chronicle/Towers";
 import { getVillageTierAsset } from "@/constants/assetMap";
 import type { Chronicle } from "@/db/chronicle";
+import { bestMonth, catMonth } from "@/db/chroniclePanels";
 import { i18n } from "@/i18n";
 import config from "@/tamagui.config";
 
@@ -298,9 +300,40 @@ describe("the panels", () => {
       titles.push([screen.getByTestId("chronicle-title").props.children].flat()[0]);
       await press("chronicle-next");
     }
-    expect(titles).toEqual(["Clearing", "9 sessions", "Pull-ups", "3 bosses felled", "18.40 km"]);
+    expect(titles).toEqual(["9 sessions", "Clearing", "Pull-ups", "3 bosses felled", "18.40 km"]);
     expect(screen.getByTestId("chronicle-card")).toBeTruthy();
     expect(screen.queryByTestId("chronicle-next")).toBeNull();
+  });
+
+  test("with no months to show, the village still leaves the first place to another", () => {
+    expect(panelsOf({ ...full, months: [] })).toEqual([
+      "exercise",
+      "village",
+      "bosses",
+      "feat",
+      "final",
+    ]);
+  });
+
+  test("a tie at the top: no gold, and Tiggy on the latest of the two", async () => {
+    const months = [4, 9, 9, 6].map((sessions, i) => ({
+      start: new Date(2026, 8 + i, 1),
+      sessions,
+    }));
+    expect(bestMonth(months)).toBeNull();
+    expect(catMonth(months)).toBe(months[2]);
+    mockGet.mockResolvedValue({ ...full, months });
+    await mount();
+    await screen.findByTestId("chronicle-panel");
+    expect(screen.getByTestId("chronicle-caption").props.accessibilityLabel).toMatch(/a tie/);
+    // Drawn apart: the panel waits for a layout jest never gives. Third slot of four, 320 wide.
+    await render(
+      <TamaguiProvider config={config} defaultTheme="dark">
+        <Towers months={months} width={340} height={300} />
+      </TamaguiProvider>,
+    );
+    const { left, width } = screen.getByTestId("chronicle-cat").props.style;
+    expect(left + width / 2).toBeCloseTo(10 + 80 * 2.5);
   });
 
   test("the final picture is one tap away", async () => {
@@ -315,6 +348,8 @@ describe("the panels", () => {
     mockGet.mockResolvedValue(full);
     await mount();
     await screen.findByTestId("chronicle-panel");
+    // The first panel is drawn at once; the village is the second.
+    await press("chronicle-next");
     await load("chronicle-village");
     await press("chronicle-send");
     expect(mockCapture).not.toHaveBeenCalled();

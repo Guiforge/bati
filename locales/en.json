@@ -3007,7 +3007,7 @@
       "village_since_arrival": "{{from}} when you arrived, {{to}} in December",
       "january": "January",
       "arrival": "Your arrival",
-      "months_caption": "One stone laid for each session.",
+      "months_caption_tie": "One stone laid for each session. It is a tie at the top, so Tiggy took the latest tower.",
       "months_caption_cat": "One stone laid for each session. Tiggy, the village cat, picked the tallest tower.",
       "months_best": "{{month}}: {{sessions}}, your tallest tower",
       "exercise_caption": "I meant to train with you. I ~~held on~~ kept count from my window.",

@@ -4,7 +4,7 @@ import Svg, { Circle, G, Path, Rect } from "react-native-svg";
 import { NMuted } from "@/components/journal/nocturne";
 import { getDateTimeFormat } from "@/constants/dateFormatters";
 import { rawColors } from "@/constants/rawColors";
-import { bestMonth, type ChronicleMonth } from "@/db/chroniclePanels";
+import { bestMonth, type ChronicleMonth, catMonth } from "@/db/chroniclePanels";
 import { useSettingsStore } from "@/stores/settings";
 import { monthName } from "./monthWords";
 
@@ -28,15 +28,17 @@ export function Towers({
   const language = useSettingsStore((s) => s.language);
   const ground = height - LETTERS;
   const slot = (width - 20) / months.length;
-  // A month told alone: one tower, wide enough to hold the picture.
   const alone = months.length === 1 && !small;
-  const tower = alone ? 72 : Math.min(24, slot - 4);
+  // Fewer months, wider towers, up to a month told alone: a short year must hold the picture too.
+  const narrow = Math.min(24, slot - 4);
+  const tower = Math.max(narrow, Math.min(72, slot * 0.6));
+  const wider = tower - narrow;
   const most = Math.max(...months.map((m) => m.sessions));
-  const crown = small ? 14 : alone ? 44 : 28;
-  const cat = small ? 0 : alone ? 48 : 30;
+  const crown = (small ? 14 : 28) + wider / 3;
+  const cat = small ? 0 : 30 + wider * 0.375;
   // Two stones a course. A very full month sets the course's height, or it would leave the picture.
   const course = Math.min(
-    small ? 7 : alone ? 26 : 20,
+    small ? 14 : Math.min(26, 20 + wider / 3),
     (ground - crown - cat - 8) / Math.ceil(most / 2),
   );
   const best = bestMonth(months);
@@ -67,7 +69,8 @@ export function Towers({
       lit: `M${x + tower / 2 - w / 2} ${sill}v${-crown * 0.28}a${w / 2} ${w / 2} 0 0 1 ${w} 0v${crown * 0.28}z`,
     };
   });
-  const top = built.find((b) => b.gold);
+  const seat = catMonth(months);
+  const top = built.find((b) => b.month === seat);
 
   return (
     <View style={{ width, height, backgroundColor: rawColors.isoWaterShadow }}>
@@ -128,6 +131,7 @@ function Cat({ x, y, size }: { x: number; y: number; size: number }) {
   const scale = size / CAT.height;
   return (
     <View
+      testID="chronicle-cat"
       style={{
         position: "absolute",
         left: x - (CAT.width * scale) / 2,

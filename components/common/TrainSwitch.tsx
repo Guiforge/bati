@@ -1,0 +1,67 @@
+import { useRouter } from "expo-router";
+import { useTranslation } from "react-i18next";
+import { XStack } from "tamagui";
+import { Text } from "@/components/common/Text";
+
+const SIDES = [
+  { id: "quests", href: "/quests", labelKey: "home.sessions" },
+  { id: "adventures", href: "/adventures", labelKey: "adventures.programmes_section" },
+] as const;
+
+/**
+ * The head of the "Train" tab: one session, or a programme of several. The two galleries keep
+ * their own routes and stacks; the tab bar shows one door for both, and this is the way across.
+ */
+export function TrainSwitch({ active }: { active: (typeof SIDES)[number]["id"] }) {
+  const { t } = useTranslation();
+  const router = useRouter();
+  return (
+    <XStack
+      flex={1}
+      minW={0}
+      p={3}
+      gap={3}
+      bg="surface"
+      borderWidth={1}
+      borderColor="borderStrong"
+      rounded="3"
+      accessibilityRole="tablist"
+    >
+      {SIDES.map(({ id, href, labelKey }) => {
+        const on = id === active;
+        return (
+          <XStack
+            key={id}
+            testID={`train-${id}`}
+            // Sized by its word, then stretched: equal halves shrank the longer word alone.
+            grow={1}
+            shrink={1}
+            minH={44}
+            px="1"
+            items="center"
+            justify="center"
+            rounded="2"
+            bg={`${on ? "surface2" : "transparent"}`}
+            opacity="press:0.8"
+            // `navigate`: the other gallery is a tab already, never a copy pushed over this one.
+            onPress={on ? undefined : () => router.navigate(href as never)}
+            accessibilityRole="tab"
+            accessibilityState={{ selected: on }}
+          >
+            <Text
+              fontFamily="heading"
+              fontWeight="700"
+              fontSize={15}
+              color={`${on ? "primaryText" : "textSecondary"}`}
+              numberOfLines={1}
+              adjustsFontSizeToFit
+              minimumFontScale={0.7}
+            >
+              {t(labelKey)}
+            </Text>
+          </XStack>
+        );
+      })}
+    </XStack>
+  );
+}

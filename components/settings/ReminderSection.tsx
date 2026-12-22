@@ -506,7 +506,7 @@ function Preview({
     state: { resumeDate: view.resumeDate, log: view.log },
     pausedUntil: view.pausedUntil,
     // The words do not matter here, only the days.
-    offer: { kind: "gallery", trained: false },
+    offer: { kind: "gallery" },
     oath: null,
     language,
     t: (key) => key,

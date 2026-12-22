@@ -813,7 +813,7 @@ describe("the big-feast route", () => {
     const v = await mount();
     await fireEvent.press(v.getByText("Voir Brumeval"));
     expect(mockBack).toHaveBeenCalledTimes(1);
-    expect(mockPush).toHaveBeenCalledWith("/(tabs)/village?grown=forge:1:2");
+    expect(mockPush).toHaveBeenCalledWith("/(tabs)?grown=forge:1:2");
     expect(quit).not.toHaveBeenCalled();
   });
 
@@ -998,7 +998,7 @@ describe("the big-feast route", () => {
       await waitFor(() => expect(mockGetCrest).toHaveBeenCalledTimes(2));
       expect(mockSetCrestAnimal).toHaveBeenCalledWith("stag");
       expect(mockBack).toHaveBeenCalledTimes(1);
-      expect(mockPush).toHaveBeenCalledWith("/(tabs)/village?grown=forge:1:2");
+      expect(mockPush).toHaveBeenCalledWith("/(tabs)?grown=forge:1:2");
       expect(quit).not.toHaveBeenCalled();
     });
   });

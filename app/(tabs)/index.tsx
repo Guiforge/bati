@@ -1,66 +1,70 @@
 import { useCallback, useState } from "react";
-import { ScrollView } from "react-native";
+import { useWindowDimensions, View } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { YStack } from "tamagui";
-import { useScreenGuide } from "@/components/chorus/screenCues";
-import { VillagerLine } from "@/components/chorus/VillagerLine";
-import { dragCancelsPress } from "@/components/common/dragCancelsPress";
-import { HomeHeader } from "@/components/home/HomeHeader";
-import { HomeStage } from "@/components/home/HomeStage";
-import { NoticeSlot } from "@/components/home/NoticeSlot";
-import { QuickActions } from "@/components/home/QuickActions";
+import { dismissVillagerOnTouch } from "@/components/chorus/cameoTouch";
+import { useAmbientVisit, useScreenGuide } from "@/components/chorus/screenCues";
+import { useCueOwner } from "@/components/chorus/useCueOwner";
+import { HomeDock } from "@/components/home/HomeDock";
+import { VillageTour } from "@/components/onboarding/VillageTour";
+import { VillageScene } from "@/components/village/VillageScene";
+import { villageCameoBand } from "@/components/village/villageArt";
 import { type Disclosure, disclosure } from "@/db/disclosure";
 import { useReloadOnChange } from "@/hooks/useReloadOnChange";
+import { HAUTEUR_BARRE } from "@/src/village/tabLayout";
+import { useUserStore } from "@/stores/user";
+
+export default function HomeScreen() {
+  // The opening tab mounts behind the splash before the root layout sends a new hero to the first
+  // screen: the map loaded for nothing there, and the Sage's one line was said to nobody.
+  const entered = useUserStore((s) => s.hasFinishedOnboarding);
+  return entered ? <VillageHome /> : null;
+}
 
 /**
- * THESIS: Home is the hero's HUD. One strip of status, one scene to walk into, one row of doors.
- * The chrome is a 52 dp strip and the tab bar; the scene takes everything else, full bleed, with
- * the only filled button on the screen. Gold only for what progresses: XP, flame, the oath's rungs.
- * FIRST VIEWPORT: all of it, without scrolling, down to 360x640.
- * SOURCE: the "Bati Home Redesign" design, direction 2d (scene and thumb row from B, the strip
- * that absorbs the village from C).
- * GONE, on purpose: the village band (the tab under it said the same; the strip keeps a crest) and
- * the lifetime stats line (a journal fact, neither an action nor a direction).
+ * THESIS: the village is the home. It fills the screen; what the hero can do now is laid at its
+ * foot, in the thumb's reach, and what the village is stands over it in one strip.
+ * A new hero meets it with the Sage (`VillageTour`) and gets the sessions when he is done.
  */
-export default function HomeScreen() {
-  useScreenGuide("guide_home");
-  // What the journal says Home may show yet, read once and handed down; null while it loads.
+function VillageHome() {
+  const { width, height } = useWindowDimensions();
+  const insets = useSafeAreaInsets();
+  const tour = useUserStore((s) => s.tour);
+  // What the journal says this screen may show yet, read once and handed down; null while loading.
   const [disclosed, setDisclosed] = useState<Disclosure | null>(null);
   useReloadOnChange(
     "home.disclosure",
     useCallback(() => disclosure().then(setDisclosed), []),
   );
+  // A building's panel or a growth is playing: the dock gives the map its foot back.
+  const [mapBusy, setMapBusy] = useState(false);
 
-  // Bumped when the light week is accepted or ended: the note and the tiles price their rounds off
-  // it, and are keyed on it so they read it again instead of waiting for the next focus.
-  const [weekRev, setWeekRev] = useState(0);
-  const weekChanged = useCallback(() => setWeekRev((r) => r + 1), []);
+  // No cue on a window with no room for the figure: a guide marked seen and never drawn is a
+  // tutorial burnt unread. None during the tour either, the Sage is already speaking.
+  const canShow = !tour && villageCameoBand(width, height, insets.top) !== null;
+  useScreenGuide("guide_home", { enabled: canShow });
+  // "You built it by training" waits until that is true, and never talks over the first guide.
+  useScreenGuide("guide_village", { enabled: canShow && disclosed?.level === true });
+  useAmbientVisit("village_visit", { enabled: canShow && disclosed?.level === true });
+  // This page outlives the scene (a skeleton while it loads), so it, not the figure, owns the cue.
+  useCueOwner("village");
 
   return (
-    <YStack testID="home-screen" flex={1} bg="background" {...dragCancelsPress}>
-      {/* The whole top chrome: identity, level, XP, streak, village. Owns the top inset. */}
-      <HomeHeader showLevel={disclosed?.level ?? null} />
-      <VillagerLine owner="home" />
-
-      {/* Grows to the viewport and scrolls only past it: the scene takes what the strip and the
-          quick actions leave, and a recovery card above it pushes the column rather than crushing
-          the scene. */}
-      <ScrollView
-        style={{ flex: 1 }}
-        contentContainerStyle={{ flexGrow: 1 }}
-        showsVerticalScrollIndicator={false}
-      >
-        {/* One notice at a time, the first in noticeOrder.ts: an interrupted session outranks
-            sync, the notes, an update, the backup and the reminders. Keyed on the week: an
-            answer must re-read the slot, and the React Compiler drops a dependency the focus
-            callback does not read, so a prop in its deps never re-ran it. */}
-        <NoticeSlot key={`notice-${weekRev}`} onLightWeekAnswered={weekChanged} />
-
-        {/* Tonight's scene, one action that starts it, the rest advice and the oath under it */}
-        <HomeStage key={`stage-${weekRev}`} oathStrip={disclosed?.oathStrip ?? null} />
-
-        {/* The doors out, and the last quest again, in the thumb's reach */}
-        <QuickActions key={`actions-${weekRev}`} />
-      </ScrollView>
-    </YStack>
+    // Watches every touch on its way down, never takes one: a touch anywhere but on the villager
+    // reaches the screen as usual, and the villager leaves too.
+    <View
+      testID="village-touch-watch"
+      style={{ flex: 1 }}
+      onStartShouldSetResponderCapture={dismissVillagerOnTouch}
+    >
+      <YStack testID="home-screen" flex={1}>
+        <VillageScene home={{ tour, disclosed, onBusy: setMapBusy }} />
+        {tour ? (
+          <VillageTour bottomInset={HAUTEUR_BARRE + insets.bottom} />
+        ) : (
+          <HomeDock hidden={mapBusy} programmes={disclosed?.level ?? false} />
+        )}
+      </YStack>
+    </View>
   );
 }

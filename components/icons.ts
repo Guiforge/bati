@@ -39,7 +39,6 @@ export { Footprints } from "@tamagui/lucide-icons/icons/Footprints";
 export { Gem } from "@tamagui/lucide-icons/icons/Gem";
 export { Hammer } from "@tamagui/lucide-icons/icons/Hammer";
 export { HeartPulse } from "@tamagui/lucide-icons/icons/HeartPulse";
-export { Home } from "@tamagui/lucide-icons/icons/Home";
 export { ImagePlus } from "@tamagui/lucide-icons/icons/ImagePlus";
 export { Info } from "@tamagui/lucide-icons/icons/Info";
 export { KeyRound } from "@tamagui/lucide-icons/icons/KeyRound";

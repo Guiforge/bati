@@ -475,7 +475,7 @@ describe("VictoryView village navigation", () => {
 
     expect(mockQuitSession).not.toHaveBeenCalled();
     // The levels travel with the codes: the village plays the rise from one rung to the next.
-    expect(mockPush).toHaveBeenCalledWith("/(tabs)/village?grown=forge:1:2");
+    expect(mockPush).toHaveBeenCalledWith("/(tabs)?grown=forge:1:2");
   });
 
   it("the XP figure opens its rules, and the session is still there on the way back", async () => {

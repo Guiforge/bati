@@ -225,6 +225,18 @@ export const preferences = {
     await setPreference("hasFinishedOnboarding", String(finished));
   },
 
+  /**
+   * Whether the Sage is still showing a new hero round (`VillageTour`). Written by the first screen
+   * only, so a hero from before it, or one who restored a village, never meets the tour.
+   */
+  async getVillageTour(): Promise<boolean> {
+    return (await getPreference("villageTour")) === "true";
+  },
+
+  async setVillageTour(on: boolean): Promise<void> {
+    await setPreference("villageTour", String(on));
+  },
+
   async getLanguage(): Promise<string | null> {
     return await getPreference("language");
   },

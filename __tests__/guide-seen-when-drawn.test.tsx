@@ -3,12 +3,13 @@ import { act, render } from "@testing-library/react-native";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 import { TamaguiProvider } from "tamagui";
 
-import VillagePage from "@/app/(tabs)/village";
+import VillagePage from "@/app/(tabs)/index";
 import { useScreenGuide } from "@/components/chorus/screenCues";
 import { VillagerLine } from "@/components/chorus/VillagerLine";
 import * as village from "@/db/village";
 import { useChorusStore } from "@/stores/chorus";
 import { useSettingsStore } from "@/stores/settings";
+import { useUserStore } from "@/stores/user";
 import config from "@/tamagui.config";
 
 /**
@@ -35,6 +36,11 @@ jest.mock("@/components/common/FlameFlicker", () => ({ FlameFlicker: () => null 
 jest.mock("@/hooks/useReducedMotion", () => ({
   ...jest.requireActual("@/hooks/useReducedMotion"),
   useReducedMotion: () => true,
+}));
+// The page's own dock reads the journal; it has its own tests (session-shelf, home-day-one).
+jest.mock("@/components/home/HomeDock", () => ({ HomeDock: () => null }));
+jest.mock("@/db/disclosure", () => ({
+  disclosure: () => Promise.resolve({ level: true, oathStrip: true }),
 }));
 jest.mock("@/src/reportError", () => ({ reportError: jest.fn() }));
 jest.mock("@/db", () => ({
@@ -71,11 +77,11 @@ const wrap = (children: React.ReactNode) => (
   </SafeAreaProvider>
 );
 
-/** Home's wiring: the guide, and the line it is drawn in. */
+/** A screen's wiring: the guide, and the line it is drawn in. */
 // biome-ignore lint/style/useComponentExportOnlyModules: a test file exports nothing
 function Home() {
   useScreenGuide("guide_home");
-  return <VillagerLine owner="home" />;
+  return <VillagerLine owner="village" />;
 }
 
 async function settle() {
@@ -88,6 +94,7 @@ beforeEach(() => {
   jest.clearAllMocks();
   prefs.getGuidesSeen.mockResolvedValue([]);
   useSettingsStore.setState({ villagersEnabled: true });
+  useUserStore.setState({ hasFinishedOnboarding: true });
   useChorusStore.setState({ current: null, recentKeys: [], lastVillager: null, lastCameoAt: 0 });
 });
 

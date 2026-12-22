@@ -1,23 +1,17 @@
-import { Image } from "expo-image";
-import { LinearGradient } from "expo-linear-gradient";
 import { useFocusEffect, useRouter } from "expo-router";
 import { useCallback, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { ScrollView, StyleSheet, useWindowDimensions } from "react-native";
+import { ScrollView, useWindowDimensions } from "react-native";
 import { getTokens, XStack, YStack } from "tamagui";
 import { AppButton } from "@/components/common/AppButton";
 import { AppText } from "@/components/common/AppText";
-import { SectionLabel } from "@/components/common/SectionLabel";
-import { Bike, Footprints, Play, RotateCcw, SlidersHorizontal, Zap } from "@/components/icons";
+import { Bike, Footprints, SlidersHorizontal, Zap } from "@/components/icons";
 import { OutingGoalSheet } from "@/components/quests/OutingGoalSheet";
-import { getQuestThumb } from "@/constants/assetMap";
 import { formatDistance } from "@/constants/distanceFormat";
 import { CONTENT_MAX_WIDTH } from "@/constants/layout";
-import { fade, rawColors } from "@/constants/rawColors";
-import { getRecentSessionHistory } from "@/db/completed";
 import { formatDurationEstimate } from "@/db/estimate";
 import { listExercises } from "@/db/exercises";
-import { cheapestLocomotion, hasOutdoorSlot, outingGoal, withOutingGoal } from "@/db/expeditions";
+import { cheapestLocomotion, outingGoal, withOutingGoal } from "@/db/expeditions";
 import { getOutingHabit } from "@/db/outingHabit";
 import { listOutings, type Outing } from "@/db/outings";
 import { preferences } from "@/db/preferences";
@@ -38,20 +32,15 @@ import {
   requestPermission,
 } from "@/modules/bati-location";
 import type { OutingGoal } from "@/src/gps/track";
-import { localizedName, localizedTitle } from "@/src/i18n/localized";
+import { localizedName } from "@/src/i18n/localized";
 import { reportError } from "@/src/reportError";
 import { useSessionStore } from "@/stores/session";
 import { useSettingsStore } from "@/stores/settings";
-import { useStartQuest } from "./useStartQuest";
 
 const TILE_WIDTH = 94;
 const KIND_ICON = { walk: Footprints, run: Zap, ride: Bike } as const;
-const REPLAY_WIDTH = 88;
-// 84 on a phone with room, 72 under 700 dp. The row never scrolls away, so on a 360x640 screen the
-// 12 dp go back to the scene above it instead.
-const TILE_HEIGHT = 84;
-const TILE_HEIGHT_SHORT = 72;
-const SHORT_SCREEN = 700;
+/** The kind over its goal: two short lines, no picture, so the village keeps the height. */
+const TILE_HEIGHT = 64;
 
 /** What the sheet opens on for a quest with no goal to read: half an hour, its most common answer. */
 const FALLBACK_GOAL: OutingGoal = { type: "time", seconds: 30 * 60 };
@@ -122,26 +111,17 @@ function BandNotice({
 }
 
 /**
- * Everything Home starts by hand, in one row in the thumb's reach: the ways out, then the last
- * quest again.
+ * The ways out, in one quiet row under the sessions: a walk, a run, a ride, and any outing the hero
+ * wrote.
  *
- * The ways out are here because Home's suggestion waterfall (`useSmartAction`) cannot reach an
- * expedition: one rule follows the oath's exercise chain, the other the muscles the last thirty
- * days went light on, and an expedition carries no muscles on purpose
- * (drizzle/0041_the_three_ways_out.sql). Deliberately quieter than the stage, art and a name with
- * no filled button, because two commanding actions in one viewport is neither of them commanding.
- *
- * The tile names the *movement*, not the quest: "Course du Messager" says which one is the run,
- * "La Parole Doit Passer" does not.
+ * They are here because Home's suggestions (`decideHomeOffer`) cannot reach an expedition: one rule
+ * follows the oath's exercise chain, the other the muscles the last thirty days went light on, and
+ * an expedition carries no muscles on purpose (drizzle/0041_the_three_ways_out.sql).
  *
  * **A tap starts the session**, with the goal written on the tile, so the hero knows what is about
  * to run before running it. The goal chip, or a long press on the tile, opens the same sheet the
- * quest screen uses and saves the answer there: the "Set up" toggle this replaced switched every
- * tile into an invisible mode, and it took five taps to leave with a number.
- *
- * Every tile says its kind in plain words with an icon, and carries its goal as a visible chip from
- * day one: the game name is a second line on the 84 dp layout and always in the accessibility label. The tiles share the row between them
- * (flex), so three or fewer leave no hole, and more than fit scroll.
+ * quest screen uses and saves the answer there. The outing's own name is in the label a screen
+ * reader hears. The tiles share the row between them, and more than fit scroll.
  */
 export function QuickActions() {
   const { t } = useTranslation();
@@ -149,27 +129,19 @@ export function QuickActions() {
   // which reads as "there is more", instead of in mid-air inside a margin. The inset comes back as
   // the scroll's own padding, from the token so it lines up with the stage above.
   const pageInset = getTokens().space["4"].val;
-  const { width: windowWidth, height: screenHeight } = useWindowDimensions();
-  // In step with the font: a name over two lines and the goal chip no longer fit 72 dp at 130 %,
-  // and the tile cut them (persona audit 2, 14).
-  // The world's name is a second line only where 84 dp leaves room: at 72 the kind, the name and
-  // the 24 dp chip add up to 8 dp more than the tile has inside its padding.
-  const showWorldName = screenHeight >= SHORT_SCREEN;
-  const tileHeight = useFontScaled(screenHeight < SHORT_SCREEN ? TILE_HEIGHT_SHORT : TILE_HEIGHT);
+  const { width: windowWidth } = useWindowDimensions();
+  const tileHeight = useFontScaled(TILE_HEIGHT);
   const router = useRouter();
   const language = useSettingsStore((s) => s.language);
   const unit = useSettingsStore((s) => s.distanceUnit);
   // No `status` subscription: it flips twice per set during a session, and this row sits mounted
   // under it. The tap reads it when it happens.
   const startSession = useSessionStore((s) => s.startSession);
-  const startQuest = useStartQuest();
   const [outings, setOutings] = useState<Outing[] | null>(null);
   /** Each way out's goal as it would leave right now, keyed by quest id. */
   const [goals, setGoals] = useState<Record<number, OutingGoal | null>>({});
   // Which tiles still stand on the app's walk-run proposal, for the goal sheet's ceiling line.
   const [walkRuns, setWalkRuns] = useState<Record<number, boolean>>({});
-  /** The last workout, when there is one and it can start from here. */
-  const [replay, setReplay] = useState<{ questId: number; title: string } | null>(null);
   /** Double-tap guard, the same one the quest screen keeps for the same reason. */
   const [isStarting, setIsStarting] = useState(false);
   /**
@@ -208,16 +180,7 @@ export function QuickActions() {
     setGoals(Object.fromEntries(previews.map(([id, preview]) => [id, preview.goal])));
     setWalkRuns(Object.fromEntries(previews.map(([id, preview]) => [id, preview.walkRun])));
     setOutings(list);
-
-    const last = (await getRecentSessionHistory(1))[0];
-    const lastQuest = last?.questId == null ? null : await loadConfiguredQuest(last.questId);
-    // A quest that reads the position has a preamble to say first, which this tile has no room for.
-    setReplay(
-      lastQuest && !hasOutdoorSlot(lastQuest.quest)
-        ? { questId: lastQuest.quest.id, title: localizedTitle(lastQuest.quest, language) }
-        : null,
-    );
-  }, [language]);
+  }, []);
 
   useFocusEffect(
     useCallback(() => {
@@ -336,10 +299,10 @@ export function QuickActions() {
   if (outings === null) {
     // Reserve the row rather than guess at its contents: a placeholder tile would claim there is
     // a way out before the read says there is one.
-    return <YStack height={tileHeight + 44} />;
+    return <YStack height={tileHeight + 8} />;
   }
 
-  if (outings.length === 0 && replay === null) return null;
+  if (outings.length === 0) return null;
 
   const goalLabel = (goal: OutingGoal | null) =>
     goal === null
@@ -349,11 +312,7 @@ export function QuickActions() {
         : formatDurationEstimate(goal.seconds, language);
 
   return (
-    <YStack pt="2-5" pb="2" gap="2">
-      <YStack px="4">
-        <SectionLabel>{t("home.quick_actions")}</SectionLabel>
-      </YStack>
-
+    <YStack testID="home-outings" pb="2" gap="2">
       {/* One slot, one occupant: the why is a question still open, so it holds the strip until it
           is answered, and the dead end only speaks once there is one. */}
       {whyFor !== null ? (
@@ -426,26 +385,13 @@ export function QuickActions() {
               accessibilityRole="button"
               accessibilityLabel={t("home.outside_start_a11y", { quest: name })}
             >
-              {/* The quest's cover, dimmed to texture: at this size no art distinguishes anything,
-                  the name carries the meaning. */}
-              <Image
-                source={getQuestThumb(quest.imagePath)}
-                style={[StyleSheet.absoluteFill, { opacity: 0.5 }]}
-                contentFit="cover"
-                transition={200}
-              />
-              {/* bgDark (the ink) as rgba - LinearGradient takes plain colors, not tokens. */}
-              <LinearGradient
-                colors={[fade(rawColors.bgDark, 0.1), fade(rawColors.bgDark, 0.92)]}
-                style={StyleSheet.absoluteFill}
-              />
-              <YStack flex={1} justify="flex-end" p="2" gap={4}>
-                {/* The kind in plain words, and the play mark that says this tile starts now. */}
-                <XStack items="center" gap={4}>
+              <YStack flex={1} justify="center" px="2" gap={4}>
+                {/* The kind in plain words. */}
+                <XStack items="center" justify="center" gap={5}>
                   <KindIcon size={16} color="primaryText" />
                   <AppText
                     variant="label"
-                    flex={1}
+                    shrink={1}
                     fontSize={13}
                     fontWeight="700"
                     color="text"
@@ -455,19 +401,7 @@ export function QuickActions() {
                   >
                     {t(`home.kind_${kind}`)}
                   </AppText>
-                  <Play size={12} color="textSecondary" />
                 </XStack>
-                {showWorldName ? (
-                  <AppText
-                    testID={`home-outing-name-${quest.id}`}
-                    fontSize={11}
-                    color="textSecondary"
-                    numberOfLines={1}
-                    ellipsizeMode="tail"
-                  >
-                    {name}
-                  </AppText>
-                ) : null}
                 {/* The goal, and the way to change it: 24 dp tall, 44 with its slop. Always there,
                     day one included: the tap runs it, so the hero must be able to read it. */}
                 <XStack
@@ -480,7 +414,7 @@ export function QuickActions() {
                   rounded={12}
                   bg="bgLight"
                   borderWidth={1}
-                  borderColor="textSecondary"
+                  borderColor="borderStrong"
                   opacity="press:0.7"
                   hitSlop={{ top: 10, bottom: 10, left: 6, right: 6 }}
                   onPress={() => setGoalFor(quest.id)}
@@ -496,36 +430,6 @@ export function QuickActions() {
             </YStack>
           );
         })}
-
-        {replay ? (
-          <YStack
-            testID="home-replay"
-            width={REPLAY_WIDTH}
-            height={tileHeight}
-            p="2"
-            gap={3}
-            justify="flex-end"
-            bg="surface"
-            borderWidth={1}
-            borderColor="borderStrong"
-            rounded="3"
-            opacity="press:0.85"
-            scale="press:0.98"
-            onPress={() => {
-              startQuest(replay.questId).catch((error) => reportError("home.replay", error));
-            }}
-            accessibilityRole="button"
-            accessibilityLabel={t("home.replay_a11y", { quest: replay.title })}
-          >
-            <RotateCcw size={16} color="primaryText" />
-            <AppText variant="label" fontSize={10} fontWeight="700" color="textSecondary">
-              {t("home.replay")}
-            </AppText>
-            <AppText variant="label" fontSize={11} fontWeight="700" color="text" numberOfLines={1}>
-              {replay.title}
-            </AppText>
-          </YStack>
-        ) : null}
       </ScrollView>
 
       {/* Mounted on open, so the sheet's own initialiser is its reset. */}

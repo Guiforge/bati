@@ -342,7 +342,7 @@ async function getMusclesTrainedYesterday(): Promise<Set<MuscleCode>> {
 }
 
 /** When the hero last trained on each quest they have done, in epoch seconds. */
-async function getLastWorkoutByQuest(): Promise<Map<number | null, number>> {
+export async function getLastWorkoutByQuest(): Promise<Map<number | null, number>> {
   const rows = await db
     .select({
       questId: completedQuest.questId,

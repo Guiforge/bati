@@ -6,6 +6,8 @@ const prefs = {
   getHasFinishedOnboarding: jest.fn<Promise<boolean>, []>(),
   getVillageName: jest.fn<Promise<string>, []>(),
   setHasFinishedOnboarding: jest.fn().mockResolvedValue(undefined),
+  getVillageTour: jest.fn<Promise<boolean>, []>().mockResolvedValue(false),
+  setVillageTour: jest.fn().mockResolvedValue(undefined),
   setVillageName: jest.fn().mockResolvedValue(undefined),
 };
 
@@ -25,6 +27,7 @@ function userStore() {
 const DEFAULTS = {
   hasFinishedOnboarding: false,
   villageName: "",
+  tour: false,
   isLoaded: false,
 };
 
@@ -57,35 +60,45 @@ describe("useUserStore", () => {
     expect(state.villageName).toBe(""); // kept the default
   });
 
-  test("setters update the store and write through to the database", async () => {
-    await userStore().getState().setHasFinishedOnboarding(true);
-    await userStore().getState().setVillageName("Gondor");
+  test("the first screen names the village, opens the tour and closes the onboarding", async () => {
+    const order: string[] = [];
+    prefs.setVillageName.mockImplementation(async () => order.push("name"));
+    prefs.setVillageTour.mockImplementation(async () => order.push("tour"));
+    prefs.setHasFinishedOnboarding.mockImplementation(async () => order.push("finished"));
+
+    await userStore().getState().startTour("Gondor");
 
     expect(userStore().getState()).toMatchObject({
       hasFinishedOnboarding: true,
       villageName: "Gondor",
+      tour: true,
     });
-    expect(prefs.setHasFinishedOnboarding).toHaveBeenCalledWith(true);
-    expect(prefs.setVillageName).toHaveBeenCalledWith("Gondor");
+    // The flag goes last: killed in between, the app starts over on the first screen.
+    expect(order).toEqual(["name", "tour", "finished"]);
   });
 
-  // Regression: callers navigate right after calling this, assuming the flag survived a
-  // crash by then. That only holds if the returned promise doesn't resolve before the
-  // underlying preferences write does.
-  test("setHasFinishedOnboarding resolves only after the write settles", async () => {
-    let writeResolved = false;
-    prefs.setHasFinishedOnboarding.mockImplementation(
-      () =>
-        new Promise<void>((resolve) => {
-          setTimeout(() => {
-            writeResolved = true;
-            resolve();
-          }, 0);
-        }),
-    );
+  test("a write that fails leaves the hero on the first screen", async () => {
+    prefs.setVillageTour.mockRejectedValueOnce(new Error("disk full"));
+    await expect(userStore().getState().startTour("Gondor")).rejects.toThrow("disk full");
+    expect(userStore().getState().hasFinishedOnboarding).toBe(false);
+  });
 
-    await userStore().getState().setHasFinishedOnboarding(true);
+  test("a tour cut short by a kill is on again at the next launch, and an old hero has none", async () => {
+    prefs.getHasFinishedOnboarding.mockResolvedValue(true);
+    prefs.getVillageName.mockResolvedValue("Rivendell");
+    prefs.getVillageTour.mockResolvedValueOnce(true);
+    await userStore().getState().loadFromDatabase();
+    expect(userStore().getState().tour).toBe(true);
 
-    expect(writeResolved).toBe(true);
+    prefs.getVillageTour.mockResolvedValueOnce(false);
+    await userStore().getState().loadFromDatabase();
+    expect(userStore().getState().tour).toBe(false);
+  });
+
+  test("the end of the tour is written", async () => {
+    userStore().setState({ tour: true });
+    await userStore().getState().endTour();
+    expect(prefs.setVillageTour).toHaveBeenCalledWith(false);
+    expect(userStore().getState().tour).toBe(false);
   });
 });

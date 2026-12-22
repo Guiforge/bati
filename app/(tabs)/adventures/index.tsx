@@ -24,8 +24,9 @@ import { Paragraph } from "@/components/common/Paragraph";
 import { Recitatif } from "@/components/common/Recitatif";
 import { Skeleton, SkeletonCard } from "@/components/common/Skeleton";
 import { Text } from "@/components/common/Text";
+import { TrainSwitch } from "@/components/common/TrainSwitch";
 import { ForgeButton } from "@/components/forge/ForgeButton";
-import { CalendarDays, ChevronRight, Clock, Dumbbell, Sparkles, Zap } from "@/components/icons";
+import { CalendarDays, ChevronRight, Clock, Dumbbell, Zap } from "@/components/icons";
 import {
   GOAL_FILTERS,
   type GoalFilter,
@@ -1072,8 +1073,6 @@ export default function AdventuresGallery() {
     chapters,
   ]);
 
-  const title = t("adventures.gallery_title");
-
   const onPressAdventure = (id: number) => router.push(`/adventures/${id}` as never);
   const onWrite = () => router.push("/adventures/edit" as never);
 
@@ -1109,26 +1108,10 @@ export default function AdventuresGallery() {
   return (
     <YStack testID="adventures-screen" flex={1} bg="background" {...dragCancelsPress}>
       <YStack bg="background" pt={insets.top + 12} px="5" pb="3" gap="1">
-        {/* The title gives way, never the button: it wraps, since one line cut it to "Galerie des avent…" at 130 %. */}
         <XStack items="center" justify="space-between" gap="2">
-          <XStack items="center" gap="2" flex={1} minW={0}>
-            <Sparkles size={18} color="text" strokeWidth={2.5} />
-            <Text
-              flex={1}
-              fontFamily="heading"
-              fontWeight="700"
-              fontSize={20}
-              color="text"
-              numberOfLines={2}
-            >
-              {title}
-            </Text>
-          </XStack>
+          <TrainSwitch active="adventures" />
           <ForgeButton section="adventures" />
         </XStack>
-        <Text color="textSecondary" fontSize={13}>
-          {t("adventures.gallery_subtitle")}
-        </Text>
       </YStack>
 
       <StatusMessage

@@ -81,19 +81,7 @@ jest.mock("@/db/adventures", () => ({
   getAdventureDetails: jest.fn().mockResolvedValue(null),
 }));
 
-// The real WEEKDAYS below reads through a module that opens the database at import.
 jest.mock("@/db/client", () => ({ db: {}, schema: jest.requireActual("@/db/schema") }));
-
-// The hero's reminder days, for the "Your day" kicker. None by default.
-let mockReminderDays: Record<string, string> = {};
-jest.mock("@/db/reminders", () => ({
-  getReminderDays: async () => mockReminderDays,
-  WEEKDAYS: jest.requireActual("@/db/reminders").WEEKDAYS,
-}));
-
-// A pause the hero is in today, or null.
-let mockPause: { from: string; until: string } | null = null;
-jest.mock("@/db/pause", () => ({ getActivePause: async () => mockPause }));
 
 jest.mock("@/db/bossFights", () => ({
   getBossFightByAdventure: jest.fn().mockResolvedValue(null),
@@ -199,7 +187,6 @@ describe("useSmartAction", () => {
 
     // The stage's Start runs this id through `useStartQuest`; the detail screen is Details now,
     // no longer a toll on the way to the session.
-    expect(result.current.config?.label).toBe("Start");
     expect(result.current.config?.startQuestId).toBe(12);
   });
 
@@ -215,10 +202,13 @@ describe("useSmartAction", () => {
     // A system dialog over a countdown, with nothing having warned the hero, is what the quest
     // screen's location notice exists to prevent. The button says it only opens that screen.
     expect(result.current.config?.startQuestId).toBeNull();
-    expect(result.current.config?.label).toBe("See the quest");
   });
 
   it("names a hypertrophy quest Strength, the type the gallery files it under", async () => {
+    // Day one: the only card with no reason of its own, so its type is what it says.
+    const { getSuggestedQuestsForWeakAreas } = require("@/db/muscleBalance");
+    getSuggestedQuestsForWeakAreas.mockResolvedValueOnce([]);
+    listQuestTemplates.mockResolvedValueOnce([{ id: 12, enTitle: FIRST_QUEST_TITLE }]);
     const loaded = questNamed(12, "Tower Climb");
     loadConfiguredQuest.mockResolvedValue({
       ...loaded,
@@ -228,56 +218,10 @@ describe("useSmartAction", () => {
     const { result } = await renderHook(() => useSmartAction());
     await waitFor(() => expect(result.current.config).not.toBeNull());
 
-    expect(result.current.config?.scene?.meta).toContain("Strength");
+    expect(result.current.config?.scene?.meta).toBe("20 min · Strength");
   });
 
-  describe("the Tonight line", () => {
-    const slot = (over: Record<string, unknown>) => ({
-      id: 1,
-      exercise: { style: "strength", enName: "Push-ups", frName: "Pompes", perSide: false },
-      target: { type: "reps", value: 13 },
-      ghost: { last: 12, best: 12, at: 0, bestAt: Date.now(), seasonBest: 12, recent: [] },
-      ...over,
-    });
-    const withSlots = (...slots: unknown[]) =>
-      loadConfiguredQuest.mockImplementation(async (id: number) => ({
-        ...questNamed(id, "Chest Day"),
-        quest: { ...questNamed(id, "Chest Day").quest, exercises: slots },
-      }));
-
-    it("names the first counted movement with a history, at the number to beat", async () => {
-      withSlots(slot({}));
-      const { result } = await renderHook(() => useSmartAction());
-      await waitFor(() => expect(result.current.config).not.toBeNull());
-
-      expect(result.current.config?.scene?.tonight).toBe("Tonight: Push-ups, at least 13");
-    });
-
-    it("has no line on a movement's first session, or on a quest of holds", async () => {
-      withSlots(slot({ ghost: undefined }));
-      const first = await renderHook(() => useSmartAction());
-      await waitFor(() => expect(first.result.current.config).not.toBeNull());
-      expect(first.result.current.config?.scene?.tonight).toBeUndefined();
-
-      withSlots(slot({ target: { type: "time", value: 30 } }));
-      const holds = await renderHook(() => useSmartAction());
-      await waitFor(() => expect(holds.result.current.config).not.toBeNull());
-      expect(holds.result.current.config?.scene?.tonight).toBeUndefined();
-    });
-
-    it("skips an outing and a hold for the first counted movement after them", async () => {
-      const { NON_REP_STYLE } = require("@/db/workUnits");
-      withSlots(
-        slot({ exercise: { style: NON_REP_STYLE, enName: "Walk", frName: "Marche" } }),
-        slot({ id: 2, target: { type: "time", value: 30 } }),
-        slot({ id: 3 }),
-      );
-      const { result } = await renderHook(() => useSmartAction());
-      await waitFor(() => expect(result.current.config).not.toBeNull());
-
-      expect(result.current.config?.scene?.tonight).toBe("Tonight: Push-ups, at least 13");
-    });
-
+  describe("the adventure under way", () => {
     it("leads with the goal of a game adventure, and goes quiet once today's session is done", async () => {
       const { getAnyActiveAdventureRun, getAdventureDetails } = require("@/db/adventures");
       const yesterday = new Date(Date.now() - 24 * 60 * 60 * 1000);
@@ -321,8 +265,7 @@ describe("useSmartAction", () => {
       });
     });
 
-    it("says nothing on the adventure stage", async () => {
-      withSlots(slot({}));
+    it("opens on its own page, with its gallery under it", async () => {
       const { getAnyActiveAdventureRun, getAdventureDetails } = require("@/db/adventures");
       getAnyActiveAdventureRun.mockResolvedValueOnce({
         adventureId: 4,
@@ -335,7 +278,6 @@ describe("useSmartAction", () => {
       await waitFor(() => expect(result.current.config).not.toBeNull());
 
       expect(result.current.config?.variant).toBe("adventure");
-      expect(result.current.config?.scene?.tonight).toBeUndefined();
 
       // Anchored, so a never-opened Adventures tab holds [index, id] and its list stays reachable.
       result.current.config?.onPress();
@@ -458,46 +400,7 @@ describe("useSmartAction", () => {
     expect(result.current.config?.scene?.title).toBe("The Squire's Awakening");
   });
 
-  it('says "Your day" on one of the hero\'s reminder days, and only there', async () => {
-    const { WEEKDAYS } = jest.requireActual("@/db/reminders") as typeof import("@/db/reminders");
-    const today = WEEKDAYS[new Date().getDay()] as string;
-    mockReminderDays = { [today]: "20:00" };
-    const { result } = await renderHook(() => useSmartAction());
-    await waitFor(() => expect(result.current.config).not.toBeNull());
-    expect(result.current.config?.scene?.kicker).toBe("Your day");
-
-    mockReminderDays = {};
-    const other = await renderHook(() => useSmartAction());
-    await waitFor(() => expect(other.result.current.config).not.toBeNull());
-    expect(other.result.current.config?.scene?.kicker).toBeUndefined();
-  });
-
-  it('does not say "Your day" during a pause: no reminder goes out on it', async () => {
-    const { WEEKDAYS } = jest.requireActual("@/db/reminders") as typeof import("@/db/reminders");
-    const today = WEEKDAYS[new Date().getDay()] as string;
-    mockReminderDays = { [today]: "20:00" };
-    mockPause = { from: "2026-01-01", until: "2099-01-01" };
-    const { result } = await renderHook(() => useSmartAction());
-    await waitFor(() => expect(result.current.config).not.toBeNull());
-    expect(result.current.config?.scene?.kicker).toBeUndefined();
-    mockPause = null;
-    mockReminderDays = {};
-  });
-
-  it("keeps day one's own kicker on a reminder day", async () => {
-    const { WEEKDAYS } = jest.requireActual("@/db/reminders") as typeof import("@/db/reminders");
-    const today = WEEKDAYS[new Date().getDay()] as string;
-    mockReminderDays = { [today]: "20:00" };
-    const { getSuggestedQuestsForWeakAreas } = require("@/db/muscleBalance");
-    getSuggestedQuestsForWeakAreas.mockResolvedValueOnce([]);
-    listQuestTemplates.mockResolvedValueOnce([{ id: 9, enTitle: FIRST_QUEST_TITLE }]);
-    const { result } = await renderHook(() => useSmartAction());
-    await waitFor(() => expect(result.current.config).not.toBeNull());
-    expect(result.current.config?.scene?.kicker).toBe("Day one");
-    mockReminderDays = {};
-  });
-
-  it("offers the gallery, honestly labelled, when even the on-ramp quest is gone", async () => {
+  it("puts nothing forward when even the on-ramp quest is gone", async () => {
     const { getSuggestedQuestsForWeakAreas } = require("@/db/muscleBalance");
     getSuggestedQuestsForWeakAreas.mockResolvedValueOnce([]);
     // The seed quest is keyed on a title written by an immutable migration. If it ever goes
@@ -508,7 +411,6 @@ describe("useSmartAction", () => {
     await waitFor(() => expect(result.current.config).not.toBeNull());
 
     expect(result.current.config?.variant).toBe("gallery");
-    expect(result.current.config?.label).toBe("Choose an adventure");
     result.current.config?.onPress();
     expect(mockPush).toHaveBeenCalledWith("/(tabs)/adventures");
   });
@@ -532,34 +434,9 @@ describe("useSmartAction", () => {
       await waitFor(() => expect(result.current.config).not.toBeNull());
 
       expect(result.current.config?.variant).toBe("quest");
-      expect(result.current.config?.label).toBe("Start");
       expect(result.current.config?.startQuestId).toBe(5);
       expect(result.current.config?.scene?.title).toBe("Chop Wood");
       expect(result.current.config?.subtext).toBe("Last done 9 days ago");
-    });
-
-    it("the Tonight line says nothing on a day already done", async () => {
-      loadConfiguredQuest.mockImplementation(async (id: number) => ({
-        ...questNamed(id, "Chest Day"),
-        quest: {
-          ...questNamed(id, "Chest Day").quest,
-          exercises: [
-            {
-              id: 1,
-              exercise: { style: "strength", enName: "Push-ups", perSide: false },
-              target: { type: "reps", value: 13 },
-              ghost: { last: 12, best: 12, at: 0, bestAt: Date.now(), seasonBest: 12, recent: [] },
-            },
-          ],
-        },
-      }));
-      getStalestQuest.mockResolvedValueOnce({ questId: 5, daysAgo: 0 });
-      hasSessionToday.mockResolvedValueOnce(true);
-      const { result } = await renderHook(() => useSmartAction());
-      await waitFor(() => expect(result.current.config).not.toBeNull());
-
-      expect(result.current.config?.variant).toBe("done");
-      expect(result.current.config?.scene?.tonight).toBeUndefined();
     });
 
     it("says the singular for a quest left one day", async () => {
@@ -567,14 +444,6 @@ describe("useSmartAction", () => {
       const { result } = await renderHook(() => useSmartAction());
       await waitFor(() => expect(result.current.config).not.toBeNull());
       expect(result.current.config?.subtext).toBe("Last done yesterday");
-    });
-
-    it("titles the gallery for a veteran, never as a first step", async () => {
-      const { result } = await renderHook(() => useSmartAction());
-      await waitFor(() => expect(result.current.config).not.toBeNull());
-
-      expect(result.current.config?.variant).toBe("gallery");
-      expect(result.current.config?.scene?.title).toBe("Choose your next adventure");
     });
 
     // Audit 2026-10-11, F5: the evening of the first victory, the stage sent the hero shopping.
@@ -645,7 +514,7 @@ describe("decideHomeOffer, a day already done", () => {
   it("leaves a day with no session to the rules it had", async () => {
     getSessionAggregates.mockResolvedValue({ totalSessions: 3, totalXp: 100, uniqueQuests: 1 });
 
-    expect(await decideHomeOffer("en")).toEqual({ kind: "gallery", trained: true });
+    expect(await decideHomeOffer("en")).toEqual({ kind: "gallery" });
   });
 });
 

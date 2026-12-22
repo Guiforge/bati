@@ -160,22 +160,13 @@ export default function RootLayout() {
     if (!(isNavigationReady && userLoaded && settingsLoaded && fontsReady)) return;
 
     const inOnboardingGroup = segments[0] === "onboarding";
-    // Onboarding is marked finished one step before this offer screen on purpose (see
-    // app/onboarding/first-session.tsx docstring), so it must stay reachable even though
-    // hasFinishedOnboarding is already true — only stale re-entries into the rest of the
-    // onboarding group should be kicked back to "/".
-    const isPostOnboardingOffer = segments[1] === "first-session";
-
     // A quest file a friend sent is often why Bati was installed: the preview opens before
     // onboarding, and onboarding follows the import (the quest screen is not in its group).
     const inQuestImport = segments[0] === "quest-import";
 
-    // The question step links to the safety page, one screen before onboarding is finished.
-    const inSafety = segments[0] === "safety";
-
-    if (!hasFinishedOnboarding && !inOnboardingGroup && !inQuestImport && !inSafety) {
+    if (!hasFinishedOnboarding && !inOnboardingGroup && !inQuestImport) {
       router.replace("/onboarding");
-    } else if (hasFinishedOnboarding && inOnboardingGroup && !isPostOnboardingOffer) {
+    } else if (hasFinishedOnboarding && inOnboardingGroup) {
       router.replace("/");
     }
 

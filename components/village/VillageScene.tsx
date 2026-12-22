@@ -14,6 +14,7 @@ import {
 import { useTranslation } from "react-i18next";
 import {
   AccessibilityInfo,
+  AppState,
   type LayoutChangeEvent,
   PixelRatio,
   Platform,
@@ -41,6 +42,8 @@ import { Recitatif } from "@/components/common/Recitatif";
 import { Skeleton } from "@/components/common/Skeleton";
 import { Text } from "@/components/common/Text";
 import { useOptionalToast } from "@/components/common/Toast";
+import { OathStrip } from "@/components/home/OathStrip";
+import { VillageHud } from "@/components/home/VillageHud";
 import { Banners } from "@/components/village/Banners";
 import { hauteurMaxPanneau, mesurerFenetre } from "@/components/village/bubbleLayout";
 import { Crest } from "@/components/village/Crest";
@@ -96,6 +99,7 @@ import { getFirstSession } from "@/db/completed";
 import { type Crest as CrestData, getCrest } from "@/db/crest";
 import { practiceOf } from "@/db/crestRules";
 import { dayKey } from "@/db/dates";
+import type { Disclosure } from "@/db/disclosure";
 import { MUSCLE_LABELS } from "@/db/labels";
 import type { RecentFeeds } from "@/db/milestone";
 import { getRecentFeeds } from "@/db/milestoneFeed";
@@ -106,6 +110,7 @@ import {
 } from "@/db/preferences";
 import { type BuildingCode, buildingCodes } from "@/db/schema";
 import { formatCount } from "@/db/targets";
+import { getXpForLevel } from "@/db/userLevel";
 import {
   baseRankOf,
   type ClaimedBases,
@@ -147,7 +152,13 @@ import type { GrowthItem } from "@/src/village/growth";
 import { bandAt, lightOf } from "@/src/village/light";
 import { planArrivals } from "@/src/village/newBuilt";
 import { villageState } from "@/src/village/state";
-import { aireDepuisFenetre, dispositionIso, HAUTEUR_BARRE } from "@/src/village/tabLayout";
+import {
+  aireDepuisFenetre,
+  dispositionIso,
+  HAUTEUR_BARRE,
+  HUD_HEIGHT,
+  PIED_ACCUEIL,
+} from "@/src/village/tabLayout";
 import { useSettingsStore } from "@/stores/settings";
 import { useUserStore } from "@/stores/user";
 
@@ -167,6 +178,10 @@ const REWARD_ZOOM = 1.85;
  */
 const REWARD_TIMING = { zoom: 250, card: 1300, done: 5200 } as const;
 const CREST_SIZE = 56;
+/** The crest in the home's strip. */
+const HUD_CREST = 48;
+/** Under this height a villager stops reading as a figure and stays home (as `cameoBand`). */
+const FIGURE_FLOOR = 96;
 /** The loading preview is 62 px wide, upscaled about 6x: this much blur keeps it a painting, not a grid of pixels. */
 const PREVIEW_BLUR = 10;
 /** The name's line height: `TitleText` and the row that centres it share it. */
@@ -272,8 +287,28 @@ function VillageMapLazy(props: ComponentProps<typeof VillageMap>) {
 const DEV_LIGHT = { nuit: "night", jour: "day" } as const;
 type ClaimRequest = Extract<VillageEvent, { type: "claimRequested" }>;
 
+/**
+ * The scene as the app's home (app/(tabs)/index.tsx): the map runs to the tab bar, one strip over it
+ * (`VillageHud`) stands in for the title block and the foot strip, and the page lays its own dock at
+ * the foot.
+ */
+export type VillageHome = {
+  /** The Sage is speaking at the foot: no strip yet. */
+  tour: boolean;
+  /** What the journal lets the screen show; null while it is read. */
+  disclosed: Disclosure | null;
+  /** True while a building's panel or a growth is the subject: the page takes its dock away. */
+  onBusy: (busy: boolean) => void;
+};
+
 /** `iso` shows the iso map instead of the tier's painting; it defaults to the production flag, and only the dev route (app/dev-iso.tsx) overrides it. */
-export function VillageScene({ iso = INTEGRATION }: { iso?: boolean } = {}) {
+export function VillageScene({
+  iso = INTEGRATION,
+  home,
+}: {
+  iso?: boolean;
+  home?: VillageHome;
+} = {}) {
   const { t } = useTranslation();
   const insets = useSafeAreaInsets();
   const { width, height } = useWindowDimensions();
@@ -565,9 +600,10 @@ export function VillageScene({ iso = INTEGRATION }: { iso?: boolean } = {}) {
       if (!turns) return;
       unlockAsync().catch((error) => reportError("village.orientation", error));
       return () => {
-        lockAsync(OrientationLock.PORTRAIT_UP).catch((error) =>
-          reportError("village.orientation", error),
-        );
+        lockAsync(OrientationLock.PORTRAIT_UP).catch((error) => {
+          // Back on the home closes the app: the window is gone, and there is nothing left to lock.
+          if (AppState.currentState === "active") reportError("village.orientation", error);
+        });
       };
     }, [turns]),
   );
@@ -829,7 +865,7 @@ export function VillageScene({ iso = INTEGRATION }: { iso?: boolean } = {}) {
   // ~0.5 s (qa).
   const areaFits = area !== null && area.w <= width + 1 && area.h <= height + 1;
   const aire = areaFits ? area : aireDepuisFenetre(width, height, HAUTEUR_BARRE, insets.bottom);
-  const layout = dispositionIso(aire.w, aire.h);
+  const layout = dispositionIso(aire.w, aire.h, home ? 0 : undefined);
   const landscape = iso && layout.paysage;
 
   const openCrestWhy = () => {
@@ -915,11 +951,25 @@ export function VillageScene({ iso = INTEGRATION }: { iso?: boolean } = {}) {
   // The name is pinned from the top, so what sits under it (a Focus line that day one lacks, a
   // two-line animal sentence) can only push the hero longer, never move the name.
   // Iso: the map has its own box, so a title taller than the usual block climbs instead of growing it.
-  const titleTop = iso
-    ? Math.max(insets.top + 8, bandHeight - Math.max(titleHeight, TITLE_BLOCK))
-    : villageTitleTop(bandHeight, insets.top);
+  const titleTop = home
+    ? Math.max(insets.top + 8, bandHeight - PIED_ACCUEIL)
+    : iso
+      ? Math.max(insets.top + 8, bandHeight - Math.max(titleHeight, TITLE_BLOCK))
+      : villageTitleTop(bandHeight, insets.top);
+  // The map is the subject while a building's panel is up or a claim's growth plays: whatever lies
+  // over it gives way (and TalkBack skips it), then comes back.
+  const titreCache = iso && (scene?.buildings.some((b) => b.code === bulle) === true || inFlight);
+  const onBusy = home?.onBusy;
+  useEffect(() => onBusy?.(titreCache), [onBusy, titreCache]);
   const heroHeight = iso ? bandHeight : Math.max(bandHeight, titleTop + titleHeight);
   if (!scene) {
+    if (home && !loadFailed) {
+      return (
+        <YStack testID="village-screen" flex={1} bg="background" onLayout={measureArea}>
+          <Skeleton width="100%" height={heroHeight} radius={0} />
+        </YStack>
+      );
+    }
     if (loadFailed) {
       return (
         <YStack
@@ -1163,7 +1213,11 @@ export function VillageScene({ iso = INTEGRATION }: { iso?: boolean } = {}) {
             onTap={onTap}
             tapsOff={bulle !== null || villager !== null}
             // the two scrims of heroLayers: the status bar's, and the title block's at the foot
-            band={{ top: insets.top + 48, bottom: heroHeight - titleTop + 24, walk: WALK_SCRIM }}
+            band={
+              home
+                ? { top: insets.top + HUD_HEIGHT, bottom: PIED_ACCUEIL, walk: PIED_ACCUEIL }
+                : { top: insets.top + 48, bottom: heroHeight - titleTop + 24, walk: WALK_SCRIM }
+            }
             onWalk={setWalk}
             onReady={() => setMapReady(true)}
             waiting={
@@ -1199,9 +1253,6 @@ export function VillageScene({ iso = INTEGRATION }: { iso?: boolean } = {}) {
   // scrim is darkest: above the name it sat on the bright top of the painting (an aurora on tier 12),
   // secondary text on pale turquoise. The flame shares the name's line, which gives the panel back
   // a whole row. Its box is the skeleton's.
-  // While a building's panel is up, or a claim's growth plays, the map is the subject: the title
-  // block, the villager and the bottom scrim give way (and TalkBack skips them), then come back.
-  const titreCache = iso && (scene?.buildings.some((b) => b.code === bulle) === true || inFlight);
   // G8L-81: walking (pinched in from the opening), the block gives way to one line, name and level. The full block stays
   // laid out, so its measured height, and the band the opening frames in, do not move with the pinch.
   const plie = iso && walk && !titreCache;
@@ -1258,8 +1309,67 @@ export function VillageScene({ iso = INTEGRATION }: { iso?: boolean } = {}) {
       ) : null}
     </XStack>
   ) : null;
+  const levelStart = getXpForLevel(scene.level);
+  // The home's own layers: a scrim under the strip, the embers, the strip, the villager over the dock.
+  const cameoTop = insets.top + HUD_HEIGHT + 8;
+  const homeLayers = home ? (
+    <>
+      <LinearGradient
+        pointerEvents="none"
+        colors={[rawColors.bgOverlaySoft, "transparent"]}
+        style={{ position: "absolute", top: 0, left: 0, right: 0, height: cameoTop + 24 }}
+      />
+      <VillageEmbers heroHeight={titleTop} heroWidth={sceneWidth} tier={scene.tier} />
+      {home.tour || titreCache ? null : (
+        <VillageHud
+          name={villageTitle}
+          level={
+            home.disclosed?.level
+              ? {
+                  value: scene.level,
+                  title: t("village.level_line", { level: scene.level }),
+                  progress:
+                    ((scene.totalXp - levelStart) / (getXpForLevel(scene.level + 1) - levelStart)) *
+                    100,
+                }
+              : null
+          }
+          flame={
+            home.disclosed?.level && chip.kind === "lit"
+              ? { days: formatCount(language, chip.count), label: flameLine }
+              : null
+          }
+          crest={
+            crest ? (
+              <Pressable
+                testID="village-crest"
+                accessibilityRole="button"
+                accessibilityLabel={t(`village.crest_why_title_${crest.animal}`)}
+                onPress={openCrestWhy}
+              >
+                <Crest crest={crest} size={HUD_CREST} />
+              </Pressable>
+            ) : null
+          }
+          villageLabel={`${villageTitle}. ${t("village.drawer_open", { tier: scene.tier })}`}
+          onOpenVillage={openDrawer}
+        />
+      )}
+      <VillagerCameo
+        band={
+          home.tour || titreCache || titleTop - cameoTop < FIGURE_FLOOR
+            ? null
+            : {
+                top: cameoTop,
+                height: titleTop - cameoTop,
+                figureHeight: Math.min(titleTop - cameoTop, Math.round(columnWidth * 0.45), 200),
+              }
+        }
+      />
+    </>
+  ) : null;
   // What lies over the painting or the map, in the hero: scrims, embers, title, the villager.
-  const heroLayers = (
+  const heroLayers = homeLayers ?? (
     <>
       {/* Top scrim so the status bar stays readable over bright artwork */}
       <LinearGradient
@@ -1323,6 +1433,7 @@ export function VillageScene({ iso = INTEGRATION }: { iso?: boolean } = {}) {
   const claimAll = () => claimRequested(upgradable, "list");
   const panel = (
     <>
+      {home?.disclosed ? <OathStrip swornOnly={!home.disclosed.oathStrip} /> : null}
       <VillageTier
         progress={getTierProgress(scene.level, scene.totalXp)}
         name={villageName || tierName}
@@ -1381,21 +1492,23 @@ export function VillageScene({ iso = INTEGRATION }: { iso?: boolean } = {}) {
         <>
           {/* The strip comes first in the tree, so TalkBack reads it before anything else; map and
               strip do not overlap, so no zIndex is needed to draw them (Fabric reads zIndex order). */}
-          <View
-            style={{
-              position: "absolute",
-              bottom: 0,
-              left: 0,
-              right: 0,
-              flexDirection: "column-reverse",
-            }}
-          >
-            <VillageBandeau
-              tier={scene.tier}
-              line={next ? quietMilestoneLine(next, feeds, t, language, true) : null}
-              onPress={openDrawer}
-            />
-          </View>
+          {home ? null : (
+            <View
+              style={{
+                position: "absolute",
+                bottom: 0,
+                left: 0,
+                right: 0,
+                flexDirection: "column-reverse",
+              }}
+            >
+              <VillageBandeau
+                tier={scene.tier}
+                line={next ? quietMilestoneLine(next, feeds, t, language, true) : null}
+                onPress={openDrawer}
+              />
+            </View>
+          )}
           <View
             ref={mapBox}
             onLayout={() => mesurerFenetre(mapBox.current, (x, y) => (mapOrigin.current = [x, y]))}

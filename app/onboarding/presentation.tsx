@@ -8,12 +8,16 @@ import { H1, H2, XStack, YStack } from "tamagui";
 import { AppButton } from "@/components/common/AppButton";
 import { Paragraph } from "@/components/common/Paragraph";
 import { Text } from "@/components/common/Text";
+import { useToast } from "@/components/common/Toast";
 import { useConfirmDialog } from "@/components/common/useConfirmDialog";
 import { ArrowRight } from "@/components/icons";
 import { BackupSecretSheet } from "@/components/settings/BackupSecretSheet";
 import { CloudRestoreLink } from "@/components/settings/CloudRestoreLink";
+import { VILLAGE_NAMES } from "@/constants/onboarding";
 import { fade, rawColors } from "@/constants/rawColors";
 import { useBackup } from "@/hooks/useBackup";
+import { reportError } from "@/src/reportError";
+import { useUserStore } from "@/stores/user";
 
 export default function Presentation() {
   const router = useRouter();
@@ -29,6 +33,19 @@ export default function Presentation() {
   } = useBackup();
   const [cloudOpen, setCloudOpen] = useState(false);
   const { ask, dialog } = useConfirmDialog();
+  const { showError } = useToast();
+  const startTour = useUserStore((s) => s.startTour);
+
+  // Straight to the village, already named: the Sage asks the rest there (`VillageTour`).
+  const enter = () => {
+    const name = VILLAGE_NAMES[Math.floor(Math.random() * VILLAGE_NAMES.length)] ?? "";
+    startTour(name)
+      .then(() => router.replace("/"))
+      .catch((error) => {
+        reportError("onboarding.start", error);
+        showError(t("onboarding.save_error"));
+      });
+  };
 
   // One link, then the choice: the two ways back are a backup file and the cloud.
   const askSource = () =>
@@ -111,7 +128,7 @@ export default function Presentation() {
           <AppButton
             testID="onboarding-presentation-continue"
             variant="primary"
-            onPress={() => router.push("/onboarding/village-setup")}
+            onPress={enter}
             borderWidth={0}
           >
             <XStack items="center" gap="2">
@@ -124,26 +141,25 @@ export default function Presentation() {
           </AppButton>
 
           {/* Offered at the *start* of onboarding: a restore replaces the village name and
-              training level the next screens are about to ask for, so asking first would be
+              training level the Sage is about to ask for, so asking first would be
               asking twice. No "are you sure" before the restore: there is no history to lose yet. */}
-          <Text
+          {/* The box is the button and holds the 48 dp target: an underlined Text with a minimum
+              height draws its line through the words on Android. */}
+          <YStack
             testID="onboarding-restore"
-            color="textSecondary"
-            fontSize={15}
-            textDecorationLine="underline"
-            style={{ textAlign: "center" }}
-            // A Text with `onPress` is not a button to a screen reader until it says so, and its
-            // own line is a 20 dp target. Same shape as the skip on the level screen.
+            accessible
             accessibilityRole="button"
             minH={48}
-            verticalAlign="middle"
+            items="center"
+            justify="center"
             opacity={busy ? 0.5 : 1}
-            // `disabled` on a Text is an accessibility flag and does not stop `onPress` — the
-            // handler has to be the thing that goes away. useBackup guards re-entry too.
+            // useBackup guards re-entry too.
             onPress={busy ? undefined : askSource}
           >
-            {t("onboarding.restore_cta")}
-          </Text>
+            <Text color="textSecondary" fontSize={15} textDecorationLine="underline" text="center">
+              {t("onboarding.restore_cta")}
+            </Text>
+          </YStack>
         </YStack>
       </YStack>
       {/* A new phone restoring an encrypted backup lands here: the password is asked once, and

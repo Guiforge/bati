@@ -67,7 +67,7 @@ export default function SessionDetailScreen() {
   const goBack = useCallback(() => {
     if (!fromVillage) return router.back();
     router.dismissTo("/journal");
-    router.navigate("/(tabs)/village" as never);
+    router.navigate("/(tabs)" as never);
   }, [router, fromVillage]);
   useFocusEffect(
     useCallback(() => {

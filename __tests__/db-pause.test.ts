@@ -348,7 +348,7 @@ describe("pause and zone", () => {
         sessionActive: false,
         state: { resumeDate: null, log: [] },
         pausedUntil: "2026-06-15",
-        offer: { kind: "gallery", trained: false },
+        offer: { kind: "gallery" },
         oath: null,
         language: "en",
         t: (key: string) => key,

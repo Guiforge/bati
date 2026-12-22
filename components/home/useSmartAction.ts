@@ -4,42 +4,38 @@ import { useCallback, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { formatDurationEstimate } from "@/db/estimate";
 import { decideHomeOffer, type HomeOffer } from "@/db/homeOffer";
-import { getActivePause } from "@/db/pause";
-import { getReminderDays, WEEKDAYS, type Weekday } from "@/db/reminders";
 import { questType } from "@/db/schema";
 import { useReloadOnChange } from "@/hooks/useReloadOnChange";
 import { adventureHref } from "@/src/adventureOrigin";
 import type { AppLanguage } from "@/src/i18n/deviceLanguage";
 import { localizedTitle } from "@/src/i18n/localized";
 import { useSettingsStore } from "@/stores/settings";
-import { tonightLine } from "./tonightLine";
 
-/** What the stage shows: a scene to walk into, whether it is an adventure or tonight's quest. */
+/** What the recommended card shows, whether it is an adventure or tonight's quest. */
 export type SmartScene = {
   title: string;
   imagePath: string | null;
   /** Adventures only: steps done out of steps total. */
   progress?: { done: number; total: number };
-  /** Quests only: "4 exercises · Strength · ≈ 20 min". */
+  /** Quests only: "20 min · To balance: Legs". */
   meta?: string;
-  /** Why this scene when it is not the usual one: "Day one", "Adventure". */
+  /** Adventures only: the story's name, over its goal. */
   kicker?: string;
-  /** Quests only, from the movement's second session: "Tonight: Push-ups, at least 13". */
-  tonight?: string;
 };
 
 export type SmartActionConfig = {
-  label: string;
   subtext: string;
-  /** Today's session of the adventure is done: the line that says so, beside a quieter button. */
+  /** Today's session of the adventure is done: the line that says so, in place of the reason. */
   rest?: string;
   /** Where the scene leads: the adventure, the gallery, or the quest screen (Details). */
   onPress: () => void;
-  /** `done`: the day's session is behind the hero, so the stage has no filled button. */
+  /** `done`: the day's session is behind the hero, so no card has the filled button. */
   variant: "adventure" | "quest" | "gallery" | "done";
   scene: SmartScene | null;
+  /** The quest offered, whether its card starts it or only opens it; null for anything else. */
+  questId: number | null;
   /**
-   * The quest the stage's Start runs itself, or null when its button only navigates. Null for a
+   * The quest the card's button starts itself, or null when it only navigates. Null for a
    * quest that reads the position: its location notice lives on the quest screen, and a system
    * dialog arriving over a countdown with nothing having warned the hero is what that notice is for.
    */
@@ -53,7 +49,7 @@ type QuestHomeOffer = Exclude<
   { kind: "adventure" } | { kind: "gallery" } | { kind: "done_today" }
 >;
 
-/** Why this quest, in one line under the stage. */
+/** Why this quest, in a few words on its card. */
 function questSubtext(offer: QuestHomeOffer, t: TFunction): string {
   switch (offer.kind) {
     // A full sentence, not the compact "Étape 2/5 · Rowing inversé" the ladder uses elsewhere:
@@ -78,10 +74,9 @@ function questSubtext(offer: QuestHomeOffer, t: TFunction): string {
       });
     case "stale_quest":
       return t("home.last_done", { count: offer.days });
-    // The onboarding step's own title, not a second copy of it: the hero met these words one
-    // screen ago, and the offer is the same offer.
+    // Nothing to explain: there is no journal yet to have a reason in.
     case "first_day":
-      return t("onboarding.first_session_title");
+      return "";
   }
 }
 
@@ -92,7 +87,6 @@ function adventureStage(
   router: Router,
 ): SmartActionConfig {
   return {
-    label: t("home.continue_adventure_label"),
     subtext: t("adventures.step_progress", {
       current: offer.step,
       total: offer.total,
@@ -100,6 +94,7 @@ function adventureStage(
     ...(offer.doneToday ? { rest: t("adventures.done_today") } : {}),
     variant: "adventure",
     // The step's own screen starts it: it has a narrative to tell first.
+    questId: null,
     startQuestId: null,
     // withAnchor: if the tab was never opened, the stack must hold [index, id], or the tab
     // reopens on this page for good and the list is unreachable.
@@ -118,8 +113,7 @@ function adventureStage(
 }
 
 /**
- * The stage for an offer: a quest turned into the one thing on Home, the scene announcing it and
- * the button starting it, or an adventure to walk back into.
+ * The recommended card for an offer: a quest and what starts it, or an adventure to walk back into.
  *
  * This hook never starts anything itself: it says which quest, `useStartQuest` runs it, and
  * `onPress` opens it for the hero who wants to look. What to offer is `decideHomeOffer`'s, which
@@ -130,18 +124,16 @@ function stageFor(
   t: TFunction,
   language: AppLanguage,
   router: Router,
-  yourDay: boolean,
 ): SmartActionConfig {
   if (offer.kind === "adventure") return adventureStage(offer, t, router);
 
   if (offer.kind === "gallery") {
     return {
-      label: t("home.pick_adventure_label"),
-      subtext: t("adventures.programmes_hint"),
+      // Nothing to put forward: the shelf and its doors speak alone.
+      subtext: "",
       variant: "gallery",
-      // A hero with sessions is not at the start of a journey, which is what the stage's own
-      // fallback title says; a scene with no picture takes the stage's stand-in art.
-      scene: offer.trained ? { title: t("home.pick_next"), imagePath: null } : null,
+      scene: null,
+      questId: null,
       startQuestId: null,
       onPress: () => router.push("/(tabs)/adventures" as never),
     };
@@ -149,8 +141,6 @@ function stageFor(
 
   if (offer.kind === "done_today") {
     return {
-      // A text link on this stage, not its button: the hero who wants more can still pick.
-      label: t("home.pick_adventure_label"),
       // No quest to name (a hero who only goes out): the first sentence stands alone.
       subtext: offer.next
         ? t("home.next_session", {
@@ -160,6 +150,7 @@ function stageFor(
         : "",
       variant: "done",
       scene: { title: t("home.done_today"), imagePath: null },
+      questId: null,
       startQuestId: null,
       onPress: () => router.push("/(tabs)/adventures" as never),
     };
@@ -167,37 +158,19 @@ function stageFor(
 
   const { quest, startable, seconds } = offer;
   const subtext = questSubtext(offer, t);
-  const tonight = tonightLine(quest, language);
 
   return {
-    // "Start" when the tap starts, "See the quest" when it only opens the screen that does:
-    // one verb per button, and the verb says what the tap does.
-    label: startable ? t("home.start") : t("home.see_quest"),
     subtext,
     variant: "quest",
+    questId: quest.id,
     startQuestId: startable ? quest.id : null,
     scene: {
       title: localizedTitle(quest, language),
       imagePath: quest.imagePath,
-      // "Your day" on one of the days the hero chose for their reminder, and only where the scene
-      // has no reason of its own to say: the adventure and day one keep theirs.
-      kicker:
-        offer.kind === "first_day"
-          ? t("home.kicker_day_one")
-          : yourDay
-            ? t("home.kicker_your_day")
-            : undefined,
-      ...(tonight
-        ? { tonight: t("home.tonight_line", { name: tonight.name, value: tonight.label }) }
-        : {}),
       meta: [
-        t("quests.exercises", {
-          count: quest.exercises.length,
-        }),
-        quest.archetype ? t(`quests.archetype_${questType(quest.archetype)}`) : null,
-        t("quests.estimate", {
-          duration: formatDurationEstimate(seconds, language),
-        }),
+        formatDurationEstimate(seconds, language),
+        // Why this one says more than its type; the type stands in on day one.
+        subtext || (quest.archetype ? t(`quests.archetype_${questType(quest.archetype)}`) : null),
       ]
         .filter(Boolean)
         .join(" · "),
@@ -218,14 +191,8 @@ async function decideAction(
   router: Router,
   isCancelled: () => boolean,
 ): Promise<SmartActionConfig | null> {
-  const [offer, days, pause] = await Promise.all([
-    decideHomeOffer(language, isCancelled),
-    getReminderDays(),
-    getActivePause(),
-  ]);
-  // No reminder goes out during a pause (`src/reminders.ts`), so Home does not call it "your day".
-  const yourDay = !pause && days[WEEKDAYS[new Date().getDay()] as Weekday] !== undefined;
-  return offer && !isCancelled() ? stageFor(offer, t, language, router, yourDay) : null;
+  const offer = await decideHomeOffer(language, isCancelled);
+  return offer && !isCancelled() ? stageFor(offer, t, language, router) : null;
 }
 
 export function useSmartAction() {

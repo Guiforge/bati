@@ -1,8 +1,9 @@
-import { fireEvent, render } from "@testing-library/react-native";
+import { fireEvent, render, waitFor } from "@testing-library/react-native";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 import { TamaguiProvider } from "tamagui";
 
 import Presentation from "@/app/onboarding/presentation";
+import { VILLAGE_NAMES } from "@/constants/onboarding";
 import config from "@/tamagui.config";
 
 /**
@@ -13,7 +14,18 @@ import config from "@/tamagui.config";
 
 const mockRunImport = jest.fn();
 
-jest.mock("expo-router", () => ({ useRouter: () => ({ push: jest.fn() }) }));
+jest.mock("@/db/client", () => ({ db: {}, schema: {}, runMigrations: jest.fn() }));
+const mockReplace = jest.fn();
+jest.mock("expo-router", () => ({
+  useRouter: () => ({ push: jest.fn(), replace: (...a: unknown[]) => mockReplace(...a) }),
+}));
+const mockShowError = jest.fn();
+jest.mock("@/components/common/Toast", () => ({ useToast: () => ({ showError: mockShowError }) }));
+jest.mock("@/src/reportError", () => ({ reportError: jest.fn() }));
+const mockStartTour = jest.fn();
+jest.mock("@/stores/user", () => ({
+  useUserStore: (selector: (s: unknown) => unknown) => selector({ startTour: mockStartTour }),
+}));
 jest.mock("@/hooks/useBackup", () => ({
   useBackup: () => ({
     busy: false,
@@ -51,6 +63,26 @@ function mount() {
     </SafeAreaProvider>,
   );
 }
+
+describe("into the village", () => {
+  beforeEach(() => jest.clearAllMocks());
+
+  it("one tap: the village has a name already, and the hero stands in it", async () => {
+    mockStartTour.mockResolvedValue(undefined);
+    const view = await mount();
+    await fireEvent.press(view.getByTestId("onboarding-presentation-continue"));
+    await waitFor(() => expect(mockReplace).toHaveBeenCalledWith("/"));
+    expect(VILLAGE_NAMES).toContain(mockStartTour.mock.calls[0]?.[0]);
+  });
+
+  it("a write that fails says so, and stays", async () => {
+    mockStartTour.mockRejectedValue(new Error("disk full"));
+    const view = await mount();
+    await fireEvent.press(view.getByTestId("onboarding-presentation-continue"));
+    await waitFor(() => expect(mockShowError).toHaveBeenCalledWith("onboarding.save_error"));
+    expect(mockReplace).not.toHaveBeenCalled();
+  });
+});
 
 describe("onboarding restore", () => {
   beforeEach(() => mockRunImport.mockClear());

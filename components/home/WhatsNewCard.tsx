@@ -62,13 +62,19 @@ export function WhatsNewCard() {
       }}
     >
       <XStack items="center" gap="2">
-        <AppText flex={1} fontSize="4" fontWeight="700" color="text">
+        {/* One line whatever the text size: it lies over the village, which it must not hide. */}
+        <AppText
+          flex={1}
+          fontSize="4"
+          fontWeight="700"
+          color="text"
+          numberOfLines={1}
+          adjustsFontSizeToFit
+          minimumFontScale={0.7}
+        >
           {villageName
             ? t("whats_new.card_title", { village: villageName })
             : t("whats_new.card_title_unnamed")}
-        </AppText>
-        <AppText fontSize="3" color="primaryText">
-          {t("whats_new.card_open")}
         </AppText>
         <ChevronRight size={16} color="primaryText" />
         <Button

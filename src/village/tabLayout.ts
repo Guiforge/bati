@@ -10,10 +10,20 @@ export const HAUTEUR_BARRE = 60;
 /**
  * The map's box in `w` x `h` dp, the screen's area above the tab bar: the whole page less the strip
  * that opens the drawer (T45), in portrait and in landscape alike. The list lives in the drawer.
+ * On the home there is no strip (`bandeau` 0): the drawer opens from the bar over the map.
  */
-export function dispositionIso(w: number, h: number) {
-  return { paysage: w > h, carteW: w, carteH: Math.max(0, h - HAUTEUR_BANDEAU) };
+export function dispositionIso(w: number, h: number, bandeau: number = HAUTEUR_BANDEAU) {
+  return { paysage: w > h, carteW: w, carteH: Math.max(0, h - bandeau) };
 }
+
+/** The home's strip under the status bar (`VillageHud`); the map's top scrim and free band follow it. */
+export const HUD_HEIGHT = 56;
+
+/**
+ * What the home lays over the map's foot (its dock, or the Sage): the title block and the strip it
+ * replaces, so the camera frames the village exactly where it did (`APP_BAND`, src/village/appFrame.ts).
+ */
+export const PIED_ACCUEIL = HAUTEUR_BANDEAU + 184;
 
 /**
  * The screen's area before its first layout, and while the window has turned and the area's

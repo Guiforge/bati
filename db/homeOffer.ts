@@ -66,8 +66,7 @@ export type HomeOffer =
   /** A session that counts was done today. `next`: what the stage will offer tomorrow, if a quest. */
   | { kind: "done_today"; next: QuestOffer | null }
   | ({ kind: "first_day" } & QuestOffer)
-  /** `trained`: the hero has sessions, so the stage must not greet them as a beginner. */
-  | { kind: "gallery"; trained: boolean };
+  | { kind: "gallery" };
 
 async function questOffer(questId: number): Promise<QuestOffer | null> {
   const loaded = await loadConfiguredQuest(questId);
@@ -225,5 +224,5 @@ export async function decideHomeOffer(
 
   // 6. The seed is gone, or it would not load, or nothing qualifies. The gallery is still an
   //    honest answer.
-  return isCancelled() ? null : { kind: "gallery", trained };
+  return isCancelled() ? null : { kind: "gallery" };
 }

@@ -9,13 +9,13 @@ import { nextBandEdge } from "@/src/village/light";
  * One timer to the next edge, re-armed after it fires and after the return to the app: Android delays timers in the
  * background, so the return re-reads instead of trusting the timer.
  */
-export function useDayTurn(dayOnly: boolean): number {
+export function useDayTurn(): number {
   const [now, setNow] = useState(() => Date.now());
   useEffect(() => {
     let timer: ReturnType<typeof setTimeout> | undefined;
     const arm = () => {
       clearTimeout(timer);
-      const edge = nextBandEdge(new Date(), { dayOnly });
+      const edge = nextBandEdge(new Date(), { dayOnly: false });
       if (edge === null) return;
       timer = setTimeout(() => {
         setNow(Date.now());
@@ -32,6 +32,6 @@ export function useDayTurn(dayOnly: boolean): number {
       clearTimeout(timer);
       sub.remove();
     };
-  }, [dayOnly]);
+  }, []);
   return jourDe(now, new Date(now).getTimezoneOffset());
 }

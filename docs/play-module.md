@@ -53,7 +53,7 @@ Remove the clone to get back to what F-Droid builds. After a Gradle build, `cd a
 
 ## Launch-day checklist
 
-1. Create the products in Play Console (ids in `src/plus.ts`).
+1. Create the product in Play Console: one non-consumable, `bati_plus` (`RIGHTS` in `src/plus.ts`).
 2. Set `LIMITS` in `src/plus.ts`.
 3. Flip `PLUS_ON_SALE` in `src/distribution.ts`.
 4. Add the purchase sentence to the privacy policy.

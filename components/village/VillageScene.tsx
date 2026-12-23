@@ -135,14 +135,12 @@ import { loadVillageYears, type VillageYearsView } from "@/db/villageYears";
 import { useHaptics } from "@/hooks/useHaptics";
 import { useAnimationProps, useReducedMotion } from "@/hooks/useReducedMotion";
 import { deviceMemory } from "@/modules/bati-save";
-import { JOUR_SEUL } from "@/src/distribution";
 import type { PickTarget } from "@/src/engine/pick/pick";
 import { initialLevel } from "@/src/engine/quality/levels";
 import { entityId, parseEntityId } from "@/src/engine/scene/ids";
 import type { BuildingId, QualityLevel, SceneInput } from "@/src/engine/scene/types";
 import { LOCALES } from "@/src/i18n/copy";
 import { formatList } from "@/src/i18n/list";
-import { usePlus } from "@/src/plus";
 import { reportError } from "@/src/reportError";
 import { appVersion } from "@/src/updateCheck";
 import { TITLE_BLOCK } from "@/src/village/cameoAnchor";
@@ -456,11 +454,10 @@ export function VillageScene({
   const [firstSession, setFirstSession] =
     useState<Awaited<ReturnType<typeof getFirstSession>>>(null);
   const focused = useIsFocused();
-  const plus = usePlus();
   // The day the village was opened with, re-read at each band edge and on the return to the app: its inhabitants and
   // gags are drawn from it and do not re-roll at midnight while the screen stays on (the guardian's own pin is
   // useWave's `opened`). The same clock re-renders the screen so the band below follows the hour.
-  const openedDay = useDayTurn(JOUR_SEUL && !plus);
+  const openedDay = useDayTurn();
   const fige = useContext(FigeContext);
   // The claim the map was asked to play, until it reports it through onClaim: one at a time.
   const [request, setRequest] = useState<ClaimRequest | undefined>(undefined);
@@ -1163,7 +1160,7 @@ export function VillageScene({
   );
   const forced = forceEnDev(__DEV__, forceDev);
   // one band, and the light read from it, so the scene and its waves never disagree on the hour
-  const band = forced ? DEV_LIGHT[forced] : bandAt(new Date(), { dayOnly: JOUR_SEUL && !plus });
+  const band = forced ? DEV_LIGHT[forced] : bandAt(new Date(), { dayOnly: false });
   const input: Omit<SceneInput, "quality"> = {
     village: villageState({ scene, crest: crest ?? null, firstSession }),
     drawn: drawnLevels(levels, shownStages),

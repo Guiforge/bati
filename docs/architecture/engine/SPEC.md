@@ -718,7 +718,7 @@ The rows below are what the village needs, taken from `feat/village-iso` at `47c
 | Totem statue at \[13, 12\]: wood, stone, bronze, gold by crest stage, plinth 1 to 1.3; empty plinth before the crest; tap opens the crest sheet | `statue.ts`, `Statue.tsx` |  |
 | Vocation: grounds round the square, 2 objects, 2 banners at the hall | `vocation.ts`, `EnsembleVocation.tsx` | a changed vocation swaps a set of the same size |
 | Districts (dev only today) | `quartiers.ts` | nothing recedes |
-| Day 7:00 to 19:59, night otherwise; the Play channel is day only once its entitlement is on sale and not held (`src/plus.ts`) | `lumiere.ts`, `src/distribution.ts` `JOUR_SEUL` | channel rules read from `src/distribution.ts` only |
+| Day 7:00 to 19:59, night otherwise, on every channel (decided 2026-12-23) | `lumiere.ts` | `dayOnly` is for the dev route and the CLI only |
 | Veil, vignette, night pools, 2 cloud shadows by day | `AmbianceCarte.tsx`, `OmbresNuages.tsx` | under every sprite |
 | Sound: day and night bed at 0.35, forge and mill volume by zoom and closeness (≤ 0.7) | `sonVillage.ts`, `useSonVillage.ts` | muted unfocused, in background, frozen or with sound off |
 | Clock: 5 s cycle, 15 s waves, 60 s of life after focus or touch | `horloge.ts` | off under reduced motion, frozen mode, screen reader |
@@ -735,7 +735,6 @@ The rows below are what the village needs, taken from `feat/village-iso` at `47c
 - **The dragon** breathing in its lair at mythic (`creatures.ts`).
 - **The chorus cameo** on the Village tab stays a page child, never an engine entity (`VillageScene.tsx:953`, `docs/gameplay/villagers.md`).
 - **One villager registry.** The smith's home is the forge on the map (`marcheurs.ts:85`) and the armory in the chorus (`constants/villagers.ts:66`): `actors/<id>.json` becomes the one source and `constants/villagers.ts` reads it; the G3 converter stops on the mismatch and asks. The farmer has the same split, the farm on the map (`marcheurs.ts:86`) and the barn in the chorus (`constants/villagers.ts:72`, `docs/gameplay/villagers.md:45`): decided, his home is `building:farm`, and the chorus table and the doc follow.
-- **The Play channel's day-only light** (`JOUR_SEUL`, `src/distribution.ts`): G5 adds day baselines with the clock at 23:00.
 - **Vocation** is derived in `src/village` from the journal, as `TODO.md` plans for `db/village.ts`.
 
 ### Copy
@@ -1166,7 +1165,7 @@ Nothing human blocks the run except the final merge. Each item is a task in `tas
 - **No engine flag.** The iso map has one engine; `ENGINE_V2` is not created.
 - **Launch.** The player launch is `INTEGRATION = true` in published builds, after the merge, with its own gate: `CRITERES-V1.md` criteria 1 to 11, the Look gate (Guillaume's approval on the phone, the rubric as advice, the painted ground, forest, decor and world production) and every phone target green.
 - **Rollback.** The old Village scene stays in the app for the first release that turns `INTEGRATION` on, so that rollback is a patch release with the flag false and something to show. T45 round 2 (the old scene, its images and the flag removed) comes one release later, once no rollback was needed; after it, a problem is fixed forward.
-- **One engine for every channel.** No flag reads `DISTRIBUTION`; `src/distribution.ts` only decides the light.
+- **One engine for every channel.** No flag reads `DISTRIBUTION`.
 
 ### Look work during the run
 

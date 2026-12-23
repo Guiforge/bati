@@ -1,17 +1,12 @@
-import { renderHook, waitFor } from "@testing-library/react-native";
-
 // The device and the module are mocked, never the rule: the channel, the sale switch, the native
 // module and the stored cache are what `src/plus.ts` reads.
 type Purchase = { productId: string; token: string; acknowledged: boolean };
 type Native = { queryPurchases: jest.Mock<Promise<Purchase[]>, []>; acknowledge: jest.Mock };
 
 let store: Record<string, string> = {};
-// resetModules gives each load a fresh registry, and a second React would break the hooks.
-const React = require("react");
 
 function load(opts: { channel: string; onSale: boolean; native: Native | null }) {
   jest.resetModules();
-  jest.doMock("react", () => React);
   jest.doMock("@/src/distribution", () => ({
     DISTRIBUTION: opts.channel,
     PLUS_ON_SALE: opts.onSale,
@@ -42,115 +37,90 @@ beforeEach(() => {
   store = {};
 });
 
-describe("usePlus", () => {
-  test.each(["fdroid", "github"])("%s: always true, on sale or not", async (channel) => {
+const offline = (): Native => {
+  const n = native([]);
+  n.queryPurchases.mockRejectedValue(new Error("offline"));
+  return n;
+};
+const play = (n: Native | null) => load({ channel: "play", onSale: true, native: n });
+
+describe("hasRight", () => {
+  test.each(["fdroid", "github"])("%s: always yes, on sale or not", async (channel) => {
     for (const onSale of [false, true]) {
-      const { usePlus } = load({ channel, onSale, native: null });
-      expect((await renderHook(() => usePlus())).result.current).toBe(true);
+      const n = native([]);
+      expect(await load({ channel, onSale, native: n }).hasRight("creation")).toBe(true);
+      expect(n.queryPurchases).not.toHaveBeenCalled();
     }
   });
 
-  test("play, not on sale: true at the first frame, the module is never asked", async () => {
+  test("play, not on sale: yes, and the store is never asked", async () => {
     const n = native([]);
-    const { usePlus } = load({ channel: "play", onSale: false, native: n });
-    expect((await renderHook(() => usePlus())).result.current).toBe(true);
+    expect(await load({ channel: "play", onSale: false, native: n }).hasRight("creation")).toBe(
+      true,
+    );
     expect(n.queryPurchases).not.toHaveBeenCalled();
   });
 
-  test("play, on sale: false without a purchase", async () => {
-    const { usePlus } = load({ channel: "play", onSale: true, native: native([]) });
-    const { result } = await renderHook(() => usePlus());
-    expect(result.current).toBe(false);
-    await waitFor(() => expect(store.plusEntitledCache).toMatch(/^0:\d+$/));
-    expect(result.current).toBe(false);
+  test("play, on sale: no without a purchase", async () => {
+    expect(await play(native([])).hasRight("creation")).toBe(false);
   });
 
-  test("play, on sale: true once a product is owned, which is cached and acknowledged", async () => {
-    const n = native([bought("bati_plus_lifetime", false)]);
-    const { usePlus } = load({ channel: "play", onSale: true, native: n });
-    const { result } = await renderHook(() => usePlus());
-    await waitFor(() => expect(result.current).toBe(true));
-    expect(store.plusEntitledCache).toMatch(/^1:\d+$/);
+  test("bati_plus opens everything, is remembered without its token, and acknowledged", async () => {
+    const n = native([bought("bati_plus", false)]);
+    expect(await play(n).hasRight("creation")).toBe(true);
+    expect(store).toEqual({ ownedProducts: '["bati_plus"]' });
     expect(n.acknowledge).toHaveBeenCalledWith("t");
   });
 
-  test("play, on sale: a product that is not ours does not unlock", async () => {
-    const { usePlus } = load({ channel: "play", onSale: true, native: native([bought("other")]) });
-    const { result } = await renderHook(() => usePlus());
-    await waitFor(() => expect(store.plusEntitledCache).toMatch(/^0:\d+$/));
-    expect(result.current).toBe(false);
+  test.each(["other", "bati_plus_lifetime", "constructor"])(
+    "a product that is not in the table (%s) opens nothing",
+    async (id) => {
+      expect(await play(native([bought(id)])).hasRight("creation")).toBe(false);
+      expect(store.ownedProducts).toBe("[]");
+    },
+  );
+
+  test("a refund closes the right: the store answered without the purchase", async () => {
+    store.ownedProducts = '["bati_plus"]';
+    expect(await play(native([])).hasRight("creation")).toBe(false);
+    expect(store.ownedProducts).toBe("[]");
   });
 
-  test("play, on sale, module absent: the cached entitlement is used", async () => {
-    store.plusEntitledCache = `1:${Date.now()}`;
-    const { usePlus } = load({ channel: "play", onSale: true, native: null });
-    const { result } = await renderHook(() => usePlus());
-    await waitFor(() => expect(result.current).toBe(true));
+  test("offline or without the module, what was last known stands", async () => {
+    store.ownedProducts = '["bati_plus"]';
+    expect(await play(offline()).hasRight("creation")).toBe(true);
+    expect(await play(null).hasRight("creation")).toBe(true);
+    expect(store.ownedProducts).toBe('["bati_plus"]');
   });
 
-  test("play, on sale, module throwing: the cache answers", async () => {
-    store.plusEntitledCache = `1:${Date.now()}`;
-    const n = native([]);
-    n.queryPurchases.mockRejectedValue(new Error("offline"));
-    const { usePlus } = load({ channel: "play", onSale: true, native: n });
-    const { result } = await renderHook(() => usePlus());
-    await waitFor(() => expect(result.current).toBe(true));
+  test("a year offline takes nothing away", async () => {
+    jest.useFakeTimers({ now: new Date("2027-01-01T12:00:00Z") });
+    try {
+      await play(native([bought("bati_plus")])).hasRight("creation");
+      jest.setSystemTime(new Date("2028-01-01T12:00:00Z"));
+      expect(await play(offline()).hasRight("creation")).toBe(true);
+    } finally {
+      jest.useRealTimers();
+    }
   });
-});
 
-describe("entitlement edge cases", () => {
-  const DAY = 86_400_000;
+  test("offline and never bought: no", async () => {
+    expect(await play(offline()).hasRight("creation")).toBe(false);
+  });
 
-  test("an acknowledge that throws still grants a fresh purchase and caches it", async () => {
+  test("an acknowledge that throws still opens the right and remembers it", async () => {
     const n = native([bought("bati_plus", false)]);
     n.acknowledge.mockRejectedValue(new Error("ack"));
-    const { usePlus } = load({ channel: "play", onSale: true, native: n });
-    const { result } = await renderHook(() => usePlus());
-    await waitFor(() => expect(result.current).toBe(true));
-    expect(store.plusEntitledCache).toMatch(/^1:/);
+    expect(await play(n).hasRight("creation")).toBe(true);
+    expect(store.ownedProducts).toBe('["bati_plus"]');
   });
 
-  test("concurrent reads acknowledge a token once", async () => {
-    const n = native([]);
-    let release: (v: Purchase[]) => void = () => undefined;
-    n.queryPurchases.mockReturnValue(new Promise((r) => (release = r)));
-    const { usePlus } = load({ channel: "play", onSale: true, native: n });
-    const first = await renderHook(() => usePlus());
-    const second = await renderHook(() => usePlus());
-    release([bought("bati_plus", false)]);
-    await waitFor(() => expect(first.result.current && second.result.current).toBe(true));
+  test("two questions at once ask the store and acknowledge once", async () => {
+    const n = native([bought("bati_plus", false)]);
+    const { hasRight } = play(n);
+    expect(await Promise.all([hasRight("creation"), hasRight("creation")])).toEqual([true, true]);
     expect(n.queryPurchases).toHaveBeenCalledTimes(1);
     expect(n.acknowledge).toHaveBeenCalledTimes(1);
-  });
-
-  test("an offline cached yes is honoured inside the grace window", async () => {
-    store.plusEntitledCache = `1:${Date.now() - 29 * DAY}`;
-    const n = native([]);
-    n.queryPurchases.mockRejectedValue(new Error("offline"));
-    const { usePlus } = load({ channel: "play", onSale: true, native: n });
-    const { result } = await renderHook(() => usePlus());
-    await waitFor(() => expect(result.current).toBe(true));
-  });
-
-  test("an offline cached yes is refused after the grace window", async () => {
-    store.plusEntitledCache = `1:${Date.now() - 31 * DAY}`;
-    const n = native([]);
-    n.queryPurchases.mockRejectedValue(new Error("offline"));
-    const { usePlus } = load({ channel: "play", onSale: true, native: n });
-    const { result } = await renderHook(() => usePlus());
-    await waitFor(() => expect(n.queryPurchases).toHaveBeenCalled());
-    await new Promise((r) => setTimeout(r, 20));
-    expect(result.current).toBe(false);
-  });
-
-  test("a query failure with no cache gives false", async () => {
-    const n = native([]);
-    n.queryPurchases.mockRejectedValue(new Error("offline"));
-    const { usePlus } = load({ channel: "play", onSale: true, native: n });
-    const { result } = await renderHook(() => usePlus());
-    await waitFor(() => expect(n.queryPurchases).toHaveBeenCalled());
-    await new Promise((r) => setTimeout(r, 20));
-    expect(result.current).toBe(false);
   });
 });
 

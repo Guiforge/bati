@@ -19,7 +19,6 @@ import { trainingOf } from "@/components/village/training";
 import { ISO_POC } from "@/constants/isoPoc";
 import { ANIMALS } from "@/db/crestRules";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
-import { JOUR_SEUL } from "@/src/distribution";
 import { project } from "@/src/engine/core/projection";
 import { composeScene } from "@/src/engine/scene/compose";
 import { standingAt } from "@/src/engine/scene/ground";
@@ -227,7 +226,7 @@ function DevIso({ params }: { params: DevIsoParams }) {
   // stays open; upgrade when the Village tab owns a live clock.
   const [now] = useState(() => new Date());
   const [level, setLevel] = useState(() =>
-    String(devSceneInput(params, { now, dayOnly: JOUR_SEUL }).village.villageLevel),
+    String(devSceneInput(params, { now, dayOnly: false }).village.villageLevel),
   );
   const [ambiance, setAmbiance] = useState(params.ambiance);
   // The guardian bar drives the same state as the crest=, bande= and jour= params (kept for the atelier).
@@ -237,7 +236,7 @@ function DevIso({ params }: { params: DevIsoParams }) {
   const [guardianBar, setGuardianBar] = useState(false);
   const input = devSceneInput(
     { ...params, palier: level, ambiance, crest, bande, jour },
-    { now, dayOnly: JOUR_SEUL },
+    { now, dayOnly: false },
   );
   const shownCrest = input.village.crest;
   // a choice redraws the map from a fresh mount: the guardian's spot and pose are drawn once per opening

@@ -23,7 +23,6 @@ let mockReduced = false;
 jest.mock("@/hooks/useReducedMotion", () => ({ useReducedMotion: () => mockReduced }));
 // Plain copies of the real modules, whose properties a test assigns (and beforeEach restores): the
 // route reads them live through its import, with no second module registry (and no second React).
-jest.mock("@/src/distribution", () => ({ ...jest.requireActual("@/src/distribution") }));
 jest.mock("@/constants/isoPoc", () => ({ ...jest.requireActual("@/constants/isoPoc") }));
 jest.mock("expo-router", () => ({
   useIsFocused: () => mockFocused,

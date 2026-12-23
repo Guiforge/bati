@@ -16,6 +16,7 @@ import {
 } from "drizzle-orm";
 import { bossLocalizedName } from "@/constants/bosses";
 import { FIRST_QUEST_TITLE } from "@/constants/onboarding";
+import { PAUSE_KEY } from "@/constants/pause";
 import type { Localized } from "@/src/i18n/deviceLanguage";
 import type { AchievementProgress } from "./achievements";
 import { type BossArt, parseBossArt } from "./bossVoice";
@@ -1337,6 +1338,8 @@ export async function getJournalVersion(): Promise<string> {
         notes: sql<number | null>`TOTAL(${completedQuest.notesEditedAt})`,
         // A session written down corrected, or a distance typed (0078).
         hand: sql<number | null>`TOTAL(${completedQuest.byHandEditedAt})`,
+        // A set corrected: the reps, the wall and the balance move even when no record flag does.
+        sets: sql<number | null>`TOTAL(${completedQuest.setsEditedAt})`,
       })
       .from(completedQuest),
     db
@@ -1347,6 +1350,7 @@ export async function getJournalVersion(): Promise<string> {
         inArray(schema.userPreferences.key, [
           "oath",
           "unlocked_achievements",
+          PAUSE_KEY,
           ...LIGHT_WEEK_RUNNING_KEYS,
         ]),
       )
@@ -1366,6 +1370,7 @@ export async function getJournalVersion(): Promise<string> {
     sessions?.records,
     sessions?.notes,
     sessions?.hand,
+    sessions?.sets,
     photos?.count,
     photos?.stamps,
     ...preferences.map((row) => row.value),

@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 
 import type { AchievementProgress } from "../db/achievements";
+import { dayKey } from "../db/dates";
 import { clientMock, createTestDb } from "./helpers/testDb";
 
 const DAY = 24 * 60 * 60 * 1000;
@@ -307,6 +308,32 @@ describe("db/journal", () => {
     session(1, daysAgo(3));
     const before = await journal().getJournalVersion();
     t.sqlite.exec("UPDATE completed_sessions SET byHandEditedAt = 5 WHERE id = 1");
+    expect(await journal().getJournalVersion()).not.toBe(before);
+  });
+
+  test("the Journal version moves with a pause declared", async () => {
+    session(1, daysAgo(3));
+    const { startPause } = require("../db/pause") as typeof import("../db/pause");
+    const before = await journal().getJournalVersion();
+    await startPause(dayKey(daysAgo(-7)));
+    expect(await journal().getJournalVersion()).not.toBe(before);
+  });
+
+  test("the Journal version moves with a set corrected below the record", async () => {
+    session(1, daysAgo(5));
+    session(2, daysAgo(3));
+    const pushups = exerciseId("Push-ups");
+    set(1, pushups, 20, daysAgo(5));
+    set(2, pushups, 10, daysAgo(3));
+    const { correctLoggedSet } =
+      require("../db/personalRecords") as typeof import("../db/personalRecords");
+    const before = await journal().getJournalVersion();
+    const row = t.sqlite
+      .prepare("SELECT id FROM completed_exercises WHERE sessionId = 2")
+      .get() as {
+      id: number;
+    };
+    expect(await correctLoggedSet(row.id, 12)).toBe("updated");
     expect(await journal().getJournalVersion()).not.toBe(before);
   });
 

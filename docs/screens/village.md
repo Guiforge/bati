@@ -133,6 +133,10 @@ The four tier-4 buildings answer to deeds, and **no finished campaign feeds two 
 | Hall of Heroes | finished campaigns that are not a boss (routes), replays included | 1, 2, 4, 7, 10 |
 | High Road | leagues covered outside | 1, 15, 40, 90, 200, 500, 1 000, 2 000, 3 500, 5 500 |
 
+The High Road's sheet and its card on the map also show the ten places along it
+(`components/village/RoadPlaces.tsx`): a reached one is its painting, full screen with its line on a
+tap, the others a blank tile with their league and no name.
+
 Until 2026-09 one boss run raised the lair, the arena (every boss victory) and the hall (every
 finished campaign) at once, and the detail sheets said nearly the same sentence three times. The
 lair also stopped at five bosses while six exist, so the sixth raised nothing.

@@ -33,6 +33,14 @@ reducer's credited ground (`src/gps/track.ts`), never a raw sum of fixes.
 - **Leagues** (one per kilometre), written once on `completed_sessions.leaguesM`. They drive the
   High Road in the village, the "Ground covered" total and "Longest outing" record in the
   Journal, and an oath sworn in leagues. They never convert to reps, damage or village volume.
+- **A place on the High Road**, when the outing crosses its threshold: ten of them, at 1, 5, 15, 30,
+  55, 90, 140, 200, 300 and 500 leagues (`constants/roadPlaces.ts`, names in
+  [lore.md](../product/lore.md)). The victory card shows the painting, the name and one line, or else
+  the next place and the ground left to it. Nothing is stored: the position is the leagues total, and
+  an arrival is that total compared with itself minus this session (`roadStep`, `db/gps.ts`). So a
+  hero with a past starts where they really stand, two places at once show the furthest, a distance
+  typed later from the Journal opens a place without a word, and deleting an outing can close one.
+  The panel never mentions the next place during the outing: it would push past the goal.
 - **A trace**, on the phone only, drawn on the recap map and exportable as GPX.
 
 Its moving seconds are written beside the ground, on `completed_sessions.movingSeconds` (0046).

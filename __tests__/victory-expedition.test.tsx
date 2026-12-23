@@ -3,6 +3,7 @@ import { SafeAreaProvider } from "react-native-safe-area-context";
 import { TamaguiProvider } from "tamagui";
 
 import { VictoryView } from "@/components/session/VictoryView";
+import type { RoadStep } from "@/db/gps";
 import type { Quest } from "@/db/quests";
 import type { VillageBuilding } from "@/db/village";
 import "@/i18n";
@@ -28,6 +29,7 @@ import config from "@/tamagui.config";
 
 const mockPush = jest.fn();
 const mockGetVillageBuildings = jest.fn<Promise<VillageBuilding[]>, []>();
+const mockRoadStep = jest.fn<Promise<RoadStep | null>, [number]>();
 
 jest.mock("expo-router", () => ({
   useRouter: () => ({ push: mockPush, replace: jest.fn(), back: jest.fn() }),
@@ -44,6 +46,10 @@ jest.mock("@/components/journal/PastSessionSheet", () => ({
 }));
 jest.mock("@/db/client", () => ({ db: {}, schema: {}, runMigrations: jest.fn() }));
 jest.mock("@/db", () => ({ preferences: {} }));
+jest.mock("@/db/gps", () => ({
+  ...jest.requireActual("@/db/gps"),
+  roadStep: (id: number) => mockRoadStep(id),
+}));
 // The comparison with the hero's own past is victory-view.test's; here there is none to read.
 jest.mock("@/db/journal", () => ({ getQuestStanding: jest.fn().mockResolvedValue(null) }));
 jest.mock("@/db/completed", () => ({
@@ -223,6 +229,8 @@ describe("VictoryView, the walk it just celebrated", () => {
     mockPush.mockClear();
     mockGetVillageBuildings.mockReset();
     mockGetVillageBuildings.mockResolvedValue([road({})]);
+    mockRoadStep.mockReset();
+    mockRoadStep.mockResolvedValue({ totalM: 12_500, sessionM: 2500 });
     useSettingsStore.setState({ language: "en", distanceUnit: "metric", outingDisplay: {} });
     // 2.5 km in 25 minutes of moving. Left in the store on purpose: `end()` stops the
     // subscriptions, it never clears the reading `saveSession` was paid from.
@@ -279,26 +287,48 @@ describe("VictoryView, the walk it just celebrated", () => {
     expect(screen.getByTestId("victory-expedition-pace")).toHaveTextContent("11:51 /mi");
   });
 
-  test("the road line names the building, the leagues covered and the next floor", async () => {
+  test("an outing that crosses a threshold shows the place it reached", async () => {
+    mockRoadStep.mockResolvedValue({ totalM: 5300, sessionM: 2500 });
+
     await mountVictory();
 
-    const line = screen.getByTestId("victory-expedition-road");
-    expect(line).toHaveTextContent(/High Road · 12\/15 leagues/);
-    // ...and says what a league is, so the fraction is not a count of something unexplained.
-    expect(line).toHaveTextContent(/A league of Bati is one kilometre\./);
+    const place = screen.getByTestId("victory-road-place");
+    expect(place).toHaveTextContent(/New place/);
+    expect(place).toHaveTextContent(/The Forgotten Orchard/);
+    expect(place).toHaveTextContent(/They bear fruit all the same\./);
+    expect(screen.queryByTestId("victory-expedition-road")).toBeNull();
   });
 
-  // `nextTarget` is null once the road is maxed, and "40/null leagues" is exactly the shape a
-  // template with a hole in it prints.
-  test("a maxed road drops the fraction instead of printing null", async () => {
+  test("otherwise the next place and the ground left to it", async () => {
+    await mountVictory();
+
+    expect(mockRoadStep).toHaveBeenCalledWith(42);
+    expect(screen.queryByTestId("victory-road-place")).toBeNull();
+    expect(screen.getByTestId("victory-expedition-road")).toHaveTextContent(
+      "Next place: The Bare Hills, 2.50 km to go",
+    );
+  });
+
+  test("a session that credited no ground says nothing about the road", async () => {
+    mockRoadStep.mockResolvedValue(null);
+
+    await mountVictory();
+
+    expect(screen.getByTestId("victory-expedition")).toBeTruthy();
+    expect(screen.queryByTestId("victory-expedition-road")).toBeNull();
+    expect(screen.queryByTestId("victory-road-place")).toBeNull();
+  });
+
+  test("past the last place the building speaks again, without printing null once maxed", async () => {
+    mockRoadStep.mockResolvedValue({ totalM: 6_000_000, sessionM: 2500 });
     mockGetVillageBuildings.mockResolvedValue([
-      road({ level: 5, metricValue: 40, nextTarget: null }),
+      road({ level: 10, metricValue: 6000, nextTarget: null }),
     ]);
 
     await mountVictory();
 
     const line = screen.getByTestId("victory-expedition-road");
-    expect(line).toHaveTextContent(/High Road · 40 leagues covered beyond the walls/);
+    expect(line).toHaveTextContent(/High Road · 6000 leagues covered beyond the walls/);
     expect(line).not.toHaveTextContent("null");
   });
 
@@ -657,15 +687,14 @@ describe("VictoryView, an outing without GPS", () => {
     const props = mockSheet.mock.calls.at(-1)?.[0] as {
       onSaved: (result: unknown, metres: number | null) => void;
     };
-    mockGetVillageBuildings.mockClear();
+    mockRoadStep.mockResolvedValue({ totalM: 3800, sessionM: 3800 });
     await act(() => {
       props.onSaved({ ok: true }, 3800);
     });
     expect(screen.getByText("3.80 km")).toBeTruthy();
     expect(screen.getByText("distance typed by hand")).toBeTruthy();
     expect(screen.queryByTestId("victory-add-distance")).toBeNull();
-    expect(mockGetVillageBuildings).toHaveBeenCalled();
-    expect(await screen.findByTestId("victory-expedition-road")).toBeTruthy();
+    expect(await screen.findByTestId("victory-road-place")).toHaveTextContent(/Blackbird Hedge/);
   });
 
   test("the rule is one tap away", async () => {

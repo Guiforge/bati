@@ -3721,5 +3721,53 @@
     "status": "{{sent}}, {{waiting}}",
     "sends_label": "What Bati sends",
     "sends": "Each session's name, its start and end, and the reps or seconds of each movement. For walks, runs and rides, the distance, and the route if you allow it. A session you write down afterwards stays in Bati. No calories or heart rate: Bati knows neither your weight nor your pulse."
+  },
+  "road": {
+    "arrived": "New place",
+    "next": "Next place: {{place}}, {{distance}} to go",
+    "places_title": "Places on the road",
+    "unreached_a11y": "Place to discover, {{leagues}}",
+    "places": {
+      "blackbird_hedge": {
+        "name": "Blackbird Hedge",
+        "line": "The blackbirds go quiet as you pass, then start up again louder than before."
+      },
+      "forgotten_orchard": {
+        "name": "The Forgotten Orchard",
+        "line": "Nobody prunes these apple trees any more. They bear fruit all the same."
+      },
+      "bare_hills": {
+        "name": "The Bare Hills",
+        "line": "From up here you can see the smoke of every chimney in the village."
+      },
+      "drowned_quarries": {
+        "name": "The Drowned Quarries",
+        "line": "Rain has filled the old pits. People fish there, or so they say."
+      },
+      "cold_foundry": {
+        "name": "The Cold Foundry",
+        "line": "The furnaces went out long ago. An owl has taken the biggest one."
+      },
+      "old_forest_edge": {
+        "name": "The Edge of the Old Forest",
+        "line": "The maps stop here. The forest was there before them."
+      },
+      "fern_clearing": {
+        "name": "Fern Clearing",
+        "line": "The ferns had hidden the signpost. Someone set it straight for you."
+      },
+      "wind_pass": {
+        "name": "Wind Pass",
+        "line": "The wind comes through here before it goes to shake the mill."
+      },
+      "grey_cliffs": {
+        "name": "The Grey Cliffs",
+        "line": "Gulls nest in the rock. You hear the sea before you see it."
+      },
+      "boat_beach": {
+        "name": "Boat Beach",
+        "line": "The road runs out onto the sand. A fisherman already knows your village."
+      }
+    }
   }
 }

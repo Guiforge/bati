@@ -114,6 +114,21 @@ On ne montre jamais l'ailleurs. On voit ce qui en revient, et on écoute ce qui 
 
 **Le pays même.** Juste autour du village. Des collines, de vieilles carrières, une fonderie froide que personne n'a rallumée, une forêt plus âgée que les cartes, une côte d'où vient le vent. Ce qui en sort n'est pas célèbre et n'a pas besoin de l'être : un vieux dragon rouge qui cherche le sommeil, deux colosses, une ombre, un courant d'air et un très vieil arbre. Ils n'ont pas fait le voyage, ils étaient là. Ils trouvent seulement que le village fait du bruit.
 
+**Les lieux du Grand Chemin.** Dix endroits du pays même, que les sorties du joueur atteignent l'un après l'autre. Noms, phrases et images validés par Guillaume le 22/12/2026. Dans l'app : `constants/roadPlaces.ts`.
+
+| Lieues | Lieu | Phrase |
+|---|---|---|
+| 1 | **La Haie aux merles** | Les merles se taisent quand tu passes, puis ils reprennent de plus belle. |
+| 5 | **Le Verger oublié** | Personne ne taille plus ces pommiers. Ils donnent quand même. |
+| 15 | **Les Collines rases** | De là-haut, on voit fumer toutes les cheminées du village. |
+| 30 | **Les Carrières noyées** | La pluie a rempli les vieux trous. On y pêche, paraît-il. |
+| 55 | **La Fonderie froide** | Les fours sont éteints depuis longtemps. Une chouette a pris le plus grand. |
+| 90 | **L'Orée de la vieille forêt** | Les cartes s'arrêtent ici. La forêt était là avant elles. |
+| 140 | **La Clairière aux fougères** | Les fougères ont caché le panneau. Quelqu'un l'a redressé pour toi. |
+| 200 | **Le Col du vent** | Le vent passe ici avant d'aller secouer le moulin. |
+| 300 | **Les Falaises grises** | Des mouettes nichent dans la pierre. On entend la mer avant de la voir. |
+| 500 | **La Plage aux barques** | Le chemin arrive sur le sable. Un pêcheur connaît déjà ton village. |
+
 ### Plus tard
 
 - **L'Armorique.** La plus proche. Des landes, des pierres levées, et Brocéliande, où les chevaliers se perdent exprès pour avoir quelque chose à raconter. Il en revient de la brume et des bonnets rouges trop petits. ⟲ (le lecteur français reconnaît, les autres ont le glossaire)

@@ -15,6 +15,7 @@ import {
 } from "./progress";
 import {
   ADMIN_CREATOR,
+  type CreationOrigin,
   type DifficultyCode,
   type EquipmentCode,
   type ExerciseStyle,
@@ -1281,7 +1282,7 @@ async function writeMuscles(
  */
 export async function createUserExercise(
   draft: UserExerciseDraft,
-  options: { uuid?: string; exec?: typeof db | TransactionTx } = {},
+  options: { uuid?: string; exec?: typeof db | TransactionTx; origin?: CreationOrigin } = {},
 ): Promise<number> {
   const exec = options.exec ?? db;
   // `.returning()` rather than "select the newest row with this name": the same id race
@@ -1290,6 +1291,7 @@ export async function createUserExercise(
     .insert(exercises)
     .values({
       uuid: options.uuid ?? uuidv7(),
+      origin: options.origin ?? "created",
       // A hero writes in one language, so every column carries the same words.
       enName: draft.name,
       frName: draft.name,

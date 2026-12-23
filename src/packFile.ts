@@ -590,7 +590,7 @@ async function writeBosses(ctx: Writing, file: PackFile, choices: PackChoices): 
     if (await getHeroBossByUuid(carried.uuid, ctx.tx)) continue;
     await createHeroBoss(
       { ...carried.draft, monster: monster.key },
-      { uuid: carried.uuid, exec: ctx.tx },
+      { uuid: carried.uuid, exec: ctx.tx, origin: "received" },
     );
     done += 1;
   }

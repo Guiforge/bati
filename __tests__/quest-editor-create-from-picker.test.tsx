@@ -194,6 +194,8 @@ describe("the /quest-new door", () => {
     const editor = await mount(true);
     await save(editor);
     await waitFor(() => expect(mockCreate).toHaveBeenCalled());
+    // Made for an adventure, so a limit on quests made by hand can tell (0098).
+    expect(mockCreate.mock.calls[0]?.[0]).toMatchObject({ origin: "adventure" });
     expect(mockBack).toHaveBeenCalled();
     expect(mockReplace).not.toHaveBeenCalled();
     // `id` is 99 in the params: a quest was created, not edited, and no delete is offered.
@@ -205,6 +207,7 @@ describe("the /quest-new door", () => {
     const editor = await mount(false);
     await save(editor);
     await waitFor(() => expect(mockReplace).toHaveBeenCalledWith("/quests/7"));
+    expect(mockCreate.mock.calls[0]?.[0]).toMatchObject({ origin: "created" });
     expect(mockBack).not.toHaveBeenCalled();
   });
 

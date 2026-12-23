@@ -1170,6 +1170,13 @@ first line. Merge needs no code: both columns travel with the row. Invariant: an
 pool are unchanged. `__tests__/db-hero-adventures.test.ts`, `__tests__/boss-voice.test.ts`,
 `__tests__/db-peer-merge-adventures.test.ts`.
 
+**R136. Where a creation comes from.** `origin` (0098) on `exercises`, `quests`, `adventures` and `hero_bosses` is
+written once, by the function that inserts the row: `created` by hand, `received` from a file, a link or a pack,
+`outing` for the quest filed from an outing, `adventure` for the quest made from inside the adventure editor. NULL on
+seeded rows and on every row from before 0098, which no limit may ever count. An edit, and a re-import that finds the
+row, leave it alone, and a row deleted then imported again is `received`. It travels with the row on a merge.
+`exercises.adapted` is 0 everywhere: nothing writes it yet. `test/node/quests/creation-origin.test.ts`, `__tests__/migration-creation-origin.test.ts`.
+
 **R115. Home's disclosure is read from the journal; the offered step is local.** `disclosure()`
 is a pure function of the journal: two devices with the same sessions show the same Home, whatever
 order they were merged in. The notice a phone shows (`notesSeenVersion`, `bigFeastsShown`) is

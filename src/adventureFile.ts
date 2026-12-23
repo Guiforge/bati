@@ -935,7 +935,7 @@ export async function writeImportedAdventure(
     if (!(await getHeroBossByUuid(carried.uuid, tx))) {
       await createHeroBoss(
         { ...carried.draft, monster: monster.key },
-        { uuid: carried.uuid, exec: tx },
+        { uuid: carried.uuid, exec: tx, origin: "received" },
       );
     }
     draft.end.heroBoss = carried.uuid;

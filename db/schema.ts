@@ -120,6 +120,14 @@ export const userPreferences = sqliteTable("user_preferences", {
   updatedAt: int({ mode: "timestamp" }).$defaultFn(() => new Date()),
 });
 
+/**
+ * Where a hero's creation comes from (0098), written once at its birth and never by an edit: by hand,
+ * from a file or a link, from an outing, or a quest made inside the adventure editor. Null on seeded
+ * rows and on what was made before 0098.
+ */
+const creationOrigins = ["created", "received", "outing", "adventure"] as const;
+export type CreationOrigin = (typeof creationOrigins)[number];
+
 export const exercises = sqliteTable(
   "exercises",
   {
@@ -148,6 +156,9 @@ export const exercises = sqliteTable(
     // file recognise it by, whatever it is renamed to. Null on seed rows, which are known by
     // `enName`. A uuid v7 (db/uuid.ts), set by the writers of hero rows and by nothing else.
     uuid: text(),
+    origin: text().$type<CreationOrigin>(),
+    // Stands in for a movement the hero's body does not allow (0098). Nothing writes it yet.
+    adapted: int({ mode: "boolean" }).notNull().default(false),
 
     // Who wrote this movement: seed content, or the hero. Never a display name — the village
     // name lives in `user_preferences`, and the partial indexes below partition on this column,
@@ -261,6 +272,7 @@ export const quests = sqliteTable(
     // The quest's name off this database (0066), as `exercises.uuid` is the movement's. Null on
     // seed quests, which are known by `enTitle`.
     uuid: text(),
+    origin: text().$type<CreationOrigin>(),
 
     rounds: int().notNull().default(1),
 
@@ -372,6 +384,7 @@ export const adventures = sqliteTable(
     // The adventure's name off this database (0076), as `quests.uuid` is the quest's. A uuid v7
     // (db/uuid.ts) set by db/heroAdventures.ts and nothing else. Null on every seeded row.
     uuid: text(),
+    origin: text().$type<CreationOrigin>(),
     // The hero's words for their boss (0077), NULL on seeded rows and on a route: a name shown instead
     // of the painted one, and lines added to its pool. Written by db/heroAdventures.ts through
     // db/bossVoice.ts, read by db/bossFights.ts. The monster itself is still `bossImagePath`.
@@ -404,6 +417,7 @@ export const heroBosses = sqliteTable(
     id: int().primaryKey({ autoIncrement: true }),
     // A uuid v7: the name that survives leaving this database, as `quests.uuid` is a quest's.
     uuid: text().notNull(),
+    origin: text().$type<CreationOrigin>(),
     // Empty reads as the painted monster's own name.
     name: text().notNull(),
     // The painted monster its pictures fall back to, as `adventures.bossImagePath` writes it.

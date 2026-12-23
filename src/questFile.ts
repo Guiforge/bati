@@ -773,7 +773,7 @@ export async function writeImportedQuest(
     return existing.id;
   }
   return createQuestTemplate(
-    { ...head, author: USER_QUEST_AUTHOR, uuid: q.uuid, exercises: slots },
+    { ...head, author: USER_QUEST_AUTHOR, origin: "received", uuid: q.uuid, exercises: slots },
     tx,
   );
 }
@@ -808,7 +808,7 @@ export async function writeOwnMovement(
         perSide: own.perSide,
         secondsPerRep: own.secondsPerRep,
       },
-      { uuid: own.uuid, exec: tx },
+      { uuid: own.uuid, exec: tx, origin: "received" },
     ));
   ctx.written.set(own.uuid, id);
   return id;

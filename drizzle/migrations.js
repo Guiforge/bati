@@ -98,6 +98,7 @@ import m0094 from "./0094_the_last_nail_and_the_lanterns.sql";
 import m0095 from "./0095_hands_on_a_wall.sql";
 import m0096 from "./0096_the_last_word.sql";
 import m0097 from "./0097_the_second_chapters.sql";
+import m0098 from "./0098_where_a_creation_comes_from.sql";
 import journal from "./meta/_journal.json";
 
 export default {
@@ -201,5 +202,6 @@ export default {
     m0095,
     m0096,
     m0097,
+    m0098,
   },
 };

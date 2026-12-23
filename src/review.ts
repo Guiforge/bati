@@ -1,7 +1,7 @@
 import { getSessionAggregates } from "@/db/completed";
 import { getPreference, setPreference } from "@/db/preferences";
 import { DISTRIBUTION } from "@/src/distribution";
-import { playModule } from "@/src/plus";
+import { playModule } from "@/src/purchaseSource";
 import { reportError } from "@/src/reportError";
 
 /** Device-local (db/backup.ts): another phone's answer is not this one's. */

@@ -1,24 +1,19 @@
-import { requireOptionalNativeModule } from "expo";
+import { AppState } from "react-native";
 import { getPreference, setPreference } from "@/db/preferences";
 import { DISTRIBUTION, PLUS_ON_SALE } from "@/src/distribution";
+import { type PurchaseSource, playModule } from "@/src/purchaseSource";
+import { fakeSource } from "@/src/purchaseSource.fake";
 import { reportError } from "@/src/reportError";
 
 /**
- * What the hero may use, in one place. Never import the native module's folder: it lives in
- * Guiforge/bati-play and only the play build clones it (docs/play-module.md), so it is reached by
- * name and may be null (jest, F-Droid, GitHub, a play build without the clone). What was last known
- * then answers.
+ * What the hero may use, in one place. A right is read from this phone, at once and offline. The
+ * store is asked apart from that: at launch, on the return to the app, and after a purchase.
  */
-type PlayPurchase = { productId: string; token: string; acknowledged: boolean };
-type BatiPlayNativeModule = {
-  queryPurchases(): Promise<PlayPurchase[]>;
-  queryProductDetails(ids: string[]): Promise<unknown[]>;
-  launchPurchase(id: string): Promise<boolean>;
-  acknowledge(token: string): Promise<boolean>;
-  requestReview(): Promise<boolean>;
-};
 
-export const playModule = requireOptionalNativeModule<BatiPlayNativeModule>("BatiPlay");
+/** The pretend store of a dev build, once a state is picked in Dev tools. A release never reads it. */
+const fake = (): PurchaseSource | null => (__DEV__ ? fakeSource() : null);
+
+const store = (): PurchaseSource | null => fake() ?? playModule;
 
 /** What content asks for. It never names a product: the table below does. */
 type Right = "creation";
@@ -36,50 +31,76 @@ const OWNED_KEY = "ownedProducts";
 const LIMITS = { exercises: Number.POSITIVE_INFINITY, quests: Number.POSITIVE_INFINITY };
 
 /** Free on fdroid and github, and on play until it is on sale: the store is never asked. */
-const open = (): boolean => DISTRIBUTION !== "play" || !PLUS_ON_SALE;
+const open = (): boolean => !fake() && (DISTRIBUTION !== "play" || !PLUS_ON_SALE);
 
-async function lastKnown(): Promise<string[]> {
+async function ownedProducts(): Promise<string[]> {
   const ids: unknown = JSON.parse((await getPreference(OWNED_KEY)) ?? "[]");
   return Array.isArray(ids) ? ids.filter((id) => typeof id === "string") : [];
 }
 
-/**
- * Asks the store, and keeps its answer. Only an answer takes a product away: while the store cannot
- * be reached, for a day or a year, what this phone last knew stands.
- */
-async function readOwned(): Promise<string[]> {
-  if (playModule) {
-    try {
-      const owned = (await playModule.queryPurchases()).filter((p) =>
-        Object.hasOwn(RIGHTS, p.productId),
-      );
-      const ids = owned.map((p) => p.productId);
-      await setPreference(OWNED_KEY, JSON.stringify(ids));
-      // Play refunds what is not acknowledged in three days; a failure here never revokes the answer.
-      for (const p of owned) {
-        if (p.acknowledged) continue;
-        try {
-          await playModule.acknowledge(p.token);
-        } catch (error) {
-          reportError("plus.acknowledge", error);
-        }
-      }
-      return ids;
-    } catch (error) {
-      reportError("plus.query", error);
+async function askStore(): Promise<void> {
+  const from = store();
+  if (!from) return;
+  try {
+    const owned = (await from.queryPurchases()).filter(
+      (p) => !p.pending && Object.hasOwn(RIGHTS, p.productId),
+    );
+    await setPreference(OWNED_KEY, JSON.stringify(owned.map((p) => p.productId)));
+    // Play refunds what is not acknowledged in three days. A failure here never revokes the answer,
+    // and the next read tries again.
+    for (const p of owned) {
+      if (p.acknowledged) continue;
+      await from
+        .acknowledge(p.token)
+        .catch((error: unknown) => reportError("plus.acknowledge", error));
     }
+  } catch (error) {
+    reportError("plus.query", error);
   }
-  return lastKnown();
 }
 
-let inflight: Promise<string[]> | null = null;
+let inflight: Promise<void> | null = null;
 
-/** Single flight: two callers at once share one read, so a token is acknowledged once. */
-function ownedProducts(): Promise<string[]> {
-  inflight ??= readOwned().finally(() => {
+/**
+ * Asks the store what is owned and keeps its answer. Only an answer takes a product away: while the
+ * store cannot be reached, for a day or a year, what this phone last knew stands. Never throws, and
+ * single flight, so a token is acknowledged once.
+ */
+export function refreshPurchases(): Promise<void> {
+  if (open()) return Promise.resolve();
+  inflight ??= askStore().finally(() => {
     inflight = null;
   });
   return inflight;
+}
+
+/** Asks again on each return to the app: a pending payment clears, or a refund lands, outside it. */
+export function keepPurchasesInStep(): { remove(): void } {
+  return AppState.addEventListener("change", (status) => {
+    if (status === "active") {
+      refreshPurchases().catch((e: unknown) => reportError("plus.refresh", e));
+    }
+  });
+}
+
+/**
+ * Buys `id`, then answers whether it is owned now: false when the hero backed out or the payment is
+ * pending. Throws the store's error, unless the product turns out to be owned already.
+ */
+export async function buy(id: "bati_plus"): Promise<boolean> {
+  const from = store();
+  if (open() || !from) return false;
+  let failure: unknown = null;
+  await from.launchPurchase(id).catch((error: unknown) => {
+    failure = error;
+  });
+  // The store's sheet closing is a return to the app: a read may be under way, asked before the
+  // purchase was known.
+  await inflight;
+  await refreshPurchases();
+  if ((await ownedProducts()).includes(id)) return true;
+  if (failure) throw failure;
+  return false;
 }
 
 /** The one question content asks. Always yes on fdroid and github. */

@@ -27,6 +27,7 @@ import { INTEGRATION } from "@/constants/isoPoc";
 import { CONTENT_MAX_WIDTH } from "@/constants/layout";
 import { installCrashHandler, recordCrash } from "@/src/crashLog";
 import { keepHealthExportInStep, syncHealthConnectQuietly } from "@/src/healthExport/inStep";
+import { keepPurchasesInStep, refreshPurchases } from "@/src/plus";
 import { keepRemindersInStep, replanRemindersNow } from "@/src/reminders";
 import { reportError } from "@/src/reportError";
 import { AppBackground } from "@/src/ui/AppBackground";
@@ -121,6 +122,8 @@ export default function RootLayout() {
     // Sessions owed to Health Connect since the last run: a write refused or cut short, a merge, a
     // restore. Silent and non-blocking.
     syncHealthConnectQuietly();
+    // What the store account owns. Does nothing until Bati+ is on sale on Play; never throws.
+    refreshPurchases().catch((e) => reportError("plus.refresh", e));
     // The "lines said recently" ring, so the first rest of a fresh session is not where the
     // repetition shows. Nothing waits on it: an unhydrated ring costs one possible repeat.
     hydrateChorus().catch((e) => reportError("chorus.hydrate", e));
@@ -147,6 +150,12 @@ export default function RootLayout() {
   // reminders again.
   useEffect(() => {
     const subscription = keepRemindersInStep();
+    return () => subscription.remove();
+  }, []);
+
+  // The return to the app is where a pending payment clears, or a refund lands.
+  useEffect(() => {
+    const subscription = keepPurchasesInStep();
     return () => subscription.remove();
   }, []);
 

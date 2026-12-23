@@ -18,8 +18,8 @@ there, the F-Droid source tree holds no Google library at all and the recipe sta
   before `expo prebuild` autolinks `modules/`, and checks that `HEAD` is that commit.
 - The `foss` build never clones it, and fails (`No Play module in the foss build`) if the
   directory exists. Its APK guards (`No Google Play Billing`, `No Google code`) stay as the proof.
-- The JavaScript never imports the folder: [`src/plus.ts`](../src/plus.ts) and
-  [`src/review.ts`](../src/review.ts) reach it by name with `requireOptionalNativeModule("BatiPlay")`,
+- The JavaScript never imports the folder: [`src/purchaseSource.ts`](../src/purchaseSource.ts)
+  reaches it by name with `requireOptionalNativeModule("BatiPlay")`,
   which is `null` everywhere the module is absent (jest, F-Droid, GitHub, local builds).
   `__tests__/play-module-not-imported.test.ts` holds that line.
 - `modules/bati-play/` is git-ignored, and biome, tsc, knip, jest and
@@ -48,6 +48,10 @@ on bati-play's `main` (GitHub serves a fork's commits by sha too).
 git clone https://github.com/Guiforge/bati-play modules/bati-play
 EXPO_PUBLIC_DISTRIBUTION=play npx expo run:android
 ```
+
+Without the clone or a store account, Dev tools has a pretend store
+([`src/purchaseSource.fake.ts`](../src/purchaseSource.fake.ts)): none, purchased, pending, refunded, offline.
+It puts Bati+ on sale in that dev build only: a release never reads it (`fake` in `src/plus.ts`).
 
 Remove the clone to get back to what F-Droid builds. After a Gradle build, `cd android && ./gradlew --stop`.
 

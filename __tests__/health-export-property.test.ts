@@ -58,9 +58,29 @@ describe("Health Connect export: properties", () => {
   const t = createTestDb();
   const j = healthJournal(t);
 
+  /**
+   * What a new process does not need to load again: nothing here holds the export's state, and
+   * reloading Expo, the six languages, the journal and Drizzle some 300 times was most of
+   * this suite, which ran past its limit on a slow CI machine.
+   */
+  const KEPT = [
+    "drizzle-orm",
+    "../db/schema",
+    "../db/completed",
+    "../db/gps",
+    "../i18n",
+    "expo-localization",
+    "expo-constants",
+  ];
+  /** The app killed and opened again: the export, its ledger and the preferences start over. */
+  const newProcess = () => jest.resetModules();
+
   beforeAll(() => {
     jest.resetModules();
-    jest.doMock("../db/client", () => clientMock(t));
+    const client = clientMock(t);
+    jest.doMock("../db/client", () => client);
+    const kept = KEPT.map((id) => [id, require(id)] as const);
+    for (const [id, loaded] of kept) jest.doMock(id, () => loaded);
   });
   afterAll(() => t.close());
 
@@ -92,10 +112,13 @@ describe("Health Connect export: properties", () => {
 
   /** Invariants 4, 5 and 6, read at the moment a write reaches Health Connect. */
   function watch(hc: FakeHealthConnect, broken: string[]) {
+    // The export writes its ledger row before the call, so the ledger cannot tell a first write.
+    const offered = new Set<string>();
     hc.state.onUpsert = (record: HealthRecord) => {
       const uuid = record.id.replace(/^bati-/, "");
       if (pref("healthExportSince") === null) broken.push(`written while off: ${record.id}`);
-      const first = ledgerRow(uuid) === undefined;
+      const first = !offered.has(uuid);
+      offered.add(uuid);
       const mine = origin(uuid) === pref("deviceId");
       if (first && !mine && pref("healthHistoryRunning") !== "1") {
         broken.push(`synced-in entry written outside a history run: ${record.id}`);
@@ -150,14 +173,20 @@ describe("Health Connect export: properties", () => {
     stopHistory: () => sync().stopHealthHistory(),
     // Dies after the next write lands, before the ledger hears of it; then a new process.
     killAndRestart: async (_, { hc }) => {
-      hc.state.hangAfterWrites = hc.writes.length + 1;
+      const killedAt = hc.writes.length + 1;
+      hc.state.hangAfterWrites = killedAt;
+      let over = false;
       sync()
         .syncHealthConnect(hc.port)
-        .catch(() => undefined);
-      await new Promise((resolve) => setTimeout(resolve, 30));
+        .catch(() => undefined)
+        .finally(() => {
+          over = true;
+        });
+      while (!over && hc.writes.length < killedAt) {
+        await new Promise((resolve) => setImmediate(resolve));
+      }
       hc.state.hangAfterWrites = Number.POSITIVE_INFINITY;
-      jest.resetModules();
-      jest.doMock("../db/client", () => clientMock(t));
+      newProcess();
     },
     sync: (_, { hc }) =>
       sync()
@@ -176,8 +205,7 @@ describe("Health Connect export: properties", () => {
         fc.array(action, { minLength: 8, maxLength: 30, size: "max" }),
         async (actions) => {
           reset();
-          jest.resetModules();
-          jest.doMock("../db/client", () => clientMock(t));
+          newProcess();
           const hc = fakeHealthConnect();
           const broken: string[] = [];
           watch(hc, broken);

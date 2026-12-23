@@ -81,6 +81,16 @@ test("a: a boss written on the other device lands here, with its pictures, and a
   await converged(file);
 });
 
+test("a2: where it comes from travels with it (0098)", async () => {
+  const file = await peer("tablet.db", (sqlite) => {
+    boss(sqlite, B1, "Gorgo", 200);
+    sqlite.prepare("UPDATE hero_bosses SET origin = 'received' WHERE uuid = ?").run(B1);
+  });
+  await merge().mergePeer(file);
+  expect(byUuid(B1)).toMatchObject({ origin: "received" });
+  await converged(file);
+});
+
 test("b: the newer edit wins whole, and a same-second tie goes to the larger text", async () => {
   boss(t.sqlite, B1, "Gorgo", 100);
   const file = await peer("tablet.db", (sqlite) =>

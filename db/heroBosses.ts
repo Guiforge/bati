@@ -17,7 +17,7 @@ import { db, schema, type TransactionTx, transactionOrFallback } from "./client"
 import { nextEditStamp } from "./completed";
 import { writeContentTombstone } from "./contentTombstone";
 import { monsterOf } from "./heroAdventures";
-import type { MuscleCode } from "./schema";
+import type { CreationOrigin, MuscleCode } from "./schema";
 import { uuidv7 } from "./uuid";
 
 /**
@@ -173,13 +173,13 @@ async function columns(draft: HeroBossDraft) {
  */
 export async function createHeroBoss(
   draft: HeroBossDraft,
-  { uuid, exec }: { uuid?: string; exec?: Exec } = {},
+  { uuid, exec, origin = "created" }: { uuid?: string; exec?: Exec; origin?: CreationOrigin } = {},
 ): Promise<number> {
   const values = await columns(draft);
   const write = async (tx: Exec) => {
     const [row] = await tx
       .insert(heroBosses)
-      .values({ ...values, uuid: uuid ?? uuidv7() })
+      .values({ ...values, uuid: uuid ?? uuidv7(), origin })
       .returning({ id: heroBosses.id });
     if (!row) throw new Error("Failed to create boss");
     return row.id;

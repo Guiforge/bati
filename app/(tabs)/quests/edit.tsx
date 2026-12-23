@@ -390,6 +390,7 @@ export function QuestEditor({ returnOnSave = false }: { returnOnSave?: boolean }
           ruDescription: text,
           zhDescription: text,
           author: USER_QUEST_AUTHOR,
+          origin: returnOnSave ? "adventure" : "created",
           archetype: null,
           rounds,
           restSeconds: rest,

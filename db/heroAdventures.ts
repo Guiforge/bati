@@ -10,7 +10,7 @@ import { clip } from "./bossVoice";
 import { db, schema, type TransactionTx, transactionOrFallback } from "./client";
 import { nextEditStamp } from "./completed";
 import { type QuestTemplate, USER_QUEST_AUTHOR } from "./quests";
-import { ADMIN_CREATOR, type MuscleCode } from "./schema";
+import { ADMIN_CREATOR, type CreationOrigin, type MuscleCode } from "./schema";
 import { uuidv7 } from "./uuid";
 
 /**
@@ -305,7 +305,7 @@ async function assertHeroAdventure(id: number, exec: Exec = db): Promise<string>
  */
 export async function createHeroAdventure(
   draft: HeroAdventureDraft,
-  { uuid, exec }: { uuid?: string; exec?: Exec } = {},
+  { uuid, exec, origin = "created" }: { uuid?: string; exec?: Exec; origin?: CreationOrigin } = {},
 ): Promise<number> {
   const c = clean(draft);
   // `endColumns` reads the seeded monsters on `db` (content no import writes) and a hero boss on `exec`.
@@ -325,6 +325,7 @@ export async function createHeroAdventure(
         ...end,
         author: USER_QUEST_AUTHOR,
         uuid: uuid ?? uuidv7(),
+        origin,
         questId: first.questId,
         sortOrder: HERO_SORT_ORDER,
         isActive: 1,
@@ -443,11 +444,18 @@ export async function fileHeroAdventure(
   exec: TransactionTx,
 ): Promise<{ id: number; updated: boolean }> {
   const here = await findHeroAdventureByUuid(uuid, exec);
-  if (!here) return { id: await createHeroAdventure(draft, { uuid, exec }), updated: false };
+  if (!here)
+    return {
+      id: await createHeroAdventure(draft, { uuid, exec, origin: "received" }),
+      updated: false,
+    };
   // Checked again here, in the transaction: the preview read "copy" earlier, and the unique index
   // on `adventures.uuid` would otherwise be what says no.
   if (await hasActiveRun(here.id, exec)) {
-    return { id: await createHeroAdventure(draft, { uuid: uuidv7(), exec }), updated: false };
+    return {
+      id: await createHeroAdventure(draft, { uuid: uuidv7(), exec, origin: "received" }),
+      updated: false,
+    };
   }
   await updateHeroAdventure(here.id, draft, exec);
   await exec.update(adventures).set({ isActive: 1 }).where(eq(adventures.id, here.id));

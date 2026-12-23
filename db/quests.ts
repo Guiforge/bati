@@ -21,6 +21,7 @@ import { clearCached, setCached } from "./queryCache";
 import {
   ADMIN_CREATOR,
   type ContentOwner,
+  type CreationOrigin,
   type DifficultyCode,
   type EquipmentCode,
   type ExerciseStyle,
@@ -348,6 +349,8 @@ export type CreateQuestTemplateInput = Omit<
    * its own (a shared quest file); a seed quest has none.
    */
   uuid?: string;
+  /** Where a hero's quest comes from (0098), `created` unless said. A seed quest has none. */
+  origin?: CreationOrigin;
 };
 
 export async function createQuestTemplate(
@@ -362,6 +365,7 @@ export async function createQuestTemplate(
     .insert(quests)
     .values({
       uuid: author === ADMIN_CREATOR ? null : (input.uuid ?? uuidv7()),
+      origin: author === ADMIN_CREATOR ? null : (input.origin ?? "created"),
       enTitle: input.enTitle,
       frTitle: input.frTitle,
       deTitle: input.deTitle,
@@ -478,6 +482,7 @@ export async function createQuestFromOuting(
     ruDescription: quest.ruDescription,
     zhDescription: quest.zhDescription,
     author: USER_QUEST_AUTHOR,
+    origin: "outing",
     archetype: null,
     imagePath: quest.imagePath,
     rounds: 1,

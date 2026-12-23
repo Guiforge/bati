@@ -257,7 +257,7 @@ cost as much thought as the takes, and by the third pass they outnumbered the fe
 | 4.14 | Two exercise poses left to paint | Low | S | P2 | |
 | 4.17 | Micro-animations, incl. resource gain | Low | S each | P3 | |
 | 4.25 | A result card that can be shared as an image | Low | S–M | P3 | Streak |
-| 4.31 | Outings: places on the road (built), then guided intervals | Med-high | M | P2 | |
+| 4.40 | Outings: places on the road (built), then guided intervals | Med-high | M | P2 | |
 | 4.28 | Today's step count | Low | S after 4.12 | P3 | |
 | 4.29 | Sleep, read from Health Connect | Low | S after 4.12 | P3 | |
 | 4.18 | Multi-device sync, encrypted, phases 0 to 3 | High | L | P1 | |
@@ -743,7 +743,7 @@ nobody revisits. The north star sets the ceiling: **a village that animates bett
 anyone train more**, so every change here has to be derived from the journal, and the test is
 whether it gives the hero something to look at the morning *after* training.
 
-### 4.31 Outings: places on the road, then guided intervals
+### 4.40 Outings: places on the road, then guided intervals
 
 Built: ten painted places along the High Road ([expeditions.md](../gameplay/expeditions.md#what-it-pays)).
 

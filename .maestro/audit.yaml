@@ -67,8 +67,7 @@ tags:
     optional: true
 - takeScreenshot: 05-adventures
 - tapOn:
-    id: "adventures-adventure-card"
-    index: 0
+    id: "adventure-poster-open"
     optional: true
 - waitForAnimationToEnd:
     timeout: 4000

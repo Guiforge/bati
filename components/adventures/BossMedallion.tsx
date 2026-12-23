@@ -5,38 +5,29 @@ import type { ArtSource } from "@/constants/assetMap";
 
 const FILL = { width: "100%", height: "100%" } as const;
 
-/** The boss's face in a ring, top right of a programme's art: who waits at the end, unnamed. */
+/** The boss's face, at the end of a programme's progress bar: who waits there, unnamed. */
 export function BossMedallion({ art }: { art: ArtSource }) {
   const { t } = useTranslation();
   return (
     <YStack
       testID="adventure-boss-medallion"
-      position="absolute"
-      t="3"
-      r="3"
-      items="center"
+      width={48}
+      height={48}
+      rounded="3"
+      overflow="hidden"
+      bg="background"
       accessible
       accessibilityRole="image"
       accessibilityLabel={t("adventures.boss_at_end")}
     >
-      <YStack
-        width={56}
-        height={56}
-        rounded={28}
-        overflow="hidden"
-        borderWidth={2}
-        borderColor="primary"
-        bg="background"
-      >
-        {/* The top of the painting is the monster's head: the ring shows a face, not a body. */}
-        <Image
-          source={art}
-          style={FILL}
-          contentFit="cover"
-          contentPosition="top"
-          accessible={false}
-        />
-      </YStack>
+      {/* The top of the painting is the monster's head: the square shows a face, not a body. */}
+      <Image
+        source={art}
+        style={FILL}
+        contentFit="cover"
+        contentPosition="top"
+        accessible={false}
+      />
     </YStack>
   );
 }

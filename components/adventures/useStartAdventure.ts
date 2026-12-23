@@ -1,0 +1,117 @@
+import { useFocusEffect, useRouter } from "expo-router";
+import type { TFunction } from "i18next";
+import { useCallback, useState } from "react";
+import { useTranslation } from "react-i18next";
+import { useToast } from "@/components/common/Toast";
+import type { useConfirmDialog } from "@/components/common/useConfirmDialog";
+import { type ActiveAdventureRun, startAdventureRun } from "@/db";
+import type { EquipmentCode } from "@/db/schema";
+import { type AdventureOrigin, questOriginQuery } from "@/src/adventureOrigin";
+import { formatList } from "@/src/i18n/list";
+import { reportError } from "@/src/reportError";
+import { useSettingsStore } from "@/stores/settings";
+
+type StartRequest = {
+  adventureId: number;
+  run: ActiveAdventureRun | null;
+  level: "easy" | "medium" | "hard";
+  origin?: AdventureOrigin | null;
+  /** What the steps ask for and the hero said they do not own. */
+  missingKit: EquipmentCode[];
+  /** A chapter whose turn has not come: its button already asks "start anyway?". */
+  waiting?: boolean;
+};
+
+/** The words on the button that opens the next session, on the gallery and on the page. */
+export function startLabel(
+  t: TFunction,
+  s: {
+    bossNext: boolean;
+    running: boolean;
+    finished: boolean;
+    waiting: boolean;
+    start: string;
+    /** "≈ 16 min", empty when unpriced. */
+    length?: string;
+  },
+): string {
+  const verb = () => {
+    if (s.bossNext) return t("adventures.fight_boss");
+    if (s.running) return t("adventures.continue");
+    if (s.finished) return t("adventures.cta_replay");
+    return s.waiting ? t("adventures.kit_confirm") : s.start;
+  };
+  return [verb(), s.length].filter(Boolean).join(" · ");
+}
+
+/**
+ * The one door that starts or continues an adventure: the run is created if there is none, and the
+ * session opens with the run step's id, without which it never advances the campaign.
+ */
+export function useStartAdventure(ask: ReturnType<typeof useConfirmDialog>["ask"]) {
+  const router = useRouter();
+  const { t } = useTranslation();
+  const language = useSettingsStore((s) => s.language);
+  const { showError } = useToast();
+  const [isStarting, setIsStarting] = useState(false);
+
+  // Coming back is what un-sticks the button after a successful start.
+  useFocusEffect(useCallback(() => setIsStarting(false), []));
+
+  const go = async ({ adventureId, run, level, origin }: StartRequest) => {
+    setIsStarting(true);
+    // `run` or a new one, then its step: a promise chain rather than `try`, which the React
+    // Compiler cannot lower around a `??`.
+    await (run ? Promise.resolve(run) : startAdventureRun({ adventureId }))
+      .then((nextRun) => {
+        const step =
+          nextRun.activeStep ??
+          nextRun.steps.find((s) => s.status === "active") ??
+          nextRun.steps[0] ??
+          null;
+
+        if (!step) {
+          setIsStarting(false);
+          return;
+        }
+
+        const at = nextRun.run.difficultyOverride ?? level;
+        router.push(
+          `/quests/${step.questId}?level=${encodeURIComponent(at)}&runStepId=${step.id}&adventureId=${adventureId}${questOriginQuery(origin ?? null)}` as never,
+          { withAnchor: true },
+        );
+      })
+      .catch((e: unknown) => {
+        setIsStarting(false);
+        reportError("adventure.start", e);
+        showError(t("adventures.start_error"));
+      });
+  };
+
+  const start = (request: StartRequest) => {
+    if (isStarting) return;
+    const run = () => {
+      go(request).catch(() => {
+        // Error already handled via showError above
+      });
+    };
+    // A hint, never a gate, and only before the adventure begins.
+    // A waiting chapter already asked "start anyway?" on its button, and says the kit on the page:
+    // one question, not two in a row.
+    if (request.run || request.missingKit.length === 0 || request.waiting) return run();
+    ask({
+      title: t("adventures.kit_title"),
+      body: t("adventures.kit_body", {
+        kit: formatList(
+          request.missingKit.map((code) => t(`equipment.${code}`)),
+          language,
+        ),
+      }),
+      cancelLabel: t("common.cancel"),
+      confirmLabel: t("adventures.kit_confirm"),
+      onConfirm: run,
+    });
+  };
+
+  return { start, isStarting };
+}

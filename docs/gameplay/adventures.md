@@ -39,8 +39,8 @@ Everything is free: no quota, no Bati+ lock, no offer (`db/heroAdventures.ts` is
   cannot be deleted; the quest editor says which adventure.
 - **Home.** The oath comes before a hero adventure under way; a game adventure under way keeps its
   place before the oath, even when a newer run of the hero's own is active.
-- **The gallery.** Every adventure with a run under way shows its own step track and "Session x of y", not
-  only the newest run: a game adventure and one of the hero's own can both be going.
+- **The gallery.** The newest run takes the big card; every other one keeps its own "Session x of y"
+  row: a game adventure and one of the hero's own can both be going.
 - **The zone.** A hero quest used as a step that would work the zone being spared wears a line on the
   detail screen. The game's quests substitute their slots and are never flagged.
 
@@ -175,16 +175,11 @@ padlock, its page leads there, and "Start anyway" starts it. Every quest serves 
 chapter started early is never harder than written. Runs stay on their phone, so a second one opens
 a chapter by the journal or by that button.
 
-**A series is one card in the gallery** (judged 2026-12-21, chain against a sideways carousel). The
-poster is the chapter under way, else the first not played, tagged "Chapter 1 of 2"; the other
-chapters are rows inside the same card, a chapter before above the poster and a later one under it,
-each its own door. Chapter 1 stays on the poster when the journal opens chapter 2 early, so every
-series reads the same way. The carousel lost: its peek was unreadable, and a second scroll axis over
-full-width posters is how a swipe opens one. A programme's poster and page show the monster at the
-end as its painting's face in a ring, top right of the art, unnamed until the fight
-(`components/adventures/BossMedallion.tsx`). Under the art, little text and quiet: the story's name
-in grey, then weeks, minutes and kit behind icons; the kind is the filter's, the muscles are on each
-session. The page puts the goal on the art and the story's name under it, as the poster does.
+**A series in the gallery** (redrawn 2026-12-24): each chapter is one row or the big card, never a
+card holding the others. Under the big card, the chapter that follows is one line ("Next: …"). Rows
+say "Chapter 2 of 2", or "After chapter 1" while waiting, and stay in chapter order. A programme's
+big card and page show the monster at the end as its painting's face at the end of the progress
+bar, unnamed until the fight (`components/adventures/BossMedallion.tsx`).
 
 Two more rules on top of a programme's: no Table Row in a later chapter (Superman W pulls instead,
 decided 2026-12-20), and three rounds everywhere a pull-up is written, since negatives are new to the

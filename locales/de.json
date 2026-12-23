@@ -446,19 +446,14 @@
     "start": "Abenteuer starten",
     "cta_replay": "Abenteuer nochmal spielen",
     "fight_boss": "Boss bekämpfen",
-    "kind_route": "ROUTE",
-    "kind_event": "EREIGNIS",
     "kind_boss": "BOSS",
     "empty_title": "Noch keine Abenteuer",
     "empty_subtitle": "Schau bald wieder vorbei. Das Dorf bereitet Abenteuer vor.",
     "yours_section": "Deine Abenteuer",
     "active_section": "Läuft gerade",
-    "active_hint": "Dein Platz bleibt dir, auch wenn du ein anderes öffnest",
     "see_all": "Alle Abenteuer ansehen",
     "programmes_section": "Programme",
-    "programmes_hint": "12 Einheiten für ein Ziel, mit einem Boss am Ende",
     "short_section": "Kurze Programme",
-    "short_hint": "2 bis 8 Einheiten, zum Testen oder Weitermachen",
     "soon": "Demnächst: {{goals}}",
     "soon_cardio": "Cardio",
     "soon_calisthenics": "Calisthenics",
@@ -585,7 +580,6 @@
     "done_today": "Für heute geschafft. Morgen geht es weiter.",
     "choose_next": "Mein nächstes Ziel wählen",
     "chapter_of": "Kapitel {{number}} von {{total}}",
-    "chapter_number": "Kapitel {{number}}",
     "boss_at_end": "Ein Boss am Ende",
     "chapter_after_number": "Nach Kapitel {{number}}",
     "chapter_then": "Danach Kapitel {{number}}: {{goal}}",
@@ -594,7 +588,21 @@
     "chapter_advice": "Es kommt nach Kapitel {{number}}: {{title}}.",
     "chapter_by_journal": "Offen: Laut deinem Tagebuch hast du das Niveau schon.",
     "chapter_previous": "Kapitel {{number}} ansehen",
-    "chapter_next": "Das nächste Kapitel ist offen: {{title}}. Leg los, oder gönn dir erst eine ruhige Woche."
+    "chapter_next": "Das nächste Kapitel ist offen: {{title}}. Leg los, oder gönn dir erst eine ruhige Woche.",
+    "boss_to_beat": "Boss zu besiegen",
+    "of_total": "von {{total}}",
+    "count_of": "{{done}} von {{total}}",
+    "sessions_done": "Einheiten geschafft",
+    "start_short": "Starten",
+    "next_up": "Danach: {{goal}}",
+    "filter_done": "Fertig",
+    "weeks_section": "Über Wochen",
+    "newcomer_section": "Für den Anfang",
+    "newcomer_short_section": "Kurz, zum Ausprobieren",
+    "unit_sessions_one": "Einheit",
+    "unit_sessions_other": "Einheiten",
+    "steps_done_one": "Einheit {{count}} geschafft",
+    "steps_done_other": "Einheiten 1 bis {{count}} geschafft"
   },
   "boss": {
     "hp": "LP",
@@ -2199,9 +2207,7 @@
         "Ich lege den Hammer auch weg. Wir fangen zusammen wieder an.",
         "Noch ein Satz, und ein guter."
       ],
-      "guide_quests": [
-        "Quests sind deine Einheiten. Such dir eine aus, um den Rest kümmere ich mich."
-      ],
+      "guide_quests": ["Eine Einheit ist für heute. Such dir eine aus."],
       "menu_visit": [
         "Du schaust. Das ist auch eine Art Arbeit, wenn man großzügig ist.",
         "Passt dir eine Quest nicht, nimm eine andere. Ich wechsle ständig den Hammer.",
@@ -2414,9 +2420,7 @@
         "Von meinem Turm aus habe ich den Boss ziehen sehen, bis er außer Sicht war.",
         "Bis zum Morgen gibt es eine Geschichte, in den meisten Einzelheiten falsch."
       ],
-      "guide_adventures": [
-        "Abenteuer reihen Quests aneinander und enden mit einem Boss. Zwischen den Quests kannst du aufhören. Der Boss wartet."
-      ],
+      "guide_adventures": ["Ein Programm dauert mehrere Einheiten. Wenn du aufhörst, wartet es."],
       "menu_visit": [
         "Ich beobachte die Straße, du deine Möglichkeiten. Jeder auf seinem Posten.",
         "Erkunde, bevor du losgehst. Das ist der einzige Rat, den ich zweimal gebe.",

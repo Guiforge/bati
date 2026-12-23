@@ -179,7 +179,7 @@ bare (`bg="primary"`, `p="4"`); a `$` renders nothing, and a lint plugin rejects
   (`$primary`). The completed segments of an adventure's progress bar are gold (`$resourceGold`), like
   Home's: a step walked is progression.
 - **No violet.** `pastelPurple` is deleted. No card is violet: adventure cards, the adventure
-  hero card and the quest detail's info card are `$surface` with the 1px `$borderStrong` frame;
+  hero card (both `$surface`, without a frame, like the quest tiles) and the quest detail's info card, `$surface` with the 1px `$borderStrong` frame;
   shoulder and mixed quests use `$bgLight`; the rest screen's campfire art sits at 0.3 opacity over `$bgDark`.
 - **The Home "Protect your hero" banner is quiet.** Its title stays bone (`$text`) and its body
   and shield ash; braise is only on the chevron. An ash title over an ash body loses the
@@ -216,6 +216,8 @@ opts into `fontFamily="nocturne"` (Inter), since a font is not a theme value.
 
 ### Panels, not shadows
 
+- The two Train galleries and the adventure page draw no frame at all: no border, side bar or
+  coloured outline on their cards.
 - Default border: 1px `$borderStrong`, or `$glassBorder` on glass. The one hero card of a screen
   (Home's recommended session, the Victory card) takes 1.5px.
 - `$borderStrong` is 1.71:1 on `$bgDark`: decorative. A control is recognised by its fill and
@@ -232,9 +234,9 @@ opts into `fontFamily="nocturne"` (Inter), since a font is not a theme value.
   **medallion** (48 dp, `$bgDark` fill, 1.5px `$borderStrong` ring) top-aligned with the bubble,
   and the tail points at the medallion's centre. The Village cameo keeps the full figure and its
   own tail.
-- **Titles on art.** Quest-list and adventure cards carry their title in a Récitatif on the
-  art's bottom-left edge when the card has a cover (a hero's own quest has none and keeps a
-  `$heading` title in the body), and the card body keeps its metadata. The exercise name over its
+- **Titles on art.** A quest tile keeps its title under the painting. The programme card
+  (`ProgrammePoster`) puts its words on the painting's top-left corner, over a fading ink veil, only
+  for covers with a calm corner on a wide screen with a small font; otherwise under it. The exercise name over its
   illustration (`ExerciseHero`, and the exercise detail screen, frame radius `$3`) sits in a
   Récitatif too. The warm-up's exercise name is `$heading` 20.
 - **Victory is a gold plate.** "QUEST COMPLETE!" is the Récitatif's kicker, in gold, and every

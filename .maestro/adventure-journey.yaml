@@ -34,9 +34,9 @@ appId: com.guiforge.bati.dev
 - assertVisible:
     id: "adventures-adventure-card"
 
+# The painting, never the card's button, which would start the session from here.
 - tapOn:
-    id: "adventures-adventure-card"
-    index: 0
+    id: "adventure-poster-open"
 
 # --- Start the next step ----------------------------------------------------
 
@@ -70,8 +70,15 @@ appId: com.guiforge.bati.dev
 
 # The campaign under way sorts first (`adventureOrder`).
 - tapOn:
-    id: "adventures-adventure-card"
-    index: 0
+    id: "adventure-poster-open"
+# The walked sessions are folded: open them to read the first one's status.
+- scrollUntilVisible:
+    element:
+      id: "adventure-done-steps"
+    direction: DOWN
+    timeout: 15000
+- tapOn:
+    id: "adventure-done-steps"
 # Scrolled to: on a 640dp screen the step rows start under the fold.
 - scrollUntilVisible:
     element:

@@ -141,8 +141,8 @@ test("boss adventure CTA reads Start Adventure on step 1, not Fight Boss", async
     </TamaguiProvider>,
   );
 
-  expect(await findByText("Start Adventure")).toBeVisible();
-  expect(queryByText("Fight Boss")).toBeNull();
+  expect(await findByText(/^Start Adventure/)).toBeVisible();
+  expect(queryByText(/^Fight Boss/)).toBeNull();
 });
 
 // With no active run, step 0 resolves to "active" (pressable) and step 1 to "locked" (inert) —
@@ -234,7 +234,7 @@ describe("a chapter of a series", () => {
     await fireEvent.press(getByTestId("adventure-previous-chapter"));
     expect(mockPush).toHaveBeenCalledWith("/adventures/5");
 
-    expect(await findByText("Start anyway")).toBeTruthy();
+    expect(await findByText(/^Start anyway/)).toBeTruthy();
     await fireEvent.press(getByTestId("adventure-start"));
     await waitFor(() => expect(db.startAdventureRun).toHaveBeenCalledWith({ adventureId: 1 }));
   });
@@ -266,7 +266,7 @@ describe("a chapter of a series", () => {
     expect(await findByText("Open: your journal says you are at this level already.")).toBeTruthy();
     expect(queryByTestId("adventure-previous-chapter")).toBeNull();
     expect(queryByTestId("adventure-chapter-strong")).toBeNull();
-    expect(await findByText("Start Adventure")).toBeTruthy();
+    expect(await findByText(/^Start Adventure/)).toBeTruthy();
   });
 
   test("a finished chapter names the next one until it is begun", async () => {
@@ -311,7 +311,7 @@ test("a completed adventure offers a replay and wears its stars", async () => {
   // truthiness check. The CTA above sits outside that Card and never raced.
   await waitFor(() => expect(getByText("★★")).toBeVisible());
 
-  expect(queryByText("Start Adventure")).toBeNull();
+  expect(queryByText(/^Start Adventure/)).toBeNull();
   // The next session is elsewhere: no level on a road already walked.
   expect(queryByText("Medium")).toBeNull();
   db.getFinishedRunCountsByAdventure.mockResolvedValue(new Map());
@@ -388,6 +388,8 @@ test("with the first session offered, the list and the preview show step 2 as th
     </TamaguiProvider>,
   );
 
+  // The walked session is folded away until asked for.
+  await fireEvent.press(await findByTestId("adventure-done-steps"));
   expect(await findByTestId("adventure-step-0-completed")).toBeTruthy();
   expect(await findByTestId("adventure-step-1-active")).toBeTruthy();
   await waitFor(() =>
@@ -452,7 +454,7 @@ describe("leaving the playthrough", () => {
       return Promise.resolve();
     });
     const { findByTestId, findByText, getByTestId, queryByTestId } = await renderScreen();
-    expect(await findByText("Continue")).toBeTruthy();
+    expect(await findByText(/^Continue/)).toBeTruthy();
 
     await fireEvent.press(await findByTestId("adventure-leave"));
     // Asking changes nothing by itself.
@@ -460,7 +462,7 @@ describe("leaving the playthrough", () => {
     await fireEvent.press(getByTestId("confirm-dialog-confirm"));
 
     await waitFor(() => expect(db().leaveAdventureRun).toHaveBeenCalledWith(1));
-    expect(await findByText("Start Adventure")).toBeTruthy();
+    expect(await findByText(/^Start Adventure/)).toBeTruthy();
     await waitFor(() => expect(queryByTestId("adventure-leave")).toBeNull());
   });
 
@@ -733,7 +735,7 @@ describe("back from an adventure opened from Home", () => {
     mockParams = { id: "1", from: "home" };
     const spy = jest.spyOn(BackHandler, "addEventListener");
     const { findByText } = await mount();
-    await findByText("Start Adventure");
+    await findByText(/^Start Adventure/);
 
     const handler = spy.mock.calls.find(([name]) => name === "hardwareBackPress")?.[1];
     spy.mockRestore();
@@ -767,7 +769,7 @@ describe("back from an adventure opened from Home", () => {
     mockPush.mockClear();
     const { findByText } = await mount();
 
-    await fireEvent.press(await findByText("Start Adventure"));
+    await fireEvent.press(await findByText(/^Start Adventure/));
 
     await waitFor(() =>
       expect(mockPush).toHaveBeenCalledWith(
@@ -855,7 +857,7 @@ describe("an adventure that needs kit", () => {
     await fireEvent.press(await screen.findByTestId("adventure-start"));
 
     expect(db().startAdventureRun).not.toHaveBeenCalled();
-    await fireEvent.press(await screen.findByText("Start anyway"));
+    await fireEvent.press(await screen.findByText(/^Start anyway/));
     expect(db().startAdventureRun).toHaveBeenCalledWith({ adventureId: 1 });
   });
 
@@ -890,7 +892,7 @@ describe("an adventure that needs kit", () => {
     await fireEvent.press(screen.getByTestId("adventure-step-0-active"));
 
     expect(db().startAdventureRun).not.toHaveBeenCalled();
-    expect(await screen.findByText("Start anyway")).toBeTruthy();
+    expect(await screen.findByText(/^Start anyway/)).toBeTruthy();
   });
 
   test("under way, the page opens on the next session, with the movement the hero swapped in", async () => {

@@ -446,19 +446,14 @@
     "start": "Start Adventure",
     "cta_replay": "Replay Adventure",
     "fight_boss": "Fight Boss",
-    "kind_route": "ROUTE",
-    "kind_event": "EVENT",
     "kind_boss": "BOSS",
     "empty_title": "No adventures yet",
     "empty_subtitle": "Come back soon. The village is preparing adventures.",
     "yours_section": "Your adventures",
     "active_section": "Under way",
-    "active_hint": "Your place is kept, even if you open another one",
     "see_all": "See all adventures",
     "programmes_section": "Programmes",
-    "programmes_hint": "12 sessions for one goal, and a boss at the end",
     "short_section": "Short programmes",
-    "short_hint": "2 to 8 sessions, to try or to carry on",
     "soon": "Coming soon: {{goals}}",
     "soon_cardio": "cardio",
     "soon_calisthenics": "calisthenics",
@@ -585,7 +580,6 @@
     "done_today": "Done for today. The next one waits for you tomorrow.",
     "choose_next": "Choose my next goal",
     "chapter_of": "Chapter {{number}} of {{total}}",
-    "chapter_number": "Chapter {{number}}",
     "boss_at_end": "A boss at the end",
     "chapter_after_number": "After chapter {{number}}",
     "chapter_then": "Then, chapter {{number}}: {{goal}}",
@@ -594,7 +588,21 @@
     "chapter_advice": "It comes after chapter {{number}}: {{title}}.",
     "chapter_by_journal": "Open: your journal says you are at this level already.",
     "chapter_previous": "See chapter {{number}}",
-    "chapter_next": "The next chapter is open: {{title}}. Go for it, or take an easy week first."
+    "chapter_next": "The next chapter is open: {{title}}. Go for it, or take an easy week first.",
+    "boss_to_beat": "Boss to beat",
+    "of_total": "of {{total}}",
+    "count_of": "{{done}} of {{total}}",
+    "sessions_done": "sessions done",
+    "start_short": "Start",
+    "next_up": "Next: {{goal}}",
+    "filter_done": "Finished",
+    "weeks_section": "Over weeks",
+    "newcomer_section": "To begin",
+    "newcomer_short_section": "Short ones, to try",
+    "unit_sessions_one": "session",
+    "unit_sessions_other": "sessions",
+    "steps_done_one": "Session {{count}} done",
+    "steps_done_other": "Sessions 1 to {{count}} done"
   },
   "boss": {
     "hp": "HP",
@@ -2199,7 +2207,7 @@
         "I'm putting my hammer down too. We start again together.",
         "One more set, and a good one."
       ],
-      "guide_quests": ["Quests are your sessions. Pick one, and I'll see to the rest."],
+      "guide_quests": ["A session is for today. Pick one."],
       "menu_visit": [
         "You're looking. That's a form of work, if we're being generous.",
         "If a quest doesn't suit you, pick another. I switch hammers all the time.",
@@ -2412,9 +2420,7 @@
         "From my tower I watched the boss leave until it was out of sight.",
         "There'll be a story by morning, wrong in most of its details."
       ],
-      "guide_adventures": [
-        "Adventures string quests together and end with a boss. You can stop between quests. The boss will wait."
-      ],
+      "guide_adventures": ["A programme takes several sessions. If you stop, it waits."],
       "menu_visit": [
         "I watch the road, you watch your options. Each to their post.",
         "Scout before you move. It's the only advice I give twice.",

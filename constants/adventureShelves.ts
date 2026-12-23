@@ -42,6 +42,42 @@ export const SERIES = {
   }
 >;
 
+/**
+ * How a cover is drawn on the big card and in its row. Points of view on the shipped painting, no
+ * new file. `onArt`: the painting has a calm, dark top-left corner the words can sit on. `frame`
+ * zooms that card's image; `thumb` is where the square row thumbnail looks.
+ */
+export const COVERS: Readonly<
+  Record<
+    string,
+    {
+      onArt?: true;
+      frame?: { width: `${number}%`; height: `${number}%`; left: `${number}%`; top: `${number}%` };
+      thumb?: { left: `${number}%`; top: `${number}%` };
+    }
+  >
+> = {
+  "The Last Nail": { onArt: true, thumb: { left: "66%", top: "62%" } },
+  // Zoomed, so the hero moves right of the words.
+  "The Highest Branch": {
+    onArt: true,
+    frame: { width: "155%", height: "155%", left: "-6%", top: "-4%" },
+    thumb: { left: "48%", top: "6%" },
+  },
+  "The Evening Lanterns": { thumb: { left: "50%", top: "45%" } },
+  "More Stubborn Than Steel": { thumb: { left: "52%", top: "62%" } },
+  "Above the Branch": { thumb: { left: "30%", top: "40%" } },
+  "The Squire's Path": { thumb: { left: "18%", top: "70%" } },
+  "The Scout's Trial": { thumb: { left: "78%", top: "30%" } },
+  "The Iron Lord's Conquest": { thumb: { left: "65%", top: "40%" } },
+  "The Lumber Route": { thumb: { left: "70%", top: "62%" } },
+};
+
+/** Words on the painting only where they cover no one: a calm corner, a wide screen, a small font. */
+export function posterTextOnArt(enTitle: string, width: number, fontScale: number): boolean {
+  return COVERS[enTitle]?.onArt === true && width >= 360 && fontScale < 1.2;
+}
+
 /** What a hero may train for, in the order the gallery's filter shows. Keys of `adventures.filter_*`. */
 export const GOAL_FILTERS = ["strength", "full_body", "cardio", "mobility"] as const;
 export type GoalFilter = (typeof GOAL_FILTERS)[number];

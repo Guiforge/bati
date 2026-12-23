@@ -462,19 +462,14 @@
     "start": "Empezar la aventura",
     "cta_replay": "Repetir la aventura",
     "fight_boss": "Luchar contra el jefe",
-    "kind_route": "RUTA",
-    "kind_event": "EVENTO",
     "kind_boss": "JEFE",
     "empty_title": "Aún no hay aventuras",
     "empty_subtitle": "Vuelve pronto. La aldea está preparando aventuras.",
     "yours_section": "Tus aventuras",
     "active_section": "En curso",
-    "active_hint": "Tu sitio se guarda, aunque abras otra",
     "see_all": "Ver todas las aventuras",
     "programmes_section": "Programas",
-    "programmes_hint": "12 sesiones para un objetivo, con un jefe al final",
     "short_section": "Programas cortos",
-    "short_hint": "De 2 a 8 sesiones, para probar o seguir",
     "soon": "Próximamente: {{goals}}",
     "soon_cardio": "cardio",
     "soon_calisthenics": "calistenia",
@@ -608,7 +603,6 @@
     "done_today": "Hecho por hoy. La siguiente te espera mañana.",
     "choose_next": "Elegir mi próximo objetivo",
     "chapter_of": "Capítulo {{number}} de {{total}}",
-    "chapter_number": "Capítulo {{number}}",
     "boss_at_end": "Un jefe al final",
     "chapter_after_number": "Después del capítulo {{number}}",
     "chapter_then": "Después, capítulo {{number}}: {{goal}}",
@@ -617,7 +611,23 @@
     "chapter_advice": "Viene después del capítulo {{number}}: {{title}}.",
     "chapter_by_journal": "Abierto: según tu diario, ya tienes el nivel.",
     "chapter_previous": "Ver el capítulo {{number}}",
-    "chapter_next": "El siguiente capítulo está abierto: {{title}}. Puedes empezarlo, o tomarte antes una semana suave."
+    "chapter_next": "El siguiente capítulo está abierto: {{title}}. Puedes empezarlo, o tomarte antes una semana suave.",
+    "boss_to_beat": "Jefe por vencer",
+    "of_total": "de {{total}}",
+    "count_of": "{{done}} de {{total}}",
+    "sessions_done": "sesiones hechas",
+    "start_short": "Empezar",
+    "next_up": "Después: {{goal}}",
+    "filter_done": "Terminados",
+    "weeks_section": "De varias semanas",
+    "newcomer_section": "Para empezar",
+    "newcomer_short_section": "Cortos, para probar",
+    "unit_sessions_one": "sesión",
+    "unit_sessions_other": "sesiones",
+    "unit_sessions_many": "sesiones",
+    "steps_done_one": "Sesión {{count}} hecha",
+    "steps_done_other": "Sesiones 1 a {{count}} hechas",
+    "steps_done_many": "Sesiones 1 a {{count}} hechas"
   },
   "boss": {
     "hp": "PV",
@@ -2297,7 +2307,7 @@
         "Yo también dejo el martillo. Empezamos de nuevo juntos.",
         "Una serie más, y bien hecha."
       ],
-      "guide_quests": ["Las misiones son tus sesiones. Elige una y yo me encargo del resto."],
+      "guide_quests": ["Una sesión es para hoy. Elige una."],
       "menu_visit": [
         "Estás mirando. Eso ya es una forma de trabajo, siendo generosos.",
         "Si una misión no te encaja, elige otra. Yo cambio de martillo sin parar.",
@@ -2510,9 +2520,7 @@
         "Desde mi torre vi al jefe irse hasta que desapareció.",
         "Por la mañana habrá una historia, equivocada en casi todos los detalles."
       ],
-      "guide_adventures": [
-        "Las aventuras encadenan misiones y terminan con un jefe. Puedes parar entre dos: él esperará."
-      ],
+      "guide_adventures": ["Un programa dura varias sesiones. Si paras, te espera."],
       "menu_visit": [
         "Yo vigilo el camino, tú tus opciones. Cada uno en su puesto.",
         "Explora antes de moverte. Es el único consejo que doy dos veces.",

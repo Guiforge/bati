@@ -141,8 +141,6 @@
     "fight_boss": "Combattre le boss",
     "invalid_id": "Aventure invalide",
     "kind_boss": "BOSS",
-    "kind_event": "ÉVÉNEMENT",
-    "kind_route": "ROUTE",
     "level_from_feedback": "D'après tes retours",
     "level_yours": "Réglé pour toi",
     "per_session": "≈ {{duration}} par séance",
@@ -174,12 +172,9 @@
     "weeks_pace_many": "≈ {{count}} semaines à ton rythme",
     "yours_section": "Tes aventures",
     "active_section": "En cours",
-    "active_hint": "Ta place est gardée, même si tu en ouvres une autre",
     "see_all": "Voir toutes les aventures",
     "programmes_section": "Programmes",
-    "programmes_hint": "12 séances pour un but, et un boss à la fin",
     "short_section": "Programmes courts",
-    "short_hint": "De 2 à 8 séances, pour essayer ou continuer",
     "soon": "Bientôt : {{goals}}",
     "soon_cardio": "cardio",
     "soon_calisthenics": "calisthenics",
@@ -313,7 +308,6 @@
     "done_today": "Fait pour aujourd'hui. La suite t'attend demain.",
     "choose_next": "Choisir mon prochain but",
     "chapter_of": "Chapitre {{number}} sur {{total}}",
-    "chapter_number": "Chapitre {{number}}",
     "boss_at_end": "Un boss à la fin",
     "chapter_after_number": "Après le chapitre {{number}}",
     "chapter_then": "Ensuite, chapitre {{number}} : {{goal}}",
@@ -322,7 +316,23 @@
     "chapter_advice": "Il vient après le chapitre {{number}} : {{title}}.",
     "chapter_by_journal": "Ouvert : d'après ton journal, tu as déjà le niveau.",
     "chapter_previous": "Voir le chapitre {{number}}",
-    "chapter_next": "La suite est ouverte : {{title}}. Tu peux y aller, ou souffler une semaine d'abord."
+    "chapter_next": "La suite est ouverte : {{title}}. Tu peux y aller, ou souffler une semaine d'abord.",
+    "boss_to_beat": "Boss à battre",
+    "of_total": "sur {{total}}",
+    "count_of": "{{done}} sur {{total}}",
+    "sessions_done": "séances faites",
+    "start_short": "Commencer",
+    "next_up": "Ensuite : {{goal}}",
+    "filter_done": "Finis",
+    "weeks_section": "Sur des semaines",
+    "newcomer_section": "Pour commencer",
+    "newcomer_short_section": "Courts, pour essayer",
+    "unit_sessions_one": "séance",
+    "unit_sessions_other": "séances",
+    "unit_sessions_many": "séances",
+    "steps_done_one": "Séance {{count}} faite",
+    "steps_done_other": "Séances 1 à {{count}} faites",
+    "steps_done_many": "Séances 1 à {{count}} faites"
   },
   "avatars": {
     "archer": "Archer",
@@ -2297,7 +2307,7 @@
         "Je pose le marteau aussi. On reprend ensemble.",
         "Une série de plus, et bien faite."
       ],
-      "guide_quests": ["Les quêtes, ce sont tes séances. Choisis-en une, je m'occupe du reste."],
+      "guide_quests": ["Une séance, c'est pour aujourd'hui. Choisis-en une."],
       "menu_visit": [
         "Tu regardes. C'est déjà une forme de travail, si on est généreux.",
         "Si une quête ne te va pas, prends-en une autre. Je change bien de marteau, moi.",
@@ -2510,9 +2520,7 @@
         "Du haut de ma tour, j'ai regardé le boss partir jusqu'à ce qu'il disparaisse.",
         "Il y aura une histoire demain matin, fausse pour l'essentiel."
       ],
-      "guide_adventures": [
-        "Les aventures enchaînent des quêtes et finissent sur un boss. Tu peux t'arrêter entre deux : il attendra."
-      ],
+      "guide_adventures": ["Un programme dure plusieurs séances. Si tu t'arrêtes, il attend."],
       "menu_visit": [
         "Je regarde la route, toi tes options. Chacun son poste.",
         "Repère avant d'avancer. C'est le seul conseil que je donne deux fois.",

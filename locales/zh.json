@@ -423,8 +423,6 @@
     "start": "开始冒险",
     "cta_replay": "重玩冒险",
     "fight_boss": "挑战 Boss",
-    "kind_route": "征途",
-    "kind_event": "事件",
     "kind_boss": "BOSS",
     "empty_title": "还没有冒险",
     "empty_subtitle": "稍后再来，村庄正在筹备冒险。",
@@ -437,12 +435,9 @@
     "leave_error": "没能退出这次冒险，请重试。",
     "yours_section": "你的冒险",
     "active_section": "进行中",
-    "active_hint": "打开别的冒险，这里的进度也会保留",
     "see_all": "查看全部冒险",
     "programmes_section": "训练计划",
-    "programmes_hint": "12 次训练，一个目标，最后还有 Boss",
     "short_section": "短期计划",
-    "short_hint": "2 到 8 次训练，适合尝试或继续",
     "soon": "即将推出：{{goals}}",
     "soon_cardio": "有氧",
     "soon_calisthenics": "街头健身",
@@ -562,7 +557,6 @@
     "done_today": "今天已完成。明天继续。",
     "choose_next": "选择下一个目标",
     "chapter_of": "第 {{number}} 章，共 {{total}} 章",
-    "chapter_number": "第 {{number}} 章",
     "boss_at_end": "终点有 Boss",
     "chapter_after_number": "第 {{number}} 章之后",
     "chapter_then": "接下来是第 {{number}} 章：{{goal}}",
@@ -571,7 +565,19 @@
     "chapter_advice": "它排在第 {{number}} 章之后：{{title}}。",
     "chapter_by_journal": "已开启：从你的日志看，你已经有这个水平了。",
     "chapter_previous": "查看第 {{number}} 章",
-    "chapter_next": "下一章已开启：{{title}}。现在就去，或者先轻松一周。"
+    "chapter_next": "下一章已开启：{{title}}。现在就去，或者先轻松一周。",
+    "boss_to_beat": "待击败的首领",
+    "of_total": "共 {{total}} 次",
+    "count_of": "{{done}}/{{total}}",
+    "sessions_done": "次训练已完成",
+    "start_short": "开始",
+    "next_up": "接下来：{{goal}}",
+    "filter_done": "已完成",
+    "weeks_section": "长期计划",
+    "newcomer_section": "从这里开始",
+    "newcomer_short_section": "短计划，先试试",
+    "unit_sessions_other": "次训练",
+    "steps_done_other": "第 1 到 {{count}} 次训练已完成"
   },
   "boss": {
     "hp": "生命值",
@@ -2081,7 +2087,7 @@
         "我也把锤子放下。我们一起重新开始。",
         "再来一组，而且做得漂亮。"
       ],
-      "guide_quests": ["任务就是你的训练，选一个，剩下的我来。"],
+      "guide_quests": ["一次训练就在今天完成。挑一个吧。"],
       "menu_visit": [
         "你在看，客气说也算一种干活。",
         "哪个任务不合适就换一个。我换锤子可勤了。",
@@ -2290,9 +2296,7 @@
         "我在塔上看着 Boss 走，一直看到它不见了。",
         "早上会有一个故事，细节多半是错的。"
       ],
-      "guide_adventures": [
-        "冒险把几个任务串起来，最后是一个 Boss。你可以在任务之间停下，Boss 会等着。"
-      ],
+      "guide_adventures": ["一个计划要练好几次。你停下，它会等你。"],
       "menu_visit": [
         "我看路，你看你的选项，各守各的岗。",
         "动了之前先侦察，这是我唯一说两遍的忠告。",

@@ -43,7 +43,7 @@ import { Skeleton } from "@/components/common/Skeleton";
 import { Text } from "@/components/common/Text";
 import { useOptionalToast } from "@/components/common/Toast";
 import { OathStrip } from "@/components/home/OathStrip";
-import { VillageHud } from "@/components/home/VillageHud";
+import { SettingsButton, VillageHud } from "@/components/home/VillageHud";
 import { Banners } from "@/components/village/Banners";
 import { hauteurMaxPanneau, mesurerFenetre } from "@/components/village/bubbleLayout";
 import { Crest } from "@/components/village/Crest";
@@ -993,6 +993,9 @@ export function VillageScene({
           <AppButton fullWidth={false} onPress={loadScene}>
             {t("common.retry")}
           </AppButton>
+          {/* The strip that holds the way to Settings is not drawn here, and Settings is where the
+              backup is: a hero whose village cannot be read needs it most. */}
+          {home ? <SettingsButton /> : null}
         </YStack>
       );
     }

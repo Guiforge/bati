@@ -208,6 +208,7 @@ describe("VillageMap's open", () => {
 });
 
 test("a new `recentre` brings a wandered camera back to the opening view, a plain render does not", async () => {
+  villageRuntime.camera = undefined; // an earlier mount remembers its pose
   const input = villageInput(3, "night", null, "standard", 1);
   const map = (recentre: number) => (
     <GestureHandlerRootView>

@@ -990,7 +990,7 @@ export const DEVICE_LOCAL_PREFERENCES = [
   "healthRefusedRetried",
   // What this phone's store account owned when last read (src/plus.ts), and whether the in-app
   // review was asked (src/review.ts): both describe this install, not the hero.
-  "plusEntitledCache",
+  "ownedProducts",
   "reviewAsked",
 ] as const;
 

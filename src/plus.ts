@@ -1,31 +1,28 @@
-import { requireOptionalNativeModule } from "expo";
-import { useEffect, useState } from "react";
+import { AppState } from "react-native";
 import { getPreference, setPreference } from "@/db/preferences";
 import { DISTRIBUTION, PLUS_ON_SALE } from "@/src/distribution";
+import { type PurchaseSource, playModule } from "@/src/purchaseSource";
+import { fakeSource } from "@/src/purchaseSource.fake";
 import { reportError } from "@/src/reportError";
 
 /**
- * The entitlement, in one place. Never import the native module's folder: it lives in
- * Guiforge/bati-play and only the play build clones it (docs/play-module.md), so it is reached by
- * name and may be null (jest, F-Droid, GitHub, a play build without the clone). Every call below then answers from the cache.
+ * What the hero may use, in one place. A right is read from this phone, at once and offline. The
+ * store is asked apart from that: at launch, on the return to the app, and after a purchase.
  */
-type PlayPurchase = { productId: string; token: string; acknowledged: boolean };
-type BatiPlayNativeModule = {
-  queryPurchases(): Promise<PlayPurchase[]>;
-  queryProductDetails(ids: string[]): Promise<unknown[]>;
-  launchPurchase(id: string): Promise<boolean>;
-  acknowledge(token: string): Promise<boolean>;
-  requestReview(): Promise<boolean>;
-};
 
-export const playModule = requireOptionalNativeModule<BatiPlayNativeModule>("BatiPlay");
+/** The pretend store of a dev build, once a state is picked in Dev tools. A release never reads it. */
+const fake = (): PurchaseSource | null => (__DEV__ ? fakeSource() : null);
 
-/** The product ids, one home. */
-const PRODUCTS = { subscription: "bati_plus", lifetime: "bati_plus_lifetime" } as const;
-const PRODUCT_IDS: readonly string[] = Object.values(PRODUCTS);
+const store = (): PurchaseSource | null => fake() ?? playModule;
 
-/** What the phone last knew and when, so an offline launch keeps what was bought. Device-local (db/backup.ts). */
-const CACHE_KEY = "plusEntitledCache";
+/** What content asks for. It never names a product: the table below does. */
+type Right = "creation";
+
+/** What each product opens, `*` being everything. A product added later is one line here. */
+const RIGHTS: Readonly<Record<string, readonly (Right | "*")[]>> = { bati_plus: ["*"] };
+
+/** The products this phone's store account owned at the last answer, as JSON. Device-local (db/backup.ts). */
+const OWNED_KEY = "ownedProducts";
 
 /**
  * shortcut: unlimited until launch day, when the real ceilings are set here and the "full forge"
@@ -33,79 +30,85 @@ const CACHE_KEY = "plusEntitledCache";
  */
 const LIMITS = { exercises: Number.POSITIVE_INFINITY, quests: Number.POSITIVE_INFINITY };
 
-type PlusAction = "night" | "forge";
+/** Free on fdroid and github, and on play until it is on sale: the store is never asked. */
+const open = (): boolean => !fake() && (DISTRIBUTION !== "play" || !PLUS_ON_SALE);
 
-/** Free on fdroid and github, and on play until it is on sale: no read of the module or the cache. */
-const open = (): boolean => DISTRIBUTION !== "play" || !PLUS_ON_SALE;
-
-/** How long a cached "yes" outlives the last successful check while the store cannot be reached. */
-const OFFLINE_GRACE_DAYS = 30;
-
-/** The cache holds `<0|1>:<epoch ms of the last successful check>`; anything else reads as unknown. */
-async function cached(): Promise<boolean> {
-  const [flag, at] = ((await getPreference(CACHE_KEY)) ?? "").split(":");
-  const age = Date.now() - Number(at);
-  return flag === "1" && age >= 0 && age <= OFFLINE_GRACE_DAYS * 86_400_000;
+async function ownedProducts(): Promise<string[]> {
+  const ids: unknown = JSON.parse((await getPreference(OWNED_KEY)) ?? "[]");
+  return Array.isArray(ids) ? ids.filter((id) => typeof id === "string") : [];
 }
 
-async function readEntitlement(): Promise<boolean> {
-  if (playModule) {
-    try {
-      const owned = (await playModule.queryPurchases()).filter((p) =>
-        PRODUCT_IDS.includes(p.productId),
-      );
-      const yes = owned.length > 0;
-      await setPreference(CACHE_KEY, `${yes ? "1" : "0"}:${Date.now()}`);
-      // Play refunds what is not acknowledged in three days; a failure here never revokes the answer.
-      for (const p of owned) {
-        if (p.acknowledged) continue;
-        try {
-          await playModule.acknowledge(p.token);
-        } catch (error) {
-          reportError("plus.acknowledge", error);
-        }
-      }
-      return yes;
-    } catch (error) {
-      reportError("plus.query", error);
+async function askStore(): Promise<void> {
+  const from = store();
+  if (!from) return;
+  try {
+    const owned = (await from.queryPurchases()).filter(
+      (p) => !p.pending && Object.hasOwn(RIGHTS, p.productId),
+    );
+    await setPreference(OWNED_KEY, JSON.stringify(owned.map((p) => p.productId)));
+    // Play refunds what is not acknowledged in three days. A failure here never revokes the answer,
+    // and the next read tries again.
+    for (const p of owned) {
+      if (p.acknowledged) continue;
+      await from
+        .acknowledge(p.token)
+        .catch((error: unknown) => reportError("plus.acknowledge", error));
     }
+  } catch (error) {
+    reportError("plus.query", error);
   }
-  return cached();
 }
 
-let inflight: Promise<boolean> | null = null;
+let inflight: Promise<void> | null = null;
 
-/** Single flight: two mounts asking at once share one read, so a token is acknowledged once. */
-function entitled(): Promise<boolean> {
-  inflight ??= readEntitlement().finally(() => {
+/**
+ * Asks the store what is owned and keeps its answer. Only an answer takes a product away: while the
+ * store cannot be reached, for a day or a year, what this phone last knew stands. Never throws, and
+ * single flight, so a token is acknowledged once.
+ */
+export function refreshPurchases(): Promise<void> {
+  if (open()) return Promise.resolve();
+  inflight ??= askStore().finally(() => {
     inflight = null;
   });
   return inflight;
 }
 
-async function can(_action: PlusAction): Promise<boolean> {
-  return open() || (await entitled());
+/** Asks again on each return to the app: a pending payment clears, or a refund lands, outside it. */
+export function keepPurchasesInStep(): { remove(): void } {
+  return AppState.addEventListener("change", (status) => {
+    if (status === "active") {
+      refreshPurchases().catch((e: unknown) => reportError("plus.refresh", e));
+    }
+  });
 }
 
 /**
- * True at once when open, else once the entitlement is read (false until then: the cache is an
- * async read, so there is no first-frame value to start from).
+ * Buys `id`, then answers whether it is owned now: false when the hero backed out or the payment is
+ * pending. Throws the store's error, unless the product turns out to be owned already.
  */
-export function usePlus(): boolean {
-  const [plus, setPlus] = useState(open);
-  useEffect(() => {
-    if (open()) return;
-    let cancelled = false;
-    can("night")
-      .then((v) => {
-        if (!cancelled) setPlus(v);
-      })
-      .catch((e: unknown) => reportError("plus.read", e));
-    return () => {
-      cancelled = true;
-    };
-  }, []);
-  return plus;
+export async function buy(id: "bati_plus"): Promise<boolean> {
+  const from = store();
+  if (open() || !from) return false;
+  let failure: unknown = null;
+  await from.launchPurchase(id).catch((error: unknown) => {
+    failure = error;
+  });
+  // The store's sheet closing is a return to the app: a read may be under way, asked before the
+  // purchase was known.
+  await inflight;
+  await refreshPurchases();
+  if ((await ownedProducts()).includes(id)) return true;
+  if (failure) throw failure;
+  return false;
+}
+
+/** The one question content asks. Always yes on fdroid and github. */
+export async function hasRight(right: Right): Promise<boolean> {
+  if (open()) return true;
+  return (await ownedProducts()).some((id) =>
+    RIGHTS[id]?.some((opened) => opened === "*" || opened === right),
+  );
 }
 
 /**
@@ -123,5 +126,5 @@ export async function canCreate(
       reportError(`plus.limit.${kind}`, error);
       return 0;
     });
-  return current < LIMITS[kind] || (await can("forge"));
+  return current < LIMITS[kind] || (await hasRight("creation"));
 }

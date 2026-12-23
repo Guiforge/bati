@@ -25,6 +25,8 @@ import { clearSeededExpeditions, seedExpedition } from "@/db/devSeedExpedition";
 import { clearSeededHistory, countSeededSessions, seedHistory } from "@/db/devSeedHistory";
 import { preferences } from "@/db/preferences";
 import { baseRankOf, claimBases, claimStage, getVillageBuildings } from "@/db/village";
+import { buy, hasRight, refreshPurchases } from "@/src/plus";
+import { FAKE_STATES, type FakeState, setFakeState } from "@/src/purchaseSource.fake";
 import { useSettingsStore } from "@/stores/settings";
 import { useUserStore } from "@/stores/user";
 
@@ -82,6 +84,51 @@ function LightBoard() {
         </AppButton>
         <AppButton testID="dev-light-nuit" fullWidth={false} onPress={() => set("nuit")}>
           Night
+        </AppButton>
+      </XStack>
+    </Card>
+  );
+}
+
+/** The pretend store: picking a state puts Bati+ on sale here, until "Real" or a restart. */
+function StoreBoard() {
+  const [fake, setFake] = useState<FakeState | null>(null);
+  const [line, setLine] = useState("");
+  const say = async (done = "") =>
+    setLine(`${done} creation: ${(await hasRight("creation")) ? "yes" : "no"}`);
+  const pick = async (next: FakeState | null) => {
+    setFakeState(next);
+    setFake(next);
+    await refreshPurchases();
+    await say();
+  };
+  const purchase = () =>
+    buy("bati_plus").then(
+      (owned) => say(owned ? "bought." : "not owned."),
+      (error: unknown) => say(`${error}.`),
+    );
+  return (
+    <Card p="4" gap="3">
+      <Text fontSize="4" fontWeight="700" color="text">
+        Bati+ store · {fake ?? "real"}
+      </Text>
+      <Text testID="dev-store-line" fontSize="2" color="textSecondary">
+        {line}
+      </Text>
+      <XStack gap="3" flexWrap="wrap">
+        {[null, ...FAKE_STATES].map((s) => (
+          <AppButton
+            key={s ?? "real"}
+            testID={`dev-store-${s ?? "real"}`}
+            fullWidth={false}
+            variant={s === fake ? "primary" : "outline"}
+            onPress={() => pick(s)}
+          >
+            {s ?? "real"}
+          </AppButton>
+        ))}
+        <AppButton testID="dev-store-buy" fullWidth={false} onPress={purchase}>
+          Buy
         </AppButton>
       </XStack>
     </Card>
@@ -405,6 +452,8 @@ export default function DevScreen() {
         <CrestBoard />
 
         <LightBoard />
+
+        <StoreBoard />
 
         <Card p="4" gap="3">
           <Text fontSize="4" fontWeight="700" color="text">

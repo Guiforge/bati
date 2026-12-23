@@ -36,7 +36,7 @@ rather than falling back.
 | Signed with | F-Droid's key | our key | our key (Play App Signing) |
 | Artefact | APK | APK | AAB |
 | Version check offered | no | yes | no |
-| Google code | none | none, and a CI step proves it | none yet |
+| Google code | none | none, and a CI step proves it | Play Billing and In-App Review |
 
 **A tag produces two builds.** [`release.yml`](../.github/workflows/release.yml) runs the gates
 once, then a matrix of two from the same commit with the same versionCode. Two, because Babel
@@ -46,8 +46,8 @@ AAB reaches Play. The `play` build also assembles an APK, which exists for the p
 16 KB guards and is uploaded nowhere.
 
 The `play` build drops the version check because Play updates the app itself and a card leading
-to an APK outside the store is a risk against its policies. Nothing else differs today. The split
-is in place ahead of an optional Play subscription: the billing code is a separate public
+to an APK outside the store is a risk against its policies. It also asks for an in-app review. Nothing else differs today. The split
+is in place ahead of an optional one-time purchase on Play: the billing code is a separate public
 repository, [Guiforge/bati-play](https://github.com/Guiforge/bati-play), which only the `play`
 build clones (into `modules/bati-play`, at a pinned commit). The F-Droid source tree never holds
 it, so the f-droid.org recipe needs no change, and the `foss` build fails if the directory exists

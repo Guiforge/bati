@@ -31,7 +31,6 @@ let mockReduced = false;
 jest.mock("@/hooks/useReducedMotion", () => ({ useReducedMotion: () => mockReduced }));
 // Plain copies of the real modules, whose properties a test assigns (and beforeEach restores): the
 // route reads them live through its import, with no second module registry (and no second React).
-jest.mock("@/src/distribution", () => ({ ...jest.requireActual("@/src/distribution") }));
 jest.mock("@/constants/isoPoc", () => ({ ...jest.requireActual("@/constants/isoPoc") }));
 jest.mock("expo-router", () => ({
   useIsFocused: () => mockFocused,
@@ -54,9 +53,7 @@ const iso = jest.requireMock("@/constants/isoPoc") as {
   ISO_POC: boolean;
   ALENTOURS: typeof ALENTOURS;
 };
-const dist = jest.requireMock("@/src/distribution") as { JOUR_SEUL: boolean };
 const isoReal = { ...iso };
-const distReal = { ...dist };
 const NOON = new Date(2026, 10, 9, 12, 0);
 const MIDNIGHT = new Date(2026, 10, 9, 23, 0);
 const clock = (now = NOON, dayOnly = false) => ({ now, dayOnly });
@@ -93,7 +90,6 @@ describe.each([
     mockFocused = true;
     mockReduced = false;
     Object.assign(iso, isoReal);
-    Object.assign(dist, distReal);
   });
   afterEach(() => {
     jest.useRealTimers();
@@ -390,15 +386,10 @@ describe.each([
       });
     });
 
-    test("the route reads the real clock: 23:00 is night, noon is day, JOUR_SEUL pins day", async () => {
+    test("the route reads the real clock: 23:00 is night, noon is day", async () => {
       jest.useFakeTimers({ now: MIDNIGHT });
       await open({});
       expect(lastInput()?.light).toBe("night");
-      dist.JOUR_SEUL = true;
-      mockMapProps.length = 0;
-      await open({});
-      expect(lastInput()?.light).toBe("day");
-      dist.JOUR_SEUL = false;
       jest.setSystemTime(NOON);
       mockMapProps.length = 0;
       await open({});

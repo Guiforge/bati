@@ -4,7 +4,7 @@ import { useFocusEffect, useLocalSearchParams, useRouter } from "expo-router";
 import type { TFunction } from "i18next";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Platform, Pressable } from "react-native";
+import { Platform, Pressable, useWindowDimensions } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { XStack, YStack } from "tamagui";
 import { useAmbientVisit, useScreenGuide } from "@/components/chorus/screenCues";
@@ -15,12 +15,11 @@ import { Chip } from "@/components/common/Chip";
 import { FilterRail, type RailGroup } from "@/components/common/FilterRail";
 import { GameIcon } from "@/components/common/GameIcon";
 import { Paragraph } from "@/components/common/Paragraph";
-import { Recitatif } from "@/components/common/Recitatif";
 import { Skeleton, SkeletonCard } from "@/components/common/Skeleton";
 import { Text } from "@/components/common/Text";
 import { TrainSwitch } from "@/components/common/TrainSwitch";
 import { ForgeButton } from "@/components/forge/ForgeButton";
-import { BookOpen, Star } from "@/components/icons";
+import { BookOpen, Clock, Dumbbell, Star } from "@/components/icons";
 import { type ArtSource, getExerciseThumb, getQuestAsset } from "@/constants/assetMap";
 import {
   type ExerciseColorTokens,
@@ -29,6 +28,7 @@ import {
 import {
   DURATION_BUCKETS,
   type DurationBucket,
+  galleryColumns,
   galleryOrder,
   matchesFilters,
   NO_FILTERS,
@@ -64,7 +64,6 @@ import {
   type QuestType,
   questType,
 } from "@/db/schema";
-import { formatCount } from "@/db/targets";
 import type { GameIconName } from "@/hooks/useGameIcon";
 import { localizedName, localizedText, localizedTitle } from "@/src/i18n/localized";
 import { reportError } from "@/src/reportError";
@@ -96,14 +95,12 @@ function questGlyph(rounds: number, exerciseCount: number): GameIconName {
   return "wood";
 }
 
-/**
- * Five of them and their gaps fit the card on a 360 dp screen; the count below says the rest. On
- * a narrower one (320 dp, or a larger display size) the row wraps rather than cutting the fifth.
- */
-const MAX_THUMBS = 5;
-const THUMB_SIZE = 48;
+/** Three pictures in a tile; "+N" says the rest. */
+const MAX_THUMBS = 3;
 
 const COVER_IMAGE_STYLE = { width: "100%", height: "100%" } as const;
+const COVER_RATIO = { aspectRatio: 5 / 3 } as const;
+const THUMB_RATIO = { aspectRatio: 1 } as const;
 /**
  * The pin sits on the art, so it needs its own ground to stay legible over a bright cover.
  * A plain object rather than Tamagui props: this is a bare `Pressable`, deliberately, because a
@@ -111,15 +108,15 @@ const COVER_IMAGE_STYLE = { width: "100%", height: "100%" } as const;
  */
 const FAVOURITE_STYLE = {
   position: "absolute",
-  right: 12,
-  bottom: 12,
-  padding: 8,
-  borderRadius: 999,
-  backgroundColor: rawColors.bgOverlay,
+  right: 4,
+  top: 4,
+  width: 44,
+  height: 44,
+  alignItems: "center",
+  justifyContent: "center",
+  borderRadius: 22,
+  backgroundColor: rawColors.bgOverlaySoft,
 } as const;
-
-/** The star's right offset (12) + its box (20 icon + 2 x 8 padding) + a 4 (16) gap. */
-const STAR_CLEARANCE = 12 + 36 + 16;
 
 /** No path means no cover: the muscle tint carries the banner instead. Anything else — a bundled
  *  key, a seeded path, a hero's `data:` photo — `getQuestAsset` already knows. */
@@ -143,26 +140,21 @@ type QuestMeta = {
   // i18next strings while scrolling.
   tokens: ExerciseColorTokens;
   durationSeconds: number;
-  xp: number;
   cover: ArtSource | null;
   title: string;
   description: string;
   /** "Strength · Arms · Back" — what the quest trains, in words. Colored dots said nothing. */
   focusLabel: string;
-  /** "≈ 12 min" — worn as a chip over the cover banner. */
+  /** "≈ 12 min", beside a clock. */
   durationLabel: string;
-  /** Which level the quest is written for: the word onboarding asked the hero for. */
-  levelLabel: string;
   /** The movements this hero will run, drawn in place of the story. Empty when there is only one. */
   movements: { id: number; thumb: ReturnType<typeof getExerciseThumb> }[];
   /** Their names, for a screen reader: the pictures say nothing to it. */
   movementsLabel: string;
-  /** "+2" after the fifth thumbnail: the count on the meta line may be cut off by the kit. */
+  /** "+2" after the last thumbnail. */
   moreLabel: string | null;
-  /** "Pull-up bar · 4 exercises": the gear first, so a narrow card cuts the count, not the bar. */
-  metaLabel: string;
-  /** "+45 XP" — the reward, in gold. */
-  xpLabel: string;
+  /** "Pull-up bar", null when the body is enough. */
+  kitLabel: string | null;
   /** "Yours" on a hero-written quest, null on seed content. Resolved here because `QuestRow`
    *  deliberately has no `useTranslation` of its own. */
   heroLabel: string | null;
@@ -204,9 +196,9 @@ function buildQuestMeta(
   const writtenFor = questTrainingLevel(
     q.exercises.map((qex) => exercisesById[qex.exerciseId]?.difficulty ?? "medium"),
   );
-  // The same two numbers the detail screen will show, off the same saved config, the same
-  // served rung and the same records: `previewQuests` priced every card in one read.
-  const { seconds: durationSeconds, xp } = preview;
+  // The same length the detail screen will show, off the same saved config, the same served rung
+  // and the same records: `previewQuests` priced every card in one read.
+  const { seconds: durationSeconds } = preview;
   const estimate = formatDurationEstimate(durationSeconds, language);
   // Ranked, not every muscle any exercise brushes: a five-exercise quest touches five groups,
   // and the two it touches once say nothing — "back" matched 28 of 34 seed quests that way,
@@ -226,7 +218,6 @@ function buildQuestMeta(
     outside,
     tokens: getQuestColorTokensFromTemplateWithExercises({ quest: q, exercisesById }),
     durationSeconds,
-    xp,
     cover: resolveCoverImage(q.imagePath),
     title: localizedTitle(q, language),
     description: localizedText(q, "description", language),
@@ -247,29 +238,22 @@ function buildQuestMeta(
             .filter(Boolean)
             .join(" · "),
     durationLabel: t("quests.estimate", { duration: estimate }),
-    levelLabel: t(`quests.written_for_${writtenFor}`),
-    // Empty on a one-movement quest, the same silence the detail screen keeps: "1 exercice"
-    // under a card whose focus line has just named that one movement is a count doing no work.
-    // The `flex={1}` on its Text keeps the reward on the right when the string is empty.
-    metaLabel: [
-      ...equipment
+    kitLabel:
+      equipment
         .filter((code) => code !== "none")
-        .map((code) => EQUIPMENT_LABELS[code]?.[language] ?? code),
-      ...(q.exercises.length > 1 ? [t("quests.exercises", { count: q.exercises.length })] : []),
-    ].join(" · "),
+        .map((code) => EQUIPMENT_LABELS[code]?.[language] ?? code)
+        .join(" · ") || null,
     movements:
       served.length > 1
         ? served
             .slice(0, MAX_THUMBS)
             .map((ex) => ({ id: ex.id, thumb: getExerciseThumb(ex.imagePath) }))
         : [],
-    // The metaLabel's count can be cut off by the kit before it: the row says what it hides.
     moreLabel:
       served.length > MAX_THUMBS
         ? t("quests.more_movements", { n: served.length - MAX_THUMBS })
         : null,
     movementsLabel: served.map((ex) => localizedName(ex, language)).join(", "),
-    xpLabel: t("quests.reward_xp", { count: formatCount(language, xp) }),
     heroLabel: isUserQuest(q) ? t("common.hero_badge") : null,
     // The archetype line above reads "Metabolic" on all three outings, which is true of their
     // shape and says nothing about where they happen. This is the word that does.
@@ -281,9 +265,40 @@ function buildQuestMeta(
   };
 }
 
+/** Three squares that share the tile's width, then what they leave out. */
+function Movements({ meta }: { meta: QuestMeta }) {
+  return (
+    <XStack
+      gap="1"
+      items="center"
+      testID="quest-card-movements"
+      accessible
+      accessibilityLabel={meta.movementsLabel}
+    >
+      {meta.movements.map((m) => (
+        <YStack key={m.id} flex={1} style={THUMB_RATIO} rounded="3" overflow="hidden" bg="bgLight">
+          <Image
+            source={m.thumb}
+            recyclingKey={String(m.id)}
+            style={COVER_IMAGE_STYLE}
+            contentFit="cover"
+            transition={0}
+            accessible={false}
+          />
+        </YStack>
+      ))}
+      {meta.moreLabel ? (
+        <Text fontSize={13} fontWeight="700" color="textSecondary">
+          {meta.moreLabel}
+        </Text>
+      ) : null}
+    </XStack>
+  );
+}
+
 // No manual memo/useCallback: the React Compiler (app.json experiments.reactCompiler)
 // memoizes components and closures automatically.
-function QuestRow({
+function QuestTile({
   meta,
   onPressQuest,
   onToggleFavourite,
@@ -293,155 +308,96 @@ function QuestRow({
   onToggleFavourite: (id: number) => void;
 }) {
   const q = meta.quest;
-  const handlePress = () => onPressQuest(q.id);
 
   return (
-    <YStack px="5">
-      <Card testID="quests-quest-card" bg="surface" p="0" overflow="hidden" onPress={handlePress}>
-        {/* Cover banner — same card family as the adventures gallery. */}
-        <YStack height={140}>
-          {meta.cover ? (
-            <Image
-              source={meta.cover}
-              recyclingKey={String(q.id)}
-              style={COVER_IMAGE_STYLE}
-              contentFit="cover"
-              accessible={false}
+    <Card
+      testID="quests-quest-card"
+      bg="surface"
+      borderWidth={0}
+      p={0}
+      overflow="hidden"
+      onPress={() => onPressQuest(q.id)}
+    >
+      <YStack style={COVER_RATIO}>
+        {meta.cover ? (
+          <Image
+            source={meta.cover}
+            recyclingKey={String(q.id)}
+            style={COVER_IMAGE_STYLE}
+            contentFit="cover"
+            accessible={false}
+          />
+        ) : (
+          // User-authored quests have no cover art: the muscle tint carries the banner.
+          <YStack flex={1} bg={meta.tokens.bg} items="center" justify="center">
+            <GameIcon
+              name={questGlyph(q.rounds, q.exercises.length)}
+              size={36}
+              color="textSecondary"
             />
-          ) : (
-            // User-authored quests have no cover art: the muscle tint carries the banner.
-            <YStack flex={1} bg={meta.tokens.bg} items="center" justify="center">
-              <GameIcon
-                name={questGlyph(q.rounds, q.exercises.length)}
-                size={44}
-                color="textSecondary"
-              />
-            </YStack>
-          )}
-          <XStack position="absolute" t="3" l="3" gap="2">
-            <Chip label={meta.durationLabel} />
-            <Chip label={meta.levelLabel} />
-          </XStack>
-          {/* Opposite the duration, so a hero's own quest — and a quest that starts by leaving
-            the house — is legible from the gallery rather than only once opened. Same words the
-            movement rows and the filter rail wear. */}
-          {meta.outsideLabel || meta.heroLabel ? (
-            <XStack position="absolute" t="3" r="3" gap="2">
-              {meta.outsideLabel ? <Chip label={meta.outsideLabel} /> : null}
-              {meta.heroLabel ? <Chip label={meta.heroLabel} /> : null}
-            </XStack>
-          ) : null}
+          </YStack>
+        )}
+        {/* A hero's own quest, and one that starts by leaving the house, say so here. */}
+        {meta.outsideLabel || meta.heroLabel ? (
+          <YStack position="absolute" b="2" l="2" gap="1" items="flex-start">
+            {meta.outsideLabel ? <Chip label={meta.outsideLabel} /> : null}
+            {meta.heroLabel ? <Chip label={meta.heroLabel} /> : null}
+          </YStack>
+        ) : null}
 
-          {/* Bottom-right of the banner, clear of both chip stacks. Its own Pressable inside the
-              card's: tapping the star must never open the quest, which is the whole point of
-              being able to pin one without leaving the gallery. */}
-          <Pressable
-            onPress={() => onToggleFavourite(q.id)}
-            hitSlop={12}
-            accessibilityRole="button"
-            accessibilityLabel={meta.favouriteLabel}
-            accessibilityState={{ selected: meta.favourite }}
-            style={FAVOURITE_STYLE}
-          >
-            <Star
-              size={20}
-              color={`${meta.favourite ? "resourceGold" : "text"}`}
-              fill={meta.favourite ? rawColors.resourceGold : "transparent"}
-              strokeWidth={2.5}
-            />
-          </Pressable>
+        {/* Its own Pressable inside the card's: tapping the star must never open the quest. */}
+        <Pressable
+          onPress={() => onToggleFavourite(q.id)}
+          accessibilityRole="button"
+          accessibilityLabel={meta.favouriteLabel}
+          accessibilityState={{ selected: meta.favourite }}
+          style={FAVOURITE_STYLE}
+        >
+          {/* Bone, not gold: a pin is chosen, not earned. */}
+          <Star
+            size={20}
+            color="text"
+            fill={meta.favourite ? rawColors.text : "transparent"}
+            strokeWidth={2.5}
+          />
+        </Pressable>
+      </YStack>
 
-          {/* The title on the art, like Home and the session. Right inset clears the star. */}
-          {meta.cover ? (
-            <YStack position="absolute" b="3" l="3" r={STAR_CLEARANCE}>
-              <Recitatif numberOfLines={2} testID="quest-card-title">
-                {meta.title}
-              </Recitatif>
-            </YStack>
-          ) : null}
-        </YStack>
-
-        <YStack gap="2" p="4">
-          {/* Without a cover there is no art to carry it: the title stays in the body. */}
-          {meta.cover ? null : (
-            <Text
-              fontFamily="heading"
-              fontWeight="700"
-              fontSize={18}
-              color="text"
-              numberOfLines={1}
-            >
-              {meta.title}
-            </Text>
-          )}
-
-          {meta.focusLabel ? (
-            <Text fontSize={12} fontWeight="700" color="textSecondary" numberOfLines={1}>
-              {meta.focusLabel}
-            </Text>
-          ) : null}
-
-          {meta.movements.length > 0 ? (
-            <XStack
-              gap="2"
-              flexWrap="wrap"
-              testID="quest-card-movements"
-              accessible
-              accessibilityLabel={meta.movementsLabel}
-            >
-              {meta.movements.map((m) => (
-                <YStack
-                  key={m.id}
-                  width={THUMB_SIZE}
-                  height={THUMB_SIZE}
-                  rounded="4"
-                  overflow="hidden"
-                  bg="bgLight"
-                >
-                  <Image
-                    source={m.thumb}
-                    recyclingKey={String(m.id)}
-                    style={COVER_IMAGE_STYLE}
-                    contentFit="cover"
-                    transition={0}
-                    accessible={false}
-                  />
-                </YStack>
-              ))}
-              {meta.moreLabel ? (
-                <YStack
-                  width={THUMB_SIZE}
-                  height={THUMB_SIZE}
-                  rounded="4"
-                  bg="bgLight"
-                  items="center"
-                  justify="center"
-                >
-                  <Text fontSize={14} fontWeight="700" color="textSecondary">
-                    {meta.moreLabel}
-                  </Text>
-                </YStack>
-              ) : null}
-            </XStack>
-          ) : (
-            // One movement, already named on the line above: the story says more than its picture.
-            <Paragraph color="textSecondary" size="3" numberOfLines={2}>
-              {meta.description}
-            </Paragraph>
-          )}
-
-          <XStack items="center" justify="space-between" gap="2">
-            <Text flex={1} fontSize={12} fontWeight="700" color="textSecondary" numberOfLines={1}>
-              {meta.metaLabel}
-            </Text>
-            {/* The reward reads in gold — the design system's resource color for loot. */}
-            <Text fontSize={14} fontWeight="700" color="resourceGold">
-              {meta.xpLabel}
+      <YStack gap="1" p="2">
+        <Text fontFamily="heading" fontWeight="700" fontSize={16} color="text" numberOfLines={3}>
+          {meta.title}
+        </Text>
+        <XStack items="center" gap="1">
+          <Clock size={13} color="text" />
+          <Text fontSize={13} color="text">
+            {meta.durationLabel}
+          </Text>
+        </XStack>
+        {meta.focusLabel ? (
+          <Text fontSize={12} color="textSecondary">
+            {meta.focusLabel}
+          </Text>
+        ) : null}
+        {meta.kitLabel ? (
+          <XStack items="center" gap="1">
+            <Dumbbell size={13} color="text" />
+            <Text fontSize={12} color="text" shrink={1}>
+              {meta.kitLabel}
             </Text>
           </XStack>
-        </YStack>
-      </Card>
-    </YStack>
+        ) : null}
+        {meta.movements.length > 0 ? (
+          <YStack pt="1">
+            <Movements meta={meta} />
+          </YStack>
+        ) : (
+          // One movement, already named on the line above: the story says more than its picture.
+          <Paragraph color="textSecondary" size="2" numberOfLines={3}>
+            {meta.description}
+          </Paragraph>
+        )}
+      </YStack>
+    </Card>
   );
 }
 
@@ -449,7 +405,6 @@ const PAGE_SIZE = 10;
 
 // Hoisted so the list doesn't get a fresh function identity on every parent render.
 const questKey = (m: QuestMeta) => String(m.quest.id);
-const ListGap = () => <YStack height={12} />;
 
 const DURATION_FALLBACKS: Record<DurationBucket, string> = {
   short: "≤ 15 min",
@@ -561,6 +516,8 @@ export default function QuestsGallery() {
   const insets = useSafeAreaInsets();
   const { t } = useTranslation();
   const language = useSettingsStore((s) => s.language);
+  const { width, fontScale } = useWindowDimensions();
+  const columns = galleryColumns(width, fontScale);
 
   const [state, setState] = useState<LoadState>({
     status: "loading",
@@ -832,8 +789,11 @@ export default function QuestsGallery() {
       .catch((e: unknown) => reportError("quests.toggleFavourite", e));
   }, []);
 
+  // Half the gap on each side of a tile, so one and two columns are spaced by the same code.
   const renderItem = ({ item }: { item: QuestMeta }) => (
-    <QuestRow meta={item} onPressQuest={onPressQuest} onToggleFavourite={onToggleFavourite} />
+    <YStack px={4} pb="3">
+      <QuestTile meta={item} onPressQuest={onPressQuest} onToggleFavourite={onToggleFavourite} />
+    </YStack>
   );
 
   return (
@@ -888,17 +848,19 @@ export default function QuestsGallery() {
       {/* Scrollable Quest List */}
       {filtered.length > 0 && (
         <LegendList
-          key={arrivals}
+          key={`${arrivals}-${columns}`}
+          numColumns={columns}
           data={visible}
           renderItem={renderItem}
           keyExtractor={questKey}
-          ItemSeparatorComponent={ListGap}
           onEndReached={onEndReached}
           onEndReachedThreshold={0.5}
           recycleItems
-          estimatedItemSize={240}
+          estimatedItemSize={290}
           contentContainerStyle={{
             paddingTop: 8,
+            // The list's 24 dp margin, less the tiles' own side padding.
+            paddingHorizontal: 20,
             paddingBottom:
               Math.max(insets.bottom, Platform.OS === "android" ? ANDROID_MIN_BOTTOM_INSET : 0) +
               30,

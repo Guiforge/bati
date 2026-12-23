@@ -355,7 +355,7 @@ export async function getLastWorkoutByQuest(): Promise<Map<number | null, number
 }
 
 /** Quests written for an advanced hero, read on every slot and not only the weak-area ones. */
-async function getAdvancedQuestIds(): Promise<Set<number>> {
+export async function getAdvancedQuestIds(): Promise<Set<number>> {
   const rows = await db
     .select({ questId: questExercises.questId, difficulty: exercises.difficulty })
     .from(questExercises)

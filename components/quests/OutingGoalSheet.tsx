@@ -104,6 +104,45 @@ function longestOf(habit: OutingHabit, durationTab: boolean, shown: boolean): nu
   return durationTab ? habit.longestSeconds : habit.longestM;
 }
 
+/** What the field says, null while it says nothing usable. */
+function goalTyped(text: string, tab: OutingGoal["type"], unit: DistanceUnit): OutingGoal | null {
+  // A comma is what a French keyboard puts under the thumb, and "21,1" parses to NaN.
+  const typed = Number(text.replace(",", "."));
+  if (!Number.isFinite(typed) || typed <= 0) return null;
+  return tab === "time"
+    ? { type: "time", seconds: Math.round(typed * 60) }
+    : { type: "distance", metres: Math.round(typed * METRES_PER_TYPED_UNIT[unit]) };
+}
+
+/** What a goal does, before it is set: heroes thought the outing would stop there. */
+function WhatHappens({ gps }: { gps: boolean }) {
+  const { t } = useTranslation();
+  const buzzes = useSettingsStore((s) => s.hapticsEnabled) && gps;
+  return (
+    <Text testID="goal-what-happens" fontSize={14} color="textSecondary">
+      {t(buzzes ? "quests.goal_what_buzz" : "quests.goal_what_bar")}
+    </Text>
+  );
+}
+
+/** The way out of the sheet. "Done" read as the end of the outing, on a sheet that only sets where it heads. */
+function SetGoal({
+  goal,
+  labelOf,
+  onPress,
+}: {
+  goal: OutingGoal | null;
+  labelOf: (goal: OutingGoal) => string;
+  onPress: () => void;
+}) {
+  const { t } = useTranslation();
+  return (
+    <AppButton variant="outline" onPress={onPress}>
+      {goal ? t("quests.goal_set", { value: labelOf(goal) }) : t("common.close")}
+    </AppButton>
+  );
+}
+
 /**
  * The outing's whole decision, on the model of `ExercisePickerSheet` — including its `disableDrag`,
  * which is not a preference: with the drag on, the pane drifts off its snap point and a close
@@ -171,16 +210,8 @@ export function OutingGoalSheet({
     close();
   };
 
-  // A comma is what a French keyboard puts under the thumb, and "21,1" parses to NaN.
-  const applyCustom = () => {
-    const typed = Number(custom.replace(",", "."));
-    if (!Number.isFinite(typed) || typed <= 0) return close();
-    return pick(
-      tab === "time"
-        ? { type: "time", seconds: Math.round(typed * 60) }
-        : { type: "distance", metres: Math.round(typed * METRES_PER_TYPED_UNIT[unit]) },
-    );
-  };
+  const typedGoal = goalTyped(custom, tab, unit);
+  const applyCustom = () => (typedGoal ? pick(typedGoal) : close());
 
   const durationTab = tab === "time";
   const unitWord = durationTab ? "min" : unit === "imperial" ? "mi" : "km";
@@ -278,6 +309,8 @@ export function OutingGoalSheet({
               </Pressable>
             </XStack>
 
+            <WhatHappens gps={gps} />
+
             <SparedLegsNote locomotion={locomotion} />
 
             <GpsSetting
@@ -354,9 +387,7 @@ export function OutingGoalSheet({
               </XStack>
             </YStack>
 
-            <AppButton variant="outline" onPress={applyCustom}>
-              {t("common.done")}
-            </AppButton>
+            <SetGoal goal={typedGoal} labelOf={labelOf} onPress={applyCustom} />
 
             {/* Quiet, under the goals: what the hero sees while out is a setting of the outing too. */}
             <Pressable

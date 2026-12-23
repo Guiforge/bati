@@ -68,8 +68,10 @@ started there would take the victory's place. Before the first session the strip
 - **The first card is the recommendation**, and the only filled button of the page. Which one is
   decided by [the waterfall](../gameplay/coach-planning.md): the adventure under way, the oath, a
   lagging muscle, or the first quest on day one.
-- **The next ones are other sessions** (`homeShelf`): the last one done, a favourite, then quests
-  the hero can do, never the recommended one twice.
+- **The next ones are other sessions** (`homeShelf`): up to two for the hero's oath when it is on a
+  movement (any rung of its ladder), the last one done, a favourite, then one per type of training the
+  hero can do, never the recommended one twice. A big step up waits behind the rest, and equals take
+  turns by the day, so a session left aside does not stand there for ever.
 - **A card names the building it raises most** (`mainBuilding`), by the muscle tags the levels are
   counted on: the rule of the game, said where it applies. A recommendation gives its reason instead.
 - **A tap on a card opens its page; the round button starts it.** A quest that reads the position
@@ -82,7 +84,7 @@ started there would take the victory's place. Before the first session the strip
 
 One tap starts a way out at `medium`, with the goal written on its tile. The tile's right-hand
 cell, or a long press, opens `OutingGoalSheet`, which saves through `withOutingGoal`, the writer the quest screen
-uses too.
+uses too. The sheet says what a goal does before it is set: the phone buzzes and the outing goes on.
 
 ## Coming back to Home
 

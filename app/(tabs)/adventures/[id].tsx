@@ -11,7 +11,7 @@ import { BossPanel } from "@/components/adventures/BossPanel";
 import { bossArt } from "@/components/adventures/bossOf";
 import { DoneToday } from "@/components/adventures/DoneToday";
 import { focusLabel } from "@/components/adventures/focusLabel";
-import { posterHeadline, posterWords } from "@/components/adventures/galleryRules";
+import { posterHeadline, posterWords, seriesTotal } from "@/components/adventures/galleryRules";
 import { ProgrammePoster } from "@/components/adventures/ProgrammePoster";
 import { RunGains } from "@/components/adventures/RunGains";
 import { starsFor } from "@/components/adventures/replayStars";
@@ -621,17 +621,10 @@ export default function AdventureDetailsScreen() {
   const title = details
     ? localizedTitle(details.adventure, langKey) || t("adventures.details_title")
     : "";
+  const chaptersTotal = seriesTotal(state.chapters, adventureId);
   const chapter = state.chapters.find((c) => c.adventure.id === adventureId);
   const nextChapter = state.chapters.find((c) => c.after.id === adventureId && !c.begun);
   const following = state.chapters.find((c) => c.after.id === adventureId);
-  // "Chapitre 1 sur 2": the series' length, counted from this chapter to the last.
-  let seriesTotal = chapter?.number ?? 1;
-  for (let c = following; c; ) {
-    seriesTotal = c.number;
-    const id = c.adventure.id;
-    c = state.chapters.find((n) => n.after.id === id);
-  }
-
   const goal = details ? goalOf(details.adventure) : null;
   // A chapter is named by its goal, as on the gallery's poster, not by its story.
   const goalTitle = (
@@ -810,7 +803,7 @@ export default function AdventureDetailsScreen() {
   const lines = posterHeadline(t, words);
   const chapterLabel =
     (chapter || following) && !finished
-      ? t("adventures.chapter_of", { number: chapter?.number ?? 1, total: seriesTotal })
+      ? t("adventures.chapter_of", { number: chapter?.number ?? 1, total: chaptersTotal })
       : null;
 
   function statusOf(index: number) {
@@ -956,8 +949,7 @@ export default function AdventureDetailsScreen() {
                 title={titleOnArt ? bannerText : null}
                 headline={lines?.headline ?? null}
                 subline={lines?.subline ?? null}
-                stars={titleOnArt ? starsFor(finishedCount) : null}
-                finishedCount={finishedCount}
+                finishedCount={titleOnArt ? finishedCount : 0}
                 chapterLabel={chapterLabel}
                 boss={bossFight || finished ? null : bossAhead}
                 progress={

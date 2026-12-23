@@ -58,11 +58,12 @@ export function useStartAdventure(ask: ReturnType<typeof useConfirmDialog>["ask"
   // Coming back is what un-sticks the button after a successful start.
   useFocusEffect(useCallback(() => setIsStarting(false), []));
 
-  const go = async ({ adventureId, run, level, origin }: StartRequest) => {
+  const go = async ({ adventureId, level, origin }: StartRequest) => {
     setIsStarting(true);
-    // `run` or a new one, then its step: a promise chain rather than `try`, which the React
-    // Compiler cannot lower around a `??`.
-    await (run ? Promise.resolve(run) : startAdventureRun({ adventureId }))
+    // Read again at the tap: it returns the run under way or creates one. The one the screen holds
+    // may be from before the last session, and would open a step already walked.
+    // A promise chain rather than `try`, which the React Compiler cannot lower around a `??`.
+    await startAdventureRun({ adventureId })
       .then((nextRun) => {
         const step =
           nextRun.activeStep ??

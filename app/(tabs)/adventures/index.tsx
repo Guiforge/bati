@@ -16,6 +16,7 @@ import {
   posterHeadline,
   posterWords,
   type SectionId,
+  seriesTotal,
 } from "@/components/adventures/galleryRules";
 import { loadNextSession, type NextSession } from "@/components/adventures/nextSession";
 import { ProgrammePoster } from "@/components/adventures/ProgrammePoster";
@@ -568,7 +569,7 @@ export default function AdventuresGallery() {
   );
 
   const adventures = state.adventures;
-  const { featured, following, newcomer, soon, sections } = gallerySections({
+  const { featured, following, hasDone, newcomer, soon, sections } = gallerySections({
     adventures,
     runningIds,
     newestRun: runProgress[0]?.adventureId ?? null,
@@ -595,17 +596,8 @@ export default function AdventuresGallery() {
     };
   }, [featuredId, exercisesById, level, owned]);
 
-  const seriesTotal = (a: Adventure) => {
-    let last = chapterOf(a)?.number ?? 1;
-    for (let c = chapters.find((n) => n.after.id === a.id); c; ) {
-      last = c.number;
-      const id = c.adventure.id;
-      c = chapters.find((n) => n.after.id === id);
-    }
-    return last;
-  };
   const chapterLabel = (a: Adventure) => {
-    const total = seriesTotal(a);
+    const total = seriesTotal(chapters, a.id);
     return total > 1
       ? t("adventures.chapter_of", { number: chapterOf(a)?.number ?? 1, total })
       : null;
@@ -732,7 +724,7 @@ export default function AdventuresGallery() {
           ListHeaderComponent={
             <>
               <VillagerLine owner="adventures" />
-              <GoalFilters picked={picked} hasDone={finishedCounts.size > 0} onPick={setPicked} />
+              <GoalFilters picked={picked} hasDone={hasDone} onPick={setPicked} />
             </>
           }
           renderItem={renderItem}

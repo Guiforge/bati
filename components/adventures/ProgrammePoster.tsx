@@ -5,6 +5,7 @@ import { useTranslation } from "react-i18next";
 import { StyleSheet, useWindowDimensions } from "react-native";
 import { XStack, YStack } from "tamagui";
 import { BossMedallion } from "@/components/adventures/BossMedallion";
+import { starsFor } from "@/components/adventures/replayStars";
 import { Text } from "@/components/common/Text";
 import { COVERS, posterTextOnArt } from "@/constants/adventureShelves";
 import type { ArtSource } from "@/constants/assetMap";
@@ -102,18 +103,17 @@ function Art({
   enTitle,
   cover,
   words,
-  stars,
   finishedCount,
 }: {
   enTitle: string;
   cover: ArtSource;
   /** Null when they sit under the painting. */
   words: ReactNode;
-  stars: string | null;
   finishedCount: number;
 }) {
   const { t } = useTranslation();
   const frame = COVERS[enTitle]?.frame;
+  const stars = starsFor(finishedCount);
   return (
     <YStack style={ART_RATIO} overflow="hidden" bg="background">
       <Image
@@ -208,7 +208,6 @@ export function ProgrammePoster({
   title,
   headline,
   subline,
-  stars,
   finishedCount = 0,
   chapterLabel,
   boss,
@@ -221,7 +220,6 @@ export function ProgrammePoster({
   title: string | null;
   headline: string | null;
   subline: string | null;
-  stars?: string | null;
   finishedCount?: number;
   chapterLabel: string | null;
   boss: ArtSource | null;
@@ -246,7 +244,6 @@ export function ProgrammePoster({
           enTitle={enTitle}
           cover={cover}
           words={onArt ? words : null}
-          stars={stars ?? null}
           finishedCount={finishedCount}
         />
       ) : null}

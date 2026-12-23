@@ -210,7 +210,11 @@ test("a new hero is offered a programme to begin, then the short ones", async ()
 
 test("the run under way takes the big card, its button opens the run step", async () => {
   mockProgress.mockResolvedValue([{ adventureId: 1, completedCount: 1, currentIndex: 1 }]);
-  mockStartRun.mockResolvedValue(null);
+  // What the tap reads has walked one step further than what the card was drawn with.
+  mockStartRun.mockImplementation(async () => {
+    const run = await mockRun(1);
+    return { ...run, activeStep: null, steps: [{ id: 42, questId: 102, status: "active" }] };
+  });
   await open();
 
   expect(shown().slice(0, 2)).toEqual([`#${squire}`, "programmes-header"]);
@@ -218,9 +222,9 @@ test("the run under way takes the big card, its button opens the run step", asyn
   expect(screen.getByLabelText("Session 2 of 3")).toBeTruthy();
 
   await userEvent.press(screen.getByText("Continue · ≈ 16 min"));
-  // The run exists: nothing new is created, and the step's id travels, or nothing would advance.
-  expect(mockStartRun).not.toHaveBeenCalled();
-  expect(mockPush).toHaveBeenCalledWith("/quests/101?level=medium&runStepId=41&adventureId=1", {
+  // The run is read again at the tap, and the step's id travels, or nothing would advance.
+  expect(mockStartRun).toHaveBeenCalledWith({ adventureId: 1 });
+  expect(mockPush).toHaveBeenCalledWith("/quests/102?level=medium&runStepId=42&adventureId=1", {
     withAnchor: true,
   });
 });

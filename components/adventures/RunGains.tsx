@@ -32,7 +32,7 @@ export function RunGains({ adventureId }: { adventureId: number }) {
 
   if (!run || run.sessions === 0) return null;
   return (
-    <Card testID="run-gains" width="100%" maxW={520} bg="surface" gap="3">
+    <Card testID="run-gains" width="100%" maxW={520} bg="surface" gap="3" borderWidth={0}>
       <Text fontFamily="heading" fontWeight="700" fontSize={20} color="text">
         {t("adventures.gains_title", { count: run.sessions })}
       </Text>

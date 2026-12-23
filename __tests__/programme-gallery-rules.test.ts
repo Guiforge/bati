@@ -2,6 +2,7 @@ import { gallerySections, posterWords } from "@/components/adventures/galleryRul
 import { posterTextOnArt } from "@/constants/adventureShelves";
 import { galleryColumns } from "@/constants/questFilters";
 import type { Adventure } from "@/db";
+import { USER_QUEST_AUTHOR } from "@/db/quests";
 
 // The rules of the two galleries: which adventure takes the big card, what it says, what "Finished"
 // shows, and when two tiles or words on a painting no longer fit.
@@ -75,6 +76,29 @@ test("Finished shows the finished ones alone, even over a run", () => {
   expect(s.featured).toBeUndefined();
   expect(ids(s)).toEqual([["past", [4]]]);
   expect(s.soon).toBe(false);
+});
+
+describe("Finished", () => {
+  const own = adventure(9, "Mine", { author: "user" as Adventure["author"] });
+  const mine = (over: Partial<Parameters<typeof gallerySections>[0]>) =>
+    sections({ adventures: [...all, { ...own, author: USER_QUEST_AUTHOR }], ...over });
+
+  test("a hero's own finished adventure is listed there, once", () => {
+    const done = new Map([[9, 1]]);
+    expect(ids(mine({ finishedCounts: done, picked: "done" }))).toEqual([["past", [9]]]);
+    expect(ids(mine({ finishedCounts: done })).filter(([id]) => id === "yours")).toEqual([]);
+  });
+
+  test("the only finished one being replayed: no chip", () => {
+    expect(sections({ finishedCounts: new Map([[1, 1]]), runningIds: new Set([1]) }).hasDone).toBe(
+      false,
+    );
+  });
+
+  test("a finished next chapter is not announced again", () => {
+    const s = sections({ finishedCounts: new Map([[3, 1]]), runningIds: new Set([1]) });
+    expect(s.following).toBeUndefined();
+  });
 });
 
 describe("what the card says", () => {

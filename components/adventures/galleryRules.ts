@@ -17,6 +17,17 @@ export type SectionId = "active" | "programmes" | "short" | "yours" | "past";
 export const isProgramme = (a: Adventure) =>
   a.author !== USER_QUEST_AUTHOR && a.enTitle in PROGRAMMES;
 
+/** "Chapter 1 of 2": the series' length, counted from this chapter to the last. */
+export function seriesTotal(chapters: readonly ChapterLink[], id: number | null) {
+  let total = chapters.find((c) => c.adventure.id === id)?.number ?? 1;
+  for (let c = chapters.find((n) => n.after.id === id); c; ) {
+    total = c.number;
+    const next = c.adventure.id;
+    c = chapters.find((n) => n.after.id === next);
+  }
+  return total;
+}
+
 /**
  * The gallery: who takes the big card, the next chapter announced under it, then the rows. Each
  * adventure appears once.
@@ -47,7 +58,14 @@ export function gallerySections({
       (a, b) => Number(runningIds.has(b.id)) - Number(runningIds.has(a.id)),
     );
   const game = adventures.filter((a) => a.author !== USER_QUEST_AUTHOR);
-  const past = order(game.filter((a) => isPast(a) && !runningIds.has(a.id) && wanted(a)));
+  // The hero's own count too: the "Finished" chip must never open an empty list. One they retired
+  // stays gone.
+  const finished = adventures.filter(
+    (a) =>
+      isPast(a) && !runningIds.has(a.id) && (a.author !== USER_QUEST_AUTHOR || a.isActive === 1),
+  );
+  const hasDone = finished.length > 0;
+  const past = order(finished.filter(wanted));
   // A new hero: nothing under way, nothing finished.
   const newcomer = runningIds.size === 0 && finishedCounts.size === 0;
 
@@ -56,6 +74,7 @@ export function gallerySections({
       featured: undefined,
       following: undefined,
       newcomer,
+      hasDone,
       soon: false,
       sections: past.length > 0 ? [{ id: "past" as SectionId, list: past }] : [],
     };
@@ -85,7 +104,9 @@ export function gallerySections({
   const featured =
     running[0] ?? (newcomer ? programmes.find((a) => !chapterOf(a) && wanted(a)) : undefined);
   const nextChapter = chapters.find((c) => c.after.id === featured?.id);
-  const following = game.find((a) => a.id === nextChapter?.adventure.id && !runningIds.has(a.id));
+  const following = game.find(
+    (a) => a.id === nextChapter?.adventure.id && !runningIds.has(a.id) && !isPast(a),
+  );
 
   const waiting = (a: Adventure) =>
     !runningIds.has(a.id) && !isPast(a) && a !== featured && a !== following && wanted(a);
@@ -102,7 +123,8 @@ export function gallerySections({
         goal === null &&
         a.author === USER_QUEST_AUTHOR &&
         a.isActive === 1 &&
-        !runningIds.has(a.id),
+        !runningIds.has(a.id) &&
+        !isPast(a),
     )
     .sort((a, b) => (b.updatedAt?.getTime() ?? 0) - (a.updatedAt?.getTime() ?? 0));
 
@@ -117,6 +139,7 @@ export function gallerySections({
     featured,
     following,
     newcomer,
+    hasDone,
     soon: goal === null,
     sections: sections.filter((s) => s.list.length > 0),
   };

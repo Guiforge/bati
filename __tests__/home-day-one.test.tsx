@@ -208,3 +208,30 @@ test("pinched in, only the strip stays over the village, and one button brings t
   expect(dock()).toHaveStyle({ pointerEvents: "box-none" });
   expect(screen.queryByTestId("home-dock-return")).toBeNull();
 });
+
+test("one map at a time: the home gives its own up while a village stands over the victory", async () => {
+  const { pushVillage } =
+    require("@/stores/pushedVillage") as typeof import("@/stores/pushedVillage");
+  logSessions(1);
+  await mountHome();
+  await settled();
+
+  let pop = () => {};
+  await act(() => {
+    pop = pushVillage();
+  });
+  expect(screen.queryByTestId("village-screen")).toBeNull();
+  await act(async () => pop());
+  await settled();
+
+  // The pushed one counts itself, and keeps its map.
+  await screen.unmount();
+  mockParams = { grown: "forge:1:2" };
+  await mountHome();
+  await mapUp();
+  const { usePushedVillage } =
+    require("@/stores/pushedVillage") as typeof import("@/stores/pushedVillage");
+  expect(usePushedVillage.getState().count).toBe(1);
+  await screen.unmount();
+  expect(usePushedVillage.getState().count).toBe(0);
+});

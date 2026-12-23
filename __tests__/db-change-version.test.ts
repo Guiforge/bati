@@ -28,6 +28,11 @@ const { getRestSuggestion } =
 const { getStreakInfo } = require("../db/streaks") as typeof import("../db/streaks");
 const { getUserLevelInfo } = require("../db/userLevel") as typeof import("../db/userLevel");
 const { getRecentSessionHistory } = require("../db/completed") as typeof import("../db/completed");
+const { getFirstSession } = require("../db/completed") as typeof import("../db/completed");
+const { getCrest } = require("../db/crest") as typeof import("../db/crest");
+const { getRecentFeeds } = require("../db/milestoneFeed") as typeof import("../db/milestoneFeed");
+const village = require("../db/village") as typeof import("../db/village");
+const { loadVillageYears } = require("../db/villageYears") as typeof import("../db/villageYears");
 const { outingGoal } = require("../db/expeditions") as typeof import("../db/expeditions");
 
 /** Everything Home's focus effects read, in one pass. */
@@ -51,6 +56,17 @@ async function readHome(): Promise<void> {
   for (const { quest } of await listOutings()) await questConfig.loadConfiguredQuest(quest.id);
   const [first] = await listQuestTemplates();
   if (first) await questConfig.loadConfiguredQuest(first.id);
+  // The village behind it, the same reads as `VillageScene`.
+  const crest = await getCrest(undefined, () => undefined);
+  const [scene] = await Promise.all([
+    village.getVillageScene(),
+    getFirstSession(),
+    getRecentFeeds(),
+    village.getClaimedStages(),
+    village.getClaimedBases(),
+    village.getNewBuilt(),
+  ]);
+  await loadVillageYears(scene.totalXp, crest?.animal ?? null);
 }
 
 function logSession(): void {

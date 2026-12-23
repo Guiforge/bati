@@ -134,6 +134,7 @@ import {
 import { loadVillageYears, type VillageYearsView } from "@/db/villageYears";
 import { useHaptics } from "@/hooks/useHaptics";
 import { useAnimationProps, useReducedMotion } from "@/hooks/useReducedMotion";
+import { useReloadOnChange } from "@/hooks/useReloadOnChange";
 import { deviceMemory } from "@/modules/bati-save";
 import { JOUR_SEUL } from "@/src/distribution";
 import type { PickTarget } from "@/src/engine/pick/pick";
@@ -511,8 +512,15 @@ export function VillageScene({
   };
 
   // Refetch on focus: the whole point of this screen is "what changed since I trained",
-  // and a tab screen stays mounted, so a mount-only effect would show yesterday forever.
-  const loadScene = useCallback(() => {
+  // and a tab screen stays mounted, so a mount-only effect would show yesterday forever. Only when
+  // something was written since (`useReloadOnChange`): it is the opening screen, and these reads
+  // walk the whole journal. Resolves to false when a part could not be read: the next visit tries again.
+  const loadScene = useCallback((): Promise<boolean> => {
+    let whole = true;
+    const unread = (context: string, error: unknown) => {
+      whole = false;
+      reportError(context, error);
+    };
     // Two focuses in a row can be answered in the wrong order; only the last one may apply.
     const mine = ++loadId.current;
     // The crest never fails the screen: only the scene does. An unreadable crest leaves its slot
@@ -527,28 +535,29 @@ export function VillageScene({
           }
         : undefined,
     ).catch((error) => {
-      reportError("village.crest", error);
+      unread("village.crest", error);
       return undefined;
     });
     // Like the crest, the estimates never fail the screen: unread, the cards say no sentence.
     // Only the map's layout seed: the painting's page never reads it.
     const readFirst = iso
       ? getFirstSession().catch((error) => {
-          reportError("village.firstSession", error);
+          unread("village.firstSession", error);
           return null;
         })
       : Promise.resolve(null);
     const readFeeds = getRecentFeeds().catch((error) => {
-      reportError("village.feeds", error);
+      unread("village.feeds", error);
       return null;
     });
+    const reads: Promise<unknown>[] = [];
     // Flag off: the claimed stages are neither read nor written, the village is as it was.
     if (iso) {
       // Both keys land together: with the stages and no bases yet, an upgrade would read as ready.
-      Promise.all([
+      const readClaims = Promise.all([
         getClaimedStages(),
         getClaimedBases().catch((error) => {
-          reportError("village.claimedBases", error);
+          unread("village.claimedBases", error);
           return null;
         }),
       ])
@@ -559,14 +568,15 @@ export function VillageScene({
           setBasesRead(seen !== null);
           setClaimedRead(true);
         })
-        .catch((error) => reportError("village.claimed", error));
-      getNewBuilt()
+        .catch((error) => unread("village.claimed", error));
+      const readNewBuilt = getNewBuilt()
         .then((codes) => {
           if (mine === loadId.current) setNewBuilt(codes);
         })
-        .catch((error) => reportError("village.newBuilt", error));
+        .catch((error) => unread("village.newBuilt", error));
+      reads.push(readClaims, readNewBuilt);
     }
-    Promise.all([getVillageScene(), readCrest, readFeeds, readFirst])
+    const readScene = Promise.all([getVillageScene(), readCrest, readFeeds, readFirst])
       .then(([data, crestData, feedsData, first]) => {
         if (mine !== loadId.current) return;
         setScene(data);
@@ -576,19 +586,22 @@ export function VillageScene({
         if (crestData !== undefined) crestRead.current = true;
         if (crestData !== undefined || !crestRead.current) setCrest(crestData);
         setLoadFailed(false);
-        loadVillageYears(data.totalXp, crestData?.animal ?? null)
+        return loadVillageYears(data.totalXp, crestData?.animal ?? null)
           .then((view) => {
             if (mine === loadId.current) setYearsView(view);
           })
-          .catch((error) => reportError("village.years", error));
+          .catch((error) => unread("village.years", error));
       })
       .catch((error) => {
         if (mine !== loadId.current) return;
         // This is the tab's only fetch: without the failed flag, a first-load failure
         // left the skeleton on screen forever. Later failures keep yesterday's scene.
-        reportError("village.scene", error);
+        unread("village.scene", error);
         setLoadFailed(true);
       });
+    reads.push(readScene);
+    // Overtaken by a later load, its answer was thrown away: nothing to vouch for.
+    return Promise.all(reads).then(() => whole && mine === loadId.current);
   }, [iso]);
 
   // Tab screens stay mounted, so a revisit inherited whatever offset the last visit left. The
@@ -612,12 +625,12 @@ export function VillageScene({
     }, [turns]),
   );
 
+  useReloadOnChange("village.load", loadScene);
   useFocusEffect(
     useCallback(() => {
-      loadScene();
       scrollRef.current?.scrollTo({ y: 0, animated: false });
       scrollY.set(0);
-    }, [loadScene, scrollRef, scrollY]),
+    }, [scrollRef, scrollY]),
   );
 
   const crestLine = useCrestLine(

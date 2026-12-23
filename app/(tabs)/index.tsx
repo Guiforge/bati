@@ -13,6 +13,7 @@ import { villageCameoBand } from "@/components/village/villageArt";
 import { type Disclosure, disclosure } from "@/db/disclosure";
 import { useReloadOnChange } from "@/hooks/useReloadOnChange";
 import { HAUTEUR_BARRE } from "@/src/village/tabLayout";
+import { pushVillage, usePushedVillage } from "@/stores/pushedVillage";
 import { useSessionStore } from "@/stores/session";
 import { useUserStore } from "@/stores/user";
 
@@ -55,6 +56,10 @@ function VillageHome() {
   // back: a session started from here would take its place, and the note typed on it with it.
   const { grown } = useLocalSearchParams<{ grown?: string }>();
   const overVictory = useSessionStore((s) => s.status === "finished") && !!grown;
+  // This village, or the home it was pushed over: only one of the two holds a map.
+  const pushed = !!grown;
+  useEffect(() => (pushed ? pushVillage() : undefined), [pushed]);
+  const under = usePushedVillage((s) => s.count > 0) && !pushed;
 
   // No cue on a window with no room for the figure: a guide marked seen and never drawn is a
   // tutorial burnt unread. None during the tour either, the Sage is already speaking.
@@ -75,9 +80,11 @@ function VillageHome() {
       onStartShouldSetResponderCapture={dismissVillagerOnTouch}
     >
       <YStack testID="home-screen" flex={1}>
-        <VillageScene
-          home={{ tour, disclosed, recentre, onBusy: setMapBusy, onWalk: setWalking }}
-        />
+        {under ? null : (
+          <VillageScene
+            home={{ tour, disclosed, recentre, onBusy: setMapBusy, onWalk: setWalking }}
+          />
+        )}
         {tour ? (
           <VillageTour bottomInset={HAUTEUR_BARRE + insets.bottom} hidden={mapBusy} />
         ) : (

@@ -161,7 +161,7 @@
       "glob": "^14.0.7"
     }
   },
-  "version": "3.3.0",
+  "version": "3.4.0",
   "license": "MIT",
   "reanimated": {
     "staticFeatureFlags": {

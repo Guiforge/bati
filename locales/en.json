@@ -1,6 +1,7 @@
 {
   "dark": "Dark",
   "home": {
+    "dock_return_a11y": "Back to the sessions",
     "break_offer": "Away for a while? Take a break, your flame waits.",
     "light_week_on": "Light week until {{date}}: every quest runs one round shorter.",
     "light_week_end": "Back to the normal rhythm",

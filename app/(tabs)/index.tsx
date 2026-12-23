@@ -6,7 +6,7 @@ import { YStack } from "tamagui";
 import { dismissVillagerOnTouch } from "@/components/chorus/cameoTouch";
 import { useAmbientVisit, useScreenGuide } from "@/components/chorus/screenCues";
 import { useCueOwner } from "@/components/chorus/useCueOwner";
-import { HomeDock } from "@/components/home/HomeDock";
+import { DockReturn, HomeDock } from "@/components/home/HomeDock";
 import { VillageTour } from "@/components/onboarding/VillageTour";
 import { VillageScene } from "@/components/village/VillageScene";
 import { villageCameoBand } from "@/components/village/villageArt";
@@ -40,6 +40,9 @@ function VillageHome() {
   );
   // A building's panel or a growth is playing: the dock gives the map its foot back.
   const [mapBusy, setMapBusy] = useState(false);
+  // Pinched in, the hero is looking at the village: only the strip stays, the dock comes back with the
+  // opening view.
+  const [walking, setWalking] = useState(false);
   // The Village button always shows the village: a drag can leave the map on the woods around it,
   // and coming back from another tab found them there still.
   const [recentre, setRecentre] = useState(0);
@@ -72,11 +75,21 @@ function VillageHome() {
       onStartShouldSetResponderCapture={dismissVillagerOnTouch}
     >
       <YStack testID="home-screen" flex={1}>
-        <VillageScene home={{ tour, disclosed, recentre, onBusy: setMapBusy }} />
+        <VillageScene
+          home={{ tour, disclosed, recentre, onBusy: setMapBusy, onWalk: setWalking }}
+        />
         {tour ? (
           <VillageTour bottomInset={HAUTEUR_BARRE + insets.bottom} hidden={mapBusy} />
         ) : (
-          <HomeDock hidden={mapBusy || overVictory} programmes={disclosed?.level ?? false} />
+          <>
+            <HomeDock
+              hidden={mapBusy || overVictory || walking}
+              programmes={disclosed?.level ?? false}
+            />
+            {walking && !mapBusy && !overVictory ? (
+              <DockReturn onPress={() => setRecentre((n) => n + 1)} />
+            ) : null}
+          </>
         )}
       </YStack>
     </View>

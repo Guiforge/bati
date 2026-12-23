@@ -5,7 +5,7 @@ import { ScrollView, useWindowDimensions } from "react-native";
 import { getTokens, XStack, YStack } from "tamagui";
 import { AppButton } from "@/components/common/AppButton";
 import { AppText } from "@/components/common/AppText";
-import { Bike, Footprints, Play, SlidersHorizontal, Zap } from "@/components/icons";
+import { Bike, Footprints, SlidersHorizontal, Zap } from "@/components/icons";
 import { OutingGoalSheet } from "@/components/quests/OutingGoalSheet";
 import { formatDistance } from "@/constants/distanceFormat";
 import { CONTENT_MAX_WIDTH } from "@/constants/layout";
@@ -37,10 +37,10 @@ import { reportError } from "@/src/reportError";
 import { useSessionStore } from "@/stores/session";
 import { useSettingsStore } from "@/stores/settings";
 
-const TILE_WIDTH = 94;
+const TILE_WIDTH = 104;
 const KIND_ICON = { walk: Footprints, run: Zap, ride: Bike } as const;
-/** The kind over its goal: two short lines, no picture, so the village keeps the height. */
-const TILE_HEIGHT = 64;
+/** Two short lines and no picture, so the village keeps the height. */
+const TILE_HEIGHT = 48;
 
 /** What the sheet opens on for a quest with no goal to read: half an hour, its most common answer. */
 const FALLBACK_GOAL: OutingGoal = { type: "time", seconds: 30 * 60 };
@@ -119,7 +119,7 @@ function BandNotice({
  * an expedition carries no muscles on purpose (drizzle/0041_the_three_ways_out.sql).
  *
  * **A tap starts the session**, with the goal written on the tile, so the hero knows what is about
- * to run before running it. The goal chip, or a long press on the tile, opens the same sheet the
+ * to run before running it. The tile's right-hand cell, or a long press, opens the same sheet the
  * quest screen uses and saves the answer there. The outing's own name is in the label a screen
  * reader hears. The tiles share the row between them, and more than fit scroll.
  */
@@ -364,7 +364,7 @@ export function QuickActions() {
           const kind = exercise.locomotion ?? "walk";
           const KindIcon = KIND_ICON[kind];
           return (
-            <YStack
+            <XStack
               key={quest.id}
               testID={`home-outing-${quest.id}`}
               flex={1}
@@ -385,51 +385,52 @@ export function QuickActions() {
               accessibilityRole="button"
               accessibilityLabel={t("home.outside_start_a11y", { quest: name })}
             >
-              <YStack flex={1} justify="center" px="2" gap={4}>
-                {/* The kind in plain words. */}
-                <XStack items="center" justify="center" gap={5}>
-                  <KindIcon size={16} color="primaryText" />
+              {/* What the tap runs: the kind in plain words, its goal under it. */}
+              <YStack flex={1} justify="center" pl="2" pr={4} gap={1}>
+                <AppText
+                  variant="label"
+                  fontSize={13}
+                  fontWeight="700"
+                  color="text"
+                  numberOfLines={1}
+                  // Shrunk rather than cut: on a 104 dp tile the Spanish "Pedalear" read "Peda…".
+                  adjustsFontSizeToFit
+                >
+                  {t(`home.kind_${kind}`)}
+                </AppText>
+                <XStack items="center" gap={4}>
+                  <KindIcon size={14} color="primaryText" />
                   <AppText
                     variant="label"
                     shrink={1}
-                    fontSize={13}
-                    fontWeight="700"
-                    color="text"
+                    fontSize={12}
+                    color="textSecondary"
                     numberOfLines={1}
-                    // Shrunk rather than cut: on a 94 dp tile the Spanish "Caminar" read "Cami…".
                     adjustsFontSizeToFit
                   >
-                    {t(`home.kind_${kind}`)}
-                  </AppText>
-                  {/* The tile starts; without the mark only its goal looked like a button. */}
-                  <Play size={11} color="textSecondary" />
-                </XStack>
-                {/* The goal, and the way to change it: 24 dp tall, 44 with its slop. Always there,
-                    day one included: the tap runs it, so the hero must be able to read it. */}
-                <XStack
-                  testID={`home-outing-goal-${quest.id}`}
-                  height={24}
-                  px="2"
-                  gap={4}
-                  items="center"
-                  justify="center"
-                  rounded={12}
-                  bg="bgLight"
-                  borderWidth={1}
-                  borderColor="borderStrong"
-                  opacity="press:0.7"
-                  hitSlop={{ top: 10, bottom: 10, left: 6, right: 6 }}
-                  onPress={() => setGoalFor(quest.id)}
-                  accessibilityRole="button"
-                  accessibilityLabel={t("home.goal_a11y", { quest: name, goal: label })}
-                >
-                  <SlidersHorizontal size={10} color="textSecondary" />
-                  <AppText variant="label" fontSize={11} fontWeight="700" color="text">
                     {label}
                   </AppText>
                 </XStack>
               </YStack>
-            </YStack>
+              {/* The other half changes the goal: its own cell behind a rule, so neither reads as the
+                  other. 44 dp wide with its slop. */}
+              <YStack
+                testID={`home-outing-goal-${quest.id}`}
+                width={32}
+                items="center"
+                justify="center"
+                borderLeftWidth={1}
+                borderColor="borderStrong"
+                bg="bgLight"
+                opacity="press:0.7"
+                hitSlop={{ left: 8, right: 4 }}
+                onPress={() => setGoalFor(quest.id)}
+                accessibilityRole="button"
+                accessibilityLabel={t("home.goal_a11y", { quest: name, goal: label })}
+              >
+                <SlidersHorizontal size={14} color="textSecondary" />
+              </YStack>
+            </XStack>
           );
         })}
       </ScrollView>

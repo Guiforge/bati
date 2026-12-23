@@ -16,7 +16,7 @@ export function TabLabel({ color, label }: { color: ColorValue; label: string })
       style={{
         color,
         fontFamily: "NotoSans_700Bold",
-        fontSize: 12,
+        fontSize: 11,
         textAlign: "center",
         alignSelf: "stretch",
       }}

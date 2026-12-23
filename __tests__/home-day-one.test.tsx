@@ -1,4 +1,4 @@
-import { act, render, screen, waitFor } from "@testing-library/react-native";
+import { act, fireEvent, render, screen, waitFor } from "@testing-library/react-native";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 import { TamaguiProvider } from "tamagui";
 import "@/i18n";
@@ -49,6 +49,20 @@ jest.mock("@/src/deviceSync", () => ({
 jest.mock("@/modules/bati-reminders", () => ({
   isAvailable: () => false,
   getState: () => ({ enabled: false, log: [] }),
+}));
+// The app draws the iso map; jest turns it off by default.
+jest.mock("@/constants/isoPoc", () => ({
+  ...jest.requireActual("@/constants/isoPoc"),
+  INTEGRATION: true,
+}));
+// The map stands in by the two props it shares with the page: it says when the hero pinches in, and
+// is told to come back.
+const mockMap: { onWalk?: (walking: boolean) => void; recentre?: number } = {};
+jest.mock("@/components/village/engine/VillageMap", () => ({
+  VillageMap: (props: typeof mockMap) => {
+    Object.assign(mockMap, { onWalk: props.onWalk, recentre: props.recentre });
+    return null;
+  },
 }));
 jest.mock("@/modules/bati-location", () => ({
   getPermissionStatus: async () => ({ granted: true, canAskAgain: false }),
@@ -172,4 +186,25 @@ test("over the victory screen the dock is put away, and nowhere else once a sess
   await mapUp();
   expect(dock()).toHaveStyle({ pointerEvents: "none" });
   useSessionStore.setState({ status: "idle" });
+});
+
+test("pinched in, only the strip stays over the village, and one button brings the dock back", async () => {
+  logSessions(1);
+  await mountHome();
+  await settled();
+  const dock = () => screen.getByTestId("home-dock", { includeHiddenElements: true });
+  await waitFor(() => expect(mockMap.onWalk).toBeDefined());
+  expect(screen.queryByTestId("home-dock-return")).toBeNull();
+
+  await act(async () => mockMap.onWalk?.(true));
+  expect(dock()).toHaveStyle({ pointerEvents: "none" });
+  expect(screen.getByTestId("village-hud")).toBeTruthy();
+
+  const before = mockMap.recentre ?? 0;
+  await fireEvent.press(screen.getByLabelText("Back to the sessions"));
+  expect(mockMap.recentre).toBe(before + 1);
+
+  await act(async () => mockMap.onWalk?.(false));
+  expect(dock()).toHaveStyle({ pointerEvents: "box-none" });
+  expect(screen.queryByTestId("home-dock-return")).toBeNull();
 });

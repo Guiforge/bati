@@ -583,6 +583,7 @@
     "muscles": "Muscles"
   },
   "home": {
+    "dock_return_a11y": "Revenir aux séances",
     "break_offer": "Tu t'absentes un moment ? Fais une pause, ta flamme attend.",
     "light_week_on": "Semaine légère jusqu'au {{date}} : chaque quête se fait en un tour de moins.",
     "light_week_end": "Revenir au rythme normal",

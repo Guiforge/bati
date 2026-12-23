@@ -1,5 +1,6 @@
 import { LinearGradient } from "expo-linear-gradient";
 import { useCallback, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { StyleSheet, useWindowDimensions } from "react-native";
 import { YStack } from "tamagui";
 import { dragCancelsPress } from "@/components/common/dragCancelsPress";
@@ -7,6 +8,7 @@ import { NoticeSlot } from "@/components/home/NoticeSlot";
 import { QuickActions } from "@/components/home/QuickActions";
 import { RestNote } from "@/components/home/RestNote";
 import { SessionShelf } from "@/components/home/SessionShelf";
+import { ChevronUp } from "@/components/icons";
 import { CONTENT_MAX_WIDTH } from "@/constants/layout";
 import { fade, rawColors } from "@/constants/rawColors";
 
@@ -62,6 +64,36 @@ export function HomeDock({ hidden, programmes }: { hidden: boolean; programmes: 
         <SessionShelf key={`shelf-${weekRev}`} programmes={programmes} />
         {sideways ? <YStack height={8} /> : <QuickActions key={`actions-${weekRev}`} />}
       </YStack>
+    </YStack>
+  );
+}
+
+/**
+ * The way back from looking around, where the dock was: a pinch made by accident would otherwise
+ * take the sessions away with no word on how to get them back, and a screen reader cannot pinch out.
+ */
+export function DockReturn({ onPress }: { onPress: () => void }) {
+  const { t } = useTranslation();
+  return (
+    <YStack
+      testID="home-dock-return"
+      position="absolute"
+      b={12}
+      self="center"
+      width={44}
+      height={44}
+      rounded={22}
+      items="center"
+      justify="center"
+      bg="glassBg"
+      borderWidth={1}
+      borderColor="glassBorder"
+      opacity="press:0.7"
+      onPress={onPress}
+      accessibilityRole="button"
+      accessibilityLabel={t("home.dock_return_a11y")}
+    >
+      <ChevronUp size={22} color="text" />
     </YStack>
   );
 }

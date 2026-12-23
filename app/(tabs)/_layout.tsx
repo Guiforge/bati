@@ -21,7 +21,7 @@ export const unstable_settings = { initialRouteName: "index" };
 function TabIcon({
   icon: Icon,
   on,
-  size = 22,
+  size = 20,
 }: {
   icon: ComponentType<Parameters<typeof Castle>[0]>;
   on: boolean;
@@ -81,8 +81,8 @@ export default function TabsLayout() {
           // The labels need their own margin above the inset: with 3-button navigation the system
           // bar below is scrimmed darker than the tab bar, and 4 dp read as text cut off at its edge.
           height: HAUTEUR_BARRE + insets.bottom,
-          paddingBottom: insets.bottom + 8,
-          paddingTop: 6,
+          paddingBottom: insets.bottom + 6,
+          paddingTop: 3,
         },
       }}
     >
@@ -113,7 +113,7 @@ export default function TabsLayout() {
           title: t("tabs.village"),
           // The iso map's whole window; with the flag off the root column already holds it.
           sceneStyle: undefined,
-          tabBarIcon: ({ focused }) => <TabIcon icon={Castle} on={focused} size={28} />,
+          tabBarIcon: ({ focused }) => <TabIcon icon={Castle} on={focused} size={24} />,
         }}
       />
       <Tabs.Screen

@@ -1,6 +1,7 @@
 {
   "dark": "Oscuro",
   "home": {
+    "dock_return_a11y": "Volver a las sesiones",
     "break_offer": "¿Te vas a ausentar un tiempo? Haz una pausa, tu llama espera.",
     "light_week_on": "Semana ligera hasta el {{date}}: cada misión lleva una ronda menos.",
     "light_week_end": "Volver al ritmo normal",

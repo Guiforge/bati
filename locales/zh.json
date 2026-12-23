@@ -1,6 +1,7 @@
 {
   "dark": "暗色",
   "home": {
+    "dock_return_a11y": "返回训练",
     "break_offer": "要离开一阵子吗？休息一下，你的火焰会等你。",
     "kicker_adventure": "冒险",
     "kind_walk": "步行",

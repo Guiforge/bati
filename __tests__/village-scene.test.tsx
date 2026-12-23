@@ -35,6 +35,7 @@ import type { CrestSession } from "@/db/crestRules";
 import { i18n } from "@/i18n";
 import en from "@/locales/en.json";
 import * as reporting from "@/src/reportError";
+import { HAUTEUR_BARRE } from "@/src/village/tabLayout";
 import { useChorusStore } from "@/stores/chorus";
 import config from "@/tamagui.config";
 
@@ -1197,7 +1198,9 @@ describe.each([
 
   // The window turns first, then the screen's area is laid out again, as on a phone.
   const turn = async (scene: Awaited<ReturnType<typeof renderScene>>, w: number, h: number) => {
-    await act(() => Dimensions.set({ window: { ...portrait, width: w, height: h + 60 } }));
+    await act(() =>
+      Dimensions.set({ window: { ...portrait, width: w, height: h + HAUTEUR_BARRE } }),
+    );
     await act(() =>
       fireEvent(scene.getByTestId("village-screen"), "layout", {
         nativeEvent: { layout: { x: 0, y: 0, width: w, height: h } },
@@ -1266,7 +1269,7 @@ describe.each([
   });
 
   // The map's layout in the window alone (area not yet measured) is the one the measured area
-  // confirms: no second jump when onLayout arrives (T38 lot 3). Bar = 60 over the 34 dp inset.
+  // confirms: no second jump when onLayout arrives (T38 lot 3). Bar = HAUTEUR_BARRE over the 34 dp inset.
   it.each([
     ["phone portrait", 390, 844],
     ["phone landscape", 844, 390],
@@ -1285,7 +1288,7 @@ describe.each([
       const avant = taille();
       await act(() =>
         fireEvent(scene.getByTestId("village-screen"), "layout", {
-          nativeEvent: { layout: { x: 0, y: 0, width: w, height: h - 60 - 34 } },
+          nativeEvent: { layout: { x: 0, y: 0, width: w, height: h - HAUTEUR_BARRE - 34 } },
         }),
       );
       expect(taille()).toEqual(avant);

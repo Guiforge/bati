@@ -301,6 +301,8 @@ export type VillageHome = {
   recentre: number;
   /** True while a building's panel or a growth is the subject: the page takes its dock away. */
   onBusy: (busy: boolean) => void;
+  /** True while the map is pinched closer than its opening view: the hero is looking around. */
+  onWalk: (walking: boolean) => void;
 };
 
 /** `iso` shows the iso map instead of the tier's painting; it defaults to the production flag, and only the dev route (app/dev-iso.tsx) overrides it. */
@@ -963,6 +965,8 @@ export function VillageScene({
   const titreCache = iso && (scene?.buildings.some((b) => b.code === bulle) === true || inFlight);
   const onBusy = home?.onBusy;
   useEffect(() => onBusy?.(titreCache), [onBusy, titreCache]);
+  const onWalk = home?.onWalk;
+  useEffect(() => onWalk?.(walk), [onWalk, walk]);
   const heroHeight = iso ? bandHeight : Math.max(bandHeight, titleTop + titleHeight);
   if (!scene) {
     if (home && !loadFailed) {
@@ -1217,7 +1221,7 @@ export function VillageScene({
             // the two scrims of heroLayers: the status bar's, and the title block's at the foot
             band={
               home
-                ? { top: insets.top + HUD_HEIGHT, bottom: PIED_ACCUEIL, walk: PIED_ACCUEIL }
+                ? { top: insets.top + HUD_HEIGHT, bottom: PIED_ACCUEIL, walk: WALK_SCRIM }
                 : { top: insets.top + 48, bottom: heroHeight - titleTop + 24, walk: WALK_SCRIM }
             }
             onWalk={setWalk}

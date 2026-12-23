@@ -57,10 +57,11 @@ returns to the village (`backBehavior="initialRoute"`).
 | Outings | `QuickActions` | walk, run, ride, each with its goal |
 
 The last four are the **dock** (`HomeDock`). It steps aside while a building's panel or a growth is
-the subject, and stays mounted so it comes back where it was. On a phone in landscape it keeps the
-sessions, and the card of an interrupted one. Over the victory screen ("See your village") it is not
-shown: a session started there would take the victory's place. Before the first session the strip
-shows the name alone.
+the subject, and while the hero pinches in to look at the village (`onWalk`): only the status strip
+stays then, with one round button (`DockReturn`) that brings the opening view and the dock back. It
+stays mounted, so it comes back where it was. On a phone in landscape it keeps the sessions, and the
+card of an interrupted one. Over the victory screen ("See your village") it is not shown: a session
+started there would take the victory's place. Before the first session the strip shows the name alone.
 
 ## The shelf
 
@@ -79,8 +80,8 @@ shows the name alone.
 
 ## Outings
 
-One tap starts a way out at `medium`, with the goal written on its tile. The goal chip, or a long
-press, opens `OutingGoalSheet`, which saves through `withOutingGoal`, the writer the quest screen
+One tap starts a way out at `medium`, with the goal written on its tile. The tile's right-hand
+cell, or a long press, opens `OutingGoalSheet`, which saves through `withOutingGoal`, the writer the quest screen
 uses too.
 
 ## Coming back to Home

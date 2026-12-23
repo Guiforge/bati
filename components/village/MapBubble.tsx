@@ -132,7 +132,7 @@ export function Bulle({
 }) {
   const ecran = useWindowDimensions();
   const sys = useSafeAreaInsets();
-  // The tab bar (app/(tabs)/_layout.tsx: 60 dp over the inset) is kept clear of too.
+  // The tab bar (app/(tabs)/_layout.tsx: HAUTEUR_BARRE over the inset) is kept clear of too.
   const insets = { ...sys, bottom: sys.bottom + HAUTEUR_BARRE };
   const nom = useRef<ViewInstance>(null);
   // The bubble's size, measured hidden on its first layout for this opening, then placed once:

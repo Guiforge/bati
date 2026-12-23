@@ -1,6 +1,7 @@
 {
   "dark": "Dunkel",
   "home": {
+    "dock_return_a11y": "Zurück zu den Einheiten",
     "break_offer": "Eine Weile weg? Mach eine Pause, deine Flamme wartet.",
     "light_week_on": "Leichte Woche bis {{date}}: Jede Quest hat eine Runde weniger.",
     "light_week_end": "Zurück zum normalen Rhythmus",

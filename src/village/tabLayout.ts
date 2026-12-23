@@ -5,7 +5,7 @@
 export const HAUTEUR_BANDEAU = 56;
 
 /** The tab bar's height over the bottom inset, as the tabs layout sets it. */
-export const HAUTEUR_BARRE = 60;
+export const HAUTEUR_BARRE = 52;
 
 /**
  * The map's box in `w` x `h` dp, the screen's area above the tab bar: the whole page less the strip
@@ -27,7 +27,7 @@ export const PIED_ACCUEIL = HAUTEUR_BANDEAU + 184;
 
 /**
  * The screen's area before its first layout, and while the window has turned and the area's
- * onLayout has not come back: the window less the tab bar (60 dp over the bottom inset, in flow).
+ * onLayout has not come back: the window less the tab bar (`HAUTEUR_BARRE` over the bottom inset, in flow).
  * The map is laid out in this, not in the whole window, so the layout it takes when the window turns
  * is the one the measured area confirms a frame later, with no second jump.
  */

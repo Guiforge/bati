@@ -3895,5 +3895,53 @@
     "status": "{{sent}}, {{waiting}}",
     "sends_label": "Ce que Bati envoie",
     "sends": "Le nom de chaque séance, son début et sa fin, et les répétitions ou les secondes de chaque mouvement. Pour une marche, une course ou une sortie à vélo, la distance, et le parcours si tu l'autorises. Une séance notée après coup reste dans Bati. Ni calories ni fréquence cardiaque : Bati ne connaît ni ton poids ni ton pouls."
+  },
+  "road": {
+    "arrived": "Nouveau lieu",
+    "next": "Prochain lieu : {{place}}, encore {{distance}}",
+    "places_title": "Les lieux du chemin",
+    "unreached_a11y": "Lieu à découvrir, {{leagues}}",
+    "places": {
+      "blackbird_hedge": {
+        "name": "La Haie aux merles",
+        "line": "Les merles se taisent quand tu passes, puis ils reprennent de plus belle."
+      },
+      "forgotten_orchard": {
+        "name": "Le Verger oublié",
+        "line": "Personne ne taille plus ces pommiers. Ils donnent quand même."
+      },
+      "bare_hills": {
+        "name": "Les Collines rases",
+        "line": "De là-haut, on voit fumer toutes les cheminées du village."
+      },
+      "drowned_quarries": {
+        "name": "Les Carrières noyées",
+        "line": "La pluie a rempli les vieux trous. On y pêche, paraît-il."
+      },
+      "cold_foundry": {
+        "name": "La Fonderie froide",
+        "line": "Les fours sont éteints depuis longtemps. Une chouette a pris le plus grand."
+      },
+      "old_forest_edge": {
+        "name": "L'Orée de la vieille forêt",
+        "line": "Les cartes s'arrêtent ici. La forêt était là avant elles."
+      },
+      "fern_clearing": {
+        "name": "La Clairière aux fougères",
+        "line": "Les fougères ont caché le panneau. Quelqu'un l'a redressé pour toi."
+      },
+      "wind_pass": {
+        "name": "Le Col du vent",
+        "line": "Le vent passe ici avant d'aller secouer le moulin."
+      },
+      "grey_cliffs": {
+        "name": "Les Falaises grises",
+        "line": "Des mouettes nichent dans la pierre. On entend la mer avant de la voir."
+      },
+      "boat_beach": {
+        "name": "La Plage aux barques",
+        "line": "Le chemin arrive sur le sable. Un pêcheur connaît déjà ton village."
+      }
+    }
   }
 }

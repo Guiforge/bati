@@ -232,6 +232,18 @@ export async function totalLeaguesM(upTo?: Date): Promise<number> {
   return rows[0]?.m ?? 0;
 }
 
+/** The leagues total, and the part of it this session brought. */
+export type RoadStep = { totalM: number; sessionM: number };
+
+/** Null when the session credited no ground: it moved nobody along the road. */
+export async function roadStep(sessionId: number): Promise<RoadStep | null> {
+  const [totalM, session] = await Promise.all([
+    totalLeaguesM(),
+    firstOuting(eq(completedQuest.id, sessionId)),
+  ]);
+  return session?.leaguesM ? { totalM, sessionM: session.leaguesM } : null;
+}
+
 /** What the session that owns a trace says about itself: which quest, when, how far, how long. */
 export type OutingSession = {
   /** The row id, which is what the share screen is opened with. */

@@ -100,6 +100,8 @@ After workouts, Bati rewards you with:
 - The goal is written on the tile. Tap it, or long-press the tile, to pick a duration or a
   distance. The phone buzzes once when you reach it.
 - Come back to the ground covered, your pace, the route drawn on screen, and leagues on the High Road.
+- Ten places wait along the High Road, from one league to five hundred. Reach one and the victory
+  screen shows it; find them again in the village, on the High Road.
 - The map behind the route is a switch in Settings, off by default: the app makes no network
   request until you turn it on, and the route is drawn on a plain background without it. On, the
   map host learns roughly where you went, and the privacy policy spells out exactly what that means.

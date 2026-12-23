@@ -193,6 +193,20 @@ describe("db/gps", () => {
       expect(await g.totalLeaguesM()).toBe(12);
     });
 
+    test("a road step is the total and what this session brought to it", async () => {
+      outing("s1", 4200);
+      outing("s2", 1100);
+      outing("gym", null);
+      const idOf = (uuid: string) =>
+        (
+          t.sqlite.prepare("SELECT id FROM completed_sessions WHERE uuid = ?").get(uuid) as {
+            id: number;
+          }
+        ).id;
+      expect(await gps().roadStep(idOf("s2"))).toEqual({ totalM: 5300, sessionM: 1100 });
+      expect(await gps().roadStep(idOf("gym"))).toBeNull();
+    });
+
     test("are zero before the first outing", async () => {
       expect(await gps().totalLeaguesM()).toBe(0);
     });

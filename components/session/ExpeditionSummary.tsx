@@ -1,5 +1,5 @@
 import { useRouter } from "expo-router";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { XStack, YStack } from "tamagui";
 import { AppButton } from "@/components/common/AppButton";
@@ -13,12 +13,10 @@ import { PastSessionSheet } from "@/components/journal/PastSessionSheet";
 import { formatClock, formatDistance, formatRate } from "@/constants/distanceFormat";
 import { formatDuration } from "@/db/estimate";
 import { pricedLocomotion } from "@/db/expeditions";
-import { getVillageBuildings, type VillageBuilding } from "@/db/village";
-import { reportError } from "@/src/reportError";
 import { useExpeditionStore } from "@/stores/expedition";
 import { recordedDurationSeconds, useSessionStore } from "@/stores/session";
 import { type AppLanguage, useSettingsStore } from "@/stores/settings";
-import { roadLine } from "./roadLine";
+import { RoadPlaceLine } from "./RoadPlaceLine";
 
 /**
  * What the walk was worth, said on the screen that celebrates it.
@@ -35,26 +33,10 @@ import { roadLine } from "./roadLine";
 
 type SummaryProps = {
   sessionUuid: string | null;
-  /** The saved row, which the distance of an outing without GPS is typed onto. */
+  /** The saved row: where the road reads its metres, and where a typed distance goes. */
   sessionId?: number | null;
   language: AppLanguage;
 };
-
-/** The High Road, read after the save and again whenever `refresh` changes. */
-function useHighRoad(refresh: unknown): VillageBuilding | null {
-  const [road, setRoad] = useState<VillageBuilding | null>(null);
-  // biome-ignore lint/correctness/useExhaustiveDependencies: `refresh` is the trigger, not an input
-  useEffect(() => {
-    getVillageBuildings()
-      .then((buildings) => setRoad(buildings.find((b) => b.code === "high_road") ?? null))
-      .catch((error) => {
-        // A missing road line is a quieter victory screen; it is not worth failing the screen
-        // over, but a village query that throws is worth knowing about.
-        reportError("session.expeditionRoad", error);
-      });
-  }, [refresh]);
-  return road;
-}
 
 export function ExpeditionSummary(props: SummaryProps) {
   // The hero went out without GPS: there is no track to read, only a clock.
@@ -65,7 +47,7 @@ export function ExpeditionSummary(props: SummaryProps) {
 /**
  * An outing without GPS: the duration it was paid on, an optional way to add the distance, and the
  * rule. No map, no pace, and no distance of zero. Once a distance is typed it shows, marked, and
- * the road is read again because the leagues are credited.
+ * the road speaks, because the leagues are credited.
  */
 function UntracedSummary({ sessionId = null, language }: SummaryProps) {
   const { t } = useTranslation();
@@ -74,7 +56,6 @@ function UntracedSummary({ sessionId = null, language }: SummaryProps) {
   /** The distance typed after the fact, in metres. */
   const [typedM, setTypedM] = useState<number | null>(null);
   const [adding, setAdding] = useState(false);
-  const road = useHighRoad(typedM);
   const seconds = recordedDurationSeconds();
   return (
     <Card
@@ -118,15 +99,8 @@ function UntracedSummary({ sessionId = null, language }: SummaryProps) {
       ) : null}
       <RuleDisclosure testID="victory-no-gps-rule" text={t("past_session.rule_no_gps")} />
 
-      {typedM !== null && road ? (
-        <AppText
-          testID="victory-expedition-road"
-          fontSize={13}
-          color="textSecondary"
-          style={{ textAlign: "center" }}
-        >
-          {roadLine(road, language, t)}
-        </AppText>
+      {typedM !== null && sessionId !== null ? (
+        <RoadPlaceLine sessionId={sessionId} language={language} />
       ) : null}
 
       {sessionId === null ? null : (
@@ -149,16 +123,13 @@ function UntracedSummary({ sessionId = null, language }: SummaryProps) {
   );
 }
 
-function TracedSummary({ sessionUuid, language }: SummaryProps) {
+function TracedSummary({ sessionUuid, sessionId = null, language }: SummaryProps) {
   const { t } = useTranslation();
   const router = useRouter();
   const track = useExpeditionStore((s) => s.track);
   const unit = useSettingsStore((s) => s.distanceUnit);
   // The view frozen at the start: the same choice the panel read, whatever the settings say now.
   const rate = useExpeditionStore((s) => s.view.rate);
-  // Read once, after the save: `saveSession` has already credited the leagues by the time this
-  // mounts, so the level and the target here are the ones the hero just moved.
-  const road = useHighRoad(null);
 
   return (
     <Card
@@ -195,16 +166,7 @@ function TracedSummary({ sessionUuid, language }: SummaryProps) {
         />
       </XStack>
 
-      {road ? (
-        <AppText
-          testID="victory-expedition-road"
-          fontSize={13}
-          color="textSecondary"
-          style={{ textAlign: "center" }}
-        >
-          {roadLine(road, language, t)}
-        </AppText>
-      ) : null}
+      {sessionId === null ? null : <RoadPlaceLine sessionId={sessionId} language={language} />}
 
       {/* The same door the Journal draws, in the same shape, so the map is one component family
           across both screens. Secondary by design: Continue is this screen's only primary. */}

@@ -99,7 +99,7 @@ magick --version                 # ImageMagick — used for the resize/pad step
 
 | Script | Produces | Output |
 | --- | --- | --- |
-| `scripts/generate-covers.py` | quest + adventure covers | `1024x768` JPG → `assets/images/{quests,adventures}/` |
+| `scripts/generate-covers.py` | quest + adventure covers, places of the High Road | `1024x768` JPG → `assets/images/{quests,adventures,road}/` |
 | `scripts/generate-exercises.py` | exercise character poses | `1024x768` JPG → `assets/images/exercises/` |
 | `scripts/generate-village.py` | village tiers, sport sprites, building icons | `1024x1024` PNG → `assets/images/village/[buildings/]` |
 

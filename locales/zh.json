@@ -3579,5 +3579,53 @@
     "status": "{{sent}}，{{waiting}}",
     "sends_label": "Bati 发送的内容",
     "sends": "每次训练的名称、开始和结束时间，以及每个动作的次数或秒数。散步、跑步和骑行还包括距离，如果你允许，也包括路线。事后补记的训练只留在 Bati 中。不发送卡路里和心率：Bati 不知道你的体重和脉搏。"
+  },
+  "road": {
+    "arrived": "新地点",
+    "next": "下一处：{{place}}，还有 {{distance}}",
+    "places_title": "大道沿途",
+    "unreached_a11y": "尚未发现，{{leagues}}",
+    "places": {
+      "blackbird_hedge": {
+        "name": "乌鸫树篱",
+        "line": "你走过时乌鸫都不作声，随后叫得更欢。"
+      },
+      "forgotten_orchard": {
+        "name": "被遗忘的果园",
+        "line": "这些苹果树早就没人修剪了，却照样结果。"
+      },
+      "bare_hills": {
+        "name": "光秃山丘",
+        "line": "从这里望去，村里每根烟囱都在冒烟。"
+      },
+      "drowned_quarries": {
+        "name": "水淹采石场",
+        "line": "雨水灌满了旧矿坑。听说有人在那儿钓鱼。"
+      },
+      "cold_foundry": {
+        "name": "冷却的铸造厂",
+        "line": "炉火早已熄灭。一只猫头鹰占了最大的那座炉子。"
+      },
+      "old_forest_edge": {
+        "name": "古林边缘",
+        "line": "地图到此为止。森林比地图更早就在这里。"
+      },
+      "fern_clearing": {
+        "name": "蕨叶空地",
+        "line": "蕨叶遮住了路牌。有人为你把它扶正了。"
+      },
+      "wind_pass": {
+        "name": "风之隘口",
+        "line": "风先经过这里，再去摇动磨坊。"
+      },
+      "grey_cliffs": {
+        "name": "灰色悬崖",
+        "line": "海鸥在岩石间筑巢。还没看见海，就先听见了海声。"
+      },
+      "boat_beach": {
+        "name": "小船沙滩",
+        "line": "路通到了沙滩上。有位渔夫早就听说过你的村子。"
+      }
+    }
   }
 }

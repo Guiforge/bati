@@ -73,12 +73,13 @@ jest.mock("expo-screen-orientation", () => ({
 }));
 let mockParams: { grown?: string } = {};
 let mockFocusTick = 0;
+const mockPush = jest.fn();
 jest.mock("expo-router", () => ({
   useFocusEffect: (cb: () => void) => require("react").useEffect(cb, [cb, mockFocusTick]),
   useIsFocused: () => true,
   usePathname: () => "/village",
   useLocalSearchParams: () => mockParams,
-  useRouter: () => ({ push: jest.fn() }),
+  useRouter: () => ({ push: (...a: unknown[]) => mockPush(...a) }),
 }));
 // Reanimated needs a native worklets module jest-expo doesn't install.
 jest.mock("@/components/common/FlameFlicker", () => ({ FlameFlicker: () => null }));
@@ -1658,6 +1659,28 @@ describe.each([
     expect(queryByText(i18n.t("common.retry"))).toBeNull();
     // The stale failure is not even reported: it says nothing about the screen the hero sees.
     expect(reported).not.toHaveBeenCalledWith("village.scene", expect.anything());
+  });
+
+  it("a home whose village cannot be read still opens Settings, where the backup is", async () => {
+    jest.spyOn(village, "getVillageScene").mockRejectedValue(new Error("unreadable"));
+    jest.spyOn(reporting, "reportError").mockImplementation(() => {});
+    const { findByTestId } = await render(
+      <SafeAreaProvider initialMetrics={METRICS}>
+        <TamaguiProvider config={config} defaultTheme="dark">
+          <VillageScene
+            home={{
+              tour: false,
+              disclosed: null,
+              recentre: 0,
+              onBusy: jest.fn(),
+              onWalk: jest.fn(),
+            }}
+          />
+        </TamaguiProvider>
+      </SafeAreaProvider>,
+    );
+    await fireEvent.press(await findByTestId("village-error-settings"));
+    expect(mockPush).toHaveBeenCalledWith("/settings");
   });
 
   it("tapping a row explains what raised it", async () => {

@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Avatar, XStack, YStack } from "tamagui";
+import { AppButton } from "@/components/common/AppButton";
 import { AppText } from "@/components/common/AppText";
 import { FlameFlicker } from "@/components/common/FlameFlicker";
 import { ProgressBar } from "@/components/common/ProgressBar";
@@ -168,5 +169,21 @@ export function VillageHud({
       ) : null}
       {crest}
     </XStack>
+  );
+}
+
+/** The way to Settings when there is no strip to hold the hero's face. */
+export function SettingsButton() {
+  const { t } = useTranslation();
+  const router = useRouter();
+  return (
+    <AppButton
+      testID="village-error-settings"
+      variant="outline"
+      fullWidth={false}
+      onPress={() => router.push("/settings")}
+    >
+      {t("home.open_settings_a11y")}
+    </AppButton>
   );
 }

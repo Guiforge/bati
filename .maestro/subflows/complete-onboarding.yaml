@@ -26,18 +26,17 @@ appId: com.guiforge.bati.dev
     id: "onboarding-village-continue"
 
 - assertVisible:
-    id: "onboarding-level-skip"
+    id: "onboarding-rule-continue"
 - tapOn:
-    id: "onboarding-level-skip"
+    id: "onboarding-rule-continue"
 
-# Picking a level hands off to the first-session offer (training-level.tsx replaces the
-# route with /onboarding/first-session). Decline it: flows that want a session start one
-# deliberately, from a quest they chose.
 - assertVisible:
-    id: "onboarding-first-session-skip"
+    id: "onboarding-level-skip"
 - tapOn:
-    id: "onboarding-first-session-skip"
+    id: "onboarding-level-skip"
 
-# Onboarding complete -> tab bar is present.
+# The Sage is done: the sessions take his place at the foot of the village.
+- assertVisible:
+    id: "home-shelf"
 - assertVisible:
     id: "tab-home"

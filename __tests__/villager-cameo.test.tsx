@@ -2,13 +2,14 @@ import { act, fireEvent, render } from "@testing-library/react-native";
 import { StyleSheet } from "react-native";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 import { TamaguiProvider } from "tamagui";
-import VillagePage from "@/app/(tabs)/village";
+import VillagePage from "@/app/(tabs)/index";
 import { VillagerCameo } from "@/components/chorus/VillagerCameo";
 import { rawColors } from "@/constants/rawColors";
 import { cameoLingerMs, TYPE_MS_PER_CHAR } from "@/constants/villagers";
 import en from "@/locales/en.json";
 import { useChorusStore } from "@/stores/chorus";
 import { useSettingsStore } from "@/stores/settings";
+import { useUserStore } from "@/stores/user";
 import config from "@/tamagui.config";
 
 jest.mock("@/db/client", () => ({ db: {}, schema: {}, runMigrations: jest.fn() }));
@@ -20,6 +21,12 @@ jest.mock("@/db", () => ({
     setGuidesSeen: jest.fn().mockResolvedValue(undefined),
   },
 }));
+// The page's own dock reads the journal; it has its own tests (session-shelf, home-day-one).
+jest.mock("@/components/home/HomeDock", () => ({ HomeDock: () => null }));
+jest.mock("@/db/disclosure", () => ({
+  disclosure: () => Promise.resolve({ level: true, oathStrip: true }),
+}));
+jest.mock("@/hooks/useReloadOnChange", () => ({ useReloadOnChange: () => {} }));
 jest.mock("@/i18n", () => ({ i18n: { changeLanguage: jest.fn() } }));
 jest.mock("@/src/widget", () => ({ requestWidgetsUpdate: jest.fn().mockResolvedValue(undefined) }));
 
@@ -28,7 +35,12 @@ let mockSceneLoading = false;
 const mockUnderneath = jest.fn();
 // The real hero is itself pressable (it opens the whole painting), and the zone is its child.
 const mockPainting = jest.fn();
-jest.mock("expo-router", () => ({ useIsFocused: () => mockFocused }));
+const mockNavigation = { addListener: jest.fn(() => () => undefined) };
+jest.mock("expo-router", () => ({
+  useIsFocused: () => mockFocused,
+  useLocalSearchParams: () => ({}),
+  useNavigation: () => mockNavigation,
+}));
 jest.mock("@/components/chorus/screenCues", () => ({
   useScreenGuide: jest.fn(),
   useAmbientVisit: jest.fn(),
@@ -114,6 +126,7 @@ describe("the Village's floating villager", () => {
     mockUnderneath.mockClear();
     mockPainting.mockClear();
     useSettingsStore.setState({ reducedMotion: false });
+    useUserStore.setState({ hasFinishedOnboarding: true });
     useChorusStore.setState({ current: null });
   });
   afterEach(() => {
@@ -286,6 +299,7 @@ describe("the Village's floating villager", () => {
     });
     await renderVillage();
     dims.mockRestore();
+    expect(useScreenGuide).toHaveBeenCalledWith("guide_home", { enabled: false });
     expect(useScreenGuide).toHaveBeenCalledWith("guide_village", { enabled: false });
     expect(useAmbientVisit).toHaveBeenCalledWith("village_visit", { enabled: false });
   });

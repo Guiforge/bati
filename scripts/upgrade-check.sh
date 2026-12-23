@@ -47,7 +47,8 @@ figures() {
   # strip in 2.9.0; `golden-hero` holds its figure.
   # Its name only: the name comes from the tier, so it freezes the tier, while the rest of the label
   # ("Tier 11. Open the village") is copy that a release is free to reword.
-  echo "village=$(grep -oE 'content-desc="[^"]*Open the village"' "$dump" | head -1 \
+  # Since the village is the home its label ends on "Your village, tier 3" instead.
+  echo "village=$(grep -oE 'content-desc="[^"]*(Open the village|Your village, tier [0-9]+)"' "$dump" | head -1 \
     | sed -E 's/content-desc="([^.,"]*).*/\1/' || true)"
 }
 

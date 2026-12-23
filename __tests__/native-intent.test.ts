@@ -67,3 +67,12 @@ test("a scheme that is only mentioned later in the path is not a file", () => {
   const path = "bati://share?next=content://evil/1";
   expect(redirect(path)).toBe(path);
 });
+
+// The village was a tab of its own (`/village`) before it became the opening one.
+test("a link to the old village tab opens the app on the village", () => {
+  expect(redirect("bati://village")).toBe("/");
+  expect(redirect("/village")).toBe("/");
+  expect(redirect("bati://village?grown=forge:2")).toBe("/?grown=forge:2");
+  // Only that route: a longer name that starts the same is somebody else's.
+  expect(redirect("bati://villagers")).toBe("bati://villagers");
+});

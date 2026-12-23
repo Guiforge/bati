@@ -1,9 +1,16 @@
 import { Image } from "expo-image";
-import type { ComponentProps, ReactNode } from "react";
+import { type ComponentProps, type ReactNode, useEffect } from "react";
 import { StyleSheet, View } from "react-native";
+import Animated, {
+  Easing,
+  useAnimatedStyle,
+  useSharedValue,
+  withTiming,
+} from "react-native-reanimated";
 import { XStack, YStack } from "tamagui";
 import { NKickerQuiet, NMuted, NText, NTitle } from "@/components/journal/nocturne";
 import { CardFrame } from "@/components/share/ShareCard";
+import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { reportError } from "@/src/reportError";
 import { runsOf, spokenLine } from "./struck";
 
@@ -39,6 +46,17 @@ export function Caption({ children }: { children: string }) {
   );
 }
 
+/** The picture settles into its frame as the card lands: a breath of life, sharp at any moment it is sent. */
+function ComesNear({ children }: { children: ReactNode }) {
+  const reducedMotion = useReducedMotion();
+  const scale = useSharedValue(reducedMotion ? 1 : 1.1);
+  useEffect(() => {
+    scale.set(withTiming(1, { duration: 1100, easing: Easing.out(Easing.cubic) }));
+  }, [scale]);
+  const near = useAnimatedStyle(() => ({ transform: [{ scale: scale.get() }] }));
+  return <Animated.View style={[{ flex: 1 }, near]}>{children}</Animated.View>;
+}
+
 /** One picture of the year: the line, what it shows, and the one fact, signed for a stranger's chat. */
 export function Panel({
   width,
@@ -62,7 +80,9 @@ export function Panel({
     <CardFrame testID="chronicle-panel" width={width}>
       <YStack height={height}>
         <Caption>{caption}</Caption>
-        <View style={styles.art}>{children}</View>
+        <View style={styles.art}>
+          <ComesNear>{children}</ComesNear>
+        </View>
         <XStack
           px={12}
           pt={9}

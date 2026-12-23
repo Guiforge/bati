@@ -137,12 +137,13 @@ breaks the day someone runs the emulator in French — a `testID` never does.
 
 | Example | Where |
 |---------|-------|
-| `onboarding-hero-continue` | onboarding hero-setup screen |
-| `home-start-session` | home screen CTA, opens the offered session directly. Absent the evening of a session |
-| `home-pick-quest` | home screen link to the adventures, in place of the CTA once a session was done today |
+| `onboarding-rule-continue` | second step of the Sage's tour, on the village |
+| `home-start-session` | the recommended card, opens its page; `home-start-session-start` is its round button and starts it. Absent the evening of a session |
+| `home-done-today` | the card in its place once a session was done today |
 | `session-complete-exercise` | active exercise footer |
 | `session-victory-continue` | victory screen |
-| `tab-adventures` | bottom tab bar |
+| `tab-quests`, `tab-home`, `tab-journal` | bottom tab bar; the village is `tab-home` |
+| `train-adventures` | switch at the head of the Train tab, to the programmes |
 
 `AppButton` spreads its rest props onto the underlying Tamagui `Button`, so
 `testID` passes straight through — pass it at the call site, no component

@@ -25,8 +25,7 @@ export function continueTarget(campaign: Campaign): { href: string; anchor: bool
 }
 
 /** The village tab, with the levels that rose tonight so it plays the rise (see `formatGrown`). */
-export const villageHref = (growth: VillageGrowth[]) =>
-  `/(tabs)/village?grown=${formatGrown(growth)}`;
+export const villageHref = (growth: VillageGrowth[]) => `/(tabs)?grown=${formatGrown(growth)}`;
 
 /**
  * "Continue": the session ends and the road `continueTarget` names follows it. The victory

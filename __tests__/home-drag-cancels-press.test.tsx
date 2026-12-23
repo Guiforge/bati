@@ -1,33 +1,28 @@
 import { act, render, screen } from "@testing-library/react-native";
-import type { GestureResponderEvent } from "react-native";
+import { Dimensions, type GestureResponderEvent } from "react-native";
 import { TamaguiProvider, YStack } from "tamagui";
 
-import HomeScreen from "@/app/(tabs)/index";
+import { HomeDock } from "@/components/home/HomeDock";
 import config from "@/tamagui.config";
 
 /**
- * Home fits its viewport on most phones, so its ScrollView never scrolls and never takes a touch
- * away from the pressable under it. Tamagui fires `onPress` on release whatever the finger did in
- * between (since Tamagui 3: as long as it stays on the pressable, which the scene is big enough
- * for), so a swipe up the scene opened the quest screen. On a Fairphone 6 that navigation was
- * measured as "Home scrolls at 29 ms a frame".
+ * The dock never scrolls up or down, so nothing takes a vertical touch away from the pressable under
+ * it. Tamagui fires `onPress` on release whatever the finger did in between (since Tamagui 3: as
+ * long as it stays on the pressable), so a drag that starts on a card and means the map opened a
+ * quest. On a Fairphone 6 that navigation was measured as "Home scrolls at 29 ms a frame".
  *
  * RNTL does not run the responder negotiation, so these drive the handlers the way it does: the
- * screen's capture handler is asked on every move, and a yes terminates the pressable's press.
+ * dock's capture handler is asked on every move, and a yes terminates the pressable's press.
  */
 
-// The notice above the scene reads the database and the native module; it has its own test
-// (notice-slot.test.tsx), and a drag over Home is not about it.
+// Everything the dock holds reads the database and has its own test; a drag over it is not about that.
 jest.mock("@/components/home/NoticeSlot", () => ({ NoticeSlot: () => null }));
-jest.mock("@/components/home/RhythmLine", () => ({ RhythmLine: () => null }));
-// Home reads what it may show from the journal; a drag over it is not about that read.
-jest.mock("@/db/disclosure", () => ({ disclosure: () => Promise.resolve() }));
-jest.mock("@/hooks/useReloadOnChange", () => ({ useReloadOnChange: () => {} }));
-jest.mock("@/components/chorus/screenCues", () => ({ useScreenGuide: () => {} }));
-jest.mock("@/components/chorus/VillagerLine", () => ({ VillagerLine: () => null }));
-jest.mock("@/components/home/HomeHeader", () => ({ HomeHeader: () => null }));
-jest.mock("@/components/home/HomeStage", () => ({ HomeStage: () => null }));
-jest.mock("@/components/home/QuickActions", () => ({ QuickActions: () => null }));
+jest.mock("@/components/home/RestNote", () => ({ RestNote: () => null }));
+jest.mock("@/components/home/SessionShelf", () => ({ SessionShelf: () => null }));
+jest.mock("@/components/home/QuickActions", () => ({
+  QuickActions: () =>
+    require("react").createElement(require("react-native").View, { testID: "outings" }),
+}));
 
 let clock = 1;
 
@@ -71,10 +66,10 @@ type Handlers = {
 async function homeHandlers(): Promise<Handlers> {
   await render(
     <TamaguiProvider config={config} defaultTheme="dark">
-      <HomeScreen />
+      <HomeDock hidden={false} programmes />
     </TamaguiProvider>,
   );
-  return screen.getByTestId("home-screen").props as Handlers;
+  return screen.getByTestId("home-dock").props as Handlers;
 }
 
 /** A fresh touch that has travelled (dx, dy): does the screen take it from the press? */
@@ -83,7 +78,7 @@ function claims(home: Handlers, dx: number, dy: number) {
   return home.onMoveShouldSetResponderCapture(touch(dx, dy));
 }
 
-test("a swipe over Home is taken from the pressable under it, a tap is not", async () => {
+test("a drag over the dock is taken from the pressable under it, a tap is not", async () => {
   const home = await homeHandlers();
 
   expect(claims(home, 3, 4)).toBe(false);
@@ -122,4 +117,36 @@ test("a Tamagui pressable still presses on a release after a drag, and yields wh
   expect(onPress).toHaveBeenCalledTimes(1);
 
   expect(door.onResponderTerminationRequest(touch(0, 400))).toBe(true);
+});
+
+test("the dock steps aside for a building without unmounting: a half-set goal survives", async () => {
+  await render(
+    <TamaguiProvider config={config} defaultTheme="dark">
+      <HomeDock hidden programmes />
+    </TamaguiProvider>,
+  );
+  const dock = screen.getByTestId("home-dock", { includeHiddenElements: true });
+  expect(dock).toHaveStyle({ pointerEvents: "none" });
+  expect(dock.props.accessibilityElementsHidden).toBe(true);
+});
+
+test("a phone on its side keeps the sessions only: the outings covered the whole village", async () => {
+  const size = jest.spyOn(Dimensions, "get");
+  const mount = (width: number, height: number) => {
+    size.mockReturnValue({ width, height, scale: 2, fontScale: 1 });
+    return render(
+      <TamaguiProvider config={config} defaultTheme="dark">
+        <HomeDock hidden={false} programmes />
+      </TamaguiProvider>,
+    );
+  };
+  try {
+    const sideways = await mount(914, 411);
+    expect(sideways.queryByTestId("outings")).toBeNull();
+    await sideways.unmount();
+    // A tablet on its side has the height for both.
+    expect((await mount(1280, 800)).getByTestId("outings")).toBeTruthy();
+  } finally {
+    size.mockRestore();
+  }
 });

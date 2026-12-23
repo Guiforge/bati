@@ -203,7 +203,7 @@ describe("an upgrade building says when it appears once", () => {
   });
 });
 
-it("a style building offers the quests of its style", async () => {
+it("a style building offers the sessions of its style", async () => {
   const wizard = unbuilt({
     code: "wizard_tower",
     tier: 2,
@@ -211,5 +211,7 @@ it("a style building offers the quests of its style", async () => {
     relatedMuscle: null,
     driver: "style",
   });
-  expect(await lineOf(wizard, "en", /Find a calisthenics quest/)).toBe("Find a calisthenics quest");
+  expect(await lineOf(wizard, "en", /Find a calisthenics session/)).toBe(
+    "Find a calisthenics session",
+  );
 });

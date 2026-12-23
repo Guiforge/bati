@@ -59,7 +59,7 @@ export const COPY_FILES = [
  * only the locale keys they read (all of them, not just the XP lines and the level) are taken
  * into scope (see derivedKeys), not their own literals.
  */
-const KEY_ONLY_FILES = ["components/session/VictoryView.tsx", "components/home/HomeHeader.tsx"];
+const KEY_ONLY_FILES = ["components/session/VictoryView.tsx", "components/home/VillageHud.tsx"];
 
 /** String, comment-free literals of the shared files, as {file, text} (quotes removed). */
 export function sourceLiterals(files: readonly string[] = COPY_FILES) {

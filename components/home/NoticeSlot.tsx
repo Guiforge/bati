@@ -42,14 +42,20 @@ import { useSyncStore } from "@/stores/sync";
  * shortcut: the next notice waits for the next focus after the winner is closed, re-decide on
  * dismiss if testers find the empty slot odd.
  */
-export function NoticeSlot(props: { onLightWeekAnswered?: () => void }) {
+type SlotProps = {
+  onLightWeekAnswered?: () => void;
+  /** Only the interrupted session: a phone on its side has no room for the rest, which can wait. */
+  recoveryOnly?: boolean;
+};
+
+export function NoticeSlot(props: SlotProps) {
   // Keyed on the last sync, as Home keys this slot on the week: the React Compiler drops a
   // dependency the focus callback does not read, so a finished sync never re-read the cards.
   const lastSyncAt = useSyncStore((s) => s.lastSyncAt);
   return <Slot key={String(lastSyncAt)} {...props} />;
 }
 
-function Slot({ onLightWeekAnswered }: { onLightWeekAnswered?: () => void }) {
+function Slot({ onLightWeekAnswered, recoveryOnly = false }: SlotProps) {
   const { recoverableSession, isChecking, recoverSession, finishSession, discardSession } =
     useSessionRecovery();
   const language = useSettingsStore((s) => s.language);
@@ -143,7 +149,9 @@ function Slot({ onLightWeekAnswered }: { onLightWeekAnswered?: () => void }) {
   const all = new Set(present);
   if (!isChecking && recoverableSession) all.add("recovery");
 
-  switch (pickNotice(all)) {
+  const picked = pickNotice(all);
+  if (recoveryOnly && picked !== "recovery") return null;
+  switch (picked) {
     case "recovery":
       return recoverableSession ? (
         <SessionRecoveryCard

@@ -4,7 +4,7 @@ type: product
 status: active
 updated: 2026-10-18
 related: [vision.md, feature-overview.md, ../screens/README.md, ../gameplay/progression.md]
-sources: [app/_layout.tsx, app/(tabs)/index.tsx, app/(tabs)/village.tsx]
+sources: [app/_layout.tsx, app/(tabs)/index.tsx, components/onboarding/VillageTour.tsx]
 ---
 
 # Bati — Product Guide (Non‑Technical)
@@ -41,7 +41,7 @@ Pick a Quest → Train → Earn XP → Your village reacts → Repeat
 - **XP & Level**: Progress earned by training. XP increases your level, which grows the village.
 - **Village**: Your “fitness fingerprint” shown as one growing fantasy scene — no resources, no buildings to manage.
 - **Journal**: Your training history, stats, and progress.
-- **Tonight's quest**: Home picks one thing to offer — the quest that advances your Oath, or one covering a lagging muscle — and starts it in one tap.
+- **Recommended session**: the first card at the foot of the village — the adventure under way, the quest that advances your Oath, or one covering a lagging muscle. Its round button starts it; swipe for others.
 - **Oath (Serment)**: The single objective you choose to work toward (a streak, a number of sessions, an exercise record).
 
 ---
@@ -85,14 +85,14 @@ After workouts, Bati rewards you with:
 
 ### 5) Be told what to train tonight
 
-- Home offers one quest: the one that advances your Oath, or one covering a lagging muscle.
-- Tapping it starts the session. No second screen to confirm on.
+- The village recommends one session: the one that advances your Oath, or one covering a lagging muscle. Swipe to see others.
+- The round button starts it at once; the card itself opens its page.
 - If you have been training hard for days, a quiet line suggests an easier day. It never blocks you.
 
 ### 6) Set an objective (Oath)
 
 - Swear one objective at a time — a ready-made challenge or a custom target.
-- Track its progress on Home; fulfilling it is celebrated with a bonus on the victory screen.
+- Track its progress in the village's drawer and in the Journal; fulfilling it is celebrated with a bonus on the victory screen.
 
 ### 7) Go outside (Expeditions)
 
@@ -167,8 +167,8 @@ Preferences:
 
 ### Features by page (quick reference)
 
-- **[Onboarding](../screens/onboarding.md)** → first-time setup: language, avatar, village name.
-- **[Home](../screens/home.md)** → continue adventure, quick links, progress snapshot.
+- **[Onboarding](../screens/onboarding.md)** → one screen, then the Sage on the village: its name, the rule, where you start from.
+- **[Home](../screens/home.md)** → your village, the sessions and outings at its foot.
 - **[Quests Gallery](../screens/quests.md)** → browse workouts, narrow choices, pick a quest.
 - **[Quest Details](../screens/quest-details.md)** → understand the workout, choose difficulty, start.
 - **Expedition (session)** → live distance, moving time, pace; buzzes at the goal; recap map after.
@@ -186,25 +186,19 @@ Preferences:
 
 **Purpose:** help first‑time users set up quickly.
 
-- **Welcome / Start** (`/onboarding`)
-  - Introduces the app and begins setup.
-- **Presentation** (`/onboarding/presentation`)
-  - Explains the vibe and how the app works at a high level.
-- **Choose Avatar** (`/onboarding/choose-avatar`)
-  - Pick your character identity.
-- **Village Name** (`/onboarding/village-name`)
-  - Name your village (your “kingdom” / profile flavor).
+- **First screen** (`/onboarding/presentation`)
+  - One sentence, one button, and the way back to a hero you already have.
+- **The Sage's tour** (`/`)
+  - Name your village, learn that each session builds it, say whether you already train.
 
 ### Home
 
-**Purpose:** the dashboard to jump back into training.
+**Purpose:** your village, and a session one tap away.
 
-- **Home** (`/`)
-  - One strip at the top: your level, XP, and the village's crest (tap it to visit).
-  - The one session on offer tonight, full screen: one tap on Start, or Details to look first.
-  - Your Oath along the foot of the scene, with the rung of the ladder you are on.
-  - Quick actions under it: a walk, a run or a ride with its goal on the tile, and your last
-    quest again. Lifetime stats live in the Journal.
+- **Home** (`/`), the middle tab
+  - The village fills the screen. Tap a building to see what raises it.
+  - The plate at the top (name, level, XP) opens the village's drawer, with your Oath.
+  - At its foot: a recommended session, others to swipe to, and a walk, a run or a ride.
 
 ### Quests (workouts)
 
@@ -252,19 +246,17 @@ Preferences:
 
 **Purpose:** see the “RPG reward layer” of your training.
 
-- **Village** (`/village`)
+- **Village** (`/`), the app's home
   - Visualizes your progress as a growing village.
   - Reinforces the “train → earn → build” loop.
 
 ### What Home offers next
 
-**Purpose:** one thing to do right now, on Home.
+**Purpose:** a first card worth pressing.
 
-- An adventure in progress, else the quest that advances your Oath, else one for a lagging muscle,
-  else the gallery.
-- The button starts the session; the scene above it shows what you are about to train.
-- A rest suggestion, when one applies, is a line under it — advice, never a gate.
-- Your chosen objective lives in the oath strip. Home serves it; it does not replace it.
+- An adventure in progress, else the quest that advances your Oath, else one for a lagging muscle.
+- The cards after it: your last session, your pinned ones, then one per type of training.
+- A rest suggestion, when one applies, is a line above it — advice, never a gate.
 
 ### Settings
 

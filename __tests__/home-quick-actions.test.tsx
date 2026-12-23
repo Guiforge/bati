@@ -1,5 +1,4 @@
 import { fireEvent, render, screen, userEvent, waitFor } from "@testing-library/react-native";
-import { Dimensions } from "react-native";
 import { TamaguiProvider } from "tamagui";
 import { QuickActions } from "@/components/home/QuickActions";
 import { NON_REP_STYLE } from "@/db/workUnits";
@@ -109,12 +108,6 @@ jest.mock("@/db/outingHabit", () => ({
   getOutingHabit: () => Promise.resolve({ usual: null, longestM: null, longestSeconds: null }),
 }));
 
-const mockRecentSessions = jest.fn();
-
-jest.mock("@/db/completed", () => ({
-  getRecentSessionHistory: () => mockRecentSessions(),
-}));
-
 // The last choice of "GPS : oui / non" (`outing_gps`), which the tap reads and the dead end sets.
 let mockGps = true;
 const mockSetOutingGps = jest.fn().mockResolvedValue(undefined);
@@ -148,14 +141,6 @@ function outing(id: number, frName: string, frTitle: string) {
 const WALK = {
   id: 2,
   exercises: [{ id: 5, target: { type: "time", value: 900 }, exercise: { style: NON_REP_STYLE } }],
-};
-
-/** An indoor workout, the only kind the Replay tile offers. */
-const CHOP = {
-  id: 7,
-  enTitle: "Chop Wood",
-  frTitle: "Chop Wood",
-  exercises: [{ id: 1, target: { type: "reps", value: 10 }, exercise: { style: "strength" } }],
 };
 
 function renderRow() {
@@ -196,7 +181,6 @@ beforeEach(() => {
     .mockReset()
     .mockResolvedValue({ quest: { id: 2, exercises: [] }, level: "medium" });
   mockListOutings.mockResolvedValue([outing(2, "Course du Messager", "La Parole Doit Passer")]);
-  mockRecentSessions.mockReset().mockResolvedValue([]);
 });
 
 it("names the movement, so the hero can see which one is the run", async () => {
@@ -211,21 +195,9 @@ it("names the movement, so the hero can see which one is the run", async () => {
   expect(screen.getByText("Walk")).toBeTruthy();
   // The quest title would leave the hero tapping to find out which one they want.
   expect(screen.queryByText("La Parole Doit Passer")).toBeNull();
-  // The world's name rides under the plain word, on one truncated line.
-  expect(screen.getByText("Course du Messager").props.numberOfLines).toBe(1);
-});
-
-it("drops the world's name under 700 dp, where the tile has no room for a third line", async () => {
-  const spy = jest
-    .spyOn(Dimensions, "get")
-    .mockReturnValue({ width: 360, height: 640, scale: 2, fontScale: 1 });
-  try {
-    await renderRow();
-    await screen.findByText("Run");
-    expect(screen.queryByText("Course du Messager")).toBeNull();
-  } finally {
-    spy.mockRestore();
-  }
+  // The world's name is said to a screen reader, and drawn nowhere: the tile is two short lines.
+  expect(screen.queryByText("Course du Messager")).toBeNull();
+  expect(tile("Course du Messager")).toBeTruthy();
 });
 
 it("says it starts, rather than wearing the label it had when it only opened a screen", async () => {
@@ -358,23 +330,6 @@ it("writes the goal on the tile, and changes it from the tile without leaving", 
   );
   // Setting the goal is not leaving: the chip sits inside a tile that starts a GPS.
   expect(mockStartSession).not.toHaveBeenCalled();
-});
-
-it("replays the last workout in one tap, at the level it was saved at", async () => {
-  mockRecentSessions.mockResolvedValue([{ questId: 7 }]);
-  mockLoadConfiguredQuest.mockImplementation(async (id: number) =>
-    id === 7
-      ? { quest: CHOP, level: "hard", config: null }
-      : { quest: { id, exercises: [] }, level: "medium" },
-  );
-
-  await renderRow();
-  await userEvent.press(await screen.findByLabelText("Replay Chop Wood"));
-
-  await waitFor(() => expect(mockStartSession).toHaveBeenCalledWith(CHOP, "hard"));
-  expect(mockPush).toHaveBeenCalledWith("/session");
-  // A workout, so no position is asked for.
-  expect(mockRequestPermission).not.toHaveBeenCalled();
 });
 
 it("renders nothing at all when there is nothing to start", async () => {

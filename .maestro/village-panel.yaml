@@ -23,12 +23,12 @@ appId: com.guiforge.bati.dev
 - runFlow: subflows/seed-hero.yaml
 
 - tapOn:
-    id: "tab-village"
+    id: "tab-home"
     waitToSettleTimeoutMs: 500
 - assertVisible:
     id: "village-screen"
 - assertVisible:
-    id: "village-title"
+    id: "village-hud-name"
 - tapOn:
     id: "village-drawer-open"
     waitToSettleTimeoutMs: 500
@@ -48,7 +48,7 @@ appId: com.guiforge.bati.dev
 - assertNotVisible:
     id: "village-drawer"
 - assertNotVisible:
-    id: "village-title"
+    id: "village-hud-name"
 - takeScreenshot: village-panel-2-open
 
 # --- 2. a linked row pushes a screen; Back returns to the same open panel ---------------
@@ -75,7 +75,7 @@ appId: com.guiforge.bati.dev
     id: "iso-bulle-nom"
 - extendedWaitUntil:
     visible:
-      id: "village-title"
+      id: "village-hud-name"
     timeout: 5000
 - assertVisible:
     id: "village-screen"

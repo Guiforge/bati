@@ -21,8 +21,8 @@ jest.mock("@/db/outingHabit", () => ({
 }));
 jest.mock("@/src/reportError", () => ({ reportError: jest.fn() }));
 jest.mock("@/stores/settings", () => ({
-  useSettingsStore: (selector: (s: { language: string }) => unknown) =>
-    selector({ language: "en" }),
+  useSettingsStore: (selector: (s: { language: string; hapticsEnabled: boolean }) => unknown) =>
+    selector({ language: "en", hapticsEnabled: true }),
 }));
 
 let mockOn = true;
@@ -151,4 +151,22 @@ test("the screen under the sheet hears the chip live, at open and on every tap",
   expect(onGps).toHaveBeenLastCalledWith(false);
   await fireEvent.press(screen.getByTestId("gps-chip"));
   expect(onGps).toHaveBeenLastCalledWith(true);
+});
+
+test("says what the goal does, and names the one typed instead of a bare Done", async () => {
+  await mount({ type: "distance", metres: 5000 });
+  expect(screen.getByTestId("goal-what-happens")).toHaveTextContent(
+    /buzzes and the outing goes on/,
+  );
+  expect(screen.queryByText("Done")).toBeNull();
+  await fireEvent.changeText(screen.getByPlaceholderText(/./), "3");
+  expect(screen.getByText(/^Aim for 3.* km$/)).toBeTruthy();
+});
+
+test("without GPS nothing buzzes, so the sheet does not promise it", async () => {
+  mockOn = false;
+  await mount({ type: "time", seconds: 1800 });
+  await waitFor(() =>
+    expect(screen.getByTestId("goal-what-happens")).toHaveTextContent(/A bar fills up/),
+  );
 });

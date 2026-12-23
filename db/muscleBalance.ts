@@ -342,7 +342,7 @@ async function getMusclesTrainedYesterday(): Promise<Set<MuscleCode>> {
 }
 
 /** When the hero last trained on each quest they have done, in epoch seconds. */
-async function getLastWorkoutByQuest(): Promise<Map<number | null, number>> {
+export async function getLastWorkoutByQuest(): Promise<Map<number | null, number>> {
   const rows = await db
     .select({
       questId: completedQuest.questId,
@@ -355,7 +355,7 @@ async function getLastWorkoutByQuest(): Promise<Map<number | null, number>> {
 }
 
 /** Quests written for an advanced hero, read on every slot and not only the weak-area ones. */
-async function getAdvancedQuestIds(): Promise<Set<number>> {
+export async function getAdvancedQuestIds(): Promise<Set<number>> {
   const rows = await db
     .select({ questId: questExercises.questId, difficulty: exercises.difficulty })
     .from(questExercises)

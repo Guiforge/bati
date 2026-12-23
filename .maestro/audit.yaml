@@ -31,25 +31,16 @@ tags:
     optional: true
 - takeScreenshot: 01-home-top
 - swipe:
-    start: 50%, 75%
-    end: 50%, 45%
-    duration: 600
+    from:
+      id: "home-shelf"
+    direction: LEFT
 - waitForAnimationToEnd:
     timeout: 2000
-- takeScreenshot: 02-home-scrolled
-- swipe:
-    start: 50%, 75%
-    end: 50%, 10%
-    duration: 600
-- waitForAnimationToEnd:
-    timeout: 2000
-- takeScreenshot: 03-home-bottom
+- takeScreenshot: 02-home-swiped
 
 # --- The oath ---------------------------------------------------------------
-- scrollUntilVisible:
-    element:
-      id: "home-oath-card"
-    direction: DOWN
+- tapOn:
+    id: "tab-journal"
     optional: true
 - tapOn:
     id: "home-oath-card"
@@ -64,7 +55,10 @@ tags:
 
 # --- Adventures -------------------------------------------------------------
 - tapOn:
-    id: "tab-adventures"
+    id: "tab-quests"
+    optional: true
+- tapOn:
+    id: "train-adventures"
     optional: true
 - extendedWaitUntil:
     visible:
@@ -157,7 +151,7 @@ tags:
 
 # --- Village ----------------------------------------------------------------
 - tapOn:
-    id: "tab-village"
+    id: "tab-home"
     optional: true
 - extendedWaitUntil:
     visible:

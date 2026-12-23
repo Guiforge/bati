@@ -21,6 +21,7 @@ import {
   buildingLevelThresholds,
   type ExerciseStyle,
   type MuscleCode,
+  muscleToBuilding,
 } from "./schema";
 import {
   type FlameChip,
@@ -237,6 +238,21 @@ export async function getDominantSportOverlay(): Promise<DominantSportOverlay> {
 export const BUILDING_LABELS: Record<BuildingCode, Localized> = localizedTable(
   (l) => l.village.buildings,
 );
+
+/**
+ * The building a session raises most: the one behind the muscle most of its movements train. Null
+ * when none is tagged with a muscle (mobility, an outing). Same tags as the levels below,
+ * so the card never names a building the session does not feed.
+ */
+export function mainBuilding(
+  movements: readonly { muscles: readonly MuscleCode[] }[],
+): BuildingCode | null {
+  const counts = new Map<MuscleCode, number>();
+  for (const m of movements.flatMap((e) => e.muscles)) counts.set(m, (counts.get(m) ?? 0) + 1);
+  // A tie goes to the first one trained: `sort` is stable and a Map keeps its order.
+  const top = [...counts].sort((a, b) => b[1] - a[1])[0];
+  return top ? muscleToBuilding[top[0]] : null;
+}
 
 /** What raises a building, so the detail sheet can answer "why is it at this level". */
 export type BuildingDriver =

@@ -16,8 +16,8 @@ Maintained per the [wiki protocol](../meta/wiki-protocol.md).
 
 **Entry**
 
-- [onboarding.md](onboarding.md) — first-run setup → Home
-- [home.md](home.md) — launch pad (level, current adventure, navbar)
+- [onboarding.md](onboarding.md) — first screen, then the Sage on the village
+- [home.md](home.md) — the village, with the sessions at its foot, and the three tabs
 
 **Quests (quick workout)**
 

@@ -35,12 +35,11 @@ bati/
 ├── app/                         # Expo Router screens/navigation
 │   ├── _layout.tsx              # Root providers, dark-only theme, onboarding redirect
 │   ├── (tabs)/                  # Main tabs
-│   │   ├── index.tsx            # Home
+│   │   ├── index.tsx            # Home: the village and its dock
 │   │   ├── quests/index.tsx     # Quest gallery
 │   │   ├── quests/[id].tsx      # Quest details
 │   │   ├── adventures/index.tsx # Adventure gallery
 │   │   ├── adventures/[id].tsx  # Adventure details
-│   │   ├── village.tsx          # Village tab
 │   │   └── journal/             # History + session details
 │   ├── exercises/[id].tsx       # Exercise details
 │   ├── onboarding/              # First-run flow

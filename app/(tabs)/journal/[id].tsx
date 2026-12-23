@@ -67,7 +67,7 @@ export default function SessionDetailScreen() {
   const goBack = useCallback(() => {
     if (!fromVillage) return router.back();
     router.dismissTo("/journal");
-    router.navigate("/(tabs)/village" as never);
+    router.navigate("/(tabs)" as never);
   }, [router, fromVillage]);
   useFocusEffect(
     useCallback(() => {
@@ -142,7 +142,7 @@ export default function SessionDetailScreen() {
   return (
     <YStack flex={1} bg="bgDark">
       {/* The window does not resize under the keyboard here, so without this the note editor and
-          its Save and Cancel sat under it and the hero typed blind. Same pairing as village-setup. */}
+          its Save and Cancel sat under it and the hero typed blind. Same pairing as the name step of the tour (VillageTour). */}
       <KeyboardAvoidingView
         behavior={Platform.OS === "ios" ? "padding" : "height"}
         style={{ flex: 1 }}

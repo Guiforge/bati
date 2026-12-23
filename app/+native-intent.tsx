@@ -22,5 +22,6 @@ export function redirectSystemPath({ path }: { path: string; initial: boolean })
     if (!MULTIPLAYER_ENABLED) return "/";
     return `/pairing?n=${holdIncomingLink(path)}`;
   }
-  return path;
+  // The village moved to the opening tab: a link kept from before still lands on it.
+  return path.replace(/^(?:bati:\/\/)?\/*village(?=\?|$)/, "/");
 }

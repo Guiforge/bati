@@ -48,7 +48,7 @@ appId: com.guiforge.bati.dev
 - assertVisible:
     id: "village-claim"
 - assertNotVisible:
-    id: "village-title"
+    id: "village-hud-name"
 - takeScreenshot: village-eos-3-panel-open
 
 # Not evolved yet: the button is still there. Nothing was written without the tap.
@@ -61,7 +61,7 @@ appId: com.guiforge.bati.dev
     id: "iso-bulle-nom"
 - extendedWaitUntil:
     visible:
-      id: "village-title"
+      id: "village-hud-name"
     timeout: 5000
 - takeScreenshot: village-eos-4-closed
 
@@ -73,12 +73,12 @@ appId: com.guiforge.bati.dev
 - assertVisible:
     id: "journal-screen"
 - tapOn:
-    id: "tab-village"
+    id: "tab-home"
     waitToSettleTimeoutMs: 500
 - assertVisible:
     id: "village-screen"
 - assertVisible:
-    id: "village-title"
+    id: "village-hud-name"
 - assertNotVisible:
     id: "iso-bulle-nom"
 - takeScreenshot: village-eos-5-returned

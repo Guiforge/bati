@@ -21,12 +21,12 @@ appId: com.guiforge.bati.dev
 
 # --- Earn something worth logging -------------------------------------------
 
-# Home's Start opens the offered session directly; `quest-start` only shows when the quest
+# The card's round button opens the offered session directly; `quest-start` only shows when the quest
 # reads the position and Start went to its screen instead.
 - assertVisible:
     id: "home-start-session"
 - tapOn:
-    id: "home-start-session"
+    id: "home-start-session-start"
 - tapOn:
     id: "quest-start"
     optional: true

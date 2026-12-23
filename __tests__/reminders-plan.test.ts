@@ -363,7 +363,7 @@ describe("planReminders: every case the Home has", () => {
   });
 
   test("the gallery, when nothing else would load", () => {
-    expect(titleFor({ kind: "gallery", trained: false })).toBe("reminders.gallery.0 {}");
+    expect(titleFor({ kind: "gallery" })).toBe("reminders.gallery.0 {}");
   });
 });
 

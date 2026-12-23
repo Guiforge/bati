@@ -22,10 +22,10 @@ appId: com.guiforge.bati.dev
 - assertVisible:
     id: "home-start-session"
 
-# Home's one tap: on a cleared state the stage offers a workout (a lagging muscle, or the
+# The recommended card's round button: on a cleared state it offers a workout (a lagging muscle, or the
 # onboarding's own first session) and Start opens its session directly.
 - tapOn:
-    id: "home-start-session"
+    id: "home-start-session-start"
 
 # Unless the offered quest reads the position: then Start only opens the quest screen, where
 # the location notice is, and the session starts from there.
@@ -37,7 +37,7 @@ appId: com.guiforge.bati.dev
 
 # --- Full circle ------------------------------------------------------------
 
-# Back on home, with the session banked: the day is done, so the stage offers no session to
-# start, only the way to the adventures (docs/design/audits/2026-10-11-onboarding.md, F5).
+# Back on home, with the session banked: the day is done, so the first card says so and
+# recommends nothing (docs/design/audits/2026-10-11-onboarding.md, F5).
 - assertVisible:
-    id: "home-pick-quest"
+    id: "home-done-today"

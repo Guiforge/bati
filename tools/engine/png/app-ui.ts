@@ -407,11 +407,11 @@ function bottomBands(out: Raster, px: number, mapH: number, level: number): void
     2,
   );
 
-  // the tab bar (60 + inset, surface2 (bgLight), border top borderStrong, pt 6, labels 12 / 700; the village tab active)
+  // the tab bar (HAUTEUR_BARRE + inset, surface2 (bgLight), border top borderStrong, pt 6, labels 12 / 700; the village tab active)
   const bar = strip + HAUTEUR_BANDEAU;
   fill(rounded(0, dp(bar), out.w, dp(HAUTEUR_BARRE + APP_SCREEN.insetBottom), 0), "surface2");
   fill(rounded(0, dp(bar), out.w, dp(1), 0), "borderStrong");
-  const tabs = ["home", "adventures", "quests", "village", "journal"] as const;
+  const tabs = ["train", "village", "journal"] as const;
   const cell = APP_SCREEN.w / tabs.length;
   tabs.forEach((id, i) => {
     const colour = id === "village" ? "resourceGold" : "text";

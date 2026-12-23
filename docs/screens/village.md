@@ -1,14 +1,17 @@
 ---
 title: Village
 type: screen
-route: /village
+route: /
 status: active
-updated: 2026-12-20
+updated: 2026-12-23
 related: [../gameplay/progression.md, ../gameplay/boss-fights.md, ../gameplay/villagers.md]
-sources: [app/(tabs)/village.tsx, components/village/, src/village/, stores/session.ts, constants/villageAnchors.ts, db/village.ts, db/crest.ts, db/crestRules.ts, db/milestone.ts]
+sources: [app/(tabs)/index.tsx, components/village/, src/village/, stores/session.ts, constants/villageAnchors.ts, db/village.ts, db/crest.ts, db/crestRules.ts, db/milestone.ts]
 ---
 
-# Village (`/village`)
+# Village (`/`)
+
+The village is the app's [home](home.md) since December 2026: that page owns the strip over the map
+and the dock at its foot. This one owns the map, its panels, the drawer and what they say.
 
 ## Purpose
 

@@ -217,7 +217,7 @@ opts into `fontFamily="nocturne"` (Inter), since a font is not a theme value.
 ### Panels, not shadows
 
 - Default border: 1px `$borderStrong`, or `$glassBorder` on glass. The one hero card of a screen
-  (Home's quest stage, the Victory card) takes 1.5px.
+  (Home's recommended session, the Victory card) takes 1.5px.
 - `$borderStrong` is 1.71:1 on `$bgDark`: decorative. A control is recognised by its fill and
   shape, never by its border alone.
 - Avoid thick white/off-white border accents on cards and buttons.
@@ -349,8 +349,8 @@ rather than rounding.
   derives the label colour and forbids `pressStyle`, `rounded` and `bg` overrides.
 - Every button label is set in the title font (`$heading`, 20/700). The seal: radius `$3`, sides
   in `$borderStrong`, a 3px bottom edge in `$primaryEdge`, label in `$onPrimary`. Pressed, it moves down 2px and the edge takes the fill colour.
-- **Every primary action is the seal**, session included: Home's Start (56 px) is an `AppButton`,
-  and so are the session's Done and the rest screen's "I'm ready", at 64 px with a 24 px label.
+- **Every primary action is the seal**, session included: the session's Done and the rest screen's "I'm ready" are `AppButton`s, at 64 px with a 24 px label. The one
+  exception is Home's recommended session, started by the round braise button on its card.
   Past its target, Done turns `$success`: no edge, label in ink. No extra glow.
 - Label colour follows the fill: `$onPrimary` on the braise, `$text` on the outline, ink
   (`$bgDark`) on `$success`, `$warning` and `$resourceGold`, `$onError` on `$error`.

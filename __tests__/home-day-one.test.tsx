@@ -1,4 +1,4 @@
-import { render, screen, waitFor } from "@testing-library/react-native";
+import { act, fireEvent, render, screen, waitFor } from "@testing-library/react-native";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 import { TamaguiProvider } from "tamagui";
 import "@/i18n";
@@ -6,12 +6,11 @@ import config from "@/tamagui.config";
 import { createTestDb, clientMock as mockClient } from "./helpers/testDb";
 
 /**
- * Home reads what it may show from the journal (db/disclosure.ts): 0, 1 and 3 sessions give three
- * different Homes, and on day one there are at most ten touch targets (14 before P-05).
+ * The village home reads what it may show from the journal (db/disclosure.ts): 0, 1 and 3 sessions
+ * give three different homes, and the tour gives a fourth with nothing to start on it.
  *
- * The real HomeHeader, HomeStage, OathStrip, QuickActions, VillagerLine and NoticeSlot are
- * rendered over a real database. `home-drag-cancels-press.test.tsx` mocks them to `null`, which
- * would count zero targets.
+ * The real VillageScene, HomeDock, SessionShelf and QuickActions are rendered over a real database,
+ * at 360x640, the smallest window Bati is drawn for.
  */
 
 // The first require pulls the whole Home tree: slow on a cold cache.
@@ -22,14 +21,22 @@ const mockDb = createTestDb();
 jest.mock("@/db/client", () => mockClient(mockDb));
 // One router object: a new one per render would re-run every loader keyed on it.
 const mockRouter = { push: jest.fn() };
+let mockParams: { grown?: string } = {};
+const mockNavigation = { addListener: jest.fn(() => () => undefined) };
 jest.mock("expo-router", () => ({
   useRouter: () => mockRouter,
+  useLocalSearchParams: () => mockParams,
+  useNavigation: () => mockNavigation,
   usePathname: () => "/",
   useIsFocused: () => true,
   useFocusEffect: (effect: () => undefined | (() => void)) => {
     const { useEffect } = require("react");
     useEffect(effect, [effect]);
   },
+}));
+jest.mock("@/components/common/Toast", () => ({
+  ...jest.requireActual("@/components/common/Toast"),
+  useToast: () => ({ showError: jest.fn() }),
 }));
 // The sync account lives in the secure store, which a test has none of: no account, no notice.
 jest.mock("@/src/deviceSync", () => ({
@@ -42,6 +49,20 @@ jest.mock("@/src/deviceSync", () => ({
 jest.mock("@/modules/bati-reminders", () => ({
   isAvailable: () => false,
   getState: () => ({ enabled: false, log: [] }),
+}));
+// The app draws the iso map; jest turns it off by default.
+jest.mock("@/constants/isoPoc", () => ({
+  ...jest.requireActual("@/constants/isoPoc"),
+  INTEGRATION: true,
+}));
+// The map stands in by the two props it shares with the page: it says when the hero pinches in, and
+// is told to come back.
+const mockMap: { onWalk?: (walking: boolean) => void; recentre?: number } = {};
+jest.mock("@/components/village/engine/VillageMap", () => ({
+  VillageMap: (props: typeof mockMap) => {
+    Object.assign(mockMap, { onWalk: props.onWalk, recentre: props.recentre });
+    return null;
+  },
 }));
 jest.mock("@/modules/bati-location", () => ({
   getPermissionStatus: async () => ({ granted: true, canAskAgain: false }),
@@ -56,24 +77,6 @@ function logSessions(n: number): void {
   for (let i = 1; i <= n; i++) {
     insert.run(i, Math.floor(Date.now() / 1000) - i * 86400 * 2);
   }
-}
-
-/** Every host node a thumb or TalkBack can press: role button, link or imagebutton. */
-type Json = { props?: Record<string, unknown>; children?: (Json | string)[] | null };
-
-/** Every host node a thumb or TalkBack can press: role button, link or imagebutton. */
-function targets(): Json[] {
-  const found: Json[] = [];
-  const walk = (node: Json | Json[] | null) => {
-    if (node === null) return;
-    if (Array.isArray(node)) return node.forEach(walk);
-    if (["button", "link", "imagebutton"].includes(String(node.props?.accessibilityRole))) {
-      found.push(node);
-    }
-    for (const child of node.children ?? []) if (typeof child !== "string") walk(child);
-  };
-  walk(screen.toJSON() as Json | Json[] | null);
-  return found;
 }
 
 async function mountHome() {
@@ -91,73 +94,117 @@ async function mountHome() {
       </TamaguiProvider>
     </SafeAreaProvider>,
   );
-  // Everything Home reads has landed once the outing tiles are on screen.
-  await waitFor(() => expect(screen.getAllByLabelText(/^Start: /).length).toBeGreaterThan(0));
 }
 
-afterAll(() => mockDb.close());
+const mapUp = () => waitFor(() => expect(screen.getByTestId("village-screen")).toBeTruthy());
+
+const settled = async () => {
+  await mapUp();
+  // Everything the dock reads has landed once the outing tiles are on screen.
+  await waitFor(() => expect(screen.getByTestId("home-outings")).toBeTruthy());
+  await waitFor(() => expect(screen.getByTestId("home-shelf")).toBeTruthy());
+  await waitFor(() => expect(screen.getByTestId("village-hud")).toBeTruthy());
+};
+
+const setTour = (tour: boolean) => {
+  const { useUserStore } = require("@/stores/user") as typeof import("@/stores/user");
+  useUserStore.setState({ tour, villageName: "Rochebrune", hasFinishedOnboarding: true });
+};
+
 beforeEach(() => {
-  mockDb.sqlite.exec("DELETE FROM user_preferences WHERE key = 'oath'");
+  mockParams = {};
+  setTour(false);
+});
+afterAll(() => mockDb.close());
+
+test("during the tour the Sage is alone on the village: no session, no strip", async () => {
+  logSessions(0);
+  setTour(true);
+  await mountHome();
+  await mapUp();
+
+  expect(screen.getByTestId("village-tour")).toBeTruthy();
+  expect(screen.queryByTestId("home-dock")).toBeNull();
+  expect(screen.queryByTestId("village-hud")).toBeNull();
 });
 
-test("day one: no level, no oath strip, goal chips on the tiles, no replay, at most ten targets", async () => {
+test("day one: several sessions, one recommended, and no level, flame or programme door yet", async () => {
   logSessions(0);
   await mountHome();
+  await settled();
 
-  expect(screen.queryByTestId("home-oath-card")).toBeNull();
+  expect(screen.getByTestId("village-hud-name")).toHaveTextContent("Rochebrune");
+  expect(screen.getAllByText("Recommended")).toHaveLength(1);
+  await waitFor(() => expect(screen.getAllByTestId(/^home-shelf-\d+$/).length).toBeGreaterThan(1));
+  expect(screen.getByTestId("home-all-sessions")).toBeTruthy();
   expect(screen.getAllByLabelText(/^Goal for/).length).toBeGreaterThan(0);
-  expect(screen.queryByTestId("home-replay")).toBeNull();
-  expect(screen.queryByText(/^Level \d+/)).toBeNull();
-  // The day-one guide is drawn before counting: a Home nobody sees would count fewer.
-  await waitFor(() => expect(screen.getByTestId("villager-line-block")).toBeTruthy());
-  expect(targets().length).toBeLessThanOrEqual(10);
-  // Settings, village, stage door, Start, Details, three outing tiles and their three goal chips. A guide on Home is a plain
-  // `VillagerLine`, not the tappable cameo the Village draws, so it is not a target. Exact, so a
-  // regression is loud.
-  expect(targets().map((n) => n.props?.testID ?? n.props?.accessibilityLabel)).toHaveLength(10);
+  expect(screen.queryByTestId("village-hud-level")).toBeNull();
+  expect(screen.queryByTestId("village-hud-flame")).toBeNull();
+  expect(screen.queryByTestId("home-programmes")).toBeNull();
 });
 
-test("after one session: the level and the goal chips are there, the oath strip is not", async () => {
+test("after one session: the level, and the door to the programmes", async () => {
   logSessions(1);
   await mountHome();
+  await settled();
 
-  await waitFor(() => expect(screen.getByText(/^Level \d+/)).toBeTruthy());
-  expect(screen.getAllByLabelText(/^Goal for/).length).toBeGreaterThan(0);
-  expect(screen.queryByTestId("home-oath-card")).toBeNull();
+  await waitFor(() => expect(screen.getByTestId("village-hud-level")).toBeTruthy());
+  expect(screen.getByTestId("home-programmes")).toBeTruthy();
 });
 
-test("after three sessions: the oath strip invites", async () => {
-  logSessions(3);
-  await mountHome();
-
-  await waitFor(() => expect(screen.getByTestId("home-oath-card")).toBeTruthy());
-});
-
-test("an oath sworn before the third session keeps its strip", async () => {
-  logSessions(1);
-  mockDb.sqlite
-    .prepare("INSERT OR REPLACE INTO user_preferences (key, value) VALUES ('oath', ?)")
-    .run(
-      JSON.stringify({
-        metric: "sessions",
-        exerciseId: null,
-        target: 10,
-        swornAt: "2026-01-01T00:00:00.000Z",
-        fulfilledAt: null,
-      }),
-    );
-  await mountHome();
-
-  await waitFor(() => expect(screen.getByTestId("home-oath-card")).toBeTruthy());
-});
-
-test("Home's sections never share a key", async () => {
-  // The three sections are keyed on the light-week revision to remount together; one bare number
-  // on all three put React's duplicate-key toast on every dev launch.
-  const error = jest.spyOn(console, "error").mockImplementation(() => {});
+test("behind the splash of a first launch, nothing is drawn and no guide is spent", async () => {
+  // Expo Router mounts the opening tab before the root layout can send the hero to the first screen.
+  // The Sage's line was cued, drawn and marked seen there, so a new hero never read it.
+  const { useUserStore } = require("@/stores/user") as typeof import("@/stores/user");
+  const { useChorusStore } = require("@/stores/chorus") as typeof import("@/stores/chorus");
+  useChorusStore.setState({ current: null });
   logSessions(0);
+  useUserStore.setState({ hasFinishedOnboarding: false });
   await mountHome();
-  const duplicates = error.mock.calls.filter((c) => String(c[0]).includes("same key"));
-  error.mockRestore();
-  expect(duplicates).toEqual([]);
+  await act(async () => {
+    await new Promise((resolve) => setTimeout(resolve, 200));
+  });
+  expect(screen.queryByTestId("village-screen")).toBeNull();
+  expect(useChorusStore.getState().current).toBeNull();
+});
+
+test("over the victory screen the dock is put away, and nowhere else once a session is finished", async () => {
+  const { useSessionStore } = require("@/stores/session") as typeof import("@/stores/session");
+  logSessions(1);
+  useSessionStore.setState({ status: "finished" });
+  const dock = () => screen.getByTestId("home-dock", { includeHiddenElements: true });
+
+  // Back from the victory screen leaves "finished" behind it: the home itself keeps its sessions.
+  await mountHome();
+  await mapUp();
+  expect(dock()).toHaveStyle({ pointerEvents: "box-none" });
+
+  // "See your village": a session started from here took the victory's place, and its note.
+  mockParams = { grown: "forge:1:2" };
+  await screen.unmount();
+  await mountHome();
+  await mapUp();
+  expect(dock()).toHaveStyle({ pointerEvents: "none" });
+  useSessionStore.setState({ status: "idle" });
+});
+
+test("pinched in, only the strip stays over the village, and one button brings the dock back", async () => {
+  logSessions(1);
+  await mountHome();
+  await settled();
+  const dock = () => screen.getByTestId("home-dock", { includeHiddenElements: true });
+  await waitFor(() => expect(mockMap.onWalk).toBeDefined());
+  expect(screen.queryByTestId("home-dock-return")).toBeNull();
+
+  await act(async () => mockMap.onWalk?.(true));
+  expect(dock()).toHaveStyle({ pointerEvents: "none" });
+  expect(screen.getByTestId("village-hud")).toBeTruthy();
+
+  const before = mockMap.recentre ?? 0;
+  await fireEvent.press(screen.getByLabelText("Back to the sessions"));
+  expect(mockMap.recentre).toBe(before + 1);
+
+  await act(async () => mockMap.onWalk?.(false));
+  expect(dock()).toHaveStyle({ pointerEvents: "box-none" });
+  expect(screen.queryByTestId("home-dock-return")).toBeNull();
 });

@@ -18,8 +18,9 @@ import { Paragraph } from "@/components/common/Paragraph";
 import { Recitatif } from "@/components/common/Recitatif";
 import { Skeleton, SkeletonCard } from "@/components/common/Skeleton";
 import { Text } from "@/components/common/Text";
+import { TrainSwitch } from "@/components/common/TrainSwitch";
 import { ForgeButton } from "@/components/forge/ForgeButton";
-import { Dumbbell, Map as MapIcon, Star } from "@/components/icons";
+import { BookOpen, Star } from "@/components/icons";
 import { type ArtSource, getExerciseThumb, getQuestAsset } from "@/constants/assetMap";
 import {
   type ExerciseColorTokens,
@@ -814,8 +815,6 @@ export default function QuestsGallery() {
     setVisibleCount((c) => Math.min(c + PAGE_SIZE, filtered.length));
   };
 
-  const title = t("quests.gallery_title");
-
   const onPressQuest = (id: number) => router.push(`/quests/${id}` as never);
 
   // The card moves to the top as the star fills: `favourites` feeds `galleryOrder` through the
@@ -845,23 +844,8 @@ export default function QuestsGallery() {
     <YStack flex={1} bg="bgDark">
       {/* Fixed Header - stays in place */}
       <YStack bg="bgDark" pt={insets.top + 12} px="5" pb="3" gap="1">
-        {/* Title Row */}
-        {/* The title gives way, never the actions: nothing in this row could shrink, so the
-            count chip plus two 36dp buttons pushed the "+" off the right edge. */}
         <XStack items="center" justify="space-between" gap="2">
-          <XStack items="center" gap="2" flex={1} minW={0}>
-            <MapIcon size={18} color="text" strokeWidth={2.5} />
-            <Text
-              flex={1}
-              fontFamily="heading"
-              fontWeight="700"
-              fontSize={20}
-              color="text"
-              numberOfLines={1}
-            >
-              {title}
-            </Text>
-          </XStack>
+          <TrainSwitch active="quests" />
           <XStack items="center" gap="2">
             {/* The catalogue: the only way to ask "what does Bati know about rows?" without
                 first finding a quest that happens to contain one (roadmap 4.22). */}
@@ -874,19 +858,12 @@ export default function QuestsGallery() {
               accessibilityRole="button"
               accessibilityLabel={t("exercises.catalogue_title")}
             >
-              <Dumbbell size={18} color="text" strokeWidth={2.5} />
+              {/* Not the dumbbell: that is the tab this page is on. */}
+              <BookOpen size={18} color="text" strokeWidth={2.5} />
             </AppIconButton>
             <ForgeButton section="quests" />
           </XStack>
         </XStack>
-        {/* The count leaves the title row: beside the catalogue and "Create" it cut the title to
-            "Qu…", at 100 % text as at 130 %. */}
-        <Text color="textSecondary" fontSize={13} fontWeight="600">
-          {t("quests.count", { count: filtered.length })}
-        </Text>
-        <Text color="textSecondary" fontSize={13}>
-          {t("quests.gallery_subtitle")}
-        </Text>
       </YStack>
 
       <VillagerLine owner="quests" />

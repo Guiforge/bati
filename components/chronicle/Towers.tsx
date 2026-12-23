@@ -1,16 +1,50 @@
 import { Image } from "expo-image";
+import { type ReactNode, useEffect } from "react";
 import { View } from "react-native";
+import Animated, {
+  Easing,
+  useAnimatedStyle,
+  useSharedValue,
+  withDelay,
+  withTiming,
+} from "react-native-reanimated";
 import Svg, { Circle, G, Path, Rect } from "react-native-svg";
 import { NMuted } from "@/components/journal/nocturne";
 import { getDateTimeFormat } from "@/constants/dateFormatters";
 import { rawColors } from "@/constants/rawColors";
 import { bestMonth, type ChronicleMonth, catMonth } from "@/db/chroniclePanels";
+import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { useSettingsStore } from "@/stores/settings";
 import { monthName } from "./monthWords";
+import { LEAP_MS, RISE_MS } from "./panels";
 
 const LETTERS = 26;
 /** The sprite's third pose, sitting: 115 of its 471 px across, from 350. */
 const CAT = { sheet: 471, from: 350, width: 115, height: 128, foot: 127 };
+
+/** The towers come up from the ground. */
+function Rise({
+  ground,
+  still,
+  children,
+}: {
+  ground: number;
+  still: boolean;
+  children: ReactNode;
+}) {
+  const up = useSharedValue(still ? 1 : 0);
+  useEffect(() => {
+    up.set(withTiming(1, { duration: RISE_MS, easing: Easing.out(Easing.cubic) }));
+  }, [up]);
+  const rising = useAnimatedStyle(() => ({ transform: [{ scaleY: up.get() }] }));
+  return (
+    <Animated.View
+      style={[{ position: "absolute", transformOrigin: ["50%", ground, 0] }, still ? null : rising]}
+    >
+      {children}
+    </Animated.View>
+  );
+}
 
 /** A tower per month, a stone per session, under one lit window. A month without one keeps its place, and nothing else. */
 export function Towers({
@@ -26,6 +60,8 @@ export function Towers({
   small?: boolean;
 }) {
   const language = useSettingsStore((s) => s.language);
+  const reducedMotion = useReducedMotion();
+  const still = small || reducedMotion;
   const ground = height - LETTERS;
   const slot = (width - 20) / months.length;
   const alone = months.length === 1 && !small;
@@ -85,25 +121,29 @@ export function Towers({
           </>
         )}
         <Rect y={ground} width={width} height={LETTERS} fill={rawColors.bgDark} />
-        {built.map(({ month, wall, stones, crown: parapet, lit, gold }) =>
-          month.sessions === 0 ? null : (
-            <G key={month.start.getTime()}>
-              <Path d={wall} fill={rawColors.isoPathShadow} />
-              <Path
-                d={stones}
-                fill={gold ? rawColors.isoPierreChaudeClair : rawColors.isoPathLight}
-              />
-              <Path
-                d={parapet}
-                fill={gold ? rawColors.isoPierreChaudeMoyen : rawColors.isoPathDark}
-                stroke={rawColors.bgDark}
-                strokeWidth={1}
-              />
-              <Path d={lit} fill={gold ? rawColors.resourceGold : rawColors.isoFlammeCoeur} />
-            </G>
-          ),
-        )}
       </Svg>
+      <Rise ground={ground} still={still}>
+        <Svg width={width} height={height}>
+          {built.map(({ month, wall, stones, crown: parapet, lit, gold }) =>
+            month.sessions === 0 ? null : (
+              <G key={month.start.getTime()}>
+                <Path d={wall} fill={rawColors.isoPathShadow} />
+                <Path
+                  d={stones}
+                  fill={gold ? rawColors.isoPierreChaudeClair : rawColors.isoPathLight}
+                />
+                <Path
+                  d={parapet}
+                  fill={gold ? rawColors.isoPierreChaudeMoyen : rawColors.isoPathDark}
+                  stroke={rawColors.bgDark}
+                  strokeWidth={1}
+                />
+                <Path d={lit} fill={gold ? rawColors.resourceGold : rawColors.isoFlammeCoeur} />
+              </G>
+            ),
+          )}
+        </Svg>
+      </Rise>
       {built.map(({ month, x, gold }) => (
         <NMuted
           key={month.start.getTime()}
@@ -121,31 +161,42 @@ export function Towers({
             : getDateTimeFormat(language, { month: "narrow" }).format(month.start)}
         </NMuted>
       ))}
-      {top && !small ? <Cat x={top.x + tower / 2} y={top.y} size={cat} /> : null}
+      {top && !small ? <Cat x={top.x + tower / 2} y={top.y} size={cat} still={still} /> : null}
     </View>
   );
 }
 
-/** Tiggy, sitting on the battlements. */
-function Cat({ x, y, size }: { x: number; y: number; size: number }) {
+/** Tiggy, who drops onto the battlements once they are up. */
+function Cat({ x, y, size, still }: { x: number; y: number; size: number; still: boolean }) {
+  const down = useSharedValue(still ? 1 : 0);
+  useEffect(() => {
+    down.set(withDelay(RISE_MS, withTiming(1, { duration: LEAP_MS, easing: Easing.bounce })));
+  }, [down]);
+  const leap = useAnimatedStyle(() => ({
+    opacity: Math.min(1, down.get() * 6),
+    transform: [{ translateY: (down.get() - 1) * 70 }],
+  }));
   const scale = size / CAT.height;
   return (
-    <View
+    <Animated.View
       testID="chronicle-cat"
-      style={{
-        position: "absolute",
-        left: x - (CAT.width * scale) / 2,
-        top: y - CAT.foot * scale + 2,
-        width: CAT.width * scale,
-        height: size,
-        overflow: "hidden",
-      }}
+      style={[
+        {
+          position: "absolute",
+          left: x - (CAT.width * scale) / 2,
+          top: y - CAT.foot * scale + 2,
+          width: CAT.width * scale,
+          height: size,
+          overflow: "hidden",
+        },
+        still ? null : leap,
+      ]}
     >
       <Image
         source={require("@/assets/images/village/iso/creatures/cat_bande.webp")}
         style={{ width: CAT.sheet * scale, height: size, marginLeft: -CAT.from * scale }}
         accessible={false}
       />
-    </View>
+    </Animated.View>
   );
 }

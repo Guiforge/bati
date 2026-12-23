@@ -523,7 +523,7 @@ describe("an expedition on the quest screen", () => {
     await fireEvent.press(view.getByText("Distance"));
     // A comma is what a French keyboard puts under the thumb.
     await fireEvent.changeText(view.getByPlaceholderText("Enter your own value"), "12,4");
-    await fireEvent.press(view.getByText("Done"));
+    await fireEvent.press(view.getByText("Aim for 12.40 km"));
 
     expect(lastSavedConfig()).toMatchObject({ distanceM: 12_400 });
   });
@@ -549,7 +549,7 @@ describe("an expedition on the quest screen", () => {
     // And what is typed is read in miles too: 2 mi, not 2 km.
     await fireEvent.press(view.getByText("Set up the outing"));
     await fireEvent.changeText(view.getByPlaceholderText("Enter your own value"), "2");
-    await fireEvent.press(view.getByText("Done"));
+    await fireEvent.press(view.getByText("Aim for 2.00 mi"));
     expect(lastSavedConfig()).toMatchObject({ distanceM: 3219 });
   });
 

@@ -93,6 +93,15 @@ router.push(`/quest-import?n=${holdIncomingFile(uri)}`)
 // GOOD: switch the gesture off while the overlay is up (VillageMap `tapsOff`).
 Gesture.Tap().enabled(!overlayUp)
 
+// BAD: on Android a Text with both an underline and a minHeight draws the line through its words.
+<Text minH={44} textDecorationLine="underline">{link}</Text>
+// GOOD: the box holds the target, the text only its own height.
+<YStack minH={44} justify="center" onPress={open}><Text textDecorationLine="underline">{link}</Text></YStack>
+
+// BAD: work or a guide started by the opening tab as it mounts. Expo Router mounts it behind the
+// splash before the root layout redirects a new hero, so a one-time line is spent unread there.
+// GOOD: app/(tabs)/index.tsx renders nothing until `hasFinishedOnboarding` is read true.
+
 // BAD: judging the village on a dev or `.perf` build only. Metro gives them index.dev, which draws
 // every painting; a published build reads index.app, which drops `production: false` art (3.0.0
 // shipped empty plots in place of 20 buildings).

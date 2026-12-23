@@ -169,7 +169,6 @@ function CrestBoard() {
 export default function DevScreen() {
   const router = useRouter();
   const insets = useSafeAreaInsets();
-  const setHasFinishedOnboarding = useUserStore((s) => s.setHasFinishedOnboarding);
   // Selector, not the whole store: this screen must not re-render on every settings write.
   const reducedMotion = useSettingsStore((s) => s.reducedMotion);
 
@@ -466,7 +465,10 @@ export default function DevScreen() {
           <AppButton
             variant="outline"
             onPress={() => {
-              setHasFinishedOnboarding(false).catch(() => setStatus("Reset failed"));
+              preferences
+                .setHasFinishedOnboarding(false)
+                .then(() => useUserStore.setState({ hasFinishedOnboarding: false }))
+                .catch(() => setStatus("Reset failed"));
             }}
           >
             Replay onboarding

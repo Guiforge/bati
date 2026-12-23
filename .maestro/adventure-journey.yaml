@@ -24,7 +24,10 @@ appId: com.guiforge.bati.dev
 # --- Browse campaigns -------------------------------------------------------
 
 - tapOn:
-    id: "tab-adventures"
+    id: "tab-quests"
+    waitToSettleTimeoutMs: 500
+- tapOn:
+    id: "train-adventures"
     waitToSettleTimeoutMs: 500
 - assertVisible:
     id: "adventures-screen"
@@ -55,7 +58,10 @@ appId: com.guiforge.bati.dev
 # --- Still navigable afterwards ---------------------------------------------
 
 - tapOn:
-    id: "tab-adventures"
+    id: "tab-quests"
+    waitToSettleTimeoutMs: 500
+- tapOn:
+    id: "train-adventures"
     waitToSettleTimeoutMs: 500
 - assertVisible:
     id: "adventures-adventure-card"

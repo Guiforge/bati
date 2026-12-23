@@ -1,4 +1,4 @@
-# Smoke test for the five main feature tabs: onboard, then visit each tab and
+# Smoke test for the three tabs and the programmes: onboard, then visit each tab and
 # assert its screen actually rendered (not just that the tab button exists).
 # testID only, so locale-agnostic.
 #
@@ -14,7 +14,10 @@ tags:
 - runFlow: subflows/complete-onboarding.yaml
 
 - tapOn:
-    id: "tab-adventures"
+    id: "tab-quests"
+    waitToSettleTimeoutMs: 500
+- tapOn:
+    id: "train-adventures"
     waitToSettleTimeoutMs: 500
 - assertVisible:
     id: "adventures-screen"
@@ -26,12 +29,6 @@ tags:
     id: "quests-quest-card"
 
 - tapOn:
-    id: "tab-village"
-    waitToSettleTimeoutMs: 500
-- assertVisible:
-    id: "village-screen"
-
-- tapOn:
     id: "tab-journal"
     waitToSettleTimeoutMs: 500
 - assertVisible:
@@ -40,5 +37,7 @@ tags:
 - tapOn:
     id: "tab-home"
     waitToSettleTimeoutMs: 500
+- assertVisible:
+    id: "village-screen"
 - assertVisible:
     id: "home-start-session"

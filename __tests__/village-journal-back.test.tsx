@@ -210,7 +210,7 @@ describe("back from a session", () => {
     });
     await fireEvent.press(screen.getByTestId("journal-fixed-back"));
     expect(mockRouter.dismissTo).toHaveBeenCalledWith("/journal");
-    expect(mockRouter.navigate).toHaveBeenCalledWith("/(tabs)/village");
+    expect(mockRouter.navigate).toHaveBeenCalledWith("/(tabs)");
     expect(mockRouter.back).not.toHaveBeenCalled();
   });
 });

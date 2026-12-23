@@ -26,7 +26,7 @@ const draw = (n: number, extra: string[], name: string, light: "day" | "night" =
 
 describe("png --view app", () => {
   test("every map png is framed for the 412 x 915 phone's map box: less tab bar, gesture inset and drawer strip, under the scrims' band", () => {
-    expect(PHONE_AREA).toEqual({ w: 412, h: 775 });
+    expect(PHONE_AREA).toEqual({ w: 412, h: 783 });
     expect(APP_BAND).toEqual({ top: 72, bottom: 184 });
   });
 

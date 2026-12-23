@@ -9,7 +9,7 @@ export const APP_SCREEN = { w: 412, h: 915, insetTop: 24, insetBottom: 24 } as c
 
 /**
  * The area a map png is framed for: the village tab's map box on APP_SCREEN, the window less the tab bar (HAUTEUR_BARRE over the bottom inset) and less the drawer strip (HAUTEUR_BANDEAU), as `aireDepuisFenetre` and `dispositionIso` lay it out
- * (src/village/tabLayout.ts), so a change there moves this. 412 x 775 dp.
+ * (src/village/tabLayout.ts), so a change there moves this. 412 x 783 dp.
  */
 export const PHONE_AREA: Area = {
   w: APP_SCREEN.w,

@@ -61,7 +61,9 @@ the subject, and while the hero pinches in to look at the village (`onWalk`): on
 stays then, with one round button (`DockReturn`) that brings the opening view and the dock back. It
 stays mounted, so it comes back where it was. On a phone in landscape it keeps the sessions, and the
 card of an interrupted one. Over the victory screen ("See your village") it is not shown: a session
-started there would take the victory's place. Before the first session the strip shows the name alone.
+started there would take the victory's place. While that
+second village is up, the home under it takes its own map down (`stores/pushedVillage.ts`) and draws
+it again when the hero is back on it: one map in memory at a time. Before the first session the strip shows the name alone.
 
 ## The shelf
 
@@ -93,7 +95,8 @@ Every block reads on focus, and only when something changed: each one goes throu
 with the version its last successful read saw. A return from Quests with nothing written costs one
 query instead of 51 (perf audit, 2026-09-15). A session saved, an oath sworn, a quest configured, a
 goal set, an adventure step, the language, or midnight each move it, so no block can stay stale
-after an action taken on another screen. A failed read is retried on the next focus.
+after an action taken on another screen. A failed read is retried on the next focus. The village
+itself follows the same rule (`VillageScene`): its reads walk the whole journal.
 
 The outing tiles price their goal off the cached template and the saved config
 (`previewOutingGoal`), not off `loadConfiguredQuest`, which reads the movement's whole history.

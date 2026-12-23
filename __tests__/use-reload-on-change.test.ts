@@ -9,7 +9,11 @@ import { useReloadOnChange } from "@/hooks/useReloadOnChange";
  */
 
 let mockVersion = "1|2026-09-15";
-jest.mock("@/db/changeVersion", () => ({ getChangeVersion: async () => mockVersion }));
+let mockUnreadable = false;
+jest.mock("@/db/changeVersion", () => ({
+  getChangeVersion: () =>
+    mockUnreadable ? Promise.reject(new Error("database is locked")) : Promise.resolve(mockVersion),
+}));
 
 const mockReported: string[] = [];
 jest.mock("@/src/reportError", () => ({
@@ -36,6 +40,7 @@ async function focus(): Promise<void> {
 
 beforeEach(() => {
   mockVersion = "1|2026-09-15";
+  mockUnreadable = false;
   mockReported.length = 0;
   mockFocus = null;
   mockBlur = undefined;
@@ -81,4 +86,30 @@ test("a new load, its language changed, runs whatever the version", async () => 
   await rerender({ load: second });
   await focus();
   await waitFor(() => expect(second).toHaveBeenCalledTimes(1));
+});
+
+test("a load that could not read everything is read again on the next look", async () => {
+  const load = jest.fn().mockResolvedValueOnce(false).mockResolvedValue(true);
+  await renderHook(() => useReloadOnChange("test", load));
+
+  await focus();
+  await waitFor(() => expect(load).toHaveBeenCalledTimes(1));
+  await focus();
+  await waitFor(() => expect(load).toHaveBeenCalledTimes(2));
+  await focus();
+  expect(load).toHaveBeenCalledTimes(2);
+  // It reported what it missed itself.
+  expect(mockReported).toEqual([]);
+});
+
+test("a version that cannot be read is reported and never holds the load back", async () => {
+  mockUnreadable = true;
+  const load = jest.fn().mockResolvedValue(undefined);
+  await renderHook(() => useReloadOnChange("test", load));
+
+  await focus();
+  await waitFor(() => expect(load).toHaveBeenCalledTimes(1));
+  expect(mockReported).toEqual(["test"]);
+  await focus();
+  await waitFor(() => expect(load).toHaveBeenCalledTimes(2));
 });

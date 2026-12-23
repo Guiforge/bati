@@ -19,6 +19,7 @@ import * as feedDb from "@/db/milestoneFeed";
 import { preferences } from "@/db/preferences";
 import { type BuildingCode, buildingDefinitions } from "@/db/schema";
 import * as village from "@/db/village";
+import * as yearsDb from "@/db/villageYears";
 import type { PickTarget } from "@/src/engine/pick/pick";
 import { entityId } from "@/src/engine/scene/ids";
 import type { BuildingId } from "@/src/engine/scene/types";
@@ -59,6 +60,12 @@ let mockRam = { lowRam: false, totalMemBytes: 8 * 1024 ** 3 };
 jest.mock("@/modules/bati-save", () => ({
   ...jest.requireActual("@/modules/bati-save"),
   deviceMemory: () => mockRam,
+}));
+// Null: not readable, so every focus reads again, which is what most tests here want.
+let mockVersion: string | null = null;
+jest.mock("@/db/changeVersion", () => ({
+  getChangeVersion: () =>
+    mockVersion === null ? Promise.reject(new Error("no database")) : Promise.resolve(mockVersion),
 }));
 jest.mock("@/db/adventures", () => ({ listFinishedRunSummaries: jest.fn().mockResolvedValue([]) }));
 jest.mock("@/db/completed", () => ({
@@ -295,6 +302,7 @@ describe.each([
     jest.restoreAllMocks();
     mockParams = {};
     mockFocusTick = 0;
+    mockVersion = null;
     Dimensions.set({ window: portrait });
   });
 
@@ -1578,6 +1586,47 @@ describe.each([
 
     expect(await findByText(/carries over from what you had done before/)).toBeTruthy();
     expect(within(await findByTestId("village-detail")).getByText("7 routes")).toBeTruthy();
+  });
+
+  it("a return to the village reads the journal again only once something was written", async () => {
+    mockVersion = "1|today";
+    mockScene([campfire]);
+    jest.spyOn(yearsDb, "loadVillageYears").mockResolvedValue({
+      years: { stones: [], banners: [], ages: [] },
+      names: new Map(),
+    });
+    const ui = () => (
+      <SafeAreaProvider initialMetrics={METRICS}>
+        <TamaguiProvider config={config} defaultTheme="dark">
+          <VillageScene />
+        </TamaguiProvider>
+      </SafeAreaProvider>
+    );
+    const look = async (rerender: (el: ReturnType<typeof ui>) => unknown) => {
+      mockFocusTick++;
+      await act(async () => {
+        await rerender(ui());
+        await new Promise((resolve) => setTimeout(resolve, 0));
+      });
+    };
+    const { rerender } = await render(ui());
+    await waitFor(() => expect(village.getVillageScene).toHaveBeenCalledTimes(1));
+    await look(rerender);
+    await look(rerender);
+    expect(village.getVillageScene).toHaveBeenCalledTimes(1);
+    expect(crestDb.getCrest).toHaveBeenCalledTimes(1);
+
+    mockVersion = "2|today";
+    await look(rerender);
+    await waitFor(() => expect(village.getVillageScene).toHaveBeenCalledTimes(2));
+
+    // The crest could not be read: the scene stands, and the next look tries again unwritten.
+    mockVersion = "3|today";
+    jest.spyOn(crestDb, "getCrest").mockRejectedValueOnce(new Error("locked"));
+    jest.spyOn(reporting, "reportError").mockImplementation(() => {});
+    await look(rerender);
+    await look(rerender);
+    await waitFor(() => expect(village.getVillageScene).toHaveBeenCalledTimes(4));
   });
 
   it("keeps the answer of the last focus when an older one arrives after it", async () => {

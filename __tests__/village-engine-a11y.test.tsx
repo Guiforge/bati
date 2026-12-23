@@ -21,6 +21,7 @@ jest.mock("@/db/preferences", () => ({
   getVillageQualityLevel: jest.fn().mockResolvedValue(null),
   setVillageQualityLevel: jest.fn().mockResolvedValue(undefined),
 }));
+jest.mock("@/db/changeVersion", () => ({ getChangeVersion: () => Promise.resolve("1|today") }));
 jest.mock("@/db/adventures", () => ({ listFinishedRunSummaries: jest.fn().mockResolvedValue([]) }));
 jest.mock("@/db/completed", () => ({
   getRecentContributingSessions: jest.fn().mockResolvedValue([]),

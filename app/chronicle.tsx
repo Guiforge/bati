@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import { useWindowDimensions, View, type ViewInstance } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { YStack } from "tamagui";
+import { Deck } from "@/components/chronicle/Deck";
 import { monthPanelOf, panelsOf } from "@/components/chronicle/panels";
 import { Turner } from "@/components/chronicle/Turner";
 import {
@@ -98,7 +99,8 @@ function Pictures({ chronicle, month }: { chronicle: Chronicle; month: boolean }
   const insets = useSafeAreaInsets();
   const cardWidth = Math.min(width - 22, MAX_CARD);
   const [busy, setBusy] = useState(false);
-  const [index, setIndex] = useState(0);
+  const [{ index, forward }, setTurn] = useState({ index: 0, forward: true });
+  const turn = (to: number) => setTurn((was) => ({ index: to, forward: to > was.index }));
   const [painted, setPainted] = useState<number | null>(null);
   const holding = busy || painted !== index;
   // The village at the close of the year, then at its start (`VillagePictures`).
@@ -143,7 +145,7 @@ function Pictures({ chronicle, month }: { chronicle: Chronicle; month: boolean }
         index < last ? (
           <YStack
             testID="chronicle-last"
-            onPress={() => setIndex(last)}
+            onPress={() => turn(last)}
             minH={48}
             my={-6}
             px={6}
@@ -182,31 +184,40 @@ function Pictures({ chronicle, month }: { chronicle: Chronicle; month: boolean }
             {t("share.send_image")}
           </AppButton>
         </YStack>
-        {/* `collapsable={false}`: a flattened view has no native node for the capture to find. */}
-        <View ref={card} collapsable={false}>
-          {kind === "final" ? (
-            <ChronicleCard
-              chronicle={chronicle}
-              width={cardWidth}
-              village={village[0]}
-              onPainted={onPainted}
-            />
-          ) : (
-            <YearPanel
-              key={kind}
-              kind={kind}
-              chronicle={chronicle}
-              month={month}
-              width={cardWidth}
-              height={panelHeight}
-              village={village}
-              onPainted={onPainted}
-            />
-          )}
-        </View>
+        <Deck
+          index={index}
+          count={panels.length}
+          forward={forward}
+          width={cardWidth}
+          locked={busy}
+          onTurn={turn}
+        >
+          {/* `collapsable={false}`: a flattened view has no native node for the capture to find. */}
+          <View ref={card} collapsable={false}>
+            {kind === "final" ? (
+              <ChronicleCard
+                chronicle={chronicle}
+                width={cardWidth}
+                village={village[0]}
+                onPainted={onPainted}
+              />
+            ) : (
+              <YearPanel
+                key={kind}
+                kind={kind}
+                chronicle={chronicle}
+                month={month}
+                width={cardWidth}
+                height={panelHeight}
+                village={village}
+                onPainted={onPainted}
+              />
+            )}
+          </View>
+        </Deck>
         {last > 0 ? (
           <YStack width={cardWidth}>
-            <Turner index={index} count={panels.length} onTurn={setIndex} />
+            <Turner index={index} count={panels.length} onTurn={turn} />
           </YStack>
         ) : null}
       </YStack>

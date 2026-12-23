@@ -1,5 +1,5 @@
 import type { TFunction } from "i18next";
-import { type ReactElement, useState } from "react";
+import { type ReactElement, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { StyleSheet, View } from "react-native";
 import { XStack, YStack } from "tamagui";
@@ -16,13 +16,14 @@ import { pathName } from "@/db/paths";
 import type { DistanceUnit } from "@/db/preferences";
 import type { Locomotion } from "@/db/schema";
 import { TIER_NAMES } from "@/db/village";
+import { useReducedMotion } from "@/hooks/useReducedMotion";
 import type { AppLanguage } from "@/src/i18n/deviceLanguage";
 import { localizedName } from "@/src/i18n/localized";
 import { useSettingsStore } from "@/stores/settings";
 import { pictureOf, reached } from "./exerciseWords";
 import { monthName, monthWords, type Said } from "./monthWords";
 import { Panel, PanelImage, type PanelSize } from "./Panel";
-import type { PanelKind } from "./panels";
+import { LEAP_MS, type PanelKind, RISE_MS } from "./panels";
 import { Towers } from "./Towers";
 import { useSettled } from "./useSettled";
 import { VillageImage } from "./VillageImage";
@@ -134,7 +135,13 @@ function MonthsPanel({
   said,
   ...size
 }: Props) {
-  useSettled(0, onPainted);
+  const reducedMotion = useReducedMotion();
+  // Sent once the towers stand: a capture on the way up would have half of them.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: once, as the panel mounts
+  useEffect(() => {
+    const built = setTimeout(onPainted, reducedMotion ? 0 : RISE_MS + LEAP_MS);
+    return () => clearTimeout(built);
+  }, []);
   const [art, setArt] = useState(0);
   const best = bestMonth(chronicle.months);
   const [sessions] = chronicleStats(chronicle, t, language, unit);
@@ -142,9 +149,7 @@ function MonthsPanel({
     <Panel
       {...size}
       year={chronicle.year}
-      caption={t(
-        best ? "chronicle.panels.months_caption_cat" : "chronicle.panels.months_caption_tie",
-      )}
+      caption={t("chronicle.panels.months_caption")}
       title={`${sessions?.value} ${sessions?.label}`}
       sub={
         best

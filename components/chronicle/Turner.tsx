@@ -1,6 +1,10 @@
 import { useTranslation } from "react-i18next";
 import { XStack, YStack } from "tamagui";
+import { ChevronLeft, ChevronRight } from "@/components/icons";
 import { NTitle } from "@/components/journal/nocturne";
+
+/** The room each side of the dots: six of them and two of these fit a 360 dp phone. */
+const SIDE = 120;
 
 /** Previous, one dot per panel, next. The dots are buttons too: the final picture is a tap away. */
 export function Turner({
@@ -53,7 +57,10 @@ export function Turner({
   );
 }
 
-/** A word to press, or its empty place at either end, so the dots never move. */
+/**
+ * The way on, a button that looks like one, and a quiet arrow back; or an empty place at either end,
+ * so the dots never move.
+ */
 function Turn({
   label,
   onPress,
@@ -65,22 +72,41 @@ function Turn({
   end?: boolean;
   testID: string;
 }) {
-  if (!onPress) return <YStack width={100} />;
+  if (!onPress) return <YStack width={SIDE} />;
   return (
-    <YStack
-      testID={testID}
-      onPress={onPress}
-      width={100}
-      height={48}
-      justify="center"
-      items={end ? "flex-end" : "flex-start"}
-      opacity="press:0.7"
-      accessibilityRole="button"
-      accessibilityLabel={label}
-    >
-      <NTitle fontSize={17} maxFontSizeMultiplier={1.15}>
-        {label}
-      </NTitle>
-    </YStack>
+    <XStack width={SIDE} justify={end ? "flex-end" : "flex-start"}>
+      <XStack
+        testID={testID}
+        onPress={onPress}
+        minW={48}
+        height={48}
+        px={end ? 14 : 0}
+        gap={4}
+        items="center"
+        justify="center"
+        rounded={24}
+        borderWidth={1.5}
+        borderColor={`${end ? "primary" : "borderStrong"}`}
+        bg="surface"
+        opacity="press:0.7"
+        accessibilityRole="button"
+        accessibilityLabel={label}
+      >
+        {end ? (
+          <NTitle
+            shrink={1}
+            fontSize={16}
+            maxFontSizeMultiplier={1.15}
+            numberOfLines={1}
+            adjustsFontSizeToFit
+          >
+            {label}
+          </NTitle>
+        ) : (
+          <ChevronLeft size={20} color="textSecondary" />
+        )}
+        {end ? <ChevronRight size={18} color="primaryText" /> : null}
+      </XStack>
+    </XStack>
   );
 }

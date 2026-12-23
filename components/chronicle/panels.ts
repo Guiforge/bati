@@ -1,5 +1,9 @@
 import type { Chronicle } from "@/db/chronicle";
 
+/** The towers come up, then Tiggy lands on hers: the picture is not sent before both. */
+export const RISE_MS = 900;
+export const LEAP_MS = 450;
+
 export type PanelKind = "village" | "months" | "exercise" | "bosses" | "feat" | "final";
 
 /** Under this many panels before the last one, the last one says it all by itself. */

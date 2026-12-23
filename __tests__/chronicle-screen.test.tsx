@@ -1,4 +1,8 @@
+import "./helpers/gestureRuntime";
 import { act, fireEvent, render, screen } from "@testing-library/react-native";
+import { StyleSheet } from "react-native";
+import { GestureHandlerRootView, State } from "react-native-gesture-handler";
+import { fireGestureHandler, getByGestureTestId } from "react-native-gesture-handler/jest-utils";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 import { TamaguiProvider } from "tamagui";
 import ChronicleScreen from "@/app/chronicle";
@@ -133,7 +137,9 @@ async function mount() {
       }}
     >
       <TamaguiProvider config={config} defaultTheme="dark">
-        <ChronicleScreen />
+        <GestureHandlerRootView>
+          <ChronicleScreen />
+        </GestureHandlerRootView>
       </TamaguiProvider>
     </SafeAreaProvider>,
   );
@@ -325,15 +331,42 @@ describe("the panels", () => {
     mockGet.mockResolvedValue({ ...full, months });
     await mount();
     await screen.findByTestId("chronicle-panel");
-    expect(screen.getByTestId("chronicle-caption").props.accessibilityLabel).toMatch(/a tie/);
     // Drawn apart: the panel waits for a layout jest never gives. Third slot of four, 320 wide.
     await render(
       <TamaguiProvider config={config} defaultTheme="dark">
         <Towers months={months} width={340} height={300} />
       </TamaguiProvider>,
     );
-    const { left, width } = screen.getByTestId("chronicle-cat").props.style;
+    const { left, width } = StyleSheet.flatten(screen.getByTestId("chronicle-cat").props.style);
     expect(left + width / 2).toBeCloseTo(10 + 80 * 2.5);
+  });
+
+  test("a swipe turns the card, a short one does not, and the pile shows until the last", async () => {
+    mockGet.mockResolvedValue(full);
+    await mount();
+    await screen.findByTestId("chronicle-panel");
+    const title = () => [screen.getByTestId("chronicle-title").props.children].flat()[0];
+    const swipe = (translationX: number) =>
+      act(async () => {
+        fireGestureHandler(getByGestureTestId("chronicle-pan"), [
+          { state: State.BEGAN, translationX: 0 },
+          { state: State.ACTIVE, translationX },
+          { state: State.END, translationX, velocityX: 0 },
+        ]);
+        await jest.advanceTimersByTimeAsync(600);
+      });
+    expect(screen.getByTestId("chronicle-pile")).toBeTruthy();
+    await swipe(-40);
+    expect(title()).toBe("9 sessions");
+    await swipe(-200);
+    expect(title()).toBe("Clearing");
+    await swipe(200);
+    expect(title()).toBe("9 sessions");
+    // Nothing before the first card.
+    await swipe(200);
+    expect(title()).toBe("9 sessions");
+    await press("chronicle-last");
+    expect(screen.queryByTestId("chronicle-pile")).toBeNull();
   });
 
   test("the final picture is one tap away", async () => {

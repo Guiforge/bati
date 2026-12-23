@@ -142,6 +142,9 @@ panels `components/chronicle/`.
   reads only what `countsAsSession` keeps and the hero's own weekly quota.
 - **The village** is the tier reached by all the XP earned up to the end of the window, not today's:
   January's sessions belong to next year's chronicle.
+- **A pile of cards** (`Deck`): a swipe, the Next button or a dot turns one, the next shows under it,
+  and the pile nudges once on opening. The towers rise before Tiggy lands on hers, and the send waits
+  for both. Reduced motion draws everything in place.
 - **The panels** each tell one fact, under one line of the village's chronicler, and a panel with
   nothing to say is not there (`panelsOf`). Under three of them, the final picture opens alone.
   - *The village*: the hero's own, drawn by the map's engine from the journal as it stood when the

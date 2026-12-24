@@ -1,4 +1,16 @@
-import { and, asc, count, eq, isNotNull, isNull, max, ne, or, type SQL } from "drizzle-orm";
+import {
+  and,
+  asc,
+  count,
+  eq,
+  inArray,
+  isNotNull,
+  isNull,
+  max,
+  ne,
+  or,
+  type SQL,
+} from "drizzle-orm";
 import { db, schema } from "./client";
 import { isWorkout } from "./completed";
 import type { MovementRef } from "./exercises";
@@ -82,13 +94,6 @@ export async function readPractices(window: SQL | undefined): Promise<Practice[]
   const rows = await db
     .select({
       id: exercises.id,
-      enName: exercises.enName,
-      frName: exercises.frName,
-      deName: exercises.deName,
-      esName: exercises.esName,
-      ruName: exercises.ruName,
-      zhName: exercises.zhName,
-      imagePath: exercises.imagePath,
       type: completedExercises.resultType,
       best: max(completedExercises.resultValue),
       sides: max(completedExercises.sides),
@@ -101,11 +106,29 @@ export async function readPractices(window: SQL | undefined): Promise<Practice[]
     .groupBy(exercises.id, completedExercises.resultType, completedQuest.id)
     .orderBy(asc(completedQuest.performedAt), asc(completedQuest.id));
 
+  // Apart, once per movement: a hero's own photo is held in `imagePath`, some 55 KB of text.
+  const refs = await db
+    .select({
+      id: exercises.id,
+      enName: exercises.enName,
+      frName: exercises.frName,
+      deName: exercises.deName,
+      esName: exercises.esName,
+      ruName: exercises.ruName,
+      zhName: exercises.zhName,
+      imagePath: exercises.imagePath,
+    })
+    .from(exercises)
+    .where(inArray(exercises.id, [...new Set(rows.map((row) => row.id))]));
+  const refById = new Map(refs.map((ref) => [ref.id, ref]));
+
   const practices = new Map<string, Practice>();
-  for (const { type, best, sides, at, ...exercise } of rows) {
+  for (const { id, type, best, sides, at } of rows) {
+    const exercise = refById.get(id);
+    if (!exercise) continue;
     // Null is a row from before the column: reps, as `toRepEquivalent` reads it.
     const unit = type ?? "reps";
-    const key = `${exercise.id}:${unit}`;
+    const key = `${id}:${unit}`;
     const practice = practices.get(key) ?? { exercise, unit, perSide: false, sessions: [] };
     practice.sessions.push({ at, best: best ?? 0 });
     practice.perSide ||= sides === 2;

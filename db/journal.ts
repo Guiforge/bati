@@ -334,7 +334,7 @@ const recordRowsIn = (from: Date | null, to: Date) =>
 
 /**
  * The latest session or outing up to `to`: its date, its quest's painting, and how many of each
- * there have been. What a comeback opens on.
+ * there have been. What a comeback opens on: null when all there is was written down.
  */
 export async function getSinceLast(to: Date) {
   const [[last], [counts]] = await Promise.all([
@@ -354,8 +354,10 @@ export async function getSinceLast(to: Date) {
       .from(completedQuest)
       .where(periodWindow(null, to)),
   ]);
-  if (!last) return null;
-  return { ...last, sessions: Number(counts?.sessions), outings: Number(counts?.outings) };
+  const sessions = Number(counts?.sessions);
+  const outings = Number(counts?.outings);
+  if (!last || sessions + outings === 0) return null;
+  return { ...last, sessions, outings };
 }
 
 /**

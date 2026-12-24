@@ -271,7 +271,9 @@ function CooperBlock({ stats }: { stats: JournalStats }) {
     setAsking(null);
     prepareCooperRun()
       .then((id) => {
-        if (id !== null) router.push(`/quests/${id}` as never);
+        if (id !== null) {
+          router.push(`/quests/${id}?from=journal` as never, { withAnchor: true });
+        }
       })
       .catch((e: unknown) => reportError("journal.cooper", e));
   };

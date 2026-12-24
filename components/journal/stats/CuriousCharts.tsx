@@ -134,7 +134,7 @@ function RepsPerMonth({ stats }: { stats: JournalStats }) {
 
   return (
     <NBlock testID="journal-months" mx="5">
-      <NHeaderRow>
+      <NHeaderRow center>
         <NTitle>{t("journal.months_title")}</NTitle>
         <YearStep
           testID="journal-months"

@@ -200,7 +200,7 @@ export function RunCard({ stats, onSeeRuns }: { stats: JournalStats; onSeeRuns: 
     runs.reduce((total, run) => total + of(run), 0);
   return (
     <NBlock testID="journal-runs" mx="5">
-      <NHeaderRow>
+      <NHeaderRow center>
         <NTitle>{t("journal.run_title")}</NTitle>
         <YearStep
           testID="journal-runs"

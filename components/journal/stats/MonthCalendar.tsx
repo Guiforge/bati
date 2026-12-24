@@ -348,7 +348,7 @@ export function MonthCalendar({ stats }: { stats: JournalStats }) {
 
   return (
     <NBlock testID="journal-calendar" mx="5" px={6}>
-      <NHeaderRow px={5}>
+      <NHeaderRow center px={5}>
         <NTitle>{spanTitle(t, language, now, first, weeksBack)}</NTitle>
         <Step testID="journal-calendar" onBack={onBack} onNext={onNext} />
       </NHeaderRow>

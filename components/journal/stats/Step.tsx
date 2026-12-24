@@ -19,7 +19,7 @@ export function Step({
 }) {
   const { t } = useTranslation();
   const arrow = (way: "back" | "next", move: Move) => {
-    if (!move) return onBack || onNext ? <YStack width={44} /> : null;
+    if (!move) return onBack || onNext ? <YStack width={44} height={36} /> : null;
     const Icon = way === "back" ? ChevronLeft : ChevronRight;
     return (
       <YStack

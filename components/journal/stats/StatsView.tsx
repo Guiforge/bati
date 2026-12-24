@@ -37,7 +37,8 @@ import { MonthCalendar } from "./MonthCalendar";
 import { MonthCard } from "./MonthCard";
 import { MonthCompare } from "./MonthCompare";
 import { ComebackCard, ProgressCard } from "./ProgressCard";
-import type { JournalStats } from "./useJournalStats";
+import { RunCard } from "./RunCard";
+import { hasTrained, type JournalStats } from "./useJournalStats";
 import { wallSub } from "./wall";
 
 /** The caption may shrink and wrap on its own line once it has been pushed there. */
@@ -259,12 +260,17 @@ function Links({ stats }: { stats: JournalStats }) {
   const router = useRouter();
   const { chronicle } = stats;
   const links = [
-    {
-      testID: "journal-work-link",
-      Icon: Dumbbell,
-      label: "journal.balance_title",
-      to: "/journal/balance",
-    },
+    // No muscle to show to someone who only runs or walks.
+    ...(hasTrained(stats)
+      ? [
+          {
+            testID: "journal-work-link",
+            Icon: Dumbbell,
+            label: "journal.balance_title",
+            to: "/journal/balance",
+          },
+        ]
+      : []),
     {
       testID: "journal-chip-lifetime",
       Icon: Clock,
@@ -339,20 +345,27 @@ export function StatsView({
   const { isFirstDay, comeback, progress, month } = stats;
   // A first day, a beginner and a return have no month to set against another.
   const settled = !isFirstDay && comeback === null && progress.firsts.length === 0;
+  // Running leads for a hero who mostly runs, and follows the month for the others.
+  const runner =
+    stats.runs.length > 0 &&
+    stats.runs.length >= stats.repsBySession.filter((r) => r.reps > 0).length;
+  const running = <RunCard stats={stats} onSeeRuns={onSeeRuns} />;
   // One gap for every card, so none can touch the next whichever of them is hidden.
   return (
     <YStack testID="journal-stats" pb={17} gap={6}>
       <FlameLine stats={stats} />
       {stats.monthPicture ? <MonthCard window={stats.monthPicture} /> : null}
       {comeback ? <ComebackCard comeback={comeback} /> : null}
+      {runner ? running : null}
       <ProgressCard progress={progress} />
       {isFirstDay ? null : <MonthCalendar stats={stats} />}
       <Wall stats={stats} />
       {settled && (month.previous.quests > 0 || month.previous.reps > 0) ? (
         <MonthCompare stats={stats} />
       ) : null}
+      {!runner ? running : null}
       <LevelRow stats={stats} />
-      <CuriousCharts stats={stats} onSeeRuns={onSeeRuns} />
+      <CuriousCharts stats={stats} />
       <Links stats={stats} />
     </YStack>
   );

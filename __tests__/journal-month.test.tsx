@@ -195,6 +195,26 @@ test("the balance page is a tile at the foot, charts folded or not", async () =>
   expect(mockPush).toHaveBeenCalledWith("/journal/balance");
 });
 
+const run = { uuid: "r", performedAt: new Date(2026, 9, 3), metres: 3000, movingSeconds: 900 };
+const order = () => {
+  const page = JSON.stringify(screen.toJSON());
+  return page.indexOf('"journal-runs"') - page.indexOf('"journal-calendar"');
+};
+
+test("a hero who only runs reads their running first, and nothing about muscles", async () => {
+  await mount(stats(18, { runs: [run], repsBySession: [] }));
+  expect(order()).toBeLessThan(0);
+  expect(screen.queryByTestId("journal-curious")).toBeNull();
+  expect(screen.queryByTestId("journal-work-link")).toBeNull();
+});
+
+test("a hero who trains more than they run finds running after the calendar, unfolded", async () => {
+  const reps = [1, 2].map((d) => ({ at: new Date(2026, 9, d), reps: 40 }));
+  await mount(stats(18, { runs: [run], repsBySession: reps }));
+  expect(order()).toBeGreaterThan(0);
+  expect(screen.getByTestId("journal-work-link")).toBeTruthy();
+});
+
 test("a beginner's two weeks count what they show", async () => {
   await mount(stats(12));
   expect(screen.getByTestId("journal-calendar-count")).toHaveTextContent("2 sessions");

@@ -13,9 +13,8 @@ import { SET_WEEKS, type SetFamily } from "@/db/lightWeek";
 import { formatCount } from "@/db/targets";
 import { useSettingsStore } from "@/stores/settings";
 import { Legend, Stroke } from "./Legend";
-import { RunCard } from "./RunCard";
 import { YearStep } from "./Step";
-import type { JournalStats } from "./useJournalStats";
+import { hasTrained, type JournalStats } from "./useJournalStats";
 
 const FAMILY_COLOR: Record<SetFamily, string> = {
   push: rawColors.chartPush,
@@ -244,19 +243,13 @@ function SetsPerWeek({ stats }: { stats: JournalStats }) {
 }
 
 /** The charts, folded away until asked for. Always there: a hero looks for them from day one. */
-export function CuriousCharts({
-  stats,
-  onSeeRuns,
-}: {
-  stats: JournalStats;
-  onSeeRuns: () => void;
-}) {
+export function CuriousCharts({ stats }: { stats: JournalStats }) {
   const { t } = useTranslation();
   const [open, setOpen] = useState(false);
   const Chevron = open ? ChevronUp : ChevronDown;
-  // A walker's history has no rep to chart: the page says what would fill it.
-  const trained = stats.repsBySession.some((r) => r.reps > 0);
-  const nothing = stats.runs.length === 0 && !trained;
+  const trained = hasTrained(stats);
+  // A runner's charts are the running block's, and nothing is left to fold here.
+  if (!trained && stats.runs.length > 0) return null;
 
   return (
     <YStack gap={6}>
@@ -277,21 +270,18 @@ export function CuriousCharts({
         <NTitle shrink={1}>{t("journal.curious")}</NTitle>
         <Chevron size={20} color="textSecondary" />
       </XStack>
-      {open && nothing ? (
+      {open && !trained ? (
         <NBlock testID="journal-curious-empty" mx="5">
           <NText>{t("journal.curious_empty")}</NText>
         </NBlock>
       ) : null}
-      {open && !nothing ? (
+      {open && trained ? (
         <>
-          {trained ? <RepsPerMonth stats={stats} /> : null}
+          <RepsPerMonth stats={stats} />
           <SetsPerWeek stats={stats} />
-          {trained ? (
-            <YStack mx="5">
-              <MuscleBalanceCard titled />
-            </YStack>
-          ) : null}
-          <RunCard stats={stats} onSeeRuns={onSeeRuns} />
+          <YStack mx="5">
+            <MuscleBalanceCard titled />
+          </YStack>
         </>
       ) : null}
     </YStack>

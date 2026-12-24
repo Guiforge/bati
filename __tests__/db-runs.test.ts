@@ -110,6 +110,16 @@ test("best times are read once per run, and not again", async () => {
   spy.mockRestore();
 });
 
+test("the best 12 minutes come with the times, and an older cache is read again", async () => {
+  outing("long", daysAgo(1));
+  await trace("long", 800, 3);
+  await preferences().setPreference("runBests", JSON.stringify({ long: [333, null, null] }));
+  const all = await runs().fillRunBests(await runs().getMeasuredRuns(), () => false);
+  expect(all?.long?.times[0]).toBe(333);
+  expect(all?.long?.twelve).toBeGreaterThan(2150);
+  expect(all?.long?.twelve).toBeLessThan(2170);
+});
+
 test("leaving the page stops the reading, and it resumes where it was", async () => {
   outing("one", daysAgo(2));
   outing("two", daysAgo(1));

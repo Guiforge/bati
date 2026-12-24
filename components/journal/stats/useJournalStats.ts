@@ -84,6 +84,10 @@ export type JournalStats = {
   monthPicture: ChronicleWindow | null;
 };
 
+/** Whether a rep was ever logged: a walker's or a runner's history has none to chart. */
+export const hasTrained = ({ repsBySession }: JournalStats) =>
+  repsBySession.some((r) => r.reps > 0);
+
 async function loadJournalStats(): Promise<JournalStats> {
   const now = new Date();
   const windows = monthWindows(now);

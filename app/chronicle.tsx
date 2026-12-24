@@ -162,6 +162,7 @@ function Pictures({ chronicle, month }: { chronicle: Chronicle; month: boolean }
     >
       <VillagePictures
         shots={shots}
+        waits={panels.length > 1 && panels[0] !== "village"}
         onPicture={(i, picture) =>
           setVillage((all) => shots.map((_, k) => (k === i ? picture : all[k])))
         }

@@ -68,6 +68,9 @@ export function paceByMonth(runs: readonly MeasuredRun[], year: number) {
   return [...months.values()].sort((a, b) => a.month.getTime() - b.month.getTime());
 }
 
+/** What one trace holds: its best times, and the most ground in 12 elapsed minutes, in metres. */
+export type RunBests = { times: Bests; twelve: number | null };
+
 /**
  * `runBests`: each run's best times by uuid. A cache that can be read again from the traces, so it
  * is kept out of sync (`MERGED_PREFERENCES`).
@@ -89,27 +92,33 @@ function parse(raw: string | null): unknown {
 export async function fillRunBests(
   runs: readonly MeasuredRun[],
   stopped: () => boolean,
-): Promise<Record<string, Bests> | null> {
+): Promise<Record<string, RunBests> | null> {
   const stored = parse(await getPreference(BESTS_KEY));
   const cache = (typeof stored === "object" && stored !== null ? stored : {}) as Record<
     string,
-    Bests
+    RunBests | undefined
   >;
   for (const run of runs) {
-    if (Array.isArray(cache[run.uuid])) continue;
+    // An entry from before `twelve` is a bare list of times: read again.
+    if (cache[run.uuid]?.times) continue;
     // A breath between two traces, so the screen keeps answering taps.
     await new Promise((resolve) => setTimeout(resolve, 0));
     if (stopped()) return null;
-    cache[run.uuid] = bestEfforts(await pointsOf(run.uuid));
+    const fixes = await pointsOf(run.uuid);
+    const effort = cooperEffort(fixes);
+    cache[run.uuid] = {
+      times: bestEfforts(fixes),
+      twelve: effort.status === "ok" ? Math.round(effort.metres) : null,
+    };
     await setPreference(BESTS_KEY, JSON.stringify(cache));
   }
-  return Object.fromEntries(runs.map((run) => [run.uuid, cache[run.uuid] as Bests]));
+  return Object.fromEntries(runs.map((run) => [run.uuid, cache[run.uuid] as RunBests]));
 }
 
 /** The quickest of each distance across the runs. */
-export function bestOfAll(all: Record<string, Bests>): Bests {
+export function bestOfAll(all: Record<string, RunBests>): Bests {
   const pick = (i: 0 | 1 | 2) => {
-    const times = Object.values(all).flatMap((b) => b[i] ?? []);
+    const times = Object.values(all).flatMap(({ times: t }) => t[i] ?? []);
     return times.length === 0 ? null : Math.min(...times);
   };
   return [pick(0), pick(1), pick(2)];

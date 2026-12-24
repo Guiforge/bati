@@ -27,7 +27,6 @@ const EXCEPTIONS: Record<string, string> = {
   // Abbreviations zh.json already writes in Latin (XP, GPS), and Boss, which the glossary keeps.
   "adventures.kind_boss": "'BOSS' chip, glossary keeps Boss",
   "quests.gps_label": "abbreviation",
-  "journal.fig_xp": "unit",
   "achievements.filter_xp": "unit",
   "share.xp": "unit",
   "oath.fulfilled_xp_bonus": "'+N XP', unit only",

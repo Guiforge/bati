@@ -2,7 +2,7 @@ import { fireEvent, render, screen } from "@testing-library/react-native";
 import { TamaguiProvider } from "tamagui";
 
 import { FlameLine } from "@/components/journal/stats/FlameLine";
-import { MonthBlock } from "@/components/journal/stats/StatsView";
+import { MonthCalendar } from "@/components/journal/stats/MonthCalendar";
 import type { JournalStats } from "@/components/journal/stats/useJournalStats";
 import type { PeriodFigures } from "@/db/journal";
 import type { FlameDetail } from "@/db/streaks";
@@ -73,34 +73,30 @@ const figures = (over: Partial<PeriodFigures>): PeriodFigures => ({
   handOutings: 0,
   reps: 100,
   questSeconds: 1800,
-  timedQuests: 3,
   outingSeconds: 3600,
   leaguesM: 5000,
   xp: 800,
   records: 0,
-  latestRecord: null,
   ...over,
 });
 
 const monthStats = (current: PeriodFigures) =>
   ({
     now: NOW,
-    month: {
-      current,
-      previous: figures({}),
-      previousFrom: new Date(2026, 8, 1),
-      previousTo: new Date(2026, 8, 18),
-      days: 31,
-      activity: new Map(),
-    },
+    comeback: null,
+    progress: { gains: [], firsts: [] },
+    calendar: new Map(),
+    month: { current },
   }) as unknown as JournalStats;
 
 test("the month's outings say how many were written down", async () => {
-  await wrap(<MonthBlock stats={monthStats(figures({ handOutings: 1 }))} />);
-  expect(screen.getByText("2 outings (1 typed by hand)")).toBeTruthy();
+  await wrap(<MonthCalendar stats={monthStats(figures({ handOutings: 1 }))} />);
+  expect(screen.getByTestId("journal-calendar-count")).toHaveTextContent(
+    "3 sessions · 2 outings (1 typed by hand)",
+  );
 });
 
 test("an outing count with none typed carries no mark", async () => {
-  await wrap(<MonthBlock stats={monthStats(figures({}))} />);
-  expect(screen.getByText("2 outings")).toBeTruthy();
+  await wrap(<MonthCalendar stats={monthStats(figures({}))} />);
+  expect(screen.getByTestId("journal-calendar-count")).toHaveTextContent("3 sessions · 2 outings");
 });

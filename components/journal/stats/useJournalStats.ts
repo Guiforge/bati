@@ -7,7 +7,6 @@ import { gainsSinceStart } from "@/db/chroniclePanels";
 import { dayKey } from "@/db/dates";
 import { countHandEntriesSince } from "@/db/handEntries";
 import {
-  type DayActivity,
   getActivityDays,
   getBossKills,
   getJournalVersion,
@@ -16,20 +15,21 @@ import {
   getRecordWall,
   getSinceLast,
   getStarterWall,
+  type JournalDay,
   monthWindows,
   nextOnShelf,
   type PeriodFigures,
-  periodReps,
+  repsBySession,
+  type SessionReps,
   type WallEntry,
 } from "@/db/journal";
-import { hardSetsByPattern, isLightWeekRunning } from "@/db/lightWeek";
+import { hardSetsByWeek, isLightWeekRunning } from "@/db/lightWeek";
 import { getMuscleBalance, type MuscleBalance } from "@/db/muscleBalance";
 import { COMEBACK_GAP_DAYS } from "@/db/progress";
 import { type FlameDetail, type FlameSpan, getFlameWithSpan } from "@/db/streaks";
 import { getUserLevelInfo, type UserLevelInfo } from "@/db/userLevel";
 import { reportError } from "@/src/reportError";
 
-const DAY_MS = 24 * 60 * 60 * 1000;
 /** Rows read for the wall, so three are left once the movements shown as gains are taken out. */
 const WALL_READ = 6;
 const WALL_SHOWN = 3;
@@ -49,21 +49,23 @@ export type JournalStats = {
   flameSpan: FlameSpan | null;
   /** Of the flame's seven days, the sessions the hero wrote down (`0078`): said beside the count. */
   handInWindow: number;
-  /** The last seven days, oldest first, today last. */
-  week: (DayActivity | null)[];
+  /** The last seven days, oldest first, today last: whether each held a session or an outing. */
+  week: boolean[];
+  /** This month, and the last four weeks: what the calendar draws from. */
+  calendar: Map<string, JournalDay>;
   month: {
     current: PeriodFigures;
     previous: PeriodFigures;
     previousFrom: Date;
     previousTo: Date;
     days: number;
-    activity: Map<string, DayActivity>;
   };
+  /** Reps per session since January, or since last month's first day when that is earlier. */
+  repsBySession: SessionReps[];
   firstSessionAt: Date | null;
   balance: MuscleBalance;
-  /** Hard sets per movement pattern over the last seven days (D-30), most first. */
-  hardSets: Awaited<ReturnType<typeof hardSetsByPattern>>;
-  reps30: number;
+  /** Hard sets per movement family over the last twelve weeks (D-30). */
+  weeks: Awaited<ReturnType<typeof hardSetsByWeek>>;
   level: UserLevelInfo;
   shelf: { unlocked: number; total: number; next: AchievementProgress | null };
   bosses: number;
@@ -79,7 +81,11 @@ async function loadJournalStats(): Promise<JournalStats> {
   const weekFrom = new Date(now);
   weekFrom.setHours(0, 0, 0, 0);
   weekFrom.setDate(weekFrom.getDate() - 6);
-  const from = weekFrom < windows.current.from ? weekFrom : windows.current.from;
+  // The calendar's widest view: the month, or four weeks ending with this one (a comeback).
+  const fourWeeks = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 27);
+  const calendarFrom = fourWeeks < windows.current.from ? fourWeeks : windows.current.from;
+  const january = new Date(now.getFullYear(), 0, 1);
+  const repsFrom = january < windows.previous.from ? january : windows.previous.from;
 
   const [
     wall,
@@ -89,15 +95,15 @@ async function loadJournalStats(): Promise<JournalStats> {
     last,
     progress,
     firstSessionAt,
-    activity,
+    calendar,
     balance,
-    reps30,
+    reps,
     level,
     achievements,
     kills,
     chronicle,
     monthPicture,
-    hardSets,
+    weeks,
     handInWindow,
     lightWeek,
   ] = await Promise.all([
@@ -108,16 +114,15 @@ async function loadJournalStats(): Promise<JournalStats> {
     getSinceLast(now),
     gainsSinceStart(now),
     getOldestSessionAt(),
-    getActivityDays(from, now),
+    getActivityDays(calendarFrom, now),
     getMuscleBalance("30d"),
-    // The thirty days' reps alone: a whole `getPeriodFigures` here read five figures to show one.
-    periodReps(new Date(now.getTime() - 30 * DAY_MS), now),
+    repsBySession(repsFrom, now),
     getUserLevelInfo(),
     getAllAchievementsWithProgress(),
     getBossKills(),
     chronicleToOpen(now),
     monthToOpen(now),
-    hardSetsByPattern(weekFrom),
+    hardSetsByWeek(now),
     countHandEntriesSince(weekFrom),
     isLightWeekRunning(now),
   ]);
@@ -128,11 +133,11 @@ async function loadJournalStats(): Promise<JournalStats> {
   // A movement shown as a gain is not asked for again on the wall.
   const gained = new Set(progress.gains.map((g) => `${g.exercise.id}:${g.unit}`));
 
-  const week: (DayActivity | null)[] = [];
+  const week: boolean[] = [];
   for (let i = 6; i >= 0; i--) {
     const day = new Date(now);
     day.setDate(day.getDate() - i);
-    week.push(activity.get(dayKey(day)) ?? null);
+    week.push(calendar.has(dayKey(day)));
   }
 
   return {
@@ -150,18 +155,18 @@ async function loadJournalStats(): Promise<JournalStats> {
     flameSpan: flameRead.span,
     handInWindow,
     week,
+    calendar,
     month: {
       current,
       previous,
       previousFrom: windows.previous.from,
       previousTo: windows.previous.to,
       days: windows.days,
-      activity,
     },
+    repsBySession: reps,
     firstSessionAt,
     balance,
-    hardSets,
-    reps30,
+    weeks,
     level,
     shelf: {
       unlocked: achievements.filter((a) => a.isUnlocked).length,

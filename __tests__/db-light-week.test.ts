@@ -189,6 +189,12 @@ describe("db/lightWeek", () => {
     );
     session(1, [[5, 5]], exerciseWith(null));
     session(9, [[10, 10]], exerciseWith("squat")); // before the week
-    expect(await lw().hardSetsByPattern(daysAgo(6))).toEqual([{ pattern: "squat", sets: 3 }]);
+    const weeks = await lw().hardSetsByWeek(NOW);
+    expect(weeks.map((w) => [w.family, w.sets.at(-1)])).toEqual([
+      ["push", 0],
+      ["pull", 0],
+      ["legs", 3],
+      ["core", 0],
+    ]);
   });
 });

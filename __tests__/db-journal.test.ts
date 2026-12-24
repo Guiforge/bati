@@ -367,17 +367,16 @@ describe("db/journal", () => {
       outings: 1,
       reps: 20,
       questSeconds: 600,
-      timedQuests: 1,
       outingSeconds: 600,
       leaguesM: 5200,
       xp: 100,
     });
 
     const days = await journal().getActivityDays(daysAgo(5), new Date());
-    expect([...days.values()].sort()).toEqual(["outing", "quest"]);
+    expect([...days.values()].map((d) => d.outing).sort()).toEqual([false, true]);
     session(3, daysAgo(1, 8));
     const mixed = await journal().getActivityDays(daysAgo(5), new Date());
-    expect([...mixed.values()].sort()).toEqual(["both", "quest"]);
+    expect([...mixed.values()].filter((d) => d.outing && d.quest)).toHaveLength(1);
   });
 
   test("a boss report names the last blow, its round and the health it took", async () => {

@@ -115,6 +115,12 @@ export function shortDate(language: string, date: Date, now = new Date()): strin
   return getDateTimeFormat(language, options).format(date);
 }
 
+/** A month's name as a title: French and Spanish write it in lower case mid-sentence. */
+export function monthTitle(language: string, date: Date): string {
+  const name = getDateTimeFormat(language, { month: "long" }).format(date);
+  return name.charAt(0).toLocaleUpperCase(language) + name.slice(1);
+}
+
 /** A share, 0 to 100, the way the language writes a percentage: "45%", "45 %". */
 export function formatShare(language: string, percentage: number): string {
   return new Intl.NumberFormat(language, { style: "percent", maximumFractionDigits: 0 }).format(

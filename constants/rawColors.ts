@@ -76,6 +76,16 @@ export const rawColors = {
   borderStrong: "#363A44",
   shadowColor: "#000000",
 
+  // --- The Journal's charts ---
+  // Blue is what was done; one hue per movement family; arms have none. Gold stays for what was
+  // gained. Every bar and line carries its label too: never the colour alone.
+  chartDone: "#3E8FE0",
+  chartPush: "#D9653F",
+  chartPull: "#199E70",
+  chartLegs: "#9085E9",
+  chartCore: "#D55181",
+  chartArms: "#8C93A1",
+
   // --- Boss phases ---
   // The room the fight happens in, darkening and reddening as the boss loses. Phase 1 uses
   // `bgDark`; these are its wounded, critical and enraged siblings.

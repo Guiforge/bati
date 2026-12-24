@@ -8,12 +8,18 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { getTokenValue, XStack, YStack } from "tamagui";
 import { Skeleton } from "@/components/common/Skeleton";
 import { Plus, Scroll } from "@/components/icons";
-import { NButton, NMuted, NSeg, NText, NTitle } from "@/components/journal/nocturne";
+import { KindFilter } from "@/components/journal/KindFilter";
+import { NMuted, NSeg, NText, NTitle } from "@/components/journal/nocturne";
 import { PastSessionSheet } from "@/components/journal/PastSessionSheet";
 import { dayFromLink } from "@/components/journal/pastSessionForm";
 import { type JournalEntry, SessionCard } from "@/components/journal/SessionCard";
-import { StatsView } from "@/components/journal/stats/StatsView";
-import { useJournalStats } from "@/components/journal/stats/useJournalStats";
+import { Charts } from "@/components/journal/stats/Charts";
+import { SummaryView } from "@/components/journal/stats/SummaryView";
+import {
+  type JournalStats,
+  type Kind,
+  useJournalStats,
+} from "@/components/journal/stats/useJournalStats";
 import { getQuestThumb } from "@/constants/assetMap";
 import { MAP_ATTRIBUTION } from "@/constants/mapStyle";
 import { rawColors } from "@/constants/rawColors";
@@ -36,7 +42,7 @@ import { reportError } from "@/src/reportError";
 import { useSessionStore } from "@/stores/session";
 import { useSettingsStore } from "@/stores/settings";
 
-type TabType = "history" | "stats";
+type TabType = "summary" | "stats" | "history";
 
 const KINDS: readonly HistoryKind[] = ["all", "session", "run", "walk", "ride"];
 
@@ -81,41 +87,6 @@ function recordLabel(
   return t(`journal.record_${first.t}`, { defaultValue: "" }) || null;
 }
 
-/** Everything, the sessions, the runs: offered once the history holds two kinds. */
-function KindFilter({
-  held,
-  kind,
-  onPick,
-}: {
-  held: readonly HistoryKind[];
-  kind: HistoryKind;
-  onPick: (kind: HistoryKind) => void;
-}) {
-  const { t } = useTranslation();
-  if (held.length < 2) return null;
-  const label = (k: HistoryKind) =>
-    k === "all"
-      ? t("adventures.filter_all")
-      : k === "session"
-        ? t("home.sessions")
-        : t(`home.kind_${k}`);
-  return (
-    <XStack flexWrap="wrap" gap={6} pb={8}>
-      {KINDS.filter((k) => k === "all" || held.includes(k)).map((k) => (
-        <NButton
-          key={k}
-          testID={`journal-kind-${k}`}
-          minH={44}
-          variant={k === kind ? "primary" : "secondary"}
-          onPress={() => onPick(k)}
-        >
-          {label(k)}
-        </NButton>
-      ))}
-    </XStack>
-  );
-}
-
 /**
  * The first row of History: writes a session down. A quiet row, 44 dp, in the voice of the empty
  * state, so the Journal's header and its Stats keep the shape they had.
@@ -137,13 +108,31 @@ function AddPastRow({ onPress }: { onPress: () => void }) {
   );
 }
 
+/** The summary or the charts, once read. */
+function Page({
+  tab,
+  stats,
+  onSeeAll,
+}: {
+  tab: "summary" | "stats";
+  stats: JournalStats | null;
+  onSeeAll: (kind: Kind) => void;
+}) {
+  if (!stats) return <StatsSkeleton />;
+  return tab === "summary" ? (
+    <SummaryView stats={stats} />
+  ) : (
+    <Charts stats={stats} onSeeAll={onSeeAll} />
+  );
+}
+
 /**
- * The Journal: a two-segment switch and the page under it.
+ * The Journal: a three-segment switch and the page under it.
  *
  * Redrawn on 2026-09-15 (design project "Journal Bati", option 3c: Nocturne's structure, Bati's
  * colours). The header is a word
  * and a pill, where it used to be a 32 px title, a subtitle and two framed buttons before the first
- * number. The stats page is `StatsView`; History keeps its list.
+ * number. The summary is `SummaryView`, the stats are `Charts`; History keeps its list.
  */
 export default function JournalScreen() {
   const { t } = useTranslation();
@@ -161,7 +150,7 @@ export default function JournalScreen() {
   const loadingMore = useRef(false);
   /** The Journal version and language the list was last read under. */
   const shownVersion = useRef<string | null>(null);
-  const [activeTab, setActiveTab] = useState<TabType>("stats");
+  const [activeTab, setActiveTab] = useState<TabType>("summary");
   const [sheet, setSheet] = useState<{ open: boolean; day?: string }>({ open: false });
   const { add, day: dayParam } = useLocalSearchParams<{ add?: string; day?: string }>();
   const { stats, reload: reloadStats } = useJournalStats();
@@ -272,7 +261,7 @@ export default function JournalScreen() {
     loadingMore.current = false;
   }, [hasMore, history.length, kind, readPage]);
 
-  // Only once History is shown: the tab opens on Stats, and reading a page of sessions it does not
+  // Only once History is shown: the tab opens on the summary, and reading a page of sessions it does not
   // draw doubled the JS work of the Journal's first paint (perf audit, 2026-09-15).
   useFocusEffect(
     useCallback(() => {
@@ -353,6 +342,7 @@ export default function JournalScreen() {
           value={activeTab}
           onChange={setActiveTab}
           options={[
+            { value: "summary", label: t("journal.tab_summary"), testID: "journal-tab-summary" },
             { value: "stats", label: t("journal.tab_stats"), testID: "journal-tab-stats" },
             { value: "history", label: t("journal.tab_history"), testID: "journal-tab-history" },
           ]}
@@ -372,7 +362,17 @@ export default function JournalScreen() {
             ListHeaderComponent={
               <>
                 <AddPastRow onPress={() => setSheet({ open: true })} />
-                <KindFilter held={held} kind={kind} onPick={pickKind} />
+                {/* Offered once the history holds two kinds. */}
+                {held.length > 1 ? (
+                  <YStack pb={8}>
+                    <KindFilter
+                      kinds={KINDS.filter((k) => k === "all" || held.includes(k))}
+                      kind={kind}
+                      onPick={pickKind}
+                      testID="journal-kind"
+                    />
+                  </YStack>
+                ) : null}
               </>
             }
             onEndReached={() => {
@@ -427,21 +427,20 @@ export default function JournalScreen() {
         ) : null
       ) : (
         <ScrollView
+          // Each page opens at its top.
+          key={activeTab}
           contentContainerStyle={{ paddingBottom: insets.bottom + 20 }}
           showsVerticalScrollIndicator={false}
           refreshControl={refreshControl}
         >
-          {stats ? (
-            <StatsView
-              stats={stats}
-              onSeeRuns={() => {
-                pickKind("run");
-                setActiveTab("history");
-              }}
-            />
-          ) : (
-            <StatsSkeleton />
-          )}
+          <Page
+            tab={activeTab}
+            stats={stats}
+            onSeeAll={(practice) => {
+              pickKind(practice);
+              setActiveTab("history");
+            }}
+          />
         </ScrollView>
       )}
       <PastSessionSheet

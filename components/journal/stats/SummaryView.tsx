@@ -31,13 +31,12 @@ import { toBeat } from "@/db/progress";
 import { formatCount, formatTargetValue, perSideLabel } from "@/db/targets";
 import { localizedName, localizedTitle } from "@/src/i18n/localized";
 import { type AppLanguage, useSettingsStore } from "@/stores/settings";
-import { CuriousCharts } from "./CuriousCharts";
 import { FlameLine } from "./FlameLine";
 import { MonthCalendar } from "./MonthCalendar";
 import { MonthCard } from "./MonthCard";
 import { MonthCompare } from "./MonthCompare";
 import { ComebackCard, ProgressCard } from "./ProgressCard";
-import type { JournalStats } from "./useJournalStats";
+import { hasTrained, type JournalStats } from "./useJournalStats";
 import { wallSub } from "./wall";
 
 /** The caption may shrink and wrap on its own line once it has been pushed there. */
@@ -259,12 +258,17 @@ function Links({ stats }: { stats: JournalStats }) {
   const router = useRouter();
   const { chronicle } = stats;
   const links = [
-    {
-      testID: "journal-work-link",
-      Icon: Dumbbell,
-      label: "journal.balance_title",
-      to: "/journal/balance",
-    },
+    // No muscle to show to someone who only runs or walks.
+    ...(hasTrained(stats)
+      ? [
+          {
+            testID: "journal-work-link",
+            Icon: Dumbbell,
+            label: "journal.balance_title",
+            to: "/journal/balance",
+          },
+        ]
+      : []),
     {
       testID: "journal-chip-lifetime",
       Icon: Clock,
@@ -325,17 +329,10 @@ function Links({ stats }: { stats: JournalStats }) {
 }
 
 /**
- * The stats page: the flame, what was gained, the month in pictures, what to beat, the month
- * against the last one, the level, then the charts for the curious. Detail is a tap away.
+ * The summary: the flame, what was gained, the month in pictures, what to beat, the month against
+ * the last one, the level. The charts are the Stats tab's (`Charts`).
  */
-export function StatsView({
-  stats,
-  onSeeRuns,
-}: {
-  stats: JournalStats;
-  /** Opens the history on the runs alone. */
-  onSeeRuns: () => void;
-}) {
+export function SummaryView({ stats }: { stats: JournalStats }) {
   const { isFirstDay, comeback, progress, month } = stats;
   // A first day, a beginner and a return have no month to set against another.
   const settled = !isFirstDay && comeback === null && progress.firsts.length === 0;
@@ -352,7 +349,6 @@ export function StatsView({
         <MonthCompare stats={stats} />
       ) : null}
       <LevelRow stats={stats} />
-      <CuriousCharts stats={stats} onSeeRuns={onSeeRuns} />
       <Links stats={stats} />
     </YStack>
   );

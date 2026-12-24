@@ -4,14 +4,14 @@ type: design
 status: active
 updated: 2026-10-18
 related: [../design-system.md, ../../screens/journal.md]
-sources: [components/journal/HandMark.tsx, components/journal/stats/StatsView.tsx]
+sources: [components/journal/HandMark.tsx, components/journal/stats/SummaryView.tsx]
 ---
 
 # HandMark
 
 The words "saisie à la main" beside a figure the hero typed rather than Bati measured: the same words, the same ash, on every surface.
 
-Static rendition, hand-written from `components/journal/HandMark.tsx` (the Stats form is `withHandMark` in `components/journal/stats/StatsView.tsx`).
+Static rendition, hand-written from `components/journal/HandMark.tsx` (the Stats form is `withHandMark` in `components/journal/stats/SummaryView.tsx`).
 
 ## Use
 

@@ -4,7 +4,7 @@ import { SafeAreaProvider } from "react-native-safe-area-context";
 import { TamaguiProvider } from "tamagui";
 import { StatusBand } from "@/components/common/StatusBand";
 import { SessionCard } from "@/components/journal/SessionCard";
-import { LevelRow } from "@/components/journal/stats/StatsView";
+import { LevelRow } from "@/components/journal/stats/SummaryView";
 import { fade, rawColors } from "@/constants/rawColors";
 import "@/i18n";
 import config from "@/tamagui.config";

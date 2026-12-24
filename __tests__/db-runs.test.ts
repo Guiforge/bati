@@ -67,6 +67,7 @@ function target(sessionId: number, value: number) {
     .run(sessionId, id, value);
 }
 
+const measured = async () => runs().measuredOf(await runs().getPractice(), "run");
 const daysAgo = (n: number) => new Date(NOW.getTime() - n * 86_400_000);
 
 test("only measured runs: no walk, no ride, no mixed session, no typed distance", async () => {
@@ -76,19 +77,32 @@ test("only measured runs: no walk, no ride, no mixed session, no typed distance"
   outing("mixed", daysAgo(4), { outing: null });
   outing("typed", daysAgo(5), { byHand: "distance" });
   outing("nogps", daysAgo(6), { leaguesM: null, movingSeconds: null });
-  expect((await runs().getMeasuredRuns()).map((r) => r.uuid)).toEqual(["run"]);
+  expect((await measured()).map((r) => r.uuid)).toEqual(["run"]);
 });
 
-test("the month's pace is all the moving time over all the ground", async () => {
+test("the month's pace is all the measured time over all the measured ground", async () => {
   outing("a", new Date(2026, 8, 3, 12), { leaguesM: 2000, movingSeconds: 720 });
   outing("b", new Date(2026, 9, 3, 12), { leaguesM: 1000, movingSeconds: 300 });
   outing("c", new Date(2026, 9, 9, 12), { leaguesM: 3000, movingSeconds: 1100 });
-  const months = runs().paceByMonth(await runs().getMeasuredRuns(), 2026);
-  expect(months.map((m) => [m.month.getMonth(), m.metres, m.seconds])).toEqual([
-    [8, 2000, 720],
-    [9, 4000, 1400],
+  outing("typed", new Date(2026, 9, 10, 12), { byHand: "distance", leaguesM: 5000 });
+  const rows = await runs().getPractice();
+  const months = runs().byMonth(rows, 2026);
+  expect(months.map((m) => [m.month.getMonth(), m.count, m.metres, m.moved])).toEqual([
+    [8, 1, 2000, { metres: 2000, seconds: 720 }],
+    // The typed one is ground covered, and no pace.
+    [9, 3, 9000, { metres: 4000, seconds: 1400 }],
   ]);
-  expect(runs().paceByMonth(await runs().getMeasuredRuns(), 2025)).toEqual([]);
+  expect(runs().byMonth(rows, 2025)).toEqual([]);
+});
+
+test("everything done is there: a walk without GPS and a session count their time", async () => {
+  outing("nogps", daysAgo(1), { outing: "walk", leaguesM: null, movingSeconds: null });
+  outing("session", daysAgo(2), { outing: null, leaguesM: null, movingSeconds: null });
+  const rows = await runs().getPractice();
+  expect(rows.map((r) => [r.outing, r.metres, r.seconds, r.measured])).toEqual([
+    ["walk", 0, 900, null],
+    [null, 0, 900, null],
+  ]);
 });
 
 test("best times are read once per run, and not again", async () => {
@@ -98,16 +112,26 @@ test("best times are read once per run, and not again", async () => {
   await trace("fast", 400, 4);
   const spy = jest.spyOn(gps(), "pointsOf");
 
-  const first = await runs().fillRunBests(await runs().getMeasuredRuns(), () => false);
+  const first = await runs().fillRunBests(await measured(), () => false);
   expect(spy).toHaveBeenCalledTimes(2);
   assert(first);
   expect(runs().bestOfAll(first)).toEqual([250, null, null]);
 
   spy.mockClear();
-  const second = await runs().fillRunBests(await runs().getMeasuredRuns(), () => false);
+  const second = await runs().fillRunBests(await measured(), () => false);
   expect(spy).not.toHaveBeenCalled();
   expect(second).toEqual(first);
   spy.mockRestore();
+});
+
+test("the best 12 minutes come with the times, and an older cache is read again", async () => {
+  outing("long", daysAgo(1));
+  await trace("long", 800, 3);
+  await preferences().setPreference("runBests", JSON.stringify({ long: [333, null, null] }));
+  const all = await runs().fillRunBests(await measured(), () => false);
+  expect(all?.long?.times[0]).toBe(333);
+  expect(all?.long?.twelve).toBeGreaterThan(2150);
+  expect(all?.long?.twelve).toBeLessThan(2170);
 });
 
 test("leaving the page stops the reading, and it resumes where it was", async () => {
@@ -117,10 +141,10 @@ test("leaving the page stops the reading, and it resumes where it was", async ()
   await trace("two", 300, 4);
   const spy = jest.spyOn(gps(), "pointsOf");
   let reads = 0;
-  expect(await runs().fillRunBests(await runs().getMeasuredRuns(), () => reads++ > 0)).toBeNull();
+  expect(await runs().fillRunBests(await measured(), () => reads++ > 0)).toBeNull();
   expect(spy).toHaveBeenCalledTimes(1);
   spy.mockClear();
-  await runs().fillRunBests(await runs().getMeasuredRuns(), () => false);
+  await runs().fillRunBests(await measured(), () => false);
   expect(spy).toHaveBeenCalledTimes(1);
   spy.mockRestore();
 });

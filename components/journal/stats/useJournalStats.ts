@@ -4,6 +4,7 @@ import { daysUntil } from "@/components/journal/journalFormat";
 import { type AchievementProgress, getAllAchievementsWithProgress } from "@/db/achievements";
 import { type ChronicleWindow, chronicleToOpen, monthToOpen } from "@/db/chronicle";
 import { gainsSinceStart } from "@/db/chroniclePanels";
+import type { HistoryKind } from "@/db/completed";
 import { dayKey } from "@/db/dates";
 import { countHandEntriesSince } from "@/db/handEntries";
 import {
@@ -29,9 +30,12 @@ import {
   type CooperTest,
   canTakeCooperTest,
   getCooperTests,
-  getMeasuredRuns,
+  getPractice,
   type MeasuredRun,
+  measuredOf,
+  type Practice,
 } from "@/db/runs";
+import type { Locomotion } from "@/db/schema";
 import { type FlameDetail, type FlameSpan, getFlameWithSpan } from "@/db/streaks";
 import { getUserLevelInfo, type UserLevelInfo } from "@/db/userLevel";
 import { reportError } from "@/src/reportError";
@@ -39,6 +43,10 @@ import { reportError } from "@/src/reportError";
 /** Rows read for the wall, so three are left once the movements shown as gains are taken out. */
 const WALL_READ = 6;
 const WALL_SHOWN = 3;
+
+/** A session, or one way of going out. */
+export type Kind = Exclude<HistoryKind, "all">;
+export const kindOf = (outing: Locomotion | null): Kind => outing ?? "session";
 
 export type JournalStats = {
   now: Date;
@@ -73,7 +81,9 @@ export type JournalStats = {
   level: UserLevelInfo;
   shelf: { unlocked: number; total: number; next: AchievementProgress | null };
   bosses: number;
-  /** Measured runs, newest first: the running block is theirs. */
+  /** Everything done, newest first: what the Stats tab is drawn from. */
+  practice: Practice[];
+  /** Measured runs, newest first: the best times and the 12 minute test read them. */
   runs: MeasuredRun[];
   cooperTests: CooperTest[];
   /** Whether the 12 minute test may be proposed. */
@@ -83,6 +93,10 @@ export type JournalStats = {
   /** The month just finished, for its first days after, when it holds enough to make a picture. */
   monthPicture: ChronicleWindow | null;
 };
+
+/** Whether a rep was ever logged: a walker's or a runner's history has none to chart. */
+export const hasTrained = ({ repsBySession }: JournalStats) =>
+  repsBySession.some((r) => r.reps > 0);
 
 async function loadJournalStats(): Promise<JournalStats> {
   const now = new Date();
@@ -112,7 +126,7 @@ async function loadJournalStats(): Promise<JournalStats> {
     weeks,
     handInWindow,
     lightWeek,
-    runs,
+    practice,
     cooperTests,
     canTest,
   ] = await Promise.all([
@@ -133,7 +147,7 @@ async function loadJournalStats(): Promise<JournalStats> {
     hardSetsByWeek(now),
     countHandEntriesSince(weekFrom),
     isLightWeekRunning(now),
-    getMeasuredRuns(),
+    getPractice(),
     getCooperTests(),
     canTakeCooperTest(now),
   ]);
@@ -183,7 +197,8 @@ async function loadJournalStats(): Promise<JournalStats> {
       next: nextOnShelf(achievements),
     },
     bosses: kills.length,
-    runs,
+    practice,
+    runs: measuredOf(practice, "run"),
     cooperTests,
     canTest,
     chronicle,

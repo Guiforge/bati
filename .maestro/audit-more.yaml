@@ -91,7 +91,7 @@ tags:
     id: "tab-journal"
     optional: true
 - tapOn:
-    id: "journal-tab-stats"
+    id: "journal-tab-summary"
     optional: true
 - waitForAnimationToEnd:
     timeout: 8000
@@ -126,7 +126,7 @@ tags:
     id: "tab-journal"
     optional: true
 - tapOn:
-    id: "journal-tab-stats"
+    id: "journal-tab-summary"
     optional: true
 - scrollUntilVisible:
     element:

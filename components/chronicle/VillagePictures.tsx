@@ -23,6 +23,10 @@ const MAP = { width: 620, height: 480 };
 const FADED_MS = 400;
 /** A map that never settles must not hold the send for good. */
 const GIVE_UP_MS = 20_000;
+/** The first card lands, its picture plays and the pile nudges before a map takes the threads: drawn under them, it froze frames. */
+const OPENING_MS = 2_400;
+/** The pictures drawn since the app started, by all the map draws from: reopening draws nothing. */
+const drawn = new Map<string, string>();
 
 export type VillageShot = { at: Date; tier: VillageTier };
 /** The picture's file, null when there is none to be had, undefined while it is being drawn. */
@@ -40,6 +44,7 @@ function Still({ shot, onPicture }: { shot: VillageShot; onPicture: (p: string |
   const box = useRef<ViewInstance>(null);
   const [input, setInput] = useState<SceneInput | null>(null);
   const told = useRef(false);
+  const key = useRef("");
   const tell = (picture: string | null) => {
     if (told.current) return;
     told.current = true;
@@ -57,7 +62,14 @@ function Still({ shot, onPicture }: { shot: VillageShot; onPicture: (p: string |
     const late = setTimeout(() => fail(new Error("the village took too long")), GIVE_UP_MS);
     // Android's own low-memory phones have no room for a second map: they keep the painting.
     if (deviceMemory().lowRam) tell(null);
-    else chronicleVillage(shot.at, shot.tier).then(setInput, fail);
+    else {
+      chronicleVillage(shot.at, shot.tier).then((scene) => {
+        key.current = JSON.stringify(scene);
+        const kept = drawn.get(key.current);
+        if (kept) tell(kept);
+        else setInput(scene);
+      }, fail);
+    }
     return () => {
       clearTimeout(late);
       giveBack();
@@ -76,7 +88,10 @@ function Still({ shot, onPicture }: { shot: VillageShot; onPicture: (p: string |
             onPainted={() => {
               setTimeout(() => {
                 captureRef(box, { format: "jpg", quality: 0.92, result: "tmpfile" }).then(
-                  tell,
+                  (picture) => {
+                    drawn.set(key.current, picture);
+                    tell(picture);
+                  },
                   fail,
                 );
               }, FADED_MS);
@@ -95,19 +110,27 @@ function Still({ shot, onPicture }: { shot: VillageShot; onPicture: (p: string |
  */
 export function VillagePictures({
   shots,
+  waits,
   onPicture,
 }: {
   shots: readonly VillageShot[];
+  /** The village is not on the first card: that card's opening plays before anything is drawn. */
+  waits: boolean;
   onPicture: (index: number, picture: string | null) => void;
 }) {
   const [index, setIndex] = useState(0);
+  const [held, setHeld] = useState(waits);
   const shot = shots[index];
+  useEffect(() => {
+    const opened = setTimeout(() => setHeld(false), OPENING_MS);
+    return () => clearTimeout(opened);
+  }, []);
   // Off with the map itself, under jest: every picture is then the tier's painting.
   // biome-ignore lint/correctness/useExhaustiveDependencies: said once
   useEffect(() => {
     if (!INTEGRATION) for (const i of shots.keys()) onPicture(i, null);
   }, []);
-  if (!shot || !INTEGRATION) return null;
+  if (!shot || held || !INTEGRATION) return null;
   return (
     <View
       style={styles.backstage}

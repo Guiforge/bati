@@ -1395,6 +1395,9 @@ export async function getJournalVersion(): Promise<string> {
         inArray(schema.userPreferences.key, [
           "oath",
           "unlocked_achievements",
+          // A 12 minute test confirmed, and who may be offered one (db/runs.ts).
+          "cooperTests",
+          "trainingLevel",
           PAUSE_KEY,
           ...LIGHT_WEEK_RUNNING_KEYS,
         ]),

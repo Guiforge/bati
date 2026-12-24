@@ -386,6 +386,9 @@ export const MERGED_PREFERENCES = [
   // the merge would read the missing row as the other device being newer (db/merge.ts). The
   // keep-awake choice is not here: it is the phone's, in SecureStore (src/outingKeepAwake.ts).
   "outingDisplay",
+  // The 12 minute tests the hero confirmed (db/runs.ts), `[]` once all are taken back. The best
+  // times beside them (`runBests`) are a cache each device reads again from the traces.
+  "cooperTests",
 ] as const;
 
 /**

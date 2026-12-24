@@ -76,15 +76,21 @@ One practice at a time: sessions, running, walking, cycling. Buttons switch betw
 holds, and the page opens on the one done most over the last 30 rows (`Charts`, `mainKind`). Everything
 comes from one read, `getPractice`: what was typed by hand counts in the totals, never in a pace.
 
+One choice sets the period of every card below it: **All**, where the page opens, or one of the years the
+practice holds (`Charts`). With a single year there is nothing to choose, and it is read by month. No 7, 30
+or 180 days: the summary's calendar shows the recent days, a year's bars the rest. Two cards keep their own
+window: hard sets per week, and muscles worked, whose thirty days say what to train next.
+
 **Every practice** (`PracticeCard`):
 
-- The year: ground and time (time alone for sessions and outings without GPS), how many, and the pace
-  or speed the hero chose (`useRateKind`). A line for all years when there are several.
+- The period: ground and time (time alone for sessions and outings without GPS), how many, and the pace
+  or speed the hero chose (`useRateKind`).
 - The pace or speed of each measured outing, a curve from three on, the quickest at the top.
-- Month by month: ground, or time when nothing in the year has a distance.
+  Since the start, one point per month.
+- Month by month, or year by year since the start: ground, or time when nothing there has a distance.
 - "See in History" opens History on that practice.
 
-**Sessions** add reps per month one year at a time (`YearStep`; running month hatched, a mark where last
+**Sessions** add reps per month, or per year since the start (`RepsChart`; running one hatched, a mark where last
 month stood on the same day, no bar before the first session), hard sets per week over twelve windows of
 seven days for push, pull, legs and core, and each muscle's share (the card of the Muscles worked page).
 Every bar carries its label: colour never says it alone (`chart…` in `constants/rawColors.ts`).
@@ -96,7 +102,7 @@ Every bar carries its label: colour never says it alone (`chart…` in `constant
   aligned and timed in moving time, so the two can differ. Kept by uuid in the `runBests`
   preference (local, a cache): only runs not in it are read, one at a time, after the block is on
   screen, until the page loses focus. Nothing is shown until all are read.
-- **VO2max floor**: the most ground in 12 elapsed minutes among the year's runs (`RunBests.twelve`),
+- **VO2max floor**: the most ground in 12 elapsed minutes among the year's runs, the last year's since the start (`RunBests.twelve`),
   through the same formula as the test, said "at least" since an ordinary run is not flat
   out, under one line saying what the figure means. Gone once a test is confirmed.
 - **The 12 minute test** (Cooper): proposed to a hero who is not starting out, has three runs

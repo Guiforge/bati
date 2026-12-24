@@ -73,14 +73,14 @@ const wrap = (ui: React.ReactElement) =>
   );
 
 test("pace by month shows at once, best times only once they are read", async () => {
-  await wrap(<PracticeCard kind="run" onSeeAll={mockSee} stats={stats()} />);
-  expect(screen.getByTestId("journal-practice-month")).toHaveTextContent(/5:00 \/km/);
+  await wrap(<PracticeCard kind="run" year={2026} onSeeAll={mockSee} stats={stats()} />);
+  expect(screen.getByTestId("journal-practice-bar")).toHaveTextContent(/5:00 \/km/);
   expect(screen.queryByTestId("journal-best-1")).toBeNull();
 });
 
 test("the best times read are shown, only the distances reached", async () => {
   mockFill.mockResolvedValue({ a: { times: [292, null, null], twelve: null } });
-  await wrap(<PracticeCard kind="run" onSeeAll={mockSee} stats={stats()} />);
+  await wrap(<PracticeCard kind="run" year={2026} onSeeAll={mockSee} stats={stats()} />);
   await waitFor(() => expect(screen.getByText("4:52")).toBeTruthy());
   expect(screen.queryByTestId("journal-best-5")).toBeNull();
   expect(screen.queryByTestId("journal-vo2-floor")).toBeNull();
@@ -88,7 +88,9 @@ test("the best times read are shown, only the distances reached", async () => {
 
 test("ordinary runs give a VO2max floor for the year, until a test stands", async () => {
   mockFill.mockResolvedValue({ a: { times: [292, null, null], twelve: 2400 } });
-  const view = await wrap(<PracticeCard kind="run" onSeeAll={mockSee} stats={stats()} />);
+  const view = await wrap(
+    <PracticeCard kind="run" year={2026} onSeeAll={mockSee} stats={stats()} />,
+  );
   await waitFor(() => expect(screen.getByText("42")).toBeTruthy());
   expect(screen.getByText(/best 12 minutes of 2026/)).toBeTruthy();
   await view.unmount();
@@ -96,6 +98,7 @@ test("ordinary runs give a VO2max floor for the year, until a test stands", asyn
   await wrap(
     <PracticeCard
       kind="run"
+      year={2026}
       onSeeAll={mockSee}
       stats={stats({ cooperTests: [{ uuid: "a", metres: 2500 }] })}
     />,
@@ -112,12 +115,12 @@ test("the year opens on its figures, and three runs draw the pace", async () => 
     movingSeconds,
   });
   const three = [run("c", 20, 810), run("b", 10, 900), run("a", 1, 990)];
-  await wrap(<PracticeCard kind="run" onSeeAll={mockSee} stats={stats({ runs: three })} />);
-  expect(screen.getByTestId("journal-practice-year")).toHaveTextContent(
+  await wrap(
+    <PracticeCard kind="run" year={2026} onSeeAll={mockSee} stats={stats({ runs: three })} />,
+  );
+  expect(screen.getByTestId("journal-practice-total")).toHaveTextContent(
     "9.00 km3 outings · 45 min · 5:00 /km",
   );
-  // One year only: the total would say the same thing twice.
-  expect(screen.queryByTestId("journal-practice-ever")).toBeNull();
   expect(screen.getByTestId("journal-paces")).toHaveProp(
     "accessibilityLabel",
     "Pace of each outing. 5:30 /km → 4:30 /km",
@@ -126,12 +129,14 @@ test("the year opens on its figures, and three runs draw the pace", async () => 
 });
 
 test("no door for a hero it is not proposed to", async () => {
-  await wrap(<PracticeCard kind="run" onSeeAll={mockSee} stats={stats()} />);
+  await wrap(<PracticeCard kind="run" year={2026} onSeeAll={mockSee} stats={stats()} />);
   expect(screen.queryByTestId("journal-cooper-door")).toBeNull();
 });
 
 test("the warning comes before anything is launched", async () => {
-  await wrap(<PracticeCard kind="run" onSeeAll={mockSee} stats={stats({ canTest: true })} />);
+  await wrap(
+    <PracticeCard kind="run" year={2026} onSeeAll={mockSee} stats={stats({ canTest: true })} />,
+  );
   await fireEvent.press(screen.getByTestId("journal-cooper-door"));
   expect(screen.getByText(/see a doctor first/)).toBeTruthy();
   expect(screen.getByText(/until “Goal met”/)).toBeTruthy();
@@ -147,7 +152,9 @@ test("the warning comes before anything is launched", async () => {
 
 test("the door says it turns the GPS on, before the button, when it is off", async () => {
   mockGps.mockResolvedValue(false);
-  await wrap(<PracticeCard kind="run" onSeeAll={mockSee} stats={stats({ canTest: true })} />);
+  await wrap(
+    <PracticeCard kind="run" year={2026} onSeeAll={mockSee} stats={stats({ canTest: true })} />,
+  );
   await fireEvent.press(screen.getByTestId("journal-cooper-door"));
   expect(screen.getByText(/turns on GPS/)).toBeTruthy();
 });
@@ -156,6 +163,7 @@ test("with a test on record, only the door shows until it is tapped", async () =
   await wrap(
     <PracticeCard
       kind="run"
+      year={2026}
       onSeeAll={mockSee}
       stats={stats({ canTest: true, cooperTests: [{ uuid: "a", metres: 2400 }] })}
     />,
@@ -164,30 +172,63 @@ test("with a test on record, only the door shows until it is tapped", async () =
   expect(screen.queryByTestId("journal-cooper-warning")).toBeNull();
 });
 
-test("every run counts, year by year, and all of them are a tap away", async () => {
+test("since the start: every run counted, a bar per year, and all of them a tap away", async () => {
+  mockFill.mockResolvedValue({
+    a: { times: [292, null, null], twelve: 2400 },
+    b: { times: [280, null, null], twelve: 3000 },
+  });
   const old = { uuid: "b", performedAt: new Date(2024, 5, 1), metres: 5000, movingSeconds: 1800 };
   await wrap(
-    <PracticeCard kind="run" onSeeAll={mockSee} stats={stats({ runs: [...stats().runs, old] })} />,
+    <PracticeCard
+      kind="run"
+      year={null}
+      onSeeAll={mockSee}
+      stats={stats({ runs: [...stats().runs, old] })}
+    />,
   );
-  expect(screen.getByTestId("journal-practice-ever")).toHaveTextContent(
-    "Since the start: 2 outings · 8.00 km · 45 min",
+  expect(screen.getByTestId("journal-practice-total")).toHaveTextContent(
+    "8.00 km2 outings · 45 min · 5:38 /km",
   );
-  expect(screen.getByTestId("journal-practice-month")).toHaveTextContent(/5:00 \/km/);
-  expect(screen.queryByTestId("journal-paces")).toBeNull();
-  // 2025 holds no run: the step goes straight to 2024.
-  await fireEvent.press(screen.getByTestId("journal-practice-back"));
-  expect(screen.getByText("2024")).toBeTruthy();
-  expect(screen.getByTestId("journal-practice-month")).toHaveTextContent(/6:00 \/km/);
-  expect(screen.queryByTestId("journal-practice-back")).toBeNull();
+  const [first, second, ...rest] = screen.getAllByTestId("journal-practice-bar");
+  expect(first).toHaveTextContent(/2024.*6:00 \/km/);
+  expect(second).toHaveTextContent(/2026.*5:00 \/km/);
+  expect(rest).toEqual([]);
+  // The best time is the best ever, the VO2max floor the last year's.
+  await waitFor(() => expect(screen.getByText("4:40")).toBeTruthy());
+  expect(screen.getByText(/best 12 minutes of 2026/)).toBeTruthy();
+  expect(screen.getByText("42")).toBeTruthy();
 
   await fireEvent.press(screen.getByTestId("journal-practice-all"));
   expect(mockSee).toHaveBeenCalled();
+});
+
+test("since the start, the pace is one point per month", async () => {
+  const run = (uuid: string, performedAt: Date, movingSeconds: number) => ({
+    uuid,
+    performedAt,
+    metres: 3000,
+    movingSeconds,
+  });
+  const runs = [
+    run("d", new Date(2026, 8, 20), 810),
+    run("c", new Date(2026, 8, 10), 990),
+    run("b", new Date(2026, 0, 10), 930),
+    run("a", new Date(2025, 5, 1), 990),
+  ];
+  await wrap(<PracticeCard kind="run" year={null} onSeeAll={mockSee} stats={stats({ runs })} />);
+  // September is its two runs together, not the quickest of them.
+  expect(screen.getByTestId("journal-paces")).toHaveProp(
+    "accessibilityLabel",
+    "Pace of each month. 5:30 /km → 5:00 /km",
+  );
+  expect(screen.getByText("Jun 2025")).toBeTruthy();
 });
 
 test("a confirmed test shows an estimated VO2max; a deleted session's test is ignored", async () => {
   await wrap(
     <PracticeCard
       kind="run"
+      year={2026}
       onSeeAll={mockSee}
       stats={stats({
         cooperTests: [

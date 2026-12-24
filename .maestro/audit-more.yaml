@@ -128,6 +128,15 @@ tags:
 - tapOn:
     id: "journal-tab-stats"
     optional: true
+# The balance door sits in the folded charts.
+- scrollUntilVisible:
+    element:
+      id: "journal-curious"
+    direction: DOWN
+    optional: true
+- tapOn:
+    id: "journal-curious"
+    optional: true
 - scrollUntilVisible:
     element:
       id: "journal-work-link"

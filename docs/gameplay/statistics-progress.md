@@ -78,10 +78,10 @@ Total: 5 sessions this week
 
 ### 4. Training calendar
 
-The month as a frieze of squares on the Journal's stats page: filled for a quest, hollow for an
-outing, ringed for today, dark for the days still to come (`getActivityDays`, `db/journal.ts`).
-Outings are marked since 2026-09-15: an outing of ten minutes keeps the flame lit, and a calendar
-that left it out disagreed with the flame line right above it.
+The month on the Journal's stats page: each day wears its last quest's painting, a map marks an
+outing, a pencil a session typed by hand (`getActivityDays`, `db/journal.ts`). Outings are marked
+since 2026-09-15: an outing of ten minutes keeps the flame lit, and a calendar that left it out
+disagreed with the flame line above it.
 
 ## Outings are counted apart
 

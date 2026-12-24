@@ -5,7 +5,7 @@ route: /journal
 status: active
 updated: 2026-12-24
 related: [session-details.md, session.md, ../gameplay/statistics-progress.md, ../design/audits/2026-09-10-stats.md]
-sources: ["app/(tabs)/journal/index.tsx", "app/(tabs)/journal/_layout.tsx", components/journal/stats/StatsView.tsx, components/journal/nocturne.tsx, db/journal.ts]
+sources: ["app/(tabs)/journal/index.tsx", "app/(tabs)/journal/_layout.tsx", components/journal/stats/StatsView.tsx, components/journal/stats/MonthCalendar.tsx, components/journal/stats/MonthCompare.tsx, components/journal/stats/CuriousCharts.tsx, components/journal/nocturne.tsx, db/journal.ts]
 ---
 
 # Journal (`/journal`)
@@ -13,7 +13,7 @@ sources: ["app/(tabs)/journal/index.tsx", "app/(tabs)/journal/_layout.tsx", comp
 ## Purpose
 
 The Journal answers, in this order: is the flame holding, what have I gained, what is there to
-beat, how far is the next level, then the month and where the work went. Everything else is one tap
+beat, how the month compares, how far is the next level, and for who wants them, the charts. Everything else is one tap
 away.
 
 ## Design
@@ -45,8 +45,9 @@ Journal's own pieces are in `components/journal/nocturne.tsx`, one per Nocturne 
 | You have progressed | Up to three movements: the best of the first three sessions, then the second best of the 90 days ending at the last **strength** session (a break or a walk lowers nothing). Six sessions at least, a tenth and two reps or five seconds at least, no outing, yoga or mobility. Holds stay in seconds. No gain, no card. A beginner (under 12 sessions, no movement with six): "You have started", with the first results. | `gainsSinceStart`, `ProgressCard` |
 | To beat | Three movements trained last, those shown as gains left out, each with the last result, the season's best when the record is old, the record and the date it was **last** reached, and the number that beats it (`toBeat`). The row opens the movement, the date opens that session. A light week sets no target. After a break: "Where you were", last results only, and no first-day movements for a walker. With every row shown as a gain, the door to all records stays. Hidden for a beginner. A first day shows the first quest's movements. | `getRecordWall`, `getStarterWall` |
 | Level and shelf | Level, XP in it, the gauge, achievements earned and the next one. Opens the shelf. | `getUserLevelInfo`, `nextOnShelf` |
-| This month so far | Quests, reps, time, ground, XP, records, against the same days of last month, then the frieze. | `getPeriodFigures`, `monthWindows`, `getActivityDays` |
-| Where the work went | Thirty days' muscle shares, a verdict, a link to the balance page; hard sets per pattern over seven days. | `getMuscleBalance`, `periodReps`, `hardSetsByPattern` |
+| The month in pictures | A calendar, Monday first: each day wears the painting of its last quest (the thumbnail, never the full image; a training icon when the quest has none), a map for an outing, a pencil for a session typed by hand, a light disc for today. A tap opens the day's last quest, else its last session. The header counts sessions and outings. After a break: the last four weeks; for a beginner: two. Hidden on a first day. | `getActivityDays`, `MonthCalendar` |
+| This month and the last | Sessions, reps and time against the same days of the month before, and both months' reps added up day by day (from the 4th). Plain line this month, dashed the one before, no word on a drop. Hidden for a beginner, after a break, and when last month's days hold nothing. | `getPeriodFigures`, `monthWindows`, `repsBySession`, `MonthCompare` |
+| For the curious | Folded. Reps per month of the year (running month hatched, a mark where last month stood on the same day, no bar before the first session); hard sets per week over twelve windows of seven calendar days, for push, pull, legs and core; each muscle's share of thirty days, under 3 sessions hidden, with the door to the balance page. Every bar carries its label: colour never says it alone (`chart…` in `constants/rawColors.ts`). Hidden on a first day, for a beginner and after a break. | `repsByMonth`, `hardSetsByWeek`, `getMuscleBalance`, `CuriousCharts` |
 | Links | Lifetime, next moves (`/paths`), the oath, bosses once one fell, the year in a picture when it is open. | `chronicleToOpen` |
 
 The record's last date is not stored: it is the latest row that reached the standing best. Its age
@@ -62,7 +63,8 @@ key that pluralises on it gets the number twice, `count` to pick the form and `d
 A session's or an outing's length is `formatDuration` ("12 min 17s", "12 min 17 s").
 
 The page is read in one pass (`useJournalStats`) and, on focus, only when `getJournalVersion` says
-something changed: sessions (count, last id, XP, record flags), the oath, the unlocks, or the day.
+something changed: sessions (count, last id, XP, record flags), a quest's cover or title, the oath,
+the unlocks, or the day.
 Pull-to-refresh always reads. Returning from a session used to re-run the whole read, 42 queries
 on the JS thread during the back animation.
 
@@ -100,7 +102,7 @@ line is one line and would cut it). The reminder's link `bati:///journal?add=pas
 opens History and the sheet on that day, once (`src/pastSessionLink.ts`), unless a session is
 running; `day` is read strictly, and `plugins/withAndroidStaleFileIntent.js` drops the link when
 the task is restored from recents. The Stats say "(1 saisie à la main)" after the two counts that
-include entries, the flame's window and the outings.
+include entries, the flame's window and the outings, and the calendar puts a pencil on the day.
 An empty history is "An empty page", never a button that sends the hero elsewhere.
 
 ## What left the page
@@ -109,6 +111,7 @@ The sentence at the top, the villager's line, the paths card and the oath strip 
 last two are links at its foot). The old stats tab stacked ten cards over five screens. Your Progress (two histograms whose badges
 compared something other than the bars) is gone, and the sentence carries the month's gap in words.
 The Total Workouts / Minutes / Avg Duration tiles became Lifetime. Your bests became the wall. The
-6x7 calendar became the frieze. Achievements, the bosses, and the balance with its suggested quests
+6x7 calendar became a frieze of squares, then in December 2026 the calendar of pictures: the month's
+XP, distance and records left the page with it, as did the hard sets line per pattern. Achievements, the bosses, and the balance with its suggested quests
 each became a page. The Next rung card moved into the quest log, where it names the rung the
 session's movements are climbing.

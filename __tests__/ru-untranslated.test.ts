@@ -29,7 +29,6 @@ const EXCEPTIONS: Record<string, string> = {
   // Abbreviations Russian copy already writes in Latin (XP, HP, GPS).
   "boss.hp": "unit, 'HP' is what ru.json uses everywhere",
   "quests.gps_label": "abbreviation",
-  "journal.fig_xp": "unit",
   "achievements.filter_xp": "unit",
   "share.xp": "unit",
   "oath.fulfilled_xp_bonus": "'+N XP', unit only",
@@ -46,7 +45,6 @@ const EXCEPTIONS: Record<string, string> = {
   "session.tonight_place_unnamed": "placeholder only",
   "session.tonight_pair": "'what: detail'",
   "healthExport.notes_line": "'name: figures'",
-  "journal.fig_record_latest": "'name, date'",
   "journal.sr_detail": "'title, date'",
   "journal.last_blow_hold": "'movement, value'",
   "journal.day_weekday": "placeholder only",

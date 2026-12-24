@@ -81,7 +81,7 @@ export function ProgressCard({ progress }: { progress: JournalStats["progress"] 
   const tiles = started ? progress.firsts : progress.gains;
   if (tiles.length === 0) return null;
   return (
-    <NBlock testID="journal-progress" mx="5" mb={6}>
+    <NBlock testID="journal-progress" mx="5">
       <NHeaderRow>
         <NTitle>{t(started ? "journal.progress_started" : "journal.progress_title")}</NTitle>
         {started ? null : <NMuted>{t("journal.progress_since")}</NMuted>}
@@ -114,7 +114,7 @@ export function ComebackCard({ comeback }: { comeback: NonNullable<JournalStats[
         ? `${t("journal.back_sessions", { count: sessions })} ${t("journal.back_outings", { count: outings })}`
         : t("journal.back_sessions", { count: sessions });
   return (
-    <NBlock testID="journal-back" mx="5" mb={6}>
+    <NBlock testID="journal-back" mx="5">
       <XStack items="center" gap={11}>
         <NImage source={getQuestThumb(comeback.imagePath)} size={72} radius={8} />
         <YStack flex={1} minW={0}>

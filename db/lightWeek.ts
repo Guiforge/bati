@@ -1,6 +1,7 @@
-import { and, desc, eq, gte, inArray, isNotNull, ne, sql } from "drizzle-orm";
+import { and, desc, eq, gte, inArray, isNotNull, sql } from "drizzle-orm";
 import { db, schema } from "./client";
 import { isWorkout } from "./completed";
+import { PULL_PATTERNS, PUSH_PATTERNS } from "./patterns";
 import { getActivePause } from "./pause";
 import { getPreference, setPreference } from "./preferences";
 import { setMetSql } from "./progress";
@@ -198,27 +199,47 @@ export async function lightWeekReason(now: Date): Promise<LightWeekReason | null
   return lightWeekDue(sessions, answers, now);
 }
 
+const SET_FAMILIES = {
+  push: PUSH_PATTERNS,
+  pull: PULL_PATTERNS,
+  legs: ["squat", "hinge"],
+  core: ["core"],
+} as const satisfies Record<string, readonly MovementPattern[]>;
+export type SetFamily = keyof typeof SET_FAMILIES;
+export const SET_WEEKS = 12;
+
 /**
  * D-30: a hard set is every logged set of a movement that is not mobility, missed ones included.
- * A hero's own movement with no pattern is left out. Workouts only: an outing's legs are not sets.
+ * Counted per family over `SET_WEEKS` windows of seven calendar days, the last one ending today.
+ * Workouts only: an outing's legs are not sets.
  */
-export async function hardSetsByPattern(
-  from: Date,
-): Promise<{ pattern: MovementPattern; sets: number }[]> {
+export async function hardSetsByWeek(now: Date): Promise<{ family: SetFamily; sets: number[] }[]> {
+  // Calendar days, never 24 h steps: a change of hour would move the edge off midnight.
+  const starts = Array.from(
+    { length: SET_WEEKS },
+    (_, i) =>
+      new Date(now.getFullYear(), now.getMonth(), now.getDate() - 6 - 7 * (SET_WEEKS - 1 - i)),
+  );
   const rows = await db
-    .select({ pattern: exercises.pattern, sets: sql<number>`COUNT(*)` })
+    .select({ pattern: exercises.pattern, at: completedExercises.performedAt })
     .from(completedExercises)
     .innerJoin(exercises, eq(exercises.id, completedExercises.exerciseId))
     .innerJoin(completedQuest, eq(completedQuest.id, completedExercises.sessionId))
     .where(
       and(
         isNotNull(exercises.pattern),
-        ne(exercises.pattern, "mobility"),
-        gte(completedExercises.performedAt, from),
+        gte(completedExercises.performedAt, starts[0] ?? now),
         isWorkout(),
       ),
-    )
-    .groupBy(exercises.pattern)
-    .orderBy(desc(sql`COUNT(*)`));
-  return rows.flatMap((r) => (r.pattern ? [{ pattern: r.pattern, sets: Number(r.sets) }] : []));
+    );
+  return (Object.keys(SET_FAMILIES) as SetFamily[]).map((family) => {
+    const patterns: readonly MovementPattern[] = SET_FAMILIES[family];
+    const sets: number[] = Array(SET_WEEKS).fill(0);
+    for (const row of rows) {
+      if (!(row.pattern && patterns.includes(row.pattern))) continue;
+      const week = starts.findLastIndex((start) => row.at >= start);
+      sets[week] = (sets[week] ?? 0) + 1;
+    }
+    return { family, sets };
+  });
 }

@@ -260,13 +260,6 @@ export async function getStarterWall(limit = 4): Promise<WallEntry[]> {
 // A period's figures
 // ------------------------------------------------------------
 
-export type RecordMention = {
-  at: Date;
-  kind: StoredRecord["t"];
-  /** The movement, for a movement record. */
-  exerciseName: Localized | null;
-};
-
 export type PeriodFigures = {
   quests: number;
   /** Outings, the ones written down included (`handOutings` of them). */
@@ -277,60 +270,25 @@ export type PeriodFigures = {
   reps: number;
   /** Seconds in quests. An outing's time is its own figure and not counted here. */
   questSeconds: number;
-  /** Quests that kept a duration: the divisor of an average, which a row with none would drag down. */
-  timedQuests: number;
   /** Moving time on outings, or the clock where no fix gave a moving time. */
   outingSeconds: number;
   /** Ground from any session: a mixed quest that walked a stretch counts it too. */
   leaguesM: number;
   xp: number;
   records: number;
-  latestRecord: RecordMention | null;
 };
 
-/** How many records a period's sessions set, and the latest one, with its movement's name. */
-async function readRecordRows(
-  rows: readonly { performedAt: Date; recordsJson: string | null }[],
-): Promise<{ records: number; latestRecord: RecordMention | null }> {
+/** How many records a period's sessions set. */
+function countRecords(rows: readonly { recordsJson: string | null }[]): number {
   let records = 0;
-  let latest: { at: Date; record: StoredRecord | null } | null = null;
   for (const row of rows) {
     const parsed = parseRecords(row.recordsJson);
     // Movement records only, the ones the wall and Lifetime's "records standing" count. A first
     // session also sets "longest" and "most XP", and counting those put "6 records" beside a
-    // wall showing four. A row from before `0051` has its flag and no detail: one record, unnamed.
-    const movements = parsed.filter((record) => record.e != null);
-    records += parsed.length === 0 ? 1 : movements.length;
-    if (!latest && (parsed.length === 0 || movements.length > 0)) {
-      latest = { at: row.performedAt, record: movements[0] ?? null };
-    }
+    // wall showing four. A row from before `0051` has its flag and no detail: one record.
+    records += parsed.length === 0 ? 1 : parsed.filter((record) => record.e != null).length;
   }
-
-  let latestRecord: RecordMention | null = null;
-  if (latest) {
-    const exerciseId = latest.record?.e;
-    const [exercise] =
-      exerciseId == null
-        ? []
-        : await db
-            .select({
-              enName: exercises.enName,
-              frName: exercises.frName,
-              deName: exercises.deName,
-              esName: exercises.esName,
-              ruName: exercises.ruName,
-              zhName: exercises.zhName,
-            })
-            .from(exercises)
-            .where(eq(exercises.id, exerciseId));
-    latestRecord = {
-      at: latest.at,
-      kind: latest.record?.t ?? "",
-      exerciseName: exercise ? nameOf(exercise) : null,
-    };
-  }
-
-  return { records, latestRecord };
+  return records;
 }
 
 /**
@@ -352,7 +310,6 @@ export async function getPeriodFigures(from: Date | null, to: Date): Promise<Per
       outings: sql<number>`COALESCE(SUM(CASE WHEN ${completedQuest.outing} IS NOT NULL THEN 1 ELSE 0 END), 0)`,
       handOutings: sql<number>`COALESCE(SUM(CASE WHEN ${completedQuest.outing} IS NOT NULL AND ${completedQuest.byHand} = 'session' THEN 1 ELSE 0 END), 0)`,
       questSeconds: sql<number>`COALESCE(SUM(CASE WHEN ${completedQuest.outing} IS NULL AND ${completedQuest.byHand} IS NULL THEN COALESCE(${completedQuest.durationSeconds}, 0) ELSE 0 END), 0)`,
-      timedQuests: sql<number>`COALESCE(SUM(CASE WHEN ${completedQuest.outing} IS NULL AND ${completedQuest.byHand} IS NULL AND ${completedQuest.durationSeconds} > 0 THEN 1 ELSE 0 END), 0)`,
       outingSeconds: sql<number>`COALESCE(SUM(CASE WHEN ${completedQuest.outing} IS NOT NULL THEN COALESCE(${completedQuest.movingSeconds}, ${completedQuest.durationSeconds}, 0) ELSE 0 END), 0)`,
       leaguesM: sql<number>`COALESCE(SUM(${completedQuest.leaguesM}), 0)`,
       xp: sql<number>`COALESCE(SUM(${completedQuest.xpEarned}), 0)`,
@@ -361,7 +318,7 @@ export async function getPeriodFigures(from: Date | null, to: Date): Promise<Per
     .where(window);
 
   const reps = await periodReps(from, to);
-  const { records, latestRecord } = await readRecordRows(await recordRowsIn(from, to));
+  const records = countRecords(await recordRowsIn(from, to));
 
   return {
     quests: Number(head?.quests ?? 0),
@@ -369,12 +326,10 @@ export async function getPeriodFigures(from: Date | null, to: Date): Promise<Per
     handOutings: Number(head?.handOutings ?? 0),
     reps,
     questSeconds: Number(head?.questSeconds ?? 0),
-    timedQuests: Number(head?.timedQuests ?? 0),
     outingSeconds: Number(head?.outingSeconds ?? 0),
     leaguesM: Number(head?.leaguesM ?? 0),
     xp: Number(head?.xp ?? 0),
     records,
-    latestRecord,
   };
 }
 
@@ -403,10 +358,9 @@ export async function periodReps(from: Date | null, to: Date): Promise<number> {
 
 const recordRowsIn = (from: Date | null, to: Date) =>
   db
-    .select({ performedAt: completedQuest.performedAt, recordsJson: completedQuest.recordsJson })
+    .select({ recordsJson: completedQuest.recordsJson })
     .from(completedQuest)
-    .where(and(periodWindow(from, to), eq(completedQuest.hasNewRecords, 1)))
-    .orderBy(desc(completedQuest.performedAt), desc(completedQuest.id));
+    .where(and(periodWindow(from, to), eq(completedQuest.hasNewRecords, 1)));
 
 /**
  * The latest session or outing up to `to`: its date, its quest's painting, and how many of each
@@ -461,26 +415,122 @@ export function monthWindows(now: Date): {
   };
 }
 
-export type DayActivity = "quest" | "outing" | "both";
+/** What one day of the calendar held. */
+export type JournalDay = {
+  /** What a tap opens: the day's last quest, else its last session. */
+  sessionId: number;
+  /** The last quest played in Bati that day, whose cover the calendar shows. */
+  quest: { imagePath: string | null; title: Localized | null } | null;
+  /** Sessions, counted as `getPeriodFigures` counts them. */
+  quests: number;
+  outings: number;
+  handOutings: number;
+  /** A session written down. A distance typed on a timed outing is not one. */
+  byHand: boolean;
+};
 
-/**
- * What each day held, keyed by the local day. A quest and an outing on the same day is its own
- * mark: a walker's longest outing of the month shared a day with a quest and vanished under it.
- */
-export async function getActivityDays(from: Date, to: Date): Promise<Map<string, DayActivity>> {
+/** What each day held, keyed by the local day. */
+export async function getActivityDays(from: Date, to: Date): Promise<Map<string, JournalDay>> {
   const rows = await db
-    .select({ performedAt: completedQuest.performedAt, outing: completedQuest.outing })
+    .select({
+      sessionId: completedQuest.id,
+      performedAt: completedQuest.performedAt,
+      outing: completedQuest.outing,
+      byHand: completedQuest.byHand,
+      questId: completedQuest.questId,
+    })
     .from(completedQuest)
-    .where(and(gte(completedQuest.performedAt, from), lte(completedQuest.performedAt, to)));
+    .where(and(gte(completedQuest.performedAt, from), lte(completedQuest.performedAt, to)))
+    .orderBy(completedQuest.performedAt, completedQuest.id);
+  const covers = await questCovers(rows.flatMap((r) => (r.questId ? [r.questId] : [])));
 
-  const days = new Map<string, DayActivity>();
+  const days = new Map<string, JournalDay>();
   for (const row of rows) {
     const key = dayKey(row.performedAt);
-    const kind: DayActivity = row.outing == null ? "quest" : "outing";
-    const had = days.get(key);
-    days.set(key, had === undefined || had === kind ? kind : "both");
+    days.set(key, addToDay(days.get(key), row, covers.get(row.questId ?? 0)));
   }
   return days;
+}
+
+/** A day with one more of its sessions, in the order they were done. */
+function addToDay(
+  had: JournalDay | undefined,
+  row: { sessionId: number; outing: string | null; byHand: string | null },
+  cover: JournalDay["quest"] | undefined,
+): JournalDay {
+  const played = row.outing == null && row.byHand == null;
+  const outing = row.outing != null;
+  const written = row.byHand === "session";
+  return {
+    sessionId: played || !had?.quest ? row.sessionId : had.sessionId,
+    quest: played ? (cover ?? NO_COVER) : (had?.quest ?? null),
+    quests: (had?.quests ?? 0) + Number(played),
+    outings: (had?.outings ?? 0) + Number(outing),
+    handOutings: (had?.handOutings ?? 0) + Number(outing && written),
+    byHand: written || (had?.byHand ?? false),
+  };
+}
+
+/** A session whose quest is gone, or that had none. */
+const NO_COVER = { imagePath: null, title: null };
+
+/** Read once per quest, not once per session: a hero's cover is a photo carried in its row. */
+async function questCovers(ids: readonly number[]) {
+  if (ids.length === 0) return new Map<number, NonNullable<JournalDay["quest"]>>();
+  const rows = await db
+    .select({
+      id: quests.id,
+      imagePath: quests.imagePath,
+      enTitle: quests.enTitle,
+      frTitle: quests.frTitle,
+      deTitle: quests.deTitle,
+      esTitle: quests.esTitle,
+      ruTitle: quests.ruTitle,
+      zhTitle: quests.zhTitle,
+    })
+    .from(quests)
+    .where(inArray(quests.id, [...new Set(ids)]));
+  return new Map(rows.map((r) => [r.id, { imagePath: r.imagePath, title: titleOf(r) }]));
+}
+
+export type SessionReps = { at: Date; reps: number };
+
+/** `periodReps`, one row per session: what the curve, the month bars and their mark add up. */
+export async function repsBySession(from: Date, to: Date): Promise<SessionReps[]> {
+  const rows = await db
+    .select({
+      at: completedQuest.performedAt,
+      reps: sql<number>`COALESCE(SUM(${repEquivalentSql(completedExercises.resultValue, completedExercises.resultType, exercises.style, completedExercises.sides)}), 0)`,
+    })
+    .from(completedExercises)
+    .innerJoin(completedQuest, eq(completedQuest.id, completedExercises.sessionId))
+    .innerJoin(exercises, eq(exercises.id, completedExercises.exerciseId))
+    .where(periodWindow(from, to))
+    .groupBy(completedQuest.id)
+    .orderBy(completedQuest.performedAt);
+  return rows.map((r) => ({ at: r.at, reps: Number(r.reps) }));
+}
+
+/** Reps added up day after day, for the `days` days from the first of `month`. */
+export function cumulativeByDay(rows: readonly SessionReps[], month: Date, days: number): number[] {
+  const perDay: number[] = Array(days).fill(0);
+  for (const { at, reps } of rows) {
+    const day = at.getDate() - 1;
+    const sameMonth =
+      at.getFullYear() === month.getFullYear() && at.getMonth() === month.getMonth();
+    if (sameMonth && day < days) perDay[day] = (perDay[day] ?? 0) + reps;
+  }
+  let total = 0;
+  return perDay.map((reps) => (total += reps));
+}
+
+/** The twelve months of `year`, in reps. */
+export function repsByMonth(rows: readonly SessionReps[], year: number): number[] {
+  const months: number[] = Array(12).fill(0);
+  for (const { at, reps } of rows) {
+    if (at.getFullYear() === year) months[at.getMonth()] = (months[at.getMonth()] ?? 0) + reps;
+  }
+  return months;
 }
 
 // ------------------------------------------------------------
@@ -1352,7 +1402,7 @@ export function nextOnShelf(progress: readonly AchievementProgress[]): Achieveme
  * day moves every window.
  */
 export async function getJournalVersion(): Promise<string> {
-  const [[sessions], preferences, [photos]] = await Promise.all([
+  const [[sessions], preferences, [photos], [covers]] = await Promise.all([
     db
       .select({
         count: count(),
@@ -1387,6 +1437,8 @@ export async function getJournalVersion(): Promise<string> {
         stamps: sql<number | null>`TOTAL(${schema.sessionPhotos.updatedAt})`,
       })
       .from(schema.sessionPhotos),
+    // A quest given another cover or title: the calendar draws both.
+    db.select({ stamps: sql<number | null>`TOTAL(${quests.updatedAt})` }).from(quests),
   ]);
   return [
     sessions?.count,
@@ -1398,6 +1450,7 @@ export async function getJournalVersion(): Promise<string> {
     sessions?.sets,
     photos?.count,
     photos?.stamps,
+    covers?.stamps,
     ...preferences.map((row) => row.value),
     dayKey(new Date()),
   ].join("|");

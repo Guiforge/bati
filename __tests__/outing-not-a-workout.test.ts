@@ -82,7 +82,7 @@ describe("a walk is not a workout, and is still a session", () => {
     expect(figures.leaguesM).toBe(4500);
   });
 
-  test("the month frieze and the recent history tell a walk from a workout", async () => {
+  test("the month calendar and the recent history tell a walk from a workout", async () => {
     const { getRecentSessionHistory, getSessionAggregates } =
       require("../db/completed") as typeof import("../db/completed");
     const { getActivityDays } = require("../db/journal") as typeof import("../db/journal");
@@ -91,7 +91,7 @@ describe("a walk is not a workout, and is still a session", () => {
     const days = [
       ...(await getActivityDays(new Date(Date.now() - 3 * 86_400_000), new Date())).values(),
     ];
-    expect(days.sort()).toEqual(["outing", "quest"]);
+    expect(days.map((d) => d.outings).sort()).toEqual([0, 1]);
     expect((await getRecentSessionHistory()).length).toBe(1);
     expect((await getSessionAggregates()).totalSessions).toBe(1);
   });

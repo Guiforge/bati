@@ -33,7 +33,7 @@ const balance = (sessions: number, shares: [MuscleCode, number][], weak: MuscleC
 describe("the balance verdict", () => {
   const t = i18n.getFixedT("en");
 
-  test("below three sessions it is too early, whatever the shares say", () => {
+  test("below three sessions it says how many are done, whatever the shares say", () => {
     const early = workVerdict(
       t,
       "en",
@@ -46,7 +46,7 @@ describe("the balance verdict", () => {
         ["back"],
       ),
     );
-    expect(early).toEqual({ text: expect.stringContaining("Too early"), behind: false });
+    expect(early).toEqual({ text: expect.stringContaining("2 of 3"), behind: false });
   });
 
   test("every muscle behind is named with its own share", () => {

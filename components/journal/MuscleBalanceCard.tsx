@@ -61,26 +61,16 @@ export function MuscleBalanceCard() {
     </XStack>
   );
 
-  if (!balance || balance.totalVolume === 0) {
+  // Three sessions before the bars: one quest's shape drawn as six shares is a verdict in pictures.
+  // The sentence says how many are done, on a first day too.
+  const verdict = balance ? workVerdict(t, language, balance).text : null;
+  const early = balance !== null && balance.totalSessions < MIN_BALANCE_SESSIONS;
+  if (!balance || early || balance.totalVolume === 0) {
     return (
       <NBlock gap={8}>
         {header}
         <NText fontSize={13.5} lineHeight="19px">
-          {t("chart.complete_more")}
-        </NText>
-      </NBlock>
-    );
-  }
-
-  const verdict = workVerdict(t, language, balance);
-  // Three sessions before the bars too: one quest's shape drawn as six shares is a verdict in
-  // pictures, and the sentence has just said it is too early for one.
-  if (balance.totalSessions < MIN_BALANCE_SESSIONS) {
-    return (
-      <NBlock gap={8}>
-        {header}
-        <NText fontSize={13.5} lineHeight="19px">
-          {verdict.text}
+          {early ? verdict : t("chart.complete_more")}
         </NText>
       </NBlock>
     );
@@ -93,7 +83,7 @@ export function MuscleBalanceCard() {
     <NBlock gap={11}>
       {header}
       <NText fontSize={13.5} lineHeight="19px">
-        {verdict.text}
+        {verdict}
       </NText>
 
       <YStack gap={8}>

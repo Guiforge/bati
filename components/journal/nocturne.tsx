@@ -5,7 +5,16 @@ import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { ScrollView, StyleSheet, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { type GetProps, Spinner, styled, Text, XStack, YStack, type YStackProps } from "tamagui";
+import {
+  type GetProps,
+  type SpaceTokens,
+  Spinner,
+  styled,
+  Text,
+  XStack,
+  YStack,
+  type YStackProps,
+} from "tamagui";
 import { ChevronLeft } from "@/components/icons";
 import { rawColors } from "@/constants/rawColors";
 
@@ -91,6 +100,27 @@ export function NBlock({ children, ...props }: YStackProps & { children: ReactNo
     >
       {children}
     </YStack>
+  );
+}
+
+/**
+ * A card's title and the caption on its right. They share a row while both fit and the caption
+ * drops under the title when they do not: on one unwrapped row at a large font, or in French
+ * ("sur les memes 3 jours"), the caption overran the card or clipped.
+ */
+export function NHeaderRow({ children, px }: { children: ReactNode; px?: SpaceTokens }) {
+  return (
+    <XStack
+      testID="journal-card-header"
+      px={px}
+      items="baseline"
+      justify="space-between"
+      flexWrap="wrap"
+      columnGap={8}
+      rowGap={2}
+    >
+      {children}
+    </XStack>
   );
 }
 

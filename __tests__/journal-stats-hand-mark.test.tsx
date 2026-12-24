@@ -1,7 +1,8 @@
-import { render, screen } from "@testing-library/react-native";
+import { fireEvent, render, screen } from "@testing-library/react-native";
 import { TamaguiProvider } from "tamagui";
 
-import { FlameBlock, MonthBlock } from "@/components/journal/stats/StatsView";
+import { FlameLine } from "@/components/journal/stats/FlameLine";
+import { MonthBlock } from "@/components/journal/stats/StatsView";
 import type { JournalStats } from "@/components/journal/stats/useJournalStats";
 import type { PeriodFigures } from "@/db/journal";
 import type { FlameDetail } from "@/db/streaks";
@@ -41,10 +42,11 @@ const wrap = async (ui: React.ReactElement) =>
 
 test("the flame's window says how many of its sessions were typed, before the full stop", async () => {
   await wrap(
-    <FlameBlock
+    <FlameLine
       stats={{ now: NOW, flame, handInWindow: 1, week: Array(7).fill(null) } as JournalStats}
     />,
   );
+  await fireEvent.press(screen.getByTestId("journal-flame-line"));
   expect(screen.getByTestId("journal-flame")).toHaveTextContent(
     "3 sessions or outings in the last seven days (1 typed by hand).",
     { exact: false },
@@ -53,10 +55,11 @@ test("the flame's window says how many of its sessions were typed, before the fu
 
 test("with none typed the window reads as it always did", async () => {
   await wrap(
-    <FlameBlock
+    <FlameLine
       stats={{ now: NOW, flame, handInWindow: 0, week: Array(7).fill(null) } as JournalStats}
     />,
   );
+  await fireEvent.press(screen.getByTestId("journal-flame-line"));
   const block = screen.getByTestId("journal-flame");
   expect(block).toHaveTextContent("3 sessions or outings in the last seven days.", {
     exact: false,

@@ -1,29 +1,28 @@
 import { useRouter } from "expo-router";
 import type { TFunction } from "i18next";
-import { type ReactNode, useState } from "react";
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { type SpaceTokens, XStack, YStack } from "tamagui";
+import { XStack, YStack } from "tamagui";
 import { InkGauge } from "@/components/common/InkGauge";
-import { Flame, Medal } from "@/components/icons";
+import { ChevronRight, Clock, Medal, Share2, Skull, Target, TrendingUp } from "@/components/icons";
 import {
   ageOf,
-  dayAfter,
-  daysUntil,
   formatHoursMinutes,
   formatShare,
   shortDate,
+  withHandMark,
 } from "@/components/journal/journalFormat";
 import {
-  NBar,
   NBlock,
   NButton,
+  NHeaderRow,
   NImage,
-  NKicker,
   NKickerQuiet,
   NMuted,
   NNum,
   NRule,
   NText,
+  NTitle,
 } from "@/components/journal/nocturne";
 import { getExerciseThumb } from "@/constants/assetMap";
 import { getDateTimeFormat } from "@/constants/dateFormatters";
@@ -34,214 +33,65 @@ import type { DayActivity, WallEntry } from "@/db/journal";
 import { MUSCLE_LABELS } from "@/db/labels";
 import { behindMuscles } from "@/db/muscleBalance";
 import { PATTERN_LABELS } from "@/db/patterns";
-import { STALE_RECORD_DAYS, toBeat } from "@/db/progress";
-import { flameChip } from "@/db/streaks";
+import { toBeat } from "@/db/progress";
 import { formatCount, formatTargetValue, perSideLabel } from "@/db/targets";
-import { inSentence, localizedName, localizedTitle } from "@/src/i18n/localized";
+import { localizedName, localizedTitle } from "@/src/i18n/localized";
 import { type AppLanguage, useSettingsStore } from "@/stores/settings";
+import { FlameLine } from "./FlameLine";
 import { MonthCard } from "./MonthCard";
-import { PathCard } from "./PathCard";
+import { ComebackCard, ProgressCard } from "./ProgressCard";
 import type { JournalStats } from "./useJournalStats";
 import { wallSub } from "./wall";
 import { workVerdict } from "./workVerdict";
-
-const DAY_MS = 24 * 60 * 60 * 1000;
 
 const fmt = (language: AppLanguage, options: Intl.DateTimeFormatOptions, date: Date) =>
   getDateTimeFormat(language, options).format(date);
 const monthName = (language: AppLanguage, date: Date) => fmt(language, { month: "long" }, date);
 const number = formatCount;
-
-type Mode = "firstDay" | "veteran" | "rest" | "regular";
-
-/**
- * Which story the page tells. A first day has nothing; a veteran whose records have all aged has
- * old debts; a day with nothing logged yet is a rest day, and rest days cost nothing; anything
- * else is an ordinary day with something to beat tonight.
- */
-function modeOf(stats: JournalStats): Mode {
-  if (stats.isFirstDay) return "firstDay";
-  const latest = stats.latestRecord?.at ?? null;
-  const yearIn =
-    stats.firstSessionAt != null &&
-    stats.now.getTime() - stats.firstSessionAt.getTime() >= 365 * DAY_MS;
-  if (
-    yearIn &&
-    (latest == null || stats.now.getTime() - latest.getTime() > STALE_RECORD_DAYS * DAY_MS)
-  ) {
-    return "veteran";
-  }
-  return stats.trainedToday ? "regular" : "rest";
-}
-
-function whenWord(t: TFunction, language: AppLanguage, at: Date, now: Date): string {
-  const age = ageOf(at, now);
-  if (age.kind === "today") return t("journal.when_today");
-  if (age.kind === "yesterday") return t("journal.when_yesterday");
-  return t("journal.when_on", { date: shortDate(language, at) });
-}
-
-/** What the sentence says, what it says in gold, and what it says after, in plain text again. */
-type LeadText = { plain: string; accent: string; tail?: string };
-
-/**
- * A veteran's month first, then the fact about the records, in plain text. Gold is for what went
- * right: the veteran audit found the only gold on the page spent on "nothing has fallen since 2024",
- * in place of the nine days this hero had trained that month.
- */
-function veteranLead(t: TFunction, language: AppLanguage, stats: JournalStats): LeadText {
-  const latest = stats.latestRecord?.at;
-  return {
-    plain: regularLead(t, language, stats).plain,
-    accent: "",
-    tail: latest
-      ? t("journal.lead_veteran_since", {
-          month: `${monthName(language, latest)} ${latest.getFullYear()}`,
-        })
-      : undefined,
-  };
-}
-
-function restLead(t: TFunction, language: AppLanguage, stats: JournalStats): LeadText {
-  const { flame, now } = stats;
-  // Out today, but the count sleeps: the flame is not gone, and the line must not say it is.
-  if (flame.dormant > 0) {
-    return {
-      plain: t("journal.lead_rest_dormant", {
-        count: flame.dormant,
-        days: number(language, flame.dormant),
-      }),
-      accent: "",
-    };
-  }
-  if (flame.litUntil == null) {
-    return { plain: t("journal.lead_rest_out", { count: flame.quota }), accent: "" };
-  }
-  // Past a week a weekday names the wrong one, so the date says it, with the day it holds to.
-  const day = dayLabel(t, language, dayAfter(flame.litUntil), now);
-  return {
-    plain: day
-      ? t("journal.lead_rest_lit", { day })
-      : t("journal.lead_rest_lit_date", { date: shortDate(language, flame.litUntil, now) }),
-    accent: "",
-  };
-}
-
-function regularLead(t: TFunction, language: AppLanguage, stats: JournalStats): LeadText {
-  const { month, now } = stats;
-  const monthLabel = monthName(language, now);
-  const outings = month.current.outings;
-  let plain: string;
-  if (month.questDays === 0 && outings === 0) {
-    plain = t("journal.lead_nothing_month", { month: monthLabel });
-  } else if (outings > 0) {
-    plain = t("journal.lead_month_outings", {
-      count: month.questDays,
-      month: monthLabel,
-      outings: t("journal.lead_outings", { count: outings }),
-    });
-  } else {
-    plain = t("journal.lead_month", { count: month.questDays, month: monthLabel });
-  }
-  const record = month.current.latestRecord;
-  const name = record?.exerciseName;
-  return {
-    plain,
-    accent:
-      record && name
-        ? t("journal.lead_record", {
-            movement: inSentence(name[language] || name.en, language),
-            when: whenWord(t, language, record.at, now),
-          })
-        : "",
-  };
-}
-
-/**
- * The sentence at the top: a template with holes, filled from numbers already read. One story per
- * mode, so a rest day never reads like a regular day that forgot to train.
- */
-export function Lead({ stats, mode }: { stats: JournalStats; mode: Mode }) {
-  const { t } = useTranslation();
-  const language = useSettingsStore((s) => s.language);
-  const { plain, accent, tail } =
-    mode === "firstDay"
-      ? { plain: t("journal.lead_empty"), accent: "" }
-      : mode === "veteran"
-        ? veteranLead(t, language, stats)
-        : mode === "rest"
-          ? restLead(t, language, stats)
-          : regularLead(t, language, stats);
-
-  return (
-    <NText testID="journal-lead" px="5" pb={11} fontSize={15} lineHeight="22px">
-      {plain}
-      {accent ? " " : ""}
-      {accent ? (
-        <NText fontWeight="600" color="gold300">
-          {accent}
-        </NText>
-      ) : null}
-      {tail ? ` ${tail}` : ""}
-    </NText>
-  );
-}
-
-/**
- * "tomorrow" or "Thursday" inside a week, null past it: a weekday a fortnight away names the wrong
- * one. The caller writes the date then.
- */
-function dayLabel(t: TFunction, language: AppLanguage, day: Date, now: Date): string | null {
-  const inDays = daysUntil(day, now);
-  if (inDays <= 1) return t("journal.when_tomorrow");
-  if (inDays < 7)
-    return t("journal.day_weekday", { weekday: fmt(language, { weekday: "long" }, day) });
-  return null;
-}
-
 /** The caption may shrink and wrap on its own line once it has been pushed there. */
 const CAPTION_STYLE = { textAlign: "right", flexShrink: 1 } as const;
 
-/**
- * A card's title and the caption on its right. They share a row while both fit and the caption
- * drops under the title when they do not: on one unwrapped row at a large font, or in French
- * ("sur les memes 3 jours"), the caption overran the card or clipped.
- */
-export function HeaderRow({ children, px }: { children: ReactNode; px?: SpaceTokens }) {
-  return (
-    <XStack
-      testID="journal-card-header"
-      px={px}
-      items="baseline"
-      justify="space-between"
-      flexWrap="wrap"
-      columnGap={8}
-      rowGap={2}
-    >
-      {children}
-    </XStack>
-  );
+/** The number on the right of a row: tonight's target, or after a break the last result. */
+function rightFigure(
+  t: TFunction,
+  language: AppLanguage,
+  entry: WallEntry,
+  now: Date,
+  showTarget: boolean,
+  comeback: boolean,
+): { figure: number | null; unit: string } {
+  if (comeback) return { figure: entry.last, unit: t("journal.wall_last_time") };
+  const unit = entry.type === "time" ? t("journal.unit_hold") : t("journal.unit_reps");
+  // A movement never logged has nothing to beat: "1 reps" under "Never logged" read as a dare
+  // to do one rep. The first try sets the record, which the card's caption says.
+  const figure = entry.best == null || !showTarget ? null : toBeat(entry, now);
+  return { figure, unit: perSideLabel(unit, entry.perSide, language) };
 }
 
 export function WallRow({
   entry,
   now,
   showTarget = true,
+  comeback = false,
 }: {
   entry: WallEntry;
   now: Date;
   /** False in a light week: the objective is lower than the record, so no target above it. */
   showTarget?: boolean;
+  /** After a break: the last result and its date, nothing to beat. */
+  comeback?: boolean;
 }) {
   const { t } = useTranslation();
   const router = useRouter();
   const language = useSettingsStore((s) => s.language);
   const age = entry.recordAt ? ageOf(entry.recordAt, now).kind : null;
-  // A record that fell today or yesterday is still news: ringed, and tagged.
-  const fresh = age === "today" || age === "yesterday";
-  const target = toBeat(entry, now);
-  const sub = wallSub(t, language, entry, now);
-  const recordSession = entry.recordSessionId;
+  // A record that fell today or yesterday is still news: tagged.
+  const fresh = !comeback && (age === "today" || age === "yesterday");
+  const sub = comeback
+    ? { before: entry.lastAt ? shortDate(language, entry.lastAt, now) : "", when: "", after: "" }
+    : wallSub(t, language, entry, now);
+  const session = entry.lastHitSessionId;
+  const { figure, unit } = rightFigure(t, language, entry, now, showTarget, comeback);
   return (
     <XStack
       testID="journal-wall-row"
@@ -252,9 +102,7 @@ export function WallRow({
       p={8}
       minH={48}
       rounded={8}
-      bg="surface2"
-      borderWidth={fresh ? 1 : 0}
-      borderColor="gold700"
+      bg="ink800"
       opacity={`${entry.best == null ? 0.8 : 1} press:0.85`}
     >
       <NImage source={getExerciseThumb(entry.imagePath)} size={44} />
@@ -283,15 +131,16 @@ export function WallRow({
         </XStack>
         <NMuted testID="journal-wall-sub" numberOfLines={2}>
           {sub.before}
-          {/* The row opens the movement; the record's date opens the day it fell. A veteran's
-              question about a record is "what did I do that day", and History is hundreds of rows
-              away from it. A link inside the line, because the row's own tap is taken. */}
-          {sub.when && recordSession != null ? (
+          {/* The row opens the movement; the record's date opens that day. A veteran's question
+              about a record is "what did I do that day", and History is hundreds of rows away from
+              it. A link inside the line, because the row's own tap is taken. */}
+          {sub.when && session != null ? (
             <NMuted
               testID="journal-wall-record-day"
-              color="resourceGold"
+              color="text"
+              textDecorationLine="underline"
               accessibilityRole="link"
-              onPress={() => router.push(`/journal/${recordSession}` as never)}
+              onPress={() => router.push(`/journal/${session}` as never)}
             >
               {sub.when}
             </NMuted>
@@ -301,175 +150,65 @@ export function WallRow({
           {sub.after}
         </NMuted>
       </YStack>
-      {/* A movement never logged has nothing to beat: "1 reps" under "Never logged" read as a dare
-          to do one rep. The first try sets the record, which the kicker says. */}
-      {entry.best == null || !showTarget ? null : (
+      {figure == null ? null : (
         <YStack items="flex-end">
-          <NNum fontSize={24} lineHeight="26px" color="resourceGold">
-            {formatTargetValue({ type: entry.type, value: target }, language)}
+          <NNum fontSize={24} lineHeight="26px" color={comeback ? "resourceGold" : "text"}>
+            {formatTargetValue({ type: entry.type, value: figure }, language)}
           </NNum>
-          <NKickerQuiet fontSize={9.5}>
-            {perSideLabel(
-              entry.type === "time" ? t("journal.unit_hold") : t("journal.unit_reps"),
-              entry.perSide,
-              language,
-            )}
-          </NKickerQuiet>
+          <NMuted fontSize={11}>{unit}</NMuted>
         </YStack>
       )}
     </XStack>
   );
 }
 
-function Wall({ stats, mode }: { stats: JournalStats; mode: Mode }) {
+function Wall({ stats }: { stats: JournalStats }) {
   const { t } = useTranslation();
   const router = useRouter();
-  // A light week asks less than the record: a target above that objective would contradict the set.
-  const title =
-    mode === "firstDay"
-      ? t("journal.wall_empty")
-      : stats.lightWeek || mode === "rest"
-        ? t("journal.wall_standing")
-        : mode === "veteran"
-          ? t("journal.wall_old")
-          : t("journal.wall_tonight");
+  const { isFirstDay, lightWeek } = stats;
+  const comeback = stats.comeback !== null;
+  // A beginner has nothing to beat yet: the card above shows what was done.
+  if (stats.wall.length === 0 || (stats.progress.firsts.length > 0 && !comeback)) return null;
+  const title = isFirstDay
+    ? "journal.wall_empty"
+    : comeback
+      ? "journal.wall_resume"
+      : // A light week asks less than the record: a target above that would contradict the set.
+        lightWeek
+        ? "journal.wall_standing"
+        : "journal.wall_tonight";
 
   return (
-    <YStack testID="journal-wall">
-      <HeaderRow px="5">
-        <NKicker>{title}</NKicker>
-        <NMuted fontSize={11} style={CAPTION_STYLE}>
-          {mode === "firstDay"
-            ? t("journal.wall_meta_first")
-            : stats.lightWeek
-              ? ""
-              : t("journal.wall_meta")}
-        </NMuted>
-      </HeaderRow>
-      <YStack px="5" pt={8} gap={6}>
+    <NBlock testID="journal-wall" mx="5">
+      <NHeaderRow>
+        <NTitle>{t(title)}</NTitle>
+        {isFirstDay ? (
+          <NMuted fontSize={11} style={CAPTION_STYLE}>
+            {t("journal.wall_meta_first")}
+          </NMuted>
+        ) : null}
+      </NHeaderRow>
+      <YStack pt={8} gap={6}>
         {stats.wall.map((entry) => (
           <WallRow
             key={`${entry.exerciseId}:${entry.type}`}
             entry={entry}
             now={stats.now}
-            showTarget={!stats.lightWeek}
+            showTarget={!lightWeek}
+            comeback={comeback}
           />
         ))}
-        {/* The wall shows the few worth beating tonight; the rest of what stands is one tap away. */}
-        {mode === "firstDay" ? null : (
+        {/* The wall shows the few worth beating; the rest of what stands is one tap away. */}
+        {isFirstDay ? null : (
           <NButton
             testID="journal-wall-all-records"
+            minH={44}
             onPress={() => router.push("/journal/records" as never)}
           >
             {t("journal.wall_all_records")}
           </NButton>
         )}
       </YStack>
-    </YStack>
-  );
-}
-
-/**
- * A count that includes sessions the hero wrote down, with the mark in brackets after it, before
- * the full stop when the sentence has one: "3 sessions or outings in the last seven days (1 typed
- * by hand)." Nothing is added when there are none.
- */
-function withHandMark(t: TFunction, text: string, entries: number): string {
-  if (!(entries > 0)) return text;
-  const mark = t("past_session.hand_mark_count", { count: entries });
-  const stop = /[.。]$/.exec(text)?.[0] ?? "";
-  return `${text.slice(0, text.length - stop.length)} ${mark}${stop}`;
-}
-
-export function FlameBlock({ stats }: { stats: JournalStats }) {
-  const { t } = useTranslation();
-  const language = useSettingsStore((s) => s.language);
-  const { flame, now, flameSpan } = stats;
-  // The two dates the count can be checked against: "1,104 days" is lit days, not first session to
-  // last, because the flame holds up to two weeks past a session.
-  const since = !flameSpan
-    ? ""
-    : flame.dormant > 0
-      ? t("journal.flame_span", {
-          from: shortDate(language, flameSpan.from, now),
-          to: shortDate(language, flameSpan.to, now),
-        })
-      : t("journal.flame_since", { date: shortDate(language, flameSpan.from, now) });
-
-  // Written out rather than "6/2": sessions and outings both keep the flame, and a walker who read
-  // the fraction concluded that her walks did not count.
-  const best = flame.bestIsCurrent
-    ? t("journal.flame_best_now")
-    : flame.bestEndedOn && flame.best > 0
-      ? t("journal.flame_best_ended", {
-          // Two readings of the same number, and neither does the other's job: `count` picks the
-          // plural form, `days` is what the line prints. i18next resolves a plural from a number
-          // and a formatted "1,822" is not one, so the figure has to arrive beside it.
-          count: flame.best,
-          days: number(language, flame.best),
-        })
-      : "";
-  // Short of the quota, the note says how many are missing: "2 keep it lit" beside "0 days lit"
-  // after a first session told a new hero she had failed, not that one more would do it.
-  const note = [
-    // The window counts sessions the hero wrote down too; the bracket says how many, in the one
-    // mark every surface uses.
-    withHandMark(t, t("journal.flame_window", { count: flame.inWindow }), stats.handInWindow),
-    // The playable half of the rule, said before "N more": without it "45 asleep" over "4 more"
-    // reads as "four sessions this week or I lose everything".
-    flame.dormant > 0 ? t("journal.flame_dormant_note") : "",
-    flame.inWindow < flame.quota
-      ? t("journal.flame_more", { count: flame.quota - flame.inWindow })
-      : t("journal.flame_quota", { count: flame.quota }),
-    // An abbreviated month ends with its own dot ("5 sept."): the sentence's full stop is then one too many.
-    since.replace(/\.\.$/, "."),
-    best,
-  ]
-    .filter(Boolean)
-    .join(" ");
-
-  const chip = flameChip(flame);
-  const chipLabel =
-    chip.kind === "banked"
-      ? t("journal.flame_dormant")
-      : chip.kind === "total"
-        ? t("journal.flame_total", { count: chip.count })
-        : t("journal.flame_lit", { count: flame.current });
-
-  return (
-    <NBlock testID="journal-flame" mx="5" mt={17}>
-      <XStack items="center" gap={8}>
-        <Flame size={18} color={flame.litUntil ? "resourceGold" : "muted"} strokeWidth={2.5} />
-        {/* "0 days lit" beside today's gold dot told a hero with one session that nothing counted.
-            Until the flame is lit, the dots and the note below say where she stands. */}
-        {/* Three states and a silence, from one rule (`flameChip`) shared with the widget: lit,
-            banked (with no figure before the first lit day) and the total of lit days. The old
-            guard hid the figure of a hero with a session in the window and the flame still out,
-            who is the one who most needs to see a count. */}
-        {chip.count === null ? (
-          <NMuted fontSize={12}>{chipLabel}</NMuted>
-        ) : (
-          <NNum fontSize={19} lineHeight="24px">
-            {number(language, chip.count)}
-            <NMuted fontSize={12}> {chipLabel}</NMuted>
-          </NNum>
-        )}
-        <XStack flex={1} gap={4} justify="flex-end" accessibilityElementsHidden>
-          {stats.week.map((day, index) => (
-            <DayMark
-              // biome-ignore lint/suspicious/noArrayIndexKey: seven fixed days, oldest first
-              key={index}
-              kind={day ?? undefined}
-              today={index === stats.week.length - 1}
-              future={false}
-              round
-            />
-          ))}
-        </XStack>
-      </XStack>
-      <NMuted mt={8} lineHeight="17px">
-        {note}
-      </NMuted>
     </NBlock>
   );
 }
@@ -556,14 +295,14 @@ export function MonthBlock({ stats }: { stats: JournalStats }) {
 
   return (
     <NBlock testID="journal-month" mx="5" mt={6}>
-      <HeaderRow>
+      <NHeaderRow>
         <NKickerQuiet>
           {t("journal.month_so_far", { month: monthName(language, now) })}
         </NKickerQuiet>
         <NMuted fontSize={11} style={CAPTION_STYLE}>
           {t("journal.month_vs", { month: previousName, count: month.days })}
         </NMuted>
-      </HeaderRow>
+      </NHeaderRow>
 
       <XStack flexWrap="wrap" rowGap={11} columnGap="6%" mt={11}>
         <Figure
@@ -642,7 +381,6 @@ export function MonthBlock({ stats }: { stats: JournalStats }) {
               kind={month.activity.get(key)}
               today={key === todayKey}
               future={day.getTime() > now.getTime()}
-              shrink
             />
           );
         })}
@@ -662,15 +400,10 @@ function DayMark({
   kind,
   today,
   future,
-  round,
-  shrink,
 }: {
   kind: DayActivity | undefined;
   today: boolean;
   future: boolean;
-  round?: boolean;
-  /** Share the row's width instead of a fixed 9 dp, never wider. */
-  shrink?: boolean;
 }) {
   const filled = kind === "quest" || kind === "both";
   let bg: "resourceGold" | "ink900" | "ink800" | undefined = "ink800";
@@ -679,8 +412,11 @@ function DayMark({
   else if (future) bg = "ink900";
   return (
     <YStack
-      {...(shrink ? { flex: 1, maxW: 9, aspectRatio: 1 } : { width: 9, height: 9 })}
-      rounded={round ? 5 : 2}
+      // Its share of the row's width, never wider than 9 dp.
+      flex={1}
+      maxW={9}
+      aspectRatio={1}
+      rounded={2}
       bg={bg}
       borderWidth={today || kind === "outing" ? 1.5 : 0}
       borderColor={today ? "text" : "gold600"}
@@ -716,12 +452,12 @@ function WorkBlock({ stats }: { stats: JournalStats }) {
 
   return (
     <NBlock testID="journal-work" mx="5" mt={6}>
-      <HeaderRow>
+      <NHeaderRow>
         <NKickerQuiet>{t("journal.work_title")}</NKickerQuiet>
         <NMuted fontSize={11} style={CAPTION_STYLE}>
           {t("journal.work_meta", { reps: number(language, stats.reps30) })}
         </NMuted>
-      </HeaderRow>
+      </NHeaderRow>
       <XStack height={32} items="flex-end" gap={2} mt={11}>
         {shown.map((m, index) => {
           const weak = behindMuscles(balance).includes(m.muscle);
@@ -797,138 +533,132 @@ function HardSetsBlock({ stats }: { stats: JournalStats }) {
   );
 }
 
-export function LevelBlock({ stats }: { stats: JournalStats }) {
+export function LevelRow({ stats }: { stats: JournalStats }) {
   const { t } = useTranslation();
   const router = useRouter();
   const language = useSettingsStore((s) => s.language);
-  const { level, shelf, xpPerSession } = stats;
-  const span = level.currentLevelXp + level.xpToNextLevel;
-  const quests = xpPerSession ? Math.max(1, Math.ceil(level.xpToNextLevel / xpPerSession)) : null;
-
-  const next = shelf.next;
-  const remaining = next ? next.targetValue - next.currentValue : 0;
-  const nextTitle = next ? localizedTitle(next.definition, language) : "";
-  const nextLine = !next
-    ? t("journal.shelf_full")
-    : next.definition.category === "streaks"
-      ? t("journal.shelf_next_days", { title: nextTitle, count: remaining })
-      : next.definition.category === "sessions"
-        ? t("journal.shelf_next_quests", { title: nextTitle, count: remaining })
-        : next.definition.category === "xp"
-          ? t("journal.shelf_next_xp", { title: nextTitle, xp: number(language, remaining) })
-          : t("journal.shelf_next_special", { title: nextTitle });
+  const { level, shelf } = stats;
+  const count = t("journal.chip_achievements", { unlocked: shelf.unlocked, total: shelf.total });
 
   return (
-    <NBlock testID="journal-level" mx="5" mt={6}>
-      <HeaderRow>
-        <NKickerQuiet>
-          {t("journal.level_kicker", { title: level.title[language], level: level.level })}
-        </NKickerQuiet>
-        <NText
-          testID="journal-level-xp"
-          fontSize={11}
-          lineHeight="17px"
-          color="resourceGold"
-          style={CAPTION_STYLE}
-        >
-          {t("journal.level_meta", {
-            current: number(language, level.currentLevelXp),
-            total: number(language, span),
-          })}
-        </NText>
-      </HeaderRow>
-      <YStack mt={8}>
-        <InkGauge
-          testIDPrefix="journal-level-gauge"
-          progress={level.xpProgress / 100}
-          fill="resourceGold"
-          track="gold800"
-          frame={rawColors.borderStrong}
-        />
-      </YStack>
-      <NMuted mt={8}>
-        {quests
-          ? t("journal.level_to_next_pace", {
-              xp: number(language, level.xpToNextLevel),
-              level: level.level + 1,
-              count: quests,
-            })
-          : t("journal.level_to_next", {
-              xp: number(language, level.xpToNextLevel),
-              level: level.level + 1,
-            })}
-      </NMuted>
-      <NRule />
-      <XStack
-        items="center"
-        gap={11}
-        // Two lines of Nocturne type come to 37 dp, under the tap floor. Height rather than
-        // `hitSlop`: this row sits inside a block with siblings above and below, and slop that
-        // falls under a sibling is slop the sibling takes.
-        minH={44}
-        onPress={() => router.push("/journal/achievements" as never)}
-        accessibilityRole="button"
-        opacity="press:0.85"
-      >
-        <Medal size={20} color="resourceGold" strokeWidth={2.5} />
-        <YStack flex={1} minW={0}>
-          <NText fontSize={13.5} lineHeight="19px">
-            {t("journal.shelf_count", { unlocked: shelf.unlocked, total: shelf.total })}
-          </NText>
-          <NMuted fontSize={11.5} numberOfLines={1}>
-            {nextLine}
+    <NBlock
+      testID="journal-level"
+      mx="5"
+      mt={6}
+      onPress={() => router.push("/journal/achievements" as never)}
+    >
+      <XStack items="center" gap={11}>
+        <Medal size={24} color="resourceGold" strokeWidth={2.5} />
+        <YStack flex={1} minW={0} gap={6}>
+          <NHeaderRow>
+            <NText fontWeight="500">{t("journal.level_kicker", { level: level.level })}</NText>
+            <NMuted testID="journal-level-xp">
+              {t("journal.level_meta", {
+                current: formatCount(language, level.currentLevelXp),
+                total: formatCount(language, level.currentLevelXp + level.xpToNextLevel),
+              })}
+            </NMuted>
+          </NHeaderRow>
+          <InkGauge
+            testIDPrefix="journal-level-gauge"
+            progress={level.xpProgress / 100}
+            fill="resourceGold"
+            track="gold800"
+            frame={rawColors.borderStrong}
+          />
+          <NMuted numberOfLines={1}>
+            {[count, shelf.next && localizedTitle(shelf.next.definition, language)]
+              .filter(Boolean)
+              .join(" · ")}
           </NMuted>
         </YStack>
-        <YStack width={56}>
-          <NBar progress={shelf.total > 0 ? (shelf.unlocked / shelf.total) * 100 : 0} />
-        </YStack>
+        <ChevronRight size={18} color="textSecondary" />
       </XStack>
     </NBlock>
   );
 }
 
-/** The stats page: what to beat, the flame, the month, the work, the level. Detail is a tap away. */
-export function StatsView({ stats }: { stats: JournalStats }) {
+/** The other pages of the Journal, one tile each. */
+function Links({ stats }: { stats: JournalStats }) {
   const { t } = useTranslation();
   const router = useRouter();
-  const mode = modeOf(stats);
+  const { chronicle } = stats;
+  const links = [
+    {
+      testID: "journal-chip-lifetime",
+      Icon: Clock,
+      label: "journal.chip_lifetime",
+      to: "/journal/lifetime",
+    },
+    { testID: "journal-chip-paths", Icon: TrendingUp, label: "journal.link_paths", to: "/paths" },
+    { testID: "journal-chip-oath", Icon: Target, label: "journal.link_oath", to: "/oath" },
+    ...(stats.bosses > 0
+      ? [
+          {
+            testID: "journal-chip-bosses",
+            Icon: Skull,
+            label: "journal.link_bosses",
+            to: "/journal/bosses",
+          },
+        ]
+      : []),
+    ...(chronicle
+      ? [
+          {
+            testID: "journal-chronicle",
+            Icon: Share2,
+            label: "journal.link_chronicle",
+            to: "/chronicle",
+          },
+        ]
+      : []),
+  ];
 
   return (
+    <XStack mx="5" mt={11} flexWrap="wrap" gap={4}>
+      {links.map(({ testID, Icon, label, to }) => (
+        <YStack
+          key={testID}
+          testID={testID}
+          flex={1}
+          minW={60}
+          minH={60}
+          p={4}
+          gap={4}
+          rounded={8}
+          bg="surface2 press:ink800"
+          items="center"
+          justify="center"
+          accessibilityRole="button"
+          onPress={() => router.push(to as never)}
+        >
+          <Icon size={20} color="text" />
+          <NText fontSize={12} lineHeight="15px" style={{ textAlign: "center" }}>
+            {t(label)}
+          </NText>
+        </YStack>
+      ))}
+    </XStack>
+  );
+}
+
+/**
+ * The stats page: the flame, what was gained, what to beat, the level, then the month and the
+ * work. Detail is a tap away.
+ */
+export function StatsView({ stats }: { stats: JournalStats }) {
+  return (
     <YStack testID="journal-stats" pb={17}>
-      <Lead stats={stats} mode={mode} />
+      <FlameLine stats={stats} />
       {stats.monthPicture ? <MonthCard window={stats.monthPicture} /> : null}
-      <PathCard />
-      <Wall stats={stats} mode={mode} />
-      <FlameBlock stats={stats} />
+      {stats.comeback ? <ComebackCard comeback={stats.comeback} /> : null}
+      <ProgressCard progress={stats.progress} />
+      <Wall stats={stats} />
+      <LevelRow stats={stats} />
       {stats.isFirstDay ? null : <MonthBlock stats={stats} />}
       <WorkBlock stats={stats} />
       <HardSetsBlock stats={stats} />
-      <LevelBlock stats={stats} />
-      <XStack mx="5" mt={17} flexWrap="wrap" gap={6}>
-        <NButton
-          testID="journal-chip-lifetime"
-          onPress={() => router.push("/journal/lifetime" as never)}
-        >
-          {t("journal.chip_lifetime")}
-        </NButton>
-        <NButton
-          testID="journal-chip-achievements"
-          onPress={() => router.push("/journal/achievements" as never)}
-        >
-          {t("journal.chip_achievements", {
-            unlocked: stats.shelf.unlocked,
-            total: stats.shelf.total,
-          })}
-        </NButton>
-        {stats.bosses > 0 ? (
-          <NButton
-            testID="journal-chip-bosses"
-            onPress={() => router.push("/journal/bosses" as never)}
-          >
-            {t("journal.chip_bosses", { count: stats.bosses })}
-          </NButton>
-        ) : null}
-      </XStack>
+      <Links stats={stats} />
     </YStack>
   );
 }

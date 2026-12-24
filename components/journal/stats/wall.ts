@@ -43,27 +43,29 @@ export function wallSub(
   entry: WallEntry,
   now: Date,
 ): { before: string; when: string; after: string } {
-  if (entry.best == null || entry.recordAt == null) {
+  if (entry.best == null || entry.lastHitAt == null) {
     return { before: t("journal.wall_never"), when: "", after: "" };
   }
   const value = (v: number) => formatTargetValue({ type: entry.type, value: v }, language);
   const best = value(entry.best);
+  // A count says it is reps; a hold already reads as a clock. Null: no last result under the record.
+  const under = (v: number | null) =>
+    v == null ? "" : entry.type === "time" ? value(v) : `${value(v)} ${t("journal.unit_reps")}`;
   let line: string;
   if (isOldRecord(entry, now) && entry.seasonBest != null) {
-    line = t("journal.wall_sub_season", { season: value(entry.seasonBest), best, when: WHEN_MARK });
+    line = t("journal.wall_sub_season", {
+      last: under(entry.last),
+      season: value(entry.seasonBest),
+      best,
+      when: WHEN_MARK,
+    });
   } else if (entry.last != null && entry.last < entry.best) {
     // The last result is always there when it is under the record: it is the number a hero
     // compares the target against, and an audit found it hidden on the one row it mattered most.
-    // A hold reads as a clock; a count says it is reps, a bare "last 11" had no unit.
-    const last = value(entry.last);
-    line = t("journal.wall_sub_last", {
-      best,
-      when: WHEN_MARK,
-      last: entry.type === "time" ? last : `${last} ${t("journal.unit_reps")}`,
-    });
+    line = t("journal.wall_sub_last", { best, when: WHEN_MARK, last: under(entry.last) });
   } else {
     line = t("journal.wall_sub", { best, when: WHEN_MARK });
   }
   const [before = "", after = ""] = line.split(WHEN_MARK);
-  return { before, when: recordWhen(t, language, entry.recordAt, now), after };
+  return { before, when: shortDate(language, entry.lastHitAt, now), after };
 }

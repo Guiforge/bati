@@ -70,10 +70,9 @@ const RECENT_MEMORY = 12;
  * left, and nobody else adopts it: the Village guide cued during a load, the comeback greeting
  * raised under a session and tab A's line on tab B were all one cue drawn by the wrong screen.
  */
-export type CueOwner =
-  "home" | "quests" | "adventures" | "journal" | "village" | "rest" | "victory";
+export type CueOwner = "home" | "quests" | "adventures" | "village" | "rest" | "victory";
 
-/** Who owns each moment. `menu_visit` is shared by three screens, so its caller names the owner. */
+/** Who owns each moment. `menu_visit` is shared by two screens, so its caller names the owner. */
 const MOMENT_OWNER: Record<Exclude<CueMoment, "menu_visit">, CueOwner> = {
   rest: "rest",
   village_visit: "village",
@@ -82,7 +81,6 @@ const MOMENT_OWNER: Record<Exclude<CueMoment, "menu_visit">, CueOwner> = {
   guide_home: "village",
   guide_quests: "quests",
   guide_adventures: "adventures",
-  guide_journal: "journal",
   boss_defeated: "victory",
   first_outing: "victory",
   high_road: "victory",

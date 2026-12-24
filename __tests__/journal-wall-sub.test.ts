@@ -26,6 +26,9 @@ const entry = (over: Partial<WallEntry>): WallEntry => ({
   last: 11,
   recordAt: new Date(2026, 8, 2, 12),
   recordSessionId: 7,
+  lastHitAt: new Date(2026, 8, 2, 12),
+  lastHitSessionId: 7,
+  lastAt: new Date(2026, 8, 14, 12),
   seasonBest: 24,
   ...over,
 });
@@ -39,28 +42,28 @@ describe("the wall's line under a movement", () => {
     for (const shape of [
       entry({}),
       entry({ last: 24 }),
-      entry({ recordAt: new Date(2025, 0, 3), seasonBest: 18 }),
+      entry({ recordAt: new Date(2025, 0, 3), lastHitAt: new Date(2025, 0, 3), seasonBest: 18 }),
     ]) {
       const { before, when, after } = wallSub(t, language, shape, now);
       expect(when).not.toBe("");
       expect(`${before}${when}${after}`).not.toContain("⁣");
       expect(`${before}${after}`).toContain("24");
     }
-    // The line with a last result has it after the date in every language: the cut kept the tail.
-    expect(wallSub(t, language, entry({}), now).after).toContain("11");
+    // The line with a last result has it before the date in every language: the cut kept the head.
+    expect(wallSub(t, language, entry({}), now).before).toContain("11");
   });
 
   test("a count of reps carries its unit, a hold under a minute reads in seconds", () => {
     const t = i18n.getFixedT("en");
-    expect(wallSub(t, "en", entry({}), now).after).toBe(" · last time 11 reps");
-    expect(wallSub(t, "en", entry({ type: "time", best: 70, last: 56 }), now).after).toBe(
-      " · last time 56s",
+    expect(wallSub(t, "en", entry({}), now).before).toBe("last 11 reps · record 24 · ");
+    expect(wallSub(t, "en", entry({ type: "time", best: 70, last: 56 }), now).before).toBe(
+      "last 56s · record 1:10 · ",
     );
   });
 
   test("a record older than a year is dated with its year, never floored to a count of years", () => {
     const t = i18n.getFixedT("de");
-    const { when } = wallSub(t, "de", entry({ recordAt: new Date(2023, 9, 20) }), now);
+    const { when } = wallSub(t, "de", entry({ lastHitAt: new Date(2023, 9, 20) }), now);
     expect(when).toContain("2023");
   });
 });

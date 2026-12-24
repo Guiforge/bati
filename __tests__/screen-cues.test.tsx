@@ -158,8 +158,8 @@ describe("useScreenGuide", () => {
 
 describe("cue owners", () => {
   it("gives a guide to the screen that owns it", async () => {
-    await mountAndSettle(() => useScreenGuide("guide_journal"));
-    await waitFor(() => expect(useChorusStore.getState().current?.owner).toBe("journal"));
+    await mountAndSettle(() => useScreenGuide("guide_adventures"));
+    await waitFor(() => expect(useChorusStore.getState().current?.owner).toBe("adventures"));
   });
 
   it("makes the screen name itself for the shared menu moment, and refuses without one", () => {

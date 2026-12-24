@@ -272,16 +272,16 @@ describe("the Village's floating villager", () => {
       useChorusStore.setState({
         current: {
           id: 5,
-          owner: "journal",
-          moment: "guide_journal",
-          villager: "herbalist",
+          owner: "adventures",
+          moment: "guide_adventures",
+          villager: "watcher",
           pose: "talk",
           line: "Not for the Village.",
         },
       });
     });
     expect(queryByTestId("villager-cameo")).toBeNull();
-    expect(useChorusStore.getState().current?.owner).toBe("journal");
+    expect(useChorusStore.getState().current?.owner).toBe("adventures");
   });
 
   it("asks for no guide on a window with no room for the figure", async () => {
@@ -366,8 +366,8 @@ describe("the Village's floating villager", () => {
     expect(useChorusStore.getState().current).toBeNull();
   });
 
-  // Journal day one showed no guide. The Village tab stays mounted once visited, and its figure
-  // took every cue raised while it was unfocused for its own and dismissed it: the Journal's guide
+  // A first visit showed no guide. The Village tab stays mounted once visited, and its figure
+  // took every cue raised while it was unfocused for its own and dismissed it: that screen's guide
   // was cued, then sent away by a screen nobody was looking at.
   it("does not dismiss a cue raised for another screen while the Village is not focused", async () => {
     mockFocused = false;
@@ -376,11 +376,11 @@ describe("the Village's floating villager", () => {
       useChorusStore.setState({
         current: {
           id: 6,
-          owner: "journal",
-          moment: "guide_journal",
-          villager: "herbalist",
+          owner: "adventures",
+          moment: "guide_adventures",
+          villager: "watcher",
           pose: "talk",
-          line: en.villagers.herbalist.guide_journal[0] as string,
+          line: en.villagers.watcher.guide_adventures[0] as string,
         },
       });
     });
@@ -390,7 +390,7 @@ describe("the Village's floating villager", () => {
       jest.advanceTimersByTime(60_000);
     });
     expect(queryByTestId("villager-cameo")).toBeNull();
-    expect(useChorusStore.getState().current?.owner).toBe("journal");
+    expect(useChorusStore.getState().current?.owner).toBe("adventures");
   });
 
   it("types a guide out, and not under reduced motion", async () => {

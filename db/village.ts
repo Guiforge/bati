@@ -1,4 +1,4 @@
-import { and, count, eq, gte, inArray, isNotNull, lt, lte, sql, sum } from "drizzle-orm";
+import { and, count, eq, inArray, isNotNull, lt, lte, sql } from "drizzle-orm";
 import { buildingCeiling, buildingStage, T3_MAX_LEVEL } from "@/constants/buildingLevels";
 import { baseOf, buildingStageFor } from "@/constants/buildingStages";
 
@@ -1035,18 +1035,6 @@ export function diffVillageTier(oldLevel: number, newLevel: number): VillageTier
 }
 
 export const MAX_TIER: VillageTier = 12;
-const WEEK_MS = 7 * 24 * 60 * 60 * 1000;
-
-/** Average XP of a session over the last seven days, or null when there was none to average. */
-export async function getWeekXpPerSession(now = new Date()): Promise<number | null> {
-  const rows = await db
-    .select({ xp: sum(completedQuest.xpEarned), sessions: count() })
-    .from(completedQuest)
-    .where(gte(completedQuest.performedAt, new Date(now.getTime() - WEEK_MS)));
-  const sessions = rows[0]?.sessions ?? 0;
-  return sessions > 0 ? Number(rows[0]?.xp ?? 0) / sessions : null;
-}
-
 /**
  * When the painting changes next. The village follows the hero's level and nothing else, so the
  * answer is a hero level, how many levels away, and the XP in between.

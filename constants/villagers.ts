@@ -126,7 +126,6 @@ export const CUE_MOMENTS = [
   "guide_quests",
   "guide_adventures",
   "guide_village",
-  "guide_journal",
 ] as const;
 
 /** The five first-visit guides, in the order a new hero is likely to meet them. */
@@ -135,7 +134,6 @@ export const GUIDE_MOMENTS = [
   "guide_quests",
   "guide_adventures",
   "guide_village",
-  "guide_journal",
 ] as const satisfies readonly CueMoment[];
 export type GuideMoment = (typeof GUIDE_MOMENTS)[number];
 export type CueMoment = (typeof CUE_MOMENTS)[number];
@@ -168,11 +166,11 @@ export const MOMENT_CAST: Record<
     priority: "ambient",
     pose: "talk",
   },
-  // Quests, Adventures and Journal — the screens where the hero is choosing rather than doing.
+  // Quests and Adventures, the screens where the hero is choosing rather than doing.
   // Deliberately the three villagers `village_visit` does *not* use, so browsing around does not
   // keep producing the same three faces. The lines are about being near someone who is deciding,
-  // never about the screen itself: one pool serves all three, and a villager who commented on
-  // "your journal" would be describing UI back at you.
+  // never about the screen itself: one pool serves both, and a villager who commented on
+  // "your quests" would be describing UI back at you.
   menu_visit: { speakers: ["smith", "sage", "watcher"], priority: "ambient", pose: "talk" },
   // The highest-value moment in the whole layer, and the one with the strictest rule: shame is the
   // documented reason people stop opening a fitness app, so a returning hero is greeted and the
@@ -193,7 +191,6 @@ export const MOMENT_CAST: Record<
   guide_quests: { speakers: ["smith"], priority: "guide", pose: "talk" },
   guide_adventures: { speakers: ["watcher"], priority: "guide", pose: "talk" },
   guide_village: { speakers: ["farmer"], priority: "guide", pose: "talk" },
-  guide_journal: { speakers: ["herbalist"], priority: "guide", pose: "talk" },
 };
 
 /**

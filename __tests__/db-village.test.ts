@@ -372,23 +372,6 @@ describe("db/village", () => {
     expect(getTierProgress(44, 67000)).toEqual({ final: true, tier: 12, reachedAt: 40 });
   });
 
-  test("this week's pace averages the last seven days only", async () => {
-    const { getWeekXpPerSession } = village();
-    const now = new Date("2026-09-14T12:00:00Z");
-    const at = (iso: string) => Math.floor(new Date(iso).getTime() / 1000);
-
-    expect(await getWeekXpPerSession(now)).toBeNull();
-
-    t.sqlite.exec(`
-      INSERT INTO completed_sessions (performedAt, xpEarned) VALUES
-        (${at("2026-09-13T10:00:00Z")}, 300),
-        (${at("2026-09-10T10:00:00Z")}, 500),
-        (${at("2026-09-01T10:00:00Z")}, 9000);
-    `);
-
-    expect(await getWeekXpPerSession(now)).toBe(400);
-  });
-
   test("a boss replay does not erase the victory already won", async () => {
     const { getBossBanners, getVillageBuildings } = village();
     const boss = adventureIdOfKind("boss");

@@ -168,7 +168,7 @@ export function NPanel({ children, center }: { children: ReactNode; center?: boo
 
 type SegOption<T extends string> = { value: T; label: string; testID?: string };
 
-/** `.seg`: two or three options in one outlined pill, the chosen one ringed in the accent. */
+/** `.seg`: two or three options in one pill, the chosen one on a lighter surface. */
 export function NSeg<T extends string>({
   options,
   value,
@@ -179,14 +179,8 @@ export function NSeg<T extends string>({
   onChange: (value: T) => void;
 }) {
   return (
-    <XStack
-      borderWidth={1}
-      borderColor="glassBorder"
-      rounded={8}
-      overflow="hidden"
-      accessibilityRole="tablist"
-    >
-      {options.map((option, index) => {
+    <XStack p={3} gap={3} bg="surface" rounded="3" accessibilityRole="tablist">
+      {options.map((option) => {
         const selected = option.value === value;
         return (
           <YStack
@@ -195,15 +189,14 @@ export function NSeg<T extends string>({
             onPress={() => onChange(option.value)}
             accessibilityRole="tab"
             accessibilityState={{ selected }}
-            minH={34}
+            minH={44}
             px={14}
             justify="center"
-            borderLeftWidth={index === 0 ? 0 : 1}
-            borderColor="glassBorder"
-            {...(selected ? { borderWidth: 1, borderColor: "resourceGold", rounded: 7 } : null)}
-            bg="press:ink900"
+            rounded="2"
+            bg={`${selected ? "ink800" : "transparent"}`}
+            opacity="press:0.8"
           >
-            <NText fontSize={13} lineHeight="18px" color={selected ? "resourceGold" : "text"}>
+            <NText fontSize={13} lineHeight="18px" color={selected ? "text" : "textSecondary"}>
               {option.label}
             </NText>
           </YStack>

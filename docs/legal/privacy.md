@@ -6,7 +6,7 @@ head_title: "Privacy policy for Bati"
 description: "Bati collects nothing about you. No account, no server of ours, no analytics. Offline first, with three exceptions, all off by default: the map, which tells a tile host roughly where you go, a daily question to GitHub about a newer version, and device sync, which sends your history encrypted to a server you choose."
 type: legal
 status: active
-updated: 2026-12-06
+updated: 2026-12-24
 permalink: /privacy/
 related: [../planning/roadmap.md]
 ---
@@ -49,7 +49,7 @@ francés: **<contact@getbati.app>**
 
 # Privacy Policy for Bati
 
-**Last updated: 6 December 2026**
+**Last updated: 24 December 2026**
 
 ## The short version
 
@@ -76,6 +76,10 @@ made, village, achievements, flame, oath, avatar and settings. It also stores th
 an exercise, a quest, an adventure or a boss, and the GPS points and air-pressure readings of an
 outing. All of it is written to a **SQLite database in the app's private storage on your device**.
 
+- From the GPS points of your runs, the app also works out your best times over 1, 5 and 10 km
+  and, only if you count a 12 minute run as a test, an estimated VO2max. It is an estimate of
+  fitness, not a medical measure. Both are calculated on the phone, travel in your backups and an
+  encrypted sync like the rest, and are never sent to Health Connect.
 - It is never sent to us or shared with anyone. It leaves the phone only in a backup you make, a
   sync you switch on, or a quest or adventure file you share, all described below. A sync is
   always encrypted on the phone first.
@@ -406,7 +410,7 @@ Questions about this policy, and anything else (a bug, an idea, a feature you wi
 
 # Politique de confidentialité de Bati
 
-**Dernière mise à jour : 6 décembre 2026**
+**Dernière mise à jour : 24 décembre 2026**
 
 ## En bref
 
@@ -435,6 +439,11 @@ stocke aussi les photos que vous donnez à un exercice, une quête, une aventure
 points GPS et relevés de pression d'une sortie. Tout est écrit dans une **base SQLite située dans le
 stockage privé de l'application, sur votre appareil**.
 
+- À partir des points GPS de vos courses, l'application calcule aussi vos meilleurs temps sur 1, 5
+  et 10 km et, seulement si vous comptez une course de 12 minutes comme test, une VO2max estimée.
+  C'est une estimation de forme, pas une mesure médicale. Les deux sont calculés sur le téléphone,
+  suivent vos sauvegardes et la synchronisation chiffrée comme le reste, et ne sont jamais envoyés à
+  Connexion Santé.
 - Rien n'est envoyé chez nous ni partagé avec qui que ce soit. Les données ne quittent le téléphone
   que dans une sauvegarde que vous faites, une synchronisation que vous activez, ou un fichier de
   quête ou d'aventure que vous partagez, décrits plus bas. Une synchronisation est toujours

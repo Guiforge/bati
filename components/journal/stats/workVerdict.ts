@@ -12,8 +12,9 @@ import type { AppLanguage } from "@/stores/settings";
  * verdicts on one number.
  *
  * Below three sessions a share is one quest's shape, and "Shoulders (0%) is behind" on a first day
- * is a verdict on nothing. Past it, every muscle behind is named with its share: a verdict that
- * named one muscle under a gold "8%" that belonged to another sent two auditors to the wrong number.
+ * is a verdict on nothing: it says how many of the three are done. Past it, every muscle behind is
+ * named with its share: a verdict that named one muscle under a gold "8%" that belonged to another
+ * sent two auditors to the wrong number.
  */
 export function workVerdict(
   t: TFunction,
@@ -21,7 +22,13 @@ export function workVerdict(
   balance: MuscleBalance,
 ): { text: string; behind: boolean } {
   if (balance.totalSessions < MIN_BALANCE_SESSIONS) {
-    return { text: t("journal.work_early", { count: MIN_BALANCE_SESSIONS }), behind: false };
+    return {
+      text: t("journal.work_early", {
+        done: balance.totalSessions,
+        total: MIN_BALANCE_SESSIONS,
+      }),
+      behind: false,
+    };
   }
   const label = (code: keyof typeof MUSCLE_LABELS) => MUSCLE_LABELS[code][language];
   const behind = balance.muscles

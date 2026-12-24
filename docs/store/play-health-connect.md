@@ -54,6 +54,12 @@ manifest). Reviewers can reach it from Health Connect > App permissions > Bati.
 4. Back in Bati, turn on "With the GPS route"; Health Connect asks for Exercise routes.
 5. Optional: "Send my past sessions" sends what was already in the journal.
 
+**Estimated VO2max (Journal, 12 minute test).** Calculated on the phone from the app's own GPS
+points when the hero confirms a run as a test. It is not written to Health Connect and none is read
+(no `READ_VO2_MAX`, no `WRITE_VO2_MAX`), so no permission or category changes: *Activity and
+fitness* stays the only box, and nothing is collected. It is a fitness estimate and the store
+listing must not promise anything medical. Read the Console form again before publishing.
+
 ## 3. App content > Data safety
 
 Health Connect writes stay on the device. The Data safety form counts data **collected** (sent off

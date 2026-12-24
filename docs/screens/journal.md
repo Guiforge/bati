@@ -5,7 +5,7 @@ route: /journal
 status: active
 updated: 2026-12-24
 related: [session-details.md, session.md, ../gameplay/statistics-progress.md, ../design/audits/2026-09-10-stats.md]
-sources: ["app/(tabs)/journal/index.tsx", "app/(tabs)/journal/_layout.tsx", components/journal/stats/StatsView.tsx, components/journal/stats/MonthCalendar.tsx, components/journal/stats/MonthCompare.tsx, components/journal/stats/CuriousCharts.tsx, components/journal/nocturne.tsx, db/journal.ts]
+sources: ["app/(tabs)/journal/index.tsx", "app/(tabs)/journal/_layout.tsx", components/journal/stats/StatsView.tsx, components/journal/stats/MonthCalendar.tsx, components/journal/stats/MonthCompare.tsx, components/journal/stats/CuriousCharts.tsx, components/journal/stats/RunCard.tsx, components/journal/CooperLine.tsx, components/journal/nocturne.tsx, db/journal.ts, db/runs.ts, src/gps/trace.ts]
 ---
 
 # Journal (`/journal`)
@@ -47,7 +47,8 @@ Journal's own pieces are in `components/journal/nocturne.tsx`, one per Nocturne 
 | Level and shelf | Level, XP in it, the gauge, achievements earned and the next one. Opens the shelf. | `getUserLevelInfo`, `nextOnShelf` |
 | The month in pictures | A calendar, Monday first: each day wears the painting of its last quest (the thumbnail, never the full image; a training icon when the quest has none), a map for an outing, a pencil for a session typed by hand, a light disc for today. A tap opens the day's last quest, else its last session. The header counts sessions and outings. After a break: the last four weeks, no card when they are empty; for a beginner: two, counted. Hidden on a first day. | `getActivityDays`, `MonthCalendar` |
 | This month and the last | Sessions, reps and time against the same days of the month before, and both months' reps added up day by day (from the 4th). Plain line this month, dashed the one before, no word on a drop. Hidden for a beginner, after a break, and when last month's days hold nothing. | `getPeriodFigures`, `monthWindows`, `repsBySession`, `MonthCompare` |
-| For the curious | Folded. Reps per month of the year (running month hatched, a mark where last month stood on the same day, no bar before the first session); hard sets per week over twelve windows of seven calendar days, for push, pull, legs and core; each muscle's share of thirty days, hidden under 3 sessions. Every bar carries its label: colour never says it alone (`chart…` in `constants/rawColors.ts`). Hidden on a first day, for a beginner and after a break. | `repsByMonth`, `hardSetsByWeek`, `getMuscleBalance`, `CuriousCharts` |
+| For the curious | Folded. Reps per month of the year (running month hatched, a mark where last month stood on the same day, no bar before the first session); hard sets per week over twelve windows of seven calendar days, for push, pull, legs and core; each muscle's share of thirty days, or "1 of 3" sessions under three. Every bar carries its label: colour never says it alone (`chart…` in `constants/rawColors.ts`). Always there, from the first day: with nothing to chart it says what fills it. | `repsByMonth`, `hardSetsByWeek`, `getMuscleBalance`, `CuriousCharts` |
+| Running | Inside For the curious, for a hero with a measured run (no walk, ride, mixed session or typed distance). See [Running](#running). | `getMeasuredRuns`, `RunCard` |
 | Links | The balance page, Lifetime, next moves (`/paths`), the oath, bosses once one fell, the year in a picture when it is open. | `chronicleToOpen` |
 
 The record's last date is not stored: it is the latest row that reached the standing best. Its age
@@ -67,6 +68,26 @@ something changed: sessions (count, last id, XP, record flags), a quest's cover 
 the unlocks, or the day.
 Pull-to-refresh always reads. Returning from a session used to re-run the whole read, 42 queries
 on the JS thread during the back animation.
+
+## Running
+
+- **Pace by month** (last six months that hold a run): `SUM(movingSeconds) / SUM(leaguesM)`, no GPS
+  point read. Run-walks cannot be told apart in the database and are counted, which the card says.
+- **Best times** over 1, 5 and 10 km (`bestEfforts`): the quickest window inside one unbroken run of
+  the trace, **elapsed** time, so a stop counts and it starts anywhere. The recap's kilometre is
+  aligned and timed in moving time, so the two can differ. Kept by uuid in the `runBests`
+  preference (local, a cache): only runs not in it are read, one at a time, after the block is on
+  screen, until the page loses focus. Nothing is shown until all are read.
+- **The 12 minute test** (Cooper): proposed to a hero who is not starting out, has three runs
+  (`getOutingHabit("run").usual`) and ran 12 minutes this month (`canTakeCooperTest`). The door shows
+  its warning and the how-to first (run until the goal, then count it from the run's page), sets the
+  run quest's goal to 12 min in place of its goal (it stays set), turns GPS on, saying so when it
+  was off, and opens the quest. Time and distance count from the moment the GPS came good, like the
+  goal. It is never recognised on its own: the run's page (`CooperLine`) offers "Count as a test",
+  and takes it back. Distance = most ground in 12 elapsed minutes of one unbroken run; a hole (30 s
+  of silence or a 200 m jump) or a trace under 12 minutes gives no result, and so does under 1 km.
+  VO2max = 22.351 x km - 11.288, rounded, always "estimated". Confirmed tests are the `cooperTests`
+  preference (`MERGED_PREFERENCES`, so two phones confirming before a sync keep the last writer).
 
 ## Pages pushed from it
 

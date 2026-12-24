@@ -330,7 +330,7 @@ function Links({ stats }: { stats: JournalStats }) {
  */
 export function StatsView({ stats }: { stats: JournalStats }) {
   const { isFirstDay, comeback, progress, month } = stats;
-  // A first day, a beginner and a return have no month to set against another, nor charts to read.
+  // A first day, a beginner and a return have no month to set against another.
   const settled = !isFirstDay && comeback === null && progress.firsts.length === 0;
   // One gap for every card, so none can touch the next whichever of them is hidden.
   return (
@@ -345,7 +345,7 @@ export function StatsView({ stats }: { stats: JournalStats }) {
         <MonthCompare stats={stats} />
       ) : null}
       <LevelRow stats={stats} />
-      {settled ? <CuriousCharts stats={stats} /> : null}
+      <CuriousCharts stats={stats} />
       <Links stats={stats} />
     </YStack>
   );

@@ -15,7 +15,9 @@ import type { MuscleCode } from "@/db/schema";
 import { formatCount } from "@/db/targets";
 import { useSettingsStore } from "@/stores/settings";
 import { Legend, Stroke } from "./Legend";
+import { RunCard } from "./RunCard";
 import type { JournalStats } from "./useJournalStats";
+import { workVerdict } from "./workVerdict";
 
 const FAMILY_COLOR: Record<SetFamily, string> = {
   push: rawColors.chartPush,
@@ -244,9 +246,10 @@ function WorkShares({ stats }: { stats: JournalStats }) {
   const { t } = useTranslation();
   const language = useSettingsStore((s) => s.language);
   const { balance } = stats;
-  // Under a few sessions a share is one quest's shape.
-  if (balance.totalSessions < MIN_BALANCE_SESSIONS || balance.totalVolume === 0) return null;
-  const shown = balance.muscles.filter((m) => m.percentage > 0);
+  if (balance.totalVolume === 0) return null;
+  // Under a few sessions a share is one quest's shape: the block says how far the hero is.
+  const early = balance.totalSessions < MIN_BALANCE_SESSIONS;
+  const shown = early ? [] : balance.muscles.filter((m) => m.percentage > 0);
   const top = shown[0]?.percentage || 1;
 
   return (
@@ -255,7 +258,8 @@ function WorkShares({ stats }: { stats: JournalStats }) {
         <NTitle>{t("journal.share_title")}</NTitle>
         <NMuted>{t("journal.share_meta", { count: 30 })}</NMuted>
       </NHeaderRow>
-      <YStack mt={8} gap={6}>
+      {early ? <NMuted mt={8}>{workVerdict(t, language, balance).text}</NMuted> : null}
+      <YStack mt={early ? 0 : 8} gap={6}>
         {shown.map(({ muscle, percentage }) => (
           <XStack key={muscle} items="center" gap={8} accessible>
             <NMuted width={90} color="text">
@@ -279,16 +283,16 @@ function WorkShares({ stats }: { stats: JournalStats }) {
   );
 }
 
-/** The charts, folded away until asked for. */
+/** The charts, folded away until asked for. Always there: a hero looks for them from day one. */
 export function CuriousCharts({ stats }: { stats: JournalStats }) {
   const { t } = useTranslation();
   const [open, setOpen] = useState(false);
   const Chevron = open ? ChevronUp : ChevronDown;
-  // A walker's history has no rep to chart: no door onto an empty room.
+  // A walker's history has no rep to chart: the page says what would fill it.
   const nothing =
+    stats.runs.length === 0 &&
     !stats.repsBySession.some((r) => r.reps > 0) &&
     !stats.weeks.some((w) => w.sets.some((n) => n > 0));
-  if (nothing) return null;
 
   return (
     <YStack gap={6}>
@@ -309,11 +313,17 @@ export function CuriousCharts({ stats }: { stats: JournalStats }) {
         <NTitle shrink={1}>{t("journal.curious")}</NTitle>
         <Chevron size={20} color="textSecondary" />
       </XStack>
-      {open ? (
+      {open && nothing ? (
+        <NBlock testID="journal-curious-empty" mx="5">
+          <NText>{t("journal.curious_empty")}</NText>
+        </NBlock>
+      ) : null}
+      {open && !nothing ? (
         <>
           <RepsPerMonth stats={stats} />
           <SetsPerWeek stats={stats} />
           <WorkShares stats={stats} />
+          <RunCard stats={stats} />
         </>
       ) : null}
     </YStack>

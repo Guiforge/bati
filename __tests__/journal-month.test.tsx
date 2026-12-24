@@ -73,6 +73,9 @@ function stats(day: number, over: Partial<Record<keyof JournalStats, unknown>> =
     level: { level: 2, currentLevelXp: 0, xpToNextLevel: 100, xpProgress: 0, title: {} },
     shelf: { unlocked: 1, total: 4, next: null },
     bosses: 0,
+    runs: [],
+    cooperTests: [],
+    canTest: false,
     chronicle: null,
     monthPicture: null,
     ...over,
@@ -115,13 +118,49 @@ test("nothing to set against an empty month", async () => {
   expect(screen.queryByTestId("journal-compare")).toBeNull();
 });
 
-test("after a break: the last four weeks, no comparison and no charts", async () => {
+test("after a break: the last four weeks, no comparison, and the charts still at the foot", async () => {
   await mount(stats(18, { comeback: { sessions: 5, outings: 0, imagePath: null } }));
   // Four weeks ending with this one: from Monday the 21st of September to Sunday the 18th.
   expect(screen.getByTestId("journal-day-2026-09-21")).toBeTruthy();
   expect(screen.queryByTestId("journal-day-2026-09-20")).toBeNull();
   expect(screen.queryByTestId("journal-compare")).toBeNull();
-  expect(screen.queryByTestId("journal-curious")).toBeNull();
+  expect(screen.getByTestId("journal-curious")).toBeTruthy();
+});
+
+test("a beginner reads the charts from the first session, and how far the balance is", async () => {
+  const value = stats(18);
+  await mount({
+    ...value,
+    progress: {
+      gains: [],
+      firsts: [{ exercise: { id: 3, enName: "Squat", imagePath: "" } }],
+    } as never,
+    balance: { ...value.balance, totalSessions: 1 },
+  });
+  await fireEvent.press(screen.getByTestId("journal-curious"));
+  expect(screen.getByTestId("journal-months")).toBeTruthy();
+  expect(screen.getByTestId("journal-shares")).toHaveTextContent(/1 of 3/);
+  expect(screen.queryByTestId("journal-curious-empty")).toBeNull();
+});
+
+test("with nothing to chart, the charts say what fills them", async () => {
+  await mount(
+    stats(18, {
+      isFirstDay: true,
+      repsBySession: [],
+      weeks: [{ family: "push", sets: Array(12).fill(0) }],
+      balance: { totalVolume: 0, totalSessions: 0, muscles: [], weakAreas: [] },
+      month: {
+        current: figures(0, 0),
+        previous: figures(0, 0),
+        previousFrom: new Date(2026, 8, 1),
+        days: 18,
+      },
+    }),
+  );
+  await fireEvent.press(screen.getByTestId("journal-curious"));
+  expect(screen.getByTestId("journal-curious-empty")).toBeTruthy();
+  expect(screen.queryByTestId("journal-shares")).toBeNull();
 });
 
 test("the charts are folded until asked for, and no month before the first session", async () => {

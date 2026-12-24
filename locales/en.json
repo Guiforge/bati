@@ -1297,7 +1297,10 @@
     "link_paths": "Next moves",
     "link_oath": "Oath",
     "link_bosses": "Bosses",
-    "link_chronicle": "Year in a picture"
+    "link_chronicle": "Year in a picture",
+    "flame_until": "It holds through {{date}}.",
+    "back_outings_only_one": "outing",
+    "back_outings_only_other": "outings"
   },
   "achievements": {
     "progress": "{{unlocked}} / {{total}} unlocked",

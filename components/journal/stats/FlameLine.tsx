@@ -47,6 +47,13 @@ function flameRule(t: TFunction, language: AppLanguage, stats: JournalStats): st
     flame.inWindow < flame.quota
       ? t("journal.flame_more", { count: flame.quota - flame.inWindow })
       : t("journal.flame_quota", { count: flame.quota }),
+    // The date a hero resting today wants: lit until when.
+    flame.litUntil
+      ? t("journal.flame_until", { date: shortDate(language, flame.litUntil, now) }).replace(
+          /\.\.$/,
+          ".",
+        )
+      : "",
     // An abbreviated month ends with its own dot ("5 sept."): the sentence's full stop is then one too many.
     since.replace(/\.\.$/, "."),
     best,
@@ -104,10 +111,14 @@ export function FlameLine({ stats }: { stats: JournalStats }) {
 
   return (
     <YStack testID="journal-flame" px="5">
+      {/* Wraps: at 320 dp and large text the days drop under the count rather than over it. */}
       <XStack
         testID="journal-flame-line"
         items="center"
-        gap={6}
+        justify="space-between"
+        flexWrap="wrap"
+        columnGap={8}
+        rowGap={4}
         minH={48}
         onPress={() => setOpen(!open)}
         accessibilityRole="button"
@@ -115,15 +126,17 @@ export function FlameLine({ stats }: { stats: JournalStats }) {
         accessibilityLabel={`${figure === null ? label : `${figure} ${label}`}. ${t("journal.flame_window", { count: flame.inWindow })}`}
         opacity="press:0.85"
       >
-        <Flame size={20} color={flame.litUntil ? "resourceGold" : "muted"} strokeWidth={2.5} />
-        {figure === null ? null : (
-          <NNum fontSize={19} lineHeight="24px">
-            {figure}
-          </NNum>
-        )}
-        <NText flex={1} fontSize={12} lineHeight="15px" color="textSecondary">
-          {label}
-        </NText>
+        <XStack items="center" gap={6} shrink={1}>
+          <Flame size={20} color={flame.litUntil ? "resourceGold" : "muted"} strokeWidth={2.5} />
+          {figure === null ? null : (
+            <NNum fontSize={19} lineHeight="24px">
+              {figure}
+            </NNum>
+          )}
+          <NText shrink={1} fontSize={12} lineHeight="15px" color="textSecondary">
+            {label}
+          </NText>
+        </XStack>
         <WeekDots week={stats.week} now={now} />
       </XStack>
       {open ? (

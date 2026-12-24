@@ -139,8 +139,6 @@ export type WallEntry = {
   last: number | null;
   /** When the standing best was first reached, which is what ages it. Null when never logged. */
   recordAt: Date | null;
-  /** The session that first reached it. Frozen by `golden-hero`. */
-  recordSessionId: number | null;
   /** The last time it was reached, and that session: the date the wall writes and opens. */
   lastHitAt: Date | null;
   lastHitSessionId: number | null;
@@ -169,15 +167,16 @@ export async function getRecordWall(limit = 4): Promise<WallEntry[]> {
   if (records.length === 0) return [];
   const key = (exerciseId: number, type: string) => `${exerciseId}:${type}`;
 
-  // Every set that reached a standing best, in one read, oldest first: a handful of rows a movement.
-  // The age and the season's best come from the ghost (`getMovementRecords`), so the wall, the set
-  // and Home cut the season in one place.
+  // The last hit and its session come from one grouped read. The age and the season's best come
+  // from the ghost (`getMovementRecords`), so the wall, the set and Home cut the season in one place.
   const hits = await db
     .select({
       exerciseId: completedExercises.exerciseId,
       type: completedExercises.resultType,
+      // A bare column beside a lone MAX() is read from the row that holds the maximum: SQLite
+      // documents this, and it is what names the session without a second, per-movement read.
       sessionId: completedExercises.sessionId,
-      at: completedExercises.performedAt,
+      at: sql`MAX(${completedExercises.performedAt})`.mapWith(completedExercises.performedAt),
     })
     .from(completedExercises)
     .where(
@@ -191,14 +190,8 @@ export async function getRecordWall(limit = 4): Promise<WallEntry[]> {
         ),
       ),
     )
-    .orderBy(completedExercises.performedAt, completedExercises.id);
-  const first = new Map<string, (typeof hits)[number]>();
-  const latest = new Map<string, (typeof hits)[number]>();
-  for (const hit of hits) {
-    const id = key(hit.exerciseId, hit.type ?? "reps");
-    if (!first.has(id)) first.set(id, hit);
-    latest.set(id, hit);
-  }
+    .groupBy(completedExercises.exerciseId, completedExercises.resultType);
+  const latest = new Map(hits.map((hit) => [key(hit.exerciseId, hit.type ?? "reps"), hit]));
 
   return records.map((record) => ({
     exerciseId: record.exerciseId,
@@ -209,7 +202,6 @@ export async function getRecordWall(limit = 4): Promise<WallEntry[]> {
     best: record.best,
     last: record.last,
     recordAt: record.bestAt,
-    recordSessionId: first.get(key(record.exerciseId, record.type))?.sessionId ?? null,
     lastHitAt: latest.get(key(record.exerciseId, record.type))?.at ?? null,
     lastHitSessionId: latest.get(key(record.exerciseId, record.type))?.sessionId ?? null,
     lastAt: record.at,
@@ -257,7 +249,6 @@ export async function getStarterWall(limit = 4): Promise<WallEntry[]> {
       best: null,
       last: null,
       recordAt: null,
-      recordSessionId: null,
       lastHitAt: null,
       lastHitSessionId: null,
       lastAt: null,
@@ -417,18 +408,30 @@ const recordRowsIn = (from: Date | null, to: Date) =>
     .where(and(periodWindow(from, to), eq(completedQuest.hasNewRecords, 1)))
     .orderBy(desc(completedQuest.performedAt), desc(completedQuest.id));
 
-/** The latest session or outing up to `to`, and its quest's painting: what a comeback opens on. */
-export async function getLastSession(
-  to: Date,
-): Promise<{ at: Date; imagePath: string | null } | null> {
-  const [row] = await db
-    .select({ at: completedQuest.performedAt, imagePath: quests.imagePath })
-    .from(completedQuest)
-    .leftJoin(quests, eq(quests.id, completedQuest.questId))
-    .where(periodWindow(null, to))
-    .orderBy(desc(completedQuest.performedAt))
-    .limit(1);
-  return row ?? null;
+/**
+ * The latest session or outing up to `to`: its date, its quest's painting, and how many of each
+ * there have been. What a comeback opens on.
+ */
+export async function getSinceLast(to: Date) {
+  const [[last], [counts]] = await Promise.all([
+    db
+      .select({ at: completedQuest.performedAt, imagePath: quests.imagePath })
+      .from(completedQuest)
+      .leftJoin(quests, eq(quests.id, completedQuest.questId))
+      .where(periodWindow(null, to))
+      .orderBy(desc(completedQuest.performedAt))
+      .limit(1),
+    db
+      .select({
+        // The same two counts as `getPeriodFigures`: a session written down is no quest.
+        sessions: sql<number>`COALESCE(SUM(${completedQuest.outing} IS NULL AND ${completedQuest.byHand} IS NULL), 0)`,
+        outings: sql<number>`COALESCE(SUM(${completedQuest.outing} IS NOT NULL), 0)`,
+      })
+      .from(completedQuest)
+      .where(periodWindow(null, to)),
+  ]);
+  if (!last) return null;
+  return { ...last, sessions: Number(counts?.sessions), outings: Number(counts?.outings) };
 }
 
 /**

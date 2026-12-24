@@ -1361,7 +1361,11 @@
     "link_paths": "Siguientes ejercicios",
     "link_oath": "Juramento",
     "link_bosses": "Jefes",
-    "link_chronicle": "Tu año en imagen"
+    "link_chronicle": "Tu año en imagen",
+    "flame_until": "Aguanta hasta el {{date}} incluido.",
+    "back_outings_only_one": "salida",
+    "back_outings_only_many": "salidas",
+    "back_outings_only_other": "salidas"
   },
   "achievements": {
     "progress": "{{unlocked}} / {{total}} desbloqueados",

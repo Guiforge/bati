@@ -42,8 +42,8 @@ const wallEntry = {
   perSide: false,
   best: 20,
   last: 12,
-  recordAt: new Date(2026, 9, 1),
-  recordSessionId: 4,
+  // Today: the freshest record there is, which used to ring the row in gold.
+  recordAt: new Date(2026, 9, 18),
   lastHitAt: new Date(2026, 9, 9),
   lastHitSessionId: 9,
   lastAt: new Date(2026, 9, 12),
@@ -88,7 +88,6 @@ const base = {
     previousTo: NOW,
     days: 31,
     activity: new Map(),
-    questDays: 0,
   },
 } as unknown as JournalStats;
 
@@ -175,4 +174,37 @@ test("a year to open has its door", async () => {
   await fireEvent.press(screen.getByTestId("journal-chronicle"));
   expect(mockPush).toHaveBeenCalledWith("/chronicle");
   expect(screen.getByTestId("journal-chip-bosses")).toBeTruthy();
+});
+
+test("a walker back after a break reads the outings, and no zero", async () => {
+  await mount({
+    comeback: { sessions: 0, outings: 12, imagePath: null },
+    progress: { gains: [], firsts: [] },
+    wall: [],
+  });
+  const card = screen.getByTestId("journal-back");
+  expect(card).toHaveTextContent(/12outings/);
+  expect(card).not.toHaveTextContent("session", { exact: false });
+  expect(screen.queryByTestId("journal-wall")).toBeNull();
+});
+
+test("with every record shown as a gain, the door to all records stays", async () => {
+  await mount({ wall: [] });
+  await fireEvent.press(screen.getByTestId("journal-wall-all-records"));
+  expect(mockPush).toHaveBeenCalledWith("/journal/records");
+});
+
+test("a one-sided hold is read with its unit and its side", async () => {
+  await mount({
+    progress: { gains: [{ ...squat, unit: "time", perSide: true }] as never, firsts: [] },
+  });
+  expect(screen.getByLabelText("Squat, from 15 to 23s per side")).toBeTruthy();
+});
+
+test("the unfolded rule says until when the flame holds", async () => {
+  await mount();
+  await fireEvent.press(screen.getByTestId("journal-flame-line"));
+  expect(screen.getByTestId("journal-flame-rule")).toHaveTextContent("through Oct 18", {
+    exact: false,
+  });
 });

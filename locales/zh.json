@@ -1233,7 +1233,9 @@
     "link_paths": "进阶动作",
     "link_oath": "誓言",
     "link_bosses": "Boss",
-    "link_chronicle": "年度图卡"
+    "link_chronicle": "年度图卡",
+    "flame_until": "火焰撑到 {{date}}。",
+    "back_outings_only_other": "次户外训练"
   },
   "achievements": {
     "progress": "已解锁 {{unlocked}} / {{total}}",

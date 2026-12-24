@@ -35,7 +35,7 @@ test("a card header wraps, so the caption drops under the title instead of clipp
   expect(row.flexWrap).toBe("wrap");
 });
 
-test("the wall's sub-line may take two lines, so a record keeps its year", async () => {
+test("the wall's sub-line is never cut, so a record keeps its date", async () => {
   const entry: WallEntry = {
     exerciseId: 1,
     name: {
@@ -52,14 +52,13 @@ test("the wall's sub-line may take two lines, so a record keeps its year", async
     best: 24,
     last: 11,
     recordAt: new Date(2025, 2, 30, 12),
-    recordSessionId: 7,
     lastHitAt: new Date(2025, 2, 30, 12),
     lastHitSessionId: 7,
     lastAt: new Date(2025, 2, 30, 12),
     seasonBest: 24,
   };
   const view = await wrap(<WallRow entry={entry} now={new Date(2026, 8, 15, 12)} />);
-  expect(view.getByTestId("journal-wall-sub").props.numberOfLines).toBe(2);
+  expect(view.getByTestId("journal-wall-sub").props.numberOfLines).toBeUndefined();
 });
 
 test("a one-sided movement's wall row says its figure is per side", async () => {
@@ -79,7 +78,6 @@ test("a one-sided movement's wall row says its figure is per side", async () => 
     best: 26,
     last: 26,
     recordAt: new Date(2026, 8, 14, 12),
-    recordSessionId: 7,
     lastHitAt: new Date(2026, 8, 14, 12),
     lastHitSessionId: 7,
     lastAt: new Date(2026, 8, 14, 12),
@@ -99,7 +97,6 @@ test("in a light week the wall row sets no target above the objective", async ()
     best: 60,
     last: 45,
     recordAt: new Date(2026, 8, 14, 12),
-    recordSessionId: 7,
     lastHitAt: new Date(2026, 8, 14, 12),
     lastHitSessionId: 7,
     lastAt: new Date(2026, 8, 14, 12),

@@ -129,7 +129,8 @@ export function WallRow({
             </YStack>
           ) : null}
         </XStack>
-        <NMuted testID="journal-wall-sub" numberOfLines={2}>
+        {/* Never cut: the date is at the end of the line. */}
+        <NMuted testID="journal-wall-sub">
           {sub.before}
           {/* The row opens the movement; the record's date opens that day. A veteran's question
               about a record is "what did I do that day", and History is hundreds of rows away from
@@ -152,7 +153,7 @@ export function WallRow({
       </YStack>
       {figure == null ? null : (
         <YStack items="flex-end">
-          <NNum fontSize={24} lineHeight="26px" color={comeback ? "resourceGold" : "text"}>
+          <NNum fontSize={24} lineHeight="26px">
             {formatTargetValue({ type: entry.type, value: figure }, language)}
           </NNum>
           <NMuted fontSize={11}>{unit}</NMuted>
@@ -168,7 +169,10 @@ function Wall({ stats }: { stats: JournalStats }) {
   const { isFirstDay, lightWeek } = stats;
   const comeback = stats.comeback !== null;
   // A beginner has nothing to beat yet: the card above shows what was done.
-  if (stats.wall.length === 0 || (stats.progress.firsts.length > 0 && !comeback)) return null;
+  if (stats.progress.firsts.length > 0 && !comeback) return null;
+  // Every record shown as a gain above leaves no row, and the door to them all stays.
+  const empty = stats.wall.length === 0;
+  if (empty && stats.progress.gains.length === 0) return null;
   const title = isFirstDay
     ? "journal.wall_empty"
     : comeback
@@ -181,7 +185,7 @@ function Wall({ stats }: { stats: JournalStats }) {
   return (
     <NBlock testID="journal-wall" mx="5">
       <NHeaderRow>
-        <NTitle>{t(title)}</NTitle>
+        {empty ? null : <NTitle>{t(title)}</NTitle>}
         {isFirstDay ? (
           <NMuted fontSize={11} style={CAPTION_STYLE}>
             {t("journal.wall_meta_first")}
@@ -615,13 +619,14 @@ function Links({ stats }: { stats: JournalStats }) {
   ];
 
   return (
+    // Three a row at most, two where a long word needs the width (320 dp).
     <XStack mx="5" mt={11} flexWrap="wrap" gap={4}>
       {links.map(({ testID, Icon, label, to }) => (
         <YStack
           key={testID}
           testID={testID}
-          flex={1}
-          minW={60}
+          minW={110}
+          style={{ flexGrow: 1, flexBasis: "30%" }}
           minH={60}
           p={4}
           gap={4}

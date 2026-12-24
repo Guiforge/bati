@@ -11,10 +11,10 @@ import {
   getActivityDays,
   getBossKills,
   getJournalVersion,
-  getLastSession,
   getOldestSessionAt,
   getPeriodFigures,
   getRecordWall,
+  getSinceLast,
   getStarterWall,
   monthWindows,
   nextOnShelf,
@@ -58,8 +58,6 @@ export type JournalStats = {
     previousTo: Date;
     days: number;
     activity: Map<string, DayActivity>;
-    /** Days with a quest this month. */
-    questDays: number;
   };
   firstSessionAt: Date | null;
   balance: MuscleBalance;
@@ -88,7 +86,7 @@ async function loadJournalStats(): Promise<JournalStats> {
     flameRead,
     current,
     previous,
-    lastSession,
+    last,
     progress,
     firstSessionAt,
     activity,
@@ -107,7 +105,7 @@ async function loadJournalStats(): Promise<JournalStats> {
     getFlameWithSpan(now),
     getPeriodFigures(windows.current.from, now),
     getPeriodFigures(windows.previous.from, windows.previous.to),
-    getLastSession(now),
+    getSinceLast(now),
     gainsSinceStart(now),
     getOldestSessionAt(),
     getActivityDays(from, now),
@@ -126,11 +124,7 @@ async function loadJournalStats(): Promise<JournalStats> {
 
   const isFirstDay = firstSessionAt == null;
 
-  let comeback: JournalStats["comeback"] = null;
-  if (lastSession && -daysUntil(lastSession.at, now) >= COMEBACK_GAP_DAYS) {
-    const all = await getPeriodFigures(null, now);
-    comeback = { sessions: all.quests, outings: all.outings, imagePath: lastSession.imagePath };
-  }
+  const comeback = last && -daysUntil(last.at, now) >= COMEBACK_GAP_DAYS ? last : null;
   // A movement shown as a gain is not asked for again on the wall.
   const gained = new Set(progress.gains.map((g) => `${g.exercise.id}:${g.unit}`));
 
@@ -141,14 +135,6 @@ async function loadJournalStats(): Promise<JournalStats> {
     week.push(activity.get(dayKey(day)) ?? null);
   }
 
-  const monthPrefix = dayKey(windows.current.from).slice(0, 8);
-  let questDays = 0;
-  for (const [key, kind] of activity) {
-    // A day with a quest and an outing is still a day trained: `"both"` counts, only a walk alone
-    // does not.
-    if (key.startsWith(monthPrefix) && kind !== "outing") questDays++;
-  }
-
   return {
     now,
     isFirstDay,
@@ -156,9 +142,10 @@ async function loadJournalStats(): Promise<JournalStats> {
     progress,
     lightWeek,
     wall:
-      wall.length > 0
+      wall.length > 0 || comeback
         ? wall.filter((e) => !gained.has(`${e.exerciseId}:${e.type}`)).slice(0, WALL_SHOWN)
-        : await getStarterWall(),
+        : // Never for a comeback: a walker would be handed movements "never done".
+          await getStarterWall(),
     flame: flameRead.detail,
     flameSpan: flameRead.span,
     handInWindow,
@@ -170,7 +157,6 @@ async function loadJournalStats(): Promise<JournalStats> {
       previousTo: windows.previous.to,
       days: windows.days,
       activity,
-      questDays,
     },
     firstSessionAt,
     balance,

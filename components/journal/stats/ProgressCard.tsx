@@ -12,7 +12,7 @@ import {
 } from "@/components/journal/nocturne";
 import { getExerciseThumb, getQuestThumb } from "@/constants/assetMap";
 import type { ChronicleExercise } from "@/db/chroniclePanels";
-import { formatCount, perSideLabel } from "@/db/targets";
+import { formatCount, perSideLabel, SECONDS_SUFFIX } from "@/db/targets";
 import { localizedName } from "@/src/i18n/localized";
 import { useSettingsStore } from "@/stores/settings";
 import type { JournalStats } from "./useJournalStats";
@@ -24,9 +24,15 @@ function Tile({ gain, started, row }: { gain: ChronicleExercise; started: boolea
   const language = useSettingsStore((s) => s.language);
   const name = localizedName(gain.exercise, language);
   // Holds stay in seconds here ("54 → 60 s"), so both ends read in one unit.
-  const unit = gain.unit === "time" ? "s" : t("journal.unit_reps");
+  const unit = gain.unit === "time" ? SECONDS_SUFFIX[language].trim() : t("journal.unit_reps");
   const from = formatCount(language, gain.from);
   const to = formatCount(language, gain.to);
+  // Read out as printed: the unit, and the side for a one-sided movement.
+  const end = perSideLabel(
+    gain.unit === "time" ? `${to}${SECONDS_SUFFIX[language]}` : `${to} ${unit}`,
+    gain.perSide,
+    language,
+  );
   return (
     <YStack
       testID="journal-progress-tile"
@@ -42,15 +48,14 @@ function Tile({ gain, started, row }: { gain: ChronicleExercise; started: boolea
       onPress={() => router.push(`/exercises/${gain.exercise.id}` as never)}
       accessibilityRole="button"
       accessibilityLabel={
-        started
-          ? `${name}, ${to} ${unit}`
-          : t("journal.progress_a11y", { movement: name, from, to: `${to} ${unit}` })
+        started ? `${name}, ${end}` : t("journal.progress_a11y", { movement: name, from, to: end })
       }
       opacity="press:0.85"
     >
       <NImage source={getExerciseThumb(gain.exercise.imagePath)} size={48} />
       <YStack items="center">
-        <XStack items="baseline" gap={4}>
+        {/* Three tiles across leave no room for the unit: it drops to a line of its own. */}
+        <XStack items="baseline" justify="center" flexWrap="wrap" columnGap={4}>
           {started ? null : (
             <NNum fontSize={18} color="textSecondary">
               {from} →
@@ -59,7 +64,9 @@ function Tile({ gain, started, row }: { gain: ChronicleExercise; started: boolea
           <NNum fontSize={18} color="resourceGold">
             {to}
           </NNum>
-          <NMuted>{perSideLabel(unit, gain.perSide, language)}</NMuted>
+          <NMuted style={{ textAlign: "center" }}>
+            {perSideLabel(unit, gain.perSide, language)}
+          </NMuted>
         </XStack>
         <NMuted style={{ textAlign: "center" }}>{name}</NMuted>
       </YStack>
@@ -99,6 +106,13 @@ export function ComebackCard({ comeback }: { comeback: NonNullable<JournalStats[
   const { t } = useTranslation();
   const language = useSettingsStore((s) => s.language);
   const { sessions, outings } = comeback;
+  // A walker has no session to count: the outings are the figure, never "0 sessions".
+  const words =
+    sessions === 0
+      ? t("journal.back_outings_only", { count: outings })
+      : outings > 0
+        ? `${t("journal.back_sessions", { count: sessions })} ${t("journal.back_outings", { count: outings })}`
+        : t("journal.back_sessions", { count: sessions });
   return (
     <NBlock testID="journal-back" mx="5" mb={6}>
       <XStack items="center" gap={11}>
@@ -106,11 +120,10 @@ export function ComebackCard({ comeback }: { comeback: NonNullable<JournalStats[
         <YStack flex={1} minW={0}>
           <NTitle>{t("journal.back_title")}</NTitle>
           <NNum fontSize={32} lineHeight="38px" color="resourceGold">
-            {formatCount(language, sessions)}
+            {formatCount(language, sessions || outings)}
           </NNum>
           <NText fontSize={12} lineHeight="17px" color="textSecondary">
-            {t("journal.back_sessions", { count: sessions })}
-            {outings > 0 ? ` ${t("journal.back_outings", { count: outings })}` : ""}
+            {words}
           </NText>
         </YStack>
       </XStack>

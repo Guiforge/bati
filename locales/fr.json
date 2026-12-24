@@ -937,7 +937,11 @@
     "link_paths": "Mouvements suivants",
     "link_oath": "Serment",
     "link_bosses": "Boss",
-    "link_chronicle": "Année en image"
+    "link_chronicle": "Année en image",
+    "flame_until": "Elle tient jusqu'au {{date}} inclus.",
+    "back_outings_only_one": "sortie",
+    "back_outings_only_many": "sorties",
+    "back_outings_only_other": "sorties"
   },
   "language": "Langue",
   "light": "Clair",

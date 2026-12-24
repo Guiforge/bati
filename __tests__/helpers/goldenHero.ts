@@ -267,7 +267,6 @@ export async function measureHero(now: Date = new Date(GOLDEN_NOW)) {
         type: e.type,
         best: e.best,
         last: e.last,
-        recordSessionId: e.recordSessionId,
         seasonBest: e.seasonBest,
       })),
       movements: (await getMovementRecords(12)).map((e) => ({

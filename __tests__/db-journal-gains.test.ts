@@ -123,6 +123,26 @@ test("before any movement has six sessions, the first results are what there is 
   expect((await panels().gainsSinceStart(NOW)).firsts).toEqual([]);
 });
 
+test("a walk months later is not the last session the window ends at", async () => {
+  train(pushups(), [300, 299, 298, 200, 195, 190], [10, 10, 10, 15, 15, 12]);
+  const at = Math.floor(daysBefore(1).getTime() / 1000);
+  t.sqlite.exec(
+    `INSERT INTO completed_sessions (performedAt, durationSeconds, xpEarned, outing) VALUES (${at}, 600, 50, 'walk')`,
+  );
+  expect(await gains()).toEqual([{ id: pushups(), from: 10, to: 15 }]);
+});
+
+test("a veteran of yoga who tries push-ups once is not a beginner", async () => {
+  train(
+    exerciseId("style = 'yoga'"),
+    Array.from({ length: 20 }, (_, i) => 30 - i),
+    Array.from({ length: 20 }, () => 30),
+    "time",
+  );
+  train(pushups(), [1], [8]);
+  expect((await panels().gainsSinceStart(NOW)).firsts).toEqual([]);
+});
+
 // The page's own two rules, read through the real loader.
 test("fourteen days away is a comeback, and a gain is not asked for again on the wall", async () => {
   train(pushups(), [19, 18, 17, 16, 15, 14], [5, 5, 5, 9, 9, 9]);
@@ -135,4 +155,19 @@ test("fourteen days away is a comeback, and a gain is not asked for again on the
   jest.useRealTimers();
   expect(result.current.stats?.comeback).toMatchObject({ sessions: 7, outings: 0 });
   expect(result.current.stats?.wall.map((e) => e.exerciseId)).toEqual([squat()]);
+});
+
+test("a walker back after a break gets the outings, and no wall of movements never done", async () => {
+  const at = Math.floor(daysBefore(30).getTime() / 1000);
+  t.sqlite.exec(
+    `INSERT INTO completed_sessions (performedAt, durationSeconds, xpEarned, outing) VALUES (${at}, 600, 50, 'walk')`,
+  );
+  jest.useFakeTimers({ now: NOW, doNotFake: ["nextTick", "setImmediate"] });
+  const { useJournalStats } =
+    require("../components/journal/stats/useJournalStats") as typeof import("../components/journal/stats/useJournalStats");
+  const { result } = await renderHook(() => useJournalStats());
+  await waitFor(() => expect(result.current.stats).not.toBeNull());
+  jest.useRealTimers();
+  expect(result.current.stats?.comeback).toMatchObject({ sessions: 0, outings: 1 });
+  expect(result.current.stats?.wall).toEqual([]);
 });

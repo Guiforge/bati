@@ -92,7 +92,6 @@ const monthStats = (current: PeriodFigures) =>
       previousTo: new Date(2026, 8, 18),
       days: 31,
       activity: new Map(),
-      questDays: 3,
     },
   }) as unknown as JournalStats;
 

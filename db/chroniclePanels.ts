@@ -1,4 +1,4 @@
-import { and, asc, desc, eq, isNotNull, isNull, max, ne, or, type SQL } from "drizzle-orm";
+import { and, asc, count, eq, isNotNull, isNull, max, ne, or, type SQL } from "drizzle-orm";
 import { db, schema } from "./client";
 import { isWorkout } from "./completed";
 import type { MovementRef } from "./exercises";
@@ -147,11 +147,13 @@ export async function exerciseOfTheYear(from: Date, to: Date): Promise<Chronicle
 /** A gain worth a tile: a tenth at least, and two reps or five seconds. */
 const MIN_GAIN = { reps: 2, time: 5 } as const;
 const TILES = 3;
+/** Past this many sessions and outings, a hero is not starting, whatever they trained. */
+const BEGINNER_SESSIONS = 2 * MIN_SESSIONS;
 
 /**
  * The Journal's "you progressed", over the whole journal: from the first sessions to the second
- * best of the `SEASON_DAYS` ending at the hero's LAST session, not at today, so a break takes
- * nothing away. Stricter than the chronicle's rule: no yoga and no mobility either.
+ * best of the `SEASON_DAYS` ending at the last strength session, not at today nor at a walk, so a
+ * break takes nothing away. Stricter than the chronicle's rule: no yoga and no mobility either.
  *
  * `firsts` is what a beginner gets instead, while no movement has `MIN_SESSIONS`: the first result
  * of the first movements trained (`from` and `to` are both it).
@@ -159,7 +161,7 @@ const TILES = 3;
 export async function gainsSinceStart(
   now: Date,
 ): Promise<{ gains: ChronicleExercise[]; firsts: ChronicleExercise[] }> {
-  const [practices, [last]] = await Promise.all([
+  const [practices, [all]] = await Promise.all([
     readPractices(
       and(
         periodWindow(null, now),
@@ -167,16 +169,13 @@ export async function gainsSinceStart(
         or(isNull(exercises.pattern), ne(exercises.pattern, "mobility")),
       ),
     ),
-    db
-      .select({ at: completedQuest.performedAt })
-      .from(completedQuest)
-      .where(periodWindow(null, now))
-      .orderBy(desc(completedQuest.performedAt))
-      .limit(1),
+    db.select({ sessions: count() }).from(completedQuest).where(periodWindow(null, now)),
   ]);
-  const seasonStart = (last?.at.getTime() ?? 0) - SEASON_DAYS * DAY_MS;
 
-  if (practices.every((p) => p.sessions.length < MIN_SESSIONS)) {
+  if (
+    (all?.sessions ?? 0) < BEGINNER_SESSIONS &&
+    practices.every((p) => p.sessions.length < MIN_SESSIONS)
+  ) {
     const firsts = practices.slice(0, TILES).map(({ sessions, ...practice }) => {
       const first = sessions[0]?.best ?? 0;
       return { ...practice, from: first, to: first };
@@ -184,6 +183,8 @@ export async function gainsSinceStart(
     return { gains: [], firsts };
   }
 
+  const lastTrained = Math.max(...practices.map((p) => p.sessions.at(-1)?.at.getTime() ?? 0));
+  const seasonStart = lastTrained - SEASON_DAYS * DAY_MS;
   const gains = practices
     .filter((p) => p.sessions.length >= MIN_SESSIONS)
     .map((p) => {

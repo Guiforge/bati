@@ -1425,7 +1425,12 @@
     "link_paths": "Следующие движения",
     "link_oath": "Клятва",
     "link_bosses": "Боссы",
-    "link_chronicle": "Год в картинке"
+    "link_chronicle": "Год в картинке",
+    "flame_until": "Пламя держится до {{date}} включительно.",
+    "back_outings_only_one": "вылазка",
+    "back_outings_only_few": "вылазки",
+    "back_outings_only_many": "вылазок",
+    "back_outings_only_other": "вылазки"
   },
   "achievements": {
     "progress": "{{unlocked}} / {{total}} открыто",

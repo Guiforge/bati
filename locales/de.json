@@ -1297,7 +1297,10 @@
     "link_paths": "Nächste Übungen",
     "link_oath": "Schwur",
     "link_bosses": "Bosse",
-    "link_chronicle": "Jahresbild"
+    "link_chronicle": "Jahresbild",
+    "flame_until": "Sie hält bis zum {{date}} einschließlich.",
+    "back_outings_only_one": "Tour",
+    "back_outings_only_other": "Touren"
   },
   "achievements": {
     "progress": "{{unlocked}} / {{total}} freigeschaltet",

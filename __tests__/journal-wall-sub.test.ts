@@ -25,7 +25,6 @@ const entry = (over: Partial<WallEntry>): WallEntry => ({
   best: 24,
   last: 11,
   recordAt: new Date(2026, 8, 2, 12),
-  recordSessionId: 7,
   lastHitAt: new Date(2026, 8, 2, 12),
   lastHitSessionId: 7,
   lastAt: new Date(2026, 8, 14, 12),

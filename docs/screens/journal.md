@@ -80,8 +80,10 @@ on the JS thread during the back animation.
   screen, until the page loses focus. Nothing is shown until all are read.
 - **The 12 minute test** (Cooper): proposed to a hero who is not starting out, has three runs
   (`getOutingHabit("run").usual`) and ran 12 minutes this month (`canTakeCooperTest`). The door shows
-  its warning first, sets the run quest's goal to 12 min (it stays set), turns GPS on and opens the
-  quest. It is never recognised on its own: the run's page (`CooperLine`) offers "Count as a test",
+  its warning and the how-to first (run until the goal, then count it from the run's page), sets the
+  run quest's goal to 12 min in place of its goal (it stays set), turns GPS on, saying so when it
+  was off, and opens the quest. Time and distance count from the moment the GPS came good, like the
+  goal. It is never recognised on its own: the run's page (`CooperLine`) offers "Count as a test",
   and takes it back. Distance = most ground in 12 elapsed minutes of one unbroken run; a hole (30 s
   of silence or a 200 m jump) or a trace under 12 minutes gives no result, and so does under 1 km.
   VO2max = 22.351 x km - 11.288, rounded, always "estimated". Confirmed tests are the `cooperTests`

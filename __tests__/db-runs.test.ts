@@ -177,3 +177,26 @@ test("a confirmed test travels with sync", () => {
   expect(MERGED_PREFERENCES).toContain("cooperTests");
   expect(MERGED_PREFERENCES).not.toContain("runBests");
 });
+
+test("the door sets the run to 12 minutes, drops a distance goal and turns the GPS on", async () => {
+  const { listOutings } = require("../db/outings") as typeof import("../db/outings");
+  const questConfig = require("../db/questConfig") as typeof import("../db/questConfig");
+  const { outingGoal } = require("../db/expeditions") as typeof import("../db/expeditions");
+  const run = (await listOutings()).find((o) => o.exercise.locomotion === "run");
+  assert(run);
+  await questConfig.saveQuestConfig(run.quest.id, { level: "hard", distanceM: 5000 });
+  await preferences().preferences.setOutingGps(false);
+
+  expect(await runs().prepareCooperRun()).toBe(run.quest.id);
+
+  const loaded = await questConfig.loadConfiguredQuest(run.quest.id);
+  assert(loaded);
+  expect(outingGoal(loaded.quest, loaded.config?.distanceM)).toEqual({
+    type: "time",
+    seconds: 720,
+  });
+  expect(loaded.config?.distanceM).toBeUndefined();
+  // A level the hero had chosen stays theirs.
+  expect(loaded.config?.level).toBe("hard");
+  expect(await preferences().preferences.getOutingGps()).toBe(true);
+});

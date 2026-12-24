@@ -9,7 +9,7 @@ const LON_PER_METRE = 1 / (111_194.93 * Math.cos((43.6 * Math.PI) / 180));
 type Leg = { s: number; mps: number; silentS?: number };
 
 /** `silentS`: seconds with no fix before the leg, which breaks the run past 30. */
-function run(legs: Leg[]): LocationFix[] {
+function run(legs: Leg[], unreliableS = 0): LocationFix[] {
   const out: LocationFix[] = [];
   let t = 0;
   let metres = 0;
@@ -21,7 +21,8 @@ function run(legs: Leg[]): LocationFix[] {
       lon: 1.44 + metres * LON_PER_METRE,
       ele: 110,
       baro: null,
-      acc: 4,
+      // Too coarse for the reducer's start gate until then.
+      acc: t < unreliableS * 1000 ? 30 : 4,
       speed: distFromPrev,
       distFromPrev,
     });
@@ -159,6 +160,18 @@ describe("the 12 minute test", () => {
 
   test("under 1 km is no result", () => {
     expect(cooperEffort(run([{ s: 750, mps: 1.2 }])).status).toBe("short");
+  });
+
+  test("nothing counts before the GPS is reliable", () => {
+    // 12:06 on the clock, a minute of it without a position worth counting.
+    expect(cooperEffort(run([{ s: 721, mps: 10 / 3 }], 60)).status).toBe("incomplete");
+    const effort = cooperEffort(run([{ s: 840, mps: 10 / 3 }], 60));
+    assert(effort.status === "ok");
+    expect(effort.metres).toBeCloseTo(2400, 0);
+  });
+
+  test("best times are the same whenever the GPS came good", () => {
+    expect(bestEfforts(run([{ s: 400, mps: 4 }], 60))).toEqual([250, null, null]);
   });
 
   test("no fix at all is incomplete", () => {

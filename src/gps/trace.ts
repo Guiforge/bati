@@ -145,6 +145,8 @@ type Step = {
   moving: number;
   /** The reducer's climb so far. */
   ascent: number;
+  /** The start gate is open: before that nothing is credited, so no window may count the time. */
+  started: boolean;
   /** Which sensor the climb reference came from, `null` before any height. */
   height: "baro" | "gps" | null;
 };
@@ -191,6 +193,7 @@ function walk(fixes: readonly LocationFix[]): Step[] {
       raw: rawSpeed(fix, broken, elapsed),
       speed: null,
       segment,
+      started: state.startedAt !== null,
       moving: state.movingMs,
       ascent: state.ascentM,
       height: state.climbFrom === null ? null : state.climbOnBaro ? "baro" : "gps",
@@ -565,6 +568,7 @@ function runsOf(fixes: readonly LocationFix[]): Run[] {
   const runs: Run[] = [];
   let segment = -1;
   for (const step of walk(fixes)) {
+    if (!step.started) continue;
     if (step.segment !== segment) {
       runs.push({ t: [], m: [] });
       segment = step.segment;
@@ -583,10 +587,14 @@ function between(xs: number[], ys: number[], i: number, x: number): number {
   return x1 === x0 ? y0 : y0 + (((ys[i + 1] ?? y0) - y0) * (x - x0)) / (x1 - x0);
 }
 
-/*
- * A trace is piecewise linear, so the best window of a run begins or ends on a fix: each search
- * tries both, with a pointer that only moves forward.
+/**
+ * The same run read backwards. A trace is piecewise linear, so the best window begins or ends on a
+ * fix: searching the windows that end on one, here and on the run, covers both.
  */
+const reversed = ({ t, m }: Run): Run => ({
+  t: t.map((v) => -v).reverse(),
+  m: m.map((v) => -v).reverse(),
+});
 
 /** Quickest `metres` of one run, elapsed ms (a stop counts), over the windows ending on a fix. */
 function quickestEnding({ t, m }: Run, metres: number): number {
@@ -602,20 +610,6 @@ function quickestEnding({ t, m }: Run, metres: number): number {
   return best;
 }
 
-/** The same, over the windows starting on a fix. */
-function quickestStarting({ t, m }: Run, metres: number): number {
-  let best = Number.POSITIVE_INFINITY;
-  // The first sample at or past the window's end.
-  let k = 0;
-  for (let s = 0; s < t.length; s++) {
-    const to = (m[s] ?? 0) + metres;
-    while (k < t.length && (m[k] ?? 0) < to) k++;
-    if (k >= t.length) break;
-    best = Math.min(best, between(m, t, k - 1, to) - (t[s] ?? 0));
-  }
-  return best;
-}
-
 /** The distances a best time is read on, whatever unit the hero reads. */
 export const BEST_METRES = [1000, 5000, 10_000] as const;
 
@@ -623,11 +617,9 @@ export const BEST_METRES = [1000, 5000, 10_000] as const;
 export type Bests = [number | null, number | null, number | null];
 
 export function bestEfforts(fixes: readonly LocationFix[]): Bests {
-  const runs = runsOf(fixes);
+  const runs = runsOf(fixes).flatMap((run) => [run, reversed(run)]);
   const [one, five, ten] = BEST_METRES.map((metres) => {
-    const ms = Math.min(
-      ...runs.flatMap((run) => [quickestEnding(run, metres), quickestStarting(run, metres)]),
-    );
+    const ms = Math.min(...runs.map((run) => quickestEnding(run, metres)));
     return Number.isFinite(ms) ? Math.round(ms / 1000) : null;
   });
   return [one ?? null, five ?? null, ten ?? null];
@@ -645,20 +637,7 @@ export type CooperEffort =
   | { status: "cut" }
   | { status: "short" };
 
-/** Most ground of one run in `window` ms, over the windows starting on a fix. */
-function furthestStarting({ t, m }: Run, window: number): number | null {
-  let best: number | null = null;
-  let k = 0;
-  for (let s = 0; s < t.length; s++) {
-    const end = (t[s] ?? 0) + window;
-    if (end > (t.at(-1) ?? 0)) break;
-    while ((t[k + 1] ?? Number.POSITIVE_INFINITY) <= end) k++;
-    best = Math.max(best ?? 0, between(t, m, k, end) - (m[s] ?? 0));
-  }
-  return best;
-}
-
-/** The same, over the windows ending on a fix. */
+/** Most ground of one run in `window` ms, over the windows ending on a fix. */
 function furthestEnding({ t, m }: Run, window: number): number | null {
   let best: number | null = null;
   let i = 0;
@@ -674,10 +653,14 @@ function furthestEnding({ t, m }: Run, window: number): number | null {
 /** Most ground in 12 elapsed minutes of one unbroken run. */
 export function cooperEffort(fixes: readonly LocationFix[]): CooperEffort {
   const window = COOPER_SECONDS * 1000;
-  if ((fixes.at(-1)?.t ?? 0) - (fixes[0]?.t ?? 0) < window) return { status: "incomplete" };
+  const runs = runsOf(fixes);
+  // From the moment the GPS came good, which is also when the goal started counting.
+  const lasted = (runs.at(-1)?.t.at(-1) ?? 0) - (runs[0]?.t[0] ?? 0);
+  if (lasted < window) return { status: "incomplete" };
 
-  const found = runsOf(fixes)
-    .flatMap((run) => [furthestStarting(run, window), furthestEnding(run, window)])
+  const found = runs
+    .flatMap((run) => [run, reversed(run)])
+    .map((run) => furthestEnding(run, window))
     .filter((metres) => metres !== null);
   if (found.length === 0) return { status: "cut" };
   const metres = Math.max(...found);

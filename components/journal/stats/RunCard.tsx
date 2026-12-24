@@ -15,6 +15,7 @@ import {
 import { getDateTimeFormat } from "@/constants/dateFormatters";
 import { formatClock, formatDistance, formatPace } from "@/constants/distanceFormat";
 import { rawColors } from "@/constants/rawColors";
+import { preferences } from "@/db/preferences";
 import { bestOfAll, fillRunBests, paceByMonth, prepareCooperRun } from "@/db/runs";
 import { BEST_METRES, type Bests, vo2max } from "@/src/gps/trace";
 import { reportError } from "@/src/reportError";
@@ -111,7 +112,8 @@ function CooperBlock({ stats }: { stats: JournalStats }) {
   const router = useRouter();
   const language = useSettingsStore((s) => s.language);
   const unit = useSettingsStore((s) => s.distanceUnit);
-  const [asking, setAsking] = useState(false);
+  // Closed until tapped; once open, what the GPS setting was, so the warning can say it.
+  const [asking, setAsking] = useState<{ gpsOff: boolean } | null>(null);
   // Runs are newest first, so the tests read newest first; a deleted session takes its test along.
   const tests = stats.runs.flatMap((run) => {
     const test = stats.cooperTests.find((c) => c.uuid === run.uuid);
@@ -119,7 +121,15 @@ function CooperBlock({ stats }: { stats: JournalStats }) {
   });
   const [latest] = tests;
 
+  const ask = () => {
+    preferences
+      .getOutingGps()
+      .then((on) => setAsking({ gpsOff: !on }))
+      .catch((e: unknown) => reportError("journal.cooper", e));
+  };
+
   const start = () => {
+    setAsking(null);
     prepareCooperRun()
       .then((id) => {
         if (id !== null) router.push(`/quests/${id}` as never);
@@ -148,7 +158,7 @@ function CooperBlock({ stats }: { stats: JournalStats }) {
         </>
       ) : null}
       {stats.canTest && !asking ? (
-        <NButton testID="journal-cooper-door" minH={44} onPress={() => setAsking(true)}>
+        <NButton testID="journal-cooper-door" minH={44} onPress={ask}>
           {t("journal.cooper_door")}
         </NButton>
       ) : null}
@@ -157,7 +167,11 @@ function CooperBlock({ stats }: { stats: JournalStats }) {
           <NText fontSize={13} lineHeight="19px">
             {t("journal.cooper_warning")}
           </NText>
+          <NText fontSize={13} lineHeight="19px">
+            {t("journal.cooper_how")}
+          </NText>
           <NMuted>{t("journal.cooper_goal_kept")}</NMuted>
+          {asking.gpsOff ? <NMuted>{t("journal.cooper_gps")}</NMuted> : null}
           <NButton testID="journal-cooper-start" variant="primary" minH={44} onPress={start}>
             {t("journal.cooper_start")}
           </NButton>
@@ -175,6 +189,7 @@ export function RunCard({ stats }: { stats: JournalStats }) {
     <NBlock testID="journal-runs" mx="5">
       <NHeaderRow>
         <NTitle>{t("journal.run_title")}</NTitle>
+        <NMuted>{t("journal.run_meta")}</NMuted>
       </NHeaderRow>
       <PaceByMonth runs={stats.runs} />
       <BestTimes runs={stats.runs} />

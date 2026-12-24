@@ -20,6 +20,11 @@ jest.mock("expo-localization", () => ({
 }));
 jest.mock("@/db/client", () => ({ db: {}, schema: {}, runMigrations: jest.fn() }));
 
+const mockGps = jest.fn();
+jest.mock("@/db/preferences", () => ({
+  ...jest.requireActual("@/db/preferences"),
+  preferences: { getOutingGps: () => mockGps() },
+}));
 const mockFill = jest.fn();
 const mockPrepare = jest.fn();
 const mockRead = jest.fn();
@@ -36,6 +41,7 @@ beforeEach(() => {
   jest.clearAllMocks();
   mockFill.mockReturnValue(new Promise(() => undefined));
   mockPrepare.mockResolvedValue(7);
+  mockGps.mockResolvedValue(true);
   mockSet.mockResolvedValue(undefined);
 });
 
@@ -77,10 +83,35 @@ test("no door for a hero it is not proposed to", async () => {
 test("the warning comes before anything is launched", async () => {
   await wrap(<RunCard stats={stats({ canTest: true })} />);
   await fireEvent.press(screen.getByTestId("journal-cooper-door"));
-  expect(screen.getByText(/ask a doctor first/)).toBeTruthy();
+  expect(screen.getByText(/see a doctor first/)).toBeTruthy();
+  expect(screen.getByText(/until “Goal met”/)).toBeTruthy();
+  expect(screen.getByText(/replaces your run's goal/)).toBeTruthy();
+  // The GPS is on: nothing to say about it.
+  expect(screen.queryByText(/turns on GPS/)).toBeNull();
   expect(mockPrepare).not.toHaveBeenCalled();
   await fireEvent.press(screen.getByTestId("journal-cooper-start"));
   await waitFor(() => expect(mockPush).toHaveBeenCalledWith("/quests/7"));
+});
+
+test("the door says it turns the GPS on, before the button, when it is off", async () => {
+  mockGps.mockResolvedValue(false);
+  await wrap(<RunCard stats={stats({ canTest: true })} />);
+  await fireEvent.press(screen.getByTestId("journal-cooper-door"));
+  expect(screen.getByText(/turns on GPS/)).toBeTruthy();
+});
+
+test("with a test on record, only the door shows until it is tapped", async () => {
+  await wrap(
+    <RunCard stats={stats({ canTest: true, cooperTests: [{ uuid: "a", metres: 2400 }] })} />,
+  );
+  expect(screen.getByTestId("journal-cooper-door")).toBeTruthy();
+  expect(screen.queryByTestId("journal-cooper-warning")).toBeNull();
+});
+
+test("the bars say what they show", async () => {
+  await wrap(<RunCard stats={stats()} />);
+  expect(screen.getByText("pace by month")).toBeTruthy();
+  expect(screen.getByText(/longer bar is faster/i)).toBeTruthy();
 });
 
 test("a confirmed test shows an estimated VO2max; a deleted session's test is ignored", async () => {

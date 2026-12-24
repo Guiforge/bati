@@ -281,6 +281,19 @@ describe("db/journal", () => {
     expect(second.map((r) => r.id)).toEqual([3, 4]);
   });
 
+  test("the history can be read by kind", async () => {
+    for (let i = 1; i <= 4; i++) session(i, daysAgo(i));
+    t.sqlite.exec("UPDATE completed_sessions SET outing = 'run' WHERE id IN (2, 4)");
+    const { listCompletedSessions, historyKinds } =
+      require("../db/completed") as typeof import("../db/completed");
+    const ids = async (kind: "session" | "run" | "all") =>
+      (await listCompletedSessions(9, 0, kind)).map((r) => r.id);
+    expect(await ids("run")).toEqual([2, 4]);
+    expect(await ids("session")).toEqual([1, 3]);
+    expect(await ids("all")).toEqual([1, 2, 3, 4]);
+    expect((await historyKinds()).sort()).toEqual(["run", "session"]);
+  });
+
   test("the Journal version moves with a new session and with bonus XP, and holds otherwise", async () => {
     session(1, daysAgo(3));
     const before = await journal().getJournalVersion();

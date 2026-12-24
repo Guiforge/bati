@@ -1,5 +1,19 @@
 import { differenceInCalendarDays } from "date-fns";
-import { and, asc, count, countDistinct, desc, eq, gt, gte, lt, ne, sql, sum } from "drizzle-orm";
+import {
+  and,
+  asc,
+  count,
+  countDistinct,
+  desc,
+  eq,
+  gt,
+  gte,
+  isNull,
+  lt,
+  ne,
+  sql,
+  sum,
+} from "drizzle-orm";
 import type { SQLiteColumn } from "drizzle-orm/sqlite-core";
 import { TRIVIAL_SESSION_SECONDS } from "@/constants/sessionFloor";
 import { reportError } from "@/src/reportError";
@@ -685,9 +699,19 @@ export type CompletedSessionListItem = Omit<CompletedSession, "exercises"> & {
 };
 
 /** Newest first, `limit` rows after the first `offset`: the Journal's history reads it a page at a time. */
+/** What the history can be narrowed to: every row, the sessions, or one way of going out. */
+export type HistoryKind = "all" | "session" | Locomotion;
+
+/** The kinds the history holds. */
+export async function historyKinds(): Promise<Exclude<HistoryKind, "all">[]> {
+  const rows = await db.selectDistinct({ outing: completedQuest.outing }).from(completedQuest);
+  return rows.map((r) => r.outing ?? "session");
+}
+
 export async function listCompletedSessions(
   limit = 20,
   offset = 0,
+  kind: HistoryKind = "all",
 ): Promise<CompletedSessionListItem[]> {
   const rows = await db
     .select({
@@ -711,6 +735,13 @@ export async function listCompletedSessions(
       label: completedQuest.label,
     })
     .from(completedQuest)
+    .where(
+      kind === "all"
+        ? undefined
+        : kind === "session"
+          ? isNull(completedQuest.outing)
+          : eq(completedQuest.outing, kind),
+    )
     .orderBy(desc(completedQuest.performedAt), desc(completedQuest.id))
     .limit(limit)
     .offset(offset);

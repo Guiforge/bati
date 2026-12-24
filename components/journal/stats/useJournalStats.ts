@@ -24,7 +24,6 @@ import {
   type WallEntry,
 } from "@/db/journal";
 import { hardSetsByWeek, isLightWeekRunning } from "@/db/lightWeek";
-import { getMuscleBalance, type MuscleBalance } from "@/db/muscleBalance";
 import { COMEBACK_GAP_DAYS } from "@/db/progress";
 import {
   type CooperTest,
@@ -66,10 +65,9 @@ export type JournalStats = {
     previousFrom: Date;
     days: number;
   };
-  /** Reps per session since January, or since last month's first day when that is earlier. */
+  /** Reps of every session, oldest first. */
   repsBySession: SessionReps[];
   firstSessionAt: Date | null;
-  balance: MuscleBalance;
   /** Hard sets per movement family over the last twelve weeks (D-30). */
   weeks: Awaited<ReturnType<typeof hardSetsByWeek>>;
   level: UserLevelInfo;
@@ -95,8 +93,6 @@ async function loadJournalStats(): Promise<JournalStats> {
   // The calendar's widest view: the month, or four weeks ending with this one (a comeback).
   const fourWeeks = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 27);
   const calendarFrom = fourWeeks < windows.current.from ? fourWeeks : windows.current.from;
-  const january = new Date(now.getFullYear(), 0, 1);
-  const repsFrom = january < windows.previous.from ? january : windows.previous.from;
 
   const [
     wall,
@@ -107,7 +103,6 @@ async function loadJournalStats(): Promise<JournalStats> {
     progress,
     firstSessionAt,
     calendar,
-    balance,
     reps,
     level,
     achievements,
@@ -129,8 +124,7 @@ async function loadJournalStats(): Promise<JournalStats> {
     gainsSinceStart(now),
     getOldestSessionAt(),
     getActivityDays(calendarFrom, now),
-    getMuscleBalance("30d"),
-    repsBySession(repsFrom, now),
+    repsBySession(null, now),
     getUserLevelInfo(),
     getAllAchievementsWithProgress(),
     getBossKills(),
@@ -181,7 +175,6 @@ async function loadJournalStats(): Promise<JournalStats> {
     },
     repsBySession: reps,
     firstSessionAt,
-    balance,
     weeks,
     level,
     shelf: {

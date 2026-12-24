@@ -45,9 +45,9 @@ Journal's own pieces are in `components/journal/nocturne.tsx`, one per Nocturne 
 | You have progressed | Up to three movements: the best of the first three sessions, then the second best of the 90 days ending at the last **strength** session (a break or a walk lowers nothing). Six sessions at least, a tenth and two reps or five seconds at least, no outing, yoga or mobility. Holds stay in seconds. No gain, no card. A beginner (under 12 sessions, no movement with six): "You have started", with the first results. | `gainsSinceStart`, `ProgressCard` |
 | To beat | Three movements trained last, those shown as gains left out, each with the last result, the season's best when the record is old, the record and the date it was **last** reached, and the number that beats it (`toBeat`). The row opens the movement, the date opens that session. A light week sets no target. After a break: "Where you were", last results only, and no first-day movements for a walker. With every row shown as a gain, the door to all records stays. Hidden for a beginner. A first day shows the first quest's movements. | `getRecordWall`, `getStarterWall` |
 | Level and shelf | Level, XP in it, the gauge, achievements earned and the next one. Opens the shelf. | `getUserLevelInfo`, `nextOnShelf` |
-| The month in pictures | A calendar, Monday first: each day wears the painting of its last quest (the thumbnail, never the full image; a training icon when the quest has none), a map for an outing, a pencil for a session typed by hand, a light disc for today. A tap opens the day's last quest, else its last session. The header counts sessions and outings. After a break: the last four weeks, no card when they are empty; for a beginner: two, counted. Hidden on a first day. | `getActivityDays`, `MonthCalendar` |
+| The month in pictures | A calendar, Monday first: each day wears the painting of its last quest (the thumbnail, never the full image; a training icon when the quest has none), a map for an outing, a pencil for a session typed by hand, a light disc for today. A tap opens the day's last quest, else its last session. The header counts sessions and outings. Two arrows walk back month by month to the first session's (`journal-calendar-back`, `-next`). After a break: the last four weeks, no grid when they are empty; for a beginner: two, counted; the first step back shows this month whole. Hidden on a first day. | `getActivityDays`, `MonthCalendar` |
 | This month and the last | Sessions, reps and time against the same days of the month before, and both months' reps added up day by day (from the 4th). Plain line this month, dashed the one before, no word on a drop. Hidden for a beginner, after a break, and when last month's days hold nothing. | `getPeriodFigures`, `monthWindows`, `repsBySession`, `MonthCompare` |
-| For the curious | Folded. Reps per month of the year (running month hatched, a mark where last month stood on the same day, no bar before the first session); hard sets per week over twelve windows of seven calendar days, for push, pull, legs and core; each muscle's share of thirty days, or "1 of 3" sessions under three. Every bar carries its label: colour never says it alone (`chart…` in `constants/rawColors.ts`). Always there, from the first day: with nothing to chart it says what fills it. | `repsByMonth`, `hardSetsByWeek`, `getMuscleBalance`, `CuriousCharts` |
+| For the curious | Folded. Reps per month, one year at a time (`YearStep`; running month hatched, a mark where last month stood on the same day, no bar before the first session); hard sets per week over twelve windows of seven calendar days, for push, pull, legs and core; each muscle's share, the card of the Muscles worked page. Every bar carries its label: colour never says it alone (`chart…` in `constants/rawColors.ts`). Always there, from the first day: with nothing to chart it says what fills it. | `repsByMonth`, `hardSetsByWeek`, `getMuscleBalance`, `CuriousCharts` |
 | Running | Inside For the curious, for a hero with a measured run (no walk, ride, mixed session or typed distance). See [Running](#running). | `getMeasuredRuns`, `RunCard` |
 | Links | The balance page, Lifetime, next moves (`/paths`), the oath, bosses once one fell, the year in a picture when it is open. | `chronicleToOpen` |
 
@@ -71,8 +71,9 @@ on the JS thread during the back animation.
 
 ## Running
 
-- **Pace by month** (last six months that hold a run): `SUM(movingSeconds) / SUM(leaguesM)`, no GPS
-  point read. Run-walks cannot be told apart in the database and are counted, which the card says.
+- **All runs**: how many, the ground, the moving time. "See all my runs" opens History on the runs.
+- **By month**, one year at a time (only years with a run): the ground as a bar, and the pace,
+  `SUM(movingSeconds) / SUM(leaguesM)`, no GPS point read. Run-walks cannot be told apart in the database and are counted, which the card says.
 - **Best times** over 1, 5 and 10 km (`bestEfforts`): the quickest window inside one unbroken run of
   the trace, **elapsed** time, so a stop counts and it starts anywhere. The recap's kilometre is
   aligned and timed in moving time, so the two can differ. Kept by uuid in the `runBests`
@@ -95,9 +96,9 @@ on the JS thread during the back animation.
   with how it is counted, then the three session records (longest quest, most XP, most reps).
 - **Achievements** (`/journal/achievements`): the full shelf with its filters, one Nocturne block
   per achievement, the earned ones in the accent and the rest with how far they are.
-- **Balance** (`/journal/balance`): the stats page's own verdict sentence (`workVerdict`, one source
-  for both pages), every muscle's share as a bar against the biggest, the pull deficit, and the
-  quests for what is behind as plain lines. No badge and no second message: the old card said the
+- **Muscles worked** (`/journal/balance`, "Équilibre" until 2026-12-24): every muscle's share as a
+  bar against the biggest, over 30 days, 90, or everything. The verdict (`workVerdict`) and the pull
+  deficit are said over thirty days only, like the quests for what is behind, as plain lines. No badge and no second message: the old card said the
   same thing three ways, and with its drop shadow the page measured 24 ms a frame against
   Lifetime's 16 (re-measure after this change, on the same bench).
 - **Bosses felled** (`/journal/bosses`): every boss campaign won, each opening its kill report. Under
@@ -108,6 +109,9 @@ on the JS thread during the back animation.
   [session-details.md](session-details.md).
 
 ## History
+
+Once it holds two kinds, a row of buttons narrows it: everything, the sessions, the runs, the walks,
+the rides (`listCompletedSessions(…, kind)`, `historyKinds`). Paging works inside the kind shown.
 
 The segmented control's second half: the sessions a hundred at a time, newest first, each opening
 the quest log. It follows the same version check as the stats page, and when it does re-read, it

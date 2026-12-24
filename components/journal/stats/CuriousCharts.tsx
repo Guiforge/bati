@@ -3,35 +3,25 @@ import { useTranslation } from "react-i18next";
 import Svg, { Defs, Pattern, Rect } from "react-native-svg";
 import { XStack, YStack } from "tamagui";
 import { ChevronDown, ChevronUp } from "@/components/icons";
-import { dayOfMonth, formatShare } from "@/components/journal/journalFormat";
+import { dayOfMonth } from "@/components/journal/journalFormat";
+import { MuscleBalanceCard } from "@/components/journal/MuscleBalanceCard";
 import { NBlock, NHeaderRow, NMuted, NText, NTitle } from "@/components/journal/nocturne";
 import { getDateTimeFormat } from "@/constants/dateFormatters";
 import { rawColors } from "@/constants/rawColors";
 import { repsByMonth } from "@/db/journal";
-import { MUSCLE_LABELS } from "@/db/labels";
 import { SET_WEEKS, type SetFamily } from "@/db/lightWeek";
-import { MIN_BALANCE_SESSIONS } from "@/db/muscleBalance";
-import type { MuscleCode } from "@/db/schema";
 import { formatCount } from "@/db/targets";
 import { useSettingsStore } from "@/stores/settings";
 import { Legend, Stroke } from "./Legend";
 import { RunCard } from "./RunCard";
+import { YearStep } from "./Step";
 import type { JournalStats } from "./useJournalStats";
-import { workVerdict } from "./workVerdict";
 
 const FAMILY_COLOR: Record<SetFamily, string> = {
   push: rawColors.chartPush,
   pull: rawColors.chartPull,
   legs: rawColors.chartLegs,
   core: rawColors.chartCore,
-};
-const MUSCLE_COLOR: Record<MuscleCode, string> = {
-  chest: rawColors.chartPush,
-  shoulder: rawColors.chartPush,
-  back: rawColors.chartPull,
-  legs: rawColors.chartLegs,
-  abs: rawColors.chartCore,
-  arms: rawColors.chartArms,
 };
 const MONTHS = Array.from({ length: 12 }, (_, i) => i);
 const BARS_HEIGHT = 100;
@@ -114,12 +104,13 @@ function RepsPerMonth({ stats }: { stats: JournalStats }) {
   const language = useSettingsStore((s) => s.language);
   const [picked, setPicked] = useState<number | null>(null);
   const { now, firstSessionAt, repsBySession, month } = stats;
-  const year = now.getFullYear();
+  const [year, setYear] = useState(now.getFullYear());
+  const running = year === now.getFullYear();
   const values = repsByMonth(repsBySession, year);
   // Last month up to the same day: the mark the running month is read against.
-  const mark = month.previous.reps;
-  if (values.every((v) => v === 0) && mark === 0) return null;
-  const current = now.getMonth();
+  const mark = running ? month.previous.reps : 0;
+  // A year that is over runs to December, and no bar is still growing.
+  const last = running ? now.getMonth() : 11;
   const { previousFrom } = month;
   // The 31st of March is read against February's last day.
   const previousLength = new Date(
@@ -145,11 +136,19 @@ function RepsPerMonth({ stats }: { stats: JournalStats }) {
     <NBlock testID="journal-months" mx="5">
       <NHeaderRow>
         <NTitle>{t("journal.months_title")}</NTitle>
-        <NMuted>{year}</NMuted>
+        <YearStep
+          testID="journal-months"
+          dates={[now, ...repsBySession.map((r) => r.at)]}
+          year={year}
+          onPick={(y) => {
+            setYear(y);
+            setPicked(null);
+          }}
+        />
       </NHeaderRow>
       <XStack gap={3} mt={8}>
         {MONTHS.map((i) => {
-          const shown = i >= first && i <= current;
+          const shown = i >= first && i <= last;
           return (
             <MonthBar
               key={i}
@@ -157,8 +156,8 @@ function RepsPerMonth({ stats }: { stats: JournalStats }) {
               letter={narrow.format(new Date(year, i, 1))}
               label={shown ? value(i) : null}
               height={Math.max(2, ((values[i] ?? 0) / top) * BARS_HEIGHT)}
-              running={i === current}
-              mark={i === current && mark > 0 ? (mark / top) * BARS_HEIGHT : null}
+              running={running && i === last}
+              mark={i === last && mark > 0 ? (mark / top) * BARS_HEIGHT : null}
               onPick={() => setPicked(i)}
             />
           );
@@ -168,11 +167,13 @@ function RepsPerMonth({ stats }: { stats: JournalStats }) {
         {picked === null ? t("journal.month_tap") : value(picked)}
       </NText>
       <XStack mt={4} flexWrap="wrap" justify="center" columnGap={14} rowGap={4}>
-        <Legend label={t("journal.month_current", { month: short.format(now) })}>
-          <YStack width={12} height={12} rounded={3} overflow="hidden">
-            <Hatch />
-          </YStack>
-        </Legend>
+        {running ? (
+          <Legend label={t("journal.month_current", { month: short.format(now) })}>
+            <YStack width={12} height={12} rounded={3} overflow="hidden">
+              <Hatch />
+            </YStack>
+          </Legend>
+        ) : null}
         {mark > 0 ? (
           <Legend
             label={t("journal.month_mark", {
@@ -242,57 +243,20 @@ function SetsPerWeek({ stats }: { stats: JournalStats }) {
   );
 }
 
-function WorkShares({ stats }: { stats: JournalStats }) {
-  const { t } = useTranslation();
-  const language = useSettingsStore((s) => s.language);
-  const { balance } = stats;
-  if (balance.totalVolume === 0) return null;
-  // Under a few sessions a share is one quest's shape: the block says how far the hero is.
-  const early = balance.totalSessions < MIN_BALANCE_SESSIONS;
-  const shown = early ? [] : balance.muscles.filter((m) => m.percentage > 0);
-  const top = shown[0]?.percentage || 1;
-
-  return (
-    <NBlock testID="journal-shares" mx="5">
-      <NHeaderRow>
-        <NTitle>{t("journal.share_title")}</NTitle>
-        <NMuted>{t("journal.share_meta", { count: 30 })}</NMuted>
-      </NHeaderRow>
-      {early ? <NMuted mt={8}>{workVerdict(t, language, balance).text}</NMuted> : null}
-      <YStack mt={early ? 0 : 8} gap={6}>
-        {shown.map(({ muscle, percentage }) => (
-          <XStack key={muscle} items="center" gap={8} accessible>
-            <NMuted width={90} color="text">
-              {MUSCLE_LABELS[muscle][language]}
-            </NMuted>
-            <YStack flex={1}>
-              <YStack
-                width={`${(percentage / top) * 100}%`}
-                height={10}
-                rounded={3}
-                style={{ backgroundColor: MUSCLE_COLOR[muscle] }}
-              />
-            </YStack>
-            <NText fontSize={12} style={{ textAlign: "right", minWidth: 44 }}>
-              {formatShare(language, percentage)}
-            </NText>
-          </XStack>
-        ))}
-      </YStack>
-    </NBlock>
-  );
-}
-
 /** The charts, folded away until asked for. Always there: a hero looks for them from day one. */
-export function CuriousCharts({ stats }: { stats: JournalStats }) {
+export function CuriousCharts({
+  stats,
+  onSeeRuns,
+}: {
+  stats: JournalStats;
+  onSeeRuns: () => void;
+}) {
   const { t } = useTranslation();
   const [open, setOpen] = useState(false);
   const Chevron = open ? ChevronUp : ChevronDown;
   // A walker's history has no rep to chart: the page says what would fill it.
-  const nothing =
-    stats.runs.length === 0 &&
-    !stats.repsBySession.some((r) => r.reps > 0) &&
-    !stats.weeks.some((w) => w.sets.some((n) => n > 0));
+  const trained = stats.repsBySession.some((r) => r.reps > 0);
+  const nothing = stats.runs.length === 0 && !trained;
 
   return (
     <YStack gap={6}>
@@ -320,10 +284,14 @@ export function CuriousCharts({ stats }: { stats: JournalStats }) {
       ) : null}
       {open && !nothing ? (
         <>
-          <RepsPerMonth stats={stats} />
+          {trained ? <RepsPerMonth stats={stats} /> : null}
           <SetsPerWeek stats={stats} />
-          <WorkShares stats={stats} />
-          <RunCard stats={stats} />
+          {trained ? (
+            <YStack mx="5">
+              <MuscleBalanceCard titled />
+            </YStack>
+          ) : null}
+          <RunCard stats={stats} onSeeRuns={onSeeRuns} />
         </>
       ) : null}
     </YStack>

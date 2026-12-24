@@ -83,11 +83,12 @@ test("the month's pace is all the moving time over all the ground", async () => 
   outing("a", new Date(2026, 8, 3, 12), { leaguesM: 2000, movingSeconds: 720 });
   outing("b", new Date(2026, 9, 3, 12), { leaguesM: 1000, movingSeconds: 300 });
   outing("c", new Date(2026, 9, 9, 12), { leaguesM: 3000, movingSeconds: 1100 });
-  const months = runs().paceByMonth(await runs().getMeasuredRuns());
+  const months = runs().paceByMonth(await runs().getMeasuredRuns(), 2026);
   expect(months.map((m) => [m.month.getMonth(), m.metres, m.seconds])).toEqual([
     [8, 2000, 720],
     [9, 4000, 1400],
   ]);
+  expect(runs().paceByMonth(await runs().getMeasuredRuns(), 2025)).toEqual([]);
 });
 
 test("best times are read once per run, and not again", async () => {

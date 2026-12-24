@@ -2,7 +2,7 @@ import { useFocusEffect, useRouter } from "expo-router";
 import { useCallback, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { XStack, YStack } from "tamagui";
-import { shortDate } from "@/components/journal/journalFormat";
+import { formatHoursMinutes, shortDate } from "@/components/journal/journalFormat";
 import {
   NBlock,
   NButton,
@@ -20,18 +20,19 @@ import { bestOfAll, fillRunBests, paceByMonth, prepareCooperRun } from "@/db/run
 import { BEST_METRES, type Bests, vo2max } from "@/src/gps/trace";
 import { reportError } from "@/src/reportError";
 import { useSettingsStore } from "@/stores/settings";
+import { YearStep } from "./Step";
 import type { JournalStats } from "./useJournalStats";
 
 /** How many past tests are listed under the latest. */
 const TESTS_SHOWN = 5;
 
-function PaceByMonth({ runs }: { runs: JournalStats["runs"] }) {
+/** Each month of a year: the ground covered as a bar, and the pace it was run at. */
+function RunMonths({ runs, year }: { runs: JournalStats["runs"]; year: number }) {
   const { t } = useTranslation();
   const language = useSettingsStore((s) => s.language);
   const unit = useSettingsStore((s) => s.distanceUnit);
-  const months = paceByMonth(runs);
-  // The longest bar is the fastest month.
-  const top = Math.max(...months.map((m) => m.metres / m.seconds));
+  const months = paceByMonth(runs, year);
+  const top = Math.max(...months.map((m) => m.metres));
   const name = getDateTimeFormat(language, { month: "short" });
   return (
     <YStack mt={8} gap={6}>
@@ -42,15 +43,18 @@ function PaceByMonth({ runs }: { runs: JournalStats["runs"] }) {
           </NMuted>
           <YStack flex={1}>
             <YStack
-              width={`${(metres / seconds / top) * 100}%`}
+              width={`${(metres / top) * 100}%`}
               height={10}
               rounded={3}
               style={{ backgroundColor: rawColors.chartDone }}
             />
           </YStack>
-          <NText fontSize={12} style={{ textAlign: "right", minWidth: 62 }}>
-            {formatPace(metres, seconds * 1000, unit, language)}
+          <NText fontSize={12} style={{ textAlign: "right", minWidth: 52 }}>
+            {formatDistance(metres, unit, language)}
           </NText>
+          <NMuted fontSize={12} style={{ textAlign: "right", minWidth: 62 }}>
+            {formatPace(metres, seconds * 1000, unit, language)}
+          </NMuted>
         </XStack>
       ))}
       <NMuted>{t("journal.run_pace_note")}</NMuted>
@@ -181,18 +185,51 @@ function CooperBlock({ stats }: { stats: JournalStats }) {
   );
 }
 
-/** Running, for a hero who runs: pace by month, best times, the 12 minute test. */
-export function RunCard({ stats }: { stats: JournalStats }) {
+/** Running, for a hero who runs: all of it, then month by month, best times, the 12 minute test. */
+export function RunCard({ stats, onSeeRuns }: { stats: JournalStats; onSeeRuns: () => void }) {
   const { t } = useTranslation();
-  if (stats.runs.length === 0) return null;
+  const language = useSettingsStore((s) => s.language);
+  const unit = useSettingsStore((s) => s.distanceUnit);
+  const { runs } = stats;
+  const [picked, setPicked] = useState<number | null>(null);
+  const [newest] = runs;
+  if (!newest) return null;
+  // The last year with a run, which may not be this one.
+  const year = picked ?? newest.performedAt.getFullYear();
+  const sum = (of: (run: (typeof runs)[number]) => number) =>
+    runs.reduce((total, run) => total + of(run), 0);
   return (
     <NBlock testID="journal-runs" mx="5">
       <NHeaderRow>
         <NTitle>{t("journal.run_title")}</NTitle>
-        <NMuted>{t("journal.run_meta")}</NMuted>
+        <YearStep
+          testID="journal-runs"
+          dates={runs.map((run) => run.performedAt)}
+          year={year}
+          onPick={setPicked}
+        />
       </NHeaderRow>
-      <PaceByMonth runs={stats.runs} />
-      <BestTimes runs={stats.runs} />
+      <NText testID="journal-run-total">
+        {[
+          t("journal.run_count", { count: runs.length }),
+          formatDistance(
+            sum((run) => run.metres),
+            unit,
+            language,
+          ),
+          formatHoursMinutes(
+            t,
+            sum((run) => run.movingSeconds),
+          ),
+        ].join(" · ")}
+      </NText>
+      <RunMonths runs={runs} year={year} />
+      <BestTimes runs={runs} />
+      <YStack mt={11}>
+        <NButton testID="journal-runs-all" minH={44} onPress={onSeeRuns}>
+          {t("journal.run_see_all")}
+        </NButton>
+      </YStack>
       <CooperBlock stats={stats} />
     </NBlock>
   );

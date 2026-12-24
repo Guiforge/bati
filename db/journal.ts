@@ -421,7 +421,10 @@ export type JournalDay = {
   sessionId: number;
   /** The last quest played in Bati that day, whose cover the calendar shows. */
   quest: { imagePath: string | null; title: Localized | null } | null;
-  outing: boolean;
+  /** Sessions, counted as `getPeriodFigures` counts them. */
+  quests: number;
+  outings: number;
+  handOutings: number;
   /** A session written down. A distance typed on a timed outing is not one. */
   byHand: boolean;
 };
@@ -434,6 +437,49 @@ export async function getActivityDays(from: Date, to: Date): Promise<Map<string,
       performedAt: completedQuest.performedAt,
       outing: completedQuest.outing,
       byHand: completedQuest.byHand,
+      questId: completedQuest.questId,
+    })
+    .from(completedQuest)
+    .where(and(gte(completedQuest.performedAt, from), lte(completedQuest.performedAt, to)))
+    .orderBy(completedQuest.performedAt, completedQuest.id);
+  const covers = await questCovers(rows.flatMap((r) => (r.questId ? [r.questId] : [])));
+
+  const days = new Map<string, JournalDay>();
+  for (const row of rows) {
+    const key = dayKey(row.performedAt);
+    days.set(key, addToDay(days.get(key), row, covers.get(row.questId ?? 0)));
+  }
+  return days;
+}
+
+/** A day with one more of its sessions, in the order they were done. */
+function addToDay(
+  had: JournalDay | undefined,
+  row: { sessionId: number; outing: string | null; byHand: string | null },
+  cover: JournalDay["quest"] | undefined,
+): JournalDay {
+  const played = row.outing == null && row.byHand == null;
+  const outing = row.outing != null;
+  const written = row.byHand === "session";
+  return {
+    sessionId: played || !had?.quest ? row.sessionId : had.sessionId,
+    quest: played ? (cover ?? NO_COVER) : (had?.quest ?? null),
+    quests: (had?.quests ?? 0) + Number(played),
+    outings: (had?.outings ?? 0) + Number(outing),
+    handOutings: (had?.handOutings ?? 0) + Number(outing && written),
+    byHand: written || (had?.byHand ?? false),
+  };
+}
+
+/** A session whose quest is gone, or that had none. */
+const NO_COVER = { imagePath: null, title: null };
+
+/** Read once per quest, not once per session: a hero's cover is a photo carried in its row. */
+async function questCovers(ids: readonly number[]) {
+  if (ids.length === 0) return new Map<number, NonNullable<JournalDay["quest"]>>();
+  const rows = await db
+    .select({
+      id: quests.id,
       imagePath: quests.imagePath,
       enTitle: quests.enTitle,
       frTitle: quests.frTitle,
@@ -442,24 +488,9 @@ export async function getActivityDays(from: Date, to: Date): Promise<Map<string,
       ruTitle: quests.ruTitle,
       zhTitle: quests.zhTitle,
     })
-    .from(completedQuest)
-    .leftJoin(quests, eq(quests.id, completedQuest.questId))
-    .where(and(gte(completedQuest.performedAt, from), lte(completedQuest.performedAt, to)))
-    .orderBy(completedQuest.performedAt, completedQuest.id);
-
-  const days = new Map<string, JournalDay>();
-  for (const row of rows) {
-    const key = dayKey(row.performedAt);
-    const had = days.get(key);
-    const played = row.outing == null && row.byHand == null;
-    days.set(key, {
-      sessionId: played || !had?.quest ? row.sessionId : had.sessionId,
-      quest: played ? { imagePath: row.imagePath, title: titleOf(row) } : (had?.quest ?? null),
-      outing: row.outing != null || (had?.outing ?? false),
-      byHand: row.byHand === "session" || (had?.byHand ?? false),
-    });
-  }
-  return days;
+    .from(quests)
+    .where(inArray(quests.id, [...new Set(ids)]));
+  return new Map(rows.map((r) => [r.id, { imagePath: r.imagePath, title: titleOf(r) }]));
 }
 
 export type SessionReps = { at: Date; reps: number };

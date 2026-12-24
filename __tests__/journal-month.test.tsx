@@ -39,13 +39,18 @@ function stats(day: number, over: Partial<Record<keyof JournalStats, unknown>> =
     handInWindow: 0,
     week: Array(7).fill(false),
     calendar: new Map([
-      ["2026-10-01", { sessionId: 3, quest: null, outing: false, byHand: true }],
+      [
+        "2026-10-01",
+        { sessionId: 3, quest: null, quests: 0, outings: 0, handOutings: 0, byHand: true },
+      ],
       [
         "2026-10-02",
         {
           sessionId: 7,
           quest: { imagePath: null, title: { en: "Chop wood", fr: "" } },
-          outing: true,
+          quests: 1,
+          outings: 1,
+          handOutings: 0,
           byHand: false,
         },
       ],
@@ -54,7 +59,6 @@ function stats(day: number, over: Partial<Record<keyof JournalStats, unknown>> =
       current: figures(2, 40),
       previous: figures(3, 60),
       previousFrom: new Date(2026, 8, 1),
-      previousTo: new Date(2026, 8, day),
       days: day,
     },
     repsBySession: [{ at: new Date(2026, 9, 2), reps: 40 }],
@@ -129,6 +133,43 @@ test("the charts are folded until asked for, and no month before the first sessi
   expect(screen.queryByTestId("journal-month-bar-1")).toBeNull();
   await fireEvent.press(screen.getByTestId("journal-month-bar-9"));
   expect(screen.getByTestId("journal-month-read")).toHaveTextContent("October 2026: 40 reps");
+});
+
+test("the balance page is a tile at the foot, charts folded or not", async () => {
+  await mount(stats(18));
   await fireEvent.press(screen.getByTestId("journal-work-link"));
   expect(mockPush).toHaveBeenCalledWith("/journal/balance");
+});
+
+test("a beginner's two weeks count what they show", async () => {
+  await mount(stats(12));
+  expect(screen.getByTestId("journal-calendar-count")).toHaveTextContent("2 sessions");
+  const first = {
+    exercise: { id: 3, enName: "Squat", imagePath: "" },
+    unit: "reps",
+    perSide: false,
+    from: 5,
+    to: 5,
+  };
+  await mount(stats(8, { progress: { gains: [], firsts: [first] } }));
+  expect(screen.getByText("Two weeks")).toBeTruthy();
+  expect(screen.getByTestId("journal-calendar-count")).toHaveTextContent("1 session · 1 outing");
+});
+
+test("after more than four weeks away, no empty grid", async () => {
+  const comeback = { sessions: 5, outings: 0, imagePath: null };
+  await mount(stats(18, { comeback, calendar: new Map() }));
+  expect(screen.queryByTestId("journal-calendar")).toBeNull();
+});
+
+test("on the 31st of March, the mark is February's last day", async () => {
+  const value = stats(18);
+  await mount({
+    ...value,
+    now: new Date(2026, 2, 31, 12),
+    month: { ...value.month, previousFrom: new Date(2026, 1, 1), days: 31 },
+    repsBySession: [{ at: new Date(2026, 2, 2), reps: 40 }],
+  });
+  await fireEvent.press(screen.getByTestId("journal-curious"));
+  expect(screen.getByText("Feb up to day 28: 60")).toBeTruthy();
 });

@@ -3,7 +3,16 @@ import type { TFunction } from "i18next";
 import { useTranslation } from "react-i18next";
 import { XStack, YStack } from "tamagui";
 import { InkGauge } from "@/components/common/InkGauge";
-import { ChevronRight, Clock, Medal, Share2, Skull, Target, TrendingUp } from "@/components/icons";
+import {
+  ChevronRight,
+  Clock,
+  Dumbbell,
+  Medal,
+  Share2,
+  Skull,
+  Target,
+  TrendingUp,
+} from "@/components/icons";
 import { ageOf, shortDate } from "@/components/journal/journalFormat";
 import {
   NBlock,
@@ -211,7 +220,6 @@ export function LevelRow({ stats }: { stats: JournalStats }) {
     <NBlock
       testID="journal-level"
       mx="5"
-      mt={6}
       onPress={() => router.push("/journal/achievements" as never)}
     >
       <XStack items="center" gap={11}>
@@ -252,6 +260,12 @@ function Links({ stats }: { stats: JournalStats }) {
   const { chronicle } = stats;
   const links = [
     {
+      testID: "journal-work-link",
+      Icon: Dumbbell,
+      label: "journal.balance_title",
+      to: "/journal/balance",
+    },
+    {
       testID: "journal-chip-lifetime",
       Icon: Clock,
       label: "journal.chip_lifetime",
@@ -283,7 +297,7 @@ function Links({ stats }: { stats: JournalStats }) {
 
   return (
     // Three a row at most, two where a long word needs the width (320 dp).
-    <XStack mx="5" mt={11} flexWrap="wrap" gap={4}>
+    <XStack mx="5" mt={5} flexWrap="wrap" gap={4}>
       {links.map(({ testID, Icon, label, to }) => (
         <YStack
           key={testID}
@@ -318,8 +332,9 @@ export function StatsView({ stats }: { stats: JournalStats }) {
   const { isFirstDay, comeback, progress, month } = stats;
   // A first day, a beginner and a return have no month to set against another, nor charts to read.
   const settled = !isFirstDay && comeback === null && progress.firsts.length === 0;
+  // One gap for every card, so none can touch the next whichever of them is hidden.
   return (
-    <YStack testID="journal-stats" pb={17}>
+    <YStack testID="journal-stats" pb={17} gap={6}>
       <FlameLine stats={stats} />
       {stats.monthPicture ? <MonthCard window={stats.monthPicture} /> : null}
       {comeback ? <ComebackCard comeback={comeback} /> : null}

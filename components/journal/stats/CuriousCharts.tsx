@@ -1,11 +1,10 @@
-import { useRouter } from "expo-router";
 import { useId, useState } from "react";
 import { useTranslation } from "react-i18next";
-import Svg, { Defs, Line, Pattern, Rect } from "react-native-svg";
+import Svg, { Defs, Pattern, Rect } from "react-native-svg";
 import { XStack, YStack } from "tamagui";
 import { ChevronDown, ChevronUp } from "@/components/icons";
-import { formatShare } from "@/components/journal/journalFormat";
-import { NBlock, NButton, NHeaderRow, NMuted, NText, NTitle } from "@/components/journal/nocturne";
+import { dayOfMonth, formatShare } from "@/components/journal/journalFormat";
+import { NBlock, NHeaderRow, NMuted, NText, NTitle } from "@/components/journal/nocturne";
 import { getDateTimeFormat } from "@/constants/dateFormatters";
 import { rawColors } from "@/constants/rawColors";
 import { repsByMonth } from "@/db/journal";
@@ -15,6 +14,7 @@ import { MIN_BALANCE_SESSIONS } from "@/db/muscleBalance";
 import type { MuscleCode } from "@/db/schema";
 import { formatCount } from "@/db/targets";
 import { useSettingsStore } from "@/stores/settings";
+import { Legend, Stroke } from "./Legend";
 import type { JournalStats } from "./useJournalStats";
 
 const FAMILY_COLOR: Record<SetFamily, string> = {
@@ -118,6 +118,13 @@ function RepsPerMonth({ stats }: { stats: JournalStats }) {
   const mark = month.previous.reps;
   if (values.every((v) => v === 0) && mark === 0) return null;
   const current = now.getMonth();
+  const { previousFrom } = month;
+  // The 31st of March is read against February's last day.
+  const previousLength = new Date(
+    previousFrom.getFullYear(),
+    previousFrom.getMonth() + 1,
+    0,
+  ).getDate();
   const first =
     firstSessionAt && firstSessionAt.getFullYear() === year ? firstSessionAt.getMonth() : 0;
   const top = Math.max(1, mark, ...values) * 1.1;
@@ -133,7 +140,7 @@ function RepsPerMonth({ stats }: { stats: JournalStats }) {
     });
 
   return (
-    <NBlock testID="journal-months" mx="5" mt={6}>
+    <NBlock testID="journal-months" mx="5">
       <NHeaderRow>
         <NTitle>{t("journal.months_title")}</NTitle>
         <NMuted>{year}</NMuted>
@@ -159,25 +166,21 @@ function RepsPerMonth({ stats }: { stats: JournalStats }) {
         {picked === null ? t("journal.month_tap") : value(picked)}
       </NText>
       <XStack mt={4} flexWrap="wrap" justify="center" columnGap={14} rowGap={4}>
-        <XStack items="center" gap={5}>
+        <Legend label={t("journal.month_current", { month: short.format(now) })}>
           <YStack width={12} height={12} rounded={3} overflow="hidden">
             <Hatch />
           </YStack>
-          <NMuted>{t("journal.month_current", { month: short.format(now) })}</NMuted>
-        </XStack>
+        </Legend>
         {mark > 0 ? (
-          <XStack items="center" gap={5}>
-            <Svg width={14} height={4}>
-              <Line x1={0} x2={14} y1={2} y2={2} stroke={rawColors.text} strokeWidth={3} />
-            </Svg>
-            <NMuted>
-              {t("journal.month_mark", {
-                month: short.format(month.previousFrom),
-                day: month.days,
-                value: count(mark),
-              })}
-            </NMuted>
-          </XStack>
+          <Legend
+            label={t("journal.month_mark", {
+              month: short.format(month.previousFrom),
+              day: dayOfMonth(language, Math.min(month.days, previousLength)),
+              value: count(mark),
+            })}
+          >
+            <Stroke color={rawColors.text} />
+          </Legend>
         ) : null}
       </XStack>
     </NBlock>
@@ -191,7 +194,7 @@ function SetsPerWeek({ stats }: { stats: JournalStats }) {
   if (top === 0) return null;
 
   return (
-    <NBlock testID="journal-weeks" mx="5" mt={6}>
+    <NBlock testID="journal-weeks" mx="5">
       <NHeaderRow>
         <NTitle>{t("journal.weeks_title")}</NTitle>
         <NMuted>{t("journal.weeks_meta", { count: SET_WEEKS })}</NMuted>
@@ -239,7 +242,6 @@ function SetsPerWeek({ stats }: { stats: JournalStats }) {
 
 function WorkShares({ stats }: { stats: JournalStats }) {
   const { t } = useTranslation();
-  const router = useRouter();
   const language = useSettingsStore((s) => s.language);
   const { balance } = stats;
   // Under a few sessions a share is one quest's shape.
@@ -248,7 +250,7 @@ function WorkShares({ stats }: { stats: JournalStats }) {
   const top = shown[0]?.percentage || 1;
 
   return (
-    <NBlock testID="journal-shares" mx="5" mt={6}>
+    <NBlock testID="journal-shares" mx="5">
       <NHeaderRow>
         <NTitle>{t("journal.share_title")}</NTitle>
         <NMuted>{t("journal.share_meta", { count: 30 })}</NMuted>
@@ -273,15 +275,6 @@ function WorkShares({ stats }: { stats: JournalStats }) {
           </XStack>
         ))}
       </YStack>
-      <YStack mt={11}>
-        <NButton
-          testID="journal-work-link"
-          minH={44}
-          onPress={() => router.push("/journal/balance" as never)}
-        >
-          {t("journal.balance_title")}
-        </NButton>
-      </YStack>
     </NBlock>
   );
 }
@@ -298,11 +291,11 @@ export function CuriousCharts({ stats }: { stats: JournalStats }) {
   if (nothing) return null;
 
   return (
-    <YStack>
+    <YStack gap={6}>
       <XStack
         testID="journal-curious"
         mx="5"
-        mt={11}
+        mt={5}
         px={4}
         minH={48}
         items="center"

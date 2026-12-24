@@ -2,13 +2,14 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import Svg, { Circle, Line, Path } from "react-native-svg";
 import { XStack, YStack } from "tamagui";
-import { formatHoursMinutes, monthTitle } from "@/components/journal/journalFormat";
+import { dayOfMonth, formatHoursMinutes, monthTitle } from "@/components/journal/journalFormat";
 import { NBlock, NHeaderRow, NMuted, NNum, NTitle } from "@/components/journal/nocturne";
 import { getDateTimeFormat } from "@/constants/dateFormatters";
 import { rawColors } from "@/constants/rawColors";
 import { cumulativeByDay } from "@/db/journal";
 import { formatCount } from "@/db/targets";
 import { useSettingsStore } from "@/stores/settings";
+import { Legend, Stroke } from "./Legend";
 import type { JournalStats } from "./useJournalStats";
 
 /** A curve of fewer days than this is two points and says nothing. */
@@ -53,25 +54,23 @@ function Curve({ current, previous }: { current: number[]; previous: number[] })
   );
 }
 
-/** A dash of the curve's own stroke, so the legend does not lean on the colour. */
-function Stroke({ label, color, dash }: { label: string; color: string; dash?: string }) {
-  return (
-    <XStack items="center" gap={5}>
-      <Svg width={20} height={4}>
-        <Line x1={0} x2={20} y1={2} y2={2} stroke={color} strokeWidth={3} strokeDasharray={dash} />
-      </Svg>
-      <NMuted>{label}</NMuted>
-    </XStack>
-  );
-}
-
+/** One figure and the month before's. Figure and word stay on one line, so the three line up. */
 function Column({ value, label, was }: { value: string; label: string; was: string }) {
   return (
-    <YStack flex={1} items="center">
-      <NNum fontSize={20} lineHeight="26px">
+    // Read as one by TalkBack: figure, word, then last month's.
+    <YStack flex={1} items="stretch" accessible>
+      <NNum
+        fontSize={20}
+        lineHeight="26px"
+        numberOfLines={1}
+        adjustsFontSizeToFit
+        style={{ textAlign: "center" }}
+      >
         {value}
       </NNum>
-      <NMuted style={{ textAlign: "center" }}>{label}</NMuted>
+      <NMuted numberOfLines={1} adjustsFontSizeToFit style={{ textAlign: "center" }}>
+        {label}
+      </NMuted>
       <NMuted style={{ textAlign: "center" }}>{was}</NMuted>
     </YStack>
   );
@@ -90,7 +89,7 @@ export function MonthCompare({ stats }: { stats: JournalStats }) {
   const was = (value: string) => `${mp} ${value}`;
 
   return (
-    <NBlock testID="journal-compare" mx="5" mt={6}>
+    <NBlock testID="journal-compare" mx="5">
       <NHeaderRow>
         <NTitle>
           {t("journal.compare_title", {
@@ -98,7 +97,7 @@ export function MonthCompare({ stats }: { stats: JournalStats }) {
             previous: getDateTimeFormat(language, { month: "long" }).format(previousFrom),
           })}
         </NTitle>
-        <NMuted>{t("journal.compare_meta", { day: days })}</NMuted>
+        <NMuted>{t("journal.compare_meta", { day: dayOfMonth(language, days) })}</NMuted>
       </NHeaderRow>
       {days >= CURVE_FROM_DAY ? (
         <YStack
@@ -126,12 +125,16 @@ export function MonthCompare({ stats }: { stats: JournalStats }) {
             <NMuted>{days}</NMuted>
           </XStack>
           <XStack justify="center" gap={14}>
-            <Stroke label={mc} color={rawColors.chartDone} />
-            <Stroke label={mp} color={rawColors.textSecondary} dash="5 4" />
+            <Legend label={mc}>
+              <Stroke color={rawColors.chartDone} />
+            </Legend>
+            <Legend label={mp}>
+              <Stroke color={rawColors.textSecondary} dash="5 4" />
+            </Legend>
           </XStack>
         </YStack>
       ) : null}
-      <XStack mt={8} gap={4}>
+      <XStack mt={8} gap={4} items="flex-start">
         <Column
           value={count(current.quests)}
           label={t("journal.compare_sessions", { count: current.quests })}

@@ -57,7 +57,6 @@ export type JournalStats = {
     current: PeriodFigures;
     previous: PeriodFigures;
     previousFrom: Date;
-    previousTo: Date;
     days: number;
   };
   /** Reps per session since January, or since last month's first day when that is earlier. */
@@ -160,7 +159,6 @@ async function loadJournalStats(): Promise<JournalStats> {
       current,
       previous,
       previousFrom: windows.previous.from,
-      previousTo: windows.previous.to,
       days: windows.days,
     },
     repsBySession: reps,

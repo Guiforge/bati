@@ -126,16 +126,29 @@ test("a day says what it held, and opens the quest before the outing", async () 
   expect(days.get("2026-10-03")).toMatchObject({
     sessionId: played,
     quest: { imagePath: quest.imagePath, title: { en: quest.enTitle } },
-    outing: true,
+    outings: 1,
+    handOutings: 0,
+    quests: 1,
     byHand: false,
   });
   expect(days.get("2026-10-04")).toEqual({
     sessionId: written,
     quest: null,
-    outing: false,
+    quests: 0,
+    outings: 0,
+    handOutings: 0,
     byHand: true,
   });
-  expect(days.get("2026-10-05")).toMatchObject({ outing: true, byHand: false });
+  expect(days.get("2026-10-05")).toMatchObject({ outings: 1, byHand: false });
+});
+
+test("a quest played twice carries its cover once", async () => {
+  // A hero's photo is a `data:` string of hundreds of kilobytes: not one copy per session.
+  const { id } = t.sqlite.prepare("SELECT id FROM quests LIMIT 1").get() as { id: number };
+  session(oct(6), { questId: id });
+  session(oct(7), { questId: id });
+  const days = await journal().getActivityDays(oct(1, 0), oct(28));
+  expect(days.get("2026-10-06")?.quest).toBe(days.get("2026-10-07")?.quest);
 });
 
 test("the Journal version moves with a quest's cover", async () => {

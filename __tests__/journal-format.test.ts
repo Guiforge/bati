@@ -1,4 +1,4 @@
-import { foldRounds, formatShare, shortDate } from "@/components/journal/journalFormat";
+import { dayOfMonth, foldRounds, formatShare, shortDate } from "@/components/journal/journalFormat";
 import type { CompletedExercise } from "@/db/completed";
 
 const set = (id: number, round: number, value: number, target: number | null) =>
@@ -34,4 +34,12 @@ describe("journalFormat", () => {
     expect(formatShare("en", 45)).toBe("45%");
     expect(formatShare("fr", 45)).toMatch(/^45\s%$/);
   });
+});
+
+test("the first of a month is said as French says it", () => {
+  expect([dayOfMonth("fr", 1), dayOfMonth("fr", 21), dayOfMonth("en", 1)]).toEqual([
+    "1er",
+    "21",
+    "1",
+  ]);
 });

@@ -121,6 +121,11 @@ export function monthTitle(language: string, date: Date): string {
   return name.charAt(0).toLocaleUpperCase(language) + name.slice(1);
 }
 
+/** A day of the month inside a sentence: French says "1er", the other five the bare number. */
+export function dayOfMonth(language: string, day: number): string {
+  return language === "fr" && day === 1 ? "1er" : String(day);
+}
+
 /** A share, 0 to 100, the way the language writes a percentage: "45%", "45 %". */
 export function formatShare(language: string, percentage: number): string {
   return new Intl.NumberFormat(language, { style: "percent", maximumFractionDigits: 0 }).format(

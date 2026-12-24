@@ -91,7 +91,7 @@ describe("a walk is not a workout, and is still a session", () => {
     const days = [
       ...(await getActivityDays(new Date(Date.now() - 3 * 86_400_000), new Date())).values(),
     ];
-    expect(days.map((d) => d.outing).sort()).toEqual([false, true]);
+    expect(days.map((d) => d.outings).sort()).toEqual([0, 1]);
     expect((await getRecentSessionHistory()).length).toBe(1);
     expect((await getSessionAggregates()).totalSessions).toBe(1);
   });

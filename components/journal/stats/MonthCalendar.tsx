@@ -12,6 +12,7 @@ import { getDateTimeFormat } from "@/constants/dateFormatters";
 import { dayKey } from "@/db/dates";
 import type { JournalDay } from "@/db/journal";
 import { type AppLanguage, useSettingsStore } from "@/stores/settings";
+import { Legend } from "./Legend";
 import type { JournalStats } from "./useJournalStats";
 
 const WEEKDAYS = [0, 1, 2, 3, 4, 5, 6];
@@ -67,7 +68,7 @@ function dayLabel(
     getDateTimeFormat(language, { day: "numeric", month: "long" }).format(date),
     today ? t("journal.cal_today") : null,
     held?.quest ? title || t("journal.cal_session") : null,
-    held?.outing ? t("journal.cal_outing") : null,
+    held?.outings ? t("journal.cal_outing") : null,
     held?.byHand ? t("past_session.hand_mark") : null,
   ]
     .filter(Boolean)
@@ -114,10 +115,10 @@ function DayNumber({
 
 /** What is not a quest's painting: an outing, a session typed by hand. */
 function DayBadges({ held }: { held: JournalDay | undefined }) {
-  if (!(held?.outing || held?.byHand)) return null;
+  if (!(held?.outings || held?.byHand)) return null;
   return (
     <XStack position="absolute" r={1} t={1} gap={1}>
-      {held.outing ? (
+      {held.outings ? (
         <Badge>
           <MapIcon size={11} color="text" />
         </Badge>
@@ -186,15 +187,6 @@ function Day({
   );
 }
 
-function Legend({ children, label }: { children: React.ReactNode; label: string }) {
-  return (
-    <XStack items="center" gap={4}>
-      {children}
-      <NMuted>{label}</NMuted>
-    </XStack>
-  );
-}
-
 /** The month in pictures: each day wears its last quest's painting, and opens that session. */
 export function MonthCalendar({ stats }: { stats: JournalStats }) {
   const { t } = useTranslation();
@@ -203,7 +195,15 @@ export function MonthCalendar({ stats }: { stats: JournalStats }) {
   const weeksBack = stats.comeback ? 4 : stats.progress.firsts.length > 0 ? 2 : null;
   const weeks = calendarWeeks(now, weeksBack);
   const shown = weeks.flat().flatMap((d) => (d ? (calendar.get(dayKey(d)) ?? []) : []));
-  const { quests, outings, handOutings } = month.current;
+  // Four weeks away or more: a grid of blanks says nothing the card above has not.
+  if (weeksBack === 4 && shown.length === 0) return null;
+  // The month's own figures, or for a beginner what the two weeks on screen hold.
+  const total = (key: "quests" | "outings" | "handOutings") =>
+    shown.reduce((sum, day) => sum + day[key], 0);
+  const { quests, outings, handOutings } =
+    weeksBack === null
+      ? month.current
+      : { quests: total("quests"), outings: total("outings"), handOutings: total("handOutings") };
   const counts = [
     t("journal.cal_sessions", { count: quests }),
     outings > 0 ? withHandMark(t, t("journal.fig_outings", { count: outings }), handOutings) : null,
@@ -214,14 +214,14 @@ export function MonthCalendar({ stats }: { stats: JournalStats }) {
   const todayKey = dayKey(now);
 
   return (
-    <NBlock testID="journal-calendar" mx="5" mt={6} px={6}>
-      <NHeaderRow px="5">
+    <NBlock testID="journal-calendar" mx="5" px={6}>
+      <NHeaderRow px={5}>
         <NTitle>
           {weeksBack === null
             ? monthTitle(language, now)
             : t(weeksBack === 2 ? "journal.cal_two_weeks" : "journal.cal_recent")}
         </NTitle>
-        {weeksBack === null ? <NMuted testID="journal-calendar-count">{counts}</NMuted> : null}
+        {weeksBack === 4 ? null : <NMuted testID="journal-calendar-count">{counts}</NMuted>}
       </NHeaderRow>
       <XStack gap={2} mt={8} accessibilityElementsHidden importantForAccessibility="no">
         {WEEKDAYS.map((i) => (
@@ -254,7 +254,7 @@ export function MonthCalendar({ stats }: { stats: JournalStats }) {
         <Legend label={t("journal.cal_today")}>
           <YStack width={12} height={12} rounded={6} bg="text" />
         </Legend>
-        {shown.some((d) => d.outing) ? (
+        {shown.some((d) => d.outings) ? (
           <Legend label={t("journal.cal_outing")}>
             <MapIcon size={12} color="text" />
           </Legend>

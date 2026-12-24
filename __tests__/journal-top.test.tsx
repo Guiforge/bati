@@ -86,7 +86,6 @@ const base = {
     current: { quests: 0, outings: 0, handOutings: 0, reps: 0, questSeconds: 0 },
     previous: { quests: 0, outings: 0, handOutings: 0, reps: 0, questSeconds: 0 },
     previousFrom: NOW,
-    previousTo: NOW,
     days: 31,
   },
 } as unknown as JournalStats;

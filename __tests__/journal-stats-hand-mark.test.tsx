@@ -83,6 +83,7 @@ const figures = (over: Partial<PeriodFigures>): PeriodFigures => ({
 const monthStats = (current: PeriodFigures) =>
   ({
     now: NOW,
+    firstSessionAt: NOW,
     comeback: null,
     progress: { gains: [], firsts: [] },
     calendar: new Map(),

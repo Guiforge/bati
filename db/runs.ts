@@ -54,21 +54,18 @@ export async function getMeasuredRuns(): Promise<MeasuredRun[]> {
   }));
 }
 
-const MONTHS_SHOWN = 6;
-
-/** The last months that hold a run, oldest first, with their total ground and moving time. */
-export function paceByMonth(runs: readonly MeasuredRun[]) {
+/** The months of `year` that hold a run, oldest first, with their total ground and moving time. */
+export function paceByMonth(runs: readonly MeasuredRun[], year: number) {
   const months = new Map<number, { month: Date; metres: number; seconds: number }>();
   for (const run of runs) {
+    if (run.performedAt.getFullYear() !== year) continue;
     const month = new Date(run.performedAt.getFullYear(), run.performedAt.getMonth(), 1);
     const sum = months.get(month.getTime()) ?? { month, metres: 0, seconds: 0 };
     sum.metres += run.metres;
     sum.seconds += run.movingSeconds;
     months.set(month.getTime(), sum);
   }
-  return [...months.values()]
-    .sort((a, b) => a.month.getTime() - b.month.getTime())
-    .slice(-MONTHS_SHOWN);
+  return [...months.values()].sort((a, b) => a.month.getTime() - b.month.getTime());
 }
 
 /**

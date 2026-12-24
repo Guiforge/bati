@@ -108,12 +108,21 @@ export function NBlock({ children, ...props }: YStackProps & { children: ReactNo
  * drops under the title when they do not: on one unwrapped row at a large font, or in French
  * ("sur les memes 3 jours"), the caption overran the card or clipped.
  */
-export function NHeaderRow({ children, px }: { children: ReactNode; px?: SpaceTokens }) {
+export function NHeaderRow({
+  children,
+  px,
+  center,
+}: {
+  children: ReactNode;
+  px?: SpaceTokens;
+  /** Arrows on the right have no baseline to share: on one, the line below climbed on the title. */
+  center?: boolean;
+}) {
   return (
     <XStack
       testID="journal-card-header"
       px={px}
-      items="baseline"
+      items={center ? "center" : "baseline"}
       justify="space-between"
       flexWrap="wrap"
       columnGap={8}

@@ -30,7 +30,10 @@ jest.mock("@/components/journal/stats/StatsView", () => ({ StatsView: () => null
 jest.mock("@/components/journal/stats/useJournalStats", () => ({
   useJournalStats: () => ({ stats: null, reload: jest.fn() }),
 }));
-jest.mock("@/db/completed", () => ({ listCompletedSessions: jest.fn().mockResolvedValue([]) }));
+jest.mock("@/db/completed", () => ({
+  listCompletedSessions: jest.fn().mockResolvedValue([]),
+  historyKinds: jest.fn().mockResolvedValue([]),
+}));
 jest.mock("@/db/exercises", () => ({ listExercises: jest.fn().mockResolvedValue([]) }));
 jest.mock("@/db/gps", () => ({ previewPathsFor: jest.fn().mockResolvedValue(new Map()) }));
 jest.mock("@/db/journal", () => ({ getJournalVersion: jest.fn().mockReturnValue("v0") }));

@@ -328,7 +328,14 @@ function Links({ stats }: { stats: JournalStats }) {
  * The stats page: the flame, what was gained, the month in pictures, what to beat, the month
  * against the last one, the level, then the charts for the curious. Detail is a tap away.
  */
-export function StatsView({ stats }: { stats: JournalStats }) {
+export function StatsView({
+  stats,
+  onSeeRuns,
+}: {
+  stats: JournalStats;
+  /** Opens the history on the runs alone. */
+  onSeeRuns: () => void;
+}) {
   const { isFirstDay, comeback, progress, month } = stats;
   // A first day, a beginner and a return have no month to set against another.
   const settled = !isFirstDay && comeback === null && progress.firsts.length === 0;
@@ -345,7 +352,7 @@ export function StatsView({ stats }: { stats: JournalStats }) {
         <MonthCompare stats={stats} />
       ) : null}
       <LevelRow stats={stats} />
-      <CuriousCharts stats={stats} />
+      <CuriousCharts stats={stats} onSeeRuns={onSeeRuns} />
       <Links stats={stats} />
     </YStack>
   );

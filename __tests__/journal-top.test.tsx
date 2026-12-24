@@ -96,7 +96,7 @@ const base = {
 async function mount(over: Partial<JournalStats> = {}) {
   await render(
     <TamaguiProvider config={config} defaultTheme="dark_journal">
-      <StatsView stats={{ ...base, ...over }} />
+      <StatsView stats={{ ...base, ...over }} onSeeRuns={jest.fn()} />
     </TamaguiProvider>,
   );
 }

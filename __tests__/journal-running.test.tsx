@@ -29,6 +29,7 @@ const mockFill = jest.fn();
 const mockPrepare = jest.fn();
 const mockRead = jest.fn();
 const mockSet = jest.fn();
+const mockSee = jest.fn();
 jest.mock("@/db/runs", () => ({
   ...jest.requireActual("@/db/runs"),
   fillRunBests: (...a: unknown[]) => mockFill(...a),
@@ -63,25 +64,25 @@ const wrap = (ui: React.ReactElement) =>
   );
 
 test("pace by month shows at once, best times only once they are read", async () => {
-  await wrap(<RunCard stats={stats()} />);
+  await wrap(<RunCard onSeeRuns={mockSee} stats={stats()} />);
   expect(screen.getByText("5:00 /km")).toBeTruthy();
   expect(screen.queryByTestId("journal-best-1")).toBeNull();
 });
 
 test("the best times read are shown, only the distances reached", async () => {
   mockFill.mockResolvedValue({ a: [292, null, null] });
-  await wrap(<RunCard stats={stats()} />);
+  await wrap(<RunCard onSeeRuns={mockSee} stats={stats()} />);
   await waitFor(() => expect(screen.getByText("4:52")).toBeTruthy());
   expect(screen.queryByTestId("journal-best-5")).toBeNull();
 });
 
 test("no door for a hero it is not proposed to", async () => {
-  await wrap(<RunCard stats={stats()} />);
+  await wrap(<RunCard onSeeRuns={mockSee} stats={stats()} />);
   expect(screen.queryByTestId("journal-cooper-door")).toBeNull();
 });
 
 test("the warning comes before anything is launched", async () => {
-  await wrap(<RunCard stats={stats({ canTest: true })} />);
+  await wrap(<RunCard onSeeRuns={mockSee} stats={stats({ canTest: true })} />);
   await fireEvent.press(screen.getByTestId("journal-cooper-door"));
   expect(screen.getByText(/see a doctor first/)).toBeTruthy();
   expect(screen.getByText(/until “Goal met”/)).toBeTruthy();
@@ -95,28 +96,41 @@ test("the warning comes before anything is launched", async () => {
 
 test("the door says it turns the GPS on, before the button, when it is off", async () => {
   mockGps.mockResolvedValue(false);
-  await wrap(<RunCard stats={stats({ canTest: true })} />);
+  await wrap(<RunCard onSeeRuns={mockSee} stats={stats({ canTest: true })} />);
   await fireEvent.press(screen.getByTestId("journal-cooper-door"));
   expect(screen.getByText(/turns on GPS/)).toBeTruthy();
 });
 
 test("with a test on record, only the door shows until it is tapped", async () => {
   await wrap(
-    <RunCard stats={stats({ canTest: true, cooperTests: [{ uuid: "a", metres: 2400 }] })} />,
+    <RunCard
+      onSeeRuns={mockSee}
+      stats={stats({ canTest: true, cooperTests: [{ uuid: "a", metres: 2400 }] })}
+    />,
   );
   expect(screen.getByTestId("journal-cooper-door")).toBeTruthy();
   expect(screen.queryByTestId("journal-cooper-warning")).toBeNull();
 });
 
-test("the bars say what they show", async () => {
-  await wrap(<RunCard stats={stats()} />);
-  expect(screen.getByText("pace by month")).toBeTruthy();
-  expect(screen.getByText(/longer bar is faster/i)).toBeTruthy();
+test("every run counts, year by year, and all of them are a tap away", async () => {
+  const old = { uuid: "b", performedAt: new Date(2024, 5, 1), metres: 5000, movingSeconds: 1800 };
+  await wrap(<RunCard onSeeRuns={mockSee} stats={stats({ runs: [...stats().runs, old] })} />);
+  expect(screen.getByTestId("journal-run-total")).toHaveTextContent("2 runs · 8.00 km · 45 min");
+  expect(screen.getByText("5:00 /km")).toBeTruthy();
+  // 2025 holds no run: the step goes straight to 2024.
+  await fireEvent.press(screen.getByTestId("journal-runs-back"));
+  expect(screen.getByText("2024")).toBeTruthy();
+  expect(screen.getByText("6:00 /km")).toBeTruthy();
+  expect(screen.queryByTestId("journal-runs-back")).toBeNull();
+
+  await fireEvent.press(screen.getByTestId("journal-runs-all"));
+  expect(mockSee).toHaveBeenCalled();
 });
 
 test("a confirmed test shows an estimated VO2max; a deleted session's test is ignored", async () => {
   await wrap(
     <RunCard
+      onSeeRuns={mockSee}
       stats={stats({
         cooperTests: [
           { uuid: "a", metres: 2400 },

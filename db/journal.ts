@@ -466,7 +466,7 @@ async function questCovers(ids: readonly number[]) {
 export type SessionReps = { at: Date; reps: number };
 
 /** `periodReps`, one row per session: what the curve, the month bars and their mark add up. */
-export async function repsBySession(from: Date, to: Date): Promise<SessionReps[]> {
+export async function repsBySession(from: Date | null, to: Date): Promise<SessionReps[]> {
   const rows = await db
     .select({
       at: completedQuest.performedAt,

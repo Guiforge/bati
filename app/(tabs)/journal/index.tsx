@@ -8,7 +8,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { getTokenValue, XStack, YStack } from "tamagui";
 import { Skeleton } from "@/components/common/Skeleton";
 import { Plus, Scroll } from "@/components/icons";
-import { NMuted, NSeg, NText, NTitle } from "@/components/journal/nocturne";
+import { NButton, NMuted, NSeg, NText, NTitle } from "@/components/journal/nocturne";
 import { PastSessionSheet } from "@/components/journal/PastSessionSheet";
 import { dayFromLink } from "@/components/journal/pastSessionForm";
 import { type JournalEntry, SessionCard } from "@/components/journal/SessionCard";
@@ -17,8 +17,12 @@ import { useJournalStats } from "@/components/journal/stats/useJournalStats";
 import { getQuestThumb } from "@/constants/assetMap";
 import { MAP_ATTRIBUTION } from "@/constants/mapStyle";
 import { rawColors } from "@/constants/rawColors";
-import type { StoredRecord } from "@/db/completed";
-import { listCompletedSessions } from "@/db/completed";
+import {
+  type HistoryKind,
+  historyKinds,
+  listCompletedSessions,
+  type StoredRecord,
+} from "@/db/completed";
 import { dayKey } from "@/db/dates";
 import { listExercises } from "@/db/exercises";
 import { previewPathsFor } from "@/db/gps";
@@ -33,6 +37,8 @@ import { useSessionStore } from "@/stores/session";
 import { useSettingsStore } from "@/stores/settings";
 
 type TabType = "history" | "stats";
+
+const KINDS: readonly HistoryKind[] = ["all", "session", "run", "walk", "ride"];
 
 // Hoisted so the list doesn't get a fresh function identity on every parent render.
 const journalKey = (entry: JournalEntry) => String(entry.id);
@@ -75,6 +81,41 @@ function recordLabel(
   return t(`journal.record_${first.t}`, { defaultValue: "" }) || null;
 }
 
+/** Everything, the sessions, the runs: offered once the history holds two kinds. */
+function KindFilter({
+  held,
+  kind,
+  onPick,
+}: {
+  held: readonly HistoryKind[];
+  kind: HistoryKind;
+  onPick: (kind: HistoryKind) => void;
+}) {
+  const { t } = useTranslation();
+  if (held.length < 2) return null;
+  const label = (k: HistoryKind) =>
+    k === "all"
+      ? t("adventures.filter_all")
+      : k === "session"
+        ? t("home.sessions")
+        : t(`home.kind_${k}`);
+  return (
+    <XStack flexWrap="wrap" gap={6} pb={8}>
+      {KINDS.filter((k) => k === "all" || held.includes(k)).map((k) => (
+        <NButton
+          key={k}
+          testID={`journal-kind-${k}`}
+          minH={44}
+          variant={k === kind ? "primary" : "secondary"}
+          onPress={() => onPick(k)}
+        >
+          {label(k)}
+        </NButton>
+      ))}
+    </XStack>
+  );
+}
+
 /**
  * The first row of History: writes a session down. A quiet row, 44 dp, in the voice of the empty
  * state, so the Journal's header and its Stats keep the shape they had.
@@ -113,6 +154,10 @@ export default function JournalScreen() {
   const [history, setHistory] = useState<JournalEntry[]>([]);
   const [historyLoaded, setHistoryLoaded] = useState(false);
   const [hasMore, setHasMore] = useState(false);
+  const [kind, setKind] = useState<HistoryKind>("all");
+  const [held, setHeld] = useState<readonly HistoryKind[]>([]);
+  /** The kind on screen now: a page read for another one is dropped when it lands. */
+  const wantedKind = useRef<HistoryKind>("all");
   const loadingMore = useRef(false);
   /** The Journal version and language the list was last read under. */
   const shownVersion = useRef<string | null>(null);
@@ -121,6 +166,15 @@ export default function JournalScreen() {
   const { add, day: dayParam } = useLocalSearchParams<{ add?: string; day?: string }>();
   const { stats, reload: reloadStats } = useJournalStats();
 
+  const pickKind = useCallback((next: HistoryKind) => {
+    if (wantedKind.current === next) return;
+    wantedKind.current = next;
+    setKind(next);
+    // Another list: what was scrolled through belongs to the last one.
+    setHistory([]);
+    setHistoryLoaded(false);
+  }, []);
+
   /** One page of history, ready to draw. */
   const readPage = useCallback(
     async (offset: number, limit = HISTORY_PAGE): Promise<JournalEntry[]> => {
@@ -128,7 +182,7 @@ export default function JournalScreen() {
       // in the app. It is here to name the movement a record belongs to, which is the difference
       // between a badge that says "PR" and one that says "Wall Push-Up".
       const [sessions, quests, exercises] = await Promise.all([
-        listCompletedSessions(limit, offset),
+        listCompletedSessions(limit, offset, kind),
         listQuestTemplates(),
         listExercises(),
       ]);
@@ -171,7 +225,7 @@ export default function JournalScreen() {
         };
       });
     },
-    [language, t],
+    [kind, language, t],
   );
 
   /**
@@ -183,10 +237,14 @@ export default function JournalScreen() {
       // No `try ... finally`, which the React Compiler cannot lower: it skipped the whole Journal
       // over it. The catch never rethrows, so the flag comes down on both paths.
       const read = async () => {
-        const version = `${await getJournalVersion()}|${language}`;
+        const version = `${await getJournalVersion()}|${language}|${kind}`;
         if (!force && version === shownVersion.current) return;
         const limit = Math.max(history.length, HISTORY_PAGE);
-        const page = await readPage(0, limit);
+        const [page, kinds] = await Promise.all([readPage(0, limit), historyKinds()]);
+        if (wantedKind.current !== kind) return;
+        setHeld(kinds);
+        // The last run was removed: its filter goes with it.
+        if (page.length === 0 && kind !== "all") return pickKind("all");
         shownVersion.current = version;
         setHistory(page);
         setHasMore(page.length === limit);
@@ -194,7 +252,7 @@ export default function JournalScreen() {
       await read().catch((error: unknown) => reportError("journal.loadHistory", error));
       setHistoryLoaded(true);
     },
-    [history.length, language, readPage],
+    [history.length, kind, language, pickKind, readPage],
   );
 
   /**
@@ -206,12 +264,13 @@ export default function JournalScreen() {
     loadingMore.current = true;
     await readPage(history.length)
       .then((page) => {
+        if (wantedKind.current !== kind) return;
         setHistory((previous) => [...previous, ...page]);
         setHasMore(page.length === HISTORY_PAGE);
       })
       .catch((error: unknown) => reportError("journal.loadMoreHistory", error));
     loadingMore.current = false;
-  }, [hasMore, history.length, readPage]);
+  }, [hasMore, history.length, kind, readPage]);
 
   // Only once History is shown: the tab opens on Stats, and reading a page of sessions it does not
   // draw doubled the JS work of the Journal's first paint (perf audit, 2026-09-15).
@@ -310,7 +369,12 @@ export default function JournalScreen() {
             recycleItems
             estimatedItemSize={100}
             refreshControl={refreshControl}
-            ListHeaderComponent={<AddPastRow onPress={() => setSheet({ open: true })} />}
+            ListHeaderComponent={
+              <>
+                <AddPastRow onPress={() => setSheet({ open: true })} />
+                <KindFilter held={held} kind={kind} onPick={pickKind} />
+              </>
+            }
             onEndReached={() => {
               loadMore().catch((e) => reportError("journal.loadMoreHistory", e));
             }}
@@ -367,7 +431,17 @@ export default function JournalScreen() {
           showsVerticalScrollIndicator={false}
           refreshControl={refreshControl}
         >
-          {stats ? <StatsView stats={stats} /> : <StatsSkeleton />}
+          {stats ? (
+            <StatsView
+              stats={stats}
+              onSeeRuns={() => {
+                pickKind("run");
+                setActiveTab("history");
+              }}
+            />
+          ) : (
+            <StatsSkeleton />
+          )}
         </ScrollView>
       )}
       <PastSessionSheet

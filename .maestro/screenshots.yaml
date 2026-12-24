@@ -207,7 +207,7 @@ tags:
 # of seeded history that is not instant, and the shot caught an empty screen. Land on the tab
 # explicitly, then let it settle before photographing it.
 - tapOn:
-    id: "journal-tab-stats"
+    id: "journal-tab-summary"
     optional: true
 - waitForAnimationToEnd:
     timeout: 10000

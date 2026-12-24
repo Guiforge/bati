@@ -14,53 +14,90 @@ import {
   NTitle,
 } from "@/components/journal/nocturne";
 import { getDateTimeFormat } from "@/constants/dateFormatters";
-import { formatClock, formatDistance, formatPace } from "@/constants/distanceFormat";
+import { formatClock, formatDistance, formatRate } from "@/constants/distanceFormat";
 import { rawColors } from "@/constants/rawColors";
 import { preferences } from "@/db/preferences";
-import { bestOfAll, fillRunBests, paceByMonth, prepareCooperRun, type RunBests } from "@/db/runs";
+import {
+  bestOfAll,
+  byMonth,
+  fillRunBests,
+  measuredOf,
+  prepareCooperRun,
+  type RunBests,
+  totalOf,
+} from "@/db/runs";
+import type { Locomotion } from "@/db/schema";
+import { useRateKind } from "@/hooks/useRateKind";
 import { BEST_METRES, vo2max } from "@/src/gps/trace";
 import { reportError } from "@/src/reportError";
 import { useSettingsStore } from "@/stores/settings";
 import { YearStep } from "./Step";
-import type { JournalStats } from "./useJournalStats";
+import { type JournalStats, type Kind, kindOf } from "./useJournalStats";
 
 /** How many past tests are listed under the latest. */
 const TESTS_SHOWN = 5;
 /** Two runs are a line between two points: no curve. */
 const PACES_FROM = 3;
 
-/** Each month of a year: the ground covered as a bar, and the pace it was run at. */
-function RunMonths({ runs, year }: { runs: JournalStats["runs"]; year: number }) {
+type Rows = JournalStats["practice"];
+
+/** The figures of a practice, in words. Nothing measured, no pace. */
+function useWords(kind: Kind) {
   const { t } = useTranslation();
   const language = useSettingsStore((s) => s.language);
   const unit = useSettingsStore((s) => s.distanceUnit);
-  const months = paceByMonth(runs, year);
-  const top = Math.max(...months.map((m) => m.metres));
+  const rate = useRateKind(kind === "session" ? null : kind);
+  return {
+    count: (count: number) =>
+      t(kind === "session" ? "journal.cal_sessions" : "journal.fig_outings", { count }),
+    ground: (metres: number) => formatDistance(metres, unit, language),
+    time: (seconds: number) => formatHoursMinutes(t, seconds),
+    rate: (metres: number, seconds: number) =>
+      metres > 0 ? formatRate(metres, seconds * 1000, unit, language, rate) : null,
+    speed: rate === "speed",
+  };
+}
+
+/** Each month of a year: the ground covered as a bar, or the time when nothing has a distance. */
+function Months({ rows, year, kind }: { rows: Rows; year: number; kind: Kind }) {
+  const { t } = useTranslation();
+  const language = useSettingsStore((s) => s.language);
+  const words = useWords(kind);
+  const months = byMonth(rows, year);
+  const far = months.some((m) => m.metres > 0);
+  const size = (m: (typeof months)[number]) => (far ? m.metres : m.seconds);
+  const top = Math.max(1, ...months.map(size));
   const name = getDateTimeFormat(language, { month: "short" });
   return (
     <YStack mt={14} gap={6}>
-      {months.map(({ month, metres, seconds }) => (
-        <XStack key={month.getTime()} testID="journal-run-month" items="center" gap={8} accessible>
+      {months.map((m) => (
+        <XStack
+          key={m.month.getTime()}
+          testID="journal-practice-month"
+          items="center"
+          gap={8}
+          accessible
+        >
           <NMuted width={48} color="text">
-            {name.format(month)}
+            {name.format(m.month)}
           </NMuted>
           <YStack flex={1}>
             <YStack
-              width={`${(metres / top) * 100}%`}
+              width={`${(size(m) / top) * 100}%`}
               height={10}
               rounded={3}
               style={{ backgroundColor: rawColors.chartDone }}
             />
           </YStack>
           <NText fontSize={12} style={{ textAlign: "right", minWidth: 52 }}>
-            {formatDistance(metres, unit, language)}
+            {m.metres > 0 ? words.ground(m.metres) : words.time(m.seconds)}
           </NText>
           <NMuted fontSize={12} style={{ textAlign: "right", minWidth: 62 }}>
-            {formatPace(metres, seconds * 1000, unit, language)}
+            {words.rate(m.moved.metres, m.moved.seconds) ?? words.count(m.count)}
           </NMuted>
         </XStack>
       ))}
-      <NMuted>{t("journal.run_pace_note")}</NMuted>
+      {kind === "run" ? <NMuted>{t("journal.run_pace_note")}</NMuted> : null}
     </YStack>
   );
 }
@@ -68,11 +105,12 @@ function RunMonths({ runs, year }: { runs: JournalStats["runs"]; year: number })
 const PACE_HEIGHT = 90;
 const PAD = 6;
 
-/** Every run of the year by its date, the quickest pace at the top. */
-function PaceCurve({ runs }: { runs: JournalStats["runs"] }) {
+/** Every measured outing of the year by its date, the quickest at the top. */
+function PaceCurve({ runs, kind }: { runs: JournalStats["runs"]; kind: Locomotion }) {
   const { t } = useTranslation();
   const language = useSettingsStore((s) => s.language);
-  const unit = useSettingsStore((s) => s.distanceUnit);
+  const words = useWords(kind);
+  const title = t(words.speed ? "journal.each_speed" : "journal.each_pace");
   const [width, setWidth] = useState(0);
   // Oldest first, as a curve reads.
   const points = runs
@@ -84,7 +122,7 @@ function PaceCurve({ runs }: { runs: JournalStats["runs"] }) {
   const paces = points.map((p) => p.pace);
   const quick = Math.min(...paces);
   const slow = Math.max(...paces);
-  const say = (pace: number) => formatPace(1000, pace * 1_000_000, unit, language);
+  const say = (pace: number) => words.rate(1000, pace * 1000) ?? "";
   const x = (at: number) =>
     PAD + ((at - first.at) / Math.max(1, last.at - first.at)) * (width - 2 * PAD);
   const y = (pace: number) =>
@@ -92,15 +130,15 @@ function PaceCurve({ runs }: { runs: JournalStats["runs"] }) {
   const month = getDateTimeFormat(language, { month: "short" });
   return (
     <YStack
-      testID="journal-run-paces"
+      testID="journal-paces"
       mt={14}
       gap={4}
       accessible
       accessibilityRole="image"
-      accessibilityLabel={`${t("journal.run_paces")}. ${say(first.pace)} → ${say(last.pace)}`}
+      accessibilityLabel={`${title}. ${say(first.pace)} → ${say(last.pace)}`}
     >
-      <NText fontWeight="500">{t("journal.run_paces")}</NText>
-      <NMuted>{t("journal.run_quickest", { pace: say(quick) })}</NMuted>
+      <NText fontWeight="500">{title}</NText>
+      <NMuted>{t("journal.quickest", { value: say(quick) })}</NMuted>
       <YStack height={PACE_HEIGHT} onLayout={(e) => setWidth(e.nativeEvent.layout.width)}>
         {width > 0 ? (
           <Svg width={width} height={PACE_HEIGHT}>
@@ -190,10 +228,13 @@ function BestTimes({
         <YStack testID="journal-vo2-floor" mt={11} accessible>
           <XStack items="baseline" flexWrap="wrap" columnGap={6}>
             <NNum fontSize={32} lineHeight="38px">
-              {`≥ ${vo2max(twelve)}`}
+              {vo2max(twelve)}
             </NNum>
-            <NMuted>{t("journal.vo2")}</NMuted>
+            <NMuted>{t("journal.vo2_least")}</NMuted>
           </XStack>
+          <NText fontSize={13} lineHeight="19px">
+            {t("journal.vo2_what")}
+          </NText>
           <NMuted>{t("journal.vo2_floor", { year })}</NMuted>
         </YStack>
       ) : null}
@@ -245,6 +286,9 @@ function CooperBlock({ stats }: { stats: JournalStats }) {
             </NNum>
             <NMuted>{t("journal.vo2")}</NMuted>
           </XStack>
+          <NText fontSize={13} lineHeight="19px">
+            {t("journal.vo2_what")}
+          </NText>
           {tests.slice(0, TESTS_SHOWN).map((test) => (
             <XStack key={test.uuid} justify="space-between" flexWrap="wrap" columnGap={8}>
               <NMuted>{shortDate(language, test.at, stats.now)}</NMuted>
@@ -256,9 +300,12 @@ function CooperBlock({ stats }: { stats: JournalStats }) {
         </>
       ) : null}
       {stats.canTest && !asking ? (
-        <NButton testID="journal-cooper-door" minH={44} onPress={ask}>
-          {t("journal.cooper_door")}
-        </NButton>
+        <>
+          <NMuted>{t("journal.cooper_why")}</NMuted>
+          <NButton testID="journal-cooper-door" minH={44} onPress={ask}>
+            {t("journal.cooper_door")}
+          </NButton>
+        </>
       ) : null}
       {stats.canTest && asking ? (
         <YStack testID="journal-cooper-warning" gap={8}>
@@ -279,61 +326,73 @@ function CooperBlock({ stats }: { stats: JournalStats }) {
   );
 }
 
-/** Running: the year's figures and curves, the best times, the VO2max, the 12 minute test. */
-export function RunCard({ stats, onSeeRuns }: { stats: JournalStats; onSeeRuns: () => void }) {
+/** One practice: the year's figures and curves. Running adds its best times and its VO2max. */
+export function PracticeCard({
+  stats,
+  kind,
+  onSeeAll,
+}: {
+  stats: JournalStats;
+  kind: Kind;
+  onSeeAll: () => void;
+}) {
   const { t } = useTranslation();
-  const language = useSettingsStore((s) => s.language);
-  const unit = useSettingsStore((s) => s.distanceUnit);
-  const { runs } = stats;
+  const words = useWords(kind);
   const [picked, setPicked] = useState<number | null>(null);
-  const [newest] = runs;
+  const rows = stats.practice.filter((row) => kindOf(row.outing) === kind);
+  const [newest] = rows;
   if (!newest) return null;
-  // The last year with a run, which may not be this one.
+  // The last year that holds something, which may not be this one.
   const year = picked ?? newest.performedAt.getFullYear();
-  const ofYear = runs.filter((run) => run.performedAt.getFullYear() === year);
-  const total = (of: JournalStats["runs"]) => {
-    const metres = of.reduce((sum, run) => sum + run.metres, 0);
-    const seconds = of.reduce((sum, run) => sum + run.movingSeconds, 0);
-    return {
-      count: t("journal.run_count", { count: of.length }),
-      ground: formatDistance(metres, unit, language),
-      time: formatHoursMinutes(t, seconds),
-      pace: formatPace(metres, seconds * 1000, unit, language),
-    };
-  };
-  const now = total(ofYear);
-  const ever = total(runs);
+  const ofYear = rows.filter((row) => row.performedAt.getFullYear() === year);
+  const now = totalOf(ofYear);
+  const ever = totalOf(rows);
+  const line = (parts: (string | null)[]) => parts.filter(Boolean).join(" · ");
   return (
-    <NBlock testID="journal-runs" mx="5">
+    <NBlock testID="journal-practice" mx="5">
       <NHeaderRow center>
-        <NTitle>{t("journal.run_title")}</NTitle>
+        <NTitle>{t(kind === "session" ? "home.sessions" : `home.kind_${kind}`)}</NTitle>
         <YearStep
-          testID="journal-runs"
-          dates={runs.map((run) => run.performedAt)}
+          testID="journal-practice"
+          dates={rows.map((row) => row.performedAt)}
           year={year}
           onPick={setPicked}
         />
       </NHeaderRow>
-      <YStack testID="journal-run-year" accessible>
+      <YStack testID="journal-practice-year" accessible>
         <NNum fontSize={32} lineHeight="38px">
-          {now.ground}
+          {now.metres > 0 ? words.ground(now.metres) : words.time(now.seconds)}
         </NNum>
-        <NText>{[now.count, now.time, now.pace].join(" · ")}</NText>
+        <NText>
+          {line([
+            words.count(now.count),
+            now.metres > 0 ? words.time(now.seconds) : null,
+            words.rate(now.moved.metres, now.moved.seconds),
+          ])}
+        </NText>
       </YStack>
-      {ofYear.length < runs.length ? (
-        <NMuted testID="journal-run-total">
-          {t("journal.run_ever", { value: [ever.count, ever.ground, ever.time].join(" · ") })}
+      {ofYear.length < rows.length ? (
+        <NMuted testID="journal-practice-ever">
+          {t("journal.since_start", {
+            value: line([
+              words.count(ever.count),
+              ever.metres > 0 ? words.ground(ever.metres) : null,
+              words.time(ever.seconds),
+            ]),
+          })}
         </NMuted>
       ) : null}
-      <PaceCurve runs={ofYear} />
-      <RunMonths runs={runs} year={year} />
-      <BestTimes runs={runs} year={year} tested={testsOf(stats).length > 0} />
+      {kind === "session" ? null : <PaceCurve runs={measuredOf(ofYear, kind)} kind={kind} />}
+      <Months rows={ofYear} year={year} kind={kind} />
+      {kind === "run" ? (
+        <BestTimes runs={stats.runs} year={year} tested={testsOf(stats).length > 0} />
+      ) : null}
       <YStack mt={11}>
-        <NButton testID="journal-runs-all" minH={44} onPress={onSeeRuns}>
-          {t("journal.run_see_all")}
+        <NButton testID="journal-practice-all" minH={44} onPress={onSeeAll}>
+          {t("journal.see_history")}
         </NButton>
       </YStack>
-      <CooperBlock stats={stats} />
+      {kind === "run" ? <CooperBlock stats={stats} /> : null}
     </NBlock>
   );
 }

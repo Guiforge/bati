@@ -5,7 +5,7 @@ route: /journal
 status: active
 updated: 2026-12-24
 related: [session-details.md, session.md, ../gameplay/statistics-progress.md, ../design/audits/2026-09-10-stats.md]
-sources: ["app/(tabs)/journal/index.tsx", "app/(tabs)/journal/_layout.tsx", components/journal/stats/StatsView.tsx, components/journal/stats/MonthCalendar.tsx, components/journal/stats/MonthCompare.tsx, components/journal/stats/CuriousCharts.tsx, components/journal/stats/RunCard.tsx, components/journal/CooperLine.tsx, components/journal/nocturne.tsx, db/journal.ts, db/runs.ts, src/gps/trace.ts]
+sources: ["app/(tabs)/journal/index.tsx", "app/(tabs)/journal/_layout.tsx", components/journal/stats/SummaryView.tsx, components/journal/stats/MonthCalendar.tsx, components/journal/stats/MonthCompare.tsx, components/journal/stats/Charts.tsx, components/journal/stats/PracticeCard.tsx, components/journal/CooperLine.tsx, components/journal/nocturne.tsx, db/journal.ts, db/runs.ts, src/gps/trace.ts]
 ---
 
 # Journal (`/journal`)
@@ -35,7 +35,10 @@ remaps the app's keys (`$surface`, `$primary`, `$borderStrong`) so a shared comp
 (the achievements list, the balance card, a history row) takes the same ground and accent. The
 Journal's own pieces are in `components/journal/nocturne.tsx`, one per Nocturne class.
 
-## The stats page
+Three tabs: **Summary** (opens first), **Stats** (the charts, for every kind of hero) and **History**.
+The charts used to be folded at the foot of the first one, then called Stats: nobody found them.
+
+## The summary
 
 | Block | Says | Source |
 | --- | --- | --- |
@@ -47,8 +50,6 @@ Journal's own pieces are in `components/journal/nocturne.tsx`, one per Nocturne 
 | Level and shelf | Level, XP in it, the gauge, achievements earned and the next one. Opens the shelf. | `getUserLevelInfo`, `nextOnShelf` |
 | The month in pictures | A calendar, Monday first: each day wears the painting of its last quest (the thumbnail, never the full image; a training icon when the quest has none), a map for an outing, a pencil for a session typed by hand, a light disc for today. A tap opens the day's last quest, else its last session. The header counts sessions and outings. Two arrows walk back month by month to the first session's (`journal-calendar-back`, `-next`). After a break: the last four weeks, no grid when they are empty; for a beginner: two, counted; the first step back shows this month whole. Hidden on a first day. | `getActivityDays`, `MonthCalendar` |
 | This month and the last | Sessions, reps and time against the same days of the month before, and both months' reps added up day by day (from the 4th). Plain line this month, dashed the one before, no word on a drop. Hidden for a beginner, after a break, and when last month's days hold nothing. | `getPeriodFigures`, `monthWindows`, `repsBySession`, `MonthCompare` |
-| For the curious | Folded. Reps per month, one year at a time (`YearStep`; running month hatched, a mark where last month stood on the same day, no bar before the first session); hard sets per week over twelve windows of seven calendar days, for push, pull, legs and core; each muscle's share, the card of the Muscles worked page. Every bar carries its label: colour never says it alone (`chart…` in `constants/rawColors.ts`). There from the first day: with nothing to chart it says what fills it. A hero who runs and never logged a rep has neither this block nor the Muscles worked tile (`hasTrained`). | `repsByMonth`, `hardSetsByWeek`, `getMuscleBalance`, `CuriousCharts` |
-| Running | Right under the flame for a hero with at least as many runs as sessions with reps, after the month comparison for the others. Only with a measured run (no walk, ride, mixed session or typed distance). See [Running](#running). | `getMeasuredRuns`, `RunCard` |
 | Links | The balance page, Lifetime, next moves (`/paths`), the oath, bosses once one fell, the year in a picture when it is open. | `chronicleToOpen` |
 
 The record's last date is not stored: it is the latest row that reached the standing best. Its age
@@ -69,21 +70,35 @@ the unlocks, or the day.
 Pull-to-refresh always reads. Returning from a session used to re-run the whole read, 42 queries
 on the JS thread during the back animation.
 
-## Running
+## Stats
 
-- **The year**: ground, runs, moving time, pace; a line for all years when there are several. "See all
-  my runs" opens History on the runs.
-- **Pace of each run**: a curve over the year from three runs on, the quickest at the top.
-- **By month**, one year at a time (only years with a run): the ground as a bar, and the pace,
-  `SUM(movingSeconds) / SUM(leaguesM)`, no GPS point read. Run-walks cannot be told apart in the database and are counted, which the card says.
+One practice at a time: sessions, running, walking, cycling. Buttons switch between those the history
+holds, and the page opens on the one done most over the last 30 rows (`Charts`, `mainKind`). Everything
+comes from one read, `getPractice`: what was typed by hand counts in the totals, never in a pace.
+
+**Every practice** (`PracticeCard`):
+
+- The year: ground and time (time alone for sessions and outings without GPS), how many, and the pace
+  or speed the hero chose (`useRateKind`). A line for all years when there are several.
+- The pace or speed of each measured outing, a curve from three on, the quickest at the top.
+- Month by month: ground, or time when nothing in the year has a distance.
+- "See in History" opens History on that practice.
+
+**Sessions** add reps per month one year at a time (`YearStep`; running month hatched, a mark where last
+month stood on the same day, no bar before the first session), hard sets per week over twelve windows of
+seven days for push, pull, legs and core, and each muscle's share (the card of the Muscles worked page).
+Every bar carries its label: colour never says it alone (`chart…` in `constants/rawColors.ts`).
+
+**Running** adds:
+
 - **Best times** over 1, 5 and 10 km (`bestEfforts`): the quickest window inside one unbroken run of
   the trace, **elapsed** time, so a stop counts and it starts anywhere. The recap's kilometre is
   aligned and timed in moving time, so the two can differ. Kept by uuid in the `runBests`
   preference (local, a cache): only runs not in it are read, one at a time, after the block is on
   screen, until the page loses focus. Nothing is shown until all are read.
 - **VO2max floor**: the most ground in 12 elapsed minutes among the year's runs (`RunBests.twelve`),
-  through the same formula as the test, printed "≥" and "at least" since an ordinary run is not flat
-  out. Gone once a test is confirmed.
+  through the same formula as the test, said "at least" since an ordinary run is not flat
+  out, under one line saying what the figure means. Gone once a test is confirmed.
 - **The 12 minute test** (Cooper): proposed to a hero who is not starting out, has three runs
   (`getOutingHabit("run").usual`) and ran 12 minutes this month (`canTakeCooperTest`). The door shows
   its warning and the how-to first (run until the goal, then count it from the run's page), sets the

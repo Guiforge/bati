@@ -2,7 +2,7 @@ import { fireEvent, render, screen, within } from "@testing-library/react-native
 import { StyleSheet } from "react-native";
 import { TamaguiProvider } from "tamagui";
 
-import { StatsView } from "@/components/journal/stats/StatsView";
+import { SummaryView } from "@/components/journal/stats/SummaryView";
 import type { JournalStats } from "@/components/journal/stats/useJournalStats";
 import "@/i18n";
 import config from "@/tamagui.config";
@@ -80,6 +80,7 @@ const base = {
   level: { level: 2, currentLevelXp: 0, xpToNextLevel: 100, xpProgress: 0, title: {} },
   shelf: { unlocked: 1, total: 4, next: null },
   bosses: 0,
+  practice: [],
   runs: [],
   cooperTests: [],
   canTest: false,
@@ -96,7 +97,7 @@ const base = {
 async function mount(over: Partial<JournalStats> = {}) {
   await render(
     <TamaguiProvider config={config} defaultTheme="dark_journal">
-      <StatsView stats={{ ...base, ...over }} onSeeRuns={jest.fn()} />
+      <SummaryView stats={{ ...base, ...over }} />
     </TamaguiProvider>,
   );
 }

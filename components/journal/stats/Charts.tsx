@@ -2,8 +2,8 @@ import { useId, useState } from "react";
 import { useTranslation } from "react-i18next";
 import Svg, { Defs, Pattern, Rect } from "react-native-svg";
 import { XStack, YStack } from "tamagui";
-import { ChevronDown, ChevronUp } from "@/components/icons";
 import { dayOfMonth } from "@/components/journal/journalFormat";
+import { KindFilter } from "@/components/journal/KindFilter";
 import { MuscleBalanceCard } from "@/components/journal/MuscleBalanceCard";
 import { NBlock, NHeaderRow, NMuted, NText, NTitle } from "@/components/journal/nocturne";
 import { getDateTimeFormat } from "@/constants/dateFormatters";
@@ -13,8 +13,9 @@ import { SET_WEEKS, type SetFamily } from "@/db/lightWeek";
 import { formatCount } from "@/db/targets";
 import { useSettingsStore } from "@/stores/settings";
 import { Legend, Stroke } from "./Legend";
+import { PracticeCard } from "./PracticeCard";
 import { YearStep } from "./Step";
-import { hasTrained, type JournalStats } from "./useJournalStats";
+import { hasTrained, type JournalStats, type Kind, kindOf } from "./useJournalStats";
 
 const FAMILY_COLOR: Record<SetFamily, string> = {
   push: rawColors.chartPush,
@@ -24,6 +25,8 @@ const FAMILY_COLOR: Record<SetFamily, string> = {
 };
 const MONTHS = Array.from({ length: 12 }, (_, i) => i);
 const BARS_HEIGHT = 100;
+const KINDS: readonly Kind[] = ["session", "run", "walk", "ride"];
+const RECENT = 30;
 
 /** The month still running: hatched, so it is not told apart by its colour. */
 function Hatch() {
@@ -242,40 +245,46 @@ function SetsPerWeek({ stats }: { stats: JournalStats }) {
   );
 }
 
-/** The charts, folded away until asked for. Always there: a hero looks for them from day one. */
-export function CuriousCharts({ stats }: { stats: JournalStats }) {
-  const { t } = useTranslation();
-  const [open, setOpen] = useState(false);
-  const Chevron = open ? ChevronUp : ChevronDown;
-  const trained = hasTrained(stats);
-  // A runner's charts are the running block's, and nothing is left to fold here.
-  if (!trained && stats.runs.length > 0) return null;
+/** What the hero does most, over their last sessions: the charts open on it. */
+function mainKind(practice: JournalStats["practice"]): Kind {
+  const recent = practice.slice(0, RECENT).map((row) => kindOf(row.outing));
+  const times = (kind: Kind) => recent.filter((k) => k === kind).length;
+  return KINDS.reduce((most, kind) => (times(kind) > times(most) ? kind : most));
+}
 
+/** The Stats tab: one practice at a time, the hero's own first. */
+export function Charts({
+  stats,
+  onSeeAll,
+}: {
+  stats: JournalStats;
+  /** Opens the history on one practice. */
+  onSeeAll: (kind: Kind) => void;
+}) {
+  const { t } = useTranslation();
+  const { practice } = stats;
+  const [picked, setPicked] = useState<Kind | null>(null);
+  const kinds = KINDS.filter((k) => practice.some((row) => kindOf(row.outing) === k));
+  // A picked practice whose last row was removed is no longer there to show.
+  const kind = picked && kinds.includes(picked) ? picked : mainKind(practice);
+
+  if (kinds.length === 0) {
+    return (
+      <NBlock testID="journal-charts-empty" mx="5">
+        <NText>{t("journal.charts_empty")}</NText>
+      </NBlock>
+    );
+  }
   return (
-    <YStack gap={6}>
-      <XStack
-        testID="journal-curious"
-        mx="5"
-        mt={5}
-        px={4}
-        minH={48}
-        items="center"
-        justify="space-between"
-        gap={8}
-        accessibilityRole="button"
-        accessibilityState={{ expanded: open }}
-        onPress={() => setOpen(!open)}
-        opacity="press:0.85"
-      >
-        <NTitle shrink={1}>{t("journal.curious")}</NTitle>
-        <Chevron size={20} color="textSecondary" />
-      </XStack>
-      {open && !trained ? (
-        <NBlock testID="journal-curious-empty" mx="5">
-          <NText>{t("journal.curious_empty")}</NText>
-        </NBlock>
+    <YStack testID="journal-charts" pb={17} gap={6}>
+      {kinds.length > 1 ? (
+        <YStack mx="5">
+          <KindFilter kinds={kinds} kind={kind} onPick={setPicked} testID="journal-charts" />
+        </YStack>
       ) : null}
-      {open && trained ? (
+      {/* Keyed: another practice opens on its own last year. */}
+      <PracticeCard key={kind} stats={stats} kind={kind} onSeeAll={() => onSeeAll(kind)} />
+      {kind === "session" && hasTrained(stats) ? (
         <>
           <RepsPerMonth stats={stats} />
           <SetsPerWeek stats={stats} />

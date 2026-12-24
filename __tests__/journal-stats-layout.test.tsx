@@ -3,7 +3,7 @@ import { StyleSheet, Text } from "react-native";
 import { TamaguiProvider } from "tamagui";
 
 import { NHeaderRow } from "@/components/journal/nocturne";
-import { WallRow } from "@/components/journal/stats/StatsView";
+import { WallRow } from "@/components/journal/stats/SummaryView";
 import type { WallEntry } from "@/db/journal";
 import "@/i18n";
 import config from "@/tamagui.config";

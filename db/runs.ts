@@ -1,4 +1,4 @@
-import { and, desc, eq, gt, isNotNull } from "drizzle-orm";
+import { and, desc, eq, isNotNull } from "drizzle-orm";
 import {
   type Bests,
   bestEfforts,
@@ -14,11 +14,12 @@ import { getOutingHabit } from "./outingHabit";
 import { listOutings } from "./outings";
 import { getPreference, isStartingOut, preferences, setPreference } from "./preferences";
 import { getQuestConfig, loadConfiguredQuest, saveQuestConfig } from "./questConfig";
+import type { Locomotion } from "./schema";
 import { Difficulty } from "./targets";
 
 const { completedQuest, completedExercises } = schema;
 
-/** A run Bati measured: no walk, no ride, no mixed session, nothing typed. */
+/** An outing Bati measured: no mixed session, nothing typed. */
 export type MeasuredRun = {
   uuid: string;
   performedAt: Date;
@@ -26,46 +27,71 @@ export type MeasuredRun = {
   movingSeconds: number;
 };
 
-/** Newest first. */
-export async function getMeasuredRuns(): Promise<MeasuredRun[]> {
+/** One row of the history, whatever was done: a session (`outing` null) or an outing. */
+export type Practice = {
+  performedAt: Date;
+  outing: Locomotion | null;
+  metres: number;
+  /** Moving time, or how long it lasted when there is none (no GPS, a session). */
+  seconds: number;
+  /** Set when Bati measured the ground: only these have a pace. */
+  measured: MeasuredRun | null;
+};
+
+/** Everything done, newest first, what was written down by hand included. */
+export async function getPractice(): Promise<Practice[]> {
   const rows = await db
     .select({
       uuid: completedQuest.uuid,
       performedAt: completedQuest.performedAt,
+      outing: completedQuest.outing,
       metres: completedQuest.leaguesM,
       movingSeconds: completedQuest.movingSeconds,
+      durationSeconds: completedQuest.durationSeconds,
+      byHand: completedQuest.byHand,
     })
     .from(completedQuest)
-    .where(
-      and(
-        eq(completedQuest.outing, "run"),
-        isMeasured(),
-        isNotNull(completedQuest.uuid),
-        gt(completedQuest.leaguesM, 0),
-        gt(completedQuest.movingSeconds, 0),
-      ),
-    )
     .orderBy(desc(completedQuest.performedAt));
-  return rows.map((r) => ({
-    uuid: r.uuid ?? "",
-    performedAt: r.performedAt,
-    metres: r.metres ?? 0,
-    movingSeconds: r.movingSeconds ?? 0,
-  }));
+  return rows.map(
+    ({ uuid, performedAt, outing, metres, movingSeconds, durationSeconds, byHand }) => ({
+      performedAt,
+      outing,
+      metres: outing === null ? 0 : (metres ?? 0),
+      seconds: (outing === null ? null : movingSeconds) ?? durationSeconds ?? 0,
+      measured:
+        uuid && outing && byHand === null && metres && movingSeconds
+          ? { uuid, performedAt, metres, movingSeconds }
+          : null,
+    }),
+  );
 }
 
-/** The months of `year` that hold a run, oldest first, with their total ground and moving time. */
-export function paceByMonth(runs: readonly MeasuredRun[], year: number) {
-  const months = new Map<number, { month: Date; metres: number; seconds: number }>();
-  for (const run of runs) {
-    if (run.performedAt.getFullYear() !== year) continue;
-    const month = new Date(run.performedAt.getFullYear(), run.performedAt.getMonth(), 1);
-    const sum = months.get(month.getTime()) ?? { month, metres: 0, seconds: 0 };
-    sum.metres += run.metres;
-    sum.seconds += run.movingSeconds;
-    months.set(month.getTime(), sum);
-  }
-  return [...months.values()].sort((a, b) => a.month.getTime() - b.month.getTime());
+/** The outings of one kind that Bati measured. */
+export const measuredOf = (rows: readonly Practice[], outing: Locomotion): MeasuredRun[] =>
+  rows.flatMap((row) => (row.outing === outing && row.measured ? [row.measured] : []));
+
+/** What was done in `rows`, added up. The pace reads `moved`, the measured part, and nothing else. */
+export function totalOf(rows: readonly Practice[]) {
+  const sum = (of: (row: Practice) => number) => rows.reduce((total, row) => total + of(row), 0);
+  return {
+    count: rows.length,
+    metres: sum((r) => r.metres),
+    seconds: sum((r) => r.seconds),
+    moved: {
+      metres: sum((r) => r.measured?.metres ?? 0),
+      seconds: sum((r) => r.measured?.movingSeconds ?? 0),
+    },
+  };
+}
+
+/** The months of `year` that hold something, oldest first. */
+export function byMonth(rows: readonly Practice[], year: number) {
+  return Array.from({ length: 12 }, (_, m) => ({
+    month: new Date(year, m, 1),
+    ...totalOf(
+      rows.filter(({ performedAt: at }) => at.getFullYear() === year && at.getMonth() === m),
+    ),
+  })).filter((month) => month.count > 0);
 }
 
 /** What one trace holds: its best times, and the most ground in 12 elapsed minutes, in metres. */

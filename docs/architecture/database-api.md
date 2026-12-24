@@ -310,7 +310,7 @@ interface Exercise {
 | `getExerciseHistory(ids)` | One `ExerciseGhost` per (movement, unit): `last`, `best`, `at`, `bestAt`, `seasonBest` and `recent` (the newest three sessions as `SessionMark`, hero-quest sessions left out) |
 | `getExerciseSessionBests(id, type)` | Every session of one movement in one unit, oldest first, with its best set |
 | `getMovementSheet(id, now)` (`db/movementSheet.ts`) | The movement page: one `MovementUnit` per unit, every point, record, start, recent, last three sessions. `chartWindow` cuts a range after reading the record staircase |
-| `getMeasuredRuns`, `fillRunBests`, `getCooperTests` / `setCooperTest`, `canTakeCooperTest`, `readCooperCandidate`, `prepareCooperRun` (`db/runs.ts`) | The Journal's running block and the 12 minute test, see [journal.md](../screens/journal.md#running) |
+| `getMeasuredRuns`, `fillRunBests`, `getCooperTests` / `setCooperTest`, `canTakeCooperTest`, `readCooperCandidate`, `prepareCooperRun` (`db/runs.ts`) | The Journal's running block and the 12 minute test, see [journal.md](../screens/journal.md#stats) |
 | `getLastHits(records)` | The last set that reached each record: the date the wall, the records page and the sheet write |
 | `progressiveTarget(input)` | `db/progress.ts`. The one birthplace of the target the app asks for (see `gameplay/progression.md`, "What a slot asks tonight") |
 | `checkCapOffers(questId, slots, level)` | `db/capOffer.ts`. Slots that held the cap for 3 sessions, with the rung above |

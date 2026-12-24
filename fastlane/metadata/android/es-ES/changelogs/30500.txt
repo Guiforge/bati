@@ -1,0 +1,7 @@
+- El Diario es nuevo: resumen, estadísticas e historial, cada uno en su pestaña.
+- Tus estadísticas por año de sesiones, carrera, caminata y bici.
+- Carrera: tus mejores tiempos y una prueba de 12 minutos que estima tu VO2máx.
+- El calendario retrocede mes a mes, en imágenes.
+- Cada movimiento tiene su ficha: récord, inicio y progreso.
+- Sesiones y programas se distinguen de un vistazo. Un programa se puede detener.
+- Tu año en imágenes se abre con más fluidez.

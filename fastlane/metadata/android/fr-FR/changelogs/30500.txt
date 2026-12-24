@@ -1,0 +1,7 @@
+- Le Journal est refait : un résumé, tes stats et ton historique, chacun dans son onglet.
+- Tes stats par année pour les séances, la course, la marche et le vélo.
+- Course : tes meilleurs temps, et un test de 12 minutes qui estime ta VO2max.
+- Le calendrier remonte les mois, en images.
+- Chaque mouvement a sa fiche : record, départ et progression.
+- Séances et programmes se distinguent d'un coup d'œil. Un programme peut s'arrêter.
+- Ton année en images s'ouvre plus en douceur.

@@ -1,0 +1,7 @@
+- Das Tagebuch ist neu: Übersicht, Statistik und Verlauf, jeweils in einem eigenen Tab.
+- Deine Statistik pro Jahr für Einheiten, Laufen, Gehen und Radfahren.
+- Laufen: deine Bestzeiten und ein 12-Minuten-Test, der deine VO2max schätzt.
+- Der Kalender geht Monat für Monat zurück, in Bildern.
+- Jede Übung hat ihre Seite: Rekord, Anfang und Fortschritt.
+- Einheiten und Programme sind leicht zu unterscheiden. Ein Programm lässt sich verlassen.
+- Dein Jahr in Bildern öffnet flüssiger.

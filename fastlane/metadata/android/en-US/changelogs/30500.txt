@@ -1,0 +1,7 @@
+- The Journal is new: a summary, your stats and your history, each in its own tab.
+- Your stats by year for sessions, runs, walks and rides.
+- Running: your best times, and a 12-minute test that estimates your VO2max.
+- The calendar goes back month by month, in pictures.
+- Each movement has its page: record, starting point and progress.
+- Sessions and programmes are easy to tell apart. A programme can be stopped.
+- Your year in pictures opens more smoothly.

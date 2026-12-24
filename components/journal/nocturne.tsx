@@ -5,7 +5,16 @@ import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { ScrollView, StyleSheet, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { type GetProps, Spinner, styled, Text, XStack, YStack, type YStackProps } from "tamagui";
+import {
+  type GetProps,
+  type SpaceTokens,
+  Spinner,
+  styled,
+  Text,
+  XStack,
+  YStack,
+  type YStackProps,
+} from "tamagui";
 import { ChevronLeft } from "@/components/icons";
 import { rawColors } from "@/constants/rawColors";
 
@@ -95,6 +104,27 @@ export function NBlock({ children, ...props }: YStackProps & { children: ReactNo
 }
 
 /**
+ * A card's title and the caption on its right. They share a row while both fit and the caption
+ * drops under the title when they do not: on one unwrapped row at a large font, or in French
+ * ("sur les memes 3 jours"), the caption overran the card or clipped.
+ */
+export function NHeaderRow({ children, px }: { children: ReactNode; px?: SpaceTokens }) {
+  return (
+    <XStack
+      testID="journal-card-header"
+      px={px}
+      items="baseline"
+      justify="space-between"
+      flexWrap="wrap"
+      columnGap={8}
+      rowGap={2}
+    >
+      {children}
+    </XStack>
+  );
+}
+
+/**
  * `.hr`: a rule that fades out at both ends, the system's signature. A gradient rather than a
  * border, and transparent *text* at the ends rather than `transparent`, which Android paints as
  * transparent black and greys the fade.
@@ -138,7 +168,7 @@ export function NPanel({ children, center }: { children: ReactNode; center?: boo
 
 type SegOption<T extends string> = { value: T; label: string; testID?: string };
 
-/** `.seg`: two or three options in one outlined pill, the chosen one ringed in the accent. */
+/** `.seg`: two or three options in one pill, the chosen one on a lighter surface. */
 export function NSeg<T extends string>({
   options,
   value,
@@ -149,14 +179,8 @@ export function NSeg<T extends string>({
   onChange: (value: T) => void;
 }) {
   return (
-    <XStack
-      borderWidth={1}
-      borderColor="glassBorder"
-      rounded={8}
-      overflow="hidden"
-      accessibilityRole="tablist"
-    >
-      {options.map((option, index) => {
+    <XStack p={3} gap={3} bg="surface" rounded="3" accessibilityRole="tablist">
+      {options.map((option) => {
         const selected = option.value === value;
         return (
           <YStack
@@ -165,15 +189,14 @@ export function NSeg<T extends string>({
             onPress={() => onChange(option.value)}
             accessibilityRole="tab"
             accessibilityState={{ selected }}
-            minH={34}
+            minH={44}
             px={14}
             justify="center"
-            borderLeftWidth={index === 0 ? 0 : 1}
-            borderColor="glassBorder"
-            {...(selected ? { borderWidth: 1, borderColor: "resourceGold", rounded: 7 } : null)}
-            bg="press:ink900"
+            rounded="2"
+            bg={`${selected ? "ink800" : "transparent"}`}
+            opacity="press:0.8"
           >
-            <NText fontSize={13} lineHeight="18px" color={selected ? "resourceGold" : "text"}>
+            <NText fontSize={13} lineHeight="18px" color={selected ? "text" : "textSecondary"}>
               {option.label}
             </NText>
           </YStack>

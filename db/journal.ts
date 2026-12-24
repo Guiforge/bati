@@ -137,10 +137,13 @@ export type WallEntry = {
   /** Null on a movement never logged, which is what a first day's wall is made of. */
   best: number | null;
   last: number | null;
-  /** When the standing best was first reached. Null when never logged. */
+  /** When the standing best was first reached, which is what ages it. Null when never logged. */
   recordAt: Date | null;
-  /** The session that first reached it, so the wall can open the day the record fell. */
-  recordSessionId: number | null;
+  /** The last time it was reached, and that session: the date the wall writes and opens. */
+  lastHitAt: Date | null;
+  lastHitSessionId: number | null;
+  /** The last session that trained the movement. */
+  lastAt: Date | null;
   /**
    * The best of the last `SEASON_DAYS` (`db/progress.ts`), null when the movement was not trained in them. An old
    * record is beaten from here: a peak from two years ago is not a target for tonight.
@@ -152,9 +155,9 @@ export type WallEntry = {
  * The movements trained most recently, each with its record, the day it was set, and what the hero
  * did on it last time.
  *
- * The record's date is not stored anywhere, and it does not need to be: it is the first row that
- * reached the standing best. `checkForNewRecords` decides a record with a strict `>`, so a later
- * equal value never took it, and the earliest equal row is exactly the day it fell.
+ * The record's last date is not stored anywhere, and it does not need to be: it is the latest row
+ * that reached the standing best. Its age is another question (`bestAt`, the first such row):
+ * `checkForNewRecords` decides a record with a strict `>`, so a later equal value never took it.
  *
  * `seasonBest` is there for the hero whose records have aged: a veteran audit (2026-09-15) found a
  * wall of peaks from two years ago, none of them reachable tonight, and a hero who closed the tab.
@@ -164,16 +167,16 @@ export async function getRecordWall(limit = 4): Promise<WallEntry[]> {
   if (records.length === 0) return [];
   const key = (exerciseId: number, type: string) => `${exerciseId}:${type}`;
 
-  // The record's session comes from one grouped read. Its date and the season's best come from
-  // the ghost (`getMovementRecords`), so the wall, the set and Home cut the season in one place.
-  const firsts = await db
+  // The last hit and its session come from one grouped read. The age and the season's best come
+  // from the ghost (`getMovementRecords`), so the wall, the set and Home cut the season in one place.
+  const hits = await db
     .select({
       exerciseId: completedExercises.exerciseId,
       type: completedExercises.resultType,
-      // A bare column beside a lone MIN() is read from the row that holds the minimum: SQLite
+      // A bare column beside a lone MAX() is read from the row that holds the maximum: SQLite
       // documents this, and it is what names the session without a second, per-movement read.
       sessionId: completedExercises.sessionId,
-      at: sql`MIN(${completedExercises.performedAt})`,
+      at: sql`MAX(${completedExercises.performedAt})`.mapWith(completedExercises.performedAt),
     })
     .from(completedExercises)
     .where(
@@ -188,7 +191,7 @@ export async function getRecordWall(limit = 4): Promise<WallEntry[]> {
       ),
     )
     .groupBy(completedExercises.exerciseId, completedExercises.resultType);
-  const first = new Map(firsts.map((row) => [key(row.exerciseId, row.type), row]));
+  const latest = new Map(hits.map((hit) => [key(hit.exerciseId, hit.type ?? "reps"), hit]));
 
   return records.map((record) => ({
     exerciseId: record.exerciseId,
@@ -199,7 +202,9 @@ export async function getRecordWall(limit = 4): Promise<WallEntry[]> {
     best: record.best,
     last: record.last,
     recordAt: record.bestAt,
-    recordSessionId: first.get(key(record.exerciseId, record.type))?.sessionId ?? null,
+    lastHitAt: latest.get(key(record.exerciseId, record.type))?.at ?? null,
+    lastHitSessionId: latest.get(key(record.exerciseId, record.type))?.sessionId ?? null,
+    lastAt: record.at,
     seasonBest: record.seasonBest,
   }));
 }
@@ -244,7 +249,9 @@ export async function getStarterWall(limit = 4): Promise<WallEntry[]> {
       best: null,
       last: null,
       recordAt: null,
-      recordSessionId: null,
+      lastHitAt: null,
+      lastHitSessionId: null,
+      lastAt: null,
       seasonBest: null,
     }));
 }
@@ -402,11 +409,29 @@ const recordRowsIn = (from: Date | null, to: Date) =>
     .orderBy(desc(completedQuest.performedAt), desc(completedQuest.id));
 
 /**
- * The latest movement record up to `to`, with its name: the only all-time figure the stats page
- * reads, which used to cost a whole `getPeriodFigures(null)` over every row ever logged.
+ * The latest session or outing up to `to`: its date, its quest's painting, and how many of each
+ * there have been. What a comeback opens on.
  */
-export async function getLatestRecord(to: Date): Promise<RecordMention | null> {
-  return (await readRecordRows(await recordRowsIn(null, to))).latestRecord;
+export async function getSinceLast(to: Date) {
+  const [[last], [counts]] = await Promise.all([
+    db
+      .select({ at: completedQuest.performedAt, imagePath: quests.imagePath })
+      .from(completedQuest)
+      .leftJoin(quests, eq(quests.id, completedQuest.questId))
+      .where(periodWindow(null, to))
+      .orderBy(desc(completedQuest.performedAt))
+      .limit(1),
+    db
+      .select({
+        // The same two counts as `getPeriodFigures`: a session written down is no quest.
+        sessions: sql<number>`COALESCE(SUM(${completedQuest.outing} IS NULL AND ${completedQuest.byHand} IS NULL), 0)`,
+        outings: sql<number>`COALESCE(SUM(${completedQuest.outing} IS NOT NULL), 0)`,
+      })
+      .from(completedQuest)
+      .where(periodWindow(null, to)),
+  ]);
+  if (!last) return null;
+  return { ...last, sessions: Number(counts?.sessions), outings: Number(counts?.outings) };
 }
 
 /**

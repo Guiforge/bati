@@ -158,7 +158,6 @@ describe("i18n locale parity", () => {
       "adventures.import_boss_lines",
       "adventures.step_label",
       "exercises.seconds_per_rep",
-      "journal.chip_bosses",
       "oath.fulfilled_bonus_taken",
       "oath.fulfilled_xp_bonus",
       "oath.weekly_chip",

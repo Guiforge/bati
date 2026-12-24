@@ -1,12 +1,13 @@
-import { and, asc, eq, isNotNull, max, ne } from "drizzle-orm";
+import { and, asc, count, eq, isNotNull, isNull, max, ne, or, type SQL } from "drizzle-orm";
 import { db, schema } from "./client";
 import { isWorkout } from "./completed";
 import type { MovementRef } from "./exercises";
 import { type BossKill, periodWindow } from "./journal";
-import { TARGET_STEP } from "./progress";
+import { SEASON_DAYS, TARGET_STEP } from "./progress";
 import { NON_REP_STYLE } from "./workUnits";
 
 const { completedQuest, completedExercises, exercises } = schema;
+const DAY_MS = 24 * 60 * 60 * 1000;
 
 /** What the chronicle's panels tell, one fact each (`components/chronicle/`). */
 
@@ -65,27 +66,10 @@ const MIN_SESSIONS = 6;
 /** The start is the best of the first few: a target lowered to 1 on day one is not where the hero was. */
 const FIRST_SESSIONS = 3;
 
-type Practice = Omit<ChronicleExercise, "from" | "to"> & { bests: number[] };
+type Practice = Omit<ChronicleExercise, "from" | "to"> & { sessions: { at: Date; best: number }[] };
 
-const progressOf = ({ bests, ...practice }: Practice) => {
-  const from = Math.max(...bests.slice(0, FIRST_SESSIONS));
-  // Reached twice: a stopwatch left running once is not a result.
-  const to = [...bests].sort((a, b) => b - a)[1] ?? 0;
-  return {
-    ...practice,
-    from,
-    to,
-    steps: (to - from) / TARGET_STEP[practice.unit],
-    sessions: bests.length,
-  };
-};
-
-/**
- * The movement that gained the most over the window, in steps of the progression (a rep, or five
- * seconds) and not in percent, where one rep to three would beat everything. Within a step of the
- * best gain, the steepest climb wins, then the most practised. Null when nothing gained a step.
- */
-export async function exerciseOfTheYear(from: Date, to: Date): Promise<ChronicleExercise | null> {
+/** Each movement's best of each session in the window, oldest first, a unit apart from the other. */
+async function readPractices(window: SQL | undefined): Promise<Practice[]> {
   const rows = await db
     .select({
       id: exercises.id,
@@ -99,13 +83,14 @@ export async function exerciseOfTheYear(from: Date, to: Date): Promise<Chronicle
       type: completedExercises.resultType,
       best: max(completedExercises.resultValue),
       sides: max(completedExercises.sides),
+      at: completedQuest.performedAt,
     })
     .from(completedExercises)
     .innerJoin(completedQuest, eq(completedQuest.id, completedExercises.sessionId))
     .innerJoin(exercises, eq(exercises.id, completedExercises.exerciseId))
     .where(
       and(
-        periodWindow(from, to),
+        window,
         isWorkout(),
         ne(exercises.style, NON_REP_STYLE),
         isNotNull(completedExercises.resultValue),
@@ -115,25 +100,100 @@ export async function exerciseOfTheYear(from: Date, to: Date): Promise<Chronicle
     .orderBy(asc(completedQuest.performedAt), asc(completedQuest.id));
 
   const practices = new Map<string, Practice>();
-  for (const { type, best, sides, ...exercise } of rows) {
+  for (const { type, best, sides, at, ...exercise } of rows) {
     // Null is a row from before the column: reps, as `toRepEquivalent` reads it.
     const unit = type ?? "reps";
     const key = `${exercise.id}:${unit}`;
-    const practice = practices.get(key) ?? { exercise, unit, perSide: false, bests: [] };
-    practice.bests.push(best ?? 0);
+    const practice = practices.get(key) ?? { exercise, unit, perSide: false, sessions: [] };
+    practice.sessions.push({ at, best: best ?? 0 });
     practice.perSide ||= sides === 2;
     practices.set(key, practice);
   }
+  return [...practices.values()];
+}
 
-  const gained = [...practices.values()]
-    .filter((p) => p.bests.length >= MIN_SESSIONS)
-    .map(progressOf)
-    .filter((p) => p.steps >= 1);
-  const most = Math.max(...gained.map((p) => p.steps));
+/** The best of the first few sessions: where the hero was. */
+const startOf = ({ sessions }: Practice) =>
+  Math.max(...sessions.slice(0, FIRST_SESSIONS).map((s) => s.best));
+/** Reached twice: a stopwatch left running once is not a result. */
+const secondBest = (sessions: Practice["sessions"]) =>
+  sessions.map((s) => s.best).sort((a, b) => b - a)[1] ?? 0;
+const stepsOf = ({ unit, from, to }: ChronicleExercise) => (to - from) / TARGET_STEP[unit];
+
+/**
+ * The movement that gained the most over the window, in steps of the progression (a rep, or five
+ * seconds) and not in percent, where one rep to three would beat everything. Within a step of the
+ * best gain, the steepest climb wins, then the most practised. Null when nothing gained a step.
+ */
+export async function exerciseOfTheYear(from: Date, to: Date): Promise<ChronicleExercise | null> {
+  const gained = (await readPractices(periodWindow(from, to)))
+    .filter((p) => p.sessions.length >= MIN_SESSIONS)
+    .map(({ sessions, ...practice }) => ({
+      ...practice,
+      from: startOf({ ...practice, sessions }),
+      to: secondBest(sessions),
+      count: sessions.length,
+    }))
+    .filter((p) => stepsOf(p) >= 1);
+  const most = Math.max(...gained.map(stepsOf));
   const [winner] = gained
-    .filter((p) => p.steps >= most - 1)
-    .sort((a, b) => b.to / b.from - a.to / a.from || b.sessions - a.sessions);
+    .filter((p) => stepsOf(p) >= most - 1)
+    .sort((a, b) => b.to / b.from - a.to / a.from || b.count - a.count);
   if (!winner) return null;
-  const { steps: _, sessions: __, ...rest } = winner;
+  const { count: _, ...rest } = winner;
   return rest;
+}
+
+/** A gain worth a tile: a tenth at least, and two reps or five seconds. */
+const MIN_GAIN = { reps: 2, time: 5 } as const;
+const TILES = 3;
+/** Past this many sessions and outings, a hero is not starting, whatever they trained. */
+const BEGINNER_SESSIONS = 2 * MIN_SESSIONS;
+
+/**
+ * The Journal's "you progressed", over the whole journal: from the first sessions to the second
+ * best of the `SEASON_DAYS` ending at the last strength session, not at today nor at a walk, so a
+ * break takes nothing away. Stricter than the chronicle's rule: no yoga and no mobility either.
+ *
+ * `firsts` is what a beginner gets instead, while no movement has `MIN_SESSIONS`: the first result
+ * of the first movements trained (`from` and `to` are both it).
+ */
+export async function gainsSinceStart(
+  now: Date,
+): Promise<{ gains: ChronicleExercise[]; firsts: ChronicleExercise[] }> {
+  const [practices, [all]] = await Promise.all([
+    readPractices(
+      and(
+        periodWindow(null, now),
+        ne(exercises.style, "yoga"),
+        or(isNull(exercises.pattern), ne(exercises.pattern, "mobility")),
+      ),
+    ),
+    db.select({ sessions: count() }).from(completedQuest).where(periodWindow(null, now)),
+  ]);
+
+  if (
+    (all?.sessions ?? 0) < BEGINNER_SESSIONS &&
+    practices.every((p) => p.sessions.length < MIN_SESSIONS)
+  ) {
+    const firsts = practices.slice(0, TILES).map(({ sessions, ...practice }) => {
+      const first = sessions[0]?.best ?? 0;
+      return { ...practice, from: first, to: first };
+    });
+    return { gains: [], firsts };
+  }
+
+  const lastTrained = Math.max(...practices.map((p) => p.sessions.at(-1)?.at.getTime() ?? 0));
+  const seasonStart = lastTrained - SEASON_DAYS * DAY_MS;
+  const gains = practices
+    .filter((p) => p.sessions.length >= MIN_SESSIONS)
+    .map((p) => {
+      const { sessions, ...practice } = p;
+      const season = sessions.filter((s) => s.at.getTime() >= seasonStart);
+      return { ...practice, from: startOf(p), to: secondBest(season) };
+    })
+    .filter((g) => g.to - g.from >= MIN_GAIN[g.unit] && (g.to - g.from) * 10 >= g.from)
+    .sort((a, b) => stepsOf(b) - stepsOf(a) || b.to / b.from - a.to / a.from)
+    .slice(0, TILES);
+  return { gains, firsts: [] };
 }

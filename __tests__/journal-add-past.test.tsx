@@ -43,11 +43,6 @@ let mockStatus = "idle";
 jest.mock("@/stores/session", () => ({
   useSessionStore: { getState: () => ({ status: mockStatus }) },
 }));
-jest.mock("@/components/chorus/screenCues", () => ({
-  useScreenGuide: jest.fn(),
-  useAmbientVisit: jest.fn(),
-}));
-jest.mock("@/components/chorus/VillagerLine", () => ({ VillagerLine: () => null }));
 jest.mock("@/components/journal/stats/StatsView", () => ({ StatsView: () => null }));
 jest.mock("@/components/journal/stats/useJournalStats", () => ({
   useJournalStats: () => ({ stats: null, reload: jest.fn().mockResolvedValue(undefined) }),

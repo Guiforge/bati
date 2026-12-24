@@ -4,7 +4,7 @@ import { SafeAreaProvider } from "react-native-safe-area-context";
 import { TamaguiProvider } from "tamagui";
 import { StatusBand } from "@/components/common/StatusBand";
 import { SessionCard } from "@/components/journal/SessionCard";
-import { LevelBlock } from "@/components/journal/stats/StatsView";
+import { LevelRow } from "@/components/journal/stats/StatsView";
 import { fade, rawColors } from "@/constants/rawColors";
 import "@/i18n";
 import config from "@/tamagui.config";
@@ -32,7 +32,7 @@ const wrap = (ui: React.ReactElement, top = 0) => (
   </SafeAreaProvider>
 );
 
-test("the Journal level card is the gold gauge with a gold XP figure", async () => {
+test("the Journal level row is the gold gauge with a quiet XP figure", async () => {
   const stats = {
     level: {
       level: 3,
@@ -42,10 +42,9 @@ test("the Journal level card is the gold gauge with a gold XP figure", async () 
       title: { en: "Squire", fr: "", de: "", es: "" },
     },
     shelf: { unlocked: 1, total: 4, next: null },
-    xpPerSession: null,
   };
   await act(async () => {
-    await render(wrap(<LevelBlock stats={stats as never} />));
+    await render(wrap(<LevelRow stats={stats as never} />));
   });
   const fill = screen.getByTestId("journal-level-gauge-fill");
   expect(StyleSheet.flatten(fill.props.style).width).toBe("33%");
@@ -54,7 +53,7 @@ test("the Journal level card is the gold gauge with a gold XP figure", async () 
   expect(StyleSheet.flatten(fill.parent?.props.style).borderTopColor).toBe(rawColors.borderStrong);
   const figure = screen.getByTestId("journal-level-xp");
   expect(figure).toHaveTextContent("50 / 150 XP");
-  expect(StyleSheet.flatten(figure.props.style).color).toBe(rawColors.resourceGold);
+  expect(StyleSheet.flatten(figure.props.style).color).not.toBe(rawColors.resourceGold);
 });
 
 test("a history row sets its +N XP segment in gold", async () => {

@@ -83,13 +83,6 @@ export function foldRounds(exercises: readonly CompletedExercise[]): MovementRow
   return [...rows.values()];
 }
 
-/** The day a flame goes out: the day after its last lit one. */
-export function dayAfter(date: Date): Date {
-  const d = new Date(date);
-  d.setDate(d.getDate() + 1);
-  return d;
-}
-
 /** Whole days from today to a later day, by the calendar. */
 export function daysUntil(date: Date, now: Date): number {
   return Math.round((midnight(date) - midnight(now)) / DAY_MS);
@@ -152,4 +145,16 @@ export function feelingLabel(t: TFunction, language: string, feedback: string): 
   return t("journal.feeling", {
     value: t(`session.feedback_${feedback}`).toLocaleLowerCase(language),
   });
+}
+
+/**
+ * A count that includes sessions the hero wrote down, with the mark in brackets after it, before
+ * the full stop when the sentence has one: "3 sessions or outings in the last seven days (1 typed
+ * by hand)." Nothing is added when there are none.
+ */
+export function withHandMark(t: TFunction, text: string, entries: number): string {
+  if (!(entries > 0)) return text;
+  const mark = t("past_session.hand_mark_count", { count: entries });
+  const stop = /[.。]$/.exec(text)?.[0] ?? "";
+  return `${text.slice(0, text.length - stop.length)} ${mark}${stop}`;
 }

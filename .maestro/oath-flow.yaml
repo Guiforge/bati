@@ -19,13 +19,17 @@ appId: com.guiforge.bati.dev
 
 # A new hero has no strip on Home: with nothing sworn, Home offers the oath only from the third
 # session (db/disclosure.ts, 220bb4b3). The flow asserted the empty-state card here and failed on
-# every fresh install from that commit on. The Journal always carries the strip, so it goes there.
+# every fresh install from that commit on. The Journal always carries the link, so it goes there.
 - assertNotVisible:
     id: "home-oath-card"
 - tapOn:
     id: "tab-journal"
+- scrollUntilVisible:
+    element:
+      id: "journal-chip-oath"
+    direction: DOWN
 - tapOn:
-    id: "home-oath-card"
+    id: "journal-chip-oath"
 
 - assertVisible:
     id: "oath-screen"
@@ -38,18 +42,18 @@ appId: com.guiforge.bati.dev
     index: 0
 
 - assertVisible:
-    id: "home-oath-card"
+    id: "journal-chip-oath"
 
 # Re-opening now shows the sworn oath and its progress. The presets stay on screen
 # (swearing a new one replaces the old), so their absence is not the thing to assert.
-# Swearing raises the success toast right over the Journal's strip, and a toast takes the tap
-# that lands on it (components/common/Toast.tsx), so the strip is tapped once the toast is gone.
+# Swearing raises the success toast over the Journal, and a toast takes the tap
+# that lands on it (components/common/Toast.tsx), so the link is tapped once the toast is gone.
 - extendedWaitUntil:
     notVisible:
       id: "toast"
     timeout: 8000
 - tapOn:
-    id: "home-oath-card"
+    id: "journal-chip-oath"
 - assertVisible:
     id: "oath-screen"
 - assertVisible:

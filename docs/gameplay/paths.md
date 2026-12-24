@@ -259,9 +259,8 @@ retroactively after their next session.
 The thirteen paths share their lower rungs, so they form **six trees**, one per starting movement
 (Wall Push-Up, Table Row, Wall Sit, Glute Bridge, Dead Bug, Crunch). The screen `app/paths.tsx`
 paints one tree at a time on its own place (mountain, tower, ruined hill, bridge, tree, cave), the
-start at the foot and the summit at the top. A card under the opening sentence of Journal > Stats
-opens it (`components/journal/stats/PathCard.tsx`): the tree worked last, its step in progress and
-its pips. The trees stay sorted by movement, not by discipline: the ladder holds no yoga pose, and
+start at the foot and the summit at the top. Journal > Stats ends on a link to it
+("Next moves"). The trees stay sorted by movement, not by discipline: the ladder holds no yoga pose, and
 the calisthenics moves are steps of the same trees (decided 2026-12-22).
 
 - **Edges and states come from the database.** `getPathTrees()` (`db/exercises.ts`) reads each

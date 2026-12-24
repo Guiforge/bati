@@ -3,7 +3,7 @@ title: Journal
 type: screen
 route: /journal
 status: active
-updated: 2026-10-18
+updated: 2026-12-24
 related: [session-details.md, session.md, ../gameplay/statistics-progress.md, ../design/audits/2026-09-10-stats.md]
 sources: ["app/(tabs)/journal/index.tsx", "app/(tabs)/journal/_layout.tsx", components/journal/stats/StatsView.tsx, components/journal/nocturne.tsx, db/journal.ts]
 ---
@@ -12,9 +12,9 @@ sources: ["app/(tabs)/journal/index.tsx", "app/(tabs)/journal/_layout.tsx", comp
 
 ## Purpose
 
-The Journal answers, in this order: what is there to beat tonight, is the flame holding, what did
-this month do against the last one, where did the work go, how far is the next level. Everything
-else is one tap away.
+The Journal answers, in this order: is the flame holding, what have I gained, what is there to
+beat, how far is the next level, then the month and where the work went. Everything else is one tap
+away.
 
 ## Design
 
@@ -39,21 +39,19 @@ Journal's own pieces are in `components/journal/nocturne.tsx`, one per Nocturne 
 
 | Block | Says | Source |
 | --- | --- | --- |
-| The sentence | "9 days trained in September, and 2 outings." plus the latest record in gold. A rest day, a first day and a veteran whose records have aged each get their own sentence. | `StatsView`, with `getLatestRecord` and `getOldestSessionAt` (a first day is a hero with no oldest session) |
-| The month's picture | The first seven days of a month, for the one before: a quiet card above the paths, none in December and January. | `monthToOpen` |
-| Your paths | A card under the sentence: the painting of the tree worked last, its step in progress and its pips (none in a light week or on a step set aside). A tap opens that tree. Unread or unreadable, it is a plain door to the screen. | `PathCard`, with `getPathTrees`, on its own `useReloadOnChange`: the Journal's version does not move when a movement is set aside |
-| To beat tonight | The four movements trained last, each with its record, the day it fell, the last result, and the number that beats it (record + 1 in the movement's own unit). The row opens the movement; the record's date opens the session that set it. A first day shows the first quest's movements with no number to beat, under "your first try is the record". | `getRecordWall` (`recordSessionId`), `getStarterWall` |
-| Flame | Days lit, the last seven days as dots, sessions in seven days against the quota, the rule, and the best run with the day it ended. Before the flame is lit, the count is left out and the note says how many more light it: "0 days lit" beside today's gold dot read as nothing counting. | `getFlameDetail` |
-| This month so far | Quests, reps, time in quests, ground, XP, records, each against the same number of days of last month; then the month as a frieze. | `getPeriodFigures`, `monthWindows`, `getActivityDays` |
-| Where the work went | The thirty days' muscle shares as one stacked bar, a verdict, a link to the balance page. | `getMuscleBalance`, `periodReps` |
-| Level and shelf | The level bar (an `InkGauge`, gold on `$gold800`, its XP caption gold), the XP to the next level at this week's pace, the shelf count and the next achievement with how far it is. | `getUserLevelInfo`, `getWeekXpPerSession`, `nextOnShelf` |
-| Buttons | Lifetime, Achievements n/27, Bosses n. | routes below |
+| Flame | "1,092 days of flame" (or banked, or the total), and a dot for each of the last seven days with a session. A tap unfolds the rule: sessions in the window against the quota, since when, until when, the best run. | `getFlameWithSpan`, `flameChip`, `FlameLine` |
+| The month's picture | The first seven days of a month, for the one before; none in December and January. | `monthToOpen` |
+| Welcome back | After `COMEBACK_GAP_DAYS` (14) or more without a session or an outing: sessions and outings ever (outings alone for a walker, never a zero), beside the last quest's painting. | `getSinceLast` |
+| You have progressed | Up to three movements: the best of the first three sessions, then the second best of the 90 days ending at the last **strength** session (a break or a walk lowers nothing). Six sessions at least, a tenth and two reps or five seconds at least, no outing, yoga or mobility. Holds stay in seconds. No gain, no card. A beginner (under 12 sessions, no movement with six): "You have started", with the first results. | `gainsSinceStart`, `ProgressCard` |
+| To beat | Three movements trained last, those shown as gains left out, each with the last result, the season's best when the record is old, the record and the date it was **last** reached, and the number that beats it (`toBeat`). The row opens the movement, the date opens that session. A light week sets no target. After a break: "Where you were", last results only, and no first-day movements for a walker. With every row shown as a gain, the door to all records stays. Hidden for a beginner. A first day shows the first quest's movements. | `getRecordWall`, `getStarterWall` |
+| Level and shelf | Level, XP in it, the gauge, achievements earned and the next one. Opens the shelf. | `getUserLevelInfo`, `nextOnShelf` |
+| This month so far | Quests, reps, time, ground, XP, records, against the same days of last month, then the frieze. | `getPeriodFigures`, `monthWindows`, `getActivityDays` |
+| Where the work went | Thirty days' muscle shares, a verdict, a link to the balance page; hard sets per pattern over seven days. | `getMuscleBalance`, `periodReps`, `hardSetsByPattern` |
+| Links | Lifetime, next moves (`/paths`), the oath, bosses once one fell, the year in a picture when it is open. | `chronicleToOpen` |
 
-The record's date is not stored: it is the first row that reached the standing best, which is
-exactly when `checkForNewRecords` (a strict `>`) wrote it. That row's session is the one the date
-links to. The date is a link inside the line rather than a second gesture on the row, because the
-row already opens the movement and a long press would be found by nobody. A record older than a
-year is written as its date with the year: "2 years ago" floored two years and eleven months.
+The record's last date is not stored: it is the latest row that reached the standing best. Its age
+(`isOldRecord`) still counts from the first, which is when `checkForNewRecords` (a strict `>`)
+wrote it.
 
 Every hold and count on the Journal goes through `formatTargetValue` / `formatTarget` in
 `db/targets.ts`, the same rule as the session, the quest screen and the exercise sheet: a hold under
@@ -107,7 +105,8 @@ An empty history is "An empty page", never a button that sends the hero elsewher
 
 ## What left the page
 
-The old stats tab stacked ten cards over five screens. Your Progress (two histograms whose badges
+The sentence at the top, the villager's line, the paths card and the oath strip left the page (the
+last two are links at its foot). The old stats tab stacked ten cards over five screens. Your Progress (two histograms whose badges
 compared something other than the bars) is gone, and the sentence carries the month's gap in words.
 The Total Workouts / Minutes / Avg Duration tiles became Lifetime. Your bests became the wall. The
 6x7 calendar became the frieze. Achievements, the bosses, and the balance with its suggested quests

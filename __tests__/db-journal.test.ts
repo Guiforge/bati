@@ -183,7 +183,7 @@ describe("db/journal", () => {
     expect(await journal().getQuestStanding(normal)).toMatchObject({ rank: 2, outOf: 2 });
   });
 
-  test("the wall dates a record by the first set that reached it, not the last", async () => {
+  test("the wall ages a record from the first set that reached it, and dates it by the last", async () => {
     const pushups = exerciseId("Push-ups");
     session(1, daysAgo(20));
     set(1, pushups, 12, daysAgo(20));
@@ -196,8 +196,9 @@ describe("db/journal", () => {
     assert(entry);
     expect(entry).toMatchObject({ best: 24, last: 24, seasonBest: 24 });
     expect(entry.recordAt?.getTime()).toBe(seconds(daysAgo(10)) * 1000);
-    // The session the wall links to is the one that set the record, not the later equal one.
-    expect(entry.recordSessionId).toBe(2);
+    // The date on the row, and the session it opens, are the last time it was done.
+    expect(entry.lastHitAt?.getTime()).toBe(seconds(daysAgo(1)) * 1000);
+    expect(entry.lastHitSessionId).toBe(3);
   });
 
   test("the stats page's lighter reads agree with the full period figures", async () => {
@@ -210,7 +211,6 @@ describe("db/journal", () => {
     const all = await journal().getPeriodFigures(null, now);
     expect(await journal().periodReps(null, now)).toBe(all.reps);
     expect(await journal().periodReps(daysAgo(30), now)).toBe(9);
-    expect(await journal().getLatestRecord(now)).toEqual(all.latestRecord);
   });
 
   test("a session's rung is the step getNextProgression builds, closest to earned first", async () => {

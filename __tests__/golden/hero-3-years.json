@@ -199,7 +199,6 @@
           "type": "time",
           "best": 60,
           "last": 43,
-          "recordSessionId": 418,
           "seasonBest": 60
         },
         {
@@ -207,7 +206,6 @@
           "type": "reps",
           "best": 20,
           "last": 12,
-          "recordSessionId": 452,
           "seasonBest": 20
         },
         {
@@ -215,7 +213,6 @@
           "type": "reps",
           "best": 25,
           "last": 16,
-          "recordSessionId": 526,
           "seasonBest": 24
         },
         {
@@ -223,7 +220,6 @@
           "type": "reps",
           "best": 10,
           "last": 7,
-          "recordSessionId": 494,
           "seasonBest": 9
         },
         {
@@ -231,7 +227,6 @@
           "type": "time",
           "best": 30,
           "last": 28,
-          "recordSessionId": 539,
           "seasonBest": 30
         },
         {
@@ -239,7 +234,6 @@
           "type": "time",
           "best": 45,
           "last": 39,
-          "recordSessionId": 422,
           "seasonBest": 45
         },
         {
@@ -247,7 +241,6 @@
           "type": "reps",
           "best": 20,
           "last": 15,
-          "recordSessionId": 504,
           "seasonBest": 19
         },
         {
@@ -255,7 +248,6 @@
           "type": "reps",
           "best": 12,
           "last": 10,
-          "recordSessionId": 540,
           "seasonBest": 11
         }
       ],

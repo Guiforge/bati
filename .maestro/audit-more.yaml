@@ -109,11 +109,11 @@ tags:
 - back
 - scrollUntilVisible:
     element:
-      id: "journal-chip-achievements"
+      id: "journal-level"
     direction: DOWN
     optional: true
 - tapOn:
-    id: "journal-chip-achievements"
+    id: "journal-level"
     optional: true
 - waitForAnimationToEnd:
     timeout: 4000

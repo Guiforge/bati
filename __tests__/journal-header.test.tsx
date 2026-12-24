@@ -26,11 +26,6 @@ jest.mock("@/stores/settings", () => ({
   useSettingsStore: (selector: (s: { language: string }) => unknown) =>
     selector({ language: "en" }),
 }));
-jest.mock("@/components/chorus/screenCues", () => ({
-  useScreenGuide: jest.fn(),
-  useAmbientVisit: jest.fn(),
-}));
-jest.mock("@/components/chorus/VillagerLine", () => ({ VillagerLine: () => null }));
 jest.mock("@/components/journal/stats/StatsView", () => ({ StatsView: () => null }));
 jest.mock("@/components/journal/stats/useJournalStats", () => ({
   useJournalStats: () => ({ stats: null, reload: jest.fn() }),

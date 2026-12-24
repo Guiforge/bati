@@ -1,7 +1,9 @@
 import { useFocusEffect } from "expo-router";
 import { useCallback, useRef, useState } from "react";
+import { daysUntil } from "@/components/journal/journalFormat";
 import { type AchievementProgress, getAllAchievementsWithProgress } from "@/db/achievements";
 import { type ChronicleWindow, chronicleToOpen, monthToOpen } from "@/db/chronicle";
+import { gainsSinceStart } from "@/db/chroniclePanels";
 import { dayKey } from "@/db/dates";
 import { countHandEntriesSince } from "@/db/handEntries";
 import {
@@ -9,32 +11,36 @@ import {
   getActivityDays,
   getBossKills,
   getJournalVersion,
-  getLatestRecord,
   getOldestSessionAt,
   getPeriodFigures,
   getRecordWall,
+  getSinceLast,
   getStarterWall,
   monthWindows,
   nextOnShelf,
   type PeriodFigures,
   periodReps,
-  type RecordMention,
   type WallEntry,
 } from "@/db/journal";
 import { hardSetsByPattern, isLightWeekRunning } from "@/db/lightWeek";
 import { getMuscleBalance, type MuscleBalance } from "@/db/muscleBalance";
+import { COMEBACK_GAP_DAYS } from "@/db/progress";
 import { type FlameDetail, type FlameSpan, getFlameWithSpan } from "@/db/streaks";
 import { getUserLevelInfo, type UserLevelInfo } from "@/db/userLevel";
-import { getWeekXpPerSession } from "@/db/village";
 import { reportError } from "@/src/reportError";
 
 const DAY_MS = 24 * 60 * 60 * 1000;
+/** Rows read for the wall, so three are left once the movements shown as gains are taken out. */
+const WALL_READ = 6;
+const WALL_SHOWN = 3;
 
 export type JournalStats = {
   now: Date;
   /** Nothing logged, ever: the first day's wall and sentence. */
   isFirstDay: boolean;
-  trainedToday: boolean;
+  /** `COMEBACK_GAP_DAYS` or more without a session or an outing: what has been done, ever. */
+  comeback: { sessions: number; outings: number; imagePath: string | null } | null;
+  progress: Awaited<ReturnType<typeof gainsSinceStart>>;
   /** A light week runs: the wall states what stands and sets no target (the set does the same). */
   lightWeek: boolean;
   wall: WallEntry[];
@@ -52,18 +58,13 @@ export type JournalStats = {
     previousTo: Date;
     days: number;
     activity: Map<string, DayActivity>;
-    /** Days with a quest this month. */
-    questDays: number;
   };
-  /** The latest movement record ever, for the veteran's sentence. */
-  latestRecord: RecordMention | null;
   firstSessionAt: Date | null;
   balance: MuscleBalance;
   /** Hard sets per movement pattern over the last seven days (D-30), most first. */
   hardSets: Awaited<ReturnType<typeof hardSetsByPattern>>;
   reps30: number;
   level: UserLevelInfo;
-  xpPerSession: number | null;
   shelf: { unlocked: number; total: number; next: AchievementProgress | null };
   bosses: number;
   /** The year the Journal's door offers, in December and January, when it holds a session. */
@@ -85,13 +86,13 @@ async function loadJournalStats(): Promise<JournalStats> {
     flameRead,
     current,
     previous,
-    latestRecord,
+    last,
+    progress,
     firstSessionAt,
     activity,
     balance,
     reps30,
     level,
-    xpPerSession,
     achievements,
     kills,
     chronicle,
@@ -100,18 +101,18 @@ async function loadJournalStats(): Promise<JournalStats> {
     handInWindow,
     lightWeek,
   ] = await Promise.all([
-    getRecordWall(4),
+    getRecordWall(WALL_READ),
     getFlameWithSpan(now),
     getPeriodFigures(windows.current.from, now),
     getPeriodFigures(windows.previous.from, windows.previous.to),
-    getLatestRecord(now),
+    getSinceLast(now),
+    gainsSinceStart(now),
     getOldestSessionAt(),
     getActivityDays(from, now),
     getMuscleBalance("30d"),
     // The thirty days' reps alone: a whole `getPeriodFigures` here read five figures to show one.
     periodReps(new Date(now.getTime() - 30 * DAY_MS), now),
     getUserLevelInfo(),
-    getWeekXpPerSession(now),
     getAllAchievementsWithProgress(),
     getBossKills(),
     chronicleToOpen(now),
@@ -123,6 +124,10 @@ async function loadJournalStats(): Promise<JournalStats> {
 
   const isFirstDay = firstSessionAt == null;
 
+  const comeback = last && -daysUntil(last.at, now) >= COMEBACK_GAP_DAYS ? last : null;
+  // A movement shown as a gain is not asked for again on the wall.
+  const gained = new Set(progress.gains.map((g) => `${g.exercise.id}:${g.unit}`));
+
   const week: (DayActivity | null)[] = [];
   for (let i = 6; i >= 0; i--) {
     const day = new Date(now);
@@ -130,20 +135,17 @@ async function loadJournalStats(): Promise<JournalStats> {
     week.push(activity.get(dayKey(day)) ?? null);
   }
 
-  const monthPrefix = dayKey(windows.current.from).slice(0, 8);
-  let questDays = 0;
-  for (const [key, kind] of activity) {
-    // A day with a quest and an outing is still a day trained: `"both"` counts, only a walk alone
-    // does not.
-    if (key.startsWith(monthPrefix) && kind !== "outing") questDays++;
-  }
-
   return {
     now,
     isFirstDay,
-    trainedToday: activity.has(dayKey(now)),
+    comeback,
+    progress,
     lightWeek,
-    wall: wall.length > 0 ? wall : await getStarterWall(),
+    wall:
+      wall.length > 0 || comeback
+        ? wall.filter((e) => !gained.has(`${e.exerciseId}:${e.type}`)).slice(0, WALL_SHOWN)
+        : // Never for a comeback: a walker would be handed movements "never done".
+          await getStarterWall(),
     flame: flameRead.detail,
     flameSpan: flameRead.span,
     handInWindow,
@@ -155,15 +157,12 @@ async function loadJournalStats(): Promise<JournalStats> {
       previousTo: windows.previous.to,
       days: windows.days,
       activity,
-      questDays,
     },
-    latestRecord,
     firstSessionAt,
     balance,
     hardSets,
     reps30,
     level,
-    xpPerSession,
     shelf: {
       unlocked: achievements.filter((a) => a.isUnlocked).length,
       total: achievements.length,

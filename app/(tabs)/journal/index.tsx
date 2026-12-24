@@ -6,12 +6,9 @@ import { useTranslation } from "react-i18next";
 import { Pressable, RefreshControl, ScrollView } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { getTokenValue, XStack, YStack } from "tamagui";
-import { useAmbientVisit, useScreenGuide } from "@/components/chorus/screenCues";
-import { VillagerLine } from "@/components/chorus/VillagerLine";
 import { Skeleton } from "@/components/common/Skeleton";
-import { OathStrip } from "@/components/home/OathStrip";
 import { Plus, Scroll } from "@/components/icons";
-import { NButton, NMuted, NSeg, NText, NTitle } from "@/components/journal/nocturne";
+import { NMuted, NSeg, NText, NTitle } from "@/components/journal/nocturne";
 import { PastSessionSheet } from "@/components/journal/PastSessionSheet";
 import { dayFromLink } from "@/components/journal/pastSessionForm";
 import { type JournalEntry, SessionCard } from "@/components/journal/SessionCard";
@@ -20,7 +17,6 @@ import { useJournalStats } from "@/components/journal/stats/useJournalStats";
 import { getQuestThumb } from "@/constants/assetMap";
 import { MAP_ATTRIBUTION } from "@/constants/mapStyle";
 import { rawColors } from "@/constants/rawColors";
-import type { ChronicleWindow } from "@/db/chronicle";
 import type { StoredRecord } from "@/db/completed";
 import { listCompletedSessions } from "@/db/completed";
 import { dayKey } from "@/db/dates";
@@ -44,7 +40,7 @@ const journalKey = (entry: JournalEntry) => String(entry.id);
 const HISTORY_PAGE = 100;
 const ListGap = () => <YStack height={8} />;
 
-/** Reserves the path card and the wall's first screen, so the swap to real content does not shuffle. */
+/** Reserves the flame line and the first cards, so the swap to real content does not shuffle. */
 const StatsSkeleton = () => (
   <YStack px="5" gap={6}>
     <Skeleton height={44} bg="surface2" />
@@ -100,26 +96,6 @@ function AddPastRow({ onPress }: { onPress: () => void }) {
   );
 }
 
-/** The year's chronicle, when the stats say there is one to open (`chronicleToOpen`). */
-function ChronicleDoor({ window }: { window: ChronicleWindow | null }) {
-  const { t } = useTranslation();
-  const router = useRouter();
-  if (!window) return null;
-  return (
-    <YStack px="5" mb={11}>
-      <NButton
-        testID="journal-chronicle"
-        variant="primary"
-        block
-        minH={48}
-        onPress={() => router.push("/chronicle" as never)}
-      >
-        {t("chronicle.open", { year: window.year })}
-      </NButton>
-    </YStack>
-  );
-}
-
 /**
  * The Journal: a two-segment switch and the page under it.
  *
@@ -129,9 +105,6 @@ function ChronicleDoor({ window }: { window: ChronicleWindow | null }) {
  * number. The stats page is `StatsView`; History keeps its list.
  */
 export default function JournalScreen() {
-  useScreenGuide("guide_journal");
-  useAmbientVisit("menu_visit", { owner: "journal" });
-
   const { t } = useTranslation();
   const router = useRouter();
   const insets = useSafeAreaInsets();
@@ -301,7 +274,16 @@ export default function JournalScreen() {
     <YStack testID="journal-screen" flex={1} bg="bgDark">
       {/* Quests and Adventures set their title 20 dp in, 20 px, a glyph before it: the tab bar
           moves between the three and a title that shrinks reads as a different app. */}
-      <XStack pt={insets.top + 12} px="5" pb="3" items="center" justify="space-between">
+      <XStack
+        pt={insets.top + 12}
+        px="5"
+        pb="3"
+        gap="2"
+        items="center"
+        justify="space-between"
+        // At a large font the switch drops under the title instead of leaving the screen.
+        flexWrap="wrap"
+      >
         <XStack items="center" gap="2">
           <Scroll testID="journal-title-glyph" size={18} color="text" strokeWidth={2.5} />
           <NTitle fontSize={20} lineHeight="26px">
@@ -385,14 +367,6 @@ export default function JournalScreen() {
           showsVerticalScrollIndicator={false}
           refreshControl={refreshControl}
         >
-          {/* Inside the scroll and on Stats only: pinned above the page it held a tenth of the
-              screen while the cards slid under it, and its line is about the numbers, so above
-              the History list it spoke about something that was not there. */}
-          <VillagerLine owner="journal" />
-          {/* The oath line Home keeps back until the third session (db/disclosure.ts): the door to
-              swear one stays a tab away from the first day, whatever the count. */}
-          <OathStrip />
-          <ChronicleDoor window={stats?.chronicle ?? null} />
           {stats ? <StatsView stats={stats} /> : <StatsSkeleton />}
         </ScrollView>
       )}

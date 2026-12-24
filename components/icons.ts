@@ -55,6 +55,7 @@ export { Medal } from "@tamagui/lucide-icons/icons/Medal";
 export { MessagesSquare } from "@tamagui/lucide-icons/icons/MessagesSquare";
 export { Minus } from "@tamagui/lucide-icons/icons/Minus";
 export { Moon } from "@tamagui/lucide-icons/icons/Moon";
+export { MoreHorizontal } from "@tamagui/lucide-icons/icons/MoreHorizontal";
 export { Mountain } from "@tamagui/lucide-icons/icons/Mountain";
 export { Pause } from "@tamagui/lucide-icons/icons/Pause";
 export { Pencil } from "@tamagui/lucide-icons/icons/Pencil";

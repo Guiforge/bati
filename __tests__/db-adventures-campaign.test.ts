@@ -464,7 +464,7 @@ describe("db/adventures, the first session offered as step 1", () => {
   });
 });
 
-/** "Laisser la partie" (D-34): a left run is neither active nor finished, and counts nowhere. */
+/** "Arrêter ce programme" (D-34): a left run is neither active nor finished, and counts nowhere. */
 describe("db/adventures, leaving a run", () => {
   const t = createTestDb();
 

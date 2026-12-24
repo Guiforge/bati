@@ -21,6 +21,7 @@ import { ProgrammePoster } from "@/components/adventures/ProgrammePoster";
 import { RunGains } from "@/components/adventures/RunGains";
 import { starsFor } from "@/components/adventures/replayStars";
 import { ShareAdventureButton } from "@/components/adventures/ShareAdventureButton";
+import { useLeaveAdventure } from "@/components/adventures/useLeaveAdventure";
 import { startLabel, useStartAdventure } from "@/components/adventures/useStartAdventure";
 import { AppButton, AppIconButton } from "@/components/common/AppButton";
 import { Card } from "@/components/common/Card";
@@ -29,7 +30,6 @@ import { Skeleton } from "@/components/common/Skeleton";
 import { StatusBand } from "@/components/common/StatusBand";
 import { Tag } from "@/components/common/Tag";
 import { Text } from "@/components/common/Text";
-import { useToast } from "@/components/common/Toast";
 import { useConfirmDialog } from "@/components/common/useConfirmDialog";
 import {
   Check,
@@ -50,7 +50,6 @@ import {
   getAdventureDetails,
   getFinishedRunCountsByAdventure,
   getRecentSessionHistory,
-  leaveAdventureRun,
   listExercises,
   missingStepQuests,
   offeredFirstStep,
@@ -430,7 +429,6 @@ export default function AdventureDetailsScreen() {
   const { t } = useTranslation();
   const language = useSettingsStore((s) => s.language);
   const pace = useReminderPace();
-  const { showError } = useToast();
   const { ask, dialog } = useConfirmDialog();
   const reducedMotion = useReducedMotion();
   const { start, isStarting } = useStartAdventure(ask);
@@ -590,6 +588,7 @@ export default function AdventureDetailsScreen() {
     },
     [t],
   );
+  const leave = useLeaveAdventure(ask, load);
 
   // On focus, not on mount: this screen stays on the stack under the quest and the session,
   // so a mount-only load showed stale step statuses, boss HP and CTA on the way back.
@@ -1151,22 +1150,7 @@ export default function AdventureDetailsScreen() {
               variant="outline"
               fullWidth
               minH={48}
-              onPress={() =>
-                ask({
-                  title: t("adventures.leave_title"),
-                  body: t(isBoss ? "adventures.leave_body_boss" : "adventures.leave_body"),
-                  cancelLabel: t("common.cancel"),
-                  confirmLabel: t("adventures.leave_confirm"),
-                  onConfirm: () => {
-                    leaveAdventureRun(adventureId)
-                      .then(() => load(adventureId))
-                      .catch((e) => {
-                        reportError("adventure.leave", e);
-                        showError(t("adventures.leave_error"));
-                      });
-                  },
-                })
-              }
+              onPress={() => leave({ id: adventureId, kind: isBoss ? "boss" : "route" })}
             >
               {t("adventures.leave")}
             </AppButton>

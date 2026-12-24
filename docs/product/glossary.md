@@ -234,8 +234,9 @@ Decisions nobody has taken yet.
 
 ## Settled on 2026-10-17
 
-- **Partie** / *playthrough* / *Durchgang* / *partida* / ru *прохождение*, D-34. The hero *leaves* a
-  playthrough ("Laisser la partie"), never abandons or fails it, and a left playthrough is shown
+- **Partie** / *playthrough* / *Durchgang* / *partida* / ru *прохождение*, D-34. The hero *stops* the
+  programme ("Arrêter ce programme", 2026-12-24: "Laisser la partie" was not understood), never
+  abandons or fails it, and a left playthrough is shown
   nowhere. The code keeps its word, `adventure_runs`/`run`.
 - **备份密码** / *backup password* for what protects a backup, in Chinese too. Never 密码 alone in
   front of a hero: the screen already says which password it means.

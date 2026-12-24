@@ -22,6 +22,7 @@ import {
 import { loadNextSession, type NextSession } from "@/components/adventures/nextSession";
 import { ProgrammePoster } from "@/components/adventures/ProgrammePoster";
 import { starsFor } from "@/components/adventures/replayStars";
+import { useLeaveAdventure } from "@/components/adventures/useLeaveAdventure";
 import { startLabel, useStartAdventure } from "@/components/adventures/useStartAdventure";
 import { useAmbientVisit, useScreenGuide } from "@/components/chorus/screenCues";
 import { VillagerLine } from "@/components/chorus/VillagerLine";
@@ -37,7 +38,7 @@ import { Text } from "@/components/common/Text";
 import { TrainSwitch } from "@/components/common/TrainSwitch";
 import { useConfirmDialog } from "@/components/common/useConfirmDialog";
 import { ForgeButton } from "@/components/forge/ForgeButton";
-import { Check, ChevronRight, Play } from "@/components/icons";
+import { Check, ChevronRight, MoreHorizontal, Play } from "@/components/icons";
 import { COVERS, GOAL_FILTERS, goalOf, SOON, stacksRow } from "@/constants/adventureShelves";
 import { getAdventureAsset } from "@/constants/assetMap";
 import {
@@ -308,6 +309,7 @@ function FeaturedCard({
   language,
   onOpen,
   onStart,
+  onLeave,
   isStarting,
 }: {
   adventure: Adventure;
@@ -318,6 +320,7 @@ function FeaturedCard({
   language: AppLanguage;
   onOpen: () => void;
   onStart: (next: NextSession) => void;
+  onLeave: () => void;
   isStarting: boolean;
 }) {
   const { t } = useTranslation();
@@ -337,14 +340,31 @@ function FeaturedCard({
         progress={next ? { done: next.done, total: next.total } : null}
         onPress={onOpen}
       />
-      <YStack p="4" pt="3" gap="3">
-        <FeaturedAction
-          next={next}
-          label={words?.label ?? ""}
-          onStart={onStart}
-          isStarting={isStarting}
-        />
-      </YStack>
+      <XStack p="4" pt="3" gap="2" items="flex-end">
+        <YStack flex={1} gap="3">
+          <FeaturedAction
+            next={next}
+            label={words?.label ?? ""}
+            onStart={onStart}
+            isStarting={isStarting}
+          />
+        </YStack>
+        {next?.run ? (
+          <AppButton
+            testID="adventures-leave"
+            variant="outline"
+            fullWidth={false}
+            width={52}
+            minH={52}
+            px="0"
+            disabled={isStarting}
+            accessibilityLabel={t("adventures.leave")}
+            onPress={onLeave}
+          >
+            <MoreHorizontal size={22} color="text" />
+          </AppButton>
+        ) : null}
+      </XStack>
     </YStack>
   );
 }
@@ -563,6 +583,8 @@ export default function AdventuresGallery() {
       });
   }, []);
 
+  const leave = useLeaveAdventure(ask, load);
+
   // On focus, not on mount: progression and replay stars must be fresh when the hero
   // comes back from a finished session or campaign.
   useFocusEffect(
@@ -675,6 +697,7 @@ export default function AdventuresGallery() {
           language={language}
           onOpen={() => onPressAdventure(a.id)}
           onStart={(session) => start(session)}
+          onLeave={() => leave(a)}
           isStarting={isStarting}
         />
       );

@@ -241,7 +241,7 @@ Step 4: [locked]   → Previous done  → [active] → Complete → [completed]
                                                             ↓
 Adventure: [active] ────────────────────────────────► [finished]
               │
-              └── "Laisser la partie" ──► [left]   (counted nowhere, offered nowhere)
+              └── "Arrêter ce programme" ──► [left]   (counted nowhere, offered nowhere)
 ```
 
 ---

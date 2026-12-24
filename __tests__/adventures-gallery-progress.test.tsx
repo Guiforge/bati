@@ -61,6 +61,7 @@ jest.mock("@/components/common/Toast", () => ({ useToast: () => ({ showError: je
 
 const mockAdventures = jest.fn();
 const mockStartRun = jest.fn();
+const mockLeaveRun = jest.fn();
 const mockPush = jest.fn();
 let mockFinished = new Map<number, number>();
 /** What the gallery reads for the runs under way: every run, newest first. */
@@ -98,6 +99,7 @@ jest.mock("@/db", () => ({
   missingStepQuests: async () => [],
   previewQuest: () => ({ seconds: 960, xp: 0, movements: [] }),
   startAdventureRun: (...a: unknown[]) => mockStartRun(...a),
+  leaveAdventureRun: (...a: unknown[]) => mockLeaveRun(...a),
   activeRunProgress: () => mockProgress(),
   activeRunAdventureIds: async () => new Set((await mockProgress()).map((p) => p.adventureId)),
   getFinishedRunCountsByAdventure: () => Promise.resolve(mockFinished),
@@ -185,6 +187,7 @@ beforeEach(() => {
   mockFinished = new Map();
   mockDoneAt = new Date(1_000);
   mockStartRun.mockReset();
+  mockLeaveRun.mockReset().mockResolvedValue(undefined);
   mockPush.mockClear();
 });
 
@@ -227,6 +230,23 @@ test("the run under way takes the big card, its button opens the run step", asyn
   expect(mockPush).toHaveBeenCalledWith("/quests/102?level=medium&runStepId=42&adventureId=1", {
     withAnchor: true,
   });
+});
+
+test("the run under way can be stopped from the card, once confirmed", async () => {
+  mockProgress.mockResolvedValue([{ adventureId: 1, completedCount: 1, currentIndex: 1 }]);
+  await open();
+
+  await userEvent.press(await screen.findByLabelText("Stop this programme"));
+  await userEvent.press(screen.getByTestId("confirm-dialog-cancel"));
+  expect(mockLeaveRun).not.toHaveBeenCalled();
+
+  await userEvent.press(screen.getByTestId("adventures-leave"));
+  mockProgress.mockResolvedValue([]);
+  await userEvent.press(screen.getByTestId("confirm-dialog-confirm"));
+  expect(mockLeaveRun).toHaveBeenCalledWith(1);
+  // The gallery is read again: a hero with nothing under way is offered one to begin.
+  expect(await screen.findByText("Start · ≈ 16 min")).toBeTruthy();
+  expect(screen.queryByTestId("adventures-leave")).toBeNull();
 });
 
 test("two runs under way: the newest on the card, the other a row with its own progress", async () => {

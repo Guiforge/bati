@@ -72,8 +72,9 @@ Adventure Details is the campaign hub. It shows:
 - Start a new adventure.
 - Continue the next step of an existing run.
 - Review what’s coming next in the campaign.
-- Leave the playthrough under way ("Laisser la partie"): an outline button (`adventure-leave`)
-  after the last step, shown only with an active run, behind a confirmation dialog that is not
+- Stop the programme under way ("Arrêter ce programme"): an outline button (`adventure-leave`)
+  after the last step, and "…" beside Continue on the gallery's big card (`adventures-leave`), both
+  through `useLeaveAdventure`, shown only with an active run, behind a confirmation dialog that is not
   destructive. Nothing is shown as failed; the page goes back to its no-run state and the hero can
   start again from the first session.
 

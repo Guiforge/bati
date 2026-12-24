@@ -418,7 +418,7 @@ test("with the first session offered, the list and the preview show step 2 as th
   );
 });
 
-// "Laisser la partie" (D-34): a secondary button under the CTA, only with a run under way, behind
+// "Arrêter ce programme" (D-34): a secondary button under the CTA, only with a run under way, behind
 // a confirmation. Judged on the db call and the reloaded page, not on a route.
 describe("leaving the playthrough", () => {
   type Db = { getActiveAdventureRun: jest.Mock; leaveAdventureRun: jest.Mock };

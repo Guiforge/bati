@@ -12,6 +12,7 @@ import { DoneToday } from "@/components/adventures/DoneToday";
 import {
   gallerySections,
   isProgramme,
+  newHeadline,
   type Picked,
   posterHeadline,
   posterWords,
@@ -30,13 +31,13 @@ import { Chip } from "@/components/common/Chip";
 import { dragCancelsPress } from "@/components/common/dragCancelsPress";
 import { GameIcon } from "@/components/common/GameIcon";
 import { Paragraph } from "@/components/common/Paragraph";
-import { Skeleton, SkeletonCard } from "@/components/common/Skeleton";
+import { Skeleton } from "@/components/common/Skeleton";
 import { Text } from "@/components/common/Text";
 import { TrainSwitch } from "@/components/common/TrainSwitch";
 import { useConfirmDialog } from "@/components/common/useConfirmDialog";
 import { ForgeButton } from "@/components/forge/ForgeButton";
 import { Check, ChevronRight, Play } from "@/components/icons";
-import { COVERS, GOAL_FILTERS, goalOf, SOON } from "@/constants/adventureShelves";
+import { COVERS, GOAL_FILTERS, goalOf, SOON, stacksRow } from "@/constants/adventureShelves";
 import { getAdventureAsset } from "@/constants/assetMap";
 import {
   type ActiveRunProgress,
@@ -78,8 +79,6 @@ type LoadState =
   | ({ status: "error" } & GalleryData);
 
 const ANDROID_MIN_BOTTOM_INSET = 24;
-/** From this font scale up, the big number of a row joins its other lines. */
-const ROW_STACK_SCALE = 1.2;
 
 /** "Vise ta première traction": what it is for. One the hero wrote goes by its name. */
 function leadOf(a: Adventure, language: AppLanguage, t: TFunction): string {
@@ -153,7 +152,8 @@ function AdventureLine({
   onPressAdventure: (id: number) => void;
 }) {
   const { t } = useTranslation();
-  const stacked = useWindowDimensions().fontScale >= ROW_STACK_SCALE;
+  const { width, fontScale } = useWindowDimensions();
+  const stacked = stacksRow(width, fontScale);
   const { adventure: a, lead, facts, finishedCount } = row;
   const cover = coverOf(a);
   const count = a.stepsCount;
@@ -232,15 +232,11 @@ function cardWords(
   t: TFunction,
   a: Adventure,
   next: NextSession,
-  weeksLabel: string | null,
+  pace: number | null | undefined,
   language: AppLanguage,
 ) {
-  const sessions = t("adventures.steps", { count: a.stepsCount });
   // A road not begun says its length.
-  const lines = posterHeadline(t, posterWords(next)) ?? {
-    headline: weeksLabel ?? sessions,
-    subline: weeksLabel ? sessions : null,
-  };
+  const lines = posterHeadline(t, posterWords(next)) ?? newHeadline(t, a.stepsCount, pace);
   const length = next.seconds > 0 ? `≈ ${formatDurationEstimate(next.seconds, language)}` : "";
   // Today's is done: the button names the one after, and stays quiet about starting.
   const label = next.doneToday
@@ -301,7 +297,7 @@ function FeaturedCard({
   adventure: a,
   next,
   chapterLabel,
-  weeksLabel,
+  pace,
   language,
   onOpen,
   onStart,
@@ -311,16 +307,14 @@ function FeaturedCard({
   /** Null while the session is being priced: the button keeps its place and says nothing. */
   next: NextSession | null;
   chapterLabel: string | null;
-  weeksLabel: string | null;
+  pace: number | null | undefined;
   language: AppLanguage;
   onOpen: () => void;
   onStart: (next: NextSession) => void;
   isStarting: boolean;
 }) {
   const { t } = useTranslation();
-  const { headline, subline, label } = next
-    ? cardWords(t, a, next, weeksLabel, language)
-    : { headline: null, subline: null, label: "" };
+  const words = next ? cardWords(t, a, next, pace, language) : null;
 
   return (
     <YStack testID="adventures-adventure-card" mx="5" rounded="4" overflow="hidden" bg="surface">
@@ -328,15 +322,21 @@ function FeaturedCard({
         enTitle={a.enTitle}
         cover={coverOf(a)}
         title={leadOf(a, language, t)}
-        headline={headline}
-        subline={subline}
+        headline={words?.headline ?? null}
+        unit={words && "unit" in words ? words.unit : null}
+        subline={words?.subline ?? null}
         chapterLabel={chapterLabel}
         boss={isProgramme(a) ? bossArt(a) : null}
         progress={next ? { done: next.done, total: next.total } : null}
         onPress={onOpen}
       />
       <YStack p="4" pt="3" gap="3">
-        <FeaturedAction next={next} label={label} onStart={onStart} isStarting={isStarting} />
+        <FeaturedAction
+          next={next}
+          label={words?.label ?? ""}
+          onStart={onStart}
+          isStarting={isStarting}
+        />
       </YStack>
     </YStack>
   );
@@ -420,11 +420,11 @@ function StatusMessage({
   if (state.status === "error") {
     return (
       <YStack px="5">
-        <Card bg="surface">
+        <Card bg="surface" borderWidth={0}>
           <YStack gap="3" items="center" py="2">
             <Text fontSize={32}>😵</Text>
             <Text fontWeight="700" fontSize={16} color="text">
-              {t("quests.load_error")}
+              {t("adventures.load_error")}
             </Text>
             <Paragraph color="textSecondary" size="3" style={{ textAlign: "center" }}>
               {t("errors.generic")}
@@ -441,10 +441,8 @@ function StatusMessage({
   if (state.status === "loading" && state.adventures.length === 0) {
     // Reserve a poster's height instead of a small "Loading…" card the list jumps from.
     return (
-      <YStack px="5" gap="3">
-        <SkeletonCard>
-          <Skeleton height={280} />
-        </SkeletonCard>
+      <YStack px="5">
+        <Skeleton height={280} />
       </YStack>
     );
   }
@@ -452,7 +450,7 @@ function StatusMessage({
   if (state.status !== "loading" && state.adventures.length === 0) {
     return (
       <YStack px="5">
-        <Card bg="surface">
+        <Card bg="surface" borderWidth={0}>
           <YStack gap="3" items="center" py="2">
             <Text fontWeight="700" fontSize={16} color="text">
               {t("adventures.empty_title")}
@@ -569,7 +567,15 @@ export default function AdventuresGallery() {
   );
 
   const adventures = state.adventures;
-  const { featured, following, hasDone, newcomer, soon, sections } = gallerySections({
+  const {
+    featured,
+    following,
+    hasDone,
+    newcomer,
+    soon,
+    sections,
+    picked: shown,
+  } = gallerySections({
     adventures,
     runningIds,
     newestRun: runProgress[0]?.adventureId ?? null,
@@ -658,7 +664,7 @@ export default function AdventuresGallery() {
           adventure={a}
           next={next?.adventureId === a.id ? next : null}
           chapterLabel={chapterLabel(a)}
-          weeksLabel={adventureWeeksLabel(a.stepsCount, pace, t)}
+          pace={pace}
           language={language}
           onOpen={() => onPressAdventure(a.id)}
           onStart={(session) => start(session)}
@@ -724,7 +730,7 @@ export default function AdventuresGallery() {
           ListHeaderComponent={
             <>
               <VillagerLine owner="adventures" />
-              <GoalFilters picked={picked} hasDone={hasDone} onPick={setPicked} />
+              <GoalFilters picked={shown} hasDone={hasDone} onPick={setPicked} />
             </>
           }
           renderItem={renderItem}

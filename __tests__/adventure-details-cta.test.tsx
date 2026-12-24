@@ -141,7 +141,7 @@ test("boss adventure CTA reads Start Adventure on step 1, not Fight Boss", async
     </TamaguiProvider>,
   );
 
-  expect(await findByText(/^Start Adventure/)).toBeVisible();
+  expect(await findByText(/^Start Programme/)).toBeVisible();
   expect(queryByText(/^Fight Boss/)).toBeNull();
 });
 
@@ -266,7 +266,7 @@ describe("a chapter of a series", () => {
     expect(await findByText("Open: your journal says you are at this level already.")).toBeTruthy();
     expect(queryByTestId("adventure-previous-chapter")).toBeNull();
     expect(queryByTestId("adventure-chapter-strong")).toBeNull();
-    expect(await findByText(/^Start Adventure/)).toBeTruthy();
+    expect(await findByText(/^Start Programme/)).toBeTruthy();
   });
 
   test("a finished chapter names the next one until it is begun", async () => {
@@ -301,7 +301,7 @@ test("a completed adventure offers a replay and wears its stars", async () => {
     </TamaguiProvider>,
   );
 
-  expect(await findByText("Replay Adventure")).toBeVisible();
+  expect(await findByText("Replay Programme")).toBeVisible();
 
   // The stars live inside the details Card, which mounts with `opacity="enter:0"`.
   // `findByText` resolves the moment the node joins the tree — sometimes mid-animation, while an
@@ -311,7 +311,7 @@ test("a completed adventure offers a replay and wears its stars", async () => {
   // truthiness check. The CTA above sits outside that Card and never raced.
   await waitFor(() => expect(getByText("★★")).toBeVisible());
 
-  expect(queryByText(/^Start Adventure/)).toBeNull();
+  expect(queryByText(/^Start Programme/)).toBeNull();
   // The next session is elsewhere: no level on a road already walked.
   expect(queryByText("Medium")).toBeNull();
   db.getFinishedRunCountsByAdventure.mockResolvedValue(new Map());
@@ -462,11 +462,12 @@ describe("leaving the playthrough", () => {
     await fireEvent.press(getByTestId("confirm-dialog-confirm"));
 
     await waitFor(() => expect(db().leaveAdventureRun).toHaveBeenCalledWith(1));
-    expect(await findByText(/^Start Adventure/)).toBeTruthy();
+    expect(await findByText(/^Start Programme/)).toBeTruthy();
     await waitFor(() => expect(queryByTestId("adventure-leave")).toBeNull());
   });
 
   test("under way, the page still leads to the other adventures and leaves nothing", async () => {
+    mockParams = { id: "1", from: "home" };
     db().getActiveAdventureRun.mockResolvedValue(underWay);
     const { findByTestId } = await renderScreen();
 
@@ -474,6 +475,15 @@ describe("leaving the playthrough", () => {
 
     expect(mockDismissTo).toHaveBeenCalledWith("/adventures");
     expect(db().leaveAdventureRun).not.toHaveBeenCalled();
+  });
+
+  test("come from the gallery, the back arrow is the way there: no second button", async () => {
+    mockParams = { id: "1" };
+    db().getActiveAdventureRun.mockResolvedValue(underWay);
+    const { findByTestId, queryByTestId } = await renderScreen();
+
+    await findByTestId("adventure-leave");
+    expect(queryByTestId("adventure-see-all")).toBeNull();
   });
 
   test("cancelling leaves nothing", async () => {
@@ -547,7 +557,7 @@ describe("an adventure the hero wrote", () => {
     db().getAdventureDetails.mockResolvedValueOnce(details("hero"));
     const own = await renderScreen();
     expect(
-      await own.findByText("A session has lost its quest. Edit the adventure to play it again."),
+      await own.findByText("A session has lost its quest. Edit the programme to play it again."),
     ).toBeTruthy();
     expect(own.queryByTestId("adventure-start")).toBeNull();
     await own.unmount();
@@ -735,7 +745,7 @@ describe("back from an adventure opened from Home", () => {
     mockParams = { id: "1", from: "home" };
     const spy = jest.spyOn(BackHandler, "addEventListener");
     const { findByText } = await mount();
-    await findByText(/^Start Adventure/);
+    await findByText(/^Start Programme/);
 
     const handler = spy.mock.calls.find(([name]) => name === "hardwareBackPress")?.[1];
     spy.mockRestore();
@@ -769,7 +779,7 @@ describe("back from an adventure opened from Home", () => {
     mockPush.mockClear();
     const { findByText } = await mount();
 
-    await fireEvent.press(await findByText(/^Start Adventure/));
+    await fireEvent.press(await findByText(/^Start Programme/));
 
     await waitFor(() =>
       expect(mockPush).toHaveBeenCalledWith(

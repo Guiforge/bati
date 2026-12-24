@@ -15,7 +15,7 @@ import { Chip } from "@/components/common/Chip";
 import { FilterRail, type RailGroup } from "@/components/common/FilterRail";
 import { GameIcon } from "@/components/common/GameIcon";
 import { Paragraph } from "@/components/common/Paragraph";
-import { Skeleton, SkeletonCard } from "@/components/common/Skeleton";
+import { Skeleton } from "@/components/common/Skeleton";
 import { Text } from "@/components/common/Text";
 import { TrainSwitch } from "@/components/common/TrainSwitch";
 import { ForgeButton } from "@/components/forge/ForgeButton";
@@ -312,6 +312,7 @@ function QuestTile({
   return (
     <Card
       testID="quests-quest-card"
+      flex={1}
       bg="surface"
       borderWidth={0}
       p={0}
@@ -367,7 +368,7 @@ function QuestTile({
         <Text fontFamily="heading" fontWeight="700" fontSize={16} color="text" numberOfLines={3}>
           {meta.title}
         </Text>
-        <XStack items="center" gap="1">
+        <XStack items="center" gap={5}>
           <Clock size={13} color="text" />
           <Text fontSize={13} color="text">
             {meta.durationLabel}
@@ -404,7 +405,14 @@ function QuestTile({
 const PAGE_SIZE = 10;
 
 // Hoisted so the list doesn't get a fresh function identity on every parent render.
-const questKey = (m: QuestMeta) => String(m.quest.id);
+const rowKey = (row: QuestMeta[]) => row.map((m) => m.quest.id).join("-");
+
+/** The list holds rows, not tiles, so the two tiles of a line share one height. */
+function inRows(tiles: QuestMeta[], columns: number) {
+  const rows: QuestMeta[][] = [];
+  for (let i = 0; i < tiles.length; i += columns) rows.push(tiles.slice(i, i + columns));
+  return rows;
+}
 
 const DURATION_FALLBACKS: Record<DurationBucket, string> = {
   short: "≤ 15 min",
@@ -430,7 +438,7 @@ function StatusMessage({
   if (state.status === "error") {
     return (
       <YStack px="5">
-        <Card>
+        <Card borderWidth={0}>
           <YStack gap="3" items="center" py="2">
             <Text fontSize={32}>😵</Text>
             <Text fontWeight="700" fontSize={16} color="text">
@@ -452,12 +460,8 @@ function StatusMessage({
     // Reserve two poster-row heights instead of a ~80dp "Loading…" card the list jumps from.
     return (
       <YStack px="5" gap="3">
-        <SkeletonCard>
-          <Skeleton height={200} />
-        </SkeletonCard>
-        <SkeletonCard>
-          <Skeleton height={200} />
-        </SkeletonCard>
+        <Skeleton height={200} />
+        <Skeleton height={200} />
       </YStack>
     );
   }
@@ -465,7 +469,7 @@ function StatusMessage({
   if (state.status !== "loading" && state.quests.length === 0) {
     return (
       <YStack px="5">
-        <Card>
+        <Card borderWidth={0}>
           <YStack gap="3" items="center" py="2">
             <Text fontWeight="700" fontSize={16} color="text">
               {t("quests.empty_title")}
@@ -486,7 +490,7 @@ function StatusMessage({
   if (state.status !== "loading" && state.quests.length > 0 && filteredCount === 0) {
     return (
       <YStack px="5">
-        <Card>
+        <Card borderWidth={0}>
           <YStack gap="3" items="center" py="2">
             <Text fontSize={32}>🔍</Text>
             <Text fontWeight="700" fontSize={16} color="text">
@@ -790,10 +794,20 @@ export default function QuestsGallery() {
   }, []);
 
   // Half the gap on each side of a tile, so one and two columns are spaced by the same code.
-  const renderItem = ({ item }: { item: QuestMeta }) => (
-    <YStack px={4} pb="3">
-      <QuestTile meta={item} onPressQuest={onPressQuest} onToggleFavourite={onToggleFavourite} />
-    </YStack>
+  const renderItem = ({ item }: { item: QuestMeta[] }) => (
+    <XStack pb="3">
+      {item.map((meta) => (
+        <YStack key={meta.quest.id} flex={1} px={4}>
+          <QuestTile
+            meta={meta}
+            onPressQuest={onPressQuest}
+            onToggleFavourite={onToggleFavourite}
+          />
+        </YStack>
+      ))}
+      {/* A last tile alone keeps its column's width. */}
+      {item.length < columns ? <YStack flex={1} px={4} /> : null}
+    </XStack>
   );
 
   return (
@@ -849,10 +863,9 @@ export default function QuestsGallery() {
       {filtered.length > 0 && (
         <LegendList
           key={`${arrivals}-${columns}`}
-          numColumns={columns}
-          data={visible}
+          data={inRows(visible, columns)}
           renderItem={renderItem}
-          keyExtractor={questKey}
+          keyExtractor={rowKey}
           onEndReached={onEndReached}
           onEndReachedThreshold={0.5}
           recycleItems

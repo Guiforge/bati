@@ -1,5 +1,6 @@
-import { gallerySections, posterWords } from "@/components/adventures/galleryRules";
-import { posterTextOnArt } from "@/constants/adventureShelves";
+import type { TFunction } from "i18next";
+import { gallerySections, newHeadline, posterWords } from "@/components/adventures/galleryRules";
+import { posterTextOnArt, stacksRow } from "@/constants/adventureShelves";
 import { galleryColumns } from "@/constants/questFilters";
 import type { Adventure } from "@/db";
 import { USER_QUEST_AUTHOR } from "@/db/quests";
@@ -99,6 +100,33 @@ describe("Finished", () => {
     const s = sections({ finishedCounts: new Map([[3, 1]]), runningIds: new Set([1]) });
     expect(s.following).toBeUndefined();
   });
+});
+
+test("Finished picked, then the only finished one replayed: back to All, not an empty screen", () => {
+  const s = sections({
+    finishedCounts: new Map([[1, 1]]),
+    runningIds: new Set([1]),
+    picked: "done",
+  });
+  expect(s.picked).toBeNull();
+  expect(s.featured).toBe(nail);
+});
+
+test("a road not begun: the figure, its unit beside it, the sessions under", () => {
+  const t = ((key: string, o: { count: number }) => `${key}:${o.count}`) as unknown as TFunction;
+  expect(newHeadline(t, 12, null)).toEqual({
+    headline: "≈ 4",
+    unit: "adventures.unit_weeks:4",
+    subline: "adventures.steps:12",
+  });
+});
+
+test.each([
+  [360, 1, false],
+  [320, 1, true],
+  [360, 1.2, true],
+])("a row at %i dp, font %f: stacked %s", (width, fontScale, stacked) => {
+  expect(stacksRow(width, fontScale)).toBe(stacked);
 });
 
 describe("what the card says", () => {

@@ -20,7 +20,7 @@ import { startLabel, useStartAdventure } from "@/components/adventures/useStartA
 import { AppButton, AppIconButton } from "@/components/common/AppButton";
 import { Card } from "@/components/common/Card";
 import { Paragraph } from "@/components/common/Paragraph";
-import { Skeleton, SkeletonCard } from "@/components/common/Skeleton";
+import { Skeleton } from "@/components/common/Skeleton";
 import { StatusBand } from "@/components/common/StatusBand";
 import { Tag } from "@/components/common/Tag";
 import { Text } from "@/components/common/Text";
@@ -135,7 +135,7 @@ function Stars({ count }: { count: number }) {
   const stars = starsFor(count);
   if (!stars) return null;
   return (
-    <XStack bg="bgLight" rounded="4" px="2" py="1" borderWidth={1} borderColor="borderStrong">
+    <XStack bg="bgLight" rounded="4" px="2" py="1">
       <Text
         fontSize={16}
         fontWeight="700"
@@ -692,37 +692,24 @@ export default function AdventureDetailsScreen() {
     activeTemplateStep != null &&
     activeTemplateStep.stepIndex === effectiveSteps.length - 1;
 
-  // How long each session is, for its row. Before `preview`: same journal, same level.
-  const stepDurations = useMemo(
+  // Each session priced once, for its row; the next one's also feeds the card and the button.
+  const previews = useMemo(
     () =>
       new Map(
-        effectiveSteps.map((s) => {
-          const { seconds } = previewQuest(
-            s.quest,
-            state.exercisesById,
-            null,
-            state.journal,
-            effectiveDifficulty,
-          );
-          return [s.stepIndex, seconds > 0 ? `≈ ${formatDurationEstimate(seconds, language)}` : ""];
-        }),
+        effectiveSteps.map((s) => [
+          s.stepIndex,
+          // At the run's difficulty, not at whatever the hero last saved on that quest: the CTA
+          // passes this level in its own URL. The journal is what the quest screen also reads.
+          previewQuest(s.quest, state.exercisesById, null, state.journal, effectiveDifficulty),
+        ]),
       ),
-    [effectiveSteps, state.exercisesById, state.journal, effectiveDifficulty, language],
+    [effectiveSteps, state.exercisesById, state.journal, effectiveDifficulty],
   );
-
-  const preview = useMemo(() => {
-    if (!activeTemplateStep) return null;
-    // At the run's difficulty, not at whatever the hero last saved on that quest: the CTA passes
-    // this level in its own URL. The journal is what the quest screen also reads, so the step
-    // card and the screen it opens no longer quote two rewards for one session.
-    return previewQuest(
-      activeTemplateStep.quest,
-      state.exercisesById,
-      null,
-      state.journal,
-      effectiveDifficulty,
-    );
-  }, [activeTemplateStep, state.exercisesById, state.journal, effectiveDifficulty]);
+  const preview = previews.get(activeTemplateStep?.stepIndex ?? -1) ?? null;
+  const durationOf = (index: number) => {
+    const seconds = previews.get(index)?.seconds ?? 0;
+    return seconds > 0 ? `≈ ${formatDurationEstimate(seconds, language)}` : "";
+  };
 
   // What it asks, in the order a hero decides by: how long, then with what. Same line as the poster.
   const metaLabel = [
@@ -735,7 +722,7 @@ export default function AdventureDetailsScreen() {
     .filter(Boolean)
     .join(" · ");
   const xpLabel = preview
-    ? t("adventures.reward_xp_per_step", { count: formatCount(language, preview.xp) })
+    ? t("quests.reward_xp", { count: formatCount(language, preview.xp) })
     : null;
 
   const nextMovements =
@@ -771,7 +758,7 @@ export default function AdventureDetailsScreen() {
     finished: finishedCount > 0,
     waiting: chapter?.waiting === true,
     start: t("adventures.start"),
-    length: finished ? "" : (stepDurations.get(activeTemplateStep?.stepIndex ?? -1) ?? ""),
+    length: finished ? "" : durationOf(activeTemplateStep?.stepIndex ?? -1),
   });
   const caption = isStarting ? String(t("quests.starting")) : verb;
   const startButton = (
@@ -839,7 +826,9 @@ export default function AdventureDetailsScreen() {
   return (
     <YStack flex={1} bg="background">
       {/* A second button in the bar below (48 and its gap) must not cover the end of the page. */}
-      <ScrollView contentContainerStyle={{ paddingBottom: run || chapter?.waiting ? 160 : 100 }}>
+      <ScrollView
+        contentContainerStyle={{ paddingBottom: (run && origin) || chapter?.waiting ? 160 : 100 }}
+      >
         <YStack p="5" pt={insets.top + 12} gap="4">
           <XStack items="center" justify="space-between" gap="2">
             {/* Same rule as the exercises header: only the title gives way. Yoga's flexShrink
@@ -894,7 +883,7 @@ export default function AdventureDetailsScreen() {
           </XStack>
 
           {state.status === "error" ? (
-            <Card bg="surface">
+            <Card bg="surface" borderWidth={0}>
               <YStack gap="2">
                 <Text fontWeight="700" fontSize={16} color="text">
                   {t("adventures.load_error")}
@@ -921,14 +910,8 @@ export default function AdventureDetailsScreen() {
             // This screen used to render a back button on an empty background while loading —
             // the worst loading state in the audit. Reserve the hero card and the step list.
             <YStack gap="4">
-              <SkeletonCard>
-                <Skeleton height={180} />
-                <Skeleton height={24} width="60%" />
-                <Skeleton height={16} width="80%" />
-              </SkeletonCard>
-              <SkeletonCard>
-                <Skeleton height={160} />
-              </SkeletonCard>
+              <Skeleton height={240} />
+              <Skeleton height={160} />
             </YStack>
           ) : null}
 
@@ -1138,7 +1121,7 @@ export default function AdventureDetailsScreen() {
                         t,
                         goal,
                       )}
-                      duration={stepDurations.get(s.stepIndex) ?? ""}
+                      duration={durationOf(s.stepIndex)}
                       xp={next ? xpLabel : null}
                       // The button's own door, so it asks about the missing bar too.
                       onContinue={onStart}
@@ -1222,8 +1205,8 @@ export default function AdventureDetailsScreen() {
                 </AppButton>
               ) : null}
               {startButton}
-              {/* Opened from Home, the back arrow goes Home: this is the way to the other adventures. */}
-              {run ? (
+              {/* Opened from Home or the Journal the back arrow returns there: this is the only way on. */}
+              {run && origin ? (
                 <AppButton
                   testID="adventure-see-all"
                   variant="outline"

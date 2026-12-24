@@ -29,11 +29,14 @@ const SHADOW = {
 function Words({
   title,
   headline,
+  unit,
   subline,
   onArt,
 }: {
   title: string | null;
   headline: string | null;
+  /** "weeks", small beside its figure. */
+  unit: string | null;
   subline: string | null;
   onArt: boolean;
 }) {
@@ -59,16 +62,30 @@ function Words({
         </YStack>
       ) : null}
       {headline ? (
-        <Text
-          testID="adventure-card-headline"
-          fontFamily="heading"
-          fontWeight="700"
-          fontSize={headline.length > 12 ? 26 : 36}
-          color="text"
-          style={style}
-        >
-          {headline}
-        </Text>
+        <XStack items="flex-end" flexWrap="wrap" columnGap="1-5">
+          <Text
+            testID="adventure-card-headline"
+            fontFamily="heading"
+            fontWeight="700"
+            fontSize={unit ? 40 : headline.length > 12 ? 26 : 36}
+            color="text"
+            style={style}
+          >
+            {headline}
+          </Text>
+          {unit ? (
+            <Text
+              fontFamily="heading"
+              fontWeight="700"
+              fontSize={18}
+              color="text"
+              pb="1-5"
+              style={style}
+            >
+              {unit}
+            </Text>
+          ) : null}
+        </XStack>
       ) : null}
       {subline ? (
         <Text fontSize={16} color="text" style={style}>
@@ -207,6 +224,7 @@ export function ProgrammePoster({
   cover,
   title,
   headline,
+  unit = null,
   subline,
   finishedCount = 0,
   chapterLabel,
@@ -219,6 +237,7 @@ export function ProgrammePoster({
   /** Null where the page names it itself. */
   title: string | null;
   headline: string | null;
+  unit?: string | null;
   subline: string | null;
   finishedCount?: number;
   chapterLabel: string | null;
@@ -228,7 +247,9 @@ export function ProgrammePoster({
 }) {
   const { width, fontScale } = useWindowDimensions();
   const onArt = cover !== null && posterTextOnArt(enTitle, width, fontScale);
-  const words = <Words title={title} headline={headline} subline={subline} onArt={onArt} />;
+  const words = (
+    <Words title={title} headline={headline} unit={unit} subline={subline} onArt={onArt} />
+  );
   const below = onArt ? null : words;
 
   return (

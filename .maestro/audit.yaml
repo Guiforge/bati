@@ -66,11 +66,27 @@ tags:
     timeout: 30000
     optional: true
 - takeScreenshot: 05-adventures
-- tapOn:
-    id: "adventure-poster-open"
-    optional: true
-- waitForAnimationToEnd:
-    timeout: 4000
+# The big card is not always there (nothing under way, something finished): open a row then.
+- runFlow:
+    when:
+      visible:
+        id: "adventure-poster-open"
+    commands:
+      - tapOn:
+          id: "adventure-poster-open"
+- runFlow:
+    when:
+      visible:
+        id: "adventures-screen"
+    commands:
+      - tapOn:
+          id: "adventures-adventure-line"
+          index: 0
+# Not optional: the shots below must be of a programme's page.
+- extendedWaitUntil:
+    visible:
+      text: "Program(me)?|Programa|Программа|训练计划"
+    timeout: 8000
 - takeScreenshot: 06-adventure-detail
 - scroll
 - waitForAnimationToEnd:

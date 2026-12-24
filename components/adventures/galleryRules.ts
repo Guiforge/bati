@@ -2,6 +2,7 @@ import type { TFunction } from "i18next";
 import { type GoalFilter, goalOf, PROGRAMMES } from "@/constants/adventureShelves";
 import { type Adventure, adventureOrder } from "@/db/adventures";
 import type { Chapter } from "@/db/chapters";
+import { adventureWeeks } from "@/db/estimate";
 import { USER_QUEST_AUTHOR } from "@/db/quests";
 
 /** A goal to train for, the finished ones, or everything (null). */
@@ -50,14 +51,6 @@ export function gallerySections({
 }) {
   const isPast = (a: Adventure) => (finishedCounts.get(a.id) ?? 0) > 0;
   const chapterOf = (a: Adventure) => chapters.find((c) => c.adventure.id === a.id);
-  const goal = picked === "done" ? null : picked;
-  const wanted = (a: Adventure) => goal === null || goalOf(a)?.filter === goal;
-  // Under way first (the newest run leads), then the rest in `adventureOrder`.
-  const order = (list: Adventure[]) =>
-    adventureOrder(list, newestRun, finishedCounts).sort(
-      (a, b) => Number(runningIds.has(b.id)) - Number(runningIds.has(a.id)),
-    );
-  const game = adventures.filter((a) => a.author !== USER_QUEST_AUTHOR);
   // The hero's own count too: the "Finished" chip must never open an empty list. One they retired
   // stays gone.
   const finished = adventures.filter(
@@ -65,16 +58,27 @@ export function gallerySections({
       isPast(a) && !runningIds.has(a.id) && (a.author !== USER_QUEST_AUTHOR || a.isActive === 1),
   );
   const hasDone = finished.length > 0;
+  // Its chip leaves with the last finished one (replayed): back to "All", not an empty screen.
+  const shown = picked === "done" && !hasDone ? null : picked;
+  const goal = shown === "done" ? null : shown;
+  const wanted = (a: Adventure) => goal === null || goalOf(a)?.filter === goal;
+  // Under way first (the newest run leads), then the rest in `adventureOrder`.
+  const order = (list: Adventure[]) =>
+    adventureOrder(list, newestRun, finishedCounts).sort(
+      (a, b) => Number(runningIds.has(b.id)) - Number(runningIds.has(a.id)),
+    );
+  const game = adventures.filter((a) => a.author !== USER_QUEST_AUTHOR);
   const past = order(finished.filter(wanted));
   // A new hero: nothing under way, nothing finished.
   const newcomer = runningIds.size === 0 && finishedCounts.size === 0;
 
-  if (picked === "done") {
+  if (shown === "done") {
     return {
       featured: undefined,
       following: undefined,
       newcomer,
       hasDone,
+      picked: shown,
       soon: false,
       sections: past.length > 0 ? [{ id: "past" as SectionId, list: past }] : [],
     };
@@ -140,6 +144,7 @@ export function gallerySections({
     following,
     newcomer,
     hasDone,
+    picked: shown,
     soon: goal === null,
     sections: sections.filter((s) => s.list.length > 0),
   };
@@ -173,4 +178,21 @@ export function posterHeadline(t: TFunction, words: ReturnType<typeof posterWord
     };
   }
   return null;
+}
+
+/** A road not begun, as one big figure with its unit beside it: weeks once the pace is read. */
+export function newHeadline(t: TFunction, steps: number, pace: number | null | undefined) {
+  if (pace === undefined) {
+    return {
+      headline: String(steps),
+      unit: t("adventures.unit_sessions", { count: steps }),
+      subline: null,
+    };
+  }
+  const count = adventureWeeks(steps, pace ?? undefined);
+  return {
+    headline: `≈ ${count}`,
+    unit: t("adventures.unit_weeks", { count }),
+    subline: t("adventures.steps", { count: steps }),
+  };
 }

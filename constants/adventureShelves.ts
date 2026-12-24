@@ -119,3 +119,6 @@ export function goalOf(adventure: { author: string | null; enTitle: string }) {
  * goal when its programme ships (`__tests__/adventure-shelves.test.ts`).
  */
 export const SOON = ["cardio", "calisthenics"] as const;
+
+/** A row's big session count joins its other lines on a narrow screen or at a large font. */
+export const stacksRow = (width: number, fontScale: number) => width < 360 || fontScale >= 1.2;

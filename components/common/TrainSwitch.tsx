@@ -37,7 +37,7 @@ export function TrainSwitch({ active }: { active: (typeof SIDES)[number]["id"] }
             shrink={1}
             minH={44}
             px="1"
-            gap="1"
+            gap={5}
             items="center"
             justify="center"
             rounded="2"

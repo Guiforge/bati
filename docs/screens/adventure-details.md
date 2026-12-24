@@ -45,7 +45,8 @@ Adventure Details is the campaign hub. It shows:
 - Sessions are rows: marker or number, painting, title, muscles and length. The next one is on a
   lighter ground, with its movements at the hero's own rung (swaps included), its length and XP.
   During a run the walked sessions fold into one line ("Sessions 1 to 4 done", `adventure-done-steps`).
-- The pinned button says the length: "Continue · ≈ 16 min".
+- The pinned button says the length: "Continue · ≈ 16 min". "See all programmes" sits under it only
+  on a page opened from Home or the Journal, where the back arrow leads elsewhere.
 - A session of this playthrough done today (`stepDoneToday`): "Done for today. The next one waits for
   you tomorrow." stands above the button, which turns to an outline. Nothing is blocked. The session's
   own quest screen, where the victory's "Continue" lands, says the same.

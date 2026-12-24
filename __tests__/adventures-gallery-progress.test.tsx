@@ -6,15 +6,15 @@ import "@/i18n";
 import config from "@/tamagui.config";
 
 /**
- * Every adventure under way shows its own progress on its poster. A hero can have a game
- * adventure and one of their own going at once (`docs/gameplay/adventures.md`), and the step track
- * used to be filled for the newest run only: the older poster stayed empty and never moved.
+ * The programmes gallery: one big card (the run under way, or the programme a new hero is offered),
+ * the others as rows. A hero can have a game adventure and one of their own going at once
+ * (`docs/gameplay/adventures.md`): each reads its own progress.
  */
 
 jest.mock("@/hooks/useSetAside");
 jest.mock("@/db/client", () => ({ db: {}, schema: {}, runMigrations: jest.fn() }));
 jest.mock("expo-router", () => ({
-  useRouter: () => ({ push: jest.fn(), replace: jest.fn(), back: jest.fn() }),
+  useRouter: () => ({ push: (...a: unknown[]) => mockPush(...a) }),
   useLocalSearchParams: () => ({}),
   useFocusEffect: (effect: () => void) => {
     const React = require("react");
@@ -57,33 +57,49 @@ jest.mock("@legendapp/list/react-native", () => ({
 
 type Progress = { adventureId: number; completedCount: number; currentIndex: number };
 
+jest.mock("@/components/common/Toast", () => ({ useToast: () => ({ showError: jest.fn() }) }));
+
 const mockAdventures = jest.fn();
+const mockStartRun = jest.fn();
+const mockLeaveRun = jest.fn();
+const mockPush = jest.fn();
 let mockFinished = new Map<number, number>();
 /** What the gallery reads for the runs under way: every run, newest first. */
 const mockProgress = jest.fn<Promise<Progress[]>, []>();
 
-/**
- * The old single-run read, answering for the newest run only. The fixed screen no longer calls
- * it; it stays mocked so the suite is red on a screen that still does.
- */
-const mockNewestOnly = async () => {
-  const [newest] = await mockProgress();
-  if (!newest) return null;
-  const status = (i: number) =>
-    i < newest.completedCount ? "completed" : i === newest.currentIndex ? "active" : "locked";
-  const steps = [0, 1, 2].map((stepIndex) => ({ stepIndex, status: status(stepIndex) }));
-  return {
-    adventureId: newest.adventureId,
-    activeRun: { run: {}, steps, activeStep: steps.find((s) => s.status === "active") ?? null },
-  };
+/** The run of one adventure, as its own progress says it. */
+const mockRun = async (adventureId: number) => {
+  const run = (await mockProgress()).find((p) => p.adventureId === adventureId);
+  if (!run) return null;
+  const steps = [0, 1, 2].map((stepIndex) => ({
+    id: 40 + stepIndex,
+    stepIndex,
+    questId: 100 + stepIndex,
+    status:
+      stepIndex < run.completedCount
+        ? "completed"
+        : stepIndex === run.currentIndex
+          ? "active"
+          : "locked",
+    completedAt: stepIndex < run.completedCount ? mockDoneAt : null,
+  }));
+  return { run: {}, steps, activeStep: steps.find((s) => s.status === "active") ?? null };
 };
+let mockDoneAt = new Date(1_000);
 
 jest.mock("@/db", () => ({
   ...jest.requireActual("@/db"),
   listExercises: () => Promise.resolve([]),
-  previewQuests: () => Promise.resolve(new Map()),
   listAdventures: () => mockAdventures(),
-  getAnyActiveAdventureRun: () => mockNewestOnly(),
+  getActiveAdventureRun: (id: number) => mockRun(id),
+  getAdventureDetails: async () => ({
+    steps: [0, 1, 2].map((stepIndex) => ({ stepIndex, quest: { exercises: [] } })),
+  }),
+  offeredFirstStep: async () => null,
+  missingStepQuests: async () => [],
+  previewQuest: () => ({ seconds: 960, xp: 0, movements: [] }),
+  startAdventureRun: (...a: unknown[]) => mockStartRun(...a),
+  leaveAdventureRun: (...a: unknown[]) => mockLeaveRun(...a),
   activeRunProgress: () => mockProgress(),
   activeRunAdventureIds: async () => new Set((await mockProgress()).map((p) => p.adventureId)),
   getFinishedRunCountsByAdventure: () => Promise.resolve(mockFinished),
@@ -91,12 +107,15 @@ jest.mock("@/db", () => ({
 }));
 const mockChapters = jest.fn(async (): Promise<unknown[]> => []);
 jest.mock("@/db/chapters", () => ({ listChapters: () => mockChapters() }));
+jest.mock("@/db/quests", () => ({
+  ...jest.requireActual("@/db/quests"),
+  loadSlotJournal: async () => ({ served: new Map(), replaced: new Map(), history: new Map() }),
+}));
 jest.mock("@/db/questConfig", () => ({
-  getAllQuestConfigs: () => Promise.resolve(new Map()),
   startingDifficulty: () => "medium",
 }));
 jest.mock("@/db/preferences", () => ({
-  preferences: { getTrainingLevel: async () => "regular" },
+  preferences: { getTrainingLevel: async () => "regular", getOwnedEquipment: async () => null },
 }));
 
 const quest = (id: number, title: string) => ({
@@ -136,256 +155,191 @@ async function mount() {
   );
 }
 
-/** Each poster's progress label by its title, undefined when the poster carries none. */
-const progressByTitle = () =>
-  Object.fromEntries(
-    ["The Long Road", "Bare Road"].map((title) => {
-      const card = screen
-        .queryAllByTestId("adventures-adventure-card")
-        .find((c) => within(c).queryByText(title));
-      const track = card ? within(card).queryAllByLabelText(/^Session \d of \d$/)[0] : undefined;
-      return [title, track?.props.accessibilityLabel];
-    }),
-  );
+/** Headers, the big card (#), the chapter announced (>), rows (-), the coming line, in order. */
+const shown = () =>
+  screen
+    .getAllByTestId(/^adventures-(adventure-(card|line)|next-up|[a-z]+-header|soon)$/)
+    .map((node) => {
+      const id = node.props.testID as string;
+      if (id === "adventures-adventure-card") {
+        return `#${within(within(node).getByTestId("adventure-card-title")).getByRole("header").props.children}`;
+      }
+      if (id === "adventures-adventure-line") {
+        return `-${(node.props.accessibilityLabel as string).split(", ")[0]}`;
+      }
+      if (id === "adventures-next-up") return `>${node.props.accessibilityLabel}`;
+      return id.replace("adventures-", "");
+    });
+
+const gallery = [
+  { ...adventure(1, "The Squire's Path"), stepsCount: 5 },
+  adventure(2, "The Golem"),
+  { ...adventure(3, "The Last Nail"), stepsCount: 12 },
+  { ...adventure(4, "The Mine"), author: "hero", isActive: 1 },
+];
+const squire = "Ease into training";
+const golem = "Test yourself in two sessions";
+const nail = "Work towards a real push-up";
 
 beforeEach(() => {
-  mockAdventures.mockResolvedValue([adventure(1, "The Long Road"), adventure(2, "Bare Road")]);
+  mockAdventures.mockResolvedValue(gallery);
+  mockProgress.mockResolvedValue([]);
+  mockFinished = new Map();
+  mockDoneAt = new Date(1_000);
+  mockStartRun.mockReset();
+  mockLeaveRun.mockReset().mockResolvedValue(undefined);
+  mockPush.mockClear();
 });
 
-describe("the step track of an adventure under way", () => {
-  test("two runs under way: each poster reads its own progress", async () => {
-    // The newest run is first, as the gallery reads them.
-    mockProgress.mockResolvedValue([
-      { adventureId: 2, completedCount: 1, currentIndex: 1 },
-      { adventureId: 1, completedCount: 2, currentIndex: 2 },
-    ]);
-    await mount();
-    await screen.findByText("The Long Road");
+const open = async () => {
+  await mount();
+  await screen.findByTestId("adventures-soon");
+};
 
-    expect(progressByTitle()).toEqual({
-      "The Long Road": "Session 3 of 3",
-      "Bare Road": "Session 2 of 3",
-    });
+test("a new hero is offered a programme to begin, then the short ones", async () => {
+  await open();
+  expect(shown()).toEqual([
+    "newcomer-header",
+    `#${nail}`,
+    "short-header",
+    `-${squire}`,
+    `-${golem}`,
+    "yours-header",
+    "-The Mine",
+    "soon",
+  ]);
+  expect(await screen.findByText("Start · ≈ 16 min")).toBeTruthy();
+});
+
+test("the run under way takes the big card, its button opens the run step", async () => {
+  mockProgress.mockResolvedValue([{ adventureId: 1, completedCount: 1, currentIndex: 1 }]);
+  // What the tap reads has walked one step further than what the card was drawn with.
+  mockStartRun.mockImplementation(async () => {
+    const run = await mockRun(1);
+    return { ...run, activeStep: null, steps: [{ id: 42, questId: 102, status: "active" }] };
   });
+  await open();
 
-  test("one run under way: only its poster carries a progress", async () => {
-    mockProgress.mockResolvedValue([{ adventureId: 1, completedCount: 1, currentIndex: 1 }]);
-    await mount();
-    await screen.findByText("The Long Road");
+  expect(shown().slice(0, 2)).toEqual([`#${squire}`, "programmes-header"]);
+  expect(await screen.findByText("Session 2")).toBeTruthy();
+  expect(screen.getByLabelText("Session 2 of 3")).toBeTruthy();
 
-    expect(progressByTitle()).toEqual({
-      "The Long Road": "Session 2 of 3",
-      "Bare Road": undefined,
-    });
-  });
-
-  test("no run under way: no poster carries a progress", async () => {
-    mockProgress.mockResolvedValue([]);
-    await mount();
-    await screen.findByText("The Long Road");
-
-    expect(progressByTitle()).toEqual({ "The Long Road": undefined, "Bare Road": undefined });
+  await userEvent.press(screen.getByText("Continue · ≈ 16 min"));
+  // The run is read again at the tap, and the step's id travels, or nothing would advance.
+  expect(mockStartRun).toHaveBeenCalledWith({ adventureId: 1 });
+  expect(mockPush).toHaveBeenCalledWith("/quests/102?level=medium&runStepId=42&adventureId=1", {
+    withAnchor: true,
   });
 });
 
-describe("the sections", () => {
-  /** Headers, posters (#title), rows (-title), chapter rows (>title), the coming line, in order. */
-  const shown = () =>
-    screen
-      .getAllByTestId(/^adventures-(adventure-(card|line)|chapter-row|[a-z]+-header|soon)$/)
-      .map((node) => {
-        const id = node.props.testID as string;
-        if (id === "adventures-adventure-card") {
-          return `#${within(node).getAllByText(/^(The .*)$/)[0]?.props.children}`;
-        }
-        if (id === "adventures-adventure-line") {
-          return `-${(node.props.accessibilityLabel as string).split(", ")[1]}`;
-        }
-        if (id === "adventures-chapter-row") {
-          return `>${(node.props.accessibilityLabel as string).split(", ")[1]}`;
-        }
-        return id.replace("adventures-", "");
-      });
+test("the run under way can be stopped from the card, once confirmed", async () => {
+  mockProgress.mockResolvedValue([{ adventureId: 1, completedCount: 1, currentIndex: 1 }]);
+  await open();
 
-  const gallery = [
-    { ...adventure(1, "The Squire's Path"), enDescription: "d1" },
-    { ...adventure(2, "The Golem"), enDescription: "d2" },
-    { ...adventure(3, "The Highest Branch"), enDescription: "d3" },
-    { ...adventure(4, "The Mine"), enDescription: "d4", author: "hero", isActive: 1 },
-  ];
+  await userEvent.press(await screen.findByLabelText("Stop this programme"));
+  await userEvent.press(screen.getByTestId("confirm-dialog-cancel"));
+  expect(mockLeaveRun).not.toHaveBeenCalled();
 
-  afterEach(() => {
-    mockFinished = new Map();
+  await userEvent.press(screen.getByTestId("adventures-leave"));
+  mockProgress.mockResolvedValue([]);
+  await userEvent.press(screen.getByTestId("confirm-dialog-confirm"));
+  expect(mockLeaveRun).toHaveBeenCalledWith(1);
+  // The gallery is read again: a hero with nothing under way is offered one to begin.
+  expect(await screen.findByText("Start · ≈ 16 min")).toBeTruthy();
+  expect(screen.queryByTestId("adventures-leave")).toBeNull();
+});
+
+test("two runs under way: the newest on the card, the other a row with its own progress", async () => {
+  mockProgress.mockResolvedValue([
+    { adventureId: 2, completedCount: 1, currentIndex: 1 },
+    { adventureId: 1, completedCount: 2, currentIndex: 2 },
+  ]);
+  await open();
+
+  expect(shown().slice(0, 3)).toEqual([`#${golem}`, "active-header", `-${squire}`]);
+  expect(screen.getByText("Session 3 of 5")).toBeTruthy();
+});
+
+test("today's session done: the card counts what is walked and names the next one", async () => {
+  mockDoneAt = new Date();
+  mockProgress.mockResolvedValue([{ adventureId: 1, completedCount: 1, currentIndex: 1 }]);
+  await open();
+
+  expect(await screen.findByText("1 of 3")).toBeTruthy();
+  expect(screen.getByTestId("adventure-done-today")).toBeTruthy();
+  expect(screen.getByText("Session 2 · ≈ 16 min")).toBeTruthy();
+  expect(screen.queryByText(/^Continue/)).toBeNull();
+});
+
+test("Finished shows the finished ones alone, and is offered only once there is one", async () => {
+  await open();
+  expect(screen.queryByTestId("adventures-filter-done")).toBeNull();
+
+  mockFinished = new Map([[2, 2]]);
+  await screen.unmount();
+  await open();
+  await userEvent.press(screen.getByTestId("adventures-filter-done"));
+  expect(shown()).toEqual(["past-header", `-${golem}`]);
+});
+
+test("a goal keeps its adventures and what is under way, and All brings the rest back", async () => {
+  mockProgress.mockResolvedValue([{ adventureId: 1, completedCount: 1, currentIndex: 1 }]);
+  await open();
+
+  await userEvent.press(screen.getByTestId("adventures-filter-strength"));
+  expect(shown()).toEqual([`#${squire}`, "programmes-header", `-${nail}`]);
+
+  await userEvent.press(screen.getByTestId("adventures-filter-all"));
+  expect(shown()).toContain("-The Mine");
+});
+
+describe("with a second chapter", () => {
+  const second = adventure(9, "The Second");
+  const chapter = (waiting: boolean) => ({
+    adventure: second,
+    number: 2,
+    after: gallery[2],
+    begun: false,
+    waiting,
+    byJournal: false,
+  });
+  beforeEach(() => mockAdventures.mockResolvedValue([...gallery, second]));
+  afterEach(() => mockChapters.mockResolvedValue([]));
+
+  test("after the card's programme it is announced under it, once", async () => {
+    mockChapters.mockResolvedValue([chapter(true)]);
+    await open();
+
+    expect(shown().slice(0, 3)).toEqual(["newcomer-header", `#${nail}`, ">Next: The Second"]);
+    expect(screen.getByText("Chapter 1 of 2")).toBeTruthy();
   });
 
-  test("a new hero meets the programmes first, then the short adventures as rows", async () => {
-    mockAdventures.mockResolvedValue(gallery);
-    mockProgress.mockResolvedValue([]);
-    await mount();
-    await screen.findByText("The Golem");
+  test("chapter 1 finished, it is a row that says its chapter", async () => {
+    mockChapters.mockResolvedValue([chapter(false)]);
+    mockFinished = new Map([[3, 1]]);
+    // "Over weeks" holds the programmes: the second chapter is one by its title only.
+    await open();
+    expect(screen.getByLabelText(/^The Second, Chapter 2 of 2/)).toBeTruthy();
+  });
+});
 
-    expect(shown()).toEqual([
-      "programmes-header",
-      "#The Highest Branch",
-      "soon",
-      "short-header",
-      "-The Squire's Path",
-      "-The Golem",
-      "yours-header",
-      "#The Mine",
-    ]);
-    expect(screen.getByText("Coming soon: cardio and calisthenics")).toBeTruthy();
+describe("the boss", () => {
+  const branch = {
+    ...adventure(3, "The Highest Branch"),
+    kind: "boss",
+    bossImagePath: "assets/images/bosses/stone_golem.webp",
+  };
+
+  test("a programme shows the painted monster at its end, without its name", async () => {
+    mockAdventures.mockResolvedValue([branch]);
+    await open();
+    const medallion = await screen.findByTestId("adventure-boss-medallion");
+    expect(medallion.props.accessibilityLabel).toBe("A boss at the end");
   });
 
-  test("a goal keeps its adventures and what is under way, and All brings the rest back", async () => {
-    mockAdventures.mockResolvedValue(gallery);
-    mockProgress.mockResolvedValue([{ adventureId: 1, completedCount: 1, currentIndex: 1 }]);
-    await mount();
-    await screen.findByText("Work towards your first pull-up");
-
-    await userEvent.press(screen.getByTestId("adventures-filter-strength"));
-    expect(shown()).toEqual([
-      "active-header",
-      "#The Squire's Path",
-      "programmes-header",
-      "#The Highest Branch",
-    ]);
-
-    await userEvent.press(screen.getByTestId("adventures-filter-full_body"));
-    expect(shown()).toEqual(["active-header", "#The Squire's Path", "short-header", "-The Golem"]);
-
-    await userEvent.press(screen.getByTestId("adventures-filter-all"));
-    expect(shown()).toContain("#The Mine");
-  });
-
-  test("under way leads once, and a finished one moves to the past", async () => {
-    mockAdventures.mockResolvedValue(gallery);
-    mockFinished = new Map([
-      [1, 1],
-      [2, 2],
-    ]);
-    mockProgress.mockResolvedValue([{ adventureId: 2, completedCount: 1, currentIndex: 1 }]);
-    await mount();
-    await screen.findByText("The Golem");
-
-    expect(shown()).toEqual([
-      "active-header",
-      "#The Golem",
-      "programmes-header",
-      "#The Highest Branch",
-      "soon",
-      "yours-header",
-      "#The Mine",
-      "past-header",
-      "-The Squire's Path",
-    ]);
-  });
-
-  test("everything finished: every adventure is still there, as a row", async () => {
-    mockAdventures.mockResolvedValue(gallery.slice(0, 3));
-    mockFinished = new Map([
-      [1, 1],
-      [2, 1],
-      [3, 1],
-    ]);
-    mockProgress.mockResolvedValue([]);
-    await mount();
-    await screen.findByText("The Golem");
-
-    expect(shown()).toEqual([
-      "soon",
-      "past-header",
-      "-The Squire's Path",
-      "-The Golem",
-      "-The Highest Branch",
-    ]);
-  });
-
-  describe("with a second chapter", () => {
-    const second = { ...adventure(9, "The Second"), enDescription: "d9" };
-    const chapter = (waiting: boolean) => ({
-      adventure: second,
-      number: 2,
-      after: gallery[2],
-      begun: false,
-      waiting,
-      byJournal: false,
-    });
-    afterEach(() => mockChapters.mockResolvedValue([]));
-
-    test("its turn not come, it hangs inside the chapter before's card, numbered", async () => {
-      mockAdventures.mockResolvedValue([...gallery, second]);
-      mockChapters.mockResolvedValue([chapter(true)]);
-      mockProgress.mockResolvedValue([]);
-      await mount();
-      await screen.findByText("The Golem");
-      expect(shown().slice(0, 3)).toEqual([
-        "programmes-header",
-        "#The Highest Branch",
-        ">The Second",
-      ]);
-      expect(screen.getByText("Chapter 1 of 2")).toBeTruthy();
-      // Its place under the poster says the order; the words are for a screen reader.
-      expect(screen.getByTestId("adventures-chapter-row").props.accessibilityLabel).toBe(
-        "Chapter 2, The Second, After chapter 1",
-      );
-      // One card for the series: the second chapter is not a poster of its own.
-      expect(screen.getAllByText("The Second")).toHaveLength(1);
-    });
-
-    test("under way, the series still travels as one card at the top", async () => {
-      mockAdventures.mockResolvedValue([...gallery, second]);
-      mockChapters.mockResolvedValue([chapter(true)]);
-      mockProgress.mockResolvedValue([{ adventureId: 3, completedCount: 7, currentIndex: 7 }]);
-      await mount();
-      await screen.findByText("The Golem");
-      expect(shown().slice(0, 3)).toEqual(["active-header", "#The Highest Branch", ">The Second"]);
-    });
-
-    test("open by the journal, chapter 1 still leads, the same shape as every series", async () => {
-      mockAdventures.mockResolvedValue([...gallery, second]);
-      mockChapters.mockResolvedValue([chapter(false)]);
-      mockProgress.mockResolvedValue([]);
-      await mount();
-      await screen.findByText("The Golem");
-      expect(shown().slice(0, 3)).toEqual([
-        "programmes-header",
-        "#The Highest Branch",
-        ">The Second",
-      ]);
-      expect(screen.queryByText(/After chapter 1/)).toBeNull();
-    });
-
-    test("chapter 1 played, the series stays one card and the row says so", async () => {
-      mockAdventures.mockResolvedValue([...gallery, second]);
-      mockChapters.mockResolvedValue([chapter(false)]);
-      mockFinished = new Map([[3, 1]]);
-      mockProgress.mockResolvedValue([]);
-      await mount();
-      await screen.findByText("The Golem");
-      const row = screen.getByTestId("adventures-chapter-row");
-      expect(row.props.accessibilityLabel).toBe("Chapter 1, Work towards your first pull-up, ★");
-      expect(screen.queryByTestId("adventures-past-header")).toBeNull();
-    });
-  });
-
-  describe("the boss", () => {
-    test("a programme shows the painted monster at its end, without its name", async () => {
-      mockAdventures.mockResolvedValue([
-        { ...gallery[2], kind: "boss", bossImagePath: "assets/images/bosses/stone_golem.webp" },
-      ]);
-      mockProgress.mockResolvedValue([]);
-      await mount();
-      const medallion = await screen.findByTestId("adventure-boss-medallion");
-      expect(medallion.props.accessibilityLabel).toBe("A boss at the end");
-    });
-
-    test("a route promises no one", async () => {
-      mockAdventures.mockResolvedValue([gallery[2]]);
-      mockProgress.mockResolvedValue([]);
-      await mount();
-      await screen.findByText("The Highest Branch");
-      expect(screen.queryByTestId("adventure-boss-medallion")).toBeNull();
-    });
+  test("a route promises no one", async () => {
+    mockAdventures.mockResolvedValue([{ ...branch, kind: "route" }]);
+    await open();
+    expect(screen.queryByTestId("adventure-boss-medallion")).toBeNull();
   });
 });

@@ -3,7 +3,7 @@ title: Adventure Details
 type: screen
 route: /adventures/[id]
 status: active
-updated: 2026-12-19
+updated: 2026-12-24
 related: [adventures.md, quest-details.md, ../gameplay/adventures.md, ../gameplay/boss-fights.md]
 sources: ["app/(tabs)/adventures/[id].tsx", "components/adventures/ShareAdventureButton.tsx"]
 ---
@@ -40,15 +40,19 @@ Adventure Details is the campaign hub. It shows:
 
 ## Visual rules
 
-- The campaign title sits on the art (a Récitatif), with its stars. A hero's own adventure, or one
-  without a cover, keeps its title in the card.
-- Before a start, the first step names its movements. During a run the page opens on the gallery's
-  gold segments and the next session: its name, its movements at the hero's own rung (swaps
-  included), its length and XP. The goal stays, the pitch and the kit leave, and the walked steps fold.
+- The page opens on the gallery's big card (`ProgrammePoster`): title, "Session 5 of 12", bar and boss.
+  Not begun, a programme's card says its weeks and sessions, as the gallery's does.
+  A hero's own adventure keeps its title, share and pencil below the painting.
+- Sessions are rows: marker or number, painting, title, muscles and length. The next one is on a
+  lighter ground, with its movements at the hero's own rung (swaps included), its length and XP.
+  During a run the walked sessions fold into one line ("Sessions 1 to 4 done", `adventure-done-steps`).
+- The pinned button says the length: "Continue · ≈ 16 min". "See all programmes" sits under it only
+  on a page opened from Home or the Journal, where the back arrow leads elsewhere.
 - A session of this playthrough done today (`stepDoneToday`): "Done for today. The next one waits for
   you tomorrow." stands above the button, which turns to an outline. Nothing is blocked. The session's
   own quest screen, where the victory's "Continue" lands, says the same.
 - A programme says under its heading that the same sessions come back and the hero is what changes.
+- During a run the boss panel sits after the sessions, where the road ends.
 - The boss panel boasts until it is hit, then says what the hero has taken from it. Each painting is
   framed on its face (`focusOf`).
 - The last step of a boss adventure wears the BOSS tag.
@@ -68,8 +72,9 @@ Adventure Details is the campaign hub. It shows:
 - Start a new adventure.
 - Continue the next step of an existing run.
 - Review what’s coming next in the campaign.
-- Leave the playthrough under way ("Laisser la partie"): an outline button (`adventure-leave`)
-  after the last step, shown only with an active run, behind a confirmation dialog that is not
+- Stop the programme under way ("Arrêter ce programme"): an outline button (`adventure-leave`)
+  after the last step, and "…" beside Continue on the gallery's big card (`adventures-leave`), both
+  through `useLeaveAdventure`, shown only with an active run, behind a confirmation dialog that is not
   destructive. Nothing is shown as failed; the page goes back to its no-run state and the hero can
   start again from the first session.
 

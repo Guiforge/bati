@@ -3,7 +3,7 @@ title: Adventures Gallery
 type: screen
 route: /adventures
 status: active
-updated: 2026-12-19
+updated: 2026-12-24
 related: [adventure-details.md, ../gameplay/adventures.md]
 sources: [constants/adventureShelves.ts, app/(tabs)/adventures/index.tsx, app/(tabs)/adventures/edit.tsx]
 ---
@@ -18,37 +18,36 @@ The Adventures gallery is where you browse and choose a campaign to follow over 
 
 ## Main features on this page
 
-- **Choose a goal first**: under way on top, then the **programmes** (twelve sessions for one goal) as
-  posters, then one quiet line naming the goals to come, then the **short adventures** as rows, then the
-  hero's own, then **Past adventures** as rows, with their stars and their rematch. Nothing is folded or
-  hidden: an adventure of the game that is not listed as a programme is a short one. The programmes and the
-  goals to come are in `constants/adventureShelves.ts`; a goal leaves that line when its programme ships.
-- **The goal leads, the story follows**: every adventure of the game names what it is for
-  ("Vise ta première traction") on the art, with the story's name under it. The lines and the filter
-  each one answers are `ADVENTURE_GOALS`. A line says what the hero works towards, never a result.
-- **The art shows the exercise**: on a programme's poster a hero does it inside the story's scene (a
-  push-up in front of the forge, a pull-up on the apple branch, a yoga pose between the lanterns). An
-  empty scene told nobody what the adventure trains.
-- **The goal follows the hero**: the same line leads on Home, on the adventure's page under way and on
-  the quest screen a session opens ("Session 5 of 12", the goal under it, `getRunStepPlace`).
-- **Filter by goal** (strength, full body, cardio, yoga), one at a time. What is under way always
-  stays; a hero's own adventures show only under "All", since the app cannot tell their goal.
-- **Kit**: the card's last line ends with the equipment the steps ask for, nothing when the body is enough.
-- **Recognize the type**:
-  - standard adventure (route)
-  - boss adventure (finale vibe)
-  - event adventure (seasonal)
-- **Get a quick preview**: what kind of journey it is and roughly what it involves.
+- **One big card**: the run under way (the newest), else, for a new hero (nothing under way, nothing
+  finished), a programme to begin with, one that needs no kit. It says "Session 5" "of 12", a
+  continuous bar with the boss's face at its end, and one button, "Continue · ≈ 16 min", which opens
+  the session itself (the same door as the page's button, `useStartAdventure`). Today's session done:
+  "5 of 12 sessions done", the same line as the page, and an outline button naming the next one.
+- **The next chapter** of the card's programme is one line under it ("Next: …").
+- **Every other adventure is a row**, once: painting, goal, weeks, chapter, kit, the number of sessions.
+  Other runs first, then the programmes, the short ones, the hero's own, the finished ones. A new hero
+  meets the short ones before the programmes. The rules are pure, in `components/adventures/galleryRules.ts`.
+- **The goal leads**: every adventure of the game names what it is for ("Vise ta première traction"),
+  from `ADVENTURE_GOALS`; its story's name is on its page. A line says what the hero works towards,
+  never a result.
+- **Words on the painting** only for the covers with a calm top-left corner (`COVERS.onArt`), on a
+  screen 360 dp wide or more below a 120 % font; otherwise under it. Crops are focal points in
+  `constants/adventureShelves.ts`, never new files.
+- **Filter by goal** (strength, full body, cardio, yoga), one at a time, or **Finished** (shown once
+  something is finished, and then alone). A goal never hides what is under way; a hero's own
+  adventures show only under "All", since the app cannot tell their goal.
 - **Your adventures**: the ones the hero wrote sit under their own header, newest first, each marked
-  "Écrite par toi". Writing one starts from the header's **Create**, which opens the **[Forge](forge.md)**; the gallery no longer opens on a write button above the game's posters (an empty gallery keeps its direct one). A hero adventure whose first step lost its quest stays, with no duration or XP,
+  "Écrite par toi". Writing one starts from the header's **Create**, which opens the **[Forge](forge.md)**; the gallery no longer opens on a write button above the game's posters (an empty gallery keeps its direct one). A hero adventure whose first step lost its quest stays
   and says so. One retired on another device stays while a run of it is under way here. Every adventure
   under way sorts first.
 
 ## Visual rules
 
-- The title and next action should be the loudest elements.
-- Gallery cards should use subtle tokenized borders, not thick frames.
-- Story text should be separated from utility chips so the page scans quickly.
+- The screen and its page say "programme" for every adventure. A road not begun says "≈ 4" big with
+  "weeks" beside it. A row stacks its session count under 360 dp or from a 120 % font.
+  Under 340 dp of font-scaled width, "Create" is its hammer alone (`compactCreate`).
+- No card has a border, side bar or coloured outline. Gold only for what is earned (the bar, stars).
+- The title and the card's button are the loudest elements.
 
 ## Typical user actions
 
@@ -59,7 +58,3 @@ The Adventures gallery is where you browse and choose a campaign to follow over 
 ## What happens next
 
 Selecting an adventure opens **[Adventure Details](adventure-details.md)**.
-
-## Implementation note
-
-The gallery now uses calmer text and image treatments so the campaign choice reads as one coherent path instead of a wall of metadata.

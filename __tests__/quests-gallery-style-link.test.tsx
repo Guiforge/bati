@@ -179,12 +179,12 @@ test("a card draws the movements this hero will run, and names the gear they nee
   mockPreviews.clear();
 });
 
-// Seven served, five drawn: the gear can cut "7 exercises" off the meta line, so the row says it.
-test("past five movements the row ends on what it does not draw", async () => {
+// Seven served, three drawn: the tile says what it leaves out.
+test("past three movements the row ends on what it does not draw", async () => {
   mockPreviews.set(1, { seconds: 600, xp: 10, movements: [2, 3, 4, 5, 6, 7, 8] });
   await mount({});
   await screen.findByText("Still Grove");
 
-  expect(within(screen.getByTestId("quest-card-movements")).getByText("+2")).toBeTruthy();
+  expect(within(screen.getByTestId("quest-card-movements")).getByText("+4")).toBeTruthy();
   mockPreviews.clear();
 });

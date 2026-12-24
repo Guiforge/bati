@@ -2,7 +2,7 @@ import { XStack } from "tamagui";
 import { Text } from "@/components/common/Text";
 
 /**
- * The poster's last line: how long and how many steps on the left, the reward on the right.
+ * A line of facts on the left (length, weeks, kit), the reward on the right.
  *
  * It wraps rather than truncates. Length and steps are what a hero picks a route by, and at a
  * large font the old single row kept the XP at full width while "2 weeks" lost its ending.

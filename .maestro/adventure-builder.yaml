@@ -144,6 +144,14 @@ appId: com.guiforge.bati.dev
     direction: DOWN
 - tapOn:
     text: "Maestro tale"
+# The walked session is folded: open it to read its status.
+- scrollUntilVisible:
+    element:
+      id: "adventure-done-steps"
+    direction: DOWN
+    timeout: 15000
+- tapOn:
+    id: "adventure-done-steps"
 - scrollUntilVisible:
     element:
       id: "adventure-step-0-completed"

@@ -141,3 +141,14 @@ export function galleryOrder<T extends { id: number }>(
     .sort((a, b) => Number(isMine(b)) - Number(isMine(a)))
     .sort((a, b) => Number(pinned.has(b.id)) - Number(pinned.has(a.id)));
 }
+
+/** Narrower than this per unit of font scale, a tile's title and duration break apart. */
+const MIN_TILE_PER_SCALE = 112;
+
+/**
+ * Two tiles a row, or one when the screen or the hero's font size leaves no room for two. The 55 is
+ * the list's two 24 dp margins and the gap between the tiles.
+ */
+export function galleryColumns(width: number, fontScale: number): 1 | 2 {
+  return (Math.min(width, 520) - 55) / 2 / Math.max(fontScale, 1) >= MIN_TILE_PER_SCALE ? 2 : 1;
+}

@@ -2,15 +2,10 @@ import { render, screen, within } from "@testing-library/react-native";
 import { TamaguiProvider } from "tamagui";
 
 import AdventuresGallery from "@/app/(tabs)/adventures/index";
-import QuestsGallery from "@/app/(tabs)/quests/index";
 import "@/i18n";
 import config from "@/tamagui.config";
 
-/**
- * A card with cover art names itself on the art, in a récitatif, like Home and the session; a
- * card without one keeps the title in its body. Asserted on the tree: a title in both places
- * would still render.
- */
+/** The big card of the programmes names itself once, as a heading. */
 
 jest.mock("@/hooks/useSetAside");
 jest.mock("@/db/client", () => ({ db: {}, schema: {}, runMigrations: jest.fn() }));
@@ -51,15 +46,12 @@ jest.mock("@legendapp/list/react-native", () => ({
   },
 }));
 
-const mockQuests = jest.fn();
 const mockAdventures = jest.fn();
 
 jest.mock("@/db", () => ({
   ...jest.requireActual("@/db"),
-  listQuestTemplates: () => mockQuests(),
   listExercises: () => Promise.resolve([]),
   previewQuests: () => Promise.resolve(new Map()),
-  getEligibleQuestIds: () => Promise.resolve(new Set()),
   listAdventures: () => mockAdventures(),
   activeRunProgress: () => Promise.resolve([]),
   activeRunAdventureIds: () => Promise.resolve(new Set()),
@@ -72,12 +64,10 @@ jest.mock("@/db/questConfig", () => ({
   startingDifficulty: () => "medium",
 }));
 jest.mock("@/db/preferences", () => ({
-  preferences: { getTrainingLevel: async () => "regular" },
+  preferences: { getTrainingLevel: async () => "regular", getOwnedEquipment: async () => null },
 }));
-jest.mock("@/db/favourites", () => ({
-  getFavouriteQuestIds: () => Promise.resolve(new Set()),
-  toggleFavouriteQuest: jest.fn(),
-}));
+jest.mock("@/components/adventures/nextSession", () => ({ loadNextSession: async () => null }));
+jest.mock("@/components/common/Toast", () => ({ useToast: () => ({ showError: jest.fn() }) }));
 
 const quest = (id: number, title: string, imagePath: string | null) => ({
   id,
@@ -115,40 +105,27 @@ async function mount(ui: React.ReactElement) {
   );
 }
 
-describe("quest cards", () => {
-  test("with a cover, the title is a récitatif on the art and not in the body", async () => {
-    mockQuests.mockResolvedValue([
-      quest(1, "Iron Dawn", "assets/images/quests/unknown.webp"),
-      quest(2, "Bare Quest", null),
-    ]);
-    await mount(<QuestsGallery />);
-
-    const box = await screen.findByTestId("quest-card-title");
-    expect(within(box).getByRole("header")).toBeTruthy();
-    expect(within(box).getByText("Iron Dawn")).toBeTruthy();
-    expect(screen.getAllByText("Iron Dawn")).toHaveLength(1);
-    // No cover, no art to carry it: the title stays in the body.
-    expect(screen.getAllByTestId("quest-card-title")).toHaveLength(1);
-    expect(screen.getByText("Bare Quest")).toBeTruthy();
-  });
-});
-
-describe("adventure cards", () => {
-  test("an adventure of the game wears its goal on the art, its name once below", async () => {
+// The words sit on the painting only for the covers with a calm corner, on a wide screen with a
+// small font (`posterTextOnArt`, tested in programme-gallery-rules). Either way they are said once.
+describe("the big card", () => {
+  test("wears the goal as its heading, the second card being a row", async () => {
     mockAdventures.mockResolvedValue([
       {
-        ...adventure(1, "The Highest Branch", "assets/images/adventures/unknown.webp"),
+        ...adventure(1, "The Last Nail", "assets/images/adventures/unknown.webp"),
         author: "Admin",
       },
+      adventure(2, "Bare Road", null),
     ]);
     await mount(<AdventuresGallery />);
 
     const box = await screen.findByTestId("adventure-card-title");
-    expect(within(box).getByText("Work towards your first pull-up")).toBeTruthy();
-    expect(screen.getAllByText("The Highest Branch")).toHaveLength(1);
+    expect(within(box).getByRole("header")).toBeTruthy();
+    expect(within(box).getByText("Work towards a real push-up")).toBeTruthy();
+    expect(screen.getAllByTestId("adventure-card-title")).toHaveLength(1);
+    expect(screen.getByTestId("adventures-adventure-line")).toBeTruthy();
   });
 
-  test("the yoga programme leaves its kind to the filter, and never says Mobility", async () => {
+  test("the yoga programme never says Mobility", async () => {
     mockAdventures.mockResolvedValue([
       {
         ...adventure(1, "The Evening Lanterns", null),
@@ -158,24 +135,7 @@ describe("adventure cards", () => {
     ]);
     await mount(<AdventuresGallery />);
 
-    await screen.findByText("The Evening Lanterns");
-    // Its poster shows weeks, minutes and kit behind icons; "Yoga" is the chip above it.
-    expect(within(screen.getByTestId("adventures-adventure-card")).queryByText("Yoga")).toBeNull();
+    await screen.findByTestId("adventure-card-title");
     expect(screen.queryByText("Mobility")).toBeNull();
-  });
-
-  test("with a cover, the title is a récitatif on the art and not in the body", async () => {
-    mockAdventures.mockResolvedValue([
-      adventure(1, "The Highest Branch", "assets/images/adventures/unknown.webp"),
-      adventure(2, "Bare Road", null),
-    ]);
-    await mount(<AdventuresGallery />);
-
-    const box = await screen.findByTestId("adventure-card-title");
-    expect(within(box).getByRole("header")).toBeTruthy();
-    expect(within(box).getByText("The Highest Branch")).toBeTruthy();
-    expect(screen.getAllByText("The Highest Branch")).toHaveLength(1);
-    expect(screen.getAllByTestId("adventure-card-title")).toHaveLength(1);
-    expect(screen.getByText("Bare Road")).toBeTruthy();
   });
 });

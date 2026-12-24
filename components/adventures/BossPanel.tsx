@@ -72,13 +72,7 @@ export function BossPanel({ fight, language }: { fight: BossFight; language: App
   const isEnraged = getPhaseFromHp(hpPercent) === 4 && !isDefeated;
 
   return (
-    <YStack
-      rounded="3"
-      overflow="hidden"
-      borderWidth={1}
-      borderColor={`${isEnraged ? "error" : "borderStrong"}`}
-      bg="surface"
-    >
+    <YStack rounded="3" overflow="hidden" bg="surface">
       <YStack height={ART_HEIGHT} width="100%" position="relative">
         <Image
           // A defeated boss shows its fallen painting — the panel becomes proof, not threat.

@@ -1,11 +1,18 @@
 import { useRouter } from "expo-router";
 import { useTranslation } from "react-i18next";
+import { useWindowDimensions } from "react-native";
 import { XStack } from "tamagui";
 import { Text } from "@/components/common/Text";
+import { CalendarDays, Clock } from "@/components/icons";
 
 const SIDES = [
-  { id: "quests", href: "/quests", labelKey: "home.sessions" },
-  { id: "adventures", href: "/adventures", labelKey: "adventures.programmes_section" },
+  { id: "quests", href: "/quests", labelKey: "home.sessions", Icon: Clock },
+  {
+    id: "adventures",
+    href: "/adventures",
+    labelKey: "adventures.programmes_section",
+    Icon: CalendarDays,
+  },
 ] as const;
 
 /**
@@ -15,19 +22,11 @@ const SIDES = [
 export function TrainSwitch({ active }: { active: (typeof SIDES)[number]["id"] }) {
   const { t } = useTranslation();
   const router = useRouter();
+  // The words come first: at a large font the icons leave them the width.
+  const icons = useWindowDimensions().fontScale < 1.2;
   return (
-    <XStack
-      flex={1}
-      minW={0}
-      p={3}
-      gap={3}
-      bg="surface"
-      borderWidth={1}
-      borderColor="borderStrong"
-      rounded="3"
-      accessibilityRole="tablist"
-    >
-      {SIDES.map(({ id, href, labelKey }) => {
+    <XStack flex={1} minW={0} p={3} gap={3} bg="surface" rounded="3" accessibilityRole="tablist">
+      {SIDES.map(({ id, href, labelKey, Icon }) => {
         const on = id === active;
         return (
           <XStack
@@ -38,6 +37,7 @@ export function TrainSwitch({ active }: { active: (typeof SIDES)[number]["id"] }
             shrink={1}
             minH={44}
             px="1"
+            gap={5}
             items="center"
             justify="center"
             rounded="2"
@@ -48,6 +48,7 @@ export function TrainSwitch({ active }: { active: (typeof SIDES)[number]["id"] }
             accessibilityRole="tab"
             accessibilityState={{ selected: on }}
           >
+            {icons ? <Icon size={15} color={on ? "primaryText" : "textSecondary"} /> : null}
             <Text
               fontFamily="heading"
               fontWeight="700"

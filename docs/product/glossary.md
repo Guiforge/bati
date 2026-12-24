@@ -68,7 +68,7 @@ mid-sentence, so a label is never lowercased into a sentence (`inSentence()` in
 | tree (path group) | One of the six starting movements and everything it opens, shown as a painted place. Names: Pousser, Tirer, Jambes, Hanches, Gainage, Abdos | Push, Pull, Legs, Hips, Core, Abs | Pousser, Tirer, Jambes, Hanches, Gainage, Abdos | arbre, branche (those are the drawing, not the name) | Drücken, Ziehen, Beine, Hüfte, Rumpf, Bauch | Empujar, Tirar, Piernas, Caderas, Core, Abdominales | 推, 拉, 腿, 髋, 核心, 腹肌 | |
 | quest | A workout template in the gallery, and the moment one is won | quest | quête | séance (a quest is picked, a séance is logged) | Quest | misión | 任务 | 训练 (a quest is picked, a 训练 is logged) |
 | session | One logged thing, a workout or an outing | session | séance | session, entraînement | Einheit | sesión | 训练 | 锻炼, 户外训练 |
-| programme | An adventure of the game built for one training goal, twelve sessions long; the others are short adventures | programme | programme | plan, entraînement | Programm | programa | 训练计划 | 战役 (the story word) |
+| programme | An adventure of the game built for one training goal, twelve sessions long; the others are short adventures. The Train tab's Programmes side and the page it opens call every one of them a programme | programme | programme | plan, entraînement | Programm | programa | 训练计划 | 战役 (the story word) |
 | chapter | One programme of a series: the second comes after the first, on the same goal | chapter | chapitre | épisode, niveau | Kapitel | capítulo | 章 | 关卡 (a game level) |
 | workout | A logged session that is not an outing. Only where the count runs through `isWorkout()` | workout | entraînement | séance | Training | entrenamiento | 锻炼 | 训练, 户外训练 |
 | Forge | A place: the village building a chest session raises, and the page where the hero makes quests, adventures and exercises and imports a file. One word, one place | Forge | Forge | forge (the building and its page are the same Forge) | Schmiede | Forja |  |  |
@@ -234,8 +234,9 @@ Decisions nobody has taken yet.
 
 ## Settled on 2026-10-17
 
-- **Partie** / *playthrough* / *Durchgang* / *partida* / ru *прохождение*, D-34. The hero *leaves* a
-  playthrough ("Laisser la partie"), never abandons or fails it, and a left playthrough is shown
+- **Partie** / *playthrough* / *Durchgang* / *partida* / ru *прохождение*, D-34. The hero *stops* the
+  programme ("Arrêter ce programme", 2026-12-24: "Laisser la partie" was not understood), never
+  abandons or fails it, and a left playthrough is shown
   nowhere. The code keeps its word, `adventure_runs`/`run`.
 - **备份密码** / *backup password* for what protects a backup, in Chinese too. Never 密码 alone in
   front of a hero: the screen already says which password it means.

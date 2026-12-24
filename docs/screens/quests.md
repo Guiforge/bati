@@ -3,7 +3,7 @@ title: Quests Gallery
 type: screen
 route: /quests
 status: active
-updated: 2026-12-20
+updated: 2026-12-24
 related: [quest-details.md, ../gameplay/quests.md]
 sources: [app/(tabs)/quests/index.tsx, components/common/FilterRail.tsx, constants/questFilters.ts]
 ---
@@ -25,10 +25,13 @@ A **Quest** is a workout template (one quest = one session when you run it).
 
 ## Visual rules
 
-- Quest cards should feel dense but calm: subtle borders, readable metadata, no thick outline frames.
-- **A card draws its movements** in place of the story: one thumbnail each, five at most, in order.
-  They are the ones this hero will run (their rung, their swaps: `previewQuests`), so a beginner sees
-  table rows and not the pull-ups the quest is written with. The gear under them, and the Equipment
+- **Two tiles a row** (`galleryColumns`): one when the screen or the font size leaves no room for two
+  (320 dp at 130 %, any screen at 200 %). No border, side bar or coloured outline.
+- A tile says: painting, title, clock and length, type and muscles, the kit if any, three movement
+  thumbnails and "+N". No XP and no level: both wait on the quest's page. The favourite star is bone,
+  not gold: a pin is chosen, not earned.
+- The movements are the ones this hero will run (their rung, their swaps: `previewQuests`), so a
+  beginner sees table rows and not the pull-ups the quest is written with. The kit, and the Equipment
   filter, read the same movements. A quest of one movement keeps its story.
 - The header count/filter area should stay lightweight so the quest cards remain the focus.
 - **Filters are two lines, never three, and never shift sideways.** Line one is a pill per
@@ -44,8 +47,8 @@ A **Quest** is a workout template (one quest = one session when you run it).
   selection, bodyweight always is, so "No equipment" is the 27 pure-bodyweight quests, not the
   33 that contain one bodyweight move.
 - **Type is one per quest**, and hypertrophy is shown and filtered as Strength (`questType`).
-- **Level is the word on the card** (`questTrainingLevel`): who the quest is written for, not the
-  difficulty the hero sets on the quest screen.
+- **The Level filter** (`questTrainingLevel`) is who the quest is written for, not the difficulty
+  the hero sets on the quest screen.
 - **Styles sit in the Type pill**, after the types, and the two are one dimension: Strength and Yoga
   together show both.
 - **Style matches on one exercise.** A quest comes out for every style among its exercises, so a
@@ -69,10 +72,6 @@ A **Quest** is a workout template (one quest = one session when you run it).
 ## What happens next
 
 Selecting a quest takes you to **[Quest Details](quest-details.md)** to review and start.
-
-## Implementation note
-
-The current gallery implementation uses tokenized dark cards and lighter thumbnail borders to reduce the old high-contrast gallery look.
 
 ## Quest editor (`/quests/edit`, `?id=` to edit, and `/quest-new`)
 

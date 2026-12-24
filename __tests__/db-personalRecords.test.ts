@@ -107,7 +107,7 @@ describe("db/personalRecords", () => {
     expect(records[1]).toMatchObject({ type: "time", best: 40, last: 40 });
   });
 
-  test("getExerciseSessionBests gives the newest 12 sessions of one unit, oldest first", async () => {
+  test("getExerciseSessionBests gives every session of one unit, oldest first", async () => {
     const { getExerciseSessionBests } =
       require("../db/personalRecords") as typeof import("../db/personalRecords");
     const now = Math.floor(Date.now() / 1000);
@@ -124,10 +124,26 @@ describe("db/personalRecords", () => {
 
     const points = await getExerciseSessionBests(exerciseId, "reps");
 
-    // Best set per session, the hold kept out, the two oldest sessions cut.
-    expect(points.map((p) => p.sessionId)).toEqual([3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]);
-    expect(points[0]?.best).toBe(103);
+    // Best set per session, the hold kept out, nothing cut.
+    expect(points.map((p) => p.sessionId)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]);
+    expect(points[0]?.best).toBe(101);
     expect(await getExerciseSessionBests(exerciseId + 9999, "reps")).toEqual([]);
+  });
+
+  test("getMovementRecords dates a record the last time it was reached", async () => {
+    const { getMovementRecords } =
+      require("../db/personalRecords") as typeof import("../db/personalRecords");
+    const now = Math.floor(Date.now() / 1000);
+    const exerciseId = firstExerciseId(t);
+    t.sqlite.exec(`
+      INSERT INTO completed_sessions (id, performedAt) VALUES (1, ${now - 9000}), (2, ${now - 600});
+      INSERT INTO completed_exercises (sessionId, exerciseId, resultType, resultValue, performedAt, sortOrder) VALUES
+        (1, ${exerciseId}, 'reps', 25, ${now - 9000}, 0),
+        (2, ${exerciseId}, 'reps', 25, ${now - 600}, 0);
+    `);
+    const [record] = await getMovementRecords();
+    expect(record?.lastHitAt.getTime()).toBe((now - 600) * 1000);
+    expect(record?.lastHitSessionId).toBe(2);
   });
 
   test("getMovementRecords leaves outings out, they have no record to beat", async () => {

@@ -10,7 +10,6 @@ import {
   lt,
   lte,
   ne,
-  or,
   type SQL,
   sql,
 } from "drizzle-orm";
@@ -164,35 +163,6 @@ export type WallEntry = {
  */
 export async function getRecordWall(limit = 4): Promise<WallEntry[]> {
   const records = await getMovementRecords(limit);
-  if (records.length === 0) return [];
-  const key = (exerciseId: number, type: string) => `${exerciseId}:${type}`;
-
-  // The last hit and its session come from one grouped read. The age and the season's best come
-  // from the ghost (`getMovementRecords`), so the wall, the set and Home cut the season in one place.
-  const hits = await db
-    .select({
-      exerciseId: completedExercises.exerciseId,
-      type: completedExercises.resultType,
-      // A bare column beside a lone MAX() is read from the row that holds the maximum: SQLite
-      // documents this, and it is what names the session without a second, per-movement read.
-      sessionId: completedExercises.sessionId,
-      at: sql`MAX(${completedExercises.performedAt})`.mapWith(completedExercises.performedAt),
-    })
-    .from(completedExercises)
-    .where(
-      or(
-        ...records.map((record) =>
-          and(
-            eq(completedExercises.exerciseId, record.exerciseId),
-            eq(completedExercises.resultType, record.type),
-            gte(completedExercises.resultValue, record.best),
-          ),
-        ),
-      ),
-    )
-    .groupBy(completedExercises.exerciseId, completedExercises.resultType);
-  const latest = new Map(hits.map((hit) => [key(hit.exerciseId, hit.type ?? "reps"), hit]));
-
   return records.map((record) => ({
     exerciseId: record.exerciseId,
     name: nameOf(record),
@@ -202,8 +172,8 @@ export async function getRecordWall(limit = 4): Promise<WallEntry[]> {
     best: record.best,
     last: record.last,
     recordAt: record.bestAt,
-    lastHitAt: latest.get(key(record.exerciseId, record.type))?.at ?? null,
-    lastHitSessionId: latest.get(key(record.exerciseId, record.type))?.sessionId ?? null,
+    lastHitAt: record.lastHitAt,
+    lastHitSessionId: record.lastHitSessionId,
     lastAt: record.at,
     seasonBest: record.seasonBest,
   }));

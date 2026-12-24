@@ -1,12 +1,11 @@
 import { Image } from "expo-image";
-import { useLocalSearchParams, useRouter } from "expo-router";
+import { useFocusEffect, useLocalSearchParams, useRouter } from "expo-router";
 import { useCallback, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { ScrollView } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { XStack, YStack } from "tamagui";
+import { Theme, XStack, YStack } from "tamagui";
 import { AppButton, AppIconButton } from "@/components/common/AppButton";
-import { Card } from "@/components/common/Card";
 import { ConfirmDialog } from "@/components/common/ConfirmDialog";
 import { Paragraph } from "@/components/common/Paragraph";
 import { PathStrip } from "@/components/common/PathStrip";
@@ -19,8 +18,7 @@ import { Text } from "@/components/common/Text";
 import { useToast } from "@/components/common/Toast";
 import { ProgressTrail } from "@/components/exercises/ProgressTrail";
 import { ChevronLeft, ChevronRight, Dumbbell, Timer } from "@/components/icons";
-import { shortDate } from "@/components/journal/journalFormat";
-import { recordWhen } from "@/components/journal/stats/wall";
+import { NBlock } from "@/components/journal/nocturne";
 import { type ArtSource, getExerciseAsset, getExerciseThumb } from "@/constants/assetMap";
 import { PATH_PLACES } from "@/constants/pathMap";
 import {
@@ -34,11 +32,9 @@ import {
 } from "@/db";
 import { type Chain, getChainTo, getNextProgression, type NextProgression } from "@/db/exercises";
 import { EQUIPMENT_LABELS, MUSCLE_LABELS } from "@/db/labels";
+import { getMovementSheet, type MovementUnit } from "@/db/movementSheet";
 import { getOath } from "@/db/oaths";
 import { readPath } from "@/db/paths";
-import { type ExerciseGhost, getExerciseHistory, ghostKey } from "@/db/personalRecords";
-import type { QuestTargetType } from "@/db/schema";
-import { formatSlotTarget } from "@/db/targets";
 import { NON_REP_STYLE } from "@/db/workUnits";
 import { useSetAside } from "@/hooks/useSetAside";
 import { formatList } from "@/src/i18n/list";
@@ -77,9 +73,16 @@ function Header({ onBack, title }: { onBack: () => void; title: string }) {
       >
         <ChevronLeft size={22} color="text" strokeWidth={2.5} />
       </AppIconButton>
-      <XStack items="center" gap="2">
+      <XStack flex={1} items="center" gap="2">
         <Dumbbell size={18} color="text" strokeWidth={2.5} />
-        <Text fontFamily="heading" fontWeight="700" fontSize={20} color="text">
+        <Text
+          flex={1}
+          accessibilityRole="header"
+          fontFamily="heading"
+          fontWeight="700"
+          fontSize={20}
+          color="text"
+        >
           {title}
         </Text>
       </XStack>
@@ -87,22 +90,24 @@ function Header({ onBack, title }: { onBack: () => void; title: string }) {
   );
 }
 
-function ErrorCard({ message, onRetry }: { message: string; onRetry: () => void }) {
+function ErrorCard({ message, onRetry }: { message?: string; onRetry: () => void }) {
   const { t } = useTranslation();
   return (
-    <Card>
+    <NBlock p="4">
       <YStack gap="3" items="center" py="2">
         <Text fontWeight="700" fontSize={16} color="text">
           {t("exercises.load_error")}
         </Text>
-        <Paragraph color="text" opacity={0.6} size="3">
-          {message}
-        </Paragraph>
+        {message ? (
+          <Paragraph color="text" opacity={0.6} size="3">
+            {message}
+          </Paragraph>
+        ) : null}
         <AppButton fullWidth={false} variant="outline" onPress={onRetry}>
           {t("exercises.retry")} ↻
         </AppButton>
       </YStack>
-    </Card>
+    </NBlock>
   );
 }
 
@@ -189,7 +194,8 @@ function PathCard({ chain }: { chain: Chain }) {
   const tree = PATH_PLACES[chain.rungs[0]?.exercise.enName ?? ""]?.key;
 
   return (
-    <Card
+    <NBlock
+      p="4"
       onPress={target === null ? undefined : () => router.push(`/exercises/${target}` as never)}
       // The sentence, not the bare name: TalkBack read "Dead bug" with nothing to say what it was.
       accessibilityLabel={
@@ -227,11 +233,11 @@ function PathCard({ chain }: { chain: Chain }) {
             fontSize={14}
             onPress={() => router.push(`/paths?tree=${tree}` as never)}
           >
-            {t("pathTrees.title")}
+            {t("journal.link_paths")}
           </AppButton>
         )}
       </YStack>
-    </Card>
+    </NBlock>
   );
 }
 
@@ -249,7 +255,8 @@ function NextStepCard({ progression }: { progression: NextProgression }) {
   const remaining = Math.max(0, progression.required - progression.metTarget);
 
   return (
-    <Card
+    <NBlock
+      p="4"
       onPress={() => router.push(`/exercises/${progression.next.id}` as never)}
       accessibilityLabel={`${t("exercises.next_step")} · ${name}`}
     >
@@ -305,7 +312,7 @@ function NextStepCard({ progression }: { progression: NextProgression }) {
 
         <ChevronRight size={20} color="textSecondary" />
       </XStack>
-    </Card>
+    </NBlock>
   );
 }
 
@@ -372,7 +379,7 @@ function HeroActions({ exercise, onGone }: { exercise: Exercise; onGone: () => v
         };
 
   return (
-    <Card>
+    <NBlock p="4">
       <YStack gap="3">
         <AppButton
           testID="exercise-edit"
@@ -443,17 +450,21 @@ function HeroActions({ exercise, onGone }: { exercise: Exercise; onGone: () => v
         }}
         onCancel={() => setConfirming(null)}
       />
-    </Card>
+    </NBlock>
   );
 }
 
-function ExerciseContent({ exercise, onGone }: { exercise: Exercise; onGone: () => void }) {
+function ExerciseContent({
+  exercise,
+  onBack,
+  onGone,
+}: {
+  exercise: Exercise;
+  onBack: () => void;
+  onGone: () => void;
+}) {
   const language = useSettingsStore((s) => s.language);
   const { t } = useTranslation();
-  // Read once per render and passed down, the way the Journal's wall takes it: two dates on the
-  // same line must not straddle midnight.
-  const now = new Date();
-
   const title = localizedName(exercise, language);
   const desc = localizedText(exercise, "description", language);
   const equipmentLabel = EQUIPMENT_LABELS[exercise.equipment]?.[language] ?? exercise.equipment;
@@ -461,53 +472,55 @@ function ExerciseContent({ exercise, onGone }: { exercise: Exercise; onGone: () 
   // data URI alike, so this screen no longer needs its own `startsWith("http")` branch.
   const img = getExerciseAsset(exercise.imagePath);
 
-  const [progression, setProgression] = useState<NextProgression | null>(null);
-  const [chain, setChain] = useState<Chain | null>(null);
   /**
-   * What the hero has already done on this movement, in the units they did it in.
-   *
-   * The same map the session screen reads for its "Last time / best" line, and the same one a
-   * quest reads when it opens: one query, already written, already indexed. Until this call
-   * existed, the page for a movement someone had trained for three years held the art, the form
-   * cues and the ladder, and not one number that came from their own journal (audit 2026-09-10).
-   *
-   * Keyed by unit, because reps and seconds share `resultValue` and a movement can have been
-   * logged as both: a plank held for 60 and a plank done for 12 reps are two different records.
+   * The ladder and the hero's own sessions, read together and again on every return: a set
+   * corrected in the Journal changes both. Null until the first read, so the page does not lay
+   * itself out as never trained and then move. `units` is null when the sessions could not be read.
    */
-  const [history, setHistory] = useState<Map<string, ExerciseGhost> | null>(null);
-  // Both units, because a movement can have been logged as a hold and as reps, and the two are
-  // different records. `getExerciseHistory` simply omits what has never been done.
-  const loggedHere = (["reps", "time"] as const)
-    .map((type) => ({ type, ghost: history?.get(ghostKey(exercise.id, type)) }))
-    .filter((entry): entry is { type: QuestTargetType; ghost: ExerciseGhost } => !!entry.ghost);
+  const [read, setRead] = useState<{
+    progression: NextProgression | null;
+    chain: Chain | null;
+    units: MovementUnit[] | null;
+  } | null>(null);
 
-  useEffect(() => {
-    let cancelled = false;
+  const refresh = useCallback(() => {
     Promise.all([
-      getNextProgression(exercise.id),
-      getChainTo(exercise.id),
-      getExerciseHistory([exercise.id]),
-    ])
-      .then(([next, path, logged]) => {
-        if (cancelled) return;
-        setProgression(next);
-        setChain(path);
-        setHistory(logged);
-      })
-      .catch((error) => {
+      Promise.all([getNextProgression(exercise.id), getChainTo(exercise.id)]).catch((error) => {
         // The ladder is a hint; its absence changes nothing about the screen.
         reportError("exercise.ladder", error);
-      });
-    return () => {
-      cancelled = true;
-    };
+        return [null, null] as const;
+      }),
+      getMovementSheet(exercise.id, new Date()).catch((error) => {
+        reportError("exercise.progress", error);
+        return null;
+      }),
+    ])
+      .then(([[progression, chain], units]) => {
+        // A failed re-read keeps what is on screen.
+        setRead((before) => ({ progression, chain, units: units ?? before?.units ?? null }));
+      })
+      .catch((error) => reportError("exercise.detail", error));
   }, [exercise.id]);
+  useFocusEffect(refresh);
 
-  return (
-    <YStack gap="4">
-      <ExerciseImage source={img} name={title} />
+  if (read === null) {
+    return (
+      <YStack gap="4">
+        <Header onBack={onBack} title={t("exercises.details_title")} />
+        <LoadingCard />
+      </YStack>
+    );
+  }
+  // A movement the hero has trained opens on their numbers, under its name; one they have not is
+  // a lesson, and opens on the art.
+  const { progression, chain, units } = read;
+  const trained = units !== null && units.length > 0;
 
-      <Card>
+  const lesson = () => (
+    <>
+      <ExerciseImage source={img} name={trained ? undefined : title} />
+
+      <NBlock p="4">
         <YStack gap="3">
           {/* Description */}
           {desc ? (
@@ -535,60 +548,6 @@ function ExerciseContent({ exercise, onGone }: { exercise: Exercise; onGone: () 
             )}
           </XStack>
 
-          {/* What the hero has done here, in the same shape and the same colours the session
-              screen uses for it: the number they are trying to beat is the gold one, wherever
-              they meet it. */}
-          {loggedHere.length > 0 && (
-            <YStack gap="2">
-              <SectionLabel>{t("exercises.your_numbers")}</SectionLabel>
-              {loggedHere.map(({ type, ghost }) => (
-                // Two halves that wrap as wholes. One flat wrapping row broke wherever the width
-                // ran out, and "Record 1,000 reps" left its "Aug 15" alone on the next line.
-                <YStack key={type} gap="2">
-                  <XStack items="baseline" gap="2" flexWrap="wrap">
-                    <XStack items="baseline" gap="2">
-                      <Text fontSize={12} color="textSecondary">
-                        {t("session.ghost_last_label")}
-                      </Text>
-                      <Text fontSize={15} fontWeight="700" color="text">
-                        {formatSlotTarget(
-                          { target: { type, value: ghost.last }, exercise },
-                          language,
-                        )}
-                      </Text>
-                      <Text fontSize={12} color="textSecondary">
-                        {shortDate(language, new Date(ghost.at), now)}
-                      </Text>
-                    </XStack>
-                    {ghost.best > ghost.last ? (
-                      <XStack testID="exercise-record" items="baseline" gap="2">
-                        <Text fontSize={12} color="textSecondary" opacity={0.5}>
-                          ·
-                        </Text>
-                        {/* The Journal's word and the Journal's date. This line said "best 60s"
-                          with no date while the wall two taps away said "Record 1:00 · 10 months
-                          ago" about the same hold, and an undated number reads as tonight's. */}
-                        <Text fontSize={12} color="textSecondary">
-                          {t("exercises.record_label")}
-                        </Text>
-                        <Text fontSize={15} fontWeight="700" color="resourceGold">
-                          {formatSlotTarget(
-                            { target: { type, value: ghost.best }, exercise },
-                            language,
-                          )}
-                        </Text>
-                        <Text fontSize={12} color="textSecondary">
-                          {recordWhen(t, language, new Date(ghost.bestAt), now)}
-                        </Text>
-                      </XStack>
-                    ) : null}
-                  </XStack>
-                  <ProgressTrail exercise={exercise} name={title} type={type} record={ghost.best} />
-                </YStack>
-              ))}
-            </YStack>
-          )}
-
           {/* Muscles */}
           {exercise.muscles.length > 0 && (
             <YStack gap="2">
@@ -601,27 +560,52 @@ function ExerciseContent({ exercise, onGone }: { exercise: Exercise; onGone: () 
             </YStack>
           )}
         </YStack>
-      </Card>
+      </NBlock>
+    </>
+  );
 
-      {/* Two cards, rendered independently. They used to be one, with the path nested inside the
+  return (
+    <Theme name="journal">
+      <YStack gap="4">
+        <Header onBack={onBack} title={trained ? title : t("exercises.details_title")} />
+
+        {units === null ? <ErrorCard onRetry={refresh} /> : null}
+
+        {units?.map((unit, index) => (
+          <ProgressTrail
+            key={unit.type}
+            unit={unit}
+            exercise={exercise}
+            name={title}
+            image={index === 0 ? img : undefined}
+            outing={exercise.style === NON_REP_STYLE}
+          />
+        ))}
+
+        {trained ? null : lesson()}
+
+        {/* Two cards, rendered independently. They used to be one, with the path nested inside the
           next-step card — so on the twelve summits, where there *is* no next step, the whole
           ladder vanished. The movement a hero opens out of ambition showed the least. */}
-      {chain ? <PathCard chain={chain} /> : null}
-      {progression ? <NextStepCard progression={progression} /> : null}
+        {chain ? <PathCard chain={chain} /> : null}
+        {progression ? <NextStepCard progression={progression} /> : null}
 
-      {/* Every exercise, seed content included: what a body cannot do is not a question of who
+        {trained ? lesson() : null}
+
+        {/* Every exercise, seed content included: what a body cannot do is not a question of who
           wrote the movement. Not an outing, which has no near substitute and no warm-up. */}
-      {exercise.style === NON_REP_STYLE || exercise.retiredAt !== null ? null : (
-        <SetAsideCard
-          exercise={exercise}
-          hasNextStep={progression !== null}
-          heroMade={isUserExercise(exercise)}
-        />
-      )}
+        {exercise.style === NON_REP_STYLE || exercise.retiredAt !== null ? null : (
+          <SetAsideCard
+            exercise={exercise}
+            hasNextStep={progression !== null}
+            heroMade={isUserExercise(exercise)}
+          />
+        )}
 
-      {/* Seed content is never offered these — a content update must not be clobberable. */}
-      {isUserExercise(exercise) ? <HeroActions exercise={exercise} onGone={onGone} /> : null}
-    </YStack>
+        {/* Seed content is never offered these — a content update must not be clobberable. */}
+        {isUserExercise(exercise) ? <HeroActions exercise={exercise} onGone={onGone} /> : null}
+      </YStack>
+    </Theme>
   );
 }
 
@@ -665,7 +649,7 @@ function SetAsideCard({
   if (heroMade && !aside) return null;
 
   return (
-    <Card>
+    <NBlock p="4">
       <YStack gap="3">
         {aside ? <Tag self="flex-start" label={t("setAside.set_aside_tag")} /> : null}
         <Text fontSize={14} color="textSecondary">
@@ -704,7 +688,7 @@ function SetAsideCard({
           {aside ? t("setAside.put_back") : t("setAside.set_aside")}
         </AppButton>
       </YStack>
-    </Card>
+    </NBlock>
   );
 }
 
@@ -781,12 +765,14 @@ export default function ExerciseDetails() {
         showsVerticalScrollIndicator={false}
       >
         <YStack p="5" pt={insets.top + 12} gap="5">
-          <Header onBack={goBack} title={t("exercises.details_title")} />
+          {status === "ready" ? null : (
+            <Header onBack={goBack} title={t("exercises.details_title")} />
+          )}
 
           {status === "loading" && <LoadingCard />}
           {status === "error" && <ErrorCard message={error} onRetry={() => load(exerciseId)} />}
           {status === "ready" && exercise && (
-            <ExerciseContent exercise={exercise} onGone={goBack} />
+            <ExerciseContent exercise={exercise} onBack={goBack} onGone={goBack} />
           )}
         </YStack>
       </ScrollView>

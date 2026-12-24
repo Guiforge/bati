@@ -20,7 +20,7 @@ export function ImageViewer({
   visible,
   onClose,
 }: {
-  source: number;
+  source: number | { uri: string };
   name: string;
   /** One line under the name. */
   caption?: string;

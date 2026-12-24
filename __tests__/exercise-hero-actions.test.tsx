@@ -24,6 +24,7 @@ jest.mock("@/db/oaths", () => ({ getOath: () => Promise.resolve(null) }));
 
 jest.mock("expo-router", () => ({
   useRouter: () => ({ push: jest.fn(), back: jest.fn() }),
+  useFocusEffect: (effect: () => void) => require("react").useEffect(effect, [effect]),
   useLocalSearchParams: () => ({ id: "77" }),
 }));
 
@@ -58,11 +59,10 @@ jest.mock("@/db", () => ({
   deleteUserExercise: jest.fn(),
 }));
 
-// The screen reads the hero's own numbers for this movement now, and `db/personalRecords` opens
-// the database at import time. This file is about the hero's own actions, so the journal is empty.
-jest.mock("@/db/personalRecords", () => ({
-  getExerciseHistory: jest.fn().mockResolvedValue(new Map()),
-  ghostKey: (id: number, type: string) => `${id}:${type}`,
+// The screen reads the hero's own sessions, and `db/movementSheet` opens the database at import
+// time. This file is about the hero's own actions, so the journal is empty.
+jest.mock("@/db/movementSheet", () => ({
+  getMovementSheet: jest.fn().mockResolvedValue([]),
 }));
 
 jest.mock("@/db/exercises", () => ({

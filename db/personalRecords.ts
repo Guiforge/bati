@@ -1,4 +1,18 @@
-import { and, between, desc, eq, gt, inArray, lt, max, ne, type SQL, sql } from "drizzle-orm";
+import {
+  and,
+  between,
+  desc,
+  eq,
+  gt,
+  gte,
+  inArray,
+  lt,
+  max,
+  ne,
+  or,
+  type SQL,
+  sql,
+} from "drizzle-orm";
 import type { Localized } from "@/src/i18n/deviceLanguage";
 import { db, schema, transactionOrFallback } from "./client";
 import {
@@ -218,30 +232,26 @@ export async function getExerciseHistory(
   return ghosts;
 }
 
-/** One session's best set on one movement, for the exercise page's progress chart. */
+/** One session's best set on one movement, for the movement's sheet. */
 export type SessionBestPoint = { sessionId: number; best: number; at: Date };
 
 /**
- * The newest `limit` sessions of one movement in one unit, oldest first (the order a chart reads),
- * each with its best set. Same fold as `getExerciseHistory` (`sessionBestsSql`), so the chart's
- * peak and the page's "Record" are the same number.
+ * Every session of one movement in one unit, oldest first (the order a chart reads), each with its
+ * best set. Same fold as `getExerciseHistory` (`sessionBestsSql`), so the chart's peak and the
+ * page's record are the same number.
  */
 export async function getExerciseSessionBests(
   exerciseId: number,
   type: QuestTargetType,
-  limit = 12,
 ): Promise<SessionBestPoint[]> {
   const rows = await db.all<{ sessionId: number; best: number; at: number }>(sql`
     SELECT sessionId, best, at FROM (${sessionBestsSql(
       sql`exerciseId = ${exerciseId} AND resultType = ${type}`,
     )})
     WHERE best > 0
-    ORDER BY at DESC, sessionId DESC
-    LIMIT ${limit}
+    ORDER BY at, sessionId
   `);
-  return rows
-    .reverse()
-    .map((r) => ({ sessionId: r.sessionId, best: r.best, at: new Date(r.at * 1000) }));
+  return rows.map((r) => ({ sessionId: r.sessionId, best: r.best, at: new Date(r.at * 1000) }));
 }
 
 /** One movement's standing best, and what the hero last did on it. */
@@ -263,9 +273,45 @@ export type MovementRecord = {
   at: Date;
   /** The evening the standing best was first reached (the ghost's `bestAt`). */
   bestAt: Date;
+  /** The last time it was reached, and that session: the date a screen writes. */
+  lastHitAt: Date;
+  lastHitSessionId: number | null;
   /** The best of the last `SEASON_DAYS`, null when the movement was not trained in them. */
   seasonBest: number | null;
 };
+
+/**
+ * For each movement and unit, the last set that reached `best`, keyed by `ghostKey`. The one
+ * answer to "when was this record last done", for the wall, the records page and the sheet.
+ */
+export async function getLastHits(
+  records: readonly { exerciseId: number; type: QuestTargetType; best: number }[],
+): Promise<Map<string, { sessionId: number; at: Date }>> {
+  if (records.length === 0) return new Map();
+  const hits = await db
+    .select({
+      exerciseId: completedExercises.exerciseId,
+      type: completedExercises.resultType,
+      // A bare column beside a lone MAX() is read from the row that holds the maximum: SQLite
+      // documents this, and it is what names the session without a second, per-movement read.
+      sessionId: completedExercises.sessionId,
+      at: sql`MAX(${completedExercises.performedAt})`.mapWith(completedExercises.performedAt),
+    })
+    .from(completedExercises)
+    .where(
+      or(
+        ...records.map((record) =>
+          and(
+            eq(completedExercises.exerciseId, record.exerciseId),
+            eq(completedExercises.resultType, record.type),
+            gte(completedExercises.resultValue, record.best),
+          ),
+        ),
+      ),
+    )
+    .groupBy(completedExercises.exerciseId, completedExercises.resultType);
+  return new Map(hits.map((hit) => [ghostKey(hit.exerciseId, hit.type ?? "reps"), hit]));
+}
 
 /**
  * The movements with something to beat, most recently trained first.
@@ -308,6 +354,11 @@ export async function getMovementRecords(limit = 6): Promise<MovementRecord[]> {
     .limit(limit);
 
   const history = await getExerciseHistory(rows.map((r) => r.exerciseId));
+  const hits = await getLastHits(
+    rows.flatMap((r) =>
+      r.best == null ? [] : [{ exerciseId: r.exerciseId, type: r.type, best: r.best }],
+    ),
+  );
 
   return rows.flatMap((row) => {
     const best = row.best;
@@ -332,6 +383,8 @@ export async function getMovementRecords(limit = 6): Promise<MovementRecord[]> {
         last: ghost?.last ?? best,
         at,
         bestAt: ghost ? new Date(ghost.bestAt) : at,
+        lastHitAt: hits.get(ghostKey(row.exerciseId, row.type))?.at ?? at,
+        lastHitSessionId: hits.get(ghostKey(row.exerciseId, row.type))?.sessionId ?? null,
         seasonBest: ghost?.seasonBest ?? null,
       },
     ];

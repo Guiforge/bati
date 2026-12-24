@@ -68,8 +68,17 @@ const FIRST_SESSIONS = 3;
 
 type Practice = Omit<ChronicleExercise, "from" | "to"> & { sessions: { at: Date; best: number }[] };
 
+/** The sets a practice is made of: a workout Bati measured, never an outing. */
+const practised = (window: SQL | undefined) =>
+  and(
+    window,
+    isWorkout(),
+    ne(exercises.style, NON_REP_STYLE),
+    isNotNull(completedExercises.resultValue),
+  );
+
 /** Each movement's best of each session in the window, oldest first, a unit apart from the other. */
-async function readPractices(window: SQL | undefined): Promise<Practice[]> {
+export async function readPractices(window: SQL | undefined): Promise<Practice[]> {
   const rows = await db
     .select({
       id: exercises.id,
@@ -88,14 +97,7 @@ async function readPractices(window: SQL | undefined): Promise<Practice[]> {
     .from(completedExercises)
     .innerJoin(completedQuest, eq(completedQuest.id, completedExercises.sessionId))
     .innerJoin(exercises, eq(exercises.id, completedExercises.exerciseId))
-    .where(
-      and(
-        window,
-        isWorkout(),
-        ne(exercises.style, NON_REP_STYLE),
-        isNotNull(completedExercises.resultValue),
-      ),
-    )
+    .where(practised(window))
     .groupBy(exercises.id, completedExercises.resultType, completedQuest.id)
     .orderBy(asc(completedQuest.performedAt), asc(completedQuest.id));
 
@@ -113,7 +115,7 @@ async function readPractices(window: SQL | undefined): Promise<Practice[]> {
 }
 
 /** The best of the first few sessions: where the hero was. */
-const startOf = ({ sessions }: Practice) =>
+export const startOf = ({ sessions }: Practice) =>
   Math.max(...sessions.slice(0, FIRST_SESSIONS).map((s) => s.best));
 /** Reached twice: a stopwatch left running once is not a result. */
 const secondBest = (sessions: Practice["sessions"]) =>
@@ -144,6 +146,25 @@ export async function exerciseOfTheYear(from: Date, to: Date): Promise<Chronicle
   return rest;
 }
 
+/** Strength up to `now`: no yoga and no mobility. */
+const strength = (now: Date) =>
+  and(
+    periodWindow(null, now),
+    ne(exercises.style, "yoga"),
+    or(isNull(exercises.pattern), ne(exercises.pattern, "mobility")),
+  );
+
+/** The hero's last strength session, in ms: where "lately" ends, so a break takes nothing away. */
+export async function lastStrengthAt(now: Date): Promise<number | null> {
+  const [row] = await db
+    .select({ at: max(completedQuest.performedAt) })
+    .from(completedExercises)
+    .innerJoin(completedQuest, eq(completedQuest.id, completedExercises.sessionId))
+    .innerJoin(exercises, eq(exercises.id, completedExercises.exerciseId))
+    .where(practised(strength(now)));
+  return row?.at?.getTime() ?? null;
+}
+
 /** A gain worth a tile: a tenth at least, and two reps or five seconds. */
 const MIN_GAIN = { reps: 2, time: 5 } as const;
 const TILES = 3;
@@ -161,15 +182,10 @@ const BEGINNER_SESSIONS = 2 * MIN_SESSIONS;
 export async function gainsSinceStart(
   now: Date,
 ): Promise<{ gains: ChronicleExercise[]; firsts: ChronicleExercise[] }> {
-  const [practices, [all]] = await Promise.all([
-    readPractices(
-      and(
-        periodWindow(null, now),
-        ne(exercises.style, "yoga"),
-        or(isNull(exercises.pattern), ne(exercises.pattern, "mobility")),
-      ),
-    ),
+  const [practices, [all], lastTrained] = await Promise.all([
+    readPractices(strength(now)),
     db.select({ sessions: count() }).from(completedQuest).where(periodWindow(null, now)),
+    lastStrengthAt(now),
   ]);
 
   if (
@@ -183,8 +199,7 @@ export async function gainsSinceStart(
     return { gains: [], firsts };
   }
 
-  const lastTrained = Math.max(...practices.map((p) => p.sessions.at(-1)?.at.getTime() ?? 0));
-  const seasonStart = lastTrained - SEASON_DAYS * DAY_MS;
+  const seasonStart = (lastTrained ?? 0) - SEASON_DAYS * DAY_MS;
   const gains = practices
     .filter((p) => p.sessions.length >= MIN_SESSIONS)
     .map((p) => {

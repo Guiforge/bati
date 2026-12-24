@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { XStack, YStack } from "tamagui";
+import { shortDate } from "@/components/journal/journalFormat";
 import {
   NImage,
   NMuted,
@@ -13,7 +14,6 @@ import {
   NStatusScrim,
   NText,
 } from "@/components/journal/nocturne";
-import { recordWhen } from "@/components/journal/stats/wall";
 import { getExerciseThumb } from "@/constants/assetMap";
 import { getMovementRecords, type MovementRecord } from "@/db/personalRecords";
 import { formatSlotTarget } from "@/db/targets";
@@ -25,7 +25,7 @@ const WEEK_MS = 7 * 24 * 60 * 60 * 1000;
 
 /**
  * Every record standing, one row per movement and unit: the page behind "Records standing 62".
- * A tap opens the movement, where the last twelve sessions are drawn. Long (a veteran has 60 and
+ * A tap opens the movement, where every session is drawn. Long (a veteran has 60 and
  * more), so the rows are recycled rather than all mounted.
  */
 export default function RecordsScreen() {
@@ -80,7 +80,7 @@ export default function RecordsScreen() {
                   </NText>
                   <NMuted fontSize={12} numberOfLines={1}>
                     {t("journal.records_when", {
-                      when: recordWhen(t, language, item.bestAt, now),
+                      when: shortDate(language, item.lastHitAt, now),
                       last: say(item.last),
                     })}
                   </NMuted>

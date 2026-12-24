@@ -3,9 +3,9 @@ title: Exercise Details
 type: screen
 route: /exercises/[id]
 status: active
-updated: 2026-09-16
+updated: 2026-12-24
 related: [exercises.md, quests.md, quest-details.md, session.md, ../gameplay/paths.md]
-sources: ["app/exercises/[id].tsx", "db/exercises.ts", "db/paths.ts", "components/common/PathStrip.tsx"]
+sources: ["app/exercises/[id].tsx", "components/exercises/ProgressTrail.tsx", "db/movementSheet.ts", "db/exercises.ts", "db/paths.ts", "components/common/PathStrip.tsx"]
 ---
 
 # Exercise Details (`/exercises/[id]`)
@@ -23,18 +23,27 @@ Exercise Details explains a single movement — and, when the movement sits on o
 - **Timing hint**: seconds-per-rep guidance on a counted movement. A hold (`measure = time`) and
   an expedition get no chip: their `secondsPerRep` of 1 only feeds the duration estimator, and
   "tempo 1s/rep" under a 45 s plank was not a fact about the plank.
-- **Your numbers**: what the hero last did here and the record they are chasing, one line per
-  unit, because a hold and a count on the same movement are two different records. Both numbers
-  carry their day, in the Journal's words and through the Journal's own `recordWhen`: "Last time
-  45s 15 Sept · Record 1:00 10 months ago". The label is **Record**, not "best" — the wall two
-  taps away says Record about the same number, and the page used to print an undated "best 60s",
-  which reads as something set tonight. `bestAt` comes from `getExerciseHistory`, dated the way
-  the wall dates one: the earliest session that reached the standing best. The two halves wrap
-  as wholes, so a long record ("Record 1,000 reps") takes its date down with it instead of
-  leaving the date alone on the next line.
-- **Section labels**: "Your numbers", "Muscles" and "Next step" are the shared `SectionLabel`
-  (12/700, 1.5 tracking, ash, upper case). A `StatusBand` sits under the clock while the page
-  scrolls.
+- **The movement's sheet**, once the hero has trained it: the page is titled with the movement's
+  name and opens on their numbers, one sheet per unit (reps and holds are never mixed), the last
+  trained first. The big art, description, tags and muscles follow the path cards. A movement
+  never trained keeps the lesson first, under "Exercise". Nothing is laid out until the sessions
+  and the path are read; both are read again on every return (`useFocusEffect`). A failed read
+  says so, with a retry, and never passes for "never trained". The cards on this page are the
+  Journal's borderless blocks.
+  - **Outing** (walk, run): no gold, no record, no staircase. Dots and sessions only.
+  - **Header**: the two-pose art (first sheet only, a tap enlarges it), the record in gold (the number the wall and the set read), where the hero started
+    ("Tu as progressé"'s own rule, `startOf`) and the true best of the 90 days ending at their last
+    strength session, read off the chart's own dots (typed sets included). Both comparisons need
+    four sessions.
+  - **Standing**: "Record holds" when `isOldRecord`, "Record matched" when reached again, "Record"
+    when reached once, dated the **last** time it was reached. Not on an outing.
+  - **Chart**: one blue dot per session, the gold record staircase over them, 3 months / 1 year
+    (default) / all, ending at the hero's last session. The staircase is read over all history
+    before the window cuts it (`chartWindow`). A press names the nearest session; that line opens
+    it. A screen reader steps through the dots (`adjustable`) and the line is announced.
+  - **Last sessions**: the three latest with every set, each a link to the Journal.
+- **Section labels**: "Muscles" and "Next step" are the shared `SectionLabel` (12/700, 1.5
+  tracking, ash, upper case). A `StatusBand` sits under the clock while the page scrolls.
 - **Muscle tags**: the muscles the movement trains.
 - **The path** — its name, a segment bar, and the rung the hero stands on. Tapping opens that
   rung.
@@ -82,7 +91,7 @@ Plank: You have earned it".
   used to sit in spent 44 % of its width letterboxing them, and `contentFit` stays `contain` for
   the one case that is not square, a hero's own photo. The loading state renders that same frame
   empty rather than a skeleton of a guessed height, so nothing shifts when the image lands.
-- **Do not turn this page into a stats dashboard.** One bar for the path, no per-rung bars, no
+- **The path stays one bar**: no per-rung bars, no
   difficulty badge, no percentages — a wall of unlit movements is what the dedicated skill-tree
   screen was dropped for ([exercises.md](exercises.md)).
 - The path is **named, not numbered**. "Rung 3 of 6" is a coordinate; "Path of the Pull" is a
@@ -112,6 +121,7 @@ position on a route rather than a dead end.
 
 ## Implementation note
 
+- `getMovementSheet` ([`db/movementSheet.ts`](../../db/movementSheet.ts)) for the hero's numbers.
 - `getExerciseById` for the movement; `getChainTo` + `getNextProgression` for the path. A ladder
   failure is reported and swallowed — the path is a hint, and its absence changes nothing else on
   the screen.

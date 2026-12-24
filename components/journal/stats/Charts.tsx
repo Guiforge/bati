@@ -5,16 +5,16 @@ import { XStack, YStack } from "tamagui";
 import { dayOfMonth } from "@/components/journal/journalFormat";
 import { KindFilter } from "@/components/journal/KindFilter";
 import { MuscleBalanceCard } from "@/components/journal/MuscleBalanceCard";
-import { NBlock, NHeaderRow, NMuted, NText, NTitle } from "@/components/journal/nocturne";
+import { NBlock, NHeaderRow, NMuted, NSeg, NText, NTitle } from "@/components/journal/nocturne";
 import { getDateTimeFormat } from "@/constants/dateFormatters";
 import { rawColors } from "@/constants/rawColors";
 import { repsByMonth } from "@/db/journal";
 import { SET_WEEKS, type SetFamily } from "@/db/lightWeek";
+import { yearsOf } from "@/db/runs";
 import { formatCount } from "@/db/targets";
 import { useSettingsStore } from "@/stores/settings";
 import { Legend, Stroke } from "./Legend";
 import { PracticeCard } from "./PracticeCard";
-import { YearStep } from "./Step";
 import { hasTrained, type JournalStats, type Kind, kindOf } from "./useJournalStats";
 
 const FAMILY_COLOR: Record<SetFamily, string> = {
@@ -23,12 +23,11 @@ const FAMILY_COLOR: Record<SetFamily, string> = {
   legs: rawColors.chartLegs,
   core: rawColors.chartCore,
 };
-const MONTHS = Array.from({ length: 12 }, (_, i) => i);
 const BARS_HEIGHT = 100;
 const KINDS: readonly Kind[] = ["session", "run", "walk", "ride"];
 const RECENT = 30;
 
-/** The month still running: hatched, so it is not told apart by its colour. */
+/** The month or the year still running: hatched, so it is not told apart by its colour. */
 function Hatch() {
   // Colons are not allowed in an SVG `url(#…)`.
   const id = `hatch${useId().replaceAll(":", "")}`;
@@ -50,33 +49,27 @@ function Hatch() {
   );
 }
 
-/** One month's column. No label, no bar: a month before the first session, or still to come. */
-function MonthBar({
-  index,
-  letter,
-  label,
+/** One column. No label, no bar: a month before the first session, or still to come. */
+function RepsBar({
+  bar,
   height,
-  running,
   mark,
   onPick,
 }: {
-  index: number;
-  letter: string;
-  label: string | null;
+  bar: Bar;
   height: number;
-  running: boolean;
   /** Where last month stood on the same day, in dp from the floor. */
   mark: number | null;
   onPick: () => void;
 }) {
-  const shown = label !== null;
+  const { shown, running } = bar;
   return (
     <YStack
-      testID={shown ? `journal-month-bar-${index}` : undefined}
+      testID={shown ? `journal-reps-bar-${bar.id}` : undefined}
       flex={1}
       accessible={shown}
       accessibilityRole={shown ? "button" : undefined}
-      accessibilityLabel={label ?? undefined}
+      accessibilityLabel={shown ? bar.label : undefined}
       onPress={shown ? onPick : undefined}
     >
       <YStack height={BARS_HEIGHT} justify="flex-end">
@@ -95,24 +88,67 @@ function MonthBar({
         )}
       </YStack>
       <NMuted style={{ textAlign: "center" }} maxFontSizeMultiplier={1.3}>
-        {letter}
+        {bar.letter}
       </NMuted>
     </YStack>
   );
 }
 
-function RepsPerMonth({ stats }: { stats: JournalStats }) {
+type Bar = {
+  /** The month's index, or the year. */
+  id: number;
+  letter: string;
+  /** What a tap reads: "June 2025: 70 reps". */
+  label: string;
+  reps: number;
+  shown: boolean;
+  running: boolean;
+};
+
+/** The months of `year`, or every year since the first session (`year` null). */
+function useRepsBars({ now, firstSessionAt, repsBySession }: JournalStats, year: number | null) {
+  const { t } = useTranslation();
+  const language = useSettingsStore((s) => s.language);
+  const thisYear = now.getFullYear();
+  const say = (month: string, reps: number) =>
+    t("journal.month_value", { month, count: reps, value: formatCount(language, reps) });
+
+  if (year === null) {
+    const first = firstSessionAt?.getFullYear() ?? thisYear;
+    return Array.from({ length: thisYear - first + 1 }, (_, i): Bar => {
+      const id = first + i;
+      const reps = repsByMonth(repsBySession, id).reduce((sum, n) => sum + n, 0);
+      const name = String(id);
+      const running = id === thisYear;
+      return { id, letter: name, label: say(name, reps), reps, shown: true, running };
+    });
+  }
+  const narrow = getDateTimeFormat(language, { month: "narrow" });
+  const long = getDateTimeFormat(language, { month: "long", year: "numeric" });
+  // A year that is over runs to December, and no bar is still growing.
+  const last = year === thisYear ? now.getMonth() : 11;
+  const first = firstSessionAt?.getFullYear() === year ? firstSessionAt.getMonth() : 0;
+  return repsByMonth(repsBySession, year).map((reps, id): Bar => {
+    const month = new Date(year, id, 1);
+    return {
+      id,
+      letter: narrow.format(month),
+      label: say(long.format(month), reps),
+      reps,
+      shown: id >= first && id <= last,
+      running: year === thisYear && id === last,
+    };
+  });
+}
+
+function RepsChart({ stats, year }: { stats: JournalStats; year: number | null }) {
   const { t } = useTranslation();
   const language = useSettingsStore((s) => s.language);
   const [picked, setPicked] = useState<number | null>(null);
-  const { now, firstSessionAt, repsBySession, month } = stats;
-  const [year, setYear] = useState(now.getFullYear());
-  const running = year === now.getFullYear();
-  const values = repsByMonth(repsBySession, year);
+  const { now, month } = stats;
+  const bars = useRepsBars(stats, year);
   // Last month up to the same day: the mark the running month is read against.
-  const mark = running ? month.previous.reps : 0;
-  // A year that is over runs to December, and no bar is still growing.
-  const last = running ? now.getMonth() : 11;
+  const mark = year === now.getFullYear() ? month.previous.reps : 0;
   const { previousFrom } = month;
   // The 31st of March is read against February's last day.
   const previousLength = new Date(
@@ -120,57 +156,34 @@ function RepsPerMonth({ stats }: { stats: JournalStats }) {
     previousFrom.getMonth() + 1,
     0,
   ).getDate();
-  const first =
-    firstSessionAt && firstSessionAt.getFullYear() === year ? firstSessionAt.getMonth() : 0;
-  const top = Math.max(1, mark, ...values) * 1.1;
-  const narrow = getDateTimeFormat(language, { month: "narrow" });
-  const long = getDateTimeFormat(language, { month: "long", year: "numeric" });
+  const top = Math.max(1, mark, ...bars.map((b) => b.reps)) * 1.1;
   const short = getDateTimeFormat(language, { month: "short" });
-  const count = (value: number) => formatCount(language, value);
-  const value = (i: number) =>
-    t("journal.month_value", {
-      month: long.format(new Date(year, i, 1)),
-      count: values[i] ?? 0,
-      value: count(values[i] ?? 0),
-    });
+  const read = bars.find((b) => b.id === picked);
 
   return (
-    <NBlock testID="journal-months" mx="5">
-      <NHeaderRow center>
-        <NTitle>{t("journal.months_title")}</NTitle>
-        <YearStep
-          testID="journal-months"
-          dates={[now, ...repsBySession.map((r) => r.at)]}
-          year={year}
-          onPick={(y) => {
-            setYear(y);
-            setPicked(null);
-          }}
-        />
-      </NHeaderRow>
+    <NBlock testID="journal-reps" mx="5">
+      <NTitle>{t(year === null ? "journal.years_title" : "journal.months_title")}</NTitle>
       <XStack gap={3} mt={8}>
-        {MONTHS.map((i) => {
-          const shown = i >= first && i <= last;
-          return (
-            <MonthBar
-              key={i}
-              index={i}
-              letter={narrow.format(new Date(year, i, 1))}
-              label={shown ? value(i) : null}
-              height={Math.max(2, ((values[i] ?? 0) / top) * BARS_HEIGHT)}
-              running={running && i === last}
-              mark={i === last && mark > 0 ? (mark / top) * BARS_HEIGHT : null}
-              onPick={() => setPicked(i)}
-            />
-          );
-        })}
+        {bars.map((bar) => (
+          <RepsBar
+            key={bar.id}
+            bar={bar}
+            height={Math.max(2, (bar.reps / top) * BARS_HEIGHT)}
+            mark={bar.running && mark > 0 ? (mark / top) * BARS_HEIGHT : null}
+            onPick={() => setPicked(bar.id)}
+          />
+        ))}
       </XStack>
-      <NText testID="journal-month-read" fontSize={13} style={{ textAlign: "center" }}>
-        {picked === null ? t("journal.month_tap") : value(picked)}
+      <NText testID="journal-reps-read" fontSize={13} style={{ textAlign: "center" }}>
+        {read ? read.label : t("journal.month_tap")}
       </NText>
       <XStack mt={4} flexWrap="wrap" justify="center" columnGap={14} rowGap={4}>
-        {running ? (
-          <Legend label={t("journal.month_current", { month: short.format(now) })}>
+        {bars.some((b) => b.running) ? (
+          <Legend
+            label={t("journal.month_current", {
+              month: year === null ? String(now.getFullYear()) : short.format(now),
+            })}
+          >
             <YStack width={12} height={12} rounded={3} overflow="hidden">
               <Hatch />
             </YStack>
@@ -181,7 +194,7 @@ function RepsPerMonth({ stats }: { stats: JournalStats }) {
             label={t("journal.month_mark", {
               month: short.format(month.previousFrom),
               day: dayOfMonth(language, Math.min(month.days, previousLength)),
-              value: count(mark),
+              value: formatCount(language, mark),
             })}
           >
             <Stroke color={rawColors.text} />
@@ -252,7 +265,10 @@ function mainKind(practice: JournalStats["practice"]): Kind {
   return KINDS.reduce((most, kind) => (times(kind) > times(most) ? kind : most));
 }
 
-/** The Stats tab: one practice at a time, the hero's own first. */
+/**
+ * The Stats tab: one practice at a time, the hero's own first, since the start unless a year is
+ * picked.
+ */
 export function Charts({
   stats,
   onSeeAll,
@@ -264,9 +280,15 @@ export function Charts({
   const { t } = useTranslation();
   const { practice } = stats;
   const [picked, setPicked] = useState<Kind | null>(null);
+  const [pickedYear, setPickedYear] = useState<number | null>(null);
   const kinds = KINDS.filter((k) => practice.some((row) => kindOf(row.outing) === k));
   // A picked practice whose last row was removed is no longer there to show.
   const kind = picked && kinds.includes(picked) ? picked : mainKind(practice);
+  const years = yearsOf(practice.filter((row) => kindOf(row.outing) === kind));
+  // One year is the whole history: read by month, with nothing to choose.
+  const [only = null] = years.length === 1 ? years : [];
+  // A year this practice does not hold falls back to all of it.
+  const year = pickedYear !== null && years.includes(pickedYear) ? pickedYear : only;
 
   if (kinds.length === 0) {
     return (
@@ -282,11 +304,27 @@ export function Charts({
           <KindFilter kinds={kinds} kind={kind} onPick={setPicked} testID="journal-charts" />
         </YStack>
       ) : null}
-      {/* Keyed: another practice opens on its own last year. */}
-      <PracticeCard key={kind} stats={stats} kind={kind} onSeeAll={() => onSeeAll(kind)} />
+      {years.length > 1 ? (
+        <YStack mx="5">
+          {/* shortcut: one row, fits "All" and six years at 320 dp; scroll it past that. */}
+          <NSeg
+            stretch
+            value={String(year ?? "all")}
+            onChange={(v) => setPickedYear(v === "all" ? null : Number(v))}
+            options={[
+              { value: "all", label: t("exercises.range_all"), testID: "journal-period-all" },
+              ...years
+                .map((y) => ({ value: `${y}`, label: `${y}`, testID: `journal-period-${y}` }))
+                .reverse(),
+            ]}
+          />
+        </YStack>
+      ) : null}
+      <PracticeCard stats={stats} kind={kind} year={year} onSeeAll={() => onSeeAll(kind)} />
       {kind === "session" && hasTrained(stats) ? (
         <>
-          <RepsPerMonth stats={stats} />
+          {/* Keyed: a bar picked in one year is not read in another. */}
+          <RepsChart key={year ?? "all"} stats={stats} year={year} />
           <SetsPerWeek stats={stats} />
           <YStack mx="5">
             <MuscleBalanceCard titled />

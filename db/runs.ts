@@ -94,6 +94,17 @@ export function byMonth(rows: readonly Practice[], year: number) {
   })).filter((month) => month.count > 0);
 }
 
+/** The years that hold something, oldest first. */
+export const yearsOf = (rows: readonly Practice[]) =>
+  [...new Set(rows.map((row) => row.performedAt.getFullYear()))].sort((a, b) => a - b);
+
+/** Those years, added up. */
+export const byYear = (rows: readonly Practice[]) =>
+  yearsOf(rows).map((year) => ({
+    year,
+    ...totalOf(rows.filter((row) => row.performedAt.getFullYear() === year)),
+  }));
+
 /** What one trace holds: its best times, and the most ground in 12 elapsed minutes, in metres. */
 export type RunBests = { times: Bests; twelve: number | null };
 

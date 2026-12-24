@@ -172,13 +172,13 @@ test("with nothing done yet, the charts say what fills them", async () => {
 
 test("from the first session, every chart is there without a tap", async () => {
   await mountCharts(stats(18));
-  expect(screen.getByTestId("journal-practice-year")).toHaveTextContent("15 min1 session");
+  expect(screen.getByTestId("journal-practice-total")).toHaveTextContent("15 min1 session");
   expect(screen.getByTestId("journal-weeks")).toBeTruthy();
   expect(await screen.findByTestId("journal-shares")).toBeTruthy();
   // No month before the first session.
-  expect(screen.queryByTestId("journal-month-bar-1")).toBeNull();
-  await fireEvent.press(screen.getByTestId("journal-month-bar-9"));
-  expect(screen.getByTestId("journal-month-read")).toHaveTextContent("October 2026: 40 reps");
+  expect(screen.queryByTestId("journal-reps-bar-1")).toBeNull();
+  await fireEvent.press(screen.getByTestId("journal-reps-bar-9"));
+  expect(screen.getByTestId("journal-reps-read")).toHaveTextContent("October 2026: 40 reps");
   // One practice: nothing to choose from.
   expect(screen.queryByTestId("journal-charts-session")).toBeNull();
 });
@@ -190,7 +190,7 @@ test.each([
 ] as const)("a hero who only does one thing reads it: %s", async (kind, year, curve) => {
   const practice = [9, 5, 2].map((day) => did(kind, day));
   await mountCharts(stats(18, { practice, repsBySession: [] }));
-  expect(screen.getByTestId("journal-practice-year")).toHaveTextContent(year);
+  expect(screen.getByTestId("journal-practice-total")).toHaveTextContent(year);
   expect(screen.getByText(curve)).toBeTruthy();
   expect(screen.queryByTestId("journal-shares")).toBeNull();
   await fireEvent.press(screen.getByTestId("journal-practice-all"));
@@ -199,18 +199,18 @@ test.each([
 
 test("a walker without GPS reads their time", async () => {
   await mountCharts(stats(18, { practice: [did("walk", 5, 0), did("walk", 2, 0)] }));
-  expect(screen.getByTestId("journal-practice-year")).toHaveTextContent("30 min2 outings");
-  expect(screen.getByTestId("journal-practice-month")).toHaveTextContent("Oct30 min2 outings");
+  expect(screen.getByTestId("journal-practice-total")).toHaveTextContent("30 min2 outings");
+  expect(screen.getByTestId("journal-practice-bar")).toHaveTextContent("Oct30 min2 outings");
   expect(screen.queryByTestId("journal-paces")).toBeNull();
 });
 
 test("two practices: the charts open on the main one, the other is a tap away", async () => {
   const practice = [did(null, 9), did("ride", 5), did("ride", 2)];
   await mountCharts(stats(18, { practice }));
-  expect(screen.getByTestId("journal-practice-year")).toHaveTextContent(/2 outings/);
+  expect(screen.getByTestId("journal-practice-total")).toHaveTextContent(/2 outings/);
   await fireEvent.press(screen.getByTestId("journal-charts-session"));
-  expect(screen.getByTestId("journal-practice-year")).toHaveTextContent(/1 session/);
-  expect(screen.getByTestId("journal-months")).toBeTruthy();
+  expect(screen.getByTestId("journal-practice-total")).toHaveTextContent(/1 session/);
+  expect(screen.getByTestId("journal-reps")).toBeTruthy();
   expect(screen.queryByTestId("journal-charts-run")).toBeNull();
 });
 
@@ -299,22 +299,40 @@ test("a month still being read counts nothing", async () => {
   expect(screen.queryByTestId("journal-calendar-count")).toBeNull();
 });
 
-test("reps can be read year by year", async () => {
+test("the stats open since the start, and one choice sets every card to a year", async () => {
+  const last = { ...did(null, 2), performedAt: new Date(2025, 5, 2) };
   await mountCharts(
     stats(18, {
       firstSessionAt: new Date(2025, 4, 2),
+      practice: [did(null, 2), did("run", 1), last],
       repsBySession: [
         { at: new Date(2025, 5, 2), reps: 70 },
         { at: new Date(2026, 9, 2), reps: 40 },
       ],
     }),
   );
-  await fireEvent.press(screen.getByTestId("journal-months-back"));
-  expect(screen.queryByTestId("journal-month-bar-3")).toBeNull();
-  await fireEvent.press(screen.getByTestId("journal-month-bar-5"));
-  expect(screen.getByTestId("journal-month-read")).toHaveTextContent("June 2025: 70 reps");
-  // The year is over: every month to December, and no mark of the running month.
-  expect(screen.getByTestId("journal-month-bar-11")).toBeTruthy();
+  expect(screen.getByTestId("journal-practice-total")).toHaveTextContent(/2 sessions/);
+  await fireEvent.press(screen.getByTestId("journal-reps-bar-2025"));
+  expect(screen.getByTestId("journal-reps-read")).toHaveTextContent("2025: 70 reps");
+  // Last month's mark is a month's: none beside years.
   expect(screen.queryByText("Sep up to day 18: 60")).toBeNull();
-  expect(screen.queryByTestId("journal-months-back")).toBeNull();
+
+  await fireEvent.press(screen.getByTestId("journal-period-2025"));
+  expect(screen.getByTestId("journal-practice-total")).toHaveTextContent(/1 session/);
+  expect(screen.getByTestId("journal-reps-read")).toHaveTextContent("Tap a bar");
+  expect(screen.queryByTestId("journal-reps-bar-3")).toBeNull();
+  await fireEvent.press(screen.getByTestId("journal-reps-bar-5"));
+  expect(screen.getByTestId("journal-reps-read")).toHaveTextContent("June 2025: 70 reps");
+  // The year is over: every month to December, and no mark of the running month.
+  expect(screen.getByTestId("journal-reps-bar-11")).toBeTruthy();
+  expect(screen.queryByText("Sep up to day 18: 60")).toBeNull();
+
+  await fireEvent.press(screen.getByTestId("journal-period-2026"));
+  expect(screen.getByText("Sep up to day 18: 60")).toBeTruthy();
+
+  // Running holds one year: nothing to choose, and a year it lacks is not kept.
+  await fireEvent.press(screen.getByTestId("journal-period-2025"));
+  await fireEvent.press(screen.getByTestId("journal-charts-run"));
+  expect(screen.queryByTestId("journal-period-all")).toBeNull();
+  expect(screen.getByTestId("journal-practice-total")).toHaveTextContent(/1 outing/);
 });

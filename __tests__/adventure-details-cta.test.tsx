@@ -905,6 +905,16 @@ describe("an adventure that needs kit", () => {
     expect(await screen.findByText(/^Start anyway/)).toBeTruthy();
   });
 
+  test("not begun, the card says its weeks and sessions, and the line under it not twice", async () => {
+    const screen = await open();
+    expect(await screen.findByTestId("adventure-card-headline")).toHaveTextContent("≈ 1");
+    expect(screen.getByText("week")).toBeTruthy();
+    expect(screen.getByText("2 sessions")).toBeTruthy();
+    // The card's own line comes before the step rows'.
+    expect(screen.getAllByTestId("adventure-card-meta")[0]).toHaveTextContent(/Pull-up bar/);
+    expect(screen.queryByText(/≈ 1 week ·/)).toBeNull();
+  });
+
   test("under way, the page opens on the next session, with the movement the hero swapped in", async () => {
     const step = { ...mockStep(1), stepIndex: 1 };
     db().listExercises?.mockResolvedValue([

@@ -122,3 +122,6 @@ export const SOON = ["cardio", "calisthenics"] as const;
 
 /** A row's big session count joins its other lines on a narrow screen or at a large font. */
 export const stacksRow = (width: number, fontScale: number) => width < 360 || fontScale >= 1.2;
+
+/** No room for the word "Create" beside the two sides of the Train switch: its hammer alone. */
+export const compactCreate = (width: number, fontScale: number) => width / fontScale < 340;

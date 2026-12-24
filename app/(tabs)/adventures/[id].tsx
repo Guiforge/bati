@@ -11,7 +11,12 @@ import { BossPanel } from "@/components/adventures/BossPanel";
 import { bossArt } from "@/components/adventures/bossOf";
 import { DoneToday } from "@/components/adventures/DoneToday";
 import { focusLabel } from "@/components/adventures/focusLabel";
-import { posterHeadline, posterWords, seriesTotal } from "@/components/adventures/galleryRules";
+import {
+  newHeadline,
+  posterHeadline,
+  posterWords,
+  seriesTotal,
+} from "@/components/adventures/galleryRules";
 import { ProgrammePoster } from "@/components/adventures/ProgrammePoster";
 import { RunGains } from "@/components/adventures/RunGains";
 import { starsFor } from "@/components/adventures/replayStars";
@@ -636,7 +641,6 @@ export default function AdventureDetailsScreen() {
   const description = details ? localizedText(details.adventure, "description", langKey) : "";
 
   const effectiveSteps = details?.steps ?? [];
-  const weeksLabel = adventureWeeksLabel(effectiveSteps.length, pace, t);
   const kit = useMemo(
     () =>
       kitOf(
@@ -711,16 +715,6 @@ export default function AdventureDetailsScreen() {
     return seconds > 0 ? `≈ ${formatDurationEstimate(seconds, language)}` : "";
   };
 
-  // What it asks, in the order a hero decides by: how long, then with what. Same line as the poster.
-  const metaLabel = [
-    weeksLabel,
-    preview && preview.seconds > 0
-      ? t("adventures.per_session", { duration: formatDurationEstimate(preview.seconds, language) })
-      : null,
-    ...kit.map((code) => t(`equipment.${code}`)),
-  ]
-    .filter(Boolean)
-    .join(" · ");
   const xpLabel = preview
     ? t("quests.reward_xp", { count: formatCount(language, preview.xp) })
     : null;
@@ -769,7 +763,7 @@ export default function AdventureDetailsScreen() {
       opacity={isStarting ? 0.6 : 1}
       variant={finished || doneToday || chapter?.waiting ? "outline" : "primary"}
       fullWidth
-      height={finished || chapter?.waiting ? 48 : 60}
+      minH={finished || chapter?.waiting ? 48 : 60}
       {...(finished || doneToday || chapter?.waiting ? {} : { borderWidth: 0 })}
     >
       {caption}
@@ -787,7 +781,21 @@ export default function AdventureDetailsScreen() {
     done: run?.steps.filter((s) => s.status === "completed").length ?? 0,
     total: effectiveSteps.length,
   });
-  const lines = posterHeadline(t, words);
+  // Not begun, a programme says what the gallery's card says, and the line under it keeps the rest.
+  const head =
+    isProgramme && !run && !finished ? newHeadline(t, effectiveSteps.length, pace) : null;
+  const lines = posterHeadline(t, words) ?? head;
+  const weeksLabel = head ? null : adventureWeeksLabel(effectiveSteps.length, pace, t);
+  // What it asks, in the order a hero decides by: how long, then with what. Same line as the poster.
+  const metaLabel = [
+    weeksLabel,
+    preview && preview.seconds > 0
+      ? t("adventures.per_session", { duration: formatDurationEstimate(preview.seconds, language) })
+      : null,
+    ...kit.map((code) => t(`equipment.${code}`)),
+  ]
+    .filter(Boolean)
+    .join(" · ");
   const chapterLabel =
     (chapter || following) && !finished
       ? t("adventures.chapter_of", { number: chapter?.number ?? 1, total: chaptersTotal })
@@ -931,6 +939,7 @@ export default function AdventureDetailsScreen() {
                 cover={heroImage}
                 title={titleOnArt ? bannerText : null}
                 headline={lines?.headline ?? null}
+                unit={head?.unit ?? null}
                 subline={lines?.subline ?? null}
                 finishedCount={titleOnArt ? finishedCount : 0}
                 chapterLabel={chapterLabel}
@@ -1141,7 +1150,7 @@ export default function AdventureDetailsScreen() {
               testID="adventure-leave"
               variant="outline"
               fullWidth
-              height={48}
+              minH={48}
               onPress={() =>
                 ask({
                   title: t("adventures.leave_title"),
@@ -1182,7 +1191,7 @@ export default function AdventureDetailsScreen() {
               testID="adventure-choose-next"
               variant="primary"
               fullWidth
-              height={60}
+              minH={60}
               borderWidth={0}
               onPress={() => router.dismissTo("/adventures")}
             >
@@ -1197,7 +1206,7 @@ export default function AdventureDetailsScreen() {
                 <AppButton
                   testID="adventure-previous-chapter"
                   fullWidth
-                  height={60}
+                  minH={60}
                   borderWidth={0}
                   onPress={() => router.push(`/adventures/${chapter.after.id}` as never)}
                 >
@@ -1211,7 +1220,7 @@ export default function AdventureDetailsScreen() {
                   testID="adventure-see-all"
                   variant="outline"
                   fullWidth
-                  height={48}
+                  minH={48}
                   onPress={() => router.dismissTo("/adventures")}
                 >
                   {t("adventures.see_all")}

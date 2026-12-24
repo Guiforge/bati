@@ -45,6 +45,7 @@ The Adventures gallery is where you browse and choose a campaign to follow over 
 
 - The screen and its page say "programme" for every adventure. A road not begun says "≈ 4" big with
   "weeks" beside it. A row stacks its session count under 360 dp or from a 120 % font.
+  Under 340 dp of font-scaled width, "Create" is its hammer alone (`compactCreate`).
 - No card has a border, side bar or coloured outline. Gold only for what is earned (the bar, stars).
 - The title and the card's button are the loudest elements.
 

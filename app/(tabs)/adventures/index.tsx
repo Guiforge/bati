@@ -26,6 +26,7 @@ import { startLabel, useStartAdventure } from "@/components/adventures/useStartA
 import { useAmbientVisit, useScreenGuide } from "@/components/chorus/screenCues";
 import { VillagerLine } from "@/components/chorus/VillagerLine";
 import { AppButton } from "@/components/common/AppButton";
+import { Button } from "@/components/common/Button";
 import { Card } from "@/components/common/Card";
 import { Chip } from "@/components/common/Chip";
 import { dragCancelsPress } from "@/components/common/dragCancelsPress";
@@ -280,13 +281,19 @@ function FeaturedAction({
       <AppButton
         testID="adventures-start"
         variant={next.doneToday ? "outline" : "primary"}
-        height={52}
+        // A floor, never a height: a long label wraps and the button grows with it.
+        minH={52}
         fontSize={18}
         disabled={isStarting}
-        icon={next.doneToday ? undefined : <Play size={18} color="onPrimary" fill="currentColor" />}
         onPress={() => onStart(next)}
       >
-        {caption}
+        {/* Icon and label centred as one: beside a label that spans, the icon took its own column. */}
+        <XStack flex={1} items="center" justify="center" gap="2">
+          {next.doneToday ? null : <Play size={18} color="onPrimary" fill="currentColor" />}
+          <Button.Text numberOfLines={0} style={{ flexShrink: 1, textAlign: "center" }}>
+            {caption}
+          </Button.Text>
+        </XStack>
       </AppButton>
     </>
   );

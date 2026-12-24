@@ -1,6 +1,6 @@
 import type { TFunction } from "i18next";
 import { gallerySections, newHeadline, posterWords } from "@/components/adventures/galleryRules";
-import { posterTextOnArt, stacksRow } from "@/constants/adventureShelves";
+import { compactCreate, posterTextOnArt, stacksRow } from "@/constants/adventureShelves";
 import { galleryColumns } from "@/constants/questFilters";
 import type { Adventure } from "@/db";
 import { USER_QUEST_AUTHOR } from "@/db/quests";
@@ -127,6 +127,15 @@ test.each([
   [360, 1.2, true],
 ])("a row at %i dp, font %f: stacked %s", (width, fontScale, stacked) => {
   expect(stacksRow(width, fontScale)).toBe(stacked);
+});
+
+test.each([
+  [360, 1, false],
+  [411, 1, false],
+  [320, 1, true],
+  [320, 1.3, true],
+])("Create at %i dp, font %f: icon alone %s", (width, fontScale, alone) => {
+  expect(compactCreate(width, fontScale)).toBe(alone);
 });
 
 describe("what the card says", () => {

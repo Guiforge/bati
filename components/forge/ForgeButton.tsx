@@ -1,7 +1,9 @@
 import { useRouter } from "expo-router";
 import { useTranslation } from "react-i18next";
-import { AppButton } from "@/components/common/AppButton";
+import { useWindowDimensions } from "react-native";
+import { AppButton, AppIconButton } from "@/components/common/AppButton";
 import { Hammer } from "@/components/icons";
+import { compactCreate } from "@/constants/adventureShelves";
 
 /** The sections a gallery's "Create" can ask for (`/forge?section=`): the Forge draws it first. */
 export type ForgeSectionKey = "quests" | "adventures" | "exercises";
@@ -18,6 +20,23 @@ export type ForgeSectionKey = "quests" | "adventures" | "exercises";
 export function ForgeButton({ section }: { section: ForgeSectionKey }) {
   const { t } = useTranslation();
   const router = useRouter();
+  const { width, fontScale } = useWindowDimensions();
+  const open = () => router.push(`/forge?section=${section}` as never);
+  const hammer = <Hammer size={16} color="text" strokeWidth={2.5} />;
+
+  if (compactCreate(width, fontScale)) {
+    return (
+      <AppIconButton
+        testID="forge-open"
+        rounded="3"
+        accessibilityRole="button"
+        accessibilityLabel={t("forge.open")}
+        onPress={open}
+      >
+        {hammer}
+      </AppIconButton>
+    );
+  }
   return (
     <AppButton
       testID="forge-open"
@@ -25,8 +44,8 @@ export function ForgeButton({ section }: { section: ForgeSectionKey }) {
       fullWidth={false}
       fontSize={14}
       px="3"
-      icon={<Hammer size={16} color="text" strokeWidth={2.5} />}
-      onPress={() => router.push(`/forge?section=${section}` as never)}
+      icon={hammer}
+      onPress={open}
     >
       {t("forge.open")}
     </AppButton>

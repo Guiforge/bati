@@ -41,6 +41,7 @@ Adventure Details is the campaign hub. It shows:
 ## Visual rules
 
 - The page opens on the gallery's big card (`ProgrammePoster`): title, "Session 5 of 12", bar and boss.
+  Not begun, a programme's card says its weeks and sessions, as the gallery's does.
   A hero's own adventure keeps its title, share and pencil below the painting.
 - Sessions are rows: marker or number, painting, title, muscles and length. The next one is on a
   lighter ground, with its movements at the hero's own rung (swaps included), its length and XP.

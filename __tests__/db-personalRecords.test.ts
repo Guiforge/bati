@@ -107,7 +107,7 @@ describe("db/personalRecords", () => {
     expect(records[1]).toMatchObject({ type: "time", best: 40, last: 40 });
   });
 
-  test("getExerciseSessionBests gives the newest 12 sessions of one unit, oldest first", async () => {
+  test("getExerciseSessionBests gives every session of one unit, oldest first", async () => {
     const { getExerciseSessionBests } =
       require("../db/personalRecords") as typeof import("../db/personalRecords");
     const now = Math.floor(Date.now() / 1000);
@@ -124,9 +124,9 @@ describe("db/personalRecords", () => {
 
     const points = await getExerciseSessionBests(exerciseId, "reps");
 
-    // Best set per session, the hold kept out, the two oldest sessions cut.
-    expect(points.map((p) => p.sessionId)).toEqual([3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]);
-    expect(points[0]?.best).toBe(103);
+    // Best set per session, the hold kept out, nothing cut.
+    expect(points.map((p) => p.sessionId)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]);
+    expect(points[0]?.best).toBe(101);
     expect(await getExerciseSessionBests(exerciseId + 9999, "reps")).toEqual([]);
   });
 

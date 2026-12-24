@@ -171,3 +171,18 @@ test("a walker back after a break gets the outings, and no wall of movements nev
   expect(result.current.stats?.comeback).toMatchObject({ sessions: 0, outings: 1 });
   expect(result.current.stats?.wall).toEqual([]);
 });
+
+test("a journal of sessions written down only has no comeback to count", async () => {
+  t.sqlite.exec("DELETE FROM completed_exercises; DELETE FROM completed_sessions;");
+  const at = Math.floor(new Date(2026, 0, 5, 12).getTime() / 1000);
+  const add = (byHand: string) =>
+    t.sqlite.exec(
+      `INSERT INTO completed_sessions (performedAt, durationSeconds, xpEarned, byHand) VALUES (${at}, 600, 0, ${byHand})`,
+    );
+  const { getSinceLast } = require("../db/journal") as typeof import("../db/journal");
+  const now = new Date(2026, 5, 1);
+  add("'session'");
+  expect(await getSinceLast(now)).toBeNull();
+  add("NULL");
+  expect(await getSinceLast(now)).toMatchObject({ sessions: 1, outings: 0 });
+});

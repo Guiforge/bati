@@ -140,7 +140,9 @@ test("the warning comes before anything is launched", async () => {
   expect(screen.queryByText(/turns on GPS/)).toBeNull();
   expect(mockPrepare).not.toHaveBeenCalled();
   await fireEvent.press(screen.getByTestId("journal-cooper-start"));
-  await waitFor(() => expect(mockPush).toHaveBeenCalledWith("/quests/7"));
+  await waitFor(() =>
+    expect(mockPush).toHaveBeenCalledWith("/quests/7?from=journal", { withAnchor: true }),
+  );
 });
 
 test("the door says it turns the GPS on, before the button, when it is off", async () => {

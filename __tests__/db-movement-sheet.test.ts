@@ -147,3 +147,18 @@ test("a set written by hand counts in the record, the dots and the last 90 days 
   expect(unit.points.at(-1)?.best).toBe(30);
   expect(unit.recent).toBe(30);
 });
+
+test("a movement's photo is read once, not once per session", async () => {
+  for (const ago of [9, 6, 3]) session(ago, squat(), [10]);
+  t.sqlite.exec(`UPDATE exercises SET imagePath = 'data:photo' WHERE id = ${squat()}`); // last test of the file
+  const prepare = jest.spyOn(t.sqlite, "prepare");
+  const [practice] = await panels().readPractices(undefined);
+  const perSession = prepare.mock.calls
+    .map(([sql]) => String(sql))
+    .filter((sql) => sql.includes("completed_exercises"));
+  prepare.mockRestore();
+  expect(practice?.exercise.imagePath).toBe("data:photo");
+  expect(practice?.sessions).toHaveLength(3);
+  expect(perSession).toHaveLength(1);
+  expect(perSession[0]).not.toContain("imagePath");
+});

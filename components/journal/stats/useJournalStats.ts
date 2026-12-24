@@ -26,6 +26,13 @@ import {
 import { hardSetsByWeek, isLightWeekRunning } from "@/db/lightWeek";
 import { getMuscleBalance, type MuscleBalance } from "@/db/muscleBalance";
 import { COMEBACK_GAP_DAYS } from "@/db/progress";
+import {
+  type CooperTest,
+  canTakeCooperTest,
+  getCooperTests,
+  getMeasuredRuns,
+  type MeasuredRun,
+} from "@/db/runs";
 import { type FlameDetail, type FlameSpan, getFlameWithSpan } from "@/db/streaks";
 import { getUserLevelInfo, type UserLevelInfo } from "@/db/userLevel";
 import { reportError } from "@/src/reportError";
@@ -68,6 +75,11 @@ export type JournalStats = {
   level: UserLevelInfo;
   shelf: { unlocked: number; total: number; next: AchievementProgress | null };
   bosses: number;
+  /** Measured runs, newest first: the running block is theirs. */
+  runs: MeasuredRun[];
+  cooperTests: CooperTest[];
+  /** Whether the 12 minute test may be proposed. */
+  canTest: boolean;
   /** The year the Journal's door offers, in December and January, when it holds a session. */
   chronicle: ChronicleWindow | null;
   /** The month just finished, for its first days after, when it holds enough to make a picture. */
@@ -105,6 +117,9 @@ async function loadJournalStats(): Promise<JournalStats> {
     weeks,
     handInWindow,
     lightWeek,
+    runs,
+    cooperTests,
+    canTest,
   ] = await Promise.all([
     getRecordWall(WALL_READ),
     getFlameWithSpan(now),
@@ -124,6 +139,9 @@ async function loadJournalStats(): Promise<JournalStats> {
     hardSetsByWeek(now),
     countHandEntriesSince(weekFrom),
     isLightWeekRunning(now),
+    getMeasuredRuns(),
+    getCooperTests(),
+    canTakeCooperTest(now),
   ]);
 
   const isFirstDay = firstSessionAt == null;
@@ -172,6 +190,9 @@ async function loadJournalStats(): Promise<JournalStats> {
       next: nextOnShelf(achievements),
     },
     bosses: kills.length,
+    runs,
+    cooperTests,
+    canTest,
     chronicle,
     monthPicture,
   };

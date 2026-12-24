@@ -15,6 +15,7 @@ import type { MuscleCode } from "@/db/schema";
 import { formatCount } from "@/db/targets";
 import { useSettingsStore } from "@/stores/settings";
 import { Legend, Stroke } from "./Legend";
+import { RunCard } from "./RunCard";
 import type { JournalStats } from "./useJournalStats";
 
 const FAMILY_COLOR: Record<SetFamily, string> = {
@@ -286,6 +287,7 @@ export function CuriousCharts({ stats }: { stats: JournalStats }) {
   const Chevron = open ? ChevronUp : ChevronDown;
   // A walker's history has no rep to chart: no door onto an empty room.
   const nothing =
+    stats.runs.length === 0 &&
     !stats.repsBySession.some((r) => r.reps > 0) &&
     !stats.weeks.some((w) => w.sets.some((n) => n > 0));
   if (nothing) return null;
@@ -314,6 +316,7 @@ export function CuriousCharts({ stats }: { stats: JournalStats }) {
           <RepsPerMonth stats={stats} />
           <SetsPerWeek stats={stats} />
           <WorkShares stats={stats} />
+          <RunCard stats={stats} />
         </>
       ) : null}
     </YStack>

@@ -80,6 +80,9 @@ const base = {
   level: { level: 2, currentLevelXp: 0, xpToNextLevel: 100, xpProgress: 0, title: {} },
   shelf: { unlocked: 1, total: 4, next: null },
   bosses: 0,
+  runs: [],
+  cooperTests: [],
+  canTest: false,
   chronicle: null,
   monthPicture: null,
   month: {

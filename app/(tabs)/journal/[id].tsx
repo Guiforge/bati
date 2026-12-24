@@ -6,6 +6,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { YStack } from "tamagui";
 import { AppButton } from "@/components/common/AppButton";
 import { Skeleton } from "@/components/common/Skeleton";
+import { CooperLine } from "@/components/journal/CooperLine";
 import { HealthExportLine } from "@/components/journal/HealthExportLine";
 import { KillReport } from "@/components/journal/KillReport";
 import {
@@ -165,6 +166,9 @@ export default function SessionDetailScreen() {
             <QuestLog data={loaded.log} onChanged={() => load(sessionId)} />
           )}
           <YStack px={11} mt={24} gap={8}>
+            {loaded.log.session.outing === "run" ? (
+              <CooperLine sessionId={sessionId} reload={loaded} />
+            ) : null}
             <HealthExportLine sessionUuid={loaded.log.session.uuid} reload={loaded} />
             <HandActions
               session={loaded.log.session}

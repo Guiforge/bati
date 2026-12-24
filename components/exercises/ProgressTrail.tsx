@@ -177,7 +177,8 @@ function HeaderBlock({
   const { say, sided } = useSay(sheet);
   const [zoom, setZoom] = useState(false);
   const { unit, outing } = sheet;
-  if (image === undefined && outing) return null;
+  // No record to stand beside, and the page shows the same picture larger below.
+  if (outing) return null;
   const since = [
     unit.start === null ? null : t("exercises.sheet_start", { value: say(unit.start) }),
     unit.recent === null ? null : t("exercises.sheet_recent", { value: say(unit.recent) }),
@@ -187,7 +188,7 @@ function HeaderBlock({
 
   return (
     <NBlock>
-      <XStack items="center" justify={outing ? "center" : undefined} gap={11}>
+      <XStack items="center" gap={11}>
         {image === undefined ? null : (
           <>
             <YStack
@@ -201,23 +202,21 @@ function HeaderBlock({
             <ImageViewer source={image} name={name} visible={zoom} onClose={() => setZoom(false)} />
           </>
         )}
-        {outing ? null : (
-          <YStack flex={1} minW={0} accessible>
-            <XStack items="baseline" flexWrap="wrap" columnGap={6}>
-              <NNum testID="movement-record" fontSize={40} lineHeight="46px" color="resourceGold">
-                {say(unit.record)}
-              </NNum>
-              <NMuted>
-                {sided(
-                  unit.type === "time"
-                    ? t("exercises.sheet_record_time")
-                    : t("exercises.sheet_record_reps", { count: unit.record }),
-                )}
-              </NMuted>
-            </XStack>
-            {since ? <NMuted testID="movement-since">{since}</NMuted> : null}
-          </YStack>
-        )}
+        <YStack flex={1} minW={0} accessible>
+          <XStack items="baseline" flexWrap="wrap" columnGap={6}>
+            <NNum testID="movement-record" fontSize={40} lineHeight="46px" color="resourceGold">
+              {say(unit.record)}
+            </NNum>
+            <NMuted>
+              {sided(
+                unit.type === "time"
+                  ? t("exercises.sheet_record_time")
+                  : t("exercises.sheet_record_reps", { count: unit.record }),
+              )}
+            </NMuted>
+          </XStack>
+          {since ? <NMuted testID="movement-since">{since}</NMuted> : null}
+        </YStack>
       </XStack>
     </NBlock>
   );

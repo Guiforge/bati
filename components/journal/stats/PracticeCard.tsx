@@ -387,12 +387,12 @@ export function PracticeCard({
       {kind === "run" ? (
         <BestTimes runs={stats.runs} year={year} tested={testsOf(stats).length > 0} />
       ) : null}
+      {kind === "run" ? <CooperBlock stats={stats} /> : null}
       <YStack mt={11}>
         <NButton testID="journal-practice-all" minH={44} onPress={onSeeAll}>
           {t("journal.see_history")}
         </NButton>
       </YStack>
-      {kind === "run" ? <CooperBlock stats={stats} /> : null}
     </NBlock>
   );
 }

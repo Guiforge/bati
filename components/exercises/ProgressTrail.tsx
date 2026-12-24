@@ -1,237 +1,289 @@
 import { useRouter } from "expo-router";
-import { useEffect, useId, useState } from "react";
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { type LayoutChangeEvent, View } from "react-native";
-import Svg, { Circle, Defs, Line, LinearGradient, Path, Stop } from "react-native-svg";
-import { XStack, YStack } from "tamagui";
-import { Text } from "@/components/common/Text";
+import { Pressable } from "react-native";
+import Svg, { Line, Path, Text as SvgText } from "react-native-svg";
+import { Theme, XStack, YStack } from "tamagui";
+import { Target } from "@/components/icons";
 import { shortDate } from "@/components/journal/journalFormat";
+import { NBlock, NImage, NMuted, NNum, NSeg, NText } from "@/components/journal/nocturne";
+import { Legend, Stroke } from "@/components/journal/stats/Legend";
+import { getDateTimeFormat } from "@/constants/dateFormatters";
 import { rawColors } from "@/constants/rawColors";
-import { getExerciseSessionBests, type SessionBestPoint } from "@/db/personalRecords";
-import type { QuestTargetType } from "@/db/schema";
-import { formatSlotTarget } from "@/db/targets";
-import { reportError } from "@/src/reportError";
+import { chartWindow, type MovementUnit } from "@/db/movementSheet";
+import type { SessionBestPoint } from "@/db/personalRecords";
+import { SEASON_DAYS } from "@/db/progress";
+import { formatTargetValue, perSideLabel } from "@/db/targets";
 import { useSettingsStore } from "@/stores/settings";
 
-const LABELS = 18;
-const CHART = 54;
-/** Chart plus its end labels: the 72 the plain trail took. */
-const HEIGHT = CHART + LABELS;
+const HEIGHT = 150;
+const LEFT = 30;
 const PAD = 8;
+const RANGES = { "3m": SEASON_DAYS, "1y": 365, all: null } as const;
+type Range = keyof typeof RANGES;
+
+/** The round step that puts about two gridlines under `top`. */
+function gridStep(top: number): number {
+  const rough = top / 3;
+  const power = 10 ** Math.floor(Math.log10(rough));
+  return power * ([1, 2, 5].find((m) => m * power >= rough) ?? 10);
+}
 
 /**
- * Where the points of a trail sit in a `width` x `CHART` box: oldest left, scaled between the
- * lowest and the highest of the window. A flat run is drawn mid-height, not at the floor.
+ * One dot per session, the record's staircase over them. A dot is far too small to be a target, so
+ * the whole plot takes the press and answers with the nearest one.
  */
-function trailPoints(values: readonly number[], width: number): { x: number; y: number }[] {
-  const hi = Math.max(...values);
-  const span = hi - Math.min(...values);
-  // A floor below the lowest, in proportion to the range: 8 to 10 reps is a step, not a cliff.
-  const lo = Math.max(0, Math.min(...values) - 2 * span);
-  return values.map((v, i) => ({
-    x: PAD + (values.length === 1 ? 0 : (i / (values.length - 1)) * (width - 2 * PAD)),
-    y: span === 0 ? CHART / 2 : CHART - PAD - ((v - lo) / (hi - lo)) * (CHART - 2 * PAD),
-  }));
-}
+function Chart({
+  view,
+  record,
+  label,
+  onPick,
+}: {
+  view: ReturnType<typeof chartWindow>;
+  record: number;
+  label: string;
+  onPick: (point: SessionBestPoint) => void;
+}) {
+  const [width, setWidth] = useState(0);
+  const top = record * 1.15;
+  const from = view.from.getTime();
+  const span = view.to.getTime() - from;
+  const x = (at: Date) =>
+    span > 0 ? LEFT + ((at.getTime() - from) / span) * (width - LEFT - PAD) : width - PAD;
+  const y = (v: number) => HEIGHT - PAD - (v / top) * (HEIGHT - 2 * PAD);
+  const step = gridStep(top);
+  const stairs = view.rises.reduce(
+    (path, p) => `${path} H${x(p.at).toFixed(1)} V${y(p.best).toFixed(1)}`,
+    `M${LEFT} ${y(view.standing).toFixed(1)}`,
+  );
 
-/** A gentle curve through the points: cubic steps with horizontal handles never overshoot a point. */
-function curve(xy: readonly { x: number; y: number }[]): string {
-  return xy
-    .map((p, i) => {
-      const prev = xy[i - 1];
-      if (!prev) return `M${p.x},${p.y}`;
-      const mid = (prev.x + p.x) / 2;
-      return `C${mid},${prev.y} ${mid},${p.y} ${p.x},${p.y}`;
-    })
-    .join(" ");
+  return (
+    <Pressable
+      testID="movement-chart"
+      accessibilityRole="image"
+      accessibilityLabel={label}
+      onLayout={(e) => setWidth(Math.round(e.nativeEvent.layout.width))}
+      onPress={(e) => {
+        const { locationX, locationY } = e.nativeEvent;
+        const distance = (p: SessionBestPoint) =>
+          Math.hypot(x(p.at) - locationX, y(p.best) - locationY);
+        const [nearest] = [...view.dots].sort((a, b) => distance(a) - distance(b));
+        if (nearest) onPick(nearest);
+      }}
+      style={{ height: HEIGHT }}
+    >
+      {width > 0 ? (
+        // No touches of its own, so `locationX` is measured from the plot.
+        <YStack pointerEvents="none">
+          <Svg width={width} height={HEIGHT}>
+            {[step, 2 * step]
+              .filter((g) => g < top)
+              .flatMap((g) => [
+                <Line
+                  key={`l${g}`}
+                  x1={LEFT}
+                  x2={width - PAD}
+                  y1={y(g)}
+                  y2={y(g)}
+                  stroke={rawColors.ink800}
+                />,
+                <SvgText
+                  key={`t${g}`}
+                  x={LEFT - 8}
+                  y={y(g) + 4}
+                  fill={rawColors.textSecondary}
+                  fontSize={11}
+                  textAnchor="end"
+                >
+                  {g}
+                </SvgText>,
+              ])}
+            <Path
+              d={`${stairs} H${width - PAD}`}
+              fill="none"
+              stroke={rawColors.resourceGold}
+              strokeWidth={2.5}
+            />
+            <Path
+              d={view.dots
+                .map((p) => `M${x(p.at).toFixed(1)} ${y(p.best).toFixed(1)}h0.01`)
+                .join(" ")}
+              stroke={rawColors.chartDone}
+              strokeWidth={view.dots.length > 60 ? 4 : 7}
+              strokeLinecap="round"
+            />
+          </Svg>
+        </YStack>
+      ) : null}
+    </Pressable>
+  );
 }
 
 /**
- * The hero's last 12 sessions of one movement, best set of each, the record marked in gold. Under
- * two sessions it renders nothing at all: one point is no trend, and a chart with a lone dot reads
- * as a verdict. A tap opens the sessions behind the points, each one a link to its night.
+ * What the hero has done on one movement in one unit: the record, every session, and the last
+ * three set by set. The pieces of the Journal, under its theme.
  */
 export function ProgressTrail({
+  unit,
   exercise,
   name,
-  type,
-  record,
+  image,
+  target,
 }: {
-  exercise: { id: number; perSide: boolean };
-  /** Said in the chart's accessibility label. */
+  unit: MovementUnit;
+  exercise: { perSide: boolean };
   name: string;
-  type: QuestTargetType;
-  /** The standing best, so the mark means the same number the line above prints. */
-  record: number;
+  image: number | { uri: string };
+  /** False on an outing: how long a walk lasted is not a record anyone holds. */
+  target: boolean;
 }) {
   const { t } = useTranslation();
   const router = useRouter();
   const language = useSettingsStore((s) => s.language);
-  const [points, setPoints] = useState<SessionBestPoint[] | null>(null);
-  const [open, setOpen] = useState(false);
-  const [width, setWidth] = useState(0);
-  const fillId = `trail${useId().replace(/\W/g, "")}`;
+  const [range, setRange] = useState<Range>("1y");
+  const [picked, setPicked] = useState<SessionBestPoint | null>(null);
+  const now = new Date();
 
-  useEffect(() => {
-    let cancelled = false;
-    getExerciseSessionBests(exercise.id, type)
-      .then((rows) => {
-        if (!cancelled) setPoints(rows);
-      })
-      .catch((error) => reportError("exercise.progress", error));
-    return () => {
-      cancelled = true;
-    };
-  }, [exercise.id, type]);
-
-  if (!points || points.length < 2) return null;
-
-  const xy = trailPoints(
-    points.map((p) => p.best),
-    width,
-  );
-  const line = curve(xy);
-  const area = `${line} L${xy[xy.length - 1]?.x ?? 0},${CHART - 1} L${xy[0]?.x ?? 0},${CHART - 1} Z`;
-  const firstBest = points[0]?.best ?? 0;
-  const lastBest = points[points.length - 1]?.best ?? 0;
-  const say = (value: number) => formatSlotTarget({ target: { type, value }, exercise }, language);
+  const say = (value: number) => formatTargetValue({ type: unit.type, value }, language);
+  const sided = (text: string) => perSideLabel(text, exercise.perSide, language);
+  const date = (at: Date) => shortDate(language, at, now);
+  const month = getDateTimeFormat(language, { month: "short", year: "numeric" });
+  const view = chartWindow(unit.points, unit.anchor, RANGES[range]);
+  const open = (sessionId: number) => router.push(`/journal/${sessionId}` as never);
+  const since = [
+    unit.start === null ? null : t("exercises.sheet_start", { value: say(unit.start) }),
+    unit.recent === null ? null : t("exercises.sheet_recent", { value: say(unit.recent) }),
+  ]
+    .filter(Boolean)
+    .join(" · ");
+  const hit = { value: say(unit.record), date: date(unit.lastHit) };
+  // "Matched" needs a second time: a record reached once is only a record.
+  const standing = unit.held
+    ? "exercises.sheet_held"
+    : unit.hits > 1
+      ? "exercises.sheet_matched"
+      : "exercises.record_label";
 
   return (
-    <YStack testID={`exercise-progress-${type}`} gap="2">
-      <XStack
-        testID={`exercise-progress-${type}-toggle`}
-        onPress={() => setOpen((o) => !o)}
-        accessibilityRole="button"
-        accessibilityState={{ expanded: open }}
-        accessibilityLabel={t("exercises.progress_open")}
-        opacity="1 press:0.8"
-        minH={HEIGHT}
-      >
-        <YStack flex={1}>
-          <View
-            style={{ height: CHART }}
-            accessible
-            accessibilityLabel={t("exercises.progress_a11y", {
-              n: points.length,
-              name,
-              from: say(firstBest),
-              to: say(lastBest),
-              record: say(record),
-            })}
-            onLayout={onLayout(setWidth)}
-          >
-            {width > 0 ? (
-              <Svg width={width} height={CHART}>
-                <Defs>
-                  <LinearGradient id={fillId} x1="0" y1="0" x2="0" y2="1">
-                    <Stop offset="0" stopColor={rawColors.primaryText} stopOpacity={0.32} />
-                    <Stop offset="1" stopColor={rawColors.primaryText} stopOpacity={0} />
-                  </LinearGradient>
-                </Defs>
-                <Line
-                  x1={PAD}
-                  x2={width - PAD}
-                  y1={CHART - 1}
-                  y2={CHART - 1}
-                  stroke={rawColors.borderStrong}
-                  strokeWidth={1}
-                />
-                <Path d={area} fill={`url(#${fillId})`} />
-                <Path
-                  d={line}
-                  fill="none"
-                  stroke={rawColors.primaryText}
-                  strokeWidth={2.5}
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-                <Marks xy={xy} points={points} record={record} />
-              </Svg>
-            ) : null}
-          </View>
-          <XStack justify="space-between" px={PAD} minH={LABELS} items="flex-end">
-            <Text
-              testID="exercise-progress-first"
-              fontSize={11}
-              color="textSecondary"
-              fontVariant={["tabular-nums"]}
-            >
-              {say(firstBest)}
-            </Text>
-            <Text
-              testID="exercise-progress-last"
-              fontSize={11}
-              fontWeight="700"
-              color={lastBest === record ? "resourceGold" : "text"}
-              fontVariant={["tabular-nums"]}
-            >
-              {say(lastBest)}
-            </Text>
+    <Theme name="journal">
+      <YStack testID={`movement-sheet-${unit.type}`} gap="3">
+        <NBlock>
+          <XStack items="center" gap={11} accessible>
+            <NImage source={image} size={88} />
+            <YStack flex={1} minW={0}>
+              <XStack items="baseline" flexWrap="wrap" columnGap={6}>
+                <NNum testID="movement-record" fontSize={40} lineHeight="46px" color="resourceGold">
+                  {say(unit.record)}
+                </NNum>
+                <NMuted>
+                  {sided(
+                    t(
+                      unit.type === "time"
+                        ? "exercises.sheet_record_time"
+                        : "exercises.sheet_record_reps",
+                    ),
+                  )}
+                </NMuted>
+              </XStack>
+              {since ? <NMuted testID="movement-since">{since}</NMuted> : null}
+            </YStack>
           </XStack>
-        </YStack>
-      </XStack>
-      <Text fontSize={11} color="textSecondary">
-        {t("exercises.progress_caption")}
-      </Text>
-      {open ? (
-        <YStack gap="1" testID={`exercise-progress-${type}-sessions`}>
-          {[...points].reverse().map((p) => (
+        </NBlock>
+
+        {target ? (
+          <NBlock testID="movement-standing">
+            <XStack items="center" gap={11} accessible>
+              <Target size={26} color="resourceGold" />
+              <YStack flex={1} minW={0}>
+                <NText fontWeight="500">{t(standing)}</NText>
+                <NMuted>
+                  {t(unit.held ? "exercises.sheet_held_sub" : "exercises.sheet_hit_sub", hit)}
+                </NMuted>
+              </YStack>
+            </XStack>
+          </NBlock>
+        ) : null}
+
+        <NBlock>
+          <NSeg
+            stretch
+            value={range}
+            onChange={(value) => {
+              setRange(value);
+              setPicked(null);
+            }}
+            options={[
+              { value: "3m", label: t("exercises.range_3m"), testID: "movement-range-3m" },
+              { value: "1y", label: t("exercises.range_1y"), testID: "movement-range-1y" },
+              { value: "all", label: t("exercises.range_all"), testID: "movement-range-all" },
+            ]}
+          />
+          <NText mt={8} fontSize={12} lineHeight="17px" style={{ textAlign: "right" }}>
+            {t("exercises.chart_record", { value: say(unit.record) })}
+          </NText>
+          <Chart
+            view={view}
+            record={unit.record}
+            label={t("exercises.chart_a11y", {
+              name,
+              record: say(unit.record),
+              n: view.dots.length,
+            })}
+            onPick={setPicked}
+          />
+          <XStack justify="space-between" pl={LEFT}>
+            <NMuted>{month.format(view.from)}</NMuted>
+            <NMuted>{month.format(view.to)}</NMuted>
+          </XStack>
+          {/* The answer to a press, and the door to that night: it stands before any press, so
+              nothing moves under the finger. */}
+          <YStack
+            testID="movement-picked"
+            minH={44}
+            items="center"
+            justify="center"
+            onPress={picked ? () => open(picked.sessionId) : undefined}
+            accessibilityRole={picked ? "link" : undefined}
+            opacity="press:0.8"
+          >
+            <NText fontSize={13} style={{ textAlign: "center" }}>
+              {picked ? `${date(picked.at)} : ${say(picked.best)} ›` : t("exercises.chart_hint")}
+            </NText>
+          </YStack>
+          <XStack justify="center" flexWrap="wrap" gap={14}>
+            <Legend label={t("exercises.legend_session")}>
+              <YStack width={10} height={10} rounded={5} bg="chartDone" />
+            </Legend>
+            <Legend label={t("exercises.legend_record")}>
+              <Stroke color={rawColors.resourceGold} />
+            </Legend>
+          </XStack>
+        </NBlock>
+
+        <NBlock>
+          <XStack justify="space-between" flexWrap="wrap" columnGap={8}>
+            <NMuted>{t("exercises.last_sessions")}</NMuted>
+            <NMuted>{sided(t("exercises.sets"))}</NMuted>
+          </XStack>
+          {unit.last.map((session) => (
             <XStack
-              key={p.sessionId}
-              testID="exercise-progress-session"
-              onPress={() => router.push(`/journal/${p.sessionId}` as never)}
+              key={session.sessionId}
+              testID="movement-session"
+              onPress={() => open(session.sessionId)}
               accessibilityRole="link"
               items="center"
               justify="space-between"
+              flexWrap="wrap"
+              columnGap={8}
               minH={44}
-              opacity="1 press:0.8"
+              opacity="press:0.8"
             >
-              <Text fontSize={13} color="textSecondary">
-                {shortDate(language, p.at, new Date())}
-              </Text>
-              <Text
-                fontSize={15}
-                fontWeight="700"
-                color={p.best === record ? "resourceGold" : "text"}
-              >
-                {say(p.best)}
-              </Text>
+              <NText>{date(session.at)}</NText>
+              <NNum>{session.sets.map(say).join(" · ")}</NNum>
             </XStack>
           ))}
-        </YStack>
-      ) : null}
-    </YStack>
+        </NBlock>
+      </YStack>
+    </Theme>
   );
-}
-
-/** The record as a gold ring and the latest session as a filled dot; the rest is the line's. */
-function Marks({
-  xy,
-  points,
-  record,
-}: {
-  xy: readonly { x: number; y: number }[];
-  points: readonly SessionBestPoint[];
-  record: number;
-}) {
-  return xy.map((p, i) => {
-    const isRecord = points[i]?.best === record;
-    if (!isRecord && i !== xy.length - 1) return null;
-    return (
-      <Circle
-        // biome-ignore lint/suspicious/noArrayIndexKey: fixed window, never reordered
-        key={i}
-        cx={p.x}
-        cy={p.y}
-        r={isRecord ? 4 : 3.5}
-        fill={isRecord ? rawColors.bgDark : rawColors.primaryText}
-        stroke={isRecord ? rawColors.resourceGold : rawColors.bgDark}
-        strokeWidth={isRecord ? 2.5 : 1.5}
-      />
-    );
-  });
-}
-
-function onLayout(set: (w: number) => void) {
-  return (e: LayoutChangeEvent) => set(Math.round(e.nativeEvent.layout.width));
 }

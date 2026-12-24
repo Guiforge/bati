@@ -1,6 +1,7 @@
-import { fireEvent, render, screen, waitFor } from "@testing-library/react-native";
+import { fireEvent, render, screen } from "@testing-library/react-native";
 import { TamaguiProvider } from "tamagui";
 import { ProgressTrail } from "@/components/exercises/ProgressTrail";
+import type { MovementUnit } from "@/db/movementSheet";
 import config from "@/tamagui.config";
 import "@/i18n";
 
@@ -9,68 +10,108 @@ const mockPush = jest.fn();
 jest.mock("expo-router", () => ({ useRouter: () => ({ push: mockPush }) }));
 jest.mock("react-native-svg", () => {
   const { View } = require("react-native");
-  return {
-    __esModule: true,
-    default: View,
-    Circle: View,
-    Defs: View,
-    Line: View,
-    LinearGradient: View,
-    Path: View,
-    Stop: View,
-  };
+  return { __esModule: true, default: View, Line: View, Path: View, Text: () => null };
 });
-const mockBests = jest.fn();
-jest.mock("@/db/personalRecords", () => ({
-  getExerciseSessionBests: (...args: unknown[]) => mockBests(...args),
+jest.mock("@/components/icons", () => ({ Target: () => null }));
+jest.mock("@/stores/settings", () => ({
+  useSettingsStore: (selector: (s: { language: string }) => unknown) =>
+    selector({ language: "en" }),
 }));
 
-const point = (sessionId: number, best: number) => ({
-  sessionId,
-  best,
-  at: new Date(2026, 0, sessionId),
+const day = (month: number, date: number) => new Date(2026, month, date, 12);
+
+const unit = (over: Partial<MovementUnit> = {}): MovementUnit => ({
+  type: "reps",
+  points: [
+    { sessionId: 1, best: 25, at: day(0, 5) },
+    { sessionId: 2, best: 18, at: day(10, 1) },
+    { sessionId: 3, best: 20, at: day(11, 20) },
+  ],
+  record: 25,
+  lastHit: day(0, 5),
+  hits: 1,
+  held: true,
+  start: 15,
+  recent: 20,
+  anchor: day(11, 20),
+  last: [{ sessionId: 3, at: day(11, 20), sets: [13, 20, 14] }],
+  ...over,
 });
-const exercise = { id: 1, perSide: false };
 
-const wrapped = () => (
-  <TamaguiProvider config={config} defaultTheme="dark">
-    <ProgressTrail exercise={exercise} name="Archer Push-Up" type="reps" record={8} />
-  </TamaguiProvider>
-);
+const mount = (over: Partial<MovementUnit> = {}, target = true) =>
+  render(
+    <TamaguiProvider config={config} defaultTheme="dark">
+      <ProgressTrail
+        unit={unit(over)}
+        exercise={{ perSide: false }}
+        name="Squat"
+        image={1}
+        target={target}
+      />
+    </TamaguiProvider>,
+  );
 
-describe("ProgressTrail", () => {
-  test("claims nothing with fewer than two sessions", async () => {
-    mockBests.mockResolvedValue([point(1, 8)]);
-    await render(wrapped());
-    await waitFor(() => expect(mockBests).toHaveBeenCalled());
-    expect(screen.queryByTestId("exercise-progress-reps")).toBeNull();
+beforeEach(() => mockPush.mockClear());
+
+describe("the movement's sheet", () => {
+  test("says the record, where the hero started and where they stand lately", async () => {
+    await mount();
+    expect(screen.getByTestId("movement-record").props.children).toBe("25");
+    expect(screen.getByTestId("movement-since").props.children).toBe(
+      "at the start 15 · these 3 months 20",
+    );
   });
 
-  test("writes the first and the last value at the ends, with the unit", async () => {
-    mockBests.mockResolvedValue([point(5, 6), point(7, 8), point(9, 7)]);
-    await render(wrapped());
-    expect((await screen.findByTestId("exercise-progress-first")).props.children).toMatch(/6/);
-    expect(screen.getByTestId("exercise-progress-last").props.children).toMatch(/7/);
+  test("a single session compares nothing", async () => {
+    await mount({ start: null, recent: null });
+    expect(screen.queryByTestId("movement-since")).toBeNull();
   });
 
-  test("the chart says what it shows in words", async () => {
-    mockBests.mockResolvedValue([point(5, 6), point(7, 8), point(9, 7)]);
-    await render(wrapped());
-    await screen.findByTestId("exercise-progress-reps");
-    expect(screen.getByLabelText(/Archer Push-Up.*6.*7.*8/)).toBeTruthy();
+  test.each([
+    [{ held: true, hits: 1 }, "Record holds", /not beaten since/],
+    [{ held: false, hits: 2 }, "Record matched", /^25 on /],
+    // Reached once: nothing has been matched.
+    [{ held: false, hits: 1 }, "Record", /^25 on /],
+  ])("names the standing record %o", async (over, title, sub) => {
+    await mount(over);
+    expect(screen.getByText(title)).toBeTruthy();
+    expect(screen.getByText(sub)).toBeTruthy();
   });
 
-  test("lists the sessions behind the chart, each linking to its night", async () => {
-    mockBests.mockResolvedValue([point(5, 6), point(7, 8), point(9, 7)]);
-    await render(wrapped());
-    await screen.findByTestId("exercise-progress-reps");
-    expect(screen.queryAllByTestId("exercise-progress-session")).toHaveLength(0);
+  test("claims no standing record on an outing", async () => {
+    await mount({}, false);
+    expect(screen.queryByTestId("movement-standing")).toBeNull();
+  });
 
-    await fireEvent.press(screen.getByTestId("exercise-progress-reps-toggle"));
-    const rows = screen.getAllByTestId("exercise-progress-session");
-    expect(rows).toHaveLength(3);
+  test("the range narrows the sessions drawn, and the chart says how many", async () => {
+    await mount();
+    expect(screen.getByLabelText("Squat: record 25, sessions shown: 3")).toBeTruthy();
+    await fireEvent.press(screen.getByTestId("movement-range-3m"));
+    expect(screen.getByLabelText("Squat: record 25, sessions shown: 2")).toBeTruthy();
+  });
 
-    await fireEvent.press(rows[0] as (typeof rows)[number]);
-    expect(mockPush).toHaveBeenCalledWith("/journal/9");
+  test("a press names the nearest session, and the line opens it", async () => {
+    await mount();
+    const chart = screen.getByTestId("movement-chart");
+    await fireEvent(chart, "layout", { nativeEvent: { layout: { width: 300 } } });
+    expect(screen.getByText("Tap a dot")).toBeTruthy();
+    await fireEvent.press(chart, { nativeEvent: { locationX: 300, locationY: 40 } });
+    await fireEvent.press(screen.getByText(/: 20/));
+    expect(mockPush).toHaveBeenCalledWith("/journal/3");
+  });
+
+  test("lists the last sessions set by set, each opening its night", async () => {
+    await mount();
+    expect(screen.getByText("13 · 20 · 14")).toBeTruthy();
+    await fireEvent.press(screen.getByTestId("movement-session"));
+    expect(mockPush).toHaveBeenCalledWith("/journal/3");
+  });
+
+  test("a hold reads as the rest of the app writes it", async () => {
+    await mount({ type: "time", record: 75, start: 54, recent: 60 });
+    expect(screen.getByTestId("movement-record").props.children).toBe("1:15");
+    expect(screen.getByTestId("movement-since").props.children).toBe(
+      "at the start 54s · these 3 months 1:00",
+    );
   });
 });

@@ -173,10 +173,13 @@ export function NSeg<T extends string>({
   options,
   value,
   onChange,
+  stretch,
 }: {
   options: readonly SegOption<T>[];
   value: T;
   onChange: (value: T) => void;
+  /** Options share the row's width. */
+  stretch?: boolean;
 }) {
   return (
     <XStack p={3} gap={3} bg="surface" rounded="3" accessibilityRole="tablist">
@@ -189,8 +192,10 @@ export function NSeg<T extends string>({
             onPress={() => onChange(option.value)}
             accessibilityRole="tab"
             accessibilityState={{ selected }}
+            flex={stretch ? 1 : undefined}
             minH={44}
-            px={14}
+            px={stretch ? 4 : 14}
+            items={stretch ? "center" : undefined}
             justify="center"
             rounded="2"
             bg={`${selected ? "ink800" : "transparent"}`}

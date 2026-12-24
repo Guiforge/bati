@@ -25,7 +25,7 @@ const WEEK_MS = 7 * 24 * 60 * 60 * 1000;
 
 /**
  * Every record standing, one row per movement and unit: the page behind "Records standing 62".
- * A tap opens the movement, where the last twelve sessions are drawn. Long (a veteran has 60 and
+ * A tap opens the movement, where every session is drawn. Long (a veteran has 60 and
  * more), so the rows are recycled rather than all mounted.
  */
 export default function RecordsScreen() {

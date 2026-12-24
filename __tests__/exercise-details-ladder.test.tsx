@@ -47,15 +47,19 @@ jest.mock("@/db", () => ({
   retireUserExercise: jest.fn(),
   deleteUserExercise: jest.fn(),
 }));
-// The screen reads the hero's own numbers for this movement now, and `db/personalRecords` opens
-// the database at import time. The ladder is what most of this file is about, so the journal is
-// empty unless a test fills it. The arrow is what makes the `const` above legal: a factory body
-// runs on first require, not at hoist time.
-const mockGetExerciseHistory = jest.fn();
-jest.mock("@/db/personalRecords", () => ({
-  getExerciseHistory: (ids: number[]) => mockGetExerciseHistory(ids),
-  ghostKey: (id: number, type: string) => `${id}:${type}`,
-  getExerciseSessionBests: () => Promise.resolve([]),
+// The screen reads the hero's own sessions, and `db/movementSheet` opens the database at import
+// time. The ladder is what most of this file is about, so the journal is empty unless a test
+// fills it. The arrow is what makes the `const` above legal: a factory body runs on first
+// require, not at hoist time.
+const mockGetMovementSheet = jest.fn();
+jest.mock("@/db/movementSheet", () => ({
+  getMovementSheet: (id: number) => mockGetMovementSheet(id),
+}));
+jest.mock("@/components/exercises/ProgressTrail", () => ({
+  ProgressTrail: () => {
+    const { View } = require("react-native");
+    return <View testID="movement-sheet" />;
+  },
 }));
 
 jest.mock("@/db/exercises", () => ({
@@ -124,7 +128,7 @@ beforeEach(() => {
   jest.clearAllMocks();
   mockGetExerciseById.mockResolvedValue(DRAGON_FLAG);
   mockGetNextProgression.mockResolvedValue(null);
-  mockGetExerciseHistory.mockResolvedValue(new Map());
+  mockGetMovementSheet.mockResolvedValue([]);
 });
 
 describe("the path on the exercise screen", () => {
@@ -156,7 +160,7 @@ describe("the path on the exercise screen", () => {
     await mountSummit(1, [false, false, false]);
 
     await act(async () => {
-      await fireEvent.press(screen.getByText("Your paths"));
+      await fireEvent.press(screen.getByText("Next moves"));
     });
 
     expect(mockPush).toHaveBeenCalledWith("/paths?tree=core");
@@ -255,46 +259,25 @@ describe("a rung that forks", () => {
 });
 
 describe("the hero's own numbers", () => {
-  const DAY = 24 * 60 * 60 * 1000;
-
   beforeEach(() => mockGetChainTo.mockResolvedValue(null));
 
-  const withGhost = (best: number, bestAgoDays: number) =>
-    mockGetExerciseHistory.mockResolvedValue(
-      new Map([
-        [
-          "30:reps",
-          { last: 18, best, at: Date.now() - DAY, bestAt: Date.now() - bestAgoDays * DAY },
-        ],
-      ]),
-    );
-
-  it("dates the record, in the Journal's words", async () => {
-    // "best 25 reps" with no date reads as something done tonight, while the wall two taps away
-    // said "Record 1:00 · 10 months ago" about the same movement.
-    withGhost(25, 300);
+  it("opens a trained movement on its sheet, named once in the header", async () => {
+    mockGetMovementSheet.mockResolvedValue([{ type: "reps" }]);
     await mountScreen();
 
-    // One node, so the line wraps as a whole: flat siblings let "Aug 15" break off from
-    // "Record 1,000 reps" and sit alone under it.
-    const record = within(screen.getByTestId("exercise-record"));
-    expect(record.getByText("Record")).toBeTruthy();
-    expect(record.getByText("25 reps")).toBeTruthy();
-    expect(record.getByText("9 months ago")).toBeTruthy();
+    expect(screen.getByTestId("movement-sheet")).toBeTruthy();
+    expect(screen.getAllByText("Dragon Flag")).toHaveLength(1);
+    expect(screen.queryByTestId("exercise-detail-name")).toBeNull();
+    // The lesson is still on the page, under the numbers.
+    expect(screen.getByText("tempo 3s/rep")).toBeTruthy();
   });
 
-  it("says a fresh record the way the wall says it", async () => {
-    withGhost(25, 0);
+  it("claims nothing while the sessions are being read", async () => {
+    mockGetMovementSheet.mockReturnValue(new Promise(() => {}));
     await mountScreen();
 
-    expect(screen.getByText("set today")).toBeTruthy();
-  });
-
-  it("stays quiet about a record the last session equalled", async () => {
-    withGhost(18, 1);
-    await mountScreen();
-
-    expect(screen.queryByText("Record")).toBeNull();
+    expect(screen.queryByTestId("exercise-detail-name")).toBeNull();
+    expect(screen.queryByText("tempo 3s/rep")).toBeNull();
   });
 });
 

@@ -5,6 +5,7 @@ import { periodWindow } from "./journal";
 import {
   getExerciseHistory,
   getExerciseSessionBests,
+  getLastHits,
   ghostKey,
   type SessionBestPoint,
 } from "./personalRecords";
@@ -39,6 +40,75 @@ export type MovementUnit = {
   last: { sessionId: number; at: Date; sets: number[] }[];
 };
 
+/** One unit of the sheet, null when the movement was never logged in it. */
+async function readUnit(
+  exerciseId: number,
+  type: QuestTargetType,
+  {
+    history,
+    practices,
+    strengthAt,
+    now,
+  }: {
+    history: Awaited<ReturnType<typeof getExerciseHistory>>;
+    practices: Awaited<ReturnType<typeof readPractices>>;
+    strengthAt: number | null;
+    now: Date;
+  },
+): Promise<MovementUnit | null> {
+  const ghost = history.get(ghostKey(exerciseId, type));
+  if (!ghost) return null;
+  const points = await getExerciseSessionBests(exerciseId, type);
+  const newest = points.slice(-LAST_SESSIONS).reverse();
+  const latest = newest[0];
+  if (!latest) return null;
+  const sets = await db
+    .select({ sessionId: completedExercises.sessionId, value: completedExercises.resultValue })
+    .from(completedExercises)
+    .where(
+      and(
+        eq(completedExercises.exerciseId, exerciseId),
+        eq(completedExercises.resultType, type),
+        gt(completedExercises.resultValue, 0),
+        inArray(
+          completedExercises.sessionId,
+          newest.map((p) => p.sessionId),
+        ),
+      ),
+    )
+    .orderBy(
+      asc(completedExercises.roundIndex),
+      asc(completedExercises.sortOrder),
+      asc(completedExercises.id),
+    );
+
+  const practice = practices.find((p) => p.unit === type);
+  const compared = practice && practice.sessions.length >= MIN_COMPARED ? practice : null;
+  const anchor = Math.max(strengthAt ?? 0, latest.at.getTime());
+  const seasonStart = (strengthAt ?? anchor) - SEASON_DAYS * DAY_MS;
+  // Read off the dots, so the record, the chart and "lately" agree, typed sets included.
+  const season =
+    points.length >= MIN_COMPARED ? points.filter((p) => p.at.getTime() >= seasonStart) : [];
+  const hits = await getLastHits([{ exerciseId, type, best: ghost.best }]);
+
+  return {
+    type,
+    points,
+    record: ghost.best,
+    lastHit: hits.get(ghostKey(exerciseId, type))?.at ?? latest.at,
+    hits: points.filter((p) => p.best >= ghost.best).length,
+    held: isOldRecord(beatInputOf(ghost), now),
+    start: compared ? startOf(compared) : null,
+    recent: season.length > 0 ? Math.max(...season.map((p) => p.best)) : null,
+    anchor: new Date(anchor),
+    last: newest.map((p) => ({
+      sessionId: p.sessionId,
+      at: p.at,
+      sets: sets.flatMap((s) => (s.sessionId === p.sessionId && s.value !== null ? [s.value] : [])),
+    })),
+  };
+}
+
 /** A movement's sheet, one entry per unit it was logged in, the last trained first. */
 export async function getMovementSheet(exerciseId: number, now: Date): Promise<MovementUnit[]> {
   const [history, practices, strengthAt] = await Promise.all([
@@ -47,60 +117,9 @@ export async function getMovementSheet(exerciseId: number, now: Date): Promise<M
     lastStrengthAt(now),
   ]);
 
+  const read = { history, practices, strengthAt, now };
   const units = await Promise.all(
-    (["reps", "time"] as const).map(async (type): Promise<MovementUnit | null> => {
-      const ghost = history.get(ghostKey(exerciseId, type));
-      if (!ghost) return null;
-      const points = await getExerciseSessionBests(exerciseId, type);
-      const newest = points.slice(-LAST_SESSIONS).reverse();
-      const latest = newest[0];
-      if (!latest) return null;
-      const sets = await db
-        .select({ sessionId: completedExercises.sessionId, value: completedExercises.resultValue })
-        .from(completedExercises)
-        .where(
-          and(
-            eq(completedExercises.exerciseId, exerciseId),
-            eq(completedExercises.resultType, type),
-            gt(completedExercises.resultValue, 0),
-            inArray(
-              completedExercises.sessionId,
-              newest.map((p) => p.sessionId),
-            ),
-          ),
-        )
-        .orderBy(
-          asc(completedExercises.roundIndex),
-          asc(completedExercises.sortOrder),
-          asc(completedExercises.id),
-        );
-
-      const practice = practices.find((p) => p.unit === type);
-      const compared = practice && practice.sessions.length >= MIN_COMPARED ? practice : null;
-      const anchor = Math.max(strengthAt ?? 0, latest.at.getTime());
-      const seasonStart = (strengthAt ?? anchor) - SEASON_DAYS * DAY_MS;
-      const season = compared?.sessions.filter((s) => s.at.getTime() >= seasonStart) ?? [];
-      const hits = points.filter((p) => p.best >= ghost.best);
-
-      return {
-        type,
-        points,
-        record: ghost.best,
-        lastHit: (hits.at(-1) ?? latest).at,
-        hits: hits.length,
-        held: isOldRecord(beatInputOf(ghost), now),
-        start: compared ? startOf(compared) : null,
-        recent: season.length > 0 ? Math.max(...season.map((s) => s.best)) : null,
-        anchor: new Date(anchor),
-        last: newest.map((p) => ({
-          sessionId: p.sessionId,
-          at: p.at,
-          sets: sets.flatMap((s) =>
-            s.sessionId === p.sessionId && s.value !== null ? [s.value] : [],
-          ),
-        })),
-      };
-    }),
+    (["reps", "time"] as const).map((type) => readUnit(exerciseId, type, read)),
   );
 
   return units

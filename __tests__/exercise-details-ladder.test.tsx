@@ -12,6 +12,8 @@ import config from "@/tamagui.config";
 // renders.
 
 const mockPush = jest.fn();
+/** Coming back to the page. */
+let mockFocus: () => void = () => {};
 
 // Setting aside is not what this file is about.
 jest.mock("@/hooks/useSetAside");
@@ -19,6 +21,10 @@ jest.mock("@/db/oaths", () => ({ getOath: () => Promise.resolve(null) }));
 
 jest.mock("expo-router", () => ({
   useRouter: () => ({ push: mockPush, back: jest.fn() }),
+  useFocusEffect: (effect: () => void) => {
+    mockFocus = effect;
+    require("react").useEffect(effect, [effect]);
+  },
   useLocalSearchParams: () => ({ id: "30" }),
 }));
 
@@ -56,9 +62,9 @@ jest.mock("@/db/movementSheet", () => ({
   getMovementSheet: (id: number) => mockGetMovementSheet(id),
 }));
 jest.mock("@/components/exercises/ProgressTrail", () => ({
-  ProgressTrail: () => {
-    const { View } = require("react-native");
-    return <View testID="movement-sheet" />;
+  ProgressTrail: ({ unit }: { unit: { record: number } }) => {
+    const { Text } = require("react-native");
+    return <Text testID="movement-sheet">{unit.record}</Text>;
   },
 }));
 
@@ -270,6 +276,34 @@ describe("the hero's own numbers", () => {
     expect(screen.queryByTestId("exercise-detail-name")).toBeNull();
     // The lesson is still on the page, under the numbers.
     expect(screen.getByText("tempo 3s/rep")).toBeTruthy();
+  });
+
+  it("reads the sessions again on coming back, keeping the page up meanwhile", async () => {
+    mockGetMovementSheet.mockResolvedValue([{ type: "reps", record: 12 }]);
+    await mountScreen();
+    let answer: (units: unknown) => void = () => {};
+    mockGetMovementSheet.mockReturnValue(
+      new Promise((resolve) => {
+        answer = resolve;
+      }),
+    );
+    await act(async () => mockFocus());
+    expect(screen.getByTestId("movement-sheet").props.children).toBe(12);
+    await act(async () => answer([{ type: "reps", record: 9 }]));
+    expect(screen.getByTestId("movement-sheet").props.children).toBe(9);
+  });
+
+  it("says the read failed instead of passing for a movement never done", async () => {
+    mockGetMovementSheet.mockRejectedValue(new Error("boom"));
+    await mountScreen();
+
+    expect(screen.getByText("Failed to load exercise")).toBeTruthy();
+    mockGetMovementSheet.mockResolvedValue([{ type: "reps", record: 12 }]);
+    await act(async () => {
+      await fireEvent.press(screen.getByText(/Retry/));
+    });
+    expect(screen.getByTestId("movement-sheet")).toBeTruthy();
+    expect(screen.queryByText("Failed to load exercise")).toBeNull();
   });
 
   it("claims nothing while the sessions are being read", async () => {

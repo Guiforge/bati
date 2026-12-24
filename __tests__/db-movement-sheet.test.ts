@@ -96,7 +96,6 @@ test("one session is a record, its sets, and no start nor recent to compare", as
   const unit = await only(squat());
   expect(unit).toMatchObject({ record: 14, start: null, recent: null, hits: 1, held: false });
   expect(unit.last.map((s) => s.sets)).toEqual([[10, 14, 12]]);
-  expect(() => sheet().chartWindow(unit.points, unit.anchor, 90)).not.toThrow();
   expect(await sheet().getMovementSheet(pushups(), NOW)).toEqual([]);
 });
 
@@ -135,4 +134,16 @@ test("an old record is held, dated the last time it was reached; a recent one is
 
   session(5, squat(), [25]);
   expect(await only(squat())).toMatchObject({ held: false, hits: 3, lastHit: daysBefore(5) });
+});
+
+test("a set written by hand counts in the record, the dots and the last 90 days alike", async () => {
+  [8, 9, 10, 11].forEach((v, i) => {
+    session(200 - i, squat(), [v]);
+  });
+  const typed = session(5, squat(), [30]);
+  t.sqlite.exec(`UPDATE completed_sessions SET byHand = 'session' WHERE id = ${typed}`);
+  const unit = await only(squat());
+  expect(unit.record).toBe(30);
+  expect(unit.points.at(-1)?.best).toBe(30);
+  expect(unit.recent).toBe(30);
 });

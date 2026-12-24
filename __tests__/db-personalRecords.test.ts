@@ -130,6 +130,22 @@ describe("db/personalRecords", () => {
     expect(await getExerciseSessionBests(exerciseId + 9999, "reps")).toEqual([]);
   });
 
+  test("getMovementRecords dates a record the last time it was reached", async () => {
+    const { getMovementRecords } =
+      require("../db/personalRecords") as typeof import("../db/personalRecords");
+    const now = Math.floor(Date.now() / 1000);
+    const exerciseId = firstExerciseId(t);
+    t.sqlite.exec(`
+      INSERT INTO completed_sessions (id, performedAt) VALUES (1, ${now - 9000}), (2, ${now - 600});
+      INSERT INTO completed_exercises (sessionId, exerciseId, resultType, resultValue, performedAt, sortOrder) VALUES
+        (1, ${exerciseId}, 'reps', 25, ${now - 9000}, 0),
+        (2, ${exerciseId}, 'reps', 25, ${now - 600}, 0);
+    `);
+    const [record] = await getMovementRecords();
+    expect(record?.lastHitAt.getTime()).toBe((now - 600) * 1000);
+    expect(record?.lastHitSessionId).toBe(2);
+  });
+
   test("getMovementRecords leaves outings out, they have no record to beat", async () => {
     const { getMovementRecords } =
       require("../db/personalRecords") as typeof import("../db/personalRecords");

@@ -24,6 +24,7 @@ jest.mock("@/db/oaths", () => ({ getOath: () => Promise.resolve(null) }));
 
 jest.mock("expo-router", () => ({
   useRouter: () => ({ push: jest.fn(), back: jest.fn() }),
+  useFocusEffect: (effect: () => void) => require("react").useEffect(effect, [effect]),
   useLocalSearchParams: () => ({ id: "77" }),
 }));
 

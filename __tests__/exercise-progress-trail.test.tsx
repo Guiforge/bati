@@ -12,6 +12,12 @@ jest.mock("react-native-svg", () => {
   const { View } = require("react-native");
   return { __esModule: true, default: View, Line: View, Path: View, Text: () => null };
 });
+jest.mock("@/components/common/ImageViewer", () => ({
+  ImageViewer: ({ visible }: { visible: boolean }) => {
+    const { View } = require("react-native");
+    return visible ? <View testID="viewer" /> : null;
+  },
+}));
 jest.mock("@/components/icons", () => ({ Target: () => null }));
 jest.mock("@/stores/settings", () => ({
   useSettingsStore: (selector: (s: { language: string }) => unknown) =>
@@ -38,15 +44,15 @@ const unit = (over: Partial<MovementUnit> = {}): MovementUnit => ({
   ...over,
 });
 
-const mount = (over: Partial<MovementUnit> = {}, target = true) =>
+const mount = (over: Partial<MovementUnit> = {}, outing = false, perSide = false) =>
   render(
     <TamaguiProvider config={config} defaultTheme="dark">
       <ProgressTrail
         unit={unit(over)}
-        exercise={{ perSide: false }}
+        exercise={{ perSide }}
         name="Squat"
         image={1}
-        target={target}
+        outing={outing}
       />
     </TamaguiProvider>,
   );
@@ -78,9 +84,44 @@ describe("the movement's sheet", () => {
     expect(screen.getByText(sub)).toBeTruthy();
   });
 
-  test("claims no standing record on an outing", async () => {
-    await mount({}, false);
+  test("an outing has its dots and sessions, no record, no gold", async () => {
+    await mount({}, true);
     expect(screen.queryByTestId("movement-standing")).toBeNull();
+    expect(screen.queryByTestId("movement-record")).toBeNull();
+    expect(screen.queryByText(/record/i)).toBeNull();
+    expect(screen.getByLabelText("Squat: sessions shown: 3")).toBeTruthy();
+    expect(screen.getByTestId("movement-session")).toBeTruthy();
+  });
+
+  test("one rep is not 'reps', and a side is said on the record and the picked dot", async () => {
+    await mount({ record: 1 });
+    expect(screen.getByText("rep, your record")).toBeTruthy();
+    await mount({}, false, true);
+    expect(screen.getByText("record 25 per side")).toBeTruthy();
+    const chart = screen.getByTestId("movement-chart");
+    await fireEvent(chart, "accessibilityAction", { nativeEvent: { actionName: "decrement" } });
+    expect(screen.getByText(/: 20 per side/)).toBeTruthy();
+  });
+
+  test("a screen reader steps through the dots", async () => {
+    await mount();
+    const step = (actionName: string) =>
+      fireEvent(screen.getByTestId("movement-chart"), "accessibilityAction", {
+        nativeEvent: { actionName },
+      });
+    await step("decrement");
+    await step("decrement");
+    await fireEvent.press(screen.getByText(/: 18/));
+    expect(mockPush).toHaveBeenCalledWith("/journal/2");
+    await step("increment");
+    expect(screen.getByText(/: 20/)).toBeTruthy();
+  });
+
+  test("the thumbnail opens the art full screen", async () => {
+    await mount();
+    expect(screen.queryByTestId("viewer")).toBeNull();
+    await fireEvent.press(screen.getByLabelText("Squat: see it larger"));
+    expect(screen.getByTestId("viewer")).toBeTruthy();
   });
 
   test("the range narrows the sessions drawn, and the chart says how many", async () => {

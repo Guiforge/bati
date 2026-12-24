@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { XStack, YStack } from "tamagui";
+import { shortDate } from "@/components/journal/journalFormat";
 import {
   NImage,
   NMuted,
@@ -13,7 +14,6 @@ import {
   NStatusScrim,
   NText,
 } from "@/components/journal/nocturne";
-import { recordWhen } from "@/components/journal/stats/wall";
 import { getExerciseThumb } from "@/constants/assetMap";
 import { getMovementRecords, type MovementRecord } from "@/db/personalRecords";
 import { formatSlotTarget } from "@/db/targets";
@@ -80,7 +80,7 @@ export default function RecordsScreen() {
                   </NText>
                   <NMuted fontSize={12} numberOfLines={1}>
                     {t("journal.records_when", {
-                      when: recordWhen(t, language, item.bestAt, now),
+                      when: shortDate(language, item.lastHitAt, now),
                       last: say(item.last),
                     })}
                   </NMuted>

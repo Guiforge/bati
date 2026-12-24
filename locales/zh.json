@@ -628,7 +628,7 @@
     "save_failed": "动作保存失败。"
   },
   "exercises": {
-    "sheet_record_reps": "次，你的纪录",
+    "sheet_record_reps_other": "次，你的纪录",
     "sheet_record_time": "你的纪录",
     "sheet_start": "起点 {{value}}",
     "sheet_recent": "近 3 个月 {{value}}",
@@ -641,6 +641,8 @@
     "range_all": "全部",
     "chart_record": "纪录 {{value}}",
     "chart_a11y": "{{name}}：纪录 {{record}}，图中训练次数：{{n}}",
+    "chart_a11y_plain": "{{name}}：图中训练次数：{{n}}",
+    "sheet_zoom": "{{name}}：放大查看",
     "chart_hint": "点一个圆点",
     "legend_session": "每次训练",
     "legend_record": "纪录",
@@ -1055,9 +1057,6 @@
     "bosses_standing": "仍然立着",
     "boss_standing_label": "未击败的 Boss，击败后开启它的冒险。",
     "own_quest": "你自己的任务",
-    "when_set_today": "今天创下",
-    "when_set_yesterday": "昨天创下",
-    "months_ago_other": "{{count}} 个月前",
     "wall_tonight": "待超越",
     "wall_standing": "仍然立着",
     "wall_empty": "你的第一批纪录",

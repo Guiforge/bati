@@ -25,18 +25,22 @@ Exercise Details explains a single movement — and, when the movement sits on o
   "tempo 1s/rep" under a 45 s plank was not a fact about the plank.
 - **The movement's sheet**, once the hero has trained it: the page is titled with the movement's
   name and opens on their numbers, one sheet per unit (reps and holds are never mixed), the last
-  trained first. The art, description, tags and muscles follow the path cards. A movement never
-  trained keeps the lesson first, under "Exercise". Nothing is laid out until the sessions are
-  read.
-  - **Header**: the record in gold (the number the wall and the set read), where the hero started
+  trained first. The big art, description, tags and muscles follow the path cards. A movement
+  never trained keeps the lesson first, under "Exercise". Nothing is laid out until the sessions
+  and the path are read; both are read again on every return (`useFocusEffect`). A failed read
+  says so, with a retry, and never passes for "never trained". The cards on this page are the
+  Journal's borderless blocks.
+  - **Outing** (walk, run): no gold, no record, no staircase. Dots and sessions only.
+  - **Header**: the two-pose art (first sheet only, a tap enlarges it), the record in gold (the number the wall and the set read), where the hero started
     ("Tu as progressé"'s own rule, `startOf`) and the true best of the 90 days ending at their last
-    strength session. Both comparisons need four sessions.
+    strength session, read off the chart's own dots (typed sets included). Both comparisons need
+    four sessions.
   - **Standing**: "Record holds" when `isOldRecord`, "Record matched" when reached again, "Record"
     when reached once, dated the **last** time it was reached. Not on an outing.
   - **Chart**: one blue dot per session, the gold record staircase over them, 3 months / 1 year
     (default) / all, ending at the hero's last session. The staircase is read over all history
     before the window cuts it (`chartWindow`). A press names the nearest session; that line opens
-    it.
+    it. A screen reader steps through the dots (`adjustable`) and the line is announced.
   - **Last sessions**: the three latest with every set, each a link to the Journal.
 - **Section labels**: "Muscles" and "Next step" are the shared `SectionLabel` (12/700, 1.5
   tracking, ash, upper case). A `StatusBand` sits under the clock while the page scrolls.

@@ -1,12 +1,11 @@
 import { Image } from "expo-image";
-import { useLocalSearchParams, useRouter } from "expo-router";
+import { useFocusEffect, useLocalSearchParams, useRouter } from "expo-router";
 import { useCallback, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { ScrollView } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { XStack, YStack } from "tamagui";
+import { Theme, XStack, YStack } from "tamagui";
 import { AppButton, AppIconButton } from "@/components/common/AppButton";
-import { Card } from "@/components/common/Card";
 import { ConfirmDialog } from "@/components/common/ConfirmDialog";
 import { Paragraph } from "@/components/common/Paragraph";
 import { PathStrip } from "@/components/common/PathStrip";
@@ -19,6 +18,7 @@ import { Text } from "@/components/common/Text";
 import { useToast } from "@/components/common/Toast";
 import { ProgressTrail } from "@/components/exercises/ProgressTrail";
 import { ChevronLeft, ChevronRight, Dumbbell, Timer } from "@/components/icons";
+import { NBlock } from "@/components/journal/nocturne";
 import { type ArtSource, getExerciseAsset, getExerciseThumb } from "@/constants/assetMap";
 import { PATH_PLACES } from "@/constants/pathMap";
 import {
@@ -90,22 +90,24 @@ function Header({ onBack, title }: { onBack: () => void; title: string }) {
   );
 }
 
-function ErrorCard({ message, onRetry }: { message: string; onRetry: () => void }) {
+function ErrorCard({ message, onRetry }: { message?: string; onRetry: () => void }) {
   const { t } = useTranslation();
   return (
-    <Card>
+    <NBlock p="4">
       <YStack gap="3" items="center" py="2">
         <Text fontWeight="700" fontSize={16} color="text">
           {t("exercises.load_error")}
         </Text>
-        <Paragraph color="text" opacity={0.6} size="3">
-          {message}
-        </Paragraph>
+        {message ? (
+          <Paragraph color="text" opacity={0.6} size="3">
+            {message}
+          </Paragraph>
+        ) : null}
         <AppButton fullWidth={false} variant="outline" onPress={onRetry}>
           {t("exercises.retry")} ↻
         </AppButton>
       </YStack>
-    </Card>
+    </NBlock>
   );
 }
 
@@ -192,7 +194,8 @@ function PathCard({ chain }: { chain: Chain }) {
   const tree = PATH_PLACES[chain.rungs[0]?.exercise.enName ?? ""]?.key;
 
   return (
-    <Card
+    <NBlock
+      p="4"
       onPress={target === null ? undefined : () => router.push(`/exercises/${target}` as never)}
       // The sentence, not the bare name: TalkBack read "Dead bug" with nothing to say what it was.
       accessibilityLabel={
@@ -234,7 +237,7 @@ function PathCard({ chain }: { chain: Chain }) {
           </AppButton>
         )}
       </YStack>
-    </Card>
+    </NBlock>
   );
 }
 
@@ -252,7 +255,8 @@ function NextStepCard({ progression }: { progression: NextProgression }) {
   const remaining = Math.max(0, progression.required - progression.metTarget);
 
   return (
-    <Card
+    <NBlock
+      p="4"
       onPress={() => router.push(`/exercises/${progression.next.id}` as never)}
       accessibilityLabel={`${t("exercises.next_step")} · ${name}`}
     >
@@ -308,7 +312,7 @@ function NextStepCard({ progression }: { progression: NextProgression }) {
 
         <ChevronRight size={20} color="textSecondary" />
       </XStack>
-    </Card>
+    </NBlock>
   );
 }
 
@@ -375,7 +379,7 @@ function HeroActions({ exercise, onGone }: { exercise: Exercise; onGone: () => v
         };
 
   return (
-    <Card>
+    <NBlock p="4">
       <YStack gap="3">
         <AppButton
           testID="exercise-edit"
@@ -446,7 +450,7 @@ function HeroActions({ exercise, onGone }: { exercise: Exercise; onGone: () => v
         }}
         onCancel={() => setConfirming(null)}
       />
-    </Card>
+    </NBlock>
   );
 }
 
@@ -468,38 +472,38 @@ function ExerciseContent({
   // data URI alike, so this screen no longer needs its own `startsWith("http")` branch.
   const img = getExerciseAsset(exercise.imagePath);
 
-  const [progression, setProgression] = useState<NextProgression | null>(null);
-  const [chain, setChain] = useState<Chain | null>(null);
-  /** The hero's own sessions on this movement, one entry per unit. Null until read: the page
-   * must not lay itself out as never trained and then move. */
-  const [units, setUnits] = useState<MovementUnit[] | null>(null);
+  /**
+   * The ladder and the hero's own sessions, read together and again on every return: a set
+   * corrected in the Journal changes both. Null until the first read, so the page does not lay
+   * itself out as never trained and then move. `units` is null when the sessions could not be read.
+   */
+  const [read, setRead] = useState<{
+    progression: NextProgression | null;
+    chain: Chain | null;
+    units: MovementUnit[] | null;
+  } | null>(null);
 
-  useEffect(() => {
-    let cancelled = false;
-    Promise.all([getNextProgression(exercise.id), getChainTo(exercise.id)])
-      .then(([next, path]) => {
-        if (cancelled) return;
-        setProgression(next);
-        setChain(path);
-      })
-      .catch((error) => {
+  const refresh = useCallback(() => {
+    Promise.all([
+      Promise.all([getNextProgression(exercise.id), getChainTo(exercise.id)]).catch((error) => {
         // The ladder is a hint; its absence changes nothing about the screen.
         reportError("exercise.ladder", error);
-      });
-    getMovementSheet(exercise.id, new Date())
-      .then((sheet) => {
-        if (!cancelled) setUnits(sheet);
-      })
-      .catch((error) => {
+        return [null, null] as const;
+      }),
+      getMovementSheet(exercise.id, new Date()).catch((error) => {
         reportError("exercise.progress", error);
-        if (!cancelled) setUnits([]);
-      });
-    return () => {
-      cancelled = true;
-    };
+        return null;
+      }),
+    ])
+      .then(([[progression, chain], units]) => {
+        // A failed re-read keeps what is on screen.
+        setRead((before) => ({ progression, chain, units: units ?? before?.units ?? null }));
+      })
+      .catch((error) => reportError("exercise.detail", error));
   }, [exercise.id]);
+  useFocusEffect(refresh);
 
-  if (units === null) {
+  if (read === null) {
     return (
       <YStack gap="4">
         <Header onBack={onBack} title={t("exercises.details_title")} />
@@ -509,13 +513,14 @@ function ExerciseContent({
   }
   // A movement the hero has trained opens on their numbers, under its name; one they have not is
   // a lesson, and opens on the art.
-  const trained = units.length > 0;
+  const { progression, chain, units } = read;
+  const trained = units !== null && units.length > 0;
 
   const lesson = () => (
     <>
       <ExerciseImage source={img} name={trained ? undefined : title} />
 
-      <Card>
+      <NBlock p="4">
         <YStack gap="3">
           {/* Description */}
           {desc ? (
@@ -555,48 +560,52 @@ function ExerciseContent({
             </YStack>
           )}
         </YStack>
-      </Card>
+      </NBlock>
     </>
   );
 
   return (
-    <YStack gap="4">
-      <Header onBack={onBack} title={trained ? title : t("exercises.details_title")} />
+    <Theme name="journal">
+      <YStack gap="4">
+        <Header onBack={onBack} title={trained ? title : t("exercises.details_title")} />
 
-      {units.map((unit) => (
-        <ProgressTrail
-          key={unit.type}
-          unit={unit}
-          exercise={exercise}
-          name={title}
-          image={getExerciseThumb(exercise.imagePath)}
-          target={exercise.style !== NON_REP_STYLE}
-        />
-      ))}
+        {units === null ? <ErrorCard onRetry={refresh} /> : null}
 
-      {trained ? null : lesson()}
+        {units?.map((unit, index) => (
+          <ProgressTrail
+            key={unit.type}
+            unit={unit}
+            exercise={exercise}
+            name={title}
+            image={index === 0 ? img : undefined}
+            outing={exercise.style === NON_REP_STYLE}
+          />
+        ))}
 
-      {/* Two cards, rendered independently. They used to be one, with the path nested inside the
+        {trained ? null : lesson()}
+
+        {/* Two cards, rendered independently. They used to be one, with the path nested inside the
           next-step card — so on the twelve summits, where there *is* no next step, the whole
           ladder vanished. The movement a hero opens out of ambition showed the least. */}
-      {chain ? <PathCard chain={chain} /> : null}
-      {progression ? <NextStepCard progression={progression} /> : null}
+        {chain ? <PathCard chain={chain} /> : null}
+        {progression ? <NextStepCard progression={progression} /> : null}
 
-      {trained ? lesson() : null}
+        {trained ? lesson() : null}
 
-      {/* Every exercise, seed content included: what a body cannot do is not a question of who
+        {/* Every exercise, seed content included: what a body cannot do is not a question of who
           wrote the movement. Not an outing, which has no near substitute and no warm-up. */}
-      {exercise.style === NON_REP_STYLE || exercise.retiredAt !== null ? null : (
-        <SetAsideCard
-          exercise={exercise}
-          hasNextStep={progression !== null}
-          heroMade={isUserExercise(exercise)}
-        />
-      )}
+        {exercise.style === NON_REP_STYLE || exercise.retiredAt !== null ? null : (
+          <SetAsideCard
+            exercise={exercise}
+            hasNextStep={progression !== null}
+            heroMade={isUserExercise(exercise)}
+          />
+        )}
 
-      {/* Seed content is never offered these — a content update must not be clobberable. */}
-      {isUserExercise(exercise) ? <HeroActions exercise={exercise} onGone={onGone} /> : null}
-    </YStack>
+        {/* Seed content is never offered these — a content update must not be clobberable. */}
+        {isUserExercise(exercise) ? <HeroActions exercise={exercise} onGone={onGone} /> : null}
+      </YStack>
+    </Theme>
   );
 }
 
@@ -640,7 +649,7 @@ function SetAsideCard({
   if (heroMade && !aside) return null;
 
   return (
-    <Card>
+    <NBlock p="4">
       <YStack gap="3">
         {aside ? <Tag self="flex-start" label={t("setAside.set_aside_tag")} /> : null}
         <Text fontSize={14} color="textSecondary">
@@ -679,7 +688,7 @@ function SetAsideCard({
           {aside ? t("setAside.put_back") : t("setAside.set_aside")}
         </AppButton>
       </YStack>
-    </Card>
+    </NBlock>
   );
 }
 

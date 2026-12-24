@@ -1,0 +1,2 @@
+- Your stats open on everything you have done since the start, with a bar for each year.
+- One choice at the top, All or a year, sets your totals, your reps and your pace together.

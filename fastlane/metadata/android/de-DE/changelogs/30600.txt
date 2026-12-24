@@ -1,0 +1,2 @@
+- Deine Statistik zeigt jetzt zuerst alles seit dem Anfang, mit einem Balken pro Jahr.
+- Eine Auswahl oben, Alles oder ein Jahr, gilt für deine Summen, Wiederholungen und dein Tempo.

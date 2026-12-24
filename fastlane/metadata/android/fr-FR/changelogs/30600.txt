@@ -1,0 +1,2 @@
+- Tes stats s'ouvrent sur tout ce que tu as fait depuis le début, avec une barre par année.
+- Un seul réglage en haut, Tout ou une année, change ensemble tes totaux, tes reps et ton allure.

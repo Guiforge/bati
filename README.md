@@ -19,6 +19,7 @@ and the village you build is made of what you actually lifted.
 [![CI](https://github.com/Guiforge/bati/actions/workflows/ci.yml/badge.svg)](https://github.com/Guiforge/bati/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/Guiforge/bati?label=release&color=C2410C)](https://github.com/Guiforge/bati/releases/latest)
 [![Licence: MIT](https://img.shields.io/badge/licence-MIT-green)](LICENSE)
+[![Discord](https://img.shields.io/badge/Discord-join-5865F2?logo=discord&logoColor=white)](https://getbati.app/discord)
 
 ![Expo 57](https://img.shields.io/badge/Expo-57-000020?logo=expo&logoColor=white)
 ![React Native 0.86](https://img.shields.io/badge/React_Native-0.86-61DAFB?logo=react&logoColor=black)
@@ -240,7 +241,8 @@ All of these run in CI; the first four also run on commit or push.
 
 [`CONTRIBUTING.md`](CONTRIBUTING.md) for code, [`docs/CONTRIBUTING.md`](docs/CONTRIBUTING.md) for
 the wiki, [`SECURITY.md`](SECURITY.md) to report something that should not be a public issue.
-Or just write to **<contact@getbati.app>**. An idea is welcome in whatever form it arrives.
+Or come and talk on [Discord](https://getbati.app/discord), or just write to
+**<contact@getbati.app>**. An idea is welcome in whatever form it arrives.
 
 ## Licence
 

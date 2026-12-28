@@ -17,6 +17,7 @@ import {
   type BossFight,
   computeDamage,
   type DamageResult,
+  decidingMuscle,
   finishBossFight,
   getOrCreateBossFight,
   hpTaken,
@@ -89,7 +90,6 @@ import type {
   ExerciseStyle,
   FeedbackCode,
   Locomotion,
-  MuscleCode,
   QuestTargetType,
   StopReason,
 } from "@/db/schema";
@@ -2152,13 +2152,13 @@ export const useSessionStore = create<SessionState>()(
       // saveSession: see `pendingDamage`. This is pure maths now, so there is no failure to
       // swallow and no await between the read and the write of `bossFight`.
       if (bossFight && !bossFight.defeatedAt) {
-        const primaryMuscle = currentEx.exercise.muscles[0] as MuscleCode | undefined;
+        const { muscles } = currentEx.exercise;
 
         const damageResult = computeDamage(bossFight, {
           resultValue: safeResultValue,
           targetValue: currentEx.target.value,
           prescribedValue: prescribed,
-          muscle: primaryMuscle,
+          muscles,
           targetType: currentEx.target.type,
           style: currentEx.exercise.style,
           perSide: bothSides,
@@ -2178,7 +2178,7 @@ export const useSessionStore = create<SessionState>()(
               exerciseId: currentEx.exercise.id,
               damage: damageResult.damage,
               isCritical: damageResult.isCritical,
-              muscle: primaryMuscle ?? null,
+              muscle: decidingMuscle(bossFight, muscles) ?? null,
               style: currentEx.exercise.style,
               removed: bossFight.currentHp - damageResult.newHp,
             },
@@ -2514,7 +2514,8 @@ export const useSessionStore = create<SessionState>()(
           resultValue: safeResultValue,
           targetValue: last.target.value,
           prescribedValue: last.prescribed,
-          muscle: lastHit.muscle ?? undefined,
+          // The recorded muscle is the one that decided the hit, so it re-lands the same way.
+          muscles: lastHit.muscle ? [lastHit.muscle] : [],
           targetType: last.target.type,
           style: lastHit.style,
           perSide: last.pricing?.perSide,

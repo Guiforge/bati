@@ -111,6 +111,7 @@ Muscle Modifier:
   - Weakness (1.5x damage)
   - Resistance (0.5x damage)
   - Neutral (1.0x damage)
+  - Every muscle of the exercise counts; touching both, the weakness wins
 
 Final Damage = Base × Critical × Muscle Modifier
 ```

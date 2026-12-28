@@ -727,6 +727,35 @@ describe("useSessionStore", () => {
       expect(store.getState().bossStartHp).toBeNull();
     });
 
+    // The path the app calls: every muscle of the movement reaches the boss, not the first alone.
+    test("push-ups hit a chest weakness, and a correction re-lands it", async () => {
+      const rand = jest.spyOn(Math, "random").mockReturnValue(0.99); // never a crit
+      bossMock.getOrCreateBossFight.mockResolvedValue({
+        ...boss,
+        weaknessMuscle: "chest",
+        resistanceMuscle: "arms",
+      });
+      const pushups = {
+        ...mockQuest,
+        exercises: [
+          {
+            exercise: { id: 1, enName: "Pushups", muscles: ["arms", "chest", "shoulder"] },
+            target: { type: "reps", value: 10 },
+          },
+        ],
+      } as unknown as Quest;
+      await store.getState().startSession(pushups, "medium", { adventureId: 42 });
+
+      store.getState().completeExercise(8);
+      expect(store.getState().pendingDamage[0]).toMatchObject({ damage: 12, muscle: "chest" });
+
+      store.getState().updateLastResult(10);
+      expect(store.getState().pendingDamage[0]).toMatchObject({ damage: 15, muscle: "chest" });
+      expect(store.getState().bossFight?.currentHp).toBe(85);
+
+      rand.mockRestore();
+    });
+
     // The journal records the corrected reps; the boss takes damage for them up to two past the
     // prescribed ten, and no further (`damagingValue`): the fight does not pay for grinding reps.
     test("correcting the last result re-lands the banked hit", async () => {

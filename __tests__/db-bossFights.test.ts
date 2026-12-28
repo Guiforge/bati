@@ -289,7 +289,7 @@ describe("db/bossFights", () => {
         style: "strength",
         resultValue,
         targetValue: 25,
-        muscle,
+        muscles: [muscle],
       });
 
     expect(strike(10, "chest")).toMatchObject({
@@ -305,6 +305,30 @@ describe("db/bossFights", () => {
 
     // 1 rep into a resistance rounds to 0 — the floor keeps the hit meaningful.
     expect(strike(1, "back").damage).toBe(1);
+  });
+
+  // Every muscle of the movement counts, in the order the join returns them (alphabetical): only
+  // the first used to be read, so push-ups never hit a chest weakness.
+  test.each([
+    ["push-ups, weak to chest", "chest", null, ["arms", "chest", "shoulder"], 15],
+    ["push-ups, resisting chest", null, "chest", ["arms", "chest", "shoulder"], 5],
+    ["push-ups, resisting shoulder", null, "shoulder", ["arms", "chest", "shoulder"], 5],
+    ["pull-ups, weak to back", "back", "arms", ["arms", "back"], 15],
+    ["both touched, the bonus only", "shoulder", "arms", ["arms", "chest", "shoulder"], 15],
+    ["nothing matches", "legs", "abs", ["arms", "chest"], 10],
+    ["no muscle at all", "chest", "back", [], 10],
+  ] as const)("%s", (_, weaknessMuscle, resistanceMuscle, muscles, damage) => {
+    jest.spyOn(Math, "random").mockReturnValue(0.99);
+    const fight = { currentHp: 100, weaknessMuscle, resistanceMuscle, defeatedAt: null };
+
+    expect(
+      boss().computeDamage(fight, {
+        resultValue: 10,
+        targetValue: 10,
+        style: "strength",
+        muscles,
+      }).damage,
+    ).toBe(damage);
   });
 
   /**

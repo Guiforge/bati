@@ -35,15 +35,17 @@ Damage is the work you did. One completed set is one hit.
 ```text
 landing     = min(resultValue, prescribed + 2)           // reps; a hold stops at `prescribed`
 base        = toRepEquivalent(landing, targetType)        // seconds -> reps at 3s/rep
-× 1.5       if the exercise's first muscle is the boss's weakness
-× 0.5       if it is the boss's resistance
+× 1.5       if any of the exercise's muscles is the boss's weakness
+× 0.5       else, if any of them is its resistance
 × 2         on a critical hit
 floor of 1  a resisted chip still has to mean something
 ```
 
 `toRepEquivalent` ([`db/workUnits.ts`](../../db/workUnits.ts)) is why a 60 s plank does not hit
-five times harder than a 12-rep squat. Weakness and resistance read the exercise's **first** muscle
-only.
+five times harder than a 12-rep squat. Weakness and resistance read **every** muscle of the
+exercise; one touching both gets the bonus and no penalty. `decidingMuscle` is the one reading of
+that rule: the session screen names the muscle it returns, and the journal row records it (else the
+first one).
 
 `prescribed` is what the app asked for before the hero touched the stepper (`0070`,
 `prescribedValue()` in [`db/targets.ts`](../../db/targets.ts)). A target raised to 100 lands 14

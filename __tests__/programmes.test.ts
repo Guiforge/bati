@@ -107,7 +107,7 @@ describe("the programmes", () => {
             resultValue: target.value,
             targetValue: target.value,
             targetType: target.type,
-            muscle: exercise.muscles[0],
+            muscles: exercise.muscles,
             style: exercise.style,
             perSide: exercise.perSide,
           }).newHp;

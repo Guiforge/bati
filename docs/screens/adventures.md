@@ -23,14 +23,16 @@ The Adventures gallery is where you browse and choose a campaign to follow over 
   continuous bar with the boss's face at its end, and one button, "Continue · ≈ 16 min", which opens
   the session itself (the same door as the page's button, `useStartAdventure`). Today's session done:
   "5 of 12 sessions done", the same line as the page, and an outline button naming the next one.
-- **The next chapter** of the card's programme is one line under it: a ring with its number, and its goal.
-- **A series is one card** (decided 2026-12-28): its theme, then its chapters as steps 1 and 2 on one line,
-  each with its goal and its boss's face. Little text on purpose: weeks, kit and advice are on the page of
-  each. As two rows, nothing said that one followed the other. A chapter left alone (the other under way or
-  finished) is a plain row.
-- **Every other adventure is a row**, once: painting, goal, weeks, chapter, kit, the number of sessions.
-  Other runs first, then the programmes, the short ones, the hero's own, the finished ones. A new
-  hero reads the same order (decided 2026-12-28). The rules are pure, in `components/adventures/galleryRules.ts`.
+- **For a new hero that card is small** (painting, goal, weeks, button), so the goals show on the first
+  screen.
+- **"Pick your goal"** (decided 2026-12-28): one poster per theme (push-ups, yoga, handstand, pull-ups), two
+  to a row, with the painting of its last chapter, the number of chapters and the weeks added up. What
+  needs a bar comes last. A poster opens `/adventures/series`, which shows the chapters in order, each
+  with its goal and its boss; none is locked or greyed. A theme with one chapter opens its page directly.
+  Two rows, then numbered steps in the list, were tried first: heroes did not see how chapters worked.
+- **Every other adventure is a row**, once: painting, goal, kit, the number of sessions. Other runs come before
+  the posters; the short ones, the hero's own and the finished ones after. The rules are pure,
+  in `components/adventures/galleryRules.ts`.
 - **The goal leads**: every adventure of the game names what it is for ("Vise ta première traction"),
   from `ADVENTURE_GOALS`; its story's name is on its page. A line says what the hero works towards,
   never a result.

@@ -13,7 +13,7 @@ type ChapterLink = Pick<Chapter, "number"> & {
   after: Pick<Chapter["after"], "id">;
 };
 
-export type SectionId = "active" | "programmes" | "short" | "yours" | "past";
+export type SectionId = "active" | "short" | "yours" | "past";
 
 export const isProgramme = (a: Adventure) =>
   a.author !== USER_QUEST_AUTHOR && a.enTitle in PROGRAMMES;
@@ -29,25 +29,12 @@ export function seriesTotal(chapters: readonly ChapterLink[], id: number | null)
   return total;
 }
 
-/**
- * The rows of a section, the chapters of one series together: side by side as rows of their own,
- * nothing said that the second follows the first.
- */
-export function groupSeries<T extends { id: number }>(
-  list: readonly T[],
-  chapters: readonly ChapterLink[],
-): T[][] {
-  const groups: T[][] = [];
-  for (const a of list) {
-    const group = groups.at(-1);
-    const after = chapters.find((c) => c.adventure.id === a.id)?.after.id;
-    if (group && after !== undefined && group.at(-1)?.id === after) group.push(a);
-    else groups.push([a]);
-  }
-  return groups;
-}
+const needsKit = (steps: readonly Adventure[]) => steps.some((a) => a.kit.length > 0);
 
-/** Every programme of the game by theme, chapters in order: what the posters show. */
+/**
+ * Every programme of the game by theme, chapters in order: what the posters show. Nothing to buy
+ * first: the one that needs a bar was the first a new hero met.
+ */
 export function seriesOf(adventures: readonly Adventure[], chapters: readonly ChapterLink[]) {
   const number = (a: Adventure) => chapters.find((c) => c.adventure.id === a.id)?.number ?? 1;
   const groups = new Map<string, Adventure[]>();
@@ -55,15 +42,14 @@ export function seriesOf(adventures: readonly Adventure[], chapters: readonly Ch
     const theme = isProgramme(a) ? PROGRAMMES[a.enTitle] : undefined;
     if (theme) groups.set(theme, [...(groups.get(theme) ?? []), a]);
   }
-  return [...groups].map(([theme, steps]) => ({
-    theme,
-    steps: steps.sort((a, b) => number(a) - number(b)),
-  }));
+  return [...groups]
+    .map(([theme, steps]) => ({ theme, steps: steps.sort((a, b) => number(a) - number(b)) }))
+    .sort((x, y) => Number(needsKit(x.steps)) - Number(needsKit(y.steps)));
 }
 
 /**
- * The gallery: who takes the big card, the next chapter announced under it, then the rows. Each
- * adventure appears once.
+ * The gallery: who takes the big card, then the rows. The programmes are not rows: the posters
+ * show them (`seriesOf`).
  */
 export function gallerySections({
   adventures,
@@ -107,7 +93,6 @@ export function gallerySections({
   if (shown === "done") {
     return {
       featured: undefined,
-      following: undefined,
       newcomer,
       hasDone,
       picked: shown,
@@ -116,37 +101,16 @@ export function gallerySections({
     };
   }
 
-  // The programmes, a series kept together in chapter order. Nothing to buy first: the one that
-  // needs a bar was the first a new hero met.
-  const rank = new Map(order(game).map((a, i) => [a.id, i]));
-  const headOf = (a: Adventure): Adventure => {
-    const before = chapterOf(a)?.after.id;
-    const prev = game.find((b) => b.id === before);
-    return prev ? headOf(prev) : a;
-  };
-  const programmes = game
-    .filter(isProgramme)
-    .map((a) => ({ a, head: headOf(a) }))
-    .sort(
-      (x, y) =>
-        Number(x.head.kit.length > 0) - Number(y.head.kit.length > 0) ||
-        (rank.get(x.head.id) ?? 0) - (rank.get(y.head.id) ?? 0) ||
-        (chapterOf(x.a)?.number ?? 1) - (chapterOf(y.a)?.number ?? 1),
-    )
-    .map((p) => p.a);
+  // What a new hero is offered: a first chapter, nothing to buy before one that needs a bar.
+  const first = order(game.filter((a) => isProgramme(a) && !chapterOf(a) && wanted(a))).sort(
+    (a, b) => Number(a.kit.length > 0) - Number(b.kit.length > 0),
+  )[0];
 
   const running = order(adventures.filter((a) => runningIds.has(a.id)));
   // A filter never hides what is under way.
-  const featured =
-    running[0] ?? (newcomer ? programmes.find((a) => !chapterOf(a) && wanted(a)) : undefined);
-  const nextChapter = chapters.find((c) => c.after.id === featured?.id);
-  const following = game.find(
-    (a) => a.id === nextChapter?.adventure.id && !runningIds.has(a.id) && !isPast(a),
-  );
-
+  const featured = running[0] ?? (newcomer ? first : undefined);
   const waiting = (a: Adventure) =>
-    !runningIds.has(a.id) && !isPast(a) && a !== featured && a !== following && wanted(a);
-  const weeks = { id: "programmes" as SectionId, list: programmes.filter(waiting) };
+    !runningIds.has(a.id) && !isPast(a) && a !== featured && wanted(a);
   const short = {
     id: "short" as SectionId,
     list: order(game.filter((a) => !isProgramme(a) && waiting(a))),
@@ -166,15 +130,12 @@ export function gallerySections({
 
   const sections: { id: SectionId; list: Adventure[] }[] = [
     { id: "active", list: running.slice(1) },
-    // The programmes lead, for a new hero too (decided 2026-12-28).
-    weeks,
     short,
     { id: "yours", list: order(own) },
     { id: "past", list: past },
   ];
   return {
     featured,
-    following,
     newcomer,
     hasDone,
     picked: shown,

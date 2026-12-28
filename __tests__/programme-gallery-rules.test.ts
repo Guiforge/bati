@@ -1,9 +1,9 @@
 import type { TFunction } from "i18next";
 import {
   gallerySections,
-  groupSeries,
   newHeadline,
   posterWords,
+  seriesOf,
 } from "@/components/adventures/galleryRules";
 import { compactCreate, posterTextOnArt, stacksRow } from "@/constants/adventureShelves";
 import { galleryColumns } from "@/constants/questFilters";
@@ -39,16 +39,12 @@ const ids = (s: ReturnType<typeof sections>) =>
   s.sections.map((part) => [part.id, part.list.map((a) => a.id)]);
 
 describe("the big card", () => {
-  test("a new hero is offered the programme that needs nothing, its second chapter next", () => {
+  test("a new hero is offered the programme that needs nothing", () => {
     const s = sections();
     expect(s.featured).toBe(nail);
     expect(s.newcomer).toBe(true);
-    expect(s.following).toBe(stubborn);
-    // The programmes before the short ones, and nothing is listed twice.
-    expect(ids(s)).toEqual([
-      ["programmes", [2]],
-      ["short", [4]],
-    ]);
+    // The programmes are posters, not rows.
+    expect(ids(s)).toEqual([["short", [4]]]);
   });
 
   test("the run under way takes it, the newest of two, and the other becomes a row", () => {
@@ -57,7 +53,6 @@ describe("the big card", () => {
     expect(s.newcomer).toBe(false);
     expect(ids(s)).toEqual([
       ["active", [1]],
-      ["programmes", [3]],
       ["short", [4]],
     ]);
   });
@@ -100,11 +95,6 @@ describe("Finished", () => {
       false,
     );
   });
-
-  test("a finished next chapter is not announced again", () => {
-    const s = sections({ finishedCounts: new Map([[3, 1]]), runningIds: new Set([1]) });
-    expect(s.following).toBeUndefined();
-  });
 });
 
 test("Finished picked, then the only finished one replayed: back to All, not an empty screen", () => {
@@ -117,10 +107,11 @@ test("Finished picked, then the only finished one replayed: back to All, not an 
   expect(s.featured).toBe(nail);
 });
 
-test("the chapters of a series share a card, a lone chapter keeps its row", () => {
-  const groups = (list: Adventure[]) => groupSeries(list, chapters).map((g) => g.map((a) => a.id));
-  expect(groups([nail, stubborn, branch])).toEqual([[1, 3], [2]]);
-  expect(groups([stubborn, branch])).toEqual([[3], [2]]);
+test("one poster per goal, chapters in order, nothing to buy first", () => {
+  expect(seriesOf(all, chapters).map((g) => [g.theme, g.steps.map((a) => a.id)])).toEqual([
+    ["upper_body", [1, 3]],
+    ["pull_up", [2]],
+  ]);
 });
 
 test("a road not begun: the figure, its unit beside it, the sessions under", () => {

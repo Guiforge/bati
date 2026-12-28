@@ -44,7 +44,7 @@ export function GoalPosters({
         const last = steps.at(-1);
         const name = t(`adventures.series_${theme}`);
         const facts = [
-          steps.length > 1 ? t("adventures.chapters_count", { count: steps.length }) : null,
+          t("adventures.chapters_count", { count: steps.length }),
           weeksOf(steps, pace, t),
         ].filter(Boolean);
         return (

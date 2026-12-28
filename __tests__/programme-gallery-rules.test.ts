@@ -39,10 +39,10 @@ describe("the big card", () => {
     expect(s.featured).toBe(nail);
     expect(s.newcomer).toBe(true);
     expect(s.following).toBe(stubborn);
-    // Short ones first for a new hero, and nothing is listed twice.
+    // The programmes before the short ones, and nothing is listed twice.
     expect(ids(s)).toEqual([
-      ["short", [4]],
       ["programmes", [2]],
+      ["short", [4]],
     ]);
   });
 

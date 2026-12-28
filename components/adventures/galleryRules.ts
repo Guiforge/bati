@@ -134,8 +134,9 @@ export function gallerySections({
 
   const sections: { id: SectionId; list: Adventure[] }[] = [
     { id: "active", list: running.slice(1) },
-    // A new hero tries a short one before signing up for weeks.
-    ...(newcomer ? [short, weeks] : [weeks, short]),
+    // The programmes lead, for a new hero too (decided 2026-12-28).
+    weeks,
+    short,
     { id: "yours", list: order(own) },
     { id: "past", list: past },
   ];

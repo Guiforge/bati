@@ -100,6 +100,7 @@ import m0096 from "./0096_the_last_word.sql";
 import m0097 from "./0097_the_second_chapters.sql";
 import m0098 from "./0098_where_a_creation_comes_from.sql";
 import m0099 from "./0099_on_your_hands.sql";
+import m0100 from "./0100_the_highest_branch_holds.sql";
 import journal from "./meta/_journal.json";
 
 export default {
@@ -205,5 +206,6 @@ export default {
     m0097,
     m0098,
     m0099,
+    m0100,
   },
 };

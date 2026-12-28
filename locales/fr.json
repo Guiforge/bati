@@ -1348,10 +1348,10 @@
     "xp_outing_capped": "Tes {{hours}} h de temps non mesuré du jour sont déjà comptées.",
     "swap_short": "Remplacer",
     "upside_down_title": "Tu vas passer la tête en bas",
-    "upside_down_body": "Tension élevée, problème cardiaque, glaucome ou rétine fragile, grossesse, cou blessé : demande d'abord à un médecin.",
-    "upside_down_later": "Pour ne plus voir ce mouvement, touche « {{swap}} », puis « {{setAside}} ».",
+    "upside_down_body": "Tension élevée, problème cardiaque, glaucome ou rétine fragile, grossesse, cou blessé : demande d'abord à un médecin.",
+    "upside_down_later": "Pour ne plus voir ce mouvement, touche « {{swap}} », puis « {{setAside}} ».",
     "upside_down_continue": "Continuer",
-    "upside_down_instead": "Faire plutôt : {{name}}",
+    "upside_down_instead": "Faire plutôt : {{name}}",
     "skip_exercise": "Je n'ai pas pu",
     "xp_earned": "XP gagnés",
     "warmup_title": "ÉCHAUFFEMENT",
@@ -3614,11 +3614,11 @@
         "Tiens. Le village vient de tourner.",
         "Ma perruque a glissé. Regarde ailleurs."
       ],
-      "resist": ["Je n'ai même pas balancé.", "La lanterne a plus bougé que moi."],
+      "resist": ["Je ne me suis même pas balancé.", "La lanterne a plus bougé que moi."],
       "enrage": [
-        "La tête en bas, c'est mon idée !",
-        "Ce porche est à moi ! Je l'ai vu à l'envers le premier !",
-        "Je ne descends pas ! Descendre, c'est monter !"
+        "La tête en bas, c'est mon idée !",
+        "Ce porche est à moi ! Je l'ai vu à l'envers le premier !",
+        "Je ne descends pas ! Descendre, c'est monter !"
       ]
     }
   },

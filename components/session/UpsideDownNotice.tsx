@@ -16,8 +16,8 @@ const UPSIDE_DOWN: ReadonlySet<string> = new Set([
   "Free Handstand",
   "Handstand Push-Up",
 ]);
-/** The same push with the feet on the ground. */
-const FEET_DOWN = "Pike Push-Up";
+/** A push with the head level: a pike push-up still puts it under the heart. */
+const FEET_DOWN = "Push-ups";
 
 /**
  * Said once, the first time a session puts the hero upside down: who should ask a doctor first,
@@ -74,10 +74,10 @@ export function UpsideDownNotice({ exercise }: { exercise: Exercise }) {
   if (open === null) return null;
   return (
     <FormSheet open={open} title={t("session.upside_down_title")} onClose={() => answer()}>
-      <Text color="text" fontSize={16} lineHeight={24}>
+      <Text color="text" fontSize={16} lineHeight="24px">
         {t("session.upside_down_body")}
       </Text>
-      <Text color="textSecondary" fontSize={14} lineHeight={20}>
+      <Text color="textSecondary" fontSize={14} lineHeight="20px">
         {t("session.upside_down_later", {
           swap: t("session.swap_short"),
           setAside: t("setAside.set_aside"),

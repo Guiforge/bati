@@ -293,6 +293,19 @@ describe("the programmes", () => {
     });
   });
 
+  // Seen on a device: thirty seconds of a first frog stand, because the slot was a Planche Lean's.
+  test.each(LEVELS)(
+    "a first Frog Stand is a few seconds, and stays under 20, at %s",
+    async (level) => {
+      await own("Wall Handstand", "Reverse Crunch");
+      const frogs = (await play("Head Down", level)).flatMap((p) =>
+        p.targets.filter((_, i) => p.movements[i] === "Frog Stand"),
+      );
+      expect(frogs[0]).toBeLessThanOrEqual(13);
+      expect(Math.max(...frogs)).toBeLessThanOrEqual(20);
+    },
+  );
+
   test.each(LEVELS)("The Evening Lanterns holds longer at the end, at %s", async (level) => {
     const played = await play("The Evening Lanterns", level);
 

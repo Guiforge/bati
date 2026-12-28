@@ -197,8 +197,21 @@ export function slotBand(
     : { ...base };
 }
 
+/**
+ * A first balance is a few seconds whatever slot serves it: the frog under a Planche Lean was asked
+ * for that slot's 20 to 30 s, past its own ceiling. Keyed by the movement served.
+ */
+const OWN_BAND: Readonly<Record<string, Band>> = {
+  "Frog Stand": { type: "time", min: 5, max: 10 },
+};
+
 /** The band `movement` runs in. A hard one, the written movement included, keeps the slot's own. */
-export function bandFor(band: SlotBand, movement: { difficulty: DifficultyCode | null }): Band {
+export function bandFor(
+  band: SlotBand,
+  movement: { enName: string; difficulty: DifficultyCode | null },
+): Band {
+  const first = OWN_BAND[movement.enName];
+  if (first?.type === band.type) return first;
   const { easier, ...own } = band;
   return easier && movement.difficulty !== "hard" ? { ...own, ...easier } : own;
 }

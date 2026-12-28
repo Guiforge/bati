@@ -31,8 +31,8 @@ jest.mock("@/db/preferences", () => ({
   },
 }));
 jest.mock("@/db/exercises", () => ({
-  listExercises: () => Promise.resolve([{ id: 7, enName: "Pike Push-Up", creator: "Admin" }]),
-  officialByName: () => mockPike(),
+  listExercises: () => Promise.resolve([{ id: 7, enName: "Push-ups", creator: "Admin" }]),
+  officialByName: () => mockPush(),
   ADMIN_CREATOR: "Admin",
 }));
 jest.mock("@/db/gps", () => ({ appendPoints: jest.fn() }));
@@ -61,7 +61,7 @@ const movement = (id: number, enName: string, measure: "reps" | "time", difficul
     muscles: [],
   }) as unknown as Exercise;
 
-const mockPike = () => movement(7, "Pike Push-Up", "reps", "medium");
+const mockPush = () => movement(7, "Push-ups", "reps", "medium");
 const hspu = movement(1, "Handstand Push-Up", "reps", "hard");
 const squat = movement(2, "Squat", "reps", "medium");
 
@@ -123,7 +123,7 @@ test("stops the clock and is remembered once answered, not before", async () => 
 
 test("the other answer swaps the movement, with a set worth doing", async () => {
   await mount(hspu);
-  await fireEvent.press(screen.getByText("Do this instead: Pike Push-Up"));
+  await fireEvent.press(screen.getByText("Do this instead: Push-ups"));
   const slot = useSessionStore.getState().quest?.exercises[0];
   assert(slot);
   expect(slot.exercise.id).toBe(7);

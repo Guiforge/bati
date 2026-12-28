@@ -13,17 +13,20 @@
 -- Both monsters are weak on legs, the one muscle that does not work in every session. Their health is
 -- what the last step alone can finish at the three levels (`content-invariants`).
 --
+-- The Handstand Push-Up card is rewritten: a hero reaches it from a hold, which says nothing of their
+-- pressing strength, and it named no cushion, no way out and no reason to stop.
+--
 -- Movements are read under `creator = 'Admin'`, quests and adventures under `author = 'Admin'`: a hero
 -- may have given theirs the same names.
 
 INSERT INTO `exercises` (`enName`, `frName`, `deName`, `esName`, `ruName`, `zhName`, `enDescription`, `frDescription`, `deDescription`, `esDescription`, `ruDescription`, `zhDescription`, `creator`, `difficulty`, `equipment`, `style`, `pattern`, `measure`, `secondsPerRep`, `imagePath`, `prerequisiteExerciseId`, `createdAt`, `updatedAt`)
 SELECT 'Frog Stand', 'Grenouille', 'Froschstand', 'Postura de la rana', 'Стойка лягушки', '蛙立',
-    'Put a cushion on the floor in front of your head. Crouch, hands flat at shoulder width, fingers spread, elbows bent, and rest your knees on the backs of your arms. Look ahead and lean forward slowly until your feet leave the floor. Don''t jump into it. If you tip, put your feet back down. Stop if your wrists hurt.',
-    'Pose un coussin au sol devant ta tête. Accroupis-toi, mains à plat à largeur d''épaules, doigts écartés, coudes pliés, et pose les genoux sur l''arrière des bras. Regarde devant toi et penche-toi doucement jusqu''à ce que les pieds décollent. Ne saute pas. Si tu bascules, repose les pieds. Arrête si tes poignets font mal.',
-    'Leg ein Kissen vor deinen Kopf auf den Boden. Geh in die Hocke, Hände schulterbreit flach, Finger gespreizt, Ellbogen gebeugt, und leg die Knie hinten auf die Oberarme. Schau nach vorn und lehn dich langsam vor, bis die Füße abheben. Spring nicht hinein. Wenn du kippst, setz die Füße wieder ab. Hör auf, wenn die Handgelenke wehtun.',
-    'Pon un cojín en el suelo delante de la cabeza. En cuclillas, apoya las manos planas a la anchura de los hombros, con los dedos separados y los codos doblados, y coloca las rodillas sobre la parte de atrás de los brazos. Mira al frente e inclínate despacio hasta que los pies se despeguen. No saltes. Si te vas hacia delante, baja los pies. Para si te duelen las muñecas.',
-    'Положи подушку на пол перед головой. Присядь, ладони плоско на ширине плеч, пальцы расставлены, локти согнуты, и поставь колени на заднюю сторону рук. Смотри вперёд и медленно наклоняйся, пока стопы не оторвутся от пола. Не прыгай. Если заваливаешься, верни стопы на пол. Остановись, если болят запястья.',
-    '在头前方的地上放一个垫子。蹲下，双手平放、与肩同宽，手指张开，肘部弯曲，把膝盖搭在上臂后侧。眼睛看前方，慢慢前倾，直到双脚离地。不要跳起来。快倒时把脚放回地面。手腕疼就停下。',
+    'Put a cushion on the floor in front of your head. Crouch, hands flat at shoulder width, fingers spread, elbows bent, and rest your knees on the backs of your upper arms, just above the elbows. Look ahead and lean forward slowly until your feet leave the floor. Don''t jump into it. If you tip, put your feet back down. Stop if your wrists hurt.',
+    'Pose un coussin au sol devant ta tête. Accroupis-toi, mains à plat à largeur d''épaules, doigts écartés, coudes pliés, et pose les genoux sur l''arrière des bras, juste au-dessus des coudes. Regarde devant toi et penche-toi doucement jusqu''à ce que les pieds décollent. Ne saute pas. Si tu bascules, repose les pieds. Arrête si tes poignets font mal.',
+    'Leg ein Kissen vor deinen Kopf auf den Boden. Geh in die Hocke, Hände schulterbreit flach, Finger gespreizt, Ellbogen gebeugt, und leg die Knie hinten auf die Oberarme, knapp über den Ellbogen. Schau nach vorn und lehn dich langsam vor, bis die Füße abheben. Spring nicht hinein. Wenn du kippst, setz die Füße wieder ab. Hör auf, wenn die Handgelenke wehtun.',
+    'Pon un cojín en el suelo delante de la cabeza. En cuclillas, apoya las manos planas a la anchura de los hombros, con los dedos separados y los codos doblados, y coloca las rodillas sobre la parte de atrás de los brazos, justo encima de los codos. Mira al frente e inclínate despacio hasta que los pies se despeguen. No saltes. Si te vas hacia delante, baja los pies. Para si te duelen las muñecas.',
+    'Положи подушку на пол перед головой. Присядь, ладони плоско на ширине плеч, пальцы расставлены, локти согнуты, и поставь колени на заднюю сторону плеч, чуть выше локтей. Смотри вперёд и медленно наклоняйся, пока стопы не оторвутся от пола. Не прыгай. Если заваливаешься, верни стопы на пол. Остановись, если болят запястья.',
+    '在头前方的地上放一个垫子。蹲下，双手平放、与肩同宽，手指张开，肘部弯曲，把膝盖搭在上臂后侧、手肘稍上方。眼睛看前方，慢慢前倾，直到双脚离地。不要跳起来。快倒时把脚放回地面。手腕疼就停下。',
     'Admin', 'medium', 'none', 'calisthenics', 'push_horizontal', 'time', 1,
     'assets/images/exercises/frog_stand.jpg',
     ex.`id`, strftime('%s', 'now') * 1000, strftime('%s', 'now') * 1000
@@ -33,7 +36,7 @@ WHERE ex.`enName` = 'Reverse Crunch' AND ex.`creator` = 'Admin';
 INSERT INTO `exercises` (`enName`, `frName`, `deName`, `esName`, `ruName`, `zhName`, `enDescription`, `frDescription`, `deDescription`, `esDescription`, `ruDescription`, `zhDescription`, `creator`, `difficulty`, `equipment`, `style`, `pattern`, `measure`, `secondsPerRep`, `imagePath`, `prerequisiteExerciseId`, `createdAt`, `updatedAt`)
 SELECT 'Planche Lean', 'Planche inclinée', 'Vorgelehnte Planche', 'Planche inclinada', 'Планш с наклоном', '前倾俄式支撑',
     'Start at the top of a push-up, arms straight. Push the floor away and move your shoulders forward, past your wrists, a little at a time. Keep one straight line from head to heels: if your hips rise or sag, come back a little. Your elbows never bend. To finish, move your shoulders back slowly. Stop if your wrists or elbows hurt.',
-    'Pars en haut d''une pompe, bras tendus. Pousse le sol et avance les épaules devant les poignets, petit à petit. Garde une ligne droite de la tête aux talons : si les fesses montent ou descendent, recule un peu. Les coudes ne plient jamais. Pour finir, recule doucement les épaules. Arrête si tes poignets ou tes coudes font mal.',
+    'Pars en haut d''une pompe, bras tendus. Pousse le sol et avance les épaules devant les poignets, petit à petit. Garde une ligne droite de la tête aux talons : si les fesses montent ou descendent, recule un peu. Les coudes ne plient jamais. Pour finir, recule doucement les épaules. Arrête si tes poignets ou tes coudes font mal.',
     'Beginne oben im Liegestütz, Arme gestreckt. Drück den Boden weg und schieb die Schultern Stück für Stück vor die Handgelenke. Halte eine gerade Linie vom Kopf bis zu den Fersen: Wenn die Hüfte steigt oder absinkt, geh etwas zurück. Die Ellbogen beugen sich nie. Zum Schluss schieb die Schultern langsam zurück. Hör auf, wenn Handgelenke oder Ellbogen wehtun.',
     'Empieza en lo alto de una flexión, con los brazos estirados. Empuja el suelo y adelanta los hombros por delante de las muñecas, poco a poco. Mantén una línea recta de la cabeza a los talones: si la cadera sube o se hunde, retrocede un poco. Los codos no se doblan nunca. Para acabar, lleva los hombros atrás despacio. Para si te duelen las muñecas o los codos.',
     'Начни с верхней точки отжимания, руки прямые. Толкай пол и понемногу выводи плечи вперёд, за линию запястий. Держи прямую линию от головы до пяток: если таз поднимается или провисает, немного вернись назад. Локти не сгибаются. В конце медленно отведи плечи назад. Остановись, если болят запястья или локти.',
@@ -46,12 +49,12 @@ WHERE ex.`enName` = 'Frog Stand' AND ex.`creator` = 'Admin';
 --> statement-breakpoint
 INSERT INTO `exercises` (`enName`, `frName`, `deName`, `esName`, `ruName`, `zhName`, `enDescription`, `frDescription`, `deDescription`, `esDescription`, `ruDescription`, `zhDescription`, `creator`, `difficulty`, `equipment`, `style`, `pattern`, `measure`, `secondsPerRep`, `imagePath`, `prerequisiteExerciseId`, `createdAt`, `updatedAt`)
 SELECT 'Free Handstand', 'ATR libre', 'Freier Handstand', 'Pino libre', 'Свободная стойка на руках', '自由倒立',
-    'Learn the way out first: keep 2 m clear all around, kick up, turn on one hand and put one foot down, then the other. Do it five times on purpose. Then try to hold: arms straight, eyes between your hands, fingers gripping the floor to brake. A few seconds count. Here, your progress shows in your record. Stop if your wrists hurt.',
-    'Apprends d''abord à sortir : garde 2 m libres autour de toi, monte, pivote sur une main et pose un pied, puis l''autre. Fais-le cinq fois exprès. Ensuite, cherche à tenir : bras tendus, regard entre les mains, doigts qui agrippent le sol pour freiner. Quelques secondes comptent. Ici, ton progrès se lit au record. Arrête si tes poignets font mal.',
-    'Lern zuerst den Ausstieg: Halte rundherum 2 m frei, schwing hoch, dreh dich auf einer Hand und setz erst einen Fuß ab, dann den anderen. Mach das fünfmal mit Absicht. Dann versuch zu halten: Arme gestreckt, Blick zwischen die Hände, die Finger krallen sich zum Bremsen in den Boden. Ein paar Sekunden zählen. Hier siehst du deinen Fortschritt am Rekord. Hör auf, wenn die Handgelenke wehtun.',
-    'Aprende primero a salir: deja 2 m libres a tu alrededor, sube, gira sobre una mano y baja un pie y luego el otro. Hazlo cinco veces a propósito. Después intenta aguantar: brazos estirados, mirada entre las manos y dedos que agarran el suelo para frenar. Unos segundos cuentan. Aquí tu progreso se ve en el récord. Para si te duelen las muñecas.',
-    'Сначала научись выходить: оставь вокруг себя 2 м, поднимись, повернись на одной руке и опусти одну ногу, потом другую. Сделай это нарочно пять раз. Потом пробуй держать: руки прямые, взгляд между ладонями, пальцы цепляются за пол и тормозят. Несколько секунд уже считаются. Здесь прогресс видно по рекорду. Остановись, если болят запястья.',
-    '先学会怎么下来：四周留出 2 米空地，蹬起后用一只手转身，先放下一只脚，再放下另一只。故意练五次。然后再试着停住：手臂伸直，目光看双手之间，手指抓地来刹住。几秒也算数。这个动作的进步看纪录。手腕疼就停下。',
+    'Learn the way out first: clear 2 m all around and kick up gently. When you tip past your hands, step one hand forward, turn your hips and bring your feet down to the side, one after the other. Practise it five times. Then try to hold: arms straight, eyes between your hands, fingers digging into the floor so you don''t tip over. A few seconds count: watch your record go up. Stop if your wrists hurt.',
+    'Apprends d''abord à sortir : garde 2 m libres autour de toi et monte doucement. Quand tu bascules au-delà des mains, avance une main, tourne les hanches et pose les pieds sur le côté, l''un après l''autre. Entraîne-toi cinq fois. Ensuite, cherche à tenir : bras tendus, regard entre les mains, doigts qui agrippent le sol pour ne pas basculer. Quelques secondes comptent : regarde ton record monter. Arrête si tes poignets font mal.',
+    'Lern zuerst den Ausstieg: Halte rundherum 2 m frei und schwing sanft hoch. Wenn du über die Hände hinauskippst, setz eine Hand nach vorn, dreh die Hüfte und setz die Füße nacheinander seitlich ab. Üb das fünfmal. Dann versuch zu halten: Arme gestreckt, Blick zwischen die Hände, die Finger krallen sich in den Boden, damit du nicht überkippst. Ein paar Sekunden zählen: Sieh zu, wie dein Rekord steigt. Hör auf, wenn die Handgelenke wehtun.',
+    'Aprende primero a salir: deja 2 m libres a tu alrededor y sube con suavidad. Cuando te pases de las manos, adelanta una mano, gira la cadera y baja los pies hacia un lado, uno tras otro. Practícalo cinco veces. Después intenta aguantar: brazos estirados, mirada entre las manos y dedos que se clavan en el suelo para no volcar. Unos segundos cuentan: mira cómo sube tu récord. Para si te duelen las muñecas.',
+    'Сначала научись выходить: оставь вокруг себя 2 м и поднимайся мягко. Когда тебя переваливает за ладони, переставь одну руку вперёд, поверни таз и опусти ноги вбок, одну за другой. Потренируй это пять раз. Потом пробуй держать: руки прямые, взгляд между ладонями, пальцы впиваются в пол, чтобы не перевалиться. Несколько секунд уже считаются: смотри, как растёт рекорд. Остановись, если болят запястья.',
+    '先学会怎么下来：四周留出 2 米空地，轻轻蹬起。当身体倒过双手时，一只手向前挪一步，转动髋部，双脚先后落向侧面。先练五次。然后再试着停住：手臂伸直，目光看双手之间，手指用力抓地，别翻过去。几秒也算数，看着纪录慢慢变长。手腕疼就停下。',
     'Admin', 'hard', 'none', 'calisthenics', 'push_vertical', 'time', 1,
     'assets/images/exercises/free_handstand.jpg',
     ex.`id`, strftime('%s', 'now') * 1000, strftime('%s', 'now') * 1000
@@ -61,10 +64,10 @@ WHERE ex.`enName` = 'Wall Handstand' AND ex.`creator` = 'Admin';
 INSERT INTO `exercises` (`enName`, `frName`, `deName`, `esName`, `ruName`, `zhName`, `enDescription`, `frDescription`, `deDescription`, `esDescription`, `ruDescription`, `zhDescription`, `creator`, `difficulty`, `equipment`, `style`, `pattern`, `measure`, `secondsPerRep`, `imagePath`, `prerequisiteExerciseId`, `createdAt`, `updatedAt`)
 SELECT 'Heels-Down L-Sit', 'L-Sit talons au sol', 'L-Sitz mit Fersen am Boden', 'L-sit con talones en el suelo', 'Уголок с опорой на пятки', '脚跟着地直角支撑',
     'Sit with your legs straight in front of you and your hands flat beside your hips. Push down with straight arms until your seat leaves the floor, and leave your heels on it. Push your shoulders down, away from your ears: that is what lifts you. If the backs of your legs pull, bend your knees a little. Stop if your wrists hurt.',
-    'Assieds-toi jambes tendues devant toi, mains à plat à côté des hanches. Pousse, bras tendus, jusqu''à décoller les fesses, et laisse les talons au sol. Pousse les épaules vers le bas, loin des oreilles : c''est ce qui te soulève. Si l''arrière des jambes tire, plie un peu les genoux. Arrête si tes poignets font mal.',
+    'Assieds-toi jambes tendues devant toi, mains à plat à côté des hanches. Pousse, bras tendus, jusqu''à décoller les fesses, et laisse les talons au sol. Pousse les épaules vers le bas, loin des oreilles : c''est ce qui te soulève. Si l''arrière des jambes tire, plie un peu les genoux. Arrête si tes poignets font mal.',
     'Setz dich mit gestreckten Beinen hin, die Hände flach neben der Hüfte. Drück mit geraden Armen, bis das Gesäß abhebt, und lass die Fersen am Boden. Drück die Schultern nach unten, weg von den Ohren: Das hebt dich an. Wenn es hinten in den Beinen zieht, beug die Knie ein wenig. Hör auf, wenn die Handgelenke wehtun.',
     'Siéntate con las piernas estiradas y las manos planas junto a la cadera. Empuja con los brazos estirados hasta despegar el trasero y deja los talones en el suelo. Empuja los hombros hacia abajo, lejos de las orejas: eso es lo que te levanta. Si te tira la parte de atrás de las piernas, dobla un poco las rodillas. Para si te duelen las muñecas.',
-    'Сядь, ноги прямо перед собой, ладони плоско рядом с бёдрами. Толкай пол прямыми руками, пока таз не оторвётся, а пятки оставь на полу. Опускай плечи вниз, подальше от ушей: именно это тебя поднимает. Если тянет под коленями, слегка согни ноги. Остановись, если болят запястья.',
+    'Сядь, ноги прямо перед собой, ладони плоско рядом с бёдрами. Толкай пол прямыми руками, пока таз не оторвётся, а пятки оставь на полу. Опускай плечи вниз, подальше от ушей: именно это тебя поднимает. Если тянет заднюю поверхность бедра, слегка согни ноги. Остановись, если болят запястья.',
     '双腿向前伸直坐好，双手平放在髋部两侧。手臂伸直往下推，直到臀部离地，脚跟留在地上。肩膀往下压，远离耳朵：把你撑起来的就是这个动作。大腿后侧拉得紧，就稍微弯一点膝盖。手腕疼就停下。',
     'Admin', 'medium', 'none', 'calisthenics', 'core', 'time', 1,
     'assets/images/exercises/heels_l_sit.jpg',
@@ -98,6 +101,16 @@ UPDATE `exercises`
 SET `prerequisiteExerciseId` = (SELECT `id` FROM `exercises` WHERE `enName` = 'Heels-Down L-Sit' AND `creator` = 'Admin')
 WHERE `enName` = 'Tuck L-Sit' AND `creator` = 'Admin';
 --> statement-breakpoint
+UPDATE `exercises` SET
+    `enDescription` = 'Put a cushion under your head. Kick up into a handstand against a wall, then bend your elbows and go down slowly, only as far as you can push back up: a few centimetres are enough at first. With practice, your head lightly touches the cushion. If your arms give way, bring one foot down, then the other. Stop if your neck, wrists or shoulders hurt.',
+    `frDescription` = 'Pose un coussin sous ta tête. Monte en équilibre contre un mur, puis plie les coudes et descends lentement, seulement jusqu''où tu peux remonter : quelques centimètres suffisent au début. Avec le temps, la tête effleure le coussin. Si tes bras lâchent, repose un pied, puis l''autre. Arrête si ta nuque, tes poignets ou tes épaules font mal.',
+    `deDescription` = 'Leg ein Kissen unter deinen Kopf. Schwing dich an einer Wand in den Handstand, beug die Ellbogen und senk dich langsam ab, nur so weit, wie du dich wieder hochdrücken kannst: Am Anfang reichen ein paar Zentimeter. Mit der Zeit berührt der Kopf leicht das Kissen. Wenn die Arme nachgeben, setz erst einen Fuß ab, dann den anderen. Hör auf, wenn Nacken, Handgelenke oder Schultern wehtun.',
+    `esDescription` = 'Pon un cojín debajo de la cabeza. Sube al pino contra una pared, dobla los codos y baja despacio, solo hasta donde puedas volver a subir: al principio bastan unos centímetros. Con el tiempo, la cabeza roza el cojín. Si los brazos ceden, baja un pie y luego el otro. Para si te duelen el cuello, las muñecas o los hombros.',
+    `ruDescription` = 'Положи под голову подушку. Встань на руки у стены, согни локти и медленно опускайся, но только настолько, чтобы суметь подняться: сначала хватит нескольких сантиметров. Со временем голова слегка коснётся подушки. Если руки слабеют, опусти одну ногу, потом другую. Остановись, если болят шея, запястья или плечи.',
+    `zhDescription` = '在头下方放一个垫子。靠墙倒立，屈肘慢慢下放，只降到你还能推起来的位置：刚开始几厘米就够。练久了，头会轻触垫子。手臂撑不住时，先放下一只脚，再放下另一只。脖子、手腕或肩膀疼就停下。',
+    `updatedAt` = strftime('%s', 'now') * 1000
+WHERE `enName` = 'Handstand Push-Up' AND `creator` = 'Admin';
+--> statement-breakpoint
 INSERT INTO `quests` (`enTitle`, `frTitle`, `deTitle`, `esTitle`, `ruTitle`, `zhTitle`, `enDescription`, `frDescription`, `deDescription`, `esDescription`, `ruDescription`, `zhDescription`, `author`, `rounds`, `restSeconds`, `archetype`, `imagePath`, `createdAt`, `updatedAt`)
 VALUES
     ('The Mill Wall', 'Le Mur du moulin', 'Die Mühlenwand', 'El muro del molino', 'Стена мельницы', '磨坊的墙',
@@ -118,19 +131,19 @@ VALUES
      'Admin', 3, 90, 'skill', 'assets/images/quests/windy_jetty.jpg', strftime('%s', 'now') * 1000, strftime('%s', 'now') * 1000),
     ('The Mill Steps', 'L''Escalier du moulin', 'Die Mühlentreppe', 'La escalera del molino', 'Лестница мельницы', '磨坊的楼梯',
      'The flour sacks go upstairs: find your balance first, then work your legs and your back.',
-     'Les sacs de farine montent à l''étage : trouve d''abord l''équilibre, puis fais travailler les jambes et le dos.',
+     'Les sacs de farine montent à l''étage : trouve d''abord l''équilibre, puis fais travailler les jambes et le dos.',
      'Die Mehlsäcke müssen nach oben. Finde zuerst dein Gleichgewicht, dann arbeiten Beine und Rücken.',
      'Los sacos de harina van arriba. Busca primero el equilibrio y luego trabaja las piernas y la espalda.',
      'Мешки с мукой нужно поднять наверх. Сначала поймай равновесие, потом поработай ногами и спиной.',
      '面粉袋要搬上楼。先找到平衡，再练腿和背。',
      'Admin', 3, 90, 'strength', 'assets/images/quests/mill_steps.jpg', strftime('%s', 'now') * 1000, strftime('%s', 'now') * 1000),
     ('The Night Porch', 'Le Porche', 'Die Veranda bei Nacht', 'El porche de noche', 'Ночное крыльцо', '夜里的门廊',
-     'There is room in front of the porch. Stand on your hands with no wall, then keep your arms straight.',
-     'Il y a de la place devant le porche. Monte sur les mains sans mur, puis garde les bras tendus.',
-     'Vor der Veranda ist Platz. Geh ohne Wand in den Handstand, dann halte die Arme gestreckt.',
-     'Hay sitio delante del porche. Haz el pino sin pared y luego mantén los brazos estirados.',
-     'Перед крыльцом есть место. Встань на руки без стены, потом держи руки прямыми.',
-     '门廊前面很宽敞。不靠墙倒立，然后一直伸直手臂。',
+     'There is room in front of the porch. Look for your balance there, then keep your arms straight.',
+     'Il y a de la place devant le porche. Cherche l''équilibre, puis garde les bras tendus.',
+     'Vor der Veranda ist Platz. Finde dort dein Gleichgewicht, dann halte die Arme gestreckt.',
+     'Hay sitio delante del porche. Busca allí el equilibrio y luego mantén los brazos estirados.',
+     'Перед крыльцом есть место. Поймай там равновесие, потом держи руки прямыми.',
+     '门廊前面很宽敞。在那里找到平衡，然后一直伸直手臂。',
      'Admin', 3, 90, 'skill', 'assets/images/quests/night_porch.jpg', strftime('%s', 'now') * 1000, strftime('%s', 'now') * 1000),
     ('The Low Beam', 'La Poutre basse', 'Der niedrige Balken', 'La viga baja', 'Низкая балка', '矮横梁',
      'The cellar beam is very low. Lift your feet off the floor and stay small.',
@@ -179,7 +192,7 @@ INSERT INTO `adventures` (`questId`, `enTitle`, `frTitle`, `deTitle`, `esTitle`,
 SELECT qu.`id`,
     'On Your Hands', 'Sur les mains', 'Auf den Händen', 'Sobre las manos', 'На руках', '双手撑起',
     'Handstand against a wall, frog stand, first L-sit. No equipment, just a clear wall. New to training? You will start with push-ups, so play The Last Nail first. Keep a rest day between two sessions.',
-    'ATR au mur, grenouille, premier L-sit. Sans matériel, juste un mur libre. Si tu débutes, tu commenceras par des pompes : fais d''abord « Le Dernier Clou ». Garde un jour de repos entre deux séances.',
+    'ATR au mur, grenouille, premier L-sit. Sans matériel, juste un mur libre. Si tu débutes, tu commenceras par des pompes : fais d''abord « Le Dernier Clou ». Garde un jour de repos entre deux séances.',
     'Handstand an der Wand, Froschstand, erster L-Sitz. Ohne Geräte, nur eine freie Wand. Du fängst gerade erst an? Dann beginnst du mit Liegestützen: Spiel zuerst „Der letzte Nagel“. Lass einen Ruhetag zwischen zwei Einheiten.',
     'Pino en la pared, postura de la rana, primer L-sit. Sin material, solo una pared libre. Si empiezas de cero, harás flexiones al principio: juega antes «El último clavo». Deja un día de descanso entre dos sesiones.',
     'Стойка на руках у стены, лягушка, первый уголок. Без инвентаря, нужна только свободная стена. Если это твои первые тренировки, начнёшь с отжиманий: сначала пройди «Последний гвоздь». Оставляй день отдыха между тренировками.',
@@ -194,7 +207,7 @@ INSERT INTO `adventures` (`questId`, `enTitle`, `frTitle`, `deTitle`, `esTitle`,
 SELECT qu.`id`,
     'Head Down', 'La tête en bas', 'Kopfüber', 'Cabeza abajo', 'Вниз головой', '头朝下',
     'From the wall to the free handstand, and on to the planche. No equipment, but keep room around you. Keep a rest day between two sessions: The Evening Lanterns loosens you up on those days.',
-    'Du mur à l''ATR libre, puis vers la planche. Sans matériel, mais il te faut de la place autour de toi. Garde un jour de repos entre deux séances : « Les Lanternes du soir » t''assouplissent ces jours-là.',
+    'Du mur à l''ATR libre, puis vers la planche. Sans matériel, mais il te faut de la place autour de toi. Garde un jour de repos entre deux séances : « Les Lanternes du soir » t''assouplissent ces jours-là.',
     'Von der Wand zum freien Handstand und weiter zur Planche. Ohne Geräte, aber du brauchst Platz um dich herum. Lass einen Ruhetag zwischen zwei Einheiten: „Die Abendlaternen“ machen dich an diesen Tagen beweglicher.',
     'De la pared al pino libre, y luego hacia la planche. Sin material, pero necesitas espacio a tu alrededor. Deja un día de descanso entre dos sesiones: «Los faroles del anochecer» te ayudan a soltarte esos días.',
     'От стены к свободной стойке на руках, а потом к планшу. Без инвентаря, но нужно место вокруг. Оставляй день отдыха между тренировками: в такие дни хороши «Вечерние фонари».',
@@ -223,9 +236,9 @@ WITH steps(adventure, position, quest, en, fr, de, es, ru, zh) AS (VALUES
     ('On Your Hands', 2, 'The Mill Steps',
      'The mill no longer lifts the sacks by itself. The miller is counting on you for the stairs.',
      'Le moulin ne monte plus les sacs tout seul. Le meunier compte sur toi pour l''escalier.',
-     'Die Mühle hebt die Säcke nicht mehr von allein. Der Müller zählt auf der Treppe auf dich.',
+     'Die Mühle hebt die Säcke nicht mehr von allein. Für die Treppe zählt der Müller auf dich.',
      'El molino ya no sube los sacos solo. El molinero cuenta contigo para la escalera.',
-     'Мельница больше не поднимает мешки сама. Мельник рассчитывает на тебя.',
+     'Мельница больше не поднимает мешки сама. Мельник надеется, что по лестнице их поднимешь ты.',
      '磨坊不会自己吊面粉袋了。楼梯这一段，磨坊主就靠你了。'),
     ('On Your Hands', 3, 'The Mill Wall',
      'The sails make one turn, then stop. Someone is playing with the wind.',
@@ -243,7 +256,7 @@ WITH steps(adventure, position, quest, en, fr, de, es, ru, zh) AS (VALUES
      '一顶草帽从栈桥边漂过。这已经是本周第三顶了。'),
     ('On Your Hands', 5, 'The Mill Steps',
      'At the top of the stairs, somebody blows on the flour. You are white from head to toe, and the stairs are empty.',
-     'En haut de l''escalier, quelqu''un souffle sur la farine. Te voilà tout blanc, et l''escalier est vide.',
+     'En haut de l''escalier, quelqu''un souffle sur la farine. Elle te couvre de la tête aux pieds, et l''escalier est vide.',
      'Oben an der Treppe pustet jemand in das Mehl. Du bist von Kopf bis Fuß weiß, und die Treppe ist leer.',
      'En lo alto de la escalera, alguien sopla sobre la harina. Todo queda blanco, tú también, y no hay nadie.',
      'Наверху кто-то дует на муку. Теперь всё белое, и ты тоже, а на лестнице никого.',
@@ -278,7 +291,7 @@ WITH steps(adventure, position, quest, en, fr, de, es, ru, zh) AS (VALUES
      '他对着磨坊的墙吹了一个小时。墙还在，你也还在。'),
     ('On Your Hands', 10, 'The Handler''s Vigil',
      'Light day. The wind has dropped: he is resting too.',
-     'Journée légère. Le vent est tombé : lui aussi se repose.',
+     'Journée légère. Le vent est tombé : lui aussi se repose.',
      'Ein leichter Tag. Der Wind hat sich gelegt: Auch er ruht sich aus.',
      'Día ligero. El viento ha amainado: él también descansa.',
      'Лёгкий день. Ветер стих: он тоже отдыхает.',
@@ -369,7 +382,7 @@ WITH steps(adventure, position, quest, en, fr, de, es, ru, zh) AS (VALUES
      '轻松的一天。侯爵裹着翅膀睡着了。'),
     ('Head Down', 11, 'The Night Porch',
      'The same porch as on the first day. Stand on your hands once more: his head is already spinning.',
-     'Le même porche que le premier jour. Monte encore une fois sur les mains : il a déjà la tête qui tourne.',
+     'Le même porche que le premier jour. Monte encore une fois sur les mains : il a déjà la tête qui tourne.',
      'Dieselbe Veranda wie am ersten Tag. Geh noch einmal in den Handstand: Ihm dreht sich schon alles.',
      'El mismo porche que el primer día. Haz el pino una vez más: a él ya le da vueltas la cabeza.',
      'То же крыльцо, что и в первый день. Встань на руки ещё раз: у него уже всё кружится.',
@@ -383,7 +396,7 @@ FROM steps s
 --> statement-breakpoint
 UPDATE `adventure_steps` SET
     `enOutroNarrative` = 'The Gale Wraith has left as a small breeze, and the mill is turning again. Twelve sessions, and you know your way around on your hands. You can play this chapter again: it starts from your level.',
-    `frOutroNarrative` = 'Le Spectre des Bourrasques est reparti en petite brise, et le moulin tourne de nouveau. Douze séances, et tes mains savent te porter. Tu peux refaire ce chapitre : il repart de ton niveau.',
+    `frOutroNarrative` = 'Le Spectre des Bourrasques est reparti en petite brise, et le moulin tourne de nouveau. Douze séances, et tes mains savent te porter. Tu peux refaire ce chapitre : il repart de ton niveau.',
     `deOutroNarrative` = 'Der Böengeist ist als leise Brise davongezogen, und die Mühle dreht sich wieder. Zwölf Einheiten, und deine Hände können dich tragen. Du kannst dieses Kapitel noch einmal spielen: Es beginnt auf deinem Niveau.',
     `esOutroNarrative` = 'El Espectro de las Ráfagas se ha ido convertido en brisa, y el molino vuelve a girar. Doce sesiones, y tus manos saben sostenerte. Puedes repetir este capítulo: parte de tu nivel.',
     `ruOutroNarrative` = 'Призрак Шквала улетел лёгким ветерком, и мельница снова крутится. Двенадцать тренировок, и руки умеют тебя держать. Эту главу можно пройти ещё раз: она начнётся с твоего уровня.',
@@ -393,7 +406,7 @@ WHERE `stepIndex` = 11
 --> statement-breakpoint
 UPDATE `adventure_steps` SET
     `enOutroNarrative` = 'The Upside-Down Marquis has walked home on his own two feet, and he hated it. Twelve sessions, and the porch is yours again. You can play this chapter again: it starts from your level.',
-    `frOutroNarrative` = 'Le Marquis à l''Envers est rentré chez lui sur ses deux pattes, et il a trouvé ça affreux. Douze séances, et le porche est de nouveau à toi. Tu peux refaire ce chapitre : il repart de ton niveau.',
+    `frOutroNarrative` = 'Le Marquis à l''Envers est rentré chez lui sur ses deux pattes, et il a trouvé ça affreux. Douze séances, et le porche est de nouveau à toi. Tu peux refaire ce chapitre : il repart de ton niveau.',
     `deOutroNarrative` = 'Der Verkehrte Marquis ist auf eigenen Füßen nach Hause gegangen, und er fand es furchtbar. Zwölf Einheiten, und die Veranda gehört wieder dir. Du kannst dieses Kapitel noch einmal spielen: Es beginnt auf deinem Niveau.',
     `esOutroNarrative` = 'El Marqués del Revés ha vuelto a casa a pie, y le ha parecido horrible. Doce sesiones, y el porche vuelve a ser tuyo. Puedes repetir este capítulo: parte de tu nivel.',
     `ruOutroNarrative` = 'Маркиз Наоборот ушёл домой пешком, и ему это ужасно не понравилось. Двенадцать тренировок, и крыльцо снова твоё. Эту главу можно пройти ещё раз: она начнётся с твоего уровня.',

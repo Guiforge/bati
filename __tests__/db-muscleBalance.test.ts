@@ -65,6 +65,33 @@ describe("db/muscleBalance", () => {
     expect(arms?.volume).toBe(20);
   });
 
+  test("the week's armour is forged by work since that day, never by a stretch", async () => {
+    const { getForgedMuscles } =
+      require("../db/muscleBalance") as typeof import("../db/muscleBalance");
+    const from = new Date(2026, 11, 22);
+    const day = Math.floor(from.getTime() / 1000);
+    const one = (where: string) => {
+      const row = t.sqlite
+        .prepare(`SELECT id FROM exercises WHERE creator = 'Admin' AND ${where} LIMIT 1`)
+        .get() as { id: number } | undefined;
+      assert(row);
+      return row.id;
+    };
+    const tagged = (muscle: string) =>
+      `id IN (SELECT exerciseId FROM exercise_muscles WHERE muscle = '${muscle}')`;
+    const did = (id: number, exerciseId: number, value: number, at: number) =>
+      t.sqlite.exec(`
+        INSERT INTO completed_sessions (id, performedAt) VALUES (${id}, ${at});
+        INSERT INTO completed_exercises (sessionId, exerciseId, resultType, resultValue, performedAt, sortOrder)
+          VALUES (${id}, ${exerciseId}, 'reps', ${value}, ${at}, 0);`);
+    did(1, one("enName = 'Push-ups'"), 20, day - 60);
+    did(2, one(`pattern = 'mobility' AND ${tagged("back")}`), 30, day + 60);
+    expect(await getForgedMuscles(from)).toEqual([]);
+
+    did(3, one("enName = 'Push-ups'"), 12, day);
+    expect([...(await getForgedMuscles(from))].sort()).toEqual(["arms", "chest", "shoulder"]);
+  });
+
   // A per-side set logs one side's figure (`0068`) and did the work twice (`0069`): saved through
   // the path the session uses, 30 s a side counts as 60 s of work, and a hold stopped on its first
   // side as 30. The SQL sums (village, oaths, journal) multiply by the same column.

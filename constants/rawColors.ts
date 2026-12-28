@@ -84,7 +84,15 @@ export const rawColors = {
   chartPull: "#199E70",
   chartLegs: "#9085E9",
   chartCore: "#D55181",
-  chartArms: "#8C93A1",
+
+  // --- The quest screen's knight (components/common/MuscleKnight.tsx) ---
+  // Red is what was worked most, bone (`text`) comes next, dull bone last; neither gold (earned)
+  // nor braise (an action). The three stay apart in lightness too, for a colour-blind hero.
+  knightMain: "#E5484D",
+  knightMainShade: "#B2383F",
+  knightWornShade: "#BDB29D",
+  knightAlso: "#A89A82",
+  knightAlsoShade: "#7F7462",
 
   // --- Boss phases ---
   // The room the fight happens in, darkening and reddening as the boss loses. Phase 1 uses

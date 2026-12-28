@@ -10,6 +10,7 @@ import { DoneToday } from "@/components/adventures/DoneToday";
 import { NarrativeModal } from "@/components/adventures/NarrativeModal";
 import { AppButton, AppIconButton } from "@/components/common/AppButton";
 import { Card } from "@/components/common/Card";
+import { MuscleKnight } from "@/components/common/MuscleKnight";
 import { Paragraph } from "@/components/common/Paragraph";
 import { Skeleton, SkeletonCard } from "@/components/common/Skeleton";
 import { StatusBand } from "@/components/common/StatusBand";
@@ -59,6 +60,7 @@ import { isLightWeekRunning, lightenRounds } from "@/db/lightWeek";
 import { preferences } from "@/db/preferences";
 import { getCached } from "@/db/queryCache";
 import { loadDefaultLevels, loadSwapJournal, type SwapJournal } from "@/db/questConfig";
+import { questMuscles } from "@/db/questMuscles";
 import type { Quest } from "@/db/quests";
 import type { DifficultyCode, EquipmentCode } from "@/db/schema";
 import { formatCount, formatTargetValue } from "@/db/targets";
@@ -612,6 +614,8 @@ export default function QuestDetails() {
       // The rounds before a light week took one: the stepper edits these, never the lightened
       // figure, or one tap on "-" would save the week's number into the quest for good.
       baseRounds: applied.rounds,
+      // The configured quest, so a swapped movement relights the knight.
+      muscles: isOuting ? null : questMuscles(quest.exercises),
       questTitle: localizedTitle(quest, language),
       questDesc: localizedText(quest, "description", language),
       estimatedSeconds,
@@ -663,6 +667,7 @@ export default function QuestDetails() {
   const questDesc = derived?.questDesc ?? "";
   const estimate = derived?.estimate ?? null;
   const xpReward = derived?.xpReward ?? null;
+  const muscles = derived?.muscles ?? null;
   // The tariff behind that number, when there is one. `pricedLocomotion` rather than the strict
   // predicate above: a mixed quest has no marker and still pays its walking at a walk's rate.
   const outingLoco = state.quest ? pricedLocomotion(state.quest) : null;
@@ -887,7 +892,8 @@ export default function QuestDetails() {
                       })}
                     />
                   ) : null}
-                  {quest.exercises.length > 1 ? (
+                  {/* The knight takes this chip's line: the list below shows how many there are. */}
+                  {quest.exercises.length > 1 && !muscles ? (
                     <Tag
                       label={t("quests.exercises", {
                         count: quest.exercises.length,
@@ -929,6 +935,8 @@ export default function QuestDetails() {
                     <Tag label={t("quests.reward_xp_per_minute", { count: outingRate })} />
                   )}
                 </XStack>
+
+                {muscles ? <MuscleKnight muscles={muscles} language={language} /> : null}
 
                 {/* No level on an outing. It has no honest effect on a walk — it stretches the
                     duration the hero set by hand and pays ×1.2 for the same ground — and the one

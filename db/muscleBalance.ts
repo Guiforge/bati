@@ -1,4 +1,4 @@
-import { and, count, desc, eq, gte, inArray, isNull, lt, sql } from "drizzle-orm";
+import { and, count, desc, eq, gte, inArray, isNull, lt, ne, or, sql } from "drizzle-orm";
 import type { Localized } from "@/src/i18n/deviceLanguage";
 import { db, schema } from "./client";
 import { isWorkout } from "./completed";
@@ -186,6 +186,27 @@ async function computeMuscleBalance(period: BalancePeriod = "30d"): Promise<Musc
     strongAreas,
     unclassifiedResults: unclassified[0]?.n ?? 0,
   };
+}
+
+/**
+ * The muscles worked since `from`, in `muscleCodes` order: the week's armour. A stretch forges
+ * nothing, as on the quest screen (`questMuscles`).
+ */
+export async function getForgedMuscles(from: Date): Promise<MuscleCode[]> {
+  const rows = await db
+    .selectDistinct({ muscle: exerciseMuscles.muscle })
+    .from(completedQuest)
+    .innerJoin(completedExercises, eq(completedExercises.sessionId, completedQuest.id))
+    .innerJoin(exercises, eq(exercises.id, completedExercises.exerciseId))
+    .innerJoin(exerciseMuscles, eq(exerciseMuscles.exerciseId, exercises.id))
+    .where(
+      and(
+        gte(completedQuest.performedAt, from),
+        or(isNull(exercises.pattern), ne(exercises.pattern, "mobility")),
+      ),
+    );
+  const forged = new Set(rows.map((row) => row.muscle));
+  return muscleCodes.filter((code) => forged.has(code));
 }
 
 /** Sessions in thirty days before the balance is worth a verdict. */

@@ -768,3 +768,41 @@ describe("an ordinary workout keeps every control", () => {
     expect(lastSavedConfig()).toMatchObject({ targets: { "12": 50 } });
   });
 });
+
+describe("the knight on the quest screen", () => {
+  const withMuscles = (muscles: string[][], style = "strength") => {
+    const quest = workoutQuest();
+    return {
+      ...quest,
+      exercises: quest.exercises.map((slot, i) => ({
+        ...slot,
+        exercise: { ...slot.exercise, style, muscles: (muscles[i] ?? []) as never[] },
+      })),
+    };
+  };
+
+  test("lights the configured quest, so a swap shows, not the quest as written", async () => {
+    const db = require("@/db");
+    const original = db.applyQuestConfig.getMockImplementation();
+    db.applyQuestConfig.mockImplementation(() => withMuscles([["legs"], ["legs", "back"]]));
+    try {
+      const view = await mountQuest(withMuscles([["arms"], ["arms", "chest"]]));
+      expect(view.getByTestId("quest-muscles").props.accessibilityLabel).toBe(
+        "Mostly, Legs. Also, Back",
+      );
+      expect(view.queryByText("2 exercises")).toBeNull();
+    } finally {
+      db.applyQuestConfig.mockImplementation(original);
+    }
+  });
+
+  test("stays away from an outing, and from movements with no muscle", async () => {
+    const outing = await mountQuest(withMuscles([["legs"], ["legs"]], "expedition"));
+    expect(outing.queryByTestId("quest-muscles")).toBeNull();
+    await outing.unmount();
+
+    const untagged = await mountQuest(workoutQuest());
+    expect(untagged.queryByTestId("quest-muscles")).toBeNull();
+    expect(untagged.getByText("2 exercises")).toBeTruthy();
+  });
+});

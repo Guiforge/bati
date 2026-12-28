@@ -7,6 +7,7 @@ import { StyleSheet, useWindowDimensions, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { XStack, YStack } from "tamagui";
 import { InkGauge } from "@/components/common/InkGauge";
+import { MuscleKnight } from "@/components/common/MuscleKnight";
 import { Recitatif } from "@/components/common/Recitatif";
 import { Text } from "@/components/common/Text";
 import { Trophy } from "@/components/icons";
@@ -53,6 +54,7 @@ import { type FallenRecord, type MuscleShift, type QuestStanding, sessionReps } 
 import { MUSCLE_LABELS } from "@/db/labels";
 import { correctLoggedSet } from "@/db/personalRecords";
 import { targetToBeat } from "@/db/progress";
+import { sessionMuscles } from "@/db/questMuscles";
 import { formatCount, formatTargetValue, PER_SIDE, perSideLabel } from "@/db/targets";
 import type { UserLevelInfo } from "@/db/userLevel";
 import { useRateKind } from "@/hooks/useRateKind";
@@ -619,6 +621,20 @@ function HandFacts({ session }: { session: CompletedSession }) {
   );
 }
 
+/** The quest screen's knight, lit by what was really done: a movement skipped lights nothing. */
+function WhatItWorked({ session }: { session: CompletedSession }) {
+  const { t } = useTranslation();
+  const language = useSettingsStore((s) => s.language);
+  const muscles = session.outing != null ? null : sessionMuscles(session.exercises);
+  if (!muscles) return null;
+  return (
+    <NBlock testID="journal-session-muscles" mt={6}>
+      <NKickerQuiet>{t("journal.worked_title")}</NKickerQuiet>
+      <MuscleKnight muscles={muscles} language={language} font="nocturne" />
+    </NBlock>
+  );
+}
+
 /** Level, rounds and duration on one line. */
 function metaLine(
   session: CompletedSession,
@@ -685,6 +701,7 @@ export function QuestLog({ data, onChanged }: { data: QuestLogData; onChanged: (
           <>
             <RecordPanel records={data.records} />
             {data.standing ? <WhereItSits standing={data.standing} /> : null}
+            <WhatItWorked session={session} />
             <WhatItMoved data={data} />
             {outing ? <Ground data={data} /> : <Rounds session={session} onChanged={onChanged} />}
           </>

@@ -72,6 +72,7 @@ const base = {
   flameSpan: null,
   handInWindow: 0,
   week: Array(7).fill(null),
+  armour: [],
   firstSessionAt: new Date(2026, 0, 1),
   balance: { totalVolume: 0, muscles: [] },
   weeks: [],
@@ -210,4 +211,19 @@ test("the unfolded rule says until when the flame holds", async () => {
   expect(screen.getByTestId("journal-flame-rule")).toHaveTextContent("through Oct 18", {
     exact: false,
   });
+});
+
+test("the week's armour names what is forged and what is missing, and shows on no other week", async () => {
+  await mount({ armour: ["back", "legs"] });
+  expect(screen.getByTestId("journal-armour-knight").props.accessibilityLabel).toBe(
+    "Forged, Back, Legs. Missing, Arms, Shoulders, Chest, Abs",
+  );
+});
+
+test("a full week says so, and a runner's week draws no empty armour", async () => {
+  await mount({ armour: ["arms", "back", "shoulder", "chest", "abs", "legs"] });
+  expect(screen.getByTestId("journal-armour")).toHaveTextContent("Full armour", { exact: false });
+  await screen.unmount();
+  await mount();
+  expect(screen.queryByTestId("journal-armour")).toBeNull();
 });

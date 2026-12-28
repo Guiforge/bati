@@ -38,6 +38,8 @@ const exercise = {
   esName: "Cobra Stretch",
   imagePath: "exercises/push-ups.webp",
   style: "mobility",
+  pattern: "mobility",
+  muscles: ["back"],
 };
 
 function dataWith(value: number): QuestLogData {

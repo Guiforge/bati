@@ -52,6 +52,7 @@ function stats(day: number, over: Partial<Record<keyof JournalStats, unknown>> =
     flameSpan: null,
     handInWindow: 0,
     week: Array(7).fill(false),
+    armour: [],
     calendar: new Map([
       [
         "2026-10-01",

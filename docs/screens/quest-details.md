@@ -3,9 +3,9 @@ title: Quest Details
 type: screen
 route: /quests/[id]
 status: active
-updated: 2026-09-15
+updated: 2026-12-28
 related: [quests.md, session.md, adventure-details.md, ../gameplay/quests.md]
-sources: ["app/(tabs)/quests/[id].tsx"]
+sources: ["app/(tabs)/quests/[id].tsx", components/common/MuscleKnight.tsx, db/questMuscles.ts]
 ---
 
 # Quest Details (`/quests/[id]`)
@@ -18,6 +18,7 @@ Quest Details helps you **understand the workout before you start**.
 
 - **Quest overview**: what the quest is about (theme + short description).
 - **Workout contents**: what exercises are included and how the session is structured.
+- **The knight** (`MuscleKnight`): front and back, each piece of armour is one of the six muscle groups.
 - **Difficulty choice**: pick how challenging you want the targets to be today.
 - **Start the quest**: begin the active workout session.
 - **Opened as a session of an adventure** (`runStepId`): the header reads "Session 5 of 12" instead of
@@ -34,6 +35,23 @@ Quest Details helps you **understand the workout before you start**.
   through under the clock.
 - Exercise thumbnails should support scanning, not compete with the quest summary.
 - The sticky start bar should feel like a clear action band, not a heavy divider.
+
+## The knight
+
+It answers "what does this quest work?" from a count of movements, never as an intensity: a movement
+touches a group or does not (`exercise_muscles` has no primary or secondary), so a percentage would be
+made up. The rule is `questMuscles`, run on the configured quest, so a swap relights the armour.
+
+| Word | When |
+| --- | --- |
+| Mostly | the groups in at least two movements (when every group is, the most frequent ones). Also a quest of one movement, or of one group |
+| Also | the groups in one movement, and those that are only stretched |
+| Evenly | two movements or more, and every group comes back as often |
+| Stretches | nothing but mobility: the plates are outlined, not filled |
+
+An outing, or movements with no muscle, draws nothing. "Mostly" and "Evenly" are red, "Also" is dull bone, never gold (earned)
+or braise (an action), and the names always stand beside them. It is a chart, not gear: nothing is
+unlocked by it. The plates are drawn in `scripts/knight-figure.py`, which bakes `constants/knightFigure.ts`.
 
 ## Typical user actions
 

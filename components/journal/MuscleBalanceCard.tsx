@@ -1,14 +1,16 @@
 import { useFocusEffect } from "expo-router";
 import { useCallback, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { useWindowDimensions } from "react-native";
 import { XStack, YStack } from "tamagui";
-import { formatShare } from "@/components/journal/journalFormat";
+import { KnightPair, KnightSwatch } from "@/components/common/MuscleKnight";
+import { formatShare, toneOf } from "@/components/journal/journalFormat";
 import { NBlock, NMuted, NRule, NSeg, NText, NTitle } from "@/components/journal/nocturne";
 import { workVerdict } from "@/components/journal/stats/workVerdict";
-import { rawColors } from "@/constants/rawColors";
 import { MUSCLE_LABELS } from "@/db/labels";
 import {
   type BalancePeriod,
+  behindMuscles,
   getMuscleBalance,
   getPatternBalance,
   getPullDeficit,
@@ -21,40 +23,85 @@ import { formatCount } from "@/db/targets";
 import { reportError } from "@/src/reportError";
 import { useSettingsStore } from "@/stores/settings";
 
-const MUSCLE_COLOR: Record<MuscleCode, string> = {
-  chest: rawColors.chartPush,
-  shoulder: rawColors.chartPush,
-  back: rawColors.chartPull,
-  legs: rawColors.chartLegs,
-  abs: rawColors.chartCore,
-  arms: rawColors.chartArms,
-};
+/** The name's column at font scale 1 ("Abdominales" at 12). */
+const NAME = 84;
+/** The legend's swatch and its longest word ("hinterher"): under that, it goes below the knight. */
+const WORDS = 80;
 
-function Bars({ balance }: { balance: MuscleBalance }) {
+const TONES = ["main", "worn", "also", "missing"] as const;
+type Tone = (typeof TONES)[number];
+const BAR = {
+  main: "knightMain",
+  worn: "text",
+  also: "knightAlso",
+  missing: "bgDark",
+} as const satisfies Record<Tone, string>;
+const WORD = {
+  main: "journal.tone_most",
+  worn: "journal.tone_some",
+  also: "journal.tone_little",
+  missing: "journal.tone_behind",
+} as const satisfies Record<Tone, string>;
+
+/** The knight and the bars, in the same tones. A muscle behind is a hole in the armour. */
+function Shape({ balance, behind }: { balance: MuscleBalance; behind: readonly MuscleCode[] }) {
   const language = useSettingsStore((s) => s.language);
+  const { t } = useTranslation();
+  const { fontScale } = useWindowDimensions();
   const shown = balance.muscles.filter((m) => m.percentage > 0);
   const top = shown[0]?.percentage || 1;
+  const tones = new Map<MuscleCode, Tone>(shown.map((m) => [m.muscle, toneOf(m.percentage, top)]));
+  // Last, so it wins: a muscle nobody worked has no bar, and is behind all the same.
+  for (const muscle of behind) tones.set(muscle, "missing");
+  const wearing = (tone: Tone) => [...tones].filter(([, its]) => its === tone).map(([m]) => m);
+  const armour = Object.fromEntries(TONES.map((tone) => [tone, wearing(tone)]));
   return (
-    <YStack gap={6}>
-      {shown.map(({ muscle, percentage }) => (
-        // One label for the row: the bar is drawn against the biggest muscle, not against 100.
-        <XStack key={muscle} items="center" gap={8} accessible>
-          <NMuted width={90} color="text">
-            {MUSCLE_LABELS[muscle][language]}
-          </NMuted>
-          <YStack flex={1}>
-            <YStack
-              width={`${(percentage / top) * 100}%`}
-              height={10}
-              rounded={3}
-              style={{ backgroundColor: MUSCLE_COLOR[muscle] }}
-            />
-          </YStack>
-          <NText fontSize={12} style={{ textAlign: "right", minWidth: 44 }}>
-            {formatShare(language, percentage)}
-          </NText>
-        </XStack>
-      ))}
+    <YStack gap={13}>
+      <XStack items="center" gap={16} flexWrap="wrap">
+        <KnightPair armour={armour} />
+        {/* Silent: the sentence above and the rows below say it with names and figures. */}
+        <YStack
+          testID="journal-shares-legend"
+          flex={1}
+          minW={WORDS * fontScale}
+          gap={6}
+          accessibilityElementsHidden
+          importantForAccessibility="no-hide-descendants"
+        >
+          {TONES.filter((tone) => armour[tone]?.length).map((tone) => (
+            <XStack key={tone} gap={7} items="flex-start">
+              <KnightSwatch tone={tone} />
+              <NMuted flex={1} color="text">
+                {t(WORD[tone])}
+              </NMuted>
+            </XStack>
+          ))}
+        </YStack>
+      </XStack>
+      <YStack gap={6}>
+        {shown.map(({ muscle, percentage }) => (
+          // One label for the row: the bar is drawn against the biggest muscle, not against 100.
+          <XStack key={muscle} items="center" gap={6} accessible>
+            <NMuted width={NAME * fontScale} color="text">
+              {MUSCLE_LABELS[muscle][language]}
+            </NMuted>
+            <YStack flex={1}>
+              <YStack
+                width={`${(percentage / top) * 100}%`}
+                height={10}
+                rounded={3}
+                bg={BAR[tones.get(muscle) ?? "also"]}
+                // Hollow, like the legend's swatch.
+                borderWidth={tones.get(muscle) === "missing" ? 1 : 0}
+                borderColor="textSecondary"
+              />
+            </YStack>
+            <NText fontSize={12} style={{ textAlign: "right", minWidth: 38 }}>
+              {formatShare(language, percentage)}
+            </NText>
+          </XStack>
+        ))}
+      </YStack>
     </YStack>
   );
 }
@@ -101,7 +148,8 @@ function Shares({ period, balance, patterns }: Read) {
   return (
     <>
       {verdict}
-      <Bars balance={balance} />
+      {/* Behind is a verdict on the last thirty days: the longer periods have none. */}
+      <Shape balance={balance} behind={recent ? behindMuscles(balance) : []} />
       {/* An exercise with no muscle tags joins to nothing. Reporting the smaller total in
           silence is the same lie a loading state tells when it renders a zero. */}
       {balance.unclassifiedResults > 0 ? (

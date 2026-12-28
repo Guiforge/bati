@@ -25,7 +25,7 @@ import {
   type WallEntry,
 } from "@/db/journal";
 import { hardSetsByWeek, isLightWeekRunning } from "@/db/lightWeek";
-import { getMuscleBalance } from "@/db/muscleBalance";
+import { getForgedMuscles } from "@/db/muscleBalance";
 import { COMEBACK_GAP_DAYS } from "@/db/progress";
 import {
   type CooperTest,
@@ -36,7 +36,7 @@ import {
   measuredOf,
   type Practice,
 } from "@/db/runs";
-import { type Locomotion, type MuscleCode, muscleCodes } from "@/db/schema";
+import type { Locomotion, MuscleCode } from "@/db/schema";
 import { type FlameDetail, type FlameSpan, getFlameWithSpan } from "@/db/streaks";
 import { getUserLevelInfo, type UserLevelInfo } from "@/db/userLevel";
 import { reportError } from "@/src/reportError";
@@ -66,7 +66,7 @@ export type JournalStats = {
   handInWindow: number;
   /** The last seven days, oldest first, today last: whether each held a session or an outing. */
   week: boolean[];
-  /** The muscles the last seven days touched, in the armour's order: a runner's week has none. */
+  /** The muscles worked on the seven days of `week`: a runner's week has none. */
   armour: MuscleCode[];
   /** This month, and the last four weeks: what the calendar draws from. */
   calendar: Map<string, JournalDay>;
@@ -132,7 +132,7 @@ async function loadJournalStats(): Promise<JournalStats> {
     practice,
     cooperTests,
     canTest,
-    sevenDays,
+    armour,
   ] = await Promise.all([
     getRecordWall(WALL_READ),
     getFlameWithSpan(now),
@@ -154,7 +154,7 @@ async function loadJournalStats(): Promise<JournalStats> {
     getPractice(),
     getCooperTests(),
     canTakeCooperTest(now),
-    getMuscleBalance("7d"),
+    getForgedMuscles(weekFrom),
   ]);
 
   const isFirstDay = firstSessionAt == null;
@@ -185,9 +185,7 @@ async function loadJournalStats(): Promise<JournalStats> {
     flameSpan: flameRead.span,
     handInWindow,
     week,
-    armour: muscleCodes.filter((code) =>
-      sevenDays.muscles.some((m) => m.muscle === code && m.volume > 0),
-    ),
+    armour,
     calendar,
     month: {
       current,

@@ -25,6 +25,8 @@ import { useSettingsStore } from "@/stores/settings";
 
 /** The name's column at font scale 1 ("Abdominales" at 12). */
 const NAME = 84;
+/** The legend's swatch and its longest word ("hinterher"): under that, it goes below the knight. */
+const WORDS = 80;
 
 const TONES = ["main", "worn", "also", "missing"] as const;
 type Tone = (typeof TONES)[number];
@@ -32,7 +34,7 @@ const BAR = {
   main: "knightMain",
   worn: "text",
   also: "knightAlso",
-  missing: "knightAlso",
+  missing: "bgDark",
 } as const satisfies Record<Tone, string>;
 const WORD = {
   main: "journal.tone_most",
@@ -55,12 +57,13 @@ function Shape({ balance, behind }: { balance: MuscleBalance; behind: readonly M
   const armour = Object.fromEntries(TONES.map((tone) => [tone, wearing(tone)]));
   return (
     <YStack gap={13}>
-      <XStack items="center" gap={16}>
+      <XStack items="center" gap={16} flexWrap="wrap">
         <KnightPair armour={armour} />
         {/* Silent: the sentence above and the rows below say it with names and figures. */}
         <YStack
           testID="journal-shares-legend"
           flex={1}
+          minW={WORDS * fontScale}
           gap={6}
           accessibilityElementsHidden
           importantForAccessibility="no-hide-descendants"
@@ -88,6 +91,9 @@ function Shape({ balance, behind }: { balance: MuscleBalance; behind: readonly M
                 height={10}
                 rounded={3}
                 bg={BAR[tones.get(muscle) ?? "also"]}
+                // Hollow, like the legend's swatch.
+                borderWidth={tones.get(muscle) === "missing" ? 1 : 0}
+                borderColor="textSecondary"
               />
             </YStack>
             <NText fontSize={12} style={{ textAlign: "right", minWidth: 38 }}>

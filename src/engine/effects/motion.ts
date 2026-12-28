@@ -868,17 +868,19 @@ export function partMoves(
   return false;
 }
 
-/** A rig's animated hosts (its moving parts and its burst) and its views (every part, the burst host, its discs). */
+/** A rig's animated hosts (its moving parts and its burst) and its views (every part, a row of poses' clip, the burst host, its discs). */
 export function rigHosts(preset: {
   parts: readonly { motion: string; parent?: number }[];
   burst?: unknown;
 }): { hosts: number; views: number } {
   const moving = preset.parts.filter((_, k) => partMoves(preset.parts, k)).length;
   const burst = preset.burst ? 1 : 0;
+  const curves = RIG_CURVES as Record<string, Curve | undefined>;
+  const clips = preset.parts.filter((p) => curves[p.motion]?.cells).length;
   return {
     hosts: moving + burst,
-    // its parts, its contact shadow, the burst's host and discs
-    views: preset.parts.length + 1 + burst * (2 + RIG_BURST.sparks),
+    // its parts, the clip a row of poses slides behind, its contact shadow, the burst's host and discs
+    views: preset.parts.length + clips + 1 + burst * (2 + RIG_BURST.sparks),
   };
 }
 

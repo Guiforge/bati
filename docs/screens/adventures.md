@@ -29,6 +29,10 @@ The Adventures gallery is where you browse and choose a campaign to follow over 
   to a row, with the painting of its last chapter, the number of chapters and the weeks added up. What
   needs a bar comes last. A poster opens `/adventures/series`, which shows the chapters in order, each
   with its goal and its boss; none is locked or greyed. A theme with one chapter opens its page directly.
+  A goal with milestones ([`constants/goals.ts`](../../constants/goals.ts), the handstand today) shows its
+  road instead (`GoalView`): the goal, one button for the session of the day, the milestones with the
+  one to work lit, and the boss after the last milestone of each programme, dark until beaten. The
+  first time, the road asks "tap what you can already do"; its poster counts steps, not chapters.
   Two rows, then numbered steps in the list, were tried first: heroes did not see how chapters worked.
 - **Every other adventure is a row**, once: painting, goal, kit, the number of sessions. Other runs come before
   the posters; the short ones, the hero's own and the finished ones after. The rules are pure,

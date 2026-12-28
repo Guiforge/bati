@@ -3,6 +3,7 @@ import { type GoalFilter, goalOf, PROGRAMMES } from "@/constants/adventureShelve
 import { type Adventure, adventureOrder } from "@/db/adventures";
 import type { Chapter } from "@/db/chapters";
 import { adventureWeeks } from "@/db/estimate";
+import { SETTLED_AFTER_SESSIONS } from "@/db/preferences";
 import { USER_QUEST_AUTHOR } from "@/db/quests";
 
 /** A goal to train for, the finished ones, or everything (null). */
@@ -46,9 +47,6 @@ export function seriesOf(adventures: readonly Adventure[], chapters: readonly Ch
     .map(([theme, steps]) => ({ theme, steps: steps.sort((a, b) => number(a) - number(b)) }))
     .sort((x, y) => Number(needsKit(x.steps)) - Number(needsKit(y.steps)));
 }
-
-/** From here on a hero knows what they came for: the beginner's programme is no longer offered. */
-const SETTLED_SESSIONS = 3;
 
 /**
  * The gallery: who takes the big card, then the rows. The programmes are not rows: the posters
@@ -95,7 +93,7 @@ export function gallerySections({
   const past = order(finished.filter(wanted));
   // A new hero: nothing under way, nothing finished, hardly any session behind them.
   const newcomer =
-    runningIds.size === 0 && finishedCounts.size === 0 && sessions < SETTLED_SESSIONS;
+    runningIds.size === 0 && finishedCounts.size === 0 && sessions < SETTLED_AFTER_SESSIONS;
 
   if (shown === "done") {
     return {

@@ -9,7 +9,6 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { XStack, YStack } from "tamagui";
 import { coverOf, leadOf, weeksOf } from "@/components/adventures/adventureWords";
 import { bossArt } from "@/components/adventures/bossOf";
-import { DoneToday } from "@/components/adventures/DoneToday";
 import {
   gallerySections,
   isProgramme,
@@ -24,13 +23,13 @@ import {
 import { loadNextSession, type NextSession } from "@/components/adventures/nextSession";
 import { ProgrammePoster } from "@/components/adventures/ProgrammePoster";
 import { starsFor } from "@/components/adventures/replayStars";
+import { SessionAction } from "@/components/adventures/SessionAction";
 import { GoalPosters, Painting } from "@/components/adventures/seriesParts";
 import { useLeaveAdventure } from "@/components/adventures/useLeaveAdventure";
-import { startLabel, useStartAdventure } from "@/components/adventures/useStartAdventure";
+import { sessionLabel, useStartAdventure } from "@/components/adventures/useStartAdventure";
 import { useAmbientVisit, useScreenGuide } from "@/components/chorus/screenCues";
 import { VillagerLine } from "@/components/chorus/VillagerLine";
 import { AppButton } from "@/components/common/AppButton";
-import { Button } from "@/components/common/Button";
 import { Card } from "@/components/common/Card";
 import { Chip } from "@/components/common/Chip";
 import { dragCancelsPress } from "@/components/common/dragCancelsPress";
@@ -41,7 +40,7 @@ import { Text } from "@/components/common/Text";
 import { TrainSwitch } from "@/components/common/TrainSwitch";
 import { useConfirmDialog } from "@/components/common/useConfirmDialog";
 import { ForgeButton } from "@/components/forge/ForgeButton";
-import { Check, MoreHorizontal, Play } from "@/components/icons";
+import { Check, MoreHorizontal } from "@/components/icons";
 import { COVERS, GOAL_FILTERS, goalOf, SOON, stacksRow } from "@/constants/adventureShelves";
 import {
   type ActiveRunProgress,
@@ -55,7 +54,6 @@ import {
   suggestDifficultyFromSessions,
 } from "@/db";
 import { type Chapter, listChapters } from "@/db/chapters";
-import { formatDurationEstimate } from "@/db/estimate";
 import type { Exercise } from "@/db/exercises";
 import { preferences } from "@/db/preferences";
 import { startingDifficulty } from "@/db/questConfig";
@@ -220,65 +218,7 @@ function cardWords(
 ) {
   // A road not begun says its length.
   const lines = posterHeadline(t, posterWords(next)) ?? newHeadline(t, a.stepsCount, pace);
-  const length = next.seconds > 0 ? `≈ ${formatDurationEstimate(next.seconds, language)}` : "";
-  // Today's is done: the button names the one after, and stays quiet about starting.
-  const label = next.doneToday
-    ? [t("adventures.step_label", { count: next.index + 1 }), length].filter(Boolean).join(" · ")
-    : startLabel(t, {
-        bossNext: a.kind === "boss" && next.index === next.total - 1,
-        running: next.run !== null,
-        finished: false,
-        waiting: false,
-        start: t("adventures.start_short"),
-        length,
-      });
-  return { ...lines, label };
-}
-
-/** Under the card: the button that opens the session, or why there is none. */
-function FeaturedAction({
-  next,
-  label,
-  onStart,
-  isStarting,
-}: {
-  next: NextSession | null;
-  label: string;
-  onStart: (next: NextSession) => void;
-  isStarting: boolean;
-}) {
-  const { t } = useTranslation();
-  if (next === null) return <Skeleton height={48} />;
-  if (next.unplayable) {
-    return (
-      <Text fontSize={13} color="textSecondary">
-        {t("adventures.missing_quest_own")}
-      </Text>
-    );
-  }
-  const caption = isStarting ? String(t("quests.starting")) : label;
-  return (
-    <>
-      {next.doneToday ? <DoneToday /> : null}
-      <AppButton
-        testID="adventures-start"
-        variant={next.doneToday ? "outline" : "primary"}
-        // A floor, never a height: a long label wraps and the button grows with it.
-        minH={52}
-        fontSize={18}
-        disabled={isStarting}
-        onPress={() => onStart(next)}
-      >
-        {/* Icon and label centred as one: beside a label that spans, the icon took its own column. */}
-        <XStack flex={1} items="center" justify="center" gap="2">
-          {next.doneToday ? null : <Play size={18} color="onPrimary" fill="currentColor" />}
-          <Button.Text numberOfLines={0} style={{ flexShrink: 1, textAlign: "center" }}>
-            {caption}
-          </Button.Text>
-        </XStack>
-      </AppButton>
-    </>
-  );
+  return { ...lines, label: sessionLabel(t, a, next, language) };
 }
 
 /** The one big card: the run under way, or the programme to begin with. */
@@ -356,7 +296,7 @@ function FeaturedCard({
       )}
       <XStack p="4" pt="3" gap="2" items="flex-end">
         <YStack flex={1} gap="3">
-          <FeaturedAction
+          <SessionAction
             next={next}
             label={words?.label ?? ""}
             onStart={onStart}

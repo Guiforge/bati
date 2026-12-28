@@ -4,18 +4,20 @@ import { useTranslation } from "react-i18next";
 import { ScrollView } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { XStack, YStack } from "tamagui";
+import { GoalView } from "@/components/adventures/GoalView";
 import { seriesOf } from "@/components/adventures/galleryRules";
 import { ChapterCard } from "@/components/adventures/seriesParts";
 import { dragCancelsPress } from "@/components/common/dragCancelsPress";
 import { ScreenBackButton } from "@/components/common/ScreenBackButton";
 import { Text } from "@/components/common/Text";
+import { GOAL_STEPS } from "@/constants/goals";
 import { type Adventure, listAdventures } from "@/db";
 import { listChapters } from "@/db/chapters";
 import { useReminderPace } from "@/hooks/useReminderPace";
 import { reportError } from "@/src/reportError";
 import { useSettingsStore } from "@/stores/settings";
 
-/** The chapters of one goal, in order. None is locked: each opens its own page. */
+/** One goal: its road when it has milestones, else its chapters in order. None is locked. */
 export default function SeriesScreen() {
   const { theme } = useLocalSearchParams<{ theme: string }>();
   const { t } = useTranslation();
@@ -55,16 +57,20 @@ export default function SeriesScreen() {
           gap: 16,
         }}
       >
-        {steps.map((a, i) => (
-          <ChapterCard
-            key={a.id}
-            adventure={a}
-            number={i + 1}
-            pace={pace}
-            language={language}
-            onPress={() => router.push(`/adventures/${a.id}` as never)}
-          />
-        ))}
+        {steps.length > 0 && theme in GOAL_STEPS ? (
+          <GoalView theme={theme} adventures={steps} />
+        ) : (
+          steps.map((a, i) => (
+            <ChapterCard
+              key={a.id}
+              adventure={a}
+              number={i + 1}
+              pace={pace}
+              language={language}
+              onPress={() => router.push(`/adventures/${a.id}` as never)}
+            />
+          ))
+        )}
       </ScrollView>
     </YStack>
   );

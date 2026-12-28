@@ -665,7 +665,17 @@
     "chapters_count_one": "{{count}} глава",
     "chapters_count_few": "{{count}} главы",
     "chapters_count_many": "{{count}} глав",
-    "chapters_count_other": "{{count}} главы"
+    "chapters_count_other": "{{count}} главы",
+    "goal_ask": "Нажми на то, что уже умеешь",
+    "goal_beginner": "Я только начинаю",
+    "goal_change": "Изменить отправную точку",
+    "goal_record": "Твой рекорд: {{value}}",
+    "goal_step_wall": "У стены",
+    "goal_step_free": "Без стены",
+    "goal_steps_one": "{{count}} этап",
+    "goal_steps_few": "{{count}} этапа",
+    "goal_steps_many": "{{count}} этапов",
+    "goal_steps_other": "{{count}} этапа"
   },
   "boss": {
     "hp": "HP",

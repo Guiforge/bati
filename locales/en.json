@@ -611,7 +611,15 @@
     "choose_goal": "Pick your goal",
     "chapter_number": "Chapter {{number}}",
     "chapters_count_one": "{{count}} chapter",
-    "chapters_count_other": "{{count}} chapters"
+    "chapters_count_other": "{{count}} chapters",
+    "goal_ask": "Tap what you can already do",
+    "goal_beginner": "I'm starting out",
+    "goal_change": "Change my starting point",
+    "goal_record": "Your record: {{value}}",
+    "goal_step_wall": "Against a wall",
+    "goal_step_free": "Without the wall",
+    "goal_steps_one": "{{count}} step",
+    "goal_steps_other": "{{count}} steps"
   },
   "boss": {
     "hp": "HP",

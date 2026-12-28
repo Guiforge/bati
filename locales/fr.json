@@ -336,11 +336,20 @@
     "series_upper_body": "Pompes",
     "series_calisthenics": "Équilibre",
     "series_yoga": "Yoga",
-    "choose_goal": "Choisis ton but",
+    "choose_goal": "Choisis ton objectif",
     "chapter_number": "Chapitre {{number}}",
     "chapters_count_one": "{{count}} chapitre",
     "chapters_count_other": "{{count}} chapitres",
-    "chapters_count_many": "{{count}} chapitres"
+    "chapters_count_many": "{{count}} chapitres",
+    "goal_ask": "Touche ce que tu sais déjà faire",
+    "goal_beginner": "Je débute",
+    "goal_change": "Changer mon point de départ",
+    "goal_record": "Ton record : {{value}}",
+    "goal_step_wall": "Contre un mur",
+    "goal_step_free": "Sans le mur",
+    "goal_steps_one": "{{count}} étape",
+    "goal_steps_other": "{{count}} étapes",
+    "goal_steps_many": "{{count}} étapes"
   },
   "avatars": {
     "archer": "Archer",

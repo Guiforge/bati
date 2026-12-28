@@ -584,7 +584,14 @@
     "series_yoga": "瑜伽",
     "choose_goal": "选择你的目标",
     "chapter_number": "第 {{number}} 章",
-    "chapters_count_other": "{{count}} 章"
+    "chapters_count_other": "{{count}} 章",
+    "goal_ask": "点一下你已经能做到的",
+    "goal_beginner": "我刚开始",
+    "goal_change": "更改我的起点",
+    "goal_record": "你的纪录：{{value}}",
+    "goal_step_wall": "靠墙",
+    "goal_step_free": "不靠墙",
+    "goal_steps_other": "{{count}} 个阶段"
   },
   "boss": {
     "hp": "生命值",

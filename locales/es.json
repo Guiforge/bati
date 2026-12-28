@@ -638,7 +638,16 @@
     "chapter_number": "Capítulo {{number}}",
     "chapters_count_one": "{{count}} capítulo",
     "chapters_count_other": "{{count}} capítulos",
-    "chapters_count_many": "{{count}} capítulos"
+    "chapters_count_many": "{{count}} capítulos",
+    "goal_ask": "Toca lo que ya sabes hacer",
+    "goal_beginner": "Estoy empezando",
+    "goal_change": "Cambiar mi punto de partida",
+    "goal_record": "Tu récord: {{value}}",
+    "goal_step_wall": "Contra la pared",
+    "goal_step_free": "Sin la pared",
+    "goal_steps_one": "{{count}} etapa",
+    "goal_steps_other": "{{count}} etapas",
+    "goal_steps_many": "{{count}} etapas"
   },
   "boss": {
     "hp": "PV",

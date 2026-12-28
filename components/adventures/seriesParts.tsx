@@ -7,6 +7,7 @@ import { bossArt } from "@/components/adventures/bossOf";
 import { Text } from "@/components/common/Text";
 import { ChevronRight } from "@/components/icons";
 import { COVERS } from "@/constants/adventureShelves";
+import { GOAL_STEPS } from "@/constants/goals";
 import type { Adventure } from "@/db";
 import type { AppLanguage } from "@/stores/settings";
 
@@ -44,7 +45,9 @@ export function GoalPosters({
         const last = steps.at(-1);
         const name = t(`adventures.series_${theme}`);
         const facts = [
-          t("adventures.chapters_count", { count: steps.length }),
+          GOAL_STEPS[theme]
+            ? t("adventures.goal_steps", { count: GOAL_STEPS[theme].length })
+            : t("adventures.chapters_count", { count: steps.length }),
           weeksOf(steps, pace, t),
         ].filter(Boolean);
         return (

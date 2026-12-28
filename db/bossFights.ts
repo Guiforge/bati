@@ -264,7 +264,8 @@ export type DamageParams = {
    * target was never changed.
    */
   prescribedValue?: number;
-  muscle?: MuscleCode;
+  /** Every muscle the exercise works (`decidingMuscle`). */
+  muscles?: readonly MuscleCode[];
   /** Omitted means reps. Time results are normalised before they become damage. */
   targetType?: QuestTargetType;
   /**
@@ -282,6 +283,23 @@ export type DamageParams = {
   /** Both sides land (`0068`): the result is one side's, the blow is both. */
   perSide?: boolean;
 };
+
+/**
+ * The muscle that decides a hit: the weakness if the exercise touches it, else the resistance if it
+ * touches that, else its first one. So a movement touching both gets the bonus and no penalty.
+ * The one reading of the rule, shared by the damage, the journal row and the session screen.
+ */
+export function decidingMuscle(
+  fight: Pick<BossFight, "weaknessMuscle" | "resistanceMuscle">,
+  muscles: readonly MuscleCode[],
+): MuscleCode | undefined {
+  const { weaknessMuscle, resistanceMuscle } = fight;
+  return (
+    muscles.find((m) => m === weaknessMuscle) ??
+    muscles.find((m) => m === resistanceMuscle) ??
+    muscles[0]
+  );
+}
 
 /**
  * The damage maths, with no database in it.
@@ -314,14 +332,16 @@ export function computeDamage(fight: DamageableFight, params: DamageParams): Dam
   let weaknessBonus = false;
   let resistancePenalty = false;
 
+  const muscle = decidingMuscle(fight, params.muscles ?? []);
+
   // Apply weakness bonus (1.5x damage)
-  if (params.muscle && fight.weaknessMuscle === params.muscle) {
+  if (muscle && fight.weaknessMuscle === muscle) {
     damage = Math.floor(damage * 1.5);
     weaknessBonus = true;
   }
 
   // Apply resistance penalty (0.5x damage)
-  if (params.muscle && fight.resistanceMuscle === params.muscle) {
+  if (!weaknessBonus && muscle && fight.resistanceMuscle === muscle) {
     damage = Math.floor(damage * 0.5);
     resistancePenalty = true;
   }

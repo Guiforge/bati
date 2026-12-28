@@ -450,7 +450,7 @@ Dix-huit visiteurs de plus, 8 héros et 10 créatures venues de loin. Les répli
 | PV d'une créature | son obstination |
 | Un coup | ce qu'une série fait à la barre |
 | Critique | un coup qui porte là où ça vexe |
-| Faiblesse (×1,5 sur le premier muscle) | le sujet qui le fâche |
+| Faiblesse (×1,5 si l'exercice touche ce muscle) | le sujet qui le fâche |
 | Résistance (×0,5) | le sujet qui l'ennuie |
 | Rage, sous 25 % des PV | il hausse le ton |
 | Chromatique (1 chance sur 20) | il s'est mis sur son trente-et-un, on ne sait pas pour qui |

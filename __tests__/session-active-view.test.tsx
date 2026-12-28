@@ -267,6 +267,25 @@ describe("a boss that is already down", () => {
   });
 });
 
+describe("the muscle a set is worth something for", () => {
+  test("is the one that decides the hit, not the movement's first", async () => {
+    const [first, ...rest] = quest.exercises;
+    assert(first);
+    await mount(
+      { ...fight(100), weaknessMuscle: "chest" },
+      {
+        ...quest,
+        exercises: [
+          { ...first, exercise: { ...first.exercise, muscles: ["arms", "chest", "shoulder"] } },
+          ...rest,
+        ],
+      },
+    );
+
+    expect(screen.getByText("Chest, weak point. 50% more damage.")).toBeTruthy();
+  });
+});
+
 describe("Done is a seal", () => {
   const edge = () =>
     StyleSheet.flatten(screen.getByTestId("session-complete-exercise").props.style);

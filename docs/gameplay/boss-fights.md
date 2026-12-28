@@ -35,15 +35,17 @@ Damage is the work you did. One completed set is one hit.
 ```text
 landing     = min(resultValue, prescribed + 2)           // reps; a hold stops at `prescribed`
 base        = toRepEquivalent(landing, targetType)        // seconds -> reps at 3s/rep
-× 1.5       if the exercise's first muscle is the boss's weakness
-× 0.5       if it is the boss's resistance
+× 1.5       if any of the exercise's muscles is the boss's weakness
+× 0.5       else, if any of them is its resistance
 × 2         on a critical hit
 floor of 1  a resisted chip still has to mean something
 ```
 
 `toRepEquivalent` ([`db/workUnits.ts`](../../db/workUnits.ts)) is why a 60 s plank does not hit
-five times harder than a 12-rep squat. Weakness and resistance read the exercise's **first** muscle
-only.
+five times harder than a 12-rep squat. Weakness and resistance read **every** muscle of the
+exercise; one touching both gets the bonus and no penalty. `decidingMuscle` is the one reading of
+that rule: the session screen names the muscle it returns, and the journal row records it (else the
+first one).
 
 `prescribed` is what the app asked for before the hero touched the stepper (`0070`,
 `prescribedValue()` in [`db/targets.ts`](../../db/targets.ts)). A target raised to 100 lands 14
@@ -147,7 +149,8 @@ the victory screen's retry button used to pay it twice.
 
 **This is a ratchet.** `__tests__/content-invariants.test.ts` re-derives every campaign's total from
 the seeded quests at all three difficulties and fails if any boss survives its campaign or dies
-before the last step. `0017` computed those numbers by hand in 2026 and nothing re-checked them;
+before the last step. A pool above the nominal total passes only if the hits as they land, weakness and
+resistance included, still empty it. `0017` computed those numbers by hand in 2026 and nothing re-checked them;
 by the time the invariant was written, all six were wrong. The test prints the window a failing
 adventure wants, so the fix is the number it hands you.
 

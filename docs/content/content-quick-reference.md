@@ -235,7 +235,7 @@ function MyComponent() {
 function calculateBossDamage(params: {
   result: number;          // Reps or seconds performed
   target: number;          // Expected target
-  muscle: MuscleCode;      // Exercise muscle group
+  muscles: MuscleCode[];   // Every muscle of the exercise
   weakness: MuscleCode | null;    // Boss weakness
   resistance: MuscleCode | null;  // Boss resistance
 }): number {
@@ -247,9 +247,9 @@ function calculateBossDamage(params: {
   }
 
   // Muscle modifier
-  if (params.muscle === params.weakness) {
+  if (params.weakness && params.muscles.includes(params.weakness)) {
     damage *= 1.5;  // Weakness bonus
-  } else if (params.muscle === params.resistance) {
+  } else if (params.resistance && params.muscles.includes(params.resistance)) {
     damage *= 0.5;  // Resistance penalty
   }
 

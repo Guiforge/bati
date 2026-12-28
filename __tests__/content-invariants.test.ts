@@ -551,19 +551,22 @@ describe("content invariants", () => {
    * the village banner never appeared. `getOrCreateBossFight` now scales the pool by the same
    * multiplier, which is what makes the three columns below agree.
    *
-   * Nominal damage only: crits, weakness and resistance are the headroom the seeded ~92 % left,
-   * not part of the guarantee. The rule is that the *floor* still kills.
+   * Nominal damage, crits left out: the rule is that the *floor* still kills. A pool above it passes
+   * only if the hits as the app lands them, weakness and resistance included, empty it all the same.
    */
   test("every boss falls on its campaign's last step, at every difficulty", async () => {
     const schema = require("../db/schema") as typeof import("../db/schema");
     const { generateTarget } = require("../db/targets") as typeof import("../db/targets");
-    const { scaleBossHp } = require("../db/bossFights") as typeof import("../db/bossFights");
+    const { computeDamage, scaleBossHp } =
+      require("../db/bossFights") as typeof import("../db/bossFights");
     const { toRepEquivalent } = require("../db/workUnits") as typeof import("../db/workUnits");
 
     const steps = await t.db
       .select({
         title: schema.adventures.enTitle,
         hp: schema.adventures.bossTotalHp,
+        weaknessMuscle: schema.adventures.bossWeaknessMuscle,
+        resistanceMuscle: schema.adventures.bossResistanceMuscle,
         stepIndex: schema.adventureSteps.stepIndex,
         questId: schema.adventureSteps.questId,
         rounds: schema.quests.rounds,
@@ -577,6 +580,7 @@ describe("content invariants", () => {
     const exercises = await t.db
       .select({
         questId: schema.questExercises.questId,
+        exerciseId: schema.questExercises.exerciseId,
         targetType: schema.questExercises.targetType,
         targetMin: schema.questExercises.targetMin,
         targetMax: schema.questExercises.targetMax,
@@ -593,6 +597,27 @@ describe("content invariants", () => {
     for (const ex of exercises) {
       byQuest.set(ex.questId, [...(byQuest.get(ex.questId) ?? []), ex]);
     }
+
+    const muscleRows = await t.db.select().from(schema.exerciseMuscles);
+    /** The same step as `computeDamage` prices it against this boss. */
+    const stepHits = (step: (typeof steps)[number], level: DifficultyCode) =>
+      step.rounds *
+      (byQuest.get(step.questId) ?? []).reduce((sum, ex) => {
+        const { value } = generateTarget(
+          { type: ex.targetType, min: ex.targetMin, max: ex.targetMax },
+          level as never,
+        );
+        const full = { ...step, currentHp: 1e6, defeatedAt: null };
+        const hit = computeDamage(full, {
+          resultValue: value,
+          targetValue: value,
+          targetType: ex.targetType,
+          muscles: muscleRows.filter((m) => m.exerciseId === ex.exerciseId).map((m) => m.muscle),
+          style: ex.style,
+          perSide: ex.perSide,
+        });
+        return sum + hit.damage;
+      }, 0);
 
     /** What one step of this quest takes off the boss, at the targets this level prescribes. */
     const stepDamage = (questId: number, rounds: number, level: DifficultyCode) =>
@@ -630,7 +655,9 @@ describe("content invariants", () => {
         // The window is printed either way: whoever lands here next needs the number to seed, not
         // just the news that the old one is wrong.
         const window = `wants ${beforeLast + 1}..${total}, has ${pool}`;
-        if (pool > total) return [`${title} @${level}: survives the campaign — ${window}`];
+        const landed = campaign.reduce((sum, s) => sum + stepHits(s, level), 0);
+        if (pool > Math.max(total, landed))
+          return [`${title} @${level}: survives the campaign — ${window}`];
         if (pool <= beforeLast)
           return [`${title} @${level}: dies before the last step — ${window}`];
         return [];

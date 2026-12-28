@@ -20,7 +20,7 @@ import { PainStopLink } from "@/components/session/PainStopLink";
 import { getExerciseAsset, getExerciseThumb } from "@/constants/assetMap";
 import { bossDisplayName } from "@/constants/bosses";
 import { fade, rawColors } from "@/constants/rawColors";
-import { CRIT_CHANCE_ONE_REP, DAMAGE_REPS_PAST_TARGET } from "@/db/bossFights";
+import { CRIT_CHANCE_ONE_REP, DAMAGE_REPS_PAST_TARGET, decidingMuscle } from "@/db/bossFights";
 import { isOutdoors, isOutingSession } from "@/db/expeditions";
 import { formatSlotTarget, prescribedValue, TARGET_RANGE } from "@/db/targets";
 import { useBossArt } from "@/hooks/useBossArt";
@@ -357,7 +357,10 @@ export function ActiveExerciseView() {
       mirrored={side !== null && side.phase !== "first"}
     />
   );
-  const targetMuscle = currentEx.exercise.muscles[0];
+  // Against a boss, the muscle that decides the hit; otherwise the first one.
+  const targetMuscle = bossFight
+    ? decidingMuscle(bossFight, currentEx.exercise.muscles)
+    : currentEx.exercise.muscles[0];
   // A boss at 0 HP takes no damage (computeDamage returns 0), so nothing about crits or armour
   // is true any more, though the fight stays in the store until the session saves.
   const fightLive = !!bossFight && bossFight.currentHp > 0 && !bossFight.defeatedAt;

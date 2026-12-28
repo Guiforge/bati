@@ -57,6 +57,7 @@ import { SessionSwapSheet } from "./SessionSwapSheet";
 import { SwitchGlow } from "./SwitchGlow";
 import { sessionArtHeight } from "./sessionArt";
 import { TimerBar } from "./TimerBar";
+import { UpsideDownNotice } from "./UpsideDownNotice";
 
 /** The floating HUD row's height under the status bar, kept clear when no map or picture is there. */
 const HUD_CLEARANCE = 56;
@@ -1146,6 +1147,8 @@ export function ActiveExerciseView() {
         language={language}
         onPick={swapCurrentExercise}
       />
+
+      <UpsideDownNotice exercise={currentEx.exercise} />
 
       {noGps && quest !== null && isTheWholeWalk(quest) ? (
         <OutingDurationSheet open={askingDuration} onClose={() => setAskingDuration(false)} />

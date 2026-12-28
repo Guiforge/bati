@@ -26,6 +26,7 @@ const ask = (over: Partial<Input> & Pick<Input, "recent">) =>
     band: 14,
     floor: 8,
     top: 20,
+    cap: over.type === "time" ? TARGET_CAP.time : TARGET_CAP.reps,
     lastAt: over.recent[0]?.at ?? null,
     start: "band",
     level: "medium",

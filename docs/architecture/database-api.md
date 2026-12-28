@@ -402,6 +402,7 @@ User settings persistence.
 | `customAvatarUri` | `string` | absent | Pre-`customAvatar` image picker cache path, device-local; converted at launch, then deleted |
 | `trainingLevel` | `TrainingLevel \| null` | `null` | Answer from onboarding, used to size quests |
 | `ownedEquipment` | JSON array \| `null` | `null` | `null` means never answered, which is not `[]` |
+| `goalStarts` | JSON map, theme to a count | `{}` | Milestones the hero said they can already do ([paths.md](../gameplay/paths.md#tap-what-you-can-already-do)) |
 | `hapticsEnabled` | `boolean` | `true` | Haptic feedback |
 | `soundEnabled` | `boolean` | `true` | The session sounds and the village's |
 | `soundPack` | `"wood" \| "soft" \| "beeps"` | `"wood"` | Which voice the session sounds have (`constants/soundPacks.ts`). Carried by the backup, never merged. Migration 0093 wrote `"beeps"` for every hero already onboarded |

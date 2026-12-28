@@ -617,6 +617,19 @@ chapitre 1 : l'arbre pour les tractions, le fer et les têtus pour les pompes. L
 - **Ce qu'il réclame :** la route, toute droite, sans faire le tour de rien.
 - **Comment il craque :** il pousse, tu pousses, il s'ennuie le premier. Il fait demi-tour, et il tient à la différence avec reculer.
 
+### Le visiteur de la série des ATR (Dans l'app, migration `0099`)
+
+Le chapitre 1, « Sur les mains », reprend le Spectre des Bourrasques : on y tient plus longtemps que son vent.
+Le chapitre 2, « La tête en bas », a un visiteur neuf, choisi sur images par Guillaume le 27/12/2026.
+
+#### Le Marquis à l'Envers
+
+`bosses.upside_marquis`, revanche « Le Grand Marquis à l'Envers ». The Upside-Down Marquis en anglais.
+
+- **Ce que c'est :** une chauve-souris géante en perruque et col de dentelle, pendue par les pattes. On dit « il ».
+- **Ce qu'il réclame :** ton porche, pour s'y pendre. À ses yeux, c'est tout le village qui est à l'envers.
+- **Comment il craque :** tu montes sur les mains, il te voit enfin à l'endroit, et ça lui donne le tournis. Il rentre chez lui sur ses deux pattes, très vexé.
+
 ### La revanche (Dans l'app (v3.0))
 
 Un visiteur reparti peut revenir, si tu le veux. Il a ruminé, il a répété devant une glace, il revient **plus pompeux** : c'est sa forme légendaire, avec un nom à la hauteur de son ego.

@@ -1,6 +1,7 @@
 import { and, eq, inArray, sql } from "drizzle-orm";
 import { SERIES } from "@/constants/adventureShelves";
 import { db, schema } from "./client";
+import { loadDeclared } from "./goalStart";
 import { setMetSql } from "./progress";
 import { ADMIN_CREATOR, type QuestTargetType } from "./schema";
 
@@ -24,7 +25,11 @@ export type Chapter = {
 };
 
 /** Three sets of `movement` at `value` in one session, or one clean session on a rung above it. */
-async function reached(movement: string, type: QuestTargetType, value: number): Promise<boolean> {
+export async function reached(
+  movement: string,
+  type: QuestTargetType,
+  value: number,
+): Promise<boolean> {
   const [row] = await db.all<{ ok: number }>(sql`
     WITH RECURSIVE
       base(id) AS (SELECT id FROM exercises WHERE enName = ${movement} AND creator = ${ADMIN_CREATOR}),
@@ -62,6 +67,7 @@ export async function listChapters(): Promise<Chapter[]> {
   const runs = await db
     .select({ adventureId: adventureRuns.adventureId, status: adventureRuns.status })
     .from(adventureRuns);
+  const { holds } = await loadDeclared();
   const has = (id: number, status?: "active" | "finished") =>
     runs.some((r) => r.adventureId === id && (status === undefined || r.status === status));
 
@@ -76,12 +82,14 @@ export async function listChapters(): Promise<Chapter[]> {
         !played &&
         !has(previous.id, "active") &&
         (await reached(opens.movement, opens.type, opens.value));
+      // They said they can already do what opens it, even in the middle of the chapter before.
+      const declared = opens.type === "time" && (holds.get(opens.movement) ?? 0) >= opens.value;
       return {
         adventure,
         number: chapter,
         after: previous,
         begun,
-        waiting: !played && !byJournal,
+        waiting: !played && !byJournal && !declared,
         byJournal,
       };
     }),

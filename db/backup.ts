@@ -369,6 +369,8 @@ export const MERGED_PREFERENCES = [
   "customAvatar",
   "trainingLevel",
   "ownedEquipment",
+  // What the hero said they can already do, per goal (db/goalStart.ts).
+  "goalStarts",
   "oath",
   // When the last oath bonus was paid: one a week (db/oaths.ts), on whichever device earned it.
   "oathBonusAt",

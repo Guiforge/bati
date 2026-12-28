@@ -198,3 +198,72 @@ test("a deleted hero quest's 50 is bounded by the band on a comeback", async () 
   play(null, CRUNCH, [50], 50, 15 * DAY);
   expect(await asked(small.questId)).toBeLessThanOrEqual(20);
 });
+
+/** Three clean sessions, newest a day ago: what the ladder calls an owned rung. */
+function own(exerciseId: number, value: number, type: "reps" | "time"): void {
+  for (const days of [3, 2, 1]) {
+    play(null, exerciseId, [value, value, value], value, days * DAY, type);
+  }
+}
+
+const slotOf = async (questId: number) => {
+  const loaded = await loadConfiguredQuest(questId, "medium");
+  const slot = loaded?.quest.exercises[0];
+  assert(slot);
+  return slot;
+};
+
+test("one handstand push-up does not ask for one pike push-up", async () => {
+  own(idOf("Push-ups"), 20, "reps");
+  const { questId } = quest("One HSPU", idOf("Handstand Push-Up"), "reps", 1, 1);
+  const slot = await slotOf(questId);
+
+  expect(slot.exercise.enName).toBe("Pike Push-Up");
+  expect(slot.target).toEqual({ type: "reps", value: 8 });
+  // The written movement keeps the one the quest asks for.
+  expect(slot.substitutedFor?.target).toEqual({ type: "reps", value: 1 });
+});
+
+test("a rung reached under a hard movement climbs from its own number, not the quest's", async () => {
+  own(idOf("Push-ups"), 20, "reps");
+  play(null, idOf("Pike Push-Up"), [8, 8, 8], 8, DAY / 2);
+  const { questId } = quest("One more pike", idOf("Handstand Push-Up"), "reps", 1, 1);
+  expect((await slotOf(questId)).target.value).toBe(9);
+});
+
+test("a rung with no journal starts at the bottom of the easier band, a swap too", async () => {
+  own(idOf("Curtsy Squat"), 12, "reps");
+  const { questId, slot } = quest("Pistol", idOf("Pistol Squat"), "reps", 3, 6);
+  expect((await slotOf(questId)).exercise.enName).toBe("Pistol Squat");
+
+  await saveQuestConfig(questId, { level: "medium", swaps: { [slot]: idOf("Squat") } });
+  expect((await slotOf(questId)).target).toEqual({ type: "reps", value: 8 });
+});
+
+test("a pull-up slot still asks its easier rungs for the pull-up's own few reps", async () => {
+  own(idOf("Negative Pull-Up"), 6, "reps");
+  const { questId } = quest("Pull", idOf("Pull-ups"), "reps", 4, 6);
+  expect((await slotOf(questId)).target.value).toBeLessThanOrEqual(6);
+});
+
+test("a straight-arm hold stops climbing at 20 s, and a hero past it is not lowered", async () => {
+  const planche = idOf("Tuck Planche");
+  const { questId } = quest("Planche", planche, "time", 5, 10);
+  own(planche, 20, "time");
+  expect((await slotOf(questId)).target.value).toBe(20);
+
+  t.sqlite.exec("DELETE FROM completed_exercises; DELETE FROM completed_sessions");
+  own(planche, 35, "time");
+  expect((await slotOf(questId)).target.value).toBe(35);
+});
+
+test("every written movement with an easier band is hard, or the band would reach it too", () => {
+  const { EASIER_RUNG_BAND } = require("../db/targets") as typeof import("../db/targets");
+  for (const [enName, band] of Object.entries(EASIER_RUNG_BAND)) {
+    expect(
+      t.sqlite
+        .prepare("SELECT difficulty, measure FROM exercises WHERE enName = ? AND creator = 'Admin'")
+        .get(enName),
+    ).toEqual({ difficulty: "hard", measure: band.type });
+  }
+});

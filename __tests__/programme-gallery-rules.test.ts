@@ -1,5 +1,10 @@
 import type { TFunction } from "i18next";
-import { gallerySections, newHeadline, posterWords } from "@/components/adventures/galleryRules";
+import {
+  gallerySections,
+  newHeadline,
+  posterWords,
+  seriesOf,
+} from "@/components/adventures/galleryRules";
 import { compactCreate, posterTextOnArt, stacksRow } from "@/constants/adventureShelves";
 import { galleryColumns } from "@/constants/questFilters";
 import type { Adventure } from "@/db";
@@ -27,6 +32,7 @@ const sections = (over: Partial<Parameters<typeof gallerySections>[0]> = {}) =>
     newestRun: null,
     finishedCounts: new Map(),
     chapters,
+    sessions: 0,
     picked: null,
     ...over,
   });
@@ -34,16 +40,12 @@ const ids = (s: ReturnType<typeof sections>) =>
   s.sections.map((part) => [part.id, part.list.map((a) => a.id)]);
 
 describe("the big card", () => {
-  test("a new hero is offered the programme that needs nothing, its second chapter next", () => {
+  test("a new hero is offered the programme that needs nothing", () => {
     const s = sections();
     expect(s.featured).toBe(nail);
     expect(s.newcomer).toBe(true);
-    expect(s.following).toBe(stubborn);
-    // Short ones first for a new hero, and nothing is listed twice.
-    expect(ids(s)).toEqual([
-      ["short", [4]],
-      ["programmes", [2]],
-    ]);
+    // The programmes are posters, not rows.
+    expect(ids(s)).toEqual([["short", [4]]]);
   });
 
   test("the run under way takes it, the newest of two, and the other becomes a row", () => {
@@ -52,7 +54,6 @@ describe("the big card", () => {
     expect(s.newcomer).toBe(false);
     expect(ids(s)).toEqual([
       ["active", [1]],
-      ["programmes", [3]],
       ["short", [4]],
     ]);
   });
@@ -60,6 +61,13 @@ describe("the big card", () => {
   test("a goal never hides what is under way", () => {
     const s = sections({ runningIds: new Set([4]), newestRun: 4, picked: "strength" });
     expect(s.featured).toBe(golem);
+  });
+
+  test("a hero who already trains is offered nothing: the goals come first", () => {
+    expect(sections({ sessions: 2 }).featured).toBe(nail);
+    const s = sections({ sessions: 3 });
+    expect(s.featured).toBeUndefined();
+    expect(s.newcomer).toBe(false);
   });
 
   test("a hero with a finished one and no run is offered nothing", () => {
@@ -95,11 +103,6 @@ describe("Finished", () => {
       false,
     );
   });
-
-  test("a finished next chapter is not announced again", () => {
-    const s = sections({ finishedCounts: new Map([[3, 1]]), runningIds: new Set([1]) });
-    expect(s.following).toBeUndefined();
-  });
 });
 
 test("Finished picked, then the only finished one replayed: back to All, not an empty screen", () => {
@@ -110,6 +113,13 @@ test("Finished picked, then the only finished one replayed: back to All, not an 
   });
   expect(s.picked).toBeNull();
   expect(s.featured).toBe(nail);
+});
+
+test("one poster per goal, chapters in order, nothing to buy first", () => {
+  expect(seriesOf(all, chapters).map((g) => [g.theme, g.steps.map((a) => a.id)])).toEqual([
+    ["upper_body", [1, 3]],
+    ["pull_up", [2]],
+  ]);
 });
 
 test("a road not begun: the figure, its unit beside it, the sessions under", () => {

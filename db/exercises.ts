@@ -3,6 +3,7 @@ import { db, schema, type TransactionTx, transactionOrFallback } from "./client"
 import { workoutsBeforeToday } from "./completed";
 import { writeContentTombstone } from "./contentTombstone";
 import { canDo, isEquipmentCode } from "./equipment";
+import { declaredBehind, loadDeclared } from "./goalStart";
 import { isMuscleCode } from "./muscles";
 import { getAllPreferences, preferences, startsGently } from "./preferences";
 import {
@@ -573,6 +574,19 @@ export async function getNextProgression(exerciseId: number): Promise<NextProgre
   return standsAbove ? { ...step, metTarget: PROGRESSION_SESSIONS_REQUIRED, isEarned: true } : step;
 }
 
+/**
+ * Every movement behind the hero: owned or under an owned one on some branch, or under the one they
+ * said they work (`goalStart.ts`). The three readers of a standing share it, so they never disagree.
+ */
+async function behindHero(
+  rows: readonly LadderRow[],
+  everEarned: ReadonlySet<number>,
+  flags: ReadonlyMap<number, boolean[]>,
+): Promise<Set<number>> {
+  const { working } = await loadDeclared();
+  return new Set([...behindOnAnyBranch(rows, everEarned, flags), ...declaredBehind(rows, working)]);
+}
+
 /** A rung on the chain leading to a movement, and whether the hero has mastered it *lately*. */
 export type ChainRung = {
   exercise: MovementRef;
@@ -641,7 +655,7 @@ export async function getChainTo(exerciseId: number): Promise<Chain | null> {
     };
   });
 
-  const behind = ladderPosition(ids, everEarned, flags, behindOnAnyBranch(rows, everEarned, flags));
+  const behind = ladderPosition(ids, everEarned, flags, await behindHero(rows, everEarned, flags));
   const served = servedIndex(ids, behind, hasKit);
   return { rungs, position: Math.min(served + 1, rungs.length), climbed: behind === rungs.length };
 }
@@ -819,7 +833,7 @@ export async function getPathTrees(): Promise<PathTrees> {
     kids,
     everEarned,
     flags,
-    behindAnywhere: behindOnAnyBranch(rows, everEarned, flags),
+    behindAnywhere: await behindHero(rows, everEarned, flags),
     asideIds: new Set(aside.map((e) => e.id)),
     workedAt: new Map(worked.map((w) => [w.exerciseId, w.at])),
     hasKit,
@@ -1013,7 +1027,7 @@ export async function currentRungFor(
     ),
     everEarnedMovements(before),
   ]);
-  const elsewhere = behindOnAnyBranch(rows, everEarned, flags);
+  const elsewhere = await behindHero(rows, everEarned, flags);
 
   const result = new Map<number, number>();
   for (const id of wanted) {

@@ -457,7 +457,6 @@
     "short_section": "Kurze Programme",
     "soon": "Demnächst: {{goals}}",
     "soon_cardio": "Cardio",
-    "soon_calisthenics": "Calisthenics",
     "past_section": "Vergangene Programme",
     "gains_title_one": "{{count}} Einheit geschafft",
     "gains_title_other": "{{count}} Einheiten geschafft",
@@ -582,7 +581,6 @@
     "choose_next": "Mein nächstes Ziel wählen",
     "chapter_of": "Kapitel {{number}} von {{total}}",
     "boss_at_end": "Ein Boss am Ende",
-    "chapter_after_number": "Nach Kapitel {{number}}",
     "chapter_then": "Danach Kapitel {{number}}: {{goal}}",
     "chapter_strong": "Schon sicher dabei? Fang trotzdem an: Ist ein Satz zu leicht, bietet dir die Einheit eine Stufe höher an.",
     "chapter_kit": "Du brauchst außerdem: {{kit}}. Ohne kannst du in jeder Quest die Übung wechseln.",
@@ -595,9 +593,7 @@
     "count_of": "{{done}} von {{total}}",
     "sessions_done": "Einheiten geschafft",
     "start_short": "Starten",
-    "next_up": "Danach: {{goal}}",
     "filter_done": "Fertig",
-    "weeks_section": "Über Wochen",
     "newcomer_section": "Für den Anfang",
     "newcomer_short_section": "Kurz, zum Ausprobieren",
     "unit_sessions_one": "Einheit",
@@ -605,7 +601,25 @@
     "steps_done_one": "Einheit {{count}} geschafft",
     "steps_done_other": "Einheiten 1 bis {{count}} geschafft",
     "unit_weeks_one": "Woche",
-    "unit_weeks_other": "Wochen"
+    "unit_weeks_other": "Wochen",
+    "goal_handstand": "Lerne, auf den Händen zu stehen",
+    "goal_free_handstand": "Arbeite am Handstand ohne Wand",
+    "series_pull_up": "Klimmzüge",
+    "series_upper_body": "Liegestütze",
+    "series_calisthenics": "Handstand",
+    "series_yoga": "Yoga",
+    "choose_goal": "Wähle dein Ziel",
+    "chapter_number": "Kapitel {{number}}",
+    "chapters_count_one": "{{count}} Kapitel",
+    "chapters_count_other": "{{count}} Kapitel",
+    "goal_ask": "Tippe an, was du schon kannst",
+    "goal_beginner": "Ich fange gerade an",
+    "goal_change": "Startpunkt ändern",
+    "goal_record": "Dein Rekord: {{value}}",
+    "goal_step_wall": "An der Wand",
+    "goal_step_free": "Ohne Wand",
+    "goal_steps_one": "{{count}} Etappe",
+    "goal_steps_other": "{{count}} Etappen"
   },
   "boss": {
     "hp": "LP",
@@ -836,6 +850,11 @@
     "xp_outing_rate_timed": "{{time}} auf der Uhr · gewertet als {{effort}} Anstrengung (draußen zählt eine Minute {{rate}})",
     "xp_outing_capped": "Deine {{hours}} Std. ungemessene Zeit für heute sind schon gezählt.",
     "swap_short": "Ersetzen",
+    "upside_down_title": "Gleich geht es kopfüber",
+    "upside_down_body": "Bluthochdruck, Herzprobleme, Glaukom oder empfindliche Netzhaut, Schwangerschaft, verletzter Nacken: Frag zuerst einen Arzt.",
+    "upside_down_later": "Um diese Übung nicht mehr zu sehen, tippe auf „{{swap}}“, dann auf „{{setAside}}“.",
+    "upside_down_continue": "Weiter",
+    "upside_down_instead": "Lieber: {{name}}",
     "skip_exercise": "Das ging nicht",
     "xp_earned": "Verdiente XP",
     "warmup_title": "AUFWÄRMEN",
@@ -3252,9 +3271,11 @@
     "Muscle-Up": "Pfad des Ziehens",
     "Toes to Bar": "Pfad des Hängens",
     "Handstand Push-Up": "Pfad des Gleichgewichts",
+    "Free Handstand": "Pfad des Handstands",
     "Dip": "Pfad der Stütze",
     "Archer Push-Up": "Pfad des Bogenschützen",
     "Tuck Planche": "Pfad der Planche",
+    "L-Sit": "Pfad des L-Sitzes",
     "Jump Squat": "Pfad des Sprungs",
     "Pistol Squat": "Pfad der Pistole",
     "Single-Leg Deadlift": "Pfad der Hüftbeuge",
@@ -3477,6 +3498,31 @@
         "Ich weiche nicht zurück! Ich nehme Anlauf!",
         "Diese Straße gehört mir, von vorn bis hinten!",
         "Hier drücke ich!"
+      ]
+    },
+    "upside_marquis": {
+      "name": "Der Verkehrte Marquis",
+      "legendaryName": "Der Große Verkehrte Marquis",
+      "victory_line": "Nach deiner Einheit wurde dem Marquis schwindlig. Er ging auf eigenen Füßen heim, tief beleidigt.",
+      "arrival": "Dein Dorf steht auf dem Kopf. Zum Glück ist deine Veranda perfekt zum Abhängen.",
+      "departure": "Behalt deine Veranda. Richtig herum ist sie ganz gewöhnlich.",
+      "idle": [
+        "Von mir aus gesehen bist du an der Decke.",
+        "Meine Perücke hält von allein. Das macht der Adel.",
+        "Ich habe die Bilder in der Taverne umdrehen lassen. Gern geschehen.",
+        "Ihr schlaft alle im Liegen. Wie seltsam.",
+        "Ich serviere Tee an der Decke. Nur die Tassen machen noch Ärger."
+      ],
+      "crit": [
+        "Wenn ich einen Fuß gelöst habe, dann nur zum Gruß.",
+        "Nanu. Das Dorf hat sich gerade gedreht.",
+        "Meine Perücke ist verrutscht. Schau weg."
+      ],
+      "resist": ["Ich habe nicht einmal geschaukelt.", "Die Laterne hat mehr gewackelt als ich."],
+      "enrage": [
+        "Kopfüber war meine Idee!",
+        "Diese Veranda gehört mir! Ich habe sie zuerst verkehrt herum gesehen!",
+        "Ich komme nicht runter! Runter ist oben!"
       ]
     }
   },

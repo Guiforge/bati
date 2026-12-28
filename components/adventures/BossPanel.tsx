@@ -36,6 +36,7 @@ const FALLEN_FOCUS: Partial<Record<BossAssetKey, ImageContentPosition>> = {
   wind_wraith: { top: "40%" },
   high_duchess: "top",
   steel_ram: { top: "25%" },
+  upside_marquis: { top: "38%" },
 };
 
 function focusOf(fight: BossFight, isDefeated: boolean, art: BossArt): ImageContentPosition {

@@ -64,6 +64,7 @@ jest.mock("@/db/questConfig", () => ({
   startingDifficulty: () => "medium",
 }));
 jest.mock("@/db/preferences", () => ({
+  SETTLED_AFTER_SESSIONS: 3,
   preferences: { getTrainingLevel: async () => "regular", getOwnedEquipment: async () => null },
 }));
 jest.mock("@/components/adventures/nextSession", () => ({ loadNextSession: async () => null }));

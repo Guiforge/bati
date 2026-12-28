@@ -149,6 +149,22 @@ export const PATH_PICTURES: Record<string, { color: number; sketch: number }> = 
     color: require("@/assets/images/paths/nodes/l_sit.webp"),
     sketch: require("@/assets/images/paths/sketches/l_sit.webp"),
   },
+  "Frog Stand": {
+    color: require("@/assets/images/paths/nodes/frog_stand.webp"),
+    sketch: require("@/assets/images/paths/sketches/frog_stand.webp"),
+  },
+  "Planche Lean": {
+    color: require("@/assets/images/paths/nodes/planche_lean.webp"),
+    sketch: require("@/assets/images/paths/sketches/planche_lean.webp"),
+  },
+  "Free Handstand": {
+    color: require("@/assets/images/paths/nodes/free_handstand.webp"),
+    sketch: require("@/assets/images/paths/sketches/free_handstand.webp"),
+  },
+  "Heels-Down L-Sit": {
+    color: require("@/assets/images/paths/nodes/heels_l_sit.webp"),
+    sketch: require("@/assets/images/paths/sketches/heels_l_sit.webp"),
+  },
   "Tuck Planche": {
     color: require("@/assets/images/paths/nodes/tuck_planche.webp"),
     sketch: require("@/assets/images/paths/sketches/tuck_planche.webp"),

@@ -10,6 +10,7 @@ import type { CrestCoat } from "./crestCoat";
 import { type CrestMotto, isCrestMotto } from "./crestMotto";
 import { ANIMALS, type Animal } from "./crestRules";
 import { isEquipmentCode } from "./equipment";
+import { clearCached } from "./queryCache";
 import type { EquipmentCode } from "./schema";
 import { uuidv7 } from "./uuid";
 
@@ -26,7 +27,7 @@ function isTrainingLevel(value: string | null): value is TrainingLevel {
  * (`startsGently`), and a hero who never answered is read as starting that long
  * (`isStartingOut`). One number, so the warm-up and the dose let go together.
  */
-const SETTLED_AFTER_SESSIONS = 3;
+export const SETTLED_AFTER_SESSIONS = 3;
 
 /**
  * Whether this hero is kept off impact movements (`exercises.impact`, `0070`) in what the app
@@ -237,6 +238,15 @@ export const preferences = {
     await setPreference("villageTour", String(on));
   },
 
+  /** The one-time word before the first upside-down movement (`UpsideDownNotice`). */
+  async getUpsideDownNoticeSeen(): Promise<boolean> {
+    return (await getPreference("upsideDownNoticeSeen")) === "true";
+  },
+
+  async setUpsideDownNoticeSeen(): Promise<void> {
+    await setPreference("upsideDownNoticeSeen", "true");
+  },
+
   async getLanguage(): Promise<string | null> {
     return await getPreference("language");
   },
@@ -360,6 +370,29 @@ export const preferences = {
 
   async setTrainingLevel(level: TrainingLevel): Promise<void> {
     await setPreference("trainingLevel", level);
+  },
+
+  // How many milestones of each goal the hero said they can already do, by theme
+  // (`constants/goals.ts`). A theme that is not there was never answered; 0 is "starting out".
+  async getGoalStarts(): Promise<Record<string, number>> {
+    const raw = await getPreference("goalStarts");
+    if (!raw) return {};
+    try {
+      const parsed: unknown = JSON.parse(raw);
+      if (typeof parsed !== "object" || parsed === null) return {};
+      return Object.fromEntries(
+        Object.entries(parsed).filter(([, n]) => Number.isInteger(n) && n >= 0),
+      );
+    } catch {
+      return {};
+    }
+  },
+
+  async setGoalStart(theme: string, known: number): Promise<void> {
+    const starts = await preferences.getGoalStarts();
+    await setPreference("goalStarts", JSON.stringify({ ...starts, [theme]: known }));
+    // Quests are cached with the rungs and doses they serve.
+    clearCached("quest:");
   },
 
   // Equipment the hero actually owns. `null` means "never answered" and is treated as

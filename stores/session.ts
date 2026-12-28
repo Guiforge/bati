@@ -102,6 +102,8 @@ import {
 } from "@/db/streaks";
 import type { Target } from "@/db/targets";
 import {
+  bandFor,
+  generateTarget,
   isSuspiciousHold,
   prescribedValue,
   REST_RANGE,
@@ -1648,6 +1650,19 @@ function easyEnough(
   return done >= asked + CLIMB_SPARE[type] || (top !== undefined && asked >= top);
 }
 
+/** The easier rung's own band, when the slot stood on the hard movement it is written under. */
+function easedTarget(
+  slot: QuestExercise,
+  exercise: Exercise,
+  userLevel: SessionState["userLevel"],
+): Target | undefined {
+  const { band } = slot;
+  if (!band?.easier || band.type !== slot.target.type) return undefined;
+  if (exercise.measure !== null && exercise.measure !== band.type) return undefined;
+  if (slot.exercise.difficulty !== "hard" || exercise.difficulty === "hard") return undefined;
+  return generateTarget(bandFor(band, exercise), userLevel);
+}
+
 /**
  * The quest's slots with the one at `index` running `exercise` from round `round` on: the swap
  * sheet on the current slot, or "Too easy?" on the slot just done. `preset` is the app's own
@@ -1689,8 +1704,10 @@ function swappedSlots(
   // mid-session, by design. Ceiling: a hero who swaps mid-session every time gets the
   // slot's number and no "last time" on the new movement. Fix: load the catalogue's ghosts
   // with the quest.
+  // Leaving a hard movement for an easier one: its handful of reps is no target for the new one.
+  const eased = easedTarget(slot, exercise, userLevel);
   const target =
-    known?.target ?? retargetForMovement(slot.target, slot.exercise, exercise, userLevel);
+    known?.target ?? eased ?? retargetForMovement(slot.target, slot.exercise, exercise, userLevel);
   const exercises = quest.exercises.map((qex, i) =>
     i === index
       ? {
@@ -1715,7 +1732,7 @@ function swappedSlots(
           // prescription, which is the cautious side of the two this could err on.
           prescribed: known
             ? known.prescribed
-            : target.type === slot.target.type
+            : !eased && target.type === slot.target.type
               ? slot.prescribed
               : undefined,
           // The pin was on the old movement.

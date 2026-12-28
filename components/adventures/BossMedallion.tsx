@@ -6,13 +6,13 @@ import type { ArtSource } from "@/constants/assetMap";
 const FILL = { width: "100%", height: "100%" } as const;
 
 /** The boss's face, at the end of a programme's progress bar: who waits there, unnamed. */
-export function BossMedallion({ art }: { art: ArtSource }) {
+export function BossMedallion({ art, size = 48 }: { art: ArtSource; size?: number }) {
   const { t } = useTranslation();
   return (
     <YStack
       testID="adventure-boss-medallion"
-      width={48}
-      height={48}
+      width={size}
+      height={size}
       rounded="3"
       overflow="hidden"
       bg="background"

@@ -2,14 +2,16 @@ import { useFocusEffect, useRouter } from "expo-router";
 import type { TFunction } from "i18next";
 import { useCallback, useState } from "react";
 import { useTranslation } from "react-i18next";
+import type { NextSession } from "@/components/adventures/nextSession";
 import { useToast } from "@/components/common/Toast";
 import type { useConfirmDialog } from "@/components/common/useConfirmDialog";
-import { type ActiveAdventureRun, startAdventureRun } from "@/db";
+import { type ActiveAdventureRun, type Adventure, startAdventureRun } from "@/db";
+import { formatDurationEstimate } from "@/db/estimate";
 import type { EquipmentCode } from "@/db/schema";
 import { type AdventureOrigin, questOriginQuery } from "@/src/adventureOrigin";
 import { formatList } from "@/src/i18n/list";
 import { reportError } from "@/src/reportError";
-import { useSettingsStore } from "@/stores/settings";
+import { type AppLanguage, useSettingsStore } from "@/stores/settings";
 
 type StartRequest = {
   adventureId: number;
@@ -42,6 +44,27 @@ export function startLabel(
     return s.waiting ? t("adventures.kit_confirm") : s.start;
   };
   return [verb(), s.length].filter(Boolean).join(" · ");
+}
+
+/** "Continue · ≈ 16 min": the words on the button that opens a programme's next session. */
+export function sessionLabel(
+  t: TFunction,
+  a: Adventure,
+  next: NextSession,
+  language: AppLanguage,
+): string {
+  const length = next.seconds > 0 ? `≈ ${formatDurationEstimate(next.seconds, language)}` : "";
+  // Today's is done: the button names the one after, and stays quiet about starting.
+  return next.doneToday
+    ? [t("adventures.step_label", { count: next.index + 1 }), length].filter(Boolean).join(" · ")
+    : startLabel(t, {
+        bossNext: a.kind === "boss" && next.index === next.total - 1,
+        running: next.run !== null,
+        finished: false,
+        waiting: false,
+        start: t("adventures.start_short"),
+        length,
+      });
 }
 
 /**

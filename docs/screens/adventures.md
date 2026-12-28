@@ -19,14 +19,24 @@ The Adventures gallery is where you browse and choose a campaign to follow over 
 ## Main features on this page
 
 - **One big card**: the run under way (the newest), else, for a new hero (nothing under way, nothing
-  finished), a programme to begin with, one that needs no kit. It says "Session 5" "of 12", a
+  finished, fewer than 3 sessions in the journal), a programme to begin with, one that needs no kit. It says "Session 5" "of 12", a
   continuous bar with the boss's face at its end, and one button, "Continue · ≈ 16 min", which opens
   the session itself (the same door as the page's button, `useStartAdventure`). Today's session done:
   "5 of 12 sessions done", the same line as the page, and an outline button naming the next one.
-- **The next chapter** of the card's programme is one line under it ("Next: …").
-- **Every other adventure is a row**, once: painting, goal, weeks, chapter, kit, the number of sessions.
-  Other runs first, then the programmes, the short ones, the hero's own, the finished ones. A new hero
-  meets the short ones before the programmes. The rules are pure, in `components/adventures/galleryRules.ts`.
+- **For a new hero that card is small** (painting, goal, weeks, button), so the goals show on the first
+  screen.
+- **"Pick your goal"** (decided 2026-12-28): one poster per theme (push-ups, yoga, handstand, pull-ups), two
+  to a row, with the painting of its last chapter, the number of chapters and the weeks added up. What
+  needs a bar comes last. A poster opens `/adventures/series`, which shows the chapters in order, each
+  with its goal and its boss; none is locked or greyed. A theme with one chapter opens its page directly.
+  A goal with milestones ([`constants/goals.ts`](../../constants/goals.ts), the handstand today) shows its
+  road instead (`GoalView`): the goal, one button for the session of the day, the milestones with the
+  one to work lit, and the boss after the last milestone of each programme, dark until beaten. The
+  first time, the road asks "tap what you can already do"; its poster counts steps, not chapters.
+  Two rows, then numbered steps in the list, were tried first: heroes did not see how chapters worked.
+- **Every other adventure is a row**, once: painting, goal, kit, the number of sessions. Other runs come before
+  the posters; the short ones, the hero's own and the finished ones after. The rules are pure,
+  in `components/adventures/galleryRules.ts`.
 - **The goal leads**: every adventure of the game names what it is for ("Vise ta première traction"),
   from `ADVENTURE_GOALS`; its story's name is on its page. A line says what the hero works towards,
   never a result.

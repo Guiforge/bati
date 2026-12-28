@@ -1,0 +1,60 @@
+import { and, eq, inArray } from "drizzle-orm";
+import { GOAL_STEPS, type GoalMilestone } from "@/constants/goals";
+import { reached } from "./chapters";
+import { db, schema } from "./client";
+import { getExerciseHistory, ghostKey } from "./personalRecords";
+import { preferences } from "./preferences";
+import { ADMIN_CREATOR } from "./schema";
+
+export type GoalStep = GoalMilestone & { reached: boolean; best: number | null };
+
+export type Goal = {
+  steps: GoalStep[];
+  /** How many milestones the hero said they can do. Null: never asked, or never answered. */
+  declared: number | null;
+  /** The milestone to work, 0-based; `steps.length` once all are behind. */
+  current: number;
+};
+
+/** A goal's milestones and where the hero stands, read from the journal. Null: it has none. */
+export async function loadGoal(theme: string): Promise<Goal | null> {
+  const milestones = GOAL_STEPS[theme];
+  if (!milestones) return null;
+  const names = [...new Set(milestones.map((m) => m.movement))];
+  const [starts, rows, done] = await Promise.all([
+    preferences.getGoalStarts(),
+    db
+      .select({ id: schema.exercises.id, enName: schema.exercises.enName })
+      .from(schema.exercises)
+      .where(
+        and(eq(schema.exercises.creator, ADMIN_CREATOR), inArray(schema.exercises.enName, names)),
+      ),
+    Promise.all(milestones.map((m) => reached(m.movement, m.type, m.value))),
+  ]);
+  const idOf = new Map(rows.map((r) => [r.enName, r.id]));
+  const history = await getExerciseHistory([...idOf.values()]);
+  const steps = milestones.map((m, i) => ({
+    ...m,
+    // A milestone above it, reached, says this one too.
+    reached: done.slice(i).some(Boolean),
+    best: history.get(ghostKey(idOf.get(m.movement) ?? -1, m.type))?.best ?? null,
+  }));
+  const declared = starts[theme] ?? null;
+  return {
+    steps,
+    declared,
+    current: Math.max(declared ?? 0, steps.filter((s) => s.reached).length),
+  };
+}
+
+/**
+ * The programme the goal's one button opens: the one under way, so a hero never drops a story half
+ * told, unless they said they are already past it. Else the one that leads to the next milestone.
+ */
+export function goalProgramme(
+  { steps, declared, current }: Goal,
+  running: ReadonlySet<string>,
+): string | undefined {
+  const underWay = steps.filter((s, i) => i >= (declared ?? 0) && running.has(s.programme)).at(-1);
+  return (underWay ?? steps[Math.min(current, steps.length - 1)])?.programme;
+}

@@ -102,6 +102,11 @@ Gesture.Tap().enabled(!overlayUp)
 // splash before the root layout redirects a new hero, so a one-time line is spent unread there.
 // GOOD: app/(tabs)/index.tsx renders nothing until `hasFinishedOnboarding` is read true.
 
+// BAD: in Tamagui 3 a bare number is a multiple of the font size: 384 dp a line, the buttons off screen.
+<Text fontSize={16} lineHeight={24} />
+// GOOD:
+<Text fontSize={16} lineHeight="24px" />
+
 // BAD: judging the village on a dev or `.perf` build only. Metro gives them index.dev, which draws
 // every painting; a published build reads index.app, which drops `production: false` art (3.0.0
 // shipped empty plots in place of 20 buildings).

@@ -45,13 +45,13 @@ describe("db/exercises — getPathTrees", () => {
   const stateOf = (trees: import("../db/exercises").PathTrees, enName: string) =>
     trees.trees.flatMap((tr) => tr.nodes).find((n) => n.exercise.enName === enName)?.state;
 
-  test("a new hero: six trees, thirteen summits, each root in progress", async () => {
+  test("a new hero: six trees, fifteen summits, each root in progress", async () => {
     const { trees } = await api().getPathTrees();
     expect(trees).toHaveLength(6);
     const summits = new Set(
       trees.flatMap((tr) => tr.nodes.flatMap((n) => n.summits.map((s) => s.enName))),
     );
-    expect(summits.size).toBe(13);
+    expect(summits.size).toBe(15);
     for (const tr of trees) expect(tr.nodes[0]?.state).toBe("current");
   });
 
@@ -84,7 +84,7 @@ describe("db/exercises — getPathTrees", () => {
   test("every movement of the ladder has a point and its two pictures", async () => {
     const { trees } = await api().getPathTrees();
     const names = trees.flatMap((tr) => tr.nodes.map((n) => n.exercise.enName));
-    expect(names).toHaveLength(42);
+    expect(names).toHaveLength(46);
     expect(names.filter((n) => !(n in PATH_POINTS))).toEqual([]);
     expect(names.filter((n) => !(n in PATH_PICTURES))).toEqual([]);
     expect(trees.filter((tr) => !(tr.root.enName in PATH_PLACES))).toEqual([]);

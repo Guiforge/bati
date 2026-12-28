@@ -45,13 +45,18 @@ Names live in [`db/paths.ts`](../../db/paths.ts), keyed by the summit's `enName`
 convention `OATH_PRESETS` uses: ids are seeding order, names are content). **A path is identified
 by its summit** because walking a chain *down* is unambiguous — one prerequisite per movement — and
 branching only ever happens going up. A summit with no name falls back to the movement's own, so
-content never blocks code; a content invariant keeps the thirteen honest.
+content never blocks code; a content invariant keeps the fifteen honest.
 
 That key is where the cost of new content lands. `0033` added six summits, and five paths moved
 key in the same commit: two kept their name (the pull route still ends in a pull, it just ends
 higher), three retired theirs for the movement that replaced them — *of the Diamond* → *of the
 Archer*, *of the Curtsy* → *of the Pistol*, *of the L-Sit* → *of the Planche*. Adding a movement
 above a summit is therefore never only a content change: it renames the route underneath it.
+
+`0099` made two summits by moving one movement. *Tuck Planche* left the L-Sit, which is an abs hold and
+teaches no lean, for *Reverse Crunch > Frog Stand > Planche Lean*. The L-Sit became a summit again
+(*Path of the L-Sit*), and *Free Handstand* is one beside the Handstand Push-Up (*Path of the
+Handstand*). New rungs never start a tree: a movement with nothing under it needs a seventh painting.
 
 ## Owning a rung
 
@@ -178,6 +183,22 @@ button says **"Back to Dead Bug"**. And a pin does not outlive a bad evening. Sk
 movement or swapping away from it mid-session drops the pin (`dropSlotSwap`), and tonight's rows
 for it are neutral (above), so the quest serves the hero's own rung again next time.
 
+### "Tap what you can already do"
+
+The one place a hero declares a level (2026-12-28), and it reverses "nothing is declared" above for
+the goals that have milestones ([`constants/goals.ts`](../../constants/goals.ts)), the handstand
+today. A pin settles one quest; a hero who holds a handstand for thirty seconds had to pin every
+slot of a programme, and was then asked for five seconds, the quest's band.
+
+- **What it moves**: the rung served everywhere (what is under the movement being worked is behind,
+  `declaredBehind`), the chapter that opens, and the first dose, two thirds of the hold declared.
+- **What it never does**: tick a milestone, write a session, a record or XP, or climb a path. A
+  milestone is ticked by three sets at its value in one session (`reached`), the rule that opens
+  a chapter.
+- **A hero who overstates it** misses the first session, and the target comes down to what they held.
+
+It is one preference, `goalStarts`, a map from theme to the number of milestones known.
+
 ### "Too easy?"
 
 A pin asks the hero to know they are strong before the session starts, and it jumps to the
@@ -256,7 +277,7 @@ retroactively after their next session.
 
 ## The trees ("Tes voies")
 
-The thirteen paths share their lower rungs, so they form **six trees**, one per starting movement
+The fifteen paths share their lower rungs, so they form **six trees**, one per starting movement
 (Wall Push-Up, Table Row, Wall Sit, Glute Bridge, Dead Bug, Crunch). The screen `app/paths.tsx`
 paints one tree at a time on its own place (mountain, tower, ruined hill, bridge, tree, cave), the
 start at the foot and the summit at the top. Journal > Stats ends on a link to it

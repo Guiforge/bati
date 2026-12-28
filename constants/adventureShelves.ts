@@ -14,6 +14,8 @@ export const PROGRAMMES: Readonly<Record<string, string>> = {
   "The Evening Lanterns": "yoga",
   "Above the Branch": "pull_up",
   "More Stubborn Than Steel": "upper_body",
+  "On Your Hands": "calisthenics",
+  "Head Down": "calisthenics",
 };
 
 /**
@@ -32,6 +34,11 @@ export const SERIES = {
     chapter: 2,
     after: "The Last Nail",
     opens: { movement: "Push-ups", type: "reps", value: 8 },
+  },
+  "Head Down": {
+    chapter: 2,
+    after: "On Your Hands",
+    opens: { movement: "Wall Handstand", type: "time", value: 30 },
   },
 } as const satisfies Record<
   string,
@@ -67,6 +74,8 @@ export const COVERS: Readonly<
   "The Evening Lanterns": { thumb: { left: "50%", top: "45%" } },
   "More Stubborn Than Steel": { thumb: { left: "52%", top: "62%" } },
   "Above the Branch": { thumb: { left: "30%", top: "40%" } },
+  "On Your Hands": { onArt: true, thumb: { left: "92%", top: "70%" } },
+  "Head Down": { thumb: { left: "50%", top: "60%" } },
   "The Squire's Path": { thumb: { left: "18%", top: "70%" } },
   "The Scout's Trial": { thumb: { left: "78%", top: "30%" } },
   "The Iron Lord's Conquest": { thumb: { left: "65%", top: "40%" } },
@@ -93,6 +102,8 @@ export const ADVENTURE_GOALS = {
   "The Evening Lanterns": { goal: "mobility", filter: "mobility" },
   "Above the Branch": { goal: "pull_up_sets", filter: "strength" },
   "More Stubborn Than Steel": { goal: "diamond", filter: "strength" },
+  "On Your Hands": { goal: "handstand", filter: "strength" },
+  "Head Down": { goal: "free_handstand", filter: "strength" },
   "The Squire's Path": { goal: "start", filter: "full_body" },
   "The Lumber Route": { goal: "full_body", filter: "full_body" },
   "The Monk's Enlightenment": { goal: "calm", filter: "strength" },
@@ -118,7 +129,7 @@ export function goalOf(adventure: { author: string | null; enTitle: string }) {
  * really meant to bring: the app is offline and an old install keeps showing the line. Remove a
  * goal when its programme ships (`__tests__/adventure-shelves.test.ts`).
  */
-export const SOON = ["cardio", "calisthenics"] as const;
+export const SOON = ["cardio"] as const;
 
 /** A row's big session count joins its other lines on a narrow screen or at a large font. */
 export const stacksRow = (width: number, fontScale: number) => width < 360 || fontScale >= 1.2;

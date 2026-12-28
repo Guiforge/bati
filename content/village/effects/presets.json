@@ -789,46 +789,18 @@
     "anchor": [199, 199],
     "production": true
   },
-  "fx.rig.soldier.tool": {
+  "fx.rig.soldier.blow": {
     "kind": "sheet",
-    "sheet": "rig_soldier_tool",
-    "columns": 1,
+    "sheet": "rig_soldier_blow",
+    "columns": 6,
     "rows": 1,
     "fps": 1,
     "holds": [0],
     "rest": 0,
     "family": "villagers",
-    "day": "assets/images/village/iso/rigs/soldier_tool.webp",
-    "night": "assets/images/village/iso/rigs/soldier_tool_night.webp",
-    "anchor": [133, 133],
-    "production": true
-  },
-  "fx.rig.soldier.legs": {
-    "kind": "sheet",
-    "sheet": "rig_soldier_legs",
-    "columns": 1,
-    "rows": 1,
-    "fps": 1,
-    "holds": [0],
-    "rest": 0,
-    "family": "villagers",
-    "day": "assets/images/village/iso/rigs/soldier_legs.webp",
-    "night": "assets/images/village/iso/rigs/soldier_legs_night.webp",
-    "anchor": [84, 84],
-    "production": true
-  },
-  "fx.rig.soldier.body": {
-    "kind": "sheet",
-    "sheet": "rig_soldier_body",
-    "columns": 1,
-    "rows": 1,
-    "fps": 1,
-    "holds": [0],
-    "rest": 0,
-    "family": "villagers",
-    "day": "assets/images/village/iso/rigs/soldier_body.webp",
-    "night": "assets/images/village/iso/rigs/soldier_body_night.webp",
-    "anchor": [161, 161],
+    "day": "assets/images/village/iso/rigs/soldier_blow.webp",
+    "night": "assets/images/village/iso/rigs/soldier_blow_night.webp",
+    "anchor": [215, 215],
     "production": true
   },
   "rig.smith": {
@@ -1265,28 +1237,15 @@
     "parts": [
       {
         "art": "fx.rig.soldier.target",
-        "at": [109, 0],
+        "at": [149, 0],
         "px": 398,
         "motion": "spar.target"
       },
       {
-        "art": "fx.rig.soldier.legs",
-        "at": [-32, -66],
-        "px": 168,
-        "motion": "still"
-      },
-      {
-        "art": "fx.rig.soldier.body",
-        "at": [-34, -116],
-        "px": 322,
-        "motion": "spar.body"
-      },
-      {
-        "art": "fx.rig.soldier.tool",
-        "at": [-2, -223],
-        "px": 266,
-        "motion": "spar.tool",
-        "parent": 2
+        "art": "fx.rig.soldier.blow",
+        "at": [16, -207],
+        "px": 430,
+        "motion": "spar.blow"
       }
     ],
     "scale": 0.58
@@ -1297,28 +1256,15 @@
     "parts": [
       {
         "art": "fx.rig.soldier.target",
-        "at": [109, 0],
+        "at": [149, 0],
         "px": 398,
         "motion": "spar.target"
       },
       {
-        "art": "fx.rig.soldier.legs",
-        "at": [-32, -66],
-        "px": 168,
-        "motion": "still"
-      },
-      {
-        "art": "fx.rig.soldier.body",
-        "at": [-34, -116],
-        "px": 322,
-        "motion": "spar.body"
-      },
-      {
-        "art": "fx.rig.soldier.tool",
-        "at": [-2, -223],
-        "px": 266,
-        "motion": "spar.tool",
-        "parent": 2
+        "art": "fx.rig.soldier.blow",
+        "at": [16, -207],
+        "px": 430,
+        "motion": "spar.blow"
       }
     ],
     "flip": true,

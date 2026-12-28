@@ -8,6 +8,7 @@ import {
   RIG_IMPACT,
   RIG_LOOPS,
   rigBurst,
+  rigCell,
   rigPeriod,
   rigPose,
   seedOf,
@@ -133,6 +134,20 @@ describe("the motion", () => {
       expect(pose(p.parts ?? [], k, t, seed).map((v) => Math.round(v * 1e6) / 1e6 + 0)).toEqual([
         0, 0, 0,
       ]);
+  });
+
+  test("the knight's six painted poses play once a loop, and the hit lands as the dummy starts to rock", () => {
+    const at = (u: number) => rigCell("spar.blow", u * rigPeriod("spar", 0), 0);
+    const seen = Array.from({ length: 1000 }, (_, k) => at(k / 1000));
+    expect(seen.filter((c, k) => c !== seen[k - 1])).toEqual([0, 1, 2, 3, 4, 5, 0]);
+    const rock = (u: number) =>
+      rigPose([{ at: [0, 0], motion: "spar.target" }], 0, u * rigPeriod("spar", 0), 0, 2);
+    const hit = seen.indexOf(4) / 1000;
+    expect(Math.abs(rock(hit))).toBeLessThan(0.5);
+    expect(rock(hit + 0.05)).toBeGreaterThan(15);
+    // the row of paintings holds every pose the curve names
+    const sheet = presets["fx.rig.soldier.blow"] as { columns?: number } | undefined;
+    expect(sheet?.columns).toBe(Math.max(...seen) + 1);
   });
 
   test("the hammer lifts slowly, falls fast and throws its sparks at the anvil", () => {

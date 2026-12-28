@@ -32,7 +32,7 @@ export { staticOrder } from "./order";
 export { roadsAt } from "./roads";
 export { shadowsOf } from "./shadows";
 export { skirtsConfig } from "./skirts";
-export const imageFingerprint = "1458386ae1b07d6f";
+export const imageFingerprint = "14239e43b125156c";
 const actorSheets = {
   acolyte: {
     asleep: {
@@ -10112,57 +10112,21 @@ const effectSheets = {
     },
     rows: 1,
   },
-  "fx.rig.soldier.tool": {
-    anchor: [133, 133],
-    columns: 1,
+  "fx.rig.soldier.blow": {
+    anchor: [215, 215],
+    columns: 6,
     day: {
-      h: 266,
-      src: require("../../../assets/images/village/iso/rigs/soldier_tool.webp"),
-      w: 266,
+      h: 430,
+      src: require("../../../assets/images/village/iso/rigs/soldier_blow.webp"),
+      w: 2580,
     },
     fps: 1,
-    frame: [266, 266],
-    frames: 1,
+    frame: [430, 430],
+    frames: 6,
     night: {
-      h: 266,
-      src: require("../../../assets/images/village/iso/rigs/soldier_tool_night.webp"),
-      w: 266,
-    },
-    rows: 1,
-  },
-  "fx.rig.soldier.legs": {
-    anchor: [84, 84],
-    columns: 1,
-    day: {
-      h: 168,
-      src: require("../../../assets/images/village/iso/rigs/soldier_legs.webp"),
-      w: 168,
-    },
-    fps: 1,
-    frame: [168, 168],
-    frames: 1,
-    night: {
-      h: 168,
-      src: require("../../../assets/images/village/iso/rigs/soldier_legs_night.webp"),
-      w: 168,
-    },
-    rows: 1,
-  },
-  "fx.rig.soldier.body": {
-    anchor: [161, 161],
-    columns: 1,
-    day: {
-      h: 322,
-      src: require("../../../assets/images/village/iso/rigs/soldier_body.webp"),
-      w: 322,
-    },
-    fps: 1,
-    frame: [322, 322],
-    frames: 1,
-    night: {
-      h: 322,
-      src: require("../../../assets/images/village/iso/rigs/soldier_body_night.webp"),
-      w: 322,
+      h: 430,
+      src: require("../../../assets/images/village/iso/rigs/soldier_blow_night.webp"),
+      w: 2580,
     },
     rows: 1,
   },

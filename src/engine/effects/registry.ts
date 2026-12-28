@@ -30,8 +30,7 @@ export const RIG_MOTIONS = [
   "wrestle.body",
   "mow.body",
   "mow.tool",
-  "spar.tool",
-  "spar.body",
+  "spar.blow",
   "spar.target",
 ] as const;
 export type RigMotion = (typeof RIG_MOTIONS)[number];

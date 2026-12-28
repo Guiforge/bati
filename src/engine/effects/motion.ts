@@ -563,7 +563,7 @@ export type EffectDisc = DiscLook & {
   /** A standing torch's post under its flame, dp tall from the flame's foot, and its painting (an effect sheet). */
   pole?: number;
   post?: string;
-  /** A rig's part (G8L-25): its whole painting (`art`, no cell) in the `size` square centred on x, y, turned `deg`
+  /** A rig's part (G8L-25): its painting (`art`, the pose `cell` of a row of them) in the `size` square centred on x, y, turned `deg`
    * clockwise about that centre, mirrored across when `flip`. */
   deg?: number;
   flip?: true;
@@ -667,6 +667,7 @@ function rigDiscs(
       token: "isoFlammeCoeur",
       alpha: 1,
       art: part.art,
+      cell: rigCell(part.motion, t, seed),
       deg: s * deg,
       ...(preset.flip ? { flip: true as const } : {}),
     };
@@ -721,8 +722,9 @@ export type RigLoop = keyof typeof RIG_LOOPS;
  * eases in and out, 1 accelerates into the key (a fall, a blow). */
 type Keys = readonly number[];
 /** A motion: its loop, and keys for its turn (degrees clockwise about the joint) and its slide (figure px, right and
- * down). */
-type Curve = { loop: RigLoop; deg?: Keys; dx?: Keys; dy?: Keys };
+ * down). `cells`: a part painted as a row of square poses shows one at a time, flat pairs [from u, pose]; pose 0 before
+ * the first pair. */
+type Curve = { loop: RigLoop; deg?: Keys; dx?: Keys; dy?: Keys; cells?: readonly number[] };
 
 /** Every motion a part can play. A body leans into the work with a small dip at the knees; its tool turns in its fist. */
 export const RIG_CURVES: Record<RigMotion, Curve> = {
@@ -784,14 +786,9 @@ export const RIG_CURVES: Record<RigMotion, Curve> = {
       0.05, 0, 0, 0.22, 6, 0, 0.3, 5, 0, 0.5, -6, 0, 0.58, -5, 0, 0.72, 7, 1, 0.8, 6, 0, 1, 0, 0,
     ],
   },
-  // the soldier at his straw dummy (pass 2): the wooden blade drawn back, a fast cut onto the dummy with the body
-  // behind it, held, raised slowly; the dummy on its stake rocks back from the blow and settles
-  "spar.tool": { loop: "spar", deg: [0.2, 0, 0, 0.45, -15, 0, 0.55, 20, 1, 0.7, 19, 0, 1, 0, 0] },
-  "spar.body": {
-    loop: "spar",
-    deg: [0.2, 0, 0, 0.45, -6, 0, 0.55, 11, 1, 0.7, 9, 0, 1, 0, 0],
-    dy: [0.2, 0, 0, 0.45, -2, 0, 0.55, 6, 1, 0.7, 5, 0, 1, 0, 0],
-  },
+  // the soldier at his straw dummy: six painted poses (guard, raise, wound up, step, hit, recover), the hit on the
+  // dummy's own first key; the dummy on its stake rocks back from the blow and settles
+  "spar.blow": { loop: "spar", cells: [0.31, 1, 0.39, 2, 0.5, 3, 0.55, 4, 0.71, 5, 0.83, 0] },
   "spar.target": {
     loop: "spar",
     deg: [0.2, 0, 0, 0.55, 0, 0, 0.6, 16, 0, 0.7, -7, 0, 0.8, 3, 0, 0.9, -1, 0, 1, 0, 0],
@@ -871,17 +868,19 @@ export function partMoves(
   return false;
 }
 
-/** A rig's animated hosts (its moving parts and its burst) and its views (every part, the burst host, its discs). */
+/** A rig's animated hosts (its moving parts and its burst) and its views (every part, a row of poses' clip, the burst host, its discs). */
 export function rigHosts(preset: {
   parts: readonly { motion: string; parent?: number }[];
   burst?: unknown;
 }): { hosts: number; views: number } {
   const moving = preset.parts.filter((_, k) => partMoves(preset.parts, k)).length;
   const burst = preset.burst ? 1 : 0;
+  const curves = RIG_CURVES as Record<string, Curve | undefined>;
+  const clips = preset.parts.filter((p) => curves[p.motion]?.cells).length;
   return {
     hosts: moving + burst,
-    // its parts, its contact shadow, the burst's host and discs
-    views: preset.parts.length + 1 + burst * (2 + RIG_BURST.sparks),
+    // its parts, the clip a row of poses slides behind, its contact shadow, the burst's host and discs
+    views: preset.parts.length + clips + 1 + burst * (2 + RIG_BURST.sparks),
   };
 }
 
@@ -927,6 +926,17 @@ function moveOf(motion: string, t: number, seed: number, channel: 0 | 1 | 2): nu
   const u = rigU(c.loop, t, seed);
   if (u < RIG_LOOPS[c.loop].hold) return 0;
   return keyed(channel === 0 ? c.deg : channel === 1 ? c.dx : c.dy, u, 0);
+}
+
+/** The painted pose a motion shows at clock `t`: 0 for a motion with one painting. */
+export function rigCell(motion: string, t: number, seed: number): number {
+  "worklet";
+  const c = (RIG_CURVES as Record<string, Curve | undefined>)[motion];
+  if (!c?.cells) return 0;
+  const u = rigU(c.loop, t, seed);
+  let cell = 0;
+  for (let k = 0; k < c.cells.length && u >= (c.cells[k] ?? 1); k += 2) cell = c.cells[k + 1] ?? 0;
+  return cell;
 }
 
 type PosePart = { at: readonly number[]; motion: string; parent?: number };

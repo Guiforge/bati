@@ -1,2 +1,2 @@
 - In Settings, one tap opens the Bati Discord or website.
-- The village looks better: villagers really walk now, and the torches and scenery are better drawn.
+- The village moves better: the knight really strikes his dummy, and villagers no longer flicker as they walk.

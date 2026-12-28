@@ -12,7 +12,7 @@ import { behind, type Footprint } from "@/src/engine/core/footprint";
 import { project, tileAt } from "@/src/engine/core/projection";
 import type { Entity } from "@/src/engine/scene/types";
 import { appWave } from "@/tools/engine/png/lights";
-import { sceneOf } from "@/tools/engine/scene-cmd";
+import { maxBases, sceneOf } from "@/tools/engine/scene-cmd";
 
 /** The y of the footprint's diamond's upper sides at x, by brute force over its back edges. */
 const backY = (f: Footprint, x: number) => {
@@ -58,7 +58,14 @@ const roofOver = (objects: readonly Entity[], cell: readonly [number, number]) =
 
 /** Each sample of a ground figure under a roof, and whether it was drawn there. */
 const underRoofs = (level: number, light: "day" | "night") => {
-  const { objects } = sceneOf({ n: level, light, quality: "standard", day: 1 }).layers;
+  // the scene appWave plans on, buildings at the same rank: the barn of a lower rank has another roof
+  const { objects } = sceneOf({
+    n: level,
+    light,
+    quality: "standard",
+    day: 1,
+    bases: maxBases(level),
+  }).layers;
   const out: { at: string; alpha: number }[] = [];
   const ground = [0, 1].flatMap((wave) =>
     appWave(level, light, 1, wave).actors.filter((a) => a.kind !== "air" && !a.offset),

@@ -169,3 +169,9 @@ export function withHandMark(t: TFunction, text: string, entries: number): strin
   const stop = /[.。]$/.exec(text)?.[0] ?? "";
   return `${text.slice(0, text.length - stop.length)} ${mark}${stop}`;
 }
+
+/** Against the most worked muscle: three quarters of its share is red, a third is bone. */
+export function toneOf(percentage: number, top: number): "main" | "worn" | "also" {
+  if (percentage >= top * 0.75) return "main";
+  return percentage >= top / 3 ? "worn" : "also";
+}

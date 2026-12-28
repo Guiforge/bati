@@ -3,8 +3,8 @@ import { useCallback, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useWindowDimensions } from "react-native";
 import { XStack, YStack } from "tamagui";
-import { KnightPair } from "@/components/common/MuscleKnight";
-import { formatShare } from "@/components/journal/journalFormat";
+import { KnightPair, KnightSwatch } from "@/components/common/MuscleKnight";
+import { formatShare, toneOf } from "@/components/journal/journalFormat";
 import { NBlock, NMuted, NRule, NSeg, NText, NTitle } from "@/components/journal/nocturne";
 import { workVerdict } from "@/components/journal/stats/workVerdict";
 import { MUSCLE_LABELS } from "@/db/labels";
@@ -23,21 +23,59 @@ import { formatCount } from "@/db/targets";
 import { reportError } from "@/src/reportError";
 import { useSettingsStore } from "@/stores/settings";
 
-/** The name's column at font scale 1 ("Abdominales" at 12), and what a row needs beside the knight. */
+/** The name's column at font scale 1 ("Abdominales" at 12). */
 const NAME = 84;
-const ROW = 176;
 
-/** The knight wears what was worked. A muscle behind is a hole in the armour, and a dimmer bar. */
+const TONES = ["main", "worn", "also", "missing"] as const;
+type Tone = (typeof TONES)[number];
+const BAR = {
+  main: "knightMain",
+  worn: "text",
+  also: "knightAlso",
+  missing: "knightAlso",
+} as const satisfies Record<Tone, string>;
+const WORD = {
+  main: "journal.tone_most",
+  worn: "journal.tone_some",
+  also: "journal.tone_little",
+  missing: "journal.tone_behind",
+} as const satisfies Record<Tone, string>;
+
+/** The knight and the bars, in the same tones. A muscle behind is a hole in the armour. */
 function Shape({ balance, behind }: { balance: MuscleBalance; behind: readonly MuscleCode[] }) {
   const language = useSettingsStore((s) => s.language);
+  const { t } = useTranslation();
   const { fontScale } = useWindowDimensions();
   const shown = balance.muscles.filter((m) => m.percentage > 0);
   const top = shown[0]?.percentage || 1;
-  const main = shown.map((m) => m.muscle).filter((m) => !behind.includes(m));
+  const tones = new Map<MuscleCode, Tone>(shown.map((m) => [m.muscle, toneOf(m.percentage, top)]));
+  // Last, so it wins: a muscle nobody worked has no bar, and is behind all the same.
+  for (const muscle of behind) tones.set(muscle, "missing");
+  const wearing = (tone: Tone) => [...tones].filter(([, its]) => its === tone).map(([m]) => m);
+  const armour = Object.fromEntries(TONES.map((tone) => [tone, wearing(tone)]));
   return (
-    <XStack items="center" flexWrap="wrap" gap={13}>
-      <KnightPair armour={{ main, missing: behind }} />
-      <YStack flex={1} minW={ROW * fontScale} gap={6}>
+    <YStack gap={13}>
+      <XStack items="center" gap={16}>
+        <KnightPair armour={armour} />
+        {/* Silent: the sentence above and the rows below say it with names and figures. */}
+        <YStack
+          testID="journal-shares-legend"
+          flex={1}
+          gap={6}
+          accessibilityElementsHidden
+          importantForAccessibility="no-hide-descendants"
+        >
+          {TONES.filter((tone) => armour[tone]?.length).map((tone) => (
+            <XStack key={tone} gap={7} items="flex-start">
+              <KnightSwatch tone={tone} />
+              <NMuted flex={1} color="text">
+                {t(WORD[tone])}
+              </NMuted>
+            </XStack>
+          ))}
+        </YStack>
+      </XStack>
+      <YStack gap={6}>
         {shown.map(({ muscle, percentage }) => (
           // One label for the row: the bar is drawn against the biggest muscle, not against 100.
           <XStack key={muscle} items="center" gap={6} accessible>
@@ -49,7 +87,7 @@ function Shape({ balance, behind }: { balance: MuscleBalance; behind: readonly M
                 width={`${(percentage / top) * 100}%`}
                 height={10}
                 rounded={3}
-                bg={behind.includes(muscle) ? "textSecondary" : "text"}
+                bg={BAR[tones.get(muscle) ?? "also"]}
               />
             </YStack>
             <NText fontSize={12} style={{ textAlign: "right", minWidth: 38 }}>
@@ -58,7 +96,7 @@ function Shape({ balance, behind }: { balance: MuscleBalance; behind: readonly M
           </XStack>
         ))}
       </YStack>
-    </XStack>
+    </YStack>
   );
 }
 

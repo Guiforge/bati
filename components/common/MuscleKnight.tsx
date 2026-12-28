@@ -10,16 +10,16 @@ import type { QuestMuscles } from "@/db/questMuscles";
 import type { MuscleCode } from "@/db/schema";
 import type { AppLanguage } from "@/src/i18n/deviceLanguage";
 
-const HEIGHT = 116;
-const WIDTH = 56;
+const HEIGHT = 140;
+const WIDTH = 68;
 /** What the longest name takes ("Abdominales", 102 dp at 15), and the swatch beside it. */
 const LONGEST_NAME = 105;
 const SWATCH = 18;
-/** Ink between two plates, in figure units: about 0.8 dp once drawn. */
+/** Ink between two plates, in figure units: about 0.9 dp once drawn. */
 const INK = 2.6;
 
 type Tone = { lit: string; shade: string; line: string; dash?: number[] };
-type ToneKey = "off" | "missing" | "stretch" | "also" | "main";
+type ToneKey = "off" | "missing" | "stretch" | "also" | "worn" | "main";
 
 /** In drawing order: a plate's line overlaps its neighbour's, and the lit ones go on top. */
 const TONES: Record<ToneKey, Tone> = {
@@ -34,7 +34,9 @@ const TONES: Record<ToneKey, Tone> = {
   /** A stretched muscle is outlined, not filled: nothing is being forged. */
   stretch: { lit: rawColors.ink800, shade: rawColors.surface2, line: rawColors.text },
   also: { lit: rawColors.knightAlso, shade: rawColors.knightAlsoShade, line: rawColors.bgDark },
-  main: { lit: rawColors.text, shade: rawColors.knightMainShade, line: rawColors.bgDark },
+  /** Worked, but not the most: also a plate that is simply forged. */
+  worn: { lit: rawColors.text, shade: rawColors.knightWornShade, line: rawColors.bgDark },
+  main: { lit: rawColors.knightMain, shade: rawColors.knightMainShade, line: rawColors.bgDark },
 };
 const DRAWN = Object.keys(TONES) as ToneKey[];
 
@@ -89,21 +91,28 @@ export function KnightPair({ armour }: { armour: Armour }) {
 
 type Font = "body" | "nocturne";
 
-function Line({ tone, kicker, names, font }: KnightLine & { font: Font }) {
+/** The square that names a tone in a legend. */
+export function KnightSwatch({ tone }: { tone: Exclude<ToneKey, "off"> }) {
   const { lit, line, dash } = TONES[tone];
   const outlined = tone === "stretch" || tone === "missing";
+  return (
+    <YStack
+      width={11}
+      height={11}
+      mt={4}
+      rounded="1"
+      borderWidth={outlined ? (dash ? 1 : 2) : 0}
+      borderStyle={dash ? "dashed" : "solid"}
+      style={{ backgroundColor: lit, borderColor: line }}
+    />
+  );
+}
+
+function Line({ tone, kicker, names, font }: KnightLine & { font: Font }) {
   const bold = font === "body" ? "700" : "500";
   return (
     <XStack gap="2" items="flex-start">
-      <YStack
-        width={11}
-        height={11}
-        mt={4}
-        rounded="1"
-        borderWidth={outlined ? (dash ? 1 : 2) : 0}
-        borderStyle={dash ? "dashed" : "solid"}
-        style={{ backgroundColor: lit, borderColor: line }}
-      />
+      <KnightSwatch tone={tone} />
       <YStack flex={1}>
         <Text fontFamily={font} fontSize={13} color="textSecondary">
           {kicker}

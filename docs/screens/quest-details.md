@@ -49,7 +49,7 @@ made up. The rule is `questMuscles`, run on the configured quest, so a swap reli
 | Evenly | two movements or more, and every group comes back as often |
 | Stretches | nothing but mobility: the plates are outlined, not filled |
 
-An outing, or movements with no muscle, draws nothing. Lit plates are bone and ash, never gold (earned)
+An outing, or movements with no muscle, draws nothing. "Mostly" and "Evenly" are red, "Also" is dull bone, never gold (earned)
 or braise (an action), and the names always stand beside them. It is a chart, not gear: nothing is
 unlocked by it. The plates are drawn in `scripts/knight-figure.py`, which bakes `constants/knightFigure.ts`.
 

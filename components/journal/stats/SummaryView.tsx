@@ -343,19 +343,19 @@ export function ArmourCard({ worn }: { worn: readonly MuscleCode[] }) {
       <KnightLegend
         testID="journal-armour-knight"
         font="nocturne"
-        armour={{ main: worn, missing }}
+        armour={{ worn, missing }}
         lines={
           missing.length === 0
             ? [
                 {
-                  tone: "main",
+                  tone: "worn",
                   kicker: t("journal.armour_full"),
                   names: t("journal.armour_full_note"),
                 },
               ]
             : [
                 {
-                  tone: "main",
+                  tone: "worn",
                   kicker: t("journal.armour_worn"),
                   names: muscleNames(worn, language),
                 },

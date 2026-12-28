@@ -3,7 +3,7 @@ title: Journal
 type: screen
 route: /journal
 status: active
-updated: 2026-12-24
+updated: 2026-12-28
 related: [session-details.md, session.md, ../gameplay/statistics-progress.md, ../design/audits/2026-09-10-stats.md]
 sources: ["app/(tabs)/journal/index.tsx", "app/(tabs)/journal/_layout.tsx", components/journal/stats/SummaryView.tsx, components/journal/stats/MonthCalendar.tsx, components/journal/stats/MonthCompare.tsx, components/journal/stats/Charts.tsx, components/journal/stats/PracticeCard.tsx, components/journal/CooperLine.tsx, components/journal/nocturne.tsx, db/journal.ts, db/runs.ts, src/gps/trace.ts]
 ---
@@ -46,6 +46,7 @@ The charts used to be folded at the foot of the first one, then called Stats: no
 | The month's picture | The first seven days of a month, for the one before; none in December and January. | `monthToOpen` |
 | Welcome back | After `COMEBACK_GAP_DAYS` (14) or more without a session or an outing: sessions and outings ever (outings alone for a walker, never a zero), beside the last quest's painting. | `getSinceLast` |
 | You have progressed | Up to three movements: the best of the first three sessions, then the second best of the 90 days ending at the last **strength** session (a break or a walk lowers nothing). Six sessions at least, a tenth and two reps or five seconds at least, no outing, yoga or mobility. Holds stay in seconds. No gain, no card. A beginner (under 12 sessions, no movement with six): "You have started", with the first results. | `gainsSinceStart`, `ProgressCard` |
+| The week's armour | The quest screen's knight, one plate per muscle group touched in the last seven days: lit is forged, a dashed hole is missing. All six: "Full armour". Hidden on a week with no tagged movement, so a runner never reads an empty suit. | `getMuscleBalance("7d")`, `ArmourCard` |
 | To beat | Three movements trained last, those shown as gains left out, each with the last result, the season's best when the record is old, the record and the date it was **last** reached, and the number that beats it (`toBeat`). The row opens the movement, the date opens that session. A light week sets no target. After a break: "Where you were", last results only, and no first-day movements for a walker. With every row shown as a gain, the door to all records stays. Hidden for a beginner. A first day shows the first quest's movements. | `getRecordWall`, `getStarterWall` |
 | Level and shelf | Level, XP in it, the gauge, achievements earned and the next one. Opens the shelf. | `getUserLevelInfo`, `nextOnShelf` |
 | The month in pictures | A calendar, Monday first: each day wears the painting of its last quest (the thumbnail, never the full image; a training icon when the quest has none), a map for an outing, a pencil for a session typed by hand, a light disc for today. A tap opens the day's last quest, else its last session. The header counts sessions and outings. Two arrows walk back month by month to the first session's (`journal-calendar-back`, `-next`). After a break: the last four weeks, no grid when they are empty; for a beginner: two, counted; the first step back shows this month whole. Hidden on a first day. | `getActivityDays`, `MonthCalendar` |
@@ -123,7 +124,8 @@ Every bar carries its label: colour never says it alone (`chart…` in `constant
 - **Achievements** (`/journal/achievements`): the full shelf with its filters, one Nocturne block
   per achievement, the earned ones in the accent and the rest with how far they are.
 - **Muscles worked** (`/journal/balance`, "Équilibre" until 2026-12-24): every muscle's share as a
-  bar against the biggest, over 30 days, 90, or everything. The verdict (`workVerdict`) and the pull
+  bar against the biggest, beside the knight wearing what was worked, over 30 days, 90, or everything.
+  On thirty days a muscle behind (`behindMuscles`) is a dashed hole in the armour and a dimmer bar. The verdict (`workVerdict`) and the pull
   deficit are said over thirty days only, like the quests for what is behind, as plain lines. No badge and no second message: the old card said the
   same thing three ways, and with its drop shadow the page measured 24 ms a frame against
   Lifetime's 16 (re-measure after this change, on the same bench).

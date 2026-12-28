@@ -1,8 +1,8 @@
 import { render, screen } from "@testing-library/react-native";
 import { TamaguiProvider } from "tamagui";
-import { MuscleKnight } from "@/components/quests/MuscleKnight";
+import { MuscleKnight } from "@/components/common/MuscleKnight";
 import { KNIGHT } from "@/constants/knightFigure";
-import { questMuscles } from "@/db/questMuscles";
+import { questMuscles, sessionMuscles } from "@/db/questMuscles";
 import { type MovementPattern, type MuscleCode, muscleCodes } from "@/db/schema";
 import "@/i18n";
 import config from "@/tamagui.config";
@@ -83,4 +83,20 @@ test("the knight reads as one sentence, names included", async () => {
     </TamaguiProvider>,
   );
   expect(screen.getByLabelText("Mostly, Back, Shoulders. Also, Legs")).toBeTruthy();
+});
+
+test("a session counts each movement once, and one left at zero not at all", () => {
+  const set = (id: number, muscles: MuscleCode[], value: number) => ({
+    exercise: { id, muscles, pattern: null },
+    result: { value },
+  });
+  const sets = [
+    set(1, ["legs"], 10),
+    set(1, ["legs"], 8),
+    set(2, ["back"], 5),
+    set(3, ["back"], 0),
+  ];
+  // Three sets of one, one of the other: still one movement each.
+  expect(sessionMuscles(sets as never)).toEqual({ kind: "even", main: ["back", "legs"], also: [] });
+  expect(sessionMuscles([set(3, ["back"], 0)] as never)).toBeNull();
 });

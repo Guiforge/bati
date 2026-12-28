@@ -3,7 +3,7 @@ title: Session Details
 type: screen
 route: /journal/[id]
 status: active
-updated: 2026-10-18
+updated: 2026-12-28
 related: [journal.md, session.md, ../gameplay/statistics-progress.md, ../gameplay/boss-fights.md]
 sources: ["app/(tabs)/journal/[id].tsx", components/journal/QuestLog.tsx, components/journal/KillReport.tsx, db/journal.ts]
 ---
@@ -30,17 +30,19 @@ the adventure, and the hero starts it there.
 3. **Where it sits**: this run's place among every run of the quest, by reps, or among every
    outing, by ground, with all the runs drawn as bars (`getQuestStanding`), the best with its date,
    and, below the best, how far under it this run is. Absent on a first run.
-4. **What it moved**: the XP (in gold, with the gold `InkGauge` level bar, on the latest session only, since the level is
+4. **What it worked**: the quest screen's knight, lit by the movements really done (`sessionMuscles`),
+   one skipped lights nothing. Absent on an outing.
+5. **What it moved**: the XP (in gold, with the gold `InkGauge` level bar, on the latest session only, since the level is
    today's), the reps sent to the village (with the hold rule, "holds at 1 per 3 s", when the
    session had a hold), the muscle whose thirty-day share moved most
    (`getMuscleShift`), and the rung its movements are climbing (`getSessionRung`). Once that rung is earned and it
    forks, the line names the other movements it opens too, in the exercise page's words ("The same
    rung also leads to Pike Push-Up, Diamond Push-Up."). An outing says
    what ground pays for instead.
-5. **The rounds**, one line per movement: the sets in order, the target, gold when every set cleared
+6. **The rounds**, one line per movement: the sets in order, the target, gold when every set cleared
    it and a quiet number for the set that missed. Each line opens the movement. An outing shows its
    trace, moving time, climb and pace instead, and opens the map.
-6. Notes, then "Take this quest again". "Remove from the journal" is an outline button with a red
+7. Notes, then "Take this quest again". "Remove from the journal" is an outline button with a red
    edge (the raw red: the Journal theme remaps `$error`). The XP figure is gold.
 
 ### A session the hero wrote down

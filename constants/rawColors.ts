@@ -84,9 +84,8 @@ export const rawColors = {
   chartPull: "#199E70",
   chartLegs: "#9085E9",
   chartCore: "#D55181",
-  chartArms: "#8C93A1",
 
-  // --- The quest screen's knight (components/quests/MuscleKnight.tsx) ---
+  // --- The quest screen's knight (components/common/MuscleKnight.tsx) ---
   // Bone is what the quest works most; neither gold (earned) nor braise (an action).
   knightMainShade: "#BDB29D",
   knightAlso: "#8A806F",

@@ -5,7 +5,7 @@ route: /quests/[id]
 status: active
 updated: 2026-12-28
 related: [quests.md, session.md, adventure-details.md, ../gameplay/quests.md]
-sources: ["app/(tabs)/quests/[id].tsx", components/quests/MuscleKnight.tsx, db/questMuscles.ts]
+sources: ["app/(tabs)/quests/[id].tsx", components/common/MuscleKnight.tsx, db/questMuscles.ts]
 ---
 
 # Quest Details (`/quests/[id]`)

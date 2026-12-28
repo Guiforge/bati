@@ -34,6 +34,8 @@ const exercise = {
   esName: "Cobra Stretch",
   imagePath: "exercises/push-ups.webp",
   style: "mobility",
+  pattern: "mobility",
+  muscles: ["back"],
 };
 
 function dataWith(value: number, questImage: string | null = null): QuestLogData {
@@ -183,6 +185,7 @@ test("a mixed quest's journal page prints no pace or speed", async () => {
     );
   });
   expect(screen.queryByTestId("journal-ground")).toBeNull();
+  expect(screen.getByLabelText("Stretches, Back")).toBeTruthy();
 });
 
 // No GPS, no measured moving time: the whole duration must not be passed off as "en mouvement".
@@ -209,4 +212,5 @@ test("an outing with no measured moving time shows no ground panel", async () =>
     );
   });
   expect(screen.queryByTestId("journal-ground")).toBeNull();
+  expect(screen.queryByTestId("journal-session-muscles")).toBeNull();
 });

@@ -58,3 +58,26 @@ test("a hero with little this month still reads all their training", async () =>
   // "Behind" is a verdict on the last thirty days, which is what the quests offered go by.
   expect(screen.queryByText(/behind/)).toBeNull();
 });
+
+test("a muscle behind is a hole in the armour, over thirty days only", async () => {
+  mockBalance.mockResolvedValue({
+    totalSessions: 5,
+    totalVolume: 100,
+    muscles: [
+      { muscle: "legs", volume: 96, percentage: 96 },
+      { muscle: "back", volume: 4, percentage: 4 },
+    ],
+    weakAreas: ["back"],
+    unclassifiedResults: 0,
+  });
+  const view = await render(
+    <TamaguiProvider config={config} defaultTheme="dark">
+      <MuscleBalanceCard />
+    </TamaguiProvider>,
+  );
+  await screen.findByText("96%");
+  expect(JSON.stringify(view.toJSON())).toContain("strokeDasharray");
+  await fireEvent.press(screen.getByTestId("journal-shares-all"));
+  await screen.findByText("96%");
+  expect(JSON.stringify(view.toJSON())).not.toContain("strokeDasharray");
+});

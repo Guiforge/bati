@@ -3,6 +3,7 @@ import type { TFunction } from "i18next";
 import { useTranslation } from "react-i18next";
 import { XStack, YStack } from "tamagui";
 import { InkGauge } from "@/components/common/InkGauge";
+import { KnightLegend } from "@/components/common/MuscleKnight";
 import {
   ChevronRight,
   Clock,
@@ -27,7 +28,9 @@ import {
 import { getExerciseThumb } from "@/constants/assetMap";
 import { rawColors } from "@/constants/rawColors";
 import type { WallEntry } from "@/db/journal";
+import { muscleNames } from "@/db/labels";
 import { toBeat } from "@/db/progress";
+import { type MuscleCode, muscleCodes } from "@/db/schema";
 import { formatCount, formatTargetValue, perSideLabel } from "@/db/targets";
 import { localizedName, localizedTitle } from "@/src/i18n/localized";
 import { type AppLanguage, useSettingsStore } from "@/stores/settings";
@@ -328,6 +331,46 @@ function Links({ stats }: { stats: JournalStats }) {
   );
 }
 
+/** The week as a suit of armour, a plate per muscle touched. Nothing on a week without one. */
+export function ArmourCard({ worn }: { worn: readonly MuscleCode[] }) {
+  const { t } = useTranslation();
+  const language = useSettingsStore((s) => s.language);
+  if (worn.length === 0) return null;
+  const missing = muscleCodes.filter((code) => !worn.includes(code));
+  return (
+    <NBlock testID="journal-armour" mx="5">
+      <NTitle>{t("journal.armour_title")}</NTitle>
+      <KnightLegend
+        testID="journal-armour-knight"
+        font="nocturne"
+        armour={{ main: worn, missing }}
+        lines={
+          missing.length === 0
+            ? [
+                {
+                  tone: "main",
+                  kicker: t("journal.armour_full"),
+                  names: t("journal.armour_full_note"),
+                },
+              ]
+            : [
+                {
+                  tone: "main",
+                  kicker: t("journal.armour_worn"),
+                  names: muscleNames(worn, language),
+                },
+                {
+                  tone: "missing",
+                  kicker: t("journal.armour_missing"),
+                  names: muscleNames(missing, language),
+                },
+              ]
+        }
+      />
+    </NBlock>
+  );
+}
+
 /**
  * The summary: the flame, what was gained, the month in pictures, what to beat, the month against
  * the last one, the level. The charts are the Stats tab's (`Charts`).
@@ -343,6 +386,7 @@ export function SummaryView({ stats }: { stats: JournalStats }) {
       {stats.monthPicture ? <MonthCard window={stats.monthPicture} /> : null}
       {comeback ? <ComebackCard comeback={comeback} /> : null}
       <ProgressCard progress={progress} />
+      <ArmourCard worn={stats.armour} />
       {isFirstDay ? null : <MonthCalendar stats={stats} />}
       <Wall stats={stats} />
       {settled && (month.previous.quests > 0 || month.previous.reps > 0) ? (

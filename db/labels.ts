@@ -1,5 +1,5 @@
 import { localizedTable } from "@/src/i18n/copy";
-import type { Localized } from "@/src/i18n/deviceLanguage";
+import type { AppLanguage, Localized } from "@/src/i18n/deviceLanguage";
 import type { EquipmentCode, MuscleCode } from "./schema";
 
 /**
@@ -14,3 +14,7 @@ export const MUSCLE_LABELS: Record<MuscleCode, Localized> = localizedTable((l) =
 export const EQUIPMENT_LABELS: Record<EquipmentCode, Localized> = localizedTable(
   (l) => l.equipment,
 );
+
+/** "Back, Shoulders", in the hero's language. */
+export const muscleNames = (codes: readonly MuscleCode[], language: AppLanguage) =>
+  codes.map((code) => MUSCLE_LABELS[code][language]).join(", ");

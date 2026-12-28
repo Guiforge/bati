@@ -46,3 +46,11 @@ export function questMuscles(slots: readonly Slot[]): QuestMuscles | null {
   const even = also.length === 0 && main.length > 1 && worked.length > 1;
   return { kind: even ? "even" : "main", main, also };
 }
+
+type Done = { exercise: Slot["exercise"] & Pick<Exercise, "id">; result: { value: number } };
+
+/** The same reading of a finished session: the movements really done, once each however many sets. */
+export function sessionMuscles(sets: readonly Done[]): QuestMuscles | null {
+  const done = new Map(sets.filter((s) => s.result.value > 0).map((s) => [s.exercise.id, s]));
+  return questMuscles([...done.values()]);
+}

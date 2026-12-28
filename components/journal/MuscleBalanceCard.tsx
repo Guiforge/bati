@@ -1,14 +1,16 @@
 import { useFocusEffect } from "expo-router";
 import { useCallback, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { useWindowDimensions } from "react-native";
 import { XStack, YStack } from "tamagui";
+import { KnightPair } from "@/components/common/MuscleKnight";
 import { formatShare } from "@/components/journal/journalFormat";
 import { NBlock, NMuted, NRule, NSeg, NText, NTitle } from "@/components/journal/nocturne";
 import { workVerdict } from "@/components/journal/stats/workVerdict";
-import { rawColors } from "@/constants/rawColors";
 import { MUSCLE_LABELS } from "@/db/labels";
 import {
   type BalancePeriod,
+  behindMuscles,
   getMuscleBalance,
   getPatternBalance,
   getPullDeficit,
@@ -21,41 +23,42 @@ import { formatCount } from "@/db/targets";
 import { reportError } from "@/src/reportError";
 import { useSettingsStore } from "@/stores/settings";
 
-const MUSCLE_COLOR: Record<MuscleCode, string> = {
-  chest: rawColors.chartPush,
-  shoulder: rawColors.chartPush,
-  back: rawColors.chartPull,
-  legs: rawColors.chartLegs,
-  abs: rawColors.chartCore,
-  arms: rawColors.chartArms,
-};
+/** The name's column at font scale 1 ("Abdominales" at 12), and what a row needs beside the knight. */
+const NAME = 84;
+const ROW = 176;
 
-function Bars({ balance }: { balance: MuscleBalance }) {
+/** The knight wears what was worked. A muscle behind is a hole in the armour, and a dimmer bar. */
+function Shape({ balance, behind }: { balance: MuscleBalance; behind: readonly MuscleCode[] }) {
   const language = useSettingsStore((s) => s.language);
+  const { fontScale } = useWindowDimensions();
   const shown = balance.muscles.filter((m) => m.percentage > 0);
   const top = shown[0]?.percentage || 1;
+  const main = shown.map((m) => m.muscle).filter((m) => !behind.includes(m));
   return (
-    <YStack gap={6}>
-      {shown.map(({ muscle, percentage }) => (
-        // One label for the row: the bar is drawn against the biggest muscle, not against 100.
-        <XStack key={muscle} items="center" gap={8} accessible>
-          <NMuted width={90} color="text">
-            {MUSCLE_LABELS[muscle][language]}
-          </NMuted>
-          <YStack flex={1}>
-            <YStack
-              width={`${(percentage / top) * 100}%`}
-              height={10}
-              rounded={3}
-              style={{ backgroundColor: MUSCLE_COLOR[muscle] }}
-            />
-          </YStack>
-          <NText fontSize={12} style={{ textAlign: "right", minWidth: 44 }}>
-            {formatShare(language, percentage)}
-          </NText>
-        </XStack>
-      ))}
-    </YStack>
+    <XStack items="center" flexWrap="wrap" gap={13}>
+      <KnightPair armour={{ main, missing: behind }} />
+      <YStack flex={1} minW={ROW * fontScale} gap={6}>
+        {shown.map(({ muscle, percentage }) => (
+          // One label for the row: the bar is drawn against the biggest muscle, not against 100.
+          <XStack key={muscle} items="center" gap={6} accessible>
+            <NMuted width={NAME * fontScale} color="text">
+              {MUSCLE_LABELS[muscle][language]}
+            </NMuted>
+            <YStack flex={1}>
+              <YStack
+                width={`${(percentage / top) * 100}%`}
+                height={10}
+                rounded={3}
+                bg={behind.includes(muscle) ? "textSecondary" : "text"}
+              />
+            </YStack>
+            <NText fontSize={12} style={{ textAlign: "right", minWidth: 38 }}>
+              {formatShare(language, percentage)}
+            </NText>
+          </XStack>
+        ))}
+      </YStack>
+    </XStack>
   );
 }
 
@@ -101,7 +104,8 @@ function Shares({ period, balance, patterns }: Read) {
   return (
     <>
       {verdict}
-      <Bars balance={balance} />
+      {/* Behind is a verdict on the last thirty days: the longer periods have none. */}
+      <Shape balance={balance} behind={recent ? behindMuscles(balance) : []} />
       {/* An exercise with no muscle tags joins to nothing. Reporting the smaller total in
           silence is the same lie a loading state tells when it renders a zero. */}
       {balance.unclassifiedResults > 0 ? (

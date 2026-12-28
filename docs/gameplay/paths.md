@@ -85,7 +85,7 @@ Three rules make that measure honest:
   Handstand a session counts for the rung only when one of its holds reaches 40 s. Three clean sessions of
   5 s would have opened the Weight-Shift Handstand. Until then the movement stays the one to work, what is under
   it is behind the hero, and the exercise page, the path sheet and the quest log say the rule. A hero who said they
-  hold 60 s is past it.
+  hold 60 s is served what follows at once, while the movement's own page keeps counting what the journal shows.
 - **Recent opens the next rung.** The three sessions must fall inside an eight-week window.
   "Hit your target in 2 more sessions" counts what is really left (`rungProgress`): an old clean
   session about to leave the last five is not promised as still counting. Ability to take the *next* step is current; three

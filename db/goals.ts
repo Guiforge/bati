@@ -40,15 +40,21 @@ export async function loadGoal(theme: string): Promise<Goal | null> {
   const history = await getExerciseHistory([...idOf.values()]);
   const steps = milestones.map((m, i) => ({
     ...m,
-    // A milestone above it, reached, says this one too.
-    reached: done.slice(i).some(Boolean),
+    // A milestone above it, reached, says this one too. Not for a longer hold: only the movement itself does.
+    reached: done.some(
+      (yes, k) =>
+        yes &&
+        k >= i &&
+        (milestones[i - 1]?.movement !== m.movement || milestones[k]?.movement === m.movement),
+    ),
     best: history.get(ghostKey(idOf.get(m.movement) ?? -1, m.type))?.best ?? null,
   }));
   const declared = starts[theme] ?? null;
+  const firstLeft = steps.findIndex((s) => !s.reached);
   return {
     steps,
     declared,
-    current: Math.max(declared ?? 0, steps.filter((s) => s.reached).length),
+    current: Math.max(declared ?? 0, firstLeft === -1 ? steps.length : firstLeft),
   };
 }
 

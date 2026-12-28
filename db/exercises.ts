@@ -575,18 +575,16 @@ export async function getNextProgression(exerciseId: number): Promise<NextProgre
   // here". Only what is *above* counts, the way `ladderPosition` reads it: a Wall Sit streak from last
   // spring still does not open Squat, the window decides that. Every branch of the fork is above,
   // or a hero doing Diamond Push-Ups would still be told to earn Dip.
-  const above = [fork.next.id, ...step.alsoNext.map((m) => m.id)];
-  for (let i = 0; i < above.length; i++) {
-    for (const row of rows) {
-      // `includes` guards a cycle in the seed data, as `getChainTo`'s `seen` does.
-      if (row.prerequisiteExerciseId === above[i] && !above.includes(row.id)) above.push(row.id);
-    }
-  }
-  const [flags, everEarned] = await Promise.all([
-    recentMetFlagsBatch(above, before),
+  const [flags, everEarned, short] = await Promise.all([
+    recentMetFlagsBatch(
+      rows.map((r) => r.id),
+      before,
+    ),
     everEarnedMovements(before),
+    shortOfFloor(before),
   ]);
-  const standsAbove = above.some((id) => everEarned.has(id) || flags.get(id)?.some(Boolean));
+  const others = new Set([...everEarned].filter((id) => id !== exerciseId));
+  const standsAbove = provenBehind(rows, others, flags, short).has(exerciseId);
   return standsAbove ? { ...step, metTarget: PROGRESSION_SESSIONS_REQUIRED, isEarned: true } : step;
 }
 
@@ -614,6 +612,32 @@ async function shortOfFloor(before?: Date): Promise<string[]> {
   return names.flat();
 }
 
+/** What the journal alone puts behind the hero. `short`: see `shortOfFloor`. */
+function provenBehind(
+  rows: readonly LadderRow[],
+  everEarned: ReadonlySet<number>,
+  flags: ReadonlyMap<number, boolean[]>,
+  short: readonly string[],
+): Set<number> {
+  const byId = new Map(rows.map((r) => [r.id, r]));
+  const mute = new Set(rows.filter((r) => SAYS_NOTHING_BELOW.includes(r.enName)).map((r) => r.id));
+  // Those prove what is under the rung they follow, and never that rung.
+  const past = rows.map((r) => {
+    const under = mute.has(r.id) ? byId.get(r.prerequisiteExerciseId ?? -1) : undefined;
+    return under ? { ...r, prerequisiteExerciseId: under.prerequisiteExerciseId } : r;
+  });
+  const only = (muted: boolean) =>
+    [
+      new Set([...everEarned].filter((id) => mute.has(id) === muted)),
+      new Map([...flags].filter(([id]) => mute.has(id) === muted)),
+    ] as const;
+  return new Set([
+    ...behindOnAnyBranch(rows, ...only(false)),
+    ...behindOnAnyBranch(past, ...only(true)),
+    ...declaredBehind(rows, short),
+  ]);
+}
+
 /**
  * Every movement behind the hero: owned or under an owned one on some branch, or under the one they
  * said they work (`goalStart.ts`). The three readers of a standing share it, so they never disagree.
@@ -625,15 +649,9 @@ async function behindHero(
   before?: Date,
 ): Promise<Set<number>> {
   const [{ working }, short] = await Promise.all([loadDeclared(), shortOfFloor(before)]);
-  const says = rows.filter((r) => !SAYS_NOTHING_BELOW.includes(r.enName));
-  const ids = new Set(says.map((r) => r.id));
   return new Set([
-    ...behindOnAnyBranch(
-      rows,
-      new Set([...everEarned].filter((id) => ids.has(id))),
-      new Map([...flags].filter(([id]) => ids.has(id))),
-    ),
-    ...declaredBehind(rows, [...working, ...short]),
+    ...provenBehind(rows, everEarned, flags, short),
+    ...declaredBehind(rows, working),
   ]);
 }
 

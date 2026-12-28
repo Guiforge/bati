@@ -444,7 +444,7 @@ COVERS = [
      "holds a freestanding handstand, arms and legs straight, body vertical, with nothing around. "
      "Behind, a large curious bat shape hangs upside down from the porch beam, half hidden in the "
      "shadow, two round yellow eyes watching."),
-    # On One Hand (0100).
+    # On One Hand (0101).
     ("clock_workshop", "quests",
      "A wide interior shot of a village clockmaker's workshop at night: a heavy oak workbench on the "
      "left with brass gears, small files and a single warm oil lamp, big and small clocks without "

@@ -138,6 +138,9 @@ describe("a goal", () => {
     expect((await rowOf("Weight-Shift Handstand"))?.state).toBe("ahead");
     expect((await exercisesApi().getNextProgression(idOf("Free Handstand")))?.isEarned).toBe(false);
     expect((await porch())[0]).toBe("Free Handstand");
+    // The wall's page agrees with the path: it is behind.
+    const wall = await exercisesApi().getNextProgression(idOf("Wall Handstand"));
+    expect(wall?.isEarned).toBe(true);
   });
 
   test("three clean sessions with a 40 s hold open it, and the clock loft serves it", async () => {
@@ -167,8 +170,13 @@ describe("a goal", () => {
       })),
     });
     expect((await goal()).current).toBe(0);
-    expect((await porch())[0]).not.toBe("Free Handstand");
+    expect((await porch())[0]).toBe("Wall Handstand");
     expect((await rowOf("Free Handstand"))?.state).toBe("ahead");
+    // It does prove the push-ups under it, and the wall's own page promises nothing.
+    expect((await rowOf("Pike Push-Up"))?.state).toBe("acquired");
+    expect((await rowOf("Wall Push-Up"))?.state).toBe("acquired");
+    const wall = await exercisesApi().getNextProgression(idOf("Wall Handstand"));
+    expect(wall?.isEarned).toBe(false);
   });
 
   test("one short balance long ago no longer keeps the wall behind", async () => {
@@ -188,7 +196,7 @@ describe("a goal", () => {
 
   test("a short balance on one hand does not tick the longer holds on two", async () => {
     await (require("../db/completed") as typeof import("../db/completed")).createCompletedSession({
-      exercises: [5, 6, 5].map((value, roundIndex) => ({
+      exercises: [10, 10, 10].map((value, roundIndex) => ({
         exerciseId: idOf("Weight-Shift Handstand"),
         roundIndex,
         sortOrder: 0,
@@ -201,9 +209,11 @@ describe("a goal", () => {
       true,
       false,
       false,
-      false,
+      true,
       false,
       false,
     ]);
+    // The first one left, not a count of the ticks.
+    expect((await goal()).current).toBe(2);
   });
 });

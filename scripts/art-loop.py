@@ -185,7 +185,7 @@ POSES = {
             "The torso is upright.",
         ],
     },
-    # The five movements of 0100. The one-arm road is seen from the FRONT, legs in a straddle: from
+    # The five movements of 0101. The one-arm road is seen from the FRONT, legs in a straddle: from
     # the side the two hands hide each other, and which one carries the weight is the movement.
     "shifted_handstand": {
         "head": (548, 706),

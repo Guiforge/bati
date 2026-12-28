@@ -66,7 +66,7 @@ export const STALE_RECORD_DAYS = 60;
 export const HOLD_FLOOR: Readonly<Record<string, number>> = { "Free Handstand": 40 };
 
 /**
- * Rungs that say nothing of the ones under them on another branch: a pike push-up with the feet on a
+ * Rungs that say nothing of the one they follow, only of what is under it: a pike push-up with the feet on a
  * chair, above the Wall Handstand, once told Bati the hero could stand on their hands.
  */
 export const SAYS_NOTHING_BELOW: readonly string[] = ["Elevated Pike Push-Up"];

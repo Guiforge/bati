@@ -273,6 +273,22 @@ describe("the programmes", () => {
       "Pike Push-Up",
       "Free Handstand",
     ],
+    [
+      "On One Hand",
+      HAND_LADDER,
+      "a hero on the wall",
+      ["Wall Handstand"],
+      "Free Handstand",
+      "Free Handstand",
+    ],
+    [
+      "On One Hand",
+      HAND_LADDER,
+      "a hero with the slow negative",
+      ["Negative Handstand Push-Up"],
+      "Free Handstand",
+      "Free Handstand",
+    ],
   ];
 
   describe.each(climbs)("%s", (programme, ladder, who, owned, first, last) => {
@@ -281,7 +297,8 @@ describe("the programmes", () => {
       const played = await play(programme, level);
 
       expect(played).toHaveLength(12);
-      expectBossToLast(played);
+      // The one programme with no monster.
+      if (programme !== "On One Hand") expectBossToLast(played);
       for (const p of played) {
         expect([p.title, new Set(p.movements).size]).toEqual([p.title, p.movements.length]);
         // Shorter allowed than the content window (8 to 25): these heroes meet every target for a month.
@@ -294,6 +311,19 @@ describe("the programmes", () => {
       // One rung further every three sessions that met their target, and never the light day.
       expect([played[0], played[11]].map(on(ladder))).toEqual([first, last]);
     });
+  });
+
+  test.each(LEVELS)("On One Hand goes to 40 s on two hands, then on one, at %s", async (level) => {
+    await own("Wall Handstand");
+    const leads = (played: { movements: string[]; targets: number[] }[]) =>
+      played.map((p) => `${p.movements[0]} ${p.targets[0]}`);
+    const first = leads(await play("On One Hand", level));
+    expect(first.slice(0, 8)).toEqual(
+      [5, 10, 15, 20, 25, 30, 35, 40].map((s) => `Free Handstand ${s}`),
+    );
+    expect(first.join()).not.toContain("Weight-Shift");
+    // Played again, as its last words offer: the second session is the first one on one hand.
+    expect(leads(await play("On One Hand", level))[1]).toBe("Weight-Shift Handstand 5");
   });
 
   // Seen on a device: thirty seconds of a first frog stand, because the slot was a Planche Lean's.

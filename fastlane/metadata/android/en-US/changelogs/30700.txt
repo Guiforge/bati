@@ -1,0 +1,2 @@
+- The village looks better: villagers really walk now, and the torches and scenery are better drawn.
+- Bati has a Discord: getbati.app/discord

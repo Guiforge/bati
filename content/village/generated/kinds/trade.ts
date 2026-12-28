@@ -12,6 +12,6 @@ export const config = {
   offVeilPlaces: ["place:fire"],
   partyHeadStartMs: 1500,
   rankLeadMs: 120,
-  sharedPlaces: ["place:square"],
+  sharedPlaces: ["place:square", "building:well", "place:gate", "building:heroes_hall"],
   speedJitter: 0.1,
 } as const;

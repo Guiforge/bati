@@ -2,13 +2,13 @@
   "assets/images/village/iso/forge/grand.jour.webp": {
     "model": "FLUX (Black Forest Labs API), the F1 day repaint of the blockout forge_grand",
     "derived_from": "docs/designs/village-loop/evidence/F1-vague2/forge_grand_v2.post3.cut.webp",
-    "how": "the retained day painting of F1, re-encoded WebP q90",
+    "how": "the retained day painting of F1, re-encoded WebP q90. 2026-12-27 local retouch (pixel edit, no repaint): the hole in the roof slope closed with planks warped from solid.jour.webp, toned to the slope; alpha identical",
     "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
   },
   "assets/images/village/iso/forge/grand.nuit.webp": {
     "model": "FLUX (Black Forest Labs API), the F1 day repaint of the blockout forge_grand",
     "derived_from": "docs/designs/village-loop/evidence/F1-vague2/forge_grand_v2.post3.cut.webp",
-    "how": "its night, graded and relit offline by scripts/iso/famille_jour.py (no FLUX)",
+    "how": "its night, graded and relit offline by scripts/iso/famille_jour.py (no FLUX). 2026-12-27 local retouch (pixel edit, no repaint): the hole in the roof slope closed with planks warped from solid.nuit.webp, toned to the slope; alpha identical",
     "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use"
   },
   "assets/images/village/iso/forge/rough.jour.webp": {

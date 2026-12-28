@@ -34,8 +34,9 @@ export function walkingContent(
 type SheetArt = { actorSheets: Record<string, Record<string, { day: unknown; night: unknown }>> };
 const distinct = new WeakMap<object, SheetArt>();
 /**
- * The shipped villagers wear one painting for all their sheets (walk, walkBack, idle), so a sheet swap changes no host:
- * each role's walkBack takes the next role's idle painting, which is what the swap guards are exercised on.
+ * The shipped villagers walk on one strip that holds their rest too (gait.ts WALK), so no sheet ever swaps: each role goes
+ * back to still paintings here, its idle for the walk and the next role's idle for walkBack, which is what the swap guards
+ * and the bob of a still walk are exercised on.
  */
 export function distinctSheets<T extends SheetArt>(art: T): T {
   const known = distinct.get(art);
@@ -45,11 +46,11 @@ export function distinctSheets<T extends SheetArt>(art: T): T {
     roles.map((role, i) => {
       const sheets = art.actorSheets[role] ?? {};
       const other = art.actorSheets[roles[(i + 1) % roles.length] ?? role]?.idle;
-      const back = sheets.walkBack;
+      const { idle, walkBack } = sheets;
       return [
         role,
-        back && other
-          ? { ...sheets, walkBack: { ...back, day: other.day, night: other.night } }
+        walkBack && idle && other
+          ? { ...sheets, walk: idle, walkBack: { ...idle, day: other.day, night: other.night } }
           : sheets,
       ];
     }),

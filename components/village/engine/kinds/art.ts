@@ -1,6 +1,7 @@
 // The one body-art lookup of the map: src/engine/scene/art.ts artOf, on content.art (which holds `src`).
 import { createContext, useContext, useState } from "react";
 import { Image, type ImageStyle, PixelRatio } from "react-native";
+import { WALK } from "@/src/engine/behaviour/gait";
 import type { WaveSegment } from "@/src/engine/behaviour/plan";
 import { finitePose } from "@/src/engine/core/finite";
 import { decodeSize } from "@/src/engine/scene/decode";
@@ -19,7 +20,7 @@ export type Painting = {
   columns?: number;
   rows?: number;
   fps?: number;
-  /** An animal sheet stored under the figures' 12 px per dp: map size over painting size (4/3 at 9). */
+  /** A sheet stored under the figures' 12 px per dp: map size over painting size (4/3 at 9). */
   scale?: number;
 };
 type Node = Record<string, unknown> | undefined;
@@ -69,7 +70,7 @@ export function paintingOf(
     case "trader":
     case "animal": {
       const sheet = actorSheetOf(visual);
-      // shortcut: only a one-frame sheet is a still frame as drawn; a multi-frame one draws nothing here (a plan animal draws its first frame through animalFrameOf).
+      // shortcut: only a one-frame sheet is a still frame as drawn; a multi-frame one draws nothing here (a plan animal draws its first frame through actorFrameOf).
       return sheet?.frames === 1 ? (lit(sheet) ?? (sheet.day as Painting | undefined)) : undefined;
     }
     default:
@@ -113,17 +114,18 @@ export function segmentAt(segments: readonly WaveSegment[], local: number): numb
   return k;
 }
 
-/** The sheet a trader stands on in a segment: away from the viewer (screen y decreasing) the back, toward it the front, standing idle; "" for an animal. */
-export function sheetOf(kind: string, s: WaveSegment | undefined): string {
-  if (kind !== "trader") return "";
-  if (s?.state !== "walk") return ".idle";
-  return s.to[1] < s.from[1] ? ".walkBack" : ".walk";
-}
+/** Whether a role's walk is drawn pose by pose: its strip then holds its rest too (gait.ts WALK). */
+export const drawsWalk = (role: string): boolean => {
+  const walk = at(art.actorSheets, role, "walk");
+  return walk?.frames === WALK.frames;
+};
 
-/** The first frame of a plan animal's sheet: its painting with the frame size and the frames' grid. */
-export function animalFrameOf(configId: string, light: "day" | "night"): Painting | undefined {
-  const sheet = at(art.animalSheets, configId);
-  const day = sheet?.[light] as Painting | undefined;
+/** The first frame of a plan actor's sheet: its painting with the frame size and the frames' grid. A trader's falls back to its day painting. */
+export function actorFrameOf(visual: string, light: "day" | "night"): Painting | undefined {
+  const sheet = actorSheetOf(visual);
+  const day = (sheet?.[light] ?? (visual.includes(".") ? sheet?.day : undefined)) as
+    | Painting
+    | undefined;
   return (
     day && {
       ...day,

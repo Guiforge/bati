@@ -6,19 +6,21 @@
   "styles": ["stroller", "brisk"],
   "sheets": {
     "walk": {
-      "day": "assets/images/village/iso/pieces/villageois_farmer_face.webp",
-      "night": "assets/images/village/iso/pieces/villageois_farmer_face.webp",
-      "frames": 1,
+      "day": "assets/images/village/iso/marche/farmer.webp",
+      "night": "assets/images/village/iso/marche/farmer.webp",
+      "frames": 17,
       "fps": 8,
-      "anchor": [384, 736],
+      "anchor": [64, 177],
+      "scale": 1.5,
       "production": true
     },
     "walkBack": {
-      "day": "assets/images/village/iso/pieces/villageois_farmer_face.webp",
-      "night": "assets/images/village/iso/pieces/villageois_farmer_face.webp",
-      "frames": 1,
+      "day": "assets/images/village/iso/marche/farmer.webp",
+      "night": "assets/images/village/iso/marche/farmer.webp",
+      "frames": 17,
       "fps": 8,
-      "anchor": [384, 736],
+      "anchor": [64, 177],
+      "scale": 1.5,
       "production": true
     },
     "idle": {

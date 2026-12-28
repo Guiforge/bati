@@ -444,21 +444,21 @@ describe("a clock that stops mid-wave", () => {
   });
 
   test(
-    "a life extended by a touch ends off a wave boundary and leaves no commit and no timer",
+    "a life extended by a touch ends on a wave border and leaves no commit and no timer",
     async () => {
       jest.replaceProperty(content.mapMeta.quality.rich, "lifeAfterTouchMs", LIFE);
       await render(<VillageMap input={input()} life={on} />);
       await settle();
       await advance(7300);
       await fireEvent(screen.getByTestId("village-map", { hidden: true }), "touchStart");
-      // the life ends on the first rest pose LIFE after the touch (lifeTarget): one cycle past it is enough, and each
+      // the life ends on the first wave border LIFE after the touch (lifeEnd): LIFE and two cycles is past it, and each
       // simulated second of frames costs (G8L-29: 2 * LIFE was 360 s of frames at rich and crossed the 60 s timeout)
-      await advance(LIFE + cycleMs());
-      // the premise: the life ended inside the last wave, not on a wave boundary
+      await advance(LIFE + 2 * cycleMs());
+      // touched at 7300 on a chain from 0: lifeTarget is 70000, the next border 75000, the end of the last wave
       const last = lastProps().plan;
       assert(last);
-      expect(villageRuntime.t).toBeGreaterThan(last.startMs);
-      expect(villageRuntime.t).toBeLessThan(waveTarget(last.startMs));
+      expect(villageRuntime.t).toBe(75000);
+      expect(villageRuntime.t).toBe(waveTarget(last.startMs));
       await advance(200);
       expect(jest.getTimerCount()).toBe(0);
       mockSeen.commits = 0;

@@ -126,7 +126,8 @@
       "at": ["place:fire"],
       "from": 1,
       "needs": null,
-      "image": "gags/gag_chien_saucisses"
+      "image": "gags/gag_chien_saucisses",
+      "motion": "tug"
     },
     {
       "id": "fishes",
@@ -214,7 +215,8 @@
       "at": "place:fire",
       "pose": "dog_thief",
       "figures": 1,
-      "mirror": null
+      "mirror": null,
+      "oneDayIn": 5
     },
     {
       "id": "tiny_catch",

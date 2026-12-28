@@ -13,15 +13,8 @@ import { createHash } from "node:crypto";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import {
-  anchorOf,
-  animalFrameOf,
-  paintingOf,
-  segmentAt,
-  sheetOf,
-} from "@/components/village/engine/kinds/art";
-import * as content from "@/content/village/generated/index.node";
-import { gestureOf, gestureY, STEP_BOB, STEP_MS } from "@/src/engine/behaviour/gestures";
+import { actorFrameOf, drawsWalk, segmentAt } from "@/components/village/engine/kinds/art";
+import { sheetOf, WALK, walkCell } from "@/src/engine/behaviour/gait";
 import { pointAt, type WaveActor, type WavePlan } from "@/src/engine/behaviour/plan";
 import { AIR_SCALE, figureScale, footShadow } from "@/src/engine/scene/art";
 import { artPose } from "@/src/engine/scene/poses";
@@ -60,10 +53,7 @@ function appBox(
   foot: readonly [number, number],
 ) {
   const visual = `${a.configId}${sheet}`;
-  const art =
-    a.kind === "trader"
-      ? { ...paintingOf(a, visual, light), anchor: anchorOf(visual) }
-      : animalFrameOf(a.configId, light);
+  const art = actorFrameOf(visual, light);
   if (!art?.anchor) throw new Error(`no art for ${visual}`);
   const [fw, fh] = art.frame ?? [art.w ?? 0, art.h ?? 0];
   const layer = { w: fw, h: fh, key: "" };
@@ -71,21 +61,12 @@ function appBox(
     { anchor: [art.anchor[0], art.anchor[1]], day: layer, night: layer },
     [foot[0], foot[1]],
     light,
-    figureScale(a.kind),
+    figureScale(a.kind) * (art.scale ?? 1),
   );
 }
 const near = (got: object, want: object) => {
   const g = got as Record<string, number>;
   return Object.entries(want).map(([k, v]) => Math.abs((g[k] ?? Number.NaN) - (v as number)) <= 1);
-};
-
-/** The walk's bob PlanActor adds to translateY: gestureY of the smith's segment at `local` (-STEP_BOB at 2000 ms). */
-const smithBob = (local: number) => {
-  const seg = actorOf(day, "trader:smith").segments.find(
-    (s) => local >= s.t0 && local < s.t0 + s.durationMs,
-  );
-  assert(seg);
-  return gestureY(gestureOf(content, "smith"), seg, local);
 };
 
 describe("actorsAt: what the app draws at time t", () => {
@@ -95,22 +76,30 @@ describe("actorsAt: what the app draws at time t", () => {
     const want = pointAt(smith, 2000);
     expect(want).toEqual([100, 70]);
     expect(near({ x: d.foot[0], y: d.foot[1] }, { x: want[0], y: want[1] })).toEqual([true, true]);
-    expect(
-      near(d.box, appBox(smith, ".walkBack", "day", [want[0], want[1] + smithBob(2000)])),
-    ).toEqual([true, true, true, true]);
+    // GAIT: the poses step, so the box neither bobs nor leans
+    expect(near(d.box, appBox(smith, ".walk", "day", want))).toEqual([true, true, true, true]);
+    expect(d.deg).toBe(0);
   });
 
+  // GAIT: one strip holds the rest and both views, so the sheet stays and the cell moves: rest, back, front
   test.each([
-    [500, ".idle"],
-    [2000, ".walkBack"],
-    [4000, ".walk"],
-  ])("the smith's sheet at %i ms into the wave is the app's: %s", (local, sheet) => {
-    const smith = actorOf(day, "trader:smith");
-    const d = drawOf(day, "day", S + local, "trader:smith");
-    expect(d.sheet).toBe(sheetOf("trader", smith.segments[segmentAt(smith.segments, local)]));
-    expect(d.sheet).toBe(sheet);
-    expect(d.visual).toBe(`smith${sheet}`);
-  });
+    [500, ".walk", WALK.rest, WALK.rest],
+    [2000, ".walk", WALK.back, WALK.back + WALK.poses - 1],
+    [4000, ".walk", WALK.front, WALK.front + WALK.poses - 1],
+  ])(
+    "the smith's sheet at %i ms into the wave is the app's: %s, cells %i to %i",
+    (local, sheet, from, to) => {
+      const smith = actorOf(day, "trader:smith");
+      const d = drawOf(day, "day", S + local, "trader:smith");
+      const seg = smith.segments[segmentAt(smith.segments, local)];
+      expect(d.sheet).toBe(sheetOf("trader", seg, drawsWalk("smith")));
+      expect(d.frame).toBe(walkCell(seg, local));
+      expect(d.frame).toBeGreaterThanOrEqual(from);
+      expect(d.frame).toBeLessThanOrEqual(to);
+      expect(d.sheet).toBe(sheet);
+      expect(d.visual).toBe(`smith${sheet}`);
+    },
+  );
 
   test("an idle trader, a cat and the birds: sheets, boxes at their points, one frame of a sheet", () => {
     const at = S + 500;
@@ -125,11 +114,11 @@ describe("actorsAt: what the app draws at time t", () => {
       drawOf(day, "day", at, birds.id),
     ];
     expect(got.map((d) => [d.sheet, d.visual])).toEqual([
-      [".idle", "sage.idle"],
+      [".walk", "sage.walk"],
       ["", "cat"],
       ["", "birds"],
     ]);
-    expect(near(got[0]?.box ?? {}, appBox(sage, ".idle", "day", [-60, 100]))).toEqual([
+    expect(near(got[0]?.box ?? {}, appBox(sage, ".walk", "day", [-60, 100]))).toEqual([
       true,
       true,
       true,
@@ -153,8 +142,8 @@ describe("actorsAt: what the app draws at time t", () => {
 
   test("a contact shadow is footShadow at the foot for a figure, none for an air actor", () => {
     const d = drawOf(day, "day", S + 2000, "trader:smith");
-    // the shadow is a child of the host, so it moves with the bob
-    const want = footShadow([d.foot[0], d.foot[1] + smithBob(2000)], d.box.w);
+    // the shadow is a child of the host, at its feet
+    const want = footShadow([d.foot[0], d.foot[1]], d.box.w);
     expect(near(d.shadow ?? {}, want)).toEqual([true, true, true, true]);
     expect(drawOf(day, "day", S + 500, "air:birds@0,0").shadow).toBeNull();
   });
@@ -210,18 +199,6 @@ describe("actorsAt: what the app draws at time t", () => {
       true,
     ]);
   });
-
-  // gestures.ts: a walk segment bobs by -STEP_BOB * |sin(pi * round(duration / 377) * d / duration)| dp; PlanActor adds it to translateY
-  test("a trader inside a walk segment has its box.y offset by gestureY at that t", () => {
-    const smith = actorOf(day, "trader:smith");
-    const seg = smith.segments[1];
-    assert(seg);
-    const bob = gestureY(gestureOf(content, "smith"), seg, 2000);
-    expect(bob).toBeCloseTo(-STEP_BOB, 5);
-    const d = drawOf(day, "day", S + 2000, "trader:smith");
-    const rest = appBox(smith, ".walkBack", "day", pointAt(smith, 2000));
-    expect(Math.abs(d.box.y - (rest.y + bob))).toBeLessThanOrEqual(0.01);
-  });
 });
 
 describe("drawScene paints the actors", () => {
@@ -251,15 +228,14 @@ describe("drawScene paints the actors", () => {
       () => [],
       (a) => actors[a.id] ?? null,
     );
-  const red = { "trader:smith": solid(RED) };
+  // the smith's cell is not square: a painting of its shape fills the box
+  const red = { "trader:smith": solid(RED, 172, 195) };
 
-  // G8L-19c: a step leans the figure (rotate), so the box is read at a foot's landing, where bob and lean are both 0
   test("the trader is painted at its box, which stands at pointAt(t), within 1 px", () => {
     const smith = actorOf(day, "trader:smith");
     const seg = smith.segments[1];
     assert(seg);
-    const steps = Math.max(1, Math.round(seg.durationMs / STEP_MS));
-    const land = seg.t0 + Math.round(seg.durationMs / steps);
+    const land = seg.t0 + seg.durationMs / 2;
     const r = draw(empty, day, S + land, red);
     const reds: [number, number][] = [];
     for (let y = 0; y < r.h; y++)
@@ -267,7 +243,7 @@ describe("drawScene paints the actors", () => {
         if (r.data[(y * r.w + x) * 4] === 255 && r.data[(y * r.w + x) * 4 + 2] === 0)
           reds.push([x, y]);
     const [xs, ys] = [reds.map((p) => p[0]), reds.map((p) => p[1])];
-    const box = appBox(smith, ".walkBack", "day", pointAt(smith, land));
+    const box = appBox(smith, ".walk", "day", pointAt(smith, land));
     expect(
       [
         Math.min(...xs) + B.x - box.x,
@@ -279,16 +255,17 @@ describe("drawScene paints the actors", () => {
   });
 
   test("a walker whose rank puts it behind the building is drawn under it", () => {
-    // local 2000: rank 0, the first static entity is drawn after it; (100, 40) is in both boxes
+    // local 2000: rank 0, the first static entity is drawn after it; (100, 55) is in both boxes
     const r = draw(scene, day, S + 2000, red);
     // below the building (it ends at y 60) the walker shows, so it is drawn at all
-    expect([px(r, 100, 40), px(r, 100, 70)]).toEqual([BLUE, RED]);
+    expect([px(r, 100, 55), px(r, 100, 70)]).toEqual([BLUE, RED]);
   });
 
   test("a walker in front of the building, rank 1, covers it where they overlap", () => {
-    // G8L-33: the smith's box is 2/3 of the painting's, its top at y 41.3 at the foot (100, 100): (100, 50) is in both
-    expect(px(draw(scene, day, S + 500, red), 100, 50)).toEqual(RED);
-    expect(px(draw(scene, day, S + 4000, red), 130, 60)).toEqual(RED);
+    // GAIT: a strip's cell is trimmed to the figure, 20.6 dp over its foot, so both points are read on the way down past the
+    // building (which ends at y 60)
+    expect(px(draw(scene, day, S + 3300, red), 110, 40)).toEqual(RED);
+    expect(px(draw(scene, day, S + 4000, red), 130, 55)).toEqual(RED);
   });
 
   test("a shadow is painted under the figure at its foot, and nowhere far from it", () => {

@@ -2,8 +2,6 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
-import { fieldsAt } from "@/content/village/generated/fields";
-import { groundAt } from "@/content/village/generated/ground";
 import * as content from "@/content/village/generated/index.node";
 import { maskOf } from "@/content/village/generated/masks";
 import { staticOrder } from "@/content/village/generated/order";
@@ -95,13 +93,7 @@ function expectedEntry(quality: QualityLevel, tweak?: (r: BudgetReport) => void)
         h,
       };
       for (let zoomLevel = 0; zoomLevel <= top; zoomLevel++) {
-        const r = budget(
-          scene,
-          plan,
-          quality,
-          { light, ...ENV, zoomLevel, zone, villageLevel: n },
-          { ...content, groundAt, fieldsAt, roadsAt, shadowsOf },
-        );
+        const r = budget(scene, plan, quality, { light, ...ENV, zoomLevel, zone }, content);
         tweak?.(r);
         reports.push({ zoom: zoomLevel, r });
       }
@@ -280,7 +272,7 @@ describe("budget command output", () => {
     expect(out.ok).toBe(true);
   });
 
-  // G7-05: the ground is baked tile images; only the cast shadows stay vector
+  // G7-05: the ground is baked tile images; V01 (2026-12-27): the cast shadows too, in the skirts, so no ground Svg is left
   // G8L-06: the night lost its code pools' paths, so the worst light is now the day's
   test("--quality all: the rich path views are the level 12 night ones, under the shared ceiling", () => {
     const out = parse(runOnce(["budget", "--quality", "all", "--json"]).stdout) as {
@@ -361,46 +353,50 @@ describe("budget command output", () => {
   // 2026-12-04, owner: standard mountedAnimatedHosts 123 to 124, twelve villagers at level 12 (phone measure M15)
   // PR4 (2026-12-21, pending the owner's yes): standard mountedAnimatedHosts 124 to 125, the golden mill's sails
   // turn at ranks 9 and 10 (one rotate host at levels 9 to 12; rich measures 125 too). Not measured on a phone.
+  // V01 (2026-12-27): the flat shadow Svgs of the ground tiles are deleted (every building's skirt bakes its shadow), so
+  // the five Svg lines come down to the margin rule on the measure (12 night: 93 path views, 52 Svgs, drawn 0.592 rich
+  // and 0.038 standard and lite, largest 0.002 standard and lite): pathViews 160 to 103, svgCount 66 to 58,
+  // svgDrawnScreens and totalSvgBitmapScreens to 0.66 and 0.05, largestSvgScreens 0.18 to 0.01 standard and lite
   const TODAY = {
     lite: {
       activeAnimatedHosts: 79,
       animatedSvgChildren: 0,
       dimmedImageHosts: 55,
       distinctDecodePairs: 54,
-      largestSvgScreens: 1,
+      largestSvgScreens: 0.01,
       mountedAnimatedHosts: 115,
-      pathViews: 160,
-      svgCount: 100,
-      svgDrawnScreens: 1.4,
-      totalSvgBitmapScreens: 1.4,
+      pathViews: 103,
+      svgCount: 58,
+      svgDrawnScreens: 0.05,
+      totalSvgBitmapScreens: 0.05,
       walkersPerWave: 2,
       familiesAtOnce: 4,
     },
     rich: {
-      activeAnimatedHosts: 88,
+      activeAnimatedHosts: 85, // 2026-12-27: 88 before, the campfire stoker rig left (80 -> 77)
       animatedSvgChildren: 4,
       dimmedImageHosts: 55,
       distinctDecodePairs: 59,
-      largestSvgScreens: 1,
+      largestSvgScreens: 0.4,
       mountedAnimatedHosts: 125,
-      pathViews: 160,
-      svgCount: 100,
-      svgDrawnScreens: 2.04,
-      totalSvgBitmapScreens: 2,
+      pathViews: 103,
+      svgCount: 58,
+      svgDrawnScreens: 0.66,
+      totalSvgBitmapScreens: 0.66,
       walkersPerWave: 4,
       familiesAtOnce: 6,
     },
     standard: {
-      activeAnimatedHosts: 86,
+      activeAnimatedHosts: 85, // 2026-12-27: 86 before, same rig
       animatedSvgChildren: 2,
       dimmedImageHosts: 55,
       distinctDecodePairs: 52,
-      largestSvgScreens: 1,
+      largestSvgScreens: 0.01,
       mountedAnimatedHosts: 125,
-      pathViews: 160,
-      svgCount: 100,
-      svgDrawnScreens: 1.4,
-      totalSvgBitmapScreens: 1.4,
+      pathViews: 103,
+      svgCount: 58,
+      svgDrawnScreens: 0.05,
+      totalSvgBitmapScreens: 0.05,
       walkersPerWave: 3,
       familiesAtOnce: 6,
     },

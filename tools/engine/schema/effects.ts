@@ -19,8 +19,15 @@ const SHAPES = {
     rest: z.int().nonnegative(),
   },
   // `art`: an effect sheet (a `sheet` preset) whose painted cells the particles draw instead of soft discs; `pole`: a
-  // flame's post under it, dp (a standing torch), G8L-19c
-  particles: { particle: text, count, size: pos, art: text.optional(), pole: pos.optional() },
+  // flame's post under it, dp (a standing torch), G8L-19c; `post`: that post's painting, an effect sheet of one cell
+  particles: {
+    particle: text,
+    count,
+    size: pos,
+    art: text.optional(),
+    pole: pos.optional(),
+    post: text.optional(),
+  },
   glow: { light: text.optional(), breath: num.optional() },
   // `art`: the image a building turns about the entry's hand point, a key of its images (a windmill's sails, G8L-27);
   // shortcut: the turn itself is motion.ts sailTurn, turnsPerCycle and restShare state it and nothing reads them; read

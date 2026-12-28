@@ -25,16 +25,17 @@ const DRAWN = [
   // (that hen was hidden too), -4,-1 and -4,-2 on its top edge. No barn hen stands at 12 until the barn has a free cell.
   // 2026-12-04: the hall's cat and the apprentice leave at 12 since the dropped resting figures move instead of
   // vanishing (placements.ts relocate): two more buildings have a resident, which a trader and an animal keep off
+  // 2026-12-28: farmer, porter, smith and squire before, moved by the shared places and seats of the movement lot
+  // (trade.json sharedPlaces, trade.ts): every trade still comes round over the days
   "trader:acolyte",
+  "trader:apprentice",
   "trader:champion",
-  "trader:farmer",
+  "trader:guard",
   "trader:herbalist",
-  "trader:porter",
-  "trader:smith",
-  "trader:squire",
+  "trader:mason",
 ];
 // the trader the edit tests move or delete: one the wave at 12 seats
-const PICKED = "trader:smith";
+const PICKED = "trader:champion";
 
 describe("compareBoxes on actor ids", () => {
   test("an actor missing on one side, or off by more than 1 px, is a disagreement", () => {

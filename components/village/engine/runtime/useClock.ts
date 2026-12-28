@@ -9,7 +9,7 @@ import {
   withTiming,
 } from "react-native-reanimated";
 import { scheduleOnRN } from "react-native-worklets";
-import { LIFE_EASE_MS, lifeTarget, restPose } from "@/src/engine/core/time";
+import { LIFE_EASE_MS, lifeEnd, restPose } from "@/src/engine/core/time";
 import type { QualityLevel } from "@/src/engine/scene/types";
 import * as content from "../content";
 import { bridgeClock, installedBridge } from "../dev/bridge";
@@ -134,9 +134,12 @@ export function useClock(
   // Plain JS: its timing config is an object literal, not allowed in a worklet.
   const start = () => {
     const from = t.get();
-    const target = lifeTarget(from, life);
     // A stopped clock (life over, or a mode ended the wave) starts a new chain; a touch mid-life only extends it.
-    if (from >= end.get()) first.set(from);
+    const fresh = from >= end.get();
+    // `first` is never read back after being set: a shared value written from JS is not there yet.
+    const head = fresh ? from : first.get();
+    if (fresh) first.set(from);
+    const target = lifeEnd(head, from, life);
     end.set(target);
     // Linear at the clock's own speed, then the last LIFE_EASE_MS (or all of a shorter life) out-quad over twice the time.
     // Out-quad opens at slope 1 over its double duration: no kink where the two meet. The callback is on the

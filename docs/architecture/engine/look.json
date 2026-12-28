@@ -290,19 +290,19 @@
   "building:forge": {
     "day": {
       "floating": 0,
-      "largestFlat": 0.056,
-      "nearBlack": 0.001,
+      "largestFlat": 0.038,
+      "nearBlack": 0,
       "skirt": true,
-      "valueRange": 0.368,
-      "warmAccent": 0.214
+      "valueRange": 0.378,
+      "warmAccent": 0.206
     },
     "night": {
       "floating": 0,
-      "largestFlat": 0.066,
+      "largestFlat": 0.059,
       "nearBlack": 0.009,
       "skirt": true,
-      "valueRange": 0.3,
-      "warmAccent": 0.22
+      "valueRange": 0.333,
+      "warmAccent": 0.231
     }
   },
   "building:fountain": {

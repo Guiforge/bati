@@ -21,6 +21,8 @@ const pose = z.strictObject({
   // behaviour/facing.ts: false keeps the painting as drawn (two talkers, a lit well block); the side it looks at, right unless said
   mirror: z.literal(false).optional(),
   faces: z.enum(["left", "right"]).optional(),
+  // effects/motion.ts tugLean: the painting leans back and forth about its feet; absent, a still figure only breathes
+  motion: z.literal("tug").optional(),
 });
 
 const story = z.strictObject({
@@ -30,6 +32,8 @@ const story = z.strictObject({
   pose: id,
   figures: z.union([z.literal(1), z.literal(2)]),
   mirror: z.boolean().nullable(),
+  // an easter egg: one drawn day of every this many, before the day's other stories, at its next seat each time
+  oneDayIn: z.int().min(2).optional(),
 });
 
 /** The `byBand` rules: weights only on groups and poses the file has. */

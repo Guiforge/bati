@@ -58,7 +58,7 @@ export const YARD_LAY = { opacity: 1, back: [-1.05, -0.35], edge: 6, paint: [0.1
 // The high road (option A) stands on the grand route over the stream: a yard of earth would cover the water and the road.
 // shortcut: a table read off the stills; derive it from a paving mask of the land paint if one is ever painted.
 export const YARD_PAVED: Readonly<Record<string, readonly string[]>> = {
-  campfire: ["mythic"],
+  campfire: ["mythic", "great_fire_10", "great_fire_11", "great_fire_12"],
   high_road: ["rough", "solid", "grand", "legendary", "mythic"],
 };
 const RENDER_DIR = path.join(ROOT, "tools/render");

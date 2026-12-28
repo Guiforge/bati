@@ -778,7 +778,6 @@ describe("typed content exports and a scene without casts", () => {
     // G8L-77 to 82: a keep or monument crown entry
     "buildings.ts:Crown",
     "compose.ts:ComposeOptions",
-    "costs.ts:PathContent",
     "costs.ts:RenderCost",
     "costs.ts:SvgBox", // 54af171f3: the render audit's real Svg boxes
     "decode.ts:DecodeEnv",

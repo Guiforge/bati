@@ -80,15 +80,15 @@
   },
   "12/night": {
     "steps": {
-      "content": 3.91,
-      "compose.ground": 0.353,
-      "compose.buildings": 0.374,
-      "compose.shadows": 0.0387,
-      "compose.decor": 0.131,
-      "compose.skirts": 0.108,
-      "compose.order": 2.08,
-      "planWave": 1.17,
-      "budget": 3.51
+      "content": 3.71,
+      "compose.ground": 0.316,
+      "compose.buildings": 0.4,
+      "compose.shadows": 0.0374,
+      "compose.decor": 0.117,
+      "compose.skirts": 0.104,
+      "compose.order": 2.2,
+      "planWave": 1.32,
+      "budget": 3.15
     },
     "layers": {
       "world": {
@@ -101,9 +101,9 @@
       },
       "ground": {
         "views": 84,
-        "svgs": 8,
-        "paths": 52,
-        "drawnScreens": 1.2723044397463001,
+        "svgs": 0,
+        "paths": 0,
+        "drawnScreens": 0,
         "decodedMb": 63.40412902832031,
         "animatedHosts": 3
       },
@@ -124,12 +124,12 @@
         "animatedHosts": 0
       },
       "objects": {
-        "views": 368,
+        "views": 351,
         "svgs": 0,
         "paths": 0,
         "drawnScreens": 0,
-        "decodedMb": 84.41270065307617,
-        "animatedHosts": 90
+        "decodedMb": 84.10721588134766,
+        "animatedHosts": 88
       },
       "air": {
         "views": 0,
@@ -151,7 +151,7 @@
         "views": 81,
         "svgs": 52,
         "paths": 93,
-        "drawnScreens": 0.03762606640965055,
+        "drawnScreens": 0.039105799378186805,
         "decodedMb": 0,
         "animatedHosts": 32
       }

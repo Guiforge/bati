@@ -284,7 +284,11 @@ describe("planWave, depth", () => {
     // 2026-12-01/02, bisected on the seeds: the Dec 1 layout moves (34217/3996 at f46409f5d, 33764/3641 by 6fc0d3640),
     // then 846e8aab1, the bake of the armory, watchtower, dragon lair, observatory and arena moves (39825/7431: longer
     // routes behind the moved buildings), af7e4aead (the high road's old corner closed, 39832/7411) and 1d1020845 (lot S)
-    expect([walks.length, walks.length - early.length]).toEqual([39847, 7611]);
+    // 2026-12-27 (39847/7611 before): planTrades keeps a goal shut while an earlier mover still works on it and sends
+    // movers and chats to cells no painting covers (trade.ts), so other routes; with the old trade.ts the old pin holds
+    // 2026-12-27 (39924/7380 before): villagers walk at half the pace (styles.json) and go round a trader who stands, so
+    // fewer and longer legs in a wave; the rule above holds on every one of them
+    expect([walks.length, walks.length - early.length]).toEqual([28869, 3039]);
   });
 });
 

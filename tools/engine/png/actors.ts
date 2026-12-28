@@ -1,5 +1,6 @@
 // The plan's traders, animals and birds as the app draws them at time t: position from plan.ts's worklets, sheet from kinds/art.ts, depth from the segments' ranks.
 import * as content from "@/content/village/generated/index.node";
+import { sheetOf, WALK, walkCell } from "@/src/engine/behaviour/gait";
 import { gestureOf, gestureRotate, gestureY } from "@/src/engine/behaviour/gestures";
 import { frameAt } from "@/src/engine/behaviour/life";
 import {
@@ -20,7 +21,7 @@ export type ActorDraw = {
   id: string;
   kind: "trader" | "animal" | "air";
   configId: string;
-  /** The sheet drawn: a trader's `.idle`, `.walk` or `.walkBack` (kinds/art.ts sheetOf), "" for an animal or a bird. */
+  /** The sheet drawn: a trader's `.idle`, `.walk` or `.walkBack` (gait.ts sheetOf), "" for an animal or a bird. */
   sheet: string;
   /** The art key of the visual: `${configId}${sheet}` for a trader, configId for an animal or a bird. */
   visual: string;
@@ -38,7 +39,7 @@ export type ActorDraw = {
   alpha: number;
   /** The figure turned about its box's centre, degrees clockwise: PlanActor's rotate (a step's lean, a work swing). */
   deg: number;
-  /** The sheet cell drawn: a bird's wing beat (frameAt, as Body's SheetImage), 0 for the rest. */
+  /** The sheet cell drawn: a bird's wing beat (frameAt), a walker's pose (walkCell), 0 for the rest. */
   // shortcut: an animal's png draws cell 0 while the app slides it too; give it frameAt when a capture needs its pose
   frame: number;
 };
@@ -56,26 +57,22 @@ const segmentAt = (segments: readonly WaveSegment[], local: number): number => {
   return k;
 };
 
-// shortcut: copy of kinds/art.ts sheetOf, same reason and upgrade as segmentAt
-const sheetOf = (kind: string, s: WaveSegment | undefined): string => {
-  if (kind !== "trader") return "";
-  if (s?.state !== "walk") return ".idle";
-  return s.to[1] < s.from[1] ? ".walkBack" : ".walk";
-};
+type Sheets = Record<string, Record<string, Sheet> | undefined>;
+const actorSheets = () => content.actorSheetsConfig() as unknown as Sheets;
 
-// shortcut: copy of kinds/art.ts paintingOf (a trader: a one-frame sheet) and animalFrameOf (the light's own painting), same reason and upgrade as segmentAt
+// shortcut: copy of kinds/art.ts drawsWalk and actorFrameOf (a trader falls back to its day painting), same reason and upgrade as segmentAt
+const drawsWalk = (a: Pick<WaveActor, "kind" | "configId">) =>
+  a.kind === "trader" && actorSheets()[a.configId]?.walk?.frames === WALK.frames;
 export function actorArt(
   a: Pick<ActorDraw, "kind" | "configId" | "sheet">,
   light: "day" | "night",
 ): { art: Art; sheet: Sheet } | undefined {
   if (a.kind === "trader") {
-    const sheets = (
-      content.actorSheetsConfig() as unknown as Record<string, Record<string, Sheet>>
-    )[a.configId];
+    const sheets = actorSheets()[a.configId];
     const name = a.sheet.slice(1);
     // a role without a walkBack sheet walks backward on its walk sheet
     const sheet = sheets?.[name] ?? (name === "walkBack" ? sheets?.walk : undefined);
-    const art = sheet?.frames === 1 ? (sheet[light] ?? sheet.day) : null;
+    const art = sheet?.[light] ?? sheet?.day;
     return sheet && art ? { art, sheet } : undefined;
   }
   const sheet = (content.animalSheetsConfig() as unknown as Record<string, Sheet | undefined>)[
@@ -85,34 +82,34 @@ export function actorArt(
   return sheet && art ? { art, sheet } : undefined;
 }
 
-/** A bird's wing beat on the clock, as Body's SheetImage slides it; cell 0 for the rest. */
-const beatOf = (a: WaveActor, local: number, fps: number) =>
-  a.kind === "air" ? frameAt(a.steps, local, fps) : 0;
-
-/** A trader stands on its painting as the app does (no sheet scale), an animal at its sheet's (Actor.tsx figureOf). */
-const sheetScale = (kind: string, s: Sheet) => (kind === "trader" ? 1 : (s.scale ?? 1));
+/** The cell drawn, as Body slides it: a bird's wing beat on the clock, the pose of a drawn walk; cell 0 for the rest. */
+const cellOf = (a: WaveActor, act: WaveSegment | undefined, local: number, fps: number) => {
+  if (a.kind === "air") return frameAt(a.steps, local, fps);
+  return drawsWalk(a) ? walkCell(act, local) : 0;
+};
 
 const drawOf = (a: WaveActor, local: number, light: "day" | "night"): ActorDraw | null => {
   if (a.kind === "air" && !nodeHasArt(a.configId, light)) return null; // a firefly: lights.ts draws it
-  const sheet = sheetOf(a.kind, a.segments[segmentAt(a.segments, local)]);
+  const drawn = drawsWalk(a);
+  const sheet = sheetOf(a.kind, a.segments[segmentAt(a.segments, local)], drawn);
   const found = actorArt({ kind: a.kind, configId: a.configId, sheet }, light);
   if (!found) return null;
-  const { art, sheet: info } = found;
-  const [fw, fh] = a.kind === "trader" ? [art.w, art.h] : info.frame;
+  const { sheet: info } = found;
+  const [fw, fh] = info.frame;
   const foot = pointAt(a, local);
   const layer = { w: fw, h: fh, key: "" };
   const rest = artPose(
     { anchor: info.anchor, day: layer, night: layer },
     foot,
     light,
-    figureScale(a.kind) * sheetScale(a.kind, info),
+    figureScale(a.kind) * (info.scale ?? 1),
   );
-  // PlanActor adds gestureY to translateY, the shadow and the figure with it
+  // a drawn walk steps by its poses; a still one: PlanActor adds gestureY to translateY, the shadow and the figure with it
   // shortcut: the gesture's scale is not drawn (the pick's crouch), so png is off by it inside a pick; add it to drawTurned when a capture shows it
   // as PlanActor: only a step moves a figure (G8L-19c), a work segment stands still
   const act = activeSegment(a.segments, local);
   const seg = act?.state === "walk" ? act : undefined;
-  const gesture = a.kind === "trader" && seg ? gestureOf(content, a.configId) : null;
+  const gesture = a.kind === "trader" && seg && !drawn ? gestureOf(content, a.configId) : null;
   const bob = gesture && seg ? gestureY(gesture, seg, local) : 0;
   const box = { ...rest, y: rest.y + bob };
   return {
@@ -127,7 +124,7 @@ const drawOf = (a: WaveActor, local: number, light: "day" | "night"): ActorDraw 
     found,
     alpha: veilAlpha(a.veils, local),
     deg: gesture && seg ? gestureRotate(gesture, seg, local) : 0,
-    frame: beatOf(a, local, info.fps),
+    frame: cellOf(a, act, local, info.fps),
     rank:
       a.kind === "air"
         ? null

@@ -12,7 +12,6 @@
         { "at": "hand:hearth_mythic", "fromFlame": 1, "use": "light.hearth" },
         { "at": "hand:sign_smoke_small_mythic", "count": 3, "use": "smoke.small" },
         { "at": "hand:sign_sparks_mythic", "use": "embers.great" },
-        { "at": "hand:g8l25_stoker_mythic", "use": "rig.stoker" },
         { "at": "hand:great_fire_cup_0", "count": 1, "use": "brazier.small" },
         { "at": "hand:great_fire_cup_1", "count": 1, "use": "brazier.small" },
         { "at": "hand:great_fire_cup_2", "count": 1, "use": "brazier.small" },
@@ -75,7 +74,6 @@
         { "at": "hand:hearth_mythic", "fromFlame": 1, "use": "light.hearth" },
         { "at": "hand:sign_smoke_small_mythic", "count": 3, "use": "smoke.small" },
         { "at": "hand:sign_sparks_mythic", "use": "embers.great" },
-        { "at": "hand:g8l25_stoker_mythic", "use": "rig.stoker" },
         { "at": "hand:great_fire_cup_0", "count": 1, "use": "brazier.small" },
         { "at": "hand:great_fire_cup_1", "count": 1, "use": "brazier.small" },
         { "at": "hand:great_fire_cup_2", "count": 1, "use": "brazier.small" },
@@ -138,7 +136,6 @@
         { "at": "hand:hearth_mythic", "fromFlame": 1, "use": "light.hearth" },
         { "at": "hand:sign_smoke_small_mythic", "count": 3, "use": "smoke.small" },
         { "at": "hand:sign_sparks_mythic", "use": "embers.great" },
-        { "at": "hand:g8l25_stoker_mythic", "use": "rig.stoker" },
         { "at": "hand:great_fire_cup_0", "count": 1, "use": "brazier.small" },
         { "at": "hand:great_fire_cup_1", "count": 1, "use": "brazier.small" },
         { "at": "hand:great_fire_cup_2", "count": 1, "use": "brazier.small" },
@@ -298,7 +295,6 @@
       "until": { "rank": 9 },
       "use": "rig.cook"
     },
-    { "at": "hand:g8l25_stoker_mythic", "from": { "rank": 9 }, "use": "rig.stoker" },
     {
       "at": "hand:g8l65_torch_left_grand",
       "count": 1,

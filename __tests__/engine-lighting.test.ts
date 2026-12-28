@@ -98,7 +98,7 @@ describe("lights constants", () => {
 });
 
 describe("ambiance costs", () => {
-  const row = (svgs: readonly ("pose" | "tile")[]) => ({
+  const row = (svgs: readonly "pose"[]) => ({
     hostViews: 1,
     animatedHosts: 0,
     fabricProps: 0,

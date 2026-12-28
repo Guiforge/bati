@@ -22,11 +22,12 @@ import { LIT_DIR, MOON_RIM, unrimGround } from "./trophy-light";
  * graded and lit as the grass round it, shows through: the painted edge stones and the moon's rim on them stood as a
  * pale lilac cut-out round every plate by night (the quarry, the windmill, the tent). */
 // `back`: how far behind the footprint's back sides the plate's own outline still counts as ground (its painted yard
-// runs past the footprint; a roof or a wall's top stands far higher on screen)
+// runs past the footprint). 0: at 16 it reached the roof of a low building (the archery range at 2, the first halls),
+// whose ridge faded and left white specks in the air
 // R3 night: `edgeTone`, the night ground's own colour (measured on the atelier's t11 night ground ring), which a faded edge pixel's
 // RGB is pulled to as its alpha falls: partly transparent, it never reads lighter than the ground under it (the pale ragged
 // fringe the moon rim and the lit stones left in the RGB of the pixels the fade only made transparent)
-export const PLATE = { feather: 6, fade: 5, back: 16, edgeTone: [30, 38, 46] } as const;
+export const PLATE = { feather: 6, fade: 5, back: 0, edgeTone: [30, 38, 46] } as const;
 
 const CODEC = path.join(ROOT, "tools/render/codec.mjs");
 

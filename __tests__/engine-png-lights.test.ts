@@ -31,8 +31,9 @@ const DOORS: Record<number, [string, number, number][]> = {
   // G8L-49: walkers are capped by quality.json walkersPerWave (standard 3)
   12: [
     ["building:champion_arena/door", 24, -120],
-    ["building:farm/door", -216, 72],
+    // 2026-12-28: farm (-216, 72) before, the shared places of the movement lot (trade.json sharedPlaces)
     ["building:well/door", 0, 228],
+    ["building:armory/door", 192, 300],
   ],
 };
 // wave 6: none since G8L-19c (WOW rule 2: a flier with no painting was a code-drawn dot); the grove's two before, at

@@ -43,7 +43,7 @@ const rigsAt = (n: number, light: "day" | "night") => {
 
 describe("who works where", () => {
   const at = (n: number) => rigsAt(n, "day").map((r) => `${r.building} ${r.use}`);
-  test("level 1: the soldier at his dummy, the woman at the well, the cook; level 12: the smith and the stoker", () => {
+  test("level 1: the soldier at his dummy, the woman at the well, the cook; level 12: the smith, and nobody poking the paving under the great fire's bowl", () => {
     expect(at(1)).toEqual(
       expect.arrayContaining([
         "training_dummy rig.spar",
@@ -51,7 +51,9 @@ describe("who works where", () => {
         "campfire rig.cook",
       ]),
     );
-    expect(at(12)).toEqual(expect.arrayContaining(["forge rig.smith.left", "campfire rig.stoker"]));
+    expect(at(12)).toEqual(expect.arrayContaining(["forge rig.smith.left"]));
+    // the bowl burns far above a poker's reach: he stoked the stone beside a pedestal
+    expect(at(12).filter((x) => x.startsWith("campfire "))).toEqual([]);
   });
 
   // The fountain's water carrier is a rig.water.left entry per stage; the mythic stage (base 9 and 10) has none.

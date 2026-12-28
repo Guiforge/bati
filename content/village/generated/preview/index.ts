@@ -3,53 +3,53 @@
 export function previewAt(level: number, light: "day" | "night"): number | null {
   switch ([level, light].join("-")) {
     case "1-day":
-      return require("./9a1caea13dbcabca.webp");
+      return require("./602b7f00e3665c03.webp");
     case "1-night":
-      return require("./7917f2ac4934b754.webp");
+      return require("./7bb104abcbb2af1e.webp");
     case "2-day":
-      return require("./14f661506fddba00.webp");
+      return require("./a83fee15eb4b2a4c.webp");
     case "2-night":
-      return require("./2c1e2163127ea99b.webp");
+      return require("./17245cf830ea7a14.webp");
     case "3-day":
-      return require("./ca772a94abd8e5f8.webp");
+      return require("./2eaf84bf4647558e.webp");
     case "3-night":
-      return require("./43f8c230c5c90250.webp");
+      return require("./ce658bd0c8bafaa2.webp");
     case "4-day":
-      return require("./1bed2bc9fa883282.webp");
+      return require("./cddef3dda447337c.webp");
     case "4-night":
-      return require("./664a3e413b8b83b6.webp");
+      return require("./f666d9b60df16656.webp");
     case "5-day":
-      return require("./d49db8749b9fee23.webp");
+      return require("./176dc99e7a9acd23.webp");
     case "5-night":
-      return require("./64ca458a4393e9a2.webp");
+      return require("./15f76e3f33dc6d25.webp");
     case "6-day":
-      return require("./954f8367fc3b2a43.webp");
+      return require("./638664919e9eafa1.webp");
     case "6-night":
-      return require("./5118635a6d112034.webp");
+      return require("./eb84670968582f48.webp");
     case "7-day":
-      return require("./49faeaa9a2005770.webp");
+      return require("./a6661ca683e36817.webp");
     case "7-night":
-      return require("./95efc01a612c0dc3.webp");
+      return require("./8a43b9dc89ff97c7.webp");
     case "8-day":
-      return require("./ea8473255fefe5b6.webp");
+      return require("./95b2a54f17e11032.webp");
     case "8-night":
-      return require("./19df4ec8dd7f83e4.webp");
+      return require("./1ed10ad6d86ed043.webp");
     case "9-day":
-      return require("./f253f5c7aa25ed19.webp");
+      return require("./c92e84241f39c282.webp");
     case "9-night":
-      return require("./c2ba793b4574bb68.webp");
+      return require("./f5386229f92f2293.webp");
     case "10-day":
-      return require("./16b1a53743534e5a.webp");
+      return require("./baa427cc9069b1a4.webp");
     case "10-night":
-      return require("./6568415ce45239a4.webp");
+      return require("./58dee25ea305052a.webp");
     case "11-day":
-      return require("./d56a57f87b12bc06.webp");
+      return require("./cda245bb53b29137.webp");
     case "11-night":
-      return require("./85bf23c46d794c36.webp");
+      return require("./17988b2a5ffd16ec.webp");
     case "12-day":
-      return require("./78114cc9ffb4cb1e.webp");
+      return require("./f204597075fb0a13.webp");
     case "12-night":
-      return require("./aa2d079b29ff454e.webp");
+      return require("./4317549446c20fb7.webp");
     default:
       return null;
   }

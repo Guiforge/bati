@@ -424,7 +424,7 @@ function twinkle(
   return field === "scale" ? 1 : look.alpha * (0.2 + 0.8 * Math.max(0, Math.sin(TAU * u)) ** 2);
 }
 
-/** Rising (smoke, sparks, embers, runes, magic): in and out softly, a wobble across; smoke fades in, a spark starts bright. */
+/** Rising (smoke, sparks, embers, runes, magic): in and out softly, a wobble across. */
 function rising(
   look: ParticleLook,
   u: number,
@@ -433,14 +433,18 @@ function rising(
   field: ParticleField,
 ): number {
   "worklet";
+  // smoke drifts as it climbs, u squared: a linear drift carried the old puff off before the new one showed
   if (field === "dx")
-    return look.drift * u + (look.rise < 0 ? 0 : (2 + 3 * u) * Math.sin(TAU * u * 1.5 + s));
+    return (
+      look.drift * (smoke ? u * u : u) +
+      (look.rise < 0 ? 0 : (2 + 3 * u) * Math.sin(TAU * u * 1.5 + s))
+    );
   // smoke leaves its pot slowly, then climbs: with two layers half a loop apart, a linear climb left the lowest puff
   // up to half the rise above the pot (a detached column), and u squared parked a full puff there, a grey blob
   if (field === "dy") return -look.rise * (smoke ? 0.3 * u + 0.7 * u * u : u);
-  // a puff is born at half its size and unseen, so the pot shows a wisp, never a blob; it fades in over a quarter loop
+  // a puff is born at half its size and unseen, so the pot shows a wisp, never a blob; it fades in over a sixth of a loop
   if (field === "scale") return smoke ? 0.5 + (look.grow - 0.5) * u : 1 + (look.grow - 1) * u;
-  return look.alpha * Math.min(1, (smoke ? 4 : 6) * u) * (1 - u);
+  return look.alpha * Math.min(1, 6 * u) * (1 - u);
 }
 
 /** One field of particle `n` of `count` at clock `t`: its offset from the effect's point in dp, its size factor, or its opacity (0 to 1). A number per call: a worklet allocates nothing. */
@@ -467,7 +471,7 @@ export function particleAt(
   return rising(look, u, s, particle === "smoke", field);
 }
 
-type Candidate = Pick<EffectCandidate, "id" | "use" | "kind" | "at" | "points" | "count">;
+type Candidate = Pick<EffectCandidate, "id" | "use" | "kind" | "at" | "points" | "count" | "post">;
 type Presets = Readonly<Record<string, EffectsContent | undefined>>;
 
 /** G8L-51: the ground lights baked into the night ground and yards (tools/engine/night-light.ts), never drawn as discs. */
@@ -556,20 +560,18 @@ export type EffectDisc = DiscLook & {
   under?: true;
   art?: string;
   cell?: number;
-  /** A standing torch's post under its flame, dp tall from the flame's foot (a dark wood bar, POLE_LOOK). */
+  /** A standing torch's post under its flame, dp tall from the flame's foot, and its painting (an effect sheet). */
   pole?: number;
+  post?: string;
   /** A rig's part (G8L-25): its whole painting (`art`, no cell) in the `size` square centred on x, y, turned `deg`
    * clockwise about that centre, mirrored across when `flip`. */
   deg?: number;
   flip?: true;
 };
 
-/** A torch's post: a bar this wide, in dark wood by light (rawColors). */
-export const POLE_LOOK = {
-  width: 1.6,
-  day: "isoRempartBoisSombre",
-  night: "isoRempartBoisNuitSombre",
-} as const;
+/** The box of a torch's post about its flame's foot, dp: every post is painted on one 100 x 200 canvas at 16 px a dp, its
+ * foot on the last row, set half a dp past the `pole` so it bites the ground; the cloth or the coals reach up into the flame. */
+export const postBox = (pole: number) => ({ x: -3.125, y: pole - 12, w: 6.25, h: 12.5 });
 
 /** Every disc a building's seated effects draw at clock `t`, in map dp: what png draws, what the app's hosts animate. */
 export function discsAt(
@@ -622,7 +624,7 @@ export function discsAt(
       ...(art
         ? { art, cell: preset.particle === "flame" ? flameCell(t, seedOf(c.id)) : d.cell }
         : {}),
-      ...(preset.pole ? { pole: preset.pole } : {}),
+      ...(preset.pole && c.post ? { pole: preset.pole, post: c.post } : {}),
       // a whole painting, not a cell of a 4 x 2 sheet: png draws it as a rig's part, unturned at the rest pose
       ...(isTongue(preset.particle) ? { deg: 0 } : {}),
     }));
@@ -692,8 +694,8 @@ function rigDiscs(
 
 // G8L-25, villagers at work as cut-outs: one painted figure split into parts, each part a square centred on its joint,
 // turned and slid by eased worklets of the clock. Every frame is the same paint, so nothing hops, and the motion is as
-// smooth as the frame rate. Every period divides cycleMs; a rig's phase only ever falls inside its
-// loop's rest hold, so at a rest pose (reduced motion, the clock's rest) every rig stands as painted.
+// smooth as the frame rate. Every loop's base period divides cycleMs, but rigPeriod stretches it by seed: a rig stands as
+// painted at the clock's 0 (its phase falls inside the rest hold), and wherever its loop stands at any later rest pose.
 // G8L-25b: a part may hang on a parent part (`parent`, an earlier part): the body leans about the hips and the arms and
 // the tool go with it, so the whole person works, not only the tool.
 
@@ -811,6 +813,20 @@ export function breathScale(t: number, phase: number): number {
   "worklet";
   const amp = BREATH.amp * Math.min(1, Math.max(0, t / BREATH.periodMs));
   return 1 + amp * (0.5 - 0.5 * Math.cos(2 * Math.PI * (t / BREATH.periodMs + phase)));
+}
+
+/**
+ * A tug of war (the cook and Tiggy over the sausages): the whole painting leans about the feet, the cook's heave to the
+ * left, then the cat's slower pull back. The period divides cycleMs, so a rest pose stands painted exact.
+ */
+export const TUG = { periodMs: 2500, deg: 5 } as const;
+
+/** The tug's lean at clock `t` (ms), degrees of skewX: 0 at clock 0 and at each period, like breathScale's growth. */
+export function tugLean(t: number): number {
+  "worklet";
+  const a = (2 * Math.PI * t) / TUG.periodMs;
+  const amp = TUG.deg * Math.min(1, Math.max(0, t / TUG.periodMs));
+  return amp * (0.8 * Math.sin(a) + 0.3 * Math.sin(2 * a));
 }
 
 /** The share of its loop where a blow lands: a burst's sparks start there. */

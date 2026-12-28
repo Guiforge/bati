@@ -4,7 +4,7 @@ import type { WavePlan } from "@/src/engine/behaviour/plan";
 import { HALO_STEP, haloTable } from "@/src/engine/effects/halo";
 import {
   FLAME_LIFT,
-  POLE_LOOK,
+  postBox,
   SAIL_SKEW_DEG,
   SAIL_SQUASH,
   sailTurn,
@@ -271,13 +271,6 @@ export function fillMask(
     });
   }
   return mask;
-}
-
-/** Pixels covered by any polygon filled alone: the union does not depend on winding. */
-function unionMask(w: number, h: number, polys: Pt[][]): Uint8Array {
-  const union = new Uint8Array(w * h);
-  for (const poly of polys) fillMask(w, h, [poly], union);
-  return union;
 }
 
 /** Is the point within r of the segment a-b? */
@@ -689,18 +682,6 @@ function drawLook(r: Raster, view: AmbianceView, frame: Box): void {
   );
 }
 
-/** One flat layer for every entity's shadow, so overlaps never double. */
-function shadowLayer(r: Raster, scene: Scene, bounds: Box, k: number): void {
-  const all = Object.values(scene.layers)
-    .flat()
-    .flatMap((e) =>
-      (e.traits?.shadow ?? []).map((p) =>
-        p.map(([x, y]): Pt => [(x - bounds.x) * k, (y - bounds.y) * k]),
-      ),
-    );
-  if (all.length) fillToken(r, unionMask(r.w, r.h, all), "isoOmbrePeinte");
-}
-
 /** The world floor under every tile. */
 function fillFloor(r: Raster, colourValue: string, area: Box): void {
   const { c, a } = parseColour(colourValue);
@@ -760,8 +741,7 @@ function actorPainter(
  * The scene on a canvas of ceil(bounds) px: the ground tiles, then each layer in LAYERS order, entities in array order.
  * `parts(entity)` lists the entity's non-body slot parts in slot order, then its effects at rest; a part flagged `under`
  * (before the body in slot order) draws beneath the body, every other over it, later over earlier. Without it only bodies draw.
- * Also drawn here: `traits.shadow` polygons of every entity as one flat isoOmbrePeinte layer (after `ground`, before
- * `paintedForest`), cloudShadow ellipses (isoOmbreNuage at 0.13), the day's ambiance veil, then the look.
+ * Also drawn here: cloudShadow ellipses (isoOmbreNuage at 0.13), the day's ambiance veil, then the look.
  */
 export function drawScene(
   input: PngInput,
@@ -801,7 +781,6 @@ export function drawScene(
         local,
         k,
         input.fxArt,
-        input.light,
       );
   };
   // `dst`: the canvas, or G8L-61's lifted copy of the selected building (drawn again over the focus), `bare`: its painted
@@ -853,7 +832,6 @@ export function drawScene(
     claimsAfter(out, input, local, layer);
     // G8L-61: over the focus and the halo, the selected building again, brightened and rimmed (Overlay.tsx Lifted)
     if (layer === "cloudShadows") liftSelected(out, input, k, body, ownLights);
-    if (layer === "ground") afterGround(out, input, bounds, k, t, local);
   }
   return out;
 }
@@ -1328,18 +1306,6 @@ export function drawLight(r: Raster, l: NightLight, local: (b: Box) => Box, k: n
 const lightsOf = (input: PngInput, t: number): NightLight[] =>
   input.plan ? lightsAt(input.scene, input.plan, input.light, t) : [];
 
-/** Over the ground layer: the buildings' cast shadows. */
-function afterGround(
-  r: Raster,
-  input: PngInput,
-  bounds: Box,
-  k: number,
-  _t: number,
-  _local: (b: Box) => Box,
-): void {
-  shadowLayer(r, input.scene, bounds, k);
-}
-
 /** The fireflies float over the air layer's entities. */
 function afterLayer(
   r: Raster,
@@ -1351,18 +1317,10 @@ function afterLayer(
   if (layer === "air") drawLights(r, lights, (l) => l.kind === "firefly", local, k);
 }
 
-/** A standing torch's post: from the flame's foot (its cell's centre lowered by FLAME_LIFT) down `pole` dp. */
-function drawPole(r: Raster, l: NightLight, local: (b: Box) => Box, light: "day" | "night"): void {
-  const foot = l.y + FLAME_LIFT * l.size;
-  const box = local({ x: l.x - POLE_LOOK.width / 2, y: foot, w: POLE_LOOK.width, h: l.pole ?? 0 });
-  const { c, a } = colour(POLE_LOOK[light]);
-  for (let y = Math.max(0, Math.round(box.y)); y < Math.min(r.h, Math.round(box.y + box.h)); y++)
-    for (
-      let x = Math.max(0, Math.round(box.x));
-      x < Math.min(r.w, Math.round(box.x + Math.max(1, box.w)));
-      x++
-    )
-      blend(r, (y * r.w + x) * 4, c, a);
+/** A standing torch's post, at its flame's foot (its cell's centre lowered by FLAME_LIFT). */
+function drawPost(r: Raster, art: Raster, l: NightLight, local: (b: Box) => Box): void {
+  const b = postBox(l.pole ?? 0);
+  drawArt(r, art, local({ ...b, x: l.x + b.x, y: l.y + FLAME_LIFT * l.size + b.y }), 0);
 }
 
 function drawLights(
@@ -1372,7 +1330,6 @@ function drawLights(
   local: (b: Box) => Box,
   k: number,
   fxArt?: PngInput["fxArt"],
-  light: "day" | "night" = "day",
 ): void {
   for (const l of lights) {
     if (!pick(l) || (l.alpha ?? 1) <= 0) continue;
@@ -1381,21 +1338,21 @@ function drawLights(
       // a painted light (a cell, a rig's part) has no disc look: without its painting it draws nothing, as the app would
       // (drawn as a disc, its missing blur made every pixel it reached NaN, then 0: it erased the door lantern under it)
       const sheet = fxArt?.(l.art);
-      if (sheet) drawPainted(r, sheet, l, local, k, light);
+      const post = l.post && fxArt?.(l.post);
+      if (post) drawPost(r, post, l, local);
+      if (sheet) drawPainted(r, sheet, l, local, k);
     }
   }
 }
 
-/** A painted light: a standing torch's post under its cell, a rig's part turned, or an effect sheet's cell. */
+/** A painted light: a rig's part turned, or an effect sheet's cell. */
 function drawPainted(
   r: Raster,
   sheet: Raster,
   l: NightLight,
   local: (b: Box) => Box,
   k: number,
-  light: "day" | "night",
 ): void {
-  if (l.pole) drawPole(r, l, local, light);
   if (l.deg !== undefined) drawPart(r, sheet, l, local);
   else drawCell(r, sheet, l, local({ x: l.x, y: l.y, w: 0, h: 0 }), k);
 }

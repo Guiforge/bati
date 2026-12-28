@@ -48,6 +48,7 @@ import {
   type Selection,
   ticksReach,
   ticksShown,
+  ticksSide,
   underTitle,
 } from "@/src/engine/scene/overlay";
 import type { Entity, Scene } from "@/src/engine/scene/types";
@@ -168,6 +169,8 @@ function Coin({
   const look = coinLook(gold);
   const { text, size } = coinFigure(mark, d);
   const ticks = coinTickPaths(mark, d);
+  // Android clips an Svg to its size: the outer ticks of a five-rank arc pass the coin's sides
+  const side = ticksSide(mark, d);
   // the figures' middle on the disc's: Noto Sans' ascender is 1.069 em, a figure 0.72 em tall on the baseline
   const at = d / 2 + 0.36 * size - 1.069 * size;
   const l = d * MEDAL.laurel;
@@ -194,11 +197,21 @@ function Coin({
         <Animated.View
           pointerEvents="none"
           style={[
-            { position: "absolute", left: 0, top: 0, width: d, height: ticksReach(d) },
+            {
+              position: "absolute",
+              left: -side,
+              top: 0,
+              width: d + 2 * side,
+              height: ticksReach(d),
+            },
             tickStyle,
           ]}
         >
-          <Svg width={d} height={ticksReach(d)}>
+          <Svg
+            width={d + 2 * side}
+            height={ticksReach(d)}
+            viewBox={`${-side} 0 ${d + 2 * side} ${ticksReach(d)}`}
+          >
             <Path d={ticks.halo} fill={rawColors.isoInk} fillOpacity={0.7} />
             <Path d={`${ticks.filled} ${ticks.hollow}`} fill={rawColors.gold100} />
           </Svg>

@@ -117,55 +117,12 @@ const SQ = (x0: number, y0: number, x1: number, y1: number): [number, number][] 
 ];
 
 describe("drawScene, shadows", () => {
-  test("a traits.shadow polygon darkens a pixel under it: isoOmbrePeinte over the ground, exact within 1", () => {
+  test("V01: a traits.shadow polygon draws nothing, the building's skirt bakes its shadow", () => {
     const r = draw(
       { ground: [floor], objects: [shadowed("s", SQ(4, 4, 12, 12))] },
       { ...RED_FLOOR, s: null },
     );
-    expect(near(px(r, 8, 8), over(rawColors.isoOmbrePeinte, RED))).toEqual(YES);
-    expect(px(r, 15, 15)).toEqual(RED);
-    expect(px(r, 8, 8)[0]).toBeLessThan(px(r, 15, 15)[0]);
-  });
-
-  test("two entities whose shadows overlap give single alpha in the overlap, not double", () => {
-    const r = draw(
-      { objects: [shadowed("a", SQ(2, 2, 12, 12)), shadowed("b", SQ(8, 8, 18, 18))] },
-      { a: null, b: null },
-    );
-    const alpha = Math.round(token(rawColors.isoOmbrePeinte).a * 255);
-    expect([px(r, 4, 4)[3], px(r, 10, 10)[3], px(r, 16, 16)[3]]).toEqual([alpha, alpha, alpha]);
-  });
-
-  test("two overlapping shadow polygons of opposite winding still give single alpha across their union, no hole", () => {
-    const cw = SQ(2, 2, 12, 12);
-    const ccw = [...SQ(8, 8, 18, 18)].reverse();
-    const r = draw({ objects: [shadowed("a", cw), shadowed("b", ccw)] }, { a: null, b: null });
-    const alpha = Math.round(token(rawColors.isoOmbrePeinte).a * 255);
-    expect([px(r, 4, 4)[3], px(r, 10, 10)[3], px(r, 16, 16)[3], px(r, 1, 1)[3]]).toEqual([
-      alpha,
-      alpha,
-      alpha,
-      0,
-    ]);
-  });
-
-  test("the shadow layer draws after ground and before paintedForest and objects", () => {
-    const tree = ent("tree", "paintedForest", [0, 0, 20, 20]);
-    const r = draw(
-      {
-        ground: [floor],
-        paintedForest: [tree],
-        objects: [shadowed("s", SQ(0, 0, 20, 20)), ent("body", "objects", [10, 10, 6, 6])],
-      },
-      { ...RED_FLOOR, tree: solid(1, 1, BLUE), s: null, body: solid(1, 1, GREEN) },
-    );
-    // the forest covers the shadow; the object above both stays its own colour
-    expect([px(r, 2, 2), px(r, 12, 12)]).toEqual([BLUE, GREEN]);
-    const bare = draw(
-      { ground: [floor], objects: [shadowed("s", SQ(0, 0, 20, 20))] },
-      { ...RED_FLOOR, s: null },
-    );
-    expect(near(px(bare, 2, 2), over(rawColors.isoOmbrePeinte, RED))).toEqual(YES);
+    expect(px(r, 8, 8)).toEqual(RED);
   });
 
   test("a cloud shadow is an ellipse inscribed in its pose at isoOmbreNuage 0.13, nothing at its corner", () => {
@@ -549,6 +506,7 @@ const sha = (b: Buffer) => createHash("sha256").update(b).digest("hex");
 const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), "engine-png-layers-"));
 
 describe("png of the G4-20 fixtures", () => {
+  // 2026-12-27: shadow 52a86f8d... -> 1f857f86... and cloud 5acc04fc... -> 4cecd49e..., V01 alone: with the flat shadow layer back both old hashes hold
   withRender.each([
     "level-6-night-shadow.json",
     "level-6-day-cloud.json",
@@ -562,13 +520,16 @@ describe("png of the G4-20 fixtures", () => {
     expect(sha(first)).toBe(HASHES[key]);
   });
 
-  withRender("the night fixture with its shadows removed is another picture", () => {
+  withRender("V01: the night fixture with its shadow polygons removed is the same picture", () => {
     const input = load("level-6-night-shadow.json");
     const bare: PngInput = JSON.parse(JSON.stringify(input));
-    for (const e of Object.values(bare.scene.layers).flat())
-      delete (e.traits as { shadow?: unknown }).shadow;
+    const casters = Object.values(bare.scene.layers)
+      .flat()
+      .filter((e) => e.traits.shadow);
+    expect(casters.length).toBeGreaterThan(0);
+    for (const e of casters) delete (e.traits as { shadow?: unknown }).shadow;
     const cacheDir = tmp();
-    expect(sha(png(bare, { cacheDir }))).not.toBe(sha(png(input, { cacheDir })));
+    expect(sha(png(bare, { cacheDir }))).toBe(sha(png(input, { cacheDir })));
   });
 });
 

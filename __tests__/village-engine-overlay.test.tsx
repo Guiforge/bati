@@ -7,6 +7,7 @@ import { Overlay } from "@/components/village/engine/layers/Overlay";
 import { footprintCorners, type MomentDraw } from "@/components/village/engine/runtime/moment";
 import { resetVillageRuntime } from "@/components/village/engine/runtime/villageRuntime";
 import { VillageMap } from "@/components/village/engine/VillageMap";
+import { FLAME_LIFT } from "@/src/engine/effects/motion";
 import type { BuildingId } from "@/src/engine/scene/types";
 import { sceneOf, villageInput } from "@/tools/engine/scene-cmd";
 
@@ -452,5 +453,54 @@ describe("the stage moment's dust reads the placed corners, it does not search t
   test("Moment given an id and corners places a puff centred on each", async () => {
     await render(<Moment id={entity.id} corners={corners} t={makeMutable(300)} />);
     expect(centres(entity.id)).toEqual(want);
+  });
+});
+
+describe("visual audit: clipped ticks and flat torch posts", () => {
+  test("V13: every tick of a coin, halo included, is inside its Svg", async () => {
+    await render(<VillageMap input={input} />);
+    let past = 0;
+    for (const svg of all((n) => n.type === "RNSVGSvgView")) {
+      const halo = svg.queryAll(
+        (n) => n.type === "RNSVGPath" && String(n.props.d).startsWith("M"),
+        { includeSelf: false },
+      )[0];
+      // the ticks' Svg: two paths of discs, no viewBox-less coin rim
+      if (!halo || svg.props.vbHeight === undefined) continue;
+      const host = svg.parent;
+      if (!StyleSheet.flatten(host?.props.style)?.left) continue;
+      const xs = [...String(halo.props.d).matchAll(/[ML](-?[\d.]+) /g)].map((m) => Number(m[1]));
+      const min = Number(svg.props.minX);
+      expect(Math.min(...xs)).toBeGreaterThanOrEqual(min - 0.01);
+      expect(Math.max(...xs)).toBeLessThanOrEqual(min + Number(svg.props.vbWidth) + 0.01);
+      past += 1;
+    }
+    expect(past).toBeGreaterThan(0);
+  });
+
+  test("V20: every torch stands on a painted post, its foot on the ground, the three models in one village", async () => {
+    const drawn = async (light: "day" | "night") => {
+      const input = villageInput(1, light, null, "standard", 1);
+      // reduced motion seats the building effects at once, with no wave to wait for
+      await render(
+        <VillageMap
+          input={input}
+          life={{ focused: true, reducedMotion: true, fige: false, e2e: false, paused: false }}
+        />,
+      );
+      const flames = all((n) => /torch_post_\d+$/.test(String(n.props.testID ?? "")));
+      const posts = all((n) => String(n.props.testID ?? "").endsWith("/post"));
+      expect(posts.length).toBe(flames.length);
+      return posts.map((p) => {
+        const flame = flames.find((f) => `${f.props.testID}/post` === p.props.testID);
+        const [box, cell] = [p, flame].map((n) => StyleSheet.flatten(n?.props.style));
+        // the post's foot stands under the flame's cell, pole + half a dp below the flame's foot
+        const foot = Number(cell?.top) + Number(cell?.height) * (0.5 + FLAME_LIFT) + 9.5;
+        expect(Number(box?.top) + Number(box?.height)).toBeCloseTo(foot, 3);
+        return JSON.stringify(p.props.source);
+      });
+    };
+    expect(new Set(await drawn("night")).size).toBe(3);
+    expect(new Set(await drawn("day")).size).toBe(3);
   });
 });

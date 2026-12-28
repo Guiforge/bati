@@ -20,6 +20,7 @@ import { ROOT } from "@/tools/engine/format";
 import {
   bakeOneLight,
   DAY_PAINTED,
+  fireAmber,
   LIT_DIR,
   litImages,
   litJobs,
@@ -37,6 +38,10 @@ const sq = JSON.parse(fs.readFileSync(square, "utf8"));
 const rough = sq.rampart.pieces.rough;
 sq.rampart.pieces = { rough: { corner: rough.corner, run_gx: rough.run_gx } };
 fs.writeFileSync(square, JSON.stringify(sq));
+
+afterAll(() => {
+  fs.rmSync(ROOT, { recursive: true, force: true });
+});
 
 describe("litJobs", () => {
   test("each stage and crown visual of the kept buildings, both lights, then the rampart pieces", () => {
@@ -74,6 +79,19 @@ describe("bakeOneLight", () => {
   });
 });
 
+test("the great fire's lit cream turns amber by night, never green, and its dark stone is left alone", () => {
+  const px = new Uint8Array([240, 232, 205, 255, 60, 62, 70, 255]);
+  fireAmber(px);
+  const [r = 0, g = 0, b = 0] = px;
+  expect(r - g).toBeGreaterThan(30);
+  expect(g - b).toBeGreaterThan(30);
+  expect([...px.slice(4)]).toEqual([60, 62, 70, 255]);
+  const ledger = JSON.parse(fs.readFileSync(path.join(ROOT, "scripts/provenance.json"), "utf8"));
+  const how = (v: string) => ledger[`${LIT_DIR}/campfire/${v}.webp`].how;
+  expect(how("great_fire_10.nuit")).toMatch(/left out of the family pull/);
+  expect(how("great_fire_10.jour")).not.toMatch(/left out of the family pull/);
+});
+
 describe("what the generator reads back", () => {
   test("litImages points a visual at its baked copy when there is one", () => {
     const night = `${LIT_DIR}/campfire/rough.nuit.webp`;
@@ -95,8 +113,4 @@ describe("what the generator reads back", () => {
     );
     expect(litPiece("elsewhere.webp")).toBe("elsewhere.webp");
   });
-});
-
-afterAll(() => {
-  fs.rmSync(ROOT, { recursive: true, force: true });
 });

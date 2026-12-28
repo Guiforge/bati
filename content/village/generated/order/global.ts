@@ -70,7 +70,7 @@ export const order: readonly string[] = [
   "wall:castle_wall@17,14",
   "wall:castle_wall@16,16",
   "wall:castle_wall@17,15",
-  "decor:etendard_or_1@13,19",
+  "decor:etendard_or_1@14,18",
   "decor:lanterne_2@22,10",
   "wall:castle_wall@17,16",
   "building:keep",

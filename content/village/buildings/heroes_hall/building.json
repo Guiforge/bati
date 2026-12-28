@@ -37,6 +37,7 @@
       "count": 1,
       "from": { "rank": 1 },
       "until": { "rank": 3 },
+      "post": "fx.torch.basket",
       "use": "torch.post"
     },
     { "at": "hand:g8l19c_sconce_left_mythic", "count": 1, "from": { "rank": 5 }, "use": "torch" },
@@ -46,6 +47,7 @@
       "count": 1,
       "from": { "rank": 3 },
       "until": { "rank": 4 },
+      "post": "fx.torch.basket",
       "use": "torch.post"
     },
     {

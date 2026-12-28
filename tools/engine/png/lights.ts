@@ -36,8 +36,9 @@ export type NightLight = {
   /** A painted cell (G8L-19c): the effect sheet and its cell drawn in the `size` square instead of a disc. */
   art?: string;
   cell?: number;
-  /** A standing torch's post, dp tall under the flame's point. */
+  /** A standing torch's post, dp tall under the flame's point, and its painting. */
   pole?: number;
+  post?: string;
   /** A rig's part (G8L-25): the whole painting turned this many degrees about its square's centre, mirrored if `flip`. */
   deg?: number;
   flip?: true;

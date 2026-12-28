@@ -1,32 +1,13 @@
 import { PixelRatio } from "react-native";
-import Svg, { ClipPath, Defs, G, Path } from "react-native-svg";
-import type { Rect } from "@/src/engine/core/projection";
-import { shadowPathsByTile } from "@/src/engine/scene/costs";
 import { decodeSize } from "@/src/engine/scene/decode";
 import { bled, GROUND_RASTER } from "@/src/engine/scene/ground";
 import type { Entity, Scene, SceneInput } from "@/src/engine/scene/types";
 import { reportError } from "@/src/reportError";
-import { colourOf } from "../colour";
-import { groundRasterAt, mapMeta, shadowsOf } from "../content";
+import { groundRasterAt, mapMeta } from "../content";
 import { openDecodeCap, uriOf, useDecodeLevel } from "../kinds/art";
 import { MapImage as Image } from "../kinds/MapImage";
 import { Skirt } from "../kinds/Skirt";
 import { useHeldEntities } from "../runtime/useHeldEntities";
-
-/** One tile's Svg: absolute at the tile's rect, its viewBox the same rect. */
-function TileSvg({ id, rect: r, children }: { id: string; rect: Rect; children: React.ReactNode }) {
-  return (
-    <Svg
-      testID={id}
-      style={{ position: "absolute", left: r.x, top: r.y, width: r.w, height: r.h }}
-      width={r.w}
-      height={r.h}
-      viewBox={`${r.x} ${r.y} ${r.w} ${r.h}`}
-    >
-      {children}
-    </Svg>
-  );
-}
 
 /** One baked tile: its webp at its pose, decoded at the rest level's size; the reload contract is svgVariables. */
 function TileImage({
@@ -78,7 +59,6 @@ export function Ground({
   const level = input.village.villageLevel;
   const { tiles } = groundRasterAt(level, light);
   const entities = scene.layers.ground.filter((e) => e.configId === GROUND_RASTER);
-  const byTile = shadowPathsByTile(scene, shadowsOf);
   // a building's patch is mounted with it and stays, hidden, when a lower input drops it
   const held = useHeldEntities(scene.layers.ground);
   return (
@@ -93,29 +73,6 @@ export function Ground({
         .map((e) => (
           <Skirt key={e.id} entity={e} light={light} hidden={!held.isCurrent(e.id)} />
         ))}
-      {entities.map((e, i) => {
-        const paths = byTile.get(e.id) ?? [];
-        if (paths.length === 0) return null;
-        const r = e.pose;
-        const clip = `s-${i}`;
-        return (
-          <TileSvg key={`shadow:${e.id}`} id={`shadow:${e.id}`} rect={r}>
-            <Defs>
-              <ClipPath id={clip}>
-                {paths.map((d) => (
-                  <Path key={d} d={d} />
-                ))}
-              </ClipPath>
-            </Defs>
-            <G clipPath={`url(#${clip})`} clipRule="nonzero">
-              <Path
-                d={`M${r.x} ${r.y}H${r.x + r.w}V${r.y + r.h}H${r.x}Z`}
-                fill={colourOf("isoOmbrePeinte")}
-              />
-            </G>
-          </TileSvg>
-        );
-      })}
     </>
   );
 }

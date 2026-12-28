@@ -108,51 +108,31 @@ function loadContent(n: number) {
   // shortcut: maskOf keeps its decoded masks in a Map of its own module, so the content step never re-pays a mask decode; time it when a mask format change makes that cost matter.
 }
 
-const ADDITIVE = ["views", "svgs", "paths", "drawnScreens", "animatedHosts"] as const;
-
-/** One layer's counters, on a scene holding only it. The ground's also carry the shadows the other layers' casters throw into its tiles: whole scene minus the other layers. */
+/** One layer's counters, on a scene holding only it. */
 const countersOf = (
   scene: Scene,
   layer: (typeof LAYERS)[number],
   light: "day" | "night",
-  n: number,
   plan: WavePlan,
   screen: Screen,
 ) => {
-  const alone = (l: (typeof LAYERS)[number]) =>
-    ({
-      ...scene,
-      layers: {
-        ...(Object.fromEntries(LAYERS.map((k) => [k, []])) as unknown as Scene["layers"]),
-        [l]: scene.layers[l],
-      },
-    }) satisfies Scene;
-  // actors, walkers and door glows are objects', an effect is its owner's layer's
-  const planFor = (l: (typeof LAYERS)[number]): WavePlan => {
-    const owned = new Set(scene.layers[l].map((e) => e.id));
-    const objects = l === "objects";
-    return {
-      ...plan,
-      actors: objects ? plan.actors : [],
-      walkers: objects ? plan.walkers : [],
-      effectsOn: plan.effectsOn.filter((f) => owned.has(f.owner)),
-    };
+  const alone: Scene = {
+    ...scene,
+    layers: {
+      ...(Object.fromEntries(LAYERS.map((k) => [k, []])) as unknown as Scene["layers"]),
+      [layer]: scene.layers[layer],
+    },
   };
-  const own = budgetOf(
-    alone(layer),
-    planFor(layer),
-    light,
-    screen,
-    layer === "ground" ? n : undefined,
-  );
-  if (layer !== "ground") return own;
-  const whole = budgetOf(scene, plan, light, screen, n);
-  const others = LAYERS.filter((l) => l !== "ground").map((l) =>
-    budgetOf(alone(l), planFor(l), light, screen),
-  );
-  const out = { ...own };
-  for (const k of ADDITIVE) out[k] = whole[k] - others.reduce((t, o) => t + o[k], 0);
-  return out;
+  // actors, walkers and door glows are objects', an effect is its owner's layer's
+  const owned = new Set(scene.layers[layer].map((e) => e.id));
+  const objects = layer === "objects";
+  const planFor: WavePlan = {
+    ...plan,
+    actors: objects ? plan.actors : [],
+    walkers: objects ? plan.walkers : [],
+    effectsOn: plan.effectsOn.filter((f) => owned.has(f.owner)),
+  };
+  return budgetOf(alone, planFor, light, screen);
 };
 
 function budgetOf(
@@ -160,7 +140,6 @@ function budgetOf(
   plan: WavePlan,
   light: "day" | "night",
   { density, viewport }: Screen,
-  villageLevel?: number,
 ): Counters {
   const r = budget(
     scene,
@@ -172,9 +151,8 @@ function budgetOf(
       viewport,
       zoomLevel: 0,
       zone: scene.bounds,
-      ...(villageLevel === undefined ? {} : { villageLevel }),
     },
-    { ...content, shadowsOf },
+    content,
   );
   return {
     views: r.total.hostViews,
@@ -349,7 +327,7 @@ export function runProfile(argv: readonly string[], deps: ProfileDeps = {}): Res
     });
     const loaded = between(() => loadContent(n));
     const waved = between(() => planWave(waveInput));
-    const budgeted = between(() => budgetOf(scene, plan, light, screen, noGround ? undefined : n));
+    const budgeted = between(() => budgetOf(scene, plan, light, screen));
     return [
       ["content", loaded] as const,
       ...phases,
@@ -386,7 +364,7 @@ export function runProfile(argv: readonly string[], deps: ProfileDeps = {}): Res
   const layers = Object.fromEntries(
     LAYERS.filter((l) => !without.includes(l)).map((l) => [
       l,
-      countersOf(scene, l, light, n, plan, screen),
+      countersOf(scene, l, light, plan, screen),
     ]),
   );
 

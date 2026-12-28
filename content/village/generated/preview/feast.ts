@@ -3,29 +3,29 @@
 export function feastAt(level: number): number | null {
   switch (level) {
     case 1:
-      return require("./52992d6e6f24cffe.webp");
+      return require("./a9c667613bf344f1.webp");
     case 2:
-      return require("./19d247b6f55ab7d0.webp");
+      return require("./6560faffa7bdb586.webp");
     case 3:
-      return require("./1e3c23019fa2d63e.webp");
+      return require("./826d65b74fcc7eed.webp");
     case 4:
-      return require("./4d0717bc97d250fe.webp");
+      return require("./3f5ef8f38401f893.webp");
     case 5:
-      return require("./d0a1ee05b525f9f8.webp");
+      return require("./f6efd0ca7339f31e.webp");
     case 6:
-      return require("./84e7226f0d35e088.webp");
+      return require("./8fc4e6b9462db1c1.webp");
     case 7:
-      return require("./7cd93ae2089b03da.webp");
+      return require("./7476f0d0d2b12838.webp");
     case 8:
-      return require("./8f9290f9834ebe32.webp");
+      return require("./01cd945ee38d77e8.webp");
     case 9:
-      return require("./44ed1b7958b0543c.webp");
+      return require("./cfcfb02320ef0951.webp");
     case 10:
-      return require("./3d2bf332ef07b276.webp");
+      return require("./6bf6e4eb00a39e93.webp");
     case 11:
-      return require("./4f76e76ac49a9e70.webp");
+      return require("./4d5512131e0dcc0c.webp");
     case 12:
-      return require("./887c9f2cb8fb2fcd.webp");
+      return require("./b9e89517cc25a9dc.webp");
     default:
       return null;
   }

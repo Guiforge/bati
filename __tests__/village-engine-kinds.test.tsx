@@ -213,7 +213,7 @@ describe("kind table", () => {
       ...building,
       id: "inhabitant:test",
       kind: "inhabitant" as const,
-      slot: [{ part: "body" as const, visual: `${actor}.walk` }],
+      slot: [{ part: "body" as const, visual: `${actor}.idle` }],
     };
     await render(<Actor entity={e} light="night" hidden={false} />);
     const host = screen.getByTestId("inhabitant:test/body");

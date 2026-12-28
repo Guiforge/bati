@@ -1,22 +1,22 @@
 {
   "styles": {
     "brisk": {
-      "speed": 1.7,
+      "speed": 0.92,
       "pause": [600, 1400],
       "stop": 0
     },
     "quick": {
-      "speed": 2.1,
+      "speed": 1.05,
       "pause": [400, 900],
       "stop": 0
     },
     "stroller": {
-      "speed": 1.0,
+      "speed": 0.68,
       "pause": [2500, 4500],
       "stop": 0
     },
     "chatty": {
-      "speed": 1.3,
+      "speed": 0.8,
       "pause": [1000, 2000],
       "stop": 2500
     }

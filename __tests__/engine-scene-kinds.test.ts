@@ -7,6 +7,7 @@ import { buildOccupancy } from "@/src/engine/nav/occupancy";
 import {
   NIGHT_FIGURE_BRIGHTNESS,
   NIGHT_FLAG_BRIGHTNESS,
+  NIGHT_REST_BRIGHTNESS,
   nightBrightness,
 } from "@/src/engine/scene/art";
 import {
@@ -269,9 +270,9 @@ test.each(tables)(
 test("effectCost counts a seat as the app mounts it", () => {
   const fx = effectsConfig() as Record<string, EffectsContent>;
   const at = { kind: "particles" as const, count: 2 };
-  // a torch: its post, the flame's clip, the sliding host and the sheet image
+  // a torch: the flame's clip, the sliding host and the sheet image, and its post's painting
   expect(effectCost({ ...at, count: 1 }, fx["torch.post"], "night", true)).toStrictEqual(
-    cost(3, 1, [], 1),
+    cost(2, 1, [], 2),
   );
   // painted smoke: the layer host and a clip View and image per puff; unpainted, soft discs
   expect(effectCost(at, fx["smoke.small"], "day", true)).toStrictEqual(cost(3, 1, [], 2));
@@ -309,4 +310,10 @@ test("a red standard dims by night, a figure keeps its own factor, anything else
   expect(nightBrightness(e("decor", "etendard_1"), "day")).toBe(1);
   expect(nightBrightness(e("decor", "etendard_or_1"), "night")).toBe(1);
   expect(nightBrightness(e("trader", "smith"), "night")).toBe(NIGHT_FIGURE_BRIGHTNESS);
+  // the push-ups, painted in lighter colours than the walkers, glowed orange and red at the walkers' factor
+  const figure = (visual: string) =>
+    ({ ...e("inhabitant", "smith"), slot: [{ part: "body", visual }] }) as unknown as Entity;
+  expect(nightBrightness(figure("smith.pushups"), "night")).toBe(NIGHT_REST_BRIGHTNESS);
+  expect(nightBrightness(figure("smith.idle"), "night")).toBe(NIGHT_FIGURE_BRIGHTNESS);
+  expect(nightBrightness(figure("smith.pushups"), "day")).toBe(1);
 });

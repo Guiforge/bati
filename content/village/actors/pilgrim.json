@@ -6,19 +6,21 @@
   "styles": ["stroller", "chatty"],
   "sheets": {
     "walk": {
-      "day": "assets/images/village/iso/pieces/villageois_minstrel_face.webp",
-      "night": "assets/images/village/iso/pieces/villageois_minstrel_face.webp",
-      "frames": 1,
+      "day": "assets/images/village/iso/marche/minstrel.webp",
+      "night": "assets/images/village/iso/marche/minstrel.webp",
+      "frames": 17,
       "fps": 8,
-      "anchor": [384, 704],
+      "anchor": [64, 165],
+      "scale": 1.5,
       "production": true
     },
     "walkBack": {
-      "day": "assets/images/village/iso/pieces/villageois_minstrel_face.webp",
-      "night": "assets/images/village/iso/pieces/villageois_minstrel_face.webp",
-      "frames": 1,
+      "day": "assets/images/village/iso/marche/minstrel.webp",
+      "night": "assets/images/village/iso/marche/minstrel.webp",
+      "frames": 17,
       "fps": 8,
-      "anchor": [384, 704],
+      "anchor": [64, 165],
+      "scale": 1.5,
       "production": true
     },
     "idle": {

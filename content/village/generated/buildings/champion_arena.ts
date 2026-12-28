@@ -32,7 +32,13 @@ export const building: BuildingContent = {
   crowns: [],
   district: "training",
   effects: [
-    { at: "hand:g8l25_torch", count: 1, from: { rank: 1 }, use: "torch.post" },
+    {
+      at: "hand:g8l25_torch",
+      count: 1,
+      from: { rank: 1 },
+      post: "fx.torch.basket",
+      use: "torch.post",
+    },
     { at: "hand:g8l25_brazier", count: 1, from: { rank: 5 }, use: "brazier.small" },
   ],
   footprint: [3, 3],

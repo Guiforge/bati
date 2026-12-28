@@ -1,6 +1,6 @@
 /** @jest-environment node */
 import * as appContent from "@/components/village/engine/content";
-import { animalFrameOf } from "@/components/village/engine/kinds/art";
+import { actorFrameOf } from "@/components/village/engine/kinds/art";
 import { activeSegment, doorStops, planWave, waveInputFor } from "@/src/engine/behaviour/plan";
 import { DOOR_GLOW } from "@/src/engine/lighting/lights";
 import { appWave, lightsAt } from "@/tools/engine/png/lights";
@@ -62,7 +62,7 @@ describe.each([6, 12])("level %i at night: png's lights are the app's", (n) => {
   test("the fireflies are the plan's air actors with no night art", () => {
     const plan = appWave(n, "night");
     const want = plan.actors
-      .filter((a) => a.kind === "air" && !animalFrameOf(a.configId, "night"))
+      .filter((a) => a.kind === "air" && !actorFrameOf(a.configId, "night"))
       .map((a) => a.id);
     expect(
       lightsAt(scene(n), plan, "night", 0)

@@ -6,12 +6,15 @@ import {
   favouredTrade,
   placeCells,
   planTrades,
+  TRIP_CELLS,
   type TradeInput,
   type TradeMover,
+  type TradeSegment,
   type TradeWave,
   tradesShown,
 } from "@/src/engine/behaviour/trade";
-import { type Cell, cellKey, forEachCell, getCell } from "@/src/engine/core/grid";
+import { type Cell, cellKey, forEachCell, getCell, setCell } from "@/src/engine/core/grid";
+import { type Point, project } from "@/src/engine/core/projection";
 import { rngFromKey } from "@/src/engine/core/rng";
 import { astar } from "@/src/engine/nav/astar";
 import { hearthBack, walkerCosts } from "@/src/engine/roads/costs";
@@ -85,6 +88,30 @@ const places = (t: Trial, role: string): Cell[] => {
   );
 };
 
+/** t.costs as `m` is planned on them: every other trader's cell shut, whoever stands on its own start aside. */
+function costsFor(t: Trial, m: TradeMover): ReturnType<typeof walkerCosts> {
+  const costs = { ...t.costs, data: t.costs.data.slice() };
+  const k = t.wave.movers.indexOf(m);
+  const startOf = new Map(t.wave.movers.slice(k + 1).map((o) => [o.role, o.legs[0]?.[0] as Cell]));
+  const start = cellKey(m.legs[0]?.[0] as Cell);
+  for (const [role, c] of Object.entries(t.wave.ends)) {
+    const at = startOf.get(role) ?? c;
+    if (role !== m.role && cellKey(at) !== start) setCell(costs, at, Number.POSITIVE_INFINITY);
+  }
+  return costs;
+}
+/** A leg that ends on the road: nobody works there. */
+function isWay(m: TradeMover, leg: readonly Cell[]): boolean {
+  // the stops at the legs' ends, in order: a chat is on the way, never at its end
+  const goals = m.legs.map((l) => cellKey(l.at(-1) as Cell));
+  const stops = m.segments.filter((s, i) => {
+    if (s.state !== "act" || i === 0 || cellKey(s.from) !== goals[0]) return false;
+    goals.shift();
+    return true;
+  });
+  return !stops[m.legs.indexOf(leg)]?.work;
+}
+
 const costOf = (t: Trial, r: readonly Cell[]) =>
   r.slice(1).reduce((n, c) => n + (getCell(t.costs, c) ?? 0), 0);
 
@@ -100,14 +127,17 @@ const placeAt = (t: Trial, role: string, cell: Cell): Set<string> =>
     }),
   );
 
+// biome-ignore lint/complexity/noExcessiveCognitiveComplexity: one flat list of rules
 function legProblems(i: number, t: Trial, m: TradeMover): unknown[] {
   const bad: unknown[] = [];
   const s0 = t.input.start[m.role];
   if (m.legs.length < 1 || m.legs.length > trade.maxLegs)
     bad.push([i, m.role, "legs", m.legs.length]);
   if (s0 && cellKey(m.legs[0]?.[0] ?? [NaN, NaN]) !== cellKey(s0)) bad.push([i, m.role, "start"]);
+  const costs = costsFor(t, m);
   for (const leg of m.legs) {
-    const r = astar(t.costs, leg[0] as Cell, leg.at(-1) as Cell);
+    if (isWay(m, leg)) continue;
+    const r = astar(costs, leg[0] as Cell, leg.at(-1) as Cell);
     if (JSON.stringify(r) !== JSON.stringify(leg)) bad.push([i, m.role, "route"]);
   }
   let clock = 0;
@@ -120,57 +150,180 @@ function legProblems(i: number, t: Trial, m: TradeMover): unknown[] {
   return bad;
 }
 
+/** Where somebody who does `segments` is at `at`, dp. */
+function bodyAt(segments: readonly TradeSegment[], at: number): Point {
+  const s = segments.findLast((x) => x.t0 <= at) ?? (segments[0] as TradeSegment);
+  const u = Math.max(0, Math.min(1, (at - s.t0) / s.durationMs));
+  return project([s.from[0] + (s.to[0] - s.from[0]) * u, s.from[1] + (s.to[1] - s.from[1]) * u]);
+}
+/** Whether two of them come closer than `dp` in the wave. */
+const meet = (a: readonly TradeSegment[], b: readonly TradeSegment[], dp: number, from = 0) => {
+  for (let at = from; at <= 15000; at += 100) {
+    const [p, q] = [bodyAt(a, at), bodyAt(b, at)];
+    if (Math.hypot(p[0] - q[0], p[1] - q[1]) < dp) return true;
+  }
+  return false;
+};
+
+/** Whether a walk of `r` set out at `t0` meets none of the `earlier` movers. */
+function meetsNobody(
+  r: Cell[],
+  t0: number,
+  pace: number,
+  chat: number,
+  earlier: readonly TradeMover[],
+): boolean {
+  const stop = (c: Cell, at: number, ms: number): TradeSegment => ({
+    state: "act",
+    from: c,
+    to: c,
+    t0: at,
+    durationMs: ms,
+  });
+  const mid = Math.floor((r.length - 1) / 2);
+  let at = t0;
+  const segments: TradeSegment[] = at > 0 ? [stop(r[0] as Cell, 0, at)] : [];
+  for (let k = 0; k < r.length - 1; k++) {
+    if (k === mid && chat > 0) {
+      segments.push(stop(r[k] as Cell, at, chat));
+      at += chat;
+    }
+    segments.push({
+      state: "walk",
+      from: r[k] as Cell,
+      to: r[k + 1] as Cell,
+      t0: at,
+      durationMs: pace,
+    });
+    at += pace;
+  }
+  segments.push(stop(r.at(-1) as Cell, at, 20000));
+  return earlier.every((o) => !meet(o.segments, segments, 8, t0));
+}
+
+/** Why a leg that ends on the road is wrong: it must be the start of the route to a place that is too far or full. */
+function wayProblem(t: Trial, m: TradeMover, leg: Cell[], at: number, pace: number): string | null {
+  if (leg.length <= TRIP_CELLS) return "way too short";
+  const costs = costsFor(t, m);
+  const style = styles[m.style];
+  assert(style);
+  const { taken } = heldWhile(t, m);
+  const heads = places(t, m.role).some((c) => {
+    const open = { ...costs, data: costs.data.slice() };
+    setCell(open, c, 1);
+    const r = astar(open, leg[0] as Cell, c);
+    const n = (r?.length ?? 1) - 1;
+    const late = at + n * pace + (style.pause[0] ?? 0) > trade.horizonMs;
+    const long = late || (n > trade.longWalkCells && style.stop > 0);
+    return (
+      r !== null &&
+      (long || taken.has(cellKey(c))) &&
+      `${r.slice(0, leg.length).join(" ")}` === leg.join(" ")
+    );
+  });
+  return heads ? null : "way to nowhere";
+}
+
+/** What planTrades holds shut while it plans `m`, and until when an earlier mover acts on a cell. */
+function heldWhile(t: Trial, m: TradeMover) {
+  // earlier movers at their ends, later ones at their starts
+  const k = t.wave.movers.indexOf(m);
+  const startOf = new Map(t.wave.movers.slice(k + 1).map((o) => [o.role, o.legs[0]?.[0] as Cell]));
+  const taken = new Set(
+    [
+      ...t.input.inhabitants,
+      ...t.input.animals,
+      // the heart's back is nobody's stop, a chat's included
+      ...hearthBack(content.mapAt(t.input.villageLevel).places.roadRank),
+      ...Object.entries(t.wave.ends).flatMap(([role, c]) =>
+        role === m.role ? [] : [startOf.get(role) ?? c],
+      ),
+    ].map(cellKey),
+  );
+  const busy = new Map<string, number>();
+  for (const s of t.wave.movers.slice(0, k).flatMap((o) => o.segments))
+    if (s.state === "act")
+      busy.set(cellKey(s.from), Math.max(busy.get(cellKey(s.from)) ?? 0, s.t0 + s.durationMs));
+  return { taken, busy };
+}
+
+/** When planTrades says a route from `t0` ends: its chatty stop only on a free middle cell. */
+function arrivalAt(
+  r: Cell[],
+  t0: number,
+  pace: number,
+  stop: number,
+  taken: Set<string>,
+  busy: Map<string, number>,
+): number {
+  const mi = Math.floor((r.length - 1) / 2);
+  const mid = cellKey(r[mi] as Cell);
+  const chats =
+    r.length - 1 > trade.longWalkCells && !taken.has(mid) && t0 + mi * pace >= (busy.get(mid) ?? 0);
+  return t0 + (r.length - 1) * pace + (chats ? stop : 0);
+}
+
+// biome-ignore lint/complexity/noExcessiveCognitiveComplexity: one flat list of rules
 function targetProblems(i: number, t: Trial, m: TradeMover): unknown[] {
   const bad: unknown[] = [];
   const style = styles[m.style];
   assert(style);
   const own = placeKeys(t, actors[m.role]?.places ?? []);
   const allowed = new Set([...own, ...placeKeys(t, trade.sharedPlaces)].map(cellKey));
-  const taken = new Set(
-    [
-      ...t.input.inhabitants,
-      ...t.input.animals,
-      ...Object.values(t.input.start),
-      ...Object.values(t.wave.ends),
-      // G8L-19c: a role with no start is seated by the planner before anyone moves and holds its seat while the
-      // movers planned before it choose; with G8L-19b's sixteen trades the seats cover cells the test thought free
-      ...t.wave.movers.flatMap((o) => (o.role === m.role ? [] : [o.segments[0]?.from as Cell])),
-    ].map(cellKey),
-  );
+  const { taken, busy } = heldWhile(t, m);
   const walks = m.segments.filter((s) => s.state === "walk");
   // G8L-19c: a leg's first walk is the first one from its start cell after the previous leg's: a mover that comes back
   // to its start (forge, armory, forge) read the first leg's clock for its last leg, long before it
   let after = -1;
-  for (const leg of m.legs) {
+  for (const [n, leg] of m.legs.entries()) {
     const goal = leg.at(-1) as Cell;
-    if (!allowed.has(cellKey(goal))) bad.push([i, m.role, "target", goal]);
     const first = walks.find((s) => s.t0 > after && cellKey(s.from) === cellKey(leg[0] as Cell));
     after = first ? first.t0 : after;
-    if (!own.some((c) => cellKey(c) === cellKey(goal)) || !first) continue;
+    if (!first) continue;
     const pace =
       first.durationMs /
       Math.max(1, Math.abs(first.to[0] - first.from[0]) + Math.abs(first.to[1] - first.from[1]));
+    if (isWay(m, leg)) {
+      const why = wayProblem(t, m, leg as Cell[], n === 0 ? 0 : first.t0, pace);
+      if (why) bad.push([i, m.role, why, goal]);
+      continue;
+    }
+    if (!allowed.has(cellKey(goal))) bad.push([i, m.role, "target", goal]);
+    if (!own.some((c) => cellKey(c) === cellKey(goal))) continue;
     const here = placeAt(t, m.role, leg[0] as Cell);
+    // no arrival while an earlier mover still acts there; a first leg is chosen before its head start is waited
+    const at = n === 0 ? 0 : first.t0;
+    const arrival = (r: Cell[]) => arrivalAt(r, at, pace, style.stop, taken, busy);
+    const chatsOn = (r: Cell[]) => (arrival(r) > at + (r.length - 1) * pace ? style.stop : 0);
     const fits = (r: Cell[]) =>
+      arrival(r) >= (busy.get(cellKey(r.at(-1) as Cell)) ?? 0) &&
       first.t0 +
         (r.length - 1) * pace +
         (r.length - 1 > trade.longWalkCells ? style.stop : 0) +
         (style.pause[0] ?? 0) <=
-      trade.horizonMs;
+        trade.horizonMs;
     // planTrades keeps the heart's back out of a place's cells while another remains (trade.ts weighted, hearthBack)
     const back = new Set(
       hearthBack(content.mapAt(t.input.villageLevel).places.roadRank).map(cellKey),
     );
+    const costs = costsFor(t, m);
+    const earlier = t.wave.movers.slice(0, t.wave.movers.indexOf(m));
+    const others = own
+      .filter(
+        (c) =>
+          !back.has(cellKey(c)) &&
+          !here.has(cellKey(c)) &&
+          (!taken.has(cellKey(c)) || cellKey(c) === cellKey(goal)),
+      )
+      .map((c) => astar(costs, leg[0] as Cell, c))
+      .filter((r): r is Cell[] => r !== null && fits(r))
+      .filter((r) => meetsNobody(r, first.t0, pace, chatsOn(r), earlier));
+    // a trip of one cell is a last resort
+    if (leg.length <= TRIP_CELLS && others.some((r) => r.length > TRIP_CELLS))
+      bad.push([i, m.role, "short", leg.length]);
     const best = Math.min(
-      ...own
-        .filter(
-          (c) =>
-            !back.has(cellKey(c)) &&
-            !here.has(cellKey(c)) &&
-            (!taken.has(cellKey(c)) || cellKey(c) === cellKey(goal)),
-        )
-        .map((c) => astar(t.costs, leg[0] as Cell, c))
-        .filter((r): r is Cell[] => r !== null && fits(r))
+      ...others
+        .filter((r) => r.length > TRIP_CELLS || leg.length <= TRIP_CELLS)
         .map((r) => costOf(t, r)),
     );
     if (costOf(t, leg) > best + trade.nudge) bad.push([i, m.role, "cost", costOf(t, leg), best]);
@@ -196,6 +349,52 @@ function endProblems(i: number, t: Trial): unknown[] {
       if (s.state === "act" && nope.has(cellKey(s.from))) bad.push([i, m.role, "act"]);
   return bad;
 }
+
+/** Pairs of traders acting on one cell at the same time. */
+function actClashes(w: TradeWave): unknown[][] {
+  const moved = new Set(w.movers.map((m) => m.role));
+  const acts = [
+    ...w.movers.flatMap((m) =>
+      m.segments.filter((s) => s.state === "act").map((s) => ({ role: m.role, ...s })),
+    ),
+    // a trader who does not move stands on its end the whole wave
+    ...Object.entries(w.ends)
+      .filter(([role]) => !moved.has(role))
+      .map(([role, c]) => ({ role, from: c, t0: 0, durationMs: trade.horizonMs })),
+  ];
+  return acts.flatMap((a, i) =>
+    acts.slice(i + 1).flatMap((b) => {
+      const overlap = Math.min(a.t0 + a.durationMs, b.t0 + b.durationMs) - Math.max(a.t0, b.t0);
+      return a.role !== b.role && cellKey(a.from) === cellKey(b.from) && overlap > 0
+        ? [[a.role, b.role, a.from, overlap]]
+        : [];
+    }),
+  );
+}
+
+type Doing = Pick<TradeMover, "role" | "segments">;
+/** Every two traders of a wave, each with what it does; one who does not move stands on its end. */
+function pairsOf(w: TradeWave): [Doing, Doing][] {
+  const bodies = Object.entries(w.ends).map(
+    ([role, at]): Doing => ({
+      role,
+      segments: w.movers.find((m) => m.role === role)?.segments ?? [
+        { state: "act", from: at, to: at, t0: 0, durationMs: trade.horizonMs },
+      ],
+    }),
+  );
+  return bodies.flatMap((a, k) => bodies.slice(k + 1).map((b): [Doing, Doing] => [a, b]));
+}
+const fullVillage = (level: number, o: Pick<TradeInput, "start" | "wave">): TradeInput => ({
+  villageLevel: level,
+  standing: ids.filter((id) => (content.mapAt(level).layout.steps[id] ?? 99) <= level),
+  day: 4,
+  quality: "rich",
+  favoured: o.wave % 2 ? "smith" : null,
+  inhabitants: [],
+  animals: [],
+  ...o,
+});
 
 describe("tradesShown, favouredTrade, placeCells", () => {
   test("a trade appears only when its home building stands, sorted by id", () => {
@@ -308,6 +507,82 @@ describe("planTrades", () => {
   test("ends cover every shown role on distinct cells, off inhabitants and animals", () => {
     const bad: unknown[] = [];
     for (const [i, t] of trials().entries()) bad.push(...endProblems(i, t));
+    expect(bad).toEqual([]);
+  });
+
+  test("no two traders act on one cell at the same time, levels 3 to 12 over chained waves", () => {
+    const bad: unknown[] = [];
+    for (let level = 3; level <= 12; level++) {
+      const { layout } = content.mapAt(level);
+      const standing = ids.filter((id) => (layout.steps[id] ?? 99) <= level);
+      let start: TradeWave["ends"] = {};
+      for (let wave = 0; wave < 6; wave++) {
+        const w = planTrades(walking, {
+          villageLevel: level,
+          standing,
+          start,
+          day: 3,
+          wave,
+          quality: "rich",
+          favoured: null,
+          inhabitants: [],
+          animals: [],
+        });
+        start = w.ends;
+        bad.push(...actClashes(w).map((c) => [level, wave, ...c]));
+      }
+    }
+    expect(bad).toEqual([]);
+  });
+
+  // the audit of 2026-12-27: the man with the hammer walked through the woman with the basket, both ways of his trip
+  test("nobody walks through anybody: 6 dp between two traders at any moment, levels 3 to 12 over chained waves", () => {
+    const bad: unknown[] = [];
+    let compared = 0;
+    for (let level = 3; level <= 12; level++) {
+      let start: TradeWave["ends"] = {};
+      for (let wave = 0; wave < 8; wave++) {
+        const w = planTrades(walking, fullVillage(level, { start, wave }));
+        start = w.ends;
+        const pairs = pairsOf(w);
+        compared += pairs.length;
+        bad.push(
+          ...pairs
+            .filter(([a, b]) => meet(a.segments, b.segments, 6))
+            .map(([a, b]) => [level, wave, a.role, b.role]),
+        );
+      }
+    }
+    expect(bad).toEqual([]);
+    expect(compared).toBeGreaterThan(1000);
+  });
+
+  // a mid-wave replan can start two traders on one cell (plan.ts cellAhead): the first to leave must not open it
+  test("a cell two traders start on stays shut to the others while one is on it", () => {
+    const bad: unknown[] = [];
+    const base = {
+      villageLevel: 12,
+      standing: ids,
+      quality: "rich" as const,
+      favoured: null,
+      inhabitants: [],
+      animals: [],
+    };
+    for (let day = 0; day < 200; day++) {
+      const { ends } = planTrades(walking, { ...base, start: {}, day, wave: 0 });
+      const roles = Object.keys(ends);
+      const a = roles[day % roles.length] as string;
+      const b = roles[(day + 1) % roles.length] as string;
+      const w = planTrades(walking, {
+        ...base,
+        start: { ...ends, [b]: ends[a] as Cell },
+        day,
+        wave: 1,
+      });
+      // the two themselves overlap until they leave: the known limit
+      for (const [x, y, ...rest] of actClashes(w))
+        if (![x, y].every((r) => r === a || r === b)) bad.push([day, x, y, ...rest]);
+    }
     expect(bad).toEqual([]);
   });
 

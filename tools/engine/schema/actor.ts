@@ -1,6 +1,7 @@
 import { z } from "zod";
 import trade from "../../../content/village/behaviours/trade.json";
 import { PRACTICES } from "../../../db/crestRules";
+import { WALK } from "../../../src/engine/behaviour/gait";
 import { bandsOf, byBand, weights } from "./band";
 import { stripSheet } from "./sheet";
 
@@ -11,7 +12,11 @@ const name = z.string().min(1);
 // The shared places of trade.json, which an actor's byBand may weight too: imported once, beside this file, whatever the cwd.
 // shortcut: the repo's trade.json, not a content root passed in; move the check to actors-check.ts when a task may write it.
 const sharedPlaces: readonly string[] = trade.sharedPlaces;
-const sheets = z.strictObject({ walk: stripSheet, walkBack: stripSheet, idle: stripSheet });
+// A walk is one still painting, or the strip of a drawn walk (gait.ts WALK), stored `scale` times under the figures' 12 px per dp.
+const walk = stripSheet
+  .safeExtend({ scale: z.number().positive().optional() })
+  .refine((s) => s.frames === 1 || s.frames === WALK.frames, `1 frame, or ${WALK.frames} drawn`);
+const sheets = z.strictObject({ walk, walkBack: walk, idle: stripSheet });
 
 export const actor = z
   .strictObject({

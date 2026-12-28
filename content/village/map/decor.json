@@ -1221,7 +1221,7 @@
       "offIsland": null,
       "onTop": null,
       "roofOffset": null,
-      "until": null
+      "until": 11
     },
     {
       "building": "armory",
@@ -1967,11 +1967,11 @@
     },
     {
       "building": null,
-      "cell": [13, 19],
-      "foot": [13.55, 19.0],
+      "cell": [14, 18],
+      "foot": [14.05, 18.45],
       "footprint": [1, 1],
       "from": 12,
-      "id": "decor:etendard_or_1@13,19",
+      "id": "decor:etendard_or_1@14,18",
       "mirror": null,
       "name": "etendard_or_1",
       "offIsland": null,

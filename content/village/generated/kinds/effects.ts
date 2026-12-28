@@ -58,6 +58,9 @@ export const config: {
   "fx.rig.wrestlers.legs": EffectOf<"sheet">;
   "fx.smoke.forge": EffectOf<"sheet">;
   "fx.smoke.wood": EffectOf<"sheet">;
+  "fx.torch.basket": EffectOf<"sheet">;
+  "fx.torch.rag": EffectOf<"sheet">;
+  "fx.torch.tripod": EffectOf<"sheet">;
   "light.beam": EffectOf<"glow">;
   "light.blaze": EffectOf<"glow">;
   "light.crystal": EffectOf<"glow">;
@@ -689,6 +692,48 @@ export const config: {
     rows: 2,
     sheet: "smoke_wood",
   },
+  "fx.torch.basket": {
+    anchor: [50, 48],
+    columns: 1,
+    day: "assets/images/village/iso/effects/torch_basket.webp",
+    family: "fire",
+    fps: 1,
+    holds: [0],
+    kind: "sheet",
+    night: "assets/images/village/iso/effects/torch_basket_night.webp",
+    production: true,
+    rest: 0,
+    rows: 1,
+    sheet: "torch_basket",
+  },
+  "fx.torch.rag": {
+    anchor: [50, 48],
+    columns: 1,
+    day: "assets/images/village/iso/effects/torch_rag.webp",
+    family: "fire",
+    fps: 1,
+    holds: [0],
+    kind: "sheet",
+    night: "assets/images/village/iso/effects/torch_rag_night.webp",
+    production: true,
+    rest: 0,
+    rows: 1,
+    sheet: "torch_rag",
+  },
+  "fx.torch.tripod": {
+    anchor: [50, 48],
+    columns: 1,
+    day: "assets/images/village/iso/effects/torch_tripod.webp",
+    family: "fire",
+    fps: 1,
+    holds: [0],
+    kind: "sheet",
+    night: "assets/images/village/iso/effects/torch_tripod_night.webp",
+    production: true,
+    rest: 0,
+    rows: 1,
+    sheet: "torch_tripod",
+  },
   "light.beam": { family: "fire", kind: "glow", light: "beam" },
   "light.blaze": { family: "fire", kind: "glow", light: "blaze" },
   "light.crystal": { family: "fire", kind: "glow", light: "crystal" },
@@ -831,7 +876,7 @@ export const config: {
     scale: 0.58,
   },
   "rig.stoker": {
-    burst: [205, -517],
+    burst: [92, -4],
     family: "villagers",
     kind: "rig",
     parts: [
@@ -998,6 +1043,7 @@ export const config: {
     kind: "particles",
     particle: "flame",
     pole: 9,
+    post: "fx.torch.rag",
     size: 8,
   },
 };

@@ -1,7 +1,9 @@
 /** @jest-environment node */
 // G8L-19: the living village. A building's night lights and its trophy signs (smoke, sparks, water) resolve at the
 // right levels, are seated by the wave, and png draws them at a rest pose that is never empty.
+
 import * as content from "@/content/village/generated/index.node";
+import { cycleMs } from "@/src/engine/core/time";
 import {
   breathScale,
   discsAt,
@@ -11,6 +13,8 @@ import {
   PARTICLE_LOOKS,
   particleAt,
   sailTurn,
+  TUG,
+  tugLean,
 } from "@/src/engine/effects/motion";
 import type { Entity } from "@/src/engine/scene/types";
 import { appWave } from "@/tools/engine/png/lights";
@@ -158,6 +162,16 @@ describe("trophy signs", () => {
   });
 });
 
+// air showed between a chimney and its smoke: the old puff had left before the new one could be seen
+test("a smoke puff is whole a sixth of a loop after its birth, and drifts little while low", () => {
+  const smoke = PARTICLE_LOOKS.smoke;
+  const at = (share: number, field: "alpha" | "dx") =>
+    particleAt(smoke, "smoke", smoke.periodMs * share, 0, 1, 0, field);
+  expect(at(1 / 6, "alpha")).toBeCloseTo((smoke.alpha * 5) / 6);
+  // half way: a quarter of the drift, less the wobble (3.5 dp to the left at this phase)
+  expect(at(0.5, "dx")).toBeCloseTo(smoke.drift / 4 - 3.5);
+});
+
 describe("round 2: work, animals, sails", () => {
   test("a trader who does not walk this wave works at its own place, not idles", () => {
     const plan = appWave(12, "day");
@@ -238,7 +252,7 @@ describe("round 3: light on the ground, villagers from level 1", () => {
       .flat()
       .flatMap((e) => (e.traits.effects ?? []).filter((c) => c.kind === "rig"));
     expect(rigs).toHaveLength(3);
-    // walking away a villager keeps its painted face sheet: the back sheets were unpainted blockouts (A1, A5)
+    // walking away a villager stays on its walk's one painted strip: the back sheets were unpainted blockouts (A1, A5)
     for (const a of Object.values(
       content.actorSheetsConfig() as Record<string, Record<string, { day: unknown }>>,
     ))
@@ -259,4 +273,13 @@ test("breathScale is 1 at clock 0 for any phase, then swings within 1 to 1.015",
   expect(Math.min(...later)).toBeGreaterThanOrEqual(1);
   expect(Math.max(...later)).toBeLessThanOrEqual(1.015 + 1e-9);
   expect(Math.max(...later) - Math.min(...later)).toBeGreaterThan(0.01);
+});
+
+// owner 2026-12-27: the cook and Tiggy pull on the sausages, each in turn, and a rest pose stands as painted
+test("tugLean is 0 at clock 0 and at every rest pose, and leans both ways within its limit", () => {
+  for (const cycle of [0, 1, 2, 8]) expect(tugLean(cycle * cycleMs())).toBeCloseTo(0, 9);
+  const later = Array.from({ length: 100 }, (_, i) => tugLean(TUG.periodMs * (1 + i / 100)));
+  expect(Math.max(...later)).toBeGreaterThan(TUG.deg / 2);
+  expect(Math.min(...later)).toBeLessThan(-TUG.deg / 2);
+  expect(Math.max(...later.map(Math.abs))).toBeLessThanOrEqual(TUG.deg * 1.1);
 });

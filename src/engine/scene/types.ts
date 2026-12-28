@@ -65,6 +65,8 @@ export type EffectCandidate = {
   count?: number;
   /** A rig's animated hosts (G8L-25): its moving parts and its burst. */
   hosts?: number;
+  /** A standing torch's post: the effect sheet painted under its flame. */
+  post?: string;
   /** A rig's images (G8L-25): one per part. */
   images?: number;
 };

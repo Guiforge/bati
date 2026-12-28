@@ -4,12 +4,12 @@ import type { WaveActor, WavePlan } from "@/src/engine/behaviour/plan";
 import { coordAt } from "@/src/engine/behaviour/plan";
 import { FIREFLY_DOT, isFirefly, LIGHT_TOKEN } from "@/src/engine/lighting/lights";
 import { PlanActor } from "../kinds/Actor";
-import { animalFrameOf } from "../kinds/art";
+import { actorFrameOf } from "../kinds/art";
 import { softShadow } from "../kinds/gradShadow";
 
 /** The app's side of the firefly rule: an animal sheet with a painting in this light. */
 const appHasArt = (configId: string, light: "day" | "night") =>
-  Boolean(animalFrameOf(configId, light));
+  Boolean(actorFrameOf(configId, light));
 
 // An air config with no art in this light (fireflies): the host is the warm dot itself, its glow a box shadow.
 function Dot({ actor, startMs, t }: { actor: WaveActor; startMs: number; t: SharedValue<number> }) {

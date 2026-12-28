@@ -45,13 +45,18 @@ Names live in [`db/paths.ts`](../../db/paths.ts), keyed by the summit's `enName`
 convention `OATH_PRESETS` uses: ids are seeding order, names are content). **A path is identified
 by its summit** because walking a chain *down* is unambiguous — one prerequisite per movement — and
 branching only ever happens going up. A summit with no name falls back to the movement's own, so
-content never blocks code; a content invariant keeps the thirteen honest.
+content never blocks code; a content invariant keeps the fifteen honest.
 
 That key is where the cost of new content lands. `0033` added six summits, and five paths moved
 key in the same commit: two kept their name (the pull route still ends in a pull, it just ends
 higher), three retired theirs for the movement that replaced them — *of the Diamond* → *of the
 Archer*, *of the Curtsy* → *of the Pistol*, *of the L-Sit* → *of the Planche*. Adding a movement
 above a summit is therefore never only a content change: it renames the route underneath it.
+
+`0099` made two summits by moving one movement. *Tuck Planche* left the L-Sit, which is an abs hold and
+teaches no lean, for *Reverse Crunch > Frog Stand > Planche Lean*. The L-Sit became a summit again
+(*Path of the L-Sit*), and *Free Handstand* is one beside the Handstand Push-Up (*Path of the
+Handstand*). New rungs never start a tree: a movement with nothing under it needs a seventh painting.
 
 ## Owning a rung
 
@@ -256,7 +261,7 @@ retroactively after their next session.
 
 ## The trees ("Tes voies")
 
-The thirteen paths share their lower rungs, so they form **six trees**, one per starting movement
+The fifteen paths share their lower rungs, so they form **six trees**, one per starting movement
 (Wall Push-Up, Table Row, Wall Sit, Glute Bridge, Dead Bug, Crunch). The screen `app/paths.tsx`
 paints one tree at a time on its own place (mountain, tower, ruined hill, bridge, tree, cave), the
 start at the foot and the summit at the top. Journal > Stats ends on a link to it

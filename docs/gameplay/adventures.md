@@ -119,9 +119,10 @@ Campaigns that end with a boss fight:
 ### Programmes (one goal)
 
 A programme is a boss adventure with one training goal, said in its description: twelve sessions,
-about four weeks at three a week. There are five: **The Highest Branch** (pull-up, migration
-`0092`), **The Last Nail** (upper body) and **The Evening Lanterns** (yoga), both in `0094`, and two
-second chapters (`0097`, see *Chapters* below).
+about four weeks at three a week. There are seven: **The Highest Branch** (pull-up, migration
+`0092`), **The Last Nail** (upper body) and **The Evening Lanterns** (yoga), both in `0094`, two
+second chapters (`0097`, see *Chapters* below), and the handstand series, **On Your Hands** and **Head
+Down** (`0099`).
 
 - **Three quests that come back**, not twelve different ones. The first and the last step are the same
   quest, so what changed between them is the hero.
@@ -138,10 +139,16 @@ second chapters (`0097`, see *Chapters* below).
   to "the hardest movement first" (`content-invariants`).
 - **A first Dead Hang is 20 s** at `medium`, not the 30 s of the other holds served in a rep slot
   (`retargetForMovement`, `db/targets.ts`): it carries the whole body.
+- **A figure served as its easier rung has a dose of its own** (`EASIER_RUNG_BAND`, `db/targets.ts`): a
+  Free Handstand slot asks 5 s, and the wall handstand served in its place asks 20 to 30 s.
+- **Straight-arm holds stop climbing at 20 s**, 30 s for the Planche Lean (`STRAIGHT_ARM_CAP`,
+  `db/progress.ts`): elbows and wrists adapt more slowly than muscles.
+- **The handstand chapters rest the wrists every third session**: one handstand, then legs and a pull.
+  The first upside-down movement asks once about health (`components/session/UpsideDownNotice.tsx`).
 - **It ends with a word**: the outro of its last step, in every language (`0096`). The victory screen
   shows it full screen, under the last quest's name, before the gains.
 
-`__tests__/programmes.test.ts` plays the twelve sessions for three heroes at three levels.
+`__tests__/programmes.test.ts` plays the twelve sessions for the heroes each programme is for, at three levels.
 
 ### Under way, and the others
 
@@ -159,6 +166,7 @@ came back would last eight weeks.
 | --- | --- | --- | --- |
 | Pull-ups | The Highest Branch, Rootfather | **Above the Branch**, the Grand Duchess | 3 × 20 s of Dead Hang |
 | Push-ups | The Last Nail, the Iron Baron | **More Stubborn Than Steel**, Steelhorn | 3 × 8 Push-ups |
+| Handstand | On Your Hands, the Gale Wraith | **Head Down**, the Upside-Down Marquis | 3 × 30 s of Wall Handstand |
 
 `SERIES` ([`constants/adventureShelves.ts`](../../constants/adventureShelves.ts)) holds the order and
 the threshold, `listChapters()` ([`db/chapters.ts`](../../db/chapters.ts)) reads where each one

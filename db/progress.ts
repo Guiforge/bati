@@ -192,7 +192,12 @@ export const TARGET_CAP = { reps: 20, time: 60 } as const;
  * Straight-arm holds stop climbing far sooner: tendons adapt slower than muscle, and the move up is
  * the next shape, not a longer hold ("~5×20 s", bodyweight-app-research.md §8.3).
  */
-const STRAIGHT_ARM_CAP: Readonly<Record<string, number>> = { "L-Sit": 20, "Tuck Planche": 20 };
+const STRAIGHT_ARM_CAP: Readonly<Record<string, number>> = {
+  "L-Sit": 20,
+  "Frog Stand": 20,
+  "Tuck Planche": 20,
+  "Planche Lean": 30,
+};
 
 export function targetCap(type: QuestTargetType, movement: { enName: string }): number {
   if (type !== "time") return TARGET_CAP.reps;

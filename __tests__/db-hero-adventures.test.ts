@@ -153,6 +153,7 @@ describe("db/heroAdventures", () => {
       "shadow_serpent",
       "steel_ram",
       "stone_golem",
+      "upside_marquis",
       "wind_wraith",
     ]);
   });

@@ -441,7 +441,6 @@
     "short_section": "短期计划",
     "soon": "即将推出：{{goals}}",
     "soon_cardio": "有氧",
-    "soon_calisthenics": "街头健身",
     "past_section": "过往的训练计划",
     "gains_title_other": "完成了 {{count}} 次训练",
     "gain_rung": "开始时：{{from}}。结束时：{{to}}。",
@@ -579,7 +578,9 @@
     "newcomer_short_section": "短计划，先试试",
     "unit_sessions_other": "次训练",
     "steps_done_other": "第 1 到 {{count}} 次训练已完成",
-    "unit_weeks_other": "周"
+    "unit_weeks_other": "周",
+    "goal_handstand": "学会用双手撑住自己",
+    "goal_free_handstand": "目标：不靠墙倒立"
   },
   "boss": {
     "hp": "生命值",
@@ -3043,9 +3044,11 @@
     "Muscle-Up": "拉力之路",
     "Toes to Bar": "悬垂之路",
     "Handstand Push-Up": "平衡之路",
+    "Free Handstand": "倒立之路",
     "Dip": "支撑之路",
     "Archer Push-Up": "射手之路",
     "Tuck Planche": "平举之路",
+    "L-Sit": "直角之路",
     "Jump Squat": "飞跃之路",
     "Pistol Squat": "单腿之路",
     "Single-Leg Deadlift": "髋铰链之路",
@@ -3234,6 +3237,31 @@
       "crit": ["我滑了一步。这不算。", "我的角到现在还嗡嗡响。", "哟。你还挺会推。"],
       "resist": ["你知道的，我头很硬。", "你推了吗？我没注意。"],
       "enrage": ["我没有后退！我这是助跑！", "这条路从头到尾都是我的！", "在这儿，推的是我！"]
+    },
+    "upside_marquis": {
+      "name": "颠倒侯爵",
+      "legendaryName": "颠倒大侯爵",
+      "victory_line": "你训练完，侯爵就头晕了。他用自己的两只脚走回了家，气鼓鼓的。",
+      "arrival": "你的村子是颠倒的。还好，你的门廊很适合倒挂。",
+      "departure": "门廊还给你。正着看，它普通得很。",
+      "idle": [
+        "从我这边看，在天花板上的是你。",
+        "我的假发自己就能待住。这就是贵族。",
+        "我让人把酒馆的画都倒过来了。不用谢。",
+        "你们居然都躺着睡觉。真奇怪。",
+        "我在天花板上请人喝茶。只是杯子还有点问题。"
+      ],
+      "crit": [
+        "我松开一只脚，是为了跟你打招呼。",
+        "咦。村子刚才转了一下。",
+        "假发滑下来了。别看。"
+      ],
+      "resist": ["我连晃都没晃一下。", "灯笼都比我晃得厉害。"],
+      "enrage": [
+        "倒挂可是我想出来的！",
+        "这门廊是我的！是我先倒着看见它的！",
+        "我不下去！往下就是往上！"
+      ]
     }
   },
   "rest_messages": {

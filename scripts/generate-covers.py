@@ -403,6 +403,47 @@ COVERS = [
      "A wide shot of a quiet sandy beach at last light where a dirt track ends in the sand, small "
      "wooden fishing boats pulled ashore, nets drying on posts, one lit lantern on a boat's bow, "
      "calm dark sea and a thin orange horizon. The beach is deserted."),
+    # The handstand chapters (0099). The two adventure covers carry the hero, like the programmes.
+    ("mill_wall", "quests",
+     "A wide shot of the smooth pale stone wall of an old village windmill at sunrise, seen from "
+     "the grass at its foot: the wall fills the right half of the frame, a worn straw mat lies "
+     "flat on the ground against it, and the big still wooden sails cross the sky above. The yard "
+     "is deserted, no people, no animals."),
+    ("windy_jetty", "quests",
+     "A wide shot along a narrow wooden jetty on a small lake in a strong wind at dusk: planks "
+     "tilting slightly, short white-capped waves, reeds bent flat to one side, and one lost straw "
+     "hat floating beside the last post. The jetty is deserted, no people, no animals."),
+    ("mill_steps", "quests",
+     "A wide interior shot of the steep wooden stairs inside a village windmill: heavy flour sacks "
+     "wait at the foot of the steps, white flour hangs in a shaft of golden light, big wooden gear "
+     "wheels turn in the shadow above. The mill is deserted, no people, no animals."),
+    ("night_porch", "quests",
+     "A wide shot of a large timber porch on a half-timbered village house at night: a thick "
+     "horizontal oak beam crosses the top of the frame with fresh claw marks scratched on its "
+     "underside, one iron lantern gives a warm amber glow, and the cobbles below are bare. The "
+     "porch is deserted, no people, no animals."),
+    ("low_beam", "quests",
+     "A wide low-angle shot inside an old cellar crossed by one very low thick wooden beam, at "
+     "knee height, with the stone floor swept clean under it and lantern light sliding along the "
+     "flagstones from behind. The cellar is deserted, no people, no animals."),
+    ("ceiling_attic", "quests",
+     "A wide shot of an empty village attic at night with a flat plank ceiling. Two plain wooden "
+     "kitchen chairs stand upside down on the ceiling as if it were the floor: the four feet of "
+     "each chair touch the ceiling planks and its backrest hangs straight down. A small checked "
+     "tablecloth is spread flat on the ceiling between them. The floorboards below are completely "
+     "bare, and moonlight comes in through a round window. The attic is deserted, no people, no "
+     "animals."),
+    ("on_your_hands", "adventures",
+     "A wide shot of a village windmill on a green hill at sunrise, its still sails against a "
+     "golden sky. On the right, one small athlete in plain dark training clothes holds a handstand "
+     "against the smooth stone wall of the mill: both hands flat on the grass, arms straight, body "
+     "straight, heels resting on the wall. The left third of the frame is calm dark sky."),
+    ("upside_down", "adventures",
+     "A wide shot of a village square at night in front of a big timber porch lit by one amber "
+     "lantern. In the centre of the cobbles, one small athlete in plain dark training clothes "
+     "holds a freestanding handstand, arms and legs straight, body vertical, with nothing around. "
+     "Behind, a large curious bat shape hangs upside down from the porch beam, half hidden in the "
+     "shadow, two round yellow eyes watching."),
 ]
 
 

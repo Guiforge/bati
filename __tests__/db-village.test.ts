@@ -265,7 +265,7 @@ describe("db/village", () => {
         "SELECT MIN(id) AS id FROM adventures WHERE kind = 'boss' GROUP BY bossImagePath ORDER BY id",
       )
       .all() as { id: number }[];
-    expect(bosses).toHaveLength(8);
+    expect(bosses).toHaveLength(9);
 
     // Six of the eight: the last rung stays where a hero who skips the bar can reach it.
     for (const [i, boss] of bosses.slice(0, 6).entries()) defeatBoss(boss.id, postRecut(i + 2));

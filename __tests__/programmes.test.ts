@@ -20,6 +20,15 @@ const PULL_LADDER = [
 
 const PUSH_LADDER = ["Wall Push-Up", "Knee Push-Up", "Push-ups", "Pike Push-Up", "Diamond Push-Up"];
 
+const HAND_LADDER = [
+  "Wall Push-Up",
+  "Knee Push-Up",
+  "Push-ups",
+  "Pike Push-Up",
+  "Wall Handstand",
+  "Free Handstand",
+];
+
 describe("the programmes", () => {
   const t = createTestDb();
 
@@ -220,6 +229,47 @@ describe("the programmes", () => {
       "Diamond Push-Up",
       "Diamond Push-Up",
     ],
+    ["On Your Hands", HAND_LADDER, "a new hero", [], "Wall Push-Up", "Pike Push-Up"],
+    [
+      "On Your Hands",
+      HAND_LADDER,
+      "a hero with the push-up",
+      ["Push-ups"],
+      "Pike Push-Up",
+      "Wall Handstand",
+    ],
+    [
+      "On Your Hands",
+      HAND_LADDER,
+      "a hero on the wall",
+      ["Wall Handstand"],
+      "Wall Handstand",
+      "Wall Handstand",
+    ],
+    [
+      "Head Down",
+      HAND_LADDER,
+      "a hero on the wall",
+      ["Wall Handstand"],
+      "Free Handstand",
+      "Free Handstand",
+    ],
+    [
+      "Head Down",
+      HAND_LADDER,
+      "a hero who holds it free",
+      ["Free Handstand"],
+      "Free Handstand",
+      "Free Handstand",
+    ],
+    [
+      "Head Down",
+      HAND_LADDER,
+      "a hero who skipped the first chapter",
+      ["Push-ups"],
+      "Pike Push-Up",
+      "Free Handstand",
+    ],
   ];
 
   describe.each(climbs)("%s", (programme, ladder, who, owned, first, last) => {
@@ -237,7 +287,7 @@ describe("the programmes", () => {
       }
       // The pull-up ones hang from a bar, and the bar is all they ask.
       const kit = new Set(played.flatMap((p) => p.kit));
-      expect([...kit]).toEqual(ladder === PUSH_LADDER ? [] : ["pullup_bar"]);
+      expect([...kit]).toEqual(ladder === PULL_LADDER ? ["pullup_bar"] : []);
       // One rung further every three sessions that met their target, and never the light day.
       expect([played[0], played[11]].map(on(ladder))).toEqual([first, last]);
     });

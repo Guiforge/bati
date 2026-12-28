@@ -473,7 +473,6 @@
     "short_section": "Programas cortos",
     "soon": "Próximamente: {{goals}}",
     "soon_cardio": "cardio",
-    "soon_calisthenics": "calistenia",
     "past_section": "Programas pasados",
     "gains_title_one": "{{count}} sesión hecha",
     "gains_title_other": "{{count}} sesiones hechas",
@@ -631,7 +630,9 @@
     "steps_done_many": "Sesiones 1 a {{count}} hechas",
     "unit_weeks_one": "semana",
     "unit_weeks_many": "semanas",
-    "unit_weeks_other": "semanas"
+    "unit_weeks_other": "semanas",
+    "goal_handstand": "Aprende a sostenerte sobre las manos",
+    "goal_free_handstand": "Trabaja el pino sin pared"
   },
   "boss": {
     "hp": "PV",
@@ -3375,9 +3376,11 @@
     "Muscle-Up": "Senda del tirón",
     "Toes to Bar": "Senda de la suspensión",
     "Handstand Push-Up": "Senda del equilibrio",
+    "Free Handstand": "Senda del pino",
     "Dip": "Senda del apoyo",
     "Archer Push-Up": "Senda del arquero",
     "Tuck Planche": "Senda de la planche",
+    "L-Sit": "Senda de la escuadra",
     "Jump Squat": "Senda del salto",
     "Pistol Squat": "Senda de la pistola",
     "Single-Leg Deadlift": "Senda de la bisagra",
@@ -3588,6 +3591,31 @@
         "¡No retrocedo! ¡Cojo carrerilla!",
         "¡Este camino es mío, de punta a punta!",
         "¡Aquí el que empuja soy yo!"
+      ]
+    },
+    "upside_marquis": {
+      "name": "El Marqués del Revés",
+      "legendaryName": "El Gran Marqués del Revés",
+      "victory_line": "Después de tu sesión, el Marqués se mareó. Volvió a casa a pie, muy ofendido.",
+      "arrival": "Tu aldea está del revés. Por suerte, tu porche es perfecto para colgarse.",
+      "departure": "Quédate con tu porche. Visto del derecho, es de lo más corriente.",
+      "idle": [
+        "Desde aquí, quien está en el techo eres tú.",
+        "Mi peluca se sostiene sola. Es cuestión de nobleza.",
+        "He hecho girar los cuadros de la taberna. De nada.",
+        "Todos dormís tumbados. Qué idea tan rara.",
+        "Sirvo el té en el techo. Aún hay un problema con las tazas."
+      ],
+      "crit": [
+        "Si he soltado una pata, era para saludarte.",
+        "Vaya. La aldea acaba de girar.",
+        "Se me ha movido la peluca. Mira a otro lado."
+      ],
+      "resist": ["Ni siquiera me he balanceado.", "El farol se ha movido más que yo."],
+      "enrage": [
+        "¡Lo de estar cabeza abajo fue idea mía!",
+        "¡Este porche es mío! ¡Yo lo vi del revés primero!",
+        "¡No pienso bajar! ¡Bajar es subir!"
       ]
     }
   },

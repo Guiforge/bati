@@ -175,7 +175,6 @@
     "short_section": "Programmes courts",
     "soon": "Bientôt : {{goals}}",
     "soon_cardio": "cardio",
-    "soon_calisthenics": "calisthenics",
     "past_section": "Programmes passés",
     "gains_title_one": "{{count}} séance faite",
     "gains_title_other": "{{count}} séances faites",
@@ -333,7 +332,9 @@
     "steps_done_many": "Séances 1 à {{count}} faites",
     "unit_weeks_one": "semaine",
     "unit_weeks_many": "semaines",
-    "unit_weeks_other": "semaines"
+    "unit_weeks_other": "semaines",
+    "goal_handstand": "Apprends à tenir sur les mains",
+    "goal_free_handstand": "Vise l'équilibre sans le mur"
   },
   "avatars": {
     "archer": "Archer",
@@ -3375,9 +3376,11 @@
     "Muscle-Up": "Voie de la Traction",
     "Toes to Bar": "Voie de la Suspension",
     "Handstand Push-Up": "Voie de l'Équilibre",
+    "Free Handstand": "Voie de l'Envers",
     "Dip": "Voie de l'Appui",
     "Archer Push-Up": "Voie de l'Archer",
     "Tuck Planche": "Voie de la Planche",
+    "L-Sit": "Voie de l'Équerre",
     "Jump Squat": "Voie de l'Élan",
     "Pistol Squat": "Voie du Pistolet",
     "Single-Leg Deadlift": "Voie de la Charnière",
@@ -3591,6 +3594,31 @@
         "Je ne recule pas ! Je prends de l'élan !",
         "Cette route est à moi, d'un bout à l'autre !",
         "C'est moi qui pousse, ici !"
+      ]
+    },
+    "upside_marquis": {
+      "name": "Le Marquis à l'Envers",
+      "legendaryName": "Le Grand Marquis à l'Envers",
+      "victory_line": "Après ta séance, le Marquis a eu le tournis. Il est rentré sur ses deux pattes, très vexé.",
+      "arrival": "Ton village est à l'envers. Heureusement, ton porche est parfait pour s'y pendre.",
+      "departure": "Garde ton porche. Vu à l'endroit, il est très ordinaire.",
+      "idle": [
+        "De mon point de vue, c'est toi qui es au plafond.",
+        "Ma perruque tient toute seule. C'est une question de noblesse.",
+        "J'ai fait retourner les tableaux de la taverne. De rien.",
+        "Vous dormez tous couchés. Quelle drôle d'idée.",
+        "Je sers le thé au plafond. Il reste un problème avec les tasses."
+      ],
+      "crit": [
+        "Si j'ai lâché une patte, c'était pour te saluer.",
+        "Tiens. Le village vient de tourner.",
+        "Ma perruque a glissé. Regarde ailleurs."
+      ],
+      "resist": ["Je n'ai même pas balancé.", "La lanterne a plus bougé que moi."],
+      "enrage": [
+        "La tête en bas, c'est mon idée !",
+        "Ce porche est à moi ! Je l'ai vu à l'envers le premier !",
+        "Je ne descends pas ! Descendre, c'est monter !"
       ]
     }
   },

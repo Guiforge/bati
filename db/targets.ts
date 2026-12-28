@@ -184,6 +184,7 @@ export type SlotBand = Band & { easier?: Pick<Band, "min" | "max"> };
 export const EASIER_RUNG_BAND: Readonly<Record<string, Band>> = {
   "Handstand Push-Up": { type: "reps", min: 6, max: 10 },
   "Pistol Squat": { type: "reps", min: 8, max: 12 },
+  "Free Handstand": { type: "time", min: 20, max: 30 },
 };
 
 export function slotBand(

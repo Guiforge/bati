@@ -1616,6 +1616,21 @@
     ],
     "reencoded": "cwebp -q 85, from more_stubborn_82.jpg"
   },
+  "assets/images/adventures/on_your_hands.webp": {
+    "model": "flux-3-image-klein",
+    "provider": "Black Forest Labs (direct API)",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
+    "signed_original": {
+      "file": "3535d47a609d10fa.jpg",
+      "sha256": "3535d47a609d10fa7fee53078540f613b5a85d63584318e48cdc3ef845c4b587"
+    },
+    "prompt": "A wide shot of a village windmill on a green hill at sunrise, its still sails against a golden sky. On the right, one small athlete in plain dark training clothes holds a handstand against the smooth stone wall of the mill: both hands flat on the grass, arms straight, body straight, heels resting on the wall. The left third of the frame is calm dark sky. Rendered as a dark-fantasy Franco-Belgian graphic-novel illustration with thick, confident black ink outlines and flat cel-shaded color fills with hard-edged shadows. The palette is anchored in deep obsidian blue (#0B0F19) with electric-blue rim light and high-contrast volumetric lighting; the edges of the frame fall off into darkness like a soft vignette so the art blends into a dark app background. A full-bleed widescreen 4:3 landscape composition that fills the entire frame edge to edge, cinematic and immersive.",
+    "seed": 103,
+    "width": 1024,
+    "height": 768,
+    "generated": "2026-12-28",
+    "reencoded": "cwebp -q 85, from on_your_hands_103.jpg"
+  },
   "assets/images/adventures/ranger_journey.webp": {
     "model": "flux-2-pro-preview",
     "provider": "Black Forest Labs (direct API)",
@@ -1684,6 +1699,21 @@
       "generated": "2026-08-02",
       "reencoded": "cwebp -q 85, from the_golem.jpg"
     }
+  },
+  "assets/images/adventures/upside_down.webp": {
+    "model": "flux-3-image-klein",
+    "provider": "Black Forest Labs (direct API)",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
+    "signed_original": {
+      "file": "2187f87e97175c2e.jpg",
+      "sha256": "2187f87e97175c2e9496fa717905ff98be52453f7773cc8efd76d2b0cd757a70"
+    },
+    "prompt": "A wide shot of a village square at night in front of a big timber porch lit by one amber lantern. In the centre of the cobbles, one small athlete in plain dark training clothes holds a freestanding handstand, arms and legs straight, body vertical, with nothing around. Behind, a large curious bat shape hangs upside down from the porch beam, half hidden in the shadow, two round yellow eyes watching. Rendered as a dark-fantasy Franco-Belgian graphic-novel illustration with thick, confident black ink outlines and flat cel-shaded color fills with hard-edged shadows. The palette is anchored in deep obsidian blue (#0B0F19) with electric-blue rim light and high-contrast volumetric lighting; the edges of the frame fall off into darkness like a soft vignette so the art blends into a dark app background. A full-bleed widescreen 4:3 landscape composition that fills the entire frame edge to edge, cinematic and immersive.",
+    "seed": 103,
+    "width": 1024,
+    "height": 768,
+    "generated": "2026-12-28",
+    "reencoded": "cwebp -q 85, from upside_down_103.jpg"
   },
   "assets/images/animals/bear-adult-rare.webp": {
     "model": "flux-3-image",
@@ -3344,6 +3374,54 @@
     "generated": "2026-08-04",
     "reencoded": "cwebp -q 85, from stone_golem_wounded.jpg"
   },
+  "assets/images/bosses/upside_marquis.webp": {
+    "model": "gpt-image-2.6-sunburst (OpenAI Images API)",
+    "provider": "OpenAI Images API",
+    "licence": "OpenAI Terms of Use: the API account holder owns the output",
+    "signed_original": {
+      "file": "final-normal.png",
+      "sha256": "01ac65d68dcd025e9f058d10243e16e5831cb05e9d4851d29e88a1c55a76fd45"
+    },
+    "prompt": "Keep this picture exactly as it is. Only one repair: the wooden post at the far left currently fades out halfway; draw it continuing straight down, solid, to the bottom edge of the picture, getting darker as it leaves the lantern light. Nothing else changes.",
+    "generated": "2026-12-28",
+    "reencoded": "resized to 1024, cwebp -q 85, from final-normal.png"
+  },
+  "assets/images/bosses/upside_marquis_defeated.webp": {
+    "model": "gpt-image-2.6-sunburst (OpenAI Images API)",
+    "provider": "OpenAI Images API",
+    "licence": "OpenAI Terms of Use: the API account holder owns the output",
+    "signed_original": {
+      "file": "final-vaincu.png",
+      "sha256": "e100a9102ff6abd2a9041a95d5a1e2aef951ff04f3af9899183e1a813a24f8f7"
+    },
+    "prompt": "Draw the same creature after the fight, beaten, harmless and funny. He is now the RIGHT WAY UP for the first time and hates it: he sits heavily on the cobblestones under the porch beam, legs stretched out in front, his head at the TOP of his body, ears drooping, wings spread limply on the ground at each side like a dropped cape. The powdered wig has slid down over one eye, the ribbon hangs undone. He is dizzy: unfocused amber eyes looking in slightly different directions, small wobbly frown, sulky pout. He is alive, unhurt and vexed. The empty beam is above him with fresh claw marks. The glow has gone, a little dust settles. His body sits in the middle of the frame. It is unmistakably the same Marquis as in the attached image: same plum fur, big pointed ears, snout, small fangs, amber eyes, powdered wig with sausage curls and red ribbon, lace jabot with ruby brooch, burgundy coat with gold trim, wine red leathery wings that are his only arms. Same porch beam, lantern at the upper left, night village, same flat comic ink style with black outlines and hard-edged cel shadows. Same light: warm lantern from the upper left, faint cold blue moonlight edge on the right. The wooden post at the far left runs down in one piece all the way to the bottom of the picture, simply getting darker. The whole creature fits in the frame with margin at left and right. Lower third dark and quiet. No human figures, no blood, no lettering, no watermark.",
+    "generated": "2026-12-28",
+    "reencoded": "resized to 1024, cwebp -q 85, from final-vaincu.png"
+  },
+  "assets/images/bosses/upside_marquis_legendary.webp": {
+    "model": "gpt-image-2.6-sunburst (OpenAI Images API)",
+    "provider": "OpenAI Images API",
+    "licence": "OpenAI Terms of Use: the API account holder owns the output",
+    "signed_original": {
+      "file": "final-revanche-2.png",
+      "sha256": "42d86d35893f95384c9aa292494c7d052d3e8cb3156766b74e85365f65731db3"
+    },
+    "prompt": "Repair only the feet in the first image. The creature has exactly TWO legs and TWO feet. Erase completely the extra detached foot on the beam at the left, above the lantern, and draw plain wooden beam there. The right leg currently ends without a foot: draw its clawed foot gripping the beam, a mirror of the left leg's foot, as in the second image. Keep everything else in the first image exactly as it is. No lettering.",
+    "generated": "2026-12-28",
+    "reencoded": "resized to 1024, cwebp -q 85, from final-revanche-2.png"
+  },
+  "assets/images/bosses/upside_marquis_wounded.webp": {
+    "model": "gpt-image-2.6-sunburst (OpenAI Images API)",
+    "provider": "OpenAI Images API",
+    "licence": "OpenAI Terms of Use: the API account holder owns the output",
+    "signed_original": {
+      "file": "final-blesse-2.png",
+      "sha256": "3436d33aaac0d0da04572e879981596b1f9c7fe6ffbb7db59520aad3f2b2d533"
+    },
+    "prompt": "Redraw only the head in the first image. The creature hangs upside down, so its face must be UPSIDE DOWN too, as in the second image: chin and open mouth at the TOP, next to the lace jabot; snout below the mouth; wide indignant amber eyes BELOW the snout; forehead, the two big ears and the slipping powdered wig at the BOTTOM, hanging down. Right now the eyes are above the mouth, which is wrong. Keep the outraged open-mouthed shout, small fangs, wide round eyes, the wig sliding off to one side with one curl undone and the loose red ribbon. Keep everything else exactly as it is: tilted body, one foot on the beam, other foot kicking, wings, golden cracks, sparks, beam, lantern, village, light and flat comic ink style. No blood, no lettering.",
+    "generated": "2026-12-28",
+    "reencoded": "resized to 1024, cwebp -q 85, from final-blesse-2.png"
+  },
   "assets/images/bosses/wind_wraith.webp": {
     "model": "flux-2-pro-preview",
     "provider": "Black Forest Labs (direct API)",
@@ -3775,6 +3853,48 @@
       }
     }
   },
+  "assets/images/exercises/free_handstand.webp": {
+    "model": "flux-3-image-klein",
+    "provider": "Black Forest Labs (direct API)",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
+    "signed_original": {
+      "file": "f0e2a8f51e913edf.jpg",
+      "sha256": "f0e2a8f51e913edfc7c2ca58c4793471a52ba394e2d9e848d8723b37d57d9aa8"
+    },
+    "prompt": "Image 1 is a crude jointed-mannequin diagram that fixes the exact pose and camera angle. Orange limbs are on the side nearest the camera, blue limbs on the far side, grey is the torso and head, and flat grey shapes are the equipment. Draw the hero in precisely this pose: the same joint angles, the same limbs touching the floor or the equipment, the same viewpoint. Draw a real person in the style described below; nothing of the diagram itself, its colours or its flat shapes appears in the picture. A fantasy athlete hero in a freestanding handstand in the middle of empty dark space, seen from the side. The two flat hands on the floor are the only support. Both arms are locked straight, the head hangs between them and faces the floor, and the hips and the straight legs, pressed together, stand directly above the hands: one vertical line from the hands to the pointed toes. A thin cyan light traces the outline of the bare shoulders and arms. The entire background is one unbroken field of very dark navy-black (#0B0F19), as dark as a night sky, filling the frame edge to edge behind the figure, with a soft vignette and a crisp rim light tracing the silhouette, holding no scenery, no floor line and no horizon. Drawn as a clean Franco-Belgian graphic-novel illustration: confident black ink outlines and flat cel-shaded colour with simple hard-edged shadows — clear rather than dramatic, the styling a light finish over what is first and foremost an instructional diagram. One athletic hero in plain fitted dark training clothes, arms and lower legs bare so that every joint angle is plainly visible, wearing no armour, no cape and no hood, carrying no weapon, with nothing else in frame beyond the single surface the movement itself requires. A single figure in one position, the complete body inside the frame with clear margin on all four sides, nothing cropped at any edge, the pose large and centred and reading instantly and unambiguously as the exercise it is. Square 1:1 composition, the camera square to the plane of the movement at the height of the body's centre, anatomically correct with textbook form. All four corners are empty background and the artwork is unsigned, bearing no caption, no logo, no watermark and no artist's mark.",
+    "seed": 3085738718,
+    "width": 1280,
+    "height": 1280,
+    "generated": "2026-12-28",
+    "references": [
+      {
+        "path": "free_handstand.png",
+        "sha256": "e19944b0bc3b9157fc034382935ab3599e6c31bb5fbc6e6443c57ef82445b678"
+      }
+    ],
+    "reencoded": "cropped 1227x1227+44+14, resized to 1280, cwebp -q 85, from free_handstand/a1_c0.jpg"
+  },
+  "assets/images/exercises/frog_stand.webp": {
+    "model": "flux-3-image-klein",
+    "provider": "Black Forest Labs (direct API)",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
+    "signed_original": {
+      "file": "c8b19a276e1a55b1.jpg",
+      "sha256": "c8b19a276e1a55b17db1e27661594a76f61748cd90393a34eac512a6608e5ff7"
+    },
+    "prompt": "Image 1 is a crude jointed-mannequin diagram that fixes the exact pose and camera angle. Orange limbs are on the side nearest the camera, blue limbs on the far side, grey is the torso and head, and flat grey shapes are the equipment. Draw the hero in precisely this pose: the same joint angles, the same limbs touching the floor or the equipment, the same viewpoint. Draw a real person in the style described below; nothing of the diagram itself, its colours or its flat shapes appears in the picture. A fantasy athlete hero balancing on the two hands in a frog stand, seen from the side. Both palms are flat on the floor with the fingers spread, both elbows are bent, and each knee rests on the back of an upper arm just above the elbow. Both bare feet are tucked up behind, clearly in the air with empty space under them. The hips are high and the face looks forward and slightly down. The two hands are the only thing touching the floor. A thin cyan light traces the outline of the bare shoulders and arms. The entire background is one unbroken field of very dark navy-black (#0B0F19), as dark as a night sky, filling the frame edge to edge behind the figure, with a soft vignette and a crisp rim light tracing the silhouette, holding no scenery, no floor line and no horizon. Drawn as a clean Franco-Belgian graphic-novel illustration: confident black ink outlines and flat cel-shaded colour with simple hard-edged shadows — clear rather than dramatic, the styling a light finish over what is first and foremost an instructional diagram. One athletic hero in plain fitted dark training clothes, arms and lower legs bare so that every joint angle is plainly visible, wearing no armour, no cape and no hood, carrying no weapon, with nothing else in frame beyond the single surface the movement itself requires. A single figure in one position, the complete body inside the frame with clear margin on all four sides, nothing cropped at any edge, the pose large and centred and reading instantly and unambiguously as the exercise it is. Square 1:1 composition, the camera square to the plane of the movement at the height of the body's centre, anatomically correct with textbook form. All four corners are empty background and the artwork is unsigned, bearing no caption, no logo, no watermark and no artist's mark.",
+    "seed": 4190070480,
+    "width": 1280,
+    "height": 1280,
+    "generated": "2026-12-28",
+    "references": [
+      {
+        "path": "frog_stand.png",
+        "sha256": "342e24777340114163d2e0d12a4f680e960e6af558225c0f4ef5bc0af76bfc0a"
+      }
+    ],
+    "reencoded": "cropped 900x900+226+380, resized to 1280, cwebp -q 85, from frog_stand/a1_c1.jpg"
+  },
   "assets/images/exercises/glute_bridge.webp": {
     "derived_from": "the key poses of the movement, drawn as edits of the previous still (see `previous`): FLUX 3 image or gpt-image-2.5/2.6 on a jointed mannequin, by scripts/anim-pilot-v3.py",
     "how": "comic page: 2 to 4 key poses in slanted panels, numbered in the movement's order, square 1080 px WebP q88, by scripts/bd-planches.py (no generation; body boxes from a birefnet cutout)",
@@ -3862,6 +3982,27 @@
         "licence": "restyle of the render above — same licence, no new source introduced"
       }
     }
+  },
+  "assets/images/exercises/heels_l_sit.webp": {
+    "model": "flux-3-image-klein",
+    "provider": "Black Forest Labs (direct API)",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
+    "signed_original": {
+      "file": "40b15c807b7d2207.jpg",
+      "sha256": "40b15c807b7d220735899af30a641315ffcfb6ca38d4bfe168da84a1e3f56ebd"
+    },
+    "prompt": "Image 1 is a crude jointed-mannequin diagram that fixes the exact pose and camera angle. Orange limbs are on the side nearest the camera, blue limbs on the far side, grey is the torso and head, and flat grey shapes are the equipment. Draw the hero in precisely this pose: the same joint angles, the same limbs touching the floor or the equipment, the same viewpoint. Draw a real person in the style described below; nothing of the diagram itself, its colours or its flat shapes appears in the picture. A fantasy athlete hero sitting upright on the air, seen from the side. Both hands press flat on the floor right beside the hips, both arms are locked straight, and that push lifts the hips high off the floor, to the height of the wrists' forearms, with a large empty dark gap under the buttocks and the thighs. Both straight legs slope down in front to the floor, and only the two bare heels rest on it, toes pointing up. A thin amber light traces the outline of the bare shoulders and arms. The entire background is one unbroken field of very dark navy-black (#0B0F19), as dark as a night sky, filling the frame edge to edge behind the figure, with a soft vignette and a crisp rim light tracing the silhouette, holding no scenery, no floor line and no horizon. Drawn as a clean Franco-Belgian graphic-novel illustration: confident black ink outlines and flat cel-shaded colour with simple hard-edged shadows — clear rather than dramatic, the styling a light finish over what is first and foremost an instructional diagram. One athletic hero in plain fitted dark training clothes, arms and lower legs bare so that every joint angle is plainly visible, wearing no armour, no cape and no hood, carrying no weapon, with nothing else in frame beyond the single surface the movement itself requires. A single figure in one position, the complete body inside the frame with clear margin on all four sides, nothing cropped at any edge, the pose large and centred and reading instantly and unambiguously as the exercise it is. Square 1:1 composition, the camera square to the plane of the movement at the height of the body's centre, anatomically correct with textbook form. All four corners are empty background and the artwork is unsigned, bearing no caption, no logo, no watermark and no artist's mark.",
+    "seed": 2113553957,
+    "width": 1280,
+    "height": 1280,
+    "generated": "2026-12-28",
+    "references": [
+      {
+        "path": "heels_l_sit.png",
+        "sha256": "29469aaa1cb1eed0c298d059c8aa40b1ebffeaaa8765439b285869720ed4d023"
+      }
+    ],
+    "reencoded": "cropped 900x900+380+322, resized to 1280, cwebp -q 85, from heels_l_sit/a2_c1.jpg"
   },
   "assets/images/exercises/high_knees.webp": {
     "derived_from": "the key poses of the movement, drawn as edits of the previous still (see `previous`): FLUX 3 image or gpt-image-2.5/2.6 on a jointed mannequin, by scripts/anim-pilot-v3.py",
@@ -4197,6 +4338,27 @@
         "licence": "restyle of the render above — same licence, no new source introduced"
       }
     }
+  },
+  "assets/images/exercises/planche_lean.webp": {
+    "model": "flux-3-image-klein",
+    "provider": "Black Forest Labs (direct API)",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
+    "signed_original": {
+      "file": "04f55685bdb736d8.jpg",
+      "sha256": "04f55685bdb736d8a7dba39b39454a286c2d3579b7ce1d0508c0d55fe12b6e2f"
+    },
+    "prompt": "Image 1 is a crude jointed-mannequin diagram that fixes the exact pose and camera angle. Orange limbs are on the side nearest the camera, blue limbs on the far side, grey is the torso and head, and flat grey shapes are the equipment. Draw the hero in precisely this pose: the same joint angles, the same limbs touching the floor or the equipment, the same viewpoint. Draw a real person in the style described below; nothing of the diagram itself, its colours or its flat shapes appears in the picture. A fantasy athlete hero in a straight-arm push-up position leaning far forward, seen from the side. Both arms are locked dead straight and slant steeply forward at forty-five degrees from the hands, so that the shoulders are a full forearm's length ahead of the fingertips and the head further still; the hands sit under the ribs. The whole body is one straight rigid line from the head to the heels, the toes on the floor. Both palms are flat on the floor. A thin cyan light traces the outline of the bare shoulders and arms. The entire background is one unbroken field of very dark navy-black (#0B0F19), as dark as a night sky, filling the frame edge to edge behind the figure, with a soft vignette and a crisp rim light tracing the silhouette, holding no scenery, no floor line and no horizon. Drawn as a clean Franco-Belgian graphic-novel illustration: confident black ink outlines and flat cel-shaded colour with simple hard-edged shadows — clear rather than dramatic, the styling a light finish over what is first and foremost an instructional diagram. One athletic hero in plain fitted dark training clothes, arms and lower legs bare so that every joint angle is plainly visible, wearing no armour, no cape and no hood, carrying no weapon, with nothing else in frame beyond the single surface the movement itself requires. A single figure in one position, the complete body inside the frame with clear margin on all four sides, nothing cropped at any edge, the pose large and centred and reading instantly and unambiguously as the exercise it is. Square 1:1 composition, the camera square to the plane of the movement at the height of the body's centre, anatomically correct with textbook form. All four corners are empty background and the artwork is unsigned, bearing no caption, no logo, no watermark and no artist's mark.",
+    "seed": 1116883660,
+    "width": 1280,
+    "height": 1280,
+    "generated": "2026-12-28",
+    "references": [
+      {
+        "path": "planche_lean.png",
+        "sha256": "5444aa07798fa7790c0cb4ef2a07da2ed2d933fd6481e42c200bc02ed65f6f05"
+      }
+    ],
+    "reencoded": "cropped 1112x1112+133+168, resized to 1280, cwebp -q 85, from planche_lean/a2_c0.jpg"
   },
   "assets/images/exercises/plank.webp": {
     "model": "flux-2-pro",
@@ -5009,6 +5171,16 @@
     "how": "colour thumbnail for the Paths screen: the exercise picture, reframed and resized to 192 px, WebP q76 method 6 (PIL); no new generation",
     "licence": "same as the source picture; see that entry"
   },
+  "assets/images/paths/nodes/free_handstand.webp": {
+    "derived_from": "assets/images/exercises/free_handstand.webp",
+    "how": "colour thumbnail for the Paths screen: the exercise picture, reframed and resized to 192 px, WebP q76 method 6 (PIL); no new generation",
+    "licence": "same as the source picture; see that entry"
+  },
+  "assets/images/paths/nodes/frog_stand.webp": {
+    "derived_from": "assets/images/exercises/frog_stand.webp",
+    "how": "colour thumbnail for the Paths screen: the exercise picture, reframed and resized to 192 px, WebP q76 method 6 (PIL); no new generation",
+    "licence": "same as the source picture; see that entry"
+  },
   "assets/images/paths/nodes/glute_bridge.webp": {
     "derived_from": "assets/images/exercises/glute_bridge.webp",
     "how": "colour thumbnail for the Paths screen: the exercise picture, reframed and resized to 192 px, WebP q76 method 6 (PIL); no new generation",
@@ -5021,6 +5193,11 @@
   },
   "assets/images/paths/nodes/hanging_leg_raise.webp": {
     "derived_from": "assets/images/exercises/hanging_leg_raise.webp",
+    "how": "colour thumbnail for the Paths screen: the exercise picture, reframed and resized to 192 px, WebP q76 method 6 (PIL); no new generation",
+    "licence": "same as the source picture; see that entry"
+  },
+  "assets/images/paths/nodes/heels_l_sit.webp": {
+    "derived_from": "assets/images/exercises/heels_l_sit.webp",
     "how": "colour thumbnail for the Paths screen: the exercise picture, reframed and resized to 192 px, WebP q76 method 6 (PIL); no new generation",
     "licence": "same as the source picture; see that entry"
   },
@@ -5071,6 +5248,11 @@
   },
   "assets/images/paths/nodes/pistol_squat.webp": {
     "derived_from": "assets/images/exercises/pistol_squat.webp",
+    "how": "colour thumbnail for the Paths screen: the exercise picture, reframed and resized to 192 px, WebP q76 method 6 (PIL); no new generation",
+    "licence": "same as the source picture; see that entry"
+  },
+  "assets/images/paths/nodes/planche_lean.webp": {
+    "derived_from": "assets/images/exercises/planche_lean.webp",
     "how": "colour thumbnail for the Paths screen: the exercise picture, reframed and resized to 192 px, WebP q76 method 6 (PIL); no new generation",
     "licence": "same as the source picture; see that entry"
   },
@@ -5253,6 +5435,16 @@
     "how": "ink sketch of the exercise picture for movements not reached yet, resized to 192 px, WebP q76 method 6 (PIL); no new generation",
     "licence": "same as the source picture; see that entry"
   },
+  "assets/images/paths/sketches/free_handstand.webp": {
+    "derived_from": "assets/images/exercises/free_handstand.webp",
+    "how": "ink sketch of the exercise picture for movements not reached yet, resized to 192 px, WebP q76 method 6 (PIL); no new generation",
+    "licence": "same as the source picture; see that entry"
+  },
+  "assets/images/paths/sketches/frog_stand.webp": {
+    "derived_from": "assets/images/exercises/frog_stand.webp",
+    "how": "ink sketch of the exercise picture for movements not reached yet, resized to 192 px, WebP q76 method 6 (PIL); no new generation",
+    "licence": "same as the source picture; see that entry"
+  },
   "assets/images/paths/sketches/glute_bridge.webp": {
     "derived_from": "assets/images/exercises/glute_bridge.webp",
     "how": "ink sketch of the exercise picture for movements not reached yet, resized to 192 px, WebP q76 method 6 (PIL); no new generation",
@@ -5265,6 +5457,11 @@
   },
   "assets/images/paths/sketches/hanging_leg_raise.webp": {
     "derived_from": "assets/images/exercises/hanging_leg_raise.webp",
+    "how": "ink sketch of the exercise picture for movements not reached yet, resized to 192 px, WebP q76 method 6 (PIL); no new generation",
+    "licence": "same as the source picture; see that entry"
+  },
+  "assets/images/paths/sketches/heels_l_sit.webp": {
+    "derived_from": "assets/images/exercises/heels_l_sit.webp",
     "how": "ink sketch of the exercise picture for movements not reached yet, resized to 192 px, WebP q76 method 6 (PIL); no new generation",
     "licence": "same as the source picture; see that entry"
   },
@@ -5315,6 +5512,11 @@
   },
   "assets/images/paths/sketches/pistol_squat.webp": {
     "derived_from": "assets/images/exercises/pistol_squat.webp",
+    "how": "ink sketch of the exercise picture for movements not reached yet, resized to 192 px, WebP q76 method 6 (PIL); no new generation",
+    "licence": "same as the source picture; see that entry"
+  },
+  "assets/images/paths/sketches/planche_lean.webp": {
+    "derived_from": "assets/images/exercises/planche_lean.webp",
     "how": "ink sketch of the exercise picture for movements not reached yet, resized to 192 px, WebP q76 method 6 (PIL); no new generation",
     "licence": "same as the source picture; see that entry"
   },
@@ -5456,6 +5658,21 @@
     "generated": "2026-08-02",
     "reencoded": "cwebp -q 85, from build_stronghold.jpg",
     "cropped": "black bars cut off: 741x556+138+106, back to 1024x768"
+  },
+  "assets/images/quests/ceiling_attic.webp": {
+    "model": "flux-3-image-klein",
+    "provider": "Black Forest Labs (direct API)",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
+    "signed_original": {
+      "file": "454e211b31cedec3.jpg",
+      "sha256": "454e211b31cedec30ab42edbfaac220676e00b5aadfc80a77fc6b244f4912f22"
+    },
+    "prompt": "A wide shot of an empty village attic at night with a flat plank ceiling. Two plain wooden kitchen chairs stand upside down on the ceiling as if it were the floor: the four feet of each chair touch the ceiling planks and its backrest hangs straight down. A small checked tablecloth is spread flat on the ceiling between them. The floorboards below are completely bare, and moonlight comes in through a round window. The attic is deserted, no people, no animals. Rendered as a dark-fantasy Franco-Belgian graphic-novel illustration with thick, confident black ink outlines and flat cel-shaded color fills with hard-edged shadows. The palette is anchored in deep obsidian blue (#0B0F19) with electric-blue rim light and high-contrast volumetric lighting; the edges of the frame fall off into darkness like a soft vignette so the art blends into a dark app background. A full-bleed widescreen 4:3 landscape composition that fills the entire frame edge to edge, cinematic and immersive.",
+    "seed": 109,
+    "width": 1024,
+    "height": 768,
+    "generated": "2026-12-28",
+    "reencoded": "cwebp -q 85, from ceiling_attic_109.jpg"
   },
   "assets/images/quests/cellar_hauler.webp": {
     "model": "flux-2-pro-preview",
@@ -5781,6 +5998,21 @@
     "generated": "2026-08-31",
     "reencoded": "cwebp -q 85, from long_reach.jpg"
   },
+  "assets/images/quests/low_beam.webp": {
+    "model": "flux-3-image-klein",
+    "provider": "Black Forest Labs (direct API)",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
+    "signed_original": {
+      "file": "1632471f8d402582.jpg",
+      "sha256": "1632471f8d402582a538939f4dea1feb68e85b546f2059d68daa9fc314382e44"
+    },
+    "prompt": "A wide low-angle shot inside an old cellar crossed by one very low thick wooden beam, at knee height, with the stone floor swept clean under it and lantern light sliding along the flagstones from behind. The cellar is deserted, no people, no animals. Rendered as a dark-fantasy Franco-Belgian graphic-novel illustration with thick, confident black ink outlines and flat cel-shaded color fills with hard-edged shadows. The palette is anchored in deep obsidian blue (#0B0F19) with electric-blue rim light and high-contrast volumetric lighting; the edges of the frame fall off into darkness like a soft vignette so the art blends into a dark app background. A full-bleed widescreen 4:3 landscape composition that fills the entire frame edge to edge, cinematic and immersive.",
+    "seed": 102,
+    "width": 1024,
+    "height": 768,
+    "generated": "2026-12-28",
+    "reencoded": "cwebp -q 85, from low_beam_102.jpg"
+  },
   "assets/images/quests/masons_footing.webp": {
     "model": "flux-2-pro-preview",
     "provider": "Black Forest Labs (direct API)",
@@ -5793,6 +6025,36 @@
     "reencoded": "cwebp -q 85, from masons_footing.jpg",
     "cropped": "black bars cut off: 777x583+118+104, back to 1024x768"
   },
+  "assets/images/quests/mill_steps.webp": {
+    "model": "flux-3-image-klein",
+    "provider": "Black Forest Labs (direct API)",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
+    "signed_original": {
+      "file": "bff3b4901f144528.jpg",
+      "sha256": "bff3b4901f1445286c760cdaeb725e1c2d34c5168804b57cd5696c6e7b7af753"
+    },
+    "prompt": "A wide interior shot of the steep wooden stairs inside a village windmill: heavy flour sacks wait at the foot of the steps, white flour hangs in a shaft of golden light, big wooden gear wheels turn in the shadow above. The mill is deserted, no people, no animals. Rendered as a dark-fantasy Franco-Belgian graphic-novel illustration with thick, confident black ink outlines and flat cel-shaded color fills with hard-edged shadows. The palette is anchored in deep obsidian blue (#0B0F19) with electric-blue rim light and high-contrast volumetric lighting; the edges of the frame fall off into darkness like a soft vignette so the art blends into a dark app background. A full-bleed widescreen 4:3 landscape composition that fills the entire frame edge to edge, cinematic and immersive.",
+    "seed": 102,
+    "width": 1024,
+    "height": 768,
+    "generated": "2026-12-28",
+    "reencoded": "cwebp -q 85, from mill_steps_102.jpg"
+  },
+  "assets/images/quests/mill_wall.webp": {
+    "model": "flux-3-image-klein",
+    "provider": "Black Forest Labs (direct API)",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
+    "signed_original": {
+      "file": "af5a7e62934250f0.jpg",
+      "sha256": "af5a7e62934250f078e132572cfd0cec6c28dbb779a012afd370561b8c3266f7"
+    },
+    "prompt": "A wide shot of the smooth pale stone wall of an old village windmill at sunrise, seen from the grass at its foot: the wall fills the right half of the frame, a worn straw mat lies flat on the ground against it, and the big still wooden sails cross the sky above. The yard is deserted, no people, no animals. Rendered as a dark-fantasy Franco-Belgian graphic-novel illustration with thick, confident black ink outlines and flat cel-shaded color fills with hard-edged shadows. The palette is anchored in deep obsidian blue (#0B0F19) with electric-blue rim light and high-contrast volumetric lighting; the edges of the frame fall off into darkness like a soft vignette so the art blends into a dark app background. A full-bleed widescreen 4:3 landscape composition that fills the entire frame edge to edge, cinematic and immersive.",
+    "seed": 102,
+    "width": 1024,
+    "height": 768,
+    "generated": "2026-12-28",
+    "reencoded": "cwebp -q 85, from mill_wall_102.jpg"
+  },
   "assets/images/quests/morning_champion.webp": {
     "model": "flux-2-pro-preview",
     "provider": "Black Forest Labs (direct API)",
@@ -5804,6 +6066,21 @@
     "generated": "2026-08-02",
     "reencoded": "cwebp -q 85, from morning_champion.jpg",
     "cropped": "black bars cut off: 760x570+132+99, back to 1024x768"
+  },
+  "assets/images/quests/night_porch.webp": {
+    "model": "flux-3-image-klein",
+    "provider": "Black Forest Labs (direct API)",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
+    "signed_original": {
+      "file": "a5f7708b7b69c0a4.jpg",
+      "sha256": "a5f7708b7b69c0a4c6db615ff1e6cd627f6a7535fcf3a2aa9acd9bb07b24d1a4"
+    },
+    "prompt": "A wide shot of a large timber porch on a half-timbered village house at night: a thick horizontal oak beam crosses the top of the frame with fresh claw marks scratched on its underside, one iron lantern gives a warm amber glow, and the cobbles below are bare. The porch is deserted, no people, no animals. Rendered as a dark-fantasy Franco-Belgian graphic-novel illustration with thick, confident black ink outlines and flat cel-shaded color fills with hard-edged shadows. The palette is anchored in deep obsidian blue (#0B0F19) with electric-blue rim light and high-contrast volumetric lighting; the edges of the frame fall off into darkness like a soft vignette so the art blends into a dark app background. A full-bleed widescreen 4:3 landscape composition that fills the entire frame edge to edge, cinematic and immersive.",
+    "seed": 101,
+    "width": 1024,
+    "height": 768,
+    "generated": "2026-12-28",
+    "reencoded": "cwebp -q 85, from night_porch_101.jpg"
   },
   "assets/images/quests/patient_ascent.webp": {
     "model": "flux-2-pro-preview",
@@ -6046,6 +6323,21 @@
     "height": 768,
     "generated": "2026-12-19",
     "reencoded": "cwebp -q 85, from well_rope.jpg"
+  },
+  "assets/images/quests/windy_jetty.webp": {
+    "model": "flux-3-image-klein",
+    "provider": "Black Forest Labs (direct API)",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
+    "signed_original": {
+      "file": "9036ac669072fb79.jpg",
+      "sha256": "9036ac669072fb79e8a789dcdf5cf73e4840e08f7a8bba9d7878b2fd87bceffa"
+    },
+    "prompt": "A wide shot along a narrow wooden jetty on a small lake in a strong wind at dusk: planks tilting slightly, short white-capped waves, reeds bent flat to one side, and one lost straw hat floating beside the last post. The jetty is deserted, no people, no animals. Rendered as a dark-fantasy Franco-Belgian graphic-novel illustration with thick, confident black ink outlines and flat cel-shaded color fills with hard-edged shadows. The palette is anchored in deep obsidian blue (#0B0F19) with electric-blue rim light and high-contrast volumetric lighting; the edges of the frame fall off into darkness like a soft vignette so the art blends into a dark app background. A full-bleed widescreen 4:3 landscape composition that fills the entire frame edge to edge, cinematic and immersive.",
+    "seed": 102,
+    "width": 1024,
+    "height": 768,
+    "generated": "2026-12-28",
+    "reencoded": "cwebp -q 85, from windy_jetty_102.jpg"
   },
   "assets/images/quests/word_must_travel.webp": {
     "model": "flux-2-pro-preview",

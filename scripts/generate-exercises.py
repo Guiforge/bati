@@ -604,6 +604,34 @@ EXERCISES = [
      "in the entire picture — no second block, no step, no ledge — and nothing under the body but "
      "empty dark space. The shoulders and locked arms glow with silver-blue energy. No white "
      "outline, border or frame around the figure."),
+    # The four rungs of 0099. The poses are held by the mannequins in art-loop.py.
+    ("frog_stand",
+     "A fantasy athlete hero balancing on the two hands in a frog stand, seen from the side. Both "
+     "palms are flat on the floor with the fingers spread, both elbows are bent, and each knee "
+     "rests on the back of an upper arm just above the elbow. Both bare feet are tucked up behind, "
+     "clearly in the air with empty space under them. The hips are high and the face looks forward "
+     "and slightly down. The two hands are the only thing touching the floor. A thin cyan light "
+     "traces the outline of the bare shoulders and arms."),
+    ("planche_lean",
+     "A fantasy athlete hero in a straight-arm push-up position leaning far forward, seen from the "
+     "side. Both arms are locked dead straight and slant steeply forward at forty-five degrees from "
+     "the hands, so that the shoulders are a full forearm's length ahead of the fingertips and the "
+     "head further still; the hands sit under the ribs. The whole body is one straight "
+     "rigid line from the head to the heels, the toes on the floor. Both palms are flat on the "
+     "floor. A thin cyan light traces the outline of the bare shoulders and arms."),
+    ("free_handstand",
+     "A fantasy athlete hero in a freestanding handstand in the middle of empty dark space, seen "
+     "from the side. The two flat hands on the floor are the only support. Both arms are locked "
+     "straight, the head hangs between them and faces the floor, and the hips and the straight "
+     "legs, pressed together, stand directly above the hands: one vertical line from the hands to "
+     "the pointed toes. A thin cyan light traces the outline of the bare shoulders and arms."),
+    ("heels_l_sit",
+     "A fantasy athlete hero sitting upright on the air, seen from the side. Both hands press flat "
+     "on the floor right beside the hips, both arms are locked straight, and that push lifts the "
+     "hips high off the floor, to the height of the wrists' forearms, with a large empty dark gap "
+     "under the buttocks and the thighs. Both straight legs slope down in front to the floor, and "
+     "only the two bare heels rest on it, toes pointing up. A thin "
+     "amber light traces the outline of the bare shoulders and arms."),
 ]
 
 # The three expeditions of 0041 are the one family in this folder that STYLE cannot describe.

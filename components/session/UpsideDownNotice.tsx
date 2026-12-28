@@ -11,7 +11,11 @@ import { useSessionStore } from "@/stores/session";
 import { useSettingsStore } from "@/stores/settings";
 
 /** The movements that put the head under the heart. */
-const UPSIDE_DOWN: ReadonlySet<string> = new Set(["Wall Handstand", "Handstand Push-Up"]);
+const UPSIDE_DOWN: ReadonlySet<string> = new Set([
+  "Wall Handstand",
+  "Free Handstand",
+  "Handstand Push-Up",
+]);
 /** The same push with the feet on the ground. */
 const FEET_DOWN = "Pike Push-Up";
 

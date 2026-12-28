@@ -131,6 +131,60 @@ POSES = {
             "The knees are tucked up against the chest and the hips are about shoulder height.",
         ],
     },
+    # The four rungs of 0099, side views facing right, floor at y=860.
+    "frog_stand": {
+        "head": (690, 632),
+        "torso": [(608, 640), (392, 560)],
+        "far": [[(600, 650), (524, 748), (596, 858)], [(396, 570), (552, 672), (404, 716)]],
+        "near": [[(612, 660), (540, 760), (620, 860)], [(388, 578), (560, 694), (396, 742)]],
+        "props": [((120, 860), (904, 872))],
+        "checklist": [
+            "Only the two hands touch the floor, flat, fingers spread.",
+            "Both feet are off the floor, with visible empty space under them.",
+            "The elbows are bent.",
+            "The knees rest on the backs of the upper arms, just above the elbows.",
+            "The hips are higher than the head or level with it, the gaze goes forward.",
+        ],
+    },
+    "planche_lean": {
+        "head": (872, 640),
+        "torso": [(788, 672), (520, 748)],
+        "far": [[(776, 682), (694, 772), (610, 858)], [(524, 754), (372, 800), (214, 850)]],
+        "near": [[(796, 686), (712, 774), (626, 860)], [(516, 760), (364, 806), (204, 854)]],
+        "props": [((120, 860), (904, 872))],
+        "checklist": [
+            "Both arms are locked straight, no bend at the elbow.",
+            "The shoulders are clearly AHEAD of the hands, past the fingertips.",
+            "The body is one straight line from head to heels, hips neither up nor sagging.",
+            "The toes touch the floor behind.",
+        ],
+    },
+    "free_handstand": {
+        "head": (530, 742),
+        "torso": [(512, 650), (512, 430)],
+        "far": [[(502, 656), (504, 758), (500, 858)], [(504, 424), (506, 282), (504, 140)]],
+        "near": [[(520, 660), (520, 760), (522, 860)], [(518, 424), (520, 282), (518, 140)]],
+        "props": [((120, 860), (904, 872))],
+        "checklist": [
+            "Upside down, balanced on two flat hands, nothing else touches anything.",
+            "NO wall, post or other support anywhere in the picture.",
+            "Arms locked straight, the head between them and off the floor.",
+            "Legs together and straight, the body one vertical line from hands to toes.",
+        ],
+    },
+    "heels_l_sit": {
+        "head": (478, 420),
+        "torso": [(474, 500), (520, 690)],
+        "far": [[(466, 512), (474, 688), (480, 858)], [(524, 694), (700, 766), (868, 838), (890, 768)]],
+        "near": [[(480, 516), (490, 690), (498, 860)], [(524, 704), (700, 776), (868, 848), (892, 778)]],
+        "props": [((120, 860), (980, 872))],
+        "checklist": [
+            "Sitting position with BOTH hands flat on the floor beside the hips, arms straight.",
+            "The buttocks are lifted off the floor, with a visible gap under them.",
+            "Both legs are straight out in front, only the HEELS rest on the floor.",
+            "The torso is upright.",
+        ],
+    },
     # Seen from above and behind, head at the top. The threading arm (blue) runs under the chest
     # and out the other side; the planted arm (orange) reaches forward past the head. A side or
     # front view foreshortens exactly the arm that makes the movement, so neither was usable.

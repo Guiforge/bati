@@ -91,6 +91,10 @@ export const EXERCISE_ASSETS = {
   pistol_squat: require("@/assets/images/exercises/pistol_squat.webp"),
   dragon_flag: require("@/assets/images/exercises/dragon_flag.webp"),
   tuck_planche: require("@/assets/images/exercises/tuck_planche.webp"),
+  frog_stand: require("@/assets/images/exercises/frog_stand.webp"),
+  planche_lean: require("@/assets/images/exercises/planche_lean.webp"),
+  free_handstand: require("@/assets/images/exercises/free_handstand.webp"),
+  heels_l_sit: require("@/assets/images/exercises/heels_l_sit.webp"),
   // The expeditions from 0041. Scenes rather than poses — a wall, a road, a horizon — because
   // nobody needs teaching to walk, and what these three have to say is *where*. The migration
   // writes `.jpg`; `keyFromPath` strips the extension, so this is the same asset.
@@ -162,6 +166,12 @@ export const QUEST_ASSETS = {
   roof_frame: require("@/assets/images/quests/roof_frame.webp"),
   iron_gate: require("@/assets/images/quests/iron_gate.webp"),
   chimney_stack: require("@/assets/images/quests/chimney_stack.webp"),
+  mill_wall: require("@/assets/images/quests/mill_wall.webp"),
+  windy_jetty: require("@/assets/images/quests/windy_jetty.webp"),
+  mill_steps: require("@/assets/images/quests/mill_steps.webp"),
+  night_porch: require("@/assets/images/quests/night_porch.webp"),
+  low_beam: require("@/assets/images/quests/low_beam.webp"),
+  ceiling_attic: require("@/assets/images/quests/ceiling_attic.webp"),
   trip_hammer: require("@/assets/images/quests/trip_hammer.webp"),
 } as const;
 
@@ -224,6 +234,12 @@ export const QUEST_THUMB_ASSETS = {
   roof_frame: require("@/assets/images/quests/thumbs/roof_frame.webp"),
   iron_gate: require("@/assets/images/quests/thumbs/iron_gate.webp"),
   chimney_stack: require("@/assets/images/quests/thumbs/chimney_stack.webp"),
+  mill_wall: require("@/assets/images/quests/thumbs/mill_wall.webp"),
+  windy_jetty: require("@/assets/images/quests/thumbs/windy_jetty.webp"),
+  mill_steps: require("@/assets/images/quests/thumbs/mill_steps.webp"),
+  night_porch: require("@/assets/images/quests/thumbs/night_porch.webp"),
+  low_beam: require("@/assets/images/quests/thumbs/low_beam.webp"),
+  ceiling_attic: require("@/assets/images/quests/thumbs/ceiling_attic.webp"),
   trip_hammer: require("@/assets/images/quests/thumbs/trip_hammer.webp"),
 } as const;
 
@@ -240,6 +256,7 @@ export const BOSS_ASSETS = {
   iron_golem: require("@/assets/images/bosses/iron_golem.webp"),
   high_duchess: require("@/assets/images/bosses/high_duchess.webp"),
   steel_ram: require("@/assets/images/bosses/steel_ram.webp"),
+  upside_marquis: require("@/assets/images/bosses/upside_marquis.webp"),
 } as const;
 
 /**
@@ -256,6 +273,7 @@ export const BOSS_LEGENDARY_ASSETS: Record<keyof typeof BOSS_ASSETS, number> = {
   iron_golem: require("@/assets/images/bosses/iron_golem_legendary.webp"),
   high_duchess: require("@/assets/images/bosses/high_duchess_legendary.webp"),
   steel_ram: require("@/assets/images/bosses/steel_ram_legendary.webp"),
+  upside_marquis: require("@/assets/images/bosses/upside_marquis_legendary.webp"),
 };
 
 /**
@@ -272,6 +290,7 @@ export const BOSS_WOUNDED_ASSETS: Record<keyof typeof BOSS_ASSETS, number> = {
   iron_golem: require("@/assets/images/bosses/iron_golem_wounded.webp"),
   high_duchess: require("@/assets/images/bosses/high_duchess_wounded.webp"),
   steel_ram: require("@/assets/images/bosses/steel_ram_wounded.webp"),
+  upside_marquis: require("@/assets/images/bosses/upside_marquis_wounded.webp"),
 };
 
 /**
@@ -288,6 +307,7 @@ export const BOSS_DEFEATED_ASSETS: Record<keyof typeof BOSS_ASSETS, number> = {
   iron_golem: require("@/assets/images/bosses/iron_golem_defeated.webp"),
   high_duchess: require("@/assets/images/bosses/high_duchess_defeated.webp"),
   steel_ram: require("@/assets/images/bosses/steel_ram_defeated.webp"),
+  upside_marquis: require("@/assets/images/bosses/upside_marquis_defeated.webp"),
 };
 
 // ============================================================
@@ -312,6 +332,8 @@ export const ADVENTURE_ASSETS = {
   evening_lanterns: require("@/assets/images/adventures/evening_lanterns.webp"),
   // The second chapters (0097)
   above_the_branch: require("@/assets/images/adventures/above_the_branch.webp"),
+  on_your_hands: require("@/assets/images/adventures/on_your_hands.webp"),
+  upside_down: require("@/assets/images/adventures/upside_down.webp"),
   more_stubborn: require("@/assets/images/adventures/more_stubborn.webp"),
 } as const;
 
@@ -605,6 +627,10 @@ export const EXERCISE_THUMB_ASSETS = {
   pistol_squat: require("@/assets/images/exercises/thumbs/pistol_squat.webp"),
   dragon_flag: require("@/assets/images/exercises/thumbs/dragon_flag.webp"),
   tuck_planche: require("@/assets/images/exercises/thumbs/tuck_planche.webp"),
+  frog_stand: require("@/assets/images/exercises/thumbs/frog_stand.webp"),
+  planche_lean: require("@/assets/images/exercises/thumbs/planche_lean.webp"),
+  free_handstand: require("@/assets/images/exercises/thumbs/free_handstand.webp"),
+  heels_l_sit: require("@/assets/images/exercises/thumbs/heels_l_sit.webp"),
   wardens_walk: require("@/assets/images/exercises/thumbs/wardens_walk.webp"),
   messengers_run: require("@/assets/images/exercises/thumbs/messengers_run.webp"),
   outriders_ride: require("@/assets/images/exercises/thumbs/outriders_ride.webp"),

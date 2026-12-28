@@ -457,7 +457,6 @@
     "short_section": "Short programmes",
     "soon": "Coming soon: {{goals}}",
     "soon_cardio": "cardio",
-    "soon_calisthenics": "calisthenics",
     "past_section": "Past programmes",
     "gains_title_one": "{{count}} session done",
     "gains_title_other": "{{count}} sessions done",
@@ -605,7 +604,9 @@
     "steps_done_one": "Session {{count}} done",
     "steps_done_other": "Sessions 1 to {{count}} done",
     "unit_weeks_one": "week",
-    "unit_weeks_other": "weeks"
+    "unit_weeks_other": "weeks",
+    "goal_handstand": "Learn to stand on your hands",
+    "goal_free_handstand": "Work towards a handstand with no wall"
   },
   "boss": {
     "hp": "HP",
@@ -3257,9 +3258,11 @@
     "Muscle-Up": "Path of the Pull",
     "Toes to Bar": "Path of the Hang",
     "Handstand Push-Up": "Path of Balance",
+    "Free Handstand": "Path of the Handstand",
     "Dip": "Path of the Support",
     "Archer Push-Up": "Path of the Archer",
     "Tuck Planche": "Path of the Planche",
+    "L-Sit": "Path of the L-Sit",
     "Jump Squat": "Path of the Leap",
     "Pistol Squat": "Path of the Pistol",
     "Single-Leg Deadlift": "Path of the Hinge",
@@ -3466,6 +3469,31 @@
         "I'm not backing up! I'm taking a run-up!",
         "This road is mine, from end to end!",
         "I do the pushing around here!"
+      ]
+    },
+    "upside_marquis": {
+      "name": "The Upside-Down Marquis",
+      "legendaryName": "The Grand Upside-Down Marquis",
+      "victory_line": "After your session, the Marquis felt dizzy. He went home on his own two feet, very offended.",
+      "arrival": "Your village is upside down. Luckily, your porch is perfect for hanging from.",
+      "departure": "Keep your porch. Seen the right way up, it's very ordinary.",
+      "idle": [
+        "From where I am, you're the one on the ceiling.",
+        "My wig stays on by itself. That's what being noble means.",
+        "I had the paintings at the tavern turned over. You're welcome.",
+        "You all sleep lying down. How odd.",
+        "I serve tea on the ceiling. The cups are still a problem."
+      ],
+      "crit": [
+        "If I let go with one foot, it was to greet you.",
+        "Oh. The village just spun round.",
+        "My wig slipped. Look away."
+      ],
+      "resist": ["I didn't even swing.", "The lantern moved more than I did."],
+      "enrage": [
+        "Being upside down was my idea!",
+        "This porch is mine! I saw it upside down first!",
+        "I'm not coming down! Down is up!"
       ]
     }
   },

@@ -19,7 +19,7 @@ The Adventures gallery is where you browse and choose a campaign to follow over 
 ## Main features on this page
 
 - **One big card**: the run under way (the newest), else, for a new hero (nothing under way, nothing
-  finished), a programme to begin with, one that needs no kit. It says "Session 5" "of 12", a
+  finished, fewer than 3 sessions in the journal), a programme to begin with, one that needs no kit. It says "Session 5" "of 12", a
   continuous bar with the boss's face at its end, and one button, "Continue · ≈ 16 min", which opens
   the session itself (the same door as the page's button, `useStartAdventure`). Today's session done:
   "5 of 12 sessions done", the same line as the page, and an outline button naming the next one.

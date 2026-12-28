@@ -47,6 +47,9 @@ export function seriesOf(adventures: readonly Adventure[], chapters: readonly Ch
     .sort((x, y) => Number(needsKit(x.steps)) - Number(needsKit(y.steps)));
 }
 
+/** From here on a hero knows what they came for: the beginner's programme is no longer offered. */
+const SETTLED_SESSIONS = 3;
+
 /**
  * The gallery: who takes the big card, then the rows. The programmes are not rows: the posters
  * show them (`seriesOf`).
@@ -57,6 +60,7 @@ export function gallerySections({
   newestRun,
   finishedCounts,
   chapters,
+  sessions,
   picked,
 }: {
   adventures: readonly Adventure[];
@@ -65,6 +69,8 @@ export function gallerySections({
   newestRun: number | null;
   finishedCounts: ReadonlyMap<number, number>;
   chapters: readonly ChapterLink[];
+  /** Workouts in the journal, any quest. */
+  sessions: number;
   picked: Picked;
 }) {
   const isPast = (a: Adventure) => (finishedCounts.get(a.id) ?? 0) > 0;
@@ -87,8 +93,9 @@ export function gallerySections({
     );
   const game = adventures.filter((a) => a.author !== USER_QUEST_AUTHOR);
   const past = order(finished.filter(wanted));
-  // A new hero: nothing under way, nothing finished.
-  const newcomer = runningIds.size === 0 && finishedCounts.size === 0;
+  // A new hero: nothing under way, nothing finished, hardly any session behind them.
+  const newcomer =
+    runningIds.size === 0 && finishedCounts.size === 0 && sessions < SETTLED_SESSIONS;
 
   if (shown === "done") {
     return {

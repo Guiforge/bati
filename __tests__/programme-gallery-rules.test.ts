@@ -32,6 +32,7 @@ const sections = (over: Partial<Parameters<typeof gallerySections>[0]> = {}) =>
     newestRun: null,
     finishedCounts: new Map(),
     chapters,
+    sessions: 0,
     picked: null,
     ...over,
   });
@@ -60,6 +61,13 @@ describe("the big card", () => {
   test("a goal never hides what is under way", () => {
     const s = sections({ runningIds: new Set([4]), newestRun: 4, picked: "strength" });
     expect(s.featured).toBe(golem);
+  });
+
+  test("a hero who already trains is offered nothing: the goals come first", () => {
+    expect(sections({ sessions: 2 }).featured).toBe(nail);
+    const s = sections({ sessions: 3 });
+    expect(s.featured).toBeUndefined();
+    expect(s.newcomer).toBe(false);
   });
 
   test("a hero with a finished one and no run is offered nothing", () => {

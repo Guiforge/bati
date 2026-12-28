@@ -74,6 +74,8 @@ type GalleryData = {
   /** The level a run would start its next session at. */
   level: "easy" | "medium" | "hard";
   owned: EquipmentCode[] | null;
+  /** The latest workouts, ten at most: enough to tell a new hero. */
+  sessions: number;
 };
 
 type LoadState =
@@ -535,6 +537,7 @@ export default function AdventuresGallery() {
     exercisesById: {},
     level: "medium",
     owned: null,
+    sessions: 0,
   });
   // Every run under way, newest first.
   const [runProgress, setRunProgress] = useState<ActiveRunProgress[]>([]);
@@ -591,6 +594,7 @@ export default function AdventuresGallery() {
             exercisesById,
             level: suggestion.level,
             owned,
+            sessions: history.length,
           });
         },
       )
@@ -626,6 +630,7 @@ export default function AdventuresGallery() {
     newestRun: runProgress[0]?.adventureId ?? null,
     finishedCounts,
     chapters,
+    sessions: state.sessions,
     picked,
   });
   const chapterOf = (a: Adventure) => chapters.find((c) => c.adventure.id === a.id);

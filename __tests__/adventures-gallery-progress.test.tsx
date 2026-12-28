@@ -64,6 +64,7 @@ const mockStartRun = jest.fn();
 const mockLeaveRun = jest.fn();
 const mockPush = jest.fn();
 let mockFinished = new Map<number, number>();
+let mockHistory: unknown[] = [];
 /** What the gallery reads for the runs under way: every run, newest first. */
 const mockProgress = jest.fn<Promise<Progress[]>, []>();
 
@@ -103,7 +104,7 @@ jest.mock("@/db", () => ({
   activeRunProgress: () => mockProgress(),
   activeRunAdventureIds: async () => new Set((await mockProgress()).map((p) => p.adventureId)),
   getFinishedRunCountsByAdventure: () => Promise.resolve(mockFinished),
-  getRecentSessionHistory: () => Promise.resolve([]),
+  getRecentSessionHistory: () => Promise.resolve(mockHistory),
 }));
 const mockChapters = jest.fn(async (): Promise<unknown[]> => []);
 jest.mock("@/db/chapters", () => ({ listChapters: () => mockChapters() }));
@@ -182,6 +183,7 @@ beforeEach(() => {
   mockAdventures.mockResolvedValue(gallery);
   mockProgress.mockResolvedValue([]);
   mockFinished = new Map();
+  mockHistory = [];
   mockDoneAt = new Date(1_000);
   mockStartRun.mockReset();
   mockLeaveRun.mockReset().mockResolvedValue(undefined);
@@ -207,6 +209,19 @@ test("a new hero is offered a programme to begin, the goals, then the short ones
     "soon",
   ]);
   expect(await screen.findByText("Start · ≈ 16 min")).toBeTruthy();
+});
+
+test("a hero who already trains opens on the goals", async () => {
+  mockHistory = [1, 2, 3].map((id) => ({
+    id,
+    questId: 1,
+    userLevel: "medium",
+    durationSeconds: 600,
+    performedAt: new Date(id),
+    feedback: null,
+  }));
+  await open();
+  expect(shown().slice(0, 2)).toEqual(["goals-header", "short-header"]);
 });
 
 test("the run under way takes the big card, its button opens the run step", async () => {

@@ -17186,40 +17186,21 @@
     "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
     "how": "G8L-25b: one cut-out part (tool) of the painted figure, cut by a drawn mask, square round its joint, by docs/architecture/engine/g8-look/tracks/g8l-25b/rigs.py, no paint call, night graded by rigs.py night_of (x 0.5, warm from the side facing the work)"
   },
-  "assets/images/village/iso/rigs/soldier_body.webp": {
-    "derived_from": "docs/architecture/engine/g8-look/tracks/g8l-25b/work/soldier.webp",
-    "model": "flux-3-image-klein",
-    "provider": "Black Forest Labs (direct API)",
-    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
-    "how": "G8L-25b: a new villager at work painted by Klein from a flat mock-up, the shipped smith and sage as style references (docs/architecture/engine/g8-look/tracks/g8l-25b/paint.py, attempt 2, candidate 0), keyed off its green; one cut-out part (body) by a drawn mask, a thin tool thickened from its own pixels, square round its joint, by rigs.py",
-    "generated": "2026-11-26",
+  "assets/images/village/iso/rigs/soldier_blow.webp": {
+    "derived_from": "~/.cache/bati-art-loop/iso/spar/a.png",
+    "model": "gpt-image-2.5-sunburst",
+    "provider": "OpenAI Images API",
+    "how": "Six poses of one sword blow painted in one picture from the old cut-out soldier and the knight's walk as references, cut from their halo, back heel on one point, light set to the walking knight's.",
+    "prompt": "A sprite sheet of ONE character for a 2D game: six drawings in a grid of 3 columns and 2 rows, read left to right, top row first. It is one sword blow, cut into six moments.\n\nImage 1 is the CHARACTER: a man-at-arms with a steel kettle helmet with cheek guards, a brown moustache, a steel breastplate and round shoulder plates, dark red sleeves and scarf, a brown belt, a dark red tabard over steel tassets, dark blue-grey trousers, laced brown boots. He holds a WOODEN practice sword with a straight brown wooden blade and a dark crossguard. Same man, same clothes, same muted colours, same stocky proportions, thick dark ink outline, same painting style. Image 2 shows the same man walking: keep that way of drawing his legs, armour and boots.\n\nIn all six drawings he stands in three-quarter view, turned to the RIGHT, facing an opponent on his right who is NOT drawn. Both hands hold the grip of the sword together in every drawing. The hands, the grip, the crossguard and the blade are always one straight solid sword; the blade always has the same length, about as long as his torso and head together.\n\n1 (guard): feet apart, knees slightly bent, hands in front of the belly, the blade pointing up and to the right.\n2 (raising): the arms go up, hands at the height of his face, the blade pointing straight up; weight moving to the back foot.\n3 (wound up): both hands above and behind his head, elbows bent, the blade slanting down behind his back to the left; chest open, leaning slightly back.\n4 (the cut): the front foot steps forward to the right, arms half stretched out in front of his face, the blade pointing up and to the right, on its way down; the body leans forward.\n5 (the hit): deep lunge on the bent front knee, back leg stretched behind, both arms stretched forward at chest height, the blade almost horizontal, pointing to the right, tip slightly up; the body behind the blow.\n6 (recovering): the front knee straightens, the arms pull back, hands at the height of the belt, the blade low, pointing right and slightly down.\n\nAll six figures have exactly the same size and proportions. In each cell the back foot is at the same place, on the same ground line. Leave wide empty space around each figure: no blade touches another drawing, a cell limit or the edge of the picture.\nBackground: one perfectly flat solid dark colour, the same everywhere. No ground, no shadow, no motion lines, no grid lines, no numbers, no text, no dummy.",
+    "generated": "2026-12-28",
     "edited": true
   },
-  "assets/images/village/iso/rigs/soldier_body_night.webp": {
-    "derived_from": "docs/architecture/engine/g8-look/tracks/g8l-25b/work/soldier.webp",
-    "model": "flux-3-image-klein",
-    "provider": "Black Forest Labs (direct API)",
-    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
-    "how": "G8L-25b: a new villager at work painted by Klein from a flat mock-up, the shipped smith and sage as style references (docs/architecture/engine/g8-look/tracks/g8l-25b/paint.py, attempt 2, candidate 0), keyed off its green; one cut-out part (body) by a drawn mask, a thin tool thickened from its own pixels, square round its joint, by rigs.py, night graded by rigs.py night_of (x 0.5, warm from the side facing the work)",
-    "generated": "2026-11-26",
-    "edited": true
-  },
-  "assets/images/village/iso/rigs/soldier_legs.webp": {
-    "derived_from": "docs/architecture/engine/g8-look/tracks/g8l-25b/work/soldier.webp",
-    "model": "flux-3-image-klein",
-    "provider": "Black Forest Labs (direct API)",
-    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
-    "how": "G8L-25b: a new villager at work painted by Klein from a flat mock-up, the shipped smith and sage as style references (docs/architecture/engine/g8-look/tracks/g8l-25b/paint.py, attempt 2, candidate 0), keyed off its green; one cut-out part (legs) by a drawn mask, a thin tool thickened from its own pixels, square round its joint, by rigs.py",
-    "generated": "2026-11-26",
-    "edited": true
-  },
-  "assets/images/village/iso/rigs/soldier_legs_night.webp": {
-    "derived_from": "docs/architecture/engine/g8-look/tracks/g8l-25b/work/soldier.webp",
-    "model": "flux-3-image-klein",
-    "provider": "Black Forest Labs (direct API)",
-    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
-    "how": "G8L-25b: a new villager at work painted by Klein from a flat mock-up, the shipped smith and sage as style references (docs/architecture/engine/g8-look/tracks/g8l-25b/paint.py, attempt 2, candidate 0), keyed off its green; one cut-out part (legs) by a drawn mask, a thin tool thickened from its own pixels, square round its joint, by rigs.py, night graded by rigs.py night_of (x 0.5, warm from the side facing the work)",
-    "generated": "2026-11-26",
+  "assets/images/village/iso/rigs/soldier_blow_night.webp": {
+    "derived_from": "~/.cache/bati-art-loop/iso/spar/a.png",
+    "model": "gpt-image-2.5-sunburst",
+    "provider": "OpenAI Images API",
+    "how": "Six poses of one sword blow painted in one picture from the old cut-out soldier and the knight's walk as references, cut from their halo, back heel on one point, light set to the walking knight's. Its night: a colour curve fitted on the old soldier's own day and night paintings.",
+    "generated": "2026-12-28",
     "edited": true
   },
   "assets/images/village/iso/rigs/soldier_target.webp": {
@@ -17237,24 +17218,6 @@
     "provider": "Black Forest Labs (direct API)",
     "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
     "how": "G8L-25b: a new villager at work painted by Klein from a flat mock-up, the shipped smith and sage as style references (docs/architecture/engine/g8-look/tracks/g8l-25b/paint.py, attempt 2, candidate 0), keyed off its green; one cut-out part (target) by a drawn mask, a thin tool thickened from its own pixels, square round its joint, by rigs.py, night graded by rigs.py night_of (x 0.5, warm from the side facing the work)",
-    "generated": "2026-11-26",
-    "edited": true
-  },
-  "assets/images/village/iso/rigs/soldier_tool.webp": {
-    "derived_from": "docs/architecture/engine/g8-look/tracks/g8l-25b/work/soldier.webp",
-    "model": "flux-3-image-klein",
-    "provider": "Black Forest Labs (direct API)",
-    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
-    "how": "G8L-25b: a new villager at work painted by Klein from a flat mock-up, the shipped smith and sage as style references (docs/architecture/engine/g8-look/tracks/g8l-25b/paint.py, attempt 2, candidate 0), keyed off its green; one cut-out part (tool) by a drawn mask, a thin tool thickened from its own pixels, square round its joint, by rigs.py",
-    "generated": "2026-11-26",
-    "edited": true
-  },
-  "assets/images/village/iso/rigs/soldier_tool_night.webp": {
-    "derived_from": "docs/architecture/engine/g8-look/tracks/g8l-25b/work/soldier.webp",
-    "model": "flux-3-image-klein",
-    "provider": "Black Forest Labs (direct API)",
-    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
-    "how": "G8L-25b: a new villager at work painted by Klein from a flat mock-up, the shipped smith and sage as style references (docs/architecture/engine/g8-look/tracks/g8l-25b/paint.py, attempt 2, candidate 0), keyed off its green; one cut-out part (tool) by a drawn mask, a thin tool thickened from its own pixels, square round its joint, by rigs.py, night graded by rigs.py night_of (x 0.5, warm from the side facing the work)",
     "generated": "2026-11-26",
     "edited": true
   },

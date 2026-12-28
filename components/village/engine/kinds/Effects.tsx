@@ -22,6 +22,7 @@ import {
   RIG_K,
   type RigLoop,
   rigBurst,
+  rigCell,
   rigLoopOf,
   rigPose,
   rigShadow,
@@ -453,6 +454,42 @@ function MovingPart({
   );
 }
 
+/** A part painted as a row of square poses: a still clip, and the row behind it slid to the pose of the clock. */
+function PosesPart({
+  id,
+  part,
+  poses,
+  art,
+  seed,
+  t,
+}: {
+  id: string;
+  part: RigPreset["parts"][number];
+  poses: number;
+  art: Painting;
+  seed: number;
+  t: SharedValue<number>;
+}) {
+  const level = useContext(RestLevelContext);
+  const size = part.px * RIG_K;
+  const { motion } = part;
+  const style = useAnimatedStyle(() => ({
+    transform: [{ translateX: -rigCell(motion, t.get(), seed) * size }],
+  }));
+  return (
+    <View pointerEvents="none" style={[partBox(part), { overflow: "hidden" }]}>
+      <Animated.View testID={id} style={[{ width: size * poses, height: size }, style]}>
+        <Image
+          source={sourceOf(art, { w: size * poses, h: size }, level)}
+          contentFit="contain"
+          transition={0}
+          style={StyleSheet.absoluteFill}
+        />
+      </Animated.View>
+    </View>
+  );
+}
+
 /** A blow's sparks and flash: still discs in one host that grows and fades from the impact. */
 function Burst({
   id,
@@ -536,6 +573,11 @@ function Rig({
         const art = sheetArt(part.art, light);
         if (!art) return null;
         const id = `${c.id}/${k}`;
+        const poses = Math.round(art.w / art.h);
+        if (poses > 1)
+          return (
+            <PosesPart key={id} id={id} part={part} poses={poses} art={art} seed={seed} t={t} />
+          );
         return partMoves(preset.parts, k) ? (
           <MovingPart key={id} id={id} parts={preset.parts} k={k} art={art} seed={seed} t={t} />
         ) : (

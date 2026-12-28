@@ -47,10 +47,8 @@ export const config: {
   "fx.rig.smith.body": EffectOf<"sheet">;
   "fx.rig.smith.legs": EffectOf<"sheet">;
   "fx.rig.smith.tool": EffectOf<"sheet">;
-  "fx.rig.soldier.body": EffectOf<"sheet">;
-  "fx.rig.soldier.legs": EffectOf<"sheet">;
+  "fx.rig.soldier.blow": EffectOf<"sheet">;
   "fx.rig.soldier.target": EffectOf<"sheet">;
-  "fx.rig.soldier.tool": EffectOf<"sheet">;
   "fx.rig.well.body": EffectOf<"sheet">;
   "fx.rig.well.legs": EffectOf<"sheet">;
   "fx.rig.well.tool": EffectOf<"sheet">;
@@ -538,33 +536,19 @@ export const config: {
     rows: 1,
     sheet: "rig_smith_tool",
   },
-  "fx.rig.soldier.body": {
-    anchor: [161, 161],
-    columns: 1,
-    day: "assets/images/village/iso/rigs/soldier_body.webp",
+  "fx.rig.soldier.blow": {
+    anchor: [215, 215],
+    columns: 6,
+    day: "assets/images/village/iso/rigs/soldier_blow.webp",
     family: "villagers",
     fps: 1,
     holds: [0],
     kind: "sheet",
-    night: "assets/images/village/iso/rigs/soldier_body_night.webp",
+    night: "assets/images/village/iso/rigs/soldier_blow_night.webp",
     production: true,
     rest: 0,
     rows: 1,
-    sheet: "rig_soldier_body",
-  },
-  "fx.rig.soldier.legs": {
-    anchor: [84, 84],
-    columns: 1,
-    day: "assets/images/village/iso/rigs/soldier_legs.webp",
-    family: "villagers",
-    fps: 1,
-    holds: [0],
-    kind: "sheet",
-    night: "assets/images/village/iso/rigs/soldier_legs_night.webp",
-    production: true,
-    rest: 0,
-    rows: 1,
-    sheet: "rig_soldier_legs",
+    sheet: "rig_soldier_blow",
   },
   "fx.rig.soldier.target": {
     anchor: [199, 199],
@@ -579,20 +563,6 @@ export const config: {
     rest: 0,
     rows: 1,
     sheet: "rig_soldier_target",
-  },
-  "fx.rig.soldier.tool": {
-    anchor: [133, 133],
-    columns: 1,
-    day: "assets/images/village/iso/rigs/soldier_tool.webp",
-    family: "villagers",
-    fps: 1,
-    holds: [0],
-    kind: "sheet",
-    night: "assets/images/village/iso/rigs/soldier_tool_night.webp",
-    production: true,
-    rest: 0,
-    rows: 1,
-    sheet: "rig_soldier_tool",
   },
   "fx.rig.well.body": {
     anchor: [145, 145],
@@ -856,10 +826,8 @@ export const config: {
     family: "villagers",
     kind: "rig",
     parts: [
-      { art: "fx.rig.soldier.target", at: [109, 0], motion: "spar.target", px: 398 },
-      { art: "fx.rig.soldier.legs", at: [-32, -66], motion: "still", px: 168 },
-      { art: "fx.rig.soldier.body", at: [-34, -116], motion: "spar.body", px: 322 },
-      { art: "fx.rig.soldier.tool", at: [-2, -223], motion: "spar.tool", parent: 2, px: 266 },
+      { art: "fx.rig.soldier.target", at: [149, 0], motion: "spar.target", px: 398 },
+      { art: "fx.rig.soldier.blow", at: [16, -207], motion: "spar.blow", px: 430 },
     ],
     scale: 0.58,
   },
@@ -868,10 +836,8 @@ export const config: {
     flip: true,
     kind: "rig",
     parts: [
-      { art: "fx.rig.soldier.target", at: [109, 0], motion: "spar.target", px: 398 },
-      { art: "fx.rig.soldier.legs", at: [-32, -66], motion: "still", px: 168 },
-      { art: "fx.rig.soldier.body", at: [-34, -116], motion: "spar.body", px: 322 },
-      { art: "fx.rig.soldier.tool", at: [-2, -223], motion: "spar.tool", parent: 2, px: 266 },
+      { art: "fx.rig.soldier.target", at: [149, 0], motion: "spar.target", px: 398 },
+      { art: "fx.rig.soldier.blow", at: [16, -207], motion: "spar.blow", px: 430 },
     ],
     scale: 0.58,
   },

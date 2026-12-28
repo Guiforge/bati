@@ -59,9 +59,9 @@ afterEach(() => {
   jest.useRealTimers();
 });
 
-// the smith's hammer (over his legs, under his body: second) and the level 1 soldier's sword (after his dummy and legs)
+// the smith's hammer (over his legs, under his body: second) and the level 1 soldier's row of poses (after his dummy)
 const hammerOf = (id: string) => /\/fx_g8l25_smith_\w+_rig_smith_left_0\/1$/.test(id);
-const swordOf = (id: string) => /\/fx_g8l25_spar_\w+_rig_spar_0\/2$/.test(id);
+const posesOf = (id: string) => /\/fx_g8l25_spar_\w+_rig_spar_0\/1$/.test(id);
 const ids = (pick: (id: string) => boolean) =>
   treeHosts()
     .map((h) => String(h.props.testID ?? ""))
@@ -81,14 +81,29 @@ test("the smith at the level 6 forge strikes with the clock", async () => {
   expect(styleOf(hammer)).not.toEqual(before);
 }, 30_000);
 
+test("the level 1 soldier leaves his guard with the clock", async () => {
+  await mount(1, false);
+  const [poses] = ids(posesOf);
+  assert(poses);
+  const before = styleOf(poses);
+  // past the guard and before the return to it, whatever his phase and period
+  await act(async () => {
+    await bridge?.advanceTime(1500);
+  });
+  await act(() => {
+    jest.advanceTimersByTime(50);
+  });
+  expect(styleOf(poses)).not.toEqual(before);
+}, 30_000);
+
 test("under reduced motion the level 1 soldier stands as painted and stays so", async () => {
   await mount(1, true);
-  const [sword] = ids(swordOf);
-  assert(sword);
-  const before = styleOf(sword);
-  expect(before).toContain('"rotate":"0deg"');
+  const [poses] = ids(posesOf);
+  assert(poses);
+  const before = styleOf(poses);
+  expect(before).toMatch(/"translateX":-?0\b(?!\.)/);
   await act(() => {
     jest.advanceTimersByTime(3000);
   });
-  expect(styleOf(sword)).toEqual(before);
+  expect(styleOf(poses)).toEqual(before);
 }, 30_000);

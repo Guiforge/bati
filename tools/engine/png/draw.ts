@@ -1365,7 +1365,11 @@ function drawPart(r: Raster, img: Raster, l: NightLight, local: (b: Box) => Box)
   const [w, h] = [Math.ceil(box.w) + 2, Math.ceil(box.h) + 2];
   const small: Raster = { w, h, data: new Uint8Array(w * h * 4) };
   const [ox, oy] = [Math.floor(box.x) - 1, Math.floor(box.y) - 1];
-  drawArt(small, img, { ...box, x: box.x - ox, y: box.y - oy }, 0);
+  // a part is a square: a wider painting is a row of poses (motion.ts rigCell)
+  const n = Math.round(img.w / img.h);
+  const grid = { columns: n, rows: 1, frame: [img.w / n, img.h] as const, frames: n, fps: 1 };
+  const pose = n > 1 ? { ...img, sheet: { ...grid, rest: l.cell ?? 0 } } : img;
+  drawArt(small, pose, { ...box, x: box.x - ox, y: box.y - oy }, 0);
   if (l.flip) mirror(small);
   const alpha = l.alpha ?? 1;
   if (alpha <= 0) return;

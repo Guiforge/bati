@@ -5,6 +5,7 @@ import { Text } from "@/components/common/Text";
 import { Check } from "@/components/icons";
 import { type ArtSource, getBossAsset, getBossKey } from "@/constants/assetMap";
 import type { Adventure } from "@/db";
+import { formatDurationEstimate } from "@/db/estimate";
 import type { Goal, GoalStep } from "@/db/goals";
 import { formatTarget } from "@/db/targets";
 import type { AppLanguage } from "@/stores/settings";
@@ -158,7 +159,11 @@ export function GoalPath({
           next?.programme === step.programme
             ? undefined
             : adventures.find((a) => a.enTitle === step.programme);
-        const value = formatTarget({ type: step.type, value: step.value }, language);
+        // "1 min", not "1:00": a goal, not a stopwatch.
+        const value =
+          step.type === "time" && step.value >= 60
+            ? formatDurationEstimate(step.value, language)
+            : formatTarget({ type: step.type, value: step.value }, language);
         return (
           <YStack key={`${step.movement}-${step.value}`}>
             <Row

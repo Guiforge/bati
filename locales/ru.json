@@ -627,7 +627,7 @@
     "choose_next": "Выбрать следующую цель",
     "chapter_of": "Глава {{number}} из {{total}}",
     "boss_at_end": "Босс в конце",
-    "chapter_after_number": "После главы {{number}}",
+    "chapter_after_number": "Проходи после главы {{number}}",
     "chapter_then": "Дальше глава {{number}}: {{goal}}",
     "chapter_strong": "Уже уверенно? Начинай всё равно: если подход слишком лёгкий, тренировка предложит подняться на ступень.",
     "chapter_kit": "Ещё понадобится: {{kit}}. Без этого в каждом задании можно сменить движение.",
@@ -640,7 +640,6 @@
     "count_of": "{{done}} из {{total}}",
     "sessions_done": "тренировок пройдено",
     "start_short": "Начать",
-    "next_up": "Дальше: {{goal}}",
     "filter_done": "Завершённые",
     "weeks_section": "На несколько недель",
     "newcomer_section": "Для начала",
@@ -658,7 +657,10 @@
     "unit_weeks_many": "недель",
     "unit_weeks_other": "недели",
     "goal_handstand": "Научись стоять на руках",
-    "goal_free_handstand": "Работай над стойкой без стены"
+    "goal_free_handstand": "Работай над стойкой без стены",
+    "series_pull_up": "Подтягивания",
+    "series_upper_body": "Отжимания",
+    "series_calisthenics": "Баланс на руках"
   },
   "boss": {
     "hp": "HP",

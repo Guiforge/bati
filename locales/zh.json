@@ -558,7 +558,7 @@
     "choose_next": "选择下一个目标",
     "chapter_of": "第 {{number}} 章，共 {{total}} 章",
     "boss_at_end": "终点有 Boss",
-    "chapter_after_number": "第 {{number}} 章之后",
+    "chapter_after_number": "完成第 {{number}} 章后再练",
     "chapter_then": "接下来是第 {{number}} 章：{{goal}}",
     "chapter_strong": "已经很熟练？照样开始：某一组太轻松时，训练会建议你升一级。",
     "chapter_kit": "你还需要：{{kit}}。没有的话，每个任务都可以换动作。",
@@ -571,7 +571,6 @@
     "count_of": "{{done}}/{{total}}",
     "sessions_done": "次训练已完成",
     "start_short": "开始",
-    "next_up": "接下来：{{goal}}",
     "filter_done": "已完成",
     "weeks_section": "长期计划",
     "newcomer_section": "从这里开始",
@@ -580,7 +579,10 @@
     "steps_done_other": "第 1 到 {{count}} 次训练已完成",
     "unit_weeks_other": "周",
     "goal_handstand": "学会倒立",
-    "goal_free_handstand": "目标：不靠墙倒立"
+    "goal_free_handstand": "目标：不靠墙倒立",
+    "series_pull_up": "引体向上",
+    "series_upper_body": "俯卧撑",
+    "series_calisthenics": "双手平衡"
   },
   "boss": {
     "hp": "生命值",

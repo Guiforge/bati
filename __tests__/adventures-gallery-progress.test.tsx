@@ -310,8 +310,34 @@ describe("with a second chapter", () => {
     mockChapters.mockResolvedValue([chapter(true)]);
     await open();
 
-    expect(shown().slice(0, 3)).toEqual(["newcomer-header", `#${nail}`, ">Next: The Second"]);
+    expect(shown().slice(0, 3)).toEqual([
+      "newcomer-header",
+      `#${nail}`,
+      ">Then, chapter 2: The Second",
+    ]);
     expect(screen.getByText("Chapter 1 of 2")).toBeTruthy();
+  });
+
+  test("neither begun nor on the big card: one card, both chapters in order", async () => {
+    mockAdventures.mockResolvedValue([
+      ...gallery,
+      { ...adventure(5, "On Your Hands"), stepsCount: 12 },
+      { ...adventure(6, "Head Down"), stepsCount: 12 },
+    ]);
+    mockChapters.mockResolvedValue([
+      {
+        ...chapter(true),
+        adventure: adventure(6, "Head Down"),
+        after: adventure(5, "On Your Hands"),
+      },
+    ]);
+    await open();
+    const card = within(screen.getByTestId("adventures-series"));
+    expect(
+      card
+        .getAllByTestId("adventures-adventure-line")
+        .map((n) => n.props.accessibilityLabel.split(", ").slice(1).join(", ")),
+    ).toEqual(["Chapter 1 of 2", "Chapter 2 of 2, To do after chapter 1"]);
   });
 
   test("chapter 1 finished, it is a row that says its chapter", async () => {

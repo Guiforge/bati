@@ -1,5 +1,10 @@
 import type { TFunction } from "i18next";
-import { gallerySections, newHeadline, posterWords } from "@/components/adventures/galleryRules";
+import {
+  gallerySections,
+  groupSeries,
+  newHeadline,
+  posterWords,
+} from "@/components/adventures/galleryRules";
 import { compactCreate, posterTextOnArt, stacksRow } from "@/constants/adventureShelves";
 import { galleryColumns } from "@/constants/questFilters";
 import type { Adventure } from "@/db";
@@ -110,6 +115,12 @@ test("Finished picked, then the only finished one replayed: back to All, not an 
   });
   expect(s.picked).toBeNull();
   expect(s.featured).toBe(nail);
+});
+
+test("the chapters of a series share a card, a lone chapter keeps its row", () => {
+  const groups = (list: Adventure[]) => groupSeries(list, chapters).map((g) => g.map((a) => a.id));
+  expect(groups([nail, stubborn, branch])).toEqual([[1, 3], [2]]);
+  expect(groups([stubborn, branch])).toEqual([[3], [2]]);
 });
 
 test("a road not begun: the figure, its unit beside it, the sessions under", () => {

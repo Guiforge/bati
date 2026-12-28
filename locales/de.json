@@ -581,7 +581,7 @@
     "choose_next": "Mein nächstes Ziel wählen",
     "chapter_of": "Kapitel {{number}} von {{total}}",
     "boss_at_end": "Ein Boss am Ende",
-    "chapter_after_number": "Nach Kapitel {{number}}",
+    "chapter_after_number": "Kommt nach Kapitel {{number}}",
     "chapter_then": "Danach Kapitel {{number}}: {{goal}}",
     "chapter_strong": "Schon sicher dabei? Fang trotzdem an: Ist ein Satz zu leicht, bietet dir die Einheit eine Stufe höher an.",
     "chapter_kit": "Du brauchst außerdem: {{kit}}. Ohne kannst du in jeder Quest die Übung wechseln.",
@@ -594,7 +594,6 @@
     "count_of": "{{done}} von {{total}}",
     "sessions_done": "Einheiten geschafft",
     "start_short": "Starten",
-    "next_up": "Danach: {{goal}}",
     "filter_done": "Fertig",
     "weeks_section": "Über Wochen",
     "newcomer_section": "Für den Anfang",
@@ -606,7 +605,10 @@
     "unit_weeks_one": "Woche",
     "unit_weeks_other": "Wochen",
     "goal_handstand": "Lerne, auf den Händen zu stehen",
-    "goal_free_handstand": "Arbeite am Handstand ohne Wand"
+    "goal_free_handstand": "Arbeite am Handstand ohne Wand",
+    "series_pull_up": "Klimmzüge",
+    "series_upper_body": "Liegestütze",
+    "series_calisthenics": "Balance auf den Händen"
   },
   "boss": {
     "hp": "LP",

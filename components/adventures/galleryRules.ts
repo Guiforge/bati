@@ -30,6 +30,24 @@ export function seriesTotal(chapters: readonly ChapterLink[], id: number | null)
 }
 
 /**
+ * The rows of a section, the chapters of one series together: side by side as rows of their own,
+ * nothing said that the second follows the first.
+ */
+export function groupSeries<T extends { id: number }>(
+  list: readonly T[],
+  chapters: readonly ChapterLink[],
+): T[][] {
+  const groups: T[][] = [];
+  for (const a of list) {
+    const group = groups.at(-1);
+    const after = chapters.find((c) => c.adventure.id === a.id)?.after.id;
+    if (group && after !== undefined && group.at(-1)?.id === after) group.push(a);
+    else groups.push([a]);
+  }
+  return groups;
+}
+
+/**
  * The gallery: who takes the big card, the next chapter announced under it, then the rows. Each
  * adventure appears once.
  */

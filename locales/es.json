@@ -604,7 +604,7 @@
     "choose_next": "Elegir mi próximo objetivo",
     "chapter_of": "Capítulo {{number}} de {{total}}",
     "boss_at_end": "Un jefe al final",
-    "chapter_after_number": "Después del capítulo {{number}}",
+    "chapter_after_number": "Para después del capítulo {{number}}",
     "chapter_then": "Después, capítulo {{number}}: {{goal}}",
     "chapter_strong": "¿Ya te ves con nivel? Empieza igualmente: si una serie es demasiado fácil, la sesión te propone subir un escalón.",
     "chapter_kit": "También necesitas: {{kit}}. Sin ello, cada misión te deja cambiar el movimiento.",
@@ -617,7 +617,6 @@
     "count_of": "{{done}} de {{total}}",
     "sessions_done": "sesiones hechas",
     "start_short": "Empezar",
-    "next_up": "Después: {{goal}}",
     "filter_done": "Terminados",
     "weeks_section": "De varias semanas",
     "newcomer_section": "Para empezar",
@@ -632,7 +631,10 @@
     "unit_weeks_many": "semanas",
     "unit_weeks_other": "semanas",
     "goal_handstand": "Aprende a sostenerte sobre las manos",
-    "goal_free_handstand": "Trabaja el pino sin pared"
+    "goal_free_handstand": "Trabaja el pino sin pared",
+    "series_pull_up": "Dominadas",
+    "series_upper_body": "Flexiones",
+    "series_calisthenics": "Equilibrio sobre las manos"
   },
   "boss": {
     "hp": "PV",

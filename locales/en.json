@@ -581,7 +581,7 @@
     "choose_next": "Choose my next goal",
     "chapter_of": "Chapter {{number}} of {{total}}",
     "boss_at_end": "A boss at the end",
-    "chapter_after_number": "After chapter {{number}}",
+    "chapter_after_number": "To do after chapter {{number}}",
     "chapter_then": "Then, chapter {{number}}: {{goal}}",
     "chapter_strong": "Already comfortable? Start anyway: when a set is too easy, the session offers to move you up a step.",
     "chapter_kit": "You also need: {{kit}}. Without it, each quest lets you change the movement.",
@@ -594,7 +594,6 @@
     "count_of": "{{done}} of {{total}}",
     "sessions_done": "sessions done",
     "start_short": "Start",
-    "next_up": "Next: {{goal}}",
     "filter_done": "Finished",
     "weeks_section": "Over weeks",
     "newcomer_section": "To begin",
@@ -606,7 +605,10 @@
     "unit_weeks_one": "week",
     "unit_weeks_other": "weeks",
     "goal_handstand": "Learn to stand on your hands",
-    "goal_free_handstand": "Work towards a handstand with no wall"
+    "goal_free_handstand": "Work towards a handstand with no wall",
+    "series_pull_up": "Pull-ups",
+    "series_upper_body": "Push-ups",
+    "series_calisthenics": "Balance on your hands"
   },
   "boss": {
     "hp": "HP",

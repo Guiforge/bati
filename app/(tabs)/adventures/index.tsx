@@ -7,10 +7,12 @@ import { useTranslation } from "react-i18next";
 import { Platform, useWindowDimensions } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { XStack, YStack } from "tamagui";
+import { BossMedallion } from "@/components/adventures/BossMedallion";
 import { bossArt } from "@/components/adventures/bossOf";
 import { DoneToday } from "@/components/adventures/DoneToday";
 import {
   gallerySections,
+  groupSeries,
   isProgramme,
   newHeadline,
   type Picked,
@@ -39,7 +41,14 @@ import { TrainSwitch } from "@/components/common/TrainSwitch";
 import { useConfirmDialog } from "@/components/common/useConfirmDialog";
 import { ForgeButton } from "@/components/forge/ForgeButton";
 import { Check, ChevronRight, MoreHorizontal, Play } from "@/components/icons";
-import { COVERS, GOAL_FILTERS, goalOf, SOON, stacksRow } from "@/constants/adventureShelves";
+import {
+  COVERS,
+  GOAL_FILTERS,
+  goalOf,
+  PROGRAMMES,
+  SOON,
+  stacksRow,
+} from "@/constants/adventureShelves";
 import { getAdventureAsset } from "@/constants/assetMap";
 import {
   type ActiveRunProgress,
@@ -229,6 +238,143 @@ function AdventureLine({
   );
 }
 
+/** A chapter's place in its series, as a figure in a ring: orange when its turn has come. */
+function StepRing({ number, waiting }: { number: number; waiting: boolean }) {
+  return (
+    <YStack
+      width={32}
+      height={32}
+      rounded="6"
+      borderWidth={2}
+      borderColor={waiting ? "borderStrong" : "primary"}
+      items="center"
+      justify="center"
+    >
+      <Text fontWeight="700" fontSize={15} color={waiting ? "textSecondary" : "text"}>
+        {number}
+      </Text>
+    </YStack>
+  );
+}
+
+/** One chapter of a series: its ring on the line, its painting, its goal, its boss. */
+function SeriesStep({
+  adventure: a,
+  chapter,
+  chapterLabel,
+  first,
+  last,
+  lead,
+  onPress,
+}: {
+  adventure: Adventure;
+  chapter: Chapter | undefined;
+  chapterLabel: string | null;
+  first: boolean;
+  last: boolean;
+  lead: string;
+  onPress: () => void;
+}) {
+  const { t } = useTranslation();
+  const { width, fontScale } = useWindowDimensions();
+  const waiting = chapter?.waiting === true;
+  const cover = stacksRow(width, fontScale) ? null : coverOf(a);
+  const boss = bossArt(a);
+  const after = waiting
+    ? t("adventures.chapter_after_number", { number: chapter.number - 1 })
+    : null;
+  const ends = boss ? t("adventures.boss_at_end") : null;
+
+  return (
+    <XStack
+      testID="adventures-adventure-line"
+      px="3"
+      minH={80}
+      gap="3"
+      items="center"
+      opacity="press:0.8"
+      accessibilityRole="button"
+      accessibilityLabel={[lead, chapterLabel, after, ends].filter(Boolean).join(", ")}
+      onPress={onPress}
+    >
+      {/* The line through the rings says that one step leads to the next. */}
+      <YStack self="stretch" items="center">
+        <YStack flex={1} width={2} bg={first ? undefined : "borderStrong"} />
+        <StepRing number={chapter?.number ?? 1} waiting={waiting} />
+        <YStack flex={1} width={2} bg={last ? undefined : "borderStrong"} />
+      </YStack>
+      {cover ? (
+        <Image
+          source={cover}
+          recyclingKey={String(a.id)}
+          style={{ width: 64, height: 64, borderRadius: 8 }}
+          contentFit="cover"
+          contentPosition={COVERS[a.enTitle]?.thumb ?? "center"}
+          accessible={false}
+        />
+      ) : null}
+      <Text
+        flex={1}
+        py="2"
+        fontFamily="heading"
+        fontWeight="700"
+        fontSize={16}
+        color={waiting ? "textSecondary" : "text"}
+      >
+        {lead}
+      </Text>
+      {boss ? <BossMedallion art={boss} /> : null}
+    </XStack>
+  );
+}
+
+/**
+ * A series in one card: its theme, then its chapters as steps on one line, each with its goal and
+ * the boss at its end. Weeks, kit and advice are on the page of each.
+ */
+function SeriesCard({
+  steps,
+  chapterOf,
+  chapterLabel,
+  language,
+  onPressAdventure,
+}: {
+  steps: Adventure[];
+  chapterOf: (a: Adventure) => Chapter | undefined;
+  chapterLabel: (a: Adventure) => string | null;
+  language: AppLanguage;
+  onPressAdventure: (id: number) => void;
+}) {
+  const { t } = useTranslation();
+  return (
+    <YStack testID="adventures-series" mx="5" rounded="3" bg="surface" overflow="hidden" py="2">
+      <Text
+        accessibilityRole="header"
+        px="3"
+        pt="1"
+        fontFamily="heading"
+        fontWeight="700"
+        fontSize={18}
+        color="text"
+      >
+        {t(`adventures.series_${PROGRAMMES[steps[0]?.enTitle ?? ""]}`)}
+      </Text>
+      {steps.map((a, i) => (
+        <SeriesStep
+          key={a.id}
+          adventure={a}
+          chapter={chapterOf(a)}
+          chapterLabel={chapterLabel(a)}
+          first={i === 0}
+          last={i === steps.length - 1}
+          lead={leadOf(a, language, t)}
+          onPress={() => onPressAdventure(a.id)}
+        />
+      ))}
+    </YStack>
+  );
+}
+
 /** The two big lines of the card, and the words on its button. */
 function cardWords(
   t: TFunction,
@@ -372,13 +518,19 @@ function FeaturedCard({
 /** A section's title, above its adventures. */
 type HeaderRow = { header: string; title: string };
 type GalleryItem =
-  HeaderRow | { featured: Adventure } | { following: Adventure } | { line: Row } | { soon: string };
+  | HeaderRow
+  | { featured: Adventure }
+  | { following: Adventure }
+  | { line: Row }
+  | { series: Adventure[] }
+  | { soon: string };
 
 const adventureKey = (item: GalleryItem) => {
   if ("header" in item) return `header-${item.header}`;
   if ("soon" in item) return "soon";
   if ("featured" in item) return "featured";
   if ("following" in item) return "following";
+  if ("series" in item) return `series-${item.series[0]?.id}`;
   return String(item.line.adventure.id);
 };
 const itemType = (item: GalleryItem) => Object.keys(item)[0] ?? "header";
@@ -664,7 +816,13 @@ export default function AdventuresGallery() {
       : []),
     ...(featured ? [{ featured }] : []),
     ...(following ? [{ following }] : []),
-    ...sections.flatMap(({ id, list }) => [{ header: id, title: titles[id] }, ...list.map(line)]),
+    ...sections.flatMap(({ id, list }): GalleryItem[] => [
+      { header: id, title: titles[id] },
+      ...(id === "programmes" ? groupSeries(list, chapters) : list.map((a) => [a])).map(
+        (group): GalleryItem =>
+          group.length === 1 && group[0] ? line(group[0]) : { series: group },
+      ),
+    ]),
     ...(soon
       ? [
           {
@@ -686,6 +844,16 @@ export default function AdventuresGallery() {
     if ("header" in item) return <SectionHeader row={item} />;
     if ("line" in item)
       return <AdventureLine row={item.line} onPressAdventure={onPressAdventure} />;
+    if ("series" in item)
+      return (
+        <SeriesCard
+          steps={item.series}
+          chapterOf={chapterOf}
+          chapterLabel={chapterLabel}
+          language={language}
+          onPressAdventure={onPressAdventure}
+        />
+      );
     if ("featured" in item) {
       const a = item.featured;
       return (
@@ -703,7 +871,10 @@ export default function AdventuresGallery() {
       );
     }
     if ("following" in item) {
-      const label = t("adventures.next_up", { goal: leadOf(item.following, language, t) });
+      const label = t("adventures.chapter_then", {
+        number: chapterOf(item.following)?.number ?? 2,
+        goal: leadOf(item.following, language, t),
+      });
       return (
         <XStack
           testID="adventures-next-up"
@@ -717,8 +888,9 @@ export default function AdventuresGallery() {
           accessibilityLabel={label}
           onPress={() => onPressAdventure(item.following.id)}
         >
+          <StepRing number={chapterOf(item.following)?.number ?? 2} waiting />
           <Text flex={1} fontSize={14} color="text">
-            {label}
+            {leadOf(item.following, language, t)}
           </Text>
           <ChevronRight size={18} color="text" />
         </XStack>

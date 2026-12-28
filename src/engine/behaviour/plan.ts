@@ -3,7 +3,7 @@ import { type Footprint, overlaps } from "../core/footprint";
 import { type Cell, cellIndex, cellKey, type Grid, getCell } from "../core/grid";
 import { type Point, project, tileAt, unproject } from "../core/projection";
 import { rngFromKey } from "../core/rng";
-import { cycleMs } from "../core/time";
+import { cycleMs, waveTarget } from "../core/time";
 import type { EffectKind } from "../effects/registry";
 import { seatEffects } from "../effects/seats";
 import { astar } from "../nav/astar";
@@ -57,8 +57,12 @@ export type WaveSegment = {
   /** When the rank applies: t0 - rankLeadMs (trade.json, 120) for a walk segment, clamped at 0. */
   rankFrom: number;
   work?: true;
-  /** A trader's stop drawn mirrored (facing.ts): it looks left at what it stands by, or turns from a twin. */
-  face?: -1;
+  /** The side drawn: -1 left, 1 right. On a stop, -1 looks left at what it stands by or turns from a twin (facing.ts);
+   * on a walk, a short run keeps the side of the run before it (strides). Absent: a walk faces where it goes, a stop right. */
+  face?: -1 | 1;
+  /** A walk's whole leg, from stop to stop, wave ms: its steps are counted over it, so none is cut at a turn or a rank change. */
+  legT0?: number;
+  legMs?: number;
   /** Night only: the building whose door this trader act stands at, drawn in front of that building. */
   door?: BuildingId;
 };
@@ -210,6 +214,31 @@ function toWave(
   });
 }
 
+/** A run shorter than this keeps the side of the run before it, ms: a staircase would mirror the walker at every cell. One
+ * cell at the slowest style's pace (actors/styles.json) is under it, two at the quickest's over it. */
+const TURN_RUN_MS = 1700;
+
+/** What each segment's drawn pieces inherit from the route: a walk its leg, and the side a short run keeps. */
+export function strides(
+  segments: readonly TradeSegment[],
+): Pick<WaveSegment, "face" | "legT0" | "legMs">[] {
+  let side: -1 | 1 = 1;
+  let leg = { legT0: 0, legMs: 0 };
+  return segments.map((s, i) => {
+    if (s.state !== "walk") return {};
+    const first = segments[i - 1]?.state !== "walk";
+    if (first) {
+      const stop = segments.findIndex((x, j) => j > i && x.state !== "walk");
+      const last = segments.at(stop < 0 ? -1 : stop - 1) as TradeSegment;
+      leg = { legT0: s.t0, legMs: last.t0 + last.durationMs - s.t0 };
+    }
+    // screen x grows with the column and falls with the row
+    const own = span(s, 0) < span(s, 1) ? -1 : 1;
+    if (first || s.durationMs >= TURN_RUN_MS) side = own;
+    return side === own ? leg : { ...leg, face: side };
+  });
+}
+
 /** Straight runs of a route as walk segments from `t0` at `pace` ms a cell. */
 function runs(route: readonly Cell[], t0: number, pace: number): TradeSegment[] {
   const out: TradeSegment[] = [];
@@ -251,6 +280,9 @@ type World = {
   landings: Map<string, Home>;
 };
 type Mover = { segments: readonly TradeSegment[]; end: Cell };
+
+/** How long a trader's last act lasts from the wave's start: one gust past the next wave's. */
+const holdMs = (startMs: number) => waveTarget(startMs) - startMs + cycleMs();
 
 /** Whether a trader standing on a cell is drawn mirrored (facing.ts): it looks at its point of interest, or, looking at
  * nothing, turns the other way from an inhabitant in the same painting within twinsAt. Stable for the whole stop. */
@@ -649,9 +681,11 @@ function lifeActors(
 }
 
 /** A crossing bird (G8L-19c, WOW-CHECKLIST rule 5: the cheap good trick): how far either side of its cell it
- * starts and ends, dp, from past one edge of the island to past the other, and how much its line slopes. The bird is
+ * starts and ends, dp, from past one edge of the island to past the other, how much its line slopes, and how high it flies
+ * over the ground of its cell: at the ground's own y the flock went through the campfire's flames and its cook. 180 is
+ * what clears the fire's painting from the cells in front of it (90 does not, at level 1). The bird is
  * drawn painted and flapping in the air layer (fix7; its shadow alone read as a dark blob), Air.tsx and png's actorPainter. */
-export const FLIGHT = { reach: 520, rise: 60 } as const;
+export const FLIGHT = { reach: 520, rise: 60, lift: 180 } as const;
 
 /** A bird's crossing (G8L-19c): its one straight flight over the whole wave, from past one side of the island to
  * past the other, its side and slope seeded by the day and its spot. It starts and ends off the island, so
@@ -661,7 +695,8 @@ function crossing(spot: Spot, content: Content, horizonMs: number, lead: number)
   const fly = c.poses.find((p) => p.walk);
   const h = rngFromKey(`flight:${spot.id}`);
   const side = h() < 0.5 ? -1 : 1;
-  const [x, y] = centre(spot.cell);
+  const [x, ground] = centre(spot.cell);
+  const y = ground - FLIGHT.lift;
   const from: Point = [x - side * FLIGHT.reach, y + (h() - 0.5) * FLIGHT.rise];
   const to: Point = [x + side * FLIGHT.reach, y - (h() - 0.5) * FLIGHT.rise];
   return {
@@ -771,6 +806,13 @@ export function planWave(input: WaveInput): WavePlan {
     traders[r] = { segments: movers.get(r)?.segments ?? idle, end };
   }
   if (input.party) party(w, roles, startOf, traders);
+  // The last act holds past the next wave's start: ended at the horizon, a trader at work froze and one under a roof
+  // showed until that wave. Not in planTrades, whose segments fit the horizon.
+  const hold = holdMs(input.startMs);
+  for (const t of Object.values(traders))
+    t.segments = t.segments.map((s, i) =>
+      i === t.segments.length - 1 ? { ...s, durationMs: hold - s.t0 } : s,
+    );
   // The cells the traders' final segments cross, after the party has decided them.
   const used = new Set(inhabitants.map(cellKey));
   for (const t of Object.values(traders))
@@ -796,15 +838,18 @@ export function planWave(input: WaveInput): WavePlan {
   const looks = traderLooks(content, level, w.standing, objects);
   const tradeActors = roles.map((r): WaveActor => {
     const t = traders[r] as Mover;
+    const stride = strides(t.segments);
     ends[`trader:${r}`] = t.end;
     return {
       id: `trader:${r}`,
       kind: "trader",
       configId: r,
       steps: [],
-      segments: t.segments.flatMap((s) =>
+      segments: t.segments.flatMap((s, i) =>
         toWave(w.order, s, lead, doorAt).map((g) =>
-          s.state === "act" && looks(r, s.from) ? { ...g, face: -1 as const } : g,
+          s.state === "act" && looks(r, s.from)
+            ? { ...g, face: -1 as const }
+            : { ...g, ...stride[i] },
         ),
       ),
       ...((content.actorsConfig() as Record<string, { lines: string | null } | undefined>)[r]
@@ -819,30 +864,36 @@ export function planWave(input: WaveInput): WavePlan {
     wave: input.waveNumber,
     startMs: input.startMs,
     party: input.party,
-    actors: [...life, ...tradeActors].map((a) => withVeils(a, scene.veil, trade.horizonMs)),
+    actors: [...life, ...tradeActors].map((a) => withVeils(a, scene.veil, hold)),
     walkers: tradeActors.filter((a) => a.segments.some((s) => s.state === "walk")).map((a) => a.id),
     ends,
     effectsOn,
   };
 }
 
-/** How often the veil is sampled along a plan, ms: a walker crosses a cell in about 234. */
+/** How often the veil is sampled along a plan, ms: a walker crosses a cell in 866 at the least. */
 const VEIL_STEP_MS = 40;
 /** A hidden figure fades out and back in over this many ms at each end of a veil. */
 export const VEIL_FADE_MS = 160;
 
-/** The actor with the spans where its feet stand on a veiled cell; a raised actor (offset) or air never hides. */
+/** The actor with the spans where its feet stand on a veiled cell, in place of any it had; a raised actor (offset) or air never hides. */
 function withVeils(a: WaveActor, veil: Grid<Uint8Array> | undefined, horizon: number): WaveActor {
   if (!veil || a.kind === "air" || a.offset) return a;
   const veils: [number, number][] = [];
-  for (let t = 0; t <= horizon; t += VEIL_STEP_MS) {
+  const read = (t: number, to: number) => {
     const i = cellIndex(veil, tileAt(pointAt(a, t)));
-    if (i < 0 || veil.data[i] !== 1) continue;
+    if (i < 0 || veil.data[i] !== 1) return;
     const last = veils.at(-1);
-    if (last && last[1] === t) last[1] = t + VEIL_STEP_MS;
-    else veils.push([t, t + VEIL_STEP_MS]);
-  }
-  return veils.length > 0 ? { ...a, veils } : a;
+    if (last && last[1] === t) last[1] = to;
+    else veils.push([t, to]);
+  };
+  // the last act stands on one cell: one read covers it
+  const end = a.segments.at(-1);
+  const rest = end?.state === "act" ? end.t0 : horizon;
+  for (let t = 0; t < rest; t += VEIL_STEP_MS) read(t, Math.min(t + VEIL_STEP_MS, rest));
+  read(rest, horizon + VEIL_STEP_MS);
+  const { veils: _old, ...bare } = a;
+  return veils.length > 0 ? { ...bare, veils } : bare;
 }
 
 /** The figure's opacity at `local`: 0 inside a veil, ramping over VEIL_FADE_MS outside its ends, 1 elsewhere. */
@@ -893,11 +944,32 @@ const walkSpeed = (segs: readonly WaveSegment[]) =>
     0,
   );
 
+/** A bird mid-sky at `local`: the rest of its one flight, from where it is, its wings on the same beat; undefined once it is over. */
+function flightLeft(a: WaveActor, local: number): WaveActor | undefined {
+  const g = a.kind === "air" ? activeSegment(a.segments, local) : undefined;
+  return (
+    g && {
+      ...a,
+      segments: [
+        {
+          ...g,
+          from: pointAt(a, local),
+          t0: 0,
+          durationMs: g.t0 + g.durationMs - local,
+          rankFrom: 0,
+        },
+      ],
+      steps: a.steps.map((st) => ({ ...st, t0: st.t0 - local })),
+    }
+  );
+}
+
 /**
  * A wave planned at clock `input.startMs` while `prev` may still be running: each actor of `prev` starts from where it
  * stands then (`pointAt(actor, input.startMs - prev.startMs)`), never from its planned end. When it must move to reach
  * its new first point the plan opens with one bridging walk from there, at no more than its own walk speed, and the
- * rest shifts later by its duration. At or after prev's end it is `planWave({ ...input, start: prev.ends })`.
+ * rest shifts later by its duration. A bird in the sky finishes its flight, even when the new wave sends none. At or
+ * after prev's end it is `planWave({ ...input, start: prev.ends })`.
  */
 export function replanWave(input: Omit<WaveInput, "start">, prev: WavePlan): WavePlan {
   const local = input.startMs - prev.startMs;
@@ -906,15 +978,19 @@ export function replanWave(input: Omit<WaveInput, "start">, prev: WavePlan): Wav
   const planned = planWave({ ...input, start });
   const order = input.scene.layers.objects.filter((e) => e.rankRule === "static");
   const lead = input.content.tradeConfig().rankLeadMs;
+  const life: Readonly<Record<string, { light: string } | undefined>> = input.content.lifeConfig();
+  // a day bird has no painting by night, and a quality without birds draws none
+  const birds = input.content.mapAt(input.villageLevel).quality[input.quality].animalsAndBirds;
+  const flying = prev.actors.flatMap((a) =>
+    birds && life[a.configId]?.light === input.light ? (flightLeft(a, local) ?? []) : [],
+  );
   let bridged = false;
   const actors = planned.actors.map((a): WaveActor => {
+    // a bird past its flight is off the island, and the next one starts off it too: never bridged back over it
+    if (a.kind === "air") return flying.find((x) => x.id === a.id) ?? a;
     const before = prev.actors.find((x) => x.id === a.id);
     const first = a.segments[0];
     if (!before || !first) return a;
-    // a crossing bird (G8L-19c) past its glide is off the island, and the next glide starts off it too: bridged, its
-    // shadow glided the whole way back over the island first, the jump crossing() is built to hide
-    const last = before.segments[before.segments.length - 1];
-    if (a.kind === "air" && last && local >= last.t0 + last.durationMs) return a;
     const p = pointAt(before, local);
     const q = first.from;
     const dist = Math.hypot(p[0] - q[0], p[1] - q[1]);
@@ -929,7 +1005,9 @@ export function replanWave(input: Omit<WaveInput, "start">, prev: WavePlan): Wav
       ...g,
       t0: g.t0 + d,
       rankFrom: g.state === "walk" ? Math.max(0, g.t0 + d - lead) : g.t0 + d,
+      ...(g.legT0 !== undefined && { legT0: g.legT0 + d }),
     }));
+    const was = activeSegment(before.segments, local);
     const bridge: WaveSegment = {
       state: "walk",
       from: p,
@@ -938,18 +1016,59 @@ export function replanWave(input: Omit<WaveInput, "start">, prev: WavePlan): Wav
       durationMs: d,
       rank,
       rankFrom: 0,
+      // on along the same run: a side the walk was keeping stays
+      ...(was?.state === "walk" && was.face && { face: was.face }),
     };
-    return {
-      ...a,
-      segments: [bridge, ...shifted],
-      steps: a.steps.map((st) => ({ ...st, t0: st.t0 + d })),
-    };
+    return withVeils(
+      {
+        ...a,
+        // only a trader walks to its spot, and it has no steps to shift
+        segments: [bridge, ...shifted],
+      },
+      input.scene.veil,
+      holdMs(input.startMs),
+    );
   });
-  if (!bridged) return planned;
+  if (!bridged && flying.length === 0) return planned;
+  actors.push(...flying.filter((f) => !planned.actors.some((a) => a.id === f.id)));
   const walkers = actors
     .filter((a) => a.kind === "trader" && a.segments.some((s) => s.state === "walk"))
     .map((a) => a.id);
   return { ...planned, actors, walkers };
+}
+
+/** The side a figure is drawn facing on a segment: a walk where it goes unless it keeps a side, a stop right. */
+export function faceOf(s: WaveSegment | undefined): -1 | 1 {
+  "worklet";
+  return s?.face ?? (s?.state === "walk" && s.to[0] < s.from[0] ? -1 : 1);
+}
+
+/** A figure's turn to its other side, ms. */
+export const TURN_MS = 180;
+
+/** The side drawn at `local`: a figure that turns swings from the side it had over TURN_MS, never in one frame. */
+export function sideAt(segments: readonly WaveSegment[], local: number): number {
+  "worklet";
+  for (let i = 0; i < segments.length; i++) {
+    const s = segments[i];
+    if (!s || local < s.t0 || local >= s.t0 + s.durationMs) continue;
+    const to = faceOf(s);
+    const from = i > 0 ? faceOf(segments[i - 1]) : to;
+    return from + (to - from) * Math.min(1, (local - s.t0) / TURN_MS);
+  }
+  return 1;
+}
+
+/** The side of a figure whose walk is drawn: a walk that starts, turns or ends cuts straight to it, since the painting
+ * changes there too and one squashed flat in mid step reads as paper; only a figure at rest swings to its other side. */
+export function walkerSide(segments: readonly WaveSegment[], local: number): number {
+  "worklet";
+  for (let i = 0; i < segments.length; i++) {
+    const s = segments[i];
+    if (!s || local < s.t0 || local >= s.t0 + s.durationMs) continue;
+    if (s.state === "walk" || segments[i - 1]?.state === "walk") return faceOf(s);
+  }
+  return sideAt(segments, local);
 }
 
 /** How far a segment (cells or map dp) runs along axis `axis`: the one subtraction every walk reads. */

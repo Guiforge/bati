@@ -1,5 +1,6 @@
 // Static budgets: sums the render cost tables of a scene against quality.json.
 import type { EffectsContent } from "@/content/village/generated/types";
+import { standsStill } from "../behaviour/gait";
 import { stillFrame } from "../behaviour/life";
 import type { WaveActor, WavePlan } from "../behaviour/plan";
 import { artOf } from "./art";
@@ -9,15 +10,12 @@ import {
   DOOR_GLOW_COST,
   EFFECT_RENDER_COSTS,
   effectCost,
-  GROUND_TILE_COST,
   KIND_COSTS,
   kindCost,
   LIT_WINDOWS_COST,
   overlayCost,
-  type PathContent,
   partCost,
   type RenderCost,
-  shadowTiles,
   streamCost,
   svgBox,
   ZONE_EFFECT_KINDS,
@@ -37,8 +35,6 @@ export type RenderEnv = {
   viewport: { w: number; h: number };
   zoomLevel: number;
   zone: Rect;
-  /** The village level the scene was composed at: the ground tiles and fields are read at it. */
-  villageLevel?: number;
 };
 export type CostSum = {
   hostViews: number;
@@ -132,12 +128,17 @@ function zoneKeyOf(f: Seat, owner: Entity): string {
   return `${f.kind}:${[...uses][0]}`;
 }
 
-/** A plan actor's row: its kind's, less the sheet's slide when the sheet holds one frame all wave (Actor.tsx HeldSheet). */
-export const actorCost = (a: Pick<WaveActor, "kind" | "steps">): RenderCost => {
+/** A plan actor's row: its kind's, less an animal's slide when its sheet holds one frame all wave (Actor.tsx HeldSheet), plus a walker's (WalkImage). */
+export const actorCost = (a: Pick<WaveActor, "kind" | "steps" | "segments">): RenderCost => {
   const row = KIND_COSTS[a.kind];
-  return a.kind !== "trader" && stillFrame(a.steps) !== null
-    ? { ...row, animatedHosts: row.animatedHosts - 1 }
-    : row;
+  if (a.kind === "trader") {
+    // a walker's strip slides under its host; one that stands still all wave has no animated style at all
+    if (standsStill(a.segments)) return { ...row, animatedHosts: 0 };
+    return a.segments.some((s) => s.state === "walk")
+      ? { ...row, animatedHosts: row.animatedHosts + 1 }
+      : row;
+  }
+  return stillFrame(a.steps) !== null ? { ...row, animatedHosts: row.animatedHosts - 1 } : row;
 };
 
 // Active hosts: a trader that walks or works (a gesture moves its style); an animal or air actor always.
@@ -151,14 +152,6 @@ const checkWalkers = (walkers: readonly string[], actors: readonly WaveActor[]) 
     if (!actors.some((x) => x.id === id)) throw new Error(`unknown walker: ${id}`);
 };
 
-// shortcut: without env.villageLevel (png overlay, decode tests) no shadowed tile is counted; the CLI and the render audit pass it with the shadows.
-const groundViews = (scene: Scene, content: Content | PathContent, env: RenderEnv) => {
-  if (env.villageLevel === undefined) return [];
-  // a level without the shadows would budget no shadowed tile and stay green
-  if (!("shadowsOf" in content)) throw new Error("budget: villageLevel given without shadowsOf");
-  return shadowTiles(scene, content);
-};
-
 const mbCeilingAt = (ceilings: readonly number[], zoomLevel: number) => {
   const c = ceilings[zoomLevel];
   if (c === undefined) throw new Error(`no decodedMb ceiling for level ${zoomLevel}`);
@@ -170,7 +163,7 @@ export function budget(
   plan: WavePlan | null,
   quality: QualityLevel,
   env: RenderEnv,
-  content: Content | PathContent,
+  content: Content,
 ): BudgetReport {
   const entities = Object.values(scene.layers).flat();
   const light = env.light ?? "day";
@@ -178,26 +171,22 @@ export function budget(
   const total = ZERO();
   const perKind: BudgetReport["perKind"] = {};
   const svgPx: number[] = [];
-  const count = (e: { kind: EntityKind; pose: Pick<Rect, "w" | "h"> }, c: RenderCost) => {
+  const count = (
+    e: { kind: EntityKind; pose: Pick<Rect, "w" | "h">; traits?: Entity["traits"] },
+    c: RenderCost,
+  ) => {
     const k = perKind[e.kind] ?? ZERO();
     perKind[e.kind] = k;
     add(total, c);
     add(k, c);
-    // shortcut: a "tile" Svg is sized by the entity pose. Upgrade when a ground entity spans more than 1024 px.
     for (const k of c.svgs) {
-      const b = svgBox(k, e.pose);
+      const b = svgBox(k, e.pose, e.traits?.mark);
       svgPx.push(b.w * b.h * env.density ** 2);
     }
   };
   for (const e of entities) {
     for (const c of entityCosts(e, content, light)) count(e, c);
   }
-  // The baked tiles are entities (an image each); a tile holding a cast shadow also mounts one tile-sized Svg (Ground.tsx), counted in every Svg line as the tree mounts it.
-  for (const t of groundViews(scene, content, env))
-    count(
-      { kind: "ground", pose: t.rect },
-      { ...GROUND_TILE_COST, paths: t.paths, groups: t.groups },
-    );
   // The stream's reflections and foam mount from the scene, plan or none (StreamGlints.tsx).
   const stream = streamCost(streamGlints(scene, content.waterConfig()), light).cost;
   count({ kind: "ground", pose: { w: 0, h: 0 } }, stream);

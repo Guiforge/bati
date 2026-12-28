@@ -3,11 +3,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { fieldsAt } from "@/content/village/generated/fields";
-import { groundAt } from "@/content/village/generated/ground";
 import * as content from "@/content/village/generated/index.node";
-import { roadsAt } from "@/content/village/generated/roads";
-import { shadowsOf } from "@/content/village/generated/shadows";
 import type { EffectsContent } from "@/content/village/generated/types";
 import type { VisualStage } from "@/src/engine/behaviour/life";
 import {
@@ -39,7 +35,6 @@ import {
   streamCost,
 } from "@/src/engine/scene/costs";
 import { GROUND_RASTER, standingAt } from "@/src/engine/scene/ground";
-import { entityId } from "@/src/engine/scene/ids";
 import type { EntityKind } from "@/src/engine/scene/kinds";
 import type { BuildingId, Entity, QualityLevel, Scene, SceneInput } from "@/src/engine/scene/types";
 import { streamGlints } from "@/src/engine/scene/water";
@@ -100,7 +95,7 @@ const plus = (scene: Scene, ...extra: Entity[]): Scene => ({
   ...scene,
   layers: { ...scene.layers, objects: [...scene.layers.objects, ...extra] },
 });
-// A plan actor carries no segment here: the budget reads its kind only.
+// A plan actor carries no segment here: neither walking nor known to stand still, it costs its kind's row.
 const actor = (id: string, kind: ActorKind = "trader"): WaveActor => ({
   id,
   kind,
@@ -483,6 +478,20 @@ describe("budget, waves and mounts", () => {
     expect(r.lines.mountedAnimatedHosts.ok).toBe(false);
   });
 
+  test("a walker mounts two animated hosts (its strip slides), a worker one, a trader that stands still all wave none", () => {
+    const s = { from: [0, 0], to: [0, 0], t0: 0, durationMs: 9, rank: 0, rankFrom: 0 } as const;
+    const cost = (segments: WaveActor["segments"]) =>
+      actorCost({ ...actor("t"), segments }).animatedHosts;
+    expect(
+      cost([
+        { ...s, state: "walk" },
+        { ...s, state: "act" },
+      ]),
+    ).toBe(2);
+    expect(cost([{ ...s, state: "act", work: true }])).toBe(1);
+    expect(cost([{ ...s, state: "act" }])).toBe(0);
+  });
+
   test("an animal whose sheet holds one frame all wave mounts one animated host, not two (Actor.tsx HeldSheet)", () => {
     const held = { ...actor("held", "animal"), steps: [] };
     expect(actorCost(actor("a", "animal")).animatedHosts).toBe(2);
@@ -775,52 +784,14 @@ describe("MOMENT_COSTS: what each growth host draws, declared per row", () => {
   });
 });
 
-// ---- G7-01, G7-05: path views and the Svg area drawn, counted from the baked tiles and the cast shadows
+// ---- G7-01, G7-05: path views and the Svg area drawn; V01 (2026-12-27): no Svg on the ground, the skirts bake the shadows
 
 describe("budget, path views and Svg drawn area", () => {
-  // budget() reads the baked tiles from the content it is given (groundRasterAt) and the shipped shadows (shadowsOf).
-  const withGround = { ...content, groundAt, fieldsAt, roadsAt, shadowsOf };
   const sceneAt = (level: number, light: "day" | "night") =>
     sceneOf({ n: level, light, quality: "rich", day: 1 });
-  const envAt = (scene: Scene, level: number, light: "day" | "night"): RenderEnv => ({
+  const envAt = (scene: Scene, light: "day" | "night"): RenderEnv => ({
     ...fairphone(scene),
     light,
-    villageLevel: level,
-  });
-  const tilesAt = (level: number, light: "day" | "night") =>
-    content.groundRasterAt(level, light).tiles;
-
-  // the distinct shipped shadow paths cast into one baked tile: the tiles each shipped shadow lists, by baked tile id
-  const shadowPathsIn = (i: number, scene: Scene) => {
-    const out = new Set<string>();
-    for (const e of all(scene)) {
-      if (!e.traits.shadow || e.traits.shadowStage === undefined) continue;
-      const s = shadowsOf(e.configId)[e.traits.shadowStage];
-      assert(s);
-      if (s.tiles.includes(entityId("ground", GROUND_RASTER, [i, 0]))) out.add(s.path);
-    }
-    return out;
-  };
-  // what Ground.tsx mounts per shadowed tile: one Svg, its root group and the clipped G (2 groups), the shadow paths and the fill (n + 1 paths)
-  const handGround = (scene: Scene, level: number, light: "day" | "night") => {
-    const shadowed = tilesAt(level, light)
-      .map((t, i) => ({ rect: t.rect, n: shadowPathsIn(i, scene).size }))
-      .filter((t) => t.n > 0);
-    return {
-      shadowed,
-      paths: shadowed.reduce((n, t) => n + t.n + 1, 0),
-      groups: shadowed.length * 2,
-    };
-  };
-  const without = (scene: Scene, level: number, light: "day" | "night") => ({
-    ...budget(scene, null, "rich", envAt(scene, level, light), withGround),
-    ground: budget(
-      scene,
-      null,
-      "rich",
-      { ...envAt(scene, level, light), villageLevel: undefined },
-      withGround,
-    ),
   });
   const staticViews = (scene: Scene) =>
     all(scene).reduce((n, e) => {
@@ -892,24 +863,13 @@ describe("budget, path views and Svg drawn area", () => {
     expect(KIND_COSTS.forest).toMatchObject({ paths: 0, groups: 0 });
   });
 
-  test.each(LIGHTS)(
-    "level 12 %s: the ground rows are, per baked tile with a cast shadow, n + 1 paths and 2 groups, and nothing for the others",
-    (light) => {
-      const scene = sceneAt(12, light);
-      const h = handGround(scene, 12, light);
-      expect(tilesAt(12, light).length).toBe(15);
-      expect(h.shadowed.length).toBeGreaterThan(0);
-      expect(h.shadowed.length).toBeLessThan(15);
-      const r = without(scene, 12, light);
-      expect({
-        paths: r.total.paths - r.ground.total.paths,
-        groups: r.total.groups - r.ground.total.groups,
-      }).toEqual({ paths: h.paths, groups: h.groups });
-      // a baked tile adds no host view; a shadowed one adds its one Svg, counted as the tree mounts it (G7-10)
-      expect(r.total.hostViews).toBe(r.ground.total.hostViews);
-      expect(r.total.svgs).toBe(r.ground.total.svgs + h.shadowed.length);
-    },
-  );
+  // V01: 8 shaded tiles of 12 night mounted an Svg each (52 paths and groups), under the skirts that bake the same shadows
+  test.each(LIGHTS)("level 12 %s: the ground layer adds no Svg, no path and no group", (light) => {
+    const scene = sceneAt(12, light);
+    expect(all(scene).filter((e) => e.traits.shadow).length).toBeGreaterThan(0);
+    const { ground } = budget(scene, null, "rich", envAt(scene, light), content).perKind;
+    expect(ground).toMatchObject({ svgs: 0, paths: 0, groups: 0 });
+  });
 
   test.each(LIGHTS)(
     "level 12 %s: every baked tile is one image of the scene, counted once, with its decode MB",
@@ -924,9 +884,7 @@ describe("budget, path views and Svg drawn area", () => {
           ground: scene.layers.ground.filter((e) => e.configId !== GROUND_RASTER),
         },
       };
-      const [a, b] = [bare, scene].map((sc) =>
-        budget(sc, null, "rich", envAt(sc, 12, light), withGround),
-      );
+      const [a, b] = [bare, scene].map((sc) => budget(sc, null, "rich", envAt(sc, light), content));
       assert(a && b);
       expect(b.total.images - a.total.images).toBe(15);
       expect(b.total.hostViews).toBe(a.total.hostViews);
@@ -934,95 +892,62 @@ describe("budget, path views and Svg drawn area", () => {
     },
   );
 
-  // literal counts, not a copy of the formula: the shadowed tiles' paths and groups and the static rows
+  // literal counts, not a copy of the formula
   test.each([
     // G8L-26: 20 -> 18, 18 -> 16, 51 -> 55, 49 -> 53, 55 -> 59, 53 -> 57, the final layout's tile shadows
     // G8L-93 and the coin's tick arc (9de541b41): the coins and the medals at rest are Svgs too (overlayByHand), 7, 21,
     // 34, 72, 47 and 93 more than the tiles' shadows (18, 16, 55, 53, 59, 57) alone
-    [1, "day", 25],
-    [1, "night", 37],
+    // V01 (2026-12-27): the tiles' shadow Svgs are gone (their 16, 50 and 52 paths and groups): 25 -> 9, 37 -> 21, 86 -> 36,
+    // 122 -> 72, 101 -> 49, 145 -> 93: what is left is the overlay's
+    [1, "day", 9],
+    [1, "night", 21],
     // 2026-12-01/02, rich level 12 night 150 -> 145 through 4a575f40a (the campfire's slab gone), 9cc0a1d7e, df510d78d
     // (the high road onto the stream), 1d1020845 (lot S) and e9546cec6 (the ranks lot): the bakes moved which tiles
     // hold a cast shadow and how many paths each holds; level 6 and level 12 by day moved with them
-    [6, "day", 86],
-    [6, "night", 122],
-    [12, "day", 101],
-    [12, "night", 145],
+    [6, "day", 36],
+    [6, "night", 72],
+    [12, "day", 49],
+    [12, "night", 93],
   ] as const)("level %i %s: pathViews is %i, as the mounted tree", (level, light, want) => {
     const scene = sceneAt(level, light);
-    expect(
-      budget(scene, null, "rich", envAt(scene, level, light), withGround).lines.pathViews.value,
-    ).toBe(want);
-  });
-
-  test("a village level without the shadows throws rather than budget no tile", () => {
-    const scene = sceneAt(12, "day");
-    expect(() => budget(scene, null, "rich", envAt(scene, 12, "day"), content)).toThrow(
-      "budget: villageLevel given without shadowsOf",
+    expect(budget(scene, null, "rich", envAt(scene, light), content).lines.pathViews.value).toBe(
+      want,
     );
   });
 
   test.each(LIGHTS)(
-    "level 12 %s: lines.pathViews is the hand sum of the shadowed tiles and the static rows",
+    "level 12 %s: lines.pathViews is the hand sum of the static rows and the overlay",
     (light) => {
       const scene = sceneAt(12, light);
-      const h = handGround(scene, 12, light);
-      const want = h.paths + h.groups + staticViews(scene) + overlayByHand(scene, light).pathViews;
-      const r = budget(scene, null, "rich", envAt(scene, 12, light), withGround);
+      const want = staticViews(scene) + overlayByHand(scene, light).pathViews;
+      const r = budget(scene, null, "rich", envAt(scene, light), content);
       expect(want).toBeGreaterThan(0);
       expect(r.lines.pathViews.value).toBe(want);
       expect(r.lines.pathViews.value).toBe(r.total.paths + r.total.groups);
     },
   );
 
-  test("a level with more shadowed tiles has more pathViews: level 12 above level 1", () => {
-    const at = (level: number) => {
-      const scene = sceneAt(level, "day");
-      return budget(scene, null, "rich", envAt(scene, level, "day"), withGround).lines.pathViews
-        .value;
-    };
-    const shadowedAt = (level: number) =>
-      handGround(sceneAt(level, "day"), level, "day").shadowed.length;
-    expect(tilesAt(12, "day").length).toBe(tilesAt(1, "day").length);
-    expect(shadowedAt(12)).toBeGreaterThan(shadowedAt(1));
-    expect(at(1)).toBeGreaterThan(0);
-    expect(at(12)).toBeGreaterThan(at(1));
-  });
-
-  test("svgDrawnScreens and totalSvgBitmapScreens are the entity Svg area plus one Svg per baked tile with a cast shadow", () => {
+  test("svgDrawnScreens, totalSvgBitmapScreens and svgCount all read every mounted Svg", () => {
     const scene = sceneAt(12, "day");
-    const env = envAt(scene, 12, "day");
-    const screen = env.viewport.w * env.viewport.h * env.density ** 2;
-    const h = handGround(scene, 12, "day");
-    const tileScreens =
-      h.shadowed.reduce((n, t) => n + t.rect.w * t.rect.h * env.density ** 2, 0) / screen;
-    const r = budget(scene, null, "rich", env, withGround);
-    expect(tileScreens).toBeGreaterThan(0);
-    // 8 of the 15 baked tiles: no world Svg, no Svg for a tile nothing shades (G8L-18b: 9 before)
-    expect(h.shadowed.length).toBe(8);
-    const entityOnly = budget(scene, null, "rich", { ...env, villageLevel: undefined }, withGround);
-    expect(r.lines.svgDrawnScreens.value).toBeCloseTo(
-      entityOnly.lines.totalSvgBitmapScreens.value + tileScreens,
-      9,
-    );
-    // G7-10: every mounted Svg is in each Svg line, the tile ones included
+    const r = budget(scene, null, "rich", envAt(scene, "day"), content);
+    expect(r.lines.svgDrawnScreens.value).toBeGreaterThan(0);
+    // G7-10: every mounted Svg is in each Svg line
     expect(r.lines.totalSvgBitmapScreens.value).toBe(r.lines.svgDrawnScreens.value);
-    expect(r.lines.svgCount.value).toBe(entityOnly.lines.svgCount.value + h.shadowed.length);
     expect(r.lines.svgCount.value).toBe(r.total.svgs);
   });
 
   test.each(QUALITIES)("%s: the pathViews and svgDrawnScreens ceilings are quality.json's", (q) => {
     const scene = sceneAt(12, "day");
-    const r = budget(scene, null, q, envAt(scene, 12, "day"), withGround);
+    const r = budget(scene, null, q, envAt(scene, "day"), content);
     const json = content.mapMeta.quality[q];
     expect(Number.isInteger(json.pathViews)).toBe(true);
-    expect(json.pathViews).toBe(160); // phase 4: 63 -> 165, level 12 night plain 150 x 1.10; 2026-12-04: 160, the measure 145 x 1.10 (the coins and their tick arcs are Svgs)
+    expect(json.pathViews).toBe(103); // V01: 160 -> 103, level 12 night 93 x 1.10, the tiles' shadow Svgs gone (145 before)
     expect(json.pathViews).toBeLessThan(100_000);
     expect(r.lines.pathViews.ceiling).toBe(json.pathViews);
     expect(r.lines.svgDrawnScreens.ceiling).toBe(json.svgDrawnScreens);
     expect(r.lines.pathViews.ok).toBe(r.lines.pathViews.value <= json.pathViews);
-    expect(json.svgDrawnScreens).toBeGreaterThan(1);
-    expect(json.svgDrawnScreens).toBeLessThan(100);
+    // V01: 2.04 -> 0.66 rich and 1.4 -> 0.05, the tiles' Svgs were nearly all of the area
+    expect(json.svgDrawnScreens).toBe(q === "rich" ? 0.66 : 0.05);
   });
 
   test("pathViews is one ceiling for the three qualities, the lowest level 12 value plus 10 %; standard and lite share a svgDrawnScreens ceiling under rich's, each the level 12 value plus 10 %", () => {
@@ -1035,21 +960,19 @@ describe("budget, path views and Svg drawn area", () => {
     const worstAt = (q: QualityLevel) =>
       LIGHTS.map((light) => {
         const sc = sceneOf({ n: 12, light, quality: q, day: 1 });
-        return budget(sc, null, q, { ...envAt(sc, 12, light), density: 3.0 }, withGround).lines;
+        return budget(sc, null, q, { ...envAt(sc, light), density: 3.0 }, content).lines;
       });
     const worst = worstAt("rich");
     const plain = worstAt("standard");
-    // phase 4: the coins' tick Svgs moved the measure to 1.32 (1.27 before): the ceiling stays 1.4, the old one, which is
-    // above it and under measure x 1.10 (1.45), a ceiling never raised to pass
     const plainMax = Math.max(...plain.map((w) => w.svgDrawnScreens.value));
     expect(s.svgDrawnScreens).toBeGreaterThanOrEqual(plainMax);
     expect(s.svgDrawnScreens).toBeLessThanOrEqual(Math.ceil(plainMax * 1.1 * 100) / 100);
-    expect(s.svgDrawnScreens).toBe(1.4);
+    expect(s.svgDrawnScreens).toBe(0.05); // V01: 1.4 -> 0.05, the measure 0.038 x 1.10
     // G8L-06: one shared pathViews ceiling, so the lowest of the qualities' level 12 worst plus 10 %: standard's
     const capOf = (ws: typeof worst) =>
       Math.ceil(Math.max(...ws.map((w) => w.pathViews.value)) * 1.1);
     expect(r.pathViews).toBe(Math.min(capOf(worst), capOf(plain)));
-    expect(r.pathViews).toBe(160); // 2026-12-04 shrunk to the measure: min(ceil(145 x 1.1), ...), the coins counted (was 63: 59 and 57 x 1.1)
+    expect(r.pathViews).toBe(103); // V01: 160 -> 103, min(ceil(93 x 1.1), ...)
     const richMax = Math.max(...worst.map((w) => w.svgDrawnScreens.value));
     expect(r.svgDrawnScreens).toBeGreaterThanOrEqual(richMax);
     expect(r.svgDrawnScreens).toBeLessThanOrEqual(Math.ceil(richMax * 1.1 * 100) / 100);
@@ -1115,13 +1038,7 @@ describe("budget, decodedMb at densities 2.0, 2.625 and 3.0 with the first wave'
       expect(ceilings).toHaveLength(steps.length);
       for (const density of [2, 2.625, 3])
         for (let zoomLevel = 0; zoomLevel <= top; zoomLevel++) {
-          const r = budget(
-            scene,
-            plan,
-            q,
-            { light, density, viewport, zoomLevel, zone, villageLevel: l },
-            { ...content, shadowsOf },
-          );
+          const r = budget(scene, plan, q, { light, density, viewport, zoomLevel, zone }, content);
           const line = decodedLine(r);
           assert(line);
           expect(line.ceiling).toBe(ceilings[zoomLevel]);

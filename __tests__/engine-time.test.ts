@@ -1,7 +1,7 @@
 /**
  * @jest-environment node
  */
-import { cycleMs, lifeTarget, waveStartAt, waveTarget } from "@/src/engine/core/time";
+import { cycleMs, lifeEnd, lifeTarget, waveStartAt, waveTarget } from "@/src/engine/core/time";
 
 function mulberry32(seed: number) {
   let a = seed;
@@ -153,3 +153,29 @@ function chainOffenders(first: number, end: number): unknown[] {
     bad.push({ first, end, seen });
   return bad;
 }
+
+describe("lifeEnd, where a life stops", () => {
+  test("is the first wave border of the chain at or after lifeTarget", () => {
+    expect([lifeEnd(0, 0, 60_000), lifeEnd(0, 20000, 60_000), lifeEnd(7300, 7300, 60_000)]).toEqual(
+      [60000, 90000, 70000],
+    );
+  });
+
+  test("over 2000 seeded touches it ends a whole number of waves after the chain's first", () => {
+    const r = mulberry32(11);
+    const bad: unknown[] = [];
+    for (let i = 0; i < 2000; i++) {
+      const first = Math.floor(r() * 3_600_000);
+      const now = first + Math.floor(r() * 600_000);
+      const end = lifeEnd(first, now, 60_000);
+      const want = lifeTarget(now, 60_000);
+      if ((end - waveTarget(first)) % 15000 !== 0 || end < want || end - 15000 >= want)
+        bad.push({ first, now, end });
+    }
+    expect(bad).toEqual([]);
+  });
+
+  test("lifeEnd is a worklet", () => {
+    expect(typeof (lifeEnd as { __workletHash?: number }).__workletHash).toBe("number");
+  });
+});

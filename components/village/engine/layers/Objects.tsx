@@ -1,12 +1,13 @@
 import { type ReactNode, useContext, useEffect, useState } from "react";
 import type { SharedValue } from "react-native-reanimated";
+import { sheetOf } from "@/src/engine/behaviour/gait";
 import type { WaveActor, WavePlan } from "@/src/engine/behaviour/plan";
 import type { Scene } from "@/src/engine/scene/types";
 import * as content from "../content";
 import { onBridgeAdvance } from "../dev/bridge";
 import { KIND_VIEWS } from "../kinds";
 import { PlanActor } from "../kinds/Actor";
-import { segmentAt, sheetOf } from "../kinds/art";
+import { drawsWalk, segmentAt } from "../kinds/art";
 import { CrossFadeContext, RitualContext } from "../kinds/momentContext";
 import { CrossFade, RitualPiece } from "../kinds/Ritual";
 import { atClock } from "../runtime/useClock";
@@ -33,7 +34,10 @@ function placementAt(drawn: readonly WaveActor[], local: number) {
 const drawnAt = (drawn: readonly WaveActor[], local: number) =>
   placementAt(drawn, local)
     .filter((p) => p.a.kind === "trader")
-    .map((p) => `${p.a.id}${sheetOf(p.a.kind, p.a.segments[p.seg])}@${p.rank}`)
+    .map(
+      (p) =>
+        `${p.a.id}${sheetOf(p.a.kind, p.a.segments[p.seg], drawsWalk(p.a.configId))}@${p.rank}`,
+    )
     .sort()
     .join("|");
 
@@ -127,6 +131,7 @@ export function Objects({
           seg={seg}
           startMs={plan?.startMs ?? 0}
           t={t}
+          end={running ? end : undefined}
           light={light}
         />,
       );

@@ -61,12 +61,20 @@ export const NIGHT_FIGURE_BRIGHTNESS = 0.5;
 export const nightFigure = (e: Entity, light: "day" | "night") =>
   light === "night" && (e.kind === "inhabitant" || e.kind === "trader");
 
+/** A rest figure's: the poses are painted lighter than the walkers (mean value 68 to 109 against 57 to 80), at the
+ * walkers' factor the push-ups stood out orange and red in the dark. */
+export const NIGHT_REST_BRIGHTNESS = 0.36;
+const isRestFigure = (e: Entity) =>
+  e.kind === "inhabitant" && e.slot.some((s) => s.part === "body" && !s.visual.endsWith(".idle"));
+
 /** A red standard's night painting kept its full saturation among darkened props: it draws at this brightness by night. */
 export const NIGHT_FLAG_BRIGHTNESS = 0.65;
-/** The brightness an entity's body draws at in this light: a figure's, a flag's, or 1 (untouched). */
+/** The brightness an entity's body draws at in this light: a figure's (its own at rest), a flag's, or 1 (untouched). */
 export const nightBrightness = (e: Entity, light: "day" | "night") =>
   nightFigure(e, light)
-    ? NIGHT_FIGURE_BRIGHTNESS
+    ? isRestFigure(e)
+      ? NIGHT_REST_BRIGHTNESS
+      : NIGHT_FIGURE_BRIGHTNESS
     : light === "night" && e.kind === "decor" && e.configId === "etendard_1"
       ? NIGHT_FLAG_BRIGHTNESS
       : 1;

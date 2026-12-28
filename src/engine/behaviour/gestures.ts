@@ -77,6 +77,8 @@ export const STEP_MS = 377;
  * (STEP_BOB dp) and leans onto it (STEP_LEAN degrees), left then right, so two steps make one stride. */
 export const STEP_BOB = 2.2;
 export const STEP_LEAN = 4.5;
+/** A segment as a gesture reads it: a walk may name the leg it is a piece of (plan.ts strides). */
+type Stepped = TradeSegment & { legT0?: number; legMs?: number };
 function stepAxis(axis: Axis, d: number, dur: number): number {
   "worklet";
   const n = Math.max(1, Math.round(dur / STEP_MS));
@@ -86,37 +88,35 @@ function stepAxis(axis: Axis, d: number, dur: number): number {
 }
 
 /** Worklet: one number of the transform at absolute wave time t (ms) for one segment; returns a scalar, so a frame allocates nothing. */
-function gestureAxis(axis: Axis, gesture: Gesture, segment: TradeSegment, t: number): number {
+function gestureAxis(axis: Axis, gesture: Gesture, segment: Stepped, t: number): number {
   "worklet";
   const d = t - segment.t0;
-  if (d <= 0 || d >= segment.durationMs || (segment.state !== "walk" && !segment.work))
+  // d === 0 is no rest: at a piece inside a leg it would blink, and every curve starts at rest anyway
+  if (d < 0 || d >= segment.durationMs || (segment.state !== "walk" && !segment.work))
     return pick(axis, 0, 0, 1);
-  if (segment.state === "walk") return stepAxis(axis, d, segment.durationMs);
+  if (segment.state === "walk")
+    return stepAxis(axis, t - (segment.legT0 ?? segment.t0), segment.legMs ?? segment.durationMs);
   return workAxis(axis, gesture, d, segment.durationMs);
 }
 
 /** Worklet: translateY in dp (negative = up). */
-export function gestureY(gesture: Gesture, segment: TradeSegment, t: number): number {
+export function gestureY(gesture: Gesture, segment: Stepped, t: number): number {
   "worklet";
   return gestureAxis(0, gesture, segment, t);
 }
 /** Worklet: rotate in degrees. */
-export function gestureRotate(gesture: Gesture, segment: TradeSegment, t: number): number {
+export function gestureRotate(gesture: Gesture, segment: Stepped, t: number): number {
   "worklet";
   return gestureAxis(1, gesture, segment, t);
 }
 /** Worklet: scale factor (1 = rest). */
-export function gestureScale(gesture: Gesture, segment: TradeSegment, t: number): number {
+export function gestureScale(gesture: Gesture, segment: Stepped, t: number): number {
   "worklet";
   return gestureAxis(2, gesture, segment, t);
 }
 
 /** JS-side form for tests and planners: a fresh object per call. A worklet calls the three scalar worklets. */
-export function gestureTransform(
-  gesture: Gesture,
-  segment: TradeSegment,
-  t: number,
-): GestureTransform {
+export function gestureTransform(gesture: Gesture, segment: Stepped, t: number): GestureTransform {
   return {
     translateY: gestureY(gesture, segment, t),
     rotate: gestureRotate(gesture, segment, t),

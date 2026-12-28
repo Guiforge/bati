@@ -1,4 +1,5 @@
-import { type Cell, cellKey, type Grid, getCell } from "../core/grid";
+import { type Cell, cellKey, type Grid, getCell, setCell } from "../core/grid";
+import { type Point, project } from "../core/projection";
 import { rngFromKey } from "../core/rng";
 import { astar, type CostGrid } from "../nav/astar";
 import { hearthBack, walkerCosts } from "../roads/costs";
@@ -39,9 +40,9 @@ export type TradeInput = {
 };
 /** scene.veil on a cell a rank coin is drawn over (placements veilCoins): no trader stops there, a walker still crosses. */
 export const VEIL_COIN = 4;
-/** Whether a figure standing on `c` would be drawn under a rank coin. */
-const underCoin = (veil: Grid<Uint8Array> | undefined, c: Cell) =>
-  veil !== undefined && getCell(veil, c) === VEIL_COIN;
+/** scene.veil at `c`: 0 where a standing figure shows whole. */
+const veilAt = (veil: Grid<Uint8Array> | undefined, c: Cell) =>
+  veil ? (getCell(veil, c) ?? 0) : 0;
 export type TradeWave = {
   wave: number;
   movers: readonly TradeMover[];
@@ -129,7 +130,12 @@ type World = {
   input: TradeInput;
   costs: CostGrid;
   taken: Set<string>;
-  occupied: ReadonlySet<string>;
+  /** When the last planned act on a cell ends: a mover leaving a cell frees it in `taken` at once, long before that. */
+  freeAt: Map<string, number>;
+  /** Where each role stands as planning goes: its start until it has moved, then its end. */
+  ends: Record<string, Cell>;
+  /** Where each mover planned so far is, every TRACK_MS. */
+  tracks: Point[][];
 };
 
 /** Whether `cell` is on one of the role's own places: a trader standing there the whole wave works at it (G8L-19). */
@@ -147,17 +153,11 @@ export function onOwnPlace(
   );
 }
 
-/** The places of a role with cells on this island: its own and, with `shared`, the common ones. */
-function lieux(w: World, role: string, shared: boolean): Cell[][] {
-  return weighted(w, role, shared).map((l) => l.cells);
-}
+type Place = { cells: Cell[]; spare: Cell[]; weight: number; named: boolean };
 
-/** `lieux` with each place's weight in the band (1 when the actor's `byBand` says nothing). */
-function weighted(
-  w: World,
-  role: string,
-  shared: boolean,
-): { cells: Cell[]; weight: number; named: boolean }[] {
+/** The places of a role with cells on this island: its own and, with `shared`, the common ones; `cells` in sight where it has some,
+ * `spare` the covered ones too; each with its weight in the band (1 when the actor's `byBand` says nothing). */
+function weighted(w: World, role: string, shared: boolean): Place[] {
   const { content, input } = w;
   const actor = actorsOf(content)[role];
   const all = [...(actor?.places ?? []), ...content.tradeConfig().sharedPlaces];
@@ -170,13 +170,13 @@ function weighted(
   return [...names]
     .map((p) => {
       const cells = placeCells(content, input.villageLevel, input.standing, p).filter(
-        (c) => !underCoin(input.veil, c),
+        (c) => veilAt(input.veil, c) !== VEIL_COIN,
       );
       // the campfire's cells behind its bowl put the feet under it: kept only when no open cell remains (offVeilPlaces says which places)
       // nor the cells behind and beside it, where a walker is drawn into its painting (roads/costs.ts hearthBack)
       // and never a cell a roof veils (1) or whose body a painting hides (3): a trader there would spend the wave hidden
       const open = cells.filter((c) => {
-        const veiled = input.veil ? (getCell(input.veil, c) ?? 0) : 0;
+        const veiled = veilAt(input.veil, c);
         return (
           !back.has(cellKey(c)) &&
           veiled !== 1 &&
@@ -184,8 +184,11 @@ function weighted(
           (!offVeil.includes(p) || veiled === 0)
         );
       });
+      // feet painted over (2) is last resort too: a place keeps such cells only when it has no clear one
+      const clear = open.filter((c) => veilAt(input.veil, c) === 0);
       return {
-        cells: open.length > 0 ? open : cells,
+        cells: clear.length > 0 ? clear : open.length > 0 ? open : cells,
+        spare: open.length > 0 ? open : cells,
         weight: weightOf(table, p),
         named: table?.[p] !== undefined,
       };
@@ -193,12 +196,19 @@ function weighted(
     .filter((l) => l.cells.length > 0);
 }
 
+/** Whether `cell` is on one of the places the role may go to. */
+const onPlace = (w: World, role: string, cell: Cell) =>
+  weighted(w, role, true).some((l) => hasCell(l, cell));
+
 /** A role with no start takes the first free cell from a seeded start, in a seeded own place. */
 function place(w: World, role: string): Cell | undefined {
   const h = rngFromKey(`${w.input.day}:init:${role}`);
-  const own = lieux(w, role, false);
+  const own = weighted(w, role, false);
   const pick = own[Math.floor(h() * own.length)];
-  const tries = pick ? [pick, ...lieux(w, role, true)] : lieux(w, role, true);
+  const all = weighted(w, role, true);
+  // in sight first: a trader nobody sends walking stands there all wave
+  const places = [...(pick ? [pick] : []), ...own, ...all].map((l) => l.cells);
+  const tries = [...places.map((l) => l.filter((c) => veilAt(w.input.veil, c) === 0)), ...places];
   return tries
     .map((cells) => {
       const begin = Math.floor(h() * cells.length);
@@ -209,13 +219,16 @@ function place(w: World, role: string): Cell | undefined {
     .find((c) => c);
 }
 
-/** A chatty stop in the middle of a long leg, never on a cell somebody stands on nor under a coin. */
+/** A chatty stop in the middle of a long leg, never on a cell somebody stands on or still works at, nor a covered one. */
 function walkLeg(w: World, route: Route, t0: number, pace: number, stop: number) {
   const { longWalkCells } = w.content.tradeConfig();
   const mi = Math.floor((route.length - 1) / 2);
   const mid = route[mi] as Cell;
   const end = t0 + (route.length - 1) * pace;
-  const free = !w.occupied.has(cellKey(mid)) && !underCoin(w.input.veil, mid);
+  const free =
+    !w.taken.has(cellKey(mid)) &&
+    t0 + mi * pace >= (w.freeAt.get(cellKey(mid)) ?? 0) &&
+    veilAt(w.input.veil, mid) === 0;
   if (!(stop > 0 && route.length - 1 > longWalkCells && free))
     return { segments: walk(route, t0, pace), fin: end };
   const tm = t0 + mi * pace;
@@ -231,85 +244,345 @@ function walkLeg(w: World, route: Route, t0: number, pace: number, stop: number)
 }
 
 /** Each cell's weight; a cell of two places keeps the larger. */
-function weightsByCell(places: readonly { cells: Cell[]; weight: number }[]): Map<string, number> {
+function weightsByCell(places: readonly { spare: Cell[]; weight: number }[]): Map<string, number> {
   const out = new Map<string, number>();
   for (const l of places)
-    for (const c of l.cells) out.set(cellKey(c), Math.max(out.get(cellKey(c)) ?? 0, l.weight));
+    for (const c of l.spare) out.set(cellKey(c), Math.max(out.get(cellKey(c)) ?? 0, l.weight));
   return out;
 }
 
-/** One mover: wait, then walk and work for up to maxLegs legs while one fits. Null when none does. */
-function planMover(w: World, role: string, start: Cell): { mover: TradeMover; end: Cell } | null {
-  const { content, input, costs, taken } = w;
-  const cfg = content.tradeConfig();
-  const h = rngFromKey(`${input.day}:${input.wave}:${role}`);
-  const style = actorsOf(content)[role]?.styles[h() < 0.5 ? 0 : 1] as string;
-  const { speed, pause, stop } = (content.stylesConfig().styles as Record<string, Style>)[
-    style
-  ] as Style;
-  const pace = Math.floor(1000 / (speed * (1 - cfg.speedJitter + h() * 2 * cfg.speedJitter)));
-  const pause0 = pause[0] as number;
-  const lasts = (r: Route) => (r.length - 1) * pace + (r.length - 1 > cfg.longWalkCells ? stop : 0);
-  const cost = (r: Route) => r.slice(1).reduce((n, c) => n + (getCell(costs, c) ?? 0), 0);
-  const delay = Math.round(h() * cfg.headStartMs);
-  const ownWeighted = weighted(w, role, false);
-  const ownPlaces = ownWeighted.map((l) => l.cells);
-  const own = new Set(ownPlaces.flatMap((cells) => cells.map(cellKey)));
-  const places = weighted(w, role, true);
-  const weightAt = weightsByCell(places);
-  // a shared place the band names above every own place is a goal as good as an own one; an unnamed one stays a last resort
-  const ownTop = Math.max(...ownWeighted.map((l) => l.weight));
-  const namedAt = weightsByCell(places.filter((l) => l.named));
-  const ownGoal = (r: Route) => {
-    const k = cellKey(r.at(-1) as Cell);
-    return ownPlaces.length < 2 || own.has(k) || (namedAt.get(k) ?? 0) > ownTop;
-  };
-  const segments: TradeSegment[] = [];
-  const legs: Route[] = [];
-  let here = start;
-  let t = 0;
-  for (let leg = 0; leg < cfg.maxLegs; leg++) {
-    const at = here;
-    const routes = places
-      .filter(({ cells }) => !cells.some((c) => cellKey(c) === cellKey(at)))
-      .flatMap(({ cells }) => cells.filter((c) => !taken.has(cellKey(c))))
-      .flatMap((goal) => {
-        const r = astar(costs, at, goal);
-        return r && t + lasts(r) + pause0 <= cfg.horizonMs ? [r] : [];
-      });
-    // With two places of its own, the shared ones are a last resort, and only on a first leg.
-    const fits = routes.some(ownGoal) || leg > 0 ? routes.filter(ownGoal) : routes;
-    // The cheapest route; a seeded nudge varies the choice.
-    const scored = fits.map((r) => ({
-      r,
-      k: (cost(r) + h() * cfg.nudge) / (weightAt.get(cellKey(r.at(-1) as Cell)) ?? 1),
-    }));
-    const best = scored.reduce((m, x) => (x.k < m.k ? x : m), scored[0] ?? { r: [], k: 0 }).r;
-    if (best.length === 0) break;
-    const goal = best.at(-1) as Cell;
-    // The first wait is a head start that shrinks to what the route leaves.
-    const wait = leg === 0 ? Math.min(delay, cfg.horizonMs - t - lasts(best) - pause0) : 0;
-    if (wait > 0) segments.push({ state: "act", from: at, to: at, t0: 0, durationMs: wait });
-    const walked = walkLeg(w, best, t + wait, pace, stop);
-    const rest = Math.min(
-      Math.round(pause0 + h() * ((pause[1] as number) - pause0)),
-      cfg.horizonMs - walked.fin,
+/** `role` has left `at`: open again unless another role stands there. */
+function leave(w: World, role: string, at: Cell) {
+  // shortcut: a mid-wave replan can start two traders on one cell (plan.ts cellAhead); they overlap until both
+  // leave, but the cell stays shut to everybody else while one is on it
+  const held = Object.entries(w.ends).some(([r, c]) => r !== role && cellKey(c) === cellKey(at));
+  if (!held) w.taken.delete(cellKey(at));
+}
+
+function markBusy(w: World, segments: readonly TradeSegment[]) {
+  for (const s of segments) {
+    if (s.state !== "act") continue;
+    const k = cellKey(s.from);
+    w.freeAt.set(k, Math.max(w.freeAt.get(k) ?? 0, s.t0 + s.durationMs));
+  }
+}
+
+/** How often two bodies are compared, ms, and how close their feet may come, dp: half a body (12 dp) and a margin for the sampling. */
+const TRACK_MS = 100;
+const BODY_GAP_DP = 8;
+/** A wave runs a little past the horizon, everybody standing: tracks go this far, ms. */
+const TRACK_SPAN_MS = 15000;
+
+/** Where a mover is every TRACK_MS from the wave's start, dp; at its last cell once its segments are over. */
+function trackOf(segments: readonly TradeSegment[]): Point[] {
+  const out: Point[] = [];
+  let i = 0;
+  for (let t = 0; t <= TRACK_SPAN_MS; t += TRACK_MS) {
+    while (i < segments.length - 1 && t >= (segments[i + 1] as TradeSegment).t0) i++;
+    const s = segments[i] as TradeSegment;
+    const u = Math.min(1, (t - s.t0) / s.durationMs);
+    out.push(
+      project([s.from[0] + (s.to[0] - s.from[0]) * u, s.from[1] + (s.to[1] - s.from[1]) * u]),
     );
-    segments.push(...walked.segments, {
+  }
+  return out;
+}
+
+/** Whether a mover with these segments, standing on at the last one's cell, ever walks through one planned before it. */
+function meets(w: World, segments: readonly TradeSegment[]): boolean {
+  if (w.tracks.length === 0) return false;
+  const mine = trackOf(segments);
+  return w.tracks.some((other) =>
+    mine.some(([x, y], i) => {
+      const [ox, oy] = other[i] as Point;
+      return Math.hypot(x - ox, y - oy) < BODY_GAP_DP;
+    }),
+  );
+}
+
+/** A trip shorter than this, in cells, reads as a hesitation: last resort. */
+export const TRIP_CELLS = 2;
+
+/** `clear`: it stops in sight. `far`: TRIP_CELLS or more. */
+type Trip = { route: Route; way: boolean; clear: boolean; far: boolean };
+/** Where a trip goes: to a place of the role's (or as good), some way to one it does not reach this wave, or to a shared one. */
+type Kind = "own" | "way" | "shared";
+type Tier = readonly [Kind, (x: Trip) => boolean];
+const seen = (x: Trip) => x.clear && x.far;
+const any = () => true;
+/** What a mover looks for, best first: a trip that is seen, to its own places before the shared ones. */
+const inSight: Tier[] = [
+  ["own", seen],
+  ["way", any],
+  ["shared", seen],
+];
+/** The favoured goes whatever its trip: a place of its own behind a roof comes before a shared one. */
+const anyTrip: Tier[] = [
+  ["own", (x) => x.clear && x.far],
+  ["own", (x) => x.far],
+  ["way", any],
+  ["own", any],
+  ["shared", any],
+];
+
+const hasCell = (l: Place, cell: Cell) => l.spare.some((c) => cellKey(c) === cellKey(cell));
+
+/** What holds for a mover all its wave: how it walks and where it may go. */
+type Walker = {
+  start: Cell;
+  pace: number;
+  pause: readonly [number, number];
+  stop: number;
+  places: Place[];
+  isOwn: (goal: Cell) => boolean;
+  weightAt: Map<string, number>;
+  /** The far places it may set out for, its own first, the heaviest in the band of each. */
+  headings: Place[];
+  /** Its own places with a cell in sight. */
+  lit: Place[];
+  costs: CostGrid;
+};
+
+const bareAt = (w: World, c: Cell) => veilAt(w.input.veil, c) === 0;
+const ms = (w: World, x: Walker, cells: number) =>
+  cells * x.pace + (cells > w.content.tradeConfig().longWalkCells ? x.stop : 0);
+
+function walkerOf(w: World, role: string, start: Cell, style: Style, pace: number): Walker {
+  // nobody walks through a trader who stands: the others' cells are shut, the mover's own aside
+  const costs: CostGrid = { ...w.costs, data: w.costs.data.slice() };
+  for (const [r, c] of Object.entries(w.ends))
+    if (r !== role && cellKey(c) !== cellKey(start)) setCell(costs, c, Number.POSITIVE_INFINITY);
+  const mine = weighted(w, role, false);
+  const own = new Set(mine.flatMap((l) => l.spare.map(cellKey)));
+  const places = weighted(w, role, true);
+  // a shared place the band names above every own place is a goal as good as an own one; an unnamed one stays a last resort
+  const ownTop = Math.max(...mine.map((l) => l.weight));
+  const namedAt = weightsByCell(places.filter((l) => l.named));
+  const lit = mine.filter((l) => l.cells.some((c) => bareAt(w, c)));
+  const far = (ls: Place[]) =>
+    ls.filter((l) => !hasCell(l, start)).sort((a, b) => b.weight - a.weight);
+  return {
+    start,
+    pace,
+    pause: [style.pause[0] as number, style.pause[1] as number],
+    stop: style.stop,
+    places,
+    isOwn: (goal) => {
+      const k = cellKey(goal);
+      return mine.length < 2 || own.has(k) || (namedAt.get(k) ?? 0) > ownTop;
+    },
+    weightAt: weightsByCell(places),
+    headings: [...new Set([mine, places].flatMap(far))],
+    lit,
+    costs,
+  };
+}
+
+function tripOf(w: World, route: Route, way: boolean): Trip {
+  const goal = route.at(-1) as Cell;
+  return {
+    route,
+    way,
+    clear: bareAt(w, goal),
+    far: route.length > TRIP_CELLS,
+  };
+}
+
+const apart = (a: Cell, b: Cell) => Math.abs(a[0] - b[0]) + Math.abs(a[1] - b[1]);
+
+/** The trips from `at` to its own places, or to the others, that fit in `left` ms, setting out at `t`. */
+function tripsTo(w: World, x: Walker, at: Cell, t: number, left: number, own: boolean): Trip[] {
+  const open = x.places
+    .filter((l) => !hasCell(l, at))
+    .flatMap((l) => l.spare.filter((c) => !w.taken.has(cellKey(c)) && x.isOwn(c) === own));
+  const goals = new Map(open.map((c) => [cellKey(c), c]));
+  return [...goals.values()].flatMap((goal) => {
+    if (ms(w, x, apart(at, goal)) > left) return [];
+    const r = astar(x.costs, at, goal);
+    if (!r || ms(w, x, r.length - 1) > left) return [];
+    // no arrival while an earlier mover still acts there
+    const free = w.freeAt.get(cellKey(goal));
+    return free === undefined || walkLeg(w, r, t, x.pace, x.stop).fin >= free
+      ? [tripOf(w, r, false)]
+      : [];
+  });
+}
+
+/** Towards a place too far for this wave, full, or with nowhere in sight to stand: as much of the road as fits, up to a cell in sight. */
+function wayTo(w: World, x: Walker, at: Cell, left: number, place: Place): Trip | null {
+  const near = place.spare
+    .filter((c) => apart(at, c) > 0)
+    .sort((a, b) => apart(at, a) - apart(at, b));
+  const free = near.filter((c) => !w.taken.has(cellKey(c)));
+  const goal = free.find((c) => bareAt(w, c)) ?? free[0] ?? near[0];
+  if (!goal) return null;
+  // somebody stands on the goal of a full place: its cell is shut
+  const shut = getCell(x.costs, goal) as number;
+  setCell(x.costs, goal, 1);
+  const whole = astar(x.costs, at, goal) ?? [];
+  setCell(x.costs, goal, shut);
+  // tripsTo has it
+  if (free.length > 0 && bareAt(w, goal) && ms(w, x, whole.length - 1) <= left) return null;
+  const last = whole.findLastIndex(
+    (c, i) => ms(w, x, i) <= left && !w.taken.has(cellKey(c)) && bareAt(w, c),
+  );
+  const part = last > 0 ? tripOf(w, whole.slice(0, last + 1), true) : null;
+  // a road behind the roofs shows nobody walking
+  const shown = part?.route
+    .slice(1)
+    .filter((c) => [0, VEIL_COIN].includes(veilAt(w.input.veil, c)));
+  return shown && shown.length >= TRIP_CELLS ? part : null;
+}
+
+/** The trips from `at`, best first: by tier, then the cheapest route; a seeded nudge varies the choice. A kind is worked
+ * out when a tier asks for it: most movers go to the first place of their own they are offered. */
+function* ranked(
+  w: World,
+  x: Walker,
+  at: Cell,
+  t: number,
+  left: number,
+  tiers: readonly Tier[],
+  h: () => number,
+): Generator<Trip> {
+  const cost = (y: Trip) => y.route.slice(1).reduce((n, c) => n + (getCell(x.costs, c) ?? 0), 0);
+  const { nudge } = w.content.tradeConfig();
+  const weightOfCell = (c: Cell) => x.weightAt.get(cellKey(c));
+  const score = (y: Trip) => (cost(y) + h() * nudge) / (weightOfCell(y.route.at(-1) as Cell) ?? 1);
+  // a place n times heavier in the band is left for this one once in n
+  const drawn = (weight: number) => h() * (weightOfCell(at) ?? 0) < weight;
+  const found = new Map<Kind, Trip[]>();
+  const tripsOf = (kind: Kind): Trip[] => {
+    const known = found.get(kind);
+    if (known) return known;
+    const trips =
+      kind === "way"
+        ? firstWay(
+            w,
+            x,
+            at,
+            left,
+            x.headings.filter((l) => drawn(l.weight)),
+          )
+        : tripsTo(w, x, at, t, left, kind === "own").filter((y) =>
+            drawn(weightOfCell(y.route.at(-1) as Cell) ?? 1),
+          );
+    const sorted = trips
+      .map((y) => ({ y, k: score(y) }))
+      .sort((a, b) => a.k - b.k)
+      .map(({ y }) => y);
+    found.set(kind, sorted);
+    return sorted;
+  };
+  for (const [kind, good] of tiers) yield* tripsOf(kind).filter(good);
+}
+
+function firstWay(w: World, x: Walker, at: Cell, left: number, headings: readonly Place[]): Trip[] {
+  // no time left for the shortest trip
+  if (ms(w, x, TRIP_CELLS) > left) return [];
+  for (const l of headings) {
+    const way = wayTo(w, x, at, left, l);
+    if (way) return [way];
+  }
+  return [];
+}
+
+/** The segments with one more leg: `wait` longer where it stands, the walk, then `rest` at its end. */
+function withLeg(
+  w: World,
+  x: Walker,
+  before: readonly TradeSegment[],
+  trip: Trip,
+  wait: number,
+  rest: number,
+): TradeSegment[] {
+  const [at, goal] = [trip.route[0] as Cell, trip.route.at(-1) as Cell];
+  const last = before.at(-1);
+  const t = last ? last.t0 + last.durationMs : 0;
+  const walked = walkLeg(w, trip.route, t + wait, x.pace, x.stop);
+  const stand: TradeSegment[] = last
+    ? [...before.slice(0, -1), { ...last, durationMs: last.durationMs + wait }]
+    : [{ state: "act", from: at, to: at, t0: 0, durationMs: wait }];
+  return [
+    ...stand.filter((s) => s.durationMs > 0),
+    ...walked.segments,
+    {
       state: "act",
       from: goal,
       to: goal,
       t0: walked.fin,
-      durationMs: rest,
-      work: true,
-    });
-    t = walked.fin + rest;
-    here = goal;
-    legs.push(best);
-    taken.add(cellKey(goal));
-    taken.delete(cellKey(at));
+      durationMs: Math.min(rest, w.content.tradeConfig().horizonMs - walked.fin),
+      ...(trip.way ? {} : { work: true as const }),
+    },
+  ];
+}
+
+/** The first of `trips` on which it meets nobody, after `delay` ms or what the route leaves of it. */
+function setOut(
+  w: World,
+  x: Walker,
+  before: readonly TradeSegment[],
+  trips: Iterable<Trip>,
+  rest: number,
+  delay: number,
+): { trip: Trip; segments: TradeSegment[] } | null {
+  const last = before.at(-1);
+  const left =
+    w.content.tradeConfig().horizonMs - (last ? last.t0 + last.durationMs : 0) - x.pause[0];
+  for (const trip of trips) {
+    const wait = Math.min(delay, left - ms(w, x, trip.route.length - 1));
+    const segments = withLeg(w, x, before, trip, wait, rest);
+    if (!meets(w, segments)) return { trip, segments };
   }
-  return legs.length === 0 ? null : { mover: { role, style, legs, segments }, end: here };
+  return null;
+}
+
+/** One mover: wait, then walk and work for up to maxLegs legs while one fits. Null when none does. */
+function planMover(
+  w: World,
+  role: string,
+  start: Cell,
+  first: readonly Tier[],
+): { mover: TradeMover; end: Cell } | null {
+  const { content, input } = w;
+  const cfg = content.tradeConfig();
+  const h = rngFromKey(`${input.day}:${input.wave}:${role}`);
+  const name = actorsOf(content)[role]?.styles[h() < 0.5 ? 0 : 1] as string;
+  const style = (content.stylesConfig().styles as Record<string, Style>)[name] as Style;
+  const pace = Math.floor(1000 / (style.speed * (1 - cfg.speedJitter + h() * 2 * cfg.speedJitter)));
+  const x = walkerOf(w, role, start, style, pace);
+  const [pause0, pause1] = x.pause;
+  const delay = Math.round(h() * cfg.headStartMs);
+  // no place of its own to be seen at but the one it stands on: a shared one, rather than behind a roof
+  const away = x.lit.every((l) => hasCell(l, start));
+  let segments: TradeSegment[] = [];
+  const legs: Route[] = [];
+  let here = start;
+  for (let leg = 0; leg < cfg.maxLegs; leg++) {
+    const at = here;
+    const last = segments.at(-1);
+    const t = last ? last.t0 + last.durationMs : 0;
+    const left = cfg.horizonMs - t - pause0;
+    const rest = Math.round(pause0 + h() * (pause1 - pause0));
+    const tiers = leg > 0 ? inSight : [...(away ? inSight : []), ...first];
+    // the first wait is a head start
+    const next = setOut(
+      w,
+      x,
+      segments,
+      ranked(w, x, at, t, left, tiers, h),
+      rest,
+      leg === 0 ? delay : 0,
+    );
+    if (!next) break;
+    segments = next.segments;
+    legs.push(next.trip.route);
+    here = next.trip.route.at(-1) as Cell;
+    w.taken.add(cellKey(here));
+    leave(w, role, at);
+  }
+  markBusy(w, segments);
+  return legs.length === 0 ? null : { mover: { role, style: name, legs, segments }, end: here };
 }
 
 export function planTrades(content: Content, input: TradeInput): TradeWave {
@@ -318,6 +591,7 @@ export function planTrades(content: Content, input: TradeInput): TradeWave {
   // the heart's back and sides are nobody's start, goal or chatty stop (only crossed, at a price: roads/costs.ts)
   const back = hearthBack(content.mapAt(level).places.roadRank);
   const occupied = new Set([...input.inhabitants, ...input.animals, ...back].map(cellKey));
+  const ends: Record<string, Cell> = {};
   const w: World = {
     content,
     input,
@@ -327,9 +601,10 @@ export function planTrades(content: Content, input: TradeInput): TradeWave {
       ...input.animals,
     ]),
     taken: new Set(occupied),
-    occupied,
+    freeAt: new Map(),
+    tracks: [],
+    ends,
   };
-  const ends: Record<string, Cell> = {};
   for (const role of roles) {
     const s = input.start[role];
     if (s) {
@@ -345,10 +620,16 @@ export function planTrades(content: Content, input: TradeInput): TradeWave {
     }
   }
 
-  // The favoured trade first, the others in a plain seeded order.
+  // The favoured trade first. Then who is on the road, who is drawn, and only then who is not (plan.ts rests): a trader
+  // who stops where another figure rests is taken off, in plain sight. A seeded order within each.
+  const turnOf = (r: string) => {
+    const s = input.start[r];
+    if (r === input.favoured) return -1;
+    return !s ? 2 : onPlace(w, r, s) ? 1 : 0;
+  };
   const hv = rngFromKey(`${day}:${wave}`);
   const order = roles
-    .map((r) => ({ r, k: r === input.favoured ? -1 : hv() }))
+    .map((r) => ({ r, k: turnOf(r) + hv() }))
     .sort((a, b) => a.k - b.k)
     .map((x) => x.r);
   const cap = Math.min(
@@ -357,13 +638,16 @@ export function planTrades(content: Content, input: TradeInput): TradeWave {
     content.mapAt(level).quality[input.quality].walkersPerWave,
   );
   const movers: TradeMover[] = [];
-  for (const role of order) {
+  const send = (role: string, tiers: readonly Tier[]) => {
     const start = ends[role];
-    const plan = start && movers.length < cap ? planMover(w, role, start) : null;
-    if (plan) {
-      ends[role] = plan.end;
-      movers.push(plan.mover);
-    }
-  }
+    if (!start || movers.length >= cap || movers.some((m) => m.role === role)) return;
+    const plan = planMover(w, role, start, tiers);
+    if (!plan) return;
+    ends[role] = plan.end;
+    w.tracks.push(trackOf(plan.mover.segments));
+    movers.push(plan.mover);
+  };
+  if (input.favoured !== null) send(input.favoured, anyTrip);
+  for (const role of order) send(role, inSight);
   return { wave, movers, ends };
 }

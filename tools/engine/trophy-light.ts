@@ -540,6 +540,31 @@ export function litJobs(): LitJob[] {
 export const NIGHT_LOCAL = { sat: 1.3 } as const;
 
 /**
+ * The great fire's crowns are painted lit by their own fire by night. The family pull (a gain under 1, a cool cast) and
+ * NIGHT_LOCAL turned that lit cream stone green, so these keys skip both: only their bright pixels (value over `from`,
+ * full at `full`) take the channel gains `mul`, cream to amber.
+ */
+export const FIRE_PAINTED = {
+  keys: ["campfire/great_fire_10", "campfire/great_fire_11", "campfire/great_fire_12"],
+  from: 130,
+  full: 235,
+  mul: [0.94, 0.8, 0.62],
+} as const;
+const firePainted = (job: { id: string; visual: string; light: Light }) =>
+  job.light === "night" &&
+  (FIRE_PAINTED.keys as readonly string[]).includes(`${job.id}/${job.visual}`);
+
+export function fireAmber(d: Uint8Array): void {
+  for (let i = 0; i < d.length; i += 4) {
+    if (!d[i + 3]) continue;
+    const c = rgbAt(d, i);
+    const k = smooth(FIRE_PAINTED.from, FIRE_PAINTED.full, lum(...c));
+    for (let n = 0; n < 3; n++)
+      d[i + n] = clamp((c[n] ?? 0) * (1 + k * ((FIRE_PAINTED.mul[n] ?? 1) - 1)));
+  }
+}
+
+/**
  * Lot H: the late stages that read like a mobile game by day (the barn's red roof and orange walls, the observatory's
  * gold dome), by key, after the family pull so no family median moves (R6). The loud pixels (saturation over 0.25,
  * full past 0.6) lose up to `desat` of their saturation and `value` of their value, tilted by `tilt` (reds to brick,
@@ -553,6 +578,7 @@ export const DAY_MUTE = {
 } as const;
 
 const HOW = `one light for every trophy, by tools/engine/trophy-light.ts (G8L-40), run by npm run content: the source painting pulled ${ONE_LIGHT.value * 100} % toward the family's median luminance (gain ${ONE_LIGHT.gain.day.join(" to ")}, night ${ONE_LIGHT.gain.night.join(" to ")}), its colour cast ${ONE_LIGHT.cast.day * 100} % (night ${ONE_LIGHT.cast.night * 100} %) toward the family's, a ${ONE_LIGHT.side * 100} % lit side on the left, by day its material ${Math.round((ONE_LIGHT.pop.value - 1) * 100)} % brighter and ${Math.round((ONE_LIGHT.pop.sat - 1) * 100)} % more saturated (G8L-56) (${ONE_LIGHT.sideFix * 100} % on a painting lit from the right), painted lights kept, by night the daylit paintings (${[...DAY_PAINTED].join(", ") || "none"}) graded to night after the family pull, the warm spill of the open fires of ${[...SPILLS].join(", ") || "none"} on the material around them and a cool moon rim on the edges facing the upper left (G8L-51), the water of ${WATER_NIGHT.ids.join(", ")} catching the moon and its lamps (G8L-63), the material's departure from the night family's cast x${NIGHT_LOCAL.sat} (G8L-79); by day a warm sun rim on the edges facing the upper left, a cool shade on those facing away, the material's lights toward gold and its darks toward violet (G8L-56), the rampart's pieces by day receded as scenery, ${RECEDE.desat * 100} % of their saturation and ${RECEDE.contrast * 100} % of their contrast taken out (G8L-63), the loud colours of ${DAY_MUTE.keys.join(", ")} by day up to ${DAY_MUTE.desat * 100} % less saturated and ${DAY_MUTE.value * 100} % darker, reds to brick and gold to brass (lot H), alpha kept, no model call; the painting is the source's`;
+const HOW_FIRE = `by tools/engine/trophy-light.ts, run by npm run content: a night painting already lit by its own fire, left out of the family pull; its pixels over ${FIRE_PAINTED.from} of value toward amber (x${FIRE_PAINTED.mul.join(", x")} at ${FIRE_PAINTED.full}), a cool moon rim on the edges facing the upper left, alpha kept, no model call; the painting is the source's`;
 
 /**
  * R2-COMP-01: the outer pair (the keep's round tower and the monument's statue, outside the wall) by night: the same
@@ -712,6 +738,11 @@ export function bakeOneLight(): void {
         const m = before[i];
         if (!im || !m) throw new Error(`lit: ${job.source} not decoded`);
         const g = groups.get(job.group) ?? m;
+        if (firePainted(job)) {
+          fireAmber(im.data);
+          moonRim(im.data, im.w, m, false);
+          return;
+        }
         oneLight(
           im.data,
           im.w,
@@ -763,7 +794,7 @@ export function bakeOneLight(): void {
         provider: "engine",
         model: "trophy-light",
         derived_from: [j.source],
-        how: HOW,
+        how: firePainted(j) ? HOW_FIRE : HOW,
       };
     });
     fs.writeFileSync(

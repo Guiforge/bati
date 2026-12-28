@@ -2,8 +2,7 @@
 
 import fs from "node:fs";
 import path from "node:path";
-import * as nodeContent from "@/content/village/generated/index.node";
-import { shadowsOf } from "@/content/village/generated/shadows";
+import * as content from "@/content/village/generated/index.node";
 import type { VisualStage } from "@/src/engine/behaviour/life";
 import { planWave } from "@/src/engine/behaviour/plan";
 import { type BudgetLine, type BudgetReport, budget } from "@/src/engine/scene/budget";
@@ -21,8 +20,6 @@ export type Shipped = {
   total: number;
 };
 
-// index.node has no shipped shadows: the budget reads them directly.
-const content = { ...nodeContent, shadowsOf };
 const QUALITIES: readonly QualityLevel[] = ["rich", "standard", "lite"];
 const LIGHTS = ["day", "night"] as const;
 // Fairphone 6 reports 480 dpi: density 3; the viewport stays 425 x 946 dp (questions/G7-10.md).
@@ -168,13 +165,7 @@ function entry(quality: QualityLevel) {
       for (let zoomLevel = 0; zoomLevel <= top; zoomLevel++)
         reports.push({
           zoom: zoomLevel,
-          r: budget(
-            scene,
-            plan,
-            quality,
-            { light, ...ENV, zoomLevel, zone, villageLevel: n },
-            content,
-          ),
+          r: budget(scene, plan, quality, { light, ...ENV, zoomLevel, zone }, content),
         });
     }
   const [firstReport] = reports;

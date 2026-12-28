@@ -14,7 +14,7 @@ import { villageRuntime } from "@/components/village/engine/runtime/villageRunti
 import { VillageMap } from "@/components/village/engine/VillageMap";
 import { trainingOf } from "@/components/village/training";
 import { rawColors } from "@/constants/rawColors";
-import { lifeTarget } from "@/src/engine/core/time";
+import { lifeEnd } from "@/src/engine/core/time";
 import { budget } from "@/src/engine/scene/budget";
 import { LAYERS } from "@/src/engine/scene/kinds";
 import type { BuildingId, LayerId, QualityLevel, SceneInput } from "@/src/engine/scene/types";
@@ -236,7 +236,8 @@ export function LivePage() {
   };
   const remount = () => setGen((g) => g + 1);
   const touch = () => {
-    lifeUntil.current = lifeTarget(
+    lifeUntil.current = lifeEnd(
+      villageRuntime.plan?.startMs ?? 0,
       villageRuntime.t,
       content.mapMeta.quality[quality].lifeAfterTouchMs,
     );

@@ -20,7 +20,8 @@ const good = {
   rankLeadMs: 120,
   longWalkCells: 4,
   partyHeadStartMs: 1500,
-  sharedPlaces: ["place:square"],
+  // 2026-12-27: the well, the gate and the hall too, so a trader whose own places are full or behind a roof has a trip to take
+  sharedPlaces: ["place:square", "building:well", "place:gate", "building:heroes_hall"],
   offVeilPlaces: ["place:fire"],
   costs: { road: 1, bridge: 1, grass: 3 },
 };

@@ -79,9 +79,15 @@ const legTimesExact = (p: plan.WavePlan) => [
     ),
 ];
 const legTimes = (p: plan.WavePlan) => legTimesExact(p).map(Math.floor);
-// When the wave's last segment starts or ends, in ms from the wave start.
+// When the wave's last segment starts or ends, in ms from the wave start; a trader's last act outlives the wave (plan.ts
+// holdMs), so its end changes nothing here.
 const lastChange = (p: plan.WavePlan) =>
-  Math.max(0, ...p.actors.flatMap((a) => a.segments.flatMap((s) => [s.t0, s.t0 + s.durationMs])));
+  Math.max(
+    0,
+    ...p.actors
+      .flatMap((a) => a.segments.flatMap((s) => [s.t0, s.t0 + s.durationMs]))
+      .filter((t) => t < WAVE),
+  );
 // Every instant of the wave where a segment starts or ends (after 0, inside the horizon), with the actors changing.
 export const changeInstants = (p: plan.WavePlan) => {
   const at = new Map<number, Set<string>>();

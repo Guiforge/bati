@@ -2,6 +2,7 @@
 // G8L-33: the map's villagers and animals at two thirds of their painting, about their feet, their shadow with them;
 // png's figures and the composer's residents read the same scale (the app's Actor reads figureScale too, agree holds it).
 import * as content from "@/content/village/generated/index.node";
+import { WALK } from "@/src/engine/behaviour/gait";
 import { ART_CELL_PX, CELL_DP } from "@/src/engine/core/projection";
 import {
   AIR_SCALE,
@@ -41,8 +42,10 @@ test("png's traders stand at two thirds of their painting", () => {
   const traders = actorsAt(plan, "day", plan.startMs).filter((d) => d.kind === "trader");
   expect(traders.length).toBeGreaterThan(0);
   for (const d of traders) {
-    const art = actorArt(d, "day")?.art;
-    expect(d.box.h).toBeCloseTo((art?.h ?? 0) * k * FIGURE_SCALE, 2);
+    // GAIT: the walk's strip is stored at 8 px per dp, its scale brings it back to the figures' 12
+    const sheet = actorArt(d, "day")?.sheet;
+    expect(sheet?.frames).toBe(WALK.frames);
+    expect(d.box.h).toBeCloseTo((sheet?.frame[1] ?? 0) * k * (sheet?.scale ?? 1) * FIGURE_SCALE, 2);
   }
 });
 

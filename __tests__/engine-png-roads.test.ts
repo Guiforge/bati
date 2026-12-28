@@ -191,6 +191,8 @@ describe("png draws the scene's road entities", () => {
     // 2026-12-20: 24443cfb... -> e3f7ac3b..., the well's night teasers and gags take the fire's amber
     // PR4: e3f7ac3b... -> 64bee2aa..., the night family's median moved with the repainted mill, armory and archery nights
     // PR4 round 4: 64bee2aa... -> 6117e6a7..., the night family's median moved with the archery range's repainted legendary stage
+    // 2026-12-27: 6117e6a7... -> 03a03f6b..., PLATE.back 16 -> 0 keeps the low roofs the plate fade ate by night (V14)
+    // 2026-12-27: 03a03f6b... -> 9d46d888..., the flat shadow layer is gone (V01) and the lit copies relit in the final bake (great fire, forge, hall, archery, fountain, tent, well)
     expect(sha(first)).toBe(HASHES[NAME]);
     // the roads are in it: drawn without them it is another image
     expect(sha(png({ ...input, roads: [] }, { cacheDir }))).not.toBe(sha(first));

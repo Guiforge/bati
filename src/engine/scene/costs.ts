@@ -4,27 +4,29 @@
 import type { EffectsContent } from "@/content/village/generated/types";
 import { FOAM_LOOK, isTongue, lightKindOf, particleLookOf } from "../effects/motion";
 import type { EffectKind } from "../effects/registry";
-import { GROUND_RASTER } from "./ground";
 import type { EntityKind, SLOT_PARTS } from "./kinds";
-import { PLAQUE, ticksReach } from "./overlay";
+import { PLAQUE, ticksReach, ticksSide } from "./overlay";
 import { ROAD_LOOK_PREFIX } from "./roads";
-import type { ShadowsOf } from "./shadows";
-import type { Content, EffectCandidate, Entity, Scene } from "./types";
+import type { EffectCandidate, Entity } from "./types";
 import type { streamGlints } from "./water";
 
 /**
- * How an Svg of a row is sized against its entity's pose: "pose" and "tile" its box; a rank coin's own (Overlay.tsx):
+ * How an Svg of a row is sized against its entity's pose: "pose" its box; a rank coin's own (Overlay.tsx):
  * "shadow" its soft drop shadow (the disc's width, a flat ellipse tall), "disc" the rim (the disc's width square, a
  * medal's pose also holds its stem), "ticks" the arc under it (ticksReach).
  */
-export type SvgBox = "pose" | "tile" | "shadow" | "disc" | "ticks";
-export const svgBox = (kind: SvgBox, pose: { w: number; h: number }): { w: number; h: number } =>
+export type SvgBox = "pose" | "shadow" | "disc" | "ticks";
+export const svgBox = (
+  kind: SvgBox,
+  pose: { w: number; h: number },
+  mark?: Entity["traits"]["mark"],
+): { w: number; h: number } =>
   kind === "shadow"
     ? { w: pose.w, h: pose.w * 2 * PLAQUE.shadow.ry }
     : kind === "disc"
       ? { w: pose.w, h: pose.w }
       : kind === "ticks"
-        ? { w: pose.w, h: ticksReach(pose.w) }
+        ? { w: pose.w + (mark ? 2 * ticksSide(mark, pose.w) : 0), h: ticksReach(pose.w) }
         : pose;
 
 export type RenderCost = {
@@ -61,7 +63,7 @@ export const KIND_COSTS: Record<EntityKind, RenderCost> = {
   statue: cost(),
   prop: cost(),
   inhabitant: cost(1, 1), // a still figure that breathes: its host is animated (the breath), its image is the body slot part; its contact shadow is CONTACT_COST
-  trader: cost(2, 1, [], 1), // the figure's host and its shadow View, the one animated host moves both; its image is the body
+  trader: cost(2, 1, [], 1), // the figure's host and its shadow View, the one animated host moves both; its image is the body, a second animated host while it walks (budget.ts actorCost)
   animal: cost(3, 2, [], 1), // the host, its contact shadow View, the wrapper that clips its sheet to one frame (not the shadow), and the sheet's image, slid to the step's frame: the second animated host
   trophy: cost(),
   monument: cost(),
@@ -174,7 +176,7 @@ function particleCost(
   painted: boolean,
 ): RenderCost {
   if (preset?.kind !== "particles" || !particleLookOf(preset, light)) return NOTHING;
-  if (painted && preset.particle === "flame") return cost(2 + (preset.pole ? 1 : 0), 1, [], 1);
+  if (painted && preset.particle === "flame") return cost(2, 1, [], preset.pole ? 2 : 1);
   // a great flame: its host and its painting
   if (painted && isTongue(preset.particle)) return cost(2, 1, [], 1);
   return cost(1 + count, 1, [], painted ? count : 0);
@@ -203,8 +205,6 @@ export const LIT_WINDOWS_COST: RenderCost = cost(0);
 export const CONTACT_COST: RenderCost = cost(1);
 // The map's own hosts: root, camera (the one animated host), eight layer hosts, gesture host, world floor, ambiance clip, beyond veil.
 export const MAP_FRAME_COST: RenderCost = cost(14, 1);
-// Per tile Svg, tile-sized: a baked tile holding a cast shadow has one (Ground.tsx), no tile without a shadow does.
-export const GROUND_TILE_COST: RenderCost = cost(0, 0, ["tile"]);
 // The cloud layer's one animated drift wrapper.
 export const CLOUD_LAYER_COST: RenderCost = cost(1, 1);
 // The one animated host that holds every rank coin (Overlay.tsx `overlay/plaques`, its opacity follows the zoom): mounted while a plaque exists and no panel is open.
@@ -346,32 +346,4 @@ export const MOMENT_COSTS: Record<
   lights: momentCost(cost(1, 1), { svgScale: 0, boxShadows: 0 }), // the lit windows' glow is a radial gradient by default (a boxShadow only under probe=blurshadow)
   dust: momentCost(cost(1, 1), { svgScale: 0 }),
   flare: momentCost(cost(1, 1, ["pose"]), { svgScale: MOMENT_LIGHT_SIZE.rank }), // the pulse's light behind one improved building
-};
-
-/** What the ground rows read besides `Content`: the shipped cast shadows (the app's content door has them). */
-// The index signature lets a caller spread the whole per-level tables of the app (groundAt, fieldsAt, roadsAt) in: the bake reads them, the budget does not.
-export type PathContent = Content & { shadowsOf: ShadowsOf; [table: string]: unknown };
-
-/** Per baked tile entity id, the distinct shipped shadow paths of the casters, in scene order. Pure lookups. */
-export const shadowPathsByTile = (scene: Scene, shadowsOf: ShadowsOf) => {
-  const byTile = new Map<string, Set<string>>();
-  for (const e of Object.values(scene.layers).flat()) {
-    if (!e.traits?.shadow) continue;
-    const stage = e.traits.shadowStage;
-    const s = stage === undefined ? undefined : shadowsOf(e.configId)[stage];
-    if (!s) throw new Error(`no shipped shadow for ${e.configId} at stage ${stage}`);
-    for (const t of s.tiles) byTile.set(t, (byTile.get(t) ?? new Set()).add(s.path));
-  }
-  return new Map([...byTile].map(([t, paths]) => [t, [...paths]]));
-};
-
-/**
- * The ground Svgs Ground.tsx mounts: one per baked tile holding a cast shadow, its Rect, n shadow paths + 1 fill
- * path, and 2 groups (the Svg's root and the clipped G).
- */
-export const shadowTiles = (scene: Scene, content: PathContent) => {
-  const byTile = shadowPathsByTile(scene, content.shadowsOf);
-  return scene.layers.ground
-    .filter((e) => e.configId === GROUND_RASTER && byTile.has(e.id))
-    .map((e) => ({ rect: e.pose, paths: (byTile.get(e.id)?.length ?? 0) + 1, groups: 2 }));
 };

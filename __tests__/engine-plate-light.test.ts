@@ -1,5 +1,6 @@
 /** @jest-environment node */
 // G8L-79's plate light rewrites content/village/generated/lit in place: it runs on a sandbox root (see engine-plinth).
+import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
@@ -52,6 +53,31 @@ describe("the footprint's lines", () => {
     expect(backLine(fp, rx + 50)).toBe(ry);
     expect(backLine(fp, tx)).toBeCloseTo(ty, 5);
     expect(backLine(fp, (lx + tx) / 2)).toBeLessThan(ly);
+  });
+});
+
+describe("the shipped night paintings", () => {
+  // V14: the plate's back fade reached the archery range's ridge, which went and left specks in the air
+  test("keep a low building's roof: the archery range's first stage loses no ridge to the night", () => {
+    execFileSync(process.execPath, [
+      path.join(__dirname, "../tools/render/codec.mjs"),
+      "decode",
+      cache,
+      ...["jour", "nuit"].flatMap((l) => [path.join(REAL_LIT, `archery_range/rough.${l}.webp`), l]),
+    ]);
+    const [day, night] = ["jour", "nuit"].map((l) =>
+      fs.readFileSync(path.join(cache, `${l}.rgba`)),
+    );
+    assert(day && night);
+    const w = day.readUInt32BE(0);
+    const alpha = (b: Buffer, p: number) => b[8 + p * 4 + 3] ?? 0;
+    const opaque = Array.from({ length: (day.length - 8) / 4 }, (_, p) => p).filter(
+      (p) => alpha(day, p) > 200,
+    );
+    const top = Math.floor((opaque[0] ?? 0) / w);
+    const lost = opaque.filter((p) => p < (top + 120) * w && alpha(night, p) < 100);
+    // 1542 with PLATE.back at 16, 1 at 0
+    expect(lost.length).toBeLessThan(50);
   });
 });
 

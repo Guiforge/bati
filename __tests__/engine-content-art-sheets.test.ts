@@ -103,12 +103,27 @@ const rest = Object.fromEntries(
   }),
 );
 const POSES = REST.map(([pose]) => pose);
-const actor = (id: string, anchor: [number, number]) => ({
+// GAIT: the walk is a painted strip of 17 cells, front and back, at 8 px per dp (the painted face stood in for both before)
+const marche = (id: string, [w, h]: [number, number], anchor: [number, number]) => {
+  const day = img(`${I}/marche/${id}.webp`, 17 * w, h);
+  return {
+    anchor,
+    columns: 17,
+    rows: 1,
+    frames: 17,
+    frame: [w, h],
+    fps: 8,
+    day,
+    night: day,
+    production: true,
+    scale: 1.5,
+  };
+};
+const actor = (id: string, anchor: [number, number], walk: ReturnType<typeof marche>) => ({
   ...rest,
   idle: face(id, anchor, false),
-  walk: face(id, anchor, false),
-  // G8L-19b: the back view is the painted face until a back is painted (the blockout's back before)
-  walkBack: face(id, anchor, false),
+  walk,
+  walkBack: walk,
 });
 const BURST = "content/village/effects/blockout/reveal_burst.webp";
 const layer = (w: number, h: number) => ({ key: "k", w, h });
@@ -191,6 +206,9 @@ const FX_SHEETS = [
   "fx.rig.wrestlers.legs",
   "fx.smoke.forge",
   "fx.smoke.wood",
+  "fx.torch.basket",
+  "fx.torch.rag",
+  "fx.torch.tripod",
 ];
 
 describe("sheets in the node index", () => {
@@ -280,9 +298,14 @@ describe("sheets in the node index", () => {
   });
 
   test("an actor holds idle, walk, walkBack and the nine rest poses with the sidecar anchors", () => {
-    expect(sh.actorSheets.smith).toEqual(actor("smith", [384, 704]));
-    expect(sh.actorSheets.farmer).toEqual(actor("farmer", [384, 736]));
-    expect(sh.actorSheets.herbalist?.walk.anchor).toEqual([384, 729]);
+    expect(sh.actorSheets.smith).toEqual(
+      actor("smith", [384, 704], marche("smith", [172, 195], [64, 165])),
+    );
+    expect(sh.actorSheets.farmer).toEqual(
+      actor("farmer", [384, 736], marche("farmer", [172, 207], [64, 177])),
+    );
+    expect(sh.actorSheets.herbalist?.idle.anchor).toEqual([384, 729]);
+    expect(sh.actorSheets.herbalist?.walk.anchor).toEqual([64, 179]);
   });
 
   test("the painted animals are three-frame strips anchored at their feet", () => {
@@ -365,7 +388,7 @@ describe("sheets in the app and dev indexes", () => {
     night: { h, src, w },
   });
 
-  // G8L-19b: walkBack is the painted face now, production, so the app keeps it
+  // GAIT: walkBack is the painted walk, production, so the app keeps it
   test("app keeps production sheets only: walkBack painted, the animals with a provenance and an image, the painted effects", () => {
     expect(Object.keys(at(exported(app, "actorSheets"), "smith") as object)).toEqual(
       [...POSES, "idle", "walk", "walkBack"].sort(),
@@ -381,8 +404,8 @@ describe("sheets in the app and dev indexes", () => {
   });
 
   test("an app sheet is {anchor, columns, rows, frames, frame, fps, day, night} with require paths", () => {
-    const walk = at(exported(app, "actorSheets"), "smith.walk");
-    expect(walk).toEqual(
+    const idle = at(exported(app, "actorSheets"), "smith.idle");
+    expect(idle).toEqual(
       ship([384, 704], `${R}${I}/pieces/villageois_smith_face.webp`, 768, 768, {
         columns: 1,
         rows: 1,
@@ -391,7 +414,7 @@ describe("sheets in the app and dev indexes", () => {
         fps: 8,
       }),
     );
-    expect(Object.keys(walk as object)).toEqual([
+    expect(Object.keys(idle as object)).toEqual([
       "anchor",
       "columns",
       "day",

@@ -13,6 +13,10 @@ const dayHides = (preset: EffectsContent, light: "day" | "night") =>
   light !== "night" &&
   PARTICLE_LOOKS[preset.particle as ParticleKind]?.night === true;
 
+/** The painting of a torch's post: the entry's own, else its preset's. */
+const postOf = (e: { post?: string }, preset: EffectsContent) =>
+  e.post ?? ("post" in preset ? preset.post : undefined);
+
 /** The flame tier from which a flame-following light adds its `high` kind (the plan's "3 and more"). */
 export const HIGH_FLAME = 3;
 
@@ -75,6 +79,7 @@ export function resolveEffects(
           },
         ];
       }
+      const post = postOf(e, preset);
       const hosts = field ? layersOf(preset.particle) : count;
       seen.set(key, first + hosts);
       return Array.from({ length: hosts }, (_, n) => ({
@@ -84,6 +89,7 @@ export function resolveEffects(
         family: preset.family,
         at,
         ...(field ? { count } : {}),
+        ...(post ? { post } : {}),
       }));
     });
   // The lights a building has reached, by night (or byDay), grouped by kind: one host breathes them all.

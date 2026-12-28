@@ -16,6 +16,18 @@ describe("checkBuildingEffects", () => {
     ).toEqual([]);
   });
 
+  test("a post, the preset's or the entry's own, is a sheet preset", () => {
+    const torches = { flame: { kind: "particles", post: "smoke" }, stake: { kind: "sheet" } };
+    const at = (post?: string) =>
+      checkBuildingEffects(
+        { effects: [{ use: "flame", ...(post && { post }) }], lights: [] },
+        { ...presets, ...torches },
+      ).map((e) => e.path);
+    expect(at("stake")).toEqual([]);
+    expect(at("nope")).toEqual(["building.effects.0.post"]);
+    expect(at()).toEqual(["building.effects.0.post"]);
+  });
+
   test("an unknown preset, and a light whose preset is not a glow, are named", () => {
     const errors = checkBuildingEffects(
       {

@@ -133,14 +133,15 @@ describe("check building", () => {
 });
 
 describe("check actor", () => {
-  withRender("the smith is measured at its first wave, both lights", () => {
-    const { r, out, report } = check(["actor", "smith"]);
+  // 2026-12-28: the smith before, whose twin the apprentice holds the day-1 seat since the movement lot
+  withRender("the champion is measured at its first wave, both lights", () => {
+    const { r, out, report } = check(["actor", "champion"]);
     expect(r.code).toBe(0);
     assert(report);
-    expect(report).toMatchObject({ ok: true, id: "actor:smith", errors: [] });
+    expect(report).toMatchObject({ ok: true, id: "actor:champion", errors: [] });
     expect(report.images).toEqual([
-      path.join(out, "actor-smith-day.png"),
-      path.join(out, "actor-smith-night.png"),
+      path.join(out, "actor-champion-day.png"),
+      path.join(out, "actor-champion-night.png"),
     ]);
     expect(report.images.every((f) => fs.existsSync(f))).toBe(true);
   });

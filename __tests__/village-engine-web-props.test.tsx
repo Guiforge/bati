@@ -7,7 +7,6 @@ import { Platform } from "react-native";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import * as content from "@/components/village/engine/content";
 import { VillageMap } from "@/components/village/engine/VillageMap";
-import { composeScene } from "@/src/engine/scene/compose";
 import { villageInput } from "@/tools/engine/scene-cmd";
 
 // react-native-web's unstable_createElement, which the web build calls, is a plain createElement here: the
@@ -64,30 +63,13 @@ test.each([1, 12])(
       expect(images.map((h) => h.props.testID)).toEqual(
         tiles.map((_t, k) => `ground:ground.raster@${k},0`),
       );
-      // an Svg stays only where a cast shadow falls: one per baked tile that has a shadow path
-      const scene = composeScene(villageInput(n, "day", null, "rich", 1), content, {
-        shadows: content.shadowsOf,
-        order: content.staticOrder(),
-      });
-      // Answer 3: the tiles the shipped shadows list, by baked-tile id
-      const listed = new Set(
-        Object.values(scene.layers)
-          .flat()
-          .flatMap((e) =>
-            e.traits?.shadow && e.traits.shadowStage !== undefined
-              ? (content.shadowsOf(e.configId)[e.traits.shadowStage]?.tiles ?? [])
-              : [],
-          ),
-      );
-      const shadowed = tiles.filter((_t, k) => listed.has(`ground:ground.raster@${k},0`));
-      expect(shadowed.length).toBeGreaterThan(0);
-      // the other DOM svgs under the map are the rich cloud shadows, not the ground
       const ground = dom.filter(
         (h) =>
           h.type === "svg" &&
           String(h.props["data-testid"] ?? h.props.testID ?? "").startsWith("shadow:ground:"),
       );
-      expect(ground.length).toBe(shadowed.length);
+      // V01 (2026-12-27): the cast shadows are baked into the skirts, no ground tile mounts an Svg
+      expect(ground).toEqual([]);
       const offenders = dom.flatMap((h) =>
         Object.keys(h.props)
           .filter((p) => /^on[A-Z]/.test(p) && !DOM_ON.includes(p))

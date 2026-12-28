@@ -177,11 +177,7 @@ export const rawColors = {
   isoRempartPierreClair: "#506189",
   isoRempartPierreSombre: "#1F273D",
   isoRempartBoisCoupe: "#9A7650",
-  isoRempartBoisClair: "#6B4A2E",
-  isoRempartBoisSombre: "#3A281A",
   isoRempartBoisNuitCoupe: "#6A5238",
-  isoRempartBoisNuitClair: "#4A3322",
-  isoRempartBoisNuitSombre: "#281B12",
   /** The fireflies: a clear cold cyan-blue, no warm light (the windows and the fire are the only warm ones). */
   isoLuciole: "#6EC9E8",
   /** T27 point 4, the building effects of a wave (effets.ts): the wizard's runes, a cold violet; the druids' motes, a green no fire mixes into. */

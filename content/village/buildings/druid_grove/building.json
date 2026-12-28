@@ -9,6 +9,7 @@
       "at": "hand:g8l25_torch",
       "count": 1,
       "from": { "rank": 1 },
+      "post": "fx.torch.tripod",
       "use": "torch.post",
       "until": { "rank": 9 }
     }

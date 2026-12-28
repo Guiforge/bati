@@ -7,6 +7,7 @@
       "count": 1,
       "from": { "rank": 1 },
       "until": { "rank": 3 },
+      "post": "fx.torch.tripod",
       "use": "torch.post"
     },
     {

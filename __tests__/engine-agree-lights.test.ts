@@ -18,8 +18,17 @@ import { maxBases, sceneOf } from "@/tools/engine/scene-cmd";
 // 2026-12-04: 3 at 6 since the resting figures the one-per-building rule dropped move instead (placements.ts
 // relocate): the well, the forge and the armory have a resident, so no trader stops at their doors that night
 const LIGHTS: Record<number, string[]> = {
-  6: ["building:druid_grove/door", "building:druid_grove/door", "building:windmill/door"],
-  12: ["building:farm/door", "building:well/door", "building:champion_arena/door"],
+  // 2026-12-27: 4 at 6 (3 before), the armory's door again: planTrades keeps a goal shut while another still works on it
+  // and prefers clear cells (trade.ts), so the night wave stops elsewhere; with the old trade.ts the old list holds
+  // 2026-12-28: the armory's door at 6 and the farm's at 12 before: more places are shared (trade.json sharedPlaces) and
+  // a dropped talking pair moves its two talkers (placements.ts relocate), so other cells are free
+  6: [
+    "building:druid_grove/door",
+    "building:druid_grove/door",
+    "building:druid_grove/door",
+    "building:windmill/door",
+  ],
+  12: ["building:armory/door", "building:well/door", "building:champion_arena/door"],
 };
 
 describe("missingLights: the app's lights against png's drawing", () => {

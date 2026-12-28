@@ -3,8 +3,6 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { fieldsAt } from "@/content/village/generated/fields";
-import { groundAt } from "@/content/village/generated/ground";
 import * as content from "@/content/village/generated/index.node";
 import { maskOf } from "@/content/village/generated/masks";
 import { staticOrder } from "@/content/village/generated/order";
@@ -162,9 +160,8 @@ function counters(
       ...env,
       zoomLevel: 0,
       zone: scene.bounds,
-      ...(layer === "ground" ? { villageLevel: level } : {}),
     },
-    { ...content, groundAt, fieldsAt, roadsAt, shadowsOf },
+    content,
   );
   return {
     views: r.total.hostViews,
@@ -214,10 +211,10 @@ describe("profile command", () => {
   let without: Out;
   let withoutForest: Out;
   type ComposeCall = { layers: unknown; roads: unknown; tiles: unknown };
-  /** What planWave and budget received: the ground entities of the scene, and budget's villageLevel. */
+  /** What planWave and budget received: the ground entities of the scene, and the plan's actors. */
   type Received = {
     plans: number[];
-    budgets: { ground: number; level: number | undefined; actors: number }[];
+    budgets: { ground: number; actors: number }[];
   };
   let groundReceived: Received = { plans: [], budgets: [] };
   let forestReceived: Received = { plans: [], budgets: [] };
@@ -245,7 +242,6 @@ describe("profile command", () => {
           .mockImplementation((scene, plan, quality, env, c) => {
             received.budgets.push({
               ground: scene.layers.ground.length,
-              level: env.villageLevel,
               actors: plan?.actors.length ?? 0,
             });
             return budget(scene, plan, quality, env, c);
@@ -315,16 +311,15 @@ describe("profile command", () => {
     expect(expectedObjects.views).toBeGreaterThan(0);
   });
 
-  test("the additive counters of the layers sum to budget() of the whole scene, shadows included", () => {
+  test("the additive counters of the layers sum to budget() of the whole scene", () => {
     for (const k of ["views", "svgs", "paths", "drawnScreens", "animatedHosts"] as const)
       expect(LAYERS.reduce((t, l) => t + (full.layers[l]?.[k] ?? 0), 0)).toBe(wholeScene[k]);
   });
 
-  test("the ground counters carry the shadows cast into its tiles", () => {
-    const ground = full.layers.ground;
-    assert(ground);
-    expect(ground.paths).toBeGreaterThan(groundAlone.paths);
-    expect(ground.decodedMb).toBe(groundAlone.decodedMb);
+  // V01 (2026-12-27): no flat shadow Svg is drawn on the tiles any more, so the ground counts what it holds and no path
+  test("the ground counters equal budget() on a scene holding only that layer", () => {
+    expect(full.layers.ground).toEqual(groundAlone);
+    expect([groundAlone.svgs, groundAlone.paths]).toEqual([0, 0]);
   });
 
   test("--without ground drops that layer and leaves the objects counters as they were", () => {
@@ -574,17 +569,17 @@ describe("profile command", () => {
     }
   });
 
-  test("--without ground changes what planWave and budget receive: no ground, no villageLevel", () => {
+  test("--without ground changes what planWave and budget receive: no ground", () => {
     expect(groundReceived.plans.length).toBeGreaterThan(0);
     expect(groundReceived.plans.every((g) => g === 0)).toBe(true);
     expect(groundReceived.budgets.length).toBeGreaterThan(0);
-    expect(groundReceived.budgets.every((b) => b.ground === 0 && b.level === undefined)).toBe(true);
+    expect(groundReceived.budgets.every((b) => b.ground === 0)).toBe(true);
     // the wave's plan reaches budget too (it used to receive null)
     expect(groundReceived.budgets.some((b) => b.actors > 0)).toBe(true);
-    // the same run with the ground kept hands both the ground and the level
+    // the same run with the ground kept hands the ground
     expect(forestReceived.plans.length).toBeGreaterThan(0);
     expect(forestReceived.plans.every((g) => g > 0)).toBe(true);
-    expect(forestReceived.budgets.some((b) => b.ground > 0 && b.level === level)).toBe(true);
+    expect(forestReceived.budgets.some((b) => b.ground > 0)).toBe(true);
   });
 
   test("--without ground lowers compose.ground against the whole run", () => {

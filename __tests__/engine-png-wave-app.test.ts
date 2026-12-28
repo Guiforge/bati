@@ -73,7 +73,9 @@ describe("the app's Objects layer against actorsAt", () => {
         const anim = host.props.jestAnimatedStyle as {
           value: { transform?: Record<string, number>[] };
         };
-        const move = Object.assign({}, ...(anim.value.transform ?? []));
+        // a trader that stands all wave has a plain transform, no animated one (Actor.tsx standOf)
+        const still = style.transform as unknown as Record<string, number>[] | undefined;
+        const move = Object.assign({}, ...(anim.value.transform ?? still ?? []));
         // the host's scale about its centre (a standing trader's breath, G8L-25) is part of the drawn box
         const [w, h, k] = [style.width ?? 0, style.height ?? 0, move.scale ?? 1];
         const got = {
@@ -103,7 +105,9 @@ describe("the app's Objects layer against actorsAt", () => {
         const anim = host.props.jestAnimatedStyle as {
           value: { transform?: Record<string, number>[] };
         };
-        const move = Object.assign({}, ...(anim.value.transform ?? []));
+        // a trader that stands all wave has a plain transform, no animated one (Actor.tsx standOf)
+        const still = style.transform as unknown as Record<string, number>[] | undefined;
+        const move = Object.assign({}, ...(anim.value.transform ?? still ?? []));
         // the host's scale about its centre (a standing trader's breath, G8L-25) is part of the drawn box
         const [w, h, k] = [style.width ?? 0, style.height ?? 0, move.scale ?? 1];
         const got = {

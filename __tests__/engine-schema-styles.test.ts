@@ -10,14 +10,14 @@ const pathsOf = (data: unknown) => errorsOf(data).map((e) => e.path);
 const one = { speed: 1.5, pause: [100, 200], stop: 0 };
 
 describe("styles schema", () => {
-  test("the real styles.json is valid and holds the four legacy styles", () => {
+  test("the real styles.json is valid and holds the four styles", () => {
     expect(errorsOf(real())).toEqual([]);
     expect(real()).toEqual({
       styles: {
-        brisk: { speed: 1.7, pause: [600, 1400], stop: 0 },
-        quick: { speed: 2.1, pause: [400, 900], stop: 0 },
-        stroller: { speed: 1.0, pause: [2500, 4500], stop: 0 },
-        chatty: { speed: 1.3, pause: [1000, 2000], stop: 2500 },
+        brisk: { speed: 0.92, pause: [600, 1400], stop: 0 },
+        quick: { speed: 1.05, pause: [400, 900], stop: 0 },
+        stroller: { speed: 0.68, pause: [2500, 4500], stop: 0 },
+        chatty: { speed: 0.8, pause: [1000, 2000], stop: 2500 },
       },
     });
   });

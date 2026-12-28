@@ -1,8 +1,7 @@
 // The render audit (G5-15): the host tree of VillageMap against the costs of src/engine/scene/costs.ts.
 // State audited: rich, the map laid out at 411 x 914 as on a phone (gesture host mounted), every ground
 // tile and every image of the first frame loaded, the opening fade run to its end (opacity 1), nothing animated moved on.
-import { bled, GROUND_RASTER } from "@/src/engine/scene/ground";
-import { entityId } from "@/src/engine/scene/ids";
+import { bled } from "@/src/engine/scene/ground";
 import "./helpers/gestureRuntime";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -21,7 +20,7 @@ import { frameScene, openingBox, zoomLevelOf } from "@/src/engine/core/camera";
 import { grown, intersects, viewRect } from "@/src/engine/core/reach";
 import { ambiance } from "@/src/engine/lighting/ambiance";
 import { bodyVisualOf } from "@/src/engine/scene/art";
-import { budget } from "@/src/engine/scene/budget";
+import { actorCost, budget } from "@/src/engine/scene/budget";
 import { composeScene } from "@/src/engine/scene/compose";
 import {
   AMBIANCE_COSTS,
@@ -30,7 +29,6 @@ import {
   CLOUD_LAYER_COST,
   CONTACT_COST,
   DIMMED_COSTS,
-  GROUND_TILE_COST,
   isLoneImage,
   KIND_COSTS,
   kindCost,
@@ -79,6 +77,8 @@ type Measured = {
   all: number;
   /** The plan the bridge reports: null in the plan-less measure. */
   plan: WavePlan | null;
+  /** The wave before it, on the same hosts. */
+  before: WavePlan | null;
 };
 
 const input = (n: number, light: "day" | "night", quality: QualityLevel = "rich") =>
@@ -112,6 +112,7 @@ async function measure(
   jest.useFakeTimers({ doNotFake: ["nextTick", "queueMicrotask", "setImmediate"] });
   const bridge = live ? installBridge() : undefined;
   let plan: WavePlan | null = null;
+  let before: WavePlan | null = null;
   try {
     jest.spyOn(AccessibilityInfo, "isScreenReaderEnabled").mockResolvedValue(false);
     await render(
@@ -137,6 +138,7 @@ async function measure(
     if (bridge) {
       // live: the map is ready and plans its first wave, then the boundary plans the second
       await act(async () => {});
+      before = bridge.state().wave;
       await act(async () => {
         await bridge.advanceTime(16000);
       });
@@ -156,7 +158,7 @@ async function measure(
       masks: content.maskOf,
       order: content.staticOrder(),
     });
-    return { input: i, scene, hosts: hostsUnder(map), all: all.length, plan };
+    return { input: i, scene, hosts: hostsUnder(map), all: all.length, plan, before };
   } finally {
     if (live) uninstallBridge();
     jest.useRealTimers();
@@ -212,18 +214,6 @@ function rowsOf(e: Entity, light: "day" | "night"): RenderCost[] {
 const bakedTiles = (m: Measured) =>
   content.groundRasterAt(m.input.village.villageLevel, m.input.light === "night" ? "night" : "day")
     .tiles;
-// the shipped lists, not Ground.tsx's code: a tile is shadowed when a caster's shipped shadow names its baked tile id
-const shadowedTiles = (m: Measured) => {
-  const lists = entities(m.scene).flatMap((e) => {
-    const stage = e.traits?.shadowStage;
-    const s = e.traits?.shadow && stage ? content.shadowsOf(e.configId)[stage] : undefined;
-    return s ? [s.tiles] : [];
-  });
-  return bakedTiles(m).filter((_t, i) =>
-    lists.some((l) => l.includes(entityId("ground", GROUND_RASTER, [i, 0]))),
-  );
-};
-
 const plaquesOf = (scene: Scene) =>
   scene.layers.overlay.filter((e) => e.slot[0]?.visual === "plaque");
 // The hosts drawn at opacity below 1 besides the wash: the coins' host, the ticks of a coin drawn too small at the opening zoom, a contact shadow by night.
@@ -256,15 +246,15 @@ function declared(m: Measured): Declared {
     sum.dimmedViews += row.views;
     sum.dimmedImages += row.images;
   };
-  const add = (row: RenderCost, w: number, h: number) => {
+  const add = (row: RenderCost, w: number, h: number, mark?: Entity["traits"]["mark"]) => {
     for (const f of FIELDS) sum[f] += row[f];
     for (const k of row.svgs) {
-      const b = svgBox(k, { w, h });
+      const b = svgBox(k, { w, h }, mark);
       sum.svgs.push(size(b.w, b.h));
     }
   };
   for (const e of entities(m.scene)) {
-    for (const row of rowsOf(e, light)) add(row, e.pose.w, e.pose.h);
+    for (const row of rowsOf(e, light)) add(row, e.pose.w, e.pose.h, e.traits.mark);
   }
   // every building's host is animated (its pop), which budget() leaves out
   for (const e of entities(m.scene)) if (e.kind === "building") add(BUILDING_POP_COST, 0, 0);
@@ -277,15 +267,14 @@ function declared(m: Measured): Declared {
   dimmed(stream.dimmed);
   // one drift wrapper for the whole cloud layer
   if (m.scene.layers.cloudShadows.length > 0) add(CLOUD_LAYER_COST, 0, 0);
-  // a map-level row other than the tiles has no size to give its Svgs
+  // a map-level row has no size to give its Svgs
   const mapRow = (row: RenderCost) => {
-    if (row.svgs.length > 0) throw new Error("a map row other than GROUND_TILE_COST has svgs");
+    if (row.svgs.length > 0) throw new Error("a map row has svgs");
     add(row, 0, 0);
   };
   mapRow(MAP_FRAME_COST);
-  // the ground: one body image per baked tile, and a tile Svg only for a tile a cast shadow falls on
+  // the ground: one body image per baked tile, no Svg (V01: the skirts bake the cast shadows)
   for (const t of bakedTiles(m)) add(SLOT_PART_COSTS.body, t.rect.w, t.rect.h);
-  for (const t of shadowedTiles(m)) add(GROUND_TILE_COST, t.rect.w, t.rect.h);
   mapRow(AMBIANCE_VIEW_COSTS.vignette);
   const wash = ambiance(
     content.mapAt(m.input.village.villageLevel).ambiances,
@@ -304,8 +293,15 @@ function declared(m: Measured): Declared {
 // ---- the measured side
 
 const ofType = (m: Measured, type: string) => m.hosts.filter((h) => h.type === type);
-// Animated.View hosts carry the reanimated jest markers
-const animated = (h: Host) => "jestAnimatedStyle" in h.props || "jestAnimatedProps" in h.props;
+// Animated.View hosts carry the reanimated jest markers. A trader's are empty when its style is plain and no worklet runs
+// for it (one that stands still all wave, Actor.tsx standOf: budget.ts counts none)
+const MARKERS = ["jestAnimatedStyle", "jestAnimatedProps"];
+const animated = (h: Host) =>
+  MARKERS.some((k) => k in h.props) &&
+  !(
+    String(h.props.testID).startsWith("trader:") &&
+    MARKERS.every((k) => !Object.keys((h.props[k] as { value?: object })?.value ?? {}).length)
+  );
 // every shipped host type under the map: View, the expo-image host, the Svg host and its virtual children
 const HOST_TYPES = new Set([
   "View",
@@ -320,10 +316,6 @@ const HOST_TYPES = new Set([
   "RNSVGEllipse",
   "RNSVGStop",
 ]);
-// Ground.tsx: one clipped G per tile some entity casts into, and nothing else is clipped
-function clipGroupsOf(m: Measured): number {
-  return shadowedTiles(m).length;
-}
 const dim = (h: Host): boolean => {
   const animatedStyle = (h.props.jestAnimatedStyle as { value?: object } | undefined)?.value;
   const style = StyleSheet.flatten([h.props.style as never, animatedStyle as never]);
@@ -341,24 +333,22 @@ const svgScreens = (m: Measured) => {
   const screen = AREA.w * AREA.h * PixelRatio.get() ** 2;
   return { largest: Math.max(0, ...px) / screen, total: px.reduce((a, b) => a + b, 0) / screen };
 };
-// G7-05: the measured totals rounded up (0.01 of slack): the Svgs that remain are the cloud shadows, pools and the cast shadows of the tiles; each scene's total may not grow, nor hide a drop
-// G8L-06: the night lost its code pools (one Svg each), so the night totals fell
+// G7-05: the measured totals rounded up (0.01 of slack): the Svgs that remain are the cloud shadows and the rank coins'; each scene's total may not grow, nor hide a drop
+// V01 (2026-12-27): the ground tiles' flat shadow Svgs are gone, 0.5 to 1.37 of a screen (1.13, 0.52, 1.82, 1.21, 1.99, 1.4, 2, 1.41 before)
 const SVG_TOTAL_SCREENS: Record<string, number> = {
-  "1 day": 1.13, // G8L-26: 1.31 -> 1.13, final layout moved shadows
-  "1 night": 0.52, // G8L-26: 0.7 -> 0.51, final layout moved shadows; 2026-11-29: 0.52, the rank coins' shadow, ticks and night rim Svgs (0.519)
-  "3 day": 1.82, // G8L-26: 1.47 -> 1.81, final layout moved shadows; 2026-11-29: 1.82, the coins' Svgs (1.811)
-  "3 night": 1.21, // G8L-26: 0.86 -> 1.19, final layout moved shadows; 2026-11-29: 1.21, the coins' Svgs (1.210)
-  // G8L-18b: the portrait layout (6: 1.64 and 1.02, 9 and 12: 2.07 and 1.45 before)
-  // 2026-11-29: the rank coins' Svgs (shadow, ticks, night rim) add 0.01 to 0.03 of a screen; measured 6: 1.990 and 1.394, 9 and 12: 1.995 and 1.402
-  "6 day": 1.99,
-  "6 night": 1.4,
-  "9 day": 2,
-  "9 night": 1.41,
-  "12 day": 2,
-  "12 night": 1.41,
+  "1 day": 0.62,
+  "1 night": 0.02,
+  "3 day": 0.63,
+  "3 night": 0.03,
+  "6 day": 0.63,
+  "6 night": 0.04,
+  "9 day": 0.64,
+  "9 night": 0.05,
+  "12 day": 0.64,
+  "12 night": 0.05,
 };
 
-// the scenes whose total is within the rich ceiling (2): the daytime cloud shadows keep 9 and 12 day just above it
+// the scenes whose total is within the rich ceiling: all of them
 const FITS_RICH = new Set([
   "1 day",
   "1 night",
@@ -615,7 +605,7 @@ describe.each(CASES)("render audit, level %i %s", (n, light) => {
   test("no Svg or G is below opacity 1, a Path only by a shipped paint", () => {
     expect(ofType(m, "RNSVGSvgView").filter(dim).length).toBe(0);
     expect(ofType(m, "RNSVGGroup").filter(dim).length).toBe(0);
-    // no tile paint is a Path any more: the only Paths are cast shadows, drawn at full opacity
+    // no tile paint is a Path any more: the only Paths are the overlay's, drawn at full opacity
     expect(ofType(m, "RNSVGPath").filter(dim).length).toBe(0);
     const known = new Set(["View", IMAGE, "RNSVGSvgView", "RNSVGGroup", "RNSVGPath"]);
     expect(m.hosts.filter((h) => !known.has(h.type) && dim(h)).map((h) => h.type)).toEqual([]);
@@ -712,11 +702,9 @@ describe.each(CASES)("render audit, level %i %s", (n, light) => {
     expect(total).toBeGreaterThan(measured - 0.02);
   });
 
-  test("every clipped G has clipRule nonzero", () => {
-    const clipped = ofType(m, "RNSVGGroup").filter((h) => h.props.clipPath !== undefined);
-    // RNSVG host values: evenodd 0, nonzero 1
-    expect(clipped.filter((h) => h.props.clipRule !== 1)).toEqual([]);
-    expect(clipped.length).toBe(clipGroupsOf(m));
+  // V01 (2026-12-27): the only clipped G were the ground tiles' flat shadows
+  test("no G is clipped", () => {
+    expect(ofType(m, "RNSVGGroup").filter((h) => h.props.clipPath !== undefined)).toEqual([]);
   });
 
   if (n === 12)
@@ -796,7 +784,6 @@ const envOf = (m: Measured) => ({
   viewport: AREA,
   zoomLevel: restLevel(m),
   zone: m.scene.bounds,
-  villageLevel: m.input.village.villageLevel,
 });
 const sumRows = (rows: RenderCost[], f: "hostViews" | "animatedHosts" | "images") =>
   rows.reduce((a, r) => a + r[f], 0);
@@ -819,12 +806,27 @@ const planAdds = (m: Measured, plan: WavePlan) => {
   return {
     hostViews: a.hostViews - b.hostViews,
     // an animal without a sheet has no image to slide, so no second animated host
-    animatedHosts: a.animatedHosts - b.animatedHosts - artlessAnimals(m, plan),
+    animatedHosts: a.animatedHosts - b.animatedHosts - artlessAnimals(m, plan) + kept(m, plan),
     // an animal or air actor whose sheet content has not shipped draws no image, as declared() counts a slot part only with art
     images: a.images - b.images - artless(m, plan),
     svgs: a.svgs - b.svgs,
   };
 };
+// A host or a strip that was animated stays so on the same view (Actor.tsx useOnceTrue): what a trader animated the wave
+// before and does not in this one, which budget() counts for the plan alone.
+const kept = (m: Measured, plan: WavePlan) =>
+  plan.actors
+    .filter((a) => a.kind === "trader")
+    .reduce((n, a) => {
+      const was = m.before?.actors.find((x) => x.id === a.id);
+      const more = (s: WavePlan["actors"][number]) => [
+        Number(actorCost(s).animatedHosts > 0),
+        Number(actorCost(s).animatedHosts > 1),
+      ];
+      const [host = 0, strip = 0] = was ? more(was) : [];
+      const [hostNow = 0, stripNow = 0] = more(a);
+      return n + Math.max(0, host - hostNow) + Math.max(0, strip - stripNow);
+    }, 0);
 const artlessAnimals = (m: Measured, plan: WavePlan) => {
   const light = m.input.light === "night" ? "night" : "day";
   const sheets = content.art.animalSheets as Record<string, Record<string, unknown> | undefined>;

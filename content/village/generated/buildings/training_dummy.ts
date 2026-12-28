@@ -29,6 +29,7 @@ export const building: BuildingContent = {
       at: "hand:g8l19c_torch_post_rough",
       count: 1,
       from: { rank: 1 },
+      post: "fx.torch.tripod",
       until: { rank: 3 },
       use: "torch.post",
     },

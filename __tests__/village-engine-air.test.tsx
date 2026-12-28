@@ -172,11 +172,8 @@ describe("level 12 night, the fireflies", () => {
   });
 });
 
-describe("level 12 night, the door glows", () => {
+describe("by night, the door glows", () => {
   let m: Live;
-  beforeEach(async () => {
-    m = await mountLive(12, "night");
-  });
   afterEach(unmountLive);
 
   const doorSegs = (): { door: string; seg: WaveSegment }[] =>
@@ -203,6 +200,7 @@ describe("level 12 night, the door glows", () => {
   ];
 
   test("a building with a door stop mounts its glow as its last child for the whole wave", async () => {
+    m = await mountLive(12, "night");
     const doors = [...new Set(doorSegs().map((d) => d.door))];
     expect(doors.length).toBeGreaterThan(0);
     const lastIs = () => {
@@ -218,7 +216,8 @@ describe("level 12 night, the door glows", () => {
     lastIs();
   });
 
-  test("a building with no door stop in the wave has no glow host", () => {
+  test("a building with no door stop in the wave has no glow host", async () => {
+    m = await mountLive(12, "night");
     expect(doorSegs().length).toBeGreaterThan(0);
     const lit = new Set(doorSegs().map((d) => d.door));
     const others = m.scene.layers.objects.filter(
@@ -229,25 +228,26 @@ describe("level 12 night, the door glows", () => {
   });
 
   test("the glow's scale is 1 inside a door stop of its building and 0 outside", async () => {
+    // level 6: since the walks were slowed (2026-12-27) nobody reaches or leaves a door in this wave at level 12
+    m = await mountLive(6, "night");
     const segs = doorSegs();
     expect(segs.length).toBeGreaterThan(0);
-    const waveEnd = m.plan.startMs + 15000;
     const inStop = (door: string, t: number) =>
       segs.some((d) => d.door === door && absOf(d.seg)[0] <= t && t < absOf(d.seg)[1]);
-    // a stop still ahead of the clock, with a moment after it that no stop of the building covers
+    // a stop still ahead of the clock, with a moment before it that no stop of the building covers
     const pick = segs
       .map((d) => ({
         ...d,
         inside: (absOf(d.seg)[0] + absOf(d.seg)[1]) / 2,
-        out: absOf(d.seg)[1] + 1,
+        out: absOf(d.seg)[0] - 1,
       }))
-      .filter((d) => d.inside >= m.clock.now && d.out < waveEnd && !inStop(d.door, d.out))
+      .filter((d) => d.out >= m.clock.now && !inStop(d.door, d.out))
       .sort((a, b) => a.inside - b.inside)[0];
     assert(pick);
     const { id } = buildingHost(pick.door);
-    await goTo(m, pick.inside);
-    expect(scaleOf(id)).toBe(1);
     await goTo(m, pick.out);
     expect(scaleOf(id)).toBe(0);
+    await goTo(m, pick.inside);
+    expect(scaleOf(id)).toBe(1);
   });
 });

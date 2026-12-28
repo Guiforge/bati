@@ -36,9 +36,17 @@ const VEIL_MOVES: Record<number, { out: string[]; in: string[] }> = {
   1: { out: [], in: [] },
   // 2026-12-04, re-pinned as measured: the dropped resting figures move instead (placements.ts relocate) and take
   // other hosts from the traders
-  6: { out: ["porter"], in: ["gleaner"] },
-  9: { out: ["mason", "sage"], in: ["porter"] },
-  12: { out: ["apprentice", "mason", "sage"], in: ["porter"] },
+  // 2026-12-27, re-pinned as measured (6: porter/gleaner; 9: mason, sage/porter; 12: apprentice, mason, sage/porter
+  // before): a trader with no start is now placed on a cell in sight first (trade.ts place), so the veil moves more of
+  // them. Seated against no veil: one fewer at 6 (none before), as many at 9 and one fewer at 12 (one and two before)
+  // 2026-12-28: 6 smith (apprentice before, the same painting): a dropped talking pair now moves its two talkers
+  // (placements.ts relocate), who take one more host from the traders
+  6: { out: ["porter", "smith"], in: ["gleaner"] },
+  9: {
+    out: ["minstrel", "porter", "sage", "squire"],
+    in: ["champion", "guard", "miller", "watcher"],
+  },
+  12: { out: ["farmer", "minstrel", "pilgrim", "squire"], in: ["apprentice", "guard", "mason"] },
 };
 test.each([1, 6, 9, 12].flatMap((n) => [[n, "day"] as const, [n, "night"] as const]))(
   "level %i %s: the veil moves only the pinned traders",

@@ -2,9 +2,9 @@
 /** @public */
 export const config = {
   styles: {
-    brisk: { pause: [600, 1400], speed: 1.7, stop: 0 },
-    chatty: { pause: [1000, 2000], speed: 1.3, stop: 2500 },
-    quick: { pause: [400, 900], speed: 2.1, stop: 0 },
-    stroller: { pause: [2500, 4500], speed: 1, stop: 0 },
+    brisk: { pause: [600, 1400], speed: 0.92, stop: 0 },
+    chatty: { pause: [1000, 2000], speed: 0.8, stop: 2500 },
+    quick: { pause: [400, 900], speed: 1.05, stop: 0 },
+    stroller: { pause: [2500, 4500], speed: 0.68, stop: 0 },
   },
 } as const;

@@ -9,7 +9,7 @@ const FAMILIES = "families.json";
 type Preset = { kind: EffectKind; family: string };
 type Light = { kind: string; flame?: { low: string; high?: string } };
 type Building = {
-  effects: { use: string }[];
+  effects: { use: string; post?: string }[];
   lights: Light[];
   crowns?: { effects: { use: string }[]; lights: Light[] }[];
 };
@@ -54,15 +54,15 @@ export function checkPresets(file: string, presets: Record<string, Preset>): Con
 }
 
 /** The repo presets, or null when one preset file is unreadable (that file reports itself). */
-const repoPresets = (): Record<string, { kind: string }> | null => {
+const repoPresets = (): Record<string, { kind: string; post?: string }> | null => {
   const files = presetFiles(DIR).map((f) => readValid(f, "effects"));
   return files.includes(null) ? null : Object.assign({}, ...files);
 };
 
-/** Every effects[].use names a preset, every lights[].kind has a glow preset light.<kind>. */
+/** Every effects[].use names a preset and its post an effect sheet, every lights[].kind has a glow preset light.<kind>. */
 export function checkBuildingEffects(
   building: Building,
-  presets: Record<string, { kind: string }> | null = repoPresets(),
+  presets: Record<string, { kind: string; post?: string }> | null = repoPresets(),
 ): ContentError[] {
   if (presets === null) return [];
   const crowns = (building.crowns ?? []).flatMap((c, i) =>
@@ -78,6 +78,12 @@ export function checkBuildingEffects(
         ? []
         : [err(`building.effects.${i}.use`, "a preset of effects", e.use)],
     ),
+    ...building.effects.flatMap((e, i) => {
+      const post = e.post ?? presets[e.use]?.post;
+      return post === undefined || presets[post]?.kind === "sheet"
+        ? []
+        : [err(`building.effects.${i}.post`, "a sheet preset of effects", post)];
+    }),
     ...building.lights.flatMap((l, i) =>
       // the light's own kind, and the two a flame rule swaps in (LM)
       (

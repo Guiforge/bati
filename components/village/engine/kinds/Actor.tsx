@@ -1,4 +1,11 @@
-import { type ComponentProps, type ReactNode, useContext, useEffect, useRef } from "react";
+import {
+  type ComponentProps,
+  type ReactNode,
+  useContext,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
 import { PixelRatio, View } from "react-native";
 import Animated, {
   type SharedValue,
@@ -6,6 +13,7 @@ import Animated, {
   useSharedValue,
   withTiming,
 } from "react-native-reanimated";
+import { sheetOf, standsStill, WALK, walkCell } from "@/src/engine/behaviour/gait";
 import {
   type Gesture,
   gestureOf,
@@ -15,9 +23,17 @@ import {
 } from "@/src/engine/behaviour/gestures";
 import { frameAt, stillFrame } from "@/src/engine/behaviour/life";
 import type { WaveActor, WaveSegment } from "@/src/engine/behaviour/plan";
-import { activeSegment, coordAt, veilAlpha } from "@/src/engine/behaviour/plan";
+import {
+  activeSegment,
+  coordAt,
+  faceOf,
+  sideAt,
+  TURN_MS,
+  veilAlpha,
+  walkerSide,
+} from "@/src/engine/behaviour/plan";
 import { daySeed } from "@/src/engine/core/rng";
-import { breathScale } from "@/src/engine/effects/motion";
+import { breathScale, tugLean } from "@/src/engine/effects/motion";
 import {
   figureScale,
   footShadow,
@@ -30,6 +46,7 @@ import type { Entity } from "@/src/engine/scene/types";
 import { reportError } from "@/src/reportError";
 import * as content from "../content";
 import { useLoadReport } from "../dev/loads";
+import { atClock } from "../runtime/useClock";
 import {
   type Facing,
   probeOn,
@@ -39,12 +56,12 @@ import {
   villageRuntime,
 } from "../runtime/villageRuntime";
 import {
+  actorFrameOf,
   anchorOf,
-  animalFrameOf,
+  drawsWalk,
   openDecodeCap,
   paintingOf,
   RestLevelContext,
-  sheetOf,
   uriOf,
 } from "./art";
 import { DoorsContext } from "./doors";
@@ -54,22 +71,59 @@ import { MapImage as Image } from "./MapImage";
 
 const AnimatedImage = Animated.createAnimatedComponent(Image);
 
-const TURN_MS = 180;
-
 /** An inhabitant: its slot parts like every kind. Turned by a tap through a mirror wrapper that exists only while it has a facing. */
 export function Actor(props: EntityViewProps) {
-  const facing = useFacing(props.entity.id);
+  const tug = tugOf(props);
+  return tug < 0 ? <Breathing {...props} /> : <Tugging {...props} under={tug} />;
+}
+
+type Pop = ComponentProps<typeof EntityView>["pop"];
+
+function Breathing(props: EntityViewProps) {
   const mirror = props.entity.traits.mirror ? -1 : 1;
   const pop = useBreath(props.entity.id, props.entity.kind === "inhabitant", mirror);
-  return facing ? (
-    <Turned {...props} facing={facing} pop={pop} />
-  ) : (
-    <EntityView {...props} pop={pop} />
-  );
+  return <Facable {...props} pop={pop} />;
+}
+
+function Facable(props: EntityViewProps & { pop: Pop }) {
+  const facing = useFacing(props.entity.id);
+  return facing ? <Turned {...props} facing={facing} /> : <EntityView {...props} />;
+}
+
+/** How far under its feet the box of a pose that plays a tug of war ends, dp (inhabitants.json `motion`); -1 for any other figure. */
+function tugOf({ entity, light }: EntityViewProps): number {
+  if (entity.kind !== "inhabitant") return -1;
+  const visual = entity.slot.find((s) => s.part === "body")?.visual ?? "";
+  const { poses } = content.inhabitantsConfig() as {
+    poses: readonly { id: string; motion?: string }[];
+  };
+  if (!poses.some((p) => p.motion === "tug" && p.id === visual.split(".")[1])) return -1;
+  const h = paintingOf(entity, visual, light)?.h;
+  const anchor = anchorOf(visual);
+  return h && anchor ? entity.pose.h * (1 - anchor[1] / h) : 0;
+}
+
+/** The cook and Tiggy pull on the sausages: the painting leans about its feet on the map's clock, still under reduced motion. */
+function Tugging({ under, ...props }: EntityViewProps & { under: number }) {
+  const doors = useContext(DoorsContext);
+  const reducedMotion = useContext(ReducedMotionContext);
+  const mirror = props.entity.traits.mirror ? -1 : 1;
+  const style = useAnimatedStyle(() => {
+    const lean = doors && !reducedMotion ? tugLean(doors.t.get()) : 0;
+    return {
+      transform: [
+        { scaleX: mirror },
+        // the host pivots on its box's bottom edge, `under` dp below the feet: this shift keeps the feet still
+        { translateX: Math.tan((lean * Math.PI) / 180) * under },
+        { skewX: `${lean}deg` },
+      ],
+    };
+  });
+  return <Facable {...props} pop={{ style }} />;
 }
 
 /** A still inhabitant breathes: its host swells about the feet on the map's clock (no timer of its own), still under reduced motion; `undefined` for any other kind. `mirror` -1 turns it about its box's centre for good (traits.mirror: the box is already flipped across the feet). */
-function useBreath(id: string, on: boolean, mirror: number) {
+function useBreath(id: string, on: boolean, mirror: number): Pop {
   const doors = useContext(DoorsContext);
   const reducedMotion = useContext(ReducedMotionContext);
   const phase = daySeed(id) / 10000;
@@ -82,11 +136,7 @@ function useBreath(id: string, on: boolean, mirror: number) {
   return on ? { style } : undefined;
 }
 
-function Turned({
-  facing,
-  pop,
-  ...props
-}: EntityViewProps & { facing: Facing; pop: ReturnType<typeof useBreath> }) {
+function Turned({ facing, pop, ...props }: EntityViewProps & { facing: Facing; pop: Pop }) {
   const turn = useSharedValue(1);
   const reducedMotion = useContext(ReducedMotionContext);
   // the tap names a side on screen, the host's own mirror sits under this turn
@@ -126,11 +176,7 @@ function Shadow({
 /** The painting of an actor's current sheet, its pose (one frame, anchored at the foot) and the layout of the whole sheet from the pose's top-left. */
 function figureOf(actor: WaveActor, sheet: string, light: "day" | "night", level: number) {
   const visual = `${actor.configId}${sheet}`;
-  const body = actor.kind !== "trader" ? undefined : paintingOf(actor, visual, light);
-  const art =
-    actor.kind !== "trader"
-      ? animalFrameOf(actor.configId, light)
-      : body && { ...body, anchor: anchorOf(visual) };
+  const art = actorFrameOf(visual, light);
   const [fw, fh] = art?.frame ?? [art?.w ?? 0, art?.h ?? 0];
   const layer = art && { ...art, w: fw, h: fh, key: "" };
   const pose =
@@ -174,12 +220,23 @@ function turnHeld(
   return true;
 }
 
-/** Releases the actor's facing when its hold is over, and when it unmounts. */
-// shortcut: checked only when PlanActor renders (each sheet or rank change, a new plan); a replan that drops the walk `until` named keeps the idle Mirror until the next wave's commit (about 15 s); arm one timeout at `until` if a profile shows it.
-function useReleaseWhen(id: string, over: boolean) {
+/** Releases the actor's facing when its hold is over, and when it unmounts: at `until` on the clock, since the walk that
+ * ends the hold draws the same sheet as the rest before it and so renders nothing by itself. */
+// shortcut: without `end` (the clock stands still), or past the clock's life, it is checked only when PlanActor renders; arm again on a touch if a profile shows an idle Mirror.
+function useReleaseWhen(
+  id: string,
+  over: boolean,
+  until: number | undefined,
+  t: SharedValue<number>,
+  end: SharedValue<number> | undefined,
+) {
   useEffect(() => {
     if (over) releaseActor(id);
   }, [over, id]);
+  useEffect(() => {
+    if (!end || until === undefined || t.get() >= end.get() || until > end.get()) return;
+    return atClock(t, end, until, () => releaseActor(id));
+  }, [id, until, t, end]);
   useEffect(() => () => releaseActor(id), [id]);
 }
 
@@ -245,12 +302,56 @@ function HeldSheet({
   return <Image {...props} style={[style, { transform: [{ translateX: -frame * frameW }] }]} />;
 }
 
-/** A trader or a bird going left is drawn mirrored: their sheets are painted facing right (a bird's crossing is a walk segment too). A trader's stop keeps the side plan.ts gave it (`face`, facing.ts). */
-function facingOf(kind: WaveActor["kind"], act: WaveSegment | undefined): number {
+/** True from the first render `now` is: a view that was animated keeps its animated style, since Reanimated leaves the last
+ * values of one taken off a live view over its plain style (a figure at rest frozen in its last stride). */
+function useOnceTrue(now: boolean): boolean {
+  const [once, setOnce] = useState(now);
+  if (now && !once) setOnce(true);
+  return once || now;
+}
+
+/** A trader's body: the strip of its drawn walk, slid to the pose its ground covered names (gait.ts walkCell). Until its
+ * first walk it holds the rest cell in a plain style, and a role whose walk is one still painting never slides. */
+function WalkImage({
+  segments,
+  startMs,
+  t,
+  frameW,
+  style,
+  ...props
+}: ComponentProps<typeof Image> & {
+  segments: readonly WaveSegment[];
+  startMs: number;
+  t: SharedValue<number>;
+  frameW: number;
+}) {
+  const slide = useAnimatedStyle(() => {
+    const local = t.get() - startMs;
+    return {
+      transform: [{ translateX: -walkCell(activeSegment(segments, local), local) * frameW }],
+    };
+  });
+  const walks = useOnceTrue(segments.some((s) => s.state === "walk"));
+  return (
+    <AnimatedImage
+      {...props}
+      style={[style, walks ? slide : { transform: [{ translateX: -WALK.rest * frameW }] }]}
+    />
+  );
+}
+
+/** A trader or a bird going left is drawn mirrored: their sheets are painted facing right (a bird's crossing is a walk segment too). A trader's stop, or a short run, keeps the side plan.ts gave it (faceOf); it swings to it, unless a tap holds it (`held`): the Mirror under it undoes the side at once. */
+function facingOf(
+  { kind, segments }: WaveActor,
+  act: WaveSegment | undefined,
+  local: number,
+  held: boolean,
+  drawn: boolean,
+): number {
   "worklet";
   if (kind === "animal") return 1;
-  if (act?.state === "walk") return act.to[0] < act.from[0] ? -1 : 1;
-  return act?.face ?? 1;
+  if (held) return faceOf(act);
+  return drawn ? walkerSide(segments, local) : sideAt(segments, local);
 }
 
 /** The breath of a trader at work (1 when it walks or stands idle). */
@@ -268,9 +369,10 @@ function breathOf(
     : 1;
 }
 
-/** The actor's one body image: an animal's or a bird's slides by frame (a bird's wing beat), a trader's stands. */
+/** The actor's one body image: an animal's or a bird's slides by frame (a bird's wing beat), a trader's by the pose of its walk. */
 function Body({
   actor,
+  drawn,
   figure: { art, pose, box, size },
   level,
   settle,
@@ -278,6 +380,7 @@ function Body({
   t,
 }: {
   actor: WaveActor;
+  drawn: boolean;
   figure: ReturnType<typeof figureOf>;
   level: number;
   settle: () => void;
@@ -301,25 +404,58 @@ function Body({
     } as const);
   const flat = { position: "absolute", left: 0, top: 0, width: box?.w, height: box?.h } as const;
   const held = stillFrame(actor.steps);
-  return imageProps ? (
-    // one host per actor: its source swaps in place at a segment change, and the old frame is the host's own until the new one decodes (no second host for the budget to count).
-    actor.kind !== "trader" && held !== null ? (
-      <HeldSheet {...imageProps} style={flat} frame={held} frameW={pose?.w ?? 0} />
-    ) : actor.kind !== "trader" ? (
-      <SheetImage
+  if (!imageProps) return null;
+  // one host per actor: its source swaps in place at a segment change, and the old frame is the host's own until the new one decodes (no second host for the budget to count).
+  const frameW = pose?.w ?? 0;
+  if (actor.kind === "trader")
+    return drawn ? (
+      <WalkImage
         {...imageProps}
         style={flat}
-        steps={actor.steps}
+        segments={actor.segments}
         startMs={startMs}
         t={t}
-        fps={art?.fps ?? 1}
-        frameW={pose?.w ?? 0}
+        frameW={frameW}
       />
     ) : (
       <Image {...imageProps} style={flat} />
-    )
-  ) : null;
+    );
+  return held !== null ? (
+    <HeldSheet {...imageProps} style={flat} frame={held} frameW={frameW} />
+  ) : (
+    <SheetImage
+      {...imageProps}
+      style={flat}
+      steps={actor.steps}
+      startMs={startMs}
+      t={t}
+      fps={art?.fps ?? 1}
+      frameW={frameW}
+    />
+  );
 }
+
+/** The style of a trader that keeps one place, one side and no breath all wave: plain, so no worklet maps constants every
+ * frame; undefined for any other actor. */
+function standOf({ kind, segments, veils }: WaveActor) {
+  const [s] = segments;
+  if (kind !== "trader" || !s || !standsStill(segments)) return undefined;
+  return {
+    opacity: veilAlpha(veils, s.t0),
+    transform: [{ translateX: s.to[0] }, { translateY: s.to[1] }, { scaleX: faceOf(s) }],
+  };
+}
+
+/** An animal whose life entry says `breath` (the guardian's still poses) breathes all the time, as an inhabitant does:
+ * a slow scale about its feet on the map's clock, never a frame swap (two swapped frames read as a flicker). */
+const breathesOn = ({ kind, still, configId }: WaveActor): boolean =>
+  kind === "animal" &&
+  !still &&
+  (content.lifeConfig() as Readonly<Record<string, { breath?: boolean }>>)[configId]?.breath ===
+    true;
+
+/** The box of an actor without art (the dragon). */
+const NOWHERE = { x: 0, y: 0, w: 0, h: 0 };
 
 /** A plan actor: one host at its painting's pose, moved by transform alone from the clock; re-rendered only when `seg` changes. */
 export function PlanActor({
@@ -327,12 +463,15 @@ export function PlanActor({
   seg,
   startMs,
   t,
+  end,
   light,
 }: {
   actor: WaveActor;
   seg: number;
   startMs: number;
   t: SharedValue<number>;
+  /** The clock's life end while it runs. */
+  end?: SharedValue<number> | undefined;
   light: "day" | "night";
 }) {
   const level = useContext(RestLevelContext);
@@ -340,31 +479,29 @@ export function PlanActor({
   const facing = useFacing(actor.id);
   // The drawn segment's start, not t.get(), which can be a frame short at a boundary.
   const over = holdOver(actor.segments, seg, startMs, facing);
-  useReleaseWhen(actor.id, over);
+  useReleaseWhen(actor.id, over, facing?.until, t, end);
   useEffect(() => {
     villageRuntime.clock = t;
     return () => {
       if (villageRuntime.clock === t) villageRuntime.clock = null;
     };
   }, [t]);
-  // Read on the JS side; a worklet gets the string. Only a trader has a gesture.
-  const gesture = actor.kind === "trader" ? gestureOf(content, actor.configId) : null;
+  const drawn = actor.kind === "trader" && drawsWalk(actor.configId);
+  // Read on the JS side; a worklet gets the string. Only a trader has a gesture, and one whose walk is drawn takes none:
+  // its painted legs step.
+  const gesture = actor.kind === "trader" && !drawn ? gestureOf(content, actor.configId) : null;
   const { veils } = actor;
-  // An animal whose life entry says `breath` (the guardian's still poses) breathes all the time, as an inhabitant does:
-  // a slow scale about its feet on the map's clock, never a frame swap (two swapped frames read as a flicker).
-  const breathes =
-    actor.kind === "animal" &&
-    !actor.still &&
-    (content.lifeConfig() as Readonly<Record<string, { breath?: boolean }>>)[actor.configId]
-      ?.breath === true;
+  const breathes = breathesOn(actor);
   const still = useContext(ReducedMotionContext);
   const phase = daySeed(actor.id) / 10000;
   const { art, pose, box, size } = figureOf(
     actor,
-    sheetOf(actor.kind, actor.segments[seg]),
+    sheetOf(actor.kind, actor.segments[seg], drawn),
     light,
     level,
   );
+  const at = pose ?? NOWHERE;
+  const held = facing !== undefined && !over;
   const style = useAnimatedStyle(() => {
     const local = t.get() - startMs;
     // WOW-CHECKLIST rule 5 (G8L-19c): only a step moves a figure; a work gesture tilted the whole painted figure, a
@@ -382,7 +519,7 @@ export function PlanActor({
         { rotate: `${stepOf(gesture, act, local, 1)}deg` },
         { scale: stepOf(gesture, act, local, 2) },
         // about the feet (transformOrigin below): a walker faces where it walks, a trader at work breathes
-        { scaleX: facingOf(actor.kind, act) },
+        { scaleX: facingOf(actor, act, local, held, drawn) },
         { scaleY: breathOf(still, actor.kind, act, t.get(), phase, breathes) },
       ],
     };
@@ -391,6 +528,7 @@ export function PlanActor({
   const body = (
     <Body
       actor={actor}
+      drawn={drawn}
       figure={{ art, pose, box, size }}
       level={level}
       settle={settle}
@@ -398,6 +536,9 @@ export function PlanActor({
       t={t}
     />
   );
+  const feet = drawn ? `${-at.y}px` : "100%";
+  const stand = standOf(actor);
+  const moves = useOnceTrue(stand === undefined);
   return (
     <Animated.View
       testID={actor.id}
@@ -405,17 +546,18 @@ export function PlanActor({
       style={[
         {
           position: "absolute",
-          left: pose?.x ?? 0,
-          top: pose?.y ?? 0,
-          width: pose?.w ?? 0,
-          height: pose?.h ?? 0,
-          // an animal clips its sheet in its own wrapper, so its shadow can spill below the feet
-          overflow: actor.kind === "air" ? "hidden" : "visible",
+          left: at.x,
+          top: at.y,
+          width: at.w,
+          height: at.h,
+          // an animal clips its sheet in its own wrapper, so its shadow can spill below the feet; a drawn walk's cell holds
+          // the shadow, so its host clips, or the turn a tap adds inside it (a cell is not even about its feet)
+          overflow: actor.kind === "air" || (drawn && !held) ? "hidden" : "visible",
           // the feet: the cell centre sits at -pose.x in the host, and the mirror and the breath both pivot there
-          transformOrigin: `${-(pose?.x ?? 0)}px 100%`,
+          transformOrigin: `${-at.x}px ${feet}`,
           ...nightFilter(kind as Entity, light),
         },
-        style,
+        moves ? style : stand,
       ]}
     >
       <Turn
@@ -425,12 +567,11 @@ export function PlanActor({
         t={t}
         facing={facing}
         over={over}
-        fx={-(pose?.x ?? 0)}
+        fx={-at.x}
+        clip={drawn ? { width: at.w, height: at.h } : undefined}
       >
         {/* shortcut: an animal without art (the dragon) has no pose and mounts a zero-size shadow and clip, so KIND_COSTS.animal stays exact; count by art when the dragon gets a sheet */}
-        {actor.kind !== "air" ? (
-          <Shadow id={actor.id} pose={pose ?? { x: 0, y: 0, w: 0 }} light={light} />
-        ) : null}
+        {actor.kind !== "air" ? <Shadow id={actor.id} pose={at} light={light} /> : null}
         {actor.kind === "animal" ? (
           <View
             testID={`${actor.id}/clip`}
@@ -438,8 +579,8 @@ export function PlanActor({
               position: "absolute",
               left: 0,
               top: 0,
-              width: pose?.w ?? 0,
-              height: pose?.h ?? 0,
+              width: at.w,
+              height: at.h,
               overflow: "hidden",
             }}
           >
@@ -477,6 +618,8 @@ type TurnProps = {
   startMs: number;
   t: SharedValue<number>;
   fx: number;
+  /** The cell to clip to, for a drawn walk: its host stops clipping while this turn stands in it. */
+  clip?: { width: number; height: number };
   children: ReactNode;
 };
 
@@ -487,6 +630,7 @@ function Mirror({
   t,
   facing,
   fx,
+  clip,
   children,
 }: TurnProps & { facing: Facing }) {
   const turn = useSharedValue(1);
@@ -523,7 +667,12 @@ function Mirror({
     <Animated.View
       testID={`${id}/turn`}
       pointerEvents="none"
-      style={[{ position: "absolute", left: 0, top: 0, width: 0, height: 0 }, style]}
+      style={[
+        { position: "absolute", left: 0, top: 0, width: 0, height: 0 },
+        // `style` turns about fx from a zero-size box, whose origin is its corner: keep it there
+        clip && { ...clip, overflow: "hidden", transformOrigin: "0px 0px" },
+        style,
+      ]}
     >
       {children}
     </Animated.View>

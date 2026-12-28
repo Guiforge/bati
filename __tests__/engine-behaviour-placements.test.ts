@@ -849,6 +849,22 @@ describe("a pair that cannot form", () => {
     }
   }, 300_000);
 
+  // owner 2026-12-27: the cook and Tiggy are an easter egg, now and then and never twice running at one place
+  test("oneDayIn: the egg plays once in every run of days, at another place each time", () => {
+    const N = 5;
+    for (const n of [1, 12]) {
+      const seen = Array.from({ length: 4 * N }, (_, i) => N + i).flatMap((day) =>
+        inhabitants(at(content, n, day))
+          .filter((e) => poseOf(e) === "dog_thief")
+          .map((e) => ({ run: Math.floor(day / N), cell: cellKey(cellOf(e)) })),
+      );
+      expect(seen.map((x) => x.run)).toEqual([1, 2, 3, 4]);
+      seen.slice(1).forEach((x, i) => {
+        expect(x.cell).not.toBe(seen[i]?.cell);
+      });
+    }
+  }, 300_000);
+
   test("a cover limit of zero refuses pairs whose footprint hides a figure, and none is placed hidden", () => {
     const stub = withCfg((c) => ({ ...c, cover: { ...c.cover, max: 0 } }));
     for (const n of [6, 9, 12])

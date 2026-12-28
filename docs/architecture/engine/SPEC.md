@@ -325,7 +325,7 @@ State carried between waves (`ends`, `waveSinceMount`, the last session key cele
 ```ts
 export type LayerId =
   | "world"         // the land around the island (Monde.tsx); per biome later
-  | "ground"        // terrain, roads (vector), flat fields, stream, cast shadows inside the ground tiles
+  | "ground"        // terrain, roads (vector), flat fields, stream; the cast shadows are painted in the buildings' skirts
   | "paintedForest" // the painted forest, behind the flag
   | "ambiance"      // veil first, then warm pools: one component, order fixed
   | "objects"       // depth order: buildings with their slot parts, decor, water pieces and their veils,
@@ -487,7 +487,7 @@ Every named spot the engine used to hard-code is data: the square, the fire, the
 
 ### Effects: `content/village/effects/*.json`
 
-One format replaces `motion/*.json`, the `Magie` data in `constants/buildings/*.ts`, the `lights` duplicates and the sheets (`planche.ts`). A building refers to a preset by `use` and overrides only `at`, `from` and `count`.
+One format replaces `motion/*.json`, the `Magie` data in `constants/buildings/*.ts`, the `lights` duplicates and the sheets (`planche.ts`). A building refers to a preset by `use` and overrides only `at`, `from`, `count` and a torch's `post`.
 
 ```json
 {
@@ -500,6 +500,7 @@ One format replaces `motion/*.json`, the `Magie` data in `constants/buildings/*.
 ```
 
 - The kinds live in one registry, `src/engine/effects/registry.ts`: `sheet`, `particles`, `glow`, `rotate`, `sway`, `shimmer`, `magic`, `rig`. What each mounts is `src/engine/scene/costs.ts`'s (`EFFECT_RENDER_COSTS`, `effectCost`), which `budget` sums and the render audit checks against the tree; a preset carries no cost of its own (G8L-28: the per-kind copy it had was read by nothing).
+- A standing torch (`torch.post`) is a flame over a painted post: `pole` is the flame's height over the ground, `post` the effect sheet painted under it (one 100 x 200 canvas for all, `motion.ts` `postBox`). A building's entry may name its own `post` (rag, basket, tripod); its `use` stays `torch.post`, since the id made from it seeds the baked night light.
 - `magic` ports `MagieBld.tsx` as it is, behind one kind, until a second building needs a new shape.
 - `content/village/effects/families.json` lists the families, their seats and their rotation order (today 12 families, 9 seats, `familles.ts:10-60`). Nothing is cut for good: `planWave` seats families per wave under the quality budget, keeping today's rotation, and `WavePlan.effectsOn` lists what plays.
 
@@ -510,7 +511,7 @@ The village has three kinds of life. Each starts from the algorithm it has today
 | System | Today | Format | Algorithm |
 | --- | --- | --- | --- |
 | Trades (7 walkers) | `planifierVague`, `planDe`, `planFete` in `marcheurs.ts` | `actors/<id>.json` + `behaviours/trade.json` | a state machine wait, choose, walk, act; `choose` scores destinations as route cost plus a seeded nudge, own places first, legs chained while one fits the 14 s horizon |
-| Inhabitants (3 to 12, still) | `placerHabitants`, `donnerPoses`, `rassembler` in `habitants.ts` | `placements/inhabitants.json` | a daily placement in `composeScene`: count by village level, groups, pose needs (a wall, a neighbour), talking pairs, stories (seated gags such as the fire juggler or the stubborn donkey; `storyShare` caps them at half the day's count, so the day's shuffle changes which play), the 30 % occlusion check on the building masks of the stage drawn (`ComposeOptions.masks`) |
+| Inhabitants (3 to 12, still) | `placerHabitants`, `donnerPoses`, `rassembler` in `habitants.ts` | `placements/inhabitants.json` | a daily placement in `composeScene`: count by village level, groups, pose needs (a wall, a neighbour), talking pairs, stories (seated gags such as the fire juggler or the stubborn donkey; `storyShare` caps them at half the day's count, so the day's shuffle changes which play; `oneDayIn` makes a story an easter egg, one drawn day of every that many, at its next seat each time), the 30 % occlusion check on the building masks of the stage drawn (`ComposeOptions.masks`) |
 | Animals | `vieAnimaux.ts`, `planifierAnimaux` | `life/<animal>.json` | a table of poses with weight, duration, next poses and a rare act, plus one short walk loop |
 
 ```json
@@ -520,7 +521,7 @@ The village has three kinds of life. Each starts from the algorithm it has today
   "home": "building:forge",
   "places": ["building:forge", "building:armory"],
   "styles": ["brisk", "stroller"],
-  "sheets": { "walk": "smith_walk", "walkBack": "smith_walk_back", "idle": "smith_idle" },
+  "sheets": { "walk": "marche/smith", "walkBack": "marche/smith", "idle": "villageois_smith_face" },
   "gesture": "hammer",
   "practice": "strength",
   "lines": "villagers.smith"
@@ -529,12 +530,14 @@ The village has three kinds of life. Each starts from the algorithm it has today
 
 - **One door for the author.** The three systems stay three planners, because they are three behaviours; the person or agent adding someone uses one command, `new villager <id> --as trade|inhabitant|animal`, which writes the right file from the right template, and `check actor <id>` afterwards. Nobody needs to know which planner runs.
 - **Good by default.** A new villager with a home building and one sheet walks, rests and talks: styles, gesture, places (its home and the square) and its lines' keys have defaults; a missing back view or night sheet falls back to the front or day one, reported by `assets --production`, never a blank.
+- **A drawn walk** (`gait.ts` `WALK`): one strip per painting, 17 cells side by side at 8 px per dp (sheet `scale` 1.5): the figure at rest, 8 poses of a stride from the front, 8 from behind (contact, flat, passing, swing, then the other foot). `walk` and `walkBack` name the same file, the roles in one painting share it (16 roles, 7 strips), and the host clips to a cell while the image slides under it, so a pose, a stop or a turn loads nothing and renders nothing. The cell leaves room for the contact shadow (8 dp left, 13.5 right, 3.75 under the feet). `idle` keeps the single painting the residents and the placements read. A role whose `walk` has one frame still moves by the bob and lean of `gestures.ts`.
 - **By band.** Each of the three formats takes an optional `byBand` block (weights of places and poses, movers per wave) read with the `band` input (Seams). None is written in v1 beyond what today's rules already do by light (birds by day, fireflies by night).
-- Shared data: walk styles (`actors/styles.json`: brisk 1.7 cells/s, quick 2.1, stroller 1.0, chatty 1.3 with a 2.5 s stop) and the trade parameters (`behaviours/trade.json`: 4 movers a wave at most, 14 s horizon, favour scale 0.35).
+- Shared data: walk styles (`actors/styles.json`: brisk 0.92 cells/s, quick 1.05, stroller 0.68, chatty 0.8 with a 2.5 s stop: 0.9 to 1.5 body heights a second, a step of a third to half a body per `STEP_MS`; until 2026-12-27 they were twice that and read as running) and the trade parameters (`behaviours/trade.json`: 4 movers a wave at most, 14 s horizon, favour scale 0.35).
 - `practice` links a trade to the crest animal's practice (today `METIER_DE_PRATIQUE`, `habitants.ts:329-335`). A trade appears when its home building stands; that relation is written once, on the actor.
 - Gestures stay procedural code in `src/engine/behaviour/gestures.ts`, named in config.
 - Reactions apply at wave boundaries only. The party is the first wave after a new session key, once per key. `face` on tap is a view override held until the actor's next walking segment, never a plan change. The reduced-motion party is a placement in `composeScene` (`partyGathering`).
-- Reservations, as today: no two actors at rest on one cell; animals' cells are exclusive for the whole wave; nobody stops on an inhabitant's cell. Villagers in transit may cross the same cell at the same moment.
+- Reservations, as today: no two actors at rest on one cell; animals' cells are exclusive for the whole wave; nobody stops on an inhabitant's cell. Nobody walks through anybody (2026-12-27): a standing trader's cell is shut to the others' routes, and a mover takes another trip rather than come within 8 dp of one planned before it. The party alone still lets them cross.
+- Trips are chosen to be seen (`trade.ts` tiers): of `TRIP_CELLS` (2) cells or more that no painting covers, ending on a clear cell, the role's own places first. A place too far for the horizon, full, or all behind a roof is walked towards and the mover stops on the last clear cell of the road (`wayTo`); it goes on the next wave, planned before the others. Only the favoured trade goes behind a roof, to its own place, when it has a clear one that is taken.
 - On a depth conflict, a leg is cut at its middle until a rank fits, as today (`marcheurs.ts:391-404`).
 - Line copy keys stay `villagers.<role>.<moment>` (`habitants.ts:371-380`).
 
@@ -614,7 +617,7 @@ Each service has one job, a pure core in `src/engine` and, where it touches the 
 | Depth | `depthOrder(footprints)` precomputed globally; `filterThenInsert(order, shown, inserts)`; `mergeRanks(order, actors)` | `profondeur.ts`, `isoOrdre.json`, `borneRang`, `rangsMarcheurs` | ids and ties per the grammar; `onTop` replaces `dessus` |
 | Picking | `pick(point, scene, plan, tMs, overlays) → PickTarget \| null`, with `PickTarget = { kind, ownerId, partId? }` | `tapBatiment.ts` masks, `villageoisAuPoint` | priority written and tested: actors (their drawn box, 0.5 × 0.9 cell), then claim markers, then masks front to back; a wall stretch resolves to its owner; masks as `Uint8Array`. The 48 dp minimum is measured in screen dp, after the camera, and is a second pass: only a tap that hit no box and no mask goes to the nearest pickable thing within the minimum. So a small villager far away is still tappable on bare ground, and never takes a tap from the building behind it |
 | Camera | pan, pinch, double tap, focus, shake, bounds, memory across rotation | `useCameraIso.ts`, `navigation.ts` | zoom bounds and steps from `layout.json` |
-| Clock | one shared value `t`, bounded timing to the next multiple of `CYCLE_MS` (5 000), waves of at least 15 s | `horloge.ts` | life duration from the quality level; reduced motion or a screen reader arriving mid-wave ends the wave at a rest pose |
+| Clock | one shared value `t`, bounded timing to the next multiple of `CYCLE_MS` (5 000), waves of at least 15 s; a life ends on a wave border | `horloge.ts` | life duration from the quality level, rounded up to the wave border (`lifeEnd`); reduced motion or a screen reader arriving mid-wave ends the wave at a rest pose |
 | Roads | `buildRoads(layout, island, doors, places) → RoadNetwork` | `rues.ts`, `pave.ts`, `ruban.ts`, `solOrganique.ts`, the rules of `RuesDessinees.tsx` | fed by `roads.json` and `places.json` |
 | Navigation | `astar(costs, from, to)` (4 neighbours, Manhattan), `OccupancyGrid` with `none \| stop \| cross` | `marcheurs.ts` A\*, road 1, grass 3 | costs from `roads.json` |
 | Behaviour | `planWave(input) → WavePlan` (segments, `ends`, `effectsOn`); placements inside `composeScene` | `planifierVague`, `planDe`, `planFete`, `planifierAnimaux`, `placerHabitants` | ported as they are, parameters as data |
@@ -627,7 +630,7 @@ Sound is not an engine service. Growth cues (hammer, reveal) are effects of the 
 ### The clock and the wave
 
 ```text
-focus or touch ──► clock runs toward the next rest pose (a multiple of CYCLE_MS)
+focus or touch ──► clock runs toward the first wave border at least the life time away
                     │
                     ├─ each wave boundary (≥ 15 s): planWave() once in JS, from the previous ends
                     │     React learns each actor's segment index, a few times a wave
@@ -635,7 +638,16 @@ focus or touch ──► clock runs toward the next rest pose (a multiple of CYC
                     └─ life time elapsed with no touch: the timing ends, nothing writes
 ```
 
-Quality, light and newly revealed stages change at a wave boundary only, when every element is in its rest pose.
+A wave's actors, as `planWave` hands them over:
+
+- A trader's last act is held until the next wave's start plus one cycle (`holdMs` in `plan.ts`), so it is still working when that wave takes over.
+- A walk faces where it goes, but a run under 1700 ms (`TURN_RUN_MS`: one cell at the slowest pace, not two at the quickest) that is not the first of its leg keeps the side of the run before it (`strides`); `faceOf` reads the segment's `face`, else the walk's direction, a stop right. A figure at a stop swings to its new side over `TURN_MS` (180, `sideAt`), as a tapped one does; a drawn walk that starts, turns or ends cuts straight to it (`walkerSide`).
+- A walk's pieces carry `legT0` and `legMs`, the whole leg from stop to stop: steps (`STEP_MS`) are counted over the leg, so none is cut at a turn or a rank change.
+- A drawn walk's pose is the ground covered (`walkCell`), never a clock: a step is `STEP_DP` (8.5 dp, a stride of 0.85 of a figure), a whole number of them per leg, so a walk starts and ends on a passing pose. The front view plays going down the screen or level, the back view going up.
+- A trader with one act and no work (`standsStill`) has a plain style: no animated host. A walking one has two, its host and its strip (`actorCost`). A view that was animated keeps its animated style in the waves after (`useOnceTrue`): Reanimated leaves the last values of a removed one on the view, and a remount is forbidden. The budget counts a wave alone, so a later wave can mount a few more.
+- A bird crosses `FLIGHT.lift` (180 dp) above its spot's ground.
+
+Quality, light and newly revealed stages change at a wave boundary only, when every element is in its rest pose (rigs excepted: `rigPeriod` stretches each loop by seed, so only the clock's 0 is their painted pose).
 
 ### Images on the phone
 
@@ -703,7 +715,7 @@ The rows below are what the village needs, taken from `feat/village-iso` at `47c
 | Feature | Today | Hard rule |
 | --- | --- | --- |
 | 7 trades with walk styles; a trade shows if its building does | `marcheurs.ts` `ROLES`, `ROLE_DEF`, `STYLES` |  |
-| Waves: ≤ 4 walkers, 14 s horizon, cheapest free target with a seeded nudge, up to 4 legs, favoured trade from the crest animal's practice | `planifierVague`, `FAVEUR_METIER` | deterministic by day, wave and role |
+| Waves: ≤ 4 walkers, 14 s horizon, cheapest free target in sight with a seeded nudge, up to 4 legs, favoured trade from the crest animal's practice | `planifierVague`, `FAVEUR_METIER` | deterministic by day, wave and role |
 | Depth while walking: rank changes only at segment changes, taken 120 ms early; a leg is cut when no rank fits | `borneRang`, `rangsMarcheurs` | a walker never draws over what stands in front of it |
 | Inhabitants: 3 at village level 1 to 12 at level 12, still, take the trade of the nearest building, avoid cells more than 30 % hidden | `habitants.ts` |  |
 | Rest poses (actor sheets, the body visual `<role>.<pose>`), small stories (old man asleep, forge quarrel, apprentice basket), gestures per trade | `reposTable.ts`, `histoires.ts`, `gestes.ts` | gestures add no node |
@@ -721,7 +733,7 @@ The rows below are what the village needs, taken from `feat/village-iso` at `47c
 | Day 7:00 to 19:59, night otherwise, on every channel (decided 2026-12-23) | `lumiere.ts` | `dayOnly` is for the dev route and the CLI only |
 | Veil, vignette, night pools, 2 cloud shadows by day | `AmbianceCarte.tsx`, `OmbresNuages.tsx` | under every sprite |
 | Sound: day and night bed at 0.35, forge and mill volume by zoom and closeness (≤ 0.7) | `sonVillage.ts`, `useSonVillage.ts` | muted unfocused, in background, frozen or with sound off |
-| Clock: 5 s cycle, 15 s waves, 60 s of life after focus or touch | `horloge.ts` | off under reduced motion, frozen mode, screen reader |
+| Clock: 5 s cycle, 15 s waves, at least 60 s of life after focus or touch, up to the next wave border | `horloge.ts` | off under reduced motion, frozen mode, screen reader |
 | Animation families: 12, 9 seats in rotation | `familles.ts` | node ceiling: 64 in `DECISIONS.md`, 68 in `__tests__/iso-ciel.test.tsx`: the spec keeps 64 active at `rich` and 68 mounted (open question) |
 | Camera: pan with decay 0.985, pinch 0.3 to 1.0, double tap reframes (off during a growth), half the island always in view, framing on the built village, memory across rotation, focus on a building, re-decode at rest, 220 ms opening fade (once painted, flame past 1 s, 4.5 s cap) | `useCameraIso.ts`, `navigation.ts`, `detail.ts`, `ouverture.ts` |  |
 | Rotation unlocked on the Village tab only; map is the page minus the 56 dp drawer strip | `VillageScene.tsx`, `disposition.ts` |  |
@@ -765,7 +777,7 @@ Render components draw the `Scene` and the `WavePlan` and compute nothing: no sh
 ```tsx
 <CameraView>                {/* one Animated.View, transform only */}
   <WorldLayer />            {/* the land around the island */}
-  <GroundLayer />           {/* terrain, vector roads, flat fields, stream; cast shadows clipped inside the tiles */}
+  <GroundLayer />           {/* terrain, vector roads, flat fields, stream; the cast shadows are in the skirts */}
   <PaintedForestLayer />    {/* behind its flag */}
   <AmbianceLayer />         {/* veil, then warm pools: pools are never dimmed by the veil */}
   <ObjectsLayer />          {/* static order + merged actors; each entity draws its slot parts in order */}
@@ -804,7 +816,7 @@ Render components draw the `Scene` and the `WavePlan` and compute nothing: no sh
 ### Accessibility and modes
 
 - The map is hidden from TalkBack; the drawer list (`VillageDrawer.tsx`) is the way in, and its rows open a building through the same handler as a tap.
-- Under reduced motion, a screen reader, `fige` or E2E, the clock never starts and every element shows its rest pose.
+- Under reduced motion, a screen reader, `fige` or E2E, the clock never starts and every element shows its rest pose (a rig is as painted only at the clock's 0: `rigPeriod` stretches its loop by seed).
 
 ## Performance
 
@@ -859,7 +871,7 @@ Every entity kind and effect kind declares its render cost in `src/engine/scene/
 | Animation families at once (`familles.ts`: 9 seats) | 9 | 5 | 3, no animals or birds |
 | Sheet frame rate | 8 fps | 4 fps | still frame |
 | Cloud shadows | on | off | off |
-| Life after a touch | 60 s | 30 s | 15 s |
+| Life after a touch | at least 60 s, up to the next wave border | at least 30 s, up to the next wave border | at least 15 s, up to the next wave border |
 | Decode cap, px per dp before the zoom factor (open lever) | screen density | 2.0 | 1.5 |
 | Distinct (asset, decode size) pairs | ≤ 26, ratchet | same | same |
 | Image hosts at opacity < 1 | ≤ 55, 0 in ground, forest, decor | same | same |
@@ -1196,8 +1208,8 @@ The proof of the whole design, in G9: a fresh agent adds a building (one folder 
 
 - [x] Growth order: kept as built (tap Evolve, then site, reveal, one write of the claim at the end; a skip or an unmount finishes the growth and writes it, `src/village/growth.ts`).
 - [ ] Three rows of the style bible's §13 contradict its earlier sections (shadows spotted black against the flat slate tone of §2; ink marks inside the ground against "never on the ground" of §1; a frame closed by content against the rays and edge mist of §5): Guillaume and the art direction settle each before G8 paints.
-- [ ] Life at rest: the map freezes 60 s after the last touch (15 s at `lite`), and the style bible wants something always moving. Keep the freeze, or let one cheap loop (smoke, water) run while the tab is focused, if the emulator shows it costs nothing?
-- [ ] Villagers are one still frame that slides (`frames: 1`): how many frames is the least walk cycle worth painting before the launch?
+- [ ] Life at rest: the map freezes at least 60 s after the last touch (15 s at `lite`), up to the next wave border, and the style bible wants something always moving. Keep the freeze, or let one cheap loop (smoke, water) run while the tab is focused, if the emulator shows it costs nothing?
+- [x] The least walk cycle worth painting: 8 poses a stride, front and back (2026-12-28, `gait.ts`).
 - [ ] Which entry-level phone measures `lite`?
 - [ ] Does the 4 walkers per wave cap stay at `rich` once the Fairphone measure is in?
 - [ ] Does the "Villagers" setting (`stores/settings.ts`), which silences the chorus today, also hide the map's walkers?

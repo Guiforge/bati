@@ -1,7 +1,6 @@
 import { useContext } from "react";
 import { PixelRatio, StyleSheet, View } from "react-native";
 import Animated, { type SharedValue, useAnimatedStyle } from "react-native-reanimated";
-import { rawColors } from "@/constants/rawColors";
 import {
   burstDiscs,
   FLAME_LIFT,
@@ -14,12 +13,12 @@ import {
   lightAlpha,
   lightKindOf,
   type ParticleLook,
-  POLE_LOOK,
   paintedPeak,
   particleAt,
   particleLookOf,
   particleSlots,
   partMoves,
+  postBox,
   RIG_K,
   type RigLoop,
   rigBurst,
@@ -169,13 +168,13 @@ function Cell({
 }
 
 /** A painted flame (G8L-19c): one host, the sheet sliding cell to cell behind a still clip, standing on its point; a
- * standing torch also has its post, a plain bar under it. */
+ * standing torch also has its post, a still painting under it. */
 function Flame({
   c,
   art,
   size,
   pole,
-  light,
+  post,
   pose,
   t,
 }: {
@@ -183,7 +182,7 @@ function Flame({
   art: Painting;
   size: number;
   pole: number | undefined;
-  light: "day" | "night";
+  post: Painting | undefined;
   pose: Pose;
   t: SharedValue<number>;
 }) {
@@ -199,18 +198,21 @@ function Flame({
     };
   });
   const [x, y] = [c.at[0] - pose.x, c.at[1] - pose.y - FLAME_LIFT * size];
+  const box = postBox(pole ?? 0);
   return (
     <>
-      {pole ? (
-        <View
-          testID={`${c.id}/pole`}
+      {post ? (
+        <Image
+          testID={`${c.id}/post`}
+          source={sourceOf(post, box, level)}
+          contentFit="contain"
+          transition={0}
           style={{
             position: "absolute",
-            left: x - POLE_LOOK.width / 2,
-            top: y + FLAME_LIFT * size,
-            width: POLE_LOOK.width,
-            height: pole,
-            backgroundColor: rawColors[POLE_LOOK[light]],
+            left: x + box.x,
+            top: y + FLAME_LIFT * size + box.y,
+            width: box.w,
+            height: box.h,
           }}
         />
       ) : null}
@@ -592,7 +594,7 @@ function paintedFlame(
       art={art}
       size={preset.size}
       pole={preset.pole}
-      light={light}
+      post={c.post ? sheetArt(c.post, light) : undefined}
       pose={pose}
       t={t}
     />

@@ -11,7 +11,7 @@ import { islandOn } from "../scene/fields";
 import { standingAt } from "../scene/ground";
 import { entityId } from "../scene/ids";
 import { KINDS } from "../scene/kinds";
-import { oneResidentPerBuilding, restingHosts } from "../scene/parked";
+import { hostOf, oneResidentPerBuilding, restingHosts } from "../scene/parked";
 import type { BuildingId, Content, Entity, SceneInput } from "../scene/types";
 import { type ByBand, inBand, unequal, type Weights, weightOf } from "./band";
 import { mirroredFor, sideOfInterest, twinsAt } from "./facing";
@@ -50,6 +50,8 @@ type Config = {
     readonly pose: string;
     readonly figures: number;
     readonly seats: readonly Cell[];
+    /** An easter egg: it plays one drawn day of every this many, first on that day (eggOf); absent, any day the shuffle picks it. */
+    readonly oneDayIn?: number;
   }[];
   /** The most of the day's count stories take (floor of count x share); absent, no cap. */
   readonly storyShare?: number;
@@ -213,6 +215,7 @@ function paintingRule(cfg: Config, objects: readonly Entity[], masks: MasksOf) {
 
 type Day = {
   n: number;
+  day: number;
   cfg: Config;
   content: Content;
   occupancy: OccupancyGrid;
@@ -230,6 +233,8 @@ type Day = {
   cells: (ref: string) => Cell[];
   shuffle: <T>(list: readonly T[]) => T[];
   paired: boolean;
+  /** The building a figure on this cell rests by (parked.ts), none in the open. */
+  host: (c: Cell) => ReturnType<typeof hostOf>;
 };
 
 const room = (d: Day) => d.count - d.figs.length;
@@ -256,10 +261,20 @@ function homeOf(d: Day, s: Config["stories"][number]): readonly Cell[] {
   return d.standing.filter((id) => steps[id] === newest).flatMap(d.cells);
 }
 
+/** Which run of days an easter egg plays in today (0, 1, 2...), null on the other days of the run and for a plain story. */
+function eggOf({ day }: Day, { oneDayIn, pose }: Config["stories"][number]): number | null {
+  if (!oneDayIn) return null;
+  const run = Math.floor(day / oneDayIn);
+  return day % oneDayIn === Math.floor(rngFromKey(`egg:${pose}:${run}`)() * oneDayIn) ? run : null;
+}
+
 function playStory(d: Day, s: Config["stories"][number]) {
   // a pose that leans on a wall plays only where there is masonry to lean on (sentry_asleep at 18,10 slept on air at 10 to 12)
   const wall = d.cfg.poses.find((p) => p.id === s.pose)?.needs === "wall";
-  const spot = d.shuffle(homeOf(d, s).filter((c) => d.free(c) && (!wall || d.leans(c))));
+  const open = homeOf(d, s).filter((c) => d.free(c) && (!wall || d.leans(c)));
+  // an egg takes the next seat each time, so it never shows twice running at one place
+  const egg = eggOf(d, s);
+  const spot = egg === null ? d.shuffle(open) : open.slice(egg % (open.length || 1));
   const two = s.figures > 1 ? pairIn(d, spot) : null;
   if (two) {
     d.paired = true;
@@ -272,7 +287,9 @@ function playStories(d: Day) {
   // the day's shuffle decides which stories fit under the cap, so the gags change from one day to the next
   const cap = Math.floor(d.count * (d.cfg.storyShare ?? 1));
   let scenes = 0;
-  for (const s of d.shuffle(d.cfg.stories)) {
+  const dealt = d.shuffle(d.cfg.stories);
+  const eggs = dealt.filter((s) => eggOf(d, s) !== null);
+  for (const s of [...eggs, ...dealt.filter((x) => !x.oneDayIn)]) {
     if (scenes >= (d.cfg.storyMax ?? Number.POSITIVE_INFINITY)) break;
     const built = !s.when || d.standing.includes(idOf(s.when));
     const fits = s.figures <= room(d) && d.figs.length + s.figures <= cap;
@@ -331,6 +348,22 @@ function dealGroups(d: Day, island: readonly Cell[]) {
   deal(d.shuffle(island), []);
 }
 
+/** The figures dealt by a building where one already rests: they are moved, idle (relocate below), so the pose such a
+ * figure draws stays free (a heavy pose went to one and nobody was seen wearing it). */
+function movedOn(d: Day): ReadonlySet<Fig> {
+  const hosts = new Set<ReturnType<typeof hostOf>>();
+  const seen = (host: ReturnType<typeof hostOf>) => hosts.size === hosts.add(host).size;
+  return new Set(d.figs.filter((f) => seen(d.host(f.cell))));
+}
+
+/** Whether a figure may rest alone in a pose where it stands. */
+function suits(d: Day, f: Fig, p: Config["poses"][number]): boolean {
+  if (p.needs === "neighbour" || !p.at.some((t) => f.tags.includes(t))) return false;
+  const walled = (c: Cell) =>
+    NEIGHBOURS.some(([dx = 0, dy = 0]) => blocksAt(d.occupancy, [c[0] + dx, c[1] + dy]) !== "none");
+  return p.needs !== "wall" || (walled(f.cell) && d.leans(f.cell));
+}
+
 /** At most one talking pair a day (story or neighbours), then a rest pose for everyone left. */
 function givePoses(d: Day) {
   const open = d.cfg.poses.filter((p) => p.from <= d.n);
@@ -346,24 +379,16 @@ function givePoses(d: Day) {
     d.paired = true;
     for (const f of [a, b]) Object.assign(f, { pose: talking.id, footprint: fp });
   }
-  const walled = (c: Cell) =>
-    NEIGHBOURS.some(([dx = 0, dy = 0]) => blocksAt(d.occupancy, [c[0] + dx, c[1] + dy]) !== "none");
   // A rest pose is one painting for every trade: worn twice in a day it draws twins, so each is worn once.
-  const worn = new Set(d.figs.map((f) => f.pose));
+  const moves = movedOn(d);
+  const worn = (pose: string) => d.figs.some((f) => f.pose === pose && !moves.has(f));
   for (const f of d.figs.filter((x) => x.pose === "")) {
-    const pool = open.filter(
-      (p) =>
-        !worn.has(p.id) &&
-        p.needs !== "neighbour" &&
-        p.at.some((t) => f.tags.includes(t)) &&
-        (p.needs !== "wall" || (walled(f.cell) && d.leans(f.cell))),
-    );
+    const pool = open.filter((p) => !worn(p.id) && suits(d, f, p));
     const w = d.weights?.poses;
     // idle always weighs 1, so pose weights read against it: only weights of 1 (or none) are today's uniform pick
     if (!w || pool.every((p) => weightOf(w, p.id) === 1)) {
       f.pose = pool[Math.floor(d.rng() * (pool.length + 1))]?.id ?? "idle";
     } else f.pose = weightedPose(pool, w, d.rng());
-    worn.add(f.pose);
   }
 }
 
@@ -707,6 +732,7 @@ export function placeInhabitants(
   );
   const d: Day = {
     n,
+    day: input.day,
     cfg,
     content,
     occupancy,
@@ -742,6 +768,7 @@ export function placeInhabitants(
       return out;
     },
     paired: false,
+    host: (c) => hostOf(project([c[0] + 0.5, c[1] + 0.5]), objects),
   };
   const island: Cell[] = [];
   for (let x = origin; x < origin + size; x++)
@@ -814,7 +841,7 @@ export function placeInhabitants(
   if (input.partyGathering || keep.size === out.length) return out;
   // G8L-33 keeps one resting figure per building (compose.ts): a figure dealt by a building that already has one moves
   // to the nearest free place of a building that has none, idle, instead of being dropped there, so the crowd never
-  // falls while the village grows (4 -> 3 at level 4 with a crest). A dropped pair stays dropped.
+  // falls while the village grows (4 -> 3 at level 4 with a crest). A dropped pair parts: each talker moves alone.
   const taken = restingHosts([...keep], objects);
   const far = (a: Cell, b: Cell) => (a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2;
   // one try at cell `c`: the trade is dealt again there, against the figures dealt before it; undone when it fails
@@ -834,7 +861,6 @@ export function placeInhabitants(
     return null;
   };
   const relocate = (f: Fig, i: number): Entity | null => {
-    if (f.footprint.size[0] * f.footprint.size[1] > 1) return null;
     // the places of the buildings nobody rests by yet, nearest first: where the deal would have put a figure for them
     // then any cell, nearest first
     const near = (list: readonly Cell[]) =>

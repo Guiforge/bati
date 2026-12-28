@@ -205,7 +205,7 @@ Tiggy est la minette du village : une écaille de tortue, noire fondue de brun, 
 - **Elle ne parle pas.** Les autres parlent d'elle. Si le joueur la rencontre pour la première fois, la phrase dit qui elle est : « Tiggy, la minette du village ».
 - **Elle n'excuse pas une erreur.** Quand Bati s'est trompé, la phrase le dit aussi (« de l'XP oublié », la carte du rattrapage, `xp_repair`).
 
-Dans l'app : la carte du rattrapage d'XP et une ligne de semaine tenue (`tonight_week_kept_4`). Sur la carte, c'est elle qui marche sur le rempart et qu'on voit près de la Salle des héros (`cat_bande.webp`).
+Dans l'app : la carte du rattrapage d'XP et une ligne de semaine tenue (`tonight_week_kept_4`). Sur la carte, c'est elle qui marche sur le rempart et qu'on voit près de la Salle des héros (`cat_bande.webp`). Environ un jour sur cinq, elle tire aussi sur les saucisses du cuisinier, chaque fois à un autre endroit : une surprise que rien n'annonce (`sausage_thief`).
 
 ### Le visage de Bati
 

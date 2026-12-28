@@ -137,12 +137,12 @@ describe("props", () => {
     const id = "decor:ratelier_2@14,14";
     const drawn = { ...maxed.drawn };
     delete (drawn as Record<string, number>).archery_range;
-    expect(presentAt(id, 12, { drawn })).toBe(false);
-    expect(presentAt(id, 12, { drawn: { ...drawn, archery_range: 1 } })).toBe(true);
+    expect(presentAt(id, 10, { drawn })).toBe(false);
+    expect(presentAt(id, 10, { drawn: { ...drawn, archery_range: 1 } })).toBe(true);
   });
 
   test("a prop is 21.6 wide with its foot on the art's foot line", () => {
-    const got = find(objects(inputAt(12)), "decor:ratelier_2@14,14");
+    const got = find(objects(inputAt(10)), "decor:ratelier_2@14,14");
     assert(got);
     const w = CELL_DP * PROP_CELL_SHARE;
     expect(got.pose.w).toBeCloseTo(21.6, 3);

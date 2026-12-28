@@ -183,15 +183,18 @@ describe("drawnBoxes: the entities png draws, at their pose", () => {
       // 6f2e26f2c and 454f19515, the guardians 1838d19c2 to 96850887b, the coin rule a82cca3da and a4a397c6b: the
       // day's figures and props move these counts at every lot
       // 2026-12-04: 46, 67, 101, 123, 145 before the figures the one-per-building rule dropped moved instead (relocate)
-      47, 69, 105, 126, 149,
+      // 2026-12-27: 149 -> 148, the weapon rack at [14, 14] goes from 11 (V16: it stood black behind the keep's brazier)
+      // 2026-12-28: 105 -> 106 at 6, the two talkers of a pair dropped by that rule move too (relocate)
+      47, 69, 106, 126, 148,
     ]);
   });
 
   // G8L-18b, with G8L-11b's stands: 65 forest before; G8L-21: 40 decor before (two stalls, four lanterns, the monument)
   // 2026-12-01: 15 walls since df510d78d (e66cd2852 opened the south wall, the high road's corner closed); 28 decor with
   // the market lanterns (c6a45cd34) and the plaza banners (21ff31561)
-  test("level 12 is no forest, 28 decor, 23 buildings (the keep and the monument), 1 bridge, 15 walls and the veil", () => {
-    expect(countsOf(Object.keys(boxesOf(12)))).toEqual([0, 28, 23, 1, 15, 1]); // wave 6: + 4 smoking district houses (47 before)
+  // 2026-12-27: 27, the weapon rack leaves at 11 (V16)
+  test("level 12 is no forest, 27 decor, 23 buildings (the keep and the monument), 1 bridge, 15 walls and the veil", () => {
+    expect(countsOf(Object.keys(boxesOf(12)))).toEqual([0, 27, 23, 1, 15, 1]); // wave 6: + 4 smoking district houses (47 before)
   });
 
   test("with the decor, camp and forest art out of production, level 12 is 23 buildings, 1 bridge, 15 walls and the veil, no forest and no decor (the smoking district houses are parked)", () => {
@@ -211,16 +214,16 @@ describe("drawnBoxes: the entities png draws, at their pose", () => {
       118, // 2026-12-01: option A closes the corner again, + 1 wall (120 before); 9 and 12 trade the bridge piece for it;
       // 2026-12-03: 121 -> 118 and 165 -> 170 with the same lots as the unflagged count above
       142,
-      170, // 2026-11-29: the same causes as the unflagged count
+      169, // 2026-11-29 and 2026-12-27: the same causes as the unflagged count
     ]);
   });
 
   // G8L-10c: 67 decor before; the moved hall, range, windmill and high road reseed their skirt pieces, 3 more
   // G8L-18b, with G8L-11b's stands: 65 forest and 70 decor before (the edge redrawn by the lisiere rules round the moved plots)
   // G8L-21: 70 decor before, + its two stalls, four lanterns and the monument
-  test("with every decor, camp and forest art in production, level 12 is no forest, 60 decor, 23 buildings, 1 bridge, 15 walls and the veil", () => {
-    // 2026-12-03: 52 -> 60 decor and 18 -> 15 walls, the lots named above
-    expect(countsOf(Object.keys(flaggedBoxesOf(12)))).toEqual([0, 60, 23, 1, 15, 1]); // wave 6: + 4 smoking district houses (77 before); G8L-26: 81 -> 83
+  test("with every decor, camp and forest art in production, level 12 is no forest, 59 decor, 23 buildings, 1 bridge, 15 walls and the veil", () => {
+    // 2026-12-03: 52 -> 60 decor and 18 -> 15 walls, the lots named above; 2026-12-27: 59, the rack
+    expect(countsOf(Object.keys(flaggedBoxesOf(12)))).toEqual([0, 59, 23, 1, 15, 1]); // wave 6: + 4 smoking district houses (77 before); G8L-26: 81 -> 83
   });
 });
 

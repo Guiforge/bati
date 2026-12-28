@@ -594,7 +594,7 @@ describe("actor-side config kinds leave the eager config", () => {
       "quick",
       "stroller",
     ]);
-    expect(kindOf("styles").styles.brisk).toEqual({ pause: [600, 1400], speed: 1.7, stop: 0 });
+    expect(kindOf("styles").styles.brisk).toEqual({ pause: [600, 1400], speed: 0.92, stop: 0 });
     expect(kindOf("trade").costs).toEqual({ bridge: 1, grass: 3, road: 1 });
     expect(Object.keys(kindOf("trade")).slice(0, 4)).toEqual([
       "costs",
@@ -681,6 +681,9 @@ describe("actor-side config kinds leave the eager config", () => {
       "fx.rig.wrestlers.legs",
       "fx.smoke.forge",
       "fx.smoke.wood",
+      "fx.torch.basket",
+      "fx.torch.rag",
+      "fx.torch.tripod",
     ]);
   });
 

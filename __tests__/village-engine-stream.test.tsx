@@ -97,12 +97,7 @@ describe("Ground draws the stream band", () => {
     const { stream } = content.groundAt(1);
     for (const d of [...stream.banks, stream.band, stream.core]) expect(ds).not.toContain(d);
     const diamond = /^M[\d.-]+,[\d.-]+L[\d.-]+,[\d.-]+L[\d.-]+,[\d.-]+L[\d.-]+,[\d.-]+Z$/;
-    const shadows = new Set(
-      scene.layers.objects.flatMap((e) =>
-        Object.values(content.shadowsOf(e.configId)).map((s) => s.path),
-      ),
-    );
-    expect(ds.filter((d) => diamond.test(d) && !shadows.has(d))).toEqual([]);
+    expect(ds.filter((d) => diamond.test(d))).toEqual([]);
   });
 
   describe.each(["day", "night"] as const)("png of level 1 %s", (light: Light) => {

@@ -93,13 +93,15 @@ describe("the map's hidden root reaches Android", () => {
     // 2026-12-04: 179 -> 181, measured after the Dec 1 to 3 lots (not bisected); every host still under the root
     // 2026-12-04: 181 -> 185, the four villagers placements now relocates instead of dropping (twelve at level 12)
     // 2026-12-21: 185 -> 186, the golden mill's turning sails image, PR #346
-    expect(rest.filter(isImage).length).toBe(186); // G8L-14: + 3 skirt pieces of the moved buildings (the static order went 173 to 176 for the same reason); G8-04: the painted ground, forest and decor are on (was 109, G7-15: + 21 skirt patch images); + 10 growth pieces
+    // 2026-12-27: 186 -> 185, the campfire's stoker rig left (one image)
+    expect(rest.filter(isImage).length).toBe(185); // G8L-14: + 3 skirt pieces of the moved buildings (the static order went 173 to 176 for the same reason); G8-04: the painted ground, forest and decor are on (was 109, G7-15: + 21 skirt patch images); + 10 growth pieces
     // G8L-06: 7 night pools of 5 svg hosts each (Svg, Defs, RadialGradient, 2 Stops) went into the skirts: 118 -> 83
     // wave 5: 83 to 77, G8L-18b's portrait layout (pathViews 56 to 53 at level 12 night, one shaded tile fewer)
     // G8L-26: 77 -> 81 on the final layout (more shaded ground tiles)
     // G8L-93: the rank coins' tick arcs and night rims are Svgs, one set per ranked building: 81 -> 286
     // 2026-12-04: 286 -> 281, the 5 path views the level 12 night lost with the art lots (pathViews 150 -> 145)
-    expect(rest.filter(isSvg).length).toBe(281);
+    // V01 (2026-12-27): 281 -> 205, the 8 flat shadow tiles: an Svg, a Defs and a ClipPath each, 52 paths and groups
+    expect(rest.filter(isSvg).length).toBe(205);
     expect(rest.filter(isLayer).length).toBe(8);
   });
 });
@@ -164,9 +166,10 @@ const HOST_COUNTS = {
   // G8L-26: 153 -> 157 on the final layout
   // 2026-12-04: 61 -> 62 at noon and 23:30, measured after the Dec 1 to 3 lots (not bisected); the walk rule held.
   // svg 39 -> 57 at noon: the tab's day is a misty one since 0726a34d1, three mist patches of 6 svg hosts each
-  noon: { images: 62, svg: 57, layers: 8, stops: 6, openStops: 24 },
+  // V01 (2026-12-27): 57 -> 35 and 30 -> 8, the flat shadow tiles' svg hosts, baked in the skirts
+  noon: { images: 62, svg: 35, layers: 8, stops: 6, openStops: 24 },
   // G8L-06: the level 8 night's one code pool (5 svg hosts) is baked into its skirt: 27 -> 22
-  "23:30": { images: 62, svg: 30, layers: 8, stops: 6, openStops: 24 },
+  "23:30": { images: 62, svg: 8, layers: 8, stops: 6, openStops: 24 },
 };
 describe.each([
   ["noon", 12, 0],

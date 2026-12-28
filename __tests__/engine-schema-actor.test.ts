@@ -40,6 +40,22 @@ const face = (id: string) => ({
   ...sheet(`${I}/pieces/villageois_${id}_face.webp`),
   anchor: ANCHORS[id] ?? [384, 704],
 });
+// the strip's cell is trimmed to its figure, so each has its own ground point
+const STRIP_ANCHORS: Record<string, [number, number]> = {
+  champion: [64, 159],
+  farmer: [64, 177],
+  herbalist: [64, 179],
+  minstrel: [64, 165],
+  sage: [69, 177],
+  smith: [64, 165],
+  watcher: [64, 165],
+};
+const strip = (id: string) => ({
+  ...sheet(`${I}/marche/${id}.webp`),
+  frames: 17,
+  anchor: STRIP_ANCHORS[id],
+  scale: 1.5,
+});
 const IDS = ["champion", "farmer", "herbalist", "minstrel", "sage", "smith", "watcher"];
 // G8L-19b, G8L-27: nine painted figures stand as silent extras (`lines: null`), actor files of their own
 const EXTRAS = [
@@ -126,9 +142,9 @@ describe("actor schema", () => {
         places,
         styles,
         sheets: {
-          walk: face(id),
-          // G8L-19b: nobody walks away yet; the back view is the painted face until a back is painted
-          walkBack: face(id),
+          // GAIT: one strip holds the drawn walk, front and back (the painted face stood in for both before)
+          walk: strip(id),
+          walkBack: strip(id),
           idle: face(id),
         },
         gesture,
@@ -137,6 +153,13 @@ describe("actor schema", () => {
         looks: [],
       });
     }
+  });
+
+  test("a walk is one still painting or the 17 cells of a drawn walk", () => {
+    const smith = read("smith");
+    const walk = { ...smith.sheets.walk, frames: 8 };
+    expect(errorsOf(smith)).toEqual([]);
+    expect(errorsOf({ ...smith, sheets: { ...smith.sheets, walk } })).toHaveLength(1);
   });
 
   test("the smith lives at the forge and the farmer at the farm", () => {

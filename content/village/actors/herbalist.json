@@ -6,19 +6,21 @@
   "styles": ["stroller", "chatty"],
   "sheets": {
     "walk": {
-      "day": "assets/images/village/iso/pieces/villageois_herbalist_face.webp",
-      "night": "assets/images/village/iso/pieces/villageois_herbalist_face.webp",
-      "frames": 1,
+      "day": "assets/images/village/iso/marche/herbalist.webp",
+      "night": "assets/images/village/iso/marche/herbalist.webp",
+      "frames": 17,
       "fps": 8,
-      "anchor": [384, 729],
+      "anchor": [64, 179],
+      "scale": 1.5,
       "production": true
     },
     "walkBack": {
-      "day": "assets/images/village/iso/pieces/villageois_herbalist_face.webp",
-      "night": "assets/images/village/iso/pieces/villageois_herbalist_face.webp",
-      "frames": 1,
+      "day": "assets/images/village/iso/marche/herbalist.webp",
+      "night": "assets/images/village/iso/marche/herbalist.webp",
+      "frames": 17,
       "fps": 8,
-      "anchor": [384, 729],
+      "anchor": [64, 179],
+      "scale": 1.5,
       "production": true
     },
     "idle": {

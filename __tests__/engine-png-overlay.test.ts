@@ -583,8 +583,8 @@ describe("overlay labels, value by value", () => {
   });
 });
 
-describe("drawScene scale 2 on ground and shadows", () => {
-  test("tile fill, stroke and entity shadow land at the scaled positions, clear just outside", () => {
+describe("drawScene scale 2 on ground", () => {
+  test("tile fill and stroke land at the scaled positions, clear just outside", () => {
     const paint = {
       d: "M10,10L20,10L20,20L10,20Z",
       fill: "isoPre",
@@ -599,46 +599,28 @@ describe("drawScene scale 2 on ground and shadows", () => {
       world: [],
       paints: [paint],
     };
-    const e = synth("building:s", "building", "objects", 0, 0, 1, 1);
-    e.traits = {
-      shadow: [
-        [
-          [2, 24],
-          [12, 24],
-          [12, 28],
-          [2, 28],
-        ],
-      ],
-    } as unknown as Entity["traits"];
     const r = drawScene(
       {
         light: "day",
         ground: [tile] as never,
-        scene: sceneOf({ objects: [e] }, { x: 0, y: 0, w: 30, h: 30 }),
+        scene: sceneOf({}, { x: 0, y: 0, w: 30, h: 30 }),
         scale: 2,
       },
       () => null,
     );
-    const SHADOW: Rgba = [46, 53, 82, 102];
-    const near = (got: Rgba, want: Rgba) => got.every((v, i) => Math.abs(v - (want[i] ?? 0)) <= 1);
     expect([
       px(r, 30, 30), // tile interior (map 15,15)
       px(r, 20, 30), // on the stroke at map x=10
       px(r, 21, 30), // 4 px stroke: still stroke half a map dp inside
       px(r, 16, 30), // outside the stroke
-      px(r, 14, 50), // shadow interior (map 7,25)
-      px(r, 14, 44), // just above the shadow
-      px(r, 30, 50), // right of the shadow, below the tile
+      px(r, 30, 50), // below the drawn square
     ]).toEqual([
       hex(rawColors.isoPre),
       hex(rawColors.primary),
       hex(rawColors.primary),
       [0, 0, 0, 0],
-      expect.anything(),
-      [0, 0, 0, 0],
       [0, 0, 0, 0],
     ]);
-    expect(near(px(r, 14, 50), SHADOW)).toBe(true);
   });
 });
 

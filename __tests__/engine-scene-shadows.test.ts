@@ -6,6 +6,7 @@ import { join } from "node:path";
 import * as content from "@/content/village/generated/index.node";
 import { shadowsOf } from "@/content/village/generated/shadows";
 import { type Point, project, unproject } from "@/src/engine/core/projection";
+import { artOf, bodyVisualOf } from "@/src/engine/scene/art";
 import { drawnStage } from "@/src/engine/scene/buildings";
 import { composeScene } from "@/src/engine/scene/compose";
 import { groundArea, standingAt } from "@/src/engine/scene/ground";
@@ -341,7 +342,7 @@ describe("landRect: a contact shadow stops at the land's edge", () => {
 });
 
 describe("a shadow stays on the island", () => {
-  // The shadow Svg fills its tile's rect under the shadow clip, not the island, as png's shadow layer always did.
+  // The polygons are what the skirt bake draws (V01: nothing draws them flat any more).
   // Measured 2026-11-16: levels 1 to 7 are clean; at levels 8 to 12 building:high_road (the bridge) has 2 of its
   // 4 shadow vertices 1.72 dp off the island, over its own river art, where a bridge's shadow belongs. Pinned
   // exactly, so any other shadow leaving the island fails here.
@@ -478,4 +479,29 @@ describe("composeScene names the stage of each shadow", () => {
     }
     expect(checked).toBeGreaterThan(0);
   });
+});
+
+// V01 (2026-12-27): nothing draws `traits.shadow` flat any more, so a caster without a baked skirt would lose its shadow
+describe("every cast shadow is baked in a skirt", () => {
+  const cases = [
+    ...Array.from({ length: 12 }, (_, k) => [k + 1, 10] as const),
+    ...Array.from({ length: 9 }, (_, k) => [12, k + 1] as const),
+  ];
+  test.each(cases)(
+    "level %i, rank %i: each caster owns a skirt with an image, day and night",
+    (n, rank) => {
+      const ranks = Object.fromEntries(standingAt(content, n).map((id) => [id, rank]));
+      for (const light of ["day", "night"] as const) {
+        const { ground, objects } = sceneOf({ n, light, quality: "rich", day: 1, ranks }).layers;
+        const casters = objects.filter((e) => e.traits.shadow);
+        expect(casters.length).toBeGreaterThan(0);
+        const baked = ground.filter(
+          (e) => e.kind === "skirt" && artOf(e, bodyVisualOf(e) ?? "", content, light),
+        );
+        expect(
+          casters.filter((c) => !baked.some((s) => s.owner === c.id)).map((c) => c.id),
+        ).toEqual([]);
+      }
+    },
+  );
 });

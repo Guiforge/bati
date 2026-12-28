@@ -93,7 +93,7 @@ export const building: BuildingContent = {
       pane_legendary_0: [316, 806],
       pane_solid_0: [576, 846],
       sign_smoke_chimney_grand: [435, 540],
-      sign_smoke_chimney_left_mythic: [243, 594],
+      sign_smoke_chimney_left_mythic: [244, 594],
       sign_smoke_chimney_legendary: [432, 632],
       sign_smoke_chimney_mythic: [481, 576],
       sign_smoke_chimney_rough: [462, 738],

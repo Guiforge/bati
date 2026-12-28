@@ -137,7 +137,7 @@
     "model": "flux-3-image-klein",
     "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
     "derived_from": "the level 12 day ground raster of the building's skirt box (tools/engine/generate-ground-raster.ts)",
-    "how": "G8L-16: a Klein paint-over of the yard in context (docs/architecture/engine/g8-look/tracks/g8l-16/paint.py, attempt 1, candidate 0, seed 3760138293), cut by cut.py under the feathered yard mask of inputs.ts; the ground around is not kept"
+    "how": "G8L-16: a Klein paint-over of the yard in context (docs/architecture/engine/g8-look/tracks/g8l-16/paint.py, attempt 1, candidate 0, seed 3760138293), cut by cut.py under the feathered yard mask of inputs.ts; the ground around is not kept 2026-12-27 local retouch (pixel edit, no repaint): the loose earth tongue below the barrel and the ladder cut in alpha. 2026-12-27 local retouch, round 2 (pixel edit, no repaint): the barrel, the ladder and the last of their earth cut too. Round 3 (pixel edit, no repaint): the yard's own soft smear, copied mirrored and faded, laid where they stood."
   },
   "content/village/paint/yards/well.webp": {
     "provider": "Black Forest Labs (direct API)",

@@ -54,14 +54,27 @@ describe("the village clock", () => {
     expect(result.current.t.get()).toBe(LIFE);
   });
 
-  test("a touch mid-life pushes the end to lifeTarget of the time of the touch", async () => {
+  test("a touch mid-life pushes the end to the wave border after lifeTarget of the touch", async () => {
     const { result } = await renderHook(() => useClock("rich", on));
     await flush();
     await advance(20000);
     const at = result.current.t.get();
     await act(() => result.current.touch());
-    await advance(lifeTarget(at, LIFE) - at + 30000);
-    expect(result.current.t.get()).toBe(lifeTarget(at, LIFE));
+    // touched at 20000: the wave border after lifeTarget (80000), never a cut wave
+    await advance(90000 - at + 30000);
+    expect(result.current.t.get()).toBe(90000);
+  });
+
+  test("on a chain that did not start at 0 a touch ends the life on that chain's wave border", async () => {
+    // a chain starts on a rest pose: this one at 10000, its borders at 25000 + 15000k (from 0 they would be 15000 + 15000k)
+    villageRuntime.t = 10000;
+    const { result } = await renderHook(() => useClock("rich", on));
+    await flush();
+    await advance(20000);
+    expect(result.current.t.get()).toBe(30000);
+    await act(() => result.current.touch());
+    // lifeTarget(30000) is 90000
+    expect(result.current.waves.end.get()).toBe(100000);
   });
 
   test.each([
@@ -375,8 +388,9 @@ describe("the clouds follow the clock", () => {
     await flush();
     await advance(20000);
     await fireEvent(screen.getByTestId("village-map", { hidden: true }), "touchStart");
-    await advance(lifeTarget(20000, LIFE) - 20000 + 10000);
-    expect(villageRuntime.t).toBe(lifeTarget(20000, LIFE));
+    // the wave border after lifeTarget(20000, LIFE)
+    await advance(90000 - 20000 + 10000);
+    expect(villageRuntime.t).toBe(90000);
   });
 });
 

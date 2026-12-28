@@ -1,8 +1,7 @@
 // `check building <id>` / `check actor <id>`: the validate, budget delta and look rows of one content id.
 import fs from "node:fs";
 import path from "node:path";
-import * as nodeContent from "@/content/village/generated/index.node";
-import { shadowsOf } from "@/content/village/generated/shadows";
+import * as content from "@/content/village/generated/index.node";
 import { tileAt } from "@/src/engine/core/projection";
 import { budget, type CostSum, type RenderEnv } from "@/src/engine/scene/budget";
 import { maxLevel } from "@/src/engine/scene/square";
@@ -26,7 +25,6 @@ import { appWave } from "./png/lights";
 import { bad, flagError, flagsOf, line, type Result, STATES, sceneOf, stateOf } from "./scene-cmd";
 import type { ContentError } from "./validate";
 
-const content = { ...nodeContent, shadowsOf };
 const LIGHTS = ["day", "night"] as const;
 type Light = (typeof LIGHTS)[number];
 type Rows = Record<Exclude<Row, "villageWidth" | "cornersClosed">, number | boolean>;
@@ -131,7 +129,6 @@ const total = (scene: Scene, plan: Parameters<typeof budget>[1]) => {
     ...ENV,
     zoomLevel: steps.length - 1,
     zone: scene.bounds,
-    villageLevel: maxLevel(content),
   };
   return budget(scene, plan, "standard", env, content);
 };

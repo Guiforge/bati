@@ -16,6 +16,8 @@ const effect = z.strictObject({
   from: gate.optional(),
   // the flame tier (0 to 5) the effect shows from: the hearth's wide light stays out of a tier-0 fire (LM)
   fromFlame: int.min(0).max(5).optional(),
+  // the painting of a standing torch's post (an effect sheet), in place of its preset's own
+  post: text.optional(),
   until: gate.optional(),
   use: text,
 });

@@ -379,6 +379,48 @@
     "light": "blaze",
     "family": "fire"
   },
+  "fx.torch.rag": {
+    "kind": "sheet",
+    "sheet": "torch_rag",
+    "columns": 1,
+    "rows": 1,
+    "fps": 1,
+    "holds": [0],
+    "rest": 0,
+    "family": "fire",
+    "day": "assets/images/village/iso/effects/torch_rag.webp",
+    "night": "assets/images/village/iso/effects/torch_rag_night.webp",
+    "anchor": [50, 48],
+    "production": true
+  },
+  "fx.torch.basket": {
+    "kind": "sheet",
+    "sheet": "torch_basket",
+    "columns": 1,
+    "rows": 1,
+    "fps": 1,
+    "holds": [0],
+    "rest": 0,
+    "family": "fire",
+    "day": "assets/images/village/iso/effects/torch_basket.webp",
+    "night": "assets/images/village/iso/effects/torch_basket_night.webp",
+    "anchor": [50, 48],
+    "production": true
+  },
+  "fx.torch.tripod": {
+    "kind": "sheet",
+    "sheet": "torch_tripod",
+    "columns": 1,
+    "rows": 1,
+    "fps": 1,
+    "holds": [0],
+    "rest": 0,
+    "family": "fire",
+    "day": "assets/images/village/iso/effects/torch_tripod.webp",
+    "night": "assets/images/village/iso/effects/torch_tripod_night.webp",
+    "anchor": [50, 48],
+    "production": true
+  },
   "torch.post": {
     "kind": "particles",
     "particle": "flame",
@@ -386,7 +428,8 @@
     "size": 8,
     "family": "fire",
     "art": "fx.flame",
-    "pole": 9
+    "pole": 9,
+    "post": "fx.torch.rag"
   },
   "brazier.small": {
     "kind": "particles",
@@ -1093,7 +1136,7 @@
         "motion": "poke.body"
       }
     ],
-    "burst": [205, -517],
+    "burst": [92, -4],
     "scale": 0.58
   },
   "rig.stoker.left": {

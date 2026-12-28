@@ -45,6 +45,7 @@ import {
 } from "@/components/icons";
 import { BackupSecretSheet } from "@/components/settings/BackupSecretSheet";
 import { BackupSecurityRows } from "@/components/settings/BackupSecurityRows";
+import { BatiLinkRows } from "@/components/settings/BatiLinkRows";
 import { CrestAnimalRow } from "@/components/settings/CrestAnimalRow";
 import { HealthDataRow } from "@/components/settings/HealthDataRow";
 import { HeroSizeLine } from "@/components/settings/HeroSizeLine";
@@ -797,6 +798,8 @@ export default function SettingsScreen() {
             }
             onPress={openBugReport}
           />
+
+          <BatiLinkRows />
 
           <SettingRow
             testID="settings-xp"

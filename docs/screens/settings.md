@@ -22,6 +22,7 @@ Settings is where you personalize the experience.
 ## Visual rules
 
 - Settings rows should feel like a tidy preference panel.
+- Discord, the website and the source code sit under the feedback row. The Play build leaves the source code out: its page leads to the APKs.
 - The avatar picker should stay readable and predictable.
 - Secondary values should support, not compete with, the labels.
 - Section headers (Avatar, Preferences, Backup, Reminder) are the shared `SectionLabel`: 12/700,

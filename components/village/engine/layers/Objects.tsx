@@ -131,6 +131,7 @@ export function Objects({
           seg={seg}
           startMs={plan?.startMs ?? 0}
           t={t}
+          end={running ? end : undefined}
           light={light}
         />,
       );

@@ -46,6 +46,7 @@ import type { Entity } from "@/src/engine/scene/types";
 import { reportError } from "@/src/reportError";
 import * as content from "../content";
 import { useLoadReport } from "../dev/loads";
+import { atClock } from "../runtime/useClock";
 import {
   type Facing,
   probeOn,
@@ -219,12 +220,23 @@ function turnHeld(
   return true;
 }
 
-/** Releases the actor's facing when its hold is over, and when it unmounts. */
-// shortcut: checked only when PlanActor renders (each sheet or rank change, a new plan); a replan that drops the walk `until` named keeps the idle Mirror until the next wave's commit (about 15 s); arm one timeout at `until` if a profile shows it.
-function useReleaseWhen(id: string, over: boolean) {
+/** Releases the actor's facing when its hold is over, and when it unmounts: at `until` on the clock, since the walk that
+ * ends the hold draws the same sheet as the rest before it and so renders nothing by itself. */
+// shortcut: without `end` (the clock stands still), or past the clock's life, it is checked only when PlanActor renders; arm again on a touch if a profile shows an idle Mirror.
+function useReleaseWhen(
+  id: string,
+  over: boolean,
+  until: number | undefined,
+  t: SharedValue<number>,
+  end: SharedValue<number> | undefined,
+) {
   useEffect(() => {
     if (over) releaseActor(id);
   }, [over, id]);
+  useEffect(() => {
+    if (!end || until === undefined || t.get() >= end.get() || until > end.get()) return;
+    return atClock(t, end, until, () => releaseActor(id));
+  }, [id, until, t, end]);
   useEffect(() => () => releaseActor(id), [id]);
 }
 
@@ -451,12 +463,15 @@ export function PlanActor({
   seg,
   startMs,
   t,
+  end,
   light,
 }: {
   actor: WaveActor;
   seg: number;
   startMs: number;
   t: SharedValue<number>;
+  /** The clock's life end while it runs. */
+  end?: SharedValue<number> | undefined;
   light: "day" | "night";
 }) {
   const level = useContext(RestLevelContext);
@@ -464,7 +479,7 @@ export function PlanActor({
   const facing = useFacing(actor.id);
   // The drawn segment's start, not t.get(), which can be a frame short at a boundary.
   const over = holdOver(actor.segments, seg, startMs, facing);
-  useReleaseWhen(actor.id, over);
+  useReleaseWhen(actor.id, over, facing?.until, t, end);
   useEffect(() => {
     villageRuntime.clock = t;
     return () => {

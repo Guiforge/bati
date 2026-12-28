@@ -26,6 +26,7 @@ import {
   USER_QUEST_AUTHOR,
 } from "./quests";
 import {
+  bandFor,
   clampToRange,
   DISTANCE_GOAL_RANGE,
   Difficulty,
@@ -481,7 +482,7 @@ function swappedProgress(input: {
     return;
   }
   return progressiveSlot({
-    base: qex.band,
+    base: bandFor(qex.band, substitute),
     fallback: retargeted,
     exercise: substitute,
     level: config.level,

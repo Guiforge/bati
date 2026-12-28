@@ -11,7 +11,7 @@ import {
 } from "./exercises";
 import { getExerciseHistory, ghostKey } from "./personalRecords";
 import { preferences } from "./preferences";
-import { CAP_SESSIONS, type SessionMark, TARGET_CAP } from "./progress";
+import { CAP_SESSIONS, type SessionMark, targetCap } from "./progress";
 import { getQuestConfig, saveQuestConfig, withoutSlotSwap } from "./questConfig";
 import { movementRef, type QuestExercise, USER_QUEST_AUTHOR } from "./quests";
 import type { QuestTargetType } from "./schema";
@@ -81,7 +81,7 @@ async function offersOff(questId: number): Promise<boolean> {
 
 /**
  * The slots of the quest just played whose movement completed a series of three sessions at the cap
- * (20 reps, 60 s), with the rung above it. Read after the save, from the journal, like every
+ * (20 reps, 60 s, `targetCap`), with the rung above it. Read after the save, from the journal, like every
  * other "what did this session change".
  *
  * No offer when: the quest is the hero's own (it runs exactly as written); the slot stands on an
@@ -123,7 +123,7 @@ export async function checkCapOffers(
   for (const slot of candidates) {
     const { type } = slot.target;
     const recent = history.get(ghostKey(slot.exercise.id, type))?.recent ?? [];
-    const cap = TARGET_CAP[type === "time" ? "time" : "reps"];
+    const cap = targetCap(type, slot.exercise);
     const held = completesSeries(capRun(recent, cap));
     const fork = held ? successorsOf(rows, slot.exercise.id) : null;
     if (!fork) continue;

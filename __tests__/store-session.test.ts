@@ -2418,6 +2418,23 @@ describe("useSessionStore", () => {
       expect(store.getState().results[0]?.prescribed).toBe(10);
     });
 
+    test("leaving a hard movement asked once gives the easier one a set worth doing", () => {
+      const quest = store.getState().quest;
+      assert(quest);
+      const [first, ...rest] = quest.exercises;
+      assert(first);
+      const slot = {
+        ...first,
+        exercise: { ...first.exercise, difficulty: "hard" as const },
+        target: { type: "reps" as const, value: 1 },
+        band: { type: "reps" as const, min: 1, max: 1, easier: { min: 6, max: 10 } },
+      };
+      store.setState({ quest: { ...quest, exercises: [slot, ...rest] } });
+
+      store.getState().swapCurrentExercise({ ...easier, difficulty: "medium", measure: "reps" });
+      expect(store.getState().quest?.exercises[0]?.target).toEqual({ type: "reps", value: 8 });
+    });
+
     // And through any number of swaps: the slot stops saying what the quest wrote at the first
     // one, so it is remembered there. Two swaps to reach the written movement gave the default.
     test("the written movement keeps its own target through another swap first", () => {

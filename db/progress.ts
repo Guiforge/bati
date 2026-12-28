@@ -188,6 +188,16 @@ export function behindOnAnyBranch(
 export const TARGET_STEP = { reps: 1, time: 5 } as const;
 /** "Plafond": the progression stops here, and the victory offers the rung above. */
 export const TARGET_CAP = { reps: 20, time: 60 } as const;
+/**
+ * Straight-arm holds stop climbing far sooner: tendons adapt slower than muscle, and the move up is
+ * the next shape, not a longer hold ("~5×20 s", bodyweight-app-research.md §8.3).
+ */
+const STRAIGHT_ARM_CAP: Readonly<Record<string, number>> = { "L-Sit": 20, "Tuck Planche": 20 };
+
+export function targetCap(type: QuestTargetType, movement: { enName: string }): number {
+  if (type !== "time") return TARGET_CAP.reps;
+  return STRAIGHT_ARM_CAP[movement.enName] ?? TARGET_CAP.time;
+}
 /** More than this many days without the movement is a comeback. */
 export const COMEBACK_GAP_DAYS = 14;
 /** Sessions at the cap before the victory offers the rung above. */
@@ -223,10 +233,7 @@ function anchoredValue(
     USER_LEVEL_MULTIPLIER[level] / USER_LEVEL_MULTIPLIER[from];
   const gap = (later: number, earlier: number) => later - earlier > COMEBACK_GAP_DAYS * DAY_MS;
 
-  const next =
-    s0.met === true && p0 < TARGET_CAP[unit]
-      ? Math.min(p0 + TARGET_STEP[unit], TARGET_CAP[unit])
-      : p0;
+  const next = s0.met === true && p0 < input.cap ? Math.min(p0 + TARGET_STEP[unit], input.cap) : p0;
   const why: TargetWhy = s0.met === true ? "progress" : "same";
   // A session whose prescription is unknown is absent: it opens no comeback and is never read
   // (a pre-0070 row with no target would otherwise be NaN, and clampToRange turns that into 1).
@@ -285,6 +292,8 @@ export function progressiveTarget(input: {
   floor: number;
   /** The top of the band at tonight's level. */
   top: number;
+  /** Where the step up stops (`targetCap`). A hero already past it is never lowered. */
+  cap: number;
   /** ms of the movement's newest session in this unit, in any quest. Null: none. */
   lastAt: number | null;
   /** "floor" for a swapped movement with no history: the new rung starts at the bottom. */

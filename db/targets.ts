@@ -170,6 +170,38 @@ export function retargetForMovement(
   return generateTarget({ type: movement.measure, min: value, max: value }, userLevel);
 }
 
+export type Band = { type: QuestTargetType; min: number; max: number };
+
+/** A quest slot's band, with the one its easier rungs run in when the written one is too short. */
+export type SlotBand = Band & { easier?: Pick<Band, "min" | "max"> };
+
+/**
+ * A hard movement is asked for a handful of seconds or reps, and the rung under it inherited that
+ * number: five seconds against the wall for a free handstand, one pike push-up for a handstand
+ * push-up. Keyed by the written movement, every one of them `hard` (`content-invariants`).
+ * Pull-ups are left out on purpose: chin-ups and negatives are as heavy as the pull-up itself.
+ */
+export const EASIER_RUNG_BAND: Readonly<Record<string, Band>> = {
+  "Handstand Push-Up": { type: "reps", min: 6, max: 10 },
+  "Pistol Squat": { type: "reps", min: 8, max: 12 },
+};
+
+export function slotBand(
+  base: Band,
+  written: { enName: string; difficulty: DifficultyCode | null },
+): SlotBand {
+  const easier = EASIER_RUNG_BAND[written.enName];
+  return easier?.type === base.type && written.difficulty === "hard"
+    ? { ...base, easier: { min: easier.min, max: easier.max } }
+    : { ...base };
+}
+
+/** The band `movement` runs in. A hard one, the written movement included, keeps the slot's own. */
+export function bandFor(band: SlotBand, movement: { difficulty: DifficultyCode | null }): Band {
+  const { easier, ...own } = band;
+  return easier && movement.difficulty !== "hard" ? { ...own, ...easier } : own;
+}
+
 /**
  * A target as the hero reads it, and the one rule for a hold or a count anywhere in the app. It
  * lives here rather than on a screen because the session, the quest screen, the exercise sheet

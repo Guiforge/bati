@@ -237,6 +237,15 @@ export const preferences = {
     await setPreference("villageTour", String(on));
   },
 
+  /** The one-time word before the first upside-down movement (`UpsideDownNotice`). */
+  async getUpsideDownNoticeSeen(): Promise<boolean> {
+    return (await getPreference("upsideDownNoticeSeen")) === "true";
+  },
+
+  async setUpsideDownNoticeSeen(): Promise<void> {
+    await setPreference("upsideDownNoticeSeen", "true");
+  },
+
   async getLanguage(): Promise<string | null> {
     return await getPreference("language");
   },

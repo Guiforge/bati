@@ -1,7 +1,7 @@
 import { type SQL, sql } from "drizzle-orm";
 import type { ExerciseGhost } from "./personalRecords";
 import type { DifficultyCode, QuestTargetType } from "./schema";
-import { clampToRange, USER_LEVEL_MULTIPLIER } from "./targets";
+import { clampToRange, HOLD_FRACTION_OF_MAX, USER_LEVEL_MULTIPLIER } from "./targets";
 
 /**
  * The one place a movement's progress is defined (roadmap M-01, "Brique A"). Nothing here is
@@ -203,6 +203,31 @@ export function targetCap(type: QuestTargetType, movement: { enName: string }): 
   if (type !== "time") return TARGET_CAP.reps;
   return STRAIGHT_ARM_CAP[movement.enName] ?? TARGET_CAP.time;
 }
+/**
+ * Tonight's target on a hold that is a goal in itself (`GOAL_HOLDS`), from the longest one known:
+ * 67 % of it, under the cap. The quest's band says 5 s to everyone, and five more a session: a hero
+ * who holds 34 s was asked for 5, then 10. After a miss it only ever lowers, so a hero who
+ * overstated what they can do lands on what they really held.
+ *
+ * Null: nothing known, or a comeback, which lowers on purpose.
+ */
+export function liftedHold(input: {
+  /** What `progressiveTarget` answered. */
+  value: number;
+  why: TargetWhy;
+  cap: number;
+  /** The best of the season. */
+  record: number | null;
+  /** What the hero said they can hold; read only while the journal says nothing. */
+  declared: number | null;
+  last: SessionMark | undefined;
+}): number | null {
+  const known = input.last ? input.record : Math.max(input.record ?? 0, input.declared ?? 0);
+  if (!known || input.why === "comeback") return null;
+  const lift = Math.max(5, Math.min(input.cap, Math.round((known * HOLD_FRACTION_OF_MAX) / 5) * 5));
+  return input.last?.met === false ? Math.min(input.value, lift) : Math.max(input.value, lift);
+}
+
 /** More than this many days without the movement is a comeback. */
 export const COMEBACK_GAP_DAYS = 14;
 /** Sessions at the cap before the victory offers the rung above. */

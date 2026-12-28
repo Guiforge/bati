@@ -170,9 +170,11 @@ came back would last eight weeks.
 
 `SERIES` ([`constants/adventureShelves.ts`](../../constants/adventureShelves.ts)) holds the order and
 the threshold, `listChapters()` ([`db/chapters.ts`](../../db/chapters.ts)) reads where each one
-stands. Nothing is stored. A chapter stops waiting as soon as one of these is true:
+stands. The only thing stored is where the hero says they start. A chapter stops waiting as soon as one of these is true:
 
 - the chapter before is finished on this phone;
+- the hero said they can already do what opens it ([paths.md](paths.md#tap-what-you-can-already-do)),
+  even with the chapter before under way;
 - it has a run of its own, even one left;
 - the journal shows the threshold in one session, or one clean session on a rung above, and the
   chapter before is not under way. The threshold falls around its seventh session of twelve, and a

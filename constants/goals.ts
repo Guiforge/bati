@@ -1,0 +1,39 @@
+import type { QuestTargetType } from "@/db/schema";
+
+export type GoalMilestone = {
+  /** Seed `enName`. */
+  movement: string;
+  /** Its short name on the path: `adventures.goal_step_*`. */
+  label: "wall" | "free";
+  type: QuestTargetType;
+  /** Reached with three sets at this value in one session (`reached`, db/chapters.ts). */
+  value: number;
+  /** The programme that takes the hero there (`enTitle`). */
+  programme: string;
+};
+
+/**
+ * The milestones of a goal, easiest first, by the theme its poster carries (`PROGRAMMES`). A theme
+ * without them shows its chapters as cards. Two milestones may name one movement, longer each time.
+ */
+export const GOAL_STEPS: Readonly<Record<string, readonly GoalMilestone[]>> = {
+  calisthenics: [
+    {
+      movement: "Wall Handstand",
+      label: "wall",
+      type: "time",
+      value: 30,
+      programme: "On Your Hands",
+    },
+    { movement: "Free Handstand", label: "free", type: "time", value: 5, programme: "Head Down" },
+    { movement: "Free Handstand", label: "free", type: "time", value: 30, programme: "Head Down" },
+    { movement: "Free Handstand", label: "free", type: "time", value: 60, programme: "Head Down" },
+  ],
+};
+
+/** The holds a goal is made of: their target follows the hero's record (`liftedHold`). */
+export const GOAL_HOLDS: ReadonlySet<string> = new Set(
+  Object.values(GOAL_STEPS).flatMap((steps) =>
+    steps.filter((s) => s.type === "time").map((s) => s.movement),
+  ),
+);

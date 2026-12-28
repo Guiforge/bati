@@ -26,6 +26,7 @@ const CRUNCH = 6;
 const TWIST = 30;
 const REVERSE = 41;
 const HANGING_LEG_RAISE = 39;
+const FROG_STAND = 73;
 
 function quest(author = "Admin", exerciseId = CRUNCH): { questId: number; slot: number } {
   const questId = Number(
@@ -204,11 +205,12 @@ test("no offer when the config already swaps the slot to the successor", async (
 });
 
 test("the successor is filtered by the kit the hero owns", async () => {
-  // Reverse Crunch opens one movement, Hanging Leg Raise, which wants a pull-up bar.
+  // Reverse Crunch opens Frog Stand, set aside here, and Hanging Leg Raise, which wants a bar.
   const { questId, slot } = quest("Admin", REVERSE);
   sessions(questId, 3, [], REVERSE);
   const reverse = await slotOf(slot, {}, REVERSE);
 
+  await preferences.setSetAsideExercises([{ id: FROG_STAND, at: Date.now() }]);
   await preferences.setOwnedEquipment([]);
   expect(await checkCapOffers(questId, [reverse], "medium")).toEqual([]);
 

@@ -3,6 +3,7 @@ import { db, schema } from "./client";
 import { workoutsBeforeToday } from "./completed";
 import { type Exercise, listExercises } from "./exercises";
 import { isOutingSession } from "./expeditions";
+import { loadDeclared } from "./goalStart";
 import { isLightWeekRunning, lightenRounds, lightWeekSince } from "./lightWeek";
 import { getExerciseHistory, ghostKey } from "./personalRecords";
 import {
@@ -419,7 +420,7 @@ export function applyQuestConfig(
  * the reason `exercisesById` is: optional, a caller would compile and silently skip the
  * progression on every swapped slot.
  */
-export type SwapJournal = Pick<SlotJournal, "history" | "readAt" | "freezeAt">;
+export type SwapJournal = Pick<SlotJournal, "history" | "readAt" | "freezeAt" | "declared">;
 
 /** The swapped-in movements' history, free when the quest has no swap. */
 export async function loadSwapJournal(
@@ -432,6 +433,7 @@ export async function loadSwapJournal(
       undefined,
       freezeAt ?? undefined,
     ),
+    declared: (await loadDeclared()).holds,
     readAt: Date.now(),
     ...(freezeAt == null ? {} : { freezeAt }),
   };

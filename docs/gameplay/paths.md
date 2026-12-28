@@ -183,6 +183,22 @@ button says **"Back to Dead Bug"**. And a pin does not outlive a bad evening. Sk
 movement or swapping away from it mid-session drops the pin (`dropSlotSwap`), and tonight's rows
 for it are neutral (above), so the quest serves the hero's own rung again next time.
 
+### "Tap what you can already do"
+
+The one place a hero declares a level (2026-12-28), and it reverses "nothing is declared" above for
+the goals that have milestones ([`constants/goals.ts`](../../constants/goals.ts)), the handstand
+today. A pin settles one quest; a hero who holds a handstand for thirty seconds had to pin every
+slot of a programme, and was then asked for five seconds, the quest's band.
+
+- **What it moves**: the rung served everywhere (what is under the movement being worked is behind,
+  `declaredBehind`), the chapter that opens, and the first dose, two thirds of the hold declared.
+- **What it never does**: tick a milestone, write a session, a record or XP, or climb a path. A
+  milestone is ticked by three sets at its value in one session (`reached`), the rule that opens
+  a chapter.
+- **A hero who overstates it** misses the first session, and the target comes down to what they held.
+
+It is one preference, `goalStarts`, a map from theme to the number of milestones known.
+
 ### "Too easy?"
 
 A pin asks the hero to know they are strong before the session starts, and it jumps to the

@@ -348,7 +348,7 @@ export const USER_LEVEL_MULTIPLIER: Record<DifficultyCode, number> = {
  *
  * 0.67 is the middle of that window, not a tuned constant.
  */
-const HOLD_FRACTION_OF_MAX = 0.67;
+export const HOLD_FRACTION_OF_MAX = 0.67;
 
 /**
  * @param personalBestSeconds The hero's longest logged hold for this exercise, when one exists.

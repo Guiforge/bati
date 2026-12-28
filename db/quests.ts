@@ -1,5 +1,6 @@
 import { and, desc, eq, inArray, or } from "drizzle-orm";
 import { setAsideReplacement } from "@/constants/exerciseFilters";
+import { GOAL_HOLDS } from "@/constants/goals";
 import { db, schema, type TransactionTx, transactionOrFallback } from "./client";
 import { workoutsBeforeToday } from "./completed";
 import { writeContentTombstone } from "./contentTombstone";
@@ -11,12 +12,13 @@ import {
   type MovementRef,
   unavailableExerciseIds,
 } from "./exercises";
+import { loadDeclared } from "./goalStart";
 import { isMuscleCode } from "./muscles";
 import { getOutingHabit } from "./outingHabit";
 import { type OutingHabit, proposedRunSeconds } from "./outingRule";
 import { type ExerciseGhost, getExerciseHistory, ghostKey } from "./personalRecords";
 import { isStartingOut, preferences, startsGently, type TrainingLevel } from "./preferences";
-import { progressiveTarget, type TargetWhy, targetCap } from "./progress";
+import { liftedHold, progressiveTarget, type TargetWhy, targetCap } from "./progress";
 import { clearCached, setCached } from "./queryCache";
 import {
   ADMIN_CREATOR,
@@ -772,6 +774,8 @@ export type SlotJournal = {
   setAside: ReadonlySet<number>;
   /** `ghostKey` -> what they did last time, which is also where a hold is prescribed from. */
   history: ReadonlyMap<string, ExerciseGhost>;
+  /** Movement `enName` -> the hold the hero said they can do (`goalStart.ts`). */
+  declared?: ReadonlyMap<string, number>;
   /** When `history` was read, ms: what "more than 14 days ago" is measured from. Defaults to now. */
   readAt?: number;
   /**
@@ -828,6 +832,7 @@ export async function loadSlotJournal(exerciseIds: number[]): Promise<SlotJourna
     replaced,
     setAside,
     history,
+    declared: (await loadDeclared()).holds,
     readAt,
     ...(freezeAt == null ? {} : { freezeAt }),
     ...(runHabit ? { runHabit } : {}),
@@ -895,6 +900,26 @@ async function loadReplacements(
   return replaced;
 }
 
+/** `liftedHold` for a slot, null when its movement is not a hold a goal is made of. */
+function goalHold(
+  asked: { value: number; why: TargetWhy; cap: number; recent: ExerciseGhost["recent"] },
+  type: QuestTargetType,
+  exercise: Pick<Exercise, "enName">,
+  journal: Pick<SlotJournal, "declared">,
+  ghost: ExerciseGhost | undefined,
+): number | null {
+  if (type !== "time" || !GOAL_HOLDS.has(exercise.enName)) return null;
+  const { recent, ...rest } = asked;
+  return liftedHold({
+    ...rest,
+    // ponytail: a record set inside a light week lifts the target by two thirds of the gain before
+    // the week ends. Date `seasonBest` in getExerciseHistory if a hero notices.
+    record: ghost?.seasonBest ?? null,
+    declared: journal.declared?.get(exercise.enName) ?? null,
+    last: recent[0],
+  });
+}
+
 /**
  * `progressiveTarget` for one slot: the band's edges at tonight's level, the movement's own
  * journal. `fallback` is today's rule (`generateTarget`, retargeted), which is also what a
@@ -906,7 +931,7 @@ export function progressiveSlot(input: {
   fallback: Target;
   exercise: Pick<Exercise, "id" | "style" | "enName">;
   level: UserLevel;
-  journal: Pick<SlotJournal, "history" | "readAt" | "freezeAt">;
+  journal: Pick<SlotJournal, "history" | "readAt" | "freezeAt" | "declared">;
   start?: "band" | "floor";
 }): { target: Target; why: TargetWhy; ghost: ExerciseGhost | undefined } {
   const { base, fallback, exercise, level, journal } = input;
@@ -923,13 +948,14 @@ export function progressiveSlot(input: {
     journal.freezeAt == null || (ghost?.at ?? 0) < journal.freezeAt
       ? (ghost?.at ?? null)
       : (ghost?.atBeforeFreeze ?? recent[0]?.at ?? null);
+  const cap = targetCap(fallback.type, exercise);
   const { value, why } = progressiveTarget({
     type: fallback.type,
     band: fallback.value,
     start: input.start ?? "band",
     floor: same ? edge("min") : range.min,
     top: same ? edge("max") : range.max,
-    cap: targetCap(fallback.type, exercise),
+    cap,
     level,
     recent,
     lastAt,
@@ -937,7 +963,8 @@ export function progressiveSlot(input: {
     now: Math.min(journal.readAt ?? Date.now(), journal.freezeAt ?? Infinity),
     range,
   });
-  return { target: { type: fallback.type, value }, why, ghost };
+  const lifted = goalHold({ value, why, cap, recent }, fallback.type, exercise, journal, ghost);
+  return { target: { type: fallback.type, value: lifted ?? value }, why, ghost };
 }
 
 function runProposal(

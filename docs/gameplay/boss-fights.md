@@ -149,7 +149,8 @@ the victory screen's retry button used to pay it twice.
 
 **This is a ratchet.** `__tests__/content-invariants.test.ts` re-derives every campaign's total from
 the seeded quests at all three difficulties and fails if any boss survives its campaign or dies
-before the last step. `0017` computed those numbers by hand in 2026 and nothing re-checked them;
+before the last step. A pool above the nominal total passes only if the hits as they land, weakness and
+resistance included, still empty it. `0017` computed those numbers by hand in 2026 and nothing re-checked them;
 by the time the invariant was written, all six were wrong. The test prints the window a failing
 adventure wants, so the fix is the number it hands you.
 

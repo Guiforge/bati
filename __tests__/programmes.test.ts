@@ -161,8 +161,11 @@ describe("the programmes", () => {
 
   // Targets grow from session to session, which the nominal window of `content-invariants` cannot see:
   // the yoga monster fell at the eighth step while the story kept it talking to the twelfth.
-  const expectBossToLast = (played: { bossHp: number }[]) =>
+  // And every target met empties the pool, or the Triumph is out of an honest hero's reach.
+  const expectBossToLast = (played: { bossHp: number }[]) => {
     expect(played[7]?.bossHp).toBeGreaterThan(0);
+    expect(played.at(-1)?.bossHp).toBe(0);
+  };
 
   const LEVELS = ["easy", "medium", "hard"] as const;
   const on = (ladder: string[]) => (p: { movements: string[] } | undefined) =>

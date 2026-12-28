@@ -444,6 +444,23 @@ COVERS = [
      "holds a freestanding handstand, arms and legs straight, body vertical, with nothing around. "
      "Behind, a large curious bat shape hangs upside down from the porch beam, half hidden in the "
      "shadow, two round yellow eyes watching."),
+    # On One Hand (0100).
+    ("clock_workshop", "quests",
+     "A wide interior shot of a village clockmaker's workshop at night: a heavy oak workbench on the "
+     "left with brass gears, small files and a single warm oil lamp, big and small clocks without "
+     "readable numerals on the timber wall, and a wide clear floor of clean planks filling the right "
+     "half of the frame. The workshop is deserted, no people, no animals."),
+    ("clock_loft", "quests",
+     "A wide interior shot high inside a medieval village clock tower at dusk: huge dark iron and "
+     "brass gear wheels, thick oak beams, the back of a large round translucent clock face glowing "
+     "amber, and a broad bare wooden platform in the foreground. The loft is deserted, no people, "
+     "no animals."),
+    ("on_one_hand", "adventures",
+     "A wide shot of a village square at blue dusk seen from low on the cobbles. On the right, one "
+     "small athlete in plain dark training clothes balances upside down on one single hand, that arm "
+     "vertical and straight, the other arm stretched out sideways in the air, both legs spread in a "
+     "wide V. Behind on the left rises a timber clock tower with a glowing amber clock face without "
+     "readable numerals. The upper left of the frame is calm dark sky."),
 ]
 
 

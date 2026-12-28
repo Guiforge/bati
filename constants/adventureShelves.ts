@@ -16,6 +16,7 @@ export const PROGRAMMES: Readonly<Record<string, string>> = {
   "More Stubborn Than Steel": "upper_body",
   "On Your Hands": "calisthenics",
   "Head Down": "calisthenics",
+  "On One Hand": "calisthenics",
 };
 
 /**
@@ -39,6 +40,11 @@ export const SERIES = {
     chapter: 2,
     after: "On Your Hands",
     opens: { movement: "Wall Handstand", type: "time", value: 30 },
+  },
+  "On One Hand": {
+    chapter: 3,
+    after: "Head Down",
+    opens: { movement: "Free Handstand", type: "time", value: 30 },
   },
 } as const satisfies Record<
   string,
@@ -76,6 +82,7 @@ export const COVERS: Readonly<
   "Above the Branch": { thumb: { left: "30%", top: "40%" } },
   "On Your Hands": { onArt: true, thumb: { left: "92%", top: "70%" } },
   "Head Down": { thumb: { left: "50%", top: "60%" } },
+  "On One Hand": { thumb: { left: "80%", top: "60%" } },
   "The Squire's Path": { thumb: { left: "18%", top: "70%" } },
   "The Scout's Trial": { thumb: { left: "78%", top: "30%" } },
   "The Iron Lord's Conquest": { thumb: { left: "65%", top: "40%" } },
@@ -104,6 +111,7 @@ export const ADVENTURE_GOALS = {
   "More Stubborn Than Steel": { goal: "diamond", filter: "strength" },
   "On Your Hands": { goal: "handstand", filter: "strength" },
   "Head Down": { goal: "free_handstand", filter: "strength" },
+  "On One Hand": { goal: "one_arm", filter: "strength" },
   "The Squire's Path": { goal: "start", filter: "full_body" },
   "The Lumber Route": { goal: "full_body", filter: "full_body" },
   "The Monk's Enlightenment": { goal: "calm", filter: "strength" },

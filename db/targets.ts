@@ -185,6 +185,7 @@ export const EASIER_RUNG_BAND: Readonly<Record<string, Band>> = {
   "Handstand Push-Up": { type: "reps", min: 6, max: 10 },
   "Pistol Squat": { type: "reps", min: 8, max: 12 },
   "Free Handstand": { type: "time", min: 20, max: 30 },
+  "One-Arm Handstand": { type: "time", min: 20, max: 30 },
 };
 
 export function slotBand(
@@ -203,6 +204,12 @@ export function slotBand(
  */
 const OWN_BAND: Readonly<Record<string, Band>> = {
   "Frog Stand": { type: "time", min: 5, max: 10 },
+  // From the shortest hold: at 10 s the first evening would already be the milestone.
+  "Weight-Shift Handstand": { type: "time", min: 5, max: 5 },
+  "Fingertip Handstand": { type: "time", min: 5, max: 5 },
+  // Under a push-up asked once: near-failure reps on the shoulders, so few of them.
+  "Elevated Pike Push-Up": { type: "reps", min: 5, max: 8 },
+  "Negative Handstand Push-Up": { type: "reps", min: 2, max: 4 },
 };
 
 /** The band `movement` runs in. A hard one, the written movement included, keeps the slot's own. */

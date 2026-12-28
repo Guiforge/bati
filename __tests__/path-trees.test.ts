@@ -84,7 +84,7 @@ describe("db/exercises — getPathTrees", () => {
   test("every movement of the ladder has a point and its two pictures", async () => {
     const { trees } = await api().getPathTrees();
     const names = trees.flatMap((tr) => tr.nodes.map((n) => n.exercise.enName));
-    expect(names).toHaveLength(46);
+    expect(names).toHaveLength(51);
     expect(names.filter((n) => !(n in PATH_POINTS))).toEqual([]);
     expect(names.filter((n) => !(n in PATH_PICTURES))).toEqual([]);
     expect(trees.filter((tr) => !(tr.root.enName in PATH_PLACES))).toEqual([]);

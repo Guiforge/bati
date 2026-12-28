@@ -108,7 +108,7 @@ describe("a goal", () => {
   test("three holds of 30 s in a session tick that milestone and those under it", async () => {
     await hold([31, 30, 33]);
     const at = await goal();
-    expect(at.steps.map((s) => s.reached)).toEqual([true, true, true, false]);
+    expect(at.steps.map((s) => s.reached)).toEqual([true, true, true, false, false, false, false]);
     expect(at.current).toBe(3);
     expect(at.steps[3]?.best).toBe(33);
   });
@@ -118,8 +118,92 @@ describe("a goal", () => {
     const steps = (await goal()).steps;
     const running = new Set(["On Your Hands"]);
     expect(goalProgramme({ steps, declared: null, current: 1 }, running)).toBe("On Your Hands");
-    expect(goalProgramme({ steps, declared: 3, current: 3 }, running)).toBe("Head Down");
+    expect(goalProgramme({ steps, declared: 2, current: 2 }, running)).toBe("Head Down");
+    expect(goalProgramme({ steps, declared: 3, current: 3 }, running)).toBe("On One Hand");
     expect(goalProgramme({ steps, declared: null, current: 0 }, new Set())).toBe("On Your Hands");
-    expect(goalProgramme({ steps, declared: 0, current: 4 }, new Set())).toBe("Head Down");
+    expect(goalProgramme({ steps, declared: 0, current: 7 }, new Set())).toBe("On One Hand");
+  });
+
+  const rowOf = (name: string) => {
+    const nodes = async () =>
+      (await exercisesApi().getPathTrees()).trees.flatMap((tree) => tree.nodes);
+    return nodes().then((all) => all.find((n) => n.exercise.enName === name));
+  };
+
+  test("one wrist waits for a 40 s balance: three clean sessions of 10 s do not open it", async () => {
+    for (let i = 0; i < 3; i++) await hold([10, 12, 11], 10);
+    // Still the one to work, and what is under it is behind the hero all the same.
+    expect(await rowOf("Free Handstand")).toMatchObject({ state: "current", metTarget: 0 });
+    expect((await rowOf("Wall Handstand"))?.state).toBe("acquired");
+    expect((await rowOf("Weight-Shift Handstand"))?.state).toBe("ahead");
+    expect((await exercisesApi().getNextProgression(idOf("Free Handstand")))?.isEarned).toBe(false);
+    expect((await porch())[0]).toBe("Free Handstand");
+  });
+
+  test("three clean sessions with a 40 s hold open it, and the clock loft serves it", async () => {
+    for (let i = 0; i < 3; i++) await hold([41, 30, 30], 30);
+    expect((await rowOf("Free Handstand"))?.state).toBe("acquired");
+    expect((await rowOf("Weight-Shift Handstand"))?.state).toBe("current");
+  });
+
+  test("a hero who said 60 s starts on one hand, at its own dose, and the lead is per side", async () => {
+    await setGoalStart(4);
+    const { id } = t.sqlite
+      .prepare("SELECT id FROM quests WHERE enTitle = 'Behind the Clock Face'")
+      .get() as { id: number };
+    const slot = (await questsApi().getQuestById(id, "medium"))?.exercises[0];
+    expect(slot?.exercise).toMatchObject({ enName: "Weight-Shift Handstand", perSide: true });
+    expect(slot?.target).toEqual({ type: "time", value: 5 });
+  });
+
+  test("a pike push-up with the feet up does not say the hero can stand on their hands", async () => {
+    await (require("../db/completed") as typeof import("../db/completed")).createCompletedSession({
+      exercises: [6, 6, 6].map((value, roundIndex) => ({
+        exerciseId: idOf("Elevated Pike Push-Up"),
+        roundIndex,
+        sortOrder: 0,
+        result: { type: "reps", value },
+        target: { type: "reps", value: 5 },
+      })),
+    });
+    expect((await goal()).current).toBe(0);
+    expect((await porch())[0]).not.toBe("Free Handstand");
+    expect((await rowOf("Free Handstand"))?.state).toBe("ahead");
+  });
+
+  test("one short balance long ago no longer keeps the wall behind", async () => {
+    await hold([6, 6, 6]);
+    t.sqlite.exec("UPDATE completed_exercises SET performedAt = performedAt - 200 * 86400");
+    expect((await rowOf("Free Handstand"))?.state).toBe("ahead");
+  });
+
+  test("the workshop is six tries, and a slow negative stops at five reps", () => {
+    const { targetCap } = require("../db/progress") as typeof import("../db/progress");
+    expect(
+      t.sqlite.prepare("SELECT rounds FROM quests WHERE enTitle LIKE 'The Clockmaker%'").get(),
+    ).toEqual({ rounds: 6 });
+    expect(targetCap("reps", { enName: "Negative Handstand Push-Up" })).toBe(5);
+    expect(targetCap("time", { enName: "One-Arm Handstand" })).toBe(20);
+  });
+
+  test("a short balance on one hand does not tick the longer holds on two", async () => {
+    await (require("../db/completed") as typeof import("../db/completed")).createCompletedSession({
+      exercises: [5, 6, 5].map((value, roundIndex) => ({
+        exerciseId: idOf("Weight-Shift Handstand"),
+        roundIndex,
+        sortOrder: 0,
+        result: { type: "time", value },
+        target: { type: "time", value: 5 },
+      })),
+    });
+    expect((await goal()).steps.map((s) => s.reached)).toEqual([
+      true,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+    ]);
   });
 });

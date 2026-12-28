@@ -161,6 +161,26 @@ export const PATH_PICTURES: Record<string, { color: number; sketch: number }> = 
     color: require("@/assets/images/paths/nodes/free_handstand.webp"),
     sketch: require("@/assets/images/paths/sketches/free_handstand.webp"),
   },
+  "Weight-Shift Handstand": {
+    color: require("@/assets/images/paths/nodes/shifted_handstand.webp"),
+    sketch: require("@/assets/images/paths/sketches/shifted_handstand.webp"),
+  },
+  "Fingertip Handstand": {
+    color: require("@/assets/images/paths/nodes/fingertip_handstand.webp"),
+    sketch: require("@/assets/images/paths/sketches/fingertip_handstand.webp"),
+  },
+  "One-Arm Handstand": {
+    color: require("@/assets/images/paths/nodes/one_arm_handstand.webp"),
+    sketch: require("@/assets/images/paths/sketches/one_arm_handstand.webp"),
+  },
+  "Elevated Pike Push-Up": {
+    color: require("@/assets/images/paths/nodes/elevated_pike_pushup.webp"),
+    sketch: require("@/assets/images/paths/sketches/elevated_pike_pushup.webp"),
+  },
+  "Negative Handstand Push-Up": {
+    color: require("@/assets/images/paths/nodes/handstand_negative.webp"),
+    sketch: require("@/assets/images/paths/sketches/handstand_negative.webp"),
+  },
   "Heels-Down L-Sit": {
     color: require("@/assets/images/paths/nodes/heels_l_sit.webp"),
     sketch: require("@/assets/images/paths/sketches/heels_l_sit.webp"),

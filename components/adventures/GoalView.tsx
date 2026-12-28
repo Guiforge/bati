@@ -65,9 +65,12 @@ async function load(theme: string, adventures: readonly Adventure[]): Promise<Lo
 export function GoalView({
   theme,
   adventures,
+  toTop,
 }: {
   theme: string;
   adventures: readonly Adventure[];
+  /** Asking and answering both change what is at the top, and both are tapped lower down. */
+  toTop: () => void;
 }) {
   const { t } = useTranslation();
   const router = useRouter();
@@ -93,7 +96,10 @@ export function GoalView({
     preferences
       .setGoalStart(theme, known)
       .then(refresh)
-      .then(() => setPicking(false))
+      .then(() => {
+        setPicking(false);
+        toTop();
+      })
       .catch((e: unknown) => reportError("adventures.goalStart", e));
   };
   const open = (a: Adventure) => router.push(`/adventures/${a.id}` as never);
@@ -145,7 +151,14 @@ export function GoalView({
         onOpen={open}
       />
       {asking ? null : (
-        <AppButton testID="goal-change" variant="outline" onPress={() => setPicking(true)}>
+        <AppButton
+          testID="goal-change"
+          variant="outline"
+          onPress={() => {
+            setPicking(true);
+            toTop();
+          }}
+        >
           {t("adventures.goal_change")}
         </AppButton>
       )}

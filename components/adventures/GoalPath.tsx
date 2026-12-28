@@ -7,7 +7,7 @@ import { type ArtSource, getBossAsset, getBossKey } from "@/constants/assetMap";
 import type { Adventure } from "@/db";
 import { formatDurationEstimate } from "@/db/estimate";
 import type { Goal, GoalStep } from "@/db/goals";
-import { formatTarget } from "@/db/targets";
+import { formatTarget, perSideLabel } from "@/db/targets";
 import type { AppLanguage } from "@/stores/settings";
 
 /** `said`: behind the hero by their own word, not by the journal. Filled, never ticked. */
@@ -159,19 +159,23 @@ export function GoalPath({
           next?.programme === step.programme
             ? undefined
             : adventures.find((a) => a.enTitle === step.programme);
-        // "1 min", not "1:00": a goal, not a stopwatch.
-        const value =
-          step.type === "time" && step.value >= 60
-            ? formatDurationEstimate(step.value, language)
-            : formatTarget({ type: step.type, value: step.value }, language);
+        const say = (seconds: number) =>
+          perSideLabel(
+            // "1 min", not "1:00": a goal, not a stopwatch.
+            step.type === "time" && seconds === 60
+              ? formatDurationEstimate(seconds, language)
+              : formatTarget({ type: step.type, value: seconds }, language),
+            step.perSide === true,
+            language,
+          );
         return (
           <YStack key={`${step.movement}-${step.value}`}>
             <Row
-              label={`${t(`adventures.goal_step_${step.label}`)}, ${value}`}
+              label={`${t(`adventures.goal_step_${step.label}`)}, ${say(step.value)}`}
               detail={
                 state === "now" && step.best !== null
                   ? t("adventures.goal_record", {
-                      value: formatTarget({ type: step.type, value: step.best }, language),
+                      value: say(step.best),
                     })
                   : null
               }

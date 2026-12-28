@@ -53,7 +53,7 @@ import type { VariationStep } from "@/db/exercises";
 import { type FallenRecord, type MuscleShift, type QuestStanding, sessionReps } from "@/db/journal";
 import { MUSCLE_LABELS } from "@/db/labels";
 import { correctLoggedSet } from "@/db/personalRecords";
-import { targetToBeat } from "@/db/progress";
+import { HOLD_FLOOR, targetToBeat } from "@/db/progress";
 import { sessionMuscles } from "@/db/questMuscles";
 import { formatCount, formatTargetValue, PER_SIDE, perSideLabel } from "@/db/targets";
 import type { UserLevelInfo } from "@/db/userLevel";
@@ -283,6 +283,7 @@ function WhereItSits({ standing }: { standing: QuestStanding }) {
 
 /** The rung the session is climbing, and once it is earned, every movement that rung opens. */
 function RungFact({ rung }: { rung: VariationStep }) {
+  const floor = HOLD_FLOOR[rung.from.enName];
   const { t } = useTranslation();
   const language = useSettingsStore((s) => s.language);
   return (
@@ -300,6 +301,11 @@ function RungFact({ rung }: { rung: VariationStep }) {
               count: rung.required - rung.metTarget,
             })}
       </NMuted>
+      {floor === undefined || rung.isEarned ? null : (
+        <NMuted fontSize={12.5} lineHeight="18px" mt={2}>
+          {t("progression.hold_floor", { seconds: floor })}
+        </NMuted>
+      )}
       {/* The fork, only once it is earned: below the bar the line counts sessions and names
           no movement at all, so there is nothing yet for the other branches to hang off. */}
       {rung.isEarned && rung.alsoNext.length > 0 ? (

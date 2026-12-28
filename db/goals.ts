@@ -29,7 +29,12 @@ export async function loadGoal(theme: string): Promise<Goal | null> {
       .where(
         and(eq(schema.exercises.creator, ADMIN_CREATOR), inArray(schema.exercises.enName, names)),
       ),
-    Promise.all(milestones.map((m) => reached(m.movement, m.type, m.value))),
+    Promise.all(
+      milestones.map((m, i) =>
+        // The longer holds of a movement are held, never read from a short balance on a rung above.
+        reached(m.movement, m.type, m.value, milestones[i - 1]?.movement === m.movement),
+      ),
+    ),
   ]);
   const idOf = new Map(rows.map((r) => [r.enName, r.id]));
   const history = await getExerciseHistory([...idOf.values()]);

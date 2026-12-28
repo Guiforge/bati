@@ -4,7 +4,9 @@ export type GoalMilestone = {
   /** Seed `enName`. */
   movement: string;
   /** Its short name on the path: `adventures.goal_step_*`. */
-  label: "wall" | "free";
+  label: "wall" | "free" | "shift" | "fingers" | "one_arm";
+  /** Held once per side: the milestone says so. */
+  perSide?: true;
   type: QuestTargetType;
   /** Reached with three sets at this value in one session (`reached`, db/chapters.ts). */
   value: number;
@@ -27,7 +29,37 @@ export const GOAL_STEPS: Readonly<Record<string, readonly GoalMilestone[]>> = {
     },
     { movement: "Free Handstand", label: "free", type: "time", value: 5, programme: "Head Down" },
     { movement: "Free Handstand", label: "free", type: "time", value: 30, programme: "Head Down" },
-    { movement: "Free Handstand", label: "free", type: "time", value: 60, programme: "Head Down" },
+    {
+      movement: "Free Handstand",
+      label: "free",
+      type: "time",
+      value: 60,
+      programme: "On One Hand",
+    },
+    {
+      movement: "Weight-Shift Handstand",
+      label: "shift",
+      type: "time",
+      value: 10,
+      perSide: true,
+      programme: "On One Hand",
+    },
+    {
+      movement: "Fingertip Handstand",
+      label: "fingers",
+      type: "time",
+      value: 10,
+      perSide: true,
+      programme: "On One Hand",
+    },
+    {
+      movement: "One-Arm Handstand",
+      label: "one_arm",
+      type: "time",
+      value: 5,
+      perSide: true,
+      programme: "On One Hand",
+    },
   ],
 };
 

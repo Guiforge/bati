@@ -2,7 +2,7 @@ import { and, eq, inArray, sql } from "drizzle-orm";
 import { SERIES } from "@/constants/adventureShelves";
 import { db, schema } from "./client";
 import { loadDeclared } from "./goalStart";
-import { setMetSql } from "./progress";
+import { SAYS_NOTHING_BELOW, setMetSql } from "./progress";
 import { ADMIN_CREATOR, type QuestTargetType } from "./schema";
 
 const { adventureRuns, adventures } = schema;
@@ -24,11 +24,15 @@ export type Chapter = {
   byJournal: boolean;
 };
 
-/** Three sets of `movement` at `value` in one session, or one clean session on a rung above it. */
+/**
+ * Three sets of `movement` at `value` in one session, or one clean session on a rung above it.
+ * `itself`: only the first counts.
+ */
 export async function reached(
   movement: string,
   type: QuestTargetType,
   value: number,
+  itself = false,
 ): Promise<boolean> {
   const [row] = await db.all<{ ok: number }>(sql`
     WITH RECURSIVE
@@ -44,7 +48,8 @@ export async function reached(
       GROUP BY sessionId HAVING COUNT(*) >= 3
     ) OR EXISTS (
       SELECT 1 FROM completed_exercises
-      WHERE exerciseId IN (SELECT id FROM above) AND ladderNeutral = 0
+      WHERE ${itself ? 0 : 1} AND exerciseId IN (SELECT id FROM above) AND ladderNeutral = 0
+        ${type === "time" ? sql`AND exerciseId NOT IN (SELECT id FROM exercises WHERE enName IN ${[...SAYS_NOTHING_BELOW]})` : sql``}
       GROUP BY sessionId HAVING MIN(${setMetSql}) = 1
     ) AS ok`);
   return row?.ok === 1;

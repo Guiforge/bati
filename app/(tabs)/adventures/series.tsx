@@ -1,7 +1,7 @@
 import { useLocalSearchParams, useRouter } from "expo-router";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { ScrollView } from "react-native";
+import { ScrollView, type ScrollViewInstance } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { XStack, YStack } from "tamagui";
 import { GoalView } from "@/components/adventures/GoalView";
@@ -26,6 +26,7 @@ export default function SeriesScreen() {
   const pace = useReminderPace();
   const language = useSettingsStore((s) => s.language);
   const [steps, setSteps] = useState<Adventure[]>([]);
+  const scroll = useRef<ScrollViewInstance>(null);
 
   useEffect(() => {
     Promise.all([listAdventures(), listChapters()])
@@ -51,6 +52,7 @@ export default function SeriesScreen() {
         </Text>
       </XStack>
       <ScrollView
+        ref={scroll}
         contentContainerStyle={{
           paddingHorizontal: 20,
           paddingBottom: insets.bottom + 30,
@@ -58,7 +60,11 @@ export default function SeriesScreen() {
         }}
       >
         {steps.length > 0 && theme in GOAL_STEPS ? (
-          <GoalView theme={theme} adventures={steps} />
+          <GoalView
+            theme={theme}
+            adventures={steps}
+            toTop={() => scroll.current?.scrollTo({ y: 0, animated: false })}
+          />
         ) : (
           steps.map((a, i) => (
             <ChapterCard

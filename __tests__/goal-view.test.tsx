@@ -96,10 +96,11 @@ beforeEach(() => {
   mockStart.mockResolvedValue({ run: {}, steps: [], activeStep: { id: 1, questId: 56 } });
 });
 
+const toTop = jest.fn();
 const open = () =>
   render(
     <TamaguiProvider config={config} defaultTheme="dark">
-      <GoalView theme="calisthenics" adventures={adventures} />
+      <GoalView theme="calisthenics" adventures={adventures} toTop={toTop} />
     </TamaguiProvider>,
   );
 
@@ -114,6 +115,26 @@ test("a hero never asked taps what they can do, and it is saved", async () => {
   expect(mockSetStart).toHaveBeenCalledWith("calisthenics", 3);
   await waitFor(() => expect(screen.queryByText("Tap what you can already do")).toBeNull());
   expect(screen.getByText(/^Your record: 34/)).toBeTruthy();
+  // The list is longer than a screen: the button it changed is above what was tapped.
+  expect(toTop).toHaveBeenCalledTimes(1);
+});
+
+test("changing the starting point goes back to the question", async () => {
+  mockGoal.mockResolvedValue(goal(3, 34));
+  await open();
+  await userEvent.setup().press(await screen.findByTestId("goal-change"));
+  expect(screen.getByText("Tap what you can already do")).toBeTruthy();
+  expect(toTop).toHaveBeenCalledTimes(1);
+});
+
+test("a hold on one hand says it is per side, its record too", async () => {
+  const held = { ...step("shift", 10, "Head Down", 7), perSide: true };
+  mockGoal.mockResolvedValue({ steps: [held], declared: null, current: 0 });
+  await open();
+  expect(await screen.findByText("Weight on one hand, 10s per side")).toBeTruthy();
+  mockGoal.mockResolvedValue({ steps: [held], declared: 0, current: 0 });
+  await open();
+  expect(await screen.findByText("Your record: 7s per side")).toBeTruthy();
 });
 
 test("what was only said is not ticked, and the next milestone is the lit one", async () => {

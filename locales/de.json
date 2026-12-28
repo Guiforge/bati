@@ -234,6 +234,7 @@
   "progression": {
     "new_rung_from": "Gemeistert: {{name}}",
     "rung_also_leads_to": "Dieselbe Stufe führt auch zu {{names}}.",
+    "hold_floor": "Für die nächste Stufe zählt eine Einheit, wenn du mindestens einmal {{seconds}} s hältst.",
     "cap_offer_body": "Drei Einheiten mit {{value}} bei {{name}}. Die nächste Stufe beginnt unten in ihrem Bereich.",
     "cap_offer_action": "Nächstes Mal zu {{next}} wechseln",
     "cap_offer_done": "Gespeichert: {{next}} ab deiner nächsten Einheit."
@@ -608,6 +609,7 @@
     "unit_weeks_other": "Wochen",
     "goal_handstand": "Lerne, auf den Händen zu stehen",
     "goal_free_handstand": "Arbeite am Handstand ohne Wand",
+    "goal_one_arm": "Arbeite am einarmigen Handstand",
     "series_pull_up": "Klimmzüge",
     "series_upper_body": "Liegestütze",
     "series_calisthenics": "Handstand",
@@ -622,6 +624,9 @@
     "goal_record": "Dein Rekord: {{value}}",
     "goal_step_wall": "An der Wand",
     "goal_step_free": "Ohne Wand",
+    "goal_step_shift": "Gewicht auf einer Hand",
+    "goal_step_fingers": "Eine Hand auf den Fingern",
+    "goal_step_one_arm": "Auf einem Arm",
     "goal_steps_one": "{{count}} Etappe",
     "goal_steps_other": "{{count}} Etappen"
   },
@@ -3285,7 +3290,7 @@
     "Muscle-Up": "Pfad des Ziehens",
     "Toes to Bar": "Pfad des Hängens",
     "Handstand Push-Up": "Pfad des Gleichgewichts",
-    "Free Handstand": "Pfad des Handstands",
+    "One-Arm Handstand": "Pfad des Handstands",
     "Dip": "Pfad der Stütze",
     "Archer Push-Up": "Pfad des Bogenschützen",
     "Tuck Planche": "Pfad der Planche",

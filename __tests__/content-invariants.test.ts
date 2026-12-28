@@ -278,6 +278,9 @@ describe("content invariants", () => {
       const archetype = archetypeOf(quest);
       if (archetype !== "strength" && archetype !== "skill") continue;
 
+      // One movement on purpose, six short tries: its programme alternates it with a day for legs and back.
+      if (quest.enTitle === "The Clockmaker's Workshop") continue;
+
       const lead = quest.exercises[0]?.exercise.pattern;
       const balanced = quest.exercises.slice(1).some((qex) => qex.exercise.pattern !== lead);
 
@@ -429,10 +432,19 @@ describe("content invariants", () => {
     const all = await loadQuests();
 
     const used = new Set(all.flatMap((q) => q.exercises.map((qex) => qex.exercise.id)));
+    const catalogue = await exerciseApi.listExercises();
+    // A rung under a used movement is served in its place (`resolveSlot`), so it is used too.
+    const rows = t.sqlite
+      .prepare("SELECT id, prerequisiteExerciseId AS under FROM exercises")
+      .all() as { id: number; under: number | null }[];
+    const under = new Map(rows.map((r) => [r.id, r.under]));
+    for (const id of [...used]) {
+      for (let at = under.get(id); at && !used.has(at); at = under.get(at)) used.add(at);
+    }
     // Seed content only. `exercises` has held two populations since `0035`, and a hero-authored
     // movement is allowed to belong to no quest and to declare no pattern — these rules are
     // about the catalogue the app ships, not about what someone writes in it.
-    const orphans = (await exerciseApi.listExercises())
+    const orphans = catalogue
       .filter((e) => e.creator === "Admin" && e.retiredAt === null) // a retired movement leaves its quests (0086)
       .filter((e) => !used.has(e.id))
       .map((e) => e.enName);
@@ -966,7 +978,7 @@ describe("content invariants", () => {
   // `0068` names its movements by `enName`, so a typo or a later rename leaves a one-sided
   // movement timed as one side again, without a sound. The warm-up's two are the ones it used to
   // keep in a list of its own.
-  test("every movement 0068 marks per side exists, warm-up ones included", () => {
+  test("every movement marked per side exists, warm-up ones included", () => {
     const perSide = (
       t.sqlite
         .prepare("SELECT enName FROM exercises WHERE perSide = 1 AND creator = 'Admin'")
@@ -976,6 +988,8 @@ describe("content invariants", () => {
     expect(perSide.sort()).toEqual(
       [
         "Bulgarian Split Squat",
+        "Fingertip Handstand",
+        "One-Arm Handstand",
         "Pigeon Pose",
         "Pistol Squat",
         "Side Plank",
@@ -983,6 +997,7 @@ describe("content invariants", () => {
         "Single-Leg Glute Bridge",
         "Thread the Needle",
         "Warrior Pose",
+        "Weight-Shift Handstand",
         "World's Greatest Stretch",
       ].sort(),
     );

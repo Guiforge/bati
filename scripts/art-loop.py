@@ -185,6 +185,75 @@ POSES = {
             "The torso is upright.",
         ],
     },
+    # The five movements of 0100. The one-arm road is seen from the FRONT, legs in a straddle: from
+    # the side the two hands hide each other, and which one carries the weight is the movement.
+    "shifted_handstand": {
+        "head": (548, 706),
+        "torso": [(560, 636), (566, 440)],
+        "far": [[(604, 644), (606, 752), (604, 858)], [(592, 432), (690, 296), (790, 170)]],
+        "near": [[(520, 634), (470, 746), (404, 858)], [(540, 432), (446, 292), (350, 164)]],
+        "props": [((120, 860), (904, 872))],
+        "checklist": [
+            "Upside down seen from the front, legs wide apart in a V, both legs straight.",
+            "BOTH hands are flat on the floor, clearly apart, nothing else touches anything.",
+            "The body leans over ONE hand: that arm is vertical, the other one slants out.",
+            "NO wall or other support, arms straight, head off the floor.",
+        ],
+    },
+    "fingertip_handstand": {
+        "head": (560, 706),
+        "torso": [(576, 636), (580, 440)],
+        "far": [[(618, 644), (616, 752), (612, 858)], [(606, 432), (708, 298), (810, 176)]],
+        "near": [[(536, 634), (452, 726), (356, 838)], [(554, 432), (456, 292), (356, 168)]],
+        "props": [((120, 860), (904, 872))],
+        "checklist": [
+            "Upside down seen from the front, legs wide apart in a V, both legs straight.",
+            "One hand is flat on the floor under the body, its arm vertical and straight.",
+            "The other hand is far out to the side and only its FINGERTIPS touch the floor, palm up off it.",
+            "NO wall or other support, head off the floor.",
+        ],
+    },
+    "one_arm_handstand": {
+        "head": (506, 712),
+        "torso": [(528, 636), (540, 440)],
+        "far": [[(566, 646), (556, 752), (540, 858)], [(566, 432), (672, 304), (776, 186)]],
+        "near": [[(488, 630), (390, 606), (290, 586)], [(514, 432), (414, 298), (312, 178)]],
+        "props": [((120, 860), (904, 872))],
+        "checklist": [
+            "Upside down seen from the front, legs wide apart in a V, both legs straight.",
+            "ONE hand only on the floor, that arm vertical and locked straight.",
+            "The other arm is stretched out to the side in the air, touching nothing.",
+            "NO wall or other support, exactly two arms and two legs.",
+        ],
+    },
+    "elevated_pike_pushup": {
+        "head": (680, 800),
+        "torso": [(500, 424), (620, 716)],
+        "far": [[(616, 720), (546, 772), (590, 858)], [(496, 430), (366, 500), (238, 572)]],
+        "near": [[(624, 726), (554, 780), (600, 860)], [(504, 436), (372, 508), (242, 580)]],
+        "props": [((120, 860), (904, 872)), ((140, 592), (300, 860))],
+        "checklist": [
+            "Both feet rest on top of a box or bench about knee height, both hands on the floor.",
+            "The hips are the highest point, bent at a right angle, legs straight.",
+            "The torso is almost vertical, the top of the head pointing down just in front of the hands.",
+            "The elbows bend BACK toward the box, the fingers point AWAY from the box, the face looks at the box.",
+        ],
+    },
+    # From the front, the wall behind: from the side every candidate turned the face to the wall.
+    "handstand_negative": {
+        "head": (512, 762),
+        "torso": [(512, 690), (512, 470)],
+        "far": [[(456, 700), (372, 752), (400, 858)], [(486, 466), (492, 320), (498, 180)]],
+        "near": [[(568, 700), (652, 752), (624, 858)], [(538, 466), (532, 320), (526, 180)]],
+        "props": [((120, 860), (904, 872)), ((436, 836), (588, 860))],
+        "checklist": [
+            "Upside down, both heels resting against a wall, legs straight and together.",
+            "Seen from the front with the wall behind: the face and the chest are visible.",
+            "Both hands flat on the floor, elbows clearly bent.",
+            "The head is above a cushion on the floor, with a visible gap: it does not touch.",
+            "Shoulders and arms anatomically plausible.",
+        ],
+    },
     # Seen from above and behind, head at the top. The threading arm (blue) runs under the chest
     # and out the other side; the planted arm (orange) reaches forward past the head. A side or
     # front view foreshortens exactly the arm that makes the movement, so neither was usable.

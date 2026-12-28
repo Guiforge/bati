@@ -1616,6 +1616,21 @@
     ],
     "reencoded": "cwebp -q 85, from more_stubborn_82.jpg"
   },
+  "assets/images/adventures/on_one_hand.webp": {
+    "model": "flux-3-image-klein",
+    "provider": "Black Forest Labs (direct API)",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
+    "signed_original": {
+      "file": "e74361a4fdc540b5.jpg",
+      "sha256": "e74361a4fdc540b59ff36adcee7f0891165ee762e5de7d4df39b062530077e32"
+    },
+    "prompt": "A wide shot of a village square at blue dusk seen from low on the cobbles. On the right, one small athlete in plain dark training clothes balances upside down on one single hand, that arm vertical and straight, the other arm stretched out sideways in the air, both legs spread in a wide V. Behind on the left rises a timber clock tower with a glowing amber clock face without readable numerals. The upper left of the frame is calm dark sky. Rendered as a dark-fantasy Franco-Belgian graphic-novel illustration with thick, confident black ink outlines and flat cel-shaded color fills with hard-edged shadows. The palette is anchored in deep obsidian blue (#0B0F19) with electric-blue rim light and high-contrast volumetric lighting; the edges of the frame fall off into darkness like a soft vignette so the art blends into a dark app background. A full-bleed widescreen 4:3 landscape composition that fills the entire frame edge to edge, cinematic and immersive.",
+    "seed": 101,
+    "width": 1024,
+    "height": 768,
+    "generated": "2026-12-28",
+    "reencoded": "cwebp -q 85, from on_one_hand_101.jpg"
+  },
   "assets/images/adventures/on_your_hands.webp": {
     "model": "flux-3-image-klein",
     "provider": "Black Forest Labs (direct API)",
@@ -3831,6 +3846,48 @@
       "reencoded": "cwebp -q 85, from dragon_flag.jpg"
     }
   },
+  "assets/images/exercises/elevated_pike_pushup.webp": {
+    "model": "flux-3-image-klein",
+    "provider": "Black Forest Labs (direct API)",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
+    "signed_original": {
+      "file": "c6ec101829e35972.jpg",
+      "sha256": "c6ec101829e35972001426eed0ca9b209e61e6f359fabfa5e41305faf14115f5"
+    },
+    "prompt": "Image 1 is a crude jointed-mannequin diagram that fixes the exact pose and camera angle. Orange limbs are on the side nearest the camera, blue limbs on the far side, grey is the torso and head, and flat grey shapes are the equipment. Draw the hero in precisely this pose: the same joint angles, the same limbs touching the floor or the equipment, the same viewpoint. Draw a real person in the style described below; nothing of the diagram itself, its colours or its flat shapes appears in the picture. A fantasy athlete hero in the lowest position of a push-up with the feet raised, seen from the side. The toes rest on top of a plain solid wooden box at knee height. Both legs are straight and nearly horizontal, the hips are bent at a right angle and are the highest point of the body, and the torso hangs straight down from them. Both palms are flat on the floor with the fingers pointing away from the box, both elbows are bent back toward the box, and the top of the head is just above the floor in front of the fingertips, the face looking back at the box. A thin cyan light traces the outline of the bare shoulders and arms. The entire background is one unbroken field of very dark navy-black (#0B0F19), as dark as a night sky, filling the frame edge to edge behind the figure, with a soft vignette and a crisp rim light tracing the silhouette, holding no scenery, no floor line and no horizon. Drawn as a clean Franco-Belgian graphic-novel illustration: confident black ink outlines and flat cel-shaded colour with simple hard-edged shadows — clear rather than dramatic, the styling a light finish over what is first and foremost an instructional diagram. One athletic hero in plain fitted dark training clothes, arms and lower legs bare so that every joint angle is plainly visible, wearing no armour, no cape and no hood, carrying no weapon, with nothing else in frame beyond the single surface the movement itself requires. A single figure in one position, the complete body inside the frame with clear margin on all four sides, nothing cropped at any edge, the pose large and centred and reading instantly and unambiguously as the exercise it is. Square 1:1 composition, the camera square to the plane of the movement at the height of the body's centre, anatomically correct with textbook form. All four corners are empty background and the artwork is unsigned, bearing no caption, no logo, no watermark and no artist's mark.",
+    "seed": 2485031020,
+    "width": 1280,
+    "height": 1280,
+    "generated": "2026-12-28",
+    "references": [
+      {
+        "path": "elevated_pike_pushup.png",
+        "sha256": "d6c4b34a77fa1d17078ad8949e986bcc4b5d3c9b830c0ae3e4adc7eaf9e549d7"
+      }
+    ],
+    "reencoded": "cropped 900x900+88+341, resized to 1280, cwebp -q 85, from elevated_pike_pushup/a2_c2.jpg"
+  },
+  "assets/images/exercises/fingertip_handstand.webp": {
+    "model": "flux-3-image-klein",
+    "provider": "Black Forest Labs (direct API)",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
+    "signed_original": {
+      "file": "0c077732a72c27b9.jpg",
+      "sha256": "0c077732a72c27b9d13030a538a3d721dc2182f2dd77dbc5e3f6146ea49b9ed2"
+    },
+    "prompt": "Image 1 is a crude jointed-mannequin diagram that fixes the exact pose and camera angle. Orange limbs are on the side nearest the camera, blue limbs on the far side, grey is the torso and head, and flat grey shapes are the equipment. Draw the hero in precisely this pose: the same joint angles, the same limbs touching the floor or the equipment, the same viewpoint. Draw a real person in the style described below; nothing of the diagram itself, its colours or its flat shapes appears in the picture. A fantasy athlete hero balancing upside down in the middle of empty dark space, seen from the front, both straight legs spread wide apart in the air in a large V. One palm is flat on the floor right under the body, its arm vertical and locked straight, and it carries all the weight. The other arm reaches far out to the side and touches the floor with the tips of the five fingers only, the palm arched high above the floor like a spider. The head hangs well above the floor. A thin cyan light traces the outline of the bare shoulders and arms. The entire background is one unbroken field of very dark navy-black (#0B0F19), as dark as a night sky, filling the frame edge to edge behind the figure, with a soft vignette and a crisp rim light tracing the silhouette, holding no scenery, no floor line and no horizon. Drawn as a clean Franco-Belgian graphic-novel illustration: confident black ink outlines and flat cel-shaded colour with simple hard-edged shadows — clear rather than dramatic, the styling a light finish over what is first and foremost an instructional diagram. One athletic hero in plain fitted dark training clothes, arms and lower legs bare so that every joint angle is plainly visible, wearing no armour, no cape and no hood, carrying no weapon, with nothing else in frame beyond the single surface the movement itself requires. A single figure in one position, the complete body inside the frame with clear margin on all four sides, nothing cropped at any edge, the pose large and centred and reading instantly and unambiguously as the exercise it is. Square 1:1 composition, the camera square to the plane of the movement at the height of the body's centre, anatomically correct with textbook form. All four corners are empty background and the artwork is unsigned, bearing no caption, no logo, no watermark and no artist's mark.",
+    "seed": 3612805975,
+    "width": 1280,
+    "height": 1280,
+    "generated": "2026-12-28",
+    "references": [
+      {
+        "path": "fingertip_handstand.png",
+        "sha256": "1576c4e202586388e5ba551664bbea498a57981ab960e4d8e14f6990fedbd9b8"
+      }
+    ],
+    "reencoded": "cropped 1134x1134+146+77, resized to 1280, cwebp -q 85, from fingertip_handstand/a1_c3.jpg"
+  },
   "assets/images/exercises/flutter_kicks.webp": {
     "derived_from": "the key poses of the movement, drawn as edits of the previous still (see `previous`): FLUX 3 image or gpt-image-2.5/2.6 on a jointed mannequin, by scripts/anim-pilot-v3.py",
     "how": "comic page: 2 to 4 key poses in slanted panels, numbered in the movement's order, square 1080 px WebP q88, by scripts/bd-planches.py (no generation; body boxes from a birefnet cutout)",
@@ -3916,6 +3973,27 @@
         "licence": "restyle of the render above — same licence, no new source introduced"
       }
     }
+  },
+  "assets/images/exercises/handstand_negative.webp": {
+    "model": "flux-3-image-klein",
+    "provider": "Black Forest Labs (direct API)",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
+    "signed_original": {
+      "file": "940ad0c50962e449.jpg",
+      "sha256": "940ad0c50962e449a299ac5aae97ae5c0ec7ec4fbc71976b3cbf16d88770eb9d"
+    },
+    "prompt": "Image 1 is a crude jointed-mannequin diagram that fixes the exact pose and camera angle. Orange limbs are on the side nearest the camera, blue limbs on the far side, grey is the torso and head, and flat grey shapes are the equipment. Draw the hero in precisely this pose: the same joint angles, the same limbs touching the floor or the equipment, the same viewpoint. Draw a real person in the style described below; nothing of the diagram itself, its colours or its flat shapes appears in the picture. A fantasy athlete hero slowly coming down in a handstand, upside down in front of a plain dark stone wall that fills the space behind them. Seen straight from the front: the chest and the upside-down face look at us, the back is turned to the wall. The legs are straight, together and vertical, both heels resting on the wall high up. Both palms are flat on the floor, wider than the shoulders, both elbows are bent to a right angle, and the head is halfway down, a clear hand's height above a flat grey cushion lying on the floor. A thin cyan light traces the outline of the bare shoulders and arms. The entire background is one unbroken field of very dark navy-black (#0B0F19), as dark as a night sky, filling the frame edge to edge behind the figure, with a soft vignette and a crisp rim light tracing the silhouette, holding no scenery, no floor line and no horizon. Drawn as a clean Franco-Belgian graphic-novel illustration: confident black ink outlines and flat cel-shaded colour with simple hard-edged shadows — clear rather than dramatic, the styling a light finish over what is first and foremost an instructional diagram. One athletic hero in plain fitted dark training clothes, arms and lower legs bare so that every joint angle is plainly visible, wearing no armour, no cape and no hood, carrying no weapon, with nothing else in frame beyond the single surface the movement itself requires. A single figure in one position, the complete body inside the frame with clear margin on all four sides, nothing cropped at any edge, the pose large and centred and reading instantly and unambiguously as the exercise it is. Square 1:1 composition, the camera square to the plane of the movement at the height of the body's centre, anatomically correct with textbook form. All four corners are empty background and the artwork is unsigned, bearing no caption, no logo, no watermark and no artist's mark.",
+    "seed": 3491262809,
+    "width": 1280,
+    "height": 1280,
+    "generated": "2026-12-28",
+    "references": [
+      {
+        "path": "handstand_negative.png",
+        "sha256": "e395321c8c753021fd9394b60a87d634eb0e4b5c71c509f994f7085077e97148"
+      }
+    ],
+    "reencoded": "cropped 1174x1174+74+69, resized to 1280, cwebp -q 85, from handstand_negative/a3_c2.jpg"
   },
   "assets/images/exercises/handstand_pushup.webp": {
     "derived_from": "the key poses of the movement, drawn as edits of the previous still (see `previous`): FLUX 3 image or gpt-image-2.5/2.6 on a jointed mannequin, by scripts/anim-pilot-v3.py",
@@ -4243,6 +4321,27 @@
       }
     }
   },
+  "assets/images/exercises/one_arm_handstand.webp": {
+    "model": "flux-3-image-klein",
+    "provider": "Black Forest Labs (direct API)",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
+    "signed_original": {
+      "file": "47786045747b1984.jpg",
+      "sha256": "47786045747b1984ad0ac40efdc24bf31a615168d395eeb91e50d9844e25b9c7"
+    },
+    "prompt": "Image 1 is a crude jointed-mannequin diagram that fixes the exact pose and camera angle. Orange limbs are on the side nearest the camera, blue limbs on the far side, grey is the torso and head, and flat grey shapes are the equipment. Draw the hero in precisely this pose: the same joint angles, the same limbs touching the floor or the equipment, the same viewpoint. Draw a real person in the style described below; nothing of the diagram itself, its colours or its flat shapes appears in the picture. A fantasy athlete hero balancing upside down in the middle of empty dark space, seen from the front, both straight legs spread wide apart in the air in a large V. One single palm on the floor is the only support, its arm vertical and locked straight. The other arm is stretched out sideways in the air at shoulder height, the hand open and far from the floor. The head hangs beside the supporting arm, well above the floor. A thin cyan light traces the outline of the bare shoulders and arms. The entire background is one unbroken field of very dark navy-black (#0B0F19), as dark as a night sky, filling the frame edge to edge behind the figure, with a soft vignette and a crisp rim light tracing the silhouette, holding no scenery, no floor line and no horizon. Drawn as a clean Franco-Belgian graphic-novel illustration: confident black ink outlines and flat cel-shaded colour with simple hard-edged shadows — clear rather than dramatic, the styling a light finish over what is first and foremost an instructional diagram. One athletic hero in plain fitted dark training clothes, arms and lower legs bare so that every joint angle is plainly visible, wearing no armour, no cape and no hood, carrying no weapon, with nothing else in frame beyond the single surface the movement itself requires. A single figure in one position, the complete body inside the frame with clear margin on all four sides, nothing cropped at any edge, the pose large and centred and reading instantly and unambiguously as the exercise it is. Square 1:1 composition, the camera square to the plane of the movement at the height of the body's centre, anatomically correct with textbook form. All four corners are empty background and the artwork is unsigned, bearing no caption, no logo, no watermark and no artist's mark.",
+    "seed": 3165350575,
+    "width": 1280,
+    "height": 1280,
+    "generated": "2026-12-28",
+    "references": [
+      {
+        "path": "one_arm_handstand.png",
+        "sha256": "3394e3f334f0b6ba7f26c7c5b09dcf219836c814e419ae9353bcba34a73d7887"
+      }
+    ],
+    "reencoded": "cropped 1101x1101+97+96, resized to 1280, cwebp -q 85, from one_arm_handstand/a1_c2.jpg"
+  },
   "assets/images/exercises/outriders_ride.webp": {
     "model": "flux-2-pro-preview",
     "provider": "Black Forest Labs (direct API)",
@@ -4492,6 +4591,27 @@
         "licence": "restyle of the render above — same licence, no new source introduced"
       }
     }
+  },
+  "assets/images/exercises/shifted_handstand.webp": {
+    "model": "flux-3-image-klein",
+    "provider": "Black Forest Labs (direct API)",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
+    "signed_original": {
+      "file": "2e5e2d494f54af53.jpg",
+      "sha256": "2e5e2d494f54af5351d0b2344d6e0dc4b13caa1514f16f68cfc3d49d7b4c850e"
+    },
+    "prompt": "Image 1 is a crude jointed-mannequin diagram that fixes the exact pose and camera angle. Orange limbs are on the side nearest the camera, blue limbs on the far side, grey is the torso and head, and flat grey shapes are the equipment. Draw the hero in precisely this pose: the same joint angles, the same limbs touching the floor or the equipment, the same viewpoint. Draw a real person in the style described below; nothing of the diagram itself, its colours or its flat shapes appears in the picture. A fantasy athlete hero balancing upside down in the middle of empty dark space, seen from the front, both straight legs spread wide apart in the air in a large V. Both palms are flat on the floor, wider than the shoulders. The whole body leans to one side, over one hand: that arm is vertical under the shoulder, and the other arm is straight and slants outward to the second palm. The head hangs between the arms, well above the floor. A thin cyan light traces the outline of the bare shoulders and arms. The entire background is one unbroken field of very dark navy-black (#0B0F19), as dark as a night sky, filling the frame edge to edge behind the figure, with a soft vignette and a crisp rim light tracing the silhouette, holding no scenery, no floor line and no horizon. Drawn as a clean Franco-Belgian graphic-novel illustration: confident black ink outlines and flat cel-shaded colour with simple hard-edged shadows — clear rather than dramatic, the styling a light finish over what is first and foremost an instructional diagram. One athletic hero in plain fitted dark training clothes, arms and lower legs bare so that every joint angle is plainly visible, wearing no armour, no cape and no hood, carrying no weapon, with nothing else in frame beyond the single surface the movement itself requires. A single figure in one position, the complete body inside the frame with clear margin on all four sides, nothing cropped at any edge, the pose large and centred and reading instantly and unambiguously as the exercise it is. Square 1:1 composition, the camera square to the plane of the movement at the height of the body's centre, anatomically correct with textbook form. All four corners are empty background and the artwork is unsigned, bearing no caption, no logo, no watermark and no artist's mark.",
+    "seed": 2279851788,
+    "width": 1280,
+    "height": 1280,
+    "generated": "2026-12-28",
+    "references": [
+      {
+        "path": "shifted_handstand.png",
+        "sha256": "33e218328840cc6e6bc2a9f38c7d0b326d56d438bbd60bcfa41851a4b08e58d3"
+      }
+    ],
+    "reencoded": "cropped 1134x1134+142+69, resized to 1280, cwebp -q 85, from shifted_handstand/a1_c2.jpg"
   },
   "assets/images/exercises/side_plank.webp": {
     "model": "flux-3-image-klein",
@@ -5166,6 +5286,16 @@
     "how": "colour thumbnail for the Paths screen: the exercise picture, reframed and resized to 192 px, WebP q76 method 6 (PIL); no new generation",
     "licence": "same as the source picture; see that entry"
   },
+  "assets/images/paths/nodes/elevated_pike_pushup.webp": {
+    "derived_from": "assets/images/exercises/elevated_pike_pushup.webp",
+    "how": "colour thumbnail for the Paths screen: the exercise picture, reframed and resized to 192 px, WebP q76 method 6 (PIL); no new generation",
+    "licence": "same as the source picture; see that entry"
+  },
+  "assets/images/paths/nodes/fingertip_handstand.webp": {
+    "derived_from": "assets/images/exercises/fingertip_handstand.webp",
+    "how": "colour thumbnail for the Paths screen: the exercise picture, reframed and resized to 192 px, WebP q76 method 6 (PIL); no new generation",
+    "licence": "same as the source picture; see that entry"
+  },
   "assets/images/paths/nodes/flutter_kicks.webp": {
     "derived_from": "assets/images/exercises/flutter_kicks.webp",
     "how": "colour thumbnail for the Paths screen: the exercise picture, reframed and resized to 192 px, WebP q76 method 6 (PIL); no new generation",
@@ -5183,6 +5313,11 @@
   },
   "assets/images/paths/nodes/glute_bridge.webp": {
     "derived_from": "assets/images/exercises/glute_bridge.webp",
+    "how": "colour thumbnail for the Paths screen: the exercise picture, reframed and resized to 192 px, WebP q76 method 6 (PIL); no new generation",
+    "licence": "same as the source picture; see that entry"
+  },
+  "assets/images/paths/nodes/handstand_negative.webp": {
+    "derived_from": "assets/images/exercises/handstand_negative.webp",
     "how": "colour thumbnail for the Paths screen: the exercise picture, reframed and resized to 192 px, WebP q76 method 6 (PIL); no new generation",
     "licence": "same as the source picture; see that entry"
   },
@@ -5241,6 +5376,11 @@
     "how": "colour thumbnail for the Paths screen: the exercise picture, reframed and resized to 192 px, WebP q76 method 6 (PIL); no new generation",
     "licence": "same as the source picture; see that entry"
   },
+  "assets/images/paths/nodes/one_arm_handstand.webp": {
+    "derived_from": "assets/images/exercises/one_arm_handstand.webp",
+    "how": "colour thumbnail for the Paths screen: the exercise picture, reframed and resized to 192 px, WebP q76 method 6 (PIL); no new generation",
+    "licence": "same as the source picture; see that entry"
+  },
   "assets/images/paths/nodes/pike_pushup.webp": {
     "derived_from": "assets/images/exercises/pike_pushup.webp",
     "how": "colour thumbnail for the Paths screen: the exercise picture, reframed and resized to 192 px, WebP q76 method 6 (PIL); no new generation",
@@ -5283,6 +5423,11 @@
   },
   "assets/images/paths/nodes/scapular_pullup.webp": {
     "derived_from": "assets/images/exercises/scapular_pullup.webp",
+    "how": "colour thumbnail for the Paths screen: the exercise picture, reframed and resized to 192 px, WebP q76 method 6 (PIL); no new generation",
+    "licence": "same as the source picture; see that entry"
+  },
+  "assets/images/paths/nodes/shifted_handstand.webp": {
+    "derived_from": "assets/images/exercises/shifted_handstand.webp",
     "how": "colour thumbnail for the Paths screen: the exercise picture, reframed and resized to 192 px, WebP q76 method 6 (PIL); no new generation",
     "licence": "same as the source picture; see that entry"
   },
@@ -5430,6 +5575,16 @@
     "how": "ink sketch of the exercise picture for movements not reached yet, resized to 192 px, WebP q76 method 6 (PIL); no new generation",
     "licence": "same as the source picture; see that entry"
   },
+  "assets/images/paths/sketches/elevated_pike_pushup.webp": {
+    "derived_from": "assets/images/exercises/elevated_pike_pushup.webp",
+    "how": "ink sketch of the exercise picture for movements not reached yet, resized to 192 px, WebP q76 method 6 (PIL); no new generation",
+    "licence": "same as the source picture; see that entry"
+  },
+  "assets/images/paths/sketches/fingertip_handstand.webp": {
+    "derived_from": "assets/images/exercises/fingertip_handstand.webp",
+    "how": "ink sketch of the exercise picture for movements not reached yet, resized to 192 px, WebP q76 method 6 (PIL); no new generation",
+    "licence": "same as the source picture; see that entry"
+  },
   "assets/images/paths/sketches/flutter_kicks.webp": {
     "derived_from": "assets/images/exercises/flutter_kicks.webp",
     "how": "ink sketch of the exercise picture for movements not reached yet, resized to 192 px, WebP q76 method 6 (PIL); no new generation",
@@ -5447,6 +5602,11 @@
   },
   "assets/images/paths/sketches/glute_bridge.webp": {
     "derived_from": "assets/images/exercises/glute_bridge.webp",
+    "how": "ink sketch of the exercise picture for movements not reached yet, resized to 192 px, WebP q76 method 6 (PIL); no new generation",
+    "licence": "same as the source picture; see that entry"
+  },
+  "assets/images/paths/sketches/handstand_negative.webp": {
+    "derived_from": "assets/images/exercises/handstand_negative.webp",
     "how": "ink sketch of the exercise picture for movements not reached yet, resized to 192 px, WebP q76 method 6 (PIL); no new generation",
     "licence": "same as the source picture; see that entry"
   },
@@ -5505,6 +5665,11 @@
     "how": "ink sketch of the exercise picture for movements not reached yet, resized to 192 px, WebP q76 method 6 (PIL); no new generation",
     "licence": "same as the source picture; see that entry"
   },
+  "assets/images/paths/sketches/one_arm_handstand.webp": {
+    "derived_from": "assets/images/exercises/one_arm_handstand.webp",
+    "how": "ink sketch of the exercise picture for movements not reached yet, resized to 192 px, WebP q76 method 6 (PIL); no new generation",
+    "licence": "same as the source picture; see that entry"
+  },
   "assets/images/paths/sketches/pike_pushup.webp": {
     "derived_from": "assets/images/exercises/pike_pushup.webp",
     "how": "ink sketch of the exercise picture for movements not reached yet, resized to 192 px, WebP q76 method 6 (PIL); no new generation",
@@ -5547,6 +5712,11 @@
   },
   "assets/images/paths/sketches/scapular_pullup.webp": {
     "derived_from": "assets/images/exercises/scapular_pullup.webp",
+    "how": "ink sketch of the exercise picture for movements not reached yet, resized to 192 px, WebP q76 method 6 (PIL); no new generation",
+    "licence": "same as the source picture; see that entry"
+  },
+  "assets/images/paths/sketches/shifted_handstand.webp": {
+    "derived_from": "assets/images/exercises/shifted_handstand.webp",
     "how": "ink sketch of the exercise picture for movements not reached yet, resized to 192 px, WebP q76 method 6 (PIL); no new generation",
     "licence": "same as the source picture; see that entry"
   },
@@ -5721,6 +5891,36 @@
     "height": 768,
     "generated": "2026-08-02",
     "reencoded": "cwebp -q 85, from climb_titan_tower.jpg"
+  },
+  "assets/images/quests/clock_loft.webp": {
+    "model": "flux-3-image-klein",
+    "provider": "Black Forest Labs (direct API)",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
+    "signed_original": {
+      "file": "1a37549b61062622.jpg",
+      "sha256": "1a37549b610626225e3b1f41f8cd4d17a3b0e8d67c6fbd96e0dcfb18c2d3de4c"
+    },
+    "prompt": "A wide interior shot high inside a medieval village clock tower at dusk: huge dark iron and brass gear wheels, thick oak beams, the back of a large round translucent clock face glowing amber, and a broad bare wooden platform in the foreground. The loft is deserted, no people, no animals. Rendered as a dark-fantasy Franco-Belgian graphic-novel illustration with thick, confident black ink outlines and flat cel-shaded color fills with hard-edged shadows. The palette is anchored in deep obsidian blue (#0B0F19) with electric-blue rim light and high-contrast volumetric lighting; the edges of the frame fall off into darkness like a soft vignette so the art blends into a dark app background. A full-bleed widescreen 4:3 landscape composition that fills the entire frame edge to edge, cinematic and immersive.",
+    "seed": 102,
+    "width": 1024,
+    "height": 768,
+    "generated": "2026-12-28",
+    "reencoded": "cwebp -q 85, from clock_loft_102.jpg"
+  },
+  "assets/images/quests/clock_workshop.webp": {
+    "model": "flux-3-image-klein",
+    "provider": "Black Forest Labs (direct API)",
+    "licence": "BFL Developer Terms §3.b (EU §4.b): the API account holder owns the output, personal or commercial use",
+    "signed_original": {
+      "file": "4060d6ca7fd995a9.jpg",
+      "sha256": "4060d6ca7fd995a91d162c7b3c7b5f149a758dbabb272eb6c381f7ab3cf6debc"
+    },
+    "prompt": "A wide interior shot of a village clockmaker's workshop at night: a heavy oak workbench on the left with brass gears, small files and a single warm oil lamp, big and small clocks without readable numerals on the timber wall, and a wide clear floor of clean planks filling the right half of the frame. The workshop is deserted, no people, no animals. Rendered as a dark-fantasy Franco-Belgian graphic-novel illustration with thick, confident black ink outlines and flat cel-shaded color fills with hard-edged shadows. The palette is anchored in deep obsidian blue (#0B0F19) with electric-blue rim light and high-contrast volumetric lighting; the edges of the frame fall off into darkness like a soft vignette so the art blends into a dark app background. A full-bleed widescreen 4:3 landscape composition that fills the entire frame edge to edge, cinematic and immersive.",
+    "seed": 103,
+    "width": 1024,
+    "height": 768,
+    "generated": "2026-12-28",
+    "reencoded": "cwebp -q 85, from clock_workshop_103.jpg"
   },
   "assets/images/quests/colossus_trial.webp": {
     "model": "flux-2-pro-preview",

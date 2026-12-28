@@ -7,6 +7,7 @@ import { useTranslation } from "react-i18next";
 import { Platform, useWindowDimensions } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { XStack, YStack } from "tamagui";
+import { coverOf, leadOf, weeksOf } from "@/components/adventures/adventureWords";
 import { BossMedallion } from "@/components/adventures/BossMedallion";
 import { bossArt } from "@/components/adventures/bossOf";
 import { DoneToday } from "@/components/adventures/DoneToday";
@@ -19,11 +20,13 @@ import {
   posterHeadline,
   posterWords,
   type SectionId,
+  seriesOf,
   seriesTotal,
 } from "@/components/adventures/galleryRules";
 import { loadNextSession, type NextSession } from "@/components/adventures/nextSession";
 import { ProgrammePoster } from "@/components/adventures/ProgrammePoster";
 import { starsFor } from "@/components/adventures/replayStars";
+import { GoalPosters, Painting } from "@/components/adventures/seriesParts";
 import { useLeaveAdventure } from "@/components/adventures/useLeaveAdventure";
 import { startLabel, useStartAdventure } from "@/components/adventures/useStartAdventure";
 import { useAmbientVisit, useScreenGuide } from "@/components/chorus/screenCues";
@@ -49,7 +52,6 @@ import {
   SOON,
   stacksRow,
 } from "@/constants/adventureShelves";
-import { getAdventureAsset } from "@/constants/assetMap";
 import {
   type ActiveRunProgress,
   type Adventure,
@@ -70,7 +72,6 @@ import { USER_QUEST_AUTHOR } from "@/db/quests";
 import type { EquipmentCode } from "@/db/schema";
 import { adventureWeeksLabel, useReminderPace } from "@/hooks/useReminderPace";
 import { formatList } from "@/src/i18n/list";
-import { localizedTitle } from "@/src/i18n/localized";
 import { reportError } from "@/src/reportError";
 import { keepIfSame } from "@/src/sameContent";
 import { type AppLanguage, useSettingsStore } from "@/stores/settings";
@@ -90,15 +91,6 @@ type LoadState =
   | ({ status: "error" } & GalleryData);
 
 const ANDROID_MIN_BOTTOM_INSET = 24;
-
-/** "Vise ta première traction": what it is for. One the hero wrote goes by its name. */
-function leadOf(a: Adventure, language: AppLanguage, t: TFunction): string {
-  const goal = goalOf(a);
-  if (goal) return t(`adventures.goal_${goal.goal}`);
-  return localizedTitle(a, language) || localizedTitle(a.coverQuest, language);
-}
-
-const coverOf = (a: Adventure) => (a.imagePath ? getAdventureAsset(a.imagePath) : null);
 
 type Row = {
   adventure: Adventure;
@@ -238,134 +230,102 @@ function AdventureLine({
   );
 }
 
-/** A chapter's place in its series, as a figure in a ring: orange when its turn has come. */
-function StepRing({ number, waiting }: { number: number; waiting: boolean }) {
-  return (
-    <YStack
-      width={32}
-      height={32}
-      rounded="6"
-      borderWidth={2}
-      borderColor={waiting ? "borderStrong" : "primary"}
-      items="center"
-      justify="center"
-    >
-      <Text fontWeight="700" fontSize={15} color={waiting ? "textSecondary" : "text"}>
-        {number}
-      </Text>
-    </YStack>
-  );
-}
-
-/** One chapter of a series: its ring on the line, its painting, its goal, its boss. */
+/** One chapter of a series: its painting, its number in words, its goal, the boss of the last. */
 function SeriesStep({
   adventure: a,
-  chapter,
-  chapterLabel,
-  first,
+  number,
   last,
   lead,
   onPress,
 }: {
   adventure: Adventure;
-  chapter: Chapter | undefined;
-  chapterLabel: string | null;
-  first: boolean;
+  number: number;
   last: boolean;
   lead: string;
   onPress: () => void;
 }) {
   const { t } = useTranslation();
   const { width, fontScale } = useWindowDimensions();
-  const waiting = chapter?.waiting === true;
   const cover = stacksRow(width, fontScale) ? null : coverOf(a);
-  const boss = bossArt(a);
-  const after = waiting
-    ? t("adventures.chapter_after_number", { number: chapter.number - 1 })
-    : null;
-  const ends = boss ? t("adventures.boss_at_end") : null;
+  const boss = last ? bossArt(a) : null;
+  const place = t("adventures.chapter_number", { number });
 
   return (
     <XStack
       testID="adventures-adventure-line"
       px="3"
-      minH={80}
+      minH={88}
       gap="3"
       items="center"
       opacity="press:0.8"
       accessibilityRole="button"
-      accessibilityLabel={[lead, chapterLabel, after, ends].filter(Boolean).join(", ")}
+      accessibilityLabel={`${lead}, ${place}`}
       onPress={onPress}
     >
-      {/* The line through the rings says that one step leads to the next. */}
-      <YStack self="stretch" items="center">
-        <YStack flex={1} width={2} bg={first ? undefined : "borderStrong"} />
-        <StepRing number={chapter?.number ?? 1} waiting={waiting} />
-        <YStack flex={1} width={2} bg={last ? undefined : "borderStrong"} />
-      </YStack>
       {cover ? (
         <Image
           source={cover}
           recyclingKey={String(a.id)}
-          style={{ width: 64, height: 64, borderRadius: 8 }}
+          style={{ width: 72, height: 72, borderRadius: 8 }}
           contentFit="cover"
           contentPosition={COVERS[a.enTitle]?.thumb ?? "center"}
           accessible={false}
         />
       ) : null}
-      <Text
-        flex={1}
-        py="2"
-        fontFamily="heading"
-        fontWeight="700"
-        fontSize={16}
-        color={waiting ? "textSecondary" : "text"}
-      >
-        {lead}
-      </Text>
+      <YStack flex={1} py="2">
+        <Text fontSize={13} color="textSecondary">
+          {place}
+        </Text>
+        <Text fontFamily="heading" fontWeight="700" fontSize={17} color="text">
+          {lead}
+        </Text>
+      </YStack>
       {boss ? <BossMedallion art={boss} /> : null}
+      <ChevronRight size={18} color="textSecondary" />
     </XStack>
   );
 }
 
 /**
- * A series in one card: its theme, then its chapters as steps on one line, each with its goal and
- * the boss at its end. Weeks, kit and advice are on the page of each.
+ * A series in one card: its theme and its length, then its chapters, each with its goal, and the
+ * boss at the end. Kit and advice are on the page of each.
  */
 function SeriesCard({
   steps,
   chapterOf,
-  chapterLabel,
+  pace,
   language,
   onPressAdventure,
 }: {
   steps: Adventure[];
   chapterOf: (a: Adventure) => Chapter | undefined;
-  chapterLabel: (a: Adventure) => string | null;
+  pace: number | null | undefined;
   language: AppLanguage;
   onPressAdventure: (id: number) => void;
 }) {
   const { t } = useTranslation();
   return (
     <YStack testID="adventures-series" mx="5" rounded="3" bg="surface" overflow="hidden" py="2">
-      <Text
-        accessibilityRole="header"
-        px="3"
-        pt="1"
-        fontFamily="heading"
-        fontWeight="700"
-        fontSize={18}
-        color="text"
-      >
-        {t(`adventures.series_${PROGRAMMES[steps[0]?.enTitle ?? ""]}`)}
-      </Text>
+      <XStack px="3" pt="1" gap="2" items="center">
+        <Text
+          flex={1}
+          accessibilityRole="header"
+          fontFamily="heading"
+          fontWeight="700"
+          fontSize={20}
+          color="text"
+        >
+          {t(`adventures.series_${PROGRAMMES[steps[0]?.enTitle ?? ""]}`)}
+        </Text>
+        <Text fontSize={13} color="textSecondary">
+          {weeksOf(steps, pace, t)}
+        </Text>
+      </XStack>
       {steps.map((a, i) => (
         <SeriesStep
           key={a.id}
           adventure={a}
-          chapter={chapterOf(a)}
-          chapterLabel={chapterLabel(a)}
-          first={i === 0}
+          number={chapterOf(a)?.number ?? 1}
           last={i === steps.length - 1}
           lead={leadOf(a, language, t)}
           onPress={() => onPressAdventure(a.id)}
@@ -457,6 +417,9 @@ function FeaturedCard({
   onStart,
   onLeave,
   isStarting,
+  fresh,
+  following,
+  onOpenFollowing,
 }: {
   adventure: Adventure;
   /** Null while the session is being priced: the button keeps its place and says nothing. */
@@ -468,24 +431,62 @@ function FeaturedCard({
   onStart: (next: NextSession) => void;
   onLeave: () => void;
   isStarting: boolean;
+  /** Offered, not begun: the facts over its goal, and no empty bar. Null once a run is on. */
+  fresh: string | null;
+  /** The next chapter, at the foot of the card. */
+  following: Adventure | undefined;
+  onOpenFollowing: () => void;
 }) {
   const { t } = useTranslation();
+  const boss = isProgramme(a) ? bossArt(a) : null;
   const words = next ? cardWords(t, a, next, pace, language) : null;
 
   return (
     <YStack testID="adventures-adventure-card" mx="5" rounded="4" overflow="hidden" bg="surface">
-      <ProgrammePoster
-        enTitle={a.enTitle}
-        cover={coverOf(a)}
-        title={leadOf(a, language, t)}
-        headline={words?.headline ?? null}
-        unit={words && "unit" in words ? words.unit : null}
-        subline={words?.subline ?? null}
-        chapterLabel={chapterLabel}
-        boss={isProgramme(a) ? bossArt(a) : null}
-        progress={next ? { done: next.done, total: next.total } : null}
-        onPress={onOpen}
-      />
+      {fresh !== null ? (
+        <YStack
+          testID="adventure-poster-open"
+          opacity="press:0.92"
+          accessibilityRole="button"
+          onPress={onOpen}
+        >
+          <YStack height={200} bg="background">
+            <Painting adventure={a} />
+          </YStack>
+          <XStack px="4" pt="3" gap="3" items="center">
+            <YStack flex={1} gap="1">
+              <Text fontSize={13} color="textSecondary">
+                {fresh}
+              </Text>
+              <YStack testID="adventure-card-title">
+                <Text
+                  accessibilityRole="header"
+                  fontFamily="heading"
+                  fontWeight="700"
+                  fontSize={26}
+                  color="text"
+                >
+                  {leadOf(a, language, t)}
+                </Text>
+              </YStack>
+            </YStack>
+            {boss ? <BossMedallion art={boss} size={64} /> : null}
+          </XStack>
+        </YStack>
+      ) : (
+        <ProgrammePoster
+          enTitle={a.enTitle}
+          cover={coverOf(a)}
+          title={leadOf(a, language, t)}
+          headline={words?.headline ?? null}
+          unit={words && "unit" in words ? words.unit : null}
+          subline={words?.subline ?? null}
+          chapterLabel={chapterLabel}
+          boss={boss}
+          progress={next ? { done: next.done, total: next.total } : null}
+          onPress={onOpen}
+        />
+      )}
       <XStack p="4" pt="3" gap="2" items="flex-end">
         <YStack flex={1} gap="3">
           <FeaturedAction
@@ -511,6 +512,29 @@ function FeaturedCard({
           </AppButton>
         ) : null}
       </XStack>
+      {following ? (
+        <XStack
+          testID="adventures-next-up"
+          px="4"
+          minH={52}
+          items="center"
+          gap="2"
+          borderTopWidth={1}
+          borderColor="borderStrong"
+          opacity="press:0.8"
+          accessibilityRole="button"
+          accessibilityLabel={`${t("adventures.then")}, ${leadOf(following, language, t)}`}
+          onPress={onOpenFollowing}
+        >
+          <Text fontSize={13} color="textSecondary">
+            {t("adventures.then")}
+          </Text>
+          <Text flex={1} fontSize={15} color="text">
+            {leadOf(following, language, t)}
+          </Text>
+          <ChevronRight size={18} color="textSecondary" />
+        </XStack>
+      ) : null}
     </YStack>
   );
 }
@@ -520,7 +544,7 @@ type HeaderRow = { header: string; title: string };
 type GalleryItem =
   | HeaderRow
   | { featured: Adventure }
-  | { following: Adventure }
+  | { posters: ReturnType<typeof seriesOf> }
   | { line: Row }
   | { series: Adventure[] }
   | { soon: string };
@@ -529,7 +553,7 @@ const adventureKey = (item: GalleryItem) => {
   if ("header" in item) return `header-${item.header}`;
   if ("soon" in item) return "soon";
   if ("featured" in item) return "featured";
-  if ("following" in item) return "following";
+  if ("posters" in item) return "posters";
   if ("series" in item) return `series-${item.series[0]?.id}`;
   return String(item.line.adventure.id);
 };
@@ -674,6 +698,9 @@ export default function AdventuresGallery() {
   });
   // Every run under way, newest first.
   const [runProgress, setRunProgress] = useState<ActiveRunProgress[]>([]);
+  // shortcut: a trial of two pages for the owner's phone, goes with the one not chosen.
+  const [look, setLook] = useState<"A" | "B">("A");
+  const { width, fontScale } = useWindowDimensions();
   const [picked, setPicked] = useState<Picked>(null);
   const [finishedCounts, setFinishedCounts] = useState<Map<number, number>>(new Map());
   const [runningIds, setRunningIds] = useState<ReadonlySet<number>>(new Set());
@@ -803,9 +830,15 @@ export default function AdventuresGallery() {
     return { line: { adventure: a, lead: leadOf(a, language, t), facts, finishedCount } };
   };
 
+  const posters =
+    shown === "done"
+      ? []
+      : seriesOf(adventures, chapters).filter(
+          ({ steps }) => shown === null || steps.some((a) => goalOf(a)?.filter === shown),
+        );
   const titles: Record<SectionId, string> = {
     active: t("adventures.active_section"),
-    programmes: t("adventures.weeks_section"),
+    programmes: t("adventures.programmes_section"),
     short: t(newcomer ? "adventures.newcomer_short_section" : "adventures.short_section"),
     yours: t("adventures.yours_section"),
     past: t("adventures.past_section"),
@@ -815,14 +848,18 @@ export default function AdventuresGallery() {
       ? [{ header: "newcomer", title: t("adventures.newcomer_section") }]
       : []),
     ...(featured ? [{ featured }] : []),
-    ...(following ? [{ following }] : []),
-    ...sections.flatMap(({ id, list }): GalleryItem[] => [
-      { header: id, title: titles[id] },
-      ...(id === "programmes" ? groupSeries(list, chapters) : list.map((a) => [a])).map(
-        (group): GalleryItem =>
-          group.length === 1 && group[0] ? line(group[0]) : { series: group },
-      ),
-    ]),
+    ...(look === "B" && posters.length > 0
+      ? [{ header: "goals", title: t("adventures.choose_goal") }, { posters }]
+      : []),
+    ...sections
+      .filter(({ id }) => look === "A" || id !== "programmes")
+      .flatMap(({ id, list }): GalleryItem[] => [
+        { header: id, title: titles[id] },
+        ...(id === "programmes" ? groupSeries(list, chapters) : list.map((a) => [a])).map(
+          (group): GalleryItem =>
+            group.length === 1 && group[0] ? line(group[0]) : { series: group },
+        ),
+      ]),
     ...(soon
       ? [
           {
@@ -840,6 +877,38 @@ export default function AdventuresGallery() {
   const onPressAdventure = (id: number) => router.push(`/adventures/${id}` as never);
   const onWrite = () => router.push("/adventures/edit" as never);
 
+  // "Push-ups · Chapter 1 of 2 · ≈ 4 weeks"; the posters under version B say the series themselves.
+  const freshFacts = (a: Adventure) =>
+    [
+      ...(look === "A" ? [t(`adventures.series_${PROGRAMMES[a.enTitle]}`), chapterLabel(a)] : []),
+      weeksOf([a], pace, t),
+    ]
+      .filter(Boolean)
+      .join(" · ");
+  const onOpenGoal = (theme: string, steps: Adventure[]) =>
+    steps.length === 1 && steps[0]
+      ? onPressAdventure(steps[0].id)
+      : router.push(`/adventures/series?theme=${theme}` as never);
+
+  const renderFeatured = (a: Adventure) => {
+    return (
+      <FeaturedCard
+        adventure={a}
+        next={next?.adventureId === a.id ? next : null}
+        chapterLabel={chapterLabel(a)}
+        pace={pace}
+        language={language}
+        onOpen={() => onPressAdventure(a.id)}
+        onStart={(session) => start(session)}
+        onLeave={() => leave(a)}
+        isStarting={isStarting}
+        fresh={newcomer ? freshFacts(a) : null}
+        following={look === "A" ? following : undefined}
+        onOpenFollowing={() => following && onPressAdventure(following.id)}
+      />
+    );
+  };
+
   const renderItem = ({ item }: { item: GalleryItem }) => {
     if ("header" in item) return <SectionHeader row={item} />;
     if ("line" in item)
@@ -849,53 +918,21 @@ export default function AdventuresGallery() {
         <SeriesCard
           steps={item.series}
           chapterOf={chapterOf}
-          chapterLabel={chapterLabel}
+          pace={pace}
           language={language}
           onPressAdventure={onPressAdventure}
         />
       );
-    if ("featured" in item) {
-      const a = item.featured;
+    if ("featured" in item) return renderFeatured(item.featured);
+    if ("posters" in item)
       return (
-        <FeaturedCard
-          adventure={a}
-          next={next?.adventureId === a.id ? next : null}
-          chapterLabel={chapterLabel(a)}
+        <GoalPosters
+          groups={item.posters}
           pace={pace}
-          language={language}
-          onOpen={() => onPressAdventure(a.id)}
-          onStart={(session) => start(session)}
-          onLeave={() => leave(a)}
-          isStarting={isStarting}
+          stacked={stacksRow(width, fontScale)}
+          onOpen={onOpenGoal}
         />
       );
-    }
-    if ("following" in item) {
-      const label = t("adventures.chapter_then", {
-        number: chapterOf(item.following)?.number ?? 2,
-        goal: leadOf(item.following, language, t),
-      });
-      return (
-        <XStack
-          testID="adventures-next-up"
-          mx="5"
-          px="2"
-          minH={44}
-          items="center"
-          gap="2"
-          opacity="press:0.8"
-          accessibilityRole="button"
-          accessibilityLabel={label}
-          onPress={() => onPressAdventure(item.following.id)}
-        >
-          <StepRing number={chapterOf(item.following)?.number ?? 2} waiting />
-          <Text flex={1} fontSize={14} color="text">
-            {leadOf(item.following, language, t)}
-          </Text>
-          <ChevronRight size={18} color="text" />
-        </XStack>
-      );
-    }
     return (
       <Text testID="adventures-soon" px="5" fontSize={13} color="textSecondary">
         {item.soon}
@@ -927,11 +964,22 @@ export default function AdventuresGallery() {
         <LegendList
           data={rows}
           // Rows are rebuilt each render; the big card also reads what is not in its item.
-          extraData={[next, isStarting]}
+          extraData={[next, isStarting, look]}
           // In the list, so it scrolls away: pinned, it held half of a 360x640 screen at 130 %.
           ListHeaderComponent={
             <>
               <VillagerLine owner="adventures" />
+              <XStack testID="adventures-trial" gap="2" px="5" pb="2">
+                {(["A", "B"] as const).map((l) => (
+                  <Chip
+                    key={l}
+                    label={l}
+                    tone={look === l ? "primary" : "default"}
+                    selected={look === l}
+                    onPress={() => setLook(l)}
+                  />
+                ))}
+              </XStack>
               <GoalFilters picked={shown} hasDone={hasDone} onPick={setPicked} />
             </>
           }

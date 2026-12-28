@@ -47,6 +47,20 @@ export function groupSeries<T extends { id: number }>(
   return groups;
 }
 
+/** Every programme of the game by theme, chapters in order: what the posters show. */
+export function seriesOf(adventures: readonly Adventure[], chapters: readonly ChapterLink[]) {
+  const number = (a: Adventure) => chapters.find((c) => c.adventure.id === a.id)?.number ?? 1;
+  const groups = new Map<string, Adventure[]>();
+  for (const a of adventures) {
+    const theme = isProgramme(a) ? PROGRAMMES[a.enTitle] : undefined;
+    if (theme) groups.set(theme, [...(groups.get(theme) ?? []), a]);
+  }
+  return [...groups].map(([theme, steps]) => ({
+    theme,
+    steps: steps.sort((a, b) => number(a) - number(b)),
+  }));
+}
+
 /**
  * The gallery: who takes the big card, the next chapter announced under it, then the rows. Each
  * adventure appears once.

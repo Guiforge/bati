@@ -320,7 +320,6 @@
     "sessions_done": "séances faites",
     "start_short": "Commencer",
     "filter_done": "Finis",
-    "weeks_section": "Sur des semaines",
     "newcomer_section": "Pour commencer",
     "newcomer_short_section": "Courts, pour essayer",
     "unit_sessions_one": "séance",
@@ -336,7 +335,14 @@
     "goal_free_handstand": "Vise l'équilibre sans le mur",
     "series_pull_up": "Tractions",
     "series_upper_body": "Pompes",
-    "series_calisthenics": "Équilibre sur les mains"
+    "series_calisthenics": "Équilibre sur les mains",
+    "series_yoga": "Yoga",
+    "choose_goal": "Choisis ton but",
+    "then": "Ensuite",
+    "chapter_number": "Chapitre {{number}}",
+    "chapters_count_one": "{{count}} chapitre",
+    "chapters_count_other": "{{count}} chapitres",
+    "chapters_count_many": "{{count}} chapitres"
   },
   "avatars": {
     "archer": "Archer",

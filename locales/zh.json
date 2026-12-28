@@ -572,7 +572,6 @@
     "sessions_done": "次训练已完成",
     "start_short": "开始",
     "filter_done": "已完成",
-    "weeks_section": "长期计划",
     "newcomer_section": "从这里开始",
     "newcomer_short_section": "短计划，先试试",
     "unit_sessions_other": "次训练",
@@ -582,7 +581,12 @@
     "goal_free_handstand": "目标：不靠墙倒立",
     "series_pull_up": "引体向上",
     "series_upper_body": "俯卧撑",
-    "series_calisthenics": "双手平衡"
+    "series_calisthenics": "双手平衡",
+    "series_yoga": "瑜伽",
+    "choose_goal": "选择你的目标",
+    "then": "接下来",
+    "chapter_number": "第 {{number}} 章",
+    "chapters_count_other": "{{count}} 章"
   },
   "boss": {
     "hp": "生命值",

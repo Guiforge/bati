@@ -595,7 +595,6 @@
     "sessions_done": "Einheiten geschafft",
     "start_short": "Starten",
     "filter_done": "Fertig",
-    "weeks_section": "Über Wochen",
     "newcomer_section": "Für den Anfang",
     "newcomer_short_section": "Kurz, zum Ausprobieren",
     "unit_sessions_one": "Einheit",
@@ -608,7 +607,13 @@
     "goal_free_handstand": "Arbeite am Handstand ohne Wand",
     "series_pull_up": "Klimmzüge",
     "series_upper_body": "Liegestütze",
-    "series_calisthenics": "Balance auf den Händen"
+    "series_calisthenics": "Balance auf den Händen",
+    "series_yoga": "Yoga",
+    "choose_goal": "Wähle dein Ziel",
+    "then": "Danach",
+    "chapter_number": "Kapitel {{number}}",
+    "chapters_count_one": "{{count}} Kapitel",
+    "chapters_count_other": "{{count}} Kapitel"
   },
   "boss": {
     "hp": "LP",

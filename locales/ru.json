@@ -641,7 +641,6 @@
     "sessions_done": "тренировок пройдено",
     "start_short": "Начать",
     "filter_done": "Завершённые",
-    "weeks_section": "На несколько недель",
     "newcomer_section": "Для начала",
     "newcomer_short_section": "Короткие, на пробу",
     "unit_sessions_one": "тренировка",
@@ -660,7 +659,15 @@
     "goal_free_handstand": "Работай над стойкой без стены",
     "series_pull_up": "Подтягивания",
     "series_upper_body": "Отжимания",
-    "series_calisthenics": "Баланс на руках"
+    "series_calisthenics": "Баланс на руках",
+    "series_yoga": "Йога",
+    "choose_goal": "Выбери цель",
+    "then": "Дальше",
+    "chapter_number": "Глава {{number}}",
+    "chapters_count_one": "{{count}} глава",
+    "chapters_count_few": "{{count}} главы",
+    "chapters_count_many": "{{count}} глав",
+    "chapters_count_other": "{{count}} главы"
   },
   "boss": {
     "hp": "HP",

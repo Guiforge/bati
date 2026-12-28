@@ -595,7 +595,6 @@
     "sessions_done": "sessions done",
     "start_short": "Start",
     "filter_done": "Finished",
-    "weeks_section": "Over weeks",
     "newcomer_section": "To begin",
     "newcomer_short_section": "Short ones, to try",
     "unit_sessions_one": "session",
@@ -608,7 +607,13 @@
     "goal_free_handstand": "Work towards a handstand with no wall",
     "series_pull_up": "Pull-ups",
     "series_upper_body": "Push-ups",
-    "series_calisthenics": "Balance on your hands"
+    "series_calisthenics": "Balance on your hands",
+    "series_yoga": "Yoga",
+    "choose_goal": "Pick your goal",
+    "then": "Next",
+    "chapter_number": "Chapter {{number}}",
+    "chapters_count_one": "{{count}} chapter",
+    "chapters_count_other": "{{count}} chapters"
   },
   "boss": {
     "hp": "HP",

@@ -618,7 +618,6 @@
     "sessions_done": "sesiones hechas",
     "start_short": "Empezar",
     "filter_done": "Terminados",
-    "weeks_section": "De varias semanas",
     "newcomer_section": "Para empezar",
     "newcomer_short_section": "Cortos, para probar",
     "unit_sessions_one": "sesión",
@@ -634,7 +633,14 @@
     "goal_free_handstand": "Trabaja el pino sin pared",
     "series_pull_up": "Dominadas",
     "series_upper_body": "Flexiones",
-    "series_calisthenics": "Equilibrio sobre las manos"
+    "series_calisthenics": "Equilibrio sobre las manos",
+    "series_yoga": "Yoga",
+    "choose_goal": "Elige tu meta",
+    "then": "Después",
+    "chapter_number": "Capítulo {{number}}",
+    "chapters_count_one": "{{count}} capítulo",
+    "chapters_count_other": "{{count}} capítulos",
+    "chapters_count_many": "{{count}} capítulos"
   },
   "boss": {
     "hp": "PV",

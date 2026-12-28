@@ -76,9 +76,8 @@ describe("actorsAt: what the app draws at time t", () => {
     const want = pointAt(smith, 2000);
     expect(want).toEqual([100, 70]);
     expect(near({ x: d.foot[0], y: d.foot[1] }, { x: want[0], y: want[1] })).toEqual([true, true]);
-    // GAIT: the poses step, so the box neither bobs nor leans
+    // GAIT: the poses step, so the box does not bob
     expect(near(d.box, appBox(smith, ".walk", "day", want))).toEqual([true, true, true, true]);
-    expect(d.deg).toBe(0);
   });
 
   // GAIT: one strip holds the rest and both views, so the sheet stays and the cell moves: rest, back, front

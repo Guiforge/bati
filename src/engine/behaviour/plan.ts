@@ -1022,8 +1022,8 @@ export function replanWave(input: Omit<WaveInput, "start">, prev: WavePlan): Wav
     return withVeils(
       {
         ...a,
+        // only a trader walks to its spot, and it has no steps to shift
         segments: [bridge, ...shifted],
-        steps: a.steps.map((st) => ({ ...st, t0: st.t0 + d })),
       },
       input.scene.veil,
       holdMs(input.startMs),

@@ -1,7 +1,7 @@
 // The plan's traders, animals and birds as the app draws them at time t: position from plan.ts's worklets, sheet from kinds/art.ts, depth from the segments' ranks.
 import * as content from "@/content/village/generated/index.node";
 import { sheetOf, WALK, walkCell } from "@/src/engine/behaviour/gait";
-import { gestureOf, gestureRotate, gestureY } from "@/src/engine/behaviour/gestures";
+import { gestureOf, gestureY } from "@/src/engine/behaviour/gestures";
 import { frameAt } from "@/src/engine/behaviour/life";
 import {
   activeSegment,
@@ -37,8 +37,6 @@ export type ActorDraw = {
   found: { art: Art; sheet: Sheet };
   /** The figure's opacity, veilAlpha at the frame: below 1 near and behind a building it would seem to stand on. */
   alpha: number;
-  /** The figure turned about its box's centre, degrees clockwise: PlanActor's rotate (a step's lean, a work swing). */
-  deg: number;
   /** The sheet cell drawn: a bird's wing beat (frameAt), a walker's pose (walkCell), 0 for the rest. */
   // shortcut: an animal's png draws cell 0 while the app slides it too; give it frameAt when a capture needs its pose
   frame: number;
@@ -105,7 +103,7 @@ const drawOf = (a: WaveActor, local: number, light: "day" | "night"): ActorDraw 
     figureScale(a.kind) * (info.scale ?? 1),
   );
   // a drawn walk steps by its poses; a still one: PlanActor adds gestureY to translateY, the shadow and the figure with it
-  // shortcut: the gesture's scale is not drawn (the pick's crouch), so png is off by it inside a pick; add it to drawTurned when a capture shows it
+  // shortcut: a still walk's lean and scale are not drawn: every shipped role has a drawn walk; add them when one ships without
   // as PlanActor: only a step moves a figure (G8L-19c), a work segment stands still
   const act = activeSegment(a.segments, local);
   const seg = act?.state === "walk" ? act : undefined;
@@ -123,7 +121,6 @@ const drawOf = (a: WaveActor, local: number, light: "day" | "night"): ActorDraw 
     shadow: a.kind === "air" ? null : footShadow([foot[0], foot[1] + bob], box.w),
     found,
     alpha: veilAlpha(a.veils, local),
-    deg: gesture && seg ? gestureRotate(gesture, seg, local) : 0,
     frame: cellOf(a, act, local, info.fps),
     rank:
       a.kind === "air"

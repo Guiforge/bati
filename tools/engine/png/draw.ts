@@ -557,7 +557,7 @@ function drawParts(
   for (const p of ps) {
     const kind = p.turns ? "turns" : p.under ? "under" : "over";
     if (kind !== which) continue;
-    // box-filtered to the canvas first (as leaned): a nearest-pixel turn of the full painting sparkled into a dotted edge
+    // box-filtered to the canvas first: a nearest-pixel turn of the full painting sparkled into a dotted edge
     if (p.turns) {
       const box = contain(local(p.box), p.raster.w, p.raster.h);
       const [w, h] = [Math.ceil(box.w) + 2, Math.ceil(box.h) + 2];
@@ -568,17 +568,6 @@ function drawParts(
       drawTurned(r, small, { x: ox, y: oy, w, h }, sailTurn(t), p.squash, skew);
     } else drawArt(r, p.raster, local(p.box), t);
   }
-}
-
-/** A figure turned a few degrees (a step's lean): box-filtered down to the canvas first, then turned there, so the
- * nearest-pixel turn never samples the full-size painting. */
-function leaned(r: Raster, img: Raster, box: Box, deg: number, t: number): void {
-  const [w, h] = [Math.ceil(box.w) + 2, Math.ceil(box.h) + 2];
-  const small: Raster = { w, h, data: new Uint8Array(w * h * 4) };
-  const ox = Math.floor(box.x) - 1;
-  const oy = Math.floor(box.y) - 1;
-  drawArt(small, img, { ...box, x: box.x - ox, y: box.y - oy }, t);
-  drawTurned(r, small, { x: ox, y: oy, w, h }, deg, 1, 0);
 }
 
 /** An image contained in `outer`, turned `deg` clockwise about the box's centre: nearest pixel, as fine as the sails need. */
@@ -714,8 +703,7 @@ function actorPainter(
     if (d.shadow) shade(out, local(d.shadow), dim, d.alpha * figureShadowAlpha(input.light));
     const art = figureArt(img, dim);
     const seen = d.alpha < 1 ? faded(art, d.alpha) : art;
-    if (d.deg !== 0 && d.kind === "trader") leaned(out, seen, local(d.box), d.deg, t);
-    else drawArt(out, seen, local(d.box), t);
+    drawArt(out, seen, local(d.box), t);
   };
   let placed = 0;
   let statics = 0;
@@ -1370,7 +1358,7 @@ export function mirror(r: Raster): void {
     }
 }
 
-/** A rig's part (G8L-25): box-filtered into its square first (as leaned), mirrored if it faces left, then turned about
+/** A rig's part (G8L-25): box-filtered into its square first, mirrored if it faces left, then turned about
  * the square's centre, its joint. */
 function drawPart(r: Raster, img: Raster, l: NightLight, local: (b: Box) => Box): void {
   const box = local({ x: l.x - l.size / 2, y: l.y - l.size / 2, w: l.size, h: l.size });

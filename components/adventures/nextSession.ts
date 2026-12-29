@@ -6,11 +6,11 @@ import {
   missingStepQuests,
   offeredFirstStep,
   previewQuest,
+  previewSlots,
 } from "@/db";
 import { stepDoneToday } from "@/db/dates";
 import { canDo, kitOf } from "@/db/equipment";
 import type { Exercise } from "@/db/exercises";
-import { previewSlots } from "@/db/preview";
 import { loadSlotJournal, type QuestExercise } from "@/db/quests";
 import type { EquipmentCode } from "@/db/schema";
 

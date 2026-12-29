@@ -467,7 +467,14 @@
     "pick_weekly": "SÉANCES PAR SEMAINE",
     "weekly_chip": "{{count}}× / semaine",
     "sworn_toast": "Serment prêté",
-    "error_target_unreachable": "Une seule série ne peut pas dépasser {{max}}. Jure moins haut, ou jure sur les reps totales."
+    "error_target_unreachable": "Une seule série ne peut pas dépasser {{max}}. Jure moins haut, ou jure sur les reps totales.",
+    "yours": "Ton serment",
+    "line_hint": "Combien par semaine",
+    "ask_weekly": "Combien de séances par semaine ?",
+    "flame_ask": "Ta flamme te demandera {{weekly}} séances par semaine pour rester allumée. Une semaine creuse est pardonnée.",
+    "for_weeks_one": "Pendant {{count}} semaine. Toute séance compte.",
+    "for_weeks_many": "Pendant {{count}} semaines. Toute séance compte.",
+    "for_weeks_other": "Pendant {{count}} semaines. Toute séance compte."
   },
   "common": {
     "hero_badge": "À toi",
@@ -3048,7 +3055,11 @@
     "check_off": "Couper",
     "check_fine": "Ils me vont",
     "pause_row": "Couper les rappels",
-    "elsewhere": "Fait ailleurs ?"
+    "elsewhere": "Fait ailleurs ?",
+    "line": "Choisir mes jours",
+    "line_hint": "Un rappel ces jours-là",
+    "line_at": "Rappel à {{time}}",
+    "sheet_rule": "Un rappel ces jours-là, sauf si ta séance est faite ou si Bati te conseille du repos."
   },
   "setAside": {
     "leave_out": "Ne plus me proposer : {{name}}",

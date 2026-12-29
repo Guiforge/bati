@@ -40,6 +40,12 @@ The Adventures gallery is where you browse and choose a campaign to follow over 
      "Change my starting point". A screen in between, with the session of the day, was tried the same
      day and lost the hero. A programme accepted but never walked does not hold them: a new starting
      point may pick another. The poster of such a goal counts steps, not chapters.
+  3. **What keeps a hero on it** (`RhythmLines`, on every programme under way): one line to the reminder
+     (which days), one to the oath (how many a week, which is what the flame asks for). Unset, each opens
+     a sheet and comes back to the page; set, it shows what is really in force and opens its own screen.
+     The oath offered follows the days but stays within `WEEKLY_TARGETS`: seven days of reminders must
+     never swear seven sessions. Neither belongs to the programme, so neither stops with it, and no
+     session carries a date.
   Two rows, then numbered steps in the list, were tried first: heroes did not see how chapters worked.
 - **Every other adventure is a row**, once: painting, goal, kit, the number of sessions. Other runs come before
   the posters; the short ones, the hero's own and the finished ones after. The rules are pure,

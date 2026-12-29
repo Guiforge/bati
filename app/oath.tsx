@@ -16,6 +16,7 @@ import { useToast } from "@/components/common/Toast";
 import { useConfirmDialog } from "@/components/common/useConfirmDialog";
 import { ChevronRight, PenLine } from "@/components/icons";
 import { useOathText } from "@/components/oath/useOathText";
+import { useFlameRecount, useSwear } from "@/components/oath/useSwear";
 import { getDateTimeFormat } from "@/constants/dateFormatters";
 import { WEEKLY_TARGETS } from "@/constants/weeklyTargets";
 import { canDo } from "@/db/equipment";
@@ -32,14 +33,12 @@ import {
   oathNeedsWeeklyTarget,
   type PresetStanding,
   standingForPreset,
-  swearOath,
+  type swearOath,
 } from "@/db/oaths";
 import { preferences } from "@/db/preferences";
 import type { EquipmentCode } from "@/db/schema";
-import { getStreakInfo } from "@/db/streaks";
 import { targetRangeFor } from "@/db/targets";
 import { NON_REP_STYLE } from "@/db/workUnits";
-import { useHaptics } from "@/hooks/useHaptics";
 import * as Reminders from "@/modules/bati-reminders";
 import { localizedName } from "@/src/i18n/localized";
 import { reportError } from "@/src/reportError";
@@ -308,16 +307,11 @@ export default function OathScreen() {
   const [error, setError] = useState<string | null>(null);
   const [showCustom, setShowCustom] = useState(false);
   const [standings, setStandings] = useState<Map<string, PresetStanding>>(new Map());
-  // The flame the quota decides: swearing a higher one recounts the whole journal at it.
-  const [flame, setFlame] = useState<{ quota: number; held: boolean } | null>(null);
-  const { showError, showSuccess } = useToast();
-  const { success } = useHaptics();
+  const recountAt = useFlameRecount();
+  const { showError } = useToast();
   const { ask, dialog } = useConfirmDialog();
 
   useEffect(() => {
-    getStreakInfo()
-      .then((info) => setFlame({ quota: info.quota, held: info.current > 0 || info.dormant > 0 }))
-      .catch((e) => reportError("oath.flame", e));
     getOathProgress()
       .then(setExisting)
       .catch((e) => {
@@ -405,10 +399,6 @@ export default function OathScreen() {
     };
   }, [eligiblePresets]);
 
-  /** The quota the flame would be recounted at if `weekly` were sworn, when that changes it. */
-  const recountAt = (weekly: number | undefined): number | null =>
-    flame?.held && weekly !== undefined && weekly > flame.quota ? weekly : null;
-
   const presetRows = useMemo(
     () =>
       eligiblePresets.map(({ preset, exercise }) => {
@@ -436,27 +426,7 @@ export default function OathScreen() {
     [eligiblePresets, exerciseLabel, standings, t],
   );
 
-  const performSwear = useCallback(
-    async (input: Parameters<typeof swearOath>[0]) => {
-      try {
-        await swearOath(input);
-      } catch (e) {
-        // swearOath throws on invalid input; without this the tap looked like it worked
-        // while the promise rejected unhandled and the screen never closed.
-        reportError("oath.swear", e);
-        showError(t("oath.save_error"));
-        return;
-      }
-      // The oath is the bar the flame and the weekly count are measured against — both
-      // widgets can jump the moment it changes. Best-effort, never blocks the ceremony.
-      requestWidgetsUpdate().catch((e) => reportError("widget.update", e));
-      // The app's most ceremonial commitment used to end in a silent router.back().
-      success();
-      showSuccess(t("oath.sworn_toast"));
-      router.back();
-    },
-    [router, showError, showSuccess, success, t],
-  );
+  const performSwear = useSwear(router.back);
 
   // Swearing overwrites the single stored oath. The screen's own footnote says so; the tap
   // that destroys an oath in force — and its accumulated progress — must say it louder.
@@ -469,17 +439,11 @@ export default function OathScreen() {
           cancelLabel: t("common.cancel"),
           confirmLabel: t("oath.replace_confirm"),
           destructive: true,
-          onConfirm: () => {
-            performSwear(input).catch(() => {
-              // Errors already surfaced via showError above
-            });
-          },
+          onConfirm: () => performSwear(input),
         });
         return;
       }
-      performSwear(input).catch(() => {
-        // Errors already surfaced via showError above
-      });
+      performSwear(input);
     },
     [existing, performSwear, t, ask],
   );

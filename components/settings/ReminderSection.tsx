@@ -5,116 +5,42 @@ import { useCallback, useState } from "react";
 import { useTranslation } from "react-i18next";
 import type { LayoutChangeEvent } from "react-native";
 import { XStack, YStack } from "tamagui";
-import { Button } from "@/components/common/Button";
 import { Chip } from "@/components/common/Chip";
 import { SectionLabel } from "@/components/common/SectionLabel";
 import { Text } from "@/components/common/Text";
 import { Bell, Clock, Pause } from "@/components/icons";
+import { DaysRow, NoteLine } from "@/components/settings/ReminderDays";
+import {
+  capitalized,
+  hourLabel,
+  hourOf,
+  orderedWeekdays,
+  type ReminderNote,
+  type ReminderView,
+  readReminderView,
+} from "@/components/settings/reminderView";
 import { SettingRow } from "@/components/settings/SettingRow";
-import { getDateTimeFormat, getWeekStart } from "@/constants/dateFormatters";
+import { getDateTimeFormat } from "@/constants/dateFormatters";
 import { dayKey } from "@/db/dates";
-import { DEFAULT_WEEKLY_TARGET, getOath } from "@/db/oaths";
-import { getActivePause } from "@/db/pause";
 import {
   dayOf,
   describeDay,
-  getReminderDays,
-  getReminderSessions,
   missedReminder,
   type PlanInput,
   planReminders,
   type ReminderDays,
-  type ReminderLogEntry,
-  type ReminderSession,
   reminderPrefs,
   setReminderDays,
-  suggestTime,
-  WEEKDAYS,
   type Weekday,
 } from "@/db/reminders";
-import { getWeeklyQuota } from "@/db/streaks";
 import { useHaptics } from "@/hooks/useHaptics";
 import * as Reminders from "@/modules/bati-reminders";
-import { syncAccount } from "@/src/deviceSync";
 import type { AppLanguage } from "@/src/i18n/deviceLanguage";
 import { enableReminders, replanRemindersNow } from "@/src/reminders";
 import { reportError } from "@/src/reportError";
 import { useSettingsStore } from "@/stores/settings";
 
-/** What the section shows, read on every focus: the switch and journal are the phone's, the days the hero's. */
-type ReminderView = {
-  enabled: boolean;
-  days: ReminderDays;
-  resumeDate: string | null;
-  /** The return date of a pause declared in `/pause` (M-04), read by the plan like `resumeDate`. */
-  pausedUntil: string | null;
-  log: ReminderLogEntry[];
-  sessions: ReminderSession[];
-  streakFrom: string | null;
-  /** The weekly oath's count, or null without a weekly oath still being kept. */
-  weeklyOath: number | null;
-  /** The flame's weekly count, the one `db/streaks.ts` counts with. */
-  flameQuota: number;
-  plannedOn: string | null;
-  synced: boolean;
-};
-
-type Note = "denied" | "withdrawn" | "keep_one_day" | null;
-
 const DONT_KILL_MY_APP = "https://dontkillmyapp.com";
-
-async function readView(): Promise<{ view: ReminderView; withdrawn: boolean }> {
-  const state = Reminders.getState();
-  // The switch is on here but Android says no: the permission was taken back, or the channel set
-  // to none. The switch follows Android, and Settings says why.
-  const withdrawn = state.enabled && !Reminders.areEnabled();
-  if (withdrawn) Reminders.setEnabled(false);
-  const [days, sessions, streakFrom, oath, flameQuota, pause, account] = await Promise.all([
-    getReminderDays(),
-    getReminderSessions(new Date()),
-    reminderPrefs.streakFrom(),
-    getOath(),
-    getWeeklyQuota(),
-    getActivePause(),
-    syncAccount().catch((e: unknown) => {
-      reportError("reminders.syncAccount", e);
-      return null;
-    }),
-  ]);
-  return {
-    withdrawn,
-    view: {
-      enabled: state.enabled && !withdrawn,
-      days,
-      resumeDate: state.resumeDate,
-      pausedUntil: pause?.until ?? null,
-      log: state.log,
-      sessions,
-      streakFrom,
-      weeklyOath:
-        oath?.metric === "weekly_sessions" && oath.fulfilledAt === null
-          ? (oath.weeklyTarget ?? DEFAULT_WEEKLY_TARGET)
-          : null,
-      flameQuota,
-      plannedOn: state.plannedOn,
-      synced: account !== null,
-    },
-  };
-}
-
-function hourLabel(time: string, language: AppLanguage): string {
-  const [h, m] = time.split(":").map(Number);
-  return getDateTimeFormat(language, {
-    hour: "numeric",
-    minute: "2-digit",
-    hour12: !Reminders.is24Hour(),
-  }).format(new Date(2026, 0, 1, h ?? 0, m ?? 0));
-}
-
-/** French and Spanish write weekdays in lower case; a label starts with a capital. */
-function capitalized(text: string): string {
-  return text.charAt(0).toLocaleUpperCase() + text.slice(1);
-}
 
 /** "Saturday", or "Saturday, Jan 17" once it is more than a week out, after a pause. The month is
  * not decoration: without it English writes "17 Saturday". */
@@ -124,17 +50,6 @@ function weekdayLabel(key: string, language: AppLanguage): string {
     ? { weekday: "long", day: "numeric", month: "short" }
     : { weekday: "long" };
   return capitalized(getDateTimeFormat(language, options).format(dayOf(key)));
-}
-
-/** The seven weekdays in the order the hero's calendar starts them, Sunday first in English. */
-function orderedWeekdays(language: AppLanguage): Weekday[] {
-  const start = getWeekStart(language);
-  return [...WEEKDAYS.slice(start), ...WEEKDAYS.slice(0, start)];
-}
-
-/** One hour for every day: the hour of the first day chosen, or the one the history suggests. */
-function hourOf(days: ReminderDays, sessions: ReminderSession[]): string {
-  return Object.values(days)[0] ?? suggestTime(sessions);
 }
 
 /**
@@ -151,12 +66,12 @@ export function ReminderSection({ onLayout }: { onLayout?: (event: LayoutChangeE
   const language = useSettingsStore((s) => s.language);
   const haptics = useHaptics();
   const [view, setView] = useState<ReminderView | null>(null);
-  const [note, setNote] = useState<Note>(null);
+  const [note, setNote] = useState<ReminderNote>(null);
   // One write at a time: a second tap before the first is saved would read the days it replaced.
   const [busy, setBusy] = useState(false);
 
   const refresh = useCallback(() => {
-    readView()
+    readReminderView()
       .then(({ view: next, withdrawn }) => {
         setView(next);
         if (withdrawn) setNote("withdrawn");
@@ -276,7 +191,7 @@ export function ReminderSection({ onLayout }: { onLayout?: (event: LayoutChangeE
 
       <NoteLine note={note} />
 
-      <DaysRow view={view} language={language} onToggle={toggleDay} disabled={!view.enabled} />
+      <DaysRow days={view.days} language={language} onToggle={toggleDay} disabled={!view.enabled} />
 
       <GapLine view={view} chosen={chosen.length} />
 
@@ -317,86 +232,6 @@ export function ReminderSection({ onLayout }: { onLayout?: (event: LayoutChangeE
       >
         {t("reminders.sound")}
       </Text>
-    </YStack>
-  );
-}
-
-function NoteLine({ note }: { note: Note }) {
-  const { t } = useTranslation();
-  if (note === null) return null;
-  return (
-    <YStack px="3" gap="1" testID={`settings-reminder-note-${note}`}>
-      <Text fontSize="2" color="warning">
-        {t(`reminders.${note}`)}
-      </Text>
-      {note === "keep_one_day" ? null : (
-        <Text
-          fontSize="2"
-          color="primaryText"
-          accessibilityRole="link"
-          onPress={() => {
-            Linking.openSettings().catch((e: unknown) => reportError("reminders.openSettings", e));
-          }}
-        >
-          {t("reminders.open_settings")}
-        </Text>
-      )}
-    </YStack>
-  );
-}
-
-function DaysRow({
-  view,
-  language,
-  onToggle,
-  disabled,
-}: {
-  view: ReminderView;
-  language: AppLanguage;
-  onToggle: (day: Weekday) => void;
-  disabled: boolean;
-}) {
-  const { t } = useTranslation();
-  const narrow = getDateTimeFormat(language, { weekday: "narrow" });
-  const long = getDateTimeFormat(language, { weekday: "long" });
-  return (
-    <YStack gap="2" px="1" opacity={disabled ? 0.5 : 1}>
-      <Text fontSize="3" color="text" px="2">
-        {t("reminders.days")}
-      </Text>
-      <XStack gap="1" justify="space-between">
-        {orderedWeekdays(language).map((day) => {
-          // 4 January 2026 is a Sunday: the weekday's own name, in the hero's language.
-          const date = new Date(2026, 0, 4 + WEEKDAYS.indexOf(day));
-          const on = view.days[day] !== undefined;
-          const name = capitalized(long.format(date));
-          return (
-            <Button
-              key={day}
-              testID={`settings-reminder-day-${day}`}
-              size="4"
-              circular
-              disabled={disabled}
-              aria-disabled={disabled}
-              bg={`${on ? "primary" : "surface"}`}
-              borderColor="borderStrong"
-              borderWidth={1}
-              onPress={() => onToggle(day)}
-              // `role`, not only `accessibilityRole`: Tamagui's Button sets role="button", and in
-              // React Native `role` wins, so TalkBack read a button with no state.
-              role="checkbox"
-              accessibilityRole="checkbox"
-              accessibilityState={{ checked: on, disabled }}
-              // The name alone: TalkBack adds "checked" from the state, "Tuesday, checked".
-              accessibilityLabel={name}
-            >
-              <Text fontWeight="700" color={`${on ? "onPrimary" : "text"}`}>
-                {narrow.format(date)}
-              </Text>
-            </Button>
-          );
-        })}
-      </XStack>
     </YStack>
   );
 }

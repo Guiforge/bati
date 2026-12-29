@@ -38,11 +38,11 @@ Home now says one thing (this is your village) and offers one gesture (pick a se
 
 | Tab | Route | What it holds |
 | --- | --- | --- |
-| Train | `/quests`, `/adventures` | Both galleries, behind one switch at their head (`TrainSwitch`: Sessions, Programmes) |
+| Train | `/adventures`, `/quests` | Both galleries, behind one switch at their head (`TrainSwitch`: Programmes, Sessions). It opens on the programmes, which carry a goal |
 | **Village**, in the middle | `/` | This page |
 | Journal | `/journal` | What was done |
 
-`/adventures` has no button of its own (`href: null`); Train stays lit on it. Back from any tab
+`/quests` has no button of its own (`href: null`); Train stays lit on it. Back from any tab
 returns to the village (`backBehavior="initialRoute"`).
 
 ## Layout

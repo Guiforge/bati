@@ -6,7 +6,7 @@ appId: com.guiforge.bati.perf
 - launchApp
 - extendedWaitUntil:
     visible:
-      id: "tab-quests"
+      id: "tab-train"
     timeout: 30000
 - runFlow: subflows/start-a-quest-session.yaml
 - runFlow: subflows/start-a-quest-session.yaml

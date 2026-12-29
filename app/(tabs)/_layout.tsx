@@ -45,7 +45,7 @@ export default function TabsLayout() {
   const theme = useTheme();
   const lit = theme.primaryText?.val ?? "";
   // Typed as `string[]`: the generated route tuple is absent in CI (see app/_layout.tsx).
-  const training = (useSegments() as string[])[1] === "adventures";
+  const training = (useSegments() as string[])[1] === "quests";
 
   return (
     <Tabs
@@ -87,25 +87,26 @@ export default function TabsLayout() {
       }}
     >
       <Tabs.Screen
-        name="quests"
+        name="adventures"
         options={{
-          tabBarButtonTestID: "tab-quests",
+          tabBarButtonTestID: "tab-train",
           title: t("tabs.train"),
           // Entered from outside itself: the home's cards and every adventure step push
           // /quests/{id}. Without this the detail stays on the stack, so tapping the tab later
           // dropped the hero straight back into a quest instead of the gallery. The tab is a
           // section, and a section opens on its index.
           popToTopOnBlur: true,
-          // One door for the two galleries: it stays lit on the programmes, which have no button.
+          // One door for the two galleries, and it opens on the programmes: they carry a goal and a
+          // next session. It stays lit on the sessions, which have no button.
           tabBarLabel: ({ color, children }) => (
             <TabLabel color={training ? lit : color} label={children} />
           ),
           tabBarIcon: ({ focused }) => <TabIcon icon={Dumbbell} on={focused || training} />,
         }}
       />
-      {/* The programmes: a tab with no button, reached by the switch at the head of the sessions
-          (`TrainSwitch`). Its own stack, so a programme's page still opens over its gallery. */}
-      <Tabs.Screen name="adventures" options={{ href: null, popToTopOnBlur: true }} />
+      {/* The sessions: a tab with no button, reached by the switch at the head of the programmes
+          (`TrainSwitch`). Its own stack, so a quest's page still opens over its gallery. */}
+      <Tabs.Screen name="quests" options={{ href: null, popToTopOnBlur: true }} />
       <Tabs.Screen
         name="index"
         options={{

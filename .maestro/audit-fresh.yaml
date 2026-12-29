@@ -65,15 +65,15 @@ tags:
 - takeScreenshot: 46-home-day-one-swiped
 
 - tapOn:
-    id: "tab-quests"
-- tapOn:
-    id: "train-adventures"
+    id: "tab-train"
 - waitForAnimationToEnd:
     timeout: 6000
 - takeScreenshot: 47-adventures-day-one
 
 - tapOn:
-    id: "tab-quests"
+    id: "tab-train"
+- tapOn:
+    id: "train-quests"
 - waitForAnimationToEnd:
     timeout: 6000
 - takeScreenshot: 48-quests-day-one

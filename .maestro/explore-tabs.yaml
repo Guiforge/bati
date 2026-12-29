@@ -14,16 +14,16 @@ tags:
 - runFlow: subflows/complete-onboarding.yaml
 
 - tapOn:
-    id: "tab-quests"
-    waitToSettleTimeoutMs: 500
-- tapOn:
-    id: "train-adventures"
+    id: "tab-train"
     waitToSettleTimeoutMs: 500
 - assertVisible:
     id: "adventures-screen"
 
 - tapOn:
-    id: "tab-quests"
+    id: "tab-train"
+    waitToSettleTimeoutMs: 500
+- tapOn:
+    id: "train-quests"
     waitToSettleTimeoutMs: 500
 - assertVisible:
     id: "quests-quest-card"
